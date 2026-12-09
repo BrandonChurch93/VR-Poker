@@ -1,0 +1,18 @@
+lighter: first (0.23, 0.12) turned 30 room 46.64 -> (-0.17, 0.04) turned 90 room 36.24; places 19 -> 19; added 0 ; dropped 0 
+whiskey_bottle: first (0.22, 0.13) turned 0 room 32.41 -> (0.26, 0.12) turned 0 room 22.74; places 10 -> 10; added 0 ; dropped 0 
+glass: first (0.22, 0.13) turned 0 room 39.55 -> (-0.18, 0.07) turned 0 room 8.64; places 15 -> 15; added 0 ; dropped 0 
+beer: first (0.22, 0.13) turned 0 room 48.73 -> (-0.18, 0.07) turned 0 room 17.82; places 20 -> 20; added 0 ; dropped 0 
+dice: first (0.18, 0.09) turned 120 room 36.95 -> (-0.17, 0.05) turned 90 room 34.94; places 20 -> 20; added 0 ; dropped 0 
+peanuts: first (0.22, 0.13) turned 0 room 14.06 unmoved; places 6 -> 6; added 0 ; dropped 0 
+darts: first (0.22, 0.15) turned 0 room 29.31 -> (-0.18, 0.04) turned 0 room 8.13; places 15 -> 15; added 0 ; dropped 0 
+ball: first (0.24, 0.12) turned 0 room 38.86 -> (-0.18, 0.07) turned 0 room 17.82; places 18 -> 18; added 0 ; dropped 0 
+quarters: first (0.25, 0.12) turned 0 room 33.85 -> (-0.18, 0.07) turned 0 room 12.72; places 17 -> 17; added 0 ; dropped 0 
+camera: first (0.21, 0.13) turned 0 room 12.27 unmoved; places 4 -> 4; added 0 ; dropped 0 
+hairspray: first (0.22, 0.13) turned 0 room 51.27 -> (-0.18, 0.07) turned 0 room 20.37; places 18 -> 18; added 0 ; dropped 0 
+flare: first (0.25, 0.16) turned 90 room 9.5 unmoved; places 11 -> 12; added 1 [[0.18, 0.08, 90, 10.22]]; dropped 0 
+firecrackers: first (0.21, 0.15) turned 0 room 24.27 unmoved; places 6 -> 6; added 0 ; dropped 0 
+bottle_rocket: first (0.18, 0.15) turned 90 room 9.35 unmoved; places 8 -> 9; added 1 [[0.17, 0.11, 90, 18.18]]; dropped 0 
+extinguisher: first (0.22, 0.13) turned 0 room 13.04 unmoved; places 8 -> 8; added 0 ; dropped 0 
+clippers: first (0.22, 0.16) turned 0 room 24.31 -> (0.25, 0.16) turned 165 room 19.12; places 11 -> 11; added 0 ; dropped 0 
+tonic: first (0.22, 0.14) turned 75 room 52.7 -> (-0.17, 0.06) turned 90 room 16.98; places 17 -> 18; added 1 [[0.18, 0.09, 165, 19.49]]; dropped 0 
+first places moved: 11

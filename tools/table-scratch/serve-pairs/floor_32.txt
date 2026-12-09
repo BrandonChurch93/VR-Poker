@@ -1,0 +1,36 @@
+
+ RUN  v4.1.12 /dev/shm/wt3
+
+stdout | tests/zz_floor.test.ts > zz floor > print
+FLOOR 32 mm: 96 of 289 pairs left out; 6 first places moved
+    lighter: (0.23, 0.12) turned 30, room 46.64 -> (-0.17, 0.04) turned 90, room 36.24
+    beer: (0.22, 0.13) turned 0, room 48.73 -> (0.26, 0.12) turned 0, room 39.05
+    dice: (0.18, 0.09) turned 120, room 36.95 -> (-0.17, 0.05) turned 90, room 34.94
+    ball: (0.24, 0.12) turned 0, room 38.86 -> (0.26, 0.12) turned 0, room 39.05
+    quarters: (0.25, 0.12) turned 0, room 33.85 -> (0.26, 0.12) turned 0, room 33.96
+    hairspray: (0.22, 0.13) turned 0, room 51.27 -> (0.26, 0.12) turned 0, room 41.6
+  left out:
+    after the whiskey_bottle: 8 [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+    after the glass: 8 [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+    after the beer: 4 [peanuts, camera, firecrackers, extinguisher]
+    after the peanuts: 8 [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+    after the darts: 7 [whiskey_bottle, peanuts, camera, firecrackers, bottle_rocket, extinguisher, clippers]
+    after the ball: 4 [peanuts, camera, firecrackers, extinguisher]
+    after the quarters: 4 [peanuts, camera, firecrackers, extinguisher]
+    after the camera: 8 [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+    after the hairspray: 4 [peanuts, camera, firecrackers, extinguisher]
+    after the flare: 4 [peanuts, camera, firecrackers, extinguisher]
+    after the firecrackers: 8 [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+    after the bottle_rocket: 5 [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+    after the extinguisher: 8 [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+    after the clippers: 8 [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+    after the tonic: 8 [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+
+ ✓  unit  tests/zz_floor.test.ts (1 test) 25447ms
+     ✓ print  25445ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:04:16
+   Duration  26.73s (transform 877ms, setup 0ms, import 1.06s, tests 25.45s, environment 0ms)
+

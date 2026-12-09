@@ -1,0 +1,92 @@
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3 } from "../src/core/world";
+import { BOUGHT, LET_GO, TAKE_WAY, footprintOf, gapBetween, hasKind, hold, isFlat, isLetGoThing, kindOf, mayTakeOff, release, standsYet, supportOf, system } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const slideTicks = Math.max(1, Math.round(config.shop.slideAcrossSeconds * clock.tickHz));
+const mm = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) * 1000;
+const night = () => {
+  const world = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; } };
+  const buy = (uid: string, item: string): Thing[] => {
+    world.shop.serve = { uid, item, phase: "sliding", since: tick - 1 };
+    step(slideTicks + 2);
+    world.shop.serve = null;
+    world.shop.bought.push({ uid, item, tick: tick - 1 });
+    step(90);
+    return world.things.list.filter((t) => t.data?.bought === uid);
+  };
+  const name = (id: string): number => { world.shop.takeOff = { thing: id, since: tick }; return tick; };
+  return { world, step, buy, name, tick: () => tick };
+};
+const topOf = (t: Thing): number => t.p[1] + kindOf(t.kind).size[1] / 2;
+const f = (p: readonly number[]) => `(${p[0].toFixed(4)}, ${p[1].toFixed(4)}, ${p[2].toFixed(4)})`;
+
+describe("zz takeoff 7: let go by a hand, after the lift", () => {
+  it("all", () => {
+    const out: string[] = [];
+    let onIt = 0; let near = 0; let asked = 0;
+    for (const item of Object.keys(BOUGHT)) for (const what of ["keys", "glass", "roll", "house_card"]) {
+      const run = (taken: boolean) => {
+        const n = night();
+        n.step(3);
+        const t = n.buy("bought.1", item)[0];
+        if (!t || t.where !== "table" || !mayTakeOff(n.world.things.list, t)) return null;
+        const g = n.world.things.list.find((x) => x.kind === what && isLetGoThing(x) && x.where === "table" && x.heldBy === null && (x.owner === "You" || what !== "roll"))!;
+        const top = topOf(t);
+        const since = taken ? n.name(t.id) : n.tick();
+        n.step(TAKE_WAY.touchTicks + 2);
+        const half0 = kindOf(g.kind).size[1] / 2;
+        hold(n.world.things, g.id, "right", { p: [t.p[0], top + 0.05, t.p[2]], q: [0, 0, 0, 1] });
+        g.p = [t.p[0], top + 0.03 + half0, t.p[2]];
+        release(n.world.things, g.id, [0, 0, 0]);
+        const rule = String(g.data.letGoRule ?? "the fall is let");
+        const ys: number[] = []; const air: boolean[] = []; let onAtLift = false; let wayAfter = false; let restAge = -1;
+        for (let i = 0; i < 300; i++) {
+          n.step(1);
+          const age = n.tick() - since;
+          const poly = footprintOf(g);
+          if (age === TAKE_WAY.liftTicks) onAtLift = !g.data.path && g.where !== "table" && gapBetween(footprintOf(t), poly) <= 0 && g.p[1] - half0 >= top - 1e-4;
+          if (age > TAKE_WAY.liftTicks && g.data.path) wayAfter = true;
+          ys.push(g.p[1]); air.push(g.where === "air" && !g.data.path);
+          if (restAge < 0 && age > TAKE_WAY.liftTicks && g.where === "table" && g.asleep) restAge = age;
+        }
+        const list = n.world.things.list;
+        const poly = footprintOf(g);
+        const under = g.p[1] - (g.data.tip === true ? kindOf(g.kind).size[0] / 2 : half0);
+        let r = 0;
+        for (const p of poly) r = Math.max(r, Math.hypot(p[0] - g.p[0], p[1] - g.p[2]));
+        const mid = [[g.p[0], g.p[2]], [g.p[0] + 1e-7, g.p[2]], [g.p[0], g.p[2] + 1e-7]] as [number, number][];
+        let least = Infinity; let who = "";
+        for (const o of list) {
+          if (!o || o === g || !hasKind(o.kind) || !standsYet(o) || isFlat(o)) continue;
+          if (under >= o.p[1] + kindOf(o.kind).size[1] / 2 - 1e-6) continue;
+          const d = isFlat(g) ? gapBetween(poly, footprintOf(o)) : gapBetween(footprintOf(o), mid) - r;
+          if (d < least) { least = d; who = o.id; }
+        }
+        // the drops of the first unbroken fall after the lift
+        const drops: number[] = [];
+        const from = TAKE_WAY.liftTicks - TAKE_WAY.touchTicks - 2;
+        let k = from;
+        while (k < ys.length && !(ys[k] < ys[k - 1] - 1e-9)) k++;
+        for (; k < ys.length && ys[k] < ys[k - 1] - 1e-12; k++) drops.push((ys[k - 1] - ys[k]) * 1000);
+        return { rule, onAtLift, wayAfter, restAge, where: g.where, path: Boolean(g.data.path), at: `(${g.p[0].toFixed(4)}, ${g.p[2].toFixed(4)})`, over: (under - supportOf(list, g)) * 1000, least: least * 1000, who, drops };
+      };
+      const p = run(false);
+      const t = run(true);
+      if (!p || !t) { out.push(`${item}, ${what}: not asked`); continue; }
+      asked++;
+      if (t.onAtLift) onIt++;
+      if (t.least < LET_GO.standClearM * 1000) near++;
+      const steps = t.drops.slice(1, -1).map((d, i) => d - t.drops[i]);
+      out.push(`${item}, ${what}: ${t.rule === p.rule ? "" : "RULES DIFFER "}${t.rule.slice(0, 60)}; on it at the lift ${t.onAtLift}; TOUCHED rest age ${t.restAge} ${t.at} ${t.where} path ${t.path}, a way after the lift ${t.wayAfter}, ${t.over.toFixed(3)} mm over what is under it, 2 mm rule least ${t.least.toFixed(2)} mm (${t.who}); drops [${t.drops.map((d) => d.toFixed(3)).join(" ")}] steps [${steps.map((d) => d.toFixed(3)).join(" ")}] | NOT TOUCHED ${p.at} least ${p.least.toFixed(2)} (${p.who})`);
+    }
+    console.log(`ZZ7 asked ${asked}, on it at the lift ${onIt}, at rest under 2 mm by the rule ${near}\n${out.join("\n")}`);
+    expect(true).toBe(true);
+  });
+});

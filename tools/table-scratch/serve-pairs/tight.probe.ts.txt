@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+import { makeWorldTake, worldAt } from "../src/capture/worldtake";
+import type { Thing } from "../src/core/world";
+import { BOUGHT, footprintOf, gapBetween, hasKind } from "../src/scenes/table";
+import { servePlacesOf } from "../src/scenes/table/bought";
+
+const TICKS = Number(process.env.ZZ_TICKS ?? 600);
+const NIGHTS = (process.env.ZZ_NIGHTS ?? "hand.draw,hand.pot,hand.showdown").split(",");
+describe("zz tight", () => {
+  it("print", () => {
+    const out: string[] = [];
+    const all: { night: string; item: string; room: number; says: string }[] = [];
+    for (const preset of NIGHTS) for (const item of Object.keys(BOUGHT)) {
+      const take = makeWorldTake({ preset, seed: 1, ticks: TICKS, script: [{ tick: 20, presses: [`shop.buy:${item}`] }] } as never);
+      const list = worldAt(take, TICKS).things.list as Thing[];
+      const mine = list.filter((x) => typeof x.data?.bought === "string");
+      if (mine.length === 0) { out.push(`${preset}, ${item}: nothing bought on the list at tick ${TICKS}`); continue; }
+      const first = servePlacesOf(item)[0];
+      const on = mine.map((x) => x.where).join("/");
+      let least = Infinity; let who = "";
+      for (const m of mine) {
+        if (m.where !== "table") continue;
+        const poly = footprintOf(m);
+        for (const g of list) {
+          if (!g || mine.includes(g) || !hasKind(g.kind) || g.where !== "table" || g.heldBy !== null) continue;
+          const d = gapBetween(poly, footprintOf(g));
+          if (d < least) { least = d; who = g.id; }
+        }
+      }
+      const at = mine[0];
+      const says = `${preset}, ${item}: ${on} at (${at.p[0].toFixed(3)}, ${at.p[2].toFixed(3)}); the list's first (${first ? `${first.at[0]}, ${first.at[1]}` : "none"}); least gap at rest to another thing ${(least * 1000).toFixed(2)} mm (${who}); moving ${mine.some((x) => !x.asleep)}`;
+      out.push(says);
+      if (on.includes("table")) all.push({ night: preset, item, room: least * 1000, says });
+    }
+    all.sort((a, b) => a.room - b.room);
+    console.log(`ZZ TIGHT\n${out.join("\n")}\nTHE TIGHTEST TEN:\n${all.slice(0, 10).map((r) => r.says).join("\n")}`);
+    expect(true).toBe(true);
+  }, 900000);
+});

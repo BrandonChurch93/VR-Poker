@@ -1,0 +1,35 @@
+
+ RUN  v4.1.12 /dev/shm/wt3
+
+stdout | tests/zz_floor.test.ts > zz floor > print
+FLOOR ON THE GAP TO THE THINGS 4 mm: 57 of 289 pairs left out; 11 first places moved
+    lighter: (0.23, 0.12) turned 30, room 46.64 -> (-0.17, 0.04) turned 90, room 36.24
+    whiskey_bottle: (0.22, 0.13) turned 0, room 32.41 -> (0.26, 0.12) turned 0, room 22.74
+    glass: (0.22, 0.13) turned 0, room 39.55 -> (-0.18, 0.07) turned 0, room 8.64
+    beer: (0.22, 0.13) turned 0, room 48.73 -> (-0.18, 0.07) turned 0, room 17.82
+    dice: (0.18, 0.09) turned 120, room 36.95 -> (-0.17, 0.05) turned 90, room 34.94
+    darts: (0.22, 0.15) turned 0, room 29.31 -> (0.25, 0.15) turned 165, room 25.17
+    ball: (0.24, 0.12) turned 0, room 38.86 -> (-0.18, 0.07) turned 0, room 17.82
+    quarters: (0.25, 0.12) turned 0, room 33.85 -> (-0.18, 0.07) turned 0, room 12.72
+    hairspray: (0.22, 0.13) turned 0, room 51.27 -> (-0.18, 0.07) turned 0, room 20.37
+    clippers: (0.22, 0.16) turned 0, room 24.31 -> (0.25, 0.16) turned 165, room 19.12
+    tonic: (0.22, 0.14) turned 75, room 52.7 -> (-0.17, 0.06) turned 90, room 16.98
+  left out:
+    after the whiskey_bottle: 6 [whiskey_bottle, peanuts, camera, firecrackers, extinguisher, clippers]
+    after the peanuts: 8 [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+    after the darts: 5 [peanuts, camera, firecrackers, extinguisher, clippers]
+    after the camera: 8 [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+    after the flare: 4 [peanuts, camera, firecrackers, extinguisher]
+    after the firecrackers: 8 [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+    after the bottle_rocket: 5 [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+    after the extinguisher: 8 [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+    after the clippers: 5 [peanuts, camera, firecrackers, extinguisher, clippers]
+
+ ✓ |unit| tests/zz_floor.test.ts (1 test) 28602ms
+     ✓ print  28600ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:34:45
+   Duration  29.53s (transform 614ms, setup 0ms, import 745ms, tests 28.60s, environment 0ms)
+

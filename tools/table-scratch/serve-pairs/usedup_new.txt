@@ -1,0 +1,125 @@
+
+ RUN  v4.1.12 /dev/shm/wt3
+
+ ✓  unit  tests/table.usedup.test.ts (2 tests) 500ms
+     ✓ a rocket in the right hand named in `gone` and in `usedUp` on one tick is let go and away after that step; a glass in the left hand named in `gone` alone stays in the hand  479ms
+ ✓  unit  tests/table.bought.test.ts (27 tests) 1462ms
+     ✓ nothing is made while Sal takes the price or reaches under; the thing is made as the slide begins  451ms
+stdout | tests/table.takeoff.test.ts > the named thing goes off the table by Sal's hand > the rows
+ROWS take-off, 21 cases:
+lighter: rest (0.230, 0.120) side 1; away at +196; longest step 34.5 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 142.3 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 34.5 mm
+whiskey_bottle: rest (0.220, 0.130) side 1; away at +196; longest step 32.8 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 80.0 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 32.8 mm
+glass: rest (0.220, 0.130) side 1; away at +196; longest step 33.8 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 134.5 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 33.8 mm
+beer: rest (0.220, 0.130) side 1; away at +196; longest step 35.1 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 80.0 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 35.1 mm
+dice: rest (0.186, 0.100) side 1; away at +196; longest step 38.9 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 176.4 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 4.3 mm at most to +155 and 0.0 mm from +156, his palm's longest step 38.9 mm
+peanuts: rest (0.220, 0.130) side 1; away at +196; longest step 30.3 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 146.2 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 30.3 mm
+darts: rest (0.200, 0.150) side 1; away at +196; longest step 39.2 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 171.0 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 6.3 mm at most to +155 and 0.0 mm from +156, his palm's longest step 39.2 mm
+ball: rest (0.240, 0.120) side 1; away at +196; longest step 35.1 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 148.5 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 35.1 mm
+quarters: rest (0.250, 0.120) side 1; away at +196; longest step 34.4 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 164.9 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.2 mm at most to +155 and 0.0 mm from +156, his palm's longest step 34.4 mm
+camera: rest (0.210, 0.130) side 1; away at +196; longest step 45.5 mm; least over a thing 215.0 mm; least over the rail 288.0 mm, its top under the felt by 123.7 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 45.5 mm
+boombox: not asked (where floor; mayTakeOff false)
+hairspray: rest (0.220, 0.130) side 1; away at +196; longest step 36.2 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 92.5 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 36.2 mm
+flare: rest (0.250, 0.160) side 1; away at +196; longest step 41.3 mm; least over a thing 215.0 mm; least over the rail 288.0 mm, its top under the felt by 152.2 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 41.3 mm
+firecrackers: rest (0.210, 0.150) side 1; away at +196; longest step 39.5 mm; least over a thing 215.0 mm; least over the rail 288.0 mm, its top under the felt by 164.1 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 2.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 39.5 mm
+bottle_rocket: rest (0.180, 0.150) side 1; away at +196; longest step 41.4 mm; least over a thing 215.0 mm; least over the rail 288.0 mm, its top under the felt by 151.2 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 41.4 mm
+extinguisher: rest (0.220, 0.130) side 1; away at +196; longest step 37.7 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 80.0 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 37.7 mm
+clippers: rest (0.220, 0.160) side 1; away at +196; longest step 40.9 mm; least over a thing 215.0 mm; least over the rail 288.0 mm, its top under the felt by 154.7 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 40.9 mm
+tonic: rest (0.220, 0.140) side 1; away at +196; longest step 34.8 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 97.0 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 34.8 mm
+lighter at (-0.2, -0.1): rest (-0.200, -0.100) side -1; away at +196; longest step 34.5 mm; least over a thing 46.0 mm; least over the rail 88.0 mm, its top under the felt by 142.3 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 34.5 mm
+glass at (-0.26, -0.16): rest (-0.260, -0.160) side -1; away at +196; longest step 33.8 mm; least over a thing 46.0 mm; least over the rail 88.0 mm, its top under the felt by 134.5 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 33.8 mm
+whiskey_bottle at (0.12, -0.24): rest (0.120, -0.240) side 1; away at +196; longest step 32.8 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 80.0 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 32.8 mm
+
+stdout | tests/table.made.test.ts > what a use of a bought thing makes > a roll cracked on the felt: nine loose quarters where the roll lay, the player's, and the roll gone on the same tick
+MEASURED, nine quarters out of a roll on the felt, 180 ticks on: 9 of 9 at rest; from the roll's middle 0.000 to 0.031 m; undersides from 0.0000 m over the felt, tops to 0.0157 m; the least gap between two at one height Infinity m
+
+stdout | tests/table.made.test.ts > what a use of a bought thing makes > a print out of the camera and one cracker off the string are made beside the camera and the string, which stay where they are
+MEASURED 180 ticks on: the print lies 0.126 m from the camera's middle, its underside 0.0000 m over the felt, at rest true; the camera has moved 0.0000 m. The cracker lies 0.123 m from the string's middle and 0.0000 m from where it was made, at rest true; the string has moved 0.0000 m.
+
+stdout | tests/table.made.test.ts > what a use of a bought thing makes > in a night the shop's own engine plays: a roll bought, served and cracked leaves loose quarters in world.things and no roll
+MEASURED in night.later: the shop named {"id":"made.1","kind":"quarter","count":9,"from":"bought.1"} on tick 601; 9 quarter(s) in world.things after, 9 in view; the roll is away
+
+ ✓  unit  tests/table.made.test.ts (6 tests) 913ms
+     ✓ a roll cracked on the felt: nine loose quarters where the roll lay, the player's, and the roll gone on the same tick  377ms
+     ✓ in a night the shop's own engine plays: a roll bought, served and cracked leaves loose quarters in world.things and no roll  492ms
+stdout | tests/table.takeoff.test.ts > what comes down on the thing Sal has touched, before he lifts it (B1428, 2 e) > the rows
+ROWS let go over the touched thing, 70:
+lighter, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+lighter, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.200, 0.070) 0.000 mm over what is under it
+lighter, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+lighter, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+whiskey_bottle, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+whiskey_bottle, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.200, 0.030) 0.000 mm over what is under it
+whiskey_bottle, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+whiskey_bottle, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+glass, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+glass, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.250, 0.040) 0.000 mm over what is under it
+glass, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+glass, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+beer, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+beer, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.170, 0.060) 0.000 mm over what is under it
+beer, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+beer, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+dice, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+dice, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.210, 0.160) 0.000 mm over what is under it
+dice, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+dice, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+peanuts, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+peanuts, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.210, 0.250) 0.000 mm over what is under it
+peanuts, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+peanuts, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+darts, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+darts, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.160, 0.260) 0.000 mm over what is under it
+darts, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+darts, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+ball, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+ball, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.170, 0.070) 0.000 mm over what is under it
+ball, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+ball, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+quarters, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+quarters, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.160, 0.090) 0.000 mm over what is under it
+quarters, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+quarters, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+camera, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+camera, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.430, 0.190) 0.000 mm over what is under it
+camera, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+camera, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+boombox: not asked
+hairspray, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+hairspray, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.250, 0.050) 0.000 mm over what is under it
+hairspray, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+hairspray, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+flare, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+flare, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.180, 0.180) 0.000 mm over what is under it
+flare, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+flare, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+firecrackers, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+firecrackers, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.430, 0.190) 0.000 mm over what is under it
+firecrackers, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+firecrackers, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+bottle_rocket, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+bottle_rocket, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.260, 0.120) 0.000 mm over what is under it
+bottle_rocket, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+bottle_rocket, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+extinguisher, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+extinguisher, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.200, 0.250) 0.000 mm over what is under it
+extinguisher, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+extinguisher, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+clippers, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+clippers, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.160, 0.290) 0.000 mm over what is under it
+clippers, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+clippers, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+tonic, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+tonic, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.180, 0.220) 0.000 mm over what is under it
+tonic, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+tonic, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+flat: a stack dropped 10 mm over the touched card: least 0.000 mm under/over its top before the lift, 0.000 mm at the lift; 0.000 mm over the felt at the end
+
+ ✓  unit  tests/table.takeoff.test.ts (49 tests) 6344ms
+     ✓ yes for a bought thing at rest within Sal's reach; no for the rest; it writes nothing  554ms
+     ✓ lighter: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  323ms
+
+ Test Files  4 passed (4)
+      Tests  84 passed (84)
+   Start at  22:45:36
+   Duration  7.49s (transform 3.61s, setup 0ms, import 4.71s, tests 9.22s, environment 0ms)
+

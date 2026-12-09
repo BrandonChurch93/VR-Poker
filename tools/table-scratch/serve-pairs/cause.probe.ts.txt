@@ -1,0 +1,101 @@
+import { describe, it } from "vitest";
+import { config } from "../src/core/config";
+import { emptyWorld } from "../src/core/world";
+import { BOUGHT, LANDING, SAL_REACH, TABLE, insideReach, orderKind, serveCarry, servePalm, servePlacesOf, serveSide, serveStart, setPictureT, shapeAt, type Flat } from "../src/scenes/table";
+import { arcOver, blockersOf, comeDownOf, gapBetween, hullOf, landingFor } from "../src/scenes/table/landing";
+
+// The pairs left out on T's table (tests/table.serve.pairs.test.ts), each by its cause. No bar.
+describe("zz cause", () => {
+  it("print", () => {
+    const world = emptyWorld(config, config.seed);
+    setPictureT(world.things);
+    const onT = world.things.list;
+    const items = Object.keys(BOUGHT).filter((item) => orderKind(item) && servePlacesOf(item).length > 0);
+    const least = LANDING.clearLeastM - 1e-12;
+    const all = blockersOf(onT, true);
+    const way = all.filter((b) => !b.what.endsWith("hand at rest"));
+    const hyp = (a: number, b: number) => Math.sqrt(a * a + b * b);
+    interface Cand { at: Flat; yaw: number; deg: number; poly: Flat[]; swept: Flat[]; short: number; sweptGap: number; sweptWho: string; arc: number | null }
+    const g = LANDING.fineGridM;
+    const n = Math.ceil(TABLE.feltRadius / g);
+    const restClear = new Map<string, Cand[]>();
+    const candsOf = (y: string): Cand[] => {
+      let got = restClear.get(y);
+      if (got) return got;
+      got = [];
+      const yk = orderKind(y)!;
+      const turns = yk.shape === "disc" ? [0] : LANDING.turnsDegrees;
+      for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) {
+        const at: Flat = [i * g, j * g];
+        if (!insideReach(at)) continue;
+        for (const deg of turns) {
+          const yaw = (deg * Math.PI) / 180;
+          const poly = shapeAt(yk, at[0], at[1], yaw);
+          let gap = Infinity;
+          for (const p of poly) gap = Math.min(gap, insideReach(p) ? TABLE.feltRadius - hyp(p[0], p[1]) : 0);
+          if (gap <= least) continue;
+          for (const b of all) { gap = Math.min(gap, gapBetween(poly, b.poly)); if (gap <= least) break; }
+          if (gap <= least) continue;
+          const side = serveSide(at[0]);
+          const from = serveStart(yk, side);
+          const down = comeDownOf(from, at);
+          const palm = servePalm(yk, side, down, yaw);
+          const short = Math.max(palm.far - SAL_REACH.palmM, palm.middle - SAL_REACH.fingertipM);
+          const swept = hullOf([...shapeAt(yk, down[0], down[1], yaw), ...poly]);
+          let sweptGap = Infinity;
+          let sweptWho = "";
+          for (const b of way) { const d = gapBetween(swept, b.poly); if (d < sweptGap) { sweptGap = d; sweptWho = b.what; } }
+          got.push({ at, yaw, deg, poly, swept, short, sweptGap, sweptWho, arc: null });
+        }
+      }
+      restClear.set(y, got);
+      return got;
+    };
+    const out: string[] = [];
+    const tally = new Map<string, number>();
+    let left = 0;
+    for (const x of items) {
+      const xk = orderKind(x)!;
+      const first = servePlacesOf(x)[0];
+      const sx = shapeAt(xk, first.at[0], first.at[1], first.yaw);
+      for (const y of items) {
+        const yk = orderKind(y)!;
+        if (landingFor(onT, yk, serveCarry(yk), [sx]).on === "felt") continue;
+        left++;
+        const rest = candsOf(y).filter((c) => gapBetween(c.poly, sx) > least);
+        let cause: string;
+        let says = "";
+        if (rest.length === 0) {
+          cause = "the felt full";
+          says = `no place where it rests ${LANDING.clearLeastM * 1000} mm clear (of ${candsOf(y).length} without the ${x})`;
+        } else {
+          const reach = rest.filter((c) => c.short <= 0);
+          if (reach.length === 0) {
+            const best = rest.reduce((a, b) => (b.short < a.short ? b : a));
+            cause = "no place inside Sal's reach";
+            says = `${rest.length} places where it rests clear, none he reaches; the nearest (${best.at[0].toFixed(2)}, ${best.at[1].toFixed(2)}) turned ${best.deg} is ${(best.short * 1000).toFixed(1)} mm past his reach`;
+          } else {
+            const open = reach.filter((c) => c.sweptGap > least && gapBetween(c.swept, sx) > least);
+            if (open.length === 0) {
+              const best = reach.reduce((a, b) => (Math.min(b.sweptGap, gapBetween(b.swept, sx)) > Math.min(a.sweptGap, gapBetween(a.swept, sx)) ? b : a));
+              const gx = gapBetween(best.swept, sx);
+              cause = "its last stretch not clear";
+              says = `${rest.length} rest clear, ${reach.length} of them he reaches, none with a clear last stretch; the best (${best.at[0].toFixed(2)}, ${best.at[1].toFixed(2)}) turned ${best.deg} sweeps ${(Math.min(best.sweptGap, gx) * 1000).toFixed(1)} mm from ${gx < best.sweptGap ? `the ${x}` : best.sweptWho}`;
+            } else {
+              let ok = 0;
+              for (const c of open) {
+                if (c.arc === null) c.arc = arcOver(onT, yk, serveStart(yk, serveSide(c.at[0])), comeDownOf(serveStart(yk, serveSide(c.at[0])), c.at), new Set(), c.yaw);
+                if (c.arc <= LANDING.arcMostM) ok++;
+              }
+              cause = ok === 0 ? "a thing in the way that it is not lifted over" : "NOT EXPLAINED";
+              says = `${rest.length} rest clear, ${reach.length} he reaches, ${open.length} with a clear last stretch, ${ok} with an arc allowed`;
+            }
+          }
+        }
+        tally.set(cause, (tally.get(cause) ?? 0) + 1);
+        out.push(`  ${x} then ${y}: ${cause}; ${says}`);
+      }
+    }
+    console.log(`  PAIRS LEFT OUT BY CAUSE: ${left} in all; ${[...tally.entries()].map(([c, k]) => `${c} ${k}`).join("; ")}\n${out.join("\n")}`);
+  }, 900000);
+});

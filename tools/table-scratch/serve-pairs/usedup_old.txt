@@ -1,0 +1,31 @@
+
+ RUN  v4.1.12 /dev/shm/wt3
+
+ ❯  unit  tests/table.usedup.test.ts (2 tests | 1 failed) 303ms
+     × a rocket in the right hand named in `gone` and in `usedUp` on one tick is let go and away after that step; a glass in the left hand named in `gone` alone stays in the hand 295ms
+     ✓ the word alone takes nothing: a rocket in the hand named in `usedUp` and not in `gone` stays in the hand; a word that is no list, or names no thing of the world, changes nothing 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/table.usedup.test.ts > a thing the shop says is used up (world.shop.usedUp) > a rocket in the right hand named in `gone` and in `usedUp` on one tick is let go and away after that step; a glass in the left hand named in `gone` alone stays in the hand
+AssertionError: the rocket: expected 'hand' to be 'away' // Object.is equality
+
+Expected: "away"
+Received: "hand"
+
+ ❯ tests/table.usedup.test.ts:58:40
+     56|     expect(glass.where, "the glass").toBe("hand");
+     57|     expect(glass.heldBy, "the glass").toBe("left");
+     58|     expect(rocket.where, "the rocket").toBe("away");
+       |                                        ^
+     59|     expect(rocket.heldBy, "the rocket").toBe(null);
+     60|     // It stays away on the ticks after, when the word is absent again.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  22:45:14
+   Duration  1.56s (transform 880ms, setup 0ms, import 1.07s, tests 303ms, environment 0ms)
+

@@ -1,0 +1,34 @@
+import { describe, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { config } from "../src/core/config";
+import { emptyWorld } from "../src/core/world";
+import { landingFor, orderKind, serveCarry, setPictureT, shapeAt } from "../src/scenes/table";
+import { makeServeFile } from "../src/scenes/table/serve-list";
+
+describe("zz floor", () => {
+  it("print", () => {
+    const before = JSON.parse(readFileSync("/tmp/draft/m37/serve-places.before-trial.json", "utf8")).places as Record<string, number[][]>;
+    const file = makeServeFile().places;
+    const world = emptyWorld(config, config.seed);
+    setPictureT(world.things);
+    const onT = world.things.list;
+    const items = Object.keys(file).filter((item) => orderKind(item) && file[item].length > 0);
+    let left = 0, pairs = 0;
+    const rows: string[] = [];
+    for (const x of items) {
+      const xk = orderKind(x)!;
+      const f = file[x][0];
+      const standing = [shapeAt(xk, f[0], f[1], (f[2] * Math.PI) / 180)];
+      const none: string[] = [];
+      for (const y of items) {
+        pairs++;
+        const yk = orderKind(y)!;
+        if (landingFor(onT, yk, serveCarry(yk), standing).on !== "felt") none.push(y);
+      }
+      left += none.length;
+      if (none.length) rows.push(`    after the ${x}: ${none.length} [${none.join(", ")}]`);
+    }
+    const moved = items.filter((x) => JSON.stringify(before[x][0].slice(0, 3)) !== JSON.stringify(file[x][0].slice(0, 3)));
+    console.log(`FLOOR ${process.env.ZZ_FLOOR ?? 0} mm: ${left} of ${pairs} pairs left out; ${moved.length} first places moved\n${moved.map((x) => `    ${x}: (${before[x][0][0]}, ${before[x][0][1]}) turned ${before[x][0][2]}, room ${before[x][0][3]} -> (${file[x][0][0]}, ${file[x][0][1]}) turned ${file[x][0][2]}, room ${file[x][0][3]}`).join("\n")}\n  left out:\n${rows.join("\n")}`);
+  }, 600000);
+});

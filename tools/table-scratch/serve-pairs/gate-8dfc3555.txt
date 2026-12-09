@@ -1,0 +1,143 @@
+G start 15:50:10 load 1.08 head 8dfc3555e26716ffd3751cce187508f5b9676de3
+G end 16:02:19 load 3.95
+tsc start 16:02:20 load 3.88 head 151d25abdf2f85615ad0f9c331fd17ab80d01218
+tsc lines 0 end 16:02:25
+Mserve start 16:02:25 load 3.65 head 151d25abdf2f85615ad0f9c331fd17ab80d01218
+Mserve end 16:02:54 load 3.62
+dealjoin start 16:02:54 load 3.62 head 151d25abdf2f85615ad0f9c331fd17ab80d01218
+dealjoin end 16:04:21 load 3.00
+economy start 16:04:21 load 3.00 head 151d25abdf2f85615ad0f9c331fd17ab80d01218
+economy end 16:06:00 load 1.83
+playthrough start 16:06:00 load 1.68 head 151d25abdf2f85615ad0f9c331fd17ab80d01218
+playthrough end 16:07:12 load 1.51
+== G
+ ❯  unit  tests/table.serve.places.test.ts (56 tests | 11 failed) 28445ms
+     × lighter: on T's table the first place is the place the whole search finds 31ms
+     × whiskey_bottle: on T's table the first place is the place the whole search finds 7ms
+     × glass: on T's table the first place is the place the whole search finds 7ms
+     × beer: on T's table the first place is the place the whole search finds 9ms
+     × dice: on T's table the first place is the place the whole search finds 32ms
+     × darts: on T's table the first place is the place the whole search finds 12ms
+     × ball: on T's table the first place is the place the whole search finds 7ms
+     × quarters: on T's table the first place is the place the whole search finds 10ms
+     × hairspray: on T's table the first place is the place the whole search finds 17ms
+     × clippers: on T's table the first place is the place the whole search finds 12ms
+     × tonic: on T's table the first place is the place the whole search finds 12ms
+ ❯  unit  tests/table.mousepress.test.ts (1 test | 1 failed) 9702ms
+     × night.later, seed 1987, each of the player's fifteen stacks pressed in turn and the button kept down: before a hand holds a stack of that pile no thing but the stack it takes lies more than 1 mm from where the night with no press has it (that stack no more than 10 mm), and a hand holds one within 300 ticks; from the hold to 300 ticks after the button no thing outside a hand lies more than 1 mm off in the table's plane and none lies on its side 9700ms
+  PAIRS LEFT OUT on T's table: 52 of 289 ordered pairs of 17 orders
+ ❯  unit  tests/table.serve.pairs.test.ts (1 test | 1 failed) 3343ms
+     × of the ordered pairs of the orders that have a felt place alone, none leaves the second without a felt place by the search 3341ms
+ ❯  unit  tests/table.serve.promises.test.ts (140 tests | 1 failed) 1475ms
+     × a place whose come-down his palm does not reach is not taken: with a shorter arm the search lands a thing nearer him or sends it by the floor 64ms
+ ❯  unit  tests/table.throwman.test.ts (40 tests | 4 failed) 52436ms
+     × lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of him on no more than 8 ticks, and in the hand at the end where the hand's place is clear 122ms
+     × the camera's whole box, its width and depth as well as its height: lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m past, no place of the box is in his head and none in his post under his shoulders on any tick 129ms
+     × on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick 1854ms
+     × on the night's own tick, with his head as the world says it (nothing said by hand): the fan carried through Vince's post under his shoulders, through his seat's axis at 0.9 and 1.0 m, at 20 and 40 mm a tick and 0.35 m past, goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick 3413ms
+  ON THE FELT at tick 1200: the rocket alone 9 of 10; the rocket after the flare 6 of 10; the flare after the rocket 6 of 10 (printed, not asked)
+ ❯  unit  tests/table.rocketflare.test.ts (1 test | 1 failed) 58514ms
+     × ten of the shop's nights (seed 1 of his nine presets, and hand.showdown seed 5), the flare bought on tick 20 and the rocket on tick 40: at tick 1200 the rocket lies on the felt on every night where the rocket bought alone does; the reverse order printed 58512ms
+ ❯  unit  tests/table.takeoff.test.ts (49 tests | 2 failed) 6630ms
+     × dice: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 68ms
+     × the rows 2ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 21 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: stack.You.0: before the hold, the farthest another thing (stack.You.10) lay from its place in the night with no press, metres: expected 0.11358192366459338 to be less than or equal to 0.001
+ ❯ tests/table.mousepress.test.ts:154:165
+AssertionError: hand.draw seed 1: where the rocket bought after the flare lies at tick 1200 (alone: the felt): expected 'floor' to be 'felt' // Object.is equality
+ ❯ tests/table.rocketflare.test.ts:75:161
+AssertionError: ordered pairs whose second finds no felt place: expected 52 to be +0 // Object.is equality
+ ❯ tests/table.serve.pairs.test.ts:40:68
+     38|     console.log(`  PAIRS LEFT OUT on T's table: ${left} of ${pairs} or…
+AssertionError: expected [ -0.17, 0.04 ] to deeply equal [ 0.23, 0.12 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ 0.26, 0.12 ] to deeply equal [ 0.22, 0.13 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ -0.18, 0.07 ] to deeply equal [ 0.22, 0.13 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ -0.17, 0.05 ] to deeply equal [ 0.18, 0.09 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ -0.18, 0.04 ] to deeply equal [ 0.22, 0.15 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ -0.18, 0.07 ] to deeply equal [ 0.24, 0.12 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ -0.18, 0.07 ] to deeply equal [ 0.25, 0.12 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ 0.25, 0.16 ] to deeply equal [ 0.22, 0.16 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ -0.17, 0.06 ] to deeply equal [ 0.22, 0.14 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ 0.22, 0.13 ] to deeply equal [ -0.18, 0.07 ]
+ ❯ tests/table.serve.promises.test.ts:206:53
+AssertionError: dice, keys: off the way it goes over the thing not touched, mm: expected 283.8203383674555 to be +0 // Object.is equality
+ ❯ tests/table.takeoff.test.ts:302:93
+AssertionError: expected 65 to be greater than or equal to 68
+ ❯ tests/table.takeoff.test.ts:348:65
+AssertionError: leaning, through his seat's axis at 1.1 m, 20 mm a tick: ticks behind: expected 22 to be less than or equal to 20
+ ❯ tests/table.throwman.test.ts:718:49
+AssertionError: upright, through his seat's axis at 1.1 m, 20 mm a tick: ticks with a place of the box in his post under his shoulders: expected 32 to be +0 // Object.is equality
+ ❯ tests/table.throwman.test.ts:742:101
+AssertionError: 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.06756079615767711 to be less than or equal to 0.05
+ ❯ tests/table.throwman.test.ts:1092:75
+AssertionError: through his seat's axis at 0.9 m, 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.058683066044622 to be less than or equal to 0.05
+ ❯ tests/table.throwman.test.ts:1117:75
+ Test Files  7 failed | 77 passed (84)
+      Tests  21 failed | 997 passed | 1 expected fail (1019)
+   Duration  728.79s (transform 11.35s, setup 0ms, import 59.72s, tests 2067.34s, environment 9ms)
+== Mserve
+  PAIRS LEFT OUT on T's table: 52 of 289 ordered pairs of 17 orders
+ ❯  unit  tests/table.serve.pairs.test.ts (1 test | 1 failed) 3648ms
+     × of the ordered pairs of the orders that have a felt place alone, none leaves the second without a felt place by the search 3646ms
+ ❯  unit  tests/table.serve.promises.test.ts (140 tests | 1 failed) 1591ms
+     × a place whose come-down his palm does not reach is not taken: with a shorter arm the search lands a thing nearer him or sends it by the floor 40ms
+ ❯  unit  tests/table.serve.places.test.ts (56 tests | 11 failed) 26720ms
+     × lighter: on T's table the first place is the place the whole search finds 25ms
+     × whiskey_bottle: on T's table the first place is the place the whole search finds 8ms
+     × glass: on T's table the first place is the place the whole search finds 6ms
+     × beer: on T's table the first place is the place the whole search finds 6ms
+     × dice: on T's table the first place is the place the whole search finds 31ms
+     × darts: on T's table the first place is the place the whole search finds 11ms
+     × ball: on T's table the first place is the place the whole search finds 7ms
+     × quarters: on T's table the first place is the place the whole search finds 10ms
+     × hairspray: on T's table the first place is the place the whole search finds 6ms
+     × clippers: on T's table the first place is the place the whole search finds 7ms
+     × tonic: on T's table the first place is the place the whole search finds 14ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: ordered pairs whose second finds no felt place: expected 52 to be +0 // Object.is equality
+ ❯ tests/table.serve.pairs.test.ts:40:68
+     38|     console.log(`  PAIRS LEFT OUT on T's table: ${left} of ${pairs} or…
+AssertionError: expected [ -0.17, 0.04 ] to deeply equal [ 0.23, 0.12 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ 0.26, 0.12 ] to deeply equal [ 0.22, 0.13 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ -0.18, 0.07 ] to deeply equal [ 0.22, 0.13 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ -0.17, 0.05 ] to deeply equal [ 0.18, 0.09 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ -0.18, 0.04 ] to deeply equal [ 0.22, 0.15 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ -0.18, 0.07 ] to deeply equal [ 0.24, 0.12 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ -0.18, 0.07 ] to deeply equal [ 0.25, 0.12 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ 0.25, 0.16 ] to deeply equal [ 0.22, 0.16 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ -0.17, 0.06 ] to deeply equal [ 0.22, 0.14 ]
+ ❯ tests/table.serve.places.test.ts:86:48
+AssertionError: expected [ 0.22, 0.13 ] to deeply equal [ -0.18, 0.07 ]
+ ❯ tests/table.serve.promises.test.ts:206:53
+ Test Files  3 failed | 2 passed (5)
+      Tests  13 failed | 190 passed (203)
+   Duration  27.75s (transform 3.85s, setup 0ms, import 16.15s, tests 40.35s, environment 0ms)
+== dealjoin
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  86.23s (transform 1.82s, setup 0ms, import 2.34s, tests 83.67s, environment 0ms)
+== economy
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Duration  97.35s (transform 2.85s, setup 0ms, import 3.55s, tests 93.56s, environment 0ms)
+== playthrough
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Duration  71.50s (transform 1.95s, setup 0ms, import 2.48s, tests 68.81s, environment 0ms)

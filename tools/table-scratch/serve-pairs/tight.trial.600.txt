@@ -1,0 +1,79 @@
+
+ RUN  v4.1.12 /dev/shm/wt3
+
+stdout | tests/zz_tight.test.ts > zz tight > print
+ZZ TIGHT
+hand.draw, lighter: table at (-0.170, 0.040); the list's first (-0.17, 0.04); least gap at rest to another thing 38.97 mm (ashtray); moving false
+hand.draw, whiskey_bottle: table at (0.220, 0.130); the list's first (0.26, 0.12); least gap at rest to another thing 35.09 mm (dice.1); moving false
+hand.draw, glass: table at (-0.180, 0.070); the list's first (-0.18, 0.07); least gap at rest to another thing 7.31 mm (ashtray); moving false
+hand.draw, beer: table at (-0.180, 0.070); the list's first (-0.18, 0.07); least gap at rest to another thing 16.31 mm (ashtray); moving false
+hand.draw, dice: table/table at (-0.170, 0.062); the list's first (-0.17, 0.05); least gap at rest to another thing 42.80 mm (ashtray); moving false
+hand.draw, peanuts: table at (0.210, 0.140); the list's first (0.22, 0.13); least gap at rest to another thing 5.33 mm (dice.1); moving false
+hand.draw, darts: table/table/table at (-0.200, 0.040); the list's first (-0.18, 0.04); least gap at rest to another thing 2.01 mm (ashtray); moving false
+hand.draw, ball: table at (-0.180, 0.070); the list's first (-0.18, 0.07); least gap at rest to another thing 16.31 mm (ashtray); moving false
+hand.draw, quarters: table at (-0.180, 0.070); the list's first (-0.18, 0.07); least gap at rest to another thing 11.31 mm (ashtray); moving false
+hand.draw, camera: table at (0.210, 0.150); the list's first (0.21, 0.13); least gap at rest to another thing 8.75 mm (dice.1); moving false
+hand.draw, boombox: floor at (0.352, 0.860); the list's first (none); least gap at rest to another thing Infinity mm (); moving false
+hand.draw, hairspray: table at (-0.180, 0.070); the list's first (-0.18, 0.07); least gap at rest to another thing 18.81 mm (ashtray); moving false
+hand.draw, flare: table at (0.200, 0.160); the list's first (0.25, 0.16); least gap at rest to another thing 32.69 mm (glass.You); moving false
+hand.draw, firecrackers: table at (0.210, 0.150); the list's first (0.21, 0.15); least gap at rest to another thing 24.25 mm (dice.1); moving false
+hand.draw, bottle_rocket: table at (0.180, 0.150); the list's first (0.18, 0.15); least gap at rest to another thing 13.98 mm (glass.You); moving false
+hand.draw, extinguisher: table at (0.220, 0.150); the list's first (0.22, 0.13); least gap at rest to another thing 6.02 mm (whiskey_bottle); moving false
+hand.draw, clippers: table at (0.220, 0.160); the list's first (0.25, 0.16); least gap at rest to another thing 29.10 mm (whiskey_bottle); moving false
+hand.draw, tonic: table at (-0.170, 0.060); the list's first (-0.17, 0.06); least gap at rest to another thing 19.65 mm (ashtray); moving false
+hand.pot, lighter: table at (-0.170, 0.040); the list's first (-0.17, 0.04); least gap at rest to another thing 38.97 mm (ashtray); moving false
+hand.pot, whiskey_bottle: table at (0.220, 0.130); the list's first (0.26, 0.12); least gap at rest to another thing 35.09 mm (dice.1); moving false
+hand.pot, glass: table at (-0.180, 0.070); the list's first (-0.18, 0.07); least gap at rest to another thing 7.31 mm (ashtray); moving false
+hand.pot, beer: table at (-0.180, 0.070); the list's first (-0.18, 0.07); least gap at rest to another thing 16.31 mm (ashtray); moving false
+hand.pot, dice: table/table at (-0.170, 0.062); the list's first (-0.17, 0.05); least gap at rest to another thing 42.80 mm (ashtray); moving false
+hand.pot, peanuts: table at (0.210, 0.140); the list's first (0.22, 0.13); least gap at rest to another thing 5.33 mm (dice.1); moving false
+hand.pot, darts: table/table/table at (0.200, 0.150); the list's first (-0.18, 0.04); least gap at rest to another thing 35.10 mm (whiskey_bottle); moving false
+hand.pot, ball: table at (-0.180, 0.070); the list's first (-0.18, 0.07); least gap at rest to another thing 16.31 mm (ashtray); moving false
+hand.pot, quarters: table at (0.250, 0.120); the list's first (-0.18, 0.07); least gap at rest to another thing 28.44 mm (whiskey_bottle); moving false
+hand.pot, camera: table at (0.210, 0.150); the list's first (0.21, 0.13); least gap at rest to another thing 8.75 mm (dice.1); moving false
+hand.pot, boombox: floor at (0.352, 0.860); the list's first (none); least gap at rest to another thing Infinity mm (); moving false
+hand.pot, hairspray: table at (-0.180, 0.070); the list's first (-0.18, 0.07); least gap at rest to another thing 18.81 mm (ashtray); moving false
+hand.pot, flare: table at (0.200, 0.160); the list's first (0.25, 0.16); least gap at rest to another thing 32.69 mm (glass.You); moving false
+hand.pot, firecrackers: table at (0.210, 0.150); the list's first (0.21, 0.15); least gap at rest to another thing 24.25 mm (dice.1); moving false
+hand.pot, bottle_rocket: table at (0.180, 0.150); the list's first (0.18, 0.15); least gap at rest to another thing 13.98 mm (glass.You); moving false
+hand.pot, extinguisher: table at (0.220, 0.150); the list's first (0.22, 0.13); least gap at rest to another thing 6.02 mm (whiskey_bottle); moving false
+hand.pot, clippers: table at (0.220, 0.160); the list's first (0.25, 0.16); least gap at rest to another thing 29.10 mm (whiskey_bottle); moving false
+hand.pot, tonic: table at (-0.170, 0.060); the list's first (-0.17, 0.06); least gap at rest to another thing 19.65 mm (ashtray); moving false
+hand.showdown, lighter: table at (-0.170, 0.040); the list's first (-0.17, 0.04); least gap at rest to another thing 38.97 mm (ashtray); moving false
+hand.showdown, whiskey_bottle: table at (0.220, 0.130); the list's first (0.26, 0.12); least gap at rest to another thing 35.09 mm (dice.1); moving false
+hand.showdown, glass: table at (-0.180, 0.070); the list's first (-0.18, 0.07); least gap at rest to another thing 7.31 mm (ashtray); moving false
+hand.showdown, beer: table at (-0.180, 0.070); the list's first (-0.18, 0.07); least gap at rest to another thing 16.31 mm (ashtray); moving false
+hand.showdown, dice: table/table at (-0.170, 0.062); the list's first (-0.17, 0.05); least gap at rest to another thing 42.80 mm (ashtray); moving false
+hand.showdown, peanuts: table at (0.210, 0.140); the list's first (0.22, 0.13); least gap at rest to another thing 5.33 mm (dice.1); moving false
+hand.showdown, darts: table/table/table at (-0.200, 0.040); the list's first (-0.18, 0.04); least gap at rest to another thing 2.01 mm (ashtray); moving false
+hand.showdown, ball: table at (-0.180, 0.070); the list's first (-0.18, 0.07); least gap at rest to another thing 16.31 mm (ashtray); moving false
+hand.showdown, quarters: table at (-0.180, 0.070); the list's first (-0.18, 0.07); least gap at rest to another thing 11.31 mm (ashtray); moving false
+hand.showdown, camera: table at (0.210, 0.150); the list's first (0.21, 0.13); least gap at rest to another thing 8.75 mm (dice.1); moving false
+hand.showdown, boombox: floor at (0.352, 0.860); the list's first (none); least gap at rest to another thing Infinity mm (); moving false
+hand.showdown, hairspray: table at (-0.180, 0.070); the list's first (-0.18, 0.07); least gap at rest to another thing 18.81 mm (ashtray); moving false
+hand.showdown, flare: table at (0.200, 0.160); the list's first (0.25, 0.16); least gap at rest to another thing 32.69 mm (glass.You); moving false
+hand.showdown, firecrackers: table at (0.210, 0.150); the list's first (0.21, 0.15); least gap at rest to another thing 24.25 mm (dice.1); moving false
+hand.showdown, bottle_rocket: table at (0.180, 0.150); the list's first (0.18, 0.15); least gap at rest to another thing 13.98 mm (glass.You); moving false
+hand.showdown, extinguisher: table at (0.220, 0.150); the list's first (0.22, 0.13); least gap at rest to another thing 6.02 mm (whiskey_bottle); moving false
+hand.showdown, clippers: table at (0.220, 0.160); the list's first (0.25, 0.16); least gap at rest to another thing 29.10 mm (whiskey_bottle); moving false
+hand.showdown, tonic: table at (-0.170, 0.060); the list's first (-0.17, 0.06); least gap at rest to another thing 19.65 mm (ashtray); moving false
+THE TIGHTEST TEN:
+hand.draw, darts: table/table/table at (-0.200, 0.040); the list's first (-0.18, 0.04); least gap at rest to another thing 2.01 mm (ashtray); moving false
+hand.showdown, darts: table/table/table at (-0.200, 0.040); the list's first (-0.18, 0.04); least gap at rest to another thing 2.01 mm (ashtray); moving false
+hand.draw, peanuts: table at (0.210, 0.140); the list's first (0.22, 0.13); least gap at rest to another thing 5.33 mm (dice.1); moving false
+hand.pot, peanuts: table at (0.210, 0.140); the list's first (0.22, 0.13); least gap at rest to another thing 5.33 mm (dice.1); moving false
+hand.showdown, peanuts: table at (0.210, 0.140); the list's first (0.22, 0.13); least gap at rest to another thing 5.33 mm (dice.1); moving false
+hand.draw, extinguisher: table at (0.220, 0.150); the list's first (0.22, 0.13); least gap at rest to another thing 6.02 mm (whiskey_bottle); moving false
+hand.pot, extinguisher: table at (0.220, 0.150); the list's first (0.22, 0.13); least gap at rest to another thing 6.02 mm (whiskey_bottle); moving false
+hand.showdown, extinguisher: table at (0.220, 0.150); the list's first (0.22, 0.13); least gap at rest to another thing 6.02 mm (whiskey_bottle); moving false
+hand.draw, glass: table at (-0.180, 0.070); the list's first (-0.18, 0.07); least gap at rest to another thing 7.31 mm (ashtray); moving false
+hand.pot, glass: table at (-0.180, 0.070); the list's first (-0.18, 0.07); least gap at rest to another thing 7.31 mm (ashtray); moving false
+
+ ✓ |unit| tests/zz_tight.test.ts (1 test) 86016ms
+     ✓ print  86013ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:30:17
+   Duration  88.68s (transform 1.93s, setup 0ms, import 2.46s, tests 86.02s, environment 0ms)
+

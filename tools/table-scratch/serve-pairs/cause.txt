@@ -1,0 +1,66 @@
+
+ RUN  v4.1.12 /dev/shm/wt3
+
+stdout | tests/zz_cause.test.ts > zz cause > print
+  PAIRS LEFT OUT BY CAUSE: 52 in all; its last stretch not clear 24; no place inside Sal's reach 2; the felt full 22; a thing in the way that it is not lifted over 4
+  whiskey_bottle then whiskey_bottle: its last stretch not clear; 118 rest clear, 54 of them he reaches, none with a clear last stretch; the best (0.17, 0.09) turned 0 sweeps 2.0 mm from the pot's disc
+  whiskey_bottle then peanuts: no place inside Sal's reach; 10 places where it rests clear, none he reaches; the nearest (0.19, 0.21) turned 0 is 58.4 mm past his reach
+  whiskey_bottle then camera: the felt full; no place where it rests 2 mm clear (of 362 without the whiskey_bottle)
+  whiskey_bottle then firecrackers: its last stretch not clear; 28 rest clear, 14 of them he reaches, none with a clear last stretch; the best (-0.21, 0.06) turned 135 sweeps 0.0 mm from roll.Vince.0
+  whiskey_bottle then extinguisher: no place inside Sal's reach; 9 places where it rests clear, none he reaches; the nearest (0.19, 0.21) turned 0 is 39.7 mm past his reach
+  whiskey_bottle then clippers: its last stretch not clear; 65 rest clear, 47 of them he reaches, none with a clear last stretch; the best (0.22, 0.02) turned 90 sweeps 0.0 mm from Donnie's card place 2
+  peanuts then whiskey_bottle: its last stretch not clear; 57 rest clear, 32 of them he reaches, none with a clear last stretch; the best (-0.19, 0.02) turned 0 sweeps 0.0 mm from Vince's card place 0
+  peanuts then peanuts: the felt full; no place where it rests 2 mm clear (of 76 without the peanuts)
+  peanuts then camera: the felt full; no place where it rests 2 mm clear (of 362 without the peanuts)
+  peanuts then flare: a thing in the way that it is not lifted over; 131 rest clear, 84 he reaches, 14 with a clear last stretch, 0 with an arc allowed
+  peanuts then firecrackers: its last stretch not clear; 10 rest clear, 10 of them he reaches, none with a clear last stretch; the best (-0.21, 0.06) turned 135 sweeps 0.0 mm from roll.Vince.0
+  peanuts then bottle_rocket: its last stretch not clear; 18 rest clear, 12 of them he reaches, none with a clear last stretch; the best (-0.24, 0.10) turned 60 sweeps 0.0 mm from stack.Vince.1
+  peanuts then extinguisher: the felt full; no place where it rests 2 mm clear (of 75 without the peanuts)
+  peanuts then clippers: its last stretch not clear; 50 rest clear, 44 of them he reaches, none with a clear last stretch; the best (0.22, 0.02) turned 90 sweeps 0.0 mm from Donnie's card place 2
+  camera then whiskey_bottle: its last stretch not clear; 48 rest clear, 31 of them he reaches, none with a clear last stretch; the best (-0.19, 0.02) turned 0 sweeps 0.0 mm from Vince's card place 0
+  camera then peanuts: the felt full; no place where it rests 2 mm clear (of 76 without the camera)
+  camera then camera: the felt full; no place where it rests 2 mm clear (of 362 without the camera)
+  camera then flare: a thing in the way that it is not lifted over; 113 rest clear, 84 he reaches, 14 with a clear last stretch, 0 with an arc allowed
+  camera then firecrackers: its last stretch not clear; 10 rest clear, 10 of them he reaches, none with a clear last stretch; the best (-0.21, 0.06) turned 135 sweeps 0.0 mm from roll.Vince.0
+  camera then bottle_rocket: its last stretch not clear; 12 rest clear, 12 of them he reaches, none with a clear last stretch; the best (-0.24, 0.10) turned 60 sweeps 0.0 mm from stack.Vince.1
+  camera then extinguisher: the felt full; no place where it rests 2 mm clear (of 75 without the camera)
+  camera then clippers: its last stretch not clear; 46 rest clear, 43 of them he reaches, none with a clear last stretch; the best (0.22, 0.02) turned 90 sweeps 0.0 mm from Donnie's card place 2
+  flare then peanuts: the felt full; no place where it rests 2 mm clear (of 76 without the flare)
+  flare then camera: the felt full; no place where it rests 2 mm clear (of 362 without the flare)
+  flare then firecrackers: its last stretch not clear; 13 rest clear, 13 of them he reaches, none with a clear last stretch; the best (-0.21, 0.06) turned 135 sweeps 0.0 mm from roll.Vince.0
+  flare then extinguisher: the felt full; no place where it rests 2 mm clear (of 75 without the flare)
+  firecrackers then whiskey_bottle: its last stretch not clear; 44 rest clear, 32 of them he reaches, none with a clear last stretch; the best (-0.19, 0.02) turned 0 sweeps 0.0 mm from Vince's card place 0
+  firecrackers then peanuts: the felt full; no place where it rests 2 mm clear (of 76 without the firecrackers)
+  firecrackers then camera: the felt full; no place where it rests 2 mm clear (of 362 without the firecrackers)
+  firecrackers then flare: a thing in the way that it is not lifted over; 89 rest clear, 84 he reaches, 14 with a clear last stretch, 0 with an arc allowed
+  firecrackers then firecrackers: its last stretch not clear; 10 rest clear, 10 of them he reaches, none with a clear last stretch; the best (-0.21, 0.06) turned 135 sweeps 0.0 mm from roll.Vince.0
+  firecrackers then bottle_rocket: its last stretch not clear; 12 rest clear, 12 of them he reaches, none with a clear last stretch; the best (-0.24, 0.10) turned 60 sweeps 0.0 mm from stack.Vince.1
+  firecrackers then extinguisher: the felt full; no place where it rests 2 mm clear (of 75 without the firecrackers)
+  firecrackers then clippers: its last stretch not clear; 46 rest clear, 45 of them he reaches, none with a clear last stretch; the best (0.22, 0.02) turned 90 sweeps 0.0 mm from Donnie's card place 2
+  bottle_rocket then peanuts: the felt full; no place where it rests 2 mm clear (of 76 without the bottle_rocket)
+  bottle_rocket then camera: the felt full; no place where it rests 2 mm clear (of 362 without the bottle_rocket)
+  bottle_rocket then firecrackers: its last stretch not clear; 16 rest clear, 16 of them he reaches, none with a clear last stretch; the best (-0.21, 0.06) turned 135 sweeps 0.0 mm from roll.Vince.0
+  bottle_rocket then bottle_rocket: its last stretch not clear; 18 rest clear, 18 of them he reaches, none with a clear last stretch; the best (-0.24, 0.10) turned 60 sweeps 0.0 mm from stack.Vince.1
+  bottle_rocket then extinguisher: the felt full; no place where it rests 2 mm clear (of 75 without the bottle_rocket)
+  extinguisher then whiskey_bottle: its last stretch not clear; 57 rest clear, 32 of them he reaches, none with a clear last stretch; the best (-0.19, 0.02) turned 0 sweeps 0.0 mm from Vince's card place 0
+  extinguisher then peanuts: the felt full; no place where it rests 2 mm clear (of 76 without the extinguisher)
+  extinguisher then camera: the felt full; no place where it rests 2 mm clear (of 362 without the extinguisher)
+  extinguisher then flare: a thing in the way that it is not lifted over; 130 rest clear, 84 he reaches, 14 with a clear last stretch, 0 with an arc allowed
+  extinguisher then firecrackers: its last stretch not clear; 10 rest clear, 10 of them he reaches, none with a clear last stretch; the best (-0.21, 0.06) turned 135 sweeps 0.0 mm from roll.Vince.0
+  extinguisher then bottle_rocket: its last stretch not clear; 18 rest clear, 12 of them he reaches, none with a clear last stretch; the best (-0.24, 0.10) turned 60 sweeps 0.0 mm from stack.Vince.1
+  extinguisher then extinguisher: the felt full; no place where it rests 2 mm clear (of 75 without the extinguisher)
+  extinguisher then clippers: its last stretch not clear; 48 rest clear, 43 of them he reaches, none with a clear last stretch; the best (0.22, 0.02) turned 90 sweeps 0.0 mm from Donnie's card place 2
+  clippers then peanuts: the felt full; no place where it rests 2 mm clear (of 76 without the clippers)
+  clippers then camera: the felt full; no place where it rests 2 mm clear (of 362 without the clippers)
+  clippers then firecrackers: its last stretch not clear; 17 rest clear, 17 of them he reaches, none with a clear last stretch; the best (-0.21, 0.06) turned 135 sweeps 0.0 mm from roll.Vince.0
+  clippers then extinguisher: the felt full; no place where it rests 2 mm clear (of 75 without the clippers)
+  clippers then clippers: its last stretch not clear; 59 rest clear, 54 of them he reaches, none with a clear last stretch; the best (0.22, 0.02) turned 90 sweeps 0.0 mm from Donnie's card place 2
+
+ ✓  unit  tests/zz_cause.test.ts (1 test) 9878ms
+     ✓ print  9874ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:09:28
+   Duration  11.92s (transform 1.43s, setup 0ms, import 1.64s, tests 9.88s, environment 0ms)
+

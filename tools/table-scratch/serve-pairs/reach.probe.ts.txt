@@ -1,0 +1,14 @@
+import { describe, it } from "vitest";
+import { SAL_REACH, orderKind, servePalm, serveSide, serveStart, serveCarry } from "../src/scenes/table";
+import { comeDownOf } from "../src/scenes/table/landing";
+describe("zz reach", () => {
+  it("print", () => {
+    for (const [item, at, deg] of [["glass", [-0.18, 0.07], 0], ["glass", [0.22, 0.13], 0], ["darts", [-0.18, 0.04], 0], ["quarters", [-0.18, 0.07], 0]] as const) {
+      const k = orderKind(item)!;
+      const yaw = (deg * Math.PI) / 180;
+      const down = comeDownOf(serveStart(k, serveSide(at[0])), [at[0], at[1]]);
+      const palm = servePalm(k, serveSide(at[0]), down, yaw);
+      console.log(`REACH ${item} at (${at[0]}, ${at[1]}) turned ${deg}: side ${serveSide(at[0])}; come-down (${down[0].toFixed(4)}, ${down[1].toFixed(4)}); palm.far ${palm.far.toFixed(4)} against ${SAL_REACH.palmM}; palm.middle ${palm.middle.toFixed(4)} against ${SAL_REACH.fingertipM}; reaches() ${serveCarry(k).reaches([at[0], at[1]], down, yaw)}`);
+    }
+  });
+});

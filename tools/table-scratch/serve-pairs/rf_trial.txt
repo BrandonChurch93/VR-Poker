@@ -1,0 +1,606 @@
+
+ RUN  v4.1.12 /dev/shm/wt3
+
+stdout | tests/table.bought.spread.test.ts > the count of places a tick may look at (config.table.serve.placesTriedMost) > with a thing lying on every place of its list an order looks at every place and no more, and goes by the floor
+MEASURED, places looked at with every place of the list taken (the most a tick can look at; the count allowed is 20): lighter 19, whiskey_bottle 10, glass 15, beer 20, dice 20, peanuts 6, darts 15, ball 18, quarters 17, camera 4, boombox 0, hairspray 18, flare 12, firecrackers 6, bottle_rocket 9, extinguisher 8, clippers 11, tonic 18
+
+stdout | tests/table.bought.spread.test.ts > the worst tick of a serve (config.table.serve.searchTickMsMost) > every order of the menu: no tick from the first tick of the order to the ticks after the things are made is over the limit, and the slide's tick looks at no more places than the count
+MEASURED on the build machine (Headset: UNKNOWN), the worst tick of a serve, ms: darts 1.33, lighter 0.85, whiskey_bottle 0.80, glass 0.80, peanuts 0.78, dice 0.74, ball 0.70, quarters 0.69, beer 0.68, hairspray 0.67, extinguisher 0.60, camera 0.59, flare 0.58, clippers 0.58, firecrackers 0.57, bottle_rocket 0.57, tonic 0.56, boombox 0.51
+MEASURED, places looked at on the slide's tick at the start of a night: lighter 1, whiskey_bottle 1, glass 1, beer 1, dice 1, peanuts 1, darts 1, ball 1, quarters 1, camera 1, boombox 0, hairspray 1, flare 1, firecrackers 1, bottle_rocket 1, extinguisher 1, clippers 1, tonic 1
+
+stdout | tests/table.bought.spread.test.ts > a thing moved by hand on each of the last 76 ticks before the slide (ruling B371, 4) > lighter: the worst tick is under the limit, and the slide's tick looks at no more places than the count
+MEASURED on the build machine (Headset: UNKNOWN), lighter with a thing moved on each of the last 76 ticks: worst tick 0.57 ms, 2 place(s) looked at, on the felt
+
+stdout | tests/table.serve.pairs.test.ts > two buys on T's table: the second finds a felt place with the first on its first place (B4150 (3)) > of the ordered pairs of the orders that have a felt place alone, none leaves the second without a felt place by the search
+  PAIRS LEFT OUT on T's table: 52 of 289 ordered pairs of 17 orders
+  after the whiskey_bottle at (0.26, 0.12) turned 0: 6 find no felt place [whiskey_bottle, peanuts, camera, firecrackers, extinguisher, clippers]
+  after the peanuts at (0.22, 0.13) turned 0: 8 find no felt place [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  after the camera at (0.21, 0.13) turned 0: 8 find no felt place [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  after the flare at (0.25, 0.16) turned 90: 4 find no felt place [peanuts, camera, firecrackers, extinguisher]
+  after the firecrackers at (0.21, 0.15) turned 0: 8 find no felt place [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  after the bottle_rocket at (0.18, 0.15) turned 90: 5 find no felt place [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  after the extinguisher at (0.22, 0.13) turned 0: 8 find no felt place [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  after the clippers at (0.25, 0.16) turned 165: 5 find no felt place [peanuts, camera, firecrackers, extinguisher, clippers]
+
+ ❯  unit  tests/table.serve.pairs.test.ts (1 test | 1 failed) 3492ms
+     × of the ordered pairs of the orders that have a felt place alone, none leaves the second without a felt place by the search 3490ms
+stdout | tests/table.bought.spread.test.ts > a played night > each serve of the night lands on the place of the table as the slide starts, looking at no more places than the count
+MEASURED, a played night's serves: {"bought.1":{"item":"flare","tried":1,"on":"felt","made":1,"betsWhileSalReached":0},"bought.2":{"item":"darts","tried":1,"on":"felt","made":3,"betsWhileSalReached":0},"bought.3":{"item":"dice","tried":2,"on":"felt","made":2,"betsWhileSalReached":2}}
+
+ ✓  unit  tests/table.bought.spread.test.ts (79 tests) 9977ms
+     ✓ with a thing lying on every place of its list an order looks at every place and no more, and goes by the floor  540ms
+     ✓ every order of the menu: no tick from the first tick of the order to the ticks after the things are made is over the limit, and the slide's tick looks at no more places than the count  1132ms
+     ✓ lighter: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  538ms
+     ✓ whiskey_bottle: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  371ms
+     ✓ glass: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  355ms
+     ✓ beer: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  396ms
+     ✓ dice: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  468ms
+     ✓ peanuts: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  363ms
+     ✓ darts: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  326ms
+     ✓ ball: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  372ms
+     ✓ quarters: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  349ms
+     ✓ camera: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  335ms
+     ✓ hairspray: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  351ms
+     ✓ flare: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  339ms
+     ✓ firecrackers: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  301ms
+     ✓ bottle_rocket: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  329ms
+     ✓ extinguisher: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  472ms
+     ✓ clippers: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  321ms
+     ✓ tonic: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  332ms
+     ✓ each serve of the night lands on the place of the table as the slide starts, looking at no more places than the count  783ms
+stdout | tests/table.serve.arcs.test.ts > the arc of a served thing (ruling B411, 5) > in the ten played nights, each read at six ticks, no lifted arc rises over the top of what it clears plus 50 mm: every clear place of every list, and the place each order takes
+MEASURED over 60 tables (seeds 1 to 10, ticks 600, 1200, 1800, 2400, 3000, 3600): 8166 clear places and taken places weighed, 0 of them reached by a lifted arc, 0 of those over the top of what it clears plus 50 mm
+
+stdout | tests/table.serve.arcs.test.ts > the arc of a served thing (ruling B411, 5) > a place that only a higher arc reaches is out for that thing, and the next place of the list is taken
+MEASURED over 60 tables: 214 places that only a higher arc reaches; after 155 of them a later place of the list is taken
+
+ ✓  unit  tests/table.serve.arcs.test.ts (4 tests) 7835ms
+     ✓ in the ten played nights, each read at six ticks, no lifted arc rises over the top of what it clears plus 50 mm: every clear place of every list, and the place each order takes  3314ms
+     ✓ a place that only a higher arc reaches is out for that thing, and the next place of the list is taken  4513ms
+stdout | tests/table.landing.test.ts > a thing's outline is the hull of its eight corners turned by qTurn, to the last bit > for every kind in 40 turns
+MEASURED 37 kinds in 40 turns each: 1074 outlines read corner by corner against qTurn's, 406 round ones by their count of corners.
+
+stdout | tests/table.landing.test.ts > a thing's outline written into kept lists is footprintOf's, to the last bit > for every kind in 40 turns: the same numbers in the same order, in the one kept list
+MEASURED 37 kinds in 40 turns each: 1480 outlines written into one set of kept lists and read number by number against footprintOf's, 0 off by any bit; 406 of them round.
+
+stdout | tests/table.landing.test.ts > gapBetween gives the gap its written-out steps give, to the last bit > for 60,000 drawn pairs of outlines
+MEASURED 60000 drawn pairs of outlines, each asked both ways about: 120000 gaps read against the steps written out, 0 off by any bit; 22177 of the first askings 0 (touching, crossing, one in the other), 28446 apart, 9377 without end, 0 not a number; 1146 pairs with a number without end, a NaN or a zero put in.
+
+stdout | tests/table.landing.test.ts > gapBetween gives the gap its written-out steps give, to the last bit > for every pair of kinds standing and lying at drawn places: the things' own outlines
+MEASURED 37 kinds by 37 kinds, 6 places each: 8214 gaps between things' outlines read against the steps written out, 0 off by any bit; 4197 of them 0.
+
+stdout | tests/table.landing.test.ts > hullOf gives the outline its written-out steps give: the same points in the same order > for 20,000 drawn sets of 0 to 128 points
+MEASURED hullOf against its written-out steps: 20,000 sets of 0 to 128 points, 102,114 corners (the most in one outline 18), 0 sets not the same points in the same order; the list handed in is left as it was and is not the list given back
+
+ ✓  unit  tests/table.landing.test.ts (24 tests) 1541ms
+     ✓ for 60,000 drawn pairs of outlines  542ms
+ ❯  unit  tests/table.serve.places.test.ts (56 tests | 11 failed) 29269ms
+     ✓ has a list for every order of the menu and for nothing else, none longer than config.table.serve.placesTriedMost 7ms
+     ✓ lighter: the list in the file is the list its maker makes now  19912ms
+     ✓ whiskey_bottle: the list in the file is the list its maker makes now  426ms
+     ✓ glass: the list in the file is the list its maker makes now  465ms
+     ✓ beer: the list in the file is the list its maker makes now  468ms
+     ✓ dice: the list in the file is the list its maker makes now  1538ms
+     ✓ peanuts: the list in the file is the list its maker makes now 209ms
+     ✓ darts: the list in the file is the list its maker makes now  809ms
+     ✓ ball: the list in the file is the list its maker makes now  492ms
+     ✓ quarters: the list in the file is the list its maker makes now  435ms
+     ✓ camera: the list in the file is the list its maker makes now  336ms
+     ✓ boombox: the list in the file is the list its maker makes now 138ms
+     ✓ hairspray: the list in the file is the list its maker makes now  552ms
+     ✓ flare: the list in the file is the list its maker makes now  622ms
+     ✓ firecrackers: the list in the file is the list its maker makes now  350ms
+     ✓ bottle_rocket: the list in the file is the list its maker makes now  516ms
+     ✓ extinguisher: the list in the file is the list its maker makes now 232ms
+     ✓ clippers: the list in the file is the list its maker makes now  429ms
+     ✓ tonic: the list in the file is the list its maker makes now  967ms
+     ✓ the file is written as the maker writes it 2ms
+     ✓ flare: on T's table the first place leaves each order named beside it in LEAVES a felt place by the search, and no place of its list with more room on T's table does 63ms
+     ✓ bottle_rocket: on T's table the first place leaves each order named beside it in LEAVES a felt place by the search, and no place of its list with more room on T's table does 27ms
+     × lighter: on T's table the first place is the place the whole search finds 24ms
+     × whiskey_bottle: on T's table the first place is the place the whole search finds 8ms
+     × glass: on T's table the first place is the place the whole search finds 6ms
+     × beer: on T's table the first place is the place the whole search finds 6ms
+     × dice: on T's table the first place is the place the whole search finds 35ms
+     ✓ peanuts: on T's table the first place is the place the whole search finds 6ms
+     × darts: on T's table the first place is the place the whole search finds 15ms
+     × ball: on T's table the first place is the place the whole search finds 7ms
+     × quarters: on T's table the first place is the place the whole search finds 10ms
+     ✓ camera: on T's table the first place is the place the whole search finds 14ms
+     ✓ boombox: on T's table the first place is the place the whole search finds 3ms
+     × hairspray: on T's table the first place is the place the whole search finds 6ms
+     ✓ firecrackers: on T's table the first place is the place the whole search finds 8ms
+     ✓ extinguisher: on T's table the first place is the place the whole search finds 5ms
+     × clippers: on T's table the first place is the place the whole search finds 7ms
+     × tonic: on T's table the first place is the place the whole search finds 14ms
+     ✓ lighter: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 5ms
+     ✓ whiskey_bottle: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 5ms
+     ✓ glass: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 12ms
+     ✓ beer: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 11ms
+     ✓ dice: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 4ms
+     ✓ peanuts: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 3ms
+     ✓ darts: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 3ms
+     ✓ ball: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 8ms
+     ✓ quarters: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 13ms
+     ✓ camera: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 1ms
+     ✓ boombox: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 0ms
+     ✓ hairspray: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 11ms
+     ✓ flare: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 3ms
+     ✓ firecrackers: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 1ms
+     ✓ bottle_rocket: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 3ms
+     ✓ extinguisher: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 4ms
+     ✓ clippers: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 2ms
+     ✓ tonic: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 3ms
+ ✓  unit  tests/table.bought.test.ts (27 tests) 1616ms
+     ✓ nothing is made while Sal takes the price or reaches under; the thing is made as the slide begins  475ms
+stdout | tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > dice with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn
+MEASURED, dice: least gap between two of the order over 79 ticks of the way 8.00 mm; at rest 8.00 mm (no hand on it: the table draws none)
+
+stdout | tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > darts with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn
+MEASURED, darts: least gap between two of the order over 79 ticks of the way 8.00 mm; at rest 8.00 mm (no hand on it: the table draws none)
+
+stdout | tests/table.serve.promises.test.ts > promise 2 where only the hands' boxes hold it (ruling B380, 5) > a felt with room left only under a resting hand: the search does not land a die there, and sends it by the floor
+MEASURED, a felt taken everywhere but under the right hand at rest (the most room there, hands left out: 25.5 mm at 0.11,0.34): the die lands on the floor
+
+ ❯  unit  tests/table.serve.promises.test.ts (140 tests | 1 failed) 1535ms
+     ✓ has things on the felt to keep clear of 2ms
+     ✓ lighter: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 5ms
+     ✓ whiskey_bottle: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 10ms
+     ✓ glass: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+     ✓ beer: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ dice: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 7ms
+     ✓ peanuts: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 5ms
+     ✓ darts: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 7ms
+     ✓ ball: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ quarters: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 5ms
+     ✓ camera: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ boombox: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 23ms
+     ✓ hairspray: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ flare: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 6ms
+     ✓ firecrackers: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ bottle_rocket: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+     ✓ extinguisher: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ clippers: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ tonic: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+     ✓ lighter: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ whiskey_bottle: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 4ms
+     ✓ glass: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ beer: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ dice: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ peanuts: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ darts: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ ball: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 3ms
+     ✓ quarters: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 20ms
+     ✓ camera: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ boombox: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ hairspray: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ flare: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ firecrackers: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ bottle_rocket: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ extinguisher: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 6ms
+     ✓ clippers: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ tonic: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ lighter: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 8ms
+     ✓ whiskey_bottle: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ glass: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ beer: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ dice: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ peanuts: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ darts: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ ball: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ quarters: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ camera: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 6ms
+     ✓ boombox: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ hairspray: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ flare: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ firecrackers: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ bottle_rocket: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ extinguisher: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ clippers: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ tonic: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ has things on the felt to keep clear of 0ms
+     ✓ lighter: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+     ✓ whiskey_bottle: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ glass: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ beer: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 8ms
+     ✓ dice: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 6ms
+     ✓ peanuts: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 9ms
+     ✓ darts: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 12ms
+     ✓ ball: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ quarters: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 7ms
+     ✓ camera: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ boombox: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 1ms
+     ✓ hairspray: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ flare: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+     ✓ firecrackers: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 5ms
+     ✓ bottle_rocket: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+     ✓ extinguisher: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ clippers: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 5ms
+     ✓ tonic: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+     ✓ lighter: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ whiskey_bottle: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ glass: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ beer: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ dice: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ peanuts: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ darts: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ ball: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ quarters: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ camera: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ boombox: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ hairspray: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ flare: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ firecrackers: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ bottle_rocket: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ extinguisher: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ clippers: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ tonic: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ lighter: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ whiskey_bottle: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ glass: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ beer: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ dice: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ peanuts: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ darts: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ ball: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ quarters: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ camera: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ boombox: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 0ms
+     ✓ hairspray: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ flare: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ firecrackers: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ bottle_rocket: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ extinguisher: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ clippers: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ tonic: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ is the reach Sal's scene measured on his seated skeleton (ruling B368) 0ms
+     ✓ his right hand carries what lands on the player's left: with every place on the player's right taken, each order of the menu lands on the left, from his right side 90ms
+     × a place whose come-down his palm does not reach is not taken: with a shorter arm the search lands a thing nearer him or sends it by the floor 51ms
+     ✓ lighter: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 63ms
+     ✓ whiskey_bottle: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 57ms
+     ✓ glass: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 56ms
+     ✓ beer: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 58ms
+     ✓ dice: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 71ms
+     ✓ peanuts: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 54ms
+     ✓ darts: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 115ms
+     ✓ ball: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 55ms
+     ✓ quarters: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 54ms
+     ✓ camera: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 36ms
+     ✓ boombox: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 3ms
+     ✓ hairspray: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 54ms
+     ✓ flare: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 37ms
+     ✓ firecrackers: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 36ms
+     ✓ bottle_rocket: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 37ms
+     ✓ extinguisher: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 53ms
+     ✓ clippers: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 36ms
+     ✓ tonic: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 39ms
+     ✓ the orders of several things are the dice and the darts, and they are set down more than 5 mm apart 0ms
+     ✓ dice with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 27ms
+     ✓ dice with 1 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 17ms
+     ✓ dice with 2 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 19ms
+     ✓ dice with 3 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 18ms
+     ✓ darts with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 18ms
+     ✓ darts with 1 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 19ms
+     ✓ darts with 2 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 19ms
+     ✓ a felt with room left only under a resting hand: the search does not land a die there, and sends it by the floor 25ms
+stdout | tests/table.rocketflare.test.ts > the rocket bought after the flare gets a felt place where the rocket bought alone gets one (B4071 (2)) > ten of the shop's nights (seed 1 of his nine presets, and hand.showdown seed 5), the flare bought on tick 20 and the rocket on tick 40: at tick 1200 the rocket lies on the felt on every night where the rocket bought alone does; the reverse order printed
+MEASURED the rocket and the flare, 10 nights of the shop's ninety:
+  night.first seed 1:
+    the rocket alone: made on tick 393; its 9 places [clear; clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 662, the flare lies on the felt at (0.250, 0.160); its 9 places [clear; under bought.1; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the flare after the rocket: made on tick 662, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [clear; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the felt at (0.250, 0.759, 0.160)
+  night.later seed 1:
+    the rocket alone: made on tick 192; its 9 places [clear; clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 402, the flare lies on the felt at (0.250, 0.160); its 9 places [clear; under bought.1; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the flare after the rocket: made on tick 402, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [clear; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the felt at (0.250, 0.759, 0.160)
+  hand.ante seed 1:
+    the rocket alone: made on tick 192; its 9 places [clear; clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 505, the flare lies on the felt at (0.250, 0.160); its 9 places [clear; under bought.1; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the flare after the rocket: made on tick 505, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [clear; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the felt at (0.250, 0.759, 0.160)
+  hand.deal seed 1:
+    the rocket alone: made on tick 441; its 9 places [clear; clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 671, the flare lies on the felt at (0.250, 0.160); its 9 places [clear; under bought.1; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the flare after the rocket: made on tick 671, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [clear; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the felt at (0.250, 0.759, 0.160)
+  hand.before-draw seed 1:
+    the rocket alone: made on tick 192; its 9 places [clear; clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 402, the flare lies on the felt at (0.250, 0.160); its 9 places [clear; under bought.1; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the flare after the rocket: made on tick 402, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [clear; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the felt at (0.250, 0.759, 0.160)
+  hand.draw seed 1:
+    the rocket alone: made on tick 236; its 9 places [clear; clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 466, the flare lies on the felt at (0.200, 0.160); its 9 places [under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the flare after the rocket: made on tick 466, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [blocked, nearest whiskey_bottle 12.1 mm; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.352, 0.019, 0.860)
+  hand.after-draw seed 1:
+    the rocket alone: made on tick 192; its 9 places [clear; clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 402, the flare lies on the felt at (0.250, 0.160); its 9 places [clear; under bought.1; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the flare after the rocket: made on tick 402, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [clear; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the felt at (0.250, 0.759, 0.160)
+  hand.pot seed 1:
+    the rocket alone: made on tick 192; its 9 places [clear; clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 402, the flare lies on the felt at (0.200, 0.160); its 9 places [under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the flare after the rocket: made on tick 402, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [blocked, nearest whiskey_bottle 12.1 mm; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.352, 0.019, 0.860)
+  hand.showdown seed 1:
+    the rocket alone: made on tick 236; its 9 places [clear; clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 466, the flare lies on the felt at (0.200, 0.160); its 9 places [under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the flare after the rocket: made on tick 466, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [blocked, nearest whiskey_bottle 12.1 mm; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.352, 0.019, 0.860)
+  hand.showdown seed 5:
+    the rocket alone: made on tick 236; its 9 places [blocked, nearest stack.Donnie.6 1.6 mm; under stack.Donnie.6; under stack.Donnie.6; under stack.Donnie.6; under stack.Donnie.6; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the rocket after the flare: made on tick 466, the flare lies on the floor at (0.352, 0.860); its 9 places [blocked, nearest stack.Donnie.6 1.6 mm; under stack.Donnie.6; under stack.Donnie.6; under stack.Donnie.6; under stack.Donnie.6; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.280, 0.020, 0.870)
+    the flare after the rocket: made on tick 466, the bottle_rocket lies on the floor at (0.352, 0.860); its 12 places [blocked, nearest whiskey_bottle 12.1 mm; blocked, nearest stack.Sal.8 23.8 mm; blocked, nearest stack.Donnie.6 11.4 mm; blocked, nearest stack.Donnie.6 0.0 mm; under stack.Donnie.6; blocked, nearest dice.1 9.7 mm; under stack.Vince.0; under whiskey_bottle; blocked, nearest stack.Donnie.0 21.0 mm; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.280, 0.019, 0.870)
+  ON THE FELT at tick 1200: the rocket alone 9 of 10; the rocket after the flare 6 of 10; the flare after the rocket 6 of 10 (printed, not asked)
+
+ ❯  unit  tests/table.rocketflare.test.ts (1 test | 1 failed) 55908ms
+     × ten of the shop's nights (seed 1 of his nine presets, and hand.showdown seed 5), the flare bought on tick 20 and the rocket on tick 40: at tick 1200 the rocket lies on the felt on every night where the rocket bought alone does; the reverse order printed 55905ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/table.rocketflare.test.ts > the rocket bought after the flare gets a felt place where the rocket bought alone gets one (B4071 (2)) > ten of the shop's nights (seed 1 of his nine presets, and hand.showdown seed 5), the flare bought on tick 20 and the rocket on tick 40: at tick 1200 the rocket lies on the felt on every night where the rocket bought alone does; the reverse order printed
+AssertionError: hand.draw seed 1: where the rocket bought after the flare lies at tick 1200 (alone: the felt): expected 'floor' to be 'felt' // Object.is equality
+
+Expected: "felt"
+Received: "floor"
+
+ ❯ tests/table.rocketflare.test.ts:75:161
+     73|     );
+     74|     expect(count("alone"), "the nights where the rocket bought alone l…
+     75|     for (const r of read) if (r.alone === "felt") expect(r.after, `${r…
+       |                                                                                                                                                                 ^
+     76|   }, 240000);
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL   unit  tests/table.serve.pairs.test.ts > two buys on T's table: the second finds a felt place with the first on its first place (B4150 (3)) > of the ordered pairs of the orders that have a felt place alone, none leaves the second without a felt place by the search
+AssertionError: ordered pairs whose second finds no felt place: expected 52 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 52
+
+ ❯ tests/table.serve.pairs.test.ts:40:68
+     38|     console.log(`  PAIRS LEFT OUT on T's table: ${left} of ${pairs} or…
+     39|     expect(pairs).toBe(items.length * items.length);
+     40|     expect(left, "ordered pairs whose second finds no felt place").toB…
+       |                                                                    ^
+     41|   });
+     42| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL   unit  tests/table.serve.places.test.ts > the places of the lists, measured one by one > lighter: on T's table the first place is the place the whole search finds
+AssertionError: expected [ -0.17, 0.04 ] to deeply equal [ 0.23, 0.12 ]
+
+- Expected
++ Received
+
+  [
+-   0.23,
+-   0.12,
++   -0.17,
++   0.04,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL   unit  tests/table.serve.places.test.ts > the places of the lists, measured one by one > whiskey_bottle: on T's table the first place is the place the whole search finds
+AssertionError: expected [ 0.26, 0.12 ] to deeply equal [ 0.22, 0.13 ]
+
+- Expected
++ Received
+
+  [
+-   0.22,
+-   0.13,
++   0.26,
++   0.12,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL   unit  tests/table.serve.places.test.ts > the places of the lists, measured one by one > glass: on T's table the first place is the place the whole search finds
+ FAIL   unit  tests/table.serve.places.test.ts > the places of the lists, measured one by one > beer: on T's table the first place is the place the whole search finds
+ FAIL   unit  tests/table.serve.places.test.ts > the places of the lists, measured one by one > hairspray: on T's table the first place is the place the whole search finds
+AssertionError: expected [ -0.18, 0.07 ] to deeply equal [ 0.22, 0.13 ]
+
+- Expected
++ Received
+
+  [
+-   0.22,
+-   0.13,
++   -0.18,
++   0.07,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL   unit  tests/table.serve.places.test.ts > the places of the lists, measured one by one > dice: on T's table the first place is the place the whole search finds
+AssertionError: expected [ -0.17, 0.05 ] to deeply equal [ 0.18, 0.09 ]
+
+- Expected
++ Received
+
+  [
+-   0.18,
+-   0.09,
++   -0.17,
++   0.05,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL   unit  tests/table.serve.places.test.ts > the places of the lists, measured one by one > darts: on T's table the first place is the place the whole search finds
+AssertionError: expected [ -0.18, 0.04 ] to deeply equal [ 0.22, 0.15 ]
+
+- Expected
++ Received
+
+  [
+-   0.22,
+-   0.15,
++   -0.18,
++   0.04,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL   unit  tests/table.serve.places.test.ts > the places of the lists, measured one by one > ball: on T's table the first place is the place the whole search finds
+AssertionError: expected [ -0.18, 0.07 ] to deeply equal [ 0.24, 0.12 ]
+
+- Expected
++ Received
+
+  [
+-   0.24,
+-   0.12,
++   -0.18,
++   0.07,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL   unit  tests/table.serve.places.test.ts > the places of the lists, measured one by one > quarters: on T's table the first place is the place the whole search finds
+AssertionError: expected [ -0.18, 0.07 ] to deeply equal [ 0.25, 0.12 ]
+
+- Expected
++ Received
+
+  [
+-   0.25,
+-   0.12,
++   -0.18,
++   0.07,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL   unit  tests/table.serve.places.test.ts > the places of the lists, measured one by one > clippers: on T's table the first place is the place the whole search finds
+AssertionError: expected [ 0.25, 0.16 ] to deeply equal [ 0.22, 0.16 ]
+
+- Expected
++ Received
+
+  [
+-   0.22,
++   0.25,
+    0.16,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL   unit  tests/table.serve.places.test.ts > the places of the lists, measured one by one > tonic: on T's table the first place is the place the whole search finds
+AssertionError: expected [ -0.17, 0.06 ] to deeply equal [ 0.22, 0.14 ]
+
+- Expected
++ Received
+
+  [
+-   0.22,
+-   0.14,
++   -0.17,
++   0.06,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL   unit  tests/table.serve.promises.test.ts > Sal's reach > a place whose come-down his palm does not reach is not taken: with a shorter arm the search lands a thing nearer him or sends it by the floor
+AssertionError: expected [ 0.22, 0.13 ] to deeply equal [ -0.18, 0.07 ]
+
+- Expected
++ Received
+
+  [
+-   -0.18,
+-   0.07,
++   0.22,
++   0.13,
+  ]
+
+ ❯ tests/table.serve.promises.test.ts:206:53
+    204|     const now = landingFor(world.things.list, kind, serveCarry(kind));
+    205|     expect(now.on).toBe("felt");
+    206|     expect(now.at.map((v) => Number(v.toFixed(4)))).toEqual(servePlace…
+       |                                                     ^
+    207|     const reach = SAL_REACH as { palmM: number };
+    208|     const kept = reach.palmM;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+
+ Test Files  4 failed | 4 passed (8)
+      Tests  14 failed | 318 passed (332)
+   Start at  22:47:50
+   Duration  58.73s (transform 5.16s, setup 0ms, import 19.68s, tests 111.17s, environment 1ms)
+

@@ -1,0 +1,27 @@
+diff --git a/src/scenes/table/serve-list.ts b/src/scenes/table/serve-list.ts
+index 802dff134..3588803bd 100644
+--- a/src/scenes/table/serve-list.ts
++++ b/src/scenes/table/serve-list.ts
+@@ -131,6 +131,7 @@ export const LEAVES: Readonly<Record<string, readonly string[]>> = { flare: ["bo
+  * leave as few, the roomiest. The other places keep their order.
+  */
+ export const FEWEST_OUT = true;
++const ZZ_FLOOR = Number(process.env.ZZ_FLOOR ?? 0);
+ const listFirsts = new Map<string, { at: Flat; yaw: number } | null>();
+ const listFirst = (item: string, onT: readonly Thing[]): { at: Flat; yaw: number } | null => {
+   if (!listFirsts.has(item)) {
+@@ -150,8 +151,14 @@ const listFirst = (item: string, onT: readonly Thing[]): { at: Flat; yaw: number
+         return n;
+       };
+       let leastNamed = FEWEST_OUT ? Infinity : 1;
++      let zzN = 0;
+       let least = Infinity;
+       for (const p of onTableList(item, onT, searchFirsts(onT)).out) {
++        if (ZZ_FLOOR > 0 && named.length === 0 && zzN++ > 0) {
++          const zat: Flat = [round(p.at[0], 4), round(p.at[1], 4)];
++          const zdeg = Math.round((p.yaw * 180) / Math.PI);
++          if (roomAt(onT, kind, zat, (zdeg * Math.PI) / 180, serveStart(kind, serveSide(zat[0]))) * 1000 < ZZ_FLOOR) continue;
++        }
+         const here = [shapeAt(kind, p.at[0], p.at[1], p.yaw)];
+         const n = outOf(named, here, Infinity);
+         if (n > leastNamed || (!FEWEST_OUT && n > 0)) continue;
