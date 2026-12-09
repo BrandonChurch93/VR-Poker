@@ -31,11 +31,11 @@ import type { Quat, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import type { ClockNumbers } from "../../core/tick";
 import { config } from "../../core/config";
 import { BOUGHT, hasKind, kindOf, qTurn, qUnit, type Kind } from "./kinds";
-import { REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
+import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
 import { pathAt, startPath } from "./cards";
 import { halfOf, makeThing, radiusOf, wake } from "./things";
 import { START_FILL } from "./setup";
-import { comesOutAt, firstClear, floorLanding, footprintOf, gapBetween, landingQ, type Carry, type Landing, type ServePlace } from "./landing";
+import { comesOutAt, firstClear, fixedBlockersOf, floorLanding, footprintOf, gapBetween, landingQ, type Carry, type Landing, type ServePlace } from "./landing";
 import serveList from "./serve-places.json";
 import { hyp2, hyp3 } from "./hyp";
 
@@ -170,12 +170,14 @@ const NONE: readonly string[] = [];
  * whatever stood there. MEASURED on 26d2d379, the camera at the first place of its served list, (0.21, 0.13):
  * each print was made at (0.210, 0.2555) with its outline 20 mm inside the outline of glass.You, and lay
  * there (first MEASURED by the shop's builder in a whole night, 7 of 7 prints). Now `clearBeside` reads the
- * place: where the made thing's outline from above is nearer than REST_CLEAR_M to the outline of another
- * thing, or off the felt, it takes the nearest place to it, on a grid of `MADE.stepM` along the four sides
- * of what it comes out of and outward, that is clear; the place as before when none is. A flat thing may
- * still be made over the flat things of its kind made out of the same thing before it (the prints pile);
- * a thing that is not flat is made clear of those too, so the crackers push none of themselves into a
- * standing thing.
+ * place (the lead's bar, B5187 (10): a made thing comes to rest on the felt and no nearer than REST_CLEAR_M
+ * to any standing thing, wherever a clear place lies on the grid; where none lies, the place as before).
+ * The grid: `MADE.stepM` along the four sides of what it comes out of, `MADE.rowsMost` rows outward. Of its
+ * places the nearest to the place as before is taken that is clear of every thing, of the pot's disc and
+ * the seats' card places, and not past the line; where there is none such, the nearest that is clear of
+ * every thing; where there is none such either, the place as before. A flat thing may still be made over
+ * the flat things of its kind made out of the same thing before it (the prints pile); a thing that is not
+ * flat is made clear of those too, so the crackers push none of themselves into a standing thing.
  * Either way they are let go there with no speed, wherever `from` is (on the felt or in a hand): from then
  * they are plain loose things, and the things' own rules let them fall and come to rest.
  * A row that names no kind of the table's, no thing in the world, or an id already made, makes nothing.
@@ -204,6 +206,9 @@ const clearBeside = (things: ThingsSlice, t: Thing, from: Thing, wanted: Flat, o
   const y = from.p[1];
   const piles = kindOf(t.kind).flat === true;
   const fromOutline = footprintOf(from);
+  // Every thing on or over the table that no hand holds, one by one, near enough to matter: but not what it
+  // comes out of, which has its own gap below, and, for a flat thing, not the flat things of its kind made
+  // out of the same thing before it.
   const others: Flat[][] = [];
   const reach = farEnd + farSide + (MADE.slidesMost + 2 * MADE.rowsMost) * MADE.stepM + 0.3;
   for (const g of things.list) {
@@ -213,17 +218,25 @@ const clearBeside = (things: ThingsSlice, t: Thing, from: Thing, wanted: Flat, o
     if (piles && g.kind === t.kind && g.data?.from === from.id) continue;
     others.push(footprintOf(g));
   }
-  const clearAt = (at: Flat): boolean => {
+  // The pot's disc and the seats' card places (landing.ts, the fixed places): kept clear when a place can be.
+  const fixed = fixedBlockersOf();
+  /** 2: clear of every thing, of the fixed places and not past the line. 1: clear of every thing. 0: not clear. */
+  const clearAt = (at: Flat): 0 | 1 | 2 => {
     t.p = [at[0], y, at[1]];
     const outline = footprintOf(t);
-    for (const c of outline) if (hyp2(c[0], c[1]) > TABLE.feltRadius - REST_CLEAR_M) return false;
-    if (gapBetween(outline, fromOutline) < MADE.besideM - 1e-9) return false;
-    for (const other of others) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
-    return true;
+    for (const c of outline) if (hyp2(c[0], c[1]) > TABLE.feltRadius - REST_CLEAR_M) return 0;
+    if (gapBetween(outline, fromOutline) < MADE.besideM - 1e-9) return 0;
+    for (const other of others) if (gapBetween(outline, other) < REST_CLEAR_M) return 0;
+    // Its middle on the players' side of the line (layout.ts, LINE).
+    if (hyp2(at[0], at[1]) < LINE.radius) return 1;
+    for (const place of fixed) if (gapBetween(outline, place.poly) < REST_CLEAR_M) return 1;
+    return 2;
   };
-  if (clearAt(wanted)) return wanted;
+  if (clearAt(wanted) === 2) return wanted;
   let best: Flat | null = null;
   let bestFar = Infinity;
+  let second: Flat | null = null;
+  let secondFar = Infinity;
   const sides: [number, number, number][] = [[off[0], off[2], farEnd], [-off[0], -off[2], farEnd], [off[2], -off[0], farSide], [-off[2], off[0], farSide]];
   for (let row = 0; row < MADE.rowsMost; row++) {
     for (const [dx, dz, far] of sides) {
@@ -232,13 +245,19 @@ const clearBeside = (things: ThingsSlice, t: Thing, from: Thing, wanted: Flat, o
         const slide = k * MADE.stepM;
         const at: Flat = [from.p[0] + dx * out + dz * slide, from.p[2] + dz * out - dx * slide];
         const d = hyp2(at[0] - wanted[0], at[1] - wanted[1]);
-        if (d >= bestFar - 1e-9 || !clearAt(at)) continue;
-        best = at;
-        bestFar = d;
+        if (d >= bestFar - 1e-9) continue;
+        const clear = clearAt(at);
+        if (clear === 2) {
+          best = at;
+          bestFar = d;
+        } else if (clear === 1 && d < secondFar - 1e-9) {
+          second = at;
+          secondFar = d;
+        }
       }
     }
   }
-  const at = best ?? wanted;
+  const at = best ?? second ?? wanted;
   t.p = [at[0], y, at[1]];
   return at;
 };

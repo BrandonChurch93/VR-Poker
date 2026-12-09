@@ -407,7 +407,7 @@ const fixedPlacesOf = (): FixedPlace[] => {
  * the ones blocker made each time.
  */
 let fixedBlockers: Blocker[] | null = null;
-const fixedBlockersOf = (): Blocker[] => {
+export const fixedBlockersOf = (): Blocker[] => {
   if (fixedBlockers) return fixedBlockers;
   const places = fixedPlacesOf();
   const out: Blocker[] = new Array<Blocker>(places.length);
