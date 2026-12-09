@@ -1,0 +1,172 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/differing_px_by_what_their_triangles_hold.py",
+ "toolSha256": "cd4ae55cce5554300a60813ce79299f3d1a18e9ba76a67cbaf35d391056ce4df",
+ "how": "The trace is trace_box.py's of the TRIAL still over a box that holds x0,y0 to x1,y1 (both edges inside). A px is SKIN if the head\ndrew it with three points of part 0. For each skin px that differs: its triangle's three point rows in the trial file; the\ntriangle's middle at rest (mm) and its distance from --at; and whether the triangle holds\n  a MOVED POINT: a row whose rest place differs by more than 0.05 mm between the two files;\n  a TURNED POINT NORMAL: a row whose rest normal differs by more than 1 degree;\n  CHANGED MAP TEXELS: a texel of the normal map that differs, inside the box of the triangle's paint coordinates.\nThe two files must hold the same count of point rows. Beside it, for the whole files: rows moved, normals turned, paint\ncoordinate rows that differ, texels of the normal map and of the colour picture that differ. numpy and PIL.",
+ "says": "B4773: the largest joined groups of px over 8 outside the 12 mm box, state e1d (fitted 8f2e8280; not landed) against the standing rough (fitted 6d6ee6fb), gl, setCamera 26.3, the camera at the seat; the boxes are the groups' own; the place is the picture-right corner at rest",
+ "atMm": [
+  38.0,
+  -90.6,
+  16.2
+ ],
+ "over": 8,
+ "theFiles": {
+  "standing": {
+   "file": "w7.n.rough.glb",
+   "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+  },
+  "trial": {
+   "file": "e1d.n.rough.glb",
+   "sha256": "8f2e82800740fa7cb16d7699d6d38199699e57251112a29272a784f3be7a0d4b"
+  },
+  "pointRows": 6785,
+  "rowsMovedOver005Mm": 71,
+  "greatestMoveMm": 1.177,
+  "rowsWhoseNormalTurnedOver1Deg": 97,
+  "paintCoordinateRowsThatDiffer": 5,
+  "normalMapTexelsThatDiffer": 3097,
+  "colourPictureTexelsThatDiffer": 0
+ },
+ "faces": [
+  {
+   "face": "rest",
+   "box": [
+    829,
+    546,
+    870,
+    572
+   ],
+   "standingStill": {
+    "file": "w7F.rough.rest.png",
+    "sha256": "b623e9bb5a1d24078f9137a09366f59375a8c33c4561b5d42e8ccc8dca1cf79a"
+   },
+   "trialStill": {
+    "file": "d1fF.rough.rest.png",
+    "sha256": "e38a692fec44792e04f6240224245745e50c71b0bec8c3e4804079c15b8bcdf9"
+   },
+   "pxDifferingInTheBox": 640,
+   "ofThemNotSkin": 0,
+   "skinTriangles": 68,
+   "trianglesMiddlesAtRestFromThePlaceMmLeastMedianGreatest": [
+    0.7,
+    9.2,
+    19.8
+   ],
+   "alongXLeastMedianGreatest": [
+    -11.9,
+    -2.1,
+    9.3
+   ],
+   "alongYLeastMedianGreatest": [
+    -16.4,
+    -4.3,
+    6.6
+   ],
+   "alongZLeastMedianGreatest": [
+    -6.1,
+    2.0,
+    9.6
+   ],
+   "skinPxByWhatTheirTriangleHolds": {
+    "a moved point + a turned point normal + changed map texels": 365,
+    "a turned point normal + changed map texels": 264,
+    "changed map texels": 11
+   },
+   "skinPxOnATriangleWithAMovedPoint": 365
+  },
+  {
+   "face": "hold",
+   "box": [
+    846,
+    558,
+    872,
+    582
+   ],
+   "standingStill": {
+    "file": "k60F.rough.hold.png",
+    "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e"
+   },
+   "trialStill": {
+    "file": "e1dF.rough.hold.png",
+    "sha256": "54afda7251683bea0629879294771ad0d2ba2c3b820b185957b5f129e9d2478e"
+   },
+   "pxDifferingInTheBox": 461,
+   "ofThemNotSkin": 3,
+   "skinTriangles": 28,
+   "trianglesMiddlesAtRestFromThePlaceMmLeastMedianGreatest": [
+    5.2,
+    12.2,
+    16.0
+   ],
+   "alongXLeastMedianGreatest": [
+    -13.3,
+    -6.9,
+    0.6
+   ],
+   "alongYLeastMedianGreatest": [
+    -13.4,
+    -4.3,
+    1.4
+   ],
+   "alongZLeastMedianGreatest": [
+    -0.3,
+    6.7,
+    9.6
+   ],
+   "skinPxByWhatTheirTriangleHolds": {
+    "a moved point + a turned point normal + changed map texels": 158,
+    "a turned point normal + changed map texels": 300
+   },
+   "skinPxOnATriangleWithAMovedPoint": 158
+  },
+  {
+   "face": "widestSpeech",
+   "box": [
+    837,
+    562,
+    867,
+    597
+   ],
+   "standingStill": {
+    "file": "w7F.rough.aa.png",
+    "sha256": "c8157c9acd2745a4880fb4604cf94de3f2d1f035338a5d011c48b13737de8638"
+   },
+   "trialStill": {
+    "file": "d1fF.rough.aa.png",
+    "sha256": "466b283d546be1cb310e6839724562dee0bb7be1b1bb641cc7ab877afe90b220"
+   },
+   "pxDifferingInTheBox": 693,
+   "ofThemNotSkin": 9,
+   "skinTriangles": 50,
+   "trianglesMiddlesAtRestFromThePlaceMmLeastMedianGreatest": [
+    0.7,
+    7.6,
+    19.8
+   ],
+   "alongXLeastMedianGreatest": [
+    -13.3,
+    -1.3,
+    9.3
+   ],
+   "alongYLeastMedianGreatest": [
+    -16.4,
+    -4.0,
+    5.2
+   ],
+   "alongZLeastMedianGreatest": [
+    -6.1,
+    0.6,
+    9.6
+   ],
+   "skinPxByWhatTheirTriangleHolds": {
+    "a moved point + a turned point normal + changed map texels": 468,
+    "a turned point normal + changed map texels": 211,
+    "changed map texels": 5
+   },
+   "skinPxOnATriangleWithAMovedPoint": 468
+  }
+ ],
+ "checkout": {
+  "commit": "120f4ddd01d21c79ac6fb630147c8f267d88530d",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
