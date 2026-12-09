@@ -1,0 +1,37 @@
+
+ RUN  v4.1.12 /home/user/workspace/wt-e9c
+
+ ✓  browser  tests/page.opaquesort.test.ts > B1259 (1) deterministic opaque sort by name and path (never id) > sorts by groupOrder, renderOrder, material.name, materialVariant, z, object.name, path; never id; 0 equal pairs on shared/unnamed materials 5ms
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/page.opaquesort.test.ts > B1259 (1) deterministic opaque sort by name and path (never id) > rough: three fresh pages with one other drawing beside them give identical bytes in room.v1/v2/v3 at hand.before-draw frame 33, 0 equal solid pairs
+MEASURED rough split: loadsMs=[6280,6437,5863] stills=p0.room.v1:15466ms(in=18,ov=19) p0.room.v2:1871ms(in=2,ov=3) p0.room.v3:1782ms(in=1,ov=2) p1.room.v1:14608ms(in=18,ov=18) p1.room.v2:1862ms(in=2,ov=2) p1.room.v3:1779ms(in=2,ov=2) p2.room.v1:13683ms(in=16,ov=18) p2.room.v2:1871ms(in=1,ov=3) p2.room.v3:1913ms(in=1,ov=2) besideTotal=84
+MEASURED rough room.v1 (hand.before-draw f33, 640x360, software GL, besideDraws=84): 3-fresh-page shas=[aef669c3de12, aef669c3de12, aef669c3de12], solidShapes=70, equalPairs=0
+MEASURED rough room.v2 (hand.before-draw f33, 640x360, software GL, besideDraws=84): 3-fresh-page shas=[2a0bf1c8f80b, 2a0bf1c8f80b, 2a0bf1c8f80b], solidShapes=70, equalPairs=0
+MEASURED rough room.v3 (hand.before-draw f33, 640x360, software GL, besideDraws=84): 3-fresh-page shas=[a1a2a86118e9, a1a2a86118e9, a1a2a86118e9], solidShapes=70, equalPairs=0
+
+ ✓  browser  tests/page.opaquesort.test.ts > B1259 (1) deterministic opaque sort by name and path (never id) > rough: three fresh pages with one other drawing beside them give identical bytes in room.v1/v2/v3 at hand.before-draw frame 33, 0 equal solid pairs 91240ms
+stdout | tests/page.opaquesort.test.ts > B1259 (1) deterministic opaque sort by name and path (never id) > rough: material.id swap does not change bytes, and draws/triangles do not rise vs default sort
+MEASURED rough room.v1 (hand.before-draw f33, 640x360, software GL): sortedSha=aef669c3de12, idSwapSha=aef669c3de12, draws=80 (before=80), tris=179692 (before=179692), ms=1883.8 (before=2393.2)
+MEASURED rough room.v2 (hand.before-draw f33, 640x360, software GL): sortedSha=2a0bf1c8f80b, idSwapSha=2a0bf1c8f80b, draws=60 (before=60), tris=150710 (before=150710), ms=1126.5 (before=1297.3)
+MEASURED rough room.v3 (hand.before-draw f33, 640x360, software GL): sortedSha=a1a2a86118e9, idSwapSha=a1a2a86118e9, draws=62 (before=62), tris=154764 (before=154764), ms=952.2 (before=1005.7)
+
+ ✓  browser  tests/page.opaquesort.test.ts > B1259 (1) deterministic opaque sort by name and path (never id) > rough: material.id swap does not change bytes, and draws/triangles do not rise vs default sort 28301ms
+stdout | tests/page.opaquesort.test.ts > B1259 (1) deterministic opaque sort by name and path (never id) > film: three fresh pages with one other drawing beside them give identical bytes in room.v1/v2/v3 at hand.before-draw frame 33, 0 equal solid pairs
+MEASURED film split: loadsMs=[6958,6887,6719] stills=p0.room.v1:37792ms(in=6,ov=7) p0.room.v2:16142ms(in=3,ov=3) p0.room.v3:14607ms(in=2,ov=2) p1.room.v1:38473ms(in=6,ov=6) p1.room.v2:16055ms(in=3,ov=3) p1.room.v3:15156ms(in=3,ov=3) p2.room.v1:38322ms(in=7,ov=7) p2.room.v2:15705ms(in=2,ov=2) p2.room.v3:15206ms(in=3,ov=3) besideTotal=40
+MEASURED film room.v1 (hand.before-draw f33, 320x180, software GL, besideDraws=40): 3-fresh-page shas=[7921283764a6, 7921283764a6, 7921283764a6], solidShapes=113, equalPairs=0
+MEASURED film room.v2 (hand.before-draw f33, 320x180, software GL, besideDraws=40): 3-fresh-page shas=[224442916d75, 224442916d75, 224442916d75], solidShapes=113, equalPairs=0
+MEASURED film room.v3 (hand.before-draw f33, 320x180, software GL, besideDraws=40): 3-fresh-page shas=[da268e2e87f4, da268e2e87f4, da268e2e87f4], solidShapes=113, equalPairs=0
+
+ ✓  browser  tests/page.opaquesort.test.ts > B1259 (1) deterministic opaque sort by name and path (never id) > film: three fresh pages with one other drawing beside them give identical bytes in room.v1/v2/v3 at hand.before-draw frame 33, 0 equal solid pairs 246544ms
+stdout | tests/page.opaquesort.test.ts > B1259 (1) deterministic opaque sort by name and path (never id) > film: material.id swap does not change bytes, and draws/triangles do not rise vs default sort
+MEASURED film room.v1 (hand.before-draw f33, 320x180, software GL): sortedSha=7921283764a6, idSwapSha=7921283764a6, draws=292 (before=292), tris=1715668 (before=1715668), ms=17610.2 (before=18055.0)
+MEASURED film room.v2 (hand.before-draw f33, 320x180, software GL): sortedSha=224442916d75, idSwapSha=224442916d75, draws=256 (before=256), tris=1615776 (before=1615776), ms=14145.1 (before=14155.9)
+MEASURED film room.v3 (hand.before-draw f33, 320x180, software GL): sortedSha=da268e2e87f4, idSwapSha=da268e2e87f4, draws=268 (before=268), tris=1620741 (before=1620741), ms=14029.6 (before=13650.1)
+
+ ✓  browser  tests/page.opaquesort.test.ts > B1259 (1) deterministic opaque sort by name and path (never id) > film: material.id swap does not change bytes, and draws/triangles do not rise vs default sort 180469ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  17:11:43
+   Duration  549.94s (transform 2.16s, setup 0ms, import 3.18s, tests 546.56s, environment 0ms)
+
