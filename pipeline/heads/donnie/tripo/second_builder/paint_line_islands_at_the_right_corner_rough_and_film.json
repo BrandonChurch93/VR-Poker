@@ -1,0 +1,307 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/paint_line_islands_at_a_place.py",
+ "toolSha256": "02ad65c3d2f48d6a75b1c020f905b91253ed85a96fa6613b6ff2fc3b232abe23",
+ "says": "after trial d1 (B4698): the picture-right corner at rest, 10 mm; the standing pair",
+ "how": "THE SKIN: the first fit.linings.trianglesThatOwnTexels triangles of the head draw (TIER.json must carry HEAD.glb's sha256).\nAN ISLAND: skin triangles joined through the point ROWS they share (a row has one paint coordinate). A LINE ISLAND: an island\nwhose box in the paint (TEXCOORD_0 times the base colour picture's px) is under --across texels on its shorter side. NEAR: a\ntriangle whose middle lies within --within mm of --at, at rest. For each near triangle of a line island: its rows, its length\nin mm and in texels, and for each of its three places (points within 0.001 mm) how many rows of islands that are NOT line\nislands stand at that place; whether those rows carry the same place, and the same move in every shape, as the triangle's own\nrows (the greatest difference in mm over all shapes). numpy, PIL, glbio.py, glbedit.py (one folder up).",
+ "atMm": [
+  38.0,
+  -90.6,
+  16.2
+ ],
+ "withinMm": 10.0,
+ "acrossTexels": 1.5,
+ "heads": {
+  "roughStanding": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "paintPx": [
+    1024,
+    1024
+   ],
+   "points": 6677,
+   "shapes": 57,
+   "skinTriangles": 7241,
+   "islands": 87,
+   "theLargestIslandsTriangles": 5631,
+   "lineIslands": 52,
+   "trianglesOfLineIslands": 89,
+   "skinTrianglesNear": 92,
+   "nearTrianglesOfLineIslands": 7,
+   "ofThemWithARowOfAWideIslandAtAllThreePlaces": 7,
+   "triangles": [
+    {
+     "triangleRow": 2918,
+     "rows": [
+      2869,
+      6528,
+      6494
+     ],
+     "lengthMm": 5.67,
+     "texelsLong": 12.48,
+     "islandsTriangles": 3,
+     "rowsOfWideIslandsAtItsThreePlaces": [
+      3,
+      1,
+      1
+     ],
+     "allThreePlacesHaveOne": true,
+     "greatestDifferenceOfThoseRowsFromItsOwnMm": 0.0
+    },
+    {
+     "triangleRow": 2920,
+     "rows": [
+      6494,
+      2868,
+      2869
+     ],
+     "lengthMm": 7.14,
+     "texelsLong": 15.74,
+     "islandsTriangles": 3,
+     "rowsOfWideIslandsAtItsThreePlaces": [
+      1,
+      1,
+      3
+     ],
+     "allThreePlacesHaveOne": true,
+     "greatestDifferenceOfThoseRowsFromItsOwnMm": 0.0
+    },
+    {
+     "triangleRow": 3959,
+     "rows": [
+      6480,
+      2860,
+      6473
+     ],
+     "lengthMm": 9.06,
+     "texelsLong": 90.78,
+     "islandsTriangles": 3,
+     "rowsOfWideIslandsAtItsThreePlaces": [
+      1,
+      1,
+      1
+     ],
+     "allThreePlacesHaveOne": true,
+     "greatestDifferenceOfThoseRowsFromItsOwnMm": 0.0
+    },
+    {
+     "triangleRow": 4030,
+     "rows": [
+      3033,
+      3034,
+      3035
+     ],
+     "lengthMm": 4.51,
+     "texelsLong": 8.4,
+     "islandsTriangles": 1,
+     "rowsOfWideIslandsAtItsThreePlaces": [
+      1,
+      1,
+      1
+     ],
+     "allThreePlacesHaveOne": true,
+     "greatestDifferenceOfThoseRowsFromItsOwnMm": 0.0
+    },
+    {
+     "triangleRow": 4050,
+     "rows": [
+      2857,
+      2858,
+      2859
+     ],
+     "lengthMm": 3.98,
+     "texelsLong": 8.4,
+     "islandsTriangles": 1,
+     "rowsOfWideIslandsAtItsThreePlaces": [
+      1,
+      1,
+      1
+     ],
+     "allThreePlacesHaveOne": true,
+     "greatestDifferenceOfThoseRowsFromItsOwnMm": 0.0
+    },
+    {
+     "triangleRow": 4061,
+     "rows": [
+      3066,
+      3067,
+      3068
+     ],
+     "lengthMm": 1.93,
+     "texelsLong": 4.2,
+     "islandsTriangles": 1,
+     "rowsOfWideIslandsAtItsThreePlaces": [
+      2,
+      1,
+      2
+     ],
+     "allThreePlacesHaveOne": true,
+     "greatestDifferenceOfThoseRowsFromItsOwnMm": 0.0
+    },
+    {
+     "triangleRow": 5769,
+     "rows": [
+      3075,
+      3076,
+      3077
+     ],
+     "lengthMm": 1.57,
+     "texelsLong": 3.15,
+     "islandsTriangles": 1,
+     "rowsOfWideIslandsAtItsThreePlaces": [
+      1,
+      2,
+      1
+     ],
+     "allThreePlacesHaveOne": true,
+     "greatestDifferenceOfThoseRowsFromItsOwnMm": 0.0
+    }
+   ]
+  },
+  "filmStanding": {
+   "file": "donnie-head.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "paintPx": [
+    2048,
+    2048
+   ],
+   "points": 15756,
+   "shapes": 67,
+   "skinTriangles": 18675,
+   "islands": 296,
+   "theLargestIslandsTriangles": 14666,
+   "lineIslands": 111,
+   "trianglesOfLineIslands": 143,
+   "skinTrianglesNear": 185,
+   "nearTrianglesOfLineIslands": 7,
+   "ofThemWithARowOfAWideIslandAtAllThreePlaces": 0,
+   "triangles": [
+    {
+     "triangleRow": 10355,
+     "rows": [
+      8153,
+      8154,
+      8155
+     ],
+     "lengthMm": 0.78,
+     "texelsLong": 3.08,
+     "islandsTriangles": 1,
+     "rowsOfWideIslandsAtItsThreePlaces": [
+      1,
+      0,
+      0
+     ],
+     "allThreePlacesHaveOne": false,
+     "greatestDifferenceOfThoseRowsFromItsOwnMm": 0.0
+    },
+    {
+     "triangleRow": 10356,
+     "rows": [
+      8514,
+      8512,
+      8511
+     ],
+     "lengthMm": 0.78,
+     "texelsLong": 3.07,
+     "islandsTriangles": 3,
+     "rowsOfWideIslandsAtItsThreePlaces": [
+      1,
+      0,
+      1
+     ],
+     "allThreePlacesHaveOne": false,
+     "greatestDifferenceOfThoseRowsFromItsOwnMm": 0.0
+    },
+    {
+     "triangleRow": 10357,
+     "rows": [
+      8511,
+      8512,
+      8513
+     ],
+     "lengthMm": 1.43,
+     "texelsLong": 5.43,
+     "islandsTriangles": 3,
+     "rowsOfWideIslandsAtItsThreePlaces": [
+      1,
+      0,
+      1
+     ],
+     "allThreePlacesHaveOne": false,
+     "greatestDifferenceOfThoseRowsFromItsOwnMm": 0.0
+    },
+    {
+     "triangleRow": 10377,
+     "rows": [
+      8464,
+      8465,
+      8466
+     ],
+     "lengthMm": 0.77,
+     "texelsLong": 2.65,
+     "islandsTriangles": 3,
+     "rowsOfWideIslandsAtItsThreePlaces": [
+      1,
+      0,
+      0
+     ],
+     "allThreePlacesHaveOne": false,
+     "greatestDifferenceOfThoseRowsFromItsOwnMm": 0.0
+    },
+    {
+     "triangleRow": 10378,
+     "rows": [
+      8464,
+      8466,
+      8468
+     ],
+     "lengthMm": 0.78,
+     "texelsLong": 2.7,
+     "islandsTriangles": 3,
+     "rowsOfWideIslandsAtItsThreePlaces": [
+      1,
+      0,
+      1
+     ],
+     "allThreePlacesHaveOne": false,
+     "greatestDifferenceOfThoseRowsFromItsOwnMm": 0.0
+    },
+    {
+     "triangleRow": 10379,
+     "rows": [
+      8515,
+      8513,
+      8512
+     ],
+     "lengthMm": 1.42,
+     "texelsLong": 5.42,
+     "islandsTriangles": 3,
+     "rowsOfWideIslandsAtItsThreePlaces": [
+      1,
+      1,
+      0
+     ],
+     "allThreePlacesHaveOne": false,
+     "greatestDifferenceOfThoseRowsFromItsOwnMm": 0.0
+    },
+    {
+     "triangleRow": 10380,
+     "rows": [
+      8467,
+      8465,
+      8464
+     ],
+     "lengthMm": 0.75,
+     "texelsLong": 2.6,
+     "islandsTriangles": 3,
+     "rowsOfWideIslandsAtItsThreePlaces": [
+      1,
+      0,
+      1
+     ],
+     "allThreePlacesHaveOne": false,
+     "greatestDifferenceOfThoseRowsFromItsOwnMm": 0.0
+    }
+   ]
+  }
+ }
+}
