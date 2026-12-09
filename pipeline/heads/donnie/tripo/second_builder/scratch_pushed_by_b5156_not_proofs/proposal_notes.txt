@@ -1,0 +1,19 @@
+PROPOSAL NOTES (scratch, mine; nothing drawn, nothing sent). Written 9:04 AM MT, Dec 9.
+Candidate: FILM's picture-left eye at the laugh's peak shows less ball than rough's and than the copy's opening.
+MEASURED by the folder's own readings on the standing pair (ecafd11e, 0ede6f9a):
+- lid_edge_at_the_laugh_on_the_page.json, ball px seen, gl: 26.3: film 184 / 247 (picture's left / right), rough 214 / 251
+  (rough over film 1.163, 1.016); 13.3: film 769 / 1006, rough 888 / 1066 (1.155, 1.06). Row B2892 (2), B2902 (1) bar: within 10 in 100
+  (red by value: 1.147 to 1.180). The row's first direction was the lead's: "on rough the lower lid covers the ball as on film".
+- eye_dark_over_the_opening_at_the_laugh.json (B3297 (4) reader, 26.3 gl): opening's tallest column: copy 18 / 18, film 13 / 17,
+  rough 19 / 18; opening's width copy 44 / 53, film 46 / 48, rough 51 / 54; dark's widest row copy 32 / 38, film 23 / 29, rough 27 / 31;
+  dark px copy 484 / 539, film 189 / 281, rough 252 / 286; dark over opening copy 0.748 / 0.742, film 0.476 / 0.575, rough 0.46 / 0.478.
+- AD HOC by me at 70, 1 to 1 (stills /dev/shm/rr3/w/w7F.{film,rough}.laugh.70.png, boxes 760,421,788,438 and 803,421,836,438; copy of F3
+  scaled 0.3336 LANCZOS, the folder's boxes scaled): dark px (r<115 and g<95): copy 54 / 69 (right touches the box's edge), film 17 / 30,
+  rough 26 / 31. File /dev/shm/g/prop/eyes70.dark.json, picture eyes70.x6.png.
+- The json holds trials D and E of the first builder (roughDNotLanded, filmDNotLanded, roughENotLanded, filmENotLanded): history UNKNOWN
+  to me; asked the first builder 8:28 AM (no answer yet).
+Bound by rulings: no eyeball point moved; whites are the light's; no mend toward a black disc; the eye rows "stay red by name".
+Lever not yet found: which shape of the laugh's mix (cheekSquintLeft 0.75, mouthSmileLeft 1, brows, the page's eyeLookOutLeft 0.43)
+narrows film's left opening against rough's: a PRINT on the two files first (cause before any bar).
+Other things seen by me at 70 1x on /dev/shm/g/prop/seat70.png (not mine or closed): mustache thin against the copy's (no repaint at
+rest), cheeks' red, hair's colour, the pose.

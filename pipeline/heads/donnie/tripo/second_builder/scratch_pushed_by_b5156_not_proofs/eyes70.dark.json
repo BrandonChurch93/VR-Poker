@@ -1,0 +1,58 @@
+{
+ "film": {
+  "left": {
+   "px": 17,
+   "widest": 9,
+   "tallest": 3,
+   "touchesEdge": false
+  },
+  "right": {
+   "px": 30,
+   "widest": 9,
+   "tallest": 5,
+   "touchesEdge": false
+  }
+ },
+ "rough": {
+  "left": {
+   "px": 26,
+   "widest": 9,
+   "tallest": 5,
+   "touchesEdge": false
+  },
+  "right": {
+   "px": 31,
+   "widest": 10,
+   "tallest": 5,
+   "touchesEdge": false
+  }
+ },
+ "copy": {
+  "left": {
+   "px": 54,
+   "widest": 10,
+   "tallest": 6,
+   "touchesEdge": false
+  },
+  "right": {
+   "px": 69,
+   "widest": 16,
+   "tallest": 5,
+   "touchesEdge": true
+  }
+ },
+ "copyFull": {
+  "left": {
+   "px": 500,
+   "widest": 33,
+   "tallest": 18,
+   "touchesEdge": false
+  },
+  "right": {
+   "px": 546,
+   "widest": 38,
+   "tallest": 18,
+   "touchesEdge": true
+  }
+ }
+}
