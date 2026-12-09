@@ -1,0 +1,6 @@
+start memory 7137 disk 3320 11:48:05 AM
+tree 0bf71b8cf2bc0a7416bb40093795457f7409fdd3 donnie film 1b847a62d9b9; differs: 
+tool run: exit 0 11:48:20 AM
+changed by the tool:  M src/scenes/men/holds.measured.json  M src/scenes/men/lips.measured.json ;  2 files changed, 2 insertions(+), 2 deletions(-)
+holds rows, both files as the tool writes them: vitest exit 0:       Tests  15 passed (15)    Duration  8.55s (transform  11:48:30 AM
+tool --check after: exit 0 11:48:41 AM
