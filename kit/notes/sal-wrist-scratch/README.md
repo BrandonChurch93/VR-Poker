@@ -242,3 +242,25 @@ THE CONTROL (seed 2 alone, a second run), so that the 0 is not a blind 0: his ow
 differs from the step's on 859 off-step ticks; the seat on 0; the yaw asked of the world and seat of the
 step BEFORE his last differs from the yaw asked now on 3,354 of 53,718, 5.9491 deg at most.
 NOT read: the film tier; other seeds; a night that is not night.first; play (the statement stands off).
+
+LATER PRINTS OF THE SAME (the lead's B4498 (2)), MEASURED with `chain_yaw.sh` (the hook laid, one at a time;
+`zz.yawstep.test.ts` now takes `TIER` and `PRESET` and prints its control in every run):
+- film, night.first, seed 2: 0 of the 875 ticks the statement acts on, 0 of 53,724 off-step ticks; the control:
+  his row differs on 859, the seat on 0, the step before's world on 3,354 of 53,718 (5.9491 deg at most).
+- rough, night.later, seed 1987 (118,937 ticks drawn, 89,203 off-step, the statement acts on 1,372): 0 and 0;
+  the control: his row differs on 1,512, the seat on 0, the step before's world on 6,480 of 89,197 (4.7927 deg).
+- rough, night.first, the control on seeds 1987 and 3: his row differs on 1,484 and 1,255, the seat on 0 and
+  0, the step before's world on 5,775 of 91,726 (5.9491 deg) and 5,445 of 76,622 (4.7927 deg); the yaw 0 and 0.
+The head of steptalk.ts (3cad4a32; carried to the lay as a3f48cc8 by `carry_cmt.sh`) was written before these
+and still names the film tier and a night that is not night.first as UNKNOWN. UNKNOWN still: other seeds, film
+on seeds 1987 and 3, night.later on film, play.
+
+## His right elbow against his right hold on the money's off-step ticks (the lead's B4524 (3)), Dec 8, 2026
+
+A print only. `mk_elbowhold.py` makes `tests/zz.elbowhold.test.ts`, a copy of tests/scene.sal.body-wholestep
+with one more print (take it out of `tests/` again). MEASURED on 3cad4a32 (384.71 s; the copy reads 24 passed,
+3 expected fail, as the file does): on the money's off-step ticks his elbow moves over 0.01 mm on (134, 893
+and 529 on seeds 2, 1987, 3) his hold stands (0.01 mm) on 0, 0 and 0; his hold moves and the elbow moves
+further than the hold on 0, 0 and 0; the elbow no further than the hold on 134, 893 and 529. All are told the
+money's by the top's change and the clear at once. The elbow's largest 0.89, 2.47 and 1.31 mm, each in "call".
+No mend was named of it; what the three NOT MET rows of the elbow ask is the lead's to rule.

@@ -17,14 +17,16 @@ import { readTheList } from "../src/sound/testing/listread";
 type Rec = { tick: number; faceTick: number; gone: number; play: boolean; heldForSip: boolean; on: boolean; world: never; seat: never; numbers: never; c: never };
 const DEG = 180 / Math.PI;
 const SEEDS = (process.env.SEEDS ?? "2,1987,3").split(",").map(Number);
-describe("yawstep", () => {
+const TIER = (process.env.TIER ?? "rough") as "film" | "rough";
+const PRESET = process.env.PRESET ?? "night.first";
+describe(`yawstep ${PRESET} ${TIER}`, () => {
   for (const seed of SEEDS) {
     it(`seed ${seed}`, async () => {
       await readTheList();
-      const man = await joinFromDisk("rough", { stepped: false });
+      const man = await joinFromDisk(TIER, { stepped: false });
       seatSal(man, config);
       const unreg = registerSalHandSteps(man, config);
-      const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const night = startNight({ preset: PRESET, seed, mode: "capture", autoplay: true });
       const world = night.engine.world;
       let rec: Rec | null = null;
       (globalThis as unknown as { __zzYaw?: (r: Rec) => void }).__zzYaw = (r) => { rec = r; };
@@ -81,7 +83,7 @@ describe("yawstep", () => {
       const say = (i: number, name: string): string => `${name}: differs at all on ${sums[i].any}, by over 1e-9 rad on ${sums[i].over}, greatest ${(sums[i].most * DEG).toFixed(6)} deg${sums[i].at < 0 ? "" : ` at tick ${sums[i].at}`}`;
       console.log(
         [
-          `YAWSTEP seed ${seed}: ${ticks} ticks drawn in ${((Date.now() - t0) / 1000).toFixed(1)} s (the game over: ${world.game.over}); draws with no record ${noRec}; off-step ticks ${off}, of them with no step kept ${noStep}; a card of his on its way on ${onAll}; the statement acts on ${acts}. The yaw it asks is not 0 on ${turned} off-step ticks (${turnedActs} where it acts), its greatest ${(mostNow * DEG).toFixed(3)} deg; it differs from the off-step tick before of the same step on ${moved}.`,
+          `YAWSTEP ${PRESET}, ${TIER}, seed ${seed}: ${ticks} ticks drawn in ${((Date.now() - t0) / 1000).toFixed(1)} s (the game over: ${world.game.over}); draws with no record ${noRec}; off-step ticks ${off}, of them with no step kept ${noStep}; a card of his on its way on ${onAll}; the statement acts on ${acts}. The yaw it asks is not 0 on ${turned} off-step ticks (${turnedActs} where it acts), its greatest ${(mostNow * DEG).toFixed(3)} deg; it differs from the off-step tick before of the same step on ${moved}.`,
           `YAWSTEP seed ${seed} where the statement acts, ${say(0, "the tick's world against the step's world, the tick's seat")}`,
           `YAWSTEP seed ${seed} where the statement acts, ${say(1, "the tick's world and seat against the step's world and seat")}`,
           `YAWSTEP seed ${seed} every off-step tick, ${say(2, "the tick's world against the step's world, the tick's seat")}`,
