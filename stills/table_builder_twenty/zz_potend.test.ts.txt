@@ -1,0 +1,145 @@
+// A reading tool of table_builder_twenty's, no bar: the pot's one-tick trial, bars 1, 2, 4, 5 and 9 AS DRAWN with the
+// three men's real givers (night.first, seed ZZ_SEED, the made-up player, the list read first, rough tier, every
+// tick drawn from the first), on the pot stamped inside ticks ZZ_FROM to ZZ_TO. For every piece of a pot going
+// alone: the first tick its drawn row is off where it lay (0.001 mm), the first tick the world's place is, the
+// last tick it is drawn on its move, its largest drawn step, and on the tick it is drawn where the world rests
+// it: how far that drawn row is from the world's place and that tick's step beside the step before. And the ms
+// of the table's draw alone on every tick of the window (performance.now() around tableSystem.draw).
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, Thing, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { yawOf } from "../src/scenes/table/kinds";
+import { KINDS } from "../src/scenes/table/kinds";
+import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const SEED = Number(process.env.ZZ_SEED ?? 2);
+const ARC_DEG = 0.02;
+const HALF_DEG = 0.01;
+const deg = (r: number) => (r * 180) / Math.PI;
+const wrap = (d: number) => { const w = ((d % 360) + 540) % 360 - 180; return w === -180 ? 180 : w; };
+const num = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => { throw new Error("a stand-in was asked for: the built files did not load"); };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({ standIn: noStandIn, load: async () => { const body = await parseGlb(bodyFile("vince")); return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" }); } })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({ standIn: noStandIn, load: async () => { const body = await parseGlb(bodyFile("donnie")); return joinDonnie({ config, body: body.scene, animations: body.animations }); } })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn]).toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => { if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh; });
+  return {
+    root: (every! as THREE.InstancedMesh).parent as THREE.Object3D,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f); vince.draw(world, f); donnie.draw(world, f); const t0 = performance.now(); tableSystem.draw!(world, f); return performance.now() - t0;
+    },
+    dispose() { sal.dispose?.(); vince.dispose?.(); donnie.dispose?.(); },
+  };
+};
+
+const hyp = (a: number, b: number, c = 0) => Math.sqrt(a * a + b * b + c * c);
+
+it("potend", { timeout: 900_000 }, async () => {
+  await readTheList();
+  const scene = await sceneOf();
+  try {
+    const FROM = Number(process.env.ZZ_FROM), TO = Number(process.env.ZZ_TO);
+    const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const world: World = n.engine.world;
+    const m = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3();
+    interface Piece { id: string; nth: number; first: number; lay: number[]; drawnOff: number; worldOff: number; lastOn: number; big: number; bigAt: number; was: number[] | null; wasStep: number; endTick: number; endFrom: number; endStep: number; stepBefore: number; rested: number }
+    const pieces = new Map<string, Piece>();
+    const ms: number[] = [];
+    const alone = new Set<string>();
+    while (world.tick < TO) {
+      n.engine.step(1);
+      const took = scene.draw(world, SEED);
+      if (world.tick < FROM) continue;
+      ms.push(took);
+      const list = world.things.list as Thing[];
+      const drawnAt = new Map<string, number[]>();
+      for (const o of scene.root.children) {
+        const mesh = o as THREE.InstancedMesh;
+        if (!mesh.isInstancedMesh || mesh.name !== "every stack" || !mesh.visible) continue;
+        const rows = mesh.userData.rows as string[];
+        for (let r = 0; r < mesh.count; r++) {
+          if (!rows[r]) continue;
+          mesh.getMatrixAt(r, m);
+          m.premultiply(mesh.matrixWorld);
+          const e = m.elements;
+          if (hyp(e[4]!, e[5]!, e[6]!) <= 0) continue;
+          m.decompose(p, q, s);
+          drawnAt.set(rows[r]!, [p.x, p.y, p.z]);
+        }
+      }
+      for (const t of list) {
+        if (!t || t.kind !== "stack" || !t.data || t.data.mvKind !== "pot" || typeof t.data.mvSeat !== "string") continue;
+        const first = Number(t.data.mvFirst);
+        if (!(first >= FROM)) continue;
+        const row = drawnAt.get(t.id);
+        if (!row) continue;
+        let pc = pieces.get(t.id);
+        if (!pc) {
+          pc = { id: t.id, nth: Number(t.data.mvNth), first, lay: [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)], drawnOff: -1, worldOff: -1, lastOn: -1, big: 0, bigAt: -1, was: null, wasStep: 0, endTick: -1, endFrom: 0, endStep: 0, stepBefore: 0, rested: -1 };
+          pieces.set(t.id, pc);
+        }
+        if (!alone.has(t.id) && (t.data.mvAlone === true || stepsOnMove(list, t)?.alone === true)) alone.add(t.id);
+        const d = drawnOnMove(world, t, world.tick);
+        const step = pc.was ? hyp(row[0]! - pc.was[0]!, row[1]! - pc.was[1]!, row[2]! - pc.was[2]!) : 0;
+        if (pc.drawnOff < 0 && hyp(row[0]! - pc.lay[0]!, row[1]! - pc.lay[1]!, row[2]! - pc.lay[2]!) > 0.000001) { pc.drawnOff = world.tick; }
+        if (pc.worldOff < 0 && hyp(t.p[0] - pc.lay[0]!, t.p[1] - pc.lay[1]!, t.p[2] - pc.lay[2]!) > 0.000001) pc.worldOff = world.tick;
+        if (step > pc.big) { pc.big = step; pc.bigAt = world.tick; }
+        if (d) pc.lastOn = world.tick;
+        // The world at rest: no path, on the table, in no hand.
+        const atRest = t.data.path !== true && t.where === "table" && t.heldBy === null;
+        if (pc.rested < 0 && pc.worldOff >= 0 && atRest) pc.rested = world.tick;
+        // The tick the drawn row is first where the world has it at rest, after it left.
+        if (pc.endTick < 0 && pc.drawnOff >= 0 && atRest && hyp(row[0]! - t.p[0], row[1]! - t.p[1], row[2]! - t.p[2]) < 0.000001) {
+          pc.endTick = world.tick; pc.endStep = step; pc.stepBefore = pc.wasStep;
+          pc.endFrom = pc.was ? hyp(pc.was[0]! - t.p[0], pc.was[1]! - t.p[1], pc.was[2]! - t.p[2]) : 0;
+        }
+        pc.wasStep = step;
+        pc.was = row;
+      }
+    }
+    const all = [...pieces.values()].filter((pc) => alone.has(pc.id)).sort((a, b) => a.first - b.first || a.nth - b.nth);
+    const byPot = new Map<number, Piece[]>();
+    for (const pc of all) { const l = byPot.get(pc.first) ?? []; l.push(pc); byPot.set(pc.first, l); }
+    for (const [first, l] of byPot) {
+      const diffs = l.map((pc) => pc.drawnOff - pc.worldOff);
+      const most = Math.max(0, ...[...new Set(l.map((pc) => pc.drawnOff))].map((tk) => l.filter((pc) => pc.drawnOff === tk).length));
+      let outOfOrder = 0;
+      for (let a = 0; a < l.length; a++) for (let b = a + 1; b < l.length; b++) if ((l[a]!.worldOff < l[b]!.worldOff && l[a]!.drawnOff > l[b]!.drawnOff) || (l[a]!.worldOff > l[b]!.worldOff && l[a]!.drawnOff < l[b]!.drawnOff)) outOfOrder++;
+      console.log(`POTEND seed ${SEED}, the pot stamped first ${first}, ${l.length} pieces going alone: drawn first off their place on ticks ${Math.min(...l.map((pc) => pc.drawnOff))} to ${Math.max(...l.map((pc) => pc.drawnOff))}; the world's ${Math.min(...l.map((pc) => pc.worldOff))} to ${Math.max(...l.map((pc) => pc.worldOff))}; drawn less the world's: ${Math.min(...diffs)} to ${Math.max(...diffs)} ticks; pieces drawn off before the world's ${diffs.filter((x) => x < 0).length}, over 4 ticks after ${diffs.filter((x) => x > 4).length}; never drawn off ${l.filter((pc) => pc.drawnOff < 0).length}; the most on one drawn tick ${most}; pairs out of the world's order ${outOfOrder}.\n` +
+        `  The largest drawn step ${(Math.max(...l.map((pc) => pc.big)) * 1000).toFixed(2)} mm (${l.reduce((a, b) => (b.big > a.big ? b : a)).id}, tick ${l.reduce((a, b) => (b.big > a.big ? b : a)).bigAt}); steps over 50 mm ${l.filter((pc) => pc.big > 0.05).length} pieces.\n` +
+        `  THE END: pieces drawn where the world rests them by the window's end ${l.filter((pc) => pc.endTick >= 0).length} of ${l.length}; the last such tick ${Math.max(...l.map((pc) => pc.endTick))}, the world's last rest tick ${Math.max(...l.map((pc) => pc.rested))}; drawn end tick less the world's rest tick ${Math.min(...l.map((pc) => pc.endTick - pc.rested))} to ${Math.max(...l.map((pc) => pc.endTick - pc.rested))}; the step on that tick: the largest ${(Math.max(...l.map((pc) => pc.endStep)) * 1000).toFixed(4)} mm; that step less the step before it: the largest ${(Math.max(...l.map((pc) => pc.endStep - pc.stepBefore)) * 1000).toFixed(4)} mm (pieces over 0.001 mm: ${l.filter((pc) => pc.endStep - pc.stepBefore > 0.000001).length}).\n` +
+        l.map((pc) => `    ${pc.id} nth ${pc.nth}: drawn off ${pc.drawnOff}, world off ${pc.worldOff} (${pc.drawnOff - pc.worldOff}); largest step ${(pc.big * 1000).toFixed(2)} at ${pc.bigAt}; world rest ${pc.rested}, drawn end ${pc.endTick}, end step ${(pc.endStep * 1000).toFixed(4)} after ${(pc.stepBefore * 1000).toFixed(4)}`).join("\n"));
+    }
+    const sorted = [...ms].sort((a, b) => a - b);
+    console.log(`POTEND seed ${SEED} ticks ${FROM} to ${TO}: the table's draw alone, ms a tick: ${ms.length} ticks; mean ${(ms.reduce((a, b) => a + b, 0) / ms.length).toFixed(4)}; median ${sorted[Math.floor(sorted.length / 2)]!.toFixed(4)}; the 95th of 100 ${sorted[Math.floor(sorted.length * 0.95)]!.toFixed(4)}; the largest ${sorted[sorted.length - 1]!.toFixed(4)} (tick ${FROM + ms.indexOf(sorted[sorted.length - 1]!)}).`);
+  } finally { scene.dispose(); }
+});

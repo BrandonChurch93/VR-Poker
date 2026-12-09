@@ -64,3 +64,29 @@ ASKED, not assumed: (a) with the camera moved by the hand while the print is on 
 start stay where the slot was drawn on the made tick (MY DEFAULT) or follow the slot; (b) how many ticks
 the road takes: way (A)'s own 18 to 25 (MY DEFAULT: the road ends on way (A)'s rest tick) or a number of
 the lead's.
+
+ADDED Dec 9, 2026, after the lead's B5402 (2) (about 3:14 PM MT). Words only; still no build, no row.
+THE LEAD'S ANSWERS, his words:
+(a) "Neither wholly: while any part of the print is still in the slot it goes with the slot (the camera
+    carries it); from the tick it is wholly out, its road starts where it then is and follows the hand no
+    longer. The bar as words: on no tick is the print drawn apart from the slot before it is wholly out, and
+    on no tick after is it drawn inside the camera's box. If one build cannot hold that, say so with the
+    cost; then your default (the start stays where the slot was drawn on the made tick) stands for the first
+    build, the fault named."
+(b) "Your default stands: way (A)'s own 18 to 25 ticks, ending on way (A)'s rest tick, so the world's lists
+    stay the same to the byte."
+WHAT THAT CHANGES IN THE BARS ABOVE:
+- Bar 2 holds on EVERY tick the print is not wholly out, not on the made tick alone: on each such tick the
+  part of the print still inside lies in the slot as the camera is drawn on that tick (the same 1.0 mm and
+  2 degrees, still MINE for the lead to rule).
+- NEW bar 2b: "wholly out" is the first tick the print's trailing short edge is ahead of the slot's mouth as
+  drawn; its tick is printed for every print read. From that tick the road is fixed: its start is the drawn
+  row of that tick and no later move of the hand or the camera changes any drawn row of the road (read by
+  moving the camera after that tick in one case: 0 rows differ).
+- Bar 6's last part is the lead's own words: on no tick after it is wholly out is any sampled point of the
+  print inside the camera's box, where the camera is drawn on that tick (a hand may carry the camera back
+  over the road; that case is read, and if it cannot hold it is said with its cost).
+- Bar 1 stands as written (b): the world's lists the same to the byte, the road ending on way (A)'s rest tick.
+- The cases read gain one: the camera in the player's hand MOVED while the print is coming out and after.
+NOT KNOWN before a build: whether one build holds (a); the ticks a print takes to be wholly out (107 mm of
+print through a slot in 18 to 25 ticks with the road still to go).

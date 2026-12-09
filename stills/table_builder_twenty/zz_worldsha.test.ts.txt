@@ -1,0 +1,33 @@
+// A reading tool of table_builder_twenty's, no bar: the world alone, a whole night of seed ZZ_SEED: the sha256 of
+// every happening in order, and the sha256 of every thing's id, place, turn, where and holder on every tick.
+import { createHash } from "node:crypto";
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { Thing } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+
+it("worldsha", { timeout: 900_000 }, async () => {
+  await readTheList();
+  for (const seed of String(process.env.ZZ_SEEDS ?? "2,1987").split(",").map(Number)) {
+    const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    const hap = createHash("sha256"), things = createHash("sha256"), told = createHash("sha256");
+    let ticks = 0, haps = 0, rows = 0, tolds = 0;
+    const f = new Float64Array(7);
+    const bytes = new Uint8Array(f.buffer);
+    for (let i = 0; i < 400000 && !world.game.over; i++) {
+      n.engine.step(1);
+      ticks++;
+      for (const h of world.game.happenings) { hap.update(JSON.stringify(h)); hap.update("\n"); haps++; }
+      for (const h of (world.things as unknown as { happened?: unknown[] }).happened ?? []) { told.update(`${world.tick} ${JSON.stringify(h)}\n`); tolds++; }
+      for (const t of world.things.list as Thing[]) {
+        if (!t) continue;
+        f[0] = t.p[0]; f[1] = t.p[1]; f[2] = t.p[2]; f[3] = t.q[0]; f[4] = t.q[1]; f[5] = t.q[2]; f[6] = t.q[3];
+        things.update(`${t.id}|${t.where}|${String(t.heldBy)}|${String(t.owner)}|`);
+        things.update(bytes);
+        rows++;
+      }
+    }
+    console.log(`WORLDSHA seed ${seed}: ${ticks} ticks, over ${world.game.over}; happenings ${haps}, sha256 ${hap.digest("hex")}; the table's own told things (things.happened as read each tick) ${tolds}, sha256 ${told.digest("hex")}; thing rows ${rows}, sha256 ${things.digest("hex")}`);
+  }
+});

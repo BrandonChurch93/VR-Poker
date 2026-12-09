@@ -1,0 +1,73 @@
+THE POT'S PIECES LEAVING ON ONE TICK: THE TRIAL'S READS (the lead's B5402 (3)). table_builder_twenty, Dec 9, 2026.
+Words first: b5402.pot-onetick.bars.words.txt (stills 9afd6e9d5dc15f86b8b72dc9f3f013e6ce0aa7af), pushed before the build.
+Trial: branch agent/blender-table-trial-potapart, named to no one, not offered. Line b9900872ba2a90b99eda6d3fe15d7028958f4c46.
+TEST aef3b0181bdb6a344c1a5db37426865d429a6946 (tests/table.potapart.test.ts). MEND 34cd2458c015fe6b85148fad5c8ae075420e8179
+(src/scenes/table/handsteps.ts, src/scenes/table/money.ts). Every read from a tree with 0 changes; each run alone.
+Every number MEASURED on this machine unless said. Headset: UNKNOWN against every ms and seconds number.
+No picture was made. No eye has read the trial.
+
+BAR 1 (each piece's first drawn tick off its place, against the world's own, 0 to 4 ticks after).
+  The test (a giver with no steps at the three seats, the world alone drawn by the table's own reader, 70,000 ticks):
+    aef3b018: 2 failed of 2. seed 2: 12 pots, 200 pieces, 150 out; seed 1987: 13 pots, 247 pieces, 206 out.
+    34cd2458: 2 passed of 2, 32.9 s. 0 of 200 and 0 of 247 out.
+  As drawn with the three men's real givers (zz_potend, every tick drawn from the first):
+    seed 2, the pot stamped 15,661, 34 pieces to You:
+      line : drawn off on ticks 15,666 to 15,666; the world's 15,663 to 15,762; drawn less the world's -96 to 3; 32 before the world's.
+      trial: drawn off on ticks 15,666 to 15,762; the world's 15,663 to 15,762; drawn less the world's 0 to 3; 0 before, 0 over 4 after.
+    seed 1987, the pot stamped 62,750, 36 pieces, Donnie's own:
+      line : drawn off 62,753 to 62,753; the world's 62,752 to 62,857; -104 to 1; 35 before the world's.
+      trial: drawn off 62,753 to 62,857; the world's 62,752 to 62,857; 0 to 1; 0 before, 0 over 4 after.
+  MET.
+BAR 2 (no more than 2 on one drawn tick). Test: 2 and 2 (line 34 and 36). As drawn: seed 2 the most 2 (line 34);
+  seed 1987 the most 1 (line 36). MET.
+BAR 3 (the world's order). Pairs out of order: 0 in the test, 0 and 0 as drawn. MET.
+BAR 4 (no step over the line's own largest on the same push; the table's counts of steps over 50 and 60 mm not more).
+  seed 2's push as drawn: line 48.65 mm (stack.Vince.4, tick 15,666), trial 48.65 mm (stack.Vince.4, tick 15,687). Not over.
+  seed 1987's push as drawn: line 48.09 mm (stack.Donnie.4, tick 62,753), trial 48.39 mm (stack.Vince.5, tick 62,818):
+    OVER the line's by 0.30 mm. NOT MET as the bar is written. No piece's step is over 50 mm on either.
+  A piece's own largest step, trial less line: seed 2 from -1.86 mm (stack.You.12, 48.44 to 46.58) to +0.83 mm
+    (stack.Donnie.12, 46.85 to 47.68); seed 1987 from -1.00 mm (stack.Sal.2) to +1.93 mm (stack.Vince.11, 44.61 to 46.54;
+    stack.You.2, 45.13 to 47.06). Why a piece's steps change with its start tick: NOT READ.
+  The test, all pots of 70,000 ticks: the largest step 48.65 and 48.65 mm (seed 2), line 48.67 and trial 48.66 mm (seed 1987).
+  tests/table.loosesteps and tests/table.fansteps: green in the group on the trial, as on its base.
+BAR 5 (the end is the world's place). As drawn, both pushes, line and trial: 34 of 34 and 36 of 36 pieces drawn where the
+  world rests them on the world's own rest tick (the last 15,791 and 62,886); the step on that tick 0.0000 mm at the
+  most; pieces with that step over 0.001 mm more than the step before: 0. MET. (The drawn way of a piece ends
+  before the world's path does and the piece stands drawn at its end till then: seed 2 the last piece is down
+  on tick 15,779 drawn and 15,791 in the world; on the line all were down by 15,687.)
+BAR 6 (the world's lists the same to the byte). zz_worldsha, the world alone, whole nights, line and trial alike:
+  seed 2   : happenings 1,009 sha256 645a8ea2...; the table's told things 1,668 f56fdbc5...; every thing on every tick 10,666,704 rows 7588f4d7...
+  seed 1987: happenings 1,740 6ad62b7e...; told 3,262 f42fa55b...; 23,604,023 rows caf097f4...
+  (whole hashes in worldsha.*.raw rows below). MET. 1 min 0 s and 1 min 1 s.
+BAR 7 (nothing else is drawn otherwise). zz_potcast, whole nights as drawn with the real men, line and trial:
+  seed 2   : the drawn row (place and turn) of every stack on every tick but a pot's piece going alone: 5,032,366 rows,
+             sha256 352337e20faba880ab92585d1eb2a630a925a249ed4ab209e0aaf5f43cdbed8c on BOTH. Every card: 3,724,864 rows,
+             abec2e189b4d1497b234b800e6866ec4ee8bb0d53b50d612eb29a0167671996f on BOTH. A pot's pieces going alone: 118,539 rows,
+             59c905c4... line, 14638bba... trial (they differ, as the mend means them to).
+  seed 1987: stacks 13,878,220 rows 6487003e0e7a9a76a43f5ea9c0968c7b238ff78abc49c343bc4bc59d516a97b1 on BOTH; cards 6,360,068 rows
+             8d761fc74be9f19bc4c5c1a908b2ff2b88f1d414cf3fe1059a02743a31175682 on BOTH; pot pieces alone 306,665 rows, f9f0ea91... line, 8f2aa326... trial.
+  MET. 234 s, 234 s, 411 s, 415 s.
+BAR 8 (the rows). npx tsc --noEmit exit 0. The table's group: 84 files, 1 failed; 1,043 tests: 1 failed, 1,041 passed,
+  1 expected fail; 678.95 s. The one red: tests/table.throwman, the fan through Donnie's head, 0.0676 against 0.05
+  (red on the base too; on the named list). The joiner's three on 34cd2458: tests/table.dealjoin 5 passed of 5,
+  78.05 s; tests/shop.economy-stress 12 of 12, 83.40 s; tests/hands.playthrough 6 of 6, 66.13 s. `new WeakMap` in
+  src/scenes/table 4. No limit lengthened, no row skipped or weakened. vite.config.ts not touched. MET.
+BAR 9 (the time is printed, not passed). The table's draw alone, ms a tick, one run each, this machine:
+  seed 2, ticks 15,655 to 15,800 (146): line mean 0.4270, median 0.4200, 95th of 100 0.5576, largest 0.7653;
+                                        trial mean 0.4549, median 0.4512, 95th 0.6547, largest 1.3543.
+  seed 1987, ticks 62,740 to 62,900 (161): line mean 0.9978, median 0.9397, 95th 1.7731, largest 3.8833;
+                                           trial mean 1.0060, median 0.9883, 95th 1.4137, largest 2.5052.
+  One run each; what share is the run's own spread: UNKNOWN. No ms bar.
+
+SEEN BESIDE, numbers only, nothing mended:
+- Pot pieces on their way in one another by 0.50 mm or more (two pieces both off where they lay), whole night:
+  seed 2: ticks 728 line, 702 trial; pair-ticks 32,334 line, 6,064 trial; the deepest 6.00 mm on both.
+  seed 1987: ticks 1,485 line, 1,397 trial; pair-ticks 83,709 line, 10,400 trial; the deepest 6.00 mm on both.
+- Ticks with any two stacks on a move in one another (waiting pieces among them): seed 2 2,510 and 2,510;
+  seed 1987 5,418 line, 5,394 trial. A stack on its way in a pot stack at rest: every count the same, line and trial.
+  A moving piece in a piece of its own heap still standing drawn: NOT READ apart from those counts.
+- seed 2's push through the standing things: in the ashtray 34 pieces line, 13 trial (piece-ticks 216, 47; deepest
+  14.98, 10.29 mm); in the player's roll 27 line, 17 trial (226, 109; 26.70, 26.50 mm). seed 1987's push: NOT READ.
+
+WHAT THIS IS NOT: a read by an eye; a read on the headset (UNKNOWN); a mend of Sal standing idle while the pot goes,
+of the men's own pots going by no hand, of the push through the ashtray and the roll, or of the heap's height.

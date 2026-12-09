@@ -1,0 +1,77 @@
+THE KEYS LEFT AT THE POT'S MIDDLE: THE BARS AS WORDS, written before any build (the lead's B5402 (3), the second find).
+table_builder_twenty, Dec 9, 2026. Line read: b9900872ba2a90b99eda6d3fe15d7028958f4c46. Headset: UNKNOWN.
+Words only. No row is written and no code is changed by this file. No build before the lead's word.
+
+THE FIND, MEASURED, the world alone (night.first, the made-up player, the list read first):
+- WON, seed 5 (97,740 ticks): keys_staked shown on tick 50,120; the keys on a path from 50,122; at rest at the pot's
+  middle (0.0, 744.0, 0.0) mm, owner none, from 50,164 (42 ticks on the way); keys_won on 53,709; the keys lie at the
+  middle to the night's last tick, 47,577 ticks; 50 rows of the wad's read name them (47 going, 3 riding), the keys
+  the deepest thing in 28 of them, 0.24 to 3.99 mm. No stack at rest lies inside them (0 ticks).
+- LOST, seed 3 (102,170 ticks; the lowest seed of 1 to 3 with keys_lost; found by the second table, cast by my own
+  probe zz_keys, the same numbers): keys_staked 98,720; on a path from 98,721; at rest at the middle, owner none,
+  from 98,763 (42 ticks); keys_matched 98,810, 98,900, 98,990; pot_pushed to Donnie and keys_lost 101,517;
+  hand_ended 101,930; the night's last tick 102,170. The keys lie at the middle, in no hand, owner none, on
+  every tick after keys_lost: 653 ticks to the night's end. Sal's "take the keys" runs from 101,520 to 101,592
+  (72 ticks; the second table's number, NOT CAST by me) and the keys do not move.
+- Never staked, seeds 2 and 1987: the keys lie at home (-390.0, 744.0, 200.0) mm, owner You, all night.
+
+THE GAME'S OWN RULE (STATED from the code, the lines read):
+- src/game/game.ts lines 898 to 907: after the pot is pushed on a keys hand with the keys in the middle, if You
+  win alone the game sets hasKeys true and says keys_won; else it says keys_lost.
+- src/game/game.ts lines 912 and 926: a hand that ends with the keys lost ends the night ("lost_keys_hand").
+- src/game/referee.ts lines 400 to 405: keys_won only on a hand You won alone; keys_lost only on one You did not win.
+- src/scenes/sal/puppet/respond.ts line 104: on keys_lost the dealer does "take the keys" (must); line 103: on
+  keys_won the men look at You. src/scenes/sal/puppet/actions.ts line 335: "take the keys" is 1.2 s, his right
+  hand at the pot with a grab mark at 0.4 of it and a let-go mark at his money at 0.8 of it.
+- src/scenes/table/index.ts lines 174 to 177: keys_staked sends the keys to the pot (toPot). Line 183: a refused
+  stake sends them home. There is NO case of keys_won or keys_lost under src/scenes/table (rg, 0 lines).
+So by the rule: WON, the keys are the player's again and belong at their home; LOST, they are the dealer's and
+belong with him. The table moves them on neither.
+
+THE BARS. Read on seed 5 (won) and seed 3 (lost), whole nights; seeds 2 and 1987 for what must not change.
+
+K1. WON: WHERE. After keys_won the keys come to rest at their home: data.homeX, homeZ, homeYaw (-390.0, 200.0 mm,
+    0; src/scenes/table/layout.ts line 216), on the felt (744.0 mm), where "table", in no hand, owner You: the same
+    row to the bit as on the tick before keys_staked. If a thing lies on the home then, the place is the one the
+    table's own free-place search for the keys gives (the one a refused stake goes home by); the count of such
+    nights is printed.
+K2. WON: WHEN. The keys are on a way no later than the tick after keys_won is shown, and at rest no more than 42
+    ticks after that (42 is their own way to the middle, MEASURED on seeds 3 and 5): at rest by keys_won + 43.
+    On seed 5: by tick 53,752. Both ticks printed.
+K3. LOST: WHERE. After keys_lost the keys come to rest on the dealer's side of his betting line, at his money
+    (the place "take the keys" lets go at), in no hand, owner the dealer, not at the middle and not at the
+    player's home. The place in mm is printed.
+K4. LOST: WHEN. The keys are off the middle no later than the grab mark's tick of "take the keys" (0.4 of its
+    ticks: tick 29 of 72 on seed 3) and at rest no later than the action's last tick (72 of 72: tick 101,592 on
+    seed 3, 75 ticks after keys_lost is shown, 338 before hand_ended). Both ticks printed. Between the marks
+    the keys ride his hand (the men's part, B5337 (5)); from the let-go they are the table's.
+K5. NO WAD ROW NAMES THEM AT THE MIDDLE AFTER THAT TICK. By the wad's own reading tool (zz_wadnight), whole
+    nights of seeds 5 and 3 as drawn: rows naming the keys with the keys at the middle, first move after the
+    keys' rest tick of K2 or K4: 0 (the line: 50 on seed 5). Rows naming the keys at home are printed beside
+    and are not this bar's (the line has 5 such on seed 1987, Vince's top-up over the player's keys; 0 on seed 2).
+K6. THE KEYS' OWN WAY GOES THROUGH NOTHING STANDING. On every tick of the way back (K1) and after the let-go
+    (K3), as drawn: no point of the keys' solid is inside a standing thing's solid or a stack at rest by 0.50 mm
+    or more; count 0, the deepest mm printed with its tick and thing. Against the pot's own pieces on THEIR way
+    on the same ticks (the pot goes to the winner on keys_won's own tick): printed, no bar here.
+K7. THE STEPS. The keys' largest drawn step in one tick is not over 60 mm (tests/table.loosesteps' own bar, B4948);
+    the last step into rest is not the largest. Printed.
+K8. THE GAME IS NOT TOUCHED. The happenings of whole nights, seeds 2, 1987, 3 and 5, are the same to the byte,
+    line and trial. On seeds 2 and 1987 (never staked) every thing's row on every tick is the same to the byte.
+    On seeds 3 and 5 the rows that differ are the keys' own and no other thing's; the count per thing is printed.
+K9. A PLAYER'S HAND IS NOT OVERRULED. If the keys are in a hand, or have been moved by the player's hand since
+    they came to rest at the middle, the table sends them nowhere on keys_won (they are his and he has them);
+    read by one made case. On keys_lost with the keys in the player's hand: ASKED below, no bar yet.
+K10. THE ROWS. npx tsc --noEmit exit 0. The table's group red by the named list alone. The joiner's three green.
+    The rows that already read the keys (the refused stake, the keys' let-go, the warm calls) stay as they
+    are, none skipped or weakened, no limit lengthened. `new WeakMap` in src/scenes/table stays 4.
+K11. THE TIME IS PRINTED, NOT PASSED: the table's step and draw ms on the keys_won and keys_lost ticks, line
+    beside trial. No ms bar. Headset: UNKNOWN.
+
+NAMED, NOT MENDED BY THIS, whatever the bars read: on keys_won no man's hand gives the keys back (the men only
+look at You), so they would go alone as the pot to You goes alone; Sal's hand in "take the keys" as drawn
+(whether his hand is at the keys on the grab mark: the men's, NOT READ); the keys under the wads between the
+stake and the hand's end (the 50 rows' like, before K2's tick); Vince's pile in the keys at home on seed 1987.
+
+ASKED, not assumed: (1) on keys_lost in live play with the keys in the player's hand or carried off the middle
+by him: do they leave his hand for the dealer (MY DEFAULT: no build for that case first; it is named), or stay;
+(2) on keys_won: the 42 ticks of K2, or the keys given back by a hand (a men's action that does not exist).
