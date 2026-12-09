@@ -1,0 +1,6 @@
+#!/bin/bash
+# one41.sh <name> <tier>: env LINE, STEPS, SCAN pass through
+cd /home/user/workspace/vr
+D=/tmp/k/seat
+FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men timeout 900 node $D/seat41.mjs $D/$1 $2 > $D/$1.log 2>&1
+echo "EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/$1.log

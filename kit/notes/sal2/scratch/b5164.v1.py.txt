@@ -1,0 +1,28 @@
+# v1.py <png> <cigar box x0 y0 x1 y1> <eye box A x0 y0 x1 y1> <eye box B ...> [gb] [lum]: the cigar's 2D slope and the eye line's slope read from a picture's px.
+# cigar: px in the box with G-B > gb and R > 120 (the wrapper's tan; the skin has G-B under it), the largest joined piece;
+#   its long axis by the px' own spread (principal axis), and lines fitted to its upper and lower edge by column.
+# eyes: px in each box with lum < lum (iris and pupil), the largest joined piece, its middle.
+import sys, numpy as np
+from PIL import Image
+from scipy import ndimage as ndi
+a=sys.argv; im=np.asarray(Image.open(a[1]).convert('RGB')).astype(float)
+cb=list(map(int,a[2:6])); ea=list(map(int,a[6:10])); eb=list(map(int,a[10:14])); gb=float(a[14]) if len(a)>14 else 35; lt=float(a[15]) if len(a)>15 else 70
+R,G,B=im[...,0],im[...,1],im[...,2]; lum=0.2126*R+0.7152*G+0.0722*B
+def big(m):
+    l,n=ndi.label(m); 
+    if n==0: return m
+    s=ndi.sum(m,l,range(1,n+1)); return l==(1+int(np.argmax(s)))
+m=np.zeros(R.shape,bool); x0,y0,x1,y1=cb; m[y0:y1,x0:x1]=((G-B>gb)&(R>120))[y0:y1,x0:x1]; m=big(m)
+ys,xs=np.nonzero(m); n=len(xs)
+c=np.cov(np.vstack([xs,ys])); w,v=np.linalg.eigh(c); d=v[:,1]; 
+if d[0]<0: d=-d
+ang=np.degrees(np.arctan2(d[1],d[0]))
+cols=sorted(set(xs)); up=[ys[xs==x].min() for x in cols]; lo=[ys[xs==x].max() for x in cols]
+k=len(cols)//6; cc=np.array(cols[k:-k]); pu=np.polyfit(cc,np.array(up[k:-k]),1); pl=np.polyfit(cc,np.array(lo[k:-k]),1)
+print(f"cigar: {n} px, x {xs.min()}..{xs.max()}, y {ys.min()}..{ys.max()}; long axis {ang:.2f} deg below level toward the picture's right (spread {np.sqrt(w[1]):.1f} by {np.sqrt(w[0]):.1f} px); upper edge {np.degrees(np.arctan(pu[0])):.2f} deg, lower edge {np.degrees(np.arctan(pl[0])):.2f} deg (columns {cc[0]}..{cc[-1]})")
+def eye(b):
+    x0,y0,x1,y1=b; m=np.zeros(R.shape,bool); m[y0:y1,x0:x1]=(lum<lt)[y0:y1,x0:x1]; m=big(m); ys,xs=np.nonzero(m); return xs.mean(),ys.mean(),len(xs)
+A=eye(ea); Bq=eye(eb); l,r=(A,Bq) if A[0]<Bq[0] else (Bq,A)
+print(f"eyes: left on the picture at {l[0]:.1f},{l[1]:.1f} ({l[2]} px), right at {r[0]:.1f},{r[1]:.1f} ({r[2]} px); gap {np.hypot(r[0]-l[0],r[1]-l[1]):.1f} px; eye line {np.degrees(np.arctan2(r[1]-l[1],r[0]-l[0])):.2f} deg (the right one lower when over 0)")
+if len(a)>16:
+    o=np.asarray(Image.open(a[1]).convert('RGB')).copy(); o[m]=(0,255,0); Image.fromarray(o).save(a[16])

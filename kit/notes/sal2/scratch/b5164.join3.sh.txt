@@ -1,0 +1,11 @@
+#!/bin/bash
+# join3.sh <tag>: the joiner's three (B446), each file alone, one after another, with times, on the tree as it stands; tsc first
+cd /home/user/workspace/vr; D=/tmp/k/cap36
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+echo "START $(git rev-parse HEAD) $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/join3.$1.state
+npx tsc --noEmit > $D/join3.$1.tsc.log 2>&1; echo "TSC EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/join3.$1.state
+for f in $(ls tests | grep -E "^(table\.dealjoin|shop\.economy-stress|hands\.playthrough)\..*test\.ts$"); do
+  npx vitest run tests/$f > $D/join3.$1.$f.log 2>&1; e=$?
+  echo "$f EXIT $e $(TZ=America/Boise date '+%-I:%M:%S %p') | $(sed 's/\x1b\[[0-9;]*m//g' $D/join3.$1.$f.log | grep -E '^ +Tests ' | tr -s ' ') | $(sed 's/\x1b\[[0-9;]*m//g' $D/join3.$1.$f.log | grep -E '^ +Duration ' | tr -s ' ' | cut -c1-30)" >> $D/join3.$1.state
+done
+echo DONE >> $D/join3.$1.state

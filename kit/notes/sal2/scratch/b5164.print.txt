@@ -1,0 +1,31 @@
+B5164 (2): the ONE print from the seat. No build; no src line changed. Tree cf9ae73a (agent/sal2-cap-36-trial), Dec 9, 2026,
+rough drawn 9:43 AM MT, film 9:47 AM MT. node b5164.seat41.mjs <dir> <tier>, env STEPS=22,40; ?mode=capture, night.later, seed 1987,
+line G5.04, the page's still "eyes" (eye at 0, 1.2, 0.9; fov 70), 1280 x 960. Rest = tick 0 of the take.
+The cigar's axis = the principal axis of all the cigar's points in the room, its ends put on the picture; the eye line = the middles
+of eyeball_L and eyeball_R put on the picture. Slopes in degrees: the cigar's tip below level; the eye at the picture's right below
+the one at its left.
+
+pose             tier   head pitch down  head yaw  cigar 2D  cigar in the room  eye line 2D
+rest (tick 0)    rough  11.60            0.12      18.79     13.99              -0.46
+rest (tick 0)    film   11.60            0.12      18.56     13.78              -0.37
+22 ticks on      rough   8.82           11.03      14.09     12.34              -0.01
+22 ticks on      film    8.82           11.03      13.88     12.13               0.17
+40 ticks on      rough   6.42           20.61      11.57     10.90               0.72
+40 ticks on      film    6.42           20.61      11.36     10.69               0.86
+
+V1 (a copy in /tmp; the box x 1230..1530, y 380..760 of the 2720 x 1530 file; not scaled; the copy is not in this commit):
+cigar, python3 b5164.v1edge.py <box> 200 240 198 224 226 252: upper edge 7.59, lower edge 8.75, axis 8.17 (31 and 34 of 41 columns
+  within 1.5 px of the lines); with columns 192..250: 6.71, 6.95, axis 6.83.
+eyes, python3 b5164.v1.py: the middles of the dark px of each iris at 101.0,138.0 and 174.0,134.5 in the box (lum under 70): eye line
+  -2.74; lum under 50: -2.79.
+
+Against V1 (8.17 and -2.74): cigar over by 10.62 / 10.39 at rest, 5.92 / 5.71 at tick 22, 3.40 / 3.19 at tick 40 (rough / film);
+eye line off by 2.28 / 2.37 at rest, 2.73 / 2.91 at tick 22, 3.46 / 3.60 at tick 40. Not within 2 degrees in either reading.
+
+Limits: two ways of reading (my stills by the parts' places, V1 by px); V1's px way on my stills gave edges that disagree by up to
+9.7 degrees, not usable. Whether "#22" of G5.04#22 is a tick or a frame is UNKNOWN to me; tick 40 is where this tree's head pitch
+reads the faces' 6.42 (STATED). V1 is another pose and eye (the head near full face, with a lean).
+The rough tier read the same to the last digit on 6beec561 (an older tree, drawn first by mistake).
+b5164.seat.own.png: the six head cuts, each plain and with the two lines drawn, not scaled.
+b5164.join3.*: the joiner's three (B446) on cf9ae73a: tsc exit 0 9:47:58 AM; hands.playthrough 6 passed 9:49:10 AM;
+shop.economy-stress 12 passed 9:50:40 AM; table.dealjoin 5 passed 9:52:01 AM.

@@ -1,0 +1,20 @@
+# v1edge.py <png> x0 x1 yu0 yu1 yl0 yl1 [out]: the cigar's two long edges in a picture, by column: the row of the largest step in colour
+# (sum of |step| over R, G, B between rows y-1 and y+1) inside the upper window and inside the lower window; a line through each
+# by the middle of slopes (Theil-Sen), so a few stray columns do not move it. The axis = the line midway.
+import sys, numpy as np
+from PIL import Image
+a=sys.argv; im=np.asarray(Image.open(a[1]).convert('RGB')).astype(float)
+x0,x1,yu0,yu1,yl0,yl1=map(int,a[2:8])
+g=np.abs(im[2:,:,:]-im[:-2,:,:]).sum(axis=2)  # g[y-1] = step across row y
+def edge(y0,y1):
+    xs=np.arange(x0,x1+1); ys=np.array([y0+int(np.argmax(g[y0-1:y1,x])) for x in xs]); return xs,ys
+def ts(xs,ys):
+    s=[(ys[j]-ys[i])/(xs[j]-xs[i]) for i in range(len(xs)) for j in range(i+1,len(xs))]; m=np.median(s); b=np.median(ys-m*xs); r=ys-(m*xs+b); return m,b,np.abs(r)
+xu,yu=edge(yu0,yu1); xl,yl=edge(yl0,yl1); mu,bu,ru=ts(xu,yu); ml,bl,rl=ts(xl,yl)
+d=lambda m: np.degrees(np.arctan(m))
+print(f"columns {x0}..{x1} ({x1-x0+1}); upper edge {d(mu):.2f} deg (rows {yu.min()}..{yu.max()}, {int((ru<=1.5).sum())} columns within 1.5 px of the line); lower edge {d(ml):.2f} deg (rows {yl.min()}..{yl.max()}, {int((rl<=1.5).sum())} within 1.5 px); axis (the mean of the two) {(d(mu)+d(ml))/2:.2f} deg below level toward the picture's right; width at the middle column {(ml-mu)*(x0+x1)/2+bl-bu:.1f} px")
+if len(a)>8:
+    o=np.asarray(Image.open(a[1]).convert('RGB')).copy()
+    for x,y in zip(xu,yu): o[y,x]=(0,255,0)
+    for x,y in zip(xl,yl): o[y,x]=(255,0,255)
+    Image.fromarray(o).save(a[8])

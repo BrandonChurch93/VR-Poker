@@ -1,0 +1,8 @@
+film ready 8.8 s; patched 1
+film found: cigar true, eyeball_L true, eyeball_R true
+film cigar: 741 points, 153.2 mm along its principal axis at the first read
+film camera: at 0.0000,1.2000,0.9000, looks along 0.00000,-0.17540,-0.98450, fov 70, aspect 1.3333
+film {"tag":"rest (tick 0 of the take)","tick":0,"headPitchDown":11.6,"headYaw":0.12,"cigarMm":153.2,"cigarRootPx":[652.4,390.4],"cigarTipPx":[712.2,410.4],"cigarSlope2D":18.56,"cigarDown3D":13.78,"cigarLenPx":63.1,"eyeLeftOnPicturePx":[609.1,329.6],"eyeRightOnPicturePx":[669.7,329.3],"eyeLineSlope2D":-0.37,"eyeGapPx":60.6}
+film {"tag":"22 ticks on","tick":22,"headPitchDown":8.82,"headYaw":11.03,"cigarMm":153.2,"cigarRootPx":[674.6,374],"cigarTipPx":[740.2,390.2],"cigarSlope2D":13.88,"cigarDown3D":12.13,"cigarLenPx":67.7,"eyeLeftOnPicturePx":[627.2,323.3],"eyeRightOnPicturePx":[685.9,323.5],"eyeLineSlope2D":0.17,"eyeGapPx":58.7}
+film {"tag":"40 ticks on","tick":40,"headPitchDown":6.42,"headYaw":20.61,"cigarMm":153.2,"cigarRootPx":[685,369.4],"cigarTipPx":[753.3,383.1],"cigarSlope2D":11.36,"cigarDown3D":10.69,"cigarLenPx":69.7,"eyeLeftOnPicturePx":[641.7,316.9],"eyeRightOnPicturePx":[696.5,317.7],"eyeLineSlope2D":0.86,"eyeGapPx":54.8}
+EXIT 0 9:47:34 AM
