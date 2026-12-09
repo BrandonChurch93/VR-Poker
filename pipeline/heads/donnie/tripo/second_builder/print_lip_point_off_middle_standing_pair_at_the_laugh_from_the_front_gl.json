@@ -1,0 +1,228 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lip_point_off_middle.py",
+ "toolSha256": "c5392770dc9ef1804df2ff638479ea809710a82d4f00e9c4098249ba35ce500c",
+ "says": "the standing pair at the laugh, gl, drawn from the front (the camera on the head's own forward line, 1.18 m, setCamera 26.3): the lip's point off the opening's middle, against the copy of F3",
+ "rules": "the second builder's, on the columns of reader vq7's method, as this tool's text writes them; reader m2's own rule is not in hand",
+ "checkout": {
+  "commit": "4ffc628d4ac9ccb481e7d0263bef2622281dcbae",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "copy": {
+  "still": "F3.png",
+  "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+  "cell": [
+   1580,
+   400,
+   2020,
+   640
+  ],
+  "seed": [
+   1796,
+   525
+  ],
+  "reading": {
+   "W": 168,
+   "cornerColumns": [
+    133,
+    300
+   ],
+   "cornersMidpoint": 216.5,
+   "columnsRead": 100,
+   "pointsLipTopRow": 72,
+   "pointsColumnsFromTo": [
+    218,
+    219
+   ],
+   "pointsColumns": 2,
+   "pointsPlace": 218.5,
+   "offPx": 2.0,
+   "offOverW": 0.012,
+   "lipPxAtThePoint": 30,
+   "medianLipPxOfTheOtherColumns": 17.0
+  }
+ },
+ "cell": [
+  580,
+  440,
+  1020,
+  680
+ ],
+ "seed": [
+  800,
+  555
+ ],
+ "stills": {
+  "standingFilmLaughFromTheFront": {
+   "still": "w7F.film.laugh.front.png",
+   "sha256": "09161d96c164ccad97abcc8f16f035d3b3a3f6cd20d36fe7ff9a0acc309f5c6a",
+   "head": {
+    "file": "/dev/shm/f/w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+    "timesAsked": 1
+   },
+   "drawerAsked": "gl",
+   "pageCheckout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "face": {
+    "name": "laughPeakA62f",
+    "shapes": {
+     "jawOpen": 0.6,
+     "mouthSmileLeft": 1,
+     "mouthSmileRight": 1,
+     "cheekSquintLeft": 0.75,
+     "cheekSquintRight": 0.75,
+     "mouthLowerDownLeft": 1,
+     "mouthLowerDownRight": 1,
+     "mouthUpperUpLeft": 0.25,
+     "mouthUpperUpRight": 0.25,
+     "browOuterUpLeft": 0.34,
+     "browOuterUpRight": 0.38,
+     "browInnerUp": 0.36
+    },
+    "shapesSetOnHowManyMeshes": {
+     "jawOpen": 2,
+     "mouthSmileLeft": 2,
+     "mouthSmileRight": 2,
+     "mouthLowerDownLeft": 2,
+     "mouthLowerDownRight": 2,
+     "mouthUpperUpLeft": 1,
+     "mouthUpperUpRight": 1,
+     "browInnerUp": 1,
+     "browOuterUpLeft": 1,
+     "browOuterUpRight": 1,
+     "cheekSquintLeft": 1,
+     "cheekSquintRight": 1
+    },
+    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+   },
+   "camera": {
+    "placeM": [
+     -0.2097,
+     1.2973,
+     0.6336
+    ],
+    "aimM": [
+     0.80525,
+     1.2574,
+     0.03177
+    ],
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "reading": {
+    "W": 166,
+    "cornerColumns": [
+     138,
+     303
+    ],
+    "cornersMidpoint": 220.5,
+    "columnsRead": 100,
+    "pointsLipTopRow": 65,
+    "pointsColumnsFromTo": [
+     221,
+     222
+    ],
+    "pointsColumns": 2,
+    "pointsPlace": 221.5,
+    "offPx": 1.0,
+    "offOverW": 0.006,
+    "lipPxAtThePoint": 29,
+    "medianLipPxOfTheOtherColumns": 15.0
+   }
+  },
+  "standingRoughLaughFromTheFront": {
+   "still": "w7F.rough.laugh.front.png",
+   "sha256": "ee0e4f9f08cffefce235be67624b6bda044f7e9a358094ebd507bd6b77c8e903",
+   "head": {
+    "file": "/dev/shm/f/w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "timesAsked": 1
+   },
+   "drawerAsked": "gl",
+   "pageCheckout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "face": {
+    "name": "laughPeakA62f",
+    "shapes": {
+     "jawOpen": 0.6,
+     "mouthSmileLeft": 1,
+     "mouthSmileRight": 1,
+     "cheekSquintLeft": 0.75,
+     "cheekSquintRight": 0.75,
+     "mouthLowerDownLeft": 1,
+     "mouthLowerDownRight": 1,
+     "mouthUpperUpLeft": 0.25,
+     "mouthUpperUpRight": 0.25,
+     "browOuterUpLeft": 0.34,
+     "browOuterUpRight": 0.38,
+     "browInnerUp": 0.36
+    },
+    "shapesSetOnHowManyMeshes": {
+     "jawOpen": 2,
+     "mouthSmileLeft": 2,
+     "mouthSmileRight": 2,
+     "mouthLowerDownLeft": 2,
+     "mouthLowerDownRight": 2,
+     "mouthUpperUpLeft": 1,
+     "mouthUpperUpRight": 1,
+     "browInnerUp": 1,
+     "browOuterUpLeft": 1,
+     "browOuterUpRight": 1,
+     "cheekSquintLeft": 1,
+     "cheekSquintRight": 1
+    },
+    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+   },
+   "camera": {
+    "placeM": [
+     -0.2097,
+     1.2973,
+     0.6336
+    ],
+    "aimM": [
+     0.80525,
+     1.2574,
+     0.03177
+    ],
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "reading": {
+    "W": 156,
+    "cornerColumns": [
+     141,
+     296
+    ],
+    "cornersMidpoint": 218.5,
+    "columnsRead": 94,
+    "pointsLipTopRow": 64,
+    "pointsColumnsFromTo": [
+     220,
+     220
+    ],
+    "pointsColumns": 1,
+    "pointsPlace": 220.0,
+    "offPx": 1.5,
+    "offOverW": 0.01,
+    "lipPxAtThePoint": 27,
+    "medianLipPxOfTheOtherColumns": 12.0
+   }
+  }
+ }
+}

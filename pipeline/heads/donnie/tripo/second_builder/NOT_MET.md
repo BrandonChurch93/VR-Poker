@@ -63,7 +63,16 @@ tree by name. No sixth kind of this lever (B4840 (2)).
   film, 1.147 rough; the copy 1.180. Trial f1 NOT MET by its bars
   (bar 4 at the hold: f1a 91, f1b 50 against 35; bar 2 rough
   1.232 against 1.224 by the trial laugh's columns).
-- The stair-steps on the lower lip's edge. The lip's point.
+- The stair-steps on the lower lip's edge.
+- The lip's point off the opening's middle at the laugh: from the
+  seat -0.113 W film, -0.133 W rough; the copy +0.012 W. Drawn
+  from the front (the camera on the head's own forward line):
+  +0.006 W film, +0.010 W rough. In the head's own mm the point
+  stands 0.3 mm (film) and -1.0 mm (rough) from the middle. The
+  seat's number is the view's turn (MEASURED, Dec 9, 3:27 AM MT);
+  no trial is drawn on it. The opening's ends lie at -37.2 and
+  43.5 mm (film), -37.0 and 42.5 mm (rough): the right end is the
+  slit's end, where no trial is drawn after sheet m390.
 - The lip's level of light is the light's (B4789 (4)), not mine.
 
 ## The mouth, by the readers' sheets
