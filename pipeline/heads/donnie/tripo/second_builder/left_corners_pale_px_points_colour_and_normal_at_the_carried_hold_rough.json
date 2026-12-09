@@ -1,0 +1,164 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/line_px_points_colour_and_normal.py",
+ "toolSha256": "7c0532b8756341f2f7b6941c324608c9c78c766e78c57a2552d120c29f89b5c0",
+ "says": "the standing fitted rough at the carried hold, picture-LEFT corner: what the file holds at the 5 pale px (B4673: one print by part of what draws them; no bar set)",
+ "how": "--lines is thin_pale_line_px_by_part.py's print, --trace the trace it read, --glb the head file the trace names (sha256 checked).\nFor every line px on the head's skin whose two neighbours across are on the head's skin, and for each of the two neighbours, it\ntakes the triangle the trace names (its three points) and says, per triangle (no place inside the triangle is worked out):\n  colour0 : Lum (0.2126, 0.7152, 0.0722) of the mean of the three points' COLOR_0, linear, 0..1: the number the page multiplies\n            the skin's paint by.\n  normal  : the mean of the three points' NORMAL as the file holds them (the file's shapes carry POSITION alone, so the page\n            lights a moved point by its normal at rest).\n  posed   : the triangle's own flat normal with the trace's shapes laid at their weights (POSITION + weight x shape).\nSaid for each line px: colour0 over the mean of its neighbours' colour0 (a ratio); the angle between its normal and each\nneighbour's normal (the greater, deg); the angle from its normal to its own posed flat normal, and the same for the neighbours\n(mean, deg). Said in all: medians of those, the line px whose colour0 ratio is 1.05 or more, the line px whose normal stands 10\ndeg or more from a neighbour's, and the line px whose normal is 10 deg or more farther from its posed flat normal than its\nneighbours' mean. numpy and this folder's glbio.py (one folder up).",
+ "lines": {
+  "file": "left.pale.rough.json",
+  "sha256": "156eb38445a4c612b7022ffe056bba550a1ebfca00af4be4dd709a980218ea67",
+  "box": [
+   715,
+   530,
+   750,
+   558
+  ]
+ },
+ "head": {
+  "file": "w7.n.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+  "tier": "rough"
+ },
+ "headsShapesCarry": [
+  "POSITION"
+ ],
+ "shapesLaidOnThePoints": {
+  "mouthSmileLeft": 0.75,
+  "mouthSmileRight": 0.75,
+  "cheekSquintLeft": 0.5,
+  "cheekSquintRight": 0.5,
+  "mouthLowerDownLeft": 0.4,
+  "mouthLowerDownRight": 0.4,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36,
+  "jawOpen": 0.6,
+  "mouthUpperUpLeft": 0.22,
+  "mouthUpperUpRight": 0.22,
+  "eyeBlinkLeft": 0.0101,
+  "eyeLookDownLeft": 0.057,
+  "eyeLookOutLeft": 0.4317,
+  "eyeBlinkRight": 0.0101,
+  "eyeLookDownRight": 0.057,
+  "eyeLookInRight": 0.5954
+ },
+ "shapesOfTheTraceNotInTheHeadsDraw": [],
+ "linePxRead": 5,
+ "medianColour0OverTheirMean": 1.0,
+ "linePxWithColour0Ratio1p05OrMore": 0,
+ "medianNormalFromANeighboursDeg": 16.4,
+ "linePxWithANormal10DegOrMoreFromANeighbours": 4,
+ "medianNormalFromItsPosedFlatDeg": 46.6,
+ "medianNeighboursNormalFromTheirPosedFlatDeg": 39.0,
+ "linePxWithANormal10DegFartherFromItsPosedFlatThanTheNeighbours": 2,
+ "rows": [
+  {
+   "px": [
+    749,
+    530
+   ],
+   "riseOverTheirMeanAsDrawn": 30.8,
+   "triangle": 3759,
+   "neighboursTriangles": [
+    3760,
+    3759
+   ],
+   "colour0": 1.0,
+   "neighboursColour0": [
+    1.0,
+    1.0
+   ],
+   "colour0OverTheirMean": 1.0,
+   "normalFromANeighboursDeg": 0.8,
+   "normalFromItsPosedFlatDeg": 25.0,
+   "neighboursNormalFromTheirPosedFlatDeg": 21.6
+  },
+  {
+   "px": [
+    723,
+    532
+   ],
+   "riseOverTheirMeanAsDrawn": 37.2,
+   "triangle": 2186,
+   "neighboursTriangles": [
+    109,
+    3849
+   ],
+   "colour0": 1.0,
+   "neighboursColour0": [
+    1.0,
+    1.0
+   ],
+   "colour0OverTheirMean": 1.0,
+   "normalFromANeighboursDeg": 16.4,
+   "normalFromItsPosedFlatDeg": 46.6,
+   "neighboursNormalFromTheirPosedFlatDeg": 39.0
+  },
+  {
+   "px": [
+    723,
+    533
+   ],
+   "riseOverTheirMeanAsDrawn": 12.1,
+   "triangle": 2186,
+   "neighboursTriangles": [
+    2186,
+    3849
+   ],
+   "colour0": 1.0,
+   "neighboursColour0": [
+    1.0,
+    1.0
+   ],
+   "colour0OverTheirMean": 1.0,
+   "normalFromANeighboursDeg": 15.2,
+   "normalFromItsPosedFlatDeg": 46.6,
+   "neighboursNormalFromTheirPosedFlatDeg": 33.1
+  },
+  {
+   "px": [
+    729,
+    539
+   ],
+   "riseOverTheirMeanAsDrawn": 29.3,
+   "triangle": 3769,
+   "neighboursTriangles": [
+    3779,
+    3769
+   ],
+   "colour0": 1.0,
+   "neighboursColour0": [
+    1.0,
+    1.0
+   ],
+   "colour0OverTheirMean": 1.0,
+   "normalFromANeighboursDeg": 148.0,
+   "normalFromItsPosedFlatDeg": 14.8,
+   "neighboursNormalFromTheirPosedFlatDeg": 53.2
+  },
+  {
+   "px": [
+    728,
+    543
+   ],
+   "riseOverTheirMeanAsDrawn": 79.3,
+   "triangle": 5768,
+   "neighboursTriangles": [
+    5909,
+    5768
+   ],
+   "colour0": 1.0,
+   "neighboursColour0": [
+    1.0,
+    1.0
+   ],
+   "colour0OverTheirMean": 1.0,
+   "normalFromANeighboursDeg": 135.0,
+   "normalFromItsPosedFlatDeg": 117.5,
+   "neighboursNormalFromTheirPosedFlatDeg": 83.4
+  }
+ ],
+ "checkout": {
+  "commit": "d5008f422028f06192a79d41b54ca2298bf53fbe",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
