@@ -13,6 +13,20 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   ON THE LINE (B5192 (1), (8)): the mask is the joiner's Z92 b8802e5d; row (c) is the line's red by name from there
   (the same 2,883 of 4,696 by the joiner's read and by the shop's gate 4, 11:06 AM MT, Dec 9). The light's flare
   trial is not named before a three-kind print from the seat and a sheet.
+  BY PARTS (B5226 (3)(a); MEASURED 11:22 to 11:37 AM MT, Dec 9, on 0e1db94a = b8802e5d and the print-rest file,
+  no src line changed: `node /dev/shm/gp/glowparts.mjs`, kept as scratch/fg/glowparts.mjs, text
+  scratch/fg/glowparts.b8802e5d.txt; the row's own take, tick, end x 830 y 555, ring and cloth, 4,696 px, 2,324
+  above the end and 2,372 below; the film still drawn again in one page with one part given no layer or the last
+  pass's gain and curve set): as the row draws it 2,883, 0.614 (above 0.252, below 0.969). THE FLARE'S LIGHT
+  ALONE (the 10 room lights out) 2,883, 0.614 (0.253, 0.968). THE ROOM'S LIGHTS ALONE (world.light.flare out)
+  0, 0.000, the most R 239. THE GRADE OFF (gain 1 1 1, no curve) 2,776, 0.591 (0.233, 0.942); the gain alone off
+  2,318, 0.494; the curve alone off 2,958, 0.630. The shop's flare shapes not drawn: 1,832, 0.390 (0.049, 0.725);
+  the flare's light alone with no shape of the shop's 1,827, 0.389. Neither the light nor the shapes: 0, mean R
+  93.6. No light at all with the shop's shapes drawn: 0, R 156 to 237, mean 189.4. The light at 0.5 of its
+  strength 2,164, 0.461; at 0.25 of it 739, 0.157 (print only; the knob is the light's).
+  STATED: the door is world.light.flare (src/world/lights.ts, 1.6 times the level): with it out the share is 0,
+  and by itself with no shape of the shop's it is 0.389, over 0.35. Not the room's lights, not the grade. The
+  shop's own shapes stand 3 R under the bar with no flare light (most 239) and add 1,051 px to the light's 1,832.
 - THE 11 S MORE ON THE FLARE GLOW FILE (171.92 s alone by the joiner's read on Z92): UNKNOWN; no hunt (B5192 (1)).
 - THE RIM'S EDGE NEARLY RUNS INTO THE DARK RED BEYOND IT IN THE LOWER ROWS (with reader ka7's darker px: 10, 0, 19,
   8 px on the rail's outline in the lowest 20 rows, cols 258 to 265 and 1097 to 1102, greatest 1.0 / 2.9 / 3.2 Lum).
