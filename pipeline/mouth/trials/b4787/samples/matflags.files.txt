@@ -1,0 +1,6 @@
+Vince rough, the base over pair x:
+   the head mesh 3 prim 0: material 0 {"name": "clay_head", "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0, "roughnessFactor": 1, "metallicRoughnessTexture": {"index": 2, "texCoord": 1}}, "normalTexture": {"index": 1}}
+   its colour picture: image/jpeg (1024, 1024) mode RGB; no alpha channel in the picture (every texel reads alpha 1)
+Sal rough, bd865c5d:
+   the head mesh 3 prim 0: material 2 {"name": "clay_head.002", "pbrMetallicRoughness": {"baseColorTexture": {"index": 2}, "metallicFactor": 1.0, "roughnessFactor": 1.0, "metallicRoughnessTexture": {"index": 6}}, "normalTexture": {"index": 5, "scale": 1.0}}
+   its colour picture: image/png (1024, 1024) mode RGB; no alpha channel in the picture (every texel reads alpha 1)

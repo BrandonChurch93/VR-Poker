@@ -1,0 +1,2 @@
+pair x's rough, unfitted: skin points 64 at 53 places; places with twins 11; twins whose rest bytes differ 0; places whose twins hold other bytes in some shape's delta 0; T joints: 0 []
+the base fitted over it: skin points 64 at 53 places; places with twins 11; twins whose rest bytes differ 0; places whose twins hold other bytes in some shape's delta 0; T joints: 0 []

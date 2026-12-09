@@ -1,6 +1,6 @@
 # The base's recipe fitted once over Vince's head's rough trial (B4787 (6))
 
-Read at 2:20 AM MT, Dec 9. The head's trial: branch agent/head-vince-rough-edge-trial, commit 2ce72b131, rough blob 1304267c (3,541,544 B; the blob was
+Read at 2:18 AM MT, Dec 9. The head's trial: branch agent/head-vince-rough-edge-trial, commit 2ce72b131, rough blob 1304267c (3,541,544 B; the blob was
 fetched alone and its hash checked). Recipe `pipeline/mouth/trials/vince.VT78.json` (the carried base), tool as for VT80. Rough alone; the film file of the
 trial is pair x's own. Out: sha256 16b7725d9578, blob 20c8106f, 3,143,436 B (over pair x's rough: 410213fe, 3,143,128 B). Nothing placed, nothing committed
 of the file itself.

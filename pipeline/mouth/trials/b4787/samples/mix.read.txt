@@ -1,0 +1,3 @@
+px that touch both the skin's pure paint and the upper row's pure paint and are neither: 132; their paints, most often: [((220, 175, 175), 47), ((250, 113, 107), 41), ((234, 152, 150), 41), ((220, 202, 202), 1), ((239, 219, 219), 1), ((249, 155, 151), 1)]
+px that touch both the skin's pure paint and the hollow's pure paint and are neither: 201; their paints, most often: [((228, 209, 209), 75), ((220, 202, 202), 62), ((234, 215, 215), 57), ((255, 15, 19), 1), ((249, 155, 151), 1), ((237, 213, 209), 1)]
+px of the whole still painted 220,175,175: 50 ; 255,127,127: 0 ; within 6 of 255,127,127: 0
