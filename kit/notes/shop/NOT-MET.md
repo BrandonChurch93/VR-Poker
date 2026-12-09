@@ -30,7 +30,8 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   above the last. STATED: one on another, not one in another. UNKNOWN whether a pile is wanted.
 - A SHOT HOLDS AN ORDER'S TAKING BY UP TO 16 TICKS (same print): an order pressed the tick before, on, or after a
   shot's tick (1859, 1860, 1861) is taken at tick 1876 each time, against 1 tick with no shot; under the 60 of
-  ANSWERED_WITHIN. UNKNOWN which line holds it; not read.
+  ANSWERED_WITHIN. STATED from src/shop/buying.ts:528: no serve begins while a level-1 line is said or Sal
+  deals; UNKNOWN by measure which of the two holds it here.
 - THE TABLE'S WAIT (2050c18ec, agent/shop-table-wait) is NOT TAKEN until the wait's MEND a031351a is on the line.
 - The lower round closed NOT MET.
 - The variant's band above the old cut.
@@ -39,7 +40,19 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
 - The glow's look is not called met.
 - The hand-launch row: 2 ticks against 0.
 - Three glasses in one line share 11 against 10.
-- A wrist at a man's head makes two sums in a step.
+- A wrist at a man's head makes two sums in a step. THE PRINT (10:13 AM MT, Dec 9; MEASURED on 4c7230e3,
+  scratch/fg/twosums.scratch.test.ts, text scratch/fg/twosums.4c7230e3.txt; night.later seed 1987, the right wrist
+  led 40 ticks to 20 mm over each man's crown, held 120, led back 40, 60 at rest; every call of the three men's
+  headDrawnAt / headDrawnNextAt counted by step with who asked): two sums of one man in a step on 68 of 260 steps
+  of Donnie's night (29 led, 39 held), on none of Vince's or Sal's. In each the first is the table's
+  (src/scenes/table/things.ts, of his state before his step) and the second the shop's (src/shop/hears.ts, after
+  it); 27 of the 68 pairs are the same to the last bit, 41 are not (two ticks of his state). Each of the table's
+  68 is the same to the last bit as the shop's sum of the step before (68 of 68): the wrapper's keeping
+  (`forHisTick`, src/scenes/sal/puppet/drawnhead.ts, B3739; not given by the men's lines) is written for that
+  case. Not trialled: the men's files, not the shop's. On this box, the stack's read not timed: 1,290 to 1,539 us
+  a step with two; a sum of Donnie's 440 to 995 us, Vince's 296 to 554, Sal's 163 to 189. The shop sums his head
+  on every step the wrist is held on him (120 of 120) and no `next` is asked by anyone. UNKNOWN: which thing was
+  awake in Donnie's night that made the table ask; the cost on the headset.
 - A held thing opens the look by the stand-in side alone.
 - Sameness to 0 px is not held (1 px).
 - THE THREE TAILS ARE ONE JOINED RED SHAPE (c9288e7ca, agent/shop-darts-three, red by name). Three darts of one
