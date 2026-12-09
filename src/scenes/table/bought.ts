@@ -210,26 +210,63 @@ const clearBeside = (things: ThingsSlice, t: Thing, from: Thing, wanted: Flat, o
   // comes out of, which has its own gap below, and, for a flat thing, not the flat things of its kind made
   // out of the same thing before it.
   const others: Flat[][] = [];
+  // A circle about each outline (its middle and how far its farthest corner lies), so that a place far from
+  // an outline is known clear of it with no walk of the two outlines' edges: [x, z, r] for each.
+  const rounds: number[] = [];
+  const roundOf = (poly: readonly Flat[]): void => {
+    let cx = 0;
+    let cz = 0;
+    for (const c of poly) {
+      cx += c[0];
+      cz += c[1];
+    }
+    cx /= poly.length || 1;
+    cz /= poly.length || 1;
+    let r = 0;
+    for (const c of poly) r = Math.max(r, hyp2(c[0] - cx, c[1] - cz));
+    rounds.push(cx, cz, r);
+  };
   const reach = farEnd + farSide + (MADE.slidesMost + 2 * MADE.rowsMost) * MADE.stepM + 0.3;
   for (const g of things.list) {
     if (!g || g === t || g === from || !hasKind(g.kind) || g.heldBy !== null) continue;
     if (g.where !== "table" && g.where !== "air") continue;
     if (!Number.isFinite(g.p[0]) || !Number.isFinite(g.p[2]) || hyp2(g.p[0] - from.p[0], g.p[2] - from.p[2]) > reach) continue;
     if (piles && g.kind === t.kind && g.data?.from === from.id) continue;
-    others.push(footprintOf(g));
+    const outline = footprintOf(g);
+    others.push(outline);
+    roundOf(outline);
   }
   // The pot's disc and the seats' card places (landing.ts, the fixed places): kept clear when a place can be.
   const fixed = fixedBlockersOf();
-  /** 2: clear of every thing, of the fixed places and not past the line. 1: clear of every thing. 0: not clear. */
-  const clearAt = (at: Flat): 0 | 1 | 2 => {
+  const fixedFrom = rounds.length;
+  for (const place of fixed) roundOf(place.poly);
+  const fromFrom = rounds.length;
+  roundOf(fromOutline);
+  // The made thing's own circle about its middle, the same at every place (it is not turned by the search).
+  let mine = 0;
+  for (const c of footprintOf(t)) mine = Math.max(mine, hyp2(c[0] - t.p[0], c[1] - t.p[2]));
+  /** Whether the made thing at `at` may lie nearer than `gap` to the outline whose circle starts at `n`. */
+  const near = (at: Flat, n: number, gap: number): boolean => hyp2(at[0] - rounds[n]!, at[1] - rounds[n + 1]!) - rounds[n + 2]! - mine < gap + 1e-6;
+  /**
+   * 2: clear of every thing, of the fixed places and not past the line. 1: clear of every thing. 0: not clear.
+   * With `onlyTwo` (a place farther than the nearest 1 found, where only a 2 is of use) the line and the fixed
+   * places, which are few, are asked first, and 0 is said at once where they stand in the way.
+   */
+  const clearAt = (at: Flat, onlyTwo = false): 0 | 1 | 2 => {
     t.p = [at[0], y, at[1]];
-    const outline = footprintOf(t);
-    for (const c of outline) if (hyp2(c[0], c[1]) > TABLE.feltRadius - REST_CLEAR_M) return 0;
-    if (gapBetween(outline, fromOutline) < MADE.besideM - 1e-9) return 0;
-    for (const other of others) if (gapBetween(outline, other) < REST_CLEAR_M) return 0;
     // Its middle on the players' side of the line (layout.ts, LINE).
-    if (hyp2(at[0], at[1]) < LINE.radius) return 1;
-    for (const place of fixed) if (gapBetween(outline, place.poly) < REST_CLEAR_M) return 1;
+    const pastLine = hyp2(at[0], at[1]) < LINE.radius;
+    if (onlyTwo && pastLine) return 0;
+    const outline = footprintOf(t);
+    const onFixed = (): boolean => {
+      for (let n = 0; n < fixed.length; n++) if (near(at, fixedFrom + 3 * n, REST_CLEAR_M) && gapBetween(outline, fixed[n]!.poly) < REST_CLEAR_M) return true;
+      return false;
+    };
+    if (onlyTwo && onFixed()) return 0;
+    if (hyp2(at[0], at[1]) + mine > TABLE.feltRadius - REST_CLEAR_M - 1e-6) for (const c of outline) if (hyp2(c[0], c[1]) > TABLE.feltRadius - REST_CLEAR_M) return 0;
+    if (near(at, fromFrom, MADE.besideM) && gapBetween(outline, fromOutline) < MADE.besideM - 1e-9) return 0;
+    for (let n = 0; n < others.length; n++) if (near(at, 3 * n, REST_CLEAR_M) && gapBetween(outline, others[n]!) < REST_CLEAR_M) return 0;
+    if (pastLine || (!onlyTwo && onFixed())) return 1;
     return 2;
   };
   if (clearAt(wanted) === 2) return wanted;
@@ -246,7 +283,7 @@ const clearBeside = (things: ThingsSlice, t: Thing, from: Thing, wanted: Flat, o
         const at: Flat = [from.p[0] + dx * out + dz * slide, from.p[2] + dz * out - dx * slide];
         const d = hyp2(at[0] - wanted[0], at[1] - wanted[1]);
         if (d >= bestFar - 1e-9) continue;
-        const clear = clearAt(at);
+        const clear = clearAt(at, d >= secondFar - 1e-9);
         if (clear === 2) {
           best = at;
           bestFar = d;
