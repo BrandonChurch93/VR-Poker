@@ -239,6 +239,8 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
       }
 
       // The hanging smoke: wide thin sheets under the ceiling that drift slowly, reddened a little while it burns.
+      // A sheet faces the lens and is wide enough to reach down through the table: its strength falls from whole at
+      // the lowest sheet's height (HAZE.lowY) to nothing at the table's top, so the top cuts no edge in it (B4642, a TRIAL).
       for (let i = 0; i < HAZE.sheets; i++) {
         const a = hash01(i, 401) * Math.PI * 2;
         const far = 0.25 + 0.75 * hash01(i, 409);
@@ -256,6 +258,8 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
           FLARE_LOOK.smokeGrey[2] * grey * (1 - tint) + FLARE_LOOK.smokeLit[2] * tint,
           SMOKE,
           false,
+          false,
+          [feltY, HAZE.lowY],
         );
       }
       flat.end();
