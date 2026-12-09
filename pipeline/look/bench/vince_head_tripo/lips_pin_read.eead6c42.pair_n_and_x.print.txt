@@ -1,0 +1,11 @@
+lips_pin_read.ts at agent/head-vince eead6c42eda49ecc18dbb08bc92b5fb6aff070dc, zero +changes, run in the scratch merge dff25e01 (614176ed over the joiner's 0c9c5c51; never pushed), 11:37 UTC Dec 9, 2026.
+Pair 'ne' is the pair placed at 5c7a3ad2 (film blob 72111dd2, rough blob b8de1b3f); pair 'x' is the pair placed before it (c7ad6fb5 / 83483fad).
+The tree was put back after each read (git status there: nothing but node_modules).
+== pair ne laid
+rough: the head file laid has sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f; 27 figures; 1 differ
+   head: the file "2fd410ba929076fffb5cb7be1b708d526f4596844fc464cec290134788ee6582", read now "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"
+film: the head file laid has sha256 2eae7bc5e0e87b2d2583b1bfb6c2e23c6a8a2aa1beb647f61b9dad0bd1621af6; 27 figures; 1 differ
+   head: the file "1a1d0f636cb68e5fc0bde09154964fe21fa2d91e89112d3a7b1271c795d06795", read now "2eae7bc5e0e87b2d2583b1bfb6c2e23c6a8a2aa1beb647f61b9dad0bd1621af6"
+== pair x laid
+rough: the head file laid has sha256 2fd410ba929076fffb5cb7be1b708d526f4596844fc464cec290134788ee6582; 27 figures; 0 differ
+film: the head file laid has sha256 1a1d0f636cb68e5fc0bde09154964fe21fa2d91e89112d3a7b1271c795d06795; 27 figures; 0 differ
