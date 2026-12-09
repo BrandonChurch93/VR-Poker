@@ -123,3 +123,18 @@ if lums:
     bright = inside.copy(); bright[inside] = lums > 60
     print(f"  the same of those over luma 60 alone: down one column {run(bright.T) / 8:.2f} px, across one row {run(bright) / 8:.2f} px")
     cols_ = sorted({p[0] for p in pxs_}); print("  px in area a column, x " + str(cols_[0]) + "..: " + " ".join(f"{inside[:, max((x * S - x0b) - ca, 0):(x + 1) * S - x0b - ca].sum() / 64:.1f}" for x in range(cols_[0], cols_[-1] + 1)))
+if lums is not None and len(lums) and "where" in sys.argv:
+    # what stands over and under the counted skin in its columns, and where on the head that skin is (the file's own places, thousandths)
+    over_, under_ = {}, {}; cols = np.nonzero(inside.any(0))[0]
+    for cc in cols:
+        ko = int(sub[top[cc], cc]); ku = int(sub[bot[cc], cc]); over_[NAMES[ko]] = over_.get(NAMES[ko], 0) + 1; under_[NAMES[ku]] = under_.get(NAMES[ku], 0) + 1
+    print("  in the columns counted, the mouth part at the opening's top: " + "; ".join(f"{k} {v / 8:.1f} px of columns" for k, v in over_.items()) + " | at its bottom: " + "; ".join(f"{k} {v / 8:.1f}" for k, v in under_.items()))
+    tis = np.unique(tsub[inside]); mid_ = h["P"][T[tis]].mean(1) * 1000; md = np.array([np.median(depth[ra:rb, ca:cb][inside & (tsub == q)]) for q in tis])
+    print(f"  that skin is {len(tis)} triangles; the file's x {mid_[:, 0].min():+.1f}..{mid_[:, 0].max():+.1f}, y {mid_[:, 1].min():+.1f}..{mid_[:, 1].max():+.1f}, z {mid_[:, 2].min():+.1f}..{mid_[:, 2].max():+.1f} (thousandths); all the skin behind the lips lies in x {h['P'][behind][:, 0].min() * 1000:+.1f}..{h['P'][behind][:, 0].max() * 1000:+.1f}, y {h['P'][behind][:, 1].min() * 1000:+.1f}..{h['P'][behind][:, 1].max() * 1000:+.1f}, z {h['P'][behind][:, 2].min() * 1000:+.1f}..{h['P'][behind][:, 2].max() * 1000:+.1f}")
+    dm = depth[ra:rb, ca:cb]; dtop = np.array([dm[top[cc], cc] for cc in cols]); dbot = np.array([dm[bot[cc], cc] for cc in cols]); dsk = np.array([np.median(dm[inside[:, cc], cc]) for cc in cols])
+    print(f"  distance along the eye's line, middle values over those columns: the skin {np.median(dsk) * 1000:.1f}, the mouth part over it {np.median(dtop) * 1000:.1f}, the mouth part under it {np.median(dbot) * 1000:.1f} (thousandths of the room's unit)")
+if lums is not None and len(lums) and "where" in sys.argv:
+    lowest = np.where(inside, rows_, -1).max(0); highest = np.where(inside, rows_, 10 ** 9).min(0); und = mouth & (rows_ > lowest[None, :]) & inside.any(0)[None, :]; ovr = mouth & (rows_ < highest[None, :]) & inside.any(0)[None, :]
+    def bb(m): r_, c_ = np.nonzero(m); return f"x {(c_.min() + ca + x0b) // S}..{(c_.max() + ca + x0b) // S}, y {(r_.min() + ra + y0b) // S}..{(r_.max() + ra + y0b) // S}" if len(r_) else "none"
+    print(f"  mouth parts nearest the eye UNDER the counted skin in its columns: {und.sum() / 64:.2f} px in area ({bb(und)}): " + "; ".join(f"{NAMES[k]} {((sub == k) & und).sum() / 64:.2f}" for k in (5, 6, 7, 8, 9) if ((sub == k) & und).any()) + f" | OVER it: {ovr.sum() / 64:.2f} px ({bb(ovr)}): " + "; ".join(f"{NAMES[k]} {((sub == k) & ovr).sum() / 64:.2f}" for k in (5, 6, 7, 8, 9) if ((sub == k) & ovr).any()))
+    print(f"  the whole opening by part, px in area: " + "; ".join(f"{NAMES[k]} {(sub == k).sum() / 64:.2f}" for k in (5, 6, 7, 8, 9)) + f"; its box {bb(mouth)}")

@@ -7,3 +7,13 @@ public/assets/men/vince-head.rough.glb, the widest speech laid over the page's h
   the greatest run of such sub-px: down one column 47.62 px, across one row 14.50 px
   the same of those over luma 60 alone: down one column 47.62 px, across one row 14.50 px
   px in area a column, x 446..: 23.7 46.4 45.1 43.9 42.9 41.9 40.8 39.8 38.7 37.7 36.9 36.1 35.3 34.4 33.4
+  in the columns counted, the mouth part at the opening's top: lining 14.5 px of columns | at its bottom: lining 14.5
+  that skin is 36 triangles; the file's x -28.8..+6.2, y -136.9..-108.2, z +48.7..+61.2 (thousandths); all the skin behind the lips lies in x -44.7..+42.2, y -111.3..-102.9, z +23.3..+61.2
+  distance along the eye's line, middle values over those columns: the skin 1137.0, the mouth part over it 1216.8, the mouth part under it 1162.2 (thousandths of the room's unit)
+  mouth parts nearest the eye UNDER the counted skin in its columns: 18.16 px in area (x 446..460, y 488..492): lining 18.16 | OVER it: 1018.53 px (x 446..460, y 380..455): lower teeth 150.00; gums 1.80; tongue 38.25; lining 828.48
+  the whole opening by part, px in area: upper teeth 0.00; lower teeth 297.45; gums 288.81; tongue 272.91; lining 2174.77; its box x 418..470, y 380..492
+public/assets/men/vince-head.rough.glb: fill points behind the lips: the line's own 34, off the line 26; FLAT triangles behind the lips with every fill corner the line's own 1, with a fill corner off the line 41
+public/assets/men/vince-head.rough.glb, NO mouth weight (as my page read has D2.r04 at tick 1222), the page's head at the look straight ahead, the faces' owner's camera of m439 row 8: camera eye [0.0, 1.25, 0.898], aim [-0.859, 1.23, 0.0], 20.0 degrees, 640 x 640; box x 300..470, y 380..540; 1 px is 0.62 mm at the lips
+  the opening (mouth parts nearest the eye): 0.00 px in area; columns with any 0.0 px; rows with any 0.0 px
+  the head's skin inside the opening: 0.00 px in area; by its triangle's kind: 
+  by its corners' kind, px in area by weight: ; of all these the unshaded fill points 0.00
