@@ -121,3 +121,11 @@ So the mark is the paint of the two middle upper teeth's meeting edge in px wher
 covers it. It is not a hole, a crack or a tooth standing through the skin by this reckoning. The rough tier alone is drawn with the canvas's own
 many-samples-a-px smoothing (src/capture/api.ts 362 to 363 on the scratch tree; film takes whole samples), and the marks are on rough alone and in
 px 1 wide: what in that draw lets a covered edge's paint into a px is UNKNOWN and is not the piece's shape.
+
+MEASURED after (1:14 AM MT), from the stills already drawn, no new draw: in the rough draw's PARTS picture (flat paints, no skin picture, no light)
+the same three px, x 512, y 552..554, stand at 220,175,175 on the skin's grey 208,191,191 with the px left and right of them the skin's grey; in
+the film draw's parts picture all seven px of that column are the skin's grey. So the mark is there with the flat paints as well: it is not the
+skin's picture, its material or the light. The rough tier's smoothing is 4 samples a px (config/showcase.json tiers.rough.samples). Which of the
+samples takes the tooth and why is UNKNOWN; the px's tints do not reckon to one whole sample of four (red would say 0.26 of the px, green 0.09).
+Picture: stills/mouth1/vt78_lip_mark_ray.png on the branch stills/mouth1 (left the rough still at 10x, right the same with the skin triangle
+57, 0, 827 in cyan and the three px boxed in yellow).
