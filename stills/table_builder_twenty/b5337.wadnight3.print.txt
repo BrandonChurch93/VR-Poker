@@ -1,0 +1,85 @@
+THE WAD'S THREE NIGHTS, WITH BAR 2 AS THE LEAD SET IT (B5337 (3), (4)): seeds 1987, 2 and 5.
+table_builder_twenty, Dec 9, 2026. A read, no build. All MEASURED by me. Headset: UNKNOWN.
+
+THE ROAD. The line's tree e7f5dc47e7924beb1ebb36baf521b3757c7fcd5a, 0 changes, 0 zz before and after; night.first,
+the made-up player, the list read first, rough tier, the three men's real givers, drawn on every tick. Tool
+zz_wadnight.test.ts.txt beside this print (the one of 73a56083 with a count by depth added; the old counts of
+seeds 2 and 1987 came out the same to the last digit). Runs alone, one after the other: seed 5 5 min 11 s,
+seed 2 3 min 59 s, seed 1987 6 min 41 s. The depth is of points of the wad's box 2 mm apart (its 8 corners
+among them), so the true deepest can be up to about 1.7 mm more than the one read.
+
+                                              seed 2          seed 1987        seed 5
+  ticks of the night                          71,632          122,309          97,740
+  moving wads / pushes                        298 / 106       666 / 207        520 / 170
+  BAR 1, a corner inside: wads / pushes       109 / 35        136 / 59         168 / 72
+    the deepest corner                        36.29 mm        36.93 mm         35.86 mm
+  any of the box inside at all: wads / pushes 112 / 36        153 / 64         188 / 79
+  BAR 2, DEEPER THAN 2.0 mm: wads / pushes    110 / 36        145 / 60         184 / 78
+    riding (the men's): wads / pushes, ticks  42 / 32, 383    77 / 55, 782     61 / 50, 591
+    going (the table's): wads / pushes, ticks 92 / 21, 492    126 / 41, 524    162 / 62, 978
+    the deepest                               38.89 mm        38.80 mm         38.97 mm
+  deeper than 0.5 mm, wads / pushes           112 / 36        151 / 62         187 / 79
+  deeper than 1.0 mm                          111 / 36        149 / 62         187 / 79
+  deeper than 3.0 mm                          107 / 35        143 / 60         175 / 71
+  deeper than 5.0 mm                          102 / 33        141 / 60         152 / 54
+  deeper than 10.0 mm                          87 / 31        118 / 55         134 / 51
+Bar 2 as set (0 ticks deeper than 2.0 mm): NOT MET on every night: 875, 1,306 and 1,569 wad-ticks.
+
+DOES 2.0 mm FIT. I leave it at 2.0 mm. The count has no step at any depth from 0 to 10 mm: it falls 2, 8 and 4
+wads from "at all" to 2.0 mm and goes on falling evenly; four in five of the wads that touch at all are deeper
+than 10 mm. So no number in that span parts a graze from a pass, and 2.0 mm is over my tool's own doubt (1.7 mm).
+One thing the number decides, on seed 5 alone: Donnie's 20 wads there are in the keys by 3.83 to 3.99 mm, going;
+a bar at 2.0 mm counts them, a bar at 5.0 mm would not.
+
+WHOSE, by the wad's stamp, wads in a thing at all:
+  seed 2:    the pot going to Sal 74; Vince's own 26; Sal's own 11; Donnie's 0.
+  seed 1987: the pot going to the winner 74; Vince's own 69; Sal's own 10; Donnie's 0.
+  seed 5:    the pot going to Sal 87 (ashtray 71, keys 18, his roll 13) and to Vince 19 (his roll, to 26.92 mm);
+             Vince's own 48 (call 22, ante 17, raise 8, bet 1); Donnie's own 20 (ante 9, bet 7, call 4; the keys);
+             Sal's own 14.
+BY THING, wads in it, seed 5: ashtray going 76; keys going 47, riding 3; roll.Vince.0 going 41, riding 13;
+  glass.Vince riding 33, going 6; roll.Sal.0 going 16, riding 14.
+  seed 2: roll.Sal.0 going 41, riding 17; ashtray going 35; roll.You.0 going 27; glass.Vince riding 20, going 6;
+  roll.Vince.0 going 13, riding 6.
+  seed 1987: ashtray going 53; roll.Vince.0 going 48, riding 23; glass.Vince riding 41, going 9; roll.Sal.0 going
+  24, riding 15; keys going 4, riding 1; ranking_card going 1.
+
+A FIND OF SEED 5: the keys stand in the way there (47 wads going through them, Donnie's own and the pot's), which
+they do on 4 wads of seed 1987 and none of seed 2. Where the keys lay on seed 5 and who put them there: NOT READ.
+
+NOT READ: the film tier; any px; a fourth night.
+
+THE TOOL'S OWN FIRST LINES.
+WADNIGHT seed 2: 71632 ticks; moving wads (a stack on one move, drawn riding or going) 298 in 106 pushes; wad-ticks riding 5965, going 3860; no drawn row 0; tipped standing things left out 0 thing-ticks.
+BAR 1 (a corner inside): 109 wads in 35 pushes, 349 riding ticks and 406 going ticks; the deepest corner 36.29 mm.
+BAR 2 (any of the box inside): 112 wads in 36 pushes, 434 riding ticks and 549 going ticks; deepest 38.89 mm.
+DEEPER THAN 0.5 mm: 112 wads in 36 pushes; riding 43 wads in 32 pushes on 414 ticks; going 93 wads in 21 pushes on 537 ticks.
+DEEPER THAN 1.0 mm: 111 wads in 36 pushes; riding 43 wads in 32 pushes on 407 ticks; going 92 wads in 21 pushes on 519 ticks.
+DEEPER THAN 2.0 mm: 110 wads in 36 pushes; riding 42 wads in 32 pushes on 383 ticks; going 92 wads in 21 pushes on 492 ticks.
+DEEPER THAN 3.0 mm: 107 wads in 35 pushes; riding 41 wads in 31 pushes on 375 ticks; going 90 wads in 21 pushes on 471 ticks.
+DEEPER THAN 5.0 mm: 102 wads in 33 pushes; riding 40 wads in 30 pushes on 344 ticks; going 85 wads in 19 pushes on 417 ticks.
+DEEPER THAN 10.0 mm: 87 wads in 31 pushes; riding 31 wads in 24 pushes on 291 ticks; going 68 wads in 16 pushes on 299 ticks.
+BY THING (wads that are in it): roll.Sal.0 going 41; ashtray going 35; roll.You.0 going 27; glass.Vince riding 20; roll.Sal.0 riding 17; roll.Vince.0 going 13; roll.Vince.0 riding 6; glass.Vince going 6
+EACH WAD THAT FAILS BAR 2, deepest first:
+WADNIGHT seed 1987: 122309 ticks; moving wads (a stack on one move, drawn riding or going) 666 in 207 pushes; wad-ticks riding 10130, going 9371; no drawn row 0; tipped standing things left out 0 thing-ticks.
+BAR 1 (a corner inside): 136 wads in 59 pushes, 637 riding ticks and 448 going ticks; the deepest corner 36.93 mm.
+BAR 2 (any of the box inside): 153 wads in 64 pushes, 845 riding ticks and 584 going ticks; deepest 38.80 mm.
+DEEPER THAN 0.5 mm: 151 wads in 62 pushes; riding 79 wads in 56 pushes on 836 ticks; going 131 wads in 43 pushes on 561 ticks.
+DEEPER THAN 1.0 mm: 149 wads in 62 pushes; riding 79 wads in 56 pushes on 819 ticks; going 128 wads in 42 pushes on 552 ticks.
+DEEPER THAN 2.0 mm: 145 wads in 60 pushes; riding 77 wads in 55 pushes on 782 ticks; going 126 wads in 41 pushes on 524 ticks.
+DEEPER THAN 3.0 mm: 143 wads in 60 pushes; riding 77 wads in 55 pushes on 756 ticks; going 124 wads in 41 pushes on 508 ticks.
+DEEPER THAN 5.0 mm: 141 wads in 60 pushes; riding 77 wads in 55 pushes on 708 ticks; going 121 wads in 41 pushes on 465 ticks.
+DEEPER THAN 10.0 mm: 118 wads in 55 pushes; riding 57 wads in 44 pushes on 559 ticks; going 93 wads in 33 pushes on 315 ticks.
+BY THING (wads that are in it): ashtray going 53; roll.Vince.0 going 48; glass.Vince riding 41; roll.Sal.0 going 24; roll.Vince.0 riding 23; roll.Sal.0 riding 15; glass.Vince going 9; keys going 4; ranking_card going 1; keys riding 1
+EACH WAD THAT FAILS BAR 2, deepest first:
+WADNIGHT seed 5: 97740 ticks; moving wads (a stack on one move, drawn riding or going) 520 in 170 pushes; wad-ticks riding 8690, going 7174; no drawn row 0; tipped standing things left out 0 thing-ticks.
+BAR 1 (a corner inside): 168 wads in 72 pushes, 574 riding ticks and 789 going ticks; the deepest corner 35.86 mm.
+BAR 2 (any of the box inside): 188 wads in 79 pushes, 707 riding ticks and 1039 going ticks; deepest 38.97 mm.
+DEEPER THAN 0.5 mm: 187 wads in 79 pushes; riding 63 wads in 50 pushes on 642 ticks; going 163 wads in 63 pushes on 1018 ticks.
+DEEPER THAN 1.0 mm: 187 wads in 79 pushes; riding 63 wads in 50 pushes on 636 ticks; going 163 wads in 63 pushes on 1004 ticks.
+DEEPER THAN 2.0 mm: 184 wads in 78 pushes; riding 61 wads in 50 pushes on 591 ticks; going 162 wads in 62 pushes on 978 ticks.
+DEEPER THAN 3.0 mm: 175 wads in 71 pushes; riding 59 wads in 49 pushes on 561 ticks; going 155 wads in 56 pushes on 897 ticks.
+DEEPER THAN 5.0 mm: 152 wads in 54 pushes; riding 54 wads in 45 pushes on 526 ticks; going 129 wads in 35 pushes on 747 ticks.
+DEEPER THAN 10.0 mm: 134 wads in 51 pushes; riding 40 wads in 36 pushes on 435 ticks; going 111 wads in 32 pushes on 554 ticks.
+BY THING (wads that are in it): ashtray going 76; keys going 47; roll.Vince.0 going 41; glass.Vince riding 33; roll.Sal.0 going 16; roll.Sal.0 riding 14; roll.Vince.0 riding 13; glass.Vince going 6; keys riding 3
+EACH WAD THAT FAILS BAR 2, deepest first:

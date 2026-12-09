@@ -32,6 +32,7 @@ import { VINCE } from "../src/scenes/vince/character";
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
 const SEED = Number(process.env.ZZ_SEED ?? 2);
+const THR = [0.0005, 0.001, 0.002, 0.003, 0.005, 0.01];
 const ARC_DEG = 0.02;
 const HALF_DEG = 0.01;
 const deg = (r: number) => (r * 180) / Math.PI;
@@ -63,7 +64,7 @@ const sceneOf = async () => {
 
 const WAD = [0.134, 0.006, 0.063] as const;
 const hyp = (a: number, b: number, c = 0) => Math.sqrt(a * a + b * b + c * c);
-interface Mv { id: string; seat: string; mv: string; first: number; rides: number; goes: number; c1r: number; c1g: number; b2r: number; b2g: number; deep: number; deepCorner: number; at: string; things: Set<string>; letGo: number; holdMm: number }
+interface Mv { id: string; seat: string; mv: string; first: number; rides: number; goes: number; c1r: number; c1g: number; b2r: number; b2g: number; deep: number; deepCorner: number; tr: number[]; tg: number[]; at: string; things: Set<string>; letGo: number; holdMm: number }
 
 it("wadnight", { timeout: 900_000 }, async () => {
   await readTheList();
@@ -126,11 +127,11 @@ it("wadnight", { timeout: 900_000 }, async () => {
         if (!row) { noRow++; continue; }
         const key = `${t.id}|${String(t.data.mvFirst)}`;
         let w = moves.get(key);
-        if (!w) { w = { id: t.id, seat: String(t.data.mvSeat), mv: String(t.data.mvKind), first: world.tick, rides: 0, goes: 0, c1r: 0, c1g: 0, b2r: 0, b2g: 0, deep: 0, deepCorner: 0, at: "", things: new Set(), letGo: -1, holdMm: -1 }; moves.set(key, w); }
+        if (!w) { w = { id: t.id, seat: String(t.data.mvSeat), mv: String(t.data.mvKind), first: world.tick, rides: 0, goes: 0, c1r: 0, c1g: 0, b2r: 0, b2g: 0, deep: 0, deepCorner: 0, tr: THR.map(() => 0), tg: THR.map(() => 0), at: "", things: new Set(), letGo: -1, holdMm: -1 }; moves.set(key, w); }
         const riding = d.part === "rides";
         if (riding) w.rides++; else w.goes++;
         q.set(row.q[0]!, row.q[1]!, row.q[2]!, row.q[3]!);
-        let c1 = false, b2 = false;
+        let c1 = false, b2 = false, tickDeep = 0;
         for (const g of stands!) {
           const kind = KINDS[g.kind]!;
           if (hyp(g.p[0] - row.p[0]!, g.p[1] - row.p[1]!, g.p[2] - row.p[2]!) > WADR + hyp(kind.size[0], kind.size[1], kind.size[2]) / 2) continue;
@@ -138,6 +139,7 @@ it("wadnight", { timeout: 900_000 }, async () => {
           for (const c of corners) { p.set(c[0]!, c[1]!, c[2]!).applyQuaternion(q); p.x += row.p[0]!; p.y += row.p[1]!; p.z += row.p[2]!; const dd = depthIn(g, p); if (dd > cornerDeep) cornerDeep = dd; }
           for (const c of pts) { p.set(c[0]!, c[1]!, c[2]!).applyQuaternion(q); p.x += row.p[0]!; p.y += row.p[1]!; p.z += row.p[2]!; const dd = depthIn(g, p); if (dd > deep) deep = dd; }
           if (cornerDeep > 0) c1 = true;
+          if (deep > tickDeep) tickDeep = deep;
           if (deep > 0) { b2 = true; w.things.add(`${g.id}${riding ? " riding" : " going"}`); }
           if (cornerDeep > w.deepCorner) w.deepCorner = cornerDeep;
           if (deep > w.deep) {
@@ -150,6 +152,7 @@ it("wadnight", { timeout: 900_000 }, async () => {
         }
         if (c1) { if (riding) w.c1r++; else w.c1g++; }
         if (b2) { if (riding) w.b2r++; else w.b2g++; }
+        THR.forEach((th, i) => { if (tickDeep > th) { if (riding) w.tr[i]!++; else w.tg[i]!++; } });
       }
     }
     const all = [...moves.values()];
@@ -162,6 +165,7 @@ it("wadnight", { timeout: 900_000 }, async () => {
     console.log(`WADNIGHT seed ${SEED}: ${ticks} ticks; moving wads (a stack on one move, drawn riding or going) ${all.length} in ${pushes(all)} pushes; wad-ticks riding ${sum((w) => w.rides)}, going ${sum((w) => w.goes)}; no drawn row ${noRow}; tipped standing things left out ${tippedSeen} thing-ticks.\n` +
       `BAR 1 (a corner inside): ${f1.length} wads in ${pushes(f1)} pushes, ${sum((w) => w.c1r)} riding ticks and ${sum((w) => w.c1g)} going ticks; the deepest corner ${(Math.max(0, ...all.map((w) => w.deepCorner)) * 1000).toFixed(2)} mm.\n` +
       `BAR 2 (any of the box inside): ${f2.length} wads in ${pushes(f2)} pushes, ${sum((w) => w.b2r)} riding ticks and ${sum((w) => w.b2g)} going ticks; deepest ${(Math.max(0, ...all.map((w) => w.deep)) * 1000).toFixed(2)} mm.\n` +
+      THR.map((th, i) => { const any = all.filter((w) => w.tr[i]! + w.tg[i]! > 0), go = all.filter((w) => w.tg[i]! > 0), ri = all.filter((w) => w.tr[i]! > 0); return `DEEPER THAN ${(th * 1000).toFixed(1)} mm: ${any.length} wads in ${pushes(any)} pushes; riding ${ri.length} wads in ${pushes(ri)} pushes on ${sum((w) => w.tr[i]!)} ticks; going ${go.length} wads in ${pushes(go)} pushes on ${sum((w) => w.tg[i]!)} ticks.\n`; }).join("") +
       `BY THING (wads that are in it): ${[...byThing.entries()].sort((a, b) => b[1] - a[1]).map(([g, c]) => `${g} ${c}`).join("; ")}\nEACH WAD THAT FAILS BAR 2, deepest first:\n${lines.join("\n")}`);
   } finally { scene.dispose(); }
 });
