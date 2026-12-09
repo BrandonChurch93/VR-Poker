@@ -2,30 +2,30 @@
  "says": "What the mouth's tool (pipeline/mouth/fit_mouth.py, or the tool a man's fit names under `tool`: Sal's names fit_mouth_first.py, B3056 (1); and teeth_nodes.py, when a man's fit names teethNodes) writes for each man whose fit stands on this branch, from the head pair his built record names. tests/pipeline.mouth.bytes.test.ts builds each again and holds the sha256 to `out`. `from` is the commit the built record names; `readAt` is where the row reads the same bytes out of git (a commit of this branch's own history when one holds them). `landed`: `out` is also the file in public/assets/men on this branch. `whereMissing`: \"skip\" (B2690 (1), lead): in a clone that does not hold `readAt` the man's two rows print the commit to fetch and are skipped; without the mark they fail.",
  "men": {
   "donnie": {
-   "from": "3304148b57c0cf70b13e25ef9ce30968404528e8",
-   "readAt": "dbbcddf7ded0c2e8e1211691fae4c2b9fad1a317",
+   "from": "9deed3b5ff9b4e0439e72243670eefe3c22e4953",
+   "readAt": "9deed3b5ff9b4e0439e72243670eefe3c22e4953",
    "landed": true,
    "film": {
     "in": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
     "out": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c"
    },
    "rough": {
-    "in": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
-    "out": "df17e536cdede592f4e4b7e954b77fc7b7698e3e73b583d57907db688a502beb"
+    "in": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+    "out": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
    }
   },
   "sal": {
-   "from": "5e7c5e7b25b862bb1126ef6b310f592fc7134650",
-   "readAt": "5e7c5e7b25b862bb1126ef6b310f592fc7134650",
+   "from": "8739fea9679ddf7cab8d99bc18bfed069ec419d9",
+   "readAt": "8739fea9679ddf7cab8d99bc18bfed069ec419d9",
    "landed": true,
    "whereMissing": "skip",
    "film": {
-    "in": "6d0d5bc0df118a63ec94fd7387ed945d2aff31e463ec941a20ce0ab7163c4433",
-    "out": "0fb384302f32b50a918fbb2520a53258983621dc817e988a1b517ff4346bb38f"
+    "in": "3bec2d61f81c3c14cfa5859a56c5c49bad770de121044849891bc1101e4c90af",
+    "out": "dd4b91b29875372db5a61cacd826ed5aec44f77ec06f73eba500b936c2181c06"
    },
    "rough": {
-    "in": "5e0886aa2265bbc01ca781898fce6bb92904e16967a0661b4471e1a07540d2ca",
-    "out": "d6e4f90af3804bd9f11d80b53546904d2ae33bcd78c36e736799db7c3f9e67fc"
+    "in": "0388439a2d868e758b7623bfad61a8bfaeba13949fe1492a7826848300ee9189",
+    "out": "4147d553f5b0651951119270f640418660d785f257ebc80318d288b38a75d40d"
    }
   }
  }
