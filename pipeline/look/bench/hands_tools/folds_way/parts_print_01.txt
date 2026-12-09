@@ -1,0 +1,12 @@
+fresh right: W 211 px, 57433 px read; folds 6.2 deg off the arm, light and shade 9.4 % rms, share along the arm 0.26, how much one way 0.50, narrow share 0.30
+fresh left: W 182 px, 48501 px read; folds 35.3 deg off the arm, light and shade 8.7 % rms, share along the arm 0.45, how much one way 0.30, narrow share 0.31
+colour_out right: W 211 px, 57433 px read; folds 5.7 deg off the arm, light and shade 12.4 % rms, share along the arm 0.25, how much one way 0.51, narrow share 0.32
+colour_out left: W 182 px, 48501 px read; folds 26.8 deg off the arm, light and shade 12.7 % rms, share along the arm 0.41, how much one way 0.32, narrow share 0.31
+mesh_out right: W 211 px, 57433 px read; folds 3.6 deg off the arm, light and shade 9.2 % rms, share along the arm 0.24, how much one way 0.53, narrow share 0.30
+mesh_out left: W 182 px, 48501 px read; folds 27.8 deg off the arm, light and shade 8.3 % rms, share along the arm 0.41, how much one way 0.31, narrow share 0.31
+both_out right: W 211 px, 57433 px read; folds 3.7 deg off the arm, light and shade 12.1 % rms, share along the arm 0.24, how much one way 0.53, narrow share 0.32
+both_out left: W 182 px, 48501 px read; folds 20.7 deg off the arm, light and shade 12.2 % rms, share along the arm 0.37, how much one way 0.33, narrow share 0.32
+normal_out right: W 211 px, 57433 px read; folds 6.0 deg off the arm, light and shade 9.4 % rms, share along the arm 0.26, how much one way 0.50, narrow share 0.30
+normal_out left: W 182 px, 48501 px read; folds 35.0 deg off the arm, light and shade 8.6 % rms, share along the arm 0.45, how much one way 0.30, narrow share 0.31
+all_out right: W 211 px, 57433 px read; folds 3.7 deg off the arm, light and shade 12.0 % rms, share along the arm 0.24, how much one way 0.52, narrow share 0.32
+all_out left: W 182 px, 48501 px read; folds 20.9 deg off the arm, light and shade 12.2 % rms, share along the arm 0.38, how much one way 0.33, narrow share 0.32

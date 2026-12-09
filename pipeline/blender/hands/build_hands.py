@@ -166,6 +166,10 @@ WATCH_CENTER_B = np.array([0.0, -0.0125, 0.0185], dtype=np.float64)
 # The hem's edge over the sleeve in the cloth's colour sheet (ruling B2522, 4: "along the seam a rope of even beads
 # with a dark gap line under it that the copy does not have"). tests/hands.cuff-hem-edge.test.ts holds what they give.
 HEM_RIM_EVEN = 0.20      # the pale rim on the hem's edge: the same along the whole seam
+# THE FOLDS' PRINT OF PARTS (scratch, no build that lands): HANDS_PARTS_OUT names the parts laid flat for one draw:
+# "colour" = the cloth's wear and worn patches out of the colour picture; "mesh" = the sleeve's folds and gathers out of
+# the mesh; "normal" = the cloth's normal picture flat (no weave, no grooves, no stitches in it). Empty = the build as it stands.
+PARTS_OUT = os.environ.get("HANDS_PARTS_OUT", "").split(",")
 HEM_SHADE_V = 0.1968     # the darkest line of the shade under the hem, the sheet's v: at the foot of the hem's step, on
                          # the sleeve's first strip under it (v 0.196 to 0.204), not on the step's face (v 0.192 to 0.196)
 HEM_SHADE_W_UP = 0.0012  # how fast it dies toward the face (a half width, v)
@@ -613,6 +617,8 @@ def generate_textures(level):
     dn2 = come_round(tileable_noise_2d(res, 28, SEED + 102))
     fray_n = tileable_noise_2d(res, 96, SEED + 103)
     wear = np.clip(0.32 * dn1 + 0.20 * dn2 + 0.12 * warp_slub, 0.0, 1.0)
+    if "colour" in PARTS_OUT:
+        wear = wear * 0.0
 
     # Base woven denim color: crisp indigo warp + pale cotton twill flecks
     # The weft shows in floats: each stretch of a rib has its own paleness, none of it quite dark (the floor of 0.20).
@@ -658,6 +664,8 @@ def generate_textures(level):
     # Worn patches a third of the sheet across, as the sleeves of H3 and H4 carry
     patch_n = come_round(tileable_noise_2d(res, 3, SEED + 106), over=PATCH_ROUND_V)
     worn = np.clip((patch_n - 0.42) / 0.40, 0.0, 1.0)
+    if "colour" in PARTS_OUT:
+        worn = worn * 0.0
     fade_mix = np.clip(0.15 * wear + 0.30 * worn + cuff_edge_fade, 0.0, 0.60)[..., None]
     denim_lin = denim_lin * (1.0 - fade_mix) + denim_fade[None, None, :] * fade_mix
 
@@ -756,7 +764,7 @@ def generate_textures(level):
     # with it and is 602,835 without. tests/hands.denim-weave.test.ts holds both pictures' bytes.
     h_denim = np.clip(0.52 * weave_h - 0.36 * groove_all + 0.38 * stitch_mask - 0.12 * stitch_trough, 0.0, 1.0)
     paths["denim_normal"] = os.path.join(TEX_DIR, "denim_normal.png")
-    height_to_normal_png(h_denim, strength=3.4, out_path=paths["denim_normal"])
+    height_to_normal_png(h_denim * (0.0 if "normal" in PARTS_OUT else 1.0), strength=3.4, out_path=paths["denim_normal"])
 
     # 3. Worn Brown Leather Strap texture (keep existing watch design — no fault)
     l_res = 512 if level == "film" else 256
@@ -2101,12 +2109,16 @@ def build_denim_cuff(side, level):
                 # in a row of lens-shaped slits up to 5.9 mm wide and the sleeve's dark inside showed through them.
                 # The fold is brought to nothing on both sides of the seam, over SEAM_CLOSE_U of the way round.
                 cross_f *= _smooth01(u_frac / SEAM_CLOSE_U) * _smooth01((1.0 - u_frac) / SEAM_CLOSE_U)
+                if "mesh" in PARTS_OUT:
+                    gather = diag1 = diag2 = cross_f = 0.0
                 if far is not None:
                     # past the first part the folds keep their run and stand at one size (the sums above grow with sl_t)
                     diag1 = math.sin(th * 2.0 + sl_t * 14.0 + 0.4) * 0.0046
                     diag2 = math.sin(th * 3.0 - sl_t * 19.0 + 1.6) * 0.0032
                     cross_f = math.cos(sl_t * 26.0 + th * 1.5) * 0.0026 * 0.35
                     cross_f *= _smooth01(u_frac / SEAM_CLOSE_U) * _smooth01((1.0 - u_frac) / SEAM_CLOSE_U)
+                    if "mesh" in PARTS_OUT:
+                        diag1 = diag2 = cross_f = 0.0
                     fold += (diag1 + diag2 + cross_f) * far[1]
                 else:
                     # Under the hem the sleeve keeps the cuff's own soft shape (and the placket's lift), and its gathers
