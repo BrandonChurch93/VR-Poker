@@ -1,5 +1,14 @@
-THE UPPER LIP'S RED AT REST: BARS AS WORDS, A DRAFT. NOT IN FORCE until the lead rules on them (B5311 (5): "Its bars as
-words come after the boxes"; the boxes were read in Reports 53 to 55). Clock read: 2:04:47 PM Mountain, Dec 9, 2026.
+THE UPPER LIP'S RED AT REST: BARS AS WORDS. IN FORCE by the lead's B5358 (4) (2:10 PM MT by his last clock read; written
+in here at 2:10:49 PM MT by mine): "U1 to U10 are in force as you wrote them, with one change of words: U1's no more than 4
+and U3's no more than 2 are the lead's allowances with no measured basis beyond the copy's 0, and are said so wherever the
+bars are quoted." That one change is written into U1 and U3 below and marked B5358; no other word of a bar is changed.
+B5358 (5), (6): NO MEANS IS OPENED YET; first ONE measuring pair with the light's grade line for Vince set back, on a
+scratch copy on no line, the light's file not committed; a measure, not a mend. After it the lead opens means a or none.
+Read between the draft and B5358, by a SUM with no build (scratch skin_paint/upper_lip_sum.py, Report 58; a sum's
+numbers, not a draw's): with means a at COLOR_0 (255,204,204) film's lower lip middle reads 2.0 against U4's 1.0, film's
+R1 0.575 against U5's 0.583 and film's R2 58 against U5's 56. Said here so that no one reads U4 and U5 as untested words.
+The draft was this file at fc8f86d5 (B5311 (5): "Its bars as words come after the boxes"; the boxes were read in Reports
+53 to 55). Clock read: 2:04:47 PM Mountain, Dec 9, 2026.
 Vince's second head builder. No tool for these bars is made by this commit, no trial exists, no build, no draw, nothing
 placed. The numbers of the placed pair below were read BEFORE this file (after Report 46), so the bars bind a trial's result
 only; no bar here is reworded after a trial's number is read.
@@ -33,12 +42,14 @@ WHAT IS MEASURED ALREADY (read before this file)
 
 THE BARS (each read on ONE draw a tier of the same picture by the same reader; the copy's numbers stand as above)
   U1  the upper lip stands across the mouth. On each tier, of the 28 columns free of the stick, the columns with no upper
-      lip read are no more than 4 (the copy: 0). As the placed pair stands: film 12 NOT MET, rough 18 NOT MET.
+      lip read are no more than 4 (the copy: 0; B5358: the 4 is the lead's allowance with no measured basis beyond the
+      copy's 0). As the placed pair stands: film 12 NOT MET, rough 18 NOT MET.
   U2  its height. On each tier the middle value of the upper lip's px high over the 28 columns free of the stick is no
       less than 2.0 and no more than 4.0 (the copy's 3.0, 1 px either way). As the placed pair stands: film 2.0 MET,
       rough 0.0 NOT MET.
   U3  the middle of the mouth. On each tier, of the 11 middle columns, the columns with no upper lip read are no more
-      than 2 (the copy: 0), and their middle value is no less than 1.0 (the copy's 2.0 less 1 px). As the placed pair
+      than 2 (the copy: 0; B5358: the 2 is the lead's allowance with no measured basis beyond the copy's 0), and their
+      middle value is no less than 1.0 (the copy's 2.0 less 1 px). As the placed pair
       stands: film 7 and 0.0 NOT MET, rough 9 and 0.0 NOT MET.
   U4  the lower lip is not paid for it. On each tier the lower lip's middle value over the 28 columns stays 1.0 and its
       greatest no more than today's 9.
