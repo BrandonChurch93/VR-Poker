@@ -31,6 +31,17 @@
 //       film. (b) The box's rise is no less than the picture's of the commit before the trial with no haze at all:
 //       +33.37 rough, +33.55 film. The haze may stop lighting the box; a trial may not darken it under that.
 //   The ceiling's rise is printed beside H1 (B5269 (4): "the ceiling said beside it").
+//   H8. THE FLARE'S SMOKE IS IN SIGHT (the lead's B5420 (2) and B5428 (3), Dec 9, 2026: "A row for smoke in
+//       sight is needed"; "the readers' ground for smoke in sight is the plume and the puffs, not the veil").
+//       A px is LIFTED by the puffs when its Lum is 8 levels or more over the same px of the picture with the
+//       puffs not drawn (the level of the shop's counts that the lead took in B5420 (1)). Over the whole frame
+//       the puffs lift no fewer px than in the two pictures in which two blind readers, asked no question of
+//       it, found the smoke in sight with no edge, band or cut-off (the shop's sheet flare_wall_05, both
+//       readers, both tiers): 33,040 rough, 32,988 film, MEASURED Dec 9, 2026 on those pictures' own draws by
+//       the shop's tool (farwall2e's draws 0 and p of the unpushed trial; kept on the shop's notes branch).
+//       The same count in the far wall's box, and the count of px the puffs darken, are printed and not asked.
+//       The row reads H5 (a)'s two pictures: no still is drawn for it. SEEN FAILING as it stands (1d8e54bf's
+//       flare), MEASURED Dec 9, 2026 by this file: 29,421 rough, 29,393 film.
 // NOT ON NOTHING: before a px is read the rows hold that the flare burns at tick 950, that its tip's point lies in
 // the frame, that the three things were left out by name, and that the cloth ring carries cloth px.
 //
@@ -57,6 +68,10 @@ const CLOTH_ABOUT_PX = 2;
 const STICK = { side: 40, from: 20, to: 220 } as const;
 /** A px is moved when its Lum is this many levels or more from the other picture's. */
 const MOVED_LEVELS = 2;
+/** H8: a px is lifted when its Lum is this many levels or more over the same px with the puffs not drawn. */
+const LIFTED_LEVELS = 8;
+/** H8: the px the puffs lift in the pictures in which two readers found the smoke in sight (see the head of this file). */
+const PUFFS_LIFT_LEAST = { rough: 33040, film: 32988 } as const;
 /** H5 (a) and (b): the pictures before the trial, MEASURED Dec 9, 2026 by the shop's tool farwall2b on the tree b45d9627 (its draws A, the
  * puffs left out, and 4, the haze sheets left out), kept on the shop's notes branch; that tree's flare is f5032321's. */
 const PUFFS_PX_LEAST = { rough: 5539, film: 5603 } as const;
@@ -331,5 +346,22 @@ describe.each<Tier>(["rough", "film"])("the struck flare and the far wall, from 
     const told = `${tier}: the stick's box rises ${signed(stick)} over the draw with no flare`;
     console.log(`MEASURED ${told}`);
     expect(stick, told).toBeGreaterThanOrEqual(STICK_RISE_LEAST[tier]);
+  });
+
+  it(`H8: the flare's smoke is in sight: the puffs lift no fewer px of the frame by ${LIFTED_LEVELS} levels or more than in the pictures in which two readers found it in sight (${PUFFS_LIFT_LEAST.rough} rough, ${PUFFS_LIFT_LEAST.film} film)`, () => {
+    const count = { frame: 0, wall: 0, darkened: 0 };
+    for (let y = 0; y < SIZE.height; y++) {
+      for (let x = 0; x < W; x++) {
+        const by = lum(PIC, x, y) - lum(PUFFLESS, x, y);
+        if (by <= -LIFTED_LEVELS) count.darkened++;
+        if (by < LIFTED_LEVELS) continue;
+        count.frame++;
+        if (x >= WALL.x0 && x <= WALL.x1 && y >= WALL.y0 && y <= WALL.y1) count.wall++;
+      }
+    }
+    const told = `${tier}: the ${noPuffs!.cut} puffs lift ${count.frame} of the frame's ${W * SIZE.height} px by ${LIFTED_LEVELS} levels of Lum or more, ${count.wall} of them in the far wall's box (${boxPx(WALL).length} px); they darken ${count.darkened} px by as much`;
+    console.log(`MEASURED ${told}`);
+    expect(noPuffs!.cut, "puffs were found and not drawn").toBeGreaterThan(0);
+    expect(count.frame, told).toBeGreaterThanOrEqual(PUFFS_LIFT_LEAST[tier]);
   });
 });
