@@ -1,0 +1,128 @@
+PRINT of table_builder_twenty. Code commit aabecc016f76c5b1bba46ac47850b66756230f0b on agent/blender-table-trial-potpiles (a TRIAL, not offered), changes 0. Headset: UNKNOWN against every number.
+
+== 1. tests/table.potpiles + potfree + handsteps on aabecc01, alone: Tests  54 passed (54)
+MEASURED night.first, seed 2, autoplay, 20954 ticks to the third pot pushed: 52 stacks came to rest in the pot, the most at once 34; pairs in one another, the most at once 0; stacks that came to rest held under 0.8: 0 (the least held 0.882, stack.Sal.13, tick 13070); the highest stack's top 72 mm (12 levels); the farthest corner from the middle 160.0 mm (stack.Vince.8, tick 12920; the line 160 mm); piles at once, the most 3, the most stacks in one 12; laid over the cap (the last resort) 0; ticks with a stack on its way in a stack at rest 112 (a count, no row)
+MEASURED night.first, seed 1987, autoplay, 18555 ticks to the third pot pushed: 55 stacks came to rest in the pot, the most at once 33; pairs in one another, the most at once 0; stacks that came to rest held under 0.8: 0 (the least held 0.882, stack.Vince.7, tick 17046); the highest stack's top 72 mm (12 levels); the farthest corner from the middle 160.0 mm (stack.You.6, tick 16885; the line 160 mm); piles at once, the most 3, the most stacks in one 12; laid over the cap (the last resort) 0; ticks with a stack on its way in a stack at rest 77 (a count, no row)
+MEASURED night.first, seed 5, autoplay, 21161 ticks to the third pot pushed: 59 stacks came to rest in the pot, the most at once 28; pairs in one another, the most at once 0; stacks that came to rest held under 0.8: 0 (the least held 0.882, stack.Donnie.8, tick 7673); the highest stack's top 72 mm (12 levels); the farthest corner from the middle 160.0 mm (stack.Sal.11, tick 7530; the line 160 mm); piles at once, the most 3, the most stacks in one 12; laid over the cap (the last resort) 0; ticks with a stack on its way in a stack at rest 144 (a count, no row)
+MEASURED night.first, seed 9, autoplay, 21333 ticks to the third pot pushed: 53 stacks came to rest in the pot, the most at once 23; pairs in one another, the most at once 0; stacks that came to rest held under 0.8: 0 (the least held 0.882, stack.Sal.4, tick 14073); the highest stack's top 72 mm (12 levels); the farthest corner from the middle 160.0 mm (stack.Sal.9, tick 14064; the line 160 mm); piles at once, the most 2, the most stacks in one 12; laid over the cap (the last resort) 0; ticks with a stack on its way in a stack at rest 54 (a count, no row)
+MEASURED fifteen stacks in the pot, a take of 1 to 14: stacks left over a taken one, by the take: 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0, 14: 0; takes with one or more 0 of 14, the most 0
+MEASURED the player's stack.You.14 laid clear (level 0) and taken where it lies: 16 of 16 stacks of the pot carry a pile's mark; it moved 0.00 mm, its pile 2, order 0; in one another 0; stacks of different piles 1.03 mm apart at the least; the least held 0.820
+MEASURED the player's stack.You.14 laid beside (level 0) and taken where it lies: 16 of 16 stacks of the pot carry a pile's mark; it moved 30.41 mm, its pile 2, order 0; in one another 0; stacks of different piles 1.03 mm apart at the least; the least held 0.820
+MEASURED the player's stack.You.14 laid on (level 12) and taken where it lies: 16 of 16 stacks of the pot carry a pile's mark; it moved 108.84 mm, its pile 1, order 3; in one another 0; stacks of different piles 1.03 mm apart at the least; the least held 0.820
+MEASURED the keys staked, two piles standing: 15 stacks of the pot at rest on the table; in one another 0; inside the ring with no pile's mark 0; the piles' stacks 12 and 3; over the cap of 12: 0, the laying's own count of its last resort 0; a pile's lowest from the felt 0.00 mm at the most; a stack's underside from the top under it in its pile 0.00 mm at the most, held 0.820 at the least; stacks of different piles 1.03 mm apart at the least; keys at (95.14, -63.43) mm, its underside 0.00 mm over the felt, 3.47 mm from the nearest stack by outline, in 0 stacks
+MEASURED the keys staked, fifteen more pushed: 30 stacks of the pot at rest on the table; in one another 0; inside the ring with no pile's mark 0; the piles' stacks 15 and 15; over the cap of 12: 6, the laying's own count of its last resort 6; a pile's lowest from the felt 0.00 mm at the most; a stack's underside from the top under it in its pile 0.00 mm at the most, held 0.820 at the least; stacks of different piles 1.00 mm apart at the least; keys at (95.14, -63.43) mm, its underside 0.00 mm over the felt, 3.47 mm from the nearest stack by outline, in 0 stacks
+MEASURED stack.Donnie.11 of pile 2 taken up and let go at rest over a clear place inside the ring; it lies at (73.7, 36.7) mm, underside 0.00 mm over the felt, table, mark 2/0: 15 stacks of the pot at rest on the table; in one another 0; inside the ring with no pile's mark 0; the piles' stacks 12 and 2 and 1; over the cap of 12: 0, the laying's own count of its last resort 0; a pile's lowest from the felt 0.00 mm at the most; a stack's underside from the top under it in its pile 0.00 mm at the most, held 0.820 at the least; stacks of different piles 1.03 mm apart at the least
+MEASURED stack.Donnie.11 of pile 1 taken up and let go at rest over the other pile's top; it lies at (-74.3, -60.1) mm, underside 12.00 mm over the felt, table, mark 1/2: 15 stacks of the pot at rest on the table; in one another 0; inside the ring with no pile's mark 0; the piles' stacks 12 and 3; over the cap of 12: 0, the laying's own count of its last resort 0; a pile's lowest from the felt 0.00 mm at the most; a stack's underside from the top under it in its pile 0.00 mm at the most, held 0.820 at the least; stacks of different piles 1.03 mm apart at the least
+MEASURED stack.Donnie.11 brought back from the floor; it lies at (-74.3, -60.1) mm, underside 12.00 mm over the felt, mark 1/2: 15 stacks of the pot at rest on the table; in one another 0; inside the ring with no pile's mark 0; the piles' stacks 12 and 3; over the cap of 12: 0, the laying's own count of its last resort 0; a pile's lowest from the felt 0.00 mm at the most; a stack's underside from the top under it in its pile 0.00 mm at the most, held 0.820 at the least; stacks of different piles 1.03 mm apart at the least
+MEASURED the pot's roll brought back from the floor: 15 stacks of the pot at rest on the table; in one another 0; inside the ring with no pile's mark 0; the piles' stacks 12 and 3; over the cap of 12: 0, the laying's own count of its last resort 0; a pile's lowest from the felt 0.00 mm at the most; a stack's underside from the top under it in its pile 0.00 mm at the most, held 0.820 at the least; stacks of different piles 1.03 mm apart at the least; roll.You.0 at (67.50, 10.00) mm, its underside 0.00 mm over the felt, 3.14 mm from the nearest stack by outline, in 0 stacks
+MEASURED the pot's roll let go with no speed over dice.0 at (88.0, 158.0) mm; the rule: no fall is let: let go with no speed, its circle would come within 2 mm of dice.1, which stands; at rest after 11 ticks: 15 stacks of the pot at rest on the table; in one another 0; inside the ring with no pile's mark 0; the piles' stacks 12 and 3; over the cap of 12: 0, the laying's own count of its last resort 0; a pile's lowest from the felt 0.00 mm at the most; a stack's underside from the top under it in its pile 0.00 mm at the most, held 0.820 at the least; stacks of different piles 1.03 mm apart at the least; roll.You.0 at (-150.00, -80.00) mm, its underside 0.00 mm over the felt, 14.14 mm from the nearest stack by outline, in 0 stacks
+MEASURED the pile of 12 pushed by an empty hand at its top stack's height (grip point 93.0 mm over the felt, 51 ticks, toward the pile of 3 84.4 mm off; at rest after 13 ticks): 1 of the pot's stacks moved, the furthest 85.6 mm over the felt's plane; stack.Sal.11 lies at (-74.9, -60.2) mm, underside 18.00 mm over the felt, table, mark 1/3: 15 stacks of the pot at rest on the table; in one another 0; inside the ring with no pile's mark 0; the piles' stacks 11 and 4; over the cap of 12: 0, the laying's own count of its last resort 0; a pile's lowest from the felt 0.00 mm at the most; a stack's underside from the top under it in its pile 0.00 mm at the most, held 0.820 at the least; stacks of different piles 1.03 mm apart at the least
+MEASURED the pile of 12 pushed by an empty hand 20 mm over the felt (grip point 20.0 mm over the felt, 51 ticks, toward the pile of 3 84.4 mm off; at rest after 36 ticks): 15 of the pot's stacks moved, the furthest 118.1 mm over the felt's plane; stack.Sal.11 lies at (44.7, -53.4) mm, underside 36.00 mm over the felt, table, mark 1/6: 15 stacks of the pot at rest on the table; in one another 0; inside the ring with no pile's mark 0; the piles' stacks 8 and 7; over the cap of 12: 0, the laying's own count of its last resort 0; a pile's lowest from the felt 0.00 mm at the most; a stack's underside from the top under it in its pile 0.00 mm at the most, held 0.820 at the least; stacks of different piles 3.00 mm apart at the least
+MEASURED stack.Donnie.14, the lowest of the pile of 12 (mark 0), taken up and let go at rest over a clear place inside the ring; it lies at (-12.6, -0.4) mm, underside 66.00 mm over the felt, table, mark 0/12; the 11 left with the mark 0: the lowest's underside 0.00 mm over the felt: 15 stacks of the pot at rest on the table; in one another 0; inside the ring with no pile's mark 0; the piles' stacks 12 and 3; over the cap of 12: 0, the laying's own count of its last resort 0; a pile's lowest from the felt 0.00 mm at the most; a stack's underside from the top under it in its pile 0.00 mm at the most, held 0.820 at the least; stacks of different piles 1.03 mm apart at the least
+MEASURED stack.Donnie.14 taken from under its pile, then fifteen more pushed by the men: 30 stacks of the pot at rest on the table; in one another 0; inside the ring with no pile's mark 0; the piles' stacks 12 and 12 and 6; over the cap of 12: 0, the laying's own count of its last resort 0; a pile's lowest from the felt 0.00 mm at the most; a stack's underside from the top under it in its pile 0.00 mm at the most, held 0.820 at the least; stacks of different piles 1.00 mm apart at the least
+MEASURED stack.Donnie.11, the top of the pile of 3, taken up and let go at rest over clear felt at (204.8, 143.4) mm, outside the line; the rule: undefined; at rest after 40 ticks, read 3 s later: it lies at (85.4, 6.8) mm, underside 0.00 mm over the felt, table, mark 2/0, spot pot, owner null; stacks of the pot with a corner outside the line 0, the farthest corner 159.8 mm from the middle against 160.0: 15 stacks of the pot at rest on the table; in one another 0; inside the ring with no pile's mark 0; the piles' stacks 12 and 2 and 1; over the cap of 12: 0, the laying's own count of its last resort 0; a pile's lowest from the felt 0.00 mm at the most; a stack's underside from the top under it in its pile 0.00 mm at the most, held 0.820 at the least; stacks of different piles 1.03 mm apart at the least
+MEASURED fifteen more pushed by the men (on their way at the start: 6 for pile 2, 9 for pile 1); the empty hand 20 mm over the felt through pile 1 of 3 at rest (51 ticks, toward the pile of 12 84.4 mm off): a stack of the pile first moved on the hand's tick 6, with 9 still on their way marked for that pile; 0 of the pot's on their way when the hand left; 3 of the pile's 3 moved; at rest after 36 ticks: 30 stacks of the pot at rest on the table; in one another 0; inside the ring with no pile's mark 0; the piles' stacks 3 and 11 and 12 and 4; over the cap of 12: 0, the laying's own count of its last resort 0; a pile's lowest from the felt 0.00 mm at the most; a stack's underside from the top under it in its pile 0.00 mm at the most, held 0.859 at the least; stacks of different piles 1.00 mm apart at the least
+MEASURED stack.Donnie.11, the top of the pile of 3, taken up and let go at rest over clear felt at (144.9, 38.8) mm, its middle 150.0 mm from the table's middle (the line 160.0); the rule: undefined; let go at (144.9, 38.8) mm, its farthest corner 223.3 mm from the middle; at rest and on no path after 25 ticks; read 3 s later: it lies at (83.0, 22.2) mm, underside 0.00 mm over the felt, table, mark 2/0; the farthest corner of a stack of the pot 159.8 mm from the middle; with a corner outside the line 0: 15 stacks of the pot at rest on the table; in one another 0; inside the ring with no pile's mark 0; the piles' stacks 12 and 2 and 1; over the cap of 12: 0, the laying's own count of its last resort 0; a pile's lowest from the felt 0.00 mm at the most; a stack's underside from the top under it in its pile 0.00 mm at the most, held 0.820 at the least; stacks of different piles 1.03 mm apart at the least
+MEASURED stack.Donnie.11 let go at rest over clear felt at (-234.9, -85.5) mm, outside the line, 28.4 mm clear of the nearest thing's outline, read on each of 280 ticks from the let-go: it first lay at rest at (-74.3, -60.1) mm and lies at (-74.3, -60.1) mm, underside 12.00 mm over the felt, table, mark 1/2; on a path 30 ticks, 162.4 mm over the felt, its underside 45.7 mm over the felt at the most; its greatest step in one tick 14.3 mm (tick 11 after the let-go; the world's place); in the outline of another thing on the table at a height they share: none: 15 stacks of the pot at rest on the table; in one another 0; inside the ring with no pile's mark 0; the piles' stacks 12 and 3; over the cap of 12: 0, the laying's own count of its last resort 0; a pile's lowest from the felt 0.00 mm at the most; a stack's underside from the top under it in its pile 0.00 mm at the most, held 0.820 at the least; stacks of different piles 1.03 mm apart at the least
+
+== 2. The same row 6 with the old money.ts (b2e97dab) and the row as changed: red
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: things on the table it slid through: expected [ …(2) ] to deeply equal []
+      Tests  1 failed | 27 passed (28)
+
+== 3. The group on aabecc01, alone, 4:17:41 to 4:29:39 AM MT: NO_COLOR=1 npx vitest run --project unit --project nights tests/table.
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 82 passed (83)
+      Tests  1 failed | 1067 passed | 1 expected fail (1069)
+   Duration  716.25s (transform 11.09s, setup 0ms, import 60.30s, tests 2030.64s, environment 8ms)
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick
+AssertionError: 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.06756079615767711 to be less than or equal to 0.05
+
+== 4. The pot's stacks (and any stack on a way) at the sheet's four ticks, night.first, autoplay: 78ef994c's money.ts and queries.ts against aabecc01's, the two files byte for byte the same (cmp)
+ca3d2f2730fdcc3fa4a2ec7fdfaa115695173e50db5cc52f2b09889bccbd9705  /tmp/potat.tip.2.txt
+ca3d2f2730fdcc3fa4a2ec7fdfaa115695173e50db5cc52f2b09889bccbd9705  /tmp/potat.78ef.2.txt
+1301646e83effc661ca47bc86f871d00c44cf8da40b38e04213fcc53612de310  /tmp/potat.tip.1987.txt
+1301646e83effc661ca47bc86f871d00c44cf8da40b38e04213fcc53612de310  /tmp/potat.78ef.1987.txt
+seed 2 steps 12918 world.tick 12918: 18 stacks of the pot or on a way
+stack.Donnie.10 pot rest table - p -0.002236147 0.791000000 -0.003269518 q 0.000000000 0.633623294 0.000000000 0.773641727
+stack.Donnie.11 pot rest table - p -0.072728240 0.743000000 -0.062036717 q 0.000000000 0.607999811 0.000000000 0.793937170
+stack.Donnie.12 pot rest table - p 0.000000000 0.743000000 0.000000000 q 0.000000000 0.673277195 0.000000000 0.739390166
+stack.Donnie.13 pot rest table - p -0.001903606 0.785000000 -0.007937744 q 0.000000000 0.627006804 0.000000000 0.779013779
+stack.Donnie.14 pot rest table - p -0.003662440 0.755000000 -0.000722905 q 0.000000000 0.583514863 0.000000000 0.812102459
+stack.Donnie.8 pot rest table - p -0.072467796 0.749000000 -0.061854980 q 0.000000000 0.604628052 0.000000000 0.796507953
+stack.Sal.14 pot rest table - p -0.002080451 0.779000000 -0.011363004 q 0.000000000 0.625289326 0.000000000 0.780393015
+stack.Vince.10 pot rest table - p -0.010762355 0.809000000 -0.002106527 q 0.000000000 0.673647520 0.000000000 0.739052784
+stack.Vince.11 pot rest table - p -0.075710157 0.767000000 -0.060854138 q 0.000000000 0.599527385 0.000000000 0.800354243
+stack.Vince.12 pot rest table - p -0.001996119 0.749000000 0.001676564 q 0.000000000 0.649839767 0.000000000 0.760071231
+stack.Vince.13 pot rest table - p -0.006247357 0.767000000 -0.009121521 q 0.000000000 0.605127836 0.000000000 0.796128320
+stack.Vince.14 pot rest table - p -0.002122621 0.773000000 -0.005540077 q 0.000000000 0.617137267 0.000000000 0.786855510
+stack.Vince.8 pot way air - p -0.076798719 0.773000000 -0.060597776 q 0.000000000 0.600369281 0.000000000 0.799722906
+stack.You.10 pot rest table - p -0.009512962 0.803000000 -0.006085517 q 0.000000000 0.668399231 0.000000000 0.743802707
+stack.You.11 pot rest table - p -0.073052159 0.755000000 -0.061931701 q 0.000000000 0.608718514 0.000000000 0.793386268
+stack.You.12 pot rest table - p -0.004496449 0.761000000 -0.004091688 q 0.000000000 0.593905026 0.000000000 0.804535158
+stack.You.13 pot rest table - p -0.003807240 0.797000000 -0.007156598 q 0.000000000 0.664299409 0.000000000 0.747466585
+stack.You.8 pot rest table - p -0.074886207 0.761000000 -0.060193369 q 0.000000000 0.585784398 0.000000000 0.810466927
+seed 2 steps 13710 world.tick 13710: 34 stacks of the pot or on a way
+stack.Donnie.10 pot rest table - p -0.002236147 0.791000000 -0.003269518 q 0.000000000 0.633623294 0.000000000 0.773641727
+stack.Donnie.11 pot rest table - p -0.072728240 0.743000000 -0.062036717 q 0.000000000 0.607999811 0.000000000 0.793937170
+stack.Donnie.12 pot rest table - p 0.000000000 0.743000000 0.000000000 q 0.000000000 0.673277195 0.000000000 0.739390166
+stack.Donnie.13 pot rest table - p -0.001903606 0.785000000 -0.007937744 q 0.000000000 0.627006804 0.000000000 0.779013779
+stack.Donnie.14 pot rest table - p -0.003662440 0.755000000 -0.000722905 q 0.000000000 0.583514863 0.000000000 0.812102459
+stack.Donnie.4 pot rest table - p 0.064378886 0.749000000 0.034543677 q 0.000000000 0.642525289 0.000000000 0.766264480
+stack.Donnie.6 pot rest table - p -0.070245172 0.809000000 -0.058426283 q 0.000000000 0.665412355 0.000000000 0.746475986
+stack.Donnie.7 pot rest table - p 0.064446289 0.743000000 0.034691451 q 0.000000000 0.644237503 0.000000000 0.764825496
+stack.Donnie.8 pot rest table - p -0.072467796 0.749000000 -0.061854980 q 0.000000000 0.604628052 0.000000000 0.796507953
+stack.Donnie.9 pot rest table - p -0.070659427 0.803000000 -0.058124412 q 0.000000000 0.670912715 0.000000000 0.741536330
+stack.Sal.10 pot rest table - p -0.071989356 0.797000000 -0.055845485 q 0.000000000 0.638677153 0.000000000 0.769474817
+stack.Sal.12 pot rest table - p -0.074602170 0.785000000 -0.060515233 q 0.000000000 0.573820316 0.000000000 0.818981224
+stack.Sal.13 pot rest table - p -0.071917853 0.791000000 -0.055908771 q 0.000000000 0.641642090 0.000000000 0.767004190
+stack.Sal.14 pot rest table - p -0.002080451 0.779000000 -0.011363004 q 0.000000000 0.625289326 0.000000000 0.780393015
+stack.Vince.10 pot rest table - p -0.010762355 0.809000000 -0.002106527 q 0.000000000 0.673647520 0.000000000 0.739052784
+stack.Vince.11 pot rest table - p -0.075710157 0.767000000 -0.060854138 q 0.000000000 0.599527385 0.000000000 0.800354243
+stack.Vince.12 pot rest table - p -0.001996119 0.749000000 0.001676564 q 0.000000000 0.649839767 0.000000000 0.760071231
+stack.Vince.13 pot rest table - p -0.006247357 0.767000000 -0.009121521 q 0.000000000 0.605127836 0.000000000 0.796128320
+stack.Vince.14 pot rest table - p -0.002122621 0.773000000 -0.005540077 q 0.000000000 0.617137267 0.000000000 0.786855510
+stack.Vince.4 pot rest table - p 0.066721956 0.797000000 0.030583078 q 0.000000000 0.661741925 0.000000000 0.749731701
+stack.Vince.6 pot rest table - p 0.066721956 0.785000000 0.030583078 q 0.000000000 0.661741925 0.000000000 0.749731701
+stack.Vince.7 pot rest table - p 0.066721956 0.791000000 0.030583078 q 0.000000000 0.661741925 0.000000000 0.749731701
+stack.Vince.8 pot rest table - p -0.075863130 0.773000000 -0.060849487 q 0.000000000 0.600369281 0.000000000 0.799722906
+stack.Vince.9 pot rest table - p 0.066720822 0.779000000 0.030589604 q 0.000000000 0.661461085 0.000000000 0.749979488
+stack.You.10 pot rest table - p -0.009512962 0.803000000 -0.006085517 q 0.000000000 0.668399231 0.000000000 0.743802707
+stack.You.11 pot rest table - p -0.073052159 0.755000000 -0.061931701 q 0.000000000 0.608718514 0.000000000 0.793386268
+stack.You.12 pot rest table - p -0.004496449 0.761000000 -0.004091688 q 0.000000000 0.593905026 0.000000000 0.804535158
+stack.You.13 pot rest table - p -0.003807240 0.797000000 -0.007156598 q 0.000000000 0.664299409 0.000000000 0.747466585
+stack.You.14 pot rest table - p -0.074789056 0.779000000 -0.060339208 q 0.000000000 0.574459375 0.000000000 0.818533094
+stack.You.4 pot rest table - p 0.066983837 0.773000000 0.030839253 q 0.000000000 0.661251956 0.000000000 0.750163882
+stack.You.6 pot rest table - p 0.064278783 0.761000000 0.034577364 q 0.000000000 0.642899473 0.000000000 0.765950565
+stack.You.7 pot rest table - p 0.066797493 0.767000000 0.031309889 q 0.000000000 0.650274268 0.000000000 0.759699530
+stack.You.8 pot rest table - p -0.074886207 0.761000000 -0.060193369 q 0.000000000 0.585784398 0.000000000 0.810466927
+stack.You.9 pot rest table - p 0.064308024 0.755000000 0.034563301 q 0.000000000 0.642728616 0.000000000 0.766093940
+seed 1987 steps 5165 world.tick 5165: 7 stacks of the pot or on a way
+stack.Donnie.14 pot rest table - p 0.000000000 0.743000000 0.000000000 q 0.000000000 0.673277195 0.000000000 0.739390166
+stack.Sal.12 pot way air - p -0.043056889 0.779000000 -0.057901049 q 0.000000000 0.625289326 0.000000000 0.780393015
+stack.Sal.14 pot rest table - p -0.003662440 0.755000000 -0.000722905 q 0.000000000 0.583514863 0.000000000 0.812102459
+stack.Vince.12 pot rest table - p -0.002122621 0.773000000 -0.005540077 q 0.000000000 0.617137267 0.000000000 0.786855510
+stack.Vince.14 pot rest table - p -0.001996119 0.749000000 0.001676564 q 0.000000000 0.649839767 0.000000000 0.760071231
+stack.You.12 pot rest table - p -0.006247357 0.767000000 -0.009121521 q 0.000000000 0.605127836 0.000000000 0.796128320
+stack.You.14 pot rest table - p -0.004496449 0.761000000 -0.004091688 q 0.000000000 0.593905026 0.000000000 0.804535158
+seed 1987 steps 7460 world.tick 7460: 12 stacks of the pot or on a way
+stack.Donnie.10 pot rest table - p -0.003807240 0.797000000 -0.007156598 q 0.000000000 0.664299409 0.000000000 0.747466585
+stack.Donnie.12 pot rest table - p -0.001903606 0.785000000 -0.007937744 q 0.000000000 0.627006804 0.000000000 0.779013779
+stack.Donnie.13 pot rest table - p -0.002236147 0.791000000 -0.003269518 q 0.000000000 0.633623294 0.000000000 0.773641727
+stack.Donnie.14 pot rest table - p 0.000000000 0.743000000 0.000000000 q 0.000000000 0.673277195 0.000000000 0.739390166
+stack.Sal.10 pot rest table - p -0.010762355 0.809000000 -0.002106527 q 0.000000000 0.673647520 0.000000000 0.739052784
+stack.Sal.12 pot rest table - p -0.002080451 0.779000000 -0.011363004 q 0.000000000 0.625289326 0.000000000 0.780393015
+stack.Sal.13 pot rest table - p -0.009512962 0.803000000 -0.006085517 q 0.000000000 0.668399231 0.000000000 0.743802707
+stack.Sal.14 pot rest table - p -0.003662440 0.755000000 -0.000722905 q 0.000000000 0.583514863 0.000000000 0.812102459
+stack.Vince.12 pot rest table - p -0.002122621 0.773000000 -0.005540077 q 0.000000000 0.617137267 0.000000000 0.786855510
+stack.Vince.14 pot rest table - p -0.001996119 0.749000000 0.001676564 q 0.000000000 0.649839767 0.000000000 0.760071231
+stack.You.12 pot rest table - p -0.006247357 0.767000000 -0.009121521 q 0.000000000 0.605127836 0.000000000 0.796128320
+stack.You.14 pot rest table - p -0.004496449 0.761000000 -0.004091688 q 0.000000000 0.593905026 0.000000000 0.804535158
+
+== 5. Second road on the second builder's hunk 277d3d1c (python3 /tmp/chk_vince.py 16 0.517)
+---- twentyone's second hunk 277d3d1c: keys (-0.4135, 0.2086); Vince's piles (-0.4085, 0.0075) and (-0.3365, 0.1065), both turned 90
+hunk 2 Vince second: keys' outline least 11.31 mm, nearer than 3 mm 0 of 200; his first pile least 6.91 mm, nearer than 3 mm 0 of 200
+hunk 2 the player's first: keys' outline least 4.51 mm, nearer than 3 mm 0 of 200
+hunk 2 the player's first, bare circle (n = 0..199): keys' circle: least 5.39 mm; crossing 0 of 200; nearer than 3 mm 0 of 200
+hunk 2 keys' outline: farthest point 508.90 mm from the middle; felt radius 517.0 mm; from the felt's edge 8.10 mm; the bare circle 8.86 mm
+hunk 2 the player's first at the scatter's cap (corners of the scatter, turn at its ends and middle): 4.27 mm; at (-0.4088, 0.2068): 5.10 mm
