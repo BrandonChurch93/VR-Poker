@@ -1,0 +1,7 @@
+guard load 0.07 mem 6783 12:56:01; file blob 72111dd2
+MB before the draw 726
+guard ok load 0.07 mem 6791 12:56:07
+guard ok load 0.07 mem 6790 12:56:07
+pairn film done 13:00:59 719 MB
+log.film.txt vince_film_seat1_laugh.parts.png vince_film_seat1_laugh.png vince_film_seat6_laugh.parts.png vince_film_seat6_laugh.png vince_film_seat_laugh.parts.png vince_film_seat_laugh.png FAILED bake pairnb film
+MB after the draws 719; /tmp/mouth-proof/vparts/pairn: log.film.txt vince_film_seat1_laugh.parts.png vince_film_seat1_laugh.png vince_film_seat6_laugh.parts.png vince_film_seat6_laugh.png vince_film_seat_laugh.parts.png vince_film_seat_laugh.png  /tmp/mouth-proof/vparts/pairnb: bake.film.note 

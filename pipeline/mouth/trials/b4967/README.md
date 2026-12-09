@@ -61,3 +61,27 @@ The gate on the refit: NOT MET (2 rows red that the standing pair reads green).
 
 Picture for the print (stills/mouth1, `b4967_vince_lower_row_tops_over_pairx_and_pairn_film_laugh_13deg_5x.png`): SEEN: the two middle
 lower teeth's tops stand lower over pair n, the left of the two by more; the two outer teeth look the same in both.
+
+# B4995 (2): row 1 again, with Vince's head's two pin files made anew on pair n
+
+`sheet9b.sh` (its second half); `gate_pins/gsum.txt`; the row's own prints `gate_pins/jp0.rows.print.txt`, `gate_pins/jp1.rows.print.txt`.
+The joiner's unread tip c6d8dcd4 with the two pin files of agent/head-vince 4a8d41e8 laid (shape_pins.json blob 9092fa4f,
+shape_pins.points.json blob b45c79d2; pairBefore and pairOf 5c7a3ad2, 68 shapes, the mend names none); the file alone, project unit.
+
+| | jp0, the pair as laid | jp1, the refit VT82n |
+|---|---|---|
+| rows passed / failed | 36 / 11 | 35 / 12 |
+| row 1, rough | green | GREEN: 0 points where no pinned point stands; 5,691 held at a pinned point's place, 0 moving otherwise in any of the 68 shapes; the piece's 549 points: 517 and 32 (32 moving as it) |
+| row 1, film | green | RED: 27 points of the skin stand where no pinned point stands within 0.01 mm at rest; 22,128 held, 0 moving otherwise in any of the 68 shapes; the piece's 2,369: 2,297 and 72 (72 moving as it) |
+
+The 27 (rows 5545, 5549, 5759, 5778, 5780, 5795, 5797, 5809, 5810, 5813, 5827, 5829, 5830, 5882, 5883, 5885, 5886, 5887, 5937, 21706,
+21742, 21748, 21750, 21760, 21761, 21897, 21905): the fit's report says `restLipsClosed.skinPointsMoved 27`, the largest move 0.362 mm
+(the fit shuts the lips at rest on film: 32 columns with a slit, 0.14 mm median, 0.19 mm largest, before; 0 after). That the row's 27
+are those 27 is STATED from the two counts, not matched row for row here.
+The gate on the refit with the new pins: NOT MET, 1 row red that the standing pair reads green (row 1, film). No fit made; no row changed.
+
+# B4967 (5) / B4995 (1): the short sheet (sheet 9)
+
+`vsheet9.py`; stills by `sheet9draw.sh` (film, the pair as laid) and `sheet9b.sh` (rough, both). The spoken frame of the pair as laid was
+not drawn: `bake.py` asks the mark `mouthInside`, which the pair as laid does not carry (print in `sheet9draw.out.txt`); so the null
+row is the film laugh at 26.3 degrees. The sheet and the copy's cut are on sheets/mouth1; the key is not in the tree.

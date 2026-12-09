@@ -1,0 +1,19 @@
+jp0: tests/faces.head.vince.test.ts alone: rows 47, passed 36, failed 11, skipped or todo 0
+jp1: tests/faces.head.vince.test.ts alone: rows 47, passed 35, failed 12, skipped or todo 0
+jp0 = the joiner's unread tip c6d8dcd4 with Vince's head's two pin files of 4a8d41e8 laid (shape_pins.json blob 9092fa4f, shape_pins.points.json blob b45c79d2), the pair as laid (pair n); jp1 = the same with the refit VT82n's two files (film blob 63c6845b, rough 5ff68464)
+failed -> failed | Vince's film head, as shippe... the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as t
+failed -> failed | Vince's film head, as shippe... in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+failed -> failed | Vince's film head, as shippe... at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the fro
+failed -> failed | Vince's film head, as shippe... at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the
+failed -> failed | Vince's film head, as shippe... in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passe
+failed -> failed | Vince's film head, as shippe... at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, fr
+passed -> failed | Vince's film head, as shippe... every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+     jp0: 
+     jp1: AssertionError: points of the skin, hair or brow that stand where no pinned point stands within 0.01 mm at rest: expected [ 5545, 5549, 5759, 5778, 5780, …(22) ] to deeply equal []
+failed -> failed | Vince's rough head, as shipp... the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as t
+failed -> failed | Vince's rough head, as shipp... in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+failed -> failed | Vince's rough head, as shipp... at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the fro
+failed -> failed | Vince's rough head, as shipp... at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the
+     jp0: AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+     jp1: AssertionError: expected { Object (0.0, 0.1, ...) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+failed -> failed | Vince's rough head, as shipp... in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passe
