@@ -40,10 +40,18 @@ const LONG = 600_000;
 // untrue. On seed 3 Donnie's story D2.m02 no longer goes on with D2.34 at tick 73,441 while Donnie is bluffing; it
 // goes on at 74,635, and the night runs 25 ticks longer. No line is added or lost. Seeds 2 and 1987 do not move.
 // The same reading as tests/talk.siren.test.ts. MEASURED on the merge of agent/talk with the join's tip ac1509673.
+// SEEDS 3 AND 1987 WRITTEN ANEW (Dec 8, 2026, 8:59 PM MT; the lead's B4486 (1), B4522), by the men's builder, from
+// his own read on the join's link bfc8dcea (the unread line 4dde9326 with the sound's 2c8605bd): seed 3 chain
+// e29b0a4233f47c91 became 8c4ef5b5d9933ec2, seed 1987 chain 17f7f3c7b2c59215 became ce02366e72ee7eff. The last ticks
+// do not move (96,413 and 113,921) and seed 2 does not move. MEASURED on a scratch of bfc8dcea that holds every file of
+// src, config, sound, tests and public/audio/manifest.json as the link names them (off the link: 38 files under
+// pipeline, audio and three pictures of public/assets). The cause as the sound's owner states it (7:54 PM MT, not
+// measured here): D2.r02's file, shipped by the sound's tip. On a tree without the sound's 2c8605bd this test reads
+// the two chains written before.
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
   2: { chain: "e2a102439332e890", lastTick: 67059 },
-  1987: { chain: "17f7f3c7b2c59215", lastTick: 113921 },
-  3: { chain: "e29b0a4233f47c91", lastTick: 96413 },
+  1987: { chain: "ce02366e72ee7eff", lastTick: 113921 },
+  3: { chain: "8c4ef5b5d9933ec2", lastTick: 96413 },
 };
 const ON = { ...config, game: { ...config.game, orderedRowsWhole: true } } as typeof config;
 // The key false is named too, so that the nights of "today" stay today's when the join turns the key in the config.
