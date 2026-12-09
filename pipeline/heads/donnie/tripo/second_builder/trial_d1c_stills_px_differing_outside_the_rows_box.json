@@ -1,0 +1,168 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/stills_px_differing_outside_a_box.py",
+ "toolSha256": "6f802ccb27f8c2f8121680cb8e67dd102fdf8445f0f5e9246faa2fc0731abba9",
+ "how": "THE BAR (B4605 (4), the lead's, written here before any still of the trial is read): outside the corner's box --bar (0) px\ndiffering by more than --over (8) at rest, at the page's closed smile and at the laugh, on both tiers.\nA px's difference: the greatest of the differences of its red, green and blue (0 to 255). The box is x0,y0 to x1,y1, both\nedges inside. PER PAIR: both stills' sha256 and, where a .record.json lies beside a still, the head file's sha256 and the face's\nname from it; the px differing by more than --over outside the box and inside it; the greatest difference outside; the px\noutside differing by more than 16 and 32; the box that holds the differing px outside; and the 6 cells of 40 px by 40 px\noutside the box that hold the most of them. numpy and PIL.",
+ "says": "",
+ "pairs": [
+  {
+   "pair": "smile",
+   "a": {
+    "file": "w7F.rough.smile.png",
+    "sha256": "6ab93ab6055dcc475d71acfde59fb9c2f73b158b79474d6f299aaef000c6f820",
+    "head": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "face": "pageSmileDonnie01cede1a",
+    "tier": "rough",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "b": {
+    "file": "d1cF.rough.smile.png",
+    "sha256": "f8b01bb2eb77f1550a20fe3fe7abca41003d98022a567944aa6cbbe7b1631e01",
+    "head": "507006fd6c7126dc3347d21e43a76b06f1748237695cbac2a3c36ce8c07ff571",
+    "face": "pageSmileDonnie01cede1a",
+    "tier": "rough",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    850,
+    508,
+    890,
+    545
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 254,
+   "pxDifferingInsideTheBox": 709,
+   "greatestDifferenceOutside": 108,
+   "greatestDifferenceInside": 148,
+   "outsideOver16": 63,
+   "outsideOver32": 16,
+   "boxOfThePxDifferingOutside": [
+    741,
+    500,
+    882,
+    555
+   ],
+   "cellsOf40pxWithTheMost": [
+    {
+     "x": 840,
+     "y": 520,
+     "px": 213
+    },
+    {
+     "x": 840,
+     "y": 480,
+     "px": 27
+    },
+    {
+     "x": 880,
+     "y": 520,
+     "px": 9
+    },
+    {
+     "x": 800,
+     "y": 520,
+     "px": 2
+    },
+    {
+     "x": 760,
+     "y": 520,
+     "px": 2
+    },
+    {
+     "x": 720,
+     "y": 520,
+     "px": 1
+    }
+   ],
+   "bar": 0,
+   "withinTheBar": false
+  },
+  {
+   "pair": "hold",
+   "a": {
+    "file": "k60F.rough.hold.png",
+    "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e",
+    "head": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "face": "laughHold_k60",
+    "tier": "rough",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "b": {
+    "file": "d1cF.rough.hold.png",
+    "sha256": "e4f77bbcc066ccb9cbcdfa18411d9a571035b3ad3713bda22a9b6892d18b163f",
+    "head": "507006fd6c7126dc3347d21e43a76b06f1748237695cbac2a3c36ce8c07ff571",
+    "face": "laughHold_k60",
+    "tier": "rough",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    858,
+    530,
+    893,
+    558
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 599,
+   "pxDifferingInsideTheBox": 489,
+   "greatestDifferenceOutside": 147,
+   "greatestDifferenceInside": 152,
+   "outsideOver16": 305,
+   "outsideOver32": 125,
+   "boxOfThePxDifferingOutside": [
+    764,
+    509,
+    883,
+    582
+   ],
+   "cellsOf40pxWithTheMost": [
+    {
+     "x": 840,
+     "y": 560,
+     "px": 444
+    },
+    {
+     "x": 840,
+     "y": 520,
+     "px": 111
+    },
+    {
+     "x": 840,
+     "y": 480,
+     "px": 34
+    },
+    {
+     "x": 880,
+     "y": 560,
+     "px": 8
+    },
+    {
+     "x": 800,
+     "y": 520,
+     "px": 1
+    },
+    {
+     "x": 760,
+     "y": 520,
+     "px": 1
+    }
+   ],
+   "bar": 0,
+   "withinTheBar": false
+  }
+ ],
+ "checkout": {
+  "commit": "ef4e5bfc125e3eb869fc99072828edd4dd6ea403",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

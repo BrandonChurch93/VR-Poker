@@ -1,0 +1,84 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/rest_normals_and_normal_map_eased_at_a_corner.py",
+ "toolSha256": "0ce6571d8714b4f3b4b617a9cc5b51c7feb534d73f39af77ab68ed5d622aa699",
+ "how": "THE SKIN: the first fit.linings.trianglesThatOwnTexels triangles of the head draw; points at one PLACE (within 0.001 mm) are\none. THE SHARE w of a place: 1 within --within mm of --at, falling smoothly to 0 at --ease-to mm.\n(b) THE NORMALS (--normals 1): a place's new normal starts as glbedit.normals over the skin on the file's places (the\narea-weighted mean over the skin triangles round the place) where it lies within --ease-to, and as its old normal elsewhere.\nThen, at most 40 times: every skin triangle wholly within --ease-to whose three places' normals stand over --apart-deg apart\nhas its places' normals set half way to the mean of their neighbours' (places joined by a skin edge); it stops when no such\ntriangle is left. Every skin point row with w over 0 is then written: (1 - w) of its old normal and w of its place's new one,\nmade 1 long. A row that a triangle that is not skin also holds is written too and counted.\n(c) THE NORMAL MAP (--map-strength s over 0): the skin material's normalTexture image; every skin triangle whose middle lies\nwithin --ease-to is drawn into a mask over the map by its TEXCOORD_0 with the mean w of its places (the greater wins, grown\nby 1 texel); each texel goes s times its mask's share of the way to flat (128, 128, 255). The image is written again as PNG\nand the buffer packed anew; no other image changes. Counted: the texels changed, and those of them that a skin triangle whose\nmiddle lies beyond --ease-to also draws.\nTHE REPORT: skin triangles within --within whose normals stand over 30 and 45 deg apart, before and after; --triangle rows'\nspread before and after; the turn of the written normals; rows written beyond --ease-to; what else in the file differs.\nnumpy, PIL, glbio.py, glbedit.py (one folder up).",
+ "landed": false,
+ "of": {
+  "file": "c1.rough.glb",
+  "sha256": "ec07a1f9ba10f3915ba5e5cacc4021689ae954db100efcfc5540fcc1c6745e60",
+  "bytes": 3550244
+ },
+ "out": {
+  "file": "d1c.rough.glb",
+  "sha256": "b734f8923aaffdaaf72f46784e6d4c9ba67bc963f0b186de52e5589f4f884c11",
+  "bytes": 3535432
+ },
+ "atMm": [
+  38.0,
+  -90.6,
+  16.2
+ ],
+ "withinMm": 10.0,
+ "easeToMm": 13.0,
+ "apartDeg": 5.0,
+ "normals": true,
+ "easingSteps": 40,
+ "skinTrianglesWithin": 92,
+ "skinTrianglesWithinWhoseNormalsStandApart": {
+  "before": {
+   "over30": 33,
+   "over45": 18,
+   "greatestDeg": 155.3
+  },
+  "after": {
+   "over30": 15,
+   "over45": 8,
+   "greatestDeg": 59.0
+  }
+ },
+ "triangleRowsSpreadDeg": {
+  "1107": {
+   "before": 89.6,
+   "after": 28.3
+  }
+ },
+ "normalRowsWritten": 89,
+ "ofThemAlsoHeldByATriangleThatIsNotSkin": 0,
+ "rowsWrittenBeyondEaseTo": 0,
+ "writtenNormalsTurnDeg": {
+  "median": 19.7,
+  "greatest": 73.1,
+  "over30": 26
+ },
+ "pointsMovedByThisTool": 0,
+ "normalMap": {
+  "image": "donnie_clay_face-normal.rough",
+  "size": [
+   1024,
+   1024
+  ],
+  "strength": 1.0,
+  "trianglesDrawnIntoTheMask": 123,
+  "texelsOfTheMask": 3860,
+  "texelsChanged": 3097,
+  "ofThemAlsoDrawnByASkinTriangleBeyondEaseTo": 648,
+  "bytesBefore": 899599,
+  "bytesAfter": 884787,
+  "materialsThatUseTheImage": [
+   "donnie_clay_face"
+  ]
+ },
+ "whatElseDiffers": {
+  "accessorsThatDiffer": [
+   29
+  ],
+  "theNormalAccessor": 29,
+  "indicesEqual": true,
+  "imagesThatDiffer": [
+   "donnie_clay_face-normal.rough"
+  ],
+  "trianglesAdded": 0,
+  "trianglesTakenOut": 0,
+  "shapeRowsWritten": 0
+ }
+}

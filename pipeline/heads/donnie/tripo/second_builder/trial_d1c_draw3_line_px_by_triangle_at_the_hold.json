@@ -1,0 +1,66 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/line_px_by_triangle.py",
+ "toolSha256": "5c2e7bd7e50ddb439ba8cbfa9054bb7a4e45f1b3c61c8138f773d66ec40fe210",
+ "how": "LINES.json is thin_pale_line_px_by_part.py's print; HEAD.glb the head file its trace names (the file's name is checked against\nthe print's trace where the print says it). The px: the line px on the head's skin whose two neighbours across are on the\nhead's skin (the row's px). PER TRIANGLE of the head draw that draws one or more: the px; its width at rest in mm (twice the\narea over the longest edge) and its longest edge; THE SPREAD: the greatest angle in deg between two of its three points' rest\nnormals; the greatest angle between a point's rest normal and the triangle's own flat. IN ALL: the px, the triangles, the px on\na triangle with a spread over 45 deg, the px on a triangle narrower than 1 mm, and the most px on one triangle.\nnumpy, glbio.py (one folder up).",
+ "says": "",
+ "reads": {
+  "d1c": {
+   "lines": {
+    "file": "d1c.hold.row.json",
+    "sha256": "04eb54daa88a8b3d6640127a72fe98c7251d4fdc50b3da66e639e5f4d9e2fc74",
+    "box": [
+     858,
+     530,
+     893,
+     558
+    ]
+   },
+   "head": {
+    "file": "d1c.n.rough.glb",
+    "sha256": "507006fd6c7126dc3347d21e43a76b06f1748237695cbac2a3c36ce8c07ff571"
+   },
+   "px": 6,
+   "triangles": 3,
+   "pxOnATriangleWithASpreadOver45Deg": 0,
+   "pxOnATriangleNarrowerThan1Mm": 1,
+   "mostPxOnOneTriangle": {
+    "triangleRow": 3959,
+    "px": 4,
+    "widthMm": 1.27,
+    "longestEdgeMm": 9.12,
+    "normalsSpreadDeg": 19.6,
+    "normalFromTheFlatDeg": 17.5
+   },
+   "byTriangle": [
+    {
+     "triangleRow": 3959,
+     "px": 4,
+     "widthMm": 1.27,
+     "longestEdgeMm": 9.12,
+     "normalsSpreadDeg": 19.6,
+     "normalFromTheFlatDeg": 17.5
+    },
+    {
+     "triangleRow": 2929,
+     "px": 1,
+     "widthMm": 5.3,
+     "longestEdgeMm": 7.93,
+     "normalsSpreadDeg": 26.9,
+     "normalFromTheFlatDeg": 19.3
+    },
+    {
+     "triangleRow": 3970,
+     "px": 1,
+     "widthMm": 0.15,
+     "longestEdgeMm": 9.12,
+     "normalsSpreadDeg": 22.4,
+     "normalFromTheFlatDeg": 21.9
+    }
+   ]
+  }
+ },
+ "checkout": {
+  "commit": "ef4e5bfc125e3eb869fc99072828edd4dd6ea403",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
