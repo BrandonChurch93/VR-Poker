@@ -1,7 +1,7 @@
 {
  "what": "The order of buying for the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3). Written by node pipeline/sound/restplan.mjs --write; no call.",
- "written": "Dec 8, 2026, 5:04:59 PM MT",
- "price": 0.4397098348250398,
+ "written": "Dec 8, 2026, 5:23:10 PM MT",
+ "price": 0.439697443922796,
  "ceiling": 13670,
  "sources": {
   "script/lines.json": "230a7aa2e00a2904247b059b8fdaa6000e90666a0aee94193ab1637c4dcd71c3",
@@ -153,12 +153,12 @@
   }
  },
  "insideTheCeiling": {
-  "charged": 14130,
+  "charged": 14137,
   "chargedOnB2638": 835,
   "units": 0,
   "rows": 0,
   "creditsToCome": 0,
-  "endsAt": 14130
+  "endsAt": 14137
  },
  "pastTheCeiling": {
   "units": 1,
@@ -194,7 +194,7 @@
   "units": [],
   "rows": 0,
   "credits": 0,
-  "endsAt": 14130,
+  "endsAt": 14137,
   "share": {
    "first": {
     "plays": 485.6474999999996,

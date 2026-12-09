@@ -1,6 +1,6 @@
 # The lines without a voice: the plan, with no call made
 
-Written Dec 8, 2026, 5:04:59 PM MT by `node pipeline/sound/restplan.mjs --write` (kit/notes/brief-sound-ninth-owner.md, Job 3). Every number here is MEASURED on the files named unless it is labelled otherwise. Nobody has heard a voice.
+Written Dec 8, 2026, 5:23:10 PM MT by `node pipeline/sound/restplan.mjs --write` (kit/notes/brief-sound-ninth-owner.md, Job 3). Every number here is MEASURED on the files named unless it is labelled otherwise. Nobody has heard a voice.
 
 ## What it is counted from
 
@@ -12,11 +12,11 @@ Written Dec 8, 2026, 5:04:59 PM MT by `node pipeline/sound/restplan.mjs --write`
 
 ## Does the service bill the tags' characters
 
-Yes: the tags' characters are billed like any other. MEASURED on the 491 kept voice calls of the ledger whose take's record holds the texts sent (38323 characters sent, 20470 of them outside square brackets, 16851 credits charged). The charge over the characters sent, tags and all, lies between 0.400 and 0.462 on every call, while the share of a call's characters that lie outside the brackets runs from 8 to 82 in 100; the charge over the characters outside the brackets alone runs from 0.529 to 5.667. On 491 of the 491 calls the charge is the characters sent times 0.44, rounded to the nearest credit. How the service counts is not STATED anywhere this owner read; this is what its charges show.
+Yes: the tags' characters are billed like any other. MEASURED on the 492 kept voice calls of the ledger whose take's record holds the texts sent (38340 characters sent, 20480 of them outside square brackets, 16858 credits charged). The charge over the characters sent, tags and all, lies between 0.400 and 0.462 on every call, while the share of a call's characters that lie outside the brackets runs from 8 to 82 in 100; the charge over the characters outside the brackets alone runs from 0.529 to 5.667. On 492 of the 492 calls the charge is the characters sent times 0.44, rounded to the nearest credit. How the service counts is not STATED anywhere this owner read; this is what its charges show.
 
 ## Every row without a voice, each counted alone
 
-24 rows: 0 lines, 24 wordless sounds and 0 cues. 0 characters spoken, 763 sent with the tone tags (a wordless row is sent as its text in brackets and ` ...`). **336 credits** at the ledger's price. The ledger stands at 25343 of 26400: 1057 are left.
+24 rows: 0 lines, 24 wordless sounds and 0 cues. 0 characters spoken, 763 sent with the tone tags (a wordless row is sent as its text in brackets and ` ...`). **336 credits** at the ledger's price. The ledger stands at 25350 of 26400: 1050 are left.
 
 | man | rows | lines | sounds | cues | characters spoken | characters sent | credits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -58,14 +58,14 @@ The order (the lead's mail B766 (2), Dec 5, 2026, 7:43 AM MT): a unit stands by 
 | | units | rows given a voice | credits planned | share of a night's spoken rows with a voice: first | later | doing |
 | --- | --- | --- | --- | --- | --- | --- |
 | today | | 633 | | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
-| the first takes still to come under the ceiling of 13670 (14130 charged so far, 835 of it by the takes of the lead's ruling B2638, which its hard stop at 26400 on the whole ledger holds and this ceiling does not) | 0 | 0 | 0, ending at 14130 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
+| the first takes still to come under the ceiling of 13670 (14137 charged so far, 835 of it by the takes of the lead's ruling B2638, which its hard stop at 26400 on the whole ledger holds and this ceiling does not) | 0 | 0 | 0, ending at 14137 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
 | first takes a night speaks that do not fit under the ceiling | 1 | 1 | 11 | | | |
 | bought once and not kept, its one second take ruled and still to come (inside the ceiling; the lead's mails B766, B777, B778): if every one passed | 0 | 0 | 0 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
-| the first takes the ceiling buys once those second takes are bought first, as the buyer buys them (14130 charged + 0): none | 0 | 0 | 0, ending at 14130 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
+| the first takes the ceiling buys once those second takes are bought first, as the buyer buys them (14137 charged + 0): none | 0 | 0 | 0, ending at 14137 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
 | bought and not kept, no further take in this pass (both takes taken, or ruled out by the lead, or passed and held for its words, or measured again at no call): F1.15, F1.01, F1.17, F1.02 | 4 | 4 | 61 if bought again, which nothing here plans | | | |
 | every unit bought | 24 | 24 | 349 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
 
-A share is the plays of rows with a voice over all plays of a night, by the table, over its voice rows (kinds `line` and `sound`), as the joiner's own sums count it; cues are left out. It is a plan: a take that misses a check ships nothing and lowers it. Still to come inside the ceiling: 0 scenes and 0 lines alone; 0 units hold a row of the lead's shop list (0 of its 0 rows). Already charged to this job: 14130 credits. Bought once and not kept: F1.15 10; F1.01 16; F1.17 17; F1.02 18. A unit that no night of the table speaks (19 units, 277 credits) is not bought inside a ceiling.
+A share is the plays of rows with a voice over all plays of a night, by the table, over its voice rows (kinds `line` and `sound`), as the joiner's own sums count it; cues are left out. It is a plan: a take that misses a check ships nothing and lowers it. Still to come inside the ceiling: 0 scenes and 0 lines alone; 0 units hold a row of the lead's shop list (0 of its 0 rows). Already charged to this job: 14137 credits. Bought once and not kept: F1.15 10; F1.01 16; F1.17 17; F1.02 18. A unit that no night of the table speaks (19 units, 277 credits) is not bought inside a ceiling.
 
 ## The rows with no word that go first
 
