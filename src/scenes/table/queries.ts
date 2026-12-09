@@ -12,7 +12,7 @@ import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
-import { dollarsWorth, isMoney, isPastLineOf, loosenFromPile, moneyOf, moneySpotOf, pileTurnOf, potPlace, stacksWorth } from "./money";
+import { dollarsWorth, isMoney, isPastLineOf, loosenFromPile, markOnPile, moneyOf, moneySpotOf, pileTurnOf, potLoosePlace, potOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
 import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
 import { hyp2, hyp3 } from "./hyp";
@@ -869,8 +869,21 @@ export const homeOf = (things: ThingsSlice, t: Thing): { at: Flat; q: Quat } | n
  * hand along a computed path. (The man's reach for it and his look are the men's units' acting.)
  */
 export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, by?: ManName): boolean => {
-  const home = homeOf(things, t);
+  let home = homeOf(things, t);
   if (!home) return false;
+  // WHAT IS THE POT'S COMES BACK TO THE PILES, NOT INTO THEM (the lead's B4827: "A stray sent to the middle
+  // while a pile stands there must not stand in it"). A stack gets a pile's place and mark, asked for at its
+  // home (money.ts, markOnPile); a roll or what else was staked gets a place on the felt 3 mm from every
+  // stack (potLoosePlace). Before, both were tossed to potPlace itself: MEASURED by tests/table.potpiles on
+  // 7fd386ba, a stack and a roll each came to lie on the pile of 12 there, 72 mm up, the stack with the mark
+  // of the pile it had left.
+  if (isMoney(t) && moneySpotOf(t) === "pot") {
+    const asked = { at: home.at, yaw: yawOf(home.q) };
+    const n = potOf(things).length;
+    const place = t.kind === "stack" ? markOnPile(things, t, n, asked) : potLoosePlace(things, t, n, asked);
+    home = { at: place.at, q: qLying(place.yaw) };
+    delete t.data.potLoose;
+  }
   const from = clampInRoom(t.p);
   let man = by ?? MEN[0];
   if (!by) for (const m of MEN) if (hyp2(from[0] - SEATS[m].at[0], from[2] - SEATS[m].at[1]) < hyp2(from[0] - SEATS[man].at[0], from[2] - SEATS[man].at[1])) man = m;
