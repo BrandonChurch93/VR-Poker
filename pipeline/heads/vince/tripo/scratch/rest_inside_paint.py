@@ -4,7 +4,8 @@ The body is lip_crest_paint.py's (the mouth's builder's maskloop.py) with three 
 the still a px off the skin's flat grey between the lips is a part of the mouth or nothing, and never the seam's blue,
 the loop's orange, the cyan of skin seen from behind, or the toothpick:
   the head's draw is given an unlit material and each of its points one flat colour by _PART alone (0 skin grey, 1 red,
-  2 green, 3 yellow, 4 magenta, 5 white); the lip loop and the skin named behind the lips stay the skin's grey;
+  2 green, 3 yellow, 4 magenta, 5 white; 6 hair and 7 brow, which lip_crest_paint.py paints orange and purple, grey as
+  the skin: they are no part of the mouth); the lip loop and the skin named behind the lips stay the skin's grey;
   NO second draw of the skin turned round is added (the material is one-sided, as the paint's);
   the toothpick's draw is given the same unlit material and the same grey on every point.
 A tool of the proof, never shipped. It reads its first word and writes its second; it writes nothing else."""
@@ -18,8 +19,9 @@ def acc(i):
     dt = {5126: '<f4', 5121: 'u1', 5123: '<u2', 5125: '<u4'}[ac['componentType']]; w = {'SCALAR': 1, 'VEC3': 3, 'VEC4': 4, 'VEC2': 2}[ac['type']]
     return np.frombuffer(bytes(binb), dt, ac['count'] * w, off).reshape(-1, w)
 part = acc(pr['attributes']['_PART']).ravel().round().astype(int); n = len(part)
-pal = np.array([[128, 128, 128], [255, 0, 0], [0, 255, 0], [255, 255, 0], [255, 0, 255], [255, 255, 255]], np.uint8)
-assert part.min() >= 0 and part.max() <= 5, 'a part beyond the mouth\'s five'
+pal = np.array([[128, 128, 128], [255, 0, 0], [0, 255, 0], [255, 255, 0], [255, 0, 255], [255, 255, 255], [128, 128, 128], [128, 128, 128]], np.uint8)  # 6 hair and 7 brow (the head's builder's parts, not the mouth's): the skin's grey
+names = {**head.get('extras', {}), **mesh.get('extras', {})}.get('partNumbers', {})
+assert part.min() >= 0 and part.max() <= 7 and all(names.get(k) == v for k, v in (('hair', 6), ('brow', 7)) if part.max() > 5), 'a part the paint does not know'
 colA = np.concatenate([pal[part], np.full((n, 1), 255, np.uint8)], 1)
 def add(data, target=None):
     while len(binb) % 4: binb.append(0)
@@ -47,4 +49,4 @@ g['buffers'][0]['byteLength'] = len(binb)
 js = json.dumps(g, separators=(',', ':')).encode(); js += b' ' * ((4 - len(js) % 4) % 4)
 out = b'glTF' + struct.pack('<II', 2, 12 + 8 + len(js) + 8 + len(binb)) + struct.pack('<I', len(js)) + b'JSON' + js + struct.pack('<I', len(binb)) + b'BIN\x00' + bytes(binb)
 open(dst, 'wb').write(out)
-print(json.dumps({'paint': 'Q', 'points': int(n), 'byPart': {str(p): int((part == p).sum()) for p in range(6)}, 'toothpickNodes': len(stick), 'toothpickPointsPaintedGrey': int(sticks), 'secondDrawOfTheSkinTurnedRound': False, 'out': dst}))
+print(json.dumps({'paint': 'Q', 'points': int(n), 'byPart': {str(p): int((part == p).sum()) for p in range(8)}, 'toothpickNodes': len(stick), 'toothpickPointsPaintedGrey': int(sticks), 'secondDrawOfTheSkinTurnedRound': False, 'out': dst}))
