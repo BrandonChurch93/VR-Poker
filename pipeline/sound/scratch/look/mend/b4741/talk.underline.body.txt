@@ -1,0 +1,89 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, test, vi } from "vitest";
+import { lineSecondsFrom, readManifest } from "../src/sound/manifest";
+import { MOMENTS } from "../src/talk/data";
+import { firstNightMemory, type Said, type TalkMemory } from "../src/talk/facts";
+import { playPaperNight } from "../src/talk/paper-night";
+import { TUNING } from "../src/talk/tuning";
+
+vi.setConfig({ testTimeout: 600000 });
+
+const fromList = lineSecondsFrom(readManifest(JSON.parse(readFileSync("public/audio/manifest.json", "utf8"))).manifest);
+const voice = (s: Said) => s.what === "line" || s.what === "sound" || s.what === "cue";
+const SEEDS = Array.from({ length: 36 }, (_, i) => i + 1);
+/** The lead's floor (B4741): a sound longer than this share of its line is named. */
+const FLOOR = 0.65;
+/** Every row the script lays "under the line" (script/moments.json), by id. */
+const WRITTEN = MOMENTS.flatMap((m) => m.entries.filter((e) => e.lands === "under the line").map((e) => e.id)).sort();
+
+interface Under {
+  seed: number;
+  cue: string;
+  line: string;
+  /** The line's ticks, the sound's ticks, the tick of the line the sound begins on, and the ticks it ends after the line. */
+  lineTicks: number;
+  cueTicks: number;
+  at: number;
+  after: number;
+}
+
+const read = (lineSeconds: ((id: string) => number | undefined) | undefined): Under[] => {
+  const out: Under[] = [];
+  let memory: TalkMemory = firstNightMemory();
+  for (const seed of SEEDS) {
+    const n = playPaperNight({ seed, hands: 20, memory, foolingPerMinute: seed % 3 === 0 ? 0.5 : 4, ending: (["bust", "leaves", "keeps_keys"] as const)[seed % 3], lineSeconds });
+    memory = n.memory;
+    const v = n.said.filter(voice);
+    v.forEach((s, i) => {
+      if (s.lands !== "under the line") return;
+      let line: Said | undefined;
+      for (let k = i - 1; k >= 0 && !line; k--) if (v[k].moment === s.moment && v[k].lands !== "under the line") line = v[k];
+      expect(line, `seed ${seed}: ${s.lineId} is said under the line and no row of ${s.moment} is said before it`).toBeDefined();
+      const l = line as Said;
+      out.push({ seed, cue: s.lineId as string, line: l.lineId as string, lineTicks: l.endTick - l.tick, cueTicks: s.endTick - s.tick, at: s.tick - l.tick, after: s.endTick - l.endTick });
+    });
+  }
+  return out;
+};
+
+const kinds = (rows: Under[]) => {
+  const count = new Map<string, number>();
+  for (const r of rows) {
+    const k = `${r.cue} under ${r.line}: line ${r.lineTicks} ticks, sound ${r.cueTicks}, begins on tick ${r.at} of it, ends ${r.after} ticks after it; sound over line ${(r.cueTicks / r.lineTicks).toFixed(3)}`;
+    count.set(k, (count.get(k) ?? 0) + 1);
+  }
+  return [...count].map(([k, c]) => `${c} times: ${k}`).sort();
+};
+
+describe.each([
+  { name: "the list's lengths", lineSeconds: fromList as ((id: string) => number | undefined) | undefined, floorHeld: true },
+  { name: "silent lengths", lineSeconds: undefined, floorHeld: false },
+])("a sound under the line, $name (B4741)", ({ name, lineSeconds, floorHeld }) => {
+  const rows = read(lineSeconds);
+
+  test("no sound under a line ends after its line, and each begins inside it", () => {
+    console.log(`${name}, ${SEEDS.length} paper nights:\n${kinds(rows).join("\n")}`);
+    // Not an empty check: every row the script lays under a line is said on these nights.
+    expect([...new Set(rows.map((r) => r.cue))].sort()).toEqual(WRITTEN);
+    expect(rows.filter((r) => r.after > 0).map((r) => `seed ${r.seed}: ${r.cue} ends ${r.after} ticks after ${r.line}`)).toEqual([]);
+    expect(rows.filter((r) => r.at < 0 || r.at >= r.lineTicks).map((r) => `seed ${r.seed}: ${r.cue} begins on tick ${r.at} of ${r.line} (${r.lineTicks} ticks)`)).toEqual([]);
+  });
+
+  test("it begins on the earlier of two ticks: the line's share, or the tick that lets it end with the line", () => {
+    for (const r of rows) {
+      const share = Math.round(r.lineTicks * TUNING.underLineAt);
+      // Never later than the share, which is where it stood before B4741.
+      expect(r.at, `seed ${r.seed}: ${r.cue} under ${r.line}`).toBeLessThanOrEqual(share);
+      // Moved off the share only as far as its end asks: a sound that fits behind the share stays on it, one that
+      // does not ends on the line's last tick.
+      if (r.cueTicks <= r.lineTicks - share) expect(r.at, `seed ${r.seed}: ${r.cue} fits behind the share of ${r.line}`).toBe(share);
+      else if (r.cueTicks <= r.lineTicks) expect(r.after, `seed ${r.seed}: ${r.cue} ends with ${r.line}`).toBe(0);
+    }
+  });
+
+  test(`the floor: a sound longer than ${FLOOR} of its line is named${floorHeld ? ", and none is" : " (printed, not barred)"}`, () => {
+    const over = [...new Set(rows.filter((r) => r.cueTicks > FLOOR * r.lineTicks).map((r) => `${r.cue} is ${(r.cueTicks / r.lineTicks).toFixed(3)} of ${r.line} and begins on tick ${r.at} of ${r.lineTicks}`))].sort();
+    console.log(`${name}: longer than ${FLOOR} of its line: ${over.length ? over.join("; ") : "none"}`);
+    if (floorHeld) expect(over).toEqual([]);
+  });
+});

@@ -1,0 +1,150 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz.scratch.b4741.test.ts > with the list's lengths: no sound under a line ends after its line
+LIST LENGTHS, 36 paper nights:
+15x D2.r04 under D2.78: line 117 ticks, cue 44, begins at 59, ends -14 after the line; cue/line 0.376
+22x D2.r02 under D2.33: line 186 ticks, cue 104, begins at 93, ends 11 after the line; cue/line 0.559
+25x D2.r01 under D2.02: line 185 ticks, cue 102, begins at 93, ends 10 after the line; cue/line 0.551
+
+stdout | tests/zz.scratch.b4741.test.ts > with silent lengths: no sound under a line ends after its line
+SILENT LENGTHS, 36 paper nights:
+15x D2.r01 under D2.02: line 72 ticks, cue 48, begins at 36, ends 12 after the line; cue/line 0.667
+20x D2.r04 under D2.78: line 72 ticks, cue 48, begins at 36, ends 12 after the line; cue/line 0.667
+22x D2.r02 under D2.33: line 204 ticks, cue 48, begins at 102, ends -54 after the line; cue/line 0.235
+
+ ❯ |unit| tests/zz.scratch.b4741.test.ts (3 tests | 2 failed) 5068ms
+   × with the list's lengths: no sound under a line ends after its line 2805ms
+   × with silent lengths: no sound under a line ends after its line 2262ms
+   ✓ tick rate 60 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz.scratch.b4741.test.ts > with the list's lengths: no sound under a line ends after its line
+AssertionError: expected [ …(47) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 1: D2.r02 ends 11 ticks after D2.33",
++   "seed 2: D2.r01 ends 10 ticks after D2.02",
++   "seed 4: D2.r01 ends 10 ticks after D2.02",
++   "seed 5: D2.r02 ends 11 ticks after D2.33",
++   "seed 5: D2.r01 ends 10 ticks after D2.02",
++   "seed 6: D2.r01 ends 10 ticks after D2.02",
++   "seed 6: D2.r02 ends 11 ticks after D2.33",
++   "seed 7: D2.r01 ends 10 ticks after D2.02",
++   "seed 7: D2.r02 ends 11 ticks after D2.33",
++   "seed 9: D2.r02 ends 11 ticks after D2.33",
++   "seed 10: D2.r01 ends 10 ticks after D2.02",
++   "seed 11: D2.r01 ends 10 ticks after D2.02",
++   "seed 11: D2.r02 ends 11 ticks after D2.33",
++   "seed 12: D2.r02 ends 11 ticks after D2.33",
++   "seed 12: D2.r01 ends 10 ticks after D2.02",
++   "seed 13: D2.r02 ends 11 ticks after D2.33",
++   "seed 14: D2.r01 ends 10 ticks after D2.02",
++   "seed 15: D2.r02 ends 11 ticks after D2.33",
++   "seed 15: D2.r01 ends 10 ticks after D2.02",
++   "seed 16: D2.r02 ends 11 ticks after D2.33",
++   "seed 16: D2.r01 ends 10 ticks after D2.02",
++   "seed 17: D2.r02 ends 11 ticks after D2.33",
++   "seed 18: D2.r01 ends 10 ticks after D2.02",
++   "seed 18: D2.r02 ends 11 ticks after D2.33",
++   "seed 19: D2.r01 ends 10 ticks after D2.02",
++   "seed 20: D2.r01 ends 10 ticks after D2.02",
++   "seed 21: D2.r02 ends 11 ticks after D2.33",
++   "seed 22: D2.r02 ends 11 ticks after D2.33",
++   "seed 23: D2.r02 ends 11 ticks after D2.33",
++   "seed 24: D2.r01 ends 10 ticks after D2.02",
++   "seed 25: D2.r02 ends 11 ticks after D2.33",
++   "seed 26: D2.r01 ends 10 ticks after D2.02",
++   "seed 27: D2.r02 ends 11 ticks after D2.33",
++   "seed 27: D2.r01 ends 10 ticks after D2.02",
++   "seed 28: D2.r01 ends 10 ticks after D2.02",
++   "seed 29: D2.r01 ends 10 ticks after D2.02",
++   "seed 29: D2.r02 ends 11 ticks after D2.33",
++   "seed 30: D2.r02 ends 11 ticks after D2.33",
++   "seed 31: D2.r01 ends 10 ticks after D2.02",
++   "seed 31: D2.r02 ends 11 ticks after D2.33",
++   "seed 32: D2.r02 ends 11 ticks after D2.33",
++   "seed 32: D2.r01 ends 10 ticks after D2.02",
++   "seed 33: D2.r01 ends 10 ticks after D2.02",
++   "seed 34: D2.r01 ends 10 ticks after D2.02",
++   "seed 35: D2.r02 ends 11 ticks after D2.33",
++   "seed 35: D2.r01 ends 10 ticks after D2.02",
++   "seed 36: D2.r01 ends 10 ticks after D2.02",
++ ]
+
+ ❯ tests/zz.scratch.b4741.test.ts:41:19
+     39|   const r = read(fromList, SEEDS);
+     40|   console.log(`LIST LENGTHS, ${SEEDS.length} paper nights:\n` + r.rows…
+     41|   expect(r.after).toEqual([]);
+       |                   ^
+     42| });
+     43| test("with silent lengths: no sound under a line ends after its line",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/zz.scratch.b4741.test.ts > with silent lengths: no sound under a line ends after its line
+AssertionError: expected [ …(35) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 1: D2.r01 ends 12 ticks after D2.02",
++   "seed 1: D2.r04 ends 12 ticks after D2.78",
++   "seed 4: D2.r04 ends 12 ticks after D2.78",
++   "seed 5: D2.r04 ends 12 ticks after D2.78",
++   "seed 5: D2.r01 ends 12 ticks after D2.02",
++   "seed 6: D2.r04 ends 12 ticks after D2.78",
++   "seed 7: D2.r01 ends 12 ticks after D2.02",
++   "seed 7: D2.r04 ends 12 ticks after D2.78",
++   "seed 8: D2.r04 ends 12 ticks after D2.78",
++   "seed 9: D2.r04 ends 12 ticks after D2.78",
++   "seed 10: D2.r04 ends 12 ticks after D2.78",
++   "seed 12: D2.r04 ends 12 ticks after D2.78",
++   "seed 12: D2.r01 ends 12 ticks after D2.02",
++   "seed 14: D2.r04 ends 12 ticks after D2.78",
++   "seed 15: D2.r04 ends 12 ticks after D2.78",
++   "seed 16: D2.r01 ends 12 ticks after D2.02",
++   "seed 18: D2.r04 ends 12 ticks after D2.78",
++   "seed 19: D2.r01 ends 12 ticks after D2.02",
++   "seed 20: D2.r04 ends 12 ticks after D2.78",
++   "seed 20: D2.r01 ends 12 ticks after D2.02",
++   "seed 21: D2.r01 ends 12 ticks after D2.02",
++   "seed 22: D2.r01 ends 12 ticks after D2.02",
++   "seed 23: D2.r04 ends 12 ticks after D2.78",
++   "seed 25: D2.r04 ends 12 ticks after D2.78",
++   "seed 26: D2.r01 ends 12 ticks after D2.02",
++   "seed 28: D2.r01 ends 12 ticks after D2.02",
++   "seed 29: D2.r01 ends 12 ticks after D2.02",
++   "seed 29: D2.r04 ends 12 ticks after D2.78",
++   "seed 31: D2.r01 ends 12 ticks after D2.02",
++   "seed 32: D2.r04 ends 12 ticks after D2.78",
++   "seed 33: D2.r04 ends 12 ticks after D2.78",
++   "seed 34: D2.r01 ends 12 ticks after D2.02",
++   "seed 34: D2.r04 ends 12 ticks after D2.78",
++   "seed 35: D2.r04 ends 12 ticks after D2.78",
++   "seed 36: D2.r01 ends 12 ticks after D2.02",
++ ]
+
+ ❯ tests/zz.scratch.b4741.test.ts:46:19
+     44|   const r = read(undefined, SEEDS);
+     45|   console.log(`SILENT LENGTHS, ${SEEDS.length} paper nights:\n` + r.ro…
+     46|   expect(r.after).toEqual([]);
+       |                   ^
+     47| });
+     48| test(`tick rate ${config.clock.tickHz}`, () => expect(config.clock.tic…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  07:03:29
+   Duration  5.63s (transform 278ms, setup 0ms, import 387ms, tests 5.07s, environment 0ms)
+

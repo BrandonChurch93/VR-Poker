@@ -1,0 +1,120 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/livesound.played.test.ts (17 tests) 1557ms
+     ✓ every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails)  380ms
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 1987, Vince: said rows of his breath (F1.17 as its cue D2.r04) with the body at rest under them (0 ticks of the breath act): no more than 0
+MEASURED seed 1987 (the night's end at tick 121180) Vince: laugh rows said 2, heard 2 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 0; with his action the laugh on 0 ticks 1; of the heard rows' 86 ticks: his action the laugh 50.0 %, a laugh laid over 0.0 %
+  D2.r04 from tick 19695 to 19739: 43 ticks, his action the laugh on 43, a laugh laid over on 0, the breath act laid on 20; his actions under it: laugh 43
+  D2.r04 from tick 33685 to 33729: 43 ticks, his action the laugh on 0, a laugh laid over on 0, the breath act laid on 20; his actions under it: idle 43
+
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 1987, Sal: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0
+MEASURED seed 1987 (the night's end at tick 121180) Sal: laugh rows said 8, heard 8 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 1; with his action the laugh on 0 ticks 1; of the heard rows' 1196 ticks: his action the laugh 73.2 %, a laugh laid over 11.3 %
+  D1.r03 from tick 14540 to 14677: 136 ticks, his action the laugh on 64, a laugh laid over on 65; his actions under it: puff his cigar 7, laugh 64, idle 65
+  F1.03 from tick 24523 to 25056: 532 ticks, his action the laugh on 508, a laugh laid over on 12; his actions under it: idle 24, laugh 508
+  B2.r01 from tick 40892 to 40974: 81 ticks, his action the laugh on 48, a laugh laid over on 18; his actions under it: idle 33, laugh 48
+  D2.106 from tick 46897 to 46929: 31 ticks, his action the laugh on 29, a laugh laid over on 0; his actions under it: idle 2, laugh 29
+  F1.02 from tick 103591 to 103689: 97 ticks, his action the laugh on 96, a laugh laid over on 0; his actions under it: laugh 96, idle 1
+  D2.r02 from tick 114086 to 114190: 103 ticks, his action the laugh on 0, a laugh laid over on 0; his actions under it: idle 103
+  D2.38 from tick 115438 to 115585: 146 ticks, his action the laugh on 60, a laugh laid over on 40; his actions under it: idle 86, laugh 60
+  F1.05 from tick 117851 to 117922: 70 ticks, his action the laugh on 70, a laugh laid over on 0; his actions under it: laugh 70
+
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 1987, Donnie: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0
+MEASURED seed 1987 (the night's end at tick 121180) Donnie: laugh rows said 5, heard 5 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 0; with his action the laugh on 0 ticks 0; of the heard rows' 1184 ticks: his action the laugh 85.8 %, a laugh laid over 7.4 %
+  F1.33 from tick 11863 to 12339: 475 ticks, his action the laugh on 436, a laugh laid over on 19; his actions under it: idle 39, laugh 436
+  F1.34 from tick 32407 to 32538: 130 ticks, his action the laugh on 128, a laugh laid over on 2; his actions under it: laugh 128, idle 2
+  D2.78 from tick 33626 to 33743: 116 ticks, his action the laugh on 40, a laugh laid over on 40; his actions under it: idle 76, laugh 40
+  F1.31 from tick 43739 to 43863: 123 ticks, his action the laugh on 96, a laugh laid over on 15; his actions under it: idle 27, laugh 96
+  F1.35 from tick 50267 to 50608: 340 ticks, his action the laugh on 316, a laugh laid over on 12; his actions under it: idle 24, laugh 316
+
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 2, Vince: said rows of his breath (F1.17 as its cue D2.r04) with the body at rest under them (0 ticks of the breath act): no more than 0
+MEASURED seed 2 (the night's end at tick 71492) Vince: laugh rows said 3, heard 3 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 0; with his action the laugh on 0 ticks 0; of the heard rows' 129 ticks: his action the laugh 100.0 %, a laugh laid over 0.0 %
+  D2.r04 from tick 33279 to 33323: 43 ticks, his action the laugh on 43, a laugh laid over on 0, the breath act laid on 20; his actions under it: laugh 43
+  D2.r04 from tick 38791 to 38835: 43 ticks, his action the laugh on 43, a laugh laid over on 0, the breath act laid on 20; his actions under it: laugh 43
+  D2.r04 from tick 52203 to 52247: 43 ticks, his action the laugh on 43, a laugh laid over on 0, the breath act laid on 20; his actions under it: laugh 43
+
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 2, Sal: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0
+MEASURED seed 2 (the night's end at tick 71492) Sal: laugh rows said 3, heard 3 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 0; with his action the laugh on 0 ticks 0; of the heard rows' 237 ticks: his action the laugh 69.2 %, a laugh laid over 26.2 %
+  D1.r03 from tick 9593 to 9730: 136 ticks, his action the laugh on 68, a laugh laid over on 62; his actions under it: idle 68, laugh 68
+  D2.106 from tick 50366 to 50398: 31 ticks, his action the laugh on 26, a laugh laid over on 0; his actions under it: idle 5, laugh 26
+  F1.05 from tick 57527 to 57598: 70 ticks, his action the laugh on 70, a laugh laid over on 0; his actions under it: laugh 70
+
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 2, Donnie: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0
+MEASURED seed 2 (the night's end at tick 71492) Donnie: laugh rows said 5, heard 5 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 0; with his action the laugh on 0 ticks 1; of the heard rows' 823 ticks: his action the laugh 82.6 %, a laugh laid over 14.0 %
+  D1.r02 from tick 4307 to 4360: 52 ticks, his action the laugh on 0, a laugh laid over on 48; his actions under it: idle 52
+  F1.32 from tick 21483 to 21872: 388 ticks, his action the laugh on 332, a laugh laid over on 44; his actions under it: idle 56, laugh 332
+  F1.34 from tick 47979 to 48110: 130 ticks, his action the laugh on 128, a laugh laid over on 2; his actions under it: laugh 128, idle 2
+  F1.31 from tick 61819 to 61943: 123 ticks, his action the laugh on 92, a laugh laid over on 19; his actions under it: idle 31, laugh 92
+  F1.34 from tick 69451 to 69582: 130 ticks, his action the laugh on 128, a laugh laid over on 2; his actions under it: laugh 128, idle 2
+
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 3, Vince: said rows of his breath (F1.17 as its cue D2.r04) with the body at rest under them (0 ticks of the breath act): no more than 0
+MEASURED seed 3 (the night's end at tick 101814) Vince: laugh rows said 4, heard 4 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 0; with his action the laugh on 0 ticks 0; of the heard rows' 172 ticks: his action the laugh 100.0 %, a laugh laid over 0.0 %
+  D2.r04 from tick 51527 to 51571: 43 ticks, his action the laugh on 43, a laugh laid over on 0, the breath act laid on 20; his actions under it: laugh 43
+  D2.r04 from tick 63835 to 63879: 43 ticks, his action the laugh on 43, a laugh laid over on 0, the breath act laid on 20; his actions under it: laugh 43
+  D2.r04 from tick 74475 to 74519: 43 ticks, his action the laugh on 43, a laugh laid over on 0, the breath act laid on 20; his actions under it: laugh 43
+  D2.r04 from tick 101163 to 101207: 43 ticks, his action the laugh on 43, a laugh laid over on 0, the breath act laid on 20; his actions under it: laugh 43
+
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 3, Sal: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0
+MEASURED seed 3 (the night's end at tick 101814) Sal: laugh rows said 8, heard 8 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 1; with his action the laugh on 0 ticks 2; of the heard rows' 1093 ticks: his action the laugh 56.1 %, a laugh laid over 19.3 %
+  D2.106 from tick 19793 to 19825: 31 ticks, his action the laugh on 29, a laugh laid over on 0; his actions under it: idle 2, laugh 29
+  B2.r01 from tick 47697 to 47779: 81 ticks, his action the laugh on 48, a laugh laid over on 15; his actions under it: idle 33, laugh 48
+  D2.10 from tick 57254 to 57466: 211 ticks, his action the laugh on 96, a laugh laid over on 40; his actions under it: idle 115, laugh 96
+  F1.04 from tick 58599 to 58812: 212 ticks, his action the laugh on 172, a laugh laid over on 28; his actions under it: idle 40, laugh 172
+  F1.02 from tick 68951 to 69049: 97 ticks, his action the laugh on 96, a laugh laid over on 0; his actions under it: laugh 96, idle 1
+  F1.04 from tick 81623 to 81836: 212 ticks, his action the laugh on 172, a laugh laid over on 28; his actions under it: idle 40, laugh 172
+  D2.r02 from tick 89379 to 89483: 103 ticks, his action the laugh on 0, a laugh laid over on 0; his actions under it: idle 103
+  D2.38 from tick 93008 to 93155: 146 ticks, his action the laugh on 0, a laugh laid over on 100; his actions under it: shuffle 71, idle 75
+
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 3, Donnie: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0
+MEASURED seed 3 (the night's end at tick 101814) Donnie: laugh rows said 4, heard 4 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 0; with his action the laugh on 0 ticks 0; of the heard rows' 1068 ticks: his action the laugh 90.6 %, a laugh laid over 5.2 %
+  F1.34 from tick 7087 to 7218: 130 ticks, his action the laugh on 128, a laugh laid over on 2; his actions under it: laugh 128, idle 2
+  F1.35 from tick 11423 to 11764: 340 ticks, his action the laugh on 308, a laugh laid over on 20; his actions under it: sip 4, idle 28, laugh 308
+  F1.31 from tick 16467 to 16591: 123 ticks, his action the laugh on 96, a laugh laid over on 15; his actions under it: sip 4, idle 23, laugh 96
+  F1.33 from tick 27407 to 27883: 475 ticks, his action the laugh on 436, a laugh laid over on 19; his actions under it: idle 39, laugh 436
+
+ ❯ |unit| tests/men.laughsaid.test.ts (12 tests | 2 failed) 68079ms
+     ✓ seed 1987: the read is made: the night ends, and each man says a laugh row that is heard  31466ms
+     ✓ seed 1987, Vince: said rows of his breath (F1.17 as its cue D2.r04) with the body at rest under them (0 ticks of the breath act): no more than 0 2ms
+     × seed 1987, Sal: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0 5ms
+     ✓ seed 1987, Donnie: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0 1ms
+     ✓ seed 2: the read is made: the night ends, and each man says a laugh row that is heard  14807ms
+     ✓ seed 2, Vince: said rows of his breath (F1.17 as its cue D2.r04) with the body at rest under them (0 ticks of the breath act): no more than 0 1ms
+     ✓ seed 2, Sal: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0 0ms
+     ✓ seed 2, Donnie: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0 1ms
+     ✓ seed 3: the read is made: the night ends, and each man says a laugh row that is heard  21780ms
+     ✓ seed 3, Vince: said rows of his breath (F1.17 as its cue D2.r04) with the body at rest under them (0 ticks of the breath act): no more than 0 3ms
+     × seed 3, Sal: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0 6ms
+     ✓ seed 3, Donnie: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 1987, Sal: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0
+AssertionError: D2.r02 from tick 114086 to 114190: 103 ticks, his action the laugh on 0, a laugh laid over on 0; his actions under it: idle 103: expected 1 to be less than or equal to 0
+ ❯ tests/men.laughsaid.test.ts:115:59
+    113|             heard.map((r) => `\n  ${said(r)}`).join(""),
+    114|         );
+    115|         expect(still.length, still.map(said).join(" | ")).toBeLessThan…
+       |                                                           ^
+    116|       }, 240_000);
+    117|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 3, Sal: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0
+AssertionError: D2.r02 from tick 89379 to 89483: 103 ticks, his action the laugh on 0, a laugh laid over on 0; his actions under it: idle 103: expected 1 to be less than or equal to 0
+ ❯ tests/men.laughsaid.test.ts:115:59
+    113|             heard.map((r) => `\n  ${said(r)}`).join(""),
+    114|         );
+    115|         expect(still.length, still.map(said).join(" | ")).toBeLessThan…
+       |                                                           ^
+    116|       }, 240_000);
+    117|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 27 passed (29)
+   Start at  07:39:40
+   Duration  71.25s (transform 2.46s, setup 0ms, import 3.08s, tests 69.64s, environment 0ms)
+

@@ -1,0 +1,21 @@
+talk: a sound under a line begins early enough to end with its line, and never before a quarter of it (B4741, B4759)
+
+The lead's B4741, Dec 9, 2026: "A cue laid under a line begins at the earlier of two ticks: the line's share underLineAt (0.5, as today), or the tick that lets the cue end with the line (the line's ticks less the cue's ticks in the talk)." B4759 (2): "a cue under a line never begins before a quarter of the line (0.25)." No row of the list is moved, no man's next row is held, no paid call, the men's state is not changed.
+
+Why: a man's own sound under another's line is left out of the floor, so his next row may begin on the tick the line ends. Laid at half the line, Sal's D2.r02 (104 ticks) ran 11 ticks past Donnie's D2.33 (186) and Vince's D2.r01 (102) 10 ticks past Sal's D2.02 (185); tests/men.linewait is red by it on seed 3 (the men's builder's print, Dec 8).
+
+The change:
+- src/talk/engine.ts: one function, underAt(), says the tick; both places that set it call it: where the line starts (tryStart()) and inside readAgain(), where a row begun while the night was made is read once more. A sound waiting under a line now carries the start and the end of that line, so readAgain() finds it by them and not by a tick worked out a second time.
+- src/talk/tuning.ts: underLineNotBefore 0.25, the floor's own number.
+- tools/talkreview.mjs: the same rule where the test talking lays a sound under a line; the record's `talk` names the floor beside the share.
+- src/sound/PLAYED.md: made again by its tool (npm run sound:played), one cell: the siren's name stands on line 32 of src/talk/tuning.ts and no longer on 27, since the floor's lines stand above it. tests/livesound.played was red by that on this commit's first form (MEASURED) and is why the file is here.
+- tests/tools.talkreview.test.ts: its row holds the three cases (fits behind the share, ends with the line, stands on the floor).
+- tests/talk.underline.test.ts, new: on 36 paper nights, by the list's lengths and by silent lengths, no sound under a line ends after its line, each begins on the earlier of the two ticks and not before the floor; and, the script alone, no sound of the script is over 0.75 of its line by either kind of length.
+
+SEEN RED first, MEASURED on the unread top 81f566f0 with the floor's number laid and the engine as it stood (tests/talk.underline, 4 failed of 6): the list's lengths "expected [ ...(45) ] to deeply equal []" ("seed 1: D2.r02 ends 11 ticks after D2.33", "seed 2: D2.r01 ends 10 ticks after D2.02"); silent lengths "expected [ ...(37) ] to deeply equal []" ("seed 1: D2.r01 ends 12 ticks after D2.02", "seed 1: D2.r04 ends 12 ticks after D2.78"). With the change 6 of 6: D2.r02 begins on tick 82 of 186, D2.r01 on 83 of 185, D2.r04 on 59 of 117 as before; silent, D2.r01 and D2.r04 (48 ticks under 72, 0.667 of the line) on tick 24, D2.r02 on 102 of 204 as before. The 0.75 row seen red in a scratch copy with the floor read as 0.4 (2 entries, the two silent ones).
+
+STATED by reading, not shown by a row: the second place, readAgain(), is reached only by a row the talk starts while the night is made; that is the night's first row, which has no sound under it, so no night of today passes through it with a sound waiting.
+
+The nights' chained hashes move with a sound's tick (MEASURED on the sound's own tip with the first form of the change: tests/talk.siren and tests/men.rowswhole, seed 2, 'fb006ade283c9afd' against 'e2a102439332e890'); their pins are the joiner's and the men's builder's and are not written here. The list's count of rows and the nights' ends did not move there.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

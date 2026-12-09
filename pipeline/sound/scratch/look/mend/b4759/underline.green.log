@@ -1,0 +1,33 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/tools.talkreview.test.ts (34 tests) 1071ms
+     ✓ brings each voice to the level the game's mix sets a voice, then the whole file to the program level  573ms
+stdout | tests/talk.underline.test.ts > a sound under the line on 36 paper nights, 'the list\'s lengths' (B4741) > no sound under a line ends after its line, and each begins inside it
+the list's lengths, 36 paper nights:
+19 times: D2.r04 under D2.78: line 117 ticks, sound 44, begins on tick 59 of it, ends -14 ticks after it; sound over line 0.376
+22 times: D2.r01 under D2.02: line 185 ticks, sound 102, begins on tick 83 of it, ends 0 ticks after it; sound over line 0.551
+23 times: D2.r02 under D2.33: line 186 ticks, sound 104, begins on tick 82 of it, ends 0 ticks after it; sound over line 0.559
+
+stdout | tests/talk.underline.test.ts > a sound under the line on 36 paper nights, 'silent lengths' (B4741) > no sound under a line ends after its line, and each begins inside it
+silent lengths, 36 paper nights:
+16 times: D2.r01 under D2.02: line 72 ticks, sound 48, begins on tick 24 of it, ends 0 ticks after it; sound over line 0.667
+21 times: D2.r02 under D2.33: line 204 ticks, sound 48, begins on tick 102 of it, ends -54 ticks after it; sound over line 0.235
+21 times: D2.r04 under D2.78: line 72 ticks, sound 48, begins on tick 24 of it, ends 0 ticks after it; sound over line 0.667
+
+stdout | tests/talk.underline.test.ts > the script's sounds under a line against their lines, no night (B4759 (2)) > no sound of the script is over 1 less the floor (0.75) of its line, by the list's lengths and by the silent lengths
+the script's sounds under a line:
+D2.r01 under D2.02, the list's lengths: 102 of 185 ticks, 0.551
+D2.r01 under D2.02, silent lengths: 48 of 72 ticks, 0.667
+D2.r02 under D2.33, the list's lengths: 104 of 186 ticks, 0.559
+D2.r02 under D2.33, silent lengths: 48 of 204 ticks, 0.235
+D2.r04 under D2.78, the list's lengths: 44 of 117 ticks, 0.376
+D2.r04 under D2.78, silent lengths: 48 of 72 ticks, 0.667
+
+ ✓ |unit| tests/talk.underline.test.ts (6 tests) 15ms
+
+ Test Files  2 passed (2)
+      Tests  40 passed (40)
+   Start at  07:20:32
+   Duration  7.41s (transform 1.60s, setup 0ms, import 7.98s, tests 1.09s, environment 0ms)
+

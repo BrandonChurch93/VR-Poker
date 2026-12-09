@@ -1,0 +1,45 @@
+diff --git a/src/talk/engine.ts b/src/talk/engine.ts
+index 2fdf51b7c..798564e3e 100644
+--- a/src/talk/engine.ts
++++ b/src/talk/engine.ts
+@@ -361,6 +361,13 @@ export const createTalk = (options: TalkOptions): Talk => {
+   const ready = (lineId: string) => !options.lineReady || options.lineReady(lineId);
+   /** The one place a line's length is read: the voice file's measured length, or the silent length of kit/11, section 6. */
+   const lengthTicks = (lineId: string, silent = false) => Math.max(1, ticks((silent ? undefined : options.lineSeconds?.(lineId)) ?? silentSeconds(lineId, cfg)));
++  /** The one place that says on which tick a sound "under the line" begins (the lead's B4741, Dec 9, 2026): the
++   *  EARLIER of two ticks, the line's share TUNING.underLineAt and the tick that lets the sound end with the
++   *  line (the line's ticks less the sound's ticks in the talk); never before the line's own start. */
++  const underAt = (lineStart: number, lineEnd: number, cueId: string) => {
++    const line = lineEnd - lineStart;
++    return lineStart + Math.max(0, Math.min(Math.round(line * TUNING.underLineAt), line - lengthTicks(cueId, !ready(cueId))));
++  };
+ 
+   // ---- conditions -------------------------------------------------------------------------
+   let current: Happening = { tick: 0, kind: "night.end" };
+@@ -946,7 +953,7 @@ export const createTalk = (options: TalkOptions): Talk => {
+       head.idx++;
+       // A reaction sound "under the line" plays beneath the line just started and never stops it.
+       while (head.idx < head.items.length && head.items[head.idx].mode === "under" && !head.items[head.idx].actOnly) {
+-        unders.push({ at: now + Math.round((head.lastEnd - now) * TUNING.underLineAt), play: head, item: head.items[head.idx] });
++        unders.push({ at: underAt(now, head.lastEnd, head.items[head.idx].lineId), play: head, item: head.items[head.idx] });
+         head.idx++;
+       }
+       if (head.idx >= head.items.length) queue.splice(queue.indexOf(head), 1);
+diff --git a/tools/talkreview.mjs b/tools/talkreview.mjs
+index 2d3db24be..c4b3a76dd 100644
+--- a/tools/talkreview.mjs
++++ b/tools/talkreview.mjs
+@@ -306,8 +306,11 @@ export const scheduleOf = (rows, talk, tuning, tickHz, own = OWN) => {
+       startTick = lastEnd + ticks(own.leadSeconds);
+       wait = { rule: "the first row: nothing is before it, its `lands` has nothing to follow", seconds: own.leadSeconds, afterRow: null };
+     } else if (r.lands === "under the line") {
+-      startTick = before.startTick + Math.round((before.endTick - before.startTick) * tuning.underLineAt);
+-      wait = { rule: `under the line before it, ${tuning.underLineAt} of the way through it (TUNING.underLineAt); it does not stop the line`, seconds: num((startTick - before.endTick) / tickHz, 4), afterRow: before.id };
++      // The engine's own rule (src/talk/engine.ts, underAt(); the lead's B4741): the earlier of the line's share and
++      // the tick that lets the sound end with the line, never before the line's start.
++      const line = before.endTick - before.startTick;
++      startTick = before.startTick + Math.max(0, Math.min(Math.round(line * tuning.underLineAt), line - length));
++      wait = { rule: `under the line before it: the earlier of ${tuning.underLineAt} of the way through it (TUNING.underLineAt) and the tick that lets it end with the line; it does not stop the line`, seconds: num((startTick - before.endTick) / tickHz, 4), afterRow: before.id };
+     } else if (r.moment && r.moment === before.moment && r.play === "sequence") {
+       const gap = talk.gapSeconds[r.lands];
+       const g = typeof gap === "number" ? gap : 0;

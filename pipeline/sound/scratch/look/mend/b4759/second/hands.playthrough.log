@@ -1,0 +1,16 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/hands.playthrough.test.ts (6 tests) 69734ms
+     ✓ drives createEngine/makeSystems through 3 consecutive hands via mouseHands with all poker actions, house card, watch tap, fast chip toss, zero stuck grabs, and zero felt/rail clipping  20053ms
+     ✓ registers 100% of desktop Space and KeyK knocks regardless of pointer aim (across table, corners, rails) with zero clipping  1193ms
+     ✓ drives createEngine/makeSystems through 2 consecutive hands via WebXR trackedHand (25-joint arrays), including house_card tap, wrist watch tap, zero stuck grabs, and zero clipping  11151ms
+     ✓ stakes the car keys by mouse hands, with either hand: with Sal's offer standing, the keys taken up and laid past the line are stake_keys, once, and the game takes them  2526ms
+     ✓ handles clean nightOver via watch.leave hold (KeyL) and resets cleanly on a new night  303ms
+     ✓ produces bit-exact identical poses, game events, moves, presses, and final table state across two independent 3-hand mouseHands playthroughs  34502ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  08:01:36
+   Duration  72.46s (transform 1.99s, setup 0ms, import 2.52s, tests 69.73s, environment 0ms)
+

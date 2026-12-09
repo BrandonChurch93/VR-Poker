@@ -1,0 +1,200 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/talk.underline.test.ts > a sound under the line on 36 paper nights, 'the list\'s lengths' (B4741) > no sound under a line ends after its line, and each begins inside it
+the list's lengths, 36 paper nights:
+19 times: D2.r04 under D2.78: line 117 ticks, sound 44, begins on tick 59 of it, ends -14 ticks after it; sound over line 0.376
+22 times: D2.r01 under D2.02: line 185 ticks, sound 102, begins on tick 93 of it, ends 10 ticks after it; sound over line 0.551
+23 times: D2.r02 under D2.33: line 186 ticks, sound 104, begins on tick 93 of it, ends 11 ticks after it; sound over line 0.559
+
+stdout | tests/talk.underline.test.ts > a sound under the line on 36 paper nights, 'silent lengths' (B4741) > no sound under a line ends after its line, and each begins inside it
+silent lengths, 36 paper nights:
+16 times: D2.r01 under D2.02: line 72 ticks, sound 48, begins on tick 36 of it, ends 12 ticks after it; sound over line 0.667
+21 times: D2.r02 under D2.33: line 204 ticks, sound 48, begins on tick 102 of it, ends -54 ticks after it; sound over line 0.235
+21 times: D2.r04 under D2.78: line 72 ticks, sound 48, begins on tick 36 of it, ends 12 ticks after it; sound over line 0.667
+
+stdout | tests/talk.underline.test.ts > the script's sounds under a line against their lines, no night (B4759 (2)) > no sound of the script is over 1 less the floor (0.75) of its line, by the list's lengths and by the silent lengths
+the script's sounds under a line:
+D2.r01 under D2.02, the list's lengths: 102 of 185 ticks, 0.551
+D2.r01 under D2.02, silent lengths: 48 of 72 ticks, 0.667
+D2.r02 under D2.33, the list's lengths: 104 of 186 ticks, 0.559
+D2.r02 under D2.33, silent lengths: 48 of 204 ticks, 0.235
+D2.r04 under D2.78, the list's lengths: 44 of 117 ticks, 0.376
+D2.r04 under D2.78, silent lengths: 48 of 72 ticks, 0.667
+
+ ❯ |unit| tests/talk.underline.test.ts (6 tests | 4 failed) 18ms
+     × no sound under a line ends after its line, and each begins inside it 12ms
+     × it begins on the earlier of two ticks, the line's share or the tick that lets it end with the line, and never before a quarter of the line 1ms
+     × no sound under a line ends after its line, and each begins inside it 1ms
+     × it begins on the earlier of two ticks, the line's share or the tick that lets it end with the line, and never before a quarter of the line 1ms
+     ✓ the script lays sounds under a line, and each has an entry of its own moment before it 0ms
+     ✓ no sound of the script is over 1 less the floor (0.75) of its line, by the list's lengths and by the silent lengths 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/talk.underline.test.ts > a sound under the line on 36 paper nights, 'the list\'s lengths' (B4741) > no sound under a line ends after its line, and each begins inside it
+AssertionError: expected [ …(45) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 1: D2.r02 ends 11 ticks after D2.33",
++   "seed 2: D2.r01 ends 10 ticks after D2.02",
++   "seed 4: D2.r01 ends 10 ticks after D2.02",
++   "seed 5: D2.r02 ends 11 ticks after D2.33",
++   "seed 5: D2.r01 ends 10 ticks after D2.02",
++   "seed 6: D2.r01 ends 10 ticks after D2.02",
++   "seed 6: D2.r02 ends 11 ticks after D2.33",
++   "seed 7: D2.r01 ends 10 ticks after D2.02",
++   "seed 7: D2.r02 ends 11 ticks after D2.33",
++   "seed 9: D2.r02 ends 11 ticks after D2.33",
++   "seed 10: D2.r02 ends 11 ticks after D2.33",
++   "seed 11: D2.r01 ends 10 ticks after D2.02",
++   "seed 11: D2.r02 ends 11 ticks after D2.33",
++   "seed 12: D2.r02 ends 11 ticks after D2.33",
++   "seed 12: D2.r01 ends 10 ticks after D2.02",
++   "seed 13: D2.r02 ends 11 ticks after D2.33",
++   "seed 14: D2.r01 ends 10 ticks after D2.02",
++   "seed 15: D2.r02 ends 11 ticks after D2.33",
++   "seed 15: D2.r01 ends 10 ticks after D2.02",
++   "seed 16: D2.r02 ends 11 ticks after D2.33",
++   "seed 16: D2.r01 ends 10 ticks after D2.02",
++   "seed 17: D2.r02 ends 11 ticks after D2.33",
++   "seed 18: D2.r01 ends 10 ticks after D2.02",
++   "seed 18: D2.r02 ends 11 ticks after D2.33",
++   "seed 19: D2.r01 ends 10 ticks after D2.02",
++   "seed 20: D2.r01 ends 10 ticks after D2.02",
++   "seed 21: D2.r02 ends 11 ticks after D2.33",
++   "seed 22: D2.r02 ends 11 ticks after D2.33",
++   "seed 23: D2.r02 ends 11 ticks after D2.33",
++   "seed 24: D2.r01 ends 10 ticks after D2.02",
++   "seed 25: D2.r02 ends 11 ticks after D2.33",
++   "seed 26: D2.r01 ends 10 ticks after D2.02",
++   "seed 27: D2.r02 ends 11 ticks after D2.33",
++   "seed 28: D2.r01 ends 10 ticks after D2.02",
++   "seed 29: D2.r01 ends 10 ticks after D2.02",
++   "seed 29: D2.r02 ends 11 ticks after D2.33",
++   "seed 30: D2.r02 ends 11 ticks after D2.33",
++   "seed 31: D2.r01 ends 10 ticks after D2.02",
++   "seed 31: D2.r02 ends 11 ticks after D2.33",
++   "seed 32: D2.r02 ends 11 ticks after D2.33",
++   "seed 32: D2.r01 ends 10 ticks after D2.02",
++   "seed 33: D2.r01 ends 10 ticks after D2.02",
++   "seed 34: D2.r01 ends 10 ticks after D2.02",
++   "seed 35: D2.r02 ends 11 ticks after D2.33",
++   "seed 36: D2.r01 ends 10 ticks after D2.02",
++ ]
+
+ ❯ tests/talk.underline.test.ts:113:122
+    111|     // Not an empty check: every row the script lays under a line is s…
+    112|     expect([...new Set(rows.map((r) => `${r.cue} under ${r.line}`))].s…
+    113|     expect(rows.filter((r) => r.after > 0).map((r) => `seed ${r.seed}:…
+       |                                                                                                                          ^
+    114|     expect(rows.filter((r) => r.at < 0 || r.at >= r.lineTicks).map((r)…
+    115|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/talk.underline.test.ts > a sound under the line on 36 paper nights, 'the list\'s lengths' (B4741) > it begins on the earlier of two ticks, the line's share or the tick that lets it end with the line, and never before a quarter of the line
+AssertionError: seed 1: D2.r02 under D2.33: it ends with the line: expected 11 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 11
+
+ ❯ tests/talk.underline.test.ts:126:114
+    124|       // does not ends on the line's own last tick; one too long even …
+    125|       if (r.cueTicks <= r.lineTicks - shareOf(r.lineTicks)) expect(r.a…
+    126|       else if (r.cueTicks <= r.lineTicks - floorOf(r.lineTicks)) expec…
+       |                                                                                                                  ^
+    127|       else expect(r.at, `${at}: it stands on the floor`).toBe(floorOf(…
+    128|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/talk.underline.test.ts > a sound under the line on 36 paper nights, 'silent lengths' (B4741) > no sound under a line ends after its line, and each begins inside it
+AssertionError: expected [ …(37) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 1: D2.r01 ends 12 ticks after D2.02",
++   "seed 1: D2.r04 ends 12 ticks after D2.78",
++   "seed 2: D2.r01 ends 12 ticks after D2.02",
++   "seed 4: D2.r04 ends 12 ticks after D2.78",
++   "seed 5: D2.r04 ends 12 ticks after D2.78",
++   "seed 5: D2.r01 ends 12 ticks after D2.02",
++   "seed 6: D2.r04 ends 12 ticks after D2.78",
++   "seed 7: D2.r01 ends 12 ticks after D2.02",
++   "seed 7: D2.r04 ends 12 ticks after D2.78",
++   "seed 8: D2.r04 ends 12 ticks after D2.78",
++   "seed 9: D2.r04 ends 12 ticks after D2.78",
++   "seed 10: D2.r04 ends 12 ticks after D2.78",
++   "seed 12: D2.r04 ends 12 ticks after D2.78",
++   "seed 12: D2.r01 ends 12 ticks after D2.02",
++   "seed 14: D2.r04 ends 12 ticks after D2.78",
++   "seed 15: D2.r04 ends 12 ticks after D2.78",
++   "seed 16: D2.r01 ends 12 ticks after D2.02",
++   "seed 18: D2.r04 ends 12 ticks after D2.78",
++   "seed 19: D2.r01 ends 12 ticks after D2.02",
++   "seed 20: D2.r04 ends 12 ticks after D2.78",
++   "seed 20: D2.r01 ends 12 ticks after D2.02",
++   "seed 21: D2.r01 ends 12 ticks after D2.02",
++   "seed 21: D2.r04 ends 12 ticks after D2.78",
++   "seed 22: D2.r01 ends 12 ticks after D2.02",
++   "seed 23: D2.r04 ends 12 ticks after D2.78",
++   "seed 25: D2.r04 ends 12 ticks after D2.78",
++   "seed 26: D2.r01 ends 12 ticks after D2.02",
++   "seed 28: D2.r01 ends 12 ticks after D2.02",
++   "seed 29: D2.r01 ends 12 ticks after D2.02",
++   "seed 29: D2.r04 ends 12 ticks after D2.78",
++   "seed 31: D2.r01 ends 12 ticks after D2.02",
++   "seed 32: D2.r04 ends 12 ticks after D2.78",
++   "seed 33: D2.r04 ends 12 ticks after D2.78",
++   "seed 34: D2.r01 ends 12 ticks after D2.02",
++   "seed 34: D2.r04 ends 12 ticks after D2.78",
++   "seed 35: D2.r04 ends 12 ticks after D2.78",
++   "seed 36: D2.r01 ends 12 ticks after D2.02",
++ ]
+
+ ❯ tests/talk.underline.test.ts:113:122
+    111|     // Not an empty check: every row the script lays under a line is s…
+    112|     expect([...new Set(rows.map((r) => `${r.cue} under ${r.line}`))].s…
+    113|     expect(rows.filter((r) => r.after > 0).map((r) => `seed ${r.seed}:…
+       |                                                                                                                          ^
+    114|     expect(rows.filter((r) => r.at < 0 || r.at >= r.lineTicks).map((r)…
+    115|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |unit| tests/talk.underline.test.ts > a sound under the line on 36 paper nights, 'silent lengths' (B4741) > it begins on the earlier of two ticks, the line's share or the tick that lets it end with the line, and never before a quarter of the line
+AssertionError: seed 1: D2.r01 under D2.02: it ends with the line: expected 12 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 12
+
+ ❯ tests/talk.underline.test.ts:126:114
+    124|       // does not ends on the line's own last tick; one too long even …
+    125|       if (r.cueTicks <= r.lineTicks - shareOf(r.lineTicks)) expect(r.a…
+    126|       else if (r.cueTicks <= r.lineTicks - floorOf(r.lineTicks)) expec…
+       |                                                                                                                  ^
+    127|       else expect(r.at, `${at}: it stands on the floor`).toBe(floorOf(…
+    128|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  07:19:36
+   Duration  7.14s (transform 941ms, setup 0ms, import 6.91s, tests 18ms, environment 0ms)
+

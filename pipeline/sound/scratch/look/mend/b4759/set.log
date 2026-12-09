@@ -1,0 +1,1263 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: two a night (minutes 7 and 14) > the nights are read
+MEASURED seed 2: 13 hands, last tick 66283; 2 siren(s); chained sha256 of world.game and world.talk e03ac2bcf37a023b…
+MEASURED   due at tick 25199, started at tick 31318 (held 102 s for a calm table), hand 6 (middle); sound ends at 31929, the quiet ends at 32122 (13.4 s); D1.m15 said: D1.164 Donnie at 7.2 s, D1.165 Sal at 10.8 s, D1.166 Vince at 12.2 s; starts of level 3 or 4 held: 0
+MEASURED   due at tick 50399, started at tick 50494 (held 1.6 s for a calm table), hand 10 (middle); sound ends at 51105, the quiet ends at 51105 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED seed 3: 18 hands, last tick 96601; 2 siren(s); chained sha256 of world.game and world.talk 9e2bd3378e75ec9f…
+MEASURED   due at tick 25199, started at tick 26564 (held 22.8 s for a calm table), hand 6 (middle); sound ends at 27175, the quiet ends at 27368 (13.4 s); D1.m15 said: D1.164 Donnie at 7.2 s, D1.165 Sal at 10.8 s, D1.166 Vince at 12.2 s; starts of level 3 or 4 held: 0
+MEASURED   due at tick 50399, started at tick 54672 (held 71.2 s for a calm table), hand 11 (middle); sound ends at 55283, the quiet ends at 55283 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED seed 1987: 23 hands, last tick 113784; 2 siren(s); chained sha256 of world.game and world.talk 1f19f8fe8467dd06…
+MEASURED   due at tick 25199, started at tick 25212 (held 0.2 s for a calm table), hand 5 (middle); sound ends at 25823, the quiet ends at 25823 (10.2 s); D1.m15 set off and dropped unsaid; starts of level 3 or 4 held: 0
+MEASURED   due at tick 50399, started at tick 58041 (held 127.4 s for a calm table), hand 12 (middle); sound ends at 58652, the quiet ends at 58905 (14.4 s); D1.m15 said: D1.164 Donnie at 8.2 s, D1.165 Sal at 11.8 s, D1.166 Vince at 13.2 s; starts of level 3 or 4 held: 0
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: two a night (minutes 7 and 14) > 1. no line of level 3 or 4 but D1.m15's starts inside a quiet
+MEASURED rule 1, two a night (minutes 7 and 14): 6 quiets over the three nights; 20 lines started inside one, every one of level 1 or 2 or D1.m15's own; 0 starts of level 3 or 4 were held, the longest 0.0 s
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: two a night (minutes 7 and 14) > 2. no line is cut by a siren: none is being said on the tick one starts
+MEASURED rule 2, two a night (minutes 7 and 14): 6 sirens started over the three nights; lines being said on the tick of a start 0; lines cut on that tick 0
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: two a night (minutes 7 and 14) > 3. no hand has two exchanges (D1.m15 is its hand's one)
+MEASURED rule 3, two a night (minutes 7 and 14): 54 hands over the three nights; 29 have an exchange or story that started in them, each exactly one
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: two a night (minutes 7 and 14) > 4. D1.m15 is said at most once a night, never without a siren, only in the middle of the night, its first line 6.45 s and its own wait after the start
+MEASURED rule 4, two a night (minutes 7 and 14): D1.m15 was said in 3 of the three nights; its first line started 7.20, 7.20, 8.20 s after the siren's start
+
+ ✓ |unit| tests/livesound.heldlines.test.ts (9 tests) 136941ms
+     ✓ seed 1987: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played  63021ms
+     ✓ seed 2: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played  29869ms
+     ✓ seed 3: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played  43987ms
+stdout | tests/men.rowswhole.test.ts > the rows whole: config.game.orderedRowsWhole > with the key true: Sal's ordered rows run whole, no order is dropped, the player's step is never held, and a row holds no step longer than its own length
+MEASURED key true, seed 2: 13 hands (key false 13), 97.5 s a hand between starts, mean (key false 88.5), last tick 73521 (67059); Sal's ordered actions with a built row 151, whole 151, the row longer than the engine's seconds in 140; rows that held a step 104, 134.2 s in all, the longest 2.8 s at Sal|deal the draw|0|63332; by seat {"Donnie":1937,"Sal":5414,"Vince":700}; orders that waited in his queue 3, 2.7 s in all, the longest 1.4 s; for the player 3, for a man none; dropped 0
+MEASURED key true, seed 3: 18 hands (key false 18), 99.7 s a hand between starts, mean (key false 89.1), last tick 108218 (96413); Sal's ordered actions with a built row 222, whole 222, the row longer than the engine's seconds in 204; rows that held a step 163, 214.5 s in all, the longest 2.97 s at Sal|deal the draw|0|45768; by seat {"Donnie":2896,"Sal":8334,"Vince":1638}; orders that waited in his queue 6, 5.7 s in all, the longest 1.33 s; for the player 6, for a man none; dropped 0
+MEASURED key true, seed 1987: 23 hands (key false 23), 92.6 s a hand between starts, mean (key false 82.6), last tick 127489 (113921); Sal's ordered actions with a built row 275, whole 275, the row longer than the engine's seconds in 253; rows that held a step 185, 239.2 s in all, the longest 3.05 s at Sal|deal the draw|0|48748; by seat {"Donnie":3180,"Sal":9779,"Vince":1390}; orders that waited in his queue 5, 3.4 s in all, the longest 1.07 s; for the player 5, for a man none; dropped 0
+
+ ❯ |unit| tests/men.rowswhole.test.ts (3 tests | 1 failed) 167449ms
+     ✓ the key is false today 2ms
+     × with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written 20618ms
+     ✓ with the key true: Sal's ordered rows run whole, no order is dropped, the player's step is never held, and a row holds no step longer than its own length  146828ms
+stdout | tests/talk-system.test.ts > a waiting moment that has gone stale (kit/11-TALK.md, section 4, rule 1; the lead's ruling B462) > a level 3 moment that has waited longer is dropped on the tick after TUNING.staleSeconds, with a note, and is not said late
+MEASURED E2.04 (6.13 s) ends at tick 2668; the bottle is picked up at 2368; E5.m01 is dropped at 2609, 4.02 s after it was raised
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: one every 24 s from second 30 > the nights are read
+MEASURED seed 2: 13 hands, last tick 65434; 45 siren(s); chained sha256 of world.game and world.talk 8185636cdce0f4cb…
+MEASURED   due at tick 1799, started at tick 3363 (held 26.1 s for a calm table), hand 1 (early); sound ends at 3974, the quiet ends at 3974 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 3974, started at tick 3975 (held 0 s for a calm table), hand 1 (early); sound ends at 4586, the quiet ends at 4586 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 1 (longest 3.8 s; D4.m01 dropped)
+MEASURED   due at tick 4679, started at tick 5199 (held 8.7 s for a calm table), hand 1 (early); sound ends at 5810, the quiet ends at 5810 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 6119, started at tick 6175 (held 0.9 s for a calm table), hand 1 (early); sound ends at 6786, the quiet ends at 6786 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 7559, started at tick 8272 (held 11.9 s for a calm table), hand 2 (early); sound ends at 8883, the quiet ends at 8883 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 8999, started at tick 9000 (held 0 s for a calm table), hand 2 (early); sound ends at 9611, the quiet ends at 9611 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 10439, started at tick 10627 (held 3.1 s for a calm table), hand 2 (early); sound ends at 11238, the quiet ends at 11238 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 11879, started at tick 11889 (held 0.2 s for a calm table), hand 2 (early); sound ends at 12500, the quiet ends at 12500 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 13319, started at tick 14483 (held 19.4 s for a calm table), hand 3 (early); sound ends at 15094, the quiet ends at 15094 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 15094, started at tick 15095 (held 0 s for a calm table), hand 3 (early); sound ends at 15706, the quiet ends at 15706 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 16199, started at tick 16262 (held 1.1 s for a calm table), hand 3 (early); sound ends at 16873, the quiet ends at 16873 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 17639, started at tick 17640 (held 0 s for a calm table), hand 3 (early); sound ends at 18251, the quiet ends at 18251 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 19079, started at tick 19257 (held 3 s for a calm table), hand 3 (early); sound ends at 19868, the quiet ends at 19868 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 20519, started at tick 20664 (held 2.4 s for a calm table), hand 4 (early); sound ends at 21275, the quiet ends at 21275 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 21959, started at tick 21960 (held 0 s for a calm table), hand 4 (early); sound ends at 22571, the quiet ends at 22571 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 23399, started at tick 23433 (held 0.6 s for a calm table), hand 4 (early); sound ends at 24044, the quiet ends at 24044 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 24839, started at tick 25527 (held 11.5 s for a calm table), hand 4 (early); sound ends at 26138, the quiet ends at 26138 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 26279, started at tick 30669 (held 73.2 s for a calm table), hand 6 (middle); sound ends at 31280, the quiet ends at 31473 (13.4 s); D1.m15 said: D1.164 Donnie at 7.2 s, D1.165 Sal at 10.8 s, D1.166 Vince at 12.2 s; starts of level 3 or 4 held: 0
+MEASURED   due at tick 31473, started at tick 36132 (held 77.7 s for a calm table), hand 7 (middle); sound ends at 36743, the quiet ends at 36743 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 36743, started at tick 36744 (held 0 s for a calm table), hand 7 (middle); sound ends at 37355, the quiet ends at 37355 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 37355, started at tick 37437 (held 1.4 s for a calm table), hand 7 (middle); sound ends at 38048, the quiet ends at 38048 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 38048, started at tick 38049 (held 0 s for a calm table), hand 7 (middle); sound ends at 38660, the quiet ends at 38660 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 38660, started at tick 38679 (held 0.3 s for a calm table), hand 7 (middle); sound ends at 39290, the quiet ends at 39290 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 39290, started at tick 39291 (held 0 s for a calm table), hand 7 (middle); sound ends at 39902, the quiet ends at 39902 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 39902, started at tick 39903 (held 0 s for a calm table), hand 7 (middle); sound ends at 40514, the quiet ends at 40514 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 40514, started at tick 40515 (held 0 s for a calm table), hand 8 (middle); sound ends at 41126, the quiet ends at 41126 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 41126, started at tick 41127 (held 0 s for a calm table), hand 8 (middle); sound ends at 41738, the quiet ends at 41738 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 41738, started at tick 41749 (held 0.2 s for a calm table), hand 8 (middle); sound ends at 42360, the quiet ends at 42360 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 42360, started at tick 42361 (held 0 s for a calm table), hand 8 (middle); sound ends at 42972, the quiet ends at 42972 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 43559, started at tick 43789 (held 3.8 s for a calm table), hand 8 (middle); sound ends at 44400, the quiet ends at 44400 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 44999, started at tick 53642 (held 144.1 s for a calm table), hand 11 (middle); sound ends at 54253, the quiet ends at 54253 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 54253, started at tick 54254 (held 0 s for a calm table), hand 11 (middle); sound ends at 54865, the quiet ends at 54865 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 54865, started at tick 54981 (held 1.9 s for a calm table), hand 11 (middle); sound ends at 55592, the quiet ends at 55592 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 55592, started at tick 55730 (held 2.3 s for a calm table), hand 11 (middle); sound ends at 56341, the quiet ends at 56341 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 56341, started at tick 56342 (held 0 s for a calm table), hand 11 (middle); sound ends at 56953, the quiet ends at 56953 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 56953, started at tick 57154 (held 3.4 s for a calm table), hand 11 (middle); sound ends at 57765, the quiet ends at 57765 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 57765, started at tick 57766 (held 0 s for a calm table), hand 12 (middle); sound ends at 58377, the quiet ends at 58377 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 58377, started at tick 58378 (held 0 s for a calm table), hand 12 (middle); sound ends at 58989, the quiet ends at 58989 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 58989, started at tick 60433 (held 24.1 s for a calm table), hand 12 (middle); sound ends at 61044, the quiet ends at 61044 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 61044, started at tick 61078 (held 0.6 s for a calm table), hand 12 (middle); sound ends at 61689, the quiet ends at 61689 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 61689, started at tick 61727 (held 0.6 s for a calm table), hand 12 (middle); sound ends at 62338, the quiet ends at 62338 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 62338, started at tick 62386 (held 0.8 s for a calm table), hand 12 (middle); sound ends at 62997, the quiet ends at 62997 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 62997, started at tick 63754 (held 12.6 s for a calm table), hand 12 (middle); sound ends at 64365, the quiet ends at 64365 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 64365, started at tick 64807 (held 7.4 s for a calm table), hand 13 (late); sound ends at 65418, the quiet ends at 65418 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 65418, started at tick 65419 (held 0 s for a calm table), hand 13 (late); sound ends at 66030, the quiet ends at the night's end (); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED seed 3: 18 hands, last tick 95469; 61 siren(s); chained sha256 of world.game and world.talk 52fd2d232bb3d396…
+MEASURED   due at tick 1799, started at tick 3363 (held 26.1 s for a calm table), hand 1 (early); sound ends at 3974, the quiet ends at 3974 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 3974, started at tick 3975 (held 0 s for a calm table), hand 1 (early); sound ends at 4586, the quiet ends at 4586 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 1 (longest 3.8 s; D4.m01 dropped)
+MEASURED   due at tick 4679, started at tick 4949 (held 4.5 s for a calm table), hand 1 (early); sound ends at 5560, the quiet ends at 5560 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 6119, started at tick 6230 (held 1.9 s for a calm table), hand 1 (early); sound ends at 6841, the quiet ends at 6841 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 7559, started at tick 7560 (held 0 s for a calm table), hand 2 (early); sound ends at 8171, the quiet ends at 8171 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 8999, started at tick 9050 (held 0.9 s for a calm table), hand 2 (early); sound ends at 9661, the quiet ends at 9661 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 10439, started at tick 11059 (held 10.3 s for a calm table), hand 2 (early); sound ends at 11670, the quiet ends at 11670 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 11879, started at tick 11882 (held 0.1 s for a calm table), hand 3 (early); sound ends at 12493, the quiet ends at 12493 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 13319, started at tick 13687 (held 6.1 s for a calm table), hand 3 (early); sound ends at 14298, the quiet ends at 14298 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 14759, started at tick 14863 (held 1.7 s for a calm table), hand 3 (early); sound ends at 15474, the quiet ends at 15474 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 16199, started at tick 16200 (held 0 s for a calm table), hand 4 (early); sound ends at 16811, the quiet ends at 16811 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 17639, started at tick 17753 (held 1.9 s for a calm table), hand 4 (early); sound ends at 18364, the quiet ends at 18364 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 19079, started at tick 19080 (held 0 s for a calm table), hand 4 (early); sound ends at 19691, the quiet ends at 19691 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 20519, started at tick 27438 (held 115.3 s for a calm table), hand 6 (middle); sound ends at 28049, the quiet ends at 28242 (13.4 s); D1.m15 said: D1.164 Donnie at 7.2 s, D1.165 Sal at 10.8 s, D1.166 Vince at 12.2 s; starts of level 3 or 4 held: 0
+MEASURED   due at tick 28242, started at tick 32122 (held 64.7 s for a calm table), hand 7 (middle); sound ends at 32733, the quiet ends at 32733 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 32733, started at tick 32734 (held 0 s for a calm table), hand 7 (middle); sound ends at 33345, the quiet ends at 33345 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 33345, started at tick 38565 (held 87 s for a calm table), hand 8 (middle); sound ends at 39176, the quiet ends at 39176 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 39176, started at tick 44728 (held 92.5 s for a calm table), hand 9 (middle); sound ends at 45339, the quiet ends at 45339 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 45339, started at tick 45340 (held 0 s for a calm table), hand 9 (middle); sound ends at 45951, the quiet ends at 45951 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 45951, started at tick 46229 (held 4.6 s for a calm table), hand 9 (middle); sound ends at 46840, the quiet ends at 46840 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 46840, started at tick 46880 (held 0.7 s for a calm table), hand 9 (middle); sound ends at 47491, the quiet ends at 47491 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 47491, started at tick 47526 (held 0.6 s for a calm table), hand 9 (middle); sound ends at 48137, the quiet ends at 48137 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 48137, started at tick 48946 (held 13.5 s for a calm table), hand 9 (middle); sound ends at 49557, the quiet ends at 49557 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 49557, started at tick 49558 (held 0 s for a calm table), hand 10 (middle); sound ends at 50169, the quiet ends at 50169 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 50169, started at tick 50170 (held 0 s for a calm table), hand 10 (middle); sound ends at 50781, the quiet ends at 50781 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 50781, started at tick 51873 (held 18.2 s for a calm table), hand 10 (middle); sound ends at 52484, the quiet ends at 52484 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 52484, started at tick 52531 (held 0.8 s for a calm table), hand 10 (middle); sound ends at 53142, the quiet ends at 53142 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 53142, started at tick 53143 (held 0 s for a calm table), hand 10 (middle); sound ends at 53754, the quiet ends at 53754 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 53754, started at tick 54213 (held 7.7 s for a calm table), hand 10 (middle); sound ends at 54824, the quiet ends at 54824 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 54824, started at tick 54825 (held 0 s for a calm table), hand 11 (middle); sound ends at 55436, the quiet ends at 55436 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 55436, started at tick 55437 (held 0 s for a calm table), hand 11 (middle); sound ends at 56048, the quiet ends at 56048 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 56048, started at tick 56212 (held 2.7 s for a calm table), hand 11 (middle); sound ends at 56823, the quiet ends at 56823 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 56823, started at tick 64702 (held 131.3 s for a calm table), hand 13 (late); sound ends at 65313, the quiet ends at 65313 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 65313, started at tick 70123 (held 80.2 s for a calm table), hand 14 (late); sound ends at 70734, the quiet ends at 70734 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 70734, started at tick 70735 (held 0 s for a calm table), hand 14 (late); sound ends at 71346, the quiet ends at 71346 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 71346, started at tick 71463 (held 2 s for a calm table), hand 14 (late); sound ends at 72074, the quiet ends at 72074 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 72074, started at tick 72075 (held 0 s for a calm table), hand 14 (late); sound ends at 72686, the quiet ends at 72686 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 72686, started at tick 72687 (held 0 s for a calm table), hand 14 (late); sound ends at 73298, the quiet ends at 73298 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 73298, started at tick 77022 (held 62.1 s for a calm table), hand 15 (late); sound ends at 77633, the quiet ends at 77633 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 77633, started at tick 77634 (held 0 s for a calm table), hand 15 (late); sound ends at 78245, the quiet ends at 78245 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 78245, started at tick 78246 (held 0 s for a calm table), hand 15 (late); sound ends at 78857, the quiet ends at 78857 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 78857, started at tick 78858 (held 0 s for a calm table), hand 15 (late); sound ends at 79469, the quiet ends at 79469 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 79469, started at tick 79738 (held 4.5 s for a calm table), hand 15 (late); sound ends at 80349, the quiet ends at 80349 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 80349, started at tick 80492 (held 2.4 s for a calm table), hand 15 (late); sound ends at 81103, the quiet ends at 81103 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 81103, started at tick 81513 (held 6.8 s for a calm table), hand 15 (late); sound ends at 82124, the quiet ends at 82124 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 82124, started at tick 82235 (held 1.9 s for a calm table), hand 15 (late); sound ends at 82846, the quiet ends at 82846 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 82846, started at tick 82847 (held 0 s for a calm table), hand 16 (late); sound ends at 83458, the quiet ends at 83458 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 83458, started at tick 83459 (held 0 s for a calm table), hand 16 (late); sound ends at 84070, the quiet ends at 84070 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 84070, started at tick 84105 (held 0.6 s for a calm table), hand 16 (late); sound ends at 84716, the quiet ends at 84716 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 84716, started at tick 84717 (held 0 s for a calm table), hand 16 (late); sound ends at 85328, the quiet ends at 85328 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 85328, started at tick 85505 (held 3 s for a calm table), hand 16 (late); sound ends at 86116, the quiet ends at 86116 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 86116, started at tick 86117 (held 0 s for a calm table), hand 17 (late); sound ends at 86728, the quiet ends at 86728 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 86728, started at tick 86834 (held 1.8 s for a calm table), hand 17 (late); sound ends at 87445, the quiet ends at 87445 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 87445, started at tick 87446 (held 0 s for a calm table), hand 17 (late); sound ends at 88057, the quiet ends at 88057 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 88057, started at tick 88124 (held 1.1 s for a calm table), hand 17 (late); sound ends at 88735, the quiet ends at 88735 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 88735, started at tick 88736 (held 0 s for a calm table), hand 17 (late); sound ends at 89347, the quiet ends at 89347 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 89347, started at tick 90808 (held 24.4 s for a calm table), hand 17 (late); sound ends at 91419, the quiet ends at 91419 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 91419, started at tick 91584 (held 2.8 s for a calm table), hand 17 (late); sound ends at 92195, the quiet ends at 92195 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 92195, started at tick 92781 (held 9.8 s for a calm table), hand 18 (late); sound ends at 93392, the quiet ends at 93392 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 93392, started at tick 93393 (held 0 s for a calm table), hand 18 (late); sound ends at 94004, the quiet ends at 94004 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 94004, started at tick 94012 (held 0.1 s for a calm table), hand 18 (late); sound ends at 94623, the quiet ends at 94623 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED seed 1987: 23 hands, last tick 114550; 72 siren(s); chained sha256 of world.game and world.talk 1f85c28e85b11646…
+MEASURED   due at tick 1799, started at tick 3363 (held 26.1 s for a calm table), hand 1 (early); sound ends at 3974, the quiet ends at 3974 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 3974, started at tick 3975 (held 0 s for a calm table), hand 1 (early); sound ends at 4586, the quiet ends at 4586 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 1 (longest 3.3 s; D4.m01 dropped)
+MEASURED   due at tick 4679, started at tick 4988 (held 5.2 s for a calm table), hand 1 (early); sound ends at 5599, the quiet ends at 5599 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 6119, started at tick 6175 (held 0.9 s for a calm table), hand 1 (early); sound ends at 6786, the quiet ends at 6786 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 7559, started at tick 7659 (held 1.7 s for a calm table), hand 1 (early); sound ends at 8270, the quiet ends at 8270 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 8999, started at tick 9000 (held 0 s for a calm table), hand 2 (early); sound ends at 9611, the quiet ends at 9611 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 10439, started at tick 10510 (held 1.2 s for a calm table), hand 2 (early); sound ends at 11121, the quiet ends at 11121 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 11879, started at tick 11880 (held 0 s for a calm table), hand 2 (early); sound ends at 12491, the quiet ends at 12491 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 13319, started at tick 18866 (held 92.5 s for a calm table), hand 4 (early); sound ends at 19477, the quiet ends at 19477 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 19477, started at tick 19478 (held 0 s for a calm table), hand 4 (early); sound ends at 20089, the quiet ends at 20089 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 20089, started at tick 20090 (held 0 s for a calm table), hand 4 (early); sound ends at 20701, the quiet ends at 20701 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 20701, started at tick 20925 (held 3.7 s for a calm table), hand 4 (early); sound ends at 21536, the quiet ends at 21536 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 21536, started at tick 21537 (held 0 s for a calm table), hand 4 (early); sound ends at 22148, the quiet ends at 22148 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 22148, started at tick 22180 (held 0.5 s for a calm table), hand 4 (early); sound ends at 22791, the quiet ends at 22791 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 22791, started at tick 22973 (held 3 s for a calm table), hand 4 (early); sound ends at 23584, the quiet ends at 23584 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 23584, started at tick 23585 (held 0 s for a calm table), hand 5 (middle); sound ends at 24196, the quiet ends at 24389 (13.4 s); D1.m15 said: D1.164 Donnie at 7.2 s, D1.165 Sal at 10.8 s, D1.166 Vince at 12.2 s; starts of level 3 or 4 held: 0
+MEASURED   due at tick 24839, started at tick 27854 (held 50.3 s for a calm table), hand 6 (middle); sound ends at 28465, the quiet ends at 28465 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 28465, started at tick 28466 (held 0 s for a calm table), hand 6 (middle); sound ends at 29077, the quiet ends at 29077 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 29077, started at tick 29349 (held 4.5 s for a calm table), hand 6 (middle); sound ends at 29960, the quiet ends at 29960 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 29960, started at tick 29961 (held 0 s for a calm table), hand 6 (middle); sound ends at 30572, the quiet ends at 30572 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 30599, started at tick 30600 (held 0 s for a calm table), hand 7 (middle); sound ends at 31211, the quiet ends at 31211 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 32039, started at tick 38220 (held 103 s for a calm table), hand 8 (middle); sound ends at 38831, the quiet ends at 38831 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 38831, started at tick 38832 (held 0 s for a calm table), hand 8 (middle); sound ends at 39443, the quiet ends at 39443 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 39443, started at tick 39609 (held 2.8 s for a calm table), hand 8 (middle); sound ends at 40220, the quiet ends at 40220 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 40220, started at tick 40311 (held 1.5 s for a calm table), hand 8 (middle); sound ends at 40922, the quiet ends at 40922 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 40922, started at tick 41177 (held 4.3 s for a calm table), hand 8 (middle); sound ends at 41788, the quiet ends at 41788 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 41788, started at tick 41789 (held 0 s for a calm table), hand 9 (middle); sound ends at 42400, the quiet ends at 42400 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 42400, started at tick 42401 (held 0 s for a calm table), hand 9 (middle); sound ends at 43012, the quiet ends at 43012 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 43012, started at tick 43013 (held 0 s for a calm table), hand 9 (middle); sound ends at 43624, the quiet ends at 43624 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 43624, started at tick 43652 (held 0.5 s for a calm table), hand 9 (middle); sound ends at 44263, the quiet ends at 44263 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 44999, started at tick 45744 (held 12.4 s for a calm table), hand 9 (middle); sound ends at 46355, the quiet ends at 46355 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 46439, started at tick 47795 (held 22.6 s for a calm table), hand 9 (middle); sound ends at 48406, the quiet ends at 48406 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 48406, started at tick 48407 (held 0 s for a calm table), hand 10 (middle); sound ends at 49018, the quiet ends at 49018 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 49319, started at tick 49462 (held 2.4 s for a calm table), hand 10 (middle); sound ends at 50073, the quiet ends at 50073 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 50759, started at tick 51149 (held 6.5 s for a calm table), hand 10 (middle); sound ends at 51760, the quiet ends at 51760 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 52199, started at tick 52416 (held 3.6 s for a calm table), hand 10 (middle); sound ends at 53027, the quiet ends at 53027 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 53639, started at tick 53640 (held 0 s for a calm table), hand 11 (middle); sound ends at 54251, the quiet ends at 54251 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 55079, started at tick 55080 (held 0 s for a calm table), hand 11 (middle); sound ends at 55691, the quiet ends at 55691 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 56519, started at tick 56555 (held 0.6 s for a calm table), hand 11 (middle); sound ends at 57166, the quiet ends at 57166 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 57959, started at tick 57960 (held 0 s for a calm table), hand 12 (middle); sound ends at 58571, the quiet ends at 58571 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 59399, started at tick 68825 (held 157.1 s for a calm table), hand 14 (late); sound ends at 69436, the quiet ends at 69436 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 69436, started at tick 69437 (held 0 s for a calm table), hand 14 (late); sound ends at 70048, the quiet ends at 70048 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 70048, started at tick 70072 (held 0.4 s for a calm table), hand 14 (late); sound ends at 70683, the quiet ends at 70683 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 70683, started at tick 70759 (held 1.3 s for a calm table), hand 14 (late); sound ends at 71370, the quiet ends at 71370 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 71370, started at tick 71371 (held 0 s for a calm table), hand 14 (late); sound ends at 71982, the quiet ends at 71982 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 71982, started at tick 71983 (held 0 s for a calm table), hand 14 (late); sound ends at 72594, the quiet ends at 72594 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 72594, started at tick 72715 (held 2 s for a calm table), hand 14 (late); sound ends at 73326, the quiet ends at 73326 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 73326, started at tick 73422 (held 1.6 s for a calm table), hand 14 (late); sound ends at 74033, the quiet ends at 74033 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 1 (longest 5.3 s; E8.m03 started after the quiet)
+MEASURED   due at tick 74033, started at tick 75307 (held 21.2 s for a calm table), hand 15 (late); sound ends at 75918, the quiet ends at 75918 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 75918, started at tick 75919 (held 0 s for a calm table), hand 15 (late); sound ends at 76530, the quiet ends at 76530 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 76530, started at tick 76724 (held 3.2 s for a calm table), hand 15 (late); sound ends at 77335, the quiet ends at 77335 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 77335, started at tick 77336 (held 0 s for a calm table), hand 15 (late); sound ends at 77947, the quiet ends at 77947 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 77947, started at tick 77950 (held 0.1 s for a calm table), hand 15 (late); sound ends at 78561, the quiet ends at 78561 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 78561, started at tick 79777 (held 20.3 s for a calm table), hand 15 (late); sound ends at 80388, the quiet ends at 80388 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 80388, started at tick 80802 (held 6.9 s for a calm table), hand 15 (late); sound ends at 81413, the quiet ends at 81413 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 81413, started at tick 81414 (held 0 s for a calm table), hand 16 (late); sound ends at 82025, the quiet ends at 82025 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 82439, started at tick 85139 (held 45 s for a calm table), hand 17 (late); sound ends at 85750, the quiet ends at 85750 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 85750, started at tick 85751 (held 0 s for a calm table), hand 17 (late); sound ends at 86362, the quiet ends at 86362 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 86362, started at tick 86442 (held 1.3 s for a calm table), hand 17 (late); sound ends at 87053, the quiet ends at 87053 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 87053, started at tick 87185 (held 2.2 s for a calm table), hand 17 (late); sound ends at 87796, the quiet ends at 87796 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 88199, started at tick 88438 (held 4 s for a calm table), hand 17 (late); sound ends at 89049, the quiet ends at 89049 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 89639, started at tick 89655 (held 0.3 s for a calm table), hand 18 (late); sound ends at 90266, the quiet ends at 90266 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 91079, started at tick 91174 (held 1.6 s for a calm table), hand 18 (late); sound ends at 91785, the quiet ends at 91785 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 92519, started at tick 93302 (held 13.1 s for a calm table), hand 19 (late); sound ends at 93913, the quiet ends at 93913 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 93959, started at tick 93960 (held 0 s for a calm table), hand 19 (late); sound ends at 94571, the quiet ends at 94571 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 95399, started at tick 95476 (held 1.3 s for a calm table), hand 19 (late); sound ends at 96087, the quiet ends at 96087 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 96839, started at tick 96857 (held 0.3 s for a calm table), hand 19 (late); sound ends at 97468, the quiet ends at 97468 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 98279, started at tick 98280 (held 0 s for a calm table), hand 20 (late); sound ends at 98891, the quiet ends at 98891 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 99719, started at tick 99731 (held 0.2 s for a calm table), hand 20 (late); sound ends at 100342, the quiet ends at 100342 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 101159, started at tick 101209 (held 0.8 s for a calm table), hand 20 (late); sound ends at 101820, the quiet ends at 101820 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 102599, started at tick 105585 (held 49.8 s for a calm table), hand 22 (late); sound ends at 106196, the quiet ends at 106196 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 106196, started at tick 106197 (held 0 s for a calm table), hand 22 (late); sound ends at 106808, the quiet ends at 106808 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: one every 24 s from second 30 > 1. no line of level 3 or 4 but D1.m15's starts inside a quiet
+MEASURED rule 1, one every 24 s from second 30: 178 quiets over the three nights; 470 lines started inside one, every one of level 1 or 2 or D1.m15's own; 4 starts of level 3 or 4 were held, the longest 5.3 s
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: one every 24 s from second 30 > 2. no line is cut by a siren: none is being said on the tick one starts
+MEASURED rule 2, one every 24 s from second 30: 178 sirens started over the three nights; lines being said on the tick of a start 0; lines cut on that tick 0
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: one every 24 s from second 30 > 3. no hand has two exchanges (D1.m15 is its hand's one)
+MEASURED rule 3, one every 24 s from second 30: 54 hands over the three nights; 21 have an exchange or story that started in them, each exactly one
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: one every 24 s from second 30 > 4. D1.m15 is said at most once a night, never without a siren, only in the middle of the night, its first line 6.45 s and its own wait after the start
+MEASURED rule 4, one every 24 s from second 30: D1.m15 was said in 3 of the three nights; its first line started 7.20, 7.20, 7.20 s after the siren's start
+
+ ✓ |unit| tests/talk-system.test.ts (26 tests) 45732ms
+     ✓ a night in the engine with this system is the night on paper, line for line, and world.talk holds it tick by tick  17797ms
+     ✓ the same seed gives the same world twice, tick for tick  3765ms
+     ✓ a line with a voice file lasts the file's length, and a line with none lasts its silent length, in the engine's answers and in world.talk  2052ms
+     ✓ a story or exchange with a line that is not loaded is passed over for one that is whole  647ms
+     ✓ a lineReady that always answers true changes nothing: the same talk, word for word and draw for draw  382ms
+     ✓ a take is the same with and without a lineReady that always answers true, and in a capture the question is never asked  13127ms
+     ✓ through the system: the line is in world.talk on the tick it is asked for, with its sound row, its caption and the man's acting  7822ms
+stdout | tests/men.linewait.test.ts > the men's faces take a spoken row up at once (B2279 (2)) > three nights, the list read: no play of a man's waits more than 1 tick for his face, and his body's changes stay on his puppet steps
+MEASURED seed 2 (night.first, THE LIST READ (772 items, from public/audio/manifest.json on), 71492 ticks: 398 plays of the three men named by the man's state; ticks a play stood in the world's talk with his state not naming it: 1 ticks: 398; the longest 1 (Donnie, row E1.01, begun on tick 0, in the talk from tick 1, named by his state on tick 2); the tick his state names it less the play's start tick: 2 ticks: 398; plays gone from the talk before his state named them: 0
+MEASURED seed 1987 (night.first, THE LIST READ (772 items, from public/audio/manifest.json on), 121180 ticks: 661 plays of the three men named by the man's state; ticks a play stood in the world's talk with his state not naming it: 1 ticks: 661; the longest 1 (Donnie, row E1.01, begun on tick 0, in the talk from tick 1, named by his state on tick 2); the tick his state names it less the play's start tick: 2 ticks: 661; plays gone from the talk before his state named them: 0
+MEASURED seed 3 (night.first, THE LIST READ (772 items, from public/audio/manifest.json on), 101814 ticks: 544 plays of the three men named by the man's state; ticks a play stood in the world's talk with his state not naming it: 1 ticks: 544; the longest 1 (Donnie, row E1.01, begun on tick 0, in the talk from tick 1, named by his state on tick 2); the tick his state names it less the play's start tick: 2 ticks: 544; plays gone from the talk before his state named them: 0
+
+stdout | tests/men.linewait.test.ts > the men's faces take a spoken row up at once (B2279 (2)) > drawn, seed 2, the rough files: from the tick his face's row names a play, each man's drawn face shows that play on every tick the face player says it for his face's row (its rule on the join's line: the faces' e78fbe5e, a play from its own first tick), on no other, and first no later than 3 ticks after the play's first tick (12 plays a man)
+MEASURED seed 2 (night.first, the list read), to tick 10873, the rough files: plays read Sal 12, Vince 12, Donnie 12; of them taken up for his face before his body's puppet step Sal 11, Vince 12, Donnie 8; the tick the handed world names the play less its start tick: 2 ticks: 36; the tick his DRAWN face first shows the play less its start tick: 2 ticks: 36 (what lies between the two is the face player's own, src/faces/line.ts, a face step of 4 ticks: not this file's bar, printed for the lead); faults 0; first shown more than 3 ticks after the play's first tick: 0
+
+ ✓ |unit| tests/men.linewait.test.ts (2 tests) 85329ms
+     ✓ three nights, the list read: no play of a man's waits more than 1 tick for his face, and his body's changes stay on his puppet steps  82549ms
+     ✓ drawn, seed 2, the rough files: from the tick his face's row names a play, each man's drawn face shows that play on every tick the face player says it for his face's row (its rule on the join's line: the faces' e78fbe5e, a play from its own first tick), on no other, and first no later than 3 ticks after the play's first tick (12 plays a man)  2778ms
+stdout | tests/talk.startreading.test.ts > the night's first row is read once more on the night's first step (B2286 (3)) > the row's own two lengths differ, so the rows below can tell them apart
+MEASURED E1.01: the file's length 239 ticks, the silent length 240 ticks
+
+ ❯ |unit| tests/talk.siren.test.ts (15 tests | 4 failed) 228575ms
+     ✓ the shipped list gives the siren's span, and the script's D1.m15 is the three lines of 014 3ms
+     × a night in which no siren is due is the night as it stands: the chained sha256 of world.game and world.talk of seeds 2, 3 and 1987 21384ms
+     × the game alone: the chained sha256 of world.game of the same three nights, apart from the talk (B3923 (1)) 18214ms
+     × the nights as the game plays them, with the room's own street on and no siren given here: the pinned readings of seeds 2, 3 and 1987 15971ms
+       ✓ the nights are read  77886ms
+       ✓ 1. no line of level 3 or 4 but D1.m15's starts inside a quiet 2ms
+       ✓ 2. no line is cut by a siren: none is being said on the tick one starts 1ms
+       ✓ 3. no hand has two exchanges (D1.m15 is its hand's one) 4ms
+       ✓ 4. D1.m15 is said at most once a night, never without a siren, only in the middle of the night, its first line 6.45 s and its own wait after the start 2ms
+       ✓ the nights are read  77388ms
+       ✓ 1. no line of level 3 or 4 but D1.m15's starts inside a quiet 4ms
+       ✓ 2. no line is cut by a siren: none is being said on the tick one starts 10ms
+       ✓ 3. no hand has two exchanges (D1.m15 is its hand's one) 2ms
+       ✓ 4. D1.m15 is said at most once a night, never without a siren, only in the middle of the night, its first line 6.45 s and its own wait after the start 3ms
+     × with no sounding span from the sound, a siren that is due does not start, and nothing of D1.m15 is said 17698ms
+ ✓ |unit| tests/livesound.listread.test.ts (5 tests) 23926ms
+     ✓ seed 2: the list read ends in tick 71,492 with 2,061 sound rows; silent lengths in tick 67,059 with 1,989; each says which in its first line and in its kept take, under two names  23505ms
+stdout | tests/talk.startreading.test.ts > the night's first row is read once more on the night's first step (B2286 (3)) > seed 2: the page's order gives the night whose files were in from the making, word for word, world.talk and world.game (the whole night)
+MEASURED seed 2: the page's order and files in from the making are the same world.talk and world.game through tick 71500; 398 rows said; night over true
+
+ ✓ |unit| tests/sound.platenight.test.ts (12 tests) 47086ms
+     ✓ the list is read and the night begins  555ms
+     ✓ ticks 0 to 19999, or to the night's end  5781ms
+     ✓ ticks 20000 to 39999, or to the night's end  4614ms
+     ✓ ticks 40000 to 59999, or to the night's end  5613ms
+     ✓ ticks 60000 to 79999, or to the night's end  6817ms
+     ✓ ticks 80000 to 99999, or to the night's end  5447ms
+     ✓ ticks 100000 to 119999, or to the night's end  478ms
+     ✓ the night is over, and no plate goes before its row's last sounding by more than the give  17773ms
+stdout | tests/talk.startreading.test.ts > the night's first row is read once more on the night's first step (B2286 (3)) > seed 3: the page's order gives the night whose files were in from the making, word for word, world.talk and world.game (the first 12000 ticks)
+MEASURED seed 3: the page's order and files in from the making are the same world.talk and world.game through tick 12000; 62 rows said; night over false
+
+stdout | tests/talk.startreading.test.ts > the night's first row is read once more on the night's first step (B2286 (3)) > seed 1987: the page's order gives the night whose files were in from the making, word for word, world.talk and world.game (the first 12000 ticks)
+MEASURED seed 1987: the page's order and files in from the making are the same world.talk and world.game through tick 12000; 61 rows said; night over false
+
+stdout | tests/talk.startreading.test.ts > the night's first row is read once more on the night's first step (B2286 (3)) > a later night (one night played before): whatever the talk starts while the night is made is read once more too, and the night is the one whose files were in from the making
+MEASURED seed 2, a second night: rows begun while the night was made: none; the same as files in from the making through tick 6001
+MEASURED seed 3, a second night: rows begun while the night was made: none; the same as files in from the making through tick 6001
+MEASURED seed 1987, a second night: rows begun while the night was made: none; the same as files in from the making through tick 6001
+
+stdout | tests/talk.startreading.test.ts > the reading is of the row's own name (B2286 (5)) > no wordless row plays its sound_id in place of its own name: 0 of the wordless rows
+MEASURED wordless rows 59: 37 with a file of their own, 0 that would play their sound_id's file, 22 with no file
+
+ ✓ |unit| tests/talk.startreading.test.ts (11 tests) 50838ms
+     ✓ seed 2, the page's order (night made with no file in, every file in, first tick): E1.01 is not stamped, its play row is not marked, its length is the file's  697ms
+     ✓ seed 2: the page's order gives the night whose files were in from the making, word for word, world.talk and world.game (the whole night)  34463ms
+     ✓ seed 3: the page's order gives the night whose files were in from the making, word for word, world.talk and world.game (the first 12000 ticks)  4297ms
+     ✓ seed 1987: the page's order gives the night whose files were in from the making, word for word, world.talk and world.game (the first 12000 ticks)  4048ms
+     ✓ a later night (one night played before): whatever the talk starts while the night is made is read once more too, and the night is the one whose files were in from the making  7069ms
+ ✓ |unit| tests/sound.laugh.test.ts (25 tests) 34357ms
+     ✓ the plan on paper needs no key, makes no call and writes nothing  1104ms
+     ✓ the syllables: tops nearer than the lead's 0.16 s are one syllable; numbers only, no verdict  542ms
+     ✓ the floor of silence, 40 dB under the file's loudest slice, is named in the code as the sound owner's; numbers only, no verdict  6417ms
+     ✓ the eight files read as sent to the lead on Dec 5, 2026, 10:23 AM MT, the first two (the longest), and the written reading holds the same numbers  11800ms
+     ✓ the eight files read as sent: the other six, by the same reading and held to the same written file  14408ms
+ ✓ |unit| tests/sound.noword.test.ts (31 tests) 30447ms
+     ✓ the list on this branch: Donnie's five, then Sal's three that have no sound under another id, each a wordless sound of the script, read without a fault  357ms
+     ✓ the rows the check names that stand on the lead's word: D1.r03, measured from its cut, named by (d), not cut  388ms
+     ✓ every kept row of the list that goes first is not named by the four lines, as its cut measures now  3782ms
+     ✓ versions A, B and C, measured again from the files made for Brandon's ear, read as the numbers printed beside every take  473ms
+     ✓ every row with no word that has a cut carries them, in its record and in the copy beside its file in each set  5162ms
+     ✓ every row the list of rows not kept names has no file and no cut, and the plan holds a scene left with only such rows  486ms
+     ✓ red on three takes on record that are no hum, each a kept cut of one burst  2567ms
+     ✓ three held notes or more, no word, no long silence, inside the row's length: no line names it  6445ms
+     ✓ each line of the rule names its own miss  7402ms
+     ✓ a tone reads over the bar, noise with no pitch reads under it, and silence reads no frame that sounds  1452ms
+     ✓ the rows the lead took out by name are out of the list of files, each with its cut kept and a wav for Brandon's ear; F1.17 reads over the bar and the cue D2.r04 under it  1568ms
+ ✓ |unit| tests/livesound.engine.test.ts (14 tests) 16250ms
+     ✓ gives the same log for the same night, twice over, and in live play as in capture  4616ms
+     ✓ gives the same log whether the ticks ran one at a time or in groups  1585ms
+     ✓ holds every line and every sound of the game that the stand-in's log held, on the same tick  1344ms
+     ✓ played live on a made-up audio context, leaves the night's log and state as they were  3706ms
+     ✓ gives the same log twice, and in live play as in capture  3268ms
+     ✓ holds the same sounds on the same ticks from the same places where the room writes none of them  1705ms
+ ✓ |unit| tests/sound.restloop.test.ts (8 tests) 19293ms
+     ✓ two units down the order: each its plan, its call, its ledger row and its measuring; the loop stops at the calls asked for and at the mark of credits given  5329ms
+     ✓ the mark read before the call: a unit whose planned charge would carry the job past the mark is not begun (B997 (3))  2648ms
+     ✓ the guard refuses a unit that is not the order's next, on paper and at the call, and writes no row  1232ms
+     ✓ a charge more than 10 in 100 over the plan stops the loop at once, and the guard then refuses every later call (B514)  6344ms
+     ✓ the stop at the ceiling: with one credit of the job left no unit fits, no call is made and no row is written  1516ms
+     ✓ a dry loop with no made-up answer for the order's next unit stops before anything, and a real loop refuses to start without the saved credential's handle  378ms
+     ✓ a one-word take that holds its word twice is a miss at its measuring, though the hearings' rule alone passes it (B559 (3))  1751ms
+ ✓ |unit| tests/livesound.looprows.test.ts (126 tests) 26844ms
+     ✓ buy.card: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  980ms
+     ✓ buy.short: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  799ms
+     ✓ buy.again: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  386ms
+     ✓ buy.ball: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  339ms
+     ✓ use.flare.strike: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  525ms
+     ✓ use.clippers.newhair.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  326ms
+     ✓ use.tonic.grow.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  354ms
+     ✓ use.tonic.grow.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  354ms
+     ✓ use.tonic.shuffle: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  2927ms
+stdout | tests/talk.mouth-drawn.test.ts > bar (b): mouth opening on the drawn rough heads against the sound's words (B1298 (3)) > review.hand (seed 27): every detected word start in [-187, +147] ms and end in [-147, +187] ms
+MEASURED B1298(3) review.hand: 23 rows, 87 words, starts 79 (-140..141 ms), ends 71 (-137..123 ms), failures 0
+
+stdout | tests/talk.mouth-drawn.test.ts > bar (b): mouth opening on the drawn rough heads against the sound's words (B1298 (3)) > peanut.in_glass (night.later seed 1987): every detected word start in [-187, +147] ms and end in [-147, +187] ms
+MEASURED B1298(3) peanut.in_glass: 9 rows, 53 words, starts 53 (-137..140 ms), ends 45 (-112..143 ms), failures 0
+
+ ✓ |unit| tests/talk.mouth-drawn.test.ts (2 tests) 39299ms
+     ✓ review.hand (seed 27): every detected word start in [-187, +147] ms and end in [-147, +187] ms  35990ms
+     ✓ peanut.in_glass (night.later seed 1987): every detected word start in [-187, +147] ms and end in [-147, +187] ms  3273ms
+ ✓ |unit| tests/sound.band.test.ts (8 tests) 13555ms
+     ✓ the number after the band is the mixer's own `lufsAfterBand` of the same file, to the last digit shown, for both bands  399ms
+     ✓ at ship a row through a band gets the number on every set's file, and a row through none gets none  350ms
+     ✓ the list's number is the shipped file's: measured again here on the first set's file, it is the same  12350ms
+ ✓ |unit| tests/sound.ship.test.ts (16 tests) 17809ms
+     ✓ a sound of one piece: both sets decode, hold the source's length and sound where it does  899ms
+     ✓ a row of several pieces: each piece's file is read back against its own cut of the source  1569ms
+     ✓ a take whose checks did not pass ships nothing (the lead, Dec 2, 2026, 1:31 AM MT)  714ms
+     ✓ a row bought one event a call: no row ships with fewer pieces than it keeps; its pieces ship within 1 dB of each other, each with its length and brightness (M15)  2110ms
+     ✓ a loop: the file that ships, wrapped or not, is read back against what it should hold  1072ms
+     ✓ a loop whose whole take fails only its two ends ships the stretch that passes, crossfaded, proven on both files, and is named to listen to first (kit/addenda/008, section 3.3)  2246ms
+     ✓ a voice cut: both sets are read back against the cut  831ms
+     ✓ a take that is turned down: the source is its cut in a folder named cuts, of the piece's length, at the level that ships  2164ms
+     ✓ a row of several pieces: one cut a piece, named <row>.piece<N>.wav, each with its two fades and of its piece's length  3346ms
+     ✓ a loop: the cut is the loop alone, of the loop's length, and a row shipped again leaves no cut of an earlier run behind  1618ms
+     ✓ a line: the cut under audio/voice/cuts is the source while it ships at its own level  757ms
+ ✓ |unit| tests/sound.restbuy.test.ts (7 tests) 14112ms
+     ✓ a real call is refused outside the saved credential's wrapper, and the ledger is not written  406ms
+     ✓ a unit that is not among the lines without a voice is refused on paper too  622ms
+     ✓ --rest stands alone: no piece, no line, no note beside it  1800ms
+     ✓ --b4173 on paper: each row of the list is read with its first string under that ruling's guard, with --miss its second; a row off the list is refused; nothing is written  11002ms
+ ✓ |unit| tests/sound.slivers.test.ts (8 tests) 10805ms
+     ✓ no shipped piece of kind one turns: each still passes, whole or with its stray ticks trimmed (the one that ships as a cut is read on its cut)  10094ms
+stdout | tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > C6.09: with --shipped the mixer's input is the shipped opus file as decoded, its sample peak within 0.1 dB of the list's
+B2933 (3), MEASURED: C6.09 shipped opus as decoded: sample peak -5.138 dB, the list's -5.1 dB, apart -0.038 dB; 2.310 s (the list's 2.31 s)
+
+stdout | tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > H2.07: with --shipped the mixer's input is the shipped opus file as decoded, its sample peak within 0.1 dB of the list's
+B2933 (3), MEASURED: H2.07 shipped opus as decoded: sample peak -1.195 dB, the list's -1.2 dB, apart 0.005 dB; 3.980 s (the list's 3.98 s)
+
+stdout | tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > D3.23: with --shipped the mixer's input is the shipped opus file as decoded, its sample peak within 0.1 dB of the list's
+B2933 (3), MEASURED: D3.23 shipped opus as decoded: sample peak -2.454 dB, the list's -2.5 dB, apart 0.046 dB; 2.770 s (the list's 2.77 s)
+
+stdout | tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > D2.r04: with --shipped the mixer's input is the shipped opus file as decoded, its sample peak within 0.1 dB of the list's
+B2933 (3), MEASURED: D2.r04 shipped opus as decoded: sample peak -11.415 dB, the list's -11.4 dB, apart -0.015 dB; 0.740 s (the list's 0.74 s)
+
+stdout | tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > H2.05: with --shipped the mixer's input is the shipped opus file as decoded, its sample peak within 0.1 dB of the list's
+B2933 (3), MEASURED: H2.05 shipped opus as decoded: sample peak -2.073 dB, the list's -2.1 dB, apart 0.027 dB; 2.090 s (the list's 2.09 s)
+
+ ✓ |unit| tests/sound.roads.test.ts (19 tests) 10415ms
+     ✓ read alone it writes nothing and says what the buyer types  597ms
+     ✓ --none with no reason is refused and writes nothing  620ms
+     ✓ --none with its reason: the ledger says no cut passes, the remake is due first in the order, and the guard lets it through; no money moves  751ms
+     ✓ run again: nothing more is written  563ms
+     ✓ read alone it names the trimmed sound and the road, and writes nothing  1099ms
+     ✓ where the first road is open by the measure, --none is refused without the blind descriptions  538ms
+     ✓ the hole is over 1.5 s: --none makes the remake due, though the ledger said the checks passed  613ms
+     ✓ the hole is 1.2 s and the description fails: --none with the descriptions makes the remake due and keeps their words  812ms
+     ✓ a late tick on a row whose words name no late sound (coins.break, M47): the trim stands and no remake comes due  1094ms
+     ✓ a take that passes whole, a loop, a row that is not there and a take that is not there are refused  3026ms
+     ✓ a remake that passed only with a named late sound trimmed away: marked so, the take is failed and no second remake is due  561ms
+stdout | tests/talk.madeplayer.test.ts > a made player moves on each tick of a story's wait (kit/02-SUBJECT.md, Donnie; kit/11-TALK.md, section 3; the lead's B1990 and B2027) > seed 17: the move laid on each of the 19 ticks; no story begins while Donnie is bluffing
+MEASURED seed 17: D2.m01 set off at tick 116029 (the seed's own night begins it 14 ticks later); per k (begun at / stale at / not played at / Donnie's move at, b = left bluffing): 0: -/241/-/293b  1: -/241/-/293b  2: -/241/-/293b  3: -/241/-/294b  4: -/241/-/295b  5: -/241/-/296b  6: -/241/-/297b  7: -/241/-/298b  8: -/241/-/299b  9: -/241/-/300b  10: -/241/-/301b  11: -/241/-/302b  12: -/241/-/303b  13: -/241/-/304b  14: 14/-/-/1168b  15: 14/-/-/1168b  16: 14/-/-/1168b  17: 14/-/-/1168b  18: 14/-/-/1168b; least gap from the end of the story's wait to Donnie's move 52 ticks
+
+stdout | tests/talk.madeplayer.test.ts > a made player moves on each tick of a story's wait (kit/02-SUBJECT.md, Donnie; kit/11-TALK.md, section 3; the lead's B1990 and B2027) > seed 67: the move laid on each of the 19 ticks; no story begins while Donnie is bluffing
+MEASURED seed 67: D2.m02 set off at tick 108437 (the seed's own night begins it 14 ticks later); per k (begun at / stale at / not played at / Donnie's move at, b = left bluffing): 0: -/241/-/293b  1: -/241/-/293b  2: -/241/-/293b  3: -/241/-/294b  4: -/241/-/295b  5: -/241/-/296b  6: -/241/-/297b  7: -/241/-/298b  8: -/241/-/299b  9: -/241/-/300b  10: -/241/-/301b  11: -/241/-/302b  12: -/241/-/303b  13: -/241/-/304b  14: 14/-/-/605b  15: 14/-/-/605b  16: 14/-/-/605b  17: 14/-/-/605b  18: 14/-/-/605b; least gap from the end of the story's wait to Donnie's move 52 ticks
+
+stdout | tests/talk.madeplayer.test.ts > a made player moves on each tick of a story's wait (kit/02-SUBJECT.md, Donnie; kit/11-TALK.md, section 3; the lead's B1990 and B2027) > seed 124: the move laid on each of the 19 ticks; no story begins while Donnie is bluffing
+MEASURED seed 124: D2.m02 set off at tick 71557 (the seed's own night begins it 14 ticks later); per k (begun at / stale at / not played at / Donnie's move at, b = left bluffing): 0: -/241/-/293b  1: -/241/-/293b  2: -/241/-/293b  3: -/241/-/294b  4: -/241/-/295b  5: -/241/-/296b  6: -/241/-/297b  7: -/241/-/298b  8: -/241/-/299b  9: -/241/-/300b  10: -/241/-/301b  11: -/241/-/302b  12: -/241/-/303b  13: -/241/-/304b  14: 14/-/-/668b  15: 14/-/-/668b  16: 14/-/-/668b  17: 14/-/-/668b  18: 14/-/-/668b; least gap from the end of the story's wait to Donnie's move 52 ticks
+
+stdout | tests/talk.madeplayer.test.ts > a made player moves on each tick of a story's wait (kit/02-SUBJECT.md, Donnie; kit/11-TALK.md, section 3; the lead's B1990 and B2027) > the three seeds together, per tick of the wait
+MEASURED seeds 17, 67, 124, 57 made nights:
+k 0: begun inside the wait 0, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 3, dropped as not played 0
+k 1: begun inside the wait 0, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 3, dropped as not played 0
+k 2: begun inside the wait 0, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 3, dropped as not played 0
+k 3: begun inside the wait 0, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 3, dropped as not played 0
+k 4: begun inside the wait 0, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 3, dropped as not played 0
+k 5: begun inside the wait 0, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 3, dropped as not played 0
+k 6: begun inside the wait 0, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 3, dropped as not played 0
+k 7: begun inside the wait 0, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 3, dropped as not played 0
+k 8: begun inside the wait 0, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 3, dropped as not played 0
+k 9: begun inside the wait 0, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 3, dropped as not played 0
+k 10: begun inside the wait 0, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 3, dropped as not played 0
+k 11: begun inside the wait 0, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 3, dropped as not played 0
+k 12: begun inside the wait 0, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 3, dropped as not played 0
+k 13: begun inside the wait 0, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 3, dropped as not played 0
+k 14: begun inside the wait 3, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 0, dropped as not played 0
+k 15: begun inside the wait 3, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 0, dropped as not played 0
+k 16: begun inside the wait 3, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 0, dropped as not played 0
+k 17: begun inside the wait 3, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 0, dropped as not played 0
+k 18: begun inside the wait 3, begun later 0, begun after Donnie's own move 0, begun untrue 0, dropped stale 0, dropped as not played 0
+runs in which Donnie's move left him bluffing 57; of them with the story still waiting unbegun (the dropped-story path needed) 0
+
+ ✓ |unit| tests/talk.madeplayer.test.ts (4 tests) 9762ms
+     ✓ seed 17: the move laid on each of the 19 ticks; no story begins while Donnie is bluffing  3927ms
+     ✓ seed 67: the move laid on each of the 19 ticks; no story begins while Donnie is bluffing  3411ms
+     ✓ seed 124: the move laid on each of the 19 ticks; no story begins while Donnie is bluffing  2421ms
+ ✓ |unit| tests/sound.businessmark.test.ts (3 tests) 6181ms
+     ✓ the table names the drumming's six knocks with the lead's six levels (B4285 (3)), and its id is on the list: a night gains one tap on each knock at Donnie's seat, each at its level, and no other row moves  4025ms
+     ✓ with a row that is on the list: one start on the tick of each knock, at the man's seat, each at its own level by the fixed list  2152ms
+ ✓ |unit| tests/sound.mix-shipped.test.ts (15 tests) 11922ms
+     ✓ a mix of a take says which files it was mixed from, and each sound's record names the file  945ms
+     ✓ a piece of music is read from the shipped file on both roads (Decision B64)  1881ms
+     ✓ the levels' count measures, in its record's file block, the file the mix read (D2.r04, both roads)  8147ms
+ ✓ |unit| tests/livesound.dealhand.test.ts (1 test) 8556ms
+     ✓ as many sounds of cards.deal as cards dealt and drawn, one a card, at its place, none before it leaves, none the piece of the card before  8555ms
+ ✓ |unit| tests/sound.notebuy.test.ts (24 tests) 8500ms
+     ✓ a piece Brandon did not name is refused, and nothing is written  2253ms
+     ✓ a take that misses the marks: exit 3, the ledger says which, and only the one remake is let through  2928ms
+     ✓ a take that passes: exit 0; the prompt sent is the row's own as written; planned by the ledger's price; the record holds the marks and the take's own level  805ms
+     ✓ the watch's piece is asked for 0.5 s and planned at 6  823ms
+     ✓ only the piece of the laugh is open on the note, as two rows, never one line of it and never a second cut  1529ms
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 1: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 1: 17 hands, last tick 95915; entries begun 534 (lines 531), 110 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: donnie_not_bluffing 12, draw=opens 17, draw=your_turn 9, not_first_answer_tonight 1, phase=early 9, phase=late 2, phase=middle 3, round=after_draw 1, round=before_draw 1, swap=1 9, swap=2 6, swap=3 38, teller=Donnie 1, vince_has_won_tonight 1. BESIDE, not bound: begun inside another entry 2, with a need 1, with a need untrue 0
+
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 2: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 2: 13 hands, last tick 67058; entries begun 384 (lines 382), 78 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: caller=Sal 1, donnie_mustache=whole 5, draw=opens 12, draw=your_turn 8, phase=early 13, phase=middle 3, round=before_draw 1, swap=0 1, swap=1 8, swap=2 1, swap=3 29, vince_has_won_tonight 1. BESIDE, not bound: begun inside another entry 1, with a need 0, with a need untrue 0
+
+ ✓ |unit| tests/livesound.radiofirst.test.ts (4 tests) 4917ms
+     ✓ starts at the room's own place in the piece, inside its file's length by the list, for 201 seeds  1921ms
+     ✓ starts every later piece of the night at its first sample  2981ms
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 3: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 3: 18 hands, last tick 96412; entries begun 521 (lines 520), 127 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: donnie_not_bluffing 25, draw=opens 18, draw=your_turn 11, last_bet_by=Donnie 1, not_first_answer_tonight 1, phase=late 3, phase=middle 3, round=before_draw 1, swap=1 7, swap=2 4, swap=3 51, teller=Donnie 1, vince_has_won_tonight 1. BESIDE, not bound: begun inside another entry 2, with a need 2, with a need untrue 0
+
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 4: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 4: 24 hands, last tick 128837; entries begun 731 (lines 728), 173 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: caller=Sal 1, donnie_not_bluffing 25, draw=opens 24, draw=your_turn 18, last_bet_by=Donnie 1, not_first_answer_tonight 1, phase=early 12, phase=late 3, phase=middle 3, round=before_draw 1, swap=1 14, swap=2 3, swap=3 63, teller=Donnie 1, tie=high_card 1, vince_has_won_tonight 1, you_hold=one_pair 1. BESIDE, not bound: begun inside another entry 3, with a need 2, with a need untrue 0
+
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 5: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 5: 18 hands, last tick 93254; entries begun 553 (lines 551), 128 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: before_story=D2.m04 3, donnie_not_bluffing 13, draw=opens 18, draw=your_turn 12, not_first_answer_tonight 1, phase=early 6, phase=late 4, phase=middle 4, swap=1 10, swap=2 4, swap=3 47, teller=Donnie 1, tie=high_card 1, vince_has_won_tonight 2, vince_saw=weak 1, you_hold=less_than_pair 1. BESIDE, not bound: begun inside another entry 1, with a need 1, with a need untrue 0
+
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 6: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 6: 19 hands, last tick 97210; entries begun 559 (lines 557), 118 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: donnie_not_bluffing 13, draw=opens 19, draw=your_turn 13, last_bet_by=Donnie 1, not_first_answer_tonight 1, phase=early 4, phase=late 4, phase=middle 3, swap=1 12, swap=2 3, swap=3 43, vince_has_won_tonight 2. BESIDE, not bound: begun inside another entry 2, with a need 1, with a need untrue 0
+
+stdout | tests/talk.madehand.test.ts > a made hand with Vince and Sal out: Donnie moves next after the player (kit/02-SUBJECT.md, Donnie; the lead's B1990 and B2047) > seed 6, hand 16: the player's bet on each of the 19 ticks; no story begins while Donnie is bluffing
+MEASURED seed 6, hand 16: D2.m02 set off at tick 78838 (begun 14 ticks later when the player takes his own time); per k (Donnie's move at, b = left bluffing / begun at / stale at / not played at): 0: 86 raise b/-/241/-  1: 86 raise b/-/241/-  2: 86 raise b/-/241/-  3: 87 raise b/-/241/-  4: 88 raise b/-/241/-  5: 89 raise b/-/241/-  6: 90 raise b/-/241/-  7: 91 raise b/-/241/-  8: 92 raise b/-/241/-  9: 93 raise b/-/241/-  10: 94 raise b/-/241/-  11: 95 raise b/-/241/-  12: 96 raise b/-/241/-  13: 97 raise b/-/241/-  14: 488 raise b/14/-/-  15: 488 raise b/14/-/-  16: 488 raise b/14/-/-  17: 488 raise b/14/-/-  18: 488 raise b/14/-/-
+
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 7: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 7: 13 hands, last tick 67701; entries begun 402 (lines 400), 83 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: before_story=D2.m04 1, caller=Sal 1, draw=opens 13, draw=your_turn 11, not_first_answer_tonight 1, phase=early 4, phase=middle 3, round=before_draw 1, swap=1 10, swap=2 4, swap=3 33, vince_has_won_tonight 1. BESIDE, not bound: begun inside another entry 0, with a need 0, with a need untrue 0
+
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 8: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 8: 19 hands, last tick 103966; entries begun 583 (lines 581), 146 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: before_story=D2.m04 3, donnie_not_bluffing 25, draw=opens 19, draw=your_turn 13, not_first_answer_tonight 1, phase=early 12, phase=late 4, phase=middle 3, swap=1 14, swap=2 1, swap=3 48, tie=high_card 1, vince_has_won_tonight 2. BESIDE, not bound: begun inside another entry 2, with a need 2, with a need untrue 0
+
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 9: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 9: 24 hands, last tick 138153; entries begun 750 (lines 749), 163 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: before_story=D2.m04 1, caller=Sal 1, donnie_not_bluffing 12, draw=opens 24, draw=your_turn 20, not_first_answer_tonight 1, phase=late 4, phase=middle 9, swap=1 17, swap=2 4, swap=3 66, teller=Donnie 1, vince_has_won_tonight 2, vince_saw=strong 1. BESIDE, not bound: begun inside another entry 2, with a need 1, with a need untrue 0
+
+stdout | tests/talk.madehand.test.ts > a made hand with Vince and Sal out: Donnie moves next after the player (kit/02-SUBJECT.md, Donnie; the lead's B1990 and B2047) > seed 43, hand 8: the player's bet on each of the 19 ticks; no story begins while Donnie is bluffing
+MEASURED seed 43, hand 8: D2.m01 set off at tick 42765 (begun 14 ticks later when the player takes his own time); per k (Donnie's move at, b = left bluffing / begun at / stale at / not played at): 0: 86 raise b/-/241/-  1: 86 raise b/-/241/-  2: 86 raise b/-/241/-  3: 87 raise b/-/241/-  4: 88 raise b/-/241/-  5: 89 raise b/-/241/-  6: 90 raise b/-/241/-  7: 91 raise b/-/241/-  8: 92 raise b/-/241/-  9: 93 raise b/-/241/-  10: 94 raise b/-/241/-  11: 95 raise b/-/241/-  12: 96 raise b/-/241/-  13: 97 raise b/-/241/-  14: 432 raise b/14/-/-  15: 432 raise b/14/-/-  16: 432 raise b/14/-/-  17: 432 raise b/14/-/-  18: 432 raise b/14/-/-
+
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 10: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 10: 17 hands, last tick 94083; entries begun 538 (lines 536), 118 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: before_story=D2.m04 2, donnie_not_bluffing 13, draw=opens 17, draw=your_turn 11, last_bet_by=Donnie 1, not_first_answer_tonight 1, phase=late 3, phase=middle 9, swap=1 13, swap=2 8, swap=3 37, tie=high_card 1, vince_has_won_tonight 2. BESIDE, not bound: begun inside another entry 1, with a need 1, with a need untrue 0
+
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 1987: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 1987: 23 hands, last tick 113920; entries begun 656 (lines 653), 131 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: donnie_mustache=whole 5, donnie_not_bluffing 13, draw=opens 21, draw=your_turn 14, last_bet_by=Donnie 1, not_first_answer_tonight 1, phase=early 5, phase=late 5, phase=middle 3, swap=1 11, swap=2 4, swap=3 51, teller=Donnie 1, tie=high_card 1. BESIDE, not bound: begun inside another entry 2, with a need 1, with a need untrue 0
+
+ ✓ |unit| tests/talk.needs.test.ts (11 tests) 5818ms
+     ✓ seed 1: no entry is begun with a need of its moment or of its own untrue  756ms
+     ✓ seed 2: no entry is begun with a need of its moment or of its own untrue  632ms
+     ✓ seed 3: no entry is begun with a need of its moment or of its own untrue  737ms
+     ✓ seed 4: no entry is begun with a need of its moment or of its own untrue  679ms
+     ✓ seed 5: no entry is begun with a need of its moment or of its own untrue  416ms
+     ✓ seed 6: no entry is begun with a need of its moment or of its own untrue  423ms
+     ✓ seed 8: no entry is begun with a need of its moment or of its own untrue  419ms
+     ✓ seed 9: no entry is begun with a need of its moment or of its own untrue  498ms
+     ✓ seed 10: no entry is begun with a need of its moment or of its own untrue  366ms
+     ✓ seed 1987: no entry is begun with a need of its moment or of its own untrue  633ms
+stdout | tests/talk.madehand.test.ts > a made hand with Vince and Sal out: Donnie moves next after the player (kit/02-SUBJECT.md, Donnie; the lead's B1990 and B2047) > seed 44, hand 6: the player's bet on each of the 19 ticks; no story begins while Donnie is bluffing
+MEASURED seed 44, hand 6: D2.m02 set off at tick 34864 (begun 14 ticks later when the player takes his own time); per k (Donnie's move at, b = left bluffing / begun at / stale at / not played at): 0: 86 raise b/-/241/-  1: 86 raise b/-/241/-  2: 86 raise b/-/241/-  3: 87 raise b/-/241/-  4: 88 raise b/-/241/-  5: 89 raise b/-/241/-  6: 90 raise b/-/241/-  7: 91 raise b/-/241/-  8: 92 raise b/-/241/-  9: 93 raise b/-/241/-  10: 94 raise b/-/241/-  11: 95 raise b/-/241/-  12: 96 raise b/-/241/-  13: 97 raise b/-/241/-  14: 488 raise b/14/-/-  15: 488 raise b/14/-/-  16: 488 raise b/14/-/-  17: 488 raise b/14/-/-  18: 488 raise b/14/-/-
+
+stdout | tests/talk.madehand.test.ts > a made hand with Vince and Sal out: Donnie moves next after the player (kit/02-SUBJECT.md, Donnie; the lead's B1990 and B2047) > the three hands together, per tick of the wait
+MEASURED seed 6 hand 16, seed 43 hand 8, seed 44 hand 6, 57 made nights:
+k 0: Donnie's bluff before the story begins 3 (of them begun 0, dropped stale 3, dropped as not played 0); begun before his move 0; begun untrue 0
+k 1: Donnie's bluff before the story begins 3 (of them begun 0, dropped stale 3, dropped as not played 0); begun before his move 0; begun untrue 0
+k 2: Donnie's bluff before the story begins 3 (of them begun 0, dropped stale 3, dropped as not played 0); begun before his move 0; begun untrue 0
+k 3: Donnie's bluff before the story begins 3 (of them begun 0, dropped stale 3, dropped as not played 0); begun before his move 0; begun untrue 0
+k 4: Donnie's bluff before the story begins 3 (of them begun 0, dropped stale 3, dropped as not played 0); begun before his move 0; begun untrue 0
+k 5: Donnie's bluff before the story begins 3 (of them begun 0, dropped stale 3, dropped as not played 0); begun before his move 0; begun untrue 0
+k 6: Donnie's bluff before the story begins 3 (of them begun 0, dropped stale 3, dropped as not played 0); begun before his move 0; begun untrue 0
+k 7: Donnie's bluff before the story begins 3 (of them begun 0, dropped stale 3, dropped as not played 0); begun before his move 0; begun untrue 0
+k 8: Donnie's bluff before the story begins 3 (of them begun 0, dropped stale 3, dropped as not played 0); begun before his move 0; begun untrue 0
+k 9: Donnie's bluff before the story begins 3 (of them begun 0, dropped stale 3, dropped as not played 0); begun before his move 0; begun untrue 0
+k 10: Donnie's bluff before the story begins 3 (of them begun 0, dropped stale 3, dropped as not played 0); begun before his move 0; begun untrue 0
+k 11: Donnie's bluff before the story begins 3 (of them begun 0, dropped stale 3, dropped as not played 0); begun before his move 0; begun untrue 0
+k 12: Donnie's bluff before the story begins 3 (of them begun 0, dropped stale 3, dropped as not played 0); begun before his move 0; begun untrue 0
+k 13: Donnie's bluff before the story begins 3 (of them begun 0, dropped stale 3, dropped as not played 0); begun before his move 0; begun untrue 0
+k 14: Donnie's bluff before the story begins 0 (of them begun 0, dropped stale 0, dropped as not played 0); begun before his move 3; begun untrue 0
+k 15: Donnie's bluff before the story begins 0 (of them begun 0, dropped stale 0, dropped as not played 0); begun before his move 3; begun untrue 0
+k 16: Donnie's bluff before the story begins 0 (of them begun 0, dropped stale 0, dropped as not played 0); begun before his move 3; begun untrue 0
+k 17: Donnie's bluff before the story begins 0 (of them begun 0, dropped stale 0, dropped as not played 0); begun before his move 3; begun untrue 0
+k 18: Donnie's bluff before the story begins 0 (of them begun 0, dropped stale 0, dropped as not played 0); begun before his move 3; begun untrue 0
+Donnie's bluffing move comes 86 to 97 ticks after the set-off; the story goes stale at 241; a line is being said on that tick in 42 of 42 such runs and ends 25 to 36 ticks after it (the least gap to a calm table)
+
+ ✓ |unit| tests/talk.madehand.test.ts (4 tests) 5545ms
+     ✓ seed 6, hand 16: the player's bet on each of the 19 ticks; no story begins while Donnie is bluffing  3236ms
+     ✓ seed 43, hand 8: the player's bet on each of the 19 ticks; no story begins while Donnie is bluffing  1076ms
+     ✓ seed 44, hand 6: the player's bet on each of the 19 ticks; no story begins while Donnie is bluffing  1230ms
+ ✓ |unit| tests/sound.thirdbuy.test.ts (10 tests) 5668ms
+     ✓ a take with a hole: exit 3; the ledger's row and the record say so; a fourth buy is refused; the repo's own files are not written  1599ms
+     ✓ a take with no hole: exit 0, the ledger's row says the checks passed, and the plan reads the first take as bought  935ms
+     ✓ refused with nothing written: a row the lead did not name; no reason; the third buy beside another kind of call  2890ms
+ ✓ |unit| tests/sound.noplace.test.ts (21 tests) 4874ms
+     ✓ every such row: the listed number equals BS.1770 over both channels of the shipped file within 0.1 dB  711ms
+     ✓ bed.room_tone: -37.23 over both channels and -40.36 folded, as the tools' owner measured; the list says -37.2  803ms
+     ✓ a piece with no place and two channels carries `lufsChannels: 2` and `foldLufs`, the one-channel number within 0.05 dB  608ms
+     ✓ the list's record has the same on each set's file  485ms
+     ✓ bed.fan_motor is placed, its shipped file has two channels, and its number is the one-channel one as before  551ms
+     ✓ every other bed piece of the list: the listed number is the one-channel one, to the last digit  1316ms
+ ✓ |unit| tests/sound.retime.test.ts (64 tests) 3438ms
+     ✓ a kept cut whose letters are put 0.3 s off its sound is timed again by the kept answer, and what ships passes  820ms
+     ✓ a voice file with no kept answer, on a machine without the tool, ships saying it did not pass  896ms
+       ✓ D1.158's kept cut, shipped under another name: 0.629 s of the file after "that?" with no word placed there  815ms
+ ✓ |unit| tests/talk-moments.test.ts (21 tests) 4737ms
+     ✓ the first night's house rules are being said: each of the 186 events, with its fields and bare, breaks nothing  677ms
+     ✓ the pot has just ended: each of the 186 events, with its fields and bare, breaks nothing  326ms
+     ✓ between two hands: each of the 186 events, with its fields and bare, breaks nothing  393ms
+     ✓ a man is in the middle of a line of level 3 or 4: each of the 186 events, with its fields and bare, breaks nothing  810ms
+     ✓ the keys have been offered: each of the 186 events, with its fields and bare, breaks nothing  659ms
+     ✓ the night has ended: each of the 186 events, with its fields and bare, breaks nothing  549ms
+ ✓ |unit| tests/sound.laughpool.test.ts (3 tests) 2788ms
+     ✓ the pool the game chooses from holds only rows with a file in the list of files; the rows left out have none, by their own name or by a cue's  417ms
+     ✓ asked for a row six times, a man starts only rows that have a file; with the files of all his rows but one taken away he starts that one alone  1693ms
+     ✓ each row of Vince's pool that the script calls a breath reads 5 pitched frames in 100 or fewer on its cut  674ms
+ ✓ |unit| tests/sound.headcut.test.ts (8 tests) 3445ms
+     ✓ the ship step ships a cut that passes the kit's checks as the row's piece; its entry and its lines say it is a head cut, its two numbers and the ruling; the take's file is not changed  1270ms
+     ✓ as the table stands (B4338 (1), choice (b)): the ship step, given no table of a test's, ships the cut with 0.215 s of silence after its tail, 0.480 s in all, and what the tree ships is that cut  1103ms
+     ✓ with no row of the table for it, a take ships whole as before: the table is the one way a head is cut  545ms
+ ✓ |unit| tests/livesound.listcheck.test.ts (9 tests) 3698ms
+     ✓ the shipped list over the tree's own files: no refusal, and the rows and pieces are counted  419ms
+     ✓ a band row with `lufs` and no `lufsAfterBand` is refused, with the row's name and why (M39)  348ms
+     ✓ a fault of another kind: a piece with no measured length is left out by the page's reading, and that is a refusal  323ms
+     ✓ a row that is no item (no kind the page knows) is a refusal  311ms
+     ✓ the command itself: exit 1 and the row's name on a faulty list, exit 0 and the counts on the shipped one  1612ms
+stdout | tests/talk-parts.test.ts > caption timing without sound (kit/11-TALK.md, section 6) > no row of any spoken line is drawn wider than the caption's row, CAPTION_MAX_ROW_CAPS capital heights, unless one word alone is wider; no part has more rows than captions.maxLines (the lead's ruling B462)
+MEASURED 983 rows of 598 spoken lines; the widest is 14.49 capital heights (D1.11), the limit 14.5
+
+ ✓ |unit| tests/sound.recheck.test.ts (3 tests) 2982ms
+     ✓ with no reason: says what it needs, exit 1, and writes nothing  825ms
+     ✓ with a reason: the verdicts that changed are written in the ledger and the records, with no call, exit 0  1090ms
+     ✓ run a second time: nothing changes, and the repo's own ledger was never written  1052ms
+ ✓ |unit| tests/sound.buypath.test.ts (11 tests) 3235ms
+     ✓ the guard still refuses every other buy while a take is due its remake (the rule stands)  447ms
+stdout | tests/livesound.room.test.ts > the room's kind: the function's answer to one sample at 48,000 samples a second (M36, 3a to 3e) > meets all five points, and says what each reads
+The room's kind, MEASURED at 48000 Hz, room 0.5 s. left: start 0.00 ms; density lowest 0.900, median 0.993 over 26 windows; fall of 60 dB over the room's seconds: 250 Hz 1.152, 500 Hz 1.071, 1000 Hz 1.011, 2000 Hz 0.920, 4000 Hz 0.873, 8000 Hz 0.800. right: start 0.00 ms; density lowest 0.936, median 0.991 over 26 windows; fall of 60 dB over the room's seconds: 250 Hz 1.162, 500 Hz 1.099, 1000 Hz 1.046, 2000 Hz 0.925, 4000 Hz 0.872, 8000 Hz 0.799. Ears: correlation -0.0224, energies -0.0000 dB apart. The click's tail over the dry click -18.0000 dB.
+
+stdout | tests/livesound.room.test.ts > the room's kind: the function's answer to one sample at 48,000 samples a second (M36, 3a to 3e) > d, for knowing only: the same falls read through a band with upright walls beside the Butterworth band's
+The fall of 60 dB over the room's seconds, MEASURED, Butterworth band / upright band (for knowing only). left: 250 Hz 1.152 / 3.460, 500 Hz 1.071 / 2.691, 1000 Hz 1.011 / 1.378, 2000 Hz 0.920 / 0.967, 4000 Hz 0.873 / 0.881, 8000 Hz 0.800 / 0.829. right: 250 Hz 1.162 / 3.419, 500 Hz 1.099 / 1.839, 1000 Hz 1.046 / 1.164, 2000 Hz 0.925 / 0.945, 4000 Hz 0.872 / 0.888, 8000 Hz 0.799 / 0.862.
+
+ ✓ |unit| tests/talk-parts.test.ts (28 tests) 3406ms
+     ✓ a once line is said once a night; told again, the man does the act of the row without the word  2791ms
+stdout | tests/livesound.room.test.ts > a check of each check: a made-up answer that breaks one point misses that point and no other > d: every band dying at one speed misses d alone; so do highs that die far too fast
+M36's withdrawn speeds in this function, MEASURED (for knowing only): 8 kHz 0.673 / 0.673, 4 kHz 0.819 / 0.812 of the room's seconds; points missed: none.
+
+ ✓ |unit| tests/talk.printout.test.ts (6 tests) 2869ms
+     ✓ the tool: --notes prints seed 3's note for B12.06; without it the tool's printout holds no note, and is the one with --notes less its notes  2167ms
+stdout | tests/livesound.room.test.ts > the room is one pure function > says what the five points read at 44,100 samples a second, where e is held too
+The room's kind, MEASURED at 44100 Hz, room 0.5 s. left: start 0.02 ms; density lowest 0.933, median 0.990 over 26 windows; fall of 60 dB over the room's seconds: 250 Hz 1.163, 500 Hz 1.075, 1000 Hz 1.006, 2000 Hz 0.920, 4000 Hz 0.874, 8000 Hz 0.791. right: start 0.00 ms; density lowest 0.911, median 0.997 over 26 windows; fall of 60 dB over the room's seconds: 250 Hz 1.232, 500 Hz 1.075, 1000 Hz 1.015, 2000 Hz 0.932, 4000 Hz 0.856, 8000 Hz 0.791. Ears: correlation -0.0167, energies -0.0000 dB apart. The click's tail over the dry click -18.0000 dB. Points missed at this rate: none.
+
+stdout | tests/livesound.room.test.ts > folding a sound with the room (roomFold, for the mixer) > gives the plain sum, sample for sample, cut at the feed's own length
+roomFold against the plain sum, MEASURED: the widest difference 9.30e-10 where the largest sample is 2.93e-2.
+
+ ✓ |unit| tests/livesound.room.test.ts (21 tests) 3326ms
+     ✓ d, for knowing only: the same falls read through a band with upright walls beside the Butterworth band's  571ms
+     ✓ c: one signal in both ears misses c alone; so do two unlike ears 1 dB apart  366ms
+     ✓ d: every band dying at one speed misses d alone; so do highs that die far too fast  655ms
+     ✓ e: the real answer 1 dB down, or 1 dB up, misses e alone; 0.4 dB off is inside  302ms
+     ✓ gives the plain sum, sample for sample, cut at the feed's own length  487ms
+ ✓ |unit| tests/livesound.trim.test.ts (14 tests) 3021ms
+     ✓ the mixer: the same row comes out its trim under the row at gain 1, bed by bed and for the fan's tick  2722ms
+stdout | tests/livesound.radio.test.ts > music is never in the first load > holds the shipped list's first load inside budgets.site.firstLoadMb with no music in it
+The first load of the shipped list (first set): 1.72 MB of the button's share, 1.88 MB fetched in all when the button's share was in; 20.93 MB when nothing was left to load; 5 music items on the list, 5 not fetched.
+
+ ✓ |unit| tests/livesound.radio.test.ts (9 tests) 2837ms
+     ✓ gives the same order for the same seed and another for another seed  946ms
+     ✓ brings each of the four to mix.radioBelowVoiceDb under the voices by its own listed loudness, out of one speaker at the radio's place, sent to the room  1129ms
+ ✓ |unit| tests/talk-rules.test.ts (23 tests) 3034ms
+     ✓ the file of repeats for the manager is made from these same nights, and names its commit, its time, the seeds and the hands  1124ms
+     ✓ the twelve nights played a second time are the same, word for word  801ms
+stdout | tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's
+The list's timing: 635 lines on the list, 635 with a timing, 3488 words, 0 not passed.
+
+ ✓ |unit| tests/livesound.loader.test.ts (23 tests) 2356ms
+     ✓ gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night  1995ms
+stdout | tests/talk.drawopens.test.ts > no man has swapped or stood before A5.01 begins (kit/11-TALK.md, section 3; the lead's B2019) > seed 1: every A5.01 begins before the first answer of its draw
+MEASURED seed 1: 17 hands, last tick 95915; A5.01 begun 17 times, 12 to 18 ticks after the draw's start; with a man's answer first 0; swaps and stands told 53 (stands 0)
+
+ ✓ |unit| tests/livesound.deal.test.ts (28 tests) 2908ms
+     ✓ each shipped set's own loudest sample, opus and mp3, is within one tick of the cut's, for every piece  702ms
+     ✓ the other number of the record (used by nothing) is still the first set's: the last sample within 20 dB of the loudest  313ms
+     ✓ the script that measures the marks (npm run sound:dealmark) gives the same numbers and faults none  1361ms
+stdout | tests/talk.drawopens.test.ts > no man has swapped or stood before A5.01 begins (kit/11-TALK.md, section 3; the lead's B2019) > seed 2: every A5.01 begins before the first answer of its draw
+MEASURED seed 2: 13 hands, last tick 67058; A5.01 begun 12 times, 12 to 18 ticks after the draw's start; with a man's answer first 0; swaps and stands told 39 (stands 1)
+
+stdout | tests/talk.drawopens.test.ts > no man has swapped or stood before A5.01 begins (kit/11-TALK.md, section 3; the lead's B2019) > seed 3: every A5.01 begins before the first answer of its draw
+MEASURED seed 3: 18 hands, last tick 96412; A5.01 begun 18 times, 12 to 18 ticks after the draw's start; with a man's answer first 0; swaps and stands told 62 (stands 0)
+
+stdout | tests/talk.drawopens.test.ts > no man has swapped or stood before A5.01 begins (kit/11-TALK.md, section 3; the lead's B2019) > seed 4: every A5.01 begins before the first answer of its draw
+MEASURED seed 4: 24 hands, last tick 128837; A5.01 begun 24 times, 12 to 82 ticks after the draw's start; with a man's answer first 0; swaps and stands told 80 (stands 0)
+
+stdout | tests/talk.drawopens.test.ts > no man has swapped or stood before A5.01 begins (kit/11-TALK.md, section 3; the lead's B2019) > seed 5: every A5.01 begins before the first answer of its draw
+MEASURED seed 5: 18 hands, last tick 93254; A5.01 begun 18 times, 12 to 48 ticks after the draw's start; with a man's answer first 0; swaps and stands told 61 (stands 0)
+
+stdout | tests/talk.drawopens.test.ts > no man has swapped or stood before A5.01 begins (kit/11-TALK.md, section 3; the lead's B2019) > seed 6: every A5.01 begins before the first answer of its draw
+MEASURED seed 6: 19 hands, last tick 97210; A5.01 begun 19 times, 12 to 18 ticks after the draw's start; with a man's answer first 0; swaps and stands told 58 (stands 0)
+
+stdout | tests/talk.drawopens.test.ts > no man has swapped or stood before A5.01 begins (kit/11-TALK.md, section 3; the lead's B2019) > seed 7: every A5.01 begins before the first answer of its draw
+MEASURED seed 7: 13 hands, last tick 67701; A5.01 begun 13 times, 12 to 90 ticks after the draw's start; with a man's answer first 0; swaps and stands told 47 (stands 0)
+
+stdout | tests/talk.drawopens.test.ts > no man has swapped or stood before A5.01 begins (kit/11-TALK.md, section 3; the lead's B2019) > seed 8: every A5.01 begins before the first answer of its draw
+MEASURED seed 8: 19 hands, last tick 103966; A5.01 begun 19 times, 12 to 18 ticks after the draw's start; with a man's answer first 0; swaps and stands told 63 (stands 0)
+
+stdout | tests/talk.drawopens.test.ts > no man has swapped or stood before A5.01 begins (kit/11-TALK.md, section 3; the lead's B2019) > seed 9: every A5.01 begins before the first answer of its draw
+MEASURED seed 9: 24 hands, last tick 138153; A5.01 begun 24 times, 12 to 18 ticks after the draw's start; with a man's answer first 0; swaps and stands told 87 (stands 0)
+
+stdout | tests/talk.drawopens.test.ts > no man has swapped or stood before A5.01 begins (kit/11-TALK.md, section 3; the lead's B2019) > seed 10: every A5.01 begins before the first answer of its draw
+MEASURED seed 10: 17 hands, last tick 94083; A5.01 begun 17 times, 12 to 79 ticks after the draw's start; with a man's answer first 0; swaps and stands told 58 (stands 0)
+
+stdout | tests/talk.drawopens.test.ts > no man has swapped or stood before A5.01 begins (kit/11-TALK.md, section 3; the lead's B2019) > the ten nights together hold the line often
+MEASURED seeds 1 to 10: A5.01 begun 181 times, 0 with a man's answer first; stands told 1
+
+stdout | tests/talk.drawopens.test.ts > a stand is read as an answer for A5.01 (the lead's B2019, point 4, and B2027, point 3) > a made hand in which each man stands once: each stand is told as a swap of 0 cards, and the reading counts it
+MEASURED made hand (seed 1, hand 1, each seat dealt a flush): draw started tick 5819, A5.01 begun tick 5837; answers of this draw: Donnie stood at tick 6018, You stood at tick 6251, Vince stood at tick 6678, Sal stood at tick 6859
+
+ ✓ |unit| tests/talk.drawopens.test.ts (12 tests) 2462ms
+     ✓ seed 1: every A5.01 begins before the first answer of its draw  580ms
+     ✓ seed 2: every A5.01 begins before the first answer of its draw  382ms
+ ✓ |unit| tests/sound.wordless.test.ts (17 tests) 2016ms
+     ✓ on the cuts the addendum names, by this machine's measure  930ms
+     ✓ the command prints the plan with no key and writes nothing; a new take of a sound on the note is closed  990ms
+stdout | tests/livesound.roomfeed.test.ts > the room's feed in the live player, as numbers (M36 points 4 and 5) > the send's level: the click's tail stands mix.roomTailBelowDryDb under the click's own samples, with every gain on the way at 1
+The room's send in the live player, MEASURED on the made-up graph at 48000 Hz: the click (1000 Hz, 5 ms, -6 dB) has its tail -18.0000 dB over its own samples; the tail's energy, a plain sum: left -6.15 dB, right -6.29 dB; the click's own 14.79 dB.
+
+ ✓ |unit| tests/sound.thirdhold.test.ts (7 tests) 1928ms
+     ✓ the ship step ships the cut as the row's piece, and its entry and its lines say it is a cut and how; the take's file is not changed  1408ms
+ ✓ |unit| tests/pipeline-faces.test.ts (13 tests | 1 skipped) 2163ms
+     ✓ every curve is a shape of the row's man by NAME, holds one value a frame from 0 to the top, and never moves where he looks  1109ms
+stdout | tests/livesound.roomfeed.test.ts > the room, the mixer beside the live player (M36) > the send's level and the feed before the place: the mixer's tail of the click is the live player's, at every place
+The room, the two players, MEASURED: live: tail -18.00 dB over the click, left -6.15 dB, right -6.29 dB. The mixer: no place: tail -18.00 dB over the click, left -6.15, right -6.29 (its dry sound at the ears, not held here, B90: left 11.78, right 11.78); Sal's mouth: tail -18.00 dB over the click, left -6.15, right -6.29 (its dry sound at the ears, not held here, B90: left 13.33, right 13.33); 3 m to the right: tail -18.00 dB over the click, left -6.15, right -6.29 (its dry sound at the ears, not held here, B90: left -307.92, right 16.34); left and near: tail -18.00 dB over the click, left -6.15, right -6.29 (its dry sound at the ears, not held here, B90: left 16.06, right 4.30).
+
+stdout | tests/livesound.roomfeed.test.ts > the room, the mixer beside the live player (M36) > M35 on the send: what a plain sound sends to the room has the same level over time in both players, within 1.5 dB
+Under a voice, what the table's sounds send to the room, the two players, MEASURED: before (1.567 s) live 0.00 dB, mixer 0.00 dB; inside (1.867 s) live -10.00 dB, mixer -10.00 dB; after (3.367 s) live 0.00 dB, mixer 0.00 dB. The ramp: live 0.080 s, mixer 0.080 s.
+
+ ✓ |unit| tests/livesound.roomfeed.test.ts (6 tests) 1801ms
+     ✓ the send's level: the click's tail stands mix.roomTailBelowDryDb under the click's own samples, with every gain on the way at 1  523ms
+     ✓ the send's level and the feed before the place: the mixer's tail of the click is the live player's, at every place  1092ms
+stdout | tests/livesound.limiter.test.ts > the limiter in front of the guard's curve (M41, point 4) > M41's proof (i) on the arithmetic: tones at 110 Hz and 1 kHz driven 3.4 dB over leave with all harmonics together under -80 dB, the peak at the threshold
+The limiter's arithmetic, MEASURED in node: a 110 Hz tone 3.4 dB over: all harmonics together -138.2 dB against the tone, highest sample -1.0000 dB, the gain between -3.4000 and -3.3998 dB.
+The limiter's arithmetic, MEASURED in node: a 1000 Hz tone 3.4 dB over: all harmonics together -149.1 dB against the tone, highest sample -1.0000 dB, the gain between -3.4000 and -3.4000 dB.
+
+stdout | tests/livesound.limiter.test.ts > the limiter in front of the guard's curve (M41, point 4) > goes down in time and without a step, and comes back to exactly 1: after a burst 3.4 dB over, the samples leave bit for bit again
+The limiter's arithmetic, MEASURED in node: a burst 3.4 dB over for 100 ms: deepest gain -3.400 dB, the largest step of the gain between two samples 2.56e-3 (0.0222 dB), back at exactly 1 354.5 ms after the burst's last sample left.
+
+ ✓ |unit| tests/livesound.limiter.test.ts (7 tests) 1535ms
+     ✓ holds the sum at mix.truePeakMaxDb by sample, with ONE gain for both ears: no sample leaves over it, and the two ears are turned alike  1032ms
+     ✓ M41's proof (i) on the arithmetic: tones at 110 Hz and 1 kHz driven 3.4 dB over leave with all harmonics together under -80 dB, the peak at the threshold  406ms
+ ✓ |unit| tests/sound.rowlevel.test.ts (6 tests) 1454ms
+     ✓ on disk: the three pieces that ship are the cuts of addendum 013, so the row's fixed loudness turns none of them down, and every shipped file and every cut still peaks at or under -20 dBFS as it is decoded  1448ms
+ ✓ |unit| tests/livesound.player.test.ts (44 tests) 1279ms
+     ✓ plays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57)  305ms
+stdout | tests/talk.sametick.test.ts > an entry of Donnie's story on the very tick of his bluffing move: the story then waits until he bluffs no more > seed 287's own night: D2.11 begins on tick 49202 with his move on that tick, and no further entry of the story begins while he bluffs
+MEASURED seed 287: D2.11 (Vince) of D2.m01 begins on tick 49202, his move on that tick; he bluffs until tick 51795; the story waits: tick 49472: D2.12 waits: the story does not go on with it while a condition of the story is not true (donnie_not_bluffing); it goes on with D2.12 on tick 52279; last tick 133457
+
+stdout | tests/talk.sametick.test.ts > an entry of Donnie's story on the very tick of his bluffing move: the story then waits until he bluffs no more > seed 249's own night: D2.40 begins on tick 77503 with his move on that tick, and no further entry of the story begins while he bluffs
+MEASURED seed 249: D2.40 (Vince) of D2.m02 begins on tick 77503, his move on that tick; he bluffs until tick 79700; the story waits: tick 77863: D2.41 waits: the story does not go on with it while a condition of the story is not true (donnie_not_bluffing); it goes on with D2.41 on tick 80978; last tick 131033
+
+stdout | tests/talk.sametick.test.ts > an entry of Donnie's story on the very tick of his bluffing move: the story then waits until he bluffs no more > seed 292's own night: D2.40 begins on tick 92060 with his move on that tick, and no further entry of the story begins while he bluffs
+MEASURED seed 292: D2.40 (Vince) of D2.m02 begins on tick 92060, his move on that tick; he bluffs until tick 93697; the story waits: tick 92420: D2.41 waits: the story does not go on with it while a condition of the story is not true (donnie_not_bluffing); it goes on with D2.41 on tick 93799; last tick 115501
+
+ ✓ |unit| tests/talk.sametick.test.ts (3 tests) 1382ms
+     ✓ seed 287's own night: D2.11 begins on tick 49202 with his move on that tick, and no further entry of the story begins while he bluffs  434ms
+     ✓ seed 249's own night: D2.40 begins on tick 77503 with his move on that tick, and no further entry of the story begins while he bluffs  650ms
+ ✓ |unit| tests/livesound.leastfade.test.ts (10 tests) 1476ms
+     ✓ the rise and the fall of a loop with fadeTicks 0 are the same seconds in a clip's mix as on the page  1253ms
+ ❯ |unit| tests/livesound.played.test.ts (17 tests | 1 failed) 1777ms
+     ✓ the game's own is 89 rows of the list, and every one of them is in the table once 8ms
+     ✓ a row either names the line that plays it or the unit and phase the lead ruled for it; none is left empty, none says both and none says UNKNOWN 6ms
+     ✓ the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails) 289ms
+     ✓ the cards dealt: cards.deal is played by the line of src/sound/deal.ts that sounds each card 0ms
+     ✓ a string in a writer's call, a name that stands for it, and a road are plays; a mention and a comment are not 3ms
+     ✓ what the kit and the script state of a row: the lines that name it, and a phase only where a page gives one 2ms
+     ✓ every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails)  493ms
+     × B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both 339ms
+     ✓ B206: a plan with a unit that is not one of the seven fails, and so does a row with both, with neither, or with words that are not its own 1ms
+     ✓ B215 (a): the kit's table is read row by row: the first cell, the units in backticks, the line; "the same" takes the row above with it 2ms
+     ✓ B215 (b): the words an entry holds may stand in the kit's row for the unit first, in the config's words second; the cell says which; in neither is a fault 1ms
+     ✓ B215 (c): an entry may name two or more units where the row's thing is "the man", each one of the seven, with a phase for each or the one the kit states 1ms
+     ✓ B234: the lead's mark is RULED with the decision's number; a RULED entry is checked as a PROPOSED one was; PROPOSED and UNKNOWN are faults of the tool's own plan 2ms
+     ✓ B234, the file: all 68 entries are RULED, 67 by B234 and peanut.head by B267 (the manager's call M60), the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's  356ms
+     ✓ B225: the count of files read is not in the file, so one more file that plays nothing leaves the file's text as it was 2ms
+     ✓ B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault 266ms
+     ✓ a road that is no longer in the code is a failure of the tool, not a silence 0ms
+stdout | tests/livesound.levels.test.ts > the mixer and the live player set one level (M31) > gives every bed, every loop and every music item on the list a gain within 1.5 dB of the mixer's
+M31: 27 rows of beds, loops and music on the list; 19 compared, 8 skipped for no lufs on the list (pour.stream piece 1, lighter.flame piece 1, tape.hiss piece 1, spray.stream piece 1, flare.burn piece 1, ext.blast piece 1, clip.buzz piece 1, clip.cut piece 1); the widest 0.000 dB apart.
+
+stdout | tests/livesound.levels.test.ts > the mixer and the live player set one level (M31) > B89: a song through the radio's band, the tape and the static get one gain in the two players, both read from lufsAfterBand (M39)
+B89, the two players through the band, MEASURED from the list: radio.apero_hour: live -9.41 dB, mixer -9.41 dB, the mixer's loudness -27.59 (listed, after its band (lufsAfterBand)) through [300,3400], the list's lufsAfterBand -27.59, lufs -22; radio.last_kiss_goodnight: live -12.29 dB, mixer -12.29 dB, the mixer's loudness -24.71 (listed, after its band (lufsAfterBand)) through [300,3400], the list's lufsAfterBand -24.71, lufs -22.1; radio.in_your_arms: live -16.57 dB, mixer -16.57 dB, the mixer's loudness -20.43 (listed, after its band (lufsAfterBand)) through [300,3400], the list's lufsAfterBand -20.43, lufs -21.6; radio.niles_blues: live -10.48 dB, mixer -10.48 dB, the mixer's loudness -26.52 (listed, after its band (lufsAfterBand)) through [300,3400], the list's lufsAfterBand -26.52, lufs -21.3; tape.donnie: live -6.15 dB, mixer -14.15 dB, the mixer's loudness -22.85 (listed, after its band (lufsAfterBand)) through [90,9000], the list's lufsAfterBand -22.85, lufs -23.4; bed.radio_static: live -1.13 dB, mixer -1.13 dB, the mixer's loudness -41.87 (listed, after its band (lufsAfterBand)) through [300,3400], the list's lufsAfterBand -41.87, lufs -43.2.
+
+stdout | tests/livesound.levels.test.ts > levelled as heard: a piece that plays through a band (M39) > finds lufsAfterBand on the list for every piece that plays through a band and is set by a loudness, so no row of a night stops the player
+M39, the list: 6 pieces play through a band and are set by a loudness (bed.radio_static -43.2 before, -41.87 after; radio.last_kiss_goodnight -22.1 before, -24.71 after; radio.in_your_arms -21.6 before, -20.43 after; radio.apero_hour -22 before, -27.59 after; radio.niles_blues -21.3 before, -26.52 after; tape.donnie -23.4 before, -22.85 after); without lufsAfterBand: none.
+
+ ✓ |unit| tests/sound.gate.test.ts (9 tests) 677ms
+stdout | tests/livesound.levels.test.ts > levelled as heard: a piece that plays through a band (M39) > the check of M39: after the band and the gain the four songs of the radio lie within 0.5 dB of one another, at the radio's place under the voices
+M39, the four songs, from the list's numbers and the live player's rule: radio.last_kiss_goodnight: -22.1 LUFS before the band, -24.71 after, gain -12.29 dB, heard at -37.00 LUFS; radio.in_your_arms: -21.6 LUFS before the band, -20.43 after, gain -16.57 dB, heard at -37.00 LUFS; radio.apero_hour: -22 LUFS before the band, -27.59 after, gain -9.41 dB, heard at -37.00 LUFS; radio.niles_blues: -21.3 LUFS before the band, -26.52 after, gain -10.48 dB, heard at -37.00 LUFS. Apart: 0.00 dB. By the rule before M39 they were 6.76 dB apart.
+
+ ✓ |unit| tests/livesound.levels.test.ts (24 tests) 1136ms
+     ✓ gives every bed, every loop and every music item on the list a gain within 1.5 dB of the mixer's  633ms
+ ✓ |unit| tests/sound.ledgercheck.test.ts (1 test) 475ms
+     ✓ adds up: every kept file has a closed row, and a folder of kept cuts is not read as a file  473ms
+ ✓ |unit| tests/sound.wordcuts.test.ts (27 tests) 949ms
+     ✓ the ash's three cuts: the loudest sample over the mean and the share under 500 Hz, beside the manager's numbers  401ms
+ ✓ |unit| tests/sound.pitch.test.ts (8 tests) 751ms
+stdout | tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > is what the tool writes now from the shipped list, and --check says so
+sound:ranked: src/sound/ranked.json is what the tool writes now (132 sounds, 98 of several pieces, 98 of them by peakDb, 73 whose order is not the order they were cut; 292 spans of 119 sounds that are not loops, 0 with a piece that has none).
+
+ ✓ |unit| tests/livesound.ranked.test.ts (12 tests) 679ms
+ ✓ |unit| tests/sound.rest.test.ts (64 tests) 729ms
+ ✓ |unit| tests/sound.pulses.test.ts (12 tests) 847ms
+     ✓ the cut that ships: the record's pulses are the measure on its own cut, and the record carries no word  323ms
+ ✓ |unit| tests/sound.headtrim.test.ts (7 tests) 555ms
+ ✓ |unit| tests/sound.hold.test.ts (9 tests) 674ms
+     ✓ the number is levelLufs on the file read as ONE channel, the mean of two, with its own word for the measure, long or short  659ms
+ ✓ |unit| tests/sound.parts.test.ts (26 tests) 592ms
+ ✓ |unit| tests/talk.passedover.test.ts (3 tests) 497ms
+     ✓ seed 3: the keys go past the line while B12.05 is being said, B12.05 runs to its end and B12.06 is not begun  307ms
+stdout | tests/talk.ahead.test.ts > the answer to a use and the words on a buy (ruling B369) > buy.beer: a use during G2.04 drops G2.05 for the night, and the answer starts as G2.04 ends
+MEASURED buy.beer then use.hairspray.spray.donnie: G2.04 ticks 231 to 407, use at 235, answer G4.03 at 407 (2.87 s after the use), G2.05 not said
+
+stdout | tests/talk.ahead.test.ts > the answer to a use and the words on a buy (ruling B369) > buy.peanuts: a use during G2.07 drops G2.08 for the night, and the answer starts as G2.07 ends
+MEASURED buy.peanuts then hands.peanut.donnie: G2.07 ticks 231 to 407, use at 235, answer C6.11 at 407 (2.87 s after the use), G2.08 not said
+
+stdout | tests/talk.ahead.test.ts > the answer to a use and the words on a buy (ruling B369) > buy.boombox: a use during G3.17 drops G3.18 for the night, and the answer starts as G3.17 ends
+MEASURED buy.boombox then use.boombox.play: G3.17 ticks 231 to 391, use at 235, answer G3.19 at 391 (2.60 s after the use), G3.18 not said
+
+stdout | tests/talk.ahead.test.ts > the answer to a use and the words on a buy (ruling B369) > buy.hairspray: a use during G4.01 drops G4.02 for the night, and the answer starts as G4.01 ends
+MEASURED buy.hairspray then use.hairspray.fire: G4.01 ticks 262 to 346, use at 266, answer G4.05 at 352 (1.43 s after the use), G4.02 not said
+
+stdout | tests/talk.ahead.test.ts > the answer to a use and the words on a buy (ruling B369) > buy.clippers: a use during G5.01 drops G5.02 for the night, and the answer starts as G5.01 ends
+MEASURED buy.clippers then use.clippers.mustache.donnie: G5.01 ticks 231 to 451, use at 235, answer G5.05 at 451 (3.60 s after the use), G5.02 not said
+
+ ✓ |unit| tests/sound.wordloop.test.ts (14 tests) 539ms
+stdout | tests/talk.ahead.test.ts > the answer to a use and the words on a buy (ruling B369) > whatever is used or done with the hands, the line being said is said to its last tick: no stop, and no line starts inside it
+MEASURED: of the 72 events use.* and hands.* that have a moment, 71 are answered with a line during G5.01; in each the answer is the next line and G5.01 is said whole
+
+ ✓ |unit| tests/talk.ahead.test.ts (14 tests) 405ms
+stdout | tests/talk.cutsin.test.ts > a first line that lands "cuts in" (ruling B394, point 3) > drink.bottle during C2.03: C1.07 starts as C2.03 ends, before the exchange's next entry, and the rest of C2.m02 is not said that night
+MEASURED pour.overfill then drink.bottle: C2.03 ticks 555 to 723, event at 559, C1.07 at 723 (2.73 s after the event), C2.04, C2.05 not said
+
+stdout | tests/talk.cutsin.test.ts > a first line that lands "cuts in" (ruling B394, point 3) > move.out_of_turn during C2.03: B10.01 starts as C2.03 ends, before the exchange's next entry, and the rest of C2.m02 is not said that night
+MEASURED pour.overfill then move.out_of_turn: C2.03 ticks 555 to 723, event at 559, B10.01 at 723 (2.73 s after the event), C2.04, C2.05 not said
+
+stdout | tests/talk.cutsin.test.ts > a first line that lands "cuts in" (ruling B394, point 3) > drink.bottle during C8.01: C1.07 starts as C8.01 ends, before the exchange's next entry, and the rest of C8.m01 is not said that night
+MEASURED lamp.out then drink.bottle: C8.01 ticks 555 to 679, event at 559, C1.07 at 679 (2.00 s after the event), C8.03 not said
+
+ ✓ |unit| tests/talk.cutsin.test.ts (20 tests) 386ms
+stdout | tests/livesound.duck.test.ts > a plain sound under a line, in the live player (M35) > goes down and comes back over TUNING.duckSeconds each, from the frame after the line's row and after the file's end
+Under a voice, the live player, MEASURED on the made-up graph: the line's row in tick 100 (1.6667 s), its file 1.5 s; down from 1.6667 s over 0.080 s to -10.00 dB; back from 3.1833 s over 0.080 s.
+
+stdout | tests/livesound.duck.test.ts > a plain sound under a line, in the live player (M35) > turns what the table's sounds send to the room with them: the same level at the same instants, the same ramps (M36 point 4)
+Under a voice, the room's share in the live player, MEASURED on the made-up graph: the table's sounds 0.00 dB before the line, -10.00 dB 0.2 s into it, 0.00 dB 0.2 s after it; what they send to the room 0.00, -10.00, 0.00 dB; the widest the two stand apart over the night, read every 10 ms, 0.00 dB.
+
+stdout | tests/livesound.duck.test.ts > a plain sound under a line, the mixer beside the live player (M35) > gives a plain sound the same level over time in both players, within 1.5 dB, and the same ramp
+Under a voice, the two players, MEASURED: before (1.567 s) live 0.00 dB, mixer 0.00 dB; inside (1.867 s) live -10.00 dB, mixer -10.00 dB; after (3.367 s) live 0.00 dB, mixer 0.00 dB. The ramp: live 0.080 s, mixer 0.080 s. The depth: live 10 dB, mixer 10 dB.
+
+ ✓ |unit| tests/livesound.duck.test.ts (6 tests) 314ms
+ ✓ |unit| tests/audiochecks.test.ts (31 tests) 426ms
+stdout | tests/talk.wordtimes.test.ts > captions by the checked word times > three rows with a late first word: the caption starts on the first word's own tick, not with the file
+D2.10: first word 2.494 s into the file, caption from tick 150 of 212 (before: 0)
+C14.02: first word 1.504 s into the file, caption from tick 90 of 208 (before: 0)
+A6.79: first word 1.224 s into the file, caption from tick 73 of 207 (before: 0)
+
+stdout | tests/talk.wordtimes.test.ts > captions by the checked word times > the two timed rows shown in multiple parts change part on each next part's first word
+D2.03: part 2 opens with "at" at 2.629 s: tick 158 of 343 by the word, 170 by characters
+D2.03: part 3 opens with "That" at 3.954 s: tick 237 of 343 by the word, 239 by characters
+D2.79: part 2 opens with "Cost" at 3.426 s: tick 206 of 337 by the word, 169 by characters
+
+ ✓ |unit| tests/livesound.ranking.test.ts (4 tests) 320ms
+stdout | tests/talk.wordtimes.test.ts > captions by the checked word times > a take and a live night hang the caption on the same tick: the first word's
+D2.71: first word 0.783 s into the file; the caption is first shown 47 ticks after the line starts, in a take and in a live night alike.
+
+ ✓ |unit| tests/talk.wordtimes.test.ts (5 tests) 847ms
+     ✓ a take and a live night hang the caption on the same tick: the first word's  673ms
+ ✓ |unit| tests/sound.marknumbers.test.ts (12 tests) 87ms
+ ✓ |unit| tests/livesound.peaks.test.ts (12 tests) 263ms
+ ✓ |unit| tests/livesound.held.test.ts (3 tests) 249ms
+ ✓ |unit| tests/livesound.log.test.ts (17 tests) 234ms
+ ✓ |unit| tests/livesound.peanut.test.ts (13 tests) 252ms
+ ✓ |unit| tests/sound.listenfirst.test.ts (8 tests) 160ms
+ ✓ |unit| tests/sound.headsounds.test.ts (2 tests) 178ms
+ ✓ |unit| tests/sound.joins.test.ts (8 tests) 187ms
+stdout | tests/livesound.demand.test.ts > a line called while its decode has not landed (the lead's B3654 A) > is held by the player's rule, not skipped and not counted, and starts when the decode lands, at its own first sample: held 30 ticks here, it starts 0 ms into its file, 500 ms behind the night
+E1.01, said on tick 1 while its decode had not landed, was held 30 ticks and started 0 ms into its file, 500 ms behind the night (made-up clock; how that is heard: UNKNOWN)
+
+ ✓ |unit| tests/livesound.demand.test.ts (10 tests) 177ms
+ ✓ |unit| tests/livesound.start.test.ts (11 tests) 174ms
+ ✓ |unit| tests/sound.platesound.test.ts (37 tests) 142ms
+ ✓ |unit| tests/sound.described.test.ts (9 tests) 185ms
+ ✓ |unit| tests/sound.plan.test.ts (27 tests) 151ms
+ ✓ |unit| tests/sound.notemarks.test.ts (19 tests) 126ms
+ ✓ |unit| tests/sound.music.test.ts (18 tests) 119ms
+ ✓ |unit| tests/livesound.places.test.ts (1 test) 137ms
+ ✓ |unit| tests/livesound.fadestart.test.ts (4 tests) 131ms
+ ✓ |unit| tests/sound.gapread.test.ts (23 tests) 148ms
+ ✓ |unit| tests/talk.caption-phrases.test.ts (1 test) 164ms
+ ✓ |unit| tests/sound.hisssteady.test.ts (3 tests) 141ms
+ ✓ |unit| tests/talk.storyneeds.test.ts (2 tests) 163ms
+ ✓ |unit| tests/talk-table.test.ts (10 tests) 126ms
+ ✓ |unit| tests/sound.pieces.test.ts (17 tests) 101ms
+ ✓ |unit| tests/sound.onesound.test.ts (3 tests) 71ms
+ ✓ |unit| tests/sound.readback.test.ts (5 tests) 63ms
+ ✓ |unit| tests/sound.lines.test.ts (6 tests) 44ms
+ ✓ |unit| tests/sound.scene.test.ts (19 tests) 54ms
+ ✓ |unit| tests/sound.shoprisk.test.ts (6 tests) 91ms
+ ✓ |unit| tests/sound.words.test.ts (13 tests) 57ms
+ ✓ |unit| tests/sound.secondnow.test.ts (21 tests) 66ms
+ ✓ |unit| tests/sound.looks.test.ts (12 tests) 51ms
+ ✓ |unit| tests/sound.halves.test.ts (19 tests) 72ms
+ ✓ |unit| tests/sound.events.test.ts (15 tests) 43ms
+ ✓ |unit| tests/sound.joinrule.test.ts (11 tests) 32ms
+ ✓ |unit| tests/sound.secondcut.test.ts (5 tests) 21ms
+ ✓ |unit| tests/talk.checkneeds.test.ts (3 tests) 28ms
+stderr | tests/livesound.drawdiff.test.ts > sound:drawdiff, the plays whose drawn piece changes between two takes (M52) > a play that one take has and the other has not is counted as changed; with no takes named the tool exits 2
+sound:drawdiff: give two takes: --before A.take.json --after B.take.json
+
+ ✓ |unit| tests/livesound.drawdiff.test.ts (4 tests) 17ms
+ ✓ |unit| tests/sound.remake.test.ts (4 tests) 19ms
+ ✓ |unit| tests/sound.remakewords.test.ts (5 tests) 16ms
+stdout | tests/talk.underline.test.ts > a sound under the line on 36 paper nights, 'the list\'s lengths' (B4741) > no sound under a line ends after its line, and each begins inside it
+the list's lengths, 36 paper nights:
+19 times: D2.r04 under D2.78: line 117 ticks, sound 44, begins on tick 59 of it, ends -14 ticks after it; sound over line 0.376
+22 times: D2.r01 under D2.02: line 185 ticks, sound 102, begins on tick 83 of it, ends 0 ticks after it; sound over line 0.551
+23 times: D2.r02 under D2.33: line 186 ticks, sound 104, begins on tick 82 of it, ends 0 ticks after it; sound over line 0.559
+
+stdout | tests/talk.underline.test.ts > a sound under the line on 36 paper nights, 'silent lengths' (B4741) > no sound under a line ends after its line, and each begins inside it
+silent lengths, 36 paper nights:
+16 times: D2.r01 under D2.02: line 72 ticks, sound 48, begins on tick 24 of it, ends 0 ticks after it; sound over line 0.667
+21 times: D2.r02 under D2.33: line 204 ticks, sound 48, begins on tick 102 of it, ends -54 ticks after it; sound over line 0.235
+21 times: D2.r04 under D2.78: line 72 ticks, sound 48, begins on tick 24 of it, ends 0 ticks after it; sound over line 0.667
+
+stdout | tests/talk.underline.test.ts > the script's sounds under a line against their lines, no night (B4759 (2)) > no sound of the script is over 1 less the floor (0.75) of its line, by the list's lengths and by the silent lengths
+the script's sounds under a line:
+D2.r01 under D2.02, the list's lengths: 102 of 185 ticks, 0.551
+D2.r01 under D2.02, silent lengths: 48 of 72 ticks, 0.667
+D2.r02 under D2.33, the list's lengths: 104 of 186 ticks, 0.559
+D2.r02 under D2.33, silent lengths: 48 of 204 ticks, 0.235
+D2.r04 under D2.78, the list's lengths: 44 of 117 ticks, 0.376
+D2.r04 under D2.78, silent lengths: 48 of 72 ticks, 0.667
+
+ ✓ |unit| tests/talk.underline.test.ts (6 tests) 13ms
+stdout | tests/talk.mouthtimes.test.ts > the mouth files as made, against the sounds (B1298 (2)) > every word of every mouth file is within 0.1 s of the sound's, and the lengths within 0.02 s
+MEASURED mouth files as made: 635 rows with a voice file and a mouth file, 3488 words in their sounds, 0 rows outside, 0 named NOT MET (). Those rows are compared with their own source and prove nothing.
+
+ ✓ |unit| tests/talk.mouthtimes.test.ts (6 tests) 13ms
+ ✓ |unit| tests/sound.ledger.test.ts (10 tests) 10ms
+ ✓ |unit| tests/sound.mouthsound.test.ts (7 tests) 9ms
+ ✓ |unit| tests/sound.timing.test.ts (4 tests) 11ms
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 1987, Vince: said rows of his breath (F1.17 as its cue D2.r04) with the body at rest under them (0 ticks of the breath act): no more than 0
+MEASURED seed 1987 (the night's end at tick 121180) Vince: laugh rows said 2, heard 2 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 0; with his action the laugh on 0 ticks 1; of the heard rows' 86 ticks: his action the laugh 50.0 %, a laugh laid over 0.0 %
+  D2.r04 from tick 19695 to 19739: 43 ticks, his action the laugh on 43, a laugh laid over on 0, the breath act laid on 20; his actions under it: laugh 43
+  D2.r04 from tick 33685 to 33729: 43 ticks, his action the laugh on 0, a laugh laid over on 0, the breath act laid on 20; his actions under it: idle 43
+
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 1987, Sal: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0
+MEASURED seed 1987 (the night's end at tick 121180) Sal: laugh rows said 8, heard 8 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 1; with his action the laugh on 0 ticks 1; of the heard rows' 1196 ticks: his action the laugh 73.2 %, a laugh laid over 11.3 %
+  D1.r03 from tick 14540 to 14677: 136 ticks, his action the laugh on 64, a laugh laid over on 65; his actions under it: puff his cigar 7, laugh 64, idle 65
+  F1.03 from tick 24523 to 25056: 532 ticks, his action the laugh on 508, a laugh laid over on 12; his actions under it: idle 24, laugh 508
+  B2.r01 from tick 40892 to 40974: 81 ticks, his action the laugh on 48, a laugh laid over on 18; his actions under it: idle 33, laugh 48
+  D2.106 from tick 46897 to 46929: 31 ticks, his action the laugh on 29, a laugh laid over on 0; his actions under it: idle 2, laugh 29
+  F1.02 from tick 103591 to 103689: 97 ticks, his action the laugh on 96, a laugh laid over on 0; his actions under it: laugh 96, idle 1
+  D2.r02 from tick 114075 to 114179: 103 ticks, his action the laugh on 0, a laugh laid over on 0; his actions under it: idle 103
+  D2.38 from tick 115438 to 115585: 146 ticks, his action the laugh on 60, a laugh laid over on 40; his actions under it: idle 86, laugh 60
+  F1.05 from tick 117851 to 117922: 70 ticks, his action the laugh on 70, a laugh laid over on 0; his actions under it: laugh 70
+
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 1987, Donnie: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0
+MEASURED seed 1987 (the night's end at tick 121180) Donnie: laugh rows said 5, heard 5 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 0; with his action the laugh on 0 ticks 0; of the heard rows' 1184 ticks: his action the laugh 85.8 %, a laugh laid over 7.4 %
+  F1.33 from tick 11863 to 12339: 475 ticks, his action the laugh on 436, a laugh laid over on 19; his actions under it: idle 39, laugh 436
+  F1.34 from tick 32407 to 32538: 130 ticks, his action the laugh on 128, a laugh laid over on 2; his actions under it: laugh 128, idle 2
+  D2.78 from tick 33626 to 33743: 116 ticks, his action the laugh on 40, a laugh laid over on 40; his actions under it: idle 76, laugh 40
+  F1.31 from tick 43739 to 43863: 123 ticks, his action the laugh on 96, a laugh laid over on 15; his actions under it: idle 27, laugh 96
+  F1.35 from tick 50267 to 50608: 340 ticks, his action the laugh on 316, a laugh laid over on 12; his actions under it: idle 24, laugh 316
+
+ ✓ |unit| tests/livesound.gagids.test.ts (3 tests) 5ms
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 2, Vince: said rows of his breath (F1.17 as its cue D2.r04) with the body at rest under them (0 ticks of the breath act): no more than 0
+MEASURED seed 2 (the night's end at tick 71492) Vince: laugh rows said 3, heard 3 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 0; with his action the laugh on 0 ticks 0; of the heard rows' 129 ticks: his action the laugh 100.0 %, a laugh laid over 0.0 %
+  D2.r04 from tick 33279 to 33323: 43 ticks, his action the laugh on 43, a laugh laid over on 0, the breath act laid on 20; his actions under it: laugh 43
+  D2.r04 from tick 38791 to 38835: 43 ticks, his action the laugh on 43, a laugh laid over on 0, the breath act laid on 20; his actions under it: laugh 43
+  D2.r04 from tick 52203 to 52247: 43 ticks, his action the laugh on 43, a laugh laid over on 0, the breath act laid on 20; his actions under it: laugh 43
+
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 2, Sal: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0
+MEASURED seed 2 (the night's end at tick 71492) Sal: laugh rows said 3, heard 3 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 0; with his action the laugh on 0 ticks 0; of the heard rows' 237 ticks: his action the laugh 69.2 %, a laugh laid over 26.2 %
+  D1.r03 from tick 9593 to 9730: 136 ticks, his action the laugh on 68, a laugh laid over on 62; his actions under it: idle 68, laugh 68
+  D2.106 from tick 50366 to 50398: 31 ticks, his action the laugh on 26, a laugh laid over on 0; his actions under it: idle 5, laugh 26
+  F1.05 from tick 57527 to 57598: 70 ticks, his action the laugh on 70, a laugh laid over on 0; his actions under it: laugh 70
+
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 2, Donnie: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0
+MEASURED seed 2 (the night's end at tick 71492) Donnie: laugh rows said 5, heard 5 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 0; with his action the laugh on 0 ticks 1; of the heard rows' 823 ticks: his action the laugh 82.6 %, a laugh laid over 14.0 %
+  D1.r02 from tick 4307 to 4360: 52 ticks, his action the laugh on 0, a laugh laid over on 48; his actions under it: idle 52
+  F1.32 from tick 21483 to 21872: 388 ticks, his action the laugh on 332, a laugh laid over on 44; his actions under it: idle 56, laugh 332
+  F1.34 from tick 47979 to 48110: 130 ticks, his action the laugh on 128, a laugh laid over on 2; his actions under it: laugh 128, idle 2
+  F1.31 from tick 61819 to 61943: 123 ticks, his action the laugh on 92, a laugh laid over on 19; his actions under it: idle 31, laugh 92
+  F1.34 from tick 69451 to 69582: 130 ticks, his action the laugh on 128, a laugh laid over on 2; his actions under it: laugh 128, idle 2
+
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 3, Vince: said rows of his breath (F1.17 as its cue D2.r04) with the body at rest under them (0 ticks of the breath act): no more than 0
+MEASURED seed 3 (the night's end at tick 101814) Vince: laugh rows said 4, heard 4 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 0; with his action the laugh on 0 ticks 0; of the heard rows' 172 ticks: his action the laugh 100.0 %, a laugh laid over 0.0 %
+  D2.r04 from tick 51527 to 51571: 43 ticks, his action the laugh on 43, a laugh laid over on 0, the breath act laid on 20; his actions under it: laugh 43
+  D2.r04 from tick 63835 to 63879: 43 ticks, his action the laugh on 43, a laugh laid over on 0, the breath act laid on 20; his actions under it: laugh 43
+  D2.r04 from tick 74475 to 74519: 43 ticks, his action the laugh on 43, a laugh laid over on 0, the breath act laid on 20; his actions under it: laugh 43
+  D2.r04 from tick 101163 to 101207: 43 ticks, his action the laugh on 43, a laugh laid over on 0, the breath act laid on 20; his actions under it: laugh 43
+
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 3, Sal: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0
+MEASURED seed 3 (the night's end at tick 101814) Sal: laugh rows said 8, heard 8 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 1; with his action the laugh on 0 ticks 2; of the heard rows' 1093 ticks: his action the laugh 56.1 %, a laugh laid over 19.3 %
+  D2.106 from tick 19793 to 19825: 31 ticks, his action the laugh on 29, a laugh laid over on 0; his actions under it: idle 2, laugh 29
+  B2.r01 from tick 47697 to 47779: 81 ticks, his action the laugh on 48, a laugh laid over on 15; his actions under it: idle 33, laugh 48
+  D2.10 from tick 57254 to 57466: 211 ticks, his action the laugh on 96, a laugh laid over on 40; his actions under it: idle 115, laugh 96
+  F1.04 from tick 58599 to 58812: 212 ticks, his action the laugh on 172, a laugh laid over on 28; his actions under it: idle 40, laugh 172
+  F1.02 from tick 68951 to 69049: 97 ticks, his action the laugh on 96, a laugh laid over on 0; his actions under it: laugh 96, idle 1
+  F1.04 from tick 81623 to 81836: 212 ticks, his action the laugh on 172, a laugh laid over on 28; his actions under it: idle 40, laugh 172
+  D2.r02 from tick 89368 to 89472: 103 ticks, his action the laugh on 0, a laugh laid over on 0; his actions under it: idle 103
+  D2.38 from tick 93008 to 93155: 146 ticks, his action the laugh on 0, a laugh laid over on 100; his actions under it: shuffle 71, idle 75
+
+stdout | tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 3, Donnie: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0
+MEASURED seed 3 (the night's end at tick 101814) Donnie: laugh rows said 4, heard 4 (begun with no file 0, cut 0); with 0 ticks of the body's laugh under them 0; with his action the laugh on 0 ticks 0; of the heard rows' 1068 ticks: his action the laugh 90.6 %, a laugh laid over 5.2 %
+  F1.34 from tick 7087 to 7218: 130 ticks, his action the laugh on 128, a laugh laid over on 2; his actions under it: laugh 128, idle 2
+  F1.35 from tick 11423 to 11764: 340 ticks, his action the laugh on 308, a laugh laid over on 20; his actions under it: sip 4, idle 28, laugh 308
+  F1.31 from tick 16467 to 16591: 123 ticks, his action the laugh on 96, a laugh laid over on 15; his actions under it: sip 4, idle 23, laugh 96
+  F1.33 from tick 27407 to 27883: 475 ticks, his action the laugh on 436, a laugh laid over on 19; his actions under it: idle 39, laugh 436
+
+ ❯ |unit| tests/men.laughsaid.test.ts (12 tests | 2 failed) 68778ms
+     ✓ seed 1987: the read is made: the night ends, and each man says a laugh row that is heard  32178ms
+     ✓ seed 1987, Vince: said rows of his breath (F1.17 as its cue D2.r04) with the body at rest under them (0 ticks of the breath act): no more than 0 2ms
+     × seed 1987, Sal: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0 4ms
+     ✓ seed 1987, Donnie: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0 1ms
+     ✓ seed 2: the read is made: the night ends, and each man says a laugh row that is heard  14825ms
+     ✓ seed 2, Vince: said rows of his breath (F1.17 as its cue D2.r04) with the body at rest under them (0 ticks of the breath act): no more than 0 0ms
+     ✓ seed 2, Sal: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0 0ms
+     ✓ seed 2, Donnie: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0 0ms
+     ✓ seed 3: the read is made: the night ends, and each man says a laugh row that is heard  21761ms
+     ✓ seed 3, Vince: said rows of his breath (F1.17 as its cue D2.r04) with the body at rest under them (0 ticks of the breath act): no more than 0 1ms
+     × seed 3, Sal: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0 1ms
+     ✓ seed 3, Donnie: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0 0ms
+ ✓ |unit| tests/sound.tailsounds.test.ts (5 tests) 465ms
+     ✓ reads every voice row that ships and says of A5.33 what its take's record says  432ms
+stdout | tests/livesound.browser.test.ts
+The browser's table of head shapes, MEASURED: loaded and one placed render proved in 2 ms after a wait of 4000 ms; browsers started: 1.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > makes one channel of a two-channel piece of music as the mean of the two, before the radio's band (decision B64)
+B64, MEASURED in the browser: the same tone in both channels -39.123 dB, in one channel -39.123 dB, in the left alone -45.143 dB of full scale out of the radio's bus; both over one 0.000 dB, the left alone over one -6.021 dB.
+The radio's band at 1000 Hz, MEASURED: 0.89 dB over the row's own gain.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > M36 e: the tail of one test click stands mix.roomTailBelowDryDb under the click's own samples, the same for a plain sound and for a voice
+The room in the browser, MEASURED: one test click (1000 Hz, 5 ms, -6 dB) with no place: the tail over the click's own samples -18.000 dB (asked: -18.0, 0.5 either way); over the dry click as it leaves the player -21.010 dB (a sound with no place leaves at 1 on each side); as a voice -21.010 dB; the tail's left over right 0.148 dB; its fall of 60 dB, all bands together, 0.525 s.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > M36 4: the feed is taken before the place: the tail of a click at the right is the tail of a click ahead, side for side
+The tail has no place, MEASURED in the browser: a click ahead at [0, 0, -1] from the head: dry left over right 0.000 dB, tail left over right 0.148 dB, tail over the click's own samples -18.000 dB. A click at [1, 0, -1]: dry left over right -7.745 dB, tail left over right 0.148 dB, tail over the click's own samples -18.000 dB.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > M36 4: the feed is taken before the fall with distance: a far click has the tail of a near one, and is the roomier
+Near and far, MEASURED in the browser: a click 1 m ahead: tail over the dry click as it leaves the player -17.109 dB (dry peak -8.12 dB). The same click 4 m ahead: -5.067 dB (dry peak -20.16 dB). The far click is the roomier by 12.041 dB. The two tails' energies are -0.0000 dB apart.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B90: a tone with no place leaves at its own level on each side; a voice and a plain sound at Sal's mouth are measured beside it
+B90, MEASURED in the browser, the level at each ear against the tone's own (left, right, both together), the room off: a plain sound with no place -0.00, -0.00, 3.01 dB; a voice with no place -0.00, -0.00, 3.01 dB; a voice at Sal's mouth -1.46, -1.46, 1.55 dB; a plain sound at Sal's mouth -6.66, -6.66, -3.65 dB. No place less placed, a voice, both ears together: 1.46 dB.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > M40 (b): the level at the ears from each fixed place of the room, with a sound that plays there, is measured and held
+M40 (b), the page's column, MEASURED in the browser (left, right, both ears together, in dB against the sound's own level; dry; the head at rest at [0, 1.2, 0.8999999999999999] facing -z):
+  Sal's mouth [0,0.926,-0.9], 1.821 m, a line of Sal: -1.46, -1.46, 1.55
+  Donnie's mouth [0.9,1.07,0], 1.279 m, a line of Donnie: -6.04, 0.50, 1.37
+  Vince's mouth [-0.9,1.13,0], 1.275 m, a line of Vince: 0.50, -6.04, 1.37
+  the radio's shelf [-0.99,0.98,-0.89], 2.057 m, a song through the radio's band: -0.08, -4.08, 1.37
+  the tape's place [-0.99,0.98,-0.89], 2.057 m, tape.donnie through the tape's band, at the radio's shelf: the boombox is in no world yet: -0.88, -4.88, 0.58
+  the fan [-0.8,2.1,-1.45], 2.641 m, the bed bed.fan_motor: -3.67, -11.31, -2.98
+  the neon [1.27,1.83,-2.77], 3.934 m, the bed bed.neon: -7.11, -2.53, -1.23
+  the street [0,1.2,2.2], 1.300 m, the bed bed.street: -1.53, -1.53, 1.48
+  the middle of the felt [0,0.74,0], 1.011 m, a plain sound (money.rake's row): -0.58, -0.58, 2.43
+  the fan (also) [-0.8,2.1,-1.45], 2.641 m, fan.tick's row, a one-shot of group beds, with its loudness listed: -3.67, -11.31, -2.98
+  the radio's shelf (no band) [-0.99,0.98,-0.89], 2.057 m, a line played there, to tell the band from the place: -0.97, -4.97, 0.48
+  the radio's shelf (also) [-0.99,0.98,-0.89], 2.057 m, the bed bed.radio_static through the radio's band: -0.08, -4.08, 1.37
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B74 (a): the guard changes nothing under mix.truePeakMaxDb: a 1 kHz tone at -20 dB and one at -2 dB pass within 0.1 dB
+The guard, MEASURED: a 1 kHz tone at -20 dB: level with the guard over without -0.0000 dB, true peak with over without -0.0000 dB.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B74 (a): the guard changes nothing under mix.truePeakMaxDb: a 1 kHz tone at -20 dB and one at -2 dB pass within 0.1 dB
+The guard, MEASURED: a 1 kHz tone at -2 dB: level with the guard over without -0.0000 dB, true peak with over without -0.0000 dB.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B74 (b): the guard holds a tone over full scale under -0.1 dB of true peak
+The guard, MEASURED: a 1000 Hz tone at 0 dB: true peak without the guard 0.000 dB, with it -1.000 dB.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B74 (b): the guard holds a tone over full scale under -0.1 dB of true peak
+The guard, MEASURED: a 1000 Hz tone at 6 dB: true peak without the guard 6.000 dB, with it -1.000 dB.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B74 (b): the guard holds a tone over full scale under -0.1 dB of true peak
+The guard, MEASURED: a 997 Hz tone at 12 dB: true peak without the guard 12.005 dB, with it -0.994 dB.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B74 (b): the three loudest one-shots of the list in one tick over a held line, the five beds and the radio stay at or under -0.1 dB of true peak
+The guard's worst case, THE CASE (read from the list, public/audio/manifest.json): the held line is D1.r01, number 1 of 635 lines by peak over loudness (1.26 s, -26.3 LUFS, peak -3.4 dB: 22.9 dB); the take lasts 136 ticks and its render 156800 frames; the one-shots glass.tip piece 0 (-0.9 dB), ball.wall piece 0 (-1 dB), beer.crate piece 1 (-1 dB) start in tick 20.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B74 (b): the three loudest one-shots of the list in one tick over a held line, the five beds and the radio stay at or under -0.1 dB of true peak
+The guard's count, MEASURED on the same case (M37), D1.r01, tick 20: the player's stats say it held 2 times, 0.08 ms in all, deepest -0.122 dB, 0.000 s not seen; counted by hand on the samples before the guard, all 156800 of the render: 2 times, 0.08 ms, deepest -0.122 dB.
+The guard's worst case, MEASURED: glass.tip piece 0 (-0.9 dB), ball.wall piece 0 (-1 dB), beer.crate piece 1 (-1 dB) started in tick 20 over D1.r01, 5 beds and radio.last_kiss_goodnight: true peak without the guard -0.727 dB, with it -0.997 dB.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B74 (b): the same over the list's SECOND line by peak over loudness as the held line
+The guard's worst case, THE CASE (read from the list, public/audio/manifest.json): the held line is B2.15, number 2 of 635 lines by peak over loudness (3.8 s, -23.6 LUFS, peak -1.2 dB: 22.4 dB); the take lasts 288 ticks and its render 278400 frames; the one-shots glass.tip piece 0 (-0.9 dB), ball.wall piece 0 (-1 dB), beer.crate piece 1 (-1 dB) start in tick 20 and, in a second take, in tick 177.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B74 (b): the same over the list's SECOND line by peak over loudness as the held line
+The guard's count, MEASURED on the same case (M37), B2.15, tick 20: the player's stats say it held 1 times, 0.06 ms in all, deepest -0.206 dB, 0.000 s not seen; counted by hand on the samples before the guard, all 278400 of the render: 1 times, 0.06 ms, deepest -0.206 dB.
+The guard's worst case, MEASURED: glass.tip piece 0 (-0.9 dB), ball.wall piece 0 (-1 dB), beer.crate piece 1 (-1 dB) started in tick 20 over B2.15, 5 beds and radio.last_kiss_goodnight: true peak without the guard -0.567 dB, with it -0.947 dB.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B74 (b): the same over the list's SECOND line by peak over loudness as the held line
+The guard's count, MEASURED on the same case (M37), B2.15, tick 177: the player's stats say it held 1 times, 0.04 ms in all, deepest -0.083 dB, 0.000 s not seen; counted by hand on the samples before the guard, all 278400 of the render: 1 times, 0.04 ms, deepest -0.083 dB.
+The guard's worst case, MEASURED: glass.tip piece 0 (-0.9 dB), ball.wall piece 0 (-1 dB), beer.crate piece 1 (-1 dB) started in tick 177 over B2.15, 5 beds and radio.last_kiss_goodnight: true peak without the guard -0.740 dB, with it -0.957 dB.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B74 (b): the same over the list's THIRD line by peak over loudness as the held line
+The guard's worst case, THE CASE (read from the list, public/audio/manifest.json): the held line is A10.37, number 3 of 635 lines by peak over loudness (3.58 s, -25 LUFS, peak -2.9 dB: 22.1 dB); the take lasts 275 ticks and its render 268000 frames; the one-shots glass.tip piece 0 (-0.9 dB), ball.wall piece 0 (-1 dB), beer.crate piece 1 (-1 dB) start in tick 20 and, in a second take, in tick 177.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B74 (b): the same over the list's THIRD line by peak over loudness as the held line
+The guard's count, MEASURED on the same case (M37), A10.37, tick 20: the player's stats say it held 1 times, 0.06 ms in all, deepest -0.087 dB, 0.000 s not seen; counted by hand on the samples before the guard, all 268000 of the render: 1 times, 0.06 ms, deepest -0.087 dB.
+The guard's worst case, MEASURED: glass.tip piece 0 (-0.9 dB), ball.wall piece 0 (-1 dB), beer.crate piece 1 (-1 dB) started in tick 20 over A10.37, 5 beds and radio.last_kiss_goodnight: true peak without the guard -0.768 dB, with it -0.990 dB.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B74 (b): the same over the list's THIRD line by peak over loudness as the held line
+The guard's count, MEASURED on the same case (M37), A10.37, tick 177: the player's stats say it held 1 times, 0.08 ms in all, deepest -0.139 dB, 0.000 s not seen; counted by hand on the samples before the guard, all 268000 of the render: 1 times, 0.08 ms, deepest -0.139 dB.
+The guard's worst case, MEASURED: glass.tip piece 0 (-0.9 dB), ball.wall piece 0 (-1 dB), beer.crate piece 1 (-1 dB) started in tick 177 over A10.37, 5 beds and radio.last_kiss_goodnight: true peak without the guard -0.696 dB, with it -0.989 dB.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B74 (b), M37: the same over D1.r01, a line of 1.26 s whose take ends under the one-shots: the player's count reads the render's last second too
+The guard's worst case, THE CASE (read from the list, public/audio/manifest.json): the held line is D1.r01, number 1 of 635 lines by peak over loudness (1.26 s, -26.3 LUFS, peak -3.4 dB: 22.9 dB); the take lasts 136 ticks and its render 156800 frames; the one-shots glass.tip piece 0 (-0.9 dB), ball.wall piece 0 (-1 dB), beer.crate piece 1 (-1 dB) start in tick 20.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B74 (b), M37: the same over D1.r01, a line of 1.26 s whose take ends under the one-shots: the player's count reads the render's last second too
+The guard's count, MEASURED on the same case (M37), D1.r01, tick 20: the player's stats say it held 2 times, 0.08 ms in all, deepest -0.122 dB, 0.000 s not seen; counted by hand on the samples before the guard, all 156800 of the render: 2 times, 0.08 ms, deepest -0.122 dB.
+The guard's worst case, MEASURED: glass.tip piece 0 (-0.9 dB), ball.wall piece 0 (-1 dB), beer.crate piece 1 (-1 dB) started in tick 20 over D1.r01, 5 beds and radio.last_kiss_goodnight: true peak without the guard -0.727 dB, with it -0.997 dB.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > B74 (c): the guard's delay is under one tick, and is the number written in the README
+The guard's delay, MEASURED: 413 frames at 48000 Hz = 8.604 ms (one tick is 16.67 ms). The click's peak with the guard -5.998 dB, without -6.000 dB.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > M41: the delay, MEASURED: the limiter's is its look-ahead to the sample, the curve's is its own, the two together are inside one tick
+The delay, MEASURED on a click, frames at 48000 Hz: the limiter alone 240 (5.000 ms), the fixed curve alone 173 (3.604 ms), the page's guard 413 (8.604 ms). One tick is 16.67 ms.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > M41: under mix.truePeakMaxDb nothing changes, sample for sample after the delay
+The limiter under its threshold, MEASURED: a 1 kHz tone at -20.00 dB (highest sample -20.000 dB): 0 samples of 192000 differ from the same render without it, 240 frames later.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > M41: under mix.truePeakMaxDb nothing changes, sample for sample after the delay
+The limiter under its threshold, MEASURED: a 1 kHz tone at -1.01 dB (highest sample -1.010 dB): 0 samples of 192000 differ from the same render without it, 240 frames later.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > M41 proof (i): tones at 110 Hz and 1 kHz driven 3.4 dB over: what the limiter adds is at least 20 dB under what the fixed curve adds
+M41 proof (i), MEASURED, 110 Hz: the highest sample of that second: the fixed curve alone -0.79997 dB, the limiter alone -1.00000 dB, the page's guard -1.00000 dB.
+M41 proof (i), MEASURED, 110 Hz driven 3.4 dB over: all that is not the tone, against the tone: the fixed curve alone -17.0 dB, the limiter alone -102.9 dB, the page's guard (the limiter, then the curve) -102.9 dB.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > M41 proof (i): tones at 110 Hz and 1 kHz driven 3.4 dB over: what the limiter adds is at least 20 dB under what the fixed curve adds
+M41 proof (i), MEASURED, 1000 Hz: the highest sample of that second: the fixed curve alone -0.79286 dB, the limiter alone -1.00000 dB, the page's guard -1.00000 dB.
+M41 proof (i), MEASURED, 1000 Hz driven 3.4 dB over: all that is not the tone, against the tone: the fixed curve alone -17.0 dB, the limiter alone -Infinity dB, the page's guard (the limiter, then the curve) -126.7 dB.
+
+stdout | tests/livesound.browser.test.ts > the live player on the browser's own graph, rendered offline > M41: the limiter on the browser's graph gives the samples of src/sound/limiter.ts run over the same sound, bit for bit
+The limiter in the browser against the same function in node, MEASURED: 57600 frames, deepest gain -6.000 dB, highest sample after it -1.0000 dB.
+
+ ✓ |browser| tests/livesound.browser.test.ts (17 tests) 54265ms
+     ✓ makes one channel of a two-channel piece of music as the mean of the two, before the radio's band (decision B64)  412ms
+     ✓ M36 e: the tail of one test click stands mix.roomTailBelowDryDb under the click's own samples, the same for a plain sound and for a voice  517ms
+     ✓ M36 4: the feed is taken before the place: the tail of a click at the right is the tail of a click ahead, side for side  464ms
+     ✓ M36 4: the feed is taken before the fall with distance: a far click has the tail of a near one, and is the roomier  499ms
+     ✓ M40 (b): the level at the ears from each fixed place of the room, with a sound that plays there, is measured and held  1115ms
+     ✓ B74 (a): the guard changes nothing under mix.truePeakMaxDb: a 1 kHz tone at -20 dB and one at -2 dB pass within 0.1 dB  5430ms
+     ✓ B74 (b): the guard holds a tone over full scale under -0.1 dB of true peak  8133ms
+     ✓ B74 (b): the three loudest one-shots of the list in one tick over a held line, the five beds and the radio stay at or under -0.1 dB of true peak  2510ms
+     ✓ B74 (b): the same over the list's SECOND line by peak over loudness as the held line  5175ms
+     ✓ B74 (b): the same over the list's THIRD line by peak over loudness as the held line  5751ms
+     ✓ B74 (b), M37: the same over D1.r01, a line of 1.26 s whose take ends under the one-shots: the player's count reads the render's last second too  2255ms
+     ✓ B74 (c): the guard's delay is under one tick, and is the number written in the README  602ms
+     ✓ M41: the delay, MEASURED: the limiter's is its look-ahead to the sample, the curve's is its own, the two together are inside one tick  1336ms
+     ✓ M41: under mix.truePeakMaxDb nothing changes, sample for sample after the delay  5221ms
+     ✓ M41 proof (i): tones at 110 Hz and 1 kHz driven 3.4 dB over: what the limiter adds is at least 20 dB under what the fixed curve adds  7777ms
+     ✓ M41: the limiter on the browser's graph gives the samples of src/sound/limiter.ts run over the same sound, bit for bit  1556ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both
+AssertionError: expected '# What plays each sound of the game\'…' to be '# What plays each sound of the game\'…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -26,11 +26,11 @@
+  | bed.neon | beds | src/scenes/room/room.ts:269 (`addSound`); src/scenes/room/room.ts:270 (`addSound`); src/scenes/room/room.ts:272 (`addSound`); src/sound/system.ts:41 (a row of BEDS; stepBeds starts it by `startBed`); src/sound/system.ts:76 (`startBed`) | plays today | src/scenes/room/room.ts:16; src/sound/system.ts:68; src/sound/system.ts:70; src/sound/system.ts:75; src/sound/system.ts:83; src/sound/system.ts:84 | the pink neon behind the beads; always, placed at the neon; louder when the lamp is off |  |  |
+  | neon.flicker | beds | src/scenes/room/room.ts:491 (`addSound`) | plays today | src/scenes/room/room.ts:17; src/sound/loader.ts:156 | the pink neon behind the beads; when the neon visibly stutters, a few times a night |  |  |
+  | bed.street | beds | src/sound/system.ts:42 (a row of BEDS; stepBeds starts it by `startBed`) | plays today | src/scenes/room/room.ts:18 | the street beyond the wall; always, placed at the outside wall, heavily muffled |  |  |
+  | street.car_pass | beds | nothing | room, Phase 4 (RULED B234) | src/scenes/room/room.ts:19; src/sound/loader.ts:157 | the street beyond the wall; now and then, every few minutes | nothing found | RULED (B234). Thing: the street beyond the wall. Unit: room. Phase: 4. Holds "walls": the kit's table (kit/03-METHOD.md:50). Why: the lead ruled it (B234). The ruling stands in this entry with the decision's number; the tool does not read kit/12-SOUND.md's section 8 for it. His reason is in his words, which follow. The lead's words (B234): unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names "the street beyond the wall" and line 93 places the street's bed "at the outside wall"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today. |
+  | street.horn_far | beds | nothing | room, Phase 4 (RULED B234) | src/scenes/room/room.ts:20; src/sound/loader.ts:158 | the street beyond the wall; rarely | nothing found | RULED (B234). Thing: the street beyond the wall. Unit: room. Phase: 4. Holds "walls": the kit's table (kit/03-METHOD.md:50). Why: the lead ruled it (B234). The ruling stands in this entry with the decision's number; the tool does not read kit/12-SOUND.md's section 8 for it. His reason is in his words, which follow. The lead's words (B234): unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names "the street beyond the wall" and line 93 places the street's bed "at the outside wall"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today. |
+- | street.siren_pass | beds | nothing | room, Phase 4 (RULED B234) | src/scenes/room/room.ts:21; src/sound/loader.ts:159; src/talk/tuning.ts:27 | the street beyond the wall; once or twice a night; the men go quiet until it has passed | named in script/moments.json:40. Unit: named nowhere | RULED (B234). Thing: the street beyond the wall. Unit: room. Phase: 4. Holds "walls": the kit's table (kit/03-METHOD.md:50). Why: the lead ruled it (B234). The ruling stands in this entry with the decision's number; the tool does not read kit/12-SOUND.md's section 8 for it. His reason is in his words, which follow. The lead's words (B234): unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names "the street beyond the wall" and line 93 places the street's bed "at the outside wall"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today. |
++ | street.siren_pass | beds | nothing | room, Phase 4 (RULED B234) | src/scenes/room/room.ts:21; src/sound/loader.ts:159; src/talk/tuning.ts:32 | the street beyond the wall; once or twice a night; the men go quiet until it has passed | named in script/moments.json:40. Unit: named nowhere | RULED (B234). Thing: the street beyond the wall. Unit: room. Phase: 4. Holds "walls": the kit's table (kit/03-METHOD.md:50). Why: the lead ruled it (B234). The ruling stands in this entry with the decision's number; the tool does not read kit/12-SOUND.md's section 8 for it. His reason is in his words, which follow. The lead's words (B234): unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names "the street beyond the wall" and line 93 places the street's bed "at the outside wall"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today. |
+  | bed.radio_static | beds | src/sound/system.ts:158 (`startBed`) | plays today | src/scenes/room/room.ts:22; src/sound/levels.ts:165; src/sound/player.ts:151; src/sound/system.ts:34 | the radio on the shelf; in the gap between two pieces of music on the radio; never under the music |  |  |
+  | cards.riffle | cards | src/sound/system.ts:194 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/loader.ts:145 | Sal's hands and the deck; Sal shuffles before every deal |  |  |
+  | cards.overhand | cards | nothing | sal, Phase 3 (RULED B234) | none | Sal's hands and the deck; now and then in place of the riffle | nothing found | RULED (B234). Thing: Sal's hands and the deck. Unit: sal. Phase: 3. Holds "every action": the kit's table (kit/03-METHOD.md:48). Why: the row says "Sal's hands"; the shuffle is an action of Sal; the deck is the table's |
+  | cards.deal | cards | src/sound/deal.ts:223 (`sounding`) | plays today | src/sound/deal.ts:52; src/sound/loader.ts:146 | Sal's hand, each card as it lands; each card dealt, placed where it lands |  |  |
+  | cards.toss | cards | src/sound/system.ts:201 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/loader.ts:147 | the cards as they land in the middle; a fold, by the player or a man |  |  |
+
+ ❯ tests/livesound.played.test.ts:195:27
+    193|     }
+    194|     // The file on disk is what the tool writes with the plan, and no …
+    195|     expect(playedText(t)).toBe(file);
+       |                           ^
+    196|     for (const row of tableRows) if (row[7]) expect(row[3], row[0]).to…
+    197|     for (const row of tableRows) if (row[3] === "plays today") expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |unit| tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 1987, Sal: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0
+AssertionError: D2.r02 from tick 114075 to 114179: 103 ticks, his action the laugh on 0, a laugh laid over on 0; his actions under it: idle 103: expected 1 to be less than or equal to 0
+ ❯ tests/men.laughsaid.test.ts:115:59
+    113|             heard.map((r) => `\n  ${said(r)}`).join(""),
+    114|         );
+    115|         expect(still.length, still.map(said).join(" | ")).toBeLessThan…
+       |                                                           ^
+    116|       }, 240_000);
+    117|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |unit| tests/men.laughsaid.test.ts > B3772 (2): a laugh row that is said has the body's laugh under it (night.first, the whole night, every tick, nothing drawn) > seed 3, Sal: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than 0
+AssertionError: D2.r02 from tick 89368 to 89472: 103 ticks, his action the laugh on 0, a laugh laid over on 0; his actions under it: idle 103: expected 1 to be less than or equal to 0
+ ❯ tests/men.laughsaid.test.ts:115:59
+    113|             heard.map((r) => `\n  ${said(r)}`).join(""),
+    114|         );
+    115|         expect(still.length, still.map(said).join(" | ")).toBeLessThan…
+       |                                                           ^
+    116|       }, 240_000);
+    117|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |unit| tests/men.rowswhole.test.ts > the rows whole: config.game.orderedRowsWhole > with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written
+AssertionError: seed 2, the chained sha256 of world.game and world.talk: expected 'fb006ade283c9afd' to be 'e2a102439332e890' // Object.is equality
+
+Expected: "e2a102439332e890"
+Received: "fb006ade283c9afd"
+
+ ❯ tests/men.rowswhole.test.ts:159:101
+    157|       const n = read(seed, false);
+    158|       expect(n.lastTick, `seed ${seed}, last tick`).toBe(STANDING[seed…
+    159|       expect(n.chain.slice(0, 16), `seed ${seed}, the chained sha256 o…
+       |                                                                                                     ^
+    160|       expect(n.gate, `seed ${seed}: the gate's count`).toEqual({ rows:…
+    161|       expect(n.engineUntilSeen, `seed ${seed}: engineUntil is not writ…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |unit| tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a night in which no siren is due is the night as it stands: the chained sha256 of world.game and world.talk of seeds 2, 3 and 1987
+AssertionError: seed 2, the chained hash: expected 'fb006ade283c9afd' to be 'e2a102439332e890' // Object.is equality
+
+Expected: "e2a102439332e890"
+Received: "fb006ade283c9afd"
+
+ ❯ tests/talk.siren.test.ts:121:70
+    119|       expect(n.sirens.length).toBe(0);
+    120|       expect(n.lastTick, `seed ${seed}, last tick`).toBe(STANDING[seed…
+    121|       expect(n.chain.slice(0, 16), `seed ${seed}, the chained hash`).t…
+       |                                                                      ^
+    122|       expect(n.lines.filter((l) => SIREN_LINES.includes(l.lineId)).len…
+    123|       console.log(`MEASURED no siren due, seed ${seed}: last tick ${n.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |unit| tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > the game alone: the chained sha256 of world.game of the same three nights, apart from the talk (B3923 (1))
+AssertionError: seed 2, the chain of both, as the row above reads it: expected 'fb006ade283c9afd' to be 'e2a102439332e890' // Object.is equality
+
+Expected: "e2a102439332e890"
+Received: "fb006ade283c9afd"
+
+ ❯ tests/talk.siren.test.ts:144:95
+    142|       // It is the same night as the row above reads: the same last ti…
+    143|       expect(world.tick, `seed ${seed}, last tick`).toBe(STANDING[seed…
+    144|       expect(both.slice(0, 16), `seed ${seed}, the chain of both, as t…
+       |                                                                                               ^
+    145|       expect(game.slice(0, 16), `seed ${seed}, the chain of world.game…
+    146|       console.log(`MEASURED no siren due, seed ${seed}: chained sha256…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |unit| tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > the nights as the game plays them, with the room's own street on and no siren given here: the pinned readings of seeds 2, 3 and 1987
+AssertionError: seed 2, a room with no street: expected { chain: 'fb006ade283c9afd', …(2) } to deeply equal { chain: 'e2a102439332e890', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "chain": "e2a102439332e890",
++   "chain": "fb006ade283c9afd",
+    "lastTick": 67059,
+    "sirens": [],
+  }
+
+ ❯ tests/talk.siren.test.ts:156:118
+    154|       if (!HAS_STREET) {
+    155|         // No street in this tree's room: nothing asks for a siren, an…
+    156|         expect({ chain: n.chain.slice(0, 16), lastTick: n.lastTick, si…
+       |                                                                                                                      ^
+    157|         console.log(`MEASURED the room has no street in this tree, see…
+    158|         continue;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |unit| tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > with no sounding span from the sound, a siren that is due does not start, and nothing of D1.m15 is said
+AssertionError: the night is the standing one: expected 'fb006ade283c9afd' to be 'e2a102439332e890' // Object.is equality
+
+Expected: "e2a102439332e890"
+Received: "fb006ade283c9afd"
+
+ ❯ tests/talk.siren.test.ts:265:67
+    263|     expect(n.sirens.length).toBe(0);
+    264|     expect(n.lines.filter((l) => SIREN_LINES.includes(l.lineId)).lengt…
+    265|     expect(n.chain.slice(0, 16), "the night is the standing one").toBe…
+       |                                                                   ^
+    266|   });
+    267| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  4 failed | 118 passed (122)
+      Tests  8 failed | 1632 passed | 1 skipped (1641)
+   Start at  07:21:59
+   Duration  698.01s (transform 9.76s, setup 0ms, import 316.08s, tests 1298.07s, environment 13ms)
+

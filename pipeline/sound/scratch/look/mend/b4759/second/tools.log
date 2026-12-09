@@ -1,0 +1,100 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/tools.files.test.ts (22 tests) 19366ms
+     ✓ ends the first sum at the Sit down button on a page, and prints the second sum: a site that asks for 27 MB after its button passes, the same 27 MB before it fails  4511ms
+     ✓ checks a small site as it stands: sizes, the first load, no outside call, the headset permission, a record  5371ms
+     ✓ writes crops whose pixels are the frame's pixels, unscaled, each with a record  1862ms
+     ✓ crops an approved picture only from its copy, and answers wrong usage with exit 2  820ms
+     ✓ draws the frame beside a copy of its picture at the same size, labelled, with a record  3491ms
+     ✓ answers wrong usage with exit 2  379ms
+     ✓ answers wrong usage with exit 2 before any page is opened  797ms
+     ✓ copies a chosen output and its record to a tracked folder, once, and never over another file  1069ms
+     ✓ answers wrong usage with exit 2 and writes nothing on --dry  661ms
+ ✓ |unit| tests/tools.sampler.test.ts (40 tests) 21243ms
+     ✓ one gain for the whole video: the differences between the sounds are kept, and a bed is set by the mix  2561ms
+     ✓ a bed is levelled by the list's loudness of its piece, as in the take's mix; a list's number that is not of the sound as played is left out and named  3219ms
+     ✓ drawn by the real card drawer: every word of a long note is on the sound's cards, in order, and no card is shortened  2705ms
+     ✓ the samplers of the sounds that ship today: no card is shortened and every note is whole on its cards  10668ms
+     ✓ drawn by the real card drawer: a line that fits is on its card whole, character for character; a line too long stops the tool, which names the piece and how many characters fit  970ms
+     ✓ the seven of tonight's rows, with made-up lines as long as a card is asked to hold: every card holds its line whole; with no line the tool stops and names all seven  511ms
+ ✓ |unit| tests/tools.checks.test.ts (18 tests) 11007ms
+     ✓ runs patches twice against a copy of the picture and keeps a record and a history  1689ms
+     ✓ names every row of the Measures table and answers wrong usage with exit 2  742ms
+     ✓ checks a register on disk: a unit fails while a part is a stand-in, a flag is left or a pixel is flagged  4005ms
+     ✓ makes a pack of files only, under neutral names, with the key outside it  3727ms
+     ✓ answers wrong usage with exit 2  745ms
+ ✓ |unit| tests/tools.hostcredits.test.ts (5 tests) 14506ms
+     ✓ REFUSES a build that holds the music and does not carry every credit line of the config  6019ms
+     ✓ REFUSES a build that holds the words "supplied by Brandon Church", wherever they are  3837ms
+     ✓ PASSES a build that holds the music and carries the five lines, and a build without the music  4625ms
+stdout | tests/tools.places.test.ts > a placed row (M40 (b)) > reads each of the nine places within M40 (b)'s bounds of the page: 0.5 dB where it has a trim, 1.0 dB where it has none
+The nine places, both ears together, MEASURED (the page's figures are STATED): 1 Sal's mouth: page 1.55, mixer 1.55, page less mixer 0.00 dB; 2 Donnie's mouth: page 1.37, mixer 1.55, page less mixer -0.18 dB; 3 Vince's mouth: page 1.37, mixer 1.55, page less mixer -0.18 dB; 4 the radio's shelf: page 1.37, mixer 1.37, page less mixer 0.00 dB (trimmed); 5 the tape's place: page 0.58, mixer 0.57, page less mixer 0.01 dB (trimmed); 6 the fan: page -2.98, mixer -2.98, page less mixer 0.00 dB (trimmed); 7 the neon: page -1.23, mixer -1.23, page less mixer 0.00 dB (trimmed); 8 the street: page 1.48, mixer 1.55, page less mixer -0.07 dB; 9 the middle of the felt: page 2.43, mixer 1.46, page less mixer 0.97 dB.
+
+ ✓ |unit| tests/tools.places.test.ts (15 tests) 4824ms
+     ✓ leaves the room's tail of a click with no place where it was: mix.roomTailBelowDryDb under the click's own samples, either way  635ms
+     ✓ keeps the split between the ears equal power at every place: the gain moves both ears by the same amount  1102ms
+     ✓ reads each of the nine places within M40 (b)'s bounds of the page: 0.5 dB where it has a trim, 1.0 dB where it has none  665ms
+     ✓ has a trim only where the place stood more than 1.0 dB from the page with the one gain alone, and each trim is at a place of the page's column  422ms
+     ✓ lays the gain on after the room is fed: the room's tail of a placed click does not move with it  795ms
+     ✓ plays the tape that much over the radio's level in the mix, and says so in the record; a song and a mix that is not told get nothing  365ms
+ ✓ |unit| tests/tools.duck.test.ts (13 tests) 7012ms
+     ✓ lays the same gain over time on a plain sound as mixerDuckOf says, across the start and the end of a line  1402ms
+     ✓ names the mix's highest sample: when, on which side, the voices' part of it and the rows that sound there  869ms
+     ✓ turns nothing but the rows it is told: a bed, the radio and the voice itself keep their level under a line  1826ms
+     ✓ turns the plain sound's share of the room with it, and measures the voices over the rest block by block and line by line  2897ms
+ ✓ |unit| tests/tools.room.test.ts (8 tests) 3873ms
+     ✓ feeds a plain sound before its place and before its fall with distance: near, far and with no place, the tail is the same  1603ms
+     ✓ says a placed click in numbers by its own fold (mixerRoomOf): the game's tail, the same in both ears wherever the click is  947ms
+     ✓ feeds a voice, and leaves a bed dry  1069ms
+stdout | tests/tools.mix.test.ts > the list's loudness of beds and loops against the mixer's own measure (M31) > stands under 1.5 dB from what the mixer measures on the shipped file, each number read as it says it was
+M31, MEASURED on the shipped files of the first set: 22 pieces of beds and loops on the list; 15 numbers compared, 8 pieces with no loudness on the list (pour.stream, lighter.flame, tape.hiss, spray.stream, flare.burn, ext.blast, clip.buzz, clip.cut); the widest 0.04 dB apart (bed.room_tone, foldLufs against the fold: the list -40.4, the mixer -40.36); read over both channels: bed.room_tone (the list -37.2, the mixer -37.23).
+
+ ✓ |unit| tests/tools.mix.test.ts (3 tests) 2786ms
+     ✓ stands under 1.5 dB from what the mixer measures on the shipped file, each number read as it says it was  2551ms
+ ✓ |unit| tests/tools.cardswhole.test.ts (13 tests) 1984ms
+     ✓ a title, a top line or a caption's row wider than the card is shortened  419ms
+     ✓ a block marked runOn is never shortened: it goes on, and a tool with one picture a card then says so  1069ms
+ ✓ |unit| tests/tools.talkreview.test.ts (34 tests) 1484ms
+     ✓ brings each voice to the level the game's mix sets a voice, then the whole file to the program level  793ms
+ ✓ |unit| tests/tools.clip-captions.test.ts (31 tests) 150ms
+ ✓ |unit| tests/tools.radiosampler.test.ts (10 tests) 248ms
+ ✓ |unit| tests/tools.words.test.ts (2 tests) 21ms
+ ✓ |unit| tests/tools.gate.test.ts (31 tests) 50ms
+ ✓ |unit| tests/tools.sign.test.ts (4 tests) 17ms
+ ✓ |unit| tests/tools.clip-mouths.test.ts (5 tests) 8ms
+ ✓ |unit| tests/tools.media.test.ts (32 tests) 53896ms
+     ✓ mixes by the numbers of mix: the program level, the peak limit, the voices over the rest; skips a missing file; the same in gives the same bytes  1947ms
+     ✓ never gives a voice a gain that puts its own peak over mix.truePeakMaxDb (Decision B50): the smaller of the two gains, said in the levels  729ms
+     ✓ the radio's speaker: the band is the live player's own numbers, on the music and on the static, one channel at its place, and it feeds the room  1802ms
+     ✓ levels a piece that plays through a band by its loudness after that band, from the list, and stops where the list has no such number (M39, kit/addenda/011)  5784ms
+     ✓ one rule gives a row's gain, and the list's numbers are read before anything is measured (M31)  352ms
+     ✓ sets a bed shorter than one 0.4 s block by its class like a long one: its loudness is of the whole file, with no gate  626ms
+     ✓ plays the piece and not the whole source: the stretch the record names, at the level it ships at, when the row says and not later  1293ms
+     ✓ plays a piece's own cut whole, with no gain and no fade added, and names the road each sound took  1234ms
+     ✓ mixes a take with one sound there and one missing: the missing one is logged and skipped, exit 0, the same bytes twice  3712ms
+     ✓ gives silence, and no failure, for a take whose sounds have no file at all  1559ms
+     ✓ draws a short clip in two runs: the first stops after one chunk, the second uses it again; H.264 in MP4 with AAC, every frame there, the frames deleted  33841ms
+stdout | tests/tools.bed.test.ts > the bed with no place, alone (M42) > reads the kit's level on the page, over both channels, and the mixer's stands with the page's
+M42, MEASURED: bed.room_tone alone for 30 s, read from 1 s on, BS.1770 over both channels: the page (the live player in the browser, rendered offline) -43.04 LUFS; the mixer (mixTake, the program gain of 25.18 dB taken out) -43.16 LUFS; the kit's level -43 LUFS; the list says -37.2 LUFS of its file. The page stands -0.04 dB from the kit's level, the mixer -0.13 dB from the page.
+
+stdout | tests/tools.bed.test.ts > the bed with no place, alone (M42) > reads the kit's level in the Beds sampler too, where it is played in the middle by the fold's number
+M42, MEASURED: bed.room_tone in the Beds sampler (one channel, in the middle), its level from "listed, the one-channel fold's (foldLufs)": -42.96 LUFS before the video's one gain; the kit's level -43.
+
+ ✓ |browser| tests/tools.bed.test.ts (3 tests) 10015ms
+     ✓ reads the kit's level on the page, over both channels, and the mixer's stands with the page's  3300ms
+     ✓ reads the kit's level in the Beds sampler too, where it is played in the middle by the fold's number  1723ms
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+ ✓ |browser| tests/tools.page.test.ts (3 tests) 5574ms
+     ✓ a run in which src/main.ts is touched and then changed draws the same bytes as an untouched run  3724ms
+     ✓ the repo's own page is opened from such a copy: no watching server's client is in the page  1821ms
+ ✓ |browser| tests/tools.emulator.test.ts (7 tests) 2010ms
+     ✓ hands frames on while the context is whole, then says plainly that it is lost, and stops  379ms
+ ✓ |browser| tests/tools.browser.test.ts (3 tests) 1332ms
+     ✓ runs at a screen's pace and its picture comes back  1254ms
+
+ Test Files  21 passed (21)
+      Tests  302 passed (302)
+   Start at  07:57:28
+   Duration  76.31s (transform 2.62s, setup 0ms, import 6.65s, tests 161.40s, environment 2ms)
+

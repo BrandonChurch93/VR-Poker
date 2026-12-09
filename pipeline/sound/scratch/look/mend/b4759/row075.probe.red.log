@@ -1,0 +1,50 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz.scratch.b4759.test.ts > the script's sounds under a line against their lines, no night (B4759 (2)) > no sound of the script is over 1 less the floor (0.75) of its line, by the list's lengths and by the silent lengths
+the script's sounds under a line:
+D2.r01 under D2.02, the list's lengths: 102 of 185 ticks, 0.551
+D2.r01 under D2.02, silent lengths: 48 of 72 ticks, 0.667
+D2.r02 under D2.33, the list's lengths: 104 of 186 ticks, 0.559
+D2.r02 under D2.33, silent lengths: 48 of 204 ticks, 0.235
+D2.r04 under D2.78, the list's lengths: 44 of 117 ticks, 0.376
+D2.r04 under D2.78, silent lengths: 48 of 72 ticks, 0.667
+
+ ❯ |unit| tests/zz.scratch.b4759.test.ts (6 tests | 1 failed | 5 skipped) 12ms
+     ↓ no sound under a line ends after its line, and each begins inside it
+     ↓ it begins on the earlier of two ticks, the line's share or the tick that lets it end with the line, and never before a quarter of the line
+     ↓ no sound under a line ends after its line, and each begins inside it
+     ↓ it begins on the earlier of two ticks, the line's share or the tick that lets it end with the line, and never before a quarter of the line
+     ↓ the script lays sounds under a line, and each has an entry of its own moment before it
+     × no sound of the script is over 1 less the floor (0.75) of its line, by the list's lengths and by the silent lengths 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz.scratch.b4759.test.ts > the script's sounds under a line against their lines, no night (B4759 (2)) > no sound of the script is over 1 less the floor (0.75) of its line, by the list's lengths and by the silent lengths
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "D2.r01 is 48 ticks under D2.02 of 72 (silent lengths): 0.667 of its line, over 0.75",
++   "D2.r04 is 48 ticks under D2.78 of 72 (silent lengths): 0.667 of its line, over 0.75",
++ ]
+
+ ❯ tests/zz.scratch.b4759.test.ts:158:18
+    156|     }
+    157|     console.log(`the script's sounds under a line:\n${print.join("\n")…
+    158|     expect(over).toEqual([]);
+       |                  ^
+    159|   });
+    160| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  07:20:48
+   Duration  6.45s (transform 888ms, setup 0ms, import 6.25s, tests 12ms, environment 0ms)
+

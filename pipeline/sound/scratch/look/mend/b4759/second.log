@@ -1,0 +1,206 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/livesound.looprows.test.ts (126 tests) 30194ms
+     ✓ buy.card: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1122ms
+     ✓ buy.short: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1138ms
+     ✓ buy.again: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  630ms
+     ✓ buy.lighter: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  396ms
+     ✓ buy.whiskey_bottle: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  304ms
+     ✓ buy.glass: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  392ms
+     ✓ buy.dice: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  333ms
+     ✓ buy.darts: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  346ms
+     ✓ use.darts.hit.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  308ms
+     ✓ use.ball.hit.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  338ms
+     ✓ use.flare.strike: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  440ms
+     ✓ use.clippers.newhair.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  343ms
+     ✓ use.tonic.grow.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  366ms
+     ✓ use.tonic.grow.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  365ms
+     ✓ use.tonic.shuffle: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  3355ms
+     ✓ hands.head.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  421ms
+ ✓ |unit| tests/livesound.listread.test.ts (5 tests) 24029ms
+     ✓ seed 2: the list read ends in tick 71,492 with 2,061 sound rows; silent lengths in tick 67,059 with 1,989; each says which in its first line and in its kept take, under two names  23591ms
+ ✓ |unit| tests/livesound.engine.test.ts (14 tests) 16283ms
+     ✓ gives the same log for the same night, twice over, and in live play as in capture  4963ms
+     ✓ gives the same log whether the ticks ran one at a time or in groups  1437ms
+     ✓ holds every line and every sound of the game that the stand-in's log held, on the same tick  1665ms
+     ✓ played live on a made-up audio context, leaves the night's log and state as they were  3679ms
+     ✓ gives the same log twice, and in live play as in capture  2852ms
+     ✓ holds the same sounds on the same ticks from the same places where the room writes none of them  1652ms
+ ✓ |unit| tests/livesound.dealhand.test.ts (1 test) 8455ms
+     ✓ as many sounds of cards.deal as cards dealt and drawn, one a card, at its place, none before it leaves, none the piece of the card before  8453ms
+stdout | tests/men.linewait.test.ts > the men's faces take a spoken row up at once (B2279 (2)) > three nights, the list read: no play of a man's waits more than 1 tick for his face, and his body's changes stay on his puppet steps
+MEASURED seed 2 (night.first, THE LIST READ (772 items, from public/audio/manifest.json on), 71492 ticks: 398 plays of the three men named by the man's state; ticks a play stood in the world's talk with his state not naming it: 1 ticks: 398; the longest 1 (Donnie, row E1.01, begun on tick 0, in the talk from tick 1, named by his state on tick 2); the tick his state names it less the play's start tick: 2 ticks: 398; plays gone from the talk before his state named them: 0
+MEASURED seed 1987 (night.first, THE LIST READ (772 items, from public/audio/manifest.json on), 121180 ticks: 661 plays of the three men named by the man's state; ticks a play stood in the world's talk with his state not naming it: 1 ticks: 661; the longest 1 (Donnie, row E1.01, begun on tick 0, in the talk from tick 1, named by his state on tick 2); the tick his state names it less the play's start tick: 2 ticks: 661; plays gone from the talk before his state named them: 0
+MEASURED seed 3 (night.first, THE LIST READ (772 items, from public/audio/manifest.json on), 101814 ticks: 544 plays of the three men named by the man's state; ticks a play stood in the world's talk with his state not naming it: 1 ticks: 544; the longest 1 (Donnie, row E1.01, begun on tick 0, in the talk from tick 1, named by his state on tick 2); the tick his state names it less the play's start tick: 2 ticks: 544; plays gone from the talk before his state named them: 0
+
+ ✓ |unit| tests/livesound.radiofirst.test.ts (4 tests) 5421ms
+     ✓ starts at the room's own place in the piece, inside its file's length by the list, for 201 seeds  2276ms
+     ✓ starts every later piece of the night at its first sample  3119ms
+stdout | tests/men.linewait.test.ts > the men's faces take a spoken row up at once (B2279 (2)) > drawn, seed 2, the rough files: from the tick his face's row names a play, each man's drawn face shows that play on every tick the face player says it for his face's row (its rule on the join's line: the faces' e78fbe5e, a play from its own first tick), on no other, and first no later than 3 ticks after the play's first tick (12 plays a man)
+MEASURED seed 2 (night.first, the list read), to tick 10873, the rough files: plays read Sal 12, Vince 12, Donnie 12; of them taken up for his face before his body's puppet step Sal 11, Vince 12, Donnie 8; the tick the handed world names the play less its start tick: 2 ticks: 36; the tick his DRAWN face first shows the play less its start tick: 2 ticks: 36 (what lies between the two is the face player's own, src/faces/line.ts, a face step of 4 ticks: not this file's bar, printed for the lead); faults 0; first shown more than 3 ticks after the play's first tick: 0
+
+ ✓ |unit| tests/men.linewait.test.ts (2 tests) 94214ms
+     ✓ three nights, the list read: no play of a man's waits more than 1 tick for his face, and his body's changes stay on his puppet steps  91099ms
+     ✓ drawn, seed 2, the rough files: from the tick his face's row names a play, each man's drawn face shows that play on every tick the face player says it for his face's row (its rule on the join's line: the faces' e78fbe5e, a play from its own first tick), on no other, and first no later than 3 ticks after the play's first tick (12 plays a man)  3113ms
+stdout | tests/livesound.room.test.ts > the room's kind: the function's answer to one sample at 48,000 samples a second (M36, 3a to 3e) > meets all five points, and says what each reads
+The room's kind, MEASURED at 48000 Hz, room 0.5 s. left: start 0.00 ms; density lowest 0.900, median 0.993 over 26 windows; fall of 60 dB over the room's seconds: 250 Hz 1.152, 500 Hz 1.071, 1000 Hz 1.011, 2000 Hz 0.920, 4000 Hz 0.873, 8000 Hz 0.800. right: start 0.00 ms; density lowest 0.936, median 0.991 over 26 windows; fall of 60 dB over the room's seconds: 250 Hz 1.162, 500 Hz 1.099, 1000 Hz 1.046, 2000 Hz 0.925, 4000 Hz 0.872, 8000 Hz 0.799. Ears: correlation -0.0224, energies -0.0000 dB apart. The click's tail over the dry click -18.0000 dB.
+
+stdout | tests/livesound.room.test.ts > the room's kind: the function's answer to one sample at 48,000 samples a second (M36, 3a to 3e) > d, for knowing only: the same falls read through a band with upright walls beside the Butterworth band's
+The fall of 60 dB over the room's seconds, MEASURED, Butterworth band / upright band (for knowing only). left: 250 Hz 1.152 / 3.460, 500 Hz 1.071 / 2.691, 1000 Hz 1.011 / 1.378, 2000 Hz 0.920 / 0.967, 4000 Hz 0.873 / 0.881, 8000 Hz 0.800 / 0.829. right: 250 Hz 1.162 / 3.419, 500 Hz 1.099 / 1.839, 1000 Hz 1.046 / 1.164, 2000 Hz 0.925 / 0.945, 4000 Hz 0.872 / 0.888, 8000 Hz 0.799 / 0.862.
+
+ ✓ |unit| tests/livesound.listcheck.test.ts (9 tests) 3629ms
+     ✓ the shipped list over the tree's own files: no refusal, and the rows and pieces are counted  420ms
+     ✓ a band row with `lufs` and no `lufsAfterBand` is refused, with the row's name and why (M39)  310ms
+     ✓ a row that is no item (no kind the page knows) is a refusal  301ms
+     ✓ the command itself: exit 1 and the row's name on a faulty list, exit 0 and the counts on the shipped one  1583ms
+stdout | tests/livesound.room.test.ts > a check of each check: a made-up answer that breaks one point misses that point and no other > d: every band dying at one speed misses d alone; so do highs that die far too fast
+M36's withdrawn speeds in this function, MEASURED (for knowing only): 8 kHz 0.673 / 0.673, 4 kHz 0.819 / 0.812 of the room's seconds; points missed: none.
+
+stdout | tests/livesound.room.test.ts > the room is one pure function > says what the five points read at 44,100 samples a second, where e is held too
+The room's kind, MEASURED at 44100 Hz, room 0.5 s. left: start 0.02 ms; density lowest 0.933, median 0.990 over 26 windows; fall of 60 dB over the room's seconds: 250 Hz 1.163, 500 Hz 1.075, 1000 Hz 1.006, 2000 Hz 0.920, 4000 Hz 0.874, 8000 Hz 0.791. right: start 0.00 ms; density lowest 0.911, median 0.997 over 26 windows; fall of 60 dB over the room's seconds: 250 Hz 1.232, 500 Hz 1.075, 1000 Hz 1.015, 2000 Hz 0.932, 4000 Hz 0.856, 8000 Hz 0.791. Ears: correlation -0.0167, energies -0.0000 dB apart. The click's tail over the dry click -18.0000 dB. Points missed at this rate: none.
+
+stdout | tests/livesound.room.test.ts > folding a sound with the room (roomFold, for the mixer) > gives the plain sum, sample for sample, cut at the feed's own length
+roomFold against the plain sum, MEASURED: the widest difference 9.30e-10 where the largest sample is 2.93e-2.
+
+ ✓ |unit| tests/livesound.room.test.ts (21 tests) 3165ms
+     ✓ d, for knowing only: the same falls read through a band with upright walls beside the Butterworth band's  805ms
+     ✓ c: one signal in both ears misses c alone; so do two unlike ears 1 dB apart  336ms
+     ✓ d: every band dying at one speed misses d alone; so do highs that die far too fast  479ms
+     ✓ gives the plain sum, sample for sample, cut at the feed's own length  443ms
+ ✓ |unit| tests/livesound.trim.test.ts (14 tests) 2690ms
+     ✓ the mixer: the same row comes out its trim under the row at gain 1, bed by bed and for the fan's tick  2375ms
+ ✓ |unit| tests/livesound.deal.test.ts (28 tests) 2880ms
+     ✓ each shipped set's own loudest sample, opus and mp3, is within one tick of the cut's, for every piece  656ms
+     ✓ the other number of the record (used by nothing) is still the first set's: the last sample within 20 dB of the loudest  362ms
+     ✓ the script that measures the marks (npm run sound:dealmark) gives the same numbers and faults none  1026ms
+stdout | tests/livesound.radio.test.ts > music is never in the first load > holds the shipped list's first load inside budgets.site.firstLoadMb with no music in it
+The first load of the shipped list (first set): 1.72 MB of the button's share, 1.88 MB fetched in all when the button's share was in; 20.93 MB when nothing was left to load; 5 music items on the list, 5 not fetched.
+
+ ✓ |unit| tests/livesound.radio.test.ts (9 tests) 2369ms
+     ✓ gives the same order for the same seed and another for another seed  933ms
+     ✓ brings each of the four to mix.radioBelowVoiceDb under the voices by its own listed loudness, out of one speaker at the radio's place, sent to the room  819ms
+stdout | tests/livesound.roomfeed.test.ts > the room's feed in the live player, as numbers (M36 points 4 and 5) > the send's level: the click's tail stands mix.roomTailBelowDryDb under the click's own samples, with every gain on the way at 1
+The room's send in the live player, MEASURED on the made-up graph at 48000 Hz: the click (1000 Hz, 5 ms, -6 dB) has its tail -18.0000 dB over its own samples; the tail's energy, a plain sum: left -6.15 dB, right -6.29 dB; the click's own 14.79 dB.
+
+stdout | tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's
+The list's timing: 635 lines on the list, 635 with a timing, 3488 words, 0 not passed.
+
+ ✓ |unit| tests/livesound.loader.test.ts (23 tests) 2663ms
+     ✓ gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night  2238ms
+stdout | tests/livesound.roomfeed.test.ts > the room, the mixer beside the live player (M36) > the send's level and the feed before the place: the mixer's tail of the click is the live player's, at every place
+The room, the two players, MEASURED: live: tail -18.00 dB over the click, left -6.15 dB, right -6.29 dB. The mixer: no place: tail -18.00 dB over the click, left -6.15, right -6.29 (its dry sound at the ears, not held here, B90: left 11.78, right 11.78); Sal's mouth: tail -18.00 dB over the click, left -6.15, right -6.29 (its dry sound at the ears, not held here, B90: left 13.33, right 13.33); 3 m to the right: tail -18.00 dB over the click, left -6.15, right -6.29 (its dry sound at the ears, not held here, B90: left -307.92, right 16.34); left and near: tail -18.00 dB over the click, left -6.15, right -6.29 (its dry sound at the ears, not held here, B90: left 16.06, right 4.30).
+
+stdout | tests/livesound.roomfeed.test.ts > the room, the mixer beside the live player (M36) > M35 on the send: what a plain sound sends to the room has the same level over time in both players, within 1.5 dB
+Under a voice, what the table's sounds send to the room, the two players, MEASURED: before (1.567 s) live 0.00 dB, mixer 0.00 dB; inside (1.867 s) live -10.00 dB, mixer -10.00 dB; after (3.367 s) live 0.00 dB, mixer 0.00 dB. The ramp: live 0.080 s, mixer 0.080 s.
+
+ ✓ |unit| tests/livesound.roomfeed.test.ts (6 tests) 1972ms
+     ✓ the send's level: the click's tail stands mix.roomTailBelowDryDb under the click's own samples, with every gain on the way at 1  541ms
+     ✓ the send's level and the feed before the place: the mixer's tail of the click is the live player's, at every place  1238ms
+ ✓ |unit| tests/livesound.played.test.ts (17 tests) 1462ms
+     ✓ B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both  301ms
+     ✓ B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault  308ms
+stdout | tests/livesound.limiter.test.ts > the limiter in front of the guard's curve (M41, point 4) > M41's proof (i) on the arithmetic: tones at 110 Hz and 1 kHz driven 3.4 dB over leave with all harmonics together under -80 dB, the peak at the threshold
+The limiter's arithmetic, MEASURED in node: a 110 Hz tone 3.4 dB over: all harmonics together -138.2 dB against the tone, highest sample -1.0000 dB, the gain between -3.4000 and -3.3998 dB.
+The limiter's arithmetic, MEASURED in node: a 1000 Hz tone 3.4 dB over: all harmonics together -149.1 dB against the tone, highest sample -1.0000 dB, the gain between -3.4000 and -3.4000 dB.
+
+stdout | tests/livesound.limiter.test.ts > the limiter in front of the guard's curve (M41, point 4) > goes down in time and without a step, and comes back to exactly 1: after a burst 3.4 dB over, the samples leave bit for bit again
+The limiter's arithmetic, MEASURED in node: a burst 3.4 dB over for 100 ms: deepest gain -3.400 dB, the largest step of the gain between two samples 2.56e-3 (0.0222 dB), back at exactly 1 354.5 ms after the burst's last sample left.
+
+ ✓ |unit| tests/livesound.limiter.test.ts (7 tests) 1534ms
+     ✓ holds the sum at mix.truePeakMaxDb by sample, with ONE gain for both ears: no sample leaves over it, and the two ears are turned alike  1039ms
+     ✓ M41's proof (i) on the arithmetic: tones at 110 Hz and 1 kHz driven 3.4 dB over leave with all harmonics together under -80 dB, the peak at the threshold  411ms
+ ✓ |unit| tests/livesound.leastfade.test.ts (10 tests) 1497ms
+     ✓ the rise and the fall of a loop with fadeTicks 0 are the same seconds in a clip's mix as on the page  1324ms
+ ✓ |unit| tests/livesound.player.test.ts (44 tests) 1563ms
+     ✓ plays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57)  385ms
+stdout | tests/livesound.levels.test.ts > the mixer and the live player set one level (M31) > gives every bed, every loop and every music item on the list a gain within 1.5 dB of the mixer's
+M31: 27 rows of beds, loops and music on the list; 19 compared, 8 skipped for no lufs on the list (pour.stream piece 1, lighter.flame piece 1, tape.hiss piece 1, spray.stream piece 1, flare.burn piece 1, ext.blast piece 1, clip.buzz piece 1, clip.cut piece 1); the widest 0.000 dB apart.
+
+stdout | tests/livesound.levels.test.ts > the mixer and the live player set one level (M31) > B89: a song through the radio's band, the tape and the static get one gain in the two players, both read from lufsAfterBand (M39)
+B89, the two players through the band, MEASURED from the list: radio.apero_hour: live -9.41 dB, mixer -9.41 dB, the mixer's loudness -27.59 (listed, after its band (lufsAfterBand)) through [300,3400], the list's lufsAfterBand -27.59, lufs -22; radio.last_kiss_goodnight: live -12.29 dB, mixer -12.29 dB, the mixer's loudness -24.71 (listed, after its band (lufsAfterBand)) through [300,3400], the list's lufsAfterBand -24.71, lufs -22.1; radio.in_your_arms: live -16.57 dB, mixer -16.57 dB, the mixer's loudness -20.43 (listed, after its band (lufsAfterBand)) through [300,3400], the list's lufsAfterBand -20.43, lufs -21.6; radio.niles_blues: live -10.48 dB, mixer -10.48 dB, the mixer's loudness -26.52 (listed, after its band (lufsAfterBand)) through [300,3400], the list's lufsAfterBand -26.52, lufs -21.3; tape.donnie: live -6.15 dB, mixer -14.15 dB, the mixer's loudness -22.85 (listed, after its band (lufsAfterBand)) through [90,9000], the list's lufsAfterBand -22.85, lufs -23.4; bed.radio_static: live -1.13 dB, mixer -1.13 dB, the mixer's loudness -41.87 (listed, after its band (lufsAfterBand)) through [300,3400], the list's lufsAfterBand -41.87, lufs -43.2.
+
+stdout | tests/livesound.levels.test.ts > levelled as heard: a piece that plays through a band (M39) > finds lufsAfterBand on the list for every piece that plays through a band and is set by a loudness, so no row of a night stops the player
+M39, the list: 6 pieces play through a band and are set by a loudness (bed.radio_static -43.2 before, -41.87 after; radio.last_kiss_goodnight -22.1 before, -24.71 after; radio.in_your_arms -21.6 before, -20.43 after; radio.apero_hour -22 before, -27.59 after; radio.niles_blues -21.3 before, -26.52 after; tape.donnie -23.4 before, -22.85 after); without lufsAfterBand: none.
+
+ ✓ |unit| tests/tools.talkreview.test.ts (34 tests) 1076ms
+     ✓ brings each voice to the level the game's mix sets a voice, then the whole file to the program level  551ms
+stdout | tests/livesound.levels.test.ts > levelled as heard: a piece that plays through a band (M39) > the check of M39: after the band and the gain the four songs of the radio lie within 0.5 dB of one another, at the radio's place under the voices
+M39, the four songs, from the list's numbers and the live player's rule: radio.last_kiss_goodnight: -22.1 LUFS before the band, -24.71 after, gain -12.29 dB, heard at -37.00 LUFS; radio.in_your_arms: -21.6 LUFS before the band, -20.43 after, gain -16.57 dB, heard at -37.00 LUFS; radio.apero_hour: -22 LUFS before the band, -27.59 after, gain -9.41 dB, heard at -37.00 LUFS; radio.niles_blues: -21.3 LUFS before the band, -26.52 after, gain -10.48 dB, heard at -37.00 LUFS. Apart: 0.00 dB. By the rule before M39 they were 6.76 dB apart.
+
+ ✓ |unit| tests/livesound.levels.test.ts (24 tests) 1253ms
+     ✓ gives every bed, every loop and every music item on the list a gain within 1.5 dB of the mixer's  659ms
+stdout | tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > is what the tool writes now from the shipped list, and --check says so
+sound:ranked: src/sound/ranked.json is what the tool writes now (132 sounds, 98 of several pieces, 98 of them by peakDb, 73 whose order is not the order they were cut; 292 spans of 119 sounds that are not loops, 0 with a piece that has none).
+
+ ✓ |unit| tests/livesound.ranking.test.ts (4 tests) 244ms
+ ✓ |unit| tests/livesound.ranked.test.ts (12 tests) 504ms
+stdout | tests/livesound.duck.test.ts > a plain sound under a line, in the live player (M35) > goes down and comes back over TUNING.duckSeconds each, from the frame after the line's row and after the file's end
+Under a voice, the live player, MEASURED on the made-up graph: the line's row in tick 100 (1.6667 s), its file 1.5 s; down from 1.6667 s over 0.080 s to -10.00 dB; back from 3.1833 s over 0.080 s.
+
+stdout | tests/livesound.duck.test.ts > a plain sound under a line, in the live player (M35) > turns what the table's sounds send to the room with them: the same level at the same instants, the same ramps (M36 point 4)
+Under a voice, the room's share in the live player, MEASURED on the made-up graph: the table's sounds 0.00 dB before the line, -10.00 dB 0.2 s into it, 0.00 dB 0.2 s after it; what they send to the room 0.00, -10.00, 0.00 dB; the widest the two stand apart over the night, read every 10 ms, 0.00 dB.
+
+ ✓ |unit| tests/livesound.peaks.test.ts (12 tests) 440ms
+stdout | tests/livesound.duck.test.ts > a plain sound under a line, the mixer beside the live player (M35) > gives a plain sound the same level over time in both players, within 1.5 dB, and the same ramp
+Under a voice, the two players, MEASURED: before (1.567 s) live 0.00 dB, mixer 0.00 dB; inside (1.867 s) live -10.00 dB, mixer -10.00 dB; after (3.367 s) live 0.00 dB, mixer 0.00 dB. The ramp: live 0.080 s, mixer 0.080 s. The depth: live 10 dB, mixer 10 dB.
+
+ ✓ |unit| tests/livesound.duck.test.ts (6 tests) 500ms
+     ✓ stands at its own level before the line, mix.voiceOverRestMinDb down 0.2 s into it, and back 0.2 s after it  353ms
+ ✓ |unit| tests/livesound.held.test.ts (3 tests) 244ms
+ ✓ |unit| tests/livesound.peanut.test.ts (13 tests) 265ms
+stdout | tests/livesound.demand.test.ts > a line called while its decode has not landed (the lead's B3654 A) > is held by the player's rule, not skipped and not counted, and starts when the decode lands, at its own first sample: held 30 ticks here, it starts 0 ms into its file, 500 ms behind the night
+E1.01, said on tick 1 while its decode had not landed, was held 30 ticks and started 0 ms into its file, 500 ms behind the night (made-up clock; how that is heard: UNKNOWN)
+
+ ✓ |unit| tests/livesound.demand.test.ts (10 tests) 173ms
+ ✓ |unit| tests/livesound.log.test.ts (17 tests) 219ms
+ ✓ |unit| tests/livesound.places.test.ts (1 test) 153ms
+ ✓ |unit| tests/livesound.start.test.ts (11 tests) 166ms
+stdout | tests/scene.sal.played.test.ts > the table from the game to Sal's body file > every thing the puppet's system can make Sal do is a row of PLAYED.md, once: each action and variant, each look, the tell, each act and each answer
+MEASURED 154 rows of the game in src/scenes/sal/built/PLAYED.md: 80 action rows, 6 looks, 1 tell, 34 acts, 33 answers
+
+ ✓ |unit| tests/livesound.fadestart.test.ts (4 tests) 191ms
+stdout | tests/scene.sal.played.test.ts > the table from the game to Sal's body file > SKIPPED with no body file at /home/user/workspace/VR-Poker/public/assets/men/sal-body.film.glb. With it: each of the file's performances is a row once, and PLAYED.md, cigar.json, seconds.json, and puff.json are what the tool gives for this file
+MEASURED 143 performances in the file; 154 rows of the game: 55 PLAYS, 26 UNKNOWN, 73 NONE; 4 performance(s) move the cigar
+
+stdout | tests/scene.sal.played.test.ts > the seconds of Sal's actions > an action he picks on his own takes the performance's seconds when the caller says it is Sal's and which variant; with no such word, and for Vince and for Donnie, it takes the stand-in's seconds as before
+MEASURED the seconds of the 9 actions he picks on his own, the stand-in's and then the drawn performance's: sip #0 2.20 s -> 4.20 s; sip #1 2.20 s -> 5.00 s; sip #2 2.20 s -> 3.87 s; puff his cigar #0 2.00 s -> 2.93 s; puff his cigar #1 2.00 s -> 3.60 s; puff his cigar #2 2.00 s -> 3.07 s; square the deck #0 1.20 s -> 2.93 s; shoot his cuffs #0 1.60 s -> 2.93 s; smooth his jacket #0 1.60 s -> 2.93 s; fix his hair #0 1.40 s -> 1.40 s; fix his hair #1 1.40 s -> 1.40 s; fix his hair #2 1.40 s -> 1.40 s; play with his chain #0 1.60 s -> 2.93 s; drum the rail #0 1.20 s -> 2.93 s; eat a peanut #0 1.80 s -> 2.93 s
+
+ ✓ |unit| tests/scene.sal.played.test.ts (7 tests) 129ms
+stderr | tests/livesound.drawdiff.test.ts > sound:drawdiff, the plays whose drawn piece changes between two takes (M52) > a play that one take has and the other has not is counted as changed; with no takes named the tool exits 2
+sound:drawdiff: give two takes: --before A.take.json --after B.take.json
+
+ ✓ |unit| tests/livesound.drawdiff.test.ts (4 tests) 27ms
+stdout | tests/talk.underline.test.ts > a sound under the line on 36 paper nights, 'the list\'s lengths' (B4741) > no sound under a line ends after its line, and each begins inside it
+the list's lengths, 36 paper nights:
+19 times: D2.r04 under D2.78: line 117 ticks, sound 44, begins on tick 59 of it, ends -14 ticks after it; sound over line 0.376
+22 times: D2.r01 under D2.02: line 185 ticks, sound 102, begins on tick 83 of it, ends 0 ticks after it; sound over line 0.551
+23 times: D2.r02 under D2.33: line 186 ticks, sound 104, begins on tick 82 of it, ends 0 ticks after it; sound over line 0.559
+
+stdout | tests/talk.underline.test.ts > a sound under the line on 36 paper nights, 'silent lengths' (B4741) > no sound under a line ends after its line, and each begins inside it
+silent lengths, 36 paper nights:
+16 times: D2.r01 under D2.02: line 72 ticks, sound 48, begins on tick 24 of it, ends 0 ticks after it; sound over line 0.667
+21 times: D2.r02 under D2.33: line 204 ticks, sound 48, begins on tick 102 of it, ends -54 ticks after it; sound over line 0.235
+21 times: D2.r04 under D2.78: line 72 ticks, sound 48, begins on tick 24 of it, ends 0 ticks after it; sound over line 0.667
+
+stdout | tests/talk.underline.test.ts > the script's sounds under a line against their lines, no night (B4759 (2)) > no sound of the script is over 1 less the floor (0.75) of its line, by the list's lengths and by the silent lengths
+the script's sounds under a line:
+D2.r01 under D2.02, the list's lengths: 102 of 185 ticks, 0.551
+D2.r01 under D2.02, silent lengths: 48 of 72 ticks, 0.667
+D2.r02 under D2.33, the list's lengths: 104 of 186 ticks, 0.559
+D2.r02 under D2.33, silent lengths: 48 of 204 ticks, 0.235
+D2.r04 under D2.78, the list's lengths: 44 of 117 ticks, 0.376
+D2.r04 under D2.78, silent lengths: 48 of 72 ticks, 0.667
+
+ ✓ |unit| tests/talk.underline.test.ts (6 tests) 13ms
+ ✓ |unit| tests/livesound.gagids.test.ts (3 tests) 6ms
+ ✓ |unit| tests/livesound.heldlines.test.ts (9 tests) 146140ms
+     ✓ seed 1987: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played  70030ms
+     ✓ seed 2: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played  31409ms
+     ✓ seed 3: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played  44613ms
+
+ Test Files  35 passed (35)
+      Tests  520 passed (520)
+   Start at  07:41:48
+   Duration  149.31s (transform 8.13s, setup 0ms, import 54.00s, tests 355.76s, environment 3ms)
+

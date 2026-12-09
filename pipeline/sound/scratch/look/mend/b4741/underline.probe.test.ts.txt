@@ -1,0 +1,48 @@
+// SCRATCH for one run (the lead's B4741): where each sound "under the line" begins and ends against its line,
+// on paper nights with the shipped list's lengths. Removed after the run.
+import { readFileSync } from "node:fs";
+import { expect, test, vi } from "vitest";
+import { config } from "../src/core/config";
+import { lineSecondsFrom, readManifest } from "../src/sound/manifest";
+import { firstNightMemory, type Said, type TalkMemory } from "../src/talk/facts";
+import { playPaperNight } from "../src/talk/paper-night";
+
+vi.setConfig({ testTimeout: 600000 });
+const fromList = lineSecondsFrom(readManifest(JSON.parse(readFileSync("public/audio/manifest.json", "utf8"))).manifest);
+const voice = (s: Said) => s.what === "line" || s.what === "sound" || s.what === "cue";
+
+const read = (lineSeconds: ((id: string) => number | undefined) | undefined, seeds: number[]) => {
+  const rows: string[] = [];
+  const after: string[] = [];
+  const count = new Map<string, number>();
+  let memory: TalkMemory = firstNightMemory();
+  for (const seed of seeds) {
+    const n = playPaperNight({ seed, hands: 20, memory, foolingPerMinute: seed % 3 === 0 ? 0.5 : 4, ending: (["bust", "leaves", "keeps_keys"] as const)[seed % 3], lineSeconds });
+    memory = n.memory;
+    const v = n.said.filter(voice);
+    for (const s of v) {
+      if (s.lands !== "under the line") continue;
+      const line = [...v].reverse().find((o) => o.moment === s.moment && o.lands !== "under the line" && o.tick <= s.tick && v.indexOf(o) < v.indexOf(s));
+      if (!line) { rows.push(`seed ${seed}: ${s.lineId} has no line before it`); continue; }
+      const L = line.endTick - line.tick, C = s.endTick - s.tick, at = s.tick - line.tick, over = s.endTick - line.endTick;
+      const key = `${s.lineId} under ${line.lineId}: line ${L} ticks, cue ${C}, begins at ${at}, ends ${over} after the line; cue/line ${(C / L).toFixed(3)}`;
+      count.set(key, (count.get(key) ?? 0) + 1);
+      if (over > 0) after.push(`seed ${seed}: ${s.lineId} ends ${over} ticks after ${line.lineId}`);
+    }
+  }
+  for (const [k, c] of count) rows.push(`${c}x ${k}`);
+  return { rows, after };
+};
+
+const SEEDS = Array.from({ length: 36 }, (_, i) => i + 1);
+test("with the list's lengths: no sound under a line ends after its line", () => {
+  const r = read(fromList, SEEDS);
+  console.log(`LIST LENGTHS, ${SEEDS.length} paper nights:\n` + r.rows.sort().join("\n"));
+  expect(r.after).toEqual([]);
+});
+test("with silent lengths: no sound under a line ends after its line", () => {
+  const r = read(undefined, SEEDS);
+  console.log(`SILENT LENGTHS, ${SEEDS.length} paper nights:\n` + r.rows.sort().join("\n"));
+  expect(r.after).toEqual([]);
+});
+test(`tick rate ${config.clock.tickHz}`, () => expect(config.clock.tickHz).toBe(60));

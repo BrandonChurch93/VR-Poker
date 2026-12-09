@@ -1,0 +1,24 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz.scratch.b4741.test.ts > with the list's lengths: no sound under a line ends after its line
+LIST LENGTHS, 36 paper nights:
+15x D2.r04 under D2.78: line 117 ticks, cue 44, begins at 59, ends -14 after the line; cue/line 0.376
+22x D2.r02 under D2.33: line 186 ticks, cue 104, begins at 82, ends 0 after the line; cue/line 0.559
+25x D2.r01 under D2.02: line 185 ticks, cue 102, begins at 83, ends 0 after the line; cue/line 0.551
+
+stdout | tests/zz.scratch.b4741.test.ts > with silent lengths: no sound under a line ends after its line
+SILENT LENGTHS, 36 paper nights:
+15x D2.r01 under D2.02: line 72 ticks, cue 48, begins at 24, ends 0 after the line; cue/line 0.667
+20x D2.r04 under D2.78: line 72 ticks, cue 48, begins at 24, ends 0 after the line; cue/line 0.667
+22x D2.r02 under D2.33: line 204 ticks, cue 48, begins at 102, ends -54 after the line; cue/line 0.235
+
+ ✓ |unit| tests/zz.scratch.b4741.test.ts (3 tests) 5076ms
+   ✓ with the list's lengths: no sound under a line ends after its line  2821ms
+   ✓ with silent lengths: no sound under a line ends after its line  2252ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  07:03:13
+   Duration  5.67s (transform 303ms, setup 0ms, import 419ms, tests 5.08s, environment 0ms)
+

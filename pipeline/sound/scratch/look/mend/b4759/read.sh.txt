@@ -1,0 +1,16 @@
+cd /home/user/workspace/VR-Poker
+export VRPOKER_AGENT=sound_owner_ninth NO_COLOR=1 SOUND_STT_PYTHON=/dev/shm/held/stt/venv/bin/python SOUND_ALIGN_PYTHON=/dev/shm/held/align/venv/bin/python
+D=/tmp/look/mend/b4759
+rm -f $D/read.done $D/*.exit; git status --short > $D/read.dirty; git rev-parse HEAD > $D/read.tip; git rev-parse --abbrev-ref HEAD > $D/read.branch
+TZ=America/Boise date '+%-I:%M:%S %p MT' > $D/read.begin
+npx tsc --noEmit -p . > $D/tsc.log 2>&1; echo $? > $D/tsc.exit
+npx vitest run tests/sound. tests/livesound. tests/talk. tests/talk- tests/pipeline-faces tests/audio tests/men.rowswhole tests/men.linewait tests/men.laughsaid > $D/set.log 2>&1
+echo $? > $D/set.exit
+TZ=America/Boise date '+%-I:%M:%S %p MT' > $D/set.end
+npx vitest run tests/tools. > $D/tools.log 2>&1
+echo $? > $D/tools.exit
+for t in table.dealjoin shop.economy-stress hands.playthrough; do
+  npx vitest run --project unit tests/$t > $D/$t.log 2>&1; echo $? > $D/$t.exit
+done
+git status --short > $D/read.dirty.after
+TZ=America/Boise date '+%-I:%M:%S %p MT' > $D/read.done

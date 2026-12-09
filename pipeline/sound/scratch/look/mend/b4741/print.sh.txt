@@ -1,0 +1,9 @@
+cd /home/user/workspace/VR-Poker
+export VRPOKER_AGENT=sound_owner_ninth NO_COLOR=1 SOUND_STT_PYTHON=/dev/shm/held/stt/venv/bin/python SOUND_ALIGN_PYTHON=/dev/shm/held/align/venv/bin/python
+D=/tmp/look/mend/b4741
+rm -f $D/print.done $D/*.exit; git status --short > $D/print.dirty; git rev-parse HEAD > $D/print.tip
+TZ=America/Boise date '+%-I:%M:%S %p MT' > $D/print.begin
+npx tsc --noEmit -p . > $D/tsc.log 2>&1; echo $? > $D/tsc.exit
+npx vitest run tests/sound. tests/livesound. tests/talk. tests/talk- tests/pipeline-faces tests/audio tests/tools.talkreview tests/men.rowswhole tests/faces.sal-laugh-nights tests/faces.laugh-sound > $D/print.log 2>&1
+echo $? > $D/print.exit
+TZ=America/Boise date '+%-I:%M:%S %p MT' > $D/print.done
