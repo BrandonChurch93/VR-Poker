@@ -1,0 +1,9 @@
+public/assets/men/vince-head.rough.glb: fill points behind the lips: the line's own 34, off the line 26; FLAT triangles behind the lips with every fill corner the line's own 1, with a fill corner off the line 41
+public/assets/men/vince-head.rough.glb, the widest speech laid over the page's head at the look straight ahead (-0.15, 1.26, 0), the faces' owner's camera of m439 row 8: camera eye [0.0, 1.25, 0.898], aim [-0.859, 1.23, 0.0], 20.0 degrees, 640 x 640; box x 300..470, y 380..540; 1 px is 0.63 mm at the lips
+  the opening (mouth parts nearest the eye): 3033.94 px in area; columns with any 52.5 px; rows with any 83.6 px
+  the head's skin inside the opening: 576.98 px in area; by its triangle's kind: showing skin, its own paint 576.98
+  by its corners' kind, px in area by weight: skin before the lips 576.98; of all these the unshaded fill points 0.00
+  unlit drawn luma of those sub-px: over 60: 576.98 px in area; over 100: 576.98; least 124, middle 150, greatest 165; they touch 622 px, x 446..460, y 444..492
+  the greatest run of such sub-px: down one column 47.62 px, across one row 14.50 px
+  the same of those over luma 60 alone: down one column 47.62 px, across one row 14.50 px
+  px in area a column, x 446..: 23.7 46.4 45.1 43.9 42.9 41.9 40.8 39.8 38.7 37.7 36.9 36.1 35.3 34.4 33.4

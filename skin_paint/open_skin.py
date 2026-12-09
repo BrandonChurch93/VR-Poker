@@ -1,4 +1,4 @@
-"""open_skin.py <glb> <page read> <name> <x0,y0,x1,y1> [cam=ex,ey,ez,ax,ay,az,fovDeg] [shape=weight ...]: the head's own skin standing INSIDE the mouth's
+"""open_skin.py <glb> <page read> <name> <x0,y0,x1,y1> [cam=ex,ey,ez,ax,ay,az,fovDeg[,w,h]] [shape=weight ...]: the head's own skin standing INSIDE the mouth's
 opening, as the eye of the camera has it. In each sub-px column (8 a px) of the box: the opening runs from the highest to the lowest sub-px
 whose nearest surface is a mouth part of the head file (upper teeth, lower teeth, gums, tongue, lining); every sub-px between them whose
 nearest surface is the head's skin is counted (cells / 64 = px in area), split by its triangle's kind (showing skin; skin behind the lips)
@@ -65,10 +65,10 @@ for nd in j["nodes"]:
         L = np.eye(4); L[:3, :3] = quat(nd.get("rotation", [0, 0, 0, 1])) * np.array(nd.get("scale", [1, 1, 1]))[None, :]; L[:3, 3] = nd.get("translation", [0, 0, 0]); Mb = Mw @ L
     T = np.vstack([T, Tb + len(Pw)]); kind = np.r_[kind, np.full(len(Tb), 11)]; Pw = np.vstack([Pw, Pb @ Mb[:3, :3].T + Mb[:3, 3]])
 nHead = len(P)
-S = 8; W, H = 1280 * S, 720 * S; cv_ = [float(v) for v in CAMA[0].split(",")] if CAMA else [0, 1.25, 0.898, -0.859, 1.23, 0.0, 70]; eye = np.array(cv_[:3]); aim = np.array(cv_[3:6]); FOV = cv_[6]; f = aim - eye; f /= np.linalg.norm(f)
+S = 8; cv_ = [float(v) for v in CAMA[0].split(",")] if CAMA else [0, 1.25, 0.898, -0.859, 1.23, 0.0, 70]; eye = np.array(cv_[:3]); aim = np.array(cv_[3:6]); FOV = cv_[6]; WP, HP = (int(cv_[7]), int(cv_[8])) if len(cv_) > 8 else (1280, 720); W, H = WP * S, HP * S; f = aim - eye; f /= np.linalg.norm(f)
 r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f); t = math.tan(math.radians(FOV) / 2)
 v = Pw - eye; Z = v @ f; X = (v @ r / Z / (t * W / H) + 1) / 2 * W; Y = (1 - v @ u / Z / t) / 2 * H
-lips = Pw[:nHead][behind].mean(0); mmpx = 2 * float((lips - eye) @ f) * t / 720 * 1000
+lips = Pw[:nHead][behind].mean(0); mmpx = 2 * float((lips - eye) @ f) * t / HP * 1000
 x0b = int(max(np.floor(X.min()) - 1, 0)); y0b = int(max(np.floor(Y.min()) - 1, 0)); wd = int(min(np.ceil(X.max()) + 2, W)) - x0b; ht = int(min(np.ceil(Y.max()) + 2, H)) - y0b
 X = X - x0b; Y = Y - y0b; depth = np.full((ht, wd), 1e9); shows = np.zeros((ht, wd), np.uint8); tid = np.full((ht, wd), -1, np.int32); tx = X[T]; ty = Y[T]
 for ti in range(len(T)):
@@ -98,7 +98,7 @@ sub = shows[ra:rb, ca:cb]; tsub = tid[ra:rb, ca:cb]; mouth = np.isin(sub, (5, 6,
 rows_ = np.arange(sub.shape[0])[:, None] * np.ones((1, sub.shape[1]), int); top = np.where(mouth, rows_, 10 ** 9).min(0); bot = np.where(mouth, rows_, -1).max(0)
 inside = (rows_ > top[None, :]) & (rows_ < bot[None, :]) & skinS
 KN = {1: "showing skin, its own paint", 2: "showing skin, FLAT paint", 3: "skin behind the lips, its own paint", 4: "skin behind the lips, FLAT paint (the line's own points alone)", 12: "skin behind the lips, FLAT paint (a fill corner off the line)"}
-print(f"{glb}, {fname}: camera eye {[float(v) for v in eye]}, aim {[float(v) for v in aim]}, {FOV} degrees, 1280 x 720; box x {X0}..{X1}, y {Y0}..{Y1}; 1 px is {mmpx:.2f} mm at the lips")
+print(f"{glb}, {fname}: camera eye {[float(v) for v in eye]}, aim {[float(v) for v in aim]}, {FOV} degrees, {WP} x {HP}; box x {X0}..{X1}, y {Y0}..{Y1}; 1 px is {mmpx:.2f} mm at the lips")
 print(f"  the opening (mouth parts nearest the eye): {mouth.sum() / 64:.2f} px in area; columns with any {int(mouth.any(0).sum()) / 8:.1f} px; rows with any {int(mouth.any(1).sum()) / 8:.1f} px")
 print(f"  the head's skin inside the opening: {inside.sum() / 64:.2f} px in area; by its triangle's kind: " + "; ".join(f"{KN[k]} {((sub == k) & inside).sum() / 64:.2f}" for k in KN if ((sub == k) & inside).any()))
 acc_ = np.zeros(6); over60 = 0; lums = []; fl = 0.0; pxs_ = set()

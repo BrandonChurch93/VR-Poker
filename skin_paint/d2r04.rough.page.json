@@ -1,0 +1,131 @@
+{
+ "what": "what the page lays on Vince's head at the line D2.r04 laid as a cue from tick 1,200, read 22 ticks on, the voice's own sound file, the look at -0.15,1.26,0, preset night.first, seed 1988: every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights.mjs",
+ "mode": "line",
+ "tier": "rough",
+ "set": "rough",
+ "points": 7439,
+ "shapes": {
+  "eyeBlinkLeft": 0.0356,
+  "eyeLookDownLeft": 0.10587,
+  "eyeLookInLeft": 0.12169,
+  "eyeBlinkRight": 0.0356,
+  "eyeLookDownRight": 0.10587,
+  "eyeLookInRight": 0.20775,
+  "vince_toothpickBite": 1
+ },
+ "world": [
+  0.018102,
+  -0.00404,
+  -0.999828,
+  0,
+  0.036651,
+  0.999322,
+  -0.003374,
+  0,
+  0.999164,
+  -0.036584,
+  0.018237,
+  0,
+  -0.735065,
+  1.324644,
+  0.001153,
+  1
+ ],
+ "skinned": false,
+ "meshesOfTheHead": 1,
+ "toothpick": {
+  "world": [
+   0.023902,
+   0.160951,
+   -0.986673,
+   0,
+   0.033161,
+   0.986284,
+   0.161691,
+   0,
+   0.999164,
+   -0.036584,
+   0.018237,
+   0,
+   -0.691982,
+   1.220611,
+   -0.011645,
+   1
+  ],
+  "local": [
+   0.986286,
+   0.165048,
+   0,
+   0,
+   -0.165048,
+   0.986286,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0.013996,
+   -0.10234,
+   0.046619,
+   1
+  ],
+  "parent": "head"
+ },
+ "balls": {
+  "eyeball_L": [
+   -0.022689,
+   -0.003257,
+   -0.999737,
+   0,
+   -0.115415,
+   0.993317,
+   -0.000617,
+   0,
+   0.993058,
+   0.11537,
+   -0.022913,
+   0,
+   -0.729982,
+   1.322965,
+   -0.046567,
+   1
+  ],
+  "eyeball_R": [
+   0.003816,
+   0.00213,
+   -0.99999,
+   0,
+   -0.102004,
+   0.994782,
+   0.001729,
+   0,
+   0.994777,
+   0.101996,
+   0.004013,
+   0,
+   -0.734812,
+   1.322091,
+   0.054017,
+   1
+  ]
+ },
+ "cam": "0,1.25,0.898,-0.859,1.23,0,20",
+ "state": {
+  "tick": 1222,
+  "seed": 1988,
+  "lineId": "D2.r04",
+  "action": "idle",
+  "actionSince": 0,
+  "mouth": [
+   -0.7275,
+   1.245,
+   0.1247
+  ],
+  "head": [
+   -0.8521,
+   1.3494,
+   -0.0082
+  ]
+ }
+}

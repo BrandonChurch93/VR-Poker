@@ -20,10 +20,10 @@ const argv = process.argv.slice(2);
 const flag = (n, d = null) => { const i = argv.indexOf(`--${n}`); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
 const mode = flag("mode", "laugh"); const tier = flag("tier", "film"); const HEAD = flag("head"); const OUT = resolve(flag("out"));
 const W = Number(flag("w", "1280")); const H = Number(flag("h", "720")); const cam = flag("cam", "0,1.25,0.898,-0.827,1.26,0,13.3").split(",").map(Number);
-const SEAT_EYE = [0, 1.25, 0.898]; const LINE = "C6.21"; const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
-if (!["laugh", "rest", "far"].includes(mode)) throw new Error("--mode is laugh, rest or far"); const CLOSE = mode !== "far";
-const seed = CLOSE ? 1987 : Number(flag("seed", "2")); const tick = Number(flag("tick", "3998"));
-const { page, close } = await openPage({ width: W, height: H, tier, seed, query: { preset: CLOSE ? "hand.before-draw" : flag("preset", "night.open") } });
+const SEAT_EYE = [0, 1.25, 0.898]; const LINE = flag("line", "C6.21"); const OFFSET = Number(flag("offset", "60")); const LOOK = flag("look") ? flag("look").split(",").map(Number) : SEAT_EYE; const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
+if (!["laugh", "rest", "far", "line"].includes(mode)) throw new Error("--mode is laugh, rest, far or line"); const CLOSE = mode !== "far";
+const seed = mode === "line" ? Number(flag("seed", "1987")) : CLOSE ? 1987 : Number(flag("seed", "2")); const tick = Number(flag("tick", "3998"));
+const { page, close } = await openPage({ width: W, height: H, tier, seed, query: { preset: mode === "line" ? flag("preset", "hand.before-draw") : CLOSE ? "hand.before-draw" : flag("preset", "night.open") } });
 try {
   await page.addInitScript(() => {
     window.__pageWeightsLast = null; const t = new EventTarget(); window.__THREE_DEVTOOLS__ = t;
@@ -39,16 +39,17 @@ try {
   let state;
   if (CLOSE) {
     await page.evaluate(() => window.vrPoker.step(60));
-    state = await page.evaluate(({ lineId, cam, look, laugh }) => {
-      const w = window.vrPoker.state(); const baseTick = 1200; w.tick = baseTick + 60; w.talk.speaking.length = 0; const m = w.men.Vince;
+    state = await page.evaluate(({ lineId, cam, look, laugh, speak, offset }) => {
+      const w = window.vrPoker.state(); const baseTick = 1200; w.tick = baseTick + offset; w.talk.speaking.length = 0; const m = w.men.Vince;
       m.lineId = null; m.lastLineId = null; m.lineSince = 0; m.lineUntil = 0; m.action = "idle"; m.actionSince = 0; m.actionUntil = 0; m.temper = 0; m.tells = [];
       const endTick = baseTick + 240;
       if (laugh) { w.talk.speaking.push({ lineId, speaker: "Vince", what: "cue", startTick: baseTick, endTick, cutTick: null, momentId: null });
         m.lineId = lineId; m.lastLineId = lineId; m.lineSince = baseTick; m.lineUntil = endTick; m.action = "laugh"; m.variant = 0; m.actionSince = baseTick; m.actionUntil = endTick; }
+      if (speak) { w.talk.speaking.push({ lineId, speaker: "Vince", what: "cue", startTick: baseTick, endTick, cutTick: null, momentId: null }); m.lineId = lineId; m.lastLineId = lineId; m.lineSince = baseTick; m.lineUntil = endTick; }
       m.lookPoint = look; m.lookFromPoint = look; m.lookFromEyes = look; m.lookFromShoulders = look; m.lookFromStand = look; m.lookSince = baseTick - 120;
       window.vrPoker.setCamera(cam.slice(0, 3), cam.slice(3, 6), cam[6]); window.vrPoker.still("eyes");
       return { tick: w.tick, seed: w.seed, lineId: m.lineId, action: m.action, actionSince: m.actionSince, mouth: m.mouth, head: m.head };
-    }, { lineId: LINE, cam, look: SEAT_EYE, laugh: mode === "laugh" });
+    }, { lineId: LINE, cam, look: mode === "line" ? LOOK : SEAT_EYE, laugh: mode === "laugh", speak: mode === "line", offset: mode === "line" ? OFFSET : 60 });
   } else {
     state = await page.evaluate(({ tick, cam }) => {
       const start = window.vrPoker.state().tick; window.vrPoker.step(tick - start); let scanned = 0; while (window.vrPoker.state().men.Vince.lookAt !== "cards" && scanned < 6000) { window.vrPoker.step(1); scanned++; } if (scanned) window.vrPoker.step(20); const w = window.vrPoker.state(); const m = w.men.Vince;
@@ -68,7 +69,7 @@ try {
     return { balls, meshes: rows, toothpick: pick ? { world: Array.from(pick.matrixWorld.elements).map(r6), local: Array.from(pick.matrix.elements).map(r6), parent: pick.parent ? pick.parent.name : null } : null };
   });
   for (const m of read.meshes.slice(1)) if (JSON.stringify(m.shapes) !== JSON.stringify(read.meshes[0].shapes)) throw new Error("the head's meshes do not hold the same weights");
-  const out = { what: `what the page lays on Vince's head at ${mode === "laugh" ? "the laugh's still (line C6.21, 60 ticks into the laugh that starts at tick 1,200)" : mode === "rest" ? "the rest's still (tick 1,260, idle, no line)" : `the far frame (night.open, seed ${seed}, tick ${tick})`}: every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights.mjs`,
+  const out = { what: `what the page lays on Vince's head at ${mode === "laugh" ? "the laugh's still (line C6.21, 60 ticks into the laugh that starts at tick 1,200)" : mode === "rest" ? "the rest's still (tick 1,260, idle, no line)" : mode === "line" ? `the line ${LINE} laid as a cue from tick 1,200, read ${OFFSET} ticks on, the voice's own sound file, the look at ${LOOK.join(",")}, preset ${flag("preset", "hand.before-draw")}, seed ${seed}` : `the far frame (night.open, seed ${seed}, tick ${tick})`}: every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights.mjs`,
     mode, tier, set: tier, points: read.meshes[0].points, shapes: read.meshes[0].shapes, world: read.meshes[0].world, skinned: read.meshes[0].skinned, meshesOfTheHead: read.meshes.length, toothpick: read.toothpick, balls: read.balls, cam: cam.join(","), state };
   writeFileSync(OUT, JSON.stringify(out, null, 1)); console.log(JSON.stringify(out));
 } finally {
