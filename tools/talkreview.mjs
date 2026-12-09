@@ -67,7 +67,7 @@ import { UsageError, main, parse, sha256Of, shown, safeName, needDisk, recordOf,
 import { RATE, OWN as MIX_OWN, integratedLufs, truePeakDb, renderMix, wavBytes } from "./lib/mixer.mjs";
 import { decode } from "./lib/loader.mjs";
 import { heldWords, heldVoicesOf } from "./lib/levels.mjs";
-import { gainDbOf, RULE, mixTake, soundLogOf, roomOf } from "./mix.mjs"; // the one rule the mix uses: the game's own once it is on main
+import { gainDbOf, RULE, mixTake, soundLogOf, roomOf, leastFadeArgs } from "./mix.mjs"; // the one rule the mix uses: the game's own once it is on main
 import { exportName, keepFile } from "./keep.mjs";
 import { drawCardsWhole, cardsWholeOf, encodeCards, holdPeak, twoChannels, writeCardsList } from "./lib/cardvideo.mjs";
 
@@ -501,7 +501,7 @@ export const soundOf = (schedule, cfg, read, listed = () => null) => {
   const samples = new Map(schedule.rows.map((r) => [r.id, read(r.file)]));
   // One row of the log for each row, as the game writes a voice (src/sound/system.ts): kind "line", the man's own key.
   const events = schedule.rows.map((r) => ({ tick: r.startTick, id: r.id, kind: "line", take: 0, key: `line:${r.speaker}:${r.id}` }));
-  const mixed = renderMix({ events, ticks: schedule.ticks, tickHz: cfg.clock.tickHz, mix: cfg.mix, load: (row) => samples.get(row.id) ?? null, reverb: false, listed, gainOf: gainDbOf });
+  const mixed = renderMix({ events, ticks: schedule.ticks, tickHz: cfg.clock.tickHz, mix: cfg.mix, load: (row) => samples.get(row.id) ?? null, reverb: false, listed, gainOf: gainDbOf, ...leastFadeArgs() });
   if (mixed.skipped.length) throw new Error(`The mix skipped ${mixed.skipped.length} row(s): ${mixed.skipped.map((s) => s.id).join(", ")}.`);
   const rows = schedule.rows.map((r) => {
     const own = samples.get(r.id);

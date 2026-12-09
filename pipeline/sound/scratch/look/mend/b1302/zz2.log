@@ -1,0 +1,14 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz.tmp1302.test.ts > B2200 (2) live-page deferral: first drawn frame waits for no face or sound clip files > B2309 (3): past the button decode bound, Sit down proceeds and the player's standing rule plays E1.01 when decode lands
+ZZ old: buttonReady came; E1.01 loaded false loading null
+
+ ✓ |unit| tests/zz.tmp1302.test.ts (10 tests | 9 skipped) 353ms
+     ✓ B2309 (3): past the button decode bound, Sit down proceeds and the player's standing rule plays E1.01 when decode lands  352ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 9 skipped (10)
+   Start at  13:33:20
+   Duration  1.28s (transform 596ms, setup 0ms, import 748ms, tests 353ms, environment 0ms)
+

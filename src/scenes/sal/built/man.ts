@@ -26,7 +26,7 @@ import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type C
 import { makeServeRig, serveLeanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear } from "./sip";
-import { moneyLiftShare, moneyOnWay, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
+import { moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
 import { makeHeadFit } from "./headfit";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
@@ -46,6 +46,8 @@ export const TRANSITION_BLEND_STEPS = 9;
  * before, so that the guard lets go over steps and not in one (B2220 (4), B2517 (3)).
  */
 const GLASS_CARRY: readonly number[] = [0.64, 0.4, 0.16];
+/** The puppet steps after the one that cut a reaching sip on which the glass's guard keeps the grip's weight. */
+const CUT_HELD_STEPS = 2;
 /**
  * B2105 (3): the puppet steps of the ease that ends a cut sip's walk home, where the state names the cut sip
  * (`homing`). Longer than TRANSITION_BLEND_STEPS: his right wrist comes down from his mouth to the rail in it,
@@ -1509,6 +1511,31 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
       return reaching(blendBase) ? share : 0;
     };
+    /**
+     * Whether the reaching sip that `cutReachShare` counts was cut `back` steps before this one at most
+     * CUT_HELD_STEPS puppet steps ago: the tick, less `back` steps, less the start of the pose laid over the
+     * sip in the mix. False where the share is 0. A function of the state and the tick; nothing is kept.
+     */
+    const cutReachJust = (back = 0): boolean => {
+      if (cutSipEase || carryingCutSip || !blendBase || blendChain.length === 0) return false;
+      if (now.as === "PLAYS" && SIP_GLASS_WINDOWS[now.name]) return false;
+      const reaching = (p: Now): boolean => {
+        const row = p.as === "PLAYS" ? SIP_GLASS_WINDOWS[p.name] : undefined;
+        return !!row && p.step < row.grab;
+      };
+      let over = -1;
+      for (let bi = 1; bi < blendChain.length && over < 0; bi++) if (reaching(blendChain[bi]!.pose)) over = bi - 1;
+      if (over < 0) {
+        if (!reaching(blendBase)) return false;
+        over = blendChain.length - 1;
+      }
+      // The chain's first pose began at `actionSince`; each one under it at the start its `befores` row holds.
+      const history = s.befores && s.befores.length > 0 ? s.befores : s.before ? [s.before] : [];
+      const since = over === 0 ? s.actionSince : history[over - 1]?.since;
+      if (since === undefined || !Number.isFinite(since)) return false;
+      const steps = Math.floor((safeTick - since) / k) - back;
+      return steps >= 0 && steps <= CUT_HELD_STEPS;
+    };
     // 1. The action writes every bone (with smooth transition blending across clip boundaries / mid-clip cuts).
     const restRightNow = now.name.includes(".idle-at-the-table.") ? 1 : restRightWeightAt(now.name, now.step);
     let salStacksTopY = 0;
@@ -1650,9 +1677,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           liftBlendClearance("L");
           root.updateMatrixWorld(true);
           leftArm.hand.getWorldPosition(glassFrom);
-          if (sipRig.clearStandingGlass(safeWorld, shareBack)) {
+          const justBack = cutReachJust(back);
+          if (sipRig.clearStandingGlass(safeWorld, shareBack, justBack)) {
             wristGuard.apply();
-            sipRig.clearStandingGlass(safeWorld, shareBack);
+            sipRig.clearStandingGlass(safeWorld, shareBack, justBack);
             liftBlendClearance("L");
             root.updateMatrixWorld(true);
             leftArm.hand.getWorldPosition(_v).sub(glassFrom);
@@ -2218,6 +2246,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // "shuffle" at seed 3 tick 35,036 put a second step of that wrist over 60 mm).
       const sipMixed = !!sipRowNow && !!blendBase && blendChain.length > 0 && !cutSipEase && !carryingCutSip && s.cut !== true && s.before?.action === "idle" && o.sipGuardByShare !== false;
       const towardGrip: boolean | number = sipRowNow ? (sipMixed ? blendChain[0]!.weight : true) : cutReachShare();
+      const justCut = !sipRowNow && cutReachJust();
       // What is kept of the guard's work on the steps before (see the mix above): never less than that.
       const leftHand = reachArms[0]!.hand;
       const carried = glassCarry.lengthSq() >= 1e-8 && !!leftHand;
@@ -2225,9 +2254,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         root.updateMatrixWorld(true);
         leftHand!.getWorldPosition(glassFrom);
       }
-      if (sipRig.clearStandingGlass(safeWorld, towardGrip)) {
+      if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut)) {
         wristGuard.apply();
-        sipRig.clearStandingGlass(safeWorld, towardGrip);
+        sipRig.clearStandingGlass(safeWorld, towardGrip, justCut);
         liftBlendClearance("L");
       }
       if (carried) {
@@ -2235,9 +2264,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         if (leftHand!.getWorldPosition(_v).sub(glassFrom).lengthSq() < glassCarry.lengthSq()) {
           reachWrist(reachArms[0]!, _v.copy(glassFrom).add(glassCarry));
           liftBlendClearance("L");
-          if (sipRig.clearStandingGlass(safeWorld, towardGrip)) {
+          if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut)) {
             wristGuard.apply();
-            sipRig.clearStandingGlass(safeWorld, towardGrip);
+            sipRig.clearStandingGlass(safeWorld, towardGrip, justCut);
             liftBlendClearance("L");
           }
         }
@@ -2250,10 +2279,22 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       applyFace(head, face);
       root.updateMatrixWorld(true);
     }
-    // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt.
+    // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt,
+    // and of the stacks he has won standing in his stacks' place (B3169 (3)).
     if (!servePlan) {
-      // The stacks of his and his roll on a way (the lead's B2905 (A); moneyway.ts), the most read first.
-      const way = moneyWay.filter((m) => m.share > 0 && (m.id === "roll.Sal.0" || m.id.startsWith("stack.Sal."))).sort((x, y) => y.share - x.share);
+      // The stacks of his and his roll on a way (the lead's B2905 (A); moneyway.ts), the most read first, each by
+      // its share as his body steps (B3224 (2), B3246 (2); `moneyShareByStep`): the clear's swivel of his elbow
+      // goes on his body's whole steps alone. A stack he has won keeps the other man's id and is read as his
+      // (the lead's B3077 (2), B3169 (3)): every stack on a way to or from his place is read.
+      const lastStep = safeTick - sinceBodyStep(safeTick, s.actionSince, k);
+      const way =
+        moneyWay.length === 0
+          ? moneyWay
+          : moneyWay
+              .filter((m) => m.id === "roll.Sal.0" || m.kind === "stack")
+              .map((m) => ({ ...m, share: moneyShareByStep(m, lastStep, m.end - sinceBodyStep(m.end, s.actionSince, k)) }))
+              .filter((m) => m.share > 0)
+              .sort((x, y) => y.share - x.share);
       if (way.length === 0 || clearBones.length === 0) {
         if (sipRig.clearRightStandingProps(safeWorld)) {
           wristGuard.apply();

@@ -9,6 +9,7 @@ import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
 import { orderChoice } from "../scenes/table/bought";
 import { BOUGHT } from "../scenes/table/kinds";
 import { placeOf } from "../sound/places";
+import { TUNING } from "../sound/tuning";
 import { capCallWhy, SHOP_FULL_PLATE_SECONDS, SHOP_WAIT_LIMIT_SECONDS, standingOrders } from "./cap";
 import { createTakeOffState, stepTakeOff, TAKE_OFF, type MayTakeOff, type TakeOffState, type TakeOffStep } from "./takeoff";
 import { plateOf, type ShopPlate } from "./plate";
@@ -67,6 +68,14 @@ import {
 import {
   applyHandOnManAction,
   applyItemUseAction,
+  CLIPPERS_BUZZ_KEY,
+  CLIPPERS_CUT_KEY,
+  FLARE_BURN_KEY,
+  SPRAY_STREAM_KEY,
+  stopClippersBuzz,
+  stopClippersCut,
+  stopFlareBurn,
+  stopSprayStream,
   type ActionEffect,
   type HandOnManAction,
   type ItemUseAction,
@@ -223,6 +232,8 @@ export class ShopEngine {
   private flareStruckThing: string | null = null;
   /** The extinguisher's blast as the world is told of it: kept past its end while its cloud clears. */
   private blastShown: ShopBlast | null = null;
+  /** The play hooks of the loops stopped on a gag's last tick (onGagEnd), to be asked for again if the night goes on. */
+  private heldOver: ShopSoundHook[] = [];
   // B2078 (4). What each part of world.shop says on this tick, filled in place by syncWorld and held against the
   // world's part (`keptRecord`, `keptRows`). The world is never handed one of these: it gets a copy.
   private readonly nowCard: ShopCardFace = { view: "grid", category: "", selected: null, hovered: null, focus: null, dollars: 0 };
@@ -464,7 +475,22 @@ export class ShopEngine {
     this.ensureValidWallet();
     this.tick = baseTick + 1;
     this.lastValidTick = this.tick;
+    // THE NIGHT WENT ON PAST A GAG'S LAST TICK (onGagEnd; the lead's B3586 (1)): the take is named longer than the
+    // gag. The loops stopped there whose source still runs are asked for again, each under its key.
+    if (this.heldOver.length > 0) {
+      for (const h of this.heldOver) if (this.loopRuns(h.id)) this.sounds.push({ ...h, tick: this.tick });
+      this.heldOver = [];
+    }
     this.stepTheTakeOff(gate);
+    // Running clippers the shop holds no more (taken off, given away, confiscated, the night's things cleared) are
+    // cleared: their voice ends (the lead's B3517 (5)).
+    if ((this.recovery.room.clippersRunning || this.recovery.room.clippersCutting) && !this.buying.looseItems.some((l) => l.itemId === "clippers" && l.confiscatedByVince !== true)) {
+      stopClippersCut(this.recovery, this.tick, this.sounds);
+      stopClippersBuzz(this.recovery, this.tick, this.sounds);
+    }
+    // The cut's voice needs running clippers (the lead's B3537 (1): a looped voice never outlives its source): a
+    // cut asked of clippers that do not run (a use given with no switch-on before it) is stopped here, one step on.
+    if (this.recovery.room.clippersCutting && !this.recovery.room.clippersRunning) stopClippersCut(this.recovery, this.tick, this.sounds);
     const serve = stepServeQueue(this.buying, this.tick, this.takeOff.field ? { ...gate, takeOffRuns: true, takeOffFor: this.takeOff.forOrder } : gate, this.config, this.wallet, this.capOf);
     for (const s of serve.sounds) this.sounds.push(s);
     for (const sp of serve.spends) this.pendingSpends.push(sp);
@@ -496,6 +522,12 @@ export class ShopEngine {
       this.menu.detailFocus = null;
     }
     const returned = stepRecovery(this.recovery, this.tick);
+    // A looped voice does not outlive its source (the lead's B3537 (1), (3)): the flare's burn ends when the flare
+    // is out: burnt down (stepRecovery, just above), put out by the extinguisher, or gone from the room (readWorld).
+    if (this.recovery.room.flareBurnSounding && this.recovery.room.flareLitUntilTick === null) stopFlareBurn(this.recovery, this.tick, this.sounds);
+    // The spray's stream ends on the first tick it was not asked for (the nozzle is held down no more).
+    const sprayAsked = this.recovery.room.sprayStreamAskedTick;
+    if (sprayAsked !== null && sprayAsked < baseTick) stopSprayStream(this.recovery, this.tick, this.sounds);
     return { serve, returned };
   }
 
@@ -657,8 +689,77 @@ export class ShopEngine {
     return cooled;
   }
 
+  /**
+   * NO LOOP OUTLIVES ITS NIGHT (the lead's B3553 (1), Dec 8, 2026: "At the night's last tick every loop of yours still
+   * running gets a stop row whose cause reads night ended"). Every looped voice of the shop that still sounds is
+   * stopped under its key, and each of those hooks says its cause. Asked by the shop's system (src/shop/system.ts)
+   * on every tick the night is over (a gag's own last tick is onGagEnd's). The boombox stops as a tape that
+   * has run out (the tape and its hiss together, the radio back); the extinguisher is let go of; the clippers'
+   * buzz and cut, the flare's burn and the spray's stream end. Nothing else of the night is changed.
+   */
+  onNightEnd(): void {
+    this.heldOver = [];
+    const from = this.sounds.length;
+    const room = this.recovery.room;
+    if (room.boomboxPlaying) {
+      this.sounds.push({ id: this.config.music.tape.id, tick: this.tick, source: "boombox", kind: "music", action: "stop", key: "boombox.tape" });
+      this.sounds.push({ id: "tape.hiss", tick: this.tick, source: "boombox", action: "stop", key: "boombox.hiss" });
+      room.boomboxPlaying = false;
+      room.radioDucked = false;
+    }
+    if (room.extinguisherBlasting) {
+      this.sounds.push({ id: "ext.blast", tick: this.tick, source: "extinguisher", action: "stop", key: "ext.blast" });
+      room.extinguisherBlasting = false;
+    }
+    stopClippersCut(this.recovery, this.tick, this.sounds);
+    stopClippersBuzz(this.recovery, this.tick, this.sounds);
+    stopFlareBurn(this.recovery, this.tick, this.sounds);
+    stopSprayStream(this.recovery, this.tick, this.sounds);
+    for (let i = from; i < this.sounds.length; i++) this.sounds[i] = { ...this.sounds[i]!, cause: "night ended" };
+  }
+
+  /** Whether what makes a looped voice of the shop sound still runs (the room's state of src/shop/comeback.ts). */
+  private loopRuns(id: string): boolean {
+    const room = this.recovery.room;
+    if (id === "tape.hiss") return room.boomboxPlaying;
+    if (id === "ext.blast") return room.extinguisherBlasting;
+    if (id === "clip.buzz") return room.clippersRunning;
+    if (id === "clip.cut") return room.clippersCutting;
+    if (id === "flare.burn") return room.flareBurnSounding;
+    if (id === "spray.stream") return room.sprayStreamAskedTick !== null;
+    return false;
+  }
+
+  /**
+   * THE LAST TICK OF A GAG'S OWN LENGTH (the lead's B3553 (1), B3554 (b), B3586 (1)). A gag's night says no end of
+   * its own and the world does not tell the shop how long a take is, so the gag's last tick is taken for the night's:
+   * every looped voice of the shop that still sounds gets a stop row under its key, cause night ended. Unlike
+   * onNightEnd nothing that makes them sound is changed (the tape plays on, the flare burns on, the clippers run):
+   * a take may be named longer than its gag, and if a further tick is stepped the same voices are asked for again
+   * under the same keys (step, `heldOver`). The tape itself is music, no loop of the list, and is not touched.
+   * A take that has told the shop its last stepped tick (the system's takeEndsAt, B3633) is ended here on that
+   * tick instead, and the gag's own length then writes nothing.
+   */
+  onGagEnd(): void {
+    const voices: readonly (readonly [string, string, string])[] = [
+      ["tape.hiss", "boombox", "boombox.hiss"],
+      ["ext.blast", "extinguisher", "ext.blast"],
+      ["clip.cut", "clippers", CLIPPERS_CUT_KEY],
+      ["clip.buzz", "clippers", CLIPPERS_BUZZ_KEY],
+      ["flare.burn", "flare", FLARE_BURN_KEY],
+      ["spray.stream", "hairspray", SPRAY_STREAM_KEY],
+    ];
+    this.heldOver = [];
+    for (const [id, source, key] of voices) {
+      if (!this.loopRuns(id)) continue;
+      this.sounds.push({ id, tick: this.tick, source, action: "stop", key, cause: "night ended" });
+      this.heldOver.push({ id, tick: this.tick, source, key, loop: true });
+    }
+  }
+
   /** Resets night-scoped state (Sal bald again, cut hair whole, tempers 0, bought history cleared). */
   onNewNight(): void {
+    this.heldOver = [];
     if (this.recovery.room.boomboxPlaying) {
       this.sounds.push({
         id: this.config.music.tape.id,
@@ -685,6 +786,10 @@ export class ShopEngine {
         key: "ext.blast",
       });
     }
+    stopClippersCut(this.recovery, this.tick, this.sounds);
+    stopClippersBuzz(this.recovery, this.tick, this.sounds);
+    stopFlareBurn(this.recovery, this.tick, this.sounds);
+    stopSprayStream(this.recovery, this.tick, this.sounds);
     this.menu.open = false;
     this.menu.pickedUpTonight = false;
     this.menu.category = this.config.shop.categories[0] as ShopCategory;
@@ -1000,6 +1105,11 @@ export class ShopEngine {
         ...(s.kind ? { kind: s.kind } : {}),
         ...(s.action ? { action: s.action } : {}),
         ...(s.key ? { key: s.key } : {}),
+        ...(s.loop ? { loop: true } : {}),
+        // A stop row says its fade (the lead's B3593 (2), B3605 (3)): the sound's own, as its `quiet` writes it
+        // (src/sound/log.ts), so that the log says what plays. Before, every stop row of the shop held fadeTicks 0
+        // and the player ended the voice in 0 s.
+        ...(s.action === "stop" ? { fadeTicks: Math.max(1, Math.round(TUNING.stopFadeSeconds * this.config.clock.tickHz)) } : {}),
       });
     }
     return this.sounds.length;

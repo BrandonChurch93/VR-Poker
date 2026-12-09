@@ -1,0 +1,294 @@
+From 9f336b9baf0ea6268ca66d0a84e68c3be4ca5369 Mon Sep 17 00:00:00 2001
+From: Brandon Church <200545962+BrandonChurch93@users.noreply.github.com>
+Date: Mon, 7 Dec 2026 09:02:36 +0000
+Subject: [PATCH] Sound's lists on the tree that has the room's street: the
+ three rows of the street leave the plan (69 to 66), PLAYED.md by its tool,
+ and the two tests' numbers read here (B2291 (2), B2309 (2))
+
+Made off c4161835a9e265361e504f71fe9b73e75a3a0fb9, for the street's builder to lay on his branch. The room's street
+(src/scenes/room/street.ts) plays street.car_pass (line 221), street.horn_far (line 225) and street.siren_pass
+(line 212), so the three entries B234 gave to the room are out of src/sound/plan.json, and its `what` says so.
+src/sound/PLAYED.md is the tool's (npm run sound:played): played 19 to 22, planned 69 to 66.
+tests/livesound.played.test.ts: the row "B234, the file" held 69 entries, 68 by B234, the three of the street as the
+room's in Phase 4, and ten entries with the lead's words; it holds 66, 65 by B234, no entry for the three, each
+marked plays today at a line of src/scenes/room/street.ts, and seven entries with the lead's words. The kit's row
+that gives the walls to the room is still held. No assertion removed, none loosened, none skipped.
+tests/livesound.listread.test.ts, by pipeline/sound/marknumbers.mjs --write:
+Pinned numbers (B565 (4)), before -> after: seed 2's last tick 71,388 -> 71,348; seed 2's sound rows 1,941 -> 2,557; seed 2's last tick with silent lengths 67,059 -> 67,079; seed 2's sound rows with silent lengths 1,869 -> 2,431. Cause: the room's street plays street.car_pass, street.horn_far and street.siren_pass on c4161835 (B2309 (2)); 0 lines changed length (), +0.000 s in all. The night with silent lengths takes no line's length from the list: no sound file moves it, only the game's code.
+tests/sound.marknumbers.test.ts: the one literal it reads out of that test's text with silent lengths, 67059 to 67079.
+src/sound/testing/sirencount.mjs: the reading tool of 14af2d3c (the sirens of each night, counted over seeds), with
+its head comment naming this tree; it counts and changes nothing.
+These numbers are of this tree only: it does not hold the sound owner's 4d144875 and 4c55baf5 (16 rows with new
+voice files), so the list read's two numbers move again where the two meet.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
+---
+ src/sound/PLAYED.md              | 16 ++++++------
+ src/sound/plan.json              | 38 +--------------------------
+ src/sound/testing/sirencount.mjs | 44 ++++++++++++++++++++++++++++++++
+ tests/livesound.listread.test.ts | 14 +++++-----
+ tests/livesound.played.test.ts   | 25 ++++++++++--------
+ tests/sound.marknumbers.test.ts  |  2 +-
+ 6 files changed, 76 insertions(+), 63 deletions(-)
+ create mode 100644 src/sound/testing/sirencount.mjs
+
+diff --git a/src/sound/PLAYED.md b/src/sound/PLAYED.md
+index e9376913e..926043045 100644
+--- a/src/sound/PLAYED.md
++++ b/src/sound/PLAYED.md
+@@ -6,17 +6,17 @@ MADE BY A TOOL, never by hand: `npm run sound:played` (src/sound/testing/played.
+ 
+ "The unit and phase that will": the code names no unit and no phase for a sound that nothing plays (in `parts/PARTS.json` every sound's unit is `sound`). So the cell is the lead's ruling for the row, read from `src/sound/plan.json`: the unit (or, where the row's thing is "the man", the units) of config/showcase.json's seven that builds the thing which makes the sound, the phase of kit/08-BUILD-ORDER.md that builds it, and the number of the lead's decision. A row with no ruled entry says UNKNOWN. It is RULED by the lead, not read in the code and not MEASURED. The list's own words for the source and the moment are beside it; they are STATED by the list.
+ 
+-Rows: 88. Played today by a line of the code: 19. UNKNOWN: 0. Planned (nothing plays it today; the lead ruled its unit and phase): 69.
++Rows: 88. Played today by a line of the code: 22. UNKNOWN: 0. Planned (nothing plays it today; the lead ruled its unit and phase): 66.
+ 
+ The column before the last is what the kit and the script STATE of a row nothing plays, found by this tool: the lines of `kit/NN-*.md` and `script/moments.json` that name the id, and a phase of `kit/08-BUILD-ORDER.md` where a kit file that names the id is in that phase's "Read first" line or where the name of the row's group stands in that phase's heading. It is what those pages say, not what the code does, and it is not an order to anyone. No page names a unit for a sound. The addenda are not read (they speak of how files are bought and cut).
+ 
+-Of the 69 rows nothing plays today: 8 are named by a page of the kit or the script; 7 have a phase STATED that way; 62 have none.
++Of the 66 rows nothing plays today: 7 are named by a page of the kit or the script; 7 have a phase STATED that way; 59 have none.
+ 
+ THE PLAN, in a column of its own (the lead's rulings B206, B215 and B234): `src/sound/plan.json` holds an entry for each row nothing plays today: the thing that makes the sound (the row's own source), the unit of config/showcase.json's seven that builds that thing, and the phase in which kit/08-BUILD-ORDER.md builds that unit. Where the row's thing is "the man", an entry names more than one unit (`units`): the men whose units build it. This tool reads the file and checks it (a row is played today or has an entry, never both; a unit is one of the seven; the phase is the unit's own, or one the kit states for the row; the words quoted from the row are in the row; the words quoted for the unit, `holds`, are in a row of the kit's own table for that unit, `kit/03-METHOD.md`, "Part or group / Unit / Method section", or, second, in the unit's words in config/showcase.json, and the cell says which). The lead ruled every entry (B234, 12:52 PM MT, Dec 2, 2026): an entry is marked RULED with the number of the decision, and the lead's own words for it, where he gave some, end its cell. An entry marked PROPOSED or UNKNOWN is a fault of the plan since then. A ruling is not "plays today".
+ 
+-Plan entries: 69. RULED: 69 (donnie 1, hands 1, room 4, sal 4, sal and vince and donnie 8, shop 1, table 47, vince 1, vince and donnie 2); of them 68 with their words in the kit's table and 1 with them in config/showcase.json only. PROPOSED: 0. UNKNOWN unit: 0. Faults of the plan: 0.
++Plan entries: 66. RULED: 66 (donnie 1, hands 1, room 1, sal 4, sal and vince and donnie 8, shop 1, table 47, vince 1, vince and donnie 2); of them 65 with their words in the kit's table and 1 with them in config/showcase.json only. PROPOSED: 0. UNKNOWN unit: 0. Faults of the plan: 0.
+ 
+-THE COUNTS of the table (the manager's call M49). Rows played today: 19. Rows planned: 69. Planned rows by unit, each unit counted in every row that names it: donnie 11, hands 1, room 4, sal 12, shop 1, table 47, vince 11 (10 rows name more than one unit, so the sum is 87). Planned rows by phase: Phase 3: 3; Phase 4: 54; Phase 6: 8; sal Phase 3, vince Phase 4, donnie Phase 4: 4.
++THE COUNTS of the table (the manager's call M49). Rows played today: 22. Rows planned: 66. Planned rows by unit, each unit counted in every row that names it: donnie 11, hands 1, room 1, sal 12, shop 1, table 47, vince 11 (10 rows name more than one unit, so the sum is 84). Planned rows by phase: Phase 3: 3; Phase 4: 51; Phase 6: 8; sal Phase 3, vince Phase 4, donnie Phase 4: 4.
+ 
+ | sound | group | plays it today (file:line, how) | the unit and phase that will | lines that name it and play nothing | the list's own words: source; when | what the kit and the script state of it | the plan (RULED by the lead; never "plays today") |
+ |---|---|---|---|---|---|---|---|
+@@ -26,9 +26,9 @@ THE COUNTS of the table (the manager's call M49). Rows played today: 19. Rows pl
+ | bed.neon | beds | src/scenes/room/room.ts:269 (`addSound`); src/scenes/room/room.ts:270 (`addSound`); src/scenes/room/room.ts:272 (`addSound`); src/sound/system.ts:37 (a row of BEDS; stepBeds starts it by `startBed`); src/sound/system.ts:72 (`startBed`) | plays today | src/scenes/room/room.ts:16; src/sound/system.ts:64; src/sound/system.ts:66; src/sound/system.ts:71; src/sound/system.ts:79; src/sound/system.ts:80 | the pink neon behind the beads; always, placed at the neon; louder when the lamp is off |  |  |
+ | neon.flicker | beds | src/scenes/room/room.ts:491 (`addSound`) | plays today | src/scenes/room/room.ts:17 | the pink neon behind the beads; when the neon visibly stutters, a few times a night |  |  |
+ | bed.street | beds | src/sound/system.ts:38 (a row of BEDS; stepBeds starts it by `startBed`) | plays today | src/scenes/room/room.ts:18 | the street beyond the wall; always, placed at the outside wall, heavily muffled |  |  |
+-| street.car_pass | beds | nothing | room, Phase 4 (RULED B234) | src/scenes/room/room.ts:19 | the street beyond the wall; now and then, every few minutes | nothing found | RULED (B234). Thing: the street beyond the wall. Unit: room. Phase: 4. Holds "walls": the kit's table (kit/03-METHOD.md:50). Why: the lead ruled it (B234). The ruling stands in this entry with the decision's number; the tool does not read kit/12-SOUND.md's section 8 for it. His reason is in his words, which follow. The lead's words (B234): unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names "the street beyond the wall" and line 93 places the street's bed "at the outside wall"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today. |
+-| street.horn_far | beds | nothing | room, Phase 4 (RULED B234) | src/scenes/room/room.ts:20 | the street beyond the wall; rarely | nothing found | RULED (B234). Thing: the street beyond the wall. Unit: room. Phase: 4. Holds "walls": the kit's table (kit/03-METHOD.md:50). Why: the lead ruled it (B234). The ruling stands in this entry with the decision's number; the tool does not read kit/12-SOUND.md's section 8 for it. His reason is in his words, which follow. The lead's words (B234): unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names "the street beyond the wall" and line 93 places the street's bed "at the outside wall"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today. |
+-| street.siren_pass | beds | nothing | room, Phase 4 (RULED B234) | src/scenes/room/room.ts:21; src/talk/tuning.ts:27 | the street beyond the wall; once or twice a night; the men go quiet until it has passed | named in script/moments.json:40. Unit: named nowhere | RULED (B234). Thing: the street beyond the wall. Unit: room. Phase: 4. Holds "walls": the kit's table (kit/03-METHOD.md:50). Why: the lead ruled it (B234). The ruling stands in this entry with the decision's number; the tool does not read kit/12-SOUND.md's section 8 for it. His reason is in his words, which follow. The lead's words (B234): unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names "the street beyond the wall" and line 93 places the street's bed "at the outside wall"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today. |
++| street.car_pass | beds | src/scenes/room/street.ts:221 (`addSound`) | plays today | src/scenes/room/room.ts:19 | the street beyond the wall; now and then, every few minutes |  |  |
++| street.horn_far | beds | src/scenes/room/street.ts:225 (`addSound`) | plays today | src/scenes/room/room.ts:20 | the street beyond the wall; rarely |  |  |
++| street.siren_pass | beds | src/scenes/room/street.ts:212 (`addSound`) | plays today | src/scenes/room/room.ts:21; src/talk/tuning.ts:27 | the street beyond the wall; once or twice a night; the men go quiet until it has passed |  |  |
+ | bed.radio_static | beds | src/sound/system.ts:154 (`startBed`) | plays today | src/scenes/room/room.ts:22; src/sound/levels.ts:165; src/sound/player.ts:145; src/sound/system.ts:30 | the radio on the shelf; in the gap between two pieces of music on the radio; never under the music |  |  |
+ | cards.riffle | cards | src/sound/system.ts:190 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | none | Sal's hands and the deck; Sal shuffles before every deal |  |  |
+ | cards.overhand | cards | nothing | sal, Phase 3 (RULED B234) | none | Sal's hands and the deck; now and then in place of the riffle | nothing found | RULED (B234). Thing: Sal's hands and the deck. Unit: sal. Phase: 3. Holds "every action": the kit's table (kit/03-METHOD.md:48). Why: the row says "Sal's hands"; the shuffle is an action of Sal; the deck is the table's |
+@@ -125,7 +125,7 @@ none
+ 
+ ## The rows nothing plays today with no phase stated anywhere the tool reads
+ 
+-street.car_pass, street.horn_far, street.siren_pass, cards.overhand, cards.pickup, cards.floor, money.drop, money.roll, money.handle, money.jacket, keys.handle, table.slap, card.ranking, glass.down_felt, glass.down_wood, glass.clink, pour.short, pour.stream, pour.glug, pour.end, pour.overflow, glass.tip, bottle.down, beer.cap, beer.crate, beer.down, bottle.smash, glass.smash, beer.smash, glass.bounce, liquid.thrown, liquid.poured, lighter.open, lighter.strike, lighter.miss, lighter.flame, lighter.close, cigar.draw, cigar.ash, cigar.cut, cigar.light, peanut.crack, peanut.bowl, peanut.crunch, peanut.head, peanut.leather, peanut.plop, peanut.ashtray, dice.roll, dice.shake, dice.floor, watch.button, chair.creak, chair.scrape, cloth.leather, cloth.wool, cloth.satin, felt.brush, drop.felt, drop.metal_floor, drop.plastic_floor, drop.wall
++cards.overhand, cards.pickup, cards.floor, money.drop, money.roll, money.handle, money.jacket, keys.handle, table.slap, card.ranking, glass.down_felt, glass.down_wood, glass.clink, pour.short, pour.stream, pour.glug, pour.end, pour.overflow, glass.tip, bottle.down, beer.cap, beer.crate, beer.down, bottle.smash, glass.smash, beer.smash, glass.bounce, liquid.thrown, liquid.poured, lighter.open, lighter.strike, lighter.miss, lighter.flame, lighter.close, cigar.draw, cigar.ash, cigar.cut, cigar.light, peanut.crack, peanut.bowl, peanut.crunch, peanut.head, peanut.leather, peanut.plop, peanut.ashtray, dice.roll, dice.shake, dice.floor, watch.button, chair.creak, chair.scrape, cloth.leather, cloth.wool, cloth.satin, felt.brush, drop.felt, drop.metal_floor, drop.plastic_floor, drop.wall
+ 
+ ## Calls of a writer the tool read no id of the list from
+ 
+diff --git a/src/sound/plan.json b/src/sound/plan.json
+index 0e6dc0a3b..0dc1eb6b8 100644
+--- a/src/sound/plan.json
++++ b/src/sound/plan.json
+@@ -1,42 +1,6 @@
+ {
+- "what": "The plan for the sounds of the game's own that no line of the code plays today (the lead's rulings B206, B215 and B234, Dec 2, 2026). One entry a row. `thing` is the row's own `source` in sound/sounds.json, word for word. `unit` is one of the seven of config/showcase.json's `units`; where the row's thing is \"the man\", `units` is a list of the men's units in its place. `phase` is the phase in which kit/08-BUILD-ORDER.md builds that unit (for `units`: one number, or a phase for each), or a phase the kit states for the row. `says` is in the row's `source` or `when`; `holds` is in a row of the kit's own table of parts for the unit (kit/03-METHOD.md, \"Part or group | Unit | Method section\") or, second, in the unit's `what` in config/showcase.json. RULED: the lead ruled the entry; `ruling` is the number of his decision; `lead`, where it stands, is his own words for the entry, word for word; `why` is the reason the sound engine's owners gave when they proposed it (the fifth; the sixth after B215), or, for the three rows of the street, the lead's reason. The lead ruled all 69 on Dec 2, 2026, 12:52 PM MT (B234): 66 taken as proposed, and the three of the street given to the room. Since then an entry marked PROPOSED or UNKNOWN is a fault. src/sound/testing/played.mjs reads this file, checks it and prints it in PLAYED.md, and says for each entry where its `holds` words stand; an entry is never \"plays today\".",
++ "what": "The plan for the sounds of the game's own that no line of the code plays today (the lead's rulings B206, B215 and B234, Dec 2, 2026). One entry a row. `thing` is the row's own `source` in sound/sounds.json, word for word. `unit` is one of the seven of config/showcase.json's `units`; where the row's thing is \"the man\", `units` is a list of the men's units in its place. `phase` is the phase in which kit/08-BUILD-ORDER.md builds that unit (for `units`: one number, or a phase for each), or a phase the kit states for the row. `says` is in the row's `source` or `when`; `holds` is in a row of the kit's own table of parts for the unit (kit/03-METHOD.md, \"Part or group | Unit | Method section\") or, second, in the unit's `what` in config/showcase.json. RULED: the lead ruled the entry; `ruling` is the number of his decision; `lead`, where it stands, is his own words for the entry, word for word; `why` is the reason the sound engine's owners gave when they proposed it (the fifth; the sixth after B215), or, for the three rows of the street, the lead's reason. The lead ruled all 69 on Dec 2, 2026, 12:52 PM MT (B234): 66 taken as proposed, and the three of the street given to the room. Since then an entry marked PROPOSED or UNKNOWN is a fault. Since Dec 7, 2026 (the lead's rulings B2291 (2) and B2309 (2)) the room's street (src/scenes/room/street.ts) plays street.car_pass, street.horn_far and street.siren_pass, so their three entries are out of this file: 66 entries stand. src/sound/testing/played.mjs reads this file, checks it and prints it in PLAYED.md, and says for each entry where its `holds` words stand; an entry is never \"plays today\".",
+  "entries": [
+-  {
+-   "id": "street.car_pass",
+-   "thing": "the street beyond the wall",
+-   "mark": "RULED",
+-   "ruling": "B234",
+-   "unit": "room",
+-   "phase": 4,
+-   "says": "the street beyond the wall",
+-   "holds": "walls",
+-   "why": "the lead ruled it (B234). The ruling stands in this entry with the decision's number; the tool does not read kit/12-SOUND.md's section 8 for it. His reason is in his words, which follow",
+-   "lead": "unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names \"the street beyond the wall\" and line 93 places the street's bed \"at the outside wall\"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today."
+-  },
+-  {
+-   "id": "street.horn_far",
+-   "thing": "the street beyond the wall",
+-   "mark": "RULED",
+-   "ruling": "B234",
+-   "unit": "room",
+-   "phase": 4,
+-   "says": "the street beyond the wall",
+-   "holds": "walls",
+-   "why": "the lead ruled it (B234). The ruling stands in this entry with the decision's number; the tool does not read kit/12-SOUND.md's section 8 for it. His reason is in his words, which follow",
+-   "lead": "unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names \"the street beyond the wall\" and line 93 places the street's bed \"at the outside wall\"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today."
+-  },
+-  {
+-   "id": "street.siren_pass",
+-   "thing": "the street beyond the wall",
+-   "mark": "RULED",
+-   "ruling": "B234",
+-   "unit": "room",
+-   "phase": 4,
+-   "says": "the street beyond the wall",
+-   "holds": "walls",
+-   "why": "the lead ruled it (B234). The ruling stands in this entry with the decision's number; the tool does not read kit/12-SOUND.md's section 8 for it. His reason is in his words, which follow",
+-   "lead": "unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names \"the street beyond the wall\" and line 93 places the street's bed \"at the outside wall\"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today."
+-  },
+   {
+    "id": "cards.overhand",
+    "thing": "Sal's hands and the deck",
+diff --git a/src/sound/testing/sirencount.mjs b/src/sound/testing/sirencount.mjs
+new file mode 100644
+index 000000000..4eee76567
+--- /dev/null
++++ b/src/sound/testing/sirencount.mjs
+@@ -0,0 +1,44 @@
++// HOW MANY SIRENS A NIGHT HAS, COUNTED OVER MANY SEEDS (the manager's call M88; the lead's job 4 (d), Dec 2, 2026).
++//
++//   node src/sound/testing/sirencount.mjs [--from 21] [--to 40] [--silent-lengths]
++//
++// For the tree that has the room's street (src/scenes/room/street.ts; the lead's ruling B2291 (2), Dec 7, 2026). Each night is the engine's own whole night
++// (`sirenNight` of src/capture/testing/sirens.ts with no siren given, so only the room's own street asks for one),
++// from sitting down to its end. By default the list is read first, as the page reads it; with --silent-lengths no
++// list is read (Node's old night). The first line and the record say which (the manager's call M100).
++// It counts and changes nothing. About 8 s a night.
++import { mkdirSync, writeFileSync } from "node:fs";
++import { dirname, join, resolve } from "node:path";
++import { pathToFileURL } from "node:url";
++import { register } from "tsx/esm/api";
++
++const flag = (name, otherwise) => {
++  const i = process.argv.indexOf(`--${name}`);
++  return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : otherwise;
++};
++const root = resolve(dirname(new URL(import.meta.url).pathname), "../../..");
++const from = Number(flag("from", 21));
++const to = Number(flag("to", 40));
++const silent = process.argv.includes("--silent-lengths");
++const started = Date.now();
++register();
++const { readTheList, silentLengths } = await import(pathToFileURL(join(root, "src/sound/testing/listread.ts")).href);
++const read = silent ? silentLengths() : await readTheList();
++console.log(read.said);
++const { sirenNight } = await import(pathToFileURL(join(root, "src/capture/testing/sirens.ts")).href);
++const nights = [];
++for (let seed = from; seed <= to; seed++) {
++  const n = sirenNight(seed, []);
++  const row = { seed, sirens: n.sirens.length, startTicks: n.sirens.map((s) => s.startTick), lastTick: n.lastTick, hands: n.hands };
++  nights.push(row);
++  console.log(`seed ${seed}: ${row.sirens} siren(s) at ticks ${JSON.stringify(row.startTicks)}; the night ends in tick ${row.lastTick}, ${row.hands} hands`);
++}
++const count = (k) => nights.filter((n) => n.sirens === k).length;
++const more = nights.filter((n) => n.sirens > 2).length;
++const said = `SEEDS ${from} TO ${to}, ${read.timed.toUpperCase()}: ${nights.length} nights. No siren: ${count(0)}. One: ${count(1)}. Two: ${count(2)}. More than two: ${more}.`;
++console.log(`${said} ${((Date.now() - started) / 1000).toFixed(0)} s.`);
++const outDir = join(root, "out/work/sound");
++mkdirSync(outDir, { recursive: true });
++const file = join(outDir, `sirencount.s${from}-${to}${silent ? ".silent" : ""}.json`);
++writeFileSync(file, JSON.stringify({ what: "The sirens of each night, counted (src/sound/testing/sirencount.mjs).", linesTimed: read.timed, linesTimedFromList: read.linesTimed, lines: read.lines, from, to, none: count(0), one: count(1), two: count(2), moreThanTwo: more, nights }, null, 1));
++console.log(`Record: ${file}`);
+diff --git a/tests/livesound.listread.test.ts b/tests/livesound.listread.test.ts
+index 1ba53af91..bd9bde9b1 100644
+--- a/tests/livesound.listread.test.ts
++++ b/tests/livesound.listread.test.ts
+@@ -2,8 +2,8 @@
+ // before a night in a capture (src/main.ts, `start`), so a line with a voice file lasts its file's length.
+ // `readTheList` of src/sound/testing/listread.ts does the same in Node, for every tool and test that wants
+ // the page's night. Held here: what it reads, that it fails loudly, that it leaves `fetch` as it found it,
+-// and that the night `npm run sound:nightguard` makes is the page's by default (seed 2 ends in tick 71,388)
+-// and Node's old one with `--silent-lengths` (tick 67,059). Nothing is rendered and nothing is heard.
++// and that the night `npm run sound:nightguard` makes is the page's by default (seed 2 ends in tick 71,348)
++// and Node's old one with `--silent-lengths` (tick 67,079). Nothing is rendered and nothing is heard.
+ // The list-read numbers are the list's as it stands on this commit; they were tick 68,407 and 1,892 rows before
+ // the ninth owner's Job 3 (Dec 5, 2026). The lead's rulings B544 (2) and B565 (4): only the pinned numbers change,
+ // and they are written again in the same commit as every change of the list, by
+@@ -106,21 +106,21 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
+       execFile(process.execPath, [join(root, "src/sound/testing/nightguard.mjs"), "--seeds", "2", "--take-only", "--takes-dir", dir, ...more], { cwd: root, maxBuffer: 1 << 24 }, (error, stdout, stderr) => (error ? fail(new Error(`${error.message}\n${stderr}`)) : done(stdout)));
+     });
+ 
+-  it("seed 2: the list read ends in tick 71,388 with 1,941 sound rows; silent lengths in tick 67,059 with 1,869; each says which in its first line and in its kept take, under two names", async () => {
++  it("seed 2: the list read ends in tick 71,348 with 2,557 sound rows; silent lengths in tick 67,079 with 2,431; each says which in its first line and in its kept take, under two names", async () => {
+     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
+     const first = (out: string) => out.split("\n")[0];
+     expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
+     expect(first(list)).toContain(`${timedOnDisk} of ${lines.length} lines timed from the list`);
+-    expect(first(list)).toContain("ends in tick 71388");
++    expect(first(list)).toContain("ends in tick 71348");
+     expect(first(list)).not.toMatch(/silent lengths/i);
+     expect(first(silent)).toContain("NIGHT OF SEED 2, SILENT LENGTHS");
+     expect(first(silent)).toContain(`0 of ${lines.length} lines timed from the list`);
+-    expect(first(silent)).toContain("ends in tick 67059");
++    expect(first(silent)).toContain("ends in tick 67079");
+     expect(first(silent)).not.toMatch(/the list read/i);
+     // The kept takes: two files, so one way never overwrites the other; each carries how its lines were timed.
+     const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: unknown[] };
+     const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
+-    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 71388, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 1941 });
+-    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67059, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 1869 });
++    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 71348, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2557 });
++    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67079, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2431 });
+   }, 240_000);
+ });
+diff --git a/tests/livesound.played.test.ts b/tests/livesound.played.test.ts
+index d2625bc66..fa52c25df 100644
+--- a/tests/livesound.played.test.ts
++++ b/tests/livesound.played.test.ts
+@@ -405,12 +405,14 @@ describe("the tool, on a made-up tree", () => {
+     expect(playedText(half)).toContain(`## The rows that say UNKNOWN\n\n${two.id}\n`);
+   });
+ 
+-  it("B234, the file: all 69 entries are RULED, 68 by B234 and peanut.head by B267 (the manager's call M60), the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's", () => {
++  it("B234, the file: all 66 entries are RULED, 65 by B234 and peanut.head by B267 (the manager's call M60), the three of the street have no entry because the room's street plays them (B2291 (2), B2309 (2)), and the counts in PLAYED.md are the tool's", () => {
+     const plan = readPlan();
+     const t = playedTable(gameRows(), readTree(), readPapers(), plan);
+     expect(t.faults).toEqual([]);
+     expect(notRuled(plan.entries)).toEqual([]);
+-    expect(plan.entries.length).toBe(69);
++    // The lead's rulings B2291 (2) and B2309 (2), Dec 7, 2026: the room's street (src/scenes/room/street.ts) plays street.car_pass,
++    // street.horn_far and street.siren_pass, so the three entries B234 gave to the room are out of the plan: 69 less 3.
++    expect(plan.entries.length).toBe(66);
+     // B267: the words of the peanut.head entry changed under that number (M60, a peanut on a head with hair). No other entry moved.
+     for (const e of plan.entries) expect(`${e.id} ${e.mark} ${e.ruling}`).toBe(`${e.id} RULED ${e.id === "peanut.head" ? "B267" : "B234"}`);
+     const head = plan.entries.find((e: { id: string }) => e.id === "peanut.head");
+@@ -420,23 +422,26 @@ describe("the tool, on a made-up tree", () => {
+     expect(t.ruled).toEqual(t.unknown);
+     const at = (id: string) => plan.entries.find((e: { id: string }) => e.id === id);
+     for (const id of ["street.car_pass", "street.horn_far", "street.siren_pass"]) {
+-      expect(at(id)).toMatchObject({ unit: "room", phase: 4, holds: "walls", says: "the street beyond the wall" });
+-      expect(holdsWhere("walls", "room", plan)).toMatchObject({ from: "kit" });
+-      expect(tableRows.find((r) => r[0] === id)![3]).toBe("room, Phase 4 (RULED B234)");
++      expect(at(id), id).toBeUndefined();
++      const row = tableRows.find((r) => r[0] === id)!;
++      expect(row[3], id).toBe("plays today");
++      expect(row[2], id).toMatch(/^src\/scenes\/room\/street\.ts:\d+ \(`addSound`\)/);
+     }
++    // The kit still gives the walls to the room; it is held here as before, though no entry of the plan stands on it now.
++    expect(holdsWhere("walls", "room", plan)).toMatchObject({ from: "kit" });
+     expect(at("peanut.head")).toMatchObject({ units: ["sal", "vince", "donnie"], phase: { sal: 3, vince: 4, donnie: 4 } });
+     for (const id of ["cigar.cut", "cigar.light", "peanut.crunch", "peanut.bowl", "beer.crate"]) expect(at(id), id).toMatchObject({ unit: "table", phase: 4 });
+     expect(at("felt.brush")).toMatchObject({ unit: "hands", phase: 4 });
+-    // The lead's own words stand in the ten entries he gave words for, and in each one's cell.
++    // The lead's own words stand in the seven entries that are left of the ten he gave words for, and in each one's cell.
+     const worded = plan.entries.filter((e: { lead?: string }) => e.lead).map((e: { id: string }) => e.id).sort();
+-    expect(worded).toEqual(["beer.crate", "cigar.cut", "cigar.light", "felt.brush", "peanut.bowl", "peanut.crunch", "peanut.head", "street.car_pass", "street.horn_far", "street.siren_pass"]);
++    expect(worded).toEqual(["beer.crate", "cigar.cut", "cigar.light", "felt.brush", "peanut.bowl", "peanut.crunch", "peanut.head"]);
+     for (const id of worded) expect(tableRows.find((r) => r[0] === id)![7], id).toContain(`The lead's words (${id === "peanut.head" ? "B267" : "B234"}): `);
+     // The counts: every planned row is counted once by phase, and once for each unit it names.
+     const c = planCounts(t);
+-    expect(c).toMatchObject({ entries: 69, ruled: 69, proposed: 0, unknown: 0 });
+-    expect(c.byPhase.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(69);
++    expect(c).toMatchObject({ entries: 66, ruled: 66, proposed: 0, unknown: 0 });
++    expect(c.byPhase.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(66);
+     expect(c.byUnit.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(plan.entries.reduce((a: number, e: unknown) => a + unitsOf(e).length, 0));
+-    expect(file).toContain(`Rows played today: ${t.played.length}. Rows planned: 69.`);
++    expect(file).toContain(`Rows played today: ${t.played.length}. Rows planned: 66.`);
+     expect(t.played.length + c.ruled).toBe(88);
+     expect(file).toContain("PROPOSED: 0. UNKNOWN unit: 0. Faults of the plan: 0.");
+   });
+diff --git a/tests/sound.marknumbers.test.ts b/tests/sound.marknumbers.test.ts
+index 395e7caa9..4b1e53852 100644
+--- a/tests/sound.marknumbers.test.ts
++++ b/tests/sound.marknumbers.test.ts
+@@ -39,7 +39,7 @@ describe("the pinned numbers of the list are written by a tool that changes numb
+     expect(out.listText).toContain("seed 2: the list read ends in tick 71,234 with 2,001 sound rows;");
+     expect(pinnedNight(out.listText)).toEqual({ endedAt: 71234, rows: 2001 });
+     // The silent lengths' pins are not the list's: they stay where no night with silent lengths is handed in.
+-    expect(out.listText).toContain('expect(first(silent)).toContain("ends in tick 67059");');
++    expect(out.listText).toContain('expect(first(silent)).toContain("ends in tick 67079");');
+     expect(pinnedSilentNight(out.listText)).toEqual(pinnedSilentNight(listText));
+     // As many assertions after as before: none removed, none skipped, none turned into a range.
+     const count = (t: string, re: RegExp) => (t.match(re) ?? []).length;
+-- 
+2.53.0
+

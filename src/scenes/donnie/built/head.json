@@ -4,7 +4,7 @@
   "body.film": "public/assets/men/donnie-body.film.glb blob 2784b3f5be0914a21c031af97dd7e1f6ae1b5555",
   "body.rough": "public/assets/men/donnie-body.rough.glb blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e",
   "head.film": "public/assets/men/donnie-head.film.glb blob 402b828690d96d0d546b286cb39d9f9613a9eca1",
-  "head.rough": "public/assets/men/donnie-head.rough.glb blob 87ba5dbdfcf2301db33124d45a8f6a7847a1d2fc"
+  "head.rough": "public/assets/men/donnie-head.rough.glb blob f233a81f8c031ed720a31f012683bf6abed9f39f"
  },
  "spine": [
   "root",
@@ -1613,7 +1613,7 @@
   "middleM": 0.00114,
   "halfM": 0.00036,
   "boxOf": [
-   "head 6772 of 6772 points"
+   "head 6785 of 6785 points"
   ],
   "lateM": 0.000326554
  },

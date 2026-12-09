@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 // @ts-expect-error plain JavaScript helper shared with the tools
 import { pageFacts } from "./tools/lib/facts.mjs";
@@ -12,6 +13,94 @@ const facts = (): Plugin => {
     load: (loaded) => (loaded === "\0" + id ? `export default ${JSON.stringify(pageFacts())};` : null),
   };
 };
+
+// B3343 (2), B3361 (2): THE BUILT PAGE TAKES FROM config/showcase.json ONLY WHAT IT READS. The page's script took
+// in the whole file, and with it two groups written for the people and the tools of the build, not for the page:
+// `manager` (the address of a chat, his words) and `repo` (addresses, a note that names a file of the kit, limits
+// on files). They stood in the script of the built folder for anyone who opens the page's source.
+// Of those two groups the BUILD takes in only the keys named below; a group with nothing left is left out whole.
+// config/showcase.json itself is unchanged: the tools and the tests read it from disk or outside a build and see
+// all of it, and so does the build's first step (tools/build.mjs, "Config: valid with what is on disk"), which
+// holds every key of src/core/required-keys.json before this runs.
+// The startup check on the built page (src/core/validate.ts) reads that same list, so the list as the BUILD takes
+// it in loses the keys of the two groups that were left out; no other line of it changes.
+// A key goes on this list when a file of the page's script reads it, in the same commit. Two rows hold it:
+// tests/page.b3361-unreadkeys.test.ts (a key not read is not carried; a key read is there) and
+// tests/page.b3343-brandstrings.test.ts (no chat address, no kit file name).
+const THE_PAGE_READS: Record<string, readonly string[]> = { manager: [], repo: ["hostedFileMaxMb"] };
+// B3389 (a): THE WORDS OF THE OTHER GROUPS THAT THE PAGE DOES NOT READ. Notes, quoted words and names written for
+// the people and the tools of the build, a group a line; each key below holds a string (or a list of strings) that
+// no file of the page's script reads, by tests/page.b3389-unreadstrings.test.ts, which is red when one of them is
+// read and when a string the page does not read is carried. `*` stands for every entry of a list. The key is
+// left out; what it stood in stays, empty if it held nothing else. A number is never on this list.
+const THE_PAGE_DOES_NOT_READ: Record<string, readonly string[]> = {
+  slug: ["slug"],
+  kind: ["kind"],
+  plan: ["plan"],
+  seedNote: ["seedNote"],
+  host: ["host.whileBuilding", "host.after", "host.xrCheck", "host.note"],
+  quality: ["quality.pickedOn", "quality.measures.note"],
+  review: ["review.words", "review.note", "review.stops.*.shows", "review.stops.2.accepts"],
+  export: ["export.pattern"],
+  elevenlabs: ["elevenlabs.capWords", "elevenlabs.capWordsDec7", "elevenlabs.capRule", "elevenlabs.voiceModel", "elevenlabs.voiceModelWords", "elevenlabs.soundModel", "elevenlabs.priceTest.note", "elevenlabs.soundFormats", "elevenlabs.checks.sameWords.note", "elevenlabs.checks.sameWords.same.*.said", "elevenlabs.checks.sameWords.same.*.heard", "elevenlabs.checks.sameWords.same.*.added", "elevenlabs.checks.sameWords.wordless.note", "elevenlabs.checks.sameWords.wordless.syllables", "elevenlabs.checks.sameWords.wordless.breath", "elevenlabs.checks.sameWords.wordless.breathNote", "elevenlabs.checks.note", "elevenlabs.capNote", "elevenlabs.capNoteWords", "elevenlabs.directionWords", "elevenlabs.takesPerSound", "elevenlabs.voices.Sal.name", "elevenlabs.voices.Vince.name", "elevenlabs.voices.Donnie.name", "elevenlabs.order"],
+  music: ["music.words", "music.artist", "music.licence", "music.licenceUrl", "music.swap", "music.radio.*.isrc", "music.radio.*.sha256", "music.radio.*.what", "music.radio.*.page", "music.tape.isrc", "music.tape.sha256", "music.tape.what", "music.tape.page"],
+  acting: ["acting.words", "acting.frequentActions", "acting.note"],
+  settled: ["settled.*.id", "settled.*.point", "settled.*.from"],
+  mix: ["mix.trimNote", "mix.note"],
+  game: ["game.cardsSeenNote", "game.menNote", "game.triggers.note", "game.orderedRowsWholeNote", "game.splitNote", "game.allInNote"],
+  seat: ["seat.note"],
+  clock: ["clock.note"],
+  talk: ["talk.levels.1", "talk.levels.2", "talk.levels.3", "talk.levels.4", "talk.reviewNote", "talk.gapNote"],
+  captions: ["captions.captureSwitch", "captions.note"],
+  faces: ["faces.words", "faces.method", "faces.shapes.parts", "faces.expressions.note", "faces.expressions.order", "faces.templates.note", "faces.templates.candidates.*.id", "faces.templates.candidates.*.what", "faces.templates.candidates.*.licence", "faces.templates.candidates.*.page", "faces.templates.fallback", "faces.curveSources.note", "faces.curveSources.candidates.*.id", "faces.curveSources.candidates.*.what", "faces.curveSources.candidates.1.page", "faces.checks.note", "faces.checks.lipsClosedOn", "faces.checks.lipToTeethOn", "faces.budgets.rough.shapes", "faces.budgets.rough.shapesLeftOut", "faces.budgets.note"],
+  hands: ["hands.genericGrips", "hands.words", "hands.checks.note", "hands.motion.note"],
+  shop: ["shop.note"],
+  table: ["table.serve.note"],
+  tiers: ["tiers.rough.what", "tiers.preview.what", "tiers.film.what"],
+  look: ["look.note"],
+  budgets: ["budgets.rough.note", "budgets.rough.shares.note", "budgets.rough.shares.table.note", "budgets.rough.shares.eachMan.note", "budgets.rough.shares.eachMan.head.note", "budgets.rough.shares.hands.note", "budgets.rough.shares.shop.note", "budgets.rough.shares.words.note", "budgets.film.note", "budgets.site.note"],
+};
+const fileOf = (id: string): string => id.split("?")[0].replace(/\\/g, "/");
+type Group = Record<string, unknown>;
+const leaveOut = (inside: unknown, keys: string[], dotted: string, fail: (words: string) => never): void => {
+  if (inside === null || typeof inside !== "object") fail(`vite.config.ts, pageConfig: config/showcase.json has no key ${dotted}`);
+  if (keys[0] === "*") { for (const one of inside as unknown[]) leaveOut(one, keys.slice(1), dotted, fail); return; }
+  if (!(keys[0] in (inside as Group))) fail(`vite.config.ts, pageConfig: config/showcase.json has no key ${dotted}`);
+  if (keys.length === 1) delete (inside as Group)[keys[0]];
+  else leaveOut((inside as Group)[keys[0]], keys.slice(1), dotted, fail);
+};
+/** config/showcase.json as the built page takes it. */
+const forThePage = (whole: Record<string, Group | undefined>, fail: (words: string) => never): Record<string, Group | undefined> => {
+  for (const [group, kept] of Object.entries(THE_PAGE_READS)) {
+    const all = whole[group];
+    if (!all) fail(`vite.config.ts, pageConfig: config/showcase.json has no group ${group}`);
+    for (const key of kept) if (!(key in all)) fail(`vite.config.ts, pageConfig: config/showcase.json has no key ${group}.${key}`);
+    if (kept.length) whole[group] = Object.fromEntries(kept.map((key) => [key, all[key]]));
+    else delete whole[group];
+  }
+  for (const dotted of Object.values(THE_PAGE_DOES_NOT_READ).flat()) leaveOut(whole, dotted.split("."), dotted, fail);
+  return whole;
+};
+const has = (whole: unknown, dotted: string): boolean => dotted.split(".").reduce<unknown>((v, k) => (v !== null && typeof v === "object" ? (v as Group)[k] : undefined), whole) !== undefined;
+const pageConfig = (): Plugin => ({
+  name: "vr-poker-page-config",
+  apply: "build",
+  enforce: "pre",
+  transform(code, id) {
+    const fail = (words: string): never => this.error(words);
+    if (fileOf(id).endsWith("/config/showcase.json")) return { code: JSON.stringify(forThePage(JSON.parse(code), fail)), map: null };
+    if (fileOf(id).endsWith("/src/core/required-keys.json")) {
+      // The startup check's list as the built page takes it: a key that was left out above is not asked for. A key
+      // that config/showcase.json itself lacks stays on the list, so the built page still stops on it.
+      const onDisk = readFileSync(new URL("./config/showcase.json", import.meta.url), "utf8");
+      const page = forThePage(JSON.parse(onDisk), fail);
+      const list = JSON.parse(code) as { keys: string[] };
+      list.keys = list.keys.filter((dotted) => has(page, dotted) || !has(JSON.parse(onDisk), dotted));
+      return { code: JSON.stringify(list), map: null };
+    }
+    return null;
+  },
+});
 
 // Tests that launch headless Chromium (via tools/lib/browser.mjs or tools/lib/page.mjs).
 // Software WebGL (SwiftShader) saturates every CPU core when multiple browsers run side by side
@@ -32,6 +121,8 @@ const BROWSER_TESTS = [
   "tests/faces.downward-head-cap.test.ts",
   // tests/faces.eye-disc-drawn opens a page (the faces' 689a0fa4 brought it unlisted); listed here by the joiner by rule 7.
   "tests/faces.eye-disc-drawn.test.ts",
+  "tests/faces.sal-laugh-eye-arch.test.ts",
+  "tests/faces.sal-smile-teeth-band.test.ts",
   "tests/faces.vince-laugh-brow.test.ts",
   "tests/join.drawlines.test.ts",
   "tests/join.glass.test.ts",
@@ -40,6 +131,8 @@ const BROWSER_TESTS = [
   "tests/livesound.browser.test.ts",
   "tests/page.b2821.test.ts",
   "tests/page.b3131-idlewire.test.ts",
+  "tests/page.b3198-portraits.test.ts",
+  "tests/page.b3531-worker.test.ts",
   "tests/page.contextlost.test.ts",
   "tests/page.firstframe.test.ts",
   "tests/page.opaquesort.test.ts",
@@ -56,6 +149,8 @@ const BROWSER_TESTS = [
   "tests/scene.sal.eyewhite-film.browser.test.ts",
   "tests/scene.sal.lid-rim.browser.test.ts",
   "tests/scene.sal.under-eye-color.browser.test.ts",
+  // tests/scene.sal.lower-lip-step.browser (Sal's head, B3372): listed at the lay of the first mouth's e07e3969 by the lead's B3366 and B3372.
+  "tests/scene.sal.lower-lip-step.browser.test.ts",
   // Six files of Sal's head's abe087ed5, each opens a page; listed here by the joiner by rule 7.
   "tests/scene.sal.blink-slit.browser.test.ts",
   "tests/scene.sal.closed-lid-colour.browser.test.ts",
@@ -87,6 +182,7 @@ const BROWSER_TESTS = [
   "tests/world.sal.bodymask.test.ts",
   "tests/world.sal.sockets.test.ts",
   "tests/world.vince.eyewhite.test.ts",
+  "tests/world.vince.mouth-inside.browser.test.ts",
   // tests/world.vince.mouthbox opens a page and draws both tiers (the light's 2ed3193b); listed by the joiner by rule 7,
   // as the lead's B2389 (1) rules for tests/world.donnie.mouthbox.
   "tests/world.vince.mouthbox.test.ts",
@@ -182,7 +278,7 @@ export default defineConfig({
   root: ".",
   base: "./",
   publicDir: "public",
-  plugins: [facts()],
+  plugins: [facts(), pageConfig()],
   build: {
     outDir: "dist",
     emptyOutDir: true,

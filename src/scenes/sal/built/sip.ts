@@ -12,6 +12,7 @@ import { kindOf } from "../../table/kinds";
 import { TABLE } from "../../table/layout";
 import { START_FILL } from "../../table/setup";
 import type { Clip } from "./man";
+import { SALS_PLACE } from "./moneyway";
 
 export type SipWorld = Readonly<FaceWorld> & { things?: { list?: readonly Thing[] } };
 
@@ -127,7 +128,7 @@ export interface SipRig {
    * side of the glass in one drawn step where an action cuts a sip that was reaching for it (83.1 mm of the
    * wrist, tests/scene.sal.walkhome-cutters).
    */
-  clearStandingGlass(world: SipWorld, towardGrip?: boolean | number): boolean;
+  clearStandingGlass(world: SipWorld, towardGrip?: boolean | number, justCut?: boolean): boolean;
   /** B1038 (1): routes Sal's empty left hand over/around `glass.Sal` on the felt during cut-sip release into another action. */
   /**
    * `eased` (0 to 1, given by a walk home that the state names, B2105): how much of the clearance is asked
@@ -138,13 +139,17 @@ export interface SipRig {
    * 265 mm) instead of ending at 115 mm. Without it: as before.
    */
   clearGlassOnRelease(world: SipWorld, weight: number, eased?: number): void;
-  /** B1344 (3): keeps Sal's right forearm, cuff, and hand clear of standing `roll.Sal.0` and `stack.Sal.*` on the felt. Returns true if moved. */
+  /**
+   * B1344 (3): keeps Sal's right forearm, cuff, and hand clear of standing `roll.Sal.0` and `stack.Sal.*` on the
+   * felt, and of a stack he has won (it keeps the other man's id) standing in his stacks' place (B3169 (3)).
+   * Returns true if moved.
+   */
   /**
    * `onWay` (the lead's B2905 (A); moneyway.ts): stacks of his and his roll that do not stand on the table on this
    * tick, each at the place it will stand or stood, read as if they stood there. With none given the clear is as
    * it was, to the last bit.
    */
-  clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean;
+  clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; kind: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean;
   /**
    * Lays a clear on his right arm by its two numbers (the lead's B2905 (A)): the hand is lifted `lift` metres
    * straight up and the elbow swivelled by `pl`, as the clear itself does it, and the hand keeps its turn in the
@@ -922,7 +927,7 @@ export const makeSipRig = (
       }
       root.updateMatrixWorld(true);
     },
-    clearStandingGlass(world, towardGrip = false) {
+    clearStandingGlass(world, towardGrip = false, justCut = false) {
       const gripShare = typeof towardGrip === "number" ? (Number.isFinite(towardGrip) ? Math.max(0, Math.min(1, towardGrip)) : 0) : towardGrip ? 1 : 0;
       if (!upper || !fore || !hand || handLPacks.length === 0) return false;
       const list = world.things?.list;
@@ -1131,7 +1136,14 @@ export const makeSipRig = (
         const py0 = uReach;
         const pz0 = -Math.SQRT1_2 * (1 - uReach);
         const pn = Math.hypot(px0, py0, pz0) || 1;
-        const gm = gripShare * u;
+        // The grip's weight in the push. On the step a reaching sip is cut and the two after it (`justCut`; the
+        // mix's shares there are 0.978, 0.910, 0.800 of 9 steps) the weight keeps the share until his hand is
+        // past the glass (0.16 where `u` has 0.04), so the push is continuous with the sip's own guard the
+        // step before (share 1): by `u` from the cut's step the direction changed its side in one step where
+        // his chest stood low (tests/scene.sal.walkhome-seeds: 66.2 mm on seed 8, the seventh cutter, a sip
+        // cut at its step 8). From the third step after the cut, and where nothing was cut, share x `u` as it
+        // stood, to the bit: the ninth cutter needs the turn there (67.0 mm over his own with the weight kept).
+        const gm = gripShare * (justCut ? Math.max(0, Math.min(1, (nearDx + 0.16) / 0.12)) : u);
         const bx = (px0 / pn) * (1 - gm) + (gx0 / gn) * gm;
         const by = (py0 / pn) * (1 - gm) + (gy0 / gn) * gm;
         const bz = (pz0 / pn) * (1 - gm) + (gz0 / gn) * gm;
@@ -1268,7 +1280,7 @@ export const makeSipRig = (
       handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
       upperR.updateMatrixWorld(true);
     },
-    clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean {
+    clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; kind: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean {
       if (did) {
         did.pl = -1;
         did.lift = 0;
@@ -1317,7 +1329,9 @@ export const makeSipRig = (
           if (py + rollHY > maxY) maxY = py + rollHY;
           if (pz - rollR < minZ) minZ = pz - rollR;
           if (pz + rollR > maxZ) maxZ = pz + rollR;
-        } else if (t.id.startsWith("stack.Sal.")) {
+        } else if (t.id.startsWith("stack.Sal.") || (t.kind === "stack" && t.p[0] >= SALS_PLACE.x0 && t.p[0] <= SALS_PLACE.x1 && t.p[2] >= SALS_PLACE.z0 && t.p[2] <= SALS_PLACE.z1)) {
+          // A stack of his wherever it stands, and a stack he has won (it keeps the other man's id) standing in
+          // his stacks' place (the lead's B3077 (2), B3169 (3)).
           const px = t.p[0], py = t.p[1], pz = t.p[2];
           if (
             aMaxX < px - stackBoundR || aMinX > px + stackBoundR ||

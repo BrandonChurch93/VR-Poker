@@ -68,6 +68,14 @@ export interface RoomTransientState {
   boomboxPlaying: boolean;
   radioDucked: boolean;
   extinguisherBlasting: boolean;
+  /** The clippers' one voice (clip.buzz) is asked for and not yet stopped: src/shop/items.ts, the lead's B3517 (5). */
+  clippersRunning: boolean;
+  /** The clippers' cutting voice (clip.cut) is asked for and not yet stopped (the lead's B3537 (3)). */
+  clippersCutting: boolean;
+  /** The flare's one voice (flare.burn) is asked for and not yet stopped (the lead's B3537 (3)). */
+  flareBurnSounding: boolean;
+  /** The spray's one voice (spray.stream) sounds: the tick the stream was last asked for; null while it does not sound (the lead's B3537 (3)). */
+  sprayStreamAskedTick: number | null;
   prints: CameraPrint[];
   nextPrintSeq: number;
   lastCameraFlashTick: number | null;
@@ -125,6 +133,10 @@ export const createRecoveryState = (): RecoveryState => ({
     boomboxPlaying: false,
     radioDucked: false,
     extinguisherBlasting: false,
+    clippersRunning: false,
+    clippersCutting: false,
+    flareBurnSounding: false,
+    sprayStreamAskedTick: null,
     prints: [],
     nextPrintSeq: 1,
     lastCameraFlashTick: null,
@@ -306,6 +318,10 @@ export const resetRecoveryForNewNight = (state: RecoveryState): void => {
     boomboxPlaying: false,
     radioDucked: false,
     extinguisherBlasting: false,
+    clippersRunning: false,
+    clippersCutting: false,
+    flareBurnSounding: false,
+    sprayStreamAskedTick: null,
     prints: [],
     nextPrintSeq: 1,
     lastCameraFlashTick: null,
