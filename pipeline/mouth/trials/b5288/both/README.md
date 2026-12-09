@@ -29,3 +29,12 @@ lamp's shadow picture and 2 into the top light's. Whether a shadow from them sho
 
 Slips: the first run took the lights' places by guess; it is not kept and nothing was reported from it. Which tool wrote the stored colour on the
 skin's 2,401 rows that are not white is not read here.
+
+## Vince's head's builder's second upper-lip form: are his rows on the opening's loop
+
+`looprows.py` (print `looprows.out`), files in hand, no build, no fetch (the placed pair's two blobs ce2108cb and b8de1b3f written out of the repo's
+own store to /dev/shm). MEASURED on the placed files: film's loop is 127 skin rows (148 triangles join skin and lining), rough's 32 (64); of his
+181 film rows and 42 rough rows 0 are on the loop and 0 stand at a loop row's place; the nearest written row stands 3.05 mm (film) and 3.99 mm (rough)
+from the loop. On the carried files (e681627e, ad91a0d7) the rim hangs on doubled points (94 and 33 skin rows at a lining row's place) and the rows'
+NUMBERS are not the placed files' (film: 13 of 172 at the same rest place; rough: 22 of 40), so there the read is by place alone: nearest 3.05 mm and
+3.99 mm. The first form of the script looked for the loop by the skin's open edges near the teeth's middle and found none; it is not kept.

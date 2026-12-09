@@ -16,8 +16,14 @@ from PIL import Image
 sys.path.insert(0, "/dev/shm/mi/vh2")
 import mouth_read as M
 # ---- seat 1, stored colour (tip.py's own sums) ----
-spec = importlib.util.spec_from_file_location("s4", "/dev/shm/mi/roof/sum4.py"); s = importlib.util.module_from_spec(spec); spec.loader.exec_module(s)
-CF, PF = s.glbcol("/dev/shm/mi/v79/VT90Rp/vince-head.film.glb"); z = PF[:, 2] * 1000; D = {}
+def glbcol(p):   # sum4.py's own reader, copied (sum4.py itself opens stills that are gone)
+    import struct
+    b = open(p, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); o = 20 + n; bn = b[o + 8:]; m = [x for x in j['meshes'] if x.get('name') == 'head'][0]; pr = m['primitives'][0]
+    def acc(i):
+        a = j['accessors'][i]; v = j['bufferViews'][a['bufferView']]; dt = {5121: 'u1', 5123: '<u2', 5126: '<f4'}[a['componentType']]; nc = {'VEC3': 3, 'VEC4': 4}[a['type']]
+        return np.frombuffer(bn, dt, count=a['count'] * nc, offset=v.get('byteOffset', 0) + a.get('byteOffset', 0)).reshape(a['count'], nc)
+    return acc(pr['attributes']['COLOR_0'])[:, :3].astype(float), acc(pr['attributes']['POSITION']).astype(float)
+CF, PF = glbcol("/dev/shm/mi/v79/VT90Rp/vince-head.film.glb"); z = PF[:, 2] * 1000; D = {}
 for p, fn in (("laugh", "laugh"), ("wide", "aaWidest")):
     Cc = np.load(f"/dev/shm/mi/roof/{p}.film.cells.npy"); m = np.load(f"/dev/shm/mi/roof/{p}.film.npz"); sh = m["share"]; x0, y0, x1, y1 = [int(v) for v in m["box"]]
     A = np.asarray(Image.open(f"/dev/shm/mi/lit/fitted/vince_film_cam_{fn}.png").convert("RGB")).astype(float)[y0:y1 + 1, x0:x1 + 1]
@@ -97,3 +103,11 @@ show("(3) and (2): 0 block px on 90 or more and 0 px outside the body forecast u
 show("the laugh's greatest move at most 1 level and 0 block px on 90 or more; the fewest close px outside the body", (R_[:, 4] <= 1.0) & (R_[:, 5] == 0), (8, 3))
 show("the trial as made (F 0, T 16, g 0.5)", (R_[:, 0] == 0) & (R_[:, 1] == 16) & (R_[:, 2] == 0.5), (3,))
 show("all three: 0 laugh px moved, 0 block px on 90 or more, 0 px outside the body forecast under the 10th hundredth", (R_[:, 3] == 0) & (R_[:, 5] == 0) & (R_[:, 8] == 0), (3,))
+if len(sys.argv) > 1:   # the picture: the two close cells, the line's px outside the body marked
+    from PIL import ImageDraw
+    out = Image.new("RGB", (720 * 3 + 24, 450 + 34), (30, 30, 30))
+    for i, lab in enumerate(("vt94c_twin", "vt94c_made", "vt94c_made")):
+        A = np.asarray(Image.open(f"/dev/shm/mi/lit/{lab}/vince_film_cam_aaWidest.png").convert("RGB"))[BY0:BY0 + 450, BX0:BX0 + 720].copy()
+        if i == 2: yk, xk = ys[ok], xs[ok]; A[yk[line & ~body], xk[line & ~body]] = (0, 255, 255); A[yk[body], xk[body]] = (A[yk[body], xk[body]] * 0.5 + np.array([0, 90, 0])).astype(np.uint8)
+        out.paste(Image.fromarray(A), (i * 732, 0))
+    d = ImageDraw.Draw(out); d.text((4, 454), "the widest speech, close (13.3 degrees), the stills' own px, 1 to 1, no filter. left: the twin (e681627e). middle: the made file (30fd4eeb). right: the made file with THE BODY (rest depth 16 mm or more) tinted green", fill=(255, 255, 255)); d.text((4, 468), f"and THE LINE's px outside it (R over G under the body's 10th hundredth {b10:.3f}, in front of -5 mm) in cyan: {int((line & ~body).sum())} px.", fill=(255, 255, 255)); out.save(sys.argv[1])

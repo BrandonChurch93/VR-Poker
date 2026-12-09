@@ -1,0 +1,58 @@
+seat 1: the laugh's tongue px 73, the widest speech's 259, the block 127. The laugh's px are carried by 27 rows; by rest depth, each row's share of the laugh's tongue: +5.3 mm 0.000 (stored red 96); +5.3 mm 0.013 (stored red 96); +5.3 mm 0.002 (stored red 96); +5.3 mm 0.072 (stored red 96); +5.3 mm 0.046 (stored red 96); +5.3 mm 0.000 (stored red 96); +16.4 mm 0.001 (stored red 123); +16.4 mm 0.001 (stored red 123)
+        the block's px on stored red 90 or more by rest depth (2 mm steps from 0): 0..2: 0, 2..4: 0, 4..6: 8, 6..8: 13, 8..10: 4, 10..12: 13, 12..14: 5, 14..16: 5, 16..18: 13, 18..20: 15, 20..22: 5, 22..24: 14, 24..26: 12, 26..28: 11, 28..30: 8, 30..32: 1, 32..34: 0
+close, the widest speech (cell 720 x 450 at still px (310, 240)): px drawn as tongue 9515, kept 9447 (tooth-coloured, stick-coloured and px that differ between the stills by 60 or more left out)
+   by rest depth (4 mm steps): px | stored red twin -> made (middles) | R over G twin -> made (middles)
+   -32..-28 mm: 321 px | 6 -> 6 | 1.595 -> 1.595
+   -28..-24 mm: 658 px | 9 -> 9 | 1.653 -> 1.653
+   -24..-20 mm: 669 px | 14 -> 14 | 1.696 -> 1.696
+   -20..-16 mm: 604 px | 22 -> 22 | 1.710 -> 1.710
+   -16..-12 mm: 608 px | 33 -> 33 | 1.690 -> 1.690
+   -12..-8 mm: 597 px | 44 -> 44 | 1.656 -> 1.656
+   -8..-4 mm: 431 px | 56 -> 55 | 1.613 -> 1.620
+   -4..+0 mm: 436 px | 70 -> 65 | 1.516 -> 1.571
+   +0..+4 mm: 385 px | 84 -> 75 | 1.374 -> 1.488
+   +4..+8 mm: 597 px | 98 -> 82 | 1.199 -> 1.421
+   +8..+12 mm: 662 px | 107 -> 74 | 1.158 -> 1.492
+   +12..+16 mm: 605 px | 117 -> 66 | 1.154 -> 1.549
+   +16..+20 mm: 852 px | 125 -> 62 | 1.155 -> 1.567
+   +20..+24 mm: 773 px | 129 -> 64 | 1.153 -> 1.562
+   +24..+28 mm: 862 px | 133 -> 67 | 1.147 -> 1.549
+   +28..+32 mm: 383 px | 135 -> 68 | 1.150 -> 1.546
+   THE BODY (rest depth 16 mm or more) on the made still: 2873 px, R over G 10th hundredth 1.545, middle 1.562, 90th 1.609. THE LINE (in front of -5 mm, R over G under 1.545): 2108 px, of them outside the body 1870; their rest depth middle 7.5 mm (10th 1.2, 90th 12.5), stored red middle 76, R over G middle 1.476. On the twin's still the same rule gives 5361 px.
+   the run of R over G against stored red, px in front of -5 mm (steps of 8 levels; twin px | made px | pooled middle):
+      stored red 48..56: twin 5 px 2.000 | made 21 px 2.019 | 2.019
+      stored red 56..64: twin 118 px 1.580 | made 1549 px 1.567 | 1.568
+      stored red 64..72: twin 259 px 1.545 | made 2639 px 1.549 | 1.549
+      stored red 72..80: twin 217 px 1.457 | made 962 px 1.480 | 1.476
+      stored red 80..88: twin 266 px 1.374 | made 470 px 1.415 | 1.403
+      stored red 88..96: twin 215 px 1.254 | made 0 px nan | 1.254
+      stored red 96..104: twin 564 px 1.183 | made 0 px nan | 1.183
+      stored red 104..112: twin 532 px 1.157 | made 0 px nan | 1.157
+      stored red 112..120: twin 499 px 1.154 | made 0 px nan | 1.154
+      stored red 120..128: twin 1171 px 1.155 | made 0 px nan | 1.155
+      stored red 128..136: twin 1756 px 1.149 | made 0 px nan | 1.149
+      stored red 136..144: twin 47 px 1.165 | made 0 px nan | 1.165
+   how well the run forecasts, px under the body's 10th hundredth in front of -5 mm (all, outside the body): the twin forecast (5393, 2520) against MEASURED (5361, 2499); the made forecast (1885, 1837) against MEASURED (2108, 1870)
+THE GRID: F -6..14 mm, T F+1..26 mm, g 0.3, 0.4, 0.5, 0.6, 0.7: 2310 ramps. Columns: laugh px moved by more than half a level (of 73) and the greatest move in levels; block px still on stored red 90 or more, 82 or more; close: px forecast under the body's 10th hundredth (all, outside the body).
+   (1) and (3) both: 0 laugh px moved and 0 block px on 90 or more: 0 ramps: NONE
+   (1) alone: 0 laugh px moved; the least block px on 90 or more: 1 ramps
+      F +14, T 26, g 0.7: laugh 0 px (greatest 0.47 levels); block on 90 or more 127, on 82 or more 127; close under the 10th hundredth 5390 (outside the body 2520)
+   (3) alone: 0 block px on 90 or more; the fewest laugh px moved: 1206 ramps
+      F +5, T 11, g 0.4: laugh 1 px (greatest 9.65 levels); block on 90 or more 0, on 82 or more 21; close under the 10th hundredth 1873 (outside the body 1873)
+      F +5, T 19, g 0.3: laugh 1 px (greatest 9.83 levels); block on 90 or more 0, on 82 or more 21; close under the 10th hundredth 1784 (outside the body 1784)
+      F +5, T 10, g 0.4: laugh 1 px (greatest 9.84 levels); block on 90 or more 0, on 82 or more 21; close under the 10th hundredth 1865 (outside the body 1865)
+      F +8, T 18, g 0.3: laugh 1 px (greatest 9.97 levels); block on 90 or more 0, on 82 or more 21; close under the 10th hundredth 1764 (outside the body 1764)
+   (3) with 0 block px on 82 or more; the fewest laugh px moved: 869 ramps
+      F +2, T 13, g 0.5: laugh 26 px (greatest 16.85 levels); block on 90 or more 0, on 82 or more 0; close under the 10th hundredth 1905 (outside the body 1905)
+      F -1, T 22, g 0.4: laugh 26 px (greatest 17.12 levels); block on 90 or more 0, on 82 or more 0; close under the 10th hundredth 1858 (outside the body 1858)
+      F +0, T 20, g 0.4: laugh 26 px (greatest 17.19 levels); block on 90 or more 0, on 82 or more 0; close under the 10th hundredth 1708 (outside the body 1708)
+      F +1, T 15, g 0.5: laugh 26 px (greatest 17.19 levels); block on 90 or more 0, on 82 or more 0; close under the 10th hundredth 1893 (outside the body 1893)
+   (3) and (2): 0 block px on 90 or more and 0 px outside the body forecast under the 10th hundredth; the fewest laugh px moved: 414 ramps
+      F -4, T 13, g 0.5: laugh 31 px (greatest 31.59 levels); block on 90 or more 0, on 82 or more 0; close under the 10th hundredth 0 (outside the body 0)
+      F -3, T 12, g 0.5: laugh 31 px (greatest 32.00 levels); block on 90 or more 0, on 82 or more 0; close under the 10th hundredth 0 (outside the body 0)
+      F +2, T 8, g 0.5: laugh 31 px (greatest 32.02 levels); block on 90 or more 0, on 82 or more 0; close under the 10th hundredth 0 (outside the body 0)
+      F -2, T 11, g 0.5: laugh 31 px (greatest 32.53 levels); block on 90 or more 0, on 82 or more 0; close under the 10th hundredth 0 (outside the body 0)
+   the laugh's greatest move at most 1 level and 0 block px on 90 or more; the fewest close px outside the body: 0 ramps: NONE
+   the trial as made (F 0, T 16, g 0.5): 1 ramps
+      F +0, T 16, g 0.5: laugh 27 px (greatest 18.49 levels); block on 90 or more 0, on 82 or more 0; close under the 10th hundredth 1845 (outside the body 1845)
+   all three: 0 laugh px moved, 0 block px on 90 or more, 0 px outside the body forecast under the 10th hundredth: 0 ramps: NONE
