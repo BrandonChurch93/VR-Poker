@@ -289,3 +289,27 @@ STATED by Donnie's second (his mail of 2:51 PM MT): the join's fit on the same f
 is the join's fit, not this one: this one carries edgeBack at film's right corner (m4) and rough's wallsIn.
 
 Every number in this file above this paragraph was read on the pair of 3304148b and is not read again here.
+
+## Dec 8, 2026: a CANDIDATE, not read by a reader: film's upper row 2.25 mm lower and film's lower row rising 11 mm at jawOpen (the lead's B4219 (1), (3), B4248)
+
+Why. On the film head of 47ee8bddd the upper lip's lower edge lies 4 px lower over the upper row at the laugh's
+peak (STATED by Donnie's second head, 4:37 PM MT: meant, his step w7). And on the joined line the look's pitch
+takes Donnie's 0.8 of src/faces/live.ts (line 621 with line 431; STATED by the faces' owner, 4:55 PM MT: meant):
+his head stands 2.2 degrees lower at a look on You and the seat sees one px more of the lower row, one px less of
+the upper (MEASURED, /tmp/s75/pose.sh: the rows stand at the same mm in his head's own axes on both trees).
+
+What changes, film alone: `upperShiftMmByTier` {"film": [0, -2.25, 0]} and `lowerRowUpAtJawOpenMmByTier`
+{"film": 11.0} (12.0 stays for rough). Built on 47ee8bddd (film in ecafd11e, rough in 0ede6f9a): film 5a0f4a69,
+7,732,964 B; rough e1c79833, the bytes 265a96688 holds.
+
+MEASURED on the scratch merge a88a13b1 (08faf816b with the line's c003eb87, never pushed), this film laid
+(bash /tmp/s75/rows2.sh l1, 5:18 PM MT): tests/scene.donnie.mouth-inside and tests/scene.donnie.mouth-rows, 1
+failed | 23 passed of 24, the one rough's lit-columns row that stands red by name. Film, the 640 x 480 cell: the
+lower row 11 px over the upper row's 20, 0.55 (bar 0.58; 265a96688's pair 12 over 15, 0.80); the paint of the
+first 4 px rows of the upper teeth 0.502 (bar 0.68; 265a's 0.694); the upper row's tallest column over the
+opening's, close 21 of 63, 0.333, from the seat 7 of 21, 0.333 (bar 0.27 to 0.35). Rough beside: 9 over 19, 0.47.
+Beside it, not taken: 10.5 mm reads 10 over 20, 0.50; -2.5 mm of the upper row alone turns the two B2899 rows red
+(0.355 and 0.381).
+
+NOT MET and UNKNOWN: no reader has seen this film; no far frame and no page row is read on it. It is not the
+page's pair to lay before two readers and the lead's word (B3314).
