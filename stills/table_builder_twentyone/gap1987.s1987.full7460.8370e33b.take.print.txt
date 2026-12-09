@@ -1,0 +1,30 @@
+HEAD 8370e33b139f862d58b727f2ac271b8f51d3e3ed changes 0 (the probe tests/zz_pottake5.test.ts untracked beside)
+COMMAND ZZ_SEED=1987 ZZ_TICK=7460 ZZ_LOOK=pot ZZ_HEAD=/home/user/stills/gap1987/s1987.full7460.26d2d379.take.json ZZ_OUT=/home/user/stills/gap1987/s1987.full7460.8370e33b.take.json NO_COLOR=1 npx vitest run --project unit tests/zz_pottake5.test.ts
+START 2:47:52 AM
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+stdout | tests/zz_pottake5.test.ts > zz pot take > writes the take
+ZZP REST: stacks 60; not in a pile 12 (spots: pot/table); on a way 0; in a hand 0; the last tick in 6561..7460 at which a stack not in a pile moved, came or went: 7448 (stack.Sal.10)
+ZZP POT: 12 stacks at rest not in a pile; pairs whose outlines lie in one another by 0.001 mm or more and whose heights overlap (as my zz_pilesbody counts): 0, the deepest 0.00 mm; undersides over the felt, mm: 0.00, 6.00, 12.00, 18.00, 24.00, 30.00, 36.00, 42.00, 48.00, 54.00, 60.00, 66.00
+ZZP tick 7460 (world.tick 7460), pots pushed at none; stacks at rest 60; looked at (pot): 12 stacks, their middle (-0.0041, 0.7760, -0.0046), the highest top 72.000 mm over the felt
+ZZP   stack.Donnie.10 owner null spot pot pile -1 at (-0.0038, -0.0072), underside 54.000 mm over the felt, on a way false
+ZZP   stack.Donnie.12 owner null spot pot pile -1 at (-0.0019, -0.0079), underside 42.000 mm over the felt, on a way false
+ZZP   stack.Donnie.13 owner null spot pot pile -1 at (-0.0022, -0.0033), underside 48.000 mm over the felt, on a way false
+ZZP   stack.Donnie.14 owner null spot pot pile -1 at (0.0000, 0.0000), underside 0.000 mm over the felt, on a way false
+ZZP   stack.You.12 owner null spot pot pile -1 at (-0.0062, -0.0091), underside 24.000 mm over the felt, on a way false
+ZZP   stack.You.14 owner null spot pot pile -1 at (-0.0045, -0.0041), underside 18.000 mm over the felt, on a way false
+ZZP   stack.Vince.12 owner null spot pot pile -1 at (-0.0021, -0.0055), underside 30.000 mm over the felt, on a way false
+ZZP   stack.Vince.14 owner null spot pot pile -1 at (-0.0020, 0.0017), underside 6.000 mm over the felt, on a way false
+ZZP   stack.Sal.10 owner null spot pot pile -1 at (-0.0108, -0.0021), underside 66.000 mm over the felt, on a way false
+ZZP   stack.Sal.12 owner null spot pot pile -1 at (-0.0021, -0.0114), underside 36.000 mm over the felt, on a way false
+ZZP   stack.Sal.13 owner null spot pot pile -1 at (-0.0095, -0.0061), underside 60.000 mm over the felt, on a way false
+ZZP   stack.Sal.14 owner null spot pot pile -1 at (-0.0037, -0.0007), underside 12.000 mm over the felt, on a way false
+ZZP the head: was {"p":[0,1.2,0.9],"q":[0,0,0,1]}; set (THE HEAD OF THE TAKE /home/user/stills/gap1987/s1987.full7460.26d2d379.take.json, not turned to what is looked at here) to p (0, 1.2, 0.898), q (-0.221220, 0.001515, 0.000344, 0.975223), 25.2 deg below level, 0.997 m from what is looked at
+ZZP the take: /home/user/stills/gap1987/s1987.full7460.8370e33b.take.json, 70764 bytes
+ ✓ |unit| tests/zz_pottake5.test.ts (1 test) 2208ms
+     ✓ writes the take  2206ms
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:47:53
+   Duration  4.45s (transform 1.63s, setup 0ms, import 2.07s, tests 2.21s, environment 0ms)
+END 2:47:57 AM
+TAKE /home/user/stills/gap1987/s1987.full7460.8370e33b.take.json 70764 bytes sha256 64c60bd9dd260778fafd5bf53d98f6fe31b08e3eafc236413bfa32b0c1143ac4

@@ -1,0 +1,60 @@
+// PROBE, never committed (taken out again): the first builder's gap task (2:11:47 AM): the pot's fullest tick
+// and one tick in mid-laying, for the played night night.first on seed ZZ_SEED (the player played by the game),
+// stepped ZZ_TICKS ticks. No take is written here and nothing is drawn.
+// Read on every tick: the stacks whose data.spot is "pot"; of them those at rest (where "table", not held, not
+// on a way) and those on a way (data.path === true) or held.
+//   FULLEST = the greatest count over the night of pot stacks AT REST on a tick with no pot stack on a way or
+//   held; its tick = the first tick of that count (and the last tick of that same run is printed too).
+//   MID-LAYING = in the run of the game that ends at the fullest tick (from the last tick the pot was empty),
+//   the ticks on which a pot stack is on a way; of them the one whose count at rest is nearest half the
+//   fullest count, the earliest such; printed with what is on a way on it.
+// ZZ_SEED=1987 ZZ_TICKS=14000 NO_COLOR=1 npx vitest run --project unit tests/zz_potfull.test.ts
+import { describe, expect, it } from "vitest";
+import type { Thing } from "../src/core/world";
+import { startNight } from "../src/capture/worldtake";
+
+describe("zz pot full", () => {
+  it("print", () => {
+    const SEED = Number(process.env.ZZ_SEED ?? 1987), TICKS = Number(process.env.ZZ_TICKS ?? 14000);
+    const n = startNight({ preset: "night.first", seed: SEED, autoplay: true });
+    const world = n.engine.world as unknown as { things: { list: Thing[] }; game: { happenings: { kind: string }[] } };
+    const rest: number[] = [0], way: number[] = [0], all: number[] = [0];
+    const pots: number[] = [];
+    for (let tick = 1; tick <= TICKS; tick++) {
+      n.engine.step(1);
+      for (const e of world.game.happenings) if (e.kind === "pot_pushed") pots.push(tick);
+      const pot = world.things.list.filter((t) => Boolean(t) && t.kind === "stack" && t.data?.spot === "pot");
+      const moving = pot.filter((t) => t.data?.path === true || t.heldBy !== null).length;
+      all.push(pot.length); way.push(moving); rest.push(pot.filter((t) => t.where === "table" && t.heldBy === null && t.data?.path !== true).length);
+    }
+    const say: string[] = [];
+    say.push(`ZZF seed ${SEED}, ${TICKS} ticks; pots pushed at ticks ${pots.join(", ") || "none"}`);
+    // the changes of the count, in short: every tick at which the count of pot stacks changed
+    const changes: string[] = [];
+    for (let t = 1; t <= TICKS; t++) if (all[t] !== all[t - 1]) changes.push(`${t}:${all[t]}`);
+    say.push(`ZZF the count of stacks with spot "pot", every tick at which it changed (tick:count): ${changes.join(" ")}`);
+    let most = 0;
+    for (let t = 1; t <= TICKS; t++) if (way[t] === 0 && rest[t] === all[t] && rest[t] > most) most = rest[t];
+    const runs: [number, number][] = [];
+    for (let t = 1; t <= TICKS; t++) if (way[t] === 0 && rest[t] === all[t] && rest[t] === most) { if (runs.length && runs[runs.length - 1][1] === t - 1) runs[runs.length - 1][1] = t; else runs.push([t, t]); }
+    expect(most).toBeGreaterThan(0);
+    say.push(`ZZF FULLEST: ${most} stacks at rest in the pot, none on a way, none held; runs of ticks with that count: ${runs.map((r) => `${r[0]}..${r[1]}`).join(", ")}`);
+    const full = runs[0][0];
+    let empty = full; while (empty > 0 && all[empty] > 0) empty--;
+    say.push(`ZZF the fullest tick taken: ${full} (the first of the first run); the pot was last empty at tick ${empty}`);
+    const half = most / 2;
+    let best = -1;
+    for (let t = empty + 1; t < full; t++) if (way[t] > 0 && (best < 0 || Math.abs(rest[t] - half) < Math.abs(rest[best] - half))) best = t;
+    if (best < 0) say.push(`ZZF MID-LAYING: no tick between ${empty} and ${full} has a pot stack on a way`);
+    else {
+      let a = best, b = best; while (a - 1 > empty && way[a - 1] > 0 && rest[a - 1] === rest[best]) a--; while (b + 1 < full && way[b + 1] > 0 && rest[b + 1] === rest[best]) b++;
+      const mid = Math.floor((a + b) / 2);
+      say.push(`ZZF MID-LAYING: the count at rest nearest half of ${most} with a pot stack on a way: ${rest[best]} at rest, ${way[best]} on a way or held, ticks ${a}..${b}; the middle tick of that run: ${mid} (at it: ${rest[mid]} at rest, ${way[mid]} on a way or held, ${all[mid]} in all)`);
+    }
+    // the ticks of rest between layings in that run, for whoever wants another tick
+    const steps: string[] = [];
+    for (let t = empty + 1; t <= full; t++) if (rest[t] !== rest[t - 1] || way[t] !== way[t - 1]) steps.push(`${t}:${rest[t]}+${way[t]}`);
+    say.push(`ZZF from tick ${empty} to ${full}, every tick at which the counts changed (tick:at rest+on a way or held): ${steps.join(" ")}`);
+    console.log(say.join("\n"));
+  }, 3600000);
+});

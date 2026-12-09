@@ -1,0 +1,35 @@
+HEAD 8370e33b139f862d58b727f2ac271b8f51d3e3ed changes 0 (the probe tests/zz_potfull.test.ts untracked beside)
+COMMAND ZZ_SEED=2 ZZ_TICKS=14000 NO_COLOR=1 npx vitest run --project unit tests/zz_potfull.test.ts
+START 2:47:29 AM
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+stdout | tests/zz_potfull.test.ts > zz pot full > print
+ZZF seed 2, 14000 ticks; pots pushed at ticks 8187
+ZZF the count of stacks with spot "pot", every tick at which it changed (tick:count): 3364:1 3394:2 3424:3 3631:4 8188:0 8499:1 8529:2 8559:3 8804:4 10230:5 10426:7 10586:9 11112:11 11291:12 12484:14 12684:16 12886:18 13033:22 13178:26 13455:30 13659:34
+ZZF FULLEST: 34 stacks at rest in the pot, none on a way, none held; runs of ticks with that count: 13699..14000
+ZZF the fullest tick taken: 13699 (the first of the first run); the pot was last empty at tick 8498
+ZZF MID-LAYING: the count at rest nearest half of 34 with a pot stack on a way: 17 at rest, 1 on a way or held, ticks 12917..12919; the middle tick of that run: 12918 (at it: 17 at rest, 1 on a way or held, 18 in all)
+ZZF from tick 8498 to 13699, every tick at which the counts changed (tick:at rest+on a way or held): 8499:0+1 8529:0+2 8530:1+1 8559:1+2 8560:2+1 8590:3+0 8804:3+1 8834:4+0 10230:4+1 10261:5+0 10426:5+2 10457:6+1 10460:7+0 10586:7+2 10617:8+1 10620:9+0 11112:9+2 11142:10+1 11145:11+0 11291:11+1 11322:12+0 12484:12+2 12516:13+1 12518:14+0 12684:14+2 12714:15+1 12717:16+0 12886:16+2 12917:17+1 12920:18+0 13033:18+4 13064:19+3 13067:20+2 13070:21+1 13073:22+0 13178:22+4 13209:23+3 13212:24+2 13215:25+1 13218:26+0 13455:26+4 13485:27+3 13488:28+2 13491:29+1 13494:30+0 13659:30+4 13690:31+3 13693:32+2 13696:33+1 13699:34+0
+ ✓ |unit| tests/zz_potfull.test.ts (1 test) 3734ms
+     ✓ print  3732ms
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:47:30
+   Duration  6.06s (transform 1.72s, setup 0ms, import 2.16s, tests 3.73s, environment 0ms)
+END 2:47:36 AM
+COMMAND ZZ_SEED=1987 ZZ_TICKS=14000 NO_COLOR=1 npx vitest run --project unit tests/zz_potfull.test.ts
+START 2:47:36 AM
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+stdout | tests/zz_potfull.test.ts > zz pot full > print
+ZZF seed 1987, 14000 ticks; pots pushed at ticks 8140, 11798
+ZZF the count of stacks with spot "pot", every tick at which it changed (tick:count): 3364:1 3394:2 3424:3 3582:4 4809:5 5004:6 5150:7 5340:8 6703:10 7414:12 8141:0 8548:1 8578:2 8608:3 8762:4 9576:5 10337:6 10929:8 11013:10 11799:0 12114:1 12144:2 12174:3 13158:4
+ZZF FULLEST: 12 stacks at rest in the pot, none on a way, none held; runs of ticks with that count: 7448..8140
+ZZF the fullest tick taken: 7448 (the first of the first run); the pot was last empty at tick 3363
+ZZF MID-LAYING: the count at rest nearest half of 12 with a pot stack on a way: 6 at rest, 1 on a way or held, ticks 5150..5180; the middle tick of that run: 5165 (at it: 6 at rest, 1 on a way or held, 7 in all)
+ZZF from tick 3363 to 7448, every tick at which the counts changed (tick:at rest+on a way or held): 3364:0+1 3394:0+2 3395:1+1 3424:1+2 3425:2+1 3455:3+0 3582:3+1 3612:4+0 4809:4+1 4839:5+0 5004:5+1 5035:6+0 5150:6+1 5181:7+0 5340:7+1 5371:8+0 6703:8+2 6734:9+1 6737:10+0 7414:10+2 7445:11+1 7448:12+0
+ ✓ |unit| tests/zz_potfull.test.ts (1 test) 3469ms
+     ✓ print  3467ms
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:47:37
+   Duration  5.82s (transform 1.71s, setup 0ms, import 2.18s, tests 3.47s, environment 0ms)
+END 2:47:43 AM
