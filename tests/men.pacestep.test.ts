@@ -26,6 +26,8 @@
 // as fast as the look goes. The rows are marked expected-fail with their counts in their titles; a plain row
 // beside each holds the counts to what the titles say, so a count that moves is seen. The mend is in the lead's
 // backlog after B3017 (3).
+// SINCE B5474 (3) (Dec 9, 2026) the rows are the bar itself, plain, at 0 of each total: "THE ROWS ARE THE BAR ITSELF"
+// below. The paragraphs on the counts further down say how each count came to be read; none of them is a pin now.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -247,10 +249,27 @@ const saidOf = (who: Man, from: string, r: Read): string =>
 //     degrees against 0.25 (the look's own turn -5.375 -> -4.977 degrees, drawn -4.976);
 //   - the clip's drawn step 8 of raise.3 begun after the sip's step 44 (1 step): 0.310 degrees against 0.25 (the
 //     look's own -7.826 -> -6.280, drawn -7.515).
-const NOT_MET: Record<string, string> = {
+//
+// THE ROWS ARE THE BAR ITSELF (the lead's B5474 (3), Dec 9, 2026: "tests/men.pacestep reads 0 steps over the pace on
+// every row of both men. The pin rows are rewritten in ONE test commit, seen red on the base first, to the bar itself
+// (0 of 549, 0 of 550, and Donnie's rows from expected fail to plain) ... No pin is fitted to what the build gives: if
+// the build leaves a count over 0 the row stays red by name with its number"). Each row's count is now 0 of its
+// total, and the row that was marked expected-fail is plain. READ ON THE BASE of that commit (fc23c308, MEASURED Dec
+// 9, 2026, the numbers the rows held or read there): the counts of ON_THE_BASE below; a row is red there by its number.
+const BAR: Record<string, string> = {
+  "Vince rest": "0 of 122",
+  "Vince sip.1": "0 of 549",
+  "Vince sip.2": "0 of 550",
+  "Donnie rest": "0 of 151",
+  "Donnie sip.1": "0 of 606",
+  "Donnie sip.2": "0 of 609",
+  "Donnie sip.3": "0 of 606",
+};
+/** What each row read on fc23c308, before any mend of the pace: said in the row's title, held by nothing. */
+const ON_THE_BASE: Record<string, string> = {
   "Vince rest": "9 of 122",
-  "Vince sip.1": "64 of 549",
-  "Vince sip.2": "63 of 550",
+  "Vince sip.1": "79 of 549",
+  "Vince sip.2": "78 of 550",
   "Donnie rest": "17 of 151",
   "Donnie sip.1": "68 of 606",
   "Donnie sip.2": "65 of 609",
@@ -279,9 +298,9 @@ describe("the pace of the shoulders' turn, step by step (the man as the page dra
   for (const who of MEN) for (const from of ["rest", ...sipsOf(who.played).map((x) => x.name)]) {
     const title = `${who.who}, ${from === "rest" ? "from his rest" : `cutting ${short(from)}`}`;
     const key = `${who.who} ${from === "rest" ? "rest" : short(from)}`;
-    const was = NOT_MET[key] ?? "no count said";
-    const old = OLD[key] ? `; before the faces' c1c16b694 and 2bad8517: ${OLD[key]}` : "";
-    it(`${title}: the read is made, and its count is the one the row below says (${was} drawn steps of the count${old})`, async () => {
+    const was = BAR[key] ?? "no count said";
+    const old = `; on fc23c308: ${ON_THE_BASE[key] ?? "not read"}${OLD[key] ? `; before the faces' c1c16b694 and 2bad8517: ${OLD[key]}` : ""}`;
+    it(`${title}: the read is made, and its count is the bar's (${was} drawn steps of the count${old})`, async () => {
       const r = await readOf(who, from);
       console.log(saidOf(who, from, r));
       expect(r.reached).toBeGreaterThan(0);
@@ -292,7 +311,7 @@ describe("the pace of the shoulders' turn, step by step (the man as the page dra
       const r = await readOf(who, from);
       expect(`${r.n0s.length} starts: ${r.n0s.join(" ")}`).toBe(N0[key] ?? "no step said");
     }, 240_000);
-    it.fails(`NOT MET (B3287 (3)): ${title}: no drawn step of the count moves the turn more than the band widens on that step (read on the line: ${was} drawn steps over)`, async () => {
+    it(`THE BAR (B3287 (3), B5474 (3)): ${title}: no drawn step of the count moves the turn more than the band widens on that step (read on fc23c308: ${ON_THE_BASE[key] ?? "not read"} drawn steps over)`, async () => {
       const r = await readOf(who, from);
       expect(r.counted).toBeGreaterThan(0);
       expect(`${r.fast} of ${r.counted} drawn steps of the count over the band's pace`).toBe(`0 of ${r.counted} drawn steps of the count over the band's pace`);
