@@ -44,3 +44,45 @@ named here before any number is read:
 What I do not know before the forecast (UNKNOWN): how many folds there are in the three nights; on how many the stamp falls on
 a step on which the wrist itself goes; whether a gather takes the stamp off within the steps back on any of them; whether any
 form meets N1 and N3 at once.
+
+THE FORECAST, ADDED 11:54 AM MT, Dec 9, 2026 (TZ=America/Boise date), BEFORE ANY BUILD. Print: kit/notes/men_fold_hand_forecast2.txt.
+How it was read (MEASURED): a probe test (tests/zz_foldcast.test.ts, removed after) on the local merge of 258346c3 with the join's
+top cc321ab3, no change laid (scratch hashed against that tree: 44 files differ, all under audio/ and pipeline/, 0 under src/ or
+tests/); nights night.first of seeds 2, 1987 and 3, the list read, rough, to their ends (last ticks 71,492; 122,309; 101,814);
+the left wrist as drawn on every tick from 12 before each fold's stamp to 28 after; 412 s, exit 0. Then arithmetic alone: each
+form's share added to today's places, flat, toward the landing place of the fold's first card.
+What was UNKNOWN in the bars and is now MEASURED:
+- folds in the three nights: 30 (Vince 23, Donnie 7; seed 2: 9, seed 1987: 16, seed 3: 5).
+- the stamp is on his cards on every tick of the 16 after it on all 30; no gather takes it off within the steps back.
+- where the stamp falls: on 20 folds while he idles (Vince 16, Donnie 4) and his fold's clip begins 1 to 3 ticks after it; on 10 on
+  the first tick of his fold's own clip (Vince fold.1: 6, fold.2: 1; Donnie fold.3: 2, fold.2: 1). His fold's clips
+  themselves carry the wrist toward the cards' landing place: Vince fold.1 steps 1 to 3 go 39.3, 39.0, 38.6 mm (25.3, 22.8, 20.1 mm
+  of it along the cards' way); Donnie fold.3 steps 1 to 3 go 14.9, 38.3, 52.4 mm (14.4, 37.0, 50.4 mm along it).
+- today's line, no change: the largest step on the three whole steps after the stamp 52.38 mm (seed 1987, Donnie, tick 78,636);
+  0 folds over 55.0 mm; on 18 of 30 the wrist's travel over the 5 ticks after the stamp is under half his ante's on the takes
+  (Vince 35.4 mm, Donnie 29.95 mm).
+THE FORMS, by arithmetic, on N1's ticks (from the stamp to the last tick with a share), all 30 folds:
+  FA: 6 folds over 55.0 mm (all Vince's fold.1 begun on the stamp), the largest 71.95 mm (seed 1987 tick 69,992); MEASURED by the
+      first trial there 71.9 mm, and at seed 2 tick 25,820 71.9 against the forecast's 71.90: the arithmetic and that build agree
+      to the print's digit on the one form that was built.
+  FB (cut at 55.0): 0 over; the largest 55.00 mm (the cut itself, on those 6 folds: go 20.7 to 21.3 mm); 0 folds under half.
+  FC: 3 over (Donnie, 57.85 mm at seed 3 tick 32,592); 13 folds under half. NOT a form that meets N1.
+  FD: 0 over, the largest 54.52 mm; no change on 12 folds (Vince's), as FA on 18; 0 under half.
+  So forms that meet N1 by arithmetic exist: FB and FD. N3 is read on the takes, where the wrist stood at the stamp (its own step
+  2.1 mm and 0.1 mm): FB and FD lay there what FA laid (40 mm), and FA's N3 was MEASURED met (6 of 6). Forecast, not a read.
+
+THE FORM OF THE ONE TRIAL AND ITS ONE NUMBER (set here, before any build): FB, with the cut at 50.0 mm in place of 55.0 mm.
+  On his first whole step after the stamp the left wrist stands further, flat, the way the fold's first card goes, by the most,
+  up to 40 mm (the first trial's goM, kept), for which the wrist's step onto that step is at most 50.0 mm; back in 3 even steps.
+  WHY 50.0 AND NOT THE BAR'S OWN 55.0, said plainly since FB was named with 55: at 55.0 six folds stand ON the bar by construction,
+  with no room for what the build adds to the arithmetic (N6 lets the wrist stand 0.1 mm from the asked place; the step the cut is
+  made from is a pose made again, below). N1's bar is not moved: it stays 55 mm. The number 50.0 is not moved after a run.
+  Forecast with 50.0 (print's rows "FB50"): 0 folds over 55.0 mm, the largest 50.00 mm; the go is cut on 10 folds (Vince fold.1:
+  6 folds, 14.6 to 15.1 mm; Donnie fold.2/fold.3: 3 folds, 35.5 to 35.6 mm; Vince fold.2: 1 fold, 35.8 mm), 40 mm on 20; the travel
+  over the 5 ticks after the stamp at least 40.0 mm on all 30 (half his ante's: 35.4 / 29.95 mm).
+  WHAT THE DRAWING KNOWS ON THAT TICK: the step onto the go's step is not in a pose. The build makes it from two poses of his own,
+  without the share: on the go's step's tick and on the whole step before it (his slice rewound where that tick lies before his
+  action's start, as the table's holdLThen rewinds it), kept by stamp. Where it cannot be made, the go is 0. How far the step
+  made that way is from the step as it was drawn is UNKNOWN before the build; it is printed for all 30 folds after it, and N1 is
+  read on the drawn wrist tick by tick, not on the made step.
+  Kept from the first trial: 0 on the stamp's tick and before it (N2's clause), the hand's turn kept, the share by the room's steps.

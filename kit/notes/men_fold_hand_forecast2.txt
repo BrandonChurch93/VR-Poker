@@ -1,0 +1,251 @@
+FOLDS READ: 30 (seeds [2, 3, 1987]); by man: Vince 23, Donnie 7
+FB50 (added after the first print of FA to FD was read, before any build): FB with the step onto the go's step at most 50.0 mm in place of 55.0.
+Each fold: today's left wrist; then each form: the largest step on N1's ticks (from the stamp to the last tick with a share: 3 whole steps for FA, FB, FD and for today's line, 5 for FC; bar 55.0 mm) and with the step after it, the steps onto the 6 whole steps after the stamp, the travel over ticks stamp+1 to stamp+5 (half his ante's on the takes: Vince 35.4, Donnie 29.95 mm).
+
+seed 2 Vince stamp 17913 (seen 17914), 5 cards, idle.0 since 17120, clip vince.action.idle-at-the-table.1 step 0; rows 17902 to 17941; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD as FA (his own travel in the window 6.6 mm)
+  today N1's ticks (to step 3): largest  39.37 mm at tick 17920; with the step after  39.37 | onto 17916: 6.62, 17920: 39.37, 17924: 39.03, 17928: 38.67, 17932: 57.00, 17936: 57.37 | window travel   6.62 mm
+  FA    N1's ticks (to step 3): largest  44.57 mm at tick 17916; with the step after  44.57 | onto 17916: 44.57, 17920: 31.33, 17924: 32.26, 17928: 33.28, 17932: 57.00, 17936: 57.37 | window travel  44.57 mm
+  FB    N1's ticks (to step 3): largest  44.57 mm at tick 17916; with the step after  44.57 | onto 17916: 44.57, 17920: 31.33, 17924: 32.26, 17928: 33.28, 17932: 57.00, 17936: 57.37 | window travel  44.57 mm
+  FC    N1's ticks (to step 5): largest  54.11 mm at tick 17920; with the step after  54.11 | onto 17916: 24.80, 17920: 54.11, 17924: 33.00, 17928: 33.59, 17932: 48.64, 17936: 49.49 | window travel  24.80 mm
+  FD    N1's ticks (to step 3): largest  44.57 mm at tick 17916; with the step after  44.57 | onto 17916: 44.57, 17920: 31.33, 17924: 32.26, 17928: 33.28, 17932: 57.00, 17936: 57.37 | window travel  44.57 mm
+  FB50  N1's ticks (to step 3): largest  44.57 mm at tick 17916; with the step after  44.57 | onto 17916: 44.57, 17920: 31.33, 17924: 32.26, 17928: 33.28, 17932: 57.00, 17936: 57.37 | window travel  44.57 mm
+
+seed 2 Vince stamp 25816 (seen 25817), 5 cards, fold.0 since 25816, clip vince.action.fold.1 step 0; rows 25805 to 25844; the stamp off his cards from tick -; FB's go 20.74 mm, FB50's 14.63 mm; FD no change (his own travel in the window 39.3 mm)
+  today N1's ticks (to step 3): largest  39.30 mm at tick 25820; with the step after  57.05 | onto 25820: 39.30, 25824: 38.96, 25828: 38.60, 25832: 57.05, 25836: 57.43, 25840: 57.42 | window travel  39.30 mm
+  FA    N1's ticks (to step 3): largest  71.90 mm at tick 25820; with the step after  71.90 | onto 25820: 71.90, 25824: 31.78, 25828: 32.77, 25832: 46.21, 25836: 57.43, 25840: 57.42 | window travel  71.90 mm
+  FB    N1's ticks (to step 3): largest  55.00 mm at tick 25820; with the step after  55.00 | onto 25820: 55.00, 25824: 34.78, 25828: 35.07, 25832: 51.28, 25836: 57.43, 25840: 57.42 | window travel  55.00 mm
+  FC    N1's ticks (to step 5): largest  54.38 mm at tick 25820; with the step after  54.38 | onto 25820: 54.38, 25824: 52.81, 25828: 33.20, 25832: 48.61, 25836: 49.49, 25840: 49.62 | window travel  54.38 mm
+  FD    N1's ticks (to step 3): largest  39.30 mm at tick 25820; with the step after  57.05 | onto 25820: 39.30, 25824: 38.96, 25828: 38.60, 25832: 57.05, 25836: 57.43, 25840: 57.42 | window travel  39.30 mm
+  FB50  N1's ticks (to step 3): largest  50.00 mm at tick 25820; with the step after  52.95 | onto 25820: 50.00, 25824: 35.92, 25828: 36.01, 25832: 52.95, 25836: 57.43, 25840: 57.42 | window travel  50.00 mm
+
+seed 2 Donnie stamp 27693 (seen 27694), 5 cards, idle.0 since 27260, clip donnie.action.idle-at-the-table.1 step 0; rows 27682 to 27721; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD as FA (his own travel in the window 0.1 mm)
+  today N1's ticks (to step 3): largest  38.28 mm at tick 27704; with the step after  52.34 | onto 27696: 0.09, 27700: 14.86, 27704: 38.28, 27708: 52.34, 27712: 57.03, 27716: 52.35 | window travel   0.09 mm
+  FA    N1's ticks (to step 3): largest  40.00 mm at tick 27696; with the step after  40.00 | onto 27696: 40.00, 27700: 4.40, 27704: 25.79, 27708: 39.88, 27712: 57.03, 27716: 52.35 | window travel  40.00 mm
+  FB    N1's ticks (to step 3): largest  40.00 mm at tick 27696; with the step after  40.00 | onto 27696: 40.00, 27700: 4.40, 27704: 25.79, 27708: 39.88, 27712: 57.03, 27716: 52.35 | window travel  40.00 mm
+  FC    N1's ticks (to step 5): largest  47.59 mm at tick 27712; with the step after  47.59 | onto 27696: 20.00, 27700: 34.44, 27704: 28.74, 27708: 42.78, 27712: 47.59, 27716: 43.18 | window travel  20.00 mm
+  FD    N1's ticks (to step 3): largest  40.00 mm at tick 27696; with the step after  40.00 | onto 27696: 40.00, 27700: 4.40, 27704: 25.79, 27708: 39.88, 27712: 57.03, 27716: 52.35 | window travel  40.00 mm
+  FB50  N1's ticks (to step 3): largest  40.00 mm at tick 27696; with the step after  40.00 | onto 27696: 40.00, 27700: 4.40, 27704: 25.79, 27708: 39.88, 27712: 57.03, 27716: 52.35 | window travel  40.00 mm
+
+seed 2 Donnie stamp 38310 (seen 38311), 5 cards, idle.0 since 37944, clip donnie.action.idle-at-the-table.1 step 0; rows 38299 to 38338; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD as FA (his own travel in the window 0.5 mm)
+  today N1's ticks (to step 3): largest  38.34 mm at tick 38320; with the step after  52.38 | onto 38312: 0.52, 38316: 14.93, 38320: 38.34, 38324: 52.38, 38328: 57.06, 38332: 52.37 | window travel   0.52 mm
+  FA    N1's ticks (to step 3): largest  40.00 mm at tick 38312; with the step after  40.00 | onto 38312: 40.00, 38316: 4.65, 38320: 25.88, 38324: 39.94, 38328: 57.06, 38332: 52.37 | window travel  40.00 mm
+  FB    N1's ticks (to step 3): largest  40.00 mm at tick 38312; with the step after  40.00 | onto 38312: 40.00, 38316: 4.65, 38320: 25.88, 38324: 39.94, 38328: 57.06, 38332: 52.37 | window travel  40.00 mm
+  FC    N1's ticks (to step 5): largest  47.63 mm at tick 38328; with the step after  47.63 | onto 38312: 20.01, 38316: 34.48, 38320: 28.82, 38324: 42.84, 38328: 47.63, 38332: 43.20 | window travel  20.01 mm
+  FD    N1's ticks (to step 3): largest  40.00 mm at tick 38312; with the step after  40.00 | onto 38312: 40.00, 38316: 4.65, 38320: 25.88, 38324: 39.94, 38328: 57.06, 38332: 52.37 | window travel  40.00 mm
+  FB50  N1's ticks (to step 3): largest  40.00 mm at tick 38312; with the step after  40.00 | onto 38312: 40.00, 38316: 4.65, 38320: 25.88, 38324: 39.94, 38328: 57.06, 38332: 52.37 | window travel  40.00 mm
+
+seed 2 Donnie stamp 43094 (seen 43095), 5 cards, idle.0 since 42804, clip donnie.action.idle-at-the-table.1 step 0; rows 43083 to 43122; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD as FA (his own travel in the window 0.5 mm)
+  today N1's ticks (to step 3): largest  38.34 mm at tick 43104; with the step after  52.39 | onto 43096: 0.49, 43100: 14.93, 43104: 38.34, 43108: 52.39, 43112: 57.07, 43116: 52.39 | window travel   0.49 mm
+  FA    N1's ticks (to step 3): largest  40.00 mm at tick 43096; with the step after  40.00 | onto 43096: 40.00, 43100: 4.65, 43104: 25.89, 43108: 39.95, 43112: 57.07, 43116: 52.39 | window travel  40.00 mm
+  FB    N1's ticks (to step 3): largest  40.00 mm at tick 43096; with the step after  40.00 | onto 43096: 40.00, 43100: 4.65, 43104: 25.89, 43108: 39.95, 43112: 57.07, 43116: 52.39 | window travel  40.00 mm
+  FC    N1's ticks (to step 5): largest  47.64 mm at tick 43112; with the step after  47.64 | onto 43096: 20.01, 43100: 34.48, 43104: 28.83, 43108: 42.85, 43112: 47.64, 43116: 43.22 | window travel  20.01 mm
+  FD    N1's ticks (to step 3): largest  40.00 mm at tick 43096; with the step after  40.00 | onto 43096: 40.00, 43100: 4.65, 43104: 25.89, 43108: 39.95, 43112: 57.07, 43116: 52.39 | window travel  40.00 mm
+  FB50  N1's ticks (to step 3): largest  40.00 mm at tick 43096; with the step after  40.00 | onto 43096: 40.00, 43100: 4.65, 43104: 25.89, 43108: 39.95, 43112: 57.07, 43116: 52.39 | window travel  40.00 mm
+
+seed 2 Vince stamp 45734 (seen 45735), 5 cards, idle.0 since 45144, clip vince.action.idle-at-the-table.1 step 0; rows 45723 to 45762; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD as FA (his own travel in the window 2.1 mm)
+  today N1's ticks (to step 3): largest  22.69 mm at tick 45740; with the step after  22.69 | onto 45736: 2.09, 45740: 22.69, 45744: 22.66, 45748: 22.62, 45752: 12.28, 45756: 0.14 | window travel   2.09 mm
+  FA    N1's ticks (to step 3): largest  40.93 mm at tick 45736; with the step after  40.93 | onto 45736: 40.93, 45740: 20.47, 45744: 20.83, 45748: 21.19, 45752: 12.28, 45756: 0.14 | window travel  40.93 mm
+  FB    N1's ticks (to step 3): largest  40.93 mm at tick 45736; with the step after  40.93 | onto 45736: 40.93, 45740: 20.47, 45744: 20.83, 45748: 21.19, 45752: 12.28, 45756: 0.14 | window travel  40.93 mm
+  FC    N1's ticks (to step 5): largest  35.92 mm at tick 45740; with the step after  35.92 | onto 45736: 20.97, 45740: 35.92, 45744: 20.28, 45748: 20.54, 45752: 12.56, 45756: 10.00 | window travel  20.97 mm
+  FD    N1's ticks (to step 3): largest  40.93 mm at tick 45736; with the step after  40.93 | onto 45736: 40.93, 45740: 20.47, 45744: 20.83, 45748: 21.19, 45752: 12.28, 45756: 0.14 | window travel  40.93 mm
+  FB50  N1's ticks (to step 3): largest  40.93 mm at tick 45736; with the step after  40.93 | onto 45736: 40.93, 45740: 20.47, 45744: 20.83, 45748: 21.19, 45752: 12.28, 45756: 0.14 | window travel  40.93 mm
+
+seed 2 Vince stamp 54323 (seen 54324), 5 cards, idle.0 since 54012, clip vince.action.idle-at-the-table.1 step 0; rows 54312 to 54351; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD no change (his own travel in the window 45.8 mm)
+  today N1's ticks (to step 3): largest  39.29 mm at tick 54328; with the step after  39.29 | onto 54324: 6.54, 54328: 39.29, 54332: 38.95, 54336: 38.59, 54340: 57.06, 54344: 57.45 | window travel  45.83 mm
+  FA    N1's ticks (to step 3): largest  44.56 mm at tick 54324; with the step after  44.56 | onto 54324: 44.56, 54328: 31.23, 54332: 32.16, 54336: 33.18, 54340: 57.06, 54344: 57.45 | window travel  75.79 mm
+  FB    N1's ticks (to step 3): largest  44.56 mm at tick 54324; with the step after  44.56 | onto 54324: 44.56, 54328: 31.23, 54332: 32.16, 54336: 33.18, 54340: 57.06, 54344: 57.45 | window travel  75.79 mm
+  FC    N1's ticks (to step 5): largest  54.05 mm at tick 54328; with the step after  54.05 | onto 54324: 24.78, 54328: 54.05, 54332: 32.90, 54336: 33.49, 54340: 48.72, 54344: 49.58 | window travel  78.83 mm
+  FD    N1's ticks (to step 3): largest  39.29 mm at tick 54328; with the step after  39.29 | onto 54324: 6.54, 54328: 39.29, 54332: 38.95, 54336: 38.59, 54340: 57.06, 54344: 57.45 | window travel  45.83 mm
+  FB50  N1's ticks (to step 3): largest  44.56 mm at tick 54324; with the step after  44.56 | onto 54324: 44.56, 54328: 31.23, 54332: 32.16, 54336: 33.18, 54340: 57.06, 54344: 57.45 | window travel  75.79 mm
+
+seed 2 Vince stamp 60113 (seen 60114), 5 cards, idle.0 since 59448, clip vince.action.idle-at-the-table.1 step 0; rows 60102 to 60141; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD as FA (his own travel in the window 6.5 mm)
+  today N1's ticks (to step 3): largest  39.23 mm at tick 60120; with the step after  39.23 | onto 60116: 6.48, 60120: 39.23, 60124: 38.88, 60128: 38.52, 60132: 57.12, 60136: 57.52 | window travel   6.48 mm
+  FA    N1's ticks (to step 3): largest  44.55 mm at tick 60116; with the step after  44.55 | onto 60116: 44.55, 60120: 31.16, 60124: 32.08, 60128: 33.10, 60132: 57.12, 60136: 57.52 | window travel  44.55 mm
+  FB    N1's ticks (to step 3): largest  44.55 mm at tick 60116; with the step after  44.55 | onto 60116: 44.55, 60120: 31.16, 60124: 32.08, 60128: 33.10, 60132: 57.12, 60136: 57.52 | window travel  44.55 mm
+  FC    N1's ticks (to step 5): largest  54.01 mm at tick 60120; with the step after  54.01 | onto 60116: 24.76, 60120: 54.01, 60124: 32.83, 60128: 33.41, 60132: 48.79, 60136: 49.66 | window travel  24.76 mm
+  FD    N1's ticks (to step 3): largest  44.55 mm at tick 60116; with the step after  44.55 | onto 60116: 44.55, 60120: 31.16, 60124: 32.08, 60128: 33.10, 60132: 57.12, 60136: 57.52 | window travel  44.55 mm
+  FB50  N1's ticks (to step 3): largest  44.55 mm at tick 60116; with the step after  44.55 | onto 60116: 44.55, 60120: 31.16, 60124: 32.08, 60128: 33.10, 60132: 57.12, 60136: 57.52 | window travel  44.55 mm
+
+seed 2 Vince stamp 67985 (seen 67986), 5 cards, idle.0 since 67584, clip vince.action.idle-at-the-table.1 step 0; rows 67974 to 68013; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD as FA (his own travel in the window 6.4 mm)
+  today N1's ticks (to step 3): largest  39.11 mm at tick 67992; with the step after  39.11 | onto 67988: 6.37, 67992: 39.11, 67996: 38.74, 68000: 38.35, 68004: 57.28, 68008: 57.72 | window travel   6.37 mm
+  FA    N1's ticks (to step 3): largest  44.53 mm at tick 67988; with the step after  44.53 | onto 67988: 44.53, 67992: 31.01, 67996: 31.91, 68000: 32.91, 68004: 57.28, 68008: 57.72 | window travel  44.53 mm
+  FB    N1's ticks (to step 3): largest  44.53 mm at tick 67988; with the step after  44.53 | onto 67988: 44.53, 67992: 31.01, 67996: 31.91, 68000: 32.91, 68004: 57.28, 68008: 57.72 | window travel  44.53 mm
+  FC    N1's ticks (to step 5): largest  53.92 mm at tick 67992; with the step after  53.92 | onto 67988: 24.74, 67992: 53.92, 67996: 32.66, 68000: 33.22, 68004: 48.98, 68008: 49.89 | window travel  24.74 mm
+  FD    N1's ticks (to step 3): largest  44.53 mm at tick 67988; with the step after  44.53 | onto 67988: 44.53, 67992: 31.01, 67996: 31.91, 68000: 32.91, 68004: 57.28, 68008: 57.72 | window travel  44.53 mm
+  FB50  N1's ticks (to step 3): largest  44.53 mm at tick 67988; with the step after  44.53 | onto 67988: 44.53, 67992: 31.01, 67996: 31.91, 68000: 32.91, 68004: 57.28, 68008: 57.72 | window travel  44.53 mm
+
+seed 3 Vince stamp 21379 (seen 21380), 5 cards, idle.0 since 21224, clip vince.action.idle-at-the-table.1 step 0; rows 21368 to 21407; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD no change (his own travel in the window 46.1 mm)
+  today N1's ticks (to step 3): largest  39.42 mm at tick 21384; with the step after  39.42 | onto 21380: 6.69, 21384: 39.42, 21388: 39.07, 21392: 38.70, 21396: 56.98, 21400: 57.37 | window travel  46.11 mm
+  FA    N1's ticks (to step 3): largest  44.58 mm at tick 21380; with the step after  44.58 | onto 21380: 44.58, 21384: 31.39, 21388: 32.31, 21392: 33.32, 21396: 56.98, 21400: 57.37 | window travel  75.97 mm
+  FB    N1's ticks (to step 3): largest  44.58 mm at tick 21380; with the step after  44.58 | onto 21380: 44.58, 21384: 31.39, 21388: 32.31, 21392: 33.32, 21396: 56.98, 21400: 57.37 | window travel  75.97 mm
+  FC    N1's ticks (to step 5): largest  54.14 mm at tick 21384; with the step after  54.14 | onto 21380: 24.82, 21384: 54.14, 21388: 33.05, 21392: 33.63, 21396: 48.62, 21400: 49.49 | window travel  78.96 mm
+  FD    N1's ticks (to step 3): largest  39.42 mm at tick 21384; with the step after  39.42 | onto 21380: 6.69, 21384: 39.42, 21388: 39.07, 21392: 38.70, 21396: 56.98, 21400: 57.37 | window travel  46.11 mm
+  FB50  N1's ticks (to step 3): largest  44.58 mm at tick 21380; with the step after  44.58 | onto 21380: 44.58, 21384: 31.39, 21388: 32.31, 21392: 33.32, 21396: 56.98, 21400: 57.37 | window travel  75.97 mm
+
+seed 3 Donnie stamp 32584 (seen 32585), 5 cards, fold.2 since 32584, clip donnie.action.fold.3 step 0; rows 32573 to 32612; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 35.46 mm; FD as FA (his own travel in the window 14.9 mm)
+  today N1's ticks (to step 3): largest  52.37 mm at tick 32596; with the step after  57.05 | onto 32588: 14.93, 32592: 38.33, 32596: 52.37, 32600: 57.05, 32604: 52.36, 32608: 15.27 | window travel  14.93 mm
+  FA    N1's ticks (to step 3): largest  54.52 mm at tick 32588; with the step after  54.52 | onto 32588: 54.52, 32592: 25.58, 32596: 39.58, 32600: 44.35, 32604: 52.36, 32608: 15.27 | window travel  54.52 mm
+  FB    N1's ticks (to step 3): largest  54.52 mm at tick 32588; with the step after  54.52 | onto 32588: 54.52, 32592: 25.58, 32596: 39.58, 32600: 44.35, 32604: 52.36, 32608: 15.27 | window travel  54.52 mm
+  FC    N1's ticks (to step 5): largest  57.85 mm at tick 32592; with the step after  57.85 | onto 32588: 34.61, 32592: 57.85, 32596: 42.67, 32600: 47.37, 32604: 42.79, 32608: 7.02 | window travel  34.61 mm
+  FD    N1's ticks (to step 3): largest  54.52 mm at tick 32588; with the step after  54.52 | onto 32588: 54.52, 32592: 25.58, 32596: 39.58, 32600: 44.35, 32604: 52.36, 32608: 15.27 | window travel  54.52 mm
+  FB50  N1's ticks (to step 3): largest  50.00 mm at tick 32588; with the step after  50.00 | onto 32588: 50.00, 32592: 27.00, 32596: 41.01, 32600: 45.78, 32604: 52.36, 32608: 15.27 | window travel  50.00 mm
+
+seed 3 Vince stamp 38087 (seen 38088), 5 cards, idle.0 since 36844, clip vince.action.idle-at-the-table.1 step 0; rows 38076 to 38115; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD no change (his own travel in the window 45.7 mm)
+  today N1's ticks (to step 3): largest  39.23 mm at tick 38092; with the step after  39.23 | onto 38088: 6.51, 38092: 39.23, 38096: 38.85, 38100: 38.45, 38104: 57.22, 38108: 57.66 | window travel  45.74 mm
+  FA    N1's ticks (to step 3): largest  44.55 mm at tick 38088; with the step after  44.55 | onto 38088: 44.55, 38092: 31.16, 38096: 32.05, 38100: 33.02, 38104: 57.22, 38108: 57.66 | window travel  75.71 mm
+  FB    N1's ticks (to step 3): largest  44.55 mm at tick 38088; with the step after  44.55 | onto 38088: 44.55, 38092: 31.16, 38096: 32.05, 38100: 33.02, 38104: 57.22, 38108: 57.66 | window travel  75.71 mm
+  FC    N1's ticks (to step 5): largest  54.01 mm at tick 38092; with the step after  54.01 | onto 38088: 24.77, 38092: 54.01, 38096: 32.79, 38100: 33.33, 38104: 48.90, 38108: 49.83 | window travel  78.78 mm
+  FD    N1's ticks (to step 3): largest  39.23 mm at tick 38092; with the step after  39.23 | onto 38088: 6.51, 38092: 39.23, 38096: 38.85, 38100: 38.45, 38104: 57.22, 38108: 57.66 | window travel  45.74 mm
+  FB50  N1's ticks (to step 3): largest  44.55 mm at tick 38088; with the step after  44.55 | onto 38088: 44.55, 38092: 31.16, 38096: 32.05, 38100: 33.02, 38104: 57.22, 38108: 57.66 | window travel  75.71 mm
+
+seed 3 Vince stamp 68014 (seen 68015), 5 cards, idle.0 since 67484, clip vince.action.idle-at-the-table.1 step 0; rows 68003 to 68042; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD as FA (his own travel in the window 6.4 mm)
+  today N1's ticks (to step 3): largest  39.17 mm at tick 68020; with the step after  39.17 | onto 68016: 6.41, 68020: 39.17, 68024: 38.81, 68028: 38.43, 68032: 57.20, 68036: 57.61 | window travel   6.41 mm
+  FA    N1's ticks (to step 3): largest  44.40 mm at tick 68016; with the step after  44.40 | onto 68016: 44.40, 68020: 31.45, 68024: 32.39, 68028: 33.41, 68032: 57.20, 68036: 57.61 | window travel  44.40 mm
+  FB    N1's ticks (to step 3): largest  44.40 mm at tick 68016; with the step after  44.40 | onto 68016: 44.40, 68020: 31.45, 68024: 32.39, 68028: 33.41, 68032: 57.20, 68036: 57.61 | window travel  44.40 mm
+  FC    N1's ticks (to step 5): largest  53.57 mm at tick 68020; with the step after  53.57 | onto 68016: 24.62, 68020: 53.57, 68024: 33.01, 68028: 33.61, 68032: 49.00, 68036: 49.89 | window travel  24.62 mm
+  FD    N1's ticks (to step 3): largest  44.40 mm at tick 68016; with the step after  44.40 | onto 68016: 44.40, 68020: 31.45, 68024: 32.39, 68028: 33.41, 68032: 57.20, 68036: 57.61 | window travel  44.40 mm
+  FB50  N1's ticks (to step 3): largest  44.40 mm at tick 68016; with the step after  44.40 | onto 68016: 44.40, 68020: 31.45, 68024: 32.39, 68028: 33.41, 68032: 57.20, 68036: 57.61 | window travel  44.40 mm
+
+seed 3 Vince stamp 94211 (seen 94212), 5 cards, idle.0 since 93528, clip vince.action.idle-at-the-table.1 step 0; rows 94200 to 94239; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD no change (his own travel in the window 46.0 mm)
+  today N1's ticks (to step 3): largest  39.37 mm at tick 94216; with the step after  39.37 | onto 94212: 6.62, 94216: 39.37, 94220: 39.03, 94224: 38.67, 94228: 57.00, 94232: 57.37 | window travel  45.99 mm
+  FA    N1's ticks (to step 3): largest  44.57 mm at tick 94212; with the step after  44.57 | onto 94212: 44.57, 94216: 31.33, 94220: 32.26, 94224: 33.28, 94228: 57.00, 94232: 57.37 | window travel  75.90 mm
+  FB    N1's ticks (to step 3): largest  44.57 mm at tick 94212; with the step after  44.57 | onto 94212: 44.57, 94216: 31.33, 94220: 32.26, 94224: 33.28, 94228: 57.00, 94232: 57.37 | window travel  75.90 mm
+  FC    N1's ticks (to step 5): largest  54.11 mm at tick 94216; with the step after  54.11 | onto 94212: 24.80, 94216: 54.11, 94220: 33.00, 94224: 33.59, 94228: 48.64, 94232: 49.49 | window travel  78.91 mm
+  FD    N1's ticks (to step 3): largest  39.37 mm at tick 94216; with the step after  39.37 | onto 94212: 6.62, 94216: 39.37, 94220: 39.03, 94224: 38.67, 94228: 57.00, 94232: 57.37 | window travel  45.99 mm
+  FB50  N1's ticks (to step 3): largest  44.57 mm at tick 94212; with the step after  44.57 | onto 94212: 44.57, 94216: 31.33, 94220: 32.26, 94224: 33.28, 94228: 57.00, 94232: 57.37 | window travel  75.90 mm
+
+seed 1987 Vince stamp 7502 (seen 7503), 5 cards, idle.0 since 6380, clip vince.action.idle-at-the-table.1 step 0; rows 7491 to 7530; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD as FA (his own travel in the window 1.8 mm)
+  today N1's ticks (to step 3): largest  22.44 mm at tick 7508; with the step after  22.44 | onto 7504: 1.84, 7508: 22.44, 7512: 22.42, 7516: 22.41, 7520: 12.08, 7524: 0.38 | window travel   1.84 mm
+  FA    N1's ticks (to step 3): largest  40.90 mm at tick 7504; with the step after  40.90 | onto 7504: 40.90, 7508: 20.32, 7512: 20.67, 7516: 21.04, 7520: 12.08, 7524: 0.38 | window travel  40.90 mm
+  FB    N1's ticks (to step 3): largest  40.90 mm at tick 7504; with the step after  40.90 | onto 7504: 40.90, 7508: 20.32, 7512: 20.67, 7516: 21.04, 7520: 12.08, 7524: 0.38 | window travel  40.90 mm
+  FC    N1's ticks (to step 5): largest  35.69 mm at tick 7508; with the step after  35.69 | onto 7504: 20.93, 7508: 35.69, 7512: 20.11, 7516: 20.38, 7520: 12.42, 7524: 10.01 | window travel  20.93 mm
+  FD    N1's ticks (to step 3): largest  40.90 mm at tick 7504; with the step after  40.90 | onto 7504: 40.90, 7508: 20.32, 7512: 20.67, 7516: 21.04, 7520: 12.08, 7524: 0.38 | window travel  40.90 mm
+  FB50  N1's ticks (to step 3): largest  40.90 mm at tick 7504; with the step after  40.90 | onto 7504: 40.90, 7508: 20.32, 7512: 20.67, 7516: 21.04, 7520: 12.08, 7524: 0.38 | window travel  40.90 mm
+
+seed 1987 Vince stamp 10516 (seen 10517), 5 cards, fold.2 since 10516, clip vince.action.fold.1 step 0; rows 10505 to 10544; the stamp off his cards from tick -; FB's go 21.16 mm, FB50's 14.97 mm; FD no change (his own travel in the window 39.3 mm)
+  today N1's ticks (to step 3): largest  39.35 mm at tick 10520; with the step after  57.01 | onto 10520: 39.35, 10524: 39.00, 10528: 38.65, 10532: 57.01, 10536: 57.39, 10540: 57.38 | window travel  39.35 mm
+  FA    N1's ticks (to step 3): largest  71.37 mm at tick 10520; with the step after  71.37 | onto 10520: 71.37, 10524: 32.22, 10528: 33.22, 10532: 46.36, 10536: 57.39, 10540: 57.38 | window travel  71.37 mm
+  FB    N1's ticks (to step 3): largest  55.00 mm at tick 10520; with the step after  55.00 | onto 10520: 55.00, 10524: 34.94, 10528: 35.25, 10532: 51.22, 10536: 57.39, 10540: 57.38 | window travel  55.00 mm
+  FC    N1's ticks (to step 5): largest  54.05 mm at tick 10520; with the step after  54.05 | onto 10520: 54.05, 10524: 52.44, 10528: 33.53, 10532: 48.67, 10536: 49.54, 10540: 49.72 | window travel  54.05 mm
+  FD    N1's ticks (to step 3): largest  39.35 mm at tick 10520; with the step after  57.01 | onto 10520: 39.35, 10524: 39.00, 10528: 38.65, 10532: 57.01, 10536: 57.39, 10540: 57.38 | window travel  39.35 mm
+  FB50  N1's ticks (to step 3): largest  50.00 mm at tick 10520; with the step after  52.89 | onto 10520: 50.00, 10524: 36.03, 10528: 36.14, 10532: 52.89, 10536: 57.39, 10540: 57.38 | window travel  50.00 mm
+
+seed 1987 Donnie stamp 22648 (seen 22649), 5 cards, fold.2 since 22648, clip donnie.action.fold.3 step 0; rows 22637 to 22676; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 35.51 mm; FD as FA (his own travel in the window 14.8 mm)
+  today N1's ticks (to step 3): largest  52.26 mm at tick 22660; with the step after  56.95 | onto 22652: 14.78, 22656: 38.20, 22660: 52.26, 22664: 56.95, 22668: 52.28, 22672: 16.08 | window travel  14.78 mm
+  FA    N1's ticks (to step 3): largest  54.49 mm at tick 22652; with the step after  54.49 | onto 22652: 54.49, 22656: 25.39, 22660: 39.44, 22664: 44.23, 22668: 52.28, 22672: 16.08 | window travel  54.49 mm
+  FB    N1's ticks (to step 3): largest  54.49 mm at tick 22652; with the step after  54.49 | onto 22652: 54.49, 22656: 25.39, 22660: 39.44, 22664: 44.23, 22668: 52.28, 22672: 16.08 | window travel  54.49 mm
+  FC    N1's ticks (to step 5): largest  57.76 mm at tick 22656; with the step after  57.76 | onto 22652: 34.55, 22656: 57.76, 22660: 42.53, 22664: 47.26, 22668: 42.70, 22672: 8.63 | window travel  34.55 mm
+  FD    N1's ticks (to step 3): largest  54.49 mm at tick 22652; with the step after  54.49 | onto 22652: 54.49, 22656: 25.39, 22660: 39.44, 22664: 44.23, 22668: 52.28, 22672: 16.08 | window travel  54.49 mm
+  FB50  N1's ticks (to step 3): largest  50.00 mm at tick 22652; with the step after  50.00 | onto 22652: 50.00, 22656: 26.81, 22660: 40.86, 22664: 45.65, 22668: 52.28, 22672: 16.08 | window travel  50.00 mm
+
+seed 1987 Vince stamp 32292 (seen 32293), 5 cards, fold.0 since 32292, clip vince.action.fold.1 step 0; rows 32281 to 32320; the stamp off his cards from tick -; FB's go 21.29 mm, FB50's 15.12 mm; FD no change (his own travel in the window 39.2 mm)
+  today N1's ticks (to step 3): largest  39.19 mm at tick 32296; with the step after  57.26 | onto 32296: 39.19, 32300: 38.81, 32304: 38.40, 32308: 57.26, 32312: 57.70, 32316: 57.72 | window travel  39.19 mm
+  FA    N1's ticks (to step 3): largest  71.29 mm at tick 32296; with the step after  71.29 | onto 32296: 71.29, 32300: 31.98, 32304: 32.94, 32308: 46.65, 32312: 57.70, 32316: 57.72 | window travel  71.29 mm
+  FB    N1's ticks (to step 3): largest  55.00 mm at tick 32296; with the step after  55.00 | onto 32296: 55.00, 32300: 34.70, 32304: 34.97, 32308: 51.45, 32312: 57.70, 32316: 57.72 | window travel  55.00 mm
+  FC    N1's ticks (to step 5): largest  53.93 mm at tick 32296; with the step after  53.93 | onto 32296: 53.93, 32300: 52.29, 32304: 33.25, 32308: 48.95, 32312: 49.90, 32316: 50.10 | window travel  53.93 mm
+  FD    N1's ticks (to step 3): largest  39.19 mm at tick 32296; with the step after  57.26 | onto 32296: 39.19, 32300: 38.81, 32304: 38.40, 32308: 57.26, 32312: 57.70, 32316: 57.72 | window travel  39.19 mm
+  FB50  N1's ticks (to step 3): largest  50.00 mm at tick 32296; with the step after  53.10 | onto 32296: 50.00, 32300: 35.79, 32304: 35.85, 32308: 53.10, 32312: 57.70, 32316: 57.72 | window travel  50.00 mm
+
+seed 1987 Vince stamp 42541 (seen 42542), 5 cards, idle.0 since 42308, clip vince.action.idle-at-the-table.1 step 0; rows 42530 to 42569; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD as FA (his own travel in the window 2.2 mm)
+  today N1's ticks (to step 3): largest  22.84 mm at tick 42548; with the step after  22.84 | onto 42544: 2.24, 42548: 22.84, 42552: 22.81, 42556: 22.78, 42560: 12.44, 42564: 0.07 | window travel   2.24 mm
+  FA    N1's ticks (to step 3): largest  40.94 mm at tick 42544; with the step after  40.94 | onto 42544: 40.94, 42548: 20.64, 42552: 20.99, 42556: 21.35, 42560: 12.44, 42564: 0.07 | window travel  40.94 mm
+  FB    N1's ticks (to step 3): largest  40.94 mm at tick 42544; with the step after  40.94 | onto 42544: 40.94, 42548: 20.64, 42552: 20.99, 42556: 21.35, 42560: 12.44, 42564: 0.07 | window travel  40.94 mm
+  FC    N1's ticks (to step 5): largest  36.01 mm at tick 42548; with the step after  36.01 | onto 42544: 20.99, 42548: 36.01, 42552: 20.45, 42556: 20.71, 42560: 12.71, 42564: 10.00 | window travel  20.99 mm
+  FD    N1's ticks (to step 3): largest  40.94 mm at tick 42544; with the step after  40.94 | onto 42544: 40.94, 42548: 20.64, 42552: 20.99, 42556: 21.35, 42560: 12.44, 42564: 0.07 | window travel  40.94 mm
+  FB50  N1's ticks (to step 3): largest  40.94 mm at tick 42544; with the step after  40.94 | onto 42544: 40.94, 42548: 20.64, 42552: 20.99, 42556: 21.35, 42560: 12.44, 42564: 0.07 | window travel  40.94 mm
+
+seed 1987 Vince stamp 49075 (seen 49076), 5 cards, idle.0 since 47656, clip vince.action.idle-at-the-table.1 step 0; rows 49064 to 49103; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD no change (his own travel in the window 46.0 mm)
+  today N1's ticks (to step 3): largest  39.39 mm at tick 49080; with the step after  39.39 | onto 49076: 6.65, 49080: 39.39, 49084: 39.05, 49088: 38.69, 49092: 56.98, 49096: 57.36 | window travel  46.04 mm
+  FA    N1's ticks (to step 3): largest  44.62 mm at tick 49076; with the step after  44.62 | onto 49076: 44.62, 49080: 31.29, 49084: 32.16, 49088: 33.10, 49092: 56.98, 49096: 57.36 | window travel  75.91 mm
+  FB    N1's ticks (to step 3): largest  44.62 mm at tick 49076; with the step after  44.62 | onto 49076: 44.62, 49080: 31.29, 49084: 32.16, 49088: 33.10, 49092: 56.98, 49096: 57.36 | window travel  75.91 mm
+  FC    N1's ticks (to step 5): largest  54.30 mm at tick 49080; with the step after  54.30 | onto 49076: 24.85, 49080: 54.30, 49084: 32.98, 49088: 33.52, 49092: 48.57, 49096: 49.41 | window travel  79.15 mm
+  FD    N1's ticks (to step 3): largest  39.39 mm at tick 49080; with the step after  39.39 | onto 49076: 6.65, 49080: 39.39, 49084: 39.05, 49088: 38.69, 49092: 56.98, 49096: 57.36 | window travel  46.04 mm
+  FB50  N1's ticks (to step 3): largest  44.62 mm at tick 49076; with the step after  44.62 | onto 49076: 44.62, 49080: 31.29, 49084: 32.16, 49088: 33.10, 49092: 56.98, 49096: 57.36 | window travel  75.91 mm
+
+seed 1987 Vince stamp 55697 (seen 55698), 5 cards, idle.0 since 55052, clip vince.action.idle-at-the-table.1 step 0; rows 55686 to 55725; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD as FA (his own travel in the window 2.3 mm)
+  today N1's ticks (to step 3): largest  22.96 mm at tick 55704; with the step after  22.96 | onto 55700: 2.35, 55704: 22.96, 55708: 22.96, 55712: 22.95, 55716: 12.64, 55720: 0.36 | window travel   2.35 mm
+  FA    N1's ticks (to step 3): largest  40.94 mm at tick 55700; with the step after  40.94 | onto 55700: 40.94, 55704: 20.78, 55708: 21.16, 55712: 21.54, 55716: 12.64, 55720: 0.36 | window travel  40.94 mm
+  FB    N1's ticks (to step 3): largest  40.94 mm at tick 55700; with the step after  40.94 | onto 55700: 40.94, 55704: 20.78, 55708: 21.16, 55712: 21.54, 55716: 12.64, 55720: 0.36 | window travel  40.94 mm
+  FC    N1's ticks (to step 5): largest  36.09 mm at tick 55704; with the step after  36.09 | onto 55700: 21.00, 55704: 36.09, 55708: 20.62, 55712: 20.91, 55716: 12.91, 55720: 10.01 | window travel  21.00 mm
+  FD    N1's ticks (to step 3): largest  40.94 mm at tick 55700; with the step after  40.94 | onto 55700: 40.94, 55704: 20.78, 55708: 21.16, 55712: 21.54, 55716: 12.64, 55720: 0.36 | window travel  40.94 mm
+  FB50  N1's ticks (to step 3): largest  40.94 mm at tick 55700; with the step after  40.94 | onto 55700: 40.94, 55704: 20.78, 55708: 21.16, 55712: 21.54, 55716: 12.64, 55720: 0.36 | window travel  40.94 mm
+
+seed 1987 Vince stamp 69988 (seen 69989), 5 cards, fold.2 since 69988, clip vince.action.fold.1 step 0; rows 69977 to 70016; the stamp off his cards from tick -; FB's go 20.67 mm, FB50's 14.56 mm; FD no change (his own travel in the window 39.4 mm)
+  today N1's ticks (to step 3): largest  39.38 mm at tick 69992; with the step after  57.05 | onto 69992: 39.38, 69996: 39.02, 70000: 38.63, 70004: 57.05, 70008: 57.46, 70012: 57.48 | window travel  39.38 mm
+  FA    N1's ticks (to step 3): largest  71.95 mm at tick 69992; with the step after  71.95 | onto 69992: 71.95, 69996: 31.84, 70000: 32.80, 70004: 46.21, 70008: 57.46, 70012: 57.48 | window travel  71.95 mm
+  FB    N1's ticks (to step 3): largest  55.00 mm at tick 69992; with the step after  55.00 | onto 69992: 55.00, 69996: 34.85, 70000: 35.11, 70004: 51.30, 70008: 57.46, 70012: 57.48 | window travel  55.00 mm
+  FC    N1's ticks (to step 5): largest  54.44 mm at tick 69992; with the step after  54.44 | onto 69992: 54.44, 69996: 52.85, 70000: 33.23, 70004: 48.61, 70008: 49.52, 70012: 49.69 | window travel  54.44 mm
+  FD    N1's ticks (to step 3): largest  39.38 mm at tick 69992; with the step after  57.05 | onto 69992: 39.38, 69996: 39.02, 70000: 38.63, 70004: 57.05, 70008: 57.46, 70012: 57.48 | window travel  39.38 mm
+  FB50  N1's ticks (to step 3): largest  50.00 mm at tick 69992; with the step after  52.97 | onto 69992: 50.00, 69996: 36.00, 70000: 36.05, 70004: 52.97, 70008: 57.46, 70012: 57.48 | window travel  50.00 mm
+
+seed 1987 Donnie stamp 71738 (seen 71739), 5 cards, idle.0 since 71336, clip donnie.action.idle-at-the-table.1 step 0; rows 71727 to 71766; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD as FA (his own travel in the window 0.2 mm)
+  today N1's ticks (to step 3): largest  38.25 mm at tick 71748; with the step after  52.29 | onto 71740: 0.15, 71744: 14.85, 71748: 38.25, 71752: 52.29, 71756: 56.96, 71760: 52.87 | window travel   0.15 mm
+  FA    N1's ticks (to step 3): largest  40.00 mm at tick 71740; with the step after  40.00 | onto 71740: 40.00, 71744: 3.76, 71748: 25.50, 71752: 39.53, 71756: 56.96, 71760: 52.87 | window travel  40.00 mm
+  FB    N1's ticks (to step 3): largest  40.00 mm at tick 71740; with the step after  40.00 | onto 71740: 40.00, 71744: 3.76, 71748: 25.50, 71752: 39.53, 71756: 56.96, 71760: 52.87 | window travel  40.00 mm
+  FC    N1's ticks (to step 5): largest  47.33 mm at tick 71756; with the step after  47.33 | onto 71740: 20.00, 71744: 34.57, 71748: 28.59, 71752: 42.60, 71756: 47.33, 71760: 43.51 | window travel  20.00 mm
+  FD    N1's ticks (to step 3): largest  40.00 mm at tick 71740; with the step after  40.00 | onto 71740: 40.00, 71744: 3.76, 71748: 25.50, 71752: 39.53, 71756: 56.96, 71760: 52.87 | window travel  40.00 mm
+  FB50  N1's ticks (to step 3): largest  40.00 mm at tick 71740; with the step after  40.00 | onto 71740: 40.00, 71744: 3.76, 71748: 25.50, 71752: 39.53, 71756: 56.96, 71760: 52.87 | window travel  40.00 mm
+
+seed 1987 Donnie stamp 78624 (seen 78625), 5 cards, fold.1 since 78624, clip donnie.action.fold.2 step 0; rows 78613 to 78652; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 35.62 mm; FD as FA (his own travel in the window 14.9 mm)
+  today N1's ticks (to step 3): largest  52.38 mm at tick 78636; with the step after  57.07 | onto 78628: 14.91, 78632: 38.33, 78636: 52.38, 78640: 57.07, 78644: 52.39, 78648: 15.90 | window travel  14.91 mm
+  FA    N1's ticks (to step 3): largest  54.36 mm at tick 78628; with the step after  54.36 | onto 78628: 54.36, 78632: 25.79, 78636: 39.83, 78640: 44.72, 78644: 52.39, 78648: 15.90 | window travel  54.36 mm
+  FB    N1's ticks (to step 3): largest  54.36 mm at tick 78628; with the step after  54.36 | onto 78628: 54.36, 78632: 25.79, 78636: 39.83, 78640: 44.72, 78644: 52.39, 78648: 15.90 | window travel  54.36 mm
+  FC    N1's ticks (to step 5): largest  57.60 mm at tick 78632; with the step after  57.60 | onto 78628: 34.48, 78632: 57.60, 78636: 42.76, 78640: 47.52, 78644: 43.06, 78648: 7.77 | window travel  34.48 mm
+  FD    N1's ticks (to step 3): largest  54.36 mm at tick 78628; with the step after  54.36 | onto 78628: 54.36, 78632: 25.79, 78636: 39.83, 78640: 44.72, 78644: 52.39, 78648: 15.90 | window travel  54.36 mm
+  FB50  N1's ticks (to step 3): largest  50.00 mm at tick 78628; with the step after  50.00 | onto 78628: 50.00, 78632: 27.13, 78636: 41.18, 78640: 46.05, 78644: 52.39, 78648: 15.90 | window travel  50.00 mm
+
+seed 1987 Vince stamp 79031 (seen 79032), 5 cards, idle.0 since 78640, clip vince.action.idle-at-the-table.1 step 0; rows 79020 to 79059; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD no change (his own travel in the window 45.6 mm)
+  today N1's ticks (to step 3): largest  39.15 mm at tick 79036; with the step after  39.15 | onto 79032: 6.43, 79036: 39.15, 79040: 38.77, 79044: 38.37, 79048: 57.28, 79052: 57.74 | window travel  45.58 mm
+  FA    N1's ticks (to step 3): largest  44.54 mm at tick 79032; with the step after  44.54 | onto 79032: 44.54, 79036: 31.06, 79040: 31.95, 79044: 32.93, 79048: 57.28, 79052: 57.74 | window travel  75.60 mm
+  FB    N1's ticks (to step 3): largest  44.54 mm at tick 79032; with the step after  44.54 | onto 79032: 44.54, 79036: 31.06, 79040: 31.95, 79044: 32.93, 79048: 57.28, 79052: 57.74 | window travel  75.60 mm
+  FC    N1's ticks (to step 5): largest  53.95 mm at tick 79036; with the step after  53.95 | onto 79032: 24.75, 79036: 53.95, 79040: 32.70, 79044: 33.24, 79048: 48.98, 79052: 49.91 | window travel  78.70 mm
+  FD    N1's ticks (to step 3): largest  39.15 mm at tick 79036; with the step after  39.15 | onto 79032: 6.43, 79036: 39.15, 79040: 38.77, 79044: 38.37, 79048: 57.28, 79052: 57.74 | window travel  45.58 mm
+  FB50  N1's ticks (to step 3): largest  44.54 mm at tick 79032; with the step after  44.54 | onto 79032: 44.54, 79036: 31.06, 79040: 31.95, 79044: 32.93, 79048: 57.28, 79052: 57.74 | window travel  75.60 mm
+
+seed 1987 Vince stamp 96612 (seen 96613), 5 cards, fold.1 since 96612, clip vince.action.fold.2 step 0; rows 96601 to 96640; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 35.84 mm; FD as FA (his own travel in the window 23.0 mm)
+  today N1's ticks (to step 3): largest  22.96 mm at tick 96620; with the step after  22.96 | onto 96616: 22.96, 96620: 22.96, 96624: 22.95, 96628: 12.65, 96632: 0.38, 96636: 44.47 | window travel  22.96 mm
+  FA    N1's ticks (to step 3): largest  53.80 mm at tick 96616; with the step after  53.80 | onto 96616: 53.80, 96620: 21.01, 96624: 21.40, 96628: 14.67, 96632: 0.38, 96636: 44.47 | window travel  53.80 mm
+  FB    N1's ticks (to step 3): largest  53.80 mm at tick 96616; with the step after  53.80 | onto 96616: 53.80, 96620: 21.01, 96624: 21.40, 96628: 14.67, 96632: 0.38, 96636: 44.47 | window travel  53.80 mm
+  FC    N1's ticks (to step 5): largest  36.21 mm at tick 96616; with the step after  41.47 | onto 96616: 36.21, 96620: 35.86, 96624: 20.80, 96628: 12.86, 96632: 10.01, 96636: 41.47 | window travel  36.21 mm
+  FD    N1's ticks (to step 3): largest  53.80 mm at tick 96616; with the step after  53.80 | onto 96616: 53.80, 96620: 21.01, 96624: 21.40, 96628: 14.67, 96632: 0.38, 96636: 44.47 | window travel  53.80 mm
+  FB50  N1's ticks (to step 3): largest  50.00 mm at tick 96616; with the step after  50.00 | onto 96616: 50.00, 96620: 20.83, 96624: 21.18, 96628: 13.89, 96632: 0.38, 96636: 44.47 | window travel  50.00 mm
+
+seed 1987 Vince stamp 106508 (seen 106509), 5 cards, fold.2 since 106508, clip vince.action.fold.1 step 0; rows 106497 to 106536; the stamp off his cards from tick -; FB's go 20.90 mm, FB50's 14.82 mm; FD no change (his own travel in the window 39.1 mm)
+  today N1's ticks (to step 3): largest  39.12 mm at tick 106512; with the step after  57.31 | onto 106512: 39.12, 106516: 38.73, 106520: 38.34, 106524: 57.31, 106528: 57.75, 106532: 57.75 | window travel  39.12 mm
+  FA    N1's ticks (to step 3): largest  71.80 mm at tick 106512; with the step after  71.80 | onto 106512: 71.80, 106516: 31.50, 106520: 32.45, 106524: 46.53, 106528: 57.75, 106532: 57.75 | window travel  71.80 mm
+  FB    N1's ticks (to step 3): largest  55.00 mm at tick 106512; with the step after  55.00 | onto 106512: 55.00, 106516: 34.50, 106520: 34.75, 106524: 51.53, 106528: 57.75, 106532: 57.75 | window travel  55.00 mm
+  FC    N1's ticks (to step 5): largest  54.25 mm at tick 106512; with the step after  54.25 | onto 106512: 54.25, 106516: 52.64, 106520: 32.89, 106524: 48.91, 106528: 49.86, 106532: 50.01 | window travel  54.25 mm
+  FD    N1's ticks (to step 3): largest  39.12 mm at tick 106512; with the step after  57.31 | onto 106512: 39.12, 106516: 38.73, 106520: 38.34, 106524: 57.31, 106528: 57.75, 106532: 57.75 | window travel  39.12 mm
+  FB50  N1's ticks (to step 3): largest  50.00 mm at tick 106512; with the step after  53.18 | onto 106512: 50.00, 106516: 35.64, 106520: 35.69, 106524: 53.18, 106528: 57.75, 106532: 57.75 | window travel  50.00 mm
+
+seed 1987 Vince stamp 110550 (seen 110551), 5 cards, idle.0 since 110308, clip vince.action.idle-at-the-table.1 step 0; rows 110539 to 110578; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD as FA (his own travel in the window 6.5 mm)
+  today N1's ticks (to step 3): largest  39.28 mm at tick 110556; with the step after  39.28 | onto 110552: 6.52, 110556: 39.28, 110560: 38.93, 110564: 38.57, 110568: 57.08, 110572: 57.46 | window travel   6.52 mm
+  FA    N1's ticks (to step 3): largest  44.56 mm at tick 110552; with the step after  44.56 | onto 110552: 44.56, 110556: 31.21, 110560: 32.14, 110564: 33.16, 110568: 57.08, 110572: 57.46 | window travel  44.56 mm
+  FB    N1's ticks (to step 3): largest  44.56 mm at tick 110552; with the step after  44.56 | onto 110552: 44.56, 110556: 31.21, 110560: 32.14, 110564: 33.16, 110568: 57.08, 110572: 57.46 | window travel  44.56 mm
+  FC    N1's ticks (to step 5): largest  54.04 mm at tick 110556; with the step after  54.04 | onto 110552: 24.78, 110556: 54.04, 110560: 32.89, 110564: 33.47, 110568: 48.74, 110572: 49.60 | window travel  24.78 mm
+  FD    N1's ticks (to step 3): largest  44.56 mm at tick 110552; with the step after  44.56 | onto 110552: 44.56, 110556: 31.21, 110560: 32.14, 110564: 33.16, 110568: 57.08, 110572: 57.46 | window travel  44.56 mm
+  FB50  N1's ticks (to step 3): largest  44.56 mm at tick 110552; with the step after  44.56 | onto 110552: 44.56, 110556: 31.21, 110560: 32.14, 110564: 33.16, 110568: 57.08, 110572: 57.46 | window travel  44.56 mm
+
+seed 1987 Vince stamp 116735 (seen 116736), 5 cards, idle.0 since 115828, clip vince.action.idle-at-the-table.1 step 0; rows 116724 to 116763; the stamp off his cards from tick -; FB's go 40.00 mm, FB50's 40.00 mm; FD as FA (his own travel in the window 25.0 mm)
+  today N1's ticks (to step 3): largest  22.79 mm at tick 116740; with the step after  22.79 | onto 116736: 2.19, 116740: 22.79, 116744: 22.76, 116748: 22.73, 116752: 12.39, 116756: 0.00 | window travel  24.98 mm
+  FA    N1's ticks (to step 3): largest  40.98 mm at tick 116736; with the step after  40.98 | onto 116736: 40.98, 116740: 20.31, 116744: 20.64, 116748: 20.98, 116752: 12.39, 116756: 0.00 | window travel  61.28 mm
+  FB    N1's ticks (to step 3): largest  40.98 mm at tick 116736; with the step after  40.98 | onto 116736: 40.98, 116740: 20.31, 116744: 20.64, 116748: 20.98, 116752: 12.39, 116756: 0.00 | window travel  61.28 mm
+  FC    N1's ticks (to step 5): largest  36.26 mm at tick 116740; with the step after  36.26 | onto 116736: 21.02, 116740: 36.26, 116744: 20.19, 116748: 20.43, 116752: 12.44, 116756: 10.00 | window travel  57.29 mm
+  FD    N1's ticks (to step 3): largest  40.98 mm at tick 116736; with the step after  40.98 | onto 116736: 40.98, 116740: 20.31, 116744: 20.64, 116748: 20.98, 116752: 12.39, 116756: 0.00 | window travel  61.28 mm
+  FB50  N1's ticks (to step 3): largest  40.98 mm at tick 116736; with the step after  40.98 | onto 116736: 40.98, 116740: 20.31, 116744: 20.64, 116748: 20.98, 116752: 12.39, 116756: 0.00 | window travel  61.28 mm
+
+seed 1987 Vince stamp 121000 (seen 121001), 5 cards, fold.2 since 121000, clip vince.action.fold.1 step 0; rows 120989 to 121028; the stamp off his cards from tick -; FB's go 21.30 mm, FB50's 15.13 mm; FD no change (his own travel in the window 39.2 mm)
+  today N1's ticks (to step 3): largest  39.18 mm at tick 121004; with the step after  57.27 | onto 121004: 39.18, 121008: 38.79, 121012: 38.39, 121016: 57.27, 121020: 57.72, 121024: 57.73 | window travel  39.18 mm
+  FA    N1's ticks (to step 3): largest  71.28 mm at tick 121004; with the step after  71.28 | onto 121004: 71.28, 121008: 31.96, 121012: 32.92, 121016: 46.67, 121020: 57.72, 121024: 57.73 | window travel  71.28 mm
+  FB    N1's ticks (to step 3): largest  55.00 mm at tick 121004; with the step after  55.00 | onto 121004: 55.00, 121008: 34.68, 121012: 34.95, 121016: 51.46, 121020: 57.72, 121024: 57.73 | window travel  55.00 mm
+  FC    N1's ticks (to step 5): largest  53.92 mm at tick 121004; with the step after  53.92 | onto 121004: 53.92, 121008: 52.28, 121012: 33.24, 121016: 48.96, 121020: 49.92, 121024: 50.11 | window travel  53.92 mm
+  FD    N1's ticks (to step 3): largest  39.18 mm at tick 121004; with the step after  57.27 | onto 121004: 39.18, 121008: 38.79, 121012: 38.39, 121016: 57.27, 121020: 57.72, 121024: 57.73 | window travel  39.18 mm
+  FB50  N1's ticks (to step 3): largest  50.00 mm at tick 121004; with the step after  53.11 | onto 121004: 50.00, 121008: 35.77, 121012: 35.84, 121016: 53.11, 121020: 57.72, 121024: 57.73 | window travel  50.00 mm
+
+SUMMARY (by form)
+  today folds 30; with a step over 55.0 mm on N1's ticks: 0 (Vince 0, Donnie 0), the largest 52.38 mm (seed 1987 Donnie tick 78636); with the step after counted too: 9; window travel under half: 18
+  FA    folds 30; with a step over 55.0 mm on N1's ticks: 6 (Vince 6, Donnie 0), the largest 71.95 mm (seed 1987 Vince tick 69992); with the step after counted too: 6; window travel under half: 0
+  FB    folds 30; with a step over 55.0 mm on N1's ticks: 0 (Vince 0, Donnie 0), the largest 55.00 mm (seed 2 Vince tick 25820); with the step after counted too: 0; window travel under half: 0
+  FC    folds 30; with a step over 55.0 mm on N1's ticks: 3 (Vince 0, Donnie 3), the largest 57.85 mm (seed 3 Donnie tick 32592); with the step after counted too: 3; window travel under half: 13
+  FD    folds 30; with a step over 55.0 mm on N1's ticks: 0 (Vince 0, Donnie 0), the largest 54.52 mm (seed 3 Donnie tick 32588); with the step after counted too: 6; window travel under half: 0
+  FB50  folds 30; with a step over 55.0 mm on N1's ticks: 0 (Vince 0, Donnie 0), the largest 50.00 mm (seed 1987 Vince tick 10520); with the step after counted too: 0; window travel under half: 0
