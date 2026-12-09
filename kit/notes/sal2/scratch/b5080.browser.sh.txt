@@ -1,0 +1,4 @@
+#!/bin/bash
+cd /home/user/workspace/vr
+FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men npx vitest run tests/scene.sal.collar.browser.test.ts --project browser > /tmp/k/cap36/browser.$1.log 2>&1
+echo "EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> /tmp/k/cap36/browser.$1.log

@@ -1,0 +1,24 @@
+close tick 0: still 768 x 768; over 0: 4 px, x 458..459, y 507..509; over 2: 4 px, x 458..459, y 507..509; over 8: 4 px, x 458..459, y 507..509; the greatest step 147
+     shirt mask: px in the 34 mm draw alone 0, in the 36 mm draw alone 0
+     head mask: px in the 34 mm draw alone 0, in the 36 mm draw alone 0
+     wing mask: px in the 34 mm draw alone 0, in the 36 mm draw alone 0
+close tick 58: still 768 x 768; over 0: 0 px; over 2: 0 px; over 8: 0 px; the greatest step 0
+     shirt mask: px in the 34 mm draw alone 0, in the 36 mm draw alone 0
+     head mask: px in the 34 mm draw alone 0, in the 36 mm draw alone 0
+     wing mask: px in the 34 mm draw alone 0, in the 36 mm draw alone 0
+close tick 124: still 768 x 768; over 0: 32 px, x 455..461, y 502..523; over 2: 31 px, x 455..461, y 502..523; over 8: 31 px, x 455..461, y 502..523; the greatest step 155
+     shirt mask: px in the 34 mm draw alone 12, in the 36 mm draw alone 1
+     head mask: px in the 34 mm draw alone 1, in the 36 mm draw alone 9
+     wing mask: px in the 34 mm draw alone 0, in the 36 mm draw alone 0
+seat tick 0: still 1280 x 960; over 0: 1 px, x 689..689, y 439..439; over 2: 1 px, x 689..689, y 439..439; over 8: 1 px, x 689..689, y 439..439; the greatest step 39
+     shirt mask: px in the 34 mm draw alone 0, in the 36 mm draw alone 0
+     head mask: px in the 34 mm draw alone 0, in the 36 mm draw alone 0
+     wing mask: px in the 34 mm draw alone 0, in the 36 mm draw alone 0
+seat tick 58: still 1280 x 960; over 0: 0 px; over 2: 0 px; over 8: 0 px; the greatest step 0
+     shirt mask: px in the 34 mm draw alone 0, in the 36 mm draw alone 0
+     head mask: px in the 34 mm draw alone 0, in the 36 mm draw alone 0
+     wing mask: px in the 34 mm draw alone 0, in the 36 mm draw alone 0
+seat tick 124: still 1280 x 960; over 0: 8 px, x 688..690, y 437..445; over 2: 6 px, x 688..690, y 437..440; over 8: 6 px, x 688..690, y 437..440; the greatest step 141
+     shirt mask: px in the 34 mm draw alone 3, in the 36 mm draw alone 0
+     head mask: px in the 34 mm draw alone 0, in the 36 mm draw alone 2
+     wing mask: px in the 34 mm draw alone 0, in the 36 mm draw alone 0

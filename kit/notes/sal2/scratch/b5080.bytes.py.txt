@@ -1,0 +1,28 @@
+# bytes.py: where the 36 mm body's bytes differ from the 34 mm body's (C-d)
+import json, struct, hashlib
+a=open('/tmp/k/cap36/body34.glb','rb').read(); b=open('/tmp/k/cap36/body36.glb','rb').read()
+print('length', len(a), len(b), 'sha256', hashlib.sha256(a).hexdigest()[:12], hashlib.sha256(b).hexdigest()[:12])
+jl=struct.unpack_from('<I',a,12)[0]; J=json.loads(a[20:20+jl]); binoff=20+jl+8
+print('JSON chunk the same:', a[:20+jl+8]==b[:20+jl+8])
+diff=[i for i in range(len(a)) if a[i]!=b[i]]
+print('bytes that differ:', len(diff), 'from', diff[0], 'to', diff[-1])
+m=[m for m in J['meshes'] if m.get('name')=='sal_body'][0]; pa=m['primitives'][0]['attributes']['POSITION']
+acc=J['accessors'][pa]; bv=J['bufferViews'][acc['bufferView']]; off=binoff+bv.get('byteOffset',0)+acc.get('byteOffset',0); st=bv.get('byteStride',12)
+pts={}; other=0
+for i in diff:
+    r=i-off
+    if r<0 or r>=acc['count']*st: other+=1; continue
+    k,c=divmod(r,st)
+    if c<4 or c>=8: other+=1; continue   # not the y float
+    pts[k]=1
+print('bytes outside the y of sal_body points:', other, '; points whose y differs:', len(pts))
+ys=set(); xs=[]; zs=[]
+for k in pts:
+    xa,ya,za=struct.unpack_from('<3f',a,off+k*st); xb,yb,zb=struct.unpack_from('<3f',b,off+k*st); ys.add((round(ya,4),round(yb,4))); xs.append(xa); zs.append(za)
+print('their y (34 mm file -> 36 mm file):', sorted(ys), '; x least %.4f, z least %.4f'%(min(xs),min(zs)))
+# the 5 at the back
+n=0
+for k in range(acc['count']):
+    x,y,z=struct.unpack_from('<3f',b,off+k*st)
+    if x>0.085 and z<-0.13 and abs(y-1.045)<1e-6: n+=1
+print('points at x > 0.085, z < -0.13 at 1.045 m in the 36 mm file (any colour):', n)

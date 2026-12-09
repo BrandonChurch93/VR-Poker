@@ -1,0 +1,61 @@
+
+ RUN  v4.1.12 /home/user/workspace/vr
+
+stdout | tests/scene.sal.collar.test.ts > B1626 (3) & B1656 (3): Sal collar wings meet over knot (<=10 mm) and point down beside knot (y <= 0.9407) > film sal_shirt collar wings inner gap <= 10 mm, wing points y <= 0.9407, and tie knot intact
+MEASURED B1656 film collar: innerGap=6.00 mm (<=10 mm), leftPointY=0.9387, rightPointY=0.9387 (<=0.9407), coveredCenterTris=827, knotTris=578, knotMaxY=1.0101
+
+ ✓  unit  tests/scene.sal.rough-cull.test.ts (1 test) 84ms
+stdout | tests/scene.sal.collar.test.ts > B1626 (3) & B1656 (3): Sal collar wings meet over knot (<=10 mm) and point down beside knot (y <= 0.9407) > rough sal_body collar wings inner gap <= 10 mm, wing points y <= 0.9407, and tie knot intact
+MEASURED B1656 rough collar: innerGap=6.00 mm (<=10 mm), leftPointY=0.9395, rightPointY=0.9395 (<=0.9407), coveredCenterTris=73, knotTris=108, knotMaxY=1.0108, tieColourTris=171 (rough.cloth.json: 171; red 0.2464..0.4067, g/r 0.3237..0.3374, b/r 0.5963..0.6716)
+
+stdout | tests/scene.sal.collar.test.ts > B1626 (3) & B1656 (3): Sal collar wings meet over knot (<=10 mm) and point down beside knot (y <= 0.9407) > rough.cloth.json is made from the rough sal-body file on the disk (B2026 (2))
+MEASURED B2026 rough.cloth.json: from public/assets/men/sal-body.rough.glb sha256=0b7ed72fffc0; on the disk sha256=0b7ed72fffc0
+
+ ✓  unit  tests/scene.sal.collar.test.ts (3 tests) 133ms
+stdout | tests/scene.sal.collar-cap.test.ts > B2779 (3) & B2819 (3): the made cap of Sal's shirt's top beside the jaw > rough: of the rays through the box beside the jaw, 2 at most land first on a level face of the shirt's top, at rest and at ticks 58 and 124
+B2819 (3) rough tick 0: box moved 0,0 px with the jaw; 2952 rays; on a level face of the shirt's top 0 (none); first surfaces: cigar 1265, sal_jacket 747, head 451, sal_body 287, cigar_3 202
+B2819 (3) rough tick 58: box moved -7,-32 px with the jaw; 2952 rays; on a level face of the shirt's top 0 (none); first surfaces: sal_body 1459, head 763, sal_jacket 730
+B2819 (3) rough tick 124: box moved -29,5 px with the jaw; 2952 rays; on a level face of the shirt's top 0 (none); first surfaces: head 1913, sal_jacket 530, sal_body 509
+
+stdout | tests/scene.sal.collar-cap.test.ts > B2779 (3) & B2819 (3): the made cap of Sal's shirt's top beside the jaw > film: of the rays through the box beside the jaw, 2 at most land first on a level face of the shirt's top, at rest and at ticks 58 and 124
+B2819 (3) film tick 0: box moved 0,0 px with the jaw; 2952 rays; on a level face of the shirt's top 0 (none); first surfaces: cigar_1 1000, sal_jacket 866, head 547, cigar_4 277, cigar_3 202, sal_waistcoat 32, sal_shirt 28
+B2819 (3) film tick 58: box moved -7,-33 px with the jaw; 2952 rays; on a level face of the shirt's top 0 (none); first surfaces: sal_jacket 1775, head 799, sal_waistcoat 309, sal_shirt 69
+B2819 (3) film tick 124: box moved -32,5 px with the jaw; 2952 rays; on a level face of the shirt's top 0 (none); first surfaces: head 2275, sal_shirt 656, sal_jacket 21
+
+stdout | tests/scene.sal.collar-cap.test.ts > B2779 (3) & B2819 (3): the made cap of Sal's shirt's top beside the jaw > rough: the cap lies at the depth made for the rough head and the rough body of the tree (rough.cap.json)
+B2909 (1) rough: made depth 34 mm for the head ffcee66d0c24 (blob c52822d0); the tree's head ffcee66d0c24; the body's cap lies 36 mm down; rays at the made depth at ticks 0, 58, 124: 0, 0, 2; deepest allowed 40 mm
+
+ ❯  unit  tests/scene.sal.collar-cap.test.ts (4 tests | 1 failed) 5490ms
+     ✓ rough: of the rays through the box beside the jaw, 2 at most land first on a level face of the shirt's top, at rest and at ticks 58 and 124 3ms
+     ✓ film: of the rays through the box beside the jaw, 2 at most land first on a level face of the shirt's top, at rest and at ticks 58 and 124 1ms
+     × rough: the cap lies at the depth made for the rough head and the rough body of the tree (rough.cap.json) 61ms
+     ✓ the least depth: the first whole mm with every tick within the bar and no point through the jacket; none when no step is 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/scene.sal.collar-cap.test.ts > B2779 (3) & B2819 (3): the made cap of Sal's shirt's top beside the jaw > rough: the cap lies at the depth made for the rough head and the rough body of the tree (rough.cap.json)
+AssertionError: the body's cap lies at the made depth (npx tsx scripts/lower-sal-shirt-cap.mts): expected 36 to be 34 // Object.is equality
+
+- Expected
++ Received
+
+- 34
++ 36
+
+ ❯ tests/scene.sal.collar-cap.test.ts:79:103
+     77|     expect(made.head.sha256, "the rough head the depth was found for i…
+     78|     expect(made.body.sha256CapAsItStood, "the rough body the depth was…
+     79|     expect(inFile, "the body's cap lies at the made depth (npx tsx scr…
+       |                                                                                                       ^
+     80|     expect(made.bar.raysMost, "the made file's bar is the row's").toBe…
+     81|     expect(made.depthMm, "the made depth is the least of its own steps…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 7 passed (8)
+   Start at  14:41:21
+   Duration  8.59s (transform 2.42s, setup 0ms, import 3.03s, tests 5.71s, environment 0ms)
+
+EXIT 1 7:41:29 AM

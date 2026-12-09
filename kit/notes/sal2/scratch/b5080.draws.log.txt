@@ -1,0 +1,116 @@
+== d34_close_t0
+rough ready 7.3 s; patched 1
+rough: tick 0
+rough sal meshes: sal_jacket(3009,skin) sal_body(7601,col,skin)
+rough wings: 2 islands, 530 vertices
+rough camera: at 0.0000,1.2500,0.9000, looks along 0.02023,-0.06069,-0.99795, fov 30, aspect 1.0000, near 0.05
+rough head file box y -0.6915 to 0.5362, x -0.3084 to 0.3186, z -0.5069 to 0.3848
+rough cream vertices over y 0.93, z > 0: 4282; min -0.221,0.937,0.007; max 0.316,1.077,0.248
+EXIT 0 7:36:38 AM
+== d34_close_t58
+rough ready 6.9 s; patched 1
+rough: tick 58
+rough sal meshes: sal_jacket(3009,skin) sal_body(7601,col,skin)
+rough wings: 2 islands, 530 vertices
+rough pose (B4929 (3)): 58 ticks after the fitting; at tick 0 the head's points had moved (no form) at most since the fitting (B4547 is read there); at the pose - mm; the head's yaw from tick 0 -0.0 deg, its whole turn 13.7 deg; Sal: action laugh, variant 0, since 16, line D2.10; jawOpen 0.231
+rough camera: at 0.0000,1.2500,0.9000, looks along 0.02023,-0.06069,-0.99795, fov 30, aspect 1.0000, near 0.05
+rough head file box y -0.6915 to 0.5362, x -0.3084 to 0.3186, z -0.5069 to 0.3848
+rough cream vertices over y 0.93, z > 0: 4282; min -0.221,0.937,0.007; max 0.316,1.077,0.248
+EXIT 0 7:37:12 AM
+== d34_close_t124
+rough ready 6.8 s; patched 1
+rough: tick 124
+rough sal meshes: sal_jacket(3009,skin) sal_body(7601,col,skin)
+rough wings: 2 islands, 530 vertices
+rough pose (B4929 (3)): 124 ticks after the fitting; at tick 0 the head's points had moved (no form) at most since the fitting (B4547 is read there); at the pose - mm; the head's yaw from tick 0 -20.6 deg, its whole turn 20.3 deg; Sal: action idle, variant 0, since 112, line D2.10; jawOpen 0.019
+rough camera: at 0.0000,1.2500,0.9000, looks along 0.02023,-0.06069,-0.99795, fov 30, aspect 1.0000, near 0.05
+rough head file box y -0.6915 to 0.5362, x -0.3084 to 0.3186, z -0.5069 to 0.3848
+rough cream vertices over y 0.93, z > 0: 4282; min -0.221,0.937,0.007; max 0.316,1.077,0.248
+EXIT 0 7:37:45 AM
+== d34_seat_t0
+rough ready 7.0 s; patched 1
+rough: tick 0
+rough sal meshes: sal_jacket(3009,skin) sal_body(7601,col,skin)
+rough wings: 2 islands, 530 vertices
+rough camera: at 0.0000,1.2000,0.9000, looks along 0.00000,-0.17540,-0.98450, fov 70, aspect 1.3333, near 0.05
+rough head file box y -0.6915 to 0.5362, x -0.3084 to 0.3186, z -0.5069 to 0.3848
+rough cream vertices over y 0.93, z > 0: 4282; min -0.221,0.937,0.007; max 0.316,1.077,0.248
+EXIT 0 7:38:27 AM
+== d34_seat_t58
+rough ready 6.7 s; patched 1
+rough: tick 58
+rough sal meshes: sal_jacket(3009,skin) sal_body(7601,col,skin)
+rough wings: 2 islands, 530 vertices
+rough pose (B4929 (3)): 58 ticks after the fitting; at tick 0 the head's points had moved (no form) at most since the fitting (B4547 is read there); at the pose - mm; the head's yaw from tick 0 -0.0 deg, its whole turn 13.7 deg; Sal: action laugh, variant 0, since 16, line D2.10; jawOpen 0.231
+rough camera: at 0.0000,1.2000,0.9000, looks along 0.00000,-0.17540,-0.98450, fov 70, aspect 1.3333, near 0.05
+rough head file box y -0.6915 to 0.5362, x -0.3084 to 0.3186, z -0.5069 to 0.3848
+rough cream vertices over y 0.93, z > 0: 4282; min -0.221,0.937,0.007; max 0.316,1.077,0.248
+EXIT 0 7:39:12 AM
+== d34_seat_t124
+rough ready 6.6 s; patched 1
+rough: tick 124
+rough sal meshes: sal_jacket(3009,skin) sal_body(7601,col,skin)
+rough wings: 2 islands, 530 vertices
+rough pose (B4929 (3)): 124 ticks after the fitting; at tick 0 the head's points had moved (no form) at most since the fitting (B4547 is read there); at the pose - mm; the head's yaw from tick 0 -20.6 deg, its whole turn 20.3 deg; Sal: action idle, variant 0, since 112, line D2.10; jawOpen 0.019
+rough camera: at 0.0000,1.2000,0.9000, looks along 0.00000,-0.17540,-0.98450, fov 70, aspect 1.3333, near 0.05
+rough head file box y -0.6915 to 0.5362, x -0.3084 to 0.3186, z -0.5069 to 0.3848
+rough cream vertices over y 0.93, z > 0: 4282; min -0.221,0.937,0.007; max 0.316,1.077,0.248
+EXIT 0 7:39:56 AM
+== d36_close_t0
+rough ready 6.6 s; patched 1
+rough: tick 0
+rough sal meshes: sal_jacket(3009,skin) sal_body(7601,col,skin)
+rough wings: 2 islands, 530 vertices
+rough camera: at 0.0000,1.2500,0.9000, looks along 0.02023,-0.06069,-0.99795, fov 30, aspect 1.0000, near 0.05
+rough head file box y -0.6915 to 0.5362, x -0.3084 to 0.3186, z -0.5069 to 0.3848
+rough cream vertices over y 0.93, z > 0: 4282; min -0.221,0.937,0.007; max 0.316,1.077,0.248
+EXIT 0 7:42:01 AM
+== d36_close_t58
+rough ready 6.9 s; patched 1
+rough: tick 58
+rough sal meshes: sal_jacket(3009,skin) sal_body(7601,col,skin)
+rough wings: 2 islands, 530 vertices
+rough pose (B4929 (3)): 58 ticks after the fitting; at tick 0 the head's points had moved (no form) at most since the fitting (B4547 is read there); at the pose - mm; the head's yaw from tick 0 -0.0 deg, its whole turn 13.7 deg; Sal: action laugh, variant 0, since 16, line D2.10; jawOpen 0.231
+rough camera: at 0.0000,1.2500,0.9000, looks along 0.02023,-0.06069,-0.99795, fov 30, aspect 1.0000, near 0.05
+rough head file box y -0.6915 to 0.5362, x -0.3084 to 0.3186, z -0.5069 to 0.3848
+rough cream vertices over y 0.93, z > 0: 4282; min -0.221,0.937,0.007; max 0.316,1.077,0.248
+EXIT 0 7:42:34 AM
+== d36_close_t124
+rough ready 6.5 s; patched 1
+rough: tick 124
+rough sal meshes: sal_jacket(3009,skin) sal_body(7601,col,skin)
+rough wings: 2 islands, 530 vertices
+rough pose (B4929 (3)): 124 ticks after the fitting; at tick 0 the head's points had moved (no form) at most since the fitting (B4547 is read there); at the pose - mm; the head's yaw from tick 0 -20.6 deg, its whole turn 20.3 deg; Sal: action idle, variant 0, since 112, line D2.10; jawOpen 0.019
+rough camera: at 0.0000,1.2500,0.9000, looks along 0.02023,-0.06069,-0.99795, fov 30, aspect 1.0000, near 0.05
+rough head file box y -0.6915 to 0.5362, x -0.3084 to 0.3186, z -0.5069 to 0.3848
+rough cream vertices over y 0.93, z > 0: 4282; min -0.221,0.937,0.007; max 0.316,1.077,0.248
+EXIT 0 7:43:08 AM
+== d36_seat_t0
+rough ready 6.9 s; patched 1
+rough: tick 0
+rough sal meshes: sal_jacket(3009,skin) sal_body(7601,col,skin)
+rough wings: 2 islands, 530 vertices
+rough camera: at 0.0000,1.2000,0.9000, looks along 0.00000,-0.17540,-0.98450, fov 70, aspect 1.3333, near 0.05
+rough head file box y -0.6915 to 0.5362, x -0.3084 to 0.3186, z -0.5069 to 0.3848
+rough cream vertices over y 0.93, z > 0: 4282; min -0.221,0.937,0.007; max 0.316,1.077,0.248
+EXIT 0 7:43:49 AM
+== d36_seat_t58
+rough ready 6.9 s; patched 1
+rough: tick 58
+rough sal meshes: sal_jacket(3009,skin) sal_body(7601,col,skin)
+rough wings: 2 islands, 530 vertices
+rough pose (B4929 (3)): 58 ticks after the fitting; at tick 0 the head's points had moved (no form) at most since the fitting (B4547 is read there); at the pose - mm; the head's yaw from tick 0 -0.0 deg, its whole turn 13.7 deg; Sal: action laugh, variant 0, since 16, line D2.10; jawOpen 0.231
+rough camera: at 0.0000,1.2000,0.9000, looks along 0.00000,-0.17540,-0.98450, fov 70, aspect 1.3333, near 0.05
+rough head file box y -0.6915 to 0.5362, x -0.3084 to 0.3186, z -0.5069 to 0.3848
+rough cream vertices over y 0.93, z > 0: 4282; min -0.221,0.937,0.007; max 0.316,1.077,0.248
+EXIT 0 7:44:33 AM
+== d36_seat_t124
+rough ready 6.3 s; patched 1
+rough: tick 124
+rough sal meshes: sal_jacket(3009,skin) sal_body(7601,col,skin)
+rough wings: 2 islands, 530 vertices
+rough pose (B4929 (3)): 124 ticks after the fitting; at tick 0 the head's points had moved (no form) at most since the fitting (B4547 is read there); at the pose - mm; the head's yaw from tick 0 -20.6 deg, its whole turn 20.3 deg; Sal: action idle, variant 0, since 112, line D2.10; jawOpen 0.019
+rough camera: at 0.0000,1.2000,0.9000, looks along 0.00000,-0.17540,-0.98450, fov 70, aspect 1.3333, near 0.05
+rough head file box y -0.6915 to 0.5362, x -0.3084 to 0.3186, z -0.5069 to 0.3848
+rough cream vertices over y 0.93, z > 0: 4282; min -0.221,0.937,0.007; max 0.316,1.077,0.248
+EXIT 0 7:45:17 AM

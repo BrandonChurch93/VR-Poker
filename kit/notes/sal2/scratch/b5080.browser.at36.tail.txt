@@ -1,0 +1,32 @@
+ RUN  v4.1.12 /home/user/workspace/vr
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > rough: tie knot stays over floor at rest and under-chin box has 0 wedge / 0 strip px at rest and tick 124
+MEASURED B1790(4) rough t58 two-draw diff: diffPx=0 maxDelta=0
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > rough: tie knot stays over floor at rest and under-chin box has 0 wedge / 0 strip px at rest and tick 124
+MEASURED B1626 rough pixels: rest(knot=6018, wedge=0, strip=0, collarPx=4902, tiePx=3562, vestPx=2660) t58(tieP95=92.3, wash=0.3%) t124(knot=4750, wedge=0, strip=0)
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > film: tie knot stays over floor at rest and under-chin box has 0 wedge / 0 strip px at rest and tick 124
+MEASURED B1626 film pixels: rest(knot=5446, wedge=0, strip=0, collarPx=4753, tiePx=3397, vestPx=2660) t58(tieP95=112.6, wash=3.2%) t124(knot=3905, wedge=0, strip=0)
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > B1656 (5): drawn collar at rest stands within 6 CIELAB units of V1 on both tiers and tiers within 6 of each other
+MEASURED B1656(5) collar Lab: V1=[82.78, 16.11, 26.12] rough=[80.55, 13.01, 25.53] (dV1=3.87) film=[80.26, 11.85, 25.09] (dV1=5.06) interTier=1.28
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > B1712 (1): film tie blade lies within V1 specular bar (p95Lum <= 135.2, washPct <= 6.0%) at rest and tick 58
+MEASURED B1712(1) film tie specular: rest(p95Lum=107.8, wash=1.5%) t58(p95Lum=112.6, wash=3.2%)
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > B1703 (3) & B1712 (2): drawn tie at rest stands within 6 CIELAB units of V1 on both tiers and tiers within 6 of each other
+MEASURED B1703(3) tie Lab: V1=[25.21, 24.09, 5.78] rough=[21.82, 26.62, 4.93] (dV1=4.31) film=[21.50, 24.86, 4.41] (dV1=4.03) interTier=1.86
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > B1703 (3): drawn vest at rest stands within 6 CIELAB units of V1 on both tiers and tiers within 6 of each other
+MEASURED B1703(3) vest Lab: V1=[16.7, 14.73, 0.47] rough=[18.49, 14.38, 1.03] (dV1=1.91) film=[16.86, 15.17, 0.71] (dV1=0.53) interTier=1.85
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > B1712 (6) & B3387 (1): rough collar-rim strip beside left jaw and specks by right jaw stay tucked at rest and tick 148 (the head's yaw from tick 0 under 2 degrees)
+MEASURED B1712(6) rough jaw-rim px: rest(left=36, right=41) t148(left=39, right=68, head yaw from tick 0 -1.1 deg); no bar: t124(left=0, right=140, head yaw -20.3 deg)
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > B3387 (2), expected red by name (the bar is not set: it comes from P1 and V1 by ratio after the readers): at tick 124 as drawn (the head's yaw from tick 0 over 20 degrees) the collar's upper side in the box that follows the jaw is within its bar on both tiers
+MEASURED B3387(2) rough tick 124: head yaw from tick 0 -20.3 deg; the box moved -29,5 px with head vertex 1443 (at rest px 324.43,126.79); of 2952 rays the first surface: upper side 396, closing piece 0, standing collar 111 (1913 head, 530 sal_jacket, 396 upper side, 111 standing, 2 sal_body (not the collar))
+MEASURED B3387(2) film tick 124: head yaw from tick 0 -20.3 deg; the box moved -32,5 px with head vertex 3033 (at rest px 324.79,130.76); of 2952 rays the first surface: upper side 553, closing piece 0, standing collar 103 (2275 head, 553 upper side, 103 standing, 21 sal_jacket)
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > B1759 (3) & B1790 (2): built tie at rest shows V1's diagonal stripes within 1.5x V1 contrast and knot wrap within 15 deg of V1 on both tiers
+MEASURED B1790(2) rough tie stripes: bladeW=51px slant=39deg posHpStd=7.18 negHpStd=4.63 dirRatio=1.55x perpPeriod=15px autocorr=0.506 stripesAcrossW=2.14 knotSlant=-63deg knotHpStd=18.67
+MEASURED B1790(2) film tie stripes: bladeW=51px slant=39deg posHpStd=6.61 negHpStd=4.15 dirRatio=1.59x perpPeriod=15px autocorr=0.516 stripesAcrossW=2.14 knotSlant=-57deg knotHpStd=15.40
+ ✓  browser  tests/scene.sal.collar.browser.test.ts (9 tests) 110567ms
+     ✓ rough: tie knot stays over floor at rest and under-chin box has 0 wedge / 0 strip px at rest and tick 124  17571ms
+     ✓ film: tie knot stays over floor at rest and under-chin box has 0 wedge / 0 strip px at rest and tick 124  89037ms
+ Test Files  1 passed (1)
+      Tests  8 passed | 1 expected fail (9)
+   Start at  14:45:43
+   Duration  114.37s (transform 2.54s, setup 0ms, import 3.61s, tests 110.57s, environment 0ms)
+EXIT 0 7:47:37 AM

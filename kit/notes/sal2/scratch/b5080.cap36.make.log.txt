@@ -1,0 +1,51 @@
+
+> vr-poker@0.0.0 sal:cap
+> tsx src/scenes/sal/built/cap.tool.ts && tsx scripts/lower-sal-shirt-cap.mts && node tools/sal_rough_cloth.mjs
+
+sal:capdepth: head public/assets/men/sal-head.rough.glb sha256 ffcee66d0c24 blob c52822d0; body's cap in the file at 34 mm
+sal:capdepth: mm: rays at ticks 0, 58, 124 / points through the jacket
+   0: 0, 0, 139 / 0
+   1: 0, 0, 139 / 0
+   2: 0, 0, 144 / 0
+   3: 0, 0, 144 / 0
+   5: 0, 0, 146 / 0
+   6: 1, 0, 143 / 0
+   7: 2, 0, 141 / 0
+   8: 2, 0, 137 / 0
+   9: 1, 0, 136 / 0
+  10: 1, 0, 132 / 0
+  11: 0, 0, 130 / 0
+  12: 0, 0, 127 / 0
+  13: 0, 0, 122 / 0
+  14: 0, 0, 114 / 0
+  15: 0, 0, 106 / 0
+  16: 0, 0, 97 / 0
+  17: 0, 0, 91 / 0
+  18: 0, 0, 81 / 0
+  19: 0, 0, 74 / 0
+  20: 0, 0, 65 / 0
+  21: 0, 0, 58 / 0
+  22: 0, 0, 50 / 0
+  23: 0, 0, 46 / 0
+  24: 0, 0, 41 / 0
+  25: 0, 0, 35 / 0
+  26: 0, 0, 29 / 0
+  27: 0, 0, 26 / 0
+  28: 0, 0, 22 / 0
+  29: 0, 0, 17 / 0
+  30: 0, 0, 13 / 0
+  31: 0, 0, 10 / 0
+  32: 0, 0, 7 / 0
+  33: 0, 0, 5 / 0
+  34: 0, 0, 2 / 0
+  35: 0, 0, 1 / 0
+  36: 0, 0, 0 / 0
+  37: 0, 0, 0 / 0
+  38: 0, 0, 0 / 0
+  39: 0, 0, 0 / 0
+  40: 0, 0, 0 / 0
+sal:capdepth: never a depth (other points of the shirt lie level there): 4 mm
+sal:capdepth: depth 36 mm written to src/scenes/sal/built/rough.cap.json (it held 34 mm)
+public/assets/men/sal-body.rough.glb: sal_body: 182 points of the cap written, from 34 mm down to 36 mm down (1.009 m); its 5 at the back stay at 1.045 m; 4391100 bytes, as before
+sal:roughcloth: public/assets/men/sal-body.rough.glb sha256 0b7ed72fffc0: tie 171 of 2646 triangles, mean [0.3254, 0.1096, 0.2176], red 0.2464..0.4067, g/r 0.3237..0.3374, b/r 0.5963..0.6716, same colour elsewhere 0 -> src/scenes/sal/built/rough.cloth.json
+EXIT 0

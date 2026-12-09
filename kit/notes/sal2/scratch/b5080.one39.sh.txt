@@ -1,0 +1,6 @@
+#!/bin/bash
+# one39.sh <name> <seat ""|1> <step>   (draw39 = draw36 with the line D2.10 at the seat eye too; no form, no band; rough tier; the tree as it stands)
+cd /home/user/workspace/vr
+D=/tmp/k/cap36
+PRE=1 SEAT=$2 STEP=$3 timeout 900 node $D/draw39.mjs $D/$1 rough > $D/$1.log 2>&1
+echo "EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/$1.log

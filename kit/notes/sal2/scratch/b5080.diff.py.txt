@@ -1,0 +1,17 @@
+# diff.py: for each eye and tick, the px of the 36 mm still that differ from the 34 mm still (C-g)
+import numpy as np
+from PIL import Image
+for eye in ('close','seat'):
+    for t in (0,58,124):
+        a=np.asarray(Image.open(f'd34_{eye}_t{t}/rough.still.png').convert('RGB')).astype(int)
+        b=np.asarray(Image.open(f'd36_{eye}_t{t}/rough.still.png').convert('RGB')).astype(int)
+        d=np.abs(a-b).max(axis=2); out=[]
+        for thr in (0,2,8):
+            m=d>thr; n=int(m.sum())
+            if n: ys,xs=np.nonzero(m); out.append(f'over {thr}: {n} px, x {xs.min()}..{xs.max()}, y {ys.min()}..{ys.max()}')
+            else: out.append(f'over {thr}: 0 px')
+        print(f'{eye} tick {t}: still {a.shape[1]} x {a.shape[0]}; '+'; '.join(out)+f'; the greatest step {int(d.max())}')
+        # the masks the draw wrote
+        for k in ('shirt','head','wing'):
+            ma=np.asarray(Image.open(f'd34_{eye}_t{t}/rough.{k}.png').convert('L'))>127; mb=np.asarray(Image.open(f'd36_{eye}_t{t}/rough.{k}.png').convert('L'))>127
+            print(f'     {k} mask: px in the 34 mm draw alone {int((ma&~mb).sum())}, in the 36 mm draw alone {int((mb&~ma).sum())}')

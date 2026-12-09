@@ -1,0 +1,5 @@
+#!/bin/bash
+# node3.sh <tag>: the three Node files, one run
+cd /home/user/workspace/vr
+FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men npx vitest run tests/scene.sal.collar-cap.test.ts tests/scene.sal.rough-cull.test.ts tests/scene.sal.collar.test.ts > /tmp/k/cap36/node3.$1.log 2>&1
+echo "EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> /tmp/k/cap36/node3.$1.log

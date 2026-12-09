@@ -1,0 +1,6 @@
+length 4391100 4391100 sha256 d7abb4a57e64 0b7ed72fffc0
+JSON chunk the same: True
+bytes that differ: 364 from 3826128 to 3836149
+bytes outside the y of sal_body points: 0 ; points whose y differs: 182
+their y (34 mm file -> 36 mm file): [(1.011, 1.009)] ; x least 0.0862, z least -0.1298
+points at x > 0.085, z < -0.13 at 1.045 m in the 36 mm file (any colour): 5
