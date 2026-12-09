@@ -1,0 +1,2706 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/corner_pit.py",
+ "toolSha256": "6d929b0aa967c9060abaa801c31b1b3abe5b3078483fcd7bb008bce03414fe3a",
+ "says": "B4412 / B4435: the pit's rows (B4220 (5)) read at the hold the lead carried by B4383 (1) (jawOpen 0.60, mouthUpperUp 0.22; the faces' owner's commit 2d2347943 carries those weights), llvmpipe and swiftshader, the pair as it stands (film ecafd11e fitted 2da45963, rough 0ede6f9a fitted 6d6ee6fb). The rows' reading since the test commit 2ec9e71b9.",
+ "darkIsLumUnder": 40.0,
+ "checkout": {
+  "commit": "2ec9e71b93328a6622e2a9ccc19473dc978e6f6e",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "stills": {
+  "film_hold_gl": {
+   "still": "k60F.film.hold.png",
+   "sha256": "da68f724c88f40d6be78db2051564ff186eab6f028d3cf2bf948e91a30dc8f75",
+   "head": {
+    "file": "/dev/shm/f/w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+    "timesAsked": 1
+   },
+   "headFileRead": {
+    "file": "w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+   },
+   "drawerAsked": "gl",
+   "pageCheckout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "face": {
+    "name": "laughHold_k60",
+    "shapes": {
+     "mouthSmileLeft": 0.75,
+     "mouthSmileRight": 0.75,
+     "cheekSquintLeft": 0.5,
+     "cheekSquintRight": 0.5,
+     "mouthLowerDownLeft": 0.4,
+     "mouthLowerDownRight": 0.4,
+     "browOuterUpLeft": 0.34,
+     "browOuterUpRight": 0.38,
+     "browInnerUp": 0.36,
+     "jawOpen": 0.6,
+     "mouthUpperUpLeft": 0.22,
+     "mouthUpperUpRight": 0.22
+    },
+    "shapesSetOnHowManyMeshes": {
+     "jawOpen": 2,
+     "mouthSmileLeft": 2,
+     "mouthSmileRight": 2,
+     "mouthLowerDownLeft": 2,
+     "mouthLowerDownRight": 2,
+     "mouthUpperUpLeft": 1,
+     "mouthUpperUpRight": 1,
+     "browInnerUp": 1,
+     "browOuterUpLeft": 1,
+     "browOuterUpRight": 1,
+     "cheekSquintLeft": 1,
+     "cheekSquintRight": 1
+    },
+    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "reading": {
+    "pictureRight": {
+     "cornersPoint": 2342,
+     "cornerAtRestMm": [
+      37.4,
+      -91.0,
+      16.6
+     ],
+     "cornerPx": [
+      873.8,
+      538.0
+     ],
+     "box": [
+      868,
+      537,
+      878,
+      543
+     ],
+     "pxOfTheBox": 60,
+     "pxByKind": {
+      "the mouth's piece 5": 34,
+      "the head's skin": 26
+     },
+     "darkPx": 34,
+     "darkPxByKind": {
+      "the mouth's piece 5": 34
+     },
+     "darkPxOfTheMouthsPiece": 34,
+     "darkPxOfTheHeadsSkin": 0,
+     "theDarkPx": [
+      {
+       "at": [
+        868,
+        537
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        869,
+        537
+       ],
+       "lum": 26.7,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        870,
+        537
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        871,
+        537
+       ],
+       "lum": 26.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        872,
+        537
+       ],
+       "lum": 23.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        868,
+        538
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        869,
+        538
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        870,
+        538
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        871,
+        538
+       ],
+       "lum": 26.7,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        872,
+        538
+       ],
+       "lum": 26.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        873,
+        538
+       ],
+       "lum": 33.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        868,
+        539
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        869,
+        539
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        870,
+        539
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        871,
+        539
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        872,
+        539
+       ],
+       "lum": 26.7,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        873,
+        539
+       ],
+       "lum": 16.5,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        868,
+        540
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        869,
+        540
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        870,
+        540
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        871,
+        540
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        872,
+        540
+       ],
+       "lum": 25.7,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        873,
+        540
+       ],
+       "lum": 16.8,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        868,
+        541
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        869,
+        541
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        870,
+        541
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        871,
+        541
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        872,
+        541
+       ],
+       "lum": 23.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        873,
+        541
+       ],
+       "lum": 39.2,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        868,
+        542
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        869,
+        542
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        870,
+        542
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        871,
+        542
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        872,
+        542
+       ],
+       "lum": 20.1,
+       "kind": "the mouth's piece 5"
+      }
+     ],
+     "loopsOpeningByColumn": [
+      {
+       "x": 868,
+       "upperBranchLowestPxY": 548.3,
+       "lowerBranchHighestPxY": 536.4,
+       "openingPx": -11.9
+      },
+      {
+       "x": 869,
+       "upperBranchLowestPxY": 548.3,
+       "lowerBranchHighestPxY": 536.4,
+       "openingPx": -11.9
+      },
+      {
+       "x": 870,
+       "upperBranchLowestPxY": 545.8,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 871,
+       "upperBranchLowestPxY": 545.8,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 872,
+       "upperBranchLowestPxY": 537.2,
+       "lowerBranchHighestPxY": 542.8,
+       "openingPx": 5.6
+      },
+      {
+       "x": 873,
+       "upperBranchLowestPxY": 538.0,
+       "lowerBranchHighestPxY": 538.8,
+       "openingPx": 0.9
+      },
+      {
+       "x": 874,
+       "upperBranchLowestPxY": 538.0,
+       "lowerBranchHighestPxY": 538.8,
+       "openingPx": 0.9
+      },
+      {
+       "x": 875,
+       "upperBranchLowestPxY": 538.0,
+       "lowerBranchHighestPxY": 538.8,
+       "openingPx": 0.9
+      },
+      {
+       "x": 876,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 877,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      }
+     ],
+     "loopsWidestOpeningPx": 5.6,
+     "trace": {
+      "file": "k60.tr.film.right.json",
+      "sha256": "fb1e917b01502952a3778a24408efe10776765219a70cc4c63b60312d28bb20d"
+     }
+    },
+    "pictureLeft": {
+     "cornersPoint": 2111,
+     "cornerAtRestMm": [
+      -36.5,
+      -91.2,
+      17.3
+     ],
+     "cornerPx": [
+      728.4,
+      538.8
+     ],
+     "box": [
+      725,
+      538,
+      735,
+      544
+     ],
+     "pxOfTheBox": 60,
+     "pxByKind": {
+      "the head's skin": 22,
+      "the mouth's piece 5": 38
+     },
+     "darkPx": 34,
+     "darkPxByKind": {
+      "the mouth's piece 5": 34
+     },
+     "darkPxOfTheMouthsPiece": 34,
+     "darkPxOfTheHeadsSkin": 0,
+     "theDarkPx": [
+      {
+       "at": [
+        729,
+        538
+       ],
+       "lum": 13.0,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        730,
+        538
+       ],
+       "lum": 14.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        731,
+        538
+       ],
+       "lum": 18.4,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        538
+       ],
+       "lum": 24.8,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        538
+       ],
+       "lum": 26.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        538
+       ],
+       "lum": 28.1,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        728,
+        539
+       ],
+       "lum": 18.5,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        729,
+        539
+       ],
+       "lum": 18.1,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        730,
+        539
+       ],
+       "lum": 18.1,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        731,
+        539
+       ],
+       "lum": 19.1,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        539
+       ],
+       "lum": 23.2,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        539
+       ],
+       "lum": 25.8,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        539
+       ],
+       "lum": 27.4,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        727,
+        540
+       ],
+       "lum": 32.1,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        728,
+        540
+       ],
+       "lum": 18.0,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        729,
+        540
+       ],
+       "lum": 18.5,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        730,
+        540
+       ],
+       "lum": 19.5,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        731,
+        540
+       ],
+       "lum": 24.1,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        540
+       ],
+       "lum": 26.8,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        540
+       ],
+       "lum": 27.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        540
+       ],
+       "lum": 26.8,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        728,
+        541
+       ],
+       "lum": 18.7,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        729,
+        541
+       ],
+       "lum": 27.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        731,
+        541
+       ],
+       "lum": 17.0,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        541
+       ],
+       "lum": 24.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        541
+       ],
+       "lum": 28.0,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        541
+       ],
+       "lum": 26.8,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        731,
+        542
+       ],
+       "lum": 17.5,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        542
+       ],
+       "lum": 25.2,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        542
+       ],
+       "lum": 28.0,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        542
+       ],
+       "lum": 27.5,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        543
+       ],
+       "lum": 25.5,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        543
+       ],
+       "lum": 28.1,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        543
+       ],
+       "lum": 27.4,
+       "kind": "the mouth's piece 5"
+      }
+     ],
+     "loopsOpeningByColumn": [
+      {
+       "x": 725,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 726,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": 540.3,
+       "openingPx": null
+      },
+      {
+       "x": 727,
+       "upperBranchLowestPxY": 538.8,
+       "lowerBranchHighestPxY": 539.5,
+       "openingPx": 0.7
+      },
+      {
+       "x": 728,
+       "upperBranchLowestPxY": 538.8,
+       "lowerBranchHighestPxY": 537.2,
+       "openingPx": -1.6
+      },
+      {
+       "x": 729,
+       "upperBranchLowestPxY": 538.8,
+       "lowerBranchHighestPxY": 537.2,
+       "openingPx": -1.6
+      },
+      {
+       "x": 730,
+       "upperBranchLowestPxY": 537.7,
+       "lowerBranchHighestPxY": 537.2,
+       "openingPx": -0.5
+      },
+      {
+       "x": 731,
+       "upperBranchLowestPxY": 544.6,
+       "lowerBranchHighestPxY": 541.9,
+       "openingPx": -2.6
+      },
+      {
+       "x": 732,
+       "upperBranchLowestPxY": 544.6,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 733,
+       "upperBranchLowestPxY": 546.6,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 734,
+       "upperBranchLowestPxY": 550.8,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      }
+     ],
+     "loopsWidestOpeningPx": 0.7,
+     "trace": {
+      "file": "k60.tr.film.left.json",
+      "sha256": "42eb05a42afc72e14bb3cbd32ac985a1c1be6dcaf3b83225e28f9dd278132241"
+     }
+    }
+   }
+  },
+  "film_hold_ss": {
+   "still": "k60F.film.hold.ss.png",
+   "sha256": "b9ad45cd27cd0846c369ad24845c27423453550cd5f4cfd374858747e600b170",
+   "head": {
+    "file": "/dev/shm/f/w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+    "timesAsked": 1
+   },
+   "headFileRead": {
+    "file": "w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+   },
+   "drawerAsked": "ss",
+   "pageCheckout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "face": {
+    "name": "laughHold_k60",
+    "shapes": {
+     "mouthSmileLeft": 0.75,
+     "mouthSmileRight": 0.75,
+     "cheekSquintLeft": 0.5,
+     "cheekSquintRight": 0.5,
+     "mouthLowerDownLeft": 0.4,
+     "mouthLowerDownRight": 0.4,
+     "browOuterUpLeft": 0.34,
+     "browOuterUpRight": 0.38,
+     "browInnerUp": 0.36,
+     "jawOpen": 0.6,
+     "mouthUpperUpLeft": 0.22,
+     "mouthUpperUpRight": 0.22
+    },
+    "shapesSetOnHowManyMeshes": {
+     "jawOpen": 2,
+     "mouthSmileLeft": 2,
+     "mouthSmileRight": 2,
+     "mouthLowerDownLeft": 2,
+     "mouthLowerDownRight": 2,
+     "mouthUpperUpLeft": 1,
+     "mouthUpperUpRight": 1,
+     "browInnerUp": 1,
+     "browOuterUpLeft": 1,
+     "browOuterUpRight": 1,
+     "cheekSquintLeft": 1,
+     "cheekSquintRight": 1
+    },
+    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "reading": {
+    "pictureRight": {
+     "cornersPoint": 2342,
+     "cornerAtRestMm": [
+      37.4,
+      -91.0,
+      16.6
+     ],
+     "cornerPx": [
+      873.8,
+      538.0
+     ],
+     "box": [
+      868,
+      537,
+      878,
+      543
+     ],
+     "pxOfTheBox": 60,
+     "pxByKind": {
+      "the mouth's piece 5": 34,
+      "the head's skin": 26
+     },
+     "darkPx": 34,
+     "darkPxByKind": {
+      "the mouth's piece 5": 34
+     },
+     "darkPxOfTheMouthsPiece": 34,
+     "darkPxOfTheHeadsSkin": 0,
+     "theDarkPx": [
+      {
+       "at": [
+        868,
+        537
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        869,
+        537
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        870,
+        537
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        871,
+        537
+       ],
+       "lum": 26.7,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        872,
+        537
+       ],
+       "lum": 26.7,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        868,
+        538
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        869,
+        538
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        870,
+        538
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        871,
+        538
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        872,
+        538
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        873,
+        538
+       ],
+       "lum": 33.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        868,
+        539
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        869,
+        539
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        870,
+        539
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        871,
+        539
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        872,
+        539
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        873,
+        539
+       ],
+       "lum": 16.7,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        868,
+        540
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        869,
+        540
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        870,
+        540
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        871,
+        540
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        872,
+        540
+       ],
+       "lum": 25.7,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        873,
+        540
+       ],
+       "lum": 16.8,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        868,
+        541
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        869,
+        541
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        870,
+        541
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        871,
+        541
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        872,
+        541
+       ],
+       "lum": 22.7,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        873,
+        541
+       ],
+       "lum": 39.2,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        868,
+        542
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        869,
+        542
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        870,
+        542
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        871,
+        542
+       ],
+       "lum": 26.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        872,
+        542
+       ],
+       "lum": 20.6,
+       "kind": "the mouth's piece 5"
+      }
+     ],
+     "loopsOpeningByColumn": [
+      {
+       "x": 868,
+       "upperBranchLowestPxY": 548.3,
+       "lowerBranchHighestPxY": 536.4,
+       "openingPx": -11.9
+      },
+      {
+       "x": 869,
+       "upperBranchLowestPxY": 548.3,
+       "lowerBranchHighestPxY": 536.4,
+       "openingPx": -11.9
+      },
+      {
+       "x": 870,
+       "upperBranchLowestPxY": 545.8,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 871,
+       "upperBranchLowestPxY": 545.8,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 872,
+       "upperBranchLowestPxY": 537.2,
+       "lowerBranchHighestPxY": 542.8,
+       "openingPx": 5.6
+      },
+      {
+       "x": 873,
+       "upperBranchLowestPxY": 538.0,
+       "lowerBranchHighestPxY": 538.8,
+       "openingPx": 0.9
+      },
+      {
+       "x": 874,
+       "upperBranchLowestPxY": 538.0,
+       "lowerBranchHighestPxY": 538.8,
+       "openingPx": 0.9
+      },
+      {
+       "x": 875,
+       "upperBranchLowestPxY": 538.0,
+       "lowerBranchHighestPxY": 538.8,
+       "openingPx": 0.9
+      },
+      {
+       "x": 876,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 877,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      }
+     ],
+     "loopsWidestOpeningPx": 5.6,
+     "trace": {
+      "file": "k60.tr.film.right.ss.json",
+      "sha256": "982b54cb22f772f6aceba7038bdfa68225cb428c201bab2859cc0910a4e7ca39"
+     }
+    },
+    "pictureLeft": {
+     "cornersPoint": 2111,
+     "cornerAtRestMm": [
+      -36.5,
+      -91.2,
+      17.3
+     ],
+     "cornerPx": [
+      728.4,
+      538.8
+     ],
+     "box": [
+      725,
+      538,
+      735,
+      544
+     ],
+     "pxOfTheBox": 60,
+     "pxByKind": {
+      "the head's skin": 22,
+      "the mouth's piece 5": 38
+     },
+     "darkPx": 35,
+     "darkPxByKind": {
+      "the mouth's piece 5": 35
+     },
+     "darkPxOfTheMouthsPiece": 35,
+     "darkPxOfTheHeadsSkin": 0,
+     "theDarkPx": [
+      {
+       "at": [
+        729,
+        538
+       ],
+       "lum": 13.0,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        730,
+        538
+       ],
+       "lum": 14.9,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        731,
+        538
+       ],
+       "lum": 18.4,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        538
+       ],
+       "lum": 24.8,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        538
+       ],
+       "lum": 26.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        538
+       ],
+       "lum": 28.1,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        728,
+        539
+       ],
+       "lum": 18.5,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        729,
+        539
+       ],
+       "lum": 18.1,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        730,
+        539
+       ],
+       "lum": 18.1,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        731,
+        539
+       ],
+       "lum": 19.1,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        539
+       ],
+       "lum": 23.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        539
+       ],
+       "lum": 25.8,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        539
+       ],
+       "lum": 27.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        727,
+        540
+       ],
+       "lum": 32.1,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        728,
+        540
+       ],
+       "lum": 18.0,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        729,
+        540
+       ],
+       "lum": 18.5,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        730,
+        540
+       ],
+       "lum": 19.7,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        731,
+        540
+       ],
+       "lum": 24.1,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        540
+       ],
+       "lum": 26.8,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        540
+       ],
+       "lum": 27.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        540
+       ],
+       "lum": 26.8,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        728,
+        541
+       ],
+       "lum": 18.7,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        729,
+        541
+       ],
+       "lum": 27.5,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        730,
+        541
+       ],
+       "lum": 37.4,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        731,
+        541
+       ],
+       "lum": 17.0,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        541
+       ],
+       "lum": 24.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        541
+       ],
+       "lum": 28.0,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        541
+       ],
+       "lum": 26.8,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        731,
+        542
+       ],
+       "lum": 17.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        542
+       ],
+       "lum": 25.2,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        542
+       ],
+       "lum": 28.0,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        542
+       ],
+       "lum": 27.5,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        543
+       ],
+       "lum": 25.5,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        543
+       ],
+       "lum": 28.1,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        543
+       ],
+       "lum": 27.6,
+       "kind": "the mouth's piece 5"
+      }
+     ],
+     "loopsOpeningByColumn": [
+      {
+       "x": 725,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 726,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": 540.3,
+       "openingPx": null
+      },
+      {
+       "x": 727,
+       "upperBranchLowestPxY": 538.8,
+       "lowerBranchHighestPxY": 539.5,
+       "openingPx": 0.7
+      },
+      {
+       "x": 728,
+       "upperBranchLowestPxY": 538.8,
+       "lowerBranchHighestPxY": 537.2,
+       "openingPx": -1.6
+      },
+      {
+       "x": 729,
+       "upperBranchLowestPxY": 538.8,
+       "lowerBranchHighestPxY": 537.2,
+       "openingPx": -1.6
+      },
+      {
+       "x": 730,
+       "upperBranchLowestPxY": 537.7,
+       "lowerBranchHighestPxY": 537.2,
+       "openingPx": -0.5
+      },
+      {
+       "x": 731,
+       "upperBranchLowestPxY": 544.6,
+       "lowerBranchHighestPxY": 541.9,
+       "openingPx": -2.6
+      },
+      {
+       "x": 732,
+       "upperBranchLowestPxY": 544.6,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 733,
+       "upperBranchLowestPxY": 546.6,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 734,
+       "upperBranchLowestPxY": 550.8,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      }
+     ],
+     "loopsWidestOpeningPx": 0.7,
+     "trace": {
+      "file": "k60.tr.film.left.ss.json",
+      "sha256": "cde4a299ec2de6d6193b3682c7dc5c71e87c1ad8c7c3a633a6ffd280a57fbf40"
+     }
+    }
+   }
+  },
+  "rough_hold_gl": {
+   "still": "k60F.rough.hold.png",
+   "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e",
+   "head": {
+    "file": "/dev/shm/f/w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "timesAsked": 1
+   },
+   "headFileRead": {
+    "file": "w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+   },
+   "drawerAsked": "gl",
+   "pageCheckout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "face": {
+    "name": "laughHold_k60",
+    "shapes": {
+     "mouthSmileLeft": 0.75,
+     "mouthSmileRight": 0.75,
+     "cheekSquintLeft": 0.5,
+     "cheekSquintRight": 0.5,
+     "mouthLowerDownLeft": 0.4,
+     "mouthLowerDownRight": 0.4,
+     "browOuterUpLeft": 0.34,
+     "browOuterUpRight": 0.38,
+     "browInnerUp": 0.36,
+     "jawOpen": 0.6,
+     "mouthUpperUpLeft": 0.22,
+     "mouthUpperUpRight": 0.22
+    },
+    "shapesSetOnHowManyMeshes": {
+     "jawOpen": 2,
+     "mouthSmileLeft": 2,
+     "mouthSmileRight": 2,
+     "mouthLowerDownLeft": 2,
+     "mouthLowerDownRight": 2,
+     "mouthUpperUpLeft": 1,
+     "mouthUpperUpRight": 1,
+     "browInnerUp": 1,
+     "browOuterUpLeft": 1,
+     "browOuterUpRight": 1,
+     "cheekSquintLeft": 1,
+     "cheekSquintRight": 1
+    },
+    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "reading": {
+    "pictureRight": {
+     "cornersPoint": 2850,
+     "cornerAtRestMm": [
+      37.9,
+      -88.3,
+      12.8
+     ],
+     "cornerPx": [
+      872.5,
+      528.6
+     ],
+     "box": [
+      867,
+      528,
+      877,
+      534
+     ],
+     "pxOfTheBox": 60,
+     "pxByKind": {
+      "the head's skin": 60
+     },
+     "darkPx": 12,
+     "darkPxByKind": {
+      "the head's skin": 12
+     },
+     "darkPxOfTheMouthsPiece": 0,
+     "darkPxOfTheHeadsSkin": 12,
+     "theDarkPx": [
+      {
+       "at": [
+        870,
+        528
+       ],
+       "lum": 32.7,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        871,
+        528
+       ],
+       "lum": 7.6,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        872,
+        528
+       ],
+       "lum": 4.9,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        873,
+        528
+       ],
+       "lum": 3.1,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        874,
+        528
+       ],
+       "lum": 2.4,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        875,
+        528
+       ],
+       "lum": 3.3,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        876,
+        528
+       ],
+       "lum": 3.3,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        873,
+        529
+       ],
+       "lum": 27.6,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        874,
+        529
+       ],
+       "lum": 13.2,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        875,
+        529
+       ],
+       "lum": 10.5,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        876,
+        529
+       ],
+       "lum": 6.5,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        876,
+        530
+       ],
+       "lum": 29.6,
+       "kind": "the head's skin"
+      }
+     ],
+     "loopsOpeningByColumn": [
+      {
+       "x": 867,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 868,
+       "upperBranchLowestPxY": 525.5,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 869,
+       "upperBranchLowestPxY": 525.5,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 870,
+       "upperBranchLowestPxY": 526.4,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 871,
+       "upperBranchLowestPxY": 526.4,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 872,
+       "upperBranchLowestPxY": 528.6,
+       "lowerBranchHighestPxY": 544.5,
+       "openingPx": 15.9
+      },
+      {
+       "x": 873,
+       "upperBranchLowestPxY": 528.6,
+       "lowerBranchHighestPxY": 532.4,
+       "openingPx": 3.8
+      },
+      {
+       "x": 874,
+       "upperBranchLowestPxY": 528.6,
+       "lowerBranchHighestPxY": 532.4,
+       "openingPx": 3.8
+      },
+      {
+       "x": 875,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": 532.4,
+       "openingPx": null
+      },
+      {
+       "x": 876,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      }
+     ],
+     "loopsWidestOpeningPx": 15.9,
+     "trace": {
+      "file": "k60.tr.rough.right.json",
+      "sha256": "ac0e0bc865387fa783ca59eee2adb175ff629a5b29af4d3b6f99a015121210ad"
+     }
+    },
+    "pictureLeft": {
+     "cornersPoint": 2808,
+     "cornerAtRestMm": [
+      -36.3,
+      -90.3,
+      13.9
+     ],
+     "cornerPx": [
+      729.3,
+      543.2
+     ],
+     "box": [
+      726,
+      542,
+      736,
+      548
+     ],
+     "pxOfTheBox": 60,
+     "pxByKind": {
+      "the head's skin": 34,
+      "the mouth's piece 5": 26
+     },
+     "darkPx": 21,
+     "darkPxByKind": {
+      "the mouth's piece 5": 21
+     },
+     "darkPxOfTheMouthsPiece": 21,
+     "darkPxOfTheHeadsSkin": 0,
+     "theDarkPx": [
+      {
+       "at": [
+        731,
+        542
+       ],
+       "lum": 32.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        542
+       ],
+       "lum": 34.8,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        542
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        542
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        735,
+        542
+       ],
+       "lum": 34.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        731,
+        543
+       ],
+       "lum": 33.2,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        543
+       ],
+       "lum": 34.8,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        543
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        543
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        735,
+        543
+       ],
+       "lum": 34.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        544
+       ],
+       "lum": 34.8,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        544
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        544
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        735,
+        544
+       ],
+       "lum": 34.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        545
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        545
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        735,
+        545
+       ],
+       "lum": 34.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        546
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        735,
+        546
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        547
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        735,
+        547
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      }
+     ],
+     "loopsOpeningByColumn": [
+      {
+       "x": 726,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 727,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 728,
+       "upperBranchLowestPxY": 543.2,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 729,
+       "upperBranchLowestPxY": 543.2,
+       "lowerBranchHighestPxY": 544.9,
+       "openingPx": 1.6
+      },
+      {
+       "x": 730,
+       "upperBranchLowestPxY": 543.2,
+       "lowerBranchHighestPxY": 544.9,
+       "openingPx": 1.6
+      },
+      {
+       "x": 731,
+       "upperBranchLowestPxY": 542.3,
+       "lowerBranchHighestPxY": 544.9,
+       "openingPx": 2.5
+      },
+      {
+       "x": 732,
+       "upperBranchLowestPxY": 534.3,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 733,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 734,
+       "upperBranchLowestPxY": 520.7,
+       "lowerBranchHighestPxY": 552.1,
+       "openingPx": 31.4
+      },
+      {
+       "x": 735,
+       "upperBranchLowestPxY": 520.7,
+       "lowerBranchHighestPxY": 552.1,
+       "openingPx": 31.4
+      }
+     ],
+     "loopsWidestOpeningPx": 31.4,
+     "trace": {
+      "file": "k60.tr.rough.left.json",
+      "sha256": "5676fbe6df905a684d37b6071f3d602edb721728f58a6be232ee67d1663c993e"
+     }
+    }
+   }
+  },
+  "rough_hold_ss": {
+   "still": "k60F.rough.hold.ss.png",
+   "sha256": "8e985e3cd28d4600f45f8ce2cbf1932514d4dac19745787dd0b1a2b7df15b6ee",
+   "head": {
+    "file": "/dev/shm/f/w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "timesAsked": 1
+   },
+   "headFileRead": {
+    "file": "w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+   },
+   "drawerAsked": "ss",
+   "pageCheckout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "face": {
+    "name": "laughHold_k60",
+    "shapes": {
+     "mouthSmileLeft": 0.75,
+     "mouthSmileRight": 0.75,
+     "cheekSquintLeft": 0.5,
+     "cheekSquintRight": 0.5,
+     "mouthLowerDownLeft": 0.4,
+     "mouthLowerDownRight": 0.4,
+     "browOuterUpLeft": 0.34,
+     "browOuterUpRight": 0.38,
+     "browInnerUp": 0.36,
+     "jawOpen": 0.6,
+     "mouthUpperUpLeft": 0.22,
+     "mouthUpperUpRight": 0.22
+    },
+    "shapesSetOnHowManyMeshes": {
+     "jawOpen": 2,
+     "mouthSmileLeft": 2,
+     "mouthSmileRight": 2,
+     "mouthLowerDownLeft": 2,
+     "mouthLowerDownRight": 2,
+     "mouthUpperUpLeft": 1,
+     "mouthUpperUpRight": 1,
+     "browInnerUp": 1,
+     "browOuterUpLeft": 1,
+     "browOuterUpRight": 1,
+     "cheekSquintLeft": 1,
+     "cheekSquintRight": 1
+    },
+    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "reading": {
+    "pictureRight": {
+     "cornersPoint": 2850,
+     "cornerAtRestMm": [
+      37.9,
+      -88.3,
+      12.8
+     ],
+     "cornerPx": [
+      872.5,
+      528.6
+     ],
+     "box": [
+      867,
+      528,
+      877,
+      534
+     ],
+     "pxOfTheBox": 60,
+     "pxByKind": {
+      "the head's skin": 60
+     },
+     "darkPx": 12,
+     "darkPxByKind": {
+      "the head's skin": 12
+     },
+     "darkPxOfTheMouthsPiece": 0,
+     "darkPxOfTheHeadsSkin": 12,
+     "theDarkPx": [
+      {
+       "at": [
+        870,
+        528
+       ],
+       "lum": 28.1,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        871,
+        528
+       ],
+       "lum": 7.2,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        872,
+        528
+       ],
+       "lum": 4.0,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        873,
+        528
+       ],
+       "lum": 3.1,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        874,
+        528
+       ],
+       "lum": 2.4,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        875,
+        528
+       ],
+       "lum": 3.3,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        876,
+        528
+       ],
+       "lum": 3.3,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        873,
+        529
+       ],
+       "lum": 24.5,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        874,
+        529
+       ],
+       "lum": 12.0,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        875,
+        529
+       ],
+       "lum": 10.2,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        876,
+        529
+       ],
+       "lum": 6.5,
+       "kind": "the head's skin"
+      },
+      {
+       "at": [
+        876,
+        530
+       ],
+       "lum": 26.2,
+       "kind": "the head's skin"
+      }
+     ],
+     "loopsOpeningByColumn": [
+      {
+       "x": 867,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 868,
+       "upperBranchLowestPxY": 525.5,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 869,
+       "upperBranchLowestPxY": 525.5,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 870,
+       "upperBranchLowestPxY": 526.4,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 871,
+       "upperBranchLowestPxY": 526.4,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 872,
+       "upperBranchLowestPxY": 528.6,
+       "lowerBranchHighestPxY": 544.5,
+       "openingPx": 15.9
+      },
+      {
+       "x": 873,
+       "upperBranchLowestPxY": 528.6,
+       "lowerBranchHighestPxY": 532.4,
+       "openingPx": 3.8
+      },
+      {
+       "x": 874,
+       "upperBranchLowestPxY": 528.6,
+       "lowerBranchHighestPxY": 532.4,
+       "openingPx": 3.8
+      },
+      {
+       "x": 875,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": 532.4,
+       "openingPx": null
+      },
+      {
+       "x": 876,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      }
+     ],
+     "loopsWidestOpeningPx": 15.9,
+     "trace": {
+      "file": "k60.tr.rough.right.ss.json",
+      "sha256": "132cb26f43261122522cb33129919def32b20bb5113d1aa6b28ac55a160b2837"
+     }
+    },
+    "pictureLeft": {
+     "cornersPoint": 2808,
+     "cornerAtRestMm": [
+      -36.3,
+      -90.3,
+      13.9
+     ],
+     "cornerPx": [
+      729.3,
+      543.2
+     ],
+     "box": [
+      726,
+      542,
+      736,
+      548
+     ],
+     "pxOfTheBox": 60,
+     "pxByKind": {
+      "the head's skin": 34,
+      "the mouth's piece 5": 26
+     },
+     "darkPx": 21,
+     "darkPxByKind": {
+      "the mouth's piece 5": 21
+     },
+     "darkPxOfTheMouthsPiece": 21,
+     "darkPxOfTheHeadsSkin": 0,
+     "theDarkPx": [
+      {
+       "at": [
+        731,
+        542
+       ],
+       "lum": 32.1,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        542
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        542
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        542
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        735,
+        542
+       ],
+       "lum": 34.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        731,
+        543
+       ],
+       "lum": 33.2,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        543
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        543
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        543
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        735,
+        543
+       ],
+       "lum": 34.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        732,
+        544
+       ],
+       "lum": 34.8,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        544
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        544
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        735,
+        544
+       ],
+       "lum": 34.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        733,
+        545
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        545
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        735,
+        545
+       ],
+       "lum": 34.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        546
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        735,
+        546
+       ],
+       "lum": 34.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        734,
+        547
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        735,
+        547
+       ],
+       "lum": 34.6,
+       "kind": "the mouth's piece 5"
+      }
+     ],
+     "loopsOpeningByColumn": [
+      {
+       "x": 726,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 727,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 728,
+       "upperBranchLowestPxY": 543.2,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 729,
+       "upperBranchLowestPxY": 543.2,
+       "lowerBranchHighestPxY": 544.9,
+       "openingPx": 1.6
+      },
+      {
+       "x": 730,
+       "upperBranchLowestPxY": 543.2,
+       "lowerBranchHighestPxY": 544.9,
+       "openingPx": 1.6
+      },
+      {
+       "x": 731,
+       "upperBranchLowestPxY": 542.3,
+       "lowerBranchHighestPxY": 544.9,
+       "openingPx": 2.5
+      },
+      {
+       "x": 732,
+       "upperBranchLowestPxY": 534.3,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 733,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 734,
+       "upperBranchLowestPxY": 520.7,
+       "lowerBranchHighestPxY": 552.1,
+       "openingPx": 31.4
+      },
+      {
+       "x": 735,
+       "upperBranchLowestPxY": 520.7,
+       "lowerBranchHighestPxY": 552.1,
+       "openingPx": 31.4
+      }
+     ],
+     "loopsWidestOpeningPx": 31.4,
+     "trace": {
+      "file": "k60.tr.rough.left.ss.json",
+      "sha256": "7a2d2afa4ade649fefa9ce767d199f24984312d79c61377c0d1705712809368e"
+     }
+    }
+   }
+  }
+ }
+}
