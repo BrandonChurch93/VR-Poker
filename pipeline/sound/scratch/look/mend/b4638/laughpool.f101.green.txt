@@ -1,0 +1,24 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/talk.wordtimes.test.ts > captions by the checked word times > three rows with a late first word: the caption starts on the first word's own tick, not with the file
+D2.10: first word 2.494 s into the file, caption from tick 150 of 212 (before: 0)
+C14.02: first word 1.504 s into the file, caption from tick 90 of 208 (before: 0)
+A6.79: first word 1.224 s into the file, caption from tick 73 of 207 (before: 0)
+
+stdout | tests/talk.wordtimes.test.ts > captions by the checked word times > the two timed rows shown in two parts change part on the second part's first word
+D2.03: part 2 opens with "map" at 2.83 s: tick 170 of 343 by the word, 197 by characters
+D2.79: part 2 opens with "Cost" at 3.426 s: tick 206 of 337 by the word, 169 by characters
+
+stdout | tests/talk.wordtimes.test.ts > captions by the checked word times > a take and a live night hang the caption on the same tick: the first word's
+D2.71: first word 0.783 s into the file; the caption is first shown 47 ticks after the line starts, in a take and in a live night alike.
+
+ ✓ |unit| tests/talk.wordtimes.test.ts (5 tests) 359ms
+ ✓ |unit| tests/sound.laughpool.test.ts (2 tests) 2687ms
+     ✓ asked for a row six times, a man starts only rows that have a file; with the files of all his rows but one taken away he starts that one alone  2647ms
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  05:25:07
+   Duration  4.73s (transform 2.59s, setup 0ms, import 3.53s, tests 3.05s, environment 0ms)
+

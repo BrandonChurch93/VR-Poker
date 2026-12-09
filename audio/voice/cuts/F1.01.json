@@ -1,26 +1,26 @@
 {
- "id": "F1.17",
- "speaker": "Vince",
+ "id": "F1.01",
+ "speaker": "Sal",
  "kind": "sound",
- "piece": "F1.17",
+ "piece": "F1.01",
  "of": "rest9",
  "made": "one line alone",
- "take": "F1.17.take1.fourth",
+ "take": "F1.01.take1.sixth",
  "model": "eleven_v4",
- "voice_id": "C9irrDLknTy8Zt3d9QPK",
- "text_sent": "[faint] Hmm.",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[deep] Hmhmhm.",
  "scene": {
-  "file": "audio/voice/source/F1.17.take1.fourth.wav",
-  "start": 0.09,
-  "end": 0.96
+  "file": "audio/voice/source/F1.01.take1.sixth.wav",
+  "start": 0.04,
+  "end": 1.26
  },
- "seconds": 0.87,
+ "seconds": 1.22,
  "words": null,
  "characters": [
   {
    "c": " ",
-   "start": 0.102,
-   "end": 0.15
+   "start": 0.024,
+   "end": 0.04
   }
  ],
  "matched": "letter for letter",
@@ -31,7 +31,7 @@
   "bursts": {
    "count": 1,
    "lengths": [
-    0.27
+    0.8
    ],
    "gaps": [],
    "widest": 0,
@@ -42,16 +42,30 @@
    },
    "apart": false
   },
-  "seconds": 0.87,
-  "listenFirst": "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.87 s long; 1 burst of 0.27 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+  "seconds": 1.22,
+  "listenFirst": "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.22 s long; 1 burst of 0.80 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
  },
  "pulses": [
   {
-   "start": 0.19,
-   "peak": 0.27,
-   "end": 0.47,
-   "level": -17.4,
+   "start": 0.15,
+   "peak": 0.21,
+   "end": 0.31,
+   "level": -10.5,
    "underLoudest": 0
+  },
+  {
+   "start": 0.4,
+   "peak": 0.45,
+   "end": 0.54,
+   "level": -15.8,
+   "underLoudest": 5.3
+  },
+  {
+   "start": 0.64,
+   "peak": 0.69,
+   "end": 0.97,
+   "level": -22.2,
+   "underLoudest": 11.7
   }
  ],
  "pulsesBy": {
@@ -69,46 +83,57 @@
   "rule": "kit/addenda/009, section 4 (M23)",
   "toleranceSeconds": 0.1,
   "tool": null,
-  "cut": "8c428abcf2a74695",
+  "cut": "a2d556ea2bab5fa9",
   "sound": {
    "from": 0.03,
-   "to": 0.75
+   "to": 1.1
   },
   "firstWordAfterSound": null
  },
  "bursts": [
   [
-   0.2,
-   0.47
+   0.16,
+   0.96
   ]
  ],
  "level30": [
-  -63.7,
-  -59,
-  -52.7,
-  -49.2,
-  -45.5,
-  -43.6,
-  -21.3,
-  -17.9,
-  -17.7,
+  -54.5,
+  -47,
+  -41.4,
+  -38.6,
+  -32.2,
+  -11.6,
+  -11.2,
+  -12.4,
+  -19.1,
+  -38.3,
+  -47.3,
+  -45.7,
+  -20.1,
+  -16.7,
   -19.3,
-  -22.6,
-  -25.5,
-  -27.8,
-  -36.1,
-  -43.4,
-  -46.2,
-  -47.2,
-  -49.9,
-  -51.5,
-  -53.8,
-  -55.4,
-  -58.3,
-  -63.1,
-  -68.5,
-  -76.6,
-  -80.3
+  -26.5,
+  -39.4,
+  -52.4,
+  -50.3,
+  -26.9,
+  -22.5,
+  -23.9,
+  -24.7,
+  -27.2,
+  -28.7,
+  -30.9,
+  -32.2,
+  -30.8,
+  -33,
+  -38.6,
+  -41.8,
+  -44.5,
+  -48.4,
+  -52.6,
+  -53.5,
+  -61.3,
+  -68.3
  ],
  "faceFieldsBy": {
   "rule": "the lead's mails B612 (5) and B622 (5), Dec 5, 2026",

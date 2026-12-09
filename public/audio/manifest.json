@@ -31619,6 +31619,33 @@
     ]
    }
   },
+  "F1.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/F1.01",
+     "seconds": 1.22,
+     "loop": null,
+     "lufs": -21.3,
+     "peakDb": -1.3,
+     "index": 0,
+     "id": "F1.01",
+     "take": 1,
+     "source": "audio/voice/cuts/F1.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0.03,
+     "to": 1.1
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
+  },
   "F1.02": {
    "kind": "line",
    "pieces": [
@@ -31803,33 +31830,6 @@
     "sound": {
      "from": 0.03,
      "to": 0.95
-    },
-    "firstWordAfterSound": null,
-    "words": []
-   }
-  },
-  "F1.17": {
-   "kind": "line",
-   "pieces": [
-    {
-     "file": "voice/F1.17",
-     "seconds": 0.87,
-     "loop": null,
-     "lufs": -25.4,
-     "peakDb": -12,
-     "index": 0,
-     "id": "F1.17",
-     "take": 1,
-     "source": "audio/voice/cuts/F1.17.wav"
-    }
-   ],
-   "timing": {
-    "passed": true,
-    "state": "no words",
-    "by": "nothing to time",
-    "sound": {
-     "from": 0.03,
-     "to": 0.75
     },
     "firstWordAfterSound": null,
     "words": []
@@ -39264,6 +39264,12 @@
    "row": "rocket.launch",
    "take": 2,
    "why": "take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
+  },
+  {
+   "row": "F1.17",
+   "take": 1,
+   "outOnTheLeadsWord": true,
+   "why": "the row `F1.17` is out of the game's list on the lead's word (the lead's mail B4697 (3), Dec 8, 2026, 11:04 PM MT): the script asks \"one breath out through the nose\" and the take that shipped is pitched; NOT MET by name. On its cut `audio/voice/cuts/F1.17.wav`: 54 of 149 sounding frames have a pitch found (36 in 100; the bar for a row the script calls a breath is 5 in 100, the lead's mail B4697 (3), Dec 8, 2026, 11:04 PM MT; MEASURED by pitchedShare of pipeline/sound/lib/noword.mjs on the pitch tool's own frames). The cut and its takes stay in the tree; the game treats the row as a stand-in. How it sounds: UNKNOWN"
   }
  ],
  "listenFirst": [
@@ -39708,6 +39714,15 @@
    "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
    "why": [
     "a voice row held by its peak (Decision B50): the file that ships measures -21.4 LUFS with its loudest sample at -2.3 dB. To reach mix.voiceLufs (-19) it would be turned up 2.4 dB; mix.truePeakMaxDb (-1) lets it be turned up 1.3 dB. It plays 1.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+   ]
+  },
+  {
+   "row": "F1.01",
+   "id": "F1.01",
+   "piece": "F1.01",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -21.3 LUFS with its loudest sample at -1.3 dB. To reach mix.voiceLufs (-19) it would be turned up 2.3 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.3 dB. It plays 2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
    ]
   },
   {
@@ -116506,6 +116521,71 @@
     }
    },
    {
+    "id": "F1.01",
+    "piece": "F1.01",
+    "speaker": "Sal",
+    "kind": "sound",
+    "source": "audio/voice/cuts/F1.01.wav",
+    "gainDb": 0,
+    "seconds": 1.22,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.1
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/F1.01.ogg",
+      "bytes": 9693,
+      "sha256": "413427ae819ee66b",
+      "seconds": 1.22,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 58560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.220 s on disk against 1.220 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      },
+      "lufs": -21.3,
+      "timing": "public/audio/opus/voice/F1.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/F1.01.mp3",
+      "bytes": 10196,
+      "sha256": "50b773c4b6dc65af",
+      "seconds": 1.22,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 58560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.220 s on disk against 1.220 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -21.7,
+      "timing": "public/audio/mp3/voice/F1.01.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -21.3 LUFS with its loudest sample at -1.3 dB. To reach mix.voiceLufs (-19) it would be turned up 2.3 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.3 dB. It plays 2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
+   },
+   {
     "id": "F1.02",
     "piece": "F1.02",
     "speaker": "Sal",
@@ -116939,68 +117019,6 @@
       },
       "lufs": -17.7,
       "timing": "public/audio/mp3/voice/F1.16.json"
-     }
-    }
-   },
-   {
-    "id": "F1.17",
-    "piece": "F1.17",
-    "speaker": "Vince",
-    "kind": "sound",
-    "source": "audio/voice/cuts/F1.17.wav",
-    "gainDb": 0,
-    "seconds": 0.87,
-    "timing": {
-     "passed": true,
-     "state": "no words",
-     "by": "nothing to time",
-     "why": "the row has no spoken word",
-     "toleranceSeconds": 0.1,
-     "sound": {
-      "from": 0.03,
-      "to": 0.75
-     },
-     "firstWordAfterSound": null,
-     "words": []
-    },
-    "files": {
-     "opus": {
-      "file": "public/audio/opus/voice/F1.17.ogg",
-      "bytes": 6312,
-      "sha256": "9db998eaac00e70e",
-      "seconds": 0.87,
-      "channels": 1,
-      "rate": 48000,
-      "peakDb": -12,
-      "readBack": {
-       "pass": true,
-       "lines": [
-        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -12.0 dB against -12.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
-       ]
-      },
-      "lufs": -25.4,
-      "timing": "public/audio/opus/voice/F1.17.json"
-     },
-     "mp3": {
-      "file": "public/audio/mp3/voice/F1.17.mp3",
-      "bytes": 7508,
-      "sha256": "3dcc2b6b82e17ea3",
-      "seconds": 0.87,
-      "channels": 1,
-      "rate": 48000,
-      "peakDb": -12.5,
-      "readBack": {
-       "pass": true,
-       "lines": [
-        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -12.5 dB against -12.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
-       ]
-      },
-      "lufs": -25.7,
-      "timing": "public/audio/mp3/voice/F1.17.json"
      }
     }
    },
@@ -130341,6 +130359,12 @@
     "row": "rocket.launch",
     "take": 2,
     "why": "take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
+   },
+   {
+    "row": "F1.17",
+    "take": 1,
+    "outOnTheLeadsWord": true,
+    "why": "the row `F1.17` is out of the game's list on the lead's word (the lead's mail B4697 (3), Dec 8, 2026, 11:04 PM MT): the script asks \"one breath out through the nose\" and the take that shipped is pitched; NOT MET by name. On its cut `audio/voice/cuts/F1.17.wav`: 54 of 149 sounding frames have a pitch found (36 in 100; the bar for a row the script calls a breath is 5 in 100, the lead's mail B4697 (3), Dec 8, 2026, 11:04 PM MT; MEASURED by pitchedShare of pipeline/sound/lib/noword.mjs on the pitch tool's own frames). The cut and its takes stay in the tree; the game treats the row as a stand-in. How it sounds: UNKNOWN"
    }
   ]
  }

@@ -122,6 +122,7 @@ const BROWSER_TESTS = [
   // tests/faces.eye-disc-drawn opens a page (the faces' 689a0fa4 brought it unlisted); listed here by the joiner by rule 7.
   "tests/faces.eye-disc-drawn.test.ts",
   "tests/faces.sal-laugh-eye-arch.test.ts",
+  "tests/faces.sal-laugh-cigar-lip-gap.browser.test.ts",
   "tests/faces.sal-laugh-upper-lip-drawn.browser.test.ts",
   "tests/faces.vince-pick-lip-crossing.browser.test.ts",
   "tests/faces.sal-smile-teeth-band.test.ts",
@@ -154,6 +155,8 @@ const BROWSER_TESTS = [
   "tests/shop.dartsapart.browser.test.ts",
   "tests/room.shaders.test.ts",
   "tests/scene.sal.collar.browser.test.ts",
+  // tests/scene.sal.collar-fold-dark.browser opens a page (the lead's B4611); listed here by Sal's second builder by rule 7.
+  "tests/scene.sal.collar-fold-dark.browser.test.ts",
   // The faces' three browser files of 689a0fa4, listed by the joiner on the lead's B2345 (5b) with the faces' owner's yes.
   "tests/scene.sal.eye-glint.browser.test.ts",
   "tests/scene.sal.eyewhite-film.browser.test.ts",
@@ -199,6 +202,7 @@ const BROWSER_TESTS = [
   "tests/world.head.forehead-collateral.browser.test.ts",
   "tests/world.vince.face-lift.browser.test.ts",
   "tests/world.vince.left-balance.browser.test.ts",
+  "tests/world.vince.cheek-redness.browser.test.ts",
   "tests/world.donnie.laugh-lip-r255.browser.test.ts",
   // tests/world.vince.mouthbox opens a page and draws both tiers (the light's 2ed3193b); listed by the joiner by rule 7,
   // as the lead's B2389 (1) rules for tests/world.donnie.mouthbox.

@@ -650,6 +650,7 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 | sound.voice.E9.03 | 1 | public/audio/opus/voice/E9.03.ogg |
 | sound.voice.E9.04 | 1 | public/audio/opus/voice/E9.04.ogg |
 | sound.voice.E9.05 | 1 | public/audio/opus/voice/E9.05.ogg |
+| sound.voice.F1.01 | 1 | public/audio/opus/voice/F1.01.ogg |
 | sound.voice.F1.02 | 1 | public/audio/opus/voice/F1.02.ogg |
 | sound.voice.F1.03 | 1 | public/audio/opus/voice/F1.03.ogg |
 | sound.voice.F1.04 | 1 | public/audio/opus/voice/F1.04.ogg |
@@ -657,7 +658,6 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 | sound.voice.F1.06 | 1 | public/audio/opus/voice/F1.06.ogg |
 | sound.voice.F1.08 | 1 | public/audio/opus/voice/F1.08.ogg |
 | sound.voice.F1.16 | 1 | public/audio/opus/voice/F1.16.ogg |
-| sound.voice.F1.17 | 1 | public/audio/opus/voice/F1.17.ogg |
 | sound.voice.F1.18 | 1 | public/audio/opus/voice/F1.18.ogg |
 | sound.voice.F1.19 | 1 | public/audio/opus/voice/F1.19.ogg |
 | sound.voice.F1.20 | 1 | public/audio/opus/voice/F1.20.ogg |
@@ -779,5 +779,5 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 
 - sound: tape.load
 - music: none
-- voice: F1.01 F1.07 F1.09 F1.10 F1.11 F1.12 F1.13 F1.14 F1.15 F1.21 F1.28 F1.30 F1.36 F1.37 F1.38 F1.39 F1.40 F1.41 F1.42 F1.43 F1.44 F1.46
+- voice: F1.07 F1.09 F1.10 F1.11 F1.12 F1.13 F1.14 F1.15 F1.17 F1.21 F1.28 F1.30 F1.36 F1.37 F1.38 F1.39 F1.40 F1.41 F1.42 F1.43 F1.44 F1.46
 - mix: mix

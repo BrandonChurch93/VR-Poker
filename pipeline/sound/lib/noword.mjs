@@ -13,7 +13,7 @@
 // pipeline/sound/rest/first.json, committed before the first call, as Job 1's stood in laugh-roads.json.
 import { soundRuns, RUNS_BY, NOTE_MARKS } from "../../../tools/lib/audiochecks.mjs";
 import { isLaughToken } from "./laugh.mjs";
-import { voicedFrames } from "./pitch.mjs";
+import { voicedFrames, PITCH } from "./pitch.mjs";
 
 export const NOWORD9 = {
   rule: "the lead's mails B582 (1) and B591, Dec 5, 2026",
@@ -292,6 +292,8 @@ const stringsOf = (node, place = "", out = []) => {
   if (Array.isArray(node)) node.forEach((x, i) => stringsOf(x, `${place}[${x && typeof x === "object" && x.id ? x.id : i}]`, out));
   else if (node && typeof node === "object") for (const [k, v] of Object.entries(node)) {
     if ((k === "sentAs" || k === "again") && typeof v === "string") out.push({ place: `${place}.${k}`, text: v });
+    // the strings of a call on the lead's word after a row's two (`onTheLeadsWord.strings`; B4638 (3))
+    else if (k === "onTheLeadsWord" && v && Array.isArray(v.strings)) v.strings.forEach((x, i) => typeof x === "string" && out.push({ place: `${place}.${k}.strings[${i}]`, text: x }));
     else stringsOf(v, `${place}.${k}`, out);
   }
   return out;
@@ -309,9 +311,20 @@ export const aloneFaults = (file, takes = [], syllables = []) => {
     const row = (file.rows ?? []).find((r) => r.id === id);
     if (!row) { faults.push(`${id}: named by the rule and no row of the list`); continue; }
     if (!ALONE9.sounds.includes(row.sound)) faults.push(`${id}: (iii) the row does not say whether it is one sound, a run or a hum (\`sound\`)`);
-    for (const which of ["sentAs", "again"]) {
-      const s = row[which];
-      const at = `${id} (${which === "sentAs" ? "the string to send" : "the take again"}, ${JSON.stringify(s ?? null)})`;
+    // B4638 (3), Dec 8, 2026: "a third try, inside the rule as it stands; (iv) is not lifted". A row may carry the
+    // lead's word for calls after its two (`onTheLeadsWord`: { by, stop, strings }); each such string is held to the
+    // same five lines, and the word names its mail and its stop.
+    const W = row.onTheLeadsWord;
+    if (W !== undefined) {
+      if (!W || typeof W.by !== "string" || !W.by.trim()) faults.push(`${id}: the lead's word on the row names no mail (\`by\`)`);
+      // the mail's name goes into the ledger's note of the call: it may not hold what the ledger reads as a mark
+      else if (/;|checks? (not )?passed|failed call|refused|thrown away|cut off/i.test(W.by)) faults.push(`${id}: the lead's word on the row names its mail with the ledger's own marks in it (\`by\`: no semicolon, no "checks passed", no "check not passed")`);
+      if (!W || !(Number(W.stop) > 0)) faults.push(`${id}: the lead's word on the row has no stop (\`stop\`)`);
+      if (!W || !Array.isArray(W.strings) || W.strings.length === 0) faults.push(`${id}: the lead's word on the row has no string (\`strings\`)`);
+    }
+    const onWord = Array.isArray(W?.strings) ? W.strings : [];
+    for (const [label, s] of [["the string to send", row.sentAs], ["the take again", row.again], ...onWord.map((x, i) => [`string ${i + 1} on the lead's word`, x])]) {
+      const at = `${id} (${label}, ${JSON.stringify(s ?? null)})`;
       if (typeof s !== "string" || !s.trim()) { faults.push(`${at}: no string`); continue; }
       const brackets = s.match(/\[[^\]]*\]/g) ?? [];
       const outside = s.replace(/\[[^\]]*\]/g, " ").split(/[^\p{L}]+/u).filter(Boolean);
@@ -425,4 +438,44 @@ export const humLine = ({ notes, bursts, words = [], seconds, rowSeconds = null 
     pass: faults.length === 0,
     detail: `MEASURED on the cut (${Number(seconds).toFixed(3)} s; the row's length ${rowSeconds ? `${Number(rowSeconds).toFixed(2)} s` : "not written"}): ${notes.length} note${notes.length === 1 ? "" : "s"}${notes.length ? ` (${notes.map((x) => `${x.hz} Hz ${x.start.toFixed(2)} to ${x.end.toFixed(2)} s`).join("; ")})` : ""}; ${burstsWords(bursts)}. ${faults.length ? `Not a hum by the rule: ${faults.join("; ")}` : `No line of the rule names it: no word heard, ${n.minNotes} notes or more, no silence over ${n.maxSilenceSeconds} s, the whole inside the row's length`} (${n.rule}). A note is a held pitch as counted; whether it is a tune is UNKNOWN`,
   };
+};
+
+/**
+ * A row the script calls a breath (the lead's mail B4697 (3), Dec 8, 2026, 11:04 PM MT: "no pooled row of Vince
+ * that the script calls a breath reads over 5 pitched frames in 100"). The measure is the pitch tool's own
+ * (lib/pitch.mjs, voicedFrames): of the frames that sound (their loudest sample within the tool's silence line
+ * under the cut's peak), how many have a pitch found. It reads a number; it never says how a cut sounds.
+ */
+export const BREATH9 = {
+  rule: "the lead's mail B4697 (3), Dec 8, 2026, 11:04 PM MT",
+  name: "pitchedShare",
+  maxPitchedIn100: 5,
+  out: "pipeline/sound/rest/out-on-the-leads-word.json",
+};
+/** Does the script call the row a breath? `text`: the row's own text, or for a cue the text of the row it names too. */
+export const scriptCallsABreath = (...texts) => texts.some((t) => /\bbreath\b/i.test(String(t ?? "")));
+/** { sounding, pitched, in100 }: the frames of the cut that sound and those of them with a pitch found. Pure. */
+export const pitchedShare = (mono, rate, n = PITCH) => {
+  let top = 0;
+  for (let i = 0; i < mono.length; i++) top = Math.max(top, Math.abs(mono[i]));
+  if (!(top > 0)) return { sounding: 0, pitched: 0, in100: 0 }; // pure silence: no frame sounds
+  const line = top * 10 ** (-n.silenceDbUnderPeak / 20);
+  const len = Math.round(n.frameSeconds * rate);
+  const hop = Math.round(n.hopSeconds * rate);
+  let sounding = 0;
+  for (let at = 0; at + len <= mono.length; at += hop) {
+    let m = 0;
+    for (let i = 0; i < len; i++) m = Math.max(m, Math.abs(mono[at + i]));
+    if (m >= line) sounding++;
+  }
+  const pitched = voicedFrames(mono, rate, 0, mono.length / rate, n).length;
+  return { sounding, pitched, in100: sounding ? (100 * pitched) / sounding : 0 };
+};
+/** The words of the measure for a record or a list. Never says how the cut sounds. */
+export const pitchedWords = (s, b = BREATH9) =>
+  `${s.pitched} of ${s.sounding} sounding frames have a pitch found (${Math.round(s.in100)} in 100; the bar for a row the script calls a breath is ${b.maxPitchedIn100} in 100, ${b.rule}; MEASURED by ${b.name} of pipeline/sound/lib/noword.mjs on the pitch tool's own frames)`;
+/** The rows the lead took out of the game's list by name (`BREATH9.out`), [] when the file is not there. */
+export const outOnTheLeadsWord = (read) => {
+  const text = read(BREATH9.out);
+  return text ? JSON.parse(text).rows ?? [] : [];
 };

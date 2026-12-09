@@ -781,6 +781,18 @@ export const b3885Guard = (rows, unit, planned, { change = null, sent = null, be
  * its plan. A take cut to one sound at no call has "checks passed" as its row's last word and so is not bought
  * again. Returns { ok, why } or { ok, n, call, stem, note }. Pure.
  */
+/**
+ * The string a call of B4173 sends for a row of the list, by the ledger: the first string for the row's first call,
+ * the second for its take again, and after the row's two the strings of the lead's word on the row, in their order
+ * (`onTheLeadsWord.strings`; B4638 (3)). `miss`: whether the call is asked as a take after a miss. The guard decides
+ * whether the call is made; this only says which string it would be.
+ */
+export const b4173String = (rows, id, row, miss, rule = REST9.b4173) => {
+  const had = rows.filter((r) => isRest9Row(r) && r.row_id === id && (num(r.credits_charged) ?? 0) > 0 && !/failed call|refused|thrown away|cut off/i.test(r.note) && r.note.includes(rule.tag)).length;
+  const more = Array.isArray(row?.onTheLeadsWord?.strings) ? row.onTheLeadsWord.strings : [];
+  if (!miss) return row.sentAs;
+  return had >= rule.calls && more[had - rule.calls] ? more[had - rule.calls] : row.again;
+};
 export const b4173Guard = (rows, unit, planned, { list = null, sent = null, miss = null, rule = REST9.b4173 } = {}) => {
   const R = rule;
   const charged = rest9Charged(rows);
@@ -808,9 +820,24 @@ export const b4173Guard = (rows, unit, planned, { list = null, sent = null, miss
   const good = goodOf(unit.key);
   const mine = mineOf(unit.key);
   if (mine.some((r) => says(r) === "passed")) return no(`${unit.key} has a take of ${R.tag} that passed its checks: it is not bought again (${R.rule}).`);
-  if (mine.length >= R.calls) return no(`${unit.key} has had its take and its take again of ${R.tag}: a third call for a row only with the lead's word (${R.rule}).`);
-  const again = mine.length === 1;
-  if (!again) {
+  // "A third call for a row only with my word" (B4173 (4)). When the word comes it stands on the row itself in the
+  // list (`onTheLeadsWord`: { by, stop, strings }): each string is one call more after the row's two, in their
+  // order, each only after a measured miss of the take before it, each a string of the rule (lib/noword.mjs,
+  // aloneFaults), and none that would carry the whole ledger past the word's own stop. The first such word: the
+  // lead's mail B4638 (3), Dec 8, 2026, for F1.01: "a third try, inside the rule as it stands; (iv) is not lifted:
+  // at most 2 calls, the stop 25,412. ... Only if the check names that take: a second call".
+  const W = row.onTheLeadsWord;
+  const more = Array.isArray(W?.strings) ? W.strings : [];
+  const k = mine.length - R.calls;
+  if (k >= 0 && k >= more.length) return no(`${unit.key} has had its take and its take again of ${R.tag}${more.length ? ` and its ${more.length} on the lead's word (${W.by})` : ""}: a third call for a row only with the lead's word (${R.rule}).`);
+  const again = mine.length >= 1;
+  if (k >= 0) {
+    if (says(mine[mine.length - 1]) !== "not passed") return no(`${unit.key}: a call on the lead's word comes only after a measured miss of the take before it (${W.by}).`);
+    if (typeof miss !== "string" || !miss.trim()) return no(`${unit.key}: a call on the lead's word names the check the take before it missed: --miss "<the check missed>" (${W.by}).`);
+    if (sent !== more[k]) return no(`${unit.key}: call ${mine.length + 1} of the row sends string ${k + 1} of the lead's word (${more[k]}), not ${sent} (${W.by}).`);
+    if (!(Number(W.stop) > 0)) return no(`${unit.key}: the lead's word has no stop written (\`stop\` on the row in the list): no call (${W.by}).`);
+    if (total + planned > W.stop) return no(`${unit.key} is planned at ${planned} credits and the ledger stands at ${total}: the call would carry it to ${total + planned}, past the stop of the lead's word at ${W.stop}. Stop before this call and mail the lead (${W.by}).`);
+  } else if (!again) {
     if (miss !== null) return no(`${unit.key} has no take of ${R.tag} to make again: its first take is asked for with --b4173 alone (${R.rule}).`);
     const before = ids.slice(0, at).find((id) => !mineOf(id).length);
     if (before) return no(`${unit.key}: ${before} goes first, the list's order (${R.rule}).`);
@@ -832,6 +859,7 @@ export const b4173Guard = (rows, unit, planned, { list = null, sent = null, miss
   const T = [...REST_TAKES, ...B3885_TAKES][n - 1];
   if (!T) return no(`${unit.key} has ${good.length} takes in the ledger and no file is named for a take after them: the lead is told (${R.rule}).`);
   const named = again ? String(miss).trim().replace(/checks? (not )?passed/g, "check").replace(/failed call|refused|thrown away|cut off/gi, "").replace(/;/g, ",").replace(/"/g, "'") : "";
-  const what = again ? `the take again of a wordless row bought alone, its first take a miss (${named}), the row's second string` : "a wordless row bought alone by the rule, the row's first string";
-  return { ok: true, charged, sum: charged + planned, n, call: mine.length + 1, stem: T.stem(unit.key), note: `${T.says}: ${what} (sent as ${sent}), the row's voice and model as before, no setting; ${REST9.reason}: call ${mine.length + 1} of at most ${R.calls} of the row on ${R.tag} (3) and (4), under the cap at ${R.budget} on the whole ledger (${R.rule})` };
+  const what = k >= 0 ? `a take on the lead's word after the row's two of a wordless row bought alone, the take before it a miss (${named}), string ${k + 1} of that word` : again ? `the take again of a wordless row bought alone, its first take a miss (${named}), the row's second string` : "a wordless row bought alone by the rule, the row's first string";
+  const calls = k >= 0 ? `call ${mine.length + 1} of the row on ${R.tag}, call ${k + 1} of at most ${more.length} on the lead's word (${W.by}), under its stop at ${W.stop} and under the cap at ${R.budget} on the whole ledger (${R.rule})` : `call ${mine.length + 1} of at most ${R.calls} of the row on ${R.tag} (3) and (4), under the cap at ${R.budget} on the whole ledger (${R.rule})`;
+  return { ok: true, charged, sum: charged + planned, n, call: mine.length + 1, onWord: k >= 0 ? { call: k + 1, of: more.length, stop: W.stop, by: W.by } : null, stem: T.stem(unit.key), note: `${T.says}: ${what} (sent as ${sent}), the row's voice and model as before, no setting; ${REST9.reason}: ${calls}` };
 };

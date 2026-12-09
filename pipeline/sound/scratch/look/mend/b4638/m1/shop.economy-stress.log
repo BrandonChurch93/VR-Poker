@@ -1,0 +1,49 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress
+list read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > the live session, night 1 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 1 night played
+MEASURED the longest total stand, night 1 of the three, seed 1987 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 288 ticks (4.80 s), beer (order_1), pressed on tick 4028, its serve begun on tick 4316; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > the live session, night 2 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 2 nights played
+MEASURED the longest total stand, night 2 of the three, seed 1988 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 0 ticks (0.00 s), lighter (order_1), pressed on tick 954, its serve begun on tick 954; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > the live session, night 3 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 3 nights played
+MEASURED the longest total stand, night 3 of the three, seed 1989 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 288 ticks (4.80 s), tonic (order_1), pressed on tick 884, its serve begun on tick 1172; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > the first of the two runs, night 1 of 3: 7 or more hands
+MEASURED the longest total stand, night 1 of the three, seed 3101 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 288 ticks (4.80 s), beer (order_1), pressed on tick 4136, its serve begun on tick 4424; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > the first of the two runs, night 2 of 3: 7 or more hands
+MEASURED the longest total stand, night 2 of the three, seed 3102 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 287 ticks (4.78 s), clippers (order_5), pressed on tick 34605, its serve begun on tick 34892; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > plays the first of two independent 3-night, 21+ hand runs of the same event stream
+MEASURED the longest total stand, night 3 of the three, seed 3103 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 287 ticks (4.78 s), firecrackers (order_5), pressed on tick 36669, its serve begun on tick 36956; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > the second of the two runs, night 1 of 3: the same night as the first run's, deeply equal
+MEASURED the longest total stand, night 1 of the three, seed 3101 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 288 ticks (4.80 s), beer (order_1), pressed on tick 4136, its serve begun on tick 4424; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > the second of the two runs, night 2 of 3: the same night as the first run's, deeply equal
+MEASURED the longest total stand, night 2 of the three, seed 3102 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 287 ticks (4.78 s), clippers (order_5), pressed on tick 34605, its serve begun on tick 34892; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > achieves bit-exact determinism across two independent 3-night, 21+ hand runs of the same event stream
+MEASURED the longest total stand, night 3 of the three, seed 3103 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 287 ticks (4.78 s), firecrackers (order_5), pressed on tick 36669, its serve begun on tick 36956; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+ ✓ |unit| tests/shop.economy-stress.test.ts (12 tests) 84754ms
+     ✓ the live session, night 1 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 1 night played  10741ms
+     ✓ the live session, night 2 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 2 nights played  9823ms
+     ✓ the live session, night 3 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 3 nights played  9395ms
+     ✓ the first of the two runs, night 1 of 3: 7 or more hands  9791ms
+     ✓ the first of the two runs, night 2 of 3: 7 or more hands  8734ms
+     ✓ plays the first of two independent 3-night, 21+ hand runs of the same event stream  9122ms
+     ✓ the second of the two runs, night 1 of 3: the same night as the first run's, deeply equal  9198ms
+     ✓ the second of the two runs, night 2 of 3: the same night as the first run's, deeply equal  8644ms
+     ✓ achieves bit-exact determinism across two independent 3-night, 21+ hand runs of the same event stream  9023ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  04:54:47
+   Duration  87.84s (transform 2.29s, setup 0ms, import 2.85s, tests 84.75s, environment 0ms)
+

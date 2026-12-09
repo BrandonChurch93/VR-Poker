@@ -1,0 +1,28 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/sound.laughpool.test.ts (3 tests | 1 failed) 3612ms
+     ✓ the pool the game chooses from holds only rows with a file in the list of files; the rows left out have none, by their own name or by a cue's 37ms
+     ✓ asked for a row six times, a man starts only rows that have a file; with the files of all his rows but one taken away he starts that one alone  2509ms
+     × each row of Vince's pool that the script calls a breath reads 5 pitched frames in 100 or fewer on its cut 1063ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.laughpool.test.ts > no pooled row of Vince that the script calls a breath is a pitched sound by the pitch tool (the lead's B4697 (3)) > each row of Vince's pool that the script calls a breath reads 5 pitched frames in 100 or fewer on its cut
+AssertionError: F1.17: 54 of 149 sounding frames have a pitch found, in 100: expected 36.241610738255034 to be less than or equal to 5
+ ❯ tests/sound.laughpool.test.ts:162:118
+    160|       const share = pitchedShare(cut.mono, cut.rate);
+    161|       expect(share.sounding, `${id}: frames that sound`).toBeGreaterTh…
+    162|       expect(share.in100, `${id}: ${share.pitched} of ${share.sounding…
+       |                                                                                                                      ^
+    163|     }
+    164|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  06:10:26
+   Duration  5.97s (transform 1.66s, setup 0ms, import 2.17s, tests 3.61s, environment 0ms)
+

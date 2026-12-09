@@ -2,15 +2,15 @@
  "id": "F1.17",
  "man": "Vince",
  "route": "pulses",
- "silent": false,
- "seconds": 0.87,
- "frames": 53,
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
  "timing": {
-  "from": "pulses",
+  "from": "silent",
   "checked": false,
   "field": null,
-  "file": "public/audio/opus/voice/F1.17.json",
-  "sha": "06d45b3c86b90473"
+  "file": null,
+  "sha": null
  },
  "lead": {
   "seconds": 0,
@@ -27,7 +27,7 @@
    "sound": "sigh",
    "size": 0.5,
    "from": 1,
-   "to": 51,
+   "to": 71,
    "pulses": 1
   }
  ],
@@ -41,6 +41,5 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1,
- "sound": "audio/voice/cuts/F1.17.wav"
+ "rules": 1
 }

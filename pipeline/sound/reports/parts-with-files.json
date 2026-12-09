@@ -4813,6 +4813,13 @@
    ]
   },
   {
+   "part": "sound.voice.F1.01",
+   "files": [
+    "public/audio/opus/voice/F1.01.ogg",
+    "public/audio/mp3/voice/F1.01.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.F1.02",
    "files": [
     "public/audio/opus/voice/F1.02.ogg",
@@ -4859,13 +4866,6 @@
    "files": [
     "public/audio/opus/voice/F1.16.ogg",
     "public/audio/mp3/voice/F1.16.mp3"
-   ]
-  },
-  {
-   "part": "sound.voice.F1.17",
-   "files": [
-    "public/audio/opus/voice/F1.17.ogg",
-    "public/audio/mp3/voice/F1.17.mp3"
    ]
   },
   {
