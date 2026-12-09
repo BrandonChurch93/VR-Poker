@@ -1,0 +1,22 @@
+the loop in its own order: 81 welded points (the skin's open edge round the mouth, each point with two neighbours; 75 of them carry a point of the piece at rest; closed True)
+loop points with no piece point at rest: 6 of 81 at loop places [30, 31, 32, 33, 34, 35]
+ loop place 30: fitted index 2227 (welded with [np.int64(2227)]), raw index 2227; raw rest [-36.15, -91.01, 17.78], fitted rest [-36.15, -91.01, 17.78], moved by the fit 0.000 mm [0.0, 0.0, 0.0]; nearest piece point 12492 at [-35.43, -91.45, 17.56], 0.874 mm away [0.719, -0.443, -0.225]; nearest piece point to the RAW place 0.874 mm; shapes in which the two part most: [('mouthClose', 18.035), ('noseSneerRight', 11.734), ('cheekPuff', 7.675)]
+ loop place 31: fitted index 2111 (welded with [np.int64(2111)]), raw index 2111; raw rest [-36.48, -91.23, 17.26], fitted rest [-36.48, -91.23, 17.26], moved by the fit 0.000 mm [0.0, 0.0, 0.0]; nearest piece point 12492 at [-35.43, -91.45, 17.56], 1.119 mm away [1.057, -0.215, 0.298]; nearest piece point to the RAW place 1.119 mm; shapes in which the two part most: [('mouthClose', 16.847), ('noseSneerRight', 9.081), ('mouthRight', 7.566)]
+ loop place 32: fitted index 2158 (welded with [np.int64(2158), np.int64(8150), np.int64(8504)]), raw index 2158; raw rest [-35.86, -91.28, 17.57], fitted rest [-35.86, -91.28, 17.57], moved by the fit 0.000 mm [0.0, 0.0, 0.0]; nearest piece point 12492 at [-35.43, -91.45, 17.56], 0.465 mm away [0.434, -0.168, -0.012]; nearest piece point to the RAW place 0.465 mm; shapes in which the two part most: [('mouthClose', 13.987), ('mouthLeft', 5.474), ('viseme_O', 5.343)]
+ loop place 33: fitted index 7689 (welded with [np.int64(7689), np.int64(8152), np.int64(8486)]), raw index 7689; raw rest [-35.86, -91.28, 17.58], fitted rest [-35.86, -91.28, 17.58], moved by the fit 0.000 mm [0.0, 0.0, 0.0]; nearest piece point 12492 at [-35.43, -91.45, 17.56], 0.463 mm away [0.431, -0.169, -0.018]; nearest piece point to the RAW place 0.463 mm; shapes in which the two part most: [('mouthClose', 13.814), ('viseme_O', 4.841), ('cheekPuff', 4.426)]
+ loop place 34: fitted index 7688 (welded with [np.int64(7688)]), raw index 7688; raw rest [-35.21, -91.82, 17.15], fitted rest [-35.21, -91.82, 17.15], moved by the fit 0.000 mm [0.0, 0.0, 0.0]; nearest piece point 12492 at [-35.43, -91.45, 17.56], 0.591 mm away [-0.211, 0.367, 0.412]; nearest piece point to the RAW place 0.591 mm; shapes in which the two part most: [('mouthClose', 10.666), ('mouthLeft', 6.25), ('mouthRight', 5.588)]
+ loop place 35: fitted index 1846 (welded with [np.int64(1846), np.int64(7687), np.int64(8485)]), raw index 1846; raw rest [-36.38, -91.55, 16.89], fitted rest [-36.38, -91.55, 16.89], moved by the fit 0.000 mm [0.0, 0.0, 0.0]; nearest piece point 12492 at [-35.43, -91.45, 17.56], 1.169 mm away [0.953, 0.101, 0.668]; nearest piece point to the RAW place 1.169 mm; shapes in which the two part most: [('mouthClose', 15.441), ('cheekPuff', 5.351), ('noseSneerRight', 5.174)]
+the loop round them (place, x, y at rest fitted, moved by the fit mm, piece point within 0.001 mm):
+  27: x -33.41 y -91.36 z 19.83 moved 0.836 piece at 0.000
+  28: x -34.46 y -90.73 z 19.89 moved 0.697 piece at 0.000
+  29: x -35.19 y -90.37 z 19.11 moved 0.000 piece at 0.000
+  30: x -36.15 y -91.01 z 17.78 moved 0.000 piece at 0.874
+  31: x -36.48 y -91.23 z 17.26 moved 0.000 piece at 1.119
+  32: x -35.86 y -91.28 z 17.57 moved 0.000 piece at 0.465
+  33: x -35.86 y -91.28 z 17.58 moved 0.000 piece at 0.463
+  34: x -35.21 y -91.82 z 17.15 moved 0.000 piece at 0.591
+  35: x -36.38 y -91.55 z 16.89 moved 0.000 piece at 1.169
+  36: x -35.43 y -91.45 z 17.56 moved 0.000 piece at 0.000
+  37: x -33.86 y -90.70 z 17.98 moved 0.954 piece at 0.000
+  38: x -32.62 y -90.56 z 18.82 moved 0.907 piece at 0.000
+piece points within 4 mm of the six's middle [-35.99, -91.36, 17.37]: 14; of them on a skin point (0.001 mm): 6; the others' distance to the nearest skin point: [1.082, 1.199, 1.203, 1.235, 1.39, 1.504, 1.723, 2.573]

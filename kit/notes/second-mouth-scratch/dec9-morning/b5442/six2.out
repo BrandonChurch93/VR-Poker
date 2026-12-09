@@ -1,0 +1,8 @@
+1b847a62
+fs1e.film.glb: points 12499, of the head's own UV 11731, others 768; the skin's loop round the mouth 81 points; carrying a point of the piece at rest 75; loop edges 81, of them open in the whole mesh (one triangle only) 7
+  the open edges' places on the loop [71, 72, 73, 74, 75, 76, 77]; their length together 6.45 mm; x -36.48 to -35.21, y -91.82 to -91.01
+  loop places with no piece point: [72, 73, 74, 75, 76, 77]; head points [1846, 7688, 7689, 2158, 2111, 2227]
+  open edges of the whole mesh: 214; inside the mouth's box: 59; of those within 3 mm of the six's middle (-35.99, -91.36, 17.37): 14
+db9ba1f1
+tip.film.glb: points 12499, of the head's own UV 11731, others 768; the skin's loop round the mouth 81 points; carrying a point of the piece at rest 81; loop edges 81, of them open in the whole mesh (one triangle only) 0
+  open edges of the whole mesh: 200; inside the mouth's box: 44; of those within 3 mm of the six's middle (-35.99, -91.36, 17.37): 0
