@@ -1,11 +1,14 @@
-# THE FLARE'S HAZE: THE BARS, AS WORDS, BEFORE ANY BUILD
+# THE FLARE'S HAZE AND GLARE OVER THE FAR WALL: THE BARS, AS WORDS, BEFORE ANY BUILD
 
-The lead's B5269 (4), 12:39 PM MT, Dec 9, 2026: "After the print's four reads, the bars as words for ONE trial on the
-haze sheets alone, pushed before any build: cloth over wall at least 4 on (2)'s baseline on both tiers, the ceiling
-said beside it, rows (b) and (d) as they stand, and what the player sees of the smoke near the stick kept (your words
-for that, with a number)."
+FIRST LINE (the lead's B5294 (3)): THE SHOP'S OWN MEANS REACH 4 ON ROUGH. By forecast (draws by a tool, numbers of
+the two shapes changed in the page, no src line changed): the haze's colour at a quarter with the glare at half its
+width reads 5.95 on rough; the haze and the glare both out 5.54 rough and 5.65 film; both shapes out 9.91 and
+10.16. No ruling on the light's share (3.62 of baked level on the bare wall) is asked for.
 
-Written 1:08 PM MT, Dec 9, 2026, by the clock. Nothing is built. No line of src is changed by this file.
+Written again 1:41 PM MT, Dec 9, 2026, by the clock, after the lead's B5294 (3) (1:14 PM MT) and B5305 (5)
+(1:22 PM MT). The first writing (1:08 PM MT, bars H1 to H7, a trial on the haze sheets alone) is struck by this one:
+its own table said the haze alone, thinned or left out, does not reach 4. Nothing is built. No line of src is
+changed by this file.
 
 ## What is measured, and where
 
@@ -13,67 +16,113 @@ The take gag.use.flare.strike, seed 1987, tick 950 (frame 475), 1360 by 765, the
 picture of tests/shop.flareglow.browser.test.ts. Lum is 0.2126 R + 0.7152 G + 0.0722 B of the still's 8-bit px.
 
 - THE DRAW WITH NO FLARE (B5269 (2)): the same tick with shop.flare.glare, shop.flare.pieces, world.light.flare AND
-  the light's baked flare level (the uniform uFlareLevel of the room's baked materials, 1.558 at this tick) all out.
-  A film still renders the scene 16 times and the room sets the level again before each: it is out only when it is
-  set to 0 before EVERY render (the tool counts its sets: 16).
+  the light's baked flare level (uFlareLevel of the room's baked materials, 1.558 at this tick) all out. A film
+  still renders the scene 16 times and the room sets the level again before each: the tool sets it to 0 before
+  EVERY render and counts its sets (16). The light is put out by giving it no layer; MEASURED on rough at 1:37 PM
+  MT (farwall2d.mjs, draw L): the same draw with the light's intensity ALSO set to 0 before every render reads the
+  same on all four boxes, 0.00 apart (asked because the light's builder read 0.10 between the two on the wall).
 - THE FAR WALL: the box (850,120)-(1050,260), 28,341 px. THE CEILING: the box (480,10)-(880,80), 28,471 px.
 - THE CLOTH: the ring 25 to 55 px about the burning end (830,555), cloth px alone, as row (c) finds them (4,696 px
   rough, 4,689 film).
-- OVER THE STICK: the box 40 px to either side of the burning end and from 20 to 220 px above it,
-  (790,335)-(870,535), 16,281 px.
+- THE STICK'S BOX: 40 px to either side of the burning end and from 20 to 220 px above it, (790,335)-(870,535),
+  16,281 px.
 - A RISE is the mean Lum of the picture less the mean Lum of the draw with no flare, over the same px.
+- THE TWO SHAPES: THE HAZE is the 7 thin sheets of shop.flare.pieces (src/shop/flare3d.ts lines 321 to 335:
+  HAZE.sheets 7, each 2.6 m across, facing the eye, from 1.25 to 2.3 m up, FLARE_LOOK.hazeAlpha 0.075, coloured by
+  the flare's level). THE GLARE is shop.flare.glare (lines 133 to 141, 263: one soft round spot 3.2 m across at
+  the burning end, added to the picture, FLARE_LOOK.glareM 3.2 and glareAlpha 0.2, drawn with no depth test). The
+  29 puffs, the pool, the glow, the core and the sparks are the other 44 pieces of shop.flare.pieces.
 
-## Today (MEASURED, `node kit/notes/shop/scratch/fg/farwall2b.mjs b45d9627`, 12:56 PM to 1:05 PM MT, Dec 9; text in scratch/fg/farwall2b.b45d9627.txt; the glare's and the both-shapes' lines from farwall2.mjs, rough alone)
+## Today and the forecasts (MEASURED: `node kit/notes/shop/scratch/fg/farwall2b.mjs b45d9627`, 12:56 to 1:05 PM MT; `node kit/notes/shop/scratch/fg/farwall2c.mjs 1f94f31c`, 1:20 to 1:36 PM MT; `node kit/notes/shop/scratch/fg/farwall2d.mjs 1f94f31c rough`, 1:36 to 1:37 PM MT; Dec 9; the texts beside the tools. The src of b45d9627 and 1f94f31c is the same in every file the picture draws.)
 
-| the picture | wall, rough (film) | ceiling | cloth | over the stick | cloth over wall |
-|---|---|---|---|---|---|
-| as drawn | +34.73 (+34.94) | +22.35 (+22.31) | +54.50 (+55.06) | +54.87 (+55.17) | 1.57 (1.58) |
-| the 7 haze sheets at half their alpha | +26.57 (+26.72) | +18.34 (+18.28) | +52.34 (+52.97) | +45.43 (+45.70) | 1.97 (1.98) |
-| the 7 haze sheets at a quarter of their alpha | +21.66 (+21.78) | +15.95 (+15.88) | +51.18 (+51.85) | +39.82 (+40.05) | 2.36 (2.38) |
-| the 7 haze sheets out | +16.00 (+16.07) | +13.16 (+13.08) | +49.98 (+50.70) | +33.37 (+33.55) | 3.12 (3.15) |
-| the 29 puffs out | +32.52 (+32.75) | +18.18 (+18.16) | +54.38 (+54.91) | +47.87 (+48.23) | 1.67 (1.68) |
-| the glare out (rough alone) | +28.12 | +19.47 | +47.76 | +42.66 | 1.70 |
-| the haze and the glare out (rough alone) | +7.66 | +9.47 | +42.46 | +18.95 | 5.54 |
-| both shapes out (rough alone) | +3.72 | +1.74 | +36.85 | +6.22 | 9.91 |
+Each cell is rough (film). "film to come" is a draw that runs as this is written.
 
-Px of the whole frame (1,040,400) whose Lum the haze moves by 2 levels or more (as drawn against the haze out):
-881,562 rough, 889,621 film (0.847, 0.855). In the box over the stick: 15,373 and 15,374 of 16,281. Px the 29 puffs
-move by 2 levels or more: 39,327 rough, 39,494 film in the whole frame; 5,539 and 5,603 in the box over the stick.
+| the picture | the far wall | the ceiling | the cloth | the stick's box | cloth over wall | R over 240 in the cloth ring |
+|---|---|---|---|---|---|---|
+| AS DRAWN TODAY | +34.73 (+34.94) | +22.35 (+22.31) | +54.50 (+55.06) | +54.87 (+55.17) | 1.57 (1.58) | 2,673 of 4,696 (2,881 of 4,689) |
+| THE HAZE ALONE CHANGED | | | | | | |
+| the haze at half its alpha | +26.57 (+26.72) | +18.34 (+18.28) | +52.34 (+52.97) | +45.43 (+45.70) | 1.97 (1.98) | |
+| the haze at a quarter of its alpha | +21.66 (+21.78) | +15.95 (+15.88) | +51.18 (+51.85) | +39.82 (+40.05) | 2.36 (2.38) | |
+| the haze out | +16.00 (+16.07) | +13.16 (+13.08) | +49.98 (+50.70) | +33.37 (+33.55) | 3.12 (3.15) | |
+| the haze's colour at a quarter, its alpha kept | +14.68 (+14.81) | +13.12 (+13.06) | +47.70 (+48.37) | +35.64 (+35.89) | 3.25 (3.27) | 2,633 (2,838) |
+| the haze's colour at an eighth, its alpha kept | +10.62 (film to come) | +11.32 | +46.48 | +31.74 | 4.38 | 2,627 |
+| the haze's colour at nothing (black smoke), its alpha kept | +6.26 (+6.35) | +9.44 (+9.37) | +45.22 (+45.94) | +27.57 (+27.78) | 7.23 (7.23) | 2,615 (2,827) |
+| THE GLARE ALONE CHANGED | | | | | | |
+| the glare at half its width (1.6 m) | +29.59 (film to come) | +19.47 | +54.42 | +53.64 | 1.84 | 2,662 |
+| the glare at a quarter of its width (0.8 m) | +28.12 (+28.33) | +19.47 (+19.43) | +54.14 (+54.71) | +49.64 (+49.95) | 1.93 (1.93) | 2,646 (2,850) |
+| the glare out | +28.12 (+28.33) | +19.47 (+19.43) | +47.76 (+48.67) | +42.66 (+43.03) | 1.70 (1.72) | 2,252 (2,518) |
+| BOTH CHANGED | | | | | | |
+| the haze's colour at a quarter and the glare at half its width | +8.01 (film to come) | +9.50 | +47.61 | +34.17 | 5.95 | 2,629 |
+| the haze's colour at an eighth and the glare at half its width | +3.66 (film to come) | +7.56 | +46.38 | +30.23 | 12.66 | 2,620 |
+| the haze's colour at a quarter and the glare at a quarter of its width | +6.05 (+6.17) | +9.50 (+9.45) | +47.29 (+47.99) | +29.43 (+29.69) | 7.81 (7.78) | 2,606 (2,812) |
+| the haze's colour at a quarter and the glare out | +6.05 (+6.17) | +9.50 (+9.45) | +39.92 (+40.97) | +21.12 (+21.45) | 6.59 (6.65) | 2,208 (2,463) |
+| the haze out and the glare at a quarter of its width | +7.66 (+7.71) | +9.47 (+9.40) | +49.58 (+50.32) | +27.21 (+27.40) | 6.47 (6.53) | 2,656 (2,863) |
+| the haze and the glare out | +7.66 (+7.71) | +9.47 (+9.40) | +42.46 (+43.59) | +18.95 (+19.23) | 5.54 (5.65) | 2,311 (2,561) |
+| both shapes out (the light and the baked level kept) | +3.72 (+3.77) | +1.74 (+1.72) | +36.85 (+38.31) | +6.22 (+6.53) | 9.91 (10.16) | 1,709 (1,829) |
+| the 29 puffs out (for the stick's box) | +32.52 (+32.75) | +18.18 (+18.16) | +54.38 (+54.91) | +47.87 (+48.23) | 1.67 (1.68) | |
 
-SAID PLAINLY: with the haze wholly out the cloth rises 3.12 times as much as the far wall on rough and 3.15 on
-film. A trial that only thins the haze, or takes it away, does not reach 4. To reach 4 on the haze sheets alone
-the haze must stop adding light to the far wall and more: with the cloth at 49.98 (50.70) the wall may rise 12.49
-(12.67) at the most, 3.51 (3.40) under what the picture has with no haze at all. Only a haze that DIMS the far wall
-by that much (smoke between the seat and the wall, darker than the wall behind it) does it; the glare carries 6.60
-of the wall's rise on rough and is not the haze's.
+SAID PLAINLY (STATED from the table, rough): of the far wall's +34.73 the haze's own light is about 29.4, the
+haze's shade on the wall behind it about 9.0 the other way, the glare 6.6 to 8.6, and what is left with both out
+is 7.66 (the light on the wall, the baked level 3.62, and the other 44 pieces). THE HAZE ALONE reaches 4 only as
+dark smoke: at a quarter of its colour 3.25, at an eighth 4.38, and there the stick's box (+31.74) is under the
+picture's with no haze at all (+33.37). THE GLARE ALONE does not reach 4 at any width (1.70 with it out). BOTH:
+the haze's colour at a quarter with the glare at half its width reads 5.95 and keeps the stick's box at +34.17,
+over the +33.37 of no haze. At half its width the glare still lays 1.47 on the far wall's box; at a quarter, none.
+The glare moves 0.84 of the frame's px by 2 levels or more when it is left out (875,816 of 1,040,400, rough).
+
+## Which shapes the ONE trial changes
+
+BOTH: the haze's colour and the glare's width, and nothing else. DEFAULT, the shop's, for the lead to strike:
+the haze's colour at a quarter of today's with its alpha kept (the smoke is still there to dim what is behind it;
+it stops lighting the room), and the glare 1.6 m across for 3.2 m (it keeps the stick's box and the cloth ring and
+leaves the far wall but for 1.47). Two numbers of src/shop/flare3d.ts, FLARE_LOOK: the haze sheets' colour and
+glareM. Forecast beside each bar below.
+
+Not chosen, and why (STATED): the haze alone (to reach 4 it must be at an eighth of its colour or darker, and the
+stick's box then falls under its floor); the glare alone (never 4); the haze left out (the kit's "Red light and
+smoke fill the room", kit/13-SHOP.md line 76, and H5 below).
 
 ## The bars
 
-- H1. CLOTH OVER WALL (the lead's number). The cloth's rise is at least 4 times the far wall's rise, on the draw
-  with no flare above, on both tiers. Today 1.57 and 1.58. A wall that does not rise (0.005 or less) meets it.
-- H2. THE CEILING IS SAID. The ceiling's rise is printed beside H1 on both tiers, before and after. No bar.
+- H1. CLOTH OVER WALL (the lead's number, B5253, B5269 (4)). The cloth's rise is at least 4 times the far wall's
+  rise on the draw with no flare above, on both tiers. Today 1.57 and 1.58. FORECAST for the default: 5.95 rough;
+  film to come (film has read within 0.11 of rough on every line above).
+- H2. THE CEILING IS SAID beside H1 on both tiers, before and after. No bar. Today +22.35 and +22.31. FORECAST
+  +9.50 rough.
 - H3. ROWS (b) AND (d) of tests/shop.flareglow.browser.test.ts AS THEY STAND: no number and no word of either
-  changes, and each is green on the trial's commit as it is today. Row (c) is the light's (B5269 (3)): printed,
-  not asked of the trial.
-- H4. THE HAZE ALONE. With the 7 haze sheets left out, the trial's picture is today's picture with the haze left
-  out, px for px, on both tiers: 0 px of 1,040,400 differ. The puffs, the pool, the glow, the core, the sparks,
-  the glare and the light are not touched.
-- H5. THE SMOKE NEAR THE STICK IS KEPT (the shop's words and numbers, the lead's to strike). What the player sees
-  of the smoke near the stick is the plume: the puffs that leave the burning end and rise. Two numbers, both in
-  the box over the stick:
+  changes, and each is green on the trial's commit as it is today. Row (c) is the light's (B5269 (3)): its count
+  is printed, not asked of the trial (today 2,673 and 2,881; FORECAST 2,629 rough).
+- H4. WHAT MUST NOT CHANGE, 1: THE GLOW ON THE FELT AND THE RIM. With the haze sheets and the glare left out of
+  both, the trial's picture is today's picture px for px, on both tiers: 0 px of 1,040,400 differ. So the pool,
+  the glow, the core, the sparks, the 29 puffs, world.light.flare and the baked level are not touched, and what
+  the flare's sheets read of the glow on the felt and on the rim under those two shapes is the same. What the two
+  shapes lay OVER the cloth ring does change, and is said: the ring's rise today +54.50 and +55.06; FORECAST
+  +47.61 rough (the haze's own light on the cloth, 6.8, goes; the glare at half keeps all but 0.08). UNKNOWN: the
+  numbers of the light's own sheets; they are his, and his read of the trial's stills is asked before any naming.
+- H5. WHAT MUST NOT CHANGE, 2: THE STICK'S BOX (what the player sees of the smoke near the stick: the plume, the
+  puffs that leave the burning end and rise). Two numbers, both in the box (790,335)-(870,535):
   (a) the px the 29 puffs move by 2 levels or more (the trial's picture against the same with the puffs out) are
       no fewer than today's: 5,539 rough, 5,603 film;
-  (b) the box's rise is no less than the picture's with no haze at all: +33.37 rough, +33.55 film (today +54.87
-      and +55.17, of which the haze is 21.50 and 21.62). The haze may stop lighting the box; it may not darken it.
-- H6. THE SMOKE STILL FILLS THE ROOM (kit/13-SHOP.md, the flare: "Red light and smoke fill the room"). The px of
-  the whole frame the haze moves by 2 levels or more are printed, before and after (today 0.847 and 0.855 of the
-  frame). DEFAULT, the shop's: at least half of the frame's px, on both tiers; a haze that is no longer seen
-  meets H1 by leaving and is not the kit's.
-- H7. NOTHING ELSE MOVES. A frame of the same take before the strike (tick 60) is the same px for px, both tiers;
-  the shop's own group is whole; the drawer's draws and the pieces' count (51 in one shape) do not rise.
+  (b) the box's rise is no less than today's picture's with no haze at all: +33.37 rough, +33.55 film. The haze
+      may stop lighting the box; the trial may not darken it under that. Today +54.87 and +55.17. FORECAST +34.17
+      rough, 0.80 over the floor.
+- H6. WHAT MUST NOT CHANGE, 3: 0 PX WITH NO FLARE. A frame of the same take before the strike (tick 60) and a
+  frame of a night with the lamp put out by its chain and no flare struck are the same px for px as today's, on
+  both tiers: 0 px differ. The trial draws nothing when no flare burns.
+- H7. THE SMOKE IS STILL IN THE ROOM (kit/13-SHOP.md line 76). The px of the whole frame the haze moves by 2
+  levels or more (the trial's picture against the same with the haze out) are printed, before and after (today
+  881,562 rough and 889,621 film, 0.847 and 0.855 of the frame). NO BAR IS OFFERED YET: by the sums above a haze
+  at a quarter of its colour moves the far wall by about 1.6 Lum (its light 7.4 less its shade 9.0), under 2
+  levels, so the first writing's default of half the frame is forecast NOT to hold on the default trial; the count
+  is being drawn (farwall2d.mjs, draw f against draw n) and is mailed with the film numbers. If the lead wants
+  the smoke seen over the far wall, the darker haze (an eighth: the wall about 5.3 under the picture with no haze)
+  does it and breaks H5 (b) by 3.1; the two pull against each other and the lead rules which holds.
+- H8. NOTHING ELSE MOVES. The shop's own group is whole; the drawer's draws and the pieces' count (51 in one
+  shape, 1 glare) do not rise; no row of another builder changes.
 
 ## The order
 
-ONE trial, on the haze sheets alone, not offered. Rows for H1, H3, H4, H5, H6 written and SEEN FAILING (H1) or SEEN
-HOLDING on today's picture (H3 to H6) before the build. Stills from the seat on both tiers, before and after, and
-one sheet laid by lot, its key to the lead alone. The headset: UNKNOWN.
+ONE trial, on the two numbers, not offered. Rows for H1 (SEEN FAILING on today's picture), and for H3 to H6 and H8
+(SEEN HOLDING on today's picture, and H4 seen failing on a scratch change of the pool's alpha so that the row is
+known to bite) before the build. Stills from the seat on both tiers, before and after, and one sheet laid by lot,
+its key to the lead alone. The headset: UNKNOWN.

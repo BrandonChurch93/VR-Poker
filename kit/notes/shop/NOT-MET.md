@@ -69,7 +69,55 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   a still of 16 renders, the room set it again before each, and its film lines are NOT TO BE USED; and its draws
   "haze at half" and "at a quarter" scaled the colour with the alpha on both tiers, NOT TO BE USED. farwall2b.mjs
   sets the level before every render (and counts 16) and scales the alpha alone.
-  THE BARS for one trial on the haze sheets alone (B5269 (4)): kit/notes/shop/FLARE-HAZE-BARS.md. No build.
+  THE BARS, written again 1:41 PM MT, Dec 9, after B5294 (3) (one trial on the haze's colour and the glare's width;
+  what must not change): kit/notes/shop/FLARE-HAZE-BARS.md. No build. THE FORECASTS (MEASURED,
+  `node kit/notes/shop/scratch/fg/farwall2c.mjs 1f94f31c`, 1:20 to 1:36 PM MT, and farwall2d.mjs, 1:36 PM on;
+  numbers of the two shapes changed in the page, no src line): rough (film): the glare out 1.70 (1.72); the haze
+  and the glare out 5.54 (5.65); both shapes out 9.91 (10.16); the haze's colour at a quarter, alpha kept, 3.25
+  (3.27); at an eighth 4.38 rough; at nothing 7.23 (7.23); the haze's colour at a quarter with the glare at half
+  its width 5.95 rough, with the glare at a quarter 7.81 (7.78). The shop's own means reach 4.
+  THE BASELINE CHECKED (farwall2d.mjs, draw L, rough, 1:37 PM MT): the draw with no flare with the light's intensity
+  also set to 0 before every render reads 0.00 from the draw that gives the light no layer, on all four boxes.
+- THE SNAP'S FRAME WOULD BE OVER budgets.rough WITH THE LENS'S DRAW IN IT (B5282 (4), B5305 (3); a forecast, the
+  picture is not built). MEASURED (`node kit/notes/shop/scratch/fg/framecount.mjs 1f94f31c`, 1:07 to 1:19 PM MT,
+  Dec 9; night.later, seed 1987, 1360 by 765, "eyes"; the camera bought on tick 30, snapped on tick 600; text in
+  scratch/fg/framecount.1f94f31c.txt), a still's own draws and triangles (`renderer.info.render`):
+  ROUGH (1 render a still): plain, nothing bought 81 draws and 178,962 triangles; the camera served, at rest 83
+  and 179,458; THE SNAP'S FRAME (tick 600, no row yet) 83 and 179,458; THE FRAME AFTER (tick 602, 1 row, 1 print
+  thing) 85 and 179,482; the same at ticks 604, 720 and 900.
+  FILM (16 renders a still; the sums over 16, and a render): plain 4,673 and 27,437,474 (292.1 and 1,714,842 a
+  render); the camera served 4,897 and 27,445,410 (306.1 and 1,715,338); the snap's frame the same; the frame
+  after 4,977 and 27,446,370 (311.1 and 1,715,398); the same at ticks 604, 720 and 900.
+  THE LENS'S DRAW through the camera thing's own lens (from 0.2100 0.8016 0.1570, 512 by 512 8-bit, 45 degrees,
+  near 0.05 m, nothing hidden, the shadows not drawn again): ROUGH 43 draws and 105,498 triangles, ms of 5 to
+  after 1 px read back 3586.60 762.00 766.00 744.60 761.10, the middle 762.00; FILM 78 draws and 717,599
+  triangles, ms 5777.60 1020.00 986.40 1004.50 1024.80, the middle 1020.00. This machine draws by software; THE
+  HEADSET'S MS ARE UNKNOWN and no headset number is said from here.
+  SO, ROUGH: the snap's frame with one lens's draw in it would be 83 + 43 = 126 DRAWS AND 179,458 + 105,498 =
+  284,956 TRIANGLES AGAINST budgets.rough 100 AND 200,000: OVER BOTH, BY 26 AND 84,956, ON THAT ONE FRAME. The
+  frames after it stay inside (85 and 179,482 with one print; each pictured print would add 1 draw and 2
+  triangles, 6 at the most). Film has no live budget (config budgets.film: "no live budget; drawn frame by
+  frame"). The frame's own count is not the shop's to mend (B5282 (4)).
+  BY LEAVING OUT (MEASURED, `node kit/notes/shop/scratch/fg/snapcost.mjs 1f94f31c rough`, 1:37 to 1:39 PM MT; the
+  lens's draw with one group of shapes alone each time; the groups sum to the whole, 43 and 105,498): the head in
+  view 11,709 triangles, the player's left hand 10,120, his right 9,644, Donnie's body 6,964, the walls 6,714,
+  the beads 6,250, Vince's body 4,956, the crates 4,368, the kegs 3,864, Vince's jacket 3,508, the stacks 3,360,
+  the glasses 3,168, the peanut bowls 2,688, Sal's body 2,646, the floor 2,570, and 28 smaller. With the shadows
+  drawn again the lens's draw is 51 and 132,208: not drawing them again saves 8 draws and 26,710 triangles and is
+  already in the 43. The snap's frame has 17 draws and 20,542 triangles left under the budget; the room's own
+  five largest shapes (walls, beads, crates, kegs, floor) are 23,766 by themselves. NO LEAVING-OUT THAT STILL SHOWS
+  THE ROOM PUTS THE SNAP'S FRAME INSIDE 100 AND 200,000. The one means found that keeps every frame inside is the
+  lens's draw in parts over 6 frames or more (105,498 over 20,542 is 5.14), which is not P1's one draw of one
+  world. The bars as words for what the snap's frame may cost: kit/notes/shop/PRINT-PICTURE-BARS.md, P14. No
+  picture is built before the lead rules on them.
+- P9's 0.2 MS CANNOT BE TOLD ON THIS MACHINE (B5269 (5), B5305 (4)). MEASURED (snapcost.mjs, part A, rough, tree
+  1f94f31c against itself in one page: the scene's own draw into a target of the still's size, shadows drawn, to
+  after 1 px read back, 5 after one thrown away, twice over): at the snap's tick + 2 the middles 2886.90 and
+  2836.30 ms, the spreads 182.50 and 265.20; at T + 120 2900.90 and 2907.90, spreads 203.80 and 196.60; at D + 60
+  2842.50 and 2812.10, spreads 121.40 and 318.60. The second set's middle less the first's: -50.60, +7.00 and
+  -30.40 ms. The same commit is 7 to 51 ms from itself by its middles and spreads 121 to 319 ms in 5 draws: 600
+  to 1,600 times the bar. What can be told exactly: draws and triangles (84 and 179,480 at all three ticks in the
+  scene's own draw). The bar's form is the lead's to rule.
 - THE 11 S MORE ON THE FLARE GLOW FILE (171.92 s alone by the joiner's read on Z92): UNKNOWN; no hunt (B5192 (1)).
 - THE RIM'S EDGE NEARLY RUNS INTO THE DARK RED BEYOND IT IN THE LOWER ROWS (with reader ka7's darker px: 10, 0, 19,
   8 px on the rail's outline in the lowest 20 rows, cols 258 to 265 and 1097 to 1102, greatest 1.0 / 2.9 / 3.2 Lum).

@@ -1,0 +1,74 @@
+MEASURED [rough, 153.7 s] tree 1f94f31c, night.later seed 1987, 1360 by 765; notes: none
+PRINT (A) [rough] THE SCENE'S OWN DRAW at the snap's tick + 2 (frame 301, world tick 602; 84 draws, 179480 triangles): ms of 5 after one thrown away, set 1: 2886.90 2933.90 2913.60 2845.70 2751.40 (middle 2886.90, least 2751.40, greatest 2933.90, spread 182.50); set 2: 2836.30 2997.00 2731.80 2794.10 2844.40 (middle 2836.30, least 2731.80, greatest 2997.00, spread 265.20); SET 2's MIDDLE OVER SET 1's GREATEST -97.60 ms; set 2's middle less set 1's middle -50.60 ms
+PRINT (A) [rough] THE SCENE'S OWN DRAW at the snap's tick + 120 (frame 360, world tick 720; 84 draws, 179480 triangles): ms of 5 after one thrown away, set 1: 2935.10 2747.30 2767.40 2900.90 2951.10 (middle 2900.90, least 2747.30, greatest 2951.10, spread 203.80); set 2: 2984.60 2907.90 2788.00 2824.20 2970.20 (middle 2907.90, least 2788.00, greatest 2984.60, spread 196.60); SET 2's MIDDLE OVER SET 1's GREATEST -43.20 ms; set 2's middle less set 1's middle 7.00 ms
+PRINT (A) [rough] THE SCENE'S OWN DRAW at the snap's tick + 300 (D + 60) (frame 450, world tick 900; 84 draws, 179480 triangles): ms of 5 after one thrown away, set 1: 2852.60 2791.20 2897.60 2776.20 2842.50 (middle 2842.50, least 2776.20, greatest 2897.60, spread 121.40); set 2: 2792.90 2812.10 2811.10 2957.20 3111.50 (middle 2812.10, least 2792.90, greatest 3111.50, spread 318.60); SET 2's MIDDLE OVER SET 1's GREATEST -85.50 ms; set 2's middle less set 1's middle -30.40 ms
+PRINT (B) [rough] THE LENS'S DRAW, whole, shadows not drawn again: 43 draws, 105498 triangles, 816.20 ms; WITH THE SHADOWS DRAWN AGAIN: 51 draws, 132208 triangles, 802.00 ms; whole again 43 105498; whole after the groups 43 105498
+PRINT (B) [rough] the group "head" alone (3 shapes: head): 1 draws, 11709 triangles, 49.80 ms
+PRINT (B) [rough] the group "left_hand" alone (1 shapes: left_hand): 1 draws, 10120 triangles, 7.40 ms
+PRINT (B) [rough] the group "right_hand" alone (1 shapes: right_hand): 1 draws, 9644 triangles, 131.30 ms
+PRINT (B) [rough] the group "donnie_body" alone (1 shapes: donnie_body): 1 draws, 6964 triangles, 2.80 ms
+PRINT (B) [rough] the group "room.walls" alone (1 shapes: room.walls): 1 draws, 6714 triangles, 335.70 ms
+PRINT (B) [rough] the group "room.beads" alone (2 shapes: room.beads.strands, room.beads.rail): 1 draws, 6250 triangles, 32.10 ms
+PRINT (B) [rough] the group "vince_body" alone (1 shapes: vince_body): 1 draws, 4956 triangles, 46.40 ms
+PRINT (B) [rough] the group "room.crates" alone (1 shapes: room.crates): 1 draws, 4368 triangles, 36.50 ms
+PRINT (B) [rough] the group "room.kegs" alone (1 shapes: room.kegs): 1 draws, 3864 triangles, 34.40 ms
+PRINT (B) [rough] the group "vince_jacket" alone (1 shapes: vince_jacket): 1 draws, 3508 triangles, 51.60 ms
+PRINT (B) [rough] the group "every stack" alone (1 shapes: every stack): 1 draws, 3360 triangles, 57.20 ms
+PRINT (B) [rough] the group "every glass" alone (1 shapes: every glass): 1 draws, 3168 triangles, 231.00 ms
+PRINT (B) [rough] the group "every peanut_bowl" alone (1 shapes: every peanut_bowl): 1 draws, 2688 triangles, 1.40 ms
+PRINT (B) [rough] the group "sal_body" alone (1 shapes: sal_body): 1 draws, 2646 triangles, 53.00 ms
+PRINT (B) [rough] the group "room.floor" alone (1 shapes: room.floor): 1 draws, 2570 triangles, 25.60 ms
+PRINT (B) [rough] the group "every cap" alone (1 shapes: every cap): 1 draws, 2520 triangles, 1.10 ms
+PRINT (B) [rough] the group "tabletable" alone (1 shapes: tabletable): 1 draws, 2440 triangles, 5.60 ms
+PRINT (B) [rough] the group "every card" alone (1 shapes: every card): 1 draws, 2288 triangles, 2.00 ms
+PRINT (B) [rough] the group "every liquid" alone (1 shapes: every liquid): 1 draws, 1800 triangles, 141.10 ms
+PRINT (B) [rough] the group "tablerail" alone (1 shapes: tablerail): 1 draws, 1536 triangles, 16.00 ms
+PRINT (B) [rough] the group "every whiskey_bottle" alone (1 shapes: every whiskey_bottle): 1 draws, 1536 triangles, 36.40 ms
+PRINT (B) [rough] the group "donnie_sleeves" alone (1 shapes: donnie_sleeves): 1 draws, 1444 triangles, 41.10 ms
+PRINT (B) [rough] the group "sal_jacket" alone (1 shapes: sal_jacket): 1 draws, 1415 triangles, 46.00 ms
+PRINT (B) [rough] the group "tablefelt" alone (1 shapes: tablefelt): 1 draws, 1216 triangles, 28.50 ms
+PRINT (B) [rough] the group "every roll" alone (1 shapes: every roll): 1 draws, 1120 triangles, 2.00 ms
+PRINT (B) [rough] the group "world.smoke" alone (2 shapes: world.smoke.sheets, world.smoke.threads): 4 draws, 1024 triangles, 69.10 ms
+PRINT (B) [rough] the group "every cigar_cutter" alone (1 shapes: every cigar_cutter): 1 draws, 996 triangles, 1.10 ms
+PRINT (B) [rough] the group "every keys" alone (1 shapes: every keys): 1 draws, 668 triangles, 1.10 ms
+PRINT (B) [rough] the group "tablechairs" alone (1 shapes: tablechairs): 1 draws, 624 triangles, 54.40 ms
+PRINT (B) [rough] the group "every cigar_box" alone (1 shapes: every cigar_box): 1 draws, 552 triangles, 1.10 ms
+PRINT (B) [rough] the group "ui" alone (2 shapes: ui.words.rough.unlit, ui.words.rough.lit): 2 draws, 428 triangles, 13.20 ms
+PRINT (B) [rough] the group "every lighter" alone (1 shapes: every lighter): 1 draws, 396 triangles, 2.00 ms
+PRINT (B) [rough] the group "every bottle_opener" alone (1 shapes: every bottle_opener): 1 draws, 292 triangles, 1.00 ms
+PRINT (B) [rough] the group "shop.things" alone (2 shapes: shop.things.shadow, shop.things.still): 1 draws, 248 triangles, 27.40 ms
+PRINT (B) [rough] the group "tableside-table" alone (1 shapes: tableside-table): 1 draws, 192 triangles, 8.20 ms
+PRINT (B) [rough] the group "every die" alone (1 shapes: every die): 1 draws, 120 triangles, 1.70 ms
+PRINT (B) [rough] the group "every matchbook" alone (1 shapes: every matchbook): 1 draws, 84 triangles, 0.90 ms
+PRINT (B) [rough] the group "left_watch_dial" alone (1 shapes: left_watch_dial): 1 draws, 18 triangles, 47.40 ms
+PRINT (B) [rough] the group "every print" alone (1 shapes: every print): 1 draws, 12 triangles, 17.10 ms
+PRINT (B) [rough] the group "tablerailtape" alone (1 shapes: tablerailtape): 0 draws, 0 triangles, 1.30 ms
+PRINT (B) [rough] the group "tableside-crate" alone (1 shapes: tableside-crate): 0 draws, 0 triangles, 0.50 ms
+PRINT (B) [rough] the group "tablethe-line" alone (1 shapes: tablethe-line): 0 draws, 0 triangles, 1.00 ms
+PRINT (B) [rough] the group "tablethingashtray_1" alone (1 shapes: tablethingashtray_1): 0 draws, 0 triangles, 1.10 ms
+PRINT (B) [rough] the group "tablethingashtray_2" alone (1 shapes: tablethingashtray_2): 0 draws, 0 triangles, 0.70 ms
+PRINT (B) [rough] the group "tablethingbeer-case_1" alone (1 shapes: tablethingbeer-case_1): 0 draws, 0 triangles, 0.50 ms
+PRINT (B) [rough] the group "tablethingbeer-case_2" alone (1 shapes: tablethingbeer-case_2): 0 draws, 0 triangles, 0.70 ms
+PRINT (B) [rough] the group "ranking_card" alone (1 shapes: ranking_card): 0 draws, 0 triangles, 0.40 ms
+PRINT (B) [rough] the group "ranking_card face" alone (1 shapes: ranking_card face): 0 draws, 0 triangles, 0.40 ms
+PRINT (B) [rough] the group "table.caster" alone (1 shapes: table.caster): 0 draws, 0 triangles, 0.40 ms
+PRINT (B) [rough] the group "cigar" alone (1 shapes: cigar): 0 draws, 0 triangles, 1.20 ms
+PRINT (B) [rough] the group "cigar_3" alone (1 shapes: cigar_3): 0 draws, 0 triangles, 0.50 ms
+PRINT (B) [rough] the group "eyeball_L" alone (3 shapes: eyeball_L): 0 draws, 0 triangles, 0.60 ms
+PRINT (B) [rough] the group "eyeball_R" alone (3 shapes: eyeball_R): 0 draws, 0 triangles, 0.30 ms
+PRINT (B) [rough] the group "toothpick" alone (1 shapes: toothpick): 0 draws, 0 triangles, 1.20 ms
+PRINT (B) [rough] the group "teeth_upper" alone (1 shapes: teeth_upper): 0 draws, 0 triangles, 1.20 ms
+PRINT (B) [rough] the group "teeth_lower" alone (1 shapes: teeth_lower): 0 draws, 0 triangles, 0.50 ms
+PRINT (B) [rough] the group "room.door" alone (1 shapes: room.door): 0 draws, 0 triangles, 1.90 ms
+PRINT (B) [rough] the group "room.shelf" alone (1 shapes: room.shelf): 0 draws, 0 triangles, 1.40 ms
+PRINT (B) [rough] the group "room.lamp" alone (3 shapes: room.lamp, room.lamp.inside, room.lamp.bulb): 0 draws, 0 triangles, 0.70 ms
+PRINT (B) [rough] the group "room.lamp-chain" alone (1 shapes: room.lamp-chain): 0 draws, 0 triangles, 0.40 ms
+PRINT (B) [rough] the group "room.fan" alone (2 shapes: room.fan, room.fan.rotor): 0 draws, 0 triangles, 0.50 ms
+PRINT (B) [rough] the group "room.neon-sign" alone (2 shapes: room.neon-sign, room.neon-sign.tube): 0 draws, 0 triangles, 1.40 ms
+PRINT (B) [rough] the group "room.dartboard" alone (1 shapes: room.dartboard): 0 draws, 0 triangles, 0.80 ms
+PRINT (B) [rough] the group "room.radio" alone (1 shapes: room.radio): 0 draws, 0 triangles, 0.50 ms
+PRINT (B) [rough] the group "room.phone" alone (1 shapes: room.phone): 0 draws, 0 triangles, 0.30 ms
+PRINT (B) [rough] the group "room.calendar" alone (1 shapes: room.calendar): 0 draws, 0 triangles, 0.40 ms
+PRINT (B) [rough] the group "shop.house-card" alone (1 shapes: shop.house-card.lit): 0 draws, 0 triangles, 1.30 ms
+PRINT (B) [rough] the groups' sum: 43 draws, 105498 triangles (the whole 43 and 105498)
+DONE

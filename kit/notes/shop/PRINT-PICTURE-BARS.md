@@ -186,6 +186,70 @@ shot 7 times, frame 1185, tick 2370; text in scratch/fg/lensread.0e1db94a.txt) a
   of the camera's model and keeps its colours.
 - THE PILE UNDER THE HAND (B5253 (1)): the film's matter at Phase 8.
 
+## After the lead's B5269 (5), B5282, B5294 and B5305 (written 1:43 PM MT, Dec 9, by the clock)
+
+- TAKEN AS WRITTEN (B5269 (5)): P1 to P13; 512 px on both tiers; the reading pose 0.35 m; the field 79 by 79 mm;
+  the lens 45 degrees, near 0.05 m; plain rather than late.
+- P9, THE LEAD'S BAR (B5269 (5), B5282 (5)): "the snap's own frame may cost more, the frames after it not: the
+  middle of 5 draws at T + 1, T + 120 and D + 60 no more than 0.2 ms over the greatest of the 5 at the same ticks
+  on the commit before, both tiers, on your machine; the headset stays UNKNOWN by name." For the snap's own frame
+  the lens's draw's ms are said as the middle of 5, each read after 1 px is taken back.
+  THE PRINT (MEASURED, `node kit/notes/shop/scratch/fg/snapcost.mjs 1f94f31c rough`, 1:37 to 1:39 PM MT): the
+  same commit against itself, the scene's own draw, 5 after one thrown away, twice over in one page: T + 2 middles
+  2886.90 and 2836.30 ms (spreads 182.50, 265.20); T + 120 2900.90 and 2907.90 (203.80, 196.60); D + 60 2842.50
+  and 2812.10 (121.40, 318.60). The bar of 0.2 ms is 600 to 1,600 times under the spread of 5 draws of one commit
+  on this machine: it cannot be told here. Told exactly: 84 draws and 179,480 triangles at all three ticks. The
+  bar's form is the lead's (B5305 (4)); the shop's offer: after the snap's frame, 0 lens draws, and no more than
+  1 draw and 2 triangles a pictured print over the commit before, at the same ticks, both tiers. Film: to come.
+- THE PAIRING (B5282 (2)): the drawer pairs rows with things from the newest back out of the world alone; the
+  thing's id in the world's row is not asked for. On agent/shop-print-picture: TEST b45d9627, TEST2 3aae8f0d
+  (5 failed of 5), MEND 1f94f31c (5 passed of 5; `thingOfPrint` in src/shop/printpicture.ts), with the row of a
+  roll of quarters cracked between two shots.
+  WHETHER A PRINT'S THING CAN LEAVE WHILE ITS ROW IS KEPT (B5305 (2); STATED, by search, no row): `rg -n '"away"'
+  src` and `rg -n "where = " src` name four roads that take a thing out of the room: the table's stepBought on
+  world.shop.gone (src/scenes/table/bought.ts lines 438 to 449), the table's take-off (src/scenes/table/takeoff.ts
+  line 248), a peanut eaten (src/scenes/table/peanut.ts line 78) and a path that ends away (src/scenes/table/
+  cards.ts line 367, the money). A print's thing carries data {made, from} and no `bought` (bought.ts line 209);
+  the cap (src/shop/cap.ts line 104) and the take-off (src/shop/takeoff.ts line 146) name only things with
+  data.bought; the shop writes a print's made id into `gone` only for a print whose row has left the kept list
+  (src/shop/engine.ts lines 676 to 680). No road found takes a print's thing away while its row is kept.
+- THE SHOP'S ERROR, CORRECTED: "Draws 305 and 594,540 triangles on rough; 530 and 3,800,940 on film" above were
+  sums of 5 draws (the page keeps `renderer.info.autoReset` false, src/capture/api.ts line 181): from the eye's
+  own place a draw is 61 and 118,908 on rough, 106 and 760,188 on film.
+- THE DRAW THROUGH THE CAMERA THING'S OWN LENS, read (framecount.mjs, 1:07 to 1:19 PM MT): rough 43 draws and
+  105,498 triangles, the middle of 5 762.00 ms, mean Lum 95.96 of 255, 63,598 px of 262,144 with a channel at
+  255; film 78 and 717,599, the middle 1020.00 ms, mean Lum 96.27, 63,583 px at 255, 103 px at 0.
+- THE SLOT AND THE LENS, traded with the first table (12:42 PM MT): the lens's front middle 0.00 14.11 26.95 mm in
+  the camera thing's space; his slot 0.0 -38.3 +22.3 mm agrees with src/shop/props3d.ts lines 594, 606 to 607.
+
+P14. WHAT THE SNAP'S FRAME MAY COST (B5305 (3): asked before any picture is built). The numbers under it are in
+kit/notes/shop/NOT-MET.md. Three forms; the lead rules which stands. No headset number is said.
+
+- FORM A (DEFAULT, the shop's): ONE LENS'S DRAW, WHOLE, ON THE SNAP'S FRAME AND ON NO OTHER. The lens's draw is
+  the main pass alone: the shadows are not drawn again, the headset's two-eye draw is off for it, nothing is left
+  out (P1). DRAWS AND TRIANGLES: the snap's frame's count is the frame after's count less the print's own, plus
+  exactly the count of the row's own draw of the same world through the lens it works out for itself; 0 over.
+  On this take: rough 83 + 43 = 126 draws and 284,956 triangles, OVER budgets.rough's 100 and 200,000 on that one
+  frame; film 306.1 + 78 = 384.1 draws and 1,715,338 + 717,599 = 2,432,937 triangles in the first of the still's
+  16 renders and the frame's own count in the other 15 (the lens's draw is made once a snap, not once a render).
+  HOW OFTEN: at most once in config shop.cameraRechargeSeconds (3 s, 180 ticks); no lens's draw on any frame
+  without a new row (a count the drawer keeps and a row reads: 1 a snap in time, 0 otherwise).
+  MS, on this machine: the lens's draw's middle of 5 is said beside the scene's own draw's middle at T + 2 (rough
+  today 762.00 beside 2886.90, 0.26 of it; film 1020.00 beside a render of the still). No bar on ms is offered:
+  P9's print shows 121 to 319 ms of spread in 5 draws here. THE FORECAST BY LEAVING OUT: the shadows left out is
+  already in it (51 and 132,208 with them); no further leaving-out that shows the room comes inside the budget
+  (the room's five largest shapes alone are 23,766 triangles of the 20,542 left). So Form A is met by the build
+  as designed and does NOT meet budgets.rough on the snap's frame, by 26 draws and 84,956 triangles.
+- FORM B: EVERY FRAME INSIDE budgets.rough. The lens's draw is made in parts over 6 frames or more, each part no
+  more than what the frame has left (17 draws and 20,542 triangles on this take), into one target with one depth
+  buffer, while the face is still nearly plain (6 frames of a coming-up of 240 ticks). The parts are of 6 different
+  frames: a man drawn 5 frames after the wall behind him. P1's "one draw of one world, 0 px from the row's own draw" and
+  P11 cannot be asked of it as written; the row would ask each part against the row's own draw of that part.
+  The largest single shapes fit (the head 11,709; a hand 10,120). FORECAST: meets 100 and 200,000 by arithmetic
+  on the groups; not drawn.
+- FORM C: THINGS LEFT OUT OF THE PICTURE. Not offered: the picture is "what the camera saw" (kit/13-SHOP.md line
+  68), and by the groups nothing short of the men, the hands and half the room brings one draw inside.
+
 ## Order after this push
 
 1. The reads before the build: done, above.
