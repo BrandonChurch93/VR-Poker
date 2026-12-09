@@ -1,0 +1,8 @@
+still film film.plain.png exit 0 125 s (ended 16:46:30)
+still rough rough.plain.png exit 0 26 s (ended 16:46:56)
+still film film.id.png exit 0 120 s (ended 16:48:56)
+film: scratch file back, blob 2784b3f5be0914a21c031af97dd7e1f6ae1b5555
+still rough rough.id.png exit 0 27 s (ended 16:49:23)
+rough: scratch file back, blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e
+still film film.id2.png exit 0 107 s (ended 16:52:57)
+film: scratch file back, blob 2784b3f5be0914a21c031af97dd7e1f6ae1b5555

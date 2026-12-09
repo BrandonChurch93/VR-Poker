@@ -1,0 +1,49 @@
+THE FOLLOW, AN EASED END: bars as words, written Wed Dec  9 16:55:59 MST 2026 (Mountain Time), before any build and before any draw.
+(the lead's B5492 (1), (2): "No fifth form is built before the two readers' answers on the strip sheet are tallied by the lead.
+Meanwhile write the eased end's bars as words into your workfiles commit, before any build".)
+No file of the game is changed by this commit. Nothing here is built.
+
+WHAT IS MEANT
+The fourth form (bars kit/notes/men_follow_hand_bars4.txt b9f5a28d, trial fc8bc43c, named to no one) lays the wrist's drawn steps
+after the last let go in n steps of ONE length and stops at step n (REACH.easeSteps 4, goOnSteps 6, stillM 0.004). "The same four
+steps eased" keeps n: its first steps are of one length f and its last rise by one equal change to the next step of the clip's own,
+the way over the span the same as the clip's own (follow4/end.py, "+0").
+"The line" is the same merge without the form (MF2 0e57a428 = 02b28626 with the join's top cc321ab3).
+
+THE TWO BARS (the lead's words, B5492 (2))
+A. On each of the 12 moves the change at the form's end is no greater than the line's.
+B. On each of the 12 moves the change from the let go's step to the first formed step is no greater than the line's.
+The 12 moves are those of the night of seed 2 on the rough tier that the read follow4/e2.py prints (7 of Vince's, 5 of Donnie's).
+The changes are of the wrist's drawn step length, in mm, from one drawn whole step to the next.
+
+WHAT IS READ TODAY (the fourth form: MEASURED on the drawn night, follow4/e2.out.txt; the eased end: STATED BY SUM of lengths only,
+follow4/end.out.txt; the drawn way is not a straight line, and the fourth form's drawn steps differed from its forecast by up to
+0.912 mm, so a sum is no measure of a build)
+move (clip) | bar A: change at the form's end, mm: line | fourth form as it stands | the same four steps eased (by sum) || bar B: the let go's step to the first formed step, mm: line | fourth form | eased (by sum)
+Vince ante.2 since 3540 (push-a-bet.3) | 7.922 | 7.166 MET | no eased form by sum (its level step would fall under 4 mm) || 55.730 | 48.564 MET | -
+Donnie ante.0 since 8848 (push-a-bet.1) | 2.547 | 0.103 MET | no eased form by sum (its level step would fall under 4 mm) || 48.996 | 46.534 MET | -
+Vince ante.1 since 8880 (push-a-bet.2) | 28.376 | 36.747 NOT MET | 20.867 MET by sum || 47.440 | 39.316 MET | 44.740 MET by sum
+Vince push a bet.0 since 10828 (push-a-bet.1) | 6.699 | 14.087 NOT MET | 13.612 NOT MET by sum || 54.504 | 50.074 MET | 49.711 MET by sum
+Donnie call.0 since 11184 (call.1) | 4.246 | 2.541 MET | no eased form by sum (its level step would fall under 4 mm) || 47.738 | 45.150 MET | -
+Vince call.1 since 11888 (call.2) | 29.305 | 37.673 NOT MET | 21.579 MET by sum || 48.913 | 40.817 MET | 46.128 MET by sum
+Donnie push a bet.0 since 13104 (push-a-bet.1) | 3.043 | 0.505 MET | no eased form by sum (its level step would fall under 4 mm) || 48.038 | 46.320 MET | -
+Vince call.2 since 13504 (call.3) | 6.441 | 13.839 NOT MET | 7.796 NOT MET by sum || 53.880 | 49.273 MET | 50.664 MET by sum
+Donnie raise.2 since 13796 (raise.3) | 0.385 | 4.825 NOT MET | no eased form by sum (its level step would fall under 4 mm) || 48.414 | 46.887 MET | -
+Vince call.0 since 14276 (call.1) | 6.716 | 14.106 NOT MET | 13.682 NOT MET by sum || 54.415 | 50.151 MET | 49.653 MET by sum
+Donnie ante.1 since 16028 (push-a-bet.2) | 2.560 | 0.101 MET | no eased form by sum (its level step would fall under 4 mm) || 47.891 | 46.044 MET | -
+Vince ante.2 since 16060 (push-a-bet.3) | 7.922 | 7.166 MET | no eased form by sum (its level step would fall under 4 mm) || 55.730 | 48.564 MET | -
+COUNTS of 12 moves: bar A: fourth form as it stands MET on 6, NOT MET on 6; eased by sum MET on 2, NOT MET on 3, no eased form on 7. Bar B: fourth form MET on 12, NOT MET on 0; eased by sum MET on 5, NOT MET on 0, no eased form on 7.
+
+IN WORDS
+Bar A, the fourth form as it stands: NOT MET on 6 of 12 (Vince push-a-bet.2 36.747 against 28.376, call.2 37.673 against 29.305,
+push-a-bet.1 14.087 against 6.699, call.1 14.106 against 6.716, call.3 13.839 against 6.441; Donnie raise.3 4.825 against 0.385).
+Bar A, the same four steps eased, BY SUM: MET on Vince's two long clips (push-a-bet.2 20.867 against 28.376, call.2 21.579 against
+29.305); NOT MET BY SUM on Vince push-a-bet.1 (13.612 against 6.699), call.1 (13.682 against 6.716) and call.3 (7.796 against
+6.441); on the other 7 moves the sum gives no eased form (its level step would fall under 4 mm), so the form would stand there as
+it is: 6 of them MET today, Donnie raise.3 NOT MET (4.825 against 0.385). In all: NOT MET BY SUM on 4 of 12.
+Bar B: the fourth form as it stands MET on 12 of 12; the eased end BY SUM MET on the 5 moves it has a form for (44.740 to 50.664
+against 47.440 to 54.504); on Vince's two long clips the eased step lies between the form's and the line's (44.740 between
+39.316 and 47.440; 46.128 between 40.817 and 48.913).
+What an eased end would turn red among the fourth form's own rows: L4 of tests/men.followhand.test.ts ("n and the one step length
+... within 0.01 mm") on every clip whose end is eased, since its steps are then not of one length. UNKNOWN until built: L1 to L3
+(the ante since 3,540 has no eased form by sum, so by sum they stand), L5 to L9.

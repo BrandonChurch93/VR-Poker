@@ -1,0 +1,64 @@
+move | clip | let go at tick + | formed steps (those whose length differs) | last formed step: own -> formed | next own step | change at the form's end: without -> with | largest own change among s1..s8 anywhere
+Vince ante.2 since 3540 | push-a-bet.3 | +36 | s1..s6 (6) | 7.922 -> 7.166 | 0.000 | 7.922 -> 7.166 | 8.078
+Donnie ante.0 since 8848 | push-a-bet.1 | +48 | s1..s4 (4) | 5.427 -> 2.777 | 2.880 | 2.547 -> 0.103 | 41.138
+Vince ante.1 since 8880 | push-a-bet.2 | +60 | s1..s4 (4) | 19.535 -> 11.164 | 47.911 | 28.376 -> 36.747 | 28.376   <-- the end's change WITH is over the largest own
+Vince push a bet.0 since 10828 | push-a-bet.1 | +40 | s1..s4 (4) | 12.617 -> 5.229 | 19.316 | 6.699 -> 14.087 | 28.618
+Donnie call.0 since 11184 | call.1 | +44 | s1..s3 (3) | 5.469 -> 3.764 | 1.223 | 4.246 -> 2.541 | 42.569
+Vince call.1 since 11888 | call.2 | +60 | s1..s4 (4) | 18.641 -> 10.273 | 47.946 | 29.305 -> 37.673 | 29.305   <-- the end's change WITH is over the largest own
+Donnie push a bet.0 since 13104 | push-a-bet.1 | +48 | s1..s4 (4) | 5.464 -> 2.926 | 2.421 | 3.043 -> 0.505 | 41.418
+Vince call.2 since 13504 | call.3 | +48 | s1..s4 (4) | 13.182 -> 5.784 | 19.623 | 6.441 -> 13.839 | 28.335
+Donnie raise.2 since 13796 | raise.3 | +40 | s1..s4 (4) | 7.514 -> 2.304 | 7.129 | 0.385 -> 4.825 | 30.138
+Vince call.0 since 14276 | call.1 | +40 | s1..s4 (4) | 12.727 -> 5.337 | 19.443 | 6.716 -> 14.106 | 28.501
+Donnie ante.1 since 16028 | push-a-bet.2 | +40 | s1..s4 (4) | 5.371 -> 2.710 | 2.811 | 2.560 -> 0.101 | 41.193
+Vince ante.2 since 16060 | push-a-bet.3 | +36 | s1..s6 (6) | 7.922 -> 7.166 | 0.000 | 7.922 -> 7.166 | 8.078
+
+BY SUM (lengths only; the drawn way is not a straight line, so a drawn step may differ from the sum as the forecast did, by up to 0.912 mm):
+eased end = the first formed steps kept equal (f), then the lengths rise by one equal change (M) step by step to the next own step; the travel over the span the same as the clip's own
+Vince ante.2 since 3540 (push-a-bet.3): line's change at the end 7.922, the form's 7.166, the let go's step to the first: line 55.730, form 48.564
+     +0: no such form with f at 4 mm or more
+     +1: 4.897 5.329 5.761 6.193 6.625 7.058 7.490 then own 7.922; largest change in it 0.432; the let go's step to the first 50.833; the own change after it 8.078
+     +2: 4.196 4.196 4.196 4.196 4.196 7.147 10.098 13.049 then own 16.000; largest change in it 2.951; the let go's step to the first 51.534; the own change after it nan
+Donnie ante.0 since 8848 (push-a-bet.1): line's change at the end 2.547, the form's 0.103, the let go's step to the first: line 48.996, form 46.534
+     +0: no such form with f at 4 mm or more
+     +1: no such form with f at 4 mm or more
+     +2: 6.548 6.548 6.548 6.548 6.548 25.279 then own 44.010; largest change in it 18.731; the let go's step to the first 42.686; the own change after it 3.047
+Vince ante.1 since 8880 (push-a-bet.2): line's change at the end 28.376, the form's 36.747, the let go's step to the first: line 47.440, form 39.316
+     +0: 6.176 6.176 6.176 27.044 then own 47.911; largest change in it 20.867; the let go's step to the first 44.740; the own change after it 9.898
+     +1: 8.919 8.919 8.919 25.215 41.512 then own 57.809; largest change in it 16.297; the let go's step to the first 41.997; the own change after it 9.046
+     +2: 8.396 15.123 21.851 28.579 35.307 42.035 then own 48.763; largest change in it 6.728; the let go's step to the first 42.520; the own change after it 15.076
+Vince push a bet.0 since 10828 (push-a-bet.1): line's change at the end 6.699, the form's 14.087, the let go's step to the first: line 54.504, form 50.074
+     +0: 5.704 5.704 5.704 5.704 then own 19.316; largest change in it 13.612; the let go's step to the first 49.711; the own change after it 28.618
+     +1: 4.036 4.036 4.036 4.036 25.985 then own 47.934; largest change in it 21.949; the let go's step to the first 51.378; the own change after it 9.859
+     +2: 6.454 6.454 6.454 6.454 23.567 40.680 then own 57.793; largest change in it 17.113; the let go's step to the first 48.960; the own change after it 9.047
+Donnie call.0 since 11184 (call.1): line's change at the end 4.246, the form's 2.541, the let go's step to the first: line 47.738, form 45.150
+     +0: no such form with f at 4 mm or more
+     +1: no such form with f at 4 mm or more
+     +2: 7.832 7.832 7.832 7.832 25.823 then own 43.815; largest change in it 17.992; the let go's step to the first 41.057; the own change after it 3.392
+Vince call.1 since 11888 (call.2): line's change at the end 29.305, the form's 37.673, the let go's step to the first: line 48.913, form 40.817
+     +0: 4.788 4.788 4.788 26.367 then own 47.946; largest change in it 21.579; the let go's step to the first 46.128; the own change after it 9.842
+     +1: 7.722 7.722 7.722 24.411 41.099 then own 57.788; largest change in it 16.689; the let go's step to the first 43.194; the own change after it 9.047
+     +2: 7.032 13.984 20.935 27.887 34.838 41.790 then own 48.741; largest change in it 6.951; the let go's step to the first 43.884; the own change after it 15.078
+Donnie push a bet.0 since 13104 (push-a-bet.1): line's change at the end 3.043, the form's 0.505, the let go's step to the first: line 48.038, form 46.320
+     +0: no such form with f at 4 mm or more
+     +1: no such form with f at 4 mm or more
+     +2: 6.868 6.868 6.868 6.868 6.868 25.365 then own 43.862; largest change in it 18.497; the let go's step to the first 42.366; the own change after it 3.302
+Vince call.2 since 13504 (call.3): line's change at the end 6.441, the form's 13.839, the let go's step to the first: line 53.880, form 49.273
+     +0: 4.031 4.031 4.031 11.827 then own 19.623; largest change in it 7.796; the let go's step to the first 50.664; the own change after it 28.335
+     +1: 4.348 4.348 4.348 4.348 26.153 then own 47.958; largest change in it 21.805; the let go's step to the first 50.347; the own change after it 9.825
+     +2: 6.744 6.744 6.744 6.744 23.757 40.770 then own 57.783; largest change in it 17.013; the let go's step to the first 47.951; the own change after it 9.046
+Donnie raise.2 since 13796 (raise.3): line's change at the end 0.385, the form's 4.825, the let go's step to the first: line 48.414, form 46.887
+     +0: no such form with f at 4 mm or more
+     +1: no such form with f at 4 mm or more
+     +2: no such form with f at 4 mm or more
+Vince call.0 since 14276 (call.1): line's change at the end 6.716, the form's 14.106, the let go's step to the first: line 54.415, form 50.151
+     +0: 5.761 5.761 5.761 5.761 then own 19.443; largest change in it 13.682; the let go's step to the first 49.653; the own change after it 28.501
+     +1: 4.115 4.115 4.115 4.115 26.029 then own 47.944; largest change in it 21.915; the let go's step to the first 51.299; the own change after it 9.845
+     +2: 6.529 6.529 6.529 6.529 23.615 40.702 then own 57.789; largest change in it 17.087; the let go's step to the first 48.885; the own change after it 9.047
+Donnie ante.1 since 16028 (push-a-bet.2): line's change at the end 2.560, the form's 0.101, the let go's step to the first: line 47.891, form 46.044
+     +0: no such form with f at 4 mm or more
+     +1: no such form with f at 4 mm or more
+     +2: 6.807 6.807 6.807 6.807 6.807 25.410 then own 44.013; largest change in it 18.603; the let go's step to the first 42.082; the own change after it 3.026
+Vince ante.2 since 16060 (push-a-bet.3): line's change at the end 7.922, the form's 7.166, the let go's step to the first: line 55.730, form 48.564
+     +0: no such form with f at 4 mm or more
+     +1: 4.897 5.329 5.761 6.193 6.625 7.058 7.490 then own 7.922; largest change in it 0.432; the let go's step to the first 50.833; the own change after it 8.078
+     +2: 4.196 4.196 4.196 4.196 4.196 7.147 10.098 13.049 then own 16.000; largest change in it 2.951; the let go's step to the first 51.534; the own change after it nan

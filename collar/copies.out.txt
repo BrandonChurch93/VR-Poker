@@ -1,0 +1,80 @@
+P3 copy (2400, 1792) front view, his left (the picture's right): by row, the last px from the left that is not the ground (ground = the px at x 640 on that row, off by more than 30 levels), its colour, and the colour 6 px inside
+  row 380 x 547 29201f inside 453b38
+  row 384 x 549 514a47 inside 443736
+  row 388 x 551 615555 inside 392c2b
+  row 392 x 553 302825 inside 413533
+  row 396 x 557 ada8a4 inside 312524
+  row 400 x 558 3e3734 inside 211816
+  row 404 x 549 716966 inside 1d1413
+  row 408 x 550 7d7875 inside 140c09
+  row 412 x 547 969191 inside dddada
+  row 416 x 548 a19e9c inside 171314
+  row 420 x 557 8b8687 inside 413b3e
+  row 424 x 570 aba8a8 inside 4b4648
+  row 428 x 578 656060 inside 403a3e
+  row 432 x 585 868181 inside 42393e
+  row 436 x 591 6e6b6c inside 362d32
+  row 440 x 600 756e6e inside 302626
+  row 444 x 611 918d8b inside 231917
+  row 448 x 620 8b8483 inside 3e3331
+P3 copy side view (he looks to the picture's left; his nape to the right): by row, from the right, first px not the ground (ground = px at x 1330)
+  row 380 x 1309 6e5b57 inside 644d47
+  row 384 x 1328 281b18 inside 352521
+  row 388 x 1315 574544 inside 4d3a37
+  row 392 x 1317 51413e inside 503d37
+  row 396 x 1318 5e4b47 inside 553f39
+  row 400 x 1303 140908 inside 080705
+  row 404 x 1201 7c5c51 inside ce987e
+  row 408 x 1320 4e3a33 inside 3d2b24
+  row 412 x 1305 42352c inside 57473a
+  row 416 x 1322 3a2c26 inside 33261d
+  row 420 x 1328 463b33 inside 514337
+  row 424 x 1324 9e9281 inside 9c8e81
+  row 428 x 1321 c3b7ab inside d0c3b8
+  row 432 x 1301 918682 inside 2a2024
+  row 436 x 1302 ada097 inside 2f2428
+  row 440 x 1302 413635 inside 352c31
+  row 444 x 1303 3b2f2d inside 291f22
+  row 448 x 1304 3f3535 inside 2b2328
+still film : by row, x of the collar's last px (the last px that differs between the plain still and the lit one by more than 24 levels), then the dark px (under 70 levels) from there to x 1340: first, last, count
+  row 297 collar ends x None | dark px (1305, 1311, 5)
+  row 300 collar ends x None | dark px (1305, 1311, 4)
+  row 303 collar ends x None | dark px (1305, 1311, 4)
+  row 306 collar ends x 1303 | dark px (1305, 1311, 6)
+  row 309 collar ends x 1303 | dark px (1306, 1311, 4)
+  row 312 collar ends x 1303 | dark px (1312, 1313, 2)
+  row 315 collar ends x 1303 | dark px (1313, 1314, 2)
+  row 318 collar ends x 1303 | dark px (1314, 1318, 5)
+  row 321 collar ends x 1302 | dark px none
+  row 324 collar ends x 1301 | dark px none
+  row 327 collar ends x 1300 | dark px (1309, 1309, 1)
+  row 330 collar ends x 1300 | dark px none
+  row 333 collar ends x 1300 | dark px none
+  row 336 collar ends x 1300 | dark px none
+  row 339 collar ends x 1300 | dark px none
+  row 342 collar ends x 1300 | dark px none
+  row 345 collar ends x 1300 | dark px none
+  row 348 collar ends x 1300 | dark px none
+  row 351 collar ends x 1300 | dark px none
+  row 354 collar ends x 1263 | dark px none
+still rough : by row, x of the collar's last px (the last px that differs between the plain still and the lit one by more than 24 levels), then the dark px (under 70 levels) from there to x 1340: first, last, count
+  row 297 collar ends x None | dark px (1305, 1312, 7)
+  row 300 collar ends x None | dark px (1305, 1310, 3)
+  row 303 collar ends x None | dark px (1308, 1309, 2)
+  row 306 collar ends x 1302 | dark px (1306, 1311, 5)
+  row 309 collar ends x 1302 | dark px (1307, 1311, 4)
+  row 312 collar ends x 1301 | dark px (1312, 1312, 1)
+  row 315 collar ends x 1301 | dark px (1313, 1313, 1)
+  row 318 collar ends x 1301 | dark px (1316, 1318, 3)
+  row 321 collar ends x 1301 | dark px none
+  row 324 collar ends x 1300 | dark px (1309, 1309, 1)
+  row 327 collar ends x 1300 | dark px none
+  row 330 collar ends x 1300 | dark px none
+  row 333 collar ends x 1300 | dark px none
+  row 336 collar ends x 1300 | dark px none
+  row 339 collar ends x 1300 | dark px none
+  row 342 collar ends x 1300 | dark px none
+  row 345 collar ends x 1300 | dark px none
+  row 348 collar ends x 1300 | dark px none
+  row 351 collar ends x 1300 | dark px none
+  row 354 collar ends x 1300 | dark px none

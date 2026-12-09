@@ -1,0 +1,4 @@
+glassnight --check START 16:29:07
+siplooks --check START 16:29:07
+siplooks --check exit 0 454 s (ended 16:36:41)
+glassnight --check exit 0 918 s (ended 16:44:25)
