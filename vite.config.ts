@@ -63,6 +63,8 @@ const BROWSER_TESTS = [
   "tests/scene.sal.b2617-laugh-eye-opening.browser.test.ts",
   "tests/scene.sal.b2701-iris-lower-arc.browser.test.ts",
   "tests/scene.sal.b2712-laugh-pupil-hidden.browser.test.ts",
+  "tests/scene.sal.b4195-cigar-dark-gap.browser.test.ts",
+  "tests/scene.sal.b4224-lower-lip-height.browser.test.ts",
   "tests/table.far.browser.test.ts",
   "tests/table.wholehand.browser.test.ts",
   "tests/tools.bed.test.ts",
