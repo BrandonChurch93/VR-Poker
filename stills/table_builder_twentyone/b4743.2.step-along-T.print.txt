@@ -1,0 +1,259 @@
+VR Poker - the lead's B4743 (2): each man's second pile moved along T's own step until the two piles' outlines
+clear by 1 mm with the scatter at its cap. READ BEFORE ANY PLACE IS MOVED; nothing is built, no row is written.
+The second table builder, written 12:03:36 AM MT (clock read), Dec 9, 2026.
+MEASURED = I ran it. NOT CHECKED by the first builder. Headset: UNKNOWN. No time in this print but the clock's.
+
+THE COMMAND, whole (the probe is copied to tests/ and taken out again; its source stands at the end):
+  cp /home/user/probes/zz_step.test.ts tests/ && NO_COLOR=1 timeout 300 npx vitest run --project unit tests/zz_step.test.ts
+Run on 26d2d37919df26485372bdfb1c88aa85c82ca2a2 (tree clean, 0 changes), 12:02:29 to 12:02:55 AM MT, 1 passed,
+53 lines; run before it on e6da307c8fa827a5d2f40472fbaa626ce8b0fc2d: the 53 lines differ in 0 lines.
+
+WHAT IS READ
+ - T's own step: from T's first middle to T's second middle, from the pixels layout.ts quotes for each money
+   place, by layout.ts's own rule ((px - 790.5) / 561.7, (py - 800.5) / 561.7).
+ - The scatter at its cap: a pile's outline is the hull of a stack at EVERY scatter money.ts can give it (so
+   it holds for every stack number). Four caps: as built (4 mm along x and z, turn +-2.292 deg: the outline
+   lies up to 5.21 mm past a short side and 6.65 mm past a long side of the bare stack); no stack more than
+   3 mm outside the bare stack (scatter 1.44 mm, +-0.826 deg); no more than 1.5 mm (0.72 mm, +-0.413 deg);
+   and bare (no scatter).
+ - The first pile stays. The second is moved along T's step until landing.ts's gapBetween of the two outlines
+   is 1 mm. The bar: the move no more than 0.30 of an oblong's breadth = 18.90 mm.
+ - "In one another" as it stands = the least push in ANY way that parts the two outlines (so a move of one
+   pile, in any way, that clears by 1 mm is that and about 1 mm more).
+
+THE TABLE (move along T's step in mm = share of the breadth; then how deep the outlines lie in one another as
+it stands, mm; then the opening's pairs in one another as it stands, of 7)
+ cap        the player            Vince                 Donnie                Sal
+ as built   40.12 = 0.637 OVER    81.76 = 1.298 OVER    80.88 = 1.284 OVER    23.43 = 0.372 OVER
+            36.57 deep, 7 pairs   47.15 deep, 7         46.18 deep, 7         20.63 deep, 6
+ 3 mm       30.11 = 0.478 OVER    67.80 = 1.076 OVER    66.75 = 1.059 OVER    13.32 = 0.211 INSIDE
+            27.20 deep, 7         38.92 deep, 7         37.94 deep, 7         11.29 deep, 7
+ 1.5 mm     27.28 = 0.433 OVER    63.84 = 1.013 OVER    62.75 = 0.996 OVER    10.46 = 0.166 INSIDE
+            24.55 deep, 7         36.60 deep, 7         35.61 deep, 7          8.66 deep, 7
+ bare       24.45 = 0.388 OVER    59.89 = 0.951 OVER    58.75 = 0.932 OVER     7.60 = 0.121 INSIDE
+            21.89 deep, 7         34.27 deep, 7         33.27 deep, 7          6.02 deep, 7
+ Where the moved second then lies in a thing: the player's as built (10.87 mm in the rail, and in his cards),
+ at 3 mm (3.71 mm in the rail, and in his cards), at 1.5 mm (1.72 mm in the rail); Donnie's as built (8.78 mm
+ in the rail). Every other moved place lies in none.
+ The opening's pairs at the three starts as the places stand (no rest rule): as built 27 (the row's own 27),
+ at the 3 mm cap 28, at the 1.5 mm cap 28, bare 28. A cap alone brings no pair to 0 and adds Sal's seventh.
+
+THE PLAYER'S CORNER, TOWARD T'S OWN PLACE AS FAR AS THE RAIL LETS
+ layout.ts's first stands 17.80 mm and its second 35.01 mm from T's own middles (the other three corners:
+ 0.14 to 0.88 mm). The second moved toward T's own place with its outline kept on the felt:
+   as built 0.94 mm (then 35.78 mm in one another); 3 mm cap 5.15 mm (22.84); 1.5 mm cap 6.34 mm (19.19);
+   bare 7.54 mm (15.52). It clears at none. With the rail not asked it would clear at 44.44 / 33.35 / 30.22 /
+   27.08 mm, lying 40.50 / 26.21 / 22.17 / 18.14 mm in the rail.
+ The least move of the second in any way (every whole degree) that clears by 1 mm with its outline on the felt
+ and in no neighbour: NONE at the three caps; bare 24.36 mm = 0.387 of a breadth.
+
+WHAT IT SAYS AGAINST THE BARS OF B4743 (2)
+ Three corners (the player's, Vince's, Donnie's) do not clear inside 0.30 at any cap, nor bare: bare they lie
+ 21.89, 34.27 and 33.27 mm in one another, each more than 18.90 mm, so no move of ONE pile of 0.30 of a breadth
+ or less, in any way, parts them. Sal's clears inside 0.30 at the 3 mm cap and under, not as built.
+ By the lead's word ("If a corner cannot clear inside 0.30, print it and stop there") nothing is built.
+
+THE RUN'S 53 LINES (on 26d2d379)
+ZZT a stack 134.00 x 63.00 mm; the felt's radius 517.00 mm; the bar on a move: 0.30 of 63.00 = 18.90 mm; neighbours read: 105 outlines
+ZZT CAP AS BUILT (k 1): scatter 4.00 mm along x and z, turn +-2.292 deg; the cap's outline lies past a short side 5.21 mm, past a long side 6.65 mm of the bare stack; stack numbers 0 to 199 of both piles reach 5.18 and 6.43 mm
+ZZT CAP 3 mm (k 0.3602442381): scatter 1.44 mm along x and z, turn +-0.826 deg; the cap's outline lies past a short side 1.89 mm, past a long side 2.40 mm of the bare stack; stack numbers 0 to 199 of both piles reach 1.88 and 2.32 mm
+ZZT CAP 1.5 mm (k 0.1800224407): scatter 0.72 mm along x and z, turn +-0.413 deg; the cap's outline lies past a short side 0.95 mm, past a long side 1.20 mm of the bare stack; stack numbers 0 to 199 of both piles reach 0.94 and 1.16 mm
+ZZT CAP BARE (k 0): scatter 0.00 mm along x and z, turn +-0.000 deg; the cap's outline lies past a short side 0.00 mm, past a long side 0.00 mm of the bare stack; stack numbers 0 to 199 of both piles reach 0.00 and 0.00 mm
+ZZT Donnie: layout.ts first (0.343,0.007) turned 90, second (0.388,0.07) turned 104; T's own middles from its pixels (0.3427,0.0071) and (0.3881,0.0703): the first stands 0.31 mm and the second 0.34 mm from T's; T'S OWN STEP 77.82 mm, its way (0.5834,0.8122); as it stands the second lies 0.470 L along, 0.714 W across of the first
+ZZT Donnie CAP AS BUILT (k 1): as it stands the two piles' outlines lie 46.18 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 38.31 mm; the first's outline to: the rail 128.21; his cards 5.35, a glass 41.63, a roll 47.20, whiskey_bottle 72.89; lies in none; the second's to: the rail 57.36; a roll 19.36, whiskey_bottle 19.60, his cards 46.31, a glass 96.09; lies in none
+ZZT Donnie CAP AS BUILT (k 1): ALONG T'S STEP the outlines clear by 1 mm when the second is moved 80.88 mm = 1.284 of an oblong's breadth: OVER 0.30; the second at (0.4352,0.1357), 0.960 L along, 1.463 W across; 0 of the opening's 7 pairs in one another; its outline to: the rail -8.78 (IN THE RAIL); whiskey_bottle 33.93, lighter 36.59, a roll 38.34, his cards 126.27; lies in none
+ZZT Donnie CAP 3 mm (k 0.3602442381): as it stands the two piles' outlines lie 37.94 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 35.04 mm; the first's outline to: the rail 132.71; his cards 9.60, a glass 45.05, a roll 51.45, whiskey_bottle 76.21; lies in none; the second's to: the rail 61.56; whiskey_bottle 23.83, a roll 24.15, his cards 50.25, a glass 98.98; lies in none
+ZZT Donnie CAP 3 mm (k 0.3602442381): ALONG T'S STEP the outlines clear by 1 mm when the second is moved 66.75 mm = 1.059 of an oblong's breadth: OVER 0.30; the second at (0.4269,0.1242), 0.875 L along, 1.332 W across; 0 of the opening's 7 pairs in one another; its outline to: the rail 7.29; a roll 31.70, whiskey_bottle 33.50, lighter 53.58, his cards 115.87; lies in none
+ZZT Donnie CAP 1.5 mm (k 0.1800224407): as it stands the two piles' outlines lie 35.61 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 34.15 mm; the first's outline to: the rail 133.98; his cards 10.80, a glass 46.02, a roll 52.65, whiskey_bottle 77.15; lies in none; the second's to: the rail 62.75; whiskey_bottle 25.03, a roll 25.51, his cards 51.37, a glass 99.83; lies in none
+ZZT Donnie CAP 1.5 mm (k 0.1800224407): ALONG T'S STEP the outlines clear by 1 mm when the second is moved 62.75 mm = 0.996 of an oblong's breadth: OVER 0.30; the second at (0.4246,0.1210), 0.850 L along, 1.295 W across; 0 of the opening's 7 pairs in one another; its outline to: the rail 11.81; a roll 29.99, whiskey_bottle 33.38, lighter 58.39, his cards 112.95; lies in none
+ZZT Donnie CAP BARE (k 0): as it stands the two piles' outlines lie 33.27 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 33.27 mm; the first's outline to: the rail 135.26; his cards 12.00, a glass 46.99, a roll 53.85, whiskey_bottle 78.10; lies in none; the second's to: the rail 63.95; whiskey_bottle 26.23, a roll 26.86, his cards 52.50, a glass 100.70; lies in none
+ZZT Donnie CAP BARE (k 0): ALONG T'S STEP the outlines clear by 1 mm when the second is moved 58.75 mm = 0.932 of an oblong's breadth: OVER 0.30; the second at (0.4223,0.1177), 0.826 L along, 1.258 W across; 0 of the opening's 7 pairs in one another; its outline to: the rail 16.34; a roll 28.84, whiskey_bottle 33.25, lighter 63.21, his cards 110.04; lies in none
+ZZT You: layout.ts first (-0.32,0.298) turned 0, second (-0.27,0.344) turned 15; T's own middles from its pixels (-0.3249,0.3151) and (-0.2804,0.3774): the first stands 17.80 mm and the second 35.01 mm from T's; T'S OWN STEP 76.57 mm, its way (0.5812,0.8137); as it stands the second lies 0.373 L along, 0.730 W across of the first
+ZZT You CAP AS BUILT (k 1): as it stands the two piles' outlines lie 36.57 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 31.02 mm; the first's outline to: the rail 2.36; the keys 13.97, a roll 42.15, ashtray 55.99, a card on the felt 79.84; lies in none; the second's to: the rail 0.88; a roll 1.66, a card on the felt 16.89, his cards 16.89, ashtray 53.80; lies in none
+ZZT You CAP AS BUILT (k 1): ALONG T'S STEP the outlines clear by 1 mm when the second is moved 40.12 mm = 0.637 of an oblong's breadth: OVER 0.30; the second at (-0.2467,0.3766), 0.547 L along, 1.248 W across; 0 of the opening's 7 pairs in one another; its outline to: the rail -10.87 (IN THE RAIL); a card on the felt 0.00, his cards 0.00, a roll 1.42, ashtray 75.99; LIES IN: a card on the felt, his cards
+ZZT You CAP AS BUILT (k 1): TOWARD T'S OWN PLACE of the second (35.01 mm away, way (-0.2971,0.9549)) AS FAR AS THE RAIL LETS (its outline on the felt): 0.94 mm = 0.015 of a breadth, to (-0.2703,0.3449), 0.371 L along, 0.744 W across; there the outlines lie 35.78 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 30.21 mm; its outline to: the rail 0.01; a roll 2.16, a card on the felt 16.64, his cards 16.64, ashtray 54.70; lies in none
+ZZT You CAP AS BUILT (k 1): toward T's place, the rail NOT asked: clear by 1 mm at 44.44 mm = 0.705 of a breadth, (-0.2832,0.3864); its outline to: the rail -40.50 (IN THE RAIL); a card on the felt 26.12, his cards 26.12, a roll 32.73, ashtray 96.88; lies in none
+ZZT You CAP AS BUILT (k 1): THE LEAST MOVE OF THE SECOND IN ANY WAY (every whole degree, up to 120 mm) that clears by 1 mm, its outline on the felt and in no neighbour: NONE
+ZZT You CAP 3 mm (k 0.3602442381): as it stands the two piles' outlines lie 27.20 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 25.21 mm; the first's outline to: the rail 6.42; the keys 18.33, a roll 45.47, ashtray 59.77, a card on the felt 83.39; lies in none; the second's to: the rail 4.77; a roll 5.55, a card on the felt 21.31, his cards 21.31, ashtray 57.83; lies in none
+ZZT You CAP 3 mm (k 0.3602442381): ALONG T'S STEP the outlines clear by 1 mm when the second is moved 30.11 mm = 0.478 of an oblong's breadth: OVER 0.30; the second at (-0.2525,0.3685), 0.504 L along, 1.119 W across; 0 of the opening's 7 pairs in one another; its outline to: the rail -3.71 (IN THE RAIL); a card on the felt 0.00, his cards 0.00, a roll 1.90, ashtray 73.31; LIES IN: a card on the felt, his cards
+ZZT You CAP 3 mm (k 0.3602442381): TOWARD T'S OWN PLACE of the second (35.01 mm away, way (-0.2971,0.9549)) AS FAR AS THE RAIL LETS (its outline on the felt): 5.15 mm = 0.082 of a breadth, to (-0.2715,0.3489), 0.362 L along, 0.808 W across; there the outlines lie 22.84 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 20.83 mm; its outline to: the rail 0.00; a roll 8.30, a card on the felt 19.83, his cards 19.83, ashtray 62.76; lies in none
+ZZT You CAP 3 mm (k 0.3602442381): toward T's place, the rail NOT asked: clear by 1 mm at 33.35 mm = 0.529 of a breadth, (-0.2799,0.3758); its outline to: the rail -26.21 (IN THE RAIL); a card on the felt 25.67, his cards 25.67, a roll 27.62, ashtray 90.12; lies in none
+ZZT You CAP 3 mm (k 0.3602442381): THE LEAST MOVE OF THE SECOND IN ANY WAY (every whole degree, up to 120 mm) that clears by 1 mm, its outline on the felt and in no neighbour: NONE
+ZZT You CAP 1.5 mm (k 0.1800224407): as it stands the two piles' outlines lie 24.55 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 23.56 mm; the first's outline to: the rail 7.58; the keys 19.58, a roll 46.41, ashtray 60.85, a card on the felt 84.41; lies in none; the second's to: the rail 5.87; a roll 6.65, a card on the felt 22.60, his cards 22.60, ashtray 58.97; lies in none
+ZZT You CAP 1.5 mm (k 0.1800224407): ALONG T'S STEP the outlines clear by 1 mm when the second is moved 27.28 mm = 0.433 of an oblong's breadth: OVER 0.30; the second at (-0.2541,0.3662), 0.491 L along, 1.083 W across; 0 of the opening's 7 pairs in one another; its outline to: the rail -1.72 (IN THE RAIL); a card on the felt 0.71, his cards 0.71, a roll 2.07, ashtray 72.65; lies in none
+ZZT You CAP 1.5 mm (k 0.1800224407): TOWARD T'S OWN PLACE of the second (35.01 mm away, way (-0.2971,0.9549)) AS FAR AS THE RAIL LETS (its outline on the felt): 6.34 mm = 0.101 of a breadth, to (-0.2719,0.3501), 0.359 L along, 0.826 W across; there the outlines lie 19.19 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 18.18 mm; its outline to: the rail 0.01; a roll 10.04, a card on the felt 20.75, his cards 20.75, ashtray 65.05; lies in none
+ZZT You CAP 1.5 mm (k 0.1800224407): toward T's place, the rail NOT asked: clear by 1 mm at 30.22 mm = 0.480 of a breadth, (-0.2790,0.3729); its outline to: the rail -22.17 (IN THE RAIL); a card on the felt 25.54, his cards 25.54, a roll 26.24, ashtray 88.22; lies in none
+ZZT You CAP 1.5 mm (k 0.1800224407): THE LEAST MOVE OF THE SECOND IN ANY WAY (every whole degree, up to 120 mm) that clears by 1 mm, its outline on the felt and in no neighbour: NONE
+ZZT You CAP BARE (k 0): as it stands the two piles' outlines lie 21.89 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 21.89 mm; the first's outline to: the rail 8.73; the keys 20.84, a roll 47.35, ashtray 61.93, a card on the felt 85.45; lies in none; the second's to: the rail 6.97; a roll 7.76, a card on the felt 23.91, his cards 23.91, ashtray 60.11; lies in none
+ZZT You CAP BARE (k 0): ALONG T'S STEP the outlines clear by 1 mm when the second is moved 24.45 mm = 0.388 of an oblong's breadth: OVER 0.30; the second at (-0.2558,0.3639), 0.479 L along, 1.046 W across; 0 of the opening's 7 pairs in one another; its outline to: the rail 0.25; a roll 3.04, a card on the felt 3.17, his cards 3.17, ashtray 72.05; lies in none
+ZZT You CAP BARE (k 0): TOWARD T'S OWN PLACE of the second (35.01 mm away, way (-0.2971,0.9549)) AS FAR AS THE RAIL LETS (its outline on the felt): 7.54 mm = 0.120 of a breadth, to (-0.2722,0.3512), 0.356 L along, 0.844 W across; there the outlines lie 15.52 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 15.52 mm; its outline to: the rail 0.00; a roll 11.79, a card on the felt 21.68, his cards 21.68, ashtray 67.35; lies in none
+ZZT You CAP BARE (k 0): toward T's place, the rail NOT asked: clear by 1 mm at 27.08 mm = 0.430 of a breadth, (-0.2780,0.3699); its outline to: the rail -18.14 (IN THE RAIL); a roll 24.86, a card on the felt 25.42, his cards 25.42, ashtray 86.31; lies in none
+ZZT You CAP BARE (k 0): THE LEAST MOVE OF THE SECOND IN ANY WAY (every whole degree, up to 120 mm) that clears by 1 mm, its outline on the felt and in no neighbour: 24.36 mm = 0.387 of a breadth, way 55 deg from +x toward +z, to (-0.2560,0.3640)
+ZZT Vince: layout.ts first (-0.395,0.026) turned 90, second (-0.35,0.088) turned 105; T's own middles from its pixels (-0.3952,0.0258) and (-0.3498,0.0881): the first stands 0.29 mm and the second 0.21 mm from T's; T'S OWN STEP 77.09 mm, its way (0.5889,0.8082); as it stands the second lies 0.463 L along, 0.714 W across of the first
+ZZT Vince CAP AS BUILT (k 1): as it stands the two piles' outlines lie 47.15 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 39.33 mm; the first's outline to: the rail 73.40; a glass 26.03, a roll 48.20, his cards 52.35, the keys 55.91; lies in none; the second's to: the rail 111.28; the keys 0.00, a roll 20.74, his cards 52.57, ashtray 79.15; LIES IN: the keys
+ZZT Vince CAP AS BUILT (k 1): ALONG T'S STEP the outlines clear by 1 mm when the second is moved 81.76 mm = 1.298 of an oblong's breadth: OVER 0.30; the second at (-0.3019,0.1541), 0.956 L along, 1.478 W across; 0 of the opening's 7 pairs in one another; its outline to: the rail 121.20; the keys 12.48, ashtray 29.45, a roll 36.78, his cards 111.00; lies in none
+ZZT Vince CAP 3 mm (k 0.3602442381): as it stands the two piles' outlines lie 38.92 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 36.05 mm; the first's outline to: the rail 77.92; a glass 29.35, a roll 52.45, his cards 56.60, the keys 59.23; lies in none; the second's to: the rail 115.58; the keys 0.07, a roll 25.56, his cards 56.68, ashtray 83.30; lies in none
+ZZT Vince CAP 3 mm (k 0.3602442381): ALONG T'S STEP the outlines clear by 1 mm when the second is moved 67.80 mm = 1.076 of an oblong's breadth: OVER 0.30; the second at (-0.3101,0.1428), 0.872 L along, 1.348 W across; 0 of the opening's 7 pairs in one another; its outline to: the rail 125.72; the keys 12.29, a roll 30.33, ashtray 39.95, his cards 102.55; lies in none
+ZZT Vince CAP 1.5 mm (k 0.1800224407): as it stands the two piles' outlines lie 36.60 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 35.15 mm; the first's outline to: the rail 79.20; a glass 30.29, a roll 53.65, his cards 57.80, the keys 60.17; lies in none; the second's to: the rail 116.78; the keys 1.28, a roll 26.93, his cards 57.87, ashtray 84.47; lies in none
+ZZT Vince CAP 1.5 mm (k 0.1800224407): ALONG T'S STEP the outlines clear by 1 mm when the second is moved 63.84 mm = 1.013 of an oblong's breadth: OVER 0.30; the second at (-0.3124,0.1396), 0.848 L along, 1.311 W across; 0 of the opening's 7 pairs in one another; its outline to: the rail 126.92; the keys 12.23, a roll 28.88, ashtray 42.92, his cards 100.17; lies in none
+ZZT Vince CAP BARE (k 0): as it stands the two piles' outlines lie 34.27 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 34.27 mm; the first's outline to: the rail 80.48; a glass 31.24, a roll 54.85, his cards 59.00, the keys 61.12; lies in none; the second's to: the rail 117.99; the keys 2.49, a roll 28.29, his cards 59.07, ashtray 85.65; lies in none
+ZZT Vince CAP BARE (k 0): ALONG T'S STEP the outlines clear by 1 mm when the second is moved 59.89 mm = 0.951 of an oblong's breadth: OVER 0.30; the second at (-0.3147,0.1364), 0.824 L along, 1.274 W across; 0 of the opening's 7 pairs in one another; its outline to: the rail 128.08; the keys 12.17, a roll 28.06, ashtray 45.90, his cards 97.79; lies in none
+ZZT Sal: layout.ts first (-0.276,-0.323) turned 0, second (-0.23,-0.26) turned 14; T's own middles from its pixels (-0.2759,-0.3231) and (-0.2297,-0.2608): the first stands 0.14 mm and the second 0.88 mm from T's; T'S OWN STEP 77.62 mm, its way (0.5963,0.8027); as it stands the second lies 0.343 L along, 1.000 W across of the first
+ZZT Sal CAP AS BUILT (k 1): as it stands the two piles' outlines lie 20.63 mm IN ONE ANOTHER; 6 of the opening's 7 pairs in one another, the deepest 14.83 mm; the first's outline to: the rail 17.07; a roll 15.15, his cards 98.04, another's cards 99.10, a glass 139.18; lies in none; the second's to: the rail 101.39; a roll 0.00, another's cards 21.22, his cards 47.10, a glass 98.55; LIES IN: a roll
+ZZT Sal CAP AS BUILT (k 1): ALONG T'S STEP the outlines clear by 1 mm when the second is moved 23.43 mm = 0.372 of an oblong's breadth: OVER 0.30; the second at (-0.2160,-0.2412), 0.448 L along, 1.298 W across; 0 of the opening's 7 pairs in one another; its outline to: the rail 124.37; another's cards 2.41, a roll 12.23, his cards 33.13, a glass 97.95; lies in none
+ZZT Sal CAP 3 mm (k 0.3602442381): as it stands the two piles' outlines lie 11.29 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 9.22 mm; the first's outline to: the rail 21.32; a roll 18.47, his cards 101.36, another's cards 103.35, a glass 143.70; lies in none; the second's to: the rail 105.94; a roll 2.11, another's cards 25.21, his cards 49.98, a glass 102.25; lies in none
+ZZT Sal CAP 3 mm (k 0.3602442381): ALONG T'S STEP the outlines clear by 1 mm when the second is moved 13.32 mm = 0.211 of an oblong's breadth: INSIDE 0.30; the second at (-0.2221,-0.2493), 0.403 L along, 1.170 W across; 0 of the opening's 7 pairs in one another; its outline to: the rail 119.00; a roll 9.59, another's cards 14.52, his cards 42.04, a glass 101.35; lies in none
+ZZT Sal CAP 1.5 mm (k 0.1800224407): as it stands the two piles' outlines lie 8.66 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 7.62 mm; the first's outline to: the rail 22.52; a roll 19.41, his cards 102.30, another's cards 104.55, a glass 144.98; lies in none; the second's to: the rail 107.23; a roll 3.26, another's cards 26.34, his cards 50.80, a glass 103.31; lies in none
+ZZT Sal CAP 1.5 mm (k 0.1800224407): ALONG T'S STEP the outlines clear by 1 mm when the second is moved 10.46 mm = 0.166 of an oblong's breadth: INSIDE 0.30; the second at (-0.2238,-0.2516), 0.390 L along, 1.133 W across; 0 of the opening's 7 pairs in one another; its outline to: the rail 117.49; a roll 8.86, another's cards 17.95, his cards 44.56, a glass 102.45; lies in none
+ZZT Sal CAP BARE (k 0): as it stands the two piles' outlines lie 6.02 mm IN ONE ANOTHER; 7 of the opening's 7 pairs in one another, the deepest 6.02 mm; the first's outline to: the rail 23.73; a roll 20.35, his cards 103.25, another's cards 105.75, a glass 146.26; lies in none; the second's to: the rail 108.52; a roll 4.41, another's cards 27.48, his cards 51.62, a glass 104.38; lies in none
+ZZT Sal CAP BARE (k 0): ALONG T'S STEP the outlines clear by 1 mm when the second is moved 7.60 mm = 0.121 of an oblong's breadth: INSIDE 0.30; the second at (-0.2255,-0.2539), 0.377 L along, 1.097 W across; 0 of the opening's 7 pairs in one another; its outline to: the rail 115.97; a roll 8.12, another's cards 21.38, his cards 47.09, a glass 103.61; lies in none
+
+THE PROBE, whole (/home/user/probes/zz_step.test.ts)
+// PROBE, never committed (taken out again): the lead's B4743 (2), read before any place is moved.
+// Each man's second pile moved along T's own step (from T's first middle to T's second middle) until the two
+// piles' outlines clear by 1 mm with the scatter at its cap; the player's second also toward T's own place as
+// far as the rail lets. Nothing is built: layout.ts's places, kinds.ts's sizes, landing.ts's gapBetween.
+// THE SCATTER AT ITS CAP: a pile's outline is the hull of a stack laid at every scatter money.ts can give it
+// (dx and dz each from -S to +S, the turn from -T/2 to +T/2, 9 turns between, all 4 corners of dx, dz), so it
+// holds for EVERY stack number, not for 200 of them. Caps: k = 1 as built (S 4 mm, T 0.08 rad), k = 0.3602442381
+// (no stack more than 3 mm outside the bare stack), k = 0.1800224407 (1.5 mm), k = 0 (bare, no scatter).
+// NO_COLOR=1 npx vitest run --project unit tests/zz_step.test.ts
+import { describe, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom, valueAt } from "../src/core/random";
+import { emptyWorld, type Ctx, type Thing } from "../src/core/world";
+import { PLACES, ROWS, SEAT_NAMES, TABLE, rowPlace, type Flat } from "../src/scenes/table/layout";
+import { kindOf } from "../src/scenes/table/kinds";
+import { setPictureT } from "../src/scenes/table/setup";
+import { system } from "../src/scenes/table";
+import { footprintOf, gapBetween } from "../src/scenes/table/landing";
+
+const S = kindOf("stack").size;
+const C = kindOf("card").size;
+const L = S[0], W = S[2];
+const rect = (at: Flat, yaw: number, lx: number, lz: number): Flat[] => {
+  const c = Math.cos(yaw), s = Math.sin(yaw);
+  return ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as Flat[]).map(([a, b]) => {
+    const x = (a * lx) / 2, z = (b * lz) / 2;
+    return [at[0] + x * c + z * s, at[1] - x * s + z * c] as Flat;
+  });
+};
+const hull = (pts: Flat[]): Flat[] => {
+  const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o: Flat, a: Flat, b: Flat) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo: Flat[] = [];
+  for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  const up: Flat[] = [];
+  for (const q of [...p].reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+};
+const inOneAnother = (a: readonly Flat[], b: readonly Flat[]): number => {
+  let least = Infinity;
+  for (const poly of [a, b]) for (let i = 0; i < poly.length; i++) {
+    const p = poly[i], q = poly[(i + 1) % poly.length];
+    const nx = -(q[1] - p[1]), nz = q[0] - p[0], len = Math.hypot(nx, nz);
+    if (len === 0) continue;
+    let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+    for (const v of a) { const d = (v[0] * nx + v[1] * nz) / len; if (d < a0) a0 = d; if (d > a1) a1 = d; }
+    for (const v of b) { const d = (v[0] * nx + v[1] * nz) / len; if (d < b0) b0 = d; if (d > b1) b1 = d; }
+    const over = Math.min(a1, b1) - Math.max(a0, b0);
+    if (over <= 0) return 0;
+    least = Math.min(least, over);
+  }
+  return least;
+};
+const move = (h: Flat[], at: Flat): Flat[] => h.map((p) => [p[0] + at[0], p[1] + at[1]] as Flat);
+const mm = (v: number) => (v * 1000).toFixed(2);
+/** The outline of a pile about (0, 0) with the scatter at its cap k: every scatter money.ts can give a stack. */
+const capHull = (yaw: number, k: number): Flat[] => {
+  if (k === 0) return rect([0, 0], yaw, L, W);
+  const pts: Flat[] = [];
+  for (const dx of [-1, 1]) for (const dz of [-1, 1]) for (let i = 0; i <= 10; i++) pts.push(...rect([dx * 0.004 * k, dz * 0.004 * k], yaw + (i / 10 - 0.5) * 0.08 * k, L, W));
+  return hull(pts);
+};
+/** Stack n of pile i about (0, 0), as money.ts lays it, the scatter scaled by k. */
+const stackAbout = (yaw: number, pile: number, n: number, k: number): Flat[] =>
+  rect([(valueAt(config.seed, pile, n, 1) - 0.5) * 2 * 0.004 * k, (valueAt(config.seed, pile, n, 2) - 0.5) * 2 * 0.004 * k], yaw + (valueAt(config.seed, pile, n, 3) - 0.5) * 0.08 * k, L, W);
+const classOf = (id: string, seat: string): string =>
+  id.startsWith("row.") ? (id.startsWith(`row.${seat}.`) ? "his cards" : "another's cards") : id.startsWith("keys") ? "the keys" : id.startsWith("roll.") ? "a roll" : id.startsWith("glass") ? "a glass" : id.startsWith("card.") ? "a card on the felt" : id.replace(/\(.*$/, "");
+const T_PX: Record<string, [Flat, Flat]> = { You: [[608, 977.5], [633, 1012.5]], Sal: [[635.5, 619], [661.5, 654]], Vince: [[568.5, 815], [594, 850]], Donnie: [[983, 804.5], [1008.5, 840]] };
+const fromPx = (p: Flat): Flat => [(p[0] - 790.5) / 561.7, (p[1] - 800.5) / 561.7];
+const KS: [string, number][] = [["AS BUILT (k 1)", 1], ["3 mm (k 0.3602442381)", 0.3602442381], ["1.5 mm (k 0.1800224407)", 0.1800224407], ["BARE (k 0)", 0]];
+
+describe("zz step", () => {
+  it("print", () => {
+    const out: string[] = [];
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+    const w1 = emptyWorld(config, config.seed);
+    system.init(w1, ctx);
+    const w2 = emptyWorld(config, config.seed);
+    setPictureT(w2.things);
+    const others: { id: string; poly: Flat[] }[] = [];
+    const seen = new Set<string>();
+    for (const [tag, w] of [["init", w1], ["T", w2]] as const)
+      for (const t of w.things.list as Thing[]) {
+        if (!t || t.kind === "stack" || t.where !== "table" || t.heldBy !== null) continue;
+        const key = `${t.id}@${t.p[0].toFixed(4)},${t.p[2].toFixed(4)}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        others.push({ id: `${t.id}(${tag})`, poly: footprintOf(t) as Flat[] });
+      }
+    for (const seat of SEAT_NAMES) for (let slot = 0; slot < 5; slot++) others.push({ id: `row.${seat}.${slot}`, poly: rect(rowPlace(seat, slot), ROWS[seat].yaw, C[0], C[2]) });
+    out.push(`ZZT a stack ${mm(L)} x ${mm(W)} mm; the felt's radius ${mm(TABLE.feltRadius)} mm; the bar on a move: 0.30 of ${mm(W)} = ${mm(0.3 * W)} mm; neighbours read: ${others.length} outlines`);
+    for (const [name, k] of KS) {
+      const h = capHull(0, k);
+      const xs = h.map((p) => Math.abs(p[0]) - L / 2), zs = h.map((p) => Math.abs(p[1]) - W / 2);
+      let wl = -Infinity, ww = -Infinity; // the worst of stack numbers 0 to 199 of both piles, beside the cap
+      for (let pile = 0; pile < 2; pile++) for (let n = 0; n < 200; n++) for (const p of stackAbout(0, pile, n, k)) { wl = Math.max(wl, Math.abs(p[0]) - L / 2); ww = Math.max(ww, Math.abs(p[1]) - W / 2); }
+      out.push(`ZZT CAP ${name}: scatter ${mm(0.004 * k)} mm along x and z, turn +-${((0.04 * k * 180) / Math.PI).toFixed(3)} deg; the cap's outline lies past a short side ${mm(Math.max(...xs))} mm, past a long side ${mm(Math.max(...zs))} mm of the bare stack; stack numbers 0 to 199 of both piles reach ${mm(wl)} and ${mm(ww)} mm`);
+    }
+    for (const seat of SEAT_NAMES) {
+      const place = PLACES.find((p) => p.id === `money.${seat}`)!;
+      const spots = place.parts.filter((p) => p.kind === "stack").map((p) => ({ at: p.at as Flat, yaw: p.yaw }));
+      const t0 = fromPx(T_PX[seat][0]), t1 = fromPx(T_PX[seat][1]);
+      const stepLen = Math.hypot(t1[0] - t0[0], t1[1] - t0[1]);
+      const u: Flat = [(t1[0] - t0[0]) / stepLen, (t1[1] - t0[1]) / stepLen];
+      const frame = (a: Flat, b: Flat) => { const c = Math.cos(spots[0].yaw), s = Math.sin(spots[0].yaw), dx = b[0] - a[0], dz = b[1] - a[1]; return `${Math.abs((dx * c - dz * s) / L).toFixed(3)} L along, ${Math.abs((dx * s + dz * c) / W).toFixed(3)} W across`; };
+      out.push(`ZZT ${seat}: layout.ts first (${spots[0].at}) turned ${((spots[0].yaw * 180) / Math.PI).toFixed(0)}, second (${spots[1].at}) turned ${((spots[1].yaw * 180) / Math.PI).toFixed(0)}; T's own middles from its pixels (${t0.map((v) => v.toFixed(4))}) and (${t1.map((v) => v.toFixed(4))}): the first stands ${mm(Math.hypot(spots[0].at[0] - t0[0], spots[0].at[1] - t0[1]))} mm and the second ${mm(Math.hypot(spots[1].at[0] - t1[0], spots[1].at[1] - t1[1]))} mm from T's; T'S OWN STEP ${mm(stepLen)} mm, its way (${u.map((v) => v.toFixed(4))}); as it stands the second lies ${frame(spots[0].at, spots[1].at)} of the first`);
+      for (const [name, k] of KS) {
+        const h0 = move(capHull(spots[0].yaw, k), spots[0].at), h1 = capHull(spots[1].yaw, k);
+        const real0 = [0, 2, 4, 6, 8, 10, 12, 14].map((n) => move(stackAbout(spots[0].yaw, 0, n, k), spots[0].at));
+        const real1 = [1, 3, 5, 7, 9, 11, 13].map((n) => stackAbout(spots[1].yaw, 1, n, k));
+        const pairsAt = (at: Flat) => { let p = 0, deep = 0; for (let j = 0; j < 7; j++) { const d = inOneAnother(real0[j], move(real1[j], at)); if (d > 1e-6) { p++; deep = Math.max(deep, d); } } return `${p} of the opening's 7 pairs in one another${p ? `, the deepest ${mm(deep)} mm` : ""}`; };
+        const railOf = (h: Flat[]) => Math.min(...h.map((c) => TABLE.feltRadius - Math.hypot(c[0], c[1])));
+        const near = (h: Flat[]) => {
+          const by: Record<string, number> = {};
+          for (const o of others) { const kk = classOf(o.id, seat); const g = gapBetween(h, o.poly); if (by[kk] === undefined || g < by[kk]) by[kk] = g; }
+          const inIt = Object.entries(by).filter(([, g]) => g <= 0).map(([kk]) => kk);
+          return `the rail ${mm(railOf(h))}${railOf(h) < 0 ? " (IN THE RAIL)" : ""}; ` + Object.entries(by).sort((x, y) => x[1] - y[1]).slice(0, 4).map(([kk, g]) => `${kk} ${mm(g)}`).join(", ") + (inIt.length ? `; LIES IN: ${inIt.join(", ")}` : "; lies in none");
+        };
+        const at = (d: number, way: Flat): Flat => [spots[1].at[0] + way[0] * d, spots[1].at[1] + way[1] * d];
+        const clear = (d: number, way: Flat) => gapBetween(h0, move(h1, at(d, way))) >= 0.001;
+        const now = inOneAnother(h0, move(h1, spots[1].at));
+        out.push(`ZZT ${seat} CAP ${name}: as it stands the two piles' outlines lie ${now > 0 ? `${mm(now)} mm IN ONE ANOTHER` : `${mm(gapBetween(h0, move(h1, spots[1].at)))} mm apart`}; ${pairsAt(spots[1].at)}; the first's outline to: ${near(h0)}; the second's to: ${near(move(h1, spots[1].at))}`);
+        const least = (way: Flat, upTo: number): number | null => { let d = 0; while (d <= upTo && !clear(d, way)) d += 0.00005; if (d > upTo) return null; let lo = Math.max(0, d - 0.00005), hi = d; for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; if (clear(m, way)) hi = m; else lo = m; } return hi; };
+        const d = least(u, 0.3);
+        if (d === null) out.push(`ZZT ${seat} CAP ${name}: ALONG T'S STEP: no clear place within 300 mm`);
+        else out.push(`ZZT ${seat} CAP ${name}: ALONG T'S STEP the outlines clear by 1 mm when the second is moved ${mm(d)} mm = ${(d / W).toFixed(3)} of an oblong's breadth: ${d / W <= 0.3 ? "INSIDE 0.30" : "OVER 0.30"}; the second at (${at(d, u).map((v) => v.toFixed(4))}), ${frame(spots[0].at, at(d, u))}; ${pairsAt(at(d, u))}; its outline to: ${near(move(h1, at(d, u)))}`);
+        if (seat === "You") {
+          // toward T's own place of the second, as far as the rail lets: its outline stays on the felt
+          const toT: Flat = [t1[0] - spots[1].at[0], t1[1] - spots[1].at[1]];
+          const len = Math.hypot(toT[0], toT[1]);
+          const v: Flat = [toT[0] / len, toT[1] / len];
+          let far = 0;
+          for (let x = 0; x <= len + 1e-12; x += 0.00001) { if (railOf(move(h1, at(x, v))) < 0) break; far = x; }
+          const there = at(far, v);
+          const deep = inOneAnother(h0, move(h1, there));
+          out.push(`ZZT You CAP ${name}: TOWARD T'S OWN PLACE of the second (${mm(len)} mm away, way (${v.map((x) => x.toFixed(4))})) AS FAR AS THE RAIL LETS (its outline on the felt): ${far >= len - 1e-5 ? "all the way" : `${mm(far)} mm`} = ${(far / W).toFixed(3)} of a breadth, to (${there.map((x) => x.toFixed(4))}), ${frame(spots[0].at, there)}; there the outlines lie ${deep > 0 ? `${mm(deep)} mm IN ONE ANOTHER` : `${mm(gapBetween(h0, move(h1, there)))} mm apart`}; ${pairsAt(there)}; its outline to: ${near(move(h1, there))}`);
+          const d2 = least(v, 0.3);
+          out.push(`ZZT You CAP ${name}: toward T's place, the rail NOT asked: ${d2 === null ? "no clear place within 300 mm" : `clear by 1 mm at ${mm(d2)} mm = ${(d2 / W).toFixed(3)} of a breadth, (${at(d2, v).map((x) => x.toFixed(4))}); its outline to: ${near(move(h1, at(d2, v)))}`}`);
+          // the least move of the second in ANY way that clears by 1 mm with its outline on the felt and in no neighbour
+          let best: { d: number; a: number } | null = null;
+          for (let a = 0; a < 360; a += 1) { const wv: Flat = [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)]; const dd = least(wv, best ? best.d : 0.12); if (dd === null) continue; const h = move(h1, at(dd, wv)); if (railOf(h) < 0) continue; if (others.some((o) => gapBetween(h, o.poly) <= 0)) continue; if (!best || dd < best.d) best = { d: dd, a }; }
+          out.push(`ZZT You CAP ${name}: THE LEAST MOVE OF THE SECOND IN ANY WAY (every whole degree, up to 120 mm) that clears by 1 mm, its outline on the felt and in no neighbour: ${best ? `${mm(best.d)} mm = ${(best.d / W).toFixed(3)} of a breadth, way ${best.a} deg from +x toward +z, to (${at(best.d, [Math.cos((best.a * Math.PI) / 180), Math.sin((best.a * Math.PI) / 180)]).map((x) => x.toFixed(4))})` : "NONE"}`);
+        }
+      }
+    }
+    console.log(out.join("\n"));
+  }, 600000);
+});
