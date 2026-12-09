@@ -1,0 +1,106 @@
+files 97 failed files 7 | tests passed 451 failed 8 other 0 | numTotal 459 numFailed 8 numPending 0 numTodo 0
+scene.sal.actions-props: 5/5
+scene.sal.all-clips: 3/3
+scene.sal.audio-and-perf: 2/2
+scene.sal.b1000-cigar-return: 1/1
+scene.sal.b1000-rest-hand: 2/2
+scene.sal.b1197-cut-sip: 2/2
+scene.sal.b1813-sip1-looks: 6/6
+scene.sal.b2518-brow-fold-nostril: 3/3
+scene.sal.b2611-brow-holes.browser: 4/4
+scene.sal.b2617-laugh-eye-opening.browser: 3/4 FILE failed
+     RED: film: F1.03 f124 close 13.3 deg (dart=0) eye opening slant <= 0 deg and mid height in [16.0%, 26.0%] of width
+scene.sal.b2701-iris-lower-arc.browser: 2/2
+scene.sal.b2712-laugh-pupil-hidden.browser: 2/2
+scene.sal.b2763-eyeball-radial-guard: 3/3
+scene.sal.b707-sip-look: 15/16 FILE failed
+     RED: the longest list of befores in the three nights is under the most it may hold (16)
+scene.sal.b720-hand-rule: 5/5
+scene.sal.b798-holdsteps: 4/4
+scene.sal.b931-gather: 6/6
+scene.sal.befores-keep: 2/2
+scene.sal.befores-knocks: 1/1
+scene.sal.blink-slit.browser: 1/1
+scene.sal.body-wholestep: 27/27
+scene.sal.cigar-drawn: 7/7
+scene.sal.closed-lid-colour.browser: 1/1
+scene.sal.closed-lid-spread.browser: 1/1
+scene.sal.collar: 3/3
+scene.sal.collar-cap: 4/4
+scene.sal.collar-yield-edges: 2/2
+scene.sal.collar.browser: 9/9
+scene.sal.concurrency: 2/2
+scene.sal.draw-cost: 4/4
+scene.sal.engine-integration: 2/2
+scene.sal.eye-glint.browser: 8/8
+scene.sal.eyewhite-film.browser: 1/1
+scene.sal.fold1-one-track: 1/1
+scene.sal.handsteps: 10/10
+scene.sal.head-cost: 16/16
+scene.sal.head-nod: 6/6
+scene.sal.head-seat: 2/2
+scene.sal.head-serve: 2/2
+scene.sal.head-slice: 25/25
+scene.sal.head-takeoff: 2/2
+scene.sal.head-takeoff-calledoff: 6/6
+scene.sal.headsteps: 2/2
+scene.sal.headsum-once: 4/4
+scene.sal.idle-start: 7/7
+scene.sal.jaw-open-parity: 3/3
+scene.sal.joined: 14/14
+scene.sal.k4-brow-and-skin: 4/4
+scene.sal.laugh-flap.browser: 1/1
+scene.sal.laugh-look: 9/9
+scene.sal.lid-edge-and-glint: 7/8 FILE failed
+     RED: film: outer-corner box has 0 pale specks (>145 lum; skin reading printed) and rough holds matte roughness (>=2
+scene.sal.lid-rim.browser: 0/1 FILE failed
+     RED: at rest, look at his cards, and blink half, rough lower-lid rim lightest px is at most 15 levels above film on
+scene.sal.lifecycle: 4/4
+scene.sal.lip-rim: 4/6 FILE failed
+     RED: film: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8ca5442 had 334 o
+     RED: rough: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8ca5442 had 294 
+scene.sal.lip-seam-parity: 2/2
+scene.sal.loading: 7/7
+scene.sal.lower-lip-step.browser: 0/1 FILE failed
+     RED: steepest 8-column fall and RMS off best 2nd-degree curve stay within scaled copy bars (6 px / 0.9 px at 134 px
+scene.sal.mouth-drawn: 4/4
+scene.sal.pbr-and-budget: 4/4
+scene.sal.pitch30-clearance: 2/2
+scene.sal.places: 3/3
+scene.sal.plainchange: 4/4
+scene.sal.played: 7/7
+scene.sal.rough-albedo-card: 1/1
+scene.sal.rough-cull: 1/1
+scene.sal.rough-lid-dots-and-crease: 2/3 FILE failed
+     RED: B2474 (3)(b): rough upper-lid meeting rim carries a dark lash-line crease (p10 <= 98 lum, contrast >= 28 lum, 
+scene.sal.rough-lid-wedge-block.browser: 1/1
+scene.sal.rough-shape-parity: 2/2
+scene.sal.serve: 10/10
+scene.sal.serve-step: 2/2
+scene.sal.sip-glass: 5/5
+scene.sal.slerp-alias: 1/1
+scene.sal.slice-keys: 1/1
+scene.sal.smoke-stress: 4/4
+scene.sal.smoke-track: 3/3
+scene.sal.smokecaption: 8/8
+scene.sal.sync-fan: 2/2
+scene.sal.takeoff: 3/3
+scene.sal.takeoff-fingers: 2/2
+scene.sal.takeoff-onehold: 2/2
+scene.sal.takeoff-slide: 2/2
+scene.sal.tier-switch: 2/2
+scene.sal.transitions: 5/5
+scene.sal.under-eye-color.browser: 2/2
+scene.sal.vr-and-resilience: 3/3
+scene.sal.walkhome: 4/4
+scene.sal.walkhome-cutters: 34/34
+scene.sal.walkhome-seeds: 11/11
+scene.sal.walkhome-table: 1/1
+scene.sal.whole-blink.browser: 1/1
+scene.sal.wrist: 3/3
+scene.sal.wristjump: 5/5
+world.sal.bodymask: 4/4
+world.sal.bodymask.whole: 2/2
+world.sal.browband: 2/2
+world.sal.eyewhite: 2/2
+world.sal.sockets: 13/13

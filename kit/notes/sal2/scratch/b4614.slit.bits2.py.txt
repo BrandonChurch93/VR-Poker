@@ -1,0 +1,64 @@
+# SCRATCH B4614: the pale cloth beside the jaw that is not a wing, by the file's own islands.
+# From the passes of the m335 staging already on disk (tree/<tier>.bind = the shirt mesh's file place of each px)
+# and the body files. Reads only.
+import json, struct, sys, numpy as np
+from PIL import Image
+from scipy import ndimage
+R='/home/user/workspace/vr/public/assets/men/'
+def glb(p):
+    b=open(p,'rb').read(); o=12; jl,_=struct.unpack('<II',b[o:o+8]); j=json.loads(b[o+8:o+8+jl]); o+=8+jl; bl,_=struct.unpack('<II',b[o:o+8]); return j,b[o+8:o+8+bl]
+CT={5126:('<f4',4),5123:('<u2',2),5125:('<u4',4),5121:('u1',1)}; NC={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}
+def acc(j,bn,i):
+    a=j['accessors'][i]; bv=j['bufferViews'][a['bufferView']]; dt,sz=CT[a['componentType']]; n=NC[a['type']]
+    off=bv.get('byteOffset',0)+a.get('byteOffset',0); st=bv.get('byteStride',0)
+    if st and st!=sz*n: return np.array([np.frombuffer(bn,dt,n,off+k*st) for k in range(a['count'])])
+    return np.frombuffer(bn,dt,a['count']*n,off).reshape(a['count'],n) if n>1 else np.frombuffer(bn,dt,a['count'],off)
+def mesh(tier):
+    j,bn=glb(R+f'sal-body.{tier}.glb'); name='sal_body' if tier=='rough' else 'sal_shirt'
+    m=[m for m in j['meshes'] if m['name']==name][0]; out=[]
+    for pr in m['primitives']:
+        P=acc(j,bn,pr['attributes']['POSITION']).astype(float); I=acc(j,bn,pr['indices']).astype(int).reshape(-1,3)
+        C=acc(j,bn,pr['attributes']['COLOR_0']).astype(float) if 'COLOR_0' in pr['attributes'] else None
+        if C is not None and C.max()>1.5: C=C/ (65535.0 if C.max()>255 else 255.0)
+        out.append((P,I,C,pr.get('material')))
+    return j,out
+def islands(P,I):
+    key={}; par=np.arange(len(P))
+    def f(a):
+        while par[a]!=a: par[a]=par[par[a]]; a=par[a]
+        return a
+    for i,p in enumerate(P):
+        k=tuple(np.round(p*20000).astype(int)); q=key.get(k)
+        if q is None: key[k]=i
+        else: par[f(i)]=f(q)
+    for a,b,c in I: par[f(b)]=f(a); par[f(c)]=f(a)
+    return np.array([f(i) for i in range(len(P))])
+for tier in ('rough','film'):
+    d='tree'; J=json.load(open(f'{d}/{tier}.names.json')); W,H=J['w'],J['h']; names=J['names']
+    still=np.asarray(Image.open(f'{d}/{tier}.still.png').convert('RGB')).astype(float)
+    rd=lambda n: np.frombuffer(open(f'{d}/{tier}.{n}.rgba','rb').read(),np.uint8).reshape(H,W,4)[::-1]
+    ID,PA,WI,BI=rd('id'),rd('paint'),rd('wing'),rd('bind'); idx=ID[...,0].astype(int)+ID[...,1].astype(int)*256; front=ID[...,2]>127
+    wing=WI[...,0]>127; sname='sal_body' if tier=='rough' else 'sal_shirt'
+    isS=np.zeros((H,W),bool)
+    for i,n in enumerate(names):
+        if n.split('<')[0]==sname: isS|=(idx==i)
+    pa=PA[...,:3]/255.0; cream=isS&~wing&(pa[...,0]>0.55)&(pa[...,1]>0.4)
+    place=np.stack([BI[...,0]/255*0.5-0.25, BI[...,1]/255*0.3+0.9, BI[...,2]/255*0.3-0.05],-1)
+    j,prims=mesh(tier); print(tier,'mesh',sname,'primitives',len(prims),[ (len(P),len(I)) for P,I,C,m in prims])
+    P,I,C,_=prims[0]; isl=islands(P,I)
+    # the file's islands near the neck
+    roots,counts=np.unique(isl,return_counts=True)
+    lab,n=ndimage.label(cream,structure=np.ones((3,3)))
+    for k in range(1,n+1):
+        yy,xx=np.nonzero(lab==k)
+        if yy.min()>=300 or len(yy)<3: continue
+        pl=place[yy,xx]; m=pl.mean(0)
+        # nearest file points to each px's file place
+        d2=((P[None,:,:]-pl[:,None,:])**2).sum(-1); near=d2.argmin(1); rs,cs=np.unique(isl[near],return_counts=True); r=rs[cs.argmax()]
+        pts=np.nonzero(isl==r)[0]; tri=np.nonzero(np.isin(I[:,0],pts))[0]
+        col=C[pts,:3].mean(0) if C is not None else None
+        print('  %d px x %d-%d y %d-%d (front %d): file place x %.3f..%.3f y %.3f..%.3f z %.3f..%.3f; nearest island: %d points, %d triangles, x %.3f..%.3f y %.3f..%.3f z %.3f..%.3f%s; px on it %d of %d; farthest px from a point of it %.1f mm'%(len(yy),xx.min(),xx.max(),yy.min(),yy.max(),front[yy,xx].sum(),pl[:,0].min(),pl[:,0].max(),pl[:,1].min(),pl[:,1].max(),pl[:,2].min(),pl[:,2].max(),len(pts),len(tri),P[pts,0].min(),P[pts,0].max(),P[pts,1].min(),P[pts,1].max(),P[pts,2].min(),P[pts,2].max(),'' if col is None else '; colour %.2f,%.2f,%.2f'%tuple(col),cs.max(),len(yy),np.sqrt(d2.min(1)).max()*1000))
+    big=[(c,r) for r,c in zip(roots,counts) if P[isl==r,1].max()>1.0 and P[isl==r,1].min()>0.9]
+    print('  islands of the mesh lying wholly over file y 0.9 (points, x, y, z, colour):')
+    for c,r in sorted(big,reverse=True)[:12]:
+        pts=np.nonzero(isl==r)[0]; print('    %d points x %.3f..%.3f y %.3f..%.3f z %.3f..%.3f'%(c,P[pts,0].min(),P[pts,0].max(),P[pts,1].min(),P[pts,1].max(),P[pts,2].min(),P[pts,2].max())+('' if C is None else ' colour %.2f,%.2f,%.2f'%tuple(C[pts,:3].mean(0))))

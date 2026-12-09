@@ -1,0 +1,36 @@
+# SCRATCH B4614: a print by part of the pale square beside the cheek, the pale wedge by the ear and the
+# orange-red line at the chin (sheet m354), from the masks the draws of that sheet wrote. Reads only.
+import sys, numpy as np
+from PIL import Image
+from collections import Counter
+def L(d,t,n): return np.asarray(Image.open(f'{d}/{t}.{n}.png').convert('RGB')).astype(int)
+def show(d,t,box,name,pick):
+    x0,x1,y0,y1=[box[0]+130,box[1]+130,box[2]+300,box[3]+300]
+    st=L(d,t,'still'); wing=L(d,t,'wing').max(-1)>127; head=L(d,t,'head').max(-1)>127; hnw=L(d,t,'headnowing').max(-1)>127; sh=L(d,t,'shirt'); ha=L(d,t,'headalone')
+    c=Counter(); hs=[]; cols=[]; pts=[]
+    for y in range(y0,y1+1):
+        for x in range(x0,x1+1):
+            r,g,b=st[y,x]
+            if not pick(r,g,b): continue
+            part='wing' if wing[y,x] else ('head' if head[y,x] else ('shirt' if sh[y,x].max()>127 else 'other'))
+            c[part]+=1; cols.append((r,g,b)); pts.append((x,y))
+            if head[y,x] and ha[y,x][0]>127: hs.append(ha[y,x][1]/255.0)
+    n=sum(c.values())
+    if not n: print(f'  {name} {d.split("/")[-1]}: 0 px picked in still box x {x0}-{x1} y {y0}-{y1}'); return
+    m=np.mean(cols,0)
+    xs=[p[0] for p in pts]; ys=[p[1] for p in pts]
+    print(f'  {name} {d.split("/")[-1]}: {n} px picked (still x {min(xs)}-{max(xs)}, y {min(ys)}-{max(ys)}), mean {m[0]:.0f},{m[1]:.0f},{m[2]:.0f}; by part {dict(c)}' + (f'; head px height in the head file least {min(hs):.3f} most {max(hs):.3f}' if hs else ''))
+pale=lambda r,g,b: r>=240 and g>=195 and b>=165
+orange=lambda r,g,b: r>=195 and r-g>=85 and g-b>=20
+print('PALE SQUARE beside the cheek (cell boxes of the readers; pick R>=240, G>=195, B>=165)')
+for d in ['u2/A_rough_close','teeth/Up_rough_close','teeth/Vp_rough_close']:
+    show(d,'rough',(100,116,160,184),'left ',pale); show(d,'rough',(332,347,160,184),'right',pale)
+for d in ['u2/A_film_close','teeth/Up_film_close','teeth/Vp_film_close']:
+    show(d,'film',(98,112,156,184),'left ',pale); show(d,'film',(336,347,160,184),'right',pale)
+print('PALE WEDGE by the ear, film close (pick R>=225, G>=180, B>=150)')
+w=lambda r,g,b: r>=225 and g>=180 and b>=150
+for d in ['u2/A_film_close','teeth/Up_film_close','teeth/Vp_film_close']:
+    show(d,'film',(86,100,116,136),'left ',w); show(d,'film',(347,360,116,130),'right',w)
+print('ORANGE-RED LINE at the chin, rough close (pick R>=195, R-G>=85, G-B>=20)')
+for d in ['u2/A_rough_close','teeth/Up_rough_close','teeth/Vp_rough_close']:
+    show(d,'rough',(290,327,215,234),'jaw  ',orange); show(d,'rough',(234,261,240,257),'chin ',orange)
