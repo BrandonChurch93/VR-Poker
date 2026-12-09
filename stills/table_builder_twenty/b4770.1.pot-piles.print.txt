@@ -1,0 +1,306 @@
+THE POT AS LOOSE PILES: a print, no code of the game (the lead's B4770 (1)).
+First builder (table_builder_twenty). Read on 26d2d37919df26485372bdfb1c88aa85c82ca2a2 (agent/blender-table-seat-turn), a clean tree, the probe taken out after.
+Command: cp zz_piles.test.ts tests/ ; NO_COLOR=1 npx vitest run --project unit tests/zz_piles.test.ts ; rm tests/zz_piles.test.ts   (Dec 9, 2026, 12:49 AM MT, alone on the machine). Headset: UNKNOWN.
+All numbers below MEASURED by that one run. NOT CHECKED by a second road.
+
+HOW IT IS READ
+- The played night: night.first, seed 2, autoplay, until three pots are pushed. The night's own 52 layings into the pot and 38 leavings are laid again OUTSIDE the game, in the game's order.
+- "Its own potPlace(n)": taken as the heap place the game gave that stack (freePotPlace); 52 of 52 lay at a heap place.
+- Onto a pile: the pile whose top stack is nearest that place and has fewer stacks than the cap. The draw: middle within 6 mm of the stack under it (6 mm times the root of valueAt(seed, n, 21), at the angle valueAt(seed, n, 22)), turn within 10 degrees of that stack's (valueAt(seed, n, 23)); drawn in by 0.8 at a time until 0.8 of the outline is held.
+- A new pile: on a grid of 2.5 mm, the free place nearest that place, 1 mm (the game's gapBetween) from every stack of the pot and from every other thing lying on the table at that tick, all four corners inside the line (160 mm). "Turn kept": at the game's own turn only. "Turn free": its own turn first, else whole steps of 15 degrees.
+- What hides: from layout.ts eyesOf("You"), each stack a box; a thing counts hidden in part where the sight line to a point of its BASE outline on the felt passes through a box. The things are those lying on the table at tick 13699 (the game's most stacks at once, 34). No draw was made.
+- NOT ASKED, added and marked so: cap 12; and "KEPT APART" (a stack laid on a pile is also drawn in until it is 1 mm from every other pile's stacks and inside the line; a pile where no draw does so is passed over).
+
+WHAT IT READS, AS ASKED (caps 6, 8, 10)
+- Pairs in one another, the most at one tick: turn kept 3, 5, 14; turn free 2, 3, 0. Owed 0: NOT MET but at cap 10, turn free.
+- Stacks held under 0.8: 0 in all six (the least held 0.876).
+- Stacks with NO PLACE: turn kept 16, 10, 4; turn free 16, 2, 4 (of 52). Owed none: NOT MET in all six.
+- Piles, the most at once: 3 (4 at cap 8, turn free). The highest top: 36, 48, 60 mm (the game's heap as it is: 72 mm).
+- From its potPlace, the greatest and the mean: turn kept 180.8/71.1, 178.9/69.3, 170.9/66.3 mm; turn free 146.1/60.3, 196.6/72.5, 207.0/63.9 mm.
+- The farthest corner against the line's 160 mm: turn kept 162.2, 164.4, 162.1; turn free 149.9, 176.8, 187.6 mm (the game as it is: 167.5 mm, by my print 605fec88).
+- The highest pile from the seat: hides no part of any of the 79 things' base outlines, in all six. All the piles together hide in part cards of the discards and of the deck (rows below).
+- WHY PAIRS AND WHY OVER THE LINE (by reading the rows): each stack is drawn from the stack UNDER it, so a pile walks: its top lies up to 8.2 mm from its foot and its turn adds up level by level; two piles begun 1 mm apart come to stand in one another higher up, and a top's corner swings past the line.
+- WHY NO PLACE: inside the line, 1 mm from everything, three piles stand (a fourth in two of the readings); 34 stacks at once need 12 levels on three piles.
+
+SO: (1) does not read 0 and 0 with every stack placed at any cap asked. Nothing is built.
+
+NOT ASKED, for the lead's word only: KEPT APART reads 0 pairs and the farthest corner 160.0 mm or under at every cap, with NO PLACE 16, 10, 4, 4 (turn kept, caps 6, 8, 10, 12) and 10, 2, 5, 0 (turn free). Cap 12, turn free, KEPT APART: 52 of 52 laid, 0 pairs, 0 held under 0.8, three piles of 12, 10 and 12, top 72 mm, the greatest 167.3 mm and the mean 52.6 mm from its potPlace, the farthest corner 160.0 mm.
+
+WHAT LIES THERE: the game has no board (draw poker). At tick 13699 the cards lying on the table are the player's row 5, the deck 22, the discards 10; the men's cards are in their hands. A man's hand has no outline on the table's side: only the stand-in point (cards.ts holdPointOf), 200 mm over the felt; no pile under 200 mm can hide it from the seat (by reckoning, the line below). The player's own hands: UNKNOWN (the tracked hand).
+
+THE ROWS AS PRINTED
+ZZP the night: 20954 ticks, 3 pots pushed; 52 layings into the pot, 38 leavings; the most stacks at once 34 (tick 13699); at a heap place 52 of 52
+ZZP the seat's eye (layout.ts eyesOf("You")): (0.000, 1.200, 0.898), 460 mm over the felt; things lying on the table at tick 13699 beside the pot's stacks: 79 (glass 4, whiskey_bottle 1, keys 1, ashtray 1, lighter 1, die 2, house_card 1, ranking_card 1, card 37, stack 26, roll 4)
+ZZP THE GAME AS IT IS at tick 13699: 34 stacks, top 72.00000000000001 mm; the whole heap from the seat: the hidden felt reaches 190 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: card.1 [discards] 78 in 100, card.2 [discards] 26 in 100, card.4 [discards] 88 in 100, card.5 [discards] 78 in 100, card.6 [deck] 34 in 100, card.7 [deck] 34 in 100, card.8 [deck] 34 in 100, card.9 [discards] 88 in 100, card.10 [discards] 88 in 100, card.11 [discards] 26 in 100, card.12 [deck] 34 in 100, card.15 [discards] 88 in 100, card.16 [discards] 78 in 100, card.17 [deck] 34 in 100, card.19 [deck] 34 in 100, card.20 [deck] 34 in 100, card.22 [deck] 34 in 100, card.23 [deck] 34 in 100, card.25 [deck] 34 in 100, card.26 [deck] 34 in 100, card.27 [discards] 26 in 100, card.28 [deck] 34 in 100, card.30 [deck] 34 in 100, card.32 [deck] 34 in 100, card.33 [deck] 34 in 100, card.35 [deck] 34 in 100, card.36 [deck] 34 in 100, card.39 [deck] 34 in 100, card.41 [deck] 34 in 100, card.46 [deck] 34 in 100, card.49 [deck] 34 in 100, card.50 [deck] 34 in 100
+ZZP the cards lying on the table at tick 13699, by where the game says they are: discards 10, row.You of You 5, deck 22
+ZZP the men's hands, by the stand-in the table has (cards.ts holdPointOf, layout.ts MAN_HOLD): Sal (0.000, 0.940, -0.499), 200 mm over the felt; Vince (-0.499, 0.940, 0.000), 200 mm over the felt; Donnie (0.497, 0.940, 0.000), 200 mm over the felt; the sight line from the seat's eye to such a point is nowhere lower over the felt than the point itself, so a pile hides it only if its top is higher than that
+ZZP PILES cap 6 levels, a new pile's turn kept (the game's own): laid 36 of 52, NO PLACE 16; pairs in one another, the most 3 (tick 11322); held under 0.8: 0 (the least held 0.882; draws drawn in to hold 0.8: 0); piles, the most at once 3 (begun 7); the highest top 36 mm; from its potPlace, the greatest 180.8 mm (tick 12917), the mean 71.1 mm; the farthest corner from the middle 162.2 mm (the line 160)
+ZZP PILES cap 6, turn kept, at the most stacks (18): the piles' stacks 6 6 6; their feet at (0, 0) (69, -86) (-96, 27) mm; the highest pile (6 stacks, its top 5.9 mm from its foot) from the seat: the hidden felt reaches 79 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none; all the piles: the hidden felt reaches 73 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: card.1 [discards] 14 in 100, card.4 [discards] 3 in 100, card.5 [discards] 14 in 100, card.9 [discards] 3 in 100, card.10 [discards] 3 in 100, card.15 [discards] 3 in 100, card.16 [discards] 14 in 100
+ZZP PILES cap 8 levels, a new pile's turn kept (the game's own): laid 42 of 52, NO PLACE 10; pairs in one another, the most 5 (tick 13070); held under 0.8: 0 (the least held 0.877; draws drawn in to hold 0.8: 0); piles, the most at once 3 (begun 6); the highest top 48 mm; from its potPlace, the greatest 178.9 mm (tick 13209), the mean 69.3 mm; the farthest corner from the middle 164.4 mm (the line 160)
+ZZP PILES cap 8, turn kept, at the most stacks (24): the piles' stacks 8 8 8; their feet at (0, 0) (97, -47) (-65, -80) mm; the highest pile (8 stacks, its top 8.2 mm from its foot) from the seat: the hidden felt reaches 110 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none; all the piles: the hidden felt reaches 122 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: card.1 [discards] 14 in 100, card.4 [discards] 13 in 100, card.5 [discards] 14 in 100, card.9 [discards] 13 in 100, card.10 [discards] 13 in 100, card.15 [discards] 13 in 100, card.16 [discards] 14 in 100
+ZZP PILES cap 10 levels, a new pile's turn kept (the game's own): laid 48 of 52, NO PLACE 4; pairs in one another, the most 14 (tick 13495); held under 0.8: 0 (the least held 0.882; draws drawn in to hold 0.8: 0); piles, the most at once 3 (begun 6); the highest top 60 mm; from its potPlace, the greatest 170.9 mm (tick 13218), the mean 66.3 mm; the farthest corner from the middle 162.1 mm (the line 160)
+ZZP PILES cap 10, turn kept, at the most stacks (30): the piles' stacks 10 10 10; their feet at (0, 0) (-65, -92) (81, -36) mm; the highest pile (10 stacks, its top 8.1 mm from its foot) from the seat: the hidden felt reaches 140 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none; all the piles: the hidden felt reaches 147 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: card.1 [discards] 13 in 100, card.4 [discards] 35 in 100, card.5 [discards] 13 in 100, card.9 [discards] 35 in 100, card.10 [discards] 35 in 100, card.15 [discards] 35 in 100, card.16 [discards] 13 in 100
+ZZP PILES (cap 12 not asked) cap 12 levels, a new pile's turn kept (the game's own): laid 52 of 52, NO PLACE 0; pairs in one another, the most 11 (tick 13699); held under 0.8: 0 (the least held 0.876; draws drawn in to hold 0.8: 0); piles, the most at once 3 (begun 6); the highest top 72 mm; from its potPlace, the greatest 210.4 mm (tick 13694), the mean 75.4 mm; the farthest corner from the middle 186.2 mm (the line 160)
+ZZP PILES cap 12, turn kept, at the most stacks (34): the piles' stacks 12 12 10; their feet at (0, 0) (92, -15) (-99, 41) mm; the highest pile (12 stacks, its top 7.3 mm from its foot) from the seat: the hidden felt reaches 169 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none; all the piles: the hidden felt reaches 179 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: card.1 [discards] 48 in 100, card.2 [discards] 14 in 100, card.4 [discards] 79 in 100, card.5 [discards] 48 in 100, card.9 [discards] 79 in 100, card.10 [discards] 79 in 100, card.11 [discards] 14 in 100, card.15 [discards] 79 in 100, card.16 [discards] 48 in 100, card.27 [discards] 14 in 100
+ZZP PILES cap 6 levels, a new pile's turn free (its own, else whole steps of 15 degrees): laid 36 of 52, NO PLACE 16; pairs in one another, the most 2 (tick 11142); held under 0.8: 0 (the least held 0.882; draws drawn in to hold 0.8: 0); piles, the most at once 3 (begun 7, 4 of them turned); the highest top 36 mm; from its potPlace, the greatest 146.1 mm (tick 11146), the mean 60.3 mm; the farthest corner from the middle 149.9 mm (the line 160)
+ZZP PILES cap 6, turn free, at the most stacks (18): the piles' stacks 6 6 6; their feet at (0, 0) (-83, 14) (77, -8) mm; the highest pile (6 stacks, its top 5.9 mm from its foot) from the seat: the hidden felt reaches 79 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none; all the piles: the hidden felt reaches 79 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none
+ZZP PILES cap 8 levels, a new pile's turn free (its own, else whole steps of 15 degrees): laid 50 of 52, NO PLACE 2; pairs in one another, the most 3 (tick 13067); held under 0.8: 0 (the least held 0.876; draws drawn in to hold 0.8: 0); piles, the most at once 4 (begun 7, 4 of them turned); the highest top 48 mm; from its potPlace, the greatest 196.6 mm (tick 13491), the mean 72.5 mm; the farthest corner from the middle 176.8 mm (the line 160)
+ZZP PILES cap 8, turn free, at the most stacks (32): the piles' stacks 8 8 8 8; their feet at (0, 0) (69, 26) (20, -110) (-86, -29) mm; the highest pile (8 stacks, its top 8.2 mm from its foot) from the seat: the hidden felt reaches 110 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none; all the piles: the hidden felt reaches 113 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: card.4 [discards] 18 in 100, card.9 [discards] 18 in 100, card.10 [discards] 18 in 100, card.15 [discards] 18 in 100
+ZZP PILES cap 10 levels, a new pile's turn free (its own, else whole steps of 15 degrees): laid 48 of 52, NO PLACE 4; pairs in one another, the most 0; held under 0.8: 0 (the least held 0.882; draws drawn in to hold 0.8: 0); piles, the most at once 3 (begun 6, 2 of them turned); the highest top 60 mm; from its potPlace, the greatest 207.0 mm (tick 13491), the mean 63.9 mm; the farthest corner from the middle 187.6 mm (the line 160)
+ZZP PILES cap 10, turn free, at the most stacks (30): the piles' stacks 10 10 10; their feet at (0, 0) (75, -22) (-66, -66) mm; the highest pile (10 stacks, its top 8.1 mm from its foot) from the seat: the hidden felt reaches 140 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none; all the piles: the hidden felt reaches 155 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: card.1 [discards] 37 in 100, card.2 [discards] 6 in 100, card.4 [discards] 39 in 100, card.5 [discards] 37 in 100, card.9 [discards] 39 in 100, card.10 [discards] 39 in 100, card.11 [discards] 6 in 100, card.15 [discards] 39 in 100, card.16 [discards] 37 in 100, card.27 [discards] 6 in 100
+ZZP PILES (cap 12 not asked) cap 12 levels, a new pile's turn free (its own, else whole steps of 15 degrees): laid 52 of 52, NO PLACE 0; pairs in one another, the most 3 (tick 13212); held under 0.8: 0 (the least held 0.876; draws drawn in to hold 0.8: 0); piles, the most at once 3 (begun 6, 3 of them turned); the highest top 72 mm; from its potPlace, the greatest 214.2 mm (tick 13699), the mean 67.7 mm; the farthest corner from the middle 191.5 mm (the line 160)
+ZZP PILES cap 12, turn free, at the most stacks (34): the piles' stacks 12 12 10; their feet at (0, 0) (77, -8) (-74, -84) mm; the highest pile (12 stacks, its top 7.3 mm from its foot) from the seat: the hidden felt reaches 169 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none; all the piles: the hidden felt reaches 160 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: card.1 [discards] 57 in 100, card.2 [discards] 17 in 100, card.4 [discards] 73 in 100, card.5 [discards] 57 in 100, card.9 [discards] 73 in 100, card.10 [discards] 73 in 100, card.11 [discards] 17 in 100, card.15 [discards] 73 in 100, card.16 [discards] 57 in 100, card.27 [discards] 17 in 100
+ZZP PILES KEPT APART (not asked: a stack laid on a pile is also drawn in until it is 1 mm from every other pile's stacks and inside the line; a pile where no draw does is passed over 0 times) cap 6 levels, a new pile's turn kept (the game's own): laid 36 of 52, NO PLACE 16; pairs in one another, the most 0; held under 0.8: 0 (the least held 0.882; draws drawn in to hold 0.8: 10); piles, the most at once 3 (begun 7); the highest top 36 mm; from its potPlace, the greatest 180.8 mm (tick 12917), the mean 72.4 mm; the farthest corner from the middle 159.9 mm (the line 160)
+ZZP PILES KEPT APART cap 6, turn kept, at the most stacks (18): the piles' stacks 6 6 6; their feet at (0, 0) (69, -86) (-96, 27) mm; the highest pile (6 stacks, its top 5.9 mm from its foot) from the seat: the hidden felt reaches 79 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none; all the piles: the hidden felt reaches 88 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: card.1 [discards] 13 in 100, card.4 [discards] 4 in 100, card.5 [discards] 13 in 100, card.9 [discards] 4 in 100, card.10 [discards] 4 in 100, card.15 [discards] 4 in 100, card.16 [discards] 13 in 100
+ZZP PILES KEPT APART (not asked: a stack laid on a pile is also drawn in until it is 1 mm from every other pile's stacks and inside the line; a pile where no draw does is passed over 0 times) cap 8 levels, a new pile's turn kept (the game's own): laid 42 of 52, NO PLACE 10; pairs in one another, the most 0; held under 0.8: 0 (the least held 0.882; draws drawn in to hold 0.8: 12); piles, the most at once 3 (begun 6); the highest top 48 mm; from its potPlace, the greatest 179.5 mm (tick 13209), the mean 69.9 mm; the farthest corner from the middle 160.0 mm (the line 160)
+ZZP PILES KEPT APART cap 8, turn kept, at the most stacks (24): the piles' stacks 8 8 8; their feet at (0, 0) (97, -47) (-65, -80) mm; the highest pile (8 stacks, its top 8.2 mm from its foot) from the seat: the hidden felt reaches 110 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none; all the piles: the hidden felt reaches 122 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: card.1 [discards] 18 in 100, card.4 [discards] 23 in 100, card.5 [discards] 18 in 100, card.9 [discards] 23 in 100, card.10 [discards] 23 in 100, card.15 [discards] 23 in 100, card.16 [discards] 18 in 100
+ZZP PILES KEPT APART (not asked: a stack laid on a pile is also drawn in until it is 1 mm from every other pile's stacks and inside the line; a pile where no draw does is passed over 0 times) cap 10 levels, a new pile's turn kept (the game's own): laid 48 of 52, NO PLACE 4; pairs in one another, the most 0; held under 0.8: 0 (the least held 0.897; draws drawn in to hold 0.8: 20); piles, the most at once 3 (begun 6); the highest top 60 mm; from its potPlace, the greatest 181.2 mm (tick 13218), the mean 68.4 mm; the farthest corner from the middle 160.0 mm (the line 160)
+ZZP PILES KEPT APART cap 10, turn kept, at the most stacks (30): the piles' stacks 10 10 10; their feet at (0, 0) (-65, -92) (81, -36) mm; the highest pile (10 stacks, its top 8.1 mm from its foot) from the seat: the hidden felt reaches 140 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none; all the piles: the hidden felt reaches 157 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: card.1 [discards] 33 in 100, card.2 [discards] 6 in 100, card.4 [discards] 60 in 100, card.5 [discards] 33 in 100, card.9 [discards] 60 in 100, card.10 [discards] 60 in 100, card.11 [discards] 6 in 100, card.15 [discards] 60 in 100, card.16 [discards] 33 in 100, card.27 [discards] 6 in 100
+ZZP PILES KEPT APART (not asked: a stack laid on a pile is also drawn in until it is 1 mm from every other pile's stacks and inside the line; a pile where no draw does is passed over 4 times) (cap 12 not asked) cap 12 levels, a new pile's turn kept (the game's own): laid 48 of 52, NO PLACE 4; pairs in one another, the most 0; held under 0.8: 0 (the least held 0.876; draws drawn in to hold 0.8: 8); piles, the most at once 3 (begun 6); the highest top 72 mm; from its potPlace, the greatest 201.1 mm (tick 13487), the mean 71.0 mm; the farthest corner from the middle 160.0 mm (the line 160)
+ZZP PILES KEPT APART cap 12, turn kept, at the most stacks (30): the piles' stacks 12 12 6; their feet at (0, 0) (92, -15) (-99, 41) mm; the highest pile (12 stacks, its top 7.3 mm from its foot) from the seat: the hidden felt reaches 169 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none; all the piles: the hidden felt reaches 177 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: card.1 [discards] 61 in 100, card.2 [discards] 23 in 100, card.4 [discards] 90 in 100, card.5 [discards] 61 in 100, card.9 [discards] 90 in 100, card.10 [discards] 90 in 100, card.11 [discards] 23 in 100, card.15 [discards] 90 in 100, card.16 [discards] 61 in 100, card.27 [discards] 23 in 100
+ZZP PILES KEPT APART (not asked: a stack laid on a pile is also drawn in until it is 1 mm from every other pile's stacks and inside the line; a pile where no draw does is passed over 4 times) cap 6 levels, a new pile's turn free (its own, else whole steps of 15 degrees): laid 42 of 52, NO PLACE 10; pairs in one another, the most 0; held under 0.8: 0 (the least held 0.897; draws drawn in to hold 0.8: 17); piles, the most at once 4 (begun 8, 5 of them turned); the highest top 36 mm; from its potPlace, the greatest 193.1 mm (tick 13212), the mean 62.7 mm; the farthest corner from the middle 160.0 mm (the line 160)
+ZZP PILES KEPT APART cap 6, turn free, at the most stacks (24): the piles' stacks 6 6 6 6; their feet at (0, 0) (-83, 14) (69, 13) (31, -105) mm; the highest pile (6 stacks, its top 5.9 mm from its foot) from the seat: the hidden felt reaches 79 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none; all the piles: the hidden felt reaches 82 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: card.1 [discards] 2 in 100, card.4 [discards] 4 in 100, card.5 [discards] 2 in 100, card.9 [discards] 4 in 100, card.10 [discards] 4 in 100, card.15 [discards] 4 in 100, card.16 [discards] 2 in 100
+ZZP PILES KEPT APART (not asked: a stack laid on a pile is also drawn in until it is 1 mm from every other pile's stacks and inside the line; a pile where no draw does is passed over 0 times) cap 8 levels, a new pile's turn free (its own, else whole steps of 15 degrees): laid 50 of 52, NO PLACE 2; pairs in one another, the most 0; held under 0.8: 0 (the least held 0.897; draws drawn in to hold 0.8: 22); piles, the most at once 4 (begun 7, 4 of them turned); the highest top 48 mm; from its potPlace, the greatest 193.6 mm (tick 13212), the mean 70.7 mm; the farthest corner from the middle 160.0 mm (the line 160)
+ZZP PILES KEPT APART cap 8, turn free, at the most stacks (32): the piles' stacks 8 8 8 8; their feet at (0, 0) (69, 26) (20, -110) (-74, -24) mm; the highest pile (8 stacks, its top 8.2 mm from its foot) from the seat: the hidden felt reaches 110 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none; all the piles: the hidden felt reaches 120 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: card.4 [discards] 13 in 100, card.9 [discards] 13 in 100, card.10 [discards] 13 in 100, card.15 [discards] 13 in 100
+ZZP PILES KEPT APART (not asked: a stack laid on a pile is also drawn in until it is 1 mm from every other pile's stacks and inside the line; a pile where no draw does is passed over 5 times) cap 10 levels, a new pile's turn free (its own, else whole steps of 15 degrees): laid 47 of 52, NO PLACE 5; pairs in one another, the most 0; held under 0.8: 0 (the least held 0.882; draws drawn in to hold 0.8: 7); piles, the most at once 3 (begun 6, 2 of them turned); the highest top 60 mm; from its potPlace, the greatest 194.5 mm (tick 13699), the mean 62.9 mm; the farthest corner from the middle 160.0 mm (the line 160)
+ZZP PILES KEPT APART cap 10, turn free, at the most stacks (29): the piles' stacks 10 10 9; their feet at (0, 0) (75, -22) (-66, -66) mm; the highest pile (10 stacks, its top 8.1 mm from its foot) from the seat: the hidden felt reaches 140 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none; all the piles: the hidden felt reaches 139 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: card.1 [discards] 32 in 100, card.2 [discards] 5 in 100, card.4 [discards] 37 in 100, card.5 [discards] 32 in 100, card.9 [discards] 37 in 100, card.10 [discards] 37 in 100, card.11 [discards] 5 in 100, card.15 [discards] 37 in 100, card.16 [discards] 32 in 100, card.27 [discards] 5 in 100
+ZZP PILES KEPT APART (not asked: a stack laid on a pile is also drawn in until it is 1 mm from every other pile's stacks and inside the line; a pile where no draw does is passed over 3 times) (cap 12 not asked) cap 12 levels, a new pile's turn free (its own, else whole steps of 15 degrees): laid 52 of 52, NO PLACE 0; pairs in one another, the most 0; held under 0.8: 0 (the least held 0.897; draws drawn in to hold 0.8: 14); piles, the most at once 3 (begun 6, 3 of them turned); the highest top 72 mm; from its potPlace, the greatest 167.3 mm (tick 13065), the mean 52.6 mm; the farthest corner from the middle 160.0 mm (the line 160)
+ZZP PILES KEPT APART cap 12, turn free, at the most stacks (34): the piles' stacks 12 10 12; their feet at (0, 0) (77, -8) (-72, -55) mm; the highest pile (12 stacks, its top 7.3 mm from its foot) from the seat: the hidden felt reaches 169 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: none; all the piles: the hidden felt reaches 183 mm past its far edge; of the 79 things lying on the table, their base outline hidden in part: card.1 [discards] 25 in 100, card.2 [discards] 3 in 100, card.4 [discards] 37 in 100, card.5 [discards] 25 in 100, card.9 [discards] 37 in 100, card.10 [discards] 37 in 100, card.11 [discards] 3 in 100, card.15 [discards] 37 in 100, card.16 [discards] 25 in 100, card.27 [discards] 3 in 100
+
+THE PROBE (never committed to the game's tree)
+// PROBE of the first builder, never committed (the lead's B4770 (1): a print and no code of the game). The pot as
+// loose PILES, on the played night (night.first, seed 2, autoplay, three pots pushed): the night's 52 layings laid
+// again OUTSIDE the game, in the game's order. A pushed stack goes squarely onto the pile nearest its own
+// potPlace(n) whose top is under a cap (6, 8, 10 levels): its middle within 6 mm of the middle of the stack under
+// it, its turn within 10 degrees of that stack's (valueAt, the game's own draw), at least 0.8 of its outline on
+// the stack under it. Where no pile is under the cap it begins a new pile on the clear felt at the free place
+// nearest its potPlace, 1 mm from every other outline, inside the line.
+import { describe, it } from "vitest";
+import type { Thing } from "../src/core/world";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { valueAt } from "../src/core/random";
+import { footprintOf, gapBetween, kindOf } from "../src/scenes/table";
+import { LINE, TABLE, eyesOf } from "../src/scenes/table/layout";
+import { holdPointOf } from "../src/scenes/table/cards";
+import { potPlace } from "../src/scenes/table/money";
+
+type Flat = [number, number];
+interface Piece { id: string; x: number; z: number; yaw: number; level: number; poly: Flat[]; askedX: number; askedZ: number; seq: number; idx?: number }
+const S = kindOf("stack").size;
+const AREA = S[0] * S[2];
+const EPS = 1e-9;
+const polyAt = (x: number, z: number, yaw: number): Flat[] => {
+  const c = Math.cos(yaw), s = Math.sin(yaw), hx = S[0] / 2, hz = S[2] / 2;
+  return ([[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]] as Flat[]).map(([lx, lz]) => [x + lx * c + lz * s, z - lx * s + lz * c] as Flat);
+};
+const areaOf = (p: Flat[]): number => { let a = 0; for (let i = 0; i < p.length; i++) { const q = p[(i + 1) % p.length]; a += p[i][0] * q[1] - q[0] * p[i][1]; } return Math.abs(a) / 2; };
+const clip = (subject: Flat[], clipper: Flat[]): Flat[] => {
+  let out = subject;
+  const sign = Math.sign((clipper[1][0] - clipper[0][0]) * (clipper[2][1] - clipper[1][1]) - (clipper[1][1] - clipper[0][1]) * (clipper[2][0] - clipper[1][0])) || 1;
+  for (let i = 0; i < clipper.length && out.length; i++) {
+    const a = clipper[i], b = clipper[(i + 1) % clipper.length];
+    const side = (p: Flat) => sign * ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]));
+    const next: Flat[] = [];
+    for (let j = 0; j < out.length; j++) {
+      const p = out[j], q = out[(j + 1) % out.length];
+      const sp = side(p), sq = side(q);
+      if (sp >= 0) next.push(p);
+      if ((sp >= 0) !== (sq >= 0)) { const t = sp / (sp - sq); next.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); }
+    }
+    out = next;
+  }
+  return out;
+};
+const over = (a: Flat[], b: Flat[]): number => { const c = clip(a, b); return c.length < 3 ? 0 : areaOf(c); };
+const inside = (p: Flat, poly: Flat[]): boolean => over([[p[0] - 1e-5, p[1] - 1e-5], [p[0] + 1e-5, p[1] - 1e-5], [p[0] + 1e-5, p[1] + 1e-5], [p[0] - 1e-5, p[1] + 1e-5]], poly) > 2e-10;
+const yawOf = (q: readonly number[]): number => 2 * Math.atan2(q[1], q[3]);
+
+type Rule = "middle" | "any" | "half";
+/** The level a piece would take at a place by a rule, and how much of it the tops just under it hold (a share). */
+const levelAt = (heap: Piece[], poly: Flat[], mid: Flat, rule: Rule, below = Infinity): { level: number; held: number; meets: number } => {
+  let level = 0, meets = 0;
+  const overs: { p: Piece; a: number }[] = [];
+  for (const p of heap) {
+    if (p.level >= below) continue;
+    const a = over(poly, p.poly);
+    if (a <= EPS) continue;
+    meets++;
+    overs.push({ p, a });
+    if (rule === "middle" ? inside(mid, p.poly) : true) level = Math.max(level, p.level + 1);
+  }
+  let held = level === 0 ? 1 : 0;
+  if (level > 0) { for (const o of overs) if (o.p.level === level - 1) held += o.a; held = Math.min(1, held / AREA); }
+  return { level, held, meets };
+};
+const pairsOf = (heap: Piece[]): number => { let n = 0; for (let i = 0; i < heap.length; i++) for (let j = i + 1; j < heap.length; j++) if (heap[i].level === heap[j].level && over(heap[i].poly, heap[j].poly) > EPS) n++; return n; };
+/** How much of a piece has a top (or the felt) right under it, as a share: by a 2 mm grid, for heaps where one level's stacks lie over one another. */
+const heldShare = (heap: Piece[], t: Piece): number => {
+  if (t.level === 0) return 1;
+  const under = heap.filter((p) => p.level === t.level - 1 && over(t.poly, p.poly) > EPS);
+  let n = 0, h = 0;
+  const o = t.poly[0], ex: Flat = [t.poly[1][0] - o[0], t.poly[1][1] - o[1]], ez: Flat = [t.poly[3][0] - o[0], t.poly[3][1] - o[1]];
+  for (let i = 0; i < 67; i++) for (let j = 0; j < 31; j++) {
+    const u = (i + 0.5) / 67, v = (j + 0.5) / 31; const pt: Flat = [o[0] + ex[0] * u + ez[0] * v, o[1] + ex[1] * u + ez[1] * v];
+    n++; if (under.some((p) => inside(pt, p.poly))) h++;
+  }
+  return h / n;
+};
+const CAP = LINE.potDiscRadius - S[2] / 2;
+const GRID = 0.0025;
+
+
+const hullOf = (pts: Flat[]): Flat[] => {
+  const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cross = (o: Flat, a: Flat, b: Flat) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const half = (ps: Flat[]) => { const h: Flat[] = []; for (const q of ps) { while (h.length >= 2 && cross(h[h.length - 2], h[h.length - 1], q) <= 0) h.pop(); h.push(q); } return h; };
+  const lo = half(p), up = half(p.slice().reverse());
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+};
+const inPoly = (pt: Flat, poly: Flat[]): boolean => {
+  let sign = 0;
+  for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length]; const c = (b[0] - a[0]) * (pt[1] - a[1]) - (b[1] - a[1]) * (pt[0] - a[0]); if (Math.abs(c) < 1e-15) continue; const s = Math.sign(c); if (sign === 0) sign = s; else if (s !== sign) return false; }
+  return true;
+};
+interface Laid extends Piece { heapN: number; held: number }
+interface Other { id: string; kind: string; fp: Flat[]; tall: number; who: string }
+
+describe("zz piles", () => {
+  it("print", { timeout: 900_000 }, () => {
+    const tall = S[1];
+    const n = startNight({ preset: "night.first", seed: 2, autoplay: true });
+    const heapPlaces = Array.from({ length: 400 }, (_, k) => potPlace(k).at);
+    const atHeapPlace = (x: number, z: number): number => heapPlaces.findIndex((at) => Math.hypot(x - at[0], z - at[1]) <= 1e-6);
+    type Ev = { tick: number; kind: "arrive" | "leave"; id: string; x: number; z: number; yaw: number; y: number; others: Other[] };
+    const events: Ev[] = [];
+    let last = new Map<string, { x: number; z: number; yaw: number; y: number }>();
+    let pots = 0, tick = 0, mostN = 0, mostNAt = 0;
+    let gameHeap: { x: number; z: number; yaw: number; level: number }[] = [];
+    let othersAtMost: Other[] = [];
+    const othersNow = (): Other[] => {
+      const out: Other[] = [];
+      for (const t of n.engine.world.things.list as Thing[]) {
+        if (!t || t.where !== "table" || t.heldBy !== null || t.data?.path === true) continue;
+        if (t.kind === "stack" && t.data?.spot === "pot") continue;
+        if (Math.hypot(t.p[0], t.p[2]) > 0.62) continue;
+        let fp: Flat[]; try { fp = (footprintOf(t) as Flat[]).map((c) => [c[0], c[1]] as Flat); } catch { continue; }
+        if (!fp.length) continue;
+        out.push({ id: t.id, kind: t.kind, fp, tall: kindOf(t.kind).size[1], who: `${String(t.data?.spot ?? "-")}${t.data?.seat ? "." + String(t.data.seat) : ""}${t.owner ? " of " + t.owner : ""}` });
+      }
+      return out;
+    };
+    while (pots < 3 && tick < 30000) {
+      n.engine.step(1); tick++;
+      for (const e of n.engine.world.game.happenings) if (e.kind === "pot_pushed") pots++;
+      const now = new Map<string, { x: number; z: number; yaw: number; y: number }>();
+      for (const t of n.engine.world.things.list as Thing[]) {
+        if (!t || t.kind !== "stack" || t.data?.spot !== "pot") continue;
+        if (t.data?.path === true) continue;
+        if (t.where !== "table" || t.heldBy !== null) continue;
+        now.set(t.id, { x: t.p[0], z: t.p[2], yaw: yawOf(t.q), y: t.p[1] });
+      }
+      let others: Other[] | null = null;
+      for (const [id, was] of last) { const is = now.get(id); if (!is || Math.hypot(is.x - was.x, is.z - was.z) > 1e-7 || Math.abs(is.yaw - was.yaw) > 1e-7) events.push({ tick, kind: "leave", id, ...was, others: [] }); }
+      for (const [id, is] of now) { const was = last.get(id); if (!was || Math.hypot(is.x - was.x, is.z - was.z) > 1e-7 || Math.abs(is.yaw - was.yaw) > 1e-7) { others ??= othersNow(); events.push({ tick, kind: "arrive", id, ...is, others }); } }
+      last = now;
+      if (now.size > mostN) { mostN = now.size; mostNAt = tick; gameHeap = [...now.values()].map((v) => ({ x: v.x, z: v.z, yaw: v.yaw, level: Math.round((v.y - tall / 2 - TABLE.feltY) / tall) })); othersAtMost = othersNow(); }
+    }
+    const arrives = events.filter((e) => e.kind === "arrive");
+    const eye = eyesOf("You");
+    const H = eye[1] - TABLE.feltY;
+    console.log(`ZZP the night: ${tick} ticks, ${pots} pots pushed; ${arrives.length} layings into the pot, ${events.length - arrives.length} leavings; the most stacks at once ${mostN} (tick ${mostNAt}); at a heap place ${arrives.filter((e) => atHeapPlace(e.x, e.z) >= 0).length} of ${arrives.length}`);
+    console.log(`ZZP the seat's eye (layout.ts eyesOf("You")): (${eye.map((v) => v.toFixed(3)).join(", ")}), ${(H * 1000).toFixed(0)} mm over the felt; things lying on the table at tick ${mostNAt} beside the pot's stacks: ${othersAtMost.length} (${Object.entries(othersAtMost.reduce((m, o) => { m[o.kind] = (m[o.kind] ?? 0) + 1; return m; }, {} as Record<string, number>)).map(([k, v]) => `${k} ${v}`).join(", ")})`);
+    /** What a set of stacks hides from the seat's eye: each stack a box from its underside to its top; a point of the felt is hidden where the sight line to it passes through a box. */
+    const shadowsOf = (boxes: { x: number; z: number; yaw: number; level: number }[]): Flat[][] => boxes.map((b) => {
+      const poly = polyAt(b.x, b.z, b.yaw); const pts: Flat[] = [];
+      for (const y of [b.level * tall, (b.level + 1) * tall]) for (const c of poly) { const k = H / (H - y); pts.push([eye[0] + (c[0] - eye[0]) * k, eye[2] + (c[1] - eye[2]) * k]); }
+      return hullOf(pts);
+    });
+    const hides = (boxes: { x: number; z: number; yaw: number; level: number }[]): string => {
+      const sh = shadowsOf(boxes); const own = boxes.map((b) => polyAt(b.x, b.z, b.yaw));
+      const rows: string[] = []; let far = 0;
+      for (const s of sh) for (const c of s) far = Math.max(far, eye[2] - c[1]);
+      const nearest = Math.max(...own.flat().map((c) => eye[2] - c[1]));
+      for (const o of othersAtMost) {
+        const xs = o.fp.map((c) => c[0]), zs = o.fp.map((c) => c[1]); const x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+        let inN = 0, hid = 0;
+        for (let i = 0; i < 24; i++) for (let j = 0; j < 24; j++) { const pt: Flat = [x0 + (x1 - x0) * (i + 0.5) / 24, z0 + (z1 - z0) * (j + 0.5) / 24]; if (!inPoly(pt, o.fp)) continue; inN++; if (sh.some((s) => inPoly(pt, s))) hid++; }
+        if (hid > 0) rows.push(`${o.id} [${o.who}] ${(100 * hid / Math.max(1, inN)).toFixed(0)} in 100`);
+      }
+      return `the hidden felt reaches ${((far - nearest) * 1000).toFixed(0)} mm past its far edge; of the ${othersAtMost.length} things lying on the table, their base outline hidden in part: ${rows.length ? rows.join(", ") : "none"}`;
+    };
+    console.log(`ZZP THE GAME AS IT IS at tick ${mostNAt}: ${gameHeap.length} stacks, top ${(Math.max(...gameHeap.map((g) => g.level)) + 1) * tall * 1000} mm; the whole heap from the seat: ${hides(gameHeap)}`);
+
+    console.log(`ZZP the cards lying on the table at tick ${mostNAt}, by where the game says they are: ${Object.entries(othersAtMost.filter((o) => o.kind === "card").reduce((m, o) => { m[o.who] = (m[o.who] ?? 0) + 1; return m; }, {} as Record<string, number>)).map(([k, v]) => `${k} ${v}`).join(", ")}`);
+    console.log(`ZZP the men's hands, by the stand-in the table has (cards.ts holdPointOf, layout.ts MAN_HOLD): ${(["Sal", "Vince", "Donnie"] as const).map((m) => { const h = holdPointOf(m); return `${m} (${h.map((v) => v.toFixed(3)).join(", ")}), ${((h[1] - TABLE.feltY) * 1000).toFixed(0)} mm over the felt`; }).join("; ")}; the sight line from the seat's eye to such a point is nowhere lower over the felt than the point itself, so a pile hides it only if its top is higher than that`);
+    for (const strict of [false, true]) for (const turnFree of [false, true]) for (const cap of [6, 8, 10, 12]) {
+      const piles: Laid[][] = [];
+      let seq = 0, mostPairs = 0, mostPairsAt = 0, under08 = 0, leastHeld = 1, mostPiles = 0, mostTop = 0, sumFar = 0, mostFar = 0, mostFarAt = 0, noPlace = 0, shrunk = 0, newPiles = 0, turned = 0, mostReach = 0, laid = 0, mostStacks = 0, passed = 0;
+      let atMost: Laid[][] = [];
+      const all = () => piles.flat();
+      const pairsNow = () => { const a = all(); let c = 0; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) if (a[i].level === a[j].level && over(a[i].poly, a[j].poly) > EPS) c++; return c; };
+      for (let ei = 0; ei < events.length; ei++) {
+        const e = events[ei];
+        const lastOfTick = ei + 1 >= events.length || events[ei + 1].tick !== e.tick;
+        if (e.kind === "leave") {
+          for (const p of piles) { const at = p.findIndex((q) => q.id === e.id); if (at >= 0) { p.splice(at, 1); p.forEach((q, k) => { q.level = k; }); } }
+          for (let k = piles.length - 1; k >= 0; k--) if (!piles[k].length) piles.splice(k, 1);
+        } else {
+          const heapN = Math.max(0, atHeapPlace(e.x, e.z));
+          const open = piles.filter((p) => p.length < cap).sort((a, b) => Math.hypot(a[a.length - 1].x - e.x, a[a.length - 1].z - e.z) - Math.hypot(b[b.length - 1].x - e.x, b[b.length - 1].z - e.z));
+          let piece: Laid | null = null;
+          for (const pile of open) {
+            const under = pile[pile.length - 1];
+            const r = 0.006 * Math.sqrt(valueAt(config.seed, heapN, 21)), ang = valueAt(config.seed, heapN, 22) * Math.PI * 2, turn = (valueAt(config.seed, heapN, 23) - 0.5) * 2 * (10 * Math.PI / 180);
+            const rest = strict ? piles.filter((p) => p !== pile).flat() : [];
+            let k = 1, x = 0, z = 0, yaw = 0, poly: Flat[] = [], held = 0, ok = false;
+            for (let tries = 0; tries < 40; tries++) {
+              x = under.x + Math.cos(ang) * r * k; z = under.z + Math.sin(ang) * r * k; yaw = under.yaw + turn * k; poly = polyAt(x, z, yaw); held = over(poly, under.poly) / AREA;
+              ok = held >= 0.8 && (!strict || (poly.every((c) => Math.hypot(c[0], c[1]) <= LINE.radius) && rest.every((q) => gapBetween(poly, q.poly) >= 0.001)));
+              if (ok) break; k *= 0.8;
+            }
+            if (!ok) { passed++; continue; }
+            if (k < 1) shrunk++;
+            piece = { id: e.id, x, z, yaw, level: pile.length, poly, askedX: e.x, askedZ: e.z, seq: seq++, heapN, held };
+            pile.push(piece);
+            break;
+          }
+          if (piece) {
+            // laid on a pile
+          } else {
+            const a = all();
+            const fits = (poly: Flat[]): boolean => {
+              for (const c of poly) if (Math.hypot(c[0], c[1]) > LINE.radius) return false;
+              for (const q of a) if (gapBetween(poly, q.poly) < 0.001) return false;
+              for (const o of e.others) if (gapBetween(poly, o.fp) < 0.001) return false;
+              return true;
+            };
+            const cands: { x: number; z: number; d: number }[] = [];
+            const span = Math.ceil(0.2 / GRID);
+            for (let i = -span; i <= span; i++) for (let j = -span; j <= span; j++) { const cx = e.x + i * GRID, cz = e.z + j * GRID; if (Math.hypot(cx, cz) > LINE.radius - S[2] / 2) continue; cands.push({ x: cx, z: cz, d: Math.hypot(i, j) * GRID }); }
+            cands.sort((p, q) => p.d - q.d);
+            const turns = turnFree ? Array.from({ length: 12 }, (_, k) => e.yaw + (k * 15 * Math.PI) / 180) : [e.yaw];
+            search: for (const c of cands) for (let ti = 0; ti < turns.length; ti++) { const poly = polyAt(c.x, c.z, turns[ti]); if (!fits(poly)) continue; piece = { id: e.id, x: c.x, z: c.z, yaw: turns[ti], level: 0, poly, askedX: e.x, askedZ: e.z, seq: seq++, heapN, held: 1 }; if (ti > 0) turned++; break search; }
+            if (piece) { piles.push([piece]); newPiles++; } else noPlace++;
+          }
+          if (piece) {
+            laid++;
+            if (piece.held < 0.8 - 1e-9) under08++;
+            leastHeld = Math.min(leastHeld, piece.held);
+            const far = Math.hypot(piece.x - e.x, piece.z - e.z); sumFar += far; if (far > mostFar) { mostFar = far; mostFarAt = e.tick; }
+            for (const c of piece.poly) mostReach = Math.max(mostReach, Math.hypot(c[0], c[1]));
+          }
+        }
+        if (!lastOfTick) continue;
+        const pr = pairsNow(); if (pr > mostPairs) { mostPairs = pr; mostPairsAt = e.tick; }
+        mostPiles = Math.max(mostPiles, piles.length);
+        mostTop = Math.max(mostTop, ...piles.map((p) => p.length * tall * 1000), 0);
+        const count = all().length; if (count > mostStacks) { mostStacks = count; atMost = piles.map((p) => p.map((q) => ({ ...q }))); }
+      }
+      const highest = atMost.slice().sort((a, b) => b.length - a.length)[0] ?? [];
+      const lean = highest.length ? Math.hypot(highest[highest.length - 1].x - highest[0].x, highest[highest.length - 1].z - highest[0].z) : 0;
+      console.log(`ZZP PILES${strict ? " KEPT APART (not asked: a stack laid on a pile is also drawn in until it is 1 mm from every other pile's stacks and inside the line; a pile where no draw does is passed over " + passed + " times)" : ""}${cap === 12 ? " (cap 12 not asked)" : ""} cap ${cap} levels, a new pile's turn ${turnFree ? "free (its own, else whole steps of 15 degrees)" : "kept (the game's own)"}: laid ${laid} of ${arrives.length}, NO PLACE ${noPlace}; pairs in one another, the most ${mostPairs}${mostPairs ? ` (tick ${mostPairsAt})` : ""}; held under 0.8: ${under08} (the least held ${leastHeld.toFixed(3)}; draws drawn in to hold 0.8: ${shrunk}); piles, the most at once ${mostPiles} (begun ${newPiles}${turnFree ? `, ${turned} of them turned` : ""}); the highest top ${mostTop.toFixed(0)} mm; from its potPlace, the greatest ${(mostFar * 1000).toFixed(1)} mm (tick ${mostFarAt}), the mean ${(laid ? (sumFar / laid) * 1000 : 0).toFixed(1)} mm; the farthest corner from the middle ${(mostReach * 1000).toFixed(1)} mm (the line ${LINE.radius * 1000})`);
+      console.log(`ZZP PILES${strict ? " KEPT APART" : ""} cap ${cap}, turn ${turnFree ? "free" : "kept"}, at the most stacks (${mostStacks}): the piles' stacks ${atMost.map((p) => p.length).join(" ")}; their feet at ${atMost.map((p) => `(${(p[0].x * 1000).toFixed(0)}, ${(p[0].z * 1000).toFixed(0)})`).join(" ")} mm; the highest pile (${highest.length} stacks, its top ${(lean * 1000).toFixed(1)} mm from its foot) from the seat: ${highest.length ? hides(highest) : "none"}; all the piles: ${hides(atMost.flat())}`);
+    }
+  });
+});
