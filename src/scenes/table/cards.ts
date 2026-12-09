@@ -1277,15 +1277,26 @@ const SAL_FAN_LOOK_TICKS = FAN_WAY_TICKS * 3;
 
 /**
  * How far Sal's fan is from his row to his hand at a tick by what he plays: 0 in the row, 1 in the hand. Each
- * tick it goes 1 / FAN_WAY_TICKS toward where `salLaysCardsDown` has it, the tick it changes included. From his
+ * tick it goes toward where `salLaysCardsDown` has it, the tick it changes included: up by 1 / FAN_WAY_TICKS a
+ * tick; DOWN AS THE WORLD'S WAY GOES (`stepFanWays`): no step of its own on a tick his body steps, and
+ * `ticksPerStep / (ticksPerStep - 1)` ticks' worth on the others. From his
  * state and the tick alone: his starts before this one are read back through `before` and `befores`, which
  * keep 9 puppet steps; what is older is not known here, and the drawer takes the lesser of this and the card's
  * own `fanUpOf`. It is what is drawn on the tick he starts to lay his fan down, before the table's step has
  * laid it (`syncSalFan`), and in a world that is drawn and not stepped.
+ * WHY DOWN GOES SO (the lead's B5183 (3)): he starts to lay his fan down on the tick he begins an action, and
+ * that is a tick his body steps; the card was drawn with his hold's whole step AND a twelfth of its way on it.
+ * MEASURED Dec 9, 2026 on ab14c7dc, the list-read night of seed 2, rough: on the 27 such ticks of "deal the
+ * draw" and "dealer draws" a card of his went 24.97 to 60.52 mm (his hold 5.07 to 26.53 mm of it; a twelfth of
+ * the way 30.67 to 41.11 mm), over 50 mm on 4 and over 60 mm on 1 (tick 31056). Up is left as it was: there
+ * the world's own way is the lesser of the two on every tick, and this never holds a card back.
  */
 export const salFanUp = (sal: SalCardActionState | null | undefined, tick: number, ticksPerStep = DEFAULT_TICKS_PER_STEP): number => {
   if (!sal) return 1;
+  // Does his body step on tick `t` of the slice he was in then: on the whole puppet steps from that action's start.
+  const bodySteps = (slice: SalCardActionState, t: number): boolean => ticksPerStep > 1 && Number.isFinite(slice.actionSince) && (((t - slice.actionSince) % ticksPerStep) + ticksPerStep) % ticksPerStep === 0;
   const downs: boolean[] = [salLaysCardsDown(sal, tick, ticksPerStep)];
+  const bodies: boolean[] = [bodySteps(sal, tick)];
   let slice: SalCardActionState = sal;
   for (let ago = 1; ago <= SAL_FAN_LOOK_TICKS; ago += 1) {
     const t = tick - ago;
@@ -1300,10 +1311,16 @@ export const salFanUp = (sal: SalCardActionState | null | undefined, tick: numbe
     }
     // Before the oldest start that is kept, the fan is taken to have stood as it stood at that start.
     downs.push(known ? salLaysCardsDown(slice, t, ticksPerStep) : downs[downs.length - 1]!);
+    bodies.push(known ? bodySteps(slice, t) : false);
   }
-  let up = downs[downs.length - 1] ? 0 : 1;
-  for (let ago = downs.length - 2; ago >= 0; ago -= 1) up = downs[ago] ? Math.max(0, up - 1 / FAN_WAY_TICKS) : Math.min(1, up + 1 / FAN_WAY_TICKS);
-  return up;
+  // In ticks of the way, as `data.fanUp` is kept: whole thirds add up to whole ticks, and the row is 0.
+  const downBy = ticksPerStep > 1 ? ticksPerStep / (ticksPerStep - 1) : 1;
+  let up = downs[downs.length - 1] ? 0 : FAN_WAY_TICKS;
+  for (let ago = downs.length - 2; ago >= 0; ago -= 1) {
+    if (!downs[ago]) up = Math.min(FAN_WAY_TICKS, up + 1);
+    else if (!bodies[ago]) up = up - downBy < 1e-9 ? 0 : up - downBy;
+  }
+  return up / FAN_WAY_TICKS;
 };
 
 /** The fan is laid down as a row again at the seat's own places, face down or face up, by rule. */
