@@ -1,0 +1,84 @@
+{
+ "trial": "f1",
+ "ruling": "B4789 (3)",
+ "writtenBeforeTheFirstDraw": true,
+ "landed": false,
+ "named": false,
+ "what": "ONE trial: the lower lip's form at the laugh's shapes. Position rows of the shapes jawOpen, mouthLowerDownLeft and mouthLowerDownRight alone are written, on rows of the head's skin (part 0) of the lower lip alone. No rest place, no rest normal, no paint coordinate, no texel, no normal on a shape; no new point, triangle or draw; nothing built in the mouth; the teeth and the mouth's inside are not touched.",
+ "kinds": {
+  "f1 rough": "over the carried trial e1d (raw 230a6363, fitted 8f2e8280)",
+  "f1 film": "over the standing film ecafd11e (fitted 2da45963); film's corner is not touched"
+ },
+ "faces": {
+  "the laugh": "laughPeakA62f, as in /dev/shm/rr3/w/w7F.*.laugh.png.record.json",
+  "the carried hold": "laughHold_k60",
+  "the closed smile": "pageSmileDonnie01cede1a",
+  "the widest speech shape": "viseme_aa 1",
+  "rest": "no shape"
+ },
+ "drawer": "gl, setCamera 26.3 with the camera at the seat unless a bar says 70; stills 1600x900",
+ "bars": [
+  {
+   "n": 1,
+   "bar": "at the laugh the lower lip's top band over its deeper box is nearer the copy's 1.180 than today's: film over 1.102 and under 1.258; rough over 1.147 and under 1.213",
+   "read": "lower_lip_lum_by_y.py, cut 642,443,962,661",
+   "today": {
+    "film": 1.102,
+    "rough": 1.147
+   },
+   "copy": 1.18
+  },
+  {
+   "n": 2,
+   "bar": "at rest the same reading is not worsened: film from 1.173 to 1.187 (today 1.182); rough not farther from 1.180 than today's 1.224, that is from 1.136 to 1.224; and 0 point rows' rest places differ from the base's",
+   "read": "lower_lip_lum_by_y.py --rest; points_moved_and_outline_move.py on the raw files",
+   "today": {
+    "film": 1.182,
+    "rough": 1.224
+   }
+  },
+  {
+   "n": 3,
+   "bar": "e1d's counts on the rough are not worsened: the pale line's row at the carried hold at most 2 px; folds over 60 degrees 0; the closed smile's row at most 16 px",
+   "read": "thin_pale_line_px_by_part.py (boxes 858,530,893,558 and 850,508,890,545); narrow_strips_shape_at_a_place.py on the raw file",
+   "e1d": {
+    "hold": 2,
+    "folds": 0,
+    "smile": 16
+   }
+  },
+  {
+   "n": 4,
+   "bar": "at setCamera 70, px over 8 against the STANDING rough outside the corner's box: rest at most 67, the closed smile at most 10, the carried hold at most 35, the widest speech shape at most 77",
+   "read": "stills_px_differing_where_and_joined.py, boxes 816,469,830,483 (rest, smile), 818,474,832,488 (hold), 815,473,829,487 (widest speech)",
+   "e1d": {
+    "rest": 67,
+    "smile": 10,
+    "hold": 35,
+    "widestSpeech": 77
+   },
+   "saidBeforeTheDraw": "the carried hold lays mouthLowerDown at 0.4 and jawOpen at 0.6, so the trial's own step moves the lower lip's middle at the hold. Those px are NOT taken out of the count; if the count goes over 35 it is NOT MET as written, and the px on the lower lip's middle are printed beside it by place."
+  },
+  {
+   "n": 5,
+   "bar": "the blot's shade (B4789 (3)): in reader y1's two boxes laid in the still's px (rest 853,547 to 861,554; closed smile 869,526 to 875,531) the px with Lum from 90 to 140 and saturation at or over 0.6 number at most the standing rough's and 4 more: rest at most 14 of 72, closed smile at most 6 of 42",
+   "read": "px_of_a_shade_in_a_box.py --lum 90,140 --sat 0.6",
+   "standing": {
+    "rest": 10,
+    "smile": 2
+   },
+   "e1dReadBeforeThisCommitByTheSameTool": {
+    "rest": 72,
+    "smile": 33
+   },
+   "then": "e1d as it stands does not meet it. So by B4789 (3) the slit's end opens there again as before e1d: the base of f1 rough is e1d with the slit's end at rest and at the closed smile opened again, and that is said by name. Bars 3 and 4 are read on that base as they are written; none of them moves for it."
+  },
+  {
+   "n": 6,
+   "bar": "the standing bars stand: rough at most 14,000 triangles, 4 draws, 8,000 points; film at most 30,000 points, 10,000,000 B, 7 draws; the lips at rest within 1 mm on the two tiers; the fit's report names no undrawn row",
+   "read": "the tools' reports and the fit's report"
+  }
+ ],
+ "notBars": "printed beside, judged by the readers alone: the lip's Lum row by row at the laugh on both tiers; px over 8 against the base at the laugh and the hold by place; the lip's height h over W (copy 29 of 162; film 23 of 158; rough 22 of 150)",
+ "sheet": "none before the lead's word; nothing lands before two readers and the lead's word"
+}
