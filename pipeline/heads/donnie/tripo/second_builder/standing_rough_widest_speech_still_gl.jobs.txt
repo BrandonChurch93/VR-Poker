@@ -1,0 +1,1 @@
+w7F.rough.aa|rough|/dev/shm/f/w7.n.rough.glb|gl|26.3|widestSpeech_viseme_aa1|{"viseme_aa":1}
