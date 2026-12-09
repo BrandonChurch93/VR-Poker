@@ -1,0 +1,16 @@
+vt82n: the lower row's columns x 401..575
+  x 440: x, Lum, the neighbours' median, Lum over it: 436 159 159 1.000; 437 158 159 0.991; 438 156 159 0.979; 439 153 159 0.964; 440 147 159 0.926; 441 146 159 0.918; 442 151 159 0.948; 443 156 159 0.980; 444 159 159 0.999; 445 160 160 1.000; 446 161 161 1.000
+    x 440: Lum 147.4; over the median of the neighbours within 8 px without the line's own columns (160.0): 0.921; under by 7.9 percent
+    x 441: Lum 146.2; over the median of the neighbours within 8 px without the line's own columns (160.0): 0.913; under by 8.7 percent
+  x 479: x, Lum, the neighbours' median, Lum over it: 474 165 165 1.001; 475 165 164 1.002; 476 163 163 1.000; 477 161 161 0.998; 478 157 161 0.976; 479 136 161 0.845; 480 137 161 0.850; 481 147 161 0.913; 482 153 161 0.948; 483 157 161 0.973; 484 160 161 0.992; 485 161 161 1.000; 486 161 161 1.000
+    x 479: Lum 136.2; over the median of the neighbours within 8 px without the line's own columns (161.6): 0.843; under by 15.7 percent
+    x 480: Lum 137.0; over the median of the neighbours within 8 px without the line's own columns (161.6): 0.848; under by 15.2 percent
+    x 481: Lum 147.1; over the median of the neighbours within 8 px without the line's own columns (161.6): 0.910; under by 9.0 percent
+vt82n: the lower row's columns x 396..561
+  x 440: x, Lum, the neighbours' median, Lum over it: 436 140 142 0.991; 437 137 142 0.966; 438 130 142 0.919; 439 128 142 0.901; 440 130 142 0.916; 441 133 142 0.939; 442 137 142 0.966; 443 139 142 0.980; 444 142 142 1.000; 445 145 145 1.000; 446 147 147 1.000
+    x 440: Lum 129.8; over the median of the neighbours within 8 px without the line's own columns (142.2): 0.913; under by 8.7 percent
+    x 441: Lum 132.9; over the median of the neighbours within 8 px without the line's own columns (142.2): 0.935; under by 6.5 percent
+  x 479: x, Lum, the neighbours' median, Lum over it: 474 153 153 1.000; 475 153 153 1.000; 476 151 151 1.000; 477 149 149 1.000; 478 148 148 1.000; 479 140 147 0.949; 480 127 147 0.860; 481 134 147 0.911; 482 137 147 0.929; 483 140 147 0.949; 484 142 147 0.966; 485 144 147 0.979; 486 146 147 0.992
+    x 479: Lum 139.6; over the median of the neighbours within 8 px without the line's own columns (148.8): 0.938; under by 6.2 percent
+    x 480: Lum 126.5; over the median of the neighbours within 8 px without the line's own columns (148.7): 0.851; under by 14.9 percent
+    x 481: Lum 134.1; over the median of the neighbours within 8 px without the line's own columns (148.7): 0.902; under by 9.8 percent
