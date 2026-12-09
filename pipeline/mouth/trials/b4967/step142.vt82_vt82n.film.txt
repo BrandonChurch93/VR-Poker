@@ -1,0 +1,44 @@
+A. mesh 3: 24524 rows in both, _PART the same row for row. The laugh's weights: {'mouthSmileLeft': 1.0, 'mouthSmileRight': 1.0, 'cheekSquintLeft': 0.5, 'cheekSquintRight': 0.5, 'eyeSquintLeft': 0.57, 'eyeSquintRight': 0.57, 'noseSneerLeft': 0.11, 'noseSneerRight': 0.11, 'jawOpen': 0.5, 'mouthLowerDownLeft': 0.5, 'mouthLowerDownRight': 0.5, 'mouthUpperUpLeft': 0.16, 'mouthUpperUpRight': 0.16}
+   rest places that differ by over 0.001 mm, by _PART (0 = the head's skin): {0: 163, 1: 0, 2: 0, 3: 0, 4: 0, 5: 5, 6: 0, 7: 0}; greatest in the piece (parts 1..7) 1.000 mm
+   the laugh's places that differ by over 0.01 mm, by _PART: {0: 139, 1: 61, 2: 244, 3: 69, 4: 57, 5: 59, 6: 0, 7: 0}
+   by target (points of parts 1..7 whose target differs by over 0.01 mm; greatest mm at weight 1; times the laugh's weight):
+      mouthSmileLeft (weight 1.0): {4: 2, 5: 5}; greatest 1.000 mm; in the laugh 1.000 mm
+      mouthSmileRight (weight 1.0): {4: 3}; greatest 1.100 mm; in the laugh 1.100 mm
+      cheekSquintLeft (weight 0.5): none; greatest 0.000 mm; in the laugh 0.000 mm
+      cheekSquintRight (weight 0.5): none; greatest 0.000 mm; in the laugh 0.000 mm
+      eyeSquintLeft (weight 0.57): none; greatest 0.000 mm; in the laugh 0.000 mm
+      eyeSquintRight (weight 0.57): none; greatest 0.000 mm; in the laugh 0.000 mm
+      noseSneerLeft (weight 0.11): none; greatest 0.001 mm; in the laugh 0.000 mm
+      noseSneerRight (weight 0.11): {4: 1}; greatest 0.850 mm; in the laugh 0.094 mm
+      jawOpen (weight 0.5): {1: 61, 2: 804, 3: 122, 4: 162, 5: 103}; greatest 3.154 mm; in the laugh 1.577 mm
+      mouthLowerDownLeft (weight 0.5): {5: 2}; greatest 2.500 mm; in the laugh 1.250 mm
+      mouthLowerDownRight (weight 0.5): {5: 3}; greatest 1.500 mm; in the laugh 0.750 mm
+      mouthUpperUpLeft (weight 0.16): none; greatest 0.000 mm; in the laugh 0.000 mm
+      mouthUpperUpRight (weight 0.16): none; greatest 0.001 mm; in the laugh 0.000 mm
+B. the lower row (part 2, 804 points): 244 points stand elsewhere in the laugh. 
+   of them 146 by over 0.1 mm, the other 98 by no more than 0.023 mm. The points over 0.1 mm, grouped by the step's length (a whole tooth steps together), named as the fit's report names a tooth (the head's own mm at rest):
+      lower x +3.6 z +41.6: 73 points; the laugh's place over pair n less over pair x, mean (x, y up, z forward) = (+0.027, -0.377, +0.185) mm, length 0.420..0.422 mm; all of it in the jawOpen target: True (that target's own difference at weight 1: length 0.840..0.843 mm)
+      lower x -5.8 z +42.0: 73 points; the laugh's place over pair n less over pair x, mean (x, y up, z forward) = (-0.057, -0.823, +0.409) mm, length 0.920..0.922 mm; all of it in the jawOpen target: True (that target's own difference at weight 1: length 1.840..1.843 mm)
+C. the jaw's turn alone: the jawOpen target's difference over the piece's points outside B's teeth (parts 1, 4 and 5 hold the rooms' and the later steps' own moves too):
+      part 1: 804 points, greatest 1.7000 mm at weight 1 (0.8500 mm in the laugh), points over 0.01 mm: 61
+      part 2: 658 points, greatest 0.0451 mm at weight 1 (0.0225 mm in the laugh), points over 0.01 mm: 658
+      part 3: 122 points, greatest 0.0258 mm at weight 1 (0.0129 mm in the laugh), points over 0.01 mm: 122
+      part 4: 324 points, greatest 3.1535 mm at weight 1 (1.5768 mm in the laugh), points over 0.01 mm: 162
+      part 5: 315 points, greatest 2.0950 mm at weight 1 (1.0475 mm in the laugh), points over 0.01 mm: 103
+      part 6: 6039 points, greatest 0.0000 mm at weight 1 (0.0000 mm in the laugh), points over 0.01 mm: 0
+      part 7: 206 points, greatest 0.0000 mm at weight 1 (0.0000 mm in the laugh), points over 0.01 mm: 0
+D. the stills (laugh, film, 13.3 degrees): lower row px over pair x 2840, over pair n 2698 (-142); px whose part differs 233: {'lower row -> tongue': 73, 'lower row -> mixed': 73, 'mixed -> tongue': 68, 'hollow -> mixed': 9, 'mixed -> lower row': 4, 'mixed -> upper row': 3}
+   by column band (the bands are parted at the dark lines of the trace, x 441 and x 479, and at x 520): columns; lower row px over x, over n; px whose part differs; the row's top px (least y) over x and over n, median; columns whose top stands lower over n
+      x 401..440: 40; 809, 812 (+3); 6; 671, 671; 0 of 40 (by 1 px 0, by 2 px 0, by 3 or more 0); columns whose top stands higher over n 3
+      x 441..479: 39; 518, 431 (-87); 130; 677, 680; 38 of 39 (by 1 px 0, by 2 px 27, by 3 or more 11); columns whose top stands higher over n 0
+      x 480..520: 41; 600, 542 (-58); 78; 677, 678; 39 of 41 (by 1 px 20, by 2 px 19, by 3 or more 0); columns whose top stands higher over n 0
+      x 521..575: 43; 913, 913 (+0); 9; 671, 671; 1 of 43 (by 1 px 1, by 2 px 0, by 3 or more 0); columns whose top stands higher over n 1
+E. the recipe's face jawOpen1 = {'jawOpen': 1.0}; triangles the same in both files: True
+   the head's rows within 6 mm of the two teeth's points at that face: 7; of them standing elsewhere over pair n than over pair x by over 0.01 mm: 7, greatest 2.345 mm, mean of those (x, y up, z forward) = (0.0, 0.0, 1.678)
+   part 5 (the other part the reader counts as flesh), 315 points: standing elsewhere at that face over pair n than over pair x by over 0.01 mm: 103, greatest 2.272 mm
+   pair n's skin as fitted: lower row points in the flesh 0
+   pair n's skin as fitted: upper row points in the flesh 0
+   the head's rows of the fit over pair x laid in: lower row points in the flesh 0
+   the head's rows of the fit over pair x laid in: upper row points in the flesh 0
+   the head's rows and part 5 of the fit over pair x laid in: lower row points in the flesh 5, deepest 0.95 mm; of them in B's teeth [1, 4]
+   the head's rows and part 5 of the fit over pair x laid in: upper row points in the flesh 0
