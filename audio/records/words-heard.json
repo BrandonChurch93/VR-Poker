@@ -83449,6 +83449,150 @@
    "model": "small.en",
    "when": "Dec 8, 2026, 8:14 PM MT",
    "file": "out/work/sound/rest-cuts/F1.17.take1.third/F1.17.wav"
+  },
+  "a7188148c984e1aa7c6c9267c11d01a423d8cf4c144566dc4c0c67bdf85142cb:small.en": {
+   "text": "Hehehehehehe",
+   "words": [
+    {
+     "w": "Hehehehehehe",
+     "start": 0,
+     "end": 1.52,
+     "p": 0.543
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 8:16 PM MT",
+   "file": "audio/voice/source/F1.01.take1.fourth.wav"
+  },
+  "f42cd17f3eb078698c169861ad6902765880af4eabbdf335ef1cf83fb77c2df8:small.en": {
+   "text": "Ha ha ha ha ha",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.026
+    },
+    {
+     "w": "ha",
+     "start": 0.38,
+     "end": 0.64,
+     "p": 0.729
+    },
+    {
+     "w": "ha",
+     "start": 0.64,
+     "end": 1.14,
+     "p": 0.963
+    },
+    {
+     "w": "ha",
+     "start": 1.14,
+     "end": 1.22,
+     "p": 0.848
+    },
+    {
+     "w": "ha",
+     "start": 1.22,
+     "end": 1.32,
+     "p": 0.539
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 8:16 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.01.take1.fourth/F1.01.wav"
+  },
+  "d1c03c9ab88afc94b2c8f8435d23bae8ae89d9e16dfe1fd0e48ec211834b40fd:small.en": {
+   "text": "Ha ha ha ha!",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.217
+    },
+    {
+     "w": "ha",
+     "start": 0.44,
+     "end": 0.76,
+     "p": 0.619
+    },
+    {
+     "w": "ha",
+     "start": 0.76,
+     "end": 1.08,
+     "p": 0.949
+    },
+    {
+     "w": "ha!",
+     "start": 1.08,
+     "end": 1.34,
+     "p": 0.768
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 8:17 PM MT",
+   "file": "audio/voice/source/F1.02.take1.fourth.wav"
+  },
+  "6df24252182482770d82ba8bedffd44828006a181dc7979b75e5548a598d0001:small.en": {
+   "text": "Ha ha ha ha!",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.231
+    },
+    {
+     "w": "ha",
+     "start": 0.42,
+     "end": 0.74,
+     "p": 0.628
+    },
+    {
+     "w": "ha",
+     "start": 0.74,
+     "end": 1.06,
+     "p": 0.957
+    },
+    {
+     "w": "ha!",
+     "start": 1.06,
+     "end": 1.28,
+     "p": 0.823
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 8:17 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.02.take1.fourth/F1.02.wav"
+  },
+  "e03bc85bb6ed7fd042c7a82e04a47d9acbcfdfb5e925d4e41bc648e33471071c:small.en": {
+   "text": "Hmm...",
+   "words": [
+    {
+     "w": "Hmm...",
+     "start": 0,
+     "end": 0.9,
+     "p": 0.407
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 8:17 PM MT",
+   "file": "audio/voice/source/F1.17.take1.fourth.wav"
+  },
+  "8c428abcf2a74695002e4f8a1f5064f850636ec621894822dccd3f2649b58469:small.en": {
+   "text": "Hmm...",
+   "words": [
+    {
+     "w": "Hmm...",
+     "start": 0,
+     "end": 0.74,
+     "p": 0.454
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 8:18 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.17.take1.fourth/F1.17.wav"
   }
  },
  "rows": {
@@ -115722,6 +115866,81 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 8, 2026, 4:13 PM MT"
+  },
+  "F1.02": {
+   "id": "F1.02",
+   "piece": "rest9",
+   "take": "F1.02.take1.fourth",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.02.take1.fourth.wav",
+    "start": 0.01,
+    "end": 1.65
+   },
+   "sha256": "6df2425218248277",
+   "first": {
+    "model": "small.en",
+    "heard": "Ha ha ha ha!",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ha",
+     "ha",
+     "ha",
+     "ha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 8, 2026, 8:17 PM MT"
+  },
+  "F1.17": {
+   "id": "F1.17",
+   "piece": "rest9",
+   "take": "F1.17.take1.fourth",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.17.take1.fourth.wav",
+    "start": 0.09,
+    "end": 0.96
+   },
+   "sha256": "8c428abcf2a74695",
+   "first": {
+    "model": "small.en",
+    "heard": "Hmm...",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hmm"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 8, 2026, 8:18 PM MT"
   }
  }
 }
