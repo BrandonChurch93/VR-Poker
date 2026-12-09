@@ -811,4 +811,49 @@ describe("what comes to the pot another way, or leaves a pile (the lead's B4827)
       owed(r);
     });
   });
+
+  // FOUND by the row above that lets a stack go outside the line (the place it had was clear for the stack as
+  // the pile turns it and not as the hand holds it): the fall of a stack that is in no pot. A stack is not one
+  // of letgo.ts's kinds, so the hand's let-go is a bare fall (queries.ts, dropFree). Not the pot's; it stands
+  // here because this file has the hand that holds a thing still. No bar of another row is touched.
+  describe("a stack the player lets fall onto a die (found beside the lead's B4891 (4))", () => {
+    it("the player's own stack, in no pot, let go at rest with 5 mm of its end over a die: at rest it does not lie in the die", () => {
+      const n = setUp();
+      const mm = (m: number) => (m * 1000).toFixed(1);
+      const t = (n.things.list as Thing[]).filter((o) => o && o.kind === "stack" && o.owner === "You" && o.where === "table" && o.data.spot !== "pot").sort((a, b) => b.p[1] - a.p[1])[0]!;
+      const dieTall = kindOf("die").size[1];
+      const [hx, hz] = [kindOf("stack").size[0] / 2, kindOf("stack").size[2] / 2];
+      const lying = (o: Thing) => o && o !== t && o.where === "table" && o.heldBy === null;
+      // The hand holds the stack turned 0: its long side along x. Its end 5 mm over a die's side, at the first
+      // die and side where the held stack is 10 mm clear of every other thing on the table.
+      let die: Thing | null = null;
+      let at: Vec3 = [0, 0, 0];
+      for (const d of (n.things.list as Thing[]).filter((o) => lying(o) && o.kind === "die").sort((a, b) => (a.id < b.id ? -1 : 1))) {
+        const xs = (footprintOf(d) as Flat[]).map((c) => c[0]);
+        for (const side of [1, -1]) {
+          const x = side > 0 ? Math.max(...xs) - 0.005 + hx : Math.min(...xs) + 0.005 - hx;
+          const poly: Flat[] = [[x - hx, d.p[2] - hz], [x + hx, d.p[2] - hz], [x + hx, d.p[2] + hz], [x - hx, d.p[2] + hz]];
+          const clear = (n.things.list as Thing[]).filter((o) => lying(o) && o !== d).every((o) => { const fp = footprintOf(o) as Flat[]; return fp.length === 0 || gapBetween(poly, fp) >= 0.01; });
+          if (!die && clear) { die = d; at = [x, FELT + dieTall + 0.01 + TALL / 2, d.p[2]]; }
+        }
+      }
+      expect(t, "a stack of the player's on the table").toBeTruthy();
+      expect(die, "a die with a place beside it 10 mm clear of every other thing").not.toBeNull();
+      if (!die) return;
+      n.carryAndLetGo(t, at);
+      const shares = () => gapBetween(footprintOf(t) as Flat[], footprintOf(die) as Flat[]) <= 0 && t.p[1] - TALL / 2 < die.p[1] + dieTall / 2 - 1e-6 && t.p[1] + TALL / 2 > die.p[1] - dieTall / 2 + 1e-6;
+      const others = (n.things.list as Thing[]).filter((o) => lying(o) && o !== die).map((o) => ({ id: o.id, fp: footprintOf(o) as Flat[] })).filter((o) => o.fp.length > 0);
+      const near = others.reduce((m, o) => { const g = gapBetween(footprintOf(t) as Flat[], o.fp); return g < m.g ? { g, id: o.id } : m; }, { g: Infinity, id: "" });
+      const held = `held at (${mm(at[0])}, ${mm(at[2])}) mm with its underside ${mm(at[1] - TALL / 2 - FELT)} mm over the felt; one tick after the let-go its underside ${mm(t.p[1] - TALL / 2 - FELT)} mm over the felt and the die's top ${mm(die.p[1] + dieTall / 2 - FELT)} mm; from the die's outline ${mm(gapBetween(footprintOf(t) as Flat[], footprintOf(die) as Flat[]))} mm; the nearest other thing ${near.id} ${mm(near.g)} mm off`;
+      expect(gapBetween(footprintOf(t) as Flat[], footprintOf(die) as Flat[]), "the held stack's outline from the die's, metres").toBe(0);
+      expect(near.g, `the held stack from the nearest other thing (${near.id}), metres`).toBeGreaterThanOrEqual(0.01);
+      let ticks = 0, inDie = 0;
+      for (; ticks < 600 && !(t.asleep && die.asleep && t.heldBy === null && t.data.path !== true); ticks++) { n.step(); if (shares()) inDie++; }
+      n.step(60);
+      const gap = gapBetween(footprintOf(t) as Flat[], footprintOf(die) as Flat[]);
+      console.log(`MEASURED ${t.id} (the player's, spot ${String(t.data.spot)}) ${held}; let go with no speed; asleep after ${ticks} ticks, on ${inDie} of them sharing the die's outline and height; read 60 ticks later: it lies at (${mm(t.p[0])}, ${mm(t.p[2])}) mm, ${t.where}, underside ${((t.p[1] - TALL / 2 - FELT) * 1000).toFixed(2)} mm over the felt; ${die.id} at (${mm(die.p[0])}, ${mm(die.p[2])}) mm, underside ${((die.p[1] - dieTall / 2 - FELT) * 1000).toFixed(2)} mm; their outlines ${mm(gap)} mm apart; sharing outline and height: ${String(shares())}`);
+      expect(t.asleep && die.asleep, "the stack and the die are at rest").toBe(true);
+      expect(shares(), "at rest the stack shares the die's outline at a height both have").toBe(false);
+    });
+  });
 });
