@@ -1,0 +1,78 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/dark_over_the_opening.py",
+ "picture": {
+  "file": "e1.std.film.laugh.26.3.png",
+  "sha256": "1479d6d7900a812fcbc6a2d7a116cde93b520df0d987501195b2bd7f7f77e867",
+  "px": [
+   1600,
+   900
+  ]
+ },
+ "rules": {
+  "dark": "r under 115 and g under 95",
+  "notSkin": "dark, or r less b under 60",
+  "thinned": "a px that is not skin stays only if it lies in a 3 x 3 square of px all not skin",
+  "opening": "the thinned px in one piece with the largest piece of the dark px among them, pieces within 1 px of each other taken as joined",
+  "discsColumns": "columns whose dark px are at least half of the tallest dark column's"
+ },
+ "eyes": {
+  "left": {
+   "box": [
+    700,
+    378,
+    764,
+    414
+   ],
+   "darkPx": 189,
+   "whitePx": 208,
+   "openingPx": 397,
+   "darkOverOpening": 0.476,
+   "openingsWidthPx": 46,
+   "openingsTallestColumnPx": 13,
+   "tallestOverWidth": 0.283,
+   "openingsColumns": [
+    702,
+    747
+   ],
+   "discsColumns": [
+    725,
+    744
+   ],
+   "darksWidestRowPx": 23,
+   "darksTallestColumnPx": 11,
+   "whiteLeftOfTheDiscOverWidth": 0.5,
+   "whiteRightOfTheDiscOverWidth": 0.065,
+   "darkPxOfTheBoxNotJoined": 0,
+   "boxsEdgeTouched": false
+  },
+  "right": {
+   "box": [
+    834,
+    378,
+    916,
+    414
+   ],
+   "darkPx": 281,
+   "whitePx": 208,
+   "openingPx": 489,
+   "darkOverOpening": 0.575,
+   "openingsWidthPx": 48,
+   "openingsTallestColumnPx": 17,
+   "tallestOverWidth": 0.354,
+   "openingsColumns": [
+    853,
+    900
+   ],
+   "discsColumns": [
+    867,
+    891
+   ],
+   "darksWidestRowPx": 29,
+   "darksTallestColumnPx": 14,
+   "whiteLeftOfTheDiscOverWidth": 0.292,
+   "whiteRightOfTheDiscOverWidth": 0.188,
+   "darkPxOfTheBoxNotJoined": 44,
+   "boxsEdgeTouched": false
+  }
+ }
+}

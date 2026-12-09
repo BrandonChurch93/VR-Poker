@@ -552,6 +552,38 @@ alone, not placed, named to no one.
      1 is no step (B3311); a trial that reads under the standing
      head on a row does not place (B4920 (3)).
 
+### B5258 (the lead, 12:17 PM MT, Dec 9) on this proposal
+
+- THE WAY: the copy rules. Film is the odd one (the copy 18,
+  rough 19, film 13) and film moves toward the copy. Rough is
+  not moved toward film; the row's first direction is struck.
+  The rows that hold the two tiers together keep their numbers.
+- ONE trial, film alone: the position rows of cheekSquintRight
+  at that lower lid and nothing else, the amount by my own sum
+  to bring the opening's tallest column to the copy's 18; the
+  laugh's other rows and the blink read on it; prints first;
+  placed nowhere, named to no one.
+- Bars met: ONE sheet under B5209's rule (of eight pairs the
+  trial at A in four rows and at B in four, by lot, and a row
+  shown twice), close at 13.3 and 26.3 and from the seat at
+  70, the key to the lead alone. A carry needs that no reader
+  names the trial the worse.
+- Whether a bar of E1 to E8 moves a standing row's number
+  (B5258 (2)), by me: E2 is the page's four rows as they stand;
+  E4's 1.3 px and 0 px crossing are lid_edge.py's own (--step
+  1.3); E6 is the film's bars. E1, E3, E5, E7, E8 are bars of
+  mine on prints and hold no standing row's number. None moves
+  one. E3's 16 px is under the lead's 18: the lead's 18 is the
+  mark the amount is summed to. E1 was written toward rough's
+  area; it stays as written and is read and said, met or not.
+- e1's first prints (ce1deccf5), MEASURED: k 0.9 to 0.6 give
+  151.6 to 173.5 mm2 against 144.6; at k 0.8 the opening's
+  tallest column reads 14 px against 13 (dark_over_the_opening
+  .py on stills of my own, 26.3 gl; right eye 17 on both), and
+  164 px of the still differ by over 8 at 26.3, 12 px at 70
+  (largest joined piece 100 and 11). So 18 asks a far lower k:
+  six more settings (0.5 to 0.0) are printed next.
+
 ## Rows that stay red by name
 
 bytes.json; the holds' lips.measured.json on Donnie's film; the
