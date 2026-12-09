@@ -1,0 +1,17 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN78 begins: the faces' b0c5eb43 (Sal's cigar +3.0 degrees) laid as a7031c3e, the join's own made files 3b5bb935 over it: tsc; the three in the side tree; tests/faces. unit; Sal's unit files and the files that read the made files; four browser files that name the cigar; tests/faces. and tests/scene.sal. nights (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step 3b5bb93515d206d4b64b32f45d4c4f037d229391 l_t58_faces_u unit tests/faces.
+step 3b5bb93515d206d4b64b32f45d4c4f037d229391 l_t58_sal_u unit tests/scene.sal. tests/head.sal tests/scene.men.holds.test.ts tests/men.lookhold.test.ts tests/table.far.test.ts tests/join.portraits.test.ts tests/ui.portraits.test.ts
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+stamp "IN78: the three: $(cat /tmp/three_bis.done)"
+step 3b5bb93515d206d4b64b32f45d4c4f037d229391 l_t58_cigargap browser tests/faces.sal-laugh-cigar-lip-gap.browser.test.ts
+sleep 10
+step 3b5bb93515d206d4b64b32f45d4c4f037d229391 l_t58_flap browser tests/scene.sal.laugh-flap.browser.test.ts
+sleep 10
+step 3b5bb93515d206d4b64b32f45d4c4f037d229391 l_t58_lipstep browser tests/scene.sal.lower-lip-step.browser.test.ts
+sleep 10
+step 3b5bb93515d206d4b64b32f45d4c4f037d229391 l_t58_far browser tests/table.far.browser.test.ts
+step 3b5bb93515d206d4b64b32f45d4c4f037d229391 l_t58_nights nights tests/faces. tests/scene.sal.
+stamp "IN78 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
