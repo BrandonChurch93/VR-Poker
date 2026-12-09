@@ -111,16 +111,20 @@ export const makeMoney = (things: ThingsSlice, seat: SeatName, stacks: number, r
  * 285 px = 500 mm): the four bands' middles lie 53.3 to 76.9 mm from the disc's middle and the four outlines
  * overlap. A flat stack that lies over another's corner in this game shares its space or hangs in the air, so
  * the four are T's own places and turns moved apart until no two outlines are nearer than 2.4 mm (moved 19.0,
- * 24.9, 24.1 and 40.5 mm), each middle 61.4 to 76.7 mm from the disc's middle, no outline nearer than 9 mm to
+ * 24.9, 24.1 and 43.6 mm), each middle 62.5 to 76.7 mm from the disc's middle, no outline nearer than 9 mm to
  * the middle itself, and no outline past z 0.1031 when the four are turned up to 8 degrees either way (the
  * ranking card's near edge is at z 0.1085). In the order the antes come: Donnie's, Vince's, Sal's, the
  * player's, each the place on its own side. Metres across the felt, the turn in radians.
+ * THE FOURTH, MENDED: at (0.0414, 0.0454) on 5d4c6689 the set table's fourth ante lay 5.4 mm from the ranking
+ * card, nearer than the dice's 6.0 mm, and two rows of tests/table.layout that state the nearest three and
+ * the least gap turned. At (0.0445, 0.0439) its far corner is at z 0.1016 with no turn, 6.9 mm from the card
+ * as the nearest ante lay before the trial, and 2.6 and 4.7 mm from its two neighbours.
  */
 const RING: readonly { at: Flat; yaw: number }[] = [
   { at: [0.0638, -0.0426], yaw: (27.4 * Math.PI) / 180 },
   { at: [-0.0712, 0.0285], yaw: (28.0 * Math.PI) / 180 },
   { at: [-0.0524, -0.0558], yaw: (27.9 * Math.PI) / 180 },
-  { at: [0.0414, 0.0454], yaw: (26.0 * Math.PI) / 180 },
+  { at: [0.0445, 0.0439], yaw: (26.0 * Math.PI) / 180 },
 ];
 /** How far a layer of the heap is turned about the disc's middle at the most, from one side to the other. */
 const RING_TURN = (16 * Math.PI) / 180;
