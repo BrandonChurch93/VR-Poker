@@ -1,7 +1,7 @@
 {
  "what": "The order of buying for the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3). Written by node pipeline/sound/restplan.mjs --write; no call.",
- "written": "Dec 8, 2026, 4:51:52 PM MT",
- "price": 0.4397159417262806,
+ "written": "Dec 8, 2026, 5:04:59 PM MT",
+ "price": 0.4397098348250398,
  "ceiling": 13670,
  "sources": {
   "script/lines.json": "230a7aa2e00a2904247b059b8fdaa6000e90666a0aee94193ab1637c4dcd71c3",
@@ -153,26 +153,27 @@
   }
  },
  "insideTheCeiling": {
-  "charged": 14121,
+  "charged": 14130,
   "chargedOnB2638": 835,
   "units": 0,
   "rows": 0,
   "creditsToCome": 0,
-  "endsAt": 14121
+  "endsAt": 14130
  },
  "pastTheCeiling": {
-  "units": 2,
-  "rows": 2,
-  "credits": 21
+  "units": 1,
+  "rows": 1,
+  "credits": 11
  },
  "boughtOnceNotKept": {
   "units": [
+   "F1.15",
    "F1.01",
    "F1.17",
    "F1.02"
   ],
-  "rows": 3,
-  "credits": 51,
+  "rows": 4,
+  "credits": 61,
   "oneMoreTake": {
    "units": [],
    "rows": 0,
@@ -180,19 +181,20 @@
   },
   "noMoreTake": {
    "units": [
+    "F1.15",
     "F1.01",
     "F1.17",
     "F1.02"
    ],
-   "rows": 3,
-   "credits": 51
+   "rows": 4,
+   "credits": 61
   }
  },
  "afterSecondTakes": {
   "units": [],
   "rows": 0,
   "credits": 0,
-  "endsAt": 14121,
+  "endsAt": 14130,
   "share": {
    "first": {
     "plays": 485.6474999999996,
