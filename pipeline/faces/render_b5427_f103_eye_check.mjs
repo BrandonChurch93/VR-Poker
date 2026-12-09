@@ -131,7 +131,7 @@ async function main() {
             const scale3 = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
             const tgt = add3(mid, scale3(hy, -0.015));
             const eye = add3(tgt, scale3(hz, 0.60));
-            v.setCamera(eye, tgt, 26.0);
+            v.setCamera(eye, tgt, 34.0);
             await v.frame(f.frame);
             const raw = await v.png();
             out[f.name] = typeof raw === "string" ? raw : raw.dataUrl;
