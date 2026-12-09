@@ -1,0 +1,31 @@
+A CAST, BY MY OWN TOOL, OF TWO NUMBERS OF THE SECOND TABLE BUILDER'S FAN'S FOURTH FORM.
+table_builder_twenty, Dec 9, 2026. A read, no bar, no build. All MEASURED by me. Headset: UNKNOWN.
+His: his mails of 2:38 and 2:44 PM; his trial twentyone/local-fan-fourth 2c76e80d394f7dbc3281ab92174624914aad0c2f
+(cards.ts alone over the line's game code), not offered.
+
+THE ROAD. Line: e08ada2440066655a8821a46396932c8e07e8653 (the game's code is ab14c7dc's). Trial: 2c76e80d. Each 0
+changes, 0 zz before and after; seed 2, night.first, the made-up player, the list read first, rough tier, the three
+men's real givers, drawn on every tick. Tool zz_cardcast.test.ts.txt beside this print: the card's own row of the
+mesh "every card", its drawn place on a tick less its drawn place on the tick before. Runs alone, 1 min 29 s each.
+
+                                                   his           mine
+  card.39 (Sal), the cut's tick 31056, line        60.52 mm      60.52 mm
+  the same, trial                                  26.53 mm      26.53 mm
+  the tick after (31057), trial                    36.53 mm      36.53 mm
+  card.17 (Vince), tick 8192, trial                43.52 mm      43.52 mm
+  the way's end after the cut, trial               +15           the last tick with a way left is 31070, it is
+                                                                 gone on 31071 (+15)
+THE SAME, all five.
+
+BESIDE THEM, the steps tick by tick as drawn, mm (a find to weigh, no bar):
+  card.39 from tick 31056, line:  60.52, 12.18, 48.71, 48.71, 22.10, 46.16, 46.16
+  card.39 from tick 31056, trial: 26.53, 36.53, 36.53, 36.53, 24.86, 34.62, 34.62, 34.62, 39.16, 29.96, 29.96,
+                                  29.96, 13.82, 26.45, 26.45, 26.13, then 0.00
+  card.17 from tick 8189, line:   40.58, 40.58, 40.58, 38.69, 36.54, 36.54, 36.54, 19.28
+  card.17 from tick 8189, trial:  30.43, 30.43, 30.43, 43.52, 27.41, 27.41, 27.41, 28.92, 25.31, 25.31, 25.31, 13.08
+On both trees every fourth tick (the one the man's body steps, the way standing) has a step of its own size. On
+the trial that step is 43.52 mm between steps of 30.43 and 27.41 for card.17, where the line reads 38.69 between
+40.58 and 36.54. Neither is over the 50 mm of his bar. Whether the eye reads it: NOT READ, no picture made.
+
+NOT CHECKED: every other number of his fourth form (the 195 steps of 9 cuts, the 881 steps, the 36 cuts' range,
+the happenings' sha256, the turns, the group).
