@@ -13,7 +13,7 @@
   "stoodM": 1.045
  },
  "bar": {
-  "raysMost": 2,
+  "raysMost": 0,
   "ticks": [
    0,
    58,
@@ -22,7 +22,7 @@
   "deepestMm": 40,
   "deepestSaid": "the deepest kind the readers were shown on sheet c9 (B2909 (1)(b))"
  },
- "depthMm": 34,
+ "depthMm": 36,
  "taken": [
   4
  ],
