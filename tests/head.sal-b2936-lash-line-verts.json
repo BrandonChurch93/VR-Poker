@@ -1,5 +1,5 @@
 {
-  "note": "B4274: Sal upper-lid lash-line vertex indices inside b2936's |x| in [52,68] mm outer-corner box (all inside y in [-2,+4] mm).",
+  "note": "Committed lash-line vertex lists (B4274 + B4292 + B4295): film/rough for b2936 box, roughB2965 for b2965 box.",
   "film": {
     "L": [
       556,
@@ -95,5 +95,16 @@
       1784,
       1938
     ]
-  }
+  },
+  "roughB2965": [
+    1341,
+    1356,
+    1357,
+    1358,
+    1808,
+    1809,
+    3255,
+    3267,
+    3269
+  ]
 }
