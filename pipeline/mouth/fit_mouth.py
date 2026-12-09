@@ -1259,6 +1259,23 @@ def main():
             pn[sel] = v / np.maximum(np.linalg.norm(v, axis=1), 1e-12)[:, None]
             turned += len(sel)
         report["oneLight"] = {"toward": [round(float(x), 3) for x in to], "parts": ol.get("parts", {"5": 1.0}), "pointsTurned": turned}
+        # walls (B5346 (4), a trial's knob; absent, nothing changes): {"<part>": {"from": a, "to": b, "share": s}}. A point of the
+        # named part whose OWN normal (before any turning) lies `a` or more across the head (|x| of the unit normal, the
+        # head's frame at rest) is turned further toward the one light: from the part's own share at `a` to `s` at `b`
+        # and beyond. Every other point keeps what the parts' shares gave it. Positions are not touched.
+        walls_said = {}
+        for prt, w in (ol.get("walls") or {}).items():
+            sel = np.nonzero(pp == int(prt))[0]
+            base_share = float(ol.get("parts", {"5": 1.0}).get(prt, 0.0))
+            own = pn_own[sel] / np.maximum(np.linalg.norm(pn_own[sel], axis=1), 1e-12)[:, None]
+            ramp = np.clip((np.abs(own[:, 0]) - float(w["from"])) / max(float(w["to"]) - float(w["from"]), 1e-9), 0.0, 1.0)
+            hit = ramp > 0
+            shr = (base_share + (float(w["share"]) - base_share) * ramp[hit])[:, None]
+            v = (1 - shr) * pn_own[sel[hit]] + shr * to
+            pn[sel[hit]] = v / np.maximum(np.linalg.norm(v, axis=1), 1e-12)[:, None]
+            walls_said[prt] = {"from": float(w["from"]), "to": float(w["to"]), "share": float(w["share"]), "pointsOfPart": int(len(sel)), "pointsTurnedFurther": int(hit.sum()), "pointsAtFullShare": int((ramp >= 1).sum())}
+        if walls_said:
+            report["oneLight"]["walls"] = walls_said
     # normalsUp (B1738 (3)): the upper row hangs with its faces to the front and down, away from the room's light,
     # so the game draws it 59 levels darker than the lower row from one colour (Vince, C6.21 tick 80, seat at 3x; the
     # two rows' stored colours differ by 2 levels). `normalsUp` {part: degrees} turns the named part's normals about
