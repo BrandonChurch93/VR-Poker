@@ -1,0 +1,790 @@
+{
+ "unfitted": "pair n film as laid (blob 72111dd2)",
+ "fitted": "the refit VT82n film (blob 63c6845b)",
+ "axes": "the file's own POSITION numbers in mm, no node turn applied",
+ "points": [
+  {
+   "fittedRow": 5545,
+   "unfittedRow": 5546,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -5.5428,
+    -105.8114,
+    54.9987
+   ],
+   "fittedRestMm": [
+    -5.5428,
+    -105.958,
+    54.9987
+   ],
+   "moveMm": [
+    0.0,
+    -0.1466,
+    0.0
+   ],
+   "moveLengthMm": 0.1466,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     0.2932,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5549,
+   "unfittedRow": 5550,
+   "rowsOfThatUv": 1,
+   "unfittedRestMm": [
+    -8.0253,
+    -108.7226,
+    59.4013
+   ],
+   "fittedRestMm": [
+    -8.0253,
+    -108.3881,
+    59.4013
+   ],
+   "moveMm": [
+    0.0,
+    0.3345,
+    0.0
+   ],
+   "moveLengthMm": 0.3345,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     -0.669,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5759,
+   "unfittedRow": 5760,
+   "rowsOfThatUv": 1,
+   "unfittedRestMm": [
+    -8.0882,
+    -106.1535,
+    60.4746
+   ],
+   "fittedRestMm": [
+    -8.0882,
+    -106.2083,
+    60.4746
+   ],
+   "moveMm": [
+    0.0,
+    -0.0548,
+    0.0
+   ],
+   "moveLengthMm": 0.0548,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     0.1096,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5778,
+   "unfittedRow": 5779,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -5.175,
+    -106.5253,
+    58.8406
+   ],
+   "fittedRestMm": [
+    -5.175,
+    -106.722,
+    58.8406
+   ],
+   "moveMm": [
+    0.0,
+    -0.1967,
+    0.0
+   ],
+   "moveLengthMm": 0.1967,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     0.3934,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5780,
+   "unfittedRow": 5781,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -8.2236,
+    -108.5758,
+    56.8225
+   ],
+   "fittedRestMm": [
+    -8.2236,
+    -108.5921,
+    56.8225
+   ],
+   "moveMm": [
+    0.0,
+    -0.0162,
+    0.0
+   ],
+   "moveLengthMm": 0.0162,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     0.0325,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5795,
+   "unfittedRow": 5796,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -5.486,
+    -106.9658,
+    57.8969
+   ],
+   "fittedRestMm": [
+    -5.486,
+    -107.2572,
+    57.8969
+   ],
+   "moveMm": [
+    0.0,
+    -0.2914,
+    0.0
+   ],
+   "moveLengthMm": 0.2914,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     0.5827,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5797,
+   "unfittedRow": 5798,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -8.1756,
+    -108.644,
+    56.0882
+   ],
+   "fittedRestMm": [
+    -8.1756,
+    -108.4535,
+    56.0882
+   ],
+   "moveMm": [
+    0.0,
+    0.1906,
+    0.0
+   ],
+   "moveLengthMm": 0.1906,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     -0.3811,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5809,
+   "unfittedRow": 5810,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -5.5156,
+    -107.2987,
+    57.2823
+   ],
+   "fittedRestMm": [
+    -5.5156,
+    -107.6605,
+    57.2823
+   ],
+   "moveMm": [
+    0.0,
+    -0.3617,
+    0.0
+   ],
+   "moveLengthMm": 0.3617,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     0.7235,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5810,
+   "unfittedRow": 5811,
+   "rowsOfThatUv": 1,
+   "unfittedRestMm": [
+    -5.6179,
+    -106.5884,
+    57.0836
+   ],
+   "fittedRestMm": [
+    -5.6179,
+    -106.8503,
+    57.0836
+   ],
+   "moveMm": [
+    0.0,
+    -0.2619,
+    0.0
+   ],
+   "moveLengthMm": 0.2619,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     0.5238,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5813,
+   "unfittedRow": 5814,
+   "rowsOfThatUv": 1,
+   "unfittedRestMm": [
+    -5.6117,
+    -105.7137,
+    56.4795
+   ],
+   "fittedRestMm": [
+    -5.6117,
+    -105.8538,
+    56.4795
+   ],
+   "moveMm": [
+    0.0,
+    -0.1401,
+    0.0
+   ],
+   "moveLengthMm": 0.1401,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     0.2802,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5827,
+   "unfittedRow": 5828,
+   "rowsOfThatUv": 1,
+   "unfittedRestMm": [
+    -5.6404,
+    -105.908,
+    56.9021
+   ],
+   "fittedRestMm": [
+    -5.6404,
+    -106.0718,
+    56.9021
+   ],
+   "moveMm": [
+    0.0,
+    -0.1639,
+    0.0
+   ],
+   "moveLengthMm": 0.1639,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     0.3278,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5829,
+   "unfittedRow": 5830,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -5.5707,
+    -105.7502,
+    55.9909
+   ],
+   "fittedRestMm": [
+    -5.5707,
+    -105.8947,
+    55.9909
+   ],
+   "moveMm": [
+    0.0,
+    -0.1444,
+    0.0
+   ],
+   "moveLengthMm": 0.1444,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     0.2889,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5830,
+   "unfittedRow": 5831,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -5.5426,
+    -105.8579,
+    55.4896
+   ],
+   "fittedRestMm": [
+    -5.5426,
+    -106.01,
+    55.4896
+   ],
+   "moveMm": [
+    0.0,
+    -0.1521,
+    0.0
+   ],
+   "moveLengthMm": 0.1521,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     0.3042,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5882,
+   "unfittedRow": 5883,
+   "rowsOfThatUv": 1,
+   "unfittedRestMm": [
+    -8.1685,
+    -109.0148,
+    61.376
+   ],
+   "fittedRestMm": [
+    -8.1685,
+    -108.8335,
+    61.376
+   ],
+   "moveMm": [
+    0.0,
+    0.1813,
+    0.0
+   ],
+   "moveLengthMm": 0.1813,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     -0.3626,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5883,
+   "unfittedRow": 5884,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -8.0008,
+    -108.7006,
+    61.293
+   ],
+   "fittedRestMm": [
+    -8.0008,
+    -108.3665,
+    61.293
+   ],
+   "moveMm": [
+    0.0,
+    0.3341,
+    0.0
+   ],
+   "moveLengthMm": 0.3341,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     -0.6682,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5885,
+   "unfittedRow": 5886,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -7.961,
+    -108.6763,
+    60.7114
+   ],
+   "fittedRestMm": [
+    -7.961,
+    -108.3448,
+    60.7114
+   ],
+   "moveMm": [
+    0.0,
+    0.3314,
+    0.0
+   ],
+   "moveLengthMm": 0.3314,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     -0.6629,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5886,
+   "unfittedRow": 5887,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -7.9514,
+    -108.5961,
+    60.432
+   ],
+   "fittedRestMm": [
+    -7.9514,
+    -108.2526,
+    60.432
+   ],
+   "moveMm": [
+    0.0,
+    0.3435,
+    0.0
+   ],
+   "moveLengthMm": 0.3435,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     -0.687,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5887,
+   "unfittedRow": 5888,
+   "rowsOfThatUv": 1,
+   "unfittedRestMm": [
+    -7.914,
+    -108.5929,
+    59.8189
+   ],
+   "fittedRestMm": [
+    -7.914,
+    -108.2502,
+    59.8189
+   ],
+   "moveMm": [
+    0.0,
+    0.3427,
+    0.0
+   ],
+   "moveLengthMm": 0.3427,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     -0.6853,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 5937,
+   "unfittedRow": 5938,
+   "rowsOfThatUv": 1,
+   "unfittedRestMm": [
+    -5.2282,
+    -109.7817,
+    62.4043
+   ],
+   "fittedRestMm": [
+    -5.2282,
+    -109.7296,
+    62.4043
+   ],
+   "moveMm": [
+    0.0,
+    0.0521,
+    0.0
+   ],
+   "moveLengthMm": 0.0521,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     -0.1043,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 21706,
+   "unfittedRow": 27761,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -8.0253,
+    -108.7226,
+    59.4013
+   ],
+   "fittedRestMm": [
+    -8.0253,
+    -108.3881,
+    59.4013
+   ],
+   "moveMm": [
+    0.0,
+    0.3345,
+    0.0
+   ],
+   "moveLengthMm": 0.3345,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     -0.669,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 21742,
+   "unfittedRow": 27797,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -8.0882,
+    -106.1535,
+    60.4746
+   ],
+   "fittedRestMm": [
+    -8.0882,
+    -106.2083,
+    60.4746
+   ],
+   "moveMm": [
+    0.0,
+    -0.0548,
+    0.0
+   ],
+   "moveLengthMm": 0.0548,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     0.1096,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 21748,
+   "unfittedRow": 27803,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -5.6179,
+    -106.5884,
+    57.0836
+   ],
+   "fittedRestMm": [
+    -5.6179,
+    -106.8503,
+    57.0836
+   ],
+   "moveMm": [
+    0.0,
+    -0.2619,
+    0.0
+   ],
+   "moveLengthMm": 0.2619,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     0.5238,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 21750,
+   "unfittedRow": 27805,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -5.6117,
+    -105.7137,
+    56.4795
+   ],
+   "fittedRestMm": [
+    -5.6117,
+    -105.8538,
+    56.4795
+   ],
+   "moveMm": [
+    0.0,
+    -0.1401,
+    0.0
+   ],
+   "moveLengthMm": 0.1401,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     0.2802,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 21760,
+   "unfittedRow": 27815,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -8.1685,
+    -109.0148,
+    61.376
+   ],
+   "fittedRestMm": [
+    -8.1685,
+    -108.8335,
+    61.376
+   ],
+   "moveMm": [
+    0.0,
+    0.1813,
+    0.0
+   ],
+   "moveLengthMm": 0.1813,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     -0.3626,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 21761,
+   "unfittedRow": 27816,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -7.914,
+    -108.5929,
+    59.8189
+   ],
+   "fittedRestMm": [
+    -7.914,
+    -108.2502,
+    59.8189
+   ],
+   "moveMm": [
+    0.0,
+    0.3427,
+    0.0
+   ],
+   "moveLengthMm": 0.3427,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     -0.6853,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 21897,
+   "unfittedRow": 27952,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -8.1021,
+    -109.5602,
+    58.404
+   ],
+   "fittedRestMm": [
+    -8.1021,
+    -109.3515,
+    58.404
+   ],
+   "moveMm": [
+    0.0,
+    0.2087,
+    0.0
+   ],
+   "moveLengthMm": 0.2087,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     -0.4174,
+     0.0
+    ]
+   }
+  },
+  {
+   "fittedRow": 21905,
+   "unfittedRow": 27964,
+   "rowsOfThatUv": 2486,
+   "unfittedRestMm": [
+    -5.547,
+    -105.3933,
+    54.6232
+   ],
+   "fittedRestMm": [
+    -5.547,
+    -105.4951,
+    54.6232
+   ],
+   "moveMm": [
+    0.0,
+    -0.1019,
+    0.0
+   ],
+   "moveLengthMm": 0.1019,
+   "normalSame": true,
+   "shapeDeltaDifferenceMm": {
+    "jawOpen": [
+     0.0,
+     0.2038,
+     0.0
+    ]
+   }
+  }
+ ]
+}

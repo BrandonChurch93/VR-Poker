@@ -1,0 +1,4 @@
+film level: width share 0.514 (bar 0.50 to 0.70), greatest share 0.261 (bar 0.25 to 0.40), median share 0.203; strip 72 of 140 columns
+film seat: width share 0.543 (bar 0.50 to 0.70), greatest share 0.285 (bar 0.25 to 0.40), median share 0.235; strip 76 of 140 columns
+rough level: width share 0.575 (bar 0.50 to 0.70), greatest share 0.207 (bar 0.25 to 0.40), median share 0.200; strip 73 of 127 columns
+rough seat: width share 0.569 (bar 0.50 to 0.70), greatest share 0.226 (bar 0.25 to 0.40), median share 0.227; strip 74 of 130 columns

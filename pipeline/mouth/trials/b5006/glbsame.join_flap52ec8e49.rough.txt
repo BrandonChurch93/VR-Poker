@@ -1,0 +1,5 @@
+a /tmp/salB/join/sal-head.rough.glb (3320560 B of buffer), b /tmp/salB/flap96/sal-head.rough.glb (3358192 B)
+accessors 95 and 95; meshes 5 and 5; the json less its accessors' min and max the same: False
+accessor 42 (mesh 3 prim 0 shape jawOpen POSITION): differs; rows 21 of 6525; by part {0: 21}; x -0.0099 to +0.0094, y +0.5302 to +1.3640, z -0.5535 to +0.2666 mm
+accessor 93 (mesh 3 prim 0 shape sal_laughUpperLip POSITION): differs; rows 27 of 6525; by part {0: 27}; x +0.0000 to +0.0000, y +0.3533 to +2.1298, z +0.0000 to +0.3550 mm
+accessors that differ: 2

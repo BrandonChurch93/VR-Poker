@@ -1,0 +1,373 @@
+{
+ "seat6": {
+  "firstUpperToothLeftmostColumn": 391,
+  "openingPx": 22958,
+  "openingBox": [
+   329,
+   698,
+   710,
+   798
+  ],
+  "leftOfFirstUpperTooth": {
+   "px": 1853,
+   "byPart": {
+    "hollow": 1853
+   },
+   "lum": {
+    "least": 15.9,
+    "median": 30.0,
+    "greatest": 127.3
+   },
+   "pxUnderLum": {
+    "10": 0,
+    "20": 105,
+    "30": 918,
+    "40": 1491
+   },
+   "meanRgb": [
+    88.2,
+    25.0,
+    17.3
+   ]
+  },
+  "edge": {
+   "skinPxTouching": 89,
+   "theirMedianLum": 105.3,
+   "regionPxTouchingSkin": 88,
+   "theirMedianLum2": 38.3
+  },
+  "lumUnder20": {
+   "darkPxInOpeningByPart": {
+    "upper row": 3,
+    "tongue": 2510,
+    "hollow": 790
+   },
+   "darkPxNotOfTheHeadsParts": 3332,
+   "greatestJoinedDarkPatchHoldingAPxLeftOfTheTooth": {
+    "px": 219,
+    "box": [
+     373,
+     698,
+     416,
+     708
+    ],
+    "byPart": {
+     "upper row": 3,
+     "hollow": 209
+    },
+    "notOfTheHeadsParts": 7
+   }
+  },
+  "lumUnder30": {
+   "darkPxInOpeningByPart": {
+    "upper row": 6,
+    "tongue": 5217,
+    "hollow": 5828
+   },
+   "darkPxNotOfTheHeadsParts": 3721,
+   "greatestJoinedDarkPatchHoldingAPxLeftOfTheTooth": {
+    "px": 14771,
+    "box": [
+     342,
+     698,
+     710,
+     775
+    ],
+    "byPart": {
+     "upper row": 6,
+     "tongue": 5217,
+     "hollow": 5827
+    },
+    "notOfTheHeadsParts": 3721
+   }
+  },
+  "firstUpperToothColumns": {
+   "columns": [
+    391,
+    420
+   ],
+   "upperRowPx": 150,
+   "upperRowPxUnderLum30": 6,
+   "upperRowPxUnderLum60": 26,
+   "upperRowLum": [
+    8.0,
+    102.6,
+    180.0
+   ],
+   "hollowPxInThoseColumns": 1831,
+   "hollowPxAboveTheUpperRowThere": 0
+  }
+ },
+ "front": {
+  "firstUpperToothLeftmostColumn": 389,
+  "openingPx": 23251,
+  "openingBox": [
+   328,
+   668,
+   708,
+   771
+  ],
+  "leftOfFirstUpperTooth": {
+   "px": 1816,
+   "byPart": {
+    "hollow": 1816
+   },
+   "lum": {
+    "least": 11.4,
+    "median": 23.7,
+    "greatest": 127.6
+   },
+   "pxUnderLum": {
+    "10": 0,
+    "20": 624,
+    "30": 1311,
+    "40": 1481
+   },
+   "meanRgb": [
+    74.7,
+    21.8,
+    14.6
+   ]
+  },
+  "edge": {
+   "skinPxTouching": 79,
+   "theirMedianLum": 107.3,
+   "regionPxTouchingSkin": 79,
+   "theirMedianLum2": 32.5
+  },
+  "lumUnder20": {
+   "darkPxInOpeningByPart": {
+    "upper row": 3,
+    "tongue": 2020,
+    "hollow": 3907
+   },
+   "darkPxNotOfTheHeadsParts": 3469,
+   "greatestJoinedDarkPatchHoldingAPxLeftOfTheTooth": {
+    "px": 9395,
+    "box": [
+     340,
+     671,
+     708,
+     748
+    ],
+    "byPart": {
+     "upper row": 3,
+     "tongue": 2020,
+     "hollow": 3907
+    },
+    "notOfTheHeadsParts": 3465
+   }
+  },
+  "lumUnder30": {
+   "darkPxInOpeningByPart": {
+    "upper row": 5,
+    "tongue": 3884,
+    "hollow": 8882
+   },
+   "darkPxNotOfTheHeadsParts": 3844,
+   "greatestJoinedDarkPatchHoldingAPxLeftOfTheTooth": {
+    "px": 16615,
+    "box": [
+     338,
+     671,
+     708,
+     751
+    ],
+    "byPart": {
+     "upper row": 5,
+     "tongue": 3884,
+     "hollow": 8882
+    },
+    "notOfTheHeadsParts": 3844
+   }
+  },
+  "firstUpperToothColumns": {
+   "columns": [
+    389,
+    418
+   ],
+   "upperRowPx": 270,
+   "upperRowPxUnderLum30": 5,
+   "upperRowPxUnderLum60": 34,
+   "upperRowLum": [
+    10.1,
+    115.8,
+    191.0
+   ],
+   "hollowPxInThoseColumns": 1802,
+   "hollowPxAboveTheUpperRowThere": 0
+  }
+ },
+ "seat": {
+  "firstUpperToothLeftmostColumn": 466,
+  "openingPx": 5524,
+  "openingBox": [
+   435,
+   619,
+   623,
+   669
+  ],
+  "leftOfFirstUpperTooth": {
+   "px": 460,
+   "byPart": {
+    "hollow": 460
+   },
+   "lum": {
+    "least": 16.7,
+    "median": 29.9,
+    "greatest": 121.5
+   },
+   "pxUnderLum": {
+    "10": 0,
+    "20": 27,
+    "30": 230,
+    "40": 373
+   },
+   "meanRgb": [
+    87.1,
+    24.3,
+    16.8
+   ]
+  },
+  "edge": {
+   "skinPxTouching": 38,
+   "theirMedianLum": 102.4,
+   "regionPxTouchingSkin": 38,
+   "theirMedianLum2": 39.4
+  },
+  "lumUnder20": {
+   "darkPxInOpeningByPart": {
+    "tongue": 611,
+    "hollow": 169
+   },
+   "darkPxNotOfTheHeadsParts": 836,
+   "greatestJoinedDarkPatchHoldingAPxLeftOfTheTooth": {
+    "px": 53,
+    "box": [
+     457,
+     619,
+     477,
+     624
+    ],
+    "byPart": {
+     "hollow": 47
+    },
+    "notOfTheHeadsParts": 6
+   }
+  },
+  "lumUnder30": {
+   "darkPxInOpeningByPart": {
+    "upper row": 1,
+    "tongue": 1276,
+    "hollow": 1407
+   },
+   "darkPxNotOfTheHeadsParts": 939,
+   "greatestJoinedDarkPatchHoldingAPxLeftOfTheTooth": {
+    "px": 3623,
+    "box": [
+     441,
+     619,
+     623,
+     657
+    ],
+    "byPart": {
+     "upper row": 1,
+     "tongue": 1276,
+     "hollow": 1407
+    },
+    "notOfTheHeadsParts": 939
+   }
+  },
+  "firstUpperToothColumns": {
+   "columns": [
+    466,
+    495
+   ],
+   "upperRowPx": 112,
+   "upperRowPxUnderLum30": 1,
+   "upperRowPxUnderLum60": 6,
+   "upperRowLum": [
+    27.6,
+    155.0,
+    177.0
+   ],
+   "hollowPxInThoseColumns": 861,
+   "hollowPxAboveTheUpperRowThere": 0
+  }
+ },
+ "file": {
+  "points": 6525,
+  "byPart": {
+   "0": 5942,
+   "1": 154,
+   "2": 154,
+   "3": 62,
+   "4": 104,
+   "5": 109
+  },
+  "hollow": {
+   "points": 109,
+   "storedColourLum": [
+    0.0024,
+    0.2761,
+    0.3359
+   ],
+   "zMm": [
+    -62.6,
+    54.3
+   ],
+   "storedLumByDepthFifths": [
+    [
+     -62.6,
+     -9.9,
+     0.0347,
+     [
+      0.094,
+      0.019,
+      0.018
+     ]
+    ],
+    [
+     -9.9,
+     33.5,
+     0.1097,
+     [
+      0.263,
+      0.069,
+      0.066
+     ]
+    ],
+    [
+     33.5,
+     42.4,
+     0.2479,
+     [
+      0.482,
+      0.186,
+      0.168
+     ]
+    ],
+    [
+     42.4,
+     47.6,
+     0.2995,
+     [
+      0.546,
+      0.235,
+      0.211
+     ]
+    ],
+    [
+     47.6,
+     54.3,
+     0.3197,
+     [
+      0.554,
+      0.259,
+      0.227
+     ]
+    ]
+   ]
+  }
+ }
+}
