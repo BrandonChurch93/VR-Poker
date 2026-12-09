@@ -1,0 +1,144 @@
+toothpick_ride.4745344c.standing.print.txt: THE PRINT of the trial "toothpick ride" BEFORE ANY MAKE AND ANY DRAW (bars: scratch/toothpick_ride.bars.txt at e95d154a; tool: scratch/toothpick_ride.py at 4745344c).
+Written by /root/vince_head_second, clock read 8:29:35 AM MT, Dec 9 2026. Every number is MEASURED by the tool's `read` on pair n's two files as placed, or is arithmetic on those, unless it is marked STATED with its speaker.
+No head file has been written by the tool. No still has been drawn for this trial.
+
+1. WHAT THE FILES HOLD (toothpick_ride.py read built/vince-head.film.glb built/vince-head.rough.glb)
+  film: built/vince-head.film.glb, 9,989,532 B, blob 72111dd267045354bc5684d048816b2779a702a1; the list 43,244 B of which 1 padding; the binary part 9,946,260 B, sha256 b3b7d55a9ca90298860d7e34b4647eee9772e21a81e567b538b7948deb33b2a7
+    node 2 `toothpick` (keys extras, mesh, name, translation; mesh 2; no rotation, no scale, no children)
+    translation as the list writes it:      [0.021401016012502234,-0.10439876786913464,0.05279145904867693]
+    extras.rideM.jawOpen as the list writes it: [0.000651,-0.044567,-0.022878]   (rideM holds 62 entries)
+  rough: built/vince-head.rough.glb, 3,539,896 B, blob b8de1b3f95d5de4ba7b3567688b892013957f8fc; the list 39,064 B of which 0 padding; the binary part 3,500,804 B, sha256 76f05218a42b3dd19c42942dc3dd15215a7e7cc31ce1609b4b820b8d7716768b
+    node 2 `toothpick` (keys extras, mesh, name, translation; mesh 2; no rotation, no scale, no children)
+    translation as the list writes it:      [0.02101684784775369,-0.10494503160112065,0.054215607461056414]
+    extras.rideM.jawOpen as the list writes it: [0.000836,-0.046219,-0.024974]   (rideM holds 63 entries)
+
+2. THE FACES' OWNER'S STANDING VALUES AGAINST THE FILES' (his mail of 7:47 AM MT: new = standing + [-0.003800, +0.005800, -0.004000] on the translation, + [0, -0.005500, 0] on rideM.jawOpen)
+  film: his standing translation (his new minus his step) [0.021401, -0.104399, 0.052791]; the file's to 6 decimals [0.021401, -0.104399, 0.052791]: EQUAL to 6 decimals
+  film: his standing rideM.jawOpen [0.000651, -0.044567, -0.022878]; the file's [0.000651, -0.044567, -0.022878]: EQUAL
+  film: the file's own values plus his step, to 6 decimals: translation [0.017601, -0.098599, 0.048791], rideM.jawOpen [0.000651, -0.050067, -0.022878]; his new: [0.017601, -0.098599, 0.048791], [0.000651, -0.050067, -0.022878]
+  rough: his standing translation (his new minus his step) [0.021017, -0.104945, 0.054216]; the file's to 6 decimals [0.021017, -0.104945, 0.054216]: EQUAL to 6 decimals
+  rough: his standing rideM.jawOpen [0.000836, -0.046219, -0.024974]; the file's [0.000836, -0.046219, -0.024974]: EQUAL
+  rough: the file's own values plus his step, to 6 decimals: translation [0.017217, -0.099145, 0.050216], rideM.jawOpen [0.000836, -0.051719, -0.024974]; his new: [0.017217, -0.099145, 0.050216], [0.000836, -0.051719, -0.024974]
+  So his standing values ARE the files' (yes, both tiers): his six numbers a tier are no longer STATED alone, they are the files' values moved by his step. That the step is the right one is the bars' K1, K2 and K5, not this print.
+
+3. K4, SAID BEFORE THE MAKE (the film file is 9,989,532 B against the limit 10,000,000 B, spare 10,468 B)
+  film: translation 63 characters -> [0.017601,-0.098599,0.048791] (29); rideM.jawOpen 30 -> [0.000651,-0.050067,-0.022878] (30)
+    the list without padding 43,243 -> 43,209; padding 1 -> 3; the list 43,244 -> 43,212 B; the whole file 9,989,532 -> 9,989,500 B (-32 B); spare under 10,000,000 B: 10,468 -> 10,500 B. NO BYTE IS ADDED: K4 is expected MET; the tool is run with --most 9989532 and writes nothing over it.
+  rough: translation 63 characters -> [0.017217,-0.099145,0.050216] (29); rideM.jawOpen 30 -> [0.000836,-0.051719,-0.024974] (30)
+    the list without padding 39,064 -> 39,030; padding 0 -> 2; the list 39,064 -> 39,032 B; the whole file 3,539,896 -> 3,539,864 B (-32 B); no bar on rough.
+
+4. PAIR N'S ROWS ON THE TREE THE TRIAL WILL BE GATED ON (gate5.sh pair_n, alone, 8:05:08 to 8:23:56 AM MT; tree c697548f never pushed, parents e70b61c8 + d5206ac3; 358 rows: 13 failed, 320 passed, 20 expected fail, 5 skipped). The lines the gate printed for the toothpick's rows, as printed:
+  faces: Vince's film head, the toothpick's four cells are read at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), the laugh's cell on the faces' own laugh (jawOpen 0.36)
+  faces: Vince's film head, laugh: the seat's eye 1.6 degrees off the head's front; the mouth 132.66 mm wide as the seat sees it; the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.377 (F2 0.305), its slope 30.4 degrees (F2 30.2)
+  faces: Vince's film head, rest: the seat's eye 1.7 degrees off the head's front; the mouth 96.50 mm wide as the seat sees it; the toothpick's thickness 0.065 of it (F2 0.064), its length outside the lips 0.478 (F2 0.415), its slope 30.2 degrees (F2 32.0)
+  faces: Vince's film head, scowl: the seat's eye 1.7 degrees off the head's front; the mouth 99.76 mm wide as the seat sees it; the toothpick's thickness 0.063 of it (F2 0.067), its length outside the lips 0.482 (F2 0.468), its slope 30.0 degrees (F2 34.7)
+  faces: Vince's film head, sideEye: the seat's eye 1.7 degrees off the head's front; the mouth 99.88 mm wide as the seat sees it; the toothpick's thickness 0.063 of it (F2 0.061), its length outside the lips 0.472 (F2 0.431), its slope 30.1 degrees (F2 31.0)
+  faces: Vince's film head, the laugh with jawOpen 0.50: the toothpick (67.00 mm long, radius 3.00 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z) stands -1.94 mm clear of the lower jaw's skin at 11.5 mm along from its inner end
+  faces: Vince's film head, the faces' own laugh's rise by tenths (jawOpen 0.36 at 1.0), the stick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), times the toothpick's middle line passes through a row's surface, and how many of those places show from the seat or the front: 0.0: upper 1 at 2.4 mm from its inner end of which 0 show, lower 0 of which 0 show; 0.1: upper 2 at 1.5, 4.5 mm from its inner end of which 0 show, lower 0 of which 0 show; 0.2: upper 2 at 4.9, 6.2 mm from its inner end of which 2 show, lower 0 of which 0 show; 0.3: upper 2 at 7.4, 7.4 mm from its inner end of which 2 show, lower 0 of which 0 show; 0.4: upper 0 of which 0 show, lower 0 of which 0 show; 0.5: upper 0 of which 0 show, lower 0 of which 0 show; 0.6: upper 0 of which 0 show, lower 0 of which 0 show; 0.7: upper 0 of which 0 show, lower 0 of which 0 show; 0.8: upper 0 of which 0 show, lower 0 of which 0 show; 0.9: upper 0 of which 0 show, lower 0 of which 0 show; 1.0: upper 0 of which 0 show, lower 0 of which 0 show
+  faces: Vince's film head, the toothpick (67.00 mm long, its inner end's radius 1.80 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), the faces' own laugh's rise by tenths (jawOpen 0.36 at 1.0): places of its inner end open to the seat's eye: 0.0: 0 of 13 (the end at (13.77, -104.70, 47.89) mm); 0.1: 0 of 13 (the end at (14.93, -105.72, 46.27) mm); 0.2: 0 of 13 (the end at (16.10, -106.74, 44.66) mm); 0.3: 0 of 13 (the end at (17.27, -107.76, 43.04) mm); 0.4: 0 of 13 (the end at (18.44, -108.78, 41.42) mm); 0.5: 3 of 13 (the end at (19.61, -109.80, 39.80) mm); 0.6: 6 of 13 (the end at (20.77, -110.82, 38.19) mm); 0.7: 9 of 13 (the end at (21.94, -111.84, 36.57) mm); 0.8: 13 of 13 (the end at (23.11, -112.86, 34.95) mm); 0.9: 13 of 13 (the end at (24.28, -113.88, 33.34) mm); 1.0: 13 of 13 (the end at (25.45, -114.90, 31.72) mm)
+  faces: Vince's film head, rest: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.75 mm of the upper lip's showing skin (at 10.0 mm along) and 0.07 mm of the lower lip's (at 14.0 mm); radius 3.00 mm; past the lips it stays -0.69 mm clear of all skin
+  faces: Vince's film head, scowl: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 1.28 mm of the upper lip's showing skin (at 3.5 mm along) and 0.05 mm of the lower lip's (at 12.0 mm); radius 3.00 mm; past the lips it stays -1.30 mm clear of all skin
+  faces: Vince's film head, sideEye: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.11 mm of the upper lip's showing skin (at 11.0 mm along) and 0.08 mm of the lower lip's (at 13.0 mm); radius 3.00 mm; past the lips it stays -0.94 mm clear of all skin
+  faces: Vince's film head, smile: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.62 mm of the upper lip's showing skin (at 10.5 mm along) and 0.01 mm of the lower lip's (at 13.5 mm); radius 3.00 mm; past the lips it stays -0.81 mm clear of all skin
+  faces: Vince's rough head, the toothpick's four cells are read at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), the laugh's cell on the faces' own laugh (jawOpen 0.36)
+  faces: Vince's rough head, laugh: the seat's eye 1.7 degrees off the head's front; the mouth 131.16 mm wide as the seat sees it; the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.386 (F2 0.305), its slope 30.5 degrees (F2 30.2)
+  faces: Vince's rough head, rest: the seat's eye 1.8 degrees off the head's front; the mouth 91.98 mm wide as the seat sees it; the toothpick's thickness 0.068 of it (F2 0.064), its length outside the lips 0.515 (F2 0.415), its slope 30.3 degrees (F2 32.0)
+  faces: Vince's rough head, scowl: the seat's eye 1.7 degrees off the head's front; the mouth 95.25 mm wide as the seat sees it; the toothpick's thickness 0.066 of it (F2 0.067), its length outside the lips 0.499 (F2 0.468), its slope 30.0 degrees (F2 34.7)
+  faces: Vince's rough head, sideEye: the seat's eye 1.8 degrees off the head's front; the mouth 95.29 mm wide as the seat sees it; the toothpick's thickness 0.066 of it (F2 0.061), its length outside the lips 0.503 (F2 0.431), its slope 30.1 degrees (F2 31.0)
+  faces: Vince's rough head, the laugh with jawOpen 0.50: the toothpick (67.00 mm long, radius 3.00 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z) stands -2.46 mm clear of the lower jaw's skin at 10.0 mm along from its inner end
+  faces: Vince's rough head, the faces' own laugh's rise by tenths (jawOpen 0.36 at 1.0), the stick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), times the toothpick's middle line passes through a row's surface, and how many of those places show from the seat or the front: 0.0: upper 0 of which 0 show, lower 0 of which 0 show; 0.1: upper 1 at 0.1 mm from its inner end of which 0 show, lower 0 of which 0 show; 0.2: upper 2 at 0.1, 1.0 mm from its inner end of which 2 show, lower 0 of which 0 show; 0.3: upper 0 of which 0 show, lower 0 of which 0 show; 0.4: upper 0 of which 0 show, lower 0 of which 0 show; 0.5: upper 0 of which 0 show, lower 0 of which 0 show; 0.6: upper 0 of which 0 show, lower 0 of which 0 show; 0.7: upper 0 of which 0 show, lower 0 of which 0 show; 0.8: upper 0 of which 0 show, lower 0 of which 0 show; 0.9: upper 0 of which 0 show, lower 0 of which 0 show; 1.0: upper 0 of which 0 show, lower 0 of which 0 show
+  faces: Vince's rough head, the toothpick (67.00 mm long, its inner end's radius 1.80 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), the faces' own laugh's rise by tenths (jawOpen 0.36 at 1.0): places of its inner end open to the seat's eye: 0.0: 0 of 13 (the end at (13.38, -105.24, 49.31) mm); 0.1: 0 of 13 (the end at (14.44, -106.41, 47.63) mm); 0.2: 0 of 13 (the end at (15.50, -107.57, 45.94) mm); 0.3: 5 of 13 (the end at (16.57, -108.73, 44.26) mm); 0.4: 9 of 13 (the end at (17.63, -109.89, 42.57) mm); 0.5: 13 of 13 (the end at (18.69, -111.05, 40.89) mm); 0.6: 13 of 13 (the end at (19.75, -112.22, 39.20) mm); 0.7: 13 of 13 (the end at (20.81, -113.38, 37.51) mm); 0.8: 13 of 13 (the end at (21.88, -114.54, 35.83) mm); 0.9: 13 of 13 (the end at (22.94, -115.70, 34.14) mm); 1.0: 13 of 13 (the end at (24.00, -116.86, 32.46) mm)
+  faces: Vince's rough head, rest: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 2.34 mm of the upper lip's showing skin (at 9.5 mm along) and 0.11 mm of the lower lip's (at 12.5 mm); radius 3.00 mm; past the lips it stays -0.71 mm clear of all skin
+  faces: Vince's rough head, scowl: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.76 mm of the upper lip's showing skin (at 2.5 mm along) and 0.10 mm of the lower lip's (at 12.5 mm); radius 3.00 mm; past the lips it stays -0.76 mm clear of all skin
+  faces: Vince's rough head, sideEye: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.11 mm of the upper lip's showing skin (at 9.0 mm along) and 0.08 mm of the lower lip's (at 12.0 mm); radius 3.00 mm; past the lips it stays -0.55 mm clear of all skin
+  faces: Vince's rough head, smile: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 2.22 mm of the upper lip's showing skin (at 9.5 mm along) and 0.12 mm of the lower lip's (at 12.0 mm); radius 3.00 mm; past the lips it stays -0.54 mm clear of all skin
+  faces: Vince's film head after loading: 4 draws, 52188 triangles; cast (1): head 50600; say castShadow false (3): eyeball_L 736, eyeball_R 736, toothpick 116
+  faces: Vince's rough head after loading: 4 draws, 13578 triangles; cast (1): head 12646; say castShadow false (3): eyeball_L 408, eyeball_R 408, toothpick 116
+  MEASURED B3962(2) film close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=7924 slitPx=129 litStickOnTeethPx=0 slitLighterPx=0
+  MEASURED B3962(2) film seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=3054 slitPx=99 litStickOnTeethPx=0 slitLighterPx=0
+  MEASURED B3962(2) rough close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=7198 slitPx=220 litStickOnTeethPx=0 slitLighterPx=0
+  MEASURED B3962(2) rough seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=3041 slitPx=105 litStickOnTeethPx=0 slitLighterPx=0
+  MEASURED B4059 (a) Vince film C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=2299 visiblePickPx=2274 hiddenByLipPx=0 litStickOnTeethPx=0 teethYMax=359 hidBox=none
+  MEASURED B4059 (a) Vince rough C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=2034 visiblePickPx=2034 hiddenByLipPx=0 litStickOnTeethPx=0 teethYMax=359 hidBox=none
+  red on pair n there, tests/faces.head.vince.test.ts: lines 540, 585, 596, 665, 719 on film and on rough, and 996 on film (K1's rows); the gate's own words of each failure:
+   > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+      AssertionError: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }
+      -     "outside": true,
+      +     "outside": false,
+      -     "outside": true,
+      +     "outside": false,
+   > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+      AssertionError: expected -0.0019411381716997356 to be greater than or equal to -0.0003
+   > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1)
+      AssertionError: expected { …(11) } to deeply equal { …(11) }
+      -     "upperTeeth": 0,
+      +     "upperTeeth": 2,
+      -     "upperTeeth": 0,
+      +     "upperTeeth": 2,
+   > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lea
+      AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+      -   "0.5": 0,
+      -   "0.6": 0,
+      -   "0.7": 0,
+      -   "0.8": 0,
+      -   "0.9": 0,
+      -   "1.0": 0,
+      +   "0.5": 3,
+      +   "0.6": 6,
+      +   "0.7": 9,
+      +   "0.8": 13,
+      +   "0.9": 13,
+      +   "1.0": 13,
+   > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+   > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+      AssertionError: expected { rest: { upper: true, …(2) }, …(3) } to deeply equal { rest: { upper: true, …(2) }, …(3) }
+      -     "free": true,
+      +     "free": false,
+      -     "free": true,
+      +     "free": false,
+      -     "free": true,
+      +     "free": false,
+      -     "free": true,
+      +     "free": false,
+   > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proof
+      AssertionError: expected { …(4) } to deeply equal { …(4) }
+      -   "no weight at all, the front": 0,
+      -   "no weight at all, the proofs' eye": 0,
+      +   "no weight at all, the front": 154,
+      +   "no weight at all, the proofs' eye": 624,
+   > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+      AssertionError: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }
+      -     "outside": true,
+      +     "outside": false,
+      -     "outside": true,
+      +     "outside": false,
+      -     "outside": true,
+      +     "outside": false,
+   > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+      AssertionError: expected -0.002463274823649165 to be greater than or equal to -0.0003
+   > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (
+      AssertionError: expected { …(11) } to deeply equal { …(11) }
+      -     "upperTeeth": 0,
+      +     "upperTeeth": 2,
+   > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (l
+      AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+      -   "0.3": 0,
+      -   "0.4": 0,
+      -   "0.5": 0,
+      -   "0.6": 0,
+      -   "0.7": 0,
+      -   "0.8": 0,
+      -   "0.9": 0,
+      -   "1.0": 0,
+      +   "0.3": 5,
+      +   "0.4": 9,
+      +   "0.5": 13,
+      +   "0.6": 13,
+      +   "0.7": 13,
+      +   "0.8": 13,
+      +   "0.9": 13,
+      +   "1.0": 13,
+
+5. K5 BEFORE THE MAKE. The faces' owner STATED (7:47 AM MT) litStickOnTeethPx 59 on film and 6 on rough for pair n at C6.21 frame 40 (jawOpen 0.45). On my tree the gate's own rows of that measure (tests/faces.vince-pick-teeth-slit.browser.test.ts B3962 (2), tests/faces.vince-pick-lip-crossing.browser.test.ts B4059 (a)) print for pair n the lines above: they are green there. The two readings are of two trees and are not set equal here; the trial's K5 is read by the same two rows of the gate on my tree and said beside his.
+
+6. WHAT IS NOT IN THIS PRINT: any reading of the trial. Next by the bars' order: the make on agent/head-vince-toothpick-ride (film and rough, in trials/toothpick_ride/, nowhere else), the gate alone, the stills one at a time, the sheet.
