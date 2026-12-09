@@ -77,3 +77,21 @@ here, and that was not swept within 5 degrees.
   cannot make one item's list alone. All the table's, mine in this trial. src/shop is not touched.
 
 No bar is moved. The trial is one; if a bar is not met it is printed red by name and goes on the NOT MET list.
+
+## A note added after the bars (the lead's B5317 (1), Dec 9, 2026; no bar is reworded)
+
+The list of files under "Touches" above is short by two. A read of the darts' list for the 60 mm outline
+(print b5296.4.dartplaces.print.txt, MEASURED by me, not checked by the first builder) found that the trial
+would also change:
+
+- src/scenes/table/landing.ts: `landingFor` tries a box in the twelve turns of `LANDING.turnsDegrees`; the
+  turn of the line of sight at each place is none of them.
+- src/scenes/table/serve-list.ts: it makes the darts' list (`makeServePlaces`), and with it the file
+  src/scenes/table/serve-places.json.
+
+Both are the table's. Made so, the darts' list holds 9 places, not today's 15 (the other 17 lists are the
+same); the forecast above had left the count UNKNOWN ("no list is made").
+
+The lead's ruling on it, B5317 (1): "The turned-places trial is closed unbuilt on that count; the darts stay
+NOT MET by 0.00 px at 13 of 15 places." Nothing of the trial is built. What the outline meets at each place
+not kept is in the print b5317.1.dartlost.print.txt (MEASURED by me, not checked).
