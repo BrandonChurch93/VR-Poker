@@ -1358,10 +1358,11 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
             frame.tier === "film" && skinSpec.feltStrengthFilm !== undefined
               ? skinSpec.feltStrengthFilm
               : skinSpec.feltStrength;
+          const donnieLipKneeSlope = frame.tier === "film" ? 1.75 : 2.2;
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
           mat.customProgramCacheKey = () =>
-            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" : ""}${manKey === "donnie" ? "|db1|dl1|dfhk1" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}${vinceMouthOn ? "|vm3" : ""}${vinceRoughLidCreaseOn ? "|vlc1" : ""}`;
+            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" : ""}${manKey === "donnie" ? `|db1|dl1|dfhk1|dlp:${donnieLipKneeSlope.toFixed(3)}` : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}${vinceMouthOn ? "|vm3" : ""}${vinceRoughLidCreaseOn ? "|vlc1" : ""}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
@@ -1421,7 +1422,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
                 : "";
             const donnieLipKneeSnippet =
               manKey === "donnie"
-                ? `\n  {\n    float dlpX = 1.0 - smoothstep(0.048, 0.064, abs(vHeadRestPos.x));\n    float dlpY = smoothstep(-0.155, -0.136, vHeadRestPos.y) * (1.0 - smoothstep(-0.074, -0.064, vHeadRestPos.y));\n    float dlpZ = smoothstep(-0.025, -0.005, vHeadRestPos.z);\n    float dlpM = dlpX * dlpY * dlpZ;\n    vec3 dlpTot = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.directSpecular;\n    float dlpPeak = max(dlpTot.r, max(dlpTot.g, dlpTot.b));\n    if (dlpPeak > 0.550 && dlpM > 0.0001) {\n      float dlpOver = dlpPeak - 0.550;\n      float dlpNew = 0.550 + dlpOver / (1.0 + dlpOver * 2.200);\n      float dlpS = mix(1.0, dlpNew / dlpPeak, dlpM);\n      reflectedLight.directDiffuse *= dlpS;\n      reflectedLight.indirectDiffuse *= dlpS;\n      reflectedLight.directSpecular *= dlpS;\n    }\n  }`
+                ? `\n  {\n    float dlpX = 1.0 - smoothstep(0.048, 0.064, abs(vHeadRestPos.x));\n    float dlpY = smoothstep(-0.155, -0.136, vHeadRestPos.y) * (1.0 - smoothstep(-0.074, -0.064, vHeadRestPos.y));\n    float dlpZ = smoothstep(-0.025, -0.005, vHeadRestPos.z);\n    float dlpM = dlpX * dlpY * dlpZ;\n    vec3 dlpTot = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.directSpecular;\n    float dlpPeak = max(dlpTot.r, max(dlpTot.g, dlpTot.b));\n    if (dlpPeak > 0.550 && dlpM > 0.0001) {\n      float dlpOver = dlpPeak - 0.550;\n      float dlpNew = 0.550 + dlpOver / (1.0 + dlpOver * ${donnieLipKneeSlope.toFixed(3)});\n      float dlpS = mix(1.0, dlpNew / dlpPeak, dlpM);\n      reflectedLight.directDiffuse *= dlpS;\n      reflectedLight.indirectDiffuse *= dlpS;\n      reflectedLight.directSpecular *= dlpS;\n    }\n  }`
                 : "";
             const donnieHairSnippet = donnieHairMaskOn
               ? `\n  if (uDonnieHairGain > 0.0001) {\n    float dhL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\n    float dhRegion = max(smoothstep(0.050, 0.062, vHeadLocalPos.y), smoothstep(-0.035, -0.055, vHeadLocalPos.z));\n    float dhMask = dhRegion * (1.0 - smoothstep(0.08, 0.14, dhL));\n    vec3 dhScale = mix(vec3(1.0), vec3(${DONNIE_HAIR_HUE_SCALE[0].toFixed(3)}, ${DONNIE_HAIR_HUE_SCALE[1].toFixed(3)}, ${DONNIE_HAIR_HUE_SCALE[2].toFixed(3)}), uDonnieHairGain * dhMask);\n    reflectedLight.directDiffuse *= dhScale;\n    reflectedLight.indirectDiffuse *= dhScale;\n  }`
