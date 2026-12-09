@@ -1,0 +1,53 @@
+// zz_potrolls: WHAT THE GAME SAYS GOES INTO THE POT, EVENT BY EVENT, for a forecast of the pot's pieces with rolls (the lead's
+// B5274 (4)). A probe: untracked, never committed, taken out again. Nothing is asserted but that the nights were played.
+// The WORLD alone (no drawing): night.first played to its end by the made-up player on seeds 2 and 1987, the sound's list read
+// first as the page reads it (as zz_potthird). Every tick: the game's happenings not yet seen (world.game.happenings, by the
+// object itself) that move money, printed with the tick; and the pot's pieces by kind with how many are at rest.
+// Nothing here lays a roll: the sums with rolls are made from these lines by /home/user/probes/potrolls.py.
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { Thing, World } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+
+const SEEDS = (process.env.ZZ_SEEDS ?? "2,1987").split(",").map(Number);
+const inPot = (t: Thing): boolean => (t.kind === "stack" || t.kind === "roll" || t.kind === "bill") && !!t.data && t.data.spot === "pot";
+const atRest = (t: Thing): boolean => t.data.path !== true && t.where === "table" && t.heldBy === null;
+const MONEY = new Set(["ante_paid", "move", "keys_matched", "stacks_returned", "pot_pushed", "roll_broken", "man_tops_up", "hand_ended", "deal_started", "keys_staked"]);
+
+describe("zz_potrolls", () => {
+  for (const seed of SEEDS) {
+    it(`seed ${seed}: the money the game says, tick by tick`, async () => {
+      await readTheList();
+      const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const world: World = n.engine.world;
+      const say = (s: string) => console.info(`POTROLLS seed ${seed}: ${s}`);
+      const seen = new WeakSet<object>();
+      let ticks = 0;
+      let was = "";
+      const own = (seat: string) => {
+        const mine = (world.things.list as Thing[]).filter((t) => t.owner === seat && t.data && t.data.spot === "pile");
+        return `${mine.filter((t) => t.kind === "stack").length}s+${mine.filter((t) => t.kind === "roll").length}r`;
+      };
+      say(`START money on the table: Sal ${own("Sal")}, Vince ${own("Vince")}, Donnie ${own("Donnie")}, You ${own("You")}`);
+      for (let i = 0; i < 400000 && !world.game.over; i++) {
+        n.engine.step(1);
+        ticks += 1;
+        for (const e of world.game.happenings as unknown as Record<string, unknown>[]) {
+          if (seen.has(e)) continue;
+          seen.add(e);
+          if (!MONEY.has(String(e.kind))) continue;
+          const seat = String(e.seat ?? e.man ?? "");
+          say(`EVENT tick ${world.tick} ${JSON.stringify(e)}${seat && seat !== "undefined" ? ` | his money now ${own(seat)}` : ""}`);
+        }
+        const pot = (world.things.list as Thing[]).filter(inPot);
+        const now = `${pot.filter((t) => t.kind === "stack").length} stack ${pot.filter((t) => t.kind === "roll").length} roll ${pot.filter((t) => t.kind === "bill").length} bill, ${pot.filter(atRest).length} at rest`;
+        if (now !== was) {
+          say(`POT tick ${world.tick} ${now}`);
+          was = now;
+        }
+      }
+      expect(ticks).toBeGreaterThan(1000);
+      say(`END ${ticks} ticks; money on the table: Sal ${own("Sal")}, Vince ${own("Vince")}, Donnie ${own("Donnie")}, You ${own("You")}`);
+    }, 600000);
+  }
+});

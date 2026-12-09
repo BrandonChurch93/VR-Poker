@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+# potrolls.py <raw print of zz_potrolls>: THE POT'S PIECES WITH ROLLS, BY SUMS (the lead's B5274 (3), (4)). No engine, nothing built.
+# The rule summed: "a bet's whole 50s are laid as rolls by the hand that bets them; no roll is made in the pot out of stacks at
+# rest". A roll is 5 stacks (config/showcase.json: stackValue 10, rollValue 50). For each happening that puts stacks in the pot
+# (ante_paid, move with stacks over 0, keys_matched): rolls = stacks // 5, loose stacks = stacks % 5.
+# A second sum beside it, NOT the lead's rule, for the size of the gap only: what one man has put in over the whole hand, in
+# whole 50s (as if he changed his own stacks at rest for a roll): rolls = his hand's total // 5.
+import json, re, sys, collections
+raw = open(sys.argv[1]).read().splitlines()
+ev = collections.defaultdict(list)
+pots = collections.defaultdict(list)
+for line in raw:
+    m = re.match(r"POTROLLS seed (\d+): EVENT tick (\d+) (\{.*\})(?: \| .*)?$", line)
+    if m:
+        ev[int(m.group(1))].append((int(m.group(2)), json.loads(m.group(3))))
+        continue
+    m = re.match(r"POTROLLS seed (\d+): POT tick (\d+) (\d+) stack (\d+) roll (\d+) bill, (\d+) at rest", line)
+    if m:
+        pots[int(m.group(1))].append(tuple(int(m.group(k)) for k in (2, 3, 4, 5, 6)))
+for seed in sorted(ev):
+    hands = collections.OrderedDict()
+    sizes = collections.Counter()
+    for tick, e in sorted(ev[seed], key=lambda t: t[0]):
+        h = e.get("hand")
+        if h is None:
+            continue
+        d = hands.setdefault(h, {"in": [], "back": 0, "by": collections.Counter(), "first": tick, "last": tick})
+        d["last"] = tick
+        k = e["kind"]
+        if k in ("ante_paid", "move", "keys_matched") and e.get("stacks", 0) > 0:
+            who = e.get("seat") or e.get("man")
+            d["in"].append((tick, who, k if k != "move" else e["move"], e["stacks"]))
+            d["by"][who] += e["stacks"]
+            sizes[(k if k != "move" else e["move"], e["stacks"])] += 1
+        if k == "move" and e.get("stacksSlidBack", 0) > 0:
+            d["back"] += e["stacksSlidBack"]
+            d["by"][e["seat"]] -= e["stacksSlidBack"]
+        if k == "stacks_returned":
+            d["back"] += e["stacks"]
+            d["by"][e["seat"]] -= e["stacks"]
+    print(f"POTROLLS-SUM seed {seed}: {len(hands)} hands; happenings that put stacks in, by kind and size (stacks at once: how often): " + ", ".join(f"{k[0]} of {k[1]}: {v}" for k, v in sorted(sizes.items())))
+    most = max(s for (_, s) in sizes)
+    print(f"POTROLLS-SUM seed {seed}: THE LARGEST PUT IN AT ONCE is {most} stacks ({most * 10} dollars); puts of 5 stacks or more: {sum(v for k, v in sizes.items() if k[1] >= 5)}")
+    # the pot's fullest by the world's own count, per hand (between two ticks with 0 pieces)
+    full = []
+    best = 0
+    for tick, st, ro, bi, rest in pots[seed]:
+        n = st + ro + bi
+        if n == 0:
+            if best:
+                full.append(best)
+            best = 0
+        elif rest == n and n >= best:
+            best = n
+    if best:
+        full.append(best)
+    rows = []
+    for h, d in hands.items():
+        stacks_in = sum(s for _, _, _, s in d["in"])
+        rule_rolls = sum(s // 5 for _, _, _, s in d["in"])
+        rule_pieces = sum(s // 5 + s % 5 for _, _, _, s in d["in"]) - d["back"]
+        man_rolls = sum(max(v, 0) // 5 for v in d["by"].values())
+        man_pieces = sum(max(v, 0) // 5 + max(v, 0) % 5 for v in d["by"].values())
+        rows.append((h, stacks_in, d["back"], rule_rolls, rule_pieces, man_rolls, man_pieces, dict(d["by"])))
+    for h, stacks_in, back, rr, rp, mr, mp, by in rows:
+        print(f"POTROLLS-SUM seed {seed}: hand {h}: {stacks_in} stacks put in, {back} taken back; BY THE RULE {rr} rolls, {rp} pieces at the end of the betting; (beside, not the rule: by each man's whole hand {mr} rolls + {mp - mr} stacks = {mp} pieces; put in by {by})")
+    print(f"POTROLLS-SUM seed {seed}: pieces at the end of the betting by the rule, sorted: {sorted(r[4] for r in rows)}")
+    print(f"POTROLLS-SUM seed {seed}: the same by each man's whole hand (not the rule), sorted: {sorted(r[6] for r in rows)}")
+    print(f"POTROLLS-SUM seed {seed}: the world's own count of the pot at each hand's fullest (stacks alone, as it is), sorted: {sorted(full)}")

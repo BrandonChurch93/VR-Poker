@@ -1,0 +1,87 @@
+B5274 (4), THE FORECAST OF THE POT WITH ROLLS ON BOTH NIGHTS, BY A PLAIN SCRIPT, BEFORE ANY BUILD
+by /root/table_builder_twentyone (the table's second builder). One probe that reads what the game says, and sums. Nothing is built,
+no roll is laid, no row is touched, no picture. Every number is MINE and NOT CHECKED by the first builder. Headset: UNKNOWN.
+
+0. WHAT WAS RUN (whole lines)
+   checkout: /home/user/workspace/VR-Poker, branch twentyone/local-pot-third at 54936e8693f45fd04fab177c46c32e17cff1f119, 0 changes
+             (ab14c7dc and one file of words over it: the game's code is ab14c7dc's); the probe untracked beside it and taken out
+             again: after, changes 0, zz 0.
+   /tmp/potrolls.sh /tmp/potrolls.out            (copy beside this print: potrolls.sh.txt)
+     = cp /home/user/probes/zz_potrolls.test.ts tests/zz_potrolls.test.ts
+       NO_COLOR=1 npx vitest run --project unit tests/zz_potrolls.test.ts
+       rm -f tests/zz_potrolls.test.ts
+     START 12:41:19 PM, END 12:42:08 PM, EXIT 0. Raw print: b5274.4.pot-happenings.54936e86.txt (221,529 bytes).
+   python3 /home/user/probes/potrolls.py /tmp/potrolls.out > /tmp/potrolls.sum.txt
+     Its print: b5274.4.rolls-sums.txt (10,705 bytes); the script: potrolls.py.txt; the probe: zz_potrolls.test.ts.txt.
+   What the probe does: the WORLD alone, night.first played to its end by the made-up player on seeds 2 and 1987, the list read
+   first; every happening of the game that moves money (world.game.happenings) printed with its tick, and the pot's pieces by
+   kind whenever the count changes. The script sums them hand by hand.
+
+1. THE RULE THAT IS SUMMED (the lead's B5274 (3), his words)
+   "a bet's whole 50s are laid as rolls by the hand that bets them; no roll is made in the pot out of stacks at rest, and none
+   shows on a tick with no hand over it".
+   Read as: for each happening that puts stacks in the pot (ante_paid, move with stacks, keys_matched), rolls = stacks // 5 and
+   loose stacks = stacks % 5 (config/showcase.json: stackValue 10, rollValue 50). Say if it is read wrongly.
+
+2. WHAT THE GAME PUTS IN AT ONCE (MEASURED: b5274.4.rolls-sums.txt, its first two lines of each seed)
+   seed 2, 12 hands: ante of 1 stack 48 times; bet of 1: 11, of 2: 11; call of 1: 25, of 2: 20, of 4: 3; raise of 2: 7, of 4: 7.
+           THE LARGEST PUT IN AT ONCE IS 4 STACKS (40 dollars). Puts of 5 stacks or more: 0.
+   seed 1987, 23 hands: ante of 1: 92; bet of 1: 21, of 2: 21; call of 1: 38, of 2: 39, of 3: 1, of 4: 4, of 6: 1; raise of 2: 9,
+           of 3: 2, of 4: 14, of 6: 2. THE LARGEST PUT IN AT ONCE IS 6 STACKS (60 dollars). Puts of 5 stacks or more: 3
+           (Vince's raise of 6 at tick 38542, hand 7; Vince's raise of 6 at tick 61072 and Sal's call of 6 at tick 61251, hand 11).
+   So over the two nights 3 of 376 puts (132 and 244) hold a whole 50, each exactly one.
+   BY THE RULE AS WORDED 0 ROLLS ARE LAID IN ALL OF SEED 2 AND 3 IN ALL OF SEED 1987.
+   Who had a roll to lay (the raw print's "his money now", read on the put's own tick; the put before it gives what he had):
+     Vince, tick 38542, raise of 6: 15 stacks and 1 roll after. He laid six stacks and kept his roll.
+     Vince, tick 61072, raise of 6: 0 stacks and 1 roll after. He laid his last six stacks and kept his roll.
+     Sal, tick 61251, call of 6: 1 stack and 1 roll before, 0 stacks and 0 rolls after; the pot reads 24 stacks, 0 rolls before
+       and 30 stacks, 0 rolls on that tick: on the line his roll is broken and goes in as five stacks with his last one.
+   WHAT THE LINE DOES WITH A ROLL TODAY (the same raw print, each seat's money from one of his happenings to the next): a roll
+   leaves a man's place only when his stacks run short of his put, and is then five stacks. 7 times in the two nights:
+     seed 2: Vince tick 32177 (raise of 4, 1 stack and 1 roll before, 2 and 0 after); Donnie tick 41693 (call of 1, 0 and 1
+             before, 4 and 0 after); You tick 68492 (call of 2, 1 and 1 before, 2 and 0 after).
+     seed 1987: You tick 28246 (0 and 1 before, 4 and 0 after); Donnie tick 31899 (bet of 1, 0 and 1 before, 4 and 0 after);
+             Sal tick 61251 (above); Vince tick 63102 (ante of 1, 0 and 1 before, 4 and 0 after).
+   Every seat starts with 15 stacks and 1 roll. By the rule Vince, with a roll and stacks both, would lay the roll and one
+   stack at each of his two raises of 6; whether a man with stacks enough must lay his roll is not ruled: UNKNOWN. A roll in
+   the pot is never seen on the line: 0 on every tick of both nights.
+
+3. THE PIECES AT THE FULLEST (sums; the world's own count beside them)
+                                    as it is (stacks alone, MEASURED)     by the rule (a sum)
+   seed 2, tick 15661 (hand 2)      34 stacks                             34 pieces: 0 rolls, 34 stacks
+   seed 1987, tick 62750 (hand 11)  36 stacks                             28 pieces: 2 rolls, 26 stacks
+                                                                          (30 if Vince, who kept his roll, lays six stacks as he does)
+   the night's fullest, seed 2      34 (hand 2)                           34 (hand 2)
+   the night's fullest, seed 1987   36 (hand 11)                          33 (hand 3: 33 stacks, no put of 5 or more in it)
+   Every hand, sorted, by the rule: seed 2: 4, 11, 11, 12, 14, 14, 15, 17, 20, 22, 26, 34 (the same as it is);
+   seed 1987: 5, 5, 8, 10, 10, 10, 11, 12, 13, 13, 13, 16, 16, 19, 19, 20, 20, 20, 21, 24, 28, 30, 33 (as it is but 36 to 28
+   and 34 to 30). The script's sum of stacks put in and the world's own count at each hand's fullest agree in all 35 hands.
+
+4. THE SIX BARS BY AREA, WITH ROLLS
+   In sight from above: a stack at least 0.65 x 84.42 = 54.87 cm2; a roll standing on its end 22.90 cm2 (a disc 54 mm across;
+   kinds.ts line 43: 66 long, 27 in radius), lying on its side 35.64 cm2. The box at most 281.4 mm square: 791.9 cm2.
+     seed 2, the fullest by the rule:        34 stacks:              1,865.6 cm2 against 791.9: bars 1, 2 and 4 cannot hold.
+     seed 1987, the fullest by the rule:     33 stacks:              1,810.7 cm2: cannot hold.
+     seed 1987, tick 62750 by the rule:      26 stacks and 2 rolls:  1,472.4 cm2: cannot hold.
+   IN HOW MANY OF THE 35 HANDS ALL SIX CAN HOLD, by the rule: the same as with stacks alone, for no hand of 14 pieces or fewer
+   has a put of 5 stacks in it. By the bound of area (14 pieces or fewer): 6 of 12 and 11 of 23, 17 of 35. By the nearer sum of
+   my 12:30 print (two deep with the upper pieces lying on the lower: about 10; not a made heap): 1 of 12 and 6 of 23, 7 of 35.
+   FORECAST: with rolls laid by the rule the trial is NOT MET on bars 1 and 2 at the fullest of both nights, as with stacks
+   alone. The cause is not the laying: the game's bets are 1, 2 or 4 stacks at once, so a bet holds no whole 50.
+
+5. BESIDE, NOT THE RULE, for the size of the gap only (the same script)
+   a. If each man's money in the pot over the whole hand were in whole 50s (which needs his own stacks at rest in the pot changed
+      for a roll, by his hand or Sal's): seed 2, hand 2: 4 rolls and 14 stacks, 18 pieces, 859.8 cm2 against 791.9: still over.
+      seed 1987, hand 11: 4 rolls and 16 stacks, 20 pieces, 969.5 cm2: over. The nights' fullest would be 18 and 20 pieces;
+      every hand sorted: seed 2: 4, 4, 6, 6, 7, 8, 9, 10, 11, 11, 14, 18; seed 1987: 4, 4, 5, 5, 5, 5, 7, 7, 8, 8, 9, 10, 10, 10,
+      10, 11, 12, 12, 12, 13, 13, 16, 20. By the bound of area all six could hold in 11 of 12 and 21 of 23 hands, 32 of 35.
+   b. If the whole pot were in whole 50s (a roll made in the pot out of stacks at rest: barred by B5274 (3)): 34 stacks are
+      6 rolls and 4 stacks, 10 pieces, 356.9 cm2; 36 are 7 rolls and 1 stack, 8 pieces, 215.2 cm2: inside the box. T's pot is
+      seven pieces, four oblong and three round.
+   Neither a. nor b. is proposed. They say how far the rule as worded is from T's count: the count comes down only where
+   stacks already in the pot become rolls, or where the game's bets are larger.
+
+6. NOT IN THIS PRINT
+   No roll is laid, held or drawn. No heap with rolls is reckoned piece by piece. What a roll in a man's hand reads as is the
+   men's builder's and is not looked at. Whether a roll stands or lies in the pot is not ruled; both areas are given.
+   The game's bet sizes are the game's and are not touched or proposed.
