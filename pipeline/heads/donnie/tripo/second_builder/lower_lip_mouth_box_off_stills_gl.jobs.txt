@@ -1,0 +1,4 @@
+boxoff.film.laugh|film|/dev/shm/f/w7.n.film.glb|gl|26.3|laughPeakA62f|{"jawOpen":0.6,"mouthSmileLeft":1,"mouthSmileRight":1,"cheekSquintLeft":0.75,"cheekSquintRight":0.75,"mouthLowerDownLeft":1,"mouthLowerDownRight":1,"mouthUpperUpLeft":0.25,"mouthUpperUpRight":0.25,"browOuterUpLeft":0.34,"browOuterUpRight":0.38,"browInnerUp":0.36}
+boxoff.rough.laugh|rough|/dev/shm/f/w7.n.rough.glb|gl|26.3|laughPeakA62f|{"jawOpen":0.6,"mouthSmileLeft":1,"mouthSmileRight":1,"cheekSquintLeft":0.75,"cheekSquintRight":0.75,"mouthLowerDownLeft":1,"mouthLowerDownRight":1,"mouthUpperUpLeft":0.25,"mouthUpperUpRight":0.25,"browOuterUpLeft":0.34,"browOuterUpRight":0.38,"browInnerUp":0.36}
+boxoff.film.rest|film|/dev/shm/f/w7.n.film.glb|gl|26.3||
+boxoff.rough.rest|rough|/dev/shm/f/w7.n.rough.glb|gl|26.3||
