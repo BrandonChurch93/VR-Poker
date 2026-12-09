@@ -33,6 +33,15 @@
 //     the top changes.
 // It is counted here, in the drawer, for each px, in the set's own frame (the lens's frame turned back); no
 // picture of depth is read; the pieces stay one shape and one draw.
+// WHERE THE ROUND IS ASKED (the lead's B4991, Dec 9, 2026, a TRIAL): a top whose rim is a roll is widest BELOW its
+// highest points, and its outline from a seat is the roll's shoulder, not the round at the highest points. The set
+// may be told a second level, the one its round is asked at: INSIDE or OUTSIDE is then read where the ray comes
+// down to THAT level; how much the piece thins is still the ray's length to the top's own level.
+// THE ROUND'S OWN OUTLINE (the lead's B5014 (2), Dec 9, 2026, a TRIAL): a built rim is not a true round; it is a
+// ring of points joined by straight chords, and between two points the chord lies inside the round through them
+// (0.7 mm on a ring of 64 points 0.6 m out: a px from the seat). The set may be handed the ring itself, its
+// points in the order they lie around the top's middle: INSIDE is then inside that many-sided shape. A px nearer
+// the middle than every chord, or farther than every point, is not asked of the chords at all.
 // WHAT IT DOES AT THE TOP'S OWN OUTLINE: where a piece hangs within the band of the top, the top's side of the
 // outline wears less of the piece than what is seen past the outline.
 // (A first make, a fall by the px's height in the room alone, took the piece off everything low in the room, beside
@@ -100,6 +109,10 @@ uniform sampler2D first;
 uniform sampler2D second;
 uniform vec4 top;
 uniform float band;
+uniform float ask;
+uniform sampler2D ring;
+uniform int ringN;
+uniform vec2 ringSpan;
 varying vec2 vUv;
 varying vec4 vColor;
 varying vec2 vKind;
@@ -109,6 +122,27 @@ varying vec3 vRay;
 #include <common>
 #include <logdepthbuf_pars_fragment>
 #include <clipping_planes_pars_fragment>
+// Inside the top's round? With no ring handed over: the true round of the top's radius. With one (ring: x and z
+// from the top's middle and the angle about it, in the order of the angle; ringSpan: the nearest any chord comes
+// to the middle and the farthest any point lies): inside the chord that spans this px's angle.
+bool insideRound( vec2 p ) {
+	float out2 = dot( p, p );
+	if ( ringN < 3 ) return out2 <= top.w * top.w;
+	if ( out2 <= ringSpan.x * ringSpan.x ) return true;
+	if ( out2 > ringSpan.y * ringSpan.y ) return false;
+	float turn = atan( p.y, p.x );
+	int lo = 0;
+	int hi = ringN;
+	while ( lo < hi ) {
+		int mid = ( lo + hi ) / 2;
+		if ( texelFetch( ring, ivec2( mid, 0 ), 0 ).z <= turn ) lo = mid + 1; else hi = mid;
+	}
+	vec2 from = texelFetch( ring, ivec2( lo == 0 ? ringN - 1 : lo - 1, 0 ), 0 ).xy;
+	vec2 to = texelFetch( ring, ivec2( lo == ringN ? 0 : lo, 0 ), 0 ).xy;
+	vec2 chord = to - from;
+	vec2 q = p - from;
+	return chord.x * q.y - chord.y * q.x >= 0.0;
+}
 void main() {
 	vec4 diffuseColor = vColor;
 	#include <clipping_planes_fragment>
@@ -121,8 +155,9 @@ void main() {
 	// the ray's length from the piece to the top over the band, from nothing to whole. Outside it: as told.
 	if ( vThin > 0.5 && band > 0.0 && vRay.y < 0.0 ) {
 		float on = ( top.y - vAt.y ) / vRay.y;
-		vec2 lands = vAt.xz + vRay.xz * on - top.xz;
-		if ( dot( lands, lands ) <= top.w * top.w ) diffuseColor.a *= clamp( on * length( vRay ) / band, 0.0, 1.0 );
+		// Inside or outside is asked where the ray comes down to the level of the round (ask), the top's own or lower.
+		vec2 lands = vAt.xz + vRay.xz * ( ( ask - vAt.y ) / vRay.y ) - top.xz;
+		if ( insideRound( lands ) ) diffuseColor.a *= clamp( on * length( vRay ) / band, 0.0, 1.0 );
 	}
 	gl_FragColor = diffuseColor;
 	#include <tonemapping_fragment>
@@ -136,8 +171,14 @@ void main() {
 const CORNERS = [-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5] as const;
 const UVS = [0, 0, 1, 0, 1, 1, 0, 1] as const;
 
-/** The level round top a set's thinning pieces thin at: its middle in the frame the set hangs in, its radius, and the band, all in metres. */
-export interface FlatTop { at: readonly [number, number, number]; radius: number; bandM: number }
+/**
+ * The level round top a set's thinning pieces thin at: its middle in the frame the set hangs in, its radius, and
+ * the band, all in metres. `roundY`, when given, says at each `begin` the level (in the same frame) the round is
+ * asked at; left out, that is the top's own level. `ring`, when given, says at each `begin` the round's own outline:
+ * x and z of its points from the top's middle, pair after pair in the order they lie around it (the angle of z over
+ * x rising); null, or left out, is the true round of `radius`.
+ */
+export interface FlatTop { at: readonly [number, number, number]; radius: number; bandM: number; roundY?: () => number; ring?: () => Float32Array | null }
 
 export const buildFlatPieces = (name: string, most: number, first: THREE.Texture, second: THREE.Texture, top?: FlatTop): FlatPieces => {
   const geometry = new THREE.BufferGeometry();
@@ -172,7 +213,7 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
   const material = new THREE.ShaderMaterial({
     name,
     // `top` is set at every `begin`, in the set's own frame; a band of 0 is a set told no top.
-    uniforms: { first: { value: first }, second: { value: second }, top: { value: new THREE.Vector4(0, 0, 0, 0) }, band: { value: top ? top.bandM : 0 } },
+    uniforms: { first: { value: first }, second: { value: second }, top: { value: new THREE.Vector4(0, 0, 0, 0) }, band: { value: top ? top.bandM : 0 }, ask: { value: 0 }, ring: { value: null as THREE.DataTexture | null }, ringN: { value: 0 }, ringSpan: { value: new THREE.Vector2(0, 0) } },
     vertexShader: VERTEX,
     fragmentShader: FRAGMENT,
     transparent: true,
@@ -192,6 +233,8 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
   mesh.receiveShadow = false;
 
   let n = 0;
+  let ringOf: Float32Array | null = null;
+  let ringTexture: THREE.DataTexture | null = null;
   const kept: { name: string; at: [number, number, number]; size: number; alpha: number; adds: boolean; lies: boolean }[] = [];
   const origin: [number, number, number] = [0, 0, 0];
   const depth = new Float64Array(most);
@@ -240,7 +283,43 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
       origin[1] = at[1];
       origin[2] = at[2];
       mesh.position.set(at[0], at[1], at[2]);
-      if (top) (material.uniforms.top.value as THREE.Vector4).set(top.at[0] - at[0], top.at[1] - at[1], top.at[2] - at[2], top.radius);
+      if (top) {
+        (material.uniforms.top.value as THREE.Vector4).set(top.at[0] - at[0], top.at[1] - at[1], top.at[2] - at[2], top.radius);
+        material.uniforms.ask.value = (top.roundY ? top.roundY() : top.at[1]) - at[1];
+        const ring = top.ring ? top.ring() : null;
+        if (ring !== ringOf) {
+          ringOf = ring;
+          ringTexture?.dispose();
+          ringTexture = null;
+          const count = ring ? ring.length / 2 : 0;
+          if (ring && count >= 3) {
+            // One row of the ring's own length: x, z and the angle of each point; and the two radii between
+            // which a px is asked of the chords (the nearest a chord comes to the middle, the farthest point).
+            const data = new Float32Array(count * 4);
+            let nearest = Infinity;
+            let farthest = 0;
+            for (let i = 0; i < count; i++) {
+              const x = ring[i * 2];
+              const z = ring[i * 2 + 1];
+              data[i * 4] = x;
+              data[i * 4 + 1] = z;
+              data[i * 4 + 2] = Math.atan2(z, x);
+              farthest = Math.max(farthest, Math.hypot(x, z));
+              const j = (i + 1) % count;
+              const cx = ring[j * 2] - x;
+              const cz = ring[j * 2 + 1] - z;
+              const long = cx * cx + cz * cz;
+              const along = long > 0 ? Math.min(1, Math.max(0, -(x * cx + z * cz) / long)) : 0;
+              nearest = Math.min(nearest, Math.hypot(x + cx * along, z + cz * along));
+            }
+            ringTexture = new THREE.DataTexture(data, count, 1, THREE.RGBAFormat, THREE.FloatType);
+            ringTexture.needsUpdate = true;
+            (material.uniforms.ringSpan.value as THREE.Vector2).set(nearest, farthest);
+          }
+          material.uniforms.ring.value = ringTexture;
+          material.uniforms.ringN.value = ringTexture ? count : 0;
+        }
+      }
     },
     put(pieceName, x, y, z, width, alpha, r, g, b, picture, adds, lies = false, thins = false): boolean {
       if (!(alpha > 0.002 && width > 0) || n >= most) return false;
@@ -275,6 +354,8 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
       mesh.visible = false;
       geometry.dispose();
       material.dispose();
+      ringTexture?.dispose();
+      ringTexture = null;
       mesh.removeFromParent();
     },
   };

@@ -14,8 +14,15 @@
 //             under the breath's own largest plus what the ease of the largest rise takes (see BREATH below).
 // A drawn step is 4 ticks. The glass is the table's: its place from the world's own thing, in the hand by the
 // table's `salSipGlassPose` (the glass keeps the turn the hand has at the pick-up: B689).
+// THE NIGHTS ARE THE PAGE'S (the lead's B4861 (2), Dec 9, 2026): the sound's list is read first
+// (src/sound/testing/listread.ts), so a line lasts its voice file's length as on the page in a capture and the
+// nights fall otherwise. No bar moved. MEASURED (rough, Node), no list read (cf3cf59d, 5 passed (5)) -> the
+// list read first (d46192fa, a scratch copy, 5 passed (5), 277 s): drawn steps with the glass in the hand Vince
+// 182, 312, 26 -> 104, 208, 78 (seeds 2, 1987, 3), Donnie 185, 548, 459 -> 408, 586, 505; pick-ups Vince 8, 12,
+// 1 -> 4, 8, 3, Donnie 9, 24, 21 -> 18, 26, 23; the head's bone 0.000 mm and the hold 0.00 mm from the clip's
+// both ways; the lips' own points (reported) at most 6.2 -> 5.6 mm.
 import * as THREE from "three";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { Pose, World } from "../src/core/world";
@@ -27,6 +34,7 @@ import { salSipGlassPose } from "../src/scenes/table/glass";
 import { kindOf } from "../src/scenes/table/kinds";
 import { TABLE } from "../src/scenes/table/layout";
 import { joinVince, seatVince } from "../src/scenes/vince/built/man";
+import { readTheList } from "../src/sound/testing/listread";
 
 type Man = "Vince" | "Donnie";
 const MEN: readonly Man[] = ["Vince", "Donnie"];
@@ -128,6 +136,9 @@ interface Read {
   cuts: number; cutMoveMm: number; letGoMm: number; lineAtLips: number; lineAtLipsMostACut: number;
   breathHeldMm: number; breathOwnMm: number; breathEaseMm: number; breathEaseAt: string; wayHomeMost: number;
 }
+
+// The page's nights (the lead's B4861 (2)): the sound's list is read before any night of this file is played.
+beforeAll(async () => { const read = await readTheList(); console.log(`LISTREAD ${read.said}`); });
 
 describe("the way home of a cut sip and the share taken off (src/scenes/men/sip.ts)", () => {
   const row: SipRow = { grab: 6, back: 23, steps: 33, top: 14, lowers: 17 };

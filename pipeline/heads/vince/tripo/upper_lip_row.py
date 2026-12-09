@@ -23,11 +23,17 @@ that hold it stand beside it with no bar.
 In the copy there is no paint: the upper row's px are the px of low colour (red less blue under teethRedLessBlueUnder,
 least of the three over teethLeastOver) inside the box copyUpperRowBox of the copy's own px; every other px of the band
 is taken as skin. Writes "zero +changes" only when git status is empty.
+
+THE CUT (lead's B4975 (1)): the px of the still that this tool and every tool that reads its "cut" take, x0, y0, x1, y1.
+Till this commit it began at x 400; the opening at this still runs from x 349 to 704 on film and from x 358 to 700 on
+rough (in all 25 work folders that stood on 9 December), so the 51 and 42 columns at the picture's left were in no row.
+It begins at x 300 now and holds the whole opening. No bar moves with it; a record made before it reads the cut it
+was made with in its own "reads".
 """
 import json, os, subprocess, sys
 import numpy as np
 from PIL import Image
-K = {"bandShareOfTheRowsWidth": 0.06, "litShare": 0.6, "darkUnderLum": 25, "seamUnderLum": 40, "teethRedLessBlueUnder": 45, "teethLeastOver": 95, "copyUpperRowBox": [540, 535, 690, 582], "cut": [400, 330, 880, 690], "paintSkin": [208, 191, 191]}
+K = {"bandShareOfTheRowsWidth": 0.06, "litShare": 0.6, "darkUnderLum": 25, "seamUnderLum": 40, "teethRedLessBlueUnder": 45, "teethLeastOver": 95, "copyUpperRowBox": [540, 535, 690, 582], "cut": [300, 330, 880, 690], "paintSkin": [208, 191, 191]}
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 

@@ -1,0 +1,66 @@
+toothpick_ride_2.21d2984c.pair_n.search.print.txt: THE PRINT of the trial "toothpick ride 2" (bars 8aa6dfbc; tool 7bacaa7a,
+mended e89a5fe3 and 21d2984c, each before the read it serves). Written 9:58:33 AM MT Dec 9, 2026 by /root/vince_head_second.
+MEASURED: every number below was read by scratch/toothpick_ride_2.py with the rows' own code (tests/faces.head.vince.test.ts,
+blob f4548f5a) on the game tree c697548f (src/faces as that tree holds it), from pair n's two head files
+(film blob 72111dd2, rough blob b8de1b3f). No head file was written, no page drawn, no browser opened. The tree's status
+was read before and after every part: as before.
+THE TOOL'S FAULT, said here: the first run of the coarse pass's part 2 (9:55 AM MT) stopped at the two named steps on a
+ReferenceError in the stand-in (a constant that stands inside the rows' describe). Mended in e89a5fe3 with no number of
+the lattice moved; part 2 was read again whole (2,216 of 2,216). Part 1 (729 of 729) stands from the first run.
+RESULT BY THE BARS: S6. NO CANDIDATE QUALIFIES. NOTHING IS MADE. The trial "toothpick ride 2" is CLOSED UNMADE by name.
+T0 to T7 are NOT READ (there is no file to read them on); the stick's rows stay NOT MET on pair n by name.
+WHAT THE COUNTS SAY, in words: of 3,159 candidates read on the laughs (2,214 coarse, 945 finer), 214 meet line 585 on both
+tiers; line 596 is green on none of the 214 on either tier. Among the 214 the least count of showing places by line 596
+is 3 on film and 2 on rough (least sum 6); the tenths where an upper tooth is crossed at a showing place, by how many of
+the 214: film 0.3: 186, 0.4: 213, 0.5: 201, 0.6: 33, 0.7: 6, 0.8: 6, 0.9: 86, 1.0: 44; rough 0.3: 58, 0.4: 214, 0.5: 32,
+0.6: 1, 0.8: 2, 0.9: 6, 1.0: 2; a lower tooth: none. Line 596 was not read on a candidate line 585 had put out, so
+whether 596 can be met at all by these two entries is UNKNOWN from this search. The stand-in of S5 reads 0 on pair n and
+0 on the first trial's step (whose true measure on film was 26 and 2): it does not part them and was left out, as S5 says.
+
+toothpick ride 2: THE SEARCH'S PRINT (toothpick_ride_2.py print). Steps in millimetres, added to pair n's standing values.
+COARSE PASS, part 1 (closed faces): 729 translation steps read.
+    film line 719: read on 729, green on 23
+    film line 540: read on 729, green on 226
+    rough line 719: read on 729, green on 22
+    rough line 540: read on 729, green on 148
+    survive (719 green and 540's rest, scowl, sideEye true on both tiers): 2
+      carried to part 2: (-4, +6, -4)
+      carried to part 2: (-6, +6, -4)
+COARSE PASS, part 2 (laughs): 2214 candidates read.
+    film line 585: read on 2214, green on 106
+    film line 596: read on 37, green on 0
+    film line 665: read on 37, green on 27
+    film line 540: read on 37, green on 37
+    rough line 585: read on 2214, green on 115
+    rough line 596: read on 37, green on 0
+    rough line 665: read on 37, green on 15
+    rough line 540: read on 37, green on 36
+    585 green on both tiers: 37
+    QUALIFY (all five rows green on both tiers): 0
+NAMED STEPS, read in full:
+    pair_n: translation (+0.00, +0.00, +0.00) mm, rideM.jawOpen (+0.00, +0.00, +0.00) mm
+      film: 540 RED (cells {'laugh': False, 'rest': False, 'scowl': True, 'sideEye': True}); 585 RED (-1.94 mm); 596 RED (showing by tenth, upper then lower row: [0, 0, 0, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 665 RED (open of 13 by tenth [0, 0, 0, 0, 0, 3, 6, 9, 13, 13, 13]); 719 RED
+      rough: 540 RED (cells {'laugh': False, 'rest': False, 'scowl': True, 'sideEye': False}); 585 RED (-2.46 mm); 596 RED (showing by tenth, upper then lower row: [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 665 RED (open of 13 by tenth [0, 0, 0, 5, 9, 13, 13, 13, 13, 13, 13]); 719 RED
+      stand-in (own laugh seat, own laugh front, jaw 0.50 seat, jaw 0.50 front): film [0, 0, 0, 0] sum 0; rough [0, 0, 0, 0] sum 0
+    first_trial: translation (-3.80, +5.80, -4.00) mm, rideM.jawOpen (+0.00, -5.50, +0.00) mm
+      film: 540 green (cells {'laugh': True, 'rest': True, 'scowl': True, 'sideEye': True}); 585 RED (-1.84 mm); 596 RED (showing by tenth, upper then lower row: [0, 0, 0, 0, 0, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 665 RED (open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 7]); 719 green
+      rough: 540 green (cells {'laugh': True, 'rest': True, 'scowl': True, 'sideEye': True}); 585 RED (-2.28 mm); 596 RED (showing by tenth, upper then lower row: [0, 0, 0, 0, 0, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 665 RED (open of 13 by tenth [0, 0, 0, 0, 1, 0, 0, 5, 10, 13, 13]); 719 green
+      stand-in (own laugh seat, own laugh front, jaw 0.50 seat, jaw 0.50 front): film [0, 0, 0, 0] sum 0; rough [0, 0, 0, 0] sum 0
+THE STAND-IN (S5): does NOT part pair n from the first trial on film; (i) of S4 is left out
+THE COARSE PASS'S BEST: translation (-4.00, +6.00, -4.00) mm, rideM.jawOpen (-6.00, +12.00, -15.00) mm
+      film: 540 green (cells {'laugh': True, 'rest': True, 'scowl': True, 'sideEye': True}); 585 green (+0.08 mm); 596 RED (showing by tenth, upper then lower row: [0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 665 green (open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 719 not read
+      rough: 540 green (cells {'laugh': True, 'rest': True, 'scowl': True, 'sideEye': True}); 585 green (-0.27 mm); 596 RED (showing by tenth, upper then lower row: [0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 665 green (open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 719 not read
+FINER PASS: 6 neighbouring translations read on the closed faces, 2 survive; 945 candidates read.
+    film line 585: read on 945, green on 323
+    film line 596: read on 177, green on 0
+    film line 665: read on 177, green on 177
+    film line 540: read on 177, green on 177
+    rough line 585: read on 945, green on 321
+    rough line 596: read on 177, green on 0
+    rough line 665: read on 177, green on 136
+    rough line 540: read on 177, green on 177
+    QUALIFY: 0
+NO CANDIDATE QUALIFIES (S6): NOTHING IS MADE.
+    the candidate nearest by the tool's order: translation (-5.00, +6.00, -4.00) mm, rideM.jawOpen (-3.00, +11.00, -13.00) mm
+      film: 540 green (cells {'laugh': True, 'rest': True, 'scowl': True, 'sideEye': True}); 585 green (+0.31 mm); 596 RED (showing by tenth, upper then lower row: [0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 665 green (open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 719 not read
+      rough: 540 green (cells {'laugh': True, 'rest': True, 'scowl': True, 'sideEye': True}); 585 green (-0.06 mm); 596 RED (showing by tenth, upper then lower row: [0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 665 green (open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 719 not read
