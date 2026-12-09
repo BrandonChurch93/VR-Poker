@@ -702,6 +702,8 @@ export interface LightsNow extends GroupLevels {
   /** The bulb and the point it hangs from, in room space, now. */
   bulb: readonly [number, number, number];
   pivot: readonly [number, number, number];
+  /** Struck flare tip and level (0..1) from `flareLight`, or null when unlit (B4894 (4)(b)). */
+  flare?: { tip: readonly [number, number, number]; level: number } | null;
 }
 export interface SeatLights {
   top: THREE.SpotLight;
@@ -715,6 +717,8 @@ export interface WorldLights {
   /** Per-seat non-shadow men's light rig (steep overhead crown `top` + back-set chest/chin `fill`). */
   men: Record<SeatName, SeatLights>;
   neon: THREE.PointLight;
+  /** Struck shop flare red PointLight (0xff3418, reach 6 m, strength 1.6 * level; B4894 (4)(b)). */
+  flare: THREE.PointLight;
   /** Shared catchlight uniforms updated by `set()` (B532; zero extra lights or draws). */
   eyePoint: EyePointUniforms;
   set(now: LightsNow, frame: FrameInfo): void;
@@ -944,6 +948,8 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const neon = new THREE.PointLight(new THREE.Color(g.neon.colour), 0, g.neon.reachM, 2);
   neon.name = "world.light.neon";
   neon.position.set(neonAt[0], neonAt[1], neonAt[2]);
+  const flare = new THREE.PointLight(0xff3418, 0, 6, 2);
+  flare.name = "world.light.flare";
   const fill = new THREE.HemisphereLight(new THREE.Color(g.fill.sky), new THREE.Color(g.fill.ground), 0);
   fill.name = "world.light.fill";
   const bounce = new THREE.HemisphereLight(new THREE.Color(g.lamp.bounce.sky), new THREE.Color(g.lamp.bounce.ground), 0);
@@ -1060,6 +1066,14 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       : g.neon.reachM;
     neon.distance = THREE.MathUtils.lerp(g.neon.reachM, neonReachLit, Math.min(1, Math.max(0, now.lamp)));
     neon.intensity = live.neon;
+    if (now.flare && now.flare.level > 0) {
+      flare.position.set(now.flare.tip[0], now.flare.tip[1], now.flare.tip[2]);
+      flare.intensity = 1.6 * now.flare.level;
+      if (flare.parent !== group) group.add(flare);
+    } else {
+      flare.intensity = 0;
+      if (flare.parent === group) group.remove(flare);
+    }
     fill.intensity = live.fill;
     bounce.intensity = live.bounce;
     const eyeCfg = eyesPointConfig();
@@ -1784,5 +1798,5 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     }
     heldCardScanCalls++;
   };
-  return { group, lamp, wide, men, neon, eyePoint, set };
+  return { group, lamp, wide, men, neon, flare, eyePoint, set };
 };
