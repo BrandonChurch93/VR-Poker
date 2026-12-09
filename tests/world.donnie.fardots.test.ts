@@ -123,7 +123,7 @@ const aimFor = (p: Vec): Vec => {
 interface Posed { name: string; world: string; index: string; part: string | null }
 interface Still { tick: number; lineId: string | null; mouth: Vec; url: string; asked: number[]; rim: number[]; aim: Vec; meshes: Posed[] }
 interface Before { px: number; outside: number; inside: number; at: { x: number; y: number; triangle: number; parts: number[]; mm: number; back: boolean; skin: number }[]; teethBeside: number; read: number; slit: { x: number; y: number; gap: number; of: number }[] }
-interface Dots { showsAt: number[]; shows: number; pieces: number[]; opening: number; first: number; byTeeth: number[]; byLine: number[]; bySlit: number[]; dots: { x: number; y: number; with: number[]; without: number[]; piece: number; gap: number }[] }
+interface Dots { showsAt: number[]; shows: number; pieces: number[]; opening: number; first: number; byTeeth: number[]; byLine: number[]; byLineAt: number[]; bySlit: number[]; dots: { x: number; y: number; with: number[]; without: number[]; piece: number; gap: number }[] }
 interface Read { head: string; way: Record<"on" | "off", { tick: number; lineId: string | null; asked: number[]; d: Dots; before: Before }[]> }
 
 /** The two flat-colour files of the head, in a folder of their own under the machine's temp folder. */
@@ -291,10 +291,12 @@ async function readTier(tier: Tier): Promise<Read> {
             for (let i = 0; i < N; i++) { const id = lab[i]!; if (!id || id === big) continue; if (teethAt(i)) holds[id] = 1; const dl = fromLine(i); if (dl > far[id]!) far[id] = dl; }
             const byTeeth: number[] = [], byLine: number[] = [];
             for (let id = 1; id < sizes.length; id++) { if (id === big) continue; if (holds[id]) byTeeth.push(sizes[id]!); else if (far[id]! <= u.linePx) byLine.push(sizes[id]!); else holds[id] = 2; }
+            // B4466 (3): where clause (b)'s px stand (x, y, x, y, ...), for the rows' print; no bar reads it
+            const byLineAt: number[] = []; for (let i = 0; i < N; i++) { const id = lab[i]!; if (id && id !== big && !holds[id]) byLineAt.push(i % Wd, Math.floor(i / Wd)); }
             for (let i = 0; i < N; i++) { const id = lab[i]!; if (id && id !== big && holds[id] !== 2) op[i] = 1; }
             let opening = 0; const dots: { x: number; y: number; with: number[]; without: number[]; piece: number; gap: number }[] = [];
             for (let i = 0; i < N; i++) { if (op[i]) opening++; else if (flat[i]) dots.push({ x: i % Wd, y: Math.floor(i / Wd), with: [A[i * 4]!, A[i * 4 + 1]!, A[i * 4 + 2]!], without: [B[i * 4]!, B[i * 4 + 1]!, B[i * 4 + 2]!], piece: lab[i]!, gap: 0 }); }
-            return { showsAt, shows, pieces: sizes.slice(1).sort((p, q) => q - p).slice(0, 8), opening, first, byTeeth, byLine, bySlit: [] as number[], dots };
+            return { showsAt, shows, pieces: sizes.slice(1).sort((p, q) => q - p).slice(0, 8), opening, first, byTeeth, byLine, byLineAt, bySlit: [] as number[], dots };
           }, { a: a.url, b: b.url, W, H, rim: a.rim, linePx: LINE_PX });
           // B3880 (2): the px where the piece shows, read at their middles from the head as the page poses it
           const poseFile = path.join(pair.dir, `pose.${way}.${a.tick}.json`); const pxs: number[][] = [];
@@ -355,7 +357,7 @@ describe("Donnie's far frame as the game draws it (the same stills): on film cla
     it(`film, tick ${tick}, the samples as the tier ships them: clause (b) takes ${LINE_TOOK_BAR} px (the pieces of the mouth's piece that are not the largest, hold no teeth colour and lie whole within ${LINE_PX} px of the lips' line; ${TOOK.film[tick]} px on ${TOOK_ON.film})`, async () => {
       const r = await of("film"); const t = r.way.on.find((q) => q.tick === tick)!;
       const took = t.d.byLine.reduce((x, y) => x + y, 0);
-      console.log(`[fardots] film, ${r.head}; tick ${t.tick}, line ${t.lineId}: clause (b) takes ${took} px in pieces of ${t.d.byLine.join(", ") || "none"}; the piece shows at ${t.d.shows} px, the opening ${t.d.opening} px`);
+      console.log(`[fardots] film, ${r.head}; tick ${t.tick}, line ${t.lineId}: clause (b) takes ${took} px in pieces of ${t.d.byLine.join(", ") || "none"}${took ? ", at px " + t.d.byLineAt.reduce((q: string[], v, k, all) => (k % 2 ? q : [...q, v + "," + all[k + 1]]), []).join(" ") : ""}; the piece shows at ${t.d.shows} px, the opening ${t.d.opening} px`);
       expect(t.lineId, "the tick stands inside his line").toBe(LINE);
       expect(took, `clause (b) took pieces of ${t.d.byLine.join(", ")} px`).toBeLessThanOrEqual(LINE_TOOK_BAR);
     }, 900_000);
@@ -389,7 +391,7 @@ describe("Donnie's far frame as the game draws it (the same stills): on film cla
     it(`film, tick ${tick}, the samples as the tier ships them: clause (b) takes ${LINE_TOOK_BAR} px (the pieces of the mouth's piece that are not the largest, hold no teeth colour and lie whole within ${LINE_PX} px of the lips' line; ${TOOK.film[tick]} px on ${TOOK_ON.film})`, async () => {
       const r = await of("film"); const t = r.way.on.find((q) => q.tick === tick)!;
       const took = t.d.byLine.reduce((x, y) => x + y, 0);
-      console.log(`[fardots] film, ${r.head}; tick ${t.tick}, line ${t.lineId}: clause (b) takes ${took} px in pieces of ${t.d.byLine.join(", ") || "none"}; the piece shows at ${t.d.shows} px, the opening ${t.d.opening} px`);
+      console.log(`[fardots] film, ${r.head}; tick ${t.tick}, line ${t.lineId}: clause (b) takes ${took} px in pieces of ${t.d.byLine.join(", ") || "none"}${took ? ", at px " + t.d.byLineAt.reduce((q: string[], v, k, all) => (k % 2 ? q : [...q, v + "," + all[k + 1]]), []).join(" ") : ""}; the piece shows at ${t.d.shows} px, the opening ${t.d.opening} px`);
       expect(t.lineId, "the tick stands inside his line").toBe(LINE);
       expect(took, `clause (b) took pieces of ${t.d.byLine.join(", ")} px`).toBeLessThanOrEqual(LINE_TOOK_BAR);
     }, 900_000);
