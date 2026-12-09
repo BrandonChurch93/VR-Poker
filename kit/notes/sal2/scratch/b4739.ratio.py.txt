@@ -1,0 +1,80 @@
+# SCRATCH B4739 (2): ONE rule for the wing's run and width, run on the sheet's copy cut and on the cells alike.
+#   python3 ratio.py copy                      the copy's cut alone (a /tmp copy of the approved picture, never the file itself)
+#   python3 ratio.py <name>=<still.png>:<close|seat> ...   cells, cut from a still as the sheet cuts them
+# THE RULE (the same steps on every picture; the two tone masks alone have the copy's own thresholds, the copy's light being other):
+#  1 skin = the largest joined piece of skin-tone px, its holes filled.
+#      cells: R>=110, G>B, G/R<=0.72, B/R<=0.50.   copy: R>=85, G>B, G/R<=0.58, B/R<=0.50.
+#      (m2's masks of m366.)
+#  2 collar tone = not skin and: cells R>=200, G/R>=0.73, 0.50<=B/R<=0.90, G>B.   copy R>=175, G/R>=0.59, 0.44<=B/R<=0.90, G>=B-2.
+#  3 centre column = the middle of the skin's extent over the rows of the picture's upper half.
+#  4 jaw row = the lowest px row on which the skin's run through the centre column is at least a tenth of the skin's greatest breadth.
+#  5 the measure row = the row 0.60 W over the jaw row (found by 8 rounds from the skin's greatest breadth); it lies at the nose's
+#      underside (m366's readers' nose rows: within 2 px in the cells, 8 px lower in the copy).   W = the middle one (by size) of the
+#      skin's 13 extents on the rows from 6 over to 6 under the measure row; in the copy the px lit violet at the head's edge on a row
+#      (R>=125, R-G>=50, B/R>=0.45, joined to the skin's end) are of the head (m2 and x2 both count them into W).
+#  6 a wing (picture left, picture right) = the collar-tone px above the jaw row of the largest joined collar-tone piece on that side of the
+#      centre column (the collar tone is parted at the centre column first).   run = jaw row minus the wing's top row, over W.   width = the wing's px on the row half way between its top and the
+#      jaw row, over W.
+#  7 the bars (B4739 (2)): a cell's width over the copy's 0.80 to 1.25; a cell's run over the copy's 0.85 to 1.30; each side by itself.
+import sys, numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+def read(im, copy):
+    a=np.asarray(im.convert('RGB')).astype(float); R,G,B=a[...,0],a[...,1],a[...,2]; Rz=np.maximum(R,1)
+    if copy: sk=(R>=85)&(G>B)&(G/Rz<=0.58)&(B/Rz<=0.50); lit=(R>=125)&(R-G>=50)&(B/Rz>=0.45)
+    else: sk=(R>=110)&(G>B)&(G/Rz<=0.72)&(B/Rz<=0.50)
+    lab,n=nd.label(sk); big=1+int(np.argmax(nd.sum(sk,lab,range(1,n+1)))); sk=nd.binary_fill_holes(lab==big)
+    if copy: co=(~sk)&(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+    else: co=(~sk)&(R>=200)&(G/Rz>=0.73)&(B/Rz>=0.50)&(B/Rz<=0.90)&(G>B)
+    H,Wd=sk.shape; up=sk[:H//2]; xs=np.nonzero(up.any(0))[0]; cx=int((xs.min()+xs.max())//2)
+    broad=max(int(np.nonzero(r)[0].max()-np.nonzero(r)[0].min()+1) for r in sk if r.any())
+    jaw=None
+    for y in range(H-1,-1,-1):
+        if not sk[y,cx]: continue
+        l=cx; 
+        while l>0 and sk[y,l-1]: l-=1
+        r=cx
+        while r<Wd-1 and sk[y,r+1]: r+=1
+        if r-l+1>=broad/10: jaw=y; break
+    def breadth(row):
+        Ws=[]
+        for y in range(max(0,row-6),row+7):
+            xs=np.nonzero(sk[y])[0]
+            if not len(xs): continue
+            x0,x1=int(xs.min()),int(xs.max())
+            if copy:
+                while x1<Wd-1 and lit[y,x1+1]: x1+=1
+                while x0>0 and lit[y,x0-1]: x0-=1
+            Ws.append((x1-x0+1,x0,x1))
+        Ws.sort(); return Ws[len(Ws)//2]
+    W=broad
+    for _ in range(8): nose=max(6,jaw-int(round(0.60*W))); W,x0,x1=breadth(nose)
+    out=dict(cx=cx,jaw=jaw,nose=nose,W=W,head=(x0,x1))
+    co=co.copy(); co[:,cx]=False; lab,n=nd.label(co)
+    for side in ('left','right'):
+        best=None
+        for k in range(1,n+1):
+            ys,xx=np.nonzero(lab==k); m=xx.mean()
+            if (m<cx)!=(side=='left'): continue
+            if best is None or len(ys)>best[0]: best=(len(ys),k)
+        if best is None: out[side]=None; continue
+        w=(lab==best[1]); w[jaw:]=False
+        if not w.any(): out[side]=dict(run=0.0,width=0.0,top=None,px=0); continue
+        top=int(np.nonzero(w.any(1))[0].min()); half=(top+jaw)//2; out[side]=dict(run=(jaw-top)/W,width=int(w[half].sum())/W,top=top,half=half,px=int(w.sum()),runpx=jaw-top,widthpx=int(w[half].sum()))
+    return out
+def line(nm,o):
+    s=f"{nm:18s} centre column x {o['cx']}, jaw row y {o['jaw']}, measure row y {o['nose']}, head x {o['head'][0]}..{o['head'][1]}, W {o['W']} px;"
+    for side in ('left','right'):
+        q=o[side]; s+=f" {side}: top y {q['top']}, run {q['runpx']} px = {q['run']:.3f} W, width (row y {q['half']}) {q['widthpx']} px = {q['width']:.3f} W;" if q and q['px'] else f" {side}: no wing;"
+    return s
+v1=Image.open('/tmp/k/thirteen/copy/v1.png').convert('RGB'); C=read(v1.crop((1193,516,1525,818)),True)
+print(line('the copy (cut)',C))
+print("   m2 on m366: W 209 px, jaw row y 174, nose row y 56; run 0.388 / 0.321 W; width 0.091 / 0.105 W.   x2 on m366: W 211 px, jaw rows y 135 / 144, nose row y 56; run 0.204 / 0.180 W; width 0.057 / 0.081 W.")
+for arg in sys.argv[1:]:
+    if arg=='copy': continue
+    nm,rest=arg.split('='); p,cam=rest.rsplit(':',1); im=Image.open(p).convert('RGB'); im=im.crop((130,300,570,700)) if cam=='close' else im.crop((480,280,800,560))
+    o=read(im,False); s=line(nm,o)
+    for side in ('left','right'):
+        q=o[side]; c=C[side]
+        if q and q['px']: rr=q['run']/c['run']; wr=q['width']/c['width']; s+=f" {side} over the copy's: run {rr:.2f} ({'in' if 0.85<=rr<=1.30 else 'OUT of'} 0.85 to 1.30), width {wr:.2f} ({'in' if 0.80<=wr<=1.25 else 'OUT of'} 0.80 to 1.25);"
+    print(s)

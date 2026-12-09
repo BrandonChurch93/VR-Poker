@@ -1,0 +1,4 @@
+f6 rough: 58 points moved (most 105.1 mm); to the coat's surface: least 42.8 mm before, 65.5 mm after (at 65 deg from his front); under 1 mm after 0, under 2 mm 0; nearer the coat than before 0; those nearer AND under 5 mm 0
+f6 film: 656 points moved (most 109.4 mm); to the coat's surface: least 1.4 mm before, 0.3 mm after (at 144 deg from his front); under 1 mm after 12, under 2 mm 20; nearer the coat than before 175; those nearer AND under 5 mm 16
+f7 rough: 58 points moved (most 105.6 mm); to the coat's surface: least 42.8 mm before, 65.0 mm after (at 65 deg from his front); under 1 mm after 0, under 2 mm 0; nearer the coat than before 1; those nearer AND under 5 mm 0
+f7 film: 560 points moved (most 109.7 mm); to the coat's surface: least 11.8 mm before, 11.8 mm after (at 134 deg from his front); under 1 mm after 0, under 2 mm 0; nearer the coat than before 101; those nearer AND under 5 mm 0

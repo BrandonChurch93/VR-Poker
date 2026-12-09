@@ -1,0 +1,39 @@
+# SCRATCH B4739 (3): two kinds beside the copy; the lot is drawn row by row (B4739 (5)); a lot that lays one kind in the
+# same cell in every row is drawn again (B4714 (5)). Cells as drawn, not scaled. The key goes to the lead alone.
+import json, os, secrets, sys
+from PIL import Image, ImageDraw, ImageFont
+D='/tmp/k/thirteen/face'; T='/tmp/k/thirteen/teeth'
+font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',13)
+v1=Image.open('/tmp/k/thirteen/copy/v1.png').convert('RGB')   # a copy in /tmp; the file under references/approved is not opened here
+KIND={'P':T+'/Up_{t}_{c}','Q':D+'/f7_{t}_{c}'}
+def cell(kind,tier,cam):
+    im=Image.open(KIND[kind].format(t=tier,c=cam)+f'/{tier}.still.png').convert('RGB')
+    return im.crop((130,300,570,700)) if cam=='close' else im.crop((480,280,800,560))
+def copy(cam):
+    if cam=='close': return v1.crop((1193,516,1525,818)).resize((440,400),Image.LANCZOS)
+    return v1.crop((1140,402,1578,786)).resize((320,280),Image.LANCZOS)
+ROWS=[('film','close'),('rough','close'),('film','seat'),('rough','seat')]
+keyp=D+'/sheet8_key.json'
+if os.path.exists(keyp): key=json.load(open(keyp))
+else:
+    rng=secrets.SystemRandom(); n=0
+    while True:
+        n+=1; key=[]
+        for _ in ROWS:
+            k=['P','Q']; rng.shuffle(k); key.append(k)
+        if not any(len({row[c] for row in key})==1 for c in range(2)): break
+    json.dump({'key':key,'lots drawn':n},open(keyp,'w')); key={'key':key}
+key=key['key']
+PAD,LAB,TOP=8,28,34
+hs=[400,400,280,280]; Wd=PAD+3*(440+PAD); Ht=TOP+sum(h+LAB+PAD for h in hs)
+Sh=Image.new('RGB',(Wd,Ht),(255,255,255)); d=ImageDraw.Draw(Sh)
+d.text((PAD,8),"Sheet sal_collar_b4739 (own size): Sal's collar beside the jaw. Left: a copy of the approved picture. Cells 1, 2: two kinds, order by lot for each row; cells as drawn, not scaled.",fill=(0,0,0),font=font)
+y=TOP
+for r,((tier,cam),h) in enumerate(zip(ROWS,hs)):
+    w=440 if cam=='close' else 320
+    names=["the copy, its head as wide as the cells'" if cam=='close' else 'the copy']+[f'row {r+1}, cell {i+1}'+(', close' if cam=='close' else ', from the seat') for i in range(2)]
+    ims=[copy(cam)]+[cell(k,tier,cam) for k in key[r]]
+    for i,(im,nm) in enumerate(zip(ims,names)):
+        x=PAD+i*(w+PAD); d.text((x,y+5),nm,fill=(0,0,0),font=font); Sh.paste(im,(x,y+LAB))
+    y+=h+LAB+PAD
+out=D+'/sheet_sal_collar_b4739.png'; Sh.save(out); print(Sh.size, os.path.getsize(out))

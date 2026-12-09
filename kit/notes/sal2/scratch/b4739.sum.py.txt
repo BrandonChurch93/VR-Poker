@@ -1,0 +1,15 @@
+# sum.py <name> ...: from <name>.13eyes.txt, a short line a tier: the gap px and the pale px by part, the pale px by eye, B4153's rows
+import re,sys
+for n in sys.argv[1:]:
+    t=open(f'/tmp/k/thirteen/face/{n}.13eyes.txt').read()
+    for tier in ('rough','film'):
+        def part(what):
+            m=re.search(rf'{tier}: the {what} px of the 13 eyes by part\n((?:\s+\d+ px at .*\n)+)',t); 
+            if not m: return f'{what}: none'
+            L=[re.match(r'\s+(\d+) px at\s+(\d+) eyes: (.*?)(?:,|;) ',l) for l in m.group(1).splitlines()]
+            return f"{what} {sum(int(x.group(1)) for x in L)} px = "+' + '.join(f"{x.group(1)} ({x.group(3).replace('sal_body ','').replace('sal_shirt ','')})" for x in L)
+        b=re.search(rf"{tier}: B4614's bars\n((?:   \S.*\n)+)",t).group(1).splitlines()
+        pale=[int(re.search(r'pale (\d+) px',l).group(1)) for l in b]; gap=[int(re.search(r'gap (\d+) px',l).group(1)) for l in b]
+        c=re.search(rf"{tier}: wings 2 islands.*\n((?:   \S.*\n)+)",t).group(1).splitlines()
+        cnt=[float(re.search(r'= ([\d.]+);',l).group(1)) for l in c]; rl=[float(re.search(r'run ([\d.]+) W left',l).group(1)) for l in c]; rr=[float(re.search(r', ([\d.]+) W right',l).group(1)) for l in c]
+        print(f"{n} {tier}: {part('gap')} | {part('pale')} | pale by eye {pale} (eyes with 0: {sum(1 for p in pale if p==0)}) | gap by eye sum {sum(gap)} | B4153: count most {max(cnt):.4f}, run left least {min(rl):.3f}, right least {min(rr):.3f}")

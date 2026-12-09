@@ -1,0 +1,5 @@
+#!/bin/bash
+# four.sh <name> <form file>: rough close, film close, rough seat, film seat; 10 s between two browser reads
+D=/tmp/k/thirteen/face; FJ="$(cat $2)"
+for t in rough:close: film:close: rough:seat:1 film:seat:1; do IFS=: read tier eye seat <<< "$t"; $D/one.sh $1_${tier}_${eye} $tier "$seat" "$FJ"; sleep 10; done
+echo "DONE $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/$1.four.log

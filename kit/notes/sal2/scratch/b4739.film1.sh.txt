@@ -1,0 +1,6 @@
+#!/bin/bash
+# film1.sh <name> <form file> <rough geom>: the film tier alone with OUTGEOM=1, then the 13-eyes scratch row (rough cloth from <rough geom>)
+D=/tmp/k/thirteen/face
+OUTGEOM=1 $D/one.sh $1_g_film film "" "$(cat $2)"; sleep 10
+/tmp/k/thirteen/wide/eyes.sh $D/$1.13eyes.txt $3 $D/$1_g_film/film.geom.json
+echo "ALL $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/film1.done

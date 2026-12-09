@@ -1,0 +1,9 @@
+#!/bin/bash
+# geom.sh <name> <form file> ...: rough close, then film close, each with OUTGEOM=1; then the 13-eyes scratch row with that cloth
+D=/tmp/k/thirteen/face
+while [ -n "$1" ]; do
+  for t in rough film; do OUTGEOM=1 $D/one.sh $1_g_$t $t "" "$(cat $2)"; sleep 10; done
+  /tmp/k/thirteen/wide/eyes.sh $D/$1.13eyes.txt $D/$1_g_rough/rough.geom.json $D/$1_g_film/film.geom.json
+  shift 2
+done
+echo "ALL $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/geom.done
