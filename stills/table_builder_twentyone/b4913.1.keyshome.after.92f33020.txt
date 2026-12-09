@@ -1,0 +1,16 @@
+HEAD 92f33020b38d7869a0dc3ec5c5225d3f000c596f changes 2
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.letgorule.test.ts
+START 4:59:37 AM
+ ✓ |unit| tests/table.letgorule.test.ts (5 tests) 439ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  1.34s (transform 590ms, setup 0ms, import 723ms, tests 439ms, environment 0ms)
+END 4:59:39 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.refusedkeys.test.ts
+START 4:59:39 AM
+ ✓ |nights| tests/table.refusedkeys.test.ts (3 tests) 2315ms
+     ✓ no tick over 2.0 ms in the 200 ticks after a button-up with the keys, the game refusing them: the least of three reads' worst ticks, each tick less what the thread stood waiting for a processor, on four seeds and two places; the keys lie at their home at the end  2224ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Duration  3.24s (transform 597ms, setup 0ms, import 723ms, tests 2.31s, environment 0ms)
+END 4:59:44 AM

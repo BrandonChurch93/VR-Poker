@@ -1,0 +1,31 @@
+HEAD 92f33020b38d7869a0dc3ec5c5225d3f000c596f changes 0
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.letgorule.test.ts
+START 4:58:12 AM
+ ❯ |unit| tests/table.letgorule.test.ts (4 tests | 2 failed) 511ms
+     × the keys let go with no speed where the hands' row lets them go: they go home, and the result names the rule and the die that stands within their circle; the table itself says the same 329ms
+     ✓ the keys let go there at the hands' speed: the result names the rule that sends them home 60ms
+     ✓ the keys let go with no speed 5 mm over the place the call answers lie there, and no rule is named 45ms
+     × the keys lying past the player's line and refused by the game go home, and the rule named is the game's refusal 72ms
+ FAIL  |unit| tests/table.letgorule.test.ts > the let-go's result names the rule that sends a thing home (the lead's B1865, 2) > the keys let go with no speed where the hands' row lets them go: they go home, and the result names the rule and the die that stands within their circle; the table itself says the same
+AssertionError: ahead: at their home, metres: expected 0.025024188298524257 to be less than 0.001
+ ❯ tests/table.letgorule.test.ts:88:102
+ FAIL  |unit| tests/table.letgorule.test.ts > the let-go's result names the rule that sends a thing home (the lead's B1865, 2) > the keys lying past the player's line and refused by the game go home, and the rule named is the game's refusal
+AssertionError: at their home, metres: expected 0.025024188298524257 to be less than 0.001
+ ❯ tests/table.letgorule.test.ts:135:55
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Duration  1.54s (transform 688ms, setup 0ms, import 844ms, tests 511ms, environment 0ms)
+END 4:58:14 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.refusedkeys.test.ts
+START 4:58:14 AM
+ ❯ |nights| tests/table.refusedkeys.test.ts (3 tests | 1 failed) 2231ms
+     × no tick over 2.0 ms in the 200 ticks after a button-up with the keys, the game refusing them: the least of three reads' worst ticks, each tick less what the thread stood waiting for a processor, on four seeds and two places; the keys lie at their home at the end 2143ms
+     ✓ every read says its ticks with the processor's waiting taken off: no worse than by the clock on the wall, the waiting no less than 0 (B2659, 2) 71ms
+     ✓ a thing moved so that the three sums of before are the same to the last bit: the word for where everything lies is another (B2029, 3) 15ms
+ FAIL  |nights| tests/table.refusedkeys.test.ts > the refused keys' way home (letgo.ts, stepLetGoRest; the lead's B1972, 4) > no tick over 2.0 ms in the 200 ticks after a button-up with the keys, the game refusing them: the least of three reads' worst ticks, each tick less what the thread stood waiting for a processor, on four seeds and two places; the keys lie at their home at the end
+AssertionError: the keys lie at their home at the end of every read: expected [ …(24) ] to deeply equal []
+ ❯ tests/table.refusedkeys.test.ts:217:76
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Duration  3.14s (transform 593ms, setup 0ms, import 723ms, tests 2.23s, environment 0ms)
+END 4:58:18 AM

@@ -1,0 +1,238 @@
+HEAD 2c524364a8898ad099ea2fb4810d7720bc7c7399 changes 3
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.takeoff.test.ts
+START 5:00:21 AM
+ ✓ |unit| tests/table.takeoff.test.ts (71 tests) 10102ms
+     ✓ let go by a hand over each of the 17 items Sal has touched (the keys, the glass, the roll, the house card): at rest it is clear of every standing thing by the let-go's 2 mm; where it is still on the item at the lift it falls and is on no way  1846ms
+     ✓ put in the air over each of the 17 items Sal has touched with no let-go rule (the keys, a roll, the lighter): what is still on the item at the lift falls from it, on no way, and rests on what is under it  1460ms
+ Test Files  1 passed (1)
+      Tests  71 passed (71)
+   Duration  11.10s (transform 646ms, setup 0ms, import 820ms, tests 10.10s, environment 0ms)
+END 5:00:33 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.serve.promises.test.ts
+START 5:00:33 AM
+ ❯ |unit| tests/table.serve.promises.test.ts (140 tests | 4 failed) 2170ms
+     ✓ has things on the felt to keep clear of 2ms
+     ✓ lighter: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 7ms
+     ✓ whiskey_bottle: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ glass: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ beer: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ dice: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 7ms
+     ✓ peanuts: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+     ✓ darts: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 7ms
+     ✓ ball: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ quarters: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ camera: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+     ✓ boombox: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 8ms
+     ✓ hairspray: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 8ms
+     ✓ flare: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ firecrackers: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ bottle_rocket: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ extinguisher: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ clippers: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ tonic: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ lighter: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ whiskey_bottle: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ glass: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ beer: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ dice: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ peanuts: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ darts: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ ball: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ quarters: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ camera: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ boombox: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ hairspray: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ flare: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ firecrackers: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ bottle_rocket: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ extinguisher: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ clippers: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ tonic: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ lighter: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ whiskey_bottle: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ glass: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ beer: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ dice: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ peanuts: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ darts: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ ball: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ quarters: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ camera: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ boombox: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 0ms
+     ✓ hairspray: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ flare: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ firecrackers: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ bottle_rocket: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ extinguisher: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ clippers: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ tonic: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ has things on the felt to keep clear of 0ms
+     ✓ lighter: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ whiskey_bottle: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ glass: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ beer: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ dice: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+     ✓ peanuts: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ darts: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 5ms
+     ✓ ball: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ quarters: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ camera: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ boombox: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 0ms
+     ✓ hairspray: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ flare: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ firecrackers: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ bottle_rocket: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ extinguisher: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+     ✓ clippers: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ tonic: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ lighter: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ whiskey_bottle: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ glass: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ beer: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ dice: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ peanuts: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ darts: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ ball: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ quarters: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ camera: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ boombox: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ hairspray: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ flare: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ firecrackers: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ bottle_rocket: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ extinguisher: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ clippers: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ tonic: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ lighter: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ whiskey_bottle: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ glass: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ beer: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ dice: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ peanuts: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ darts: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ ball: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ quarters: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ camera: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ boombox: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 0ms
+     ✓ hairspray: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ flare: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ firecrackers: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ bottle_rocket: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ extinguisher: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ clippers: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ tonic: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ is the reach Sal's scene measured on his seated skeleton (ruling B368) 0ms
+     × his right hand carries what lands on the player's left: with every place on the player's right taken, each order of the menu lands on the left, from his right side 79ms
+     ✓ a place whose come-down his palm does not reach is not taken: with a shorter arm the search lands a thing nearer him or sends it by the floor 54ms
+     ✓ lighter: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 41ms
+     ✓ whiskey_bottle: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 54ms
+     ✓ glass: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 62ms
+     ✓ beer: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 59ms
+     ✓ dice: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 71ms
+     ✓ peanuts: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 53ms
+     ✓ darts: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 105ms
+     ✓ ball: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 55ms
+     ✓ quarters: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 53ms
+     ✓ camera: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 35ms
+     ✓ boombox: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 3ms
+     ✓ hairspray: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 51ms
+     ✓ flare: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 36ms
+     ✓ firecrackers: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 35ms
+     ✓ bottle_rocket: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 37ms
+     ✓ extinguisher: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 62ms
+     ✓ clippers: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 41ms
+     ✓ tonic: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 37ms
+     ✓ the orders of several things are the dice and the darts, and they are set down more than 5 mm apart 0ms
+     ✓ dice with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 27ms
+     ✓ dice with 1 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 18ms
+     ✓ dice with 2 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 18ms
+     ✓ dice with 3 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 19ms
+     × darts with 0 of its places taken: no two of them as they are drawn are nearer than 1 mm on any tick from the tick they are made to rest, and at rest they are loose, 1 mm or more apart as drawn, the first and the third in one turn and the second half a turn from them 466ms
+     × darts with 1 of its places taken: no two of them as they are drawn are nearer than 1 mm on any tick from the tick they are made to rest, and at rest they are loose, 1 mm or more apart as drawn, the first and the third in one turn and the second half a turn from them 401ms
+     × darts with 2 of its places taken: no two of them as they are drawn are nearer than 1 mm on any tick from the tick they are made to rest, and at rest they are loose, 1 mm or more apart as drawn, the first and the third in one turn and the second half a turn from them 5ms
+     ✓ a felt with room left only under a resting hand: the search does not land a die there, and sends it by the floor 22ms
+ FAIL  |unit| tests/table.serve.promises.test.ts > Sal's reach > his right hand carries what lands on the player's left: with every place on the player's right taken, each order of the menu lands on the left, from his right side
+AssertionError: expected 8 to be 9 // Object.is equality
+ ❯ tests/table.serve.promises.test.ts:202:20
+ FAIL  |unit| tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > darts with 0 of its places taken: no two of them as they are drawn are nearer than 1 mm on any tick from the tick they are made to rest, and at rest they are loose, 1 mm or more apart as drawn, the first and the third in one turn and the second half a turn from them
+ FAIL  |unit| tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > darts with 1 of its places taken: no two of them as they are drawn are nearer than 1 mm on any tick from the tick they are made to rest, and at rest they are loose, 1 mm or more apart as drawn, the first and the third in one turn and the second half a turn from them
+AssertionError: bought.1.2 after 0, half a turn from the first: expected +0 to be close to 1, received difference is 1, but expected 5e-10
+ ❯ tests/table.serve.promises.test.ts:444:126
+ FAIL  |unit| tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > darts with 2 of its places taken: no two of them as they are drawn are nearer than 1 mm on any tick from the tick they are made to rest, and at rest they are loose, 1 mm or more apart as drawn, the first and the third in one turn and the second half a turn from them
+AssertionError: expected 'floor' to be 'felt' // Object.is equality
+ ❯ tests/table.serve.promises.test.ts:406:22
+ Test Files  1 failed (1)
+      Tests  4 failed | 136 passed (140)
+   Duration  5.36s (transform 1.99s, setup 0ms, import 3.02s, tests 2.17s, environment 0ms)
+END 5:00:39 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.dartflights.test.ts
+START 5:00:39 AM
+ ✓ |unit| tests/table.dartflights.test.ts (3 tests) 7ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Duration  1.25s (transform 640ms, setup 0ms, import 1.06s, tests 7ms, environment 0ms)
+END 5:00:41 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.serve.places.test.ts
+START 5:00:41 AM
+ ✓ |unit| tests/table.serve.places.test.ts (56 tests) 8991ms
+     ✓ lighter: the list in the file is the list its maker makes now  2057ms
+     ✓ glass: the list in the file is the list its maker makes now  336ms
+     ✓ beer: the list in the file is the list its maker makes now  405ms
+     ✓ dice: the list in the file is the list its maker makes now  1319ms
+     ✓ darts: the list in the file is the list its maker makes now  427ms
+     ✓ ball: the list in the file is the list its maker makes now  392ms
+     ✓ quarters: the list in the file is the list its maker makes now  377ms
+     ✓ hairspray: the list in the file is the list its maker makes now  407ms
+     ✓ flare: the list in the file is the list its maker makes now  478ms
+     ✓ clippers: the list in the file is the list its maker makes now  355ms
+     ✓ tonic: the list in the file is the list its maker makes now  794ms
+ Test Files  1 passed (1)
+      Tests  56 passed (56)
+   Duration  10.01s (transform 671ms, setup 0ms, import 851ms, tests 8.99s, environment 0ms)
+END 5:00:52 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.cards.test.ts
+START 5:00:52 AM
+ ✓ |unit| tests/table.cards.test.ts (16 tests) 20093ms
+     ✓ 1,000 scripted deals leave exactly 52 cards in the game  19546ms
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Duration  21.03s (transform 634ms, setup 0ms, import 765ms, tests 20.09s, environment 0ms)
+END 5:01:14 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.dynamics.test.ts
+START 5:01:14 AM
+ ✓ |unit| tests/table.dynamics.test.ts (9 tests) 37645ms
+     ✓ [film] 5-hand lifecycle (ante -> deal -> draw -> bet/raise/fold -> showdown -> pot pull -> reset): cards, stacks, bills, and mesh stability  4565ms
+     ✓ [film] whiskey glasses & liquid meshes (Sal, Donnie, Vince, You): seating, upright leveling, spill/empty/visibility, and disposal  2594ms
+     ✓ [film] GLB-backed whiskey glass & liquid renderOrder/baseLift and disposal  2518ms
+     ✓ [film] two-run bit-exact determinism across a 5-hand sequence  6806ms
+     ✓ [rough] 5-hand lifecycle (ante -> deal -> draw -> bet/raise/fold -> showdown -> pot pull -> reset): cards, stacks, bills, and mesh stability  1702ms
+     ✓ [rough] whiskey glasses & liquid meshes (Sal, Donnie, Vince, You): seating, upright leveling, spill/empty/visibility, and disposal  508ms
+     ✓ [rough] GLB-backed whiskey glass & liquid renderOrder/baseLift and disposal  510ms
+     ✓ [rough] two-run bit-exact determinism across a 5-hand sequence  2568ms
+     ✓ real engine 5-hand night (`startNight`, seed 2): zero transform/seating/rail/mesh anomalies on film & rough  15873ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Duration  40.40s (transform 2.04s, setup 0ms, import 2.58s, tests 37.64s, environment 0ms)
+END 5:01:55 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.slideback.test.ts
+START 5:01:55 AM
+ ✓ |unit| tests/table.slideback.test.ts (12 tests) 2497ms
+     ✓ on the table as it is laid: a stack, a card and the keys of the player's past his line, asked back to three places before his seat: 21 of 21 arrive, nothing else moved over 0.5 mm, 2 mm clear on every tick, no step over 50 mm (B1396 4)  2108ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Duration  3.45s (transform 629ms, setup 0ms, import 764ms, tests 2.50s, environment 0ms)
+END 5:02:00 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.layout.test.ts
+START 5:02:00 AM
+ ✓ |unit| tests/table.layout.test.ts (11 tests) 112ms
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Duration  1.04s (transform 611ms, setup 0ms, import 754ms, tests 112ms, environment 0ms)
+END 5:02:02 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/shop.things3d.test.ts
+START 5:02:02 AM
+ ✓ |unit| tests/shop.things3d.test.ts (11 tests) 260ms
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Duration  1.09s (transform 480ms, setup 0ms, import 634ms, tests 260ms, environment 0ms)
+END 5:02:04 AM

@@ -1,0 +1,52 @@
+# The lead's B4913 (1): tests/table.letgorule.test.ts and tests/table.refusedkeys.test.ts read the keys' home from
+# layout.ts (placeOf("keys")), in ONE TEST commit that names the mover, with one row still pinning the number.
+# python3 /home/user/probes/keyshome.patch.py   (in the repo's root, on 92f33020)
+p = 'tests/table.letgorule.test.ts'
+s = open(p).read()
+a = 'import { HAND, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, freePlaceNear, halfOf, restOfLetGo, system, thingById } from "../src/scenes/table";\n'
+b = 'import { HAND, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, freePlaceNear, halfOf, placeOf, restOfLetGo, system, thingById } from "../src/scenes/table";\n'
+assert s.count(a) == 1; s = s.replace(a, b)
+a = 'const HOME: [number, number] = [-0.39, 0.2];\n'
+b = '''/**
+ * The keys' home, read from the layout (layout.ts, PLACES, "keys"; the lead's B4913 (1), Dec 9, 2026). Until
+ * then it stood here as the number (-0.39, 0.2), and two rows of this file went red when the trial hunk
+ * 277d3d1c moved the keys to (-0.4135, 0.2086) (25.02 mm). THE MOVER IS 277d3d1c. The number itself is held by
+ * one row of this file ("the keys' home is the layout's ..."): who moves the keys again moves that number, by name.
+ */
+const KEYS_AT = placeOf("keys").parts[0]!.at;
+const HOME: [number, number] = [KEYS_AT[0], KEYS_AT[1]];
+/** The keys' home as the number itself (the mover: 277d3d1c, from (-0.39, 0.2)). */
+const HOME_PINNED: [number, number] = [-0.4135, 0.2086];
+'''
+assert s.count(a) == 1; s = s.replace(a, b)
+a = '''  it("the keys lying past the player's line and refused by the game go home, and the rule named is the game's refusal", () => {'''
+b = '''  it("the keys' home is the layout's, and the layout's is (-0.4135, 0.2086): the number itself, moved there from (-0.39, 0.2) by 277d3d1c; the keys lie there as the table is made", () => {
+    expect(HOME, "the keys' home in layout.ts (PLACES, keys, its one part), metres").toEqual(HOME_PINNED);
+    expect(placeOf("keys").at, "the keys' place in layout.ts, metres").toEqual(HOME_PINNED);
+    const n = setUp();
+    const keys = thingById(n.things, "keys")!;
+    console.log(`MEASURED the keys' home: layout.ts (${HOME[0]}, ${HOME[1]}); the keys as the table is made and the hand dealt lie ${(fromHome(keys) * 1000).toFixed(6)} mm from it, ${keys.where}`);
+    expect(keys.where, "the keys as the table is made").toBe("table");
+    expect(fromHome(keys), "the keys as the table is made, from their home, metres").toBeLessThan(1e-9);
+  });
+''' + a
+assert s.count(a) == 1; s = s.replace(a, b)
+open(p, 'w').write(s)
+
+p = 'tests/table.refusedkeys.test.ts'
+s = open(p).read()
+a = 'import { HAND, LET_GO, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, freePlaceNear, halfOf, hasKind, homeOf, letGoStampOf, sendRefusedHome, system, thingById } from "../src/scenes/table";\n'
+b = 'import { HAND, LET_GO, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, freePlaceNear, halfOf, hasKind, homeOf, letGoStampOf, placeOf, sendRefusedHome, system, thingById } from "../src/scenes/table";\n'
+assert s.count(a) == 1; s = s.replace(a, b)
+a = '/** The keys\' own home (layout.ts). */\nconst HOME: [number, number] = [-0.39, 0.2];\n'
+b = '''/**
+ * The keys' own home, read from layout.ts (PLACES, "keys"; the lead's B4913 (1), Dec 9, 2026). Until then it
+ * stood here as the number (-0.39, 0.2), and this file's first row went red when the trial hunk 277d3d1c moved
+ * the keys to (-0.4135, 0.2086). THE MOVER IS 277d3d1c. The number itself is held by one row of
+ * tests/table.letgorule.test.ts ("the keys' home is the layout's ...").
+ */
+const KEYS_AT = placeOf("keys").parts[0]!.at;
+const HOME: [number, number] = [KEYS_AT[0], KEYS_AT[1]];
+'''
+assert s.count(a) == 1; s = s.replace(a, b)
+open(p, 'w').write(s)

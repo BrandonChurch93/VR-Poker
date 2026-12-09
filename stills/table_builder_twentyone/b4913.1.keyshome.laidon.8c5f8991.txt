@@ -1,0 +1,24 @@
+HEAD 8c5f8991e7ac47bacc568987056b33e36c912a5c changes 2
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.letgorule.test.ts
+START 4:58:47 AM
+ ❯ |unit| tests/table.letgorule.test.ts (5 tests | 1 failed) 455ms
+     ✓ the keys let go with no speed where the hands' row lets them go: they go home, and the result names the rule and the die that stands within their circle; the table itself says the same 298ms
+     ✓ the keys let go there at the hands' speed: the result names the rule that sends them home 63ms
+     ✓ the keys let go with no speed 5 mm over the place the call answers lie there, and no rule is named 47ms
+     × the keys' home is the layout's, and the layout's is (-0.4135, 0.2086): the number itself, moved there from (-0.39, 0.2) by 277d3d1c; the keys lie there as the table is made 13ms
+     ✓ the keys lying past the player's line and refused by the game go home, and the rule named is the game's refusal 32ms
+ FAIL  |unit| tests/table.letgorule.test.ts > the let-go's result names the rule that sends a thing home (the lead's B1865, 2) > the keys' home is the layout's, and the layout's is (-0.4135, 0.2086): the number itself, moved there from (-0.39, 0.2) by 277d3d1c; the keys lie there as the table is made
+AssertionError: the keys' home in layout.ts (PLACES, keys, its one part), metres: expected [ -0.39, 0.2 ] to deeply equal [ -0.4135, 0.2086 ]
+ ❯ tests/table.letgorule.test.ts:131:86
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Duration  1.40s (transform 631ms, setup 0ms, import 781ms, tests 455ms, environment 0ms)
+END 4:58:49 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.refusedkeys.test.ts
+START 4:58:49 AM
+ ✓ |nights| tests/table.refusedkeys.test.ts (3 tests) 2308ms
+     ✓ no tick over 2.0 ms in the 200 ticks after a button-up with the keys, the game refusing them: the least of three reads' worst ticks, each tick less what the thread stood waiting for a processor, on four seeds and two places; the keys lie at their home at the end  2219ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Duration  3.25s (transform 627ms, setup 0ms, import 771ms, tests 2.31s, environment 0ms)
+END 4:58:53 AM
