@@ -1,0 +1,10 @@
+trial t40a and five more settings of the same lever: PRINTS alone, no draw (B5170 (2), bars T1 to T6 in NOT_MET.md).
+By trial_t40_corner_jaw_open_taken_back.py on the standing film ecafd11e, BASE e5d84f06, STEP e4ee031d, 13 named points
+(the points of the 8 skin triangles the second mouth names at tick 40's px), between 10:27 and 10:30 AM MT, Dec 9. Scratch, not placed.
+whole reach k | rows | tick40: named points from BASE most mm (in -> out), faces over 90 | widest speech most mm | laugh's peak: most mm, rows over 1 mm, faces turned over 90 against standing | hold: faces over 90
+2 6 1 | 359 | 0.618 -> 0.0, 3 | 0.0 | 5.117, 229, 30 | 34 | out 2bb273a4
+2 12 1 | 480 | 0.618 -> 0.0, 3 | 0.0 | 5.117, 272, 33 | 35 | out a64437f7
+2 6 0.25 | 359 | 0.618 -> 0.463, 0 | 0.0 | 1.279, 34, 1 | 1 | out fd8cd3f9
+2 6 0.5 | 359 | 0.618 -> 0.309, 0 | 0.0 | 2.558, 123, 4 | 5 | out 8f571e68
+4 20 1 | 509 | 0.618 -> 0.0, 3 | 0.0 | 5.117, 315, 35 | 36 | out 16e1d8da
+6 30 1 | 575 | 0.618 -> 0.0, 3 | 0.0 | 5.117, 331, 39 | 41 | out f6f89fd9
