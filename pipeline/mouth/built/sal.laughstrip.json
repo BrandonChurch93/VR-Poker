@@ -13,7 +13,7 @@
  },
  "tiers": {
   "film": {
-   "sha256": "120129b402d5b89f1dbf34081126acfec8a47c426d7241ff1ff9c0257054727c",
+   "sha256": "c2a9f322b8ac7ce1c2478b91fdd9c9ec1f057b9e57a435445fb48ab043d70171",
    "weights": {
     "eyeLookDownLeft": 0.038,
     "eyeLookInLeft": 0.034,
@@ -43,27 +43,27 @@
     "level": {
      "degreesOverLevel": 0.0,
      "upperColumns": 140,
-     "stripColumns": 72,
-     "widthShare": 0.514,
-     "greatestMm": 2.84,
+     "stripColumns": 48,
+     "widthShare": 0.343,
+     "greatestMm": 2.51,
      "upperGreatestMm": 10.88,
-     "greatestShare": 0.261,
-     "medianShare": 0.203
+     "greatestShare": 0.231,
+     "medianShare": 0.181
     },
     "seat": {
      "degreesOverLevel": 0.44,
      "upperColumns": 140,
-     "stripColumns": 76,
-     "widthShare": 0.543,
-     "greatestMm": 3.02,
+     "stripColumns": 66,
+     "widthShare": 0.471,
+     "greatestMm": 2.68,
      "upperGreatestMm": 10.58,
-     "greatestShare": 0.285,
-     "medianShare": 0.235
+     "greatestShare": 0.253,
+     "medianShare": 0.188
     }
    }
   },
   "rough": {
-   "sha256": "a25104b6fcfe7a826bdc047ff6287a7fc4734a2a17c868cae6f0a95b5677bf8e",
+   "sha256": "564f87070b9e1fb709807b7bfb80d1341cff3790fdcda18f8f2e77a520156273",
    "weights": {
     "eyeLookDownLeft": 0.038,
     "eyeLookInLeft": 0.034,
