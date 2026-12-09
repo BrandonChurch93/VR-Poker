@@ -1,0 +1,63 @@
+{
+ "what": "The px every read of the folds' way uses (base, null, probe, trial): seed 1987, frame 833, view eyes, preset hand.whole, 2720 x 1530. box = the cut read; axis = from the hem up the arm; body = the hem's line (copies) or the body's outline given by hand (ours). Ruling B5168 (2).",
+ "still": "node pipeline/look/bench/hands_tools/still_long.mjs --view eyes --preset hand.whole --seed 1987 --ticks 1700 --frame 833 --tier <rough|film> --format 2720x1530 --out <file>",
+ "rows": [
+  {
+   "label": "copy H3",
+   "picture": "a /tmp copy of the approved H3",
+   "box": "150,950,520,1536",
+   "axis": "335,1130,335,1500",
+   "body": "160,1118,500,1118"
+  },
+  {
+   "label": "copy H4",
+   "picture": "a /tmp copy of the approved H4",
+   "box": "778,897,1137,1536",
+   "axis": "960,1090,960,1500",
+   "body": "790,1062,1120,1062"
+  },
+  {
+   "label": "copy H5, right sleeve",
+   "picture": "a /tmp copy of the approved H5",
+   "box": "2150,1150,2720,1530",
+   "axis": "2230,1345,2700,1385",
+   "body": "2222,1200,2185,1490"
+  },
+  {
+   "label": "copy H5, left sleeve (half off the picture; W set 280)",
+   "picture": "a /tmp copy of the approved H5",
+   "box": "0,1150,560,1530",
+   "axis": "330,1400,60,1520",
+   "body": "305,1285,400,1470",
+   "W_px_given": 280
+  },
+  {
+   "label": "ours, joined line, rough, right",
+   "picture": "our still, rough",
+   "box": "1380,1000,2000,1530",
+   "axis": "1590,1175,1680,1500",
+   "body": "poly:1500,1192;1678,1138;1716,1192;1756,1294;1850,1372;1915,1525;1588,1525;1585,1440;1545,1330"
+  },
+  {
+   "label": "ours, joined line, rough, left",
+   "picture": "our still, rough",
+   "box": "700,690,1380,1530",
+   "axis": "1250,800,1050,1200",
+   "body": "poly:1168,808;1258,854;1186,1000;1045,1250;945,1250;945,1160;825,1145;1000,960"
+  },
+  {
+   "label": "ours, joined line, film, right",
+   "picture": "our still, film",
+   "box": "1380,1000,2000,1530",
+   "axis": "1590,1175,1680,1500",
+   "body": "poly:1500,1192;1678,1138;1716,1192;1756,1294;1850,1372;1915,1525;1588,1525;1585,1440;1545,1330"
+  },
+  {
+   "label": "ours, joined line, film, left",
+   "picture": "our still, film",
+   "box": "700,690,1380,1530",
+   "axis": "1250,800,1050,1200",
+   "body": "poly:1168,808;1258,854;1186,1000;1045,1250;945,1250;945,1160;825,1145;1000,960"
+  }
+ ]
+}

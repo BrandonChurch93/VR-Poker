@@ -1,0 +1,63 @@
+"""The way of the folds on a sleeve's body in a picture, by the second reader's rule on sheet m424 (rule (g)):
+  on the body 0.15 W in from its outline, the folds' light and shade = luma smoothed at W/50 less luma smoothed at W/7,
+  over the latter; its rms in %; the main way of its bands, in degrees off the arm's axis (from the sums of its slopes);
+  the share of its change that lies along the arm (1 = all folds across the arm, 0 = all along it).
+  Mine, beside the reader's: 'narrow share' = the rms of (luma at W/50 less luma at W/20) over the rms of the whole.
+  python3 fold_way.py "FILE|name|x0,y0,x1,y1|ax,ay,bx,by|hx0,hy0,hx1,hy1[|debug.png[|W]]" ...
+  box: the cut read; a to b: the arm's axis, from the hem up the arm (picture's px); h: the hem's line (the body is
+  the cloth on b's side of it). The cloth is the joined piece of denim-coloured px that holds the middle of a to b.
+  In place of the hem's line: poly:x,y;x,y;... = the body's outline given by hand (where the cloth's colour is weak).
+  W: the middle value of the cloth's reach across the axis. Smoothing: Gaussian, counted on the cloth's px only."""
+import sys, numpy as np
+from PIL import Image
+from scipy import ndimage
+def read(arg):
+    f, name, box, ax, hem = arg.split('|')[:5]; dbg = (arg.split('|') + ['', ''])[5]; Wgiven = (arg.split('|') + ['', '', ''])[6]
+    x0, y0, x1, y1 = [int(v) for v in box.split(',')]; A = np.array([float(v) for v in ax.split(',')])
+    p = np.asarray(Image.open(f).convert('RGB')).astype(float)[y0:y1, x0:x1]; r, g, b = p[..., 0], p[..., 1], p[..., 2]
+    lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    a = A[:2] - (x0, y0); bb = A[2:] - (x0, y0); d = (bb - a) / np.linalg.norm(bb - a); n = np.array([-d[1], d[0]])
+    yy, xx = np.mgrid[0:p.shape[0], 0:p.shape[1]]
+    if hem.startswith('poly:'):
+        from PIL import ImageDraw
+        pts = [(float(q.split(',')[0]) - x0, float(q.split(',')[1]) - y0) for q in hem[5:].split(';')]
+        im = Image.new('L', (p.shape[1], p.shape[0]), 0); ImageDraw.Draw(im).polygon(pts, fill=1); body = np.asarray(im).astype(bool)
+    else:
+        Hm = np.array([float(v) for v in hem.split(',')])
+        den = (b - r > 2 + 0.06 * (r + g + b) / 3) & (b >= g - 4)
+        den = ndimage.binary_opening(den, iterations=2); den = ndimage.binary_closing(den, iterations=3); den = ndimage.binary_fill_holes(den)
+        h0 = Hm[:2] - (x0, y0); hd = (Hm[2:] - Hm[:2]) / np.linalg.norm(Hm[2:] - Hm[:2]); hn = np.array([-hd[1], hd[0]])
+        if hn @ d < 0: hn = -hn
+        side = (xx - h0[0]) * hn[0] + (yy - h0[1]) * hn[1]
+        body = den & (side > 0)
+        lab, k = ndimage.label(body); mid = (a + bb) / 2; seed = lab[int(mid[1]), int(mid[0])]
+        if seed == 0: raise SystemExit(name + ': the middle of the axis is not on denim')
+        body = lab == seed
+    s = (xx - a[0]) * d[0] + (yy - a[1]) * d[1]; t = (xx - a[0]) * n[0] + (yy - a[1]) * n[1]
+    reach = [np.ptp(t[body & (np.abs(s - v) < 1.0)]) for v in np.arange(s[body].min() + 5, s[body].max() - 5, 4.0) if (body & (np.abs(s - v) < 1.0)).sum() > 3]
+    W = float(Wgiven) if Wgiven else float(np.median(reach))
+    m = body.astype(float)
+    sm = lambda sig: ndimage.gaussian_filter(lum * m, sig) / np.maximum(ndimage.gaussian_filter(m, sig), 1e-6)
+    wide = sm(W / 7); fold = (sm(W / 50) - wide) / np.maximum(wide, 1e-6)
+    inner = ndimage.distance_transform_edt(body) >= 0.15 * W
+    fine = (sm(W / 50) - sm(W / 20)) / np.maximum(wide, 1e-6)   # the part of the folds' light and shade narrower than W/20
+    narrow = float(np.sqrt((fine[inner] ** 2).mean()) / np.sqrt((fold[inner] ** 2).mean()))
+    gy, gx = np.gradient(fold); gx, gy = gx[inner], gy[inner]
+    jxx, jxy, jyy = (gx * gx).sum(), (gx * gy).sum(), (gy * gy).sum()
+    th = 0.5 * np.arctan2(2 * jxy, jxx - jyy)            # the way of the strongest slope
+    band = np.array([-np.sin(th), np.cos(th)])           # the bands run across it
+    way = np.degrees(np.arccos(min(1.0, abs(band @ d))))
+    along = ((gx * d[0] + gy * d[1]) ** 2).sum() / (jxx + jyy)
+    coh = np.hypot(jxx - jyy, 2 * jxy) / (jxx + jyy)
+    if dbg:
+        o = p.copy(); edge = body & ~ndimage.binary_erosion(body); o[edge] = (255, 255, 0); o[inner & ~ndimage.binary_erosion(inner)] = (255, 0, 255)
+        v = np.clip(128 + fold * 600, 0, 255); o2 = np.dstack([v, v, v]); o2[~inner] = p[~inner] * 0.4
+        Image.fromarray(np.hstack([o, o2]).astype(np.uint8)).save(dbg)
+    cut = p.copy(); cut[~ndimage.binary_erosion(body, iterations=5)] = 0
+    v = np.clip(128 + fold * 600, 0, 255); fmap = np.dstack([v, v, v]); fmap[~inner] = 0
+    return dict(cut=cut.astype(np.uint8), fmap=fmap.astype(np.uint8), d=d,
+                name=name, W=W, n=int(inner.sum()), way=way, rms=100 * float(np.sqrt((fold[inner] ** 2).mean())), along=float(along), coh=float(coh), narrow=narrow)
+if __name__ == '__main__':
+    for arg in [a for a in sys.argv[1:] if '|' in a]:
+        r = read(arg)
+        print('%s: W %.0f px, %d px read; folds %.1f deg off the arm, light and shade %.1f %% rms, share along the arm %.2f, how much one way %.2f, narrow share %.2f' % (r['name'], r['W'], r['n'], r['way'], r['rms'], r['along'], r['coh'], r['narrow']))
