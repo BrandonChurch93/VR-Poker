@@ -166,6 +166,15 @@ WATCH_CENTER_B = np.array([0.0, -0.0125, 0.0185], dtype=np.float64)
 # The hem's edge over the sleeve in the cloth's colour sheet (ruling B2522, 4: "along the seam a rope of even beads
 # with a dark gap line under it that the copy does not have"). tests/hands.cuff-hem-edge.test.ts holds what they give.
 HEM_RIM_EVEN = 0.20      # the pale rim on the hem's edge: the same along the whole seam
+# THE HEM'S TRIAL (rulings B5144 (4), B5234): a pale lip on the hem's last rows before its edge, in the colour picture
+# alone. It comes in over HEM_LIP_RAMP of v from HEM_LIP_FROM, stays to HEM_LIP_TO and stops there (the shade under
+# the hem begins at HEM_SHADE_V); the cloth goes HEM_LIP_MIX of the way to the frayed cotton's colour.
+HEM_LIP_MIX = {"film": 0.315, "rough": 0.30}
+HEM_LIP_FROM = {"film": 0.1882, "rough": 0.1892}
+HEM_LIP_RAMP = 0.0030
+HEM_LIP_TO = 0.1960
+HEM_LIP_FALL = 0.0030     # over this much of v before HEM_LIP_TO the lip falls again, as the copies' rim does toward its edge,
+HEM_LIP_END = 0.45        # to this share of itself at HEM_LIP_TO
 HEM_SHADE_V = 0.1968     # the darkest line of the shade under the hem, the sheet's v: at the foot of the hem's step, on
                          # the sleeve's first strip under it (v 0.196 to 0.204), not on the step's face (v 0.192 to 0.196)
 HEM_SHADE_W_UP = 0.0012  # how fast it dies toward the face (a half width, v)
@@ -672,6 +681,11 @@ def generate_textures(level):
     )
     fray_mask = np.clip(fray_mask * 0.44, 0.0, 0.48)[..., None]
     denim_lin = denim_lin * (1.0 - fray_mask) + fray_col[None, None, :] * fray_mask
+    if level in HEM_LIP_MIX:
+        hem_lip = np.clip((vv - HEM_LIP_FROM[level]) / HEM_LIP_RAMP, 0.0, 1.0) * np.where(vv <= HEM_LIP_TO, 1.0, 0.0)
+        hem_lip = hem_lip * (1.0 - (1.0 - HEM_LIP_END) * np.clip((vv - (HEM_LIP_TO - HEM_LIP_FALL)) / HEM_LIP_FALL, 0.0, 1.0))
+        hem_lip = (HEM_LIP_MIX[level] * hem_lip)[..., None]
+        denim_lin = denim_lin * (1.0 - hem_lip) + fray_col[None, None, :] * hem_lip
 
     # The shade under the hem (v = HEM_SHADE_V) and the placket's overlapping edge (u = 0.465). The hem's was the
     # colour times 0.42 over 0.0040 of v: the pale ribs ran on through it at 0.8 of their size on the cuff, and from
