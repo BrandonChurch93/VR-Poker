@@ -77,6 +77,24 @@ export const laughRowsFor = (world: World, man: ManName): { shipped: string[]; p
   return { shipped, plannedOnly };
 };
 
+/**
+ * The row of `man`'s pool that a line of his sounds (the lead's B4826 (3), Dec 9, 2026: "a row said aloud is a row
+ * said ... whatever said it"): the line itself where the pool holds it; else, for a cue of his whose sound is one of
+ * his reactive laugh rows, the pool's row of that sound (the row's own file where it ships, else the cue that stands
+ * for it). Null where the line is no laugh of his pool. Before this a cue said in a moment was counted only where
+ * the pool held the cue's own id: D1.r03 (F1.02), D2.r02 (F1.01) and D1.r02 (F1.31) never were, and B2.r01 no longer
+ * once F1.01 shipped by its own file (the sound's 1a4e0646).
+ */
+export const laughPoolRowOf = (world: World, man: ManName, lineId: string): string | null => {
+  const pool = laughRowsFor(world, man).shipped;
+  if (pool.includes(lineId)) return lineId;
+  const row = LINE.get(lineId) as { sound_id?: string; kind?: string; speaker?: string } | undefined;
+  const soundId = row?.sound_id;
+  if (!row || row.kind !== "cue" || row.speaker !== man || !soundId || !REACTIVE_LAUGH_ROWS[man].includes(soundId)) return null;
+  if (pool.includes(soundId)) return soundId;
+  return CUES_FOR_LAUGH_SOUND.get(`${man}:${soundId}`)?.find((id) => pool.includes(id)) ?? null;
+};
+
 /** STAND-IN numbers of the men's own: how far the player's head or a hand goes in one puppet step before a man sees it move (metres), and how long that keeps his eyes (seconds). */
 const PLAYER_MOVES_M = 0.02;
 const PLAYER_HOLDS_EYES_SECONDS = 1.5;
@@ -682,11 +700,16 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (act && !may) may = { action: act.action };
     const free = s.queue.length === 0 && (s.action === "idle" || T >= orderedUntil(s) || safeActionOf(s.action).kind !== "game");
     const lm = laughOf(world);
-    if (mine && mine.momentId !== null && !lm.seenScriptedStarts.has(mine.startTick) && laughRowsFor(world, me).shipped.includes(mine.lineId)) {
+    // A laugh of his said in a moment counts among his laughs of the night and is the row he said last, under the
+    // pool's own id of its sound (B4826 (3); `laughPoolRowOf`), so the pick below never says that sound next. What
+    // the player had loaded at the row's start (`notLoaded`) is not read (the lead's B4842 (3)): the count is the
+    // same on every machine.
+    const saidRow = mine && mine.momentId !== null && !lm.seenScriptedStarts.has(mine.startTick) ? laughPoolRowOf(world, me, mine.lineId) : null;
+    if (mine && saidRow) {
       lm.seenScriptedStarts.add(mine.startTick);
       lm.laughsThisNight++;
-      lm.lastLaughRow = mine.lineId;
-      lm.lastLaughRowAt.set(mine.lineId, mine.startTick);
+      lm.lastLaughRow = saidRow;
+      lm.lastLaughRowAt.set(saidRow, mine.startTick);
     }
     if (musts.length > 0 && may?.action === "laugh") lm.pendingLaugh = true;
     if (musts.length === 0 && free && !may && lm.pendingLaugh) {
