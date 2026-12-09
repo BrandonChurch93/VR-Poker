@@ -1,0 +1,134 @@
+// SCRATCH PROBE, never committed (the lead's B5439 (4)): numbers only; the film tier and nights 7 and 11; man.ts of 21ecc6ee.
+// (made from the probe of B5158 (3) (h), whose words follow) Donnie's man.ts on 8fc1c990: each read of the look's
+// turn at another tick (the file's lines 417, 434, 472, 514, 635), over the whole list-read nights of seeds 2, 1987 and 3,
+// joined in steps and joined smooth on the same world, rough, every tick drawn: on how many ticks each read is reached, in
+// how many runs, under which action, and whether its answer is the other join's and the yaw that join drew on the read's tick.
+// The join is a scratch copy of the file at 8fc1c990 (imports rewritten; hooks that only push what the code holds).
+import { appendFileSync } from "node:fs";
+import { beforeAll, describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+import { registerReach } from "../src/scenes/men/reach";
+import { joinDonnie, reachDonnie, seatDonnie } from "./zz.donniemanP";
+
+const OUT = "/tmp/scratch/p15/wk.donnie.txt";
+const SAME = 1e-9;
+const SITES = ["417", "434", "472", "514", "645 walk known", "645 else"];
+const LISTED = new Set(["472", "645 walk known", "645 else"]);
+type Rd = { site: string; tick: number; at: number; answer: number };
+type Pc = { tick: number; yaw: number; pace?: { before: number } | null };
+const G = globalThis as { __rd?: Rd[]; __pace?: Pc[] };
+type Man = { stepped: boolean; drawAt: (w: never, t: number) => unknown };
+type Run = { from: number; to: number; action: string; at: number; steps: number; smooth: number; one: string };
+type Dif = { from: number; to: number; action: string; at: number; a: number; b: number };
+type Tally = { difs: Dif[]; ticks: number; calls: number; first: number; last: number; other: number; otherMost: number; otherAt: number; oneAlone: number; drawn: number; drawnMost: number; drawnAt: number; unknown: number; runs: Run[] };
+const tally = (): Tally => ({ difs: [], ticks: 0, calls: 0, first: -1, last: -1, other: 0, otherMost: 0, otherAt: -1, oneAlone: 0, drawn: 0, drawnMost: 0, drawnAt: -1, unknown: 0, runs: [] });
+
+const run = async (seed: number, tier: "rough" | "film"): Promise<void> => {
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const held = new Map<string, unknown>();
+  const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+  const offs: (() => void)[] = [];
+  const make = async (stepped: boolean): Promise<Man> => {
+    const b = await parseGlb(repoPath("public", "assets", "men", `donnie-body.${tier}.glb`));
+    const h = await parseGlb(repoPath("public", "assets", "men", `donnie-head.${tier}.glb`));
+    const o = { config, body: b.scene, animations: b.animations, tier, head: headOf("Donnie", tier, h.scene), lines, stepped } as never;
+    const m = joinDonnie(o); seatDonnie(m, config);
+    // his reach, as the game makes it (src/scenes/donnie/built/index.ts); its giver and namer go to the table from the join in steps alone
+    const reach = reachDonnie(m, config);
+    if (!reach) throw new Error("his reach was not made");
+    if (stepped) offs.push(registerReach(reach));
+    return m as unknown as Man;
+  };
+  const men = { steps: await make(true), smooth: await make(false) };
+  expect(men.steps.stepped).toBe(true);
+  expect(men.smooth.stepped).toBe(false);
+  const w = night.engine.world as World;
+  const drawn = { steps: new Float64Array(400000).fill(NaN), smooth: new Float64Array(400000).fill(NaN) };
+  const got: Record<string, Tally> = {};
+  for (const j of ["steps", "smooth"] as const) for (const s of SITES) got[`${j} | ${s}`] = tally();
+  let ticks = 0, last = -1;
+  const yawD = { n: 0, most: 0, at: -1, runs: 0, was: -9 }, pbD = { n: 0, most: 0, at: -1, runs: 0, was: -9, oneAlone: 0 };
+  for (; !w.game.over; night.engine.step(1)) {
+    ticks++; last = w.tick;
+    const ans: Record<string, Rd[]> = {};
+    const pcs: Record<string, Pc | undefined> = {};
+    for (const j of ["steps", "smooth"] as const) {
+      G.__rd = []; G.__pace = [];
+      men[j].drawAt(w as never, w.tick);
+      ans[j] = G.__rd; const pc = G.__pace[0];
+      G.__rd = undefined; G.__pace = undefined;
+      drawn[j][w.tick] = pc ? pc.yaw : NaN;
+      pcs[j] = pc;
+    }
+    {
+      const a = pcs.steps, b = pcs.smooth;
+      if (a && b) {
+        const dy = Math.abs(a.yaw - b.yaw);
+        if (dy > SAME) { yawD.n++; if (w.tick !== yawD.was + 1) yawD.runs++; yawD.was = w.tick; if (dy > yawD.most) { yawD.most = dy; yawD.at = w.tick; } }
+        const one = !!a.pace !== !!b.pace;
+        const dp = a.pace && b.pace ? Math.abs(a.pace.before - b.pace.before) : 0;
+        if (one) pbD.oneAlone++;
+        if (one || dp > SAME) { pbD.n++; if (w.tick !== pbD.was + 1) pbD.runs++; pbD.was = w.tick; if (dp > pbD.most) { pbD.most = dp; pbD.at = w.tick; } }
+      }
+    }
+    const action = String((w.men.Donnie as unknown as { action: string }).action);
+    for (const j of ["steps", "smooth"] as const) {
+      const other = ans[j === "steps" ? "smooth" : "steps"]!;
+      const seenSite = new Set<string>(), nth: Record<string, number> = {};
+      for (const r of ans[j]!) {
+        const t = got[`${j} | ${r.site}`] ?? (got[`${j} | ${r.site}`] = tally());
+        t.calls++;
+        const firstOnTick = !seenSite.has(r.site);
+        seenSite.add(r.site);
+        const i = (nth[r.site] = (nth[r.site] ?? -1) + 1);
+        const o = other.filter((x) => x.site === r.site)[i];
+        const was = r.at >= 0 && r.at < 400000 ? drawn[j][r.at]! : NaN;
+        let dOther = 0, dDrawn = 0;
+        if (!o) { if (firstOnTick) t.oneAlone++; } else dOther = Math.abs(r.answer - o.answer);
+        if (Number.isNaN(was)) t.unknown++; else dDrawn = Math.abs(r.answer - was);
+        if (dOther > t.otherMost) { t.otherMost = dOther; t.otherAt = w.tick; }
+        if (dDrawn > t.drawnMost) { t.drawnMost = dDrawn; t.drawnAt = w.tick; }
+        if (firstOnTick) {
+          t.ticks++; if (t.first < 0) t.first = w.tick; t.last = w.tick;
+          const lastRun = t.runs[t.runs.length - 1];
+          if (lastRun && lastRun.to === w.tick - 1) lastRun.to = w.tick;
+          else t.runs.push({ from: w.tick, to: w.tick, action, at: r.at, steps: j === "steps" ? r.answer : o ? o.answer : NaN, smooth: j === "smooth" ? r.answer : o ? o.answer : NaN, one: o ? "" : " (read on this join alone)" });
+        }
+        if (dOther > SAME && firstOnTick) {
+          t.other++;
+          const ld = t.difs[t.difs.length - 1];
+          if (ld && ld.to === w.tick - 1) ld.to = w.tick; else t.difs.push({ from: w.tick, to: w.tick, action, at: r.at, a: r.answer, b: o ? o.answer : NaN });
+        }
+        if (dDrawn > SAME && firstOnTick) t.drawn++;
+      }
+    }
+  }
+  for (const off of offs) off();
+  const out: string[] = [`H ${tier} seed ${seed} | Donnie, src/scenes/donnie/built/man.ts on 21ecc6ee, his reach made | ticks 0 to ${last}: ${ticks} drawn on both joins | the shoulders' yaw drawn differs between the joins on ${yawD.n} ticks in ${yawD.runs} runs${yawD.n ? `, most ${yawD.most.toFixed(6)} rad at tick ${yawD.at}` : ""} | pace.before differs on ${pbD.n} ticks in ${pbD.runs} runs${pbD.n ? `, most ${pbD.most.toFixed(6)} rad at tick ${pbD.at}, a pace on one join alone on ${pbD.oneAlone}` : ""}`];
+  for (const key of Object.keys(got).sort()) {
+    const t = got[key]!;
+    const site = key.split(" | ")[1]!;
+    out.push(`H ${tier} seed ${seed} | ${key} | read on ${t.ticks} ticks (${t.calls} calls) in ${t.runs.length} runs${t.ticks ? `, first tick ${t.first}, last ${t.last}` : ""} | on this join alone on ${t.oneAlone} ticks | the answer differs from the other join's on ${t.other} ticks${t.other ? `, most ${t.otherMost.toFixed(6)} rad (tick ${t.otherAt})` : ""} | differs from the yaw this join drew on the read's tick on ${t.drawn} ticks${t.drawn ? `, most ${t.drawnMost.toFixed(6)} rad (tick ${t.drawnAt})` : ""} | the read's tick with no drawn yaw: ${t.unknown} calls`);
+    for (const d of t.difs.slice(0, 4)) out.push(`H ${tier} seed ${seed} | ${key} | differs from the other join's: ticks ${d.from} to ${d.to} | ${d.action} | the read's tick ${d.at} | this join ${d.a.toFixed(6)}, the other ${Number.isNaN(d.b) ? "none" : d.b.toFixed(6)}`);
+    if (t.difs.length > 4) out.push(`H ${tier} seed ${seed} | ${key} | (${t.difs.length - 4} such runs more, not listed)`);
+    if (LISTED.has(site)) {
+      const by: Record<string, number> = {};
+      for (const r of t.runs) by[r.action] = (by[r.action] ?? 0) + 1;
+      if (t.runs.length) out.push(`H ${tier} seed ${seed} | ${key} | runs by his action: ${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([a, n]) => `${a} ${n}`).join(", ")}`);
+      for (const r of t.runs.slice(0, 8)) out.push(`H ${tier} seed ${seed} | ${key} | run ticks ${r.from} to ${r.to} | ${r.action} | the read's tick ${r.at} | answer in steps ${Number.isNaN(r.steps) ? "none" : r.steps.toFixed(6)}, smooth ${Number.isNaN(r.smooth) ? "none" : r.smooth.toFixed(6)}${r.one}`);
+      if (t.runs.length > 8) out.push(`H ${tier} seed ${seed} | ${key} | (${t.runs.length - 8} runs more, not listed)`);
+    }
+  }
+  for (const l of out) console.log(l);
+  appendFileSync(OUT, out.join("\n") + "\n");
+};
+
+describe("B5158 (3) (h): Donnie's reads of the look's turn at another tick, the whole list-read nights", () => {
+  beforeAll(async () => { appendFileSync(OUT, `REACH Donnie P | on 21ecc6ee, the tier named on each line, every tick drawn, joined in steps and joined smooth on the same world | LISTREAD ${(await readTheList()).said}\n`); });
+  for (const [tier, seed] of [["film", 1987], ["rough", 7], ["film", 7], ["rough", 11], ["film", 11]] as const) it(`${tier} seed ${seed}`, async () => { await run(seed, tier); }, 900_000);
+});
