@@ -127,3 +127,107 @@ public/assets/men/vince-head.rough.glb, at his cards as the page lays it (hand.d
   px nearest the seat's eye: showing skin, its own paint 10594.86; showing skin, FLAT paint 0.27; skin behind the lips, its own paint 82.56; skin behind the lips, FLAT paint 1.66; upper teeth 0.25; lower teeth 0.02; tongue 0.03; another part 3775.08; an eyeball 162.84
   skin behind the lips, FLAT paint: 1.66 px in area, on 15 px of the picture (x 644..662, y 376..377); px more than half FLAT 0; px wholly FLAT 0; the fullest px 0.28
   showing skin, FLAT paint: 0.27 px in area, on 5 px of the picture (x 682..683, y 325..328); px more than half FLAT 0; px wholly FLAT 0; the fullest px 0.09
+
+== CORRECTION (added 11:47:34 AM MT): (157, 52, 44) is the BYTE the files store in COLOR_0 (linear, 5121 normalized) on skin points whose texel is white (255, 255, 255) at one parked place of the picture; the page multiplies in linear, so the colour as drawn before any light is sRGB (205.8, 124.7, 115.3). seam_read.py and flat_read.py multiplied the sRGB texel by the linear byte: the TRIANGLES they name are the right ones, the colour (157, 52, 44) and every seam step with the fill on one side above are NOT what the page draws. seam_read2.py reads the seams again in the page's space:
+public/assets/men/vince-head.film.glb: texture 2048x2048; skin points 16050; seam places 1617; COLOR_0 differs across a seam (over 0.004) at 511
+  places stepping by over 6 levels of luminance across the seam: 624
+  places stepping by over 12 levels of luminance across the seam: 391
+  places stepping by over 24 levels of luminance across the seam: 195
+  on the face's front half (z over 0): 1154 seam places; over 6: 488, over 12: 317, over 24: 146
+  boxes of 10 mm (x, y, z from) holding places over 12 levels: count, greatest step, mean brighter side RGB, mean darker side RGB
+    (-50, -110, 30): 23, 58.4, (204, 122, 113), (167, 82, 77)
+    (-50, -110, 20): 23, 52.9, (155, 91, 85), (120, 56, 53)
+    (70, -10, 10): 15, 24.1, (233, 152, 142), (212, 130, 121)
+    (-40, -110, 30): 10, 59.9, (192, 116, 107), (143, 67, 63)
+    (-40, -110, 40): 9, 57.9, (205, 121, 113), (169, 86, 81)
+    (30, 20, 0): 9, 23.9, (206, 125, 115), (189, 101, 92)
+    (70, -10, 0): 8, 24.5, (214, 129, 120), (194, 111, 104)
+    (20, 0, 10): 8, 54.5, (208, 129, 120), (172, 89, 84)
+    (50, 20, 0): 8, 61.3, (206, 125, 115), (140, 68, 66)
+    (-40, 0, 20): 7, 27.7, (206, 125, 115), (185, 99, 93)
+    (20, -10, 10): 7, 41.5, (206, 125, 115), (184, 97, 87)
+    (20, -10, 20): 6, 57.8, (212, 137, 127), (192, 103, 95)
+    (-10, -110, 60): 6, 41.9, (206, 125, 115), (180, 97, 90)
+    (20, -20, 0): 6, 24.0, (206, 125, 115), (192, 104, 94)
+    (-80, 0, 20): 5, 35.4, (224, 146, 140), (207, 122, 112)
+    (-70, -20, 20): 5, 46.4, (223, 155, 147), (206, 125, 115)
+    (60, -10, 20): 5, 25.8, (236, 150, 140), (216, 131, 121)
+    (40, -10, 30): 5, 75.5, (249, 194, 188), (206, 125, 115)
+    (30, -30, 0): 5, 32.0, (206, 125, 115), (177, 97, 88)
+    (40, 20, 0): 5, 53.8, (206, 125, 115), (160, 80, 77)
+    (-20, -110, 50): 4, 20.0, (206, 125, 115), (192, 107, 99)
+    (0, -110, 50): 4, 39.7, (206, 125, 115), (181, 95, 90)
+    (30, -110, 40): 4, 19.3, (206, 125, 115), (192, 107, 99)
+    (20, 0, 20): 4, 40.2, (208, 130, 122), (190, 103, 96)
+    (-90, 0, 0): 4, 19.7, (228, 142, 132), (206, 125, 115)
+    (-50, 20, -10): 4, 53.4, (206, 125, 115), (153, 77, 73)
+    (20, -30, 0): 4, 32.0, (206, 125, 115), (176, 94, 84)
+    (110, -20, -160): 4, 114.4, (146, 87, 85), (39, 29, 36)
+    (110, -10, -160): 4, 118.9, (205, 124, 117), (54, 30, 33)
+    (-80, 10, 0): 3, 37.3, (207, 123, 112), (171, 90, 82)
+    (-50, -60, 30): 3, 16.8, (213, 125, 113), (197, 109, 99)
+    (-60, 0, 30): 3, 19.3, (206, 125, 115), (206, 104, 97)
+    (-90, -10, 0): 3, 31.8, (218, 151, 144), (207, 123, 114)
+    (-50, -10, 20): 3, 24.7, (216, 150, 147), (206, 125, 115)
+    (-50, 0, 20): 3, 28.2, (206, 125, 115), (190, 97, 89)
+    (50, -10, 30): 3, 66.0, (241, 186, 178), (206, 125, 115)
+    (-10, -110, 50): 3, 47.0, (206, 125, 115), (159, 79, 74)
+    (-30, -110, 50): 3, 40.9, (206, 125, 115), (173, 88, 83)
+    (20, -110, 50): 3, 22.3, (206, 125, 115), (192, 106, 99)
+    (0, -110, 60): 3, 32.0, (206, 125, 115), (186, 99, 92)
+  on the cheeks beside the mouth (y -150..-50, x over 55 either side, past the teeth's ends, z over -20 mm): 27 seam places; stepping by over 6 levels: 4, over 12: 2; the greatest 14.0; they stand in x -74..73, y -99..-52, z 13..22
+  at the mouth (y -125..-95, x -50..50, z over 20 mm): 272 seam places; stepping by over 12 levels: 110; of those with the darker side within 3 levels of the fill as drawn (206, 125, 115): 0
+    at the mouth: places with the fill on one side or both: 190; with the fill the BRIGHTER side: 158, the DARKER side: 44; over 12 levels with the fill brighter: 84, with the fill darker: 5, with no fill on either side: 21; the greatest step 59.9; over 6: 167, over 24: 62
+    of the cheeks' places over 12 levels, with the darker side within 3 levels of the fill as drawn (206, 125, 115): 0
+    at (-59, -88, 18) mm: step 13.8; brighter side (211, 130, 119), darker side (198, 116, 103)
+    at (-57, -86, 20) mm: step 14.0; brighter side (216, 134, 123), darker side (199, 121, 108)
+public/assets/men/vince-head.rough.glb: texture 1024x1024; skin points 4203; seam places 474; COLOR_0 differs across a seam (over 0.004) at 96
+  places stepping by over 6 levels of luminance across the seam: 193
+  places stepping by over 12 levels of luminance across the seam: 114
+  places stepping by over 24 levels of luminance across the seam: 56
+  on the face's front half (z over 0): 287 seam places; over 6: 119, over 12: 73, over 24: 31
+  boxes of 10 mm (x, y, z from) holding places over 12 levels: count, greatest step, mean brighter side RGB, mean darker side RGB
+    (-50, -110, 20): 5, 56.6, (211, 131, 121), (176, 92, 86)
+    (20, 0, 20): 3, 27.5, (206, 125, 115), (189, 96, 86)
+    (-10, -110, 60): 3, 23.3, (206, 125, 115), (191, 104, 94)
+    (-40, -110, 40): 3, 40.5, (206, 125, 115), (169, 86, 80)
+    (-90, -10, 10): 2, 17.6, (222, 144, 134), (215, 126, 114)
+    (-80, -10, 10): 2, 28.2, (227, 157, 150), (224, 130, 119)
+    (70, 20, 10): 2, 33.8, (208, 122, 111), (180, 98, 90)
+    (70, -10, 10): 2, 36.6, (233, 161, 153), (206, 125, 115)
+    (-50, -110, 30): 2, 45.3, (200, 120, 111), (166, 79, 76)
+    (-40, -110, 30): 2, 52.8, (206, 125, 115), (158, 74, 69)
+    (-30, -110, 40): 2, 56.9, (206, 125, 115), (154, 71, 66)
+    (-20, -110, 50): 2, 30.4, (206, 125, 115), (184, 100, 94)
+    (30, -110, 40): 2, 22.4, (211, 129, 119), (196, 111, 101)
+    (0, -110, 50): 2, 16.7, (206, 125, 115), (191, 110, 102)
+    (-70, -20, 20): 2, 17.8, (230, 140, 124), (206, 125, 115)
+    (100, -30, -160): 2, 70.3, (137, 81, 82), (42, 30, 38)
+    (50, -20, 20): 2, 37.7, (239, 161, 153), (206, 125, 115)
+    (60, -20, 20): 2, 22.9, (232, 145, 134), (206, 125, 115)
+    (20, -20, -10): 2, 48.0, (220, 170, 164), (206, 125, 115)
+    (20, -30, 0): 2, 24.3, (206, 125, 115), (188, 100, 90)
+    (-90, 20, 10): 1, 32.8, (208, 124, 113), (174, 91, 83)
+    (-50, 0, 20): 1, 24.0, (206, 125, 115), (187, 99, 93)
+    (-50, 0, 30): 1, 14.3, (206, 125, 115), (205, 107, 98)
+    (-40, 0, 20): 1, 15.7, (206, 125, 115), (192, 108, 101)
+    (20, -70, 40): 1, 12.6, (230, 140, 129), (215, 128, 117)
+    (50, -10, 20): 1, 12.4, (233, 157, 146), (226, 143, 135)
+    (70, 0, 10): 1, 16.1, (222, 134, 123), (198, 120, 111)
+    (20, -70, 50): 1, 14.2, (223, 138, 125), (210, 123, 113)
+    (30, -70, 40): 1, 13.1, (232, 144, 132), (219, 131, 119)
+    (20, -40, 50): 1, 18.0, (226, 137, 124), (209, 119, 108)
+    (-30, -110, 50): 1, 22.1, (206, 125, 115), (182, 103, 96)
+    (-10, -110, 50): 1, 16.6, (206, 125, 115), (188, 108, 101)
+    (40, -110, 30): 1, 17.0, (223, 143, 130), (208, 125, 115)
+    (30, -110, 30): 1, 12.3, (206, 125, 115), (197, 111, 103)
+    (0, -110, 60): 1, 12.7, (206, 125, 115), (199, 111, 101)
+    (10, -110, 50): 1, 14.2, (206, 125, 115), (195, 109, 102)
+    (40, -20, 30): 1, 48.6, (255, 173, 161), (206, 125, 115)
+    (30, -10, 30): 1, 47.7, (255, 172, 160), (206, 125, 115)
+    (30, -20, 20): 1, 34.1, (242, 158, 148), (206, 125, 115)
+    (-50, -20, 20): 1, 13.0, (219, 138, 127), (206, 125, 115)
+  on the cheeks beside the mouth (y -150..-50, x over 55 either side, past the teeth's ends, z over -20 mm): 1 seam places; stepping by over 6 levels: 0, over 12: 0; the greatest 2.9; they stand in x -59..-59, y -52..-52, z 30..30
+  at the mouth (y -125..-95, x -50..50, z over 20 mm): 55 seam places; stepping by over 12 levels: 29; of those with the darker side within 3 levels of the fill as drawn (206, 125, 115): 0
+    at the mouth: places with the fill on one side or both: 35; with the fill the BRIGHTER side: 34, the DARKER side: 2; over 12 levels with the fill brighter: 23, with the fill darker: 1, with no fill on either side: 5; the greatest step 56.9; over 6: 39, over 24: 14
+    of the cheeks' places over 12 levels, with the darker side within 3 levels of the fill as drawn (206, 125, 115): 0
