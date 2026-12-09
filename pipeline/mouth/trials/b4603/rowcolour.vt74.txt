@@ -1,0 +1,62 @@
+VT74 film: lower row points 804, in the front 12 mm 309; stored colour's Lum of all of the row: least 0.028, median 0.305, greatest 0.606
+VT74 film: front faces: 120 points, stored Lum least 0.218, median 0.532, greatest 0.606
+VT74 film: side faces: 124 points, stored Lum least 0.171, median 0.348, greatest 0.563
+VT74 film: tops: 55 points, stored Lum least 0.336, median 0.454, greatest 0.606
+VT74 film: the rest: 45 points, stored Lum least 0.249, median 0.434, greatest 0.470
+VT74 film: x  -26.0 to  -24.0 mm: points   7; front faces   6 median stored Lum 0.539; side faces   1 median 0.349, least 0.349
+VT74 film: x  -24.0 to  -22.0 mm: points   6; front faces   6 median stored Lum 0.479; side faces   0 median nan, least nan
+VT74 film: x  -22.0 to  -20.0 mm: points   7; front faces   4 median stored Lum 0.338; side faces   3 median 0.465, least 0.336
+VT74 film: x  -20.0 to  -18.0 mm: points  17; front faces   4 median stored Lum 0.580; side faces  12 median 0.363, least 0.234
+VT74 film: x  -18.0 to  -16.0 mm: points  11; front faces   3 median stored Lum 0.602; side faces   4 median 0.342, least 0.178
+VT74 film: x  -16.0 to  -14.0 mm: points   8; front faces   6 median stored Lum 0.602; side faces   0 median nan, least nan
+VT74 film: x  -14.0 to  -12.0 mm: points  10; front faces   7 median stored Lum 0.559; side faces   1 median 0.235, least 0.235
+VT74 film: x  -12.0 to  -10.0 mm: points  21; front faces   5 median stored Lum 0.470; side faces  17 median 0.442, least 0.182
+VT74 film: x  -10.0 to   -8.0 mm: points  24; front faces   6 median stored Lum 0.559; side faces  13 median 0.273, least 0.175
+VT74 film: x   -8.0 to   -6.0 mm: points  10; front faces   3 median stored Lum 0.392; side faces   0 median nan, least nan
+VT74 film: x   -6.0 to   -4.0 mm: points   8; front faces   6 median stored Lum 0.579; side faces   0 median nan, least nan
+VT74 film: x   -4.0 to   -2.0 mm: points  20; front faces   6 median stored Lum 0.542; side faces   6 median 0.252, least 0.175
+VT74 film: x   -2.0 to    0.0 mm: points  26; front faces   1 median stored Lum 0.532; side faces  21 median 0.352, least 0.171
+VT74 film: x    0.0 to    2.0 mm: points  15; front faces   7 median stored Lum 0.532; side faces   3 median 0.317, least 0.222
+VT74 film: x    2.0 to    4.0 mm: points   5; front faces   4 median stored Lum 0.473; side faces   0 median nan, least nan
+VT74 film: x    4.0 to    6.0 mm: points  12; front faces   4 median stored Lum 0.477; side faces   2 median 0.254, least 0.243
+VT74 film: x    6.0 to    8.0 mm: points  24; front faces   3 median stored Lum 0.563; side faces  14 median 0.259, least 0.171
+VT74 film: x    8.0 to   10.0 mm: points  21; front faces   5 median stored Lum 0.454; side faces  14 median 0.430, least 0.226
+VT74 film: x   10.0 to   12.0 mm: points  10; front faces   8 median stored Lum 0.547; side faces   0 median nan, least nan
+VT74 film: x   12.0 to   14.0 mm: points   6; front faces   4 median stored Lum 0.487; side faces   0 median nan, least nan
+VT74 film: x   14.0 to   16.0 mm: points   6; front faces   3 median stored Lum 0.579; side faces   0 median nan, least nan
+VT74 film: x   16.0 to   18.0 mm: points  17; front faces   4 median stored Lum 0.559; side faces   8 median 0.348, least 0.223
+VT74 film: x   18.0 to   20.0 mm: points   7; front faces   4 median stored Lum 0.355; side faces   5 median 0.442, least 0.230
+VT74 film: x   20.0 to   22.0 mm: points   6; front faces   6 median stored Lum 0.504; side faces   0 median nan, least nan
+VT74 film: x   22.0 to   24.0 mm: points   5; front faces   5 median stored Lum 0.590; side faces   0 median nan, least nan
+VT74 rough: lower row points 154, in the front 12 mm 71; stored colour's Lum of all of the row: least 0.028, median 0.227, greatest 0.606
+VT74 rough: front faces: 33 points, stored Lum least 0.183, median 0.345, greatest 0.606
+VT74 rough: side faces: 28 points, stored Lum least 0.140, median 0.232, greatest 0.587
+VT74 rough: tops: 18 points, stored Lum least 0.227, median 0.244, greatest 0.316
+VT74 rough: the rest: 7 points, stored Lum least 0.143, median 0.230, greatest 0.239
+VT74 rough: x  -28.0 to  -26.0 mm: points   3; front faces   3 median stored Lum 0.555; side faces   3 median 0.555, least 0.345
+VT74 rough: x  -26.0 to  -24.0 mm: points   0; front faces   0 median stored Lum nan; side faces   0 median nan, least nan
+VT74 rough: x  -24.0 to  -22.0 mm: points   2; front faces   2 median stored Lum 0.238; side faces   0 median nan, least nan
+VT74 rough: x  -22.0 to  -20.0 mm: points   5; front faces   1 median stored Lum 0.294; side faces   3 median 0.227, least 0.194
+VT74 rough: x  -20.0 to  -18.0 mm: points   1; front faces   0 median stored Lum nan; side faces   0 median nan, least nan
+VT74 rough: x  -18.0 to  -16.0 mm: points   4; front faces   3 median stored Lum 0.606; side faces   0 median nan, least nan
+VT74 rough: x  -16.0 to  -14.0 mm: points   0; front faces   0 median stored Lum nan; side faces   0 median nan, least nan
+VT74 rough: x  -14.0 to  -12.0 mm: points   0; front faces   0 median stored Lum nan; side faces   0 median nan, least nan
+VT74 rough: x  -12.0 to  -10.0 mm: points   8; front faces   4 median stored Lum 0.301; side faces   4 median 0.272, least 0.187
+VT74 rough: x  -10.0 to   -8.0 mm: points   4; front faces   0 median stored Lum nan; side faces   1 median 0.150, least 0.150
+VT74 rough: x   -8.0 to   -6.0 mm: points   3; front faces   3 median stored Lum 0.582; side faces   0 median nan, least nan
+VT74 rough: x   -6.0 to   -4.0 mm: points   0; front faces   0 median stored Lum nan; side faces   0 median nan, least nan
+VT74 rough: x   -4.0 to   -2.0 mm: points   1; front faces   0 median stored Lum nan; side faces   0 median nan, least nan
+VT74 rough: x   -2.0 to    0.0 mm: points  11; front faces   3 median stored Lum 0.296; side faces   5 median 0.187, least 0.146
+VT74 rough: x    0.0 to    2.0 mm: points   0; front faces   0 median stored Lum nan; side faces   0 median nan, least nan
+VT74 rough: x    2.0 to    4.0 mm: points   0; front faces   0 median stored Lum nan; side faces   0 median nan, least nan
+VT74 rough: x    4.0 to    6.0 mm: points   3; front faces   3 median stored Lum 0.570; side faces   0 median nan, least nan
+VT74 rough: x    6.0 to    8.0 mm: points   5; front faces   0 median stored Lum nan; side faces   3 median 0.144, least 0.140
+VT74 rough: x    8.0 to   10.0 mm: points   7; front faces   3 median stored Lum 0.304; side faces   3 median 0.187, least 0.183
+VT74 rough: x   10.0 to   12.0 mm: points   0; front faces   0 median stored Lum nan; side faces   0 median nan, least nan
+VT74 rough: x   12.0 to   14.0 mm: points   1; front faces   1 median stored Lum 0.582; side faces   0 median nan, least nan
+VT74 rough: x   14.0 to   16.0 mm: points   3; front faces   2 median stored Lum 0.472; side faces   0 median nan, least nan
+VT74 rough: x   16.0 to   18.0 mm: points   1; front faces   0 median stored Lum nan; side faces   0 median nan, least nan
+VT74 rough: x   18.0 to   20.0 mm: points   6; front faces   2 median stored Lum 0.252; side faces   4 median 0.216, least 0.186
+VT74 rough: x   20.0 to   22.0 mm: points   1; front faces   1 median stored Lum 0.309; side faces   0 median nan, least nan
+VT74 rough: x   22.0 to   24.0 mm: points   0; front faces   0 median stored Lum nan; side faces   0 median nan, least nan
+VT74 rough: x   24.0 to   26.0 mm: points   2; front faces   2 median stored Lum 0.476; side faces   2 median 0.476, least 0.366

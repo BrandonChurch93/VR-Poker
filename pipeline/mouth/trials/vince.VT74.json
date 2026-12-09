@@ -257,7 +257,7 @@
   "to": -30,
   "by": 0.16
  },
- "trial": "VT74 (B4603 (A), B4615 (3): VT73 met bar (a) on rough and missed it on film; one more share, said first in the mail of 9:50 PM): VT73 with the lower row's oneLight share on film raised from 0.7 to 1.0, rough left at 0.7, and nothing else (oneLight is written by tier for it, each tier holding VT73's keys). VT73 by lowlines.py: film close darkest column 0.73 with 3 dips, film seat 0.73 with 3, rough close 0.81 with none, rough seat 0.81 with none; the film's dips hold tongue seen in the notch between two crowns for 0.33 to 0.40 of their px. A turn of the light: no point moves. A trial, never shipped.",
+ "trial": "VT74 (B4603 (A), B4615 (3): VT73 met bar (a) on rough and missed it on film; one more share, said in Report 190 of 9:48 PM, which went some seconds after the fit's start; this line first named 'the mail of 9:50 PM', a time written without a read, and was mended after the fit: the fit reads none of this text): VT73 with the lower row's oneLight share on film raised from 0.7 to 1.0, rough left at 0.7, and nothing else (oneLight is written by tier for it, each tier holding VT73's keys). VT73 by lowlines.py: film close darkest column 0.73 with 3 dips, film seat 0.73 with 3, rough close 0.81 with none, rough seat 0.81 with none; the film's dips hold tongue seen in the notch between two crowns for 0.33 to 0.40 of their px. A turn of the light: no point moves. A trial, never shipped. READ (b4603/lowlines.vt74.txt): film close darkest column 0.74 with 2 dips, film seat 0.71 with 1: bar (a) NOT MET on film; the strip's median column Lum 153.6 (VT69 169.8, VT73 161.0). Rough came out VT73's bytes (sha256 12193d93...). Dropped.",
  "normalsUp": {
   "1": 40
  },
