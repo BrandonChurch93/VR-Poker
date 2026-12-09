@@ -1,8 +1,8 @@
-import { execSync } from "node:child_process";
+import { distForThisTree, distOfTree } from "../tools/lib/diststamp.mjs";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 // @ts-expect-error untyped mjs helper
 import { launch } from "../tools/lib/browser.mjs";
 
@@ -160,13 +160,34 @@ function startThrottledServer(): Promise<{ server: http.Server; port: number; re
   });
 }
 
+// B4837: built anew also when the stamp beside dist is not the tree this runs on (before: only when a part was missing).
+function ensureDist(): void {
+  distForThisTree({
+    root: ROOT,
+    command: "VRP_SKIP_LOBBY_STILL=1 npm run build",
+    present: () => fs.existsSync(path.join(DIST, "packs", "manifest.json")),
+  });
+}
+
 describe("B3131 (1): no >500 ms idle wire gap while deferred packs remain after first-frame requests end", () => {
+  // B4837: the gate stands in a hook too, so that a build anew is not counted against a case's limit (240 s, the
+  // limit the building hooks of b2821, b3531, b3635 and b4045 have). The case below keeps its own gate line.
+  beforeAll(() => {
+    ensureDist();
+  }, 240_000);
+
+  // B4837: the folder these rows read is the tree's own. The stamp the build leaves beside dist names the commit
+  // and the uncommitted changes it was built from; this row is red when that is not the tree it runs on.
+  it("B4837: the dist these rows read was built from the tree they run on (its commit and its uncommitted changes, by the stamp beside dist)", () => {
+    const read = distOfTree({ root: ROOT });
+    expect(read.why).toBe("");
+    expect(read.ok).toBe(true);
+  });
+
   it(
     "starts fetching faces and audio-1..3 without >500 ms wire idle after first-frame requests end, while deferred decode still waits for firstDrawEnd",
     async () => {
-      if (!fs.existsSync(path.join(DIST, "packs", "manifest.json"))) {
-        execSync("VRP_SKIP_LOBBY_STILL=1 npm run build", { cwd: ROOT, stdio: "inherit" });
-      }
+      ensureDist();
       const srv = await startThrottledServer();
       const { browser, page } = await launch({ frameLimit: true });
       try {

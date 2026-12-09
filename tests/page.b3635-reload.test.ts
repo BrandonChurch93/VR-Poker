@@ -154,7 +154,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { extname, normalize, resolve } from "node:path";
-import { execSync } from "node:child_process";
+import { distForThisTree, distOfTree } from "../tools/lib/diststamp.mjs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser } from "playwright-core";
 // @ts-expect-error plain .mjs helper, no types
@@ -182,7 +182,8 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
   let baseUrl = "";
 
   beforeAll(async () => {
-    if (!existsSync(resolve(distDir, "packs/manifest.json"))) execSync("npm run build", { stdio: "inherit", cwd: process.cwd() });
+    // B4837: built anew also when the stamp beside dist is not the tree this runs on (before: only when a part was missing).
+    distForThisTree({ root: process.cwd(), command: "npm run build", present: () => existsSync(resolve(distDir, "packs/manifest.json")) });
     server = createServer((req, res) => {
       const p = decodeURIComponent((req.url || "/").split("?")[0]);
       const file = resolve(distDir, `.${normalize(p.endsWith("/") ? `${p}index.html` : p)}`);
@@ -248,6 +249,14 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
       await context.close();
     }
   };
+
+  // B4837: the folder these rows read is the tree's own. The stamp the build leaves beside dist names the commit
+  // and the uncommitted changes it was built from; this row is red when that is not the tree it runs on.
+  it("B4837: the dist these rows read was built from the tree they run on (its commit and its uncommitted changes, by the stamp beside dist)", () => {
+    const read = distOfTree({ root: process.cwd() });
+    expect(read.why).toBe("");
+    expect(read.ok).toBe(true);
+  });
 
   it("film: the reload of a seated page is committed within 5 s (red by name on the builder's machine under software drawing, over 60 s in every read; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)", async () => {
     expect(await read("film")).toBeLessThanOrEqual(BAR_S);

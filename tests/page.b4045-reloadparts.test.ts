@@ -144,7 +144,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { extname, normalize, resolve } from "node:path";
-import { execSync } from "node:child_process";
+import { distForThisTree, distOfTree } from "../tools/lib/diststamp.mjs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser, Page } from "playwright-core";
 // @ts-expect-error plain .mjs helper, no types
@@ -219,7 +219,8 @@ describe("B4045: the page's own parts on the reload of a seated page (beside the
   let hits: Hit[] = [];
 
   beforeAll(async () => {
-    if (!existsSync(resolve(distDir, "packs/manifest.json"))) execSync("npm run build", { stdio: "inherit", cwd: process.cwd() });
+    // B4837: built anew also when the stamp beside dist is not the tree this runs on (before: only when a part was missing).
+    distForThisTree({ root: process.cwd(), command: "npm run build", present: () => existsSync(resolve(distDir, "packs/manifest.json")) });
     server = createServer((req, res) => {
       const p = decodeURIComponent((req.url || "/").split("?")[0]);
       const file = resolve(distDir, `.${normalize(p.endsWith("/") ? `${p}index.html` : p)}`);
@@ -379,6 +380,14 @@ describe("B4045: the page's own parts on the reload of a seated page (beside the
     expect(r.fromCachePct, "bar 6: at least 90% of the first load's bytes come from the worker's cache on the reload").toBeGreaterThanOrEqual(FROM_CACHE_BAR_PCT);
     expect(r.keptAskedAgain, "bar 6, second part (B4084): the reloaded page asks the server for no file the worker keeps").toEqual([]);
   };
+
+  // B4837: the folder these rows read is the tree's own. The stamp the build leaves beside dist names the commit
+  // and the uncommitted changes it was built from; this row is red when that is not the tree it runs on.
+  it("B4837: the dist these rows read was built from the tree they run on (its commit and its uncommitted changes, by the stamp beside dist)", () => {
+    const read = distOfTree({ root: process.cwd() });
+    expect(read.why).toBe("");
+    expect(read.ok).toBe(true);
+  });
 
   it("film, no worker: the document is asked for at once and alone, no more requests, bytes, picture decodes or programs than the first load, the page answers (bars 1 to 5)", async () => {
     await noWorker("film");
