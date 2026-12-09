@@ -1,0 +1,12 @@
+#!/bin/bash
+# The two takes anew on the checked-out hash, then the four draws one after the other, nothing beside.
+cd /home/user/workspace/VR-Poker
+H=$(git rev-parse --short=8 HEAD)
+A=drawnroad.s2.t13710.list.$H
+B=drawnroad.s2.t12949.nolist.$H
+/tmp/pottake6.sh 13710 1 /home/user/stills/bare/$A.take.json /home/user/stills/bare/$A.take.log
+/tmp/pottake6.sh 12949 0 /home/user/stills/bare/$B.take.json /home/user/stills/bare/$B.take.log
+cat /home/user/stills/bare/$A.take.log /home/user/stills/bare/$B.take.log | cut -c1-400
+/tmp/rowspair.sh $A
+/tmp/rowspair.sh $B
+echo "ALL DONE $(TZ=America/Boise date '+%-I:%M:%S %p')"

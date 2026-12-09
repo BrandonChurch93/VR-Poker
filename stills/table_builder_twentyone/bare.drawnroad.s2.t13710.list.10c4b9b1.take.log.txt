@@ -1,0 +1,35 @@
+HEAD 10c4b9b13d338be038d63141a00e5f5821b1fcf8 changes 0 (the probe tests/zz_pottake6.test.ts untracked beside, sha256 06943f6c83bd54b72fe1721ac25c2eeee5acf6a13501076e1452f08a9a9ab60d)
+COMMAND ZZ_SEED=2 ZZ_TICK=13710 ZZ_LOOK=pot ZZ_LIST=1 ZZ_HEAD=/home/user/stills/sheet/heap.s2.t13710.26d2d379.take.json ZZ_OUT=/home/user/stills/bare/drawnroad.s2.t13710.list.10c4b9b1.take.json NO_COLOR=1 npx vitest run --project unit tests/zz_pottake6.test.ts
+START 7:46:41 AM
+ZZP LINES TIMED: THE LIST READ (762 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.
+ZZP REST: stacks 60; not in a pile 22 (spots: pot/table); on a way 0; in a hand 0; the last tick in 12811..13710 at which a stack not in a pile moved, came or went: 13690 (stack.Sal.10)
+ZZP POT: 22 stacks at rest not in a pile; pairs whose outlines lie in one another by 0.001 mm or more and whose heights overlap (as my zz_pilesbody counts): 17, the deepest 62.08 mm; undersides over the felt, mm: 0.00, 6.00, 12.00, 18.00, 24.00, 30.00, 36.00, 42.00, 48.00
+ZZP tick 13710 (world.tick 13710), pots pushed at 8548; stacks at rest 60; looked at (pot): 22 stacks, their middle (-0.0038, 0.7757, -0.0184), the highest top 54.000 mm over the felt
+ZZP   stack.Donnie.8 owner null spot pot pile -1 at (-0.0614, 0.0276), underside 42.000 mm over the felt, on a way false
+ZZP   stack.Donnie.10 owner null spot pot pile -1 at (0.0465, 0.0206), underside 30.000 mm over the felt, on a way false
+ZZP   stack.Donnie.11 owner null spot pot pile -1 at (0.0644, -0.0077), underside 36.000 mm over the felt, on a way false
+ZZP   stack.Donnie.12 owner null spot pot pile -1 at (0.0000, 0.0000), underside 0.000 mm over the felt, on a way false
+ZZP   stack.Donnie.13 owner null spot pot pile -1 at (-0.0091, -0.0467), underside 30.000 mm over the felt, on a way false
+ZZP   stack.Donnie.14 owner null spot pot pile -1 at (0.0053, -0.0249), underside 12.000 mm over the felt, on a way false
+ZZP   stack.You.8 owner null spot pot pile -1 at (-0.0704, -0.0234), underside 42.000 mm over the felt, on a way false
+ZZP   stack.You.10 owner null spot pot pile -1 at (0.0452, -0.0346), underside 42.000 mm over the felt, on a way false
+ZZP   stack.You.11 owner null spot pot pile -1 at (0.0226, -0.0659), underside 36.000 mm over the felt, on a way false
+ZZP   stack.You.12 owner null spot pot pile -1 at (0.0107, 0.0293), underside 6.000 mm over the felt, on a way false
+ZZP   stack.You.13 owner null spot pot pile -1 at (-0.0540, -0.0017), underside 36.000 mm over the felt, on a way false
+ZZP   stack.You.14 owner null spot pot pile -1 at (0.0355, -0.0189), underside 24.000 mm over the felt, on a way false
+ZZP   stack.Vince.8 owner null spot pot pile -1 at (-0.0385, -0.0707), underside 42.000 mm over the felt, on a way false
+ZZP   stack.Vince.10 owner null spot pot pile -1 at (-0.0302, -0.0545), underside 36.000 mm over the felt, on a way false
+ZZP   stack.Vince.11 owner null spot pot pile -1 at (0.0701, -0.0304), underside 48.000 mm over the felt, on a way false
+ZZP   stack.Vince.12 owner null spot pot pile -1 at (-0.0153, 0.0095), underside 18.000 mm over the felt, on a way false
+ZZP   stack.Vince.13 owner null spot pot pile -1 at (-0.0353, -0.0072), underside 24.000 mm over the felt, on a way false
+ZZP   stack.Vince.14 owner null spot pot pile -1 at (0.0811, 0.0148), underside 42.000 mm over the felt, on a way false
+ZZP   stack.Sal.10 owner null spot pot pile -1 at (-0.0579, -0.0689), underside 48.000 mm over the felt, on a way false
+ZZP   stack.Sal.12 owner null spot pot pile -1 at (-0.0844, 0.0022), underside 48.000 mm over the felt, on a way false
+ZZP   stack.Sal.13 owner null spot pot pile -1 at (0.0237, -0.0830), underside 48.000 mm over the felt, on a way false
+ZZP   stack.Sal.14 owner null spot pot pile -1 at (-0.0332, 0.0290), underside 30.000 mm over the felt, on a way false
+ZZP the head: was {"p":[0,1.2,0.9],"q":[0,0,0,1]}; set (THE HEAD OF THE TAKE /home/user/stills/sheet/heap.s2.t13710.26d2d379.take.json, not turned to what is looked at here) to p (0, 1.2, 0.898), q (-0.211109, -0.000623, -0.000134, 0.977462), 24.8 deg below level, 1.010 m from what is looked at
+ZZP the take: /home/user/stills/bare/drawnroad.s2.t13710.list.10c4b9b1.take.json, 79862 bytes
+      Tests  1 passed (1)
+   Duration  6.60s (transform 1.94s, setup 0ms, import 2.46s, tests 3.92s, environment 0ms)
+END 7:46:48 AM
+TAKE /home/user/stills/bare/drawnroad.s2.t13710.list.10c4b9b1.take.json 79862 bytes sha256 155cfa64f14aeede9bfdbb982e1c8ec7624780ad3115ebce53879bdca84488fb
