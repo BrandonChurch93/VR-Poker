@@ -1,0 +1,77 @@
+THE UPPER LIP'S RED, THIRD FORM: BARS AS WORDS (lead's B5471 (4) and his word of 4:27 PM MT, Dec 9, 2026; clock read
+4:41:36 PM MT by mine). Vince's second head builder. Words alone: no tool for these bars is made by this commit, no trial
+exists, no build, no draw, nothing placed. The second form is CLOSED as built (B5471 (1)) and stays unplaced.
+Each bar below comes from a find the two readers of sheet m467 (rq3, w2) made on the second form, or from the raster read
+of Report 76. Where the copy gives no number it is said, and the smaller change is taken.
+
+WHAT STANDS FROM BEFORE, UNCHANGED AND NOT REWORDED
+  U1 to U10 of scratch/upper_lip_red_rest.bars.txt (88113c80), each read on the third form as on the second; U1's "no
+  more than 4" and U3's "no more than 2" are the lead's allowances with no measured basis beyond the copy's 0 (B5358 (4)).
+  U6 with them: no point behind the lips is written, the line's own points keep their COLOR_0 to the byte.
+  The means is COLOR_0 alone, +0 B (film 9,989,532 B, spare 10,468 B), nothing outside COLOR_0, R unchanged at 255.
+
+THE FORM IN WORDS (what the bars below are read against; its numbers come by a sum before the make, in a committed file)
+  ONE rule for every written point of a tier: its depth (255 less G, and the same in B) is ONE base depth times a
+  fall-off by the point's rest place. No group stands apart: the 9 middle points of film (0, 171, 353, 2412, 5524, 5525,
+  5815, 5829, 6334) carry the rule's colour like their neighbours. The points left white by the second form (film 6,
+  rough 2) stay white: they were left out for the lips' line and that is not opened here.
+  Sideways the fall-off is 1 where the point stands no more than 23 mm from the middle at rest, falls in a straight line
+  to 0 at 31 mm, and is 0 beyond: the stretch I name is 8 mm at each end, on both tiers. So the corners' points (24 and
+  24 on film, rest places 38.7 to 50.7 mm out) and the lower lip's ends' points (10, 8 and 2 on film, 31.6 to 46.4 mm
+  out) are written by nothing.
+  Upward the written set reaches the upper lip's upper border and no further; the border's place on the head is cut by
+  the tool from the copy's lip height (V2) and is printed before the make.
+
+THE BARS (each read on ONE draw a tier and a pose of the same picture by the same reader; rest from seat1, the laugh at
+C6.21 tick 60 by the 13.3 degree camera; against the placed pair film ce2108cb, rough b8de1b3f; a raster read is a read of
+the page's own cells as scratch skin_paint/off_lip_read.py makes it)
+  V1  the middle's step (both readers: a pink peak at the laugh and a salmon spot at rest on film). On the files: every
+      written point holds the rule's colour to 1 level; on film the 9 middle points differ from each written point they
+      share a triangle with by no more than the rule's own fall between their places (26 levels today; 0 where both stand
+      within 23 mm). On the rest stills, each tier: the mean R over G of the upper lip's px in the 11 middle columns, over
+      the same in the columns left of them and over the same in the columns right of them (of the 28 free of the stick),
+      is each no greater than the greater of the copy's own two by the same reader. The copy gives these two numbers; the
+      tool reads them on a copy in /dev/shm and prints them before any draw. At the laugh the copy gives no number in my
+      measure: there the file's part of this bar stands alone and the readers are asked again.
+  V2  the red over the lip's whole height at the laugh on film, not a rim (both readers: a rim 5 to 10 px tall). On film's
+      laugh still, over the columns between the two corners, the middle value of the height, up from the opening's upper
+      edge, of the px made redder than the placed pair's (G lower by 3 levels or more) is no less than the copy's upper
+      lip height at the laugh less 1 px, the copy's height taken in parts of the mouth's width and brought to the still's
+      mouth width. The copy gives this number; the tool reads it and prints it before any draw. Read on rough too, same
+      bar.
+  V3  no straight edge of the field on rough; both ends fall off (w2: three edges in the second form's cell alone, two at
+      the left corner). On the files, both tiers: the depth of every written point is the base depth times the fall-off
+      above, to 1 level, and 0 beyond 31 mm. On rough's laugh still: along the lip between 23 mm and 31 mm out at each
+      end, the mean G drop against the placed pair, column by column, never rises going outward by more than 2 levels,
+      and is under 3 levels at the outermost column of the stretch. The 2 and the 3 are mine: the copy has no placed pair
+      to drop against, so it gives no number here. Said so.
+  V4  no px above the lip's upper border moved at rest (rq3 and w2: a paler pink above the band on rough, 181 px by w2's
+      band). On each tier's rest still the px that differ at all from the placed pair's and lie more than 4 px above the
+      line's row (4 px is U2's own upper limit: the copy's 3.0 px and 1 px) are 0. The second form's count by this same
+      measure is read from its held stills and printed before the make.
+  V5  the lip against its skin no less red than the second form's, by my raster. On each tier at rest: the mean R over G
+      over the 28 columns free of the stick in the 3 rows above the line's row (the copy's lip height), over the mean R
+      over G of the skin in the same columns 6 to 10 px above the line's row, is no less than the second form's by the
+      same reader on its held stills. At the laugh, each tier, the same with V2's band between the corners in place of the
+      3 rows, and the skin 6 to 10 px above the band. The second form's four numbers are printed before the make.
+  V6  off the lip at the laugh on film (lead's 4:27 PM; w2: 1,609 px off his band, all of them the second form's own
+      corner and end points by Report 76). By my raster on film's laugh still: the px that differ at all from the placed
+      pair's and lie outside V2's band between the corners are no more than 160. The 160 is mine, a tenth of the reader's
+      1,609, with this basis and no other: today 151 of the differing px are edge px that show mostly upper teeth, lining
+      or gums beside the lip's rim (105, 35, 11), which any colour on the rim moves. The copy gives no number. The second
+      form's count by this same measure is printed before the make.
+  V7  no px that shows skin behind the lips is made redder (lead's 4:27 PM; today film 210, rough 129 by Report 76). By my
+      raster on each tier's laugh still: the px of which most cells show skin behind the lips and in which G or B is lower
+      than the placed pair's are 0. Said before the build: along the rim the triangles that join the lip's lowest written
+      points to the line's own points behind them show as skin behind the lips; for 0 the rim's points that corner such a
+      triangle shown at the laugh stay white. If the sum shows that this breaks U1 to U3 at rest, I mail the lead the
+      sum's numbers before any make and reword nothing.
+  V8  the rest as before: the tests as U9 (tsc exit 0; the gate's 14 red rows the same by name; tests/faces.head.vince
+      the same 47 rows, 31 passed, 5 expected fail, the same 11 failed; the joiner's three each alone with its time; no
+      timeout lengthened); files as U8; U10's list and every other item NOT MET by name neither claimed nor moved unsaid;
+      the first mouth's builder is mailed the written rows before any carry, and reads his fit if a written point stands
+      on a loop row (0 today).
+  Order: a sum first (a sum decides nothing), the form's numbers in a committed file, ONE make, the draws one at a time
+  and each named with its purpose first, the rows, the gate alone, then ONE blind sheet with a null row through the
+  clerk, the key to the lead alone. Any NOT MET: named, numbers only, no second make without a word. Nothing placed
+  before two readers and the lead's word.
