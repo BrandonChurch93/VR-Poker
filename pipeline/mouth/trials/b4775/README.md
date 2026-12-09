@@ -59,7 +59,7 @@ thing and are not the hollow's own points.
 A find on the tools: `unlithead.py` laid over a head on the scratch tree /tmp/wt231 gives a lit still with NO head drawn (the neck's stump and the
 wall; the parts picture is as ever). Two draws went on that (the zone probe and VT78 plain); their stills are cleared. The probe was drawn again lit.
 
-## B4775 (1): the print of the 3 px pale mark on the upper lip, rough from the seat (12:52 to 12:58 AM MT, Dec 9)
+## B4775 (1): the print of the 3 px pale mark on the upper lip, rough from the seat (12:52 to 12:56 AM MT, Dec 9)
 
 Both readers of m370 named it in row 5 cell A; it stands at still px x 512, y 552..554 in VT78's rough laugh from the seat (26.3 degrees), 183, 130, 103
 on skin of 168, 98, 75, 8 px above the upper row's own top px in that column (y 562); it is in VT78, VT69 and the carried VT66 and not in the head's
