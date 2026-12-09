@@ -121,3 +121,20 @@ State at 12:29 PM MT, Dec 9:
 - Rebuild h2: the tool on /dev/shm/t/w7.{film,rough}.glb (the
   standing raw pair) and h1b's raw pair, tree /dev/shm/fs1 (the
   second mouth's c72fe573a), as the job's lines 24 and 25 say.
+
+## State at 3:27 PM MT, Dec 9 (B5377, B5413)
+
+- Two readers' finds on the second mouth's sheet s96 stand on
+  NOT_MET.md by name (its last section); no build is ordered.
+  Readers: raw_head_against_fitted_head_points_in_order.py,
+  two_traces_of_a_box_px_by_the_draw.py,
+  sheet_cell_px_to_a_still_px_by_best_match.py (e8d7449ff);
+  jobs job_two_finds_*.sh; proofs b5377_*, b5413_* (04441ef8e).
+- h2 in its private copy: rows after chains 1, 2, 3a, 3 are in
+  suite_rows_h2_in_the_copy_after_chain_*.json. After chain 3:
+  362 rows, 279 red (94 by value, 185 unread). Chains 8, 4, 9
+  queued as 0968 to 0970; the eyes' chains are not queued.
+- The tip 010bfedb of the NOT TO LAY branch stays unnamed (B5413
+  (3)): it waits on the fitted pair made over it, the others'
+  records remade, and its three steps' readers (675c7a583,
+  3e1e7bad7, 6027d941a).

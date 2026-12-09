@@ -862,3 +862,41 @@ three px there read as skin by the reader's rule (read inline by
 me). I hold no next form for the eyes by the lids' points:
 e1 at k 0.3 gave 17 with E1 and E2 NOT MET. Whose the colour is
 (the ball's paint, the light) is UNKNOWN; no build.
+
+## Two readers' finds on the second mouth's sheet (3:27 PM MT, Dec 9; B5377 (2), B5413)
+
+By name on this list; no build is ordered. Sheet s96 of the
+second mouth (the clerk's m458), the fit's cell, which holds the
+standing film head 1b847a62 fitted. Readers' words STATED; the
+numbers MEASURED (04441ef8e, b5413_*.json; 50e92c727, b5377_*).
+
+1. A lump on the upper lip's rim at the right, film, the laugh's
+   peak (row 1) and the carried hold (row 3). NOT MET, mine by
+   name (B5413 (2); B5415 (1) STATED by the second mouth). At the
+   measured mapping (cell px plus 604, 440 and 603, 440) the
+   box of row 1 holds 403 px: skin 319, upper teeth 54, lining
+   26, gums 4; of the skin px 17 differ from the raw head's still
+   by more than 8. Row 3: 243 px: skin 137, upper teeth 104,
+   lining 2; 14 skin px differ. By the files the fit moves the
+   head's points at these two faces by 0.2 mm at most. The second
+   mouth's read (STATED by him, his mail 186): the raw head's own
+   right against its left at the peak stands higher by 0.37 to
+   1.33 mm at 28 to 44 mm out and further front by 1.5 to 3.1 mm.
+   No bar is written; no form is held; no build.
+2. Saw-toothed lip edges at both corners, film, line A6.79 frame
+   171 (row 4). At the measured mapping (plus 609, 439 and 603,
+   442): the left corner's box 108 px: lining 70, skin 38 (5 skin
+   px differ from the raw); the right's 66 px: skin 36 (19
+   differ), lining 30. At this face the fit moves 119 of the
+   head's points over 0.5 mm, 1.0 mm at most. Whose the edge is
+   (the head's skin meeting the fit's lining): UNKNOWN. Numbers
+   sent to the second mouth in one mail. No build.
+3. A short dark bit above the right-end teeth, row 1 (z2): box
+   854,528,864,536, 80 px: upper teeth 53, skin 27. Read inline
+   by me (no committed reader): of 33 px under luma 70 there, 27
+   are skin and 6 upper teeth; 31 of them are under 70 in the raw
+   still too. No build.
+
+The two frames: the second mouth's stills and mine both hold the
+look on 0, 1.25, 0.898 and differ by more than a shift (best
+match mean 19.6 to 22.8, not 0); why: UNKNOWN.
