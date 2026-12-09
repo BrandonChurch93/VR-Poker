@@ -348,3 +348,55 @@ describe("what comes down on the thing Sal has touched, before he lifts it (B142
     expect(rows.filter((r) => !r.includes("not asked")).length).toBeGreaterThanOrEqual(4 * 17);
   });
 });
+
+// The fall itself, with no let-go rule over it (the lead's B4208, Dec 8, 2026: the cause of the dice's row). A
+// touched thing is on a way by name from the touch (`data.path`), and the rule that brings a falling thing down
+// off a standing thing's edge left out every thing on a way: so a thing that fell on a touched thing was held up
+// by it and not sent off its edge as off the same thing not touched. The rows above did not see it where the
+// let-go refused both falls alike. Here a thing is put in the air over the item with no hand and no let-go.
+describe("a thing that falls on the thing Sal has touched goes as on the same thing not touched (the bare fall)", () => {
+  const rows: string[] = [];
+  const FALLING = ["keys", "roll", "lighter"] as const;
+  const run = (item: string, what: string, taken: boolean) => {
+    const n = night();
+    n.step(3);
+    const t = n.buy("bought.1", item)[0];
+    if (!t || t.where !== "table" || !mayTakeOff(n.world.things.list, t)) return null;
+    const g = n.world.things.list.find((x) => x.kind === what && x !== t && x.where === "table" && x.heldBy === null && (x.owner === "You" || what !== "roll"));
+    if (!g) return null;
+    const top = topOf(t);
+    const since = taken ? n.name(t.id) : n.tick();
+    n.step(TAKE_WAY.touchTicks + 2);
+    g.p = [t.p[0], top + 0.03 + kindOf(g.kind).size[1] / 2, t.p[2]];
+    g.v = [0, 0, 0];
+    g.w = [0, 0, 0];
+    g.where = "air";
+    g.asleep = false;
+    const way: Vec3[] = [];
+    while (n.tick() - since < TAKE_WAY.liftTicks) { n.step(1); way.push([g.p[0], g.p[1], g.p[2]]); }
+    return { way, edge: String(g.data.edge ?? "none") };
+  };
+  for (const item of ITEMS) {
+    it(`${item}: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift`, () => {
+      const offs: [string, number][] = [];
+      for (const what of FALLING) {
+        const plain = run(item, what, false);
+        const taken = run(item, what, true);
+        if (!plain || !taken) { rows.push(`${item}, ${what}: not asked`); continue; }
+        let off = 0;
+        for (let i = 0; i < plain.way.length; i++) off = Math.max(off, mm(taken.way[i], plain.way[i]));
+        rows.push(`${item}, ${what}: off ${off.toFixed(6)} mm over ${plain.way.length} ticks; on the edge of ${plain.edge} not touched, of ${taken.edge} touched`);
+        offs.push([what, off]);
+      }
+      // The bar is the file's own for "the same place", 0.001 mm, and not 0: a touched thing is Sal's and stands
+      // still, the same thing not touched gives way a hair to what comes off its edge. MEASURED Dec 8, 2026: the
+      // lighter off the first dart moves that dart 0.0015 mm when it is not touched and is itself 0.00041 mm
+      // off; the other 50 pairs read 0. Before the mend the 51 pairs read 18.5 to 116.4 mm.
+      for (const [what, off] of offs) expect(off, `${item}, ${what}: off the fall over the thing not touched, mm`).toBeLessThanOrEqual(0.001);
+    });
+  }
+  it("the rows", () => {
+    console.log(`ROWS the bare fall over the touched thing, ${rows.length}:\n${rows.join("\n")}`);
+    expect(rows.filter((r) => !r.includes("not asked")).length).toBeGreaterThanOrEqual(3 * 17);
+  });
+});
