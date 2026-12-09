@@ -4,26 +4,26 @@
  "rules": 1,
  "rowsInScript": 657,
  "rows": 657,
- "voiced": 634,
- "silent": 23,
+ "voiced": 635,
+ "silent": 22,
  "checked": 598,
- "bytes": 3214040,
+ "bytes": 3214609,
  "largest": {
   "id": "D2.59",
   "bytes": 18224
  },
  "byTiming": {
   "checked": 598,
-  "pulses": 36,
-  "silent": 23
+  "pulses": 37,
+  "silent": 22
  },
  "byRoute": {
   "letters": 598,
   "pulses": 59
  },
  "withWarnings": 162,
- "indexBytes": 53668,
- "meanBytes": 4892,
+ "indexBytes": 53670,
+ "meanBytes": 4893,
  "presets": {
   "Sal": {
    "from": "pipeline/blender/sal/sal.json",
@@ -549,7 +549,7 @@
   "E9.04": 9243,
   "E9.05": 2579,
   "F1.01": 2429,
-  "F1.02": 2429,
+  "F1.02": 2998,
   "F1.03": 13496,
   "F1.04": 5747,
   "F1.05": 2392,
