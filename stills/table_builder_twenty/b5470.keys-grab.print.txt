@@ -1,0 +1,21 @@
+B5470 (1)(i): can the staked keys be taken up from the pot's middle by the player's hand on the line. table_builder_twenty, Dec 9, 2026. b9900872 (the tree 34cd2458 = b9900872 + the pot trial, which changes no file read here). Headset: UNKNOWN.
+BY THE CODE (STATED): src/scenes/table/queries.ts, grabbable (lines 143 to 160) lists every free thing in reach and leaves out only a thing Sal is taking off the table; hold (lines 207 to 240) refuses only a thing away, a thing on a man, and a thing being taken off. src/hands/system.ts line 431 refuses a man's own thing (owner Sal, Vince or Donnie: line 150). The staked keys have owner none (money.ts, toPot, line 257).
+BY ONE PROBE (MEASURED, zz_keysgrab, the world alone, seed 3):
+KEYSGRAB seed 3, hold true: 102170 ticks
+  tick 98339: HAPPENING {"kind":"keys_offered","holdSeconds":20,"tick":98338,"hand":18}
+  tick 98720: HAPPENING {"kind":"keys_staked","tick":98719,"hand":18}
+  tick 98810: HAPPENING {"kind":"keys_matched","man":"Donnie","stacks":5,"dollars":50,"tick":98809,"hand":18}
+  tick 98900: HAPPENING {"kind":"keys_matched","man":"Vince","stacks":5,"dollars":50,"tick":98899,"hand":18}
+  tick 98990: HAPPENING {"kind":"keys_matched","man":"Sal","stacks":5,"dollars":50,"tick":98989,"hand":18}
+  tick 100000: BEFORE: where table, held by null, path false, asleep true, owner null, spot pot, at (0.0, 744.0, 0.0); world.hands.right.holds null, left null
+  tick 100000: the hands' port near (reach 0.2 m, right): 20 things, the keys among them YES, owner on the shape null, a man's own (the hands' refusal) NO; nearest five: keys, stack.You.16, stack.Vince.20, stack.Vince.28, stack.Donnie.6
+  tick 100000: the table's grabbable at 10 mm over the keys: stack.Donnie.6 0.0 mm grip banded stack; stack.Vince.20 0.5 mm grip banded stack; keys 6.0 mm grip car keys; stack.You.16 16.0 mm grip banded stack; stack.Vince.28 34.2 mm grip banded stack
+  tick 100000: the table's hold(keys, right, a grip 150 mm up and 250 mm toward the seat) answers true; AFTER: where hand, held by right, path false, asleep false, owner null, spot pot, at (0.0, 894.0, 250.0)
+  tick 101517: HAPPENING {"kind":"keys_lost","tick":101516,"hand":18}
+  tick 101930: HAPPENING {"kind":"hand_ended","dollarsAfter":{"Donnie":650,"You":0,"Vince":310,"Sal":240},"tick":101929,"hand":18}
+  the night's last tick 102170: where hand, held by right, path false, asleep false, owner null, spot pot, at (0.0, 894.0, 250.0); over true; reason null
+   ✓ keysgrab  24126ms
+      Tests  1 passed (1)
+   Start at  23:28:45
+   Duration  26.49s (transform 1.68s, setup 0ms, import 2.16s, tests 24.13s, environment 0ms)
+READ: NOT REFUSED. The hands' port lists the keys within reach with owner none; the table's hold answers true and the keys are in the right hand. keys_lost comes on the same tick (101,517), the hand ends and the night ends on the same ticks (101,930; 102,170), and the keys are in the hand, owner none, at the night's last tick. (No hands' system runs in this probe: the hold is the table's own call, and nothing carries the keys after it.) Seen beside: at 10 mm over the keys' middle the table's grabbable lists two stacks of the pot nearer than the keys (stack.Donnie.6 at 0.0 mm, stack.Vince.20 at 0.5 mm).

@@ -1,0 +1,50 @@
+// A reading tool of table_builder_twenty's, no bar (the lead's B5470 (1)(i)): can the staked keys be taken up
+// from the pot's middle by the player's hand on the line. The world alone, seed 3 (keys_lost), the made-up player.
+// At ZZ_AT (after the last keys_matched, before keys_lost): what the hands' port answers near the keys, whether
+// the hands' own filter (a man's own thing) would refuse them, what the table's hold answers; then the night
+// goes on and every change of the keys' state is printed.
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
+import { tablePort } from "../src/hands/table-port";
+import { grabbable, hold } from "../src/scenes/table/queries";
+import type { Thing } from "../src/core/world";
+
+it("keysgrab", { timeout: 600_000 }, async () => {
+  await readTheList();
+  const seed = Number(process.env.ZZ_SEED ?? 3), at = Number(process.env.ZZ_AT ?? 100000), doHold = process.env.ZZ_HOLD !== "0";
+  const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = n.engine.world;
+  const out: string[] = [];
+  let was = "", ticks = 0;
+  const keys = () => (world.things.list as Thing[]).find((t) => t && t.kind === "keys")!;
+  const say = (k: Thing) => `where ${k.where}, held by ${String(k.heldBy)}, path ${k.data?.path === true}, asleep ${k.asleep}, owner ${String(k.owner)}, spot ${String(k.data?.spot)}, at (${k.p.map((x) => (x * 1000).toFixed(1)).join(", ")})`;
+  for (let i = 0; i < 400000 && !world.game.over; i++) {
+    n.engine.step(1);
+    ticks++;
+    for (const h of world.game.happenings as { kind: string }[]) if (h.kind.startsWith("keys_") || h.kind === "move_refused" && world.tick > at - 2000 || h.kind === "hand_ended" && world.tick > at) out.push(`  tick ${world.tick}: HAPPENING ${JSON.stringify(h).slice(0, 200)}`);
+    for (const h of world.things.happened as { what: string; id?: string }[]) if (h.id === "keys" && world.tick >= at) out.push(`  tick ${world.tick}: TOLD ${JSON.stringify(h).slice(0, 200)}`);
+    const k = keys();
+    if (world.tick === at) {
+      out.push(`  tick ${at}: BEFORE: ${say(k)}; world.hands.right.holds ${String(world.hands.right.holds)}, left ${String(world.hands.left.holds)}`);
+      const point: [number, number, number] = [k.p[0], k.p[1] + 0.01, k.p[2]];
+      const near = tablePort.near(world, point, 0.2, "right");
+      const mine = near.find((s) => s.id === k.id);
+      out.push(`  tick ${at}: the hands' port near (reach 0.2 m, right): ${near.length} things, the keys among them ${mine ? "YES" : "NO"}${mine ? `, owner on the shape ${String((mine as { owner?: unknown }).owner)}, a man's own (the hands' refusal) ${["Sal", "Vince", "Donnie"].includes(String((mine as { owner?: unknown }).owner)) ? "YES" : "NO"}` : ""}; nearest five: ${near.slice(0, 5).map((s) => s.id).join(", ")}`);
+      const g = grabbable(world.things, point);
+      out.push(`  tick ${at}: the table's grabbable at 10 mm over the keys: ${g.slice(0, 5).map((x) => `${x.id} ${(x.distance * 1000).toFixed(1)} mm grip ${x.grip}`).join("; ")}`);
+      if (doHold) {
+        const grip = { p: [0, k.p[1] + 0.15, 0.25] as [number, number, number], q: [0, 0, 0, 1] as [number, number, number, number] };
+        const ok = hold(world.things, k.id, "right", grip);
+        out.push(`  tick ${at}: the table's hold(keys, right, a grip 150 mm up and 250 mm toward the seat) answers ${ok}; AFTER: ${say(k)}`);
+      }
+      was = say(k).replace(/, at .*/, "");
+    }
+    if (world.tick > at) {
+      const state = say(k).replace(/, at .*/, "");
+      if (state !== was) { out.push(`  tick ${world.tick}: ${say(k)}`); was = state; }
+    }
+  }
+  out.push(`  the night's last tick ${world.tick}: ${say(keys())}; over ${String(world.game.over)}; reason ${JSON.stringify((world.game as { overWhy?: unknown; ended?: unknown }).overWhy ?? (world.game as { ended?: unknown }).ended ?? null)}`);
+  console.log(`KEYSGRAB seed ${seed}, hold ${doHold}: ${ticks} ticks\n${out.slice(0, 60).join("\n")}`);
+});
