@@ -1,0 +1,15 @@
+audio/voice/source/F1.17.take1.wav: 2.240 s, 2 bursts
+  burst 1: 0.09 to 0.81 s (0.72 s); peak -16.4 dBFS; pitched 32 of 157 = 20.4 in 100 (bar 5); notes 0
+  burst 2: 1.41 to 1.89 s (0.48 s); peak -22.9 dBFS; pitched 1 of 109 = 0.9 in 100 (bar 5); notes 0
+audio/voice/source/F1.17.take1.remake.wav: 2.240 s, 2 bursts
+  burst 1: 0.10 to 0.85 s (0.75 s); peak -15.9 dBFS; pitched 20 of 163 = 12.3 in 100 (bar 5); notes 0
+  burst 2: 1.50 to 1.98 s (0.48 s); peak -22.1 dBFS; pitched 0 of 109 = 0.0 in 100 (bar 5); notes 0
+audio/voice/source/F1.17.take1.third.wav: 0.960 s, 2 bursts
+  burst 1: 0.29 to 0.44 s (0.15 s); peak -3.2 dBFS; pitched 27 of 43 = 62.8 in 100 (bar 5); notes 0
+  burst 2: 0.73 to 0.94 s (0.21 s); peak -10.1 dBFS; pitched 19 of 49 = 38.8 in 100 (bar 5); notes 0
+audio/voice/source/F1.17.take1.fourth.wav: 0.960 s, 1 bursts
+  burst 1: 0.29 to 0.56 s (0.27 s); peak -12.0 dBFS; pitched 54 of 67 = 80.6 in 100 (bar 5); notes 0
+audio/voice/source/F1.15.take1.wav: 1.760 s, 1 bursts
+  burst 1: 0.11 to 1.52 s (1.41 s); peak -8.8 dBFS; pitched 267 of 295 = 90.5 in 100 (bar 5); notes 2
+audio/voice/source/F1.15.take1.remake.wav: 1.600 s, 1 bursts
+  burst 1: 0.20 to 1.02 s (0.82 s); peak -3.4 dBFS; pitched 104 of 177 = 58.8 in 100 (bar 5); notes 0

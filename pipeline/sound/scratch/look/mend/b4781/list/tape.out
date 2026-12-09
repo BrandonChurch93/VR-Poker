@@ -1,0 +1,12 @@
+tape.load.take1.wav: 3.000 s; allowed silence 0.75 s
+  countingParts: {"parts":[{"start":0.03,"end":0.4},{"start":1.73,"end":2.18}],"slivers":2}
+  PASS length: 3.000 s against the row's 3 s (off by 0.000 s; allowed 0.300 s)
+  PASS no clipping: 0 runs of 3 or more samples at full scale
+  PASS not silent: the loudest peak is -3.2 dB (silent is under -45 dB: kit/addenda/007, M13)
+  FAIL one sound, no hole: 2 sounding parts count; 2 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count i
+tape.load.take1.remake.wav: 3.000 s; allowed silence 0.75 s
+  countingParts: {"parts":[{"start":0.04,"end":0.09},{"start":0.14,"end":0.33},{"start":0.34,"end":0.45},{"start":2.2,"end":2.43},{"start":2.44,"end":2.65}],"slivers":1}
+  PASS length: 3.000 s against the row's 3 s (off by 0.000 s; allowed 0.300 s)
+  PASS no clipping: 0 runs of 3 or more samples at full scale
+  PASS not silent: the loudest peak is -7.3 dB (silent is under -45 dB: kit/addenda/007, M13)
+  FAIL one sound, no hole: 5 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count 

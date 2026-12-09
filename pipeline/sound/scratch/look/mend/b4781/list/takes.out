@@ -1,0 +1,40 @@
+audio/voice/source/F1.17.take1.wav: 2.240 s
+  pitchedShare: 72 of 335 sounding frames = 21.492537313432837 in 100 (a breath's bar: at most 5)
+  bursts: [object Object]
+  stop-start lines named: ["a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 2.24 s long; 2 bursts of 0.72, 0.48 s, gaps of 0.60 s (MEASURED); named stop-start by (a) a silence of 0.60 s, 0.5 s or longer; (c) a silence of 0.60 s beside a burst of 0.48 s, shorter than 0.6 s. UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"]
+  humNotes: [{"start":0.86,"end":0.98,"hz":302,"slide":0.3}] (a hum's bar: 3 notes or more)
+audio/voice/source/F1.17.take1.remake.wav: 2.240 s
+  pitchedShare: 43 of 323 sounding frames = 13.312693498452012 in 100 (a breath's bar: at most 5)
+  bursts: [object Object]
+  stop-start lines named: ["a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 2.24 s long; 2 bursts of 0.75, 0.48 s, gaps of 0.65 s (MEASURED); named stop-start by (a) a silence of 0.65 s, 0.5 s or longer; (c) a silence of 0.65 s beside a burst of 0.48 s, shorter than 0.6 s. UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"]
+  humNotes: [{"start":0.84,"end":1,"hz":381,"slide":0.1}] (a hum's bar: 3 notes or more)
+audio/voice/source/F1.17.take1.third.wav: 0.960 s
+  pitchedShare: 45 of 150 sounding frames = 30 in 100 (a breath's bar: at most 5)
+  bursts: [object Object]
+  stop-start lines named: ["a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.96 s long; 2 bursts of 0.15, 0.21 s, gaps of 0.29 s (MEASURED); named stop-start by (d) bursts shorter than 0.25 s make 100 in 100 of the voiced time, over 15. UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"]
+  humNotes: [] (a hum's bar: 3 notes or more)
+audio/voice/source/F1.17.take1.fourth.wav: 0.960 s
+  pitchedShare: 54 of 149 sounding frames = 36.241610738255034 in 100 (a breath's bar: at most 5)
+  bursts: [object Object]
+  stop-start lines named: ["a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.96 s long; 1 burst of 0.27 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"]
+  humNotes: [] (a hum's bar: 3 notes or more)
+audio/voice/cuts/F1.17.wav: 0.870 s
+  pitchedShare: 54 of 149 sounding frames = 36.241610738255034 in 100 (a breath's bar: at most 5)
+  bursts: [object Object]
+  stop-start lines named: ["a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.87 s long; 1 burst of 0.27 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"]
+  humNotes: [] (a hum's bar: 3 notes or more)
+audio/voice/cuts/D2.r04.wav: 0.740 s
+  pitchedShare: 1 of 141 sounding frames = 0.7092198581560284 in 100 (a breath's bar: at most 5)
+  bursts: [object Object]
+  stop-start lines named: ["a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.74 s long; 1 burst of 0.57 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"]
+  humNotes: [] (a hum's bar: 3 notes or more)
+audio/voice/source/F1.15.take1.wav: 1.760 s
+  pitchedShare: 273 of 308 sounding frames = 88.63636363636364 in 100 (a breath's bar: at most 5)
+  bursts: [object Object]
+  stop-start lines named: ["a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.76 s long; 1 burst of 1.41 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"]
+  humNotes: [{"start":0.14,"end":0.31,"hz":117,"slide":-0.5},{"start":0.49,"end":0.62,"hz":166,"slide":0.4}] (a hum's bar: 3 notes or more)
+audio/voice/source/F1.15.take1.remake.wav: 1.600 s
+  pitchedShare: 104 of 268 sounding frames = 38.80597014925373 in 100 (a breath's bar: at most 5)
+  bursts: [object Object]
+  stop-start lines named: ["a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.60 s long; 1 burst of 0.82 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"]
+  humNotes: [] (a hum's bar: 3 notes or more)

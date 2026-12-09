@@ -1,0 +1,18 @@
+/tmp/look/mend/b4781/list/cuts/F1.17.take1.stretch2.wav: burst 0.16 to 0.75 s; 13 pitched frames (fields t,hz): 0.140s 366Hz; 0.800s 311Hz; 0.805s 309Hz; 0.810s 309Hz; 0.815s 308Hz; 0.820s 309Hz; 0.825s 310Hz; 0.830s 310Hz; 0.835s 309Hz; 0.840s 310Hz; 0.845s 311Hz; 0.850s 311Hz; 0.865s 310Hz
+   silence kept each side 0.15 s: 0.890 s; pitched 13 of 160 = 8.1 in 100
+   silence kept each side 0.10 s: 0.790 s; pitched 8 of 150 = 5.3 in 100
+   silence kept each side 0.05 s: 0.690 s; pitched 1 of 131 = 0.8 in 100
+   silence kept each side 0.02 s: 0.630 s; pitched 1 of 119 = 0.8 in 100
+   silence kept each side 0.00 s: 0.590 s; pitched 1 of 111 = 0.9 in 100
+/tmp/look/mend/b4781/list/cuts/F1.17.take1.remake.stretch2.wav: burst 0.17 to 0.70 s; 10 pitched frames (fields t,hz): 0.115s 329Hz; 0.120s 397Hz; 0.125s 307Hz; 0.130s 254Hz; 0.135s 269Hz; 0.140s 267Hz; 0.825s 366Hz; 0.830s 364Hz; 0.835s 369Hz; 0.840s 374Hz
+   silence kept each side 0.15 s: 0.830 s; pitched 8 of 146 = 5.5 in 100
+   silence kept each side 0.10 s: 0.730 s; pitched 6 of 136 = 4.4 in 100
+   silence kept each side 0.05 s: 0.630 s; pitched 1 of 119 = 0.8 in 100
+   silence kept each side 0.02 s: 0.570 s; pitched 0 of 107 = 0.0 in 100
+   silence kept each side 0.00 s: 0.530 s; pitched 0 of 99 = 0.0 in 100
+audio/voice/cuts/D2.r04.wav: burst 0.00 to 0.58 s; 1 pitched frames (fields t,hz): 0.030s 61Hz
+   silence kept each side 0.15 s: 0.730 s; pitched 1 of 126 = 0.8 in 100
+   silence kept each side 0.10 s: 0.680 s; pitched 1 of 126 = 0.8 in 100
+   silence kept each side 0.05 s: 0.630 s; pitched 1 of 119 = 0.8 in 100
+   silence kept each side 0.02 s: 0.600 s; pitched 1 of 113 = 0.9 in 100
+   silence kept each side 0.00 s: 0.580 s; pitched 1 of 109 = 0.9 in 100
