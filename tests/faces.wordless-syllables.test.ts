@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+// @ts-expect-error a plain module with no types
 import { hearing, readSameWords } from "../pipeline/sound/lib/words.mjs";
 
 describe("B4243 / B4289: wordless syllables bah, ohh, ohhh, ooh (F1.07, F1.09, F1.36, F1.37)", () => {
