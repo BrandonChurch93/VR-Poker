@@ -145,6 +145,16 @@ print_lips_measured_with_a_trial_laid_f1p_and_standing.json.
   before both answers and the lead's word. Prints:
   trial_h1b_read_*.json, suite_rows_h1b_gate_*.json,
   gates_on_trial_h1b_on_the_joiners_tip_0c9c5c51.log.txt.
+  THE ROWS IN A PRIVATE COPY OF THE FOLDER (B5032 (2), B5072;
+  the folder itself is not touched), MEASURED by the suite's own
+  rows after each chain (suite_rows_h1b_in_the_copy_after_chain_
+  *.json): after chain 1 (the files alone) 36 red by value, 146
+  unread rows that pass on the standing pair; after chain 3's
+  readers (the mouth on the page, both tiers; 7:48 AM MT, Dec 9)
+  85 red by value, 114 such unread rows. Red by value on h1b and
+  not on the standing pair: 0 so far. The boxes, the fitted pair,
+  the chin, the eyes and the lids are read next; this line is
+  written again at their end.
 
 ## The picture-left mouth corner
 
