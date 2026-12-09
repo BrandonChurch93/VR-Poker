@@ -1,0 +1,6 @@
+vt67film: upper row 14143 px, x 310 to 635 (326), y 569 to 634, height median 45.0 px (tallest column 50); lower row 712 px, x 404 to 576 (173), y 682 to 697, height median 5.0 px (tallest column 12)
+   height over the upper row's: by the median column 0.111, by the box 16 over 66 = 0.242 (bar 0.35 by both, B4500 (4): NOT MET); px over the upper row's 0.050 (bar 0.15: NOT MET); width over the upper row's 0.531
+   pieces of 4 px or more: 4 (202 px, x 404 to 439; 59 px, x 442 to 464; 9 px, x 510 to 516; 442 px, x 518 to 576); smaller: 0; columns of break between its ends: 48 (one unbroken strip: NOT MET)
+vt66rough: upper row 14441 px, x 304 to 637 (334), y 556 to 632, height median 44.0 px (tallest column 50); lower row 687 px, x 402 to 559 (158), y 678 to 694, height median 5.0 px (tallest column 10)
+   height over the upper row's: by the median column 0.114, by the box 17 over 77 = 0.221 (bar 0.35 by both, B4500 (4): NOT MET); px over the upper row's 0.048 (bar 0.15: NOT MET); width over the upper row's 0.473
+   pieces of 4 px or more: 2 (238 px, x 402 to 464; 449 px, x 488 to 559); smaller: 0; columns of break between its ends: 23 (one unbroken strip: NOT MET)

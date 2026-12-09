@@ -1,0 +1,45 @@
+/tmp/vinB/VT68/vince-head.film.glb: 24524 points, lower row 804 points, 68 shapes; mm; 'in src' = the name stands in a .ts file under src/faces
+  jawOpen                farthest  58.14, down  50.56  in src
+  viseme_aa              farthest  33.51, down  27.72  not in src
+  viseme_O               farthest  21.03, down  17.40  not in src
+  viseme_TH              farthest  19.36, down  16.02  not in src
+  viseme_E               farthest  16.86, down  13.95  not in src
+  viseme_kk              farthest  13.86, down  11.47  not in src
+  jawForward             farthest  13.56, down   1.23  not in src
+  jawLeft                farthest  13.01, down   0.00  not in src
+  jawRight               farthest  12.99, down   0.00  not in src
+  viseme_DD              farthest   9.23, down   7.64  not in src
+  viseme_RR              farthest   7.54, down   6.24  not in src
+  viseme_I               farthest   7.45, down   6.17  not in src
+  viseme_CH              farthest   7.41, down   6.13  not in src
+  viseme_nn              farthest   6.39, down   5.29  not in src
+  viseme_U               farthest   6.20, down   5.13  not in src
+  viseme_PP              farthest   4.31, down   0.00  not in src
+  viseme_SS              farthest   3.63, down   3.00  not in src
+  mouthSmileRight        farthest   1.80, down   0.00  in src
+  mouthSmileLeft         farthest   1.80, down   0.00  in src
+  shapes that move no lower-row point by 0.005 mm: 49
+  the greatest of one shape in src at weight 1: farthest 58.14 mm (jawOpen), down 50.56 mm (jawOpen); beside 10 mm
+  face laugh      farthest  26.04, down  21.68
+  face smile      farthest   2.34, down   0.00
+  face jawOpen1   farthest  58.14, down  50.56
+  face aa         farthest  33.51, down  27.72
+  face PP         farthest   4.31, down   0.00
+  face pucker     farthest   0.00, down  -0.00
+  face frown      farthest   0.00, down  -0.00
+  face aaWidest   farthest  76.95, down  65.35
+  face laughGame  farthest  15.85, down  12.78
+  face scowl      farthest   0.00, down  -0.00
+  face laughNow   farthest  17.93, down  14.60
+  baked lines of Vince under public/faces: 174 lines, 14831 frames; curves of shapes the head file lacks: none
+    C6.10    frame   14: down  27.78 mm, farthest in the line  33.57; the mix there {'viseme_TH': 0.012, 'viseme_aa': 0.988}
+    G3.02    frame   11: down  27.72 mm, farthest in the line  33.51; the mix there {'viseme_aa': 1.0}
+    E8.05    frame   31: down  27.72 mm, farthest in the line  33.51; the mix there {'viseme_aa': 1.0}
+    E1.06    frame   14: down  27.72 mm, farthest in the line  33.51; the mix there {'viseme_aa': 1.0}
+    D5.08    frame  117: down  27.72 mm, farthest in the line  33.51; the mix there {'viseme_aa': 1.0}
+    D2.62    frame   21: down  27.72 mm, farthest in the line  33.51; the mix there {'viseme_aa': 1.0}
+    D2.58    frame  111: down  27.72 mm, farthest in the line  33.51; the mix there {'viseme_aa': 1.0}
+    D1.157   frame   13: down  27.72 mm, farthest in the line  33.51; the mix there {'viseme_aa': 1.0}
+    A6.73    frame   13: down  27.72 mm, farthest in the line  33.51; the mix there {'viseme_aa': 1.0}
+    A6.53    frame   31: down  27.72 mm, farthest in the line  33.51; the mix there {'viseme_aa': 1.0}
+  the greatest of all frames: down 27.78 mm (C6.10 frame 14); beside 10 mm; lines whose greatest is over 10 mm down: 154 of 174

@@ -6,7 +6,7 @@ The opening = the joined patch of the mouth's parts that holds the upper row (vo
 (part 2): px; the columns it stands in; its height = the median over those columns of the px of that part in the column (and the tallest column, and the box);
 then the lower row's height over the upper row's, its px over the upper row's, its width over the upper row's, and its PIECES = joined patches of lower-row px
 (8 neighbours) of 4 px or more, each with its px and columns, plus the columns between its first and last where no lower-row px stands (a break).
-Bars printed MET / NOT MET by the numbers alone: height at least 0.35, px at least 0.15, 1 piece and 0 columns of break."""
+Bars printed MET / NOT MET by the numbers alone: height at least 0.35 by the median column AND by the box (lowest less highest row of px of each; B4500 (4)), px at least 0.15, 1 piece and 0 columns of break."""
 import sys, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
@@ -26,6 +26,6 @@ for a in sys.argv[1:]:
     pl, pn = ndi.label(Lo, structure=np.ones((3, 3))); pcs = [(int((pl == i).sum()), int(np.nonzero((pl == i).any(0))[0].min()), int(np.nonzero((pl == i).any(0))[0].max())) for i in range(1, pn + 1)]
     big = sorted([q for q in pcs if q[0] >= 4], key=lambda q: q[1]); brk = (lx1 - lx0 + 1) - len(lc)
     print(f'{lab}: upper row {un} px, x {ux0} to {ux1} ({ux1 - ux0 + 1}), y {uy0} to {uy1}, height median {uh:.1f} px (tallest column {uhm}); lower row {ln} px, x {lx0} to {lx1} ({lx1 - lx0 + 1}), y {ly0} to {ly1}, height median {lh:.1f} px (tallest column {lhm})')
-    hr, pr = lh / uh, ln / un
-    print(f'   height over the upper row\'s {hr:.3f} (bar 0.35: {"MET" if hr >= 0.35 else "NOT MET"}); px over the upper row\'s {pr:.3f} (bar 0.15: {"MET" if pr >= 0.15 else "NOT MET"}); width over the upper row\'s {(lx1 - lx0 + 1) / (ux1 - ux0 + 1):.3f}')
+    hr, pr, hb = lh / uh, ln / un, (ly1 - ly0 + 1) / (uy1 - uy0 + 1)
+    print(f'   height over the upper row\'s: by the median column {hr:.3f}, by the box {ly1 - ly0 + 1} over {uy1 - uy0 + 1} = {hb:.3f} (bar 0.35 by both, B4500 (4): {"MET" if min(hr, hb) >= 0.35 else "NOT MET"}); px over the upper row\'s {pr:.3f} (bar 0.15: {"MET" if pr >= 0.15 else "NOT MET"}); width over the upper row\'s {(lx1 - lx0 + 1) / (ux1 - ux0 + 1):.3f}')
     print(f'   pieces of 4 px or more: {len(big)} ({"; ".join(f"{q[0]} px, x {q[1]} to {q[2]}" for q in big)}); smaller: {len(pcs) - len(big)}; columns of break between its ends: {brk} (one unbroken strip: {"MET" if len(big) == 1 and brk == 0 else "NOT MET"})')
