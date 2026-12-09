@@ -1,0 +1,9 @@
+a /tmp/vinB/VT78/vince-head.film.glb (8416676 B of buffer), b /tmp/vinB/VT80/vince-head.film.glb (8416676 B)
+accessors 85 and 85; meshes 4 and 4; the json less its accessors' min and max the same: True
+accessor 14 (mesh 3 prim 0 COLOR_0): differs
+accessors that differ: 1
+mesh 3 prim 0 COLOR_0 (uint8, 4 channels): rows that differ 142; by part {5.0: 142}
+   red: rows changed 142, change -0.1490 to -0.0078 (up: 0, down: 142); VT78 0.1765 to 0.8510, VT80 0.1490 to 0.8431
+   green: rows changed 0, change +0.0000 to +0.0000 (up: 0, down: 0); VT78 0.0353 to 0.1412, VT80 0.0353 to 0.1412
+   blue: rows changed 0, change +0.0000 to +0.0000 (up: 0, down: 0); VT78 0.0275 to 0.1255, VT80 0.0275 to 0.1255
+   alpha: rows changed 0, change +0.0000 to +0.0000 (up: 0, down: 0); VT78 1.0000 to 1.0000, VT80 1.0000 to 1.0000

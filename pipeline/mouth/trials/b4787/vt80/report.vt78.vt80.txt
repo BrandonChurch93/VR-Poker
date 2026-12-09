@@ -1,0 +1,5 @@
+film report keys that differ: ['hollowSides']
+   hollowSides {"fromMm": 26.0, "toMm": 40.0, "cap": [0.3, 0.075, 0.065], "middleMm": -1.0, "points": 241, "pointsTouched": 186, "pointsAtTheCap": 130, "pointsBroughtDown": 108} -> {"fromMm": 26.0, "toMm": 40.0, "cap": [0.15, 0.075, 0.065], "middleMm": -1.0, "points": 241, "pointsTouched": 186, "pointsAtTheCap": 130, "pointsBroughtDown": 148}
+   after: {'triangles': 43171, 'points': 24524, 'pieceTriangles': 4234, 'bandTriangles': 122, 'bytes': 8460216} VT78: {'triangles': 43171, 'pieceTriangles': 4234, 'bandTriangles': 122, 'bytes': 8460216}
+rough report keys that differ: []
+   after: {'triangles': 10302, 'points': 6240, 'pieceTriangles': 848, 'bandTriangles': 46, 'bytes': 3143128} VT78: {'triangles': 10302, 'pieceTriangles': 848, 'bandTriangles': 46, 'bytes': 3143128}

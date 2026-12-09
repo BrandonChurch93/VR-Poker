@@ -1,0 +1,15 @@
+VT80 laugh 13.3: upper row x 310..635, y 569..634; hollow px 15196 (x 226..717, y 538..677), median [41, 5, 3], red over 70: 382, over 50: 3079, red 85 to 95: 48
+   gums' px in the parts still: 71, of them below the upper row's lower edge (y over 634): 71
+   left corner (x 235..270, y 545..580): hollow px 771, median red 54 (5th centile 32, 95th 54), median colour [54, 19, 11], red over 70: 23, neighbour steps over 20: 41
+   right corner (x 660..700, y 545..585): hollow px 1323, median red 54 (5th centile 34, 95th 54), median colour [54, 19, 11], red over 70: 12, neighbour steps over 20: 22
+   red over 70 in the two boxes: 35
+   against the base's still: px differing at all 3486, by over 8: 2181; outside the hollow's px and 1 px of rim: differing at all 0, by over 8: 0; the parts stills: px differing 0
+VT80 laugh 26.3: upper row x 425..587, y 555..586; hollow px 3766 (x 383..628, y 539..608), median [41, 6, 3], red over 70: 132, over 50: 809, red 85 to 95: 9
+   gums' px in the parts still: 14, of them below the upper row's lower edge (y over 586): 14
+   against the base's still: px differing at all 911, by over 8: 550; outside the hollow's px and 1 px of rim: differing at all 0, by over 8: 0; the parts stills: px differing 0
+VT80 spoken frame 13.3: upper row x 434..702, y 592..619; hollow px 14781 (x 398..737, y 602..699), median [40, 5, 3], red over 70: 187, over 50: 1337, red 85 to 95: 34
+   gums' px in the parts still: 235, of them below the upper row's lower edge (y over 619): 235
+   against the base's still: px differing at all 729, by over 8: 44; outside the hollow's px and 1 px of rim: differing at all 351, by over 8: 44 (x 806..821, y 570..747, greatest 17); the parts stills: px differing 0
+VT80 spoken frame 26.3: upper row x 488..620, y 566..579; hollow px 3628 (x 469..638, y 571..617), median [40, 5, 3], red over 70: 58, over 50: 308, red 85 to 95: 8
+   gums' px in the parts still: 51, of them below the upper row's lower edge (y over 579): 51
+   against the base's still: px differing at all 196, by over 8: 6; outside the hollow's px and 1 px of rim: differing at all 122, by over 8: 6 (x 677..680, y 626..638, greatest 14); the parts stills: px differing 0
