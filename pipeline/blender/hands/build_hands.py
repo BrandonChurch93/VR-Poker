@@ -364,6 +364,40 @@ def height_to_normal_png(height, strength, out_path):
 BROAD_FLOATS = 0.16
 BROAD_FLOATS_LESS = 0.03
 BROAD_THREAD = 0.035
+# The sleeve's strip of the cloth's picture, taken twice (ruling B4473, 2). The forearm takes the strip from the hem
+# (v 0.206) to its far end (v 1) at the elbow's ring, 28.5 cm from the wrist. The piece past that ring ran the strip
+# back down again, so the picture stood mirrored there and the twill's lines turned the other way: where the two ways
+# met a border of chevrons crossed the sleeve (MEASURED Dec 8, 2026 on the built files: on film 16 of the 29 spans
+# from the 19 cm ring up had v going against the forearm's sense, on rough 1 of 7). Now the far piece starts the strip
+# again at FAR_STRIP_FROM, a whole number of the twill's ribs above the picture's foot so that the lines carry across
+# the ring, and runs it the forearm's way to v 1 at the sleeve's end. The ring is one ring of points; its faces below
+# and above carry different picture places, so the built file holds its points twice.
+# Two rows of a picture that far apart do not match: on the built sheets the rows at v 1 stood +5.9 of 255 over the
+# rows above FAR_STRIP_FROM on film (rms 8.8 round the arm) and +5.5 (rms 8.7) on rough, beside 2.9 and 2.7 between
+# the strip's own rows (pipeline/look/bench/hands_tools/hand_pins.py --rows). So the picture's slow fields (the wear,
+# the worn patches, the broad light and dark with its fade above the hem) come round: over the last STRIP_ROUND_V of v
+# under the ring each goes over into its own rows one strip's length below, and at v 1 it is the row at FAR_STRIP_FROM.
+# Below v 1 - STRIP_ROUND_V every field is as it was. tests/hands.sleeve-map.test.ts holds the rings' v.
+TWILL_RIBS_V = 134.0
+FAR_STRIP_FROM = 28.0 / TWILL_RIBS_V
+STRIP_ROUND_V = 0.10
+
+
+def come_round(field):
+    """A slow field of the cloth's picture (row 0 is v = 1), brought round so that v 1 carries the row at FAR_STRIP_FROM."""
+    res = field.shape[0]
+    rows = np.arange(res, dtype=np.float64)
+    v = 1.0 - rows / float(res)
+    w = np.clip((v - (1.0 - STRIP_ROUND_V)) / STRIP_ROUND_V, 0.0, 1.0)
+    w = w * w * (3.0 - 2.0 * w)
+    at = rows + (1.0 - FAR_STRIP_FROM) * res          # the row one strip's length below
+    j0 = np.floor(at).astype(np.int64)
+    f = (at - j0)[:, None]
+    below = field[j0 % res] * (1.0 - f) + field[(j0 + 1) % res] * f
+    out = field.copy()
+    on = w > 0.0
+    out[on] = field[on] * (1.0 - w[on, None]) + below[on] * w[on, None]
+    return out
 # The pale thread across one rib of the twill, by level: where in the rib's phase it starts, how much of the phase its
 # edge takes to come up, and how far it goes toward the weft's colour. The film's page draws each pixel from 16
 # samples, which average a thread about 4 px across: from the seat with the lens at 0 the film sheet read 0.311
@@ -484,17 +518,17 @@ def generate_textures(level):
 
     # Crisp 45-degree diagonal 3x1 twill weave sized to stay sharp in BOTH 1024px film & 512px rough
     twill_u = 94.0
-    twill_v = 134.0
+    twill_v = TWILL_RIBS_V
     phase = (uu * twill_u + vv * twill_v) % 1.0
     # Crisp anti-aliased twill rib profile (fine authentic vintage blue denim, crisp on film & rough)
     twill_rib = np.clip((phase - 0.50) / 0.14, 0.0, 1.0) * np.clip((0.96 - phase) / 0.10, 0.0, 1.0)
-    warp_slub = tileable_noise_2d(res, 64, SEED + 104)
+    warp_slub = come_round(tileable_noise_2d(res, 64, SEED + 104))
     thread_u = 0.5 + 0.5 * np.sin(uu * twill_u * 2.0 * math.pi)
     thread_v = 0.5 + 0.5 * np.sin(vv * twill_v * 2.0 * math.pi)
     weave_h = 0.65 * twill_rib + 0.20 * thread_u + 0.15 * thread_v
 
-    dn1 = tileable_noise_2d(res, 8, SEED + 101)
-    dn2 = tileable_noise_2d(res, 28, SEED + 102)
+    dn1 = come_round(tileable_noise_2d(res, 8, SEED + 101))
+    dn2 = come_round(tileable_noise_2d(res, 28, SEED + 102))
     fray_n = tileable_noise_2d(res, 96, SEED + 103)
     wear = np.clip(0.32 * dn1 + 0.20 * dn2 + 0.12 * warp_slub, 0.0, 1.0)
 
@@ -517,7 +551,8 @@ def generate_textures(level):
     broad = 0.7 * tileable_noise_uv(res, 18, 10, SEED + 107) + 0.3 * tileable_noise_uv(res, 9, 5, SEED + 108)
     broad = (broad - broad.mean()) / broad.std()
     above_band = np.clip((vv - 0.20) / 0.06, 0.0, 1.0)
-    broad = broad * (above_band * above_band * (3.0 - 2.0 * above_band))
+    # (the patches with their fade above the hem come round under the elbow's ring: come_round, above)
+    broad = come_round(broad * (above_band * above_band * (3.0 - 2.0 * above_band)))
     # (BROAD_FLOATS_LESS keeps the sheet's mean where it stood: the three steps do not take the patches evenly)
     fleck = 0.20 + 0.80 * np.round(np.clip((fleck_n + BROAD_FLOATS * broad - BROAD_FLOATS_LESS - 0.20) / 0.50, 0.0, 1.0) * 2.0) / 2.0
     rib_wider = np.round(BROAD_THREAD * broad * 256.0) / 256.0
@@ -532,7 +567,7 @@ def generate_textures(level):
         + np.exp(-((vv - 0.186) / 0.011) ** 2) * 0.36
     )
     # Worn patches a third of the sheet across, as the sleeves of H3 and H4 carry
-    patch_n = tileable_noise_2d(res, 3, SEED + 106)
+    patch_n = come_round(tileable_noise_2d(res, 3, SEED + 106))
     worn = np.clip((patch_n - 0.42) / 0.40, 0.0, 1.0)
     fade_mix = np.clip(0.15 * wear + 0.30 * worn + cuff_edge_fade, 0.0, 0.60)[..., None]
     denim_lin = denim_lin * (1.0 - fade_mix) + denim_fade[None, None, :] * fade_mix
@@ -1820,18 +1855,20 @@ def build_denim_cuff(side, level):
 
     # 6. The sleeve goes on up the arm to SLEEVE_FAR_END_M from the wrist, so that its end stays outside the player's
     # view when he reaches across the table (ruling B417, 2a). The part up to `sleeve_end` is as it was, ring for ring.
-    # The cloth's picture is run back down the same strip and up again (v never leaves 0.206 to 1), so neither tier
-    # needs a second picture and no seam shows where the turn is. The folds go on at `SLEEVE_FAR_FOLD` of their size
+    # The cloth's picture starts its strip again at the ring the first part ends on and runs the same way up the arm
+    # (FAR_STRIP_FROM to 1; above, by the picture's slow fields), so neither tier needs a second picture and the
+    # twill's lines keep their way. The far part is 23.5 cm for a strip of 22.8 cm: its ribs lie 3 % longer along the
+    # arm than the forearm's. The folds go on at `SLEEVE_FAR_FOLD` of their size
     # in the film tier; the rough tier has one ring at the far end and no fold there (its triangles are ruled).
     far_span = SLEEVE_FAR_END_M - abs(sleeve_end)
     rings_far = 16 if level == "film" else 1
     far_fold_of = {}
+    strip_again_at = len(profile) - 1   # the ring whose faces above take the strip from its start again
     for k in range(1, rings_far + 1):
         u = k / float(rings_far)
         dy = -cuff_len - 0.0075 - sleeve_span - u * far_span
         along = far_span * u / sleeve_span          # in lengths of the first part of the sleeve
-        turn = along % 2.0
-        v_uv = 1.0 - 0.794 * (turn if turn <= 1.0 else 2.0 - turn)
+        v_uv = FAR_STRIP_FROM + (1.0 - FAR_STRIP_FROM) * u
         far_fold_of[len(profile)] = (1.0 + along, SLEEVE_FAR_FOLD if level == "film" else 0.0)
         profile.append((dy, 0.0560, 0.0420, v_uv, "sleeve"))
 
@@ -1968,6 +2005,8 @@ def build_denim_cuff(side, level):
             v1, u1, _ = rA[s + 1]
             v2, u2, vb = rB[s + 1]
             v3, u3, _ = rB[s]
+            if i == strip_again_at:
+                va = FAR_STRIP_FROM
             f = bm.faces.new((v0, v1, v2, v3))
             uvs = [(u0, va), (u1, va), (u2, vb), (u3, vb)]
             for loop, uv in zip(f.loops, uvs):
