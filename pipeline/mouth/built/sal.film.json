@@ -2,8 +2,8 @@
  "man": "sal",
  "tier": "film",
  "in": "sal-head.film.glb",
- "inSha256": "614bb3b380d0fb53ebaaa0f724c7ef3b8656657a0489913cdfc56aa658689a7b",
- "inFromCommit": "360c225c34319061bbe0dc677d2ceb06da7a12d7",
+ "inSha256": "f4872a5ab7552fe746a409357fe7b0a758451b437493863138549593f95d2601",
+ "inFromCommit": "a60d195ec9ea3e26da6fed01f1bc08bd35e704ce",
  "before": {
   "triangles": 51778,
   "points": 37534,
@@ -209,7 +209,7 @@
    "skinEdgesOverTheBarLeft": 0,
    "skinEdgesOverTheBarOfAnotherLengthThanHis": 165,
    "skinEdges": 68896,
-   "hisEdgesOverTheBar": 722
+   "hisEdgesOverTheBar": 727
   },
   "givenBackAtJawOpen": 0.43,
   "jawOpenDeltaRowsTouched": 370,
@@ -385,8 +385,8 @@
    0.914
   ],
   "sal_cigarClench": [
-   -0.0088,
-   0.928
+   -0.015,
+   0.914
   ]
  },
  "jaw": {
@@ -488,6 +488,20 @@
    "placesOutBefore": 1,
    "placesOutAfter": 0,
    "points": 3,
+   "farthestMm": 1.0
+  },
+  "sal_cigarClench": {
+   "into": "sal_cigarClench",
+   "placesOutBefore": 1,
+   "placesOutAfter": 0,
+   "points": 3,
+   "farthestMm": 1.0
+  },
+  "face speechWidest": {
+   "into": "viseme_aa",
+   "placesOutBefore": 4,
+   "placesOutAfter": 0,
+   "points": 5,
    "farthestMm": 1.0
   }
  },
@@ -766,9 +780,9 @@
    ],
    "speechWidest": [
     "viseme_aa",
-    0,
-    1,
-    0.11
+    2,
+    4,
+    6.98
    ]
   },
   "pairsLeftOutOfOrderForTheNecksSake": {},
@@ -932,9 +946,149 @@
    "4": 162,
    "5": 0
   },
-  "greatestStepMm": 4.917,
+  "greatestStepMm": 6.03,
   "frontTopsUpMm": 4.158,
-  "shapesAfter": 70
+  "shapesAfter": 70,
+  "alongCrestMm": [
+   [
+    4,
+    0.02
+   ],
+   [
+    6,
+    0.09
+   ],
+   [
+    8,
+    0.3
+   ],
+   [
+    10,
+    0.6
+   ],
+   [
+    12,
+    1.04
+   ],
+   [
+    14,
+    1.44
+   ],
+   [
+    16,
+    1.77
+   ],
+   [
+    18,
+    1.93
+   ],
+   [
+    20,
+    2.02
+   ],
+   [
+    22,
+    2.04
+   ],
+   [
+    24,
+    2.05
+   ],
+   [
+    26,
+    2.04
+   ],
+   [
+    28,
+    2.01
+   ],
+   [
+    30,
+    1.97
+   ],
+   [
+    32,
+    1.83
+   ],
+   [
+    34,
+    1.69
+   ],
+   [
+    36,
+    1.37
+   ],
+   [
+    38,
+    0.88
+   ],
+   [
+    40,
+    0.0
+   ]
+  ],
+  "teethUp": [
+   [
+    -24.15,
+    0.0,
+    61
+   ],
+   [
+    -22.61,
+    0.0,
+    61
+   ],
+   [
+    -19.65,
+    0.0,
+    61
+   ],
+   [
+    -14.78,
+    0.0,
+    73
+   ],
+   [
+    -8.75,
+    0.0,
+    73
+   ],
+   [
+    -2.69,
+    0.0,
+    73
+   ],
+   [
+    4.1,
+    0.024,
+    73
+   ],
+   [
+    10.56,
+    0.723,
+    73
+   ],
+   [
+    16.62,
+    1.82,
+    73
+   ],
+   [
+    21.4,
+    2.034,
+    61
+   ],
+   [
+    24.81,
+    2.046,
+    61
+   ],
+   [
+    26.42,
+    2.034,
+    61
+   ]
+  ]
  },
  "shapesNormalsKept": {
   "shapes": 70,
@@ -942,8 +1096,8 @@
  },
  "mouthNode": {
   "atMm": [
-   -3.52,
-   -81.94,
+   -3.48,
+   -81.85,
    57.78
   ],
   "stillFace": {
@@ -958,7 +1112,7 @@
  "after": {
   "triangles": 49288,
   "points": 26221,
-  "bytes": 5389672,
+  "bytes": 5378688,
   "pieceTriangles": 4231,
   "piecePoints": 2366,
   "bandTriangles": 119,

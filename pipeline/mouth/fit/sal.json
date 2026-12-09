@@ -189,7 +189,77 @@
     "sal_cigarClench": 1.0
    },
    "pitchDeg": 9.0,
-   "axisBehindFrontMm": 35.0
+   "axisBehindFrontMm": 35.0,
+   "alongCrestMm": [
+    [
+     4,
+     0.02
+    ],
+    [
+     6,
+     0.1
+    ],
+    [
+     8,
+     0.34
+    ],
+    [
+     10,
+     0.69
+    ],
+    [
+     12,
+     1.2
+    ],
+    [
+     14,
+     1.65
+    ],
+    [
+     16,
+     1.95
+    ],
+    [
+     18,
+     2.17
+    ],
+    [
+     20,
+     2.23
+    ],
+    [
+     22,
+     2.24
+    ],
+    [
+     24,
+     2.25
+    ],
+    [
+     26,
+     2.24
+    ],
+    [
+     28,
+     2.18
+    ],
+    [
+     30,
+     2.09
+    ],
+    [
+     32,
+     1.92
+    ],
+    [
+     34,
+     1.92
+    ],
+    [
+     36,
+     0.0
+    ]
+   ]
   }
  },
  "facesFrom": {
@@ -238,7 +308,85 @@
     "sal_cigarClench": 1.0
    },
    "pitchDeg": 9.0,
-   "axisBehindFrontMm": 26.0
+   "axisBehindFrontMm": 26.0,
+   "alongCrestMm": [
+    [
+     4,
+     0.02
+    ],
+    [
+     6,
+     0.09
+    ],
+    [
+     8,
+     0.3
+    ],
+    [
+     10,
+     0.6
+    ],
+    [
+     12,
+     1.04
+    ],
+    [
+     14,
+     1.44
+    ],
+    [
+     16,
+     1.77
+    ],
+    [
+     18,
+     1.93
+    ],
+    [
+     20,
+     2.02
+    ],
+    [
+     22,
+     2.04
+    ],
+    [
+     24,
+     2.05
+    ],
+    [
+     26,
+     2.04
+    ],
+    [
+     28,
+     2.01
+    ],
+    [
+     30,
+     1.97
+    ],
+    [
+     32,
+     1.83
+    ],
+    [
+     34,
+     1.69
+    ],
+    [
+     36,
+     1.37
+    ],
+    [
+     38,
+     0.88
+    ],
+    [
+     40,
+     0.0
+    ]
+   ]
   }
  },
  "teethLightNote": "On Sal's pale tooth swatch (249, 245, 233; his fd5e185a on): the teeth's point colours times teethLight, then their middle tones brought up by teethLift (fit_mouth.py), a tier each. The bar (B1471 (4)): the upper row's middle Y over the lit skin's middle Y by the nose's fold, the game's own laugh from the seat at 3x, within 15 percent of F1's 1.67 (1.42 to 1.92). MEASURED on trial stills: at 1.00 and no lift film reads 1.153 and rough 0.996; with every tooth point at 1 (the ceiling of a point colour) film reads 1.233 and rough 1.262: the band is out of the point colours' reach on this swatch under this light. Film stands at 1.00; rough is lifted to read as film does. 0f36c73d held 0.24 and 0.325 by the cheek's dark box and was ruled out (grey teeth).",
@@ -394,5 +542,6 @@
  "pieceOptions": [],
  "tool": "fit_mouth_first.py",
  "toolNote": "B3056 (1), lead, Dec 7, 2026, 6:46 PM MT: the tool that fits this man. fit_mouth_first.py is the first mouth's builder's fit_mouth.py of agent/mouth-inside-trials (35920eb3c, blob 3f337d84, which holds lipsShapesSkinOnly, B3498 (b); before this commit it was that branch's 35be44d83, blob 7e1c5f55), laid beside pipeline/mouth/fit_mouth.py under a name of its own, so that it does not take that tool's place and no byte of another man's pair moves. From the pair of 8739fea96 it writes this man's landed pair byte for byte (film dd4b91b2, rough 4147d553; pipeline/mouth/built/bytes.json). build.sh and tests/pipeline.mouth.bytes.test.ts read this key; a recipe without it is fitted by fit_mouth.py.",
- "laughLowerRowNote": "B4038, a TRIAL on agent/mouth-inside-fit-b3852, not landed, not named to the joiner: a shape of the laugh's own for the lower row, sal_laughLowerRow, beside sal_laughUpperLip. At weight 1 on the laugh at its peak (atPose: the page's weights of dafddb6ae at F1.03 frame 124) the lower row and the jaw's side of the gum are turned as one stiff thing, the front teeth up 9 degrees about a level axis 26 mm (film) or 35 mm (rough) behind the row's front. One angle on both tiers; the axis differs because the two tiers' lower lips differ. Nothing else is in the shape: the lips' crest stays the faces' and the head's. No face names it until the faces' owner adds it to names.ts after the readers; the trial's draw drives it by the weight of sal_laughUpperLip."
+ "laughLowerRowNote": "B4038, a TRIAL on agent/mouth-inside-fit-b3852, not landed, not named to the joiner: a shape of the laugh's own for the lower row, sal_laughLowerRow, beside sal_laughUpperLip. At weight 1 on the laugh at its peak (atPose: the page's weights of dafddb6ae at F1.03 frame 124) the lower row and the jaw's side of the gum are turned as one stiff thing, the front teeth up 9 degrees about a level axis 26 mm (film) or 35 mm (rough) behind the row's front. One angle on both tiers; the axis differs because the two tiers' lower lips differ. Nothing else is in the shape: the lips' crest stays the faces' and the head's. No face names it until the faces' owner adds it to names.ts after the readers; the trial's draw drives it by the weight of sal_laughUpperLip.",
+ "laughLowerRowAlongCrestNote": "B4238, Sal's (B), a TRIAL: over the head pair a60d195ec the lower lip's crest stands higher in the laugh from x +6 to +39 mm (the B4149 halving in sal_cigarClench), up to 2.05 mm on film and 2.25 mm on rough. alongCrestMm is that rise, read by lowstrip.py's lines (level, the laugh's peak) as the crest on the fit over a60d195ec less the crest on the fit over 80da47003, the mean of each 2 mm of x; each lower tooth goes up whole by the rise at its own middle. Rough's crest is read to x +34.75 only; its value at x 34 is held at x 32's."
 }

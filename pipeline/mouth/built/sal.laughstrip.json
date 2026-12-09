@@ -13,7 +13,7 @@
  },
  "tiers": {
   "film": {
-   "sha256": "ecf775221a606aa0956e73055a1c1ca8a967caa0033c73dfcb7cc4716a830632",
+   "sha256": "9be119a52c0a5f7f4b84e80c590819cafbcf948a536864d12ef50f6772a32696",
    "weights": {
     "eyeLookDownLeft": 0.038,
     "eyeLookInLeft": 0.034,
@@ -42,28 +42,28 @@
    "views": {
     "level": {
      "degreesOverLevel": 0.0,
-     "upperColumns": 139,
+     "upperColumns": 140,
      "stripColumns": 72,
-     "widthShare": 0.518,
-     "greatestMm": 2.93,
-     "upperGreatestMm": 8.5,
-     "greatestShare": 0.345,
-     "medianShare": 0.205
+     "widthShare": 0.514,
+     "greatestMm": 2.84,
+     "upperGreatestMm": 10.88,
+     "greatestShare": 0.261,
+     "medianShare": 0.203
     },
     "seat": {
      "degreesOverLevel": 0.44,
-     "upperColumns": 139,
+     "upperColumns": 140,
      "stripColumns": 76,
-     "widthShare": 0.547,
-     "greatestMm": 3.11,
-     "upperGreatestMm": 8.34,
-     "greatestShare": 0.373,
-     "medianShare": 0.233
+     "widthShare": 0.543,
+     "greatestMm": 3.02,
+     "upperGreatestMm": 10.58,
+     "greatestShare": 0.285,
+     "medianShare": 0.235
     }
    }
   },
   "rough": {
-   "sha256": "34fd45b609ec55f6827d0da8a27a34357c315eed829cbf9dab3790f9c4ba3326",
+   "sha256": "e4119fc618df27e6a09b7d49959354f1d359f9c3ffb038950ecf3354b519b515",
    "weights": {
     "eyeLookDownLeft": 0.038,
     "eyeLookInLeft": 0.034,
@@ -92,23 +92,23 @@
    "views": {
     "level": {
      "degreesOverLevel": 0.0,
-     "upperColumns": 134,
-     "stripColumns": 83,
-     "widthShare": 0.619,
-     "greatestMm": 2.46,
-     "upperGreatestMm": 8.28,
-     "greatestShare": 0.297,
-     "medianShare": 0.21
+     "upperColumns": 127,
+     "stripColumns": 73,
+     "widthShare": 0.575,
+     "greatestMm": 2.02,
+     "upperGreatestMm": 9.75,
+     "greatestShare": 0.207,
+     "medianShare": 0.2
     },
     "seat": {
      "degreesOverLevel": 0.44,
-     "upperColumns": 136,
-     "stripColumns": 84,
-     "widthShare": 0.618,
-     "greatestMm": 2.63,
-     "upperGreatestMm": 7.94,
-     "greatestShare": 0.331,
-     "medianShare": 0.239
+     "upperColumns": 130,
+     "stripColumns": 74,
+     "widthShare": 0.569,
+     "greatestMm": 2.18,
+     "upperGreatestMm": 9.64,
+     "greatestShare": 0.226,
+     "medianShare": 0.227
     }
    }
   }
