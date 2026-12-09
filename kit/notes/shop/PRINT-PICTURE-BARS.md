@@ -37,7 +37,7 @@ arithmetic), UNKNOWN.
 - THE READING POSE: the print's face square to the eye, its middle 0.35 m from the eye (DEFAULT). The hands' own
   pose for a thing held up to look (src/hands/poses.ts, `lookPose`, lines 158 to 159) has the wrist at 0.10 0.91
   0.44, which is 0.553 m from the eye at 0 1.2 0.9 and 22.9 degrees off square (STATED, arithmetic). CORRECTED at
-  12:38 PM MT: the first push of this file said the hands hold no pose of their own for reading; they do.
+  12:37 PM MT: the first push of this file said the hands hold no pose of their own for reading; they do.
 - THE SNAP'S SAMPLE: the first drawn sample whose world holds the print's row and whose print has no picture yet.
   MEASURED (`npx vitest run tests/zz.lampprint.scratch.test.ts`, 1 passed, 4.15 s; the tool is
   scratch/fg/lampprint.scratch.test.ts): a snap pressed on tick 600 gives a row with tick 600 that is first in the
