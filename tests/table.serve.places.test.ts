@@ -9,14 +9,16 @@
 //   its room on the felt with nothing loose on it as the file says and LANDING.clearLeastM or more, and not
 //   under a resting hand (promise 2 of tests/table.serve.promises.test.ts, for every place there is);
 //   with a die laid on the place a list gives, and on the next it gives, up to three dice (the maker's kind
-//   F, the lead's B4654 (3)): the list holds a clear place wherever the search finds one.
+//   F, the lead's B4654 (3)): the list holds a clear place wherever the search finds one;
+//   with one of the eight small orders lying on its first place, every order with a list holds a clear place
+//   of its list (the lead's B4760 (4)).
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld } from "../src/core/world";
 import {
   BOUGHT, LANDING, SAL_REACH, comeDownOf, gapBetween, insideReach, landingFor, orderChoice, orderKind, roomAt, serveCarry, servePalm, servePlacesOf, serveSide, serveStart, setPictureT, shapeAt, type Flat,
 } from "../src/scenes/table";
-import { layAt, landingQ, makeThing } from "../src/scenes/table";
+import { layAt, landingQ, makeThing, orderLandings } from "../src/scenes/table";
 import { LEAVES, LIST, makeServePlaces, serveFileText } from "../src/scenes/table/serve-list";
 import file from "../src/scenes/table/serve-places.json";
 
@@ -157,5 +159,27 @@ describe("small things on a list's own places (the maker's kind F, B4654 (3))", 
       lines.push(`${item} ${took.join(" ")}`);
     }
     console.log(`  DICE ON THE LIST'S PLACES, the place taken with 0, 1, 2, 3 dice lying: ${lines.join("; ")}`);
+  });
+});
+
+describe("a small order bought first leaves every order a place (the lead's B4760 (4))", () => {
+  // MEASURED on the lists before it (Dec 8, 2026, 289 ordered pairs of the 17 orders with a list, the first
+  // lying on its first place): the second had no clear place of its list in 138 pairs. Nine orders have their
+  // places in the one free patch at the player's right; each of these eight small orders took its first place
+  // in that patch and had another place, outside it, that left all 17 a place. The maker's `LEAVES` now names
+  // the nine beside each of the eight, so its first place is one that leaves them a felt place by the search.
+  const SMALL = ["lighter", "glass", "beer", "dice", "ball", "quarters", "hairspray", "tonic"];
+  it.each(SMALL)("%s lying on its first place on T's table: every order with a list holds a clear place of its list", (first) => {
+    const world = emptyWorld(config, config.seed);
+    setPictureT(world.things);
+    const landings = orderLandings(world.things.list, first);
+    expect(landings.length).toBeGreaterThan(0);
+    expect(landings[0].on).toBe("felt");
+    landings.forEach((l, k) => {
+      const t = makeThing(world.things, BOUGHT[first].kind, [0, 0, 0], { id: `bought-first.${k}`, owner: "You", data: { bought: "bought-first" } });
+      layAt(world.things, t, l.at[0], l.at[1], landingQ(l.yaw));
+    });
+    const none = ITEMS.filter((second) => (listed[second] ?? []).length > 0 && orderChoice(world.things.list, second)!.landing.on !== "felt");
+    expect(none).toEqual([]);
   });
 });

@@ -137,8 +137,19 @@ const searchFirsts = (onT: readonly Thing[]) => (other: string): { at: Flat; yaw
  * round, against 9 for the rocket alone. NOT reached: hand.draw, hand.pot and hand.showdown of seed 1, where
  * a card of Donnie's row lies under the way to (0.25, 0.16) and nothing is lifted over a lying card
  * (`arcOver`); on that table no place within Sal's reach (whole centimetres, 12 turns) leaves the other one.
+ *
+ * THE EIGHT SMALL ORDERS (the lead's B4760 (4), a TRIAL). MEASURED before it (Dec 8, 2026, 289 ordered pairs
+ * of the 17 orders with a list, the first lying on its first place): the second had no clear place of its
+ * list in 138 pairs. Nine orders (`ONE_PATCH`) have their places in the one free patch at the player's
+ * right; each of the eight small orders took its first place in that patch though it had another, outside
+ * it, that left all 17 a place. Each of the eight is named here beside the nine: 75 pairs then, each of
+ * them one of the nine after another of the nine.
  */
-export const LEAVES: Readonly<Record<string, readonly string[]>> = { flare: ["bottle_rocket"], bottle_rocket: ["flare"] };
+const ONE_PATCH = ["whiskey_bottle", "peanuts", "darts", "camera", "flare", "firecrackers", "bottle_rocket", "extinguisher", "clippers"] as const;
+export const LEAVES: Readonly<Record<string, readonly string[]>> = {
+  flare: ["bottle_rocket"], bottle_rocket: ["flare"],
+  lighter: ONE_PATCH, glass: ONE_PATCH, beer: ONE_PATCH, dice: ONE_PATCH, ball: ONE_PATCH, quarters: ONE_PATCH, hairspray: ONE_PATCH, tonic: ONE_PATCH,
+};
 const listFirsts = new Map<string, { at: Flat; yaw: number } | null>();
 const listFirst = (item: string, onT: readonly Thing[]): { at: Flat; yaw: number } | null => {
   if (!listFirsts.has(item)) {
