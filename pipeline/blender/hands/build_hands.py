@@ -396,7 +396,7 @@ PATCH_ROUND_V = 0.05
 # picture) on the rough tier alone, in scratch"). One kind at a time. Creases across the arm: CREASE_ROUND of them
 # round the sleeve for CREASE_ALONG along one strip of the picture (22.8 cm), 61 degrees off the arm's axis on a
 # sleeve 31 cm round, 50 mm apart; the strip's two ends carry the same phase, so the far piece takes them on.
-FOLD_PROBE = "colour"
+FOLD_PROBE = "normal"
 CREASE_ROUND, CREASE_ALONG = 3.0, 4.0
 CREASE_SHADE = 0.28        # colour: how much of the cloth's light a crease's middle takes
 CREASE_HEIGHT = 4.0        # normal: the crease's depth beside the weave's 3.4
