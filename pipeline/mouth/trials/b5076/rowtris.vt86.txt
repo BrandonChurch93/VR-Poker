@@ -1,0 +1,3 @@
+/tmp/vinB/VT86/vince-head.film.glb: mesh 3 (head): triangles 43171; with all three corners of one row: 2904; with corners of both rows: 0; with a corner of a row AND a corner of another part: 0
+/tmp/vinB/VT86/vince-head.rough.glb: mesh 3 (head): triangles 10302; with all three corners of one row: 460; with corners of both rows: 0; with a corner of a row AND a corner of another part: 0
+/tmp/vinB/VT82n/vince-head.film.glb: mesh 3 (head): triangles 43171; with all three corners of one row: 2904; with corners of both rows: 0; with a corner of a row AND a corner of another part: 0

@@ -1,0 +1,72 @@
+vt86/vince_film_seat6_laugh.png against vt82n: lit px differing at all 18572: of a row's pure paint 16811, mixed 1234, of another part's pure paint 527
+   tongue: 133 px; px from a row's pure paint: 1: 84, 2: 49, 3: 0, more: 0 (farthest 2); px from a row's pure paint or a mixed px: 1: 133, 2: 0, 3: 0, more: 0 (farthest 1)
+      at 1 px from a row's pure paint: 84 px, greatest change on a channel 13, median 7
+      at 2 px from a row's pure paint: 49 px, greatest change on a channel 8, median 5
+   skin: 213 px; px from a row's pure paint: 1: 36, 2: 174, 3: 2, more: 1 (farthest 5); px from a row's pure paint or a mixed px: 1: 213, 2: 0, 3: 0, more: 0 (farthest 1)
+      at 1 px from a row's pure paint: 36 px, greatest change on a channel 13, median 9
+      at 2 px from a row's pure paint: 174 px, greatest change on a channel 13, median 5
+      at 3 px from a row's pure paint: 2 px, greatest change on a channel 2, median 1
+      at over 3 px: 1 px, greatest change 1, median 1
+   hollow: 181 px; px from a row's pure paint: 1: 65, 2: 116, 3: 0, more: 0 (farthest 2); px from a row's pure paint or a mixed px: 1: 181, 2: 0, 3: 0, more: 0 (farthest 1)
+      at 1 px from a row's pure paint: 65 px, greatest change on a channel 17, median 10
+      at 2 px from a row's pure paint: 116 px, greatest change on a channel 15, median 8
+   gums: 0 px
+   px of another part's pure paint over 1 px from a row's pure paint: 342; of them over 1 px from a row's pure paint or a mixed px: 0
+      skin x 580 y 682: 5 px from a row's pure paint, 1 from a row or a mixed px, change 1
+      skin x 578 y 683: 3 px from a row's pure paint, 1 from a row or a mixed px, change 2
+      skin x 567 y 689: 3 px from a row's pure paint, 1 from a row or a mixed px, change 1
+      hollow x 433 y 633: 2 px from a row's pure paint, 1 from a row or a mixed px, change 15
+      hollow x 576 y 629: 2 px from a row's pure paint, 1 from a row or a mixed px, change 14
+      hollow x 432 y 633: 2 px from a row's pure paint, 1 from a row or a mixed px, change 14
+      hollow x 443 y 634: 2 px from a row's pure paint, 1 from a row or a mixed px, change 14
+      hollow x 527 y 634: 2 px from a row's pure paint, 1 from a row or a mixed px, change 14
+      hollow x 528 y 634: 2 px from a row's pure paint, 1 from a row or a mixed px, change 14
+      hollow x 500 y 635: 2 px from a row's pure paint, 1 from a row or a mixed px, change 14
+      hollow x 501 y 635: 2 px from a row's pure paint, 1 from a row or a mixed px, change 14
+      hollow x 502 y 635: 2 px from a row's pure paint, 1 from a row or a mixed px, change 14
+      hollow x 504 y 635: 2 px from a row's pure paint, 1 from a row or a mixed px, change 14
+      skin x 453 y 588: 2 px from a row's pure paint, 1 from a row or a mixed px, change 13
+   all px of another part's pure paint at 1 px from a row's pure paint: 191, of them differing 185
+   all px of another part's pure paint at 2 px from a row's pure paint: 1310, of them differing 339
+   all px of another part's pure paint at 3 px from a row's pure paint: 1357, of them differing 2
+vt86/vince_film_seat_laugh.png against vt82n: lit px differing at all 4733: of a row's pure paint 4095, mixed 483, of another part's pure paint 155
+   tongue: 37 px; px from a row's pure paint: 1: 35, 2: 2, 3: 0, more: 0 (farthest 2); px from a row's pure paint or a mixed px: 1: 37, 2: 0, 3: 0, more: 0 (farthest 1)
+      at 1 px from a row's pure paint: 35 px, greatest change on a channel 14, median 6
+      at 2 px from a row's pure paint: 2 px, greatest change on a channel 6, median 4
+   skin: 78 px; px from a row's pure paint: 1: 68, 2: 9, 3: 1, more: 0 (farthest 3); px from a row's pure paint or a mixed px: 1: 78, 2: 0, 3: 0, more: 0 (farthest 1)
+      at 1 px from a row's pure paint: 68 px, greatest change on a channel 12, median 6
+      at 2 px from a row's pure paint: 9 px, greatest change on a channel 9, median 4
+      at 3 px from a row's pure paint: 1 px, greatest change on a channel 1, median 1
+   hollow: 40 px; px from a row's pure paint: 1: 32, 2: 8, 3: 0, more: 0 (farthest 2); px from a row's pure paint or a mixed px: 1: 40, 2: 0, 3: 0, more: 0 (farthest 1)
+      at 1 px from a row's pure paint: 32 px, greatest change on a channel 17, median 8
+      at 2 px from a row's pure paint: 8 px, greatest change on a channel 6, median 2
+   gums: 0 px
+   px of another part's pure paint over 1 px from a row's pure paint: 20; of them over 1 px from a row's pure paint or a mixed px: 0
+      skin x 558 y 612: 3 px from a row's pure paint, 1 from a row or a mixed px, change 1
+      skin x 557 y 611: 2 px from a row's pure paint, 1 from a row or a mixed px, change 9
+      skin x 549 y 561: 2 px from a row's pure paint, 1 from a row or a mixed px, change 7
+      skin x 500 y 564: 2 px from a row's pure paint, 1 from a row or a mixed px, change 7
+      tongue x 553 y 613: 2 px from a row's pure paint, 1 from a row or a mixed px, change 6
+      hollow x 454 y 583: 2 px from a row's pure paint, 1 from a row or a mixed px, change 6
+      skin x 507 y 563: 2 px from a row's pure paint, 1 from a row or a mixed px, change 5
+      hollow x 436 y 577: 2 px from a row's pure paint, 1 from a row or a mixed px, change 5
+      hollow x 455 y 583: 2 px from a row's pure paint, 1 from a row or a mixed px, change 5
+      skin x 557 y 560: 2 px from a row's pure paint, 1 from a row or a mixed px, change 4
+      skin x 498 y 616: 2 px from a row's pure paint, 1 from a row or a mixed px, change 4
+      skin x 499 y 616: 2 px from a row's pure paint, 1 from a row or a mixed px, change 4
+      skin x 425 y 553: 2 px from a row's pure paint, 1 from a row or a mixed px, change 3
+      tongue x 553 y 612: 2 px from a row's pure paint, 1 from a row or a mixed px, change 2
+   all px of another part's pure paint at 1 px from a row's pure paint: 192, of them differing 135
+   all px of another part's pure paint at 2 px from a row's pure paint: 663, of them differing 19
+   all px of another part's pure paint at 3 px from a row's pure paint: 677, of them differing 1
+vt86/vince_rough_seat6_laugh.png against vt82n: lit px differing at all 18562: of a row's pure paint 17694, mixed 717, of another part's pure paint 151
+   tongue: 45 px; px from a row's pure paint: 1: 45, 2: 0, 3: 0, more: 0 (farthest 1); px from a row's pure paint or a mixed px: 1: 45, 2: 0, 3: 0, more: 0 (farthest 1)
+      at 1 px from a row's pure paint: 45 px, greatest change on a channel 16, median 11
+   skin: 0 px
+   hollow: 106 px; px from a row's pure paint: 1: 106, 2: 0, 3: 0, more: 0 (farthest 1); px from a row's pure paint or a mixed px: 1: 106, 2: 0, 3: 0, more: 0 (farthest 1)
+      at 1 px from a row's pure paint: 106 px, greatest change on a channel 19, median 12
+   gums: 0 px
+   px of another part's pure paint over 1 px from a row's pure paint: 0; of them over 1 px from a row's pure paint or a mixed px: 0
+   all px of another part's pure paint at 1 px from a row's pure paint: 650, of them differing 151
+   all px of another part's pure paint at 2 px from a row's pure paint: 1338, of them differing 0
+   all px of another part's pure paint at 3 px from a row's pure paint: 1352, of them differing 0

@@ -1,0 +1,10 @@
+film: the fit's report, the refit VT82n against VT86: fields 1031, the same 1027, differing 4
+  /lowerRowLight/gain: None -> 1.86
+  /lowerRowLight/greatestAfter: None -> 0.8742
+  /lowerRowLight/points: None -> 804
+  /teethLight: 0.66 -> 0.47
+rough: the fit's report, the refit VT82n against VT86: fields 637, the same 633, differing 4
+  /lowerRowLight/gain: None -> 2.25
+  /lowerRowLight/greatestAfter: None -> 0.99
+  /lowerRowLight/points: None -> 154
+  /teethLight: 0.66 -> 0.44

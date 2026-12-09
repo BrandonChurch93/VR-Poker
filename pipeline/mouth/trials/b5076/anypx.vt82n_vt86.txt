@@ -1,0 +1,20 @@
+vt86/vince_film_seat6_laugh.png against vt82n: lit px differing at all 18572; the parts' stills differ in 0 px
+   upper row: 14113 px, x 309..635, y 568..634, greatest step 27, median step 22; of them touching a px of the lower row's paint (8 neighbours): 0
+   lower row: 2698 px, x 401..575, y 668..697, greatest step 21, median step 19; of them touching a px of the lower row's paint (8 neighbours): 2698
+   mixed: 1234 px, x 307..636, y 566..698, greatest step 27, median step 18; of them touching a px of the lower row's paint (8 neighbours): 374
+   skin: 213 px, x 308..634, y 566..698, greatest step 13, median step 6; of them touching a px of the lower row's paint (8 neighbours): 3
+   hollow: 181 px, x 307..636, y 568..635, greatest step 17, median step 8; of them touching a px of the lower row's paint (8 neighbours): 0
+   tongue: 133 px, x 400..567, y 667..692, greatest step 13, median step 6; of them touching a px of the lower row's paint (8 neighbours): 84
+vt86/vince_film_seat_laugh.png against vt82n: lit px differing at all 4733; the parts' stills differ in 0 px
+   upper row: 3458 px, x 425..587, y 555..586, greatest step 27, median step 22; of them touching a px of the lower row's paint (8 neighbours): 0
+   lower row: 637 px, x 471..555, y 604..618, greatest step 21, median step 19; of them touching a px of the lower row's paint (8 neighbours): 637
+   mixed: 483 px, x 423..588, y 553..619, greatest step 27, median step 18; of them touching a px of the lower row's paint (8 neighbours): 157
+   skin: 78 px, x 425..585, y 553..619, greatest step 12, median step 6; of them touching a px of the lower row's paint (8 neighbours): 10
+   hollow: 40 px, x 424..588, y 556..587, greatest step 17, median step 7; of them touching a px of the lower row's paint (8 neighbours): 0
+   tongue: 37 px, x 470..553, y 603..613, greatest step 14, median step 6; of them touching a px of the lower row's paint (8 neighbours): 35
+vt86/vince_rough_seat6_laugh.png against vt82n: lit px differing at all 18562; the parts' stills differ in 0 px
+   upper row: 14443 px, x 304..637, y 556..632, greatest step 32, median step 25; of them touching a px of the lower row's paint (8 neighbours): 0
+   lower row: 3251 px, x 396..561, y 662..694, greatest step 32, median step 25; of them touching a px of the lower row's paint (8 neighbours): 3251
+   mixed: 717 px, x 303..637, y 555..694, greatest step 30, median step 21; of them touching a px of the lower row's paint (8 neighbours): 232
+   hollow: 106 px, x 304..637, y 559..664, greatest step 19, median step 12; of them touching a px of the lower row's paint (8 neighbours): 1
+   tongue: 45 px, x 396..546, y 662..678, greatest step 16, median step 11; of them touching a px of the lower row's paint (8 neighbours): 45

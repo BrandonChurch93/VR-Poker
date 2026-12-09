@@ -1,0 +1,9 @@
+before film draw: 901 MB, load 0.79, mem 6809 MB
+guard ok load 0.72 mem 6819 14:38:47
+guard ok load 0.72 mem 6818 14:38:47
+vt86 film done 14:41:55 897 MB
+log.film.txt vince_film_seat6_laugh.parts.png vince_film_seat6_laugh.png vince_film_seat_laugh.parts.png vince_film_seat_laugh.png before rough draw: 897 MB, load 3.83
+guard ok load 3.52 mem 6801 14:42:01
+guard ok load 3.52 mem 6801 14:42:01
+vt86 rough done 14:42:28 893 MB
+log.film.txt log.rough.txt vince_film_seat6_laugh.parts.png vince_film_seat6_laugh.png vince_film_seat_laugh.parts.png vince_film_seat_laugh.png vince_rough_seat6_laugh.parts.png vince_rough_seat6_laugh.png vince_rough_seat_laugh.parts.png vince_rough_seat_laugh.png after: 893 MB
