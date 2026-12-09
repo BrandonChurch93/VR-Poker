@@ -153,6 +153,8 @@ const BROWSER_TESTS = [
   "tests/shop.flareglow.browser.test.ts",
   // tests/shop.dartsapart.browser opens a page (the lead's B4430, B4576 (3)); listed here by the shop by rule 7.
   "tests/shop.dartsapart.browser.test.ts",
+  // tests/shop.leveledge.browser opens a page (the lead's B4642); listed here by the shop by rule 7.
+  "tests/shop.leveledge.browser.test.ts",
   "tests/room.shaders.test.ts",
   "tests/scene.sal.collar.browser.test.ts",
   // tests/scene.sal.collar-fold-dark.browser opens a page (the lead's B4611); listed here by Sal's second builder by rule 7.
