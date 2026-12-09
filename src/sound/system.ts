@@ -16,9 +16,13 @@
 //                   themselves by their own speed (`sounding`), this is turned off (`gameSounds: false`).
 //   the cards dealt every `dealt` row of world.things.happened: one piece of cards.deal a card, at
 //                   the place the card comes to rest, timed to its landing (src/sound/deal.ts, M49).
+//   a business's mark  the sound `MARK_SOUNDS` names for a man's action, once on the tick of each of its
+//                   marks, at his seat (the lead's mail B4173 (7), Dec 8, 2026). An id the list does not
+//                   hold is asked for and stays silent (kit/12-SOUND.md, section 3).
 import type { GameEvent } from "../game/events";
 import { addSound, type Ctx, type Inputs, type System, type World } from "../core/world";
 import { bedGain } from "../scenes/room/index";
+import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { SOUND } from "./book";
 import { takeDealt } from "./deal";
 import { trimGainOf } from "./levels";
@@ -216,9 +220,58 @@ const stepGame = (world: World, ctx: Ctx) => {
   }
 };
 
+// ---- a business's mark (the lead's mail B4173 (7), Dec 8, 2026) ----
+// "The line in src/sound/system.ts that starts a sound on a business's mark is yours". "For F1.44 my default:
+// one tap of 0.5 s played on each of the six knock marks, its level by a fixed list, in place of one take of
+// six taps." The men's engine knows the tick of every mark of an action from the tick the action starts
+// (`actionMarks`); the men step before the sound (SYSTEM_ORDER), so a mark that lands on this tick is read on
+// this tick. The sound reads the men and writes nothing of theirs: it never times them.
+
+/** The thing's sound a man's action makes on its marks. */
+export interface MarkSound {
+  /** The action's name in the men's engine (src/scenes/sal/puppet/actions.ts) and the mark of its keys. */
+  action: string;
+  mark: string;
+  /** The row of sound/sounds.json played once on each such mark. Not on the list: asked for, and silent. */
+  id: string;
+  /** How hard each mark of one run of the action sounds, 0 to 1, in the order of its marks. A mark the list
+   *  does not reach, or no list: the plain force. */
+  forces?: readonly number[];
+}
+/**
+ * F1.44, Donnie "drumming on the table with two fingers": the business `drum the rail`, six keys marked "knock".
+ * THE ID IS NOT ON THE LIST (sound/sounds.json is the lead's alone): until he writes the row nothing starts.
+ * No list of levels is written here: the six numbers are the lead's to give.
+ */
+export const MARK_SOUNDS: readonly MarkSound[] = [{ action: "drum the rail", mark: "knock", id: "table.fingertap" }];
+
+/** The sounds the men's marks make on this very tick: which row, at whose seat, how hard. Pure. */
+export const soundsOfMarks = (world: Readonly<World>, table: readonly MarkSound[] = MARK_SOUNDS): { id: string; source: string; force: number }[] => {
+  const out: { id: string; source: string; force: number }[] = [];
+  if (!table.length) return out;
+  for (const man of MEN) {
+    const marks = actionMarks(world, man);
+    if (!marks.length) continue;
+    for (const row of table) {
+      // The n-th mark of this name in the action takes the n-th level of the list.
+      const same = marks.filter((m) => m.action === row.action && m.mark === row.mark);
+      same.forEach((m, n) => {
+        if (m.tick === world.tick) out.push({ id: row.id, source: `seat:${man}`, force: row.forces?.[n] ?? TUNING.plainForce });
+      });
+    }
+  }
+  return out;
+};
+
+const stepMarks = (world: World, ctx: Ctx, table: readonly MarkSound[]) => {
+  for (const s of soundsOfMarks(world, table)) sounding(world, ctx, s);
+};
+
 export interface SoundSystemOptions {
   /** The plain sounds of the game's happenings. On unless turned off: see the head of this file. */
   gameSounds?: boolean;
+  /** The sounds of the men's marks. Left out: `MARK_SOUNDS`. A test gives its own. */
+  markSounds?: readonly MarkSound[];
   /** Called before a live night is started; throws when the page must take the failed start
    *  (addendum 005: no game runs without its sound). Left out in tests and in capture. */
   guard?: (world: Readonly<World>) => void;
@@ -239,6 +292,7 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     if (options.gameSounds !== false) stepGame(world, ctx);
     // The cards dealt (M49): read on every tick, because the table's row lives one tick.
     takeDealt(world, ctx);
+    stepMarks(world, ctx, options.markSounds ?? MARK_SOUNDS);
     stepTalk(world, ctx, tick);
   },
 });
