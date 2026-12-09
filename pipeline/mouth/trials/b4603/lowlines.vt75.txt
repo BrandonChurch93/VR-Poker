@@ -1,0 +1,16 @@
+VT75 film-close: lower row's px box x 205..413 (209 columns), strip's median column Lum 162.6; darkest column 0.77 of it at x 309
+VT75 film-close: dips under 0.80: 1
+  dip x 309..309 (1 columns), lowest 0.77: lower row 4 px (0.40) mean Lum 138; tongue 6 px (0.60) mean Lum 116
+VT75 film-close: all dips together, 10 px: lower row 4 px (0.40) mean Lum 138; tongue 6 px (0.60) mean Lum 116
+VT75 film-close: the strip outside the dips, 3744 px: skin 3 px (0.00) mean Lum 138; lower row 3675 px (0.98) mean Lum 162; tongue 46 px (0.01) mean Lum 109; lining 6 px (0.00) mean Lum 71; other (the pick, the lit meshes without parts, mixed edge px) 14 px (0.00) mean Lum 149
+VT75 film-seat: lower row's px box x 104..204 (101 columns), strip's median column Lum 162.5; darkest column 0.76 of it at x 115
+VT75 film-seat: dips under 0.80: 1
+  dip x 115..115 (1 columns), lowest 0.76: lower row 4 px (0.57) mean Lum 147; tongue 3 px (0.43) mean Lum 94
+VT75 film-seat: all dips together, 7 px: lower row 4 px (0.57) mean Lum 147; tongue 3 px (0.43) mean Lum 94
+VT75 film-seat: the strip outside the dips, 903 px: skin 1 px (0.00) mean Lum 124; lower row 877 px (0.97) mean Lum 162; tongue 18 px (0.02) mean Lum 113; other (the pick, the lit meshes without parts, mixed edge px) 7 px (0.01) mean Lum 150
+VT75 rough-close: lower row's px box x 199..420 (222 columns), strip's median column Lum 156.5; darkest column 0.81 of it at x 228
+VT75 rough-close: dips under 0.80: 0
+VT75 rough-close: the strip outside the dips, 3873 px: skin 4 px (0.00) mean Lum 116; lower row 3840 px (0.99) mean Lum 154; tongue 14 px (0.00) mean Lum 129; lining 1 px (0.00) mean Lum 59; other (the pick, the lit meshes without parts, mixed edge px) 14 px (0.00) mean Lum 145
+VT75 rough-seat: lower row's px box x 102..208 (107 columns), strip's median column Lum 156.9; darkest column 0.81 of it at x 134
+VT75 rough-seat: dips under 0.80: 0
+VT75 rough-seat: the strip outside the dips, 912 px: skin 1 px (0.00) mean Lum 168; lower row 899 px (0.99) mean Lum 154; tongue 1 px (0.00) mean Lum 142; other (the pick, the lit meshes without parts, mixed edge px) 11 px (0.01) mean Lum 149

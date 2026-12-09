@@ -1,0 +1,6 @@
+lowerBetween.patch on the tool's make_piece.py (a trial's patch beside the recipe; the tree's tool is not changed): the piece of Vince's options (trials/vince.VT69.json pieceOptions) made three ways, array by array
+ film: VT69's piece (the tool before the patch) against the patched tool without the option: every one of the 13 arrays the same: True
+ film: with --lowerBetween 0.9 the arrays that differ: ['col']
+    col: rows that differ 588, by part {2: 588}, greatest step 0.1691; those rows' stored Lum before: least 0.105, median 0.507; after: least 0.151, median 0.557; the part's other rows' median 0.636
+ rough: VT69's piece (the tool before the patch) against the patched tool without the option: every one of the 13 arrays the same: True
+ rough: with --lowerBetween 0.9 the arrays that differ: []

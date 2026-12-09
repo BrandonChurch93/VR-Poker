@@ -1,0 +1,30 @@
+VT69 against VT75, film: rows 24524 and 24524; keys of the draw ['attrs', 'idx', 'mesh', 'names', 'node', 'prim', 'targetKeys', 'targetNormals', 'targets']
+VT69 against VT75, film: COLOR_0: rows that differ 515, greatest difference 0.113725; by part {2: 515}
+VT69 against VT75, film: NORMAL: rows that differ 804, greatest difference 1.99021; by part {2: 804}
+VT69 against VT75, film: POSITION: rows that differ 0, greatest difference 0
+VT69 against VT75, film: TEXCOORD_0: rows that differ 0, greatest difference 0
+VT69 against VT75, film: _PART: rows that differ 0, greatest difference 0
+VT69 against VT75, film: idx: the same
+VT69 against VT75, film: targetKeys: the same
+VT69 against VT75, film: targetNormals: the same
+VT69 against VT75, film: mesh: the same
+VT69 against VT75, film: prim: the same
+VT69 against VT75, film: node: the same
+VT69 against VT75, film: shapes 68; shapes whose place deltas differ 0 [], greatest difference 0 m
+VT69 against VT75, film: normals turned on part 2: 804 of 804 rows, greatest turn 178.0 degrees, median 64.7
+VT69 against VT75, rough: rows 6240 and 6240; keys of the draw ['attrs', 'idx', 'mesh', 'names', 'node', 'prim', 'targetKeys', 'targetNormals', 'targets']
+VT69 against VT75, rough: COLOR_0: rows that differ 0, greatest difference 0
+VT69 against VT75, rough: NORMAL: rows that differ 154, greatest difference 1.98355; by part {2: 154}
+VT69 against VT75, rough: POSITION: rows that differ 0, greatest difference 0
+VT69 against VT75, rough: TANGENT: rows that differ 154, greatest difference 1.30088; by part {2: 154}
+VT69 against VT75, rough: TEXCOORD_0: rows that differ 0, greatest difference 0
+VT69 against VT75, rough: TEXCOORD_1: rows that differ 0, greatest difference 0
+VT69 against VT75, rough: _PART: rows that differ 0, greatest difference 0
+VT69 against VT75, rough: idx: the same
+VT69 against VT75, rough: targetKeys: the same
+VT69 against VT75, rough: targetNormals: the same
+VT69 against VT75, rough: mesh: the same
+VT69 against VT75, rough: prim: the same
+VT69 against VT75, rough: node: the same
+VT69 against VT75, rough: shapes 68; shapes whose place deltas differ 0 [], greatest difference 0 m
+VT69 against VT75, rough: normals turned on part 2: 154 of 154 rows, greatest turn 171.9 degrees, median 60.6

@@ -1,0 +1,37 @@
+--- a/pipeline/mouth/make_piece.py	2026-12-09 05:21:12.812347812 +0000
++++ b/pipeline/mouth/make_piece.py	2026-12-09 05:21:42.628347812 +0000
+@@ -34,6 +34,7 @@
+ 
+ # colours, linear
+ TOOTH = np.array([0.86, 0.90, 0.99]); TOOTH_NECK = np.array([0.60, 0.55, 0.50]); TOOTH_BETWEEN = 0.62
++LOWER_BETWEEN = None  # `--lowerBetween <v>`: on film the lower row's side faces are shaded to v in place of TOOTH_BETWEEN (trial, B4636)
+ GUM = np.array([0.42, 0.115, 0.105]); GUM_EDGE = np.array([0.30, 0.07, 0.065])
+ TONGUE = np.array([0.36, 0.085, 0.085]); TONGUE_ROOT = np.array([0.16, 0.03, 0.03])
+ HOLLOW_LIP = np.array([0.30, 0.055, 0.05]); HOLLOW_MID = np.array([0.17, 0.028, 0.025]); HOLLOW_THROAT = np.array([0.012, 0.002, 0.002])
+@@ -235,7 +236,7 @@
+             if five:
+                 c = c * (0.52 if side else 1.0)  # the gap between two crowns, drawn in colour
+             else:
+-                c = c * (1 - (1 - TOOTH_BETWEEN) * smooth(0.55, 1.0, side) * (0.6 + 0.4 * (1 - neck)))
++                c = c * (1 - (1 - (LOWER_BETWEEN if (LOWER_BETWEEN is not None and not upper and tier == "film") else TOOTH_BETWEEN)) * smooth(0.55, 1.0, side) * (0.6 + 0.4 * (1 - neck)))
+             if sa < 0:
+                 c = c * 0.78  # the face toward the tongue
+             cols.append(c * shade_depth(pts[-1][2]))
+@@ -531,7 +532,7 @@
+ 
+ 
+ def main():
+-    global TONGUE_RING, TONGUE_BELL, UP_TEETH, LO_TEETH, UPPER_CANINE_BLUNT, UPPER_BACK_SQUARE, LOWER_EDGE_LINE, UPPER_EDGE_LINE, UPPER_BACK_EDGE, UPPER_BACK_EDGE_DEPTH, UPPER_EDGE_EVEN, UP_LEFT_OUT, LOWER_GUM_MID
++    global TONGUE_RING, TONGUE_BELL, UP_TEETH, LO_TEETH, UPPER_CANINE_BLUNT, UPPER_BACK_SQUARE, LOWER_EDGE_LINE, UPPER_EDGE_LINE, UPPER_BACK_EDGE, UPPER_BACK_EDGE_DEPTH, UPPER_EDGE_EVEN, UP_LEFT_OUT, LOWER_GUM_MID, LOWER_BETWEEN
+     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+     # `--upperEdgeY 0,0.5,1.3,2.4,3.4,4.5` (B2964 (i), Vince's trial VT30): the biting edge's y of the upper row's six teeth a side, the central first, in
+     # place of UP_TEETH's own (0, 0.8, -0.2, 0.9, 1.1, 1.2: a level row with the canine 1.0 mm under its neighbours). The gum reads the same list, so it
+@@ -556,6 +557,8 @@
+         i = argv.index("--upperCrown"); hs = [float(x) for x in argv[i + 1].split(",")]; argv = argv[:i] + argv[i + 2:]
+         assert len(hs) == len(UP_TEETH), "--upperCrown wants one height a tooth of a side"
+         UP_TEETH = [t[:2] + (h,) + t[3:] for t, h in zip(UP_TEETH, hs)]
++    if "--lowerBetween" in argv:
++        i = argv.index("--lowerBetween"); LOWER_BETWEEN = float(argv[i + 1]); argv = argv[:i] + argv[i + 2:]; assert 0.0 < LOWER_BETWEEN <= 1.0
+     if "--lowerGumMid" in argv:
+         i = argv.index("--lowerGumMid"); LOWER_GUM_MID = int(argv[i + 1]); argv = argv[:i] + argv[i + 2:]; assert 1 <= LOWER_GUM_MID <= 3
+     if "--upperEdgeEven" in argv:
