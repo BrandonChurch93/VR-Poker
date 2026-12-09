@@ -1,0 +1,2071 @@
+{
+ "machine": {
+  "nvidia": "Tesla T4, 620.70.06, 15360 MiB, 5 MiB",
+  "libs": "libEGL.so.1 libEGL.so.1.1.0 libEGL_mesa.so.0 libEGL_mesa.so.0.0.0 libEGL_nvidia.so.0 libEGL_nvidia.so.620.70.06 libGLESv1_CM_nvidia.so.1 libGLESv1_CM_nvidia.so.620.70.06 libGLESv2_nvidia.so.2 libGLESv2_nvidia.so.620.70.06 libGLX_nvidia.so.0 libGLX_nvidia.so.620.70.06 libnvidia-allocator.so.1 libnvidia-allocator.so.620.70.06 libnvidia-cfg.so.1 libnvidia-cfg.so.620.70.06 libnvidia-eglcore.so.620.70.06 libnvidia-encode.so.1 libnvidia-encode.so.620.70.06 libnvidia-fbc.so.1 libnvidia-fbc.so.620.70.06 libnvidia-glcore.so.620.70.06 libnvidia-glsi.so.620.70.06 libnvidia-glvkspirv.so.620.70.06 libnvidia-gpucomp.so.620.70.06 libnvidia-ml.so.1 libnvidia-ml.so.620.70.06 libnvidia-ngx.so.1 libnvidia-ngx.so.620.70.06 libnvidia-nvvm.so.4 libnvidia-nvvm.so.620.70.06 libnvidia-opencl.so.1 libnvidia-opencl.so.620.70.06 libnvidia-opticalflow.so libnvidia-opticalflow.so.1 libnvidia-opticalflow.so.620.70.06 libnvidia-pkcs11-openssl3.so.620.70.06 libnvidia-pkcs11.so.620.70.06 libnvidia-ptxjitcompiler.so.1 libnvidia-ptxjitcompiler.so.620.70.06 libnvidia-rtcore.so.620.70.06 libnvidia-tls.so.620.70.06 libvdpau_nvidia.so.1 libvdpau_nvidia.so.620.70.06 libvulkan.so.1 libvulkan.so.1.3.239 libvulkan_intel.so libvulkan_intel_hasvk.so libvulkan_lvp.so libvulkan_radeon.so",
+  "vulkaninfo": "deviceName         = Tesla T4\n\tdriverName         = NVIDIA\n\tdeviceName         = llvmpipe (LLVM 15.0.6, 256 bits)\n\tdriverName         = llvmpipe",
+  "cpu": "4\nmodel name\t: unknown",
+  "folder": "index-Biq_BxHE.js\n{  \"commit\": \"cc39f4752\",  \"file\": \"lobby-still.png\",  \"tier",
+  "browser": "/root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
+ },
+ "startedUtc": "2026-12-09 13:28:22",
+ "limitS": 900,
+ "loads": [
+  {
+   "load": "film512a",
+   "atMinute": 0.04,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+    "sitOfferedS": 19.142,
+    "seatedS": 0.011,
+    "givenBeforeTheSeat": 617,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -29,
+      "firstDrawAtFrame": -29,
+      "framesWithCalls": 125,
+      "totals": [
+       2000,
+       2000,
+       0,
+       62000,
+       0,
+       762150000,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       153181,
+       108963,
+       14300701,
+       16777165
+      ],
+      "copyCleared": [
+       0,
+       153181,
+       108963,
+       14300701,
+       16777165
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       153181,
+       108963,
+       14300701,
+       16777165
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -29,
+      "firstDrawAtFrame": -29,
+      "framesWithCalls": 125,
+      "totals": [
+       2000,
+       2000,
+       0,
+       46000,
+       0,
+       629040000,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       206958,
+       55186,
+       13454655,
+       16777177
+      ],
+      "copyCleared": [
+       0,
+       206958,
+       55186,
+       13454655,
+       16777177
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       206958,
+       55186,
+       13454655,
+       16777177
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -29,
+      "firstDrawAtFrame": -29,
+      "framesWithCalls": 125,
+      "totals": [
+       2000,
+       2000,
+       0,
+       60000,
+       0,
+       628254000,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       203543,
+       58601,
+       13701435,
+       16777212
+      ],
+      "copyCleared": [
+       0,
+       203543,
+       58601,
+       13701435,
+       16777212
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       203543,
+       58601,
+       13701435,
+       16777212
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "copyNotCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "errors": [],
+     "copyCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 115.3,
+    "worstMs22to120": 197.3,
+    "readS": [
+     0.268,
+     0.03
+    ]
+   },
+   "seconds": 37.6,
+   "cardAfter": "5 MiB",
+   "flags": "--use-angle=gl-egl --enable-gpu",
+   "browserStarted": "1796822905 /root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --p",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film512b",
+   "atMinute": 0.69,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+    "sitOfferedS": 10.168,
+    "seatedS": 0.009,
+    "givenBeforeTheSeat": 147,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -28,
+      "firstDrawAtFrame": -28,
+      "framesWithCalls": 127,
+      "totals": [
+       2032,
+       2032,
+       0,
+       62992,
+       0,
+       774344400,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       153357,
+       108787,
+       14031111,
+       16777180
+      ],
+      "copyCleared": [
+       0,
+       153357,
+       108787,
+       14031111,
+       16777180
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       153357,
+       108787,
+       14031111,
+       16777180
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -28,
+      "firstDrawAtFrame": -28,
+      "framesWithCalls": 127,
+      "totals": [
+       2032,
+       2032,
+       0,
+       46736,
+       0,
+       639104640,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       206939,
+       55205,
+       13454267,
+       16777200
+      ],
+      "copyCleared": [
+       0,
+       206939,
+       55205,
+       13454267,
+       16777200
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       206939,
+       55205,
+       13454267,
+       16777200
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -28,
+      "firstDrawAtFrame": -28,
+      "framesWithCalls": 127,
+      "totals": [
+       2032,
+       2032,
+       0,
+       60960,
+       0,
+       638306064,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       202664,
+       59480,
+       13702281,
+       16777193
+      ],
+      "copyCleared": [
+       0,
+       202664,
+       59480,
+       13702281,
+       16777193
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       202664,
+       59480,
+       13702281,
+       16777193
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "copyNotCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "errors": [],
+     "copyCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 120.8,
+    "worstMs22to120": 221.5,
+    "readS": [
+     0.328,
+     0.041
+    ]
+   },
+   "seconds": 28.6,
+   "cardAfter": "5 MiB",
+   "flags": "--use-angle=gl-egl --enable-gpu",
+   "browserStarted": "1796822944 /root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --p",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film512c",
+   "atMinute": 1.2,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+    "sitOfferedS": 9.974,
+    "seatedS": 0.007,
+    "givenBeforeTheSeat": 140,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -23,
+      "firstDrawAtFrame": -23,
+      "framesWithCalls": 121,
+      "totals": [
+       1936,
+       1936,
+       0,
+       60016,
+       0,
+       737761200,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       152506,
+       109638,
+       14282831,
+       16777196
+      ],
+      "copyCleared": [
+       0,
+       152506,
+       109638,
+       14282831,
+       16777196
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       152506,
+       109638,
+       14282831,
+       16777196
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -23,
+      "firstDrawAtFrame": -23,
+      "framesWithCalls": 121,
+      "totals": [
+       1936,
+       1936,
+       0,
+       44528,
+       0,
+       608910720,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       206911,
+       55233,
+       13453629,
+       16777186
+      ],
+      "copyCleared": [
+       0,
+       206911,
+       55233,
+       13453629,
+       16777186
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       206911,
+       55233,
+       13453629,
+       16777186
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -23,
+      "firstDrawAtFrame": -23,
+      "framesWithCalls": 121,
+      "totals": [
+       1936,
+       1936,
+       0,
+       58080,
+       0,
+       608149872,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       201512,
+       60632,
+       13676304,
+       16777199
+      ],
+      "copyCleared": [
+       0,
+       201512,
+       60632,
+       13676304,
+       16777199
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       201512,
+       60632,
+       13676304,
+       16777199
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "copyNotCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "errors": [],
+     "copyCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 109.7,
+    "worstMs22to120": 193.1,
+    "readS": [
+     0.232,
+     0.029
+    ]
+   },
+   "seconds": 26.2,
+   "cardAfter": "5 MiB",
+   "flags": "--use-angle=gl-egl --enable-gpu",
+   "browserStarted": "1796822974 /root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --p",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film512d",
+   "atMinute": 1.66,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+    "sitOfferedS": 10.183,
+    "seatedS": 0.014,
+    "givenBeforeTheSeat": 140,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -20,
+      "firstDrawAtFrame": -20,
+      "framesWithCalls": 131,
+      "totals": [
+       2096,
+       2096,
+       0,
+       64976,
+       0,
+       798733200,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       153357,
+       108787,
+       14031111,
+       16777180
+      ],
+      "copyCleared": [
+       0,
+       153357,
+       108787,
+       14031111,
+       16777180
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       153357,
+       108787,
+       14031111,
+       16777180
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -20,
+      "firstDrawAtFrame": -20,
+      "framesWithCalls": 131,
+      "totals": [
+       2096,
+       2096,
+       0,
+       48208,
+       0,
+       659233920,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       206939,
+       55205,
+       13454267,
+       16777200
+      ],
+      "copyCleared": [
+       0,
+       206939,
+       55205,
+       13454267,
+       16777200
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       206939,
+       55205,
+       13454267,
+       16777200
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -20,
+      "firstDrawAtFrame": -20,
+      "framesWithCalls": 131,
+      "totals": [
+       2096,
+       2096,
+       0,
+       62880,
+       0,
+       658410192,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       202664,
+       59480,
+       13702281,
+       16777193
+      ],
+      "copyCleared": [
+       0,
+       202664,
+       59480,
+       13702281,
+       16777193
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       202664,
+       59480,
+       13702281,
+       16777193
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "copyNotCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "errors": [],
+     "copyCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 120.3,
+    "worstMs22to120": 210.7,
+    "readS": [
+     0.235,
+     0.028
+    ]
+   },
+   "seconds": 28.9,
+   "cardAfter": "5 MiB",
+   "flags": "--use-angle=gl-egl --enable-gpu",
+   "browserStarted": "1796823002 /root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --p",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film512e",
+   "atMinute": 2.17,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+    "sitOfferedS": 9.936,
+    "seatedS": 0.512,
+    "givenBeforeTheSeat": 140,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -21,
+      "firstDrawAtFrame": -21,
+      "framesWithCalls": 125,
+      "totals": [
+       2000,
+       2000,
+       0,
+       62000,
+       0,
+       762150000,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       152732,
+       109412,
+       14291591,
+       16777208
+      ],
+      "copyCleared": [
+       0,
+       152732,
+       109412,
+       14291591,
+       16777208
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       152732,
+       109412,
+       14291591,
+       16777208
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -21,
+      "firstDrawAtFrame": -21,
+      "framesWithCalls": 125,
+      "totals": [
+       2000,
+       2000,
+       0,
+       46000,
+       0,
+       629040000,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       206958,
+       55186,
+       13454655,
+       16777177
+      ],
+      "copyCleared": [
+       0,
+       206958,
+       55186,
+       13454655,
+       16777177
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       206958,
+       55186,
+       13454655,
+       16777177
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -21,
+      "firstDrawAtFrame": -21,
+      "framesWithCalls": 125,
+      "totals": [
+       2000,
+       2000,
+       0,
+       60000,
+       0,
+       628254000,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       201831,
+       60313,
+       13684439,
+       16777200
+      ],
+      "copyCleared": [
+       0,
+       201831,
+       60313,
+       13684439,
+       16777200
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       201831,
+       60313,
+       13684439,
+       16777200
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "copyNotCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "errors": [],
+     "copyCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 113.5,
+    "worstMs22to120": 217.4,
+    "readS": [
+     0.275,
+     0.025
+    ]
+   },
+   "seconds": 27.6,
+   "cardAfter": "5 MiB",
+   "flags": "--use-angle=gl-egl --enable-gpu",
+   "browserStarted": "1796823032 /root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --p",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film512f",
+   "atMinute": 2.64,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+    "sitOfferedS": 9.511,
+    "seatedS": 0.008,
+    "givenBeforeTheSeat": 142,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -21,
+      "firstDrawAtFrame": -21,
+      "framesWithCalls": 124,
+      "totals": [
+       1984,
+       1984,
+       0,
+       61504,
+       0,
+       756052800,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       152886,
+       109258,
+       13955139,
+       16777201
+      ],
+      "copyCleared": [
+       0,
+       152886,
+       109258,
+       13955139,
+       16777201
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       152886,
+       109258,
+       13955139,
+       16777201
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -21,
+      "firstDrawAtFrame": -21,
+      "framesWithCalls": 124,
+      "totals": [
+       1984,
+       1984,
+       0,
+       45632,
+       0,
+       624007680,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       206963,
+       55181,
+       13454730,
+       16777179
+      ],
+      "copyCleared": [
+       0,
+       206963,
+       55181,
+       13454730,
+       16777179
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       206963,
+       55181,
+       13454730,
+       16777179
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -21,
+      "firstDrawAtFrame": -21,
+      "framesWithCalls": 124,
+      "totals": [
+       1984,
+       1984,
+       0,
+       59520,
+       0,
+       623227968,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       201987,
+       60157,
+       13688624,
+       16777187
+      ],
+      "copyCleared": [
+       0,
+       201987,
+       60157,
+       13688624,
+       16777187
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       201987,
+       60157,
+       13688624,
+       16777187
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "copyNotCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "errors": [],
+     "copyCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 108,
+    "worstMs22to120": 196,
+    "readS": [
+     0.336,
+     0.029
+    ]
+   },
+   "seconds": 26.0,
+   "cardAfter": "5 MiB",
+   "flags": "--use-angle=gl-egl --enable-gpu",
+   "browserStarted": "1796823061 /root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --p",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film512g",
+   "atMinute": 3.1,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+    "sitOfferedS": 9.836,
+    "seatedS": 0.516,
+    "givenBeforeTheSeat": 140,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -19,
+      "firstDrawAtFrame": -19,
+      "framesWithCalls": 128,
+      "totals": [
+       2048,
+       2048,
+       0,
+       63488,
+       0,
+       780441600,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       153034,
+       109110,
+       14292659,
+       16777212
+      ],
+      "copyCleared": [
+       0,
+       153034,
+       109110,
+       14292659,
+       16777212
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       153034,
+       109110,
+       14292659,
+       16777212
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -19,
+      "firstDrawAtFrame": -19,
+      "framesWithCalls": 128,
+      "totals": [
+       2048,
+       2048,
+       0,
+       47104,
+       0,
+       644136960,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       206963,
+       55181,
+       13454730,
+       16777179
+      ],
+      "copyCleared": [
+       0,
+       206963,
+       55181,
+       13454730,
+       16777179
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       206963,
+       55181,
+       13454730,
+       16777179
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -19,
+      "firstDrawAtFrame": -19,
+      "framesWithCalls": 128,
+      "totals": [
+       2048,
+       2048,
+       0,
+       61440,
+       0,
+       643332096,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       203459,
+       58685,
+       13697494,
+       16777202
+      ],
+      "copyCleared": [
+       0,
+       203459,
+       58685,
+       13697494,
+       16777202
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       203459,
+       58685,
+       13697494,
+       16777202
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "copyNotCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "errors": [],
+     "copyCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 110.9,
+    "worstMs22to120": 202.7,
+    "readS": [
+     0.306,
+     0.029
+    ]
+   },
+   "seconds": 27.4,
+   "cardAfter": "5 MiB",
+   "flags": "--use-angle=gl-egl --enable-gpu",
+   "browserStarted": "1796823088 /root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --p",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film512h",
+   "atMinute": 3.58,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+    "sitOfferedS": 9.597,
+    "seatedS": 0.008,
+    "givenBeforeTheSeat": 144,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -27,
+      "firstDrawAtFrame": -27,
+      "framesWithCalls": 116,
+      "totals": [
+       1856,
+       1856,
+       0,
+       57536,
+       0,
+       707275200,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       152267,
+       109877,
+       14273989,
+       16777188
+      ],
+      "copyCleared": [
+       0,
+       152267,
+       109877,
+       14273989,
+       16777188
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       152267,
+       109877,
+       14273989,
+       16777188
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -27,
+      "firstDrawAtFrame": -27,
+      "framesWithCalls": 116,
+      "totals": [
+       1856,
+       1856,
+       0,
+       42688,
+       0,
+       583749120,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       206817,
+       55327,
+       13450856,
+       16777110
+      ],
+      "copyCleared": [
+       0,
+       206817,
+       55327,
+       13450856,
+       16777110
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       206817,
+       55327,
+       13450856,
+       16777110
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -27,
+      "firstDrawAtFrame": -27,
+      "framesWithCalls": 116,
+      "totals": [
+       1856,
+       1856,
+       0,
+       55680,
+       0,
+       583019712,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       201074,
+       61070,
+       13665359,
+       16777214
+      ],
+      "copyCleared": [
+       0,
+       201074,
+       61070,
+       13665359,
+       16777214
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       201074,
+       61070,
+       13665359,
+       16777214
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "copyNotCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "errors": [],
+     "copyCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 109.7,
+    "worstMs22to120": 208,
+    "readS": [
+     0.2,
+     0.031
+    ]
+   },
+   "seconds": 25.3,
+   "cardAfter": "5 MiB",
+   "flags": "--use-angle=gl-egl --enable-gpu",
+   "browserStarted": "1796823117 /root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --p",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film512i",
+   "atMinute": 4.02,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+    "sitOfferedS": 10.285,
+    "seatedS": 0.01,
+    "givenBeforeTheSeat": 150,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -29,
+      "firstDrawAtFrame": -29,
+      "framesWithCalls": 114,
+      "totals": [
+       1824,
+       1824,
+       0,
+       56544,
+       0,
+       695080800,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       152266,
+       109878,
+       14273989,
+       16777188
+      ],
+      "copyCleared": [
+       0,
+       152266,
+       109878,
+       14273989,
+       16777188
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       152266,
+       109878,
+       14273989,
+       16777188
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -29,
+      "firstDrawAtFrame": -29,
+      "framesWithCalls": 114,
+      "totals": [
+       1824,
+       1824,
+       0,
+       41952,
+       0,
+       573684480,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       206817,
+       55327,
+       13450856,
+       16777110
+      ],
+      "copyCleared": [
+       0,
+       206817,
+       55327,
+       13450856,
+       16777110
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       206817,
+       55327,
+       13450856,
+       16777110
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -29,
+      "firstDrawAtFrame": -29,
+      "framesWithCalls": 114,
+      "totals": [
+       1824,
+       1824,
+       0,
+       54720,
+       0,
+       572967648,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       201074,
+       61070,
+       13665359,
+       16777214
+      ],
+      "copyCleared": [
+       0,
+       201074,
+       61070,
+       13665359,
+       16777214
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       201074,
+       61070,
+       13665359,
+       16777214
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "copyNotCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "errors": [],
+     "copyCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 109.3,
+    "worstMs22to120": 201.7,
+    "readS": [
+     0.324,
+     0.026
+    ]
+   },
+   "seconds": 26.1,
+   "cardAfter": "5 MiB",
+   "flags": "--use-angle=gl-egl --enable-gpu",
+   "browserStarted": "1796823144 /root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --p",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  }
+ ],
+ "volumeBefore": [
+  [
+   "/cardparts7.json",
+   3548
+  ],
+  [
+   "/cardparts8.json",
+   42127
+  ],
+  [
+   "/cardread.json",
+   3870
+  ],
+  [
+   "/cardread2.json",
+   9124
+  ],
+  [
+   "/cardread3.json",
+   7969
+  ],
+  [
+   "/cardread4.json",
+   23372
+  ],
+  [
+   "/cardread5.json",
+   6633
+  ],
+  [
+   "/cardread6.json",
+   6635
+  ]
+ ],
+ "minutes": 4.5,
+ "browserStderr": "",
+ "endedUtc": "2026-12-09 13:32:52",
+ "secondsOnTheCard": 270.0,
+ "volumeRemoved": [
+  "/thirteen22.json"
+ ],
+ "volumeAfter": [
+  [
+   "/cardparts7.json",
+   3548
+  ],
+  [
+   "/cardparts8.json",
+   42127
+  ],
+  [
+   "/cardread.json",
+   3870
+  ],
+  [
+   "/cardread2.json",
+   9124
+  ],
+  [
+   "/cardread3.json",
+   7969
+  ],
+  [
+   "/cardread4.json",
+   23372
+  ],
+  [
+   "/cardread5.json",
+   6633
+  ],
+  [
+   "/cardread6.json",
+   6635
+  ]
+ ],
+ "minutesWithCleanup": 4.52,
+ "secondsOnTheCardWithCleanup": 271.4
+}
