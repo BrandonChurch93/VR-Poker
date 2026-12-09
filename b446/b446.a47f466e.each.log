@@ -1,0 +1,35 @@
+tree a47f466e2f4d11cdef65c575f29c4b79b0c02634; status: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs 
+== npx tsc --noEmit, start 11:22:07 AM
+tsc exit 0 in 5 s, end 11:22:12 AM
+== tests/table.dealjoin.test.ts alone, start 11:22:12 AM
+     ✓ the same night twice gives the same deal, tick for tick  1136ms
+     ✓ with no puppet at the dealer's seat (a stand-in man with no body) the cards are dealt on the tick the table is told, from the deck, as before  478ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  18:22:13
+   Duration  81.95s (transform 1.96s, setup 0ms, import 2.50s, tests 79.23s, environment 0ms)
+
+tests/table.dealjoin.test.ts exit 0 in 83 s, end 11:23:35 AM
+== tests/shop.economy-stress.test.ts alone, start 11:23:35 AM
+     ✓ the second of the two runs, night 2 of 3: the same night as the first run's, deeply equal  9267ms
+     ✓ achieves bit-exact determinism across two independent 3-night, 21+ hand runs of the same event stream  9474ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  18:23:36
+   Duration  90.02s (transform 2.16s, setup 0ms, import 2.75s, tests 87.08s, environment 0ms)
+
+tests/shop.economy-stress.test.ts exit 0 in 91 s, end 11:25:06 AM
+== tests/hands.playthrough.test.ts alone, start 11:25:06 AM
+     ✓ handles clean nightOver via watch.leave hold (KeyL) and resets cleanly on a new night  312ms
+     ✓ produces bit-exact identical poses, game events, moves, presses, and final table state across two independent 3-hand mouseHands playthroughs  34019ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  18:25:07
+   Duration  71.91s (transform 1.84s, setup 0ms, import 2.33s, tests 69.40s, environment 0ms)
+
+tests/hands.playthrough.test.ts exit 0 in 73 s, end 11:26:19 AM
+status after: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs 
+DONE
