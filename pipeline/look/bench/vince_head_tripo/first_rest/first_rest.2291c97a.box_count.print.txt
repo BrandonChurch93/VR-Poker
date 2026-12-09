@@ -1,0 +1,29 @@
+rest_box_px.py at 2291c97ab28ce72b99d06f2b481405733eb0baaf, zero +changes, headMirrored false. A FIRST READING AND NO PROOF.
+the stills: each film file painted by pipeline/heads/vince/tripo/lip_crest_paint.py (as at d5206ac33708400487c5ddb18493e0feed8c4111 of agent/head-vince), then drawn in a tree of the game at f4a01da7e6992fd37b5ecf7b2c5b51cafe4bcb6c by proofb29.mjs (blob 0062428fce5052cc0a308b20e8c2af97173381bd, not tracked in that tree) with --man Vince --tiers film --views cam,faceFront --faces rest --head <painted file> --preset hand.before-draw --w 1280 --h 720 --cam 0,1.25,0.898,-0.827,1.26,0,13.3; seed 1987; tier film; size 1280 by 720; tick 1260 by the drawer's own lines (it sets the world's tick to 1200 + 60 for a face with no tick named, after 60 steps of the page); no ticks.jsonl is written for the rest face, so the tick was not read back; by the drawer's own lines: action idle, no line, temper 0, no tells, the man looks at the seat's eye
+THE COUNT'S RULE. (1) The still is read as RGB, 1280 by 720. (2) Only the px inside the eye's box are counted; the
+boxes are this tool's own, laid by hand round the lips on these stills (x0, y0, x1, y1, the last column and row not
+counted): the seat's eye 520, 440, 650, 510; faceFront 230, 360, 350, 420. (3) outline_px.py's colour tests, copied
+as they stand at d5206ac3: blue (the skin the head file names behind the lips) b - r > 16 and b - g > 8; red (upper
+teeth) r - g > 110 and r - b > 110 and not (r > 150 and b > 150); green (lower teeth) g - r > 40 and g - b > 60;
+magenta (gums) r > 150 and b > 150 and g < 110 and not blue; yellow (tongue) r > 180 and g > 170 and b < 140; white
+(lining) r > 225 and g > 205 and b > 205 and |g - b| < 12; the skin's flat grey: each channel within 3 of 208, 191,
+191. (4) A PART'S PX BETWEEN THE LIPS is a px of red, green, magenta or white with the flat grey or the blue above it
+and below it in its column inside the box. Yellow is printed and not counted as a part: in the faceFront box the
+only yellow px are the toothpick's wood at the box's right edge, which is no part of the mouth. (5) Printed for each
+still: px by colour, the part's px between the lips with their columns (all parts together, then each colour's own
+columns) and their box, and the px that pass no test.
+(6) Printed for each eye: the px that differ between pair n's still and the trial's over the whole still.
+No head's-own-px mask is laid: the box holds the head, the room behind it and the toothpick, and the tests in (4)
+ask for skin or blue above and below.
+the eye cam: from [0, 1.25, 0.898], aim [-0.827, 1.26, 0], 13.3 degrees; the seat's eye, zoomed; the man looks at this eye, so it sees the lips nearly straight
+the eye faceFront: from the drawer's fromFace(0) with no --faceTurn and no --faceAim: MEN.mouth [-0.859, 1.23, 0] moved along the seat's facing [1, 0, 0] by the seat's distance hypot(0.859, 0.898) m, about [0.384, 1.23, 0], aim [-0.859, 1.23, 0], zoom(6) of 70, about 13.3 degrees; the same as the drawer's view front; the man looks at the seat's eye, not at this one, so it sees the lips from the side
+cam       | pair n | box x 520 to 649, y 440 to 509 | px by colour: {'magenta': 15, 'blue': 1261, 'grey': 7480}; px that pass no test: 344
+cam       | pair n | a part's px between the lips: 15 in 13 columns, x 579 to 593, y 472 to 477: {'magenta': '15 px in 13 columns'}
+cam       | trial  | box x 520 to 649, y 440 to 509 | px by colour: {'blue': 1278, 'grey': 7483}; px that pass no test: 339
+cam       | trial  | a part's px between the lips: 0
+cam       | px that differ between pair n's still and the trial's, whole still: 198, x 570 to 597, y 467 to 483
+faceFront | pair n | box x 230 to 349, y 360 to 419 | px by colour: {'red': 11, 'magenta': 24, 'yellow': 9, 'blue': 761, 'grey': 3944}; px that pass no test: 2451
+faceFront | pair n | a part's px between the lips: 35 in 14 columns, x 299 to 312, y 387 to 393: {'red': '11 px in 11 columns', 'magenta': '24 px in 14 columns'}
+faceFront | trial  | box x 230 to 349, y 360 to 419 | px by colour: {'red': 11, 'magenta': 23, 'yellow': 9, 'blue': 755, 'grey': 3946}; px that pass no test: 2456
+faceFront | trial  | a part's px between the lips: 34 in 14 columns, x 299 to 312, y 387 to 393: {'red': '11 px in 11 columns', 'magenta': '23 px in 13 columns'}
+faceFront | px that differ between pair n's still and the trial's, whole still: 77, x 278 to 300, y 382 to 397

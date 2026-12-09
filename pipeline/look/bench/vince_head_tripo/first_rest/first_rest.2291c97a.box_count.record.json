@@ -1,0 +1,14 @@
+{
+ "commit": "2291c97ab28ce72b99d06f2b481405733eb0baaf",
+ "changes": "zero +changes (git status --porcelain printed nothing before and after the run)",
+ "tool": "pipeline/heads/vince/tripo/scratch/rest_box_px.py",
+ "command": "python3 -B pipeline/heads/vince/tripo/scratch/rest_box_px.py pipeline/look/bench/vince_head_tripo/first_rest",
+ "reads": "the four PNG stills and first_rest.record.json of commit 89541f2a1d9871dc4e39b330869f15355bb15081, unchanged at this commit",
+ "draws": "nothing",
+ "headMirrored": false,
+ "notAProof": "a first reading: the stills it reads come from no clean commit's own record (see first_rest.record.json)",
+ "print": {
+  "bytes": 4434,
+  "sha256": "ff3aaca31b092e5dc60b39c9a3970b194c59e746392924fe916efa449886e7c4"
+ }
+}
