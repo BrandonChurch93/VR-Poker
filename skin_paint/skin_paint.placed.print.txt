@@ -269,3 +269,18 @@ his file: 2531473 points, picture 4096 x 4096; frame: 0.477 m a unit, origin [0.
   FILL byte (157, 52, 44), elsewhere: 68 points; his nearest point stands 61.61 mm off (middle), 61.61 (9 in 10), 61.61 (most); within 0.5 mm of his surface: 0; his texel there, middle (174, 112, 99), luminance 1 in 10 to 9 in 10: 124..124; the built paint as drawn, middle (206, 125, 115); built less his, middle of the greatest channel difference: 32
   FILL byte (157, 52, 44), in the list skinBehindTheLips: 60 points; his nearest point stands 3.11 mm off (middle), 6.07 (9 in 10), 7.61 (most); within 0.5 mm of his surface: 5; his texel there, middle (188, 103, 96), luminance 1 in 10 to 9 in 10: 88..137; the built paint as drawn, middle (206, 125, 115); built less his, middle of the greatest channel difference: 22
   beside: skin triangles with 3 fill corners (byte 157, 52, 44): film 3,403, rough 919; with 2: film 146, rough 25; with 1: film 140, rough 31. The fill's points 'elsewhere' (film 76, rough 68) are used by no triangle.
+
+== fill_points.py and shade_read.py (added 11:53:25 AM MT)
+public/assets/men/vince-head.film.glb: fill points 2093; in the list skinBehindTheLips 252, of them at the mouth 252; at the mouth 260; at the mouth and not in the list 8, used by a triangle 8, at (mm) [[-31.4, -114.3, 49.2], [-26.8, -114.4, 51.6], [-34.8, -113.2, 44.9], [-22.5, -113.9, 53.3], [29.0, -114.1, 49.6], [24.5, -114.0, 51.6], [32.3, -113.3, 45.5], [20.1, -113.6, 53.0]]
+  seam places in the box with the fill on one side and not the other: 194; of them with a fill point outside the list: 8; with the fill on every side: 0
+  fill points at the mouth that share their rest place with a skin point that is not fill: 194; that do not: 66
+public/assets/men/vince-head.rough.glb: fill points 598; in the list skinBehindTheLips 60, of them at the mouth 60; at the mouth 60; at the mouth and not in the list 0, used by a triangle 0, at (mm) []
+  seam places in the box with the fill on one side and not the other: 34; of them with a fill point outside the list: 0; with the fill on every side: 0
+  fill points at the mouth that share their rest place with a skin point that is not fill: 34; that do not: 26
+public/assets/men/vince-head.film.glb: skin behind the lips 946 points
+  the line's own points 424: byte (157, 52, 44) 170; byte (255, 255, 255) 254
+  behind, not the line's own 522: byte (13, 4, 4) 393; byte (20, 20, 20) 29; byte (157, 52, 44) 82; byte (255, 255, 255) 18
+public/assets/men/vince-head.rough.glb: skin behind the lips 144 points
+  the line's own points 73: byte (157, 52, 44) 34; byte (255, 255, 255) 39
+  behind, not the line's own 71: byte (13, 4, 4) 45; byte (157, 52, 44) 26
+  lip_shade.py (tripo.json fit.lipShade, factor 0.08; lead's B2964) multiplies COLOR_0 of the skin behind the lips by 0.08: (157, 52, 44) x 0.08 = (13, 4, 4); (255, 255, 255) x 0.08 = (20, 20, 20). It leaves the line's own points (lead's B2956 (4), B3009 (1)), the lower lip's middle and, on rough, B3058 (1)'s points at their colour.
