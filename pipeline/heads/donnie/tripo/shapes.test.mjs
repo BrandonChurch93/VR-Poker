@@ -2951,6 +2951,69 @@ describe("Donnie's mouth corners at the laugh's hold show no dark px of the mout
 });
 
 /**
+ * B4288 (3), (4), bars first: four blind readers of sheets m313 and m314 (the laugh's hold between its bursts, 26.3 handed to
+ * setCamera, from the seat) say that in no cell the mouth opens under the upper teeth (the lower lip lies on the teeth's foot, no dark
+ * inside, no lower teeth), where the copy of F3 has a dark opening of 0.12 to 0.21 W there, and that mouthUpperUp at the hold (0.5,
+ * 0.75) brings a band between lip and teeth that the copy has not (STATED by the readers, as the lead gives it). The lead asks a
+ * trial of the hold's JAW (two steps, each with the upper lip as it stands and at 0.25) and, before any print, the second builder's
+ * own bars by points for the hold on both tiers. THESE ARE THE SECOND BUILDER'S BARS, written before any still of the trial is
+ * drawn, for the lead to take or to set otherwise; hold_opening_by_points.py reads them at face x 0 on this head file's fitted file:
+ *   (a) THE OPENING under the upper teeth's foot at the hold: 2.0 mm or more (over 3 px from the seat at 26.3, where 1 mm is 1.70
+ *       px), and no more than half the peak's opening as it stands (film 22.54, rough 23.18 mm: the burst still opens the mouth by
+ *       as much again). As the join's tip 01cede1a lays the hold: film -1.46, rough -0.17 mm (red).
+ *   (b) THE BAND between lip and teeth at the hold: the upper lip's foot stands no higher over the upper teeth's foot than at the
+ *       peak as it stands (film 9.98, rough 10.63 mm) by more than 0.6 mm (1 px from the seat at 26.3). As the tip lays the hold:
+ *       6.91, 6.81 (pass); mouthUpperUp 0.5 alone: 14.09, 14.14 (would be red). It is a rule on points: it does not say what a px
+ *       between lip and teeth is (at mouthUpperUp 0.5 the trace of sheet m313's still names the band's px at the middle the
+ *       head's own skin in shade on film and the mouth's gums on rough).
+ *   (c) THE PEAK KEPT: for every lot of the trial the hold's shapes and the pulse written beside it sum to the peak's weights as
+ *       the tip lays them, shape for shape.
+ * The hold's weights are the faces' (src/faces/live.ts), not the head file's: rows (a) stay red by name until the faces' file on
+ * the join carries a hold that opens, read again with --standing and --tip. No head file changes for this row.
+ */
+describe("Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4))", () => {
+  const file = `${DIR}/hold_opening_by_points_fitted.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+  const PEAK = { jawOpen: 0.6, mouthSmileLeft: 1, mouthSmileRight: 1, cheekSquintLeft: 0.75, cheekSquintRight: 0.75, mouthLowerDownLeft: 1, mouthLowerDownRight: 1, mouthUpperUpLeft: 0.25, mouthUpperUpRight: 0.25 };
+  const head = (tier) => {
+    expect(doc, `no ${file}`).toBeTruthy();
+    const rec = `${DIR}/fitted_by_the_joins_fit_${tier}.json`;
+    expect(existsSync(rec), `no ${rec}`).toBe(true);
+    const f = JSON.parse(readFileSync(rec, "utf8"));
+    const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+    expect(f.raw.sha256, `the fitted file is made from this folder's ${tier} head`).toBe(own);
+    const h = doc.heads?.[tier];
+    expect(h && h.sha256 === f.fitted.sha256, `no reading of the fitted file ${f.fitted.sha256.slice(0, 8)} in ${file}`).toBeTruthy();
+    expect(doc.checkout.filesThatDifferFromTheCommit).toBe(0);
+    return h;
+  };
+  for (const tier of ["film", "rough"]) {
+    it(`${tier}, the laugh's hold as the join lays it, by points at face x 0: the mouth stands open under the upper teeth's foot by 2.0 mm or more and by no more than half the peak's opening, read on this head file's fitted file`, () => {
+      const h = head(tier);
+      const o = h.theHoldAsTheJoinsTipLaysIt.openingUnderTheUpperTeethMm;
+      const p = h.thePeak.openingUnderTheUpperTeethMm;
+      console.log(`donnie tripo head, ${tier} fitted ${h.sha256.slice(0, 8)}, the hold as the join's ${doc.theHoldAsTheJoinsTipLaysIt.joinsCommit} lays it (jawOpen ${doc.theHoldAsTheJoinsTipLaysIt.holdsJawOpen}, mouthUpperUp ${doc.theHoldAsTheJoinsTipLaysIt.holdsMouthUpperUp}): opening under the upper teeth ${o} mm; the peak's ${p} mm (bar: 2.0 mm or more, ${(p / 2).toFixed(2)} or less)`);
+      expect(o).toBeGreaterThanOrEqual(2.0);
+      expect(o).toBeLessThanOrEqual(p / 2);
+    });
+    it(`${tier}, the laugh's hold as the join lays it, by points at face x 0: the upper lip's foot stands no more than 0.6 mm higher over the upper teeth's foot than at the peak, read on this head file's fitted file`, () => {
+      const h = head(tier);
+      const b = h.theHoldAsTheJoinsTipLaysIt.upperTeethBareUnderTheLipMm;
+      const p = h.thePeak.upperTeethBareUnderTheLipMm;
+      console.log(`donnie tripo head, ${tier} fitted ${h.sha256.slice(0, 8)}, the hold as the join lays it: the upper lip's foot ${b} mm over the upper teeth's foot; at the peak ${p} mm (bar: ${(p + 0.6).toFixed(2)} or less)`);
+      expect(b).toBeLessThanOrEqual(p + 0.6);
+    });
+  }
+  it("every lot of the jaw's trial keeps the peak: the hold's shapes and the pulse beside them sum to the peak's weights", () => {
+    expect(doc, `no ${file}`).toBeTruthy();
+    const lots = Object.entries(doc.lots ?? {});
+    expect(lots.length).toBeGreaterThan(0);
+    for (const [name, l] of lots) for (const [k, w] of Object.entries(PEAK)) expect((l.shapes[k] ?? 0) + (l.pulseThatKeepsThePeak[k] ?? 0), `${name} ${k}`).toBeCloseTo(w, 6);
+    expect(doc.faces.peak).toEqual(PEAK);
+  });
+});
+
+/**
  * B4151 (2), rows first: the lead asks, before any sheet of the trials for B4096 (1), for a row on the hold's mm under the corner
  * line (5.67 mm on the film ecafd11e) and for a row that PINS the laugh's peak edge where it stands, so that a trial which meets the
  * hold by lifting the lip in mouthSmile alone (x1: the peak's foot 6.90 mm higher) is red on it by name.
