@@ -1,0 +1,86 @@
+// A reading tool of table_builder_twenty's, no bar (the lead's B5233 (2)): the camera written as held by the
+// player's right hand at six places (as tests/table.made writes a held thing); 7 prints, 91 ticks apart.
+// For each print: where it first shows (the tick it is made), seen from the player's eye at the page's size
+// (1360 x 765, 70 degrees upright) against the camera's middle and against the place 126 mm off the camera's
+// middle toward the player where the line makes it ("the slot" here: no slot is named in the table's code);
+// and the ticks from the press (the tick the made row is given) to the print's rest (asleep, on the table).
+// Two heads: not turned (the way of room.v1) and turned to look at the camera's middle.
+import * as THREE from "three";
+import { it } from "vitest";
+import { gameViews } from "../src/capture/views";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3 } from "../src/core/world";
+import { TABLE, kindOf, makeThing, system } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const W = 1360, H = 765;
+const EYE: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+const cameraOf = (aim: Vec3 | null) => {
+  const c = new THREE.PerspectiveCamera(config.formats.seatFovDegrees, W / H, 0.05, 30);
+  c.up.set(0, 1, 0);
+  c.position.set(EYE[0], EYE[1], EYE[2]);
+  const v1 = gameViews["room.v1"];
+  if (aim) c.lookAt(aim[0], aim[1], aim[2]);
+  else c.lookAt(EYE[0] + v1.aim[0] - v1.from[0], EYE[1] + v1.aim[1] - v1.from[1], EYE[2] + v1.aim[2] - v1.from[2]);
+  c.updateProjectionMatrix();
+  c.updateMatrixWorld(true);
+  return c;
+};
+const px = (c: THREE.PerspectiveCamera, p: Vec3): { x: number; y: number; on: boolean } => {
+  const v = new THREE.Vector3(p[0], p[1], p[2]).project(c);
+  const x = (v.x + 1) * 0.5 * W, y = (1 - v.y) * 0.5 * H;
+  return { x, y, on: v.z < 1 && x >= 0 && x <= W && y >= 0 && y <= H };
+};
+const far = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2);
+const span = (a: number[], d = 0) => (a.length ? `${Math.min(...a).toFixed(d)} to ${Math.max(...a).toFixed(d)}` : "none");
+
+const read = (name: string, x: number, up: number, z: number): string => {
+  const world = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const made: { t: Thing; at: number; rest: number | null; first: Vec3 }[] = [];
+  let cam: Thing | null = null;
+  const hold = () => { if (cam) { cam.heldBy = "right"; cam.where = "hand"; cam.p = [x, TABLE.feltY + up, z]; } };
+  const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; world.shop.made = []; hold(); for (const m of made) if (m.rest === null && m.t.where === "table" && m.t.asleep) m.rest = tick - m.at; } };
+  step(3);
+  const c0 = makeThing(world.things, "camera", [0.21, TABLE.feltY + kindOf("camera").size[1] / 2, 0.13], { id: "bought.1", owner: "You", data: { bought: "bought.1", item: "camera" } });
+  step(10);
+  cam = c0;
+  hold();
+  const camP: Vec3 = [x, TABLE.feltY + up, z];
+  const slot: Vec3 = [x, TABLE.feltY + up, z + 0.126];
+  for (let n = 1; n <= 7; n++) {
+    world.shop.made = [{ id: `made.${n}`, kind: "print", count: 1, from: "bought.1" }];
+    const at = tick;
+    step(1);
+    const t = world.things.list.find((g) => g && g.id === `made.${n}`);
+    if (t) made.push({ t, at, rest: t.where === "table" && t.asleep ? 0 : null, first: [t.p[0], t.p[1], t.p[2]] });
+    step(90);
+  }
+  step(600);
+  const rows: string[] = [];
+  for (const [head, c] of [["the head not turned", cameraOf(null)], ["the head turned to the camera", cameraOf(camP)]] as const) {
+    const a = px(c, camP), s = px(c, slot);
+    const fromMid = made.map((m) => far(px(c, m.first), a));
+    const fromSlot = made.map((m) => far(px(c, m.first), s));
+    const on = made.filter((m) => px(c, m.first).on).length;
+    rows.push(`${head}: the camera's middle at px (${a.x.toFixed(0)}, ${a.y.toFixed(0)})${a.on ? "" : " OFF THE PAGE"}, the slot at (${s.x.toFixed(0)}, ${s.y.toFixed(0)})${s.on ? "" : " OFF THE PAGE"}; the print's first place ${span(fromSlot)} px from the slot, ${span(fromMid)} px from the camera's middle, on the page ${on} of ${made.length}; the first print at px (${px(c, made[0].first).x.toFixed(0)}, ${px(c, made[0].first).y.toFixed(0)})`);
+  }
+  const mm = made.map((m) => Math.sqrt((m.first[0] - slot[0]) ** 2 + (m.first[1] - slot[1]) ** 2 + (m.first[2] - slot[2]) ** 2) * 1000);
+  const flat = made.map((m) => Math.sqrt((m.first[0] - camP[0]) ** 2 + (m.first[2] - camP[2]) ** 2) * 1000);
+  const rest = made.map((m) => (m.rest === null ? NaN : m.rest));
+  const drop = made.map((m) => (m.first[1] - TABLE.feltY) * 1000);
+  return `HELDPX ${name}, the camera at (${x}, ${z}) ${Math.round(up * 1000)} mm over the felt, ${made.length} prints:\n   first place ${span(mm)} mm from the slot in the room, ${span(flat)} mm from the camera's middle seen from above, ${span(drop)} mm over the felt; first print at (${made[0].first[0].toFixed(3)}, ${made[0].first[2].toFixed(3)})\n   ticks from the press to rest: ${made.map((m) => (m.rest === null ? "not at rest" : String(m.rest))).join(", ")} (${span(rest.filter(Number.isFinite))}; ${(Math.max(...rest.filter(Number.isFinite)) / clock.tickHz).toFixed(2)} s at the most); at rest on the table ${made.filter((m) => m.rest !== null).length} of ${made.length}, where at the end: ${[...new Set(made.map((m) => m.t.where))].join(", ")}\n   ${rows.join("\n   ")}`;
+};
+it("heldpx", { timeout: 600_000 }, () => {
+  const eye = config.seat.eyeHeightM - TABLE.feltY;
+  console.log(`HELDPX the eye at (${EYE.join(", ")}), ${config.formats.seatFovDegrees} degrees upright, the page ${W} x ${H}; tickHz ${clock.tickHz}`);
+  console.log(read("right of the pot", 0.21, 0.25, 0.25));
+  console.log(read("over the player's glass", 0.238, 0.25, 0.328));
+  console.log(read("over the pot", 0, 0.25, 0));
+  console.log(read("over the player's cards", 0, 0.2, 0.42));
+  console.log(read("over the ashtray", -0.31, 0.2, 0.17));
+  console.log(read("before the player's eye", 0.1, eye - 0.05, 0.6));
+});

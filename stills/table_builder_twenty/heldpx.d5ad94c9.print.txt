@@ -1,0 +1,33 @@
+table_builder_twenty, a read on d5ad94c9, 0 changes, no bar (the lead's B5233 (2)). 'The slot' is the place 126 mm off the camera's middle toward the player, where the line makes the print: no slot is named in the table's code.
+HELDPX the eye at (0, 1.2, 0.8999999999999999), 70 degrees upright, the page 1360 x 765; tickHz 60
+HELDPX right of the pot, the camera at (0.21, 0.25) 250 mm over the felt, 7 prints:
+   first place 252 to 252 mm from the slot in the room, 126 to 126 mm from the camera's middle seen from above, 248 to 248 mm over the felt; first print at (0.210, 0.124)
+   ticks from the press to rest: 20, 20, 20, 20, 20, 20, 20 (20 to 20; 0.33 s at the most); at rest on the table 7 of 7, where at the end: table
+   the head not turned: the camera's middle at px (850, 457), the slot at (888, 496); the print's first place 91 to 91 px from the slot, 36 to 36 px from the camera's middle, on the page 7 of 7; the first print at px (823, 432)
+   the head turned to the camera: the camera's middle at px (680, 382), the slot at (715, 415); the print's first place 81 to 81 px from the slot, 34 to 34 px from the camera's middle, on the page 7 of 7; the first print at px (655, 361)
+HELDPX over the player's glass, the camera at (0.238, 0.328) 250 mm over the felt, 7 prints:
+   first place 252 to 252 mm from the slot in the room, 126 to 126 mm from the camera's middle seen from above, 248 to 248 mm over the felt; first print at (0.228, 0.203)
+   ticks from the press to rest: 20, 20, 20, 20, 20, 20, 20 (20 to 20; 0.33 s at the most); at rest on the table 7 of 7, where at the end: table
+   the head not turned: the camera's middle at px (897, 479), the slot at (953, 530); the print's first place 130 to 130 px from the slot, 55 to 55 px from the camera's middle, on the page 7 of 7; the first print at px (852, 448)
+   the head turned to the camera: the camera's middle at px (680, 383), the slot at (729, 420); the print's first place 109 to 109 px from the slot, 48 to 48 px from the camera's middle, on the page 7 of 7; the first print at px (639, 358)
+HELDPX over the pot, the camera at (0, 0) 250 mm over the felt, 7 prints:
+   first place 187 to 187 mm from the slot in the room, 192 to 192 mm from the camera's middle seen from above, 248 to 248 mm over the felt; first print at (0.178, 0.070)
+   ticks from the press to rest: 20, 20, 20, 20, 20, 20, 20 (20 to 20; 0.33 s at the most); at rest on the table 7 of 7, where at the end: table
+   the head not turned: the camera's middle at px (680, 411), the slot at (680, 431); the print's first place 114 to 114 px from the slot, 115 to 115 px from the camera's middle, on the page 7 of 7; the first print at px (794, 423)
+   the head turned to the camera: the camera's middle at px (680, 383), the slot at (680, 402); the print's first place 114 to 114 px from the slot, 114 to 114 px from the camera's middle, on the page 7 of 7; the first print at px (794, 394)
+HELDPX over the player's cards, the camera at (0, 0.42) 200 mm over the felt, 7 prints:
+   first place 293 to 293 mm from the slot in the room, 196 to 196 mm from the camera's middle seen from above, 198 to 198 mm over the felt; first print at (0.150, 0.294)
+   ticks from the press to rest: 18, 18, 18, 18, 18, 18, 18 (18 to 18; 0.30 s at the most); at rest on the table 7 of 7, where at the end: table
+   the head not turned: the camera's middle at px (680, 564), the slot at (680, 651); the print's first place 189 to 189 px from the slot, 138 to 138 px from the camera's middle, on the page 7 of 7; the first print at px (808, 512)
+   the head turned to the camera: the camera's middle at px (680, 383), the slot at (680, 458); the print's first place 176 to 176 px from the slot, 134 to 134 px from the camera's middle, on the page 7 of 7; the first print at px (805, 334)
+HELDPX over the ashtray, the camera at (-0.31, 0.17) 200 mm over the felt, 7 prints:
+   first place 273 to 273 mm from the slot in the room, 169 to 169 mm from the camera's middle seen from above, 198 to 198 mm over the felt; first print at (-0.192, 0.050)
+   ticks from the press to rest: 18, 18, 18, 18, 18, 18, 18 (18 to 18; 0.30 s at the most); at rest on the table 7 of 7, where at the end: table
+   the head not turned: the camera's middle at px (458, 474), the slot at (416, 511); the print's first place 158 to 158 px from the slot, 106 to 106 px from the camera's middle, on the page 7 of 7; the first print at px (561, 450)
+   the head turned to the camera: the camera's middle at px (680, 383), the slot at (643, 410); the print's first place 138 to 138 px from the slot, 96 to 96 px from the camera's middle, on the page 7 of 7; the first print at px (775, 371)
+HELDPX before the player's eye, the camera at (0.1, 0.6) 410 mm over the felt, 7 prints:
+   first place 280 to 280 mm from the slot in the room, 161 to 161 mm from the camera's middle seen from above, 408 to 408 mm over the felt; first print at (0.030, 0.455)
+   ticks from the press to rest: 25, 25, 25, 25, 25, 25, 25 (25 to 25; 0.42 s at the most); at rest on the table 7 of 7, where at the end: table
+   the head not turned: the camera's middle at px (860, 376), the slot at (983, 439); the print's first place 281 to 281 px from the slot, 146 to 146 px from the camera's middle, on the page 7 of 7; the first print at px (717, 350)
+   the head turned to the camera: the camera's middle at px (680, 383), the slot at (788, 433); the print's first place 259 to 259 px from the slot, 143 to 143 px from the camera's middle, on the page 7 of 7; the first print at px (539, 362)
+
