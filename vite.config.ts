@@ -151,6 +151,8 @@ const BROWSER_TESTS = [
   "tests/shop.flaredraws.browser.test.ts",
   "tests/room.shaders.test.ts",
   "tests/scene.sal.collar.browser.test.ts",
+  // tests/scene.sal.collar-fold-dark.browser opens a page (the lead's B4611); listed here by Sal's second builder by rule 7.
+  "tests/scene.sal.collar-fold-dark.browser.test.ts",
   // The faces' three browser files of 689a0fa4, listed by the joiner on the lead's B2345 (5b) with the faces' owner's yes.
   "tests/scene.sal.eye-glint.browser.test.ts",
   "tests/scene.sal.eyewhite-film.browser.test.ts",
