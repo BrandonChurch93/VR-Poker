@@ -31,16 +31,22 @@
 //                        at tick 124 the facing's bar lies across the head and parts it from the face. THIS
 //                        FLATTERS THE BAR if the bar goes or moves: the piece then joins the face and counts 0
 //                        while the same dark paint shows. The other pieces' px are printed beside it.
+//   THE HEAD'S DARK PAINT (rough; the lead's B5216 (1))  the px of that mesh, in any piece, whose paint alone
+//                        has red under 140: every mesh drawn to the page's canvas with its paint and no light
+//                        (its colour, its picture, its points' colours), the canvas's bytes read. A piece that
+//                        joins the face is still counted here.
 //
 // THE BARS (the lead's B5181 (4), written and committed before any build of the trial):
 //   the cap seen at tick 124: at most 8 px, on both tiers;      at rest: at most 8 px, on both tiers;
 //   the facing's kept end (rough): at most 68 px at rest and at most 265 px at tick 124;
 //   the head's dark part (rough): at most 163 px;
+//   the head's dark paint (rough; B5216 (1)): at most 0 px at rest and at most 229 px at tick 124, what the
+//   tree gives at 36 mm, so that no depth meets the dark part's bar by the piece joining the face;
 //   and, not read by this file: every tests/scene.sal.* and tests/world.sal.* file run on the trial has
 //   the same 10 red rows as 7fe01508 and no other. If no depth meets them: closed unmade.
 //
 // ON cf9ae73a (36 mm), the print: rough at rest cap 8, kept end 68; rough at tick 124 cap 69, kept end 265,
-// dark part 163. The row "rough at tick 124: the cap" is red there by 61 px.
+// dark part 163, dark paint 0 at rest and 229 at tick 124. The row "rough at tick 124: the cap" is red there by 61 px.
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { spawn, type ChildProcess } from "node:child_process";
@@ -64,6 +70,9 @@ const CAP_PX_MOST = 8;
 const FACING_PX_MOST_AT_REST = 68;
 const FACING_PX_MOST_AT_TICK = 265;
 const HEAD_DARK_PX_MOST = 163;
+const HEAD_DARK_PAINT_PX_MOST_AT_REST = 0;
+const HEAD_DARK_PAINT_PX_MOST_AT_TICK = 229;
+const DARK_PAINT_RED_UNDER = 140;
 
 const CREAM_BYTES = [181, 153, 94] as const;
 const CREAM_WITHIN = 6;
@@ -73,6 +82,7 @@ const CAP_LEFT_OF_M = 0.085;
 interface Island { n: number; x0: number; x1: number; y0: number; y1: number; wing: boolean }
 interface Pose {
   tick: number;
+  paint: number[];
   ids: number[];
   vcol: number[];
   bindY: number[];
@@ -91,6 +101,8 @@ interface Count {
   dark: number;
   darkBox: string;
   otherHeadPieces: number;
+  darkPaint: number;
+  darkPaintBox: string;
   capBox: string;
   facingBox: string;
 }
@@ -307,6 +319,26 @@ describe("Sal's shirt's top beside the jaw from the close eye: the cap, the faci
             const fogP = s.scene.fog;
             s.scene.background = new T.Color(0, 0, 0);
             s.scene.fog = null;
+            // the paint alone, no light, to the page's canvas (as the print drew it); the canvas's bytes in the window
+            for (let j = 0; j < all.length; j++) {
+              const m = all[j];
+              const k0 = keptP[j];
+              const mk = (mat: any): any => {
+                const x = new T.MeshBasicMaterial({ side: mat.side, transparent: false, depthWrite: true, fog: false, toneMapped: false, color: mat.color ? mat.color.clone() : new T.Color(1, 1, 1), map: mat.map ?? null, vertexColors: !!mat.vertexColors });
+                if (!usable(m, mat)) x.visible = false;
+                return x;
+              };
+              m.material = Array.isArray(k0) ? k0.map(mk) : mk(k0);
+            }
+            renderer.setRenderTarget(null);
+            renderer.autoClear = true;
+            renderer.render(s.scene, s.camera);
+            const cv = document.createElement("canvas");
+            cv.width = bw;
+            cv.height = bh;
+            const c2 = cv.getContext("2d")!;
+            c2.drawImage(renderer.domElement, win.x0, win.y0, bw, bh, 0, 0, bw, bh);
+            const paint = Array.from(c2.getImageData(0, 0, bw, bh).data);
             // the numbers: the shirt 10 in R and the island's number in G, B; the head 1; every other mesh 2
             const keptCol = G.getAttribute("color") ?? null;
             const c = new Float32Array(N * 3);
@@ -331,7 +363,7 @@ describe("Sal's shirt's top beside the jaw from the close eye: the cap, the faci
             });
             s.scene.background = bgP;
             s.scene.fog = fogP;
-            return { tick: v.state().tick, ids, vcol, bindY, bindX, level };
+            return { tick: v.state().tick, paint, ids, vcol, bindY, bindX, level };
           };
           const poses = [read()];
           v.step(tick);
@@ -364,9 +396,13 @@ describe("Sal's shirt's top beside the jaw from the close eye: the cap, the faci
         const facing: number[] = [];
         let wing = 0;
         const isHead = new Uint8Array(bw * bh);
+        const darkPaint: number[] = [];
         for (let i = 0; i < bw * bh; i++) {
           const r = p.ids[i * 4]!;
-          if (r === 1) isHead[i] = 1;
+          if (r === 1) {
+            isHead[i] = 1;
+            if (p.paint[i * 4]! < DARK_PAINT_RED_UNDER) darkPaint.push(i);
+          }
           if (r !== 10) continue;
           const onLevel = p.level[i * 4]! >= 128;
           if (onLevel) level.push(i);
@@ -428,13 +464,15 @@ describe("Sal's shirt's top beside the jaw from the close eye: the cap, the faci
           dark: pieces[1]?.length ?? 0,
           darkBox: boxOf(pieces[1] ?? [], bw),
           otherHeadPieces: headPx - (pieces[0]?.length ?? 0) - (pieces[1]?.length ?? 0),
+          darkPaint: darkPaint.length,
+          darkPaintBox: boxOf(darkPaint, bw),
           capBox: boxOf(cap, bw),
           facingBox: boxOf(facing, bw),
         };
         counts.push(count);
         console.log(
           `B5181_CAP_CLOSE ${tier} tick ${count.tick} (${got.cloth}${tier === "rough" ? `, the cap's level ${got.capLevel.join(", ")} m` : ""}): the cap ${count.cap} px (${count.capBox}); level faces of the shirt's top ${count.level} px; ` +
-            `the facing's kept end ${count.facing} px (${count.facingBox}); the wings ${count.wing} px; the head ${count.head} px: the face's piece ${count.face}, the dark part ${count.dark} (${count.darkBox}), other pieces ${count.otherHeadPieces}`,
+            `the facing's kept end ${count.facing} px (${count.facingBox}); the wings ${count.wing} px; the head ${count.head} px: the face's piece ${count.face}, the dark part ${count.dark} (${count.darkBox}), other pieces ${count.otherHeadPieces}; the head's px with paint red under ${DARK_PAINT_RED_UNDER}: ${count.darkPaint} (${count.darkPaintBox})`,
         );
       }
       expect(counts.map((c) => c.tick), `${tier}: the ticks drawn`).toEqual([0, TICK]);
@@ -481,6 +519,16 @@ describe("Sal's shirt's top beside the jaw from the close eye: the cap, the faci
   it("rough at tick 124: the head's dark part, at most 163 px", async () => {
     const [, at] = await read("rough");
     expect(at!.dark, `rough at tick ${TICK}: the head's dark part ${at!.dark} px (${at!.darkBox}); other pieces ${at!.otherHeadPieces} px`).toBeLessThanOrEqual(HEAD_DARK_PX_MOST);
+  });
+
+  it("rough at rest: the head's dark paint (red under 140 with no light), at most 0 px", async () => {
+    const [rest] = await read("rough");
+    expect(rest!.darkPaint, `rough at rest: the head's px with paint red under ${DARK_PAINT_RED_UNDER}: ${rest!.darkPaint} (${rest!.darkPaintBox})`).toBeLessThanOrEqual(HEAD_DARK_PAINT_PX_MOST_AT_REST);
+  });
+
+  it("rough at tick 124: the head's dark paint (red under 140 with no light), at most 229 px", async () => {
+    const [, at] = await read("rough");
+    expect(at!.darkPaint, `rough at tick ${TICK}: the head's px with paint red under ${DARK_PAINT_RED_UNDER}: ${at!.darkPaint} (${at!.darkPaintBox})`).toBeLessThanOrEqual(HEAD_DARK_PAINT_PX_MOST_AT_TICK);
   });
 
   it(
