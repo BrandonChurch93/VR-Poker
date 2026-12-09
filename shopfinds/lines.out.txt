@@ -1,0 +1,17 @@
+LINE 1, the collar. Upright runs (a jump of more than 40 levels of luminance between px x and x+1, the same sign, on consecutive rows; 8 rows or more), longest five; (rows, x, first row, last row, sign)
+  still film 1360x765, box x 1280-1320, y 295-365: [(11, 1300, 325, 335, -1)]
+  still rough 1360x765, box x 1280-1320, y 295-365: [(17, 1300, 338, 354, -1), (17, 1299, 325, 341, -1), (12, 1299, 343, 354, 1), (9, 1301, 306, 314, -1)]
+  V1 copy (1360, 765) box x 1140-1260, y 330-420 (his collar and the hair beside it): [(13, 1203, 404, 416, 1), (9, 1202, 399, 407, 1), (8, 1242, 365, 372, 1)]
+  P3 copy (2400, 1792) front view, box x 300-600, y 370-520: [(11, 325, 401, 411, -1), (9, 549, 403, 411, 1), (9, 326, 391, 399, 1), (8, 514, 387, 394, -1), (8, 356, 389, 396, 1)]
+  P3 copy side view, box x 1080-1300, y 370-520: [(43, 1259, 469, 511, -1), (23, 1260, 497, 519, -1), (17, 1175, 503, 519, 1), (14, 1260, 482, 495, -1), (9, 1258, 464, 472, -1)]
+  P3 copy back view, box x 1800-2200, y 380-520: [(14, 2025, 380, 393, 1), (13, 2057, 382, 394, 1)]
+LINE 2, the forearm. Down a column, jumps of more than 40 levels over 3 rows (row, kind, level before, after)
+  still film x 1200 y 540-700: [(571, 'light to dark', 187, 74), (575, 'light to dark', 110, 51), (612, 'dark to light', 35, 102), (665, 'dark to light', 33, 85), (669, 'light to dark', 94, 34)]
+  still film x 1270 y 540-700: [(541, 'dark to light', 90, 222), (582, 'light to dark', 180, 138), (588, 'light to dark', 127, 48), (639, 'dark to light', 32, 105), (674, 'dark to light', 31, 87), (680, 'light to dark', 151, 33)]
+  still film x 1340 y 540-700: [(601, 'light to dark', 183, 81), (655, 'dark to light', 28, 96)]
+  still rough x 1200 y 540-700: [(558, 'light to dark', 208, 51), (598, 'dark to light', 36, 154), (663, 'dark to light', 33, 76), (667, 'light to dark', 94, 49)]
+  still rough x 1270 y 540-700: [(541, 'dark to light', 50, 223), (566, 'light to dark', 205, 49), (620, 'dark to light', 33, 122), (678, 'dark to light', 56, 103), (682, 'light to dark', 117, 31)]
+  still rough x 1340 y 540-700: [(585, 'light to dark', 203, 45), (637, 'dark to light', 30, 164)]
+  V1 copy x 1180 y 480-620: [(510, 'dark to light', 22, 85), (530, 'light to dark', 139, 79), (557, 'dark to light', 25, 79)]
+  V1 copy x 1220 y 480-620: [(490, 'light to dark', 185, 112), (496, 'dark to light', 86, 132), (509, 'dark to light', 141, 185), (520, 'light to dark', 161, 116), (527, 'light to dark', 171, 127), (534, 'light to dark', 112, 46)]
+  V1 copy x 1260 y 480-620: [(553, 'dark to light', 15, 62)]

@@ -1,0 +1,39 @@
+L8 lane START Wed Dec  9 15:13:36 MST 2026
+men.followhand exit 0 8 s (L8 lane, ended 15:13:44)  Tests 5 passed (5)
+lane B START Wed Dec  9 15:19:13 MST 2026
+men.wrists60 exit 0 403 s (L8 lane, ended 15:20:27)  Tests 6 passed (6)
+men.rowswhole exit 0 160 s (lane B, ended 15:21:53)
+men.cutclock exit 0 80 s (lane B, ended 15:23:13)
+men.moneyhand exit 0 484 s (L8 lane, ended 15:28:31)  Tests 15 passed (15)
+men.salglassbetween exit 0 401 s (lane B, ended 15:29:54)
+men.cuts exit 0 179 s (lane B, ended 15:32:53)
+men.reach exit 0 327 s (L8 lane, ended 15:33:58)  Tests 10 passed (10)
+lane A START Wed Dec  9 15:33:59 MST 2026
+men.laughcount exit 0 92 s (lane B, ended 15:34:25)
+men.laughsaid exit 0 70 s (lane A, ended 15:35:09)
+men.linewait exit 0 84 s (lane A, ended 15:36:33)
+men.laughbeats exit 0 6 s (lane A, ended 15:36:39)
+men.headdrawn exit 0 924 s (lane A, ended 15:52:03)
+short exit 1 1286 s (ended 15:55:51)
+men.sip exit 0 228 s (lane A, ended 15:55:51)
+men.headturn exit 0 202 s (lane A, ended 15:59:13)
+men.lookstand exit 0 96 s (lane A, ended 16:00:49)
+men.salholdstands exit 0 326 s (lane B, ended 16:01:17)
+men.actlaugh exit 0 76 s (lane A, ended 16:02:05)
+men.pacebefore exit 0 279 s (lane A, ended 16:06:44)
+men.secondturn exit 0 86 s (lane A, ended 16:08:10)
+scene.vince.actions exit 0 2 s (lane A, ended 16:08:12)
+scene.vince.body exit 0 2 s (lane A, ended 16:08:14)
+scene.vince.body-wholestep exit 0 261 s (lane A, ended 16:12:35)
+scene.vince.loading exit 0 1 s (lane A, ended 16:12:36)
+scene.donnie.body-wholestep exit 0 301 s (lane A, ended 16:17:37)
+lane C START Wed Dec  9 16:17:42 MST 2026
+men.sipcuts exit 0 255 s (lane C, ended 16:21:57)
+sipyaw exit 0 165 s
+headtable exit 0 2 s
+tsc exit 0 5 s
+END Wed Dec  9 16:24:49 MST 2026
+table.dealjoin exit 0 80 s (free lane beside lane A, ended 16:08:30)
+shop.economy-stress exit 0 91 s (free lane beside lane A, ended 16:10:01)
+hands.playthrough exit 0 71 s (free lane beside lane A, ended 16:11:12)
+clipsteps exit 0 2 s (ended 16:11:41)

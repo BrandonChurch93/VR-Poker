@@ -144,6 +144,39 @@ test("the left hand's fingers against the bottle and the fold's cards", async ()
         if (least < f.least) { f.least = least; f.bone = q.bone; }
         if (inside) { f.inside++; if (least > f.deep) f.deep = least; }
       }
+      if (process.env.B_EYE && T >= Number(process.env.B_EYE)) {
+        // From the seat's eye (the strip's camera): each finger vertex whose line of sight crosses the bottle's model, and on which side of its surface it lies.
+        const eye = new THREE.Vector3(0, 1.2, 0.9);
+        const cam = new THREE.PerspectiveCamera(70, 16 / 9, 0.05, 30);
+        cam.position.copy(eye);
+        cam.lookAt(new THREE.Vector3(0, -0.17539952554492513, -0.9844973369383055).add(eye));
+        cam.updateMatrixWorld(true);
+        cam.updateProjectionMatrix();
+        const le = new THREE.Vector3(eye.x - t.p[0]!, eye.y - t.p[1]!, eye.z - t.p[2]!).applyQuaternion(qi);
+        const px = (w: THREE.Vector3): [number, number] => { const q = w.clone().project(cam); return [((q.x + 1) / 2) * 1920, ((1 - q.y) / 2) * 1080]; };
+        const list: { f: string; x: number; y: number; side: string; before: number; after: number; mm: number }[] = [];
+        for (const q of pts) {
+          l.set(q.p.x - t.p[0]!, q.p.y - t.p[1]!, q.p.z - t.p[2]!).applyQuaternion(qi);
+          const far = l.distanceTo(le);
+          ray.origin.copy(le);
+          ray.direction.copy(l).sub(le).normalize();
+          let before = 0, after = 0, first = Infinity;
+          for (const tri of m.tris) {
+            if (!ray.intersectTriangle(tri.a, tri.b, tri.c, false, hit)) continue;
+            const d = hit.distanceTo(le);
+            if (d < far) before++; else after++;
+            if (d < first) first = d;
+          }
+          const [x, y] = px(q.p);
+          list.push({ f: q.finger, x, y, side: before + after === 0 ? "off" : before > 0 ? "behind" : "before", before, after, mm: before + after === 0 ? 0 : (far - first) * 1000 });
+        }
+        const on = list.filter((r) => r.side !== "off");
+        const bx = (rs: typeof list) => (rs.length ? `x ${Math.min(...rs.map((r) => r.x)).toFixed(1)} to ${Math.max(...rs.map((r) => r.x)).toFixed(1)}, y ${Math.min(...rs.map((r) => r.y)).toFixed(1)} to ${Math.max(...rs.map((r) => r.y)).toFixed(1)} page px` : "-");
+        const corners: [number, number][] = [];
+        for (const tri of m.tris) for (const c3 of [tri.a, tri.b, tri.c]) corners.push(px(c3.clone().applyQuaternion(new THREE.Quaternion(t.q[0]!, t.q[1]!, t.q[2]!, t.q[3]!)).add(new THREE.Vector3(t.p[0]!, t.p[1]!, t.p[2]!))));
+        out.push(`  EYE ${T}: the bottle's model on the page x ${Math.min(...corners.map((c2) => c2[0])).toFixed(1)} to ${Math.max(...corners.map((c2) => c2[0])).toFixed(1)}, y ${Math.min(...corners.map((c2) => c2[1])).toFixed(1)} to ${Math.max(...corners.map((c2) => c2[1])).toFixed(1)} px; the bottle's middle ${(new THREE.Vector3(t.p[0]!, t.p[1]!, t.p[2]!).distanceTo(eye) * 1000).toFixed(1)} mm from the eye; finger vertices ${list.length}, their box ${bx(list)}, from the eye ${(Math.min(...pts.map((q) => q.p.distanceTo(eye))) * 1000).toFixed(1)} to ${(Math.max(...pts.map((q) => q.p.distanceTo(eye))) * 1000).toFixed(1)} mm; of them with the bottle on their line of sight ${on.length} (box ${bx(on)}): BEHIND its surface (a wall of the model nearer the eye than the vertex) ${on.filter((r) => r.side === "behind").length} (walls nearer: ${[...new Set(on.filter((r) => r.side === "behind").map((r) => r.before))].sort().join(",")}; behind the first wall by ${on.filter((r) => r.side === "behind").length ? `${Math.min(...on.filter((r) => r.side === "behind").map((r) => r.mm)).toFixed(1)} to ${Math.max(...on.filter((r) => r.side === "behind").map((r) => r.mm)).toFixed(1)}` : "-"} mm), BEFORE it (no wall nearer) ${on.filter((r) => r.side === "before").length}; by finger: ${fingers.map((f) => `${f} ${on.filter((r) => r.f === f && r.side === "behind").length} behind, ${on.filter((r) => r.f === f && r.side === "before").length} before, ${list.filter((r) => r.f === f && r.side === "off").length} off`).join("; ")}`);
+        for (const r of list) out.push(`  PX\t${T}\t${r.f}\t${r.x.toFixed(2)}\t${r.y.toFixed(2)}\t${r.side}`);
+      }
       out.push(`  BOTTLE ${t.id} kind ${t.kind} place ${p3(t.p)} turn [${t.q.map((x: number) => x.toFixed(4)).join(",")}] held by ${String(t.heldBy)}; foot at y ${mm(t.p[1]! - m.size.y / 2)} mm`);
       for (const f of fingers) {
         const g = per[f]!;
