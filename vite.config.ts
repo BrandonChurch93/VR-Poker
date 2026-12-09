@@ -185,6 +185,7 @@ const BROWSER_TESTS = [
   "tests/world.donnie.forehead-r240.browser.test.ts",
   "tests/world.head.forehead-collateral.browser.test.ts",
   "tests/world.vince.face-lift.browser.test.ts",
+  "tests/world.vince.left-balance.browser.test.ts",
   // tests/world.vince.mouthbox opens a page and draws both tiers (the light's 2ed3193b); listed by the joiner by rule 7,
   // as the lead's B2389 (1) rules for tests/world.donnie.mouthbox.
   "tests/world.vince.mouthbox.test.ts",
