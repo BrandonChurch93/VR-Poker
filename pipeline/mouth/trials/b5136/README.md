@@ -3,7 +3,7 @@
 `BARS_h.md` (bars, pushed at e8453268 before the fit and before any draw); `lowerToothSinkGum.patch` (the tool's blob 417eed7d -> a831966e);
 `../vince.VT90.json`; `vt90fit.sh` (with the guard), `vt90draw.sh`, `vt90read.sh`; the two new checks `ownrows.py`, `outside.py`.
 
-## VT90 read against `BARS_h.md`. Dec 9, fitted 8:55 to 9:02 AM MT, film drawn 9:02 to 9:06, read 9:06 to 9:09
+## VT90 read against `BARS_h.md`. Dec 9, fitted 8:55 to 9:02 AM MT, film drawn 9:02 to 9:06, read 9:06 to 9:07
 
 Guard: the patched tool with the refit's recipe gave the refit's film byte for byte. Files (`files.vt90.txt`): film blob e8bdcd1b, sha256 709e3650da83…,
 8,458,108 B; rough = the refit's byte for byte (sha256 346744ff3286…, blob 5ff68464). One draw (film, the laugh at 13.3 and 26.3 degrees; begun at 904 MB
