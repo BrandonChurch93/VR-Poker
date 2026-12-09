@@ -1,0 +1,7 @@
+guard load 0.66 mem 6802 disk 746 11:25:22
+guard ok load 0.60 mem 6801 11:25:28
+take rough lift_base mend done 11:26:10 738 MB
+guard load 1.80 mem 6799 disk 738 11:26:10
+guard ok load 1.66 mem 6795 11:26:17
+take rough lift_fit mend done 11:26:58 730 MB
+guard load 3.47 mem 6797 disk 730 11:26:58

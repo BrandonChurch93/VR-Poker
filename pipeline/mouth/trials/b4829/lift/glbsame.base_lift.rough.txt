@@ -1,0 +1,4 @@
+a /tmp/salB/hold/pair/sal-head.rough.glb (3314944 B of buffer), b /tmp/salB/lift/pair/sal-head.rough.glb (3314944 B)
+accessors 95 and 95; meshes 5 and 5; the json less its accessors' min and max the same: True
+accessor 23 (mesh 3 prim 0 COLOR_0): differs; rows 308 of 6525; by part {1: 154, 2: 154}; x +2.6450 to +123.1999, y +0.0000 to +123.2002, z +0.0000 to +123.1940 mm
+accessors that differ: 1
