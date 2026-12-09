@@ -1,0 +1,108 @@
+toothpick_stretch.bars.txt: THE BARS OF THE TRIAL "toothpick stretch ride", the ONE third line of the stick the lead
+allows (B5197 (7), read 10:35 AM MT Dec 9, 2026): "a ride (extras.rideM) on mouthStretch (left and right as one), which
+stands in line 596's face at 0.45 and not in line 585's, laid beside a ride of jawOpen taken from the 214 candidates
+where 585 is green on both tiers; the node's rest place at one of the two the closed faces leave; no turn of the node;
+no ride on a brow shape; OWN_POSE.Vince and src/faces untouched."
+Written 10:39:18 AM MT by /root/vince_head_second, before any tool of this trial exists, before any read, make or still.
+The lead's bars, in his words: "lines 540, 585, 596, 665 and 719 green on both tiers on the placed film ce2108cb and
+rough b8de1b3f; the faces' owner's two browser rows (the pick on the teeth's slit; the pick crossing the lip) green on
+both tiers at C6.21 frame 40; the film file inside its spare bytes."
+
+WHAT THE ONE TRIAL CHANGES, AND NOTHING ELSE. In each tier's head file as placed (film blob ce2108cb, rough blob
+b8de1b3f), in the file's JSON list alone, on the node named toothpick: its translation, its extras.rideM.jawOpen, its
+extras.rideM.mouthStretchLeft and its extras.rideM.mouthStretchRight (both entries stand in both files already; no
+key is added). No point of any mesh, no byte of the binary part, no other entry of rideM, no turn, no other node, no
+material. The step is nine numbers in millimetres, the SAME on both tiers, added to each tier's standing values and
+written in metres to 6 decimals: T (translation), J (rideM.jawOpen), S (added alike to mouthStretchLeft and to
+mouthStretchRight: left and right as one).
+    T is one of the two the closed faces leave: (-4, +6, -4) or (-6, +6, -4) mm from the standing place.
+    J is one of the 214 steps of the search "toothpick ride 2" where line 585 read green on both tiers on pair n
+    (95 of them stand at one of the two T; 119 stand at (-5, +6, -4) or (-3, +6, -4), which the finer pass's closed
+    faces left: those are read in the forecast and said apart, and NONE of them is made in this trial).
+    Bounds: no component of S beyond 20 mm.
+
+WHAT IS KNOWN BEFORE ANY READ (MEASURED in the files of tree 704ab234, no row run for it):
+    src/faces/names.ts rideOf lays the stick at its rest place plus the sum of weight times rideM over the face's
+    shapes: a move only, each weight's share straight. Line 596's face at the tenth k of the rise holds jawOpen
+    0.036 k and mouthStretchLeft and Right 0.045 k each. So lines 596, 665 and line 540's laugh cell see J and S only
+    through ONE vector, V = 0.36 J + 0.90 S (the stick's added move at the laugh's top, mm), with T. Line 585's face
+    holds no mouthStretch: it sees T and J alone. Lines 719 and 540's rest, scowl and sideEye cells hold neither
+    shape in their faces as the presets stand (to be read, not taken): they see T alone.
+    In src/ the shape mouthStretch is weighted in one place only, LAUGH_MIX_BY_MAN.Vince.hold (0.45, left and right).
+    Standing, film: mouthStretchLeft (5.305, -0.600, -2.600) mm, mouthStretchRight (1.080, -0.057, -0.553) mm.
+    The 596 print (02635f7d): with S 0, over V = 0.36 J for J within 20 mm, 596 is green on film nowhere; the fewest
+    crossings on film stand at the lattice's edge, J y -19 or -20 and z -20.
+    UNKNOWN before the read: whether any V makes 596 green on both tiers; what 665 and 540's laugh cell read there;
+    whether 585, 719 and 540's closed cells read on the placed film as they read on pair n.
+
+THE FORECAST (the lead: "First a forecast with your lattice tool on the placed files, no build, no draw"). The reader
+is the rows' own code, tests/faces.head.vince.test.ts (blob f4548f5a), copied by scratch/toothpick_ride_2.py with no
+line of a row's reading changed, on tree 704ab234, from the placed pair's two files. Four parts, written here before
+the tool reads a file:
+F1  THE 214 ON THE PLACED FILES: each of the 214 (T, J) with S 0: lines 585, 719 and 540 on both tiers. A J HOLDS
+    when 585 is green on both tiers, 719 is green on both, and 540's rest, scowl and sideEye cells are true on both.
+F2  THE LATTICE OF V, at each of the four T the 214 stand at: V x of -18 to 18 by 6; V y of -24 to 24 by 1.5; V z of
+    -24 to 24 by 3 (3,927 a T, 15,708 in all). Each V is read as J 0 and S = V / 0.90, which lays the stick where
+    every pair with that V lays it at every tenth. Read: line 596 on both tiers on every V; lines 665 and 540 on both
+    tiers on every V where 596 is green on both.
+F3  ONE FINER PASS, allowed only if F2 finds a V with 596 green on both tiers at one of the two T: about F2's best
+    (the order of F5 without its first line), V x by 2, 4 either side; V y by 0.5, 1.0 either side; V z by 1, 2
+    either side (125 steps), at that T. Read as F2.
+F4  THE PAIRS: for every V of F2 and F3 at one of the two T where 596 is green on both tiers (at most the 60 first
+    by F5's order without its first line), and every J of F1 that HOLDS at that T: S = (V - 0.36 J) / 0.90 rounded
+    to 0.001 mm; the pair stands if no component of S is beyond 20 mm. For each V the three pairs of shortest S are
+    read WHOLE, as the make would write them (T, J, S): lines 540, 585, 596, 665, 719 on both tiers.
+    A pair QUALIFIES when all five lines are green on both tiers in that read.
+    A pair FORECASTS 596 when 585 and 596 are green on both tiers in that read (the lead's question).
+F5  THE CHOICE, in this order: (i) pairs that qualify before pairs that do not; (ii) the fewest red among 665, 540
+    and 719 on the two tiers; (iii) the least sum of 665's open places over the tenths on the two tiers; (iv) line
+    585's number on film nearest +0.10 mm; (v) the shortest S; (vi) the shortest J.
+F6  THE PRINT says: how many J hold on the placed files (and how many of the 214 changed against pair n, by line);
+    how many V make 596 green on film, on rough, on both, by T; on those, what 665 reads at each tenth and at the
+    top, and 540's laugh cell's numbers; how many pairs forecast 596; how many qualify; the chosen pair with every
+    row's numbers; and whether a pair's whole read gave for 596, 665 and 540's laugh cell what its V gave (if it
+    did not, the print says so by name and V's reads are not relied on).
+F7  IF NO PAIR FORECASTS 596 (585 and 596 green on both tiers), NOTHING IS MADE: the trial is CLOSED UNMADE by name
+    and the five rows stay NOT MET by name. No row is eased, no second lattice, no other shape's ride, no turn.
+    If a pair forecasts 596, the chosen pair is made (the lead: "If one does, it is fitted, gated whole"), whether
+    or not it qualifies; what it does not hold is then NOT MET by T2 below.
+
+THE BARS ON THE MADE FILES, each MET or NOT MET; none is reworded after its number is read. Read in this order.
+T0  FIRST, BEFORE THE GATE: tests/faces.vince-pick-teeth-slit.browser.test.ts, alone, on tree 704ab234 holding the
+    trial's two files: litStickOnTeethPx 0 AND slitLighterPx 0 on film close and film seat, and on rough close and
+    rough seat (C6.21 frame 40). NOT MET on film -> CLOSED by name there: no gate, no still, no sheet.
+T1  tests/faces.vince-pick-lip-crossing.browser.test.ts, alone, next: the file green on both tiers (unoccludedPickPx
+    over 500, hiddenByLipPx 0, litStickOnTeethPx 0, as the faces' owner words them). NOT MET -> CLOSED, as T0.
+T2  THE ROWS by the gate (gate5.sh alone, tree 704ab234), both tiers: lines 540, 585, 596, 665, 719 green. In
+    numbers: 585 between -0.30 and +0.50 mm; 596 no place showing at any of the 11 tenths; 665 0 of 13 open at
+    every tenth; 540 all four cells within F2's give or take; 719 all four closed faces upper, lower, free.
+T3  NO NEW RED: the gate's red lines on the trial hold no line that is not red on the placed pair by the same gate
+    (the lips trial's 13 by name, /tmp/vh/rr/gate5.trial_rlc.reds.txt; the holds' hash row is not counted, B5123
+    (1)). Line 996 on film reads the placed film's own cells (no weight: proofs' eye 38, front 0; resting face 0
+    and 0): this trial moves no lip.
+T4  THE FILE, each tier: the binary part's sha256 is the placed file's; the JSON list parsed differs from the placed
+    file's in exactly four places (the node's translation and its rideM.jawOpen, mouthStretchLeft, mouthStretchRight)
+    and reads there the chosen step added to the standing values, to 6 decimals; every other key and value equal.
+T5  THE FILM FILE'S BYTES. The film file is 9,989,532 B against the limit 10,000,000 B (spare 10,468 B). The film
+    file written is no longer than 10,000,000 B, and the tool prints the list's length before and after, the
+    padding, the whole file's bytes and the spare left BEFORE it writes; it writes nothing if over the limit. The
+    bytes added or taken are said in the print and in the commit's subject.
+T6  THE LIPS ARE NOT TOUCHED: rest_slit_px.py on the trial's film still from seat1 at 1280 by 720 reads the STRICT
+    and SHARE px it reads on the placed film's still.
+T7  THE READERS, after the gate (the lead: "shown on ONE sheet by lot with a row twice (one cell twice in a row)
+    through the clerk, its key to me alone, before anything is named"): the placed pair beside the trial, cells by
+    lot, one null row, nothing on the sheet naming a cell, F2's cell beside. The laugh (C6.21 at tick 60, B5150)
+    and the rest, from seat1 and the true front, film at the size the seat decides (B5066). The questions are of
+    things that can be described: does the stick's inner end stop free in the dark of the open mouth; does the stick
+    lie on the lower lip, sink into it or stand off it; does it cross a tooth; at rest, where does it come out
+    between the lips; in the laugh, does the stick stand away from where the lips hold it. This file does not say
+    what answer is good.
+    UNKNOWN and not barred by a row: the laugh between its beats, where the hold (mouthStretch 0.45) stands whole
+    and the pulse (jawOpen) is part way; the rows' tenths raise both together. The sheet's laugh cell is tick 60.
+
+ORDER: this file -> the tool, its own commit, before it reads a head file -> F1 to F4, each alone -> the print, its
+own commit, before any make or draw -> (if a pair forecasts 596) the make on a branch of its own
+(agent/head-vince-toothpick-stretch; a commit that holds the film file begins "film <bytes> B (spare <spare> B): ")
+-> T0 alone -> T1 alone -> the gate alone -> the stills, ONE draw at a time -> the sheet. Nothing is placed in
+public/assets/men/ or in pipeline/heads/vince/tripo/built/ before the gate and the sheet are both read and the lead
+has ruled; before any placing the faces' owner and the first mouth's builder are mailed.
