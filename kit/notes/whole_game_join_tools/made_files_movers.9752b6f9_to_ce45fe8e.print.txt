@@ -1,0 +1,78 @@
+Made and model files that differ between the tip 9752b6f9c16fddd3660f38813a9534418361f074 and ce45fe8e27fffa90695959c2e96e2e76efb367b6 (Z74), each with the first-parent links that moved it (git log --first-parent --format=%H <tip>..<Z74> -- <file>), newest first. Written by the joiner before the tip moves (B4567 (2)).
+
+pipeline/heads/vince/tripo/built/vince-head.film.glb
+  ac59ff256121cc8a9a6e6458a8d046a28db678bc Upper line (unread): Vince's head 5c7a3ad2 laid on a merge of its own (agent/head-vince, 76 commits over 904b13a9: pair n place
+
+pipeline/heads/vince/tripo/built/vince-head.rough.glb
+  ac59ff256121cc8a9a6e6458a8d046a28db678bc Upper line (unread): Vince's head 5c7a3ad2 laid on a merge of its own (agent/head-vince, 76 commits over 904b13a9: pair n place
+
+pipeline/heads/vince/tripo/shape_pins.json
+  c9b42fb5e851ac2d61038f66db4f9a75844c18c6 Upper line (unread): Vince's head 4a8d41e8 laid on a merge of its own (agent/head-vince, 13 commits over 5c7a3ad2: the two pin 
+
+pipeline/heads/vince/tripo/shape_pins.points.json
+  c9b42fb5e851ac2d61038f66db4f9a75844c18c6 Upper line (unread): Vince's head 4a8d41e8 laid on a merge of its own (agent/head-vince, 13 commits over 5c7a3ad2: the two pin 
+
+pipeline/look/film-lab-record.json
+  7250286d197bb77433db796b8f5346013c59dab3 Join's own (upper line, unread): the film record made again by node tools/record-film-lab.mjs on 680cb5b6, after Sal's head's 3
+  b1deff870f2ec1391c86ad56db9c7ea35a8014e3 Join's own (upper line, unread): pipeline/look/film-lab-record.json made again by node tools/record-film-lab.mjs over the light
+  4d5ee77eecf63f60fd0c4e6077b856eedf4de019 Upper line (unread): the light's 5ab2e67b laid on a merge of its own (src/world/lights.ts: Vince's rough lid crease red clamp v
+
+pipeline/mouth/built/sal.laughstrip.json
+  680cb5b68c80d8c9f9488163ddf89b6db4c14d69 Upper line (unread): Sal's head 3596bfb5 laid on a merge of its own (agent/sal-b5043-film-lid-split, one commit over 5f2a92a9, 
+  e70b61c8a3bd4cbda7e5cff71a799acedd35f9ab Upper line (unread): Sal's head 5f2a92a9 laid on a merge of its own (agent/sal-b5030-rough-upper-lip-flap, one commit over c9b4
+
+public/assets/men/sal-head.film.glb
+  680cb5b68c80d8c9f9488163ddf89b6db4c14d69 Upper line (unread): Sal's head 3596bfb5 laid on a merge of its own (agent/sal-b5043-film-lid-split, one commit over 5f2a92a9, 
+
+public/assets/men/sal-head.rough.glb
+  e70b61c8a3bd4cbda7e5cff71a799acedd35f9ab Upper line (unread): Sal's head 5f2a92a9 laid on a merge of its own (agent/sal-b5030-rough-upper-lip-flap, one commit over c9b4
+
+public/assets/men/vince-head.film.glb
+  ac59ff256121cc8a9a6e6458a8d046a28db678bc Upper line (unread): Vince's head 5c7a3ad2 laid on a merge of its own (agent/head-vince, 76 commits over 904b13a9: pair n place
+
+public/assets/men/vince-head.rough.glb
+  ac59ff256121cc8a9a6e6458a8d046a28db678bc Upper line (unread): Vince's head 5c7a3ad2 laid on a merge of its own (agent/head-vince, 76 commits over 904b13a9: pair n place
+
+public/assets/ui/portrait-vince.png
+  85afb534b55b2174f8f459244d47164af56f0b6b Join's own (upper line, unread): five made files made again by their commands over Vince's pair n (5c7a3ad2) (B1222 (2))
+
+public/assets/ui/portraits.json
+  ce45fe8e27fffa90695959c2e96e2e76efb367b6 Join's own (upper line, unread): two made files made again by command on 7250286d after Sal's head's 3596bfb5 (public/assets/me
+  85afb534b55b2174f8f459244d47164af56f0b6b Join's own (upper line, unread): five made files made again by their commands over Vince's pair n (5c7a3ad2) (B1222 (2))
+
+src/scenes/men/holds.measured.json
+  85afb534b55b2174f8f459244d47164af56f0b6b Join's own (upper line, unread): five made files made again by their commands over Vince's pair n (5c7a3ad2) (B1222 (2))
+
+src/scenes/men/lips.measured.json
+  85afb534b55b2174f8f459244d47164af56f0b6b Join's own (upper line, unread): five made files made again by their commands over Vince's pair n (5c7a3ad2) (B1222 (2))
+
+src/scenes/men/siplooks.rows.json
+  afde116abcb44274a29e78e28e5e574b264e7032 Join's own (upper line, unread): src/scenes/men/siplooks.rows.json made again by its command (run on 6ac6bfae, 4:57:02 to 5:05:
+
+src/scenes/sal/built/places.json
+  ce45fe8e27fffa90695959c2e96e2e76efb367b6 Join's own (upper line, unread): two made files made again by command on 7250286d after Sal's head's 3596bfb5 (public/assets/me
+
+src/scenes/sal/built/rough.cap.json
+  cc321ab3b26dcc7a93f143573789ef14c24f5cbc Upper line (unread): Sal's scene's 157bd7d3 laid on a merge of its own (agent/sal2-rough-cap, one commit over e70b61c8, one fil
+
+src/scenes/vince/built/head.json
+  85afb534b55b2174f8f459244d47164af56f0b6b Join's own (upper line, unread): five made files made again by their commands over Vince's pair n (5c7a3ad2) (B1222 (2))
+
+The 17 first-parent links, oldest first:
+  3608ae26c950e1381eceb64bed16e3d76acd7bb0 Upper line (unread): the page's d36681a3 laid on a merge of its own (agent/page-trial-compile-rest, two commits over dc69bcd9: 9cf40934 the uploads' trial in
+  afde116abcb44274a29e78e28e5e574b264e7032 Join's own (upper line, unread): src/scenes/men/siplooks.rows.json made again by its command (run on 6ac6bfae, 4:57:02 to 5:05:06 AM, audio on disk 3,650 fil
+  ac59ff256121cc8a9a6e6458a8d046a28db678bc Upper line (unread): Vince's head 5c7a3ad2 laid on a merge of its own (agent/head-vince, 76 commits over 904b13a9: pair n placed in public/assets/men and in 
+  85afb534b55b2174f8f459244d47164af56f0b6b Join's own (upper line, unread): five made files made again by their commands over Vince's pair n (5c7a3ad2) (B1222 (2))
+  be3bad111cb9a810889df33d335127352c682240 TEST, the join's own (upper line, unread): tests/livesound.listread line 135, seed 2's list read holds 2,072 sound rows for 2,061 (B4936 (3), B4958)
+  c6d8dcd4af481f93af264259fa6192f18031395c Upper line (unread): the shop's TEST b227eb6f laid on a merge of its own (tests/shop.leveledge.browser alone: its pictures cut into hooks of 240 s, B4914 (4)
+  4d5ee77eecf63f60fd0c4e6077b856eedf4de019 Upper line (unread): the light's 5ab2e67b laid on a merge of its own (src/world/lights.ts: Vince's rough lid crease red clamp vlc1, B4915/B4956); gate named 
+  b1deff870f2ec1391c86ad56db9c7ea35a8014e3 Join's own (upper line, unread): pipeline/look/film-lab-record.json made again by node tools/record-film-lab.mjs over the light's 5ab2e67b (B2262 (6))
+  410ae64468c511f8a298d85a4f35ff44530802f0 Upper line (unread): the light's TEST cef632a6 laid on a merge of its own (tests/world.vince.mouth-switch.test.ts alone: the key's mark "|vm2" to "|vm3" at i
+  213e016ce22a3162dea5c538e860a786ab9a998a Upper line (unread): the shop's c90ca14b laid on a merge of its own (src/shop/pieces3d.ts and src/shop/flare3d.ts: the hanging smoke's sheets thin by the ray
+  09ad72e71db04a12c4d4234dbdb4deb3ed6b5d5d Upper line (unread): the faces' TEST aa7b4c9c laid on a merge of its own (tests/faces.sal-laugh-cigar-lip-gap.browser.test.ts alone: the cigar's lower edge r
+  c9b42fb5e851ac2d61038f66db4f9a75844c18c6 Upper line (unread): Vince's head 4a8d41e8 laid on a merge of its own (agent/head-vince, 13 commits over 5c7a3ad2: the two pin files shape_pins.json and shap
+  e70b61c8a3bd4cbda7e5cff71a799acedd35f9ab Upper line (unread): Sal's head 5f2a92a9 laid on a merge of its own (agent/sal-b5030-rough-upper-lip-flap, one commit over c9b42fb5, two files: public/assets
+  cc321ab3b26dcc7a93f143573789ef14c24f5cbc Upper line (unread): Sal's scene's 157bd7d3 laid on a merge of its own (agent/sal2-rough-cap, one commit over e70b61c8, one file: src/scenes/sal/built/rough.
+  680cb5b68c80d8c9f9488163ddf89b6db4c14d69 Upper line (unread): Sal's head 3596bfb5 laid on a merge of its own (agent/sal-b5043-film-lid-split, one commit over 5f2a92a9, two files: public/assets/men/s
+  7250286d197bb77433db796b8f5346013c59dab3 Join's own (upper line, unread): the film record made again by node tools/record-film-lab.mjs on 680cb5b6, after Sal's head's 3596bfb5 (public/assets/men/sal
+  ce45fe8e27fffa90695959c2e96e2e76efb367b6 Join's own (upper line, unread): two made files made again by command on 7250286d after Sal's head's 3596bfb5 (public/assets/men/sal-head.film.glb): src/scen
