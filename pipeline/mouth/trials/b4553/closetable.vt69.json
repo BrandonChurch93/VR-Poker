@@ -1,0 +1,912 @@
+{
+ "what": "pair x's film skin points moved by the mouth fit's close_rest_lips, and where each stands closed; mm in the file's space; jawOpen's delta on the same rows",
+ "pairX": "/tmp/vinB/inx/vince-head.film.glb",
+ "closed": "/tmp/vinB/VT69/vince-head.film.glb",
+ "points": [
+  {
+   "fittedRow": 5545,
+   "pairXRows": [
+    5546
+   ],
+   "part": 0,
+   "pairXMm": [
+    -5.5428,
+    -105.8114,
+    54.9987
+   ],
+   "closedMm": [
+    -5.5428,
+    -105.958,
+    54.9987
+   ],
+   "moveMm": [
+    0.0,
+    -0.1466,
+    0.0
+   ],
+   "lengthMm": 0.1466,
+   "jawOpenDeltaPairXMm": [
+    -0.0065,
+    -3.2026,
+    -0.1429
+   ],
+   "jawOpenDeltaClosedMm": [
+    -0.0065,
+    -2.9094,
+    -0.1429
+   ]
+  },
+  {
+   "fittedRow": 5549,
+   "pairXRows": [
+    5550,
+    27761
+   ],
+   "part": 0,
+   "pairXMm": [
+    -8.0253,
+    -108.7226,
+    59.4013
+   ],
+   "closedMm": [
+    -8.0253,
+    -108.3881,
+    59.4013
+   ],
+   "moveMm": [
+    0.0,
+    0.3345,
+    0.0
+   ],
+   "lengthMm": 0.3345,
+   "jawOpenDeltaPairXMm": [
+    1.0348,
+    -53.1589,
+    -32.008
+   ],
+   "jawOpenDeltaClosedMm": [
+    1.0348,
+    -53.8279,
+    -32.008
+   ]
+  },
+  {
+   "fittedRow": 5759,
+   "pairXRows": [
+    5760,
+    27797
+   ],
+   "part": 0,
+   "pairXMm": [
+    -8.0882,
+    -106.1535,
+    60.4746
+   ],
+   "closedMm": [
+    -8.0882,
+    -106.2083,
+    60.4746
+   ],
+   "moveMm": [
+    0.0,
+    -0.0548,
+    0.0
+   ],
+   "lengthMm": 0.0548,
+   "jawOpenDeltaPairXMm": [
+    0.0358,
+    -1.7895,
+    -0.7227
+   ],
+   "jawOpenDeltaClosedMm": [
+    0.0358,
+    -1.68,
+    -0.7227
+   ]
+  },
+  {
+   "fittedRow": 5778,
+   "pairXRows": [
+    5779
+   ],
+   "part": 0,
+   "pairXMm": [
+    -5.175,
+    -106.5253,
+    58.8406
+   ],
+   "closedMm": [
+    -5.175,
+    -106.722,
+    58.8406
+   ],
+   "moveMm": [
+    0.0,
+    -0.1967,
+    0.0
+   ],
+   "lengthMm": 0.1967,
+   "jawOpenDeltaPairXMm": [
+    0.0961,
+    -0.8446,
+    -0.4898
+   ],
+   "jawOpenDeltaClosedMm": [
+    0.0961,
+    -0.4511,
+    -0.4898
+   ]
+  },
+  {
+   "fittedRow": 5780,
+   "pairXRows": [
+    5781
+   ],
+   "part": 0,
+   "pairXMm": [
+    -8.2236,
+    -108.5758,
+    56.8225
+   ],
+   "closedMm": [
+    -8.2236,
+    -108.5921,
+    56.8225
+   ],
+   "moveMm": [
+    0.0,
+    -0.0162,
+    0.0
+   ],
+   "lengthMm": 0.0162,
+   "jawOpenDeltaPairXMm": [
+    0.1712,
+    3.1578,
+    -0.6203
+   ],
+   "jawOpenDeltaClosedMm": [
+    0.1712,
+    3.1903,
+    -0.6203
+   ]
+  },
+  {
+   "fittedRow": 5795,
+   "pairXRows": [
+    5796
+   ],
+   "part": 0,
+   "pairXMm": [
+    -5.486,
+    -106.9658,
+    57.8969
+   ],
+   "closedMm": [
+    -5.486,
+    -107.2572,
+    57.8969
+   ],
+   "moveMm": [
+    0.0,
+    -0.2914,
+    0.0
+   ],
+   "lengthMm": 0.2914,
+   "jawOpenDeltaPairXMm": [
+    0.1004,
+    -0.6453,
+    -0.3899
+   ],
+   "jawOpenDeltaClosedMm": [
+    0.1004,
+    -0.0625,
+    -0.3899
+   ]
+  },
+  {
+   "fittedRow": 5797,
+   "pairXRows": [
+    5798
+   ],
+   "part": 0,
+   "pairXMm": [
+    -8.1756,
+    -108.644,
+    56.0882
+   ],
+   "closedMm": [
+    -8.1756,
+    -108.4535,
+    56.0882
+   ],
+   "moveMm": [
+    0.0,
+    0.1906,
+    0.0
+   ],
+   "lengthMm": 0.1906,
+   "jawOpenDeltaPairXMm": [
+    0.1586,
+    3.3507,
+    -0.5884
+   ],
+   "jawOpenDeltaClosedMm": [
+    0.1586,
+    2.9695,
+    -0.5884
+   ]
+  },
+  {
+   "fittedRow": 5809,
+   "pairXRows": [
+    5810
+   ],
+   "part": 0,
+   "pairXMm": [
+    -5.5156,
+    -107.2987,
+    57.2823
+   ],
+   "closedMm": [
+    -5.5156,
+    -107.6605,
+    57.2823
+   ],
+   "moveMm": [
+    0.0,
+    -0.3617,
+    0.0
+   ],
+   "lengthMm": 0.3617,
+   "jawOpenDeltaPairXMm": [
+    0.097,
+    -0.64,
+    -0.3367
+   ],
+   "jawOpenDeltaClosedMm": [
+    0.097,
+    0.0835,
+    -0.3367
+   ]
+  },
+  {
+   "fittedRow": 5810,
+   "pairXRows": [
+    5811,
+    27803
+   ],
+   "part": 0,
+   "pairXMm": [
+    -5.6179,
+    -106.5884,
+    57.0836
+   ],
+   "closedMm": [
+    -5.6179,
+    -106.8503,
+    57.0836
+   ],
+   "moveMm": [
+    0.0,
+    -0.2619,
+    0.0
+   ],
+   "lengthMm": 0.2619,
+   "jawOpenDeltaPairXMm": [
+    0.086,
+    -0.6345,
+    -0.2692
+   ],
+   "jawOpenDeltaClosedMm": [
+    0.086,
+    -0.1108,
+    -0.2692
+   ]
+  },
+  {
+   "fittedRow": 5813,
+   "pairXRows": [
+    5814,
+    27805
+   ],
+   "part": 0,
+   "pairXMm": [
+    -5.6117,
+    -105.7137,
+    56.4795
+   ],
+   "closedMm": [
+    -5.6117,
+    -105.8538,
+    56.4795
+   ],
+   "moveMm": [
+    0.0,
+    -0.1401,
+    0.0
+   ],
+   "lengthMm": 0.1401,
+   "jawOpenDeltaPairXMm": [
+    0.0615,
+    -3.4157,
+    -0.1944
+   ],
+   "jawOpenDeltaClosedMm": [
+    0.0615,
+    -3.1355,
+    -0.1944
+   ]
+  },
+  {
+   "fittedRow": 5827,
+   "pairXRows": [
+    5828
+   ],
+   "part": 0,
+   "pairXMm": [
+    -5.6404,
+    -105.908,
+    56.9021
+   ],
+   "closedMm": [
+    -5.6404,
+    -106.0718,
+    56.9021
+   ],
+   "moveMm": [
+    0.0,
+    -0.1639,
+    0.0
+   ],
+   "lengthMm": 0.1639,
+   "jawOpenDeltaPairXMm": [
+    0.0427,
+    -3.9854,
+    -0.2373
+   ],
+   "jawOpenDeltaClosedMm": [
+    0.0427,
+    -3.6576,
+    -0.2373
+   ]
+  },
+  {
+   "fittedRow": 5829,
+   "pairXRows": [
+    5830
+   ],
+   "part": 0,
+   "pairXMm": [
+    -5.5707,
+    -105.7502,
+    55.9909
+   ],
+   "closedMm": [
+    -5.5707,
+    -105.8947,
+    55.9909
+   ],
+   "moveMm": [
+    0.0,
+    -0.1444,
+    0.0
+   ],
+   "lengthMm": 0.1444,
+   "jawOpenDeltaPairXMm": [
+    0.0434,
+    -4.0604,
+    -0.1798
+   ],
+   "jawOpenDeltaClosedMm": [
+    0.0434,
+    -3.7715,
+    -0.1798
+   ]
+  },
+  {
+   "fittedRow": 5830,
+   "pairXRows": [
+    5831
+   ],
+   "part": 0,
+   "pairXMm": [
+    -5.5426,
+    -105.8579,
+    55.4896
+   ],
+   "closedMm": [
+    -5.5426,
+    -106.01,
+    55.4896
+   ],
+   "moveMm": [
+    0.0,
+    -0.1521,
+    0.0
+   ],
+   "lengthMm": 0.1521,
+   "jawOpenDeltaPairXMm": [
+    0.0228,
+    -3.4462,
+    -0.1644
+   ],
+   "jawOpenDeltaClosedMm": [
+    0.0228,
+    -3.142,
+    -0.1644
+   ]
+  },
+  {
+   "fittedRow": 5882,
+   "pairXRows": [
+    5883,
+    27815
+   ],
+   "part": 0,
+   "pairXMm": [
+    -8.1685,
+    -109.0148,
+    61.376
+   ],
+   "closedMm": [
+    -8.1685,
+    -108.8335,
+    61.376
+   ],
+   "moveMm": [
+    0.0,
+    0.1813,
+    0.0
+   ],
+   "lengthMm": 0.1813,
+   "jawOpenDeltaPairXMm": [
+    1.1042,
+    -52.0766,
+    -31.5805
+   ],
+   "jawOpenDeltaClosedMm": [
+    1.1042,
+    -52.4392,
+    -31.5805
+   ]
+  },
+  {
+   "fittedRow": 5883,
+   "pairXRows": [
+    5884
+   ],
+   "part": 0,
+   "pairXMm": [
+    -8.0008,
+    -108.7006,
+    61.293
+   ],
+   "closedMm": [
+    -8.0008,
+    -108.3665,
+    61.293
+   ],
+   "moveMm": [
+    0.0,
+    0.3341,
+    0.0
+   ],
+   "lengthMm": 0.3341,
+   "jawOpenDeltaPairXMm": [
+    1.0835,
+    -52.2924,
+    -31.8958
+   ],
+   "jawOpenDeltaClosedMm": [
+    1.0835,
+    -52.9606,
+    -31.8958
+   ]
+  },
+  {
+   "fittedRow": 5885,
+   "pairXRows": [
+    5886
+   ],
+   "part": 0,
+   "pairXMm": [
+    -7.961,
+    -108.6763,
+    60.7114
+   ],
+   "closedMm": [
+    -7.961,
+    -108.3448,
+    60.7114
+   ],
+   "moveMm": [
+    0.0,
+    0.3314,
+    0.0
+   ],
+   "lengthMm": 0.3314,
+   "jawOpenDeltaPairXMm": [
+    1.0859,
+    -52.2356,
+    -31.4503
+   ],
+   "jawOpenDeltaClosedMm": [
+    1.0859,
+    -52.8985,
+    -31.4503
+   ]
+  },
+  {
+   "fittedRow": 5886,
+   "pairXRows": [
+    5887
+   ],
+   "part": 0,
+   "pairXMm": [
+    -7.9514,
+    -108.5961,
+    60.432
+   ],
+   "closedMm": [
+    -7.9514,
+    -108.2526,
+    60.432
+   ],
+   "moveMm": [
+    0.0,
+    0.3435,
+    0.0
+   ],
+   "lengthMm": 0.3435,
+   "jawOpenDeltaPairXMm": [
+    1.1006,
+    -52.2208,
+    -31.591
+   ],
+   "jawOpenDeltaClosedMm": [
+    1.1006,
+    -52.9078,
+    -31.591
+   ]
+  },
+  {
+   "fittedRow": 5887,
+   "pairXRows": [
+    5888,
+    27816
+   ],
+   "part": 0,
+   "pairXMm": [
+    -7.914,
+    -108.5929,
+    59.8189
+   ],
+   "closedMm": [
+    -7.914,
+    -108.2502,
+    59.8189
+   ],
+   "moveMm": [
+    0.0,
+    0.3427,
+    0.0
+   ],
+   "lengthMm": 0.3427,
+   "jawOpenDeltaPairXMm": [
+    1.0872,
+    -53.4085,
+    -31.5989
+   ],
+   "jawOpenDeltaClosedMm": [
+    1.0872,
+    -54.0939,
+    -31.5989
+   ]
+  },
+  {
+   "fittedRow": 5937,
+   "pairXRows": [
+    5938
+   ],
+   "part": 0,
+   "pairXMm": [
+    -5.2282,
+    -109.7817,
+    62.4043
+   ],
+   "closedMm": [
+    -5.2282,
+    -109.7296,
+    62.4043
+   ],
+   "moveMm": [
+    0.0,
+    0.0521,
+    0.0
+   ],
+   "lengthMm": 0.0521,
+   "jawOpenDeltaPairXMm": [
+    1.1289,
+    -49.8382,
+    -32.1705
+   ],
+   "jawOpenDeltaClosedMm": [
+    1.1289,
+    -49.9425,
+    -32.1705
+   ]
+  },
+  {
+   "fittedRow": 21706,
+   "pairXRows": [
+    5550,
+    27761
+   ],
+   "part": 0,
+   "pairXMm": [
+    -8.0253,
+    -108.7226,
+    59.4013
+   ],
+   "closedMm": [
+    -8.0253,
+    -108.3881,
+    59.4013
+   ],
+   "moveMm": [
+    0.0,
+    0.3345,
+    0.0
+   ],
+   "lengthMm": 0.3345,
+   "jawOpenDeltaPairXMm": [
+    1.0348,
+    -53.1589,
+    -32.008
+   ],
+   "jawOpenDeltaClosedMm": [
+    1.0348,
+    -53.8279,
+    -32.008
+   ]
+  },
+  {
+   "fittedRow": 21742,
+   "pairXRows": [
+    5760,
+    27797
+   ],
+   "part": 0,
+   "pairXMm": [
+    -8.0882,
+    -106.1535,
+    60.4746
+   ],
+   "closedMm": [
+    -8.0882,
+    -106.2083,
+    60.4746
+   ],
+   "moveMm": [
+    0.0,
+    -0.0548,
+    0.0
+   ],
+   "lengthMm": 0.0548,
+   "jawOpenDeltaPairXMm": [
+    0.0358,
+    -1.7895,
+    -0.7227
+   ],
+   "jawOpenDeltaClosedMm": [
+    0.0358,
+    -1.68,
+    -0.7227
+   ]
+  },
+  {
+   "fittedRow": 21748,
+   "pairXRows": [
+    5811,
+    27803
+   ],
+   "part": 0,
+   "pairXMm": [
+    -5.6179,
+    -106.5884,
+    57.0836
+   ],
+   "closedMm": [
+    -5.6179,
+    -106.8503,
+    57.0836
+   ],
+   "moveMm": [
+    0.0,
+    -0.2619,
+    0.0
+   ],
+   "lengthMm": 0.2619,
+   "jawOpenDeltaPairXMm": [
+    0.086,
+    -0.6345,
+    -0.2692
+   ],
+   "jawOpenDeltaClosedMm": [
+    0.086,
+    -0.1108,
+    -0.2692
+   ]
+  },
+  {
+   "fittedRow": 21750,
+   "pairXRows": [
+    5814,
+    27805
+   ],
+   "part": 0,
+   "pairXMm": [
+    -5.6117,
+    -105.7137,
+    56.4795
+   ],
+   "closedMm": [
+    -5.6117,
+    -105.8538,
+    56.4795
+   ],
+   "moveMm": [
+    0.0,
+    -0.1401,
+    0.0
+   ],
+   "lengthMm": 0.1401,
+   "jawOpenDeltaPairXMm": [
+    0.0615,
+    -3.4157,
+    -0.1944
+   ],
+   "jawOpenDeltaClosedMm": [
+    0.0615,
+    -3.1355,
+    -0.1944
+   ]
+  },
+  {
+   "fittedRow": 21760,
+   "pairXRows": [
+    5883,
+    27815
+   ],
+   "part": 0,
+   "pairXMm": [
+    -8.1685,
+    -109.0148,
+    61.376
+   ],
+   "closedMm": [
+    -8.1685,
+    -108.8335,
+    61.376
+   ],
+   "moveMm": [
+    0.0,
+    0.1813,
+    0.0
+   ],
+   "lengthMm": 0.1813,
+   "jawOpenDeltaPairXMm": [
+    1.1042,
+    -52.0766,
+    -31.5805
+   ],
+   "jawOpenDeltaClosedMm": [
+    1.1042,
+    -52.4392,
+    -31.5805
+   ]
+  },
+  {
+   "fittedRow": 21761,
+   "pairXRows": [
+    5888,
+    27816
+   ],
+   "part": 0,
+   "pairXMm": [
+    -7.914,
+    -108.5929,
+    59.8189
+   ],
+   "closedMm": [
+    -7.914,
+    -108.2502,
+    59.8189
+   ],
+   "moveMm": [
+    0.0,
+    0.3427,
+    0.0
+   ],
+   "lengthMm": 0.3427,
+   "jawOpenDeltaPairXMm": [
+    1.0872,
+    -53.4085,
+    -31.5989
+   ],
+   "jawOpenDeltaClosedMm": [
+    1.0872,
+    -54.0939,
+    -31.5989
+   ]
+  },
+  {
+   "fittedRow": 21897,
+   "pairXRows": [
+    6642,
+    27952
+   ],
+   "part": 0,
+   "pairXMm": [
+    -8.1021,
+    -109.5602,
+    58.404
+   ],
+   "closedMm": [
+    -8.1021,
+    -109.3515,
+    58.404
+   ],
+   "moveMm": [
+    0.0,
+    0.2087,
+    0.0
+   ],
+   "lengthMm": 0.2087,
+   "jawOpenDeltaPairXMm": [
+    0.9454,
+    -52.7241,
+    -32.3702
+   ],
+   "jawOpenDeltaClosedMm": [
+    0.9454,
+    -53.1414,
+    -32.3702
+   ]
+  },
+  {
+   "fittedRow": 21905,
+   "pairXRows": [
+    6657,
+    27964
+   ],
+   "part": 0,
+   "pairXMm": [
+    -5.547,
+    -105.3933,
+    54.6232
+   ],
+   "closedMm": [
+    -5.547,
+    -105.4951,
+    54.6232
+   ],
+   "moveMm": [
+    0.0,
+    -0.1019,
+    0.0
+   ],
+   "lengthMm": 0.1019,
+   "jawOpenDeltaPairXMm": [
+    -0.0439,
+    -3.2001,
+    -0.1161
+   ],
+   "jawOpenDeltaClosedMm": [
+    -0.0439,
+    -2.9963,
+    -0.1161
+   ]
+  }
+ ]
+}

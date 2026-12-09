@@ -1,0 +1,20 @@
+VT69 film (closing on) against VT70 film (closing off), row by row, by part (_PART: 0 and over 5 = the head's; 1 to 5 = the mouth's piece); a row differs if any of x, y, z differs by more than 0.0001 mm
+ rest: rows differing by part {0: 27, 5: 2} rows [5545, 5549, 5759, 5778, 5780, 5795, 5797, 5809, 5810, 5813, 5827, 5829, 5830, 5882, 5883, 5885, 5886, 5887, 5937, 21706, 21742, 21748, 21750, 21760, 21761, 21897, 21905, 24455, 24495] greatest 0.3617 mm
+   row 24455 part 5: closing-off place [-5.547, -105.393, 54.623], closed [-5.547, -105.495, 54.623]
+   row 24495 part 5: closing-off place [-8.102, -109.56, 58.404], closed [-8.102, -109.352, 58.404]
+ shape jawOpen                rows differing  1244, by part {0: 27, 2: 804, 3: 122, 4: 162, 5: 129}; of the head's parts 27; greatest 0.7235 mm (head's parts 0.7235)
+ shape mouthSmileLeft         rows differing     7, by part {5: 7}; of the head's parts 0; greatest 0.0003 mm (head's parts 0.0000)
+ shape viseme_PP              rows differing   107, by part {3: 63, 5: 44}; of the head's parts 0; greatest 0.0001 mm (head's parts 0.0000)
+ shape viseme_FF              rows differing    74, by part {1: 73, 4: 1}; of the head's parts 0; greatest 0.2322 mm (head's parts 0.0000)
+ shape viseme_TH              rows differing  1200, by part {2: 804, 3: 122, 4: 162, 5: 112}; of the head's parts 0; greatest 0.0006 mm (head's parts 0.0000)
+ shape viseme_DD              rows differing  1146, by part {2: 778, 3: 122, 4: 156, 5: 90}; of the head's parts 0; greatest 0.0003 mm (head's parts 0.0000)
+ shape viseme_kk              rows differing  1195, by part {2: 804, 3: 122, 4: 162, 5: 107}; of the head's parts 0; greatest 0.0004 mm (head's parts 0.0000)
+ shape viseme_CH              rows differing   925, by part {2: 610, 3: 122, 4: 120, 5: 73}; of the head's parts 0; greatest 0.0002 mm (head's parts 0.0000)
+ shape viseme_SS              rows differing    11, by part {3: 3, 5: 8}; of the head's parts 0; greatest 0.0001 mm (head's parts 0.0000)
+ shape viseme_nn              rows differing   713, by part {2: 458, 3: 122, 4: 64, 5: 69}; of the head's parts 0; greatest 0.0002 mm (head's parts 0.0000)
+ shape viseme_RR              rows differing   949, by part {2: 631, 3: 122, 4: 123, 5: 73}; of the head's parts 0; greatest 0.0002 mm (head's parts 0.0000)
+ shape viseme_aa              rows differing  1211, by part {2: 804, 3: 122, 4: 162, 5: 123}; of the head's parts 0; greatest 0.0010 mm (head's parts 0.0000)
+ shape viseme_E               rows differing  1196, by part {2: 804, 3: 122, 4: 162, 5: 108}; of the head's parts 0; greatest 0.0005 mm (head's parts 0.0000)
+ shape viseme_I               rows differing   931, by part {2: 618, 3: 122, 4: 120, 5: 71}; of the head's parts 0; greatest 0.0002 mm (head's parts 0.0000)
+ shape viseme_O               rows differing  1202, by part {2: 804, 3: 122, 4: 162, 5: 114}; of the head's parts 0; greatest 0.0006 mm (head's parts 0.0000)
+ shape viseme_U               rows differing   658, by part {2: 412, 3: 122, 4: 58, 5: 66}; of the head's parts 0; greatest 0.0002 mm (head's parts 0.0000)

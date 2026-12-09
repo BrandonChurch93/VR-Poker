@@ -1,0 +1,1 @@
+VT71 rough (closeRestLips off on rough): sha256 af140260c33aaecd5fbec445e626310a94ec532f64b761601056a60271d4ec18, 3143340 B; VT69 rough (closing on): sha256 af140260c33aaecd5fbec445e626310a94ec532f64b761601056a60271d4ec18; cmp: the same bytes. VT69's rough report: restLipsClosed columnsRead 874, columnsWithASlit 0, skinPointsMoved 0.

@@ -1,0 +1,13 @@
+vt69film (vince_film_seat6_rest.png): box 17600 px; skin's flat colour 17432 px; whole px of the piece: upper row 0, lower row 0, tongue 0, gum 0, lining 0
+   px mixed toward the upper row: 0
+vt70film (vince_film_seat6_rest.png): box 17600 px; skin's flat colour 17372 px; whole px of the piece: upper row 0, lower row 0, tongue 0, gum 0, lining 0
+   px mixed toward the upper row: 57, x 535 to 559, y 595 to 604, in 25 columns; the upper row's share of such a px median 0.11, most 0.35; their Lum in the lit still median 137, most 167; of them over Lum 100: 46
+vt71rough (vince_rough_seat6_rest.png): box 17600 px; skin's flat colour 17305 px; whole px of the piece: upper row 0, lower row 0, tongue 0, gum 0, lining 0
+   px mixed toward the upper row: 0
+the px of the box that are not the skin's flat colour, by the way they lean (parts picture): orange = the lip loop's painted skin points (B well under G); toward a piece part otherwise
+ vt69film: not skin 168: orange 153, toward red (upper row) 0, toward green (lower row) 0, toward white (lining) 0, darker on all three 105, other 3 [((np.int64(201), np.int64(179), np.int64(175)), 1), ((np.int64(202), np.int64(183), np.int64(181)), 1), ((np.int64(203), np.int64(184), np.int64(182)), 1)]
+ vt70film: not skin 228: orange 156, toward red (upper row) 57, toward green (lower row) 0, toward white (lining) 0, darker on all three 105, other 3 [((np.int64(201), np.int64(179), np.int64(175)), 1), ((np.int64(202), np.int64(183), np.int64(181)), 1), ((np.int64(203), np.int64(184), np.int64(182)), 1)]
+ vt71rough: not skin 295: orange 240, toward red (upper row) 0, toward green (lower row) 0, toward white (lining) 0, darker on all three 153, other 40 [((np.int64(250), np.int64(215), np.int64(193)), 5), ((np.int64(249), np.int64(214), np.int64(192)), 3), ((np.int64(250), np.int64(215), np.int64(194)), 3)]
+ vt71rough's 'other' 40 px: x 642 to 659, y 592 to 597; parts picture median [247, 211, 190]; the lit still at the same px median [247, 211, 188]
+ vt71rough's 'darker' px: x 642 to 659, y 597 to 621; parts median [115, 75, 48]; lit median [115, 75, 48]
+55450

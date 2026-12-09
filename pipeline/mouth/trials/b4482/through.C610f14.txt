@@ -1,0 +1,33 @@
+through.py (the count of tests/faces.head.vince.test.ts read again outside the test) in the pose of the lower row's greatest travel in Vince's baked lines: C6.10, the curves' frame 14: {"eyeSquintLeft": 0.2667, "eyeSquintRight": 0.2863, "mouthLeft": 0.0275, "mouthFrownLeft": 0.0353, "mouthFrownRight": 0.0353, "browDownLeft": 0.1765, "browDownRight": 0.2667, "browOuterUpLeft": 0.0902, "viseme_TH": 0.0118, "viseme_aa": 0.9882, "vince_toothpickBite": 1.0}
+/tmp/vinB/VT69/vince-head.film.glb hard points 1730 lower teeth 804
+  straight down from the lower teeth to the nearest soft surface: least 10.6 mm, median 26.8 mm, most 38.8 mm; none under 0
+  lowest lower-tooth point y -161.6 mm; soft surface lowest y within the teeth's x and z box -210.7 mm
+  lower teeth pushed  0 mm down: straight ray odd 0, counted through 0
+  lower teeth pushed  6 mm down: straight ray odd 0, counted through 0
+  lower teeth pushed 10 mm down: straight ray odd 0, counted through 0
+  lower teeth pushed 15 mm down: straight ray odd 57, counted through 57
+  lower teeth pushed 20 mm down: straight ray odd 204, counted through 204
+/tmp/vinB/VT69/vince-head.rough.glb hard points 370 lower teeth 154
+  straight down from the lower teeth to the nearest soft surface: least 10.5 mm, median 25.7 mm, most 37.7 mm; none under 0
+  lowest lower-tooth point y -159.1 mm; soft surface lowest y within the teeth's x and z box -209.8 mm
+  lower teeth pushed  0 mm down: straight ray odd 1, counted through 1 points [(5745, 1, [35.9, -108.2, 28.2])]
+  lower teeth pushed  6 mm down: straight ray odd 1, counted through 1 points [(5745, 1, [35.9, -108.2, 28.2])]
+  lower teeth pushed 10 mm down: straight ray odd 1, counted through 1 points [(5745, 1, [35.9, -108.2, 28.2])]
+  lower teeth pushed 15 mm down: straight ray odd 19, counted through 19
+  lower teeth pushed 20 mm down: straight ray odd 33, counted through 33
+/tmp/vinB/VT67/vince-head.film.glb hard points 1730 lower teeth 804
+  straight down from the lower teeth to the nearest soft surface: least 10.6 mm, median 26.8 mm, most 38.8 mm; none under 0
+  lowest lower-tooth point y -161.6 mm; soft surface lowest y within the teeth's x and z box -210.7 mm
+  lower teeth pushed  0 mm down: straight ray odd 0, counted through 0
+  lower teeth pushed  6 mm down: straight ray odd 0, counted through 0
+  lower teeth pushed 10 mm down: straight ray odd 0, counted through 0
+  lower teeth pushed 15 mm down: straight ray odd 57, counted through 57
+  lower teeth pushed 20 mm down: straight ray odd 204, counted through 204
+/tmp/vinB/VT66/vince-head.rough.glb hard points 370 lower teeth 154
+  straight down from the lower teeth to the nearest soft surface: least 10.5 mm, median 25.7 mm, most 37.7 mm; none under 0
+  lowest lower-tooth point y -159.1 mm; soft surface lowest y within the teeth's x and z box -209.8 mm
+  lower teeth pushed  0 mm down: straight ray odd 1, counted through 1 points [(5745, 1, [35.9, -108.2, 28.2])]
+  lower teeth pushed  6 mm down: straight ray odd 1, counted through 1 points [(5745, 1, [35.9, -108.2, 28.2])]
+  lower teeth pushed 10 mm down: straight ray odd 1, counted through 1 points [(5745, 1, [35.9, -108.2, 28.2])]
+  lower teeth pushed 15 mm down: straight ray odd 19, counted through 19
+  lower teeth pushed 20 mm down: straight ray odd 33, counted through 33
