@@ -277,7 +277,7 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
  * The height is not written here: a stack comes to rest on the top under its middle (things.ts, layAt), and
  * with 0.8 of it on the stack below its middle is over that stack.
  */
-export const POT_PILE_CAP = 12;
+export const POT_PILE_CAP = 8;
 const PILE_HELD_LEAST = 0.8;
 const PILE_DRAW_M = 0.006;
 const PILE_TURN = (10 * Math.PI) / 180;
