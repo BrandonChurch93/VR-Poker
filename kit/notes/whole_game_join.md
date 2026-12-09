@@ -4669,3 +4669,12 @@ All MEASURED here unless marked.
 - MEASURED. The record's tool on a3d40e9c against its run on 7c35cf9c: handSkinSeat film left_hand pixels 8381 -> 8390, lumaSpread 118 -> 117; local commit b1dd10143c4099e64279c79bc41c94f1737e6779, not pushed; cause UNKNOWN among the links between.
 - STATED by the back reader: END K (c54d3e26), END L (0c9c5c51): nothing red off the list. END M (b0f2ddb8, the faces' 2d234794): tests/faces.laugh-bursts.test.ts:137 RED OFF THE LIST, 0.4286 against under 0.1; green on K. Its hash went to the faces' owner and to the lead (1578). b0f2ddb8 and the links over it stay off the tip.
 - Vince's pair x (be506651; film c7ad6fb5, rough 83483fad) lies on the unread line from 656a2c3f up; the tip db429760 holds film 962f9717 and rough c8eaaa7a (MEASURED, git ls-tree).
+
+### 8:57 PM MT, Dec 8, 2026 (heartbeat)
+
+- MEASURED. The unread line `agent/whole-game-upper-unread-2` = 7b9bc8c5c9c3712418067f64a656ec2cdfee9fb5 (read back). Over a3d40e9c: b1dd1014 (the join's record commit: handSkinSeat film left_hand pixels 8381 -> 8390, lumaSpread 118 -> 117; cause UNKNOWN among the links over 7c35cf9c), 52101305 (the wrist's comment-only a3f48cc8), b5fe4a0e (the faces' f880f0de, the mend of tests/faces.laugh-bursts), 7b9bc8c5 (the join's made files: Sal's rough.cap.json and headsteps.json five rows, Donnie's head.json one row, siplooks.rows.json 84 lines).
+- MEASURED, `npx vitest run --project unit tests/faces.laugh-bursts.test.ts` (1 file, 2 rows) alone: e2d1b74e 2 of 2; 0c9c5c51 2 of 2; b0f2ddb8 1 failed (0.42857 against under 0.1); a3d40e9c 1 failed; b5fe4a0e 2 of 2. The mover is b0f2ddb8 (the faces' 2d234794); the mend is b5fe4a0e.
+- THE JOIN'S MISS: the made files were first made on a3d40e9c in the sparse tree `/tmp/wt/bis` after `git sparse-checkout add` had taken the audio off its disk; faces --all and the sound's gate exit 1 there. Thrown away; made again in the whole tree on b5fe4a0e (the same four files moved). From now the made files are made in the whole tree only.
+- MEASURED. `node parts/make-parts.mjs --check` on b5fe4a0e: exit 1, "1 rows to add" (parts/PARTS.json is the lead's; the row is not yet named).
+- MEASURED on 6bacfcce (browser, each alone): tests/world.vince.eyewhite 2 failed of 7 (8.07 and 8.51 against 6, named); tests/faces.vince-pick-teeth-slit.browser 4 of 4; tests/faces.vince-pick-lip-crossing.browser 2 of 2.
+- The tip `agent/whole-game-upper` stays db4297607e926ba09668e4b87fd790d6b40698f1.
