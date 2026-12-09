@@ -1,0 +1,6 @@
+rough_brow_normal.py at commit 806c353c73d71bf70c62159196ce968f6d22e95d, zero +changes
+the patch's px on the painted still /tmp/vh/brow/paint/vince_rough_cam_rest.png (1280 by 720, sha256 b8b75ba70956ae42): 16529 by the rule, 14820 after the edge px are left out, box x 359-730 y 1-132
+the ring's px on the painted still /tmp/vh/brow/paint/vince_rough_cam_rest.png (1280 by 720, sha256 b8b75ba70956ae42): 2752 by the rule, 1758 after the edge px are left out, box x 522-783 y 1-163
+ON (/tmp/vh/brow/on/vince_rough_cam_rest.png, sha256 8fe493ffc606822a): patch mean Lum 132.52 (rgb [169.2 124.3 106. ]), sd 37.89; ring mean Lum 60.73, sd 19.55; D +71.78
+OFF (/tmp/vh/brow/off/vince_rough_cam_rest.png, sha256 c8819ac78c1a3f03): patch mean Lum 132.14 (rgb [168.8 123.9 105.6]), sd 37.54; ring mean Lum 66.30, sd 24.01; D +65.84
+SHARE = D(ON) - D(OFF) = +5.94 Lum; on this eye B0 (5.0 or more) reads MET

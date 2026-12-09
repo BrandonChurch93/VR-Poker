@@ -15,10 +15,11 @@
 // as B2779 (2) has it) a ray is cast, and the rays whose first surface is a level face of the shirt's top
 // are counted (src/scenes/sal/built/cap.ts has the reading and what a level face is).
 //
-// THE BAR: fewer than 1 ray in 1,000 of the box's, that is 2 of its 2,952 at most, at each of the three
-// ticks. MEASURED on the rough tier at tick 124 with Merge 30's head: 113 as the cap stood (all at 1.045 m
-// in the file); 3 at 18 mm; 1 at 19 mm and at 20 mm, the kind the readers read; 0 from 21 mm down on. The bar was
-// written after those three readings were seen; a bar of 0 would want a cap 1 mm lower than the one read.
+// THE BAR: 0 rays of the box's 2,952, at each of the three ticks (B5101 (1): the stricter reading, given
+// when the rough cap went from 34 mm to 36 mm). Until then the bar was 2 at most, fewer than 1 ray in 1,000.
+// MEASURED on the rough tier at tick 124 with Merge 30's head: 113 as the cap stood (all at 1.045 m
+// in the file); 3 at 18 mm; 1 at 19 mm and at 20 mm, the kind the readers read; 0 from 21 mm down on. The bar
+// of 2 was written after those three readings were seen; a bar of 0 wanted a cap 1 mm lower than the one read.
 // Film reads 0 at all three ticks, before and after.
 //
 // THE DEPTH IS MADE FOR THE HEAD (B2895 (2), B2909 (1)). With the next rough head pair the same 20 mm read

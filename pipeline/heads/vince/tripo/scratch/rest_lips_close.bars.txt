@@ -1,0 +1,135 @@
+THE BARS OF THE TRIAL "rest lips close" (film alone), written before its tool, its print and its make.
+
+What the trial is: ONE trial of my own on its own branch (lead's B5007). In pair n's film file (blob
+72111dd267045354bc5684d048816b2779a702a1, 9,989,532 B, 28,273 points) the place at rest of the skin points that the
+first mouth's closing of the lips moves is moved as his table says, along y alone, and nothing else. His table:
+pipeline/mouth/trials/b4553/closetable.vt69.txt (blob 8dbd69efc9697bdf1976f05927e62350f8dc9fb4) on
+agent/mouth-inside-trials at 049761655a5e5d1a545b8fa2a5b7bfe6a5f011e5: 27 rows of his fitted file, which name 29 rows
+of mine; MEASURED before this file was written: pair n's places at those 29 rows stand within 0.0005 mm of the places
+his table gives for pair x, and no other point of pair n stands on one of those places.
+STATED by him, not read by me: before the closing 32 columns with a slit, the largest 0.19 mm; after it 0.
+
+The lead's four bars (B5007, his words in quotes):
+L1  "the slit's columns 0 at rest from the proofs' eye and from the seat".
+    Read twice, and both readings must give 0:
+    (a) by the file alone: the head at rest, every triangle drawn with the nearest in front, 0.02 mm a px, once level
+        from the front (the proofs' eye: along the head's own z) and once along the line from the seat's eye (the
+        laugh still's eye and the head's place in the room as the page laid it) to the head. A px is the lips' face
+        when the nearest triangle is skin, turned to the eye, with no corner named behind the lips. A column holds a
+        slit when a px that is not the lips' face (a mouth's part, skin behind the lips, skin seen from behind, or
+        nothing) lies in it with the lips' face above and below it within 3 mm.
+    (b) on drawn stills of the parts' colours at rest, 1280 by 720, from the seat's eye (13.3 degrees) and from the
+        front: the columns in which a px of the mouth's parts' colours or of the skin behind the lips stands between
+        px of the lips' skin.
+L2  "no point moved over 0.40 mm": the greatest length of a point's move at rest, read from the two files' bytes.
+L3  "no other shape's move changed": the bytes of all 68 shapes' moves (place, and normal and tangent where a shape
+    holds them) are the same in both files, shape by shape. I read "other" strictly: jawOpen's too.
+L4  "your gate reads no row red that reads green now": gate5.sh on the trial pair; its red names against pair n's
+    (13 red, /tmp/vh/rr/gate5.nej.reds.txt; the same 13 with the new pins, gate5.pinsn). tsc 0.
+
+Mine, beside them:
+M1  Film's bytes stay 9,989,532 (spare 10,468 B, bound 10,000,000); its point count stays 28,273.
+M2  Byte for byte, the trial's film file differs from pair n's only inside the 12 bytes of each moved row's place at
+    rest; the file's list (JSON) is the same.
+M3  The rough file is pair n's own blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, unchanged.
+M4  At the laugh's still (the seat's eye) the outline of the opening against pair n's: no more than 2.0 px on either
+    outline (outline_px.py, the lead's own bar there), so the mouth is not narrowed (B1083).
+M5  The 29 rows' normals at rest are not changed; what that leaves is said, not hidden: the angle between each moved
+    triangle's own face before and after is printed with no bar.
+
+If L1, L2, L3 or L4 is NOT MET the trial closes by name and nothing is placed. Nothing is placed before two readings,
+a mail to the faces' owner and the first mouth, and the lead's word; pins are made anew only after a placing.
+
+AMENDED before the tool's commit, the print and the make (the first text above is left as it was written).
+
+A1  By the lead's B5025 ("Your closing trial takes both parts, or its bars say before the draw why not"): the trial
+    takes BOTH parts of the first mouth's closing. His file: pipeline/mouth/trials/b5006/vince_film_lips27.json (blob
+    ecfb605248f2ced83b630382891f5777941e62ac) on agent/mouth-inside-trials at
+    8c0b03c963b5e3e091a55b4c53f1bb7b6fbe48ad, read on pair n as laid: 27 rows, each with its move at rest (y alone,
+    0.016 to 0.362 mm) and jawOpen's move there changed by minus 2.00 times that move (y alone, up to 0.724 mm). The
+    rows of my file that stand on the same place at rest as a named row and are not named (MEASURED: 6642 on 27952's
+    place, 6657 on 27964's; they hold the same jawOpen move as the row they stand on) take the same two changes, so
+    that no crack opens between them: 29 rows.
+    L3 therefore reads: the bytes of the 67 shapes other than jawOpen are the same in both files, shape by shape;
+    jawOpen's bytes differ only in the values of those 29 rows, in y alone, by minus 2.00 times the row's move at
+    rest to within 0.0001 mm. My strict reading above (jawOpen's too) is withdrawn by the lead's word, not by a number.
+    M2 therefore reads: byte for byte the file differs only inside the 12 bytes of each of the 29 rows' place at rest
+    and the 12 bytes of each of the 29 rows' jawOpen value; the file's list (JSON) is the same.
+    L2 is read at rest and beside it at every jawOpen from 0 to 1: a moved row stands (1 minus 2 times jawOpen) times
+    its move at rest from pair n's place, so the whole move at rest, none at 0.5 and the whole move the other way at
+    1.0 (up to 0.362 mm): from 0.5 on the rows do not stand where they stood but up to one move beyond. Said here
+    with no bar of its own beyond L2's 0.40 mm.
+A2  Said against myself: a run of the reader before its commit showed that L1 (a) as I worded it counts the skin
+    named behind the lips where it shows between the lips' faces (the lips' own seam): from the front it read 4,171
+    of 4,757 columns on pair n and the same with the move. I do not reword it after seeing a number: L1 (a) stands
+    as written and is printed as written. Beside it, with no bar, the same count over the px that show the inside
+    alone (a mouth's part or nothing) is printed. The lead's L1 is read on the stills by (b).
+
+A3  By the fresh builder (/root/vince_head_second, the branch is his since the first builder's machine stopped at
+    6:28:57 AM MT, Dec 9), written before the reader's tool commit and before any rest still of pair n or of the trial
+    is drawn on his machine. The text above is left as it was written; L1 is not reworded.
+    WHAT IS READ (lead's B5045 (2) and (3), his brief of 7:03 AM and his B5066): L1 is the inside alone: a part of the
+    mouth, or nothing, between the lips. What decides is the rest still from the seat at 1 to 1 (the drawer's seat1 at
+    1280 by 720) on both tiers; beside it the seat's eye at 13.3 degrees and the front, and, with no bar, film alone
+    at 2720 by 1530 from seat1.
+    KNOWN BEFORE ANY STILL (arithmetic and the file's print, no still): the lips' middle (the middle of the 29 moved
+    rows of pair n's film at rest, laid by the head's place in the room that page_weights.mjs --mode rest read on the
+    tree named below: tick 1,260, idle) stands 1.0672 m from the seat's eye [0, 1.25, 0.898]. A px at the lips is
+    about 2.08 mm in seat1 at 1280 by 720, 0.98 mm at 2720 by 1530, 0.35 mm at 13.3 degrees. The slit is 0.12 to 0.54
+    mm by the file's print (d5206ac3). So at 1 to 1 the slit fills no px, and a count of whole px of a part's colour
+    can read 0 on pair n and on the trial alike. Therefore two readings, both printed for every still:
+    STRICT (the first builder's reader, section 3 of his hand-over mail): on the head's own px (outline_px.py's own()
+        at a048b5cd), inside the lips' box, a px of a mouth part's colour (outline_px.py's masks(): upper row, lower
+        row, tongue, gums, lining) that has the skin's flat grey above it and below it in its column within the px
+        that hold 3 mm in that view (2 px in seat1 at 1280 by 720, 4 at 2720 by 1530, 9 at 13.3 degrees). Beside it,
+        as the bars' (b) words it, the same with the blue (the skin named behind the lips) counted too, and the blue
+        counted apart.
+    SHARE (a part's share of a px): on the head's own px, inside the lips' box, a px that stands off the skin's flat
+        grey by MORE THAN 3 on at least one channel (the 3 a channel that the skin's own piece is cut by) and has the
+        flat grey above it and below it in its column within the same px. It is read on a paint of its own, Q below,
+        in which nothing of the head's skin and nothing of the toothpick is painted another colour than the flat
+        grey, so that an off px there is a mouth's part or nothing (the room or the body behind) and never the seam's
+        blue. Printed: the off px, their columns, their box, the greatest and the sum of their greatest channel
+        difference, and the px by which way they stand off (toward which part's colour, or darker, or other).
+    THE BAR, written before its number: L1 reads MET on a still when STRICT (the mouth's parts alone) is 0 columns
+        AND SHARE is 0 px. THE INSIDE SHOWS FROM THE SEAT when SHARE on the trial's film still from seat1 at 1280 by
+        720 is over 0 px, or STRICT there is over 0 columns: then the trial closes NOT MET by name with both numbers
+        (pair n's and the trial's), the move stands at 0.3617 mm of 0.40 mm and there is no second step (B5045 (3)).
+        By B5066 (5): if SHARE on the trial is over 0 but under pair n's, I do not close it myself; the numbers go to
+        the lead. A NULL READ FIRST (the first builder's word, taken): if pair n's own seat1 still reads STRICT 0 and
+        SHARE 0, the 1 to 1 still cannot tell the trial from pair n; that is said to the lead with pair n's number
+        and the still decides nothing by itself. The 13.3 degree stills and the 2720 by 1530 still are printed beside
+        with the same two readings; (b)'s own views (the seat's eye at 13.3 degrees and the front) are read by the
+        same bar. Rough is pair n's own blob in both (M3): one draw, its numbers are what stands.
+    THE LIPS' BOX is not typed after a look at a still: it is the px box of the lips' middle laid into the view by the
+        camera's own numbers (eye, aim, angle, size), 55 mm to each side and 15 mm above and below. (The first builder,
+        STATED 7:10 AM: his reader without a cut counted 12,253 px of the gums' colour on the head's own px far from
+        the mouth.) If the px of the seam's blue on paint P do not lie inside that box, the laying is wrong and
+        nothing is read.
+    THE STILLS: drawer pipeline/mouth/proofb29.mjs, blob 0062428fce5052cc0a308b20e8c2af97173381bd of
+        agent/mouth-inside-trials (pipeline/mouth/trials/scratch/proofb29.mjs), sha256
+        1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1, the one this branch's records name. Tree: a
+        local merge, never pushed, of agent/head-vince d5206ac33708400487c5ddb18493e0feed8c4111 on the joiner's unread
+        top e70b61c8a3bd4cbda7e5cff71a799acedd35f9ab (his word of 7:11 AM: the tree I gate on); pair n and the trial
+        on the same tree; its hash goes into the print. Preset hand.before-draw, seed 1987, face rest: tick 1,260 by
+        the drawer's code (read, not run: 1,200 + 60; a rest still writes no line to ticks.jsonl in that blob) and
+        tick 1,260 as page_weights.mjs read it back from the page on that tree.
+        Views, three in ONE run a head and a paint, 1280 by 720:
+        seat1  the seat's eye on [-0.859, 1.23, 0] at 70 degrees: 1 to 1.
+        seat6  the same eye and aim at the drawer's own 6 times (13.31 degrees). It stands for "the seat's eye (13.3
+               degrees)" of (b). It is NOT the laugh rows' cam (aim [-0.827, 1.26, 0], 13.3 degrees): the same eye,
+               the aim 4.4 cm off; taken so that the drawer's one --cam word is free for the front.
+        cam    THE FRONT: the eye on the head's own z through the lips' middle, as far from it as the seat's eye is
+               (1.0672 m), 13.3 degrees: --cam 0.025355,1.210721,0.873585,-0.736934,1.219256,0.126761,13.3 . The
+               seat's line stands 2.83 degrees off the head's own z at rest (arithmetic from the page's read). The
+               drawer's faceFront with no --faceTurn is its `front`, laid by the seat's facing and not by the face
+               (STATED by the first builder 7:10 AM: his faceFront still looks at the lips from the side): not used.
+        Beside, no bar: seat1 alone at 2720 by 1530, film, paint Q, pair n and the trial.
+        Heads: film pair n (72111dd2), film trial (ce2108cb), rough pair n (b8de1b3f).
+        Paints: P = lip_crest_paint.py as it stands (parts' colours, lip loop orange, the skin named behind the lips
+        blue, skin seen from behind cyan). Q = scratch/rest_inside_paint.py: the same body with the loop and the skin
+        named behind the lips left the skin's grey, NO second draw of the skin turned round (the head's skin is
+        one-sided in the file, so where skin is seen from behind the page draws what lies behind it), and the
+        toothpick's draw given the same unlit grey. If the page lays a material of its own on the stick, its px stay
+        off the grey: the reader then says so, and they are the same px on pair n's still and on the trial's.
+    ONE draw at a time, the scratch emptied before each, free memory and disk said in the report.

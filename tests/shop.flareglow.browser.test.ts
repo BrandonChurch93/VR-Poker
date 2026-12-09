@@ -42,6 +42,11 @@
 // still's camera), where the stick cannot lie. The 12 stands. Straight under is still printed, with no bar.
 // A PATCH THAT IS NOT CLOTH IS NO READ (the lead's B4428): each of the two patches must carry at least 13 cloth px
 // of its 25, else the row says it cannot read, and is red.
+// THE FLARE'S LIGHT IS A PIECE OF THE FLARE (the lead's B5162 (1), Dec 9, 2026). The world's flare light
+// (world.light.flare, the light's 34fcb834) came after these rows were written and stayed lit in the frame "with
+// no piece of the flare": MEASURED on 4385871d, 6,874 of the ring's 7,536 px were not greener than red under it,
+// 50 px were left as cloth, and rows (b) and (d) could not read. The frame the cloth is found in now leaves out
+// every light whose name carries "flare", as it leaves out the flare's shapes. No bar and no number of a row moves.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helpers shared with the tools
 import { openPage } from "../tools/lib/page.mjs";
@@ -86,8 +91,9 @@ interface Burn { light: number; since: number | null; until: number | null }
  * `tip`: the flare's tip in the world; `point`: that tip through the still's camera, in px; both null when not
  * reached. `place`: the flare's own place in the world (its thing's p); `placePoint`: that through the same camera.
  * `box` and `rgb` are read only when the flare burns and the point lies inside the picture.
+ * `out`: what the frame with no piece of the flare leaves out: how many of the flare's shapes, and which lights.
  */
-interface Read { w: number; h: number; tip: number[] | null; point: [number, number] | null; place: number[] | null; placePoint: [number, number] | null; burn: Burn; box: Box | null; rgb: number[] }
+interface Read { w: number; h: number; tip: number[] | null; point: [number, number] | null; place: number[] | null; placePoint: [number, number] | null; burn: Burn; box: Box | null; rgb: number[]; out: { shapes: number; lights: string[] } }
 
 /** `end`: the bright end to read about; null = this page finds it itself, from the flare's tip. */
 const readBox = async (tier: "film" | "rough", withFlare: boolean, end: Px | null): Promise<Read> => {
@@ -117,6 +123,7 @@ const readBox = async (tier: "film" | "rough", withFlare: boolean, end: Px | nul
         const thing = row && Array.isArray(v.state()?.things?.list) ? v.state().things.list.find((t: any) => t && t.id === row.thing) : null;
         const place: number[] | null = thing && Array.isArray(thing.p) && thing.p.length === 3 ? [thing.p[0], thing.p[1], thing.p[2]] : null;
         const burn = { light: drawn && Number.isFinite(drawn.light) ? Number(drawn.light) : 0, since: row && Number.isFinite(row.since) ? Number(row.since) : null, until: row && Number.isFinite(row.until) ? Number(row.until) : null };
+        const out: { shapes: number; lights: string[] } = { shapes: 0, lights: [] };
         if (!withFlare) {
           scene.traverse((o: any) => {
             let p = o;
@@ -125,7 +132,16 @@ const readBox = async (tier: "film" | "rough", withFlare: boolean, end: Px | nul
               if (typeof p.name === "string" && p.name.startsWith("shop.flare")) ofFlare = true;
               p = p.parent;
             }
-            if (ofFlare && (o.isMesh || o.isSprite || o.isPoints || o.isLine)) o.layers.mask = 0;
+            if (ofFlare && (o.isMesh || o.isSprite || o.isPoints || o.isLine)) {
+              o.layers.mask = 0;
+              out.shapes++;
+            }
+            // The flare's light is a piece of the flare (B5162 (1)): a light is not drawn with, as a shape is not
+            // drawn, when no layer of it is the camera's.
+            if (o.isLight && typeof o.name === "string" && /flare/i.test(o.name)) {
+              o.layers.mask = 0;
+              out.lights.push(o.name);
+            }
           });
           url = await v.still("eyes", frame);
         }
@@ -151,14 +167,14 @@ const readBox = async (tier: "film" | "rough", withFlare: boolean, end: Px | nul
         const burns = burn.light > 0 && burn.since !== null && burn.until !== null && burn.since <= tick && tick < burn.until;
         const inside = point !== null && point[0] >= 0 && point[0] < c.width && point[1] >= 0 && point[1] < c.height;
         const about_ = end ?? (point ? { x: Math.round(point[0]), y: Math.round(point[1]) } : null);
-        if (!about_ || !burns || !inside) return { w: img.naturalWidth, h: img.naturalHeight, tip, point, place, placePoint, burn, box: null, rgb: [] };
+        if (!about_ || !burns || !inside) return { w: img.naturalWidth, h: img.naturalHeight, tip, point, place, placePoint, burn, box: null, rgb: [], out };
         const box = { x0: about_.x - about.left, y0: about_.y - about.up, x1: about_.x + about.right, y1: about_.y + about.down };
         const bw = box.x1 - box.x0 + 1;
         const bh = box.y1 - box.y0 + 1;
         const d = g.getImageData(box.x0, box.y0, bw, bh).data;
         const rgb: number[] = [];
         for (let i = 0; i < bw * bh; i++) rgb.push(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]);
-        return { w: img.naturalWidth, h: img.naturalHeight, tip, point, place, placePoint, burn, box, rgb };
+        return { w: img.naturalWidth, h: img.naturalHeight, tip, point, place, placePoint, burn, box, rgb, out };
         /* eslint-enable @typescript-eslint/no-explicit-any */
       },
       { seed: config.seed, take: TAKE, frame: TICK / (config.clock.tickHz / config.clock.captureFps), tick: TICK, about: BOX_ABOUT_END, end, withFlare },
@@ -199,6 +215,7 @@ describe("the struck flare's glow on the cloth, from the seat, film tier, tick 9
     WIDTH = { x0: END.x - WIDTH_ABOUT_END.left, x1: END.x + WIDTH_ABOUT_END.right };
     BOX = film.box!;
     bare = await readBox("rough", false, END);
+    console.log(`MEASURED rough still with no piece of the flare, tick ${TICK}: left out of it ${bare.out.shapes} of the flare's shapes and ${bare.out.lights.length} light${bare.out.lights.length === 1 ? "" : "s"} named for the flare${bare.out.lights.length ? ` (${bare.out.lights.join(", ")})` : ""}`);
   }, 240_000);
   afterAll(() => {
     film = null;

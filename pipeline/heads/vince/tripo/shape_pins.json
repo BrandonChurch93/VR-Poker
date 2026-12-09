@@ -1,6 +1,6 @@
 {
  "what": "the moves of every shape of the pair before, by sha256 of its float32 moves point by point; written by shape_pins.py",
- "pairBefore": "5c7a3ad2de018f5a61a430ba6a591a2c9ce3bf3b",
+ "pairBefore": "0db74d3a8f0acdb749ca40aa00d8c9b7ca3aa157",
  "theMendNames": [],
  "film": {
   "points": 28273,
@@ -22,7 +22,7 @@
    "jawForward": "9c17655a4d06918dbd10213431126f957d032b6c38d2a5e8da70398317a059a4",
    "jawLeft": "49b59401c29c3aad6e7eaba40a2ea85c4491b9c4dbe494feaeae50665405d1c6",
    "jawRight": "987dc63bc36286a9ae7de417e2537280e217b7c72975d2df765b446234732e33",
-   "jawOpen": "a52edbd4aa8ea997ad70a4b389fa4d5c8f51849590cf7c3b8a2bdf421952f14d",
+   "jawOpen": "8ea3ff4907be78b288ad34ed1898f13dc941628f99871907288852345040b907",
    "mouthClose": "b783859a03bbe5d4b80dfda59ff7ad93a3c0b07fd9239c4e7b855fcc2bce99bd",
    "mouthFunnel": "5e2bf94a31ff1b764f4d7966dd4b5e34e0bbd9b05b09acf226da37b6a7e658c7",
    "mouthPucker": "c97205221e82713b807c0d35d90ec7afad9085dcf60585efc918fd53f33cbf4c",

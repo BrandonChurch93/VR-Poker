@@ -1,0 +1,276 @@
+outline_own_print.py at 62e2c24627ce6d485b64b13c859aba688bf2d54f, zero +changes, headMirrored false
+  the tool before the cut          : outline_px.py of 5ff5f6b980389636e35a18a39974dfe957e57913, blob 3570998861783645df5c2c2cf472a520be9b2b02
+  the tool before the mend         : outline_px.py of 71c8b09bf886c4872989aeaa950b5b964b35348d, blob 50d8881bbf69439f05fbf35793c31287f59fc18c
+  the tool mended, cut from x 400  : outline_px.py of 62e2c24627ce6d485b64b13c859aba688bf2d54f, blob 84f85c695fe6d1c82cf66982aacdb578a87eb93f, OUTLINE_CUT=400,330,880,690
+  the tool mended, cut from x 300  : outline_px.py of 62e2c24627ce6d485b64b13c859aba688bf2d54f, blob 84f85c695fe6d1c82cf66982aacdb578a87eb93f, OUTLINE_CUT=300,330,880,690
+the pair before: /dev/shm/vh/work2/f8447662/lit_x, stills film db2d212e39 rough 1b83e2e557 (the first 10 of each file's sha1)
+
+the trial: /dev/shm/vh/cut/work_n, stills film db2d212e39 rough 1b83e2e557; the same bytes as the pair before's
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [15215, 15215] -> [14591, 14591]
+  film  theSkinBeforeTheLine             cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [16337, 16337] -> [15713, 15713]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [14964, 14964] -> [12903, 12903]
+  rough theSkinBeforeTheLine             cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [16000, 16000] -> [13939, 13939]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+
+/dev/shm/vh/work2/f8447662/lit_x: the same two stills as /dev/shm/vh/cut/work_n; not read again
+
+the trial: /dev/shm/vh/work2/60711c5b/lit_w, stills film 3ed17f236e rough 1a28076cd9
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [15215, 15184] -> [14591, 14573]
+  film  theSkinBeforeTheLine             cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [16337, 16306] -> [15713, 15695]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 306022 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 306022 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [14964, 14937] -> [12903, 12896]
+  rough theSkinBeforeTheLine             cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [16000, 16068] -> [13939, 14027]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 872 px {"tongue": 872}, box [400, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301775 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2041 px {"tongue": 2041}, box [326, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301775 px in its largest piece
+
+the trial: /dev/shm/vh/work2/9f7ed275/lit_wk, stills film 3ed17f236e rough b2170b7e9e
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [15215, 15184] -> [14591, 14573]
+  film  theSkinBeforeTheLine             cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [16337, 16306] -> [15713, 15695]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 306022 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 306022 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [14964, 14937] -> [12903, 12896]
+  rough theSkinBeforeTheLine             cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [16000, 15973] -> [13939, 13932]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 872 px {"tongue": 872}, box [400, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301908 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2041 px {"tongue": 2041}, box [326, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301908 px in its largest piece
+
+/dev/shm/vh/work2/b0e14ce7/lit_wb: the same two stills as /dev/shm/vh/work2/9f7ed275/lit_wk; not read again
+
+the trial: /dev/shm/vh/work2/957e0f25/lit_fb, stills film 3ed17f236e rough ec4d82d5b0
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [15215, 15184] -> [14591, 14573]
+  film  theSkinBeforeTheLine             cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [16337, 16306] -> [15713, 15695]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 306022 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 306022 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [14964, 14926] -> [12903, 12885]
+  rough theSkinBeforeTheLine             cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [16000, 15943] -> [13939, 13902]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 872 px {"tongue": 872}, box [400, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301933 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2041 px {"tongue": 2041}, box [326, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301933 px in its largest piece
+
+the trial: /dev/shm/vh/work2/23c9c86c/lit_ws, stills film 3ed17f236e rough ee1b68ef9e
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [15215, 15184] -> [14591, 14573]
+  film  theSkinBeforeTheLine             cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [16337, 16306] -> [15713, 15695]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 306022 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 306022 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [14964, 15439] -> [12903, 13398]
+  rough theSkinBeforeTheLine             cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [16000, 16561] -> [13939, 14520]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 872 px {"tongue": 872}, box [400, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301172 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2041 px {"tongue": 2041}, box [326, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301172 px in its largest piece
+
+the trial: /dev/shm/vh/work2/772136a5/lit_vt66, stills film 8455b435f1 rough b1bf707f0c
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:   24.74 px NOT MET ->   24.74 px NOT MET | cut from x 300:  147.85 px NOT MET ->   24.74 px NOT MET | px of the opening before and after, cut from x 300: [15215, 17209] -> [14591, 16588]
+  film  theSkinBeforeTheLine             cut from x 400:   24.74 px NOT MET ->   24.74 px NOT MET | cut from x 300:  145.84 px NOT MET ->   24.74 px NOT MET | px of the opening before and after, cut from x 300: [16337, 18346] -> [15713, 17725]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 620 px {"tongue": 620}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305146 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 621 px {"tongue": 621}, box [398, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305146 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:   17.26 px NOT MET ->   17.26 px NOT MET | cut from x 300:   16.12 px NOT MET ->   16.12 px NOT MET | px of the opening before and after, cut from x 300: [14964, 19174] -> [12903, 17113]
+  rough theSkinBeforeTheLine             cut from x 400:   17.26 px NOT MET ->   17.26 px NOT MET | cut from x 300:   16.12 px NOT MET ->   16.12 px NOT MET | px of the opening before and after, cut from x 300: [16000, 20101] -> [13939, 18040]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301064 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301064 px in its largest piece
+
+the trial: /dev/shm/vh/work2/23c9c86c/lit_f105, stills film 87b743a9d9 rough 4220865798
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [15215, 15022] -> [14591, 14411]
+  film  theSkinBeforeTheLine             cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [16337, 16104] -> [15713, 15493]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 306211 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 306211 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [14964, 15437] -> [12903, 13396]
+  rough theSkinBeforeTheLine             cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [16000, 16384] -> [13939, 14343]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 872 px {"tongue": 872}, box [400, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301413 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2041 px {"tongue": 2041}, box [326, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301413 px in its largest piece
+
+the trial: /dev/shm/vh/work2/51a3b45f/lit_nlu, stills film b422c0abcd rough 4220865798
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [15215, 15184] -> [14591, 14573]
+  film  theSkinBeforeTheLine             cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [16337, 16286] -> [15713, 15675]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 306063 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 306063 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [14964, 15437] -> [12903, 13396]
+  rough theSkinBeforeTheLine             cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [16000, 16384] -> [13939, 14343]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 872 px {"tongue": 872}, box [400, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301413 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2041 px {"tongue": 2041}, box [326, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301413 px in its largest piece
+
+/dev/shm/vh/work2/9b9e5f10/lit_u: the same two stills as /dev/shm/vh/work2/51a3b45f/lit_nlu; not read again
+
+the trial: /dev/shm/vh/work2/17466037/lit_fs, stills film b422c0abcd rough f7220e843e
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [15215, 15184] -> [14591, 14573]
+  film  theSkinBeforeTheLine             cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [16337, 16286] -> [15713, 15675]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 306063 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 306063 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [14964, 15430] -> [12903, 13389]
+  rough theSkinBeforeTheLine             cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [16000, 16370] -> [13939, 14329]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 872 px {"tongue": 872}, box [400, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301427 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2041 px {"tongue": 2041}, box [326, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301427 px in its largest piece
+
+the trial: /dev/shm/vh/work2/57d46abf/lit_vt67, stills film b91aeacbc2 rough b1bf707f0c
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:   24.74 px NOT MET ->   24.74 px NOT MET | cut from x 300:  147.85 px NOT MET ->   24.74 px NOT MET | px of the opening before and after, cut from x 300: [15215, 17211] -> [14591, 16590]
+  film  theSkinBeforeTheLine             cut from x 400:   24.74 px NOT MET ->   24.74 px NOT MET | cut from x 300:  145.84 px NOT MET ->   24.74 px NOT MET | px of the opening before and after, cut from x 300: [16337, 18350] -> [15713, 17729]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 620 px {"tongue": 620}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305148 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 621 px {"tongue": 621}, box [398, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305148 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:   17.26 px NOT MET ->   17.26 px NOT MET | cut from x 300:   16.12 px NOT MET ->   16.12 px NOT MET | px of the opening before and after, cut from x 300: [14964, 19174] -> [12903, 17113]
+  rough theSkinBeforeTheLine             cut from x 400:   17.26 px NOT MET ->   17.26 px NOT MET | cut from x 300:   16.12 px NOT MET ->   16.12 px NOT MET | px of the opening before and after, cut from x 300: [16000, 20101] -> [13939, 18040]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301064 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301064 px in its largest piece
+
+the trial: /dev/shm/vh/work2/23c9c86c/lit_e9, stills film c975a25e17 rough 4220865798
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [15215, 15187] -> [14591, 14576]
+  film  theSkinBeforeTheLine             cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [16337, 16303] -> [15713, 15692]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 306049 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 306049 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [14964, 15437] -> [12903, 13396]
+  rough theSkinBeforeTheLine             cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [16000, 16384] -> [13939, 14343]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 872 px {"tongue": 872}, box [400, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301413 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2041 px {"tongue": 2041}, box [326, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301413 px in its largest piece
+
+the trial: /dev/shm/vh/work2/cbdc24e2/lit_wa, stills film cffda816b1 rough b2170b7e9e
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [15215, 15184] -> [14591, 14573]
+  film  theSkinBeforeTheLine             cut from x 400:   57.43 px NOT MET ->   24.21 px NOT MET | cut from x 300:   57.43 px NOT MET ->   24.21 px NOT MET | px of the opening before and after, cut from x 300: [16337, 16334] -> [15713, 15723]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 305992 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 611 px {"tongue": 611}, box [659, 625, 736, 689]; the skin's flat grey [208, 191, 191], 305992 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [14964, 14937] -> [12903, 12896]
+  rough theSkinBeforeTheLine             cut from x 400:   54.08 px NOT MET ->    16.4 px NOT MET | cut from x 300:   54.08 px NOT MET ->    16.4 px NOT MET | px of the opening before and after, cut from x 300: [16000, 15973] -> [13939, 13932]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 872 px {"tongue": 872}, box [400, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301908 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2041 px {"tongue": 2041}, box [326, 626, 728, 689]; the skin's flat grey [208, 191, 191], 301908 px in its largest piece
+
+the trial: /dev/shm/vh/work2/f6613f47/lit_fw, stills film db2d212e39 rough 0b6d44cb44
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [15215, 15215] -> [14591, 14591]
+  film  theSkinBeforeTheLine             cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [16337, 16337] -> [15713, 15713]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [14964, 14964] -> [12903, 12903]
+  rough theSkinBeforeTheLine             cut from x 400:     2.0 px MET     ->     2.0 px MET     | cut from x 300:     2.0 px MET     ->     2.0 px MET     | px of the opening before and after, cut from x 300: [16000, 16021] -> [13939, 13960]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301054 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301054 px in its largest piece
+
+/dev/shm/vh/work2/772136a5/lit_cf: the same two stills as /dev/shm/vh/cut/work_n; not read again
+
+/dev/shm/vh/work2/f6613f47/lit_x: the same two stills as /dev/shm/vh/cut/work_n; not read again
+
+/dev/shm/vh/work2/f8447662/lit_ct4: the same two stills as /dev/shm/vh/cut/work_n; not read again
+
+/dev/shm/vh/work2/f8447662/lit_ct5: the same two stills as /dev/shm/vh/cut/work_n; not read again
+
+/dev/shm/vh/work2/f8447662/lit_ct6: the same two stills as /dev/shm/vh/cut/work_n; not read again
+
+the trial: /dev/shm/vh/work2/772136a5/lit_f75, stills film db2d212e39 rough 6d21348e4e
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [15215, 15215] -> [14591, 14591]
+  film  theSkinBeforeTheLine             cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [16337, 16337] -> [15713, 15713]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [14964, 14964] -> [12903, 12903]
+  rough theSkinBeforeTheLine             cut from x 400:     2.0 px MET     ->     2.0 px MET     | cut from x 300:     2.0 px MET     ->     2.0 px MET     | px of the opening before and after, cut from x 300: [16000, 15988] -> [13939, 13927]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301098 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301098 px in its largest piece
+
+the trial: /dev/shm/vh/work2/ae35eaf5/lit_ms, stills film db2d212e39 rough 9590f8876a
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [15215, 15215] -> [14591, 14591]
+  film  theSkinBeforeTheLine             cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [16337, 16337] -> [15713, 15713]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:     3.0 px NOT MET ->     3.0 px NOT MET | cut from x 300:     3.0 px NOT MET ->     3.0 px NOT MET | px of the opening before and after, cut from x 300: [14964, 14907] -> [12903, 12846]
+  rough theSkinBeforeTheLine             cut from x 400:     3.0 px NOT MET ->     3.0 px NOT MET | cut from x 300:     3.0 px NOT MET ->     3.0 px NOT MET | px of the opening before and after, cut from x 300: [16000, 15976] -> [13939, 13915]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301090 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301090 px in its largest piece
+
+the trial: /dev/shm/vh/work2/772136a5/lit_f60, stills film db2d212e39 rough b1baa50302
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [15215, 15215] -> [14591, 14591]
+  film  theSkinBeforeTheLine             cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [16337, 16337] -> [15713, 15713]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [14964, 14964] -> [12903, 12903]
+  rough theSkinBeforeTheLine             cut from x 400:     1.0 px MET     ->     1.0 px MET     | cut from x 300:     1.0 px MET     ->     1.0 px MET     | px of the opening before and after, cut from x 300: [16000, 15996] -> [13939, 13935]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301078 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301078 px in its largest piece
+
+the trial: /dev/shm/vh/work2/772136a5/lit_f90, stills film db2d212e39 rough cb776ddd8d
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [15215, 15215] -> [14591, 14591]
+  film  theSkinBeforeTheLine             cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [16337, 16337] -> [15713, 15713]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:     1.0 px MET     ->     1.0 px MET     | cut from x 300:     1.0 px MET     ->     1.0 px MET     | px of the opening before and after, cut from x 300: [14964, 14954] -> [12903, 12893]
+  rough theSkinBeforeTheLine             cut from x 400:     2.0 px MET     ->     2.0 px MET     | cut from x 300:     2.0 px MET     ->     2.0 px MET     | px of the opening before and after, cut from x 300: [16000, 15975] -> [13939, 13914]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301101 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301101 px in its largest piece
+
+the trial: /dev/shm/vh/work2/0356103b/lit_fq, stills film db2d212e39 rough f782a2a0e9
+  film  allTheSkinAgainstTheMouthsParts  cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [15215, 15215] -> [14591, 14591]
+  film  theSkinBeforeTheLine             cut from x 400:     0.0 px MET     ->     0.0 px MET     | cut from x 300:     0.0 px MET     ->     0.0 px MET     | px of the opening before and after, cut from x 300: [16337, 16337] -> [15713, 15713]
+        left out, cut from x 400, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 624 px {"tongue": 624}, box [659, 557, 736, 689]; the skin's flat grey [208, 191, 191], 305147 px in its largest piece
+  rough allTheSkinAgainstTheMouthsParts  cut from x 400:     1.0 px MET     ->     1.0 px MET     | cut from x 300:     1.0 px MET     ->     1.0 px MET     | px of the opening before and after, cut from x 300: [14964, 14953] -> [12903, 12892]
+  rough theSkinBeforeTheLine             cut from x 400:     2.0 px MET     ->     2.0 px MET     | cut from x 300:     2.0 px MET     ->     2.0 px MET     | px of the opening before and after, cut from x 300: [16000, 15970] -> [13939, 13909]
+        left out, cut from x 400, theStillOfThePairBefore: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 400, theTrialsStill: 892 px {"tongue": 892}, box [400, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301102 px in its largest piece
+        left out, cut from x 300, theStillOfThePairBefore: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301077 px in its largest piece
+        left out, cut from x 300, theTrialsStill: 2061 px {"tongue": 2061}, box [326, 560, 732, 689]; the skin's flat grey [208, 191, 191], 301102 px in its largest piece
+
+ROWS WHOSE STATE DIFFERS BETWEEN BEFORE AND AFTER THE MEND UNDER THE SAME CUT: 0

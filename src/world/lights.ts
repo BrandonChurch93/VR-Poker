@@ -265,8 +265,9 @@ export const EYE_SPEC_KNEE = 3.60;
  * scales with `now.lamp` and drops to 0 when the lamp is out.
  */
 export const VINCE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.28, 0.29, 0.30];
-/** B4915 (2): rough-only sclera fill over be5066512 minimizing worse eye vs w72c pin (rough row stays NOT MET by name). */
-export const VINCE_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.331, 0.29, 0.32];
+/** B4915 (2) / B5135 (3): rough-only per-eyeball sclera fill on Vince's clay_eye keeping R/B within 0.03 of base at both eyes (eyeball_R = viewer L, eyeball_L = viewer R). */
+export const VINCE_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.355, 0.305, 0.340];
+export const VINCE_EYE_SCLERA_FILL_ROUGH_R: readonly [number, number, number] = [0.310, 0.295, 0.315];
 /** B2808 / B2846 (1): Vince uses neutral ivory lamp-scaled sclera fill + sphere/local-up upper-lid shade + diffuse ceiling with no flat-orange target. */
 export const VINCE_EYE_SCLERA_TARGET: readonly [number, number, number] | null = null;
 /** B2765 (3) / B2808 / B2846 (1) w72_cap (4/4): upper-lid overhang shade on Vince's eyeball sphere via smooth sphere vector `wBall` and eyeball-local `+Y`. */
@@ -575,6 +576,7 @@ export const tagBuiltEyes = (
     underVince: boolean,
     underSal: boolean,
     underDonnie: boolean,
+    isVinceRoughViewerR = false,
   ): void => {
     if (seen.has(mat)) return;
     seen.add(mat);
@@ -583,7 +585,9 @@ export const tagBuiltEyes = (
     const scleraFill =
       underVince && mat.name === "clay_eye"
         ? tier === "rough"
-          ? VINCE_EYE_SCLERA_FILL_ROUGH
+          ? isVinceRoughViewerR
+            ? VINCE_EYE_SCLERA_FILL_ROUGH_R
+            : VINCE_EYE_SCLERA_FILL_ROUGH
           : VINCE_EYE_SCLERA_FILL
         : underSal && mat.name === "clay_eye_atlas"
           ? SAL_EYE_SCLERA_FILL_ROUGH
@@ -667,12 +671,19 @@ export const tagBuiltEyes = (
     underVince: boolean,
     underSal: boolean,
     underDonnie: boolean,
+    isVinceRoughViewerR = false,
   ): void => {
     if (!mesh.isMesh || !mesh.material) return;
     if (Array.isArray(mesh.material)) {
-      for (const m of mesh.material) tagOne(m, bias, underVince, underSal, underDonnie);
+      if (isVinceRoughViewerR) {
+        mesh.material = mesh.material.map((m) => (m.name === "clay_eye" ? m.clone() : m));
+      }
+      for (const m of mesh.material) tagOne(m, bias, underVince, underSal, underDonnie, isVinceRoughViewerR);
     } else {
-      tagOne(mesh.material, bias, underVince, underSal, underDonnie);
+      if (isVinceRoughViewerR && mesh.material.name === "clay_eye") {
+        mesh.material = mesh.material.clone();
+      }
+      tagOne(mesh.material, bias, underVince, underSal, underDonnie, isVinceRoughViewerR);
     }
   };
   root.traverse((obj) => {
@@ -680,6 +691,7 @@ export const tagBuiltEyes = (
     const underSal = isUnder(obj, "sal.built");
     const underVince = isUnder(obj, "vince.built");
     const underDonnie = isUnder(obj, "donnie.built");
+    const isVinceRoughViewerR = underVince && tier === "rough" && obj.name.startsWith("eyeball_L");
     const bias: readonly [number, number] = underSal
       ? (cfg.biasByMan?.sal ?? cfg.salBias)
       : underVince
@@ -688,10 +700,12 @@ export const tagBuiltEyes = (
           ? (cfg.biasByMan?.donnie ?? cfg.salBias)
           : cfg.salBias;
     if ((obj as THREE.Mesh).isMesh) {
-      tagMesh(obj as THREE.Mesh, bias, underVince, underSal, underDonnie);
+      tagMesh(obj as THREE.Mesh, bias, underVince, underSal, underDonnie, isVinceRoughViewerR);
     } else {
       obj.traverse((child) => {
-        if ((child as THREE.Mesh).isMesh) tagMesh(child as THREE.Mesh, bias, underVince, underSal, underDonnie);
+        if ((child as THREE.Mesh).isMesh) {
+          tagMesh(child as THREE.Mesh, bias, underVince, underSal, underDonnie, isVinceRoughViewerR);
+        }
       });
     }
   });
@@ -702,6 +716,8 @@ export interface LightsNow extends GroupLevels {
   /** The bulb and the point it hangs from, in room space, now. */
   bulb: readonly [number, number, number];
   pivot: readonly [number, number, number];
+  /** Struck flare tip and level (0..1) from `flareLight`, or null when unlit (B4894 (4)(b)). */
+  flare?: { tip: readonly [number, number, number]; level: number } | null;
 }
 export interface SeatLights {
   top: THREE.SpotLight;
@@ -715,6 +731,8 @@ export interface WorldLights {
   /** Per-seat non-shadow men's light rig (steep overhead crown `top` + back-set chest/chin `fill`). */
   men: Record<SeatName, SeatLights>;
   neon: THREE.PointLight;
+  /** Struck shop flare red PointLight (0xff3418, reach 6 m, strength 1.6 * level; B4894 (4)(b)). */
+  flare: THREE.PointLight;
   /** Shared catchlight uniforms updated by `set()` (B532; zero extra lights or draws). */
   eyePoint: EyePointUniforms;
   set(now: LightsNow, frame: FrameInfo): void;
@@ -944,6 +962,8 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const neon = new THREE.PointLight(new THREE.Color(g.neon.colour), 0, g.neon.reachM, 2);
   neon.name = "world.light.neon";
   neon.position.set(neonAt[0], neonAt[1], neonAt[2]);
+  const flare = new THREE.PointLight(0xff3418, 0, 6, 2);
+  flare.name = "world.light.flare";
   const fill = new THREE.HemisphereLight(new THREE.Color(g.fill.sky), new THREE.Color(g.fill.ground), 0);
   fill.name = "world.light.fill";
   const bounce = new THREE.HemisphereLight(new THREE.Color(g.lamp.bounce.sky), new THREE.Color(g.lamp.bounce.ground), 0);
@@ -1060,6 +1080,14 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       : g.neon.reachM;
     neon.distance = THREE.MathUtils.lerp(g.neon.reachM, neonReachLit, Math.min(1, Math.max(0, now.lamp)));
     neon.intensity = live.neon;
+    if (now.flare && now.flare.level > 0) {
+      flare.position.set(now.flare.tip[0], now.flare.tip[1], now.flare.tip[2]);
+      flare.intensity = 1.6 * now.flare.level;
+      if (flare.parent !== group) group.add(flare);
+    } else {
+      flare.intensity = 0;
+      if (flare.parent === group) group.remove(flare);
+    }
     fill.intensity = live.fill;
     bounce.intensity = live.bounce;
     const eyeCfg = eyesPointConfig();
@@ -1784,5 +1812,5 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     }
     heldCardScanCalls++;
   };
-  return { group, lamp, wide, men, neon, eyePoint, set };
+  return { group, lamp, wide, men, neon, flare, eyePoint, set };
 };

@@ -644,6 +644,11 @@ export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy:
   let sz = 0;
   let round = false;
   let side = 0;
+  // It is where it was put on the tick before, away from where it sits by the hand: on its way round (`lagging`,
+  // `roundWent` 1), or kept out and no more (`kept`).
+  const there = lead !== undefined && lead.data.roundX === FAN_WAS[0] && lead.data.roundZ === FAN_WAS[2];
+  const lagging = there && lead.data.roundWent === 1;
+  const kept = there && !lagging;
   for (let pass = 0; pass < 2; pass++) {
     for (let k = 0; k < tries; k++) {
       let most = 0;
@@ -674,15 +679,27 @@ export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy:
     }
     if (pass > 0 || !lead || heads === undefined) break;
     const d = lead.data;
-    const lagging = d.roundX === FAN_WAS[0] && d.roundZ === FAN_WAS[2];
-    const ran = lagging ? HELD_ROUND.gain * hyp3(hold.p[0] - Number(d.roundHx), hold.p[1] - Number(d.roundHy), hold.p[2] - Number(d.roundHz)) : 0;
+    // THE PACE IS THE HAND'S OWN, NOT THAT OF ITS WAY ROUND HIS HEAD (the lead's B5070, Dec 9, 2026). The hand
+    // the fan is handed is itself kept out of his head and goes round it faster than the player's hand goes
+    // (30.6 to 36.6 mm a tick at a script's 19.9, tests/table.throwman, Donnie), and twice its last step was the
+    // fan's step (67.6 mm). The pace is the smaller of the hand's last step and its mean step since the fan was
+    // first away from where it sits by the hand (`roundAx`, `roundAy`, `roundAz`: where the hand had it then;
+    // `roundN`: the ticks since): the hand's way round comes back to the player's line, its mean does not run.
+    // AND KEPT OUT, IT IS NOT PUT OUT WHOLE: it stood where it was kept out, its marks went off, and the next
+    // tick put it out whole (61.5 mm). Kept out and no more, with no head and no post to go round, it goes
+    // straight on at that pace (`on`); round his head and his post it goes as it did.
+    const h = there ? hyp3(hold.p[0] - Number(d.roundHx), hold.p[1] - Number(d.roundHy), hold.p[2] - Number(d.roundHz)) : 0;
+    const mean = there && typeof d.roundN === "number" ? hyp3(hold.p[0] - Number(d.roundAx), hold.p[1] - Number(d.roundAy), hold.p[2] - Number(d.roundAz)) / (d.roundN + 1) : h;
+    const pace = HELD_ROUND.gain * (mean < h ? mean : h);
+    const ran = lagging ? pace : 0;
+    const on = kept ? (pace > HELD_ROUND.stepM ? pace : HELD_ROUND.stepM) : 0;
     FAN_OUT[0] = lead.p[0];
     FAN_OUT[1] = lead.p[1];
     FAN_OUT[2] = lead.p[2];
     FAN_AT[0] = FAN_SAT[3 * mid];
     FAN_AT[1] = FAN_SAT[3 * mid + 1];
     FAN_AT[2] = FAN_SAT[3 * mid + 2];
-    const went = heldRound(heads, FAN_WAS, FAN_OUT, CARD_LONG / 2, CARD_LONG / 2, lagging, ran > HELD_ROUND.stepM ? ran : HELD_ROUND.stepM, FAN_PARTS, FAN_AT, lagging ? Number(d.roundSide ?? 0) : 0);
+    const went = heldRound(heads, FAN_WAS, FAN_OUT, CARD_LONG / 2, CARD_LONG / 2, lagging, ran > HELD_ROUND.stepM ? ran : HELD_ROUND.stepM, FAN_PARTS, FAN_AT, lagging ? Number(d.roundSide ?? 0) : 0, on);
     if (went === 0) break;
     side = went === 2 ? 1 : went === 3 ? -1 : 0;
     round = true;
@@ -692,7 +709,16 @@ export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy:
   }
   if (lead) {
     const d = lead.data;
-    if (round) {
+    // The marks hold while the fan is away from where it sits by the hand: on its way round, or kept out.
+    if (round || sx !== 0 || sy !== 0 || sz !== 0) {
+      if (there && typeof d.roundN === "number") d.roundN = d.roundN + 1;
+      else {
+        d.roundN = 0;
+        d.roundAx = hold.p[0];
+        d.roundAy = hold.p[1];
+        d.roundAz = hold.p[2];
+      }
+      d.roundWent = round ? 1 : 0;
       d.roundSide = side;
       d.roundX = lead.p[0];
       d.roundZ = lead.p[2];
@@ -706,6 +732,11 @@ export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy:
       delete d.roundHx;
       delete d.roundHy;
       delete d.roundHz;
+      delete d.roundWent;
+      delete d.roundN;
+      delete d.roundAx;
+      delete d.roundAy;
+      delete d.roundAz;
     }
   }
   return cards;

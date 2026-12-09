@@ -55,6 +55,9 @@ export interface BakedLight {
   /** The bulb and the neon's tube in room space. */
   uBulb: { value: THREE.Vector3 };
   uTube: { value: THREE.Vector3 };
+  uFlarePos: { value: THREE.Vector3 };
+  uFlareColour: { value: THREE.Color };
+  uFlareLevel: { value: number };
   uRelight: { value: THREE.Vector3 };
   flagged: { value: number };
   uFlagColour: { value: THREE.Color };
@@ -72,6 +75,9 @@ export const bakedLight = (map: THREE.Texture | null, tops: readonly [number, nu
     neonLevel: { value: 1 },
     uBulb: { value: new THREE.Vector3() },
     uTube: { value: new THREE.Vector3() },
+    uFlarePos: { value: new THREE.Vector3() },
+    uFlareColour: { value: new THREE.Color(0xff3418) },
+    uFlareLevel: { value: 0 },
     uRelight: { value: new THREE.Vector3(look.bake.relight, look.bake.relightSoft, look.bake.shine) },
     flagged: { value: 0 },
     uFlagColour: { value: new THREE.Color(STAND_IN_COLOUR) },
@@ -119,6 +125,9 @@ uniform float lampLevel;
 uniform float neonLevel;
 uniform vec3 uBulb;
 uniform vec3 uTube;
+uniform vec3 uFlarePos;
+uniform vec3 uFlareColour;
+uniform float uFlareLevel;
 uniform vec3 uRelight;
 #endif
 // The stand-in flag: in the \`standins\` view a flagged material is the one stand-in colour, baked or not.
@@ -204,12 +213,24 @@ const BAKED_LIGHTS = /* glsl */ `
     vec3 fromLamp = uLampColour * (lampLevel * uGain.x * value.r * shade);
     vec3 fromNeon = uNeonColour * (neonLevel * uGain.y * value.g);
     vec3 sum = fromLamp * turn + fromNeon + uFillColour * (uGain.z * value.b);
-    reflectedLight.indirectDiffuse = sum * material.diffuseColor;
-    // The shine: tighter and stronger the smoother the surface.
     float tight = 2.0 / max(material.roughness * material.roughness * material.roughness * material.roughness, 0.002);
     float shineLamp = pow(max(dot(normal, normalize(toBulb + toEye)), 0.0), tight);
     float shineNeon = pow(max(dot(normal, normalize(toTube + toEye)), 0.0), tight);
-    reflectedLight.directSpecular = material.specularColor * uRelight.z * (tight * 0.04) * (fromLamp * shineLamp + fromNeon * shineNeon);
+    vec3 specSum = fromLamp * shineLamp + fromNeon * shineNeon;
+    if (uFlareLevel > 0.0) {
+      vec3 toFlareW = uFlarePos - wRoom;
+      float dF = length(toFlareW);
+      float attenF = pow(clamp(1.0 - pow(dF / 6.0, 4.0), 0.0, 1.0), 2.0) / (dF * dF + 1.0);
+      vec3 toFlareV = normalize((viewMatrix * vec4(uFlarePos, 1.0)).xyz + vViewPosition);
+      float ndlF = max(dot(normal, toFlareV), 0.0);
+      vec3 fromFlare = uFlareColour * (uFlareLevel * attenF * ndlF);
+      sum += fromFlare;
+      float shineFlare = pow(max(dot(normal, normalize(toFlareV + toEye)), 0.0), tight);
+      specSum += fromFlare * shineFlare;
+    }
+    reflectedLight.indirectDiffuse = sum * material.diffuseColor;
+    // The shine: tighter and stronger the smoother the surface.
+    reflectedLight.directSpecular = material.specularColor * uRelight.z * (tight * 0.04) * specSum;
     if (flagged > 0.5) {
       reflectedLight.directSpecular = vec3(0.0);
       reflectedLight.indirectDiffuse = uFlagColour;

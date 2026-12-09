@@ -39,3 +39,18 @@ lowestEdgeOfTheLipsSkinAlone true, theLinesEdgesTooBetweenAcrossM [-0.015, -0.00
 - A HASH IS NEVER TYPED. Take it from `git rev-parse` into the command and into the mail. (A typed "5c7a3ad2ddb0"
   went into one pin file's making and one mail before it was caught; neither was committed.)
 - `corner_print.py`: the opening's corner on one laugh still by triangle and texel (prints at 1eee30c4).
+
+## M6 of the paint trial's bars (9 Dec, lead's B4998 (2))
+M6's wording is held by neither the lead nor me: the bars went out in a mail, not in a file, and neither of us can read
+that mail back. M6 is UNKNOWN: marked neither MET nor NOT MET. From it the rule above: a trial's bars are a file
+committed beside its tool before the make.
+
+## The readers' cut (9 Dec, lead's B4975 (1))
+upper_lip_row.py's K["cut"] and outline_px.py's CUT begin at x 300 since ca8d1c7a (x 400 before). Rows read before that
+commit read 305 (film) and 301 (rough) columns of an opening that is 356 and 343 columns wide. With the whole opening
+the opening's height at the middle over its width reads 0.202 (film) and 0.222 (rough) on pair x's stills against the
+bar 0.23 to 0.29: that row stood MET on the old cut and is NOT MET on the new one. scratch/chin_normals_ease.py keeps
+its own cut from x 400 (a making, not a reading). In the wider cut stand more px that are not the head's and pass the
+lower row's colour test (on rough 1,120 px at x 329 to 408, y 646 to 689, colour about (216, 172, 126); in the old cut
+718 px at x 659 to 728 and 122 px at x 400 to 408 stood already): the row tools read the one piece that holds the upper
+row and leave them out; outline_px.py does not, and one such px at (398, 664) on film read 147.85 px in one sample.

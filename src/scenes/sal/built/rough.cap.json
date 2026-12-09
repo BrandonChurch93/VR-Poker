@@ -2,8 +2,8 @@
  "about": "Made by `npm run sal:capdepth` (src/scenes/sal/built/cap.tool.ts) from the rough head and the rough body of the tree. Do not edit by hand. After any change of public/assets/men/sal-head.rough.glb run `npm run sal:cap` and commit this file, the rough body and rough.cloth.json with the head.",
  "head": {
   "file": "public/assets/men/sal-head.rough.glb",
-  "sha256": "a25104b6fcfe7a826bdc047ff6287a7fc4734a2a17c868cae6f0a95b5677bf8e",
-  "blob": "c647356eb05e7aeacd1eef87b5ed178d8dba9237"
+  "sha256": "b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54",
+  "blob": "f7e0655d1d6983b9ea745dc621edba57651bef6f"
  },
  "body": {
   "file": "public/assets/men/sal-body.rough.glb",
@@ -13,7 +13,7 @@
   "stoodM": 1.045
  },
  "bar": {
-  "raysMost": 2,
+  "raysMost": 0,
   "ticks": [
    0,
    58,
@@ -22,7 +22,7 @@
   "deepestMm": 40,
   "deepestSaid": "the deepest kind the readers were shown on sheet c9 (B2909 (1)(b))"
  },
- "depthMm": 34,
+ "depthMm": 36,
  "taken": [
   4
  ],
