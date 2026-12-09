@@ -1,0 +1,10 @@
+audio/voice/source/F1.15.take1.wav, 0.03 to 1.69 s of the take (1.660 s)
+  as written [noteSeconds 0.12, withinSemitones 0.5, slide 3 st/s, break 0.08 s, stray 3]: 2 notes, under 3: 117 Hz 0.11 to 0.28 s (slide -0.5); 166 Hz 0.46 to 0.59 s (slide 0.4)
+  a note of 0.08 s or more (0.12 as written) [noteSeconds 0.08, withinSemitones 0.5, slide 3 st/s, break 0.08 s, stray 3]: 3 notes: 117 Hz 0.11 to 0.28 s (slide -0.5); 166 Hz 0.46 to 0.59 s (slide 0.4); 125 Hz 0.84 to 0.94 s (slide -0.1)
+  held within 1 semitone (0.5 as written) [noteSeconds 0.12, withinSemitones 1, slide 3 st/s, break 0.08 s, stray 3]: 2 notes, under 3: 117 Hz 0.07 to 0.37 s (slide -0.5); 123 Hz 0.84 to 1.12 s (slide -1.4)
+  both: 0.08 s and 1 semitone [noteSeconds 0.08, withinSemitones 1, slide 3 st/s, break 0.08 s, stray 3]: 2 notes, under 3: 117 Hz 0.07 to 0.37 s (slide -0.5); 123 Hz 0.84 to 1.12 s (slide -1.4)
+audio/voice/source/F1.15.take1.remake.wav, 0.05 to 1.52 s of the take (1.470 s)
+  as written [noteSeconds 0.12, withinSemitones 0.5, slide 3 st/s, break 0.08 s, stray 3]: 0 notes, under 3: none
+  a note of 0.08 s or more (0.12 as written) [noteSeconds 0.08, withinSemitones 0.5, slide 3 st/s, break 0.08 s, stray 3]: 0 notes, under 3: none
+  held within 1 semitone (0.5 as written) [noteSeconds 0.12, withinSemitones 1, slide 3 st/s, break 0.08 s, stray 3]: 0 notes, under 3: none
+  both: 0.08 s and 1 semitone [noteSeconds 0.08, withinSemitones 1, slide 3 st/s, break 0.08 s, stray 3]: 0 notes, under 3: none
