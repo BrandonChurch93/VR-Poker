@@ -1,0 +1,54 @@
+{
+ "trial": "d1",
+ "ruling": "B4698",
+ "writtenBeforeTheFirstDraw": true,
+ "landed": false,
+ "what": "ONE trial of the second builder's design, rough alone, the picture-right mouth corner alone, taking the cause's three parts together: (a) the strips: trial c1's rest places (the narrow strips' points moved into the skin); (b) the point normals: the rest normals of the skin points within 10 mm of the corner (eased out to 13 mm) made again from the moved skin, and the normals of triangles whose points stand over 30 deg apart eased toward their neighbours' mean; (c) last, the skin's normal map eased toward flat on the texels of the corner's triangles. No triangle added or taken out, no shape's row written, film untouched, no named file changes. A trial by name on its own branch; nothing lands before a sheet, two readers and the lead's word.",
+ "draws": "at most six; a draw = one still of a state of the trial drawn by the page (gl, 26.3, seat)",
+ "bars": [
+  {
+   "bar": "(1) the pale line row at the carried hold, on both tiers",
+   "reader": "thin_pale_line_px_by_part.py on the trace of the fitted trial (gl, 26.3), box 858,530,893,558",
+   "atMost": 4,
+   "standingRough": 15,
+   "standingIsRed": true,
+   "standingFilm": 4,
+   "note": "film is untouched by the trial; its standing 4 stands"
+  },
+  {
+   "bar": "(2) the pale line row at the closed smile no worse than standing",
+   "reader": "the same reader, box 850,508,890,545",
+   "atMost": 45,
+   "standingRough": 45
+  },
+  {
+   "bar": "(3) folds 0",
+   "reader": "narrow_strips_shape_at_a_place.py on the trial's raw file, right corner within 10 mm: narrow strips with a normal off folded over 60 deg from a wider neighbour",
+   "atMost": 0,
+   "standingRough": 5,
+   "standingIsRed": true
+  },
+  {
+   "bar": "(4) no row that passes today red",
+   "reader": "gate_on_trial.sh on the fitted trial and suite_rows.py: the rows that pass on the standing pair (190 of 362 in the suite's last read) pass on the trial",
+   "atMost": 0
+  },
+  {
+   "bar": "(5) the most any point moves, stated",
+   "reader": "the build's own report, mm",
+   "mine": "no point moved over 1.0 mm (the lips at rest within 1 mm); c1's places moved 0.915 mm at most"
+  },
+  {
+   "bar": "(6) the file's bytes",
+   "reader": "the raw trial's bytes within rough's bar, said",
+   "atMost": 10000000
+  },
+  {
+   "bar": "(7) the corner alone",
+   "reader": "the build's own report: point rows written beyond 13 mm of the right corner 0; normal map texels changed that are drawn by a skin triangle beyond 13 mm, stated",
+   "mine": true
+  }
+ ],
+ "ifMet": "one blind sheet by lot (standing against the trial, a copy of F3 at the left, both tiers, close and from the seat, one null row) to the clerk, the key to the lead alone",
+ "ifAfterSixDrawsTheLineIsOver4": "the row stays red by name; the trial stays on its branch under its name; nothing is landed or named; the next item of the list is taken up"
+}
