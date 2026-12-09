@@ -1,0 +1,375 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lining_px_light_and_dark_in_a_box.py",
+ "trace": {
+  "file": "k60.tr.film.saw_at_the_corner.json",
+  "sha256": "c1f4523dc556283157b8e9f943052a1b908de40b02ace77a06e7461f85eca7ca"
+ },
+ "still": {
+  "file": "k60F.film.hold.png",
+  "sha256": "da68f724c88f40d6be78db2051564ff186eab6f028d3cf2bf948e91a30dc8f75"
+ },
+ "head": {
+  "file": "w7.n.film.glb",
+  "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+  "tier": "film"
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "shapesLaid": {
+  "mouthSmileLeft": 0.75,
+  "mouthSmileRight": 0.75,
+  "cheekSquintLeft": 0.5,
+  "cheekSquintRight": 0.5,
+  "mouthLowerDownLeft": 0.4,
+  "mouthLowerDownRight": 0.4,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36,
+  "jawOpen": 0.6,
+  "mouthUpperUpLeft": 0.22,
+  "mouthUpperUpRight": 0.22,
+  "eyeBlinkLeft": 0.0101,
+  "eyeLookDownLeft": 0.057,
+  "eyeLookOutLeft": 0.4317,
+  "eyeBlinkRight": 0.0101,
+  "eyeLookDownRight": 0.057,
+  "eyeLookInRight": 0.5954
+ },
+ "box": [
+  722,
+  532,
+  757,
+  552
+ ],
+ "darkIsLumUnder": 100.0,
+ "pxByKind": {
+  "the skin's front": 216,
+  "the mouth's piece laid by the join's fit, part 5": 304,
+  "the upper teeth": 180
+ },
+ "skinsFrontPxWithALiningWithinMmBehind": {
+  "mm": 0.5,
+  "px": 10
+ },
+ "liningTriangleRows": {
+  "22013": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 105,
+   "underDarkAsLit": 105,
+   "notUnderDarkAsLit": 0,
+   "restYMm": [
+    -90.8,
+    -96.3,
+    -90.8
+   ],
+   "changesAlongTheRows": 0,
+   "changesAt": [],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
+  "22010": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 61,
+   "underDarkAsLit": 60,
+   "notUnderDarkAsLit": 1,
+   "restYMm": [
+    -82.2,
+    -90.8,
+    -90.8
+   ],
+   "changesAlongTheRows": 1,
+   "changesAt": [
+    [
+     743,
+     542
+    ]
+   ],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
+  "22012": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 24,
+   "underDarkAsLit": 23,
+   "notUnderDarkAsLit": 1,
+   "restYMm": [
+    -90.8,
+    -98.7,
+    -96.3
+   ],
+   "changesAlongTheRows": 1,
+   "changesAt": [
+    [
+     737,
+     550
+    ]
+   ],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
+  "22011": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 19,
+   "underDarkAsLit": 19,
+   "notUnderDarkAsLit": 0,
+   "restYMm": [
+    -82.2,
+    -90.8,
+    -85.2
+   ],
+   "changesAlongTheRows": 0,
+   "changesAt": [],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
+  "22270": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 18,
+   "underDarkAsLit": 18,
+   "notUnderDarkAsLit": 0,
+   "restYMm": [
+    -91.6,
+    -92.1,
+    -91.2
+   ],
+   "changesAlongTheRows": 0,
+   "changesAt": [],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
+  "22106": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 15,
+   "underDarkAsLit": 13,
+   "notUnderDarkAsLit": 2,
+   "restYMm": [
+    -85.2,
+    -90.8,
+    -90.8
+   ],
+   "changesAlongTheRows": 2,
+   "changesAt": [
+    [
+     755,
+     547
+    ],
+    [
+     756,
+     548
+    ]
+   ],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
+  "22109": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 15,
+   "underDarkAsLit": 15,
+   "notUnderDarkAsLit": 0,
+   "restYMm": [
+    -90.8,
+    -94.5,
+    -90.8
+   ],
+   "changesAlongTheRows": 0,
+   "changesAt": [],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
+  "22108": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 14,
+   "underDarkAsLit": 14,
+   "notUnderDarkAsLit": 0,
+   "restYMm": [
+    -90.8,
+    -96.3,
+    -94.5
+   ],
+   "changesAlongTheRows": 0,
+   "changesAt": [],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
+  "22265": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 12,
+   "underDarkAsLit": 12,
+   "notUnderDarkAsLit": 0,
+   "restYMm": [
+    -91.2,
+    -91.2,
+    -90.0
+   ],
+   "changesAlongTheRows": 0,
+   "changesAt": [],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
+  "22268": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 7,
+   "underDarkAsLit": 7,
+   "notUnderDarkAsLit": 0,
+   "restYMm": [
+    -91.3,
+    -91.8,
+    -91.2
+   ],
+   "changesAlongTheRows": 0,
+   "changesAt": [],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
+  "22266": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 4,
+   "underDarkAsLit": 4,
+   "notUnderDarkAsLit": 0,
+   "restYMm": [
+    -91.2,
+    -91.3,
+    -91.2
+   ],
+   "changesAlongTheRows": 0,
+   "changesAt": [],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
+  "22274": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 3,
+   "underDarkAsLit": 2,
+   "notUnderDarkAsLit": 1,
+   "restYMm": [
+    -90.6,
+    -94.5,
+    -92.1
+   ],
+   "changesAlongTheRows": 0,
+   "changesAt": [],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
+  "22264": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 2,
+   "underDarkAsLit": 2,
+   "notUnderDarkAsLit": 0,
+   "restYMm": [
+    -91.0,
+    -91.2,
+    -90.0
+   ],
+   "changesAlongTheRows": 0,
+   "changesAt": [],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
+  "22272": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 2,
+   "underDarkAsLit": 2,
+   "notUnderDarkAsLit": 0,
+   "restYMm": [
+    -91.4,
+    -90.7,
+    -92.1
+   ],
+   "changesAlongTheRows": 0,
+   "changesAt": [],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
+  "22262": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 1,
+   "underDarkAsLit": 1,
+   "notUnderDarkAsLit": 0,
+   "restYMm": [
+    -90.7,
+    -90.4,
+    -90.0
+   ],
+   "changesAlongTheRows": 0,
+   "changesAt": [],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
+  "22261": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 1,
+   "underDarkAsLit": 1,
+   "notUnderDarkAsLit": 0,
+   "restYMm": [
+    -90.7,
+    -90.0,
+    -86.8
+   ],
+   "changesAlongTheRows": 0,
+   "changesAt": [],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
+  "22273": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 1,
+   "underDarkAsLit": 1,
+   "notUnderDarkAsLit": 0,
+   "restYMm": [
+    -90.7,
+    -90.6,
+    -92.1
+   ],
+   "changesAlongTheRows": 0,
+   "changesAt": [],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  }
+ }
+}
