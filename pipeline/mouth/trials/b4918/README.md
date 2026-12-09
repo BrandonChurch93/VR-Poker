@@ -29,3 +29,15 @@ each tier; the 3 head rows are Sal's (b2814 film R archPx, rough level, rough se
 
 Found before the run: the gate's tree held a scratch `src/faces/head.ts` left for the draws; the first start was stopped after 20 s, each commit's own
 head.ts is laid (blob c577502a, `j0.lay`, `j1.lay`), and the draws' tree was laid back after (`back.lay`).
+
+## The trace of row 2 (no mend, no draw): why the push of 6 mm counts 0 on VT82
+
+`floorunder.py` -> `floorunder.txt`, read from the files alone at rest, my own reader with one ray straight down (the row's own counter also asks two
+tilted rays and poses the rest face). MEASURED. The counter's soft surface is the skin and `mouth_interior`; `gums` is not in it.
+- Pair x, unfitted: the head's own floor (`mouth_interior`) lies within 6 mm straight under 112 of 1,263 lower-teeth points on film (least 0.15 mm) and
+  46 of 441 on rough; pushed 6 mm down, 112 and 47 points stand with an odd count of soft triangles under them.
+- VT82: the piece's `mouth_interior` lies at least 7.92 mm straight under every lower-teeth point on film (median 24.68 mm) and 8.46 mm on rough (median
+  24.13); within 6 mm: 0 and 0. What lies within 6 mm under them is the piece's lower gum (`gums`: 165 of 804 points on film, 53 of 154 on rough).
+  Pushed 6 mm: 0 and 0 points odd. Pushed 12 mm: 54 and 13. Pushed 20 mm: 280 and 49.
+So on VT82 the row's 6 mm push ends in the lower gum, which the counter does not count, above the hollow's floor; the same counter reads points through at
+12 mm. Whether the row's 6 mm or the counter's soft parts are to be re-asked of a fitted piece is the row's owner's and the lead's; nothing was changed.

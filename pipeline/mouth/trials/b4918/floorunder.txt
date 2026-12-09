@@ -1,0 +1,56 @@
+pair x, unfitted, film: points 28273, triangles 50600, partNumbers {'skin': 0, 'teeth_upper': 1, 'teeth_lower': 2, 'tongue': 3, 'gums': 4, 'mouth_interior': 5, 'hair': 6, 'brow': 7}
+   lower-teeth points, one a place: 1263; their y -141.08 to -106.99 mm
+   pushed 0 mm down: lower-teeth points with an ODD count of soft triangles straight under them 0, even 1263 (of them with none under 0)
+   pushed 6 mm down: lower-teeth points with an ODD count of soft triangles straight under them 112, even 1151 (of them with none under 0)
+   pushed 12 mm down: lower-teeth points with an ODD count of soft triangles straight under them 321, even 942 (of them with none under 0)
+   pushed 20 mm down: lower-teeth points with an ODD count of soft triangles straight under them 635, even 628 (of them with none under 0)
+   straight down to the first triangle of part 0 (skin, 27739 triangles): 1263 of 1263 points meet one; the way: least 16.96, median 53.55, greatest 74.06 mm; within 6 mm: 0
+   straight down to the first triangle of part 1 (teeth_upper, 2462 triangles): 0 of 1263 points meet one
+   straight down to the first triangle of part 2 (teeth_lower, 2462 triangles): 479 of 1263 points meet one; the way: least 0.00, median 5.70, greatest 25.66 mm; within 6 mm: 244
+   straight down to the first triangle of part 3 (tongue, 457 triangles): 149 of 1263 points meet one; the way: least 0.01, median 2.87, greatest 11.59 mm; within 6 mm: 121
+   straight down to the first triangle of part 4 (gums, 2118 triangles): 300 of 1263 points meet one; the way: least 0.25, median 15.45, greatest 29.51 mm; within 6 mm: 48
+   straight down to the first triangle of part 5 (mouth_interior, 4104 triangles): 1263 of 1263 points meet one; the way: least 0.15, median 19.87, greatest 31.20 mm; within 6 mm: 112
+   straight down to the first triangle of part 6 (hair, 10906 triangles): 0 of 1263 points meet one
+   straight down to the first triangle of part 7 (brow, 352 triangles): 0 of 1263 points meet one
+VT82 film: points 24524, triangles 43171, partNumbers {'skin': 0, 'teeth_upper': 1, 'teeth_lower': 2, 'tongue': 3, 'gums': 4, 'mouth_interior': 5, 'hair': 6, 'brow': 7}
+   lower-teeth points, one a place: 804; their y -137.55 to -108.99 mm
+   pushed 0 mm down: lower-teeth points with an ODD count of soft triangles straight under them 0, even 804 (of them with none under 0)
+   pushed 6 mm down: lower-teeth points with an ODD count of soft triangles straight under them 0, even 804 (of them with none under 0)
+   pushed 12 mm down: lower-teeth points with an ODD count of soft triangles straight under them 54, even 750 (of them with none under 0)
+   pushed 20 mm down: lower-teeth points with an ODD count of soft triangles straight under them 280, even 524 (of them with none under 0)
+   straight down to the first triangle of part 0 (skin, 27679 triangles): 804 of 804 points meet one; the way: least 36.36, median 56.63, greatest 71.97 mm; within 6 mm: 0
+   straight down to the first triangle of part 1 (teeth_upper, 1452 triangles): 0 of 804 points meet one
+   straight down to the first triangle of part 2 (teeth_lower, 1452 triangles): 262 of 804 points meet one; the way: least 0.20, median 10.07, greatest 18.90 mm; within 6 mm: 60
+   straight down to the first triangle of part 3 (tongue, 240 triangles): 0 of 804 points meet one
+   straight down to the first triangle of part 4 (gums, 536 triangles): 351 of 804 points meet one; the way: least 0.01, median 6.78, greatest 14.33 mm; within 6 mm: 165
+   straight down to the first triangle of part 5 (mouth_interior, 554 triangles): 804 of 804 points meet one; the way: least 7.92, median 24.68, greatest 35.84 mm; within 6 mm: 0
+   straight down to the first triangle of part 6 (hair, 10906 triangles): 0 of 804 points meet one
+   straight down to the first triangle of part 7 (brow, 352 triangles): 0 of 804 points meet one
+pair x, unfitted, rough: points 7439, triangles 12646, partNumbers {'skin': 0, 'teeth_upper': 1, 'teeth_lower': 2, 'tongue': 3, 'gums': 4, 'mouth_interior': 5, 'hair': 6, 'brow': 7}
+   lower-teeth points, one a place: 441; their y -141.36 to -107.56 mm
+   pushed 0 mm down: lower-teeth points with an ODD count of soft triangles straight under them 1, even 440 (of them with none under 0)
+   pushed 6 mm down: lower-teeth points with an ODD count of soft triangles straight under them 47, even 394 (of them with none under 0)
+   pushed 12 mm down: lower-teeth points with an ODD count of soft triangles straight under them 100, even 341 (of them with none under 0)
+   pushed 20 mm down: lower-teeth points with an ODD count of soft triangles straight under them 230, even 211 (of them with none under 0)
+   straight down to the first triangle of part 0 (skin, 6984 triangles): 441 of 441 points meet one; the way: least 21.10, median 54.53, greatest 73.27 mm; within 6 mm: 0
+   straight down to the first triangle of part 1 (teeth_upper, 818 triangles): 0 of 441 points meet one
+   straight down to the first triangle of part 2 (teeth_lower, 818 triangles): 143 of 441 points meet one; the way: least 0.03, median 6.11, greatest 25.80 mm; within 6 mm: 71
+   straight down to the first triangle of part 3 (tongue, 110 triangles): 52 of 441 points meet one; the way: least 0.20, median 3.69, greatest 15.71 mm; within 6 mm: 38
+   straight down to the first triangle of part 4 (gums, 578 triangles): 96 of 441 points meet one; the way: least 0.95, median 15.19, greatest 29.21 mm; within 6 mm: 16
+   straight down to the first triangle of part 5 (mouth_interior, 839 triangles): 440 of 441 points meet one; the way: least 0.12, median 19.55, greatest 29.88 mm; within 6 mm: 46
+   straight down to the first triangle of part 6 (hair, 2392 triangles): 0 of 441 points meet one
+   straight down to the first triangle of part 7 (brow, 107 triangles): 0 of 441 points meet one
+VT82 rough: points 6240, triangles 10302, partNumbers {'skin': 0, 'teeth_upper': 1, 'teeth_lower': 2, 'tongue': 3, 'gums': 4, 'mouth_interior': 5, 'hair': 6, 'brow': 7}
+   lower-teeth points, one a place: 154; their y -134.72 to -108.88 mm
+   pushed 0 mm down: lower-teeth points with an ODD count of soft triangles straight under them 0, even 154 (of them with none under 0)
+   pushed 6 mm down: lower-teeth points with an ODD count of soft triangles straight under them 0, even 154 (of them with none under 0)
+   pushed 12 mm down: lower-teeth points with an ODD count of soft triangles straight under them 13, even 141 (of them with none under 0)
+   pushed 20 mm down: lower-teeth points with an ODD count of soft triangles straight under them 49, even 105 (of them with none under 0)
+   straight down to the first triangle of part 0 (skin, 6955 triangles): 154 of 154 points meet one; the way: least 36.93, median 57.97, greatest 72.15 mm; within 6 mm: 0
+   straight down to the first triangle of part 1 (teeth_upper, 230 triangles): 0 of 154 points meet one
+   straight down to the first triangle of part 2 (teeth_lower, 230 triangles): 14 of 154 points meet one; the way: least 0.08, median 5.65, greatest 13.40 mm; within 6 mm: 8
+   straight down to the first triangle of part 3 (tongue, 120 triangles): 0 of 154 points meet one
+   straight down to the first triangle of part 4 (gums, 152 triangles): 103 of 154 points meet one; the way: least 0.06, median 3.59, greatest 15.22 mm; within 6 mm: 53
+   straight down to the first triangle of part 5 (mouth_interior, 116 triangles): 154 of 154 points meet one; the way: least 8.46, median 24.13, greatest 35.61 mm; within 6 mm: 0
+   straight down to the first triangle of part 6 (hair, 2392 triangles): 0 of 154 points meet one
+   straight down to the first triangle of part 7 (brow, 107 triangles): 0 of 154 points meet one
