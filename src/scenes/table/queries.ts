@@ -12,7 +12,7 @@ import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
-import { dollarsWorth, isMoney, isPastLineOf, loosenFromPile, markOnPile, moneyOf, moneySpotOf, pileTurnOf, potLoosePlace, potOf, potPlace, stacksWorth } from "./money";
+import { dollarsWorth, isMoney, isPastLineOf, loosenFromPile, loosenPushed, markOnPile, moneyOf, moneySpotOf, pileTurnOf, potLoosePlace, potOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
 import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
 import { hyp2, hyp3 } from "./hyp";
@@ -824,6 +824,8 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
     t.data.byX = now[0];
     t.data.byZ = now[2];
     if (kindOf(t.kind).tips && speed > HAND.tipPushSpeed) tipOver(things, t);
+    // A pile's stack of the pot: it and those of its pile over it are no pile's until they rest (money.ts, loosenPushed).
+    if (t.kind === "stack" && Number.isInteger(t.data.heap)) loosenPushed(things, t);
     pushed.push(t.id);
   }
   return pushed;
