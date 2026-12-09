@@ -4623,3 +4623,13 @@ READ so far on the wrist's 891dd1a4: tsc 0; tests/world.hand.skin.seat 3 of 3; t
 - On 5327b93c: unit men.siprelease + headturn + pacestep + headcost 4 files, 22 passed, 9 expected failures, 6 failed (named: pacestep 2, headcost 4); tests/table.loosesteps 1 file 1 of 1; tests/table.dealjoin 5 of 5 (82.23 s).
 - STATED by the back reader (END 7:10 PM): unit tests/men.headdrawn alone on db429760: 14 rows, 11 passed, 3 expected failures, 0 failed (878 s); the head.json row passes there. So the join's named row is off the list at db429760 (B4320 (4)).
 - Asked of the back reader 7:10 PM: unit and nights reads A to F on 5327b93c, 86510875, e2d1b74e, 6bacfcce, cacd6ae6, e46260a8.
+
+### 7:28 PM MT, Dec 8 (clock read in its own step)
+
+All MEASURED here unless marked.
+- TIP `agent/whole-game-upper` moved: 5327b93ca9e241d9cf507ed399ebc8d5f395a02b (7:26 PM, tree 93baf22d541503c1b8826becf270fb6b1be3bd34; the holds' 0089def2) then 86510875336b7169f1319bb5e82546d9d0eec1dc (7:28 PM, tree dce815d505bf950b33d9c8e9da77f1737d25b809; the wrist's 1eb5f553). Each: ff 1 link, `bash /tmp/reccheck.sh <sha>` named 15 differ 0, marks 43 (`git grep -n -E '\b(it|test)\.fails' <sha> -- 'tests/*.test.ts'` less comment lines), trailer 1.
+- On 5327b93c: tsc 0; the three each alone 82.23 / 90.37 / 73.33 s, 3 files 23 passed; red by name: tests/men.headcost 4, tests/men.pacestep 2 (1 command, 4 files: 22 passed, 9 expected failures, 6 failed). NOT READ on it: tests/world.sal.bodymask, tests/world.hand.skin.seat (read on 86510875).
+- On 86510875: tsc 0; nights tests/world.hand.skin.seat 1 file 3 of 3; browser tests/world.sal.bodymask 1 file 4 of 4. STATED by the back reader (END B 7:27 PM): nights seat + scene.sal.draw-cost 2 files 8 passed; unit scene.sal.body-wholestep + idle-start 2 files 29 passed 5 expected failures; the three 3 files 23 passed; tsc 0, build 0.
+- On 9d52b59b (light's ace54397): record tool rc 0, 0 lines moved; made files by their commands (8 min 26 s): `git status --short` 0 lines.
+- Laid on the unread line over 9d52b59b, pushed to `agent/whole-game-upper-unread-2` = b0f2ddb8d5444a3d901e489d796df8e103a6b2cb: 9c764a7e (shop's pins ff7de1cb), 23dbd649 (page's 33ed7e75), 9f13659d (table's 1ea66c8d), c54d3e26 (faces' 0e168cea), 0c9c5c51 (hands' 10f7164d), b0f2ddb8 (faces' 2d234794). On b0f2ddb8: reccheck named 15 differ 0, marks 45. All six UNREAD.
+- NOT laid: faces' 4cc3e146 (conflict in src/faces/names.ts; withdrawn by him 7:20 PM, STATED); faces' 06828cf4 (gate on a working tree; asked of the lead).
