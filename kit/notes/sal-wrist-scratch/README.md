@@ -434,3 +434,17 @@ with the idle before (the fold's share 0.978) 12.2 / 6.3; after the breath's ris
 standing glass's guard move the hand 0.0 mm. The two tiers' bones are 0.00 mm apart; the nearest drawn point is
 92.0 mm over the felt on rough and 86.0 mm on film. `glass_glb.py` reads the drawn glass out of the two
 table_props files: 85.0 mm tall and 78.0 mm across x on both; across z 76.8 mm rough, 78.0 mm film.
+
+`run_w60.sh` and `zz.vincewrist.test.ts` with `run_vw.sh` (B4857 (3), ONE trace, no code, read on a detached
+checkout of the holds' builder's e965d5e7; nothing of his changed): what makes the longest step of Vince's left
+wrist in a night, by tick. `run_w60.sh` runs tests/men.wrists60 there (6 passed, 418.37 s): Vince L's longest
+step 58.6 mm on seed 2 (tick 43388), 59.2 mm on seed 1987 (tick 29904), 59.3 mm on seed 3 (tick 81324), rough.
+`zz.vincewrist.test.ts` is copied into tests/ for a run and removed after it; `run_vw.sh` runs it once a night
+(SEED, LO, HI). MEASURED: each of the three is a going-over from idle-at-the-table.1 step 0 into
+show-his-cards.1 (the clip's share 0.200, 0.400, 0.600, 0.770, 0.910, the clip alone from step 5). The clip
+alone goes 47.8 mm on its steps 1 and 2 and 56.4 mm on 3 and 4. With this tick's turn of the look's shoulders
+and the breath's change taken off by sum, the 12 laid-out steps read 57.7 to 58.2 mm (the lay-out's aim is
+58.0 mm, WRIST_AIM_M). The look's turn of the shoulders on the same tick adds 1.2 mm for +0.58 degrees (seeds
+1987 and 3), 0.7 mm for -0.83 degrees (seed 2); the breath 0.0 to 0.1 mm. Reach none. The holds' builder's
+58.8 mm is STATED by him as read on 539bb1d7 with both joins smooth (seed 2, tick 43384); in steps on e965d5e7
+that tick reads 58.4 mm. The film tier is UNKNOWN.
