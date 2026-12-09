@@ -140,7 +140,7 @@ export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkin
   },
   vince: {
     // B4680 (m364 Lot B): drop Vince cheek redness and match copy hue/sat/R/G/R/B on both tiers.
-    grade: [0.38, 0.84, 1.11],
+    grade: [0.54, 0.76, 0.86],
     roughMin: 0.95,
     feltStrength: 0.419,
     feltStrengthFilm: 0.533,
