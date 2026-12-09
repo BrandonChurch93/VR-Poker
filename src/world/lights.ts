@@ -1323,6 +1323,8 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
             manKey === "vince" &&
             !headHasOwnMouthShade(m) &&
             Boolean(m.geometry?.getAttribute("_part"));
+          // B4915 (1): rough-only dark lid-crease red clamp over placed pair be506651 (0 film change, 0 rough change outside lid box).
+          const vinceRoughLidCreaseOn = vinceMouthOn && frame.tier === "rough";
           const skinGradeOn = !MEN_GRADE_OFF;
           const headFeltStrength =
             frame.tier === "film" && skinSpec.feltStrengthFilm !== undefined
@@ -1331,7 +1333,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
           mat.customProgramCacheKey = () =>
-            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" : ""}${manKey === "donnie" ? "|db1|dl1|dfhk1" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}${vinceMouthOn ? "|vm3" : ""}`;
+            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" : ""}${manKey === "donnie" ? "|db1|dl1|dfhk1" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}${vinceMouthOn ? "|vm3" : ""}${vinceRoughLidCreaseOn ? "|vlc1" : ""}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
@@ -1433,6 +1435,19 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
                         "  float sgMask = smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * (1.0 - sgMouthKeep);",
                       ]),
                   `  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)}), sgMask);`,
+                  ...(vinceRoughLidCreaseOn
+                    ? [
+                        "  {",
+                        "    float lcX = smoothstep(0.008, 0.014, abs(vHeadRestPos.x)) * (1.0 - smoothstep(0.054, 0.062, abs(vHeadRestPos.x)));",
+                        "    float lcY = smoothstep(-0.026, -0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.026, 0.034, vHeadRestPos.y));",
+                        "    float lcZ = smoothstep(0.010, 0.018, vHeadRestPos.z);",
+                        "    float lcDark = 1.0 - smoothstep(0.14, 0.22, sgL);",
+                        "    float lcRed = smoothstep(0.25, 0.55, (diffuseColor.r - diffuseColor.g) / max(diffuseColor.r, 0.001));",
+                        "    float lcMask = lcX * lcY * lcZ * lcDark * lcRed * (1.0 - sgMouthKeep);",
+                        "    diffuseColor.r = mix(diffuseColor.r, min(diffuseColor.r, diffuseColor.g * 1.05), lcMask);",
+                        "  }",
+                      ]
+                    : []),
                   "}",
                 ].join("\n"),
               );
