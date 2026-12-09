@@ -1,6 +1,6 @@
 {
-  "rows": 317,
-  "withFile": 557,
+  "rows": 319,
+  "withFile": 559,
   "first": [
     {
       "id": "B5.02",
@@ -3019,6 +3019,18 @@
       ]
     },
     {
+      "id": "F1.02",
+      "speaker": "Sal",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.02.ogg",
+        "public/audio/mp3/voice/F1.02.mp3"
+      ],
+      "reasons": [
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.64 s long; 1 burst of 1.23 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+      ]
+    },
+    {
       "id": "F1.03",
       "speaker": "Sal",
       "spoken": "",
@@ -3093,6 +3105,18 @@
       ],
       "reasons": [
         "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.07 s long; 1 burst of 0.76 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+      ]
+    },
+    {
+      "id": "F1.17",
+      "speaker": "Vince",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.17.ogg",
+        "public/audio/mp3/voice/F1.17.mp3"
+      ],
+      "reasons": [
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.87 s long; 1 burst of 0.27 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
       ]
     },
     {

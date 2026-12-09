@@ -104,11 +104,17 @@ describe("the rows with no word that go first (B582 (1), B591)", () => {
     // After them (the lead's mails B846 (2) and B827 (6), Dec 5, 2026): Vince's ten reaction rows, and the three cues
     // named stop-start inside their scenes, bought alone by name.
     const cuesAlone = ["B2.r01", "D2.r02", "C10.r01"];
-    // After those (the lead's mail B4173 (2), Dec 8, 2026): six rows written by the rule for a row bought alone, the two hums last.
-    const alone = ["F1.06", "F1.08", "F1.16", "F1.45", "F1.15", "F1.40"];
+    // After those (the lead's mail B4173 (2), Dec 8, 2026): the rows written by the rule for a row bought alone, the two
+    // hums last. Their ids are read from the list's own file (`aloneRule.rows`, in its order; the lead's mail B4493 (1),
+    // Dec 8, 2026: "the two rows ... read the ids from the list's file"); F1.05 stands above, as Sal's third.
+    const file = JSON.parse(readFileSync(join(root, "pipeline/sound/rest/first.json"), "utf8")) as { cuesAlone: { ids: string[]; rule: string }; aloneRule: { rows: string[] }; held: { id: string; man: string; sameSoundAs: string }[] };
+    const alone = file.aloneRule.rows.filter((id) => id !== "F1.05");
+    expect(alone.slice(0, 4)).toEqual(["F1.06", "F1.08", "F1.16", "F1.45"]);
+    expect(alone.slice(-2)).toEqual(["F1.15", "F1.40"]);
     expect(list.map((r) => r.id)).toEqual(["F1.31", "F1.32", "F1.33", "F1.34", "F1.35", "F1.03", "F1.04", "F1.05", "F1.18", "F1.19", "F1.20", "F1.22", "F1.23", "F1.24", "F1.25", "F1.26", "F1.27", "F1.29", ...cuesAlone, ...alone]);
-    expect(list.map((r) => r.man)).toEqual([...Array(5).fill("Donnie"), ...Array(3).fill("Sal"), ...Array(10).fill("Vince"), "Sal", "Sal", "Donnie", "Sal", "Sal", "Sal", "Donnie", "Sal", "Donnie"]);
-    expect((JSON.parse(readFileSync(join(root, "pipeline/sound/rest/first.json"), "utf8")) as { cuesAlone: { ids: string[]; rule: string } }).cuesAlone.ids).toEqual(cuesAlone);
+    expect(list.map((r) => r.man)).toEqual([...Array(5).fill("Donnie"), ...Array(3).fill("Sal"), ...Array(10).fill("Vince"), "Sal", "Sal", "Donnie", ...alone.map((id) => script.find((l) => l.id === id)!.speaker)]);
+    expect(alone.slice(0, 4).concat(alone.slice(-2)).map((id) => script.find((l) => l.id === id)!.speaker)).toEqual(["Sal", "Sal", "Sal", "Donnie", "Sal", "Donnie"]);
+    expect(file.cuesAlone.ids).toEqual(cuesAlone);
     expect(firstFaults(list.filter((r) => cuesAlone.includes(r.id)), script).join(" ")).toContain("is a cue, not a wordless sound");
     for (const w of ["Hmhmhm", "Hmhmhmhm", "Hm", "Mm"]) expect(isNoWord(w, []), w).toBe(true);
     for (const w of ["Him", "Ham", "Home"]) expect(isNoWord(w, []), w).toBe(false);
@@ -125,9 +131,16 @@ describe("the rows with no word that go first (B582 (1), B591)", () => {
       for (const bracket of r.sentAs.match(/\[[^\]]*\]/g) ?? []) expect(bracket, r.id).not.toMatch(/\b(he|him|his|it|that)\b/i);
     }
     // The rows held back (B597 (3)): the script's cue row names each as its sound, and that cue row has its file on this branch.
-    const file = JSON.parse(readFileSync(join(root, "pipeline/sound/rest/first.json"), "utf8")) as { held: { id: string; man: string; sameSoundAs: string }[] };
+    // Read from the list's file (the lead's mail B4493 (1), Dec 8, 2026): each of the three is held, or it is a row
+    // bought alone by the rule (`aloneRule.rows`), one or the other; nothing else is held.
     const manifest = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8")) as { items: Record<string, unknown> };
-    expect(file.held.map((h) => `${h.id}=${h.sameSoundAs}`)).toEqual(["F1.01=D1.r01", "F1.02=D1.r03", "F1.17=D2.r04"]);
+    const three: Record<string, string> = { "F1.01": "D1.r01", "F1.02": "D1.r03", "F1.17": "D2.r04" };
+    expect(file.held.filter((h) => three[h.id] !== h.sameSoundAs).map((h) => h.id)).toEqual([]);
+    for (const [id, cueId] of Object.entries(three)) {
+      expect(file.held.some((h) => h.id === id) !== file.aloneRule.rows.includes(id), `${id}: held, or bought alone by the rule, one or the other`).toBe(true);
+      expect((script.find((l) => l.id === cueId) as Line & { sound_id?: string }).sound_id, id).toBe(id);
+      expect(manifest.items[cueId], cueId).toBeTruthy();
+    }
     for (const h of file.held) {
       const cue = script.find((l) => l.id === h.sameSoundAs) as Line & { sound_id?: string };
       expect(cue.sound_id, h.id).toBe(h.id);
@@ -152,7 +165,14 @@ describe("the rows with no word that go first (B582 (1), B591)", () => {
     const syllables = (JSON.parse(readFileSync(join(root, "config/showcase.json"), "utf8")) as { elevenlabs: { checks: { sameWords: { wordless: { syllables: string[] } } } } }).elevenlabs.checks.sameWords.wordless.syllables;
     const takes = takeTexts() as { take: string; text: string }[];
     // The seven the lead took (B4173 (2)), each with its string to send and its take again: no line of the rule names one.
-    expect(file.aloneRule.rows).toEqual(["F1.05", "F1.06", "F1.08", "F1.16", "F1.45", "F1.15", "F1.40"]);
+    // The ids are read from the list's file (the lead's mail B4493 (1), Dec 8, 2026): the seven stand in it in their
+    // order, the two hums last, no id twice, and every id it names is a row of the list.
+    const seven = ["F1.05", "F1.06", "F1.08", "F1.16", "F1.45", "F1.15", "F1.40"];
+    expect(file.aloneRule.rows.filter((id) => seven.includes(id))).toEqual(seven);
+    expect(file.aloneRule.rows.slice(0, 5)).toEqual(seven.slice(0, 5));
+    expect(file.aloneRule.rows.slice(-2)).toEqual(seven.slice(-2));
+    expect(new Set(file.aloneRule.rows).size).toBe(file.aloneRule.rows.length);
+    expect(file.aloneRule.rows.filter((id) => !file.rows.some((r) => r.id === id))).toEqual([]);
     for (const id of file.aloneRule.rows) {
       const row = file.rows.find((r) => r.id === id)!;
       expect(typeof row.sentAs === "string" && typeof row.again === "string" && row.sentAs !== row.again, id).toBe(true);
