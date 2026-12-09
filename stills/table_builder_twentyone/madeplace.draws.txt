@@ -1,0 +1,59 @@
+THE MADE THING'S PLACE: two film draws from the seat and one cut of each (the first builder's order of 10:30:21 AM)
+by table_builder_twentyone, written 10:43:22 AM MT. Every number here: MEASURED by me, NOT CHECKED. Headset: UNKNOWN.
+No file and no row of the repo is changed. The key of the two cuts is in no pushed file: by mail to the first builder and the lead.
+
+THE NIGHT (both trees): startNight({ preset: "night.later", script }) with script = [{ tick: 30, presses: ["shop.buy:camera"] }] and,
+  for n = 0..6, { tick: 900 + n * 200, presses: ['shop.use:{"item":"camera","kind":"snap","centerMan":null}'] }; the still at world tick 2700; seed 1987.
+THE EYE: the seat's, (0, 1.2, 0.898) m turned to the felt's middle, q (-0.234495, 0, 0, 0.972117), 27.1 degrees below level; upright fov 70 degrees; 2720 x 1530 px.
+
+TAKES (probe /home/user/probes/zz_madetake.test.ts, untracked in tests/ for each take and taken out again; pushed here as a .txt):
+  COMMAND /tmp/madetake.sh 26d2d379 /home/user/stills/madeplace/made.later.t2700.26d2d379.take.json /home/user/prints/madeplace.take.26d2d379.txt
+  COMMAND /tmp/madetake.sh bc551e38 /home/user/stills/madeplace/made.later.t2700.bc551e38.take.json /home/user/prints/madeplace.take.bc551e38.txt
+  26d2d379 take: 54245 bytes sha256 507f3d9254ac6f7ac49975a6c94f3c129660bff1bec320141c87fe3df010d2d5
+  bc551e38 take: 54245 bytes sha256 1dec15e9ac58484a826e677a9e98999fe9fab3d25aab45938f211a7c91564bd1
+  PLACES (mm on the felt: x, z; from the two take prints): both trees: glass.You (238.00, 328.00); house_card (5.00, 286.00); camera bought.1 (210.00, 130.00); 7 made prints (made.1 where away, made.2 to made.7 where table).
+    LINE 26d2d379: the prints at (210.00, 255.50), 0.00 mm from glass.You, 66.00 mm from house_card.
+    TRIAL bc551e38: the prints at (150.00, 255.50), 6.00 mm from house_card, 8.19 mm from glass.You.
+
+DRAWS (one at a time, nothing beside either; script /tmp/madedraw.sh, pushed here as madedraw.sh.txt):
+  DRAW 1 COMMAND (set -m; /tmp/madedraw.sh 26d2d379 > /tmp/md1.out 2>&1 &)
+    HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes: 0
+    START 10:32:47 AM load 0.24 0.10 0.36 2/161 2580 free 3535 MB
+    APART COUNT: 0 of 60 rows drawn over 0.005 mm from the take's place
+    real	3m32.026s
+    END 10:36:19 AM load 4.00 1.99 1.05 1/164 3305 free 3524 MB
+    OUT /home/user/stills/madeplace/made.later.t2700.26d2d379.film.png 6609997 bytes sha256 1588a4d0843ece1b4a2b2f03e8f2b5c58e0e1d3f1e67378aeddea78e032bb1df
+    DRAW DONE
+    COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.rows.mjs --take /home/user/stills/madeplace/made.later.t2700.26d2d379.take.json --tier film --format seatStill --out /home/user/stills/madeplace/made.later.t2700.26d2d379.film.png
+    PROBE /home/user/probes/still-file.rows.mjs sha256 1c402dbac9a8c1b85797d8214bd3d9dda38195f24a4bae8c27dfa140b6ed23dd; TAKE /home/user/stills/madeplace/made.later.t2700.26d2d379.take.json 54245 bytes sha256 507f3d9254ac6f7ac49975a6c94f3c129660bff1bec320141c87fe3df010d2d5
+  DRAW 2 COMMAND (set -m; /tmp/madedraw.sh bc551e38 > /tmp/md2.out 2>&1 &)
+    HEAD bc551e380ec1d817e1c55bac4ea0eba8e4515111 changes: 0
+    START 10:37:35 AM load 1.14 1.54 0.97 2/161 3858 free 3523 MB
+    APART COUNT: 0 of 60 rows drawn over 0.005 mm from the take's place
+    real	3m25.324s
+    END 10:41:01 AM load 3.90 2.66 1.52 1/164 4459 free 3514 MB
+    OUT /home/user/stills/madeplace/made.later.t2700.bc551e38.film.png 6603901 bytes sha256 1c65bc40f9b98503710c3d4890ecc496050ab15dfe53bc96c86e4edfa46f70e9
+    DRAW DONE
+    COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.rows.mjs --take /home/user/stills/madeplace/made.later.t2700.bc551e38.take.json --tier film --format seatStill --out /home/user/stills/madeplace/made.later.t2700.bc551e38.film.png
+    PROBE /home/user/probes/still-file.rows.mjs sha256 1c402dbac9a8c1b85797d8214bd3d9dda38195f24a4bae8c27dfa140b6ed23dd; TAKE /home/user/stills/madeplace/made.later.t2700.bc551e38.take.json 54245 bytes sha256 1dec15e9ac58484a826e677a9e98999fe9fab3d25aab45938f211a7c91564bd1
+  STACKS DRAWN APART FROM THE TAKE: none on either draw (APART COUNT 0 of 60 rows over 0.005 mm on both), so no pair of places to print.
+  The two whole stills are NOT pushed: three men's heads are in each (B1181, B5138).
+
+THE CUTS (COMMAND python3 /home/user/probes/madecut.py 1400 690 1815 1090 ; pushed here as madecut.py.txt):
+  WHOLE STILLS 2720 x 1530: px that differ at all: 9158 by more than 8: 8997 by more than 24: 8596
+    box of all differing px: x 1499..1738 y 882..974
+    box of px differing by more than 8: x 1499..1738 y 882..974
+  BOX (1400,690)-(1815,1090) = 415 x 400 px: differ at all 9158, by more than 8: 8997, by more than 24: 8596; differing by more than 8 OUTSIDE the box: 0
+  CUT made.cut.H.png 191973 bytes (415, 400) sha256 dcc62a054b3dc2241fa615fc4f94ac195ff3be43e64c96e345f04d8f3817255d
+  CUT made.cut.T.png 195992 bytes (415, 400) sha256 4a1752fa0105fb12650b6a27a20ac07ea8faf623dcd7189c2c60a2655ae995b5
+  THE BOX: (1400,690)-(1815,1090) of the whole still, 415 x 400 px, the same on both. The order's world box (x 0.10 to 0.36, z 0.08 to 0.38 m) at the felt's height 0.7405 m
+    comes to px x 1476..1947, y 807..1047 by my own sum (F = 1092.53 px per slope 1); I took the left edge out to 1400 for the house card's edge and the top up to 690 for the camera's top,
+    and NARROWED the right edge from 1947 to 1815: a first box to 1840 held a pale pink sliver in its top right corner (the hand of the man at the right, STATED from my own look); that first pair of cuts is deleted and was sent to nobody.
+    No head in the box. No man's hand in the box (STATED from my own look at both cuts and at the corner enlarged 6 times).
+    IN THE BOX AND NOT TO BE CUT OUT: the PLAYER's own right hand lies on the felt at the glass, over the prints' place, the same in both stills; a box about the player's glass cannot leave it out.
+  WHERE THE TWO STILLS DIFFER (COMMAND python3 - , the lines of /tmp/madewhite.out):
+    LINE 26d2d379 : pale px (all three channels over 200) here where the other still is not pale: 1469 ; box x 1616..1704 y 883..946 (whole still px); in the cut x 216..304 y 193..256
+       columns holding such px: 71 ; widest run of columns: 62
+    TRIAL bc551e38 : pale px (all three channels over 200) here where the other still is not pale: 5010 ; box x 1500..1586 y 883..970 (whole still px); in the cut x 100..186 y 193..280
+       columns holding such px: 87 ; widest run of columns: 87
+  NAMES: made.cut.H.png and made.cut.T.png, by one coin (secrets.SystemRandom().randrange(2)), not by order. No label is drawn into either.

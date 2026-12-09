@@ -1,0 +1,37 @@
+HEAD bc551e380ec1d817e1c55bac4ea0eba8e4515111 changes 0 (the probe tests/zz_madetake.test.ts untracked beside, sha256 10ab515a1131ebad0c6caf7c016dc4911479c2ff432e18be0b012df22cf6f167)
+COMMAND ZZ_TICK=2700 ZZ_OUT=/home/user/stills/madeplace/made.later.t2700.bc551e38.take.json NO_COLOR=1 npx vitest run --project unit tests/zz_madetake.test.ts
+START 10:32:16 AM
+ZZM SCRIPT [{"tick":30,"presses":["shop.buy:camera"]},{"tick":900,"presses":["shop.use:{\"item\":\"camera\",\"kind\":\"snap\",\"centerMan\":null}"]},{"tick":1100,"presses":["shop.use:{\"item\":\"camera\",\"kind\":\"snap\",\"centerMan\":null}"]},{"tick":1300,"presses":["shop.use:{\"item\":\"camera\",\"kind\":\"snap\",\"centerMan\":null}"]},{"tick":1500,"presses":["shop.use:{\"item\":\"camera\",\"kind\":\"snap\",\"centerMan\":null}"]},{"tick":1700,"presses":["shop.use:{\"item\":\"camera\",\"kind\":\"snap\",\"centerMan\":null}"]},{"tick":1900,"presses":["shop.use:{\"item\":\"camera\",\"kind\":\"snap\",\"centerMan\":null}"]},{"tick":2100,"presses":["shop.use:{\"item\":\"camera\",\"kind\":\"snap\",\"centerMan\":null}"]}]
+ZZM world.tick 0 at the start, 2700 after 2700 steps; things 145
+ZZM step 901 (world.tick 901): shop.made made.1 from bought.1
+ZZM step 1101 (world.tick 1101): shop.made made.2 from bought.1
+ZZM step 1301 (world.tick 1301): shop.made made.3 from bought.1
+ZZM step 1501 (world.tick 1501): shop.made made.4 from bought.1
+ZZM step 1701 (world.tick 1701): shop.made made.5 from bought.1
+ZZM step 1901 (world.tick 1901): shop.made made.6 from bought.1
+ZZM step 2101 (world.tick 2101): shop.made made.7 from bought.1
+ZZM THE PLAYER'S GLASS glass.You kind glass where table held null owner You: x 238.00 mm, z 328.00 mm, y 782.50 mm (42.50 over the felt's top); q (0.000000, 0.000000, 0.000000, 1.000000); data {"rest":0,"on":"felt","place":"glass.You","homeX":0.238,"homeZ":0.328,"homeYaw":0,"fill":0.5,"path":false}
+ZZM THE HOUSE CARD house_card kind house_card where table held null owner You: x 5.00 mm, z 286.00 mm, y 740.50 mm (0.50 over the felt's top); q (0.000000, 0.000000, 0.000000, 1.000000); data {"rest":0,"on":"felt","place":"house_card","homeX":0.005,"homeZ":0.286,"homeYaw":0,"path":false}
+ZZM THE CAMERA bought.1 kind camera where table held null owner You: x 210.00 mm, z 130.00 mm, y 787.50 mm (47.50 over the felt's top); q (0.000000, 0.000000, 0.000000, 1.000000); data {"rest":0,"on":"felt","bought":"bought.1","item":"camera","orderN":0,"orderOf":1,"stepX":0,"stepZ":0,"path":false,"pathT0":181,"pathFly":62,"pathSlide":17,"fromX":0.19101825004738598,"fromY":0.8875,"fromZ":-0.5248183287089299,"landX":0.2079717052321207,"landZ"
+ZZM MADE THINGS in world.things after 2700 steps: 7
+ZZM MADE made.1 kind print where away held null owner You: x 150.00 mm, z 255.50 mm, y 740.25 mm (0.25 over the felt's top); q (0.000000, 0.000000, 0.000000, 1.000000); data {"rest":0,"on":"felt","made":"made.1","from":"bought.1","lastLandTick":906,"lastLandOn":"felt"}
+ZZM   made.1: nearest thing not made out of bought.1: house_card 6.00 mm; from glass.You 8.19 mm; from house_card 6.00 mm (outline to outline, the table's own gapBetween)
+ZZM MADE made.2 kind print where table held null owner You: x 150.00 mm, z 255.50 mm, y 740.25 mm (0.25 over the felt's top); q (0.000000, 0.000000, 0.000000, 1.000000); data {"rest":6,"on":"felt","made":"made.2","from":"bought.1","lastLandTick":1106,"lastLandOn":"felt"}
+ZZM   made.2: nearest thing not made out of bought.1: house_card 6.00 mm; from glass.You 8.19 mm; from house_card 6.00 mm (outline to outline, the table's own gapBetween)
+ZZM MADE made.3 kind print where table held null owner You: x 150.00 mm, z 255.50 mm, y 740.75 mm (0.75 over the felt's top); q (0.000000, 0.000000, 0.000000, 1.000000); data {"rest":6,"on":"felt","made":"made.3","from":"bought.1","lastLandTick":1306,"lastLandOn":"felt"}
+ZZM   made.3: nearest thing not made out of bought.1: house_card 6.00 mm; from glass.You 8.19 mm; from house_card 6.00 mm (outline to outline, the table's own gapBetween)
+ZZM MADE made.4 kind print where table held null owner You: x 150.00 mm, z 255.50 mm, y 741.25 mm (1.25 over the felt's top); q (0.000000, 0.000000, 0.000000, 1.000000); data {"rest":6,"on":"felt","made":"made.4","from":"bought.1","lastLandTick":1506,"lastLandOn":"felt"}
+ZZM   made.4: nearest thing not made out of bought.1: house_card 6.00 mm; from glass.You 8.19 mm; from house_card 6.00 mm (outline to outline, the table's own gapBetween)
+ZZM MADE made.5 kind print where table held null owner You: x 150.00 mm, z 255.50 mm, y 741.75 mm (1.75 over the felt's top); q (0.000000, 0.000000, 0.000000, 1.000000); data {"rest":6,"on":"felt","made":"made.5","from":"bought.1","lastLandTick":1706,"lastLandOn":"felt"}
+ZZM   made.5: nearest thing not made out of bought.1: house_card 6.00 mm; from glass.You 8.19 mm; from house_card 6.00 mm (outline to outline, the table's own gapBetween)
+ZZM MADE made.6 kind print where table held null owner You: x 150.00 mm, z 255.50 mm, y 742.25 mm (2.25 over the felt's top); q (0.000000, 0.000000, 0.000000, 1.000000); data {"rest":6,"on":"felt","made":"made.6","from":"bought.1","lastLandTick":1906,"lastLandOn":"felt"}
+ZZM   made.6: nearest thing not made out of bought.1: house_card 6.00 mm; from glass.You 8.19 mm; from house_card 6.00 mm (outline to outline, the table's own gapBetween)
+ZZM MADE made.7 kind print where table held null owner You: x 150.00 mm, z 255.50 mm, y 742.75 mm (2.75 over the felt's top); q (0.000000, 0.000000, 0.000000, 1.000000); data {"rest":6,"on":"felt","made":"made.7","from":"bought.1","lastLandTick":2106,"lastLandOn":"felt"}
+ZZM   made.7: nearest thing not made out of bought.1: house_card 6.00 mm; from glass.You 8.19 mm; from house_card 6.00 mm (outline to outline, the table's own gapBetween)
+ZZM the head: was {"p":[0,1.2,0.9],"q":[0,0,0,1]}; set to p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117), 27.1 deg below level, turned to the felt's middle (0, 0.74, 0)
+ZZM TAKE_SLICES game, things, hands, men, room, talk, ui, shop; the take: /home/user/stills/madeplace/made.later.t2700.bc551e38.take.json, 54245 bytes; seed 1987
+      Tests  1 passed (1)
+   Duration  3.96s (transform 1.96s, setup 0ms, import 2.48s, tests 1.27s, environment 0ms)
+END 10:32:21 AM
+TAKE /home/user/stills/madeplace/made.later.t2700.bc551e38.take.json 54245 bytes sha256 1dec15e9ac58484a826e677a9e98999fe9fab3d25aab45938f211a7c91564bd1
+Headset: UNKNOWN

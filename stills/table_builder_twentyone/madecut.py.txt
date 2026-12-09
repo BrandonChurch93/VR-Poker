@@ -1,0 +1,30 @@
+# madecut.py: ONE cut of each made-place still, the same px box, names by coin.
+# usage: python3 /home/user/probes/madecut.py X0 Y0 X1 Y1
+import sys, secrets, hashlib, os
+from PIL import Image, ImageChops
+import numpy as np
+x0,y0,x1,y1=map(int,sys.argv[1:5])
+D='/home/user/stills/madeplace'
+src={'LINE 26d2d379':f'{D}/made.later.t2700.26d2d379.film.png','TRIAL bc551e38':f'{D}/made.later.t2700.bc551e38.film.png'}
+ims={k:Image.open(v).convert('RGB') for k,v in src.items()}
+a,b=[np.asarray(i).astype(int) for i in ims.values()]
+d=np.abs(a-b).max(axis=2)
+ys,xs=np.nonzero(d>0)
+print('WHOLE STILLS 2720 x 1530: px that differ at all:',int((d>0).sum()),'by more than 8:',int((d>8).sum()),'by more than 24:',int((d>24).sum()))
+print('  box of all differing px: x %d..%d y %d..%d'%(xs.min(),xs.max(),ys.min(),ys.max()))
+ys8,xs8=np.nonzero(d>8)
+print('  box of px differing by more than 8: x %d..%d y %d..%d'%(xs8.min(),xs8.max(),ys8.min(),ys8.max()))
+inb=d[y0:y1,x0:x1]
+print('BOX (%d,%d)-(%d,%d) = %d x %d px: differ at all %d, by more than 8: %d, by more than 24: %d; differing by more than 8 OUTSIDE the box: %d'%(x0,y0,x1,y1,x1-x0,y1-y0,int((inb>0).sum()),int((inb>8).sum()),int((inb>24).sum()),int((d>8).sum()-(inb>8).sum())))
+coin=secrets.SystemRandom().randrange(2)
+names=['made.cut.H.png','made.cut.T.png']
+keys=list(src.keys())
+order=[keys[coin],keys[1-coin]]
+key=[]
+for nm,k in zip(names,order):
+    p=f'{D}/cuts/{nm}'
+    ims[k].crop((x0,y0,x1,y1)).save(p)
+    h=hashlib.sha256(open(p,'rb').read()).hexdigest()
+    print('CUT',nm,os.path.getsize(p),'bytes',Image.open(p).size,'sha256',h)
+    key.append(f'{nm} = {k} (sha256 {h})')
+open('/home/user/prints/madeplace.cuts.KEY.local.txt','w').write('coin (secrets.SystemRandom().randrange(2)) = %d\n'%coin+'\n'.join(key)+'\n')
