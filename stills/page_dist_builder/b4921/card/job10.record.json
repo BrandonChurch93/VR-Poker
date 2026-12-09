@@ -1,0 +1,3502 @@
+{
+ "machine": {
+  "nvidia": "Tesla T4, 620.70.06, 15360 MiB, 3 MiB",
+  "libs": "libEGL.so.1 libEGL.so.1.1.0 libEGL_mesa.so.0 libEGL_mesa.so.0.0.0 libEGL_nvidia.so.0 libEGL_nvidia.so.620.70.06 libGLESv1_CM_nvidia.so.1 libGLESv1_CM_nvidia.so.620.70.06 libGLESv2_nvidia.so.2 libGLESv2_nvidia.so.620.70.06 libGLX_nvidia.so.0 libGLX_nvidia.so.620.70.06 libnvidia-allocator.so.1 libnvidia-allocator.so.620.70.06 libnvidia-cfg.so.1 libnvidia-cfg.so.620.70.06 libnvidia-eglcore.so.620.70.06 libnvidia-encode.so.1 libnvidia-encode.so.620.70.06 libnvidia-fbc.so.1 libnvidia-fbc.so.620.70.06 libnvidia-glcore.so.620.70.06 libnvidia-glsi.so.620.70.06 libnvidia-glvkspirv.so.620.70.06 libnvidia-gpucomp.so.620.70.06 libnvidia-ml.so.1 libnvidia-ml.so.620.70.06 libnvidia-ngx.so.1 libnvidia-ngx.so.620.70.06 libnvidia-nvvm.so.4 libnvidia-nvvm.so.620.70.06 libnvidia-opencl.so.1 libnvidia-opencl.so.620.70.06 libnvidia-opticalflow.so libnvidia-opticalflow.so.1 libnvidia-opticalflow.so.620.70.06 libnvidia-pkcs11-openssl3.so.620.70.06 libnvidia-pkcs11.so.620.70.06 libnvidia-ptxjitcompiler.so.1 libnvidia-ptxjitcompiler.so.620.70.06 libnvidia-rtcore.so.620.70.06 libnvidia-tls.so.620.70.06 libvdpau_nvidia.so.1 libvdpau_nvidia.so.620.70.06 libvulkan.so.1 libvulkan.so.1.3.239 libvulkan_intel.so libvulkan_intel_hasvk.so libvulkan_lvp.so libvulkan_radeon.so",
+  "vulkaninfo": "deviceName         = Tesla T4\n\tdriverName         = NVIDIA\n\tdeviceName         = llvmpipe (LLVM 15.0.6, 256 bits)\n\tdriverName         = llvmpipe",
+  "cpu": "4\nmodel name\t: unknown",
+  "folder": "index-Biq_BxHE.js\n{  \"commit\": \"cc39f4752\",  \"file\": \"lobby-still.png\",  \"tier",
+  "browser": "/root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
+ },
+ "startedUtc": "2026-12-09 11:46:30",
+ "loads": [
+  {
+   "load": "s512a",
+   "atMinute": 0.04,
+   "line": {
+    "mode": "game",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "readyS": 6.77,
+    "first": "9630ea549736",
+    "firstDrawS": 17.72,
+    "second": "9630ea549736",
+    "secondDrawS": 0.76,
+    "third": "9630ea549736",
+    "thirdDrawS": 0.79,
+    "row": {
+     "bar": "after the first still each of the three top lights' maps holds at least one px that is not 0",
+     "verdict": "RED",
+     "onlyZero": [
+      "vince"
+     ],
+     "notRead": [],
+     "mapsError": null,
+     "rows": [
+      {
+       "who": "sal",
+       "read": true,
+       "size": 512,
+       "px": 262144,
+       "pxAt0": 0,
+       "pxAtFar": 157085,
+       "pxBetween": 105059,
+       "onlyZero": false,
+       "copy": [
+        262144,
+        0,
+        0
+       ]
+      },
+      {
+       "who": "vince",
+       "read": true,
+       "size": 512,
+       "px": 262144,
+       "pxAt0": 262144,
+       "pxAtFar": 0,
+       "pxBetween": 0,
+       "onlyZero": true,
+       "copy": [
+        262144,
+        0,
+        0
+       ]
+      },
+      {
+       "who": "donnie",
+       "read": true,
+       "size": 512,
+       "px": 262144,
+       "pxAt0": 0,
+       "pxAtFar": 202656,
+       "pxBetween": 59488,
+       "onlyZero": false,
+       "copy": [
+        262144,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    "cardAfterTheFirstStillMiB": 1569,
+    "countFault": null,
+    "at": [
+     {
+      "label": "1 after ready",
+      "cardMiB": 94,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "maps": "not asked",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "2 right before the first still",
+      "cardMiB": 94,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "maps": "not asked",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "3 after the first still",
+      "cardMiB": 1569,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 820.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 512:0/157085/105059 copy 262144/0/0 vince 512:262144/0/0 copy 262144/0/0 donnie 512:0/202656/59488 copy 262144/0/0",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "4 after a second still",
+      "cardMiB": 1569,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 820.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 512:0/157085/105059 copy 262144/0/0 vince 512:262144/0/0 copy 262144/0/0 donnie 512:0/202656/59488 copy 262144/0/0",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "5 after a third still",
+      "cardMiB": 1577,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 820.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 512:0/157085/105059 copy 262144/0/0 vince 512:262144/0/0 copy 262144/0/0 donnie 512:0/202656/59488 copy 262144/0/0",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     }
+    ],
+    "seconds": 30.39,
+    "error": null
+   },
+   "seconds": 30.5,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "s1024a",
+   "atMinute": 0.57,
+   "line": {
+    "mode": "game",
+    "top": 1024,
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "readyS": 7.13,
+    "first": "7cddcca0b869",
+    "firstDrawS": 4.85,
+    "second": "7cddcca0b869",
+    "secondDrawS": 0.82,
+    "third": "7cddcca0b869",
+    "thirdDrawS": 0.77,
+    "row": {
+     "bar": "after the first still each of the three top lights' maps holds at least one px that is not 0",
+     "verdict": "GREEN",
+     "onlyZero": [],
+     "notRead": [],
+     "mapsError": null,
+     "rows": [
+      {
+       "who": "sal",
+       "read": true,
+       "size": 1024,
+       "px": 1048576,
+       "pxAt0": 0,
+       "pxAtFar": 628305,
+       "pxBetween": 420271,
+       "onlyZero": false,
+       "copy": [
+        0,
+        628305,
+        420271
+       ]
+      },
+      {
+       "who": "vince",
+       "read": true,
+       "size": 1024,
+       "px": 1048576,
+       "pxAt0": 0,
+       "pxAtFar": 825154,
+       "pxBetween": 223422,
+       "onlyZero": false,
+       "copy": [
+        0,
+        825154,
+        223422
+       ]
+      },
+      {
+       "who": "donnie",
+       "read": true,
+       "size": 1024,
+       "px": 1048576,
+       "pxAt0": 0,
+       "pxAtFar": 810626,
+       "pxBetween": 237950,
+       "onlyZero": false,
+       "copy": [
+        0,
+        810626,
+        237950
+       ]
+      }
+     ]
+    },
+    "cardAfterTheFirstStillMiB": 1593,
+    "topSet": "sal 512,512->1024,1024; vince 512,512->1024,1024; donnie 512,512->1024,1024",
+    "countFault": null,
+    "at": [
+     {
+      "label": "1 after ready",
+      "cardMiB": 95,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "maps": "not asked",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "2 right before the first still",
+      "cardMiB": 95,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "maps": "not asked",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "3 after the first still",
+      "cardMiB": 1593,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 838.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 1024:0/628305/420271 copy 0/628305/420271 vince 1024:0/825154/223422 copy 0/825154/223422 donnie 1024:0/810626/237950 copy 0/810626/237950",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "4 after a second still",
+      "cardMiB": 1601,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 838.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 1024:0/628305/420271 copy 0/628305/420271 vince 1024:0/825154/223422 copy 0/825154/223422 donnie 1024:0/810626/237950 copy 0/810626/237950",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "5 after a third still",
+      "cardMiB": 1601,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 838.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 1024:0/628305/420271 copy 0/628305/420271 vince 1024:0/825154/223422 copy 0/825154/223422 donnie 1024:0/810626/237950 copy 0/810626/237950",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     }
+    ],
+    "seconds": 16.91,
+    "error": null
+   },
+   "seconds": 17.0,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "s2048a",
+   "atMinute": 0.87,
+   "line": {
+    "mode": "game",
+    "top": 2048,
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "readyS": 6.54,
+    "first": "fb5b001838f7",
+    "firstDrawS": 5.35,
+    "second": "fb5b001838f7",
+    "secondDrawS": 0.84,
+    "third": "fb5b001838f7",
+    "thirdDrawS": 0.8,
+    "row": {
+     "bar": "after the first still each of the three top lights' maps holds at least one px that is not 0",
+     "verdict": "GREEN",
+     "onlyZero": [],
+     "notRead": [],
+     "mapsError": null,
+     "rows": [
+      {
+       "who": "sal",
+       "read": true,
+       "size": 2048,
+       "px": 4194304,
+       "pxAt0": 0,
+       "pxAtFar": 2513198,
+       "pxBetween": 1681106,
+       "onlyZero": false,
+       "copy": [
+        0,
+        2513198,
+        1681106
+       ]
+      },
+      {
+       "who": "vince",
+       "read": true,
+       "size": 2048,
+       "px": 4194304,
+       "pxAt0": 0,
+       "pxAtFar": 3300579,
+       "pxBetween": 893725,
+       "onlyZero": false,
+       "copy": [
+        0,
+        3300579,
+        893725
+       ]
+      },
+      {
+       "who": "donnie",
+       "read": true,
+       "size": 2048,
+       "px": 4194304,
+       "pxAt0": 0,
+       "pxAtFar": 3242462,
+       "pxBetween": 951842,
+       "onlyZero": false,
+       "copy": [
+        0,
+        3242462,
+        951842
+       ]
+      }
+     ]
+    },
+    "cardAfterTheFirstStillMiB": 1663,
+    "topSet": "sal 512,512->2048,2048; vince 512,512->2048,2048; donnie 512,512->2048,2048",
+    "countFault": null,
+    "at": [
+     {
+      "label": "1 after ready",
+      "cardMiB": 95,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "maps": "not asked",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "2 right before the first still",
+      "cardMiB": 95,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "maps": "not asked",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "3 after the first still",
+      "cardMiB": 1663,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 910.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 2048:0/2513198/1681106 copy 0/2513198/1681106 vince 2048:0/3300579/893725 copy 0/3300579/893725 donnie 2048:0/3242462/951842 copy 0/3242462/951842",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "4 after a second still",
+      "cardMiB": 1670,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 910.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 2048:0/2513198/1681106 copy 0/2513198/1681106 vince 2048:0/3300579/893725 copy 0/3300579/893725 donnie 2048:0/3242462/951842 copy 0/3242462/951842",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "5 after a third still",
+      "cardMiB": 1670,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 910.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 2048:0/2513198/1681106 copy 0/2513198/1681106 vince 2048:0/3300579/893725 copy 0/3300579/893725 donnie 2048:0/3242462/951842 copy 0/3242462/951842",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     }
+    ],
+    "seconds": 17.79,
+    "error": null
+   },
+   "seconds": 17.9,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "s512b",
+   "atMinute": 1.19,
+   "line": {
+    "mode": "game",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "readyS": 6.83,
+    "first": "9630ea549736",
+    "firstDrawS": 4.85,
+    "second": "9630ea549736",
+    "secondDrawS": 0.76,
+    "third": "9630ea549736",
+    "thirdDrawS": 0.74,
+    "row": {
+     "bar": "after the first still each of the three top lights' maps holds at least one px that is not 0",
+     "verdict": "RED",
+     "onlyZero": [
+      "vince"
+     ],
+     "notRead": [],
+     "mapsError": null,
+     "rows": [
+      {
+       "who": "sal",
+       "read": true,
+       "size": 512,
+       "px": 262144,
+       "pxAt0": 0,
+       "pxAtFar": 157085,
+       "pxBetween": 105059,
+       "onlyZero": false,
+       "copy": [
+        262144,
+        0,
+        0
+       ]
+      },
+      {
+       "who": "vince",
+       "read": true,
+       "size": 512,
+       "px": 262144,
+       "pxAt0": 262144,
+       "pxAtFar": 0,
+       "pxBetween": 0,
+       "onlyZero": true,
+       "copy": [
+        262144,
+        0,
+        0
+       ]
+      },
+      {
+       "who": "donnie",
+       "read": true,
+       "size": 512,
+       "px": 262144,
+       "pxAt0": 0,
+       "pxAtFar": 202656,
+       "pxBetween": 59488,
+       "onlyZero": false,
+       "copy": [
+        262144,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    "cardAfterTheFirstStillMiB": 1577,
+    "countFault": null,
+    "at": [
+     {
+      "label": "1 after ready",
+      "cardMiB": 95,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "maps": "not asked",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "2 right before the first still",
+      "cardMiB": 95,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "maps": "not asked",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "3 after the first still",
+      "cardMiB": 1577,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 820.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 512:0/157085/105059 copy 262144/0/0 vince 512:262144/0/0 copy 262144/0/0 donnie 512:0/202656/59488 copy 262144/0/0",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "4 after a second still",
+      "cardMiB": 1577,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 820.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 512:0/157085/105059 copy 262144/0/0 vince 512:262144/0/0 copy 262144/0/0 donnie 512:0/202656/59488 copy 262144/0/0",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "5 after a third still",
+      "cardMiB": 1584,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 820.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 512:0/157085/105059 copy 262144/0/0 vince 512:262144/0/0 copy 262144/0/0 donnie 512:0/202656/59488 copy 262144/0/0",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     }
+    ],
+    "seconds": 16.31,
+    "error": null
+   },
+   "seconds": 16.4,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "s1024b",
+   "atMinute": 1.48,
+   "line": {
+    "mode": "game",
+    "top": 1024,
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "readyS": 6.41,
+    "first": "7cddcca0b869",
+    "firstDrawS": 4.71,
+    "second": "7cddcca0b869",
+    "secondDrawS": 0.81,
+    "third": "7cddcca0b869",
+    "thirdDrawS": 0.76,
+    "row": {
+     "bar": "after the first still each of the three top lights' maps holds at least one px that is not 0",
+     "verdict": "GREEN",
+     "onlyZero": [],
+     "notRead": [],
+     "mapsError": null,
+     "rows": [
+      {
+       "who": "sal",
+       "read": true,
+       "size": 1024,
+       "px": 1048576,
+       "pxAt0": 0,
+       "pxAtFar": 628305,
+       "pxBetween": 420271,
+       "onlyZero": false,
+       "copy": [
+        0,
+        628305,
+        420271
+       ]
+      },
+      {
+       "who": "vince",
+       "read": true,
+       "size": 1024,
+       "px": 1048576,
+       "pxAt0": 0,
+       "pxAtFar": 825154,
+       "pxBetween": 223422,
+       "onlyZero": false,
+       "copy": [
+        0,
+        825154,
+        223422
+       ]
+      },
+      {
+       "who": "donnie",
+       "read": true,
+       "size": 1024,
+       "px": 1048576,
+       "pxAt0": 0,
+       "pxAtFar": 810626,
+       "pxBetween": 237950,
+       "onlyZero": false,
+       "copy": [
+        0,
+        810626,
+        237950
+       ]
+      }
+     ]
+    },
+    "cardAfterTheFirstStillMiB": 1585,
+    "topSet": "sal 512,512->1024,1024; vince 512,512->1024,1024; donnie 512,512->1024,1024",
+    "countFault": null,
+    "at": [
+     {
+      "label": "1 after ready",
+      "cardMiB": 95,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "maps": "not asked",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "2 right before the first still",
+      "cardMiB": 95,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "maps": "not asked",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "3 after the first still",
+      "cardMiB": 1585,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 838.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 1024:0/628305/420271 copy 0/628305/420271 vince 1024:0/825154/223422 copy 0/825154/223422 donnie 1024:0/810626/237950 copy 0/810626/237950",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "4 after a second still",
+      "cardMiB": 1593,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 838.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 1024:0/628305/420271 copy 0/628305/420271 vince 1024:0/825154/223422 copy 0/825154/223422 donnie 1024:0/810626/237950 copy 0/810626/237950",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "5 after a third still",
+      "cardMiB": 1593,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 838.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 1024:0/628305/420271 copy 0/628305/420271 vince 1024:0/825154/223422 copy 0/825154/223422 donnie 1024:0/810626/237950 copy 0/810626/237950",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     }
+    ],
+    "seconds": 16.04,
+    "error": null
+   },
+   "seconds": 16.1,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "s2048b",
+   "atMinute": 1.78,
+   "line": {
+    "mode": "game",
+    "top": 2048,
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "readyS": 7.49,
+    "first": "fb5b001838f7",
+    "firstDrawS": 5.18,
+    "second": "fb5b001838f7",
+    "secondDrawS": 0.81,
+    "third": "fb5b001838f7",
+    "thirdDrawS": 0.78,
+    "row": {
+     "bar": "after the first still each of the three top lights' maps holds at least one px that is not 0",
+     "verdict": "GREEN",
+     "onlyZero": [],
+     "notRead": [],
+     "mapsError": null,
+     "rows": [
+      {
+       "who": "sal",
+       "read": true,
+       "size": 2048,
+       "px": 4194304,
+       "pxAt0": 0,
+       "pxAtFar": 2513198,
+       "pxBetween": 1681106,
+       "onlyZero": false,
+       "copy": [
+        0,
+        2513198,
+        1681106
+       ]
+      },
+      {
+       "who": "vince",
+       "read": true,
+       "size": 2048,
+       "px": 4194304,
+       "pxAt0": 0,
+       "pxAtFar": 3300579,
+       "pxBetween": 893725,
+       "onlyZero": false,
+       "copy": [
+        0,
+        3300579,
+        893725
+       ]
+      },
+      {
+       "who": "donnie",
+       "read": true,
+       "size": 2048,
+       "px": 4194304,
+       "pxAt0": 0,
+       "pxAtFar": 3242462,
+       "pxBetween": 951842,
+       "onlyZero": false,
+       "copy": [
+        0,
+        3242462,
+        951842
+       ]
+      }
+     ]
+    },
+    "cardAfterTheFirstStillMiB": 1657,
+    "topSet": "sal 512,512->2048,2048; vince 512,512->2048,2048; donnie 512,512->2048,2048",
+    "countFault": null,
+    "at": [
+     {
+      "label": "1 after ready",
+      "cardMiB": 95,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "maps": "not asked",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "2 right before the first still",
+      "cardMiB": 95,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "maps": "not asked",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "3 after the first still",
+      "cardMiB": 1657,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 910.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 2048:0/2513198/1681106 copy 0/2513198/1681106 vince 2048:0/3300579/893725 copy 0/3300579/893725 donnie 2048:0/3242462/951842 copy 0/3242462/951842",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "4 after a second still",
+      "cardMiB": 1661,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 910.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 2048:0/2513198/1681106 copy 0/2513198/1681106 vince 2048:0/3300579/893725 copy 0/3300579/893725 donnie 2048:0/3242462/951842 copy 0/3242462/951842",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     },
+     {
+      "label": "5 after a third still",
+      "cardMiB": 1661,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 910.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "maps": "sal 2048:0/2513198/1681106 copy 0/2513198/1681106 vince 2048:0/3300579/893725 copy 0/3300579/893725 donnie 2048:0/3242462/951842 copy 0/3242462/951842",
+      "own": "not asked",
+      "second": "not asked",
+      "sizedOwn": "not asked",
+      "sizedSecond": "not asked"
+     }
+    ],
+    "seconds": 18.57,
+    "error": null
+   },
+   "seconds": 18.6,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "live",
+   "atMinute": 2.11,
+   "line": {
+    "tier": "film",
+    "w": 1280,
+    "h": 720,
+    "sizes": [
+     {
+      "size": 512,
+      "set": "sal 512->512 (had a map); vince 512->512 (had a map); donnie 512->512 (had a map)",
+      "firstAfterTheSetMs": 207.6,
+      "n": 20,
+      "frameMsMedian": 207.6,
+      "frameMsLeast": 181.7,
+      "frameMsMost": 312.8,
+      "pageMsMedian": 130.9,
+      "drawerMsMedian": 77.5,
+      "draws": 4649,
+      "maps": "sal 512: empty (0 at every px); vince 512: empty (0 at every px); donnie 512: empty (0 at every px)",
+      "byTarget": [
+       "124 ms 2032d ctx1 target 5 (colour texture) 1280x720",
+       "40 ms 16d ctx1 target 6 (colour texture) 1280x720",
+       "39 ms 496d ctx1 target 1 (colour texture) 512x512",
+       "27 ms 1260d ctx1 target 4 (colour texture) 2048x2048",
+       "19 ms 368d ctx1 target 2 (colour texture) 512x512",
+       "19 ms 480d ctx1 target 3 (colour texture) 512x512",
+       "1 ms 1d ctx1 the canvas 1280x720"
+      ]
+     },
+     {
+      "size": 1024,
+      "set": "sal 512->1024 (had a map); vince 512->1024 (had a map); donnie 512->1024 (had a map)",
+      "firstAfterTheSetMs": 183,
+      "n": 20,
+      "frameMsMedian": 185.4,
+      "frameMsLeast": 149.6,
+      "frameMsMost": 252.2,
+      "pageMsMedian": 107.8,
+      "drawerMsMedian": 76.5,
+      "draws": 4655,
+      "maps": "sal 1024: empty (0 at every px); vince 1024: no px 0; donnie 1024: no px 0",
+      "byTarget": [
+       "138 ms 2032d ctx1 target 5 (colour texture) 1280x720",
+       "48 ms 16d ctx1 target 6 (colour texture) 1280x720",
+       "43 ms 496d ctx1 target 8 (colour texture) 1024x1024",
+       "28 ms 1260d ctx1 target 4 (colour texture) 2048x2048",
+       "18 ms 368d ctx1 target 9 (colour texture) 1024x1024",
+       "18 ms 480d ctx1 target 10 (colour texture) 1024x1024",
+       "5 ms 1d ctx1 the canvas 1280x720"
+      ]
+     },
+     {
+      "size": 2048,
+      "set": "sal 1024->2048 (had a map); vince 1024->2048 (had a map); donnie 1024->2048 (had a map)",
+      "firstAfterTheSetMs": 208.4,
+      "n": 20,
+      "frameMsMedian": 197.8,
+      "frameMsLeast": 152.4,
+      "frameMsMost": 255.4,
+      "pageMsMedian": 113.4,
+      "drawerMsMedian": 89.6,
+      "draws": 4656,
+      "maps": "sal 2048: no px 0; vince 2048: no px 0; donnie 2048: no px 0",
+      "byTarget": [
+       "110 ms 2000d ctx1 target 5 (colour texture) 1280x720",
+       "35 ms 496d ctx1 target 11 (colour texture) 2048x2048",
+       "35 ms 16d ctx1 target 6 (colour texture) 1280x720",
+       "25 ms 1261d ctx1 target 4 (colour texture) 2048x2048",
+       "17 ms 368d ctx1 target 12 (colour texture) 2048x2048",
+       "16 ms 480d ctx1 target 13 (colour texture) 2048x2048",
+       "1 ms 1d ctx1 the canvas 1280x720"
+      ]
+     },
+     {
+      "size": 512,
+      "set": "sal 2048->512 (had a map); vince 2048->512 (had a map); donnie 2048->512 (had a map)",
+      "firstAfterTheSetMs": 181.8,
+      "n": 20,
+      "frameMsMedian": 206.6,
+      "frameMsLeast": 178.8,
+      "frameMsMost": 273.3,
+      "pageMsMedian": 127.2,
+      "drawerMsMedian": 78,
+      "draws": 4621,
+      "maps": "sal 512: empty (0 at every px); vince 512: empty (0 at every px); donnie 512: empty (0 at every px)",
+      "byTarget": [
+       "118 ms 2032d ctx1 target 5 (colour texture) 1280x720",
+       "47 ms 496d ctx1 target 14 (colour texture) 512x512",
+       "41 ms 16d ctx1 target 6 (colour texture) 1280x720",
+       "25 ms 1261d ctx1 target 4 (colour texture) 2048x2048",
+       "17 ms 368d ctx1 target 15 (colour texture) 512x512",
+       "16 ms 480d ctx1 target 16 (colour texture) 512x512",
+       "1 ms 1d ctx1 the canvas 1280x720"
+      ]
+     }
+    ],
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "error": null,
+    "waits": [
+     0.08,
+     0
+    ],
+    "frames": [
+     {
+      "mode": "none",
+      "draws": 4655,
+      "asks": 1,
+      "sentAfterS": 0.123,
+      "wholeS": 0.2,
+      "placedS": 0,
+      "top": []
+     }
+    ]
+   },
+   "seconds": 34.0,
+   "cardAfter": "4 MiB"
+  }
+ ],
+ "volumeBefore": [
+  [
+   "/cardparts7.json",
+   3548
+  ],
+  [
+   "/cardparts8.json",
+   42127
+  ],
+  [
+   "/cardread.json",
+   3870
+  ],
+  [
+   "/cardread2.json",
+   9124
+  ],
+  [
+   "/cardread3.json",
+   7969
+  ],
+  [
+   "/cardread4.json",
+   23372
+  ],
+  [
+   "/cardread5.json",
+   6633
+  ],
+  [
+   "/cardread6.json",
+   6635
+  ]
+ ],
+ "minutes": 2.92,
+ "row": {
+  "bar": "after the first still each of the three top lights' maps holds at least one px that is not 0; RED when any of the three holds only px at 0",
+  "reads": [
+   {
+    "load": "s512a",
+    "top": "as the game sets it",
+    "verdict": "RED",
+    "onlyZero": [
+     "vince"
+    ],
+    "maps": [
+     [
+      "sal",
+      512,
+      0,
+      157085,
+      105059
+     ],
+     [
+      "vince",
+      512,
+      262144,
+      0,
+      0
+     ],
+     [
+      "donnie",
+      512,
+      0,
+      202656,
+      59488
+     ]
+    ]
+   },
+   {
+    "load": "s1024a",
+    "top": 1024,
+    "verdict": "GREEN",
+    "onlyZero": [],
+    "maps": [
+     [
+      "sal",
+      1024,
+      0,
+      628305,
+      420271
+     ],
+     [
+      "vince",
+      1024,
+      0,
+      825154,
+      223422
+     ],
+     [
+      "donnie",
+      1024,
+      0,
+      810626,
+      237950
+     ]
+    ]
+   },
+   {
+    "load": "s2048a",
+    "top": 2048,
+    "verdict": "GREEN",
+    "onlyZero": [],
+    "maps": [
+     [
+      "sal",
+      2048,
+      0,
+      2513198,
+      1681106
+     ],
+     [
+      "vince",
+      2048,
+      0,
+      3300579,
+      893725
+     ],
+     [
+      "donnie",
+      2048,
+      0,
+      3242462,
+      951842
+     ]
+    ]
+   },
+   {
+    "load": "s512b",
+    "top": "as the game sets it",
+    "verdict": "RED",
+    "onlyZero": [
+     "vince"
+    ],
+    "maps": [
+     [
+      "sal",
+      512,
+      0,
+      157085,
+      105059
+     ],
+     [
+      "vince",
+      512,
+      262144,
+      0,
+      0
+     ],
+     [
+      "donnie",
+      512,
+      0,
+      202656,
+      59488
+     ]
+    ]
+   },
+   {
+    "load": "s1024b",
+    "top": 1024,
+    "verdict": "GREEN",
+    "onlyZero": [],
+    "maps": [
+     [
+      "sal",
+      1024,
+      0,
+      628305,
+      420271
+     ],
+     [
+      "vince",
+      1024,
+      0,
+      825154,
+      223422
+     ],
+     [
+      "donnie",
+      1024,
+      0,
+      810626,
+      237950
+     ]
+    ]
+   },
+   {
+    "load": "s2048b",
+    "top": 2048,
+    "verdict": "GREEN",
+    "onlyZero": [],
+    "maps": [
+     [
+      "sal",
+      2048,
+      0,
+      2513198,
+      1681106
+     ],
+     [
+      "vince",
+      2048,
+      0,
+      3300579,
+      893725
+     ],
+     [
+      "donnie",
+      2048,
+      0,
+      3242462,
+      951842
+     ]
+    ]
+   }
+  ]
+ },
+ "stills": {
+  "s512a.first": {
+   "sha256": "9630ea549736",
+   "bytes": 6142110,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    118.579,
+    86.464,
+    67.618
+   ]
+  },
+  "s512a.second": {
+   "sha256": "9630ea549736",
+   "bytes": 6142110,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    118.579,
+    86.464,
+    67.618
+   ]
+  },
+  "s512a.third": {
+   "sha256": "9630ea549736",
+   "bytes": 6142110,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    118.579,
+    86.464,
+    67.618
+   ]
+  },
+  "s1024a.first": {
+   "sha256": "7cddcca0b869",
+   "bytes": 6198345,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    119.726,
+    87.435,
+    68.432
+   ]
+  },
+  "s1024a.second": {
+   "sha256": "7cddcca0b869",
+   "bytes": 6198345,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    119.726,
+    87.435,
+    68.432
+   ]
+  },
+  "s1024a.third": {
+   "sha256": "7cddcca0b869",
+   "bytes": 6198345,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    119.726,
+    87.435,
+    68.432
+   ]
+  },
+  "s2048a.first": {
+   "sha256": "fb5b001838f7",
+   "bytes": 6197579,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    119.726,
+    87.435,
+    68.431
+   ]
+  },
+  "s2048a.second": {
+   "sha256": "fb5b001838f7",
+   "bytes": 6197579,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    119.726,
+    87.435,
+    68.431
+   ]
+  },
+  "s2048a.third": {
+   "sha256": "fb5b001838f7",
+   "bytes": 6197579,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    119.726,
+    87.435,
+    68.431
+   ]
+  },
+  "s512b.first": {
+   "sha256": "9630ea549736",
+   "bytes": 6142110,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    118.579,
+    86.464,
+    67.618
+   ]
+  },
+  "s512b.second": {
+   "sha256": "9630ea549736",
+   "bytes": 6142110,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    118.579,
+    86.464,
+    67.618
+   ]
+  },
+  "s512b.third": {
+   "sha256": "9630ea549736",
+   "bytes": 6142110,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    118.579,
+    86.464,
+    67.618
+   ]
+  },
+  "s1024b.first": {
+   "sha256": "7cddcca0b869",
+   "bytes": 6198345,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    119.726,
+    87.435,
+    68.432
+   ]
+  },
+  "s1024b.second": {
+   "sha256": "7cddcca0b869",
+   "bytes": 6198345,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    119.726,
+    87.435,
+    68.432
+   ]
+  },
+  "s1024b.third": {
+   "sha256": "7cddcca0b869",
+   "bytes": 6198345,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    119.726,
+    87.435,
+    68.432
+   ]
+  },
+  "s2048b.first": {
+   "sha256": "fb5b001838f7",
+   "bytes": 6197579,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    119.726,
+    87.435,
+    68.431
+   ]
+  },
+  "s2048b.second": {
+   "sha256": "fb5b001838f7",
+   "bytes": 6197579,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    119.726,
+    87.435,
+    68.431
+   ]
+  },
+  "s2048b.third": {
+   "sha256": "fb5b001838f7",
+   "bytes": 6197579,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    119.726,
+    87.435,
+    68.431
+   ]
+  },
+  "software.usual": {
+   "sha256": "f98754ff7a5c",
+   "bytes": 6183670,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    119.766,
+    87.469,
+    68.45
+   ]
+  },
+  "software.top2048": {
+   "sha256": "746f5e3017ee",
+   "bytes": 6180057,
+   "size": [
+    2720,
+    1530
+   ],
+   "meanRGB": [
+    119.764,
+    87.467,
+    68.449
+   ]
+  }
+ },
+ "watch": {
+  "s512a.first": [
+   "9630ea549736",
+   "the card's usual still"
+  ],
+  "s512a.second": [
+   "9630ea549736",
+   "the card's usual still"
+  ],
+  "s512a.third": [
+   "9630ea549736",
+   "the card's usual still"
+  ],
+  "s1024a.first": [
+   "7cddcca0b869",
+   "a hash not seen before"
+  ],
+  "s1024a.second": [
+   "7cddcca0b869",
+   "a hash not seen before"
+  ],
+  "s1024a.third": [
+   "7cddcca0b869",
+   "a hash not seen before"
+  ],
+  "s2048a.first": [
+   "fb5b001838f7",
+   "the card's 2048 still of job 9"
+  ],
+  "s2048a.second": [
+   "fb5b001838f7",
+   "the card's 2048 still of job 9"
+  ],
+  "s2048a.third": [
+   "fb5b001838f7",
+   "the card's 2048 still of job 9"
+  ],
+  "s512b.first": [
+   "9630ea549736",
+   "the card's usual still"
+  ],
+  "s512b.second": [
+   "9630ea549736",
+   "the card's usual still"
+  ],
+  "s512b.third": [
+   "9630ea549736",
+   "the card's usual still"
+  ],
+  "s1024b.first": [
+   "7cddcca0b869",
+   "a hash not seen before"
+  ],
+  "s1024b.second": [
+   "7cddcca0b869",
+   "a hash not seen before"
+  ],
+  "s1024b.third": [
+   "7cddcca0b869",
+   "a hash not seen before"
+  ],
+  "s2048b.first": [
+   "fb5b001838f7",
+   "the card's 2048 still of job 9"
+  ],
+  "s2048b.second": [
+   "fb5b001838f7",
+   "the card's 2048 still of job 9"
+  ],
+  "s2048b.third": [
+   "fb5b001838f7",
+   "the card's 2048 still of job 9"
+  ],
+  "software.usual": [
+   "f98754ff7a5c",
+   "software's usual still"
+  ],
+  "software.top2048": [
+   "746f5e3017ee",
+   "software's 2048 still"
+  ]
+ },
+ "rareStillSeen": [],
+ "apart": {
+  "s512a.first | software.usual": {
+   "pxAnyApart": 1968022,
+   "pxOver8": 193899,
+   "pxOver32": 52876,
+   "meanApart": 1.9015,
+   "most": 173,
+   "boxOver8": [
+    0,
+    8,
+    2719,
+    1529
+   ],
+   "over8FirstDarker": 182589,
+   "over8FirstLighter": 11305,
+   "over8ByThirdLeftMidRight": [
+    178027,
+    12297,
+    3575
+   ],
+   "boxOver32": [
+    0,
+    47,
+    2715,
+    1529
+   ],
+   "over32FirstDarker": 51586,
+   "over32FirstLighter": 1290,
+   "over32ByThirdLeftMidRight": [
+    51279,
+    1320,
+    277
+   ],
+   "gridOver8_16x9_cells170": [
+    [
+     2070,
+     3715,
+     786,
+     0,
+     0,
+     1,
+     14,
+     20,
+     16,
+     13,
+     0,
+     15,
+     36,
+     75,
+     12,
+     11
+    ],
+    [
+     9997,
+     18300,
+     12177,
+     23,
+     0,
+     0,
+     21,
+     11,
+     29,
+     91,
+     187,
+     13,
+     107,
+     4,
+     331,
+     97
+    ],
+    [
+     4449,
+     5083,
+     13833,
+     2543,
+     776,
+     1851,
+     319,
+     67,
+     189,
+     360,
+     373,
+     30,
+     120,
+     58,
+     103,
+     546
+    ],
+    [
+     15,
+     5,
+     1947,
+     619,
+     621,
+     2,
+     1016,
+     80,
+     45,
+     224,
+     211,
+     66,
+     100,
+     101,
+     9,
+     43
+    ],
+    [
+     14961,
+     10335,
+     64,
+     4475,
+     1820,
+     6,
+     1030,
+     62,
+     37,
+     102,
+     107,
+     11,
+     233,
+     115,
+     35,
+     29
+    ],
+    [
+     14848,
+     1173,
+     53,
+     350,
+     3512,
+     48,
+     313,
+     30,
+     25,
+     282,
+     360,
+     114,
+     48,
+     32,
+     20,
+     14
+    ],
+    [
+     13035,
+     12692,
+     10022,
+     4056,
+     65,
+     132,
+     158,
+     186,
+     87,
+     30,
+     59,
+     22,
+     71,
+     39,
+     32,
+     11
+    ],
+    [
+     7750,
+     685,
+     95,
+     41,
+     74,
+     58,
+     1314,
+     1523,
+     1185,
+     21,
+     70,
+     41,
+     47,
+     21,
+     8,
+     24
+    ],
+    [
+     42,
+     2,
+     0,
+     96,
+     54,
+     20,
+     122,
+     278,
+     282,
+     119,
+     13,
+     0,
+     5,
+     54,
+     13,
+     525
+    ]
+   ]
+  },
+  "s1024a.first | software.usual": {
+   "pxAnyApart": 1823361,
+   "pxOver8": 22364,
+   "pxOver32": 1641,
+   "meanApart": 0.7612,
+   "most": 173,
+   "boxOver8": [
+    0,
+    8,
+    2719,
+    1529
+   ],
+   "over8FirstDarker": 10330,
+   "over8FirstLighter": 12029,
+   "over8ByThirdLeftMidRight": [
+    5988,
+    12301,
+    4075
+   ],
+   "boxOver32": [
+    22,
+    47,
+    2715,
+    1529
+   ],
+   "over32FirstDarker": 346,
+   "over32FirstLighter": 1295,
+   "over32ByThirdLeftMidRight": [
+    43,
+    1320,
+    278
+   ],
+   "gridOver8_16x9_cells170": [
+    [
+     18,
+     22,
+     3,
+     0,
+     0,
+     1,
+     14,
+     20,
+     16,
+     13,
+     0,
+     15,
+     36,
+     75,
+     12,
+     11
+    ],
+    [
+     112,
+     340,
+     194,
+     6,
+     0,
+     0,
+     21,
+     11,
+     29,
+     91,
+     187,
+     13,
+     107,
+     4,
+     331,
+     97
+    ],
+    [
+     199,
+     213,
+     86,
+     1042,
+     776,
+     1851,
+     319,
+     67,
+     189,
+     360,
+     373,
+     30,
+     119,
+     73,
+     104,
+     548
+    ],
+    [
+     15,
+     5,
+     17,
+     225,
+     621,
+     2,
+     1016,
+     85,
+     45,
+     224,
+     211,
+     66,
+     100,
+     101,
+     9,
+     43
+    ],
+    [
+     21,
+     245,
+     36,
+     11,
+     23,
+     6,
+     1030,
+     61,
+     37,
+     102,
+     107,
+     11,
+     338,
+     115,
+     243,
+     45
+    ],
+    [
+     0,
+     1,
+     53,
+     154,
+     34,
+     46,
+     313,
+     30,
+     25,
+     282,
+     360,
+     114,
+     200,
+     32,
+     22,
+     14
+    ],
+    [
+     0,
+     0,
+     98,
+     213,
+     29,
+     132,
+     158,
+     186,
+     87,
+     30,
+     59,
+     22,
+     71,
+     39,
+     32,
+     11
+    ],
+    [
+     6,
+     0,
+     95,
+     41,
+     74,
+     58,
+     1314,
+     1523,
+     1185,
+     21,
+     70,
+     41,
+     47,
+     21,
+     8,
+     24
+    ],
+    [
+     42,
+     2,
+     0,
+     96,
+     54,
+     20,
+     122,
+     278,
+     282,
+     119,
+     13,
+     0,
+     5,
+     54,
+     13,
+     525
+    ]
+   ]
+  },
+  "s2048a.first | software.usual": {
+   "pxAnyApart": 1824529,
+   "pxOver8": 23296,
+   "pxOver32": 1641,
+   "meanApart": 0.7657,
+   "most": 173,
+   "boxOver8": [
+    0,
+    8,
+    2719,
+    1529
+   ],
+   "over8FirstDarker": 10922,
+   "over8FirstLighter": 12369,
+   "over8ByThirdLeftMidRight": [
+    6358,
+    12316,
+    4622
+   ],
+   "boxOver32": [
+    22,
+    47,
+    2715,
+    1529
+   ],
+   "over32FirstDarker": 346,
+   "over32FirstLighter": 1295,
+   "over32ByThirdLeftMidRight": [
+    43,
+    1320,
+    278
+   ],
+   "gridOver8_16x9_cells170": [
+    [
+     18,
+     22,
+     3,
+     0,
+     0,
+     1,
+     14,
+     20,
+     16,
+     13,
+     0,
+     15,
+     36,
+     75,
+     12,
+     11
+    ],
+    [
+     112,
+     340,
+     194,
+     6,
+     0,
+     0,
+     21,
+     11,
+     29,
+     91,
+     187,
+     13,
+     107,
+     4,
+     331,
+     97
+    ],
+    [
+     240,
+     211,
+     219,
+     1042,
+     776,
+     1851,
+     319,
+     66,
+     189,
+     360,
+     373,
+     30,
+     120,
+     131,
+     107,
+     562
+    ],
+    [
+     15,
+     5,
+     19,
+     227,
+     621,
+     2,
+     1016,
+     95,
+     50,
+     224,
+     211,
+     66,
+     100,
+     102,
+     9,
+     43
+    ],
+    [
+     29,
+     431,
+     36,
+     11,
+     23,
+     6,
+     1030,
+     61,
+     37,
+     103,
+     107,
+     11,
+     444,
+     115,
+     452,
+     55
+    ],
+    [
+     0,
+     1,
+     53,
+     154,
+     34,
+     46,
+     313,
+     30,
+     25,
+     282,
+     360,
+     114,
+     340,
+     32,
+     27,
+     14
+    ],
+    [
+     0,
+     0,
+     98,
+     213,
+     29,
+     132,
+     158,
+     186,
+     87,
+     30,
+     59,
+     22,
+     71,
+     39,
+     32,
+     11
+    ],
+    [
+     6,
+     0,
+     95,
+     41,
+     74,
+     58,
+     1314,
+     1523,
+     1185,
+     21,
+     70,
+     41,
+     47,
+     21,
+     8,
+     24
+    ],
+    [
+     42,
+     2,
+     0,
+     96,
+     54,
+     20,
+     122,
+     278,
+     282,
+     119,
+     13,
+     0,
+     5,
+     54,
+     13,
+     525
+    ]
+   ]
+  },
+  "s512b.first | software.usual": {
+   "pxAnyApart": 1968022,
+   "pxOver8": 193899,
+   "pxOver32": 52876,
+   "meanApart": 1.9015,
+   "most": 173,
+   "boxOver8": [
+    0,
+    8,
+    2719,
+    1529
+   ],
+   "over8FirstDarker": 182589,
+   "over8FirstLighter": 11305,
+   "over8ByThirdLeftMidRight": [
+    178027,
+    12297,
+    3575
+   ],
+   "boxOver32": [
+    0,
+    47,
+    2715,
+    1529
+   ],
+   "over32FirstDarker": 51586,
+   "over32FirstLighter": 1290,
+   "over32ByThirdLeftMidRight": [
+    51279,
+    1320,
+    277
+   ],
+   "gridOver8_16x9_cells170": [
+    [
+     2070,
+     3715,
+     786,
+     0,
+     0,
+     1,
+     14,
+     20,
+     16,
+     13,
+     0,
+     15,
+     36,
+     75,
+     12,
+     11
+    ],
+    [
+     9997,
+     18300,
+     12177,
+     23,
+     0,
+     0,
+     21,
+     11,
+     29,
+     91,
+     187,
+     13,
+     107,
+     4,
+     331,
+     97
+    ],
+    [
+     4449,
+     5083,
+     13833,
+     2543,
+     776,
+     1851,
+     319,
+     67,
+     189,
+     360,
+     373,
+     30,
+     120,
+     58,
+     103,
+     546
+    ],
+    [
+     15,
+     5,
+     1947,
+     619,
+     621,
+     2,
+     1016,
+     80,
+     45,
+     224,
+     211,
+     66,
+     100,
+     101,
+     9,
+     43
+    ],
+    [
+     14961,
+     10335,
+     64,
+     4475,
+     1820,
+     6,
+     1030,
+     62,
+     37,
+     102,
+     107,
+     11,
+     233,
+     115,
+     35,
+     29
+    ],
+    [
+     14848,
+     1173,
+     53,
+     350,
+     3512,
+     48,
+     313,
+     30,
+     25,
+     282,
+     360,
+     114,
+     48,
+     32,
+     20,
+     14
+    ],
+    [
+     13035,
+     12692,
+     10022,
+     4056,
+     65,
+     132,
+     158,
+     186,
+     87,
+     30,
+     59,
+     22,
+     71,
+     39,
+     32,
+     11
+    ],
+    [
+     7750,
+     685,
+     95,
+     41,
+     74,
+     58,
+     1314,
+     1523,
+     1185,
+     21,
+     70,
+     41,
+     47,
+     21,
+     8,
+     24
+    ],
+    [
+     42,
+     2,
+     0,
+     96,
+     54,
+     20,
+     122,
+     278,
+     282,
+     119,
+     13,
+     0,
+     5,
+     54,
+     13,
+     525
+    ]
+   ]
+  },
+  "s1024b.first | software.usual": {
+   "pxAnyApart": 1823361,
+   "pxOver8": 22364,
+   "pxOver32": 1641,
+   "meanApart": 0.7612,
+   "most": 173,
+   "boxOver8": [
+    0,
+    8,
+    2719,
+    1529
+   ],
+   "over8FirstDarker": 10330,
+   "over8FirstLighter": 12029,
+   "over8ByThirdLeftMidRight": [
+    5988,
+    12301,
+    4075
+   ],
+   "boxOver32": [
+    22,
+    47,
+    2715,
+    1529
+   ],
+   "over32FirstDarker": 346,
+   "over32FirstLighter": 1295,
+   "over32ByThirdLeftMidRight": [
+    43,
+    1320,
+    278
+   ],
+   "gridOver8_16x9_cells170": [
+    [
+     18,
+     22,
+     3,
+     0,
+     0,
+     1,
+     14,
+     20,
+     16,
+     13,
+     0,
+     15,
+     36,
+     75,
+     12,
+     11
+    ],
+    [
+     112,
+     340,
+     194,
+     6,
+     0,
+     0,
+     21,
+     11,
+     29,
+     91,
+     187,
+     13,
+     107,
+     4,
+     331,
+     97
+    ],
+    [
+     199,
+     213,
+     86,
+     1042,
+     776,
+     1851,
+     319,
+     67,
+     189,
+     360,
+     373,
+     30,
+     119,
+     73,
+     104,
+     548
+    ],
+    [
+     15,
+     5,
+     17,
+     225,
+     621,
+     2,
+     1016,
+     85,
+     45,
+     224,
+     211,
+     66,
+     100,
+     101,
+     9,
+     43
+    ],
+    [
+     21,
+     245,
+     36,
+     11,
+     23,
+     6,
+     1030,
+     61,
+     37,
+     102,
+     107,
+     11,
+     338,
+     115,
+     243,
+     45
+    ],
+    [
+     0,
+     1,
+     53,
+     154,
+     34,
+     46,
+     313,
+     30,
+     25,
+     282,
+     360,
+     114,
+     200,
+     32,
+     22,
+     14
+    ],
+    [
+     0,
+     0,
+     98,
+     213,
+     29,
+     132,
+     158,
+     186,
+     87,
+     30,
+     59,
+     22,
+     71,
+     39,
+     32,
+     11
+    ],
+    [
+     6,
+     0,
+     95,
+     41,
+     74,
+     58,
+     1314,
+     1523,
+     1185,
+     21,
+     70,
+     41,
+     47,
+     21,
+     8,
+     24
+    ],
+    [
+     42,
+     2,
+     0,
+     96,
+     54,
+     20,
+     122,
+     278,
+     282,
+     119,
+     13,
+     0,
+     5,
+     54,
+     13,
+     525
+    ]
+   ]
+  },
+  "s2048b.first | software.usual": {
+   "pxAnyApart": 1824529,
+   "pxOver8": 23296,
+   "pxOver32": 1641,
+   "meanApart": 0.7657,
+   "most": 173,
+   "boxOver8": [
+    0,
+    8,
+    2719,
+    1529
+   ],
+   "over8FirstDarker": 10922,
+   "over8FirstLighter": 12369,
+   "over8ByThirdLeftMidRight": [
+    6358,
+    12316,
+    4622
+   ],
+   "boxOver32": [
+    22,
+    47,
+    2715,
+    1529
+   ],
+   "over32FirstDarker": 346,
+   "over32FirstLighter": 1295,
+   "over32ByThirdLeftMidRight": [
+    43,
+    1320,
+    278
+   ],
+   "gridOver8_16x9_cells170": [
+    [
+     18,
+     22,
+     3,
+     0,
+     0,
+     1,
+     14,
+     20,
+     16,
+     13,
+     0,
+     15,
+     36,
+     75,
+     12,
+     11
+    ],
+    [
+     112,
+     340,
+     194,
+     6,
+     0,
+     0,
+     21,
+     11,
+     29,
+     91,
+     187,
+     13,
+     107,
+     4,
+     331,
+     97
+    ],
+    [
+     240,
+     211,
+     219,
+     1042,
+     776,
+     1851,
+     319,
+     66,
+     189,
+     360,
+     373,
+     30,
+     120,
+     131,
+     107,
+     562
+    ],
+    [
+     15,
+     5,
+     19,
+     227,
+     621,
+     2,
+     1016,
+     95,
+     50,
+     224,
+     211,
+     66,
+     100,
+     102,
+     9,
+     43
+    ],
+    [
+     29,
+     431,
+     36,
+     11,
+     23,
+     6,
+     1030,
+     61,
+     37,
+     103,
+     107,
+     11,
+     444,
+     115,
+     452,
+     55
+    ],
+    [
+     0,
+     1,
+     53,
+     154,
+     34,
+     46,
+     313,
+     30,
+     25,
+     282,
+     360,
+     114,
+     340,
+     32,
+     27,
+     14
+    ],
+    [
+     0,
+     0,
+     98,
+     213,
+     29,
+     132,
+     158,
+     186,
+     87,
+     30,
+     59,
+     22,
+     71,
+     39,
+     32,
+     11
+    ],
+    [
+     6,
+     0,
+     95,
+     41,
+     74,
+     58,
+     1314,
+     1523,
+     1185,
+     21,
+     70,
+     41,
+     47,
+     21,
+     8,
+     24
+    ],
+    [
+     42,
+     2,
+     0,
+     96,
+     54,
+     20,
+     122,
+     278,
+     282,
+     119,
+     13,
+     0,
+     5,
+     54,
+     13,
+     525
+    ]
+   ]
+  },
+  "s1024a.first | s512a.first": {
+   "pxAnyApart": 270119,
+   "pxOver8": 173144,
+   "pxOver32": 51271,
+   "meanApart": 1.1878,
+   "most": 61,
+   "boxOver8": [
+    0,
+    133,
+    2594,
+    1260
+   ],
+   "over8FirstDarker": 396,
+   "over8FirstLighter": 172748,
+   "over8ByThirdLeftMidRight": [
+    172641,
+    3,
+    500
+   ],
+   "boxOver32": [
+    0,
+    134,
+    739,
+    1249
+   ],
+   "over32FirstDarker": 0,
+   "over32FirstLighter": 51271,
+   "over32ByThirdLeftMidRight": [
+    51271,
+    0,
+    0
+   ],
+   "gridOver8_16x9_cells170": [
+    [
+     2091,
+     3734,
+     804,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     9971,
+     18300,
+     12199,
+     23,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4225,
+     4902,
+     13756,
+     1511,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     16,
+     2,
+     1
+    ],
+    [
+     0,
+     0,
+     1990,
+     400,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     14886,
+     10185,
+     36,
+     4460,
+     1778,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     102,
+     0,
+     210,
+     17
+    ],
+    [
+     14800,
+     1159,
+     0,
+     202,
+     3467,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     151,
+     0,
+     1,
+     0
+    ],
+    [
+     12980,
+     12680,
+     9887,
+     3762,
+     39,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     7736,
+     678,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "s2048a.first | s512a.first": {
+   "pxAnyApart": 270347,
+   "pxOver8": 173587,
+   "pxOver32": 51345,
+   "meanApart": 1.1906,
+   "most": 61,
+   "boxOver8": [
+    0,
+    133,
+    2594,
+    1260
+   ],
+   "over8FirstDarker": 751,
+   "over8FirstLighter": 172836,
+   "over8ByThirdLeftMidRight": [
+    172529,
+    20,
+    1038
+   ],
+   "boxOver32": [
+    0,
+    134,
+    739,
+    1249
+   ],
+   "over32FirstDarker": 0,
+   "over32FirstLighter": 51345,
+   "over32ByThirdLeftMidRight": [
+    51345,
+    0,
+    0
+   ],
+   "gridOver8_16x9_cells170": [
+    [
+     2091,
+     3734,
+     804,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     9971,
+     18300,
+     12199,
+     23,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4209,
+     4907,
+     13696,
+     1511,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     58,
+     4,
+     16
+    ],
+    [
+     0,
+     0,
+     2004,
+     399,
+     0,
+     0,
+     0,
+     15,
+     4,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     14873,
+     10132,
+     41,
+     4466,
+     1778,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     210,
+     0,
+     421,
+     28
+    ],
+    [
+     14800,
+     1160,
+     0,
+     202,
+     3466,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     291,
+     0,
+     6,
+     0
+    ],
+    [
+     12981,
+     12680,
+     9887,
+     3762,
+     39,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     7736,
+     678,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "s2048a.first | s1024a.first": {
+   "pxAnyApart": 12485,
+   "pxOver8": 270,
+   "pxOver32": 0,
+   "meanApart": 0.0059,
+   "most": 22,
+   "boxOver8": [
+    195,
+    374,
+    2603,
+    948
+   ],
+   "over8FirstDarker": 238,
+   "over8FirstLighter": 32,
+   "over8ByThirdLeftMidRight": [
+    81,
+    1,
+    188
+   ],
+   "gridOver8_16x9_cells170": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     13,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     8,
+     0,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     68,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     26,
+     0,
+     68,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     81,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "s512b.first | s512a.first": {
+   "pxAnyApart": 0,
+   "pxOver8": 0,
+   "pxOver32": 0,
+   "meanApart": 0.0,
+   "most": 0
+  },
+  "s1024b.first | s1024a.first": {
+   "pxAnyApart": 0,
+   "pxOver8": 0,
+   "pxOver32": 0,
+   "meanApart": 0.0,
+   "most": 0
+  },
+  "s2048b.first | s2048a.first": {
+   "pxAnyApart": 0,
+   "pxOver8": 0,
+   "pxOver32": 0,
+   "meanApart": 0.0,
+   "most": 0
+  },
+  "s2048a.first | software.top2048": {
+   "pxAnyApart": 1809571,
+   "pxOver8": 21492,
+   "pxOver32": 1640,
+   "meanApart": 0.7503,
+   "most": 173,
+   "boxOver8": [
+    0,
+    8,
+    2719,
+    1529
+   ],
+   "over8FirstDarker": 9660,
+   "over8FirstLighter": 11827,
+   "over8ByThirdLeftMidRight": [
+    5624,
+    12294,
+    3574
+   ],
+   "boxOver32": [
+    22,
+    47,
+    2715,
+    1529
+   ],
+   "over32FirstDarker": 345,
+   "over32FirstLighter": 1295,
+   "over32ByThirdLeftMidRight": [
+    42,
+    1320,
+    278
+   ]
+  },
+  "s512a.second | s512a.first": {
+   "pxAnyApart": 0,
+   "pxOver8": 0,
+   "pxOver32": 0,
+   "meanApart": 0.0,
+   "most": 0
+  },
+  "s512a.third | s512a.first": {
+   "pxAnyApart": 0,
+   "pxOver8": 0,
+   "pxOver32": 0,
+   "meanApart": 0.0,
+   "most": 0
+  },
+  "s1024a.second | s1024a.first": {
+   "pxAnyApart": 0,
+   "pxOver8": 0,
+   "pxOver32": 0,
+   "meanApart": 0.0,
+   "most": 0
+  },
+  "s1024a.third | s1024a.first": {
+   "pxAnyApart": 0,
+   "pxOver8": 0,
+   "pxOver32": 0,
+   "meanApart": 0.0,
+   "most": 0
+  },
+  "s2048a.second | s2048a.first": {
+   "pxAnyApart": 0,
+   "pxOver8": 0,
+   "pxOver32": 0,
+   "meanApart": 0.0,
+   "most": 0
+  },
+  "s2048a.third | s2048a.first": {
+   "pxAnyApart": 0,
+   "pxOver8": 0,
+   "pxOver32": 0,
+   "meanApart": 0.0,
+   "most": 0
+  },
+  "s512b.second | s512b.first": {
+   "pxAnyApart": 0,
+   "pxOver8": 0,
+   "pxOver32": 0,
+   "meanApart": 0.0,
+   "most": 0
+  },
+  "s512b.third | s512b.first": {
+   "pxAnyApart": 0,
+   "pxOver8": 0,
+   "pxOver32": 0,
+   "meanApart": 0.0,
+   "most": 0
+  },
+  "s1024b.second | s1024b.first": {
+   "pxAnyApart": 0,
+   "pxOver8": 0,
+   "pxOver32": 0,
+   "meanApart": 0.0,
+   "most": 0
+  },
+  "s1024b.third | s1024b.first": {
+   "pxAnyApart": 0,
+   "pxOver8": 0,
+   "pxOver32": 0,
+   "meanApart": 0.0,
+   "most": 0
+  },
+  "s2048b.second | s2048b.first": {
+   "pxAnyApart": 0,
+   "pxOver8": 0,
+   "pxOver32": 0,
+   "meanApart": 0.0,
+   "most": 0
+  },
+  "s2048b.third | s2048b.first": {
+   "pxAnyApart": 0,
+   "pxOver8": 0,
+   "pxOver32": 0,
+   "meanApart": 0.0,
+   "most": 0
+  }
+ },
+ "browserStderr": "",
+ "endedUtc": "2026-12-09 11:49:24",
+ "secondsOnTheCard": 174.9,
+ "volumeRemoved": [
+  "/ten19.json"
+ ],
+ "volumeAfter": [
+  [
+   "/cardparts7.json",
+   3548
+  ],
+  [
+   "/cardparts8.json",
+   42127
+  ],
+  [
+   "/cardread.json",
+   3870
+  ],
+  [
+   "/cardread2.json",
+   9124
+  ],
+  [
+   "/cardread3.json",
+   7969
+  ],
+  [
+   "/cardread4.json",
+   23372
+  ],
+  [
+   "/cardread5.json",
+   6633
+  ],
+  [
+   "/cardread6.json",
+   6635
+  ]
+ ],
+ "minutesWithCleanup": 2.93,
+ "secondsOnTheCardWithCleanup": 175.7
+}
