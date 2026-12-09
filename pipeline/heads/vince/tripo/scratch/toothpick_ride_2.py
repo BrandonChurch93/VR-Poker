@@ -450,7 +450,7 @@ def say_rows(rec, out):
                 bits.append(f"{line} not read"); continue
             s = f"{line} {'green' if r['ok'] else 'RED'}"
             if line == "585": s += f" ({r['clear']:+.2f} mm)"
-            if line == "596": s += f" (showing by tenth {r.get('shows')})"
+            if line == "596": s += f" (showing by tenth, upper then lower row: {r.get('shows')})"
             if line == "665": s += f" (open of 13 by tenth {r.get('open')})"
             if line == "540": s += f" (cells {cells_540(r)})"
             bits.append(s)
