@@ -1,0 +1,807 @@
+{
+ "machine": {
+  "nvidia": "Tesla T4, 620.70.06, 15360 MiB, 4 MiB",
+  "libs": "libEGL.so.1 libEGL.so.1.1.0 libEGL_mesa.so.0 libEGL_mesa.so.0.0.0 libEGL_nvidia.so.0 libEGL_nvidia.so.620.70.06 libGLESv1_CM_nvidia.so.1 libGLESv1_CM_nvidia.so.620.70.06 libGLESv2_nvidia.so.2 libGLESv2_nvidia.so.620.70.06 libGLX_nvidia.so.0 libGLX_nvidia.so.620.70.06 libnvidia-allocator.so.1 libnvidia-allocator.so.620.70.06 libnvidia-cfg.so.1 libnvidia-cfg.so.620.70.06 libnvidia-eglcore.so.620.70.06 libnvidia-encode.so.1 libnvidia-encode.so.620.70.06 libnvidia-fbc.so.1 libnvidia-fbc.so.620.70.06 libnvidia-glcore.so.620.70.06 libnvidia-glsi.so.620.70.06 libnvidia-glvkspirv.so.620.70.06 libnvidia-gpucomp.so.620.70.06 libnvidia-ml.so.1 libnvidia-ml.so.620.70.06 libnvidia-ngx.so.1 libnvidia-ngx.so.620.70.06 libnvidia-nvvm.so.4 libnvidia-nvvm.so.620.70.06 libnvidia-opencl.so.1 libnvidia-opencl.so.620.70.06 libnvidia-opticalflow.so libnvidia-opticalflow.so.1 libnvidia-opticalflow.so.620.70.06 libnvidia-pkcs11-openssl3.so.620.70.06 libnvidia-pkcs11.so.620.70.06 libnvidia-ptxjitcompiler.so.1 libnvidia-ptxjitcompiler.so.620.70.06 libnvidia-rtcore.so.620.70.06 libnvidia-tls.so.620.70.06 libvdpau_nvidia.so.1 libvdpau_nvidia.so.620.70.06 libvulkan.so.1 libvulkan.so.1.3.239 libvulkan_intel.so libvulkan_intel_hasvk.so libvulkan_lvp.so libvulkan_radeon.so",
+  "vulkaninfo": "deviceName         = Tesla T4\n\tdriverName         = NVIDIA\n\tdeviceName         = llvmpipe (LLVM 15.0.6, 256 bits)\n\tdriverName         = llvmpipe",
+  "cpu": "4\nmodel name\t: unknown",
+  "folder": "index-Biq_BxHE.js\n{  \"commit\": \"cc39f4752\",  \"file\": \"lobby-still.png\",  \"tier",
+  "browser": "/root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
+ },
+ "startedUtc": "2026-12-09 10:32:59",
+ "loads": [
+  {
+   "load": "last1",
+   "atMinute": 0.08,
+   "line": {
+    "mode": "game",
+    "moments": "last",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "readyS": 8.49,
+    "first": "9630ea549736",
+    "second": "9630ea549736",
+    "seconds": 35.78,
+    "error": null,
+    "countFault": null,
+    "at": [
+     {
+      "label": "1 after ready",
+      "cardMiB": 95,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "library": {
+       "geometries": 0,
+       "textures": 0,
+       "programs": 0
+      },
+      "maps": "not asked",
+      "own": "not asked",
+      "second": "not asked"
+     },
+     {
+      "label": "2 right before the first still",
+      "cardMiB": 95,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "library": {
+       "geometries": 0,
+       "textures": 0,
+       "programs": 0
+      },
+      "maps": "not asked",
+      "own": "not asked",
+      "second": "not asked"
+     },
+     {
+      "label": "3 after the first still",
+      "cardMiB": 1569,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 820.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "library": {
+       "geometries": 120,
+       "textures": 143,
+       "programs": 102
+      },
+      "maps": "sal:0/157085/105059 copy 262144/0/0 vince:262144/0/0 copy 262144/0/0 donnie:0/202656/59488 copy 262144/0/0",
+      "own": "1/24 right, 23 empty, 0 other, copies 13/13 same",
+      "second": "1/24 right, 23 empty, 0 other, copies 13/13 same",
+      "mapsAfter": "sal:0/157085/105059 copy 262144/0/0 vince:262144/0/0 copy 262144/0/0 donnie:0/202656/59488 copy 262144/0/0"
+     },
+     {
+      "label": "4 after a second still",
+      "cardMiB": 1570,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 820.6 MB, rb 1 15.9 MB, buf 652 36.7 MB",
+       "ctx2: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "library": {
+       "geometries": 120,
+       "textures": 143,
+       "programs": 102
+      },
+      "maps": "sal:0/157085/105059 copy 262144/0/0 vince:262144/0/0 copy 262144/0/0 donnie:0/202656/59488 copy 262144/0/0",
+      "own": "not asked",
+      "second": "not asked"
+     }
+    ]
+   },
+   "seconds": 36.0,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "all1",
+   "atMinute": 0.74,
+   "line": {
+    "mode": "game",
+    "moments": "all",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "readyS": 8.46,
+    "first": "9630ea549736",
+    "second": "9630ea549736",
+    "seconds": 22.83,
+    "error": null,
+    "countFault": null,
+    "at": [
+     {
+      "label": "1 after ready",
+      "cardMiB": 95,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "library": {
+       "geometries": 0,
+       "textures": 0,
+       "programs": 0
+      },
+      "maps": "sal:not made yet vince:not made yet donnie:not made yet",
+      "own": "24/24 right, 0 empty, 0 other, copies 13/13 same",
+      "second": "24/24 right, 0 empty, 0 other, copies 13/13 same",
+      "mapsAfter": "sal:not made yet vince:not made yet donnie:not made yet"
+     },
+     {
+      "label": "2 right before the first still",
+      "cardMiB": 89,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx2: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "library": {
+       "geometries": 0,
+       "textures": 0,
+       "programs": 0
+      },
+      "maps": "sal:not made yet vince:not made yet donnie:not made yet",
+      "own": "24/24 right, 0 empty, 0 other, copies 13/13 same",
+      "second": "24/24 right, 0 empty, 0 other, copies 13/13 same",
+      "mapsAfter": "sal:not made yet vince:not made yet donnie:not made yet"
+     },
+     {
+      "label": "3 after the first still",
+      "cardMiB": 1570,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 820.6 MB, rb 1 15.9 MB, buf 652 36.7 MB",
+       "ctx2: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "library": {
+       "geometries": 120,
+       "textures": 143,
+       "programs": 102
+      },
+      "maps": "sal:0/157085/105059 copy 262144/0/0 vince:262144/0/0 copy 262144/0/0 donnie:0/202656/59488 copy 262144/0/0",
+      "own": "1/24 right, 23 empty, 0 other, copies 13/13 same",
+      "second": "1/24 right, 23 empty, 0 other, copies 13/13 same",
+      "mapsAfter": "sal:0/157085/105059 copy 262144/0/0 vince:262144/0/0 copy 262144/0/0 donnie:0/202656/59488 copy 262144/0/0"
+     },
+     {
+      "label": "4 after a second still",
+      "cardMiB": 1570,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 820.6 MB, rb 1 15.9 MB, buf 652 36.7 MB",
+       "ctx2: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "library": {
+       "geometries": 120,
+       "textures": 143,
+       "programs": 102
+      },
+      "maps": "sal:0/157085/105059 copy 262144/0/0 vince:262144/0/0 copy 262144/0/0 donnie:0/202656/59488 copy 262144/0/0",
+      "own": "not asked",
+      "second": "not asked"
+     }
+    ]
+   },
+   "seconds": 22.9,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "last2",
+   "atMinute": 1.18,
+   "line": {
+    "mode": "game",
+    "moments": "last",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "readyS": 8.51,
+    "first": "9630ea549736",
+    "second": "9630ea549736",
+    "seconds": 19.9,
+    "error": null,
+    "countFault": null,
+    "at": [
+     {
+      "label": "1 after ready",
+      "cardMiB": 95,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "library": {
+       "geometries": 0,
+       "textures": 0,
+       "programs": 0
+      },
+      "maps": "not asked",
+      "own": "not asked",
+      "second": "not asked"
+     },
+     {
+      "label": "2 right before the first still",
+      "cardMiB": 95,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "library": {
+       "geometries": 0,
+       "textures": 0,
+       "programs": 0
+      },
+      "maps": "not asked",
+      "own": "not asked",
+      "second": "not asked"
+     },
+     {
+      "label": "3 after the first still",
+      "cardMiB": 1577,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 820.6 MB, rb 1 15.9 MB, buf 652 36.7 MB"
+      ],
+      "library": {
+       "geometries": 120,
+       "textures": 143,
+       "programs": 102
+      },
+      "maps": "sal:0/157085/105059 copy 262144/0/0 vince:262144/0/0 copy 262144/0/0 donnie:0/202656/59488 copy 262144/0/0",
+      "own": "1/24 right, 23 empty, 0 other, copies 13/13 same",
+      "second": "1/24 right, 23 empty, 0 other, copies 13/13 same",
+      "mapsAfter": "sal:0/157085/105059 copy 262144/0/0 vince:262144/0/0 copy 262144/0/0 donnie:0/202656/59488 copy 262144/0/0"
+     },
+     {
+      "label": "4 after a second still",
+      "cardMiB": 1578,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 820.6 MB, rb 1 15.9 MB, buf 652 36.7 MB",
+       "ctx2: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "library": {
+       "geometries": 120,
+       "textures": 143,
+       "programs": 102
+      },
+      "maps": "sal:0/157085/105059 copy 262144/0/0 vince:262144/0/0 copy 262144/0/0 donnie:0/202656/59488 copy 262144/0/0",
+      "own": "not asked",
+      "second": "not asked"
+     }
+    ]
+   },
+   "seconds": 20.0,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "all2",
+   "atMinute": 1.57,
+   "line": {
+    "mode": "game",
+    "moments": "all",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "readyS": 8.57,
+    "first": "9630ea549736",
+    "second": "9630ea549736",
+    "seconds": 22.58,
+    "error": null,
+    "countFault": null,
+    "at": [
+     {
+      "label": "1 after ready",
+      "cardMiB": 95,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "library": {
+       "geometries": 0,
+       "textures": 0,
+       "programs": 0
+      },
+      "maps": "sal:not made yet vince:not made yet donnie:not made yet",
+      "own": "24/24 right, 0 empty, 0 other, copies 13/13 same",
+      "second": "24/24 right, 0 empty, 0 other, copies 13/13 same",
+      "mapsAfter": "sal:not made yet vince:not made yet donnie:not made yet"
+     },
+     {
+      "label": "2 right before the first still",
+      "cardMiB": 88,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 4 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx2: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "library": {
+       "geometries": 0,
+       "textures": 0,
+       "programs": 0
+      },
+      "maps": "sal:not made yet vince:not made yet donnie:not made yet",
+      "own": "24/24 right, 0 empty, 0 other, copies 13/13 same",
+      "second": "24/24 right, 0 empty, 0 other, copies 13/13 same",
+      "mapsAfter": "sal:not made yet vince:not made yet donnie:not made yet"
+     },
+     {
+      "label": "3 after the first still",
+      "cardMiB": 1578,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 820.6 MB, rb 1 15.9 MB, buf 652 36.7 MB",
+       "ctx2: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "library": {
+       "geometries": 120,
+       "textures": 143,
+       "programs": 102
+      },
+      "maps": "sal:0/157085/105059 copy 262144/0/0 vince:262144/0/0 copy 262144/0/0 donnie:0/202656/59488 copy 262144/0/0",
+      "own": "1/24 right, 23 empty, 0 other, copies 13/13 same",
+      "second": "1/24 right, 23 empty, 0 other, copies 13/13 same",
+      "mapsAfter": "sal:0/157085/105059 copy 262144/0/0 vince:262144/0/0 copy 262144/0/0 donnie:0/202656/59488 copy 262144/0/0"
+     },
+     {
+      "label": "4 after a second still",
+      "cardMiB": 1578,
+      "held": [
+       "ctx0: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB",
+       "ctx1: tex 147 820.6 MB, rb 1 15.9 MB, buf 652 36.7 MB",
+       "ctx2: tex 0 0 MB, rb 0 0 MB, buf 0 0 MB"
+      ],
+      "library": {
+       "geometries": 120,
+       "textures": 143,
+       "programs": 102
+      },
+      "maps": "sal:0/157085/105059 copy 262144/0/0 vince:262144/0/0 copy 262144/0/0 donnie:0/202656/59488 copy 262144/0/0",
+      "own": "not asked",
+      "second": "not asked"
+     }
+    ]
+   },
+   "seconds": 22.7,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "fill",
+   "atMinute": 2.01,
+   "line": {
+    "mode": "fill",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "fillToMiB": 15160,
+    "seconds": 32.59,
+    "error": null,
+    "steps": [
+     [
+      0,
+      0,
+      0,
+      38,
+      "-",
+      "-",
+      "12/24r 12e 0o c13/13"
+     ],
+     [
+      1,
+      16,
+      1024,
+      1062,
+      "-",
+      "-",
+      "12/24r 12e 0o c13/13"
+     ],
+     [
+      2,
+      32,
+      2048,
+      2086,
+      "-",
+      "-",
+      "12/24r 12e 0o c13/13"
+     ],
+     [
+      3,
+      48,
+      3072,
+      3110,
+      "-",
+      "-",
+      "20/24r 4e 0o c7/13"
+     ],
+     [
+      4,
+      64,
+      4096,
+      4134,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      5,
+      80,
+      5120,
+      5150,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      6,
+      96,
+      6144,
+      6174,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      7,
+      112,
+      7168,
+      7198,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      8,
+      128,
+      8192,
+      8222,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      9,
+      144,
+      9216,
+      9246,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      10,
+      160,
+      10240,
+      10270,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      11,
+      176,
+      11264,
+      11294,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      12,
+      192,
+      12288,
+      12318,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      13,
+      208,
+      13312,
+      13342,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      14,
+      224,
+      14336,
+      14366,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      15,
+      228,
+      14592,
+      14622,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      16,
+      232,
+      14848,
+      14878,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      17,
+      233,
+      14912,
+      14874,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      18,
+      234,
+      14976,
+      14874,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      19,
+      235,
+      15040,
+      14874,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      20,
+      236,
+      15104,
+      14874,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      21,
+      237,
+      15168,
+      14875,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      22,
+      238,
+      15232,
+      14875,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      23,
+      239,
+      15296,
+      14875,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      24,
+      240,
+      15360,
+      14875,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      25,
+      241,
+      15424,
+      14875,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      26,
+      242,
+      15488,
+      14875,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      27,
+      243,
+      15552,
+      14875,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      28,
+      244,
+      15616,
+      14875,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      29,
+      245,
+      15680,
+      14876,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      30,
+      246,
+      15744,
+      14876,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      31,
+      247,
+      15808,
+      14876,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      32,
+      248,
+      15872,
+      14876,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      33,
+      249,
+      15936,
+      14876,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      34,
+      250,
+      16000,
+      14876,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      35,
+      251,
+      16064,
+      14876,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      36,
+      252,
+      16128,
+      14876,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ],
+     [
+      37,
+      253,
+      16192,
+      14877,
+      "-",
+      "-",
+      "15/24r 9e 0o c11/13"
+     ]
+    ],
+    "stoppedAt": {
+     "atS": 31.46,
+     "heldMiB": 16192,
+     "textures": 253,
+     "card": {
+      "usedMiB": 14880,
+      "totalMiB": 15360
+     }
+    },
+    "afterLetGo": {
+     "letGo": 253,
+     "card": 30,
+     "plain": "15/24r"
+    }
+   },
+   "seconds": 32.7,
+   "cardAfter": "4 MiB"
+  }
+ ],
+ "volumeBefore": [
+  [
+   "/cardparts7.json",
+   3548
+  ],
+  [
+   "/cardparts8.json",
+   42127
+  ],
+  [
+   "/cardread.json",
+   3870
+  ],
+  [
+   "/cardread2.json",
+   9124
+  ],
+  [
+   "/cardread3.json",
+   7969
+  ],
+  [
+   "/cardread4.json",
+   23372
+  ],
+  [
+   "/cardread5.json",
+   6633
+  ],
+  [
+   "/cardread6.json",
+   6635
+  ]
+ ],
+ "minutes": 2.61,
+ "browserStderr": "1 [.WebGL-0x2c7400340800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)\n      1 [.WebGL-0x2c7400340800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+ "endedUtc": "2026-12-09 10:35:35",
+ "volumeRemoved": [
+  "/eight17.json"
+ ],
+ "volumeAfter": [
+  [
+   "/cardparts7.json",
+   3548
+  ],
+  [
+   "/cardparts8.json",
+   42127
+  ],
+  [
+   "/cardread.json",
+   3870
+  ],
+  [
+   "/cardread2.json",
+   9124
+  ],
+  [
+   "/cardread3.json",
+   7969
+  ],
+  [
+   "/cardread4.json",
+   23372
+  ],
+  [
+   "/cardread5.json",
+   6633
+  ],
+  [
+   "/cardread6.json",
+   6635
+  ]
+ ],
+ "minutesWithCleanup": 2.65
+}
