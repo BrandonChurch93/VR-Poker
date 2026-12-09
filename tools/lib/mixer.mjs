@@ -520,7 +520,12 @@ export const duckOf = ({ spans, depthDb, rampSeconds }) => {
  * The mix. `load(row)` gives one channel of samples at RATE for a row, or null when its file is not there:
  * the row is then logged and skipped. `listener(tick)` is where the player's head is.
  */
-export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, room = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound", duck = null, noPlace = "middle", placedDb = placedDbOf, aboveDb = () => 0 }) => {
+export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, room = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound", duck = null, noPlace = "middle", placedDb = placedDbOf, aboveDb = () => 0, leastFadeSeconds = null }) => {
+  // `leastFadeSeconds` is the live player's least fade (the lead's B3613 (3)): TUNING.stopFadeSeconds of
+  // src/sound/tuning.ts, over which the page ends a sound whose key is stopped or taken again and brings a loop
+  // in, where the row asks for less (src/sound/player.ts). The number is the caller's, the page's own; nothing of
+  // it is kept here. Not given: the mixer's own edge alone, as before. A start that is no loop keeps the edge.
+  if (leastFadeSeconds !== null && !(leastFadeSeconds >= 0)) throw new Error("The least fade is a number of seconds: TUNING.stopFadeSeconds of src/sound/tuning.ts (leastFadeArgs of tools/mix.mjs).");
   // `aboveDb(row, class)` is what a row is played over its class's level, in dB: the tape over the radio (the
   // lead's B107). The number is the caller's, the page's own; nothing of it is kept here. 0 for every other row.
   // `noPlace` is how a row with no place is played: "middle" or "page" (NO_PLACE, above). `placedDb(at)` is the
@@ -557,13 +562,15 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   let turnedRows = 0;
   const { voices, notes } = voicesOf(events, ticks);
   const edge = Math.max(1, Math.round(OWN.edgeFadeSeconds * RATE));
+  // The least fall of a sound whose key is stopped or taken again, and the least rise of a loop: the page's number where it is handed in.
+  const least = leastFadeSeconds === null ? edge : Math.max(edge, Math.round(leastFadeSeconds * RATE));
   const played = [];
   const skipped = [];
   const levels = new Map();
   for (const v of voices) {
     const r = v.row;
     // Stopped before the stretch begins: nothing of it is heard, and its file is not asked for.
-    if (v.endTick !== null && v.endTick * perTick + Math.max(edge, v.fadeOutTicks * perTick) <= 0) {
+    if (v.endTick !== null && v.endTick * perTick + Math.max(least, v.fadeOutTicks * perTick) <= 0) {
       // A line stopped just before the stretch: the plain sounds may still be on their way back up at tick 0.
       if (classOfRow(r, bedIds) === "voice") lines.push({ tick: r.tick, id: r.id, fromSeconds: v.startTick / tickHz, toSeconds: v.endTick / tickHz, heard: false });
       continue;
@@ -586,9 +593,9 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     const fileGain = levels.get(levelKey).gain;
     const start = v.startTick * perTick;
     const natural = r.loop ? Infinity : Math.floor((samples.length - r.offsetTicks * perTick) / r.rate);
-    const end = Math.min(length, v.endTick !== null ? v.endTick * perTick + Math.max(edge, v.fadeOutTicks * perTick) : start + natural);
-    const fadeIn = Math.max(edge, r.fadeTicks * perTick);
-    const fadeOut = v.endTick !== null || end === length ? Math.max(edge, v.fadeOutTicks * perTick) : edge;
+    const end = Math.min(length, v.endTick !== null ? v.endTick * perTick + Math.max(least, v.fadeOutTicks * perTick) : start + natural);
+    const fadeIn = Math.max(r.loop ? least : edge, r.fadeTicks * perTick);
+    const fadeOut = v.endTick !== null ? Math.max(least, v.fadeOutTicks * perTick) : end === length ? Math.max(edge, v.fadeOutTicks * perTick) : edge;
     const turned = duck !== null && cls !== "voice" && duck.turned(r) === true;
     const out = cls === "voice" ? bus.voice : turned ? bus.plain : bus.rest;
     // The room: the voices, the placed sounds and everything out of the radio's speaker (kit/12, section 8).

@@ -27,8 +27,9 @@ import {
   HAND, LANDING, SEAT_NAMES, TABLE, blockersOf, cardOfThing, dealHands, deckCards, footprintOf, gapBetween, groundAt, halfOf, hasKind, homeOf, insideASolid, isFlat, isFree,
   isPastLineOf, kindOf, qAxis, radiusOf, system, wake, LET_GO,
 } from "../src/scenes/table";
-import { AHEAD_TALLY, LET_GO_TRIAL, SEARCH_TALLY, freeGridPlaceByRows, freeGridPlaceNear } from "../src/scenes/table/letgo";
-import { PILE_TALLY, aheadBegins, aheadEnds, pileAt, pileUnder, stepAlone } from "../src/scenes/table/things";
+import { AHEAD_IN_AIR, AHEAD_TALLY, LET_GO_TRIAL, SEARCH_TALLY, freeGridPlaceByRows, freeGridPlaceNear } from "../src/scenes/table/letgo";
+import { yawOf, qLying } from "../src/scenes/table/kinds";
+import { PILE_TALLY, aheadBegins, aheadEnds, footprintHolds, pileAt, pileUnder, stepAlone, stepAloneInAir, topsBegin } from "../src/scenes/table/things";
 
 const clock = clockNumbers();
 const BAR_MM = 60;
@@ -364,11 +365,14 @@ const keysLetGo = (from: Vec3, by: Vec3) => {
   world.hands.right.pinch = 0;
   world.hands.right.holds = null;
   const listLong = world.things.list.length;
+  // The things that stand on the table or the floor: what a falling piece can come down on the edge of (things.ts, movePiece).
+  const standing = world.things.list.filter((g) => g && g !== keys && g.heldBy === null && (g.where === "table" || g.where === "floor") && !g.data?.path && hasKind(g.kind) && !isFlat(g)).length;
   const before = AHEAD_TALLY.falls;
   const tally = { ...AHEAD_TALLY };
+  const pile = { ...PILE_TALLY };
   go();
   const atOnce = AHEAD_TALLY.falls - before;
-  const ahead = { ticks: AHEAD_TALLY.ticks - tally.ticks, walks: AHEAD_TALLY.walks - tally.walks, things: AHEAD_TALLY.things - tally.things, edgeWalks: AHEAD_TALLY.edgeWalks - tally.edgeWalks, edgeThings: AHEAD_TALLY.edgeThings - tally.edgeThings, sameAsks: AHEAD_TALLY.sameAsks - tally.sameAsks, sameLooks: AHEAD_TALLY.sameLooks - tally.sameLooks, listLong };
+  const ahead = { ticks: AHEAD_TALLY.ticks - tally.ticks, engine: AHEAD_TALLY.engine - tally.engine, walks: AHEAD_TALLY.walks - tally.walks, things: AHEAD_TALLY.things - tally.things, edgeWalks: AHEAD_TALLY.edgeWalks - tally.edgeWalks, edgeThings: AHEAD_TALLY.edgeThings - tally.edgeThings, sameAsks: AHEAD_TALLY.sameAsks - tally.sameAsks, sameLooks: AHEAD_TALLY.sameLooks - tally.sameLooks, talls: AHEAD_TALLY.talls - tally.talls, gaps: AHEAD_TALLY.gaps - tally.gaps, reaches: AHEAD_TALLY.reaches - tally.reaches, holds: PILE_TALLY.holds - pile.holds, turns: PILE_TALLY.turns - pile.turns, listLong, standing };
   let mostLater = 0;
   let owedTicks = 0;
   let movedOwedMm = 0;
@@ -454,6 +458,291 @@ describe("the falls played ahead in the tick the hand lets go (B3150, 4)", () =>
     console.log(`MEASURED the pile's rule asked again at one place in the ticks played ahead, the keys let go with no speed and no spin:\n  ${lines.join("\n  ")}`);
     expect(asks, "times asked at the place last asked at").toBeGreaterThan(100);
     expect(looks, "times of those the rule looked through the things again").toBe(0);
+  });
+  // The fall's own rule (the lead's B3211 (3), Dec 7, 2026). Before every tick played ahead the fall is asked
+  // whether the thing is still over the table and off every standing thing (whyNoFall, `clear`). For that it
+  // worked out, on every tick, how tall the thing is as it is turned, and the gap from its middle to a standing
+  // thing's outline (to one at the least: the first is asked whatever its circle says). MEASURED in a probe
+  // (not in the repo), 24 let-goes, 1,863 askings: 7.98 ms in the rule, beside the group. A thing that does not
+  // turn is as tall on every tick; an outline is asked only where the thing's circle cannot tell.
+  it("the fall's own rule works out how tall the thing is once a fall while it does not turn, and asks a standing thing's outline on fewer than one tick in ten: the keys let go from a still hand and from a hand 5 mm a tick down, at those six places", () => {
+    const lines: string[] = [];
+    let falls = 0;
+    let ticks = 0;
+    let talls = 0;
+    let gaps = 0;
+    for (const by of [[0, 0, 0], [0, -0.005, 0]] as [number, number, number][]) for (const at of SLOW_AT) {
+      const got = keysLetGo(at, by);
+      const a = got.ahead;
+      falls += got.atOnce;
+      ticks += a.ticks;
+      talls += a.talls;
+      gaps += a.gaps;
+      lines.push(`(${at.map((v) => v.toFixed(2)).join(", ")}), the hand ${by[1] === 0 ? "still" : "5 mm a tick down"}: ${got.atOnce} fall(s), ${a.ticks} ticks played ahead; how tall worked out ${a.talls} times, outlines asked ${a.gaps} times`);
+    }
+    console.log(`MEASURED the fall's own rule in the ticks played ahead, the keys:\n  ${lines.join("\n  ")}\n  in all: ${falls} falls, ${ticks} ticks, how tall ${talls} times, outlines ${gaps} times`);
+    expect(ticks, "ticks played ahead").toBeGreaterThan(500);
+    expect(talls, "times how tall it is was worked out, against the falls").toBeLessThanOrEqual(falls);
+    expect(gaps, "times a standing thing's outline was asked, against a tenth of the ticks").toBeLessThan(ticks / 10);
+  });
+  // The thing's reach in the fall's own rule (the lead's B3282 (1), Dec 7, 2026: "The reach kept while the thing
+  // does not turn: YES. It lands as a row red first and its mend"). Before every tick played ahead the rule
+  // worked out the thing's reach again: its outline at the place it has come to, and the farthest of that
+  // outline's corners from its middle. The outline of a thing that does not turn is the same outline at
+  // another place, so its reach is the same but for the last bit of the sum. The 24 let-goes are read twice
+  // on one seed, and where and how the keys end is the same both times.
+  it("the fall's own rule works out the thing's reach once a fall while it does not turn: the keys let go at those six places from a still hand, a hand 5 mm a tick down, 5 mm a tick toward the middle and 20 mm a tick toward the middle; read twice on one seed, the 24 ends are the same both times", () => {
+    const HOW: [string, [number, number, number]][] = [["still", [0, 0, 0]], ["5 mm a tick down", [0, -0.005, 0]], ["5 mm a tick toward the middle", [0.005, 0, 0]], ["20 mm a tick toward the middle", [0.02, 0, 0]]];
+    const hashOf = (ends: string): number => {
+      let h = 0;
+      for (let i = 0; i < ends.length; i++) h = (h * 31 + ends.charCodeAt(i)) | 0;
+      return h;
+    };
+    const lines: string[] = [];
+    const hashes: number[] = [];
+    let falls = 0;
+    let ticks = 0;
+    let reaches = 0;
+    for (let time = 0; time < 2; time++) {
+      let ends = "";
+      for (const at of SLOW_AT) for (const [how, by] of HOW) {
+        const got = keysLetGo(at, by);
+        ends += `${got.end[0]},${got.end[1]},${got.end[2]},${got.asleep},${got.where};`;
+        if (time > 0) continue;
+        const a = got.ahead;
+        falls += got.atOnce;
+        ticks += a.ticks;
+        reaches += a.reaches;
+        lines.push(`(${at.map((v) => v.toFixed(2)).join(", ")}), the hand ${how}: ${got.atOnce} fall(s), ${a.ticks} ticks played ahead; the reach worked out ${a.reaches} times`);
+      }
+      hashes.push(hashOf(ends));
+    }
+    console.log(`MEASURED the reach in the fall's own rule in the ticks played ahead, the keys:\n  ${lines.join("\n  ")}\n  in all: ${falls} falls, ${ticks} ticks, the reach ${reaches} times; the 24 ends' hash, read twice: ${hashes[0]} and ${hashes[1]}`);
+    expect(ticks, "ticks played ahead").toBeGreaterThan(500);
+    expect(hashes[1], "the 24 ends' hash on the second reading, against the first").toBe(hashes[0]);
+    expect(reaches, "times the reach was worked out, against the falls").toBeLessThanOrEqual(falls);
+  });
+  // The in-air stretch of a fall played ahead (the lead's B3331 (2), Dec 8, 2026: "the in-air stretch of a fall
+  // played ahead is worked out ... (no engine tick until the first touch) and the refusal checks run on those
+  // points; a row red first"). MEASURED before (a probe, not in the repo): of the slowest let-go tick of the
+  // keys (2.02 to 2.22 ms) 1,470 to 1,530 us are its 193 ticks played ahead, and each of its six falls is in
+  // the air, over every top, for most of them. A tick on which the thing can meet nothing needs none of the
+  // engine's reads (the top under it, the men, the table's side, the pile's rule, the edges). A count, not a
+  // time: AHEAD_TALLY.engine, the ticks played ahead that the engine stepped.
+  it("a tick played ahead on which the thing can meet nothing is not stepped by the engine: of the ticks played ahead for the keys let go at those six places from a still hand, a hand 5 mm a tick down, 5 mm a tick toward the middle and 20 mm a tick toward the middle, fewer than half are the engine's, in all and at the let-go with the most ticks", () => {
+    const HOW: [string, [number, number, number]][] = [["still", [0, 0, 0]], ["5 mm a tick down", [0, -0.005, 0]], ["5 mm a tick toward the middle", [0.005, 0, 0]], ["20 mm a tick toward the middle", [0.02, 0, 0]]];
+    const lines: string[] = [];
+    let ticks = 0;
+    let engine = 0;
+    let most = { ticks: 0, engine: 0, said: "" };
+    for (const at of SLOW_AT) for (const [how, by] of HOW) {
+      const got = keysLetGo(at, by);
+      const a = got.ahead;
+      ticks += a.ticks;
+      engine += a.engine;
+      const said = `(${at.map((v) => v.toFixed(2)).join(", ")}), the hand ${how}`;
+      if (a.ticks > most.ticks) most = { ticks: a.ticks, engine: a.engine, said };
+      lines.push(`${said}: ${got.atOnce} fall(s), ${a.ticks} ticks played ahead, the engine's ${a.engine}`);
+    }
+    console.log(`MEASURED the ticks played ahead that the engine stepped, the keys:\n  ${lines.join("\n  ")}\n  in all: ${ticks} ticks played ahead, the engine's ${engine}; the most at ${most.said}: ${most.ticks}, the engine's ${most.engine}`);
+    expect(ticks, "ticks played ahead").toBeGreaterThan(500);
+    expect(engine, `the engine's ticks of the ${ticks} played ahead, against half of them`).toBeLessThan(ticks / 2);
+    expect(most.engine, `the engine's ticks of the ${most.ticks} played ahead at ${most.said}, against half of them`).toBeLessThan(most.ticks / 2);
+  });
+  // The same falls by the engine's tick and by the in-air sums (the lead's B3331 (2): "a print that the keys' 24
+  // let-goes come to rest the same as before"). AHEAD_IN_AIR.on off is the fall as it was played before.
+  it("the keys' 24 let-goes end the same with the in-air sums off and on: where the keys are, asleep or not, on what, and by which rule, number for number", () => {
+    const HOW: [string, [number, number, number]][] = [["still", [0, 0, 0]], ["5 mm a tick down", [0, -0.005, 0]], ["5 mm a tick toward the middle", [0.005, 0, 0]], ["20 mm a tick toward the middle", [0.02, 0, 0]]];
+    const hashOf = (ends: string): number => {
+      let h = 0;
+      for (let i = 0; i < ends.length; i++) h = (h * 31 + ends.charCodeAt(i)) | 0;
+      return h;
+    };
+    const read = (on: boolean) => {
+      AHEAD_IN_AIR.on = on;
+      try {
+        let ends = "";
+        let engine = 0;
+        let ticks = 0;
+        for (const at of SLOW_AT) for (const [, by] of HOW) {
+          const got = keysLetGo(at, by);
+          ends += `${got.end[0]},${got.end[1]},${got.end[2]},${got.asleep},${got.where},${got.rule},${got.atOnce};`;
+          engine += got.ahead.engine;
+          ticks += got.ahead.ticks;
+        }
+        return { ends, engine, ticks };
+      } finally {
+        AHEAD_IN_AIR.on = true;
+      }
+    };
+    const off = read(false);
+    const on = read(true);
+    console.log(`MEASURED the keys' 24 let-goes with the in-air sums off and on: ${off.ticks} and ${on.ticks} ticks played ahead, the engine's ${off.engine} and ${on.engine}; the 24 ends' hash ${hashOf(off.ends)} and ${hashOf(on.ends)}`);
+    expect(off.engine, "off: every tick played ahead is the engine's").toBe(off.ticks);
+    expect(on.ticks, "ticks played ahead, on against off").toBe(off.ticks);
+    expect(on.ends, "the 24 ends, on against off").toBe(off.ends);
+  });
+  // Tick against tick. A thing put anywhere over the table with any speed and spin: where the in-air sums take
+  // the tick, the engine's tick of the same thing on the same table gives the same numbers, every one; where
+  // they do not take it, they have changed nothing. The places are over the whole table and from the felt to
+  // 0.5 m over it, so many of them are in reach of a top, a man or the felt in the tick.
+  it("a tick the in-air sums take is the engine's tick to the last bit, and a tick they do not take is left untouched: the keys, the roll and the house card at 6,000 places over the table with speeds to 3.3 m/s and spins to 12 rad/s", () => {
+    const world: World = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    system.init(world, ctx);
+    for (let tick = 0; tick < 3; tick++) {
+      world.tick = tick;
+      system.step(world, stillInputs(tick, config), tick, ctx);
+    }
+    const rnd = createRandom(config.seed).stream("tests.table.letgo.in-air");
+    const said = (t: Thing): string => JSON.stringify([t.p, t.q, t.v, t.w, t.where, t.asleep, t.heldBy, t.data]);
+    const lines: string[] = [];
+    let taken = 0;
+    let left = 0;
+    let differ = 0;
+    let touchedWhenLeft = 0;
+    let first = "";
+    for (const kind of ["keys", "roll", "house_card"]) {
+      const t = world.things.list.find((g) => g.kind === kind) as Thing;
+      expect(t, kind).toBeTruthy();
+      let took = 0;
+      for (let n = 0; n < 2000; n++) {
+        const far = rnd.range(0, TABLE.radius);
+        const turn = rnd.range(0, 2 * Math.PI);
+        const p: Vec3 = [far * Math.cos(turn), TABLE.feltY + rnd.range(0, 0.5), far * Math.sin(turn)];
+        const speed = rnd.range(0, 3.3);
+        const way = rnd.range(0, 2 * Math.PI);
+        const v: Vec3 = [speed * Math.cos(way), rnd.range(-3.3, 2), speed * Math.sin(way)];
+        const w: Vec3 = n % 3 === 0 ? [0, 0, 0] : [rnd.range(-12, 12), rnd.range(-12, 12), rnd.range(-12, 12)];
+        const q4 = [rnd.range(-1, 1), rnd.range(-1, 1), rnd.range(-1, 1), rnd.range(-1, 1)];
+        const len = Math.hypot(q4[0]!, q4[1]!, q4[2]!, q4[3]!) || 1;
+        const q: Quat = n % 4 === 0 ? [t.q[0], t.q[1], t.q[2], t.q[3]] : [q4[0]! / len, q4[1]! / len, q4[2]! / len, q4[3]! / len];
+        const make = (): Thing => ({ ...t, p: [p[0], p[1], p[2]], q: [q[0], q[1], q[2], q[3]], v: [v[0], v[1], v[2]], w: [w[0], w[1], w[2]], data: { ...t.data, letGo: n % 2 === 0, path: false }, heldBy: null, where: "air", asleep: false });
+        const mine = make();
+        const engines = make();
+        const listMine = world.things.list.map((g) => (g === t ? mine : g));
+        const listEngines = world.things.list.map((g) => (g === t ? engines : g));
+        const before = said(mine);
+        topsBegin(listMine, mine);
+        const took1 = stepAloneInAir(mine, clock);
+        stepAlone(listEngines, engines, clock);
+        if (took1) {
+          taken++;
+          took++;
+          if (said(mine) !== said(engines)) {
+            differ++;
+            if (first === "") first = `${kind} at (${p.map((x) => x.toFixed(3)).join(", ")}) with (${v.map((x) => x.toFixed(2)).join(", ")}): ${said(mine)} against ${said(engines)}`;
+          }
+        } else {
+          left++;
+          if (said(mine) !== before) touchedWhenLeft++;
+        }
+      }
+      lines.push(`${kind}: taken ${took} of 2,000`);
+    }
+    console.log(`MEASURED the in-air sums against the engine's tick: ${lines.join("; ")}; in all taken ${taken}, left to the engine ${left}; of those taken, differing from the engine's tick in any number ${differ}; of those left, changed ${touchedWhenLeft}${first === "" ? "" : `\n  the first that differs: ${first}`}`);
+    expect(differ, `ticks taken that differ from the engine's${first === "" ? "" : `: ${first}`}`).toBe(0);
+    expect(touchedWhenLeft, "ticks not taken that changed the thing").toBe(0);
+    expect(taken, "ticks taken, against a quarter of the 6,000").toBeGreaterThan(1500);
+    expect(left, "ticks left to the engine, against a quarter of the 6,000").toBeGreaterThan(1500);
+  });
+  // A falling piece's walk for an edge, again (the lead's B3267 (2), Dec 7, 2026: "the slowest tick by parts").
+  // After the fall's own rule was mended, what is left of the slowest let-go tick is the ticks played ahead
+  // themselves; MEASURED in a probe (not in the repo, beside the group, 1,845 ticks played ahead, each part
+  // with its own timer): of 16.2 us a tick in a piece's parts, 6.3 us in this walk. It walked every standing
+  // thing on the table at each asking, about two askings a tick; a piece can come down only on a thing whose
+  // circle reaches its own.
+  it("a falling piece of a fall played ahead walks the standing things near it for an edge, not all of them: the keys let go from a still hand, from a hand 5 mm a tick down and from a hand 20 mm a tick toward the middle, at those six places, fewer things read in a tick played ahead than stand on the table", () => {
+    const lines: string[] = [];
+    let most = 0;
+    let least = Infinity;
+    let stand = Infinity;
+    let ticks = 0;
+    for (const [how, by] of [["still", [0, 0, 0]], ["5 mm a tick down", [0, -0.005, 0]], ["20 mm a tick toward the middle", [0.02, 0, 0]]] as [string, [number, number, number]][]) for (const at of SLOW_AT) {
+      const a = keysLetGo(at, by).ahead;
+      ticks += a.ticks;
+      most = Math.max(most, a.edgeThings / a.ticks);
+      least = Math.min(least, a.edgeThings / a.ticks);
+      stand = Math.min(stand, a.standing);
+      lines.push(`(${at.map((v) => v.toFixed(2)).join(", ")}), the hand ${how}: ${a.ticks} ticks played ahead, ${a.edgeWalks} walks (${(a.edgeWalks / a.ticks).toFixed(2)} a tick) of ${a.edgeThings} things in all: ${(a.edgeThings / a.ticks).toFixed(1)} a tick; ${a.standing} things stand`);
+    }
+    console.log(`MEASURED the things read for an edge to come down on in the ticks played ahead, the keys:\n  ${lines.join("\n  ")}\n  in all ${ticks} ticks; things read in a tick, the least ${least.toFixed(1)}, the most ${most.toFixed(1)}; the fewest things that stand ${stand}`);
+    expect(ticks, "ticks played ahead").toBeGreaterThan(500);
+    expect(stand, "things that stand on the table or the floor").toBeGreaterThan(10);
+    expect(most, `the most things read for an edge in a tick played ahead, against the ${stand} that stand`).toBeLessThan(stand);
+  });
+  // The pile's rule at a new place, with many lying things about (the lead's B3282, Dec 7, 2026: "the tick
+  // played ahead with many things about, a count row first"). A thing that goes sideways asks the rule at a new
+  // place on every tick, and at each the rule asks every lying thing within 0.13 m whether its outline holds
+  // the place; for a box that is the thing's turn worked out (its yaw, a sine and a cosine). MEASURED in a
+  // probe (not in the repo, 96 let-goes of the keys): of 55,496 outlines asked 6,856 held the place. A box
+  // holds no place farther from its middle than its own corner is.
+  it("the pile's rule works out a lying thing's turn only where the place is no farther from its middle than its corner: the keys let go from a hand 5 mm and 20 mm a tick toward the middle at those six places, the turn worked out for fewer than half the outlines asked in that tick", () => {
+    const lines: string[] = [];
+    let holds = 0;
+    let turns = 0;
+    for (const [how, by] of [["5 mm a tick toward the middle", [0.005, 0, 0]], ["20 mm a tick toward the middle", [0.02, 0, 0]]] as [string, [number, number, number]][]) for (const at of SLOW_AT) {
+      const a = keysLetGo(at, by).ahead;
+      holds += a.holds;
+      turns += a.turns;
+      lines.push(`(${at.map((v) => v.toFixed(2)).join(", ")}), the hand ${how}: ${a.ticks} ticks played ahead; outlines asked ${a.holds} (${(a.holds / Math.max(1, a.ticks)).toFixed(1)} a tick), the turn worked out ${a.turns}`);
+    }
+    console.log(`MEASURED the lying things' outlines asked in the tick the keys are let go:\n  ${lines.join("\n  ")}\n  in all: outlines asked ${holds}, the turn worked out ${turns} (${((100 * turns) / Math.max(1, holds)).toFixed(0)} in 100)`);
+    expect(holds, "outlines asked").toBeGreaterThan(2000);
+    expect(turns, "times the turn was worked out, against half the outlines asked").toBeLessThan(holds / 2);
+  });
+  // The guard of that mend: footprintHolds's answer against the sum it made before (the turn worked out at
+  // every place), written out here.
+  it("a lying box's outline holds a place or not as the turn worked out says, at every place asked: seven kinds of box at 41 turns, over a grid of 5 mm about each and at its four corners, a hair inside and a hair outside each", () => {
+    const held = (g: Thing, x: number, z: number): boolean => {
+      const size = kindOf(g.kind).size;
+      const dx = x - g.p[0];
+      const dz = z - g.p[2];
+      if (Math.abs(dx) > 0.13 || Math.abs(dz) > 0.13) return false;
+      const least = Math.min(size[0], size[2]) / 2;
+      if (dx * dx + dz * dz <= least * least) return true;
+      const yaw = yawOf(g.q);
+      const c = Math.cos(yaw);
+      const s = Math.sin(yaw);
+      return Math.abs(dx * c - dz * s) <= size[0] / 2 && Math.abs(dx * s + dz * c) <= size[2] / 2;
+    };
+    const HAIRS = [0, 1e-15, -1e-15, 1e-12, -1e-12, 1e-9, -1e-9, 1e-6, -1e-6];
+    let asked = 0;
+    let yes = 0;
+    let atCorners = 0;
+    let differ = 0;
+    let first = "";
+    for (const kind of ["card", "stack", "bill", "ranking_card", "house_card", "matchbook", "print"]) {
+      const size = kindOf(kind).size;
+      for (let n = 0; n < 41; n++) {
+        const yaw = n < 37 ? (n * Math.PI) / 18 : [1e-9, 0.7853981633974483, 1.5707963267948966, 2.1][n - 37]!;
+        const g = { id: "lying", kind, p: [0.31 - 0.01 * n, 0.8, -0.17 + 0.007 * n], q: qLying(yaw), v: [0, 0, 0], w: [0, 0, 0], data: {}, heldBy: null, where: "table" } as unknown as Thing;
+        const ask = (x: number, z: number) => {
+          asked++;
+          const was = held(g, x, z);
+          const is = footprintHolds(g, x, z);
+          if (was) yes++;
+          if (was !== is) {
+            differ++;
+            first ||= `${kind} turned ${yaw.toFixed(4)} at (${x}, ${z}): ${is}, the turn worked out says ${was}`;
+          }
+        };
+        for (let i = -28; i <= 28; i++) for (let j = -28; j <= 28; j++) ask(g.p[0] + 0.005 * i + 0.0007, g.p[2] + 0.005 * j - 0.0011);
+        const at = yawOf(g.q);
+        const c = Math.cos(at);
+        const s = Math.sin(at);
+        for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (const hair of HAIRS) {
+          const lx = (sx * size[0] * (1 + hair)) / 2;
+          const lz = (sz * size[2] * (1 + hair)) / 2;
+          atCorners++;
+          ask(g.p[0] + lx * c + lz * s, g.p[2] - lx * s + lz * c);
+        }
+      }
+    }
+    console.log(`MEASURED a lying box's outline against the turn worked out: ${asked} places asked (${atCorners} of them at a corner or a hair from one), ${yes} held; ${differ} differ${first ? `; the first: ${first}` : ""}`);
+    expect(asked, "places asked").toBeGreaterThan(500_000);
+    expect(yes, "places held").toBeGreaterThan(10_000);
+    expect(differ, `places where the answer differs${first ? `: ${first}` : ""}`).toBe(0);
   });
   it("the pile's rule gives the same number from the things near as from the whole list, to the last bit: five things on a night with every seat's cards lying, walked over the felt in steps of 7 mm and in leaps, at six heights a place", () => {
     const { world } = night();

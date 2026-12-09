@@ -1,0 +1,138 @@
+{
+ "made": "Dec 5, 2026, 21:32 UTC",
+ "agent": "vince_head_builder",
+ "commit": "102a8b89efd6aa3a3e0250bebc5b9c80211d1411",
+ "changes": "0",
+ "what": "the fitted head standing on Vince's body in the game's own scene, drawn by the game's page from the seat (camera at 0, 1.2, 0.9 looking at -0.83, 1.285, 0.0, field of view 16.67 degrees: 3x), wearing the shapes of the pick 'laughPeak' of the faces' player; the head bone at rest. left: the film tier. right: the rough tier. The head's two files stood in for public/assets/men/vince-head.*.glb in a scratch worktree only; the repo's own two files are the old head's, untouched",
+ "sourceFile": {
+  "name": "vince_head_tripo_e754451b.glb",
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "note": "Brandon's Tripo head, outside git (lead's B971)"
+ },
+ "filmSha256": "06b98c65083c00275bbcb301de303fbb4ecf82173947556ff1cae2aae5abe3a2",
+ "roughSha256": "5450970a1eb920a1ab1d881f4155e42aa7834354b28781366e87a532710f963e",
+ "filesNote": "the fitted head with its own hair shell, built by laugh_proof.sh from this commit and his file; not committed",
+ "tiers": {
+  "film": {
+   "file": "vince-head.film.glb",
+   "bytes": 9587724,
+   "sha256": "06b98c65083c00275bbcb301de303fbb4ecf82173947556ff1cae2aae5abe3a2",
+   "points": 28571,
+   "triangles": 51949,
+   "draws": 8,
+   "shapes": 68
+  },
+  "rough": {
+   "file": "vince-head.rough.glb",
+   "bytes": 3404256,
+   "sha256": "5450970a1eb920a1ab1d881f4155e42aa7834354b28781366e87a532710f963e",
+   "points": 7986,
+   "triangles": 13664,
+   "draws": 4,
+   "shapes": 68
+  }
+ },
+ "shapesOfTheBuild": {
+  "film": {
+   "names": 68,
+   "tornEdges": {},
+   "tornEdgesOfAllShapes": 0,
+   "jawOpenLargestMoveMmOldAndNew": [
+    68.52,
+    63.63
+   ],
+   "movesOfTheHairsShellStilled": 0,
+   "largestStilledMoveMm": 0.0,
+   "movesStored": 456085,
+   "movesUnder0.1MmLeftOut": 90941
+  },
+  "rough": {
+   "names": 68,
+   "tornEdges": {},
+   "tornEdgesOfAllShapes": 0,
+   "jawOpenLargestMoveMmOldAndNew": [
+    68.49,
+    63.11
+   ],
+   "movesOfTheHairsShellStilled": 0,
+   "largestStilledMoveMm": 0.0,
+   "movesStored": 112922,
+   "movesUnder0.1MmLeftOut": 21373
+  }
+ },
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "jpegQuality": 90,
+ "sha256": "e9e6f6013fcf6bbc45c177edf23c7531cc99a3f102668c0306cd2636aaaa9507",
+ "engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree",
+ "light": "the game's own light at the scratch worktree's commit; skin, eye white and hair colour from the seat are the light's",
+ "game": {
+  "scratchWorktreeCommit": "e6807c57feffa051b40fb7546dc18f705ad44f8d",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb",
+   " M src/capture/api.ts"
+  ],
+  "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, untracked there) and the head's two files replaced by this build's; the shapes are set on the head as given, the head bone is not turned or pitched",
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67
+ },
+ "face": {
+  "row": "C6.21",
+  "rowSeconds": 2.55,
+  "seed": 1987,
+  "pick": "laughPeak",
+  "rule": "from the faces' player (faceAt) of the game's worktree: Vince says the row (a laugh with its sound's bursts and levels) with his body's action laugh, stepped faces; nothing posed by hand. laughPeak: the first tick with the largest jawOpen. smile: the tick of the laugh with the most smile less jawOpen. blink: the first tick after the row at which the player's blink is 1",
+  "tick": 684,
+  "secondsAfterTheRowBegan": 1.4,
+  "shapes": {
+   "eyeBlinkLeft": 0.21,
+   "eyeLookDownLeft": 0.0917,
+   "eyeLookInLeft": 0.0883,
+   "eyeSquintLeft": 0.4,
+   "eyeBlinkRight": 0.21,
+   "eyeLookDownRight": 0.0917,
+   "eyeLookInRight": 0.0364,
+   "eyeSquintRight": 0.4,
+   "jawOpen": 0.36,
+   "mouthSmileLeft": 0.68,
+   "mouthSmileRight": 0.68,
+   "mouthLowerDownLeft": 0.2,
+   "mouthLowerDownRight": 0.2,
+   "mouthUpperUpLeft": 0.16,
+   "mouthUpperUpRight": 0.16,
+   "browInnerUp": 0.11,
+   "browOuterUpLeft": 0.15,
+   "browOuterUpRight": 0.15,
+   "cheekSquintLeft": 0.46,
+   "cheekSquintRight": 0.46,
+   "noseSneerLeft": 0.11,
+   "noseSneerRight": 0.11
+  },
+  "headPitchDegOfThatTickNotApplied": 5.82,
+  "headYawDegOfThatTickNotApplied": 1.3,
+  "playersBlink": 0,
+  "facesPlayer": "src/faces faceAt of the scratch worktree at e6807c57feffa051b40fb7546dc18f705ad44f8d"
+ },
+ "numbers": {
+  "film": {
+   "headPixels": 554436,
+   "backFirstPixels": 4358,
+   "ofThoseTheRoomShowsThrough": 0
+  },
+  "rough": {
+   "headPixels": 551257,
+   "backFirstPixels": 3211,
+   "ofThoseTheRoomShowsThrough": 0
+  }
+ }
+}

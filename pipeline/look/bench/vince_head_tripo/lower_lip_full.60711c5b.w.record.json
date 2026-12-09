@@ -1,0 +1,152 @@
+{
+ "what": "The lower lip at the laugh stands lower in the picture than the copy's: from the opening's lower end to the darkest row under the lip the readers of the laugh's sheet read 0.067 to 0.098 of the mouth's width in every cell against the copy's 0.143 (lower_lip_row.py reads the same). The page shades a moved point by its facing at rest, so the dark under the lip is carried by the points that stand under the lip at rest, wherever a shape lays them.  (1) THE SLIDE, into the lists of \"into\" (the smile's two shapes, which the laugh lays in full): the skin before the line under the lower lip slides down the face, the lip's own rim staying. A point of the skin before the line (not the line's own, not behind the lips) that lies t under the lower line's lowest point at its x (points within \"lineWindowM\") moves by slideDownM[tier] x b(t) x a(x) along -y at the two shapes' full weight: b rises smoothly from 0 at the line to 1 at \"riseM\", holds to \"holdM\" and falls smoothly to 0 at \"endM\" (above the fold of the chin); a is 1 to \"xFullM\" from the middle and falls smoothly to 0 at \"xEndM\". Each of the two lists takes half.  (2) THE RIM, into jawOpen, on the tiers where rimUpAtJawOpenM is not 0: every skin point that goes down with the jaw (jawOpen y under \"withTheJawUnderM\") and lies t under the lower line's highest point at its x moves by rimUpAtJawOpenM[tier] x c(t) x a(x) along +y at jawOpen 1, c being 1 to \"rimFullToM\" and falling smoothly to 0 at \"rimEndM\": the lower lip goes less far down with the jaw there. (The faces' row tests/faces.vince-laugh-v1 reads the lip gap at the laugh's peak over the eyes' distance, 0.25 at most, and tests/faces.b3670-vince-opening 0.235 at least; scratch/faces_gap.py prints the same reading, written here before and after.)  No list grows: a point that is not already in a list it would be written into is left, counted under \"left\", and the tool ends with 1. No rest place, no colour, no facing, no other shape changes; the file's bytes stay as they are. Writes \"zero +changes\" only when git status is empty.",
+ "commit": "60711c5ba415e40c67c8488334b1e1c4c6ec09b6",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "step": {
+  "into": [
+   "mouthSmileLeft",
+   "mouthSmileRight"
+  ],
+  "slideDownM": {
+   "film": 0.004,
+   "rough": 0.004
+  },
+  "riseM": 0.0075,
+  "holdM": 0.0085,
+  "endM": 0.024,
+  "xFullM": 0.014,
+  "xEndM": 0.028,
+  "lineWindowM": 0.003,
+  "rimUpAtJawOpenM": {
+   "film": 0.0,
+   "rough": 0.0035
+  },
+  "rimFullToM": 0.004,
+  "rimEndM": 0.01,
+  "withTheJawUnderM": -0.008,
+  "frontOverZM": 0.03
+ },
+ "film": {
+  "theSlide": {
+   "points": 122,
+   "greatestMm": 4.0,
+   "restBox": {
+    "xMm": [
+     -27.9,
+     27.3
+    ],
+    "yMm": [
+     -136.1,
+     -108.6
+    ]
+   }
+  },
+  "theRim": {
+   "points": 0,
+   "greatestAtJawOpen1Mm": 0.0,
+   "restBox": null
+  },
+  "left": [],
+  "shapesWhoseMovesChanged": [
+   "mouthSmileLeft",
+   "mouthSmileRight"
+  ],
+  "restPlacesMoved": 0,
+  "theFacesReaderAtTheLaughBefore": {
+   "gapMm": 24.88,
+   "gapOverTheEyesDistance": 0.2472,
+   "theOpeningsChangeOverTheEyesDistance": 0.1687,
+   "theEyesDistanceMm": 100.65,
+   "theUpperPoint": 2412,
+   "theLowerPoint": 6632,
+   "pointsOfTheLowerOuterSet": 16,
+   "pointsOfTheLowerFrontSet": 71
+  },
+  "theFacesReaderAtTheLaughAfter": {
+   "gapMm": 24.88,
+   "gapOverTheEyesDistance": 0.2472,
+   "theOpeningsChangeOverTheEyesDistance": 0.2011,
+   "theEyesDistanceMm": 100.65,
+   "theUpperPoint": 2412,
+   "theLowerPoint": 6632,
+   "pointsOfTheLowerOuterSet": 16,
+   "pointsOfTheLowerFrontSet": 71
+  },
+  "bytesBeforeAndAfter": [
+   9990576,
+   9990576
+  ],
+  "gitBlobBeforeAndAfter": [
+   "9a83d8be1c68e91040161031174af03f585d65aa",
+   "2a386830c0c48164e0958dd5628d6aa3e1078cab"
+  ],
+  "sha256After": "b737181d1b7768989c158ca5293425960091de9b21501a4198c91d8a53aa7b9a"
+ },
+ "rough": {
+  "theSlide": {
+   "points": 46,
+   "greatestMm": 3.998,
+   "restBox": {
+    "xMm": [
+     -27.6,
+     27.8
+    ],
+    "yMm": [
+     -130.8,
+     -107.9
+    ]
+   }
+  },
+  "theRim": {
+   "points": 57,
+   "greatestAtJawOpen1Mm": 3.5,
+   "restBox": {
+    "xMm": [
+     -27.6,
+     27.8
+    ],
+    "yMm": [
+     -117.6,
+     -106.6
+    ]
+   }
+  },
+  "left": [],
+  "shapesWhoseMovesChanged": [
+   "jawOpen",
+   "mouthSmileLeft",
+   "mouthSmileRight"
+  ],
+  "restPlacesMoved": 0,
+  "theFacesReaderAtTheLaughBefore": {
+   "gapMm": 26.18,
+   "gapOverTheEyesDistance": 0.2602,
+   "theOpeningsChangeOverTheEyesDistance": 0.1403,
+   "theEyesDistanceMm": 100.64,
+   "theUpperPoint": 1837,
+   "theLowerPoint": 1686,
+   "pointsOfTheLowerOuterSet": 4,
+   "pointsOfTheLowerFrontSet": 22
+  },
+  "theFacesReaderAtTheLaughAfter": {
+   "gapMm": 24.92,
+   "gapOverTheEyesDistance": 0.2477,
+   "theOpeningsChangeOverTheEyesDistance": 0.1743,
+   "theEyesDistanceMm": 100.64,
+   "theUpperPoint": 1837,
+   "theLowerPoint": 1686,
+   "pointsOfTheLowerOuterSet": 4,
+   "pointsOfTheLowerFrontSet": 22
+  },
+  "bytesBeforeAndAfter": [
+   3540812,
+   3540812
+  ],
+  "gitBlobBeforeAndAfter": [
+   "85eb304cf4094956fc4ecbe3c293242472f47724",
+   "703e78d836a1978889ec3f3bb5252c8db421bcd6"
+  ],
+  "sha256After": "6efacaa6716cf915ec0356ab2dc124653951e0995887676a7459438c00f34f1e"
+ }
+}

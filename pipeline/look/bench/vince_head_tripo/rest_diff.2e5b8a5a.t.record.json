@@ -1,0 +1,54 @@
+{
+ "what": "Counts the px of rest's stills that differ between the two pairs (rest_diff.sh drew them) and draws, a tier a row, the piece of the picture round the mouth: before, after, and the px that differ at all in white on black. No word on it.",
+ "commit": "2e5b8a5aa1fc0c096a8cd19318335c20df7c27bc",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+ "drawer": {
+  "file": "the mouth's builder's proofb29.mjs, as mailed, copied into the scratch worktree's pipeline/mouth",
+  "sha256": "1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1"
+ },
+ "still": "rest, the seat's eye, 13.3 degrees upright, 1280 by 720",
+ "pictureCutPx": [
+  380,
+  330,
+  860,
+  650
+ ],
+ "rows": {
+  "film": {
+   "pxDifferingAtAll": 0,
+   "pxDifferingByMoreThan8Of255": 0,
+   "greatestDifferenceOf255": 0,
+   "theirBoxPx": null,
+   "ofThemOutsideThePictureDrawn": 0,
+   "filesBeforeAndAfter": [
+    {
+     "bytes": 9990576,
+     "gitBlob": "a748185e44bcb6a5ac592fcaf2717c27013f456d"
+    },
+    {
+     "bytes": 9990576,
+     "gitBlob": "47728e588153a3d99fdc8ad9ec05861eee125098"
+    }
+   ]
+  },
+  "rough": {
+   "pxDifferingAtAll": 0,
+   "pxDifferingByMoreThan8Of255": 0,
+   "greatestDifferenceOf255": 0,
+   "theirBoxPx": null,
+   "ofThemOutsideThePictureDrawn": 0,
+   "filesBeforeAndAfter": [
+    {
+     "bytes": 3540812,
+     "gitBlob": "1227c160da3d4cc28f4a0ba65684d27472723b43"
+    },
+    {
+     "bytes": 3540812,
+     "gitBlob": "9b8db8562ff72b6bb87dfe79da6b1203435682ef"
+    }
+   ]
+  }
+ }
+}

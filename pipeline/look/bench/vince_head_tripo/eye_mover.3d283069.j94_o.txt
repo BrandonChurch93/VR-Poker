@@ -1,0 +1,87 @@
+nodes and their parents: {'eyeball_L': ('head', [0.047810000000000005, -0.00133, 0.0042699999999999995]), 'eyeball_R': ('head', [-0.052840000000000005, -0.00272, 0.0013100000000000002]), 'toothpick': ('head', [0.021401016012502234, -0.10439876786913464, 0.05279145904867693]), 'head': ('vince_head', None), 'vince_head': (None, [0, 0, 0.10773000121116638])}
+A the join's pair before (baecaeab): vince-head.film.glb (9983084 B)
+B the pair of 8d789e90: vince-head.film.glb (9990576 B)
+picture his_colour: 365414 B -> 365762 B; size (2048, 2048) -> (2048, 2048); texels that differ by over 8 levels in a channel: 5035 of 4194304 (0.12%), greatest 79; mean colour (135.9, 85.4, 84.4) -> (135.9, 85.4, 84.4)
+picture his_normal: 1173281 B -> 1176721 B; size (2048, 2048) -> (2048, 2048); texels that differ by over 8 levels in a channel: 19711 of 4194304 (0.47%), greatest 254; mean colour (127.6, 127.6, 237.9) -> (127.6, 127.6, 237.9)
+picture his_roughness: 163140 B -> 163173 B; size (512, 512) -> (512, 512); texels that differ by over 8 levels in a channel: 2 of 262144 (0.00%), greatest 10; mean colour (255.0, 100.0, 11.7) -> (255.0, 100.0, 11.7)
+picture his_eyes: 20896 B -> 24525 B; size (384, 768) -> (384, 768); texels that differ by over 8 levels in a channel: 40152 of 294912 (13.61%), greatest 225; mean colour (209.6, 192.4, 192.7) -> (208.4, 191.6, 192.2)
+eyeball_R (his right eye, the viewer's left): place the same: True; the ball's own forward: yaw -3.72 -> -5.49 degrees (plus is to his left), pitch 13.43 -> 13.45 (plus is up), the turn about its forward 0.44 -> 0.44; the two forwards 1.72 degrees apart
+   mesh POSITION: 417 of 417 rows differ; greatest 1.2459 mm
+   mesh NORMAL: 417 of 417 rows differ; greatest 0.2827
+   mesh TEXCOORD_0: the same (417 rows)
+   mesh tri: the same (736 rows)
+   A: ball radius 28.00 mm (median); 90 of its 417 points stand in the lids' opening by direction; of them the picture's G is over 150 (the test's mark of the white) at 30; those points' mean colour in the picture (237.7, 219.4, 223.4); G over R 0.835, B over R 0.869 (linear)
+   B: ball radius 28.00 mm (median); 90 of its 417 points stand in the lids' opening by direction; of them the picture's G is over 150 (the test's mark of the white) at 30; those points' mean colour in the picture (237.5, 218.9, 223.4); G over R 0.833, B over R 0.871 (linear)
+   the ball's points in the opening, B less A in the head's frame (mm): to his left -0.035, up 0.033, forward 0.551 (means); forward least -0.000, greatest 0.940; over all its points forward least -0.000, greatest 0.940
+   the head's points within 22 mm of the ball's front pole: 533
+      POSITION: 20 differ; greatest 3.466 mm
+      NORMAL: 33 differ; greatest 78.599 degrees
+      COLOR_0: 0 differ; greatest 0.000
+      TEXCOORD_0: 0 differ; greatest 0.000
+      _PART: 0 differ; greatest 0.000
+      picture his_colour under those points: differs by over 8 levels at 8 of 533; greatest 51; mean (229.8, 164.5, 156.3) -> (229.5, 164.2, 156.1)
+      picture his_normal under those points: differs by over 8 levels at 40 of 533; greatest 181; mean (128.6, 128.9, 246.8) -> (125.7, 128.4, 247.9)
+      picture his_roughness under those points: differs by over 8 levels at 0 of 533; greatest 6; mean (255.0, 116.0, 13.1) -> (255.0, 116.0, 13.2)
+eyeball_L (his left eye, the viewer's right): place the same: True; the ball's own forward: yaw 7.17 -> 5.98 degrees (plus is to his left), pitch 14.18 -> 14.22 (plus is up), the turn about its forward -0.89 -> -0.90; the two forwards 1.16 degrees apart
+   mesh POSITION: 417 of 417 rows differ; greatest 1.2209 mm
+   mesh NORMAL: 417 of 417 rows differ; greatest 0.3034
+   mesh TEXCOORD_0: the same (417 rows)
+   mesh tri: the same (736 rows)
+   A: ball radius 28.00 mm (median); 87 of its 417 points stand in the lids' opening by direction; of them the picture's G is over 150 (the test's mark of the white) at 28; those points' mean colour in the picture (240.0, 220.1, 221.2); G over R 0.822, B over R 0.831 (linear)
+   B: ball radius 28.00 mm (median); 87 of its 417 points stand in the lids' opening by direction; of them the picture's G is over 150 (the test's mark of the white) at 28; those points' mean colour in the picture (239.9, 221.0, 222.4); G over R 0.830, B over R 0.842 (linear)
+   the ball's points in the opening, B less A in the head's frame (mm): to his left 0.080, up 0.038, forward 0.642 (means); forward least -0.000, greatest 1.089; over all its points forward least -0.000, greatest 1.089
+   the head's points within 22 mm of the ball's front pole: 434
+      POSITION: 10 differ; greatest 2.951 mm
+      NORMAL: 29 differ; greatest 51.003 degrees
+      COLOR_0: 0 differ; greatest 0.000
+      TEXCOORD_0: 0 differ; greatest 0.000
+      _PART: 0 differ; greatest 0.000
+      picture his_colour under those points: differs by over 8 levels at 1 of 434; greatest 20; mean (235.9, 168.9, 160.1) -> (235.9, 168.9, 160.1)
+      picture his_normal under those points: differs by over 8 levels at 32 of 434; greatest 129; mean (128.5, 128.9, 249.8) -> (124.7, 128.8, 249.1)
+      picture his_roughness under those points: differs by over 8 levels at 0 of 434; greatest 2; mean (255.0, 111.6, 13.7) -> (255.0, 111.6, 13.7)
+the head's POSITION over all: 146 points differ; by part {0: 146}; their box x -86.8 to 72.5, y 9.1 to 31.0, z 1.2 to 33.8 mm
+the head's NORMAL over all: 314 points differ; by part {0: 314}; their box x -88.3 to 73.8, y 4.1 to 36.5, z -1.6 to 41.4 mm
+the head's COLOR_0 over all: 422 points differ; by part {0: 422}; their box x -45.3 to 43.4, y -111.0 to -102.4, z 22.2 to 60.7 mm
+
+nodes and their parents: {'eyeball_L': ('head', [0.047810000000000005, -0.00133, 0.0042699999999999995]), 'eyeball_R': ('head', [-0.052840000000000005, -0.00272, 0.0013100000000000002]), 'toothpick': ('head', [0.02101684784775369, -0.10494503160112065, 0.054215607461056414]), 'head': ('vince_head', None), 'vince_head': (None, [0, 0, 0.10773000121116638])}
+A the join's pair before (baecaeab): vince-head.rough.glb (3534928 B)
+B the pair of 8d789e90: vince-head.rough.glb (3540812 B)
+picture his_colour: 112990 B -> 113215 B; size (1024, 1024) -> (1024, 1024); texels that differ by over 8 levels in a channel: 2299 of 1048576 (0.22%), greatest 83; mean colour (138.6, 87.8, 86.5) -> (138.6, 87.8, 86.5)
+picture his_normal: 1156686 B -> 1160582 B; size (1024, 1024) -> (1024, 1024); texels that differ by over 8 levels in a channel: 7664 of 1048576 (0.73%), greatest 217; mean colour (127.1, 130.1, 243.7) -> (127.1, 130.1, 243.7)
+picture his_eyes: 11737 B -> 13465 B; size (256, 512) -> (256, 512); texels that differ by over 8 levels in a channel: 17614 of 131072 (13.44%), greatest 222; mean colour (209.7, 192.4, 192.8) -> (208.4, 191.7, 192.2)
+eyeball_R (his right eye, the viewer's left): place the same: True; the ball's own forward: yaw -3.72 -> -5.55 degrees (plus is to his left), pitch 13.43 -> 13.43 (plus is up), the turn about its forward 0.44 -> 0.44; the two forwards 1.78 degrees apart
+   mesh POSITION: 241 of 241 rows differ; greatest 1.2641 mm
+   mesh NORMAL: 241 of 241 rows differ; greatest 0.2253
+   mesh TEXCOORD_0: the same (241 rows)
+   mesh tri: the same (408 rows)
+   A: ball radius 28.00 mm (median); 48 of its 241 points stand in the lids' opening by direction; of them the picture's G is over 150 (the test's mark of the white) at 21; those points' mean colour in the picture (238.7, 220.7, 224.5); G over R 0.838, B over R 0.871 (linear)
+   B: ball radius 28.00 mm (median); 48 of its 241 points stand in the lids' opening by direction; of them the picture's G is over 150 (the test's mark of the white) at 21; those points' mean colour in the picture (238.6, 220.6, 225.0); G over R 0.838, B over R 0.876 (linear)
+   the ball's points in the opening, B less A in the head's frame (mm): to his left -0.027, up 0.016, forward 0.420 (means); forward least -0.000, greatest 0.940; over all its points forward least -0.000, greatest 0.940
+   the head's points within 22 mm of the ball's front pole: 103
+      POSITION: 4 differ; greatest 2.959 mm
+      NORMAL: 12 differ; greatest 91.225 degrees
+      COLOR_0: 0 differ; greatest 0.000
+      TEXCOORD_0: 0 differ; greatest 0.000
+      _PART: 0 differ; greatest 0.000
+      picture his_colour under those points: differs by over 8 levels at 2 of 103; greatest 48; mean (232.1, 166.6, 158.5) -> (231.5, 166.2, 158.0)
+      picture his_normal under those points: differs by over 8 levels at 8 of 103; greatest 67; mean (126.8, 123.8, 252.5) -> (127.5, 124.6, 252.8)
+eyeball_L (his left eye, the viewer's right): place the same: True; the ball's own forward: yaw 7.17 -> 6.11 degrees (plus is to his left), pitch 14.18 -> 14.20 (plus is up), the turn about its forward -0.89 -> -0.89; the two forwards 1.03 degrees apart
+   mesh POSITION: 241 of 241 rows differ; greatest 1.1939 mm
+   mesh NORMAL: 241 of 241 rows differ; greatest 0.2326
+   mesh TEXCOORD_0: the same (241 rows)
+   mesh tri: the same (408 rows)
+   A: ball radius 28.00 mm (median); 45 of its 241 points stand in the lids' opening by direction; of them the picture's G is over 150 (the test's mark of the white) at 18; those points' mean colour in the picture (238.9, 218.2, 219.3); G over R 0.813, B over R 0.823 (linear)
+   B: ball radius 28.00 mm (median); 45 of its 241 points stand in the lids' opening by direction; of them the picture's G is over 150 (the test's mark of the white) at 18; those points' mean colour in the picture (240.8, 220.7, 222.4); G over R 0.821, B over R 0.836 (linear)
+   the ball's points in the opening, B less A in the head's frame (mm): to his left 0.065, up 0.015, forward 0.490 (means); forward least -0.000, greatest 1.086; over all its points forward least -0.000, greatest 1.086
+   the head's points within 22 mm of the ball's front pole: 112
+      POSITION: 3 differ; greatest 0.528 mm
+      NORMAL: 10 differ; greatest 50.775 degrees
+      COLOR_0: 0 differ; greatest 0.000
+      TEXCOORD_0: 0 differ; greatest 0.000
+      _PART: 0 differ; greatest 0.000
+      picture his_colour under those points: differs by over 8 levels at 0 of 112; greatest 7; mean (237.6, 172.4, 164.1) -> (237.8, 172.5, 164.1)
+      picture his_normal under those points: differs by over 8 levels at 11 of 112; greatest 91; mean (129.4, 122.5, 249.9) -> (129.4, 125.1, 250.3)
+the head's POSITION over all: 58 points differ; by part {0: 58}; their box x -86.0 to 66.8, y 10.1 to 29.0, z 1.4 to 32.2 mm
+the head's NORMAL over all: 139 points differ; by part {0: 136, 7: 3}; their box x -91.0 to 75.0, y 6.7 to 45.1, z -2.3 to 37.7 mm
+the head's COLOR_0 over all: 45 points differ; by part {0: 45}; their box x -44.7 to 42.2, y -109.8 to -103.1, z 23.3 to 59.6 mm
+

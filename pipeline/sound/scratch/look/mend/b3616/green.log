@@ -1,0 +1,13 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.thirdbuy.test.ts (10 tests) 3653ms
+     ✓ a take with a hole: exit 3; the ledger's row and the record say so; a fourth buy is refused; the repo's own files are not written  1115ms
+     ✓ a take with no hole: exit 0, the ledger's row says the checks passed, and the plan reads the first take as bought  826ms
+     ✓ refused with nothing written: a row the lead did not name; no reason; the third buy beside another kind of call  1530ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  12:53:07
+   Duration  4.48s (transform 505ms, setup 0ms, import 650ms, tests 3.65s, environment 0ms)
+

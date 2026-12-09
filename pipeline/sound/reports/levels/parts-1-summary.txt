@@ -1,0 +1,98 @@
+THE READ BY PARTS (B2919 (4)): why the page and the clip tool's mixer differ by row. Numbers only.
+Records: pipeline/sound/reports/levels/parts-1-records.jsonl (5 rows). Every render is read before any guard and before the tool's own gain.
+S0 the line alone with no place, the room off; S1 at its place, the room off; S2 at its place, the room on;
+S3 the whole take, the room on. page = the page's player on the shipped files; shipped / source = mixTake of
+tools/mix.mjs from the shipped files / from the source files. dB throughout; true peak in dBTP.
+
+1. TRUE PEAK AT EACH STAGE
+row     man     road     S0       S1       S2       S3       
+C6.09   Vince   page     -0.632   0.394    0.476    0.419    
+C6.09   Vince   shipped  -0.629   0.460    0.450    0.530    
+C6.09   Vince   source   -1.032   0.060    0.030    0.100    
+D2.r04  Vince   page     -1.015   -3.230   -3.294   -3.496   
+D2.r04  Vince   shipped  -1.015   0.070    0.100    -0.100   
+D2.r04  Vince   source   -1.359   -0.270   -0.260   -0.469   
+H2.05   Vince   page     -2.366   -0.637   -0.662   -0.533   
+H2.05   Vince   shipped  -2.367   -1.280   -1.087   -1.037   
+H2.05   Vince   source   -2.148   -1.060   -0.872   -0.819   
+D3.23   Donnie  page     -1.254   -1.717   -1.684   -1.406   
+D3.23   Donnie  shipped  -1.250   -0.150   -0.050   -0.130   
+D3.23   Donnie  source   -1.195   -0.100   0.010    -0.080   
+H2.07   Donnie  page     -0.900   0.173    0.175    0.048    
+H2.07   Donnie  shipped  -0.903   0.200    0.200    0.240    
+H2.07   Donnie  source   -0.792   0.310    0.160    0.050    
+
+2. THE PAGE MINUS THE MIXER FROM THE SOURCE FILES, WHOLE TAKE (S3), AND ITS PARTS (the parts add to the total)
+   file   = shipped S0 - source S0: the shipped file against the source file, the level rule the same
+   bare   = page S0 - shipped S0: the page's player against the mixer with no place and no room
+   place  = (page S1 - S0) - (shipped S1 - S0): the browser's head model against the mixer's own place
+   room   = (page S2 - S1) - (shipped S2 - S1)
+   under  = (page S3 - S2) - (shipped S3 - S2): what lies under the voice
+   stages = (shipped S3 - source S3) - (shipped S0 - source S0): how the two files' difference moves in the mixer
+row     total    file     bare     place    room     under    stages   
+C6.09   +0.319   +0.403   -0.003   -0.063   +0.092   -0.137   +0.027   
+D2.r04  -3.027   +0.344   +0.000   -3.300   -0.094   -0.002   +0.025   
+H2.05   +0.286   -0.219   +0.001   +0.642   -0.218   +0.079   +0.001   
+D3.23   -1.326   -0.055   -0.004   -1.563   -0.067   +0.358   +0.005   
+H2.07   -0.002   -0.111   +0.003   -0.030   +0.002   -0.167   +0.301   
+over the rows: total -3.027 to +0.319; file -0.219 to +0.403; bare -0.004 to +0.003; place -3.300 to +0.642; room -0.218 to +0.092; under -0.167 to +0.358; stages +0.001 to +0.301
+
+3. WHAT THE PLACE DOES (S1 - S0), EACH ROAD: the true peak, and each ear's energy (the sum of squares)
+row     road     nearer  peak     near E   far E    peak-nearE 
+C6.09   page     left    +1.026   +2.11    -0.87    -1.08      
+C6.09   shipped  left    +1.089   +1.09    -8.40    -0.00      
+D2.r04  page     left    -2.215   -1.72    -8.74    -0.50      
+D2.r04  shipped  left    +1.085   +1.09    -8.41    -0.00      
+H2.05   page     left    +1.729   +2.30    -0.62    -0.57      
+H2.05   shipped  left    +1.087   +1.09    -8.40    -0.00      
+D3.23   page     right   -0.463   +1.30    -2.18    -1.76      
+D3.23   shipped  right   +1.100   +1.10    -8.52    +0.00      
+H2.07   page     right   +1.073   +1.73    -2.78    -0.66      
+H2.07   shipped  right   +1.103   +1.10    -8.52    +0.00      
+peak-nearE: how far the peak moves apart from the nearer ear's energy; 0 means the wave kept its shape.
+
+4. THE PLACE BY BAND (S1 - S0 of each ear's energy in the band, Hz), THE PAGE; the mixer's line under it
+row     ear    125-250  250-500  500-1k   1k-2k    2k-4k    4k-8k    8k-16k   
+C6.09   near   +3.78    +3.18    +1.66    +0.52    +1.75    +1.44    -1.87    
+C6.09   far    +2.03    +1.15    -1.67    -6.15    -8.86    -10.77   -13.78   
+        mix n  +1.08    +1.09    +1.09    +1.09    +1.09    +1.09    +1.09    
+        mix f  -8.41    -8.41    -8.41    -8.40    -8.41    -8.41    -8.41    
+D2.r04  near   +3.52    +1.91    -1.17    -2.17    +0.03    -0.19    -4.84    
+D2.r04  far    +1.64    -1.43    -7.35    -10.03   -8.74    -12.15   -14.25   
+        mix n  +1.08    +1.08    +1.09    +1.08    +1.09    +1.09    +1.08    
+        mix f  -8.41    -8.41    -8.41    -8.41    -8.41    -8.41    -8.41    
+H2.05   near   +3.69    +2.62    +1.68    +0.18    +0.70    +0.73    -4.39    
+H2.05   far    +1.88    -0.34    -2.81    -5.61    -7.23    -9.23    -14.48   
+        mix n  +1.08    +1.09    +1.08    +1.09    +1.09    +1.08    +1.09    
+        mix f  -8.41    -8.40    -8.41    -8.41    -8.40    -8.41    -8.40    
+D3.23   near   +3.71    +2.77    +1.35    -0.84    +0.70    -1.15    -4.36    
+D3.23   far    +1.82    +0.54    -2.39    -7.77    -9.03    -15.11   -17.89   
+        mix n  +1.10    +1.10    +1.10    +1.10    +1.10    +1.10    +1.10    
+        mix f  -8.52    -8.53    -8.52    -8.52    -8.53    -8.53    -8.52    
+H2.07   near   +4.02    +2.98    +1.52    -0.44    +1.20    +0.72    -2.36    
+H2.07   far    +2.10    +0.10    -3.46    -7.96    -8.66    -12.08   -16.29   
+        mix n  +1.10    +1.11    +1.10    +1.10    +1.11    +1.10    +1.11    
+        mix f  -8.52    -8.52    -8.52    -8.52    -8.52    -8.52    -8.52    
+
+5. THE ROOM (S2 - S1) AND WHAT LIES UNDER THE VOICE (S3 - S2): the true peak and the nearer ear's energy
+row     road     room pk  room E   under pk  under E  
+C6.09   page     +0.082   +0.01    -0.057    +0.18    
+C6.09   shipped  -0.010   +0.12    +0.080    +0.11    
+D2.r04  page     -0.064   +0.09    -0.202    +0.65    
+D2.r04  shipped  +0.030   +0.08    -0.200    +0.16    
+H2.05   page     -0.025   +0.03    +0.129    +0.11    
+H2.05   shipped  +0.193   +0.04    +0.050    +0.09    
+D3.23   page     +0.033   +0.08    +0.278    +0.07    
+D3.23   shipped  +0.100   -0.01    -0.080    +0.02    
+H2.07   page     +0.002   +0.01    -0.127    +0.17    
+H2.07   shipped  +0.000   +0.03    +0.040    +0.06    
+
+6. THE LINE AT ITS PLACE, THE ROOM ON (S2): the page against the mixer from the shipped files
+row     ticks  nearE p-m  farE p-m  near-far page  near-far mix  LUFS page  LUFS mix  p-m    
+C6.09   139    +0.91      +7.71     +2.77          +9.57         -17.00     -18.69    +1.69  
+D2.r04  44     -2.80      -0.48     +6.96          +9.28         -20.23     -17.33    -2.90  
+H2.05   125    +1.21      +7.93     +2.79          +9.51         -15.24     -17.41    +2.17  
+D3.23   166    +0.29      +6.10     +3.58          +9.39         -16.94     -17.43    +0.49  
+H2.07   239    +0.61      +5.57     +4.46          +9.42         -18.27     -18.73    +0.46  
+The loudness (LUFS) of a row under 1 s (60 ticks) is moved by the meter's own gate and by the render's length;
+the energy is not.

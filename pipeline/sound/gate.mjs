@@ -8,6 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { measuredPrice, num } from "./lib/ledger.mjs";
 import { callCost } from "./lib/plan.mjs";
+import { thirdHoldOf } from "./lib/thirdhold.mjs";
 
 /**
  * `ledger`: the ledger rows; `plan`: the buying command's own plan (makePlan); `notKept`: its own count of the
@@ -84,7 +85,10 @@ const price = measuredPrice(ledger, "sound");
 const shopRow = plan.rows.find((r) => r.units?.length && r.units.every((u) => u.kind === "sound" && shop.some((s) => s.id === u.id)));
 // A take whose buy and whose one remake both failed is held for good: no call is owed for it, so it does not wait.
 const waiting = (shopRow?.units ?? []).filter((u) => u.state !== "bought" && u.state !== "failed");
-const shopHeld = (shopRow?.units ?? []).filter((u) => u.state === "failed");
+// A take the ledger reads as bought by a third take that the lead holds (lib/thirdhold.mjs; B3628) is held too:
+// nothing of it ships, no call is owed for it, and its credits are counted with the held.
+const leadHolds = (u) => (u.state === "bought" ? thirdHoldOf(u.id, u.take) : null);
+const shopHeld = (shopRow?.units ?? []).filter((u) => u.state === "failed" || leadHolds(u)).map((u) => (leadHolds(u) ? { ...u, why: `the take and its one remake both failed a check; its one third take on the lead's word passed the check as it stands and is held by ${leadHolds(u).rule}: nothing of it ships` } : u));
 const calls = waiting.length;
 const seconds = waiting.reduce((a, u) => a + u.amount, 0);
 const costAt = (p) => waiting.reduce((a, u) => a + callCost(u.amount, p), 0);
@@ -124,7 +128,7 @@ say();
 // The manager's word (M48): a shop row is kept or logged as WAITING. A held row waits for the manager's word,
 // not for a call: a third buy of any call comes to the manager before it is bought, so no call is owed till then.
 const heldIds = [...new Set(shopHeld.map((u) => u.id))];
-say(`- Held and waiting in the buy menu's sounds: ${heldIds.length} ${heldIds.length === 1 ? "row" : "rows"} (${shopHeld.length} ${shopHeld.length === 1 ? "take" : "takes"}), ${shopHeld.reduce((a, u) => a + u.spent, 0)} credits spent on them. Held means: both buys failed (the take and its one remake each failed a machine check, or its calls failed). Waiting means: for the manager's word. A third buy of any call comes to the manager before it is bought (the manager's call M48; kit/12-SOUND.md, section 4, gives no third buy), so no call is owed until then.`);
+say(`- Held and waiting in the buy menu's sounds: ${heldIds.length} ${heldIds.length === 1 ? "row" : "rows"} (${shopHeld.length} ${shopHeld.length === 1 ? "take" : "takes"}), ${shopHeld.reduce((a, u) => a + u.spent, 0)} credits spent on them. Held means: both buys failed (the take and its one remake each failed a machine check, or its calls failed), or a third take on the lead's word is held by the lead's ruling. Waiting means: for the manager's word. A third buy of any call comes to the manager before it is bought (the manager's call M48; kit/12-SOUND.md, section 4, gives no third buy), so no call is owed until then.`);
 for (const id of heldIds) {
   const mine = shopHeld.filter((u) => u.id === id);
   say(`  - \`${id}\`: held and waiting for the manager's word; ${mine.map((u) => `take ${u.take}: ${u.why || "both buys failed"}`).join("; ")}; no call owed until then; cost ${mine.reduce((a, u) => a + u.spent, 0)} credits. ${piecesOf(id).length ? `The row ships ${piecesOf(id).length} ${piecesOf(id).length === 1 ? "file" : "files"} from its other takes.` : "No file of the row ships."}`);

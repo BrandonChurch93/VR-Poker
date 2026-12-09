@@ -1,0 +1,34 @@
+import * as THREE from "three";
+import { startNight } from "/home/user/workspace/VR-Poker/src/capture/worldtake";
+import { clockNumbers, config } from "/home/user/workspace/VR-Poker/src/core/config";
+import { markStandIn } from "/home/user/workspace/VR-Poker/src/core/parts";
+import { createRandom } from "/home/user/workspace/VR-Poker/src/core/random";
+import { system as tableSystem } from "/home/user/workspace/VR-Poker/src/scenes/table";
+const SIDE = ["front", "back", "both"];
+const main = async () => {
+for (const tier of ["rough", "film"] as const) {
+  const ctx = { config, random: createRandom(config.seed), clock: clockNumbers() } as never;
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier, standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as never;
+  await tableSystem.build!(stage, ctx);
+  const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+  for (let i = 0; i < 600; i++) n.engine.step(1);
+  tableSystem.draw!(n.engine.world, { tick: n.engine.world.tick, shutter: 0, next: null, frame: 0, seed: 2, tier, diagnostic: "none", captions: false } as never);
+  const seen = new Map<string, string>();
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    for (const mat of Array.isArray(m.material) ? m.material : [m.material]) {
+      const std = mat as THREE.MeshStandardMaterial;
+      const key = `${SIDE[mat.side]}${mat.transparent ? " see-through" : ""}${std.map ? " map" : ""} | ${mat.name || "(no name)"}`;
+      const who = seen.get(key);
+      const name = m.name || m.parent?.name || "?";
+      if (!who) seen.set(key, name);
+      else if (!who.includes(name) && who.length < 160) seen.set(key, `${who}, ${name}`);
+    }
+  });
+  console.log(`== ${tier}`);
+  for (const [k, v] of [...seen.entries()].sort()) console.log(k, "<-", v);
+}
+};
+void main();

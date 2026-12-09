@@ -1,0 +1,73 @@
+import inspector from "node:inspector";
+import { clockNumbers, config } from "/tmp/wt/src/core/config";
+import { createRandom } from "/tmp/wt/src/core/random";
+import { emptyWorld, HAND_SIDES, type Ctx, type Thing, type ThingsSlice } from "/tmp/wt/src/core/world";
+import { system } from "/tmp/wt/src/scenes/table";
+import { SEAT_NAMES, TABLE } from "/tmp/wt/src/scenes/table/layout";
+import { cardOfThing, dealHands, deckCards, pathEnd, stepPaths } from "/tmp/wt/src/scenes/table/cards";
+import { pushToPot } from "/tmp/wt/src/scenes/table/money";
+import { carry, freePlaceNear, hold } from "/tmp/wt/src/scenes/table/queries";
+import { setTable } from "/tmp/wt/src/scenes/table/setup";
+const post = (s: inspector.Session, m: string, p: Record<string, unknown> = {}): Promise<any> => new Promise((res, rej) => s.post(m, p, (e, r) => (e ? rej(e) : res(r))));
+const session = new inspector.Session();
+session.connect();
+await post(session, "HeapProfiler.enable");
+const start = () => post(session, "HeapProfiler.startSampling", { samplingInterval: 4096, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+import fs from "node:fs";
+import esbuild from "esbuild";
+const codeOf = new Map<string, string>();
+const stop = async (label: string) => {
+  const { profile } = await post(session, "HeapProfiler.stopSampling");
+  const by = new Map<string, number>();
+  let all = 0;
+  const walk = (n: any) => { all += n.selfSize; if (n.selfSize > 0) { const url: string = n.callFrame.url || ""; const k = `${url.includes("/src/") ? url.split("/src/").pop() : "(native)"}|${n.callFrame.lineNumber + 1}:${n.callFrame.columnNumber + 1}|${n.callFrame.functionName}`; by.set(k, (by.get(k) || 0) + n.selfSize); } for (const c of n.children || []) walk(c); };
+  walk(profile.head);
+  console.log(`== ${label}: all ${(all / 1048576).toFixed(2)} MB`);
+  for (const [k, v] of [...by.entries()].sort((a, b) => b[1] - a[1]).slice(0, Number(process.env.TOP ?? 14))) {
+    const [file, lc, fn] = k.split("|");
+    let snip = "";
+    if (file !== "(native)") {
+      if (!codeOf.has(file!)) codeOf.set(file!, (await esbuild.transform(fs.readFileSync("/tmp/wt/src/" + file, "utf8"), { loader: "ts", keepNames: true, minifyWhitespace: true, format: "esm", target: "node20" })).code);
+      const c = Number(lc!.split(":")[1]);
+      snip = codeOf.get(file!)!.split("\n")[0]!.slice(Math.max(0, c - 50), c + 25);
+    }
+    console.log(`  ${(v / 1048576).toFixed(2)} MB ${file} ${fn} :: ${snip}`);
+  }
+};
+const clock = clockNumbers();
+const world = emptyWorld(config, config.seed);
+const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+await start();
+const t0 = performance.now();
+system.init(world, ctx);
+const ms0 = performance.now() - t0;
+await stop(`init (the warm pass in it), ${ms0.toFixed(0)} ms`);
+const WARM_IDS = ["keys", "roll.You.0", "glass.You", "house_card", "ranking_card", "stack.You.0"] as const;
+const WARM_AT: readonly (readonly [number, number])[] = [[0.44, 0], [-0.09, 0.34], [0.3, 0.2], [0, 0.17]];
+const WARM_ROOMS = [0, 0.01] as const;
+const things = world.things;
+const own: ThingsSlice = { ...things, list: [], made: {}, happened: [], waitingDeal: null, handWas: Object.fromEntries(HAND_SIDES.map((side) => [side, { ...things.handWas[side] }])) as ThingsSlice["handWas"] };
+setTable(own);
+const deck = deckCards(own).reverse().map(cardOfThing);
+const hands = Object.fromEntries(SEAT_NAMES.map((seat, s) => [seat, [0, 1, 2, 3, 4].map((k) => deck[k * SEAT_NAMES.length + s]!)])) as any;
+let last = dealHands(own, hands, SEAT_NAMES, 0, clock, 1 / clock.tickHz);
+for (const seat of SEAT_NAMES) { if (seat === "You") continue; for (const t of pushToPot(own, seat, 3, 0, clock)) last = Math.max(last, pathEnd(t)); }
+for (let tick = 0; tick <= last + 2 || own.list.some((t: Thing) => t.data.path === true && tick < last + 600); tick++) stepPaths(own, tick);
+for (let pass = 0; pass < 2; pass++) {
+  await start();
+  const t1 = performance.now();
+  let calls = 0;
+  WARM_IDS.forEach((id, i) => {
+    const t = own.list.find((g) => g.id === id);
+    if (!t) return;
+    const lay = { p: [...t.p], q: [...t.q], v: [...t.v], w: [...t.w], asleep: t.asleep, heldBy: t.heldBy, where: t.where, owner: t.owner, data: { ...t.data } };
+    const side = HAND_SIDES[i % HAND_SIDES.length]!;
+    const grip = { p: [0.1, TABLE.feltY + 0.2, 0.25] as [number, number, number], q: [...t.q] as Thing["q"] };
+    hold(own, id, side, grip);
+    carry(own, id, side, grip);
+    for (const at of WARM_AT) for (const room of WARM_ROOMS) { freePlaceNear(own, id, at, room); calls++; }
+    Object.assign(t, lay);
+  });
+  await stop(`pass ${pass + 3} of the same ${calls} calls, ${(performance.now() - t1).toFixed(0)} ms`);
+}
+process.exit(0);

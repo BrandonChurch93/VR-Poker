@@ -1,0 +1,10 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.thirdhold.test.ts (4 tests) 113ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  13:07:24
+   Duration  1.10s (transform 624ms, setup 0ms, import 806ms, tests 113ms, environment 0ms)
+

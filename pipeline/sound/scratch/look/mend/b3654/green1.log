@@ -1,0 +1,40 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/sound.thirdhold.test.ts (7 tests | 1 failed) 2110ms
+     ✓ no take is held any more: the hold's name is out, and the cut names the row, its take, its file, the take's bytes and the lead's ruling 3ms
+     × the cut, on a take made by arithmetic: the samples before and after the stretch as they were, a straight fade of 0.05 s each side of the join, then silence to 3 s 25ms
+     ✓ the take as it was bought fails "one sound, no hole" as the check stands, and the cut made from it passes every check of the kit  554ms
+     ✓ the ship step ships the cut as the row's piece, and its entry and its lines say it is a cut and how; the take's file is not changed  1208ms
+     ✓ a kept file of other bytes than the take the ruling was made on is not cut and ships nothing 210ms
+     ✓ on the tree: the ledger reads the third take as passed, the game's list holds the row's one piece and says it is a cut, and take 2 stays not shipped 87ms
+     ✓ the ledger's count of the row is what it was: five calls, 165 credits, one of them the third take; no call was made for the cut 16ms
+ ✓ |unit| tests/livesound.gagids.test.ts (3 tests) 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.thirdhold.test.ts > the third take of rocket.launch ships as a cut (B3654 B) > the cut, on a take made by arithmetic: the samples before and after the stretch as they were, a straight fade of 0.05 s each side of the join, then silence to 3 s
+AssertionError: expected 0.5583333373069763 to be 0.5583333333333333 // Object.is equality
+
+- Expected
++ Received
+
+- 0.5583333333333333
++ 0.5583333373069763
+
+ ❯ tests/sound.thirdhold.test.ts:99:25
+     97|     expect(x.subarray(a + (n - b)).every((v: number) => v === 0)).toBe…
+     98|     // The take's own channels are not written to.
+     99|     expect(ramp[a - 1]).toBe(a / n);
+       |                         ^
+    100|   });
+    101|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 9 passed (10)
+   Start at  14:10:27
+   Duration  52.30s (transform 2.67s, setup 0ms, import 53.19s, tests 2.12s, environment 0ms)
+

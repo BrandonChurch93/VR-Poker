@@ -1,0 +1,70 @@
+{
+ "what": "The red check of the eyeballs' ring row (lead's B3121 (3)): the row run on the pair as it is and on a copy with one doubled place of eyeball_L moved off the ring by offDeg, both tiers. The row must pass on the pair and fail on the copy by its ring line and by no other.",
+ "commit": "95a22965ef697613fe98370d7f3502e4042bb3d5",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "pair": {
+  "film": {
+   "gitBlob": "a748185e44bcb6a5ac592fcaf2717c27013f456d"
+  },
+  "rough": {
+   "gitBlob": "1227c160da3d4cc28f4a0ba65684d27472723b43"
+  }
+ },
+ "theCopy": {
+  "offDeg": 0.05,
+  "film": {
+   "doubledPlaces": 32,
+   "pointsOfThePlaceMoved": [
+    129,
+    161
+   ],
+   "itsAngleFromTheRingsAxisDegBeforeAndAfter": [
+    23.625,
+    23.675
+   ],
+   "bytesBeforeAndAfter": [
+    9990576,
+    9990576
+   ]
+  },
+  "rough": {
+   "doubledPlaces": 24,
+   "pointsOfThePlaceMoved": [
+    49,
+    73
+   ],
+   "itsAngleFromTheRingsAxisDegBeforeAndAfter": [
+    23.625,
+    23.675
+   ],
+   "bytesBeforeAndAfter": [
+    3540812,
+    3540812
+   ]
+  }
+ },
+ "onThePair": {
+  "vitestExit": 0,
+  "lines": [
+   "faces: Vince's film head, eyeball_L: 417 points, least (stored normal . outward from the node's origin) 0.202, 0 not outward; 32 doubled places, all 23.625 to 23.625 degrees from the axis fitted through them; the ball's +z stands 1.161 degrees off that axis, the build writes 1.16 (/tmp/vh/fl/sh/m3/fit_head.json)",
+   "faces: Vince's film head, eyeball_R: 417 points, least (stored normal . outward from the node's origin) 0.166, 0 not outward; 32 doubled places, all 22.125 to 22.125 degrees from the axis fitted through them; the ball's +z stands 1.721 degrees off that axis, the build writes 1.72 (/tmp/vh/fl/sh/m3/fit_head.json)",
+   "faces: Vince's rough head, eyeball_L: 241 points, least (stored normal . outward from the node's origin) 0.202, 0 not outward; 24 doubled places, all 23.625 to 23.625 degrees from the axis fitted through them; the ball's +z stands 1.029 degrees off that axis, the build writes 1.03 (/tmp/vh/fl/sh/m3/fit_head.json)",
+   "faces: Vince's rough head, eyeball_R: 241 points, least (stored normal . outward from the node's origin) 0.166, 0 not outward; 24 doubled places, all 22.125 to 22.125 degrees from the axis fitted through them; the ball's +z stands 1.779 degrees off that axis, the build writes 1.78 (/tmp/vh/fl/sh/m3/fit_head.json)",
+   "Tests  2 passed | 39 skipped (41)"
+  ]
+ },
+ "onTheCopy": {
+  "vitestExit": 1,
+  "failures": [
+   "AssertionError: eyeball_L: the doubled places stand on one ring about the axis fitted through them: expected 0.04994018668675082 to be less than 0.01",
+   "AssertionError: eyeball_L: the doubled places stand on one ring about the axis fitted through them: expected 0.04985679265291765 to be less than 0.01"
+  ],
+  "lines": [
+   "faces: Vince's film head, eyeball_L: 417 points, least (stored normal . outward from the node's origin) 0.201, 0 not outward; 32 doubled places, all 23.622 to 23.672 degrees from the axis fitted through them; the ball's +z stands 1.164 degrees off that axis, the build writes 1.16 (/home/user/workspace/VR-Poker/out/work/vince_tripo/95a22965/ring_red/moved/fit_head.json)",
+   "faces: Vince's rough head, eyeball_L: 241 points, least (stored normal . outward from the node's origin) 0.201, 0 not outward; 24 doubled places, all 23.621 to 23.671 degrees from the axis fitted through them; the ball's +z stands 1.033 degrees off that axis, the build writes 1.03 (/home/user/workspace/VR-Poker/out/work/vince_tripo/95a22965/ring_red/moved/fit_head.json)",
+   "Tests  2 failed | 39 skipped (41)"
+  ]
+ },
+ "met": true
+}

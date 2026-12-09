@@ -1,0 +1,92 @@
+import { it } from "vitest";
+import { performance, PerformanceObserver } from "node:perf_hooks";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
+import { HAND, SEATS, system } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const P: Vec3 = [SEATS.Vince.at[0] + 0.296 * SEATS.Vince.facing[0], 1.283, SEATS.Vince.at[1] + 0.296 * SEATS.Vince.facing[1]];
+const run = (kind: string, from: Vec3, step: Vec3) => {
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const go = (n = 1) => { for (let i = 0; i < n; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); } };
+  go(3);
+  const t = (kind === "glass" ? world.things.list.find((g) => g.kind === "glass" && g.owner === "You") : world.things.list.find((g) => g.kind === "keys")) as Thing;
+  const o = HAND.gripOffset;
+  const at: Vec3 = [from[0] - o[0] - 20 * step[0], from[1] - o[1] - 20 * step[1], from[2] - o[2] - 20 * step[2]];
+  world.hands.right.pinch = 1;
+  world.hands.right.holds = t.id;
+  for (let i = 0; i < 20; i++) {
+    at[0] += step[0]; at[1] += step[1]; at[2] += step[2];
+    world.hands.right.wrist = { p: [at[0], at[1], at[2]], q: [0, 0, 0, 1] };
+    go(1);
+  }
+  world.hands.right.pinch = 0;
+  world.hands.right.holds = null;
+  const c0 = process.cpuUsage();
+  const t0 = performance.now();
+  go(1);
+  const t1 = performance.now();
+  const c1 = process.cpuUsage(c0);
+  return { t0, t1, cpu: (c1.user + c1.system) / 1000 };
+};
+it("the same place read again in one process, the collector's pauses beside it", async () => {
+  const pauses: { at: number; ms: number; kind: number }[] = [];
+  const obs = new PerformanceObserver((list) => { for (const e of list.getEntries()) pauses.push({ at: e.startTime, ms: e.duration, kind: (e as any).detail?.kind ?? -1 }); });
+  obs.observe({ entryTypes: ["gc"] });
+  const kind = process.env.KIND ?? "glass";
+  const reps = Number(process.env.REPS ?? 3);
+  const places: [number, Vec3][] = [];
+  for (let idx = 0; idx < 576; idx++) {
+    const h = Math.floor(idx / 48), ri = Math.floor((idx % 48) / 12), a = idx % 12;
+    const rad = [0.05, 0.1, 0.2, 0.3][ri]!;
+    places.push([idx, [P[0] + rad * Math.cos((a * Math.PI) / 6), 1.0 + 0.05 * h, P[2] + rad * Math.sin((a * Math.PI) / 6)]]);
+  }
+  const step: Vec3 = kind === "glass" ? [0, 0, 0] : [0.02, 0, 0];
+  const reads: { idx: number; rep: number; t0: number; t1: number; cpu: number }[] = [];
+  for (let rep = -2; rep < reps; rep++) {
+    for (const [idx, from] of places) {
+      const r = run(kind, from, step);
+      if (rep >= 0) reads.push({ idx, rep, ...r });
+    }
+    await new Promise((r) => setImmediate(r));
+  }
+  await new Promise((r) => setTimeout(r, 50));
+  obs.disconnect();
+  pauses.sort((a, b) => a.at - b.at);
+  const rows = reads.map((r) => {
+    let gc = 0, n = 0;
+    for (const p of pauses) { if (p.at + p.ms <= r.t0 || p.at >= r.t1) continue; gc += Math.min(r.t1, p.at + p.ms) - Math.max(r.t0, p.at); n++; }
+    return { ...r, ms: r.t1 - r.t0, gc, n };
+  });
+  const over = rows.filter((r) => r.ms > 2);
+  const overNo = over.filter((r) => r.n === 0);
+  const overNet = rows.filter((r) => r.ms - r.gc > 2);
+  const by = new Map<number, typeof rows>();
+  for (const r of rows) { if (!by.has(r.idx)) by.set(r.idx, []); by.get(r.idx)!.push(r); }
+  const all = rows.map((r) => r.ms).sort((a, b) => a - b);
+  const net = rows.map((r) => r.ms - r.gc).sort((a, b) => a - b);
+  const kinds = new Map<number, number>();
+  for (const p of pauses) kinds.set(p.kind, (kinds.get(p.kind) ?? 0) + 1);
+  const out: string[] = [];
+  out.push(`${kind}: ${rows.length} reads (${reps} of each of 576 places in one process); the collector paused ${pauses.length} times in the whole run, ${pauses.reduce((s, p) => s + p.ms, 0).toFixed(1)} ms in all, the longest ${Math.max(0, ...pauses.map((p) => p.ms)).toFixed(2)} ms; kinds ${[...kinds].map(([k, n]) => `${k}:${n}`).join(" ")}`);
+  out.push(`reads over 2.0 ms: ${over.length}; of them with a pause inside ${over.length - overNo.length}, with none ${overNo.length}; over 2.0 ms with the pause's time taken off: ${overNet.length}`);
+  out.push(`slowest read ${all[all.length - 1]!.toFixed(2)} ms; slowest with pauses taken off ${net[net.length - 1]!.toFixed(2)} ms; median ${all[all.length >> 1]!.toFixed(2)} ms`);
+  const placesOver = [...by.values()].filter((v) => v.some((r) => r.ms > 2));
+  const everyRead = placesOver.filter((v) => v.every((r) => r.ms > 2));
+  const everyNet = [...by.values()].filter((v) => v.every((r) => r.ms - r.gc > 2));
+  out.push(`places over 2.0 ms on some read ${placesOver.length}; on every read ${everyRead.length}; on every read with pauses taken off ${everyNet.length}: ${everyNet.map((v) => v[0]!.idx).join(",")}`);
+  const noGc = over.filter((r) => r.n === 0);
+  out.push(`over 2.0 ms with no pause inside: ${noGc.length}; of them the process's own processor time in the read under half of the read's time ${noGc.filter((r) => r.cpu < r.ms / 2).length}, over the read's time less 0.2 ms ${noGc.filter((r) => r.cpu > r.ms - 0.2).length}`);
+  const top = [...rows].sort((a, b) => b.ms - a.ms).slice(0, 8);
+  for (const r of top) out.push(`  place ${r.idx} read ${r.rep + 1}: ${r.ms.toFixed(2)} ms, pause inside ${r.gc.toFixed(2)} ms (${r.n}); its other reads ${by.get(r.idx)!.filter((x) => x !== r).map((x) => `${x.ms.toFixed(2)} (pause ${x.gc.toFixed(2)})`).join(", ")}`);
+  const topNo = [...overNo].sort((a, b) => b.ms - a.ms).slice(0, 6);
+  for (const r of topNo) out.push(`  no pause: place ${r.idx} read ${r.rep + 1}: ${r.ms.toFixed(2)} ms (processor ${r.cpu.toFixed(2)} ms); its other reads ${by.get(r.idx)!.filter((x) => x !== r).map((x) => `${x.ms.toFixed(2)} (pause ${x.gc.toFixed(2)})`).join(", ")}`);
+  const perRep: string[] = [];
+  for (let rep = 0; rep < reps; rep++) { const rr = rows.filter((r) => r.rep === rep); perRep.push(`${rep + 1}: ${rr.filter((r) => r.ms > 2).length} over, ${rr.filter((r) => r.ms > 2 && r.n === 0).length} with no pause, ${rr.filter((r) => r.n > 0).length} reads with a pause`); }
+  out.push("by read: " + perRep.join("; "));
+  console.log("ZZGC\n" + out.join("\n"));
+}, 1800000);

@@ -1,0 +1,11 @@
+Cross-check: the account has moved by -960 since the last ledger row (other projects spend from it too).
+Planned 34 credits for rocket.launch (third take of the row: one lasting sound from the start to the pop, where the four buys before listed three sounds apart; the lead's B3601 (2) and B3616 (3), Dec 8, 2026: the third buy under M48; other words than the takes and their remakes sent (303 characters)); running total 25257 of 26400; the account has 61122. Calling.
+Bought rocket.launch, third take of the row: one lasting sound from the start to the pop, where the four buys before listed three sounds apart; the lead's B3601 (2) and B3616 (3), Dec 8, 2026: the third buy under M48; other words than the takes and their remakes sent (303 characters). Charged 33 (the API's character-cost header); planned 34; the account dropped 0.
+  11.00 credits a second asked for (stated: 40). DIFFERENT FROM THE STATED PRICE: count the whole list again and tell the manager at once.
+  kept audio/sfx/source/rocket.launch.take1.third.wav: 3.000 s, 48000 Hz, 2 ch, peak -1.2 dB, true peak -1.2 dB, -16.9 LUFS
+  PASS: length: 3.000 s against the row's 3 s (off by 0.000 s; allowed 0.300 s)
+  PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  PASS: not silent: the loudest peak is -2.2 dB (silent is under -45 dB: kit/addenda/007, M13)
+  PASS: one sound, no hole: 11 sounding parts; the longest silence between two is 0.730 s (allowed 0.75 s)
+  record audio/records/rocket.launch.md; ledger audio/LEDGER.csv: running total 25290 of 26400
+Every machine check passed. Commit and push the ledger and the kept file before the next call.

@@ -1,0 +1,167 @@
+{
+ "what": "the head's own skin showing lit inside the open mouth at the laugh's peak (lead's B2833 (1), B2862 (2)): by the mouth's builder's still (his proofb29.mjs: the game's room, the seat's eye at 13.3 degrees upright, line C6.21 at the voice's peak, 1280 by 720) and his paint (his maskloop.py's flat colours by part) with one colour more, blue on the skin the head's file names in extras.skinBehindTheLips, so that the lower lip's crest shows in the paint as the line where the blue runs out. lip_crest_lit.sh draws the lit still and the painted still of each tier and counts.",
+ "commit": "404d780ad42fa4ca345bfbdd72a164695ca51f84",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+ "drawer": {
+  "file": "the mouth's builder's proofb29.mjs, as mailed, copied into the scratch worktree's pipeline/mouth",
+  "sha256": "1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1"
+ },
+ "still": {
+  "man": "Vince",
+  "line": "C6.21",
+  "face": "laugh",
+  "preset": "hand.before-draw",
+  "w": 1280,
+  "h": 720,
+  "cam": "0,1.25,0.898,-0.827,1.26,0,13.3",
+  "uprightDeg": 13.3
+ },
+ "lumOver": 60,
+ "lum": "Rec. 709 luma of the lit still's 8 bit values",
+ "rows": {
+  "film": {
+   "underTheLowerRow": {
+    "skinPx": 265,
+    "litOverLum": 253,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 131.9,
+    "theirLumMost": 178.5,
+    "boxOfThemPx": [
+     609,
+     543,
+     681,
+     552
+    ],
+    "lowerRowPxInTheBox": 232,
+    "upperRowPxInItsBox": 1557
+   },
+   "theLeftCornersFold": {
+    "skinPx": 455,
+    "litOverLum": 273,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 102.4,
+    "theirLumMost": 160.3,
+    "boxOfThemPx": [
+     504,
+     489,
+     559,
+     529
+    ],
+    "lowerRowPxInTheBox": 232,
+    "upperRowPxInItsBox": 1557
+   },
+   "theRightCornersFold": {
+    "skinPx": 344,
+    "litOverLum": 305,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 149.9,
+    "theirLumMost": 164.8,
+    "boxOfThemPx": [
+     702,
+     480,
+     731,
+     529
+    ],
+    "lowerRowPxInTheBox": 232,
+    "upperRowPxInItsBox": 1557
+   },
+   "overTheUpperRow": {
+    "skinPx": 200,
+    "litOverLum": 49,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 74.9,
+    "theirLumMost": 129.3,
+    "boxOfThemPx": [
+     560,
+     478,
+     689,
+     491
+    ],
+    "lowerRowPxInTheBox": 232,
+    "upperRowPxInItsBox": 1557
+   }
+  },
+  "rough": {
+   "underTheLowerRow": {
+    "skinPx": 152,
+    "litOverLum": 152,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 194.4,
+    "theirLumMost": 210.8,
+    "boxOfThemPx": [
+     610,
+     545,
+     676,
+     552
+    ],
+    "lowerRowPxInTheBox": 252,
+    "upperRowPxInItsBox": 1280
+   },
+   "theLeftCornersFold": {
+    "skinPx": 532,
+    "litOverLum": 217,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 118.4,
+    "theirLumMost": 195.9,
+    "boxOfThemPx": [
+     513,
+     488,
+     559,
+     529
+    ],
+    "lowerRowPxInTheBox": 252,
+    "upperRowPxInItsBox": 1280
+   },
+   "theRightCornersFold": {
+    "skinPx": 298,
+    "litOverLum": 219,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 183.0,
+    "theirLumMost": 201.5,
+    "boxOfThemPx": [
+     702,
+     482,
+     729,
+     529
+    ],
+    "lowerRowPxInTheBox": 252,
+    "upperRowPxInItsBox": 1280
+   },
+   "overTheUpperRow": {
+    "skinPx": 607,
+    "litOverLum": 25,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 122.8,
+    "theirLumMost": 157.4,
+    "boxOfThemPx": [
+     564,
+     479,
+     684,
+     487
+    ],
+    "lowerRowPxInTheBox": 252,
+    "upperRowPxInItsBox": 1280
+   }
+  }
+ },
+ "notMet": [
+  "film underTheLowerRow: 253 px against 0",
+  "film theLeftCornersFold: 273 px against 0",
+  "film theRightCornersFold: 305 px against 0",
+  "film overTheUpperRow: 49 px against 0",
+  "rough underTheLowerRow: 152 px against 0",
+  "rough theLeftCornersFold: 217 px against 0",
+  "rough theRightCornersFold: 219 px against 0",
+  "rough overTheUpperRow: 25 px against 0"
+ ]
+}

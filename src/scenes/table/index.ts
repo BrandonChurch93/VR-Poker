@@ -19,7 +19,7 @@ import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, de
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
 import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
-import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, throwOf } from "./queries";
+import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, putAtSeat, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
@@ -29,6 +29,7 @@ import { stepLiquids } from "./glass";
 import { stepBought } from "./bought";
 import { stepTakenOff } from "./takeoff";
 import { stepPeanuts } from "./peanut";
+import { soundMoneyLanded } from "./moneydrop";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
@@ -271,6 +272,41 @@ const sentPlaceOf = (more: unknown, id: string, tick: number): [number, number] 
   return [at[0], at[1]];
 };
 
+// A MAN'S PUSH SHOWN ON THE GAME'S OWN TICK (the lead's B3421 (2), B3483 (2), Dec 8, 2026). The table steps
+// before the game, so it shows what the game said a tick later; a man's scene steps after the game and begins
+// his push on the game's tick, with no stamp yet on his stacks, and the way's first share was drawn a tick late.
+// This second system stands in the game's slot after the game. It shows, as of the tick after (the tick the
+// table has always shown them on, so every stamp and every landing is the one it was), the pushes of a man
+// that stand at the head of the tick's list: his ante, his bet, call or raise, the keys matched, his top-up.
+// Only the head: a push behind another happening waits for the table's own step, so the order shown is the
+// game's. What the showing makes happen to the things is kept back and said on the tick after, as before.
+const manPush = (e: GameEvent): boolean =>
+  (e.kind === "ante_paid" && e.seat !== "You" && e.stacks > 0) ||
+  (e.kind === "move" && e.move !== "fold" && e.seat !== "You" && e.stacks > 0) ||
+  e.kind === "keys_matched" ||
+  e.kind === "man_tops_up";
+export const showsSystem: System = {
+  name: "things.shows",
+  slot: "game",
+  init() {},
+  step(world: World, _inputs: Inputs, tick: number, ctx: Ctx) {
+    const list = world.game.happenings;
+    let k = 0;
+    while (k < list.length && manPush(list[k]!)) k++;
+    if (k === 0) return;
+    const things = world.things;
+    const next = (Number.isFinite(tick) ? tick : 0) + 1;
+    const n = things.happened.length;
+    for (let i = 0; i < k; i++) show(world, list[i]!, next, ctx.clock);
+    const early = things.shownEarly ?? (things.shownEarly = { tick: -1, n: 0, happened: [] });
+    early.tick = next;
+    early.n = k;
+    early.happened.length = 0;
+    for (let i = n; i < things.happened.length; i++) early.happened.push(things.happened[i]!);
+    things.happened.length = n;
+  },
+};
+
 export const system: System = {
   name: "things",
   slot: "things",
@@ -279,6 +315,7 @@ export const system: System = {
     world.things.list = [];
     world.things.made = {};
     world.things.happened = [];
+    world.things.shownEarly = undefined;
     world.things.waitingDeal = null;
     setTable(world.things);
     // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
@@ -295,7 +332,20 @@ export const system: System = {
     things.happened = [];
 
     // 1. The game's happenings of the tick before (the game steps after the things).
-    for (const e of world.game.happenings) show(world, e, safeTick, clock);
+    // The head of the list that was shown on the game's own tick (showsSystem, above) is not shown again;
+    // what it made happen is said now.
+    const early = things.shownEarly;
+    let from = 0;
+    if (early) {
+      if (early.tick === safeTick) {
+        for (let i = 0; i < early.happened.length; i++) things.happened.push(early.happened[i]!);
+        from = early.n;
+      }
+      early.tick = -1;
+      early.n = 0;
+      early.happened.length = 0;
+    }
+    for (let i = from; i < world.game.happenings.length; i++) show(world, world.game.happenings[i]!, safeTick, clock);
     dealWaiting(world, safeTick, clock);
     syncSalFan(world, safeTick);
     // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
@@ -334,13 +384,15 @@ export const system: System = {
           const sent = sentPlaceOf(more, was.holds, safeTick);
           // (The men's drawn heads go with it: the way it is sent on does not pass through a head.)
           const heads = headsOf(world.men);
-          if (!sent || !releaseTo(things, was.holds, sent, heads)) release(things, was.holds, v, w, heads);
+          // (The bowl of peanuts let go over its seat by a hand that stood until this tick is put, not thrown: queries.ts, putAtSeat.)
+          if (!sent || !releaseTo(things, was.holds, sent, heads)) release(things, was.holds, putAtSeat(things, was.holds, v, thrown.record), w, heads);
         }
         if (hand.holds !== null) hold(things, hand.holds, side, grip);
       }
       // A held thing that meets the rail on this tick: one "struck" row (queries.ts, readStruck; B2817 (6)). Read before it is carried there.
       if (hand.holds !== null) readStruck(things, hand.holds, grip, safeTick, clock.tickHz, Math.round(handsTuning.knockAgainSeconds * clock.tickHz), was.holds !== hand.holds);
-      if (hand.holds !== null) carry(things, hand.holds, side, grip, headsOf(world.men));
+      // (The hand's own step on this tick goes with it: a hand that jitters at a man's seat's axis, things.ts, HELD_AT_AXIS.)
+      if (hand.holds !== null) carry(things, hand.holds, side, grip, headsOf(world.men), Math.sqrt((now[0] - was.p[0]) ** 2 + (now[1] - was.p[1]) ** 2 + (now[2] - was.p[2]) ** 2));
       else if (was.holds === null) {
         // A knock the hands unit read from the real knuckles comes first; the stand-in reading of the
         // wrist is for a hand nobody steps. One knock is one knock: none again from the same hand at once.
@@ -372,6 +424,8 @@ export const system: System = {
     stepLetGoRest(things, homeOf, headsOf(world.men));
     // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
     stepPeanuts(world, safeTick);
+    // Money that landed on the felt on this tick sounds, once a landing (moneydrop.ts; B3282, B3724 (3)).
+    soundMoneyLanded(world, ctx);
 
     // 5. Liquids and strays.
     stepLiquids(things);

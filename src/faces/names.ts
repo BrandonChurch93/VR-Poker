@@ -11,8 +11,38 @@ export const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
 /** The names of the head's parts (pipeline/blender/look/README.md). */
 export const PARTS = { head: "head", eyeLeft: "eyeball_L", eyeRight: "eyeball_R" } as const;
 
-/** The node of each man's own thing in his head file. Vince's and Donnie's are named when their heads exist. */
-export const OWN_THING: Readonly<Record<string, string>> = { Sal: "cigar" };
+/** The node of each man's own thing in his head file. */
+export const OWN_THING: Readonly<Record<string, string>> = { Sal: "cigar", Vince: "toothpick" };
+
+/**
+ * Carried pose offsets (and optional inner-end taper) for a man's own thing (head-local metres & Z roll).
+ * B3962 (2): Vince pose c on pn; B4145 (`m293` lot `ux`): dy -2 mm, dN +7 mm along lower-lip normal
+ * [0.480625, 0.100130, 0.871133], plus inner 10 mm taper (tip radius 1.80 -> 1.05 mm, ring 1 slid +8.5 mm).
+ */
+export const OWN_POSE: Readonly<
+  Record<
+    string,
+    {
+      readonly offsetM: readonly [number, number, number];
+      readonly turnZRad: number;
+      readonly taperInner?: {
+        readonly axis: readonly [number, number, number];
+        readonly tipScale: number;
+        readonly ring1SlideM: number;
+      };
+    }
+  >
+> = {
+  Vince: {
+    offsetM: [-0.007636, -0.000299, -0.004902],
+    turnZRad: (9.5 * Math.PI) / 180,
+    taperInner: {
+      axis: [0.6061, -0.5150, 0.6061],
+      tipScale: 1.05 / 1.80,
+      ring1SlideM: 0.0085,
+    },
+  },
+};
 
 /** A man's own shapes (Sal's cigar, Vince's toothpick). */
 export const ownShapes = (man: string, c: ShowcaseConfig = defaultConfig): string[] =>
@@ -92,3 +122,37 @@ export const rideOf = (
  * small letters (kit/14, section 3; ruling B91). `site` is the base of the site and ends in "/".
  */
 export const shippedHeadUrl = (site: string, man: string): string => `${site}assets/men/${man.toLowerCase()}-head`;
+
+export type SeatEyeCell = "laugh" | "rest" | "scowl" | "sideEye";
+export type SeatEyeInHead = {
+  placeM: readonly [number, number, number];
+  up: readonly [number, number, number];
+};
+
+// B3851 (2) / B3855 (1): Seat camera ([0, 1.25, 0.898], world up [0, 1, 0]) transformed into
+// Vince's head node space (head.matrixWorld^-1, where (0, 0, 1) is the head's front and
+// toothpick is parented to head) on the live capture page at C6.21 frame 40 (laugh, pitch -0.584 deg,
+// yaw 45.963 deg) and You-facing rest/scowl/sideEye poses.
+const VINCE_SEAT_EYE_IN_HEAD: Readonly<Record<SeatEyeCell, SeatEyeInHead>> = {
+  laugh: {
+    placeM: [-0.033391, -0.098559, 1.145566],
+    up: [-0.003477, 0.999942, 0.010196],
+  },
+  rest: {
+    placeM: [-0.033391, -0.098559, 1.145566],
+    up: [-0.003477, 0.999942, 0.010196],
+  },
+  scowl: {
+    placeM: [-0.033391, -0.098559, 1.145566],
+    up: [-0.003477, 0.999942, 0.010196],
+  },
+  sideEye: {
+    placeM: [-0.033391, -0.098559, 1.145566],
+    up: [-0.003477, 0.999942, 0.010196],
+  },
+};
+
+export const seatEyeInHead = (man: "Vince", cell: SeatEyeCell): SeatEyeInHead => {
+  if (man !== "Vince") throw new Error(`seatEyeInHead: unsupported man "${String(man)}"`);
+  return VINCE_SEAT_EYE_IN_HEAD[cell];
+};

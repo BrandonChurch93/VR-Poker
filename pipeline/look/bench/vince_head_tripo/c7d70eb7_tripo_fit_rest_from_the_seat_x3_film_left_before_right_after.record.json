@@ -1,0 +1,78 @@
+{
+ "made": "Dec 5, 2026, 20:31 UTC",
+ "agent": "vince_head_builder",
+ "commit": "c7d70eb7c8caf8ab77b09b14b37d658d0eb733b2",
+ "changes": "0",
+ "what": "the film tier standing on Vince's body in the game's own scene, drawn by the game's page from the seat (camera at 0, 1.2, 0.9 looking at -0.83, 1.285, 0.0, field of view 16.67 degrees: 3x), no shape set. left: the head before (the still head built at 685c5e09eedeb6693d9981c16335b535853a574f: his file thinned, no normal picture, painted eyes, no toothpick), the same picture as in 621966fa's proof. right: the fitted head of this commit with its normal picture, eyeballs and toothpick. The head's two files stood in for public/assets/men/vince-head.*.glb in a scratch worktree only; the repo's own two files are the old head's, untouched",
+ "sourceFile": {
+  "name": "vince_head_tripo_e754451b.glb",
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "note": "Brandon's Tripo head, outside git (lead's B971)"
+ },
+ "filmSha256": "73ba2210fe05545ceca162f60f9beef6ddb053185287d7e21ef78da80e1fc381",
+ "roughSha256": "4f501e909c3a7f37206edf5f2f7172e26ca22964a98733a799bdf3503b5f90b9",
+ "tiers": {
+  "film": {
+   "file": "vince-head.film.glb",
+   "bytes": 9558552,
+   "sha256": "73ba2210fe05545ceca162f60f9beef6ddb053185287d7e21ef78da80e1fc381",
+   "points": 28571,
+   "triangles": 51949,
+   "draws": 8,
+   "shapes": 68
+  },
+  "rough": {
+   "file": "vince-head.rough.glb",
+   "bytes": 3384532,
+   "sha256": "4f501e909c3a7f37206edf5f2f7172e26ca22964a98733a799bdf3503b5f90b9",
+   "points": 7986,
+   "triangles": 13664,
+   "draws": 4,
+   "shapes": 68
+  }
+ },
+ "eyeballMiddlesMm": {
+  "left": [
+   47.81,
+   -1.33,
+   4.27
+  ],
+  "right": [
+   -52.84,
+   -2.72,
+   1.31
+  ]
+ },
+ "eyeballRadiusM": 0.028,
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "jpegQuality": 90,
+ "sha256": "ca58d4e99d516ec893d10057f4723ad8cb4daf0421ed919b17ede09b30e6bc89",
+ "engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree",
+ "light": "the game's own light at the scratch worktree's commit; skin, eye white and hair colour from the seat are the light's",
+ "game": {
+  "scratchWorktreeCommit": "e6807c57feffa051b40fb7546dc18f705ad44f8d",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb",
+   " M src/capture/api.ts"
+  ],
+  "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, untracked there) and the head's two files replaced by the fitted head's",
+  "headFilesThere": {
+   "rough": "4f501e909c3a7f37206edf5f2f7172e26ca22964a98733a799bdf3503b5f90b9",
+   "film": "73ba2210fe05545ceca162f60f9beef6ddb053185287d7e21ef78da80e1fc381"
+  },
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67
+ },
+ "tier": "film"
+}

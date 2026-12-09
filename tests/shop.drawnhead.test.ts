@@ -2,7 +2,7 @@
 // the drawn head (a touch at the drawn head's surface is said within 10 mm)").
 //
 // Why. Every touch zone the shop has on a man's head is aimed from world.men.<man>.head (src/shop/hears.ts,
-// touchesHeard: which man a bare hand is on, by HEAD_TOUCH_M of it; and the heights that part crown, cheek and
+// touchesHeard: which man a bare hand is on, by the stand-in ball of it then (HEAD_TOUCH_M, gone since B3339); and the heights that part crown, cheek and
 // pat, from its y). Sal's second measured that world.men.Sal.head does not stand on Sal's head as drawn (the
 // lead's B2932: a mean 257 mm on rough and 183 mm on film, night.later seed 1987, ticks 1 to 400; his measure,
 // not made again here). So a hand laid on the head the player sees is not on the head the shop hears.
@@ -242,7 +242,10 @@ describe("a touch on Sal's head is said at his head as drawn, within 10 mm (the 
   // wrist led to 0.10 m over world.men.Sal.head, where the shop's crown zone stands today, was said hands.head.sal
   // on tick 81 with the hand 14 mm (rough) and 3 mm (film) from the drawn skin: the drawn head is 0.33 by 0.49 by
   // 0.40 m, so the zone of today lies on its back.
-  it.fails.each(["rough", "film"] as const)("%s files: a hand that comes slowly to rest on the crown of Sal's DRAWN head raises hands.head.sal once, the hand within 10 mm of the drawn skin on that tick: NOT MET (B2932): the shop's zones on a man's head are aimed from world.men.Sal.head, which does not stand on his head as drawn (Sal's second mends the slice or adds headDrawn)", async (set) => {
+  // THE MARK IS STRUCK (the lead's B3005, 4) in the commit that aims the shop's zones at world.men.Sal.headDrawn:
+  // both rows were red as marked on that commit's tree with the zones still aimed at world.men.Sal.head, and pass
+  // with the zones on the drawn head (the commit's message has both reads).
+  it.each(["rough", "film"] as const)("%s files: a hand that comes slowly to rest on the crown of Sal's DRAWN head raises hands.head.sal once, the hand within 10 mm of the drawn skin on that tick", async (set) => {
     const n = await nightWithSalDrawn(set);
     n.night.engine.step(30);
     const head = n.draw();
@@ -290,29 +293,14 @@ describe("the touch zone on Sal's head as drawn: said with the real wrist 20 mm 
   };
   const cells = (["rough", "film"] as const).flatMap((set) => PLACES.map((place) => [set, place] as const));
 
-  // THE ROWS RED TODAY (seen failing plain Dec 7, 2026, 4:48 PM MT, clock read; the zones are still aimed from
-  // world.men.Sal.head, which stands 195 mm from the drawn head's middle). Each is marked NOT MET (B2949) with what
-  // was measured, and its mark is struck in the commit that aims the zones at world.men.Sal.headDrawn.
-  const NOT_MET: Record<string, string> = {
-    "rough crown 20": "nothing said; the skin 19 to 23 mm from the resting hand",
-    "rough temple 20": "nothing said; the skin 17 to 20 mm from the resting hand",
-    "film crown 20": "nothing said; the skin 19 to 23 mm from the resting hand",
-    "film temple 20": "nothing said; the skin 16 to 20 mm from the resting hand",
-  };
-  // TWO ROWS CHANGED COLOUR Dec 7, 2026, 5:37 PM MT (clock read) by two mends of this file's own lead, the shop's
-  // files untouched: the led wrist held to LED_STEP_M a tick, and the crown found in the head's own axes.
-  //   rough crown 20: was green, said as hands.slap.sal (Sal held the hand back on 19 ticks: the lead went into
-  //     his head, see the crown above); seen failing plain 5:37 PM, nothing said, the skin 19 to 23 mm from the
-  //     resting hand, held back on 0 ticks. Marked with the other three under the lead's word of 4:43 PM ("Commit
-  //     all twelve with the red ones marked NOT MET (B2949)").
-  //   rough crown 150: was marked (hands.pat.sal said, held back on 6 ticks: the lead went through his head);
-  //     passes plain, nothing said, the skin 149 to 152 mm from the resting hand, never nearer than 149 mm. Its
-  //     mark is struck.
-  const row = (set: FileSet, place: (typeof PLACES)[number], mmOff: number, name: string, fn: () => Promise<void>) => {
-    const why = NOT_MET[`${set} ${place} ${mmOff}`];
-    if (why) it.fails(`${name}: NOT MET (B2949): ${why}`, fn);
-    else it(name, fn);
-  };
+  // FOUR OF THE TWELVE WERE RED until the zones were aimed at world.men.Sal.headDrawn (the 20 mm rows at the crown
+  // and the temple, both tiers: nothing said, the zones aimed from world.men.Sal.head, 195 mm from the drawn head's
+  // middle), marked NOT MET (B2949). Their marks are struck in that commit (the lead's B3005, 4), which has what
+  // each read before and after. Two rows changed colour before that, Dec 7, 2026, 5:37 PM MT, by two mends of this
+  // file's own lead (the led wrist held to LED_STEP_M a tick, the crown found in the head's own axes): the rough
+  // crown's 20 mm row turned red (it had been said as a slap with the hand led into his head) and the rough crown's
+  // 150 mm row turned green (it had been said as a pat with the hand led through his head).
+  const row = (_set: FileSet, _place: (typeof PLACES)[number], _mmOff: number, name: string, fn: () => Promise<void>) => it(name, fn);
 
   for (const [set, place] of cells) {
     row(set, place, 20, `${set} files, the ${place}: the wrist led slowly to rest 20 mm off the drawn skin is said on Sal, once`, async () => {
@@ -379,7 +367,12 @@ describe("the touch zone on Sal's head as drawn WHILE HE SERVES (the lead's B309
   // hand rested 19 to 20 mm off the drawn crown on all 16 ticks, in the serve, and the shop said nothing. An expected
   // failure by name, the lead's B3095 (3), a seventh mark of this file: struck when Sal's head as the shop reads it
   // carries the serve's lean (Sal's second's, B3096).
-  it.fails.each(["rough", "film"] as const)("%s files, while Sal serves: the wrist resting 20 mm off the drawn crown is said on Sal, once: NOT MET (B3095): nothing said; the serve's lean is not in Sal's head as the shop reads it (up to 262 mm off in the serve)", async (set) => {
+  //
+  // STRUCK, Dec 7, 2026: Sal's second's 80f8c892 carries the serve's lean in world.men.Sal.headDrawn (his MEASURED
+  // 11.6 mm rough, 10.7 mm film at the most from the drawn skin's middle through the serve), and this commit aims the
+  // zones at it. MEASURED 8:17 PM MT on a scratch of the shop's eefc57cd with 80f8c892: with his sum and the zones
+  // still on world.men.Sal.head both rows failed as marked; 8:20 PM MT with the zones on the head as drawn both pass.
+  it.each(["rough", "film"] as const)("%s files, while Sal serves: the wrist resting 20 mm off the drawn crown is said on Sal, once", async (set) => {
     const { said, onSal, told, restMm, servedInRest } = await play(set);
     // The row is a row of a hand at rest 20 mm off his crown while he serves: every tick of the rest in the serve,
     // the skin between 5 and 35 mm from the resting hand.

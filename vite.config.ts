@@ -121,7 +121,12 @@ const BROWSER_TESTS = [
   "tests/faces.downward-head-cap.test.ts",
   // tests/faces.eye-disc-drawn opens a page (the faces' 689a0fa4 brought it unlisted); listed here by the joiner by rule 7.
   "tests/faces.eye-disc-drawn.test.ts",
+  "tests/faces.sal-laugh-eye-arch.test.ts",
+  "tests/faces.sal-laugh-upper-lip-drawn.browser.test.ts",
+  "tests/faces.vince-pick-lip-crossing.browser.test.ts",
+  "tests/faces.sal-smile-teeth-band.test.ts",
   "tests/faces.vince-laugh-brow.test.ts",
+  "tests/faces.vince-pick-teeth-slit.browser.test.ts",
   "tests/join.drawlines.test.ts",
   "tests/join.glass.test.ts",
   "tests/join.heads.test.ts",
@@ -129,6 +134,7 @@ const BROWSER_TESTS = [
   "tests/livesound.browser.test.ts",
   "tests/page.b2821.test.ts",
   "tests/page.b3131-idlewire.test.ts",
+  "tests/page.b3198-portraits.test.ts",
   "tests/page.b3531-worker.test.ts",
   "tests/page.b3635-reload.test.ts",
   "tests/page.b4045-reloadparts.test.ts",
@@ -141,6 +147,9 @@ const BROWSER_TESTS = [
   "tests/page.soundlist.test.ts",
   "tests/page.test.ts",
   "tests/shop.canvas.browser.test.ts",
+  // tests/shop.flaredraws.browser opens a page (the lead's B4000 (2a)); listed here by the shop by rule 7.
+  "tests/shop.flaredraws.browser.test.ts",
+  "tests/shop.flareglow.browser.test.ts",
   "tests/room.shaders.test.ts",
   "tests/scene.sal.collar.browser.test.ts",
   // The faces' three browser files of 689a0fa4, listed by the joiner on the lead's B2345 (5b) with the faces' owner's yes.
@@ -148,6 +157,8 @@ const BROWSER_TESTS = [
   "tests/scene.sal.eyewhite-film.browser.test.ts",
   "tests/scene.sal.lid-rim.browser.test.ts",
   "tests/scene.sal.under-eye-color.browser.test.ts",
+  // tests/scene.sal.lower-lip-step.browser (Sal's head, B3372): listed at the lay of the first mouth's e07e3969 by the lead's B3366 and B3372.
+  "tests/scene.sal.lower-lip-step.browser.test.ts",
   // Six files of Sal's head's abe087ed5, each opens a page; listed here by the joiner by rule 7.
   "tests/scene.sal.blink-slit.browser.test.ts",
   "tests/scene.sal.closed-lid-colour.browser.test.ts",
@@ -176,9 +187,12 @@ const BROWSER_TESTS = [
   "tests/world.donnie.sockets.test.ts",
   "tests/world.eye.knee.test.ts",
   "tests/world.hand.fan-skin.browser.test.ts",
+  "tests/world.hand.sleeve.near.test.ts",
+  "tests/world.hand.sleeve.sat.test.ts",
   "tests/world.sal.bodymask.test.ts",
   "tests/world.sal.sockets.test.ts",
   "tests/world.vince.eyewhite.test.ts",
+  "tests/world.vince.mouth-inside.browser.test.ts",
   // tests/world.vince.mouthbox opens a page and draws both tiers (the light's 2ed3193b); listed by the joiner by rule 7,
   // as the lead's B2389 (1) rules for tests/world.donnie.mouthbox.
   "tests/world.vince.mouthbox.test.ts",

@@ -341,6 +341,24 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // the one the pointer is most squarely on (the cards of a fan overlap); then the nearer one
       if (!best || off < best.off - 1e-9 || (Math.abs(off - best.off) <= 1e-9 && (t < best.t - 1e-9 || (Math.abs(t - best.t) <= 1e-9 && shape.id < best.shape.id)))) best = { shape, t, off };
     }
+    // A STACK OF HIS THAT LIES UNDER ANOTHER IS NOT TAKEN OUT FROM UNDER IT: THE PRESS TAKES THE TOP STACK OF THAT PILE
+    // (the lead's B4120 and B4132, Dec 8, 2026; the table's row tests/table.mousepress.test.ts and the hands' row
+    // tests/hands.mouse-pile.test.ts). The pointer is most squarely on the stack whose middle it is nearest, a lower
+    // one of a pile too, and the hand comes in level for a flat thing, so it went through the stacks over it.
+    // MEASURED before this (night.later, seed 1987): the stacks over the pressed one pushed up to 113.9 mm before
+    // the hold. The top stack is the highest of his stacks on the table whose middle lies within the pointed stack's
+    // radius of its middle, seen from above (the table's builder's scratch trial, his numbers in the row).
+    if (best) {
+      const his = port.playerMoney(world);
+      if (his.some((m) => m.id === best!.shape.id)) {
+        let top = best.shape;
+        for (const over of everything(world)) {
+          if (over.where !== "table" || !his.some((m) => m.id === over.id)) continue;
+          if (Math.hypot(over.p[0] - best.shape.p[0], over.p[2] - best.shape.p[2]) < best.shape.radius && over.p[1] > top.p[1] + 1e-6) top = over;
+        }
+        return top;
+      }
+    }
     return best ? best.shape : null;
   };
 

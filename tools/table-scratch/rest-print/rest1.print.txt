@@ -1,0 +1,7 @@
+ZZREST1
+felt at 0.74 m, rail 0.012 m over it; table's radius 0.6, felt's 0.517
+kinds by height (m; ball across): extinguisher 0.380 (0.422), boombox 0.298 (0.564), whiskey_bottle 0.280 (0.309), beer_case 0.240 (0.411), beer_bottle 0.230 (0.245), hairspray 0.175 (0.192), tonic 0.160 (0.180), camera 0.095 (0.203), glass 0.085 (0.139), lighter 0.069 (0.098), ball 0.060 (0.104), roll 0.054 (0.101)
+the five let go: glass 0.078 x 0.085 x 0.078; roll 0.066 x 0.054 x 0.054; keys 0.090 x 0.008 x 0.090; house_card 0.190 x 0.001 x 0.125; ranking_card 0.105 x 0.001 x 0.145
+the rows' leaning head (said by hand): lowest skin over the felt 1.111 m, over the table 1.097 m
+night hand.before-draw, seed 1987, played by itself, 7200 ticks: lowest skin over the felt / over the table / ticks said / head's middle nearest the table's middle: Sal 0.985 / 0.930 / 7200 / 0.605; Vince Infinity / 1.172 / 7200 / 0.700; Donnie Infinity / 1.281 / 7200 / 0.755
+

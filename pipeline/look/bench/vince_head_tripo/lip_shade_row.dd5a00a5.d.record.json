@@ -1,0 +1,115 @@
+{
+ "what": "The row of lip_shade.py (lead's B3009 (1)), red when a count is over its bar of 0, both tiers:  pxChangedOutsideTheBoxes: px of the laugh's lit still (lip_shade_row.sh drew it on both pairs) that differ at all between   the pair before the shade and the pair after it and lie outside the two corners' boxes and the strip over the upper row   (lip_crest_lit.json's boxes; lead's B2934, B2884: the boxes do not move);  theLinesOwnPointsChanged: points of the head's skin behind the lips' line that share a triangle with the skin before it   (by place, so both sides of a seam count) whose vertex colour differs between the two files (lead's B2956 (4)). Also read, with no bar: the px that differ in each box, and the points changed that the file does not name as skin behind. The picture, if asked for: a tier a row, before, after, and the px that differ at all in white on black. No word on it.",
+ "commit": "dd5a00a5017fe3ebc3e3cace55a7ddf377188f62",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+ "drawer": {
+  "file": "the mouth's builder's proofb29.mjs, as mailed, copied into the scratch worktree's pipeline/mouth",
+  "sha256": "1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1"
+ },
+ "still": {
+  "man": "Vince",
+  "line": "C6.21",
+  "face": "laugh",
+  "preset": "hand.before-draw",
+  "w": 1280,
+  "h": 720,
+  "cam": "0,1.25,0.898,-0.827,1.26,0,13.3",
+  "uprightDeg": 13.3
+ },
+ "laugh": "start tick 1,200, the still 60 ticks on; whether a blink stands in it: UNKNOWN",
+ "boxesPx": {
+  "theLeftCornersFold": [
+   430,
+   410,
+   560,
+   530
+  ],
+  "theRightCornersFold": [
+   690,
+   410,
+   790,
+   530
+  ],
+  "overTheUpperRow": [
+   560,
+   410,
+   690,
+   530
+  ]
+ },
+ "pictureCutPx": [
+  380,
+  330,
+  860,
+  650
+ ],
+ "rows": {
+  "film": {
+   "pxChangedOutsideTheBoxes": 0,
+   "ofThemByMoreThan8Of255": 0,
+   "theirBoxPx": null,
+   "greatestDifferenceOutsideOf255": 0,
+   "theLinesOwnPoints": 424,
+   "theLinesOwnPointsChanged": 0,
+   "barPx": 0,
+   "barPoints": 0,
+   "met": true,
+   "noBar": {
+    "pxChangedInEachBox": {
+     "theLeftCornersFold": 326,
+     "theRightCornersFold": 290,
+     "overTheUpperRow": 11,
+     "underTheLowerRow": 0
+    },
+    "pxChangedAtAll": 627,
+    "pointsChanged": 422,
+    "pointsChangedThatTheFileDoesNotNameAsSkinBehind": 0
+   },
+   "filesBeforeAndAfter": [
+    {
+     "bytes": 9990576,
+     "gitBlob": "ecdc926ae0025e43cb025b200c6168dcd044e018"
+    },
+    {
+     "bytes": 9990576,
+     "gitBlob": "69badf60fcb940f920cea67c541eb7951da8ba41"
+    }
+   ]
+  },
+  "rough": {
+   "pxChangedOutsideTheBoxes": 0,
+   "ofThemByMoreThan8Of255": 0,
+   "theirBoxPx": null,
+   "greatestDifferenceOutsideOf255": 0,
+   "theLinesOwnPoints": 73,
+   "theLinesOwnPointsChanged": 0,
+   "barPx": 0,
+   "barPoints": 0,
+   "met": true,
+   "noBar": {
+    "pxChangedInEachBox": {
+     "theLeftCornersFold": 30,
+     "theRightCornersFold": 108,
+     "overTheUpperRow": 106,
+     "underTheLowerRow": 0
+    },
+    "pxChangedAtAll": 244,
+    "pointsChanged": 45,
+    "pointsChangedThatTheFileDoesNotNameAsSkinBehind": 0
+   },
+   "filesBeforeAndAfter": [
+    {
+     "bytes": 3540812,
+     "gitBlob": "eebf04b58e236ffcb0eb1629d96992ba32600ba1"
+    },
+    {
+     "bytes": 3540812,
+     "gitBlob": "f35a49ce0b589eacb39f61dbcc8688cca19e7ed6"
+    }
+   ]
+  }
+ },
+ "notMet": []
+}
