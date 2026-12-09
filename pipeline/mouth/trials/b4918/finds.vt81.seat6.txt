@@ -1,0 +1,15 @@
+vt81/vince_film_seat6_laugh.png: the box x 214..729, y 526..709; W 326 px
+(1) lower row px 2840, median Lum 161.4, mean RGB [184, 156, 138]; upper row px 14110, median Lum 175.7, mean RGB [192, 165, 147]; lower over upper 0.919
+    the lower row's columns x 401..575; runs of columns 8 percent or more under the median of the columns within 8 px: 4, of them inside the row 3
+      x 440..441 (2 columns, their mean Lum [145, 144]): the px carry the lower row's paint; the darkest x 440, y 692, lit (163, 136, 117); px in these columns' span between the row's top and bottom that carry another paint: {}
+      x 479..480 (2 columns, their mean Lum [139, 138]): the px carry the lower row's paint; the darkest x 480, y 684, lit (159, 130, 111); px in these columns' span between the row's top and bottom that carry another paint: {}
+      x 568..569 (2 columns, their mean Lum [67, 67]): the px carry the lower row's paint; the darkest x 569, y 685, lit (79, 63, 50); px in these columns' span between the row's top and bottom that carry another paint: {}
+(2) bright red px in the box 1541, by part {'skin': 1481, 'hollow': 20, 'mixed': 40}; pieces of 10 px or more: 5
+      859 px, x 216..297, y 541..621, mean RGB [171, 65, 49], by part {'skin': 850, 'mixed': 7, 'hollow': 2}; left of the lower row; its middle at -0.18 W from the upper row's left end
+      454 px, x 419..510, y 692..702, mean RGB [163, 69, 51], by part {'skin': 454}; under the lower row; its middle at 0.48 W from the upper row's left end
+      34 px, x 224..228, y 540..556, mean RGB [182, 68, 51], by part {'skin': 34}; left of the lower row; its middle at -0.26 W from the upper row's left end
+      21 px, x 357..371, y 680..688, mean RGB [151, 77, 59], by part {'skin': 21}; left of the lower row; its middle at 0.17 W from the upper row's left end
+      17 px, x 382..394, y 680..686, mean RGB [158, 76, 57], by part {'skin': 17}; left of the lower row; its middle at 0.24 W from the upper row's left end
+(3) the left corner x 226..278: px by part {'skin': 8434, 'hollow': 1302, 'mixed': 16}
+    rows of px with the hollow's paint in two or more runs: 1; the greatest count of runs in a row: 2; the px between the runs (the fins) by part: {'mixed': 2, 'skin': 2}, their mean lit colour [146, 40, 31]
+(4136, 756)

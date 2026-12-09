@@ -1,0 +1,12 @@
+vt81/vince_film_seat6_laugh.png, box x 206..240, y 528..572: px by part {'skin': 1343, 'hollow': 226, 'mixed': 6}
+   Lum 0 to 40: {'skin': 444, 'hollow': 221, 'mixed': 4}
+   Lum 40 to 80: {'skin': 364, 'hollow': 5, 'mixed': 2}
+   Lum 80 to 120: {'skin': 502}
+   Lum 120 to 256: {'skin': 33}
+   rows of px holding a dark run of 1 to 6 px between lighter px: 11 of 45; the most in one row 2; the runs' px by part {'skin': 37}
+vt81/vince_film_seat6_laugh.png, box x 216..297, y 541..621: px by part {'skin': 4352, 'hollow': 2266, 'mixed': 24}
+   Lum 0 to 40: {'skin': 707, 'hollow': 2207, 'mixed': 11}
+   Lum 40 to 80: {'skin': 1890, 'hollow': 59, 'mixed': 8}
+   Lum 80 to 120: {'skin': 1733, 'mixed': 5}
+   Lum 120 to 256: {'skin': 22}
+   rows of px holding a dark run of 1 to 6 px between lighter px: 2 of 81; the most in one row 1; the runs' px by part {'skin': 8}

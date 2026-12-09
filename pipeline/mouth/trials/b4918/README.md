@@ -50,10 +50,16 @@ On VT82's film laugh at 13.3 degrees (my still of the fit's draw, lit, and the f
 | the readers' find | what draws it | whose |
 |---|---|---|
 | slivers with slits at the left corner | box x 206..240, y 528..572: 11 rows of px hold a dark run of 1 to 6 px between lighter px; all 37 px of those runs carry the SKIN's paint; the box holds skin 1,343 px, hollow 226 | the head's skin |
-| the corner shapes | the hollow's paint between the corner and the dark (VT81/VT82's `hollowSides.film.cap`, read in b4829/vt82) | the piece's hollow |
-| the lower teeth as blocks parted by dark lines, darker than the upper | lower row's median Lum 161.4 against the upper row's 175.7 (0.919); dark lines at x 440..441 (Lum 145), x 479..480 (139) and at the right end x 568..569 (67), every px of them the LOWER ROW's own paint | the piece's lower row |
+| the corner shapes | the outline is where the SKIN's paint ends against the hollow's; in the box x 216..297, y 541..621 the px under Lum 40 are the hollow's 2,209 and the skin's 707 | the outline the head's skin, the dark inside it the piece's hollow; which of the two the readers mean UNKNOWN |
+| the lower teeth as blocks parted by dark lines, darker than the upper | lower row's median Lum 161.4 against the upper row's 175.7 (0.919); dark lines at x 440..441 (Lum 145), x 479..480 (139) and at the right end x 568..569 (67), every px of them the LOWER ROW's own paint; 3 lines in the row by this rule where 4 blocks want 3 between them and the end's is a fourth, so one line the readers see is not caught at 8 percent | the piece's lower row |
 | a red strip under the lower teeth | one bright red piece (R 150 or more, G and B 80 or less) of 454 px, x 419..510, y 692..702, mean (163, 69, 51), under the lower row: 454 of 454 px carry the SKIN's paint | the head's skin (the lower lip's inside) |
-| a flat bright red shape inside the lip at lower left | one bright red piece of 856 px, x 216..297, y 541..621, mean (171, 65, 49): 848 px the SKIN's, 6 mixed, 2 the hollow's | the head's skin |
+| a flat bright red shape inside the lip at lower left | one bright red piece of 856 px, x 216..297, y 541..621, mean (171, 65, 49): 848 px the SKIN's, 6 mixed, 2 the hollow's; two smaller pieces left of the lower row (21 px at x 357..371, 17 px at x 382..394) are the SKIN's also; which piece the readers mean UNKNOWN | the head's skin, whichever is meant |
 
 Bright red px in the mouth's box: 1,534, of them skin 1,479, hollow 16, mixed 39. Pictures: stills/mouth1,
 `b4918_vince_vt82_film_laugh_13deg_the_readers_finds_by_part_4x.png` and `b4918_vince_vt82_film_laugh_13deg_left_corner_lit_and_parts_8x.png`.
+
+The still is the one the sheet's row 1 was cut from (sha256 begins 6eae2fb598bfbc60, crop (170, 485, 770, 755)). The same print on the row's other
+cell, VT81 (sha256 begins bba48ddfa68ed12d; `finds.vt81.seat6.txt`, `cornerbox.vt81.seat6.txt`): the lower and upper rows' numbers and the three
+dark lines the same to the px; bright red 1,541 px (skin 1,481, hollow 20, mixed 40), the piece at the left 859 px (850 the skin's), the strip under
+the lower row 454 of 454 the skin's; the slit runs 37 px, all the skin's. On the head's unfitted pair x at this view no px carries the lower row's paint.
+NOT MEASURED: the copy; any other view; the rough.
