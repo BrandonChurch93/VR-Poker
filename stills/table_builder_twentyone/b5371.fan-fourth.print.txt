@@ -1,0 +1,125 @@
+B5371 (10), B5317 (4): THE FAN'S FOURTH FORM, THE ONE TRIAL. A print of the second table's builder
+(/root/table_builder_twentyone), written 3:15:06 PM MT, Dec 9, 2026.
+Every number: MEASURED by me by the command beside it, rough, seed 2 unless said, each run alone, nothing
+beside it, on the commit itself with 0 changes. NOT CHECKED by the first builder, but for the two steps
+named in (7). Headset: UNKNOWN against every time and every ms. No picture is in this commit.
+
+COMMITS (branch twentyone/local-fan-fourth, pushed, unnamed, not offered)
+  e08ada2440066655a8821a46396932c8e07e8653  the bars file over 9feb494c (the game's code that of ab14c7dc)
+  86666dfd145708fdfc998a1f40d11a8bac6b4e6d  the rows (tests/table.loosesteps, tests/table.fansteps)
+  81b224a50209800f7904fcb3a3b79527220c65d8  tests/table.loosesteps prints the rest by place; no expect changed
+  2c76e80d394f7dbc3281ab92174624914aad0c2f  THE ONE BUILD: src/scenes/table/cards.ts alone
+  7a5b884dd1eeaa767d390ed864043ad6140d20a9  the dated lines in the bars file (that file alone)
+"The line" below is 86666dfd or 81b224a5 (the game's code is the same in both).
+
+(1) BAR 1, tests/table.loosesteps
+  COMMAND: NO_COLOR=1 npx vitest run --project unit tests/table.loosesteps.test.ts
+  by: /tmp/onetest.sh tests/table.loosesteps.test.ts <out>   (onetest.sh.txt beside this print)
+  LINE 86666dfd, 2:07:27 to 2:10:51 PM MT: 1 failed of 1. b5317.4.rows.loosesteps.86666dfd.raw.txt
+  LINE 81b224a5, 2:29:24 to 2:32:42 PM MT: 1 failed of 1. b5317.4.rows.loosesteps.81b224a5.raw.txt
+    largest 60.52 mm (tick 31056, the cut, card.39); over 50 mm on 195 steps of 9 of 36 cuts; the cut's own
+    tick over 50 mm on 4 of 36 (26332 50.28, 31056 60.52, 42092 50.34, 55152 50.39); the table's steps over
+    60 mm 2; 36 cuts (7 sip, 24 deal the draw, 2 show his cards, 3 dealer draws); 514 ticks read.
+  TRIAL 2c76e80d, 2:34:14 to 2:37:37 PM MT: 1 passed of 1. b5317.4.trial.loosesteps.2c76e80d.raw.txt
+    largest 42.82 mm (tick 57093, the cut's +13, card.8); over 50 mm on 0 of 36 cuts; the cut's tick 0.11 to
+    26.53 mm; the tick after 30.67 to 41.36 mm; 582 ticks read; the table's steps over 60 mm 0 (largest
+    58.6 mm, tick 16096, stack.Vince.5).
+
+(2) BAR 2, tests/table.fansteps
+  COMMAND: NO_COLOR=1 npx vitest run --project unit tests/table.fansteps.test.ts
+  by: /tmp/onetest.sh tests/table.fansteps.test.ts <out>
+  LINE 86666dfd, 2:11:28 to 2:16:15 PM MT: 1 failed, 5 passed. b5317.4.rows.fansteps.86666dfd.raw.txt
+    largest on a tick of a way 55.83 mm (tick 57091, card.8, Sal, sip, down); over 50 mm on 881 steps, all
+    Sal's (641 up, 240 down); steps on a way Sal 6,450, Vince 1,877, Donnie 2,599; over 60 mm by the table 2
+    (largest 60.5 mm).
+  TRIAL 2c76e80d, 2:37:46 to 2:42:31 PM MT: 6 passed of 6. b5317.4.trial.fansteps.2c76e80d.raw.txt
+    largest 43.52 mm (tick 8192, card.17, Vince, the way stood, his hold went 58.04 mm); over 50 mm 0; steps
+    on a way Sal 7,449, Vince 2,222, Donnie 3,098; over 60 mm 0 (largest 48.7 mm, tick 31541, card.16); a
+    turn 19.5 degrees a tick at the most, the ride 17.1; 11,099 ticks of a way, the way stood on 2,683.
+
+(3) BAR 4, THE FAN'S REST (no bar), from the same two runs of tests/table.loosesteps (81b224a5, 2c76e80d)
+  by the cards no path moves:  line +13 on 36 of 36 cuts;      trial +15 on 36 of 36
+  by every card of the fan:    line 34 at +13, 2 at +18;       trial 34 at +15, 2 at +18
+  by place (last tick a card went more than 0.01 mm): line 34 at +13, 2 at +11;  trial 36 at +15
+  A probe of the first cut (tick 4888) on the line: fanrest.line.raw.txt, probe zz_fanrest.test.ts.txt
+  (sha256 1d783649ec8527b9b3d36f0b9093c6aad56a94d64d40b4fbf141dda22e89e451). THE FILE CARRIES NO HEAD AND NO
+  COMMAND LINE: my fault. STATED from my notes: NO_COLOR=1 npx vitest run --project unit
+  tests/zz_fanrest.test.ts, 2:33:12 to 2:33:27 PM MT; the commit is UNKNOWN from the file; by its numbers
+  (the way goes four thirds of a twelfth a tick) it is the line's code. It reads: +9 to +11 steps of 47.23
+  to 49.15 mm, fanUp 2.666669, 1.333336, 0.000003; +12 0.0000 mm; +13 the way dropped, the card up by 0.60,
+  0.90, 1.20, 1.20, 1.50 mm (card.21, .10, .20, .51, .37). The probe's own exit is 1 (the line's red row).
+
+(4) BAR 5, THE NIGHT IS THE SAME NIGHT (a probe, zz_fanhap.test.ts.txt, sha256
+  cc3a7e3a0efb45540061f4b716d032e65c1996e85885d7d175b94d5c0b233399)
+  COMMAND: ZZ_OUT=/home/user/prints/fanhap.<label> NO_COLOR=1 npx vitest run --project unit
+           tests/zz_fanhap.test.ts      by: /tmp/fanhap.sh <label> <out>   (fanhap.sh.txt beside)
+  LINE e08ada24, 2:05:00 to 2:05:53 PM MT, exit 0. b5317.4.fanhap.line.e08ada24.raw.txt
+  TRIAL 2c76e80d, 2:42:42 to 2:43:29 PM MT, exit 0. b5317.4.fanhap.trial.2c76e80d.raw.txt
+    seed 2:    71,492 ticks, 1,008 happenings, sha256 of the list
+               9d61d5df6fc021696be26e4e1e9d652d2406f6694bf956e9f52d7c437d9fb65f on both
+    seed 1987: 122,309 ticks, 1,740 happenings, sha256 of the list
+               bc4dd2371ca8021afddfeb709d73b40bc8a50422b6661bd9d2e9df1bbdd03b10 on both
+    diff -q of the two lists of each seed: no difference (213,174 and 365,697 bytes). The lists are not
+    pushed (large); their sha256 is above.
+    card-ticks on a way: seed 2 12,520 on the line, 14,363 on the trial; seed 1987 21,535 and 24,552.
+
+(5) THE TABLE GROUP on the trial 2c76e80d
+  COMMAND: NO_COLOR=1 npx vitest run --project unit --project nights tests/table.
+  by: /tmp/group.sh <out>   (group.sh.txt beside). 2:44:15 to 2:55:33 PM MT (677.24 s by vitest).
+  b5317.4.group.trial.2c76e80d.txt: Test Files 1 failed, 82 passed (83); Tests 1 failed, 1,041 passed,
+  1 expected fail (1,043). The red: tests/table.throwman line 1040, 0.0709816487069771.
+  That file's MEM line (7,201 MB) is the "available" column, NOT the "free" column; the free column was
+  4,874 MB at 2:42:42 PM and 4,856 MB at 2:56:26 PM (the prints either side); at 2:44:15 PM it is not in a
+  print.
+  The same row on the LINE 81b224a5, alone: NO_COLOR=1 npx vitest run tests/table.throwman.test.ts,
+  3:02:19 to 3:03:08 PM MT: 1 failed, 35 passed, 1 expected fail; the same number.
+  b5317.4.line.two-rows.81b224a5.txt. (My base is under the first builder's mend of that row.)
+
+(6) THE JOINER'S THREE, read only, on the trial 2c76e80d, 0 changes  (/tmp/gate.sh 2c76e80d; gate.sh.txt)
+  npx tsc --noEmit                                               2:56:26 to 2:56:32 PM MT  exit 0
+  NO_COLOR=1 npx vitest run tests/table.dealjoin.test.ts         2:56:32 to 2:57:51 PM MT  5 of 5, 78.27 s
+  NO_COLOR=1 npx vitest run tests/shop.economy-stress.test.ts    2:57:51 to 2:59:23 PM MT  12 of 12, 90.53 s
+  NO_COLOR=1 npx vitest run tests/hands.playthrough.test.ts      2:59:23 to 3:00:34 PM MT  6 of 6, 69.48 s
+  b5317.4.gate.trial.2c76e80d.txt. Nothing is named to the joiner.
+
+(7) SAL'S SCENE'S ROWS that read the way's length, run once, read only (/tmp/salrows.sh <out>; salrows.sh.txt)
+  on the trial 2c76e80d, b5317.4.salrows.trial.2c76e80d.txt:
+  NO_COLOR=1 npx vitest run tests/scene.sal.transitions.test.ts    3:00:57 to 3:01:29 PM MT  5 of 5
+  NO_COLOR=1 npx vitest run tests/scene.sal.actions-props.test.ts  3:01:29 to 3:01:44 PM MT  5 of 5
+  NO_COLOR=1 npx vitest run tests/scene.sal.smoke-track.test.ts    3:01:44 to 3:01:50 PM MT  1 FAILED, 2 passed
+     line 394: "expected 0.7585035070438809 to be less than 0.75"
+  on the LINE 81b224a5 the same row, 3:02:13 to 3:02:19 PM MT: 3 of 3. b5317.4.line.two-rows.81b224a5.txt
+  THIS IS THE NOT MET: a row of another builder's turned red by the trial. NO SHEET. The row is not touched.
+
+(8) THE UNEVEN STEP ON THE BODY'S TICK, over the night (a probe, no build: tests/table.fansteps with one
+  print more, its night's row alone; zz_uneven.test.ts.txt, sha256
+  e14c939cf26086b6c888944778913779916a39722977383017f148842620a26e)
+  COMMAND: NO_COLOR=1 npx vitest run --project unit tests/zz_uneven.test.ts   by: /tmp/uneven.sh <out>
+  A row: a step of a man's card on a tick its way stood, with a tick the way went on both before and
+  after; its share = that step over the mean of the two steps beside it.
+  TRIAL 2c76e80d, 3:04:47 to 3:08:07 PM MT, exit 0. b5371.uneven.trial.2c76e80d.raw.txt
+    Sal    1,502 rows; larger than the mean beside 151, by more than a fifth 123; under half 1,045;
+           largest share 1.518 (tick 46460, card.51: 40.86 mm between 28.78 and 25.07); over the mean 13.94 mm
+    Vince    486 rows; larger 35, by more than a fifth 10; under half 421;
+           largest share 1.505 (tick 8192, card.17: 43.52 mm between 30.43 and 27.41); over the mean 14.60 mm
+    Donnie   695 rows; larger 0; under half 669; largest share 0.771; over the mean 0.00 mm
+  LINE 81b224a5, 3:08:20 to 3:11:38 PM MT, exit 1 (the row's own two soft bars the line is red on: 55.83 mm
+  and the table's 2 steps over 60 mm). b5371.uneven.line.81b224a5.raw.txt
+    Sal    1,479 rows; larger 20, by more than a fifth 15; under half 1,258;
+           largest share 1.288 (tick 49744, card.26: 31.82 mm between 49.39 and 0.00); over the mean 7.12 mm
+    Vince    423 rows; larger 2, by more than a fifth 0; under half 388;
+           largest share 1.003 (tick 8192, card.17: 38.69 mm between 40.58 and 36.54); over the mean 0.13 mm
+    Donnie   588 rows; larger 0; under half 588; largest share 0.386; over the mean 0.00 mm
+  Larger than its neighbours by more than a fifth: trial 133 of 2,683; line 15 of 2,490 (all 15 Sal's).
+  CHECKED by the first builder (his 2:52 PM MT cast, the same as mine): card.17 at tick 8192, the five
+  steps 30.43, 30.43, 30.43, 43.52, 27.41 mm on the trial and 40.58, 40.58, 40.58, 38.69, 36.54 on the
+  line; and card.39 at tick 31056, 60.52 mm on the line, 26.53 on the trial. Nothing else here is checked.
+  Read by no eye.
+
+(9) WHAT STANDS
+  The trial holds its five bars by my reads and turns one row of Sal's scene's (7). NOT MET by name; no
+  sheet, no strip, the form not offered, no fifth form without the lead's word (B5371 (10), B5396 (1)).
+  On the list, held by no bar: the fan's rest 13 to 15 ticks on 36 of 36 cuts; the uneven step (8).
+  A find on the line, not mended: the two ticks (+11, +12) a card lies 0.60 to 1.50 mm under its place
+  before its rise at +13 (3); the rise itself is meant.
+  Red on the line by name: tests/table.loosesteps, tests/table.fansteps, tests/table.throwman line 1040.

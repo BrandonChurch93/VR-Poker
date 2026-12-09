@@ -1,0 +1,37 @@
+// zz_fanhap: bar 5 of the fan's fourth form (pipeline/look/bench/table_tools/fan-fourth-form.BARS.md): is the night the
+// same night. A probe: untracked, never committed, taken out again. The WORLD alone (no drawing), night.first to its end
+// by the made-up player, the sound's list read first, seeds 2 and 1987. For each seed: the count of the night's ticks, the
+// count of the game's happenings (world.game.happenings, read on every tick), and the sha256 of the list
+// "tick kind seat" a line; the list itself is written OUTSIDE the tree to ZZ_OUT.s<seed>.txt for a diff by hand.
+import { createHash } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { World } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+
+const SEEDS = (process.env.ZZ_SEEDS ?? "2,1987").split(",").map(Number);
+const OUT = process.env.ZZ_OUT ?? "/tmp/fanhap";
+describe("zz_fanhap", () => {
+  for (const seed of SEEDS) {
+    it(`seed ${seed}: the night's ticks and the tick of every happening`, async () => {
+      await readTheList();
+      const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const world: World = n.engine.world;
+      const lines: string[] = [];
+      let ticks = 0, ways = 0, wayTicks = 0;
+      for (let i = 0; i < 400000 && !world.game.over; i++) {
+        n.engine.step(1);
+        ticks += 1;
+        for (const e of world.game.happenings as unknown as Record<string, unknown>[]) lines.push(`${world.tick} ${String(e.kind ?? e.type ?? "?")} ${String(e.seat ?? "")} ${JSON.stringify(e)}`);
+        let any = false;
+        for (const t of world.things.list) if (t.kind === "card" && typeof t.data?.fanUp === "number") { wayTicks += 1; any = true; }
+        if (any) ways += 1;
+      }
+      expect(world.game.over).toBe(true);
+      const text = lines.join("\n") + "\n";
+      writeFileSync(`${OUT}.s${seed}.txt`, text);
+      console.info(`FANHAP seed ${seed}: ${ticks} ticks in the night, the last tick ${world.tick}; ${lines.length} happenings, sha256 of the list ${createHash("sha256").update(text).digest("hex")}; ticks with a card on a way ${ways}, card-ticks on a way ${wayTicks}; the list at ${OUT}.s${seed}.txt`);
+    }, 900000);
+  }
+});

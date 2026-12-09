@@ -1,0 +1,49 @@
+HEAD 81b224a50209800f7904fcb3a3b79527220c65d8 changes 0 (the probe tests/zz_uneven.test.ts untracked beside)
+PROBE /home/user/probes/zz_uneven.test.ts sha256 e14c939cf26086b6c888944778913779916a39722977383017f148842620a26e
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_uneven.test.ts   (by /tmp/uneven.sh /home/user/prints/b5371.uneven.line.81b224a5.raw.txt)
+START 3:08:20 PM free 4849 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_uneven.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way
+MEASURED rough, seed 2, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 622900 steps of the men's cards in fan and row, 10091 of them drawn on a way: over 60 mm by the table 2 (Sal 2, Vince 0, Donnie 0), the largest 60.5 mm at tick 31056, card.39, Sal doing "deal the draw"; with the hold's own step over 60 mm 0 (Sal 0, Vince 0, Donnie 0); the largest of all 60.5 mm at tick 31056, card.39, Sal doing "deal the draw"; by action: Sal: deal the draw 2; standing cards over 0.15 m from the hold 0; the least face angle of a card not face up 92.0 degrees at tick 50488, card.43, Vince doing "call"
+ZZUNEVEN Sal: steps on a tick the way stood with a tick the way went on before and after 1479; larger than the mean of the two beside it 20, by more than a fifth 15; under half of it 1258; the largest share 1.288 (tick 49744, card.26, Sal doing "look at his cards": 31.82 mm between 49.39 and 0.00 mm); the largest over the mean 7.12 mm; the least share 0.000 (tick 4900, card.21, Sal doing "sip": 0.00 mm between 49.15 and 0.60 mm)
+ZZUNEVEN Vince: steps on a tick the way stood with a tick the way went on before and after 423; larger than the mean of the two beside it 2, by more than a fifth 0; under half of it 388; the largest share 1.003 (tick 8192, card.17, Vince doing "show his cards": 38.69 mm between 40.58 and 36.54 mm); the largest over the mean 0.13 mm; the least share 0.000 (tick 12728, card.40, Vince doing "ask for cards": 0.00 mm between 41.40 and 0.00 mm)
+ZZUNEVEN Donnie: steps on a tick the way stood with a tick the way went on before and after 588; larger than the mean of the two beside it 0, by more than a fifth 0; under half of it 588; the largest share 0.386 (tick 66672, card.20, Donnie doing "ask for cards": 13.33 mm between 36.72 and 32.38 mm); the largest over the mean 0.00 mm; the least share 0.000 (tick 5976, card.31, Donnie doing "ask for cards": 0.00 mm between 43.32 and 0.00 mm)
+MEASURED the same night, THE WAYS UP AND DOWN (B5261 (2), the bar 50 mm on every tick of a way): steps read on a tick of a way Sal 6450, Vince 1877, Donnie 2599; over 50 mm 881: Sal 881 (881 on a tick the way went on, 0 on a tick it stood; 641 up, 240 down), Vince 0 (0 on a tick the way went on, 0 on a tick it stood; 0 up, 0 down), Donnie 0 (0 on a tick the way went on, 0 on a tick it stood; 0 up, 0 down); the largest 55.83 mm at tick 57091, card.8, Sal doing "sip", down, the way went on, his hold went 0.00 mm; the twelve largest over: 55.83 mm at tick 57091, card.8, Sal doing "sip", down, the way went on, his hold went 0.00 mm; 55.83 mm at tick 57089, card.8, Sal doing "sip", down, the way went on, his hold went 0.00 mm; 55.83 mm at tick 57090, card.8, Sal doing "sip", down, the way went on, his hold went 0.00 mm; 55.70 mm at tick 57231, card.8, Sal doing "show his cards", down, the way went on, his hold went 0.00 mm; 55.70 mm at tick 57229, card.8, Sal doing "show his cards", down, the way went on, his hold went 0.00 mm; 55.70 mm at tick 57230, card.8, Sal doing "show his cards", down, the way went on, his hold went 0.00 mm; 55.67 mm at tick 57233, card.8, Sal doing "show his cards", down, the way went on, his hold went 0.00 mm; 55.67 mm at tick 57235, card.8, Sal doing "show his cards", down, the way went on, his hold went 0.00 mm; 55.67 mm at tick 57234, card.8, Sal doing "show his cards", down, the way went on, his hold went 0.00 mm; 55.65 mm at tick 57237, card.8, Sal doing "show his cards", down, the way went on, his hold went 0.00 mm; 55.62 mm at tick 10409, card.24, Sal doing "look at his cards", up, the way went on, his hold went 0.00 mm; 55.62 mm at tick 10411, card.24, Sal doing "look at his cards", up, the way went on, his hold went 0.00 mm
+
+ ❯ |unit| tests/zz_uneven.test.ts (6 tests | 1 failed | 5 skipped) 194964ms
+     × rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way 194962ms
+     ↓ the drawer keeps nothing: cards in the middle of a way are drawn at the same places at a tick whether every tick before it was drawn or none
+     ↓ a card that has left a hand takes none of the hand's later steps, and is drawn at the same place whether every tick before was drawn or none
+     ↓ the show's turn: a man's cards turned face up where they lie in his row turn 30 degrees a tick at the most, over 6 ticks or more, each over its place with its lower edge on the felt
+     ↓ the show's turn in closed form: from face down to face up about the card's long side in equal steps, the lower edge on the felt
+     ↓ the show's turn is to the seat: from its second tick the face, not the back, of every card of Vince's and Donnie's rows is to the player's eyes; Sal's from the fourth
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_uneven.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way
+AssertionError: B5261 (2), bar 2: the largest step of a man's card on a tick of its way between row and hand, at tick 57091, card.8, Sal doing "sip", down, the way went on, his hold went 0.00 mm; over 50 mm on 881 steps: expected 0.055826279879439646 to be less than or equal to 0.05
+ ❯ tests/zz_uneven.test.ts:507:207
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/zz_uneven.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way
+AssertionError: the table's steps over 60 mm: expected 2 to be less than or equal to 0
+ ❯ tests/zz_uneven.test.ts:510:53
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  22:08:20
+   Duration  197.83s (transform 2.24s, setup 0ms, import 2.66s, tests 194.96s, environment 0ms)
+
+EXIT 1
+END 3:11:38 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+UNEVEN DONE

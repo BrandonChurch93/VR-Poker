@@ -1,0 +1,95 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_fanrest.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+ZZREST +2 card.10 step 47.2556 mm (dx -33.2767, dy -17.9316, dz 28.3586) fanUp 9.333334 spot row path false
+ZZREST +2 card.20 step 47.6911 mm (dx -34.1086, dy -18.1103, dz 27.9832) fanUp 9.333334 spot row path false
+ZZREST +2 card.21 step 48.4318 mm (dx -35.7630, dy -17.5299, dz 27.5564) fanUp 9.333334 spot row path false
+ZZREST +2 card.37 step 48.0637 mm (dx -34.9158, dy -17.9744, dz 27.7114) fanUp 9.333334 spot row path false
+ZZREST +2 card.51 step 46.7102 mm (dx -32.3563, dy -17.4445, dz 28.8202) fanUp 9.333334 spot row path false
+ZZREST +3 card.10 step 47.2556 mm (dx -33.2767, dy -17.9316, dz 28.3586) fanUp 8.000001 spot row path false
+ZZREST +3 card.20 step 47.6911 mm (dx -34.1086, dy -18.1103, dz 27.9832) fanUp 8.000001 spot row path false
+ZZREST +3 card.21 step 48.4318 mm (dx -35.7630, dy -17.5300, dz 27.5564) fanUp 8.000001 spot row path false
+ZZREST +3 card.37 step 48.0636 mm (dx -34.9158, dy -17.9743, dz 27.7114) fanUp 8.000001 spot row path false
+ZZREST +3 card.51 step 46.7102 mm (dx -32.3563, dy -17.4445, dz 28.8202) fanUp 8.000001 spot row path false
+ZZREST +4 card.10 step 16.0272 mm (dx 7.4815, dy -5.7030, dz 12.9759) fanUp 8.000001 spot row path false
+ZZREST +4 card.20 step 16.0272 mm (dx 7.4815, dy -5.7030, dz 12.9759) fanUp 8.000001 spot row path false
+ZZREST +4 card.21 step 16.0272 mm (dx 7.4815, dy -5.7030, dz 12.9759) fanUp 8.000001 spot row path false
+ZZREST +4 card.37 step 16.0272 mm (dx 7.4815, dy -5.7030, dz 12.9759) fanUp 8.000001 spot row path false
+ZZREST +4 card.51 step 16.0272 mm (dx 7.4815, dy -5.7030, dz 12.9759) fanUp 8.000001 spot row path false
+ZZREST +5 card.10 step 46.5453 mm (dx -34.5236, dy -16.9811, dz 26.1960) fanUp 6.666668 spot row path false
+ZZREST +5 card.20 step 47.0232 mm (dx -35.3556, dy -17.1598, dz 25.8206) fanUp 6.666668 spot row path false
+ZZREST +5 card.21 step 47.8482 mm (dx -37.0099, dy -16.5794, dz 25.3937) fanUp 6.666668 spot row path false
+ZZREST +5 card.37 step 47.4372 mm (dx -36.1627, dy -17.0238, dz 25.5487) fanUp 6.666668 spot row path false
+ZZREST +5 card.51 step 45.9548 mm (dx -33.6032, dy -16.4939, dz 26.6575) fanUp 6.666668 spot row path false
+ZZREST +6 card.10 step 46.5453 mm (dx -34.5236, dy -16.9811, dz 26.1960) fanUp 5.333335 spot row path false
+ZZREST +6 card.20 step 47.0232 mm (dx -35.3556, dy -17.1598, dz 25.8206) fanUp 5.333335 spot row path false
+ZZREST +6 card.21 step 47.8482 mm (dx -37.0099, dy -16.5794, dz 25.3937) fanUp 5.333335 spot row path false
+ZZREST +6 card.37 step 47.4373 mm (dx -36.1627, dy -17.0239, dz 25.5488) fanUp 5.333335 spot row path false
+ZZREST +6 card.51 step 45.9548 mm (dx -33.6032, dy -16.4940, dz 26.6575) fanUp 5.333335 spot row path false
+ZZREST +7 card.10 step 46.5453 mm (dx -34.5236, dy -16.9811, dz 26.1960) fanUp 4.000002 spot row path false
+ZZREST +7 card.20 step 47.0232 mm (dx -35.3556, dy -17.1598, dz 25.8206) fanUp 4.000002 spot row path false
+ZZREST +7 card.21 step 47.8482 mm (dx -37.0099, dy -16.5794, dz 25.3937) fanUp 4.000002 spot row path false
+ZZREST +7 card.37 step 47.4373 mm (dx -36.1627, dy -17.0239, dz 25.5487) fanUp 4.000002 spot row path false
+ZZREST +7 card.51 step 45.9549 mm (dx -33.6032, dy -16.4940, dz 26.6575) fanUp 4.000002 spot row path false
+ZZREST +8 card.10 step 6.9113 mm (dx 2.7722, dy 6.2523, dz 0.9947) fanUp 4.000002 spot row path false
+ZZREST +8 card.20 step 6.9113 mm (dx 2.7722, dy 6.2523, dz 0.9947) fanUp 4.000002 spot row path false
+ZZREST +8 card.21 step 6.9114 mm (dx 2.7722, dy 6.2524, dz 0.9947) fanUp 4.000002 spot row path false
+ZZREST +8 card.37 step 6.9114 mm (dx 2.7722, dy 6.2524, dz 0.9947) fanUp 4.000002 spot row path false
+ZZREST +8 card.51 step 6.9114 mm (dx 2.7722, dy 6.2524, dz 0.9947) fanUp 4.000002 spot row path false
+ZZREST +9 card.10 step 47.8434 mm (dx -35.4476, dy -19.0652, dz 25.8645) fanUp 2.666669 spot row path false
+ZZREST +9 card.20 step 48.3346 mm (dx -36.2796, dy -19.2440, dz 25.4890) fanUp 2.666669 spot row path false
+ZZREST +9 card.21 step 49.1470 mm (dx -37.9339, dy -18.6636, dz 25.0622) fanUp 2.666669 spot row path false
+ZZREST +9 card.37 step 48.7489 mm (dx -37.0868, dy -19.1080, dz 25.2172) fanUp 2.666669 spot row path false
+ZZREST +9 card.51 step 47.2264 mm (dx -34.5272, dy -18.5781, dz 26.3260) fanUp 2.666669 spot row path false
+ZZREST +10 card.10 step 47.8434 mm (dx -35.4476, dy -19.0653, dz 25.8644) fanUp 1.333336 spot row path false
+ZZREST +10 card.20 step 48.3346 mm (dx -36.2796, dy -19.2440, dz 25.4891) fanUp 1.333336 spot row path false
+ZZREST +10 card.21 step 49.1469 mm (dx -37.9339, dy -18.6635, dz 25.0621) fanUp 1.333336 spot row path false
+ZZREST +10 card.37 step 48.7488 mm (dx -37.0868, dy -19.1079, dz 25.2172) fanUp 1.333336 spot row path false
+ZZREST +10 card.51 step 47.2264 mm (dx -34.5272, dy -18.5781, dz 26.3259) fanUp 1.333336 spot row path false
+ZZREST +11 card.10 step 47.8434 mm (dx -35.4476, dy -19.0653, dz 25.8645) fanUp 0.000003 spot row path false
+ZZREST +11 card.20 step 48.3346 mm (dx -36.2796, dy -19.2440, dz 25.4890) fanUp 0.000003 spot row path false
+ZZREST +11 card.21 step 49.1470 mm (dx -37.9339, dy -18.6636, dz 25.0622) fanUp 0.000003 spot row path false
+ZZREST +11 card.37 step 48.7489 mm (dx -37.0868, dy -19.1080, dz 25.2172) fanUp 0.000003 spot row path false
+ZZREST +11 card.51 step 47.2264 mm (dx -34.5272, dy -18.5781, dz 26.3260) fanUp 0.000003 spot row path false
+ZZREST +12 card.10 step 0.0000 mm (dx 0.0000, dy 0.0000, dz 0.0000) fanUp 0.000003 spot row path false
+ZZREST +12 card.20 step 0.0000 mm (dx 0.0000, dy 0.0000, dz 0.0000) fanUp 0.000003 spot row path false
+ZZREST +12 card.21 step 0.0000 mm (dx 0.0000, dy 0.0000, dz 0.0000) fanUp 0.000003 spot row path false
+ZZREST +12 card.37 step 0.0000 mm (dx 0.0000, dy 0.0000, dz 0.0000) fanUp 0.000003 spot row path false
+ZZREST +12 card.51 step 0.0000 mm (dx 0.0000, dy 0.0000, dz 0.0000) fanUp 0.000003 spot row path false
+ZZREST +13 card.10 step 0.9000 mm (dx -0.0001, dy 0.9000, dz 0.0001) fanUp undefined spot row path false
+ZZREST +13 card.20 step 1.2000 mm (dx -0.0001, dy 1.2000, dz 0.0001) fanUp undefined spot row path false
+ZZREST +13 card.21 step 0.6000 mm (dx -0.0001, dy 0.6000, dz 0.0001) fanUp undefined spot row path false
+ZZREST +13 card.37 step 1.5000 mm (dx -0.0001, dy 1.5000, dz 0.0001) fanUp undefined spot row path false
+ZZREST +13 card.51 step 1.2000 mm (dx -0.0001, dy 1.2000, dz 0.0001) fanUp undefined spot row path false
+
+ ❯ |unit| tests/zz_fanrest.test.ts (1 test | 1 failed) 10908ms
+     × rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer 10907ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_fanrest.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+AssertionError: the night was played to its end: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/zz_fanrest.test.ts:348:66
+    346|         holdWas = holdNow;
+    347|       }
+    348|       expect(world.game.over, "the night was played to its end").toBe(…
+       |                                                                  ^
+    349|       const named = [...byWhat.entries()].sort((a, b) => b[1] - a[1]).…
+    350|       console.log(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  21:33:13
+   Duration  13.87s (transform 2.32s, setup 0ms, import 2.77s, tests 10.91s, environment 0ms)
+

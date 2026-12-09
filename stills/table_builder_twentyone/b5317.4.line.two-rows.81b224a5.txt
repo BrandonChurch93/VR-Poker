@@ -1,0 +1,20 @@
+HEAD 81b224a50209800f7904fcb3a3b79527220c65d8; changes 0; zz_ files 0
+COMMAND NO_COLOR=1 npx vitest run tests/scene.sal.smoke-track.test.ts
+START 3:02:13 PM free 4847 MB
+VITEST EXIT 0
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Duration  4.98s (transform 1.11s, setup 0ms, import 1.36s, tests 3.23s, environment 0ms)
+END 3:02:19 PM
+COMMAND NO_COLOR=1 npx vitest run tests/table.throwman.test.ts
+START 3:02:19 PM free 4852 MB
+VITEST EXIT 1
+     × on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick 1696ms
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick
+AssertionError: 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.0709816487069771 to be less than or equal to 0.05
+ Test Files  1 failed (1)
+      Tests  1 failed | 35 passed | 1 expected fail (37)
+   Duration  47.61s (transform 2.12s, setup 0ms, import 2.68s, tests 44.73s, environment 0ms)
+END 3:03:08 PM
+after: changes 0
+Headset: UNKNOWN

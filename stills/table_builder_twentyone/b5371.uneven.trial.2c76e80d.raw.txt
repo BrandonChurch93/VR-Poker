@@ -1,0 +1,33 @@
+HEAD 2c76e80d394f7dbc3281ab92174624914aad0c2f changes 0 (the probe tests/zz_uneven.test.ts untracked beside)
+PROBE /home/user/probes/zz_uneven.test.ts sha256 e14c939cf26086b6c888944778913779916a39722977383017f148842620a26e
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_uneven.test.ts   (by /tmp/uneven.sh /home/user/prints/b5371.uneven.trial.2c76e80d.raw.txt)
+START 3:04:47 PM free 4847 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_uneven.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way
+MEASURED rough, seed 2, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 622900 steps of the men's cards in fan and row, 11934 of them drawn on a way: over 60 mm by the table 0 (Sal 0, Vince 0, Donnie 0), the largest 48.7 mm at tick 31541, card.16, Vince doing "ask for cards"; with the hold's own step over 60 mm 0 (Sal 0, Vince 0, Donnie 0); the largest of all 48.7 mm at tick 31541, card.16, Vince doing "ask for cards"; by action: none; standing cards over 0.15 m from the hold 0; the least face angle of a card not face up 92.0 degrees at tick 50488, card.43, Vince doing "call"
+ZZUNEVEN Sal: steps on a tick the way stood with a tick the way went on before and after 1502; larger than the mean of the two beside it 151, by more than a fifth 123; under half of it 1045; the largest share 1.518 (tick 46460, card.51, Sal doing "deal the draw": 40.86 mm between 28.78 and 25.07 mm); the largest over the mean 13.94 mm; the least share 0.000 (tick 31208, card.5, Sal doing "idle": 0.00 mm between 35.03 and 35.03 mm)
+ZZUNEVEN Vince: steps on a tick the way stood with a tick the way went on before and after 486; larger than the mean of the two beside it 35, by more than a fifth 10; under half of it 421; the largest share 1.505 (tick 8192, card.17, Vince doing "show his cards": 43.52 mm between 30.43 and 27.41 mm); the largest over the mean 14.60 mm; the least share 0.000 (tick 54188, card.3, Vince doing "idle": 0.00 mm between 30.92 and 30.92 mm)
+ZZUNEVEN Donnie: steps on a tick the way stood with a tick the way went on before and after 695; larger than the mean of the two beside it 0, by more than a fifth 0; under half of it 669; the largest share 0.771 (tick 66672, card.20, Donnie doing "ask for cards": 19.99 mm between 27.54 and 24.29 mm); the largest over the mean 0.00 mm; the least share 0.000 (tick 55772, card.37, Donnie doing "play with his chain": 0.00 mm between 36.77 and 36.77 mm)
+MEASURED the same night, THE WAYS UP AND DOWN (B5261 (2), the bar 50 mm on every tick of a way): steps read on a tick of a way Sal 7449, Vince 2222, Donnie 3098; over 50 mm 0: Sal 0 (0 on a tick the way went on, 0 on a tick it stood; 0 up, 0 down), Vince 0 (0 on a tick the way went on, 0 on a tick it stood; 0 up, 0 down), Donnie 0 (0 on a tick the way went on, 0 on a tick it stood; 0 up, 0 down); the largest 43.52 mm at tick 8192, card.17, Vince doing "show his cards", down, the way stood, his hold went 58.04 mm; the twelve largest over: none
+MEASURED the same night, a standing card's middle from the man's left hold, the farthest ON ITS WAY (the bar 250 mm): Sal 227.2 mm (tick 57086, card.8, "sip", on its way); Vince 106.8 mm (tick 8195, card.17, "show his cards", on its way); Donnie 91.2 mm (tick 5967, card.40, "ask for cards", on its way); AT AN END (the bar 150 mm): Sal 81.1 mm, Vince 87.7 mm, Donnie 70.8 mm; past its bar at 0 steps
+MEASURED the same night, the ways between row and hand: 11099 ticks of a card on such a way, the way stood on 2683 of them (his body's step); it went on while his hold went over 5 mm on 0; the largest step of his hold on a tick a way went on 0.0 mm at 
+MEASURED the same night, the world's own place of the same cards (t.p): steps over 60 mm 0; the largest 33.0 mm at tick 8199, card.17, Vince doing "show his cards"
+MEASURED the same night, a card not turned face up against the ten places of the seat's box, by man: Sal: under 90 degrees at 0 steps, the least 96.7 (tick 10406, card.4, "look at his cards", on its way, to the place [-0.30, 1.05, 1.00]); on a way between row and hand 6511 steps, the least there 96.7; Vince: under 90 degrees at 0 steps, the least 92.0 (tick 50488, card.43, "call", at an end, to the place [0.30, 1.05, 0.55]); on a way between row and hand 1636 steps, the least there 92.0; Donnie: under 90 degrees at 0 steps, the least 97.0 (tick 59140, card.31, "idle", at an end, to the place [-0.30, 1.05, 1.00]); on a way between row and hand 2237 steps, the least there 101.2
+MEASURED the same night, a card's turn in one tick on a way to or from a man's hand: over 30 degrees Sal 0 of 7449 steps (0 of them on a tick the way went on), Vince 0 of 2222 steps (0 of them on a tick the way went on), Donnie 0 of 3098 steps (0 of them on a tick the way went on); the most 19.5 degrees at tick 15027, card.40, Vince doing "show his cards"; the most on a tick the way went on 19.5 at tick 15027, card.40, Vince doing "show his cards"
+MEASURED the same night, the show's turn (a card turned face up where it lies in a man's row): steps read Sal 0, Vince 0, Donnie 0; of them with the card standing Sal 0, Vince 0, Donnie 0. A card that left a hand on a path with its way still on it, its turn in one tick as drawn: over 30 degrees Sal 0 of 873 steps, Vince 0 of 818 steps, Donnie 0 of 738 steps; the most 17.1 degrees at tick 50981, card.47, Donnie doing "ask for cards"
+
+ ✓ |unit| tests/zz_uneven.test.ts (6 tests | 5 skipped) 196805ms
+     ✓ rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way  196802ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 5 skipped (6)
+   Start at  22:04:48
+   Duration  199.56s (transform 2.19s, setup 0ms, import 2.58s, tests 196.80s, environment 0ms)
+
+EXIT 0
+END 3:08:07 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+UNEVEN DONE

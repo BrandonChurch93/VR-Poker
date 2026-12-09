@@ -1,0 +1,16 @@
+#!/bin/bash
+# /tmp/salrows.sh <out txt>: Sal's three rows that read the way's length, each alone, read only, on the checkout as it stands.
+cd /home/user/workspace/VR-Poker
+OUT=$1
+{
+echo "HEAD $(git rev-parse HEAD); changes $(git status --short | wc -l); zz_ files $(ls tests | grep -c '^zz_')"
+for f in tests/scene.sal.transitions.test.ts tests/scene.sal.actions-props.test.ts tests/scene.sal.smoke-track.test.ts; do
+  echo "COMMAND NO_COLOR=1 npx vitest run $f"
+  echo "START $(TZ=America/Boise date '+%-I:%M:%S %p') free $(free -m | awk 'NR==2{print $4}') MB"
+  NO_COLOR=1 npx vitest run $f > /tmp/sal.one.out 2>&1; echo "VITEST EXIT $?"
+  grep -E "Test Files|Tests  |Duration|FAIL|AssertionError|✗|×" /tmp/sal.one.out | head -30
+  echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"
+done
+echo "after: changes $(git status --short | wc -l)"; echo "Headset: UNKNOWN"
+} > $OUT 2>&1
+echo SALROWS DONE >> $OUT

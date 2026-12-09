@@ -1,0 +1,27 @@
+HEAD e08ada2440066655a8821a46396932c8e07e8653 changes 0 (the probe tests/zz_fanhap.test.ts untracked beside)
+PROBE /home/user/probes/zz_fanhap.test.ts sha256 cc3a7e3a0efb45540061f4b716d032e65c1996e85885d7d175b94d5c0b233399
+COMMAND ZZ_OUT=/home/user/prints/fanhap.line.e08ada24 NO_COLOR=1 npx vitest run --project unit tests/zz_fanhap.test.ts   (by /tmp/fanhap.sh line.e08ada24 /home/user/prints/b5317.4.fanhap.line.e08ada24.raw.txt)
+START 2:05:00 PM free 4927 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_fanhap.test.ts > zz_fanhap > seed 2: the night's ticks and the tick of every happening
+FANHAP seed 2: 71492 ticks in the night, the last tick 71492; 1008 happenings, sha256 of the list 9d61d5df6fc021696be26e4e1e9d652d2406f6694bf956e9f52d7c437d9fb65f; ticks with a card on a way 2348, card-ticks on a way 12520; the list at /home/user/prints/fanhap.line.e08ada24.s2.txt
+
+stdout | tests/zz_fanhap.test.ts > zz_fanhap > seed 1987: the night's ticks and the tick of every happening
+FANHAP seed 1987: 122309 ticks in the night, the last tick 122309; 1740 happenings, sha256 of the list bc4dd2371ca8021afddfeb709d73b40bc8a50422b6661bd9d2e9df1bbdd03b10; ticks with a card on a way 4083, card-ticks on a way 21535; the list at /home/user/prints/fanhap.line.e08ada24.s1987.txt
+
+ ✓ |unit| tests/zz_fanhap.test.ts (2 tests) 46009ms
+     ✓ seed 2: the night's ticks and the tick of every happening  17009ms
+     ✓ seed 1987: the night's ticks and the tick of every happening  28997ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  21:05:02
+   Duration  51.03s (transform 3.50s, setup 0ms, import 4.61s, tests 46.01s, environment 0ms)
+
+EXIT 0
+END 2:05:53 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+FANHAP DONE

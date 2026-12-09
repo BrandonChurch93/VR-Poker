@@ -1,0 +1,33 @@
+HEAD 2c76e80d394f7dbc3281ab92174624914aad0c2f changes: 0; zz in tests: 0
+COMMAND npx tsc --noEmit
+START 2:56:26 PM free 4856 MB
+
+real	0m5.770s
+user	0m15.659s
+sys	0m3.902s
+TSC EXIT 0
+END 2:56:32 PM
+COMMAND NO_COLOR=1 npx vitest run tests/table.dealjoin.test.ts
+START 2:56:32 PM free 4855 MB
+VITEST EXIT 0
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  78.27s (transform 2.01s, setup 0ms, import 2.51s, tests 75.58s, environment 0ms)
+END 2:57:51 PM
+COMMAND NO_COLOR=1 npx vitest run tests/shop.economy-stress.test.ts
+START 2:57:51 PM free 4849 MB
+VITEST EXIT 0
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Duration  90.53s (transform 1.99s, setup 0ms, import 2.53s, tests 87.82s, environment 0ms)
+END 2:59:23 PM
+COMMAND NO_COLOR=1 npx vitest run tests/hands.playthrough.test.ts
+START 2:59:23 PM free 4861 MB
+VITEST EXIT 0
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Duration  69.48s (transform 1.90s, setup 0ms, import 2.37s, tests 66.90s, environment 0ms)
+END 3:00:34 PM
+after: status 0
+Headset: UNKNOWN
+GATE DONE
