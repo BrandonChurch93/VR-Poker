@@ -1,0 +1,10 @@
+chain 4 tiers film 15:40:13
+chin.film dump exit 0 j2 differs 0 15:43:21
+chind.film dump exit 0 j2 differs 0 15:51:35
+chin_before_neck film exit 0 15:51:42
+chin_px_by_part film exit 0 15:52:11
+chin.rough dump exit 0 j2 differs 0 15:52:44
+chind.rough dump exit 0 j2 differs 0 15:53:29
+chin_before_neck rough exit 0 15:53:34
+chin_px_by_part rough exit 0 15:53:53
+chain 4 done 15:53:53
