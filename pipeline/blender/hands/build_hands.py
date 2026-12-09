@@ -175,6 +175,8 @@ HEM_LIP_RAMP = 0.0030
 HEM_LIP_TO = 0.1960
 HEM_LIP_FALL = 0.0030     # over this much of v before HEM_LIP_TO the lip falls again, as the copies' rim does toward its edge,
 HEM_LIP_END = 0.45        # to this share of itself at HEM_LIP_TO
+HEM_LIP_CUT = {"film": 0.1909, "rough": 0.1924}   # the last draw (B5251 (3)): the lip narrowed by whole rows of the picture
+                                                  # from its hand side (film 3 rows, rough 2); the rows left keep their strength
 HEM_SHADE_V = 0.1968     # the darkest line of the shade under the hem, the sheet's v: at the foot of the hem's step, on
                          # the sleeve's first strip under it (v 0.196 to 0.204), not on the step's face (v 0.192 to 0.196)
 HEM_SHADE_W_UP = 0.0012  # how fast it dies toward the face (a half width, v)
@@ -684,6 +686,7 @@ def generate_textures(level):
     if level in HEM_LIP_MIX:
         hem_lip = np.clip((vv - HEM_LIP_FROM[level]) / HEM_LIP_RAMP, 0.0, 1.0) * np.where(vv <= HEM_LIP_TO, 1.0, 0.0)
         hem_lip = hem_lip * (1.0 - (1.0 - HEM_LIP_END) * np.clip((vv - (HEM_LIP_TO - HEM_LIP_FALL)) / HEM_LIP_FALL, 0.0, 1.0))
+        hem_lip = hem_lip * np.where(vv >= HEM_LIP_CUT[level], 1.0, 0.0)
         hem_lip = (HEM_LIP_MIX[level] * hem_lip)[..., None]
         denim_lin = denim_lin * (1.0 - hem_lip) + fray_col[None, None, :] * hem_lip
 
