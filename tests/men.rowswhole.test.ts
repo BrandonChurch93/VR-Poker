@@ -48,10 +48,17 @@ const LONG = 600_000;
 // pipeline, audio and three pictures of public/assets). The cause as the sound's owner states it (7:54 PM MT, not
 // measured here): D2.r02's file, shipped by the sound's tip. On a tree without the sound's 2c8605bd this test reads
 // the two chains written before.
+// ALL THREE SEEDS WRITTEN ANEW (Dec 9, 2026; the lead's B4782 (2) and B4826 (1)), by the men's builder, from the
+// joiner's two reads on the join's 7f344724 (the unread line with the sound's 8f01a5b0 laid as 963743b6), the two
+// prints the same line for line (his mail of 2:16 AM MT): seed 2 chain e2a102439332e890 became fb006ade283c9afd, seed
+// 1987 chain ce02366e72ee7eff became 2d18a5ba95b4984a, seed 3 chain 8c4ef5b5d9933ec2 became 0ff70a0a381a3c5d. The
+// last ticks do not move (67,059, 113,921 and 96,413). The mover is the sound's 8f01a5b0; as its owner states it
+// (1:47 AM MT, Dec 9; not measured here), only the sounds' starts under lines move in these nights. On a tree without
+// 8f01a5b0 this test reads the three chains written before.
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
-  2: { chain: "e2a102439332e890", lastTick: 67059 },
-  1987: { chain: "ce02366e72ee7eff", lastTick: 113921 },
-  3: { chain: "8c4ef5b5d9933ec2", lastTick: 96413 },
+  2: { chain: "fb006ade283c9afd", lastTick: 67059 },
+  1987: { chain: "2d18a5ba95b4984a", lastTick: 113921 },
+  3: { chain: "0ff70a0a381a3c5d", lastTick: 96413 },
 };
 const ON = { ...config, game: { ...config.game, orderedRowsWhole: true } } as typeof config;
 // The key false is named too, so that the nights of "today" stay today's when the join turns the key in the config.
