@@ -1,0 +1,6 @@
+tongueFront.patch on the tool's make_piece.py over lowerBetween.patch (a trial's patch beside the recipe; the tree's tool is not changed): the piece of VT75's options made three ways, array by array
+ film: VT75's piece (the tool before this patch) against the patched tool without the option: every one of the 13 arrays the same: True
+ film: with --tongueFront 1.3 the arrays that differ: ['col']
+    col: rows that differ 61, by part {3: 61}, of the tongue's 122 rows; greatest step 0.1054; those rows' stored Lum before: median 0.092, greatest 0.140; after: median 0.108, greatest 0.182; the ratio after over before: least 1.014, greatest 1.300
+ rough: VT75's piece (the tool before this patch) against the patched tool without the option: every one of the 13 arrays the same: True
+ rough: with --tongueFront 1.3 the arrays that differ: []
