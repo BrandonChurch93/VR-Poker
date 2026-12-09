@@ -1,0 +1,655 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lower_lip_top_up_at_the_smiles_shapes.py",
+ "toolSha256": "0847984b869d887eb56d74a957992737ef11de36c3944b6df2a11ced30e49326",
+ "how": "THE GAPS, from TRACE.json (trace_box.py's of a still of the closed smile, mouthSmile 0.74 on both sides; the tool stops if the\ntrace's shapes say otherwise): a MOUTH px is drawn by a draw whose name begins teeth, tongue, gums or mouth, or by a triangle of\nthe draw head whose greatest _PART is 1 to 5. In each column left of --split-x that holds mouth px, and whose px next under the\nlowest of them is the head's skin (part 0): the gap in mm = the column's count of mouth px times the size of a px there\n(2 * mmFromTheCamera * tan(fov / 2) / --still-rows), at the rest x of that skin px (the mean of its triangle's three points).\nColumns right of the split are not read: the slit's end is not this trial's.\nTHE ROWS (fixed here, written before the first draw): of the points of the head's skin (part 0 where the file holds _PART) at\nrest |x| <= 30 mm, -100 < y < -82 mm, z > 10 mm, those joined by triangles lying wholly among them to the point nearest to\n(0, -96) in x and y with the greatest z among the nearest ten: the lower lip. Every row at the same rest place as such a row is\ntaken with it.\nTHE STEP, up, in mm, with both shapes at 0.74: S(x) * side(x) * down(y). D(x) = the greatest (gap + margin) among the columns\nwhose rest x lies within 3 mm of x, 0 where there is none; S(x) = the mean of D over x - 1.5 to x + 1.5 mm; side rises smoothly\nfrom 0 at x -20 to 1 at -16 and falls from 1 at 24 to 0 at 27; down is 1 for rest y >= -92 and falls smoothly to 0 at -98\n(smoothly: 3t^2 - 2t^3). Each shape's row takes step * share / 0.74, the share by the lengths of the rows the two shapes\nalready hold there. A row a shape does not already hold is NOT written for that shape and is counted.\nNo rest place, no normal, no paint coordinate, no texel, no triangle, no other shape, no other mesh; the file's length does not\nchange. The report gives the gaps, the rows, the steps and, for the triangles that hold a written row, the largest turn of a\nface and the smallest ratio of its area with both shapes at 0.74. It never writes IN. numpy; glbio.py.",
+ "landed": false,
+ "marginMm": 0.5,
+ "splitX": 845,
+ "trace": {
+  "file": "smile.tr.rough.mouth.json",
+  "sha256": "c490560d98402102cd9b5738f37ce66d3770eac7987fa63c7e3eca31b86ab50c",
+  "still": {
+   "file": "w7F.rough.smile.png",
+   "sha256": "6ab93ab6055dcc475d71acfde59fb9c2f73b158b79474d6f299aaef000c6f820"
+  },
+  "head": {
+   "file": "w7.n.rough.glb",
+   "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "tier": "rough"
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  }
+ },
+ "in": {
+  "file": "w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "bytes": 3550244
+ },
+ "out": {
+  "file": "h1.rough.glb",
+  "sha256": "f9f411bd8b66f8e6076dc4fe0815c138200ac65f4ec2fcaa65984cc941cbddb8",
+  "bytes": 3550244
+ },
+ "holdsPart": true,
+ "gaps": {
+  "columnsRead": 66,
+  "columnsWithMouthPxNotRead": 0,
+  "restXmmFromTo": [
+   -14.07,
+   17.07
+  ],
+  "greatestGapMm": 1.765,
+  "medianGapMm": 1.176,
+  "byColumn": [
+   {
+    "column": 757,
+    "mouthPx": 1,
+    "restXmm": -14.07,
+    "pxMm": 0.594,
+    "gapMm": 0.594
+   },
+   {
+    "column": 758,
+    "mouthPx": 1,
+    "restXmm": -10.27,
+    "pxMm": 0.5938,
+    "gapMm": 0.594
+   },
+   {
+    "column": 759,
+    "mouthPx": 1,
+    "restXmm": -10.27,
+    "pxMm": 0.5937,
+    "gapMm": 0.594
+   },
+   {
+    "column": 761,
+    "mouthPx": 1,
+    "restXmm": -10.27,
+    "pxMm": 0.5932,
+    "gapMm": 0.593
+   },
+   {
+    "column": 762,
+    "mouthPx": 1,
+    "restXmm": -10.27,
+    "pxMm": 0.5931,
+    "gapMm": 0.593
+   },
+   {
+    "column": 763,
+    "mouthPx": 1,
+    "restXmm": -10.27,
+    "pxMm": 0.593,
+    "gapMm": 0.593
+   },
+   {
+    "column": 764,
+    "mouthPx": 1,
+    "restXmm": -10.27,
+    "pxMm": 0.5929,
+    "gapMm": 0.593
+   },
+   {
+    "column": 765,
+    "mouthPx": 2,
+    "restXmm": -10.27,
+    "pxMm": 0.5924,
+    "gapMm": 1.185
+   },
+   {
+    "column": 766,
+    "mouthPx": 2,
+    "restXmm": -10.27,
+    "pxMm": 0.5923,
+    "gapMm": 1.185
+   },
+   {
+    "column": 767,
+    "mouthPx": 1,
+    "restXmm": -10.27,
+    "pxMm": 0.5922,
+    "gapMm": 0.592
+   },
+   {
+    "column": 768,
+    "mouthPx": 1,
+    "restXmm": -10.27,
+    "pxMm": 0.5921,
+    "gapMm": 0.592
+   },
+   {
+    "column": 769,
+    "mouthPx": 2,
+    "restXmm": -8.33,
+    "pxMm": 0.5917,
+    "gapMm": 1.183
+   },
+   {
+    "column": 770,
+    "mouthPx": 2,
+    "restXmm": -8.33,
+    "pxMm": 0.5916,
+    "gapMm": 1.183
+   },
+   {
+    "column": 771,
+    "mouthPx": 2,
+    "restXmm": -8.33,
+    "pxMm": 0.5915,
+    "gapMm": 1.183
+   },
+   {
+    "column": 772,
+    "mouthPx": 2,
+    "restXmm": -8.33,
+    "pxMm": 0.5913,
+    "gapMm": 1.183
+   },
+   {
+    "column": 773,
+    "mouthPx": 2,
+    "restXmm": -10.27,
+    "pxMm": 0.5913,
+    "gapMm": 1.183
+   },
+   {
+    "column": 774,
+    "mouthPx": 2,
+    "restXmm": -4.0,
+    "pxMm": 0.5909,
+    "gapMm": 1.182
+   },
+   {
+    "column": 775,
+    "mouthPx": 2,
+    "restXmm": -4.0,
+    "pxMm": 0.5908,
+    "gapMm": 1.182
+   },
+   {
+    "column": 776,
+    "mouthPx": 2,
+    "restXmm": -1.17,
+    "pxMm": 0.5907,
+    "gapMm": 1.181
+   },
+   {
+    "column": 777,
+    "mouthPx": 2,
+    "restXmm": -1.17,
+    "pxMm": 0.5906,
+    "gapMm": 1.181
+   },
+   {
+    "column": 778,
+    "mouthPx": 2,
+    "restXmm": 1.27,
+    "pxMm": 0.5904,
+    "gapMm": 1.181
+   },
+   {
+    "column": 779,
+    "mouthPx": 2,
+    "restXmm": -1.17,
+    "pxMm": 0.5903,
+    "gapMm": 1.181
+   },
+   {
+    "column": 780,
+    "mouthPx": 1,
+    "restXmm": -1.17,
+    "pxMm": 0.5902,
+    "gapMm": 0.59
+   },
+   {
+    "column": 781,
+    "mouthPx": 1,
+    "restXmm": 1.27,
+    "pxMm": 0.5901,
+    "gapMm": 0.59
+   },
+   {
+    "column": 782,
+    "mouthPx": 1,
+    "restXmm": 1.27,
+    "pxMm": 0.59,
+    "gapMm": 0.59
+   },
+   {
+    "column": 783,
+    "mouthPx": 1,
+    "restXmm": 1.27,
+    "pxMm": 0.5898,
+    "gapMm": 0.59
+   },
+   {
+    "column": 784,
+    "mouthPx": 1,
+    "restXmm": 1.27,
+    "pxMm": 0.5897,
+    "gapMm": 0.59
+   },
+   {
+    "column": 785,
+    "mouthPx": 1,
+    "restXmm": 1.27,
+    "pxMm": 0.5896,
+    "gapMm": 0.59
+   },
+   {
+    "column": 787,
+    "mouthPx": 1,
+    "restXmm": 1.27,
+    "pxMm": 0.5894,
+    "gapMm": 0.589
+   },
+   {
+    "column": 788,
+    "mouthPx": 1,
+    "restXmm": 1.27,
+    "pxMm": 0.5893,
+    "gapMm": 0.589
+   },
+   {
+    "column": 789,
+    "mouthPx": 1,
+    "restXmm": 1.27,
+    "pxMm": 0.5891,
+    "gapMm": 0.589
+   },
+   {
+    "column": 790,
+    "mouthPx": 1,
+    "restXmm": 1.27,
+    "pxMm": 0.589,
+    "gapMm": 0.589
+   },
+   {
+    "column": 791,
+    "mouthPx": 1,
+    "restXmm": 1.27,
+    "pxMm": 0.5889,
+    "gapMm": 0.589
+   },
+   {
+    "column": 792,
+    "mouthPx": 2,
+    "restXmm": 1.27,
+    "pxMm": 0.5888,
+    "gapMm": 1.178
+   },
+   {
+    "column": 793,
+    "mouthPx": 2,
+    "restXmm": 1.27,
+    "pxMm": 0.5887,
+    "gapMm": 1.177
+   },
+   {
+    "column": 794,
+    "mouthPx": 2,
+    "restXmm": 1.27,
+    "pxMm": 0.5886,
+    "gapMm": 1.177
+   },
+   {
+    "column": 795,
+    "mouthPx": 2,
+    "restXmm": 1.27,
+    "pxMm": 0.5884,
+    "gapMm": 1.177
+   },
+   {
+    "column": 796,
+    "mouthPx": 2,
+    "restXmm": 1.27,
+    "pxMm": 0.5883,
+    "gapMm": 1.177
+   },
+   {
+    "column": 797,
+    "mouthPx": 3,
+    "restXmm": 6.23,
+    "pxMm": 0.5885,
+    "gapMm": 1.765
+   },
+   {
+    "column": 798,
+    "mouthPx": 3,
+    "restXmm": 6.23,
+    "pxMm": 0.5884,
+    "gapMm": 1.765
+   },
+   {
+    "column": 799,
+    "mouthPx": 3,
+    "restXmm": 6.23,
+    "pxMm": 0.5884,
+    "gapMm": 1.765
+   },
+   {
+    "column": 800,
+    "mouthPx": 3,
+    "restXmm": 6.23,
+    "pxMm": 0.5883,
+    "gapMm": 1.765
+   },
+   {
+    "column": 801,
+    "mouthPx": 2,
+    "restXmm": 11.53,
+    "pxMm": 0.5881,
+    "gapMm": 1.176
+   },
+   {
+    "column": 802,
+    "mouthPx": 3,
+    "restXmm": 11.53,
+    "pxMm": 0.5881,
+    "gapMm": 1.764
+   },
+   {
+    "column": 803,
+    "mouthPx": 3,
+    "restXmm": 11.53,
+    "pxMm": 0.588,
+    "gapMm": 1.764
+   },
+   {
+    "column": 804,
+    "mouthPx": 3,
+    "restXmm": 6.23,
+    "pxMm": 0.5882,
+    "gapMm": 1.765
+   },
+   {
+    "column": 805,
+    "mouthPx": 3,
+    "restXmm": 10.53,
+    "pxMm": 0.5881,
+    "gapMm": 1.764
+   },
+   {
+    "column": 806,
+    "mouthPx": 2,
+    "restXmm": 11.53,
+    "pxMm": 0.5881,
+    "gapMm": 1.176
+   },
+   {
+    "column": 807,
+    "mouthPx": 2,
+    "restXmm": 11.53,
+    "pxMm": 0.588,
+    "gapMm": 1.176
+   },
+   {
+    "column": 808,
+    "mouthPx": 2,
+    "restXmm": 11.53,
+    "pxMm": 0.588,
+    "gapMm": 1.176
+   },
+   {
+    "column": 809,
+    "mouthPx": 3,
+    "restXmm": 11.53,
+    "pxMm": 0.588,
+    "gapMm": 1.764
+   },
+   {
+    "column": 810,
+    "mouthPx": 3,
+    "restXmm": 11.53,
+    "pxMm": 0.5879,
+    "gapMm": 1.764
+   },
+   {
+    "column": 811,
+    "mouthPx": 2,
+    "restXmm": 11.53,
+    "pxMm": 0.588,
+    "gapMm": 1.176
+   },
+   {
+    "column": 812,
+    "mouthPx": 2,
+    "restXmm": 11.53,
+    "pxMm": 0.588,
+    "gapMm": 1.176
+   },
+   {
+    "column": 813,
+    "mouthPx": 2,
+    "restXmm": 11.53,
+    "pxMm": 0.588,
+    "gapMm": 1.176
+   },
+   {
+    "column": 814,
+    "mouthPx": 2,
+    "restXmm": 11.53,
+    "pxMm": 0.5879,
+    "gapMm": 1.176
+   },
+   {
+    "column": 815,
+    "mouthPx": 2,
+    "restXmm": 11.53,
+    "pxMm": 0.5879,
+    "gapMm": 1.176
+   },
+   {
+    "column": 816,
+    "mouthPx": 1,
+    "restXmm": 11.53,
+    "pxMm": 0.588,
+    "gapMm": 0.588
+   },
+   {
+    "column": 817,
+    "mouthPx": 2,
+    "restXmm": 11.53,
+    "pxMm": 0.588,
+    "gapMm": 1.176
+   },
+   {
+    "column": 818,
+    "mouthPx": 2,
+    "restXmm": 11.53,
+    "pxMm": 0.5879,
+    "gapMm": 1.176
+   },
+   {
+    "column": 819,
+    "mouthPx": 2,
+    "restXmm": 15.73,
+    "pxMm": 0.5879,
+    "gapMm": 1.176
+   },
+   {
+    "column": 820,
+    "mouthPx": 1,
+    "restXmm": 16.87,
+    "pxMm": 0.588,
+    "gapMm": 0.588
+   },
+   {
+    "column": 821,
+    "mouthPx": 1,
+    "restXmm": 17.07,
+    "pxMm": 0.588,
+    "gapMm": 0.588
+   },
+   {
+    "column": 822,
+    "mouthPx": 1,
+    "restXmm": 17.07,
+    "pxMm": 0.588,
+    "gapMm": 0.588
+   },
+   {
+    "column": 824,
+    "mouthPx": 1,
+    "restXmm": 16.87,
+    "pxMm": 0.5882,
+    "gapMm": 0.588
+   },
+   {
+    "column": 825,
+    "mouthPx": 1,
+    "restXmm": 16.87,
+    "pxMm": 0.5882,
+    "gapMm": 0.588
+   }
+  ]
+ },
+ "seedRow": 271,
+ "seedAtRestMm": [
+  3.0,
+  -99.68,
+  34.57
+ ],
+ "rowsTaken": 158,
+ "ofThemTwinsTakenWithARow": 0,
+ "rowsTakenRestMmFromTo": {
+  "x": [
+   -29.0,
+   29.9
+  ],
+  "y": [
+   -99.9,
+   -88.5
+  ],
+  "z": [
+   17.6,
+   35.0
+  ]
+ },
+ "rowsWithAStep": 83,
+ "rowsWritten": {
+  "mouthSmileLeft": 83,
+  "mouthSmileRight": 83
+ },
+ "rowsAShapeDidNotHoldAndSoNotWritten": {
+  "mouthSmileLeft": 0,
+  "mouthSmileRight": 0
+ },
+ "largestStepAskedMm": 2.265,
+ "largestStepGotMmWithBothShapesAt074": 2.265,
+ "rowsWhoseStepGotIsNotTheStepAskedWithin001Mm": 0,
+ "largestShortfallMm": 0.0,
+ "rowsMovedWithBothShapesAt074": 83,
+ "rowsMovedThatAreNotTaken": 0,
+ "trianglesThatHoldAWrittenRow": 185,
+ "largestTurnOfATrianglesFaceDeg": 77.4,
+ "smallestRatioOfATrianglesArea": 0.583,
+ "topRowsEvery8th": [
+  {
+   "row": 2804,
+   "restXmm": -29.0,
+   "restYmm": -92.0,
+   "stepUpMm": 0.0
+  },
+  {
+   "row": 6485,
+   "restXmm": -27.5,
+   "restYmm": -91.0,
+   "stepUpMm": 0.0
+  },
+  {
+   "row": 6544,
+   "restXmm": -24.6,
+   "restYmm": -90.2,
+   "stepUpMm": 0.0
+  },
+  {
+   "row": 6652,
+   "restXmm": -21.7,
+   "restYmm": -91.2,
+   "stepUpMm": 0.0
+  },
+  {
+   "row": 6639,
+   "restXmm": -19.3,
+   "restYmm": -90.1,
+   "stepUpMm": 0.0
+  },
+  {
+   "row": 6508,
+   "restXmm": -17.0,
+   "restYmm": -89.6,
+   "stepUpMm": 0.5
+  },
+  {
+   "row": 2796,
+   "restXmm": -13.3,
+   "restYmm": -91.2,
+   "stepUpMm": 1.41
+  },
+  {
+   "row": 3165,
+   "restXmm": -3.6,
+   "restYmm": -89.6,
+   "stepUpMm": 1.68
+  },
+  {
+   "row": 2778,
+   "restXmm": 6.8,
+   "restYmm": -90.3,
+   "stepUpMm": 2.26
+  },
+  {
+   "row": 2776,
+   "restXmm": 15.1,
+   "restYmm": -89.3,
+   "stepUpMm": 1.86
+  },
+  {
+   "row": 6533,
+   "restXmm": 18.0,
+   "restYmm": -89.4,
+   "stepUpMm": 1.5
+  },
+  {
+   "row": 6515,
+   "restXmm": 20.1,
+   "restYmm": -91.7,
+   "stepUpMm": 0.63
+  },
+  {
+   "row": 6584,
+   "restXmm": 22.4,
+   "restYmm": -89.2,
+   "stepUpMm": 0.0
+  },
+  {
+   "row": 555,
+   "restXmm": 24.9,
+   "restYmm": -89.4,
+   "stepUpMm": 0.0
+  },
+  {
+   "row": 6510,
+   "restXmm": 29.6,
+   "restYmm": -89.7,
+   "stepUpMm": 0.0
+  }
+ ],
+ "checkout": {
+  "commit": "fd8c93ef28423c7aeb82c6ccd72b65eb8cbb0388",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

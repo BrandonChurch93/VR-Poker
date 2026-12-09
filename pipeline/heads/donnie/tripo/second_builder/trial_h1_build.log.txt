@@ -1,0 +1,8 @@
+gaps 72 not read 0 rest x [-41.27, 26.03] greatest mm 1.185 median 0.6014999999999999 | seed 1200 [0.47, -97.58, 34.68] rows taken 416 twins 0 {'x': [-30.0, 29.9], 'y': [-99.9, -89.0], 'z': [14.6, 35.0]} | with a step 247 written {'mouthSmileLeft': 247, 'mouthSmileRight': 247} not held {'mouthSmileLeft': 0, 'mouthSmileRight': 0} largest asked 1.685 got 1.685 off 0 shortfall 0.0 | triangles 435 turn deg 16.2 area ratio 0.834 | out 870f5785 9909776 in ecafd11e 9909776
+gaps 66 not read 0 rest x [-14.07, 17.07] greatest mm 1.765 median 1.176 | seed 271 [3.0, -99.68, 34.57] rows taken 158 twins 0 {'x': [-29.0, 29.9], 'y': [-99.9, -88.5], 'z': [17.6, 35.0]} | with a step 83 written {'mouthSmileLeft': 83, 'mouthSmileRight': 83} not held {'mouthSmileLeft': 0, 'mouthSmileRight': 0} largest asked 2.265 got 2.265 off 0 shortfall 0.0 | triangles 185 turn deg 77.4 area ratio 0.583 | out f9f411bd 3550244 in 0ede6f9a 3550244
+h1 raw f9f411bd fitted 705bee87 3489212 B; join tree differ 0 skip-worktree 5333
+h1 raw 870f5785 fitted 0d56f656 7733136 B; join tree differ 0 skip-worktree 5333
+stills exit 0
+h1F.film.laugh.front exit 0 4:21:44 AM
+h1F.rough.laugh.front exit 0 4:21:59 AM
+done 4:21:59 AM
