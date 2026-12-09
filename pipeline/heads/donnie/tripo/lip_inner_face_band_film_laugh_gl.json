@@ -2,15 +2,15 @@
  "tool": "pipeline/heads/donnie/tripo/lip_inner_face_band.py",
  "trace": {
   "file": "tr.film.laugh.json",
-  "sha256": "4a3c95403ed0ec0a5f43a891fc78a8d881ab997e68af017abe9e6d4f9ccf0419"
+  "sha256": "da9cbb6dc2aba86a489fae1ac2cb4dc2cc56ed46d8e96239a14be54a438a2295"
  },
  "still": {
   "file": "film.laugh.png",
-  "sha256": "928e3de64afb6329ff8476b414d6da4cee9b71ce59d6a15b76802f7fbc63be61"
+  "sha256": "1479d6d7900a812fcbc6a2d7a116cde93b520df0d987501195b2bd7f7f77e867"
  },
  "head": {
   "file": "donnie-head.film.glb",
-  "sha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
   "tier": "film"
  },
  "tier": "film",
@@ -209,55 +209,48 @@
  "columnsOverTheUpperTeeth": 115,
  "columnsWhoseRunLeavesTheBoxBeforeTheSkinNotCounted": 0,
  "columnsWithABand": 14,
- "bandPx": 17,
+ "bandPx": 14,
  "bandPxByKind": {
-  "the head's own lining": 17
+  "the head's own lining": 14
  },
- "bandPxOfTheHeadFilesOwn": 17,
+ "bandPxOfTheHeadFilesOwn": 14,
  "columnsWithTheHeadFilesOwnInTheBand": 14,
  "heightPx": {
   "middle": 0,
-  "most": 3,
+  "most": 1,
   "columnsByHeight": {
    "0": 101,
-   "1": 12,
-   "2": 1,
-   "3": 1
+   "1": 14
   }
  },
  "heightPxOfTheHeadFilesOwn": {
   "middle": 0,
-  "most": 3,
+  "most": 1,
   "columnsByHeight": {
    "0": 101,
-   "1": 12,
-   "2": 1,
-   "3": 1
+   "1": 14
   }
  },
  "headsRowsWithTheMostPx": {
-  "19795": 4,
-  "19823": 3,
+  "19795": 6,
+  "19821": 4,
   "19765": 3,
-  "24168": 3,
-  "19821": 2,
-  "22176": 1,
-  "19794": 1
+  "19841": 1
  },
  "meanColourByKind": {
   "the head's own lining": [
-   117.8,
-   62.0,
-   41.5
+   114.3,
+   51.1,
+   34.4
   ]
  },
  "meanLumByKind": {
-  "the head's own lining": 72.4
+  "the head's own lining": 63.4
  },
  "bandsBox": [
-  746,
-  523,
-  861,
-  528
+  843,
+  531,
+  858,
+  532
  ]
 }
