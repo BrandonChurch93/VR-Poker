@@ -1,0 +1,78 @@
+{
+ "what": "The lit strip under the upper lip's dark underside at the far frame (lead's B3486, B3504 (3): the red strip in the film row of the sheet is the head's own; a row red first, before a mend): the engine's night, seed 2, tick 3,998, from the seat's eye at 13.3 degrees, 1280 by 720, as far_frame.sh draws it lit and with lip_crest_paint.py's flat colours by part.",
+ "commit": "b7aa349f8afbc4922366e6a616e4575dad09ca7f",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "theGamesCommitTheStillsWereDrawnOn": "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+ "pair": {
+  "film": {
+   "blob": "9a42574320bb29b28731a0e3b805aec720f54071",
+   "bytes": 9990576
+  },
+  "rough": {
+   "blob": "8a8b419f0b25f33722ccd21276984643abbab22b",
+   "bytes": 3540812
+  }
+ },
+ "reads": {
+  "litLum": 45,
+  "darkLum": 40,
+  "upMostPx": 40,
+  "leftPx": 80,
+  "underMostPx": 12,
+  "runMostPx": 6,
+  "barPx": 0,
+  "fovDeg": 13.3,
+  "seed": 2,
+  "tick": 3998,
+  "line": "D5.08"
+ },
+ "theCopy": "0 px: STATED (the lead's reading of the sheet, B3486), not read here",
+ "film": {
+  "theStripsPxOfTheHeadsOwn": 125,
+  "columnsThatHoldIt": 73,
+  "fromXToX": [
+   525,
+   685
+  ],
+  "pxByPart": {
+   "theHeadsSkinBeforeTheLine": 76,
+   "mixed": 19,
+   "theHeadsSkinBehindTheLips": 30,
+   "gums": 30
+  },
+  "columnsLeftOutForARunTallerThanRunMostPx": 23,
+  "columnsRead": 179
+ },
+ "rough": {
+  "theStripsPxOfTheHeadsOwn": 27,
+  "columnsThatHoldIt": 25,
+  "fromXToX": [
+   575,
+   673
+  ],
+  "pxByPart": {
+   "theHeadsSkinBehindTheLips": 25,
+   "gums": 28,
+   "theHeadsSkinBeforeTheLine": 1,
+   "mixed": 1
+  },
+  "columnsLeftOutForARunTallerThanRunMostPx": 25,
+  "columnsRead": 165
+ },
+ "picture": {
+  "file": "lip_rim_row.b7aa349f.s.jpg",
+  "px": [
+   940,
+   1304
+  ],
+  "jpegQuality": 90,
+  "rows": "film as drawn, film with the strip's px marked, rough as drawn, rough with the strip's px marked; the still's own px, five times"
+ },
+ "bar": "0 px on each tier",
+ "met": false,
+ "notMet": [
+  "film: 125 px of the head's own stand lit under the upper lip's dark underside in 73 columns (x 525 to 685) against 0",
+  "rough: 27 px of the head's own stand lit under the upper lip's dark underside in 25 columns (x 575 to 673) against 0"
+ ]
+}

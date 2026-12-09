@@ -341,6 +341,24 @@ const shadowShapeWritesNothing = (root: THREE.Object3D, tier: string, label: str
   expect(shape.receiveShadow, `${label}: the shadow shape takes no shadow`).toBe(false);
 };
 
+/**
+ * The flare's pieces in one shape (the trial of one shape for the flare, 1d7c6b801): they were sprites, which were
+ * never in this list (a sprite is no mesh); as one shape they are a mesh with a material of the shop's own, lit by
+ * nothing. It is not in the list, as before; what it is, is held here wherever the list is read.
+ */
+const FLARE_PIECES_NAME = "shop.flare.pieces";
+const flarePiecesAreLitByNothing = (root: THREE.Object3D, label: string): void => {
+  const shape = root.getObjectByName(FLARE_PIECES_NAME) as THREE.Mesh | undefined;
+  if (!shape) return; // no flare made in this draw
+  const m = shape.material as THREE.ShaderMaterial;
+  expect(Array.isArray(shape.material), `${label}: one material`).toBe(false);
+  expect(m.isShaderMaterial, `${label}: the flare's pieces have the shop's own material`).toBe(true);
+  expect(m.lights, `${label}: the flare's pieces take no light`).toBe(false);
+  expect(m.fog, `${label}: the flare's pieces take no fog`).toBe(false);
+  expect(m.depthWrite, `${label}: the flare's pieces write no depth`).toBe(false);
+  expect(shape.castShadow || shape.receiveShadow, `${label}: the flare's pieces cast and take no shadow`).toBe(false);
+};
+
 const snapshotMaterials = (root: THREE.Object3D): MaterialResponseEntry[] => {
   const entries: MaterialResponseEntry[] = [];
   let meshIdx = 0;
@@ -350,6 +368,7 @@ const snapshotMaterials = (root: THREE.Object3D): MaterialResponseEntry[] => {
     // The shop's one shadow shape (the lead's B803) is no lit material: it writes no colour and no depth in the
     // frame, which the test holds where it reads these (`shadowShapeWritesNothing`); it is not in this list.
     if (mesh.name === SHADOW_SHAPE_NAME) return;
+    if (mesh.name === FLARE_PIECES_NAME) return;
     const meshPath = `${mesh.parent?.name ?? "root"}/${mesh.name || `mesh#${meshIdx}`}`;
     meshIdx += 1;
     const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
@@ -885,6 +904,7 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
           const materials = seen.map((e) => (e === cards[0] ? { ...e, emissiveIntensity: 0 } : e));
           expect(materials.length).toBeGreaterThan(20);
           shadowShapeWritesNothing(stage.scene, tier, `cycle ${cycle} (${tier}) lamp=${lampLevel}`);
+          flarePiecesAreLitByNothing(stage.scene, `cycle ${cycle} (${tier}) lamp=${lampLevel}`);
 
           // Strict PBR + ?lamp=0 emissive discipline on every mesh material
           for (const entry of materials) {

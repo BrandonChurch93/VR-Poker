@@ -1,0 +1,171 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/sound.headcut.test.ts (7 tests | 3 failed) 2653ms
+     ✓ the table names the row, its take, its file, the take's bytes as they stand on disk, the cut's two numbers and the lead's ruling 4ms
+     ✓ the cut, on a take made by arithmetic: the take's samples from 0.2150 s to its end as they were, a straight rise over the first 0.002 s, and nothing else 20ms
+     ✓ MEASURED on the take: as bought its sound starts 0.22 s in and it holds two sounding parts; cut, its sound starts 0.005 s in and it holds one; the kit's check of length fails the bare cut and passes the cut with silence after its tail 179ms
+     × the ship step ships a cut that passes the kit's checks as the row's piece; its entry and its lines say it is a head cut, its two numbers and the ruling; the take's file is not changed 596ms
+     × a cut that fails a check of the kit ships nothing (B4321 (2)): the bare cut of 0.265 s fails the check of length, and the why says so with its print 563ms
+     × a kept file of other bytes than the take the ruling was made on is not cut and ships nothing 702ms
+     ✓ with no row of the table for it, a take ships whole as before: the table is the one way a head is cut  580ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.headcut.test.ts > the take of table.fingertap ships as a head cut (B4321) > the ship step ships a cut that passes the kit's checks as the row's piece; its entry and its lines say it is a head cut, its two numbers and the ruling; the take's file is not changed
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ tests/sound.headcut.test.ts:145:27
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/sound.headcut.test.ts > the take of table.fingertap ships as a head cut (B4321) > a cut that fails a check of the kit ships nothing (B4321 (2)): the bare cut of 0.265 s fails the check of length, and the why says so with its print
+AssertionError: expected [ { id: 'table.fingertap', …(11) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "files": {
++       "mp3": {
++         "bytes": 12692,
++         "channels": 2,
++         "file": "public/audio/mp3/sfx/table.fingertap.mp3",
++         "peakDb": -8.9,
++         "rate": 48000,
++         "readBack": {
++           "lines": [
++             "PASS: the shipped file decodes: 23040 samples at 48000 Hz",
++             "PASS: the shipped file's length: 0.480 s on disk against 0.480 s of its source (off by 0.000 s; allowed 0.03 s)",
++             "PASS: the shipped file sounds where its source does: the loudest sample on disk is -9.1 dB against -8.7 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)",
++           ],
++           "pass": true,
++         },
++         "seconds": 0.48,
++         "sha256": "6d927d2b8bf21d2a",
++       },
++       "opus": {
++         "bytes": 8561,
++         "channels": 2,
++         "file": "public/audio/opus/sfx/table.fingertap.ogg",
++         "peakDb": -8.7,
++         "rate": 48000,
++         "readBack": {
++           "lines": [
++             "PASS: the shipped file decodes: 23040 samples at 48000 Hz",
++             "PASS: the shipped file's length: 0.480 s on disk against 0.480 s of its source (off by 0.000 s; allowed 0.03 s)",
++             "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.8 dB against -8.7 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)",
++           ],
++           "pass": true,
++         },
++         "seconds": 0.48,
++         "sha256": "b1f07954c8daa2bf",
++       },
++     },
++     "gainDb": 0,
++     "group": "cards",
++     "id": "table.fingertap",
++     "kind": "one",
++     "machineChecks": "passed",
++     "row": "table.fingertap",
++     "seconds": 0.48,
++     "sounding": {
++       "end": 0.34,
++       "start": 0,
++     },
++     "source": "audio/sfx/cuts/table.fingertap.piece1.wav",
++     "take": 1,
++     "take_file": "table.fingertap.take1.wav",
++   },
++ ]
+
+ ❯ tests/sound.headcut.test.ts:177:25
+    175|     const ctx = treeOf("bare", TAKE, BARE);
+    176|     const got = shipSound(ROW, ctx) as Shipped;
+    177|     expect(got.entries).toEqual([]);
+       |                         ^
+    178|     expect(got.notShipped.map((n) => [n.row, n.take])).toEqual([[ID, 1…
+    179|     expect(got.notShipped[0].why).toContain("B4321");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| tests/sound.headcut.test.ts > the take of table.fingertap ships as a head cut (B4321) > a kept file of other bytes than the take the ruling was made on is not cut and ships nothing
+AssertionError: expected [ { id: 'table.fingertap', …(11) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "files": {
++       "mp3": {
++         "bytes": 12692,
++         "channels": 2,
++         "file": "public/audio/mp3/sfx/table.fingertap.mp3",
++         "peakDb": -8.9,
++         "rate": 48000,
++         "readBack": {
++           "lines": [
++             "PASS: the shipped file decodes: 23040 samples at 48000 Hz",
++             "PASS: the shipped file's length: 0.480 s on disk against 0.480 s of its source (off by 0.000 s; allowed 0.03 s)",
++             "PASS: the shipped file sounds where its source does: the loudest sample on disk is -9.1 dB against -8.7 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)",
++           ],
++           "pass": true,
++         },
++         "seconds": 0.48,
++         "sha256": "bfbdb0d2c82433e5",
++       },
++       "opus": {
++         "bytes": 8561,
++         "channels": 2,
++         "file": "public/audio/opus/sfx/table.fingertap.ogg",
++         "peakDb": -8.7,
++         "rate": 48000,
++         "readBack": {
++           "lines": [
++             "PASS: the shipped file decodes: 23040 samples at 48000 Hz",
++             "PASS: the shipped file's length: 0.480 s on disk against 0.480 s of its source (off by 0.000 s; allowed 0.03 s)",
++             "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.8 dB against -8.7 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)",
++           ],
++           "pass": true,
++         },
++         "seconds": 0.48,
++         "sha256": "f8c6966181537c37",
++       },
++     },
++     "gainDb": 0,
++     "group": "cards",
++     "id": "table.fingertap",
++     "kind": "one",
++     "machineChecks": "passed",
++     "row": "table.fingertap",
++     "seconds": 0.48,
++     "sounding": {
++       "end": 0.34,
++       "start": 0,
++     },
++     "source": "audio/sfx/cuts/table.fingertap.piece1.wav",
++     "take": 1,
++     "take_file": "table.fingertap.take1.wav",
++   },
++ ]
+
+ ❯ tests/sound.headcut.test.ts:193:25
+    191|     writeFileSync(join(ctx.sourceDir, FILE), bytes);
+    192|     const got = shipSound(ROW, ctx) as Shipped;
+    193|     expect(got.entries).toEqual([]);
+       |                         ^
+    194|     expect(got.notShipped.map((n) => n.take)).toEqual([1]);
+    195|     expect(got.notShipped[0].why).toContain("other bytes");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  01:23:41
+   Duration  3.80s (transform 745ms, setup 0ms, import 956ms, tests 2.65s, environment 0ms)
+

@@ -1,0 +1,55 @@
+The whole sound set on 04993b43eef337965d1819e1b706534b57bcebc4, Dec 8, 2026, 5:07:43 PM MT on (set-and-tools.sh): set exit 1, tools exit 0, tsc exit 0
+/tmp/look/mend/b3616/tools.log:95: Test Files  21 passed (21)
+/tmp/look/mend/b3616/tools.log:96:      Tests  302 passed (302)
+/tmp/look/mend/b3616/tools.log:98:   Duration  87.11s (transform 2.60s, setup 0ms, import 7.00s, tests 176.16s, environment 2ms)
+/tmp/look/mend/b3616/set.log:4: ❯ |unit| tests/sound.gate.test.ts (9 tests | 1 failed) 912ms
+/tmp/look/mend/b3616/set.log:13:     × the repo's record is this run's table, but for the line that holds the time 15ms
+/tmp/look/mend/b3616/set.log:774: ❯ tests/sound.gate.test.ts:242:145
+/tmp/look/mend/b3616/set.log:785: Test Files  1 failed | 98 passed (99)
+/tmp/look/mend/b3616/set.log:786:      Tests  1 failed | 1303 passed | 1 skipped (1305)
+/tmp/look/mend/b3616/set.log:788:   Duration  582.39s (transform 7.58s, setup 0ms, import 325.91s, tests 1076.24s, environment 9ms)
+
+@@ -16,12 +16,12 @@
+  - Named not shipped by the manifest: `rocket.launch` take 2: take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
+
+  ## 2. Rows that wait, with their planned cost
+
+  - The buy menu's sounds (group `shop`): 0 rows of 44, 0 calls (one call a take, or one event a call for a row of several pieces: Decision B19), 0.0 s. Not bought before Dec 2, 2026, 10:00 AM MT (STATED: the manager's call M7) and only on the lead's written word.
+- - At the measured price, 11.05 credits a second (the ledger): 0 credits. Projection: 25343 + 0 = 25343 of 26400.
++ - At the measured price, 11.05 credits a second (the ledger): 0 credits. Projection: 25334 + 0 = 25334 of 26400.
+- - At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 0 credits. Projection: 25343 + 0 = 25343 of 26400.
++ - At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 0 credits. Projection: 25334 + 0 = 25334 of 26400.
+  - Each row with its calls and its cost at the measured price:
+
+  | Row | Kind | Calls | Seconds in all | Credits at the measured price | At the stated price |
+  | --- | --- | --- | --- | --- | --- |
+
+@@ -67,13 +67,13 @@
+    - `camera.shot.take1.remake.wav`: failed check, one sound, no hole; format pcm_48000; account before 91031; charged by the API's header; the account dropped 0; kept camera.shot.take1.remake.wav; checks passed
+  - Described with fewer than three answers: pour.stream.take1.remake.wav, dice.floor.take1.remake.wav, dice.floor.take2.remake.wav.
+
+  ## 4. The ledger
+
+- - Rows (calls): 832. Credits charged, summed row by row: 25343. The last row's running total: 25343. They agree. Cap: 26400; at or under it.
++ - Rows (calls): 831. Credits charged, summed row by row: 25334. The last row's running total: 25334. They agree. Cap: 26400; at or under it.
+- - Rows that name a kept file: 830. Kept takes that ship and have no ledger row: 0.
++ - Rows that name a kept file: 829. Kept takes that ship and have no ledger row: 0.
+- - Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 4118 of the 25343 spent, in 110 ledger rows.
++ - Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 4109 of the 25334 spent, in 109 ledger rows.
+
+  ## 5. The music lines
+
+  - `CREDITS.md` names 5 of the 5 shipped music files by title. The Credits page of the game is not this folder's and is not measured here: UNKNOWN.
+
+
+ ❯ tests/sound.gate.test.ts:242:145
+    240|   it("the repo's record is this run's table, but for the line that hol…
+    241|     const body = (t: string) => t.split("\n").slice(1).join("\n");
+    242|     expect(body(readFileSync(record, "utf8")), "audio/records/PHASE5-G…
+       |                                                                                                                                                 ^
+    243|   });
+    244| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+

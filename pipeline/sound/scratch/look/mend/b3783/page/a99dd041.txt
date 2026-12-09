@@ -1,0 +1,2 @@
+build exit 0 in 27 s
+vitest exit 1 in 130 s

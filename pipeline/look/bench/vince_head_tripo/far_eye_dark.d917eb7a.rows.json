@@ -1,0 +1,191 @@
+{
+ "what": "the far eye's dark share at his cards (lead's B2502 (4)): Vince at his cards as the page draws him (cards_cells.mjs: hand.deal, seed 2, the page's own clock to the tick, the page's own draw, the lot sheet's lens at 13.3 degrees upright, 1920 px), once with each tier of the pair and once with his file as it came standing where the built head stands (--raw). THE FAR EYE is the ball of which fewer px show in the pair's still. THE BOX is boxHalfPx px each way about the middle of that ball's dark disc as it would show with the head's other parts undrawn (cards_cells.mjs's own reading of the pair's still). THE DARK is the largest joined piece, inside the box, of the px whose luma (0.2126, 0.7152, 0.0722) is under lumaUnder and whose red less blue is under redLessBlueUnder (a shadowed fold of skin is dark too, and red; the disc is not red). The same box and the same reading on the pair's still and on his file's still. THE SHARE is the pair's dark px over his file's.",
+ "bar": {
+  "shareAtLeast": 0.9,
+  "note": "the builder's own first bar, not ruled: the pair's far eye shows at least nine tenths of the dark px his file's far eye shows. The lead may set another."
+ },
+ "beside": "told beside and not bound: the dark's width and height in px on both; cards_cells.mjs's own count of the far ball's dark px and the share of its disc that stands behind other parts of the head; how far the far ball stands turned from the file's rest turn at that tick (his file carries no look: its eye is painted as it stands at rest); the eye shapes on the skin at that tick.",
+ "commit": "d917eb7a87e6cf70ee167c43b913f3c05b2ee18a",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "theHeadsCommitDrawnOn": "06199b4e5f4381e22c0ea5642d7374509c2456ea",
+ "preset": "hand.deal",
+ "seed": 2,
+ "tick": 4980,
+ "uprightDeg": 13.3,
+ "pxOfAStill": 1920,
+ "lens": {
+  "placeM": [
+   0,
+   1.32,
+   0.9
+  ],
+  "aimInHeadM": [
+   0,
+   -0.002,
+   0.03
+  ]
+ },
+ "blinkStandsInIt": false,
+ "mostEyeBlinkOnTheSkin": 0,
+ "hisFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inTheTree": false
+ },
+ "theOldHead": {
+  "heldAt": "public/assets/men/",
+  "public/assets/men/vince-head.film.glb": "4810ec7ffe74ba2adf509117648e8bce085217aa",
+  "public/assets/men/vince-head.rough.glb": "b0ede468a8eff56dc4aca65e168e21c111056300"
+ },
+ "rows": {
+  "film": {
+   "farEye": "his left",
+   "thePairsDark": {
+    "px": 285,
+    "allDarkPxInTheBox": 285,
+    "widePx": 15,
+    "highPx": 31,
+    "middlePx": [
+     1173.9,
+     950.7
+    ],
+    "boxPx": [
+     1021,
+     840,
+     1261,
+     1100
+    ]
+   },
+   "hisFilesDark": {
+    "px": 1959,
+    "allDarkPxInTheBox": 1960,
+    "widePx": 87,
+    "highPx": 67,
+    "middlePx": [
+     1185.4,
+     923.8
+    ],
+    "boxPx": [
+     1021,
+     840,
+     1261,
+     1100
+    ]
+   },
+   "share": 0.145,
+   "bar": 0.9,
+   "met": false,
+   "beside": {
+    "cardsCellsOwnCountOfTheFarBallsDarkPx": 347,
+    "theFarBallsPxAsDrawn": 1172,
+    "theFarDiscsDarkPxWithTheHeadsOtherPartsUndrawn": 5585,
+    "shareOfTheDiscBehindOtherPartsOfTheHead": 0.938,
+    "theFarBallStandsTurnedFromTheFilesRestTurnDeg": {
+     "whole": 23.62,
+     "toHisLeft": -4.11,
+     "down": 23.28
+    },
+    "shapesOnTheSkin": {
+     "eyeLookDownLeft": 0.45,
+     "eyeLookInLeft": 0.1317,
+     "eyeLookDownRight": 0.45,
+     "eyeLookInRight": 0.3287
+    },
+    "hisLook": {
+     "lookAt": "cards",
+     "lookPoint": [
+      -0.499,
+      0.865,
+      0
+     ],
+     "lookSince": 4908,
+     "action": "idle",
+     "cards": "held",
+     "tells": []
+    }
+   },
+   "file": {
+    "path": "/home/user/workspace/VR-Poker/pipeline/heads/vince/tripo/built/vince-head.film.glb",
+    "blob": "02dce9943b354864f1bc4c030d4d304075f59957",
+    "bytes": 9990032
+   }
+  },
+  "rough": {
+   "farEye": "his left",
+   "thePairsDark": {
+    "px": 323,
+    "allDarkPxInTheBox": 346,
+    "widePx": 19,
+    "highPx": 32,
+    "middlePx": [
+     1173.5,
+     951.2
+    ],
+    "boxPx": [
+     1020,
+     840,
+     1260,
+     1100
+    ]
+   },
+   "hisFilesDark": {
+    "px": 1959,
+    "allDarkPxInTheBox": 1960,
+    "widePx": 87,
+    "highPx": 67,
+    "middlePx": [
+     1185.4,
+     923.8
+    ],
+    "boxPx": [
+     1020,
+     840,
+     1260,
+     1100
+    ]
+   },
+   "share": 0.165,
+   "bar": 0.9,
+   "met": false,
+   "beside": {
+    "cardsCellsOwnCountOfTheFarBallsDarkPx": 341,
+    "theFarBallsPxAsDrawn": 1170,
+    "theFarDiscsDarkPxWithTheHeadsOtherPartsUndrawn": 5593,
+    "shareOfTheDiscBehindOtherPartsOfTheHead": 0.939,
+    "theFarBallStandsTurnedFromTheFilesRestTurnDeg": {
+     "whole": 23.62,
+     "toHisLeft": -4.09,
+     "down": 23.28
+    },
+    "shapesOnTheSkin": {
+     "eyeLookDownLeft": 0.45,
+     "eyeLookInLeft": 0.1317,
+     "eyeLookDownRight": 0.45,
+     "eyeLookInRight": 0.3287
+    },
+    "hisLook": {
+     "lookAt": "cards",
+     "lookPoint": [
+      -0.499,
+      0.865,
+      0
+     ],
+     "lookSince": 4908,
+     "action": "idle",
+     "cards": "held",
+     "tells": []
+    }
+   },
+   "file": {
+    "path": "/home/user/workspace/VR-Poker/pipeline/heads/vince/tripo/built/vince-head.rough.glb",
+    "blob": "72bde5e93e9774e32b5ad219ef5def5f6a61df3e",
+    "bytes": 3540212
+   }
+  }
+ },
+ "met": false,
+ "notMet": [
+  "film: his left eye shows 285 dark px (15 wide) against his file's 1959 (87 wide), share 0.145, bar 0.9",
+  "rough: his left eye shows 323 dark px (19 wide) against his file's 1959 (87 wide), share 0.165, bar 0.9"
+ ]
+}

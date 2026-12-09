@@ -1,6 +1,6 @@
 {
-  "rows": 311,
-  "withFile": 551,
+  "rows": 319,
+  "withFile": 559,
   "first": [
     {
       "id": "B5.02",
@@ -2576,6 +2576,19 @@
       ]
     },
     {
+      "id": "D2.r02",
+      "speaker": "Sal",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/D2.r02.ogg",
+        "public/audio/mp3/voice/D2.r02.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -25.7 LUFS with its loudest sample at -6.2 dB. To reach mix.voiceLufs (-19) it would be turned up 6.7 dB; mix.truePeakMaxDb (-1) lets it be turned up 5.2 dB. It plays 1.5 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.74 s long; 3 bursts of 0.92, 0.05, 0.04 s, gaps of 0.18, 0.21 s (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+      ]
+    },
+    {
       "id": "D3.07",
       "speaker": "Vince",
       "spoken": "Anyway.",
@@ -3006,6 +3019,31 @@
       ]
     },
     {
+      "id": "F1.01",
+      "speaker": "Sal",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.01.ogg",
+        "public/audio/mp3/voice/F1.01.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -21.3 LUFS with its loudest sample at -1.3 dB. To reach mix.voiceLufs (-19) it would be turned up 2.3 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.3 dB. It plays 2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.22 s long; 1 burst of 0.80 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+      ]
+    },
+    {
+      "id": "F1.02",
+      "speaker": "Sal",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.02.ogg",
+        "public/audio/mp3/voice/F1.02.mp3"
+      ],
+      "reasons": [
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.64 s long; 1 burst of 1.23 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+      ]
+    },
+    {
       "id": "F1.03",
       "speaker": "Sal",
       "spoken": "",
@@ -3031,6 +3069,55 @@
       "reasons": [
         "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 3.55 s long; 5 bursts of 1.29, 0.17, 0.90, 0.08, 0.04 s, gaps of 0.17, 0.15, 0.15, 0.19 s (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it",
         "near a line of the stop-start check, so heard first among the rows with no word (the lead's mail B622 (3)): its bursts shorter than 0.25 s make 12 in 100 of the voiced time against (d)'s 15 (MEASURED). It stays as the lines read it"
+      ]
+    },
+    {
+      "id": "F1.05",
+      "speaker": "Sal",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.05.ogg",
+        "public/audio/mp3/voice/F1.05.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -21.8 LUFS with its loudest sample at -1.9 dB. To reach mix.voiceLufs (-19) it would be turned up 2.8 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.9 dB. It plays 1.9 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.19 s long; 1 burst of 0.65 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+      ]
+    },
+    {
+      "id": "F1.06",
+      "speaker": "Sal",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.06.ogg",
+        "public/audio/mp3/voice/F1.06.mp3"
+      ],
+      "reasons": [
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.90 s long; 1 burst of 0.51 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+      ]
+    },
+    {
+      "id": "F1.08",
+      "speaker": "Sal",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.08.ogg",
+        "public/audio/mp3/voice/F1.08.mp3"
+      ],
+      "reasons": [
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.12 s long; 1 burst of 0.77 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+      ]
+    },
+    {
+      "id": "F1.16",
+      "speaker": "Sal",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.16.ogg",
+        "public/audio/mp3/voice/F1.16.mp3"
+      ],
+      "reasons": [
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.07 s long; 1 burst of 0.76 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
       ]
     },
     {
@@ -3220,6 +3307,18 @@
       "reasons": [
         "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 5.68 s long; 5 bursts of 0.77, 0.19, 0.82, 1.42, 1.14 s, gaps of 0.16, 0.19, 0.40, 0.17 s (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it",
         "a first take kept whole by its bursts (the lead's mails B612 (3) and B637 (2)): it missed the 0.3 s number of B591 and was measured again with no call by the four lines of B612 (2), which do not name it (MEASURED). Both hearings write only \"ha\" on it (STATED by a tool): no word of its bracket is heard. The tool writes no token for a snort or a cough: UNKNOWN whether it holds one"
+      ]
+    },
+    {
+      "id": "F1.45",
+      "speaker": "Donnie",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.45.ogg",
+        "public/audio/mp3/voice/F1.45.mp3"
+      ],
+      "reasons": [
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.11 s long; 1 burst of 0.78 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
       ]
     },
     {
@@ -3874,5 +3973,25 @@
     }
   ],
   "notMet": [],
-  "heldOut": []
+  "heldOut": [],
+  "outOnTheLeadsWord": [
+    {
+      "id": "F1.17",
+      "speaker": "Vince",
+      "script": "one breath out through the nose",
+      "take": "F1.17.take1.fourth",
+      "by": "the lead's mail B4697 (3), Dec 8, 2026, 11:04 PM MT",
+      "why": "the script asks \"one breath out through the nose\" and the take that shipped is pitched; NOT MET by name",
+      "cut": "audio/voice/cuts/F1.17.wav",
+      "cutOnDisk": true,
+      "inTheList": false,
+      "ear": "audio/trials/b4697/D2.r04.then.F1.17.wav",
+      "earOnDisk": true,
+      "measure": {
+        "sounding": 149,
+        "pitched": 54,
+        "in100": 36.241610738255034
+      }
+    }
+  ]
 }

@@ -1,0 +1,12 @@
+#!/bin/sh
+# B4131 (2): the kept takes' wavs moved aside for one run of tests/sound.joinrule, then put back.
+cd /home/user/workspace/VR-Poker || exit 1
+D=/tmp/look/mend/b4117; A=out/work/sound/b4117/aside
+node -e 'import("./pipeline/sound/joinrule.mjs").then((m)=>console.log(m.sceneTakes().map((t)=>`audio/voice/source/${t.stem}.wav`).join("\n")))' > $D/takes.list
+sha256sum $(cat $D/takes.list) > $D/takes.sha.before
+for f in $(cat $D/takes.list); do mv "$f" "$A/$(basename $f)"; done
+VRPOKER_AGENT=sound_owner_ninth NO_COLOR=1 npx vitest run --project unit tests/sound.joinrule.test.ts > $D/sound.joinrule.allaside.red.log 2>&1; echo $? > $D/sound.joinrule.allaside.red.exit
+for f in $(cat $D/takes.list); do mv "$A/$(basename $f)" "$f"; done
+sha256sum $(cat $D/takes.list) > $D/takes.sha.after
+VRPOKER_AGENT=sound_owner_ninth NO_COLOR=1 npx vitest run --project unit tests/sound.joinrule.test.ts > $D/sound.joinrule.green.log 2>&1; echo $? > $D/sound.joinrule.green.exit
+touch $D/red2.done

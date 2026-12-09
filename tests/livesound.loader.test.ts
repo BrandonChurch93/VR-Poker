@@ -107,7 +107,12 @@ describe("the order of loading", () => {
     const at = (name: string) => short.indexOf(name);
     // Since the lead's B2484 (2) the cards, which a line of the code plays, go ahead of the first night's lines.
     expect(at("sfx/bed.room_tone.1")).toBeLessThan(at("sfx/cards.deal.1"));
-    expect(at("sfx/cards.deal.5")).toBeLessThan(at("voice/A1.01"));
+    // THE OLD ORDER (until the lead's B2946 (2), landed by B3032): the cards' five files ahead of A1.01,
+    //   expect(at("sfx/cards.deal.5")).toBeLessThan(at("voice/A1.01"))
+    // THE NEW ORDER: A1.01 is a line of the night's opening (E1.01, E3.*, A1.*), which is the button's share
+    // with the beds and goes ahead of the played sounds; the cards still go ahead of every other line.
+    expect(at("voice/A1.01")).toBeLessThan(at("sfx/cards.deal.1"));
+    expect(at("sfx/cards.deal.5")).toBeLessThan(at("voice/D2.01"));
     expect(at("voice/A1.01")).toBeLessThan(at("voice/D2.01"));
     expect(at("voice/D2.01")).toBeLessThan(at("sfx/menu.pick.1"));
   });
@@ -118,13 +123,18 @@ describe("the order of loading", () => {
     loader.begin();
     await loader.idle();
     const short = site.asked.map((u) => u.replace("audio/opus/", "").replace(/\.ogg$/, ""));
+    // THE OLD ORDER (until the lead's B2946 (2), landed by B3032): the bed, the played sounds (cards.deal 1
+    // to 5, beads.click 1 to 4, street.car_pass 1 and 2), then "voice/A1.01", then the sounds nothing plays.
+    // THE NEW ORDER: "voice/A1.01", a line of the night's opening, stands right after the bed and ahead of
+    // the played sounds; nothing else moved.
     expect(short.slice(2)).toEqual([
       "sfx/bed.room_tone.1",
+      // A line of the night's opening (E1.01, E3.*, A1.*): the button's share, with the beds.
+      "voice/A1.01",
       // Played by a line of the code, of rank 2 and then of rank 3.
       ...[1, 2, 3, 4, 5].map((n) => `sfx/cards.deal.${n}`),
       ...[1, 2, 3, 4].map((n) => `sfx/beads.click.${n}`),
       ...[1, 2].map((n) => `sfx/street.car_pass.${n}`),
-      "voice/A1.01",
       // Nothing plays them yet (src/sound/plan.json): they keep their place after the first night's lines.
       ...[1, 2, 3].map((n) => `sfx/glass.clink.${n}`),
       ...[1, 2].map((n) => `sfx/catch.palm.${n}`),
@@ -144,7 +154,7 @@ describe("the order of loading", () => {
     const rows = (JSON.parse(readFileSync("sound/sounds.json", "utf8")) as { sounds: { id: string; group: string; order: number }[] }).sounds;
     const planned = new Set((JSON.parse(readFileSync("src/sound/plan.json", "utf8")) as { entries: { id: string }[] }).entries.map((e) => e.id));
     const own = rows.filter((r) => r.group !== "shop" && r.order >= 2);
-    expect(own.length).toBe(82);
+    expect(own.length).toBe(83); // 82 until the lead's B4285 (3), Dec 8, 2026: the row table.fingertap
     const played = own.filter((r) => !planned.has(r.id)).map((r) => r.id);
     expect(played.length).toBeGreaterThan(0);
     for (const id of played) expect(PLAYED_AHEAD, id).toContain(id);
@@ -160,7 +170,7 @@ describe("the order of loading", () => {
       expect(loadRank(id, "sound").ahead, id).toBe(true);
     }
   });
-  it("asks for every file of a played sound of rank 2 or 3 before the first line: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 137,143 ms after the first file (the lead's B2484 (2))", async () => {
+  it("asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 177,143 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2))", async () => {
     // The list as it ships (public/audio/manifest.json), with made bytes of each file's own length.
     const text = readFileSync("public/audio/manifest.json", "utf8");
     const list = JSON.parse(text) as { sets: { first: { probe: string } }; items: Record<string, { kind: string; pieces: { file: string; seconds: number }[] }> };
@@ -203,19 +213,43 @@ describe("the order of loading", () => {
     expect(order.length).toBe(inQueue);
     const ahead = PLAYED_AHEAD.flatMap((id) => list.items[id].pieces.map((p) => p.file));
     const beds = Object.entries(list.items).filter(([id, item]) => loadRank(id, item.kind).rank === 0).flatMap(([, item]) => item.pieces).length;
-    expect([beds, ahead.length]).toEqual([8, 44]);
+    // 44 until the table played money.drop (four files; src/scenes/table/moneydrop.ts, the lead's B3724 (3)).
+    // 49 since the lead's B4285 (3), Dec 8, 2026: the join's 48 and the one file of table.fingertap.
+    expect([beds, ahead.length]).toEqual([8, 49]);
     const place = (file: string) => order.indexOf(file) + 1;
     const last = ahead.reduce((a, b) => (place(a) > place(b) ? a : b));
     // The time of the last of them, from the first file's asking, at 0.35 files a second from the first file
     // on. Before the mend: 1,702,857 ms (its place was 600 of 906).
-    expect(Math.round(askedMs.get(last) as number)).toBe(137143);
-    expect(place(last)).toBe(52);
-    expect(place(order.find((f) => f.startsWith("voice/")) as string)).toBe(53);
+    // THE OLD ORDER (until the lead's B2946 (2), landed by B3032): the 8 beds, the 44 played files, then
+    // the first line: the last played file was the 52nd, asked for 137,143 ms after the first file, and
+    // the first line the 53rd.
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(137143); expect(place(last)).toBe(52);
+    //   expect(place(order.find((f) => f.startsWith("voice/")) as string)).toBe(53);
+    // THE NEW ORDER: the 8 beds, the nine lines of the night's opening on this list (E1.01, three of E3,
+    // five of A1), the 44 played files, then every other line: the last played file is the 61st, nine
+    // files and 25,714 ms later than it was, and the first line is the 9th file.
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(162857); expect(place(last)).toBe(61);
+    //   and the first line that is not of the opening was the 62nd.
+    // WITH money.drop PLAYED (four files more ahead of the lines): the last played file is the 65th, asked
+    // for 174,286 ms after the first file, 11,429 ms later; every line but the nine waits those four files.
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(174286); expect(place(last)).toBe(65);
+    //   and the first line that is not of the opening was the 66th.
+    // SINCE THE TAP (the lead's B4285 (3), Dec 8, 2026): one played file more, table.fingertap's, so the last
+    // played file is the 66th, asked for 177,143 ms after the first file, 2,857 ms later.
+    expect(Math.round(askedMs.get(last) as number)).toBe(177143);
+    expect(place(last)).toBe(66);
+    const opening = order.slice(beds, beds + 9);
+    expect(opening.every((f) => /^voice\/(E1\.01|E3\.\d+|A1\.\d+)$/.test(f)), opening.join(" ")).toBe(true);
+    expect(place(order.find((f) => f.startsWith("voice/")) as string)).toBe(9);
+    // The first line that is not of the opening comes after the last played file.
+    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(67);
     // What the street's builder measured on the page in the sandbox (his Report 12): 239 audio requests by
     // the seat, 79 s after the page was opened, and 16 to 24 files a minute after it; his four files were
-    // asked for 996 to 1,009 s after the page was opened. Here they are the 44th to the 47th file, and every
-    // played sound's file is inside the 239, the list and the probe counted with them.
-    expect(["sfx/street.car_pass.1", "sfx/street.car_pass.2", "sfx/street.horn_far", "sfx/street.siren_pass"].map(place)).toEqual([44, 45, 46, 47]);
+    // asked for 996 to 1,009 s after the page was opened. Here they are the 57th to the 60th file (the 44th
+    // to the 47th before the nine lines of the opening went ahead of them, the lead's B2946 (2); the 53rd to
+    // the 56th before money.drop's four files went ahead of them), and every played sound's file is inside
+    // the 239, the list and the probe counted with them.
+    expect(["sfx/street.car_pass.1", "sfx/street.car_pass.2", "sfx/street.horn_far", "sfx/street.siren_pass"].map(place)).toEqual([57, 58, 59, 60]);
     expect(place(last) + 2).toBeLessThanOrEqual(239);
     // Nothing is lost: every file of the list but the music's comes in the end.
     expect(loader.stats().waiting).toBe(0);
@@ -295,7 +329,18 @@ describe("the order of loading", () => {
   });
   it("gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night", async () => {
     // Made-up files of 6 MB each: the fifth takes the button's share past the budget.
-    const lines = ["A1.01", "A1.02", "A1.06", "B1.01", "B1.03", "B1.04", "C1.01", "C1.03"];
+    // THE OLD ORDER (until the lead's B2946 (2), landed by B3032): every line of the first night was the
+    // button's, and this row's eight were "A1.01", "A1.02", "A1.06", "B1.01", "B1.03", "B1.04", "C1.01",
+    // "C1.03": the share ran past the budget at the fifth.
+    // THE NEW ORDER: of the lines only the night's opening (E1.01, E3.*, A1.*) is the button's. Of the old
+    // eight that is three files, 18 MB, under the budget of 25 (held below); so that the budget is still
+    // met by a share that runs past it, this row's eight are now all of the opening.
+    const lines = ["A1.01", "A1.02", "A1.06", "A1.10", "A1.11", "E1.01", "E3.02", "E3.04"];
+    const old = make({ sounds: [], lines: ["A1.01", "A1.02", "A1.06", "B1.01", "B1.03", "B1.04", "C1.01", "C1.03"], music: [], padBytes: 6 * 1024 * 1024 });
+    old.loader.begin();
+    await old.loader.buttonReady;
+    await old.loader.idle();
+    expect([old.loader.stats().buttonMegabytes, old.loader.stats().megabytes]).toEqual([18, 48]);
     const { loader } = make({ sounds: [], lines, music: [], padBytes: 6 * 1024 * 1024 });
     loader.begin();
     await loader.buttonReady;
@@ -435,6 +480,48 @@ describe("is this line loaded", () => {
     expect(loader.lineSeconds("B1.01")).toBeUndefined();
     // A sound is not a line.
     expect(loader.isLineLoaded("cards.deal")).toBe(false);
+  });
+});
+
+describe("the button's share and a line's decode (the lead's B3654 A; B2309 (3))", () => {
+  /** A made-up site of one bed and the night's first line; the decode of the line is held until `release`. */
+  const heldDecode = () => {
+    const site = madeUpSite({ sounds: ["bed.room_tone"], lines: ["E1.01"], music: [], lineSeconds: 7.77 });
+    const audio = new FakeAudio();
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => (release = r));
+    const isTheLine = (b: ArrayBuffer) => new TextDecoder().decode(new Uint8Array(b)).split(" ")[2] === "7.77";
+    const loader = createLoader(
+      {
+        fetchBytes: site.fetchBytes,
+        decode: async (b) => {
+          if (isTheLine(b)) await gate;
+          return audio.decodeAudioData(b);
+        },
+        log: () => {},
+        now: () => 0,
+      },
+      { decodedLineBytesPerSecond: audio.sampleRate * 4 },
+    );
+    return { loader, release: () => release() };
+  };
+
+  it("counts a line toward the button's share when its file is fetched: a decode that never comes back does not hold buttonReady(), and the decode goes on behind it", async () => {
+    const { loader, release } = heldDecode();
+    let came = false;
+    void loader.buttonReady.then(() => (came = true));
+    loader.begin();
+    await settle();
+    // The bed is decoded, the line is fetched, and its decode has not come back.
+    expect(loader.fileState("bed.room_tone")).toBe("loaded");
+    expect(loader.fileState("E1.01")).toBe("fetched");
+    // The share is in all the same: the wait for the decode is the button's own, inside its bound
+    // (waitForButtonLines of src/ui/page/button-decode.ts, 2,000 ms), and not the share's, which has none.
+    expect(came).toBe(true);
+    // The decode was not dropped: when it comes back the line is loaded, with no second fetch and no second decode asked.
+    release();
+    await settle();
+    expect(loader.fileState("E1.01")).toBe("loaded");
   });
 });
 

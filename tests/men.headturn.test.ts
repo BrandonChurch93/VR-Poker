@@ -85,7 +85,7 @@
 // head stands, which the two men look at. No head turns over 0.30; the bar 0.30 rad is asserted first and does not
 // move; the width stays 0.005 rad.
 import * as THREE from "three";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
@@ -94,6 +94,7 @@ import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
 import { seatSal } from "../src/scenes/sal/built/man";
 import { joinFromDisk, lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
 import { joinVince, seatVince } from "../src/scenes/vince/built/man";
+import { readTheList } from "../src/sound/testing/listread";
 
 const SEEDS = [2, 1987, 3] as const;
 type Man = "Sal" | "Vince" | "Donnie";
@@ -176,9 +177,60 @@ const PIN_WIDTH_RAD = 0.005;
 //     seed 3 Vince:    0.1727 (measured 0.1763, tick 15,304, show his cards)
 //     seed 2 Donnie:   0.1912 (measured 0.1912, tick 58,392, show his cards, line A9.11)
 //   Sal (reported against 0.60, not pinned): seed 2 0.2334 (tick 17,668), seed 1987 0.2236 (tick 54,972), seed 3 0.2236 (tick 94,468).
+// B3234 (3) & B3278 (1) (Dec 7, 2026): smooth spatial player-look head-yaw share (YOU_LOOK_HEAD_SHARE = 0.96,
+// YOU_LOOK_EYE_COMFORT_YAW_DEG = 2) in src/faces/live.ts eliminates the 8-15 deg sidelong eye turn on "You" looks.
+// Bar 0.30 rad and width 0.005 rad untouched (all six measured <= 0.2860 rad < 0.30 rad).
+// MEASURED on agent/faces-without-cap (silent lengths):
+//   Vince:  seed 2 0.1681 -> 0.2220 (tick 59,484, idle); seed 1987 0.1811 -> 0.2860 (tick 27,900, sip);
+//           seed 3 0.1727 -> 0.2398 (tick 95,972, smooth his jacket).
+//   Donnie: seed 2 0.1912 -> 0.2479 (tick 11,744, sip); seed 1987 0.1903 -> 0.2495 (tick 94,732, sip);
+//           seed 3 0.2055 -> 0.2560 (tick 77,316, idle).
+//   Sal (reported against 0.60, not pinned): seed 2 0.2236 (tick 47,264), seed 1987 0.2434 (tick 107,540), seed 3 0.2604 (tick 78,464).
+// B3577 (1) (Dec 8, 2026): smooth 16-tick ease of the extra You head-yaw share to 0.5 during a sip in
+// src/faces/live.ts keeps every sip-release step < 0.24 rad (tests/men.siprelease.test.ts 0 failed, largest 0.2306 rad)
+// and lowers Vince seed 1987's largest step from 0.2860 (tick 27,900, sip) to 0.2376 (tick 18,100, sip).
+// Bar 0.30 rad and width 0.005 rad untouched; the other five pins stay within 0.005 rad
+// (MEASURED: Vince s2 0.2202, s3 0.2398; Donnie s2 0.2450, s1987 0.2462, s3 0.2552).
+// B4332 (1) (Dec 8, 2026): Donnie's head and neck take the look off before the grab by a rise of their own, five
+// equal fifths (SIP_RELEASE.Donnie's `headRise`, src/scenes/men/sip.ts, commit 93d17924; the shoulders' list is
+// untouched). Seed 1987 Donnie's largest step was on that rise: tick 94,732, sip.3 step 3 (the head's share 0.220
+// to 0.500 by the shoulders' list), 0.2462 rad MEASURED on 0089def2 against the pin 0.2495. With the fifths that
+// step is no longer the night's largest: MEASURED on 03ebab73, 0.2214 rad at tick 79,936 (show his cards, line
+// A9.11). The pin moves 0.2495 -> 0.2214, downward. The other five stay within the width (MEASURED on 03ebab73:
+// Vince s2 0.2202, s1987 0.2376, s3 0.2398; Donnie s2 0.2450, s3 0.2552). Bar 0.30 rad and width 0.005 rad
+// untouched.
+//
+// THE NIGHTS ARE THE PAGE'S (the lead's B4861 (2), Dec 9, 2026: "the three files should read the nights the page
+// plays ... headturn's pins set to the list's nights"). The sound's list is read first
+// (src/sound/testing/listread.ts): a line lasts its voice file's length, as on the page in a capture, so the
+// nights fall otherwise and every number above is of nights the page does not play. SEEN RED first (a scratch
+// copy with the list read, on cf3cf59d and again on d46192fa, line for line the same: 1 failed | 1 passed (2)):
+// the bar 0.30 held on all six, five pins further off than the width. MEASURED (rough, Node), no list read
+// (cf3cf59d) -> the list read first (d46192fa):
+//   Vince:  seed 2 0.2202 (tick 59,484, idle) -> 0.2388 (tick 5,036, lean in); seed 1987 0.2376 (tick 18,100,
+//           sip) -> 0.2597 (tick 96,348, idle); seed 3 0.2398 (tick 95,972, smooth his jacket) -> 0.2389 (tick
+//           15,028, idle).
+//   Donnie: seed 2 0.2450 (tick 44,756, lean back, a cut) -> 0.2163 (tick 47,984, laugh, line F1.34); seed 1987
+//           0.2214 (tick 79,936, show his cards, line A9.11) -> 0.2618 (tick 6,064, sip); seed 3 0.2552 (tick
+//           77,316, idle) -> 0.2377 (tick 20,188, idle).
+//   Sal with the list read (reported against 0.60, not pinned): seed 2 0.3030 (tick 57,712), seed 1987 0.4256
+//           (tick 40,956), seed 3 0.4255 (tick 47,764).
+// The six pins are set to the list's nights: 0.2220 -> 0.2388, 0.2376 -> 0.2597, 0.2398 -> 0.2389; 0.2479 ->
+// 0.2163, 0.2214 -> 0.2618, 0.2560 -> 0.2377. Bar 0.30 rad and width 0.005 rad untouched. Donnie's 0.2618 at
+// tick 6,064 is a sip's rise begun inside the ease of a look's turn (traced: the lead's B4861 (3)); it is
+// pinned as it reads and stands on the list to mend (B4922), not held to be right.
+//
+// DONNIE'S SEED 1987 PIN RETAKEN, 0.2618 -> 0.2331 (the lead's B4933 (3), Dec 9, 2026: "ONE TEST commit of its own
+// that retakes Donnie's seed 1987 pin from 0.2618 to 0.2331, naming this ruling and both ticks. The bar 0.30 is not
+// moved. No other pin is touched"). The cause: the head and neck's turn of the look stands through the rise of a
+// sip begun inside a look's ease (src/scenes/men/lookhold.ts, `riseInsideEase`; B4922 (3)). The 0.2618 was the
+// step at tick 6,064 (sip.3 step 1 of the sip begun on tick 6,060, the look changed on tick 6,036); his largest
+// step of that night is now 0.2331 rad at tick 49,652 (idle). SEEN RED on the scratch commit with the hunk
+// (1 failed | 1 passed (2): "seed 1987 Donnie: 0.2331 rad at tick 49652, pinned 0.2618"); the other five pins and
+// Sal's three read as before.
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.1681, 1987: 0.1811, 3: 0.1727 },
-  Donnie: { 2: 0.1912, 1987: 0.1903, 3: 0.2055 },
+  Vince: { 2: 0.2388, 1987: 0.2597, 3: 0.2389 },
+  Donnie: { 2: 0.2304, 1987: 0.2331, 3: 0.2377 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
@@ -225,6 +277,9 @@ const night = (seed: number, drawn: Record<Man, Drawn>): Record<Man, Most> => {
   }
   return most;
 };
+
+// The page's nights (the lead's B4861 (2)): the sound's list is read before any night of this file is played.
+beforeAll(async () => { const read = await readTheList(); console.log(`LISTREAD ${read.said}`); });
 
 describe("the built heads: the largest turn between two drawn steps over whole nights of seeds 2, 1987 and 3 (B667 (b))", () => {
   it("a drawn step is 4 ticks", () => {

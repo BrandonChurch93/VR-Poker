@@ -200,6 +200,20 @@ export interface SipRelease {
    * clip that grabs sooner keeps the common ease.
    */
   riseByStep?: readonly number[];
+  /**
+   * HIS HEAD AND NECK'S OWN FALL AFTER `back` (the lead's B3804 (2), Dec 8, 2026, a trial: "the head and neck fall
+   * by a list of their own, five equal steps of 0.20; the shoulders keep SIP_RELEASE.Donnie as it is"). Read as
+   * `fall` is, for every sip of his with at least that many steps after `back` (one list; `short` is the
+   * shoulders' alone). What it is for is in SIP_RELEASE.Donnie's note; how it is taken: `headReleaseOf`, `LookOff`.
+   */
+  headFall?: readonly number[];
+  /**
+   * HIS HEAD AND NECK'S OWN RISE BEFORE THE GRAB (the lead's B4332 (1), Dec 8, 2026: "the head's and the neck's own
+   * rise in five fifths; the shoulders' riseByStep untouched"). Read as `riseByStep` is, by the head and neck alone,
+   * and only by a man who has a `headFall` (`headReleaseOf`); where it is not given the head and neck rise by
+   * `riseByStep`. What it is for is in SIP_RELEASE.Donnie's note.
+   */
+  headRise?: readonly number[];
 }
 export const SIP_RELEASE: Readonly<Partial<Record<"Vince" | "Donnie", SipRelease>>> = {
   Vince: { fall: Array.from({ length: SIP_EASE_STEPS }, () => 1 / SIP_EASE_STEPS) },
@@ -214,7 +228,32 @@ export const SIP_RELEASE: Readonly<Partial<Record<"Vince" | "Donnie", SipRelease
   // one has the smaller largest step, 0.28 against 0.29 (the common ease's largest is 0.296, sip.2). MEASURED with
   // it by the same tool: 0 steps over 60 mm at all 13 looks on both tiers, the longest 59.5 mm at 20.0 degrees
   // (sip.1 cut after step 4, drawn step 3 of the way): 0.5 mm of room. tests/men.farwrists.test.ts.
-  Donnie: { fall: [0.09, 0.2, 0.25, 0.26, 0.1, 0.1], short: { 5: [0.26, 0.28, 0.26, 0.1, 0.1] }, riseByStep: [0.1, 0.12, 0.28, 0.28, 0.22] },
+  // DONNIE'S HEAD AND NECK (B3804 (2), a trial). The faces' 2bad8517 (`youBlendAt`, src/faces/live.ts) turns his
+  // head about 0.21 rad farther toward the player at rest (the faces' owner's finding, Dec 8, 2026), and sip.2's
+  // list gives back 0.28 of the look in one drawn step: his head's largest step in a release went 0.1744 ->
+  // 0.2306 rad (tests/men.siprelease). `fall` and `short` are bound by his wrists and the glass (above) and stay;
+  // the wrists hang from the shoulders, not from the head and neck, so the head and neck give the look back by
+  // five equal fifths. sip.1 and sip.3 have six steps after `back`: their sixth gives back none of the head's.
+  // DONNIE'S HEAD AND NECK IN THE RISE (B4332 (1)). `riseByStep` takes 0.28 of the look off on each of the clip's
+  // steps 3 and 4, and until this list the head and neck rose by it too: on the page's night (film, seed 2) his
+  // head's step was 0.2352 and 0.2223 rad at ticks 12,300 and 12,304 of a sip.2 begun while he looks at the
+  // player, 0.2081 and 0.2088 of it the share's part; on the three nights of tests/men.siprelease the share's part
+  // was over 0.20 rad on 22 of 277 drawn steps of a rise, the largest 0.2281. `riseByStep` is bound by his wrists
+  // (above) and stays; the head and neck take the look off by five equal fifths (`headRise`), on the same five
+  // steps of the clip, all off from its step 5 on as before.
+  Donnie: { fall: [0.09, 0.2, 0.25, 0.26, 0.1, 0.1], short: { 5: [0.26, 0.28, 0.26, 0.1, 0.1] }, riseByStep: [0.1, 0.12, 0.28, 0.28, 0.22], headFall: [0.2, 0.2, 0.2, 0.2, 0.2], headRise: [0.2, 0.2, 0.2, 0.2, 0.2] },
+};
+const HEAD_RELEASE = new WeakMap<Readonly<SipRelease>, SipRelease>();
+/**
+ * The release a man's head and neck give the look back by: his own with `headFall` for every list after `back`
+ * (his rise before the grab is `headRise` where he has one, else the same `riseByStep`); null where he has no
+ * `headFall`. The same object on every call.
+ */
+export const headReleaseOf = (release?: Readonly<SipRelease>): Readonly<SipRelease> | null => {
+  if (!release?.headFall) return null;
+  let own = HEAD_RELEASE.get(release);
+  if (!own) HEAD_RELEASE.set(release, (own = { fall: release.headFall, ...((release.headRise ?? release.riseByStep) ? { riseByStep: release.headRise ?? release.riseByStep } : {}) }));
+  return own;
 };
 /** The falls of a man's own release in this sip: its list for the steps the clip has after `back`, else the man's. */
 export const releaseFallOf = (row: Readonly<SipRow>, release: Readonly<SipRelease>): readonly number[] => release.short?.[row.steps - 1 - row.back] ?? release.fall;
@@ -352,6 +391,11 @@ export interface LookOff {
   plus: number;
   /** The same read with the minus side's share, where the man has one (SIP_EASE_MINUS). */
   minus?: number;
+  /**
+   * The share taken off his head and neck, where his release has a list of their own (`headFall`): the shoulders
+   * then take the share above and the head and neck this one. Absent: they take what the shoulders take.
+   */
+  head?: number;
 }
 const plusOffAt = (rows: ReadonlyMap<string, SipRow>, d: Readonly<Drawn>, ease: Readonly<SipEasePlus>, release?: Readonly<SipRelease>): number => {
   const row = d.as === "PLAYS" ? rows.get(d.name) : undefined;
@@ -368,7 +412,13 @@ export const lookOffsAt = (
   release?: Readonly<SipRelease>,
 ): LookOff => {
   const off = lookOffAt(rows, d, release);
-  return { off, plus: ease ? plusOffAt(rows, d, ease, release) : off, ...(easeMinus ? { minus: plusOffAt(rows, d, easeMinus, release) } : {}) };
+  const headRelease = headReleaseOf(release);
+  return {
+    off,
+    plus: ease ? plusOffAt(rows, d, ease, release) : off,
+    ...(easeMinus ? { minus: plusOffAt(rows, d, easeMinus, release) } : {}),
+    ...(headRelease ? { head: lookOffAt(rows, d, headRelease) } : {}),
+  };
 };
 
 /**
@@ -376,7 +426,8 @@ export const lookOffsAt = (
  * else is the reader's. Given the two shares, the one taken is `off` where the look's own shoulders' yaw is 0 or
  * on the minus side, `plus` from 3 degrees on the plus side, and between them it rises smoothly with the yaw
  * (no jump of the head where a look crosses the middle). With a `minus` share it is that one from 3 degrees on
- * the minus side, reached the same way.
+ * the minus side, reached the same way. With a `head` share the head and neck take that one and the shoulders the
+ * other (a man whose head and neck give the look back by their own list: SIP_RELEASE's `headFall`).
  */
 export const lookEased = (face: Face, share: number | Readonly<LookOff>): Face => {
   const off =
@@ -385,11 +436,13 @@ export const lookEased = (face: Face, share: number | Readonly<LookOff>): Face =
       : face.shoulders.yaw < 0 && share.minus !== undefined
         ? share.off + (share.minus - share.off) * smooth(-face.shoulders.yaw / SIP_EASE_PLUS_FULL_RAD)
         : share.off + (share.plus - share.off) * smooth(face.shoulders.yaw / SIP_EASE_PLUS_FULL_RAD);
-  if (off <= 0) return face;
-  const keep = 1 - Math.min(1, off);
+  const headOff = typeof share === "number" || share.head === undefined ? off : share.head;
+  if (off <= 0 && headOff <= 0) return face;
+  const keep = 1 - Math.min(1, Math.max(0, off));
+  const keepHead = headOff === off ? keep : 1 - Math.min(1, Math.max(0, headOff));
   return {
     ...face,
-    head: { yaw: face.head.yaw * keep, pitch: face.head.pitch * keep, roll: face.head.roll * keep },
+    head: { yaw: face.head.yaw * keepHead, pitch: face.head.pitch * keepHead, roll: face.head.roll * keepHead },
     shoulders: { yaw: face.shoulders.yaw * keep },
   };
 };

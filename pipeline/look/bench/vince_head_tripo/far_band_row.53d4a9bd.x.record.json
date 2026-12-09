@@ -1,0 +1,75 @@
+{
+ "what": "The dark band between the upper lip and the upper teeth at the far frame (lead's B3382 (2), B3422 (3)): the engine's night, seed 2, tick 3,998 (Vince speaks line D5.08, his face turned to Donnie), from the seat's eye at 13.3 degrees, 1280 by 720, as far_frame.sh draws it lit and with lip_crest_paint.py's flat colours by part.",
+ "commit": "53d4a9bda9d561def3baa264f28528a740f3cd09",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "theGamesCommitTheStillsWereDrawnOn": "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+ "pair": {
+  "film": {
+   "blob": "c443e45862169d19070faed7be81d89c215105cd",
+   "bytes": 9990576
+  },
+  "rough": {
+   "blob": "bd96d8ac80bda74ce9ef160ec50f299398b09b95",
+   "bytes": 3540812
+  }
+ },
+ "reads": {
+  "seamLumOver": 40,
+  "upMostPx": 40,
+  "barColumns": 0,
+  "fovDeg": 13.3,
+  "seed": 2,
+  "tick": 3998,
+  "line": "D5.08"
+ },
+ "theCopy": "0 columns: STATED by the lead's two readers (B3382 (2)), not read here",
+ "film": {
+  "columnsWithTheUpperRow": 96,
+  "columnsRead": 96,
+  "columnsThatHoldPxOfTheHeadsOwn": 77,
+  "fromXToX": [
+   588,
+   686
+  ],
+  "theHeadsOwnPx": 179,
+  "tallMeanPx": 2.32,
+  "tallGreatestPx": 7,
+  "theTeethsOwnHeightInThoseColumnsMeanPx": 12.31,
+  "pxByPart": {
+   "theHeadsSkinBehindTheLips": 36,
+   "mixed": 94,
+   "theHeadsSkinBeforeTheLine": 143,
+   "gums": 4,
+   "theMouthsLining": 3
+  },
+  "columnsThatHoldPxOfTheFirstMouthsPieces": 7,
+  "mixedPx": 94
+ },
+ "rough": {
+  "columnsWithTheUpperRow": 85,
+  "columnsRead": 85,
+  "columnsThatHoldPxOfTheHeadsOwn": 85,
+  "fromXToX": [
+   592,
+   676
+  ],
+  "theHeadsOwnPx": 570,
+  "tallMeanPx": 6.71,
+  "tallGreatestPx": 11,
+  "theTeethsOwnHeightInThoseColumnsMeanPx": 6.69,
+  "pxByPart": {
+   "mixed": 198,
+   "theHeadsSkinBehindTheLips": 570,
+   "gums": 21
+  },
+  "columnsThatHoldPxOfTheFirstMouthsPieces": 21,
+  "mixedPx": 198
+ },
+ "bar": "0 columns on each tier",
+ "met": false,
+ "notMet": [
+  "film: 77 of 96 columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (2.32 px tall on the mean, 7 at the most, against teeth 12.31 px tall) against 0",
+  "rough: 85 of 85 columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (6.71 px tall on the mean, 11 at the most, against teeth 6.69 px tall) against 0"
+ ]
+}

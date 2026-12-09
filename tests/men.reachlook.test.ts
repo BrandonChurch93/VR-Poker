@@ -202,47 +202,57 @@ describe("the reach's way in begins where the hand was, with the look's yaw of t
     }
   });
 
-  it("each man's first push on seed 2 whose stacks carry no stamp on its first tick (the game says the move on that very tick): the hand is held on that tick, the wrist's step at most 2 mm (B3228 (1))", { timeout: 120_000 }, async () => {
+  // THE HOLD OF B3228 (1), ON A MADE TICK. Until the table's ec77ab23 ("a man's push is shown on the game's own
+  // tick", under agent/blender-table 1c03c4dd) 1 push in 4 of a night had no stamp of the table on its stacks on the
+  // action's first tick, and this row read each man's first such push on seed 2 (Vince "call" since tick 11888,
+  // Donnie "ante" since tick 23000: the wrist's step 0.00 mm). With it no push of the three nights is without the
+  // stamp on its first tick (tests/men.reach.test.ts prints that count, 0, 0, 0 by seed, and pins at 0 the pushes
+  // whose first share is drawn a tick later), so no night holds the tick this row read. The hold stands in src/scenes/men/reach.ts and is read here on a made tick: each man's first PUSHES_READ
+  // pushes on seed 2, the world of the action's first tick copied in the test with the stamp taken off his stacks
+  // (`mvFirst` left out, so the reach finds no stamp, as it found none then), drawn after the tick before it.
+  const PUSHES_READ = 10;
+  const unstamped = (w: World, who: Man): World =>
+    ({ ...w, things: { ...w.things, list: w.things.list.map((t) => (t && t.data && t.data.mvSeat === who && PUSH_KINDS.has(t.data.mvKind as never) && typeof t.data.mvSince !== "number" && typeof t.data.mvFirst === "number" ? { ...t, data: { ...t.data, mvFirst: undefined } } : t)) } }) as World;
+  it(`each man's first ${PUSHES_READ} pushes on seed 2, the table's stamp taken off his stacks on the action's first tick in the test's own copy of the world (no night holds such a tick since the table's ec77ab23): the hand is held on that tick, the wrist's step at most 2 mm (B3228 (1))`, { timeout: 120_000 }, async () => {
     const seated = await seatMen("rough");
     seated.enter();
     await readTheList();
     const night = startNight({ preset: "night.first" as never, seed: 2, mode: "capture", autoplay: true });
     const wristOf = Object.fromEntries(MEN.map((m) => [m, seated.men[m].bones.find((o) => o.name === "hand_R")!])) as Record<Man, THREE.Object3D>;
     const sliceWas: Record<Man, Slice | null> = { Vince: null, Donnie: null };
-    type Held = { since: number; action: string; firstTickM: number; reached: boolean; stampedSeen: number };
-    const maybe: Record<Man, Held | null> = { Vince: null, Donnie: null };
-    const found: Record<Man, Held | null> = { Vince: null, Donnie: null };
-    const stampedSeen: Record<Man, number> = { Vince: 0, Donnie: 0 };
-    for (let n = 0; n < 400000 && !(found.Vince && found.Donnie) && !(night.engine.world as World).game.over; n++) {
+    type Held = { since: number; action: string; firstTickM: number; reached: boolean };
+    const read: Record<Man, Held[]> = { Vince: [], Donnie: [] };
+    const notStamped: Record<Man, number> = { Vince: 0, Donnie: 0 };
+    for (let n = 0; n < 400000 && !(read.Vince.length >= PUSHES_READ && read.Donnie.length >= PUSHES_READ) && !(night.engine.world as World).game.over; n++) {
       night.engine.step(1);
       const w = night.engine.world as World;
       for (const who of MEN) {
         const before = sliceWas[who];
         const s = structuredClone((w.men as unknown as Record<string, Slice>)[who]!);
         sliceWas[who] = s;
-        if (found[who]) continue;
-        const m = maybe[who];
-        maybe[who] = null;
-        // The tick after: the stacks are his (the table has written `mvSince`), so the push had stacks of its own.
-        if (m && w.tick === m.since + 1 && s.actionSince === m.since && w.things.list.some((t) => t && t.data && t.data.mvSeat === who && PUSH_KINDS.has(t.data.mvKind as never) && t.data.mvSince === m.since)) { found[who] = m; continue; }
+        if (read[who].length >= PUSHES_READ) continue;
         if (!PUSH_ACTIONS.has(s.action) || s.actionSince !== w.tick || !before) continue;
-        if (stampedOn(w, who)) { stampedSeen[who]++; continue; }
+        // The night's own tick: the stamp lies on it (a push with no stacks of its own has none and is not read).
+        if (!stampedOn(w, who)) { notStamped[who]++; continue; }
+        const made = unstamped(w, who);
+        expect(stampedOn(made, who), `${who}: the made tick ${w.tick} carries no stamp on his stacks`).toBe(false);
         const man = seated.men[who];
         const then = man.drawAt({ ...w, tick: w.tick - 1, men: { ...w.men, [who]: before } } as World, w.tick - 1) as unknown as Shown;
         man.root.updateMatrixWorld(true);
         const was = wristOf[who].getWorldPosition(new THREE.Vector3());
-        const shown = man.drawAt(w, w.tick) as unknown as Shown;
+        const shown = man.drawAt(made, w.tick) as unknown as Shown;
         man.root.updateMatrixWorld(true);
         const at = wristOf[who].getWorldPosition(new THREE.Vector3());
-        maybe[who] = { since: w.tick, action: s.action, firstTickM: at.add(new THREE.Vector3(0, -(shown.breathM - then.breathM), 0)).distanceTo(was), reached: !!shown.reached, stampedSeen: stampedSeen[who] };
+        read[who].push({ since: w.tick, action: s.action, firstTickM: at.add(new THREE.Vector3(0, -(shown.breathM - then.breathM), 0)).distanceTo(was), reached: !!shown.reached });
       }
     }
     seated.leave();
     for (const who of MEN) {
-      const f = found[who];
-      console.log(`${who}, seed 2: ${f ? `the first push with no stamp on its first tick: "${f.action}" since tick ${f.since} (${f.stampedSeen} pushes with the stamp on their first tick before it); the wrist's step on that tick ${(f.firstTickM * 1000).toFixed(2)} mm, the breath's rise taken off; the reach drawn on it: ${f.reached ? "yes" : "no"}` : "no push with no stamp on its first tick on this seed"}`);
-      expect(f, `${who}: a push on seed 2 whose stacks carry no stamp on its first tick`).not.toBeNull();
-      expect(f!.firstTickM, `${who}: the wrist's step on the first tick of "${f!.action}" since tick ${f!.since}, no stamp on it, metres`).toBeLessThanOrEqual(START_M);
+      const most = read[who].reduce<Held | null>((m, h) => (!m || h.firstTickM > m.firstTickM ? h : m), null);
+      console.log(`${who}, seed 2: ${read[who].length} pushes read with the stamp taken off on their first tick (since ticks ${read[who].map((h) => h.since).join(", ")}; first ticks of a push action with no stamp on his stacks in the night itself before the last of them: ${notStamped[who]}); the wrist's step on that tick ${most ? `${(most.firstTickM * 1000).toFixed(2)} mm at the most ("${most.action}" since tick ${most.since})` : "not read"}, the breath's rise taken off; the reach drawn on it in ${read[who].filter((h) => h.reached).length} of them`);
+      expect(read[who].length, `${who}: pushes on seed 2 read`).toBe(PUSHES_READ);
+      expect(notStamped[who], `${who}: first ticks of a push action with no stamp on his stacks in the night itself, up to the last push read`).toBe(0);
+      for (const h of read[who]) expect(h.firstTickM, `${who}: the wrist's step on the first tick of "${h.action}" since tick ${h.since}, the stamp taken off, metres`).toBeLessThanOrEqual(START_M);
     }
   });
 });

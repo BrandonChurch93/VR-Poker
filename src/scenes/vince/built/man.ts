@@ -15,6 +15,7 @@ import { VINCE } from "../character";
 import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, lateOfStart, performanceAt, playedFor, type Now } from "./played";
+import { BREATH_ACT_CHEST_M, BREATH_ACT_DIP_RAD, breathActAt } from "../../men/breathact";
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { sinceBodyStep, withShouldersHeld, yawKeptIn } from "../../men/lookhold";
@@ -62,11 +63,15 @@ export interface DrawOptions {
   play?: { name: string; step: number };
   /** For a bench or test: this face, whatever the reader would give. */
   face?: Face;
+  /** False: the breath act is not laid (src/scenes/men/breathact.ts): the pose without it, for the tests (tests/men.breathact). */
+  breathAct?: false;
   /** False: the look's turn of the shoulders is not paced after a change of action: the reader's own turn on this pose, for the tests (tests/men.secondturn). */
   paced?: false;
 }
 
 export interface Shown {
+  /** The size of the breath act laid on this tick, over 0 to 1 (src/scenes/men/breathact.ts; the lead's B4069 (4)); absent: none. */
+  breathAct?: number;
   now: Now;
   /** What he was posed as: `now`, or the same performance on another step of its clip where a push's first touch comes later (src/scenes/men/reach.ts, rule (a)). */
   drawn: Now;
@@ -271,6 +276,11 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
     const off = lookOffAt(sips, now, SIP_RELEASE.Vince);
+    // THE BREATH ACT (the lead's B4063, B4069 (4), Dec 8, 2026; src/scenes/men/breathact.ts): under a row that is a
+    // breath (D2.r04) one pulse of his body, by his body's whole step: the chest sinks and the head dips, 2. and 3.
+    // below. Through a sip it is taken off with the look's turn and his idle breath, by the same share. Not on a
+    // bench's own play of a clip.
+    const breathAct = o.play || o.breathAct === false ? 0 : breathActAt(s.lineId, s.lineSince, tick, k, clock.tickHz) * (1 - Math.min(1, Math.max(0, off)));
     // His own ease on the plus side of the shoulders' yaw (src/scenes/men/sip.ts, SIP_EASE_PLUS): the two shares.
     const offs = lookOffsAt(sips, now, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince);
     order.push("action");
@@ -463,7 +473,17 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         }
         poseDrawn(was);
         settle();
-        const before = faceOf(lookTickBefore(st), sip || entered.step > 0 ? 0 : lookOffsAt(sips, was, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldNow ?? heldWas, paceWas).shoulders.yaw;
+        // THE TURN BEFORE IS READ AS IT WAS DRAWN (the lead's B4690 (1), Dec 8, 2026; Donnie's man.ts says the
+        // measure). `lookTickBefore` is a tick between two steps of his body; on it the drawing holds his shoulders
+        // at his face's yaw of his body's last whole step (below, `sinceBodyStep`), and joined smooth this read took
+        // the eased yaw of the tick itself, which was never drawn. MEASURED on 93d17924 (seed 3, rough, no list read,
+        // ticks 60,000 to 64,000, every tick drawn): this read's answer differed between his two joins on 124 ticks
+        // (60,376 to 60,499, most 0.000398 rad). Joined smooth it is now taken at his body's last whole step of
+        // then; joined in steps it is the tick it was. The row: tests/men.pacejoin.
+        const lookTick = lookTickBefore(st);
+        const stepFrom = lookTick >= st.actionSince ? st.actionSince : st.before ? st.before.since : lookTick;
+        const heldTick = man.stepped ? lookTick : lookTick - sinceBodyStep(lookTick, stepFrom, k);
+        const before = faceOf(heldTick, sip || entered.step > 0 ? 0 : lookOffsAt(sips, was, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldNow ?? heldWas, paceWas).shoulders.yaw;
         backToDrawn();
         return before;
       };
@@ -536,7 +556,13 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         const walkPace: Pace | null = out !== undefined ? out : bandWalk < SHOULDERS_BAND_MOST_RAD ? { before: paceBeforeOf(st, entered, sipWas, heldWalk, deep), band: bandWalk, sip: sipWas } : null;
         poseDrawn(d);
         settle();
-        const before = faceOf(lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince }), 0, heldWalk, walkPace).shoulders.yaw;
+        // The turn before the join's step is read as it was drawn too, as his sum reads it (the lead's B4834, Dec 9,
+        // 2026: "a sum that holds where the body does not is no twin of the body"; the hold is B4799 (3)'s, as in
+        // Donnie's man.ts, `joinedPaceOf`): joined smooth, at his body's last whole step of then. No number of his
+        // moved by it; tests/men.joinread holds his body's asks of his face to his sum's and says what was MEASURED.
+        const joinTick = lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince });
+        const heldJoinTick = man.stepped ? joinTick : joinTick - sinceBodyStep(joinTick, st.actionSince, k);
+        const before = faceOf(heldJoinTick, 0, heldWalk, walkPace).shoulders.yaw;
         backToDrawn();
         return { before, band: shouldersBandAt(steps - entered.step), sip };
       };
@@ -611,6 +637,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           return faceOf(lookTickBefore(s), lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince)).shoulders.yaw;
         };
       }
+      // The breath act's dip of the head, on top of the face's own pitch (not on a face a bench or test gave); the neck takes its share in `applyBody`.
+      if (breathAct > 0 && !o.face) face = { ...face, head: { ...face.head, pitch: face.head.pitch + BREATH_ACT_DIP_RAD * breathAct } };
       order.push("faceAt");
       applyFace(head, face);
       order.push("applyFace");
@@ -628,7 +656,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     const breathPhase = Math.sin((2 * Math.PI * tSec) / VINCE.idle.breathSeconds);
     // The breath's rise lifts the arms and the head alike; through a sip it is eased off with the look's turn, so
     // the hand is at the glass where the clip puts it and the glass is let go at its place (src/scenes/men/sip.ts).
-    const breathM = BREATH_M * breathPhase * (1 - Math.min(1, off));
+    // The breath act's sink of the chest is laid with it: what hangs over the chest goes with it, as with his idle breath.
+    const breathM = BREATH_M * breathPhase * (1 - Math.min(1, off)) + BREATH_ACT_CHEST_M * breathAct;
     riseOnTop(chest, breathM);
     order.push("breath");
 
@@ -663,7 +692,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     order.push("props");
 
     root.updateMatrixWorld(true);
-    return { now, drawn, face, order, breathM, sipOff: off, reached };
+    return { ...(breathAct > 0 ? { breathAct } : {}), now, drawn, face, order, breathM, sipOff: off, reached };
   };
 
   const dispose = (): void => {

@@ -1,0 +1,7 @@
+rows: written night (2c8605bd) 2098 ; joined night (bfc8dcea) 2061 ; gone 37
+BY id / action / kind / source: written -> joined
+  ('table.fingertap', 'play', 'sound', 'seat:Donnie') 154 -> 117 (-37)
+sum of the differences -37
+rows of the written night with no equal row in the joined night: 136 ; rows of the joined night with no equal in the written: 99
+only in the written, by id/action: {('table.fingertap', 'play'): 136}
+only in the joined, by id/action: {('table.fingertap', 'play'): 99}

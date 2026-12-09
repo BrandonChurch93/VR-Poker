@@ -1,0 +1,48 @@
+The 29 rows of block F1 with no item: the act or event in the code today that could say each (the lead's B4117 (2)).
+Written 3:04 PM MT, Dec 8, 2026, by sound_owner_ninth. A read of the code; no code changed; no call.
+MEASURED = read in the file named. The mouth column is this owner's reading of the script's direction, STATED, not a
+measure of any take: how a row sounds is UNKNOWN, and most of these have no take.
+Files: R = src/scenes/sal/puppet/respond.ts (RESPONSES: a game event -> a man's action); A = src/scenes/sal/puppet/actions.ts
+(the actions' names); C = src/scenes/<man>/character.ts (his idle business); S = src/scenes/sal/puppet/system.ts (where a
+man says a wordless row by himself today: the "laugh" action takes a row of REACTIVE_LAUGH_ROWS and calls sayLine);
+T = src/talk/triggers.ts (ROWS: a moment of script/moments.json on a fact of the night). None of these is the sound's.
+"Rule in" = the file a rule of the kind that exists today would be written in.
+
+row | man | direction | act or event in the code today | mouth | rule in
+F1.01 | Sal | a short laugh through the nose | action "laugh" (A; R: pot_ended when he wins, keys_lost); on REACTIVE_LAUGH_ROWS; the cue B2.r01 stands in | shut | S
+F1.02 | Sal | a real laugh, three or four beats | action "laugh" (same); on REACTIVE_LAUGH_ROWS; the cue D1.r03 stands in | opens | S
+F1.05 | Sal | a low chuckle to himself (he likes his cards) | action "look at his cards" (R: deal_done, when his cards have landed), with a strong hand in the game's view; on REACTIVE_LAUGH_ROWS today, in no pool | shut | S
+F1.06 | Sal | a groan at a bad card | action "look at his cards" (R: deal_done) or "dealer draws" (R: cards_swapped, his own draw), with a weak hand | shut | S
+F1.07 | Sal | a loud "bah" | action "fold" (R: move, his own fold); or R: pot_ended, he is in lostAtTheEnd | opens | S
+F1.08 | Sal | a long tired sigh | business "lean back" (C sal, weight 1) | shut or a little open | S
+F1.09 | Sal | "ohh", watching someone else lose | R: pot_ended, another seat in lostAtTheEnd (he is the dealer: "push the pot" runs then) | opens, rounds | S or T
+F1.10 | Sal | clearing his throat before a big statement | the start of a line of SAL_BIG (T line 136: A6.15, A6.16, A6.48) | shut | T (the talk's)
+F1.11 | Sal | a short smoker's cough | business "puff his cigar" (C sal, weight 5), after it ends | opens | S
+F1.12 | Sal | one slow puff and a long breath out | business "puff his cigar"; sound/sounds.json has cigar.draw for the tobacco ("the breath is his voice") | shapes round the cigar, breath out | S
+F1.13 | Sal | three quick puffs (his tell when he bluffs) | R: tell_shows with the tell "sal_puffs_faster" (S line 693 makes his puffs quicker) | shapes round the cigar | S
+F1.14 | Sal | a happy "ahh" after a drink | business "sip" (C sal, weight 2; R: drink_poured_for), at its end | opens | S
+F1.15 | Sal | humming a few notes, badly, while he shuffles | action "shuffle" (R: shuffle_started, the dealer); the talk tries a line at the shuffle (talk.try.shuffle), so the two meet | shut | S, with the talk's word
+F1.16 | Sal | a grunt as he leans across the table | the dealer's reaches: "push the pot" (R: pot_ended), "gather the cards" (R: hand_ended), "take a fold", "slide stacks back", "deal the draw" | shut | S
+F1.17 | Vince | one breath out through the nose (this is Vince laughing) | action "laugh" (A; R: pot_ended when he wins, keys_lost); on REACTIVE_LAUGH_ROWS; the cue D2.r04 stands in | shut | S
+F1.21 | Vince | a slow breath in through the teeth (at somebody's bad beat) | R: pot_ended, another seat in lostAtTheEnd; R: hand_shown | shapes: teeth shown, lips apart | S or T
+F1.28 | Vince | the toothpick clicking against his teeth | NONE as an action; the toothpick rolls in his pose (src/scenes/sal/puppet/pose.ts line 572) and stops with the tell "vince_toothpick_stops" | shapes round the toothpick; a thing's sound, not a voice | S (pose's roll)
+F1.30 | Vince | a sip and a quiet swallow | business "sip" (C vince, weight 2; R: drink_poured_for) | at the glass, then shut | S
+F1.36 | Donnie | a long "ohhh", watching a big pot go | R: pot_pushed to another seat; T has no fact named for a big pot that I found | opens, rounds | S or T
+F1.37 | Donnie | "ooh", wincing | R: pot_ended, another seat in lostAtTheEnd; R: thing_done (the player does a thing to a man) | opens, rounds | S or T
+F1.38 | Donnie | a low whistle, impressed | R: hand_shown (another seat's hand); R: player_all_in (he does "lean in") | must shape: lips pursed | S
+F1.39 | Donnie | whistling a tune, off key | NONE named for it; nearest his idle business (C donnie: "play with his chain", "drum the rail") | must shape: lips pursed, for its whole length | S
+F1.40 | Donnie | humming along with the radio | the radio's music row playing (src/sound/system.ts, RADIO_KEY) while he idles; no action named for it | shut | S, reading the sound's world
+F1.41 | Donnie | a groan with his head on the table | NONE: no action lays his head on the table; the event exists (R: pot_ended, he is in lostAtTheEnd: "lean back") | UNKNOWN (face down) | S, after an action is built
+F1.42 | Donnie | a gasp | R: hand_shown; R: player_all_in ("lean in"); R: cards_seen | opens | S
+F1.43 | Donnie | "pff" | action "fold" (R: move, his own fold); R: move_refused | shapes: lips | S
+F1.44 | Donnie | drumming on the table with two fingers | business "drum the rail" (C donnie, weight 3) | shut; a hand's sound, not a voice | S
+F1.45 | Donnie | a happy sigh | action "pull in the pot" (R: pot_pushed to him); after "sip" or "eat a peanut" | shut or a little open | S
+F1.46 | Donnie | a yawn he tries to hide (late) | NONE as an action; the talk's phase "late" (T line 23) is the only "late" in the code | must open | T for the phase, S for the act
+
+Counts: an action or event that exists today for 25; NONE as an action for 4 (F1.28, F1.39, F1.41, F1.46).
+Mouth: must open or shape for 16 (F1.02, F1.07, F1.09, F1.11, F1.12, F1.13, F1.14, F1.21, F1.28, F1.36, F1.37, F1.38,
+F1.39, F1.42, F1.43, F1.46); can be shut for 12; UNKNOWN for 1 (F1.41).
+Two are not sounds of a voice by their direction: F1.28 (the toothpick) and F1.44 (two fingers on the table). What a
+voice model gives for them is UNKNOWN; sound/sounds.json (not the sound owner's) holds no row for either.
+For knowing: the trigger list can ask for 1 row of kind sound in all (pipeline/sound/scratch/look/mend/b3867/notake.mjs),
+so the F1 rows that have files and are not on REACTIVE_LAUGH_ROWS are said by no rule today either.

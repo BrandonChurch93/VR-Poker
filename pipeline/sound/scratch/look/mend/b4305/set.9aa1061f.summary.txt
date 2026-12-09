@@ -1,0 +1,45 @@
+     × no shipped piece of kind one turns: each still passes, whole or with its stray ticks trimmed (the one that ships as a cut is read on its cut) 44ms
+       × ends with no failed check and says what the two hearings found 7ms
+       × cuts every row where the kept cut stands, to the same bytes, with no hand 5ms
+       × writes into the take's record that it was cut by the words heard, and what was heard 1ms
+       × writes a record that no longer says the speech-to-text check was not run 0ms
+       × writes the ledger row of the take in the dry folder only 2ms
+       × stops, says the take was not heard and how to set the tool up, and cuts nothing 1ms
+       × has kept the take and the service's timing data before it stopped 1ms
+     × holds every sound and loop of the shipped list, no line, no music, and no id the list does not have 39ms
+     × today's counts, MEASURED on the shipped list: 131 sounds, 98 of several pieces, all 98 by peakDb, 73 not in the order they were cut; cards.deal runs 0, 3, 4, 2, 1 3ms
+     × the file's spans are the shipped list's own record, piece by piece, for every sound that is not a loop 81ms
+     × writes every pinned number into the two tests as they stand, and nothing but numbers and ids changes 20ms
+     × the night with silent lengths is written where it is handed in: its tick and rows, in four places, and nothing else (the joiner's mail, Dec 5, 2026, 8:53 AM MT) 1ms
+     × written twice with the same numbers, the texts do not move 1ms
+     × refuses a text where a pinned line is not found exactly once, and writes nothing 4ms
+     × is written into the test's text in place, the assertion beside it untouched, and the commit's line names the change 5ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |unit| tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > holds every sound and loop of the shipped list, no line, no music, and no id the list does not have
+AssertionError: expected 132 to be 131 // Object.is equality
+ FAIL  |unit| tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > today's counts, MEASURED on the shipped list: 131 sounds, 98 of several pieces, all 98 by peakDb, 73 not in the order they were cut; cards.deal runs 0, 3, 4, 2, 1
+AssertionError: expected { sounds: 132, several: 98, …(2) } to deeply equal { sounds: 131, several: 98, …(2) }
+ FAIL  |unit| tests/livesound.ranked.test.ts > the sounding span of a shipped sound, with no number written by hand (M69, kit/addenda/014, section 3.5) > the file's spans are the shipped list's own record, piece by piece, for every sound that is not a loop
+AssertionError: expected { sounds: 119, pieces: 292, …(1) } to deeply equal { sounds: 118, pieces: 291, …(1) }
+ FAIL  |unit| tests/sound.buypath.test.ts > a voice take through the buy path, with no call (kit/addenda/009, sections 3 and 5) > debt, from the kept take debt.take1 > ends with no failed check and says what the two hearings found
+AssertionError: expected 'The order (elevenlabs.order): the nex…' to be '' // Object.is equality
+ FAIL  |unit| tests/sound.buypath.test.ts > a voice take through the buy path, with no call (kit/addenda/009, sections 3 and 5) > debt, from the kept take debt.take1 > cuts every row where the kept cut stands, to the same bytes, with no hand
+ FAIL  |unit| tests/sound.buypath.test.ts > a voice take through the buy path, with no call (kit/addenda/009, sections 3 and 5) > debt, from the kept take debt.take1 > writes into the take's record that it was cut by the words heard, and what was heard
+ FAIL  |unit| tests/sound.buypath.test.ts > a voice take through the buy path, with no call (kit/addenda/009, sections 3 and 5) > debt, from the kept take debt.take1 > writes a record that no longer says the speech-to-text check was not run
+ FAIL  |unit| tests/sound.buypath.test.ts > a voice take through the buy path, with no call (kit/addenda/009, sections 3 and 5) > debt, from the kept take debt.take1 > writes the ledger row of the take in the dry folder only
+AssertionError: expected +0 to be 1 // Object.is equality
+ FAIL  |unit| tests/sound.buypath.test.ts > a voice take through the buy path, with no call (kit/addenda/009, sections 3 and 5) > A5.16, a line alone, on a machine without the speech-to-text tool > stops, says the take was not heard and how to set the tool up, and cuts nothing
+AssertionError: expected 7 to be 3 // Object.is equality
+ FAIL  |unit| tests/sound.buypath.test.ts > a voice take through the buy path, with no call (kit/addenda/009, sections 3 and 5) > A5.16, a line alone, on a machine without the speech-to-text tool > has kept the take and the service's timing data before it stopped
+ FAIL  |unit| tests/sound.marknumbers.test.ts > the pinned numbers of the list are written by a tool that changes numbers only (B544 (2a), B565 (4)) > writes every pinned number into the two tests as they stand, and nothing but numbers and ids changes
+ FAIL  |unit| tests/sound.marknumbers.test.ts > the pinned numbers of the list are written by a tool that changes numbers only (B544 (2a), B565 (4)) > the night with silent lengths is written where it is handed in: its tick and rows, in four places, and nothing else (the joiner's mail, Dec 5, 2026, 8:53 AM MT)
+ FAIL  |unit| tests/sound.marknumbers.test.ts > the pinned numbers of the list are written by a tool that changes numbers only (B544 (2a), B565 (4)) > written twice with the same numbers, the texts do not move
+ FAIL  |unit| tests/sound.marknumbers.test.ts > the pinned numbers of the list are written by a tool that changes numbers only (B544 (2a), B565 (4)) > refuses a text where a pinned line is not found exactly once, and writes nothing
+AssertionError: expected [Function] to throw error matching /the first line's tick/ but got 'the pinned text is not found exactly …'
+ FAIL  |unit| tests/sound.marknumbers.test.ts > the rows the word test names as shared out by characters (the loop stopped itself on E1.14, Dec 5, 2026, 7:02 AM MT) > is written into the test's text in place, the assertion beside it untouched, and the commit's line names the change
+ FAIL  |unit| tests/sound.slivers.test.ts > one sound, no hole: a sliver does not count (the lead's B3641 (1)) > no shipped piece of kind one turns: each still passes, whole or with its stray ticks trimmed (the one that ships as a cut is read on its cut)
+AssertionError: expected 55 to be 54 // Object.is equality
+ Test Files  4 failed | 96 passed (100)
+      Tests  16 failed | 1292 passed | 1 skipped (1309)
+   Start at  01:08:08
+   Duration  585.62s (transform 7.68s, setup 0ms, import 327.74s, tests 1087.20s, environment 10ms)

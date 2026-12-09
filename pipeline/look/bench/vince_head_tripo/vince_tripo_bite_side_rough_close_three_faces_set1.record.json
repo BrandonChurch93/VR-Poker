@@ -1,0 +1,227 @@
+{
+ "what": "rough, close, with vince_toothpickBite at 1 in three faces, drawn as the file stands and with the bite's row of point 1863 lowered by 0.11 mm; the px over 8 between the two draws (lead's B4663 (3)); a print, nothing placed",
+ "commit": "3ceb1e57934e614aaef6bd0af7fbee92126ff82d",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "f4a01da7e6992fd37b5ecf7b2c5b51cafe4bcb6c",
+ "drawer": {
+  "file": "the mouth's builder's proofb29.mjs, not in this tree",
+  "sha256": "1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1"
+ },
+ "theRough": {
+  "blob": "83483fad785a2a51de3b094bd46f2ae5352e6b7e",
+  "bytes": 3540812
+ },
+ "theSide": {
+  "triangles": [
+   1609,
+   4110
+  ],
+  "points": [
+   1863,
+   1871
+  ],
+  "theMove": "the bite's row of point 1863 lowered by 0.11 mm (y)"
+ },
+ "still": {
+  "man": "Vince",
+  "face": "the drawer's rest on a file whose rest places are the laid face and whose shapes' rows are 0",
+  "preset": "hand.before-draw",
+  "line": "C6.21",
+  "w": 1280,
+  "h": 720,
+  "cam": "0,1.25,0.898,-0.827,1.26,0,13.3"
+ },
+ "theOpeningWithEachVisemeAt1Mm": {
+  "viseme_sil": 1.3,
+  "viseme_PP": -4.0,
+  "viseme_FF": 7.33,
+  "viseme_TH": 26.48,
+  "viseme_DD": 14.92,
+  "viseme_kk": 16.76,
+  "viseme_CH": 21.71,
+  "viseme_SS": 10.66,
+  "viseme_nn": 9.91,
+  "viseme_RR": 16.04,
+  "viseme_aa": 41.13,
+  "viseme_E": 21.93,
+  "viseme_I": 12.62,
+  "viseme_O": 32.08,
+  "viseme_U": 16.35
+ },
+ "theWidestSpeechShape": "viseme_aa",
+ "faces": {
+  "bite": {
+   "weights": {
+    "vince_toothpickBite": 1.0
+   },
+   "theAngleAcrossTheSideDeg": {
+    "asItStands": 94.3,
+    "withTheMove": 80.1
+   },
+   "theSidesLengthMm": 2.43,
+   "theTrianglesAreasMm2": [
+    4.35,
+    2.43
+   ],
+   "theMark": {
+    "pxOver8AgainstTheDrawAsItStands": 299,
+    "middleXY": [
+     617,
+     478
+    ],
+    "boxXYXY": [
+     600,
+     470,
+     639,
+     485
+    ]
+   },
+   "pxOver8BetweenTheTwoDraws": 14,
+   "theirBoxXYXY": [
+    612,
+    473,
+    634,
+    475
+   ],
+   "theGreatestChannelDifference": 62,
+   "pxOver8InTheCut": 14,
+   "pxThatDifferAtAll": 257,
+   "theCutXYXY": [
+    557,
+    433,
+    677,
+    523
+   ]
+  },
+  "laugh": {
+   "weights": {
+    "eyeBlinkLeft": 0.0572,
+    "eyeLookDownLeft": 0.0958,
+    "eyeLookInLeft": 0.1389,
+    "eyeSquintLeft": 0.57,
+    "eyeBlinkRight": 0.0572,
+    "eyeLookDownRight": 0.0958,
+    "eyeLookInRight": 0.0301,
+    "eyeSquintRight": 0.57,
+    "jawOpen": 0.28,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "mouthStretchLeft": 0.45,
+    "mouthStretchRight": 0.45,
+    "mouthLowerDownLeft": 0.2,
+    "mouthLowerDownRight": 0.2,
+    "mouthUpperUpLeft": 0.14,
+    "mouthUpperUpRight": 0.14,
+    "browInnerUp": 0.9,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11,
+    "vince_toothpickBite": 1.0
+   },
+   "theAngleAcrossTheSideDeg": {
+    "asItStands": 81.4,
+    "withTheMove": 70.8
+   },
+   "theSidesLengthMm": 3.96,
+   "theTrianglesAreasMm2": [
+    11.62,
+    4.77
+   ],
+   "theMark": {
+    "pxOver8AgainstTheDrawAsItStands": 358,
+    "middleXY": [
+     629,
+     517
+    ],
+    "boxXYXY": [
+     600,
+     505,
+     660,
+     531
+    ]
+   },
+   "pxOver8BetweenTheTwoDraws": 2,
+   "theirBoxXYXY": [
+    628,
+    511,
+    636,
+    513
+   ],
+   "theGreatestChannelDifference": 9,
+   "pxOver8InTheCut": 2,
+   "pxThatDifferAtAll": 491,
+   "theCutXYXY": [
+    569,
+    472,
+    689,
+    562
+   ]
+  },
+  "speech": {
+   "weights": {
+    "viseme_aa": 1.0,
+    "vince_toothpickBite": 1.0
+   },
+   "theAngleAcrossTheSideDeg": {
+    "asItStands": 59.1,
+    "withTheMove": 50.0
+   },
+   "theSidesLengthMm": 2.56,
+   "theTrianglesAreasMm2": [
+    4.35,
+    3.22
+   ],
+   "theMark": {
+    "pxOver8AgainstTheDrawAsItStands": 338,
+    "middleXY": [
+     618,
+     577
+    ],
+    "boxXYXY": [
+     601,
+     567,
+     640,
+     587
+    ]
+   },
+   "pxOver8BetweenTheTwoDraws": 1,
+   "theirBoxXYXY": [
+    618,
+    575,
+    618,
+    575
+   ],
+   "theGreatestChannelDifference": 11,
+   "pxOver8InTheCut": 1,
+   "pxThatDifferAtAll": 272,
+   "theCutXYXY": [
+    558,
+    532,
+    678,
+    622
+   ]
+  }
+ },
+ "cells": {
+  "rows": [
+   "bite",
+   "laugh",
+   "speech"
+  ],
+  "a": "as it stands",
+  "b": "with the move",
+  "c": "px over 8 between a and b, white on black",
+  "cut": "120 by 90 px of the still around the mark, each px drawn 4 by 4 (nearest)"
+ },
+ "picture": {
+  "file": "vince_tripo_bite_side_rough_close_three_faces_set1.jpg",
+  "bytes": 136126,
+  "px": [
+   1500,
+   1218
+  ],
+  "jpegQuality": 90
+ }
+}

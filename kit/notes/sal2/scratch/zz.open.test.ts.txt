@@ -1,0 +1,203 @@
+// SCRATCH (not for commit): per age of a whole take-off, how deep the reaching hand's skin stands in the thing
+// it takes, in Sal's own glass and under the felt. The measure is the serve row's (tests/scene.sal.serve row 8):
+// every skinned vertex with 0.25 or more of its weight on that side's finger bones, thingSignedDepth.
+// Writes /tmp/k/thirteen/arm3.<CELL>.<tier>.json.
+import { writeFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import * as THREE from "three";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Inputs, InputSource, World } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { readTheList } from "../src/sound/testing/listread";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { thingSignedDepth } from "../src/scenes/sal/built/serve";
+import { kindOf } from "../src/scenes/table/kinds";
+import { TABLE } from "../src/scenes/table/layout";
+
+const TICKS = Number(process.env.ARM2_TICKS ?? 220);
+const CELL = process.env.ARM2_CELL ?? "arm";
+describe("scratch arm3", () => {
+  for (const tier of (process.env.ARM2_TIERS ?? "rough,film").split(",") as ("rough" | "film")[]) {
+    it(`${tier}`, async () => {
+      await readTheList();
+      const man = await joinFromDisk(tier);
+      seatSal(man, config);
+      try {
+        man.stepped = false;
+        const night = startNight({ preset: "night.later", seed: 1987 });
+        const world = night.engine.world as World;
+        const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []) as unknown as {
+          at(tick: number, w: Readonly<World>): Inputs;
+        };
+        let n = 0;
+        night.setSource({
+          name: "scripted",
+          gripBlend: 1,
+          at(tick: number, w: Readonly<World>): Inputs {
+            const inputs = hands.at(tick, w);
+            if (n === 30) inputs.presses.push("shop.buy:clippers");
+            n++;
+            return inputs;
+          },
+        } as unknown as InputSource);
+        for (let i = 0; i < 600; i++) night.engine.step(1);
+        const thing = world.things.list.find((t) => typeof t.data?.bought === "string" && t.where === "table");
+        expect(thing).toBeDefined();
+        const since = world.tick + 1;
+        const named = { thing: thing!.id, since };
+        const side = thing!.p[0] < 0 ? "R" : "L";
+        const kind = kindOf(thing!.kind);
+        const glasses = world.things.list.filter((t) => t.kind === "glass");
+        const glass = glasses.find((t) => t.owner === "Sal" || /Sal/.test(t.id));
+        const glassKind = kindOf("glass");
+        const FING = new RegExp(`^(thumb|index|middle|ring|little)_[123]_${side}$`);
+        type Set = { mesh: THREE.SkinnedMesh; verts: number[]; bone: string[] };
+        const sets: { fingers: Set[]; palm: Set[] } = { fingers: [], palm: [] };
+        man.root.traverse((o) => {
+          const sm = o as THREE.SkinnedMesh;
+          if (!sm.isSkinnedMesh) return;
+          const pos = sm.geometry.getAttribute("position");
+          const sIdx = sm.geometry.getAttribute("skinIndex");
+          const sWt = sm.geometry.getAttribute("skinWeight");
+          if (!pos || !sIdx || !sWt) return;
+          const names = sm.skeleton.bones.map((b) => b.name);
+          const f: Set = { mesh: sm, verts: [], bone: [] };
+          const p: Set = { mesh: sm, verts: [], bone: [] };
+          for (let i = 0; i < pos.count; i++) {
+            let wF = 0;
+            let wP = 0;
+            let best = -1;
+            let bestW = -1;
+            for (let k = 0; k < 4; k++) {
+              const bi = sIdx.getComponent(i, k);
+              const bw = sWt.getComponent(i, k);
+              if (bw <= 0) continue;
+              if (FING.test(names[bi]!)) wF += bw;
+              if (names[bi] === `hand_${side}`) wP += bw;
+              if (bw > bestW) {
+                bestW = bw;
+                best = bi;
+              }
+            }
+            if (wF >= 0.25) {
+              f.verts.push(i);
+              f.bone.push(names[best]!);
+            } else if (wP >= 0.5) {
+              p.verts.push(i);
+              p.bone.push(names[best]!);
+            }
+          }
+          if (f.verts.length) sets.fingers.push(f);
+          if (p.verts.length) sets.palm.push(p);
+        });
+        const v = new THREE.Vector3();
+        const rows: unknown[] = [];
+        const read = (age: number): void => {
+          man.root.updateMatrixWorld(true);
+          const live = world.things.list.find((t) => t.id === thing!.id);
+          const out: Record<string, unknown> = { age, where: live?.where ?? "gone", thingP: live ? [...live.p] : null };
+          for (const [nm, list] of Object.entries(sets)) {
+            let tMax = -Infinity;
+            let tBone = "";
+            let tOver = 0;
+            let gMax = -Infinity;
+            let gBone = "";
+            let gOver = 0;
+            let fMin = Infinity;
+            let fBone = "";
+            let nV = 0;
+            const byBone: Record<string, number> = {};
+            for (const s of list) {
+              s.mesh.skeleton.update();
+              const pos = s.mesh.geometry.getAttribute("position");
+              for (let i = 0; i < s.verts.length; i++) {
+                const vi = s.verts[i]!;
+                v.fromBufferAttribute(pos, vi);
+                s.mesh.applyBoneTransform(vi, v);
+                v.applyMatrix4(s.mesh.matrixWorld);
+                nV++;
+                const pt: [number, number, number] = [v.x, v.y, v.z];
+                if (live && (live.where === "table" || live.where === "air")) {
+                  const d = thingSignedDepth(pt, live.p, live.q, kind.shape, kind.size);
+                  if (d > tMax) {
+                    tMax = d;
+                    tBone = s.bone[i]!;
+                  }
+                  if (d > 0.001) {
+                    tOver++;
+                    byBone[s.bone[i]!] = Math.max(byBone[s.bone[i]!] ?? 0, d);
+                  }
+                }
+                if (glass) {
+                  const d = thingSignedDepth(pt, glass.p, glass.q, glassKind.shape, glassKind.size);
+                  if (d > gMax) {
+                    gMax = d;
+                    gBone = s.bone[i]!;
+                  }
+                  if (d > 0.001) gOver++;
+                }
+                if (Math.hypot(v.x, v.z) < TABLE.radius) {
+                  const h = v.y - TABLE.feltY;
+                  if (h < fMin) {
+                    fMin = h;
+                    fBone = s.bone[i]!;
+                  }
+                }
+              }
+            }
+            out[nm] = { nV, tMax, tBone, tOver, byBone, gMax, gBone, gOver, fMin, fBone };
+          }
+          rows.push(out);
+        };
+        const G = globalThis as any;
+        const depthNow = (): [number, string, number] => {
+          man.root.updateMatrixWorld(true);
+          const live = world.things.list.find((t) => t.id === thing!.id)!;
+          let tMax = -Infinity; let tBone = ""; let over = 0;
+          for (const s of sets.fingers) {
+            s.mesh.skeleton.update();
+            const pos = s.mesh.geometry.getAttribute("position");
+            for (let i = 0; i < s.verts.length; i++) {
+              const vi = s.verts[i]!;
+              v.fromBufferAttribute(pos, vi);
+              s.mesh.applyBoneTransform(vi, v);
+              v.applyMatrix4(s.mesh.matrixWorld);
+              const d = thingSignedDepth([v.x, v.y, v.z], live.p, live.q, kind.shape, kind.size);
+              if (d > tMax) { tMax = d; tBone = s.bone[i]!; }
+              if (d > 0.002) over++;
+            }
+          }
+          return [tMax, tBone, over];
+        };
+        const FS = (process.env.ZZ_FS ?? "0,0.2,0.4,0.5,0.6,0.7,0.8,0.9,1").split(",").map(Number);
+        const lines: string[] = [];
+        for (let i = 0; i < 72; i++) {
+          night.engine.step(1);
+          (world.shop as { takeOff: unknown }).takeOff = { ...named };
+          const age = world.tick - since;
+          if (age < 44) continue;
+          const live = world.things.list.find((t) => t.id === thing!.id)!;
+          const cells: string[] = [];
+          for (const mode of ["built", "clip"]) {
+            G.__openMode = mode;
+            for (const f of FS) {
+              G.__close = f;
+              man.drawAt(world as never, world.tick);
+              const [d, bone, over] = depthNow();
+              cells.push(`${(d * 1000).toFixed(1)}${d > 0.002 ? "(" + bone.replace(/_[LR]$/, "") + " " + over + ")" : ""}`);
+            }
+            cells.push("|");
+          }
+          G.__close = undefined;
+          lines.push(`${age} (thing y ${live.p[1].toFixed(4)} ${live.where}): ${cells.join(" ")}`);
+        }
+        console.log(`OPEN ${tier}: deepest finger point in the thing, mm, by age; close share ${FS.join(", ")} from the built pose | from the clip's curl\n` + lines.join("\n"));
+      } finally {
+        man.dispose();
+      }
+    }, 300_000);
+  }
+});

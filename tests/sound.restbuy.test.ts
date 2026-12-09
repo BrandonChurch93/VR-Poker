@@ -95,4 +95,43 @@ describe("scene --rest: the lines without a voice, before any call", () => {
     for (const u of walk.buy) expect(u.characters).toBeLessThanOrEqual(now.config.elevenlabs.dialogueMaxCharacters);
     expect(now.config.elevenlabs.voiceModel).toBe("eleven_v4");
   });
+
+  // The lead's mail B4173 (2), (3), Dec 8, 2026: "Your seven first strings stand as the strings to send, the second
+  // strings as the takes again." "With it read, buy in your order, one take each, the hums last."
+  it("--b4173 on paper: each row of the list is read with its first string under that ruling's guard, with --miss its second; a row off the list is refused; nothing is written", () => {
+    const before = ledgerBytes();
+    const file = JSON.parse(readFileSync(join(root, "pipeline/sound/rest/first.json"), "utf8")) as { aloneRule: { rows: string[] }; rows: { id: string; sentAs: string; again: string; onTheLeadsWord?: { strings: string[] } }[] };
+    expect(file.aloneRule.rows.length).toBeGreaterThan(0);
+    // A row of the list that has shipped is no line without a voice any more (the lead's B4202 (2), B4214 (A): F1.06,
+    // F1.08, F1.16, F1.45, then F1.05): on paper it is refused as any unit off the plan is, and nothing more is read.
+    const waits = (id: string) => (now.units as { key: string }[]).some((u) => u.key === id);
+    for (const id of file.aloneRule.rows) {
+      const row = file.rows.find((r) => r.id === id)!;
+      const r = run("--rest", id, "--b4173", "--plan");
+      if (!waits(id)) {
+        expect(r.code, id).toBe(7);
+        expect(r.out, id).toContain(`No unit "${id}" among the lines without a voice`);
+        continue;
+      }
+      expect(r.out, id).toContain(`characters): "${row.sentAs}"`);
+      expect(r.out, id).toMatch(/the guard \([^)]*\): (open: "[^"]*on B4173 \(3\) and \(4\), under the cap at 25999|closed: [^\n]*B4(173|155|117|243|638))/);
+      expect([0, 7], id).toContain(r.code);
+      const again = run("--rest", id, "--b4173", "--miss", "the wordless check named it stop-start", "--plan");
+      // The lead's mail B4638 (3), Dec 8, 2026: a row that carries the lead's word for calls after its two is read,
+      // once its two are in the ledger, with the next string of that word; before them, with its second as any row.
+      const word = row.onTheLeadsWord?.strings ?? [];
+      const read = /characters\): "([^"]*)"/.exec(again.out)?.[1];
+      expect([row.again, ...word], `${id}: read with ${JSON.stringify(read)}`).toContain(read);
+      if (word.length === 0) expect(again.out, id).toContain(`characters): "${row.again}"`);
+      else if (read !== row.again) expect(again.out, id).toMatch(/the guard \([^)]*\): (open: "[^"]*on the lead's word \([^)]*B4638 \(3\)[^)]*\), under its stop at 25412|closed: [^\n]*B4(173|638))/);
+      expect(run("--rest", id, "--b4173", "--miss", "--plan").out, id).toContain("needs its reason");
+    }
+    const off = run("--rest", "F1.26", "--b4173", "--plan");
+    expect(off.code).toBe(7);
+    expect(off.out).toContain("is not a row bought alone by the rule");
+    const call = run("--rest", file.aloneRule.rows[0], "--b4173");
+    expect(call.code).not.toBe(0);
+    expect(call.out).toContain("Run it through the saved credential");
+    expect(ledgerBytes()).toBe(before);
+  });
 });

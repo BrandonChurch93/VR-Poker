@@ -41,7 +41,7 @@ import { join, resolve, sep } from "node:path";
 import { UsageError, main, parse, sha256Of, shown, safeName, needDisk, recordOf, writeJson, ffmpeg, config, root, at } from "./lib/cli.mjs";
 import { RATE, OWN as MIX_OWN, integratedLufs, levelLufs, listedAsPlayed, truePeakDb, renderMix, wavBytes } from "./lib/mixer.mjs";
 import { decode } from "./lib/loader.mjs";
-import { bedIdsOf, classOf, fallsWithDistance, gainDbOf } from "./mix.mjs"; // which rows are beds and which rule a row falls under: the one rule the mix uses
+import { bedIdsOf, classOf, fallsWithDistance, gainDbOf, leastFadeArgs } from "./mix.mjs"; // which rows are beds and which rule a row falls under: the one rule the mix uses
 import { exportName, keepFile } from "./keep.mjs";
 import { drawCardsWhole, encodeCards, holdPeak, twoChannels } from "./lib/cardvideo.mjs";
 import { heldVoicesOf } from "./lib/levels.mjs";
@@ -418,7 +418,7 @@ export const soundOf = (timeline, cfg, { fps, read, bedIds }) => {
     }
     if (says) listed.set(key, says);
   }
-  const mixed = renderMix({ events, ticks: timeline.frames * perFrame, tickHz, mix: cfg.mix, load: (row) => samples.get(`${row.id}|${row.take}`) ?? null, bedIds, reverb: false, listed: (row) => listed.get(`${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, classOfRow: classOf, fallsWithDistance });
+  const mixed = renderMix({ events, ticks: timeline.frames * perFrame, tickHz, mix: cfg.mix, load: (row) => samples.get(`${row.id}|${row.take}`) ?? null, bedIds, reverb: false, listed: (row) => listed.get(`${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, classOfRow: classOf, fallsWithDistance, ...leastFadeArgs() });
   if (mixed.skipped.length) throw new Error(`The mix skipped ${mixed.skipped.length} sound(s): ${mixed.skipped.map((s) => s.id).join(", ")}.`);
   const pieces = timeline.items.map((item) => {
     const own = samples.get(`${item.row}|${item.index}`);

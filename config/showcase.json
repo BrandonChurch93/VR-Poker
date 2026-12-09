@@ -397,7 +397,7 @@
           }
         ],
         "wordless": {
-          "note": "Laugh and breath syllables: heard where the row's tag, sound_lead or sound_mid asks for a wordless sound, they are not words.",
+          "note": "Laugh and breath syllables: heard where the row's tag, sound_lead or sound_mid asks for a wordless sound, they are not words. Added bah, ohh, ohhh, ooh for F1.07, F1.09, F1.36, F1.37 (B4243 / B4289, Dec 8, 2026).",
           "syllables": [
             "ha",
             "hah",
@@ -419,7 +419,11 @@
             "phew",
             "ahh",
             "ahem",
-            "ah"
+            "ah",
+            "bah",
+            "ohh",
+            "ohhh",
+            "ooh"
           ],
           "breath": [
             "ah"
@@ -764,7 +768,8 @@
       ],
       "extras": {
         "Sal": [
-          "sal_cigarClench"
+          "sal_cigarClench",
+          "sal_laughUpperLip"
         ],
         "Vince": [
           "vince_toothpickBite"

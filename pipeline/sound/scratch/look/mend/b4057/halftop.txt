@@ -1,0 +1,6 @@
+MEASURED D2.r04, the cut audio/voice/cuts/D2.r04.wav: 35520 samples at 48 kHz (0.7400 s), 74 slices of 10 ms
+  smoothed over 3 slices: top in the slice 160 to 170 ms (-24.7 dB); at or over half the top without a break around it from the slice 90-100 ms to the slice 270-280 ms, so first over at 90 ms and under again from 280 ms; first slice of the file over half 90-100 ms, last 270-280 ms
+  raw slices: top in the slice 150 to 160 ms (-22.8 dB); at or over half the top without a break around it from the slice 100-110 ms to the slice 230-240 ms, so first over at 100 ms and under again from 240 ms; first slice of the file over half 100-110 ms, last 260-270 ms
+MEASURED D2.r04, the shipped public/audio/opus/voice/D2.r04.ogg, decoded: 35520 samples at 48 kHz (0.7400 s), 74 slices of 10 ms
+  smoothed over 3 slices: top in the slice 160 to 170 ms (-24.7 dB); at or over half the top without a break around it from the slice 90-100 ms to the slice 270-280 ms, so first over at 90 ms and under again from 280 ms; first slice of the file over half 90-100 ms, last 270-280 ms
+  raw slices: top in the slice 150 to 160 ms (-22.8 dB); at or over half the top without a break around it from the slice 100-110 ms to the slice 230-240 ms, so first over at 100 ms and under again from 240 ms; first slice of the file over half 100-110 ms, last 260-270 ms

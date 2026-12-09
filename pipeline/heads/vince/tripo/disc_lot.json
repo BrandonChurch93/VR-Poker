@@ -1,0 +1,7 @@
+{
+ "what": "disc_lot_proof.sh's by-lot sheet of the painted eye as the page draws it (lead's B2300 (3)): each cell is the box boxInBallGaps times the px between the two balls' middles wide, about the point midway between them, cellPx px a cell. Held on the player both openings stand in 1.8 gaps and a cell px is close to a still's px; at his cards the head stands turned and the gap is shorter, the lids' sheets' 2.6 is kept",
+ "boxInBallGaps": {"player": 1.8, "cards": 2.6},
+ "cellPx": [1320, 600],
+ "blinkOver": 0.1,
+ "looks": {"player": "You", "cards": "cards"}
+}

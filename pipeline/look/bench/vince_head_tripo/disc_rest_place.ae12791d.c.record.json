@@ -1,0 +1,563 @@
+{
+ "what": "A row (lead's B3176 (4)): where each eye's painted dark stands at rest in the built head against where it stands in his file as it came, like for like, read on the files alone. Both are drawn straight on along the head's +z (no lens), at rest, no shape laid, pxAUnit px to the file's unit, in a square of halfM about the built ball's middle: - the built head: every part of the file drawn, the ball with its own picture's texels (the nearest texel); the open   eye is the px where the ball shows. - his file: his points in the head's frame and their colours as fit_head.py's cache holds them (his file is not   written and not copied into the tree), a triangle in the colour of its three points' mean; the open eye is the px   where a triangle with two or three points of his eye's kind shows. The dark, on each alike: the open px whose lum lies under lo + darkShare x (p85 - lo), lo the least lum and p85 the 85th of a hundred over the open px. Read: the dark's weight middle (x toward picture-right, y up, thousandths of the file's unit, head frame), the dark's box, the open px' weight middle and box, the counts, and the share the faces' owner reads (on the middle row of the open px between its top and bottom: the dark's middle on the row, from the row's first px, over the row's width). Told: the built head's less his, and with it the dark's first and last px on every row where both have dark, the built head's less his, as the mean over each quarter of those rows from the top (so a disc that stands to one side shows by both edges alike, and a disc that is narrower on one side by one edge). No bar is ruled; exit 0.",
+ "commit": "ae12791d702d5649a76fcd7014138b65783d9862",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "reads": {
+  "halfM": 0.03,
+  "pxAUnit": 20000,
+  "darkShare": 0.45,
+  "eyesKind": 5
+ },
+ "bar": "none ruled",
+ "tiers": {
+  "film": {
+   "gitBlob": "a748185e44bcb6a5ac592fcaf2717c27013f456d",
+   "bytes": 9990576,
+   "pictureLeft (eyeball_R)": {
+    "theBuiltHead": {
+     "darkUnderLum": 106.3,
+     "leastLum": 0.0,
+     "lumOfThe85th": 236.1,
+     "openPx": 192748,
+     "darkPx": 73444,
+     "darksWeightMiddle": [
+      -55.179,
+      -0.242
+     ],
+     "darksBoxX": [
+      -65.29,
+      -45.44
+     ],
+     "darksBoxY": [
+      -6.67,
+      5.33
+     ],
+     "opensWeightMiddle": [
+      -58.666,
+      -2.661
+     ],
+     "opensBoxX": [
+      -80.44,
+      -36.09
+     ],
+     "opensBoxY": [
+      -10.57,
+      5.33
+     ],
+     "onTheMiddleRow": {
+      "rowY": -2.595,
+      "openFromToX": [
+       -79.04,
+       -38.74
+      ],
+      "darkFromToX": [
+       -63.79,
+       -47.54
+      ],
+      "share": 0.5794
+     }
+    },
+    "hisFile": {
+     "darkUnderLum": 105.9,
+     "leastLum": 0.0,
+     "lumOfThe85th": 235.2,
+     "openPx": 199519,
+     "darkPx": 76559,
+     "darksWeightMiddle": [
+      -55.496,
+      -0.283
+     ],
+     "darksBoxX": [
+      -65.94,
+      -45.24
+     ],
+     "darksBoxY": [
+      -6.92,
+      5.43
+     ],
+     "opensWeightMiddle": [
+      -58.684,
+      -2.734
+     ],
+     "opensBoxX": [
+      -81.39,
+      -35.74
+     ],
+     "opensBoxY": [
+      -11.17,
+      5.43
+     ],
+     "onTheMiddleRow": {
+      "rowY": -2.845,
+      "openFromToX": [
+       -80.34,
+       -37.89
+      ],
+      "darkFromToX": [
+       -64.19,
+       -47.84
+      ],
+      "share": 0.5724
+     }
+    },
+    "theBuiltHeadsLessHis": {
+     "darksWeightMiddle": [
+      0.317,
+      0.041
+     ],
+     "darksBoxX": [
+      0.65,
+      -0.2
+     ],
+     "darkPx": -3115,
+     "openPx": -6771,
+     "shareOnTheMiddleRow": 0.007,
+     "theDarksEdgesByQuartersOfTheRowsFromTheTop": [
+      {
+       "rowsFromToY": [
+        5.3,
+        2.35
+       ],
+       "theDarksFirstPx": 0.517,
+       "theDarksLastPx": -0.183
+      },
+      {
+       "rowsFromToY": [
+        2.3,
+        -0.65
+       ],
+       "theDarksFirstPx": 0.617,
+       "theDarksLastPx": 0.007
+      },
+      {
+       "rowsFromToY": [
+        -0.7,
+        -3.65
+       ],
+       "theDarksFirstPx": 0.513,
+       "theDarksLastPx": 0.09
+      },
+      {
+       "rowsFromToY": [
+        -3.7,
+        -6.65
+       ],
+       "theDarksFirstPx": 0.842,
+       "theDarksLastPx": 0.148
+      }
+     ]
+    }
+   },
+   "pictureRight (eyeball_L)": {
+    "theBuiltHead": {
+     "darkUnderLum": 105.7,
+     "leastLum": 0.0,
+     "lumOfThe85th": 234.9,
+     "openPx": 199071,
+     "darkPx": 83542,
+     "darksWeightMiddle": [
+      49.916,
+      1.27
+     ],
+     "darksBoxX": [
+      39.41,
+      61.01
+     ],
+     "darksBoxY": [
+      -5.63,
+      7.02
+     ],
+     "opensWeightMiddle": [
+      51.77,
+      -0.628
+     ],
+     "opensBoxX": [
+      28.01,
+      74.81
+     ],
+     "opensBoxY": [
+      -8.48,
+      7.02
+     ],
+     "onTheMiddleRow": {
+      "rowY": -0.705,
+      "openFromToX": [
+       29.96,
+       73.21
+      ],
+      "darkFromToX": [
+       40.96,
+       59.31
+      ],
+      "share": 0.4659
+     }
+    },
+    "hisFile": {
+     "darkUnderLum": 105.5,
+     "leastLum": 0.0,
+     "lumOfThe85th": 234.4,
+     "openPx": 199915,
+     "darkPx": 84178,
+     "darksWeightMiddle": [
+      49.844,
+      1.275
+     ],
+     "darksBoxX": [
+      38.81,
+      60.81
+     ],
+     "darksBoxY": [
+      -5.73,
+      7.12
+     ],
+     "opensWeightMiddle": [
+      51.814,
+      -0.706
+     ],
+     "opensBoxX": [
+      28.06,
+      73.71
+     ],
+     "opensBoxY": [
+      -9.03,
+      7.22
+     ],
+     "onTheMiddleRow": {
+      "rowY": -0.905,
+      "openFromToX": [
+       30.71,
+       73.11
+      ],
+      "darkFromToX": [
+       41.21,
+       59.16
+      ],
+      "share": 0.4587
+     }
+    },
+    "theBuiltHeadsLessHis": {
+     "darksWeightMiddle": [
+      0.072,
+      -0.005
+     ],
+     "darksBoxX": [
+      0.6,
+      0.2
+     ],
+     "darkPx": -636,
+     "openPx": -844,
+     "shareOnTheMiddleRow": 0.0072,
+     "theDarksEdgesByQuartersOfTheRowsFromTheTop": [
+      {
+       "rowsFromToY": [
+        6.99,
+        3.89
+       ],
+       "theDarksFirstPx": 0.263,
+       "theDarksLastPx": -0.1
+      },
+      {
+       "rowsFromToY": [
+        3.84,
+        0.74
+       ],
+       "theDarksFirstPx": 0.105,
+       "theDarksLastPx": 0.01
+      },
+      {
+       "rowsFromToY": [
+        0.69,
+        -2.41
+       ],
+       "theDarksFirstPx": -0.021,
+       "theDarksLastPx": 0.011
+      },
+      {
+       "rowsFromToY": [
+        -2.46,
+        -5.56
+       ],
+       "theDarksFirstPx": 0.167,
+       "theDarksLastPx": -0.003
+      }
+     ]
+    }
+   }
+  },
+  "rough": {
+   "gitBlob": "1227c160da3d4cc28f4a0ba65684d27472723b43",
+   "bytes": 3540812,
+   "pictureLeft (eyeball_R)": {
+    "theBuiltHead": {
+     "darkUnderLum": 106.2,
+     "leastLum": 0.0,
+     "lumOfThe85th": 235.9,
+     "openPx": 197374,
+     "darkPx": 73417,
+     "darksWeightMiddle": [
+      -55.221,
+      -0.239
+     ],
+     "darksBoxX": [
+      -65.39,
+      -45.39
+     ],
+     "darksBoxY": [
+      -6.57,
+      5.43
+     ],
+     "opensWeightMiddle": [
+      -58.854,
+      -2.818
+     ],
+     "opensBoxX": [
+      -80.64,
+      -36.09
+     ],
+     "opensBoxY": [
+      -11.82,
+      5.43
+     ],
+     "onTheMiddleRow": {
+      "rowY": -3.195,
+      "openFromToX": [
+       -79.94,
+       -38.59
+      ],
+      "darkFromToX": [
+       -63.44,
+       -47.94
+      ],
+      "share": 0.5859
+     }
+    },
+    "hisFile": {
+     "darkUnderLum": 105.9,
+     "leastLum": 0.0,
+     "lumOfThe85th": 235.2,
+     "openPx": 199519,
+     "darkPx": 76559,
+     "darksWeightMiddle": [
+      -55.496,
+      -0.283
+     ],
+     "darksBoxX": [
+      -65.94,
+      -45.24
+     ],
+     "darksBoxY": [
+      -6.92,
+      5.43
+     ],
+     "opensWeightMiddle": [
+      -58.684,
+      -2.734
+     ],
+     "opensBoxX": [
+      -81.39,
+      -35.74
+     ],
+     "opensBoxY": [
+      -11.17,
+      5.43
+     ],
+     "onTheMiddleRow": {
+      "rowY": -2.845,
+      "openFromToX": [
+       -80.34,
+       -37.89
+      ],
+      "darkFromToX": [
+       -64.19,
+       -47.84
+      ],
+      "share": 0.5724
+     }
+    },
+    "theBuiltHeadsLessHis": {
+     "darksWeightMiddle": [
+      0.275,
+      0.044
+     ],
+     "darksBoxX": [
+      0.55,
+      -0.15
+     ],
+     "darkPx": -3142,
+     "openPx": -2145,
+     "shareOnTheMiddleRow": 0.0135,
+     "theDarksEdgesByQuartersOfTheRowsFromTheTop": [
+      {
+       "rowsFromToY": [
+        5.4,
+        2.45
+       ],
+       "theDarksFirstPx": 0.415,
+       "theDarksLastPx": -0.308
+      },
+      {
+       "rowsFromToY": [
+        2.4,
+        -0.55
+       ],
+       "theDarksFirstPx": 0.564,
+       "theDarksLastPx": -0.006
+      },
+      {
+       "rowsFromToY": [
+        -0.6,
+        -3.55
+       ],
+       "theDarksFirstPx": 0.486,
+       "theDarksLastPx": 0.078
+      },
+      {
+       "rowsFromToY": [
+        -3.6,
+        -6.55
+       ],
+       "theDarksFirstPx": 0.763,
+       "theDarksLastPx": 0.183
+      }
+     ]
+    }
+   },
+   "pictureRight (eyeball_L)": {
+    "theBuiltHead": {
+     "darkUnderLum": 105.7,
+     "leastLum": 0.0,
+     "lumOfThe85th": 235.0,
+     "openPx": 195690,
+     "darkPx": 82958,
+     "darksWeightMiddle": [
+      49.923,
+      1.247
+     ],
+     "darksBoxX": [
+      39.36,
+      61.01
+     ],
+     "darksBoxY": [
+      -5.58,
+      7.02
+     ],
+     "opensWeightMiddle": [
+      51.953,
+      -0.645
+     ],
+     "opensBoxX": [
+      28.51,
+      74.56
+     ],
+     "opensBoxY": [
+      -8.53,
+      7.02
+     ],
+     "onTheMiddleRow": {
+      "rowY": -0.755,
+      "openFromToX": [
+       30.91,
+       72.96
+      ],
+      "darkFromToX": [
+       41.01,
+       59.11
+      ],
+      "share": 0.4548
+     }
+    },
+    "hisFile": {
+     "darkUnderLum": 105.5,
+     "leastLum": 0.0,
+     "lumOfThe85th": 234.4,
+     "openPx": 199915,
+     "darkPx": 84178,
+     "darksWeightMiddle": [
+      49.844,
+      1.275
+     ],
+     "darksBoxX": [
+      38.81,
+      60.81
+     ],
+     "darksBoxY": [
+      -5.73,
+      7.12
+     ],
+     "opensWeightMiddle": [
+      51.814,
+      -0.706
+     ],
+     "opensBoxX": [
+      28.06,
+      73.71
+     ],
+     "opensBoxY": [
+      -9.03,
+      7.22
+     ],
+     "onTheMiddleRow": {
+      "rowY": -0.905,
+      "openFromToX": [
+       30.71,
+       73.11
+      ],
+      "darkFromToX": [
+       41.21,
+       59.16
+      ],
+      "share": 0.4587
+     }
+    },
+    "theBuiltHeadsLessHis": {
+     "darksWeightMiddle": [
+      0.079,
+      -0.028
+     ],
+     "darksBoxX": [
+      0.55,
+      0.2
+     ],
+     "darkPx": -1220,
+     "openPx": -4225,
+     "shareOnTheMiddleRow": -0.0039,
+     "theDarksEdgesByQuartersOfTheRowsFromTheTop": [
+      {
+       "rowsFromToY": [
+        6.99,
+        3.89
+       ],
+       "theDarksFirstPx": 0.484,
+       "theDarksLastPx": -0.229
+      },
+      {
+       "rowsFromToY": [
+        3.84,
+        0.74
+       ],
+       "theDarksFirstPx": 0.127,
+       "theDarksLastPx": -0.013
+      },
+      {
+       "rowsFromToY": [
+        0.69,
+        -2.41
+       ],
+       "theDarksFirstPx": -0.048,
+       "theDarksLastPx": -0.02
+      },
+      {
+       "rowsFromToY": [
+        -2.46,
+        -5.56
+       ],
+       "theDarksFirstPx": 0.157,
+       "theDarksLastPx": -0.027
+      }
+     ]
+    }
+   }
+  }
+ }
+}

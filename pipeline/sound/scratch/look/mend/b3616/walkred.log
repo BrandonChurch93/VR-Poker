@@ -1,0 +1,48 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/livesound.leastfade.test.ts (10 tests | 1 failed) 1085ms
+     ✓ a stop row with fadeTicks 0, as the shop writes its loops' stops, ends its voice over stopFadeSeconds and not in 0 s 130ms
+     ✓ a stop row with a fade shorter than stopFadeSeconds (1 tick) is held to stopFadeSeconds 3ms
+     ✓ a longer fade in a stop row stands as written: 3 ticks (0.05 s) and 18 ticks (0.3 s) 5ms
+     ✓ a loop's play row with fadeTicks 0 comes in over stopFadeSeconds from 0, and not at its full level at once 6ms
+     ✓ a longer rise in a loop's play row stands as written (30 ticks, as the beds' rows carry) 3ms
+     ✓ a play row that is no loop, with fadeTicks 0, starts at its full level at once, as before 5ms
+     ✓ the rise and the fall of a loop with fadeTicks 0 are the same seconds in a clip's mix as on the page  922ms
+     ✓ the walk finds the callers there are: the mix of a take, the sampler, the places, the talk's review, the room's click 0ms
+     × no caller of renderMix hands no least fade 8ms
+     ✓ the radio's sampler has no call of its own: it mixes through mixTake, which hands the number 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.leastfade.test.ts > every caller of the clip tool's mixer hands it the player's least fade (B3621 (2)) > no caller of renderMix hands no least fade
+AssertionError: callers of renderMix that hand no leastFadeSeconds: tools/mix.mjs:404, tools/mix.mjs:405, tools/places.mjs:77, tools/sampler.mjs:421, tools/talkreview.mjs:504: expected [ 'tools/mix.mjs:404', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tools/mix.mjs:404",
++   "tools/mix.mjs:405",
++   "tools/places.mjs:77",
++   "tools/sampler.mjs:421",
++   "tools/talkreview.mjs:504",
++ ]
+
+ ❯ tests/livesound.leastfade.test.ts:246:98
+    244|   it("no caller of renderMix hands no least fade", () => {
+    245|     const without = calls.filter((c) => !c.args.includes("...leastFade…
+    246|     expect(without, `callers of renderMix that hand no leastFadeSecond…
+       |                                                                                                  ^
+    247|   });
+    248|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  12:55:38
+   Duration  1.96s (transform 488ms, setup 0ms, import 690ms, tests 1.08s, environment 0ms)
+

@@ -1,0 +1,20 @@
+import { it } from "vitest";
+import { config } from "../src/core/config";
+import { createEngine } from "../src/core/engine";
+import { makeSystems } from "../src/core/systems";
+import type { System } from "../src/core/world";
+import { actionMarks } from "../src/scenes/sal/puppet/api";
+
+it("when a man drums the rail", () => {
+  for (const seed of [1987, 2, 3]) {
+    const seen: string[] = [];
+    const rec: System = { name: "test.rec", slot: "room", init() {}, step(world, _i, tick) {
+      for (const man of ["Sal", "Vince", "Donnie"] as const) { const s = world.men[man]; if (s.action === "drum the rail" && s.actionSince === tick) seen.push(`${man} since ${tick} until ${s.actionUntil} marks ${actionMarks(world, man).map((m) => `${m.mark}@${m.tick - tick}`).join(",")}`); }
+    } };
+    const systems = makeSystems().systems.flatMap((s) => (s.slot === "room" ? [rec, s] : [s]));
+    const t0 = Date.now();
+    const e = createEngine({ seed, mode: "capture", preset: "night.first", config, systems, autoplay: true });
+    e.step(12000);
+    console.log(`seed ${seed}: ${seen.length} in 12000 ticks (${Date.now() - t0} ms): ${seen.slice(0, 6).join(" | ")}`);
+  }
+}, 120000);
