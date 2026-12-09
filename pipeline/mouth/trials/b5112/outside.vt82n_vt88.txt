@@ -1,0 +1,4 @@
+vince_film_seat6_laugh: px differing at all 56; by more than 8 on a channel 37 (x 566..579, y 682..689); of them inside the box x 546..605, y 657..709: 37; outside: 0
+vince_film_seat6_laugh.parts: px differing at all 56; by more than 8 on a channel 49 (x 566..579, y 681..689); of them inside the box x 546..605, y 657..709: 49; outside: 0
+vince_film_seat_laugh: px differing at all 18; by more than 8 on a channel 11 (x 553..559, y 611..614); of them inside the box x 533..580, y 589..632: 11; outside: 0
+vince_film_seat_laugh.parts: px differing at all 18; by more than 8 on a channel 14 (x 553..559, y 610..614); of them inside the box x 533..580, y 589..632: 14; outside: 0

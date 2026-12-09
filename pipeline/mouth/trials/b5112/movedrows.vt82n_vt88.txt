@@ -1,0 +1,29 @@
+rows 24524; triangles the same: True; _PART the same: True; POSITION rows that differ: 61, by _PART {2: 61}; unit x 1000 = mm
+the lower row (_PART 2): rows 804, teeth (joined pieces) 12; front to back:
+  x   -5.8 z  +42.0: rows 73; top y -110.91 -> -110.91; rows moved in y +0.00 .. +0.00 mm, in x or z up to 0.00
+  x   +3.6 z  +41.6: rows 73; top y -110.51 -> -110.51; rows moved in y +0.00 .. +0.00 mm, in x or z up to 0.00
+  x  -14.8 z  +38.8: rows 73; top y -109.13 -> -109.13; rows moved in y +0.00 .. +0.00 mm, in x or z up to 0.00
+  x  +12.7 z  +38.3: rows 73; top y -108.99 -> -108.99; rows moved in y +0.00 .. +0.00 mm, in x or z up to 0.00
+  x  -23.3 z  +31.8: rows 73; top y -114.44 -> -114.44; rows moved in y +0.00 .. +0.00 mm, in x or z up to 0.00
+  x  +21.2 z  +31.3: rows 73; top y -115.08 -> -115.08; rows moved in y +0.00 .. +0.00 mm, in x or z up to 0.00
+  x  +26.9 z  +21.7: rows 61; top y -119.40 -> -119.40; rows moved in y +0.00 .. +0.00 mm, in x or z up to 0.00
+  x  -29.0 z  +21.4: rows 61; top y -119.13 -> -119.13; rows moved in y +0.00 .. +0.00 mm, in x or z up to 0.00
+  x  -31.1 z   +9.9: rows 61; top y -119.58 -> -119.58; rows moved in y +0.00 .. +0.00 mm, in x or z up to 0.00
+  x  +29.4 z   +9.8: rows 61; top y -119.92 -> -119.92; rows moved in y +0.00 .. +0.00 mm, in x or z up to 0.00
+  x  -31.8 z   -5.4: rows 61; top y -119.63 -> -119.63; rows moved in y +0.00 .. +0.00 mm, in x or z up to 0.00
+  x  +30.0 z   -5.8: rows 61; top y -119.09 -> -122.77; rows moved in y -3.68 .. -3.68 mm, in x or z up to 0.00
+shapes 68; with a place delta that differs: 14
+  jawOpen: rows 61, by _PART {2: 61}, greatest 0.71 mm
+  viseme_PP: rows 61, by _PART {2: 61}, greatest 0.06 mm
+  viseme_TH: rows 61, by _PART {2: 61}, greatest 0.25 mm
+  viseme_DD: rows 61, by _PART {2: 61}, greatest 0.12 mm
+  viseme_kk: rows 61, by _PART {2: 61}, greatest 0.18 mm
+  viseme_CH: rows 61, by _PART {2: 61}, greatest 0.09 mm
+  viseme_SS: rows 61, by _PART {2: 61}, greatest 0.05 mm
+  viseme_nn: rows 61, by _PART {2: 61}, greatest 0.08 mm
+  viseme_RR: rows 61, by _PART {2: 61}, greatest 0.10 mm
+  viseme_aa: rows 61, by _PART {2: 61}, greatest 0.19 mm
+  viseme_E: rows 61, by _PART {2: 61}, greatest 0.22 mm
+  viseme_I: rows 61, by _PART {2: 61}, greatest 0.10 mm
+  viseme_O: rows 61, by _PART {2: 61}, greatest 0.27 mm
+  viseme_U: rows 61, by _PART {2: 61}, greatest 0.08 mm

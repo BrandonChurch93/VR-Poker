@@ -1,0 +1,9 @@
+film: the fit's report, the refit VT82n against VT88: fields 1031, the same 1024, differing 7
+  /lowerToothSink/0/loweredMoreMm: None -> 2.0
+  /lowerToothSink/0/points: None -> 61
+  /lowerToothSink/0/tooth: None -> x +16.8 z -30.7
+  /neck/backwardStepsBent/jawOpen/0: 264 -> 267
+  /neck/backwardStepsBent/viseme_O/0: 230 -> 231
+  /neck/backwardStepsBent/viseme_TH/0: 186 -> 187
+  /neck/backwardStepsBent/viseme_kk/0: 137 -> 138
+rough: the fit's report, the refit VT82n against VT88: fields 634, the same 634, differing 0
