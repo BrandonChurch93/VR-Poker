@@ -1,0 +1,276 @@
+THE POT: HOW ITS PAIRS ARISE, AND WHAT A RULE OF HALF WOULD GIVE ON THE PLAYED NIGHT (the lead's B4743 (3))
+A print and no code: nothing of the game is changed. The first builder's probe, run on
+26d2d37919df26485372bdfb1c88aa85c82ca2a2 (agent/blender-table-seat-turn), tree clean, the probe copied into tests/
+and taken out again:
+  cp /dev/shm/zzhold/zz_half.test.ts tests/ && NO_COLOR=1 timeout 900 npx vitest run --project unit tests/zz_half.test.ts
+Dec 9, 2026, 12:08:40 to 12:09:09 AM MT, 1 passed. Headset: UNKNOWN.
+The night: night.first, seed 2, autoplay, to the third pot pushed. Part A reads the game's own heap. Part B lays the
+same pieces again OUTSIDE the game, in the game's order and at the game's places and turns, by four rules:
+  game   the game's own rule, rebuilt (levels 0 of 34 differ from the game's at tick 13,710: the check of the model)
+  any    the height by the highest top under ANY part (the dropped rest trial's rule), no place moved
+  halfA  the height as any; laid only where half of its outline is held by the tops just under it, or on the clear
+         felt; else at the nearest place (2.5 mm grid, its turn kept, its middle inside the heap's cap) that is so
+  halfM  the game's height by the MIDDLE kept; laid only where half is held, else the nearest such place
+"Air under more than half" = under half of its outline lies over a top of the level just under it (67 x 31 points).
+The lines as the probe printed them:
+
+ZZH the night: 20954 ticks, 3 pots pushed; pot stacks come to rest 52 times (52 after a way of their own, 0 taken where they lay), left 38 times; at a heap place (potPlace) 52 of 52
+ZZH A. the game's heap at tick 13710: 34 stacks at rest, 27 pairs by the game's gapBetween, 27 by my oblongs (my corners from the game's footprint at the most 0.0000 mm; undersides off a whole level 0); at a heap place 34 of 34
+ZZH A. stacks by level (0 on the felt): 0: 1, 1: 1, 2: 1, 3: 1, 4: 2, 5: 3, 6: 4, 7: 5, 8: 5, 9: 7, 10: 2, 11: 2; pairs by level: 4: 1, 5: 3, 6: 4, 7: 6, 8: 5, 9: 7, 10: 1
+ZZH A. of all 561 pairs of stacks, outlines over one another 373; of them on ONE level (in one another) 27; in how many of those the middle of one lies inside the other's outline: 4
+ZZH A. how much of one oblong lies in the other, in 100, the 27 pairs: least 0.1, middle 12.4, most 48.2; pairs over 25 in 100: 7
+ZZH A. stacks with air under more than half (2 mm grid): 4 of 34; the highest top 72.00000000000001 mm
+ZZH A. the heap's places alone, N stacks laid in turn at potPlace(0) to potPlace(N-1), each resting on the top under its middle: 5: 1 pairs, top 24 mm; 10: 5 pairs, top 36.00000000000001 mm; 15: 12 pairs, top 42 mm; 20: 19 pairs, top 42 mm; 25: 24 pairs, top 48 mm; 30: 29 pairs, top 54 mm; 34: 33 pairs, top 60 mm
+ZZH A. potPlace: the n-th place lies 18 mm x root n from the middle (place 1: 18.0 mm, place 10: 56.9, place 27 on: 93.5, the cap 93.5); a stack is 134 x 63 mm
+ZZH B. rule game at tick 13710: 34 stacks in my laying, 34 in the game; levels that differ from the game's 0; pairs 27 (the game 27); top 72.00000000000001 mm
+ZZH B. rule game: the most stacks 34 (by level, the felt first: 1 1 1 1 2 3 4 5 5 7 2 2); pairs in one another, the most 27 (tick 13699); air under more than half, the most at once 4 (tick 13212), when laid 4 of 52; the highest top 72.00000000000001 mm (tick 13694, 32 stacks); laid on the felt 3; risen after being laid 5 times; moved from the asked place 0 of 52, the greatest 0.0 mm (tick 0), the mean of the moved 0 mm; no place found 0; the farthest corner from the middle 167.5 mm (the line 160)
+ZZH B. rule any at tick 13710: 34 stacks in my laying, 34 in the game; levels that differ from the game's 30; pairs 0 (the game 27); top 126 mm
+ZZH B. rule any: the most stacks 34 (by level, the felt first: 1 1 1 1 1 2 1 2 1 1 2 2 2 2 2 3 2 2 2 2 1); pairs in one another, the most 0; air under more than half, the most at once 26 (tick 13699), when laid 36 of 52; the highest top 126 mm (tick 13699, 34 stacks); laid on the felt 3; risen after being laid 0 times; moved from the asked place 0 of 52, the greatest 0.0 mm (tick 0), the mean of the moved 0 mm; no place found 0; the farthest corner from the middle 167.5 mm (the line 160)
+ZZH B. rule halfA at tick 13710: 34 stacks in my laying, 34 in the game; levels that differ from the game's 31; pairs 0 (the game 27); top 162 mm
+ZZH B. rule halfA: the most stacks 34 (by level, the felt first: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 1 1); pairs in one another, the most 0; air under more than half, the most at once 5 (tick 13065), when laid 9 of 52; the highest top 162 mm (tick 13699, 34 stacks); laid on the felt 3; risen after being laid 0 times; moved from the asked place 32 of 52, the greatest 77.9 mm (tick 13212), the mean of the moved 41.4 mm; no place found 9; the farthest corner from the middle 166.2 mm (the line 160)
+ZZH B. rule halfM at tick 13710: 34 stacks in my laying, 34 in the game; levels that differ from the game's 27; pairs 31 (the game 27); top 66 mm
+ZZH B. rule halfM: the most stacks 34 (by level, the felt first: 3 2 2 4 5 5 4 3 2 2 2); pairs in one another, the most 31 (tick 13699); air under more than half, the most at once 1 (tick 3661), when laid 0 of 52; the highest top 66 mm (tick 13218, 26 stacks); laid on the felt 5; risen after being laid 7 times; moved from the asked place 15 of 52, the greatest 17.7 mm (tick 10457), the mean of the moved 10.7 mm; no place found 0; the farthest corner from the middle 167.4 mm (the line 160)
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+
+THE PROBE, whole:
+
+// PROBE of the first builder, never committed (the lead's B4743 (3): a print and no code). The pot in the played
+// night (night.first, seed 2, autoplay, three pots pushed):
+//  A. how the pairs in one another arise: at the tick of the most pairs, each pair's levels, what lies under each
+//     one's middle, how much of one oblong lies over the other; and whether each stack lies at a heap place.
+//  B. the same night's pot laid again OUTSIDE the game, piece by piece as the game laid and took them, by three
+//     rules: the middle (the game's), any part (the dropped rest trial's), and half (B4743 (3)).
+import { describe, it } from "vitest";
+import type { Thing } from "../src/core/world";
+import { startNight } from "../src/capture/worldtake";
+import { footprintOf, gapBetween, kindOf } from "../src/scenes/table";
+import { LINE, TABLE } from "../src/scenes/table/layout";
+import { potPlace } from "../src/scenes/table/money";
+
+type Flat = [number, number];
+interface Piece { id: string; x: number; z: number; yaw: number; level: number; poly: Flat[]; askedX: number; askedZ: number; seq: number; idx?: number }
+const S = kindOf("stack").size;
+const AREA = S[0] * S[2];
+const EPS = 1e-9;
+const polyAt = (x: number, z: number, yaw: number): Flat[] => {
+  const c = Math.cos(yaw), s = Math.sin(yaw), hx = S[0] / 2, hz = S[2] / 2;
+  return ([[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]] as Flat[]).map(([lx, lz]) => [x + lx * c + lz * s, z - lx * s + lz * c] as Flat);
+};
+const areaOf = (p: Flat[]): number => { let a = 0; for (let i = 0; i < p.length; i++) { const q = p[(i + 1) % p.length]; a += p[i][0] * q[1] - q[0] * p[i][1]; } return Math.abs(a) / 2; };
+const clip = (subject: Flat[], clipper: Flat[]): Flat[] => {
+  let out = subject;
+  const sign = Math.sign((clipper[1][0] - clipper[0][0]) * (clipper[2][1] - clipper[1][1]) - (clipper[1][1] - clipper[0][1]) * (clipper[2][0] - clipper[1][0])) || 1;
+  for (let i = 0; i < clipper.length && out.length; i++) {
+    const a = clipper[i], b = clipper[(i + 1) % clipper.length];
+    const side = (p: Flat) => sign * ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]));
+    const next: Flat[] = [];
+    for (let j = 0; j < out.length; j++) {
+      const p = out[j], q = out[(j + 1) % out.length];
+      const sp = side(p), sq = side(q);
+      if (sp >= 0) next.push(p);
+      if ((sp >= 0) !== (sq >= 0)) { const t = sp / (sp - sq); next.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); }
+    }
+    out = next;
+  }
+  return out;
+};
+const over = (a: Flat[], b: Flat[]): number => { const c = clip(a, b); return c.length < 3 ? 0 : areaOf(c); };
+const inside = (p: Flat, poly: Flat[]): boolean => over([[p[0] - 1e-5, p[1] - 1e-5], [p[0] + 1e-5, p[1] - 1e-5], [p[0] + 1e-5, p[1] + 1e-5], [p[0] - 1e-5, p[1] + 1e-5]], poly) > 2e-10;
+const yawOf = (q: readonly number[]): number => 2 * Math.atan2(q[1], q[3]);
+
+type Rule = "middle" | "any" | "half";
+/** The level a piece would take at a place by a rule, and how much of it the tops just under it hold (a share). */
+const levelAt = (heap: Piece[], poly: Flat[], mid: Flat, rule: Rule, below = Infinity): { level: number; held: number; meets: number } => {
+  let level = 0, meets = 0;
+  const overs: { p: Piece; a: number }[] = [];
+  for (const p of heap) {
+    if (p.level >= below) continue;
+    const a = over(poly, p.poly);
+    if (a <= EPS) continue;
+    meets++;
+    overs.push({ p, a });
+    if (rule === "middle" ? inside(mid, p.poly) : true) level = Math.max(level, p.level + 1);
+  }
+  let held = level === 0 ? 1 : 0;
+  if (level > 0) { for (const o of overs) if (o.p.level === level - 1) held += o.a; held = Math.min(1, held / AREA); }
+  return { level, held, meets };
+};
+const pairsOf = (heap: Piece[]): number => { let n = 0; for (let i = 0; i < heap.length; i++) for (let j = i + 1; j < heap.length; j++) if (heap[i].level === heap[j].level && over(heap[i].poly, heap[j].poly) > EPS) n++; return n; };
+/** How much of a piece has a top (or the felt) right under it, as a share: by a 2 mm grid, for heaps where one level's stacks lie over one another. */
+const heldShare = (heap: Piece[], t: Piece): number => {
+  if (t.level === 0) return 1;
+  const under = heap.filter((p) => p.level === t.level - 1 && over(t.poly, p.poly) > EPS);
+  let n = 0, h = 0;
+  const o = t.poly[0], ex: Flat = [t.poly[1][0] - o[0], t.poly[1][1] - o[1]], ez: Flat = [t.poly[3][0] - o[0], t.poly[3][1] - o[1]];
+  for (let i = 0; i < 67; i++) for (let j = 0; j < 31; j++) {
+    const u = (i + 0.5) / 67, v = (j + 0.5) / 31; const pt: Flat = [o[0] + ex[0] * u + ez[0] * v, o[1] + ex[1] * u + ez[1] * v];
+    n++; if (under.some((p) => inside(pt, p.poly))) h++;
+  }
+  return h / n;
+};
+const CAP = LINE.potDiscRadius - S[2] / 2;
+const GRID = 0.0025;
+
+describe("zz half", () => {
+  it("print", { timeout: 900_000 }, () => {
+    const tall = S[1];
+    const n = startNight({ preset: "night.first", seed: 2, autoplay: true });
+    const heapPlaces = Array.from({ length: 400 }, (_, k) => potPlace(k).at);
+    const atHeapPlace = (x: number, z: number): number => heapPlaces.findIndex((at) => Math.hypot(x - at[0], z - at[1]) <= 1e-6);
+    type Ev = { tick: number; kind: "arrive" | "leave"; id: string; x: number; z: number; yaw: number; y: number; slid: boolean; idx: number };
+    const idxOf = new Map<string, number>();
+    const events: Ev[] = [];
+    let last = new Map<string, { x: number; z: number; yaw: number; y: number }>();
+    const wasOnPath = new Set<string>();
+    let pots = 0, tick = 0, mostPairs = 0, mostPairsAt = 0;
+    let dump: { t: Thing; x: number; z: number; yaw: number; y: number; fp: Flat[] }[] = [];
+    let mostAir = 0, mostAirAt = 0;
+    while (pots < 3 && tick < 30000) {
+      n.engine.step(1); tick++;
+      for (const e of n.engine.world.game.happenings) if (e.kind === "pot_pushed") pots++;
+      const now = new Map<string, { x: number; z: number; yaw: number; y: number }>();
+      const rest: Thing[] = [];
+      for (const t of n.engine.world.things.list as Thing[]) {
+        if (!t || t.kind !== "stack" || t.data?.spot !== "pot") continue;
+        if (t.data?.path === true) { wasOnPath.add(t.id); continue; }
+        if (t.where !== "table" || t.heldBy !== null) continue;
+        now.set(t.id, { x: t.p[0], z: t.p[2], yaw: yawOf(t.q), y: t.p[1] });
+        idxOf.set(t.id, (n.engine.world.things.list as Thing[]).indexOf(t));
+        rest.push(t);
+      }
+      for (const [id, was] of last) { const is = now.get(id); if (!is || Math.hypot(is.x - was.x, is.z - was.z) > 1e-7 || Math.abs(is.yaw - was.yaw) > 1e-7) events.push({ tick, kind: "leave", id, ...was, slid: false, idx: idxOf.get(id) ?? -1 }); }
+      for (const [id, is] of now) { const was = last.get(id); if (!was || Math.hypot(is.x - was.x, is.z - was.z) > 1e-7 || Math.abs(is.yaw - was.yaw) > 1e-7) { events.push({ tick, kind: "arrive", id, ...is, slid: wasOnPath.has(id), idx: idxOf.get(id) ?? -1 }); wasOnPath.delete(id); } }
+      last = now;
+      if (tick % 30 !== 0) continue;
+      let pairs = 0;
+      for (let i = 0; i < rest.length; i++) for (let j = i + 1; j < rest.length; j++) {
+        if (tall - Math.abs(rest[i].p[1] - rest[j].p[1]) <= 1e-6) continue;
+        if (gapBetween(footprintOf(rest[i]), footprintOf(rest[j])) <= 0) pairs++;
+      }
+      if (pairs > mostPairs) { mostPairs = pairs; mostPairsAt = tick; dump = rest.map((t) => ({ t, x: t.p[0], z: t.p[2], yaw: yawOf(t.q), y: t.p[1], fp: (footprintOf(t) as Flat[]).map((c) => [c[0], c[1]] as Flat) })); }
+      void mostAir; void mostAirAt;
+    }
+    if (process.env.ZZ_EV) { console.log(`ZZH EV ${events.map((e) => `${e.tick}${e.kind === "arrive" ? "+" : "-"}${e.id.replace("stack.", "")}@${atHeapPlace(e.x, e.z)}y${Math.round((e.y - S[1] / 2 - TABLE.feltY) / S[1])}`).join(" ")}`); }
+    const arrives = events.filter((e) => e.kind === "arrive");
+    const leaves = events.filter((e) => e.kind === "leave");
+    console.log(`ZZH the night: ${tick} ticks, ${pots} pots pushed; pot stacks come to rest ${arrives.length} times (${arrives.filter((e) => e.slid).length} after a way of their own, ${arrives.filter((e) => !e.slid).length} taken where they lay), left ${leaves.length} times; at a heap place (potPlace) ${arrives.filter((e) => atHeapPlace(e.x, e.z) >= 0).length} of ${arrives.length}`);
+
+    // A. The game's heap at the tick of the most pairs.
+    {
+      const first = new Map<string, number>(); arrives.forEach((e, k) => { if (e.tick <= mostPairsAt) first.set(e.id, k); });
+      const heap: Piece[] = dump.map((d) => ({ id: d.t.id, x: d.x, z: d.z, yaw: d.yaw, level: Math.round((d.y - tall / 2 - TABLE.feltY) / tall), poly: polyAt(d.x, d.z, d.yaw), askedX: d.x, askedZ: d.z, seq: first.get(d.t.id) ?? -1 }));
+      const offGrid = dump.filter((d) => Math.abs((d.y - tall / 2 - TABLE.feltY) / tall - Math.round((d.y - tall / 2 - TABLE.feltY) / tall)) > 1e-3).length;
+      // my oblong against the game's footprint
+      let worst = 0; dump.forEach((d, k) => { const fp = d.fp; for (const c of fp) worst = Math.max(worst, Math.min(...heap[k].poly.map((q) => Math.hypot(q[0] - c[0], q[1] - c[1])))); });
+      const byLevel: Record<number, number> = {}; for (const p of heap) byLevel[p.level] = (byLevel[p.level] ?? 0) + 1;
+      let pairs = 0, midIn = 0; const shares: number[] = []; const pairLevel: Record<number, number> = {};
+      for (let i = 0; i < heap.length; i++) for (let j = i + 1; j < heap.length; j++) {
+        if (heap[i].level !== heap[j].level) continue;
+        const a = over(heap[i].poly, heap[j].poly); if (a <= EPS) continue;
+        pairs++; shares.push(100 * a / AREA); pairLevel[heap[i].level] = (pairLevel[heap[i].level] ?? 0) + 1;
+        if (inside([heap[i].x, heap[i].z], heap[j].poly) || inside([heap[j].x, heap[j].z], heap[i].poly)) midIn++;
+      }
+      shares.sort((a, b) => a - b);
+      const anyOver = (() => { let m = 0; for (let i = 0; i < heap.length; i++) for (let j = i + 1; j < heap.length; j++) if (over(heap[i].poly, heap[j].poly) > EPS) m++; return m; })();
+      const air = heap.filter((p) => heldShare(heap, p) < 0.5).length;
+      console.log(`ZZH A. the game's heap at tick ${mostPairsAt}: ${heap.length} stacks at rest, ${mostPairs} pairs by the game's gapBetween, ${pairs} by my oblongs (my corners from the game's footprint at the most ${(worst * 1000).toFixed(4)} mm; undersides off a whole level ${offGrid}); at a heap place ${heap.filter((p) => atHeapPlace(p.x, p.z) >= 0).length} of ${heap.length}`);
+      console.log(`ZZH A. stacks by level (0 on the felt): ${Object.keys(byLevel).map(Number).sort((a, b) => a - b).map((k) => `${k}: ${byLevel[k]}`).join(", ")}; pairs by level: ${Object.keys(pairLevel).map(Number).sort((a, b) => a - b).map((k) => `${k}: ${pairLevel[k]}`).join(", ")}`);
+      console.log(`ZZH A. of all ${heap.length * (heap.length - 1) / 2} pairs of stacks, outlines over one another ${anyOver}; of them on ONE level (in one another) ${pairs}; in how many of those the middle of one lies inside the other's outline: ${midIn}`);
+      console.log(`ZZH A. how much of one oblong lies in the other, in 100, the ${pairs} pairs: least ${shares[0]?.toFixed(1)}, middle ${shares[Math.floor(shares.length / 2)]?.toFixed(1)}, most ${shares[shares.length - 1]?.toFixed(1)}; pairs over 25 in 100: ${shares.filter((s) => s > 25).length}`);
+      console.log(`ZZH A. stacks with air under more than half (2 mm grid): ${air} of ${heap.length}; the highest top ${(Math.max(...heap.map((p) => p.level)) + 1) * tall * 1000} mm`);
+      // the heap's places alone: N stacks at potPlace(0..N-1), laid in turn by the middle
+      const rowsN: string[] = [];
+      for (const N of [5, 10, 15, 20, 25, 30, 34]) {
+        const h: Piece[] = [];
+        for (let k = 0; k < N; k++) { const pl = potPlace(k); const poly = polyAt(pl.at[0], pl.at[1], pl.yaw); const l = levelAt(h, poly, pl.at as Flat, "middle"); h.push({ id: `${k}`, x: pl.at[0], z: pl.at[1], yaw: pl.yaw, level: l.level, poly, askedX: pl.at[0], askedZ: pl.at[1], seq: k }); }
+        rowsN.push(`${N}: ${pairsOf(h)} pairs, top ${(Math.max(...h.map((p) => p.level)) + 1) * tall * 1000} mm`);
+      }
+      console.log(`ZZH A. the heap's places alone, N stacks laid in turn at potPlace(0) to potPlace(N-1), each resting on the top under its middle: ${rowsN.join("; ")}`);
+      const d: number[] = []; for (let k = 1; k < 34; k++) d.push(Math.hypot(potPlace(k).at[0], potPlace(k).at[1]) * 1000);
+      console.log(`ZZH A. potPlace: the n-th place lies 18 mm x root n from the middle (place 1: ${d[0].toFixed(1)} mm, place 10: ${d[9].toFixed(1)}, place 27 on: ${d[30].toFixed(1)}, the cap ${(CAP * 1000).toFixed(1)}); a stack is ${S[0] * 1000} x ${S[2] * 1000} mm`);
+    }
+
+    // B. the same pieces laid again OUTSIDE the game, by a rule.
+    //  game:   the height by the top under the MIDDLE (any top when laid; then, at rest, the tops lower than itself and
+    //          of two on one level the earlier of the list is the lower), as things.ts reads. Checked against the game.
+    //  any:    the height by the highest top under ANY part (the dropped rest trial's rule).
+    //  halfA:  as any, and laid only where half of its outline is held (or on the clear felt), else the nearest such place.
+    //  halfM:  the game's height by the middle kept, and laid only where half is held, else the nearest such place.
+    const holds = (g: Piece, x: number, z: number): boolean => { const dx = x - g.x, dz = z - g.z, c = Math.cos(g.yaw), sn = Math.sin(g.yaw); return Math.abs(dx * c - dz * sn) <= S[0] / 2 && Math.abs(dx * sn + dz * c) <= S[2] / 2; };
+    const shareHeld = (heap: Piece[], x: number, z: number, yaw: number, level: number, nx = 67, nz = 31): number => {
+      if (level === 0) return 1;
+      const under = heap.filter((p) => p.level === level - 1 && Math.hypot(p.x - x, p.z - z) < 0.15);
+      if (!under.length) return 0;
+      const c = Math.cos(yaw), sn = Math.sin(yaw); let h = 0;
+      for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const lx = ((i + 0.5) / nx - 0.5) * S[0], lz = ((j + 0.5) / nz - 0.5) * S[2]; const px = x + lx * c + lz * sn, pz = z - lx * sn + lz * c; for (const u of under) if (holds(u, px, pz)) { h++; break; } }
+      return h / (nx * nz);
+    };
+    const settleGame = (heap: Piece[]): number => {
+      let rounds = 0;
+      for (; rounds < 200; rounds++) {
+        let moved = false;
+        for (const p of heap.slice().sort((a, b) => (a.idx ?? 0) - (b.idx ?? 0))) {
+          let rest = 0;
+          for (const g of heap) { if (g === p) continue; if (g.level > p.level || (g.level === p.level && (g.idx ?? 0) > (p.idx ?? 0))) continue; if (holds(g, p.x, p.z)) rest = Math.max(rest, g.level + 1); }
+          if (rest !== p.level) { p.level = rest; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return rounds;
+    };
+    const settleAny = (heap: Piece[]) => {
+      const order = heap.slice().sort((a, b) => a.level - b.level || a.seq - b.seq);
+      const done: Piece[] = [];
+      for (const p of order) { const l = levelAt(done, p.poly, [p.x, p.z], "any"); p.level = Math.min(p.level, l.level); done.push(p); }
+    };
+    type Rule2 = "game" | "any" | "halfA" | "halfM";
+    for (const rule of ["game", "any", "halfA", "halfM"] as Rule2[]) {
+      const heap: Piece[] = [];
+      const byMiddle = rule === "game" || rule === "halfM";
+      let mostTop = 0, mostTopAt = 0, mostTopN = 0, mostPairsB = 0, mostPairsBAt = 0, mostAirB = 0, mostAirBAt = 0, airAtLay = 0, moved = 0, mostMove = 0, mostMoveAt = 0, noPlace = 0, seq = 0, sumMove = 0, mostN = 0, mostReach = 0, onFelt = 0, mostLevelsAtN = "", rose = 0;
+      const levelFor = (x: number, z: number, poly: Flat[]): number => { if (byMiddle) { let l = 0; for (const g of heap) if (holds(g, x, z)) l = Math.max(l, g.level + 1); return l; } return levelAt(heap, poly, [x, z], "any").level; };
+      const read = (tickNow: number) => {
+        if (!heap.length) return;
+        const top = (Math.max(...heap.map((p) => p.level)) + 1) * tall * 1000;
+        if (top > mostTop) { mostTop = top; mostTopAt = tickNow; mostTopN = heap.length; }
+        const pr = pairsOf(heap); if (pr > mostPairsB) { mostPairsB = pr; mostPairsBAt = tickNow; }
+        const air = heap.filter((p) => shareHeld(heap, p.x, p.z, p.yaw, p.level) < 0.5 - 1e-9).length; if (air > mostAirB) { mostAirB = air; mostAirBAt = tickNow; }
+        if (heap.length > mostN) { mostN = heap.length; const by: Record<number, number> = {}; for (const p of heap) by[p.level] = (by[p.level] ?? 0) + 1; mostLevelsAtN = Object.keys(by).map(Number).sort((a, b) => a - b).map((k) => by[k]).join(" "); }
+        for (const p of heap) for (const c of p.poly) mostReach = Math.max(mostReach, Math.hypot(c[0], c[1]));
+      };
+      let told = false;
+      for (let ei = 0; ei < events.length; ei++) {
+        const e = events[ei];
+        const lastOfTick = ei + 1 >= events.length || events[ei + 1].tick !== e.tick;
+        if (!told && e.tick > mostPairsAt) { told = true; const g = new Map(dump.map((d) => [d.t.id, Math.round((d.y - tall / 2 - TABLE.feltY) / tall)])); const diff = heap.filter((p) => g.get(p.id) !== p.level); console.log(`ZZH B. rule ${rule} at tick ${mostPairsAt}: ${heap.length} stacks in my laying, ${dump.length} in the game; levels that differ from the game's ${diff.length}; pairs ${pairsOf(heap)} (the game ${mostPairs}); top ${(Math.max(...heap.map((p) => p.level)) + 1) * tall * 1000} mm`); }
+        if (e.kind === "leave") { const at = heap.findIndex((p) => p.id === e.id); if (at >= 0) { heap.splice(at, 1); if (lastOfTick) { if (byMiddle) settleGame(heap); else settleAny(heap); read(e.tick); } } continue; }
+        let x = e.x, z = e.z;
+        let poly = polyAt(x, z, e.yaw);
+        let level = levelFor(x, z, poly);
+        let held = shareHeld(heap, x, z, e.yaw, level);
+        if ((rule === "halfA" || rule === "halfM") && held < 0.5) {
+          const reach = Math.max(CAP, Math.hypot(e.x, e.z));
+          const cands: { x: number; z: number; d: number }[] = [];
+          const span = Math.ceil((2 * reach) / GRID);
+          for (let i = -span; i <= span; i++) for (let j = -span; j <= span; j++) { const cx = e.x + i * GRID, cz = e.z + j * GRID; if (Math.hypot(cx, cz) > reach + 1e-9) continue; cands.push({ x: cx, z: cz, d: Math.hypot(i, j) * GRID }); }
+          cands.sort((a, b) => a.d - b.d);
+          let found = false;
+          for (const c of cands) {
+            const cp = polyAt(c.x, c.z, e.yaw); const cl = levelFor(c.x, c.z, cp);
+            if (shareHeld(heap, c.x, c.z, e.yaw, cl, 34, 16) < 0.5) continue;
+            const ch = shareHeld(heap, c.x, c.z, e.yaw, cl); if (ch < 0.5) continue;
+            x = c.x; z = c.z; poly = cp; level = cl; held = ch; found = true; moved++; sumMove += c.d; if (c.d > mostMove) { mostMove = c.d; mostMoveAt = e.tick; } break;
+          }
+          if (!found) noPlace++;
+        }
+        if (held < 0.5) airAtLay++;
+        if (level === 0) onFelt++;
+        heap.push({ id: e.id, x, z, yaw: e.yaw, level, poly, askedX: e.x, askedZ: e.z, seq: seq++, idx: e.idx });
+        if (byMiddle) { const before = heap.map((p) => p.level); settleGame(heap); heap.forEach((p, k) => { if (p.level > before[k]) rose++; }); }
+        if (lastOfTick) read(e.tick);
+      }
+      console.log(`ZZH B. rule ${rule}: the most stacks ${mostN} (by level, the felt first: ${mostLevelsAtN}); pairs in one another, the most ${mostPairsB}${mostPairsB ? ` (tick ${mostPairsBAt})` : ""}; air under more than half, the most at once ${mostAirB}${mostAirB ? ` (tick ${mostAirBAt})` : ""}, when laid ${airAtLay} of ${arrives.length}; the highest top ${mostTop} mm (tick ${mostTopAt}, ${mostTopN} stacks); laid on the felt ${onFelt}; risen after being laid ${rose} times; moved from the asked place ${moved} of ${arrives.length}, the greatest ${(mostMove * 1000).toFixed(1)} mm (tick ${mostMoveAt}), the mean of the moved ${moved ? ((sumMove / moved) * 1000).toFixed(1) : "0"} mm; no place found ${noPlace}; the farthest corner from the middle ${(mostReach * 1000).toFixed(1)} mm (the line ${LINE.radius * 1000})`);
+    }
+  });
+});
