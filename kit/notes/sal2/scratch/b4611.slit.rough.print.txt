@@ -1,0 +1,57 @@
+dark px in the box: 36
+   36 ('collar', 'front')
+  collar: 36 px; paint (unlit base colour, linear x255) mean [178. 115.  79.]; still mean [40. 19.  8.]; depth from the eye 1.4991 to 1.5326 m; behind the nearest collar px by -0.5 to 10.4 mm; behind the nearest head px by -66.0 to 17.2 mm
+pieces: [(21, 'x 209 to 218', 'y 301 to 311'), (5, 'x 250 to 253', 'y 312 to 313'), (10, 'x 253 to 257', 'y 308 to 310')]
+rough, head ca90e5df4: dark collar px 36, lit collar px (luma over 180, the box and 12 px each side) 343
+lights: {'man-top-sal': ('at', [0, 2.51, -0.76], 'cone half angle 16.0 deg', 'no shadows', 'intensity', 6.2), 'man-fill-sal': ('at', [0, 1.27, 0.25], 'cone half angle 14.0 deg', 'no shadows', 'intensity', 1.88), 'lamp': ('at', [0, 1.61, 0], 'cone half angle 38.0 deg', 'shadows', 'intensity', 4.11)}
+DARK: 36 px; the wing's file place x -0.050 to 0.046, y 1.052 to 1.059, z 0.170 to 0.206
+   vertex normal (what the lights see), mean: [-0.14 -0.73  0.12] ; the face's own normal, mean: [-0.08  0.79  0.5 ] ; between the two 22 to 142 deg, middle 114
+   toward the eye: vertex normal -0.17 to 0.99, face 0.41 to 0.92 (1 = facing the eye, 0 = edge on)
+   man-top-sal: N.L by vertex normal -0.88 to 0.09, middle -0.77, px with N.L over 0: 1; by the face 0.44 to 0.93, over 0: 36; off the light's axis 9.4 to 10.7 deg (cone 16.0)
+   man-fill-sal: N.L by vertex normal -0.29 to 0.99, middle -0.15, px with N.L over 0: 6; by the face 0.52 to 0.97, over 0: 36; off the light's axis 1.2 to 3.7 deg (cone 14.0)
+   lamp: N.L by vertex normal -0.64 to 0.83, middle -0.48, px with N.L over 0: 1; by the face 0.70 to 0.97, over 0: 36; off the light's axis 45.3 to 47.7 deg (cone 38.0)
+LIT: 343 px; the wing's file place x -0.074 to 0.072, y 1.047 to 1.059, z 0.151 to 0.209
+   vertex normal (what the lights see), mean: [0.08 0.76 0.56] ; the face's own normal, mean: [0.08 0.82 0.41] ; between the two 1 to 118 deg, middle 22
+   toward the eye: vertex normal -0.15 to 0.93, face 0.26 to 0.99 (1 = facing the eye, 0 = edge on)
+   man-top-sal: N.L by vertex normal -0.88 to 0.92, middle 0.74, px with N.L over 0: 340; by the face -0.92 to 0.92, over 0: 342; off the light's axis 9.1 to 10.8 deg (cone 16.0)
+   man-fill-sal: N.L by vertex normal -0.27 to 0.94, middle 0.77, px with N.L over 0: 341; by the face 0.13 to 1.00, over 0: 343; off the light's axis 1.2 to 5.3 deg (cone 14.0)
+   lamp: N.L by vertex normal -0.63 to 0.99, middle 0.96, px with N.L over 0: 340; by the face -0.34 to 0.96, over 0: 342; off the light's axis 45.2 to 48.6 deg (cone 38.0)
+
+dark px in the box: 36
+   36 ('collar', 'front')
+  collar: 36 px; paint (unlit base colour, linear x255) mean [178. 115.  79.]; still mean [40. 19.  8.]; depth from the eye 1.4991 to 1.5326 m; behind the nearest collar px by -0.5 to 10.4 mm; behind the nearest head px by -66.0 to 17.2 mm
+pieces: [(21, 'x 209 to 218', 'y 301 to 311'), (5, 'x 250 to 253', 'y 312 to 313'), (10, 'x 253 to 257', 'y 308 to 310')]
+rough, head tree: dark collar px 36, lit collar px (luma over 180, the box and 12 px each side) 343
+lights: {'man-top-sal': ('at', [0, 2.51, -0.76], 'cone half angle 16.0 deg', 'no shadows', 'intensity', 6.2), 'man-fill-sal': ('at', [0, 1.27, 0.25], 'cone half angle 14.0 deg', 'no shadows', 'intensity', 1.88), 'lamp': ('at', [0, 1.61, 0], 'cone half angle 38.0 deg', 'shadows', 'intensity', 4.11)}
+DARK: 36 px; the wing's file place x -0.050 to 0.046, y 1.052 to 1.059, z 0.170 to 0.206
+   vertex normal (what the lights see), mean: [-0.14 -0.73  0.12] ; the face's own normal, mean: [-0.08  0.79  0.5 ] ; between the two 22 to 142 deg, middle 114
+   toward the eye: vertex normal -0.17 to 0.99, face 0.41 to 0.92 (1 = facing the eye, 0 = edge on)
+   man-top-sal: N.L by vertex normal -0.88 to 0.09, middle -0.77, px with N.L over 0: 1; by the face 0.44 to 0.93, over 0: 36; off the light's axis 9.4 to 10.7 deg (cone 16.0)
+   man-fill-sal: N.L by vertex normal -0.29 to 0.99, middle -0.15, px with N.L over 0: 6; by the face 0.52 to 0.97, over 0: 36; off the light's axis 1.2 to 3.7 deg (cone 14.0)
+   lamp: N.L by vertex normal -0.64 to 0.83, middle -0.48, px with N.L over 0: 1; by the face 0.70 to 0.97, over 0: 36; off the light's axis 45.3 to 47.7 deg (cone 38.0)
+LIT: 343 px; the wing's file place x -0.074 to 0.072, y 1.047 to 1.059, z 0.151 to 0.209
+   vertex normal (what the lights see), mean: [0.08 0.76 0.56] ; the face's own normal, mean: [0.08 0.82 0.41] ; between the two 1 to 118 deg, middle 22
+   toward the eye: vertex normal -0.15 to 0.93, face 0.26 to 0.99 (1 = facing the eye, 0 = edge on)
+   man-top-sal: N.L by vertex normal -0.88 to 0.92, middle 0.74, px with N.L over 0: 340; by the face -0.92 to 0.92, over 0: 342; off the light's axis 9.1 to 10.8 deg (cone 16.0)
+   man-fill-sal: N.L by vertex normal -0.27 to 0.94, middle 0.77, px with N.L over 0: 341; by the face 0.13 to 1.00, over 0: 343; off the light's axis 1.2 to 5.3 deg (cone 14.0)
+   lamp: N.L by vertex normal -0.63 to 0.99, middle 0.96, px with N.L over 0: 340; by the face -0.34 to 0.96, over 0: 342; off the light's axis 45.2 to 48.6 deg (cone 38.0)
+
+dark px in the box: 36
+   36 ('collar', 'front')
+  collar: 36 px; paint (unlit base colour, linear x255) mean [178. 115.  79.]; still mean [40. 19.  8.]; depth from the eye 1.4991 to 1.5326 m; behind the nearest collar px by -0.5 to 10.4 mm; behind the nearest head px by -66.0 to 17.2 mm
+pieces: [(21, 'x 209 to 218', 'y 301 to 311'), (5, 'x 250 to 253', 'y 312 to 313'), (10, 'x 253 to 257', 'y 308 to 310')]
+rough, head 36c4d519: dark collar px 36, lit collar px (luma over 180, the box and 12 px each side) 343
+lights: {'man-top-sal': ('at', [0, 2.51, -0.76], 'cone half angle 16.0 deg', 'no shadows', 'intensity', 6.2), 'man-fill-sal': ('at', [0, 1.27, 0.25], 'cone half angle 14.0 deg', 'no shadows', 'intensity', 1.88), 'lamp': ('at', [0, 1.61, 0], 'cone half angle 38.0 deg', 'shadows', 'intensity', 4.11)}
+DARK: 36 px; the wing's file place x -0.050 to 0.046, y 1.052 to 1.059, z 0.170 to 0.206
+   vertex normal (what the lights see), mean: [-0.14 -0.73  0.12] ; the face's own normal, mean: [-0.08  0.79  0.5 ] ; between the two 22 to 142 deg, middle 114
+   toward the eye: vertex normal -0.17 to 0.99, face 0.41 to 0.92 (1 = facing the eye, 0 = edge on)
+   man-top-sal: N.L by vertex normal -0.88 to 0.09, middle -0.77, px with N.L over 0: 1; by the face 0.44 to 0.93, over 0: 36; off the light's axis 9.4 to 10.7 deg (cone 16.0)
+   man-fill-sal: N.L by vertex normal -0.29 to 0.99, middle -0.15, px with N.L over 0: 6; by the face 0.52 to 0.97, over 0: 36; off the light's axis 1.2 to 3.7 deg (cone 14.0)
+   lamp: N.L by vertex normal -0.64 to 0.83, middle -0.48, px with N.L over 0: 1; by the face 0.70 to 0.97, over 0: 36; off the light's axis 45.3 to 47.7 deg (cone 38.0)
+LIT: 343 px; the wing's file place x -0.074 to 0.072, y 1.047 to 1.059, z 0.151 to 0.209
+   vertex normal (what the lights see), mean: [0.08 0.76 0.56] ; the face's own normal, mean: [0.08 0.82 0.41] ; between the two 1 to 118 deg, middle 22
+   toward the eye: vertex normal -0.15 to 0.93, face 0.26 to 0.99 (1 = facing the eye, 0 = edge on)
+   man-top-sal: N.L by vertex normal -0.88 to 0.92, middle 0.74, px with N.L over 0: 340; by the face -0.92 to 0.92, over 0: 342; off the light's axis 9.1 to 10.8 deg (cone 16.0)
+   man-fill-sal: N.L by vertex normal -0.27 to 0.94, middle 0.77, px with N.L over 0: 341; by the face 0.13 to 1.00, over 0: 343; off the light's axis 1.2 to 5.3 deg (cone 14.0)
+   lamp: N.L by vertex normal -0.63 to 0.99, middle 0.96, px with N.L over 0: 340; by the face -0.34 to 0.96, over 0: 342; off the light's axis 45.2 to 48.6 deg (cone 38.0)
+

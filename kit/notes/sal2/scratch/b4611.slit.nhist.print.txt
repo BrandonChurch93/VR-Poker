@@ -1,0 +1,8 @@
+cfda21a54 12-03 12:33 | 1261 points; no wing islands by the finder | Call 213 (M127 pt 4): land D3 body + E1 head GLBs and BUILT_FILES_ON_MAIN=true on agent/scene-sal-bo
+37957c0eb 12-04 19:12 | 1301 points; no wing islands by the finder | sal(m194): unified sal:built, Pair 2 (43427b1f+28ed8d3d), unskip 17 tests, caption placer mend, remo
+9e4494f7c 12-05 02:30 | 5698 points; no wing islands by the finder | sal(rough): meet B373 rough-tier body share (2 main draws, 1 shadow draw, <= 10,000 tris)
+0fa46116e 12-05 03:22 | 5766 points; no wing islands by the finder | Sal rough body: mend collar shading and lapel seam specks (B393 #3)
+8e266c94e 12-05 10:04 | 5014 points; no wing islands by the finder | sal(B479 #2): cull hidden under-jacket faces before thinning and tuck overlap along post-thinned jac
+5c99db913 12-06 15:53 | 8365 points; no wing islands by the finder | B1577 (3)-(4): mend Sal collar wings, tie band, neck skin stub, and jacket inner rim on film and rou
+6af435238 12-06 17:17 | 8320 points; no wing islands by the finder | Sal collar B1626 (3): land trial (f) closing wing gap over tie knot on both tiers
+40af3526e 12-06 18:03 | 7601 points; wing islands 2, 530 points, 349 triangles, 25 with a corner over 90 deg | Sal collar (B1656 (3), Trial g): pointed wings (y <= 0.9407) framing knot on both tiers, rough tick-
