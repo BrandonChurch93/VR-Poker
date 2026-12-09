@@ -1,0 +1,4 @@
+read 1 tree 35f96926079a exit 0 12:14:06 PM to 12:18:19 PM | memory available 5447 MB at start, 5457 MB at end, lowest 1819 MB | Tests 1 passed | 4 skipped (5) | Duration 251.82s (tra
+read 2 tree 35f96926079a exit 0 12:18:19 PM to 12:22:38 PM | memory available 5455 MB at start, 5452 MB at end, lowest 1900 MB | Tests 1 passed | 4 skipped (5) | Duration 257.60s (tra
+read 3 tree 35f96926079a exit 0 12:22:38 PM to 12:26:58 PM | memory available 5447 MB at start, 5447 MB at end, lowest 1827 MB | Tests 1 passed | 4 skipped (5) | Duration 258.98s (tra
+DONE 12:26:58 PM
