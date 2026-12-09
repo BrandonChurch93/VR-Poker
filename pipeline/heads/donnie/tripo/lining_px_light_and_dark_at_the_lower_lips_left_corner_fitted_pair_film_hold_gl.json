@@ -1,16 +1,16 @@
 {
  "tool": "pipeline/heads/donnie/tripo/lining_px_light_and_dark_in_a_box.py",
  "trace": {
-  "file": "tr.v2F.film.hold.json",
-  "sha256": "d474dc5af01bca444560e4ff8675b70d7ac1800741f53d37a680f77758750439"
+  "file": "tr.w7F.film.hold.json",
+  "sha256": "d0f605339f511be622249e3b19d4881379ff81ce534a3360ae3ee13db698d410"
  },
  "still": {
-  "file": "v2F.film.hold.png",
-  "sha256": "b89172776abd9e87cc85ec9957171faca9ee2d4156a87545befdafb6fe0b777d"
+  "file": "w7F.film.hold.png",
+  "sha256": "f1f20bc1ec740fb2ad2a8e8d292df8b9365398f0f6c775e17c45148da77d7fb7"
  },
  "head": {
-  "file": "v2.n.film.glb",
-  "sha256": "14635c818f83f7a342cf65f29144791102c44796226e567ce2786b9df33cc808",
+  "file": "w7.n.film.glb",
+  "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
   "tier": "film"
  },
  "camera": {
@@ -51,71 +51,15 @@
  ],
  "darkIsLumUnder": 100.0,
  "pxByKind": {
-  "the skin's front": 645,
-  "the mouth's piece laid by the join's fit, part 5": 32,
-  "the upper teeth": 23
+  "the skin's front": 692,
+  "the mouth's piece laid by the join's fit, part 5": 3,
+  "the upper teeth": 5
  },
  "skinsFrontPxWithALiningWithinMmBehind": {
   "mm": 0.5,
-  "px": 16
+  "px": 18
  },
  "liningTriangleRows": {
-  "22013": {
-   "kind": "the mouth's piece laid by the join's fit, part 5",
-   "px": 25,
-   "underDarkAsLit": 21,
-   "notUnderDarkAsLit": 4,
-   "restYMm": [
-    -90.8,
-    -96.3,
-    -90.8
-   ],
-   "changesAlongTheRows": 4,
-   "changesAt": [
-    [
-     734,
-     530
-    ],
-    [
-     736,
-     531
-    ],
-    [
-     739,
-     531
-    ],
-    [
-     742,
-     532
-    ]
-   ],
-   "paintAloneLumLeastMost": [
-    245.0,
-    245.0
-   ]
-  },
-  "22012": {
-   "kind": "the mouth's piece laid by the join's fit, part 5",
-   "px": 4,
-   "underDarkAsLit": 1,
-   "notUnderDarkAsLit": 3,
-   "restYMm": [
-    -90.8,
-    -98.7,
-    -96.3
-   ],
-   "changesAlongTheRows": 1,
-   "changesAt": [
-    [
-     729,
-     529
-    ]
-   ],
-   "paintAloneLumLeastMost": [
-    245.0,
-    245.0
-   ]
-  },
   "22268": {
    "kind": "the mouth's piece laid by the join's fit, part 5",
    "px": 2,
@@ -133,15 +77,15 @@
     245.0
    ]
   },
-  "22010": {
+  "22012": {
    "kind": "the mouth's piece laid by the join's fit, part 5",
    "px": 1,
-   "underDarkAsLit": 1,
-   "notUnderDarkAsLit": 0,
+   "underDarkAsLit": 0,
+   "notUnderDarkAsLit": 1,
    "restYMm": [
-    -82.2,
     -90.8,
-    -90.8
+    -98.7,
+    -96.3
    ],
    "changesAlongTheRows": 0,
    "changesAt": [],
