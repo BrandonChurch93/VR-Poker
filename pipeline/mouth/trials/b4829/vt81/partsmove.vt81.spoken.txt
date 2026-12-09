@@ -1,0 +1,11 @@
+vt78b/vince_film_seat6_C610f14.parts.png against vt81b/vince_film_seat6_C610f14.parts.png: parts px differing 102, x 803..821, y 563..749
+   of them pure skin in the base 0, pure skin in the trial 102; share of the hollow's paint there: base mean 0.36 (greatest 0.64), trial mean 0.00 (greatest 0.00)
+   piece: 23 px, x 803..809, y 563..574; lit differs by at most 23; lit median base [114, 48, 35], trial [122, 53, 39]
+   piece: 79 px, x 810..821, y 705..749; lit differs by at most 26; lit median base [145, 77, 58], trial [154, 92, 70]
+   lit stills: px differing at all 102, by over 8: 63; away from the parts' differing px and 1 px of rim: at all 0, by over 8: 0
+vt78b/vince_film_seat_C610f14.parts.png against vt81b/vince_film_seat_C610f14.parts.png: parts px differing 33, x 671..680, y 551..644
+   of them pure skin in the base 0, pure skin in the trial 33; share of the hollow's paint there: base mean 0.28 (greatest 0.60), trial mean 0.00 (greatest 0.00)
+   piece: 1 px, x 674..674, y 551..551; lit differs by at most 2; lit median base [110, 47, 34], trial [111, 49, 36]
+   piece: 5 px, x 671..673, y 553..556; lit differs by at most 11; lit median base [152, 71, 53], trial [161, 80, 59]
+   piece: 27 px, x 675..680, y 624..644; lit differs by at most 22; lit median base [148, 83, 62], trial [154, 92, 70]
+   lit stills: px differing at all 33, by over 8: 15; away from the parts' differing px and 1 px of rim: at all 0, by over 8: 0

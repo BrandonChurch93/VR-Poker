@@ -1,0 +1,10 @@
+/tmp/vinB/VT78/vince-head.film.glb: points 24524, the hollow's points 241, the loop's copies 74
+   vince.C6.10.f14.json: the hollow's points outside the skin 4 (his left (x over 0) 4, his right 0; in the mix x 58.7..64.4, y -159.9..-117.2, z -12.7..-2.2 mm); the wall's triangles with a place outside 10 of 432, places outside 22, their points 17 (his left (x over 0) 17, his right 0; in the mix x 43.4..65.1, y -159.9..-93.3, z -30.5..10.0 mm)
+      points outside: [24257, 24301, 24303, 24304]
+      the wall's points: [24209, 24210, 24253, 24254, 24255, 24257, 24258, 24259, 24301, 24302, 24303, 24304, 24306, 24307, 24350, 24351, 24352]
+   aa alone: the hollow's points outside the skin 0 (; in the mix none); the wall's triangles with a place outside 0 of 432, places outside 0, their points 0 (; in the mix none)
+   aa 0.9882 with the bite at 1: the hollow's points outside the skin 4 (his left (x over 0) 4, his right 0; in the mix x 58.7..64.1, y -159.8..-117.1, z -12.6..-2.2 mm); the wall's triangles with a place outside 10 of 432, places outside 18, their points 17 (his left (x over 0) 17, his right 0; in the mix x 43.1..64.9, y -159.8..-93.2, z -30.4..10.3 mm)
+      points outside: [24257, 24301, 24303, 24304]
+      the wall's points: [24209, 24210, 24253, 24254, 24255, 24257, 24258, 24259, 24301, 24302, 24303, 24304, 24306, 24307, 24350, 24351, 24352]
+   the bite alone: the hollow's points outside the skin 0 (; in the mix none); the wall's triangles with a place outside 0 of 432, places outside 0, their points 0 (; in the mix none)
+   rest: the hollow's points outside the skin 0 (; in the mix none); the wall's triangles with a place outside 0 of 432, places outside 0, their points 0 (; in the mix none)

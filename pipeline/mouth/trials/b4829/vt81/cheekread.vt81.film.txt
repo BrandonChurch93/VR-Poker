@@ -1,0 +1,5 @@
+/tmp/vinB/VT81/vince-head.film.glb: points 24524, the hollow's points 241, the loop's copies 74
+   vince.C6.10.f14.json: the hollow's points outside the skin 0 (; in the mix none); the wall's triangles with a place outside 0 of 432, places outside 0, their points 0 (; in the mix none)
+   aa alone: the hollow's points outside the skin 0 (; in the mix none); the wall's triangles with a place outside 0 of 432, places outside 0, their points 0 (; in the mix none)
+   the bite alone: the hollow's points outside the skin 0 (; in the mix none); the wall's triangles with a place outside 0 of 432, places outside 0, their points 0 (; in the mix none)
+   rest: the hollow's points outside the skin 0 (; in the mix none); the wall's triangles with a place outside 0 of 432, places outside 0, their points 0 (; in the mix none)

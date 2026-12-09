@@ -1,0 +1,3 @@
+/tmp/vinB/VT78/vince-head.rough.glb: points 6240, the hollow's points 43, the loop's copies 32
+   vince.C6.10.f14.json: the hollow's points outside the skin 0 (; in the mix none); the wall's triangles with a place outside 0 of 70, places outside 0, their points 0 (; in the mix none)
+   aa 1 with the bite at 1: the hollow's points outside the skin 0 (; in the mix none); the wall's triangles with a place outside 0 of 70, places outside 0, their points 0 (; in the mix none)

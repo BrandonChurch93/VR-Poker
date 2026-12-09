@@ -1,0 +1,23 @@
+VT81 laugh 13.3: upper row x 310..635, y 569..634; hollow px 15196 (x 226..717, y 538..677), median [41, 5, 3], red over 70: 2378, over 50: 3201, red 85 to 95: 1885
+   gums' px in the parts still: 70, of them below the upper row's lower edge (y over 634): 70
+   left corner (x 235..270, y 545..580): hollow px 771, median red 90 (5th centile 32, 95th 91), median colour [90, 17, 13], red over 70: 591, neighbour steps over 20: 78
+   right corner (x 660..700, y 545..585): hollow px 1323, median red 90 (5th centile 34, 95th 91), median colour [90, 17, 13], red over 70: 996, neighbour steps over 20: 66
+   red over 70 in the two boxes: 1587
+   against the base's still: px differing at all 428, by over 8: 0; outside the hollow's px and 1 px of rim: differing at all 415, by over 8: 0; the parts stills: px differing 8
+vt78/vince_film_seat6_laugh.parts.png against vt81/vince_film_seat6_laugh.parts.png: parts px differing 8, x 567..581, y 681..687
+   of them pure skin in the base 0, pure skin in the trial 0; share of the hollow's paint there: base mean -0.41 (greatest 0.02), trial mean -0.42 (greatest 0.07)
+   piece: 1 px, x 581..581, y 681..681; lit differs by at most 3; lit median base [158, 74, 55], trial [156, 77, 58]
+   piece: 3 px, x 568..569, y 683..685; lit differs by at most 4; lit median base [87, 43, 33], trial [83, 45, 35]
+   piece: 3 px, x 571..573, y 683..683; lit differs by at most 2; lit median base [87, 48, 36], trial [85, 50, 38]
+   piece: 1 px, x 567..567, y 687..687; lit differs by at most 2; lit median base [79, 60, 48], trial [81, 62, 49]
+   lit stills: px differing at all 428, by over 8: 0; away from the parts' differing px and 1 px of rim: at all 414, by over 8: 0
+VT81 laugh 26.3: upper row x 425..587, y 555..586; hollow px 3766 (x 383..628, y 539..608), median [41, 6, 3], red over 70: 626, over 50: 845, red 85 to 95: 457
+   gums' px in the parts still: 14, of them below the upper row's lower edge (y over 586): 14
+   against the base's still: px differing at all 101, by over 8: 0; outside the hollow's px and 1 px of rim: differing at all 94, by over 8: 0; the parts stills: px differing 2
+vt78s/vince_film_seat_laugh.parts.png against vt81/vince_film_seat_laugh.parts.png: parts px differing 2, x 554..558, y 611..612
+   of them pure skin in the base 0, pure skin in the trial 0; share of the hollow's paint there: base mean -0.16 (greatest -0.05), trial mean -0.34 (greatest -0.25)
+   piece: 1 px, x 558..558, y 611..611; lit differs by at most 2; lit median base [107, 62, 48], trial [106, 64, 49]
+   piece: 1 px, x 554..554, y 612..612; lit differs by at most 4; lit median base [76, 44, 34], trial [76, 48, 37]
+   lit stills: px differing at all 101, by over 8: 0; away from the parts' differing px and 1 px of rim: at all 98, by over 8: 0
+vt81/vince_film_seat6_laugh.parts.png: pieces of 3 px or more outside the opening: 0, px 0
+vt81/vince_film_seat_laugh.parts.png: pieces of 3 px or more outside the opening: 0, px 0

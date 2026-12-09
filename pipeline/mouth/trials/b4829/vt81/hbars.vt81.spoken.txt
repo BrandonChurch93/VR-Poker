@@ -1,0 +1,10 @@
+VT78 spoken frame 13.3: upper row x 434..702, y 592..619; hollow px 14781 (x 398..737, y 602..699), median [40, 5, 3], red over 70: 187, over 50: 1338, red 85 to 95: 34
+   gums' px in the parts still: 235, of them below the upper row's lower edge (y over 619): 235
+VT81 spoken frame 13.3: upper row x 434..702, y 592..619; hollow px 14781 (x 398..737, y 602..699), median [40, 5, 3], red over 70: 187, over 50: 1338, red 85 to 95: 34
+   gums' px in the parts still: 235, of them below the upper row's lower edge (y over 619): 235
+   against the base's still: px differing at all 102, by over 8: 63; outside the hollow's px and 1 px of rim: differing at all 102, by over 8: 63 (x 804..821, y 570..748, greatest 26); the parts stills: px differing 102
+VT78 spoken frame 26.3: upper row x 488..620, y 566..579; hollow px 3628 (x 469..638, y 571..617), median [40, 5, 3], red over 70: 58, over 50: 308, red 85 to 95: 8
+   gums' px in the parts still: 51, of them below the upper row's lower edge (y over 579): 51
+VT81 spoken frame 26.3: upper row x 488..620, y 566..579; hollow px 3628 (x 469..638, y 571..617), median [40, 5, 3], red over 70: 58, over 50: 308, red 85 to 95: 8
+   gums' px in the parts still: 51, of them below the upper row's lower edge (y over 579): 51
+   against the base's still: px differing at all 33, by over 8: 15; outside the hollow's px and 1 px of rim: differing at all 33, by over 8: 15 (x 672..680, y 556..643, greatest 22); the parts stills: px differing 33
