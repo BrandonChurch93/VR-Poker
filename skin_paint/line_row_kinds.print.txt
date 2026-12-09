@@ -1,0 +1,86 @@
+film S 8 names in ns with colour: ['collections', 'col', 'P', 'cols']
+ y 363 637:1=64 | 638:1=64 | 639:1=64 | 640:1=64 | 641:1=64 | 642:1=64 | 643:1=64 | 644:1=64 | 645:1=64 | 646:1=64 | 647:1=64
+ y 364 637:1=64 | 638:1=64 | 639:1=64 | 640:1=64 | 641:1=64 | 642:1=64 | 643:1=64 | 644:1=64 | 645:1=64 | 646:1=64 | 647:1=64
+ y 365 637:1=8,3=56 | 638:1=13,3=51 | 639:1=17,3=47 | 640:1=33,3=31 | 641:1=43,3=21 | 642:1=26,3=38 | 643:1=23,3=41 | 644:1=41,3=23 | 645:1=38,3=26 | 646:1=21,3=43 | 647:1=16,3=48
+ y 366 637:3=60,12=4 | 638:3=64 | 639:3=64 | 640:3=59,5=1,12=4 | 641:1=5,3=57,12=2 | 642:1=22,3=42 | 643:1=19,3=45 | 644:1=3,3=61 | 645:3=64 | 646:3=64 | 647:3=64
+ y 367 637:1=19,3=39,12=6 | 638:1=10,3=38,12=16 | 639:1=16,3=32,12=16 | 640:1=16,3=25,12=23 | 641:1=12,3=37,12=15 | 642:3=55,12=9 | 643:3=57,12=7 | 644:1=10,3=38,12=16 | 645:1=16,3=27,12=21 | 646:1=15,3=35,12=14 | 647:1=8,3=40,12=16
+ y 368 637:1=64 | 638:1=64 | 639:1=64 | 640:1=64 | 641:1=64 | 642:1=60,3=4 | 643:1=58,3=6 | 644:1=64 | 645:1=64 | 646:1=64 | 647:1=64
+ x 637 row 366 skin parts 0 triangles 0 points []
+ x 638 row 366 skin parts 0 triangles 0 points []
+ x 639 row 366 skin parts 0 triangles 0 points []
+ x 640 row 366 skin parts 0 triangles 0 points []
+ x 641 row 366 skin parts 5 triangles 1 points [5521, 5537, 5943]
+ x 642 row 366 skin parts 22 triangles 1 points [5521, 5537, 5943]
+ x 643 row 366 skin parts 19 triangles 1 points [5521, 5537, 6448]
+ x 644 row 366 skin parts 3 triangles 1 points [5521, 5537, 6448]
+ x 645 row 366 skin parts 0 triangles 0 points []
+ x 646 row 366 skin parts 0 triangles 0 points []
+ x 647 row 366 skin parts 0 triangles 0 points []
+ the parts of the px in the line's row that show skin (kind 1 or 2), by the part's row in the px (0 the top .. 7 the bottom):
+  x 641 [0, 0, 0, 0, 4, 1, 0, 0]
+  x 642 [0, 0, 0, 0, 8, 8, 5, 1]
+  x 643 [0, 0, 0, 0, 3, 8, 6, 2]
+  x 644 [0, 0, 0, 0, 0, 3, 0, 0]
+  point 5521 on the picture x 643.00 y 366.55 COLOR_0 as the raster holds it [1.0, 1.0, 1.0, 1.0]
+  point 5537 on the picture x 643.01 y 366.98 COLOR_0 as the raster holds it [1.0, 1.0, 1.0, 1.0]
+  point 5943 on the picture x 641.23 y 366.50 COLOR_0 as the raster holds it [1.0, 1.0, 1.0, 1.0]
+  point 6448 on the picture x 644.76 y 366.61 COLOR_0 as the raster holds it [1.0, 1.0, 1.0, 1.0]
+  in the second form's written points: {5521: False, 5537: False, 5943: False, 6448: False} | left white: {5521: False, 5537: False, 5943: False, 6448: False}
+ by column in the line's row: the parts of each kind and the mean over them of the triangle's colour (the texture at the triangle's middle times the mean COLOR_0 of its corners, shade_sum.py's col; no light in it), with its Rec. 709 luma:
+  x 637 | behind the lips: 64 parts, mean colour (95,38,34) luma 50, points [6011, 6024, 6025, 6026, 6038, 6039, 6040, 6041, 27835, 27839, 27840, 27843] | showing skin: none
+  x 638 | behind the lips: 64 parts, mean colour (59,20,18) luma 28, points [5735, 5759, 5781, 6024, 6025, 6026, 6038, 6039, 6040, 6041, 27797, 27840, 27843] | showing skin: none
+  x 639 | behind the lips: 64 parts, mean colour (59,20,18) luma 28, points [5735, 5759, 5779, 5781, 5888, 5942, 5943, 6024, 6025, 27796, 27797, 27840] | showing skin: none
+  x 640 | behind the lips: 63 parts, mean colour (83,33,29) luma 43, points [5532, 5550, 5735, 5759, 5779, 5781, 5796, 5798, 5810, 5887, 5888, 5942, 5943, 5944, 27796, 27797, 27816, 27827, 27828] | showing skin: none
+  x 641 | behind the lips: 59 parts, mean colour (107,52,48) luma 63, points [5512, 5521, 5526, 5532, 5533, 5536, 5537, 5735, 5759, 5779, 5796, 5810, 5887, 5888, 5942, 5943, 5944, 27796, 27797, 27827, 27828] | showing skin: 5 parts, mean colour (163,80,74) luma 97, points [5521, 5537, 5943]
+  x 642 | behind the lips: 42 parts, mean colour (128,69,65) luma 82, points [5512, 5521, 5530, 5532, 5533, 5535, 5537, 5796, 5810, 5831, 5942, 5943, 5944, 6301] | showing skin: 22 parts, mean colour (163,80,74) luma 97, points [5521, 5537, 5943]
+  x 643 | behind the lips: 45 parts, mean colour (124,65,61) luma 77, points [5512, 5521, 5526, 5532, 5533, 5537, 6284, 6301, 6447, 6448, 6449] | showing skin: 19 parts, mean colour (165,82,76) luma 99, points [5521, 5537, 6448]
+  x 644 | behind the lips: 61 parts, mean colour (134,69,64) luma 82, points [5512, 5521, 5526, 5527, 5537, 6055, 6240, 6263, 6264, 6265, 6284, 6285, 6286, 6301, 6393, 6447, 6448, 6449, 27877, 27878] | showing skin: 3 parts, mean colour (165,82,76) luma 99, points [5521, 5537, 6448]
+  x 645 | behind the lips: 64 parts, mean colour (89,35,31) luma 46, points [6240, 6263, 6264, 6265, 6284, 6285, 6286, 6393, 6447, 6448, 27877, 27878] | showing skin: none
+  x 646 | behind the lips: 64 parts, mean colour (72,24,20) luma 33, points [6240, 6264, 6529, 27877, 27878, 27913] | showing skin: none
+  x 647 | behind the lips: 64 parts, mean colour (71,25,22) luma 35, points [6240, 6264, 6265, 6528, 6529, 6530, 6531, 6542, 6543, 6544, 6545, 27878, 27913, 27914] | showing skin: none
+rough S 8 names in ns with colour: ['collections', 'col', 'P', 'cols']
+ y 362 637:1=64 | 638:1=64 | 639:1=64 | 640:1=64 | 641:1=64 | 642:1=64 | 643:1=64 | 644:1=64 | 645:1=64 | 646:1=64 | 647:1=64
+ y 363 637:1=64 | 638:1=64 | 639:1=64 | 640:1=64 | 641:1=64 | 642:1=64 | 643:1=64 | 644:1=64 | 645:1=64 | 646:1=64 | 647:1=64
+ y 364 637:1=57,3=7 | 638:1=64 | 639:1=54,3=10 | 640:1=37,3=27 | 641:1=19,3=45 | 642:1=16,3=48 | 643:1=51,3=13 | 644:1=64 | 645:1=64 | 646:1=64 | 647:1=64
+ y 365 637:3=64 | 638:1=2,3=62 | 639:3=64 | 640:3=64 | 641:3=64 | 642:3=64 | 643:3=64 | 644:1=14,3=50 | 645:1=34,3=30 | 646:1=27,3=37 | 647:1=15,3=49
+ y 366 637:3=64 | 638:3=64 | 639:3=64 | 640:3=61,12=3 | 641:3=51,12=13 | 642:3=60,12=4 | 643:3=62,12=2 | 644:3=57,12=7 | 645:3=64 | 646:3=64 | 647:3=64
+ y 367 637:1=46,3=18 | 638:1=36,3=28 | 639:1=25,3=32,12=7 | 640:1=24,3=29,12=11 | 641:1=21,3=42,12=1 | 642:1=7,3=57 | 643:1=5,3=59 | 644:1=19,3=44,12=1 | 645:1=27,3=28,12=9 | 646:1=32,3=31,12=1 | 647:1=38,3=26
+ x 637 row 365 skin parts 0 triangles 0 points []
+ x 638 row 365 skin parts 2 triangles 2 points [732, 1692, 1736, 1742, 1753]
+ x 639 row 365 skin parts 0 triangles 0 points []
+ x 640 row 365 skin parts 0 triangles 0 points []
+ x 641 row 365 skin parts 0 triangles 0 points []
+ x 642 row 365 skin parts 0 triangles 0 points []
+ x 643 row 365 skin parts 0 triangles 0 points []
+ x 644 row 365 skin parts 14 triangles 1 points [1691, 1838, 1842]
+ x 645 row 365 skin parts 34 triangles 2 points [1691, 1838, 1842, 1889]
+ x 646 row 365 skin parts 27 triangles 1 points [1838, 1842, 1889]
+ x 647 row 365 skin parts 15 triangles 1 points [1838, 1842, 1889]
+ the parts of the px in the line's row that show skin (kind 1 or 2), by the part's row in the px (0 the top .. 7 the bottom):
+  x 638 [2, 0, 0, 0, 0, 0, 0, 0]
+  x 644 [7, 5, 2, 0, 0, 0, 0, 0]
+  x 645 [8, 8, 8, 8, 2, 0, 0, 0]
+  x 646 [8, 8, 8, 3, 0, 0, 0, 0]
+  x 647 [8, 6, 1, 0, 0, 0, 0, 0]
+  point 732 on the picture x 635.66 y 362.56 COLOR_0 as the raster holds it [1.0, 1.0, 1.0, 1.0]
+  point 1691 on the picture x 643.17 y 364.67 COLOR_0 as the raster holds it [1.0, 1.0, 1.0, 1.0]
+  point 1692 on the picture x 642.35 y 364.07 COLOR_0 as the raster holds it [1.0, 1.0, 1.0, 1.0]
+  point 1736 on the picture x 635.94 y 364.58 COLOR_0 as the raster holds it [1.0, 1.0, 1.0, 1.0]
+  point 1742 on the picture x 638.53 y 365.10 COLOR_0 as the raster holds it [1.0, 1.0, 1.0, 1.0]
+  point 1753 on the picture x 638.67 y 362.80 COLOR_0 as the raster holds it [1.0, 1.0, 1.0, 1.0]
+  point 1838 on the picture x 645.42 y 365.60 COLOR_0 as the raster holds it [1.0, 1.0, 1.0, 1.0]
+  point 1842 on the picture x 644.39 y 364.39 COLOR_0 as the raster holds it [1.0, 1.0, 1.0, 1.0]
+  point 1889 on the picture x 649.60 y 364.87 COLOR_0 as the raster holds it [1.0, 1.0, 1.0, 1.0]
+  in the second form's written points: {732: True, 1691: True, 1692: True, 1736: True, 1742: True, 1753: True, 1838: False, 1842: True, 1889: False} | left white: {732: False, 1691: False, 1692: False, 1736: False, 1742: False, 1753: False, 1838: True, 1842: False, 1889: True}
+ by column in the line's row: the parts of each kind and the mean over them of the triangle's colour (the texture at the triangle's middle times the mean COLOR_0 of its corners, shade_sum.py's col; no light in it), with its Rec. 709 luma:
+  x 637 | behind the lips: 64 parts, mean colour (190,109,105) luma 126, points [1736, 1741, 1742, 1796] | showing skin: none
+  x 638 | behind the lips: 62 parts, mean colour (187,106,101) luma 123, points [1692, 1736, 1740, 1741, 1742, 1796] | showing skin: 2 parts, mean colour (208,128,118) luma 145, points [732, 1692, 1736, 1742, 1753]
+  x 639 | behind the lips: 64 parts, mean colour (204,124,115) luma 140, points [1692, 1740, 1741, 1742] | showing skin: none
+  x 640 | behind the lips: 64 parts, mean colour (206,126,117) luma 142, points [1691, 1692, 1740, 1742] | showing skin: none
+  x 641 | behind the lips: 64 parts, mean colour (206,126,117) luma 142, points [1691, 1692, 1694, 1740, 1742] | showing skin: none
+  x 642 | behind the lips: 64 parts, mean colour (178,105,98) luma 120, points [1691, 1692, 1693, 1694, 1696, 1740, 7343] | showing skin: none
+  x 643 | behind the lips: 64 parts, mean colour (182,107,100) luma 122, points [1691, 1693, 1694, 1696, 1740, 1837, 1838, 7358] | showing skin: none
+  x 644 | behind the lips: 50 parts, mean colour (197,117,110) luma 133, points [1691, 1694, 1837, 1838] | showing skin: 14 parts, mean colour (207,127,118) luma 143, points [1691, 1838, 1842]
+  x 645 | behind the lips: 30 parts, mean colour (193,111,104) luma 128, points [1691, 1694, 1830, 1837, 1838, 1888, 1889] | showing skin: 34 parts, mean colour (207,127,118) luma 143, points [1691, 1838, 1842, 1889]
+  x 646 | behind the lips: 37 parts, mean colour (199,114,107) luma 132, points [1838, 1888, 1889] | showing skin: 27 parts, mean colour (207,127,118) luma 143, points [1838, 1842, 1889]
+  x 647 | behind the lips: 49 parts, mean colour (199,114,107) luma 132, points [1838, 1888, 1889] | showing skin: 15 parts, mean colour (207,127,118) luma 143, points [1838, 1842, 1889]
