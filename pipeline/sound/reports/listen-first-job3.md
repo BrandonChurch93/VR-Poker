@@ -2,7 +2,7 @@
 
 For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node pipeline/sound/listenfirst.mjs --write`; no call. Nobody in the build can hear: each reason is a measured number (MEASURED) or a tool's words (STATED), never a judgement of how a line sounds.
 
-317 of the 557 rows of Job 3 that have a file in the game's list are named here.
+318 of the 558 rows of Job 3 that have a file in the game's list are named here.
 
 ## First of all
 
@@ -26,7 +26,7 @@ The rows Brandon's ear is asked about before any other, in this order (the lead'
 - 1: its one second take, cut at its measured silence at no call, in the place of the first take that had shipped: `A9.07`
 - 1: the words were placed by the forced aligner on the words the hearings wrote: `A10.30`
 - 1: a first take that missed on its words, in the list by the lead's ruling: `A11.01`
-- 25: a row with no word, bought alone and first on the lead's word: `B2.r01`, `C10.r01`, `D2.r02`, `F1.03`, `F1.04`, `F1.05`, `F1.06`, `F1.08`, `F1.16`, `F1.18`, `F1.19`, `F1.20`, `F1.22`, `F1.23`, `F1.24`, `F1.25`, `F1.26`, `F1.27`, `F1.29`, `F1.31`, `F1.32`, `F1.33`, `F1.34`, `F1.35`, `F1.45`
+- 26: a row with no word, bought alone and first on the lead's word: `B2.r01`, `C10.r01`, `D2.r02`, `F1.03`, `F1.04`, `F1.05`, `F1.06`, `F1.08`, `F1.16`, `F1.17`, `F1.18`, `F1.19`, `F1.20`, `F1.22`, `F1.23`, `F1.24`, `F1.25`, `F1.26`, `F1.27`, `F1.29`, `F1.31`, `F1.32`, `F1.33`, `F1.34`, `F1.35`, `F1.45`
 - 4: placed in the list by the lead's ruling with the forced aligner's times as they stand: `B3.05`, `E2.05`, `E5.08`, `G3.12`
 - 5: a spoken row whose file starts with a sound that is no word of it: `B3.05`, `C4.05`, `C6.04`, `D2.41`, `E5.08`
 - 6: a row with no word, made inside its scene and sent as its bracket and the filler: `B6.r01`, `C8.r01`, `D1.r02`, `D2.106`, `G5.r01`, `G5.r02`
@@ -612,6 +612,8 @@ The rows Brandon's ear is asked about before any other, in this order (the lead'
     - a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.12 s long; 1 burst of 0.77 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
 - `F1.16` Sal, "" (`public/audio/opus/voice/F1.16.ogg`, `public/audio/mp3/voice/F1.16.mp3`)
     - a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.07 s long; 1 burst of 0.76 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
+- `F1.17` Vince, "" (`public/audio/opus/voice/F1.17.ogg`, `public/audio/mp3/voice/F1.17.mp3`)
+    - a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.87 s long; 1 burst of 0.27 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
 - `F1.18` Vince, "" (`public/audio/opus/voice/F1.18.ogg`, `public/audio/mp3/voice/F1.18.mp3`)
     - a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.77 s long; 1 burst of 0.21 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
 - `F1.19` Vince, "" (`public/audio/opus/voice/F1.19.ogg`, `public/audio/mp3/voice/F1.19.mp3`)
