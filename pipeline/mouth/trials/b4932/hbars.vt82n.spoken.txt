@@ -1,0 +1,6 @@
+VT82n spoken 13.3: upper row x 434..702, y 592..619; hollow px 14770 (x 398..737, y 602..699), median [40, 5, 3], red over 70: 187, over 50: 1339, red 85 to 95: 34
+   gums' px in the parts still: 237, of them below the upper row's lower edge (y over 619): 237
+   against the base's still: px differing at all 66406, by over 8: 14230; outside the hollow's px and 1 px of rim: differing at all 65532, by over 8: 14230 (x 404..702, y 711..904, greatest 38); the parts stills: px differing 264
+VT82n spoken 26.3: upper row x 488..620, y 566..579; hollow px 3625 (x 469..638, y 571..617), median [40, 5, 3], red over 70: 58, over 50: 308, red 85 to 95: 8
+   gums' px in the parts still: 51, of them below the upper row's lower edge (y over 579): 51
+   against the base's still: px differing at all 16690, by over 8: 3559; outside the hollow's px and 1 px of rim: differing at all 16441, by over 8: 3559 (x 472..620, y 626..719, greatest 37); the parts stills: px differing 70

@@ -1,0 +1,29 @@
+laugh 13.3, VT82 -> VT82n: px whose part differs 233 (x 307..588, y 567..688): lower row -> tongue 73, lower row -> mixed 73, mixed -> tongue 68, hollow -> mixed 9, mixed -> lower row 4, mixed -> upper row 3, tongue -> mixed 1, mixed -> gums 1, mixed -> skin 1
+   lit px differing by over 8: 14194
+      the trial's skin: 13890 px, x 290..626, y 705..833, greatest step 44
+      the trial's upper row: 3 px, x 309..309, y 568..570, greatest step 29
+      the trial's lower row: 8 px, x 444..476, y 679..683, greatest step 11
+      the trial's tongue: 188 px, x 441..556, y 670..685, greatest step 79
+      the trial's hollow: 33 px, x 258..308, y 558..570, greatest step 23
+      the trial's mixed: 72 px, x 307..518, y 567..687, greatest step 55
+laugh 26.3: px whose part differs 69 (x 423..556, y 553..614): lower row -> mixed 31, mixed -> tongue 18, lower row -> tongue 15, hollow -> mixed 5
+   lit px differing by over 8: 3572
+      the trial's skin: 3476 px, x 416..582, y 625..686, greatest step 43
+      the trial's lower row: 1 px, x 507..507, y 611..611, greatest step 10
+      the trial's tongue: 54 px, x 471..528, y 604..611, greatest step 77
+      the trial's hollow: 8 px, x 400..408, y 549..554, greatest step 20
+      the trial's mixed: 33 px, x 423..528, y 553..613, greatest step 31
+laugh from the seat: px whose part differs 9 (x 524..533, y 557..564): lower row -> mixed 7, hollow -> mixed 1, mixed -> tongue 1
+   lit px differing by over 8: 411
+      the trial's skin: 399 px, x 499..553, y 570..586, greatest step 38
+      the trial's tongue: 8 px, x 524..535, y 562..563, greatest step 23
+      the trial's hollow: 1 px, x 495..495, y 543..543, greatest step 11
+      the trial's mixed: 3 px, x 527..530, y 563..563, greatest step 25
+spoken 13.3: px whose part differs 41 (x 451..653, y 638..722): hollow -> mixed 14, mixed -> tongue 12, tongue -> mixed 6, mixed -> lower row 5, mixed -> hollow 2, mixed -> gums 2
+   lit px differing by over 8: 14230
+      the trial's skin: 14227 px, x 404..702, y 785..904, greatest step 38
+      the trial's tongue: 3 px, x 486..630, y 711..719, greatest step 14
+spoken 26.3: px whose part differs 8 (x 496..591, y 589..631): hollow -> mixed 3, mixed -> tongue 3, tongue -> mixed 1, mixed -> lower row 1
+   lit px differing by over 8: 3559
+      the trial's skin: 3557 px, x 472..620, y 662..719, greatest step 37
+      the trial's tongue: 2 px, x 521..522, y 626..626, greatest step 13

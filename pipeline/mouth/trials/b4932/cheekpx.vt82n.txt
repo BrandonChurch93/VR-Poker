@@ -1,0 +1,4 @@
+vt82n/vince_film_seat6_laugh.parts.png: pieces of 3 px or more outside the opening: 0, px 0
+vt82n/vince_film_seat_laugh.parts.png: pieces of 3 px or more outside the opening: 0, px 0
+vt82nb/vince_film_seat6_C610f14.parts.png: pieces of 3 px or more outside the opening: 0, px 0
+vt82nb/vince_film_seat_C610f14.parts.png: pieces of 3 px or more outside the opening: 0, px 0

@@ -1,0 +1,39 @@
+a /tmp/vinB/VT82/vince-head.film.glb (8416676 B of buffer), b /tmp/vinB/VT82n/vince-head.film.glb (8414572 B)
+accessors 85 and 85; meshes 4 and 4; the json less its accessors' min and max the same: False
+accessor 11 (mesh 3 prim 0 POSITION): differs; rows 184 of 24524; by part {0: 171, 4: 8, 5: 5}; x -0.2137 to +0.1993, y -0.4743 to +0.0000, z -0.9391 to +2.3452 mm
+accessor 12 (mesh 3 prim 0 NORMAL): differs; rows 280 of 24524; by part {0: 251, 4: 29}; x -77.7290 to +70.0324, y -208.5253 to +140.9236, z -44.6544 to +103.9798 mm
+accessor 14 (mesh 3 prim 0 COLOR_0): differs
+accessor 34 (mesh 3 prim 0 shape jawOpen POSITION): differs; rows 1436 of 24524; by part {1: 195, 2: 804, 3: 122, 4: 171, 5: 144}; x -1.5875 to +0.9370, y -2.9199 to +1.5914, z -1.5039 to +1.7812 mm
+accessor 36 (mesh 3 prim 0 shape mouthFunnel POSITION): differs; rows 1 of 24524; by part {5: 1}; x -1.7625 to -1.7625, y -4.2643 to -4.2643, z +7.6439 to +7.6439 mm
+accessor 38 (mesh 3 prim 0 shape mouthLeft POSITION): differs; rows 4 of 24524; by part {4: 4}; x -0.9294 to +0.0002, y -2.9879 to -0.0008, z +0.0004 to +6.9108 mm
+accessor 40 (mesh 3 prim 0 shape mouthSmileLeft POSITION): differs; rows 51 of 24524; by part {4: 13, 5: 38}; x -0.9231 to +0.9470, y -0.4820 to +0.3614, z -0.2307 to +0.7836 mm
+accessor 41 (mesh 3 prim 0 shape mouthSmileRight POSITION): differs; rows 25 of 24524; by part {4: 5, 5: 20}; x -0.2048 to +0.0231, y -0.4191 to +0.0000, z +0.0000 to +1.0132 mm
+accessor 42 (mesh 3 prim 0 shape mouthFrownLeft POSITION): differs; rows 5 of 24524; by part {4: 3, 5: 2}; x -0.0002 to -0.0000, y -0.0004 to -0.0001, z +0.0001 to +0.0005 mm
+accessor 43 (mesh 3 prim 0 shape mouthFrownRight POSITION): differs; rows 5 of 24524; by part {5: 5}; x -0.0000 to +0.0002, y -0.0003 to -0.0002, z +0.0003 to +0.0004 mm
+accessor 44 (mesh 3 prim 0 shape mouthDimpleLeft POSITION): differs; rows 20 of 24524; by part {4: 8, 5: 12}; x -0.4461 to +0.3374, y -0.8227 to +0.2381, z -0.4403 to +1.8800 mm
+accessor 46 (mesh 3 prim 0 shape mouthStretchLeft POSITION): differs; rows 5 of 24524; by part {4: 1, 5: 4}; x -0.0006 to +0.0001, y -1.2505 to -0.0003, z +0.0006 to +2.9802 mm
+accessor 47 (mesh 3 prim 0 shape mouthStretchRight POSITION): differs; rows 5 of 24524; by part {5: 5}; x -0.0001 to +0.0005, y -0.0012 to -0.0004, z +0.0006 to +0.0019 mm
+accessor 50 (mesh 3 prim 0 shape mouthShrugLower POSITION): differs; rows 8 of 24524; by part {4: 4, 5: 4}; x -0.0002 to +0.0003, y -0.0003 to -0.0001, z +0.0001 to +0.0003 mm
+accessor 54 (mesh 3 prim 0 shape mouthLowerDownLeft POSITION): differs; rows 3 of 24524; by part {5: 3}; x -0.0003 to +0.7969, y -1.2537 to -0.0008, z -0.0005 to +2.0107 mm
+accessor 55 (mesh 3 prim 0 shape mouthLowerDownRight POSITION): differs; rows 3 of 24524; by part {5: 3}; x -0.3176 to -0.0015, y -0.7482 to +0.5708, z -0.8242 to +1.2657 mm
+accessor 56 (mesh 3 prim 0 shape mouthUpperUpLeft POSITION): differs; rows 7 of 24524; by part {4: 7}; x -0.0001 to -0.0001, y -0.0003 to -0.0002, z +0.0001 to +0.0003 mm
+accessor 57 (mesh 3 prim 0 shape mouthUpperUpRight POSITION): differs; rows 9 of 24524; by part {4: 8, 5: 1}; x -0.0001 to +0.0001, y -0.0008 to -0.0002, z +0.0001 to +0.0005 mm
+accessor 64 (mesh 3 prim 0 shape cheekSquintLeft POSITION): differs; rows 0 of 24524
+accessor 66 (mesh 3 prim 0 shape noseSneerLeft POSITION): differs; rows 10 of 24524; by part {4: 10}; x -0.0002 to -0.0001, y -0.0004 to -0.0001, z +0.0001 to +0.0005 mm
+accessor 67 (mesh 3 prim 0 shape noseSneerRight POSITION): differs; rows 13 of 24524; by part {4: 12, 5: 1}; x -0.0002 to +0.0010, y -0.3699 to -0.0001, z +0.0000 to +0.7653 mm
+accessor 70 (mesh 3 prim 0 shape viseme_PP POSITION): differs; rows 1226 of 24524; by part {2: 804, 3: 122, 4: 174, 5: 126}; x -0.1075 to +0.2054, y -0.6102 to +0.0339, z -0.0939 to +1.7860 mm
+accessor 71 (mesh 3 prim 0 shape viseme_FF POSITION): differs; rows 177 of 24524; by part {1: 146, 4: 25, 5: 6}; x -0.3248 to +0.2798, y -1.1601 to +0.1419, z -0.4492 to +2.7475 mm
+accessor 72 (mesh 3 prim 0 shape viseme_TH POSITION): differs; rows 1217 of 24524; by part {2: 804, 3: 122, 4: 163, 5: 128}; x -0.0002 to +0.0003, y -0.0003 to +0.0103, z -0.0006 to +0.0034 mm
+accessor 73 (mesh 3 prim 0 shape viseme_DD POSITION): differs; rows 1216 of 24524; by part {2: 804, 3: 122, 4: 162, 5: 128}; x -0.0000 to +0.0001, y -0.0001 to +0.0049, z -0.0003 to +0.0018 mm
+accessor 74 (mesh 3 prim 0 shape viseme_kk POSITION): differs; rows 1217 of 24524; by part {2: 804, 3: 122, 4: 163, 5: 128}; x -0.0001 to +0.0002, y -0.0002 to +0.0073, z -0.0005 to +0.0024 mm
+accessor 75 (mesh 3 prim 0 shape viseme_CH POSITION): differs; rows 1215 of 24524; by part {2: 804, 3: 122, 4: 163, 5: 126}; x -0.7293 to +0.7263, y -1.2552 to +0.0039, z -0.0002 to +1.8513 mm
+accessor 76 (mesh 3 prim 0 shape viseme_SS POSITION): differs; rows 1226 of 24524; by part {2: 804, 3: 122, 4: 166, 5: 134}; x -0.0003 to +0.0003, y -0.4287 to +0.0019, z -0.0001 to +0.9019 mm
+accessor 77 (mesh 3 prim 0 shape viseme_nn POSITION): differs; rows 1214 of 24524; by part {2: 804, 3: 122, 4: 162, 5: 126}; x +0.0000 to +0.0001, y +0.0000 to +0.0034, z -0.0002 to +0.0012 mm
+accessor 78 (mesh 3 prim 0 shape viseme_RR POSITION): differs; rows 1214 of 24524; by part {2: 804, 3: 122, 4: 162, 5: 126}; x -0.2907 to +0.1542, y -0.8180 to +0.0040, z -0.0020 to +1.2224 mm
+accessor 79 (mesh 3 prim 0 shape viseme_aa POSITION): differs; rows 1223 of 24524; by part {2: 804, 3: 122, 4: 164, 5: 133}; x -0.0005 to +0.0004, y -0.0002 to +0.0177, z -0.0011 to +0.0037 mm
+accessor 80 (mesh 3 prim 0 shape viseme_E POSITION): differs; rows 1225 of 24524; by part {2: 804, 3: 122, 4: 162, 5: 137}; x -0.0004 to +0.0003, y -0.0006 to +0.0089, z -0.0006 to +0.0030 mm
+accessor 81 (mesh 3 prim 0 shape viseme_I POSITION): differs; rows 1226 of 24524; by part {2: 804, 3: 122, 4: 163, 5: 137}; x -0.1789 to +0.1192, y -0.6364 to +0.0039, z -0.0002 to +1.1905 mm
+accessor 82 (mesh 3 prim 0 shape viseme_O POSITION): differs; rows 1215 of 24524; by part {2: 804, 3: 122, 4: 163, 5: 126}; x -0.3062 to +1.0121, y -1.5786 to +0.0111, z -0.0078 to +1.6500 mm
+accessor 83 (mesh 3 prim 0 shape viseme_U POSITION): differs; rows 1214 of 24524; by part {2: 804, 3: 122, 4: 162, 5: 126}; x -0.2996 to +0.4464, y -0.7915 to +0.0033, z -0.0022 to +1.1927 mm
+accessor 84 (mesh 3 prim 0 shape vince_toothpickBite POSITION): differs; rows 3 of 24524; by part {4: 3}; x -0.1541 to +0.0882, y -0.6292 to -0.3351, z +0.7762 to +1.4711 mm
+accessors that differ: 36
