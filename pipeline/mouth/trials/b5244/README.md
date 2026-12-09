@@ -90,6 +90,6 @@ that are on agent/mouth-inside-carried (carried/mouth1/VT90R and carried/mouth1/
 Tools and printouts in this folder: `readsRp.sh` / `.out`, `gateRp.sh` / `.out`, `drawRp.sh` / `.out`, `stillsRp.sh` / `.out`, `roomread.py`, and the
 files named in the table. Picture: `stills/mouth1/b5244_vt90Rp_laugh.png` on branch stills/mouth1.
 
-MENDED 12:19 PM: `readsRp.out`'s three lines under "== triangles" read "with a row of the piece 15776": that count took the hair's and the brow's rows
+MENDED 12:19 PM MT (clock read; this line first said 12:19 PM, written without a read of the clock): `readsRp.out`'s three lines under "== triangles" read "with a row of the piece 15776": that count took the hair's and the brow's rows
 (_PART 6 and 7) for the piece's. The line in `readsRp.sh` was mended after that run (the piece is _PART 1 to 5) and read again alone:
 `triangles.vt90Rp.txt`, 4,234 in all three files. No other line of `readsRp.out` is touched by it.
