@@ -1,0 +1,515 @@
+tick	action	since	now	join	calls	before_rad	deep	entered_step	sip	look_tick	from	paceWas_before	paceWas_band	pace_before	pace_band	yaw_drawn_rad
+61504	push a bet	61504	donnie.action.push-a-bet.2.0	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.004363	0.000000
+61504	push a bet	61504	donnie.action.push-a-bet.2.0	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.004363	0.000000
+61505	push a bet	61504	donnie.action.push-a-bet.2.0	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.004363	0.000000
+61505	push a bet	61504	donnie.action.push-a-bet.2.0	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.004363	0.000000
+61506	push a bet	61504	donnie.action.push-a-bet.2.0	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.004363	0.000000
+61506	push a bet	61504	donnie.action.push-a-bet.2.0	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.004363	0.000000
+61507	push a bet	61504	donnie.action.push-a-bet.2.0	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.004363	0.000000
+61507	push a bet	61504	donnie.action.push-a-bet.2.0	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.004363	0.000000
+61508	push a bet	61504	donnie.action.push-a-bet.2.1	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.008727	0.000000
+61508	push a bet	61504	donnie.action.push-a-bet.2.1	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.008727	0.000000
+61509	push a bet	61504	donnie.action.push-a-bet.2.1	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.008727	0.000000
+61509	push a bet	61504	donnie.action.push-a-bet.2.1	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.008727	0.000000
+61510	push a bet	61504	donnie.action.push-a-bet.2.1	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.008727	0.000000
+61510	push a bet	61504	donnie.action.push-a-bet.2.1	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.008727	0.000000
+61511	push a bet	61504	donnie.action.push-a-bet.2.1	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.008727	0.000000
+61511	push a bet	61504	donnie.action.push-a-bet.2.1	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.008727	0.000000
+61512	push a bet	61504	donnie.action.push-a-bet.2.2	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.013090	0.000000
+61512	push a bet	61504	donnie.action.push-a-bet.2.2	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.013090	0.000000
+61513	push a bet	61504	donnie.action.push-a-bet.2.2	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.013090	0.000000
+61513	push a bet	61504	donnie.action.push-a-bet.2.2	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.013090	0.000000
+61514	push a bet	61504	donnie.action.push-a-bet.2.2	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.013090	0.000000
+61514	push a bet	61504	donnie.action.push-a-bet.2.2	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.013090	0.000000
+61515	push a bet	61504	donnie.action.push-a-bet.2.2	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.013090	0.000000
+61515	push a bet	61504	donnie.action.push-a-bet.2.2	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.013090	0.000000
+61516	push a bet	61504	donnie.action.push-a-bet.2.3	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.017453	0.000000
+61516	push a bet	61504	donnie.action.push-a-bet.2.3	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.017453	0.000000
+61517	push a bet	61504	donnie.action.push-a-bet.2.3	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.017453	0.000000
+61517	push a bet	61504	donnie.action.push-a-bet.2.3	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.017453	0.000000
+61518	push a bet	61504	donnie.action.push-a-bet.2.3	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.017453	0.000000
+61518	push a bet	61504	donnie.action.push-a-bet.2.3	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.017453	0.000000
+61519	push a bet	61504	donnie.action.push-a-bet.2.3	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.017453	0.000000
+61519	push a bet	61504	donnie.action.push-a-bet.2.3	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.017453	0.000000
+61520	push a bet	61504	donnie.action.push-a-bet.2.4	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.021817	0.000000
+61520	push a bet	61504	donnie.action.push-a-bet.2.4	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.021817	0.000000
+61521	push a bet	61504	donnie.action.push-a-bet.2.4	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.021817	0.000000
+61521	push a bet	61504	donnie.action.push-a-bet.2.4	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.021817	0.000000
+61522	push a bet	61504	donnie.action.push-a-bet.2.4	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.021817	0.000000
+61522	push a bet	61504	donnie.action.push-a-bet.2.4	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.021817	0.000000
+61523	push a bet	61504	donnie.action.push-a-bet.2.4	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.021817	0.000000
+61523	push a bet	61504	donnie.action.push-a-bet.2.4	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.021817	0.000000
+61524	push a bet	61504	donnie.action.push-a-bet.2.5	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.026180	0.000000
+61524	push a bet	61504	donnie.action.push-a-bet.2.5	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.026180	0.000000
+61525	push a bet	61504	donnie.action.push-a-bet.2.5	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.026180	0.000000
+61525	push a bet	61504	donnie.action.push-a-bet.2.5	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.026180	0.000000
+61526	push a bet	61504	donnie.action.push-a-bet.2.5	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.026180	0.000000
+61526	push a bet	61504	donnie.action.push-a-bet.2.5	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.026180	0.000000
+61527	push a bet	61504	donnie.action.push-a-bet.2.5	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.026180	0.000000
+61527	push a bet	61504	donnie.action.push-a-bet.2.5	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.026180	0.000000
+61528	push a bet	61504	donnie.action.push-a-bet.2.6	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.030543	0.000000
+61528	push a bet	61504	donnie.action.push-a-bet.2.6	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.030543	0.000000
+61529	push a bet	61504	donnie.action.push-a-bet.2.6	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.030543	0.000000
+61529	push a bet	61504	donnie.action.push-a-bet.2.6	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.030543	0.000000
+61530	push a bet	61504	donnie.action.push-a-bet.2.6	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.030543	0.000000
+61530	push a bet	61504	donnie.action.push-a-bet.2.6	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.030543	0.000000
+61531	push a bet	61504	donnie.action.push-a-bet.2.6	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.030543	0.000000
+61531	push a bet	61504	donnie.action.push-a-bet.2.6	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.030543	0.000000
+61532	push a bet	61504	donnie.action.push-a-bet.2.7	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.034907	0.000000
+61532	push a bet	61504	donnie.action.push-a-bet.2.7	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.034907	0.000000
+61533	push a bet	61504	donnie.action.push-a-bet.2.7	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.034907	0.000000
+61533	push a bet	61504	donnie.action.push-a-bet.2.7	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.034907	0.000000
+61534	push a bet	61504	donnie.action.push-a-bet.2.7	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.034907	0.000000
+61534	push a bet	61504	donnie.action.push-a-bet.2.7	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.034907	0.000000
+61535	push a bet	61504	donnie.action.push-a-bet.2.7	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.034907	0.000000
+61535	push a bet	61504	donnie.action.push-a-bet.2.7	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.034907	0.000000
+61536	push a bet	61504	donnie.action.push-a-bet.2.8	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.061087	0.000000
+61536	push a bet	61504	donnie.action.push-a-bet.2.8	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.061087	0.000000
+61537	push a bet	61504	donnie.action.push-a-bet.2.8	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.061087	0.000000
+61537	push a bet	61504	donnie.action.push-a-bet.2.8	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.061087	0.000000
+61538	push a bet	61504	donnie.action.push-a-bet.2.8	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.061087	0.000000
+61538	push a bet	61504	donnie.action.push-a-bet.2.8	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.061087	0.000000
+61539	push a bet	61504	donnie.action.push-a-bet.2.8	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.061087	0.000000
+61539	push a bet	61504	donnie.action.push-a-bet.2.8	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.061087	0.000000
+61540	push a bet	61504	donnie.action.push-a-bet.2.9	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.087266	0.000000
+61540	push a bet	61504	donnie.action.push-a-bet.2.9	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.087266	0.000000
+61541	push a bet	61504	donnie.action.push-a-bet.2.9	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.087266	0.000000
+61541	push a bet	61504	donnie.action.push-a-bet.2.9	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.087266	0.000000
+61542	push a bet	61504	donnie.action.push-a-bet.2.9	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.087266	0.000000
+61542	push a bet	61504	donnie.action.push-a-bet.2.9	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.087266	0.000000
+61543	push a bet	61504	donnie.action.push-a-bet.2.9	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.087266	0.000000
+61543	push a bet	61504	donnie.action.push-a-bet.2.9	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.087266	0.000000
+61544	push a bet	61504	donnie.action.push-a-bet.2.10	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.113446	0.000000
+61544	push a bet	61504	donnie.action.push-a-bet.2.10	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.113446	0.000000
+61545	push a bet	61504	donnie.action.push-a-bet.2.10	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.113446	0.000000
+61545	push a bet	61504	donnie.action.push-a-bet.2.10	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.113446	0.000000
+61546	push a bet	61504	donnie.action.push-a-bet.2.10	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.113446	0.000000
+61546	push a bet	61504	donnie.action.push-a-bet.2.10	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.113446	0.000000
+61547	push a bet	61504	donnie.action.push-a-bet.2.10	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.113446	0.000000
+61547	push a bet	61504	donnie.action.push-a-bet.2.10	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.113446	0.000000
+61548	push a bet	61504	donnie.action.push-a-bet.2.11	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.139626	0.000000
+61548	push a bet	61504	donnie.action.push-a-bet.2.11	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.139626	0.000000
+61549	push a bet	61504	donnie.action.push-a-bet.2.11	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.139626	0.000000
+61549	push a bet	61504	donnie.action.push-a-bet.2.11	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.139626	0.000000
+61550	push a bet	61504	donnie.action.push-a-bet.2.11	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.139626	0.000000
+61550	push a bet	61504	donnie.action.push-a-bet.2.11	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.139626	0.000000
+61551	push a bet	61504	donnie.action.push-a-bet.2.11	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.139626	0.000000
+61551	push a bet	61504	donnie.action.push-a-bet.2.11	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.139626	0.000000
+61552	push a bet	61504	donnie.action.push-a-bet.2.12	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.165806	0.000000
+61552	push a bet	61504	donnie.action.push-a-bet.2.12	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.165806	0.000000
+61553	push a bet	61504	donnie.action.push-a-bet.2.12	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.165806	0.000000
+61553	push a bet	61504	donnie.action.push-a-bet.2.12	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.165806	0.000000
+61554	push a bet	61504	donnie.action.push-a-bet.2.12	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.165806	0.000000
+61554	push a bet	61504	donnie.action.push-a-bet.2.12	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.165806	0.000000
+61555	push a bet	61504	donnie.action.push-a-bet.2.12	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.165806	0.000000
+61555	push a bet	61504	donnie.action.push-a-bet.2.12	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.165806	0.000000
+61556	push a bet	61504	donnie.action.push-a-bet.2.13	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.191986	0.000000
+61556	push a bet	61504	donnie.action.push-a-bet.2.13	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.191986	0.000000
+61557	push a bet	61504	donnie.action.push-a-bet.2.13	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.191986	0.000000
+61557	push a bet	61504	donnie.action.push-a-bet.2.13	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.191986	0.000000
+61558	push a bet	61504	donnie.action.push-a-bet.2.13	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.191986	0.000000
+61558	push a bet	61504	donnie.action.push-a-bet.2.13	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.191986	0.000000
+61559	push a bet	61504	donnie.action.push-a-bet.2.13	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.191986	0.000000
+61559	push a bet	61504	donnie.action.push-a-bet.2.13	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.191986	0.000000
+61560	push a bet	61504	donnie.action.push-a-bet.2.14	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.218166	0.000000
+61560	push a bet	61504	donnie.action.push-a-bet.2.14	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.218166	0.000000
+61561	push a bet	61504	donnie.action.push-a-bet.2.14	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.218166	0.000000
+61561	push a bet	61504	donnie.action.push-a-bet.2.14	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.218166	0.000000
+61562	push a bet	61504	donnie.action.push-a-bet.2.14	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.218166	0.000000
+61562	push a bet	61504	donnie.action.push-a-bet.2.14	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.218166	0.000000
+61563	push a bet	61504	donnie.action.push-a-bet.2.14	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.218166	0.000000
+61563	push a bet	61504	donnie.action.push-a-bet.2.14	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.218166	0.000000
+61564	push a bet	61504	donnie.action.push-a-bet.2.15	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.244346	0.000000
+61564	push a bet	61504	donnie.action.push-a-bet.2.15	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.244346	0.000000
+61565	push a bet	61504	donnie.action.push-a-bet.2.15	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.244346	0.000000
+61565	push a bet	61504	donnie.action.push-a-bet.2.15	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.244346	0.000000
+61566	push a bet	61504	donnie.action.push-a-bet.2.15	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.244346	0.000000
+61566	push a bet	61504	donnie.action.push-a-bet.2.15	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.244346	0.000000
+61567	push a bet	61504	donnie.action.push-a-bet.2.15	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.244346	0.000000
+61567	push a bet	61504	donnie.action.push-a-bet.2.15	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.244346	0.000000
+61568	push a bet	61504	donnie.action.push-a-bet.2.16	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.270526	0.000000
+61568	push a bet	61504	donnie.action.push-a-bet.2.16	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.270526	0.000000
+61569	push a bet	61504	donnie.action.push-a-bet.2.16	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.270526	0.000000
+61569	push a bet	61504	donnie.action.push-a-bet.2.16	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.270526	0.000000
+61570	push a bet	61504	donnie.action.push-a-bet.2.16	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.270526	0.000000
+61570	push a bet	61504	donnie.action.push-a-bet.2.16	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.270526	0.000000
+61571	push a bet	61504	donnie.action.push-a-bet.2.16	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.270526	0.000000
+61571	push a bet	61504	donnie.action.push-a-bet.2.16	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.270526	0.000000
+61572	push a bet	61504	donnie.action.push-a-bet.2.17	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.296706	0.000000
+61572	push a bet	61504	donnie.action.push-a-bet.2.17	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.296706	0.000000
+61573	push a bet	61504	donnie.action.push-a-bet.2.17	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.296706	0.000000
+61573	push a bet	61504	donnie.action.push-a-bet.2.17	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.296706	0.000000
+61574	push a bet	61504	donnie.action.push-a-bet.2.17	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.296706	0.000000
+61574	push a bet	61504	donnie.action.push-a-bet.2.17	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.296706	0.000000
+61575	push a bet	61504	donnie.action.push-a-bet.2.17	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.296706	0.000000
+61575	push a bet	61504	donnie.action.push-a-bet.2.17	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.296706	0.000000
+61576	push a bet	61504	donnie.action.push-a-bet.2.18	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.322886	0.000000
+61576	push a bet	61504	donnie.action.push-a-bet.2.18	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.322886	0.000000
+61577	push a bet	61504	donnie.action.push-a-bet.2.18	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.322886	0.000000
+61577	push a bet	61504	donnie.action.push-a-bet.2.18	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.322886	0.000000
+61578	push a bet	61504	donnie.action.push-a-bet.2.18	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.322886	0.000000
+61578	push a bet	61504	donnie.action.push-a-bet.2.18	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.322886	0.000000
+61579	push a bet	61504	donnie.action.push-a-bet.2.18	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.322886	0.000000
+61579	push a bet	61504	donnie.action.push-a-bet.2.18	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.322886	0.000000
+61580	push a bet	61504	donnie.action.push-a-bet.2.19	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.349066	0.000000
+61580	push a bet	61504	donnie.action.push-a-bet.2.19	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.349066	0.000000
+61581	push a bet	61504	donnie.action.push-a-bet.2.19	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.349066	0.000000
+61581	push a bet	61504	donnie.action.push-a-bet.2.19	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.349066	0.000000
+61582	push a bet	61504	donnie.action.push-a-bet.2.19	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.349066	0.000000
+61582	push a bet	61504	donnie.action.push-a-bet.2.19	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.349066	0.000000
+61583	push a bet	61504	donnie.action.push-a-bet.2.19	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.349066	0.000000
+61583	push a bet	61504	donnie.action.push-a-bet.2.19	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.349066	0.000000
+61584	push a bet	61504	donnie.action.push-a-bet.2.20	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.375246	0.000000
+61584	push a bet	61504	donnie.action.push-a-bet.2.20	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.375246	0.000000
+61585	push a bet	61504	donnie.action.push-a-bet.2.20	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.375246	0.000000
+61585	push a bet	61504	donnie.action.push-a-bet.2.20	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.375246	0.000000
+61586	push a bet	61504	donnie.action.push-a-bet.2.20	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.375246	0.000000
+61586	push a bet	61504	donnie.action.push-a-bet.2.20	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.375246	0.000000
+61587	push a bet	61504	donnie.action.push-a-bet.2.20	stepped	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.375246	0.000000
+61587	push a bet	61504	donnie.action.push-a-bet.2.20	smooth	1	0.000000	1	0	false	61503	donnie.action.idle-at-the-table.1.0	-	-	0.000000	0.375246	0.000000
+61588	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.004363	0.000000
+61588	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.004363	0.000000
+61589	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.004363	0.000000
+61589	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.004363	0.000000
+61590	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.004363	0.000000
+61590	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.004363	0.000000
+61591	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.004363	0.000000
+61591	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.004363	0.000000
+61592	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.008727	0.000000
+61592	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.008727	0.000000
+61593	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.008727	0.000000
+61593	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.008727	0.000000
+61594	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.008727	0.000000
+61594	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.008727	0.000000
+61595	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.008727	0.000000
+61595	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.008727	0.000000
+61596	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.013090	0.000000
+61596	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.013090	0.000000
+61597	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.013090	0.000000
+61597	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.013090	0.000000
+61598	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.013090	0.000000
+61598	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.013090	0.000000
+61599	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.013090	0.000000
+61599	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.013090	0.000000
+61600	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.017453	0.000000
+61600	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.017453	0.000000
+61601	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.017453	0.000000
+61601	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.017453	0.000000
+61602	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.017453	0.000000
+61602	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.017453	0.000000
+61603	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.017453	0.000000
+61603	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.017453	0.000000
+61604	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.021817	0.000000
+61604	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.021817	0.000000
+61605	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.021817	0.000000
+61605	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.021817	0.000000
+61606	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.021817	0.000000
+61606	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.021817	0.000000
+61607	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.021817	0.000000
+61607	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.021817	0.000000
+61608	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.026180	0.000000
+61608	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.026180	0.000000
+61609	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.026180	0.000000
+61609	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.026180	0.000000
+61610	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.026180	0.000000
+61610	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.026180	0.000000
+61611	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.026180	0.000000
+61611	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.026180	0.000000
+61612	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.030543	0.000000
+61612	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.030543	0.000000
+61613	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.030543	0.000000
+61613	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.030543	0.000000
+61614	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.030543	0.000000
+61614	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.030543	0.000000
+61615	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.030543	0.000000
+61615	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.030543	0.000000
+61616	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.034907	0.000000
+61616	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.034907	0.000000
+61617	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.034907	0.000000
+61617	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.034907	0.000000
+61618	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.034907	0.000000
+61618	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.034907	0.000000
+61619	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.034907	0.000000
+61619	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.034907	0.000000
+61620	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.061087	0.000000
+61620	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.061087	0.000000
+61621	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.061087	0.000000
+61621	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.061087	0.000000
+61622	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.061087	0.000000
+61622	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.061087	0.000000
+61623	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.061087	0.000000
+61623	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.061087	0.000000
+61624	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.087266	0.000000
+61624	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.087266	0.000000
+61625	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.087266	0.000000
+61625	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.087266	0.000000
+61626	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.087266	0.000000
+61626	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.087266	0.000000
+61627	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.087266	0.000000
+61627	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.087266	0.000000
+61628	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.113446	0.000000
+61628	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.113446	0.000000
+61629	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.113446	0.000000
+61629	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.113446	0.000000
+61630	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.113446	0.000000
+61630	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.113446	0.000000
+61631	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.113446	0.000000
+61631	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.113446	0.000000
+61632	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.139626	0.000000
+61632	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.139626	0.000000
+61633	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.139626	0.000000
+61633	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.139626	0.006996
+61634	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.139626	0.000000
+61634	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.139626	0.014507
+61635	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.139626	0.000000
+61635	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.139626	0.021697
+61636	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.165806	0.028559
+61636	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.165806	0.028559
+61637	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.165806	0.028559
+61637	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.165806	0.035091
+61638	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.165806	0.028559
+61638	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.165806	0.041289
+61639	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.165806	0.028559
+61639	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.165806	0.047155
+61640	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.191986	0.052689
+61640	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.191986	0.052689
+61641	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.191986	0.052689
+61641	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.191986	0.057894
+61642	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.191986	0.052689
+61642	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.191986	0.062772
+61643	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.191986	0.052689
+61643	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.191986	0.067327
+61644	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.218166	0.071563
+61644	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.218166	0.071563
+61645	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.218166	0.071563
+61645	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.218166	0.075482
+61646	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.218166	0.071563
+61646	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.218166	0.079089
+61647	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.218166	0.071563
+61647	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.218166	0.082386
+61648	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.244346	0.085376
+61648	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.244346	0.085376
+61649	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.244346	0.085376
+61649	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.244346	0.088060
+61650	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.244346	0.085376
+61650	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.244346	0.090439
+61651	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.244346	0.085376
+61651	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.244346	0.092514
+61652	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.270526	0.094283
+61652	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.270526	0.094283
+61653	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.270526	0.094283
+61653	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.270526	0.095743
+61654	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.270526	0.094283
+61654	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.270526	0.096891
+61655	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.270526	0.094283
+61655	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.270526	0.097722
+61656	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.296706	0.098227
+61656	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.296706	0.098227
+61657	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.296706	0.098227
+61657	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.296706	0.098398
+61658	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.296706	0.098227
+61658	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.296706	0.098398
+61659	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.296706	0.098227
+61659	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.296706	0.098398
+61660	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.322886	0.098398
+61660	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.322886	0.098398
+61661	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.322886	0.098398
+61661	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.322886	0.098398
+61662	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.322886	0.098398
+61662	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.322886	0.098398
+61663	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.322886	0.098398
+61663	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.322886	0.098398
+61664	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.349066	0.098398
+61664	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.349066	0.098398
+61665	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.349066	0.098398
+61665	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.349066	0.098398
+61666	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.349066	0.098398
+61666	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.349066	0.098398
+61667	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.349066	0.098398
+61667	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.349066	0.098398
+61668	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.375246	0.098398
+61668	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.375246	0.098398
+61669	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.375246	0.098398
+61669	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.375246	0.098398
+61670	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.375246	0.098398
+61670	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.375246	0.098398
+61671	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.375246	0.098398
+61671	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.000000	1	0	false	61588	donnie.action.push-a-bet.2.20	0.000000	0.375246	0.000000	0.375246	0.098398
+61672	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.401426	0.098398
+61672	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.401426	0.098398
+61673	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.401426	0.098398
+61673	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.401426	0.098398
+61674	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.401426	0.098398
+61674	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.401426	0.098398
+61675	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.401426	0.098398
+61675	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.401426	0.098398
+61676	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.427606	0.098398
+61676	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.427606	0.098398
+61677	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.427606	0.098398
+61677	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.427606	0.098398
+61678	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.427606	0.098398
+61678	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.427606	0.098398
+61679	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.427606	0.098398
+61679	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.427606	0.098414
+61680	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.453786	0.098460
+61680	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.453786	0.098460
+61681	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.453786	0.098460
+61681	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.453786	0.098537
+61682	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.453786	0.098460
+61682	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.453786	0.098643
+61683	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.453786	0.098460
+61683	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.453786	0.098779
+61684	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.479966	0.098945
+61684	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.479966	0.098945
+61685	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.479966	0.098945
+61685	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.479966	0.099142
+61686	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.479966	0.098945
+61686	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.479966	0.099371
+61687	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.479966	0.098945
+61687	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.479966	0.099632
+61688	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.506145	0.099621
+61688	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.506145	0.099621
+61689	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.506145	0.099621
+61689	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.506145	0.099046
+61690	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.506145	0.099621
+61690	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.506145	0.097923
+61691	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.506145	0.099621
+61691	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.506145	0.096265
+61692	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.532325	0.094078
+61692	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.532325	0.094078
+61693	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.532325	0.094078
+61693	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.532325	0.091365
+61694	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.532325	0.094078
+61694	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.532325	0.088141
+61695	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.532325	0.094078
+61695	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.532325	0.084457
+61696	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.558505	0.080438
+61696	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.558505	0.080438
+61697	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.558505	0.080438
+61697	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.558505	0.076116
+61698	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.558505	0.080438
+61698	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.558505	0.071253
+61699	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.558505	0.080438
+61699	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.558505	0.065801
+61700	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.584685	0.059713
+61700	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.584685	0.059713
+61701	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.584685	0.059713
+61701	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.584685	0.052945
+61702	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.584685	0.059713
+61702	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.584685	0.045458
+61703	idle	61588	donnie.action.idle-at-the-table.1.0	stepped	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.584685	0.059713
+61703	idle	61588	donnie.action.idle-at-the-table.1.0	smooth	2	0.098398	1	0	false	61672	donnie.action.push-a-bet.2.20	0.098398	0.375246	0.098398	0.584685	0.037225
+61704	sip	61704	donnie.action.sip.3.0	stepped	2	0.059713	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.059713	0.004363	0.055350
+61704	sip	61704	donnie.action.sip.3.0	smooth	2	0.037225	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.037225	0.004363	0.032861
+61705	sip	61704	donnie.action.sip.3.0	stepped	2	0.059713	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.059713	0.004363	0.055350
+61705	sip	61704	donnie.action.sip.3.0	smooth	2	0.037225	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.037225	0.004363	0.032861
+61706	sip	61704	donnie.action.sip.3.0	stepped	2	0.059713	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.059713	0.004363	0.055350
+61706	sip	61704	donnie.action.sip.3.0	smooth	2	0.037225	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.037225	0.004363	0.032861
+61707	sip	61704	donnie.action.sip.3.0	stepped	2	0.059713	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.059713	0.004363	0.055350
+61707	sip	61704	donnie.action.sip.3.0	smooth	2	0.037225	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.037225	0.004363	0.032861
+61708	sip	61704	donnie.action.sip.3.1	stepped	2	0.059713	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.059713	0.008727	0.045888
+61708	sip	61704	donnie.action.sip.3.1	smooth	2	0.037225	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.037225	0.008727	0.025648
+61709	sip	61704	donnie.action.sip.3.1	stepped	2	0.059713	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.059713	0.008727	0.045888
+61709	sip	61704	donnie.action.sip.3.1	smooth	2	0.037225	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.037225	0.008727	0.025648
+61710	sip	61704	donnie.action.sip.3.1	stepped	2	0.059713	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.059713	0.008727	0.045888
+61710	sip	61704	donnie.action.sip.3.1	smooth	2	0.037225	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.037225	0.008727	0.025648
+61711	sip	61704	donnie.action.sip.3.1	stepped	2	0.059713	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.059713	0.008727	0.045888
+61711	sip	61704	donnie.action.sip.3.1	smooth	2	0.037225	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.037225	0.008727	0.025648
+61712	sip	61704	donnie.action.sip.3.2	stepped	2	0.059713	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.059713	0.013090	0.036366
+61712	sip	61704	donnie.action.sip.3.2	smooth	2	0.037225	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.037225	0.013090	0.018825
+61713	sip	61704	donnie.action.sip.3.2	stepped	2	0.059713	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.059713	0.013090	0.036366
+61713	sip	61704	donnie.action.sip.3.2	smooth	2	0.037225	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.037225	0.013090	0.018825
+61714	sip	61704	donnie.action.sip.3.2	stepped	2	0.059713	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.059713	0.013090	0.036366
+61714	sip	61704	donnie.action.sip.3.2	smooth	2	0.037225	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.037225	0.013090	0.018825
+61715	sip	61704	donnie.action.sip.3.2	stepped	2	0.059713	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.059713	0.013090	0.036366
+61715	sip	61704	donnie.action.sip.3.2	smooth	2	0.037225	1	0	true	61703	donnie.action.idle-at-the-table.1.0	0.098398	0.584685	0.037225	0.013090	0.018825
+61716	sip	61704	donnie.action.sip.3.3	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.017453	0.000000
+61716	sip	61704	donnie.action.sip.3.3	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.017453	0.000000
+61717	sip	61704	donnie.action.sip.3.3	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.017453	0.000000
+61717	sip	61704	donnie.action.sip.3.3	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.017453	0.000000
+61718	sip	61704	donnie.action.sip.3.3	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.017453	0.000000
+61718	sip	61704	donnie.action.sip.3.3	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.017453	0.000000
+61719	sip	61704	donnie.action.sip.3.3	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.017453	0.000000
+61719	sip	61704	donnie.action.sip.3.3	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.017453	0.000000
+61720	sip	61704	donnie.action.sip.3.4	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.021817	0.000000
+61720	sip	61704	donnie.action.sip.3.4	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.021817	0.000000
+61721	sip	61704	donnie.action.sip.3.4	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.021817	0.000000
+61721	sip	61704	donnie.action.sip.3.4	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.021817	0.000000
+61722	sip	61704	donnie.action.sip.3.4	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.021817	0.000000
+61722	sip	61704	donnie.action.sip.3.4	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.021817	0.000000
+61723	sip	61704	donnie.action.sip.3.4	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.021817	0.000000
+61723	sip	61704	donnie.action.sip.3.4	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.021817	0.000000
+61724	sip	61704	donnie.action.sip.3.5	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.026180	0.000000
+61724	sip	61704	donnie.action.sip.3.5	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.026180	0.000000
+61725	sip	61704	donnie.action.sip.3.5	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.026180	0.000000
+61725	sip	61704	donnie.action.sip.3.5	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.026180	0.000000
+61726	sip	61704	donnie.action.sip.3.5	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.026180	0.000000
+61726	sip	61704	donnie.action.sip.3.5	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.026180	0.000000
+61727	sip	61704	donnie.action.sip.3.5	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.026180	0.000000
+61727	sip	61704	donnie.action.sip.3.5	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.026180	0.000000
+61728	sip	61704	donnie.action.sip.3.6	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.030543	0.000000
+61728	sip	61704	donnie.action.sip.3.6	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.030543	0.000000
+61729	sip	61704	donnie.action.sip.3.6	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.030543	0.000000
+61729	sip	61704	donnie.action.sip.3.6	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.030543	0.000000
+61730	sip	61704	donnie.action.sip.3.6	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.030543	0.000000
+61730	sip	61704	donnie.action.sip.3.6	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.030543	0.000000
+61731	sip	61704	donnie.action.sip.3.6	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.030543	0.000000
+61731	sip	61704	donnie.action.sip.3.6	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.030543	0.000000
+61732	sip	61704	donnie.action.sip.3.7	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.034907	0.000000
+61732	sip	61704	donnie.action.sip.3.7	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.034907	0.000000
+61733	sip	61704	donnie.action.sip.3.7	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.034907	0.000000
+61733	sip	61704	donnie.action.sip.3.7	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.034907	0.000000
+61734	sip	61704	donnie.action.sip.3.7	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.034907	0.000000
+61734	sip	61704	donnie.action.sip.3.7	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.034907	0.000000
+61735	sip	61704	donnie.action.sip.3.7	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.034907	0.000000
+61735	sip	61704	donnie.action.sip.3.7	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.034907	0.000000
+61736	sip	61704	donnie.action.sip.3.8	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.061087	0.000000
+61736	sip	61704	donnie.action.sip.3.8	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.061087	0.000000
+61737	sip	61704	donnie.action.sip.3.8	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.061087	0.000000
+61737	sip	61704	donnie.action.sip.3.8	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.061087	0.000000
+61738	sip	61704	donnie.action.sip.3.8	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.061087	0.000000
+61738	sip	61704	donnie.action.sip.3.8	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.061087	0.000000
+61739	sip	61704	donnie.action.sip.3.8	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.061087	0.000000
+61739	sip	61704	donnie.action.sip.3.8	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.061087	0.000000
+61740	sip	61704	donnie.action.sip.3.9	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.087266	0.000000
+61740	sip	61704	donnie.action.sip.3.9	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.087266	0.000000
+61741	sip	61704	donnie.action.sip.3.9	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.087266	0.000000
+61741	sip	61704	donnie.action.sip.3.9	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.087266	0.000000
+61742	sip	61704	donnie.action.sip.3.9	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.087266	0.000000
+61742	sip	61704	donnie.action.sip.3.9	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.087266	0.000000
+61743	sip	61704	donnie.action.sip.3.9	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.087266	0.000000
+61743	sip	61704	donnie.action.sip.3.9	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.087266	0.000000
+61744	sip	61704	donnie.action.sip.3.10	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.113446	0.000000
+61744	sip	61704	donnie.action.sip.3.10	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.113446	0.000000
+61745	sip	61704	donnie.action.sip.3.10	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.113446	0.000000
+61745	sip	61704	donnie.action.sip.3.10	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.113446	0.000000
+61746	sip	61704	donnie.action.sip.3.10	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.113446	0.000000
+61746	sip	61704	donnie.action.sip.3.10	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.113446	0.000000
+61747	sip	61704	donnie.action.sip.3.10	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.113446	0.000000
+61747	sip	61704	donnie.action.sip.3.10	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.113446	0.000000
+61748	sip	61704	donnie.action.sip.3.11	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.139626	0.000000
+61748	sip	61704	donnie.action.sip.3.11	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.139626	0.000000
+61749	sip	61704	donnie.action.sip.3.11	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.139626	0.000000
+61749	sip	61704	donnie.action.sip.3.11	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.139626	0.000000
+61750	sip	61704	donnie.action.sip.3.11	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.139626	0.000000
+61750	sip	61704	donnie.action.sip.3.11	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.139626	0.000000
+61751	sip	61704	donnie.action.sip.3.11	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.139626	0.000000
+61751	sip	61704	donnie.action.sip.3.11	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.139626	0.000000
+61752	sip	61704	donnie.action.sip.3.12	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.165806	0.000000
+61752	sip	61704	donnie.action.sip.3.12	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.165806	0.000000
+61753	sip	61704	donnie.action.sip.3.12	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.165806	0.000000
+61753	sip	61704	donnie.action.sip.3.12	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.165806	0.000000
+61754	sip	61704	donnie.action.sip.3.12	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.165806	0.000000
+61754	sip	61704	donnie.action.sip.3.12	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.165806	0.000000
+61755	sip	61704	donnie.action.sip.3.12	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.165806	0.000000
+61755	sip	61704	donnie.action.sip.3.12	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.165806	0.000000
+61756	sip	61704	donnie.action.sip.3.13	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.191986	0.000000
+61756	sip	61704	donnie.action.sip.3.13	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.191986	0.000000
+61757	sip	61704	donnie.action.sip.3.13	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.191986	0.000000
+61757	sip	61704	donnie.action.sip.3.13	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.191986	0.000000
+61758	sip	61704	donnie.action.sip.3.13	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.191986	0.000000
+61758	sip	61704	donnie.action.sip.3.13	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.191986	0.000000
+61759	sip	61704	donnie.action.sip.3.13	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.191986	0.000000
+61759	sip	61704	donnie.action.sip.3.13	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.191986	0.000000
+61760	sip	61704	donnie.action.sip.3.14	stepped	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.218166	0.000000
+61760	sip	61704	donnie.action.sip.3.14	smooth	2	0.000000	1	0	true	61716	donnie.action.idle-at-the-table.1.0	0.000000	0.584685	0.000000	0.218166	0.000000

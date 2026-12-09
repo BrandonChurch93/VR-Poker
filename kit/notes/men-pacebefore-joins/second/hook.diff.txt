@@ -1,0 +1,4 @@
+422a423
+>       (globalThis as { __pb?: unknown[] }).__pb?.push({ tick, deep, step: entered.step, sip, before, paceWas, lookTick: lookTickBefore(st), from: `${was.name}.${was.step}`, action: st.action, since: st.actionSince });
+523a525
+>     (globalThis as { __pace?: unknown[] }).__pace?.push({ tick, pace, yaw: face.shoulders.yaw, headYaw: face.head.yaw, action: s.action, since: s.actionSince, now: `${now.name}.${now.step}` });

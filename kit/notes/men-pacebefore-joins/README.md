@@ -32,3 +32,30 @@ MEASURED:
 NOT FOUND HERE: the holds' builder's 0.045881 against 0.025648 at seed 3 tick 61,708. UNKNOWN: his tree, tier and
 harness (the page or Node; the night at seed 3 differs between trees, the sound's D2.r02 moves it). UNKNOWN also,
 not isolated: which line makes the smooth join draw 0.021697 on tick 60,559 where the stepped join draws 0.
+
+## CORRECTION, written Tue Dec  8 22:54:16 MST 2026
+
+One sentence above is WRONG and is taken back: "On tick 60,559 itself the two joins DREW his shoulders' turn at
+0.000000 (stepped) and 0.021697 (smooth). So in each join paceBeforeOf answers what that join drew on the step
+before". The probe's hook reads face.shoulders.yaw right after `let face = o.face ?? faceOf(tick, offs, pace)`,
+BEFORE the body's whole-step hold a few lines below it (src/scenes/donnie/built/man.ts, the block under
+"the body's reads of the face ... are taken at the body's whole step whether the face is stepped or smooth").
+The column yaw_drawn_rad of the tables is therefore the face's turn BEFORE that hold; on a tick between two body
+steps it is not what the smooth join drew. Found by the holds' builder (his mail of 10:51 PM MT Dec 8), who reads
+both sides of the hold: tick 60,559 smooth, before the hold 0.021697, drawn 0.000000.
+
+WHAT STANDS, MEASURED:
+- The values paceBeforeOf answers (before_rad), on every tick of the tables: unchanged.
+- What the holds' builder's two numbers were, found 10:46:34-10:48:53 PM MT Dec 8 on his tree 93d17924 alone
+  (Node, rough, seed 3, every tick drawn; also every 4th tick): THE LIST READ parts the two nights. With
+  readTheList() tick 61,708 is "drum the rail" since 61,688 (0.000000 in both joins); without it, it is his
+  night (sip since 61,704, lookSince 61,672) and the face drawAt returns reads shoulders 0.045888 (in steps) and
+  0.025648 (smooth), head -0.105232 and -0.087397: his numbers. paceBeforeOf's outer call there, ticks 61,704 to
+  61,715: 0.059713 in steps, 0.037225 smooth.
+- On tick 61,703 the face drawAt RETURNS reads shoulders 0.059713 in BOTH joins (my own print line, read again
+  after his mail). So joined smooth, paceBeforeOf (the read `faceOf(lookTickBefore(st), ...)`, line 422 at
+  93d17924) answers the eased turn of a tick between two body steps, 0.037225, which was NOT drawn; joined in
+  steps it answers what was drawn. The same on the list-read night: 60,559 smooth, read 0.021697, drawn 0.000000.
+STATED by the holds' builder, not run by me: with that one read taken at the body's last whole step when the
+join is smooth, the two joins differ on 0 of 4,001 ticks on both nights. No change is made; the ruling is the
+lead's. Files of the second read: second/ (probe, hook, the table of the night without the list read).
