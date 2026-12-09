@@ -1,0 +1,75 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/shape_normal_rows_signed_bytes.py",
+ "toolSha256": "3e33f240c5e4e673613d5595627fa9021475e3136f9444bef04f77eb97ed38cd",
+ "how": "WHAT IT WRITES into the copy: for each named shape a NORMAL entry in that shape's target: one sparse accessor (BYTE, normalized,\nVEC3, the draw's count of points; no bufferView under it, so every row not held is 0) holding the rows whose normal the shape\nturns by MORE than --turn-deg at weight 1; every other shape of the draw gets a NORMAL entry that points at ONE shared accessor\nof one row of zeros (glTF wants the same entries in every target of a draw, and three's GLTFLoader gives a shape with no NORMAL\nthe draw's own normal as its row once any shape has one). \"KHR_mesh_quantization\" is added to extensionsUsed and\nextensionsRequired (signed-byte normals need it). The new bytes are added after the file's own. NOTHING ELSE changes: no point,\nno rest NORMAL, no POSITION of a shape, no picture, no other draw.\nA ROW'S NUMBER (what the page adds to the rest normal at weight 1): the file's own normal at rest, turned by the smallest turn\nthat takes the surface's normal at rest onto the surface's normal with that one shape at weight 1, less the file's own normal.\nThe surface's normal is worked as normals_into_shapes.py and shape_normals.py work it (glbedit.normals: each SKIN triangle's\nflat normal times its area, summed at every point that stands at the same place; the skin triangles are the first\nfit.linings.trianglesThatOwnTexels of --json, which must name --glb's sha256: the linings folded into the mouth are left out).\nA row is held for a point a skin triangle uses, whose own normal in the file is not 0 long, that the shape moves, and whose\nsurface the shape turns by more than --turn-deg (normals_into_shapes.py's rule for a row). A signed byte holds -1 to 1: a row with a part beyond that is made shorter along\nits own line until its greatest part is 1 (counted as rowsMadeShorter); each part is then rounded to 1/127.\nTHE REPORT: per shape the rows held, the rows made shorter, the greatest and mean angle between the normal the bytes give at\nweight 1 (made one long) and the normal wanted; the accessors and bufferViews added; the bytes of both files and the bytes\nadded; and a check read back from the written file: every accessor the file had reads the same bytes, the head's points, rest\nnormals and every shape's POSITION are equal, and each shape's NORMAL read back equals what was written. numpy and this\nfolder's glbio.py (one folder up).",
+ "read": {
+  "file": "donnie-head.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "bytes": 9909776
+ },
+ "written": {
+  "file": "z1.film.glb",
+  "sha256": "798973b1607a689c5f16807e85d8168b9b5da814714249818e58525301df5393",
+  "bytes": 9928236
+ },
+ "bytesAdded": 18460,
+ "turnOverDeg": 5.0,
+ "headsDraw": {
+  "points": 15756,
+  "shapes": 67,
+  "skinTriangles": 18675,
+  "skinPoints": 10898
+ },
+ "json": {
+  "file": "donnie-head.film.json",
+  "sha256": "75fb7bd0c6a7e6fdea5afafcb554bbb83d5c48be4a55d50e0311ad3b7b549d36"
+ },
+ "shapes": [
+  {
+   "shape": "mouthSmileLeft",
+   "rowsHeld": 1733,
+   "rowsMadeShorter": 20,
+   "greatestTurnDeg": 123.4,
+   "bytesOfItsIndicesAndValues": 8665,
+   "normalTheBytesGiveFromTheNormalWantedDeg": {
+    "greatest": 27.13,
+    "mean": 0.313,
+    "ofTheRowsNotMadeShorterGreatest": 0.34
+   }
+  },
+  {
+   "shape": "mouthSmileRight",
+   "rowsHeld": 1605,
+   "rowsMadeShorter": 27,
+   "greatestTurnDeg": 157.1,
+   "bytesOfItsIndicesAndValues": 8025,
+   "normalTheBytesGiveFromTheNormalWantedDeg": {
+    "greatest": 58.1,
+    "mean": 0.311,
+    "ofTheRowsNotMadeShorterGreatest": 0.37
+   }
+  }
+ ],
+ "otherShapesPointingAtTheOneEmptyRow": 65,
+ "accessorsAdded": 3,
+ "bufferViewsAdded": 6,
+ "extensionsUsed": [
+  "KHR_materials_clearcoat",
+  "KHR_mesh_quantization"
+ ],
+ "extensionsRequired": [
+  "KHR_mesh_quantization"
+ ],
+ "readBack": {
+  "everyAccessorTheFileHadReadsTheSame": true,
+  "headsPointsEqual": true,
+  "headsRestNormalsEqual": true,
+  "everyShapesPositionEqual": true,
+  "everyShapesNormalReadsAsWritten": true,
+  "meshesAndMaterialsJsonEqualButTheHeadsTargets": true
+ },
+ "checkout": {
+  "commit": "d9a358ebb4b9508444a3d72d7b8eaa98ffca2d6e",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
