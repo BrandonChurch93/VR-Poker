@@ -1,6 +1,7 @@
-THE LIPS' LINE AT REST: BARS AS WORDS FOR ONE TRIAL. A DRAFT, NOT IN FORCE.
-Vince's second head builder, Dec 9, 2026, by the lead's B5247 (4). No tool for these bars exists, no trial, no build.
-The draft is in force only when the lead says so; until then nothing here is MET or NOT MET.
+THE LIPS' LINE AT REST: BARS AS WORDS FOR ONE TRIAL. IN FORCE by the lead's B5270 (12:39 PM MT, Dec 9, 2026).
+Vince's second head builder, by the lead's B5247 (4). The draft was this file at bb356ec2 (12:25 PM); what B5270 ruled is
+written in below and marked B5270; no other word of a bar is changed. No tool for these bars exists at this commit, no
+trial, no build. The numbers of the placed pair below were read before the bars; they are said as the pair stands.
 
 WHAT IS MEASURED ALREADY (Report 38; read BEFORE this file was written, so the bars below bind a trial's result only)
   The picture: the page's lit still at rest (proofb29.mjs --faces rest, preset hand.before-draw, tick 1,260, idle),
@@ -20,26 +21,27 @@ WHAT IS MEASURED ALREADY (Report 38; read BEFORE this file was written, so the b
   the lips beside, 11 middle, middle     112      116      133
   Finds by px: film row y 366 reads 43, 33, 34 at x 637..639 and 36, 25, 40 at x 645..647 with 83, 99, 84, 76 between
   them at x 641..644; rough holds four px on the line's rows as bright as the lips or brighter, (643,366) 173,
-  (642,364) 143, (641,366) 139, (648,365) 128, and what they are is UNKNOWN.
+  (642,364) 143, (641,366) 139, (648,365) 128 (UNKNOWN at the draft; read since, see R3).
 
 THE BARS (each read on ONE draw a tier of the same picture by the same reader; the copy's numbers stand as above)
-  R1  the line's depth. On each tier the number's middle value over the 11 middle columns is no less than the copy's
-      less 5 levels: no less than 67.1.
+  R1  the line's depth, BY SHARE (B5270 (2): kept by share, struck by levels). On each tier the line's share under the
+      lips beside it over the 11 middle columns is no less than 0.51 (the copy's 0.56 less 0.05). The same read over the
+      columns free of the stick is said beside it with no bar. The lead's reason: the game's lips are darker than the
+      copy's (112 and 116 against 133), which is the light's and the grade's, not the line's.
+      As the placed pair stands: film 0.58 MET, rough 0.48 NOT MET.
+      STRUCK, never in force: by levels, no less than the copy's 72.1 less 5 = 67.1 (film 61.9, rough 54.6).
       Whose part it touches: the light (the lips' own luma and the shadow that falls in the line); the shade's tool
       (which points behind the line are dark); the head's skin (how far the lips stand apart at rest).
-      As the placed pair stands: film 61.9 and rough 54.6, both short of it.
-      THE LEAD'S TO SET: 5 levels is mine. If the bar is to be by share and not by levels (the game's lips are darker
-      than the copy's), it reads: the line's share under the lips over the 11 middle columns no less than 0.51 (the
-      copy's 0.56 less 0.05); film 0.58 stands over it, rough 0.48 short of it. ONE of the two is kept, the other struck,
-      before any tool exists.
   R2  no pale bit in the line. On each tier, on the line's row, no px of the 11 middle columns reads more than 20
       levels over the middle value of those 11 px (the copy: 14).
       Whose part: the shade's tool (the px whose triangles have one or two shaded corners); the head's skin (the kept
       band of the lower lip standing in the gap at rest).
-      As the placed pair stands: film 56 (over it), rough 13 (under it).
-  R3  rough's four bright px on the line. NO BAR IS WRITTEN: what they are is UNKNOWN (the page draws the stick, the
-      body, the light and the mouth's fitted piece; the unlit read of the head's own mesh holds no bright px there).
-      A bar needs one draw of rough with the parts painted flat first; whose part it touches is UNKNOWN until then.
+      As the placed pair stands: film 56 NOT MET, rough 13 MET. (B5270 (3): taken as written.)
+  R3  rough's four bright px on the line. NO BAR, and no painted draw (B5270 (4), on Report 41's read by
+      scratch skin_paint/px_normals.py): (643,366) and (641,366) are the head's skin on kept points and stay under R4;
+      (642,364) and (648,365) have the paint and the normal of their dark neighbours and went to the world light as
+      finds with no ask (12:42 PM). Whose part: the shade's tool and the head's skin for the first two; the light for
+      the last two.
   R4  the rulings that stand are kept. B2956 (4) and B3058 (1) are not lifted: the line's own points (film 424, rough
       73) and the points kept at the lower middle keep their COLOR_0 to the byte; lip_shade_row.py's two bars of 0
       hold (px of the laugh's lit still changed outside its boxes; the line's own points changed).
@@ -61,16 +63,27 @@ THE BARS (each read on ONE draw a tier of the same picture by the same reader; t
   R8  the stick rows 540, 585, 596, 665, 719, line 996, Find A and every other item NOT MET by name today stay as
       they are: the trial is not allowed to claim any of them and is not allowed to move one of them unsaid.
 
-THE ONE TRIAL: WHICH MEANS (not chosen here; the lead rules)
-  a  the shade's tool: more of the skin behind the lips made dark. It is shut by R4 as the rulings stand: every point
-     that is still bright behind the line is one that B2956 (4) or B3058 (1) keeps.
-  b  the head's skin: the lips brought together at rest at the middle (film x 637..647, where 3.17 px of the wholly
-     shaded skin and the kept band show between them), by rest places alone. It moves "the lips at rest against F2"
-     and the no-weight face, both NOT MET today, and every shape row that starts from those places; the heaviest.
-  c  the light: the shadow that falls between the lips at rest. Not this builder's part; the world light's.
-  What I would do first, for one draw and no build: rough with the parts painted flat, to name R3's four px.
+THE ONE TRIAL: WHICH MEANS (B5270 (5))
+  a  the shade's tool, more of the skin behind the lips made dark: SHUT, twice (Report 40: the pale bit's bright points
+     behind the line are kept by B2956 (4) AND by B3058 (1) at once).
+  b  the head's skin, the lips brought together at rest: NOT OPENED.
+  c  the light: the light's, not this builder's.
+  d  COLOR_0 on the showing lips' own edge points at the middle, on film, for R2, by colour alone, +0 B: the lead's
+     means for the ONE trial IF it is open. Read before this commit (scratch skin_paint/edge_points.py, 62cf120d):
+     the showing lips' share of film's bit at x 641..644, y 366 is 6 places of the first ring before the line (5 go
+     down with the jaw, 1 does not), none kept by B2956 (4) or B3058 (1), none a seam's twin of a point behind the
+     lips, COLOR_0 (255,255,255) today; at the laugh's top they carry 2.32 px in area on 16 px from seat1.
+     NOT YET RULED, found while this file was written and mailed to the lead at once: R4's first bar (0 px of the
+     laugh's lit still changed outside lip_shade_row's three boxes) is taken as written, and on lip_crest_lit.json's
+     still 5 of the 6 places stand at px (523..559, 543..545), under those boxes (their rows end at y 530), so (d)
+     on those 5 turns that bar red by its make. Until the lead rules on this, NO TRIAL IS MADE.
+  d's own limits, if it goes (the lead's words as bars, written before any tool):
+  R9  only the places the lead allows of those 6 change; COLOR_0 alone; ONE value, lip_shade.py's own shaded value
+      from full, (20,20,20) (no new number); film alone, rough's file untouched to the byte; no point behind the lips
+      changes; the film file stays 9,989,532 B (+0 B; spare 10,468 B). Whose part: the head's skin, the shade's tool.
 
-THE ORDER, IF THE LEAD SAYS GO
-  bars in force (this file, mended as ruled) -> the reader's commit -> the print on the placed pair (a second commit,
-  R5's four counts in it) -> the trial on its own branch -> ONE draw a tier -> the gate and a blind sheet -> the mails
-  of rule (i) -> the lead's ruling. Nothing is placed before that.
+THE ORDER
+  bars in force (this commit) -> the reader's commit -> the print on the placed pair (a second commit, R5's four
+  counts in it) -> the trial on its own branch -> ONE draw a tier -> the gate and a blind sheet (B5270 (5): 4 and 4 by
+  lot plus a row with the same picture twice) -> the mails of rule (i) -> the lead's ruling. Nothing is placed before
+  that.
