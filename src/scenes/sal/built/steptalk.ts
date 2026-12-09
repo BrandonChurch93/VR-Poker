@@ -31,9 +31,16 @@
 // the row that ran out said. A reader of .what, .momentId or .notLoaded on the step's talk is not told what it
 // was. The face player's find reads the speaker, cutTick and the two ticks alone.
 //
-// NOT COVERED (Sal's second, the same day): one statement above `stepFaceAt` in man.ts the shoulders' yaw of the
-// step's tick is asked of the tick's world too (`cardOnWay`, `shouldersYawAt(faceWorld, ...)`). UNKNOWN whether
-// a row misses by it; not mended here.
+// THE SHOULDERS' YAW OF HIS STEP (Sal's second's note, the same day): one statement above `stepFaceAt` in man.ts
+// the shoulders' yaw of the step's tick is asked of the tick's world too (`cardOnWay`,
+// `shouldersYawAt(faceWorld, ...)`). It is not handed this telling and is not mended here. READ by a scratch
+// that keeps his face's world and seat on each step (kit/notes/sal-wrist-scratch, zz.yawstep; the lead's
+// B4470), MEASURED Dec 8, 2026 on night.first, the rough tier, seeds 2, 1987 and 3: the yaw asked of the tick's
+// world differs from the yaw asked of the world as it stood on his step on 0 of the 875, 1,338 and 1,432
+// off-step ticks the statement acts on, and on 0 of all 53,724, 91,732 and 76,628 off-step ticks, with the
+// tick's seat and with the step's. A control on seed 2 saw a difference where there is one (the step before's
+// world: 3,354 of 53,718 ticks, 5.95 deg at most). UNKNOWN: the film tier, other seeds, a night that is not
+// night.first, play (the statement stands off there).
 import type { ManState, SpokenLine } from "../../../core/world";
 import type { ManName } from "../../../game/events";
 
