@@ -2,13 +2,13 @@
 
 MADE BY A TOOL: `node pipeline/sound/partslist.mjs --write`. It reads `parts/PARTS.json` (unit `sound`) and `public/audio/manifest.json` and looks for every file on the disk. No call is made. "Own file" means: the manifest names the row and every file of every piece is there in both sets. It says nothing of how a file sounds.
 
-Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 759. Without: 24.
+Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 760. Without: 23.
 
 | group | rows | own file | none |
 |---|---|---|---|
 | sound | 132 | 131 | 1 |
 | music | 5 | 5 | 0 |
-| voice | 645 | 623 | 22 |
+| voice | 645 | 624 | 21 |
 | mix | 1 | 0 | 1 |
 
 ## Rows with their own file
@@ -650,6 +650,7 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 | sound.voice.E9.03 | 1 | public/audio/opus/voice/E9.03.ogg |
 | sound.voice.E9.04 | 1 | public/audio/opus/voice/E9.04.ogg |
 | sound.voice.E9.05 | 1 | public/audio/opus/voice/E9.05.ogg |
+| sound.voice.F1.01 | 1 | public/audio/opus/voice/F1.01.ogg |
 | sound.voice.F1.02 | 1 | public/audio/opus/voice/F1.02.ogg |
 | sound.voice.F1.03 | 1 | public/audio/opus/voice/F1.03.ogg |
 | sound.voice.F1.04 | 1 | public/audio/opus/voice/F1.04.ogg |
@@ -779,5 +780,5 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 
 - sound: tape.load
 - music: none
-- voice: F1.01 F1.07 F1.09 F1.10 F1.11 F1.12 F1.13 F1.14 F1.15 F1.21 F1.28 F1.30 F1.36 F1.37 F1.38 F1.39 F1.40 F1.41 F1.42 F1.43 F1.44 F1.46
+- voice: F1.07 F1.09 F1.10 F1.11 F1.12 F1.13 F1.14 F1.15 F1.21 F1.28 F1.30 F1.36 F1.37 F1.38 F1.39 F1.40 F1.41 F1.42 F1.43 F1.44 F1.46
 - mix: mix

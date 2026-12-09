@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
 import { unitState, keptTake, keptFileId } from "../pipeline/sound/lib/plan.mjs";
 // @ts-expect-error a plain module with no types
-import { REST9, REST_TAKES, heldWithOtherWord, isRest9Row, rest9Charged, rest9ChargedB2638, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay, secondWhy, SECOND_WHY9, OWN_GATE, ownGateDue, b3885Guard, oneChangeOf, B3885_TAKES, b4173Guard } from "../pipeline/sound/lib/rest.mjs";
+import { REST9, REST_TAKES, heldWithOtherWord, isRest9Row, rest9Charged, rest9ChargedB2638, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay, secondWhy, SECOND_WHY9, OWN_GATE, ownGateDue, b3885Guard, oneChangeOf, B3885_TAKES, b4173Guard, b4173String } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 // @ts-expect-error a plain module with no types
@@ -1054,6 +1054,72 @@ describe("a wordless row bought alone by the rule: the list's rows in its order,
     expect(row.after).toBe("F1.15");
     expect(row.afterBy).toContain("B4243 (b)");
     expect(file.rows.filter((r) => r.after).map((r) => r.id)).toEqual(["F1.40"]);
+  });
+  // The lead's mail B4638 (3), Dec 8, 2026: "F1.01, a third try, inside the rule as it stands; (iv) is not lifted: at
+  // most 2 calls, the stop 25,412. First call (c): one new one-word manner of your choosing ... Only if the check names
+  // that take: a second call ... If both are named: F1.01 stays NOT MET by name and the stand-in stays."
+  it("a call after a row's two only on the lead's word written on the row: its strings in their order, each after a measured miss, none past the word's stop, none after the last (B4638 (3))", () => {
+    const word = { by: "the lead's mail B4638 (3), Dec 8, 2026", stop: 500, strings: ["[soft] Hmhmhm.", "[deep] Hmhmhm."] };
+    const mk = (W: unknown) => ({ rows: list.rows, byId: { ...list.byId, "F1.05": { ...list.byId["F1.05"], onTheLeadsWord: W } } });
+    const on = mk(word);
+    const g1 = b4173Guard(old, unit("F1.05"), 8, { list: on, sent: "[chuckles] Hmhm." });
+    expect(g1.onWord).toBeNull();
+    const a = bought(old, "F1.05", 8, 7, tail("F1.05.take1.fifth", false), g1.note);
+    const b = bought(a, "F1.06", 6, 6, tail("F1.06.take1", true), b4173Guard(a, unit("F1.06"), 6, { list: on, sent: "[pained] Ugh." }).note);
+    const wait = { ...R, humCheck: null };
+    const g2 = b4173Guard(b, unit("F1.05"), 6, { list: on, sent: "[low] Hmhmhm.", miss: "line (d)", rule: wait });
+    expect(g2.ok, g2.why).toBe(true);
+    expect(g2.onWord).toBeNull();
+    expect(g2.note).toContain("call 2 of at most 2");
+    // the row's two are both misses: with no word on the row, no third call, as before
+    const c = bought(b, "F1.05", 6, 6, tail(g2.stem!, false), g2.note);
+    expect(b4173Guard(c, unit("F1.05"), 6, { list, sent: "[soft] Hmhmhm.", miss: "line (d)", rule: wait }).why).toContain("third call for a row only with the lead's word");
+    // with the word: string 1 of it, only with the miss named, only that string
+    expect(b4173String(c, "F1.05", on.byId["F1.05"], true)).toBe("[soft] Hmhmhm.");
+    expect(b4173String(c, "F1.05", on.byId["F1.05"], false)).toBe("[chuckles] Hmhm.");
+    expect(b4173String(b, "F1.05", on.byId["F1.05"], true)).toBe("[low] Hmhmhm.");
+    expect(b4173Guard(c, unit("F1.05"), 6, { list: on, sent: "[soft] Hmhmhm.", rule: wait }).why).toContain("--miss");
+    expect(b4173Guard(c, unit("F1.05"), 6, { list: on, sent: "[deep] Hmhmhm.", miss: "line (d)", rule: wait }).why).toContain("string 1 of the lead's word");
+    expect(b4173Guard(c, unit("F1.05"), 6, { list: on, sent: "[low] Hmhmhm.", miss: "line (d)", rule: wait }).why).toContain("string 1 of the lead's word");
+    const g3 = b4173Guard(c, unit("F1.05"), 6, { list: on, sent: "[soft] Hmhmhm.", miss: "line (d)", rule: wait });
+    expect(g3.ok, g3.why).toBe(true);
+    expect(g3.onWord).toEqual({ call: 1, of: 2, stop: 500, by: word.by });
+    expect(g3.call).toBe(3);
+    expect(g3.stem).toBe("F1.05.take1.seventh");
+    expect(g3.note).toContain("call 1 of at most 2 on the lead's word (the lead's mail B4638 (3), Dec 8, 2026), under its stop at 500");
+    expect(g3.note).toContain("(sent as [soft] Hmhmhm.)");
+    expect(g3.note).toContain("B4173");
+    // the word's own stop: the ledger stands at 91 here, so a stop under it refuses, and a word with no stop refuses
+    expect(b4173Guard(c, unit("F1.05"), 6, { list: mk({ ...word, stop: 96 }), sent: "[soft] Hmhmhm.", miss: "line (d)", rule: wait }).why).toContain("past the stop of the lead's word at 96");
+    expect(b4173Guard(c, unit("F1.05"), 5, { list: mk({ ...word, stop: 96 }), sent: "[soft] Hmhmhm.", miss: "line (d)", rule: wait }).ok).toBe(true);
+    expect(b4173Guard(c, unit("F1.05"), 6, { list: mk({ ...word, stop: undefined }), sent: "[soft] Hmhmhm.", miss: "line (d)", rule: wait }).why).toContain("no stop written");
+    const big = { ...word, stop: 1000 };
+    // not measured yet: no further call; passed: the row is not bought again
+    const open = bought(c, "F1.05", 6, 6, "kept F1.05.take1.seventh.wav", g3.note);
+    expect(b4173Guard(open, unit("F1.05"), 6, { list: mk(big), sent: "[deep] Hmhmhm.", miss: "line (d)", rule: wait }).why).toContain("not measured");
+    const won = bought(c, "F1.05", 6, 6, tail(g3.stem!, true), g3.note);
+    expect(b4173Guard(won, unit("F1.05"), 6, { list: mk(big), sent: "[deep] Hmhmhm.", miss: "line (d)", rule: wait }).why).toContain("passed its checks");
+    // named again: string 2 of the word, the last; after it none
+    const d = bought(c, "F1.05", 6, 6, tail(g3.stem!, false), g3.note);
+    expect(b4173String(d, "F1.05", on.byId["F1.05"], true)).toBe("[deep] Hmhmhm.");
+    expect(b4173Guard(d, unit("F1.05"), 6, { list: mk(big), sent: "[soft] Hmhmhm.", miss: "line (d)", rule: wait }).why).toContain("string 2 of the lead's word");
+    const g4 = b4173Guard(d, unit("F1.05"), 6, { list: mk(big), sent: "[deep] Hmhmhm.", miss: "line (d)", rule: wait });
+    expect(g4.ok, g4.why).toBe(true);
+    expect(g4.onWord).toEqual({ call: 2, of: 2, stop: 1000, by: word.by });
+    const e = bought(d, "F1.05", 6, 6, tail(g4.stem!, false), g4.note);
+    const end = b4173Guard(e, unit("F1.05"), 6, { list: mk(big), sent: "[deep] Hmhmhm.", miss: "line (d)", rule: wait }).why;
+    expect(end).toContain("and its 2 on the lead's word");
+    expect(end).toContain("third call for a row only with the lead's word");
+    // the list itself: F1.01 alone carries a word, the lead's own stop and at most 2 strings
+    const file = JSON.parse(readFileSync(join(root, "pipeline/sound/rest/first.json"), "utf8")) as { rows: { id: string; onTheLeadsWord?: { by: string; stop: number; strings: string[] } }[] };
+    const withWord = file.rows.filter((r) => r.onTheLeadsWord);
+    for (const r of withWord) {
+      expect(r.id).toBe("F1.01");
+      expect(r.onTheLeadsWord!.by).toContain("B4638 (3)");
+      expect(r.onTheLeadsWord!.stop).toBe(25412);
+      expect(r.onTheLeadsWord!.strings.length).toBeGreaterThanOrEqual(1);
+      expect(r.onTheLeadsWord!.strings.length).toBeLessThanOrEqual(2);
+    }
   });
   it("a row's sixth take is read as its other later takes are: by the plan's state, by the take that is cut, and by the name of its file", () => {
     const rows = [

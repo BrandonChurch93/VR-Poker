@@ -1,36 +1,36 @@
 # The lines without a voice: the plan, with no call made
 
-Written Dec 8, 2026, 9:09:43 PM MT by `node pipeline/sound/restplan.mjs --write` (kit/notes/brief-sound-ninth-owner.md, Job 3). Every number here is MEASURED on the files named unless it is labelled otherwise. Nobody has heard a voice.
+Written Dec 8, 2026, 10:15:42 PM MT by `node pipeline/sound/restplan.mjs --write` (kit/notes/brief-sound-ninth-owner.md, Job 3). Every number here is MEASURED on the files named unless it is labelled otherwise. Nobody has heard a voice.
 
 ## What it is counted from
 
 - `script/lines.json` (sha256 230a7aa2e00a2904): 657 rows; 645 voice rows (kinds `line` and `sound`) and 12 cues.
-- `public/audio/manifest.json` (sha256 bc50e88a3afeac2d): 623 voice rows and 12 cues have their shipped file in both sets.
+- `public/audio/manifest.json` (sha256 7daa1f3fd3877f5f): 624 voice rows and 12 cues have their shipped file in both sets.
 - The joiner's table of plays, `pipeline/sound/rest/voice-plays-by-line.json` (sha256 5dcc34533889c012; a copy of `kit/notes/voice-plays-by-line.json` of `agent/whole-game`, made Dec 4, 2026, 10:25 PM MT by whole_game_joiner at commit 147f60d21f14da2d3401f2f51183497407524e48): 400 nights on paper for each of three kinds of night, `first` (485.6 spoken rows a night), `later` (481.2) and `doing` (719.2). STATED by the joiner; not run again here. The table's own `script/lines.json` is NOT this tree's file (sha256 differs).
 - The lead's list of the shop's ids, `pipeline/sound/rest/shop-ids.json`: 122 ids, 0 of them not in `script/lines.json`, 122 of them with a voice already.
 - The price: 0.4397 credits a character, the ledger's own (`audio/LEDGER.csv`: every kept voice call's charge over its characters). A call is planned at its characters times that, rounded up.
 
 ## Does the service bill the tags' characters
 
-Yes: the tags' characters are billed like any other. MEASURED on the 498 kept voice calls of the ledger whose take's record holds the texts sent (38429 characters sent, 20521 of them outside square brackets, 16897 credits charged). The charge over the characters sent, tags and all, lies between 0.400 and 0.467 on every call, while the share of a call's characters that lie outside the brackets runs from 8 to 82 in 100; the charge over the characters outside the brackets alone runs from 0.529 to 5.667. On 498 of the 498 calls the charge is the characters sent times 0.44, rounded to the nearest credit. How the service counts is not STATED anywhere this owner read; this is what its charges show.
+Yes: the tags' characters are billed like any other. MEASURED on the 500 kept voice calls of the ledger whose take's record holds the texts sent (38457 characters sent, 20535 of them outside square brackets, 16909 credits charged). The charge over the characters sent, tags and all, lies between 0.400 and 0.467 on every call, while the share of a call's characters that lie outside the brackets runs from 8 to 82 in 100; the charge over the characters outside the brackets alone runs from 0.529 to 5.667. On 500 of the 500 calls the charge is the characters sent times 0.44, rounded to the nearest credit. How the service counts is not STATED anywhere this owner read; this is what its charges show.
 
 ## Every row without a voice, each counted alone
 
-22 rows: 0 lines, 22 wordless sounds and 0 cues. 0 characters spoken, 667 sent with the tone tags (a wordless row is sent as its text in brackets and ` ...`). **294 credits** at the ledger's price. The ledger stands at 25395 of 26400: 1005 are left.
+21 rows: 0 lines, 21 wordless sounds and 0 cues. 0 characters spoken, 651 sent with the tone tags (a wordless row is sent as its text in brackets and ` ...`). **287 credits** at the ledger's price. The ledger stands at 25407 of 26400: 993 are left.
 
 | man | rows | lines | sounds | cues | characters spoken | characters sent | credits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Sal | 9 | 0 | 9 | 0 | 0 | 267 | 118 |
+| Sal | 8 | 0 | 8 | 0 | 0 | 251 | 111 |
 | Vince | 3 | 0 | 3 | 0 | 0 | 117 | 52 |
 | Donnie | 10 | 0 | 10 | 0 | 0 | 283 | 125 |
 
 | part | rows | lines | sounds | cues | characters spoken | characters sent | credits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| F | 22 | 0 | 22 | 0 | 0 | 667 | 294 |
+| F | 21 | 0 | 21 | 0 | 0 | 651 | 287 |
 
 | man and part | rows | lines | sounds | cues | characters spoken | characters sent | credits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Sal F | 9 | 0 | 9 | 0 | 0 | 267 | 118 |
+| Sal F | 8 | 0 | 8 | 0 | 0 | 251 | 111 |
 | Vince F | 3 | 0 | 3 | 0 | 0 | 117 | 52 |
 | Donnie F | 10 | 0 | 10 | 0 | 0 | 283 | 125 |
 
@@ -45,11 +45,11 @@ The credits of a table's rows do not add up to the line above it to the credit: 
 
 ## Bought as the kit's method has it
 
-A row of a `sequence` moment is made in one scene with every row of its moment, the rows that have a voice too, so that the men answer each other in one performance (kit/11-TALK.md, section 7). A moment that answers a row is one scene: the row answered, then the moment's replies in the script's order. Every other row is made alone. That gives 22 units: 0 scenes and 22 lines alone, **306 credits** for all of them. 0 rows that have a voice are sent again inside 0 of those scenes (0 credits of the sum); their shipped files are not changed.
+A row of a `sequence` moment is made in one scene with every row of its moment, the rows that have a voice too, so that the men answer each other in one performance (kit/11-TALK.md, section 7). A moment that answers a row is one scene: the row answered, then the moment's replies in the script's order. Every other row is made alone. That gives 21 units: 0 scenes and 21 lines alone, **298 credits** for all of them. 0 rows that have a voice are sent again inside 0 of those scenes (0 credits of the sum); their shipped files are not changed.
 
 Held, and bought by no command: 0 units.
 
-Rows without a voice that no night of the table speaks (0 plays in all three kinds of night): 22 of 22, 294 credits counted alone.
+Rows without a voice that no night of the table speaks (0 plays in all three kinds of night): 21 of 21, 287 credits counted alone.
 
 ## The order, and what the ceiling buys
 
@@ -57,15 +57,15 @@ The order (the lead's mail B766 (2), Dec 5, 2026, 7:43 AM MT): a unit stands by 
 
 | | units | rows given a voice | credits planned | share of a night's spoken rows with a voice: first | later | doing |
 | --- | --- | --- | --- | --- | --- | --- |
-| today | | 635 | | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
-| the first takes still to come under the ceiling of 13670 (14176 charged so far, 835 of it by the takes of the lead's ruling B2638, which its hard stop at 26400 on the whole ledger holds and this ceiling does not) | 0 | 0 | 0, ending at 14176 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
+| today | | 636 | | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
+| the first takes still to come under the ceiling of 13670 (14188 charged so far, 835 of it by the takes of the lead's ruling B2638, which its hard stop at 26400 on the whole ledger holds and this ceiling does not) | 0 | 0 | 0, ending at 14188 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
 | first takes a night speaks that do not fit under the ceiling | 1 | 1 | 11 | | | |
 | bought once and not kept, its one second take ruled and still to come (inside the ceiling; the lead's mails B766, B777, B778): if every one passed | 0 | 0 | 0 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
-| the first takes the ceiling buys once those second takes are bought first, as the buyer buys them (14176 charged + 0): none | 0 | 0 | 0, ending at 14176 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
-| bought and not kept, no further take in this pass (both takes taken, or ruled out by the lead, or passed and held for its words, or measured again at no call): F1.01, F1.15 | 2 | 2 | 18 if bought again, which nothing here plans | | | |
-| every unit bought | 22 | 22 | 306 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
+| the first takes the ceiling buys once those second takes are bought first, as the buyer buys them (14188 charged + 0): none | 0 | 0 | 0, ending at 14188 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
+| bought and not kept, no further take in this pass (both takes taken, or ruled out by the lead, or passed and held for its words, or measured again at no call): F1.15 | 1 | 1 | 10 if bought again, which nothing here plans | | | |
+| every unit bought | 21 | 21 | 298 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
 
-A share is the plays of rows with a voice over all plays of a night, by the table, over its voice rows (kinds `line` and `sound`), as the joiner's own sums count it; cues are left out. It is a plan: a take that misses a check ships nothing and lowers it. Still to come inside the ceiling: 0 scenes and 0 lines alone; 0 units hold a row of the lead's shop list (0 of its 0 rows). Already charged to this job: 14176 credits. Bought once and not kept: F1.01 8; F1.15 10. A unit that no night of the table speaks (19 units, 277 credits) is not bought inside a ceiling.
+A share is the plays of rows with a voice over all plays of a night, by the table, over its voice rows (kinds `line` and `sound`), as the joiner's own sums count it; cues are left out. It is a plan: a take that misses a check ships nothing and lowers it. Still to come inside the ceiling: 0 scenes and 0 lines alone; 0 units hold a row of the lead's shop list (0 of its 0 rows). Already charged to this job: 14188 credits. Bought once and not kept: F1.15 10. A unit that no night of the table speaks (19 units, 277 credits) is not bought inside a ceiling.
 
 ## The rows with no word that go first
 
@@ -98,7 +98,7 @@ The lead's mails B582 (1) and B591 (Dec 5, 2026): the rows with no word that a m
 | 23 | F1.08 | Sal | yes | 12 | 6 | `[tired] Ahh.` |
 | 24 | F1.16 | Sal | yes | 14 | 7 | `[strained] Mm.` |
 | 25 | F1.45 | Donnie | yes | 12 | 6 | `[happy] Ahh.` |
-| 26 | F1.01 | Sal | no | 16 | 8 | `[amused] Hmhmhm.` |
+| 26 | F1.01 | Sal | yes | 16 | 8 | `[amused] Hmhmhm.` |
 | 27 | F1.02 | Sal | yes | 16 | 8 | `[warm] Hahahaha.` |
 | 28 | F1.17 | Vince | yes | 12 | 6 | `[amused] Hm.` |
 | 29 | F1.15 | Sal | no | 21 | 10 | `[tuneless] Hmmhmmhmm.` |
@@ -110,26 +110,25 @@ All 30: 796 characters, **369 credits planned** (each call rounded up alone), in
 
 | # | unit | made as | rows kept | characters | credits | plays a night (mean) | plays for each credit of the unit |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | F1.01 | line | F1.01 | 16 | 8 | 0.000 | 0.0000 |
-| 2 | F1.15 | line | F1.15 | 21 | 10 | 0.000 | 0.0000 |
-| 3 | F1.40 | line | F1.40 | 24 | 11 | 0.000 | 0.0000 |
-| 4 | F1.43 | line | F1.43 | 11 | 5 | 0.000 | 0.0000 |
-| 5 | F1.42 | line | F1.42 | 12 | 6 | 0.000 | 0.0000 |
-| 6 | F1.07 | line | F1.07 | 18 | 8 | 0.000 | 0.0000 |
-| 7 | F1.37 | line | F1.37 | 20 | 9 | 0.000 | 0.0000 |
-| 8 | F1.13 | line | F1.13 | 23 | 11 | 0.000 | 0.0000 |
-| 9 | F1.11 | line | F1.11 | 28 | 13 | 0.000 | 0.0000 |
-| 10 | F1.46 | line | F1.46 | 29 | 13 | 0.000 | 0.0000 |
-| 11 | F1.30 | line | F1.30 | 31 | 14 | 0.000 | 0.0000 |
-| 12 | F1.38 | line | F1.38 | 30 | 14 | 0.000 | 0.0000 |
-| 13 | F1.39 | line | F1.39 | 31 | 14 | 0.000 | 0.0000 |
-| 14 | F1.14 | line | F1.14 | 33 | 15 | 0.000 | 0.0000 |
-| 15 | F1.09 | line | F1.09 | 39 | 18 | 0.000 | 0.0000 |
-| 16 | F1.21 | line | F1.21 | 40 | 18 | 0.000 | 0.0000 |
-| 17 | F1.41 | line | F1.41 | 40 | 18 | 0.000 | 0.0000 |
-| 18 | F1.12 | line | F1.12 | 41 | 19 | 0.000 | 0.0000 |
-| 19 | F1.36 | line | F1.36 | 42 | 19 | 0.000 | 0.0000 |
-| 20 | F1.44 | line | F1.44 | 44 | 20 | 0.000 | 0.0000 |
-| 21 | F1.28 | line | F1.28 | 46 | 21 | 0.000 | 0.0000 |
-| 22 | F1.10 | line | F1.10 | 48 | 22 | 0.000 | 0.0000 |
+| 1 | F1.15 | line | F1.15 | 21 | 10 | 0.000 | 0.0000 |
+| 2 | F1.40 | line | F1.40 | 24 | 11 | 0.000 | 0.0000 |
+| 3 | F1.43 | line | F1.43 | 11 | 5 | 0.000 | 0.0000 |
+| 4 | F1.42 | line | F1.42 | 12 | 6 | 0.000 | 0.0000 |
+| 5 | F1.07 | line | F1.07 | 18 | 8 | 0.000 | 0.0000 |
+| 6 | F1.37 | line | F1.37 | 20 | 9 | 0.000 | 0.0000 |
+| 7 | F1.13 | line | F1.13 | 23 | 11 | 0.000 | 0.0000 |
+| 8 | F1.11 | line | F1.11 | 28 | 13 | 0.000 | 0.0000 |
+| 9 | F1.46 | line | F1.46 | 29 | 13 | 0.000 | 0.0000 |
+| 10 | F1.30 | line | F1.30 | 31 | 14 | 0.000 | 0.0000 |
+| 11 | F1.38 | line | F1.38 | 30 | 14 | 0.000 | 0.0000 |
+| 12 | F1.39 | line | F1.39 | 31 | 14 | 0.000 | 0.0000 |
+| 13 | F1.14 | line | F1.14 | 33 | 15 | 0.000 | 0.0000 |
+| 14 | F1.09 | line | F1.09 | 39 | 18 | 0.000 | 0.0000 |
+| 15 | F1.21 | line | F1.21 | 40 | 18 | 0.000 | 0.0000 |
+| 16 | F1.41 | line | F1.41 | 40 | 18 | 0.000 | 0.0000 |
+| 17 | F1.12 | line | F1.12 | 41 | 19 | 0.000 | 0.0000 |
+| 18 | F1.36 | line | F1.36 | 42 | 19 | 0.000 | 0.0000 |
+| 19 | F1.44 | line | F1.44 | 44 | 20 | 0.000 | 0.0000 |
+| 20 | F1.28 | line | F1.28 | 46 | 21 | 0.000 | 0.0000 |
+| 21 | F1.10 | line | F1.10 | 48 | 22 | 0.000 | 0.0000 |
 
