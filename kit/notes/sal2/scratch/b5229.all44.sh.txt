@@ -1,0 +1,10 @@
+#!/bin/bash
+# all44.sh: the draws of B5229 (3) on the tree as it stands (c9dc57f9), one at a time
+D=/tmp/k/print
+for t in rough film; do l=${t:0:1}
+  for s in 0 58 124; do
+    [ -f $D/${l}44c_t$s.log ] || bash $D/one44.sh ${l}44c_t$s $t $s ""
+    [ -f $D/${l}44s_t$s.log ] || bash $D/one44.sh ${l}44s_t$s $t $s 1
+  done
+done
+echo ALLDONE $(TZ=America/Boise date '+%-I:%M:%S %p') > $D/all44.done

@@ -1,0 +1,180 @@
+{
+ "V1": {
+  "rows": 57,
+  "widthPx": {
+   "least": 0,
+   "middle": 1.0,
+   "most": 1
+  },
+  "bandPx": 56,
+  "band": {
+   "n": 56,
+   "luma": 99.8,
+   "lumaMed": 103.1,
+   "rb": 1.86,
+   "rgb": [
+    147,
+    88,
+    79
+   ]
+  },
+  "bandDarkerThanSkinBy20": 54,
+  "darkestWithin4pxOfEdge": {
+   "least": 31.8,
+   "middle": 47.6
+  },
+  "collar": {
+   "n": 561,
+   "luma": 158.0,
+   "lumaMed": 159.1,
+   "rb": 1.56,
+   "rgb": [
+    206,
+    146,
+    132
+   ]
+  },
+  "coat": {
+   "n": 793,
+   "luma": 61.8,
+   "lumaMed": 58.2,
+   "rb": 1.43,
+   "rgb": [
+    88,
+    54,
+    62
+   ]
+  },
+  "skin": {
+   "n": 357,
+   "luma": 152.4,
+   "lumaMed": 155.6,
+   "rb": 2.24,
+   "rgb": [
+    218,
+    138,
+    97
+   ]
+  },
+  "shadeUnderJaw": {
+   "n": 399,
+   "luma": 66.0,
+   "lumaMed": 67.0,
+   "rb": 2.54,
+   "rgb": [
+    112,
+    55,
+    44
+   ]
+  },
+  "mmPerPx": 0.9697896749521988,
+  "shadeLine": {
+   "rowsWithIt": 14,
+   "widthPx": {
+    "middle": 0.0,
+    "most": 1
+   },
+   "px": 14,
+   "colour": {
+    "n": 14,
+    "luma": 37.9,
+    "lumaMed": 38.0,
+    "rb": 2.39,
+    "rgb": [
+     75,
+     28,
+     31
+    ]
+   }
+  }
+ },
+ "P1": {
+  "rows": 72,
+  "widthPx": {
+   "least": 0,
+   "middle": 1.0,
+   "most": 1
+  },
+  "bandPx": 48,
+  "band": {
+   "n": 48,
+   "luma": 175.0,
+   "lumaMed": 187.0,
+   "rb": 1.27,
+   "rgb": [
+    193,
+    172,
+    152
+   ]
+  },
+  "bandDarkerThanSkinBy20": 2,
+  "darkestWithin4pxOfEdge": {
+   "least": 25.2,
+   "middle": 44.2
+  },
+  "collar": {
+   "n": 781,
+   "luma": 215.3,
+   "lumaMed": 216.7,
+   "rb": 1.19,
+   "rgb": [
+    228,
+    214,
+    191
+   ]
+  },
+  "coat": {
+   "n": 1053,
+   "luma": 105.0,
+   "lumaMed": 102.8,
+   "rb": 1.15,
+   "rgb": [
+    123,
+    100,
+    107
+   ]
+  },
+  "skin": {
+   "n": 441,
+   "luma": 139.1,
+   "lumaMed": 140.3,
+   "rb": 1.6,
+   "rgb": [
+    175,
+    131,
+    110
+   ]
+  },
+  "shadeUnderJaw": {
+   "n": 99,
+   "luma": 132.0,
+   "lumaMed": 140.8,
+   "rb": 1.76,
+   "rgb": [
+    172,
+    123,
+    98
+   ]
+  },
+  "mmPerPx": 0.8625850340136054,
+  "shadeLine": {
+   "rowsWithIt": 64,
+   "widthPx": {
+    "middle": 7.0,
+    "most": 11
+   },
+   "px": 433,
+   "colour": {
+    "n": 433,
+    "luma": 73.9,
+    "lumaMed": 78.9,
+    "rb": 1.5,
+    "rgb": [
+     97,
+     68,
+     65
+    ]
+   }
+  }
+ }
+}

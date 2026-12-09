@@ -1,0 +1,121 @@
+# gap44.py <draw dir> <tier> [out json]: B5229 (3) with B5232 (2): the gap itself, shirt collar to coat at his left side, read on the pictures of
+# print44.mjs (no build). Each px of ids/vcol/bind/w* is ONE surface (no smoothing); still and paint are the page's canvas (edges mixed).
+#  GAP (by rows): a run of px that are no cloth of his, with a px of the shirt's collar wing at its left and any cloth of his at its right,
+#    the wing px being of his LEFT wing and the run starting in the window (below). Breadth in px; in mm across the eye
+#    (px * 2 d tan(fov/2) / H at the shirt edge px's depth d); and the room distance from the shirt edge px to the coat edge px.
+#  PART (by shape, as the bar reads it): head px in that place that are cut off from the face's piece (4 ways).
+#  SKIN: head px of the face's piece 2..6 px straight above a px of his left wing (the neck just above the shirt collar at his left).
+import sys, json, re, collections
+import numpy as np
+from PIL import Image
+d, t = sys.argv[1], sys.argv[2]
+L = lambda n: np.asarray(Image.open(f'{d}/{t}.{n}.png').convert('RGB')).astype(np.int64)
+still, paint, ids, vcol = L('still'), L('paint'), L('ids'), L('vcol')
+dec = lambda a: (a[..., 0] * 256 + a[..., 1]) / 65535.0 * 8.0 - 4.0
+FY = dec(L('bindy')); BACK = L('bindy')[..., 2] < 200; WX, WY, WZ = dec(L('wx')), dec(L('wy')), dec(L('wz'))
+P = json.load(open(f'{d}/{t}.print.json')); M = P['meshes']; H, W = ids.shape[:2]
+log = open(f'{d}.log').read(); m = re.search(r'camera: at ([-\d.,]+), looks along ([-\d.,]+), fov ([\d.]+)', log)
+eye = np.array([float(x) for x in m.group(1).split(',')]); look = np.array([float(x) for x in m.group(2).split(',')]); fov = float(m.group(3))
+tick = int(re.search(r'tick (\d+)', log).group(1)); capmm = re.search(r'CAPMM ([\d.]+)', log)
+jn = lambda nm: [q['j'] for q in M if q['path'].split('<')[0] == nm and 'sal' in q['path']]
+jh = [q['j'] for q in M if q['path'].startswith('head<Scene<sal_head_mount')][0]
+J = ids[..., 0] - 1; name = lambda j: 'no mesh' if j < 0 else M[j]['path'].split('<')[0]
+head = J == jh
+isl = ids[..., 1] * 256 + ids[..., 2] - 1
+sm = 'sal_shirt' if t == 'film' else 'sal_body'; js = jn(sm)[0]; tab = P['islands'][sm]['tab']
+wing = (J == js) & np.isin(isl, [i for i, q in enumerate(tab) if q.get('wing')])
+cloth = np.isin(J, [q['j'] for q in M if re.match(r'sal_(shirt|jacket|waistcoat|tie|body)<', q['path'])])
+shirt, coat = wing, cloth  # a run: a wing px at its left, then px of no cloth of his, then any cloth of his at its right
+def kind(y, x):
+    j = J[y, x]
+    if j != js: return name(j)
+    q = tab[isl[y, x]]; return 'collar wing' if q.get('wing') else f"{sm}, island of {q['n']} points, y {q['y0']}..{q['y1']}"
+luma = lambda a: 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
+LU = luma(still.astype(float))
+depth = lambda y, x: float((np.array([WX[y, x], WY[y, x], WZ[y, x]]) - eye) @ look)
+mmpp = lambda dd: 2 * dd * np.tan(np.radians(fov / 2)) / H * 1000
+md = lambda a: float(np.median(a)) if a else 0.0
+# his left wing (the island whose file x reaches past +0.05) and the WINDOW, which follows the wing: the wing's seen px give a map from the wing's
+# own file places to the picture (least squares, 4 by 3); the file place of the wing px nearest 452,495 of the close tick-124 draw of the tier
+# (anchor44.<tier>.json) is put through it; with mp = mm per px at that depth the window is x - 60 mm .. + 66 mm, y - 85 mm .. + 55 mm about it.
+lw = (J == js) & np.isin(isl, [i for i, q in enumerate(tab) if q.get('wing') and q['x1'] > 0.05])
+lys, lxs = np.nonzero(lw); FX, FZ = dec(L('bindx')), dec(L('bindz'))
+A = np.c_[FX[lw], FY[lw], FZ[lw], np.ones(lw.sum())]
+DEP = (WX - eye[0]) * look[0] + (WY - eye[1]) * look[1] + (WZ - eye[2]) * look[2]
+af = f'/tmp/k/print/anchor44.{t}.json'
+if '--anchor' in sys.argv:
+    k = int(np.argmin((lxs - 452) ** 2 + (lys - 495) ** 2)); json.dump(dict(file=[float(FX[lys[k], lxs[k]]), float(FY[lys[k], lxs[k]]), float(FZ[lys[k], lxs[k]])], px=[int(lxs[k]), int(lys[k])], draw=d), open(af, 'w'))
+anc = json.load(open(af)); coef = np.linalg.lstsq(A, np.c_[lxs, lys, DEP[lw]], rcond=None)[0]
+fit = A @ coef; maprms = float(np.sqrt(((fit[:, :2] - np.c_[lxs, lys]) ** 2).sum(1).mean()))
+ax, ay, wd = (np.array(anc['file'] + [1.0]) @ coef).tolist(); mp = mmpp(wd)
+wx0, wx1, wy0, wy1 = int(round(ax - 60 / mp)), int(round(ax + 66 / mp)), int(round(ay - 85 / mp)), int(round(ay + 55 / mp))
+win = np.zeros((H, W), bool); win[max(0, wy0):wy1 + 1, max(0, wx0):wx1 + 1] = True
+shirt = lw
+runs = []; gap = np.zeros((H, W), bool)
+for y in range(H):
+    row_s, row_c = shirt[y], coat[y]; x = 1
+    while x < W - 1:
+        if row_s[x - 1] and not row_c[x] and win[y, x]:
+            e = x
+            while e < W and not row_s[e] and not row_c[e] and e - x < 80: e += 1
+            if e < W and row_c[e] and e - x < 80:
+                a = np.array([WX[y, x - 1], WY[y, x - 1], WZ[y, x - 1]]); b = np.array([WX[y, e], WY[y, e], WZ[y, e]])
+                runs.append(dict(y=y, x0=x, x1=e - 1, n=e - x, right=kind(y, e), mm=(e - x) * mmpp(depth(y, x - 1)), room=float(np.linalg.norm(a - b)) * 1000)); gap[y, x:e] = True
+            x = max(e, x + 1)
+        else: x += 1
+# pieces of the head (4 ways) over the whole picture
+seen = np.zeros((H, W), bool); pieces = []
+ys, xs = np.nonzero(head)
+for y0, x0 in zip(ys, xs):
+    if seen[y0, x0]: continue
+    stk = [(y0, x0)]; seen[y0, x0] = True; px = []
+    while stk:
+        cy, cx = stk.pop(); px.append((cy, cx))
+        for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+            if 0 <= ny < H and 0 <= nx < W and head[ny, nx] and not seen[ny, nx]: seen[ny, nx] = True; stk.append((ny, nx))
+    pieces.append(px)
+pieces.sort(key=lambda p: -len(p)); face = np.zeros((H, W), bool)
+for cy, cx in (pieces[0] if pieces else []): face[cy, cx] = True
+
+st = lambda msk: None if not msk.sum() else dict(n=int(msk.sum()), rgb=[int(round(v)) for v in still[msk].mean(0)], luma=round(float(LU[msk].mean()), 1), rb=round(float(still[msk][:, 0].mean() / max(1e-9, still[msk][:, 2].mean())), 2), paint=[int(round(v)) for v in paint[msk].mean(0)])
+inner = lambda msk: msk & np.roll(msk, 1, 0) & np.roll(msk, -1, 0) & np.roll(msk, 1, 1) & np.roll(msk, -1, 1)
+skin = np.zeros((H, W), bool)
+for k in range(2, 7): skin |= face & np.roll(shirt, -k, 0)
+skin &= ~np.roll(shirt, -1, 0)
+part = head & ~face & win; place = win
+sk = st(skin); thr = (sk['luma'] - 20) if sk else None
+box = lambda msk: None if not msk.sum() else [int(np.nonzero(msk)[1].min()), int(np.nonzero(msk)[0].min()), int(np.nonzero(msk)[1].max()), int(np.nonzero(msk)[0].max())]
+# OPENING (the hollow between the collar wing and the coat's front, whatever shows in it): px of the window that lie BEHIND: cloth of his more than 150 mm further from the eye than the wing's middle (the coat's far side, seen
+# through the hollow) or head px cut off from the face's piece. By rows: runs of such px, what lies at the left and at the right of each.
+far = cloth & (DEP > wd + 0.15) & win; cut = head & ~face & win; behind = far | cut
+oruns = []
+for y in range(max(0, wy0), min(H, wy1 + 1)):
+    x = max(1, wx0)
+    while x <= min(W - 2, wx1):
+        if behind[y, x] and not behind[y, x - 1]:
+            e = x
+            while e < W - 1 and behind[y, e]: e += 1
+            lk = 'face' if face[y, x - 1] else kind(y, x - 1) if cloth[y, x - 1] else name(J[y, x - 1]); rk = 'face' if face[y, e] else kind(y, e) if cloth[y, e] else name(J[y, e])
+            pa = np.array([WX[y, x - 1], WY[y, x - 1], WZ[y, x - 1]]); pb = np.array([WX[y, e], WY[y, e], WZ[y, e]])
+            oruns.append(dict(y=y, x0=x, x1=e - 1, n=e - x, left=lk, right=rk, room=round(float(np.linalg.norm(pa - pb)) * 1000, 1), dz=round(float(pb[2] - pa[2]) * 1000, 1), dx=round(float(pb[0] - pa[0]) * 1000, 1), rightFar=bool(DEP[y, e] > wd + 0.15), mm=(e - x) * mmpp(depth(y, x - 1)), far=int(far[y, x:e].sum()), cut=int(cut[y, x:e].sum()))); x = e
+        else: x += 1
+ow = [r for r in oruns if r['left'] == 'collar wing']; of = [r for r in oruns if r['left'] == 'face']; oo = [r for r in oruns if r['left'] not in ('collar wing', 'face')]
+osum = lambda rr: dict(rows=len(set(r['y'] for r in rr)), px=sum(r['n'] for r in rr), mostPx=max([r['n'] for r in rr], default=0), middlePx=md([r['n'] for r in rr]), mostMm=round(float(max([r['mm'] for r in rr], default=0)), 1), middleMm=round(md([r['mm'] for r in rr]), 1), roomMm=[round(md([r['room'] for r in rr if not r['rightFar']]), 1), round(float(max([r['room'] for r in rr if not r['rightFar']], default=0)), 1)], roomDxDz=[round(md([r['dx'] for r in rr if not r['rightFar']]), 1), round(md([r['dz'] for r in rr if not r['rightFar']]), 1)], right=dict(collections.Counter(r['right'] for r in rr)), y=[min(r['y'] for r in rr), max(r['y'] for r in rr)] if rr else None)
+fill = collections.Counter(); 
+for y, x in zip(*np.nonzero(gap)): fill[('head, file y < -145' if FY[y, x] < -0.145 else 'head, file y >= -145') if head[y, x] else name(J[y, x])] += 1
+right = collections.Counter(r['right'] for r in runs)
+ns = [r['n'] for r in runs]; mms = [r['mm'] for r in runs]; rms = [r['room'] for r in runs]
+out = dict(dir=d, tier=t, tick=tick, capmm=float(capmm.group(1)) if capmm else None, w=W, h=H, fov=fov, eye=eye.tolist(),
+  gap=dict(rows=len(set(r['y'] for r in runs)), px=int(gap.sum()), box=box(gap), breadthPx=dict(most=max(ns) if ns else 0, middle=md(ns)), mmAcross=dict(most=round(max(mms), 1) if mms else 0, middle=round(md(mms), 1)), mmRoom=dict(most=round(max(rms), 1) if rms else 0, middle=round(md(rms), 1)), fill=dict(fill), rightEdge=dict(right), lit=st(gap), mmPerPx=round(mmpp(depth(*[(r['y'], r['x0'] - 1) for r in runs][len(runs) // 2])), 3) if runs else None),
+  part=dict(px=int(part.sum()), box=box(part), lit=st(part), litInner=st(inner(part)), paintRedUnder140=int((part & (paint[..., 0] < 140)).sum()), darkerThanSkinBy20=int((LU[part] <= thr).sum()) if sk and part.sum() else 0, fileYmm=[round(float(FY[part].min() * 1000), 1), round(float(FY[part].max() * 1000), 1)] if part.sum() else None),
+  opening=dict(window=[wx0, wy0, wx1, wy1], mmPerPx=round(float(mp), 3), anchorPx=[round(ax, 1), round(ay, 1)], mapRmsPx=round(maprms, 2), wingPxSeen=int(lw.sum()), anchorDepth=round(wd, 4), px=int(behind.sum()), coatInnerBack=int(far.sum()), farBackFaces=int((far & BACK).sum()), farRoomZ=[round(float(WZ[far].min()), 3), round(float(WZ[far].max()), 3)] if far.sum() else None, headCutOff=int(cut.sum()), leftWing=osum(ow), leftFace=osum(of), leftOther=osum(oo), lit=st(behind), litFar=st(far)),
+  headPaintDarkInPlace=int((head & place & (paint[..., 0] < 140)).sum()),
+  skin=dict(sk, lumaQ=[round(float(q), 1) for q in np.percentile(LU[skin], [10, 50, 90])], box=box(skin)) if sk else None, headPieces=[len(p) for p in pieces[:4]])
+g = out['gap']; p = out['part']
+print(f"{d.split('/')[-1]} {t} tick {tick}{' cap ' + capmm.group(1) + ' mm' if capmm else ''} ({W}x{H}, fov {fov}):")
+print(f"  GAP: {g['px']} px in {g['rows']} rows, box {g['box']}; breadth px most {g['breadthPx']['most']}, middle {g['breadthPx']['middle']:.0f}; mm across the eye most {g['mmAcross']['most']}, middle {g['mmAcross']['middle']} ({g['mmPerPx']} mm per px); room distance shirt edge to coat edge most {g['mmRoom']['most']}, middle {g['mmRoom']['middle']} mm; filled by {dict(fill)}; at its right (rows) {dict(right)}; lit {g['lit']}")
+o = out['opening']
+print(f"  OPENING (window {o['window']} about {o['anchorPx']}, the map's rms {o['mapRmsPx']} px over {o['wingPxSeen']} wing px, {o['mmPerPx']} mm per px): {o['px']} px behind = coat's inner back {o['coatInnerBack']} (faces seen from behind {o['farBackFaces']}, room z {o['farRoomZ']}) + head cut off {o['headCutOff']}; rows with the collar wing at the left: {o['leftWing']}; with the face at the left: {o['leftFace']}; other: {o['leftOther']}; lit, all {o['lit']}; lit, the coat's inner back alone {o['litFar']}")
+print(f"  PART (head px cut off from the face's piece, in the place): {p['px']} px, box {p['box']}, file y {p['fileYmm']} mm; lit {p['lit']}; inner px alone {p['litInner']}; paint red < 140: {p['paintRedUnder140']}; darker than the skin's mean luma by 20 or more: {p['darkerThanSkinBy20']}; head px of the place with paint red < 140 (any piece): {out['headPaintDarkInPlace']}")
+print(f"  SKIN just above the shirt collar: {out['skin']}; head pieces {out['headPieces']}")
+if len(sys.argv) > 3 and not sys.argv[3].startswith('--'): json.dump(dict(out, runs=runs, oruns=oruns), open(sys.argv[3], 'w'))

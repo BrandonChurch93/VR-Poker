@@ -1,0 +1,15 @@
+# tab44.py <out txt> <name tier> ...: the table of B5229 (3) / B5232 (2) from gap44.py's json
+import sys, json, subprocess
+out = open(sys.argv[1], 'w'); rows = []
+for a in sys.argv[2:]:
+    n, t = a.split(':'); r = subprocess.run(['python3', '/tmp/k/print/gap44.py', f'/tmp/k/print/{n}', t, f'/tmp/k/print/{n}.gap.json'], capture_output=True, text=True)
+    if r.returncode: print(n, 'FAILED', r.stderr[-400:]); continue
+    out.write(r.stdout + '\n'); rows.append((n, json.load(open(f'/tmp/k/print/{n}.gap.json'))))
+out.write('\nTABLE (px; mm across the eye at the collar edge\'s depth)\n')
+h = 'draw         tier  eye   tick cap | GAP px rows most mid  mmMost mmMid | BEHIND px far  cut | wing-left rows most mid mmMost mmMid | face-left rows most mid mmMid | PART px luma  R/B  dark20 red<140 | SKIN n luma  R/B'
+out.write(h + '\n'); print(h)
+for n, j in rows:
+    g, o, p, s = j['gap'], j['opening'], j['part'], j['skin']
+    L = lambda q, k: ('%5.1f' % q[k]) if q else '    -'
+    line = f"{n:12s} {j['tier']:5s} {'seat ' if j['w'] == 1280 else 'close'} {j['tick']:4d} {str(int(j['capmm'])) if j['capmm'] else ' as':>3s} | {g['px']:6d} {g['rows']:4d} {g['breadthPx']['most']:4d} {g['breadthPx']['middle']:3.0f}  {g['mmAcross']['most']:6.1f} {g['mmAcross']['middle']:5.1f} | {o['px']:9d} {o['coatInnerBack']:4d} {o['headCutOff']:4d} | {o['leftWing']['rows']:14d} {o['leftWing']['mostPx']:4d} {o['leftWing']['middlePx']:3.0f} {o['leftWing']['mostMm']:6.1f} {o['leftWing']['middleMm']:5.1f} | {o['leftFace']['rows']:14d} {o['leftFace']['mostPx']:4d} {o['leftFace']['middlePx']:3.0f} {o['leftFace']['middleMm']:5.1f} | {p['px']:7d} {L(p['lit'], 'luma')} {('%4.2f' % p['lit']['rb']) if p['lit'] else '   -'} {p['darkerThanSkinBy20']:7d} {p['paintRedUnder140']:7d} | {s['n'] if s else 0:6d} {L(s, 'luma')} {('%4.2f' % s['rb']) if s else '   -'}"
+    out.write(line + '\n'); print(line)

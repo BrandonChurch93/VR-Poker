@@ -1,0 +1,19 @@
+# sheet44.py: own draws only: the window of each close draw at 4 times, plain and marked
+import json
+from PIL import Image, ImageDraw
+tiles=[('r44c_t0','rough','rough tick 0'),('r44c_t58','rough','rough tick 58'),('r44c_t124','rough','rough tick 124'),('rH44c_36','rough','rough 124, head b3ae8746, 36 mm'),('rH44c_51','rough','rough 124, head b3ae8746, cap 51'),
+       ('f44c_t0','film','film tick 0'),('f44c_t58','film','film tick 58'),('f44c_t124','film','film tick 124'),('fH44c','film','film 124, head b3ae8746')]
+S=4; tw,th=116*S,128*S
+sheet=Image.new('RGB',(tw*5,(th+18)*4+40),(20,20,20)); dr0=ImageDraw.Draw(sheet)
+dr0.text((6,4),"sal2 B5229 (3) / B5232 (2): own draws only, the close eye (768 by 768, fov 30); each tile is that draw's WINDOW (it follows his left collar wing), 116 by 128 px at 4 times; upper of each pair plain, lower marked:",fill=(255,255,255))
+dr0.text((6,20),"green = GAP rows (no cloth of his between a px of his left collar wing and his cloth), blue = BEHIND rows (his cloth more than 150 mm behind the wing, or head px cut off from the face's piece)",fill=(255,255,255))
+for k,(d,t,lab) in enumerate(tiles):
+    r,c=(0 if k<5 else 1),(k if k<5 else k-5); j=json.load(open(f'{d}.gap.json')); x0,y0=j['opening']['window'][:2]; x1,y1=x0+116,y0+128
+    im=Image.open(f'{d}/{t}.still.png').convert('RGB').crop((x0,y0,x1,y1)).resize((tw,th),Image.NEAREST)
+    ox,oy=c*tw,40+r*2*(th+18); sheet.paste(im,(ox,oy+18)); dr0.text((ox+4,oy+3),f'{lab}; px {x0}..{x1-1} by {y0}..{y1-1}',fill=(255,255,0))
+    im2=im.copy(); dr=ImageDraw.Draw(im2)
+    for q,col in ((j['oruns'],(0,160,255)),(j['runs'],(0,255,0))):
+        for u in q:
+            if y0<=u['y']<y1: dr.line(((u['x0']-x0)*S,(u['y']-y0)*S+1,(u['x1']+1-x0)*S-1,(u['y']-y0)*S+1),fill=col)
+    sheet.paste(im2,(ox,oy+18+th+18)); dr0.text((ox+4,oy+th+18+3),lab+' (marked)',fill=(255,255,0))
+sheet.save('/tmp/k/print/b5229.gap.png'); print(sheet.size)

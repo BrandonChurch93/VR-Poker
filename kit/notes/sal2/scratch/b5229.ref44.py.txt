@@ -1,0 +1,40 @@
+# ref44.py: B5229 (3) / B5232 (2) on the COPIES of V1 and P1 (in /dev/shm; never pushed, never mailed): the place where the shirt collar's
+# outer edge meets the coat at his left side (picture right). Per row: the px between the last collar px and the first coat px (the edge's own blur),
+# their colour; the neck skin beside the collar; the coat beside the edge. Numbers only go out.
+import sys, json
+import numpy as np
+from PIL import Image
+luma = lambda a: 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
+REF = {  # name: file, rows, x range across the edge, collar box, coat box, skin box (lit neck/jaw skin nearest the collar), mm per px (head height 253.6 mm of ours over the copy's crown-to-chin px)
+  'V1': dict(f='copy_v1.png', rows=(630, 730), xs=(1450, 1486), collar=(1452, 650, 1462, 700), coat=(1474, 640, 1486, 700), skin=(1380, 632, 1400, 648), shade=(1420, 625, 1438, 645), mmpx=253.6 / 261.5),
+  'P1': dict(f='copy_p1.png', rows=(425, 535), xs=(614, 650), collar=(615, 450, 625, 520), coat=(637, 440, 649, 520), skin=(585, 425, 605, 445), shade=(598, 446, 606, 456), mmpx=253.6 / 294.0),
+}
+out = {}
+for k, R in REF.items():
+    a = np.asarray(Image.open(R['f']).convert('RGB')).astype(float); L = luma(a)
+    bx = lambda b: a[b[1]:b[3] + 1, b[0]:b[2] + 1].reshape(-1, 3)
+    st = lambda p: dict(n=len(p), luma=round(float(luma(p).mean()), 1), lumaMed=round(float(np.median(luma(p))), 1), rb=round(float(p[:, 0].mean() / p[:, 2].mean()), 2), rgb=[int(round(x)) for x in p.mean(0)])
+    col, coat, skin, shade = st(bx(R['collar'])), st(bx(R['coat'])), st(bx(R['skin'])), st(bx(R['shade']))
+    lc, lk = col['lumaMed'], coat['lumaMed']; hi, lo = lk + 0.9 * (lc - lk), lk + 0.1 * (lc - lk)
+    widths, dark, mins, band, lineW, line = [], 0, [], [], [], []
+    for y in range(R['rows'][0], R['rows'][1] + 1):
+        row = L[y, R['xs'][0]:R['xs'][1] + 1]
+        i0 = max(i for i in range(len(row)) if row[i] >= hi and all(row[j] >= lo for j in range(i + 1))) if row[0] >= hi else None  # the last px still collar-bright before the fall
+        if i0 is None: continue
+        i1 = next((i for i in range(i0 + 1, len(row)) if row[i] <= lo), None)
+        if i1 is None: continue
+        w = i1 - i0 - 1; widths.append(w); seg = a[y, R['xs'][0] + i0 + 1:R['xs'][0] + i1]
+        band.extend(seg.tolist()); mn = row[i0:min(len(row), i1 + 4)].min(); mins.append(mn)
+        j = i1; 
+        while j < len(row) and row[j] < lk - 15: j += 1
+        lineW.append(j - i1); line.extend(a[y, R['xs'][0] + i1:R['xs'][0] + j].tolist())
+        dark += int((luma(seg) < skin['luma'] - 20).sum()) if len(seg) else 0
+    band = np.array(band) if band else np.zeros((0, 3))
+    o = dict(rows=len(widths), widthPx=dict(least=int(min(widths)), middle=float(np.median(widths)), most=int(max(widths))), bandPx=len(band), band=st(band) if len(band) else None, bandDarkerThanSkinBy20=dark, darkestWithin4pxOfEdge=dict(least=round(float(min(mins)), 1), middle=round(float(np.median(mins)), 1)), collar=col, coat=coat, skin=skin, shadeUnderJaw=shade, mmPerPx=R['mmpx'])
+    line = np.array(line) if line else np.zeros((0, 3)); o['shadeLine'] = dict(rowsWithIt=int(sum(1 for w in lineW if w > 0)), widthPx=dict(middle=float(np.median(lineW)), most=int(max(lineW))), px=len(line), colour=st(line) if len(line) else None)
+    out[k] = o
+    print(f"{k}: rows {R['rows'][0]}..{R['rows'][1]} ({o['rows']} read): px between the last collar-bright px (luma >= {hi:.0f}) and the first coat-dark px (luma <= {lo:.0f}): least {o['widthPx']['least']}, middle {o['widthPx']['middle']:.0f}, most {o['widthPx']['most']}" + (f" = {o['widthPx']['middle'] * R['mmpx']:.1f} mm middle at {R['mmpx']:.2f} mm per px" if R['mmpx'] else ''))
+    print(f"   those {len(band)} px: {o['band']}; darker than the skin box by 20 or more: {dark}; darkest luma within 4 px past the edge: least {o['darkestWithin4pxOfEdge']['least']}, middle {o['darkestWithin4pxOfEdge']['middle']} (the coat's middle {lk})")
+    print(f"   a line darker than the coat's middle by 15 or more, right after the edge: in {o['shadeLine']['rowsWithIt']} of {o['rows']} rows; breadth middle {o['shadeLine']['widthPx']['middle']:.0f}, most {o['shadeLine']['widthPx']['most']} px; {o['shadeLine']['px']} px, {o['shadeLine']['colour']}")
+    print(f"   collar {col}\n   coat {coat}\n   lit skin nearest the collar {skin}\n   skin in the jaw's shade beside the collar {shade}")
+json.dump(out, open(sys.argv[1], 'w'), indent=1)

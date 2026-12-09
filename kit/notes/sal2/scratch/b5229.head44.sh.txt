@@ -1,0 +1,11 @@
+#!/bin/bash
+# head44.sh: B5232 (2): the head builder's two files (b3ae8746) over the tree as it stands, three draws, then the tree's own files back
+D=/tmp/k/print
+until [ -f $D/all44.done ]; do sleep 5; done
+cd /home/user/workspace/vr
+git checkout b3ae87467238343ca85fc2d86eb05f162d717610 -- public/assets/men/sal-head.film.glb public/assets/men/sal-head.rough.glb
+bash $D/one44.sh rH44c_36 rough 124 ""
+bash $D/one44.sh rH44c_51 rough 124 "" 51
+bash $D/one44.sh fH44c film 124 ""
+git checkout c9dc57f9ce28893071c6d417298557fd85852a2f -- public/assets/men/sal-head.film.glb public/assets/men/sal-head.rough.glb
+echo "HEADDONE $(git rev-parse HEAD) $(git status --short | wc -l) changed; $(sha256sum public/assets/men/sal-head.film.glb public/assets/men/sal-head.rough.glb | cut -c1-8 | tr '\n' ' ') $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/head44.done
