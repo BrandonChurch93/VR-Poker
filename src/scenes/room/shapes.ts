@@ -56,6 +56,8 @@ import {
 } from "./surfaces";
 import { addGroups, bakedLight, benchAsk, buildBench, buildLights, buildSmoke, showBench, showLights, groupGains, flagMaterial, worldMaterial, type MaterialName } from "../../world";
 import { builtCigarTip } from "../sal/built";
+import { flareLight } from "../../shop/flare";
+import { FLARE_LOOK, flareTipOf } from "../../shop/flare3d";
 
 export type ShapeSet = "rough" | "film";
 /** The smaller set runs live and in tests; preview and film draw the film set (config.tiers). */
@@ -711,7 +713,20 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     beadsStrandUniforms.lampLevel.value = lampLevel;
     beadsStrandUniforms.uNeonLevel.value = neonLevel;
     bakedUniforms.uBulb.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
-    lights.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, safeFrame);
+    const flareTip = flareTipOf(world);
+    const flareLvl = flareTip ? flareLight(world.shop?.flare, safeTick + s) : 0;
+    bakedUniforms.uFlareLevel.value = flareLvl * FLARE_LOOK.lightStrength;
+    if (flareTip) bakedUniforms.uFlarePos.value.set(flareTip[0], flareTip[1], flareTip[2]);
+    lights.set(
+      {
+        lamp: lampLevel,
+        neon: neonLevel,
+        bulb: lampNow.bulb,
+        pivot: lampNow.pivot,
+        flare: flareTip && flareLvl > 0 ? { tip: flareTip, level: flareLvl } : null,
+      },
+      safeFrame,
+    );
     bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, BULB_HDR_GAIN, lampLevel));
     insideGlow.uniforms.uLampLevel.value = lampLevel;
     insideGlow.uniforms.flagged.value = flagged ? 1 : 0;
