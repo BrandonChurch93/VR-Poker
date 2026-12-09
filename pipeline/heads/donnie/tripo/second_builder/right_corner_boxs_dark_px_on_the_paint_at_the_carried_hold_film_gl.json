@@ -1,0 +1,488 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/dark_px_on_the_paint.py",
+ "toolSha256": "28e311dc391d1bc53914cf55ad765d78c26059aa209dc60576217f8b1a360cbe",
+ "says": "B4495: the dark px of skin in rough's picture-right corner box (867,528 to 877,534) at the carried hold, read on the paint; the same box on film beside it. The still is the fitted file's (trace's head), the two maps are paint_front.py's of the raw head file of this folder and of Brandon's file, both at rest from the front, 0.25 mm a place. A px's place is its triangle's middle at rest, so it is told to about a triangle's size.",
+ "how": "The px: those of the box (x0 to x1 - 1, y0 to y1 - 1, as px_by_part_in_a_box.py reads a box) whose Lum (0.2126 R + 0.7152 G + 0.0722 B of the still's 8-bit px) is under --lum-under and that\nheld_px_trace.py's trace (--trace, of the same still) names as drawn by the draw `head`, parts 0 0 0 (the skin). For each such px:\n  its place at rest: the middle of its triangle's three points at rest, mm, the head's frame (so a place to about the triangle's size);\n  the head's own paint there as the trace wrote it (coloursOfTheHeadsOwnPictureThere), its Lum;\n  paint_front.py's map of the head file at rest from the front (--head-map, one place a step): the paint at that x, y, its Lum, the\n    draw that owns it, how far its front stands from the place's z, whether it is dark by paint_front.py's own rule (Lum under\n    its darkUnderLuminance), and the dark piece it lies in (places joined side to side or corner to corner): the piece's places and\n    its reach in x and y;\n  paint_front.py's map of BRANDON'S FILE (--his-map, never in git; read here only as that map): the same, with his triangle's kind\n    (donnie.kinds.tri.npz, a number; this tool gives the kinds no names) in place of the draw.\nIt also says, of each map, the largest dark piece's places and reach, so that a piece can be told as that one or another.",
+ "still": {
+  "file": "k60F.film.hold.png",
+  "sha256": "da68f724c88f40d6be78db2051564ff186eab6f028d3cf2bf948e91a30dc8f75"
+ },
+ "trace": {
+  "file": "k60.tr.film.right.json",
+  "head": {
+   "file": "w7.n.film.glb",
+   "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "tier": "film"
+  },
+  "shapesLaid": {
+   "mouthSmileLeft": 0.75,
+   "mouthSmileRight": 0.75,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "mouthLowerDownLeft": 0.4,
+   "mouthLowerDownRight": 0.4,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36,
+   "jawOpen": 0.6,
+   "mouthUpperUpLeft": 0.22,
+   "mouthUpperUpRight": 0.22,
+   "eyeBlinkLeft": 0.0101,
+   "eyeLookDownLeft": 0.057,
+   "eyeLookOutLeft": 0.4317,
+   "eyeBlinkRight": 0.0101,
+   "eyeLookDownRight": 0.057,
+   "eyeLookInRight": 0.5954
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  }
+ },
+ "box": [
+  867,
+  528,
+  877,
+  534
+ ],
+ "rule": "Lum under 40, drawn by the draw head, parts 0 0 0",
+ "px": 11,
+ "darkPxOfTheBoxNotCounted": {},
+ "pxXFromTo": [
+  871,
+  876
+ ],
+ "pxYFromTo": [
+  528,
+  530
+ ],
+ "medianDrawnLum": 7.0,
+ "medianPaintThereByTheTraceLum": 60.3,
+ "onTheHeadFilesMap": {
+  "map": {
+   "file": "rest.npz",
+   "sha256": "ab59e9cbf0441eb47f3d5d651c789cbb58cbaa240a945fccdac2df5c2c92a70f",
+   "report": "film.rest.json",
+   "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "boxMm": [
+    -52.0,
+    -150.0,
+    52.0,
+    -44.0
+   ],
+   "stepMm": 0.25,
+   "darkUnderLuminance": 70.0,
+   "darkPlaces": 28505,
+   "darkPieces": 2,
+   "theLargestDarkPiece": {
+    "places": 28504,
+    "mm2": 1781.5,
+    "xFromToMm": [
+     -52.0,
+     52.0
+    ],
+    "yFromToMm": [
+     -100.0,
+     -61.2
+    ],
+    "isTheLargest": true
+   }
+  },
+  "pxWithAPlaceOnTheMap": 11,
+  "pxWhosePlaceIsDarkOnTheMap": 7,
+  "pxWhosePlaceLiesInTheLargestDarkPiece": 7,
+  "medianLum": 57.9,
+  "lumFromTo": [
+   53.9,
+   98.9
+  ],
+  "byOwner": {
+   "head": 11
+  },
+  "darkPiecesThePxLieIn": {
+   "2": {
+    "places": 28504,
+    "mm2": 1781.5,
+    "xFromToMm": [
+     -52.0,
+     52.0
+    ],
+    "yFromToMm": [
+     -100.0,
+     -61.2
+    ],
+    "isTheLargest": true
+   }
+  }
+ },
+ "onBrandonsFilesMap": {
+  "map": {
+   "file": "his.npz",
+   "sha256": "2ffedd5ff8bf210f561c26228d82e29bd23652e1430fc3d7d3f66e31233f5452",
+   "report": "film.his.json",
+   "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "boxMm": [
+    -52.0,
+    -150.0,
+    52.0,
+    -44.0
+   ],
+   "stepMm": 0.25,
+   "darkUnderLuminance": 70.0,
+   "darkPlaces": 28598,
+   "darkPieces": 2,
+   "theLargestDarkPiece": {
+    "places": 28596,
+    "mm2": 1787.2,
+    "xFromToMm": [
+     -52.0,
+     52.0
+    ],
+    "yFromToMm": [
+     -100.2,
+     -61.2
+    ],
+    "isTheLargest": true
+   }
+  },
+  "pxWithAPlaceOnTheMap": 11,
+  "pxWhosePlaceIsDarkOnTheMap": 7,
+  "pxWhosePlaceLiesInTheLargestDarkPiece": 7,
+  "medianLum": 58.5,
+  "lumFromTo": [
+   56.9,
+   118.7
+  ],
+  "byOwner": {
+   "4": 7,
+   "6": 4
+  },
+  "darkPiecesThePxLieIn": {
+   "2": {
+    "places": 28596,
+    "mm2": 1787.2,
+    "xFromToMm": [
+     -52.0,
+     52.0
+    ],
+    "yFromToMm": [
+     -100.2,
+     -61.2
+    ],
+    "isTheLargest": true
+   }
+  }
+ },
+ "rows": [
+  {
+   "px": [
+    871,
+    528
+   ],
+   "drawnLum": 33.0,
+   "placeAtRestMm": [
+    38.1,
+    -85.3,
+    21.1
+   ],
+   "paintThereByTheTraceLum": 95.9,
+   "theHeadFile": {
+    "lum": 53.9,
+    "owner": "head",
+    "frontStandsMmBeforeThePlace": -0.1,
+    "dark": true,
+    "piece": 2
+   },
+   "brandonsFile": {
+    "lum": 56.9,
+    "owner": 4,
+    "frontStandsMmBeforeThePlace": 1.5,
+    "dark": true,
+    "piece": 2
+   }
+  },
+  {
+   "px": [
+    872,
+    528
+   ],
+   "drawnLum": 13.4,
+   "placeAtRestMm": [
+    38.1,
+    -85.3,
+    21.1
+   ],
+   "paintThereByTheTraceLum": 64.3,
+   "theHeadFile": {
+    "lum": 53.9,
+    "owner": "head",
+    "frontStandsMmBeforeThePlace": -0.1,
+    "dark": true,
+    "piece": 2
+   },
+   "brandonsFile": {
+    "lum": 56.9,
+    "owner": 4,
+    "frontStandsMmBeforeThePlace": 1.5,
+    "dark": true,
+    "piece": 2
+   }
+  },
+  {
+   "px": [
+    873,
+    528
+   ],
+   "drawnLum": 7.0,
+   "placeAtRestMm": [
+    39.4,
+    -85.5,
+    20.6
+   ],
+   "paintThereByTheTraceLum": 53.1,
+   "theHeadFile": {
+    "lum": 57.9,
+    "owner": "head",
+    "frontStandsMmBeforeThePlace": 0.1,
+    "dark": true,
+    "piece": 2
+   },
+   "brandonsFile": {
+    "lum": 58.5,
+    "owner": 4,
+    "frontStandsMmBeforeThePlace": 1.4,
+    "dark": true,
+    "piece": 2
+   }
+  },
+  {
+   "px": [
+    874,
+    528
+   ],
+   "drawnLum": 4.7,
+   "placeAtRestMm": [
+    39.4,
+    -85.5,
+    20.6
+   ],
+   "paintThereByTheTraceLum": 56.9,
+   "theHeadFile": {
+    "lum": 57.9,
+    "owner": "head",
+    "frontStandsMmBeforeThePlace": 0.1,
+    "dark": true,
+    "piece": 2
+   },
+   "brandonsFile": {
+    "lum": 58.5,
+    "owner": 4,
+    "frontStandsMmBeforeThePlace": 1.4,
+    "dark": true,
+    "piece": 2
+   }
+  },
+  {
+   "px": [
+    875,
+    528
+   ],
+   "drawnLum": 4.5,
+   "placeAtRestMm": [
+    41.4,
+    -85.7,
+    19.2
+   ],
+   "paintThereByTheTraceLum": 60.3,
+   "theHeadFile": {
+    "lum": 57.8,
+    "owner": "head",
+    "frontStandsMmBeforeThePlace": 0.1,
+    "dark": true,
+    "piece": 2
+   },
+   "brandonsFile": {
+    "lum": 57.9,
+    "owner": 4,
+    "frontStandsMmBeforeThePlace": 1.3,
+    "dark": true,
+    "piece": 2
+   }
+  },
+  {
+   "px": [
+    876,
+    528
+   ],
+   "drawnLum": 4.9,
+   "placeAtRestMm": [
+    41.4,
+    -85.7,
+    19.2
+   ],
+   "paintThereByTheTraceLum": 58.8,
+   "theHeadFile": {
+    "lum": 57.8,
+    "owner": "head",
+    "frontStandsMmBeforeThePlace": 0.1,
+    "dark": true,
+    "piece": 2
+   },
+   "brandonsFile": {
+    "lum": 57.9,
+    "owner": 4,
+    "frontStandsMmBeforeThePlace": 1.3,
+    "dark": true,
+    "piece": 2
+   }
+  },
+  {
+   "px": [
+    874,
+    529
+   ],
+   "drawnLum": 10.0,
+   "placeAtRestMm": [
+    39.2,
+    -87.1,
+    19.0
+   ],
+   "paintThereByTheTraceLum": 63.6,
+   "theHeadFile": {
+    "lum": 98.9,
+    "owner": "head",
+    "frontStandsMmBeforeThePlace": 0.0,
+    "dark": false,
+    "piece": 0
+   },
+   "brandonsFile": {
+    "lum": 118.7,
+    "owner": 6,
+    "frontStandsMmBeforeThePlace": -0.5,
+    "dark": false,
+    "piece": 0
+   }
+  },
+  {
+   "px": [
+    875,
+    529
+   ],
+   "drawnLum": 6.8,
+   "placeAtRestMm": [
+    40.3,
+    -87.3,
+    18.4
+   ],
+   "paintThereByTheTraceLum": 56.7,
+   "theHeadFile": {
+    "lum": 89.5,
+    "owner": "head",
+    "frontStandsMmBeforeThePlace": -0.2,
+    "dark": false,
+    "piece": 0
+   },
+   "brandonsFile": {
+    "lum": 117.3,
+    "owner": 6,
+    "frontStandsMmBeforeThePlace": -0.7,
+    "dark": false,
+    "piece": 0
+   }
+  },
+  {
+   "px": [
+    876,
+    529
+   ],
+   "drawnLum": 6.8,
+   "placeAtRestMm": [
+    41.4,
+    -85.7,
+    19.2
+   ],
+   "paintThereByTheTraceLum": 60.0,
+   "theHeadFile": {
+    "lum": 57.8,
+    "owner": "head",
+    "frontStandsMmBeforeThePlace": 0.1,
+    "dark": true,
+    "piece": 2
+   },
+   "brandonsFile": {
+    "lum": 57.9,
+    "owner": 4,
+    "frontStandsMmBeforeThePlace": 1.3,
+    "dark": true,
+    "piece": 2
+   }
+  },
+  {
+   "px": [
+    875,
+    530
+   ],
+   "drawnLum": 30.3,
+   "placeAtRestMm": [
+    40.3,
+    -87.3,
+    18.4
+   ],
+   "paintThereByTheTraceLum": 80.1,
+   "theHeadFile": {
+    "lum": 89.5,
+    "owner": "head",
+    "frontStandsMmBeforeThePlace": -0.2,
+    "dark": false,
+    "piece": 0
+   },
+   "brandonsFile": {
+    "lum": 117.3,
+    "owner": 6,
+    "frontStandsMmBeforeThePlace": -0.7,
+    "dark": false,
+    "piece": 0
+   }
+  },
+  {
+   "px": [
+    876,
+    530
+   ],
+   "drawnLum": 27.7,
+   "placeAtRestMm": [
+    40.3,
+    -87.3,
+    18.4
+   ],
+   "paintThereByTheTraceLum": 89.9,
+   "theHeadFile": {
+    "lum": 89.5,
+    "owner": "head",
+    "frontStandsMmBeforeThePlace": -0.2,
+    "dark": false,
+    "piece": 0
+   },
+   "brandonsFile": {
+    "lum": 117.3,
+    "owner": 6,
+    "frontStandsMmBeforeThePlace": -0.7,
+    "dark": false,
+    "piece": 0
+   }
+  }
+ ],
+ "checkout": {
+  "commit": "5974bed0c2c6082d5746e877308eecb72b67b24e",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
