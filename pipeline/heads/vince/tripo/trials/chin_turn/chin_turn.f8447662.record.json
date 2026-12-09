@@ -1,0 +1,64 @@
+{
+ "what": "the trial pair of chin_turn.py: the chin's turn spread wider at rest (lead's B4663 (1), way (a)); nothing placed",
+ "commit": "f84476624a2036eeaba32444bb31669d56e7d2fa",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "recipe": {
+  "sigmaMm": 6.0,
+  "fromMm": 12.0,
+  "fullFromMm": 18.0,
+  "fullToMm": 40.0,
+  "toMm": 50.0,
+  "fullAcrossMm": 28.0,
+  "acrossMm": 42.0,
+  "onTheFrontWithinMm": 1.5,
+  "cellMm": 0.25
+ },
+ "pairBefore": "/dev/shm/vh/pairs/x",
+ "tiers": {
+  "film": {
+   "bytesBeforeAndAfter": [
+    9990576,
+    9990576
+   ],
+   "gitBlobBefore": "c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81",
+   "pointsMoved": 177,
+   "greatestForwardMm": 2.345186094591041,
+   "greatestBackMm": -0.9390509750671273,
+   "normalsTurned": 251,
+   "greatestTurnDeg": 13.053366956995879,
+   "tangentsTurned": 0,
+   "gitBlobAfter": "d05477e5e36cd5c3d7162058e17e67ed6d5ad50d",
+   "sha256After": "ef04edc5b164333cef72175166b2f4745dc5e5ffcc86878cf00b272b93afac7b",
+   "readBackTheSame": {
+    "everyShapesRows": true,
+    "triangles": true,
+    "parts": true,
+    "placesOfTheOtherPoints": true,
+    "acrossAndUpOfTheMoved": true
+   }
+  },
+  "rough": {
+   "bytesBeforeAndAfter": [
+    3540812,
+    3540812
+   ],
+   "gitBlobBefore": "83483fad785a2a51de3b094bd46f2ae5352e6b7e",
+   "pointsMoved": 71,
+   "greatestForwardMm": 2.1913485715495646,
+   "greatestBackMm": -0.7972358672196327,
+   "normalsTurned": 109,
+   "greatestTurnDeg": 11.08093198357193,
+   "tangentsTurned": 109,
+   "gitBlobAfter": "d4a8e3f4585fa9cc4ada71a4030b91c955118ccd",
+   "sha256After": "19e483f179befea8cdcfa26bf52b0cd3c900c0f23ef5781042933b79cc321510",
+   "readBackTheSame": {
+    "everyShapesRows": true,
+    "triangles": true,
+    "parts": true,
+    "placesOfTheOtherPoints": true,
+    "acrossAndUpOfTheMoved": true
+   }
+  }
+ }
+}
