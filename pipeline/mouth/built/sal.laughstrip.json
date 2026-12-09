@@ -13,7 +13,7 @@
  },
  "tiers": {
   "film": {
-   "sha256": "9be119a52c0a5f7f4b84e80c590819cafbcf948a536864d12ef50f6772a32696",
+   "sha256": "120129b402d5b89f1dbf34081126acfec8a47c426d7241ff1ff9c0257054727c",
    "weights": {
     "eyeLookDownLeft": 0.038,
     "eyeLookInLeft": 0.034,
@@ -63,7 +63,7 @@
    }
   },
   "rough": {
-   "sha256": "e4119fc618df27e6a09b7d49959354f1d359f9c3ffb038950ecf3354b519b515",
+   "sha256": "e9947cac015a56b8273123eb0056f75b7e12db1c74a22e1c514fedbe4b8a8434",
    "weights": {
     "eyeLookDownLeft": 0.038,
     "eyeLookInLeft": 0.034,

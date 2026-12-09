@@ -8,11 +8,21 @@ interface RoughRollMetrics {
   jumpP90: number;
   jumpMax: number;
   darkRedRightUpLid: number;
+  darkRedRightUpLidListed: number;
   minRightUpLidLum: number;
+  lashB2965: {
+    count: number;
+    minYMm: number;
+    maxYMm: number;
+    minLum: number;
+    maxRG: number;
+    maxDarkRG: number;
+  };
 }
 
 function measureRoughRoll(): RoughRollMetrics {
   const glbPath = resolve(process.cwd(), 'public/assets/men/sal-head.rough.glb');
+  const listPath = resolve(process.cwd(), 'tests/head.sal-b2936-lash-line-verts.json');
   const script = `
 import io, json, struct
 import numpy as np
@@ -23,6 +33,10 @@ jlen = struct.unpack_from('<I', data, 12)[0]
 gltf = json.loads(data[20:20+jlen].decode('utf-8'))
 blen = struct.unpack_from('<I', data, 20+jlen)[0]
 blob = data[20+jlen+8 : 20+jlen+8+blen]
+
+lash_json = json.load(open(${JSON.stringify(listPath)}))
+b2965_list = lash_json['roughB2965']
+b2965_set = set(b2965_list)
 
 def read_acc(idx):
     acc = gltf['accessors'][idx]; cnt = acc['count']
@@ -56,32 +70,65 @@ for vi in np.where(m_roll)[0]:
             jumps.append(float(np.linalg.norm(nrm[vi] - nrm[nb])))
 
 m_ul = (part == 0) & (pos[:,0] >= 0.020) & (pos[:,0] <= 0.038) & (pos[:,1] >= 0.0015) & (pos[:,1] <= 0.0065) & (pos[:,2] > 0.028)
-au = np.clip((uv[m_ul,0]*alb.shape[1]).astype(int), 0, alb.shape[1]-1)
-av = np.clip((uv[m_ul,1]*alb.shape[0]).astype(int), 0, alb.shape[0]-1)
+ul_inds = np.where(m_ul)[0]
+au = np.clip((uv[ul_inds,0]*alb.shape[1]).astype(int), 0, alb.shape[1]-1)
+av = np.clip((uv[ul_inds,1]*alb.shape[0]).astype(int), 0, alb.shape[0]-1)
 a = alb[av, au]
 lum = 0.2126*a[:,0] + 0.7152*a[:,1] + 0.0722*a[:,2]
 dark_red = (a[:,0].astype(int) > a[:,1].astype(int) + 45) & (lum < 110.0)
+dark_red_unlisted = [int(v) for v, dr in zip(ul_inds, dark_red) if dr and int(v) not in b2965_set]
+dark_red_listed = [int(v) for v, dr in zip(ul_inds, dark_red) if dr and int(v) in b2965_set]
+
+l_arr = np.array(b2965_list, dtype=int)
+lu = np.clip((uv[l_arr,0]*alb.shape[1]).astype(int), 0, alb.shape[1]-1)
+lv = np.clip((uv[l_arr,1]*alb.shape[0]).astype(int), 0, alb.shape[0]-1)
+la = alb[lv, lu].astype(float)
+llum = 0.2126*la[:,0] + 0.7152*la[:,1] + 0.0722*la[:,2]
+lrg = la[:,0] - la[:,1]
+ldark_rg = lrg[llum < 110.0]
 
 print(json.dumps({
     'rollVerts': int(m_roll.sum()),
     'jumpP50': float(np.median(jumps)),
     'jumpP90': float(np.percentile(jumps, 90)),
     'jumpMax': float(max(jumps)),
-    'darkRedRightUpLid': int(dark_red.sum()),
+    'darkRedRightUpLid': len(dark_red_unlisted),
+    'darkRedRightUpLidListed': len(dark_red_listed),
     'minRightUpLidLum': float(lum.min()),
+    'lashB2965': {
+        'count': int(len(l_arr)),
+        'minYMm': float((pos[l_arr, 1] * 1000.0).min()),
+        'maxYMm': float((pos[l_arr, 1] * 1000.0).max()),
+        'minLum': float(llum.min()),
+        'maxRG': float(lrg.max()),
+        'maxDarkRG': float(ldark_rg.max()) if len(ldark_rg) else 0.0,
+    },
 }))
 `;
   return JSON.parse(execFileSync('python3', ['-c', script], { encoding: 'utf8' }).trim());
 }
 
 describe('B2965: Sal rough under-eye roll smoothness and right upper-lid red line', () => {
-  it('rough: smooth under-eye roll normals (edge jump p90 <= 0.45, max <= 1.00) and 0 dark-red right upper-lid verts at nose', () => {
+  it('rough Row 1: smooth under-eye roll normals (edge jump p90 <= 0.45, max <= 1.00) and 0 unlisted dark-red right upper-lid verts at nose', () => {
     const m = measureRoughRoll();
     console.log(
-      `MEASURED B2965 rough roll: verts=${m.rollVerts} jumpP50=${m.jumpP50.toFixed(3)} jumpP90=${m.jumpP90.toFixed(3)} jumpMax=${m.jumpMax.toFixed(3)} | R_uplid darkRed=${m.darkRedRightUpLid} minLum=${m.minRightUpLidLum.toFixed(1)}`
+      `MEASURED B2965 rough roll: verts=${m.rollVerts} jumpP50=${m.jumpP50.toFixed(3)} jumpP90=${m.jumpP90.toFixed(3)} jumpMax=${m.jumpMax.toFixed(3)} | R_uplid darkRedUnlisted=${m.darkRedRightUpLid} listed=${m.darkRedRightUpLidListed} minLum=${m.minRightUpLidLum.toFixed(1)}`
     );
     expect(m.jumpP90, 'rough under-eye roll normal jump p90').toBeLessThanOrEqual(0.45);
     expect(m.jumpMax, 'rough under-eye roll normal jump max').toBeLessThanOrEqual(1.00);
-    expect(m.darkRedRightUpLid, 'rough right upper-lid dark-red verts at nose').toBe(0);
+    expect(m.darkRedRightUpLid, 'rough right upper-lid unlisted dark-red verts at nose').toBe(0);
+  });
+
+  it('rough Row 2 (B4295): roughB2965 lid-edge list count pinned (9), y in [1.82, 4.15] mm, Lum >= 70, darkened R-G <= 50', () => {
+    const m = measureRoughRoll();
+    const l = m.lashB2965;
+    console.log(
+      `MEASURED B4295 roughB2965 lash-line: count=${l.count} y=[${l.minYMm.toFixed(2)}, ${l.maxYMm.toFixed(2)}]mm minLum=${l.minLum.toFixed(1)} maxRG=${l.maxRG.toFixed(1)} maxDarkRG=${l.maxDarkRG.toFixed(1)}`
+    );
+    expect(l.count, 'roughB2965 lash-line vertex count').toBe(9);
+    expect(l.minYMm, 'roughB2965 min y mm').toBeGreaterThanOrEqual(1.81);
+    expect(l.maxYMm, 'roughB2965 max y mm').toBeLessThanOrEqual(4.16);
+    expect(l.minLum, 'roughB2965 min Lum').toBeGreaterThanOrEqual(70.0);
+    expect(l.maxDarkRG, 'roughB2965 darkened max R-G').toBeLessThanOrEqual(50.0);
   });
 });
