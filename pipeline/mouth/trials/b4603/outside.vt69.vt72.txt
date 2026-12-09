@@ -1,0 +1,16 @@
+VT69 against VT72, film-close: parts pictures: px that differ 0; lower row's px 3703
+VT69 against VT72, film-close: lit stills: px that differ at all 3509 (inside the lower row's px 3147, outside 362); by more than 8 levels 698 (inside 664, outside 34)
+VT69 against VT72, film-close: outside, over 0 levels: box x 371..586, y 664..698, greatest difference 23; by part: skin 53; tongue 86; lining 16; other 207
+VT69 against VT72, film-close: outside, over 8 levels: box x 381..563, y 676..696, greatest difference 23; by part: skin 1; other 33
+VT69 against VT72, film-seat: parts pictures: px that differ 0; lower row's px 912
+VT69 against VT72, film-seat: lit stills: px that differ at all 902 (inside the lower row's px 778, outside 124); by more than 8 levels 175 (inside 162, outside 13)
+VT69 against VT72, film-seat: outside, over 0 levels: box x 455..563, y 602..619, greatest difference 24; by part: skin 14; tongue 37; lining 8; other 65
+VT69 against VT72, film-seat: outside, over 8 levels: box x 461..551, y 608..618, greatest difference 24; by part: skin 1; other 12
+VT69 against VT72, rough-close: parts pictures: px that differ 0; lower row's px 3864
+VT69 against VT72, rough-close: lit stills: px that differ at all 3848 (inside the lower row's px 3550, outside 298); by more than 8 levels 571 (inside 554, outside 17)
+VT69 against VT72, rough-close: outside, over 0 levels: box x 364..593, y 660..694, greatest difference 14; by part: skin 66; tongue 70; lining 8; other 154
+VT69 against VT72, rough-close: outside, over 8 levels: box x 383..586, y 661..693, greatest difference 14; by part: lining 2; other 15
+VT69 against VT72, rough-seat: parts pictures: px that differ 0; lower row's px 923
+VT69 against VT72, rough-seat: lit stills: px that differ at all 1013 (inside the lower row's px 859, outside 154); by more than 8 levels 142 (inside 130, outside 12)
+VT69 against VT72, rough-seat: outside, over 0 levels: box x 452..566, y 600..617, greatest difference 14; by part: skin 32; tongue 39; lining 4; other 79
+VT69 against VT72, rough-seat: outside, over 8 levels: box x 461..563, y 600..616, greatest difference 14; by part: tongue 1; lining 1; other 10
