@@ -1,0 +1,8 @@
+COMMAND python3 /home/user/probes/dartsthird.cmp.py /home/user/prints/b4973.d.places.line.26d2d379.lines.txt /home/user/prints/b4973.d.places.trial.922ffe2b.lines.txt
+rows: the line 34263, the trial 34263; keys only on the line 0, only on the trial 0
+things 142; (taken, tick) rows 243
+THE GREATEST DIFFERENCE OF PLACE over every thing on every row: 0.000000 mm (every p equal to the 6 places printed)
+rows where 'where' differs: 0
+things whose TURN differs from the line's in any of its 4 numbers as printed to 9 places (q and -q one turn): thing: rows; greatest difference of a number; greatest difference of a number from HALF A TURN ABOUT THE UPRIGHT of the line's turn:
+  bought.1.2: 243 rows; 1.000000000; from half a turn of the line's 0.000000000
+things whose turn is equal to the line's on every row: 141 of 142

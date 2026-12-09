@@ -1,0 +1,16 @@
+HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 (branch local-darts-thirdway, the line's tip) changes 2:  M src/scenes/table/bought.ts  M src/scenes/table/kinds.ts (the trial's SOURCE edit uncommitted; the test file is the line's own, sha256 e3604617a1e0a6986593362a9a15c3170837434741be73e635c346784a1b61ab)
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.serve.promises.test.ts
+START 6:13:26 AM
+MEASURED, dice: least gap between two of the order over 79 ticks of the way 8.00 mm; at rest 8.00 mm (no hand on it: the table draws none)
+MEASURED, a felt taken everywhere but under the right hand at rest (the most room there, hands left out: 25.5 mm at 0.11,0.34): the die lands on the floor
+     × darts with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 18ms
+     × darts with 1 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 15ms
+     × darts with 2 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 15ms
+ FAIL  |unit| tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > darts with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn
+ FAIL  |unit| tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > darts with 1 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn
+ FAIL  |unit| tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > darts with 2 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn
+AssertionError: bought.1.2 after 0: expected 1 to be close to +0, received difference is 1, but expected 5e-10
+ Test Files  1 failed (1)
+      Tests  3 failed | 137 passed (140)
+   Duration  4.73s (transform 1.99s, setup 0ms, import 3.08s, tests 1.46s, environment 0ms)
+END 6:13:32 AM

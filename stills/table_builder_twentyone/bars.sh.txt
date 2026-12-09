@@ -1,0 +1,5 @@
+#!/bin/bash
+# $1 = out file; the rest = test files, each run alone, one after another
+cd /home/user/workspace/VR-Poker
+O=$1; shift
+{ echo "HEAD $(git rev-parse HEAD) changes $(git status --short | wc -l)"; for f in "$@"; do echo "COMMAND NO_COLOR=1 npx vitest run --project unit --project nights $f"; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; NO_COLOR=1 npx vitest run --project unit --project nights $f 2>&1 | grep -E " ✓ | × | ❯ |FAIL|Test Files|Tests  |AssertionError|Error:|Duration" | cut -c1-600; echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"; done; } > $O 2>&1

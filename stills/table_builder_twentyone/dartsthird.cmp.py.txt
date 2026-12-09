@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+# B1 of B4973 (d): every thing's place on the trial against the line's. argv: line file, trial file.
+import sys, math
+def read(f):
+    d = {}
+    for l in open(f):
+        w = l.split()
+        if len(w) < 11: continue
+        d[(w[0], w[1], w[2])] = ([float(x) for x in w[3:6]], [float(x) for x in w[6:10]], w[10])
+    return d
+A, B = read(sys.argv[1]), read(sys.argv[2])
+print(f"rows: the line {len(A)}, the trial {len(B)}; keys only on the line {len(set(A)-set(B))}, only on the trial {len(set(B)-set(A))}")
+worst = (0, None); qdiff = {}; wherediff = 0; things = set(); labels = set()
+for k in A:
+    if k not in B: continue
+    things.add(k[2]); labels.add((k[0], k[1]))
+    pa, qa, wa = A[k]; pb, qb, wb = B[k]
+    d = math.dist(pa, pb)
+    if d > worst[0]: worst = (d, k)
+    if wa != wb: wherediff += 1
+    # the turn, number by number as printed (9 places); q and -q are one turn
+    dq = min(max(abs(x - y) for x, y in zip(qa, qb)), max(abs(x + y) for x, y in zip(qa, qb)))
+    if dq > 0:
+        h = [qa[2], qa[3], -qa[0], -qa[1]]  # half a turn about the upright before the line's q
+        dh = min(max(abs(x - y) for x, y in zip(h, qb)), max(abs(x + y) for x, y in zip(h, qb)))
+        qdiff.setdefault(k[2], []).append((dq, dh))
+print(f"things {len(things)}; (taken, tick) rows {len(labels)}")
+print(f"THE GREATEST DIFFERENCE OF PLACE over every thing on every row: {worst[0]:.6f} mm" + (f" at {worst[1]}" if worst[1] else " (every p equal to the 6 places printed)"))
+print(f"rows where 'where' differs: {wherediff}")
+print("things whose TURN differs from the line's in any of its 4 numbers as printed to 9 places (q and -q one turn): thing: rows; greatest difference of a number; greatest difference of a number from HALF A TURN ABOUT THE UPRIGHT of the line's turn:")
+for t, v in sorted(qdiff.items()): print(f"  {t}: {len(v)} rows; {max(x[0] for x in v):.9f}; from half a turn of the line's {max(x[1] for x in v):.9f}")
+if not qdiff: print("  none")
+print(f"things whose turn is equal to the line's on every row: {len(things) - len(qdiff)} of {len(things)}")

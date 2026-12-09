@@ -1,0 +1,117 @@
+// PROBE, never committed (taken out again): the lead's B4973 (d), bars B1, B5, B6. Run on the line and on the
+// trial, the same file: an order of darts with 0, 1, 2 of its places taken (the table of the rows of
+// tests/table.serve.promises.test.ts), every thing of the world on every tick of the way, at rest and 180 ticks
+// on, written to ZZ_OUT as lines (B1, compared by /home/user/probes/dartsthird.cmp.py); the three darts as the
+// shop draws them, rough and film, read triangle by triangle from above (./zz_asdrawn = the lines of
+// tests/table.asdrawn.helpers.ts of c2072aaa): the least distance between two (B5) and how far the three as
+// drawn stand outside the order's outline (B6).
+// ZZ_OUT=<file> NO_COLOR=1 npx vitest run --project unit tests/zz_dartsthird.test.ts
+import { writeFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3 } from "../src/core/world";
+import { BOUGHT, boughtIds, footprintOf, gapBetween, kindOf, landingQ, layAt, makeThing, memberStep, orderChoice, orderKind, serveWayOf, system } from "../src/scenes/table";
+import { buildShopScene } from "../src/shop/draw3d";
+import { apart, closed, ctx as drawCtx, frame, makeStage, seenFromAbove, type Seen } from "./zz_asdrawn";
+
+const clock = clockNumbers();
+const night = () => {
+  const world = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; } };
+  const slide = (uid: string, item: string) => { world.shop.serve = { uid, item, phase: "sliding", since: tick - 1 }; };
+  return { world, ctx, step, slide, tick: () => tick };
+};
+const TIERS = ["rough", "film"] as const;
+const mm = (v: number) => (v * 1000).toFixed(6);
+const mm2 = (v: number) => (v * 1000).toFixed(2);
+
+describe("zz darts third way", () => {
+  it("print", () => {
+    const item = "darts";
+    const lines: string[] = [];
+    const group = orderKind(item)!;
+    console.log(`ZZD the order's outline (orderKind): ${mm2(group.size[0])} x ${mm2(group.size[1])} x ${mm2(group.size[2])} mm; the kind dart ${kindOf("dart").size.map(mm2).join(" x ")} mm; BOUGHT.darts ${JSON.stringify(BOUGHT.darts)}`);
+    for (const taken of [0, 1, 2]) {
+      const n = night();
+      n.step(2);
+      for (let k = 0; k < taken; k++) {
+        const l = orderChoice(n.world.things.list, item)!.landing;
+        const t = makeThing(n.world.things, "die", [0, 0, 0], { id: `in-the-way.${k}`, owner: "You" });
+        layAt(n.world.things, t, l.at[0], l.at[1], landingQ(0));
+      }
+      const place = orderChoice(n.world.things.list, item)!.landing;
+      n.slide("bought.1", item);
+      n.step(1);
+      const ids = boughtIds("bought.1", BOUGHT[item].count);
+      const made = ids.map((id) => n.world.things.list.find((t) => t.id === id)!);
+      expect(made.every(Boolean)).toBe(true);
+      const way = serveWayOf(n.world.things.list, made[0])!;
+      expect(way.byFloor).toBe(false);
+      const tiers = TIERS.map((tier) => {
+        const drawer = buildShopScene(makeStage(tier), drawCtx);
+        const world = emptyWorld(config, config.seed, "capture", "hand.before-draw");
+        const copies = ids.map((id) => makeThing(world.things, BOUGHT[item].kind, [0, 0, 0], { id, owner: "You", data: { bought: "bought.1" } }));
+        return { tier, drawer, world, copies };
+      });
+      let frames = 0;
+      const seenNow = (): Seen[][] => {
+        frames++;
+        return tiers.map(({ tier, drawer, world, copies }) => {
+          copies.forEach((c, k) => { c.p = [...made[k].p] as Vec3; c.q = [...made[k].q] as Thing["q"]; });
+          drawer.draw(world, frame(frames), closed, 500);
+          return copies.map((c) => {
+            const model = drawer.activePropsGroup.children.find((m) => m.userData.thing === c.id);
+            expect(model, `${tier}: the shop draws ${c.id}`).toBeDefined();
+            return seenFromAbove(model!);
+          });
+        });
+      };
+      const pairs = (seen: Seen[]): number[] => [apart(seen[0], seen[1]), apart(seen[1], seen[2]), apart(seen[0], seen[2])];
+      const boxGap = (): number => { let least = Infinity; for (let i = 0; i < made.length; i++) for (let j = 0; j < i; j++) least = Math.min(least, gapBetween(footprintOf(made[i]), footprintOf(made[j]))); return least; };
+      const write = (label: string) => { for (const t of n.world.things.list) if (t) lines.push(`${taken} ${label} ${t.id} ${t.p.map(mm).join(" ")} ${t.q.map((c) => c.toFixed(9)).join(" ")} ${t.where}`); };
+      const least = TIERS.map(() => Infinity);
+      let leastBox = Infinity;
+      let ticks = 0;
+      for (let tick = way.fromTick; tick <= way.restTick; tick++) {
+        ticks++;
+        write(`way.${tick}`);
+        seenNow().forEach((seen, k) => { least[k] = Math.min(least[k], ...pairs(seen)); });
+        leastBox = Math.min(leastBox, boxGap());
+        n.step(1);
+      }
+      console.log(`ZZD taken ${taken}: the order's place (${mm2(place.at[0])}, ${mm2(place.at[1])}) mm, turn ${place.yaw.toFixed(6)} rad; the way ticks ${way.fromTick}..${way.restTick} (${ticks}); ON THE WAY the least distance between two darts as drawn: ${TIERS.map((tier, k) => `${tier} ${mm2(least[k])} mm`).join(", ")}; between their boxes ${mm2(leastBox)} mm`);
+      for (const settle of [0, 180]) {
+        n.step(settle);
+        write(`rest.${settle}`);
+        const seen = seenNow();
+        console.log(`ZZD taken ${taken}, at rest${settle ? ` and ${settle} ticks on` : ""}: between their boxes ${mm2(boxGap())} mm; AS DRAWN ${TIERS.map((tier, k) => { const d = pairs(seen[k]); return `${tier}: darts 1-2 ${mm2(d[0])} mm, 2-3 ${mm2(d[1])} mm, 1-3 ${mm2(d[2])} mm, least ${mm2(Math.min(...d))} mm`; }).join("; ")}`);
+        console.log(`ZZD taken ${taken}, at rest${settle ? ` and ${settle} ticks on` : ""}: ${made.map((t, k) => `dart ${k + 1} ${t.id} p (${t.p.map(mm2).join(", ")}) mm q (${t.q.map((c) => c.toFixed(6)).join(", ")}) turn about the upright ${(2 * Math.atan2(t.q[1], t.q[3])).toFixed(6)} rad, from its place by memberStep ${mm(Math.hypot(t.p[0] - (place.at[0] + memberStep(item, k, place.yaw)[0]), t.p[2] - (place.at[1] + memberStep(item, k, place.yaw)[1])))} mm`).join(" | ")}`);
+        // B6: the three as drawn in the outline's own frame (a across: the box's own (a, 0) in the room is (a cos yaw, -a sin yaw); b along).
+        const c = Math.cos(place.yaw), s = Math.sin(place.yaw);
+        const hx = group.size[0] / 2, hz = group.size[2] / 2;
+        console.log(`ZZD taken ${taken}, at rest${settle ? ` and ${settle} ticks on` : ""}: THE THREE AS DRAWN AGAINST THE OUTLINE ${mm2(group.size[0])} x ${mm2(group.size[2])} mm: ${TIERS.map((tier, k) => {
+          let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+          const each: string[] = [];
+          seen[k].forEach((one, d) => {
+            let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+            for (const tri of one.tris) for (const p of tri) {
+              const dx = p[0] - place.at[0], dz = p[1] - place.at[1];
+              const a = dx * c - dz * s, b = dx * s + dz * c;
+              x0 = Math.min(x0, a); x1 = Math.max(x1, a); z0 = Math.min(z0, b); z1 = Math.max(z1, b);
+            }
+            each.push(`dart ${d + 1} across ${mm2(x0)}..${mm2(x1)} along ${mm2(z0)}..${mm2(z1)}`);
+            a0 = Math.min(a0, x0); a1 = Math.max(a1, x1); b0 = Math.min(b0, z0); b1 = Math.max(b1, z1);
+          });
+          return `${tier}: drawn across ${mm2(a0)}..${mm2(a1)} mm (${mm2(a1 - a0)} wide), along ${mm2(b0)}..${mm2(b1)} mm; OUTSIDE the outline: one side ${mm2(Math.max(0, -hx - a0))} mm, the other side ${mm2(Math.max(0, a1 - hx))} mm, one end ${mm2(Math.max(0, -hz - b0))} mm, the other end ${mm2(Math.max(0, b1 - hz))} mm [${each.join("; ")}]`;
+        }).join(" || ")}`);
+      }
+      tiers.forEach((t) => t.drawer.dispose());
+    }
+    if (process.env.ZZ_OUT) writeFileSync(process.env.ZZ_OUT, lines.join("\n") + "\n");
+    console.log(`ZZD lines written ${lines.length}`);
+  });
+});

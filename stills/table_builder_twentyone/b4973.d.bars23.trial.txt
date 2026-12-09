@@ -1,0 +1,19 @@
+HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes 3
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.serve.promises.test.ts
+START 6:13:50 AM
+ ✓ |unit| tests/table.serve.promises.test.ts (140 tests) 1535ms
+ Test Files  1 passed (1)
+      Tests  140 passed (140)
+   Duration  4.82s (transform 1.99s, setup 0ms, import 3.08s, tests 1.53s, environment 0ms)
+END 6:13:56 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.takeoff.test.ts
+START 6:13:56 AM
+ ✓ |unit| tests/table.takeoff.test.ts (71 tests) 10694ms
+     ✓ yes for a bought thing at rest within Sal's reach; no for the rest; it writes nothing  347ms
+     ✓ peanuts: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  306ms
+     ✓ let go by a hand over each of the 17 items Sal has touched (the keys, the glass, the roll, the house card): at rest it is clear of every standing thing by the let-go's 2 mm; where it is still on the item at the lift it falls and is on no way  1909ms
+     ✓ put in the air over each of the 17 items Sal has touched with no let-go rule (the keys, a roll, the lighter): what is still on the item at the lift falls from it, on no way, and rests on what is under it  1470ms
+ Test Files  1 passed (1)
+      Tests  71 passed (71)
+   Duration  11.88s (transform 780ms, setup 0ms, import 993ms, tests 10.69s, environment 0ms)
+END 6:14:08 AM

@@ -1,0 +1,129 @@
+commit 922ffe2bb63cae413d2efa20e050f93b272699e2
+Author: Brandon Church <200545962+BrandonChurch93@users.noreply.github.com>
+Date:   Wed Dec 9 13:14:27 2026 +0000
+
+    Table: TEST a trial, the middle dart half a turn where it lies
+    
+    The lead's B4973 (d), the darts' third way. A trial over 26d2d379 on
+    a branch of its own; not offered, laid nowhere.
+    
+    src/scenes/table/kinds.ts: the darts' row of BOUGHT is marked
+    headToTail. src/scenes/table/bought.ts: memberTurn gives half a turn
+    to every second thing of such an order; serveOrder lays it so;
+    serveWayOf takes the order's turn for the one palm. No box is moved:
+    memberStep, the 8 mm box to box, the 52 mm outline and the list of
+    places are as they were.
+    
+    tests/table.serve.promises.test.ts: ONE clause of the darts' three
+    rows is written for it, the turn: the first and the third dart in
+    one turn, the second half a turn about the upright from them, each
+    number to the same 9 places. Every other clause and the dice's rows
+    are word for word as they were; 140 rows.
+    
+    MEASURED (NO_COLOR=1 npx vitest run --project unit --project nights
+    <file>), the three files uncommitted over 26d2d379:
+    seen red, the line's test file on the edited source, 6:13:26 AM MT:
+    serve.promises 3 failed | 137 passed, each of the three at
+    "bought.1.2 after 0: expected 1 to be close to +0".
+    with the clause written, 6:13:50 AM MT: serve.promises 140 of 140;
+    takeoff 71 of 71. npx tsc --noEmit -p . exits 0.
+    Not checked by the first builder. Headset: UNKNOWN.
+    
+    Co-authored-by: Perplexity <noreply@perplexity.ai>
+
+diff --git a/src/scenes/table/bought.ts b/src/scenes/table/bought.ts
+index 33a3becc445..0fb776db468 100644
+--- a/src/scenes/table/bought.ts
++++ b/src/scenes/table/bought.ts
+@@ -248,6 +248,8 @@ export const memberStep = (item: string, n: number, yaw: number): Flat => {
+   // As landing.ts turns a box (boxPoly): the box's own (a, 0) in the room.
+   return [a * Math.cos(yaw), -a * Math.sin(yaw)];
+ };
++/** The turn of thing `n` of an order from the turn of the order's outline: half a turn for every second thing of an order laid head to tail (the darts), else none. */
++export const memberTurn = (item: string, n: number): number => (BOUGHT[item]?.headToTail && n % 2 === 1 ? Math.PI : 0);
+ 
+ /**
+  * THE LIST OF PLACES of each order (ruling B371, 4): `serve-places.json`, made ahead of time by
+@@ -315,7 +317,7 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
+   for (let n = 0; n < ids.length; n++) {
+     const id = ids[n];
+     const landing: Landing = found[n];
+-    const q = landingQ(landing.yaw);
++    const q = landingQ(landing.yaw + memberTurn(item, n));
+     const step = memberStep(item, n, landing.yaw);
+     const data: Thing["data"] = { bought: uid, item, orderN: n, orderOf: ids.length, stepX: step[0], stepZ: step[1] };
+     if (row.kind in SERVE.fill) data.fill = SERVE.fill[row.kind];
+@@ -408,8 +410,8 @@ export const serveWayOf = (list: readonly Thing[], t: Thing): ServeWay | null =>
+   let palm: Vec3 | null = null;
+   if (side !== 0 && group) {
+     const q = end.q;
+-    // The turn about the upright axis of a thing that stands upright (landingQ).
+-    const yaw = 2 * Math.atan2(q[1], q[3]);
++    // The turn about the upright axis of a thing that stands upright (landingQ); the order's, not this thing's own.
++    const yaw = 2 * Math.atan2(q[1], q[3]) - memberTurn(item, Number.isFinite(Number(t.data.orderN)) ? Number(t.data.orderN) : 0);
+     // One palm for the whole order: on the order's outline as it comes down, the same point in the room for each of its things.
+     const at = servePalm(group, side, [down[0] - stepX, down[2] - stepZ], yaw).at;
+     palm = [at[0] - down[0], at[1] - down[1], at[2] - down[2]];
+diff --git a/src/scenes/table/kinds.ts b/src/scenes/table/kinds.ts
+index 40dff6da2ae..4d24c2ff7df 100644
+--- a/src/scenes/table/kinds.ts
++++ b/src/scenes/table/kinds.ts
+@@ -115,15 +115,18 @@ export const plainRadius = (kind: Kind): number => Math.min(kind.size[0], kind.s
+  * it one order is. Seven are second copies of the table's own kinds; the rest are the rows above. The table's
+  * reader of world.shop makes them (the lead's ruling B357): the first under the order's `uid`, the others under
+  * `<uid>.2`, `<uid>.3`. The count of darts is config shop.dartsPerBuy (tests/shop.kinds.test.ts holds them equal).
++ * `headToTail` (A TRIAL, the lead's B4973 (d)): every second thing of the order lies turned half a turn about the
++ * upright, where it lies (no box is moved). The darts': a dart is drawn 22 mm across at its flights, so two side
++ * by side in one turn, 20 mm middle to middle, are drawn one in the other; head to tail they are not.
+  */
+-export const BOUGHT: Record<string, { kind: string; count: number }> = {
++export const BOUGHT: Record<string, { kind: string; count: number; headToTail?: boolean }> = {
+   lighter: { kind: "lighter", count: 1 },
+   whiskey_bottle: { kind: "whiskey_bottle", count: 1 },
+   glass: { kind: "glass", count: 1 },
+   beer: { kind: "beer_bottle", count: 1 },
+   dice: { kind: "die", count: 2 },
+   peanuts: { kind: "peanut_bowl", count: 1 },
+-  darts: { kind: "dart", count: 3 },
++  darts: { kind: "dart", count: 3, headToTail: true },
+   ball: { kind: "ball", count: 1 },
+   quarters: { kind: "quarters", count: 1 },
+   camera: { kind: "camera", count: 1 },
+diff --git a/tests/table.serve.promises.test.ts b/tests/table.serve.promises.test.ts
+index 54c46a16bb1..dc2759aa62e 100644
+--- a/tests/table.serve.promises.test.ts
++++ b/tests/table.serve.promises.test.ts
+@@ -13,6 +13,10 @@
+ // sets them down side by side. For the choice of a place the order is one outline (`orderKind`). Held here:
+ // from the tick they are made to the tick they rest no two things of an order overlap; at rest they are
+ // separate loose things 5 mm or more apart, in one turn (the darts parallel, the dice likewise).
++// A TRIAL (the lead's B4973 (d), Dec 9, 2026): the middle dart of an order lies half a turn about the upright
++// from the other two, where it lay (no box moved). ONE clause of the darts' rows is written for it: the turn.
++// The first and the third dart in one turn, the second half a turn from them (q and -q are one turn), each
++// number to the same 9 places. Every other clause, and the dice's rows, are word for word as they were.
+ import { describe, expect, it } from "vitest";
+ import { clockNumbers, config } from "../src/core/config";
+ import { createRandom } from "../src/core/random";
+@@ -294,7 +298,7 @@ describe("one order is one group: two dice, three darts (ruling B380, 3)", () =>
+   // that one, then on the next it takes, and the next: four tables, four different places.
+   // MEASURED: with three of the darts' places taken by a die each, a fourth three of darts has no place left
+   // of its list and goes by the floor; so the darts are tried with none, one and two taken.
+-  it.each(SEVERAL.flatMap((item) => (item === "darts" ? [0, 1, 2] : [0, 1, 2, 3]).map((taken) => [item, taken] as [string, number])))("%s with %i of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn", (item, taken) => {
++  it.each(SEVERAL.flatMap((item) => (item === "darts" ? [0, 1, 2] : [0, 1, 2, 3]).map((taken) => [item, taken] as [string, number])))("%s with %i of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn (of three darts the second half a turn from the others)", (item, taken) => {
+     const n = night();
+     n.step(2);
+     const before: string[] = [];
+@@ -334,7 +338,12 @@ describe("one order is one group: two dice, three darts (ruling B380, 3)", () =>
+         expect(t.where, `${t.id} after ${settle}`).toBe("table");
+         expect(t.data.path, `${t.id} after ${settle}`).not.toBe(true);
+         expect(isFree(t), `${t.id} after ${settle}`).toBe(true);
+-        for (let a = 0; a < 4; a++) expect(t.q[a], `${t.id} after ${settle}`).toBeCloseTo(made[0].q[a], 9);
++        // In one turn; of three darts the second half a turn about the upright from the first: (0, 1, 0, 0) times its q.
++        const turned = item === "darts" && made.indexOf(t) === 1;
++        const first = made[0].q;
++        const want = turned ? [first[2], first[3], -first[0], -first[1]] : first;
++        const sign = turned && want[0] * t.q[0] + want[1] * t.q[1] + want[2] * t.q[2] + want[3] * t.q[3] < 0 ? -1 : 1;
++        for (let a = 0; a < 4; a++) expect(t.q[a], `${t.id} after ${settle}${turned ? ", half a turn from the first" : ""}`).toBeCloseTo(sign * want[a], 9);
+         const step = memberStep(item, made.indexOf(t), place.yaw);
+         expect(Math.hypot(t.p[0] - (place.at[0] + step[0]), t.p[2] - (place.at[1] + step[1])), `${t.id} after ${settle}`).toBeLessThan(1e-6);
+       }

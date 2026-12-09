@@ -1,0 +1,36 @@
+B7 of B4973 (d): THE WHOLE TABLE GROUP ON THE LINE AND ON THE TRIAL, SIDE BY SIDE. Read 6:41:28 AM MT (clock read).
+COMMAND (each tree, 0 changes): /tmp/group.sh <out>  = NO_COLOR=1 npx vitest run --project unit --project nights tests/table.
+== /home/user/prints/b4973.d.group.line.26d2d379.txt
+HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes 0
+MEM 7188 MB free
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.
+START 6:29:45 AM
+ Test Files  1 failed | 81 passed (82)
+      Tests  1 failed | 1037 passed | 1 expected fail (1039)
+   Duration  686.36s (transform 10.98s, setup 0ms, import 58.52s, tests 1944.17s, environment 8ms)
+END 6:41:12 AM
+== /home/user/prints/b4973.d.group.trial.922ffe2b.txt
+HEAD 922ffe2bb63cae413d2efa20e050f93b272699e2 changes 0
+MEM 7188 MB free
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.
+START 6:16:28 AM
+ Test Files  1 failed | 81 passed (82)
+      Tests  1 failed | 1037 passed | 1 expected fail (1039)
+   Duration  775.90s (transform 14.69s, setup 0ms, import 63.98s, tests 2042.97s, environment 8ms)
+END 6:29:25 AM
+
+RED ROWS ON THE LINE (lines ' FAIL '):
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick
+
+RED ROWS ON THE TRIAL:
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick
+
+RED ON THE TRIAL AND NOT ON THE LINE (comm -13): 0 rows
+RED ON THE LINE AND NOT ON THE TRIAL (comm -23): 0 rows
+
+THE ASSERTION OF EACH:
+AssertionError: 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.06756079615767711 to be less than or equal to 0.05
+AssertionError: 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.06756079615767711 to be less than or equal to 0.05
+
+THE FILES' LINES (file, rows, failed), the line's against the trial's (diff; nothing below = the same file by file):
+files' lines: the line 82, the trial 82

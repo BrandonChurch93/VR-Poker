@@ -1,0 +1,4 @@
+#!/bin/bash
+# $1 = out file; the group on the tree as it is checked out
+cd /home/user/workspace/VR-Poker
+{ echo "HEAD $(git rev-parse HEAD) changes $(git status --short | wc -l)"; echo "MEM $(free -m | awk '/Mem:/{print $7}') MB free"; echo "COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table."; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; NO_COLOR=1 npx vitest run --project unit --project nights tests/table. 2>&1 | grep -vE "^\s*$"; echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"; } > $1 2>&1
