@@ -1,0 +1,26 @@
+SCRATCH record, finds 2, 3 and 4 of report 157, film, close at 26.3 degrees. A print, no bar, no trial. Tools as in find1.record.txt.
+Stills drawn Dec 9 10:28 to 10:30 AM MT on 0750577ce, each with its posed points, the spoken frame A6.79 frame 171:
+ fs1_spoken head c2ba657f png f4e6e6e7, the same bytes as the readers' still of s87 row 4;  line_spoken head db9ba1f1 png e8058174, the same bytes as the readers';
+ jx_spoken head 2da45963 (the joined fit on the head ecafd11e) png 4c4322d4.
+Box 740,520 to 930,600. Skin px that differ: pair | joined fit on the same head 0; pair | joined still 94. Kinds that differ pair | joined fit on the same head: 195, all upper teeth on the pair where the joined fit shows the inner wall.
+FIND 2 (spikes of the lower lip beside both corners; still x 777-784 and 886-893, y 569-583).
+ boxes 770-790,565-586 (462 px) and 880-897,565-586 (396 px): the pair has skin 289 and 181, wall 161 and 194, lower teeth 12 and 21.
+ pair | joined fit on the same head: kinds differ at 0 px in both boxes; colours differ at all at 2 of 462 px (largest 5) and 0 of 396 px.
+ pair | joined still: colours differ at 396 of 462 and 317 of 396 px.
+ the skin's edge, rows 560 to 586, leftmost px that is not skin: pair 788 787 785 784 782 781 780 779 779 778 779 779 780 780 781 783 784 784 784 785 785 785 786 787 788 790 792
+   joined still 788 786 784 783 780 779 778 777 776 772 771 771 779 779 783 783 783 783 783 783 784 784 784 785 788 790 792
+   rightmost: pair 882 885 888 890 891 892 892 893 894 893 893 893 892 892 892 892 891 888 887 887 887 886 886 885 885 878 874
+   joined still 882 885 888 890 891 892 893 894 899 899 900 901 894 890 890 890 889 890 890 887 887 886 886 885 885 878 874
+ lone px on the pair: 782,574 skin (triangles 9940, 9941) with wall on both sides; 891,576 wall 54 of 64 points with skin on both sides; 887,584 skin (10464, 10463) between lower teeth px.
+FIND 3 (a 1 px dark line over the tooth tops, still x 819-860, y 551; a speck at 868,553).
+ row 551, x 819-860: 42 of 42 px skin, skin share 1.00, on all three stills; light 42 to 53, the same on all three. Row 550 over it: light 52 to 69.
+ row 552 under it: pair 32 upper teeth px and 10 skin, light 132 to 203; joined fit on the same head and joined still 21 upper teeth, 11 wall, 10 skin, light 30 to 156, 12 px under 60.
+ the speck: 867-868,553 and 868-869,554 are upper teeth px on the pair (triangles 366 to 371, with skin 10335 in the same px), light 61 to 83, between wall px of light 29;
+   on the joined fit the wall stands there, light 29 to 36. The pair's upper teeth run to x 861 in rows 552 to 554; the joined fit's end before x 853.
+ upper teeth px in the box: pair 237; joined fit on the same head 42; joined still 42.
+FIND 4 (laugh; upright slits in the outer quarters; 8 lighter px at still x 901, y 538-545).
+ column 901, y 538-545: upper teeth on the pair, light 59 to 63; column 900 teeth 88 to 95; column 902 wall 28. On the joined fit on the same head column 901 is teeth, light 97 to 106 (wall at y 545).
+ upper teeth px in the box 690,500 to 930,560: pair 2,270; joined fit on the same head 1,911; joined still 2,600.
+ teeth px under 0.70 of the teeth's median light: pair 273 (median 173); joined fit on the same head 129 (188); joined still 190 (179). Wall px between a row's first and last teeth px: 65, 83, 83.
+ The readers' own slit count (4 against 3) is not rebuilt here: my grouping of dark px gave 1, 2, 2 and is not theirs.
+Triangle numbers: rows of the fitted head draw (primitive 0); teeth triangles are rows of the teeth_upper draw.
