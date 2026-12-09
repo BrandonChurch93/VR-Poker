@@ -84,6 +84,15 @@ const BEFORE = frameOf(T0 - 200);
 /** The frames after the snap's frame: T + 4, T + 120, D and D + 60. */
 const AFTER_TICKS = [T0 + 4, T0 + 120, T0 + DEVELOP, T0 + DEVELOP + 60] as const;
 const LATE = frameOf(LATE_T + DEVELOP + 60);
+/**
+ * The film tier's last still: D + 660 of the first snap. It was the rough tier's (LATE, tick 2700), with the first
+ * snap's target asked for there: by then the first print's row is no longer kept (6 are, of 9), so there was no
+ * target to read and P7 read -1 px on film however the picture was built (SEEN Dec 9, 2026, 4:41 PM MT, with the
+ * picture built: 20 of 21, this one red). At D + 660 the first row is still kept, and the rows of the snaps since
+ * (their frames are not drawn on film) are first met late, two of them after they have come up: P2 reads them.
+ */
+const FILM_LAST_T = T0 + DEVELOP + 660;
+const FILM_LAST = frameOf(FILM_LAST_T);
 /** P7 on the rough tier: the oldest print still kept at the last still is the 4th snap's. */
 const OLD_KEPT = SNAPS + 1 - KEPT;
 
@@ -346,13 +355,13 @@ describe.each<Tier>(["rough", "film"])("the print's picture in the page, %s tier
   script.push({ tick: EARLY_T, presses: [SNAP] });
   script.push({ tick: LATE_T, presses: [SNAP] });
   script.sort((a, b) => a.tick - b.tick);
-  /** The stills of the night with the snaps, in the order they are drawn; film draws the first snap alone and the late one. */
+  /** The stills of the night with the snaps, in the order they are drawn; film draws the first snap alone and one still at its D + 660. */
   const plan: Ask[] = [{ frame: BEFORE }, { frame: snapFrame(0), px: T0 }, { frame: snapFrame(0), own: true }];
   for (const t of AFTER_TICKS) plan.push({ frame: frameOf(t), px: t === T0 + DEVELOP + 60 ? T0 : undefined }, { frame: frameOf(t), out: true });
   const AFTER_AT = 3;
   const SNAPS_AT = AFTER_AT + AFTER_TICKS.length * 2;
   if (tier === "rough") for (let k = 1; k < SNAPS; k++) plan.push({ frame: snapFrame(k), px: k === OLD_KEPT ? snapTick(k) : undefined });
-  plan.push({ frame: LATE, px: tier === "rough" ? snapTick(OLD_KEPT) : T0 });
+  plan.push(tier === "rough" ? { frame: LATE, px: snapTick(OLD_KEPT) } : { frame: FILM_LAST, px: T0 });
   /** The same frames of P8 in a night with the camera bought and no snap. */
   const bare: Ask[] = [{ frame: snapFrame(0) }, { frame: snapFrame(0) }, ...AFTER_TICKS.map((t) => ({ frame: frameOf(t) }))];
   /** P11: a fresh page, the same take, the same first two frames. */
@@ -374,30 +383,40 @@ describe.each<Tier>(["rough", "film"])("the print's picture in the page, %s tier
   const afterOut = (j: number): Shot => at(AFTER_AT + j * 2 + 1);
 
   // One page at a time: each is shut before the next is opened. A hook draws at most 3 stills: a film still draws the scene 16 times.
-  const night = (asks: Ask[], into: Shot[], withScript: Script): void => {
+  // What each night costs (the lead's B5417 (2)): the page and the take, then each still, in seconds, printed at the end.
+  const costs: string[] = [];
+  const seconds = (from: number): string => ((Date.now() - from) / 1000).toFixed(1);
+  const night = (name: string, asks: Ask[], into: Shot[], withScript: Script): void => {
     beforeAll(async () => {
+      const from = Date.now();
       const shut = closes.pop();
       if (shut) await shut();
       page = null;
       const opened = await openPage({ ...SIZE, tier, seed: config.seed, query: { preset: PRESET } });
       closes.push(opened.close);
       page = opened.page as Page;
+      const opening = seconds(from);
+      const taking = Date.now();
       await load(page, withScript);
+      costs.push(`${name}: the page ${opening} s, the take ${seconds(taking)} s`);
     }, 240_000);
     for (let i = 0; i < asks.length; i += 3) {
       beforeAll(async () => {
         for (const ask of asks.slice(i, i + 3)) {
+          const from = Date.now();
           const last = into[into.length - 1];
           into.push(await shot(page!, ask, ask.own && last && last.camera ? lensFrom(last.camera) : null));
+          costs.push(`${name} still ${into.length - 1}, tick ${ask.frame * PER}${ask.own ? ", the row's own draw" : ""}${ask.out ? ", the fields out" : ""}${ask.px !== undefined ? ", the target read" : ""}: ${seconds(from)} s`);
         }
       }, 240_000);
     }
   };
-  night(plan, shots, script);
-  night(bare, bares, [{ tick: 30, presses: ["shop.buy:camera"] }]);
-  night(again, agains, script);
-  night(dark, darks, darkScript);
+  night("the snaps", plan, shots, script);
+  night("no snap", bare, bares, [{ tick: 30, presses: ["shop.buy:camera"] }]);
+  night("the fresh page", again, agains, script);
+  night("the lamp out", dark, darks, darkScript);
   afterAll(async () => {
+    console.log(`TIMES ${tier}: ${costs.join("; ")}`);
     for (const close of closes) await close();
     shots.length = 0;
     bares.length = 0;
@@ -431,8 +450,14 @@ describe.each<Tier>(["rough", "film"])("the print's picture in the page, %s tier
       }
     }
     const late = at(plan.length - 1);
-    expect(late.rows.at(-1)?.tick, "the late snap's row").toBe(LATE_T);
-    expect(late.tick, "the late still is after the late print has come up").toBeGreaterThan(late.rows.at(-1)!.developedAt);
+    if (tier === "rough") {
+      expect(late.rows.at(-1)?.tick, "the late snap's row").toBe(LATE_T);
+      expect(late.tick, "the late still is after the late print has come up").toBeGreaterThan(late.rows.at(-1)!.developedAt);
+    } else {
+      expect(late.tick, "film's last still's tick").toBe(FILM_LAST_T);
+      expect(late.rows[0]?.tick, "the first snap's row is still kept at film's last still").toBe(T0);
+      expect(late.rows.filter((r) => r.tick !== T0 && late.tick > r.developedAt).length, "rows of later snaps that had come up before film's last still first met them").toBeGreaterThan(0);
+    }
     for (const [i, s] of bares.entries()) expect([s.rows.length, s.printThings.length], `the night with no snap, still ${i}`).toEqual([0, 0]);
     expect([at(1).lampOn, darks[0].lampOn], "the lamp at the first snap's frame: on in the night with the snaps, out in the night it was put out in").toEqual([true, false]);
     for (const j of AFTER_TICKS.keys()) expect(afterOut(j).fieldsOut, `the fields given no layer at tick ${afterOut(j).tick}`).toBeGreaterThan(0);
