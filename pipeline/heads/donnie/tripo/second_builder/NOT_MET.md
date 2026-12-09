@@ -971,6 +971,24 @@ the peak, from x +37.4 to +46.9: 3383 -80.58, 3215 -80.52, 3068
   measuring questions only; the key to the lead alone. A
   difference no reader sees at 1x is not a step (B3311).
 
+### n1's bars as read by 4:28 PM MT (MEASURED; proofs trial_n1_*)
+
+- L1: the five steps +0.06, +0.12, +0.08, +0.06, +0.23 mm (before
+  +0.06, +1.42, -0.50, -0.66, +0.23). All at 0.5 or under.
+- L2: 4 points changed (3068, 2996 and the two at their rest
+  places, 15727, 15726), y alone, lowered 1.3 and 0.718 mm, in
+  mouthLowerDownLeft alone; 9,909,776 B, 29,044 points, 7 draws.
+- L3: the peak's foot -81.32, -81.05, -81.31, -81.19, -81.21 on
+  the standing film and on n1; the hold's foot at x 0: -2.99 mm
+  on both.
+- L5: px differing by more than 8 outside the boxes: 0 at the
+  peak (gl, ss) and 0 at the hold (gl, ss). All px differing:
+  27 at the peak (861,528 to 873,530), 14 at the hold (855,533
+  to 866,535), 0 at rest, 0 at the closed smile.
+- L4: not yet read to its end. After chain 1: 0 rows red with a
+  reading that pass on the standing pair.
+- L6: the sheet is laid and not sent; it waits on L4.
+
 ## The saw-teeth of row 4: the second mouth's forecast (3:49 PM MT)
 
 STATED by the second mouth (his mail 189, forecast.py, by sum,
