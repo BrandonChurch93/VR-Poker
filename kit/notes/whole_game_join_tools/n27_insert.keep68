@@ -1,0 +1,22 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN68 begins: Vince's head's link 077151a5 (made files on e52c719d), the holds' TEST 963c2c05 (tests/men.outsidesip), the second table's MEND f29e4959 (throwman, loosesteps, fansteps); the three on 963c2c05 and f29e4959 in the side tree beside the unit steps; Vince's browser files last (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+( sh /tmp/bis_run5.sh > /dev/null 2>&1 & )
+step 077151a5ac90daf42a11e428d392f4a5402ac6de l_t50_vince_u unit tests/faces.head.vince.test.ts tests/scene.men.holds.test.ts tests/men.headdrawn.test.ts tests/men.sipaim.test.ts tests/join.portraits.test.ts tests/ui.portraits.test.ts tests/faces.sheet-reader.test.ts
+step 963c2c052da1996f8885eb55832a4120b3353fe1 l_t50_outsidesip unit tests/men.outsidesip.test.ts
+step f29e4959a0feebf65bb6a2e65d31d17ae25ffed1 l_t50_throwman unit tests/table.throwman.test.ts
+step f29e4959a0feebf65bb6a2e65d31d17ae25ffed1 l_t50_loose unit tests/table.loosesteps.test.ts
+step f29e4959a0feebf65bb6a2e65d31d17ae25ffed1 l_t50_fan unit tests/table.fansteps.test.ts
+while [ ! -f /tmp/bis_run5.done ]; do sleep 5; done
+stamp "IN68: the side tree is idle ($(cat /tmp/bis_run5.done)); browser reads from here"
+sleep 10
+step 077151a5ac90daf42a11e428d392f4a5402ac6de l_t50_v_eyewhite browser tests/world.vince.eyewhite.test.ts
+sleep 10
+step 077151a5ac90daf42a11e428d392f4a5402ac6de l_t50_v_mouthin browser tests/world.vince.mouth-inside.browser.test.ts
+sleep 10
+step 077151a5ac90daf42a11e428d392f4a5402ac6de l_t50_v_mouthbox browser tests/world.vince.mouthbox.test.ts
+sleep 10
+step 077151a5ac90daf42a11e428d392f4a5402ac6de l_t50_v_lipcross browser tests/faces.vince-pick-lip-crossing.browser.test.ts
+sleep 10
+step 077151a5ac90daf42a11e428d392f4a5402ac6de l_t50_v_teethslit browser tests/faces.vince-pick-teeth-slit.browser.test.ts
+stamp "IN68 ends"

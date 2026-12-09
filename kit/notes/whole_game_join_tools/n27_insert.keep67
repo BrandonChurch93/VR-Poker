@@ -1,0 +1,15 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN67 begins: Vince's head 7a0b7d32 laid as e52c719d (film head blob ce2108cb): tsc; the three in the side tree; then the made files in the main tree with the record tool beside them in the side tree (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step e52c719de44a0f99d845049f2763a9dc9ac26d9c l_t50_tsc none
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+stamp "IN67: the three: $(cat /tmp/three_bis.done)"
+( sh /tmp/rec_L.sh > /dev/null 2>&1 & )
+stamp "IN67: made files on e52c719d begin (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+sh /tmp/made_h.sh
+stamp "IN67: made files: $(cat /tmp/made_h.done 2>/dev/null); status lines $(wc -l < /tmp/made_h.status2 2>/dev/null)"
+while [ ! -f /tmp/t_recordL.done ]; do sleep 5; done
+stamp "IN67: record tool: $(cat /tmp/t_recordL.done)"
+LAST=""
+stamp "IN67 ends"
