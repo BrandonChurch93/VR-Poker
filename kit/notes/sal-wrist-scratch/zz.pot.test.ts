@@ -111,7 +111,7 @@ describe(`pot seed ${SEED}`, () => {
           for (const c of COUNTS) { const f = firstAt.get(c); if (f !== undefined && i - f < WIN) cur = winOf(`from the first tick with ${c}`); }
           for (const at of AT) if (i >= at && i < at + WIN) cur = winOf(`the window from ${at}`);
           for (const [a, b] of SPOT) if (i >= a && i <= b) cur = winOf(`the ticks ${a} to ${b}`);
-          if (ACT) { const sm0 = (world.men as any).Sal; for (const at of AT) if (i >= at && i < at + WIN) cur = sm0.action === ACT ? winOf(`"${ACT}" in the window from ${at}`) : winOf(`every other tick of the window from ${at}`); }
+          if (ACT) { const sm0 = (world.men as any).Sal; for (const at of AT) if (i >= at && i < at + WIN) cur = (ACT.endsWith(" (cut in)") ? `${sm0.action}${sm0.cut ? " (cut in)" : ""}` === ACT : sm0.action === ACT) ? winOf(`"${ACT}" in the window from ${at}`) : winOf(`every other tick of the window from ${at}`); }
         }
         g.__zzT = cur;
         const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed: SEED, tier, diagnostic: "none", captions: false };

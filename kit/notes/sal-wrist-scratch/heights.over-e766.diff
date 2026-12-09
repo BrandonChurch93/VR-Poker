@@ -1,0 +1,40 @@
+diff --git a/src/scenes/sal/built/sip.ts b/src/scenes/sal/built/sip.ts
+index 13203ad53..88ff4f23b 100644
+--- a/src/scenes/sal/built/sip.ts
++++ b/src/scenes/sal/built/sip.ts
+@@ -219,6 +219,8 @@ const STACK_HALF_Z = STACK_KIND.size[2] / 2;
+ const _vLocalProp = new THREE.Vector3();
+ const _qRollInv = new THREE.Quaternion();
+ const _stackInvPool: THREE.Quaternion[] = [];
++/** The heights of the stacks near his right arm, read once a call of `clearRightStandingProps` (the lead's B3926). */
++let _stackYs = new Float64Array(32);
+ const _watchInvPool: THREE.Quaternion[] = [];
+ const _tmpBindV = new THREE.Vector3();
+ const _tmpBoneV = new THREE.Vector3();
+@@ -1426,9 +1428,16 @@ export const makeSipRig = (
+ 
+       if (roll) _qRollInv.set(roll.q[0], roll.q[1], roll.q[2], roll.q[3]).invert();
+       while (_stackInvPool.length < nStacks) _stackInvPool.push(new THREE.Quaternion());
++      // Their heights as plain numbers, read here once (the lead's B3926; the print of Report 172: on the ticks
++      // of "pull in the pot" in seed 2's dearest 1,000, film, a point's height was tried against a near stack
++      // 175,542 times a draw, each try reading the stack's place through the thing itself, and those tries were
++      // 1.30 of the measures' 2.1 ms a draw). The same number compared the same way: no answer moves.
++      if (_stackYs.length < nStacks) _stackYs = new Float64Array(nStacks * 2);
++      const stackYs = _stackYs;
+       for (let si = 0; si < nStacks; si++) {
+         const s = nearStacksScratch[si]!;
+         _stackInvPool[si]!.set(s.q[0], s.q[1], s.q[2], s.q[3]).invert();
++        stackYs[si] = s.p[1];
+       }
+ 
+       // How deep the deepest point of his right arm's skin stands in the roll or a stack. `anyIn`: what a try
+@@ -1551,8 +1560,8 @@ export const makeSipRig = (
+               }
+             }
+             for (let si = 0; si < nStacks; si++) {
++              if (Math.abs(wy - stackYs[si]!) >= stackHY) continue;
+               const s = nearStacksScratch[si]!;
+-              if (Math.abs(wy - s.p[1]) >= stackHY) continue;
+               _vLocalProp.set(wx - s.p[0], wy - s.p[1], wz - s.p[2]).applyQuaternion(_stackInvPool[si]!);
+               const qx = stackHX - Math.abs(_vLocalProp.x);
+               if (qx <= 0) continue;

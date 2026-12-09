@@ -133,3 +133,30 @@ Not put here: whole trial copies of man.ts (four files, about 490 kB), which are
 - `reach_count.py` (makes `tests/zz.vincereach` and `tests/zz.donniereach`, env `SEEDS`): the off-step ticks
   the old row looked at and the ticks the share changes on; `reach_bisect.sh` the two reads on the join's
   mover bcd866e9 and its parent. `reach_restate.py`: the edit that restates the six rows.
+
+## The reach rows' guards, the heights list, and the wrist guard's tree (B4156, B4187, B4204, B4222, Dec 8, 2026)
+
+- `reach_guards.sh`: the three scratch reads of B4156 (3): Donnie's seed 2 on bfc7b3cd (8 off-step of 402,
+  first tick 23,001), and each guard of the restated rows seen failing ("expected 90 to be greater than 100";
+  "expected 0 to be greater than 0").
+- `heights.over-e766.diff` with `potab_heights.sh` and `potab_heights3.sh`: the heights as a list of plain
+  numbers over e766ee68, timed turn about on the 108 draws of "pull in the pot" (film: before 4.281, 5.549,
+  4.912 ms a draw; after 4.347, 4.182, 4.609). No saving shown; it stays out of the tree (B4187).
+- `zz.pot.test.ts` now takes an `ACT` that ends in " (cut in)". The print of "shuffle (cut in)" in the
+  window from tick 57,487 (film, seed 2, 76 draws, marks on): 4.039 ms a draw, wristGuard.apply 1.358 with
+  the body's whole tree built 54.58 times a draw.
+- `mend_wristtree.py` and `wristtree.trial.diff`: the edit that became caca693e (in the wrist guard, the
+  forearm's own tree built in place of the body's whole tree). `potab_wristtree.sh`: before and after turn
+  about. `row_wristtree.py`: the edit that wrote the row in tests/scene.sal.draw-cost.test.ts.
+- `zz.bodytree.test.ts` (env `SEED`, `TIER`, `END`, `ACT`): counts how often the body's tree is built by
+  itself in each draw of night.first, by wrapping updateMatrixWorld on the body and its parents; prints the
+  count over the night, the most in one draw with its tick, the draws with more than 16 and the first such
+  ticks. `bodytree_ab.sh` (seed 2, both trees) and `bodytree_seeds.sh` (seeds 2, 1987, 3, both trees).
+- `bones_wt.sh`: zz.bones on seeds 2, 1987, 3 and both tiers for the mended tree, set against the digests of
+  e766ee68: six of six byte for byte the same.
+- `px_wt.sh`: px_still.mjs at tick 29,356 of seed 2 on both tiers, the mended tree and then the tree with
+  wrist.ts of f2cd33c9; 0 px of 921,600 differ on rough and on film.
+- `carry_wt.sh`: the carry of f2cd33c9, caca693e, d34c91db, 4bbe573d alone to agent/sal-wrist-lay (the
+  approved check and tsc before each). `chain_wt.sh`: the night row alone, the scratch merge with the pushed
+  upper, tsc, B446's three and the Sal set on the lay tip, one at a time. `notes_wt.sh`: this folder's own
+  additions.
