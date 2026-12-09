@@ -85,7 +85,12 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   colour at a quarter with alpha kept, glareM 1.6); H1's row seen failing and H5's two seen holding on a branch of
   the shop's own, then ONE build on a scratch branch, H1 to H8 printed, ONE sheet through the clerk with a row
   shown twice, its key to the lead alone; nothing named until both readers are in. The light's flare 1.6 to 0.56
-  is withdrawn (B5338 (d)). STILL NOT MET until the trial is built, read and named.
+  is withdrawn (B5338 (d)).
+  THE TRIAL (2:17 to 2:36 PM MT, an unpushed scratch branch off agent/shop-flare-wall 1d8e54bf, where H1's row is
+  seen failing): cloth over wall 5.95 rough and 5.95 film; H2 to H7 as written in FLARE-HAZE-BARS.md, all holding,
+  H5 (b) by 0.80 and 0.88. One sheet (flare_wall_04) is with the clerk since 2:36 PM MT. STILL NOT MET ON ANY
+  NAMED COMMIT: the trial is not offered and not named until both readers are in and the lead rules. UNKNOWN: the
+  readers; the light's owner's read; the headset.
 - THE SNAP'S FRAME WOULD BE OVER budgets.rough WITH THE LENS'S DRAW IN IT (B5282 (4), B5305 (3); a forecast, the
   picture is not built). MEASURED (`node kit/notes/shop/scratch/fg/framecount.mjs 1f94f31c`, 1:07 to 1:19 PM MT,
   Dec 9; night.later, seed 1987, 1360 by 765, "eyes"; the camera bought on tick 30, snapped on tick 600; text in

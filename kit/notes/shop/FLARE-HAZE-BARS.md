@@ -133,3 +133,36 @@ ONE trial, on the two numbers, not offered. Rows for H1 (SEEN FAILING on today's
 (SEEN HOLDING on today's picture, and H4 seen failing on a scratch change of the pool's alpha so that the row is
 known to bite) before the build. Stills from the seat on both tiers, before and after, and one sheet laid by lot,
 its key to the lead alone. The headset: UNKNOWN.
+
+## THE TRIAL, BUILT ONCE AND READ (Dec 9, 2026, 2:17 to 2:36 PM MT). Not offered; named to no one.
+
+Order as ruled (B5338 (a)), which strikes the paragraph above where they differ: H1's row SEEN FAILING and H5's two
+rows SEEN HOLDING on agent/shop-flare-wall, 1d8e54bfe511dcb2d0f7139816c4b806953a929f
+(tests/shop.flarewall.browser.test.ts; 8 rows, 6 passed, the 2 failed are H1 at 1.57 and 1.58; 314.11 s). Then ONE
+build on an unpushed scratch branch off it: src/shop/flare3d.ts alone, FLARE_LOOK.glareM 3.2 to 1.6 and one number
+FLARE_LOOK.hazeShade 0.25 that multiplies the haze sheets' three colour numbers, their alpha 0.075 kept.
+
+H4, H6, H7 and H8's counts are a TOOL'S reads, not rows: scratch/fg/farwall2e.mjs, `before` on 1d8e54bf and `after`
+on the trial, each tier (texts scratch/fg/farwall2e.before.txt and farwall2e.after.txt). H4 and H6 hold the trial
+against px kept from before; a row cannot hold them without the px of before beside it. H1 and H5 are rows and
+read the same numbers as the tool.
+
+MEASURED, rough (film):
+- H1 cloth over wall 5.95 (5.95) against 4: MET. Wall +8.01 (+8.12), cloth +47.61 (+48.29), 4,696 (4,689) cloth px.
+- H2 ceiling +9.50 (+9.45); before +22.35 (+22.31).
+- H3 rows (b) and (d) of tests/shop.flareglow.browser.test.ts passed on the trial with no word of the file changed
+  ((b) greatest step 3.7 against 12; (d) 65.5 against at least 12). Row (c), the light's, fails as before: 2,836 of
+  4,696, 0.604 against 0.35 (the tool's ring: 2,629 rough and 2,834 film; before 2,673 and 2,881).
+- H4 0 px (0 px) of 1,040,400 differ with the haze and the glare left out of both.
+- H5 (a) 5,819 (5,899) px against 5,539 (5,603). (b) +34.17 (+34.43) against +33.37 (+33.55): holds by 0.80 (0.88).
+- H6 0 px (0 px) at tick 60; 0 px (0 px) with the lamp out and no flare, tick 600.
+- H7 the haze moves 579,604 (576,707) px of 1,040,400, 0.557 (0.554), against 520,200. In the far wall's box 22,672
+  (23,011) of 28,341, the wall's mean 1.56 (1.50) under the same with the haze out. Film is 99 px over the forecast.
+- H8 85 draws and 179,488 triangles in the still's 1 render (4,769 and 27,445,826 over film's 16), as before to the
+  unit; 51 pieces, 1 glare shape. The shop's group on the trial: see NOT-MET.md.
+- SAID: the trial moves 959,335 (962,520) px of the frame by 2 levels or more from before.
+
+THE SHEET: sheets/shop_wire_builder/flare_wall_04.png on branch sheets/shop_wire_builder at
+2f04e16bc5db8c96e06b4aa87d183e41db007d40, sha256 3b0b3c8cf802f1c7522aafc57b10ac66a79a0ab3f37db2a92f42d3a732a9d4ee;
+three groups of two whole frames, one tier shown twice, by lot. To the clerk at 2:36 PM MT. The key is in no repo.
+The readers: NOT IN. The look: judged by no one. The headset: UNKNOWN.
