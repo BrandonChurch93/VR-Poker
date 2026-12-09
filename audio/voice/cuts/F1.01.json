@@ -73,5 +73,72 @@
   "times": "seconds from the start of this file, to 10 ms: where the pulse starts, where it is loudest (peak), where it ends",
   "level": "the pulse's loudest evened slice, RMS, in dB against full scale, read on the cut before the ship's level (the shipped file is lower by the ship's gain, the same for every pulse); underLoudest is how far that is under the loudest pulse of this file, and holds at any gain",
   "note": "MEASURED from the cut. The row has no word, so this is what a face can wear (the lead's mail B511, Dec 5, 2026). Whether each pulse is heard as a beat of the laugh is UNKNOWN: nobody has heard it."
+ },
+ "wordTimes": [],
+ "timing": {
+  "passed": true,
+  "state": "no words",
+  "by": "nothing to time",
+  "why": "the row has no spoken word",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": null,
+  "cut": "a2d556ea2bab5fa9",
+  "sound": {
+   "from": 0.03,
+   "to": 1.1
+  },
+  "firstWordAfterSound": null
+ },
+ "bursts": [
+  [
+   0.16,
+   0.96
+  ]
+ ],
+ "level30": [
+  -54.5,
+  -47,
+  -41.4,
+  -38.6,
+  -32.2,
+  -11.6,
+  -11.2,
+  -12.4,
+  -19.1,
+  -38.3,
+  -47.3,
+  -45.7,
+  -20.1,
+  -16.7,
+  -19.3,
+  -26.5,
+  -39.4,
+  -52.4,
+  -50.3,
+  -26.9,
+  -22.5,
+  -23.9,
+  -24.7,
+  -27.2,
+  -28.7,
+  -30.9,
+  -32.2,
+  -30.8,
+  -33,
+  -38.6,
+  -41.8,
+  -44.5,
+  -48.4,
+  -52.6,
+  -53.5,
+  -61.3,
+  -68.3
+ ],
+ "faceFieldsBy": {
+  "rule": "the lead's mails B612 (5) and B622 (5), Dec 5, 2026",
+  "bursts": "[start, end] in seconds from the file's start; slices of 10 ms within 25 dB of the loudest slice, each slice by its mean level, dips under 0.15 s joined: the stop-start check's own count",
+  "level30": "number i is the mean level (RMS, dB against full scale) of the cut from i/30 s to (i+1)/30 s; pure silence reads -100",
+  "of": "the cut under audio/voice/cuts/, before the game's own gain for the row. MEASURED; UNKNOWN how it sounds"
  }
 }
