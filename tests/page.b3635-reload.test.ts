@@ -105,8 +105,11 @@
 //   4:56 PM   film 60.94 s  rough 4.79 s   row file from 45a9c125 with B4225's lines below already in the head
 //             and these two lines not yet (comments only), the same built folder; the file alone, 1 failed |
 //             1 passed (2), 169.39 s, ended 4:56:58 PM
-//   So film reads 60.94 to 68.92 s in eleven reads, over 60 s in every one; rough reads 3.57 to 5.95 s in
-//   fifteen, on both sides of 5 s. (Before 3:45 PM this line said 63.31 to 68.92 s in nine and thirteen.)
+//   5:39 PM   film 62.94 s  rough 4.45 s   row file as in the B4241 (1) commit over d19649db (the close moved
+//             into the rough case's finally) with these two lines not yet in the head (comments only), the
+//             same built folder; the file alone, 1 failed | 1 passed (2), 170.19 s, ended 5:39:28 PM
+//   So film reads 60.94 to 68.92 s in twelve reads, over 60 s in every one; rough reads 3.57 to 5.95 s in
+//   sixteen, on both sides of 5 s. (Before 3:45 PM this line said 63.31 to 68.92 s in nine and thirteen.)
 // EVERY READ OF THIS FILE ON A CLOUD MACHINE WITH A TESLA T4 CARD (MEASURED; one job each; the launcher outside
 // the repo as said above; drawer "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)" unless said):
 //   12:00 PM  three runs, 2 failed (2) each: the launcher's own --enable-features line, no WebGL2, not drawn
@@ -199,9 +202,21 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
     await launched.page.close();
   }, 240_000);
 
-  afterAll(async () => {
+  // B4241 (1), a TEST change, the same as tests/page.contextlost's (fc4f7f78) and tests/page.soundlist's
+  // (d3731cbf): the browser and the server are closed inside the last case's own body and its own limit when the
+  // file is read whole; this hook then has nothing left to close. No limit is changed. Why: files of this shape
+  // fell on "Hook timed out in 10000ms" in whole reads of the page group (Dec 8, 2026, the third reader's,
+  // STATED by the lead); this file has not been seen to fall that way. A read that leaves the last case out
+  // still closes here, under the hook's own limit.
+  let closed = false;
+  const closeAll = async () => {
+    if (closed) return;
+    closed = true;
     await browser?.close();
     if (server) await new Promise<void>((r) => server.close(() => r()));
+  };
+  afterAll(async () => {
+    await closeAll();
   });
 
   const read = async (tier: string) => {
@@ -239,6 +254,12 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
   }, 600_000);
 
   it("rough: the reload of a seated page is committed within 5 s (at the bar on the builder's machine under software drawing, reads on both sides of 5 s; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)", async () => {
-    expect(await read("rough")).toBeLessThanOrEqual(BAR_S);
+    try {
+      expect(await read("rough")).toBeLessThanOrEqual(BAR_S);
+    } finally {
+      // The last case: the close is inside this body and this case's limit (B4241 (1)); the
+      // seconds read are taken before it.
+      await closeAll();
+    }
   }, 600_000);
 });
