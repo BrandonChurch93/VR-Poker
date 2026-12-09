@@ -354,3 +354,45 @@ men.salholdstands 3 passed, 306.21 s; men.salglassbetween 3 passed, 375.99 s. `b
 onto the upper's e46260a8: tsc 0; 5, 12 and 6 passed in 85.70, 93.17 and 69.88 s.
 A merge of the long branch itself (not the lay) onto 597ff2d5 conflicts in man.ts's import lines; nothing was run
 on it.
+
+## The fold's left arm in his standing glass (the lead's B4694, B4731, B4757), Dec 8 and 9, 2026
+
+The row is fc77bcca (tests/scene.sal.transitions: sal.action.fold.2 and sal.action.fold.3, steps 0 to 11, both
+tiers, the hand's mesh 10 mm from the glass's wall and the forearm's skin no deeper than 0.1 mm); red on a value,
+"expected [ …(22) ] to deeply equal []". No mend of it is committed; what follows is scratch.
+
+`deep_hook.py` (sip.ts: a switch that turns the standing glass's guard off, and the deepest point of his left arm's
+skin handed out) with `guard_hook.py`; `zz.foldlast.test.ts` (the fold's steps 8 to 11 drawn alone, guard on and
+off); `zz.foldstrip.test.ts` and `compose_strip.py` (stills from the seat and the sheet of them; the sheet is
+c0322332 on sheets/sal-wrist, not here).
+
+`mend_foldlift.py` lays the scratch in man.ts alone (STAGE=trial with switches for the search, STAGE=mend as it
+would be committed; FIRST the table's first step; LIFTS metres): his left arm's three turns of the two clips from a
+table made once at seating, each step's wrist lifted straight up. `zz.folddbg.test.ts` is a debug of the first
+table: his left arm's three bones on steps 7 to 11 with the table off, with a table of zeros, and posed again. `zz.foldlift.test.ts` (B4731): the least
+lift by the row's bars. MEASURED: steps 8 to 11, rough 60.13 / 35.25 / 39.88 / 41.81 mm, film 62.31 / 46.25 /
+42.25 / 45.31 mm; the table 62.5 / 46.5 / 42.5 / 45.5.
+
+`zz.foldrise.test.ts` (B4757 (1) and (2)): the table begun on step 5. MEASURED with the table baked (FINAL=1),
+steps 5 to 11: 19.0 / 31.5 / 41.5 / 63.0 / 46.5 / 48.0 / 50.5 mm. The row's numbers: 0 missed on both tiers. The
+guard's calls that moved his arm on steps 0 to 11: variant 0: 0; variants 1 and 2: 1 each on step 8, both tiers
+(1.5 mm in, moved 3.0 mm); added room found for step 10 (5.5 mm) and step 11 (5.0 mm), not for step 8 within 6 mm.
+His wrist's step, drawn against the file's, variants 1 and 2: step 5 15.7 / 0.3; step 6 15.5 / 0.3; step 7 15.2 /
+0.4; step 8 150.1 / 134.2; step 9 100.6 / 110.6; step 10 42.0 / 42.3; step 11 16.6 / 16.0 mm (over 15 mm longer on
+steps 5, 6 and 8, by 0.4, 0.2 and 0.9). The wrist above the file's on steps 5, 6, 7: 12.4 / 25.0 / 37.6 mm; 3.3 /
+6.8 / 10.3 px from the seat. The table's making at the join: 2.021 ms rough, 1.670 ms film (one reading each).
+The glass: the three folds as the clips have them clear by the row's two bars with glass.Sal 57 mm from its place,
+by x 44.9 mm and z 35.2 mm.
+
+`zz.foldright.test.ts`: his right arm, the table on and off. The first whole Sal set on the scratch failed
+tests/scene.sal.plainchange row 7 twice (his right wrist 115.5 mm on the idle's step 0 after fold variants 1 and
+2): in a mix's base pose the wrists' guard ran after the table had laid his left arm. With the guard called before
+the lay: 3.0 mm, and his right arm's lines on and off the same. `set_rise.sh`: the whole Sal set on fc77bcca plus
+the scratch (STAGE=mend), not a proof (the tree is dirty). MEASURED: 61 files, 314 passed, 3 expected fail, 726.97
+s; scene.sal.body-wholestep 27 passed. With `stage_hook.py` and `zz.sipstart.test.ts` (CALLS=1
+CASES=fold:1:1,fold:2:1 LAST=9): the sip's steps 6 and 7 out of a young idle 72.3 and 79.0 mm (today 67.7 and
+80.5); no call on the sip's base pose.
+
+`gen_strip3.py` makes `zz.foldstrip3.test.ts` from zz.foldstrip (three ways by env PLAN: today, least, rise; steps
+4 to 11); `strip3_film.sh` draws film in six runs of four stills (the tool's own limit is 10 minutes);
+`compose_strip3.py` makes the sheet (0a74d544 on sheets/sal-wrist, not here).
