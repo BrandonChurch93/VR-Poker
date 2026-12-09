@@ -23,7 +23,7 @@ BARS. No bar is moved after this file's commit. Film first, then rough; one draw
   AND on rough (left, right and mean each printed; the mean is the bar).
 - (P) the lower row's px on film, laugh, 13.3 degrees, by `pipeline/mouth/trials/b4918/finds.py`: no fewer than the refit's 2,698.
 - (L) the crowns' lean never greater: `lean.vt82_vt84.txt`, each lower tooth's slope by make_piece.py's own lower_slope, no tooth's greater than under
-  the refit's list. MEASURED from the two lists before the fit: central 0.0680 to 0.0340, lateral 0.1099 to 0.0785, the other four the same. MET.
+  the refit's list. MEASURED from the two lists before the fit: central 0.0681 to 0.0340, lateral 0.1098 to 0.0784, the other four the same. MET.
 - (R) every standing row of the piece as it reads on the refit: the fit's two reports, field by field against the refit's
   (`pipeline/mouth/trials/b4932/vince.VT82n.{film,rough}.report.json`); every field that differs is printed; a field other than the trial's own
   (the piece's lower row's places, hashes, sizes, the recipe's name) that differs is NOT MET by name. Triangles: film 6,000 or fewer, rough 900 or
