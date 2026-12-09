@@ -1,0 +1,40 @@
+# Cuts of the rest rule's stills that hold no head (B1181), before on the left, after on the right,
+# a 16 px band of grey (128,128,128) between; no label drawn. JPEG q90 by PIL from the page's PNG.
+# python3 /home/user/probes/restcuts.py
+import json, hashlib, os
+from PIL import Image
+S='/home/user/stills/b4695rest'; O='/home/user/stills/b4719cuts'
+def sha(p): return hashlib.sha256(open(p,'rb').read()).hexdigest()
+def loglines(p):
+    d={}
+    for l in open(p):
+        for k in ('HEAD','COMMAND','START','END'):
+            if l.startswith(k+' '): d[k]=l.strip()[len(k)+1:]
+        if 'drawn in' in l: d['drawn']=l.strip()
+    return d
+# name, source stem, tier, box (left, top, right, bottom) in px of the 2720x1530 still, scale
+CUTS=[
+ ('b4719.start.film.left',        'start','film',(600,524,1216,1090),1),
+ ('b4719.start.film.right',       'start','film',(1784,500,2120,1040),1),
+ ('b4719.start.film.yourpiles.3x','start','film',(700,770,1180,1070),3),
+ ('b4719.pot13710.film',          'pot','film',(660,560,2000,940),1),
+ ('b4719.pot13710.rough',         'pot','rough',(660,560,2000,940),1),
+ ('b4719.you14880.film',          'you','film',(1080,450,1530,940),1),
+ ('b4719.you14880.rough',         'you','rough',(1080,450,1530,940),1),
+]
+for name,stem,tier,box,k in CUTS:
+    parts=[]; rec={'what':name,'order':'left half: before (26d2d379); right half: after (e6da307c, the tree of e8ffef40); a 16 px grey band between','box_px_of_the_2720x1530_still':{'left':box[0],'top':box[1],'right':box[2],'bottom':box[3]},'scale':'%d times%s'%(k,'' if k==1 else ' (PIL LANCZOS)'),'jpeg':'quality 90, PIL, from the page PNG','label_drawn':'none','whole_stills':'kept on the second builder\'s machine, not pushed (each holds a head, B1181)','NOT_CHECKED':'by the first builder','Headset':'UNKNOWN'}
+    for side in ('before','after'):
+        p='%s/%s.%s.%s.png'%(S,side,stem,tier)
+        im=Image.open(p).convert('RGB'); assert im.size==(2720,1530)
+        c=im.crop(box)
+        if k!=1: c=c.resize((c.width*k,c.height*k),Image.LANCZOS)
+        parts.append(c)
+        tk='%s/%s.%s.take.json'%(S,side,stem)
+        rec[side]={'still_png_sha256':sha(p),'still_png_bytes':os.path.getsize(p),'take_sha256':sha(tk),'take_bytes':os.path.getsize(tk),'tier':tier,**loglines('%s/%s.%s.%s.log'%(S,side,stem,tier))}
+    w=parts[0].width*2+16; h=parts[0].height
+    out=Image.new('RGB',(w,h),(128,128,128)); out.paste(parts[0],(0,0)); out.paste(parts[1],(parts[0].width+16,0))
+    f='%s/%s.before-after.jpg'%(O,name); out.save(f,quality=90)
+    rec['file']={'name':os.path.basename(f),'px':[w,h],'bytes':os.path.getsize(f),'sha256':sha(f)}
+    json.dump(rec,open(f+'.record.json','w'),indent=1)
+    print(os.path.basename(f),w,h,os.path.getsize(f),sha(f))

@@ -1,0 +1,49 @@
+{
+ "what": "b4719.start.film.right",
+ "order": "left half: before (26d2d379); right half: after (e6da307c, the tree of e8ffef40); a 16 px grey band between",
+ "box_px_of_the_2720x1530_still": {
+  "left": 1784,
+  "top": 500,
+  "right": 2120,
+  "bottom": 1040
+ },
+ "scale": "1 times",
+ "jpeg": "quality 90, PIL, from the page PNG",
+ "label_drawn": "none",
+ "whole_stills": "kept on the second builder's machine, not pushed (each holds a head, B1181)",
+ "NOT_CHECKED": "by the first builder",
+ "Headset": "UNKNOWN",
+ "before": {
+  "still_png_sha256": "8a8b874245482d5db971e247effc0a59ee7962bdeecccc4ff943451c9fa888c2",
+  "still_png_bytes": 6561165,
+  "take_sha256": "8b6dba65c261f99a1c6c99a013f8fcb0b50046b96b5ed38b28f641dedf6e2b61",
+  "take_bytes": 50106,
+  "tier": "film",
+  "HEAD": "26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes: 0",
+  "COMMAND": "VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.mjs --take /home/user/stills/b4695rest/before.start.take.json --tier film --format seatStill --out /home/user/stills/b4695rest/before.start.film.png",
+  "START": "11:50:49 PM load 3.02 3.18 2.90 2/167 30705 free 4672 MB",
+  "drawn": "frame 0 of 1 of the take /home/user/stills/b4695rest/before.start.take.json (sha256 8b6dba65c261, start tick 1), tier film, 2720x1530, loaded in 7.3 s, drawn in 194.01 s -> /home/user/stills/b4695rest/before.start.film.png",
+  "END": "11:54:11 PM load 3.98 3.52 3.09 1/167 31305 free 4650 MB"
+ },
+ "after": {
+  "still_png_sha256": "f2da750456a744cbd3e05efb8a0dae3cbb5e0aa2aee49914c1551c74bfea5a38",
+  "still_png_bytes": 6572386,
+  "take_sha256": "8a83f7bbddc02977cd97efeb659d3188e1f434863cec8074b6cff85e949a074f",
+  "take_bytes": 50249,
+  "tier": "film",
+  "HEAD": "e6da307c8fa827a5d2f40472fbaa626ce8b0fc2d changes: 0",
+  "COMMAND": "VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.mjs --take /home/user/stills/b4695rest/after.start.take.json --tier film --format seatStill --out /home/user/stills/b4695rest/after.start.film.png",
+  "START": "11:47:10 PM load 1.55 2.86 2.73 2/166 29811 free 4660 MB",
+  "drawn": "frame 0 of 1 of the take /home/user/stills/b4695rest/after.start.take.json (sha256 8a83f7bbddc0, start tick 1), tier film, 2720x1530, loaded in 7.1 s, drawn in 192.10 s -> /home/user/stills/b4695rest/after.start.film.png",
+  "END": "11:50:30 PM load 4.00 3.36 2.95 1/166 30359 free 4651 MB"
+ },
+ "file": {
+  "name": "b4719.start.film.right.before-after.jpg",
+  "px": [
+   688,
+   540
+  ],
+  "bytes": 77122,
+  "sha256": "47d3c8cd76f9d73e95dd1cd77a099cdea979970a379e85931af890ec186acc82"
+ }
+}
