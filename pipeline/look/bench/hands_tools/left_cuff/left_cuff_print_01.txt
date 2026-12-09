@@ -1,0 +1,46 @@
+THE LEFT CUFF'S WEAVE: A PRINT, NO BUILD (B5225 (4)). Chain's tip 93ed14fd, seed 1987, frame 833, eyes, 2720 x 1530.
+Made by cuff_px.mjs (the page's own draw, the camera taken from the draw itself; the first of the film's 16 draws)
+and read.py (this text below the line). At 1360 x 765 every px number here is half.
+Faces: the cloth's faces that face the eye and lie on the screen; nothing is taken off for what lies in front of them.
+The cuff's band is the picture's rows v 0.03 to 0.17; its width along the arm is said over v 0.008 to 0.192.
+The rough tier's file holds the band's faces twice (picture area 0.284 against the film's 0.142): its px sums are
+doubled, its medians are not touched. Why it holds them twice is not read here.
+The copies (the readers of m442, their own hand lines): the cuff's lines 4.7 to 4.9 px apart, 0.029 to 0.033 of the
+cuff's width from its hand-side edge to its body-side edge.
+---------------------------------------------------------------------------------------------------------------
+film right cuff: 540 faces face the eye of 1120, 13902 px of screen, 523 mm from the eye
+   rib distance on the screen px: median 3.25 (tenth 1.92, ninth tenth 3.72); share of the screen under 2 px: 0.11; rib distance on the cloth 1.50 mm
+   a texel on the screen px: 0.62 by 0.45; the cloth's mm per texel: 0.270 by 0.252
+   the face's normal off the line to the eye, degrees: median 38.9 (tenth 29.3, ninth tenth 64.7)
+   the band's width on the screen along the arm px: median 102.0; rib distance as a share of it: 0.032
+film right sleeve near: 795 faces face the eye of 2576, 71776 px of screen, 489 mm from the eye
+   rib distance on the screen px: median 3.94 (tenth 2.12, ninth tenth 4.97); share of the screen under 2 px: 0.08; rib distance on the cloth 1.60 mm
+   a texel on the screen px: 0.84 by 0.63; the cloth's mm per texel: 0.291 by 0.268
+   the face's normal off the line to the eye, degrees: median 33.1 (tenth 11.0, ninth tenth 63.0)
+film left cuff: 490 faces face the eye of 1120, 2585 px of screen, 813 mm from the eye
+   rib distance on the screen px: median 1.17 (tenth 0.53, ninth tenth 1.49); share of the screen under 2 px: 1.00; rib distance on the cloth 1.58 mm
+   a texel on the screen px: 0.37 by 0.14; the cloth's mm per texel: 0.290 by 0.252
+   the face's normal off the line to the eye, degrees: median 66.6 (tenth 60.8, ninth tenth 76.9)
+   the band's width on the screen along the arm px: median 34.9; rib distance as a share of it: 0.034
+film left sleeve near: 1170 faces face the eye of 2576, 52953 px of screen, 678 mm from the eye
+   rib distance on the screen px: median 2.85 (tenth 1.34, ninth tenth 4.14); share of the screen under 2 px: 0.25; rib distance on the cloth 1.73 mm
+   a texel on the screen px: 0.68 by 0.36; the cloth's mm per texel: 0.321 by 0.290
+   the face's normal off the line to the eye, degrees: median 52.4 (tenth 31.3, ninth tenth 73.6)
+rough right cuff: 262 faces face the eye of 560, 28346 px of screen, 523 mm from the eye
+   rib distance on the screen px: median 3.15 (tenth 1.85, ninth tenth 3.75); share of the screen under 2 px: 0.12; rib distance on the cloth 1.48 mm
+   a texel on the screen px: 1.22 by 0.89; the cloth's mm per texel: 0.548 by 0.497
+   the face's normal off the line to the eye, degrees: median 41.2 (tenth 27.6, ninth tenth 63.4)
+   the band's width on the screen along the arm px: median 102.8; rib distance as a share of it: 0.031
+rough right sleeve near: 372 faces face the eye of 840, 143053 px of screen, 489 mm from the eye
+   rib distance on the screen px: median 3.89 (tenth 2.14, ninth tenth 4.95); share of the screen under 2 px: 0.09; rib distance on the cloth 1.59 mm
+   a texel on the screen px: 1.67 by 1.25; the cloth's mm per texel: 0.576 by 0.534
+   the face's normal off the line to the eye, degrees: median 33.2 (tenth 10.7, ninth tenth 62.3)
+rough left cuff: 244 faces face the eye of 560, 5339 px of screen, 814 mm from the eye
+   rib distance on the screen px: median 1.19 (tenth 0.56, ninth tenth 1.52); share of the screen under 2 px: 1.00; rib distance on the cloth 1.59 mm
+   a texel on the screen px: 0.73 by 0.28; the cloth's mm per texel: 0.587 by 0.511
+   the face's normal off the line to the eye, degrees: median 66.2 (tenth 60.7, ninth tenth 76.6)
+   the band's width on the screen along the arm px: median 35.2; rib distance as a share of it: 0.034
+rough left sleeve near: 378 faces face the eye of 840, 123028 px of screen, 728 mm from the eye
+   rib distance on the screen px: median 3.70 (tenth 1.51, ninth tenth 4.25); share of the screen under 2 px: 0.17; rib distance on the cloth 1.71 mm
+   a texel on the screen px: 1.33 by 0.91; the cloth's mm per texel: 0.629 by 0.580
+   the face's normal off the line to the eye, degrees: median 47.4 (tenth 41.4, ninth tenth 69.8)
