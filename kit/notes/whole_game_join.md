@@ -4899,3 +4899,9 @@ All MEASURED here unless marked.
 - OFF THE LIST, STATED by the back reader on Z20 82fdd8db: tests/scene.sal.laugh-line-at-start 1 failed of 3 (Vince's laugh of tick 19,696 begins with F1.17, the row asks D2.r04); green on f7658b81 by his read. My reads of the file on the top, 597ff2d5, 6125c83f, a7d83cd5, 10e7613e wait in IN50.
 - RUNNING (IN49): tests/page. browser on 7f344724 on its own build; then darts, iris, body-wholestep. IN50 after it: on e7cf5b89 the pitch-ease file, laugh-line-at-start, the three; the four hunt reads; a build on 0c9c5c51 with tests/page. unit; a build on the top again.
 - The tip stays at 0c9c5c51. Mails to the lead through (1627).
+
+### 2:46 AM MT, Dec 9 (clock read 2:46:27 AM before this was written)
+- RUNNING since 2:23 AM: tests/page. browser, whole, on 7f344724 on the build of its own commit. Ended so far, from the run's own lines: tests/page.b3635-reload 4 rows, 2 failed (film and rough, both named), 501 s; tests/page.opaquesort 5 of 5, 529 s. The rest NOT READ yet.
+- STATED by the third reader (2:30 AM) on 963743b6, browser whole, 10 files of 78 ended: 11 failed rows, every one on my list of 2:05 AM; named but green there: b3635-reload rough (4.87 s), shop.flareglow 4 of 4, scene.sal.eyewhite-film 1 of 1.
+- STATED by the back reader: END of Z20 82fdd8db (tests/scene.sal. whole 78 files, 412 rows, 6 failed: laugh-line-at-start off the list; lip-rim film, rough-lid-dots two, b707 befores, b2518 brow named); tests/scene.sal.body-wholestep 27 of 27 on 82fdd8db though the wrist's mend 48e751aa does not lie under it (the night of seed 3 reads otherwise there than on f7658b81; which link moved it UNKNOWN, he hunts nothing); END of Z21 d5f944bb (no failed row); on Z22 6b0aa7fa a worker ended by itself in tests/scene.sal.draw-cost (4 rows not read; he reads the file again alone).
+- The tip stays at 0c9c5c51. Mails to the lead through (1627). No link laid since e7cf5b89.
