@@ -15,7 +15,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { oneWordTwice, wordsSpoken, B559 } from "./halves.mjs";
 import { REST9 } from "./lib/rest.mjs";
-import { noWordReasons, MEASURED_AGAIN, burstsOf } from "./lib/noword.mjs";
+import { noWordReasons, MEASURED_AGAIN, burstsOf, BREATH9, pitchedShare, pitchedWords, outOnTheLeadsWord } from "./lib/noword.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const f3 = (x) => Number(x).toFixed(3);
@@ -200,6 +200,38 @@ export function heldOutUnits(base = root) {
     return { unit: u.unit, rows, by: u.by, record: recordFile, takes };
   });
 }
+/**
+ * The rows the lead took out of the game's list by name (the lead's mail B4697 (3), Dec 8, 2026: "The take's file
+ * stays in the tree, on the listen-first list for Brandon."), each with the measure of its cut. `samples`: a
+ * cut's file to { samples, rate } or null.
+ */
+export function outRows(base = root, samples = samplesOf) {
+  const rows = outOnTheLeadsWord((f) => (fs.existsSync(path.join(base, f)) ? fs.readFileSync(path.join(base, f), "utf8") : null));
+  if (!rows.length) return [];
+  const lines = new Map(JSON.parse(fs.readFileSync(path.join(base, "script/lines.json"), "utf8")).map((l) => [l.id, l]));
+  const items = JSON.parse(fs.readFileSync(path.join(base, "public/audio/manifest.json"), "utf8")).items ?? {};
+  return rows.map((r) => {
+    const cut = `audio/voice/cuts/${r.id}.wav`;
+    const s = fs.existsSync(path.join(base, cut)) ? samples(path.join(base, cut)) : null;
+    return { id: r.id, speaker: lines.get(r.id)?.speaker ?? "", script: lines.get(r.id)?.text ?? "", take: r.take, by: r.by, why: r.why, cut, cutOnDisk: s !== null, inTheList: items[r.id] !== undefined, ear: r.ear ?? null, earOnDisk: r.ear ? fs.existsSync(path.join(base, r.ear)) : false, measure: s ? pitchedShare(s.mono ?? s.samples, s.rate) : null };
+  });
+}
+/** The lines of the report for the rows out of the list on the lead's word. Never says how a row sounds. */
+export const outLines = (rows) =>
+  !rows.length
+    ? []
+    : [
+        "## Out of the game's list on the lead's word: NOT MET by name, the cut kept for Brandon's ear",
+        "",
+        `Rows whose kept take the lead took out of the game's list by name (\`${BREATH9.out}\`). The cut and every take stay in the tree; the game treats the row as a stand-in. No level, speed or pitch was changed and no call is made for them without the lead's word. How each sounds is UNKNOWN until Brandon has heard it.`,
+        "",
+        ...rows.flatMap((r) => [
+          `- \`${r.id}\` ${r.speaker}, the script "${r.script}"; the cut kept \`${r.cut}\`${r.cutOnDisk ? "" : " (NOT ON DISK)"}, of the take \`${r.take}\`; ${r.inTheList ? "IN THE GAME'S LIST" : "not in the game's list"}; ${r.by}`,
+          `    - ${r.why}${r.measure ? `: ${pitchedWords(r.measure)}` : ""}`,
+          ...(r.ear ? [`    - for his ear: \`${r.ear}\`${r.earOnDisk ? "" : " (NOT ON DISK)"}`] : []),
+        ]),
+        "",
+      ];
 /** The lines of the report for the units held out for their words. */
 export const heldOutLines = (units) =>
   !units.length
@@ -272,6 +304,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const { rows, withFile, also } = listenFirstJob3();
   const notMet = notMetUnits();
   const heldOut = heldOutUnits();
+  const out9 = outRows();
   // The reading of each wordless start that is asked about first: from the cut's own samples and its record.
   const readings = {};
   for (const a of ASK_FIRST.rows.filter((x) => x.wordlessStart)) {
@@ -304,11 +337,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     ...(also.length ? ["## Named by the lead, not of Job 3", "", `Rows made before Job 3 that the lead put on this list by name (\`${ALSO}\`).`, "", ...also.flatMap((r) => [`- \`${r.id}\` ${r.speaker}, "${r.spoken}" (${r.files.map((f) => `\`${f}\``).join(", ")}); ${r.by}`, ...r.reasons.map((w) => `    - ${w}`)]), ""] : []),
     ...notMetLines(notMet),
     ...heldOutLines(heldOut),
+    ...outLines(out9),
   ].join("\n");
   if (process.argv.includes("--write")) {
     const dir = path.join(root, "pipeline/sound/reports");
     fs.writeFileSync(path.join(dir, "listen-first-job3.md"), out);
-    fs.writeFileSync(path.join(dir, "listen-first-job3.json"), JSON.stringify({ rows: rows.length, withFile, first: ASK_FIRST.rows.filter((a) => rows.some((r) => r.id === a.id) && (!a.wordlessStart || readings[a.id])).map((a) => (readings[a.id] ? { ...a, reading: readings[a.id] } : a)), list: rows, also, notMet, heldOut }, null, 2) + "\n");
+    fs.writeFileSync(path.join(dir, "listen-first-job3.json"), JSON.stringify({ rows: rows.length, withFile, first: ASK_FIRST.rows.filter((a) => rows.some((r) => r.id === a.id) && (!a.wordlessStart || readings[a.id])).map((a) => (readings[a.id] ? { ...a, reading: readings[a.id] } : a)), list: rows, also, notMet, heldOut, ...(out9.length ? { outOnTheLeadsWord: out9 } : {}) }, null, 2) + "\n");
     console.log(`Wrote pipeline/sound/reports/listen-first-job3.md and .json: ${rows.length} of ${withFile} rows${also.length ? `, and ${also.length} named by the lead that are not of Job 3` : ""}${notMet.length ? `, and ${notMet.length} units not met after the take again` : ""}${heldOut.length ? `, and ${heldOut.length} held out for their words` : ""}.`);
   } else console.log(out);
 }

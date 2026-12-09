@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { NOWORD9, STOPSTART9, NAMED_AND_STANDS, MEASURED_AGAIN, FACE_FIELDS, SCENE_NOWORD9, sceneKeep, faceFields, nearTheLines, stopStartOf, noWordReasons, burstsOf, burstsLine, burstsWords, BURSTS_BESIDE, firstFaults, aloneFaults, withFirst, isNoWord, HUM9, humNotes, humFaults, humLine } from "../pipeline/sound/lib/noword.mjs";
+import { NOWORD9, STOPSTART9, NAMED_AND_STANDS, MEASURED_AGAIN, FACE_FIELDS, SCENE_NOWORD9, sceneKeep, faceFields, nearTheLines, stopStartOf, noWordReasons, burstsOf, burstsLine, burstsWords, BURSTS_BESIDE, firstFaults, aloneFaults, withFirst, isNoWord, HUM9, humNotes, humFaults, humLine, BREATH9, pitchedShare, pitchedWords, scriptCallsABreath, outOnTheLeadsWord } from "../pipeline/sound/lib/noword.mjs";
 // @ts-expect-error a plain module with no types
 import { restUnits, restWalk, rest9Guard, REST9 } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
@@ -532,7 +532,12 @@ describe("the record beside each shipped voice file (the lead's mail B915 (2), D
   });
 
   it("every row with no word that has a cut carries bursts and level30 in the record of each set", () => {
-    const ids = wordlessIds() as string[];
+    // A row the lead took out of the list by name keeps its cut and has no file in a set (the lead's mail B4697 (3),
+    // Dec 8, 2026; pipeline/sound/rest/out-on-the-leads-word.json): no record is owed for it, as for any row with no
+    // voice file. Seen red first with "ENOENT: no such file or directory, open '.../public/audio/opus/voice/F1.17.json'".
+    // Only a row named there and not in the list is left out of this read.
+    const out = (outOnTheLeadsWord((f: string) => (existsSync(join(root, f)) ? readFileSync(join(root, f), "utf8") : null)) as { id: string }[]).map((r) => r.id).filter((id) => m.items[id] === undefined);
+    const ids = (wordlessIds() as string[]).filter((id) => !out.includes(id));
     expect(ids.length).toBeGreaterThanOrEqual(15);
     for (const id of ids) for (const [set] of sets) {
       const r = JSON.parse(readFileSync(join(root, `public/audio/${set}/voice/${id}.json`), "utf8")) as { bursts: number[][]; level30: number[]; seconds: number };
@@ -633,5 +638,74 @@ describe("the hums, a kind of their own (B4173 (5))", () => {
     expect(hums[1].seconds).toBe([...shuffles].sort((x, y) => x - y)[1]);
     expect(hums[1].secondsBy).toContain("B4214 (B)");
     expect(hums[1].secondsBy).toContain("sal.action.shuffle.1");
+  });
+});
+
+// The lead's mail B4697 (3), Dec 8, 2026, 11:04 PM MT: "no pooled row of Vince that the script calls a breath reads
+// over 5 pitched frames in 100". The measure and the list of rows he took out of the game's list by name.
+describe("a row the script calls a breath, by the pitch tool's own frames (the lead's B4697 (3))", () => {
+  const seconds = 0.8;
+  /** A voice-like tone: a pitch and two overtones, faded in and out. */
+  const tone = (hz: number) => {
+    const mono = new Float32Array(Math.round(seconds * rate));
+    for (let i = 0; i < mono.length; i++) {
+      const ph = (2 * Math.PI * hz * i) / rate;
+      mono[i] = 0.3 * Math.min(1, i / 1440, (mono.length - i) / 1440) * (Math.sin(ph) + 0.5 * Math.sin(2 * ph) + 0.3 * Math.sin(3 * ph));
+    }
+    return mono;
+  };
+  /** Noise with no pitch, the same on every run (a seeded generator). */
+  const noise = () => {
+    const mono = new Float32Array(Math.round(seconds * rate));
+    let s = 1987;
+    for (let i = 0; i < mono.length; i++) {
+      s = (Math.imul(s, 1664525) + 1013904223) | 0;
+      mono[i] = 0.3 * Math.min(1, i / 1440, (mono.length - i) / 1440) * (s / 2 ** 31);
+    }
+    return mono;
+  };
+  it("a tone reads over the bar, noise with no pitch reads under it, and silence reads no frame that sounds", () => {
+    const pitched = pitchedShare(tone(110), rate);
+    expect(pitched.sounding).toBeGreaterThan(100);
+    expect(pitched.in100).toBeGreaterThan(90);
+    const breath = pitchedShare(noise(), rate);
+    expect(breath.sounding).toBeGreaterThan(100);
+    expect(breath.in100).toBeLessThanOrEqual(BREATH9.maxPitchedIn100);
+    expect(pitchedShare(new Float32Array(Math.round(seconds * rate)), rate)).toEqual({ sounding: 0, pitched: 0, in100: 0 });
+    expect(BREATH9.maxPitchedIn100).toBe(5);
+    expect(pitchedWords(pitched)).toContain("the bar for a row the script calls a breath is 5 in 100");
+  });
+  it("the script calls a row a breath by the word itself, in the row's text or in the text of the row a cue names", () => {
+    expect(scriptCallsABreath("one breath out through the nose")).toBe(true);
+    expect(scriptCallsABreath("a long slow breath out")).toBe(true);
+    expect(scriptCallsABreath("a short laugh through the nose")).toBe(false);
+    expect(scriptCallsABreath("Nobody move, nobody breathe.")).toBe(false);
+    expect(scriptCallsABreath(undefined, "one breath out through the nose")).toBe(true);
+    expect(scriptCallsABreath(undefined, undefined)).toBe(false);
+  });
+  it("the rows the lead took out by name are out of the list of files, each with its cut kept and a wav for Brandon's ear; F1.17 reads over the bar and the cue D2.r04 under it", () => {
+    const read = (f: string) => (existsSync(join(root, f)) ? readFileSync(join(root, f), "utf8") : null);
+    expect(outOnTheLeadsWord(() => null)).toEqual([]);
+    const out = outOnTheLeadsWord(read) as { id: string; take: string; by: string; said: string; why: string; ear: string }[];
+    expect(out.map((r) => r.id)).toEqual(["F1.17"]);
+    const manifest = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8")) as { items: Record<string, unknown>; notShipped: { row: string; outOnTheLeadsWord?: boolean; why: string }[] };
+    for (const r of out) {
+      expect(r.by, r.id).toContain("the lead's mail B");
+      expect(manifest.items[r.id], r.id).toBeUndefined();
+      expect(manifest.notShipped.filter((x) => x.row === r.id && x.outOnTheLeadsWord === true).length, r.id).toBe(1);
+      expect(existsSync(join(root, "audio/voice/cuts", `${r.id}.wav`)), r.id).toBe(true);
+      expect(existsSync(join(root, "audio/voice/source", `${r.take}.wav`)), r.take).toBe(true);
+      expect(existsSync(join(root, r.ear)), r.ear).toBe(true);
+      for (const set of ["opus", "mp3"]) expect(readdirSync(join(root, "public/audio", set, "voice")).filter((n) => n.startsWith(`${r.id}.`)), `${r.id} in ${set}`).toEqual([]);
+    }
+    // MEASURED on the cuts (the red print of tests/sound.laughpool before the row came out: "F1.17: 54 of 149 sounding
+    // frames have a pitch found"). The cue that stands in for it reads under the bar.
+    const f117 = decode(join(root, "audio/voice/cuts/F1.17.wav"));
+    expect(pitchedShare(f117.mono, f117.rate)).toMatchObject({ sounding: 149, pitched: 54 });
+    const d2r04 = decode(join(root, "audio/voice/cuts/D2.r04.wav"));
+    const stands = pitchedShare(d2r04.mono, d2r04.rate);
+    expect(stands.sounding).toBeGreaterThan(0);
+    expect(stands.in100).toBeLessThanOrEqual(BREATH9.maxPitchedIn100);
+    expect(manifest.items["D2.r04"]).toBeDefined();
   });
 });

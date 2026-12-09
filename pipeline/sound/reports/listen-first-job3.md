@@ -2,7 +2,7 @@
 
 For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node pipeline/sound/listenfirst.mjs --write`; no call. Nobody in the build can hear: each reason is a measured number (MEASURED) or a tool's words (STATED), never a judgement of how a line sounds.
 
-320 of the 560 rows of Job 3 that have a file in the game's list are named here.
+319 of the 559 rows of Job 3 that have a file in the game's list are named here.
 
 ## First of all
 
@@ -26,7 +26,7 @@ The rows Brandon's ear is asked about before any other, in this order (the lead'
 - 1: its one second take, cut at its measured silence at no call, in the place of the first take that had shipped: `A9.07`
 - 1: the words were placed by the forced aligner on the words the hearings wrote: `A10.30`
 - 1: a first take that missed on its words, in the list by the lead's ruling: `A11.01`
-- 28: a row with no word, bought alone and first on the lead's word: `B2.r01`, `C10.r01`, `D2.r02`, `F1.01`, `F1.02`, `F1.03`, `F1.04`, `F1.05`, `F1.06`, `F1.08`, `F1.16`, `F1.17`, `F1.18`, `F1.19`, `F1.20`, `F1.22`, `F1.23`, `F1.24`, `F1.25`, `F1.26`, `F1.27`, `F1.29`, `F1.31`, `F1.32`, `F1.33`, `F1.34`, `F1.35`, `F1.45`
+- 27: a row with no word, bought alone and first on the lead's word: `B2.r01`, `C10.r01`, `D2.r02`, `F1.01`, `F1.02`, `F1.03`, `F1.04`, `F1.05`, `F1.06`, `F1.08`, `F1.16`, `F1.18`, `F1.19`, `F1.20`, `F1.22`, `F1.23`, `F1.24`, `F1.25`, `F1.26`, `F1.27`, `F1.29`, `F1.31`, `F1.32`, `F1.33`, `F1.34`, `F1.35`, `F1.45`
 - 4: placed in the list by the lead's ruling with the forced aligner's times as they stand: `B3.05`, `E2.05`, `E5.08`, `G3.12`
 - 5: a spoken row whose file starts with a sound that is no word of it: `B3.05`, `C4.05`, `C6.04`, `D2.41`, `E5.08`
 - 6: a row with no word, made inside its scene and sent as its bracket and the filler: `B6.r01`, `C8.r01`, `D1.r02`, `D2.106`, `G5.r01`, `G5.r02`
@@ -617,8 +617,6 @@ The rows Brandon's ear is asked about before any other, in this order (the lead'
     - a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.12 s long; 1 burst of 0.77 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
 - `F1.16` Sal, "" (`public/audio/opus/voice/F1.16.ogg`, `public/audio/mp3/voice/F1.16.mp3`)
     - a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.07 s long; 1 burst of 0.76 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
-- `F1.17` Vince, "" (`public/audio/opus/voice/F1.17.ogg`, `public/audio/mp3/voice/F1.17.mp3`)
-    - a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.87 s long; 1 burst of 0.27 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
 - `F1.18` Vince, "" (`public/audio/opus/voice/F1.18.ogg`, `public/audio/mp3/voice/F1.18.mp3`)
     - a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.77 s long; 1 burst of 0.21 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
 - `F1.19` Vince, "" (`public/audio/opus/voice/F1.19.ogg`, `public/audio/mp3/voice/F1.19.mp3`)
@@ -782,3 +780,11 @@ Rows made before Job 3 that the lead put on this list by name (`pipeline/sound/r
 - `D1.r03` Sal, "" (`public/audio/opus/voice/D1.r03.ogg`, `public/audio/mp3/voice/D1.r03.mp3`); the lead's mail B602 (4a), Dec 5, 2026, 3:54 AM MT
     - a voice row held by its peak (Decision B50): the file that ships measures -23 LUFS with its loudest sample at -3.6 dB. To reach mix.voiceLufs (-19) it would be turned up 4 dB; mix.truePeakMaxDb (-1) lets it be turned up 2.6 dB. It plays 1.4 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again
     - four short sounds after the row's one run (the lead's mail B602 (4a)): MEASURED on the cut (2.280 s), by the measure of pipeline/sound/lib/noword.mjs: 5 bursts of 1.11, 0.06, 0.05, 0.03, 0.01 s, gaps of 0.17, 0.19, 0.23, 0.25 s. The four short ones start at 1.33, 1.58, 1.86 and 2.14 s, 0.25 to 0.28 s from one start to the next, and fall from 12.9 to 20.8 dB under the cut's loudest 10 ms. Where they sit in frequency: their strongest part is at 562 to 645 Hz and 28 to 60 in 100 of their energy lies between 300 and 1,000 Hz; the run before them is strongest at 808 Hz with 32 in 100 there and 55 in 100 between 1,000 and 3,000 Hz; 1 in 100 or less of any of them lies over 8,000 Hz. So they sit in the voice's band, lower than the run, and are not hiss. What the two hearings write (STATED by a tool, faster-whisper, Dec 5, 2026): on the whole cut small.en "Hahahaha", medium.en "Hahahahaha"; on the cut from 1.25 s on, where only the four are, small.en "Hahaha.", medium.en "Heh heh heh heh.". No silence between them reaches 0.3 s, so the 0.3 s number of B591 did not name the row. The check that took its place (the lead's mail B612 (2), 4:09 AM MT) names it stop-start by (d): four bursts shorter than 0.25 s stand in a row (they make 12 in 100 of the voiced time). It is NOT cut and stands in the list (the lead's mail B612 (6)): the tail falls 13 to 21 dB with gaps near 0.2 s, which reads on paper as a sound dying away, and the file is joined. Played to Brandon in Test Talk 03, The Mustache (Review stop 2, Dec 2, 2026), with these same bytes; whether he played that file is UNKNOWN (the lead's mail B622 (6)). What they are to an ear is UNKNOWN.
+
+## Out of the game's list on the lead's word: NOT MET by name, the cut kept for Brandon's ear
+
+Rows whose kept take the lead took out of the game's list by name (`pipeline/sound/rest/out-on-the-leads-word.json`). The cut and every take stay in the tree; the game treats the row as a stand-in. No level, speed or pitch was changed and no call is made for them without the lead's word. How each sounds is UNKNOWN until Brandon has heard it.
+
+- `F1.17` Vince, the script "one breath out through the nose"; the cut kept `audio/voice/cuts/F1.17.wav`, of the take `F1.17.take1.fourth`; not in the game's list; the lead's mail B4697 (3), Dec 8, 2026, 11:04 PM MT
+    - the script asks "one breath out through the nose" and the take that shipped is pitched; NOT MET by name: 54 of 149 sounding frames have a pitch found (36 in 100; the bar for a row the script calls a breath is 5 in 100, the lead's mail B4697 (3), Dec 8, 2026, 11:04 PM MT; MEASURED by pitchedShare of pipeline/sound/lib/noword.mjs on the pitch tool's own frames)
+    - for his ear: `audio/trials/b4697/D2.r04.then.F1.17.wav`

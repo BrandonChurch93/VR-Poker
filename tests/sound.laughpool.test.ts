@@ -4,7 +4,8 @@
 // B3885 (3), Dec 8, 2026 (the first of his four calls passed its checks), and F1.05 has one since the lead's mails
 // B4202 (2) and B4214 (A), Dec 8, 2026 (its sixth take); F1.17 has one since the lead's B4493 and B4531, Dec 8, 2026
 // (its fourth take), and F1.02 by the same mails (its fourth take); F1.01 has one since the lead's mail B4638 (3),
-// Dec 8, 2026 (its sixth take). F1.01, F1.02 and F1.05 are named by the men's own list of rows a man may
+// Dec 8, 2026 (its sixth take). F1.17's file came out of the list again on the lead's mail B4697 (3), Dec 8, 2026: the
+// cue D2.r04 stands in for it. F1.01, F1.02 and F1.05 are named by the men's own list of rows a man may
 // say by himself (`REACTIVE_LAUGH_ROWS`, src/scenes/sal/puppet/system.ts). This file holds, in the sound's set, that a
 // row of that list without a file in the list of files (and with no cue that names it and has a file) is in no pool
 // the game chooses from, and is never started when a man is asked for one. It reads; it judges no sound (B582).
@@ -18,11 +19,16 @@ import { gameSystem } from "../src/game/system";
 import { laughRowsFor, REACTIVE_LAUGH_ROWS } from "../src/scenes/sal/puppet/system";
 import { lineSecondsFrom, readManifest } from "../src/sound/manifest";
 import { talkJoin } from "../src/talk/system";
+// @ts-expect-error a plain module with no types
+import { BREATH9, pitchedShare, scriptCallsABreath } from "../pipeline/sound/lib/noword.mjs";
+// @ts-expect-error a plain module with no types
+import { decode } from "../pipeline/sound/lib/files.mjs";
 
 interface ScriptLine {
   id: string;
   speaker: string;
   kind: string;
+  text?: string;
   sound_id?: string;
 }
 const LINES = JSON.parse(readFileSync("script/lines.json", "utf8")) as ScriptLine[];
@@ -102,7 +108,11 @@ describe("a row of the men's own pool with no sound file is never chosen by the 
     expect(leftOut).toEqual([]);
     expect(inTheList("F1.01")).toBeGreaterThan(0);
     expect(inTheList("F1.05")).toBeGreaterThan(0);
-    expect(inTheList("F1.17")).toBeGreaterThan(0);
+    // F1.17 has no file in the list since the lead's mail B4697 (3), Dec 8, 2026, 11:04 PM MT: its fourth take is
+    // pitched where the script asks one breath out through the nose, NOT MET by name, and came out on his word
+    // (pipeline/sound/rest/out-on-the-leads-word.json); seen red first with 'actual value must be number or bigint,
+    // received "undefined"'. Its cut stays under audio/voice/cuts/.
+    expect(inTheList("F1.17")).toBeUndefined();
     expect(inTheList("F1.02")).toBeGreaterThan(0);
     // D2.r02 has a file since B3885 (3). It is a cue that names F1.01, and not the first such cue of the script
     // with a file (B2.r01 is); since F1.01 has its own file, neither cue is in Sal's pool.
@@ -110,9 +120,10 @@ describe("a row of the men's own pool with no sound file is never chosen by the 
     expect(cuesNaming("Sal", "F1.01").slice(0, 1)).toEqual(["B2.r01"]);
     expect(cuesNaming("Sal", "F1.01")).toContain("D2.r02");
     expect(laughRowsFor(engine.world, "Sal").shipped).toEqual(["F1.01", "F1.02", "F1.03", "F1.04", "F1.05"]);
-    // Vince's pool is F1.17 by its own name since it has a file (read on the shipped tree, seen red first with
-    // "expected [ 'F1.17' ] to deeply equal [ 'D2.r04' ]"): the cue D2.r04 no longer stands in for it.
-    expect(laughRowsFor(engine.world, "Vince").shipped).toEqual(["F1.17"]);
+    // Vince's pool is the cue D2.r04 again, standing in for F1.17, which has no file in the list since B4697 (3)
+    // (read on the tree after the ship, seen red first with "expected [ 'D2.r04' ] to deeply equal [ 'F1.17' ]"),
+    // as it was before F1.17's fourth take shipped (1ea5109c).
+    expect(laughRowsFor(engine.world, "Vince").shipped).toEqual(["D2.r04"]);
   });
   it("asked for a row six times, a man starts only rows that have a file; with the files of all his rows but one taken away he starts that one alone", () => {
     for (const man of ["Sal", "Donnie"] as const) {
@@ -132,5 +143,31 @@ describe("a row of the men's own pool with no sound file is never chosen by the 
     const picked = askedFor("Donnie", without, 6);
     expect(picked.length).toBeGreaterThanOrEqual(1);
     expect([...new Set(picked)]).toEqual(["F1.33"]);
+  });
+});
+
+// The lead's mail B4697 (3), Dec 8, 2026, 11:04 PM MT: "no pooled row of Vince that the script calls a breath reads
+// over 5 pitched frames in 100". The script calls a row a breath by its own text, or for a cue by the text of the row
+// it names (D2.r04 names F1.17: "one breath out through the nose"). The measure is the pitch tool's own frames, read
+// on the row's cut under audio/voice/cuts/ (the file that ships is made from it at one gain). It reads a number; it
+// judges no sound (B582), and how any of these rows sounds is UNKNOWN.
+describe("no pooled row of Vince that the script calls a breath is a pitched sound by the pitch tool (the lead's B4697 (3))", () => {
+  it("each row of Vince's pool that the script calls a breath reads 5 pitched frames in 100 or fewer on its cut", () => {
+    const engine = night(inTheList);
+    const pool = laughRowsFor(engine.world, "Vince").shipped;
+    expect(pool.length).toBeGreaterThanOrEqual(1);
+    const breaths = pool.filter((id) => {
+      const row = LINES.find((l) => l.id === id);
+      const named = row?.sound_id ? LINES.find((l) => l.id === row.sound_id) : undefined;
+      return scriptCallsABreath(row?.text, named?.text);
+    });
+    // The bar must hold a row: a pool with no breath row in it would pass by holding nothing.
+    expect(breaths.length).toBeGreaterThanOrEqual(1);
+    for (const id of breaths) {
+      const cut = decode(`audio/voice/cuts/${id}.wav`);
+      const share = pitchedShare(cut.mono, cut.rate);
+      expect(share.sounding, `${id}: frames that sound`).toBeGreaterThan(0);
+      expect(share.in100, `${id}: ${share.pitched} of ${share.sounding} sounding frames have a pitch found, in 100`).toBeLessThanOrEqual(BREATH9.maxPitchedIn100);
+    }
   });
 });
