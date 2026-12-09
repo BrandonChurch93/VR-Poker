@@ -1,0 +1,318 @@
+{
+ "what": "the trial pair of trough_form.py: the trough under each lower lid made shallower at rest; nothing placed",
+ "commit": "90af205a94de25a21dbcb7304de9b7be76bc2b35",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "share": 0.5,
+ "sideEasingMm": 12.0,
+ "eveningPasses": 0,
+ "pairBefore": "/dev/shm/vh/pairs/x",
+ "tiers": {
+  "film": {
+   "eyes": {
+    "eyeball_L": {
+     "pointsMoved": 170,
+     "theMovesSteepnessDegMedian95thGreatest": {
+      "byTheRule": [
+       7.8,
+       22.5,
+       36.8
+      ],
+      "asMoved": [
+       7.8,
+       22.5,
+       36.8
+      ]
+     },
+     "greatestMoveMm": 4.167,
+     "medianMoveMm": 1.23,
+     "deepestMmBeforeAndAfter": [
+      8.83,
+      8.0
+     ],
+     "deepestMmInTheColumnsWithTheWholeShareBeforeAndAfter": [
+      8.15,
+      4.13
+     ],
+     "sideWallDegBeforeAndAfter": {
+      "theNosesSide": [
+       43.9,
+       40.0
+      ],
+      "theEarsSide": [
+       55.3,
+       58.4
+      ],
+      "theColumnsWithTheWholeShare": [
+       41.8,
+       35.5
+      ]
+     },
+     "lidsOwnPointsMoved": 53,
+     "lidsOwnGreatestMoveMm": 2.48,
+     "movedPointsOverYMinus14": 3,
+     "theirGreatestMoveMm": 0.09,
+     "looks": {
+      "under the lower lid, y -22.5 to -12.2": {
+       "medianDegBeforeAndAfter": [
+        -26.8,
+        -16.4
+       ],
+       "lowestDegBeforeAndAfter": [
+        -45.0,
+        -40.6
+       ]
+      },
+      "the cheekbone's ridge, y -36.8 to -29.0": {
+       "medianDegBeforeAndAfter": [
+        30.5,
+        18.8
+       ],
+       "lowestDegBeforeAndAfter": [
+        14.6,
+        8.6
+       ]
+      }
+     }
+    },
+    "eyeball_R": {
+     "pointsMoved": 156,
+     "theMovesSteepnessDegMedian95thGreatest": {
+      "byTheRule": [
+       6.7,
+       19.0,
+       32.5
+      ],
+      "asMoved": [
+       6.7,
+       19.0,
+       32.5
+      ]
+     },
+     "greatestMoveMm": 3.4,
+     "medianMoveMm": 0.959,
+     "deepestMmBeforeAndAfter": [
+      7.81,
+      7.67
+     ],
+     "deepestMmInTheColumnsWithTheWholeShareBeforeAndAfter": [
+      6.76,
+      3.5
+     ],
+     "sideWallDegBeforeAndAfter": {
+      "theNosesSide": [
+       53.9,
+       50.8
+      ],
+      "theEarsSide": [
+       56.4,
+       57.5
+      ],
+      "theColumnsWithTheWholeShare": [
+       45.3,
+       43.4
+      ]
+     },
+     "lidsOwnPointsMoved": 44,
+     "lidsOwnGreatestMoveMm": 2.07,
+     "movedPointsOverYMinus14": 0,
+     "theirGreatestMoveMm": 0,
+     "looks": {
+      "under the lower lid, y -22.5 to -12.2": {
+       "medianDegBeforeAndAfter": [
+        -17.1,
+        -9.4
+       ],
+       "lowestDegBeforeAndAfter": [
+        -41.7,
+        -37.3
+       ]
+      },
+      "the cheekbone's ridge, y -36.8 to -29.0": {
+       "medianDegBeforeAndAfter": [
+        28.3,
+        18.4
+       ],
+       "lowestDegBeforeAndAfter": [
+        -46.7,
+        -38.4
+       ]
+      }
+     }
+    }
+   },
+   "bytesBeforeAndAfter": [
+    9990576,
+    9990576
+   ],
+   "gitBlobBefore": "c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81",
+   "pointsMovedWithThePointsOfOnePlace": 326,
+   "normalsTurned": 432,
+   "greatestTurnDeg": 20.47,
+   "medianTurnDeg": 8.26,
+   "tangentsTurned": 0,
+   "gitBlobAfter": "f04efc4e545bf7a7a64327dc869b36a2e8f160ff",
+   "sha256After": "20e1d154c57d78e42fa81d659e0c9734bb2791686c73516c2a3e717a377c14e3",
+   "readBackTheSame": {
+    "everyShapesRows": true,
+    "triangles": true,
+    "parts": true,
+    "placesOfTheOtherPoints": true,
+    "acrossAndUpOfTheMoved": true
+   }
+  },
+  "rough": {
+   "eyes": {
+    "eyeball_L": {
+     "pointsMoved": 48,
+     "theMovesSteepnessDegMedian95thGreatest": {
+      "byTheRule": [
+       6.2,
+       17.0,
+       22.8
+      ],
+      "asMoved": [
+       6.2,
+       17.0,
+       22.8
+      ]
+     },
+     "greatestMoveMm": 3.2,
+     "medianMoveMm": 0.895,
+     "deepestMmBeforeAndAfter": [
+      6.88,
+      6.25
+     ],
+     "deepestMmInTheColumnsWithTheWholeShareBeforeAndAfter": [
+      6.54,
+      3.61
+     ],
+     "sideWallDegBeforeAndAfter": {
+      "theNosesSide": [
+       55.0,
+       55.3
+      ],
+      "theEarsSide": [
+       53.5,
+       54.6
+      ],
+      "theColumnsWithTheWholeShare": [
+       37.5,
+       36.3
+      ]
+     },
+     "lidsOwnPointsMoved": 11,
+     "lidsOwnGreatestMoveMm": 2.17,
+     "movedPointsOverYMinus14": 0,
+     "theirGreatestMoveMm": 0,
+     "looks": {
+      "under the lower lid, y -22.5 to -12.2": {
+       "medianDegBeforeAndAfter": [
+        -20.3,
+        -10.6
+       ],
+       "lowestDegBeforeAndAfter": [
+        -50.0,
+        -45.0
+       ]
+      },
+      "the cheekbone's ridge, y -36.8 to -29.0": {
+       "medianDegBeforeAndAfter": [
+        27.5,
+        18.1
+       ],
+       "lowestDegBeforeAndAfter": [
+        -6.6,
+        -9.1
+       ]
+      }
+     }
+    },
+    "eyeball_R": {
+     "pointsMoved": 45,
+     "theMovesSteepnessDegMedian95thGreatest": {
+      "byTheRule": [
+       4.2,
+       16.0,
+       24.9
+      ],
+      "asMoved": [
+       4.2,
+       16.0,
+       24.9
+      ]
+     },
+     "greatestMoveMm": 3.047,
+     "medianMoveMm": 0.815,
+     "deepestMmBeforeAndAfter": [
+      7.17,
+      7.06
+     ],
+     "deepestMmInTheColumnsWithTheWholeShareBeforeAndAfter": [
+      6.79,
+      4.02
+     ],
+     "sideWallDegBeforeAndAfter": {
+      "theNosesSide": [
+       56.1,
+       52.6
+      ],
+      "theEarsSide": [
+       56.4,
+       57.0
+      ],
+      "theColumnsWithTheWholeShare": [
+       41.6,
+       43.0
+      ]
+     },
+     "lidsOwnPointsMoved": 8,
+     "lidsOwnGreatestMoveMm": 1.52,
+     "movedPointsOverYMinus14": 1,
+     "theirGreatestMoveMm": 0.14,
+     "looks": {
+      "under the lower lid, y -22.5 to -12.2": {
+       "medianDegBeforeAndAfter": [
+        -12.8,
+        -6.8
+       ],
+       "lowestDegBeforeAndAfter": [
+        -42.3,
+        -38.2
+       ]
+      },
+      "the cheekbone's ridge, y -36.8 to -29.0": {
+       "medianDegBeforeAndAfter": [
+        29.5,
+        21.7
+       ],
+       "lowestDegBeforeAndAfter": [
+        -43.6,
+        -34.7
+       ]
+      }
+     }
+    }
+   },
+   "bytesBeforeAndAfter": [
+    3540812,
+    3540812
+   ],
+   "gitBlobBefore": "83483fad785a2a51de3b094bd46f2ae5352e6b7e",
+   "pointsMovedWithThePointsOfOnePlace": 93,
+   "normalsTurned": 156,
+   "greatestTurnDeg": 18.82,
+   "medianTurnDeg": 4.45,
+   "tangentsTurned": 156,
+   "gitBlobAfter": "f464bd2b94f45d84a9db14c446878cda148c86ad",
+   "sha256After": "479a0215561241e82f4597955990bc649dc6a5169a15d47ead6286265ff49bc2",
+   "readBackTheSame": {
+    "everyShapesRows": true,
+    "triangles": true,
+    "parts": true,
+    "placesOfTheOtherPoints": true,
+    "acrossAndUpOfTheMoved": true
+   }
+  }
+ }
+}

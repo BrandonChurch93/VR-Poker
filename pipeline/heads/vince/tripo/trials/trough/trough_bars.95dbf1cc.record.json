@@ -1,0 +1,369 @@
+{
+ "what": "the rows of the trough's trial's bars; nothing placed",
+ "commit": "95dbf1cc209214e21f5ff203e1a3084d53a5b15d",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "sideEasingMm": 12.0,
+ "cutPx": [
+  280,
+  150,
+  920,
+  420
+ ],
+ "form": {
+  "film": {
+   "blobBefore": "c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81",
+   "blobAfter": "f04efc4e545bf7a7a64327dc869b36a2e8f160ff",
+   "bytesBeforeAndAfter": [
+    9990576,
+    9990576
+   ],
+   "points": 28273,
+   "pointsMoved": 326,
+   "greatestMoveMm": 4.167,
+   "readBackTheSame": {
+    "everyShapesRows": true,
+    "triangles": true,
+    "parts": true,
+    "acrossAndUpOfTheMoved": true
+   },
+   "movedWithYOverMinus14": 3,
+   "theirGreatestMoveMm": 0.087,
+   "everyMoveForwardAlone": true,
+   "eyes": {
+    "eyeball_L": {
+     "eyeballsMiddleMm": [
+      47.81,
+      -1.33,
+      4.27
+     ],
+     "deepestMmInTheColumnsWithTheWholeShare": [
+      8.15,
+      4.13
+     ],
+     "deepestMmOverAllColumns": [
+      8.83,
+      8.0
+     ],
+     "sideWallDeg": {
+      "theNosesSide": [
+       43.9,
+       40.0
+      ],
+      "theEarsSide": [
+       55.3,
+       58.4
+      ],
+      "theColumnsWithTheWholeShare": [
+       41.8,
+       35.5
+      ]
+     }
+    },
+    "eyeball_R": {
+     "eyeballsMiddleMm": [
+      -52.84,
+      -2.72,
+      1.31
+     ],
+     "deepestMmInTheColumnsWithTheWholeShare": [
+      6.76,
+      3.5
+     ],
+     "deepestMmOverAllColumns": [
+      7.81,
+      7.67
+     ],
+     "sideWallDeg": {
+      "theNosesSide": [
+       53.9,
+       50.8
+      ],
+      "theEarsSide": [
+       56.4,
+       57.5
+      ],
+      "theColumnsWithTheWholeShare": [
+       45.3,
+       43.4
+      ]
+     }
+    }
+   }
+  },
+  "rough": {
+   "blobBefore": "83483fad785a2a51de3b094bd46f2ae5352e6b7e",
+   "blobAfter": "f464bd2b94f45d84a9db14c446878cda148c86ad",
+   "bytesBeforeAndAfter": [
+    3540812,
+    3540812
+   ],
+   "points": 7439,
+   "pointsMoved": 93,
+   "greatestMoveMm": 3.2,
+   "readBackTheSame": {
+    "everyShapesRows": true,
+    "triangles": true,
+    "parts": true,
+    "acrossAndUpOfTheMoved": true
+   },
+   "movedWithYOverMinus14": 1,
+   "theirGreatestMoveMm": 0.138,
+   "everyMoveForwardAlone": true,
+   "eyes": {
+    "eyeball_L": {
+     "eyeballsMiddleMm": [
+      47.81,
+      -1.33,
+      4.27
+     ],
+     "deepestMmInTheColumnsWithTheWholeShare": [
+      6.54,
+      3.61
+     ],
+     "deepestMmOverAllColumns": [
+      6.88,
+      6.25
+     ],
+     "sideWallDeg": {
+      "theNosesSide": [
+       55.0,
+       55.3
+      ],
+      "theEarsSide": [
+       53.5,
+       54.6
+      ],
+      "theColumnsWithTheWholeShare": [
+       37.5,
+       36.3
+      ]
+     }
+    },
+    "eyeball_R": {
+     "eyeballsMiddleMm": [
+      -52.84,
+      -2.72,
+      1.31
+     ],
+     "deepestMmInTheColumnsWithTheWholeShare": [
+      6.79,
+      4.02
+     ],
+     "deepestMmOverAllColumns": [
+      7.17,
+      7.06
+     ],
+     "sideWallDeg": {
+      "theNosesSide": [
+       56.1,
+       52.6
+      ],
+      "theEarsSide": [
+       56.4,
+       57.0
+      ],
+      "theColumnsWithTheWholeShare": [
+       41.6,
+       43.0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "lit": {
+  "film.left": {
+   "before": {
+    "1": 0.193,
+    "2": 0.394,
+    "3": 0.85,
+    "5": 0.087
+   },
+   "after": {
+    "1": 0.168,
+    "2": 0.414,
+    "3": 0.85,
+    "5": 0.087
+   },
+   "copy": {
+    "1": 0.385,
+    "2": 0.75,
+    "3": 0.11,
+    "5": 0.046
+   },
+   "e": false,
+   "f": false,
+   "g": false
+  },
+  "film.right": {
+   "before": {
+    "1": 0.237,
+    "2": 0.498,
+    "3": 0.71,
+    "5": 0.11
+   },
+   "after": {
+    "1": 0.304,
+    "2": 0.523,
+    "3": 0.73,
+    "5": 0.111
+   },
+   "copy": {
+    "1": 0.585,
+    "2": 0.76,
+    "3": 0.0,
+    "5": 0.032
+   },
+   "e": false,
+   "f": false,
+   "g": true
+  },
+  "rough.left": {
+   "before": {
+    "1": 0.167,
+    "2": 0.386,
+    "3": 0.81,
+    "5": 0.107
+   },
+   "after": {
+    "1": 0.151,
+    "2": 0.391,
+    "3": 0.83,
+    "5": 0.098
+   },
+   "copy": {
+    "1": 0.385,
+    "2": 0.75,
+    "3": 0.11,
+    "5": 0.046
+   },
+   "e": false,
+   "f": false,
+   "g": false
+  },
+  "rough.right": {
+   "before": {
+    "1": 0.227,
+    "2": 0.434,
+    "3": 0.79,
+    "5": 0.111
+   },
+   "after": {
+    "1": 0.296,
+    "2": 0.447,
+    "3": 0.81,
+    "5": 0.107
+   },
+   "copy": {
+    "1": 0.585,
+    "2": 0.76,
+    "3": 0.0,
+    "5": 0.032
+   },
+   "e": false,
+   "f": false,
+   "g": true
+  }
+ },
+ "px": {
+  "rest.film": {
+   "outsideTheCut": 0,
+   "insideTheCut": 7257,
+   "boxOfAllThatDiffer": [
+    395,
+    208,
+    792,
+    294
+   ]
+  },
+  "rest.rough": {
+   "outsideTheCut": 0,
+   "insideTheCut": 5732,
+   "boxOfAllThatDiffer": [
+    394,
+    199,
+    785,
+    294
+   ]
+  },
+  "laugh.film": {
+   "outsideTheCut": 0,
+   "insideTheCut": 7319,
+   "boxOfAllThatDiffer": [
+    322,
+    196,
+    713,
+    282
+   ]
+  },
+  "laugh.rough": {
+   "outsideTheCut": 0,
+   "insideTheCut": 5941,
+   "boxOfAllThatDiffer": [
+    327,
+    198,
+    722,
+    281
+   ]
+  }
+ },
+ "bars": {
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": true,
+  "e": false,
+  "f": false,
+  "g": false,
+  "h": true,
+  "i": "the gate, read elsewhere"
+ },
+ "drawer": {
+  "file": "the mouth's builder's proofb29.mjs, not in this tree",
+  "sha256": "1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1"
+ },
+ "gamesCommit": "f4a01da7e6992fd37b5ecf7b2c5b51cafe4bcb6c",
+ "stills": {
+  "before.film.rest": {
+   "file": "/dev/shm/vh/tr/work/before.rest/vince_film_cam_rest.png",
+   "bytes": 1054979,
+   "sha256": "97752b7347badd3e509a00aebff3ec6795e069d8e9b4e122927247b5b4d155f4"
+  },
+  "before.rough.rest": {
+   "file": "/dev/shm/vh/tr/work/before.rest/vince_rough_cam_rest.png",
+   "bytes": 1007209,
+   "sha256": "c70e4dcff3879123bfecd0df5ef5dab9fc985cfee0ce119676e14c5e98f4be4d"
+  },
+  "after.film.rest": {
+   "file": "/dev/shm/vh/tr/work/after.rest/vince_film_cam_rest.png",
+   "bytes": 1054892,
+   "sha256": "e5cd36ded3a64a02c548da1d08bfb8fbf4ea8fc1ccd01eaeafab9d830842cb65"
+  },
+  "after.rough.rest": {
+   "file": "/dev/shm/vh/tr/work/after.rest/vince_rough_cam_rest.png",
+   "bytes": 1007238,
+   "sha256": "d5e48876dbdd291fe2229171aecbcb1f6aa9b6bd3d269216731168a2a73182eb"
+  },
+  "before.film.laugh": {
+   "file": "/dev/shm/vh/tr/work/before.laugh/vince_film_cam_laugh_t60.png",
+   "bytes": 1025102,
+   "sha256": "7238f4cbc110bb2fa8d6592c48659616b50721d7494b7a482a504529287e0352"
+  },
+  "before.rough.laugh": {
+   "file": "/dev/shm/vh/tr/work/before.laugh/vince_rough_cam_laugh_t60.png",
+   "bytes": 995657,
+   "sha256": "a17c8c2c51bbbfc5785c17d623acf14434e6c99fc3fac885da0278c9ce83a248"
+  },
+  "after.film.laugh": {
+   "file": "/dev/shm/vh/tr/work/after.laugh/vince_film_cam_laugh_t60.png",
+   "bytes": 1024617,
+   "sha256": "202cacdcc676538b76c744b7ee8a37b23a7e9463c1647932e71046c4c5465788"
+  },
+  "after.rough.laugh": {
+   "file": "/dev/shm/vh/tr/work/after.laugh/vince_rough_cam_laugh_t60.png",
+   "bytes": 996050,
+   "sha256": "1b429bc2dec7780b94504921e34e05d4a51c3ba2c7eca5ee3a4aad2c79f64eb4"
+  }
+ }
+}
