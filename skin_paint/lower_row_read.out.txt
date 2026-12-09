@@ -1,0 +1,95 @@
+rough: jawOpen as the page lays it 0.36
+  A as the page lays the laugh: lower teeth points 441, x -47.0..44.8 mm, y -154.8..-125.3, z -49.6..38.5; skin points that go with the jaw 822
+     x -30..-25: teeth's top y -126.08, crest's top y  -68.92, teeth minus crest -57.16 mm; the teeth's top stands 29.79 mm behind the crest's top
+     x -25..-20: teeth's top y -129.85, crest's top y  -77.13, teeth minus crest -52.73 mm; the teeth's top stands 33.57 mm behind the crest's top
+     x -20..-15: teeth's top y -126.91, crest's top y  -99.53, teeth minus crest -27.38 mm; the teeth's top stands 26.85 mm behind the crest's top
+     x -15..-10: teeth's top y -130.26, crest's top y -126.78, teeth minus crest  -3.47 mm; the teeth's top stands 13.00 mm behind the crest's top
+     x -10.. -5: teeth's top y -135.18, crest's top y -127.68, teeth minus crest  -7.50 mm; the teeth's top stands 25.62 mm behind the crest's top
+     x  -5.. +0: teeth's top y -127.97, crest's top y -126.20, teeth minus crest  -1.76 mm; the teeth's top stands  8.60 mm behind the crest's top
+     x  +0.. +5: teeth's top y -128.63, crest's top y -135.08, teeth minus crest  +6.45 mm; the teeth's top stands 11.26 mm behind the crest's top
+     x  +5..+10: teeth's top y -135.13, crest's top y -101.52, teeth minus crest -33.61 mm; the teeth's top stands 34.66 mm behind the crest's top
+     x +10..+15: teeth's top y -127.97, crest's top y -138.71, teeth minus crest +10.74 mm; the teeth's top stands 14.13 mm behind the crest's top
+     x +15..+20: teeth's top y -127.12, crest's top y  -99.71, teeth minus crest -27.41 mm; the teeth's top stands 25.81 mm behind the crest's top
+     x +20..+25: teeth's top y -126.63, crest's top y  -66.67, teeth minus crest -59.95 mm; the teeth's top stands 25.46 mm behind the crest's top
+     x +25..+30: teeth's top y -125.29, crest's top y  -80.85, teeth minus crest -44.44 mm; the teeth's top stands 33.13 mm behind the crest's top
+  B the lower teeth drawn alone: 12914 px of the still, x 404..644, y 514..610; what shows there, in px of the still:
+       showing skin, its own paint: 12577 px (97.4 in 100)
+       skin behind the lips, its own paint: 176 px (1.4 in 100)
+       lower teeth: 19 px (0.1 in 100)
+       gums: 112 px (0.9 in 100)
+       tongue: 2 px (0.0 in 100)
+       lining: 3 px (0.0 in 100)
+       skin behind the lips, FLAT paint, a corner OFF the line: 24 px (0.2 in 100)
+  A jawOpen alone set to 0.5: lower teeth points 441, x -47.0..44.8 mm, y -161.0..-128.9, z -54.0..34.0; skin points that go with the jaw 822
+     x -30..-25: teeth's top y -133.10, crest's top y  -69.48, teeth minus crest -63.62 mm; the teeth's top stands 35.29 mm behind the crest's top
+     x -25..-20: teeth's top y -136.69, crest's top y  -77.71, teeth minus crest -58.98 mm; the teeth's top stands 38.01 mm behind the crest's top
+     x -20..-15: teeth's top y -134.28, crest's top y -100.09, teeth minus crest -34.19 mm; the teeth's top stands 30.85 mm behind the crest's top
+     x -15..-10: teeth's top y -137.62, crest's top y -133.84, teeth minus crest  -3.79 mm; the teeth's top stands 13.10 mm behind the crest's top
+     x -10.. -5: teeth's top y -141.93, crest's top y -134.78, teeth minus crest  -7.15 mm; the teeth's top stands 28.25 mm behind the crest's top
+     x  -5.. +0: teeth's top y -135.49, crest's top y -133.05, teeth minus crest  -2.44 mm; the teeth's top stands 10.72 mm behind the crest's top
+     x  +0.. +5: teeth's top y -136.13, crest's top y -141.97, teeth minus crest  +5.83 mm; the teeth's top stands 11.79 mm behind the crest's top
+     x  +5..+10: teeth's top y -141.89, crest's top y -102.08, teeth minus crest -39.81 mm; the teeth's top stands 39.29 mm behind the crest's top
+     x +10..+15: teeth's top y -135.42, crest's top y -148.11, teeth minus crest +12.68 mm; the teeth's top stands 11.69 mm behind the crest's top
+     x +15..+20: teeth's top y -134.57, crest's top y -100.32, teeth minus crest -34.25 mm; the teeth's top stands 30.46 mm behind the crest's top
+     x +20..+25: teeth's top y -133.90, crest's top y  -67.24, teeth minus crest -66.66 mm; the teeth's top stands 29.27 mm behind the crest's top
+     x +25..+30: teeth's top y -132.18, crest's top y  -81.54, teeth minus crest -50.64 mm; the teeth's top stands 36.63 mm behind the crest's top
+  A jawOpen alone set to 0.28: lower teeth points 441, x -47.1..44.7 mm, y -151.2..-121.3, z -47.6..41.1; skin points that go with the jaw 822
+     x -30..-25: teeth's top y -122.02, crest's top y  -68.59, teeth minus crest -53.42 mm; the teeth's top stands 27.52 mm behind the crest's top
+     x -25..-20: teeth's top y -125.95, crest's top y  -76.80, teeth minus crest -49.15 mm; the teeth's top stands 31.02 mm behind the crest's top
+     x -20..-15: teeth's top y -122.69, crest's top y  -99.21, teeth minus crest -23.49 mm; the teeth's top stands 24.56 mm behind the crest's top
+     x -15..-10: teeth's top y -126.05, crest's top y -122.75, teeth minus crest  -3.30 mm; the teeth's top stands 12.94 mm behind the crest's top
+     x -10.. -5: teeth's top y -131.32, crest's top y -123.61, teeth minus crest  -7.72 mm; the teeth's top stands 25.53 mm behind the crest's top
+     x  -5.. +0: teeth's top y -123.67, crest's top y -122.11, teeth minus crest  -1.56 mm; the teeth's top stands  8.94 mm behind the crest's top
+     x  +0.. +5: teeth's top y -124.34, crest's top y -131.14, teeth minus crest  +6.81 mm; the teeth's top stands 10.96 mm behind the crest's top
+     x  +5..+10: teeth's top y -131.26, crest's top y -101.19, teeth minus crest -30.07 mm; the teeth's top stands 32.01 mm behind the crest's top
+     x +10..+15: teeth's top y -123.72, crest's top y -134.43, teeth minus crest +10.71 mm; the teeth's top stands 14.14 mm behind the crest's top
+     x +15..+20: teeth's top y -122.87, crest's top y  -99.37, teeth minus crest -23.51 mm; the teeth's top stands 23.64 mm behind the crest's top
+     x +20..+25: teeth's top y -122.47, crest's top y  -66.35, teeth minus crest -56.12 mm; the teeth's top stands 23.28 mm behind the crest's top
+     x +25..+30: teeth's top y -121.35, crest's top y  -80.46, teeth minus crest -40.89 mm; the teeth's top stands 31.14 mm behind the crest's top
+film: jawOpen as the page lays it 0.36
+  A as the page lays the laugh: lower teeth points 1263, x -46.6..44.5 mm, y -155.7..-124.8, z -49.6..39.9; skin points that go with the jaw 3039
+     x -30..-25: teeth's top y -125.09, crest's top y  -66.15, teeth minus crest -58.94 mm; the teeth's top stands 36.32 mm behind the crest's top
+     x -25..-20: teeth's top y -127.78, crest's top y  -82.11, teeth minus crest -45.67 mm; the teeth's top stands 21.97 mm behind the crest's top
+     x -20..-15: teeth's top y -129.38, crest's top y  -95.73, teeth minus crest -33.65 mm; the teeth's top stands 23.77 mm behind the crest's top
+     x -15..-10: teeth's top y -130.83, crest's top y -100.46, teeth minus crest -30.37 mm; the teeth's top stands 22.43 mm behind the crest's top
+     x -10.. -5: teeth's top y -127.68, crest's top y -101.17, teeth minus crest -26.52 mm; the teeth's top stands 21.80 mm behind the crest's top
+     x  -5.. +0: teeth's top y -127.24, crest's top y -100.57, teeth minus crest -26.67 mm; the teeth's top stands 21.28 mm behind the crest's top
+     x  +0.. +5: teeth's top y -127.90, crest's top y -101.37, teeth minus crest -26.53 mm; the teeth's top stands 22.58 mm behind the crest's top
+     x  +5..+10: teeth's top y -132.21, crest's top y -127.17, teeth minus crest  -5.03 mm; the teeth's top stands 13.34 mm behind the crest's top
+     x +10..+15: teeth's top y -129.23, crest's top y -100.38, teeth minus crest -28.85 mm; the teeth's top stands 23.48 mm behind the crest's top
+     x +15..+20: teeth's top y -129.49, crest's top y  -83.76, teeth minus crest -45.74 mm; the teeth's top stands 21.72 mm behind the crest's top
+     x +20..+25: teeth's top y -127.35, crest's top y  -65.62, teeth minus crest -61.73 mm; the teeth's top stands 23.20 mm behind the crest's top
+     x +25..+30: teeth's top y -125.08, crest's top y  -61.19, teeth minus crest -63.89 mm; the teeth's top stands 32.83 mm behind the crest's top
+  B the lower teeth drawn alone: 13138 px of the still, x 406..643, y 512..613; what shows there, in px of the still:
+       showing skin, its own paint: 12667 px (96.4 in 100)
+       skin behind the lips, its own paint: 207 px (1.6 in 100)
+       lower teeth: 6 px (0.0 in 100)
+       gums: 198 px (1.5 in 100)
+       tongue: 15 px (0.1 in 100)
+       skin behind the lips, FLAT paint, a corner OFF the line: 46 px (0.3 in 100)
+  A jawOpen alone set to 0.5: lower teeth points 1263, x -46.6..44.5 mm, y -162.1..-128.3, z -53.9..35.5; skin points that go with the jaw 3039
+     x -30..-25: teeth's top y -131.78, crest's top y  -66.76, teeth minus crest -65.01 mm; the teeth's top stands 40.39 mm behind the crest's top
+     x -25..-20: teeth's top y -135.07, crest's top y  -82.69, teeth minus crest -52.37 mm; the teeth's top stands 25.95 mm behind the crest's top
+     x -20..-15: teeth's top y -136.74, crest's top y  -96.31, teeth minus crest -40.44 mm; the teeth's top stands 27.87 mm behind the crest's top
+     x -15..-10: teeth's top y -138.25, crest's top y -101.03, teeth minus crest -37.21 mm; the teeth's top stands 26.83 mm behind the crest's top
+     x -10.. -5: teeth's top y -135.19, crest's top y -101.73, teeth minus crest -33.46 mm; the teeth's top stands 26.03 mm behind the crest's top
+     x  -5.. +0: teeth's top y -134.76, crest's top y -101.13, teeth minus crest -33.63 mm; the teeth's top stands 25.56 mm behind the crest's top
+     x  +0.. +5: teeth's top y -135.43, crest's top y -101.94, teeth minus crest -33.49 mm; the teeth's top stands 26.78 mm behind the crest's top
+     x  +5..+10: teeth's top y -139.27, crest's top y -134.88, teeth minus crest  -4.39 mm; the teeth's top stands 12.84 mm behind the crest's top
+     x +10..+15: teeth's top y -136.77, crest's top y -100.95, teeth minus crest -35.82 mm; the teeth's top stands 27.52 mm behind the crest's top
+     x +15..+20: teeth's top y -136.93, crest's top y  -84.33, teeth minus crest -52.60 mm; the teeth's top stands 25.67 mm behind the crest's top
+     x +20..+25: teeth's top y -134.62, crest's top y  -66.19, teeth minus crest -68.43 mm; the teeth's top stands 27.02 mm behind the crest's top
+     x +25..+30: teeth's top y -132.06, crest's top y  -61.75, teeth minus crest -70.31 mm; the teeth's top stands 36.51 mm behind the crest's top
+  A jawOpen alone set to 0.28: lower teeth points 1263, x -46.6..44.4 mm, y -152.1..-120.9, z -47.5..42.4; skin points that go with the jaw 3039
+     x -30..-25: teeth's top y -121.27, crest's top y  -65.80, teeth minus crest -55.47 mm; the teeth's top stands 33.99 mm behind the crest's top
+     x -25..-20: teeth's top y -123.61, crest's top y  -72.61, teeth minus crest -51.01 mm; the teeth's top stands 19.03 mm behind the crest's top
+     x -20..-15: teeth's top y -125.17, crest's top y  -95.40, teeth minus crest -29.77 mm; the teeth's top stands 21.43 mm behind the crest's top
+     x -15..-10: teeth's top y -126.59, crest's top y -100.13, teeth minus crest -26.46 mm; the teeth's top stands 19.92 mm behind the crest's top
+     x -10.. -5: teeth's top y -123.40, crest's top y -100.85, teeth minus crest -22.55 mm; the teeth's top stands 19.37 mm behind the crest's top
+     x  -5.. +0: teeth's top y -122.94, crest's top y -100.25, teeth minus crest -22.69 mm; the teeth's top stands 18.84 mm behind the crest's top
+     x  +0.. +5: teeth's top y -123.60, crest's top y -101.05, teeth minus crest -22.55 mm; the teeth's top stands 20.17 mm behind the crest's top
+     x  +5..+10: teeth's top y -128.17, crest's top y -122.77, teeth minus crest  -5.40 mm; the teeth's top stands 13.62 mm behind the crest's top
+     x +10..+15: teeth's top y -124.91, crest's top y -100.05, teeth minus crest -24.86 mm; the teeth's top stands 21.17 mm behind the crest's top
+     x +15..+20: teeth's top y -125.24, crest's top y  -83.43, teeth minus crest -41.81 mm; the teeth's top stands 19.47 mm behind the crest's top
+     x +20..+25: teeth's top y -123.19, crest's top y  -65.29, teeth minus crest -57.90 mm; the teeth's top stands 21.02 mm behind the crest's top
+     x +25..+30: teeth's top y -121.09, crest's top y  -60.87, teeth minus crest -60.22 mm; the teeth's top stands 30.72 mm behind the crest's top
