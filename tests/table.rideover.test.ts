@@ -202,6 +202,12 @@ const stroke = (seed: number, speed: number, at: number) => {
   const end = far - 0.1;
   const pairs = A.things.list.filter((o) => !cards.includes(o) && hasKind(o.kind)).map((o) => [o, thingById(B.things, o.id)!] as const);
   const heading = new Map<string, Flat>();
+  // THE HEADING BY THE STROKE'S OWN STEPS (the lead's B4926 (2), Dec 9, 2026): the way the twin with no card last
+  // moved on a tick of the stroke itself, the hand still going (`stroking`). `heading` above is the way it last
+  // moved on ANY tick, the 900 ticks of coming to rest after the stroke included: a stack that comes down onto
+  // other stacks and settles there by a millimetre or two takes that small step's way as its heading.
+  const headingStroke = new Map<string, Flat>();
+  let stroking = false;
   let sinkMm = 0;
   let raisedMm = 0;
   let over = 0;
@@ -212,6 +218,7 @@ const stroke = (seed: number, speed: number, at: number) => {
     pairs.forEach(([o, n], i) => {
       const went = Math.hypot(n.p[0] - was[i]![0]!, n.p[2] - was[i]![1]!);
       if (went > 1e-6) heading.set(o.id, [(n.p[0] - was[i]![0]!) / went, (n.p[2] - was[i]![1]!) / went]);
+      if (went > 1e-6 && stroking) headingStroke.set(o.id, [(n.p[0] - was[i]![0]!) / went, (n.p[2] - was[i]![1]!) / went]);
       if (o.heldBy !== null || o.data.path || Math.abs(o.p[0]) > 0.4 || Math.abs(o.p[2] - 0.2) > 0.4) return;
       const poly = footprintOf(o);
       cards.forEach((card, k) => {
@@ -230,7 +237,9 @@ const stroke = (seed: number, speed: number, at: number) => {
     const now: [number, number, number] = [placeA.at[0] + ux * s, y, placeA.at[1] + uz * s];
     pushWith(A.things, was, now, null, clock.tickHz);
     pushWith(B.things, was, now, null, clock.tickHz);
+    stroking = true;
     both();
+    stroking = false;
     was = now;
   }
   let ticks = 0;
@@ -238,19 +247,35 @@ const stroke = (seed: number, speed: number, at: number) => {
     both();
     if (pairs.every(([o, n]) => (o.asleep || o.heldBy !== null) && (n.asleep || n.heldBy !== null)) && cards.every((c) => c.asleep)) break;
   }
-  return { A, B, cards, cardsWas, polys, placeA, placeB, pairs, heading, sinkMm, raisedMm, over, ticks };
+  return { A, B, cards, cardsWas, polys, placeA, placeB, pairs, heading, headingStroke, sinkMm, raisedMm, over, ticks };
+};
+/** One stroke is made once: the two rows of the 48 strokes read the same two worlds at rest (nothing is written to them). */
+const made = new Map<string, ReturnType<typeof stroke>>();
+const strokeOnce = (seed: number, speed: number, at: number): ReturnType<typeof stroke> => {
+  const key = `${seed} ${speed} ${at}`;
+  let r = made.get(key);
+  if (!r) made.set(key, (r = stroke(seed, speed, at)));
+  return r;
 };
 
 describe("what slides over the ranking card or the house card rides over it and lies where it would with no card (things.ts, B1396 3, B1461 3 to 5)", () => {
-  it(`${SEEDS.length * SPEEDS.length * 4} strokes (seeds ${SEEDS.join(", ")}; ${SPEEDS.join(", ")} m/s; the player's two places of stacks, his roll, and one stack laid alone before the house card), each beside the same stroke with neither card`, () => {
+  // TWO ROWS OF THE SAME 48 STROKES (the lead's B4926 (2), Dec 9, 2026). The first is the row as it stood: each
+  // thing's heading is the way its twin with no card last moved on any tick. The second reads the heading from
+  // the stroke's own steps (`headingStroke`; a thing that did not move while the hand went keeps the first row's
+  // heading, and the row counts those), and says every thing of bar (b) that is not at its place, not the first.
+  const TITLE = `${SEEDS.length * SPEEDS.length * 4} strokes (seeds ${SEEDS.join(", ")}; ${SPEEDS.join(", ")} m/s; the player's two places of stacks, his roll, and one stack laid alone before the house card), each beside the same stroke with neither card`;
+  for (const by of ["last step", "stroke"] as const) it(by === "last step" ? TITLE : `the same ${SEEDS.length * SPEEDS.length * 4} strokes, each thing's heading read from the stroke's own steps (B4926 (2)): every thing that would end on a card's place lies at the nearer of the two clear places along that heading`, () => {
     const rows: string[] = [];
+    const missed: string[] = [];
+    let byStroke = 0;
+    let byLast = 0;
     const sum = { strokes: 0, over: 0, wentOn: 0, ahead: 0, goneBack: 0, turned: 0, apartMm: 0, sinkMm: 0, raisedMm: 0 };
     for (const seed of SEEDS) {
       const places = moneyPlaces(makeWorld(seed).things).length;
       expect(places, `seed ${seed}: the player's places of money`).toBe(3);
       for (const speed of SPEEDS) for (let at = 0; at < places + 1; at++) {
         const label = `seed ${seed}, ${speed} m/s, place ${at}`;
-        const r = stroke(seed, speed, at);
+        const r = strokeOnce(seed, speed, at);
         expect(r.ticks, `${label}: both worlds at rest within 900 ticks of the stroke's end`).toBeLessThan(900);
         expect(JSON.stringify(r.cards.map((c) => [c.p, c.q])), `${label}: the two cards lie at home as they lay`).toBe(r.cardsWas);
         // (d)
@@ -282,7 +307,9 @@ describe("what slides over the ranking card or the house card rides over it and 
           const seat = (o.owner ?? "You") as SeatName;
           const side = isPastLineOf(seat, [n.p[0], n.p[2]]);
           expect(isPastLineOf(seat, [o.p[0], o.p[2]]), `${label}: ${o.id} is on the side of ${seat}'s line where it lies with no card (past it: ${side})`).toBe(side);
-          const head = r.heading.get(o.id) ?? [0, 0];
+          const ofStroke = by === "stroke" ? r.headingStroke.get(o.id) : undefined;
+          if (by === "stroke") { if (ofStroke) byStroke++; else byLast++; }
+          const head = ofStroke ?? r.heading.get(o.id) ?? [0, 0];
           const from: Flat = [n.p[0], n.p[2]];
           const on = placeAlong(o, r.polys, from, head, HEAD_MM);
           const back = placeAlong(o, r.polys, from, [-head[0], -head[1]], HEAD_MM);
@@ -294,7 +321,10 @@ describe("what slides over the ranking card or the house card rides over it and 
           const to = okOn && okBack ? (farOf(on) <= farOf(back) + 1e-6 ? on : back) : okOn ? on : okBack ? back : null;
           if (to === on) ahead++;
           else if (to === back) goneBack++;
-          if (to) expect(Math.hypot(o.p[0] - to[0], o.p[2] - to[1]) * 1000, `${label}: ${o.id} from the first place ${HEAD_MM} mm clear of the cards ${to === on ? "on" : "back"} along its heading, mm`).toBeLessThanOrEqual(0.05);
+          if (to && by === "stroke") {
+            const offMm = Math.hypot(o.p[0] - to[0], o.p[2] - to[1]) * 1000;
+            if (!(offMm <= 0.05)) missed.push(`${label}: ${o.id} ${offMm.toFixed(2)} mm from the first place ${HEAD_MM} mm clear of the cards ${to === on ? "on" : "back"} along its heading (${head[0].toFixed(4)}, ${head[1].toFixed(4)}); it lies at (${(o.p[0] * 1000).toFixed(2)}, ${(o.p[2] * 1000).toFixed(2)}) mm, that place is (${(to[0] * 1000).toFixed(2)}, ${(to[1] * 1000).toFixed(2)}) mm`);
+          } else if (to) expect(Math.hypot(o.p[0] - to[0], o.p[2] - to[1]) * 1000, `${label}: ${o.id} from the first place ${HEAD_MM} mm clear of the cards ${to === on ? "on" : "back"} along its heading, mm`).toBeLessThanOrEqual(0.05);
           else {
             // Neither keeps its side or is free: the nearest free place on its side, with the rest gap.
             turned++;
@@ -323,6 +353,8 @@ describe("what slides over the ranking card or the house card rides over it and 
     expect(sum.strokes).toBe(SEEDS.length * SPEEDS.length * 4);
     expect(sum.over, "thing-ticks over a card in all the strokes").toBeGreaterThan(100);
     expect(sum.wentOn, "things that would end on a card's place, in all the strokes").toBeGreaterThan(0);
+    if (by === "stroke") console.log(`MEASURED the heading read from the stroke's own steps: of the ${sum.wentOn} things that would end on a card's place ${byStroke} moved while the hand went and take that heading, ${byLast} did not and keep the way they last moved; not at their place by bar (b): ${missed.length}${missed.length ? `:\n${missed.join("\n")}` : ""}`);
+    if (by === "stroke") expect(missed, "things that would end on a card's place and do not lie at the nearer clear place along the stroke's heading").toEqual([]);
     console.log(`MEASURED ${sum.strokes} strokes, each beside the same stroke with neither card:\n${rows.join("\n")}\nIn all: ${sum.over} thing-ticks over a card; ${sum.wentOn} things would end on a card's place: ${sum.ahead} went on along their heading to ${HEAD_MM} mm clear, ${sum.goneBack} back along it, ${sum.turned} to the nearest free place on their side; every other thing within ${sum.apartMm.toFixed(3)} mm of its place with no card; the count past the line the same as with no card in ${sum.strokes} of ${sum.strokes}; the most under a card's top ${sum.sinkMm.toFixed(3)} mm, the most raised ${sum.raisedMm.toFixed(2)} mm.`);
   });
 
