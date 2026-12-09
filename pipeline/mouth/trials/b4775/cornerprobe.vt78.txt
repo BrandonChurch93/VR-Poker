@@ -1,0 +1,20 @@
+/tmp/vinB/VT78/vince-head.film.glb: points 24524; part 5: 315 (own 241, the lip loop's copies 74; loop points of any part 74); colour type 5121 one 255.0; texel [1.0, 1.0, 1.0]
+hollowSides as read: from 26 to 40 mm across from the middle x -1.0 mm; own points at s = 0: 55, between: 56, at s = 1: 130
+  paint (linear) of s = 0: least [0.071, 0.016, 0.016], median [0.251, 0.063, 0.055], greatest [1.0, 0.314, 0.286]; distinct colours 14
+  paint (linear) of 0 < s < 1: least [0.071, 0.016, 0.016], median [0.247, 0.057, 0.049], greatest [1.0, 0.275, 0.247]; distinct colours 26
+  paint (linear) of s = 1: least [0.078, 0.016, 0.016], median [0.298, 0.059, 0.051], greatest [0.298, 0.075, 0.067]; distinct colours 20
+  paint (linear) of the lip loop's copies of part 5: least [0.22, 0.043, 0.039], median [0.22, 0.043, 0.039], greatest [0.22, 0.043, 0.039]; distinct colours 1
+triangles of the head draw 43171; made of the hollow's own points alone 432; with a loop copy 122
+  the head's -x side (picture-right at the laugh, seen from the seat: said by the still, not by this file): all three points at s = 1: 91 triangles on 65 points; area sum 6204 mm2, median 63.9, greatest 181.1; longest edge median 24.7 mm, greatest 31.2;
+      the triangles' own normals stand 49 degrees (median) and 122 (greatest) from their mean; within 10 degrees of it: 6 triangles, 585 mm2; the points' stored normals 0 / 0 degrees from their mean;
+      paint (linear) least [0.078, 0.016, 0.016], greatest [0.298, 0.075, 0.067], distinct 20; x -66.3 to -41.2, y -148.6 to -69.6, z -45.3 to 31.9 mm
+  the head's -x side (picture-right at the laugh, seen from the seat: said by the still, not by this file): all three past fromMm, not all at s = 1: 48 triangles on 51 points; area sum 3030 mm2, median 68.1, greatest 139.6; longest edge median 23.3 mm, greatest 39.2;
+      the triangles' own normals stand 61 degrees (median) and 92 (greatest) from their mean; within 10 degrees of it: 0 triangles, 0 mm2; the points' stored normals 0 / 0 degrees from their mean;
+      paint (linear) least [0.071, 0.016, 0.016], greatest [1.0, 0.275, 0.247], distinct 31; x -55.8 to -27.4, y -151.3 to -66.7, z -45.2 to 43.8 mm
+  the head's +x side: all three points at s = 1: 91 triangles on 65 points; area sum 6207 mm2, median 63.1, greatest 178.7; longest edge median 24.6 mm, greatest 30.5;
+      the triangles' own normals stand 50 degrees (median) and 121 (greatest) from their mean; within 10 degrees of it: 6 triangles, 736 mm2; the points' stored normals 0 / 0 degrees from their mean;
+      paint (linear) least [0.078, 0.016, 0.016], greatest [0.298, 0.075, 0.067], distinct 20; x 39.2 to 64.3, y -148.6 to -69.6, z -44.3 to 33.2 mm
+  the head's +x side: all three past fromMm, not all at s = 1: 48 triangles on 51 points; area sum 3018 mm2, median 63.5, greatest 145.8; longest edge median 22.4 mm, greatest 38.3;
+      the triangles' own normals stand 60 degrees (median) and 93 (greatest) from their mean; within 10 degrees of it: 0 triangles, 0 mm2; the points' stored normals 0 / 0 degrees from their mean;
+      paint (linear) least [0.071, 0.016, 0.016], greatest [1.0, 0.267, 0.239], distinct 31; x 25.4 to 53.8, y -151.3 to -66.7, z -44.2 to 43.4 mm
+wrote /tmp/vinB/VT78/probe.film.glb: the hollow painted by zone (s = 1 blue, between green, s = 0 yellow, the loop's copies magenta); every other byte as the file's

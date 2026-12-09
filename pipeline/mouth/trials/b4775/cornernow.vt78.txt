@@ -1,0 +1,10 @@
+VT78 film as it stands, the hollow's px (the parts still's white, inside the box of the upper row's px widened by half its width to each side and by its height up and three times its height down) in the lit still
+  the laugh, 13.3 degrees: upper row x 310..635, y 569..634; hollow px 15196 (x 226..717, y 538..677), median [41, 5, 3], red over 70: 2378, over 50: 3201, red 85 to 95: 1885
+  the laugh, 26.3 degrees: upper row x 425..587, y 555..586; hollow px 3766 (x 383..628, y 539..608), median [41, 6, 3], red over 70: 626, over 50: 845, red 85 to 95: 457
+  the spoken frame C6.10 f14, 13.3 degrees: upper row x 434..702, y 592..619; hollow px 14781 (x 398..737, y 602..699), median [40, 5, 3], red over 70: 187, over 50: 1338, red 85 to 95: 34
+  the spoken frame, 26.3 degrees: upper row x 488..620, y 566..579; hollow px 3628 (x 469..638, y 571..617), median [40, 5, 3], red over 70: 58, over 50: 308, red 85 to 95: 8
+the two corner boxes at the laugh, 13.3 degrees (m2's, in still px), the hollow's px in VT78's lit still:
+  left (x 235..270, y 545..580): hollow px 771; red 5th centile 32, median 90, 95th 91; median colour [90, 17, 13]; red over 70: 591, over 50: 603; neighbour steps of red over 20: 78 of 1471
+  right (x 660..700, y 545..585): hollow px 1323; red 5th centile 34, median 90, 95th 91; median colour [90, 17, 13]; red over 70: 996, over 50: 1012; neighbour steps of red over 20: 66 of 2566
+the copy's cut (/tmp/apcopy/F2.png, crop 1650,480,1940,648; a copy in /tmp), its dark px (Lum under 60, red over green): first fifth of the opening's width median 56, 23, 19; the middle fifth 51, 16, 14; the last fifth 88, 45, 34 (170 px, the lip's edge among them)
+the head's pair x (no mouth's fit, the light's switch on): the same boxes' hollow px median 2, 0, 0 and 1, 0, 0

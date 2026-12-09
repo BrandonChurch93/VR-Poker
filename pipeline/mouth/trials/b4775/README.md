@@ -31,3 +31,30 @@ One blind sheet by commit on the branch sheets/mouth1 (never merged, never named
 while the readers are out; the key is with the lead alone.
 
 NOT DONE: no reader's answer is in; film is not fitted with SR1; tsc and the tests were not run on the SR1 branch's commit; nothing is named or placed.
+
+## B4775 (1): the print before the corners' trial: what the flat dark-red faces inside both corners are (12:40 to 12:52 AM MT, Dec 9)
+
+The readers of m370 and x2 on m375: straight-edged dark red faces, flat maroon planes, inside both corners of Vince's laughing mouth on film at 13.3
+degrees upright. `cornerprobe.py`, `cornerprobe.vt78.txt`, `cornerzones.vt78.txt`, `cornernow.vt78.txt` (VT78's film, the carried base; no fit).
+
+MEASURED in the file: the film's hollow is 241 own points and 74 copies of the lip loop, 432 triangles of own points alone. hollowSides (26 to 40 mm
+across from the middle at x -1.0 mm, cap 0.3, 0.075, 0.065) holds 130 own points at its full share and 56 between; 108 were brought down by it. On each
+side 91 triangles have all three points at the full share: 6,204 and 6,207 mm2, median area 64 mm2, longest edge median 24.7 mm and up to 31.2 mm (the
+laughing opening is some 80 mm wide). Every one of the hollow's own points on a side carries one and the same stored normal (0 degrees apart), while
+the triangles' own normals stand 49 degrees (median) from their mean: the light falls on each as on one flat sheet. Their paint (linear) runs from
+0.078, 0.016, 0.016 to the cap's 0.298, 0.075, 0.067; the points brought down stand at the cap exactly.
+
+MEASURED in ONE probe draw (the hollow's points painted by their share, the head lit as ever; the usual laugh, 13.3 degrees): in both corner boxes
+(still x 235..270, y 545..580 and x 660..700, y 545..585) the hollow's px are the full-share zone (750 of 771 and 1,306 of 1,323 px), the rest the lip
+loop's copies (21 and 17 px). In VT78's own lit still those px read 90, 17, 13 (5th centile of red 32, median 90, 95th 91). Over the whole mouth
+2,378 of the hollow's 15,196 px read red over 70: 1,920 of them the full-share zone (median 90, 17, 13; 1,885 px within red 85 to 95), 357 the lip
+loop's copies (109, 33, 24: the rim the skin is sewn to, one paint 0.22, 0.043, 0.039, lit by the head's normals), 52 the middle, 11 between.
+The copy's inside (a /tmp copy of F2, the cut's dark px): 56, 23, 19 at its first fifth, 51, 16, 14 in the middle. The head's pair x: 2, 0, 0.
+
+So the faces are: the large triangles of the hollow's side walls whose points hollowSides brought down to its cap. One paint and one normal give one
+tone, 90, 17, 13, where the copy's inside reads 51 to 56 red; their straight edges are the triangles' own edges (toward points with the hollow's
+darker paint) and the lips' rim. They are older than VT78 (the same px in VT69 and the carried VT67). The 357 px of the lip loop's copies are a second
+thing and are not the hollow's own points.
+
+A find on the tools: `unlithead.py` laid over a head on the scratch tree /tmp/wt231 gives a lit still with NO head drawn (the neck's stump and the
+wall; the parts picture is as ever). Two draws went on that (the zone probe and VT78 plain); their stills are cleared. The probe was drawn again lit.
