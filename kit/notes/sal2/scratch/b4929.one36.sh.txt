@@ -1,0 +1,6 @@
+#!/bin/bash
+# one36.sh <name> <tier> <seat ""|1> [form file | none]   (draw36 = draw25 + P1 + a pose; today's form F7; env P1PX at the close eye, env RIM at the others; env STEP, LINE for a pose)
+cd /home/user/workspace/vr
+D=/tmp/k/thirteen/face; P=/tmp/k/thirteen/p1
+PRE=1 FORM="$(cat $D/F7.json)" SEAT=$3 timeout 900 node $P/draw36.mjs $D/$1 $2 > $D/$1.log 2>&1
+echo "EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/$1.log

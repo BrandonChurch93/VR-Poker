@@ -1,0 +1,36 @@
+# poses.py (B4929 (3)) SCRATCH, a read: P1's band at rest and at three poses, each against today's draw of the same pose from the same eye.
+# The band's px: the px of the wing's kind map at which P1's still and today's still differ (the two draws share every point; the take is
+#   the same; so a px that differs is a px the band paints). Given with them: those of Lum under 0.30 / 0.55 of the wing's middle Lum.
+# A band px HAS SKIN BESIDE IT if a px of the head's kind map lies within 0.06 W of it on its own row (either way); W = 256 px, rest's.
+#   Also given: the count with the head's px sought within 0.06 W in any direction.
+# The kind maps of P1's draw and of today's draw of the same pose are compared byte for byte in their px (wing, head, shirt).
+import sys, numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+T='/tmp/k/thirteen/face/'; W=256; REACH=int(round(0.06*W))
+POSES=[('rest','p1_g_%s','f7_g_%s'),('tick 58','p1_t58_%s','f7_t58_%s'),('tick 124','p1_t124_%s','f7_t124_%s'),('laugh (F1.03, tick 285)','p1_laugh_%s','f7_laugh_%s')]
+L=lambda a: 0.299*a[...,0]+0.587*a[...,1]+0.114*a[...,2]
+for t in ('rough','film'):
+    for name,p,f in POSES:
+        dp=T+p%t+'/'+t+'.'; df=T+f%t+'/'+t+'.'
+        try: sp=np.asarray(Image.open(dp+'still.png').convert('RGB')).astype(float); sf=np.asarray(Image.open(df+'still.png').convert('RGB')).astype(float)
+        except FileNotFoundError as e: print(t,name,': no draw yet'); continue
+        same=[]
+        for k in ('wing','head','shirt','headnowing','headalone'):
+            a=np.asarray(Image.open(dp+k+'.png').convert('RGB')); b=np.asarray(Image.open(df+k+'.png').convert('RGB')); same.append(f"{k} {int((a!=b).any(-1).sum())}")
+        wg=np.asarray(Image.open(dp+'wing.png').convert('L'))>127; hd=np.asarray(Image.open(dp+'head.png').convert('L'))>127
+        d=np.abs(sp-sf).max(-1); band=wg&(d>0); out=(~wg)&(d>0)
+        med=np.median(L(sf)[wg]); lp=L(sp)
+        ys,xs=np.nonzero(band)
+        # skin on the row within REACH
+        k=np.ones((1,2*REACH+1),bool); near_row=nd.binary_dilation(hd,structure=k)
+        yy,xx=np.ogrid[-REACH:REACH+1,-REACH:REACH+1]; disc=(yy*yy+xx*xx)<=REACH*REACH; near_any=nd.binary_dilation(hd,structure=disc)
+        n=int(band.sum()); nr=int((band&~near_row).sum()); na=int((band&~near_any).sum())
+        d30=band&(lp<0.30*med); d55=band&(lp<0.55*med)
+        cx=int(np.median(np.nonzero(hd)[1])) if hd.any() else 0
+        hy=np.nonzero(hd[:, max(0,cx-1):cx+2].any(1))[0]; chin=int(hy.max()) if len(hy) else -1
+        print(f"{t} {name}: band px {n} (left of the head's middle column {int((band[:, :cx]).sum())}, right {int(band[:, cx:].sum())}; rows y {ys.min() if n else '-'} to {ys.max() if n else '-'}); "
+              f"with NO skin within 0.06 W on its row {nr} ({(nr/n if n else 0):.2f}), in any direction {na} ({(na/n if n else 0):.2f}); "
+              f"of the band px, Lum under 0.30 of the wing's {int(d30.sum())} (no skin on the row {int((d30&~near_row).sum())}), under 0.55 {int(d55.sum())} (no skin on the row {int((d55&~near_row).sum())}); "
+              f"band px mean Lum {(lp[band].mean()/med if n else 0):.2f} of the wing's ({med:.0f}); px that differ outside the wing's kind map {int(out.sum())}; "
+              f"the head's lowest row at its middle column y {chin}, column {cx}; kind maps' px that differ from today's: {', '.join(same)}")

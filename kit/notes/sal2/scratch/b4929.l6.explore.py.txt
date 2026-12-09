@@ -1,0 +1,36 @@
+import numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+CUT=(1193,516,1525,818); cx,jaw,W=163,174,214
+a=np.asarray(Image.open('/dev/shm/sal2w/copy_v1.png').convert('RGB').crop(CUT)).astype(float); R,G,B=a[...,0],a[...,1],a[...,2]; Rz=np.maximum(R,1)
+L=0.299*R+0.587*G+0.114*B
+sk=(R>=85)&(G>B)&(G/Rz<=0.58)&(B/Rz<=0.50); lab,n=nd.label(sk); big=1+int(np.argmax(nd.sum(sk,lab,range(1,n+1)))); skf=nd.binary_fill_holes(lab==big)
+co=(~skf)&(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+H,Wd=co.shape
+for side,sn in ((-1,'left'),(1,'right')):
+    print(sn)
+    rows=[]
+    for y in range(jaw-int(0.5*W),H):
+        row=co[y]; xs=range(0,cx) if side<0 else range(Wd-1,cx,-1); found=None; it=iter(xs)
+        for x in it:
+            if row[x]:
+                e=x
+                while 0<=e-side<Wd and row[e-side] and (e-side-cx)*side>0: e-=side
+                nn=abs(e-x)+1
+                if nn>=0.02*W: found=(x,e,nn); break
+                for _ in range(nn-1): next(it,None)
+        rows.append((y,found))
+    med=np.median([L[y,min(r[0],r[1]):max(r[0],r[1])+1].mean() for y,r in rows if r and y>=jaw-int(0.1*W) and y<=jaw+int(0.2*W)])
+    print(' wing middle Lum',round(med))
+    for y,r in rows:
+        if not r: continue
+        if y>jaw+int(0.26*W): break
+        if (y-jaw)%3: continue
+        s=''
+        for k in range(1,23):
+            x=r[1]-side*k
+            if not (0<=x<Wd): break
+            q=L[y,x]/med
+            ch='S' if skf[y,x] else ('C' if co[y,x] else ('#' if q<0.20 else 'd' if q<0.30 else 'm' if q<0.50 else 'o'))
+            s+=ch
+        print(f'  y {y:3d} ({(y-jaw)/W:+.2f} W) outer {r[0]:3d} inner {r[1]:3d} n {r[2]:2d} | {s} | Lum/wing next 8: '+' '.join(f'{L[y,r[1]-side*k]/med:.2f}' for k in range(1,9)))

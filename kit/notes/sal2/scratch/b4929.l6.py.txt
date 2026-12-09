@@ -1,0 +1,150 @@
+# SCRATCH B4924 (2), (5): L6, the parting beside the jaw, by one rule on the copy and on a drawn still.
+# B4929 (1): THE CHIN ROW, in words: the chin row is the lowest row of the face's skin at the head's centre column. W is the head's
+#   breadth, lit rim in, on the row 0.60 W over the chin row. (On the copy the skin is found by colour: chin row 174, centre column 163,
+#   W 214 in the cut. On a draw at the close eye the head is found by its kind map: chin row 562, centre column 352, W 256.)
+# B4929 (1): the threshold THR = 0.30 is the builder's own (Sal's scene's second), not a reader's number. Every number read with it is
+#   printed with the copy's readings at 0.27 and at 0.33 beside it (table.py). The lead's two ranges (L6c Lum 0.13 to 0.27 of the wing's,
+#   L6d breadth 0.013 to 0.046 W) are not moved by it.
+# B4929 (1): where the copy is found by colour and a draw by its kind maps, both readings of the draw are printed (kind maps; by colour)
+#   until one is shown to be the outline's. By colour is printed for the rough tier alone: on the film still the copy's skin rule takes
+#   45,590 of the head's 95,899 px and the cream rule takes 37,918 of them, so by colour the wing and the lower face are one shape there.
+# THE RULE, each side, on a picture with the chin row, the centre column and W as the two-edges rule finds them,
+# the face's skin and the cream px as the leaf rule finds them (leaf.py):
+#   The wing: the joined cream shape on that side that holds the wing's run on the row 0.03 W over the tip row.
+#   On each row over the chin row the wing's run is the outermost joined run of the wing's px; its inner end is the end toward the face.
+#   A row is a BESIDE row if the face's skin lies within 0.06 W of the inner end, toward the face.
+#   The wing's Lum: the middle Lum of the wing's px on the beside rows.
+#   On a beside row the parting's px are the px between the inner end and 0.06 W from it toward the face whose Lum is under
+#   THR of the wing's Lum, taken as the first joined run of them that begins within 0.02 W of the inner end (skin or not).
+#   The row HOLDS a parting if that run is 0.009 W long or more. Its breadth = the run's px over W; its Lum = the run's mean over the wing's.
+#   Heights are written as W over the chin row.
+import sys, numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+def runs_of(co,cx,jaw,W,side):
+    H,Wd=co.shape; runs={}
+    for y in range(0,H):
+        row=co[y]; xs=range(0,cx) if side<0 else range(Wd-1,cx,-1); found=None; it=iter(xs)
+        for x in it:
+            if row[x]:
+                e=x
+                while 0<=e-side<Wd and row[e-side] and (e-side-cx)*side>0: e-=side
+                n=abs(e-x)+1
+                if n>=0.02*W: found=(x,e,n); break
+                for _ in range(n-1): next(it,None)
+        runs[y]=found
+    return runs
+def tiprow(runs,cx,jaw,W,H):
+    tip=None; miss=0; prev=None
+    for y in range(jaw,H):
+        r=runs[y]
+        if r is None:
+            miss+=1
+            if miss>=3: break
+            continue
+        if prev is not None and abs(r[0]-cx)<=abs(prev[0]-cx)-0.04*W: break
+        miss=0; prev=r; tip=y
+    return tip
+def measure(rgb,sk,co,cx,jaw,W,name,thr=0.30,pr=print,verbose=False):
+    R,G,B=rgb[...,0],rgb[...,1],rgb[...,2]; L=0.299*R+0.587*G+0.114*B; H,Wd=co.shape; out={}
+    for side,sn in ((-1,'left'),(1,'right')):
+        half=np.zeros_like(co); 
+        if side<0: half[:,:cx]=co[:,:cx]
+        else: half[:,cx+1:]=co[:,cx+1:]
+        runs=runs_of(half,cx,jaw,W,side); tip=tiprow(runs,cx,jaw,W,H)
+        if tip is None: pr(f"   {name} {sn}: no wing run under the chin row"); continue
+        y3=tip-int(round(0.03*W)); r3=runs.get(y3)
+        if r3 is None: pr(f"   {name} {sn}: no run 0.03 W over the tip row"); continue
+        lab,n=nd.label(half); wing=lab==lab[y3,(r3[0]+r3[1])//2]
+        wr=runs_of(wing,cx,jaw,W,side)
+        rows=[]
+        for y in range(0,jaw):
+            r=wr[y]
+            if not r: continue
+            xi=r[1]; reach=int(round(0.06*W)); seg=[xi-side*k for k in range(1,reach+1) if 0<=xi-side*k<Wd]
+            if not any(sk[y,x] for x in seg): continue
+            rows.append((y,r,seg))
+        if not rows: pr(f"   {name} {sn}: no beside row"); continue
+        med=np.median(np.concatenate([L[y,min(r[0],r[1]):max(r[0],r[1])+1] for y,r,_ in rows]))
+        hold=[]; allr=[]
+        for y,r,seg in rows:
+            q=[L[y,x]/med<thr for x in seg]; st=None
+            for k,v in enumerate(q):
+                if v and k<max(1,int(round(0.02*W))): st=k; break
+            n=0; lum=None
+            if st is not None:
+                e=st
+                while e<len(q) and q[e]: e+=1
+                n=e-st; lum=float(np.mean([L[y,seg[k]] for k in range(st,e)])/med)
+            h=(jaw-y)/W; allr.append((y,h,n,lum))
+            if n>=0.009*W: hold.append((y,h,n,lum))
+            if verbose: pr(f"      y {y} ({h:.3f} W over) inner end x {r[1]}: {n} px"+(f", Lum {lum:.2f}" if lum is not None else ""))
+        top=max(h for _,h,_,_ in allr); o=dict(rows=len(rows),top=top,hold=len(hold),med=med)
+        if hold:
+            hs=[h for _,h,_,_ in hold]; ns=np.array([n for *_,n,_ in hold]); ls=np.array([l for *_,l in hold])
+            cols=np.concatenate([[rgb[y,seg_x] for seg_x in []] for _ in []]) if False else None
+            o.update(hi=max(hs),lo=min(hs),bmed=float(np.median(ns))/W,bmin=ns.min()/W,bmax=ns.max()/W,lmean=float(ls.mean()),lmin=float(ls.min()),lmax=float(ls.max()))
+            # colour of the parting's px
+            px=[]
+            for y,r,seg in rows:
+                for (yy,h,n,l) in hold:
+                    if yy==y:
+                        q=[L[y,x]/med<thr for x in seg]; st=next(k for k,v in enumerate(q) if v); px+= [rgb[y,seg[k]] for k in range(st,st+n)]
+            c=np.mean(px,0); o['col']='#%02x%02x%02x'%tuple(int(v) for v in c)
+            pr(f"   {name} {sn} (THR {thr:.2f}; the wing's Lum {med:.0f}; {len(rows)} beside rows, the highest {top:.3f} W over the chin row): {len(hold)} rows hold a parting, from {o['lo']:.3f} to {o['hi']:.3f} W over the chin row; breadth middle {o['bmed']:.4f} W ({np.median(ns):.0f} px), least {o['bmin']:.4f}, most {o['bmax']:.4f}; Lum mean {o['lmean']:.2f} of the wing's (rows' least {o['lmin']:.2f}, most {o['lmax']:.2f}); mean colour {o['col']}")
+        else:
+            pr(f"   {name} {sn} (THR {thr:.2f}; the wing's Lum {med:.0f}; {len(rows)} beside rows, the highest {top:.3f} W over the chin row): no row holds a parting")
+        out[sn]=o
+    return out
+def copy(thr=0.30,verbose=False):
+    CUT=(1193,516,1525,818)
+    a=np.asarray(Image.open('/dev/shm/sal2w/copy_v1.png').convert('RGB').crop(CUT)).astype(float); R,G,B=a[...,0],a[...,1],a[...,2]; Rz=np.maximum(R,1)
+    sk=(R>=85)&(G>B)&(G/Rz<=0.58)&(B/Rz<=0.50); lab,n=nd.label(sk); big=1+int(np.argmax(nd.sum(sk,lab,range(1,n+1)))); sk=nd.binary_fill_holes(lab==big)
+    co=(~sk)&(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+    return measure(a,sk,co,163,174,214,"the copy",thr,verbose=verbose)
+if __name__=='__main__':
+    for t in (0.25,0.30,0.35,0.40): copy(t)
+    copy(0.30,True)
+# ---- L6e (the upper stretch) and L6b's share, added before any trial form is drawn ----
+def upper(rgb,sk,co,cx,jaw,W,name,lim=0.23,lo=0.11,hi=0.18,thr=0.30,pr=print):
+    # between = on a beside row, the px from the wing's inner end to the first px of the face's skin (neither end counted).
+    R,G,B=rgb[...,0],rgb[...,1],rgb[...,2]; L=0.299*R+0.587*G+0.114*B; H,Wd=co.shape; out={}
+    for side,sn in ((-1,'left'),(1,'right')):
+        half=np.zeros_like(co)
+        if side<0: half[:,:cx]=co[:,:cx]
+        else: half[:,cx+1:]=co[:,cx+1:]
+        runs=runs_of(half,cx,jaw,W,side); tip=tiprow(runs,cx,jaw,W,H)
+        if tip is None: pr(f"   {name} {sn}: no wing run"); continue
+        y3=tip-int(round(0.03*W)); r3=runs.get(y3); lab,n=nd.label(half); wing=lab==lab[y3,(r3[0]+r3[1])//2]; wr=runs_of(wing,cx,jaw,W,side)
+        up=[]; mid=[]; lums=[]; wl=[]; upq=[]
+        for y in range(0,jaw):
+            r=wr[y]
+            if not r: continue
+            xi=r[1]; seg=[xi-side*k for k in range(1,int(round(0.06*W))+1) if 0<=xi-side*k<Wd]
+            ks=[k for k,x in enumerate(seg) if sk[y,x]]
+            if not ks: continue
+            h=(jaw-y)/W; wl.append(L[y,min(r[0],r[1]):max(r[0],r[1])+1])
+            if h>lim: up.append(ks[0]); lums+=[L[y,seg[k]] for k in range(ks[0])]; upq.append([L[y,seg[k]] for k in range(ks[0])])
+            if lo<=h<=hi:
+                q=[L[y,x] for x in seg]; mid.append((y,q))
+        med=np.median(np.concatenate(wl))
+        held=0
+        for y,q in mid:
+            st=next((k for k,v in enumerate(q) if v/med<thr and k<max(1,int(round(0.02*W)))),None); n=0
+            if st is not None:
+                e=st
+                while e<len(q) and q[e]/med<thr: e+=1
+                n=e-st
+            held+= n>=0.009*W
+        pale=sum(1 for q in upq if sum(1 for v in q if v/med<0.55)>=0.009*W)
+        up=np.array(up) if up else np.array([0])
+        o=dict(pale=pale,upn=len(upq),upmost=up.max()/W,upmed=float(np.median(up))/W,uprows=len(up),share=(held/len(mid) if mid else None))
+        pr(f"   {name} {sn}: L6e over {lim:.2f} W over the chin row, {len(up)} beside rows: px between the wing and the skin, middle {np.median(up):.0f} px ({o['upmed']:.4f} W), most {up.max()} px ({o['upmost']:.4f} W)"+(f", their mean Lum {np.mean(lums)/med:.2f} of the wing's" if lums else "")+f"; of those rows, the rows with 0.009 W or more of such px under 0.55 of the wing's Lum: {pale} of {len(upq)}"+f"; L6b the beside rows from {lo:.2f} to {hi:.2f} W over the chin row that hold a parting: {held} of {len(mid)}"+(f" = {held/len(mid):.2f}" if mid else ""))
+        out[sn]=o
+    return out
+def copy_upper(**k):
+    CUT=(1193,516,1525,818)
+    a=np.asarray(Image.open('/dev/shm/sal2w/copy_v1.png').convert('RGB').crop(CUT)).astype(float); R,G,B=a[...,0],a[...,1],a[...,2]; Rz=np.maximum(R,1)
+    sk=(R>=85)&(G>B)&(G/Rz<=0.58)&(B/Rz<=0.50); lab,n=nd.label(sk); big=1+int(np.argmax(nd.sum(sk,lab,range(1,n+1)))); sk=nd.binary_fill_holes(lab==big)
+    co=(~sk)&(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+    return upper(a,sk,co,163,174,214,"the copy",**k)

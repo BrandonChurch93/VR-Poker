@@ -1,0 +1,24 @@
+#!/bin/bash
+# p1all.sh (B4924 (5), B4929 (3)): P1's draws and today's pose draws, one at a time, 10 s between two browser reads.
+# P1: the close eye at rest (the places found on the cloth), the seat, the side eyes, the poses (tick 58, tick 124 of D2.10's take; tick 285 of F1.03's take).
+# today (no band): the same three poses.
+D=/tmp/k/thirteen/face; P=/tmp/k/thirteen/p1
+rm -f $P/p1all.done
+for t in rough film; do P1PX=$P/rimpx.json $P/one36.sh p1_g_$t $t ""; sleep 10; done
+echo "CLOSE $(TZ=America/Boise date '+%-I:%M:%S %p')" > $P/p1all.close
+for t in rough film; do export RIM=$D/p1_g_$t/$t.rim.json
+  STEP=58 $P/one36.sh p1_t58_$t $t ""; sleep 10
+  STEP=124 $P/one36.sh p1_t124_$t $t ""; sleep 10
+  LINE=F1.03 STEP=285 $P/one36.sh p1_laugh_$t $t ""; sleep 10
+  unset RIM
+  STEP=58 $P/one36.sh f7_t58_$t $t ""; sleep 10
+  STEP=124 $P/one36.sh f7_t124_$t $t ""; sleep 10
+  LINE=F1.03 STEP=285 $P/one36.sh f7_laugh_$t $t ""; sleep 10
+done
+echo "POSES $(TZ=America/Boise date '+%-I:%M:%S %p')" > $P/p1all.poses
+for t in rough film; do RIM=$D/p1_g_$t/$t.rim.json $P/one36.sh p1_${t}_seat $t 1; sleep 10; done
+for s in L:-0.15 R:0.15; do IFS=: read sn x <<< "$s"
+  export CAMS="{\"pos\":[$x,1.2,0.9],\"target\":[0.03,1.16,-0.58],\"fov\":30}"
+  for t in rough film; do RIM=$D/p1_g_$t/$t.rim.json $P/one36.sh p1_${t}_side$sn $t ""; sleep 10; done
+done
+echo "DONE $(TZ=America/Boise date '+%-I:%M:%S %p')" > $P/p1all.done

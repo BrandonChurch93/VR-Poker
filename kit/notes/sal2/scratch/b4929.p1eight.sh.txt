@@ -1,0 +1,12 @@
+#!/bin/bash
+# p1eight.sh (B4924 (5)): P1's eight draws, one at a time, 10 s between two browser reads: the close eye (the places found), then the seat and the side eyes (the same places)
+D=/tmp/k/thirteen/face; P=/tmp/k/thirteen/p1
+rm -f $P/p1eight.done
+for t in rough film; do P1PX=$P/rimpx.json $P/one36.sh p1_g_$t $t ""; sleep 10; done
+if [ "$1" = "close" ]; then echo "CLOSE $(TZ=America/Boise date '+%-I:%M:%S %p')" > $P/p1eight.done; exit; fi
+for t in rough film; do RIM=$D/p1_g_$t/$t.rim.json $P/one36.sh p1_${t}_seat $t 1; sleep 10; done
+for s in L:-0.15 R:0.15; do IFS=: read sn x <<< "$s"
+  export CAMS="{\"pos\":[$x,1.2,0.9],\"target\":[0.03,1.16,-0.58],\"fov\":30}"
+  for t in rough film; do RIM=$D/p1_g_$t/$t.rim.json $P/one36.sh p1_${t}_side$sn $t ""; sleep 10; done
+done
+echo "DONE $(TZ=America/Boise date '+%-I:%M:%S %p')" > $P/p1eight.done

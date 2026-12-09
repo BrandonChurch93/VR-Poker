@@ -1,0 +1,42 @@
+# SCRATCH P1 (the ONE parting trial, B4924 (5)): the px of the wing's inner end (the end beside the jaw) on today's close stills,
+# on the rows of the lower run, one px inside the wing; for draw36.mjs to find their places in space on the wing's own surface.
+# Rows: from 0.05 W to 0.22 W over the chin row, less 3 px at each end for the band's round ends. Each row gives two px: the inner end's own,
+# and the px 0.0105 W from it square to the edge on the wing's side; the band's radius in space at that place is the distance from the
+# second place to the line through the first places.
+import sys, json, numpy as np
+sys.path.insert(0,'/tmp/k/thirteen/l6'); from l6 import runs_of, tiprow
+from PIL import Image
+from scipy import ndimage as nd
+T='/tmp/k/thirteen/face/'; cx,jaw,W=352,562,256
+BAND=0.0234; RPX=BAND*W              # the band's breadth along a row aimed at (the copy's broader side), in px at the close eye
+PERP=0.0105*W                         # the band's thickness square to the edge: 0.0105 W (the copy: 3 px along a row on an edge at 41 deg and 5 px at 55 deg = 0.009 and 0.019 W square to it; ours runs at about 19 to 28 deg, where 0.0105 W square gives 0.022 to 0.032 W along a row)
+CAP=3.0                               # px kept clear at each end for the band's round ends
+lo=jaw-0.05*W-CAP; hi=jaw-0.22*W+CAP  # rows (lo is the lower row = larger y)
+out={'W':W,'jaw':jaw,'cx':cx,'band_W':BAND,'band_px':RPX,'perp_px':PERP,'rows':[int(np.ceil(hi)),int(np.floor(lo))]}
+for t in ('rough','film'):
+    d=f'{T}f7_g_{t}/{t}.'; st=np.asarray(Image.open(d+'still.png').convert('RGB')).astype(float); R,G,B=st[...,0],st[...,1],st[...,2]; Rz=np.maximum(R,1)
+    wg=np.asarray(Image.open(d+'wing.png').convert('L'))>127; cr=(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2); co=wg&cr
+    out[t]={}
+    for side,sn in ((-1,'left'),(1,'right')):
+        half=np.zeros_like(co)
+        if side<0: half[:,:cx]=co[:,:cx]
+        else: half[:,cx+1:]=co[:,cx+1:]
+        runs=runs_of(half,cx,jaw,W,side); tip=tiprow(runs,cx,jaw,W,co.shape[0]); y3=tip-int(round(0.03*W)); r3=runs[y3]
+        lab,n=nd.label(half); wing=lab==lab[y3,(r3[0]+r3[1])//2]; wr=runs_of(wing,cx,jaw,W,side)
+        pts=[]
+        for y in range(int(np.ceil(hi)),int(np.floor(lo))+1,2):
+            r=wr[y]
+            if not r: continue
+            pts.append([r[1]+0.5, y+0.5])
+        # the second px of each place: PERP px from the inner end, square to the edge's own run there (the run through the places two before and
+        # two after), on the wing's side of it
+        E=np.array(pts); full=[]; ang=[]
+        for k in range(len(E)):
+            a_=E[max(0,k-2)]; b_=E[min(len(E)-1,k+2)]; tx,ty=b_-a_; ln=np.hypot(tx,ty); nx,ny=-ty/ln,tx/ln
+            if nx*side+ny<0: nx,ny=-nx,-ny
+            full.append([float(E[k][0]),float(E[k][1]),float(E[k][0]+nx*PERP),float(E[k][1]+ny*PERP)]); ang.append(np.degrees(np.arctan2(abs(ty),abs(tx))))
+        pts=full
+        out[t][sn]=pts
+        print(t,sn,len(pts),'px, rows',pts[0][1],'to',pts[-1][1],'x',pts[0][0],'to',pts[-1][0],'; the edge runs at',' '.join(f'{a:.0f}' for a in ang),'deg from the level; along a row the band would be',' '.join(f'{PERP/max(np.sin(np.radians(a)),0.05):.0f}' for a in ang),'px')
+json.dump(out,open('/tmp/k/thirteen/p1/rimpx.json','w'))
+print('band',round(RPX,2),'px along a row; rows',out['rows'])

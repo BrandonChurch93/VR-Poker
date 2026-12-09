@@ -1,0 +1,19 @@
+5:00 AM (clock read). L6 as rows of one rule (l6.py, THR 0.30 of the wing's Lum), set from the copy and from the lead's numbers in B4924 (2),
+before any trial form of the parting is made or drawn. Each side, both tiers, the close eye. Heights in W over the chin row.
+The copy by the rule: left a parting on 31 rows from 0.051 to 0.220 W, breadth middle 0.0140 W, Lum mean 0.23, colour #57180d;
+right on 25 rows from 0.112 to 0.224 W, breadth middle 0.0234 W, Lum mean 0.16, colour #3f0f0b. None higher on either side.
+L6a  no beside row more than 0.23 W over the chin row holds a parting (the copy's higher side 0.224, and 1 px of the copy).
+L6b  of the beside rows from 0.11 to 0.18 W over the chin row (the span both sides of the copy hold) at least 0.90 hold a parting (copy 1.00, 1.00).
+L6c  the Lum mean over the rows that hold it: 0.13 to 0.27 of the wing's (the lead's numbers; copy 0.23, 0.16).
+L6d  the breadth's middle over the rows that hold it: 0.013 to 0.046 W (the lead's numbers; copy 0.0140, 0.0234).
+L6e  on the beside rows more than 0.23 W over the chin row, the px between the wing's inner end and the skin: their mean Lum at least 0.55
+     of the wing's (copy 0.64, 0.63: 1 to 2 px of blend), or no such px.
+Today by the same rule (kind maps): L6a MET (nothing dark enough to hold); L6b 0.06 / 0.00 rough, 0.00 / 0.00 film: NOT MET;
+L6c, L6d: nothing to read on three of four sides; L6e 0.46 / 0.42 rough, 0.48 / 0.49 film: NOT MET.
+5:03 AM (clock read), before any trial form is made: two things added, no bar moved.
+(1) On a draw the wing's run is read from the wing's px in the kind map THAT PASS THE COPY'S CREAM RULE (0.98 of them do today), so that a dark px of
+    the wing's own beside the skin reads as the copy's dark px do (not cream, between the cream and the skin). Today by this reading: the same
+    numbers as by the kind map alone (L6b 0.06 / 0.00 rough, 0.00 / 0.00 film; L6e 0.46 / 0.42, 0.48 / 0.49).
+(2) The ceiling of L6b for a paint of the jacket, the waistcoat and the body alone (ceiling.py): the beside rows from 0.11 to 0.18 W that have
+    0.009 W or more of cloth px between the wing and the skin: rough 10 of 17 left, 0 of 18 right; film 0 of 18 left, 5 of 18 right.
+    From 0.05 to 0.11 W: 0 of 16 on all four. So no paint of that cloth alone can meet L6b (0.90).

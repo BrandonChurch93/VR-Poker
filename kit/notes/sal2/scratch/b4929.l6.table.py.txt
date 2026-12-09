@@ -1,0 +1,48 @@
+# table.py (B4929 (1)): L6a to L6e in one table, at THR 0.27, 0.30 (the builder's own) and 0.33: the copy, today and each trial named.
+#   python3 table.py P1
+# A draw is read twice: by the kind maps (the wing = the wing's px in the kind map that are cream by the copy's rule; the skin = the head's
+# kind map), and, on rough alone, by colour (the copy's own two rules; the chin row, centre column and W the head mask's).
+import sys, numpy as np
+sys.path.insert(0,'/tmp/k/thirteen/l6'); sys.path.insert(0,'/tmp/k/thirteen/leaf')
+import l6 as _l
+from bycolour import reach
+from PIL import Image
+from scipy import ndimage as nd
+T='/tmp/k/thirteen/face/'; quiet=lambda *a,**k: None
+def copy_px():
+    CUT=(1193,516,1525,818)
+    a=np.asarray(Image.open('/dev/shm/sal2w/copy_v1.png').convert('RGB').crop(CUT)).astype(float); R,G,B=a[...,0],a[...,1],a[...,2]; Rz=np.maximum(R,1)
+    sk=(R>=85)&(G>B)&(G/Rz<=0.58)&(B/Rz<=0.50); lab,n=nd.label(sk); big=1+int(np.argmax(nd.sum(sk,lab,range(1,n+1)))); sk=nd.binary_fill_holes(lab==big)
+    co=(~sk)&(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+    return a,sk,co,163,174,214
+def draw_px(pre,t,how):
+    d=f'{T}{pre}_{t}/{t}.'
+    st=np.asarray(Image.open(d+'still.png').convert('RGB')).astype(float); R,G,B=st[...,0],st[...,1],st[...,2]; Rz=np.maximum(R,1)
+    wg=np.asarray(Image.open(d+'wing.png').convert('L'))>127; hd=np.asarray(Image.open(d+'head.png').convert('L'))>127
+    cr=(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+    if how=='kind': return st,hd,wg&cr,352,562,256
+    sk=(R>=85)&(G>B)&(G/Rz<=0.58)&(B/Rz<=0.50); lab,n=nd.label(sk); big=1+int(np.argmax(nd.sum(sk,lab,range(1,n+1)))); sk=nd.binary_fill_holes(lab==big)
+    co=(~sk)&cr; box=np.zeros_like(co); box[max(0,562-int(0.81*256)):562+int(0.60*256)+1, max(0,352-int(0.76*256)):352+int(0.79*256)+1]=True
+    return st,sk,reach(co&box,562),352,562,256
+def row(name,args,thr):
+    m=_l.measure(*args,name,thr,pr=quiet); u=_l.upper(*args,name,thr=thr,pr=quiet); out=[]
+    for sn in ('left','right'):
+        a=m.get(sn); b=u.get(sn)
+        if not a or not b: out.append(f"{sn}: no reading"); continue
+        if a['hold']:
+            A='MET' if a['hi']<=0.23 else 'NOT MET'; C='MET' if 0.13<=round(a['lmean'],2)<=0.27 else 'NOT MET'; D='MET' if 0.013<=round(a['bmed'],4)<=0.046 else 'NOT MET'
+            s1=f"L6a highest {a['hi']:.3f} W {A}; L6c Lum {a['lmean']:.2f} {C}; L6d breadth {a['bmed']:.4f} W {D}; {a['hold']} rows {a['lo']:.3f} to {a['hi']:.3f} W, {a['col']}"
+        else: s1="no row holds a parting (L6a MET; L6c, L6d no reading)"
+        sh=b['share']; B='MET' if sh is not None and sh>=0.90 else 'NOT MET'
+        s2=f"L6b {('%.2f'%sh) if sh is not None else '-'} {B}; L6e {b['pale']} of {b['upn']} rows over 0.23 W hold 0.009 W or more of px under 0.55"
+        out.append(f"{sn}: {s1}; {s2}")
+    return out
+names=[('today','f7_g')]+[(a,a.lower()+'_g') for a in sys.argv[1:]]
+for thr in (0.27,0.30,0.33):
+    print(f"THR {thr:.2f}"+(" (the builder's own)" if thr==0.30 else " (beside it)"))
+    for l in row('the copy',copy_px(),thr): print('   the copy, by colour, '+l)
+    for name,pre in names:
+        for t in ('rough','film'):
+            for l in row(name,draw_px(pre,t,'kind'),thr): print(f'   {name} {t}, by the kind maps (the wing\'s cream px), '+l)
+            if t=='rough':
+                for l in row(name,draw_px(pre,t,'colour'),thr): print(f'   {name} {t}, by colour, '+l)

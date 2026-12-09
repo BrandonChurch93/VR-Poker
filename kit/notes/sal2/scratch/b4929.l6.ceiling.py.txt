@@ -1,0 +1,33 @@
+# SCRATCH B4924 (5): before any trial form: on today's close stills, by the kind maps, how many px lie between the wing's inner end
+# and the head's skin on each beside row (px that are neither the wing's nor the head's: the only px a paint of the cloth can change),
+# by height over the chin row. The ceiling of L6b for a trial that paints cloth alone = the share of the beside rows from 0.11 to
+# 0.18 W over the chin row that have 0.009 W or more of such px.
+import sys, numpy as np
+sys.path.insert(0,'/tmp/k/thirteen/l6'); from l6 import runs_of, tiprow
+from PIL import Image
+from scipy import ndimage as nd
+T='/tmp/k/thirteen/face/'; cx,jaw,W=352,562,256
+for pre in sys.argv[1:] or ['f7_g']:
+  for t in ('rough','film'):
+    d=f'{T}{pre}_{t}/{t}.'; st=np.asarray(Image.open(d+'still.png').convert('RGB')).astype(float); L=st@np.array([0.299,0.587,0.114])
+    wg=np.asarray(Image.open(d+'wing.png').convert('L'))>127; hd=np.asarray(Image.open(d+'head.png').convert('L'))>127
+    for side,sn in ((-1,'left'),(1,'right')):
+        half=np.zeros_like(wg)
+        if side<0: half[:,:cx]=wg[:,:cx]
+        else: half[:,cx+1:]=wg[:,cx+1:]
+        runs=runs_of(half,cx,jaw,W,side); tip=tiprow(runs,cx,jaw,W,wg.shape[0]); y3=tip-int(round(0.03*W)); r3=runs[y3]
+        lab,n=nd.label(half); wing=lab==lab[y3,(r3[0]+r3[1])//2]; wr=runs_of(wing,cx,jaw,W,side)
+        bands={'0.05 to 0.11':(0.05,0.11),'0.11 to 0.18':(0.11,0.18),'0.18 to 0.23':(0.18,0.23),'over 0.23':(0.23,9)}; acc={k:[] for k in bands}
+        for y in range(0,jaw):
+            r=wr[y]
+            if not r: continue
+            xi=r[1]; seg=[xi-side*k for k in range(1,int(round(0.06*W))+1)]
+            ks=[k for k,x in enumerate(seg) if hd[y,x]]
+            if not ks: continue
+            h=(jaw-y)/W
+            for k,(a,b) in bands.items():
+                if a<=h<b or (k=='0.11 to 0.18' and h==b): acc[k].append(ks[0]); break
+        out=[]
+        for k,v in acc.items():
+            v=np.array(v) if v else np.array([0]); out.append(f"{k} W: {len(v)} rows, with 0.009 W or more of cloth px between {int((v>=0.009*W).sum())}, with none {int((v==0).sum())}, middle {np.median(v):.0f} px")
+        print(f"{pre} {t} {sn}: "+'; '.join(out))

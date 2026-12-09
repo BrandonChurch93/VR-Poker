@@ -1,0 +1,53 @@
+// scan.mjs (B4929 (3)) SCRATCH, a read and no change: Sal's state and his head's turn, tick by tick, in a take of one line.
+//   LINE=F1.03 N=400 node scan.mjs <out json> [tier]
+import fs from "node:fs";
+import { spawn } from "node:child_process";
+import { launch } from "/home/user/workspace/vr/tools/lib/browser.mjs";
+const ROOT = "/home/user/workspace/vr";
+const out = process.argv[2], tier = process.argv[3] ?? "rough";
+const port = 4197;
+const vite = spawn("./node_modules/.bin/vite", ["--port", String(port), "--strictPort", "--host", "127.0.0.1"], { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], detached: true });
+const stop = () => { try { process.kill(-vite.pid); } catch { /* gone */ } };
+process.on("exit", stop);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const base = `http://127.0.0.1:${port}/`;
+let up = false;
+for (let i = 0; i < 240 && !up; i++) { try { up = (await fetch(base)).ok; } catch { /* not yet */ } if (!up) await wait(250); }
+if (!up) { console.error("vite did not come up"); process.exit(1); }
+const W = 320, H = 240, LINE = process.env.LINE ?? "F1.03", N = +(process.env.N ?? 400), PRESET = process.env.PRESET ?? "night.later", SEED = process.env.SEED ?? "1987";
+const { browser, page } = await launch({ width: W, height: H });
+await page.route("**/src/capture/api.ts*", async (route) => {
+  const got = await route.fetch(); let text = await got.text(); const a = "gameScene = now.scene;";
+  if (text.includes(a)) text = text.replace(a, a + " window.__gs = now.scene; window.__THREE = THREE; window.__rr = renderer;");
+  await route.fulfill({ response: got, body: text });
+});
+await page.goto(`${base}?mode=capture&tier=${tier}&w=${W}&h=${H}&seed=${SEED}&preset=${PRESET}&line=${LINE}&captions=0`);
+await page.waitForFunction(() => window.vrPoker, null, { timeout: 300000 });
+await page.evaluate(async () => { await window.vrPoker.ready; });
+const got = await page.evaluate(({ N }) => {
+  const v = window.vrPoker, T = window.__THREE, s = window.__gs;
+  const rows = []; let bone = null, headM = null, mount = null;
+  s.scene.traverse((o) => { if (o.name === "sal_head_mount") mount = o; });
+  s.scene.traverse((o) => { if (o.isBone && o.name.toLowerCase() === "head") { for (let p = o.parent; p; p = p.parent) if (/sal/i.test(p.name)) { bone = bone ?? o; break; } } });
+  if (mount) mount.traverse((o) => { if (o.isMesh && o.name === "head") headM = o; });
+  const st0 = v.state(); const keys = Object.keys(st0); const men = st0.men; const menKeys = men ? (Array.isArray(men) ? men.map((m) => m.name ?? m.id) : Object.keys(men)) : null;
+  const salOf = (w) => { const m = w.men; if (!m) return null; if (Array.isArray(m)) return m.find((x) => /sal/i.test(x.name ?? x.id ?? "")) ?? null; return m.sal ?? m.Sal ?? Object.values(m).find((x) => /sal/i.test(x.name ?? x.id ?? "")) ?? null; };
+  const ref = mount ?? bone; const q0 = new T.Quaternion(); let f0 = null;
+  const fwd = () => { s.scene.updateMatrixWorld(true); const q = ref.getWorldQuaternion(new T.Quaternion()); return new T.Vector3(0, 0, 1).applyQuaternion(q); };
+  for (let t = 0; t <= N; t++) {
+    if (t > 0) v.step(1);
+    v.still("eyes");
+    const f = fwd(); if (!f0) f0 = f.clone();
+    const yaw = (Math.atan2(f.x, f.z) - Math.atan2(f0.x, f0.z)) * 180 / Math.PI; const pitch = (Math.asin(Math.max(-1, Math.min(1, f.y))) - Math.asin(Math.max(-1, Math.min(1, f0.y)))) * 180 / Math.PI;
+    const ang = Math.acos(Math.max(-1, Math.min(1, f.dot(f0)))) * 180 / Math.PI;
+    const sal = salOf(v.state()) ?? {};
+    let jaw = null; if (headM && headM.morphTargetDictionary && headM.morphTargetDictionary.jawOpen !== undefined) jaw = headM.morphTargetInfluences[headM.morphTargetDictionary.jawOpen];
+    const wp = ref.getWorldPosition(new T.Vector3());
+    rows.push({ t, tick: v.state().tick, action: sal.action ?? null, variant: sal.variant ?? null, since: sal.actionSince ?? null, line: sal.lineId ?? null, look: sal.lookAt ?? null, yaw: +yaw.toFixed(2), pitch: +pitch.toFixed(2), ang: +ang.toFixed(2), jaw: jaw === null ? null : +jaw.toFixed(3), at: wp.toArray().map((x) => +x.toFixed(4)) });
+  }
+  return { keys, menKeys, ref: ref ? ref.name : null, bone: bone ? bone.name : null, head: !!headM, morphs: headM && headM.morphTargetDictionary ? Object.keys(headM.morphTargetDictionary).filter((k) => /laugh|jaw/i.test(k)) : null, sal0: salOf(st0), rows };
+}, { N });
+fs.writeFileSync(out, JSON.stringify(got));
+console.log("keys", got.keys.join(","), "| men", JSON.stringify(got.menKeys), "| ref", got.ref, "bone", got.bone, "head", got.head, "| morphs", JSON.stringify(got.morphs));
+console.log("sal at 0", JSON.stringify(got.sal0).slice(0, 600));
+await browser.close(); stop(); process.exit(0);

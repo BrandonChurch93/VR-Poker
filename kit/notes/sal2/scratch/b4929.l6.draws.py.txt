@@ -1,0 +1,38 @@
+# SCRATCH B4924 (5): L6 on the drawn close stills by l6.py's rule.
+# On a draw the wing is the wing's px in the kind map and the face's skin is the head's px in the kind map (as leaf.py reads a
+# draw); Lum is the still's. Chin row, centre column and W are the head mask's (jaw row 562, centre 352, W 256 at the close eye).
+# WHY not by colour: on the film still the copy's skin rule does not take his lower face (it is paler than the copy's skin and
+# passes the cream rule), so by colour the wing and the jaw are one shape there. Printed beside it for the rough tier, where it can be read.
+import sys, numpy as np
+sys.path.insert(0,'/tmp/k/thirteen/l6'); sys.path.insert(0,'/tmp/k/thirteen/leaf')
+from l6 import measure, copy
+from bycolour import reach
+from PIL import Image
+from scipy import ndimage as nd
+T='/tmp/k/thirteen/face/'
+THR=float(sys.argv[1]) if len(sys.argv)>1 else 0.30
+print('L6 (rule at the head of l6.py), THR',THR); copy(THR)
+for name,pre in [('today','f7_g')]+[(a,a.lower()+'_g') for a in sys.argv[2:]]:
+    for t in ('rough','film'):
+        d=f'{T}{pre}_{t}/{t}.'
+        st=np.asarray(Image.open(d+'still.png').convert('RGB')).astype(float); R,G,B=st[...,0],st[...,1],st[...,2]; Rz=np.maximum(R,1)
+        wg=np.asarray(Image.open(d+'wing.png').convert('L'))>127; hd=np.asarray(Image.open(d+'head.png').convert('L'))>127
+        cr=(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+        print(f"      ({name} {t}: the wing's px in the kind map {int(wg.sum())}, of them cream by the copy's rule {int((wg&cr).sum())})")
+        measure(st,hd,wg,352,562,256,f"{name} {t}, by the kind maps",THR)
+        measure(st,hd,wg&cr,352,562,256,f"{name} {t}, by the kind maps, the wing's px that are cream",THR)
+        sk=(R>=85)&(G>B)&(G/Rz<=0.58)&(B/Rz<=0.50); lab,n=nd.label(sk); big=1+int(np.argmax(nd.sum(sk,lab,range(1,n+1)))); sk=nd.binary_fill_holes(lab==big)
+        co=(~sk)&(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+        print(f"      (by colour on this still: the head mask's px the skin rule takes {int((sk&hd).sum())} of {int(hd.sum())}; the head mask's px the cream rule takes {int((co&hd).sum())})")
+        if t=='rough':
+            box=np.zeros_like(co); box[max(0,562-int(0.81*256)):562+int(0.60*256)+1, max(0,352-int(0.76*256)):352+int(0.79*256)+1]=True
+            measure(st,sk,reach(co&box,562),352,562,256,f"{name} {t}, by colour (the head mask's chin row)",THR)
+print('L6b, L6e:'); import l6 as _l; _l.copy_upper()
+for name,pre in [('today','f7_g')]+[(a,a.lower()+'_g') for a in sys.argv[2:]]:
+    for t in ('rough','film'):
+        d=f'{T}{pre}_{t}/{t}.'
+        st=np.asarray(Image.open(d+'still.png').convert('RGB')).astype(float)
+        wg=np.asarray(Image.open(d+'wing.png').convert('L'))>127; hd=np.asarray(Image.open(d+'head.png').convert('L'))>127
+        _l.upper(st,hd,wg,352,562,256,f"{name} {t}, by the kind maps")
+        R,G,B=st[...,0],st[...,1],st[...,2]; Rz=np.maximum(R,1); cr=(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+        _l.upper(st,hd,wg&cr,352,562,256,f"{name} {t}, by the kind maps, the wing's px that are cream")

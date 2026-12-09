@@ -1,0 +1,28 @@
+# SCRATCH B4929 (4): leaf/strips.py's count on P1's draws with the band's px apart. Band px = px of the wing kind map where
+# P1's still differs from today's still of the same eye and tier (any channel). The rest = every other px of the count.
+import numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+T='/tmp/k/thirteen/face/'
+def big(m):
+    lab,n=nd.label(m); return int(max([0]+list(nd.sum(m,lab,range(1,n+1)))))
+for v,pat in [('close','{f}_g_{t}'),('seat','{f}_{t}_seat'),('left','{f}_{t}_sideL'),('right','{f}_{t}_sideR')]:
+    for t in ('rough','film'):
+        S={}
+        for f in ('f7','p1'):
+            d=T+pat.format(f=f,t=t)+f'/{t}.'
+            S[f]=np.asarray(Image.open(d+'still.png').convert('RGB')).astype(float)
+            if f=='f7': wg0=np.asarray(Image.open(d+'wing.png').convert('L'))>127
+        wg=np.asarray(Image.open(d+'wing.png').convert('L'))>127
+        assert (wg==wg0).all()
+        band=wg&(np.abs(S['p1']-S['f7']).max(-1)>0)
+        fill=nd.binary_fill_holes(nd.binary_closing(wg,np.ones((13,13)))); inner=nd.binary_erosion(fill,np.ones((3,3)),iterations=2)
+        for f,nm in (('f7','today'),('p1','P1')):
+            st=S[f]; R,G,B=st[...,0],st[...,1],st[...,2]; Rz=np.maximum(R,1); L=0.299*R+0.587*G+0.114*B
+            co=(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+            med=np.median(L[wg&co]); bad=fill&~co; r=L/med; c=lambda m:int(m.sum())
+            dk=bad&inner&(r<0.5)
+            if f=='f7':
+                print(f"{v} {t} {nm}: wing {c(wg)} px, outline {c(fill)} px, wing's middle Lum {med:.0f}; not cream inside the outline {c(bad)} px (under 0.5: {c(bad&(r<0.5))}); 2 px or more inside the rim {c(bad&inner)}, under 0.5: {c(dk)}, largest joined shape {big(dk)} px")
+            else:
+                print(f"{v} {t} {nm}: band {c(band)} px; wing's middle Lum {med:.0f}; not cream inside the outline {c(bad)} px = band {c(bad&band)} + rest {c(bad&~band)} (under 0.5: band {c(bad&band&(r<0.5))} + rest {c(bad&~band&(r<0.5))}); 2 px or more inside the rim {c(bad&inner)} = band {c(bad&inner&band)} + rest {c(bad&inner&~band)}, under 0.5: band {c(dk&band)} + rest {c(dk&~band)}, largest joined shape of the rest {big(dk&~band)} px, of the band {big(dk&band)} px; band px that are cream by the copy's rule {c(band&co)}")
