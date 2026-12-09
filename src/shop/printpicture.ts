@@ -27,6 +27,8 @@ export const PRINT_PICTURE = {
   captureLateTicks: 2,
   /** A print's thing is first in the room this many ticks after the snap's tick (MEASURED 12:35 PM MT, Dec 9; the row of 8 shots holds it). */
   thingLateTicks: 2,
+  /** How far ahead along the lens's line a snap still names a man, metres (the lead's B5338 (c)); it names from `nearM`. */
+  subjectFarM: 2.0,
 } as const;
 
 /** The number N of a made thing `made.N`, or -1. */
@@ -98,6 +100,13 @@ export const lensOf = (camera: Readonly<Pick<Thing, "p" | "q">>): { p: Vec3; q: 
   for (let k = 0; k < 4; k++) if (!Number.isFinite(q[k])) return null;
   return { p, q };
 };
+
+/**
+ * The man a snap names when the camera is within reach of no head (the lead's B5321, B5338 (c): "a snap with no man
+ * named names the man nearest the lens's line (22.5 degrees either way, 0.05 to 2.0 m ahead)"). NOT BUILT: it names
+ * no one (the rows of tests/shop.snapnames.test.ts ask for it).
+ */
+export const manInLens = <M extends string>(_lens: Readonly<{ p: Vec3; q: Quat }>, _heads: readonly Readonly<{ man: M; p: Vec3 }>[]): M | null => null;
 
 /**
  * Which target a kept print's picture is in (bar P10): at most `cap` are ever made; a print that is no longer kept
