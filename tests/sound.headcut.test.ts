@@ -8,7 +8,11 @@
 // The cut is made by the ship step from the kept take at no call (pipeline/sound/lib/headcut.mjs). These rows hold
 // what the table names, how the cut is made, what the kit's four checks say of the take and of the cut, that the
 // ship step ships a cut that passes and says it is a cut and how, that a cut that fails a check ships nothing, and
-// that a take of other bytes is not cut. Nobody in the build can hear: how the cut sounds is UNKNOWN.
+// that a take of other bytes is not cut.
+// The pad (the lead's B4338 (1), Dec 8, 2026): "The pad: choice (b). The cut ships (head at 0.2150 s, rise 2 ms)
+// with digital silence after the tail to the take's own 0.480 s, the pad as a field of the row; the take as bought
+// is kept." The bare cut is 0.265 s, and the kit's check of length fails it against the row's 0.5 s.
+// Nobody in the build can hear: how the cut sounds is UNKNOWN.
 import { afterAll, describe, expect, it } from "vitest";
 import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -67,6 +71,9 @@ describe("the take of table.fingertap ships as a head cut (B4321)", () => {
     expect(c.sha256).toBe("a0135b9f955ebc5be3219629450598ef58951b626c0f6b0c43f8742fadba3bef");
     expect(createHash("sha256").update(readFileSync(TAKE)).digest("hex")).toBe(c.sha256);
     expect([c.from, c.riseSeconds]).toEqual([0.215, 0.002]);
+    // The pad is a field of the row (B4338 (1)): silence after the tail to the take's own 0.480 s.
+    expect(c.padToSeconds).toBe(0.48);
+    expect(c.padRule).toContain("B4338");
     expect(c.headHeld).toContain("UNKNOWN");
     expect(headCut(ID, 2, join("x", "table.fingertap.take2.wav"))).toBeNull();
     expect(headCut(ID, 1, join("x", "table.fingertap.take1.remake.wav"))).toBeNull();
@@ -194,6 +201,34 @@ describe("the take of table.fingertap ships as a head cut (B4321)", () => {
     expect(got.notShipped.map((n) => n.take)).toEqual([1]);
     expect(got.notShipped[0].why).toContain("other bytes");
     expect(got.notShipped[0].why).toContain("ships nothing");
+  }, FFMPEG_MS);
+
+  it("as the table stands (B4338 (1), choice (b)): the ship step, given no table of a test's, ships the cut with 0.215 s of silence after its tail, 0.480 s in all, and what the tree ships is that cut", () => {
+    const ctx = treeOf("standing", TAKE, HEAD_CUT);
+    const got = shipSound(ROW, { ...ctx, headCuts: undefined }) as Shipped;
+    expect(got.notShipped).toEqual([]);
+    const e = got.entries[0];
+    expect([e.headCut?.from, e.headCut?.riseSeconds, e.headCut?.cutSeconds, e.headCut?.padSeconds, e.headCut?.seconds]).toEqual([0.215, 0.002, 0.265, 0.215, 0.48]);
+    expect(got.lines.join("\n")).toContain("B4338");
+    // The tree: the game's list holds the row as a head cut with the same numbers, and the lossless piece on the
+    // tree is the cut this step makes from the kept take, sample for sample.
+    const manifest = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8")) as { items: Record<string, { pieces: { id: string; file: string; seconds: number; source: string }[] }>; notShipped: { row: string }[]; record: { sfx: Shipped["entries"] } };
+    expect(manifest.items[ID].pieces.map((p) => [p.id, p.file, p.seconds, p.source])).toEqual([[ID, "sfx/table.fingertap", 0.48, "audio/sfx/cuts/table.fingertap.piece1.wav"]]);
+    expect(manifest.notShipped.filter((x) => x.row === ID)).toEqual([]);
+    const on = manifest.record.sfx.find((s) => s.id === ID)!;
+    expect(on.headCut?.by).toContain("B4321");
+    expect([on.headCut?.takeSha256, on.headCut?.from, on.headCut?.riseSeconds, on.headCut?.removedSeconds, on.headCut?.cutSeconds, on.headCut?.padSeconds, on.headCut?.seconds]).toEqual([HEAD_CUT[ID].sha256, 0.215, 0.002, 0.215, 0.265, 0.215, 0.48]);
+    expect(on.headCut?.checks.every((l) => l.startsWith("PASS"))).toBe(true);
+    expect([on.seconds, on.sounding.start, on.sounding.end]).toEqual([0.48, 0, 0.13]);
+    const mine = decode(join(ctx.root, e.source));
+    const tree = decode(join(root, on.source));
+    expect(tree.chans[0].length).toBe(mine.chans[0].length);
+    for (let c = 0; c < 2; c++) for (let k = 0; k < mine.chans[0].length; k++) if (tree.chans[c][k] !== mine.chans[c][k]) throw new Error(`channel ${c}, sample ${k}: the piece on the tree is not the cut the ship step makes`);
+    // The row's record names the cut, its two numbers and both rulings, and says what went out with the head is UNKNOWN.
+    const record = readFileSync(join(root, "audio/records/table.fingertap.md"), "utf8");
+    for (const w of [HEAD_CUT_FLAG, "B4321", "B4338", "from 0.2150 s to its end", "over the first 0.002 s", "0.215 s of digital silence", "what it was stays UNKNOWN"]) expect(record).toContain(w);
+    // The take as bought is kept, its bytes those the ruling was made on (the first row reads them).
+    expect(existsSync(TAKE)).toBe(true);
   }, FFMPEG_MS);
 
   it("with no row of the table for it, a take ships whole as before: the table is the one way a head is cut", () => {
