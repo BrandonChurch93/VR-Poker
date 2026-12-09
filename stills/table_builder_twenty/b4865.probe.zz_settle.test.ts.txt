@@ -1,0 +1,41 @@
+// PROBE, never committed (the lead's B4865 (2), (3)): played nights on the piles' tip: stacks over the cap, the keys staked or not,
+// and what the new once-a-tick call (settleLoosePot) costs at its slowest single read.
+import { it } from "vitest";
+import { clockNumbers } from "../src/core/config";
+import type { Thing } from "../src/core/world";
+import { startNight } from "../src/capture/worldtake";
+import { settleLoosePot, POT_PILE_CAP } from "../src/scenes/table/money";
+
+const SEEDS = (process.env.ZZ_SEEDS ?? "2,1987,5,9").split(",").map(Number);
+it("settle", { timeout: 3_000_000 }, () => {
+  const clock = clockNumbers();
+  for (const seed of SEEDS) {
+    const n = startNight({ preset: "night.first", seed, autoplay: true });
+    const things = n.engine.world.things;
+    let pots = 0, ticks = 0, keysTicks = 0, noted = 0, held = 0, worst = 0, worstAt = 0, sum = 0, mostInPile = 0, mostOver = 0;
+    // warm the call
+    for (let i = 0; i < 2000; i++) settleLoosePot(things, 0, clock);
+    while (pots < 3 && ticks < 30000) {
+      n.engine.step(1);
+      ticks++;
+      for (const e of n.engine.world.game.happenings) if (e.kind === "pot_pushed") pots++;
+      const t0 = performance.now();
+      settleLoosePot(things, n.engine.world.tick, clock);
+      const ms = performance.now() - t0;
+      sum += ms;
+      if (ms > worst) { worst = ms; worstAt = ticks; }
+      if (things.made["pot.loose"]) noted++;
+      const piles = new Map<number, number>();
+      for (const t of things.list as Thing[]) {
+        if (!t) continue;
+        if (t.kind === "keys" && t.data.spot === "pot") keysTicks++;
+        if (t.kind === "stack" && t.data.spot === "pot" && t.heldBy !== null) held++;
+        if (t.kind === "stack" && t.data.spot === "pot" && Number.isInteger(t.data.heap) && t.where === "table" && t.data.path !== true) piles.set(Number(t.data.heap), (piles.get(Number(t.data.heap)) ?? 0) + 1);
+      }
+      let over = 0;
+      for (const c of piles.values()) { mostInPile = Math.max(mostInPile, c); over += Math.max(0, c - POT_PILE_CAP); }
+      mostOver = Math.max(mostOver, over);
+    }
+    console.log(`ZZ seed ${seed}, night.first, the player played by the game, ${ticks} ticks to the third pot pushed: stacks laid over the cap of ${POT_PILE_CAP} by the laying's own count ${Number(things.made["pot.overcap"] ?? 0)}; the most stacks in one pile at rest ${mostInPile}; the most at rest over the cap on one tick ${mostOver}; ticks with the keys the pot's ${keysTicks}; ticks with a pot's stack in a hand ${held}; ticks with a stack noted loose ${noted}; the call: slowest single read ${worst.toFixed(4)} ms (tick ${worstAt}), mean ${(sum / ticks * 1000).toFixed(3)} us over ${ticks} reads`);
+  }
+});
