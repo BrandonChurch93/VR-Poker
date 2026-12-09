@@ -1,0 +1,16 @@
+HEAD 8c5f8991e7ac47bacc568987056b33e36c912a5c changes 1; the row file tests/table.vincecorner.test.ts tracked in the commit (sha256 e0f4dcb6b087edf8f817dfb683c07e6aebbd32e669ebda59730b694fc8660761)
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.vincecorner.test.ts
+START 3:35:03 AM
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+stdout | tests/table.vincecorner.test.ts > Vince's second pile is 3 mm or more from every other thing (the lead's B4843 (2)) > setTable (the start of a night): of 200 stacks laid on his second pile, none is nearer than 3 mm to another thing
+MEASURED Vince's second pile, setTable (the start of a night): 200 stacks read; nearer than 3 mm to another thing: 0 of 200; the least 3.16 mm (stack.Vince.321 to box:roll.Vince.0); the least by neighbour: the model's box of roll.Vince 3.16 (0 of 200 nearer than the bar), keys 3.35 (0 of 200 nearer than the bar), his first pile 6.91 (0 of 200 nearer than the bar), the model's box of keys 8.52 (0 of 200 nearer than the bar), roll.Vince 8.91 (0 of 200 nearer than the bar), his card places 72.92 (0 of 200 nearer than the bar), another man's stack 81.13 (0 of 200 nearer than the bar), ashtray 81.86 (0 of 200 nearer than the bar); the felt's edge 109.13 mm (no bar)
+stdout | tests/table.vincecorner.test.ts > Vince's second pile is 3 mm or more from every other thing (the lead's B4843 (2)) > setPictureT (T's key): of 200 stacks laid on his second pile, none is nearer than 3 mm to another thing
+MEASURED Vince's second pile, setPictureT (T's key): 200 stacks read; nearer than 3 mm to another thing: 0 of 200; the least 3.13 mm (stack.Vince.42 to box:roll.Vince.0); the least by neighbour: the model's box of roll.Vince 3.13 (0 of 200 nearer than the bar), keys 3.38 (0 of 200 nearer than the bar), his first pile 6.95 (0 of 200 nearer than the bar), the model's box of keys 8.57 (0 of 200 nearer than the bar), roll.Vince 8.90 (0 of 200 nearer than the bar), his card places 72.88 (0 of 200 nearer than the bar), another man's stack 81.19 (0 of 200 nearer than the bar), ashtray 81.98 (0 of 200 nearer than the bar); the felt's edge 109.33 mm (no bar)
+ ✓ |unit| tests/table.vincecorner.test.ts (2 tests) 5ms
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  10:35:04
+   Duration  1.24s (transform 634ms, setup 0ms, import 1.05s, tests 5ms, environment 0ms)
+END 3:35:06 AM
+Headset: UNKNOWN
+after: changes 1

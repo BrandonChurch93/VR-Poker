@@ -1,0 +1,47 @@
+HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes 0; the row file tests/table.vincecorner.test.ts untracked beside (sha256 e0f4dcb6b087edf8f817dfb683c07e6aebbd32e669ebda59730b694fc8660761)
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.vincecorner.test.ts
+START 3:32:14 AM
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+stdout | tests/table.vincecorner.test.ts > Vince's second pile is 3 mm or more from every other thing (the lead's B4843 (2)) > setTable (the start of a night): of 200 stacks laid on his second pile, none is nearer than 3 mm to another thing
+MEASURED Vince's second pile, setTable (the start of a night): 200 stacks read; nearer than 3 mm to another thing: 200 of 200; the least 0.00 mm (stack.Vince.1 to stack.Vince.0); the least by neighbour: keys 0.00 (116 of 200 nearer than the bar), his first pile 0.00 (200 of 200 nearer than the bar), the model's box of keys 5.45 (0 of 200 nearer than the bar), the model's box of roll.Vince 16.08 (0 of 200 nearer than the bar), roll.Vince 21.71 (0 of 200 nearer than the bar), his card places 53.34 (0 of 200 nearer than the bar), the model's box of ashtray 78.95 (0 of 200 nearer than the bar), ashtray 79.29 (0 of 200 nearer than the bar); the felt's edge 111.67 mm (no bar)
+stdout | tests/table.vincecorner.test.ts > Vince's second pile is 3 mm or more from every other thing (the lead's B4843 (2)) > setPictureT (T's key): of 200 stacks laid on his second pile, none is nearer than 3 mm to another thing
+MEASURED Vince's second pile, setPictureT (T's key): 200 stacks read; nearer than 3 mm to another thing: 200 of 200; the least 0.00 mm (stack.Vince.1 to stack.Vince.0); the least by neighbour: keys 0.00 (107 of 200 nearer than the bar), his first pile 0.00 (200 of 200 nearer than the bar), the model's box of keys 5.66 (0 of 200 nearer than the bar), the model's box of roll.Vince 16.77 (0 of 200 nearer than the bar), roll.Vince 22.50 (0 of 200 nearer than the bar), his card places 53.36 (0 of 200 nearer than the bar), the model's box of ashtray 79.42 (0 of 200 nearer than the bar), ashtray 79.78 (0 of 200 nearer than the bar); the felt's edge 112.20 mm (no bar)
+ ❯ |unit| tests/table.vincecorner.test.ts (2 tests | 2 failed) 12ms
+     × setTable (the start of a night): of 200 stacks laid on his second pile, none is nearer than 3 mm to another thing 9ms
+     × setPictureT (T's key): of 200 stacks laid on his second pile, none is nearer than 3 mm to another thing 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |unit| tests/table.vincecorner.test.ts > Vince's second pile is 3 mm or more from every other thing (the lead's B4843 (2)) > setTable (the start of a night): of 200 stacks laid on his second pile, none is nearer than 3 mm to another thing
+AssertionError: setTable (the start of a night): 200 of 200 stacks nearer than 3 mm; the least 0.00 mm, stack.Vince.1 to stack.Vince.0: expected 200 to be +0 // Object.is equality
+- Expected
++ Received
+- 0
++ 200
+ ❯ tests/table.vincecorner.test.ts:170:164
+    168|     );
+    169|     expect(r.stacks).toBe(STACKS);
+    170|     expect(r.near, `${r.table}: ${r.near} of ${r.stacks} stacks nearer…
+       |                                                                                                                                                                    ^
+    171|   });
+    172| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  |unit| tests/table.vincecorner.test.ts > Vince's second pile is 3 mm or more from every other thing (the lead's B4843 (2)) > setPictureT (T's key): of 200 stacks laid on his second pile, none is nearer than 3 mm to another thing
+AssertionError: setPictureT (T's key): 200 of 200 stacks nearer than 3 mm; the least 0.00 mm, stack.Vince.1 to stack.Vince.0: expected 200 to be +0 // Object.is equality
+- Expected
++ Received
+- 0
++ 200
+ ❯ tests/table.vincecorner.test.ts:170:164
+    168|     );
+    169|     expect(r.stacks).toBe(STACKS);
+    170|     expect(r.near, `${r.table}: ${r.near} of ${r.stacks} stacks nearer…
+       |                                                                                                                                                                    ^
+    171|   });
+    172| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  10:32:15
+   Duration  1.11s (transform 572ms, setup 0ms, import 928ms, tests 12ms, environment 0ms)
+END 3:32:16 AM
+Headset: UNKNOWN
+after: changes 0

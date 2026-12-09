@@ -1,0 +1,19 @@
+THE NULL PAIR (the first builder's 2:51:02 AM order): the heap's seed 2 tick 13710 film draw made a second time. MEASURED by the second table builder; not checked by the first.
+take /home/user/stills/sheet/heap.s2.t13710.26d2d379.take.json sha256 82874dd7568bd9579294eaeca4474a6104e8ca700c5419a785ecef09a8343328
+first draw /home/user/stills/b4795pot/heap.again.film.png: 6601562 bytes sha256 936d74622e6d3775ea2af060d84b90ecb1acfcde6fe51fcf531c8cbde953a5e8
+second draw /home/user/stills/sheet/heap.s2.t13710.26d2d379.film.png: 6601562 bytes sha256 936d74622e6d3775ea2af060d84b90ecb1acfcde6fe51fcf531c8cbde953a5e8
+cmp of the two files: the same bytes
+COMMAND (in /tmp/sheetdraw.sh, checkout 26d2d37919df26485372bdfb1c88aa85c82ca2a2, 0 changes): VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.mjs --take /home/user/stills/sheet/heap.s2.t13710.26d2d379.take.json --tier film --format seatStill --out /home/user/stills/sheet/heap.s2.t13710.26d2d379.film.png
+HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes: 0
+COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.mjs --take /home/user/stills/sheet/heap.s2.t13710.26d2d379.take.json --tier film --format seatStill --out /home/user/stills/sheet/heap.s2.t13710.26d2d379.film.png
+START 3:27:48 AM load 1.97 2.02 2.09 2/167 950 free 4242 MB
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+frame 0 of 1 of the take /home/user/stills/sheet/heap.s2.t13710.26d2d379.take.json (sha256 82874dd7568b, start tick 13710), tier film, 2720x1530, loaded in 7.0 s, drawn in 195.52 s -> /home/user/stills/sheet/heap.s2.t13710.26d2d379.film.png
+
+real	3m23.444s
+user	0m4.145s
+sys	0m1.839s
+END 3:31:12 AM load 3.90 2.93 2.43 1/165 1448 free 4232 MB
+Headset: UNKNOWN
