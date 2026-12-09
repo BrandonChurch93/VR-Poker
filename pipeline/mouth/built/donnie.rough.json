@@ -574,7 +574,17 @@
    "4": 0.5,
    "1": 0.25
   },
-  "pointsTurned": 301
+  "pointsTurned": 301,
+  "walls": {
+   "1": {
+    "from": 0.6,
+    "to": 0.9,
+    "share": 0.75,
+    "pointsOfPart": 154,
+    "pointsTurnedFurther": 53,
+    "pointsAtFullShare": 19
+   }
+  }
  },
  "normalsUp": {
   "1": {
