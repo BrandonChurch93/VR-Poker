@@ -1,0 +1,11 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN76 begins: the first table's TEST e7f5dc47 laid as 22c1abef and MEND b9900872 laid as 8fe04290 (src/scenes/table/onmove.ts, tests/table.turnshort new): tsc on each; the new file on each; the three in the side tree on the mend; tests/table. unit then nights on the mend (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step 22c1abef58ca3b6c06a8267db6d3a60019468d7f l_t56_test unit tests/table.turnshort.test.ts
+( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step 8fe0429016da0429fdcc70a0376ad766f72d3a67 l_t56_turn unit tests/table.turnshort.test.ts tests/table.throwman.test.ts
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+stamp "IN76: the three: $(cat /tmp/three_bis.done)"
+step 8fe0429016da0429fdcc70a0376ad766f72d3a67 l_t56_table_u unit tests/table.
+step 8fe0429016da0429fdcc70a0376ad766f72d3a67 l_t56_table_n nights tests/table.
+stamp "IN76 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
