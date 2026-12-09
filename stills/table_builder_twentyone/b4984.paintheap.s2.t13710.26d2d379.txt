@@ -1,0 +1,120 @@
+B4984: THE SAME TICK AND PAINT ON THE STANDING HEAP'S COMMIT: seed 2, tick 13710, on 26d2d379, film and rough.
+Written 5:54:53 AM MT (clock read), by table_builder_twentyone. Every number is MEASURED by me by the commands below, NOT CHECKED by the first builder. Headset: UNKNOWN (seconds are this machine's, a browser drawing in software).
+Checkout: 26d2d37919df26485372bdfb1c88aa85c82ca2a2, changes 0, no probe beside; outputs outside the tree; nothing committed to any line.
+COMMANDS, whole (one at a time, nothing beside; free memory before the pair 4050 MB, before the film 4036 MB as its log says):
+/tmp/paintpair.sh heap.s2.t13710.26d2d379        (5:49:36 to 5:53:32 AM; it runs /tmp/paintdraw2.sh rough seatStill heap.s2.t13710.26d2d379 (drawn in 21.01 s) and then /tmp/paintdraw2.sh film seatStill heap.s2.t13710.26d2d379 (drawn in 200.02 s, 16 renders))
+  each of which runs, as its log says: VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.paint.mjs --take /home/user/stills/sheet/heap.s2.t13710.26d2d379.take.json --tier <tier> --format seatStill --out /home/user/stills/paint/heap.s2.t13710.26d2d379.paint.<tier>.png
+python3 /home/user/probes/paintcut.py /home/user/stills/paint heap.s2.t13710.26d2d379 /home/user/stills/sheet/heap.s2.t13710.26d2d379.take.json /home/user/stills/paintcuts 200 156 228 176
+The take is the heap's sheet's own. The scripts as run are beside this print (still-file.paint.mjs.txt, paintcut.py.txt, paintdraw2.sh.txt, paintpair.sh.txt: each newer than the copy in 1d0412fa; the change: a pot stack with no data.heap is of pile 0, the log prints mvSince and mvCut, the inside test is tried against every other pot stack drawn where the take holds it).
+THE PAINT HERE: the heap's commit gives a pot stack no pile (no data.heap), so all 34 stacks of the heap stand in ONE colour, pile 0's. The picture alone tells nothing of a passing through; the rows' places below do.
+
+ONE LINE: ARE THE CALLED STACKS IN FLIGHT ON THAT TICK THERE TOO: YES, three of the four (stack.Vince.4, .6, .7 are drawn 103.76, 102.82 and 7.85 mm from where the take holds them on rough; 103.92, 103.11, 7.95 mm on the film's last render; stack.Vince.9 is drawn where the take holds it). DOES ANY STAND WITH ITS MIDDLE INSIDE A STACK AT REST: NO, none of the three (the drawn middle tried against the box 134 x 6 x 63 mm of each of the other 31 pot stacks at the take's p and yaw). Whether their BOXES share space with a stack at rest: NOT MEASURED by me (my log holds the drawn place, not the drawn turn). Rides or goes (the part of drawnOnMove): UNKNOWN, my log does not give it.
+On the piles' trial 78ef994c, the same tick (commit 1d0412fa): four of four drawn apart, two with their middles inside a stack at rest.
+
+THE TAKE /home/user/stills/sheet/heap.s2.t13710.26d2d379.take.json: sha256 82874dd7568bd9579294eaeca4474a6104e8ca700c5419a785ecef09a8343328, seed 2, start tick 13710, ticks 0
+its head: p [0, 1.2, 0.898] q [-0.2111089662701525, -0.0006225931238875912, -0.00013446553110135252, 0.9774623259528576]
+stacks in the take 60; of the pot (data.spot 'pot') 34; on a way (data.path true, or where air, hand or man) 0
+
+THE PILES (a pile is the take's own data.heap of a pot stack; place = the mean of its stacks' p as the take holds them; lowest = the stack with the least y):
+pile 0: place x 1.17 mm, z -19.88 mm (lowest stack.Donnie.12 at x 0.00, z 0.00); 34 stacks; painted (r, g, b) = (1, 0, 0) written as the fragment's own colour, unlit; in the stills it stands as 8-bit (r, g, b) = film (255, 15, 19) (41786 px of the cut), rough (255, 15, 19) (41868 px of the cut)
+
+THE BOX x 200 to 228, y 156 to 176 of the 387 x 251 cut, both ends counted (29 x 21 = 609 px), tier film:
+  pile 0 colour (255, 15, 19): 609 px
+  no pile's own colour: 0 px, in 0 colours: 
+  the box row by row, a letter a px (0, 1, 2 = that pile's own colour; . = any other colour):
+  y 156  00000000000000000000000000000
+  y 157  00000000000000000000000000000
+  y 158  00000000000000000000000000000
+  y 159  00000000000000000000000000000
+  y 160  00000000000000000000000000000
+  y 161  00000000000000000000000000000
+  y 162  00000000000000000000000000000
+  y 163  00000000000000000000000000000
+  y 164  00000000000000000000000000000
+  y 165  00000000000000000000000000000
+  y 166  00000000000000000000000000000
+  y 167  00000000000000000000000000000
+  y 168  00000000000000000000000000000
+  y 169  00000000000000000000000000000
+  y 170  00000000000000000000000000000
+  y 171  00000000000000000000000000000
+  y 172  00000000000000000000000000000
+  y 173  00000000000000000000000000000
+  y 174  00000000000000000000000000000
+  y 175  00000000000000000000000000000
+  y 176  00000000000000000000000000000
+  the whole cut, tier film: pile 0 41786 px
+
+THE BOX x 200 to 228, y 156 to 176 of the 387 x 251 cut, both ends counted (29 x 21 = 609 px), tier rough:
+  pile 0 colour (255, 15, 19): 609 px
+  no pile's own colour: 0 px, in 0 colours: 
+  the box row by row, a letter a px (0, 1, 2 = that pile's own colour; . = any other colour):
+  y 156  00000000000000000000000000000
+  y 157  00000000000000000000000000000
+  y 158  00000000000000000000000000000
+  y 159  00000000000000000000000000000
+  y 160  00000000000000000000000000000
+  y 161  00000000000000000000000000000
+  y 162  00000000000000000000000000000
+  y 163  00000000000000000000000000000
+  y 164  00000000000000000000000000000
+  y 165  00000000000000000000000000000
+  y 166  00000000000000000000000000000
+  y 167  00000000000000000000000000000
+  y 168  00000000000000000000000000000
+  y 169  00000000000000000000000000000
+  y 170  00000000000000000000000000000
+  y 171  00000000000000000000000000000
+  y 172  00000000000000000000000000000
+  y 173  00000000000000000000000000000
+  y 174  00000000000000000000000000000
+  y 175  00000000000000000000000000000
+  y 176  00000000000000000000000000000
+  the whole cut, tier rough: pile 0 41868 px
+
+EVERY STACK OF THE POT AS THE TAKE HOLDS IT (id; p x, y, z in m to 9 places; q x, y, z, w; pile; nth in its pile, data.heapN):
+stack.Donnie.12; p 0.000000000, 0.743000000, 0.000000000; q 0, 0.673277195410638, 0, 0.7393901663803664; pile 0; nth None
+stack.You.12; p 0.010717351, 0.749000000, 0.029276926; q 0, 0.8972572977778889, 0, 0.4415080311662755; pile 0; nth None
+stack.Donnie.14; p 0.005317958, 0.755000000, -0.024894162; q 0, 0.2856995714626082, 0, 0.9583192343191709; pile 0; nth None
+stack.Vince.12; p -0.015285975, 0.761000000, 0.009504681; q 0, -0.927603795828707, 0, 0.37356552030958967; pile 0; nth None
+stack.You.14; p 0.035535333, 0.767000000, -0.018900796; q 0, -0.4039757400778746, 0, 0.9147696985736539; pile 0; nth None
+stack.Vince.13; p -0.035271485, 0.767000000, -0.007205718; q 0, -0.6495607593068878, 0, 0.7603096868833511; pile 0; nth None
+stack.Donnie.10; p 0.046536190, 0.773000000, 0.020649044; q 0, -0.4839543051746581, 0, 0.8750932696021115; pile 0; nth None
+stack.Donnie.13; p -0.009114585, 0.773000000, -0.046743174; q 0, -0.9672514831546445, 0, 0.2538199525946306; pile 0; nth None
+stack.Sal.14; p -0.033189235, 0.773000000, 0.029025415; q 0, 0.9480933205683154, 0, 0.31799222552406126; pile 0; nth None
+stack.Donnie.11; p 0.064438910, 0.779000000, -0.007721843; q 0, 0.793082051669198, 0, 0.6091148162047743; pile 0; nth None
+stack.You.11; p 0.022644248, 0.779000000, -0.065933588; q 0, -0.5232422567587312, 0, 0.8521839829180258; pile 0; nth None
+stack.You.13; p -0.053973681, 0.779000000, -0.001685740; q 0, 0.8854251061981894, 0, 0.46478207938121413; pile 0; nth None
+stack.Vince.10; p -0.030228240, 0.779000000, -0.054536717; q 0, -0.2597458714403292, 0, 0.9656770072180988; pile 0; nth None
+stack.Donnie.8; p -0.061436082, 0.785000000, 0.027597242; q 0, -0.9216686295729776, 0, 0.38797801131129805; pile 0; nth None
+stack.You.8; p -0.070418096, 0.785000000, -0.023436973; q 0, 0.7629593532446436, 0, 0.6464464597292762; pile 0; nth None
+stack.You.10; p 0.045171924, 0.785000000, -0.034633760; q 0, 0.3002035395990027, 0, 0.9538751673108122; pile 0; nth None
+stack.Vince.8; p -0.038530533, 0.785000000, -0.070678130; q 0, -0.9947127329790637, 0, 0.10269653766958992; pile 0; nth None
+stack.Vince.14; p 0.081140239, 0.785000000, 0.014841212; q 0, 0.8097081268220154, 0, 0.5868328121010132; pile 0; nth None
+stack.Donnie.9; p 0.091742212, 0.791000000, 0.002714131; q 0, -0.04300719026688959, 0, 0.9990747627606991; pile 0; nth None
+stack.You.7; p 0.086174889, 0.791000000, 0.036278622; q 0, 0.8402538509062178, 0, 0.5421931999179551; pile 0; nth None
+stack.Sal.10; p -0.057858606, 0.791000000, -0.068937521; q 0, 0.14296805582967823, 0, 0.9897273033579914; pile 0; nth None
+stack.Sal.12; p -0.084397935, 0.791000000, 0.002233500; q 0, 0.9115074523324957, 0, 0.4112835571018163; pile 0; nth None
+stack.Sal.13; p 0.023652248, 0.791000000, -0.083021510; q 0, 0.5919825200452034, 0, 0.8059508024444981; pile 0; nth None
+stack.Donnie.4; p -0.091756439, 0.797000000, 0.017972367; q 0, 0.9962137336808466, 0, 0.08693789062122008; pile 0; nth None
+stack.Donnie.6; p -0.069808870, 0.797000000, 0.062201058; q 0, 0.10957522324328772, 0, 0.993978506030781; pile 0; nth None
+stack.Donnie.7; p 0.021414402, 0.797000000, -0.091014688; q 0, -0.514131442131859, 0, 0.8577114084652337; pile 0; nth None
+stack.You.6; p -0.060600174, 0.797000000, -0.071203012; q 0, 0.9046803268222698, 0, 0.42609096007865616; pile 0; nth None
+stack.Vince.4; p 0.083112593, 0.797000000, 0.042831612; q 0, 0.9341574462413108, 0, 0.35686112933732705; pile 0; nth None
+stack.Vince.9; p -0.092195672, 0.797000000, -0.015563035; q 0, 0.9084719447151838, 0, 0.41794584058872053; pile 0; nth None
+stack.Vince.11; p 0.070052028, 0.797000000, -0.030409101; q 0, 0.4213412930615708, 0, 0.9069021528043715; pile 0; nth None
+stack.You.4; p 0.000546810, 0.803000000, -0.093498401; q 0, 0.8480062053975, 0, 0.529986297565638; pile 0; nth None
+stack.You.9; p 0.083737974, 0.803000000, -0.041595693; q 0, -0.6742434634614899, 0, 0.7385091414325584; pile 0; nth None
+stack.Vince.6; p 0.089302520, 0.809000000, -0.027700361; q 0, -0.18112817098635592, 0, 0.9834594987467137; pile 0; nth None
+stack.Vince.7; p -0.017416363, 0.809000000, -0.091863596; q 0, -0.7343800249769639, 0, 0.6787385202821733; pile 0; nth None
+stacks on a way in the take: 0
+
+WHERE THE PICTURE DREW THEM (from each draw's log: the mesh 'every stack' gives its row's place, userData.place(row); x, y, z in mm). Only the stacks drawn apart from the take's place are listed; the rest are drawn where the take holds them (apart 0.00 mm):
+tier film: 34 stacks printed, 3 drawn apart from the take's place (the tick is 13710); 'inside' is tried against every other pot stack that is drawn where the take holds it, of any pile:
+  stack.Vince.4 (pile 0, nth None, mvKind call of Vince, mvSince 13660, mvCut None, pathT0 13668, path False, where table): the take (83.11, 797.00, 42.83), drawn (-18.24, 792.69, 20.31), apart 103.92 mm; its drawn middle lies inside the box (134 x 6 x 63 mm, at the take's p and yaw) of: no stack
+  stack.Vince.6 (pile 0, nth None, mvKind call of Vince, mvSince 13660, mvCut None, pathT0 13662, path False, where table): the take (89.30, 809.00, -27.70), drawn (-13.47, 803.34, -33.86), apart 103.11 mm; its drawn middle lies inside the box (134 x 6 x 63 mm, at the take's p and yaw) of: no stack
+  stack.Vince.7 (pile 0, nth None, mvKind call of Vince, mvSince 13660, mvCut None, pathT0 13665, path False, where table): the take (-17.42, 809.00, -91.86), drawn (-24.83, 808.26, -89.10), apart 7.95 mm; its drawn middle lies inside the box (134 x 6 x 63 mm, at the take's p and yaw) of: no stack
+tier rough: 34 stacks printed, 3 drawn apart from the take's place (the tick is 13710); 'inside' is tried against every other pot stack that is drawn where the take holds it, of any pile:
+  stack.Vince.4 (pile 0, nth None, mvKind call of Vince, mvSince 13660, mvCut None, pathT0 13668, path False, where table): the take (83.11, 797.00, 42.83), drawn (-17.92, 793.16, 19.52), apart 103.76 mm; its drawn middle lies inside the box (134 x 6 x 63 mm, at the take's p and yaw) of: no stack
+  stack.Vince.6 (pile 0, nth None, mvKind call of Vince, mvSince 13660, mvCut None, pathT0 13662, path False, where table): the take (89.30, 809.00, -27.70), drawn (-13.15, 803.81, -34.65), apart 102.82 mm; its drawn middle lies inside the box (134 x 6 x 63 mm, at the take's p and yaw) of: no stack
+  stack.Vince.7 (pile 0, nth None, mvKind call of Vince, mvSince 13660, mvCut None, pathT0 13665, path False, where table): the take (-17.42, 809.00, -91.86), drawn (-24.74, 808.30, -89.12), apart 7.85 mm; its drawn middle lies inside the box (134 x 6 x 63 mm, at the take's p and yaw) of: no stack

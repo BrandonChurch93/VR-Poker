@@ -8,7 +8,9 @@ from PIL import Image
 src, stem, takefile, out = sys.argv[1:5]
 bx0, by0, bx1, by1 = map(int, sys.argv[5:9])
 BOX = (1165, 672, 1552, 923)
-PAINT = {0: (1, 0, 0), 1: (0, 1, 0), 2: (0, 0, 1)}
+PAINT_ALL = {0: (1, 0, 0), 1: (0, 1, 0), 2: (0, 0, 1)}
+# as each painted colour stood in the stills of seed 2, tick 13710 on both tiers; used where a pile has no px in the cut
+KNOWN = {0: (255, 15, 19), 1: (156, 221, 86), 2: (0, 0, 220)}
 take = json.load(open(takefile))
 stacks = [t for t in take['slices']['things'][0][1]['list'] if t and t.get('kind') == 'stack']
 pot = [t for t in stacks if t['data'].get('spot') == 'pot']
@@ -21,7 +23,8 @@ P(f"stacks in the take {len(stacks)}; of the pot (data.spot 'pot') {len(pot)}; o
 P("")
 P("THE PILES (a pile is the take's own data.heap of a pot stack; place = the mean of its stacks' p as the take holds them; lowest = the stack with the least y):")
 piles = collections.defaultdict(list)
-for t in pot: piles[int(t['data']['heap'])].append(t)
+for t in pot: piles[int(t['data'].get('heap', 0))].append(t)
+PAINT = {n: PAINT_ALL[n] for n in sorted(piles)}
 drawnColour = {}
 ims = {}
 for tier in ('film', 'rough'):
@@ -38,7 +41,7 @@ for n, rgb in PAINT.items():
         cnt = collections.Counter(px[x, y] for y in range(c.height) for x in range(c.width))
         ch = rgb.index(1)
         best = max(((v, k) for k, v in cnt.items() if k[ch] == max(k) and min(k[i] for i in range(3) if i != ch) < 100 and k[ch] > 200), default=None)
-        drawnColour[(n, tier)] = best
+        drawnColour[(n, tier)] = best if best else (0, KNOWN[n])
 for n in sorted(piles):
     ts = sorted(piles[n], key=lambda t: t['p'][1])
     mx = sum(t['p'][0] for t in ts) / len(ts) * 1000
@@ -67,8 +70,8 @@ for tier in ('film', 'rough'):
     P(f"  the whole cut, tier {tier}: " + "; ".join(f"pile {n} {whole.get(drawnColour[(n,tier)][1],0)} px" for n in sorted(PAINT)))
     P("")
 P("EVERY STACK OF THE POT AS THE TAKE HOLDS IT (id; p x, y, z in m to 9 places; q x, y, z, w; pile; nth in its pile, data.heapN):")
-for t in sorted(pot, key=lambda t: (int(t['data']['heap']), t['p'][1])):
-    P(f"{t['id']}; p {t['p'][0]:.9f}, {t['p'][1]:.9f}, {t['p'][2]:.9f}; q {t['q'][0]!r}, {t['q'][1]!r}, {t['q'][2]!r}, {t['q'][3]!r}; pile {int(t['data']['heap'])}; nth {t['data'].get('heapN')}")
+for t in sorted(pot, key=lambda t: (int(t['data'].get('heap', 0)), t['p'][1])):
+    P(f"{t['id']}; p {t['p'][0]:.9f}, {t['p'][1]:.9f}, {t['p'][2]:.9f}; q {t['q'][0]!r}, {t['q'][1]!r}, {t['q'][2]!r}, {t['q'][3]!r}; pile {int(t['data'].get('heap', 0))}; nth {t['data'].get('heapN')}")
 P(f"stacks on a way in the take: {len(way)}" + ("".join(f"\n{t['id']}; p {t['p']}; q {t['q']}; where {t['where']}" for t in way)))
 P("")
 # where the mesh's own rows drew them, from the draws' logs (the lines PAINT stack ...), and a point test
@@ -85,17 +88,18 @@ for tier in ('film', 'rough'):
         if apart > 0.005:
             d = line.split("drawn (")[1].split(")")[0]
             moved.append((w[2], [float(v) for v in d.split(", ")], apart))
-    P(f"tier {tier}: {n} stacks printed, {len(moved)} drawn apart from the take's place:")
+    apartIds = {m[0] for m in moved}
+    P(f"tier {tier}: {n} stacks printed, {len(moved)} drawn apart from the take's place (the tick is {take['startTick']}); 'inside' is tried against every other pot stack that is drawn where the take holds it, of any pile:")
     for sid, d, apart in moved:
         t = byid[sid]
         inside = []
         for o in pot:
-            if o['id'] == sid or int(o['data']['heap']) == int(t['data']['heap']): continue
+            if o['id'] == sid or o['id'] in apartIds: continue
             yaw = 2 * math.atan2(o['q'][1], o['q'][3])
             dx, dz = d[0] - o['p'][0] * 1000, d[2] - o['p'][2] * 1000
             # the stack's own axes: its long side (134 mm) along (cos yaw, -sin yaw), its short side (63 mm) across it
             a = dx * math.cos(yaw) - dz * math.sin(yaw)
             b = dx * math.sin(yaw) + dz * math.cos(yaw)
-            if abs(a) <= 67 and abs(b) <= 31.5 and abs(d[1] - o['p'][1] * 1000) <= 3: inside.append(f"{o['id']} (pile {int(o['data']['heap'])})")
-        P(f"  {sid} (pile {int(t['data']['heap'])}, nth {t['data'].get('heapN')}): the take ({t['p'][0]*1000:.2f}, {t['p'][1]*1000:.2f}, {t['p'][2]*1000:.2f}), drawn ({d[0]:.2f}, {d[1]:.2f}, {d[2]:.2f}), apart {apart:.2f} mm; its drawn middle lies inside the box (134 x 6 x 63 mm, at the take's p and yaw) of: {', '.join(inside) if inside else 'no stack of another pile'}")
+            if abs(a) <= 67 and abs(b) <= 31.5 and abs(d[1] - o['p'][1] * 1000) <= 3: inside.append(f"{o['id']} (pile {int(o['data'].get('heap', 0))})")
+        P(f"  {sid} (pile {int(t['data'].get('heap', 0))}, nth {t['data'].get('heapN')}, mvKind {t['data'].get('mvKind')} of {t['data'].get('mvSeat')}, mvSince {t['data'].get('mvSince')}, mvCut {t['data'].get('mvCut')}, pathT0 {t['data'].get('pathT0')}, path {t['data'].get('path')}, where {t.get('where')}): the take ({t['p'][0]*1000:.2f}, {t['p'][1]*1000:.2f}, {t['p'][2]*1000:.2f}), drawn ({d[0]:.2f}, {d[1]:.2f}, {d[2]:.2f}), apart {apart:.2f} mm; its drawn middle lies inside the box (134 x 6 x 63 mm, at the take's p and yaw) of: {', '.join(inside) if inside else 'no stack'}")
 print("\n".join(L))

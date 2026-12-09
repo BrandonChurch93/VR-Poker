@@ -1,0 +1,4 @@
+#!/bin/bash
+# $1 = the take's stem. The rough draw, then the film draw, one after the other, nothing beside.
+/tmp/paintdraw2.sh rough seatStill $1 && /tmp/paintdraw2.sh film seatStill $1
+echo "PAIR DONE $(TZ=America/Boise date '+%-I:%M:%S %p')"

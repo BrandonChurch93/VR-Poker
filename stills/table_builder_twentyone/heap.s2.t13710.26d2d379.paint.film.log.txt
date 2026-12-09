@@ -1,0 +1,48 @@
+HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes: 0
+COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.paint.mjs --take /home/user/stills/sheet/heap.s2.t13710.26d2d379.take.json --tier film --format seatStill --out /home/user/stills/paint/heap.s2.t13710.26d2d379.paint.film.png
+START 5:50:04 AM load 2.46 2.31 1.76 2/172 22014 free 4036 MB
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+PAINT top Scene; {"renders":16,"found":16,"patched":1,"compiled":1,"rows":60,"painted":34,"perColour":{"1,0,0":34},"vertexHit":true,"materials":["MeshPhysicalMaterial"]}
+PAINT pile 0 colour (1, 0, 0) 34 stacks: stack.Donnie.4 stack.Donnie.6 stack.Donnie.7 stack.Donnie.8 stack.Donnie.9 stack.Donnie.10 stack.Donnie.11 stack.Donnie.12 stack.Donnie.13 stack.Donnie.14 stack.You.4 stack.You.6 stack.You.7 stack.You.8 stack.You.9 stack.You.10 stack.You.11 stack.You.12 stack.You.13 stack.You.14 stack.Vince.4 stack.Vince.6 stack.Vince.7 stack.Vince.8 stack.Vince.9 stack.Vince.10 stack.Vince.11 stack.Vince.12 stack.Vince.13 stack.Vince.14 stack.Sal.10 stack.Sal.12 stack.Sal.13 stack.Sal.14
+PAINT stack stack.Donnie.4 pile 0 nth undefined mvSince 13180 mvCut 13268 take (-91.76, 797.00, 17.97) drawn (-91.76, 797.00, 17.97) apart 0.00 mm
+PAINT stack stack.Donnie.6 pile 0 nth undefined mvSince 13180 mvCut 13268 take (-69.81, 797.00, 62.20) drawn (-69.81, 797.00, 62.20) apart 0.00 mm
+PAINT stack stack.Donnie.7 pile 0 nth undefined mvSince 13180 mvCut 13268 take (21.41, 797.00, -91.01) drawn (21.41, 797.00, -91.01) apart 0.00 mm
+PAINT stack stack.Donnie.8 pile 0 nth undefined mvSince undefined mvCut undefined take (-61.44, 785.00, 27.60) drawn (-61.44, 785.00, 27.60) apart 0.00 mm
+PAINT stack stack.Donnie.9 pile 0 nth undefined mvSince 13180 mvCut 13268 take (91.74, 791.00, 2.71) drawn (91.74, 791.00, 2.71) apart 0.00 mm
+PAINT stack stack.Donnie.10 pile 0 nth undefined mvSince undefined mvCut undefined take (46.54, 773.00, 20.65) drawn (46.54, 773.00, 20.65) apart 0.00 mm
+PAINT stack stack.Donnie.11 pile 0 nth undefined mvSince undefined mvCut undefined take (64.44, 779.00, -7.72) drawn (64.44, 779.00, -7.72) apart 0.00 mm
+PAINT stack stack.Donnie.12 pile 0 nth undefined mvSince undefined mvCut undefined take (0.00, 743.00, 0.00) drawn (0.00, 743.00, 0.00) apart 0.00 mm
+PAINT stack stack.Donnie.13 pile 0 nth undefined mvSince undefined mvCut undefined take (-9.11, 773.00, -46.74) drawn (-9.11, 773.00, -46.74) apart 0.00 mm
+PAINT stack stack.Donnie.14 pile 0 nth undefined mvSince undefined mvCut undefined take (5.32, 755.00, -24.89) drawn (5.32, 755.00, -24.89) apart 0.00 mm
+PAINT stack stack.You.4 pile 0 nth undefined mvSince undefined mvCut undefined take (0.55, 803.00, -93.50) drawn (0.55, 803.00, -93.50) apart 0.00 mm
+PAINT stack stack.You.6 pile 0 nth undefined mvSince undefined mvCut undefined take (-60.60, 797.00, -71.20) drawn (-60.60, 797.00, -71.20) apart 0.00 mm
+PAINT stack stack.You.7 pile 0 nth undefined mvSince undefined mvCut undefined take (86.17, 791.00, 36.28) drawn (86.17, 791.00, 36.28) apart 0.00 mm
+PAINT stack stack.You.8 pile 0 nth undefined mvSince undefined mvCut undefined take (-70.42, 785.00, -23.44) drawn (-70.42, 785.00, -23.44) apart 0.00 mm
+PAINT stack stack.You.9 pile 0 nth undefined mvSince undefined mvCut undefined take (83.74, 803.00, -41.60) drawn (83.74, 803.00, -41.60) apart 0.00 mm
+PAINT stack stack.You.10 pile 0 nth undefined mvSince undefined mvCut undefined take (45.17, 785.00, -34.63) drawn (45.17, 785.00, -34.63) apart 0.00 mm
+PAINT stack stack.You.11 pile 0 nth undefined mvSince undefined mvCut undefined take (22.64, 779.00, -65.93) drawn (22.64, 779.00, -65.93) apart 0.00 mm
+PAINT stack stack.You.12 pile 0 nth undefined mvSince undefined mvCut undefined take (10.72, 749.00, 29.28) drawn (10.72, 749.00, 29.28) apart 0.00 mm
+PAINT stack stack.You.13 pile 0 nth undefined mvSince undefined mvCut undefined take (-53.97, 779.00, -1.69) drawn (-53.97, 779.00, -1.69) apart 0.00 mm
+PAINT stack stack.You.14 pile 0 nth undefined mvSince undefined mvCut undefined take (35.54, 767.00, -18.90) drawn (35.54, 767.00, -18.90) apart 0.00 mm
+PAINT stack stack.Vince.4 pile 0 nth undefined mvSince 13660 mvCut null take (83.11, 797.00, 42.83) drawn (-18.24, 792.69, 20.31) apart 103.92 mm
+PAINT stack stack.Vince.6 pile 0 nth undefined mvSince 13660 mvCut null take (89.30, 809.00, -27.70) drawn (-13.47, 803.34, -33.86) apart 103.11 mm
+PAINT stack stack.Vince.7 pile 0 nth undefined mvSince 13660 mvCut null take (-17.42, 809.00, -91.86) drawn (-24.83, 808.26, -89.10) apart 7.95 mm
+PAINT stack stack.Vince.8 pile 0 nth undefined mvSince 12888 mvCut 12984 take (-38.53, 785.00, -70.68) drawn (-38.53, 785.00, -70.68) apart 0.00 mm
+PAINT stack stack.Vince.9 pile 0 nth undefined mvSince 13660 mvCut null take (-92.20, 797.00, -15.56) drawn (-92.20, 797.00, -15.56) apart 0.00 mm
+PAINT stack stack.Vince.10 pile 0 nth undefined mvSince undefined mvCut undefined take (-30.23, 779.00, -54.54) drawn (-30.23, 779.00, -54.54) apart 0.00 mm
+PAINT stack stack.Vince.11 pile 0 nth undefined mvSince 12888 mvCut 12984 take (70.05, 797.00, -30.41) drawn (70.05, 797.00, -30.41) apart 0.00 mm
+PAINT stack stack.Vince.12 pile 0 nth undefined mvSince undefined mvCut undefined take (-15.29, 761.00, 9.50) drawn (-15.29, 761.00, 9.50) apart 0.00 mm
+PAINT stack stack.Vince.13 pile 0 nth undefined mvSince undefined mvCut undefined take (-35.27, 767.00, -7.21) drawn (-35.27, 767.00, -7.21) apart 0.00 mm
+PAINT stack stack.Vince.14 pile 0 nth undefined mvSince 13036 mvCut 13092 take (81.14, 785.00, 14.84) drawn (81.14, 785.00, 14.84) apart 0.00 mm
+PAINT stack stack.Sal.10 pile 0 nth undefined mvSince 13036 mvCut 13092 take (-57.86, 791.00, -68.94) drawn (-57.86, 791.00, -68.94) apart 0.00 mm
+PAINT stack stack.Sal.12 pile 0 nth undefined mvSince 13036 mvCut 13092 take (-84.40, 791.00, 2.23) drawn (-84.40, 791.00, 2.23) apart 0.00 mm
+PAINT stack stack.Sal.13 pile 0 nth undefined mvSince 13036 mvCut 13092 take (23.65, 791.00, -83.02) drawn (23.65, 791.00, -83.02) apart 0.00 mm
+PAINT stack stack.Sal.14 pile 0 nth undefined mvSince undefined mvCut undefined take (-33.19, 773.00, 29.03) drawn (-33.19, 773.00, 29.03) apart 0.00 mm
+frame 0 of 1 of the take /home/user/stills/sheet/heap.s2.t13710.26d2d379.take.json (sha256 82874dd7568b, start tick 13710), tier film, 2720x1530, loaded in 7.0 s, drawn in 200.02 s -> /home/user/stills/paint/heap.s2.t13710.26d2d379.paint.film.png
+
+real	3m28.027s
+user	0m4.245s
+sys	0m1.642s
+END 5:53:32 AM load 3.92 3.09 2.18 1/165 22781 free 4030 MB

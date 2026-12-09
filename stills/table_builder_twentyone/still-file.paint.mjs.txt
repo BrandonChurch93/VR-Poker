@@ -31,7 +31,8 @@ try {
   const piles = {};
   for (const t of take.slices.things[0][1].list) {
     if (!t || t.kind !== "stack" || t.data?.spot !== "pot") continue;
-    const pile = Number(t.data.heap);
+    // A pot stack with no data.heap (the standing heap's commit has no piles) is of pile 0: the whole heap one colour.
+    const pile = t.data.heap === undefined ? 0 : Number(t.data.heap);
     if (!PAINT[pile]) throw new Error(`No colour for the pile ${pile} of ${t.id}.`);
     colours[t.id] = PAINT[pile];
     (piles[pile] ??= []).push(t.id);
@@ -110,7 +111,7 @@ try {
     if (!t || !colours[t.id]) continue;
     const d = painted.drawn[t.id];
     const off = d ? Math.hypot(d[0] - t.p[0], d[1] - t.p[1], d[2] - t.p[2]) * 1000 : NaN;
-    console.log(`PAINT stack ${t.id} pile ${t.data.heap} nth ${t.data.heapN} take (${mm(t.p)}) drawn (${d ? mm(d) : "none"}) apart ${off.toFixed(2)} mm`);
+    console.log(`PAINT stack ${t.id} pile ${t.data.heap === undefined ? 0 : t.data.heap} nth ${t.data.heapN} mvSince ${t.data.mvSince} mvCut ${t.data.mvCut} take (${mm(t.p)}) drawn (${d ? mm(d) : "none"}) apart ${off.toFixed(2)} mm`);
   }
   if (!painted.found || !painted.vertexHit || painted.painted !== Object.keys(colours).length) throw new Error(`The paint did not take: ${JSON.stringify(painted)}`);
   const head = take.slices.hands[0][1].head;
