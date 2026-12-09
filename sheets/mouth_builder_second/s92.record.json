@@ -1,0 +1,902 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lot_sheet.py",
+ "says": "s92 by B5198 (3): Donnie, film alone, fs1e (film 1b847a62) against the pair's film c2ba657f: the laugh's peak close and at 70, the hold, one spoken frame; one row twice (the pair's film head drawn twice apart); a copy of F3's laughing mouth at the left of every row",
+ "notForReaders": false,
+ "sheet": "s92.png",
+ "sha256": "240e65398490dd8e20347bd8e11625cb9b5c490cb1e45ce7a78b2c82c5f24431",
+ "px": [
+  972,
+  1114
+ ],
+ "columns": 2,
+ "columnsOrder": "drawn by lot anew for every row (B4714 (5)), and drawn again if every row that holds more than one still came out in one order; the key is not in the repo",
+ "rowsTopToBottom": [
+  {
+   "says": "film, the laugh's peak, close at 26.3 degrees from the seat",
+   "tier": "film",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "box": [
+    642,
+    443,
+    962,
+    661
+   ],
+   "enlargedTimes": 1,
+   "cellPx": [
+    320,
+    218
+   ],
+   "left": {
+    "says": "copy of F3, laugh, at its own px, the same cut in every row",
+    "still": "f3copy.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1640,
+     440,
+     1960,
+     658
+    ],
+    "broughtToPx": [
+     320,
+     218
+    ]
+   }
+  },
+  {
+   "says": "film, the laugh's peak, from the seat at 70 degrees",
+   "tier": "film",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 70
+   },
+   "box": [
+    660,
+    341,
+    980,
+    559
+   ],
+   "enlargedTimes": 1,
+   "cellPx": [
+    320,
+    218
+   ],
+   "left": {
+    "says": "copy of F3, laugh, at its own px, the same cut in every row",
+    "still": "f3copy.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1640,
+     440,
+     1960,
+     658
+    ],
+    "broughtToPx": [
+     320,
+     218
+    ]
+   }
+  },
+  {
+   "says": "film, the laugh's hold (laughHold_k60), close at 26.3 degrees from the seat",
+   "tier": "film",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "box": [
+    642,
+    443,
+    962,
+    661
+   ],
+   "enlargedTimes": 1,
+   "cellPx": [
+    320,
+    218
+   ],
+   "left": {
+    "says": "copy of F3, laugh, at its own px, the same cut in every row",
+    "still": "f3copy.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1640,
+     440,
+     1960,
+     658
+    ],
+    "broughtToPx": [
+     320,
+     218
+    ]
+   }
+  },
+  {
+   "says": "film, one spoken frame (A6.79 frame 171), close at 26.3 degrees from the seat",
+   "tier": "film",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "box": [
+    642,
+    443,
+    962,
+    661
+   ],
+   "enlargedTimes": 1,
+   "cellPx": [
+    320,
+    218
+   ],
+   "left": {
+    "says": "copy of F3, laugh, at its own px, the same cut in every row",
+    "still": "f3copy.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1640,
+     440,
+     1960,
+     658
+    ],
+    "broughtToPx": [
+     320,
+     218
+    ]
+   }
+  },
+  {
+   "says": "film, the laugh's hold from the seat at 70 degrees: the row twice, one film head drawn twice apart",
+   "tier": "film",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 70
+   },
+   "box": [
+    660,
+    341,
+    980,
+    559
+   ],
+   "enlargedTimes": 1,
+   "cellPx": [
+    320,
+    218
+   ],
+   "left": {
+    "says": "copy of F3, laugh, at its own px, the same cut in every row",
+    "still": "f3copy.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1640,
+     440,
+     1960,
+     658
+    ],
+    "broughtToPx": [
+     320,
+     218
+    ]
+   }
+  }
+ ],
+ "checkout": {
+  "commit": "d417d26cd32f1e5c6e56fb11e0e04d04e877abb8",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "lightsByRow": {
+  "film, film, the laugh's peak, close at 26.3 degrees from the seat": [
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "placeM": [
+     -0.007,
+     1.61,
+     -0.027
+    ],
+    "seen": true,
+    "strength": 4.1074
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ff3d8c",
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "seen": true,
+    "strength": 11.94
+   },
+   {
+    "castsShadow": false,
+    "colour": "#6a5a4a",
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.5
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.176
+   }
+  ],
+  "film, film, the laugh's peak, from the seat at 70 degrees": [
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "placeM": [
+     -0.007,
+     1.61,
+     -0.027
+    ],
+    "seen": true,
+    "strength": 4.1074
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ff3d8c",
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "seen": true,
+    "strength": 11.94
+   },
+   {
+    "castsShadow": false,
+    "colour": "#6a5a4a",
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.5
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.176
+   }
+  ],
+  "film, film, the laugh's hold (laughHold_k60), close at 26.3 degrees from the seat": [
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "placeM": [
+     -0.007,
+     1.61,
+     -0.027
+    ],
+    "seen": true,
+    "strength": 4.1074
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ff3d8c",
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "seen": true,
+    "strength": 11.94
+   },
+   {
+    "castsShadow": false,
+    "colour": "#6a5a4a",
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.5
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.176
+   }
+  ],
+  "film, film, one spoken frame (A6.79 frame 171), close at 26.3 degrees from the seat": [
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "placeM": [
+     -0.007,
+     1.61,
+     -0.027
+    ],
+    "seen": true,
+    "strength": 4.1074
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ff3d8c",
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "seen": true,
+    "strength": 11.94
+   },
+   {
+    "castsShadow": false,
+    "colour": "#6a5a4a",
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.5
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.176
+   }
+  ],
+  "film, film, the laugh's hold from the seat at 70 degrees: the row twice, one film head drawn twice apart": [
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "placeM": [
+     -0.007,
+     1.61,
+     -0.027
+    ],
+    "seen": true,
+    "strength": 4.1074
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ff3d8c",
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "seen": true,
+    "strength": 11.94
+   },
+   {
+    "castsShadow": false,
+    "colour": "#6a5a4a",
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.5
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.176
+   }
+  ]
+ },
+ "lightsSay": "each row is one frame of the page and its cells stand in one light; the film tier's lamp sways, so its place differs from one row's frame to the next and is written row by row",
+ "headFilesDrawnSortedSha256": [
+  "1b847a62d9b9b9ce50b893218debac781aaa76a0521e8597c22513367f866e17",
+  "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f"
+ ],
+ "keySha256": "bfbf8b32dccd15d9cb118f0ea9904fe33fde6c14d4345a85e3a73331cd7b0f94"
+}
