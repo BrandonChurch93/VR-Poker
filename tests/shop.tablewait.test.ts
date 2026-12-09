@@ -1,39 +1,40 @@
-// THE TABLE'S WAIT, A TRIAL'S ROWS (the lead's ruling B4665 (2), Dec 8, 2026; the table's first builder's ask).
+// NO ORDER OF A PAIR WAITS AT THE TABLE (the lead's ruling B5108 (3) and (4), Dec 9, 2026).
 //
-// An order WITH a list of places (`servePlacesOf(item).length > 0`: 17 of the 18 things) for which no place of
-// its list is clear as the world lies comes by the floor today (src/scenes/table/bought.ts, `orderChoice`). The
-// ruling's trial: the shop's own wait (src/shop/cap.ts) asks the table that question before Sal's reach, so the
-// order waits where it is, under the table and out of sight, the guard's clock counts it, and its plate says
-// TABLE'S FULL after the guard's 30 s. No row of the table's is changed: the table's answer is read as it is.
+// THE TABLE'S WAIT IS TAKEN OUT. The trial of B4665 (2) (Dec 8, 2026) had the shop's own wait (src/shop/cap.ts) ask
+// the table, before Sal's reach, whether a listed order has a clear place of its list on the felt; an order with
+// none waited under the table, unpaid, until the guard took it: a bought thing that did not come (the print of
+// B5020 (2): the whiskey bottle after the lighter, taken by the guard 4,504 ticks after its press). The ruling
+// B5108: a press on BUY with money is answered on the plate within 60 ticks by the serve beginning or by TABLE'S
+// FULL; ORDERED stands only while a serve or a take-off is under way; no order stands waiting while nothing
+// moves. So an order with no clear place of its list comes by the floor, as it did before the trial
+// (src/scenes/table/bought.ts, `orderChoice`).
+//
+// ROWS 1 TO 3 OF THIS FILE PINNED THE WAIT AND ARE TAKEN BACK UNDER B5108 (4); each is written anew to what
+// stands. Their old names began:
+//   1. "... THE ROW FINDS A PAIR THAT WAITS WHILE THE LISTS STILL LEAVE ONE ..."
+//   2. "IT WAITS UNDER THE TABLE AND THE GUARD COUNTS IT ..."
+//   3. "THE PLACE IS MADE AND IT COMES TO THE FELT ..."
+// Old row 3's own matter (a place made later for an order that waited) has nothing left to state: no order of a
+// pair waits for a place. Row 4 (THE OTHER PATH) stands as it was written, line for line.
 //
 // The night of these rows: the picture's table, FIRST bought and at rest where Sal put it, then a second order.
-// No man talks and Sal does not deal here, so the guard's clock is the ticks since the press.
+// No man talks and Sal does not deal here. Two orders: the cap's own count (src/shop/cap.ts, B851) is never full
+// here, and these rows say nothing of an order the cap holds, of the take-off (B930) or of the guard's limit.
 //
-// THE PAIRS ARE THE TABLE'S OWN CHOICE, NOT THE ROW'S (the lead's ruling B4838 (1), Dec 9, 2026). The row held one
-// fixed pair (the camera after the lighter); the table's lists changed and that pair no longer waited, so the row
-// was red for a pair and not for the wait. Now, before any row, every listed order is served through the shop's
-// engine as the first, in the catalog's order, and the table is asked its own answer for every listed order as
-// the second (`orderChoice`: "floor" is no clear place of its list, "felt" is a place). WAITS is the first second
-// the lists leave no place, after the first FIRST that leaves one, THAT IS SEEN TO WAIT in the shop's line (pressed,
-// three ticks on: still in the line, not paid for, no serve); COMES is the first second with a place after that
-// same FIRST. Both paths are read: WAITS waits under the table and the guard counts it; COMES is reached for on
-// the first tick Sal steps and comes to the felt. If the lists still leave a pair and the row finds none that
-// waits, the first row fails BY NAME. If the lists leave no pair at all, nothing waits at the table any more and
-// the wait's two rows are skipped, seen as skipped; the other path is read all the same.
+// THE PAIRS ARE THE TABLE'S OWN CHOICE, NOT THE ROW'S (the lead's ruling B4838 (1), Dec 9, 2026): every listed
+// order is served through the shop's engine as the first, in the catalog's order, and every listed order is
+// pressed as the second: every ordered pair. The table is asked its own answer for the second before the press
+// (`orderChoice`: "floor" is no clear place of its list, "felt" is a place).
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { emptyWorld, type Thing, type World } from "../src/core/world";
 import { orderChoice, servePlacesOf, setPictureT } from "../src/scenes/table";
 import { stepBought } from "../src/scenes/table/bought";
 import { stepPaths } from "../src/scenes/table/cards";
-import { SHOP_FULL_PLATE_SECONDS, SHOP_WAIT_LIMIT_SECONDS } from "../src/shop/cap";
-import { secondsToTicks, SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
+import { footprintOf, gapBetween } from "../src/scenes/table/landing";
+import { SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
 import { createShopEngine } from "../src/shop/engine";
 import { plateFromWorld } from "../src/shop/plate";
-
-/** The guard's 30 s and the plate's 3 s, in ticks: written out, as tests/shop.guard.test.ts writes them. */
-const LIMIT = 1_800;
-const FULL = 180;
 
 const isBought = (t: Thing): boolean => !!t && t.where !== "away" && typeof t.data?.bought === "string";
 
@@ -86,112 +87,161 @@ const tablesAnswers = (): { first: ShopItemId; floor: ShopItemId[]; felt: ShopIt
     return { first, floor: LISTED.filter((s) => on(s) === "floor"), felt: LISTED.filter((s) => on(s) === "felt") };
   });
 
-/** SEEN TO WAIT in the shop's line: pressed with the first at rest, three ticks on it is in the line, not paid for, and Sal has no serve. */
-const waitsInLine = (first: ShopItemId, second: ShopItemId): boolean => {
+/** The lead's bar (B5108 (1)): a press is answered within this many ticks, by the serve beginning or by TABLE'S FULL. The lead's number, none of the shop's. */
+const ANSWERED_WITHIN = 60;
+
+/** What one ordered pair did: SECOND pressed with FIRST at rest. */
+interface PairRead {
+  readonly pair: string;
+  /** The table's own answer for the second before the press. */
+  readonly answer: string | null;
+  /** Ticks from the press to the first tick the serve is the order's; null: not within the bar. */
+  readonly begunAfter: number | null;
+  readonly paidAsItBegan: boolean;
+  /** Ticks from the press to the guard's taking it; null: not within the bar. */
+  readonly fullAfter: number | null;
+  readonly waitingTicks: number;
+  /** The plate's words from the press to the serve's end (or to the bar's end), each once; and the word after. */
+  readonly words: string[];
+  readonly wordAfter: string;
+  readonly fullTicksAfter: number;
+  /** Where each thing of the order lies at the end, and whether none of them moved on the last tick. */
+  readonly lies: string[];
+  readonly still: boolean;
+  /** The order's things whose outline, seen from above, touches or overlaps that of another thing lying where it lies (the table's own `footprintOf` and `gapBetween`). */
+  readonly touching: string[];
+  /** The things not of the order that do not stand where they stood at the press. */
+  readonly moved: string[];
+  readonly servedTimes: number;
+  readonly paidDollars: number;
+  readonly price: number;
+  readonly guard: string[];
+}
+
+const readPair = (first: ShopItemId, second: ShopItemId): PairRead => {
   const night = nightOfOne(first);
-  const order = night.shop.buyDirect(second).order;
-  if (!order) return false;
-  for (let i = 0; i < 3; i++) night.step();
-  const mine = night.shop.buying.queue.find((o) => o.orderId === order.orderId);
-  return !!mine && !mine.paid && (mine.phase === "queued" || mine.phase === "waiting") && night.w.shop.serve === null;
+  const { shop, w, step, plate, ofOrder } = night;
+  const pair = `${second} after ${first}`;
+  const answer = orderChoice(w.things.list, second)?.landing.on ?? null;
+  const inRoom = (): Thing[] => w.things.list.filter((t) => !!t && t.where !== "away");
+  const stood = new Map(inRoom().map((t) => [t.id, [t.where, ...t.p].join(" ")]));
+  const dollarsBefore = shop.availableDollars;
+  const price = SHOP_ITEMS.find((i) => i.id === second)!.price;
+  const order = shop.buyDirect(second).order;
+  expect(order, pair).not.toBeNull();
+  const pressed = night.tick;
+  const mine = () => shop.buying.queue.find((o) => o.orderId === order!.orderId) ?? null;
+  let begunAfter: number | null = null; let fullAfter: number | null = null; let paidAsItBegan = false;
+  let waitingTicks = 0; let fullTicksAfter = 0;
+  const words = new Set<string>();
+  while (begunAfter === null && fullAfter === null && night.tick - pressed < ANSWERED_WITHIN) {
+    step();
+    if (mine()?.phase === "waiting") waitingTicks += 1;
+    if (w.shop.serve?.uid === order!.uid) { begunAfter = night.tick - pressed; paidAsItBegan = mine()?.paid === true; }
+    else if (shop.fullOrders.some((d) => d.orderId === order!.orderId)) fullAfter = night.tick - pressed;
+    words.add(plate(second));
+  }
+  if (begunAfter !== null) {
+    let ran = 0;
+    while (!(w.shop.serve === null && shop.buying.queue.length === 0) && ran < 4000) {
+      step(); ran += 1;
+      if (mine()?.phase === "waiting") waitingTicks += 1;
+      if (w.shop.serve !== null || shop.buying.queue.length > 0) words.add(plate(second));
+    }
+  }
+  const wordAfter = plate(second);
+  let before: string[] = [];
+  if (begunAfter !== null) {
+    for (let i = 0; i < 400; i++) {
+      before = ofOrder(order!.uid).map((t) => [t.where, ...t.p].join(" "));
+      step();
+      if (plate(second).startsWith("TABLE'S FULL")) fullTicksAfter += 1;
+    }
+  }
+  const things = ofOrder(order!.uid);
+  const touching: string[] = [];
+  for (const t of things) {
+    for (const o of inRoom()) {
+      if (o.data?.bought === order!.uid || o.where !== t.where) continue;
+      if (!(gapBetween(footprintOf(t), footprintOf(o)) > 0)) touching.push(`${t.id} and ${o.id}`);
+    }
+  }
+  const moved = inRoom().filter((t) => t.data?.bought !== order!.uid && stood.get(t.id) !== [t.where, ...t.p].join(" ")).map((t) => t.id);
+  for (const id of stood.keys()) if (!inRoom().some((t) => t.id === id)) moved.push(`${id} (gone)`);
+  return {
+    pair, answer, begunAfter, paidAsItBegan, fullAfter, waitingTicks, words: [...words], wordAfter, fullTicksAfter,
+    lies: things.map((t) => t.where),
+    still: things.map((t) => [t.where, ...t.p].join(" ")).join("|") === before.join("|"),
+    touching, moved,
+    servedTimes: w.shop.bought.filter((b) => b.uid === order!.uid).length,
+    paidDollars: dollarsBefore - shop.availableDollars, price,
+    guard: shop.fullOrders.map((d) => d.itemId),
+  };
 };
+
+/** Every ordered pair, read once, by the first row that asks. */
+let READS: PairRead[] | null = null;
+const reads = (): PairRead[] => (READS ??= LISTED.flatMap((first) => LISTED.map((second) => readPair(first, second))));
+const served = (r: PairRead): boolean => r.begunAfter !== null;
+const toldFull = (r: PairRead): boolean => r.begunAfter === null && r.fullAfter !== null;
 
 const ANSWERS = tablesAnswers();
 /** The pairs the lists leave with no place: the table's answer is "floor". */
 const LEFT = ANSWERS.reduce((n, a) => n + a.floor.length, 0);
-/** The first FIRST, in the catalog's order, that leaves a second with no place which is seen to wait; if none is seen to wait, the first that leaves one. */
-const PICK = ANSWERS.find((a) => a.floor.some((s) => waitsInLine(a.first, s))) ?? ANSWERS.find((a) => a.floor.length > 0) ?? null;
-/** With no pair left by the lists, the other path is still read: after the first listed order. */
-const OF = PICK ?? ANSWERS[0];
+/** Row 4's pair: after the first FIRST, in the catalog's order, that leaves a second with no place (with none left, the first listed order). */
+const OF = ANSWERS.find((a) => a.floor.length > 0) ?? ANSWERS[0];
 const FIRST: ShopItemId = OF.first;
-/** The second that waits after FIRST: no place by the table's answer AND seen to wait in the line; null when none does. */
-const WAITS: ShopItemId | null = PICK?.floor.find((s) => waitsInLine(PICK.first, s)) ?? null;
 /** The second that has a place after FIRST, by the table's answer; null when none has. */
 const COMES: ShopItemId | null = OF.felt[0] ?? null;
-const SECOND: ShopItemId = WAITS ?? LISTED[0];
 
-describe("the table's wait (B4665 (2)): a listed order with no clear place of its list on the felt", () => {
-  it(`the limit is ${LIMIT} ticks and a plate says TABLE'S FULL for ${FULL}; THE ROW FINDS A PAIR THAT WAITS WHILE THE LISTS STILL LEAVE ONE: of ${LISTED.length * LISTED.length} pairs of listed orders the lists leave ${LEFT} with no place (the table's own answer "floor", the first served through the shop's engine); the row's pairs are ${WAITS ?? "NONE"} after ${FIRST} (waits) and ${COMES ?? "NONE"} after ${FIRST} (comes)`, () => {
-    expect(secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, config)).toBe(LIMIT);
-    expect(secondsToTicks(SHOP_FULL_PLATE_SECONDS, config)).toBe(FULL);
-    console.log(`MEASURED the table's own choice, each listed order served through the shop's engine as the first: of ${LISTED.length * LISTED.length} pairs the lists leave ${LEFT} with no place; the row reads ${WAITS ?? "NONE"} after ${FIRST} (waits) and ${COMES ?? "NONE"} after ${FIRST} (comes)\n${ANSWERS.map((x) => `${x.first}: ${x.floor.length} with no place${x.floor.length ? `: ${x.floor.join(", ")}` : ""}`).join("\n")}`);
-    if (WAITS === null && LEFT > 0) {
-      expect.fail(`THE ROW FOUND NO PAIR THAT WAITS WHILE THE LISTS STILL LEAVE ONE: the lists leave ${LEFT} of ${LISTED.length * LISTED.length} pairs with no place, and none the row asked after ${FIRST} is seen to wait in the shop's line`);
-    }
-    expect(COMES, `a second with a place after ${FIRST}, by the table's answer`).not.toBeNull();
-    expect(orderChoice(nightOfOne(FIRST).w.things.list, COMES!)?.landing.on, `the table's answer for ${COMES} after ${FIRST}`).toBe("felt");
-    if (WAITS === null) return;
-    expect(servePlacesOf(WAITS).length, `${WAITS}'s list of places`).toBeGreaterThan(0);
-    expect(orderChoice(nightOfOne(FIRST).w.things.list, WAITS)?.landing.on, `the table's answer for ${WAITS} after ${FIRST}`).toBe("floor");
+describe("no order of a pair waits at the table (B5108): every ordered pair of the listed orders, the second pressed with the first at rest", () => {
+  it(`NO PAIR WAITS: of the ${LISTED.length * LISTED.length} ordered pairs of listed orders (the lists leave ${LEFT} with no place by the table's own answer), every second has its serve begun and is paid for within ${ANSWERED_WITHIN} ticks of its press, or is told TABLE'S FULL within ${ANSWERED_WITHIN} ticks and pays nothing; none stands in the line as waiting on any tick`, () => {
+    const all = reads();
+    expect(all.length, "pairs read").toBe(LISTED.length * LISTED.length);
+    const unanswered = all.filter((r) => !(served(r) && r.paidAsItBegan) && !(toldFull(r) && r.paidDollars === 0));
+    const waited = all.filter((r) => r.waitingTicks > 0);
+    console.log(`MEASURED every ordered pair: ${all.length} pairs, ${all.filter((r) => r.answer === "floor").length} with no place by the table's answer; serve begun within ${ANSWERED_WITHIN} ticks in ${all.filter(served).length} (latest ${Math.max(0, ...all.filter(served).map((r) => r.begunAfter!))} ticks after the press), told TABLE'S FULL in ${all.filter(toldFull).length}, neither in ${all.length - all.filter(served).length - all.filter(toldFull).length}; pairs with a tick as waiting ${waited.length}`);
+    expect(unanswered.map((r) => `${r.pair}: neither begun and paid nor told TABLE'S FULL within ${ANSWERED_WITHIN} ticks (plate ${r.words.join(", ")}; ${r.waitingTicks} ticks as waiting)`), `PAIRS NOT ANSWERED WITHIN ${ANSWERED_WITHIN} TICKS: ${unanswered.length} of ${all.length}`).toEqual([]);
+    expect(waited.map((r) => `${r.pair}: ${r.waitingTicks} ticks as waiting`), "PAIRS THAT STOOD WAITING").toEqual([]);
   }, 60_000);
 
-  it.skipIf(WAITS === null && LEFT === 0)(`IT WAITS UNDER THE TABLE AND THE GUARD COUNTS IT: ${SECOND}, ordered with ${FIRST} on its place, is in the line and not paid for on every tick to the guard's limit, with no serve, no thing of it in the room or under way, nothing named to go and its plate ORDERED 1; ${LIMIT} ticks after its press it leaves the line with nothing taken, ${FIRST} stands where it stood, and its plate says TABLE'S FULL for ${FULL} ticks, then BUY`, () => {
-    const night = nightOfOne(FIRST);
-    const { shop, w, step, first, plate, ofOrder } = night;
-    const stood = first.map((t) => [t.id, t.where, ...t.p]);
-    const stacksBefore = shop.wallet.looseStacks;
-    const dollarsBefore = shop.availableDollars;
-    const order = shop.buyDirect(SECOND).order;
-    expect(order, SECOND).not.toBeNull();
-    const pressed = night.tick;
-    const mine = () => shop.buying.queue.find((o) => o.orderId === order!.orderId) ?? null;
-    const ofSecond = (): Thing[] => ofOrder(order!.uid);
-    let serveTicks = 0; let thingTicks = 0; let droppedAt = 0; let firstServeAt = 0;
-    while (droppedAt === 0 && night.tick < pressed + LIMIT + 600) {
-      step();
-      if (w.shop.serve !== null) { serveTicks += 1; if (firstServeAt === 0) firstServeAt = night.tick; }
-      if (ofSecond().length > 0) thingTicks += 1;
-      if (mine() === null) { droppedAt = night.tick; break; }
-      expect(w.shop.serve, `tick ${night.tick}, ${night.tick - pressed} after the press: no serve for Sal to play (ticks with a serve so far ${serveTicks}, with a thing of ${SECOND} in the world ${thingTicks})`).toBeNull();
-      expect(["queued", "waiting"], `tick ${night.tick}: the order's phase`).toContain(mine()!.phase);
-      expect(mine()!.paid, `tick ${night.tick}: unpaid`).toBe(false);
-      expect(ofSecond().map((t) => `${t.id} ${t.where}`), `tick ${night.tick}: things of ${SECOND} in the world`).toEqual([]);
-      expect(w.shop.gone, `tick ${night.tick}: nothing named to go`).toEqual([]);
-      expect(plate(SECOND), `tick ${night.tick}: ${SECOND}'s plate`).toBe("ORDERED 1");
-      expect(night.tick - pressed, `tick ${night.tick}: ticks in the line`).toBeLessThan(LIMIT);
+  it(`IT COMES TO REST CLEAR OF EVERY OTHER THING AND IS PAID FOR ONCE: every second that is served has its things in the room and at rest, the outline of each (seen from above, the table's own footprintOf and gapBetween) touching that of no other thing lying where it lies, every other thing where it stood at the press, the order served once and the dollars less by its price once; one told TABLE'S FULL has no thing in the room and the dollars as they were; none is left in the line`, () => {
+    const all = reads();
+    const faults: string[] = [];
+    for (const r of all) {
+      if (served(r)) {
+        if (r.lies.length === 0) faults.push(`${r.pair}: served, no thing of it in the room`);
+        if (!r.still) faults.push(`${r.pair}: a thing of it moved on the last tick`);
+        if (r.touching.length > 0) faults.push(`${r.pair}: touches ${r.touching.join("; ")}`);
+        if (r.moved.length > 0) faults.push(`${r.pair}: not where it stood: ${r.moved.join(", ")}`);
+        if (r.servedTimes !== 1) faults.push(`${r.pair}: served ${r.servedTimes} times`);
+        if (r.paidDollars !== r.price) faults.push(`${r.pair}: the dollars less by ${r.paidDollars}, its price ${r.price}`);
+      } else if (toldFull(r)) {
+        if (r.lies.length > 0 || r.paidDollars !== 0 || r.servedTimes !== 0) faults.push(`${r.pair}: told TABLE'S FULL with ${r.lies.length} thing(s) in the room, ${r.paidDollars} dollars taken, served ${r.servedTimes} times`);
+      } else faults.push(`${r.pair}: left in the line, neither served nor told TABLE'S FULL (${r.lies.length} thing(s) in the room, ${r.paidDollars} dollars taken)`);
     }
-    expect(droppedAt - pressed, `${SECOND} leaves the line this many ticks after its press`).toBe(LIMIT);
-    expect(shop.fullOrders.map((d) => d.itemId), "dropped by the guard").toEqual([SECOND]);
-    expect(w.shop.bought.some((b) => b.uid === order!.uid), `the order of ${SECOND} was not served`).toBe(false);
-    expect(shop.wallet.looseStacks, "the player's pile").toBe(stacksBefore);
-    expect(shop.availableDollars, "the card's dollars: the price is back").toBe(dollarsBefore);
-    expect(first.map((t) => [t.id, t.where, ...t.p]), `${FIRST} stands where it stood`).toEqual(stood);
-    expect(plate(SECOND)).toBe("TABLE'S FULL 0");
-    for (let i = 1; i < FULL; i++) { step(); expect(plate(SECOND), `tick ${night.tick}: ${SECOND}'s plate, ${i} ticks after the drop`).toBe("TABLE'S FULL 0"); }
-    step();
-    expect(plate(SECOND), `${SECOND}'s plate ${FULL} ticks after the drop`).toBe("BUY 0");
-    expect(w.things.list.filter(isBought).map((t) => t.data.item), "the bought things in the room at the end").toEqual(first.map(() => FIRST));
-    console.log(`MEASURED the table's wait: ${FIRST} at rest on the felt, ${SECOND} pressed on tick ${pressed}; in the line unpaid for ${droppedAt - pressed} ticks with ${serveTicks} ticks of a serve and ${thingTicks} ticks with a thing of it in the world; it left on tick ${droppedAt}; its plate TABLE'S FULL for ${FULL} ticks, then BUY`);
+    console.log(`MEASURED every ordered pair at the end: served ${all.filter(served).length}, things of the second in the room ${all.reduce((n, r) => n + r.lies.length, 0)}; pairs touching another thing ${all.filter((r) => r.touching.length > 0).length}, pairs with another thing moved ${all.filter((r) => r.moved.length > 0).length}; faults ${faults.length}`);
+    expect(faults, `PAIRS NOT SERVED TO REST CLEAR AND PAID ONCE: ${faults.length} fault(s) in ${all.length} pairs`).toEqual([]);
   }, 60_000);
 
-  it.skipIf(WAITS === null && LEFT === 0)(`THE PLACE IS MADE AND IT COMES TO THE FELT: ${SECOND} waits 600 ticks; then ${FIRST} is gone from the felt (as a hand carries it off), the reach begins on that tick, the order is paid for once, and every thing of ${SECOND} comes to rest on the felt, none by the floor`, () => {
-    const night = nightOfOne(FIRST);
-    const { shop, w, step, first, ofOrder } = night;
-    const order = shop.buyDirect(SECOND).order;
-    expect(order, SECOND).not.toBeNull();
-    const pressed = night.tick;
-    const mine = () => shop.buying.queue.find((o) => o.orderId === order!.orderId) ?? null;
-    const ofSecond = (): Thing[] => ofOrder(order!.uid);
-    for (let i = 0; i < 600; i++) {
-      step();
-      expect(w.shop.serve, `tick ${night.tick}, ${night.tick - pressed} after the press: no serve`).toBeNull();
-      expect(mine()?.paid, `tick ${night.tick}: unpaid`).toBe(false);
-      expect(ofSecond().map((t) => `${t.id} ${t.where}`), `tick ${night.tick}: things of ${SECOND} in the world`).toEqual([]);
+  it(`WHERE IT COMES IS THE TABLE'S OWN ANSWER AT THE PRESS, AND THE PLATE SAYS SO: a second with a place by the table's answer comes to rest on the felt, every thing of it; one with none comes by the floor, no thing of it on the felt; its plate says ORDERED from the press to the serve's end and BUY on the tick after it, never TABLE'S FULL, and the guard takes none; one told TABLE'S FULL has that on its plate`, () => {
+    const all = reads();
+    const faults: string[] = [];
+    for (const r of all) {
+      if (served(r)) {
+        if (r.answer === "felt" && !(r.lies.length > 0 && r.lies.every((p) => p === "table"))) faults.push(`${r.pair}: a place by the table's answer, its things lie ${r.lies.join(", ") || "nowhere"}`);
+        if (r.answer === "floor" && !(r.lies.length > 0 && r.lies.every((p) => p !== "table"))) faults.push(`${r.pair}: no place by the table's answer, its things lie ${r.lies.join(", ") || "nowhere"}`);
+        if (r.answer !== "felt" && r.answer !== "floor") faults.push(`${r.pair}: the table's answer ${r.answer}`);
+        if (r.words.join(", ") !== "ORDERED 1") faults.push(`${r.pair}: the plate to the serve's end ${r.words.join(", ")}`);
+        if (r.wordAfter !== "BUY 0") faults.push(`${r.pair}: the plate after the serve ${r.wordAfter}`);
+        if (r.fullTicksAfter !== 0 || r.guard.length > 0) faults.push(`${r.pair}: ${r.fullTicksAfter} ticks of TABLE'S FULL, the guard took ${r.guard.join(", ") || "none"}`);
+      } else if (toldFull(r)) {
+        if (r.wordAfter !== "TABLE'S FULL 0") faults.push(`${r.pair}: taken by the guard, its plate ${r.wordAfter}`);
+      } else faults.push(`${r.pair}: left in the line, its plate ${r.wordAfter}, the table's answer ${r.answer}`);
     }
-    // The table's own way of a thing out of the room: its row says "away".
-    for (const t of first) t.where = "away";
-    expect(orderChoice(w.things.list, SECOND)?.landing.on, `the table's answer for ${SECOND} with ${FIRST} gone`).toBe("felt");
-    step();
-    const roomAt = night.tick;
-    expect(w.shop.serve, `tick ${roomAt}: the reach begins on the tick the place is made`).toEqual({ uid: order!.uid, item: SECOND, phase: "reaching_under", since: roomAt });
-    expect(mine()?.paid, "paid for").toBe(true);
-    let ran = 0;
-    while (!(w.shop.serve === null && shop.buying.queue.length === 0) && ran < 4000) { step(); ran += 1; }
-    for (let i = 0; i < 400; i++) step();
-    expect(ofSecond().length, `things of ${SECOND} in the room`).toBeGreaterThan(0);
-    expect(ofSecond().map((t) => t.where), `where the things of ${SECOND} lie`).toEqual(ofSecond().map(() => "table"));
-    expect(w.shop.bought.filter((b) => b.uid === order!.uid), `the order of ${SECOND} served once`).toHaveLength(1);
-    console.log(`MEASURED the table's wait ended by a place: ${SECOND} pressed on tick ${pressed}, waited to tick ${roomAt - 1}; ${FIRST} gone and the reach begun on tick ${roomAt}; ${ofSecond().length} thing(s) of it at rest on the felt`);
+    const byFloor = all.filter((r) => served(r) && r.answer === "floor");
+    console.log(`MEASURED where every second came: by the floor ${byFloor.length} (their things lie ${[...new Set(byFloor.flatMap((r) => r.lies))].join(", ") || "nowhere"}), to the felt ${all.filter((r) => served(r) && r.answer === "felt").length}; faults ${faults.length}`);
+    expect(faults, `PAIRS THAT DID NOT COME AS THE TABLE ANSWERED OR WHOSE PLATE SAID OTHERWISE: ${faults.length} fault(s) in ${all.length} pairs`).toEqual([]);
   }, 60_000);
 
   it(`THE OTHER PATH, A PAIR THAT DOES NOT WAIT: ${COMES ?? "NONE"}, ordered with ${FIRST} on its place, has a place by the table's answer; it is never in the line as waiting, the reach begins on the first tick Sal steps after the press, it is paid for once, every thing of it comes to rest on the felt, none by the floor, its plate never says TABLE'S FULL, and ${FIRST} stands where it stood`, () => {
