@@ -20,6 +20,7 @@
 // program has room for 16 rows of this kind, MEASURED "Too many attributes" with both eyes' places and the
 // normals). three.js's own instance matrix is kept filled as well, for any other material.
 import * as THREE from "three";
+import { sendIfChanged } from "./sendonce";
 
 /** The words that replace three.js's own in a material's vertex program. */
 const DECLARED = "attribute mat4 placeForEyeA;\nattribute mat4 placeForEyeB;\nuniform float placeEye;\nvoid main() {";
@@ -77,6 +78,8 @@ interface Kept {
   /** The rows for normals, for the one camera of a tool's view: made the first time a view asks for them. */
   normals?: THREE.InstancedBufferAttribute;
   room: number;
+  /** A row of three.js's own was written since they were last held against what the drawer has (B4797 (3), a trial). */
+  written: boolean;
 }
 const keptOf = new WeakMap<THREE.Scene, Kept[]>();
 
@@ -109,9 +112,15 @@ const fill = (scene: THREE.Scene, camera: THREE.Camera): void => {
       if (normals) normal.getNormalMatrix(view).toArray(normals.array, i * 9);
       if (eyes.length > 1) view.multiplyMatrices(eyes[1].matrixWorldInverse, world).toArray(k.b.array, i * 16);
     }
-    k.a.needsUpdate = true;
-    if (eyes.length > 1) k.b.needsUpdate = true;
-    if (normals) normals.needsUpdate = true;
+    // B4797 (3), a trial: sent only when they are not the bytes last sent (the film tier fills them before each
+    // of a frame's 16 samples; where the camera and the things stood still the rows are the same bytes).
+    sendIfChanged(k.a);
+    if (eyes.length > 1) sendIfChanged(k.b);
+    if (normals) sendIfChanged(normals);
+    if (k.written) {
+      k.written = false;
+      sendIfChanged(k.mesh.instanceMatrix);
+    }
     k.mesh.userData.eyes = eyes;
   }
 };
@@ -128,7 +137,7 @@ export const instancesOf = (o: { name: string; geometry: THREE.BufferGeometry; m
     return attribute;
   };
   const mesh = new THREE.InstancedMesh(o.geometry, o.material, room);
-  const k: Kept = { mesh, places: new Float64Array(room * 16), a: rows(), b: rows(), room };
+  const k: Kept = { mesh, places: new Float64Array(room * 16), a: rows(), b: rows(), room, written: false };
   o.geometry.setAttribute("placeForEyeA", k.a);
   o.geometry.setAttribute("placeForEyeB", k.b);
   mesh.name = o.name;
@@ -181,7 +190,8 @@ export const instancesOf = (o: { name: string; geometry: THREE.BufferGeometry; m
       local.compose(position, quaternion, size).toArray(k.places, row * 16);
       // three.js's own row, rounded: for a material that is not one of these (the diagnostic views).
       local.toArray(mesh.instanceMatrix.array, row * 16);
-      mesh.instanceMatrix.needsUpdate = true;
+      // Held against what the drawer has once, before the scene is drawn (`fill`), not at each row.
+      k.written = true;
       mesh.count = row + 1;
       return row;
     },

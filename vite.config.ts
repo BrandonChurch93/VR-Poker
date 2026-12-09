@@ -132,6 +132,8 @@ const BROWSER_TESTS = [
   "tests/page.b3531-worker.test.ts",
   "tests/page.b3635-reload.test.ts",
   "tests/page.b4045-reloadparts.test.ts",
+  // B4797 (3), a trial: opens a seated page; read after the others, one at a time.
+  "tests/page.b4797-uploads.test.ts",
   "tests/page.contextlost.test.ts",
   "tests/page.firstframe.test.ts",
   "tests/page.opaquesort.test.ts",

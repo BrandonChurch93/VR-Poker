@@ -1,0 +1,282 @@
+// B4797 (3): ONE TRIAL, not landed, named to no one: each load sent once a frame.
+//
+// THE BAR. Mailed to the lead Dec 9, 2026, before any change in src; it does not move afterwards.
+//   A seated page, opened as tests/page.b3635-reload opens it (1280x720, seed 7, ?sw=0), is given no frame of
+//   its own after 2 s at the seat; then three frames are given to it one at a time, the drawer waited for
+//   between them. In each of the three frames no load is sent to the drawer more than once: the calls that
+//   send data (bufferData, bufferSubData, texImage2D, texSubImage2D, texImage3D, texSubImage3D,
+//   compressedTexImage2D, compressedTexSubImage2D) are counted by the buffer or texture they write to, the
+//   call's kind and its offset, and no such count is over 1. Film and rough alike.
+//
+// What a load is here: one buffer or one texture of the drawer's, written by one kind of call at one offset.
+// What the row does not say: nothing of what is seen, nothing of the seconds a frame or a reload takes. Both
+// reload rows of tests/page.b3635-reload stay NOT MET by name whatever this reads; their bar of 5 s is theirs.
+//
+// What was read before the bar (MEASURED Dec 9, 2026, 12:23 to 12:28 AM MT, outside the repo, the folder
+// built from f78e5764, one machine, software drawing, no graphics card): a seated film frame sends 641 calls
+// and 1,003,296 B for 41 loads (three frames: 641, 652, 641 calls for 41, 52, 41 loads); every one of a
+// load's 16 calls in a frame carries the same bytes (the film tier draws a frame in 16 samples, the scene
+// drawn once for each). Rough: 46, 53, 49 calls for 46, 53, 49 loads (one sample a frame).
+//
+// READS OF THIS ROW (MEASURED; each with its tree and its time; one machine, software drawing, no graphics card).
+//   RED FIRST, Dec 9, 2026, 3:15:51 to 3:21:58 AM MT, this file on dc69bcd9 with no change in src, the folder
+//     built from f78e5764 (dc69bcd9 changes comments only): film RED, three frames of 650, 641, 641 calls for
+//     50, 41, 41 loads, the most for one load 16 in each; rough passed, 51, 49, 49 calls for 51, 49, 49 loads.
+//   A fault of this file's own before that, said: its first read (3:11:33 to 3:15:27 AM MT, the same folder)
+//     waited for the first drawer the page made, not the game's, so the frames were given with no wait and two
+//     of three drew nothing (film 0, 650, 0 calls; rough 51, 0, 49); both rows fell on "no load in a frame".
+//     Mended in this file only (the drawer waited for is the one that last drew), before the read above.
+//   Reads after the change in src are added below, each with its tree and its time.
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { createServer, type Server } from "node:http";
+import { extname, normalize, resolve } from "node:path";
+import { execSync } from "node:child_process";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { Browser, Page } from "playwright-core";
+// @ts-expect-error plain .mjs helper, no types
+import { launch } from "../tools/lib/browser.mjs";
+
+const SEATED_FOR_MS = 2000;
+const FRAMES = 3;
+const distDir = resolve(process.cwd(), "dist");
+const MIME: Record<string, string> = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".webp": "image/webp",
+  ".glb": "model/gltf-binary",
+  ".ogg": "audio/ogg",
+  ".bin": "application/octet-stream",
+};
+
+interface FrameRead {
+  calls: number;
+  loads: number;
+  bytes: number;
+  most: number;
+  worst: string[];
+}
+
+/** In the page before any script of its own: counts the sends, holds the frames, gives them one at a time. */
+const watchSends = (): void => {
+  type Call = { key: string; kind: string; bytes: number };
+  const S = {
+    hold: false,
+    rec: false,
+    queue: [] as FrameRequestCallback[],
+    calls: [] as Call[],
+    ctx: null as WebGL2RenderingContext | null,
+    ids: new WeakMap<object, number>(),
+    next: 1,
+    buf: new Map<number, object | null>(),
+    tex: new Map<string, object | null>(),
+    unit: 0,
+    given: 0,
+  };
+  (window as unknown as { __b4797: typeof S }).__b4797 = S;
+  const idOf = (o: object | null | undefined): number => {
+    if (!o) return 0;
+    let id = S.ids.get(o);
+    if (!id) S.ids.set(o, (id = S.next++));
+    return id;
+  };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const P = WebGL2RenderingContext.prototype as any;
+  const bindBuffer = P.bindBuffer;
+  P.bindBuffer = function (target: number, b: object | null) {
+    S.buf.set(target, b);
+    return bindBuffer.call(this, target, b);
+  };
+  const activeTexture = P.activeTexture;
+  P.activeTexture = function (unit: number) {
+    S.unit = unit;
+    return activeTexture.call(this, unit);
+  };
+  const bindTexture = P.bindTexture;
+  P.bindTexture = function (target: number, t: object | null) {
+    S.tex.set(`${S.unit}/${target}`, t);
+    return bindTexture.call(this, target, t);
+  };
+  const sizeOf = (d: unknown): number => {
+    if (typeof d === "number") return d;
+    if (d instanceof ArrayBuffer) return d.byteLength;
+    if (ArrayBuffer.isView(d)) return d.byteLength;
+    const pic = d as { width?: number; height?: number } | null;
+    return pic && typeof pic === "object" ? (pic.width ?? 0) * (pic.height ?? 0) * 4 : 0;
+  };
+  const sends: Record<string, (a: unknown[]) => { o: object | null | undefined; off: string; bytes: number }> = {
+    bufferData: (a) => ({ o: S.buf.get(a[0] as number), off: "0", bytes: sizeOf(a[1]) }),
+    bufferSubData: (a) => ({ o: S.buf.get(a[0] as number), off: String(a[1]), bytes: sizeOf(a[2]) }),
+    texImage2D: (a) => ({ o: S.tex.get(`${S.unit}/${a[0]}`), off: `level ${a[1]}`, bytes: sizeOf(a[a.length >= 9 ? 8 : 5]) }),
+    texSubImage2D: (a) => ({ o: S.tex.get(`${S.unit}/${a[0]}`), off: `level ${a[1]} at ${a[2]},${a[3]}`, bytes: sizeOf(a[a.length >= 9 ? 8 : 6]) }),
+    texImage3D: (a) => ({ o: S.tex.get(`${S.unit}/${a[0]}`), off: `level ${a[1]}`, bytes: sizeOf(a[9]) }),
+    texSubImage3D: (a) => ({ o: S.tex.get(`${S.unit}/${a[0]}`), off: `level ${a[1]} at ${a[2]},${a[3]},${a[4]}`, bytes: sizeOf(a[10]) }),
+    compressedTexImage2D: (a) => ({ o: S.tex.get(`${S.unit}/${a[0]}`), off: `level ${a[1]}`, bytes: sizeOf(a[6]) }),
+    compressedTexSubImage2D: (a) => ({ o: S.tex.get(`${S.unit}/${a[0]}`), off: `level ${a[1]} at ${a[2]},${a[3]}`, bytes: sizeOf(a[7]) }),
+  };
+  for (const [kind, read] of Object.entries(sends)) {
+    const f = P[kind];
+    if (typeof f !== "function") continue;
+    P[kind] = function (...a: unknown[]) {
+      if (S.rec) {
+        const r = read(a);
+        S.calls.push({ key: `${kind} #${idOf(r.o)} ${r.off}`, kind, bytes: r.bytes });
+      }
+      return f.apply(this, a);
+    };
+  }
+  for (const kind of ["drawElements", "drawArrays", "drawElementsInstanced", "drawArraysInstanced"]) {
+    const f = P[kind];
+    P[kind] = function (...a: unknown[]) {
+      // The drawer waited for is the one that last drew (the page makes others before the game's own).
+      S.ctx = this as WebGL2RenderingContext;
+      return f.apply(this, a);
+    };
+  }
+  const raf = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = (cb: FrameRequestCallback): number =>
+    raf((t) => {
+      if (S.hold) {
+        S.queue.push(cb);
+        return;
+      }
+      S.given++;
+      cb(t);
+    });
+};
+
+describe("B4797 (3), a trial: in a seated frame no load is sent to the drawer more than once", () => {
+  let server: Server;
+  let browser: Browser;
+  let baseUrl = "";
+
+  beforeAll(async () => {
+    if (!existsSync(resolve(distDir, "packs/manifest.json"))) execSync("npm run build", { stdio: "inherit", cwd: process.cwd() });
+    server = createServer((req, res) => {
+      const p = decodeURIComponent((req.url || "/").split("?")[0]);
+      const file = resolve(distDir, `.${normalize(p.endsWith("/") ? `${p}index.html` : p)}`);
+      if (!file.startsWith(distDir) || !existsSync(file) || !statSync(file).isFile()) {
+        res.writeHead(404, { "cache-control": "no-store" });
+        res.end("not found");
+        return;
+      }
+      const body = readFileSync(file);
+      res.writeHead(200, { "content-type": MIME[extname(file).toLowerCase()] || "application/octet-stream", "content-length": body.length, "cache-control": "no-store" });
+      res.end(body);
+    });
+    await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()));
+    baseUrl = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+    const launched = await launch({ width: 1280, height: 720, frameLimit: true });
+    browser = launched.browser;
+    await launched.page.close();
+  }, 240_000);
+
+  let closed = false;
+  const closeAll = async () => {
+    if (closed) return;
+    closed = true;
+    await Promise.race([browser?.close(), new Promise((r) => setTimeout(r, 8000))]);
+    if (server) await new Promise<void>((r) => server.close(() => r()));
+  };
+  afterAll(async () => {
+    await closeAll();
+  });
+
+  /** Waits until the drawer has done all it was sent (an ask that it answers only then). */
+  const waitForDrawer = (page: Page) =>
+    page.evaluate(() => {
+      const S = (window as unknown as { __b4797: { hold: boolean; ctx: WebGL2RenderingContext | null } }).__b4797;
+      S.hold = true;
+      const a = performance.now();
+      S.ctx?.getError();
+      return (performance.now() - a) / 1000;
+    });
+
+  const read = async (tier: string): Promise<FrameRead[]> => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    try {
+      await context.addInitScript(watchSends);
+      const page = await context.newPage();
+      await page.goto(`${baseUrl}/?tier=${tier}&seed=7&sw=0`, { waitUntil: "commit", timeout: 120_000 });
+      await page.waitForFunction(
+        () => {
+          const b = document.querySelector<HTMLButtonElement>("#sit");
+          return !!b && !b.disabled && b.getAttribute("aria-busy") !== "true";
+        },
+        null,
+        { timeout: 180_000, polling: 100 },
+      );
+      await page.evaluate(() => document.querySelector<HTMLButtonElement>("#sit")!.click());
+      await page.waitForFunction(() => (window as unknown as { vrPoker: { seated(): boolean } }).vrPoker.seated(), null, { timeout: 60_000 });
+      await new Promise((r) => setTimeout(r, SEATED_FOR_MS));
+      const machine = await page.evaluate(() => String((window as unknown as { vrPoker: { info(): { renderer?: unknown } } }).vrPoker.info().renderer ?? "unknown"));
+      const waits = [await waitForDrawer(page)];
+      const frames: FrameRead[] = [];
+      for (let i = 0; i < FRAMES; i++) {
+        const frame = await page.evaluate(
+          () =>
+            new Promise<FrameRead>((done) => {
+              type Call = { key: string; kind: string; bytes: number };
+              const S = (window as unknown as { __b4797: { hold: boolean; rec: boolean; queue: FrameRequestCallback[]; calls: Call[]; given: number } }).__b4797;
+              S.calls = [];
+              S.rec = true;
+              S.hold = false;
+              for (const cb of S.queue.splice(0)) window.requestAnimationFrame(cb);
+              // The page's own callbacks of this one frame have all run when a callback asked for after them runs.
+              window.requestAnimationFrame(() => {
+                S.hold = true;
+                S.rec = false;
+                const by = new Map<string, { n: number; bytes: number }>();
+                for (const c of S.calls) {
+                  const one = by.get(c.key) ?? { n: 0, bytes: 0 };
+                  one.n++;
+                  one.bytes += c.bytes;
+                  by.set(c.key, one);
+                }
+                const sorted = [...by.entries()].sort((a, b) => b[1].n - a[1].n || b[1].bytes - a[1].bytes);
+                done({
+                  calls: S.calls.length,
+                  loads: by.size,
+                  bytes: S.calls.reduce((a, c) => a + c.bytes, 0),
+                  most: sorted.length ? sorted[0]![1].n : 0,
+                  worst: sorted.filter((e) => e[1].n > 1).slice(0, 4).map((e) => `${e[0]}: ${e[1].n} calls, ${e[1].bytes} B`),
+                });
+              });
+            }),
+        );
+        frames.push(frame);
+        waits.push(await waitForDrawer(page));
+      }
+      console.info(
+        `B4797 (3) ${tier}: three seated frames given one at a time: ${frames.map((f) => `${f.calls} calls for ${f.loads} loads, ${f.bytes} B, most for one load ${f.most}`).join("; ")}; ` +
+          `the drawer waited for ${waits.map((w) => w.toFixed(2)).join(", ")} s; drawn by: ${machine}${frames[0]!.worst.length ? `; first frame's most sent: ${frames[0]!.worst.join(" | ")}` : ""}`,
+      );
+      return frames;
+    } finally {
+      await Promise.race([context.close(), new Promise((r) => setTimeout(r, 120_000))]);
+    }
+  };
+
+  it("film: in each of three seated frames no load is sent more than once (the calls that send data are as many as the loads)", { timeout: 900_000 }, async () => {
+    const frames = await read("film");
+    expect(frames.length).toBe(FRAMES);
+    for (const f of frames) expect(f.loads).toBeGreaterThan(0);
+    expect(frames.map((f) => f.most)).toEqual(frames.map(() => 1));
+    expect(frames.map((f) => f.calls)).toEqual(frames.map((f) => f.loads));
+  });
+
+  it("rough: in each of three seated frames no load is sent more than once (the calls that send data are as many as the loads)", { timeout: 300_000 }, async () => {
+    try {
+      const frames = await read("rough");
+      expect(frames.length).toBe(FRAMES);
+      for (const f of frames) expect(f.loads).toBeGreaterThan(0);
+      expect(frames.map((f) => f.most)).toEqual(frames.map(() => 1));
+      expect(frames.map((f) => f.calls)).toEqual(frames.map((f) => f.loads));
+    } finally {
+      await closeAll();
+    }
+  });
+});
