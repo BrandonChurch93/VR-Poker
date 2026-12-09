@@ -944,7 +944,7 @@
    "sal_cigarClench": 1.0
   },
   "pitchDeg": 9.0,
-  "axisBehindFrontMm": 35.0,
+  "axisBehindFrontMm": 39.0,
   "rollDeg": 0.0,
   "rollAtXMm": 0.0,
   "pointsWithAStep": 206,
@@ -956,8 +956,8 @@
    "4": 52,
    "5": 0
   },
-  "greatestStepMm": 7.247,
-  "frontTopsUpMm": 5.656,
+  "greatestStepMm": 7.834,
+  "frontTopsUpMm": 6.282,
   "shapesAfter": 70,
   "alongCrestMm": [
    [
