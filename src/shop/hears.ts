@@ -232,15 +232,30 @@ export const DRAWN_HEAD_LEAN_M = 0.42;
  * the row THE LEAN'S BOUND of tests/shop.drawnhead-asks.test.ts shows red if a staged move does. The gate-free
  * road (a held thing asks with no first look) is the named fallback if a third move breaks the bound (B3240 (3)).
  * tests/shop.drawnhead-asks.test.ts holds the hands' gate, both sides, the serve, the take-off and the bound.
+ *
+ * A BARE WRIST'S LOOK IS FROM HIS EYES OF THE LAYOUT ALONE (the lead's B4384, Dec 8, 2026): the second side, his
+ * stand-in head, does not open it (`byStandIn` false, touchesHeard's ask alone; a held thing's look keeps both
+ * sides, as it was). WHY: Vince's and Donnie's stand-in heads lean in to play further than their heads are drawn
+ * to (MEASURED on the join's 01b414f69, 7:45 PM MT, three nights of 40,000 ticks, every tick read: the stand-in
+ * head at the most 305.5 mm from Vince's eyes of the layout and 345.2 mm from Donnie's, the middle of the head as
+ * drawn 241.1 and 152.1 mm; Sal's 424.0 and 257.8), and came within this number of a wrist at rest on the table.
+ * The shop then asked a sum on every such tick, for a head the wrist was 0.79 m from at the nearest: night.first,
+ * 40,000 ticks, seed 2: 336 sums of Vince's and 860 of Donnie's; seed 1987: 432 and 996; and on 12 ticks a seed
+ * the table had summed the same man in the same step (tests/men.headcost, four rows red). His eyes of the layout
+ * were 0.89 m and more from those wrists: with the eyes alone, no sum.
+ * What the eyes alone cannot miss: a wrist is in a man's zone within his largest halfM plus HEAD_MARGIN_M of the
+ * middle (Sal 0.328 m, Vince 0.275, Donnie 0.283), and the middle within DRAWN_HEAD_LEAN_M of his eyes (the row
+ * THE LEAN'S BOUND), so within 0.748 m of his eyes at the most, inside this number and the hands' gate both.
  */
 export const DRAWN_HEAD_ASK_M = HEAD_REACH_M + DRAWN_HEAD_LEAN_M;
 /** A man whose head is given as drawn, and the place asked about too far from him for it to matter: nothing was asked. */
 const FAR = "far" as const;
-const drawnHeadOf = (world: Readonly<World>, man: ManName, near: Vec3): DrawnHead | typeof FAR | null => {
+/** `byStandIn` (left out: it does): whether his stand-in head opens the look too; a bare wrist's look is from his eyes alone. */
+const drawnHeadOf = (world: Readonly<World>, man: ManName, near: Vec3, byStandIn = true): DrawnHead | typeof FAR | null => {
   const h = world.men?.[man]?.headDrawn;
   if (!h || !isPlace(h.halfM) || !h.halfM.every((n) => n > 0)) return null;
   const standIn = world.men?.[man]?.head;
-  if (dist(near, eyesOf(man)) > DRAWN_HEAD_ASK_M && !(isPlace(standIn) && dist(near, standIn) <= DRAWN_HEAD_ASK_M)) return FAR;
+  if (dist(near, eyesOf(man)) > DRAWN_HEAD_ASK_M && !(byStandIn && isPlace(standIn) && dist(near, standIn) <= DRAWN_HEAD_ASK_M)) return FAR;
   if (!isPlace(h.p) || !Array.isArray(h.q) || h.q.length !== 4) return null;
   if (!h.q.every((n) => typeof n === "number" && Number.isFinite(n))) return null;
   return h;
@@ -669,7 +684,7 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
       // drawn, grown by HEAD_MARGIN_M. A man whose head is not given as drawn has none by this measure.
       let least = 1;
       for (const name of MEN) {
-        const drawn = drawnHeadOf(world, name, real);
+        const drawn = drawnHeadOf(world, name, real, false);
         const out = drawn === FAR || drawn === null ? Infinity : outOfHead(drawn, real, HEAD_MARGIN_M);
         if (out <= least) {
           least = out;
