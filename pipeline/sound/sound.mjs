@@ -39,6 +39,7 @@ import { checkSound, cutPerf, clipRuns, peak, rms, db, NOT_SILENT_MIN_DB, marksL
 import { hearFiles, hearCuts, readData as readHeard, writeData as writeHeard, sameWords, toolThere, MODELS as STT_MODELS, TOOL as STT_TOOL, SETUP as STT_SETUP } from "./hear.mjs";
 import { rowsInScene } from "./lib/words.mjs";
 import { remakePrompt, remakeEntry, whereSoundsLie, judgeRemake, whatShips } from "./lib/remake.mjs";
+import { THIRD_ON_THE_LEADS_WORD, thirdBuyGuard } from "./lib/thirdword.mjs";
 import { sceneInputs, sceneCharacters, planCuts, checkCuts, clippedRows, directionEvidence, wordlessFiller, JOIN_KEEPS_RELEASE } from "./lib/scene.mjs";
 import { channelRatio, ratioSays } from "./lib/raw.mjs";
 import { failedByDescription, withDescribedFlags, firstTakeShips } from "./lib/described.mjs";
@@ -56,9 +57,9 @@ import { writeGate } from "./gate.mjs";
 import { oneWordTwice, ONE_WORD_ONCE, B559, HALVES, restCutOf } from "./halves.mjs";
 import { LAUGH9, isLaugh9Row, laugh9Charged, laugh9Guard, isLaughTrial, laughSyllables, roadRow, laughEnd, laughWords, laughLevel, laughRuns, pulsesFields } from "./lib/laugh.mjs";
 import { hearing } from "./lib/words.mjs";
-import { REST9, REST_TAKES, heldWithOtherWord, isRest9Row, rest9Charged, rest9Guard, restSettings, FIRST_SHIPS9, firstShips, B626, shipOrStay } from "./lib/rest.mjs";
+import { REST9, REST_TAKES, B3885_TAKES, b3885Guard, b4173Guard, b4173String, heldWithOtherWord, isRest9Row, rest9Charged, rest9Guard, restSettings, FIRST_SHIPS9, firstShips, B626, shipOrStay } from "./lib/rest.mjs";
 import { writeFaceFields } from "./facefields.mjs";
-import { NOWORD9, burstsOf, burstsLine, burstsWords, STOPSTART9, MEASURED_AGAIN, noWordReasons, SCENE_NOWORD9, sceneKeep } from "./lib/noword.mjs";
+import { NOWORD9, burstsOf, burstsLine, burstsWords, STOPSTART9, MEASURED_AGAIN, noWordReasons, SCENE_NOWORD9, sceneKeep, HUM9, humNotes, humLine, BREATH9, pitchedShare, pitchedWords, outOnTheLeadsWord } from "./lib/noword.mjs";
 import { restNow } from "./restplan.mjs";
 import { NOTE, NOTE_VOICE, NOTE_LAUGH, notePiece, noteGuard, noteMayBuy, noteCharged, marksOfPiece, notePlan, laughPlan, unitOf, VOICE_UNIT, isNoteRow, noteWhy } from "./lib/note.mjs";
 import { shipSound, shipVoice, shipDecodeTest, bandLevelFaults, listLevels, afterBandLines, noPlaceLines, NO_PLACE_ROWS, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, ruledTakeFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
@@ -251,7 +252,15 @@ const cmdCheck = () => {
   const rows = readLedger(P.ledger);
   const { total, faults } = checkLedger(rows, E.cap);
   const kept = [];
-  for (const dir of [P.source, path.join(base, "audio/voice/source")]) if (fs.existsSync(dir)) for (const name of fs.readdirSync(dir)) kept.push(name);
+  // A folder among the kept files (audio/voice/source/untrimmed: the untrimmed cuts kept by lib/headtrim.mjs) is not
+  // a kept file; the files in it are, each by its own name.
+  const keptIn = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) keptIn(path.join(dir, e.name));
+      else kept.push(e.name);
+    }
+  };
+  for (const dir of [P.source, path.join(base, "audio/voice/source")]) if (fs.existsSync(dir)) keptIn(dir);
   for (const name of kept) {
     const id = keptFileId(name);
     if (!rows.some((r) => r.row_id === id && num(r.credits_charged) !== null)) faults.push(`the kept file ${name} has no closed row in the ledger`);
@@ -346,9 +355,20 @@ const cmdBuy = () => {
   }
   const remake = managerEntry ? `the manager's written answer ${managerEntry.call} (kit/addenda/009, section 6; Decision B38): the row's own words with his added, ${managerPrompt.length} characters` : flag("remake");
   const retry = flag("retry");
+  // The third buy of a row of kind `one` on the lead's word (B3601 (2), B3616 (3), Dec 8, 2026; lib/thirdword.mjs):
+  // --third "<what is asked otherwise>". It stands alone beside --id; its words are the lead's row of that file.
+  const thirdWhy = flag("third");
+  if (thirdWhy !== null && (thirdWhy === true || pieceN || noteOn || managerCall || remake || retry || flag("take") !== null || flag("prompt") !== null)) fail('--third "<what is asked otherwise>" stands alone beside --id <row>: it is one whole take with the words of pipeline/sound/lib/thirdword.mjs, never a remake, a retry, a piece or words given by hand. Nothing was bought.', 7);
+  let thirdEntry = null;
   let take = pieceN || Number(flag("take", 0)) || good.filter((r) => !/remake/i.test(r.note)).length + 1;
   let why = `${label} ${take} of ${row.takes}`;
-  if (noteAsk) {
+  if (thirdWhy !== null) {
+    const g = thirdBuyGuard(rows, baseRow, Math.ceil(row.seconds * soundPrice(rows)), thirdWhy);
+    if (!g.ok) fail(`${g.why} Nothing was bought.`, 7);
+    thirdEntry = g.entry;
+    take = g.take;
+    why = g.note;
+  } else if (noteAsk) {
     // Its own guard, from the ledger's rows of the note alone: one new take, one remake after a failed check or mark, one retry after a failed call.
     take = pieceN;
     const g = noteGuard(rows, { id, unit: unitOf(pieceN), remake, retry, paidRetries: E.paidRetries });
@@ -369,7 +389,9 @@ const cmdBuy = () => {
   if (managerEntry) {
     // Not a remake after a failed machine check, so the order's guard does not know it: the first take must be there, and (above) no remake of it yet.
     if (!good.some((r) => new RegExp(`^take ${take} of\\b`).test(r.note))) fail(`"${id}" has no first take ${take} in the ledger: the manager's remake is of a take that is there. Nothing was bought.`);
-  } else if (!noteAsk) orderGuard(rows, { kind: "sound", id, take, remake: Boolean(remake), piece: Boolean(pieceN) });
+  } else if (!noteAsk && !thirdEntry) orderGuard(rows, { kind: "sound", id, take, remake: Boolean(remake), piece: Boolean(pieceN) });
+  // The name of the kept file after the take's number: a remake's, a third take's, or none.
+  const takeTag = thirdEntry ? ".third" : remake ? ".remake" : "";
 
   let format = formatNow().soundFormat;
   for (let attempt = 1; attempt <= 2; attempt++) {
@@ -385,7 +407,7 @@ const cmdBuy = () => {
     if (last && before.left !== num(last.account_remaining)) console.log(`Cross-check: the account has moved by ${before.left - num(last.account_remaining)} since the last ledger row (other projects spend from it too).`);
     if (before.left < planned) fail(`Not bought: the account has ${before.left} credits left and this call is planned at ${planned}. The manager is told.`, 4);
 
-    const ownWords = managerPrompt ?? (!pieceN && remake && typeof flag("prompt") === "string" ? flag("prompt") : null);
+    const ownWords = managerPrompt ?? thirdEntry?.prompt ?? (!pieceN && remake && typeof flag("prompt") === "string" ? flag("prompt") : null);
     const promptSent = ownWords ?? row.prompt;
     const body = { text: promptSent, duration_seconds: row.seconds, prompt_influence: row.prompt_influence, loop: row.loop === true, model_id: E.soundModel };
     const planned_ = planRow(rows, { time_mt: mtNow(), row_id: id, kind: "sound", model: E.soundModel, seconds_or_characters: String(row.seconds), planned_credits: String(planned), note: `${why}; format ${format}; account before ${before.left}` });
@@ -405,7 +427,7 @@ const cmdBuy = () => {
     const headerCost = res.headers["character-cost"] !== undefined ? Number(res.headers["character-cost"]) : null;
     // The account's counter lags a few seconds behind a call (MEASURED Dec 1, 2026, 11:33 PM MT: 0 at once,
     // 44 a minute later). So a drop of 0 after an answered call is read again, up to four times, 4 s apart.
-    if (res.status === 200) unkept = { file: raw, name: `${id}.${label}${take}${noteTag}${remake ? ".remake" : ""}` };
+    if (res.status === 200) unkept = { file: raw, name: `${id}.${label}${take}${noteTag}${takeTag}` };
     // Where the API's header gives the charge it is the charge of record: the account is read once and not waited for.
     let after = readAccountAfter(before, headerCost === null ? 5 : 1);
     for (let i = 0; i < 4 && !dry && res.status === 200 && headerCost === null && after.left !== null && before.left - after.left === 0; i++) {
@@ -423,7 +445,7 @@ const cmdBuy = () => {
       console.log(`The call failed: HTTP ${res.status}, ${message}. Charged ${charged}; the account has ${after.left}.`);
       const formatRefused = res.status >= 400 && res.status < 500 && /output.?format|pcm|subscription|tier|upgrade/i.test(message);
       const next = E.soundFormats[E.soundFormats.indexOf(format) + 1];
-      if (attempt === 1 && formatRefused && charged === 0 && next && !retry && !noteAsk) {
+      if (attempt === 1 && formatRefused && charged === 0 && next && !retry && !noteAsk && !thirdEntry) {
         fs.mkdirSync(path.dirname(P.format), { recursive: true });
         fs.writeFileSync(P.format, JSON.stringify({ soundFormat: next, measured: true, when: mtNow(), note: `The account (tier ${after.tier}) refused ${format}: ${message.replace(/\s+/g, " ")}. Nothing was charged. The next of elevenlabs.soundFormats is asked for from here on.` }, null, 1) + "\n");
         console.log(`The account does not allow ${format}; nothing was charged. Asking once more with ${next} (the one retry).`);
@@ -445,10 +467,10 @@ const cmdBuy = () => {
       const channels = Math.abs(monoSeconds - 2 * row.seconds) < Math.abs(monoSeconds - row.seconds) ? 2 : 1;
       const ratio = channelRatio(bytes);
       shape = `raw 16-bit PCM at ${rate} Hz, read as ${channels} channel${channels > 1 ? "s" : ""} (${f(monoSeconds / channels, 3)} s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio ${f(ratio, 2)} (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): ${ratioSays(ratio)}`;
-      kept = path.join(P.source, `${id}.${label}${take}${noteTag}${remake ? ".remake" : ""}.wav`);
+      kept = path.join(P.source, `${id}.${label}${take}${noteTag}${takeTag}.wav`);
       fs.writeFileSync(kept, Buffer.concat([wavHeader(bytes.length, rate, channels), bytes]));
     } else {
-      kept = path.join(P.source, `${id}.${label}${take}${noteTag}${remake ? ".remake" : ""}.${ext}`);
+      kept = path.join(P.source, `${id}.${label}${take}${noteTag}${takeTag}.${ext}`);
       fs.writeFileSync(kept, bytes);
       shape = `${format}, kept as it came`;
     }
@@ -507,11 +529,11 @@ const cmdBuy = () => {
       : [`# ${id}`, "", `- Row: \`sound/sounds.json\`, \`${id}\` (group ${row.group}, order ${row.order}, kind ${row.kind}, ${row.seconds} s, takes ${row.takes}${row.keep ? `, keep ${row.keep}` : ""})`, `- Source: ${row.source}. When: ${row.when}`, `- Sounds like (the spec, not edited in the build): ${row.sounds_like}`, `- Must not: ${row.must_not}`, ""].join("\n");
     const section = [
       "",
-      `## ${pieceN ? "Piece" : "Take"} ${take}${remake ? ", the remake" : ""} (${mtNow()})`,
+      `## ${pieceN ? "Piece" : "Take"} ${take}${thirdEntry ? ", the third take" : remake ? ", the remake" : ""} (${mtNow()})`,
       "",
       `- Why this call: ${why}`,
       `- Tool and model: ElevenLabs sound effects, \`POST /v1/sound-generation\`, model \`${E.soundModel}\` sent as \`model_id\`${dry ? " (DRY RUN: no call was made)" : ""}`,
-      `- Prompt as sent: "${promptSent}"${ownWords ? " (the remake's own words, written here only; the row's prompt in `sound/sounds.json` is unchanged)" : ""}`,
+      `- Prompt as sent: "${promptSent}"${thirdEntry ? ` (the third take's own words, of pipeline/sound/lib/thirdword.mjs; the row's prompt in \`sound/sounds.json\` is unchanged. What differs from the buys before: ${thirdEntry.differs}. The terms: ${thirdEntry.terms})` : ownWords ? " (the remake's own words, written here only; the row's prompt in `sound/sounds.json` is unchanged)" : ""}`,
       ...(ownWords ? [`- Length of the prompt sent: ${promptSent.length} characters`] : []),
       `- Settings: duration_seconds ${row.seconds}, prompt_influence ${row.prompt_influence}, loop ${row.loop === true}, output_format ${format}`,
       `- Credits: planned ${planned}, charged ${charged} by ${how}; running total ${runningTotal(rows)} of ${E.cap}. The account read ${before.left} before and ${after.left} after (a drop of ${drop}). That is ${f(perAsked, 2)} credits a second asked for, ${f(perSecond, 2)} a second as measured; the stated price is ${E.statedPrices.soundCreditsPerSecond}`,
@@ -536,7 +558,7 @@ const cmdBuy = () => {
     for (const l of markLines) console.log(`  MARK ${l.pass ? "PASS" : "MISS"}: ${l.name}: ${l.detail}`);
     if (noteAsk) console.log(`  Addendum 012: ${noteCharged(rows)} credits charged so far of its ceiling of ${NOTE.ceiling}.`);
     console.log(`  record ${rel(recordFile)}; ledger ${rel(P.ledger)}: running total ${runningTotal(rows)} of ${E.cap}`);
-    console.log(passed ? "Every machine check passed. Commit and push the ledger and the kept file before the next call." : noteAsk && flag("remake") ? "A check or a mark was missed by the remake too: both takes go to the lead with their numbers, and nothing more is bought for this piece. Commit and push." : 'A machine check failed: remake at once, once: --remake "<the check that failed>" (kit/12-SOUND.md, section 4). Commit and push first.');
+    console.log(passed ? "Every machine check passed. Commit and push the ledger and the kept file before the next call." : thirdEntry ? `A machine check failed on the third take: nothing ships, the row stays not met by name, and nothing more is bought for it (${thirdEntry.rule}: no fourth buy). Commit and push the ledger and the kept file.` : noteAsk && flag("remake") ? "A check or a mark was missed by the remake too: both takes go to the lead with their numbers, and nothing more is bought for this piece. Commit and push." : 'A machine check failed: remake at once, once: --remake "<the check that failed>" (kit/12-SOUND.md, section 4). Commit and push first.');
     process.exit(passed ? 0 : 3);
   }
 };
@@ -728,11 +750,30 @@ const cutLine = ({ c, len }) => `  - ${c.id} (${c.speaker}): cut ${f(c.cut.start
  * the take and its remake both pass, the first take is kept and the remake is a take not kept. So: the first take
  * if the last word of its ledger row is a pass; else the remake if it has one; else the first take.
  */
+// B3885 (3): what the row's last kept take was sent as, read from that take's kept answer (null where none is).
+const sentBefore = (key, ledger) => {
+  const last = ledger.filter((r) => r.row_id === key && r.kind === "voice" && /\bkept ([^\s;]+)\.wav/.test(r.note)).pop();
+  const file = last ? path.join(P.voiceSource, `${/\bkept ([^\s;]+)\.wav/.exec(last.note)[1]}.json`) : null;
+  return file && fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, "utf8")).inputs?.[0]?.text ?? null) : null;
+};
+// The guard of B3885 (3) for a call asked with `--b3885 --change "<the one thing changed>"` (lib/rest.mjs).
+const b3885Now = (ledger, unit, planned, inputs) => b3885Guard(ledger, unit, planned, { change: typeof flag("change") === "string" ? flag("change") : null, sent: inputs.length === 1 ? inputs[0].text : null, before: sentBefore(unit.key, ledger) });
+// B4173: the rows bought alone by the rule, their order and their two strings (pipeline/sound/rest/first.json).
+const aloneList = () => {
+  const file = JSON.parse(fs.readFileSync(path.join(root, NOWORD9.file), "utf8"));
+  const ids = file.aloneRule?.rows ?? [];
+  return { rows: ids, byId: Object.fromEntries(ids.map((id) => [id, file.rows.find((r) => r.id === id)]).filter(([, r]) => r)) };
+};
+// The guard of B4173 for a call asked with `--b4173`, its take again with `--miss "<the check missed>"` (lib/rest.mjs).
+const b4173Now = (ledger, unit, planned, inputs) => b4173Guard(ledger, unit, planned, { list: aloneList(), sent: inputs.length === 1 ? inputs[0].text : null, miss: typeof flag("miss") === "string" ? flag("miss") : null });
+const guardNow = (ledger, unit, planned, inputs, rest) => (flag("b3885") === true ? b3885Now(ledger, unit, planned, inputs) : flag("b4173") === true ? b4173Now(ledger, unit, planned, inputs) : rest());
 const stemToCut = (key, ledger = readLedger(P.ledger)) => {
   const has = (x) => fs.existsSync(path.join(P.voiceSource, `${x}.json`));
   // The takes a unit may have, the first first (lib/rest.mjs, REST_TAKES): the take, its remake, the one third take
   // of a row the lead names (REST9.thirdOnTheLeadsWord), and since B2638 a third, fourth and fifth of a unit.
-  return keptTake(REST_TAKES.map((t) => t.stem(key)).filter(has), ledger);
+  // B3885 (3): the one row of that ruling may have a sixth, seventh and eighth.
+  // B4173: a row of that ruling's list that held four takes before may have a fifth and a sixth.
+  return keptTake([...REST_TAKES, ...(key === REST9.b3885.unit || aloneList().rows.includes(key) ? B3885_TAKES : [])].map((t) => t.stem(key)).filter(has), ledger);
 };
 
 /** Cuts a kept scene again with no call: for when the cutting or a check was at fault and not the take. */
@@ -1281,6 +1322,12 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
     const cut = decode(path.join(work, `${sceneRows[0].id}.wav`));
     bursts = burstsOf(cut.mono, cut.rate);
     lines.push(burstsLine(bursts, cut.seconds));
+    // The lead's mail B4173 (5): a hum is a kind of its own and is read by the rule of its kind beside the bursts.
+    const humRow = aloneList().byId[sceneRows[0].id];
+    if (humRow?.sound === HUM9.kind) {
+      const rec = words?.rows.find((r) => r.id === sceneRows[0].id);
+      lines.push(humLine({ notes: humNotes(cut.mono, cut.rate), bursts, words: [...(rec?.first?.got ?? []), ...(rec?.second?.got ?? [])], seconds: cut.seconds, rowSeconds: humRow.seconds ?? null }));
+    }
   }
   if (unit.how === "line" && !noWord && !(sceneRows[0].sound_lead || sceneRows[0].sound_mid?.length)) {
     const said = oneWordTwice(d.mono, d.rate, sceneRows[0].spoken ?? sceneRows[0].text ?? "");
@@ -1357,7 +1404,7 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
   const r = take.rest ?? {};
   const section = [
     "",
-    `## ${stem.endsWith(".fifth") ? "Take 1, the fifth take" : stem.endsWith(".fourth") ? "Take 1, the fourth take" : stem.endsWith(".third") ? "Take 1, the third take" : stem.endsWith(".remake") ? "Take 1, the second take" : "Take 1"} (bought ${row.time_mt}; measured ${mtNow()})`,
+    `## ${stem.endsWith(".eighth") ? "Take 1, the eighth take" : stem.endsWith(".seventh") ? "Take 1, the seventh take" : stem.endsWith(".sixth") ? "Take 1, the sixth take" : stem.endsWith(".fifth") ? "Take 1, the fifth take" : stem.endsWith(".fourth") ? "Take 1, the fourth take" : stem.endsWith(".third") ? "Take 1, the third take" : stem.endsWith(".remake") ? "Take 1, the second take" : "Take 1"} (bought ${row.time_mt}; measured ${mtNow()})`,
     "",
     `- Why this call: ${row.note.split(";")[0]}`,
     `- Its place in the order when it was bought: ${Number.isFinite(r.place) ? f(r.place, 4) : "not recorded"} plays in a night for each credit, by its most played row ${r.mostPlayed ?? "not recorded"} (\`pipeline/sound/rest/voice-plays-by-line.json\`, the mean of the three kinds of night)`,
@@ -1431,6 +1478,20 @@ const cmdScene = () => {
       if (typeof flag("third") !== "string") fail('A third take needs its reason: --third "<what is asked otherwise>". Nothing was bought.', 7);
       const words = REST9.thirdOnTheLeadsWord.sentAs[restAsk];
       if (!words) fail(`${restAsk} is not a row the lead gave a third take (${REST9.thirdOnTheLeadsWord.keys.join(", ")}; ${REST9.thirdOnTheLeadsWord.rule}). Nothing was bought.`, 7);
+      all = all.map((l) => (l.id === restAsk ? { ...l, sentAs: words } : l));
+    }
+    // The lead's mail B4173 (2): "Your seven first strings stand as the strings to send, the second strings as the
+    // takes again." With --b4173 the row is read with its first string; with --miss "<the check missed>" beside it,
+    // with its second; at the measuring, with the string its kept take not yet measured was sent as.
+    if (flag("b4173") !== null) {
+      const A = aloneList();
+      const row = A.byId[restAsk];
+      if (flag("b4173") !== true || !row) fail(`${restAsk} is not a row bought alone by the rule (${A.rows.join(", ")}; ${REST9.b4173.rule}). Nothing was bought.`, 7);
+      if (flag("miss") === true) fail('A take again of B4173 needs its reason: --miss "<the check missed>". Nothing was bought.', 7);
+      const open = flag("measure") ? sentBefore(restAsk, readLedger(P.ledger)) : null;
+      // B4638 (3): after the row's two, a call with --miss sends the next string of the lead's word on the row.
+      const onWord = Array.isArray(row.onTheLeadsWord?.strings) ? row.onTheLeadsWord.strings : [];
+      const words = flag("measure") ? ([row.sentAs, row.again, ...onWord].includes(open) ? open : row.sentAs) : b4173String(readLedger(P.ledger), restAsk, row, typeof flag("miss") === "string");
       all = all.map((l) => (l.id === restAsk ? { ...l, sentAs: words } : l));
     }
     restUnit = restUnits_.find((u) => u.key === restAsk);
@@ -1511,7 +1572,7 @@ const cmdScene = () => {
     const ledger = readLedger(P.ledger);
     const price = voicePrice(ledger);
     const planned = Math.ceil(characters * price);
-    const g = rest9Guard(ledger, restUnit, restUnits_, planned, { second: typeof flag("second") === "string" ? flag("second") : null, third: typeof flag("third") === "string" ? flag("third") : null, retry: typeof flag("retry") === "string" ? flag("retry") : null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true || flag("b2728") === true, rule: flag("b2728") === true ? REST9.b2728 : REST9.b2638, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) });
+    const g = guardNow(ledger, restUnit, planned, inputs, () => rest9Guard(ledger, restUnit, restUnits_, planned, { second: typeof flag("second") === "string" ? flag("second") : null, third: typeof flag("third") === "string" ? flag("third") : null, retry: typeof flag("retry") === "string" ? flag("retry") : null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true || flag("b2728") === true, rule: flag("b2728") === true ? REST9.b2728 : REST9.b2638, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) }));
     const may = mayBuy(ledger, planned, E.cap);
     console.log(`The lines without a voice, one unit on paper (${REST9.reason}). No call is made by this command.`);
     console.log(`  the unit ${key}: ${restUnit.how === "line" ? "one line alone" : `one scene of ${sceneRows.length} rows (the exchange ${restUnit.moment})`}; kept from it: ${restUnit.keep.join(" ")}${restUnit.keep.length < restUnit.ids.length ? `; sent so that the men answer each other, and not kept (each has its voice): ${restUnit.ids.filter((id) => !restUnit.keep.includes(id)).join(" ")}` : ""}`);
@@ -1596,7 +1657,7 @@ const cmdScene = () => {
     // (elevenlabs.order ends at "Review stop 2"; the brief opens the rest of the script by plays in a night).
     if (flag("second") === true || retry === true) fail('A second take and a retry need their reason: --second "<the check missed>", --retry "<what failed>". Nothing was bought.', 7);
     if (flag("more") === true) fail('A take again of B2638 needs its reason: --more "<the check missed>". Nothing was bought.', 7);
-    const g = rest9Guard(rows, restUnit, restUnits_, Math.ceil(characters * voicePrice(rows)), { second, third, retry: retry || null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true || flag("b2728") === true, rule: flag("b2728") === true ? REST9.b2728 : REST9.b2638, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) });
+    const g = guardNow(rows, restUnit, Math.ceil(characters * voicePrice(rows)), inputs, () => rest9Guard(rows, restUnit, restUnits_, Math.ceil(characters * voicePrice(rows)), { second, third, retry: retry || null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true || flag("b2728") === true, rule: flag("b2728") === true ? REST9.b2728 : REST9.b2638, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) }));
     if (!g.ok) fail(`Not bought: ${g.why} Nothing was bought.`, 7);
     why = g.note;
     restStem = g.stem ?? null;
@@ -1662,9 +1723,9 @@ const cmdScene = () => {
     }
     if (noteSum && !noteSum.ok) fail(`Not bought: ${noteSum.why}.`, 4);
     if (restUnit) {
-      const g = rest9Guard(rows, restUnit, restUnits_, planned, { second, third, retry: retry || null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true || flag("b2728") === true, rule: flag("b2728") === true ? REST9.b2728 : REST9.b2638, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) });
+      const g = guardNow(rows, restUnit, planned, inputs, () => rest9Guard(rows, restUnit, restUnits_, planned, { second, third, retry: retry || null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true || flag("b2728") === true, rule: flag("b2728") === true ? REST9.b2728 : REST9.b2638, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) }));
       if (!g.ok) fail(`Not bought: ${g.why}`, 4);
-      console.log(flag("b2728") === true ? `  The rows left without a voice, on ${REST9.b2728.tag}: the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; no call over ${REST9.b2728.meter}, the job's ceiling is ${REST9.b2728.ceiling}, the hard stop is ${REST9.b2728.budget}.` : flag("b2638") === true ? `  The lines without a voice, on ${REST9.b2638.tag}: the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; the hard stop is ${REST9.b2638.budget}.` : `  The lines without a voice: ${g.charged} credits charged so far + ${planned} planned = ${g.sum} of the ceiling of ${REST9.ceiling}.`);
+      console.log(flag("b4173") === true ? `  ${key} on ${REST9.b4173.tag}: ${g.onWord ? `call ${g.call} of the row, call ${g.onWord.call} of at most ${g.onWord.of} on the lead's word (${g.onWord.by})` : `call ${g.call} of at most ${REST9.b4173.calls} of the row`}; the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; the cap is ${REST9.b4173.budget}${g.onWord ? `, the word's stop ${g.onWord.stop}` : ""}.` : flag("b3885") === true ? `  ${REST9.b3885.unit} on ${REST9.b3885.tag}: call ${g.call} of at most ${REST9.b3885.calls}; the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; the hard stop is ${REST9.b3885.budget}.` : flag("b2728") === true ? `  The rows left without a voice, on ${REST9.b2728.tag}: the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; no call over ${REST9.b2728.meter}, the job's ceiling is ${REST9.b2728.ceiling}, the hard stop is ${REST9.b2728.budget}.` : flag("b2638") === true ? `  The lines without a voice, on ${REST9.b2638.tag}: the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; the hard stop is ${REST9.b2638.budget}.` : `  The lines without a voice: ${g.charged} credits charged so far + ${planned} planned = ${g.sum} of the ceiling of ${REST9.ceiling}.`);
     }
     const before = readAccount();
     const last = rows.filter((r) => num(r.account_remaining) !== null).pop();
@@ -2235,6 +2296,21 @@ const cmdShip = () => {
       m.notShipped = (m.notShipped ?? []).filter((x) => !(x.row === id && x.heldForItsWords));
       const held = sceneOk.get(scene) && heldForItsWords(JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8")));
       if (held) m.notShipped.push({ row: id, take: 1, heldForItsWords: true, why: `the line \`${id}\` has more than ${SECOND_WAY.moreWordsThan} words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (${SECOND_WAY.rule}); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in` });
+      // The lead's mail B4697 (3): a row he names in pipeline/sound/rest/out-on-the-leads-word.json comes out of the
+      // game's list on his word (B626's stay does not hold it: the word is his own). Its cut, its record and every
+      // take of it stay where they are; its two shipped files and their data go. No call is made.
+      m.notShipped = (m.notShipped ?? []).filter((x) => !(x.row === id && x.outOnTheLeadsWord));
+      const outRow = outOnTheLeadsWord((f) => (fs.existsSync(path.join(root, f)) ? fs.readFileSync(path.join(root, f), "utf8") : null)).find((r) => r.id === id);
+      if (outRow) {
+        const cutOf = decodeFile(path.join(P.voiceCuts, `${id}.wav`));
+        const old = m.voice.find((v) => v.id === id);
+        for (const set of ctx.sets) fs.rmSync(path.join(root, old?.files?.[set.name]?.file ?? path.join("public/audio", set.name, "voice", `${id}.${set.ext}`)), { force: true });
+        for (const set of ctx.sets) fs.rmSync(path.join(P.ship, set.name, "voice", `${id}.json`), { force: true });
+        m.voice = m.voice.filter((v) => v.id !== id);
+        m.notShipped.push({ row: id, take: 1, outOnTheLeadsWord: true, why: `the row \`${id}\` is out of the game's list on the lead's word (${outRow.by}): ${outRow.why}. On its cut \`audio/voice/cuts/${id}.wav\`: ${pitchedWords(pitchedShare(cutOf.mono, cutOf.rate))}. The cut and its takes stay in the tree; the game treats the row as a stand-in. How it sounds: UNKNOWN` });
+        console.log(`${id}: out of the game's list on the lead's word (${BREATH9.out}); its cut stays under audio/voice/cuts/.`);
+        continue;
+      }
       if (!sceneOk.get(scene) || held) {
         const old = m.voice.find((v) => v.id === id);
         // The lead's ruling B626 (a): a row that is in the list is not taken out before its replacement is in.

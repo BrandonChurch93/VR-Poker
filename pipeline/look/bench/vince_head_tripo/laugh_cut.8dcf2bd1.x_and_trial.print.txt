@@ -1,0 +1,54 @@
+laugh_cut_print.py at commit 8dcf2bd1b7214dc029fe78b896dba897471445ec, zero +changes: true; "headMirrored": false; the stills were drawn by scratch/laugh_cut.mjs from commit df9d414dabc3d10d9a3e15e5022643aae4195570 with zero +changes (the tree clean when they began); the pairs read: pair x as placed (be506651), film blob c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81 (9990576 B), rough blob 83483fad785a2a51de3b094bd46f2ae5352e6b7e (3540812 B); the chin's turn trial (ct6 below; agent/head-vince-chin-turn-trial ce8c2100ff46a90ef770508b3718368066d6e23a, placed nowhere): film blob d05477e5e36cd5c3d7162058e17e67ed6d5ad50d, rough blob d4a8e3f4585fa9cc4ada71a4030b91c955118ccd; still 1280 by 720, the eye 0,1.25,0.898,-0.827,1.26,0,13.3, the laugh, line C6.21, hand.before-draw; no head file made
+the draws: df9d414dabc3d10d9a3e15e5022643aae4195570 0; the tool's sha256 4918c1a1226d99c0ab4a5ea6ce6233e2475f486d054040f73078d56eaa1753f4; the game's worktree at f4a01da7e6992fd37b5ecf7b2c5b51cafe4bcb6c
+the draws' exits [pair tier set exit]: ct6 film nonormals 0; ct6 film plain 0; ct6 rough nonormals 0; ct6 rough plain 0; x film flat 0; x film nobox 0; x film nonormals 0; x film noshadow 0; x film plain 0; x rough flat 0; x rough nobox 0; x rough nonormals 0; x rough noshadow 0; x rough plain 0
+the chin's two bars: the climb's rows over the width at least 0.0612, the steepest step at most 32.0; the copy's own 0.0765 and 26.7
+== film ==
+the mouth box by the file, pair x: middle [0.0, -0.102, 0.01] m, half widths [0.036, 0.012, 0.018] m: points inside 1.15: 144 of 28273 (by part: teeth_upper 106, teeth_lower 1, tongue 6, gums 31); inside 0.75: 8; skin points inside 1.15: 0; the lips' line's 198 points stand at 1.44 to 2.99 of it
+the check, pair x: plain against the first mouth's drawer's still of the same pair: 0 px differ at all (greatest 0)
+the check, pair ct6: plain against the first mouth's drawer's still of the same pair: 0 px differ at all (greatest 0)
+pair x   plain    : the strip x 588 y 575-613: 59 55 45 43 49 53 54 54 54 55 55 55 55 59 67 72 79 84 88 93 97 103 118 129 130 126 122 121 120 120 120 120 122 123 125 126 127 128 129
+      the greatest rise within 3 px between y 585 and 605: 33 Lum; line px in the box 31, in the place of the trial's pale line (x 578-598 y 594-604) 0
+      the chin's bars: the climb's rows over the width 0.0557 (RED), the steepest step 38.2 (RED); the climb 99.1 Lum over 17 px, 105 columns read
+pair x   noshadow : the strip x 588 y 575-613: 59 55 45 43 49 53 54 54 54 55 55 55 55 59 67 72 79 84 88 93 97 107 131 147 147 142 137 135 134 132 132 132 134 136 137 139 141 142 143
+      the greatest rise within 3 px between y 585 and 605: 51 Lum; line px in the box 102, in the place of the trial's pale line (x 578-598 y 594-604) 13
+      the chin's bars: the climb's rows over the width 0.0492 (RED), the steepest step 51.1 (RED); the climb 121.4 Lum over 15 px, 105 columns read
+pair x   nobox    : the strip x 588 y 575-613: 59 55 45 43 49 53 54 54 54 55 55 55 55 59 67 72 79 84 88 93 97 103 118 129 130 126 122 121 120 120 120 120 122 123 125 126 127 128 129
+      the greatest rise within 3 px between y 585 and 605: 33 Lum; line px in the box 31, in the place of the trial's pale line (x 578-598 y 594-604) 0
+      the chin's bars: the climb's rows over the width 0.0557 (RED), the steepest step 38.2 (RED); the climb 99.1 Lum over 17 px, 105 columns read
+pair x   nonormals: the strip x 588 y 575-613: 57 53 48 46 49 52 52 53 54 55 56 58 62 67 72 78 82 86 90 93 96 98 100 101 103 106 110 115 117 118 119 120 121 123 124 126 126 127 128
+      the greatest rise within 3 px between y 585 and 605: 16 Lum; line px in the box 14, in the place of the trial's pale line (x 578-598 y 594-604) 0
+      the chin's bars: the climb's rows over the width 0.0820 (met), the steepest step 20.6 (met); the climb 91.8 Lum over 25 px, 105 columns read
+pair x   flat     : the strip x 588 y 575-613: 139 138 136 136 139 141 141 140 139 139 139 138 138 140 141 141 142 144 145 147 148 150 150 151 151 152 152 152 153 153 153 153 154 155 155 156 156 156 157
+      the greatest rise within 3 px between y 585 and 605: 5 Lum
+pair ct6 plain    : the strip x 588 y 575-613: 59 55 45 44 50 57 58 59 59 61 62 62 61 62 67 70 75 80 83 87 92 96 102 116 121 116 109 105 104 104 105 105 106 108 110 113 115 117 119
+      the greatest rise within 3 px between y 585 and 605: 26 Lum; line px in the box 53, in the place of the trial's pale line (x 578-598 y 594-604) 18
+      the chin's bars: the climb's rows over the width 0.0885 (met), the steepest step 31.7 (met); the climb 93.7 Lum over 27 px, 105 columns read
+pair ct6 nonormals: the strip x 588 y 575-613: 57 52 49 47 51 56 57 58 59 61 63 65 67 70 73 77 79 82 85 88 92 93 96 98 99 100 101 102 103 104 105 106 106 108 110 112 114 116 118
+      the greatest rise within 3 px between y 585 and 605: 9 Lum; line px in the box 14, in the place of the trial's pale line (x 578-598 y 594-604) 0
+      the chin's bars: the climb's rows over the width 0.1049 (met), the steepest step 15.5 (met); the climb 84.9 Lum over 32 px, 105 columns read
+the mouth box, pair x: nobox against plain: 5030 px differ at all, 1278 by more than 8 (greatest 22); they lie in x 455-608 y 495-535; on the paint's skin: 6 differ at all, 0 by more than 8
+== rough ==
+the mouth box by the file, pair x: middle [0.0, -0.102, 0.01] m, half widths [0.036, 0.012, 0.018] m: points inside 1.15: 47 of 7439 (by part: teeth_upper 36, teeth_lower 1, tongue 2, gums 8); inside 0.75: 2; skin points inside 1.15: 0; the lips' line's 35 points stand at 1.65 to 2.90 of it
+the check, pair x: plain against the first mouth's drawer's still of the same pair: 0 px differ at all (greatest 0)
+the check, pair ct6: plain against the first mouth's drawer's still of the same pair: 0 px differ at all (greatest 0)
+pair x   plain    : the strip x 593 y 575-613: 47 46 48 51 54 55 56 56 55 55 56 60 66 70 76 82 86 91 96 100 102 122 136 143 145 143 141 138 137 137 138 138 139 140 142 143 145 146 147
+      the greatest rise within 3 px between y 585 and 605: 41 Lum; line px in the box 31, in the place of the trial's pale line (x 582-604 y 594-604) 2
+      the chin's bars: the climb's rows over the width 0.0631 (met), the steepest step 48.4 (RED); the climb 117.8 Lum over 19 px, 103 columns read
+pair x   noshadow : the strip x 593 y 575-613: 47 46 48 51 54 55 56 56 55 55 56 60 66 70 76 82 86 91 96 100 102 122 136 143 145 143 141 138 137 137 138 138 139 140 142 143 145 146 147
+      the greatest rise within 3 px between y 585 and 605: 41 Lum; line px in the box 31, in the place of the trial's pale line (x 582-604 y 594-604) 2
+      the chin's bars: the climb's rows over the width 0.0631 (met), the steepest step 48.4 (RED); the climb 117.8 Lum over 19 px, 103 columns read
+pair x   nobox    : the strip x 593 y 575-613: 47 46 48 51 54 55 56 56 55 55 56 60 66 70 76 82 86 91 96 100 102 122 136 143 145 143 141 138 137 137 138 138 139 140 142 143 145 146 147
+      the greatest rise within 3 px between y 585 and 605: 41 Lum; line px in the box 31, in the place of the trial's pale line (x 582-604 y 594-604) 2
+      the chin's bars: the climb's rows over the width 0.0631 (met), the steepest step 48.4 (RED); the climb 117.8 Lum over 19 px, 103 columns read
+pair x   nonormals: the strip x 593 y 575-613: 52 52 52 52 53 53 53 53 54 57 60 64 69 73 79 83 87 91 95 98 101 103 105 108 117 126 131 132 133 134 136 137 137 138 140 141 142 143 144
+      the greatest rise within 3 px between y 585 and 605: 23 Lum; line px in the box 66, in the place of the trial's pale line (x 582-604 y 594-604) 0
+      the chin's bars: the climb's rows over the width 0.0764 (met), the steepest step 35.8 (RED); the climb 110.6 Lum over 23 px, 103 columns read
+pair x   flat     : the strip x 593 y 575-613: 137 138 138 139 140 141 141 141 139 138 139 139 141 141 141 142 144 145 146 148 149 150 151 151 152 152 152 152 153 153 154 154 155 155 156 156 157 157 157
+      the greatest rise within 3 px between y 585 and 605: 5 Lum
+pair ct6 plain    : the strip x 593 y 575-613: 48 48 52 55 57 59 60 61 60 60 60 62 68 71 75 80 84 88 91 96 99 103 115 127 130 125 118 114 111 112 113 114 116 118 121 123 125 128 130
+      the greatest rise within 3 px between y 585 and 605: 29 Lum; line px in the box 80, in the place of the trial's pale line (x 582-604 y 594-604) 40
+      the chin's bars: the climb's rows over the width 0.0963 (met), the steepest step 34.1 (RED); the climb 108.2 Lum over 29 px, 103 columns read
+pair ct6 nonormals: the strip x 593 y 575-613: 53 54 55 56 57 57 58 58 59 61 64 67 71 74 78 82 85 88 91 94 98 100 102 103 104 105 106 107 108 109 110 111 113 115 117 119 122 123 125
+      the greatest rise within 3 px between y 585 and 605: 11 Lum; line px in the box 66, in the place of the trial's pale line (x 582-604 y 594-604) 0
+      the chin's bars: the climb's rows over the width 0.1030 (met), the steepest step 15.5 (met); the climb 97.8 Lum over 31 px, 103 columns read
+the mouth box, pair x: nobox against plain: 4875 px differ at all, 3888 by more than 8 (greatest 30); they lie in x 457-604 y 495-534; on the paint's skin: 5 differ at all, 0 by more than 8

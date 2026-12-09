@@ -1,0 +1,76 @@
+THE ROW'S OWN GAIN LOWERED ON EVERY SIDE ROW THE PAGE'S LIMITER TOUCHES (B3001 (2)). Numbers only.
+Records: pipeline/sound/reports/levels/lower-1-records.jsonl (152 rows, 0 failed); neighbours: pipeline/sound/reports/levels/lower-1-neighbours.jsonl (184 lines, 0 failed).
+All on the page's own player (its offline render in the build's headless browser): the shipped files, the room on,
+the browser's head model, the page's guard on. K1 = the row as it stands; K2 = its own gain lower by just what
+brings the take's true peak to -1.010 to -1.000 dB, so that the limiter's gain stays 1. dB throughout.
+The loudest 0.4 s is K-weighted, both ears, a window moved in steps of 0.01 s.
+
+1. THE ROWS
+Side rows in count 3: 348 (Vince 170, Donnie 178).
+Rows the limiter touches there, which the rule would change: 152 (Vince 77, Donnie 75). Not changed: 196.
+K1 here equals count 3's guarded true peak on 152 of 152.
+K2 landed (true peak -1.010 to -1.000 with the guard on, the limiter's gain 1 all through, read in node on the render): 152 of 152. The page's own count of seconds held under K2 is 0 on 152 of 152.
+Renders to find K2: 2: 149 rows; 4: 3 rows; 6: 0 rows; 8: 0 rows.
+
+2. THE STEP (how far the row's own gain goes down), dB
+man      rows  smallest  median  largest  1 dB or more  2 dB or more  3 dB or more
+Vince    77    0.059     1.032   2.884    41            12            0
+Donnie   75    0.137     1.251   3.403    50            14            2
+both     152   0.059     1.175   3.403    91            26            2
+The ten largest: B12.06 Donnie 3.403; B6.r01 Donnie 3.140; D3.14 Donnie 2.979; A10.39 Vince 2.884; A6.34 Vince 2.748; A12.09 Donnie 2.721; C6.07 Vince 2.496; A5.16 Donnie 2.457; D5.08 Vince 2.448; A6.70 Vince 2.418.
+
+3. WHAT THE STEP DOES TO THE ROW AS HEARD THROUGH THE GUARD (K2 minus K1), dB
+man      loudest 0.4 s: least  median  most     integrated loudness: least  median  most
+Vince    -0.05                 -0.67   -2.16    -0.05                       -0.72   -2.43
+Donnie   -0.13                 -0.99   -2.94    -0.13                       -1.10   -2.79
+both     -0.05                 -0.78   -2.94    -0.05                       -0.93   -2.79
+The integrated loudness of a row under 1 s is moved by the meter's own gate; the loudest 0.4 s is not.
+
+4. THE ROWS THAT STAND 3.00 dB OR MORE UNDER A NEIGHBOUR IN THE SAME BLOCK, BY THE LOUDEST 0.4 s
+A neighbour: the line before the row and the line after it in script/lines.json that has a file on the list, if it
+is in the row's own block. As it stands: both as they stand. With the rule: the row lowered, and the neighbour
+lowered too if the limiter touches it.
+Rows with no neighbour in their block: 0. Neighbours with no render: 0.
+man      of the changed rows  as it stands  with the rule  newly under  no longer under
+Vince    77                   6             11             5            0
+Donnie   75                   11            17             6            0
+both     152                  17            28             11           0
+Newly under with the rule:
+  A10.39 Vince: as it stands -2.57 (under A10.41), with the rule -3.58 (under A10.41), step 2.884
+  A12.04 Vince: as it stands -1.78 (under A12.02), with the rule -3.94 (under A12.02), step 2.193
+  A12.09 Donnie: as it stands -1.54 (under A12.10), with the rule -4.16 (under A12.10), step 2.721
+  A6.23 Donnie: as it stands -2.97 (under A6.22), with the rule -3.34 (under A6.22), step 0.625
+  A9.03 Vince: as it stands -2.00 (under A9.01), with the rule -3.22 (under A9.01), step 2.141
+  B12.06 Donnie: as it stands -0.99 (under B12.05), with the rule -3.93 (under B12.05), step 3.403
+  B5.04 Vince: as it stands -2.98 (under B5.07), with the rule -3.46 (under B5.07), step 0.563
+  D1.03 Donnie: as it stands -1.75 (under D1.04), with the rule -3.26 (under D1.04), step 2.324
+  D2.113 Donnie: as it stands -1.95 (under D2.112), with the rule -3.19 (under D2.112), step 1.555
+  D2.78 Donnie: as it stands -1.82 (under D2.77), with the rule -3.12 (under D2.77), step 1.481
+  G3.02 Vince: as it stands -2.69 (under G3.01), with the rule -3.04 (under G3.01), step 0.433
+Under both as it stands and with the rule:
+  A10.06 Vince: as it stands -3.74 (under A10.01), with the rule -4.18 (under A10.01), step 0.575
+  A5.14 Donnie: as it stands -3.02 (under A5.13), with the rule -3.44 (under A5.15), step 1.360
+  A6.05 Vince: as it stands -3.46 (under A6.04), with the rule -4.68 (under A6.04), step 1.923
+  A6.08 Donnie: as it stands -4.21 (under A6.11), with the rule -4.28 (under A6.07), step 1.604
+  A6.18 Vince: as it stands -3.09 (under A6.16), with the rule -3.93 (under A6.16), step 1.135
+  A6.34 Vince: as it stands -3.69 (under A6.38), with the rule -4.79 (under A6.38), step 2.748
+  A6.39 Donnie: as it stands -4.50 (under A6.38), with the rule -5.59 (under A6.38), step 2.367
+  A6.70 Vince: as it stands -3.33 (under A6.66), with the rule -4.53 (under A6.66), step 2.418
+  A9.27 Donnie: as it stands -3.59 (under A9.28), with the rule -5.01 (under A9.28), step 1.452
+  B3.01 Donnie: as it stands -4.25 (under B3.05), with the rule -4.73 (under B3.05), step 0.757
+  C14.02 Donnie: as it stands -3.02 (under C14.03), with the rule -3.34 (under C14.01), step 0.848
+  C7.05 Donnie: as it stands -3.02 (under C7.09), with the rule -4.02 (under C7.09), step 1.744
+  D2.104 Donnie: as it stands -4.19 (under D2.105), with the rule -4.85 (under D2.105), step 1.523
+  E1.08 Donnie: as it stands -3.29 (under E1.07), with the rule -4.28 (under E1.07), step 1.851
+  G3.08 Donnie: as it stands -3.60 (under G3.09), with the rule -4.46 (under G3.09), step 1.213
+  H1.14 Vince: as it stands -3.44 (under H1.15), with the rule -3.77 (under H1.15), step 0.439
+  H2.07 Donnie: as it stands -3.63 (under H2.08), with the rule -3.33 (under H2.08), step 1.035
+Under as it stands, no longer with the rule:
+
+5. THE OTHER WAY ROUND: a line the rule does not change, beside a changed row in its block
+How far such a line stands under the changed row (its loudest 0.4 s less the changed row's), as it stands and with
+the rule. It can only stand less far under: the changed row goes down and the line does not move.
+Unchanged lines beside a changed row: 184. 3.00 dB or more under it as it stands: 21 (Donnie 5, Sal 13, Vince 3); with the rule: 10 (Donnie 1, Sal 6, Vince 3).
+
+NOT IN THIS COUNT: the side rows the limiter does not touch were not rendered for their own sake; how far one of
+them stands under a neighbour the rule does not change is the same with the rule as without it.

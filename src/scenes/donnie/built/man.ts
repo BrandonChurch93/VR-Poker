@@ -13,12 +13,12 @@ import { DONNIE } from "../character";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, lateOfStart, performanceAt, playedFor, type Now } from "./played";
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
-import { cardOnWay, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
+import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { ACT_OF_LINE, BOOK } from "./played";
-import { lookEased, lookOffAt, lookPaced, SIP_RELEASE, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
+import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
 
 /** Chest rise at full breath in (metres), matching Donnie's puppet idle config. */
@@ -253,7 +253,9 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
   const LAUGH_CLIPS = "donnie.action.laugh.";
   const LAUGH_ACTS: ReadonlySet<string> = new Set(Object.entries(ACT_OF_LINE).filter(([, action]) => action === "laugh").map(([line]) => `donnie.act.${line}.1`));
   const isLaughClip = (name: string): boolean => name.startsWith(LAUGH_CLIPS) || LAUGH_ACTS.has(name);
-  let laughOverBody: LaughOverBody | null | undefined;
+  // The laugh's overlay is made here, at his making (the lead's B3772 (1), Dec 8, 2026): its home pose is read outside
+  // any draw, and a step's turns the first time a draw lays that step (src/scenes/men/laughover.ts).
+  const laughOverBody: LaughOverBody | null = makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
 
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
     const s = world.men.Donnie;
@@ -269,6 +271,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
     const off = lookOffAt(sips, now, SIP_RELEASE.Donnie);
+    // The same with his head and neck's own share (SIP_RELEASE.Donnie's `headFall`): what the drawn face is eased by.
+    const offs = lookOffsAt(sips, now, undefined, undefined, SIP_RELEASE.Donnie);
     order.push("action");
 
     // 2. Face / live look / breath calculation.
@@ -276,7 +280,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // The bones are left as they were. Read for this drawing, and by the reach for the step before the action's
     // first (below).
     type Pace = { before: number; band: number; sip: boolean };
-    const eased = (f: Face, offNow: number, pace: Pace | null): Face =>
+    const eased = (f: Face, offNow: number | LookOff, pace: Pace | null): Face =>
       !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band);
     // THE READS OF ONE DRAWING SETTLE ONCE (the lead's B2995 (1), the ms a second start; Dec 7, 2026). The pace of a
     // drawing reads the look on other steps' poses (`paceBeforeOf`, `walkOutPaceOf`, `joinedPaceOf`). Each read
@@ -298,7 +302,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       poseDrawn(drawn);
       root.updateMatrixWorld(true);
     };
-    const faceOf = (at: number, offNow: number, pace: Pace | null = null): Face => {
+    const faceOf = (at: number, offNow: number | LookOff, pace: Pace | null = null): Face => {
       let face: Face;
       if (head && head.eyes.left && head.eyes.right) {
         _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
@@ -339,7 +343,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       // His face's row (src/scenes/men/facerow.ts; the lead's B2279 (2)): his face takes a row up on the tick his
       // step first reads it; his body's `s` keeps the puppet step, and so does the breath, which lifts his chest.
       const read = (): Face => (rowWorld === world ? faceOf(world) : withBodyBreath(faceOf(rowWorld), faceOf(world)));
-      face = eased(read(), offNow, pace);
+      // The first read takes the shoulders' share for the head too; the second, drawn, the head's own (the lead's B3938).
+      face = eased(read(), typeof offNow === "number" ? offNow : offNow.off, pace);
       if (head && head.eyes.left && head.eyes.right) {
         // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken
         // their turns: a turn of the head carries the eyes some centimetres to the side, and aimed from where
@@ -416,7 +421,19 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       }
       poseDrawn(was);
       settle();
-      const before = faceOf(lookTickBefore(st), sip || entered.step > 0 ? 0 : lookOffAt(sips, was, SIP_RELEASE.Donnie), paceWas).shoulders.yaw;
+      // THE TURN BEFORE IS READ AS IT WAS DRAWN (the lead's B4690 (1), Dec 8, 2026: "Line 422: the read is to be HELD.
+      // A turn begins from what was drawn"). `lookTickBefore` is a tick between two steps of his body; on it the
+      // drawing holds his shoulders at his face's yaw of his body's last whole step (below, `sinceBodyStep`), and
+      // joined smooth this read took the eased yaw of the tick itself, which was never drawn. MEASURED on 93d17924
+      // (seed 3, rough, no list read, every tick drawn): on tick 61,703 both joins drew 0.059713 rad and this read
+      // answered 0.059713 joined in steps, 0.037225 joined smooth; the sip begun on 61,704 was drawn up to 0.022489
+      // rad apart on the two joins for 12 ticks. Joined smooth the read is now taken at his body's last whole step
+      // of then: the action before's own steps where the tick lies before this action, this action's where the
+      // look began inside it. Joined in steps it is the tick it was. The row: tests/men.pacejoin.
+      const lookTick = lookTickBefore(st);
+      const stepFrom = lookTick >= st.actionSince ? st.actionSince : st.before ? st.before.since : lookTick;
+      const heldTick = man.stepped ? lookTick : lookTick - sinceBodyStep(lookTick, stepFrom, k);
+      const before = faceOf(heldTick, sip || entered.step > 0 ? 0 : lookOffAt(sips, was, SIP_RELEASE.Donnie), paceWas).shoulders.yaw;
       backToDrawn();
       return before;
     };
@@ -481,7 +498,22 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       const walkPace: Pace | null = out !== undefined ? out : bandWalk < SHOULDERS_BAND_MOST_RAD ? { before: paceBeforeOf(st, entered, sipWas, deep), band: bandWalk, sip: sipWas } : null;
       poseDrawn(d);
       settle();
-      const before = faceOf(lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince }), 0, walkPace).shoulders.yaw;
+      // THE TURN BEFORE THE JOIN'S STEP IS READ AS IT WAS DRAWN TOO (the lead's B4799 (3), Dec 9, 2026: "the hold of
+      // line 487 as 422 is held"). The tick is one between two steps of his body, and joined smooth this read took
+      // the eased yaw of the tick itself, which was never drawn (`paceBeforeOf` above says the same of its read).
+      // MEASURED on cf3cf59d (seed 1987, rough, the list read first, every tick drawn; a scratch hook): on ticks
+      // 56,584 to 56,687 ("lean back" since 56,572) this read named tick 56,583 on both joins and answered
+      // -0.008211 rad joined in steps, -0.008470 joined smooth; both joins drew -0.008211 on 56,583. `pace.before`
+      // stood 0.000260 rad apart on those 104 ticks; the shoulders' yaw drawn was the same on both joins on every
+      // tick of that night. Joined smooth the read is now taken at his body's last whole step of then, which is a
+      // step of this action (the tick lies at or after its first). Joined in steps it is the tick it was. With
+      // the hold in a scratch copy `pace.before` was the same on both joins on every tick of the whole nights of
+      // seeds 1987, 2 and 3, and the drawn yaw as it was. The sum's twin (src/scenes/men/headsum.ts) is held with
+      // it; Vince's is held since 9c56c7e0 (the lead's B4834; its rows: tests/men.joinread). The guard row:
+      // tests/men.pacejoin.
+      const joinTick = lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince });
+      const heldJoinTick = man.stepped ? joinTick : joinTick - sinceBodyStep(joinTick, st.actionSince, k);
+      const before = faceOf(heldJoinTick, 0, walkPace).shoulders.yaw;
       backToDrawn();
       return { before, band: shouldersBandAt(steps - entered.step), sip };
     };
@@ -517,7 +549,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         }
       }
     }
-    let face = o.face ?? faceOf(tick, off, pace);
+    let face = o.face ?? faceOf(tick, offs, pace);
     // A card of his on its way between row and hand (the table's `stepFanWays`: the way stands on the tick his
     // body steps and goes on the others): between two steps of his body the look does not turn his shoulders,
     // they stand where they were drawn on his body's last step, so his hold goes on his body's steps alone
@@ -532,11 +564,17 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     if (!o.face && !o.play) {
       const gone = sinceBodyStep(tick, s.actionSince, k);
       if (gone > 0 && (!man.stepped || cardOnWay(world, "Donnie"))) {
-        const then = faceOf(tick - gone, off, pace);
+        const then = faceOf(tick - gone, offs, pace);
         const yaw = then.shoulders.yaw;
         face = head ? withShouldersHeld(face, yaw, head.numbers, c) : yaw === face.shoulders.yaw ? face : { ...face, shoulders: { yaw } };
         if (!man.stepped) face = withBodyBreath(face, then);
       }
+    }
+    // A SIP BEGUN INSIDE A LOOK'S EASE (the lead's B4922 (3), B4933; src/scenes/men/lookhold.ts, `riseInsideEase`):
+    // through the rise the head and neck's turn of the look stands as the sip's first tick has it, with this step's
+    // share taken off. The sum's twin: src/scenes/men/headsum.ts. The row: tests/men.siprelease.
+    if (!o.face && !o.play && now.as === "PLAYS" && riseInsideEase(world, "Donnie", s, now.step, sips.get(now.name), c)) {
+      face = { ...face, head: faceOf(s.actionSince, offs, pace).head };
     }
     order.push("faceAt");
 
@@ -617,7 +655,6 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         // The laugh pose the drawn pose still holds a share of (a going-over out of the laugh: src/scenes/men/drawn.ts).
         const was = (drawn as { from?: { name: string; step: number }; mix?: number });
         const carried = was.from && was.mix !== undefined && was.mix < 1 && isLaughClip(was.from.name) ? [{ name: was.from.name, step: was.from.step, share: 1 - Math.max(0, was.mix) }] : [];
-        laughOverBody ??= makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
         laughOver = laughOverBody ? laughOverBody.over(laid, carried) : 0;
       }
     }

@@ -5,7 +5,7 @@ import { sound } from "../sound";
 import { loadRank } from "../sound/loader";
 import { getFacesLaterPack, getFacesPack } from "../core/packs";
 import { readManifest, setFolder, type Manifest, type SetName } from "../sound/manifest";
-import { readLaughSound } from "./laugh-sound";
+import { BREATH_EXHALE_ROW_IDS, isBreathSidecar, readLaughSound } from "./laugh-sound";
 import { readPerformance } from "./performance";
 import type { Performance } from "./types";
 
@@ -276,7 +276,7 @@ export const loadPerformance = async (url: string, id: string, options?: LoadPer
             const sa = await fetch(sidecarUrl);
             if (sa.ok) rawSidecar = await sa.json();
           }
-          if (rawSidecar) {
+          if (rawSidecar && !BREATH_EXHALE_ROW_IDS.has(id) && !isBreathSidecar(rawSidecar)) {
             const ls = readLaughSound(rawSidecar);
             if (ls) perf.sound = ls;
           }

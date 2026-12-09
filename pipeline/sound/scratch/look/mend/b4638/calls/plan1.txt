@@ -1,0 +1,12 @@
+The lines without a voice, one unit on paper (the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3)). No call is made by this command.
+  the unit F1.01: one line alone; kept from it: F1.01
+  its place in the order: 0.0000 plays in a night for each credit, by its most played row F1.01; the rows kept are spoken 0.000 times in a night (the mean of the three kinds of night)
+  POST /v1/text-to-dialogue/with-timestamps, model eleven_v4, 1 row in the script's order:
+    F1.01 (Sal, 14 characters): "[soft] Hmhmhm."
+  characters sent: 14; price 0.4397 credits a character (the ledger's measured price of a voice call); planned 7 credits (rounded up)
+  this job so far: 14176 credits charged; with this call 14183 of the ceiling of 13670
+  the ledger's total: 25395 of 26400; with this call 25402
+  the guard (the order's next unit; one take of every unit before any second; the ceiling; no call after a charge more than 10 in 100 over its plan): open: "fifth take of the row: a take on the lead's word after the row's two of a wordless row bought alone, the take before it a miss (the wordless stop-start check, line (d): 3 bursts of 0.58, 0.11, 0.11 s, gaps of 0.16, 0.15 s, bursts shorter than 0.25 s make 28 in 100 of the voiced time, over 15), string 1 of that word (sent as [soft] Hmhmhm.), the row's voice and model as before, no setting; the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3): call 3 of the row on B4173, call 1 of at most 2 on the lead's word (the lead's mail B4638 (3), Dec 8, 2026), under its stop at 25412 and under the cap at 25999 on the whole ledger (the lead's mails B4173 (3) and (4), B4155 (3) and B4117, Dec 8, 2026)"
+  the cap: not passed
+  settings: none sent (the service's own)
+  kept if bought: audio/voice/source/F1.01.take1.fifth.wav and .json; measured after the call with no second call, outside the wrapper: scene --rest F1.01 --measure

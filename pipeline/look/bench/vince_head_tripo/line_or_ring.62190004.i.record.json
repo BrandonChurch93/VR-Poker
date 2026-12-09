@@ -1,0 +1,135 @@
+{
+ "what": "Splits the lit px of lip_crest_lit's row (the same regions, the same px with blue in them, lit over lumOver) by who draws them (lead's B3058 (3)): a px is the ring's when it has blue in it on the paint that paints the points behind the line's own alone, the line's when it has blue in it on the paint that paints the line's own points alone; a px in a triangle that joins both is counted as both. No bar: a count.",
+ "commit": "62190004595f86f5bc610d412a49465344a69588",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+ "drawer": {
+  "file": "the mouth's builder's proofb29.mjs, as mailed, copied into the scratch worktree's pipeline/mouth",
+  "sha256": "1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1"
+ },
+ "still": {
+  "man": "Vince",
+  "line": "C6.21",
+  "face": "laugh",
+  "preset": "hand.before-draw",
+  "w": 1280,
+  "h": 720,
+  "cam": "0,1.25,0.898,-0.827,1.26,0,13.3",
+  "uprightDeg": 13.3
+ },
+ "laugh": "starts at tick 1,200, the still stands 60 ticks on; whether a blink stands in it: UNKNOWN",
+ "lumOver": 60,
+ "pair": {
+  "film": {
+   "gitBlob": "a0db1243b04f2cd02791c21e8d3954625653cc7e",
+   "bytes": 9990576
+  },
+  "rough": {
+   "gitBlob": "42f102abe4b4e99bb23e39d1803ceeb28e4f1751",
+   "bytes": 3540812
+  }
+ },
+ "rows": {
+  "film": {
+   "underTheLowerRow": {
+    "litOverLum": 21,
+    "theLinesOwnPointsAlone": 20,
+    "theRingBehindAlone": 0,
+    "both": 0,
+    "neither": 1,
+    "lumMiddle": {
+     "theLinesOwnPointsAlone": 146.1,
+     "theRingBehindAlone": null,
+     "both": null
+    }
+   },
+   "theLeftCornersFold": {
+    "litOverLum": 301,
+    "theLinesOwnPointsAlone": 238,
+    "theRingBehindAlone": 20,
+    "both": 40,
+    "neither": 3,
+    "lumMiddle": {
+     "theLinesOwnPointsAlone": 91.6,
+     "theRingBehindAlone": 70.3,
+     "both": 88.3
+    }
+   },
+   "theRightCornersFold": {
+    "litOverLum": 276,
+    "theLinesOwnPointsAlone": 196,
+    "theRingBehindAlone": 26,
+    "both": 48,
+    "neither": 6,
+    "lumMiddle": {
+     "theLinesOwnPointsAlone": 146.7,
+     "theRingBehindAlone": 86.7,
+     "both": 127.9
+    }
+   },
+   "overTheUpperRow": {
+    "litOverLum": 8,
+    "theLinesOwnPointsAlone": 8,
+    "theRingBehindAlone": 0,
+    "both": 0,
+    "neither": 0,
+    "lumMiddle": {
+     "theLinesOwnPointsAlone": 83.4,
+     "theRingBehindAlone": null,
+     "both": null
+    }
+   }
+  },
+  "rough": {
+   "underTheLowerRow": {
+    "litOverLum": 35,
+    "theLinesOwnPointsAlone": 5,
+    "theRingBehindAlone": 17,
+    "both": 1,
+    "neither": 12,
+    "lumMiddle": {
+     "theLinesOwnPointsAlone": 172.9,
+     "theRingBehindAlone": 157.1,
+     "both": 188.7
+    }
+   },
+   "theLeftCornersFold": {
+    "litOverLum": 102,
+    "theLinesOwnPointsAlone": 85,
+    "theRingBehindAlone": 1,
+    "both": 15,
+    "neither": 1,
+    "lumMiddle": {
+     "theLinesOwnPointsAlone": 119.6,
+     "theRingBehindAlone": 94.7,
+     "both": 195.9
+    }
+   },
+   "theRightCornersFold": {
+    "litOverLum": 381,
+    "theLinesOwnPointsAlone": 195,
+    "theRingBehindAlone": 142,
+    "both": 44,
+    "neither": 0,
+    "lumMiddle": {
+     "theLinesOwnPointsAlone": 183.0,
+     "theRingBehindAlone": 160.7,
+     "both": 195.9
+    }
+   },
+   "overTheUpperRow": {
+    "litOverLum": 12,
+    "theLinesOwnPointsAlone": 10,
+    "theRingBehindAlone": 1,
+    "both": 0,
+    "neither": 1,
+    "lumMiddle": {
+     "theLinesOwnPointsAlone": 92.1,
+     "theRingBehindAlone": 93.4,
+     "both": null
+    }
+   }
+  }
+ }
+}

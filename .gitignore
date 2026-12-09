@@ -1,5 +1,7 @@
 node_modules/
 dist/
+# B4837: the stamp the build leaves beside dist (which tree the folder was built from)
+dist.stamp.json
 out/work/
 references/cache/
 deliver/

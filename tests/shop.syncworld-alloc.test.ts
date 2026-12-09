@@ -59,6 +59,7 @@ const loadCounted = async (without?: string): Promise<Counted> => {
     "../scenes/table/bought": await import("../src/scenes/table/bought"),
     "../scenes/table/kinds": await import("../src/scenes/table/kinds"),
     "../sound/places": await import("../src/sound/places"),
+    "../sound/tuning": await import("../src/sound/tuning"),
     "./cap": await import("../src/shop/cap"),
     "./takeoff": await import("../src/shop/takeoff"),
     "./plate": await import("../src/shop/plate"),

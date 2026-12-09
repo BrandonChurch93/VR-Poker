@@ -10,7 +10,7 @@ import { createHash } from "node:crypto";
 import { readLedger, measuredPrice, runningTotal } from "./lib/ledger.mjs";
 import { REST9, SHOP_PARTS, restUnits, restWalk, shareVoiced, rest9Charged, rest9ChargedB2638, playsOf, isRest9Row } from "./lib/rest.mjs";
 import { textSent } from "./lib/scene.mjs";
-import { NOWORD9, firstFaults, withFirst } from "./lib/noword.mjs";
+import { NOWORD9, firstFaults, aloneFaults, withFirst } from "./lib/noword.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
@@ -33,9 +33,18 @@ export const firstRows = (lines, config = read("config/showcase.json")) => {
   const file = read(NOWORD9.file);
   const first = file.rows;
   const faults = firstFaults(first, lines, config.elevenlabs.checks.sameWords?.wordless?.syllables ?? [], file.cuesAlone?.ids ?? []);
+  // The strings of the rows bought alone by the rule of B4173 (1): (i) to (iv), read against every take on record.
+  faults.push(...aloneFaults(file, takeTexts(), config.elevenlabs.checks.sameWords?.wordless?.syllables ?? []));
   if (faults.length) throw new Error(`${NOWORD9.file} cannot be read: ${faults.join("; ")}`);
   return first;
 };
+
+/** What every take on record was sent as: [{ take, text }], one for each input of audio/voice/source/<take>.json. */
+export const takeTexts = (dir = path.join(root, "audio/voice/source")) =>
+  fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort().flatMap((f) => {
+    const record = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+    return (record.inputs ?? []).map((i) => ({ take: record.take ?? f.replace(/\.json$/, ""), text: i.text }));
+  });
 
 /**
  * `first`: the rows that go first. Read from pipeline/sound/rest/first.json, except in a dry run (`ledgerFile`

@@ -1,0 +1,13 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.businessmark.test.ts (3 tests) 8399ms
+     ✓ the table names the drumming's six knocks, and its id is not on the lead's list yet: the game asks and nothing starts  4698ms
+     ✓ with a row that is on the list: one start on the tick of each knock, at the man's seat, each at its own level by the fixed list  3698ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:27:34
+   Duration  10.41s (transform 1.42s, setup 0ms, import 1.84s, tests 8.40s, environment 0ms)
+
+exit 0

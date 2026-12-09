@@ -2,18 +2,18 @@
  "about": "Made by `npm run sal:capdepth` (src/scenes/sal/built/cap.tool.ts) from the rough head and the rough body of the tree. Do not edit by hand. After any change of public/assets/men/sal-head.rough.glb run `npm run sal:cap` and commit this file, the rough body and rough.cloth.json with the head.",
  "head": {
   "file": "public/assets/men/sal-head.rough.glb",
-  "sha256": "14c094cd681753c204613c2b13cf5b6a7ba0ab05a7ed8845390e8cd7b32aff94",
-  "blob": "99bf47287972d805d58d26f43b77b26ceab56eda"
+  "sha256": "b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54",
+  "blob": "f7e0655d1d6983b9ea745dc621edba57651bef6f"
  },
  "body": {
   "file": "public/assets/men/sal-body.rough.glb",
-  "sha256CapAsItStood": "2be15b5ad476a46745eed17e042ea36f50451566769095f7982913f5cd4df6da",
+  "sha256CapAsItStood": "a2dfe7346ea05560e8d6ee82f7f33d3688b2b4e254a161215d0c436329a928e3",
   "points": 182,
   "pointsAtTheBack": 5,
   "stoodM": 1.045
  },
  "bar": {
-  "raysMost": 2,
+  "raysMost": 0,
   "ticks": [
    0,
    58,
@@ -22,7 +22,7 @@
   "deepestMm": 40,
   "deepestSaid": "the deepest kind the readers were shown on sheet c9 (B2909 (1)(b))"
  },
- "depthMm": 34,
+ "depthMm": 36,
  "taken": [
   4
  ],

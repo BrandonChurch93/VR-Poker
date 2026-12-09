@@ -49,10 +49,21 @@ describe("a sound list with a bad row, on the real page (B114)", () => {
     await server.listen();
     base = `http://127.0.0.1:${port}`;
   }, 120_000);
-  afterAll(async () => {
+  // B4198 (3c), a TEST change, the same as tests/page.contextlost's (fc4f7f78): the browsers and the server are
+  // closed inside the last case's own body and its own limit when the file is read whole; this hook then has
+  // nothing left to close. No limit is changed. Why: in a read of the whole page group (Dec 8, 2026, the third
+  // reader's, STATED by the lead) both cases passed and the file was marked failed about 10 s after its last
+  // case. A read that leaves the last case out still closes here, under the hook's own 10 s.
+  let closed = false;
+  const closeAll = async () => {
+    if (closed) return;
+    closed = true;
     // Each browser this test started is closed by its own handle (B130).
     for (const browser of open) await browser.close();
     await server?.close();
+  };
+  afterAll(async () => {
+    await closeAll();
   });
 
   it("the note reads copy.loadFailed and the reason's sentence naming the row, and window.vrPoker.failed carries it", async () => {
@@ -81,11 +92,17 @@ describe("a sound list with a bad row, on the real page (B114)", () => {
   }, 180_000);
 
   it("with the shipped list as it is, the same page starts and nothing has failed", async () => {
+    try {
     const page = await openPage(readFileSync("public/audio/manifest.json", "utf8"));
     await page.waitForFunction(() => (window as any).vrPoker?.ready, null, { timeout: 90_000 });
     const got = await read(page);
     expect(got.ready).toBe("ready");
     expect(got.failed).toBeNull();
     expect(got.note ?? "").not.toContain(copy.loadFailed);
+    } finally {
+      // The last case: the close is inside this body and this case's limit (B4198 (3c)); the lines above are
+      // left at their own indent so that the change reads as these few lines.
+      await closeAll();
+    }
   }, 180_000);
 });

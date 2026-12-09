@@ -1,0 +1,69 @@
+{
+ "what": "The lit strip under the upper lip's dark underside at the far frame (lead's B3486, B3504 (3): the red strip in the film row of the sheet is the head's own; a row red first, before a mend): the engine's night, seed 2, tick 3,998, from the seat's eye at 13.3 degrees, 1280 by 720, as far_frame.sh draws it lit and with lip_crest_paint.py's flat colours by part.",
+ "commit": "53d4a9bda9d561def3baa264f28528a740f3cd09",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "theGamesCommitTheStillsWereDrawnOn": "b09",
+ "pair": {
+  "film": {
+   "blob": "a748185e44bcb6a5ac592fcaf2717c27013f456d",
+   "bytes": 9990576
+  },
+  "rough": {
+   "blob": "1227c160da3d4cc28f4a0ba65684d27472723b43",
+   "bytes": 3540812
+  }
+ },
+ "reads": {
+  "litLum": 45,
+  "darkLum": 40,
+  "upMostPx": 40,
+  "leftPx": 80,
+  "underMostPx": 12,
+  "runMostPx": 6,
+  "barPx": 0,
+  "fovDeg": 13.3,
+  "seed": 2,
+  "tick": 3998,
+  "line": "D5.08"
+ },
+ "theCopy": "0 px: STATED (the lead's reading of the sheet, B3486), not read here",
+ "film": {
+  "theStripsPxOfTheHeadsOwn": 280,
+  "columnsThatHoldIt": 100,
+  "fromXToX": [
+   525,
+   685
+  ],
+  "pxByPart": {
+   "theHeadsSkinBeforeTheLine": 248,
+   "mixed": 14,
+   "theHeadsSkinBehindTheLips": 18,
+   "gums": 21
+  },
+  "columnsLeftOutForARunTallerThanRunMostPx": 23,
+  "columnsRead": 179
+ },
+ "rough": {
+  "theStripsPxOfTheHeadsOwn": 27,
+  "columnsThatHoldIt": 25,
+  "fromXToX": [
+   575,
+   673
+  ],
+  "pxByPart": {
+   "theHeadsSkinBehindTheLips": 25,
+   "gums": 28,
+   "theHeadsSkinBeforeTheLine": 1,
+   "mixed": 1
+  },
+  "columnsLeftOutForARunTallerThanRunMostPx": 25,
+  "columnsRead": 165
+ },
+ "bar": "0 px on each tier",
+ "met": false,
+ "notMet": [
+  "film: 280 px of the head's own stand lit under the upper lip's dark underside in 100 columns (x 525 to 685) against 0",
+  "rough: 27 px of the head's own stand lit under the upper lip's dark underside in 25 columns (x 575 to 673) against 0"
+ ]
+}

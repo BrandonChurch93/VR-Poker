@@ -1,0 +1,36 @@
+== npm run faces -- --row F1.05,F1.06,F1.08,F1.16,F1.45
+
+> vr-poker@0.0.0 faces
+> node pipeline/faces/faces.mjs --row F1.05,F1.06,F1.08,F1.16,F1.45
+
+faces: 5 row(s) made by the letters route into public/faces; 8378 bytes in all, the largest F1.05 at 2392 bytes
+== exit 0
+== npm run faces -- check
+
+> vr-poker@0.0.0 faces
+> node pipeline/faces/faces.mjs check
+
+PASS    every row has a performance file and its shapes are shapes of its man (faces.shapes): 657 of 657 rows
+NOT RUN every shape of Sal's files exists on Sal's head: out/work/look/ict_facekit/sal-head.film.glb is not built on this machine
+NOT RUN every shape of Vince's files exists on Vince's head: no head is named for Vince yet (HEADS in pipeline/faces/faces.mjs)
+NOT RUN every shape of Donnie's files exists on Donnie's head: no head is named for Donnie yet (HEADS in pipeline/faces/faces.mjs)
+NOT RUN closures reached: 0 of 0 = null (min 0.98); 0 voiced line(s) on checked timing; 0 on timing that did not pass the check (left out, not final); 598 with no head
+NOT RUN lip-to-teeth sounds reached, by height on the mesh: 0 of 0 = null (min 0.95); on 0 of them the lips were also shut. Read on the mesh by height only: the top of the lower lip stands at or above the edge of the upper teeth. This does not prove the lip touches the teeth. Whether the head's F shape touches the teeth is the head's check
+NOT RUN the jaw follows the loudness: 0 of 0 lines at or over 0.5 = null; lowest null, median null
+NOT RUN nothing past the top of a shape's range: top value null (max 1)
+INFO    which timing the voiced lines stand on: 598 on timing that passed the check; 0 on the service's timing as it came
+PASS    after stepping every closure still has its step: 653 closures in 657 files, each start of the line on the step grid tried (4)
+PASS    the same input gives the same file: 657 rows made again in memory, each the same bytes as its file
+faces check: no FAIL, but not everything could be run (see NOT RUN)
+== exit 0
+== npm run sound:played
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs
+
+sound:played: src/sound/PLAYED.md written: 88 rows, 19 played today by a line of the code, 69 planned (RULED by the lead), 0 UNKNOWN, 12 writer calls with no id read, 281 files read.
+sound:played: planned rows by unit (each unit counted in every row that names it; 10 rows name more than one): donnie 11, hands 1, room 4, sal 12, shop 1, table 47, vince 11. By phase: Phase 3: 3; Phase 4: 54; Phase 6: 8; sal Phase 3, vince Phase 4, donnie Phase 4: 4. Plan entries 69: RULED 69, PROPOSED 0, UNKNOWN 0; faults 0.
+== exit 0
+== node src/sound/testing/played.mjs --check
+sound:played: src/sound/PLAYED.md is what the tool writes now (88 rows, 19 played today, 69 planned (RULED), 0 UNKNOWN; 281 files read).
+== exit 0

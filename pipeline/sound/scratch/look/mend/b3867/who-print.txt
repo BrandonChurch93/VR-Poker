@@ -1,0 +1,36 @@
+seed 1987, decode x1:
+  no want            decodes 117; for nothing  0 (none); held 123 (pick 36, ? 6, sequence 69, who 12); most decoded 96.00 MB; let go while speaking 0; never started 0
+  as it ships        decodes 183; for nothing 64 (who 61, pick 2, sequence 1); held  63 (pick 33, ? 6, sequence 15, who 9); most decoded 96.00 MB; let go while speaking 0; never started 0
+  who wants nothing  decodes 122; for nothing  3 (pick 2, sequence 1); held  68 (pick 33, ? 6, sequence 15, who 14); most decoded 95.99 MB; let go while speaking 0; never started 0
+seed 1987, decode x4:
+  no want            decodes 117; for nothing  0 (none); held 123 (pick 36, ? 6, sequence 69, who 12); most decoded 96.00 MB; let go while speaking 0; never started 0
+  as it ships        decodes 183; for nothing 64 (who 61, pick 2, sequence 1); held  63 (pick 33, ? 6, sequence 15, who 9); most decoded 96.00 MB; let go while speaking 0; never started 0
+  who wants nothing  decodes 122; for nothing  3 (pick 2, sequence 1); held  68 (pick 33, ? 6, sequence 15, who 14); most decoded 95.99 MB; let go while speaking 0; never started 0
+seed 1987, decode x10:
+  no want            decodes 117; for nothing  0 (none); held 123 (pick 36, ? 6, sequence 69, who 12); most decoded 96.00 MB; let go while speaking 0; never started 0
+  as it ships        decodes 183; for nothing 64 (who 61, pick 2, sequence 1); held  63 (pick 33, ? 6, sequence 15, who 9); most decoded 96.00 MB; let go while speaking 0; never started 0
+  who wants nothing  decodes 122; for nothing  3 (pick 2, sequence 1); held  68 (pick 33, ? 6, sequence 15, who 14); most decoded 95.99 MB; let go while speaking 0; never started 0
+seed 2, decode x1:
+  no want            decodes  56; for nothing  0 (none); held  59 (pick 20, sequence 34, ? 4, who 1); most decoded 95.99 MB; let go while speaking 0; never started 0
+  as it ships        decodes  80; for nothing 23 (pick 2, who 21); held  33 (pick 20, sequence 8, ? 4, who 1); most decoded 95.99 MB; let go while speaking 0; never started 0
+  who wants nothing  decodes  59; for nothing  2 (pick 2); held  33 (pick 19, sequence 8, ? 4, who 2); most decoded 95.99 MB; let go while speaking 0; never started 0
+seed 2, decode x4:
+  no want            decodes  56; for nothing  0 (none); held  59 (pick 20, sequence 34, ? 4, who 1); most decoded 95.99 MB; let go while speaking 0; never started 0
+  as it ships        decodes  80; for nothing 23 (pick 2, who 21); held  33 (pick 20, sequence 8, ? 4, who 1); most decoded 95.99 MB; let go while speaking 0; never started 0
+  who wants nothing  decodes  59; for nothing  2 (pick 2); held  33 (pick 19, sequence 8, ? 4, who 2); most decoded 95.99 MB; let go while speaking 0; never started 0
+seed 2, decode x10:
+  no want            decodes  56; for nothing  0 (none); held  59 (pick 20, sequence 34, ? 4, who 1); most decoded 95.99 MB; let go while speaking 0; never started 0
+  as it ships        decodes  80; for nothing 23 (pick 2, who 21); held  33 (pick 20, sequence 8, ? 4, who 1); most decoded 95.99 MB; let go while speaking 0; never started 0
+  who wants nothing  decodes  59; for nothing  2 (pick 2); held  33 (pick 19, sequence 8, ? 4, who 2); most decoded 95.99 MB; let go while speaking 0; never started 0
+seed 3, decode x1:
+  no want            decodes  97; for nothing  0 (none); held 100 (pick 24, ? 6, sequence 66, who 4); most decoded 96.00 MB; let go while speaking 0; never started 0
+  as it ships        decodes 148; for nothing 49 (pick 1, who 45, sequence 3); held  49 (pick 24, ? 6, sequence 16, who 3); most decoded 96.00 MB; let go while speaking 0; never started 0
+  who wants nothing  decodes 103; for nothing  4 (pick 1, sequence 3); held  51 (pick 24, ? 6, sequence 16, who 5); most decoded 96.00 MB; let go while speaking 0; never started 0
+seed 3, decode x4:
+  no want            decodes  97; for nothing  0 (none); held 100 (pick 24, ? 6, sequence 66, who 4); most decoded 96.00 MB; let go while speaking 0; never started 0
+  as it ships        decodes 148; for nothing 49 (pick 1, who 45, sequence 3); held  49 (pick 24, ? 6, sequence 16, who 3); most decoded 96.00 MB; let go while speaking 0; never started 0
+  who wants nothing  decodes 103; for nothing  4 (pick 1, sequence 3); held  51 (pick 24, ? 6, sequence 16, who 5); most decoded 96.00 MB; let go while speaking 0; never started 0
+seed 3, decode x10:
+  no want            decodes  97; for nothing  0 (none); held 100 (pick 24, ? 6, sequence 66, who 4); most decoded 96.00 MB; let go while speaking 0; never started 0
+  as it ships        decodes 148; for nothing 49 (pick 1, who 45, sequence 3); held  49 (pick 24, ? 6, sequence 16, who 3); most decoded 96.00 MB; let go while speaking 0; never started 0
+  who wants nothing  decodes 103; for nothing  4 (pick 1, sequence 3); held  51 (pick 24, ? 6, sequence 16, who 5); most decoded 96.00 MB; let go while speaking 0; never started 0

@@ -1,0 +1,77 @@
+import { it } from "vitest";
+import { readFileSync, writeFileSync } from "node:fs";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { gagNames, presetOfGag, SHOP_GAGS } from "../src/shop/gags";
+import { createLoader } from "../src/sound/loader";
+import { createPlayer } from "../src/sound/player";
+import { FakeAudio, fakeFile, fakeSite, settle } from "../src/sound/testing/fake-audio";
+
+const text = readFileSync("public/audio/manifest.json", "utf8");
+const list = JSON.parse(text) as { sets: Record<string, { dir: string; ext: string; probe: string }>; items: Record<string, { kind: string; pieces: { file: string; seconds: number; lufsChannels?: number }[] }> };
+const files: Record<string, ArrayBuffer | string> = { "audio/manifest.json": text };
+for (const [name, set] of Object.entries(list.sets)) {
+  const format = name === "first" ? "opus" : "mp3";
+  files[`audio/${set.dir}/${set.probe}.${set.ext}`] = fakeFile(format, 0.25, 1);
+  for (const item of Object.values(list.items)) for (const p of item.pieces) files[`audio/${set.dir}/${p.file}.${set.ext}`] = fakeFile(format, p.seconds, p.lufsChannels ?? 1);
+}
+const hz = config.clock.tickHz;
+
+it("the gags, every id", async () => {
+  const site = fakeSite(files);
+  const all = new Map<string, { kind: string; rows: number; gags: Set<string>; max: number; maxGag: string; maxSrc: number; maxSrcGag: string; keyedNoStop: number; keys: Set<string>; sources: Set<string>; notOnList: boolean }>();
+  const get = (id: string) => {
+    let p = all.get(id);
+    if (!p) all.set(id, (p = { kind: list.items[id]?.kind ?? "NOT ON THE LIST", rows: 0, gags: new Set(), max: 0, maxGag: "", maxSrc: 0, maxSrcGag: "", keyedNoStop: 0, keys: new Set(), sources: new Set(), notOnList: !list.items[id] }));
+    return p;
+  };
+  let notLoaded = 0, late = 0, unknown = 0;
+  for (const name of gagNames()) {
+    const audio = new FakeAudio();
+    audio.sampleRate = 1000;
+    const loader = createLoader({ fetchBytes: (url) => site.fetchBytes(url), decode: (b) => audio.decodeAudioData(b), log: () => {}, now: () => 0 });
+    loader.begin();
+    for (let i = 0; i < 400; i++) await settle();
+    const player = createPlayer({ audio, loader, config, clock: { ...config.clock, faceStepHz: 30 }, guard: false });
+    await player.resume();
+    const night = startNight({ preset: presetOfGag(name) });
+    const world = night.engine.world;
+    let seen = 0;
+    for (let t = 0; t < SHOP_GAGS[name].seconds * hz; t++) {
+      night.engine.step(1);
+      audio.advance(1 / hz);
+      for (; seen < world.sound.events.length; seen++) {
+        const e = world.sound.events[seen];
+        if (e.action !== "play") continue;
+        const p = get(e.id);
+        p.rows++;
+        p.gags.add(name);
+        p.keys.add(String(e.key));
+        p.sources.add(String(e.source));
+      }
+      await settle(20);
+      player.sync(world);
+      const alive = new Map<string, number>();
+      const bySrc = new Map<string, number>();
+      for (const v of player.voices()) {
+        if (v.told) continue;
+        alive.set(v.id, (alive.get(v.id) ?? 0) + 1);
+        bySrc.set(`${v.id}\t${v.source}`, (bySrc.get(`${v.id}\t${v.source}`) ?? 0) + 1);
+      }
+      for (const [id, n] of alive) { const p = get(id); if (n > p.max) [p.max, p.maxGag] = [n, `${name} tick ${world.tick}`]; }
+      for (const [k, n] of bySrc) { const p = get(k.split("\t")[0]); if (n > p.maxSrc) [p.maxSrc, p.maxSrcGag] = [n, `${name} tick ${world.tick} from ${k.split("\t")[1]}`]; }
+    }
+    const ev = world.sound.events;
+    ev.forEach((e, i) => {
+      if (e.action !== "play" || e.key === null || e.kind === "line") return;
+      if (!ev.slice(i + 1).some((s) => s.key === e.key && (s.action === "stop" || s.action === "play"))) get(e.id).keyedNoStop++;
+    });
+    const st = player.stats();
+    notLoaded += st.notLoaded; late += st.late; unknown += st.unknown;
+  }
+  const out = [`all 125 gags: notLoaded ${notLoaded}, late ${late}, unknown ${unknown}`];
+  for (const [id, p] of [...all].filter(([, p]) => p.kind !== "line").sort((a, b) => b[1].max - a[1].max || a[0].localeCompare(b[0]))) out.push(`${id}\t${p.kind}\trows ${p.rows} in ${p.gags.size} gags\tmost alive ${p.max} (${p.maxGag})\tfrom one source ${p.maxSrc} (${p.maxSrcGag})\tkeyed and never stopped nor replaced by the gag's end ${p.keyedNoStop}\tkeys ${[...p.keys].slice(0, 4).join(",")}\tsources ${[...p.sources].slice(0, 6).join(",")}`);
+  const lines = [...all].filter(([, p]) => p.kind === "line");
+  out.push(`lines: ${lines.length} ids, ${lines.reduce((n, [, p]) => n + p.rows, 0)} rows, most alive of any one id ${Math.max(...lines.map(([, p]) => p.max))}`);
+  writeFileSync("/tmp/look/mend/b3520/shopall.tsv", out.join("\n") + "\n");
+}, 3_000_000);

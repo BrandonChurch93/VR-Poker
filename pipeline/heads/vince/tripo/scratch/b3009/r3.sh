@@ -1,0 +1,8 @@
+cd /home/user/workspace/VR-Poker
+bash pipeline/heads/vince/tripo/lip_shade_row.sh /tmp/vh/join /home/user/.perplexity/attachments/94bb9bd8bd9c4d5d85e7e975ce37fedf/proofb29.mjs out/work/vince_tripo/404d780a/trial /tmp/vh/fl/sh/m3 /tmp/vh/mail156/lip_shade_row.31cc6566.c.record.json /tmp/vh/mail156/lip_shade_row.31cc6566.c.jpg > /tmp/vh/b3009/r3.log 2>&1
+rm -rf out/work/vince_tripo/31cc6566/lip_shade_row
+LIP_CREST_WORK=/home/user/workspace/VR-Poker/out/work/vince_tripo/31cc6566/lit_e bash pipeline/heads/vince/tripo/lip_crest_lit.sh /tmp/vh/join /home/user/.perplexity/attachments/94bb9bd8bd9c4d5d85e7e975ce37fedf/proofb29.mjs /tmp/vh/fl/sh/e /tmp/vh/mail156/lip_crest_lit.31cc6566.e.record.json > /tmp/vh/b3009/r3lit.log 2>&1
+python3 -B pipeline/heads/vince/tripo/opening_px.py /home/user/workspace/VR-Poker/out/work/vince_tripo/31cc6566/lit_e /tmp/vh/mail156/opening_px.31cc6566.e.record.json > /tmp/vh/b3009/r3open.log 2>&1
+FAR_FRAME_WORK=/home/user/workspace/VR-Poker/out/work/vince_tripo/31cc6566/far_e bash pipeline/heads/vince/tripo/far_frame.sh /tmp/vh/join /tmp/vh/fl/sh/e 2 3998 /tmp/vh/mail156/far_frame.31cc6566.e.record.json /tmp/vh/mail156/far_frame.31cc6566.e.jpg 768,461 > /tmp/vh/b3009/r3far.log 2>&1
+REST_DIFF_WORK=/home/user/workspace/VR-Poker/out/work/vince_tripo/31cc6566/rest_e bash pipeline/heads/vince/tripo/rest_diff.sh /tmp/vh/join /home/user/.perplexity/attachments/94bb9bd8bd9c4d5d85e7e975ce37fedf/proofb29.mjs /tmp/vh/fl/sh/m3 /tmp/vh/fl/sh/e /tmp/vh/mail156/rest_diff.31cc6566.e.jpg /tmp/vh/mail156/rest_diff.31cc6566.e.record.json > /tmp/vh/b3009/r3rest.log 2>&1
+rm -rf pipeline/heads/vince/tripo/__pycache__; echo done > /tmp/vh/b3009/done_r3

@@ -1,0 +1,62 @@
+
+public/audio/opus/sfx/rocket.launch.1.ogg: 3.0000 s; loudest sample -1.0 dB at 1.7769 s
+ parts over -45.0 dB (5 ms windows, gaps under 0.05 s joined): 3
+  0.110 to 1.605 s (1.495 s); loudest -5.5 dB at 0.3129 s
+  1.750 to 2.055 s (0.305 s); loudest -1.0 dB at 1.7769 s
+  2.185 to 2.195 s (0.010 s); loudest -37.1 dB at 2.1865 s
+ parts over -31.0 dB (5 ms windows, gaps under 0.05 s joined): 2
+  0.115 to 0.730 s (0.615 s); loudest -5.5 dB at 0.3129 s
+  1.755 to 1.865 s (0.110 s); loudest -1.0 dB at 1.7769 s
+ sharpest rises (a 5 ms window's rms over the mean of the 20 ms before it; windows under -40 dB rms left out):
+  at 1.775 s: up 22.4 dB to -14.9 dB rms
+  at 0.115 s: up 21.7 dB to -37.1 dB rms
+  at 1.855 s: up 10.0 dB to -32.5 dB rms
+  at 0.255 s: up 4.1 dB to -15.9 dB rms
+  at 0.310 s: up 3.2 dB to -13.5 dB rms
+
+audio/sfx/cuts/rocket.launch.piece1.wav: 3.0000 s; loudest sample -1.2 dB at 1.7769 s
+ parts over -45.0 dB (5 ms windows, gaps under 0.05 s joined): 3
+  0.110 to 1.605 s (1.495 s); loudest -5.2 dB at 0.3129 s
+  1.750 to 2.055 s (0.305 s); loudest -1.2 dB at 1.7769 s
+  2.185 to 2.195 s (0.010 s); loudest -37.0 dB at 2.1864 s
+ parts over -31.2 dB (5 ms windows, gaps under 0.05 s joined): 2
+  0.115 to 0.730 s (0.615 s); loudest -5.2 dB at 0.3129 s
+  1.755 to 1.865 s (0.110 s); loudest -1.2 dB at 1.7769 s
+ sharpest rises (a 5 ms window's rms over the mean of the 20 ms before it; windows under -40 dB rms left out):
+  at 1.775 s: up 22.3 dB to -15.0 dB rms
+  at 0.115 s: up 22.1 dB to -37.2 dB rms
+  at 1.855 s: up 10.2 dB to -32.3 dB rms
+  at 0.255 s: up 4.0 dB to -16.0 dB rms
+  at 0.310 s: up 3.3 dB to -13.4 dB rms
+
+audio/sfx/source/rocket.launch.take1.third.wav: 3.0000 s; loudest sample -1.2 dB at 2.3569 s
+ parts over -45.0 dB (5 ms windows, gaps under 0.05 s joined): 5
+  0.110 to 1.605 s (1.495 s); loudest -5.2 dB at 0.3129 s
+  1.675 to 1.680 s (0.005 s); loudest -43.9 dB at 1.6754 s
+  1.740 to 1.745 s (0.005 s); loudest -44.9 dB at 1.7448 s
+  2.330 to 2.635 s (0.305 s); loudest -1.2 dB at 2.3569 s
+  2.765 to 2.775 s (0.010 s); loudest -37.0 dB at 2.7664 s
+ parts over -31.2 dB (5 ms windows, gaps under 0.05 s joined): 2
+  0.115 to 0.730 s (0.615 s); loudest -5.2 dB at 0.3129 s
+  2.335 to 2.445 s (0.110 s); loudest -1.2 dB at 2.3569 s
+ sharpest rises (a 5 ms window's rms over the mean of the 20 ms before it; windows under -40 dB rms left out):
+  at 2.355 s: up 22.3 dB to -15.0 dB rms
+  at 0.115 s: up 22.1 dB to -37.2 dB rms
+  at 2.435 s: up 10.2 dB to -32.3 dB rms
+  at 0.255 s: up 4.0 dB to -16.0 dB rms
+  at 0.310 s: up 3.3 dB to -13.4 dB rms
+
+public/audio/mp3/sfx/rocket.launch.1.mp3: 3.0000 s; loudest sample -1.6 dB at 1.7769 s
+ parts over -45.0 dB (5 ms windows, gaps under 0.05 s joined): 3
+  0.110 to 1.605 s (1.495 s); loudest -4.6 dB at 0.2717 s
+  1.750 to 2.055 s (0.305 s); loudest -1.6 dB at 1.7769 s
+  2.185 to 2.195 s (0.010 s); loudest -37.2 dB at 2.1864 s
+ parts over -31.6 dB (5 ms windows, gaps under 0.05 s joined): 2
+  0.115 to 0.730 s (0.615 s); loudest -4.6 dB at 0.2717 s
+  1.755 to 1.865 s (0.110 s); loudest -1.6 dB at 1.7769 s
+ sharpest rises (a 5 ms window's rms over the mean of the 20 ms before it; windows under -40 dB rms left out):
+  at 1.775 s: up 22.2 dB to -15.3 dB rms
+  at 0.115 s: up 21.8 dB to -37.4 dB rms
+  at 1.855 s: up 10.2 dB to -32.5 dB rms
+  at 0.225 s: up 3.7 dB to -21.4 dB rms
+  at 0.310 s: up 3.3 dB to -13.7 dB rms

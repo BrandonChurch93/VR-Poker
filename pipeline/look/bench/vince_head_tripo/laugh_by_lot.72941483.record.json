@@ -1,0 +1,93 @@
+{
+ "what": "a sheet by lot of Vince's laugh for blind readers: a copy of F2's laugh at the left; four rows, each row one tier at one lens, its cells the same still of each pair of head files; rows and sides by lot; the key is in no file of the tree",
+ "commit": "72941483f627dc5d6d4ec563996ae91621d9b772",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+ "drawer": {
+  "file": "the mouth's builder's proofb29.mjs, not in this tree",
+  "sha256": "1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1"
+ },
+ "still": {
+  "man": "Vince",
+  "line": "C6.21",
+  "face": "laugh",
+  "preset": "hand.before-draw",
+  "w": 1280,
+  "h": 720,
+  "from": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aim": [
+   -0.827,
+   1.26,
+   0
+  ],
+  "uprightDeg": [
+   13.3,
+   70
+  ],
+  "laughStartsAtTick": 1200,
+  "ticksAfterItsStart": 60,
+  "ticksReadBackFromThePage": [
+   60
+  ],
+  "stillsWithNoTickReadBack": [],
+  "blinkInIt": "UNKNOWN"
+ },
+ "cells": {
+  "names": [
+   "1a",
+   "1b",
+   "2a",
+   "2b",
+   "3a",
+   "3b",
+   "4a",
+   "4b"
+  ],
+  "13.3": "the still's own px, x 400 to 880, y 330 to 690",
+  "70": "the still's px x 560 to 720, y 300 to 420, each drawn 3 by 3 (nearest)",
+  "drawer": "every cell through the page's own material and light (the game's page), the same drawer"
+ },
+ "pairs": {
+  "p1": {
+   "film": {
+    "blob": "16da8ddc10db0dc838cdb9eb9703ab6c9dfc97b0",
+    "bytes": 8454388
+   },
+   "rough": {
+    "blob": "a4ceafb2cec9fed854009293f26fed6fb7e46cdb",
+    "bytes": 3139976
+   }
+  },
+  "p2": {
+   "film": {
+    "blob": "ad2f81b28f6dfcea2c9a96819b7cb1b899451e65",
+    "bytes": 8454388
+   },
+   "rough": {
+    "blob": "969fde73f9f89f5debc0f442ecb642651516d21e",
+    "bytes": 3139976
+   }
+  }
+ },
+ "copyOfF2": {
+  "sha256": "867225425cad3b5038fe2e36291af5e59864e7825345c6904d2bd625e234ff50",
+  "px": [
+   1200,
+   896
+  ]
+ },
+ "picture": {
+  "file": "laugh_by_lot.72941483.jpg",
+  "bytes": 364675,
+  "px": [
+   1936,
+   1568
+  ],
+  "jpegQuality": 90
+ }
+}

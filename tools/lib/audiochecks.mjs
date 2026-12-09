@@ -113,14 +113,43 @@ export const checkBasics = (samples, rate, row, checks) => {
   return out;
 };
 
-/** `one`: no silence longer than oneSilenceMaxSeconds between two sounding parts. */
+/**
+ * The lead's ruling B3641 (1), Dec 8, 2026 (setting (B) of the read asked by B3628 (1)): the check "one sound, no hole"
+ * was too kind to slivers. A sounding part counts only if it lasts at least PIECE_MIN_SECONDS (the kit's own number
+ * for a blip, M14) or its loudest sample stands within this many dB of the take's loudest peak.
+ */
+export const PART_NEAR_PEAK_DB = 30;
+/**
+ * The sounding parts that count toward "one sound, no hole", and how many slivers do not. A sliver is a part
+ * shorter than PIECE_MIN_SECONDS whose loudest sample lies more than PART_NEAR_PEAK_DB under the take's loudest
+ * peak. A sliver bounds no silence: not at the head of the take, not at its tail, and not between two parts (the
+ * third take of rocket.launch passed at 0.730 s because a stretch of 0.01 s, 39.5 dB under the peak, cut a silence
+ * of 0.90 s in two). A short part near the peak (a click, a tick) counts as before.
+ */
+export const countingParts = (samples, rate, checks) => {
+  const all = soundingParts(samples, rate, checks);
+  const top = peak(samples);
+  const parts = all.filter((p) => {
+    if (p.end - p.start >= PIECE_MIN_SECONDS - 1e-9) return true;
+    let loudest = 0;
+    for (let i = Math.round(p.start * rate); i < Math.min(samples.length, Math.round(p.end * rate)); i++) loudest = Math.max(loudest, Math.abs(samples[i]));
+    return db(top) - db(loudest) <= PART_NEAR_PEAK_DB + 1e-9;
+  });
+  return { parts, slivers: all.length - parts.length };
+};
+
+/** `one`: no silence longer than oneSilenceMaxSeconds between two sounding parts that count (`countingParts`). */
 export const checkOne = (samples, rate, checks) => {
-  const parts = soundingParts(samples, rate, checks);
+  const { parts, slivers } = countingParts(samples, rate, checks);
   let worst = 0;
   for (let i = 1; i < parts.length; i++) worst = Math.max(worst, parts[i].start - parts[i - 1].end);
   // The margin of 1e-9 s is the one `strayTicks` below allows: a hole from 1.6 s to 2.8 s reads as 1.2000000000000002 s, and that is
   // no hole over 1.2 s (the lead's ruling B160, Dec 2, 2026, 9:54 AM MT). It is no number of the kit made wider.
-  return [line("one sound, no hole", parts.length > 0 && worst <= checks.oneSilenceMaxSeconds + 1e-9, `${parts.length} sounding parts; the longest silence between two is ${f(worst, 3)} s (allowed ${checks.oneSilenceMaxSeconds} s)`)];
+  // With no sliver in the take the words are the words of before the rule.
+  const words = slivers
+    ? `${parts.length} sounding part${parts.length === 1 ? " counts" : "s count"}; ${slivers} sliver${slivers === 1 ? " does" : "s do"} not (a part counts only if it lasts at least ${PIECE_MIN_SECONDS} s or stands within ${PART_NEAR_PEAK_DB} dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is`
+    : `${parts.length} sounding parts; the longest silence between two is`;
+  return [line("one sound, no hole", parts.length > 0 && worst <= checks.oneSilenceMaxSeconds + 1e-9, `${words} ${f(worst, 3)} s (allowed ${checks.oneSilenceMaxSeconds} s)`)];
 };
 
 /** What is kept after the main sound when stray ticks are trimmed away with the tail, in seconds. */
@@ -133,20 +162,27 @@ export const STRAY_TAIL_SECONDS = 0.03;
  * { end, ticks, hole }: the end of the main sound, the ticks cut away, and the hole before the first of them.
  */
 export const strayTicks = (samples, rate, checks) => {
-  let parts = soundingParts(samples, rate, checks);
+  // The parts that count (the lead's B3641 (1)): a sliver is no tick and no sound, and it does not move the main sound's end.
+  let parts = countingParts(samples, rate, checks).parts;
   const cut = [];
-  let hole = 0;
   for (;;) {
     let at = -1;
     for (let i = 1; i < parts.length; i++) if (parts[i].start - parts[i - 1].end > checks.oneSilenceMaxSeconds + 1e-9) at = i;
     if (at < 0) break;
     const after = parts.slice(at);
     if (!after.every((p) => p.end - p.start < PIECE_MIN_SECONDS - 1e-9)) break;
-    hole = parts[at].start - parts[at - 1].end;
     cut.unshift(...after);
     parts = parts.slice(0, at);
   }
-  return cut.length ? { end: parts[parts.length - 1].end, hole, ticks: cut.map((p) => ({ start: p.start, end: p.end, seconds: p.end - p.start })) } : null;
+  if (!cut.length) return null;
+  // Where the main sound ends is where it ended before the rule, so that no shipped cut moves: a sliver that follows
+  // the last part that counts, with no silence over the allowed between them, is the sound's own tail and is kept.
+  let end = parts[parts.length - 1].end;
+  for (const q of soundingParts(samples, rate, checks)) {
+    if (q.start >= cut[0].start - 1e-9) break;
+    if (q.end > end && q.start - end <= checks.oneSilenceMaxSeconds + 1e-9) end = q.end;
+  }
+  return { end, hole: cut[0].start - end, ticks: cut.map((p) => ({ start: p.start, end: p.end, seconds: p.end - p.start })) };
 };
 /**
  * `one`, as kit/addenda/008 has it: the take as it came back first; where it fails only because of stray ticks

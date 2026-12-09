@@ -406,7 +406,7 @@ describe("Manager Call 231 (M138) — shop rules 1 to 8", () => {
     const squeeze = shop.useItem({ item: "extinguisher", kind: "squeeze", men: ["Sal"] });
     expect(squeeze.effect.sounds).toEqual([
       { id: "ext.start", tick: 25, source: "extinguisher" },
-      { id: "ext.blast", tick: 25, source: "extinguisher", key: "ext.blast", action: "play" },
+      { id: "ext.blast", tick: 25, source: "extinguisher", key: "ext.blast", action: "play", loop: true },
     ]);
     expect(shop.recovery.room.lighterLit).toBe(false);
     expect(shop.recovery.men.Sal.frostedUntilTick).not.toBeNull();

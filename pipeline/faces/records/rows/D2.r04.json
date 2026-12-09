@@ -24,7 +24,7 @@
  "pastTop": 0,
  "wordless": [
   {
-   "sound": "sigh",
+   "sound": "nose_breath",
    "size": 0.5,
    "from": 1,
    "to": 43,
@@ -35,8 +35,8 @@
  "mood": [
   [
    0,
-   "tired",
-   0.6
+   "plain",
+   0.5
   ]
  ],
  "warnings": [],

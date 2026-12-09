@@ -1,0 +1,127 @@
+trough_print.py at commit df9d414dabc3d10d9a3e15e5022643aae4195570, zero +changes: true; "headMirrored": false; the pair read: pair x as placed (be506651), film blob c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81 (9990576 B), rough blob 83483fad785a2a51de3b094bd46f2ae5352e6b7e (3540812 B); no still drawn, no head file made
+== film == 28273 points; the file's own space, mm; the eyeballs' middles: eyeball_L 47.8, -1.3, 4.3; eyeball_R -52.8, -2.7, 1.3
+-- eyeball_L (his left eye), middle x 47.8 y -1.3 --
+   the trough (depth over 0.5 mm under the chord): 33 of 33 columns hold it; it spans x 35.8 to 67.8, y -42.0 to -11.5 (rest y, the file's mm); about 782 square mm seen from the front; deepest 8.83 mm at x 64.8 y -27.5
+   depth by column, mm (mm from the eye's middle, under 0 to the nose's side: deepest depth at its y; the lid's bag z at its y; the cheek's z at its y):
+      -12.0: 6.12 at y -20.0; bag 33.9 at y -10.0; cheek 40.6 at y -40.5
+       -8.0: 6.59 at y -21.5; bag 34.9 at y -11.0; cheek 39.1 at y -43.5
+       -4.0: 7.31 at y -24.0; bag 35.3 at y -11.0; cheek 37.6 at y -44.0
+       +0.0: 7.27 at y -25.5; bag 35.2 at y -11.0; cheek 36.1 at y -47.5
+       +4.0: 7.76 at y -27.0; bag 34.5 at y -13.0; cheek 34.0 at y -50.0
+       +8.0: 7.82 at y -27.0; bag 33.2 at y -13.0; cheek 31.8 at y -44.0
+      +12.0: 8.20 at y -28.5; bag 30.8 at y -14.0; cheek 29.6 at y -43.0
+      +16.0: 8.79 at y -27.5; bag 28.2 at y -14.5; cheek 27.5 at y -42.0
+      +20.0: 8.26 at y -27.0; bag 24.5 at y -14.5; cheek 25.4 at y -41.0
+   share 0.25: points moved 171, triangles that hold one 388; greatest move 2.20 mm, median 1.00 mm; at x 62.5 y -27.7
+      under the lower lid, y -22.5 to -12.2: the form's look over level, degrees, median and the lowest: as it stands -26.8 and -45.0; shallower -20.7 and -37.1
+      the cheekbone's ridge, y -36.8 to -29.0: the form's look over level, degrees, median and the lowest: as it stands 30.5 and 14.6; shallower 23.7 and 12.8
+      the lids' own points among them (eyeBlink's row over 1 mm): 53, greatest move 1.39 mm; points with any row of eyeBlink over 0.01 mm: 105, greatest move 2.20 mm; least distance of a moved point from the eyeball's middle: 32.66 mm before, 32.67 after
+      the highest moved point stands at y -12.5; moved points over y -14 (the lid's bag and the lid): 3, greatest move 0.12 mm
+   share 0.50: points moved 171, triangles that hold one 388; greatest move 4.39 mm, median 1.99 mm; at x 62.5 y -27.7
+      under the lower lid, y -22.5 to -12.2: the form's look over level, degrees, median and the lowest: as it stands -26.8 and -45.0; shallower -13.7 and -27.2
+      the cheekbone's ridge, y -36.8 to -29.0: the form's look over level, degrees, median and the lowest: as it stands 30.5 and 14.6; shallower 16.6 and 9.1
+      the lids' own points among them (eyeBlink's row over 1 mm): 53, greatest move 2.78 mm; points with any row of eyeBlink over 0.01 mm: 105, greatest move 4.39 mm; least distance of a moved point from the eyeball's middle: 32.66 mm before, 32.69 after
+      the highest moved point stands at y -12.5; moved points over y -14 (the lid's bag and the lid): 3, greatest move 0.24 mm
+   share 0.75: points moved 171, triangles that hold one 388; greatest move 6.59 mm, median 2.99 mm; at x 62.5 y -27.7
+      under the lower lid, y -22.5 to -12.2: the form's look over level, degrees, median and the lowest: as it stands -26.8 and -45.0; shallower -5.8 and -15.3
+      the cheekbone's ridge, y -36.8 to -29.0: the form's look over level, degrees, median and the lowest: as it stands 30.5 and 14.6; shallower 9.0 and 3.2
+      the lids' own points among them (eyeBlink's row over 1 mm): 53, greatest move 4.18 mm; points with any row of eyeBlink over 0.01 mm: 105, greatest move 6.59 mm; least distance of a moved point from the eyeball's middle: 32.66 mm before, 32.70 after
+      the highest moved point stands at y -12.5; moved points over y -14 (the lid's bag and the lid): 3, greatest move 0.36 mm
+      shapes with a row at a moved point (shape: such points, longest row there mm), 47 of 68 shapes: viseme_SS: 171, 3.97; viseme_I: 171, 3.54; viseme_FF: 171, 2.56; viseme_E: 171, 2.27; noseSneerLeft: 171, 14.95; mouthUpperUpLeft: 171, 7.90; mouthSmileLeft: 171, 6.37; jawOpen: 171, 3.64; eyeSquintLeft: 171, 8.53; cheekSquintLeft: 171, 9.18; cheekPuff: 171, 4.57; browOuterUpLeft: 171, 0.47; browInnerUp: 171, 1.40; viseme_O: 170, 0.85; eyeLookUpLeft: 170, 3.27; viseme_aa: 169, 1.07; mouthPressLeft: 169, 1.82; eyeLookInLeft: 169, 4.09; vince_toothpickBite: 166, 2.71; eyeLookOutLeft: 165, 4.65; eyeLookDownLeft: 163, 5.45; viseme_DD: 161, 1.48; viseme_CH: 160, 2.47; viseme_PP: 158, 1.11; mouthRight: 157, 6.49; viseme_U: 152, 1.57; mouthFunnel: 150, 1.78; viseme_TH: 148, 1.30; mouthPucker: 145, 1.56; mouthDimpleLeft: 141, 3.48; mouthLeft: 139, 5.26; mouthStretchLeft: 138, 1.16; mouthFrownLeft: 138, 1.39; viseme_RR: 131, 0.78; viseme_nn: 127, 0.61; jawForward: 124, 0.71; eyeWideLeft: 115, 1.18; jawRight: 107, 0.60; eyeBlinkLeft: 105, 4.53; jawLeft: 92, 0.48; tongueOut: 79, 0.52; viseme_kk: 70, 0.30; mouthRollUpper: 8, 0.32; eyeLookDownRight: 8, 0.23; eyeLookUpRight: 7, 0.20; eyeLookOutRight: 7, 0.20; eyeLookInRight: 7, 0.20
+   down the eye's own column, every 2 mm, y -8 to -50: z mm: 33.6 35.1 35.2 35.1 34.5 33.4 32.1 30.6 28.9 28.4 29.1 31.0 32.3 33.4 34.3 34.8 35.3 35.7 35.9 36.0 36.0 35.8
+      the stored normal's look over level, degrees: 43 14 1 -9 -21 -32 -35 -39 -33 3 31 30 28 23 18 14 10 6 3 0 -2 -4
+      the normals' picture there (red,green of the texel; 2048 by 2048): 191,115 128,129 103,136 121,129 129,128 120,135 123,128 130,128 88,140 243,98 186,110 130,132 136,127 129,128 130,128 142,130 114,133 123,121 128,120 141,124 123,121 143,123
+-- eyeball_R (his right eye), middle x -52.8 y -2.7 --
+   the trough (depth over 0.5 mm under the chord): 33 of 33 columns hold it; it spans x -72.8 to -40.8, y -43.0 to -11.5 (rest y, the file's mm); about 761 square mm seen from the front; deepest 7.81 mm at x -72.8 y -28.0
+   depth by column, mm (mm from the eye's middle, under 0 to the nose's side: deepest depth at its y; the lid's bag z at its y; the cheek's z at its y):
+      -12.0: 6.25 at y -21.5; bag 31.1 at y -10.0; cheek 39.8 at y -41.0
+       -8.0: 6.47 at y -24.0; bag 31.7 at y -13.5; cheek 37.9 at y -44.0
+       -4.0: 6.77 at y -26.0; bag 32.4 at y -13.5; cheek 36.3 at y -47.5
+       +0.0: 6.26 at y -26.5; bag 32.2 at y -14.0; cheek 34.1 at y -50.0
+       +4.0: 6.45 at y -29.0; bag 31.5 at y -15.0; cheek 31.6 at y -50.0
+       +8.0: 6.74 at y -30.0; bag 30.2 at y -15.0; cheek 28.7 at y -46.0
+      +12.0: 6.83 at y -30.0; bag 28.3 at y -15.0; cheek 25.9 at y -44.0
+      +16.0: 7.12 at y -29.0; bag 25.5 at y -14.5; cheek 23.2 at y -43.5
+      +20.0: 7.81 at y -28.0; bag 22.2 at y -17.0; cheek 20.4 at y -43.0
+   share 0.25: points moved 157, triangles that hold one 356; greatest move 1.75 mm, median 0.81 mm; at x -68.6 y -30.2
+      under the lower lid, y -22.5 to -12.2: the form's look over level, degrees, median and the lowest: as it stands -17.1 and -41.7; shallower -12.1 and -34.6
+      the cheekbone's ridge, y -36.8 to -29.0: the form's look over level, degrees, median and the lowest: as it stands 28.3 and -46.7; shallower 22.2 and -39.3
+      the lids' own points among them (eyeBlink's row over 1 mm): 46, greatest move 1.39 mm; points with any row of eyeBlink over 0.01 mm: 88, greatest move 1.73 mm; least distance of a moved point from the eyeball's middle: 32.78 mm before, 32.83 after
+      the highest moved point stands at y -14.4; moved points over y -14 (the lid's bag and the lid): 0, greatest move 0.00 mm
+   share 0.50: points moved 159, triangles that hold one 364; greatest move 3.51 mm, median 1.61 mm; at x -68.6 y -30.2
+      under the lower lid, y -22.5 to -12.2: the form's look over level, degrees, median and the lowest: as it stands -17.1 and -41.7; shallower -7.6 and -25.9
+      the cheekbone's ridge, y -36.8 to -29.0: the form's look over level, degrees, median and the lowest: as it stands 28.3 and -46.7; shallower 16.2 and -29.8
+      the lids' own points among them (eyeBlink's row over 1 mm): 46, greatest move 2.79 mm; points with any row of eyeBlink over 0.01 mm: 88, greatest move 3.47 mm; least distance of a moved point from the eyeball's middle: 32.78 mm before, 32.87 after
+      the highest moved point stands at y -14.4; moved points over y -14 (the lid's bag and the lid): 0, greatest move 0.00 mm
+   share 0.75: points moved 159, triangles that hold one 364; greatest move 5.26 mm, median 2.42 mm; at x -68.6 y -30.2
+      under the lower lid, y -22.5 to -12.2: the form's look over level, degrees, median and the lowest: as it stands -17.1 and -41.7; shallower -2.8 and -15.9
+      the cheekbone's ridge, y -36.8 to -29.0: the form's look over level, degrees, median and the lowest: as it stands 28.3 and -46.7; shallower 8.6 and -18.2
+      the lids' own points among them (eyeBlink's row over 1 mm): 46, greatest move 4.18 mm; points with any row of eyeBlink over 0.01 mm: 88, greatest move 5.20 mm; least distance of a moved point from the eyeball's middle: 32.78 mm before, 32.92 after
+      the highest moved point stands at y -14.4; moved points over y -14 (the lid's bag and the lid): 0, greatest move 0.00 mm
+      shapes with a row at a moved point (shape: such points, longest row there mm), 48 of 68 shapes: viseme_SS: 159, 3.96; viseme_I: 159, 3.57; viseme_FF: 159, 2.51; viseme_E: 159, 2.29; noseSneerRight: 159, 14.86; mouthUpperUpRight: 159, 7.75; mouthSmileRight: 159, 7.31; jawOpen: 159, 3.57; eyeSquintRight: 159, 9.73; cheekSquintRight: 159, 8.88; cheekPuff: 159, 4.59; browOuterUpRight: 159, 0.49; browInnerUp: 159, 1.21; eyeLookUpRight: 158, 3.25; eyeLookInRight: 158, 4.49; viseme_aa: 157, 1.19; viseme_O: 157, 0.90; eyeLookOutRight: 157, 4.83; eyeLookDownRight: 155, 6.11; mouthPressRight: 154, 1.77; viseme_DD: 147, 1.45; viseme_CH: 147, 2.48; mouthLeft: 144, 6.93; viseme_PP: 143, 1.08; viseme_U: 139, 1.66; viseme_TH: 137, 1.11; mouthFunnel: 137, 1.80; mouthPucker: 133, 1.64; mouthDimpleRight: 130, 3.52; mouthFrownRight: 129, 1.35; mouthRight: 128, 5.21; mouthStretchRight: 127, 1.12; viseme_RR: 122, 0.83; viseme_nn: 121, 0.58; jawForward: 116, 0.69; jawLeft: 106, 0.59; eyeWideRight: 96, 1.00; jawRight: 90, 0.48; eyeBlinkRight: 88, 3.77; tongueOut: 83, 0.32; viseme_kk: 75, 0.25; eyeLookDownLeft: 23, 0.53; eyeLookUpLeft: 22, 0.42; eyeLookOutLeft: 22, 0.42; eyeLookInLeft: 22, 0.42; mouthRollUpper: 15, 0.32; eyeSquintLeft: 6, 0.13; eyeWideLeft: 2, 0.11
+   down the eye's own column, every 2 mm, y -10 to -50: z mm: 30.4 31.8 32.2 31.8 31.1 30.3 29.5 28.4 26.9 26.9 27.4 28.6 30.4 31.5 32.5 33.0 33.4 33.7 33.9 34.0 34.1
+      the stored normal's look over level, degrees: 46 14 1 -16 -19 -22 -26 -33 -27 13 18 34 28 23 18 11 9 6 3 0 -1
+      the normals' picture there (red,green of the texel; 2048 by 2048): 148,139 154,138 137,130 94,123 129,134 128,122 120,119 122,130 80,110 225,164 176,141 107,114 121,124 138,132 124,128 124,124 126,127 132,134 129,135 131,133 127,126
+== rough == 7439 points; the file's own space, mm; the eyeballs' middles: eyeball_L 47.8, -1.3, 4.3; eyeball_R -52.8, -2.7, 1.3
+-- eyeball_L (his left eye), middle x 47.8 y -1.3 --
+   the trough (depth over 0.5 mm under the chord): 33 of 33 columns hold it; it spans x 35.8 to 67.8, y -44.0 to -11.5 (rest y, the file's mm); about 744 square mm seen from the front; deepest 6.88 mm at x 64.8 y -28.5
+   depth by column, mm (mm from the eye's middle, under 0 to the nose's side: deepest depth at its y; the lid's bag z at its y; the cheek's z at its y):
+      -12.0: 5.37 at y -20.5; bag 33.6 at y -10.0; cheek 39.9 at y -40.5
+       -8.0: 5.66 at y -23.0; bag 34.5 at y -11.0; cheek 38.4 at y -42.0
+       -4.0: 6.14 at y -25.5; bag 35.2 at y -12.0; cheek 37.1 at y -44.0
+       +0.0: 6.21 at y -27.5; bag 34.8 at y -14.5; cheek 36.1 at y -47.5
+       +4.0: 6.42 at y -28.5; bag 33.7 at y -12.5; cheek 34.1 at y -47.5
+       +8.0: 6.54 at y -29.5; bag 32.4 at y -17.0; cheek 31.8 at y -47.5
+      +12.0: 6.50 at y -27.5; bag 29.9 at y -18.0; cheek 29.4 at y -47.5
+      +16.0: 6.76 at y -28.5; bag 27.3 at y -18.5; cheek 27.0 at y -47.5
+      +20.0: 6.55 at y -27.5; bag 23.6 at y -18.0; cheek 24.6 at y -47.0
+   share 0.25: points moved 48, triangles that hold one 103; greatest move 1.60 mm, median 0.72 mm; at x 54.2 y -29.4
+      under the lower lid, y -22.5 to -12.2: the form's look over level, degrees, median and the lowest: as it stands -20.3 and -50.0; shallower -14.9 and -41.9
+      the cheekbone's ridge, y -36.8 to -29.0: the form's look over level, degrees, median and the lowest: as it stands 27.5 and -6.6; shallower 21.8 and -5.3
+      the lids' own points among them (eyeBlink's row over 1 mm): 11, greatest move 1.25 mm; points with any row of eyeBlink over 0.01 mm: 23, greatest move 1.57 mm; least distance of a moved point from the eyeball's middle: 32.94 mm before, 32.98 after
+      the highest moved point stands at y -15.4; moved points over y -14 (the lid's bag and the lid): 0, greatest move 0.00 mm
+   share 0.50: points moved 48, triangles that hold one 103; greatest move 3.20 mm, median 1.44 mm; at x 54.2 y -29.4
+      under the lower lid, y -22.5 to -12.2: the form's look over level, degrees, median and the lowest: as it stands -20.3 and -50.0; shallower -9.8 and -31.1
+      the cheekbone's ridge, y -36.8 to -29.0: the form's look over level, degrees, median and the lowest: as it stands 27.5 and -6.6; shallower 15.5 and -4.0
+      the lids' own points among them (eyeBlink's row over 1 mm): 11, greatest move 2.50 mm; points with any row of eyeBlink over 0.01 mm: 23, greatest move 3.13 mm; least distance of a moved point from the eyeball's middle: 32.94 mm before, 33.03 after
+      the highest moved point stands at y -15.4; moved points over y -14 (the lid's bag and the lid): 0, greatest move 0.00 mm
+   share 0.75: points moved 48, triangles that hold one 103; greatest move 4.80 mm, median 2.16 mm; at x 54.2 y -29.4
+      under the lower lid, y -22.5 to -12.2: the form's look over level, degrees, median and the lowest: as it stands -20.3 and -50.0; shallower -3.8 and -17.3
+      the cheekbone's ridge, y -36.8 to -29.0: the form's look over level, degrees, median and the lowest: as it stands 27.5 and -6.6; shallower 8.5 and -2.6
+      the lids' own points among them (eyeBlink's row over 1 mm): 11, greatest move 3.75 mm; points with any row of eyeBlink over 0.01 mm: 23, greatest move 4.70 mm; least distance of a moved point from the eyeball's middle: 32.94 mm before, 33.07 after
+      the highest moved point stands at y -15.4; moved points over y -14 (the lid's bag and the lid): 0, greatest move 0.00 mm
+      shapes with a row at a moved point (shape: such points, longest row there mm), 47 of 68 shapes: viseme_aa: 48, 0.94; viseme_SS: 48, 3.14; viseme_O: 48, 0.67; viseme_I: 48, 2.78; viseme_FF: 48, 2.16; viseme_E: 48, 1.75; viseme_DD: 48, 1.29; viseme_CH: 48, 1.97; noseSneerLeft: 48, 13.84; mouthUpperUpLeft: 48, 6.63; mouthSmileLeft: 48, 5.58; mouthPressLeft: 48, 1.75; jawOpen: 48, 3.06; eyeSquintLeft: 48, 8.75; eyeLookUpLeft: 48, 2.91; eyeLookInLeft: 48, 3.71; cheekSquintLeft: 48, 9.92; cheekPuff: 48, 4.20; browOuterUpLeft: 48, 0.48; browInnerUp: 48, 1.14; viseme_U: 47, 1.03; viseme_PP: 47, 1.04; vince_toothpickBite: 47, 2.26; mouthRight: 46, 5.37; eyeLookOutLeft: 46, 3.76; mouthPucker: 45, 1.04; viseme_TH: 44, 1.07; mouthFunnel: 44, 1.37; mouthDimpleLeft: 44, 2.50; eyeLookDownLeft: 44, 4.89; mouthStretchLeft: 43, 0.99; mouthLeft: 43, 4.68; mouthFrownLeft: 43, 1.02; viseme_RR: 41, 0.52; jawForward: 39, 0.55; viseme_nn: 38, 0.53; jawRight: 38, 0.50; jawLeft: 31, 0.36; viseme_kk: 28, 0.22; tongueOut: 26, 0.37; eyeWideLeft: 25, 0.86; eyeBlinkLeft: 23, 3.26; mouthRollUpper: 6, 0.21; eyeLookDownRight: 2, 0.23; eyeLookUpRight: 1, 0.20; eyeLookOutRight: 1, 0.20; eyeLookInRight: 1, 0.20
+   down the eye's own column, every 2 mm, y -8 to -50: z mm: 33.7 34.6 34.7 34.8 34.2 33.1 32.0 30.5 29.7 29.3 29.7 31.3 32.3 33.4 34.3 35.0 35.5 35.6 35.8 36.0 36.1 35.8
+      the stored normal's look over level, degrees: 53 5 0 -5 -18 -31 -33 -28 -16 -2 21 27 25 23 19 12 7 4 1 -1 -4 -6
+      the normals' picture there (red,green of the texel; 1024 by 1024): 127,122 130,94 139,133 137,144 133,135 134,139 125,134 126,154 128,191 110,30 125,94 130,119 129,115 130,124 129,129 140,129 123,123 126,118 132,111 141,108 133,106 137,110
+-- eyeball_R (his right eye), middle x -52.8 y -2.7 --
+   the trough (depth over 0.5 mm under the chord): 33 of 33 columns hold it; it spans x -72.8 to -40.8, y -46.5 to -8.0 (rest y, the file's mm); about 848 square mm seen from the front; deepest 7.17 mm at x -70.8 y -28.5
+   depth by column, mm (mm from the eye's middle, under 0 to the nose's side: deepest depth at its y; the lid's bag z at its y; the cheek's z at its y):
+      -12.0: 5.78 at y -23.5; bag 30.1 at y -7.0; cheek 39.6 at y -38.5
+       -8.0: 5.87 at y -23.5; bag 30.5 at y -8.5; cheek 37.8 at y -41.0
+       -4.0: 5.53 at y -28.5; bag 31.0 at y -15.0; cheek 36.1 at y -47.0
+       +0.0: 5.33 at y -30.5; bag 31.2 at y -14.5; cheek 33.9 at y -50.0
+       +4.0: 6.02 at y -28.0; bag 31.1 at y -16.0; cheek 31.4 at y -50.0
+       +8.0: 6.79 at y -29.5; bag 29.9 at y -15.0; cheek 28.7 at y -50.0
+      +12.0: 7.16 at y -29.5; bag 28.4 at y -13.5; cheek 25.7 at y -50.0
+      +16.0: 7.07 at y -29.0; bag 25.4 at y -15.0; cheek 22.7 at y -49.5
+      +20.0: 7.17 at y -28.0; bag 21.9 at y -17.0; cheek 19.6 at y -48.0
+   share 0.25: points moved 45, triangles that hold one 101; greatest move 1.76 mm, median 0.59 mm; at x -67.2 y -29.3
+      under the lower lid, y -22.5 to -12.2: the form's look over level, degrees, median and the lowest: as it stands -12.8 and -42.3; shallower -8.7 and -35.0
+      the cheekbone's ridge, y -36.8 to -29.0: the form's look over level, degrees, median and the lowest: as it stands 29.5 and -43.6; shallower 23.5 and -36.3
+      the lids' own points among them (eyeBlink's row over 1 mm): 8, greatest move 0.77 mm; points with any row of eyeBlink over 0.01 mm: 22, greatest move 1.76 mm; least distance of a moved point from the eyeball's middle: 31.29 mm before, 31.49 after
+      the highest moved point stands at y -11.1; moved points over y -14 (the lid's bag and the lid): 1, greatest move 0.21 mm
+   share 0.50: points moved 45, triangles that hold one 101; greatest move 3.52 mm, median 1.19 mm; at x -67.2 y -29.3
+      under the lower lid, y -22.5 to -12.2: the form's look over level, degrees, median and the lowest: as it stands -12.8 and -42.3; shallower -4.0 and -26.1
+      the cheekbone's ridge, y -36.8 to -29.0: the form's look over level, degrees, median and the lowest: as it stands 29.5 and -43.6; shallower 17.5 and -27.3
+      the lids' own points among them (eyeBlink's row over 1 mm): 8, greatest move 1.54 mm; points with any row of eyeBlink over 0.01 mm: 22, greatest move 3.52 mm; least distance of a moved point from the eyeball's middle: 31.29 mm before, 31.68 after
+      the highest moved point stands at y -11.1; moved points over y -14 (the lid's bag and the lid): 1, greatest move 0.41 mm
+   share 0.75: points moved 45, triangles that hold one 101; greatest move 5.28 mm, median 1.78 mm; at x -67.2 y -29.3
+      under the lower lid, y -22.5 to -12.2: the form's look over level, degrees, median and the lowest: as it stands -12.8 and -42.3; shallower -0.7 and -15.5
+      the cheekbone's ridge, y -36.8 to -29.0: the form's look over level, degrees, median and the lowest: as it stands 29.5 and -43.6; shallower 10.3 and -16.6
+      the lids' own points among them (eyeBlink's row over 1 mm): 8, greatest move 2.32 mm; points with any row of eyeBlink over 0.01 mm: 22, greatest move 5.28 mm; least distance of a moved point from the eyeball's middle: 31.29 mm before, 31.87 after
+      the highest moved point stands at y -11.1; moved points over y -14 (the lid's bag and the lid): 1, greatest move 0.62 mm
+      shapes with a row at a moved point (shape: such points, longest row there mm), 47 of 68 shapes: viseme_SS: 45, 2.70; viseme_I: 45, 2.74; viseme_FF: 45, 1.73; viseme_E: 45, 1.63; noseSneerRight: 45, 12.27; mouthUpperUpRight: 45, 5.32; mouthSmileRight: 45, 6.52; jawOpen: 45, 2.71; eyeSquintRight: 45, 9.72; eyeLookUpRight: 45, 3.18; eyeLookOutRight: 45, 4.35; eyeLookInRight: 45, 4.43; eyeLookDownRight: 45, 5.72; cheekSquintRight: 45, 10.08; cheekPuff: 45, 4.23; browInnerUp: 45, 1.15; viseme_aa: 44, 1.06; viseme_O: 44, 0.77; mouthPressRight: 44, 1.55; browOuterUpRight: 44, 0.49; viseme_DD: 43, 1.02; viseme_CH: 43, 1.56; viseme_PP: 42, 0.90; mouthLeft: 42, 4.58; viseme_U: 41, 0.82; viseme_TH: 39, 0.82; mouthStretchRight: 39, 0.76; mouthRight: 39, 3.81; mouthPucker: 39, 0.80; mouthFunnel: 39, 1.10; mouthFrownRight: 39, 0.76; mouthDimpleRight: 39, 1.64; viseme_nn: 38, 0.42; viseme_RR: 38, 0.41; jawForward: 37, 0.41; jawLeft: 35, 0.50; jawRight: 30, 0.30; tongueOut: 27, 0.29; viseme_kk: 26, 0.22; eyeWideRight: 24, 0.72; eyeBlinkRight: 22, 3.04; mouthRollUpper: 7, 0.16; eyeLookDownLeft: 5, 0.40; eyeLookUpLeft: 3, 0.32; eyeLookOutLeft: 3, 0.32; eyeLookInLeft: 3, 0.32; eyeSquintLeft: 1, 0.10
+   down the eye's own column, every 2 mm, y -10 to -50: z mm: 30.5 31.0 31.1 31.1 30.6 30.0 29.3 28.3 27.0 27.1 27.1 28.7 30.4 31.5 32.3 32.6 32.9 33.3 33.6 33.7 33.9
+      the stored normal's look over level, degrees: 40 11 0 -8 -14 -18 -22 -26 -22 6 22 37 26 20 13 12 11 8 5 2 -1
+      the normals' picture there (red,green of the texel; 1024 by 1024): 140,76 139,104 141,134 134,155 128,140 124,135 123,145 132,144 125,178 128,34 130,90 116,154 122,124 126,115 123,126 122,133 134,132 130,129 129,128 130,123 130,123

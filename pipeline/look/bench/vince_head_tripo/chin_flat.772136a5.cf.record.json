@@ -1,0 +1,56 @@
+{
+ "what": "the trial pair of chin_flat.py: rough's his_normal laid flat-ward in the strip of the chin's line, film copied as it is",
+ "commit": "772136a56fb96b6d64916e177adca2b260a696e0",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "columns": [
+  545,
+  590
+ ],
+ "strip": {
+  "coreTexels": 131,
+  "firstRing": 52,
+  "secondRing": 56,
+  "boxUV": [
+   708,
+   731,
+   49,
+   61
+  ],
+  "flatTexel": [
+   128,
+   128,
+   255
+  ]
+ },
+ "leanBeforeAfter": {
+  "coreMedian": [
+   5.16,
+   0.32
+  ],
+  "coreGreatest": [
+   17.75,
+   0.32
+  ]
+ },
+ "rough": {
+  "bytesBeforeAndAfter": [
+   3540812,
+   3540680
+  ],
+  "pictureBytesBeforeAndAfter": [
+   1160454,
+   1160454
+  ],
+  "gitBlobBeforeAndAfter": [
+   "83483fad785a2a51de3b094bd46f2ae5352e6b7e",
+   "e2f1b822353e6d58ddd123fbc1a9830bfeb86101"
+  ],
+  "sha256After": "932b10e2d9824c756653658b7b25fda9ddd76c8d6a6788571223a8965cfd08db"
+ },
+ "film": {
+  "bytes": 9990576,
+  "gitBlob": "c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81",
+  "sameAsBefore": true
+ }
+}

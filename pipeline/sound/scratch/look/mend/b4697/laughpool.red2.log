@@ -1,0 +1,28 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/sound.laughpool.test.ts (3 tests | 1 failed) 3371ms
+     × the pool the game chooses from holds only rows with a file in the list of files; the rows left out have none, by their own name or by a cue's 39ms
+     ✓ asked for a row six times, a man starts only rows that have a file; with the files of all his rows but one taken away he starts that one alone  2634ms
+     ✓ each row of Vince's pool that the script calls a breath reads 5 pitched frames in 100 or fewer on its cut  696ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.laughpool.test.ts > a row of the men's own pool with no sound file is never chosen by the game (the lead's B2749 (2)) > the pool the game chooses from holds only rows with a file in the list of files; the rows left out have none, by their own name or by a cue's
+TypeError: actual value must be number or bigint, received "undefined"
+ ❯ tests/sound.laughpool.test.ts:108:32
+    106|     expect(inTheList("F1.01")).toBeGreaterThan(0);
+    107|     expect(inTheList("F1.05")).toBeGreaterThan(0);
+    108|     expect(inTheList("F1.17")).toBeGreaterThan(0);
+       |                                ^
+    109|     expect(inTheList("F1.02")).toBeGreaterThan(0);
+    110|     // D2.r02 has a file since B3885 (3). It is a cue that names F1.01…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  06:12:57
+   Duration  5.47s (transform 1.45s, setup 0ms, import 1.90s, tests 3.37s, environment 0ms)
+

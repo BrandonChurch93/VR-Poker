@@ -49,8 +49,15 @@
 //     of the three nights, the least room 2.89, 0.10 and 1.46 mm. The 0.10 mm (seed 1987, tick 104,199,
 //     stack.Sal.52) is the mixed clear's guard: where numbers between two clear answers stand in a standing box,
 //     the mix is taken toward the answer with every stack on a way read whole until no point is in a box.
-//     NOT in these rows: the stacks he has won, which stand in his place under another man's id and which the clear
-//     does not read (printed below with no bar; a row and a mend of their own, the lead's B3077 (2)).
+//     NOT in these rows: the stacks he has won, which stand in his place under another man's id (a row and a mend
+//     of their own, the lead's B3077 (2)). THEIR MEND (the lead's B3169 (3), B3288 (3); Dec 8, 2026): the clear
+//     reads a stack standing in his stacks' place whatever its id, and a stack on a way to or from his place, at
+//     the WORLD's place (sip.ts, man.ts). MEASURED with it on seeds 2, 1987 and 3: a point inside a won stack as
+//     the table DRAWS it on 0, 0 and 1 tick, the deepest 0.99 mm (seed 3, stack.You.13, tick 23,243), none over
+//     the 2 mm bar (before: 4, 120 and 182 ticks, 0, 52 and 132 over 2 mm, 2.99 mm at the most), so the two
+//     marks of seeds 1987 and 3 are struck; his own stacks' least room 5.93, 2.77 and 3.43 mm. A mend that read
+//     the DRAWN place (two scratch builds) read 0 ticks inside but moved his hold and elbow over 5 mm on off-step
+//     ticks, and is not taken.
 // (A2) HIS RIGHT ELBOW (the lead's B3098 (5), Dec 7, 2026: "the elbow's 11.03 mm a tick gets a row of its own: a
 //     reading, NOT MET by name, no bar made up"). The joint his right forearm turns about (`forearm_R`), in the
 //     room, against the tick before, on the off-step ticks. On the money's ticks (told as his hold's are) the mend
@@ -62,6 +69,24 @@
 //     53,055, 89,971 and 75,418): a row beside it, at pass as it stands.
 //     The box rows read his arm again on a tick his elbow moved with his hold standing (they did not before this
 //     commit; MEASURED the same with it: a point inside on 0 ticks, least room 2.89, 0.10 and 1.46 mm).
+//     WHAT THE ROW ASKS NOW (the lead's B4541, Dec 8, 2026: "The three rows ... become one plain row per seed
+//     that reads what you measured: on a money off-step tick his right elbow moves over 0.01 mm only on a tick
+//     where his right hold moves, and no further than his hold on that tick. The 5 mm rows of the hold and of
+//     the elbow stay beside it untouched."). The reading above stands as it was read and is asked no longer: a
+//     standstill of his elbow at 0.01 mm on the money's ticks was NEVER SET AS A BAR (B3098 (5): "a reading,
+//     NOT MET by name, no bar made up") and is not asked while B2905 (A) lets his hold move on those ticks.
+//     MEASURED Dec 8 (the run's log closed 8:40 PM MT), on 3cad4a32 by a scratch copy of this file (seeds 2, 1987, 3): his
+//     elbow moves over 0.01 mm on 134, 893 and 529 of the money's off-step ticks; his hold stands (0.01 mm) on 0,
+//     0 and 0 of them; his elbow goes further than his hold on 0, 0 and 0; the elbow's largest 0.89, 2.47 and
+//     1.31 mm. The three marks (expected fail) come off with this row. SEEN RED by a scratch change of man.ts,
+//     never committed, that turns his right upper arm about the line from his shoulder to his hold on every tick
+//     a stack or his roll is on a way (the elbow moves, the hold does not): seed 2's row fell on a value, 801
+//     ticks with his hold standing (the first: elbow 2.309 mm, hold 0.000 mm at tick 3570) and 134 further than it.
+//     THE ELBOW'S OWN BAR (the lead's B3224 (2), Dec 7, 2026): "on the money's ticks the elbow moves no more than
+//     5 mm in a tick, the hold's own bar, since a jump of 12 mm at the elbow in one tick shows at the seat as a
+//     jerk of the sleeve. A trial bar: a row red first on your tip (red at 5.70, 11.03, 12.56 mm), named NOT MET
+//     until a mend passes it." By parts (MEASURED 9:39 PM MT, one tick a seed): the move is the clear's swivel
+//     (held at the tick before's it leaves 0.01, 0.33 and 0.81 mm); the lift 0 to 0.5 mm of it.
 //     THE STACKS HE HAS WON (the lead's B3077 (2), B3123): a stack won from another man keeps that man's id and
 //     stands in his stacks' place; the clear reads `stack.Sal.*` alone. The row reads them where the table DRAWS
 //     them (`drawnOnMove`, his hand's steps registered as on the page), not where the world has them: a stack on
@@ -75,7 +100,9 @@
 //     1,633 and 577 ticks with one): a point inside on 0 ticks; a reading, printed, no row.
 // (C) THE TALK ROWS. His left hold over 0.01 mm on an off-step tick that stands (0.01 mm) when the tick is drawn
 //     again with the world's talk as it stood the tick before is the talk's: the step's face of B2350 (4) is read
-//     from this tick's world, not from his last step's. Seed 1987, tick 110,119, 0.023 mm, in a sip: NOT MET.
+//     from this tick's world, not from his last step's. Seed 1987, tick 110,119, 0.023 mm, in a sip: it was
+//     NOT MET until the talk as it stood on his step was told again to that face (built/steptalk.ts; the mark
+//     taken off by the lead's word, B4394 (b), Dec 8, 2026). What that telling does not tell is said there.
 // NOT what it reads: his head's turn, his eyes and his face's shapes (they are eased); Vince and Donnie; the table.
 //
 // MEASURED before the mend (the probe of 2:31 to 2:43 PM MT, Dec 7, on the scratch merge a684281f2, seed 2, the
@@ -106,8 +133,8 @@ const K = config.clock.tickHz / config.clock.puppetStepHz;
 /** Seed, the least off-step ticks the night must give, the rows' limit in ms (seed 2's was set with the row; never lengthened), the talk row is NOT MET, the won stacks' row is NOT MET. */
 const NIGHTS = [
   [2, 40_000, 300_000, false, false],
-  [1987, 70_000, 480_000, true, true],
-  [3, 60_000, 480_000, false, true],
+  [1987, 70_000, 480_000, false, false],
+  [3, 60_000, 480_000, false, false],
 ] as const;
 
 interface HoldRead { over: number; over5: number; mid: number; most: number; where: string; first: string[] }
@@ -131,13 +158,20 @@ interface NightRead {
   landing: { stacks: number; over0: number; overBar: number; deepest: number; where: string };
   /** His right elbow (the joint `forearm_R` turns about) on the off-step ticks: the money's, and every other. */
   elbow: { money: ElbowRead; other: ElbowRead };
+  /** His right elbow's move on his body's whole-step ticks (the lead's B3246 (1)): a print, no bar. */
+  elbowStep: { money: StepRead; other: StepRead };
   inPlaceBox: { stacks: number; over0: number; overBar: number; deepest: number; where: string; first: string[]; closest: number; closestWhere: string };
   /** The same against every stack under another man's id DRAWN standing in his stacks' place (the table's `drawnOnMove`, his hand's steps registered as on the page). */
   drawnWon: { stacks: number; over0: number; overBar: number; deepest: number; where: string; first: string[]; closest: number; closestWhere: string; byAction: Map<string, number> };
   /** The same against a stack of HIS drawn standing where the world does not have it standing (it is drawn late or early): a reading. */
   drawnOwn: { ticks: number; over0: number; overBar: number; deepest: number; where: string };
 }
-interface ElbowRead { ticks: number; over: number; over1: number; over5: number; most: number; where: string; first: string[] }
+interface StepRead { ticks: number; over5: number; most: number; where: string }
+interface ElbowRead {
+  ticks: number; over: number; over1: number; over5: number; most: number; where: string; first: string[];
+  /** B4541: of `over`, the ticks his right hold stood on (0.01 mm), and those it moved on and his elbow went further than it. */
+  alone: number; further: number; apart: string[];
+}
 interface Standing { id: string; where?: string; p: readonly number[]; q: readonly number[] }
 
 /** One night read once for all its rows (the rows of a seed share it; each row run alone reads it within its own limit). */
@@ -167,9 +201,9 @@ const readNight = async (seed: number): Promise<NightRead> => {
   const elbow = man.root.getObjectByName("forearm_R");
   expect(elbow, "his right forearm's bone").toBeTruthy();
   const wasE = new THREE.Vector3(), atE = new THREE.Vector3();
-  const blankElbow = (): ElbowRead => ({ ticks: 0, over: 0, over1: 0, over5: 0, most: 0, where: "", first: [] });
+  const blankElbow = (): ElbowRead => ({ ticks: 0, over: 0, over1: 0, over5: 0, most: 0, where: "", first: [], alone: 0, further: 0, apart: [] });
   const blank = (): HoldRead => ({ over: 0, over5: 0, mid: 0, most: 0, where: "", first: [] });
-  const out: NightRead = { ticks: 0, off: 0, left: blank(), right: blank(), byTop: [], bySet: [], money: [], byTalk: [], inBox: { points: 0, ticks: 0, over0: 0, overBar: 0, deepest: 0, where: "", byAction: new Map(), first: [], closest: Infinity, closestWhere: "" }, inPlaceBox: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "", first: [], closest: Infinity, closestWhere: "" }, landing: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "" }, drawnWon: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "", first: [], closest: Infinity, closestWhere: "", byAction: new Map() }, drawnOwn: { ticks: 0, over0: 0, overBar: 0, deepest: 0, where: "" }, elbow: { money: blankElbow(), other: blankElbow() } };
+  const out: NightRead = { ticks: 0, off: 0, left: blank(), right: blank(), byTop: [], bySet: [], money: [], byTalk: [], inBox: { points: 0, ticks: 0, over0: 0, overBar: 0, deepest: 0, where: "", byAction: new Map(), first: [], closest: Infinity, closestWhere: "" }, inPlaceBox: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "", first: [], closest: Infinity, closestWhere: "" }, landing: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "" }, drawnWon: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "", first: [], closest: Infinity, closestWhere: "", byAction: new Map() }, drawnOwn: { ticks: 0, over0: 0, overBar: 0, deepest: 0, where: "" }, elbow: { money: blankElbow(), other: blankElbow() }, elbowStep: { money: { ticks: 0, over5: 0, most: 0, where: "" }, other: { ticks: 0, over5: 0, most: 0, where: "" } } };
   // THE SECOND HALF OF THE MONEY ROWS (the lead's B2905 (A), B2926 (2)): every point of the drawn skin that his right
   // forearm, cuff or hand carries (a weight over 0.01 on one of the 17 bones of B1344 (3), as tests/scene.sal.sip-glass
   // picks them), against the box of every stack of his standing on the table (`where` "table"; the stack kind's own
@@ -287,10 +321,11 @@ const readNight = async (seed: number): Promise<NightRead> => {
     if (r.first.length < 8) r.first.push(said);
   };
   // What the clear reads of the table (sip.ts, clearRightStandingProps): his roll and his stacks standing on it.
+  const clearReads = (t: { id: string; kind: string; p: readonly number[] }): boolean => t.id === "roll.Sal.0" || t.id.startsWith("stack.Sal.") || (t.kind === "stack" && inHisPlace({ id: t.id, p: t.p, q: [] }));
   const standing = (): Map<string, Standing> => {
     const m = new Map<string, Standing>();
     for (const t of world.things.list) {
-      if (!t || t.where !== "table" || (t.id !== "roll.Sal.0" && !t.id.startsWith("stack.Sal."))) continue;
+      if (!t || t.where !== "table" || !clearReads(t)) continue;
       m.set(t.id, { id: t.id, where: t.where, p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]] });
     }
     return m;
@@ -314,7 +349,7 @@ const readNight = async (seed: number): Promise<NightRead> => {
   const all = (): Map<string, Standing> => {
     const m = new Map<string, Standing>();
     for (const t of world.things.list) {
-      if (!t || (t.id !== "roll.Sal.0" && !t.id.startsWith("stack.Sal."))) continue;
+      if (!t || (!clearReads(t) && !wasAll.has(t.id))) continue;
       m.set(t.id, { id: t.id, where: t.where, p: [t.p[0], t.p[1], t.p[2]], q: [] });
     }
     return m;
@@ -335,7 +370,7 @@ const readNight = async (seed: number): Promise<NightRead> => {
     const top = moneyTopWithWay(moneyTopInSalsPlace(world), way, config.seat.tableHeightM);
     const topMm = (top - topWas) * 1000;
     // The clear's part of the way: a stack of his or his roll on it, on this tick or the one before.
-    const clearWay = way.filter((m) => m.id === "roll.Sal.0" || m.id.startsWith("stack.Sal.")).length;
+    const clearWay = way.filter((m) => m.id === "roll.Sal.0" || m.kind === "stack").length;
     const set = standing();
     const allNow = all();
     man.drawAt(world, world.tick);
@@ -356,6 +391,16 @@ const readNight = async (seed: number): Promise<NightRead> => {
     });
     drawnOnMoveWas = drawn.onMove;
     drawnSetWas = drawn.set;
+    if (has && !offStep) {
+      // His body's whole-step ticks (B3246 (1)): his elbow's move, the money's ticks told as on the off-step ones.
+      const w = topMm !== 0 || clears ? out.elbowStep.money : out.elbowStep.other;
+      w.ticks++;
+      if (elbowMm > MONEY_MOST_MM) w.over5++;
+      if (elbowMm > w.most) {
+        w.most = elbowMm;
+        w.where = `${where}, his hold ${(at.distanceTo(wasR) * 1000).toFixed(2)} mm on it`;
+      }
+    }
     if (has && offStep) {
       // His right elbow: the money's ticks (as his hold's are told: the top or the clear's set changed, or a stack
       // of his is on a way) and every other off-step tick.
@@ -363,9 +408,14 @@ const readNight = async (seed: number): Promise<NightRead> => {
       e.ticks++;
       if (elbowMm > HOLD_MOST_MM) {
         e.over++;
-        if (elbowMm > 5) e.over5++;
+        if (elbowMm > MONEY_MOST_MM) e.over5++;
         else if (elbowMm >= 1) e.over1++;
         if (e.first.length < 6) e.first.push(`${elbowMm.toFixed(2)} mm at ${where}`);
+        // B4541: his hold on the same tick. Standing: the elbow moved alone. Moving: the elbow no further than it.
+        const holdMm = at.distanceTo(wasR) * 1000;
+        if (holdMm <= HOLD_MOST_MM) e.alone++;
+        else if (elbowMm > holdMm) e.further++;
+        if ((holdMm <= HOLD_MOST_MM || elbowMm > holdMm) && e.apart.length < 6) e.apart.push(`elbow ${elbowMm.toFixed(3)} mm, hold ${holdMm.toFixed(3)} mm at ${where}`);
       }
       if (elbowMm > e.most) {
         e.most = elbowMm;
@@ -543,12 +593,15 @@ const readNight = async (seed: number): Promise<NightRead> => {
   console.log(`BODY WHOLESTEP seed ${seed}, his right hold on the ticks the clear's set of his standing things changes with the top unchanged (the money rows'): ${out.bySet.length}${out.bySet.length ? `: ${out.bySet.join(" | ")}` : ""}`);
   console.log(`BODY WHOLESTEP seed ${seed}, his left hold on the ticks it stands with the talk of the tick before (the talk rows'): ${out.byTalk.length}${out.byTalk.length ? `: ${out.byTalk.join(" | ")}` : ""}`);
   console.log(`BODY WHOLESTEP seed ${seed}, the points of his right forearm, cuff and hand inside a standing stack's box of his: ${out.inBox.points} points, ${out.inBox.ticks} ticks read; the least room between a point and a box ${out.inBox.closestWhere || "none within 30 mm"}; a point inside on ${out.inBox.over0}; deeper than ${BOX_MOST_MM} mm on ${out.inBox.overBar}; the deepest ${out.inBox.deepest.toFixed(2)} mm${out.inBox.where ? ` (${out.inBox.where})` : ""}${out.inBox.overBar ? `; by his action: ${[...out.inBox.byAction].map(([a, v]) => `"${a}" ${v.ticks} ticks, the deepest ${v.where}`).join(" | ")}; the first: ${out.inBox.first.join(" | ")}` : ""}`);
-  console.log(`BODY WHOLESTEP seed ${seed}, the same points inside the box of a stack standing in his stacks' place under another man's id (the clear reads stack.Sal.* alone): ${out.inPlaceBox.stacks} such stacks at the most at once; the least room ${out.inPlaceBox.closestWhere || "none within 30 mm"}; a point inside on ${out.inPlaceBox.over0} ticks; deeper than ${BOX_MOST_MM} mm on ${out.inPlaceBox.overBar}; the deepest ${out.inPlaceBox.deepest.toFixed(2)} mm${out.inPlaceBox.where ? ` (${out.inPlaceBox.where})` : ""}${out.inPlaceBox.first.length ? `; the first: ${out.inPlaceBox.first.join(" | ")}` : ""}`);
+  console.log(`BODY WHOLESTEP seed ${seed}, the same points inside the box of a stack standing in his stacks' place under another man's id (the clear reads them where the world has them, B3169 (3)): ${out.inPlaceBox.stacks} such stacks at the most at once; the least room ${out.inPlaceBox.closestWhere || "none within 30 mm"}; a point inside on ${out.inPlaceBox.over0} ticks; deeper than ${BOX_MOST_MM} mm on ${out.inPlaceBox.overBar}; the deepest ${out.inPlaceBox.deepest.toFixed(2)} mm${out.inPlaceBox.where ? ` (${out.inPlaceBox.where})` : ""}${out.inPlaceBox.first.length ? `; the first: ${out.inPlaceBox.first.join(" | ")}` : ""}`);
   console.log(`BODY WHOLESTEP seed ${seed}, the same points inside the box of a stack under another man's id DRAWN standing in his stacks' place (the table's drawnOnMove, his hand's steps registered): ${out.drawnWon.stacks} such stacks at the most at once; the least room ${out.drawnWon.closestWhere || "none within 30 mm"}; a point inside on ${out.drawnWon.over0} ticks; deeper than ${BOX_MOST_MM} mm on ${out.drawnWon.overBar}${out.drawnWon.overBar ? ` (by his action: ${[...out.drawnWon.byAction].map(([a, n]) => `"${a}" ${n}`).join(", ")})` : ""}; the deepest ${out.drawnWon.deepest.toFixed(2)} mm${out.drawnWon.where ? ` (${out.drawnWon.where})` : ""}${out.drawnWon.first.length ? `; the first: ${out.drawnWon.first.join(" | ")}` : ""}`);
   console.log(`BODY WHOLESTEP seed ${seed}, the same points inside the box of a stack of his DRAWN standing where the world does not have it standing (a reading; no row): ${out.drawnOwn.ticks} ticks with such a stack; a point inside on ${out.drawnOwn.over0}; deeper than ${BOX_MOST_MM} mm on ${out.drawnOwn.overBar}; the deepest ${out.drawnOwn.deepest.toFixed(2)} mm${out.drawnOwn.where ? ` (${out.drawnOwn.where})` : ""}`);
   console.log(`BODY WHOLESTEP seed ${seed}, the same points inside the box of a stack of his on the last tick of its way, at the place it will stand: ${out.landing.stacks} such stacks; a point inside on ${out.landing.over0} ticks; deeper than ${BOX_MOST_MM} mm on ${out.landing.overBar}; the deepest ${out.landing.deepest.toFixed(2)} mm${out.landing.where ? ` (${out.landing.where})` : ""}`);
+  for (const [which, w] of [["the money's", out.elbowStep.money], ["every other", out.elbowStep.other]] as const) {
+    console.log(`BODY WHOLESTEP seed ${seed}, his right elbow on ${which} WHOLE-STEP ticks (a print, no bar; B3246 (1)): ${w.ticks} ticks; over ${MONEY_MOST_MM} mm on ${w.over5}; the largest ${w.most.toFixed(2)} mm${w.where ? ` at ${w.where}` : ""}`);
+  }
   for (const [which, e] of [["the money's", out.elbow.money], ["every other", out.elbow.other]] as const) {
-    console.log(`BODY WHOLESTEP seed ${seed}, his right elbow on ${which} off-step ticks: ${e.ticks} ticks; moved over ${HOLD_MOST_MM} mm on ${e.over} (over 5 mm ${e.over5}, 1 to 5 mm ${e.over1}); the largest ${e.most.toFixed(2)} mm${e.where ? ` at ${e.where}` : ""}${e.first.length ? `; the first: ${e.first.join(" | ")}` : ""}`);
+    console.log(`BODY WHOLESTEP seed ${seed}, his right elbow on ${which} off-step ticks: ${e.ticks} ticks; moved over ${HOLD_MOST_MM} mm on ${e.over} (over 5 mm ${e.over5}, 1 to 5 mm ${e.over1}), his right hold standing (${HOLD_MOST_MM} mm) on ${e.alone} of those and moving less than his elbow on ${e.further}; the largest ${e.most.toFixed(2)} mm${e.where ? ` at ${e.where}` : ""}${e.first.length ? `; the first: ${e.first.join(" | ")}` : ""}`);
   }
   return out;
 };
@@ -648,13 +701,26 @@ describe("Sal's body between its whole steps, his face drawn smooth (B2864)", ()
       limit,
     );
 
-    it.fails(
-      `night.first seed ${seed}: his right elbow goes no further than ${HOLD_MOST_MM} mm on an off-step tick that is the money's: NOT MET (B3098 (5)): a reading; the clear swivels his elbow by a stack's share on every tick of its way; no bar is set for it yet`,
+    it(
+      `night.first seed ${seed}: on an off-step tick that is the money's his right elbow moves over ${HOLD_MOST_MM} mm only on a tick where his right hold moves, and no further than his hold on that tick (the lead's B4541, after B3098 (5))`,
       async () => {
         const n = await nightOf(seed);
         const e = n.elbow.money;
         expect(e.ticks, "the money's off-step ticks read").toBeGreaterThan(0);
-        expect(e.over, `the money's off-step ticks his right elbow moved over ${HOLD_MOST_MM} mm on (over 5 mm ${e.over5}); the largest: ${e.most.toFixed(2)} mm at ${e.where}`).toBe(0);
+        expect(e.over, `the money's off-step ticks his right elbow moved over ${HOLD_MOST_MM} mm on: the row read some`).toBeGreaterThan(0);
+        expect(e.alone, `the money's off-step ticks his right elbow moved over ${HOLD_MOST_MM} mm on with his right hold standing; the first: ${e.apart.join(" | ")}`).toBe(0);
+        expect(e.further, `the money's off-step ticks his right elbow moved further than his right hold on; the first: ${e.apart.join(" | ")}`).toBe(0);
+      },
+      limit,
+    );
+
+    it(
+      `night.first seed ${seed}: his right elbow's move in one off-step tick that is the money's is no larger than ${MONEY_MOST_MM} mm (the lead's B3224 (2): the hold's own bar; a trial bar)`,
+      async () => {
+        const n = await nightOf(seed);
+        const e = n.elbow.money;
+        expect(e.ticks, "the money's off-step ticks read").toBeGreaterThan(0);
+        expect(e.over5, `the money's off-step ticks his right elbow moved over ${MONEY_MOST_MM} mm on; the largest: ${e.most.toFixed(2)} mm at ${e.where}`).toBe(0);
       },
       limit,
     );

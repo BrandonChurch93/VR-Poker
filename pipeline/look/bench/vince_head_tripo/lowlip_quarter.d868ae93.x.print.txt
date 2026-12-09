@@ -1,0 +1,138 @@
+rough's lower lip against film's at the left quarter of the laugh's opening, pair x, by the files' points (the opening's form row, lead's B4122 (2): outline 0.85 on film, 0.77 on rough, the copy 0.91; "rough's lowest row 4 px over film's at the left quarter", 5451c9f2). A print: no still drawn, no head file written.
+TOOL: pipeline/heads/vince/tripo/scratch/lowlip_quarter_print.py at the clean commit d868ae9362edd0acb702bb6d2417d1caafe9959f of agent/head-vince (zero +changes), run from pipeline/heads/vince/tripo as: python3 -B scratch/lowlip_quarter_print.py /dev/shm/vh/pairs/x /dev/shm/vh/pw/t/laugh.film.json "0,1.25,0.898,-0.827,1.26,0,13.3" pipeline/look/bench/vince_head_tripo/opening_form_row.f6613f47.x.onf4a01da7.record.json. headMirrored false.
+PAIR: film c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81 (9,990,576 B), rough 83483fad785a2a51de3b094bd46f2ae5352e6b7e (3,540,812 B), as placed at be506651.
+THE HEAD'S PLACE AND THE EYE: a dump of page_weights.mjs made earlier on this machine (not in git; its "world" is printed in full below, tick 1,260 of line C6.21); STATED by that dump. The weights are the faces' own laugh of the merge 6ec74b97, not the dump's.
+
+THE CHECK OF THIS PRINT AGAINST THE ROW'S DRAWN STILL (MEASURED): in the still's own columns where the row read each tier, this print's top and lowest rows stand within 2.0 px of the still's (film: quarter top -0.5, lowest -2.0, middle +0.6 and -0.5; rough: +0.2, -1.0, +0.3, +0.2). Left quarter over middle here: film 0.856 (the row 0.849), rough 0.786 (the row 0.773).
+
+WHAT IT READS, in short (MEASURED, from the still's eye unless said):
+1. At the row's left quarter rough's lower lip's upper edge stands 5.95 px over film's (2.08 mm from straight ahead) and rough's upper lip's lower edge 1.65 px over film's (0.03 mm); the outline is 4.30 px shorter on rough there. At the row's middle: lowest +2.65 px, top +3.70 px, the outline 1.20 px taller on rough.
+2. Rough's lower edge there is ONE triangle's side in all 150 of the quarter's columns: the triangle of points 1782, 1781, 1756. Its side from point 1756 to point 1782 is 19.30 mm long in the file (42.4 px of x in the still) and straight; along it rough's edge stands over film's by a median 4.10 px, at the most 6.55 px at 0.82 of the way from 1756, and by more than 3 px in 339 of its 424 columns (from straight ahead: median 1.33 mm, at the most 2.23 mm).
+3. The side's own ends do not stand over film's: point 1756 is 2.06 px under film's point nearest it at rest (0.76 mm), point 1781 1.95 px over (0.63 mm), point 1782 3.42 px under (1.22 mm); their rows by shape are film's within 0.8 mm (jawOpen -16.89 against -17.67 at 1781). So the 6 px is film's lip sagging under a straight side of rough, not a row of a shape that differs.
+4. The upper edge at the quarter is held by five triangles; of their points 1727, 75, 1729 and 1722 stand 5.7 to 10.9 px over film's points nearest them, and there mouthSmileRight's row lifts rough more than film (point 1729: +6.88 mm against +2.79; 1727: +3.23 against +1.25; 75: +0.37 against -0.90). The edge itself is 1.65 px over film's at the quarter.
+5. Toward the picture's left corner rough's opening is taller than film's: at the first and second tenth of the opening's own width 39.1 against 27.3 px and 51.5 against 42.8 px (top +8.9 and +6.2 px); at the third and fourth tenth shorter, 60.3 against 64.1 and 70.2 against 77.0 px (lowest +4.6 and +7.3 px); at the seventh tenth lowest +6.8 px.
+MEASURED once in a scratch run, not by this tool: point 1780 of rough is a point of the lower line behind the lips, in the laugh at (-29.1, -120.6, 39.4) mm; it is not one of the showing points that hold the edge (1756, 1781, 1782).
+UNKNOWN: how many of film's points stand along that side (not counted here); what a reader sees of 4 to 6 px at the seat's eye.
+NOT DONE here: no mend. The row's bar is 1.2 and the copy's outline 0.912; a rough that follows film's edge would read about film's 0.856, so the opening's form row stays NOT MET by name on both tiers whatever is done here. What a mend could be is for the lead: one new point on rough on the side of 1756 and 1782 (the two triangles on that side cut in two), standing where film's edge stands and carrying film's rows there: rough would go from 7,439 to 7,440 points (the bar 8,000) and its bytes change; the pins of rough are written anew.
+
+THE TOOL'S PRINT IN FULL:
+the faces' own laugh: {"mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "mouthStretchLeft": 0.45, "mouthStretchRight": 0.45, "eyeSquintLeft": 0.5700000000000001, "eyeSquintRight": 0.5700000000000001, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "browInnerUp": 0.9, "noseSneerLeft": 0.11, "noseSneerRight": 0.11, "jawOpen": 0.36, "mouthLowerDownLeft": 0.2, "mouthLowerDownRight": 0.2, "mouthUpperUpLeft": 0.14, "mouthUpperUpRight": 0.14}
+the head's place (the dump's "world", read from the page by page_weights.mjs; tick 1260, line C6.21): [0.665373, 0.029865, -0.745913, 0, 0.010752, 0.998712, 0.049578, 0, 0.746433, -0.041008, 0.664195, 0, -0.799019, 1.322833, 0.092054, 1]
+cells of 0.10 mm or px; the form row's record: opening_form_row.f6613f47.x.onf4a01da7.record.json (commit f6613f476bfe1a23838d92daaa6811d3e5212b5e, zero +changes)
+
+==== FROM THE STILL'S EYE (0,1.25,0.898,-0.827,1.26,0,13.3; the head's place of the dump laugh.film.json), in px of 1280 by 720 (rows are written with a minus so that + is up) ====
+
+film: the opening: 351.4 px wide (x 350.2 to 701.5), 19309.3 px2; tallest 77.70 px at 0.403 of the width
+  the row's left quarter (x 447.1 to 462.0, 0.276 to 0.318 of the opening's width): top -466.50, lowest -529.95, height 63.45 px; the row's drawn still there: top -466.0, lowest -528.0, height 62.0 px (this print less the still: top -0.5, lowest -2.0)
+  the row's middle (x 510.1 to 524.0, 0.455 to 0.495 of the opening's width): top -473.40, lowest -547.50, height 74.10 px; the row's drawn still there: top -474.0, lowest -547.0, height 73.0 px (this print less the still: top +0.6, lowest -0.5)
+  left quarter over middle 0.856
+  at each tenth of the width, top / lowest / height px (up is +): -452.0 / -479.3 / 27.3; -462.2 / -505.0 / 42.8; -466.5 / -530.6 / 64.1; -470.2 / -547.2 / 77.0; -473.7 / -546.7 / 73.0; -472.9 / -546.1 / 73.2; -466.9 / -541.3 / 74.4; -458.9 / -519.3 / 60.4; -443.5 / -483.4 / 39.9
+
+rough: the opening: 353.8 px wide (x 351.7 to 705.4), 19692.2 px2; tallest 76.30 px at 0.511 of the width
+  the row's left quarter (x 446.0 to 460.9, 0.266 to 0.309 of the opening's width): top -464.85, lowest -524.00, height 59.15 px; the row's drawn still there: top -465.0, lowest -523.0, height 58.0 px (this print less the still: top +0.2, lowest -1.0)
+  the row's middle (x 508.0 to 522.9, 0.442 to 0.484 of the opening's width): top -469.70, lowest -544.85, height 75.30 px; the row's drawn still there: top -470.0, lowest -545.0, height 75.0 px (this print less the still: top +0.3, lowest +0.2)
+  left quarter over middle 0.786
+  at each tenth of the width, top / lowest / height px (up is +): -443.1 / -482.2 / 39.1; -455.9 / -507.4 / 51.5; -465.7 / -526.0 / 60.3; -469.7 / -539.9 / 70.2; -468.5 / -544.3 / 75.8; -471.7 / -544.5 / 72.9; -465.6 / -534.5 / 68.9; -454.7 / -515.4 / 60.7; -438.2 / -482.2 / 43.9
+
+rough against film (rough less film, px; + is up), each tier where the row read it:
+  the left quarter: top +1.65, lowest +5.95, height -4.30
+  the middle: top +3.70, lowest +2.65, height +1.20
+  at each tenth of each tier's own opening, top / lowest / height: +8.9 / -2.9 / +11.8; +6.2 / -2.5 / +8.7; +0.8 / +4.6 / -3.8; +0.5 / +7.3 / -6.8; +5.2 / +2.4 / +2.8; +1.2 / +1.6 / -0.4; +1.3 / +6.8 / -5.5; +4.2 / +3.9 / +0.3; +5.3 / +1.2 / +4.1
+  the width: film 351.4, rough 353.8 px
+
+rough, the lower lip's upper edge at the row's left quarter (-524.00 px): the triangles that stand at the edge in its 150 columns, and their points:
+  triangle of points 1782, 1781, 1756: at the edge in 150 of the 150 columns
+  along the side of points 1756 and 1782 (42.4 px of x, 48.9 px long; in the file 19.30 mm long): rough's lower edge less film's: median +4.10, greatest +6.55 px at x 464.2 (0.82 of the side's way from point 1756), least +0.44; columns where rough's edge stands over film's by more than 3 px: 339 of 424
+  point 1782: -12.90 px from the edge; in the laugh (-25.3, -124.1, 43.4) mm; at rest (-17.3, -109.2, 59.4); from rest -14.95 up, -16.07 forward, -8.02 to the picture's right
+    film's point nearest it at rest: 5951, 1.54 mm off; in the laugh (-27.3, -122.9, 42.7); from rest -14.65 up, -15.85 forward, -9.22 right; rough less film in the laugh -1.22 mm up, +0.72 forward; -3.42 px up in the still
+    by shape, mm up: mouthSmileLeft +1.18 (film +1.48); mouthSmileRight +3.14 (film +3.65); mouthStretchRight -0.21 (film -0.25); jawOpen -17.04 (film -17.67); mouthLowerDownLeft -0.57 (film -0.53); mouthLowerDownRight -1.60 (film -1.52)
+  point 1781: -7.53 px from the edge; in the laugh (-26.2, -122.3, 42.3) mm; at rest (-17.6, -108.1, 58.7); from rest -14.20 up, -16.37 forward, -8.65 to the picture's right
+    film's point nearest it at rest: 5951, 0.59 mm off; in the laugh (-27.3, -122.9, 42.7); from rest -14.65 up, -15.85 forward, -9.22 right; rough less film in the laugh +0.63 mm up, -0.34 forward; +1.95 px up in the still
+    by shape, mm up: mouthSmileLeft +1.42 (film +1.48); mouthSmileRight +3.46 (film +3.65); mouthStretchRight -0.25 (film -0.25); jawOpen -16.89 (film -17.67); mouthLowerDownLeft -0.55 (film -0.53); mouthLowerDownRight -1.56 (film -1.52)
+  point 1756: +11.50 px from the edge; in the laugh (-39.8, -115.8, 33.7) mm; at rest (-28.3, -107.4, 53.0); from rest -8.36 up, -19.35 forward, -11.44 to the picture's right
+    film's point nearest it at rest: 5858, 0.73 mm off; in the laugh (-40.9, -115.0, 33.5); from rest -7.55 up, -19.11 forward, -11.98 right; rough less film in the laugh -0.76 mm up, +0.17 forward; -2.06 px up in the still
+    by shape, mm up: mouthSmileLeft +1.41 (film +1.38); mouthSmileRight +7.56 (film +7.90); mouthStretchRight -0.42 (film -0.40); noseSneerRight +0.28 (film +0.29); jawOpen -15.84 (film -15.45); mouthLowerDownLeft -0.23 (film -0.21); mouthLowerDownRight -1.30 (film -1.25); mouthUpperUpRight +0.19 (film +0.19)
+
+rough, the upper lip's lower edge at the row's left quarter (-464.85 px): the triangles that stand at the edge in its 150 columns, and their points:
+  triangle of points 59, 75, 1743: at the edge in 51 of the 150 columns
+  triangle of points 59, 1743, 732: at the edge in 51 of the 150 columns
+  triangle of points 1729, 1727, 1743: at the edge in 38 of the 150 columns
+  triangle of points 1743, 1736, 732: at the edge in 9 of the 150 columns
+  triangle of points 1729, 1722, 1727: at the edge in 1 of the 150 columns
+  point 59: +24.34 px from the edge; in the laugh (-23.3, -89.4, 54.4) mm; at rest (-17.0, -89.8, 63.3); from rest +0.49 up, -8.89 forward, -6.27 to the picture's right
+    film's point nearest it at rest: 2084, 1.70 mm off; in the laugh (-21.5, -87.1, 55.4); from rest +1.86 up, -8.48 forward, -5.74 right; rough less film in the laugh -2.28 mm up, -1.00 forward; -6.49 px up in the still
+    by shape, mm up: mouthSmileLeft -0.15 (film +0.26); mouthSmileRight -0.39 (film +0.59); mouthStretchLeft -0.17 (film -0.17); mouthStretchRight -0.54 (film -0.50); noseSneerLeft +0.38 (film +0.40); noseSneerRight +0.97 (film +0.93); jawOpen -1.50 (film -1.47); mouthUpperUpLeft +0.46 (film +0.47); mouthUpperUpRight +1.17 (film +1.10)
+  point 75: +6.12 px from the edge; in the laugh (-39.2, -96.0, 43.1) mm; at rest (-28.4, -97.0, 56.9); from rest +0.99 up, -13.83 forward, -10.79 to the picture's right
+    film's point nearest it at rest: 146, 0.65 mm off; in the laugh (-39.2, -98.0, 43.2); from rest -0.42 up, -13.96 forward, -10.89 right; rough less film in the laugh +2.02 mm up, -0.10 forward; +5.72 px up in the still
+    by shape, mm up: mouthSmileRight +0.37 (film -0.90); mouthStretchRight -0.91 (film -0.88); cheekSquintRight +0.27 (film +0.26); noseSneerLeft +0.22 (film +0.22); noseSneerRight +1.40 (film +1.39); jawOpen -2.26 (film -2.24); mouthUpperUpLeft +0.26 (film +0.27); mouthUpperUpRight +1.67 (film +1.67)
+  point 1743: -0.33 px from the edge; in the laugh (-30.9, -98.1, 50.1) mm; at rest (-21.9, -98.4, 61.6); from rest +0.29 up, -11.55 forward, -9.06 to the picture's right
+    film's point nearest it at rest: 151, 0.49 mm off; in the laugh (-31.1, -98.1, 50.4); from rest -0.18 up, -11.34 forward, -9.05 right; rough less film in the laugh +0.02 mm up, -0.28 forward; +0.12 px up in the still
+    by shape, mm up: mouthSmileLeft -0.12 (film -0.24); mouthSmileRight -0.43 (film -0.81); mouthStretchLeft -0.16 (film -0.16); mouthStretchRight -0.76 (film -0.75); noseSneerLeft +0.34 (film +0.35); noseSneerRight +1.18 (film +1.18); jawOpen -1.84 (film -1.84); mouthUpperUpLeft +0.42 (film +0.43); mouthUpperUpRight +1.47 (film +1.47)
+  point 732: -4.02 px from the edge; in the laugh (-23.8, -99.3, 54.7) mm; at rest (-16.6, -99.0, 64.5); from rest -0.23 up, -9.81 forward, -7.24 to the picture's right
+    film's point nearest it at rest: 2081, 1.31 mm off; in the laugh (-22.7, -99.1, 56.0); from rest -0.43 up, -9.52 forward, -6.91 right; rough less film in the laugh -0.18 mm up, -1.28 forward; -0.38 px up in the still
+    by shape, mm up: mouthSmileLeft -0.36 (film -0.44); mouthSmileRight -0.86 (film -0.99); mouthStretchLeft -0.22 (film -0.23); mouthStretchRight -0.62 (film -0.62); noseSneerLeft +0.43 (film +0.45); noseSneerRight +1.03 (film +1.02); jawOpen -1.63 (film -1.61); mouthUpperUpLeft +0.55 (film +0.58); mouthUpperUpRight +1.32 (film +1.30)
+  point 1729: +14.47 px from the edge; in the laugh (-45.3, -93.2, 36.9) mm; at rest (-32.5, -100.9, 53.3); from rest +7.72 up, -16.45 forward, -12.73 to the picture's right
+    film's point nearest it at rest: 5720, 1.99 mm off; in the laugh (-43.5, -97.0, 38.8); from rest +3.55 up, -15.87 forward, -12.37 right; rough less film in the laugh +3.80 mm up, -1.93 forward; +10.88 px up in the still
+    by shape, mm up: mouthSmileLeft +0.61 (film +0.33); mouthSmileRight +6.88 (film +2.79); mouthStretchRight -0.94 (film -0.89); cheekSquintRight +0.32 (film +0.30); noseSneerLeft +0.14 (film +0.17); noseSneerRight +1.50 (film +1.47); jawOpen -2.68 (film -2.52); mouthUpperUpLeft +0.16 (film +0.21); mouthUpperUpRight +1.77 (film +1.75)
+  point 1727: +1.04 px from the edge; in the laugh (-32.7, -97.8, 45.4) mm; at rest (-22.3, -102.8, 57.6); from rest +4.96 up, -12.19 forward, -10.39 to the picture's right
+    film's point nearest it at rest: 5742, 1.40 mm off; in the laugh (-34.5, -99.9, 45.3); from rest +2.39 up, -12.23 forward, -10.86 right; rough less film in the laugh +2.03 mm up, +0.06 forward; +5.89 px up in the still
+    by shape, mm up: mouthSmileLeft +0.88 (film +0.31); mouthSmileRight +3.23 (film +1.25); mouthStretchRight -0.69 (film -0.73); cheekSquintRight +0.14 (film +0.16); noseSneerLeft +0.33 (film +0.31); noseSneerRight +1.20 (film +1.24); jawOpen -1.96 (film -2.01); mouthUpperUpLeft +0.41 (film +0.39); mouthUpperUpRight +1.52 (film +1.56)
+  point 1736: -4.14 px from the edge; in the laugh (-23.7, -99.6, 51.2) mm; at rest (-15.9, -103.3, 60.8); from rest +3.77 up, -9.53 forward, -7.76 to the picture's right
+    film's point nearest it at rest: 6042, 1.47 mm off; in the laugh (-22.1, -99.5, 52.9); from rest +3.58 up, -8.66 forward, -7.34 right; rough less film in the laugh -0.11 mm up, -1.71 forward; -0.12 px up in the still
+    by shape, mm up: mouthSmileLeft +0.81 (film +0.78); mouthSmileRight +1.88 (film +1.71); mouthStretchLeft -0.17 (film -0.19); mouthStretchRight -0.54 (film -0.52); noseSneerLeft +0.44 (film +0.45); noseSneerRight +1.02 (film +0.99); jawOpen -1.66 (film -1.61); mouthUpperUpLeft +0.57 (film +0.59); mouthUpperUpRight +1.33 (film +1.30)
+  point 1722: +14.41 px from the edge; in the laugh (-45.4, -93.4, 34.8) mm; at rest (-31.9, -102.8, 51.9); from rest +9.42 up, -17.11 forward, -13.50 to the picture's right
+    film's point nearest it at rest: 5662, 1.68 mm off; in the laugh (-47.2, -95.8, 32.7); from rest +7.13 up, -18.14 forward, -14.03 right; rough less film in the laugh +2.42 mm up, +2.09 forward; +6.57 px up in the still
+    by shape, mm up: mouthSmileLeft +0.79 (film +0.48); mouthSmileRight +8.47 (film +6.58); mouthStretchRight -0.87 (film -0.87); cheekSquintRight +0.29 (film +0.32); noseSneerRight +1.46 (film +1.50); jawOpen -2.72 (film -2.84); mouthUpperUpLeft +0.17 (film +0.14); mouthUpperUpRight +1.74 (film +1.77)
+
+==== FROM STRAIGHT AHEAD, in mm of the head's file (rows: mm up in the file, + is up) ====
+
+film: the opening: 132.0 mm wide (x -67.2 to 64.7), 2594.3 mm2; tallest 28.00 mm at 0.367 of the width
+  the row's left quarter (x -30.8 to -25.3, 0.276 to 0.318 of the opening's width): top -98.65, lowest -123.20, height 24.50 mm
+  the row's middle (x -7.1 to -2.0, 0.455 to 0.495 of the opening's width): top -101.25, lowest -127.75, height 26.50 mm
+  left quarter over middle 0.925
+  at each tenth of the width, top / lowest / height mm (up is +): -94.6 / -105.2 / 10.6; -97.9 / -115.1 / 17.2; -98.7 / -123.3 / 24.6; -100.4 / -128.1 / 27.7; -101.0 / -127.7 / 26.7; -100.6 / -128.4 / 27.8; -98.9 / -123.9 / 25.0; -96.6 / -115.5 / 18.9; -92.2 / -106.1 / 13.9
+
+rough: the opening: 130.9 mm wide (x -66.3 to 64.5), 2657.2 mm2; tallest 27.60 mm at 0.468 of the width
+  the row's left quarter (x -31.4 to -25.9, 0.266 to 0.309 of the opening's width): top -98.61, lowest -121.11, height 22.50 mm
+  the row's middle (x -8.5 to -3.0, 0.442 to 0.484 of the opening's width): top -99.46, lowest -126.96, height 27.50 mm
+  left quarter over middle 0.818
+  at each tenth of the width, top / lowest / height mm (up is +): -91.4 / -106.6 / 15.2; -95.7 / -115.5 / 19.9; -98.9 / -121.9 / 23.0; -99.9 / -126.7 / 26.8; -99.9 / -127.0 / 27.1; -100.8 / -126.5 / 25.7; -99.1 / -124.5 / 25.4; -95.2 / -115.7 / 20.6; -91.0 / -106.3 / 15.3
+
+rough against film (rough less film, mm; + is up), each tier where the row read it:
+  the left quarter: top +0.03, lowest +2.08, height -2.00
+  the middle: top +1.78, lowest +0.78, height +1.00
+  at each tenth of each tier's own opening, top / lowest / height: +3.3 / -1.3 / +4.6; +2.3 / -0.4 / +2.7; -0.2 / +1.4 / -1.6; +0.6 / +1.5 / -0.9; +1.2 / +0.8 / +0.4; -0.1 / +2.0 / -2.1; -0.1 / -0.5 / +0.4; +1.5 / -0.2 / +1.7; +1.3 / -0.1 / +1.4
+  the width: film 132.0, rough 130.9 mm
+
+rough, the lower lip's upper edge at the row's left quarter (-121.11 mm): the triangles that stand at the edge in its 56 columns, and their points:
+  triangle of points 1782, 1781, 1756: at the edge in 52 of the 56 columns
+  triangle of points 1767, 1781, 1782: at the edge in 4 of the 56 columns
+  along the side of points 1756 and 1782 (14.5 mm of x, 16.7 mm long; in the file 19.30 mm long): rough's lower edge less film's: median +1.33, greatest +2.23 mm at x -28.3 (0.79 of the side's way from point 1756), least +0.13; columns where rough's edge stands over film's by more than 1 mm: 114 of 144
+  point 1782: -3.03 mm from the edge; in the laugh (-25.3, -124.1, 43.4) mm; at rest (-17.3, -109.2, 59.4); from rest -14.95 up, -16.07 forward, -8.02 to the picture's right
+    film's point nearest it at rest: 5951, 1.54 mm off; in the laugh (-27.3, -122.9, 42.7); from rest -14.65 up, -15.85 forward, -9.22 right; rough less film in the laugh -1.22 mm up, +0.72 forward
+    by shape, mm up: mouthSmileLeft +1.18 (film +1.48); mouthSmileRight +3.14 (film +3.65); mouthStretchRight -0.21 (film -0.25); jawOpen -17.04 (film -17.67); mouthLowerDownLeft -0.57 (film -0.53); mouthLowerDownRight -1.60 (film -1.52)
+  point 1781: -1.19 mm from the edge; in the laugh (-26.2, -122.3, 42.3) mm; at rest (-17.6, -108.1, 58.7); from rest -14.20 up, -16.37 forward, -8.65 to the picture's right
+    film's point nearest it at rest: 5951, 0.59 mm off; in the laugh (-27.3, -122.9, 42.7); from rest -14.65 up, -15.85 forward, -9.22 right; rough less film in the laugh +0.63 mm up, -0.34 forward
+    by shape, mm up: mouthSmileLeft +1.42 (film +1.48); mouthSmileRight +3.46 (film +3.65); mouthStretchRight -0.25 (film -0.25); jawOpen -16.89 (film -17.67); mouthLowerDownLeft -0.55 (film -0.53); mouthLowerDownRight -1.56 (film -1.52)
+  point 1756: +5.33 mm from the edge; in the laugh (-39.8, -115.8, 33.7) mm; at rest (-28.3, -107.4, 53.0); from rest -8.36 up, -19.35 forward, -11.44 to the picture's right
+    film's point nearest it at rest: 5858, 0.73 mm off; in the laugh (-40.9, -115.0, 33.5); from rest -7.55 up, -19.11 forward, -11.98 right; rough less film in the laugh -0.76 mm up, +0.17 forward
+    by shape, mm up: mouthSmileLeft +1.41 (film +1.38); mouthSmileRight +7.56 (film +7.90); mouthStretchRight -0.42 (film -0.40); noseSneerRight +0.28 (film +0.29); jawOpen -15.84 (film -15.45); mouthLowerDownLeft -0.23 (film -0.21); mouthLowerDownRight -1.30 (film -1.25); mouthUpperUpRight +0.19 (film +0.19)
+  point 1767: -5.98 mm from the edge; in the laugh (-12.9, -127.1, 48.0) mm; at rest (-8.5, -109.6, 61.9); from rest -17.51 up, -13.87 forward, -4.40 to the picture's right
+    film's point nearest it at rest: 5880, 0.34 mm off; in the laugh (-13.4, -128.3, 47.4); from rest -18.43 up, -14.49 forward, -4.76 right; rough less film in the laugh +1.24 mm up, +0.60 forward
+    by shape, mm up: mouthSmileLeft +1.07 (film +1.09); mouthSmileRight +1.59 (film +1.63); jawOpen -17.66 (film -18.66); mouthLowerDownLeft -0.96 (film -0.94); mouthLowerDownRight -1.53 (film -1.53)
+
+rough, the upper lip's lower edge at the row's left quarter (-98.61 mm): the triangles that stand at the edge in its 56 columns, and their points:
+  triangle of points 1743, 1727, 1736: at the edge in 42 of the 56 columns
+  triangle of points 1743, 1736, 732: at the edge in 14 of the 56 columns
+  point 1743: +0.55 mm from the edge; in the laugh (-30.9, -98.1, 50.1) mm; at rest (-21.9, -98.4, 61.6); from rest +0.29 up, -11.55 forward, -9.06 to the picture's right
+    film's point nearest it at rest: 151, 0.49 mm off; in the laugh (-31.1, -98.1, 50.4); from rest -0.18 up, -11.34 forward, -9.05 right; rough less film in the laugh +0.02 mm up, -0.28 forward
+    by shape, mm up: mouthSmileLeft -0.12 (film -0.24); mouthSmileRight -0.43 (film -0.81); mouthStretchLeft -0.16 (film -0.16); mouthStretchRight -0.76 (film -0.75); noseSneerLeft +0.34 (film +0.35); noseSneerRight +1.18 (film +1.18); jawOpen -1.84 (film -1.84); mouthUpperUpLeft +0.42 (film +0.43); mouthUpperUpRight +1.47 (film +1.47)
+  point 1727: +0.78 mm from the edge; in the laugh (-32.7, -97.8, 45.4) mm; at rest (-22.3, -102.8, 57.6); from rest +4.96 up, -12.19 forward, -10.39 to the picture's right
+    film's point nearest it at rest: 5742, 1.40 mm off; in the laugh (-34.5, -99.9, 45.3); from rest +2.39 up, -12.23 forward, -10.86 right; rough less film in the laugh +2.03 mm up, +0.06 forward
+    by shape, mm up: mouthSmileLeft +0.88 (film +0.31); mouthSmileRight +3.23 (film +1.25); mouthStretchRight -0.69 (film -0.73); cheekSquintRight +0.14 (film +0.16); noseSneerLeft +0.33 (film +0.31); noseSneerRight +1.20 (film +1.24); jawOpen -1.96 (film -2.01); mouthUpperUpLeft +0.41 (film +0.39); mouthUpperUpRight +1.52 (film +1.56)
+  point 1736: -0.95 mm from the edge; in the laugh (-23.7, -99.6, 51.2) mm; at rest (-15.9, -103.3, 60.8); from rest +3.77 up, -9.53 forward, -7.76 to the picture's right
+    film's point nearest it at rest: 6042, 1.47 mm off; in the laugh (-22.1, -99.5, 52.9); from rest +3.58 up, -8.66 forward, -7.34 right; rough less film in the laugh -0.11 mm up, -1.71 forward
+    by shape, mm up: mouthSmileLeft +0.81 (film +0.78); mouthSmileRight +1.88 (film +1.71); mouthStretchLeft -0.17 (film -0.19); mouthStretchRight -0.54 (film -0.52); noseSneerLeft +0.44 (film +0.45); noseSneerRight +1.02 (film +0.99); jawOpen -1.66 (film -1.61); mouthUpperUpLeft +0.57 (film +0.59); mouthUpperUpRight +1.33 (film +1.30)
+  point 732: -0.67 mm from the edge; in the laugh (-23.8, -99.3, 54.7) mm; at rest (-16.6, -99.0, 64.5); from rest -0.23 up, -9.81 forward, -7.24 to the picture's right
+    film's point nearest it at rest: 2081, 1.31 mm off; in the laugh (-22.7, -99.1, 56.0); from rest -0.43 up, -9.52 forward, -6.91 right; rough less film in the laugh -0.18 mm up, -1.28 forward
+    by shape, mm up: mouthSmileLeft -0.36 (film -0.44); mouthSmileRight -0.86 (film -0.99); mouthStretchLeft -0.22 (film -0.23); mouthStretchRight -0.62 (film -0.62); noseSneerLeft +0.43 (film +0.45); noseSneerRight +1.03 (film +1.02); jawOpen -1.63 (film -1.61); mouthUpperUpLeft +0.55 (film +0.58); mouthUpperUpRight +1.32 (film +1.30)

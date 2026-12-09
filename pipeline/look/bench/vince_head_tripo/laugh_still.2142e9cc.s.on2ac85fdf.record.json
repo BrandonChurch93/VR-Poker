@@ -1,0 +1,47 @@
+{
+ "what": "the laugh's still of base s as the page of the upper line's 2ac85fdf draws it (lip_crest_lit.sh's lit still: Vince, line C6.21, face laugh, preset hand.before-draw, the seat's eye, 13.3 degrees upright, 1280 by 720), cut to the px box named, film at left and rough at right, 1 px a px, nothing drawn on it",
+ "commit": "2142e9cc92dc74224e1961a4b29e71e8f522fbde",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "theGamesCommit": "2ac85fdfe0f180e1d4c34d498e18201f89107541",
+ "cutPx": [
+  300,
+  330,
+  820,
+  650
+ ],
+ "laugh": "starts at tick 1,200, the still stands 60 ticks on; a blink of 0.057 stands in it",
+ "thePageLaysInHisLaughThere": {
+  "eyeBlinkLeft": 0.05721,
+  "eyeLookDownLeft": 0.09575,
+  "eyeLookInLeft": 0.13887,
+  "eyeSquintLeft": 0.57,
+  "eyeBlinkRight": 0.05721,
+  "eyeLookDownRight": 0.09575,
+  "eyeLookInRight": 0.03015,
+  "eyeSquintRight": 0.57,
+  "jawOpen": 0.28,
+  "mouthSmileLeft": 1,
+  "mouthSmileRight": 1,
+  "mouthStretchLeft": 0.45,
+  "mouthStretchRight": 0.45,
+  "mouthLowerDownLeft": 0.2,
+  "mouthLowerDownRight": 0.2,
+  "mouthUpperUpLeft": 0.14,
+  "mouthUpperUpRight": 0.14,
+  "browInnerUp": 0.9,
+  "cheekSquintLeft": 0.5,
+  "cheekSquintRight": 0.5,
+  "noseSneerLeft": 0.11,
+  "noseSneerRight": 0.11
+ },
+ "theToothpick": "the page holds it at its rest place: src/faces/names.ts of that tree does not name Vince in OWN_THING (pick_as_drawn's record of this commit)",
+ "pair": {
+  "film": "9a42574320bb29b28731a0e3b805aec720f54071",
+  "rough": "8a8b419f0b25f33722ccd21276984643abbab22b"
+ },
+ "jpg": {
+  "quality": 90,
+  "sha256": "8b447540e3079f78c5df1000ee7c21577da2fc5cb216ad45b4464bab71082ac0"
+ }
+}

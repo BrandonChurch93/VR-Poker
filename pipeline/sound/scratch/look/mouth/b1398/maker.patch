@@ -1,0 +1,16 @@
+diff --git a/pipeline/faces/lib/perform.mjs b/pipeline/faces/lib/perform.mjs
+index 592b9ceb..5e08d68d 100644
+--- a/pipeline/faces/lib/perform.mjs
++++ b/pipeline/faces/lib/perform.mjs
+@@ -219,6 +219,11 @@ export function perform(inp) {
+   const stretches = [];
+   if (wordless) stretches.push({ from: 1, to: last - 1, text: row.text || row.tag || "" });
+   else if (voice && row.sound_lead) stretches.push({ from: 1, to: frameOf(times[0].start - 0.05), text: row.sound_lead });
++  // a sound outside the row's words, as the sound's timing names it (items.<row>.timing.soundOutsideWords, the
++  // lead's ruling B1398 (4)(b)): MEASURED there, and UNKNOWN what it is, so the plain kind and no sheet face
++  const outside = !wordless && voice && voice.timing ? voice.timing.soundOutsideWords : null;
++  if (outside && outside.before && !row.sound_lead) stretches.push({ from: Math.max(1, frameOf(outside.before.start)), to: frameOf(times[0].start - 0.05), text: "" });
++  if (outside && outside.after) stretches.push({ from: frameOf(times[times.length - 1].end + 0.05), to: Math.min(last - 1, frameOf(outside.after.end)), text: "" });
+   for (const st of stretches) {
+     const { kind, size } = wordlessKind(data.wordless, st.text);
+     let pulses;

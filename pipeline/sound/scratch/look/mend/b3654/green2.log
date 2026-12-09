@@ -1,0 +1,295 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/sound.slivers.test.ts (8 tests | 1 failed) 917ms
+     ✓ the rule's two numbers: 0.05 s, the kit's own number for a blip, and 30 dB under the take's loudest peak 3ms
+     ✓ the third take of rocket.launch as it was bought reads a hole and fails, by name: 0.980 s where 0.75 s is allowed 242ms
+     ✓ the words say plainly what is left out and that a sliver bounds no silence 239ms
+     ✓ beer.cap.1 still passes, at 0.550 s: its short part stands within 30 dB of the peak and counts 221ms
+     ✓ a sliver at the head or at the tail bounds no silence; a sliver between two parts does not cut a silence in two 11ms
+     ✓ a short part near the peak counts, and so does a quiet part of 0.05 s or more 4ms
+     ✓ the trim of stray ticks falls where it fell: dice.floor.1's main sound ends at 0.56 s, the sliver at its tail kept, and its 4 ticks go 178ms
+     × no shipped piece of kind one turns: each still passes, whole or with its stray ticks trimmed 14ms
+ ✓ |unit| tests/sound.thirdhold.test.ts (7 tests) 2076ms
+     ✓ the ship step ships the cut as the row's piece, and its entry and its lines say it is a cut and how; the take's file is not changed  1465ms
+ ✓ |unit| tests/sound.thirdbuy.test.ts (10 tests) 5179ms
+     ✓ a take with a hole: exit 3; the ledger's row and the record say so; a fourth buy is refused; the repo's own files are not written  1688ms
+     ✓ a take with no hole: exit 0, the ledger's row says the checks passed, and the plan reads the first take as bought  1104ms
+     ✓ refused with nothing written: a row the lead did not name; no reason; the third buy beside another kind of call  2176ms
+stdout | tests/talk-parts.test.ts > caption timing without sound (kit/11-TALK.md, section 6) > no row of any spoken line is drawn wider than the caption's row, CAPTION_MAX_ROW_CAPS capital heights, unless one word alone is wider; no part has more rows than captions.maxLines (the lead's ruling B462)
+MEASURED 977 rows of 598 spoken lines; the widest is 14.48 capital heights (G3.14), the limit 14.5
+
+ ✓ |unit| tests/sound.roads.test.ts (19 tests) 10445ms
+     ✓ read alone it writes nothing and says what the buyer types  580ms
+     ✓ --none with no reason is refused and writes nothing  589ms
+     ✓ --none with its reason: the ledger says no cut passes, the remake is due first in the order, and the guard lets it through; no money moves  743ms
+     ✓ run again: nothing more is written  663ms
+     ✓ read alone it names the trimmed sound and the road, and writes nothing  1258ms
+     ✓ where the first road is open by the measure, --none is refused without the blind descriptions  686ms
+     ✓ the hole is over 1.5 s: --none makes the remake due, though the ledger said the checks passed  685ms
+     ✓ the hole is 1.2 s and the description fails: --none with the descriptions makes the remake due and keeps their words  582ms
+     ✓ a late tick on a row whose words name no late sound (coins.break, M47): the trim stands and no remake comes due  1051ms
+     ✓ a take that passes whole, a loop, a row that is not there and a take that is not there are refused  2819ms
+     ✓ a remake that passed only with a named late sound trimmed away: marked so, the take is failed and no second remake is due  653ms
+ ✓ |unit| tests/talk-parts.test.ts (28 tests) 3463ms
+     ✓ a once line is said once a night; told again, the man does the act of the row without the word  2693ms
+ ✓ |unit| tests/sound.gate.test.ts (9 tests) 751ms
+ ❯ |unit| tests/livesound.ranked.test.ts (12 tests | 4 failed) 405ms
+     × is what the tool writes now from the shipped list, and --check says so 67ms
+     × holds every sound and loop of the shipped list, no line, no music, and no id the list does not have 42ms
+     × gives, for every sound, the order the player's own book gives from the shipped list (bookFromManifest) 44ms
+     ✓ is by peakDb and never by lufs; a sound with a piece that has no peakDb stays in the order it was cut; two pieces of one peak keep the cut order 63ms
+     ✓ today's counts, MEASURED on the shipped list: 130 sounds, 98 of several pieces, all 98 by peakDb, 73 not in the order they were cut; cards.deal runs 0, 3, 4, 2, 1 2ms
+     ✓ the page's own rank (rankedOf, with no book swapped in) is the order by peakDb in the shipped list, for every row of several pieces 72ms
+     ✓ every other id keeps what it had: a shipped sound of one piece is [0], an id that does not ship yet keeps the planner's count in the cut order, an unknown id is empty 3ms
+     ✓ ONE FILE OF THE GAME READS ranked.json (src/sound/book.ts), and nothing in src/ or tools/ swaps the book: useBook is called by tests only 40ms
+     × the file's spans are the shipped list's own record, piece by piece, for every sound that is not a loop 29ms
+     ✓ soundingSpanOf gives them out: the siren sounds from 0.73 to 10.19 s of its 12 s today, read from the list and not written here by hand 38ms
+     ✓ gives null, and never a made-up number, for a loop, a line, a piece of music, an id that is not shipped, and a piece the sound does not have 1ms
+     ✓ the tool leaves a piece without a span where the record cannot be trusted: no row, two rows, a span outside the file, another length 1ms
+ ✓ |unit| tests/sound.parts.test.ts (26 tests) 592ms
+ ✓ |unit| tests/sound.pieces.test.ts (17 tests) 98ms
+ ✓ |unit| tests/livesound.held.test.ts (3 tests) 245ms
+ ✓ |unit| tests/sound.remakewords.test.ts (5 tests) 35ms
+ ❯ |unit| tests/tools.sampler.test.ts (40 tests | 1 failed) 21906ms
+     ✓ one sampler for each group with a kept sound, numbered in the order of the groups 4ms
+     ✓ those to listen to first come first, in the list's order; then the rest by row and piece 2ms
+     ✓ the file played is the shipped one of the first set; a loop plays its stretch once 2ms
+     ✓ nothing that does not ship is in a sampler: a row without an item, a line, a group with nothing kept 2ms
+     ✓ the names are those of export.files.soundSampler 1ms
+     ✓ every group with a kept sound has one, in the order of sound/sounds.json, and no other 2ms
+     ✓ every shipped sound of a group is in its sampler once, and nothing that is not shipped 37ms
+     ✓ those the list names to listen to first are the head of each sampler, in the list's order 18ms
+     ✓ every card and every start is on a whole frame; no sound runs past its card 2ms
+     ✓ one gain for the whole video: the differences between the sounds are kept, and a bed is set by the mix  2858ms
+     ✓ a bed is levelled by the list's loudness of its piece, as in the take's mix; a list's number that is not of the sound as played is left out and named  2919ms
+     ✓ the opening card and the record say what was reached: the loudness, the gain, held by the peak, the beds 5ms
+     ✓ takes nothing off while the peak read back holds, and the overshoot with a margin when it does not 0ms
+     ✓ lowers the one gain of the whole sound until the peak read back after the coder is at or under the limit 262ms
+     ✓ the tool's words are the block that runs on, and the next card says whose words it carries on 1ms
+     ✓ the cards after the first take what the first could not hold, in order, until nothing is left 1ms
+     ✓ a sound with more cards is up for the least time of each of them; its time is shared among them to the frame 1ms
+     ✓ drawn by the real card drawer: every word of a long note is on the sound's cards, in order, and no card is shortened  3093ms
+     ✓ the samplers of the sounds that ship today: no card is shortened and every note is whole on its cards  10722ms
+     ✓ holds the eight delivered names and the ninth, with the sounds that ship today 5ms
+     ✓ gives a group the same number whichever other groups have kept sounds 17ms
+     ✓ fails when a new group would take a number: it has none until one is written for it 5ms
+     ✓ fails when two samplers would share a number, and when a number is not a whole number from 1 to 99 1ms
+     ✓ finds a held row: a row of the group with no piece in the list of what ships 1ms
+     ✓ reads what a held row cost and which check it failed from the ledger's text 2ms
+     ✓ writes the row's words from the ledger alone: waiting, the check, the cost 1ms
+     ✓ draws one card for them, at the end, with every row named, and says so on the opening card 2ms
+     × with the sounds that ship today: the shop's two held rows, read from the ledger, and none in the seven delivered groups 56ms
+     ✓ names the bought take on a card's foot where the list names one, and only there 7ms
+     ✓ has one line a card in the order played, with the numbers of the record, and the silent card last 8ms
+     ✓ is named Sound Sampler 11 - Remade Pieces and holds the seven named pieces, each once, in the order named 35ms
+     ✓ stops on a named piece that does not ship, and on a piece named twice 1ms
+     ✓ every card's foot names the file the piece was made from, and the opening card says what the film is 1ms
+     ✓ plays the pieces named, by name and in the list's order, each with the line of its record; no finder by the take's name 2ms
+     ✓ a piece with no line stops the tool: it names the piece, writes no line of its own and makes nothing 13ms
+     ✓ drawn by the real card drawer: a line that fits is on its card whole, character for character; a line too long stops the tool, which names the piece and how many characters fit  1116ms
+     ✓ the checks: every piece is one of the seven by name, every card shows its line whole, and the line is the record's character for character 167ms
+     ✓ the seven of tonight's rows, with made-up lines as long as a card is asked to hold: every card holds its line whole; with no line the tool stops and names all seven  447ms
+     ✓ M76: an answer of the blind tool that describes no sound is not printed; the card says so in the manager's words, and which answers those are is the record's mark or the tool's list, never read off the words 77ms
+     ✓ knows a take bought on a note by its name, and nothing else as one 0ms
+ ✓ |unit| tests/livesound.gagids.test.ts (3 tests) 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > is what the tool writes now from the shipped list, and --check says so
+AssertionError: expected '{\n  "what": "The order of every ship…' to be '{\n  "what": "The order of every ship…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  {
+    "what": "The order of every shipped sound's pieces from soft to hard, as piece numbers from 0 (the manager's call M52, step 1). Written by npm run sound:ranked from public/audio/manifest.json: by peakDb where every piece carries one, else in the order they were cut. Never edited by hand. Read by plannedBook of src/sound/book.ts, the one book of the page and of the takes, from tick 0. `spans` (the manager's call M69): for every shipped sound that is not a loop, where each piece sounds inside its own file, as [start, end, seconds] in seconds from the top of the file, by piece number from 0; read from the list's own record (record.sfx, `sounding`) and given out by soundingSpanOf (src/sound/book.ts).",
+    "list": "public/audio/manifest.json",
+    "listVersion": 1,
+-   "counts": {"sounds":131,"several":98,"byPeak":98,"moved":73},
++   "counts": {"sounds":130,"several":98,"byPeak":98,"moved":73},
+    "inCutOrder": [],
+    "orders": {
+      "ball.floor": [1,0,2,3],
+      "ball.head": [1,0],
+      "ball.table": [2,1,0],
+@@ -116,11 +116,10 @@
+      "pour.end": [0,1],
+      "pour.glug": [3,0,2,1],
+      "pour.overflow": [0],
+      "pour.short": [0,1],
+      "pour.stream": [0],
+-     "rocket.launch": [0],
+      "rocket.skitter": [0],
+      "shop.slide": [2,1,0],
+      "shop.under": [0,1],
+      "spray.burst": [1,2,0],
+      "spray.shake": [1,0],
+@@ -135,11 +134,11 @@
+      "tonic.grow": [0,1],
+      "tonic.open": [1,0],
+      "tonic.splash": [1,0],
+      "watch.button": [1,0,2]
+    },
+-   "spanCounts": {"sounds":118,"pieces":291,"without":[]},
++   "spanCounts": {"sounds":117,"pieces":290,"without":[]},
+    "spans": {
+      "ball.floor": [[0.01,0.59,0.62],[0.01,0.41,0.44],[0.01,0.45,0.48],[0.01,0.43,0.46]],
+      "ball.head": [[0.01,0.14,0.17],[0.01,0.13,0.16]],
+      "ball.table": [[0,0.15,0.18],[0,0.17,0.2],[0,0.13,0.16]],
+      "ball.wall": [[0.01,0.15,0.18],[0.01,0.13,0.16],[0.01,0.14,0.17]],
+@@ -239,11 +238,10 @@
+      "peanut.plop": [[0.01,0.8,0.83],[0,1.14,1.17]],
+      "pour.end": [[0.01,1.07,1.1],[0.01,1.02,1.05]],
+      "pour.glug": [[0.01,0.84,0.87],[0,0.77,0.8],[0.01,0.95,0.95],[0.01,0.78,0.81]],
+      "pour.overflow": [[0.04,3.95,4]],
+      "pour.short": [[0.07,1.82,2],[0.01,1.73,2]],
+-     "rocket.launch": [[0.11,1.93,3]],
+      "rocket.skitter": [[0.17,2.6,3]],
+      "shop.slide": [[0.01,1.21,1.24],[0.01,1.15,1.18],[0.01,1.28,1.31]],
+      "shop.under": [[0.09,2.37,2.48],[0.1,2.24,2.48]],
+      "spray.burst": [[0.01,1.2,1.23],[0.01,1.3,1.33],[0.01,0.91,0.94]],
+      "spray.shake": [[0.01,0.97,1],[0.01,1.18,1.21]],
+
+ ❯ tests/livesound.ranked.test.ts:42:41
+     40|     expect(t.OUT).toBe("src/sound/ranked.json");
+     41|     expect(t.LIST).toBe("public/audio/manifest.json");
+     42|     expect(readFileSync(t.OUT, "utf8")).toBe(t.rankedText(raw()));
+       |                                         ^
+     43|     expect(t.main(["node", "ranked.mjs", "--check"])).toBe(0);
+     44|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |unit| tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > holds every sound and loop of the shipped list, no line, no music, and no id the list does not have
+AssertionError: expected [ 'ball.floor', 'ball.head', …(128) ] to deeply equal [ 'ball.floor', 'ball.head', …(129) ]
+
+- Expected
++ Received
+
+@@ -110,11 +110,10 @@
+    "pour.end",
+    "pour.glug",
+    "pour.overflow",
+    "pour.short",
+    "pour.stream",
+-   "rocket.launch",
+    "rocket.skitter",
+    "shop.slide",
+    "shop.under",
+    "spray.burst",
+    "spray.shake",
+
+ ❯ tests/livesound.ranked.test.ts:49:40
+     47|     const list = shipped();
+     48|     const want = Object.entries(list.items).filter(([, item]) => item.…
+     49|     expect(Object.keys(file().orders)).toEqual(want);
+       |                                        ^
+     50|     expect(want.length).toBe(130);
+     51|     // Every order names each of the sound's shipped pieces once.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |unit| tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > gives, for every sound, the order the player's own book gives from the shipped list (bookFromManifest)
+AssertionError: rocket.launch: expected [ +0 ] to deeply equal [ +0, 1 ]
+
+- Expected
++ Received
+
+  [
+    0,
+-   1,
+  ]
+
+ ❯ tests/livesound.ranked.test.ts:61:90
+     59|     for (const id of Object.keys(orders)) expect(orders[id], id).toEqu…
+     60|     // A sound of the planner's list with no shipped file is not in th…
+     61|     for (const id of SOUND.keys()) if (!(id in orders)) expect([...boo…
+       |                                                                                          ^
+     62|   });
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |unit| tests/livesound.ranked.test.ts > the sounding span of a shipped sound, with no number written by hand (M69, kit/addenda/014, section 3.5) > the file's spans are the shipped list's own record, piece by piece, for every sound that is not a loop
+AssertionError: expected [ 'ball.floor', 'ball.head', …(115) ] to deeply equal [ 'ball.floor', 'ball.head', …(116) ]
+
+- Expected
++ Received
+
+@@ -99,11 +99,10 @@
+    "peanut.plop",
+    "pour.end",
+    "pour.glug",
+    "pour.overflow",
+    "pour.short",
+-   "rocket.launch",
+    "rocket.skitter",
+    "shop.slide",
+    "shop.under",
+    "spray.burst",
+    "spray.shake",
+
+ ❯ tests/livesound.ranked.test.ts:173:34
+    171|     const f = file();
+    172|     const want = Object.entries(list.items).filter(([, item]) => item.…
+    173|     expect(Object.keys(f.spans)).toEqual(want);
+       |                                  ^
+    174|     const rows = record();
+    175|     let pieces = 0;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |unit| tests/sound.slivers.test.ts > one sound, no hole: a sliver does not count (the lead's B3641 (1)) > no shipped piece of kind one turns: each still passes, whole or with its stray ticks trimmed
+AssertionError: expected 54 to be 53 // Object.is equality
+
+- Expected
++ Received
+
+- 53
++ 54
+
+ ❯ tests/sound.slivers.test.ts:103:28
+    101|   it("no shipped piece of kind one turns: each still passes, whole or …
+    102|     const entries: { id: string; row: string; take_file: string; kind:…
+    103|     expect(entries.length).toBe(53);
+       |                            ^
+    104|     const turned: string[] = [];
+    105|     for (const e of entries) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |unit| tests/tools.sampler.test.ts > the rows of a group with no kept file (M48): found by the tool, named on one silent card > with the sounds that ship today: the shop's two held rows, read from the ledger, and none in the seven delivered groups
+AssertionError: expected { beds: [], cards: [], …(6) } to deeply equal { beds: [], cards: [], …(6) }
+
+- Expected
++ Received
+
+@@ -5,9 +5,8 @@
+    "fire": [],
+    "hands": [],
+    "room": [],
+    "shop": [
+      "tape.load",
+-     "rocket.launch",
+    ],
+    "small": [],
+  }
+
+ ❯ tests/tools.sampler.test.ts:572:18
+    570|     const plan = planOf(sounds, manifest);
+    571|     const held = Object.fromEntries(plan.map((g: any) => [g.key, g.hel…
+    572|     expect(held).toEqual({ beds: [], cards: [], drinks: [], fire: [], …
+       |                  ^
+    573|     const text = readFileSync(join(repo, "audio", "LEDGER.csv"), "utf8…
+    574|     const costs = heldCostsOf(text, held.shop);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed | 10 passed (13)
+      Tests  6 failed | 181 passed (187)
+   Start at  14:11:32
+   Duration  66.25s (transform 3.63s, setup 0ms, import 54.92s, tests 46.12s, environment 1ms)
+

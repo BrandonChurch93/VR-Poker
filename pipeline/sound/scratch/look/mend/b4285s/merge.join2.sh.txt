@@ -1,0 +1,46 @@
+#!/bin/sh
+# SCRATCH, never pushed (B3599; the lead's B4285 (4)): the second read of the sound's tip merged on the joiner's
+# pushed tip, to MEASURE the two livesound tests as the merge needs them. Nothing is committed. The first script
+# (merge.join.sh) made PLAYED.md again after staging it, so its own abort failed; here every file written after
+# the merge is staged before the abort, and a failed abort falls back to a hard reset of the detached scratch
+# (the tree is checked clean before anything is done, so nothing of the tree's own can be lost).
+set -u
+cd /home/user/workspace/VR-Poker || exit 9
+D=/tmp/look/mend/b4285s; J=bacbade66b4f63156c4f7c8211578025d28601bd; S=739f24f66a3529be160c6285d09d92c7500f8f44
+export VRPOKER_AGENT=sound_owner_ninth NO_COLOR=1
+rm -f $D/merge2.done
+back() {
+  git add tests/livesound.loader.test.ts tests/livesound.played.test.ts src/sound/PLAYED.md 2>/dev/null
+  git merge --abort 2>> $D/merge2.err || { echo "abort failed, hard reset of the detached scratch"; git -c gc.auto=0 reset -q --hard HEAD; }
+  git -c gc.auto=0 checkout -q agent/pipeline-sound
+  echo "back on $(git rev-parse --abbrev-ref HEAD) $(git rev-parse HEAD); status lines: $(git status --porcelain | wc -l); MERGE_HEAD: $(ls .git/MERGE_HEAD 2>/dev/null | wc -l)"
+  TZ=America/Boise date '+%-I:%M:%S %p MT' > $D/merge2.done
+}
+[ -z "$(git status --porcelain)" ] || { echo "tree not clean, nothing done"; touch $D/merge2.done; exit 1; }
+[ "$(git rev-parse HEAD)" = "$S" ] || { echo "the tip is not $S, nothing done"; touch $D/merge2.done; exit 1; }
+git -c gc.auto=0 checkout -q --detach $J || { echo "checkout failed"; touch $D/merge2.done; exit 1; }
+git -c gc.auto=0 merge --no-commit --no-ff $S > $D/merge2.log 2>&1; echo "merge exit $?; conflicts: $(git diff --name-only --diff-filter=U | wc -l)"
+for f in kit/CLOCK.json kit/PROGRESS.md; do git checkout --ours -- $f && git add $f; done
+for f in pipeline/faces/records/bake.json public/faces/index.json src/sound/PLAYED.md tests/livesound.loader.test.ts tests/livesound.played.test.ts; do git checkout --theirs -- $f && git add $f; done
+git checkout --ours -- tests/talk.siren.test.ts
+python3 /tmp/look/mend/b3885/layrow.py > $D/layrow2.out 2>&1 || git checkout --ours -- tests/talk.siren.test.ts
+git add tests/talk.siren.test.ts
+LEFT=$(git diff --name-only --diff-filter=U | tr '\n' ' ')
+[ -z "$LEFT" ] || { echo "unmerged left: $LEFT"; back; exit 1; }
+node src/sound/testing/played.mjs > $D/played2.log 2>&1; echo "played.mjs: exit $?"
+cp $D/loader.print.ts tests/livesound.loader.test.ts
+npx vitest run --project unit tests/livesound.loader > $D/loader.print.log 2>&1; echo "loader, printing: vitest exit $?"
+grep -h "^MERGE " $D/loader.print.log
+L=$(grep -h "^MERGE last " $D/loader.print.log | head -1); F=$(grep -h "^MERGE first " $D/loader.print.log | head -1 | awk '{print $3}'); ST=$(grep -h "^MERGE street " $D/loader.print.log | head -1 | cut -d' ' -f3-)
+MS=$(echo "$L" | awk '{print $3}'); PL=$(echo "$L" | awk '{print $4}')
+if [ -n "$MS" ] && [ -n "$PL" ] && [ -n "$F" ] && [ -n "$ST" ]; then
+  python3 $D/build.tests.py final $D/loader.merge.ts $MS $PL $F $ST && cp $D/loader.merge.ts tests/livesound.loader.test.ts
+  cp $D/played.merge.ts tests/livesound.played.test.ts
+  npx vitest run --project unit tests/livesound.loader tests/livesound.played tests/sound.businessmark tests/sound.headcut > $D/livesound2.log 2>&1; echo "the four sound files with the merge's two tests: vitest exit $?"
+  grep -hE "Test Files|     Tests |Unhandled" $D/livesound2.log
+  node src/sound/testing/played.mjs --check > $D/played2.check.log 2>&1; echo "played.mjs --check: exit $?"
+  npx tsc --noEmit -p . > $D/tsc2.log 2>&1; echo "tsc with the merge's two tests: exit $?"
+  cp src/sound/PLAYED.md $D/PLAYED.merge.md
+  git add tests/livesound.loader.test.ts tests/livesound.played.test.ts src/sound/PLAYED.md; echo "merged tree with the three files: $(git write-tree)"
+else echo "the print was not read; nothing built"; fi
+back

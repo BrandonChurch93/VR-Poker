@@ -1,0 +1,7 @@
+B446's three (tests/hands.playthrough.test.ts, tests/shop.economy-stress.test.ts, tests/table.dealjoin.test.ts) on the scratch merge dff25e01 (agent/head-vince 614176ed over the joiner's 0c9c5c51; never pushed) with the pair placed at 5c7a3ad2 laid (film blob 72111dd2, rough blob b8de1b3f), run alone, 11:45 to 11:47 UTC Dec 9, 2026; vitest's exit 0; the tree put back after (git status there but node_modules: 0 lines).
+ ✓ |unit| tests/hands.playthrough.test.ts (6 tests) 70649ms
+ ✓ |unit| tests/table.dealjoin.test.ts (5 tests) 84674ms
+ ✓ |unit| tests/shop.economy-stress.test.ts (12 tests) 95338ms
+ Test Files  3 passed (3)
+      Tests  23 passed (23)
+   Duration  98.24s (transform 5.22s, setup 0ms, import 7.55s, tests 250.66s, environment 0ms)

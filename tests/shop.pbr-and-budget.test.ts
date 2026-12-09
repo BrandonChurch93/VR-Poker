@@ -275,6 +275,15 @@ const assertTextureColorSpaces = (mat: THREE.MeshStandardMaterial, label: string
   }
 };
 
+/**
+ * THE THINGS THAT BURN (the lead's B4118, Dec 8, 2026): the shapes of the shop's scene that are left out of the
+ * ?lamp=0 list below BY NAME, because they are fire and are seen with the lamp out. One today: the flare's pieces
+ * in one shape (1d7c6b801; sprites before, which the list never read, a sprite being no mesh). The list's length is
+ * asserted in the row, and what the shape is has a row of its own, so that a second unlit thing cannot come in here
+ * unseen: it fails the list as before.
+ */
+const THINGS_THAT_BURN = ["shop.flare.pieces"] as const;
+
 const assertLampZeroEmissiveDiscipline = (mat: THREE.Material, label: string): void => {
   expect(mat, `${label} must be MeshStandardMaterial (no unlit MeshBasicMaterial at ?lamp=0)`).toBeInstanceOf(
     THREE.MeshStandardMaterial,
@@ -426,7 +435,39 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
     });
   });
 
+  it("the one thing that burns, left out of the ?lamp=0 list by name: the flare's pieces are one shape with one ShaderMaterial, tone-mapped, and no scene light of its own (B4118)", () => {
+    expect(THINGS_THAT_BURN, "the things that burn: one today").toHaveLength(1);
+    const tiers: Stage["tier"][] = ["film", "rough"];
+    for (const tier of tiers) {
+      const stage = makeStage(tier);
+      const drawer = buildShopScene(stage, makeCtx(), { createCanvas: (w, h) => makeMockCanvas(w, h) });
+      for (const name of THINGS_THAT_BURN) {
+        const found: THREE.Mesh[] = [];
+        drawer.group.traverse((obj) => {
+          if (obj.name === name && (obj as THREE.Mesh).isMesh) found.push(obj as THREE.Mesh);
+        });
+        expect(found, `${tier}: one shape named ${name} in the shop's scene`).toHaveLength(1);
+        const shape = found[0];
+        expect(Array.isArray(shape.material), `${tier} ${name}: one material`).toBe(false);
+        const own = shape.material as THREE.ShaderMaterial;
+        expect(own.isShaderMaterial, `${tier} ${name}: the shop's own material`).toBe(true);
+        expect(own.toneMapped, `${tier} ${name}: tone-mapped`).toBe(true);
+        expect(own.lights, `${tier} ${name}: reads no scene light`).toBe(false);
+        // No scene light of its own: nothing under it, and no light anywhere in the shop's scene.
+        expect(shape.children, `${tier} ${name}: nothing hangs under it`).toHaveLength(0);
+        const lights: string[] = [];
+        drawer.group.traverse((obj) => {
+          if ((obj as THREE.Light).isLight) lights.push(obj.name || obj.type);
+        });
+        expect(lights, `${tier}: lights in the shop's scene`).toEqual([]);
+        expect(shape.castShadow || shape.receiveShadow, `${tier} ${name}: casts and takes no shadow`).toBe(false);
+      }
+      drawer.dispose();
+    }
+  });
+
   it("enforces ?lamp=0 emissive discipline across all 18 props, all House Card poses, and active pyrotechnic/boombox shop states", () => {
+    expect(THINGS_THAT_BURN, "the things that burn, left out of this list by name: one today").toHaveLength(1);
     const tiers: readonly Stage["tier"][] = ["film", "rough"];
     const cardPoses: readonly {
       label: string;
@@ -514,6 +555,8 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
             const mesh = obj as THREE.Mesh;
             if (!mesh.isMesh) return;
             const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+            // A thing that burns is left out by name (THINGS_THAT_BURN, above); any other unlit thing still fails.
+            if ((THINGS_THAT_BURN as readonly string[]).includes(mesh.name)) return;
             mats.forEach((m, mi) => {
               assertLampZeroEmissiveDiscipline(m, `${tier}:${pose.label}:${mesh.name || mesh.parent?.name}:mat[${mi}]`);
             });

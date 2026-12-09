@@ -1,0 +1,17 @@
+import { it } from "vitest";
+import { tableLine } from "../src/capture/pagewords";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+it("where Vince's line stands", () => {
+  const night = startNight({ preset: "hand.whole", seed: config.seed });
+  let last = "";
+  const out: string[] = [];
+  for (let t = 1; t <= 9400; t++) {
+    night.engine.step(1);
+    
+    const l = tableLine(night.engine.world, config.game.stackValue, []);
+    const tail = l.split(" | ").slice(4).join(" | ");
+    if (tail !== last) { out.push(`${t}: ${tail}`); last = tail; }
+  }
+  console.log(out.join("\n"));
+}, 120000);

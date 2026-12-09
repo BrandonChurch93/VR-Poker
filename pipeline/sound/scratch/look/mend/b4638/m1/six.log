@@ -1,0 +1,44 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.headcut.test.ts (8 tests) 3706ms
+     ✓ the ship step ships a cut that passes the kit's checks as the row's piece; its entry and its lines say it is a head cut, its two numbers and the ruling; the take's file is not changed  1172ms
+     ✓ as the table stands (B4338 (1), choice (b)): the ship step, given no table of a test's, ships the cut with 0.215 s of silence after its tail, 0.480 s in all, and what the tree ships is that cut  1125ms
+     ✓ with no row of the table for it, a take ships whole as before: the table is the one way a head is cut  750ms
+ ✓ |unit| tests/sound.laughpool.test.ts (2 tests) 2669ms
+     ✓ the pool the game chooses from holds only rows with a file in the list of files; the rows left out have none, by their own name or by a cue's  667ms
+     ✓ asked for a row six times, a man starts only rows that have a file; with the files of all his rows but one taken away he starts that one alone  2000ms
+ ✓ |unit| tests/livesound.played.test.ts (17 tests) 1814ms
+     ✓ every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails)  404ms
+     ✓ B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both  355ms
+     ✓ B234, the file: all 68 entries are RULED, 67 by B234 and peanut.head by B267 (the manager's call M60), the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's  421ms
+stdout | tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's
+The list's timing: 635 lines on the list, 635 with a timing, 3488 words, 0 not passed.
+
+ ✓ |unit| tests/livesound.loader.test.ts (23 tests) 2712ms
+     ✓ asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 177,143 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2))  312ms
+     ✓ gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night  2248ms
+stdout | tests/talk.wordtimes.test.ts > captions by the checked word times > three rows with a late first word: the caption starts on the first word's own tick, not with the file
+D2.10: first word 2.494 s into the file, caption from tick 150 of 212 (before: 0)
+C14.02: first word 1.504 s into the file, caption from tick 90 of 208 (before: 0)
+A6.79: first word 1.224 s into the file, caption from tick 73 of 207 (before: 0)
+
+stdout | tests/talk.wordtimes.test.ts > captions by the checked word times > the two timed rows shown in multiple parts change part on each next part's first word
+D2.03: part 2 opens with "at" at 2.629 s: tick 158 of 343 by the word, 170 by characters
+D2.03: part 3 opens with "That" at 3.954 s: tick 237 of 343 by the word, 239 by characters
+D2.79: part 2 opens with "Cost" at 3.426 s: tick 206 of 337 by the word, 169 by characters
+
+stdout | tests/talk.wordtimes.test.ts > captions by the checked word times > a take and a live night hang the caption on the same tick: the first word's
+D2.71: first word 0.783 s into the file; the caption is first shown 47 ticks after the line starts, in a take and in a live night alike.
+
+ ✓ |unit| tests/talk.wordtimes.test.ts (5 tests) 705ms
+     ✓ a take and a live night hang the caption on the same tick: the first word's  556ms
+ ✓ |unit| tests/sound.businessmark.test.ts (3 tests) 6297ms
+     ✓ the table names the drumming's six knocks with the lead's six levels (B4285 (3)), and its id is on the list: a night gains one tap on each knock at Donnie's seat, each at its level, and no other row moves  4270ms
+     ✓ with a row that is on the list: one start on the tick of each knock, at the man's seat, each at its own level by the fixed list  2025ms
+
+ Test Files  6 passed (6)
+      Tests  58 passed (58)
+   Start at  04:57:28
+   Duration  9.55s (transform 5.82s, setup 0ms, import 8.47s, tests 17.90s, environment 1ms)
+

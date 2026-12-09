@@ -1,0 +1,29 @@
+chin_normals_ease.py at b712667ec9fd2daed65d5877bbf919a1c03720d5, zero +changes, headMirrored false; the pair read: /dev/shm/vh/pairs/ct6; the dumps /dev/shm/vh/pw/t; the eye 0,1.25,0.898,-0.827,1.26,0,13.3; the easing: share 1.00 in the middle, a smooth step over {"film": 8, "rough": 5} texels to each side
+== film ==
+the file /dev/shm/vh/pairs/ct6/vince-head.film.glb: 9990576 B, git blob d05477e5e36cd5c3d7162058e17e67ed6d5ad50d; the picture his_normal, image/jpeg, 2048 by 2048, view 152, 1176721 B; materials that read it: ['clay_head']; its most frequent texel, taken as flat: [128, 127, 254] (383105 of 4194304 texels)
+the box: u 744 to 903, v 1296 to 1351 (160 by 56 texels); texels with w over 0: 8960; with w at 1.00: 5760 (u 752 to 895, v 1304 to 1343)
+   lean from flat, degrees: the box before median 5.6, greatest 29.4; after median 0.3, greatest 15.2; the middle (w at its most) before median 6.2, greatest 29.4; after median 0.3, greatest 0.3
+   texels that read otherwise than before: 8707 of 4194304 (all inside the box); JPEG: 140 blocks of 8 by 8 hold a texel with w over 0 and get new numbers by the file's own tables; every texel outside them reads back as before (checked); in them the texels read back within 7 levels of what was asked (median 0.0); no texel of those blocks has w 0; the picture written back by jpeglib with nothing changed takes 1176739 B (it holds 1176721 B in the file: jpeglib's own way of writing the tables, +18 B)
+   on the head at rest: 8960 of the 8960 texels with w over 0 lie in a triangle of the file (by part: {'skin': 8960}; in a triangle that holds a point of the skin behind the lips: 0), the other 0 in none (the picture's margin); those in one stand 16.2 to 42.3 mm under the lower lips' line (middle half 24.6 to 34.1) and -21.2 to 29.8 mm across from the lips' middle (the + side is the head's +x)
+   in the laugh's close still (1280 by 720; the cut x 400-880 y 330-690, 105849 px of skin read): px whose texel has w over 0: 7525, their box x 460 to 646, y 560 to 625; px whose texel has w at its most: 5020; texels with w over 0 that some px of the cut reads: 6426 of 8960
+      column x 500: px with w over 0 from y 577 to 624
+      column x 540: px with w over 0 from y 578 to 619
+      column x 588: px with w over 0 from y 574 to 621
+      column x 620: px with w over 0 from y 569 to 602
+      column x 650: px with w over 0 from y none
+   bytes: the picture 1176721 B before, 1175677 B after (-1044); the file 9990576 B before, 9989532 B after (-1044); film's spare against 10000000 B: 9424 B before, 10468 B after
+   the file as it would be written: git blob 72111dd267045354bc5684d048816b2779a702a1; 154 of 155 views hold the bytes they held, the picture's view holds the new picture
+== rough ==
+the file /dev/shm/vh/pairs/ct6/vince-head.rough.glb: 3540812 B, git blob d4a8e3f4585fa9cc4ada71a4030b91c955118ccd; the picture his_normal, image/png, 1024 by 1024, view 154, 1160582 B; materials that read it: ['clay_head']; its most frequent texel, taken as flat: [128, 128, 255] (49589 of 1048576 texels)
+the box: u 696 to 757, v 38 to 59 (62 by 22 texels); texels with w over 0: 1364; with w at 1.00: 624 (u 701 to 752, v 43 to 54)
+   lean from flat, degrees: the box before median 5.2, greatest 17.7; after median 0.3, greatest 12.5; the middle (w at its most) before median 5.0, greatest 13.3; after median 0.3, greatest 0.3
+   texels that read otherwise than before: 1205 of 1048576 (all inside the box); PNG written anew, every texel as asked; the picture as it was, written the same way, would take 1160582 B (it holds 1160582 B in the file)
+   on the head at rest: 1364 of the 1364 texels with w over 0 lie in a triangle of the file (by part: {'skin': 1364}; in a triangle that holds a point of the skin behind the lips: 0), the other 0 in none (the picture's margin); those in one stand 25.7 to 45.8 mm under the lower lips' line (middle half 30.9 to 39.7) and -30.2 to 29.5 mm across from the lips' middle (the + side is the head's +x)
+   in the laugh's close still (1280 by 720; the cut x 400-880 y 330-690, 105647 px of skin read): px whose texel has w over 0: 8526, their box x 433 to 637, y 568 to 631; px whose texel has w at its most: 4296; texels with w over 0 that some px of the cut reads: 1364 of 1364
+      column x 500: px with w over 0 from y 585 to 628
+      column x 540: px with w over 0 from y 585 to 628
+      column x 588: px with w over 0 from y 584 to 631
+      column x 620: px with w over 0 from y 581 to 626
+      column x 650: px with w over 0 from y none
+   bytes: the picture 1160582 B before, 1159669 B after (-913); the file 3540812 B before, 3539896 B after (-916)
+   the file as it would be written: git blob b8de1b3f95d5de4ba7b3567688b892013957f8fc; 156 of 157 views hold the bytes they held, the picture's view holds the new picture

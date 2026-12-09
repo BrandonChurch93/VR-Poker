@@ -1,9 +1,9 @@
 {
-  "made": "Dec 4, 2026, 4:24 PM MT",
-  "agent": "shop_builder_thirtyone",
-  "commit": "5f6ebbd068b88adf2d9575371e352e2dc61322bb",
-  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
-  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "made": "Dec 8, 2026, 9:15 AM MT",
+  "agent": "shop_wire_builder",
+  "commit": "dcea188587d140b8ef4eec2be641f4a855731d8c",
+  "configSha256": "5d3473928b32af95116525ed96d1e713c7616e9e628f6900b533e00cb19400df",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
   "browser": "Google Chrome for Testing 159.0.8154.6",
   "machine": {
     "host": "space-sandbox",
@@ -79,9 +79,9 @@
         "tracked": true,
         "wrist": {
           "p": [
-            0.1517956,
-            0.8987709,
-            0.265
+            0.0774615,
+            0.8624179,
+            0.252
           ],
           "q": [
             -0.3388371,
@@ -107,9 +107,9 @@
       "id": "house_card",
       "kind": "house_card",
       "p": [
-        0.055,
+        0.005,
         0.7404999999999999,
-        0.29
+        0.286
       ],
       "q": [
         0,
@@ -135,8 +135,8 @@
         "rest": 0,
         "on": "felt",
         "place": "house_card",
-        "homeX": 0.055,
-        "homeZ": 0.29,
+        "homeX": 0.005,
+        "homeZ": 0.286,
         "homeYaw": 0,
         "path": false
       }
@@ -153,9 +153,9 @@
   },
   "take": {
     "ticks": 720,
-    "sha256": "6a68f83e650bf2ee9837e8e133b26cd7b36f4f16f4e1c2f2f067da13ee1266cb",
+    "sha256": "f6e1bb0839682664fc868d050e56f8c64c3e42f0b463f2a8b577fda86da2521f",
     "scriptRows": 0
   },
-  "loadSeconds": 4.37,
-  "drawSeconds": 3.77
+  "loadSeconds": 5.74,
+  "drawSeconds": 4.25
 }
