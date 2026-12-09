@@ -6,7 +6,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
 import {
-  BOUGHT, SAL_REACH, TABLE, TAKE_WAY, footprintOf, gapBetween, grabbable, hasKind, hold, isLetGoThing, isTakenOff, kindOf, mayTakeOff, release, stepTakenOff, supportOf, system, takeHoldOffset, takeSide, thingById,
+  BOUGHT, LET_GO, SAL_REACH, SIM, TABLE, TAKE_WAY, footprintOf, gapBetween, grabbable, hasKind, hold, isFlat, isLetGoThing, isTakenOff, kindOf, mayTakeOff, release, standsYet, stepTakenOff, supportOf, system, takeHoldOffset, takeSide, thingById,
 } from "../src/scenes/table";
 import { TAKE_OFF, takeOffChoice } from "../src/shop/takeoff";
 import { TAKE_OFF_TICKS, takeOffPlanAtAge } from "../src/scenes/sal/built/takeoff";
@@ -398,5 +398,122 @@ describe("a thing that falls on the thing Sal has touched goes as on the same th
   it("the rows", () => {
     console.log(`ROWS the bare fall over the touched thing, ${rows.length}:\n${rows.join("\n")}`);
     expect(rows.filter((r) => !r.includes("not asked")).length).toBeGreaterThanOrEqual(3 * 17);
+  });
+});
+
+// What is still on the thing when Sal lifts it (the lead's B4290, Dec 8, 2026, from the second builder's read: on
+// the trial's list the keys let go over the touched die are still sliding on it at since + 60, the die leaves at
+// + 61 and the keys come to rest at (-0.1110, 0.0625), "which no row reads. Say whether that rest stands clear of
+// every standing thing by the 2 mm rule and whether the keys' way down after the lift is a fall like the other
+// falls; write it as a row"). The lead's B1428 (2)(e): "rests on it until it leaves and then comes down by the
+// table's own rule". A fall like the other falls: in the air, on no way, and on every tick it neither stands on
+// an edge nor lands its downward speed grows by SIM.gravity / tickHz, as things.ts steps every free thing.
+// The 2 mm rule is the let-go's own (LET_GO.standClearM, letgo.ts whyNoFall): the thing's circle, or a card's
+// outline, against the outline of every standing thing whose top is over its underside.
+describe("what is still on the thing when Sal lifts it comes down by a fall and rests clear (B4290)", () => {
+  const rows: string[] = [];
+  const perTick = SIM.gravity / clock.tickHz;
+  /** `what` over the item at since + 50, let go by a hand or put in the air with no rule, in the night where Sal has touched the item. */
+  const run = (item: string, what: string, byHand: boolean) => {
+    const n = night();
+    n.step(3);
+    const t = n.buy("bought.1", item)[0];
+    if (!t || t.where !== "table" || !mayTakeOff(n.world.things.list, t)) return null;
+    const g = n.world.things.list.find((x) => x.kind === what && x !== t && (!byHand || isLetGoThing(x)) && x.where === "table" && x.heldBy === null && (x.owner === "You" || what !== "roll"));
+    if (!g) return null;
+    const top = topOf(t);
+    const since = n.name(t.id);
+    n.step(TAKE_WAY.touchTicks + 2);
+    const half = kindOf(g.kind).size[1] / 2;
+    if (byHand) {
+      expect(hold(n.world.things, g.id, "right", { p: [t.p[0], top + 0.05, t.p[2]], q: [0, 0, 0, 1] }), `${item}, ${what}: held`).toBe(true);
+      g.p = [t.p[0], top + 0.03 + half, t.p[2]];
+      release(n.world.things, g.id, [0, 0, 0]);
+    } else {
+      g.p = [t.p[0], top + 0.03 + half, t.p[2]];
+      g.v = [0, 0, 0];
+      g.w = [0, 0, 0];
+      g.where = "air";
+      g.asleep = false;
+    }
+    let onIt = false;
+    let wayAfter = false;
+    let freeTicks = 0;
+    let worst = 0;
+    let before: { free: boolean; vy: number } | null = null;
+    for (let i = 0; i < 300; i++) {
+      n.step(1);
+      const age = n.tick() - since;
+      if (age === TAKE_WAY.liftTicks) onIt = !g.data.path && g.where === "air" && gapBetween(footprintOf(t), footprintOf(g)) <= 0 && g.p[1] - half >= top - 1e-4;
+      if (age <= TAKE_WAY.liftTicks || !onIt) continue;
+      if (g.data.path) wayAfter = true;
+      const free = g.where === "air" && !g.data.path && !g.data.edge && g.heldBy === null;
+      // Two free ticks one after the other, the second still going down: the speed grew by one tick of gravity.
+      if (free && before?.free && g.v[1] < before.vy) {
+        freeTicks++;
+        worst = Math.max(worst, Math.abs(before.vy - g.v[1] - perTick));
+      }
+      before = { free, vy: g.v[1] };
+    }
+    const list = n.world.things.list;
+    const poly = footprintOf(g);
+    const under = g.p[1] - (g.data.tip === true ? kindOf(g.kind).size[0] / 2 : half);
+    let r = 0;
+    for (const c of poly) r = Math.max(r, Math.hypot(c[0] - g.p[0], c[1] - g.p[2]));
+    const middle: [number, number][] = [[g.p[0], g.p[2]], [g.p[0] + 1e-7, g.p[2]], [g.p[0], g.p[2] + 1e-7]];
+    let least = Infinity;
+    let who = "nothing";
+    for (const o of list) {
+      if (!o || o === g || !hasKind(o.kind) || !standsYet(o) || isFlat(o) || under >= topOf(o) - 1e-6) continue;
+      const d = isFlat(g) ? gapBetween(poly, footprintOf(o)) : gapBetween(footprintOf(o), middle) - r;
+      if (d < least) { least = d; who = o.id; }
+    }
+    return { g, t, onIt, wayAfter, freeTicks, worst, least: least * 1000, who, over: (under - supportOf(list, g)) * 1000 };
+  };
+  it("let go by a hand over each of the 17 items Sal has touched (the keys, the glass, the roll, the house card): at rest it is clear of every standing thing by the let-go's 2 mm; where it is still on the item at the lift it falls and is on no way", () => {
+    let asked = 0;
+    let onIt = 0;
+    for (const item of ITEMS) for (const what of ["keys", "glass", "roll", "house_card"]) {
+      const a = run(item, what, true);
+      if (!a) { rows.push(`by a hand: ${item}, ${what}: not asked`); continue; }
+      asked++;
+      if (a.onIt) onIt++;
+      rows.push(`by a hand: ${item}, ${what}: on it at the lift ${a.onIt ? "YES" : "no"}${a.onIt ? `, then ${a.freeTicks} free ticks of a fall, off gravity's step by ${a.worst.toExponential(1)} m/s at the most, a way after the lift ${a.wayAfter}` : ""}; at rest (${a.g.p[0].toFixed(4)}, ${a.g.p[2].toFixed(4)}) ${a.g.where}, ${a.over.toFixed(3)} mm over what is under it, ${a.least.toFixed(2)} mm from ${a.who} by the 2 mm rule`);
+      expect(a.t.where, `${item}, ${what}: the touched thing`).toBe("away");
+      expect(a.g.where, `${item}, ${what}: where`).toBe("table");
+      expect(Boolean(a.g.data.path), `${item}, ${what}: still on a way`).toBe(false);
+      expect(a.least, `${item}, ${what}: at rest from ${a.who} by the let-go's rule, mm`).toBeGreaterThanOrEqual(LET_GO.standClearM * 1000);
+      if (a.onIt) {
+        expect(a.wayAfter, `${item}, ${what}: on a way after the lift`).toBe(false);
+        expect(a.freeTicks, `${item}, ${what}: free ticks of its fall after the lift`).toBeGreaterThanOrEqual(1);
+        expect(a.worst, `${item}, ${what}: off gravity's step in a free tick, m/s`).toBeLessThanOrEqual(1e-9);
+      }
+    }
+    rows.push(`by a hand: ${asked} asked, ${onIt} still on the item at the lift`);
+    expect(asked).toBeGreaterThanOrEqual(4 * 17);
+  });
+  it("put in the air over each of the 17 items Sal has touched with no let-go rule (the keys, a roll, the lighter): what is still on the item at the lift falls from it, on no way, and rests on what is under it", () => {
+    let asked = 0;
+    let onIt = 0;
+    for (const item of ITEMS) for (const what of ["keys", "roll", "lighter"]) {
+      const a = run(item, what, false);
+      if (!a) { rows.push(`no rule: ${item}, ${what}: not asked`); continue; }
+      asked++;
+      if (!a.onIt) { rows.push(`no rule: ${item}, ${what}: not on it at the lift`); continue; }
+      onIt++;
+      rows.push(`no rule: ${item}, ${what}: on it at the lift, then ${a.freeTicks} free ticks of a fall, off gravity's step by ${a.worst.toExponential(1)} m/s at the most; at rest (${a.g.p[0].toFixed(4)}, ${a.g.p[2].toFixed(4)}) ${a.g.where}, ${a.over.toFixed(3)} mm over what is under it`);
+      expect(a.wayAfter, `${item}, ${what}: on a way after the lift`).toBe(false);
+      expect(a.freeTicks, `${item}, ${what}: free ticks of its fall after the lift`).toBeGreaterThanOrEqual(1);
+      expect(a.worst, `${item}, ${what}: off gravity's step in a free tick, m/s`).toBeLessThanOrEqual(1e-9);
+      expect(a.g.where, `${item}, ${what}: where`).toBe("table");
+      expect(Math.abs(a.over), `${item}, ${what}: over what is under it at the end, mm`).toBeLessThanOrEqual(0.001);
+    }
+    rows.push(`no rule: ${asked} asked, ${onIt} still on the item at the lift`);
+    expect(asked).toBeGreaterThanOrEqual(3 * 17);
+    expect(onIt, "pairs that are still on the item at the lift").toBeGreaterThanOrEqual(17);
+  });
+  it("the rows", () => {
+    console.log(`ROWS still on it at the lift, ${rows.length}:\n${rows.join("\n")}`);
+    expect(rows.length).toBeGreaterThan(0);
   });
 });
