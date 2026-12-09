@@ -1,0 +1,760 @@
+1 Sal idle.0 line null
+1 Vince idle.0 line null
+1 Donnie idle.0 line null
+4 Donnie idle.0 line E1.01
+240 Donnie idle.0 line null
+256 Sal idle.0 line E1.02
+316 Sal idle.0 line null
+364 Donnie idle.0 line E1.03
+536 Donnie idle.0 line null
+548 Sal idle.0 line E1.04
+896 Sal idle.0 line null
+912 Sal idle.0 line E1.05
+964 Sal idle.0 line null
+1012 Vince nod.0 line E1.06
+1056 Vince nod.0 line null
+1068 Sal puff his cigar.0 line null
+1068 Vince idle.0 line null
+1072 Sal idle.0 line E1.07
+1216 Sal idle.0 line null
+1232 Donnie idle.0 line E1.08
+1376 Donnie idle.0 line null
+1424 Sal idle.0 line E1.09
+1532 Sal idle.0 line null
+1544 Donnie idle.0 line E1.10
+1648 Donnie idle.0 line null
+1696 Vince idle.0 line E1.11
+1752 Vince idle.0 line null
+1780 Sal lean back.1 line null
+1868 Sal idle.0 line null
+1876 Donnie idle.0 line E1.12
+1988 Donnie idle.0 line null
+2004 Sal idle.0 line E1.13
+2080 Sal call the ante.0 line null
+2104 Sal idle.0 line null
+2124 Sal idle.0 line E1.14
+2388 Sal idle.0 line null
+2400 Vince idle.0 line E1.19
+2512 Vince idle.0 line null
+2524 Donnie idle.0 line E1.20
+2552 Sal lean back.2 line null
+2640 Sal idle.0 line null
+2660 Donnie idle.0 line null
+2676 Sal idle.0 line E1.21
+2796 Sal idle.0 line null
+2844 Sal idle.0 line E1.22
+3096 Sal idle.0 line null
+3144 Sal idle.0 line E1.23
+3220 Sal idle.0 line null
+3224 Sal idle.0 line E2.01
+3508 Sal idle.0 line null
+3512 Donnie ante.2 line null
+3524 Donnie ante.2 line D4.05
+3540 Vince ante.2 line null
+3572 Sal ante.1 line null
+3608 Donnie idle.0 line D4.05
+3624 Sal lean back.0 line null
+3664 Vince idle.0 line null
+3664 Donnie idle.0 line null
+3712 Sal idle.0 line null
+3712 Vince idle.0 line D4.03
+3796 Vince idle.0 line null
+3836 Sal shuffle.0 line null
+3840 Sal shuffle.0 line D1.05
+3940 Donnie fix his hair.2 line null
+4024 Donnie idle.0 line null
+4064 Sal idle.0 line D1.05
+4072 Sal idle.0 line null
+4088 Vince idle.0 line D1.06
+4104 Sal sip.1 line null
+4144 Vince idle.0 line null
+4160 Sal idle.0 line D1.07
+4296 Sal idle.0 line null
+4312 Sal deal.1 line null
+4312 Donnie idle.0 line D1.r02
+4360 Donnie idle.0 line null
+4576 Donnie look at his cards.1 line null
+4600 Sal idle.0 line null
+4600 Vince look at his cards.1 line null
+4612 Sal look at his cards.1 line null
+4664 Donnie idle.0 line null
+4680 Vince idle.0 line null
+4692 Sal idle.0 line null
+4824 Donnie knock.1 line null
+4836 Donnie knock.1 line A6.11
+4888 Sal sip.2 line null
+4908 Donnie idle.0 line A6.11
+5012 Vince lean in.0 line null
+5024 Sal idle.0 line E2.02
+5024 Donnie idle.0 line null
+5092 Vince idle.0 line null
+5324 Sal idle.0 line B1.01
+5400 Sal idle.0 line null
+5404 Vince knock.1 line null
+5432 Donnie eat a peanut.0 line null
+5448 Vince knock.1 line A6.05
+5468 Vince idle.0 line A6.05
+5496 Vince idle.0 line null
+5500 Donnie idle.0 line null
+5540 Vince idle.0 line B7.01
+5564 Sal knock.0 line null
+5604 Sal idle.0 line null
+5628 Sal idle.0 line A6.04
+5628 Vince idle.0 line null
+5772 Sal idle.0 line null
+5784 Sal idle.0 line A5.01
+5872 Sal idle.0 line null
+5964 Sal deal the draw.0 line null
+5964 Donnie ask for cards.1 line null
+5976 Donnie ask for cards.1 line A5.13
+6016 Donnie ask for cards.1 line null
+6044 Sal idle.0 line null
+6064 Donnie fix his hair.0 line null
+6068 Sal idle.0 line E2.04
+6148 Donnie idle.0 line null
+6208 Sal deal the draw.0 line E2.04
+6288 Sal idle.0 line E2.04
+6376 Sal idle.0 line A5.28
+6456 Sal idle.0 line null
+6460 Sal deal the draw.0 line null
+6460 Vince ask for cards.0 line null
+6492 Donnie sip.2 line null
+6504 Vince ask for cards.0 line A5.07
+6540 Sal idle.0 line null
+6552 Vince ask for cards.0 line null
+6556 Vince idle.0 line null
+6596 Sal dealer draws.0 line null
+6608 Sal dealer draws.0 line A5.22
+6644 Donnie idle.0 line null
+6676 Sal idle.0 line A5.22
+6708 Sal idle.0 line null
+6752 Sal idle.0 line E2.05
+7068 Sal idle.0 line null
+7068 Donnie knock.2 line null
+7080 Donnie knock.2 line A6.08
+7120 Donnie knock.2 line null
+7128 Donnie idle.0 line null
+7172 Sal idle.0 line A3.01
+7236 Donnie eat a peanut.0 line null
+7304 Donnie idle.0 line null
+7320 Sal idle.0 line null
+7456 Sal idle.0 line B1.03
+7548 Donnie play with his chain.0 line null
+7564 Sal idle.0 line null
+7576 Vince knock.2 line null
+7624 Vince knock.2 line A6.07
+7624 Donnie idle.0 line null
+7660 Vince idle.0 line A6.07
+7712 Sal knock.2 line null
+7712 Vince idle.0 line null
+7724 Sal knock.2 line A6.01
+7752 Sal idle.0 line A6.01
+7772 Sal idle.0 line null
+7804 Sal call for the cards.0 line null
+7816 Sal call for the cards.0 line A7.01
+7856 Sal idle.0 line A7.01
+7868 Sal idle.0 line null
+7900 Sal puff his cigar.2 line null
+7924 Sal read a hand.0 line null
+7924 Donnie show his cards.0 line null
+7936 Donnie show his cards.0 line A9.05
+7972 Vince shoot his cuffs.0 line null
+7976 Sal idle.0 line null
+8008 Vince idle.0 line null
+8024 Donnie idle.0 line A9.05
+8052 Sal read a hand.0 line null
+8096 Donnie idle.0 line null
+8100 Sal read a hand.0 line A8.01
+8104 Sal idle.0 line A8.01
+8188 Sal read a hand.0 line null
+8188 Vince show his cards.0 line null
+8236 Vince show his cards.0 line A9.03
+8240 Sal idle.0 line null
+8268 Vince idle.0 line A9.03
+8268 Donnie play with his chain.0 line null
+8284 Vince idle.0 line null
+8308 Sal show his cards.0 line null
+8324 Sal show his cards.0 line A9.07
+8344 Donnie idle.0 line null
+8372 Sal show his cards.0 line null
+8380 Sal idle.0 line null
+8400 Sal push the pot.0 line null
+8400 Vince lean back.2 line null
+8400 Donnie lean back.2 line null
+8416 Sal push the pot.0 line A10.01
+8496 Vince idle.0 line null
+8524 Donnie fix his hair.1 line null
+8536 Sal lean back.2 line null
+8536 Donnie fix his hair.1 line B3.01
+8548 Sal pull in the pot.1 line null
+8608 Donnie idle.0 line B3.01
+8628 Donnie idle.0 line null
+8656 Sal idle.0 line null
+8668 Sal gather the cards.0 line null
+8776 Sal idle.0 line null
+8788 Sal call the ante.0 line null
+8792 Sal call the ante.0 line A1.01
+8812 Sal idle.0 line A1.01
+8848 Sal idle.0 line null
+8848 Donnie ante.0 line null
+8880 Vince ante.1 line null
+8908 Sal ante.0 line null
+8940 Donnie idle.0 line null
+8956 Donnie eat a peanut.0 line null
+8960 Sal idle.0 line null
+8984 Vince idle.0 line null
+8996 Vince shoot his cuffs.0 line null
+9016 Sal puff his cigar.0 line null
+9024 Donnie idle.0 line null
+9032 Vince idle.0 line null
+9192 Sal idle.0 line null
+9212 Sal shuffle.1 line null
+9216 Donnie idle.0 line D1.11
+9404 Donnie idle.0 line null
+9440 Sal idle.0 line null
+9452 Vince idle.0 line D1.12
+9584 Vince idle.0 line null
+9596 Sal idle.0 line D1.r03
+9600 Sal laugh.2 line D1.r03
+9668 Sal idle.0 line D1.r03
+9724 Donnie idle.0 line D1.13
+9732 Sal puff his cigar.1 line null
+9852 Donnie idle.0 line null
+9868 Sal puff his cigar.1 line D1.14
+9948 Sal idle.0 line D1.14
+10060 Sal idle.0 line null
+10064 Sal deal.0 line null
+10328 Donnie look at his cards.2 line null
+10352 Sal square the deck.0 line null
+10352 Vince look at his cards.2 line null
+10364 Sal look at his cards.2 line null
+10428 Donnie idle.0 line null
+10432 Vince idle.0 line null
+10444 Sal idle.0 line null
+10516 Donnie knock.1 line null
+10528 Donnie knock.1 line A6.08
+10568 Donnie knock.1 line null
+10600 Donnie idle.0 line null
+10616 Donnie sip.0 line null
+10620 Sal idle.0 line A3.02
+10700 Sal idle.0 line null
+10708 Sal idle.0 line B1.01
+10760 Donnie idle.0 line null
+10784 Sal idle.0 line null
+10828 Vince push a bet.0 line null
+10876 Vince push a bet.0 line A6.22
+10916 Vince idle.0 line A6.22
+10960 Vince idle.0 line null
+11024 Sal raise.1 line null
+11036 Sal raise.1 line A6.48
+11080 Sal idle.0 line A6.48
+11168 Sal idle.0 line null
+11184 Donnie call.0 line null
+11196 Donnie call.0 line A6.39
+11240 Donnie call.0 line null
+11268 Donnie idle.0 line null
+11288 Sal idle.0 line A3.10
+11320 Donnie fix his hair.0 line null
+11340 Sal idle.0 line null
+11404 Donnie idle.0 line null
+11432 Sal puff his cigar.2 line null
+11520 Sal wave it back.0 line null
+11552 Vince shoot his cuffs.0 line null
+11568 Sal idle.0 line null
+11588 Vince idle.0 line null
+11596 Donnie play with his chain.0 line null
+11672 Donnie idle.0 line null
+11724 Sal idle.0 line B1.09
+11860 Sal idle.0 line null
+11888 Vince call.1 line null
+11964 Donnie eat a peanut.0 line null
+11980 Sal sip.0 line null
+11992 Sal idle.0 line A5.01
+11992 Vince idle.0 line null
+12032 Donnie idle.0 line null
+12080 Sal idle.0 line null
+12140 Sal deal the draw.0 line null
+12140 Donnie ask for cards.2 line null
+12152 Donnie ask for cards.2 line A5.15
+12196 Donnie ask for cards.2 line null
+12220 Sal idle.0 line null
+12224 Donnie idle.0 line null
+12240 Sal idle.0 line A5.05
+12288 Donnie sip.1 line null
+12328 Sal idle.0 line null
+12424 Donnie idle.0 line null
+12440 Sal square the deck.0 line null
+12560 Sal deal the draw.0 line null
+12572 Sal deal the draw.0 line A5.28
+12640 Sal idle.0 line A5.28
+12652 Sal idle.0 line null
+12684 Donnie eat a peanut.0 line null
+12716 Sal deal the draw.0 line null
+12716 Vince ask for cards.2 line null
+12752 Donnie idle.0 line null
+12764 Vince ask for cards.2 line A5.09
+12796 Sal idle.0 line null
+12812 Vince shoot his cuffs.0 line null
+12848 Vince idle.0 line null
+12860 Sal dealer draws.0 line null
+12872 Sal dealer draws.0 line A5.20
+12940 Sal idle.0 line A5.20
+12960 Sal puff his cigar.0 line null
+13008 Sal idle.0 line A5.33
+13100 Sal idle.0 line null
+13104 Donnie push a bet.0 line null
+13116 Donnie push a bet.0 line A6.23
+13160 Donnie push a bet.0 line null
+13196 Donnie sip.0 line null
+13204 Sal idle.0 line A3.10
+13260 Sal idle.0 line null
+13316 Sal idle.0 line B1.07
+13340 Donnie idle.0 line null
+13384 Sal idle.0 line null
+13504 Vince call.2 line null
+13600 Vince smooth his jacket.0 line null
+13636 Vince idle.0 line null
+13652 Sal raise.2 line null
+13664 Sal raise.2 line A6.45
+13708 Sal idle.0 line A6.45
+13724 Sal idle.0 line null
+13796 Donnie raise.2 line null
+13808 Donnie raise.2 line A6.54
+13848 Sal puff his cigar.1 line null
+13884 Donnie idle.0 line A6.54
+13888 Donnie idle.0 line null
+13900 Sal puff his cigar.1 line A3.16
+14004 Sal puff his cigar.1 line null
+14064 Sal idle.0 line null
+14084 Sal idle.0 line B1.09
+14176 Donnie fix his hair.1 line null
+14220 Sal idle.0 line null
+14260 Donnie idle.0 line null
+14276 Vince call.0 line null
+14324 Vince call.0 line A6.34
+14364 Vince idle.0 line A6.34
+14372 Vince idle.0 line null
+14412 Sal fold.2 line null
+14424 Sal fold.2 line A6.66
+14460 Sal idle.0 line A6.66
+14588 Sal call for the cards.0 line null
+14600 Sal call for the cards.0 line A7.05
+14640 Sal idle.0 line A7.05
+14728 Sal read a hand.0 line null
+14728 Donnie show his cards.1 line null
+14772 Donnie show his cards.1 line A11.11
+14780 Sal idle.0 line null
+14808 Vince smooth his jacket.0 line null
+14820 Donnie idle.0 line A11.11
+14840 Sal read a hand.0 line null
+14844 Vince idle.0 line null
+14892 Sal idle.0 line null
+14952 Sal idle.0 line A8.03
+14952 Donnie idle.0 line null
+15020 Sal idle.0 line null
+15024 Sal read a hand.0 line null
+15024 Vince show his cards.1 line null
+15068 Vince show his cards.1 line A9.09
+15076 Sal idle.0 line null
+15104 Vince idle.0 line A9.09
+15108 Vince idle.0 line null
+15112 Sal push the pot.0 line null
+15112 Vince lean back.1 line null
+15112 Donnie lean back.0 line null
+15160 Sal push the pot.0 line A7.11
+15208 Vince idle.0 line null
+15228 Donnie fix his hair.0 line null
+15248 Sal idle.0 line A7.11
+15308 Sal idle.0 line null
+15312 Donnie idle.0 line A10.41
+15500 Donnie idle.0 line null
+15504 Sal idle.0 line B2.01
+15564 Donnie fix his hair.1 line null
+15648 Donnie idle.0 line null
+15656 Donnie idle.0 line B2.02
+15660 Sal idle.0 line null
+15784 Sal gather the cards.0 line null
+15784 Donnie idle.0 line null
+15832 Vince idle.0 line B2.03
+15892 Sal idle.0 line null
+15904 Sal call the ante.0 line null
+15928 Sal idle.0 line null
+15944 Vince idle.0 line null
+15948 Sal idle.0 line A1.02
+16028 Sal sip.1 line null
+16028 Donnie ante.1 line null
+16060 Vince ante.2 line null
+16088 Sal ante.1 line null
+16112 Donnie idle.0 line null
+16140 Sal idle.0 line null
+16184 Vince sip.2 line null
+16264 Donnie play with his chain.0 line null
+16340 Donnie idle.0 line null
+16344 Sal shuffle.2 line null
+16348 Donnie idle.0 line D1.15
+16388 Vince idle.0 line null
+16536 Donnie idle.0 line null
+16548 Vince idle.0 line D1.16
+16572 Sal idle.0 line null
+16608 Vince idle.0 line null
+16620 Donnie idle.0 line D1.17
+16708 Donnie idle.0 line null
+16752 Sal deal.2 line null
+16752 Vince idle.0 line D1.18
+16920 Vince idle.0 line null
+17016 Donnie look at his cards.0 line null
+17040 Sal puff his cigar.2 line null
+17040 Vince look at his cards.0 line null
+17052 Sal look at his cards.1 line null
+17116 Donnie idle.0 line null
+17120 Vince idle.0 line null
+17132 Sal idle.0 line null
+17316 Donnie push a bet.1 line null
+17328 Donnie push a bet.1 line A6.27
+17400 Donnie idle.0 line A6.27
+17472 Sal idle.0 line E2.03
+17472 Donnie idle.0 line null
+17568 Donnie drum the rail.0 line null
+17636 Donnie idle.0 line null
+17840 Sal idle.0 line null
+17844 Sal idle.0 line B1.07
+17912 Sal idle.0 line null
+17916 Sal take a fold.0 line null
+17916 Vince fold.2 line null
+17960 Vince fold.2 line A6.70
+17968 Sal idle.0 line null
+17984 Vince idle.0 line A6.70
+18016 Vince idle.0 line null
+18052 Sal raise.1 line null
+18064 Sal raise.1 line A6.45
+18108 Sal idle.0 line A6.45
+18124 Sal idle.0 line null
+18156 Donnie call.2 line null
+18168 Donnie call.2 line A6.43
+18204 Sal puff his cigar.1 line null
+18248 Donnie idle.0 line A6.43
+18300 Sal puff his cigar.1 line A3.07
+18300 Donnie idle.0 line null
+18360 Sal puff his cigar.1 line null
+18400 Donnie drum the rail.0 line null
+18420 Sal idle.0 line null
+18460 Sal idle.0 line B1.07
+18468 Donnie idle.0 line null
+18532 Sal idle.0 line null
+18552 Sal idle.0 line A5.01
+18640 Sal idle.0 line null
+18716 Sal deal the draw.0 line null
+18716 Donnie ask for cards.1 line null
+18732 Donnie ask for cards.1 line A5.16
+18796 Sal puff his cigar.2 line null
+18816 Donnie idle.0 line A5.16
+18860 Vince sip.0 line null
+18940 Donnie idle.0 line null
+18944 Sal idle.0 line A5.05
+19028 Sal idle.0 line null
+19064 Vince idle.0 line null
+19068 Donnie fix his hair.2 line null
+19152 Donnie idle.0 line null
+19200 Sal puff his cigar.0 line null
+19340 Donnie drum the rail.0 line null
+19376 Sal idle.0 line null
+19408 Donnie idle.0 line null
+19436 Sal nudge.0 line null
+19484 Sal idle.0 line null
+19548 Sal puff his cigar.1 line null
+19588 Donnie lean back.1 line null
+19688 Donnie idle.0 line null
+19764 Sal idle.0 line null
+19928 Sal puff his cigar.0 line null
+19960 Vince sip.2 line null
+20008 Donnie sip.1 line null
+20104 Sal idle.0 line null
+20144 Donnie idle.0 line null
+20164 Vince idle.0 line null
+20216 Sal nudge.0 line null
+20232 Vince idle.0 line D5.08
+20264 Sal idle.0 line null
+20272 Sal deal the draw.0 line null
+20320 Vince idle.0 line null
+20352 Sal idle.0 line null
+20380 Sal idle.0 line A5.28
+20460 Sal dealer draws.0 line null
+20472 Sal dealer draws.0 line A5.20
+20472 Donnie play with his chain.0 line null
+20540 Sal idle.0 line A5.20
+20548 Donnie idle.0 line null
+20560 Sal idle.0 line null
+20572 Sal puff his cigar.2 line null
+20608 Sal idle.0 line A5.33
+20700 Sal idle.0 line null
+20704 Donnie push a bet.0 line null
+20716 Donnie push a bet.0 line A6.23
+20760 Donnie push a bet.0 line null
+20796 Donnie idle.0 line null
+20804 Sal idle.0 line A3.10
+20860 Sal idle.0 line null
+20884 Sal puff his cigar.0 line null
+20924 Vince smooth his jacket.0 line null
+20960 Vince idle.0 line null
+20964 Sal idle.0 line B1.09
+21100 Sal fold.1 line null
+21112 Sal fold.1 line A6.64
+21140 Donnie fix his hair.0 line null
+21148 Sal idle.0 line A6.64
+21184 Sal idle.0 line null
+21188 Sal call for the cards.0 line null
+21204 Sal call for the cards.0 line A7.01
+21224 Donnie idle.0 line null
+21240 Sal idle.0 line A7.01
+21256 Sal idle.0 line null
+21284 Sal puff his cigar.1 line null
+21308 Sal read a hand.0 line null
+21308 Donnie show his cards.2 line null
+21324 Donnie show his cards.2 line A9.17
+21360 Sal idle.0 line null
+21380 Sal read a hand.0 line null
+21408 Donnie idle.0 line A9.17
+21412 Sal read a hand.0 line A8.03
+21412 Donnie idle.0 line null
+21432 Sal idle.0 line A8.03
+21484 Sal push the pot.0 line null
+21488 Donnie idle.0 line F1.32
+21496 Donnie laugh.2 line F1.32
+21596 Donnie laugh.0 line F1.32
+21620 Sal idle.0 line null
+21704 Donnie laugh.2 line F1.32
+21804 Donnie laugh.0 line F1.32
+21828 Donnie idle.0 line F1.32
+21872 Donnie idle.0 line null
+21876 Sal idle.0 line A7.06
+21936 Sal idle.0 line null
+21940 Donnie idle.0 line A10.22
+22120 Donnie idle.0 line null
+22132 Vince idle.0 line A10.22a
+22196 Vince idle.0 line null
+22200 Sal idle.0 line A10.34
+22228 Vince lean back.0 line null
+22240 Sal idle.0 line B3.05
+22324 Vince idle.0 line null
+22568 Sal idle.0 line null
+22568 Donnie pull in the pot.2 line null
+22612 Vince idle.0 line B3.07
+22668 Donnie idle.0 line null
+22688 Sal gather the cards.0 line null
+22744 Vince idle.0 line null
+22796 Sal idle.0 line null
+22808 Sal call the ante.0 line A1.06
+22832 Sal idle.0 line A1.06
+23000 Sal idle.0 line null
+23000 Donnie ante.0 line null
+23032 Vince ante.0 line null
+23060 Sal ante.2 line null
+23092 Donnie drum the rail.0 line null
+23112 Sal idle.0 line null
+23120 Vince idle.0 line null
+23160 Donnie idle.0 line null
+23340 Sal sip.0 line null
+23344 Donnie drum the rail.0 line null
+23364 Sal idle.0 line A1.10
+23412 Donnie idle.0 line null
+23420 Sal nudge.0 line A1.10
+23468 Sal idle.0 line A1.10
+23500 Sal idle.0 line null
+23568 Donnie sip.2 line null
+23612 Vince smooth his jacket.0 line null
+23648 Vince idle.0 line null
+23720 Donnie idle.0 line null
+23808 Sal shuffle.0 line A2.01
+23948 Sal shuffle.0 line null
+24036 Sal puff his cigar.2 line null
+24048 Sal deal.0 line null
+24312 Donnie look at his cards.1 line null
+24336 Sal idle.0 line null
+24336 Vince look at his cards.1 line null
+24348 Sal look at his cards.0 line null
+24400 Donnie idle.0 line null
+24416 Vince idle.0 line null
+24428 Sal idle.0 line null
+24624 Donnie knock.0 line null
+24636 Donnie knock.0 line A6.08
+24676 Donnie knock.0 line null
+24704 Donnie eat a peanut.0 line null
+24728 Sal idle.0 line A3.02
+24772 Donnie idle.0 line null
+24808 Sal idle.0 line null
+24816 Sal puff his cigar.0 line null
+24816 Donnie idle.0 line D2.109
+24860 Sal wave it back.0 line null
+24908 Sal idle.0 line null
+24968 Sal idle.0 line B1.01
+24968 Donnie idle.0 line null
+25044 Sal idle.0 line null
+25044 Vince knock.0 line null
+25048 Sal wave it back.0 line null
+25092 Vince knock.0 line A6.05
+25096 Sal idle.0 line null
+25128 Vince idle.0 line A6.05
+25140 Vince idle.0 line null
+25180 Sal idle.0 line B10.01
+25268 Sal idle.0 line null
+25272 Sal push a bet.0 line null
+25272 Vince idle.0 line D3.07
+25324 Sal idle.0 line null
+25332 Vince idle.0 line null
+25360 Sal idle.0 line A6.12
+25404 Sal idle.0 line null
+25412 Donnie call.0 line null
+25452 Donnie call.0 line A6.39
+25496 Donnie sip.0 line null
+25516 Sal puff his cigar.2 line null
+25540 Sal idle.0 line A3.07
+25600 Sal idle.0 line null
+25640 Donnie idle.0 line null
+25660 Sal idle.0 line B1.07
+25728 Sal idle.0 line null
+25732 Sal take a fold.0 line null
+25732 Vince fold.0 line null
+25776 Vince fold.0 line A6.73
+25784 Sal idle.0 line null
+25800 Vince idle.0 line A6.73
+25848 Vince idle.0 line null
+25868 Sal idle.0 line A5.01
+25952 Sal idle.0 line null
+25956 Vince idle.0 line D2.110
+25996 Vince idle.0 line null
+26008 Donnie idle.0 line D2.111
+26156 Sal idle.0 line A4.03
+26156 Donnie idle.0 line null
+26244 Sal deal the draw.0 line null
+26244 Donnie ask for cards.2 line null
+26256 Donnie ask for cards.2 line A5.14
+26292 Donnie ask for cards.2 line null
+26324 Sal idle.0 line null
+26328 Donnie idle.0 line null
+26344 Donnie drum the rail.0 line null
+26348 Sal idle.0 line A5.05
+26412 Sal deal the draw.0 line A5.05
+26412 Donnie idle.0 line null
+26436 Sal deal the draw.0 line A5.28
+26492 Sal idle.0 line A5.28
+26516 Sal idle.0 line null
+26528 Vince idle.0 line D2.112
+26612 Sal dealer draws.0 line null
+26680 Sal dealer draws.0 line A5.22
+26680 Vince idle.0 line null
+26692 Sal idle.0 line A5.22
+26780 Sal idle.0 line null
+26824 Sal idle.0 line A5.33
+26920 Sal idle.0 line null
+26920 Donnie idle.0 line D2.113
+27088 Donnie knock.1 line null
+27104 Donnie knock.1 line A6.08
+27140 Donnie knock.1 line null
+27172 Donnie idle.0 line null
+27188 Sal square the deck.0 line null
+27192 Sal square the deck.0 line A3.01
+27340 Sal square the deck.0 line null
+27344 Sal square the deck.0 line B1.04
+27364 Sal idle.0 line B1.04
+27424 Sal call.2 line null
+27436 Sal call.2 line A6.29
+27472 Sal call.2 line null
+27476 Sal idle.0 line null
+27528 Sal idle.0 line D2.114
+27608 Sal take a fold.0 line D2.114
+27608 Donnie fold.1 line null
+27660 Sal idle.0 line D2.114
+27676 Sal idle.0 line null
+27680 Donnie fold.1 line A6.76
+27700 Donnie idle.0 line A6.76
+27832 Sal call for the cards.0 line null
+27832 Donnie idle.0 line null
+27844 Sal call for the cards.0 line A7.05
+27852 Donnie sip.1 line null
+27884 Sal idle.0 line A7.05
+27900 Sal read a hand.0 line A7.05
+27928 Vince smooth his jacket.0 line null
+27952 Sal idle.0 line A7.05
+27964 Vince idle.0 line null
+27972 Sal idle.0 line A8.01
+27988 Donnie idle.0 line null
+28064 Sal idle.0 line B13.05
+28228 Donnie play with his chain.0 line null
+28304 Donnie idle.0 line null
+28312 Sal show his cards.1 line null
+28328 Sal show his cards.1 line A9.07
+28372 Sal show his cards.1 line null
+28384 Sal idle.0 line null
+28404 Sal push the pot.0 line null
+28416 Sal push the pot.0 line A10.13
+28540 Sal lean back.0 line A10.13
+28592 Donnie play with his chain.0 line null
+28628 Sal idle.0 line A10.13
+28648 Sal idle.0 line null
+28652 Sal pull in the pot.2 line null
+28652 Donnie play with his chain.0 line B13.06
+28668 Donnie idle.0 line B13.06
+28760 Sal idle.0 line null
+28772 Sal gather the cards.0 line null
+28824 Donnie idle.0 line null
+28880 Sal idle.0 line null
+28892 Sal call the ante.0 line A1.01
+28916 Sal idle.0 line A1.01
+28948 Sal idle.0 line null
+28948 Donnie ante.1 line null
+28980 Vince ante.2 line null
+29008 Sal ante.0 line null
+29032 Donnie idle.0 line null
+29060 Sal idle.0 line null
+29080 Sal puff his cigar.1 line null
+29104 Vince idle.0 line null
+29144 Donnie play with his chain.0 line null
+29152 Vince sip.0 line null
+29216 Sal shuffle.1 line null
+29220 Sal shuffle.1 line E4.04
+29220 Donnie idle.0 line null
+29356 Vince idle.0 line null
+29380 Sal shuffle.1 line null
+29428 Vince idle.0 line E4.05
+29444 Sal idle.0 line null
+29500 Vince idle.0 line null
+29516 Sal deal.1 line null
+29516 Donnie idle.0 line E4.06
+29628 Donnie idle.0 line null
+29780 Donnie look at his cards.2 line null
+29804 Sal sip.1 line null
+29804 Vince look at his cards.2 line null
+29816 Sal look at his cards.1 line null
+29880 Donnie idle.0 line null
+29884 Vince idle.0 line null
+29896 Sal idle.0 line null
+30040 Donnie push a bet.1 line null
+30048 Vince shoot his cuffs.0 line null
+30052 Donnie push a bet.1 line A6.23
+30084 Vince idle.0 line null
+30100 Donnie push a bet.1 line null
+30124 Donnie idle.0 line null
+30144 Sal idle.0 line A3.07
+30156 Donnie sip.2 line null
+30200 Sal idle.0 line null
+30308 Donnie idle.0 line null
+30360 Sal idle.0 line B1.09
+30496 Sal idle.0 line null
+30496 Vince call.2 line null
+30568 Sal call.1 line null
+30580 Sal call.1 line A6.33
+30592 Vince idle.0 line null
+30596 Donnie play with his chain.0 line null
+30620 Sal idle.0 line A6.33
+30672 Donnie idle.0 line null
+30804 Sal idle.0 line null
+30816 Sal idle.0 line A5.01
+30904 Sal idle.0 line null
+30908 Sal puff his cigar.2 line null
+30968 Sal deal the draw.0 line null
+30968 Donnie ask for cards.0 line null
+30980 Donnie ask for cards.0 line A5.15
+31024 Donnie ask for cards.0 line null
+31048 Sal idle.0 line null
+31060 Donnie idle.0 line null
+31072 Sal idle.0 line A5.05

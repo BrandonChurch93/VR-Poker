@@ -1,0 +1,63 @@
+THE RED ROW OF tests/table.loosesteps (the joiner's first red link 19c93e12 = the lay of a093d006) - PRINT AND BARS
+generated_men_builder, written 9:41 AM MT, Dec 9, 2026 (clock read by TZ=America/Boise date).
+
+TREE (scratch): a093d006 merged with 6a1c325a, plus the shove trial's reach.ts (blob 88cee1a8) and tests/men.shovehold.
+Between the two sides ONE file differs: src/scenes/sal/puppet/system.ts, blob 5b26e9b8 (ab14c7dc's parent) / 057ef3ea (ab14c7dc).
+All numbers MEASURED, rough, seed 2, the list read; a clock tick 16.67 ms, a drawn step 4 ticks.
+
+1. THE FILE ALONE
+ parent blob: exit 0, 1 passed, 0 over 60 mm, largest 55.7 mm at tick 26,361 (card.17, Sal idle), 222 s.
+ ab14c7dc:    exit 1, 1 failed, 2 cards over 60 mm, largest 60.5 mm at tick 31,056 (card.39, Sal "deal the draw"), 220 s.
+
+2. WHERE THE NIGHTS PART
+ Tick 21,488: Donnie's laugh is row F1.32 on the parent and F1.33 on ab14c7dc (the laugh said in a moment now counts as
+ his last row, so his next pick is another: the ruling's own end, B4826 (3)). His laugh then begins at 21,496 / 21,504
+ and every row after is said at other ticks. By tick 31,056: 760 / 755 changes of action or line of the three men.
+
+3. THE TWO STEPS (first tick of Sal's "deal the draw": his five fan cards start down to his row, his left hand takes
+   the first step of the action)
+ ab14c7dc, cut at tick 31,056 (Sal idle since 30,708):
+   look: "pot", head and shoulders together (variant 1), begun 31,012; a new look at Donnie (variant 2) begins on the cut.
+   left hold, drawn steps before the cut: 0.62 0.67 0.71 0.75 1.82 3.84 5.94 8.21 10.67 13.26 mm; on the cut 26.53 mm.
+   left hold's place: [320.2, 826.1, -567.4] at 31,016, [290.8, 832.8, -535.4] at 31,052, [268.9, 837.2, -521.1] at 31,056.
+   right hold: [-166.6, 877.9, -440.1] at 31,016, [-206.5, 884.6, -459.4] at 31,052 (both hands swing about his body).
+   cards on the cut: card.5 59.06, card.40 59.45, card.38 59.80, card.10 60.14, card.39 60.52 mm.
+   card.39: [264.8, 907.6, -518.7] to [216.4, 897.7, -483.7]; then 12.18, 48.71, 48.71, 22.10, 46.16 x3 mm.
+ parent, cut at tick 30,968 (Sal "puff his cigar" since 30,908; look at Donnie since 30,852):
+   left hold, drawn steps before the cut: 0.65 0.60 0.54 0.47 0.40 mm; on the cut 12.12 mm.
+   cards on the cut: 46.42, 46.82, 47.18, 47.54, 47.93 mm (card.39).
+   card.39: [281.5, 898.6, -536.1] to [242.5, 890.4, -509.5]; then 13.12, 52.49, 52.49, 22.70, 50.11 x3 mm.
+
+4. EVERY DEAL'S CUT OF THE NIGHT ON ab14c7dc (27 cuts of "deal the draw" / "dealer draws" with a card of his fan moving)
+ left hold's step on the cut: 5.07 to 14.29 mm on 26 cuts, 26.53 mm on one (31,056).
+ his fan's largest step on the cut: 24.97 to 50.39 mm on 26 cuts, 60.52 mm on one.
+ fan's largest less the hold's own step: 12.53 (one, dealer draws), 32.59 to 38.58 mm on the other 26.
+ So (STATED, from these rows): with the largest way part read, 38.58 mm, a hold's cut step over 21.42 mm crosses 60 mm.
+ Sal's idle steps on that night: 11,267; left hold over 8 mm a step on 1,849 of them, over 12.6 mm on 1,373.
+ Three other cuts fell on a moving hand (step before 21.31, 15.18, 13.27 mm) and their cut steps were 11.95, 12.44, 6.10 mm:
+ a moving hand alone does not make it. UNKNOWN: why the shoulder look of 31,012 adds to the cut and those three do not.
+
+5. WHOSE CODE
+ The card's way from hand to row, 1/12 a tick (FAN_WAY_TICKS 12): src/scenes/table/draw.ts, cards.ts (the table's).
+ The hold's step on a cut and the hands' swing in a look: src/scenes/sal/built/man.ts, puppet/pose.ts (Sal's second's).
+ ab14c7dc writes neither; it writes which laugh row counts.
+
+6. BARS for a mend (B5174 (2), B5175 (2)), said before any build
+ M1 tests/table.loosesteps alone: 1 of 1, 0 over 60 mm (the table's bar, not moved).
+ M2 tests/table.fansteps alone: 6 of 6 (the joiner's read on 6a1c325a: 6 passed, 312.05 s; on 19c93e12 5 of 6).
+ M3 tests/men.laughcount 25 of 25 (B4826 (3), B4842 (2)).
+ M4 the pins of the six commits as on a093d006: tests/men.rowswhole, men.lookstand (27 / 37 / 37), men.laughcount,
+    men.headcost (seed 2's string), men.pacebefore: no count and no string moved.
+ M5 the change is in src/scenes/sal/puppet/system.ts alone; no test touched; no limit lengthened; tsc 0.
+ M6 the mend is a rule that says why the cut's step is under 60 mm on any night: on the list of section 4 taken again,
+    every cut's largest fan step is at most 60 mm. A change that only moves the night to one where no cut falls on the
+    swinging hand is not a mend (B843 (2), B3435) and is not built.
+
+7. WHAT THE PRINT SAYS OF M1 TO M6 TOGETHER (STATED: reasoning from sections 2 to 5 and the six commits' own messages; no build was run)
+ M3 fixes that the night differs from tick 21,488 on. M4 fixes that night as it is: tests/men.headcost's seed 2
+ string was written after the laugh's mend (ce54559c). system.ts draws no hand and no card: what it writes of the
+ cut of 31,056 is the look begun at 31,012 and the tick the action starts. A change there that keeps M4 keeps both;
+ a change that moves either moves the night again (M4), and whether the new night's cuts miss a swinging hand is
+ chance, not a rule (M6). So in that one file M1, M4 and M6 do not hold together. No build made.
+ What would hold all six lies in the two other lanes: the hold's cut step at most 21.42 mm (Sal's built hand), or the
+ fan's first tick of way at most 33.47 mm with a hold's step of 26.53 mm (the table's draw).

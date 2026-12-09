@@ -1,0 +1,9 @@
+loosesteps parent exit 0 222 s; system.ts 5b26e9b8 (ended 09:18:51)
+loosesteps tip exit 1 220 s; system.ts 057ef3ea (ended 09:22:31)
+probe tip exit 1 94 s
+probe parent exit 1 95 s
+probe parent968 exit 1 92 s
+p4 tip exit 1 95 s
+p4 parent exit 1 95 s
+p5 tip exit 1 97 s
+cuts tip exit 1 220 s
