@@ -1,0 +1,1 @@
+mouthSmileLeft=1.0,mouthSmileRight=1.0,mouthStretchLeft=0.45,mouthStretchRight=0.45,eyeSquintLeft=0.57,eyeSquintRight=0.57,cheekSquintLeft=0.5,cheekSquintRight=0.5,browInnerUp=0.9,noseSneerLeft=0.11,noseSneerRight=0.11,jawOpen=0.36,mouthLowerDownLeft=0.2,mouthLowerDownRight=0.2,mouthUpperUpLeft=0.14,mouthUpperUpRight=0.14
