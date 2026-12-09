@@ -579,13 +579,16 @@ for (const tier of ["film", "rough"] as const) {
       expect(rows).toEqual(Object.fromEntries(Object.keys(rows).map((k) => [k, { eye: true, face: true, thick: true, outside: true, slope: true }])));
     });
 
+    // The stick where the page lays it (lead's B4411 B): this row and the closed faces' row below read the stick at the
+    // faces' own pose, taken from the page's own code (FACES_OWN_POSE: src/faces/names.ts OWN_POSE.Vince) and from no copied
+    // number; until then both read it as the head file lays it, which the page does not draw. The bars are not moved.
     it.skipIf(!there)("in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it", () => {
       const seat = seatOfTheStick();
       if (!seat) return;
-      const stick = stickOf(seat.glb, LAUGH_AT_JAW_050);
+      const stick = stickOf(seat.glb, LAUGH_AT_JAW_050, FACES_OWN_POSE);
       const near = nearestTo(stick.along, posed(seat.prim, LAUGH_AT_JAW_050), seat.kinds.lowerJaw!);
       const clear = near.m - stick.radius;
-      console.log(`faces: Vince's ${tier} head, the laugh with jawOpen 0.50: the toothpick (${mm(stick.length)} mm long, radius ${mm(stick.radius)} mm) stands ${mm(clear)} mm clear of the lower jaw's skin at ${(near.at * 0.5).toFixed(1)} mm along from its inner end`);
+      console.log(`faces: Vince's ${tier} head, the laugh with jawOpen 0.50: the toothpick (${mm(stick.length)} mm long, radius ${mm(stick.radius)} mm) ${poseSaid} stands ${mm(clear)} mm clear of the lower jaw's skin at ${(near.at * 0.5).toFixed(1)} mm along from its inner end`);
       expect(clear).toBeLessThanOrEqual(0.0005);
       expect(clear).toBeGreaterThanOrEqual(-0.0003);
     });
@@ -719,14 +722,14 @@ for (const tier of ["film", "rough"] as const) {
       const rows: Record<string, { upper: boolean; lower: boolean; free: boolean }> = {};
       for (const name of ["rest", "scowl", "sideEye", "smile"]) {
         const face = FACES[name]!;
-        const stick = stickOf(seat.glb, face);
+        const stick = stickOf(seat.glb, face, FACES_OWN_POSE);
         const P = posed(seat.prim, face);
         const upper = nearestTo(stick.along, P, seat.kinds.upperShowing!);
         const lower = nearestTo(stick.along, P, seat.kinds.lowerShowing!);
         // past the lips: from 4 mm beyond where the stick is nearest to a lip's showing skin, out to its outer end
         const from = Math.max(upper.at, lower.at) + 8;
         const past = nearestTo(stick.along.slice(from), P, seat.kinds.skin!);
-        console.log(`faces: Vince's ${tier} head, ${name}: the toothpick's middle line comes within ${mm(upper.m)} mm of the upper lip's showing skin (at ${(upper.at * 0.5).toFixed(1)} mm along) and ${mm(lower.m)} mm of the lower lip's (at ${(lower.at * 0.5).toFixed(1)} mm); radius ${mm(stick.radius)} mm; past the lips it stays ${mm(past.m - stick.radius)} mm clear of all skin`);
+        console.log(`faces: Vince's ${tier} head, ${name}: the toothpick ${poseSaid}: its middle line comes within ${mm(upper.m)} mm of the upper lip's showing skin (at ${(upper.at * 0.5).toFixed(1)} mm along) and ${mm(lower.m)} mm of the lower lip's (at ${(lower.at * 0.5).toFixed(1)} mm); radius ${mm(stick.radius)} mm; past the lips it stays ${mm(past.m - stick.radius)} mm clear of all skin`);
         rows[name] = { upper: upper.m <= stick.radius, lower: lower.m <= stick.radius, free: past.m - stick.radius >= 0 };
       }
       expect(rows).toEqual(Object.fromEntries(Object.keys(rows).map((k) => [k, { upper: true, lower: true, free: true }])));
@@ -875,6 +878,137 @@ for (const tier of ["film", "rough"] as const) {
       console.log(`faces: Vince's ${tier} head, the laugh's opening from the seat, ${opening.wideMm.toFixed(1)} mm wide: ${opening.at004.toFixed(3)} at 0.04 of its width from his left corner (was ${was.at004}), ${opening.at0076.toFixed(3)} at 0.076 (was ${was.at0076}), ${opening.at015.toFixed(3)} at 0.15, ${opening.atTheMiddle.toFixed(3)} at the middle`);
       expect(opening.at004, "the seat's reading at 0.04 of the width").toBeLessThanOrEqual(was.at004);
       expect(opening.at0076, "the seat's reading at 0.076 of the width").toBeLessThanOrEqual(was.at0076);
+    });
+
+    // THE LIPS SHUT AT REST (lead's B4554 (2)). The lips' edge is the head's (B4318), so the closing is the pair's own: at
+    // rest none of the mouth's light parts (a tooth, the gums, the tongue) shows between the lips. The first mouth's VT70
+    // (his Report 186) found the upper teeth showing through pair x's lips with his fit's closing off: 43 px lighter by
+    // over 40 Lum in one line of his 1,080 px rest draw, the slit 0.14 mm median, 0.19 mm largest, in 32 columns.
+    // Read on the file as shipped, which is the head with the mouth's closing off, in two states: the file's own rest (no
+    // weight at all, the places his closing moves) and his resting face as the presets hold it (FACES.rest). Drawn flat,
+    // 0.05 mm a cell, the nearest surface a cell, from the front and from the proofs' eye (ACROSS, UP: 18.8 degrees off
+    // the front), in the box of the lips' rim and 2 mm round it; every triangle that reaches into the box is drawn; the
+    // stick is not drawn, so it hides nothing. Asked: 0 cells of a tooth, the gums or the tongue in both states from both
+    // eyes. Printed and not asked: cells of the lining and of the skin behind the lips (the dark between shut lips).
+    // Pair x reads here, film: no weight 154 cells of the upper teeth from the front (60 columns, the tallest 0.20 mm)
+    // and 624 from the proofs' eye (80 columns, the tallest 0.55 mm), his resting face 0 and 0; rough 0 in all four.
+    const mouthPartsBetweenTheLips = (face: Readonly<Record<string, number>>, view: "front" | "proofs") => {
+      const seat = seatOfTheStick();
+      if (!seat) return null;
+      const head = seat.glb.parts.get("head")!;
+      const numbers = head.extras.partNumbers as Numbers;
+      const prim = seat.prim;
+      const n = prim.positions.length / 3;
+      const part = prim.partOfPoint!;
+      const behind = new Uint8Array(n);
+      for (const i of (head.extras.skinBehindTheLips as number[] | undefined) ?? []) behind[i] = 1;
+      const NAMES = ["nothing", "the showing skin", "the skin behind the lips", "the upper teeth", "the lower teeth", "the gums", "the tongue", "the lining", "another part"] as const;
+      const kindOf = (a: number, b: number, c: number): number => {
+        const p = part[a]!;
+        if (p === numbers.skin) return behind[a] || behind[b] || behind[c] ? 2 : 1;
+        if (p === numbers.teeth_upper) return 3;
+        if (p === numbers.teeth_lower) return 4;
+        if (p === numbers.gums) return 5;
+        if (p === numbers.tongue) return 6;
+        if (p === numbers.mouth_interior) return 7;
+        return 8;
+      };
+      const P = posed(prim, face);
+      const A = view === "front" ? [1, 0, 0] : ACROSS;
+      const U = view === "front" ? [0, 1, 0] : UP;
+      const D = [A[1]! * U[2]! - A[2]! * U[1]!, A[2]! * U[0]! - A[0]! * U[2]!, A[0]! * U[1]! - A[1]! * U[0]!];
+      const dot = (i: number, v: readonly number[]) => P[3 * i]! * v[0]! + P[3 * i + 1]! * v[1]! + P[3 * i + 2]! * v[2]!;
+      const CELL = 0.00005;
+      let x0 = Infinity;
+      let x1 = -Infinity;
+      let y0 = Infinity;
+      let y1 = -Infinity;
+      for (const i of seat.rim) {
+        x0 = Math.min(x0, dot(i, A));
+        x1 = Math.max(x1, dot(i, A));
+        y0 = Math.min(y0, dot(i, U));
+        y1 = Math.max(y1, dot(i, U));
+      }
+      x0 -= 0.002;
+      x1 += 0.002;
+      y0 -= 0.002;
+      y1 += 0.002;
+      const w = Math.trunc((x1 - x0) / CELL);
+      const h = Math.trunc((y1 - y0) / CELL);
+      const X = new Float64Array(n);
+      const Y = new Float64Array(n);
+      const Z = new Float64Array(n);
+      for (let i = 0; i < n; i++) {
+        X[i] = (dot(i, A) - x0) / CELL;
+        Y[i] = (y1 - dot(i, U)) / CELL;
+        Z[i] = dot(i, D);
+      }
+      const depth = new Float64Array(w * h).fill(-1e9);
+      const shows = new Uint8Array(w * h);
+      for (let t = 0; t < prim.indices.length; t += 3) {
+        const a = prim.indices[t]!;
+        const b = prim.indices[t + 1]!;
+        const c = prim.indices[t + 2]!;
+        const cx0 = Math.max(Math.floor(Math.min(X[a]!, X[b]!, X[c]!)), 0);
+        const cx1 = Math.min(Math.ceil(Math.max(X[a]!, X[b]!, X[c]!)), w - 1);
+        const cy0 = Math.max(Math.floor(Math.min(Y[a]!, Y[b]!, Y[c]!)), 0);
+        const cy1 = Math.min(Math.ceil(Math.max(Y[a]!, Y[b]!, Y[c]!)), h - 1);
+        if (cx0 > cx1 || cy0 > cy1) continue;
+        const den = (Y[b]! - Y[c]!) * (X[a]! - X[c]!) + (X[c]! - X[b]!) * (Y[a]! - Y[c]!);
+        if (Math.abs(den) < 1e-12) continue;
+        const kind = kindOf(a, b, c);
+        for (let gy = cy0; gy <= cy1; gy++)
+          for (let gx = cx0; gx <= cx1; gx++) {
+            const px = gx + 0.5;
+            const py = gy + 0.5;
+            const la = ((Y[b]! - Y[c]!) * (px - X[c]!) + (X[c]! - X[b]!) * (py - Y[c]!)) / den;
+            const lb = ((Y[c]! - Y[a]!) * (px - X[c]!) + (X[a]! - X[c]!) * (py - Y[c]!)) / den;
+            const lc = 1 - la - lb;
+            if (la < 0 || lb < 0 || lc < 0) continue;
+            const z = la * Z[a]! + lb * Z[b]! + lc * Z[c]!;
+            if (z > depth[gy * w + gx]!) {
+              depth[gy * w + gx] = z;
+              shows[gy * w + gx] = kind;
+            }
+          }
+      }
+      const cells: Record<string, number> = {};
+      for (const name of NAMES) cells[name] = 0;
+      const column = new Int32Array(w);
+      for (let k = 0; k < w * h; k++) {
+        cells[NAMES[shows[k]!]!]!++;
+        if (shows[k]! >= 3 && shows[k]! <= 6) column[k % w]!++;
+      }
+      let columns = 0;
+      let tallest = 0;
+      let first = -1;
+      let last = -1;
+      for (let gx = 0; gx < w; gx++)
+        if (column[gx]! > 0) {
+          columns++;
+          tallest = Math.max(tallest, column[gx]!);
+          if (first < 0) first = gx;
+          last = gx;
+        }
+      return { cells, light: cells["the upper teeth"]! + cells["the lower teeth"]! + cells["the gums"]! + cells["the tongue"]!, columns, tallestMm: tallest * CELL * 1000, fromMm: first < 0 ? null : (x0 + first * CELL) * 1000, toMm: last < 0 ? null : (x0 + (last + 1) * CELL) * 1000, wide: w, high: h };
+    };
+
+    it.skipIf(!there)("at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))", () => {
+      const light: Record<string, number> = {};
+      for (const [said, face] of [["his resting face", FACES.rest!], ["no weight at all", {}]] as const)
+        for (const view of ["front", "proofs"] as const) {
+          const read = mouthPartsBetweenTheLips(face, view);
+          if (!read) return;
+          const c = read.cells;
+          console.log(
+            `faces: Vince's ${tier} head, ${said}, from the ${view === "front" ? "front" : "proofs' eye"}, ${read.wide} by ${read.high} cells of 0.05 mm round the lips' rim: ` +
+              `the upper teeth ${c["the upper teeth"]}, the lower teeth ${c["the lower teeth"]}, the gums ${c["the gums"]}, the tongue ${c["the tongue"]} cells` +
+              (read.columns ? ` in ${read.columns} columns from ${read.fromMm!.toFixed(2)} to ${read.toMm!.toFixed(2)} mm across, the tallest ${read.tallestMm.toFixed(2)} mm` : "") +
+              `; not asked: the lining ${c["the lining"]}, the skin behind the lips ${c["the skin behind the lips"]}, nothing ${c["nothing"]}`,
+          );
+          light[`${said}, ${view === "front" ? "the front" : "the proofs' eye"}`] = read.light;
+        }
+      expect(light).toEqual({ "his resting face, the front": 0, "his resting face, the proofs' eye": 0, "no weight at all, the front": 0, "no weight at all, the proofs' eye": 0 });
     });
 
     // A mend of one shape may not move another unseen (lead's B1855 (4)(a)). The corner mend of d561c55a was a mend of jawOpen;

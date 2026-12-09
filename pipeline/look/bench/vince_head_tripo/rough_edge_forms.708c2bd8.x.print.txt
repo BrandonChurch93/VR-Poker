@@ -1,0 +1,110 @@
+rough_edge_forms_print.py at commit 708c2bd8c5081ded9ac44655ca47becfd530a542, zero +changes: true; "headMirrored": false; the pair read: pair x as placed (be506651), film blob c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81 (9990576 B), rough blob 83483fad785a2a51de3b094bd46f2ae5352e6b7e (3540812 B); the head's place from the dump laugh.film.json (page_weights.mjs, line C6.21); no still drawn, no head file made
+the faces' own laugh: {"mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "mouthStretchLeft": 0.45, "mouthStretchRight": 0.45, "eyeSquintLeft": 0.5700000000000001, "eyeSquintRight": 0.5700000000000001, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "browInnerUp": 0.9, "noseSneerLeft": 0.11, "noseSneerRight": 0.11, "jawOpen": 0.36, "mouthLowerDownLeft": 0.2, "mouthLowerDownRight": 0.2, "mouthUpperUpLeft": 0.14, "mouthUpperUpRight": 0.14}
+the head's place (the dump's "world", tick 1260, line C6.21): [0.665373, 0.029865, -0.745913, 0, 0.010752, 0.998712, 0.049578, 0, 0.746433, -0.041008, 0.664195, 0, -0.799019, 1.322833, 0.092054, 1]; the eye 0,1.25,0.898,-0.827,1.26,0,13.3; cells of 0.1 px; px of 1280 by 720, rows written with a minus so that + is up
+the bar (lead's B4681): rough's lower lip's upper edge over film's by at most 3 px in every column between the columns of rough's points 1756 and 1782 (x 429.6 to 472.0)
+
+FILM's showing edge of the lower lip there (the sides between a showing triangle and one behind the lips), point by point: the still's px; rest mm
+  5858 - 5867: (426.4, -510.4) to (438.8, -520.1); at rest [-28.94, -107.48, 52.63], [-25.86, -108.22, 55.37]
+  5867 - 5966: (438.8, -520.1) to (451.9, -528.4); at rest [-25.86, -108.22, 55.37], [-22.34, -108.77, 57.43]
+  5952 - 5966: (464.5, -535.8) to (451.9, -528.4); at rest [-19.06, -109.29, 59.18], [-22.34, -108.77, 57.43]
+  5951 - 5952: (466.1, -533.5) to (464.5, -535.8); at rest [-18.13, -108.28, 58.51], [-19.06, -109.29, 59.18]
+  5951 - 5982: (466.1, -533.5) to (479.5, -539.7); at rest [-18.13, -108.28, 58.51], [-14.77, -108.64, 59.91]
+  5982 - 6009: (479.5, -539.7) to (491.8, -548.0); at rest [-14.77, -108.64, 59.91], [-12.13, -110.1, 61.2]
+  5880 - 6009: (506.7, -548.6) to (491.8, -548.0); at rest [-8.61, -109.9, 61.89], [-12.13, -110.1, 61.2]
+ROUGH's showing edge there:
+  1756 - 1781: (429.6, -512.5) to (469.2, -531.5); film's edge at those two columns -513.0, -534.9 (rough's point over it +0.5, +3.4 px); at rest [-28.35, -107.42, 53.05], [-17.6, -108.1, 58.69]
+  1767 - 1781: (508.1, -545.2) to (469.2, -531.5); film's edge at those two columns -548.4, -534.9 (rough's point over it +3.2, +3.4 px); at rest [-8.48, -109.59, 61.87], [-17.6, -108.1, 58.69]
+rough's point 1782 (472.0, -536.9) is no point of that edge: it stands 4.4 px under the edge's side of 1781 and 1767 at its column
+  rough's 1756: film's nearest showing point at rest 5858, 0.73 mm off; in the laugh's still rough's stands (+3.3, -2.1) px from it; the laugh's rows that differ most there (rough less film, mm up, at the laugh's weight): jawOpen -0.39, mouthSmileRight -0.35, mouthLowerDownRight -0.04
+  rough's 1781: film's nearest showing point at rest 5951, 0.59 mm off; in the laugh's still rough's stands (+3.0, +2.0) px from it; the laugh's rows that differ most there (rough less film, mm up, at the laugh's weight): jawOpen +0.79, mouthSmileRight -0.19, mouthSmileLeft -0.07
+  rough's 1782: film's nearest showing point at rest 5951, 1.54 mm off; in the laugh's still rough's stands (+5.9, -3.4) px from it; the laugh's rows that differ most there (rough less film, mm up, at the laugh's weight): jawOpen +0.63, mouthSmileRight -0.52, mouthSmileLeft -0.31
+  rough's 1767: film's nearest showing point at rest 5880, 0.34 mm off; in the laugh's still rough's stands (+1.4, +3.4) px from it; the laugh's rows that differ most there (rough less film, mm up, at the laugh's weight): jawOpen +1.01, mouthSmileRight -0.04, mouthLowerDownLeft -0.02
+
+AS IT STANDS (the greatest turn between two showing triangles on a side at points 1756, 1781, 1782: 19.4 at rest, 27.2 in the laugh)
+   nothing changed
+   points 7439, triangles 12646; the bar: over 3 px in 339 of 424 columns (x 438.0 to 471.9), at the most +6.55 at x 464.2: RED; the least +0.44 at x 429.6 (rough under film by 3 px or more in 0 columns); median +4.10
+   the greatest turn between two showing triangles on a side, one of them new or changed: 0.0 at rest, 0.0 in the laugh; the least area of a new or changed triangle at rest nan mm2 (0 such triangles)
+
+-- B4681's form as ruled: ONE new point on the side 1756 - 1782, standing on film's skin where it lies nearest to the side (by the rest places), at five places along the side --
+
+as ruled, at 0.30 of the way from 1756
+   new point 7439 on the side 1756 - 1782 at film's [5966, 5867, 5860] by [0.11, 0.89, 0.0] (0.83 mm from the side at rest)
+   points 7440, triangles 12648; the bar: over 3 px in 339 of 424 columns (x 438.0 to 471.9), at the most +6.55 at x 464.2: RED; the least +0.44 at x 429.6 (rough under film by 3 px or more in 0 columns); median +4.10
+   the greatest turn between two showing triangles on a side, one of them new or changed: 26.2 at rest, 91.6 in the laugh; the least area of a new or changed triangle at rest 2.88 mm2 (4 such triangles)
+
+as ruled, at 0.50 of the way from 1756
+   new point 7439 on the side 1756 - 1782 at film's [5966, 5867, 5860] by [0.74, 0.26, 0.0] (0.84 mm from the side at rest)
+   points 7440, triangles 12648; the bar: over 3 px in 339 of 424 columns (x 438.0 to 471.9), at the most +6.55 at x 464.2: RED; the least +0.44 at x 429.6 (rough under film by 3 px or more in 0 columns); median +4.10
+   the greatest turn between two showing triangles on a side, one of them new or changed: 21.5 at rest, 50.0 in the laugh; the least area of a new or changed triangle at rest 3.86 mm2 (4 such triangles)
+
+as ruled, at 0.70 of the way from 1756
+   new point 7439 on the side 1756 - 1782 at film's [5953, 5952, 5966] by [0.0, 0.41, 0.59] (0.79 mm from the side at rest)
+   points 7440, triangles 12648; the bar: over 3 px in 339 of 424 columns (x 438.0 to 471.9), at the most +6.55 at x 464.2: RED; the least +0.44 at x 429.6 (rough under film by 3 px or more in 0 columns); median +4.10
+   the greatest turn between two showing triangles on a side, one of them new or changed: 29.7 at rest, 89.0 in the laugh; the least area of a new or changed triangle at rest 2.02 mm2 (4 such triangles)
+
+as ruled, at 0.82 of the way from 1756
+   new point 7439 on the side 1756 - 1782 at film's [5953, 5952, 5966] by [0.0, 0.82, 0.18] (0.74 mm from the side at rest)
+   points 7440, triangles 12648; the bar: over 3 px in 339 of 424 columns (x 438.0 to 471.9), at the most +6.55 at x 464.2: RED; the least +0.44 at x 429.6 (rough under film by 3 px or more in 0 columns); median +4.10
+   the greatest turn between two showing triangles on a side, one of them new or changed: 88.6 at rest, 127.2 in the laugh; the least area of a new or changed triangle at rest 0.93 mm2 (4 such triangles)
+
+as ruled, at 0.90 of the way from 1756
+   new point 7439 on the side 1756 - 1782 at film's [5981, 5951, 5952] by [0.06, 0.43, 0.51] (0.21 mm from the side at rest)
+   points 7440, triangles 12648; the bar: over 3 px in 339 of 424 columns (x 438.0 to 471.9), at the most +6.55 at x 464.2: RED; the least +0.44 at x 429.6 (rough under film by 3 px or more in 0 columns); median +4.10
+   the greatest turn between two showing triangles on a side, one of them new or changed: 29.0 at rest, 120.7 in the laugh; the least area of a new or changed triangle at rest 0.70 mm2 (4 such triangles)
+
+-- other forms (none of them ruled; printed so that the bar can be read on each before a word) --
+
+ONE new point on the side that holds the edge (1756 - 1781), at film's edge point 5952 (the notch in film's edge)
+   new point 7439 on the side 1756 - 1781 at film's [5952] by [1.0] (1.67 mm from the side at rest)
+   points 7440, triangles 12648; the bar: over 3 px in 173 of 424 columns (x 449.7 to 471.9), at the most +3.65 at x 471.5: RED; the least -0.15 at x 466.4 (rough under film by 3 px or more in 0 columns); median +2.75
+   the greatest turn between two showing triangles on a side, one of them new or changed: 163.3 at rest, 158.1 in the laugh; the least area of a new or changed triangle at rest 1.16 mm2 (4 such triangles)
+
+ONE new point on 1756 - 1781, at film's edge point 5966
+   new point 7439 on the side 1756 - 1781 at film's [5966] by [1.0] (1.44 mm from the side at rest)
+   points 7440, triangles 12648; the bar: over 3 px in 195 of 424 columns (x 449.7 to 471.9), at the most +5.15 at x 464.4: RED; the least +0.44 at x 429.6 (rough under film by 3 px or more in 0 columns); median +2.94
+   the greatest turn between two showing triangles on a side, one of them new or changed: 159.0 at rest, 149.0 in the laugh; the least area of a new or changed triangle at rest 3.26 mm2 (4 such triangles)
+
+ONE new point on 1756 - 1781 at film's 5952, and the side 1756 - 1782 turned
+   new point 7439 on the side 1756 - 1781 at film's [5952] by [1.0] (1.67 mm from the side at rest); the side 1756 - 1782 turned to 7439 - 1761
+   points 7440, triangles 12648; the bar: over 3 px in 31 of 424 columns (x 468.9 to 471.9), at the most +3.65 at x 471.5: RED; the least -0.75 at x 466.2 (rough under film by 3 px or more in 0 columns); median +1.04
+   the greatest turn between two showing triangles on a side, one of them new or changed: 130.1 at rest, 140.3 in the laugh; the least area of a new or changed triangle at rest 1.16 mm2 (5 such triangles)
+
+ONE new point on 1756 - 1781 at film's 5966, and the side 1756 - 1782 turned
+   new point 7439 on the side 1756 - 1781 at film's [5966] by [1.0] (1.44 mm from the side at rest); the side 1756 - 1782 turned to 7439 - 1761
+   points 7440, triangles 12648; the bar: over 3 px in 107 of 424 columns (x 459.2 to 471.9), at the most +5.15 at x 464.4: RED; the least -0.05 at x 451.7 (rough under film by 3 px or more in 0 columns); median +0.94
+   the greatest turn between two showing triangles on a side, one of them new or changed: 17.2 at rest, 57.2 in the laugh; the least area of a new or changed triangle at rest 3.26 mm2 (5 such triangles)
+
+NO new point: point 1781 takes film's edge point 5951 (its nearest at rest), place and rows
+   point 1781 takes film's [5951] by [1.0] (0.59 mm from where it stood at rest)
+   points 7439, triangles 12646; the bar: over 3 px in 147 of 424 columns (x 449.4 to 464.5), at the most +3.35 at x 464.2: RED; the least -0.05 at x 466.2 (rough under film by 3 px or more in 0 columns); median +2.64
+   the greatest turn between two showing triangles on a side, one of them new or changed: 18.4 at rest, 114.6 in the laugh; the least area of a new or changed triangle at rest 5.08 mm2 (6 such triangles)
+
+NO new point: point 1781 takes film's edge point 5952 (the notch), place and rows
+   point 1781 takes film's [5952] by [1.0] (1.94 mm from where it stood at rest)
+   points 7439, triangles 12646; the bar: over 3 px in 142 of 424 columns (x 449.7 to 464.5), at the most +3.34 at x 464.1: RED; the least -0.75 at x 471.8 (rough under film by 3 px or more in 0 columns); median +2.64
+   the greatest turn between two showing triangles on a side, one of them new or changed: 172.1 at rest, 158.1 in the laugh; the least area of a new or changed triangle at rest 1.22 mm2 (6 such triangles)
+
+point 1781 takes film's 5951, and ONE new point on 1756 - 1781 at film's 5966
+   point 1781 takes film's [5951] by [1.0] (0.59 mm from where it stood at rest); new point 7439 on the side 1756 - 1781 at film's [5966] by [1.0] (1.31 mm from the side at rest)
+   points 7440, triangles 12648; the bar: over 3 px in 142 of 424 columns (x 449.7 to 464.5), at the most +3.34 at x 464.1: RED; the least -0.05 at x 466.2 (rough under film by 3 px or more in 0 columns); median +2.64
+   the greatest turn between two showing triangles on a side, one of them new or changed: 159.0 at rest, 149.0 in the laugh; the least area of a new or changed triangle at rest 2.72 mm2 (8 such triangles)
+
+point 1781 takes film's 5951, ONE new point on 1756 - 1781 at film's 5966, and the side 1756 - 1782 turned
+   point 1781 takes film's [5951] by [1.0] (0.59 mm from where it stood at rest); new point 7439 on the side 1756 - 1781 at film's [5966] by [1.0] (1.31 mm from the side at rest); the side 1756 - 1782 turned to 7439 - 1761
+   points 7440, triangles 12648; the bar: over 3 px in 0 of 424 columns, at the most +2.95 at x 464.4: met; the least -0.05 at x 451.7 (rough under film by 3 px or more in 0 columns); median +0.74
+   the greatest turn between two showing triangles on a side, one of them new or changed: 17.2 at rest, 57.2 in the laugh; the least area of a new or changed triangle at rest 2.72 mm2 (9 such triangles)
+
+point 1781 takes film's 5952, ONE new point on 1756 - 1781 at film's 5966, and the side 1756 - 1782 turned
+   point 1781 takes film's [5952] by [1.0] (1.94 mm from where it stood at rest); new point 7439 on the side 1756 - 1781 at film's [5966] by [1.0] (0.36 mm from the side at rest); the side 1756 - 1782 turned to 7439 - 1761
+   points 7440, triangles 12648; the bar: over 3 px in 0 of 424 columns, at the most +2.14 at x 464.1: met; the least -0.96 at x 466.3 (rough under film by 3 px or more in 0 columns); median +0.64
+   the greatest turn between two showing triangles on a side, one of them new or changed: 172.1 at rest, 126.9 in the laugh; the least area of a new or changed triangle at rest 1.22 mm2 (9 such triangles)
+
+TWO new points: on 1756 - 1781 at film's 5966 and on 1756 - 1782 on film's skin nearest its middle
+   new point 7439 on the side 1756 - 1781 at film's [5966] by [1.0] (1.44 mm from the side at rest); new point 7440 on the side 1756 - 1782 at film's [5966, 5867, 5860] by [0.74, 0.26, 0.0] (0.84 mm from the side at rest)
+   points 7441, triangles 12650; the bar: over 3 px in 107 of 424 columns (x 459.2 to 471.9), at the most +5.15 at x 464.4: RED; the least +0.15 at x 449.5 (rough under film by 3 px or more in 0 columns); median +0.94
+   the greatest turn between two showing triangles on a side, one of them new or changed: 176.6 at rest, 157.1 in the laugh; the least area of a new or changed triangle at rest 0.44 mm2 (7 such triangles)
+
+point 1781 takes film's 5951, and TWO new points as above
+   point 1781 takes film's [5951] by [1.0] (0.59 mm from where it stood at rest); new point 7439 on the side 1756 - 1781 at film's [5966] by [1.0] (1.31 mm from the side at rest); new point 7440 on the side 1756 - 1782 at film's [5966, 5867, 5860] by [0.74, 0.26, 0.0] (0.84 mm from the side at rest)
+   points 7441, triangles 12650; the bar: over 3 px in 0 of 424 columns, at the most +2.95 at x 464.4: met; the least -0.05 at x 466.2 (rough under film by 3 px or more in 0 columns); median +0.84
+   the greatest turn between two showing triangles on a side, one of them new or changed: 176.6 at rest, 157.1 in the laugh; the least area of a new or changed triangle at rest 0.44 mm2 (11 such triangles)
