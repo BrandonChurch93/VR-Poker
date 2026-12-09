@@ -1,0 +1,5 @@
+Which shapes carry the fit's move of the lips' skin points, and how much of the rest move stands at a given weight (b4787; no draw).
+film: 368 skin points moved at rest, y alone, -1.00 to 1.00 mm
+   jawOpen: delta differs on 368 points, greatest 2.326 mm (x 0.000, y 2.326, z 0.000); the share of the rest move it takes back at weight 1: median 2.326, 2.325 to 2.326; so the move is nil at weight 0.430
+rough: 206 skin points moved at rest, y alone, -1.00 to 1.00 mm
+   jawOpen: delta differs on 206 points, greatest 2.326 mm (x 0.000, y 2.326, z 0.000); the share of the rest move it takes back at weight 1: median 2.326, 2.325 to 2.326; so the move is nil at weight 0.430

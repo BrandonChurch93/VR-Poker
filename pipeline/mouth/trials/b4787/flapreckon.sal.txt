@@ -1,0 +1,11 @@
+the box in px: x 320..378, y 214..239 (1534 px); 3.36 px a mm at the box
+a9697fba, the join's link before, film: px of the box where the cigar shows with the head hidden 1534; of them with a head triangle nearer the eye 0, by the nearest's part {}
+7396dda57, the head's pair UNFITTED, film: px of the box where the cigar shows with the head hidden 1534; of them with a head triangle nearer the eye 4, by the nearest's part {'skin': 4}; they lie at px x 367..372, y 214..214; the head lies nearer than the cigar there by 0.0 to 0.7 mm
+bd865c5d, my fit over it, film: px of the box where the cigar shows with the head hidden 1534; of them with a head triangle nearer the eye 3, by the nearest's part {'skin': 3}; they lie at px x 368..372, y 214..214; the head lies nearer than the cigar there by 0.2 to 0.7 mm
+dd89fee53, my fit over a60d195ec, film: px of the box where the cigar shows with the head hidden 1534; of them with a head triangle nearer the eye 3, by the nearest's part {'skin': 3}; they lie at px x 368..372, y 214..214; the head lies nearer than the cigar there by 0.2 to 0.7 mm
+a9697fba rough: px of the box where the cigar shows with the head hidden 1534; of them with a head triangle nearer the eye 0, by the nearest's part {}
+7396dda57 UNFITTED rough: px of the box where the cigar shows with the head hidden 1534; of them with a head triangle nearer the eye 3, by the nearest's part {'skin': 3}; they lie at px x 372..378, y 214..214; the head lies nearer than the cigar there by 0.0 to 0.3 mm
+bd865c5d fitted rough: px of the box where the cigar shows with the head hidden 1534; of them with a head triangle nearer the eye 3, by the nearest's part {'skin': 3}; they lie at px x 372..378, y 214..214; the head lies nearer than the cigar there by 0.0 to 0.3 mm
+the box in px: x 320..378, y 214..239 (1534 px); 3.36 px a mm at the box
+7649f817d, the head's film file under a9697fba's, UNFITTED: px of the box where the cigar shows with the head hidden 1534; of them with a head triangle nearer the eye 0, by the nearest's part {}
+8739fea96, the head's rough file under a9697fba's, UNFITTED: px of the box where the cigar shows with the head hidden 1534; of them with a head triangle nearer the eye 0, by the nearest's part {}

@@ -1,0 +1,15 @@
+film: skin points matched by place and uv 24784; in the left eye's box 1473
+   mouthSmileLeft: delta differs on 310 points of the box, greatest 1.411 mm (x 0.000, y 1.411, z 0.000); y's change 0.001 to 1.411 mm, median 0.321; their box x 12.1..63.2 y -27.9..0.5 z 16.3..63.9 mm
+   cheekSquintLeft: delta differs on 514 points of the box, greatest 0.892 mm (x 0.000, y 0.892, z 0.000); y's change 0.001 to 0.892 mm, median 0.156; their box x 12.1..63.2 y -27.9..3.8 z 15.3..63.9 mm
+   at the laugh's weights: 523 points of the box stand elsewhere, greatest 1.264 mm (y 0.001 to 1.264 mm): 5.3 px at 13.3 degrees, 2.7 px at 26.3 (4.2 and 2.1 px a mm)
+   albedo 2048 by 2048: texels differing 958092 (by over 8: 5237), greatest 115 of 255, box u 0..2047 v 0..2047; in the test's left brow box u 395..565 v 290..410 (20691 texels): differing 7415, by over 8: 115, by over 40: 60, greatest 83
+rough: skin points matched by place and uv 6068; in the left eye's box 1067
+   at the laugh's weights: 0 points of the box stand elsewhere
+   albedo 1024 by 1024: texels differing 181 (by over 8: 181), greatest 107 of 255, box u 63..357 v 29..147; in the test's left brow box u 98..150 v 95..138 (2332 texels): differing 10, by over 8: 10, by over 40: 10, greatest 70
+--- the fit against the file it is fitted over:
+film: skin points matched by place and uv 23487; in the left eye's box 1473
+   at the laugh's weights: 0 points of the box stand elsewhere
+   albedo: 0 texels differ
+rough: skin points matched by place and uv 5736; in the left eye's box 1067
+   at the laugh's weights: 0 points of the box stand elsewhere
+   albedo: 0 texels differ

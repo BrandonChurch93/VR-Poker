@@ -1,0 +1,14 @@
+OTHER MESHES:
+   cigar: 4 piece(s); counts, indices and materials the same: True; greatest difference of any attribute's value 0.0
+   eyeball_L: 1 piece(s); counts, indices and materials the same: True; greatest difference of any attribute's value 0.0
+   eyeball_R: 1 piece(s); counts, indices and materials the same: True; greatest difference of any attribute's value 0.0
+NODES: only in the fitted: [('mouth', {'name': 'mouth', 'translation': [-0.0034831448767034595, -0.08185453671126444, 0.05777891613397514], 'extras': {'by': 'pipeline/mouth/fit_mouth.py', 'what': "the mouth's pinned point: midway between the lips as the head came, at the game's still face, at their front"}})] ; shared nodes that differ: []
+THE LEFT EYE'S BOX: skin points unfitted 1473, fitted 1473; (place, uv) only in the unfitted 0, only in the fitted 0; greatest difference of a normal, a colour or any shape's delta on the shared 0.0000000; triangles unfitted 2672, fitted 2672, only in one 0
+THE SKIN POINTS THE FIT MOVED: fitted skin points at places the unfitted skin has not 368; with an unfitted skin point of the same uv 368, without 0
+   at rest: move, mm: greatest 1.00, median 0.50, over 0.1 mm 313 points, over 1 mm 67; x 0.00..0.00, y (up) -1.00..1.00, z (forward) 0.00..0.00; median y -0.09 (= -0.4 px at 13.3 degrees, -0.2 px at 26.3); greatest down -4.2 px and greatest up 4.2 px at 13.3
+      upper lip (the points that the fit lowered at rest): 227 points; y move at rest: -1.00..-0.00 mm, median -0.46 mm = -2.0 px at 13.3 and -1.0 px at 26.3; greatest 4.2 px at 13.3 and 2.1 px at 26.3; z move 0.00..0.00 mm; box at rest x -26.9..33.3 y -81.7..-75.7 z 39.1..56.6 mm
+      lower lip (the points that the fit raised at rest): 140 points; y move at rest: 0.00..1.00 mm, median 0.57 mm = 2.4 px at 13.3 and 1.2 px at 26.3; greatest 4.2 px at 13.3 and 2.1 px at 26.3; z move 0.00..0.00 mm; box at rest x -26.9..33.2 y -85.4..-80.0 z 41.6..56.0 mm
+   in the flap test's laugh: move, mm: greatest 0.05, median 0.02, over 0.1 mm 0 points, over 1 mm 0; x 0.00..0.00, y (up) -0.05..0.05, z (forward) 0.00..0.00; median y 0.00 (= 0.0 px at 13.3 degrees, 0.0 px at 26.3); greatest down -0.2 px and greatest up 0.2 px at 13.3
+      upper lip (the points that the fit lowered at rest): 227 points; y move in the flap test's laugh: 0.00..0.05 mm, median 0.02 mm = 0.1 px at 13.3 and 0.0 px at 26.3; greatest 0.2 px at 13.3 and 0.1 px at 26.3; z move 0.00..0.00 mm; box at rest x -26.9..33.3 y -81.7..-75.7 z 39.1..56.6 mm
+      lower lip (the points that the fit raised at rest): 140 points; y move in the flap test's laugh: -0.05..-0.00 mm, median -0.03 mm = -0.1 px at 13.3 and -0.1 px at 26.3; greatest 0.2 px at 13.3 and 0.1 px at 26.3; z move 0.00..0.00 mm; box at rest x -26.9..33.2 y -85.4..-80.0 z 41.6..56.0 mm
+THE CIGAR (its node at [21.9, -80.2, 24.3] mm): moved skin points within 12 mm of it in x and y at the laugh: 0
