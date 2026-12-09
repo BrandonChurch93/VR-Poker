@@ -1,0 +1,15 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN70 begins: the light's 74b39966 laid as f5032321 (lights.ts, Vince's rough eye whites): tsc; the three, then the record tool, in the side tree; tests/world.lights; then the browser files (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step f50323211251c0ebe251db5ad8f9fa10418f4a68 l_t52_lights_u unit tests/world.lights.test.ts tests/world.sal.eyewhite.test.ts
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+stamp "IN70: the three: $(cat /tmp/three_bis.done)"
+( sh /tmp/rec_L.sh > /dev/null 2>&1 & )
+while [ ! -f /tmp/t_recordL.done ]; do sleep 5; done
+stamp "IN70: record tool: $(cat /tmp/t_recordL.done)"
+sleep 10
+step f50323211251c0ebe251db5ad8f9fa10418f4a68 l_t52_v_eyewhite browser tests/world.vince.eyewhite.test.ts
+sleep 10
+step f50323211251c0ebe251db5ad8f9fa10418f4a68 l_t52_v_crease browser tests/world.vince.crease-seam.browser.test.ts
+stamp "IN70 ends"

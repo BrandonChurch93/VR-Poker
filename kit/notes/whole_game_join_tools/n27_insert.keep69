@@ -1,0 +1,8 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN69 begins: Vince's head b79ccfcb laid as d3a519d4 (the two pin files and the guard): tsc; the three in the side tree; tests/faces.head.vince (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b l_t51_headvince unit tests/faces.head.vince.test.ts
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+stamp "IN69: the three: $(cat /tmp/three_bis.done)"
+stamp "IN69 ends"
