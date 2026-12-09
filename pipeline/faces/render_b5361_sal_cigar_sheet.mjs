@@ -118,20 +118,20 @@ async function renderVariant(browser, variantName, distDir) {
           const add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
           const scale3 = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
 
-          const tgt = add3(mid, scale3(hy, -0.025));
+          const tgt = add3(mid, scale3(hy, -0.035));
           const camFor = (view) => {
             if (view === "page_size") {
-              return { eye: [0, 1.25, 0.898], look: add3(mid, [0, -0.03, 0]), fov: 26.0 };
+              return { eye: [0, 1.25, 0.898], look: add3(mid, [0, -0.03, 0]), fov: 38.0 };
             }
             if (view === "enlarged") {
-              const eye = add3(tgt, scale3(hz, 0.60));
+              const eye = add3(tgt, scale3(hz, 1.05));
               return { eye, look: tgt, fov: 24.0 };
             }
             const yawDeg = view === "right_34" ? 32.0 : -32.0;
             const yr = (yawDeg * Math.PI) / 180;
-            const d = 0.62;
+            const d = 1.08;
             const off = add3(scale3(hx, Math.sin(yr) * d), scale3(hz, Math.cos(yr) * d));
-            return { eye: add3(tgt, off), look: tgt, fov: 25.0 };
+            return { eye: add3(tgt, off), look: tgt, fov: 24.0 };
           };
 
           const out = {};
