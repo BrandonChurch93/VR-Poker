@@ -110,8 +110,8 @@ describe("B1959 (3): Sal's head step in a laugh stays <= 0.30 rad per drawn step
         }
       }
       prevPitch = face.head.pitch;
-      // B3163 (3) (m125 J24): Sal laugh peak jawOpen lowered 0.45 -> 0.24 (peak check 0.44 -> 0.23).
-      if (t >= since + 20 && (face.shapes.jawOpen ?? 0) >= 0.23) {
+      // B4771 (2) / B4702 (1) (A1, 1c900686): Sal laugh peak jawOpen lowered 0.24 -> 0.22 (peak check 0.23 -> 0.21).
+      if (t >= since + 20 && (face.shapes.jawOpen ?? 0) >= 0.21) {
         const wd = bodyDeg + face.head.pitch * DEG;
         if (wd < peakWholeDeg) peakWholeDeg = wd;
       }
