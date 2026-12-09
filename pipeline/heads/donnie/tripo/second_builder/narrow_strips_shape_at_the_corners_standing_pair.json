@@ -1,0 +1,145 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/narrow_strips_shape_at_a_place.py",
+ "toolSha256": "b31689ac20ef15a3fd76c9ecc1b5367fa6c3e6433e114041ae8cf4584a1200c0",
+ "how": "The skin: the first fit.linings.trianglesThatOwnTexels triangles of the head draw (TIER.json must name the file's sha256). A\nNARROW STRIP: a skin triangle whose width at rest (twice its area over its longest edge) is under --thin-mm; one WITH A NORMAL\nOFF carries a point's rest normal over 30 deg from its own flat (0-long normals not counted): line_px_triangles_shape.py's two\nmeasures. FOR EACH HEAD AND PLACE, over the skin triangles whose middle lies within --within mm of the place: the triangles and\ntheir area; the narrow strips, and those with a normal off: how many, their area in all in mm2, the median and greatest of\ntheir longest edge in mm, the median width in mm; and THE FOLD of each strip with a normal off: the greatest angle in deg\nbetween its flat and the flat of a skin triangle that is NOT narrow and shares one of its edges (points at one place being\none): the median, how many over 30, 60 and 90 deg, and how many have no such neighbour. numpy, glbio.py (one folder up).",
+ "says": "the standing raw pair at the two mouth corners",
+ "thinMm": 1.0,
+ "heads": {
+  "rough": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "places": {
+    "right": {
+     "atMm": [
+      38.0,
+      -90.6,
+      16.2
+     ],
+     "withinMm": 10.0,
+     "skinTriangles": 92,
+     "skinAreaMm2": 434.2,
+     "narrow": {
+      "triangles": 44,
+      "areaMm2": 56.19
+     },
+     "narrowWithANormalOff": {
+      "triangles": 28,
+      "areaMm2": 30.57,
+      "longestEdgeMm": {
+       "median": 3.84,
+       "greatest": 9.06
+      },
+      "medianWidthMm": 0.61,
+      "foldFromAWiderNeighbourDeg": {
+       "median": 30.04,
+       "over30": 6,
+       "over60": 5,
+       "over90": 2,
+       "withNoWiderNeighbour": 17
+      }
+     }
+    },
+    "left": {
+     "atMm": [
+      -38.0,
+      -90.6,
+      16.2
+     ],
+     "withinMm": 10.0,
+     "skinTriangles": 107,
+     "skinAreaMm2": 357.5,
+     "narrow": {
+      "triangles": 57,
+      "areaMm2": 40.49
+     },
+     "narrowWithANormalOff": {
+      "triangles": 32,
+      "areaMm2": 20.52,
+      "longestEdgeMm": {
+       "median": 2.48,
+       "greatest": 6.35
+      },
+      "medianWidthMm": 0.46,
+      "foldFromAWiderNeighbourDeg": {
+       "median": 26.59,
+       "over30": 8,
+       "over60": 4,
+       "over90": 3,
+       "withNoWiderNeighbour": 16
+      }
+     }
+    }
+   }
+  },
+  "film": {
+   "file": "donnie-head.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "places": {
+    "right": {
+     "atMm": [
+      38.0,
+      -90.6,
+      16.2
+     ],
+     "withinMm": 10.0,
+     "skinTriangles": 185,
+     "skinAreaMm2": 312.6,
+     "narrow": {
+      "triangles": 80,
+      "areaMm2": 41.72
+     },
+     "narrowWithANormalOff": {
+      "triangles": 15,
+      "areaMm2": 4.33,
+      "longestEdgeMm": {
+       "median": 1.51,
+       "greatest": 3.58
+      },
+      "medianWidthMm": 0.22,
+      "foldFromAWiderNeighbourDeg": {
+       "median": 44.33,
+       "over30": 3,
+       "over60": 0,
+       "over90": 0,
+       "withNoWiderNeighbour": 11
+      }
+     }
+    },
+    "left": {
+     "atMm": [
+      -38.0,
+      -90.6,
+      16.2
+     ],
+     "withinMm": 10.0,
+     "skinTriangles": 194,
+     "skinAreaMm2": 356.2,
+     "narrow": {
+      "triangles": 83,
+      "areaMm2": 42.58
+     },
+     "narrowWithANormalOff": {
+      "triangles": 15,
+      "areaMm2": 5.54,
+      "longestEdgeMm": {
+       "median": 1.56,
+       "greatest": 2.52
+      },
+      "medianWidthMm": 0.37,
+      "foldFromAWiderNeighbourDeg": {
+       "median": 45.09,
+       "over30": 5,
+       "over60": 0,
+       "over90": 0,
+       "withNoWiderNeighbour": 9
+      }
+     }
+    }
+   }
+  }
+ },
+ "checkout": {
+  "commit": "70baacd3a60063c19e20dac386b9c93a935f0bf7",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
