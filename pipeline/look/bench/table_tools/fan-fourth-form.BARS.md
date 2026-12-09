@@ -86,3 +86,63 @@ After the trial, under B5209's rule. I do not hold B5209's words; no strip is dr
 them. B4714 holds for the sheet (the sheets branch alone, the key to the lead alone).
 
 No bar is moved. If a bar is not met it is printed red by name and goes on the NOT MET list.
+
+## Dec 9, 2026, 3:13 PM MT: what the ONE trial read (lines added; none above is reworded)
+
+Every number here is MEASURED by me (the second builder), rough, seed 2, the list read, each run alone on
+the commit itself with 0 changes, unless a line says otherwise. Checked by the first builder: only the two
+steps named as his cast below; the rest is not checked by him. Headset: UNKNOWN against every time.
+
+The trial is 2c76e80d394f7dbc3281ab92174624914aad0c2f (src/scenes/table/cards.ts alone; draw.ts was NOT
+touched, against line 80 above; WAY_TURN_STEPS stays 9). The rows are 86666dfd and 81b224a5. The line here
+is 81b224a50209800f7904fcb3a3b79527220c65d8 (the game's code that of ab14c7dc).
+
+Corrections to the lines above, by the rows' own count (not by the earlier prints):
+- The cuts of the night are 36, not 27 (7 sip, 24 deal the draw, 2 show his cards, 3 dealer draws).
+- The line's fan rests at tick +13 after the cut by `data.fanUp`, not at +11: 36 of 36 cuts by the cards no
+  path moves (by every card of the fan 34 at +13 and 2 at +18). On the first cut (tick 4888, a probe) the
+  way's last step is at +11; `data.fanUp` then holds a remainder of 0.000003 and is dropped at +13. The
+  forecast's "+11 to +15, four ticks later" is so +13 to +15, two ticks later.
+
+Bar 1 (50 mm on every tick from the cut to the fan's rest; `npx vitest run --project unit
+tests/table.loosesteps.test.ts`):
+- Line: exit 1. Largest 60.52 mm (tick 31056, the cut, card.39); over 50 mm on 195 steps of 9 of 36 cuts.
+- Trial: exit 0. Largest 42.82 mm (tick 57093, the cut's +13, card.8); over 50 mm on 0 of 36 cuts. The cut's
+  own step 0.11 to 26.53 mm; the tick after 30.67 to 41.36 mm. HELD.
+Bar 2 (50 mm on every tick of a way up or down; `npx vitest run --project unit
+tests/table.fansteps.test.ts`):
+- Line: exit 1. Largest 55.83 mm (tick 57091, card.8, Sal, sip, down); over 50 mm on 881 steps, all Sal's.
+- Trial: exit 0, 6 of 6. Largest 43.52 mm (tick 8192, card.17, Vince, the way stood); over 50 mm on 0. HELD.
+Bar 3 (the rows as they stand): on the trial the table's steps over 60 mm are 0 (largest 58.6 mm, tick
+  16096, stack.Vince.5; the line has 2) and every row of tests/table.fansteps is green. HELD.
+Bar 4 (the fan's rest is told; no bar), by the cards no path moves: the line +13 on 36 of 36 cuts, the
+  trial +15 on 36 of 36. By every card of the fan: the line 34 at +13 and 2 at +18, the trial 34 at +15 and
+  2 at +18. By place (the last tick a card went more than 0.01 mm): the line 34 at +13 and 2 at +11, the
+  trial 36 at +15.
+Bar 5 (the night is the same night): seed 2 71,492 ticks and 1,008 happenings, seed 1987 122,309 ticks and
+  1,740 happenings; the lists' sha256 on the trial are the line's (9d61d5df... and bc4dd237...). HELD.
+
+What the trial has that is held by no bar (the list, by name; the lead's B5371 (9) and (12)):
+- THE FAN'S REST COMES LATER. 15 ticks after the cut on the trial against 13 on the line, on 36 of 36 cuts.
+- THE UNEVEN STEP ON THE BODY'S TICK. On a tick the man's body steps the way stands and the card's step is
+  the hold's alone; on the trial it can be larger than the steps beside it. card.17 at tick 8192 steps 30.43,
+  30.43, 30.43, 43.52, 27.41 mm on the trial where the line reads 40.58, 40.58, 40.58, 38.69, 36.54 (these
+  two rows are the first builder's cast, the same as mine). Over the night (a probe, no build, not checked):
+  steps on a body's tick with a tick of the way on both sides, larger than the mean of the two beside by
+  more than a fifth: trial 133 of 2,683 (Sal 123, Vince 10, Donnie 0), line 15 of 2,490 (Sal 15, Vince 0,
+  Donnie 0); largest share trial 1.518 (tick 46460, card.51: 40.86 mm between 28.78 and 25.07), line 1.288
+  (tick 49744, card.26: 31.82 mm between 49.39 and 0.00, the mean small by a still tick). Read by no eye.
+- A find on the LINE, not mended: on the first cut (tick 4888, a probe of its five cards) a card lies two
+  ticks (+11 and +12) 0.60 to 1.50 mm under its place and comes up at +13 when the way is dropped. The rise
+  itself is meant (STATED from reading Sal's scene's row: "Up by 2 mm at most"); the find is the two ticks
+  between the card's coming down and its rise (the lead's B5396 (3)).
+
+NOT MET, by name: the trial turns ONE row of Sal's scene's that is green on the line:
+tests/scene.sal.smoke-track.test.ts line 394, "expected 0.7585035070438809 to be less than 0.75". The row
+steps 12 ticks and then wants the card on the felt. The row is not mine and is not touched. The table group
+on the trial is otherwise the line's: 1 file failed of 83, tests/table.throwman line 1040, red on my base
+before the build with the same number (0.0709816487069771).
+
+So: NO sheet and no strip; the form is not offered and nothing is named to the joiner; no fifth form
+without the lead's word (B5371 (10), B5396 (1)). Sal's scene's builder answers what his 12 ticks stand for
+(B5396 (2)); neither of us changes the other's file.
