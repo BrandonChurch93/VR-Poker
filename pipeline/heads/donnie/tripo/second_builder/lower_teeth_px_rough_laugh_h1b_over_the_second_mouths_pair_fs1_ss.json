@@ -1,0 +1,161 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lower_teeth_px_across_the_opening.py",
+ "toolSha256": "8cf70a644df76370230149b1734316c9326f110cbe0ba0b0ac047d577899e2fe",
+ "says": "B5032 (3): h1b (a trial, not placed) laid over the second mouth's pair fs1 (c72fe573a, carried, not named), the rough laugh's lower teeth, drawer ss, drawn on his page; the standing raw rough 0ede6f9a through the same fit (his 695d329a) first",
+ "how": "lower_teeth_px_across_the_opening.py: a print, read-only (B5032 (3): the rough laugh's lower teeth are read first).\n\nteeth_seen_heights_at_the_middle.py reads the columns within 0.05 W of the opening's middle alone, and of the opening's joined px\nalone (it gives 1 px for the rough's lower teeth on the standing head and on a trial alike). This print counts the px of a tooth's\ntone in a box drawn by hand round the lower teeth of a still of the laugh's peak from the seat, across the whole row. It changes\nnothing and judges nothing.\n\n    python3 -B second_builder/lower_teeth_px_across_the_opening.py --still NAME=S.png [--still ...] [--box 745,576,850,598]\n        [--says \"...\"] --out OUT.json\n\nTHE RULE (the reader vq7's tooth px of sheet m269, as teeth_seen_heights_at_the_middle.py writes it): Lum = 0.299 R + 0.587 G +\n0.114 B; a tooth px has G/R >= 0.74 and Lum >= 80 and R < 245. In the box (x0,y0 inside, x1,y1 outside; the still's px): the tooth\npx in all, the columns that hold one, in each such column its tallest run of tooth px (the tallest and the median over those\ncolumns), the tooth px by row, their mean Lum, and the box they lie in. With two stills or more: the px that are tooth px in the\nfirst still named and not in each other one, and the other way. The print does not say whose px they are (a lip's or a tongue's px\nof a tooth's tone are counted), nor how the teeth look. The box 745,576,850,598 was drawn on the standing rough and film at the\nlaugh's peak (26.3 handed to setCamera, 1600 x 900): their tooth px there lie in x 756 to 829, y 581 to 595.",
+ "box": [
+  745,
+  576,
+  850,
+  598
+ ],
+ "stills": {
+  "standingOverFs1": {
+   "still": "w7S.rough.laugh.ss.png",
+   "sha256": "40c3d99821bc33c3669aa797237400499cd330f9b044eb59de19decb70aa2261",
+   "record": {
+    "tier": "rough",
+    "head": {
+     "file": "/dev/shm/f/w7.fs1.n.rough.glb",
+     "sha256": "695d329a66214251ee7bea1022577c12644bd7ce55bb0608359d02f200631653",
+     "timesAsked": 1
+    },
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "mouthSmileLeft": 2,
+      "mouthSmileRight": 2,
+      "mouthLowerDownLeft": 2,
+      "mouthLowerDownRight": 2,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    }
+   },
+   "reading": {
+    "toothPx": 189,
+    "columnsWithAToothPx": 58,
+    "tallestRunPx": 5,
+    "medianRunPx": 4.0,
+    "toothPxByRow": {
+     "581": 8,
+     "582": 6,
+     "583": 5,
+     "584": 8,
+     "585": 12,
+     "586": 4,
+     "587": 13,
+     "588": 22,
+     "589": 34,
+     "590": 31,
+     "591": 27,
+     "592": 19
+    },
+    "meanLum": 209.0,
+    "toothPxLieIn": [
+     760,
+     581,
+     822,
+     592
+    ],
+    "toothPxOnTheBoxsEdge": 0
+   }
+  },
+  "h1bOverFs1": {
+   "still": "h1bS.rough.laugh.ss.png",
+   "sha256": "10e1e2598f396c70fbb6f5365911be551049da1ef22feadbe3c3fe24a599b2df",
+   "record": {
+    "tier": "rough",
+    "head": {
+     "file": "/dev/shm/f/h1b.fs1.n.rough.glb",
+     "sha256": "0d54cf292ecb28607aee7b6c6e1da4758d647f0225827993b85b0e8dd24309e5",
+     "timesAsked": 1
+    },
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "mouthSmileLeft": 2,
+      "mouthSmileRight": 2,
+      "mouthLowerDownLeft": 2,
+      "mouthLowerDownRight": 2,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    }
+   },
+   "reading": {
+    "toothPx": 99,
+    "columnsWithAToothPx": 51,
+    "tallestRunPx": 3,
+    "medianRunPx": 2.0,
+    "toothPxByRow": {
+     "583": 10,
+     "584": 3,
+     "585": 4,
+     "586": 7,
+     "587": 10,
+     "589": 6,
+     "590": 16,
+     "591": 24,
+     "592": 19
+    },
+    "meanLum": 201.7,
+    "toothPxLieIn": [
+     760,
+     583,
+     816,
+     592
+    ],
+    "toothPxOnTheBoxsEdge": 0
+   },
+   "againstTheFirstNamed": {
+    "first": "standingOverFs1",
+    "toothPxInTheFirstAlone": 119,
+    "toothPxInThisAlone": 29
+   }
+  }
+ },
+ "checkout": "8a28287b27907c58585dd65b9ed9e5942ec7056e"
+}
