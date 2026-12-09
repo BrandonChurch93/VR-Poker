@@ -47,7 +47,7 @@ THE STAND-IN (S5), on the named steps and on every candidate that qualifies: pla
   python3 toothpick_ride_2.py run <game tree> <pair folder> <work dir> --part closed|laugh|fine_closed|fine_laugh|chosen
   python3 toothpick_ride_2.py print <work dir>
 """
-import sys, os, json, subprocess, itertools, math, glob
+import sys, os, json, subprocess, itertools, math, glob, collections
 
 BLOB = "f4548f5a"
 NAME = "tests/zz.toothpick-ride-2.search.test.ts"
@@ -229,14 +229,15 @@ describe("toothpick ride 2 search", () => {
           rows[`${tier}.585`] = r;
           ok = ok && (r.ok as boolean);
         }
-        if (ok || full) {
+        const only596 = spec.part === "p596"; // lead's B5185 (5): line 596 read where 585 is not green; nothing else
+        if (ok || full || only596) {
           let all = ok;
-          for (const tier of TIERS) for (const line of full ? ["596", "665", "540", "719"] : ["596", "665", "540"]) {
+          for (const tier of TIERS) for (const line of full ? ["596", "665", "540", "719"] : only596 ? ["596"] : ["596", "665", "540"]) {
             const r = read(tier, line, full);
             rows[`${tier}.${line}`] = r;
             if (line !== "540" && line !== "719") all = all && (r.ok as boolean);
           }
-          if (all || full) rec.standIn = { film: __STANDIN("film"), rough: __STANDIN("rough") };
+          if ((all || full) && !only596) rec.standIn = { film: __STANDIN("film"), rough: __STANDIN("rough") };
         }
       }
       lines.push(JSON.stringify(rec));
@@ -374,6 +375,10 @@ def candidates(work, part):
             for jx, jy, jz in itertools.product(JX, JY, JZ):
                 out.append({"id": f"l{n}", "step": [*t, jx, jy, jz]}); n += 1
         return out
+    if part == "p596":
+        # lead's B5185 (5): the same lattice (both passes as they were read), the candidates where 585 is not green on both tiers
+        rows = [r for r in load(work, "laugh") + load(work, "fine_laugh") if not r["id"].startswith("named:")]
+        return [{"id": r["id"], "step": r["step"]} for r in rows if not (r["rows"]["film.585"]["ok"] and r["rows"]["rough.585"]["ok"])]
     coarse = load(work, "laugh")
     best, _ = best_of(coarse, stand_in_speaks(named_of(coarse)))
     if best is None:
@@ -410,7 +415,7 @@ def run(tree, pair, work, part):
     for p in glob.glob(os.path.join(work, f"{part}.out.*.jsonl")) + glob.glob(os.path.join(work, f"{part}.spec.*.json")):
         os.remove(p)
     cands = candidates(work, part)
-    spec_part = "closed" if part in ("closed", "fine_closed") else "laugh"
+    spec_part = "closed" if part in ("closed", "fine_closed") else "p596" if part == "p596" else "laugh"
     before = sh(["git", "status", "--porcelain"], cwd=tree).stdout
     out = gen(tree)
     procs = []
@@ -519,6 +524,56 @@ def print_(work):
     print("\n".join(out))
 
 
+def print596(work):
+    """Lead's B5185 (5): can line 596 be met at all by the two entries? Every candidate of both passes, 596 by tier."""
+    old = [r for r in load(work, "laugh") + load(work, "fine_laugh") if not r["id"].startswith("named:")]
+    new = {r["id"]: r for r in load(work, "p596")}
+    P = print
+    ok = lambda r, k: r["rows"].get(k, {}).get("ok") is True
+    recs = []
+    for r in old:
+        g585 = ok(r, "film.585") and ok(r, "rough.585")
+        src = r if "film.596" in r["rows"] else new.get(r["id"])
+        recs.append({"id": r["id"], "step": r["step"], "g585": g585, "f585": ok(r, "film.585"), "r585": ok(r, "rough.585"), "clear": {t: r["rows"][t + ".585"].get("clear") for t in ("film", "rough")},
+                     "src": src, "again": (r["id"] in new) and ("film.596" in r["rows"])})
+    P("toothpick_ride_2: LINE 596 OVER THE WHOLE LATTICE (lead's B5185 (5)). No build, no draw. The rows' own code on pair n.")
+    P(f"candidates of both passes: {len(recs)} (coarse {sum(1 for r in recs if r['id'].startswith('l'))}, finer {sum(1 for r in recs if r['id'].startswith('f'))});"
+      f" 585 green on both tiers: {sum(r['g585'] for r in recs)} (596 read in the search); 585 not green on both: {sum(not r['g585'] for r in recs)} (596 read now: {len(new)})")
+    P(f"596 not read at all: {sum(r['src'] is None for r in recs)}")
+    recs = [r for r in recs if r["src"] is not None]
+    def g(r, t): return ok(r["src"], t + ".596")
+    def shows(r, t):
+        a = r["src"]["rows"][t + ".596"].get("actual")
+        return sum(v["upperTeeth"] + v["lowerTeeth"] for v in a.values()) if isinstance(a, dict) else (0 if g(r, t) else None)
+    for name, sel in (("ALL", recs), ("where 585 is green on both tiers", [r for r in recs if r["g585"]]), ("where 585 is NOT green on both tiers", [r for r in recs if not r["g585"]])):
+        P(f"{name}: {len(sel)} candidates; 596 green on film {sum(g(r, 'film') for r in sel)}, on rough {sum(g(r, 'rough') for r in sel)}, on both {sum(g(r, 'film') and g(r, 'rough') for r in sel)}")
+    both = [r for r in recs if g(r, "film") and g(r, "rough")]
+    P(f"596 GREEN ON BOTH TIERS: {len(both)}")
+    if both:
+        both.sort(key=lambda r: (not r["g585"], length(r["step"]), r["step"]))
+        P("    of them: 585 green on film " + str(sum(r["f585"] for r in both)) + ", on rough " + str(sum(r["r585"] for r in both)) + ", on both " + str(sum(r["g585"] for r in both)))
+        for i in range(6):
+            lo = [r["step"][i] for r in both]
+            P(f"    {['translation x','translation y','translation z','rideM.jawOpen x','rideM.jawOpen y','rideM.jawOpen z'][i]}: from {min(lo):+g} to {max(lo):+g} mm")
+        cl = [r["clear"] for r in both]
+        P(f"    line 585's clearing on them (asked: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it): film {min(c['film'] for c in cl):+.2f} to {max(c['film'] for c in cl):+.2f} mm, rough {min(c['rough'] for c in cl):+.2f} to {max(c['rough'] for c in cl):+.2f} mm")
+        P("    the twelve first by the tool's order (585 green on both tiers first, then the shortest step):")
+        for r in both[:12]:
+            P(f"        {fmt(r['step'])}: 585 clear film {r['clear']['film']:+.2f} rough {r['clear']['rough']:+.2f} mm")
+    else:
+        P("    none. The least teeth crossed at a showing place, summed over the eleven tenths, by tier:")
+        for t in ("film", "rough"):
+            c = collections.Counter(shows(r, t) for r in recs)
+            P(f"        {t}: " + ", ".join(f"{k} crossings on {v} candidates" for k, v in sorted(c.items(), key=lambda kv: (kv[0] is None, kv[0]))[:6]))
+        nn = lambda v: 999 if v is None else v
+        best = sorted(recs, key=lambda r: (nn(shows(r, "film")) + nn(shows(r, "rough")), length(r["step"]), r["step"]))[:8]
+        P("    the eight with the fewest on the two tiers together:")
+        for r in best:
+            P(f"        {fmt(r['step'])}: film {shows(r, 'film')}, rough {shows(r, 'rough')}; 585 clear film {r['clear']['film']:+.2f} rough {r['clear']['rough']:+.2f} mm; 585 green on both {'yes' if r['g585'] else 'no'}")
+    one = [r for r in recs if g(r, "film") != g(r, "rough")]
+    P(f"596 green on one tier alone: {len(one)} (film alone {sum(g(r, 'film') for r in one)}, rough alone {sum(g(r, 'rough') for r in one)})")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["gen"] and len(a) == 2:
@@ -527,5 +582,7 @@ if __name__ == "__main__":
         run(a[1], a[2], a[3], a[5])
     elif a[:1] == ["print"] and len(a) == 2:
         print_(a[1])
+    elif a[:1] == ["print596"] and len(a) == 2:
+        print596(a[1])
     else:
         sys.exit(__doc__)
