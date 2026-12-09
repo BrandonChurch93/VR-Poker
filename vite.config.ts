@@ -150,6 +150,8 @@ const BROWSER_TESTS = [
   // tests/shop.flaredraws.browser opens a page (the lead's B4000 (2a)); listed here by the shop by rule 7.
   "tests/shop.flaredraws.browser.test.ts",
   "tests/shop.flareglow.browser.test.ts",
+  // tests/shop.dartsapart.browser opens a page (the lead's B4430, B4576 (3)); listed here by the shop by rule 7.
+  "tests/shop.dartsapart.browser.test.ts",
   "tests/room.shaders.test.ts",
   "tests/scene.sal.collar.browser.test.ts",
   // The faces' three browser files of 689a0fa4, listed by the joiner on the lead's B2345 (5b) with the faces' owner's yes.
