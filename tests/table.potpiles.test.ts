@@ -15,12 +15,21 @@
 // stacks slid back do). Read on the tick of the take: a stack left in the pot that lies higher than a taken
 // stack and over its outline. Owed 0. Before, the take was by the stacks' names: MEASURED on 6a028443, 13 of 14
 // takes left a stack over a taken one (the most 10 such stacks, at a take of 5).
+//
+// THE PLAYER'S STACK TAKEN WHERE IT LIES ("then a thrown stack onto the nearest pile under the cap or a free
+// place 1 mm clear, with the mark for a pile's stacks"). The men have pushed fifteen stacks (two piles); one
+// stack of the player's lies at rest past his line and the game takes it where it lies (takeWhereItLies, as
+// index.ts calls it for his bet). Three places: clear of the piles on the felt; on the felt 0.5 mm from a
+// pile's foot; on a pile's top stack with 0.6 of its outline on it. Owed after the ways end: every stack of
+// the pot carries a pile's mark, the clear one has not moved, none is in another, stacks of different piles
+// lie 1 mm apart, and a stack on another has 0.8 of its outline on it. Before, the taken stack had no mark and
+// stayed where it lay: MEASURED on 711aebdc, 3 of 3 red.
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Thing, type World } from "../src/core/world";
 import { startNight } from "../src/capture/worldtake";
-import { footprintOf, kindOf, potOf, potTo, pushToPot, system } from "../src/scenes/table";
+import { footprintOf, gapBetween, kindOf, layAt, potOf, potTo, pushToPot, qLying, stacksWorth, system, takeWhereItLies, yawOf } from "../src/scenes/table";
 import { LINE, TABLE } from "../src/scenes/table/layout";
 
 type Flat = [number, number];
@@ -232,5 +241,97 @@ describe("a part of the pot taken (the lead's B4795 (2): from the pile tops down
     }
     console.log(`MEASURED fifteen stacks in the pot, a take of 1 to 14: stacks left over a taken one, by the take: ${rows.join(", ")}; takes with one or more ${bad} of 14, the most ${most}`);
     expect(bad, `takes that left a stack over a taken one (${rows.join(", ")})`).toBe(0);
+  });
+});
+
+describe("the player's stack taken where it lies (the lead's B4795 (2): a thrown stack, with the mark)", () => {
+  const clock = clockNumbers();
+  type How = "clear" | "beside" | "on";
+  const takenAt = (how: How) => {
+    const world: World = emptyWorld(config, 7);
+    const ctx: Ctx = { config, random: createRandom(7), clock };
+    system.init(world, ctx);
+    let tick = 0;
+    const step = () => {
+      world.tick = tick;
+      system.step(world, stillInputs(tick, config), tick, ctx);
+      tick++;
+    };
+    for (let i = 0; i < 5; i++) step();
+    for (const man of ["Sal", "Vince", "Donnie"] as const) pushToPot(world.things, man, 5, tick, clock);
+    for (let i = 0; i < 600 && potOf(world.things).some((t) => t.data.path === true); i++) step();
+    const pot = potOf(world.things);
+    expect(pot.length, "stacks of the pot").toBe(15);
+    // The highest pile's top stack and its foot.
+    const top = pot.slice().sort((a, b) => b.p[1] - a.p[1])[0]!;
+    const foot = pot.filter((t) => t.data.heap === top.data.heap).sort((a, b) => a.p[1] - b.p[1])[0]!;
+    const his = (world.things.list as Thing[]).filter((t) => t.kind === "stack" && t.owner === "You" && t.where === "table").sort((a, b) => b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1))[0]!;
+    const yaw = yawOf(top.q);
+    // Across the top stack's short side, toward the player (+z of the table).
+    const ax = Math.sin(yaw);
+    const az = Math.cos(yaw);
+    const sign = az >= 0 ? 1 : -1;
+    const short = kindOf("stack").size[2];
+    if (how === "clear") layAt(world.things, his, 0.1, 0.06, qLying(0));
+    else if (how === "on") layAt(world.things, his, top.p[0] + sign * ax * 0.4 * short, top.p[2] + sign * az * 0.4 * short, qLying(yaw));
+    else {
+      const fy = yawOf(foot.q);
+      layAt(world.things, his, foot.p[0] + sign * Math.sin(fy) * (short + 0.0005), foot.p[2] + sign * Math.cos(fy) * (short + 0.0005), qLying(fy));
+    }
+    const lay = [...his.p];
+    const level = Math.round((his.p[1] - TALL / 2 - TABLE.feltY) / TALL);
+    const went = takeWhereItLies(world.things, "You", stacksWorth(his), tick, clock);
+    for (let i = 0; i < 600 && potOf(world.things).some((t) => t.data.path === true); i++) step();
+    for (let i = 0; i < 30; i++) step();
+    const all = potOf(world.things);
+    const outlines = all.map((t) => (footprintOf(t) as Flat[]).map((c) => [c[0], c[1]] as Flat));
+    let pairs = 0;
+    let apart = Infinity;
+    let leastHeld = 1;
+    all.forEach((a, i) => {
+      const lv = Math.round((a.p[1] - TALL / 2 - TABLE.feltY) / TALL);
+      let held = lv > 0 ? 0 : 1;
+      all.forEach((b, j) => {
+        if (i === j) return;
+        if (j > i && Math.abs(a.p[1] - b.p[1]) < TALL - 1e-6 && shared(outlines[i]!, outlines[j]!) > CROSS_M2) pairs++;
+        if (j > i && a.data.heap !== b.data.heap) apart = Math.min(apart, gapBetween(outlines[i]!, outlines[j]!));
+        if (lv > 0 && Math.abs(b.p[1] + TALL - a.p[1]) < 1e-6) held += shared(outlines[i]!, outlines[j]!) / AREA;
+      });
+      leastHeld = Math.min(leastHeld, held);
+    });
+    const moved = Math.hypot(his.p[0] - lay[0]!, his.p[2] - lay[2]!);
+    const r = { went, level, marked: all.filter((t) => Number.isInteger(t.data.heap)).length, count: all.length, pairs, apart, leastHeld, moved, his };
+    console.log(`MEASURED the player's ${his.id} laid ${how} (level ${level}) and taken where it lies: ${r.marked} of ${r.count} stacks of the pot carry a pile's mark; it moved ${(moved * 1000).toFixed(2)} mm, its pile ${String(his.data.heap)}, order ${String(his.data.heapN)}; in one another ${pairs}; stacks of different piles ${(apart * 1000).toFixed(2)} mm apart at the least; the least held ${leastHeld.toFixed(3)}`);
+    return r;
+  };
+  const owed = (r: ReturnType<typeof takenAt>) => {
+    expect(r.went, "his stack taken where it lies").toBe(1);
+    expect(r.count, "stacks of the pot").toBe(16);
+    expect(r.marked, "stacks of the pot that carry a pile's mark").toBe(16);
+    expect(r.pairs, "pairs in one another").toBe(0);
+    expect(r.apart, "stacks of different piles, the least gap by outline, metres").toBeGreaterThanOrEqual(0.001 - 1e-9);
+    expect(r.leastHeld, "the least share of a stack's outline on the tops right under it").toBeGreaterThanOrEqual(HELD_LEAST - 1e-9);
+  };
+
+  it("clear of the piles on the felt: it stays where it lies and is a pile of its own", () => {
+    const r = takenAt("clear");
+    expect(r.level, "it lies on the felt").toBe(0);
+    owed(r);
+    expect(r.moved, "it moved, metres").toBeLessThan(1e-9);
+    expect(r.his.data.heapN, "its order in its pile").toBe(0);
+  });
+
+  it("on the felt 0.5 mm from a pile's foot: it goes onto a pile or to a place 1 mm clear", () => {
+    const r = takenAt("beside");
+    expect(r.level, "it lies on the felt").toBe(0);
+    owed(r);
+    expect(r.moved, "it moved, metres").toBeGreaterThan(1e-4);
+  });
+
+  it("on a pile's top stack with 0.6 of its outline on it: it is drawn in onto a pile by 0.8 or goes to a place 1 mm clear", () => {
+    const r = takenAt("on");
+    expect(r.level, "it lies on a pile").toBeGreaterThan(0);
+    owed(r);
+    expect(r.moved, "it moved, metres").toBeGreaterThan(1e-4);
   });
 });

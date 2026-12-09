@@ -542,7 +542,10 @@ export const toPot = (things: ThingsSlice, t: Thing, tick: number, clock: ClockN
 };
 
 /** Money of the player's that lies past the line becomes the pot's where it lies (the game has taken the move). */
-export const takeWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: number): number => {
+export const takeWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: number, tick?: number, clock?: ClockNumbers): number => {
+  // The tick and the clock: for the way of a taken stack that may not stay where it lies (not read yet).
+  void tick;
+  void clock;
   let left = stacks;
   for (const t of moneyOf(things, seat)) {
     if (left <= 0) break;
