@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """scratch print (lead's B4776): the lower lip's colour by row across its inner edge at the laugh's still, by parts.
-   python3 -B scratch/lip_inner_edge_print.py <work of lip_crest_lit.sh on the pair: lit/ and paint/> <folder of the stills with the light's mouth box off> <folder of the stills in flat colour> <the copy of F2's laughing face, png> <pair folder>     (run from pipeline/heads/vince/tripo)
+   python3 -B scratch/lip_inner_edge_print.py <work of lip_crest_lit.sh on the pair: lit/ and paint/> <folder of the stills with the light's mouth box off> <folder of the stills in flat colour> <the copy of F2's laughing face, png> <pair folder> [<folder of the stills with the men's skin grade off>]     (run from pipeline/heads/vince/tripo)
 Nothing is drawn and nothing is written. The stills are the seat's eye, 13.3 degrees upright, 1280 by 720: lit as the
 first mouth's drawer lays it, the same with the light's mouth box off, and with every material of the head giving its
 flat colour (laugh_cut.mjs). The parts are my own paint's (lip_crest_paint.py): the lip's skin grey, the skin the file
@@ -12,12 +12,15 @@ under 0 are in the opening, rows over 0 go down the lip. Printed for each tier a
 the opening's width (5 columns each, laid row 0 to row 0), and over every column of the middle six tenths of the
 width, the rows -4 to +11: the part (the most px of the row), the lit colour, the colour with the mouth box off, the
 flat colour, and the red's share (red less green, over red) lit and flat. Then the files' own: the vertex colour and
-the picture's colour at the points of the lower lip's fold line and of the skin behind it."""
+the picture's colour at the points of the lower lip's fold line and of the skin behind it.
+With the sixth folder (lead's B4831 (4)): for each tier that has a still in it (laugh_cut.mjs --mengrade off: the page
+opened with its own word mengrade=0), one more column, "men's grade off", in every table, and the px of the cut that
+differ by more than 8 between lit and it, by part. The mouth box off and the flat colour stay drawn with the grade on."""
 import json, os, subprocess, sys, numpy as np
 from PIL import Image
 sys.dont_write_bytecode = True; sys.path.insert(0, ".")
 import upper_lip_row as U, opening_row as O, lower_lip_row as LL
-work, nobox, flat, copyp, pair = sys.argv[1:6]; ROWS = range(-4, 12); c = U.K["cut"]; blob = lambda f: subprocess.check_output(["git", "hash-object", f], text=True).strip()
+work, nobox, flat, copyp, pair = sys.argv[1:6]; gradeoff = sys.argv[6] if len(sys.argv) > 6 else None; ROWS = range(-4, 12); c = U.K["cut"]; blob = lambda f: subprocess.check_output(["git", "hash-object", f], text=True).strip()
 NAMES = ["lip's skin", "skin behind the lips", "lower row", "gum", "tongue", "upper row", "other or blend"]
 def parts(P):
     r, g, b = P[..., 0], P[..., 1], P[..., 2]; tint = (b - r > 16) & (b - g > 8); mag = (r > 150) & (b > 150) & (g < 110) & ~tint; red = (r - g > 110) & (r - b > 110) & ~mag; green = (g - r > 40) & (g - b > 60)
@@ -50,9 +53,11 @@ def places(op):
 print("the pair read: %s: film blob %s, rough blob %s" % (pair, blob(pair + "/vince-head.film.glb"), blob(pair + "/vince-head.rough.glb")))
 for tier in ("film", "rough"):
     P = np.asarray(Image.open("%s/paint/vince_%s_cam_laugh.png" % (work, tier)).convert("RGB")).astype(int)[c[1]:c[3], c[0]:c[2]]; op, kind = parts(P)
-    pics = {n: np.asarray(Image.open("%s/vince_%s_cam_laugh.png" % (f, tier)).convert("RGB")).astype(float)[c[1]:c[3], c[0]:c[2]] for n, f in (("lit", work + "/lit"), ("mouth box off", nobox), ("flat colour", flat))}
+    pics = {n: np.asarray(Image.open("%s/vince_%s_cam_laugh.png" % (f, tier)).convert("RGB")).astype(float)[c[1]:c[3], c[0]:c[2]] for n, f in (("lit", work + "/lit"), ("mouth box off", nobox), ("flat colour", flat), ("men's grade off", gradeoff)) if f and os.path.exists("%s/vince_%s_cam_laugh.png" % (f, tier))}
     cols, w, pl = places(op); d = np.abs(pics["lit"] - pics["mouth box off"]).max(2)
     print("%s: the opening %d columns wide (still x %d to %d); px of the still's cut that differ by more than 8 between lit and the mouth box off: %d, of them on the lip's skin %d, on the skin behind the lips %d" % (tier, w, c[0] + cols[0], c[0] + cols[-1], int((d > 8).sum()), int(((d > 8) & (kind == 0)).sum()), int(((d > 8) & (kind == 1)).sum())))
+    if "men's grade off" in pics:
+        g = np.abs(pics["lit"] - pics["men's grade off"]).max(2) > 8; print("  px of the still's cut that differ by more than 8 between lit and the men's grade off: %d; by part: %s" % (int(g.sum()), "; ".join("%s %d of %d" % (NAMES[i], int((g & (kind == i)).sum()), int((kind == i).sum())) for i in range(7))))
     for s, x in pl: table("at %.2f of the width, still x %d to %d" % (s, c[0] + x - 2, c[0] + x + 2), op, pics, kind, range(x - 2, x + 3))
     mid = [x for x in cols if cols[0] + 0.2 * (w - 1) <= x <= cols[0] + 0.8 * (w - 1)]; table("every column of the middle six tenths of the width", op, pics, kind, mid)
     # the blue skin's height in sight over the lip's skin, by column
