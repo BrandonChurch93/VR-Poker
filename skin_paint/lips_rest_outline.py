@@ -1,6 +1,6 @@
 """lips_rest_outline.py <picture.png> <name> <x0> <yLo> <yHi> [box=l,t,r,b]: how many px high each lip stands over and under the lips' line at rest, by its redness.
 
-A read, no bar. THE RECIPE, written before any px of this read was read (after Report 46, 1:09 PM MT, Dec 9; what I had read
+A read, no bar. THE RECIPE, written before any px of this read was read (after Report 46; the tool's first commit b1a8672d said 1:09 PM here, a time I had not read, struck; the clock read at this line's writing: 1:06:53 PM MT, Dec 9; what I had read
 before: the luma of 12 rows about the line, Report 38; no redness, and nothing farther than 6 rows from the line):
   the picture's px are its 8 bit values; luma is Rec. 709; the redness q of a px is 100 * (R - G) / (R + G + B) (0 where the sum is 0);
   the 40 columns are x0 .. x0+39, the 11 middle ones x0+13 .. x0+23, the 28 rows are the line's row - 14 .. + 13;
