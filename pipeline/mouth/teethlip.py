@@ -13,7 +13,12 @@ the page finds them by its nodes:
                     there at the laugh);
   the crease      = the darkest row (mean Lum of the 7 columns) in the 0.35 W px under the lip's top; the lip's height = crease less top;
   the lip box     = the middle fifth of W wide, the middle 0.7 of the lip's height.
-Printed: boxes, px, both means, the ratio, and the ratio by the page rows' other Lum weights (0.2126, 0.7152, 0.0722) beside it, with no bar."""
+Printed: boxes, px, both means, the ratio, and the ratio by the page rows' other Lum weights (0.2126, 0.7152, 0.0722) beside it, with no bar.
+The second rule (the lead's B4766 (1), Dec 9; the band readers w1, tz4, mo2 and x1 took on sheets m371 and m372 as "the lower lip right under" the teeth):
+  the lip's top band = the middle fifth of W wide, round(0.05 W) rows high (1 at the least), from the third row under the lower teeth's last row
+                       (the lip's top + 2), whatever the lip's height;
+  printed after the first: the band's box and mean Lum, THE UPPER TEETH OVER THE LIP'S TOP BAND, and THE LIP'S OWN FALL = the top band's mean Lum
+  over the lip box's (the first rule's box), each with the other weights' number beside it. The first ratio is the product of the two."""
 import sys, math, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
@@ -38,3 +43,5 @@ for k in sys.argv[1:]:
     top = sorted(tops)[3] ; rows = lum[top:min(H, top + reach), mid - 3:mid + 4].sum(1); crease = top + int(np.argmin(rows)); h = crease - top
     bx0, bx1, by0, by1 = rnd(mid - W / 10), rnd(mid + W / 10), rnd(top + 0.15 * h), rnd(top + 0.85 * h); box = (slice(by0, by1 + 1), slice(bx0, bx1 + 1)); lum2 = 0.2126 * R + 0.7152 * G + 0.0722 * B
     print(f"{name}: upper teeth x {xs.min()}-{xs.max()} y {ys.min()}-{ys.max()}, {int(U.sum())} px, mean Lum {lum[U].mean():.1f}; lower teeth (the first run of teeth-coloured px under the opening in each of the 7 middle columns) rows " + (f"{min(a for a, b in lows)}-{max(b for a, b in lows)}" if lows else "none") + f"; opening x {oxs.min()}-{oxs.max()}, W {W}; lip's top y {top} (the 7: {tops}; lower teeth in {lowcols} of 7), crease y {crease}, height {h}; lip box x {bx0}-{bx1} y {by0}-{by1}, mean Lum {lum[box].mean():.1f}; UPPER TEETH OVER LOWER LIP {lum[U].mean() / lum[box].mean():.3f} (no bar, by the weights 0.2126, 0.7152, 0.0722: {lum2[U].mean() / lum2[box].mean():.3f})")
+    ty0 = top + 2; ty1 = ty0 + max(1, rnd(0.05 * W)) - 1; band = (slice(ty0, ty1 + 1), slice(bx0, bx1 + 1))
+    print(f"{name}: the lip's top band x {bx0}-{bx1} y {ty0}-{ty1} ({max(1, rnd(0.05 * W))} rows, from the third row under the lower teeth), mean Lum {lum[band].mean():.1f}; THE UPPER TEETH OVER THE LIP'S TOP BAND {lum[U].mean() / lum[band].mean():.3f} (by the weights 0.2126, 0.7152, 0.0722: {lum2[U].mean() / lum2[band].mean():.3f}); THE LIP'S OWN FALL, its top band over its box, {lum[band].mean() / lum[box].mean():.3f} (by the other weights: {lum2[band].mean() / lum2[box].mean():.3f})")
