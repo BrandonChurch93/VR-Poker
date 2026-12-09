@@ -1,0 +1,40 @@
+B4671 (4): the rows of Vince's film head whose place at rest differs between the head's pair x (film sha256 1a1d0f63...) and the head's trial film with the
+closed rest skin (agent/head-vince-trial-lips-close c11936c4, film sha256 d9e4d785...), by more than 0.0001 mm in x, y or z, and the same points' row
+numbers in the fitted trial film (VT70's recipe on the trial film, sha256 5fef785b...), which is the file the gate's row reads on the scratch merge.
+rows: pair x 28273, trial film 28273, fitted trial film 24524 (of them the head's parts 22155)
+rows that differ: 29; by part {0: 29}; greatest 0.3617 mm; least 0.0162 mm
+the gate's row (tests/faces.head.vince.test.ts line 1100) names 27 and its message prints the first five: 5545, 5549, 5759, 5778, 5780
+their rows in the fitted trial film: 29: [5545, 5549, 5759, 5778, 5780, 5795, 5797, 5809, 5810, 5813, 5827, 5829, 5830, 5882, 5883, 5885, 5886, 5887, 5937, 21706, 21742, 21748, 21750, 21760, 21761, 21897, 21905, 24455, 24495]
+the first five of them: [5545, 5549, 5759, 5778, 5780]
+  head's row 5546 = fitted film's row [5545]: moved 0.1466 mm (x +0.0000, y -0.1466, z +0.0000)
+  head's row 5550 = fitted film's row [5549, 21706]: moved 0.3345 mm (x +0.0000, y +0.3345, z +0.0000)
+  head's row 5760 = fitted film's row [5759, 21742]: moved 0.0548 mm (x +0.0000, y -0.0548, z +0.0000)
+  head's row 5779 = fitted film's row [5778]: moved 0.1967 mm (x +0.0000, y -0.1967, z +0.0000)
+  head's row 5781 = fitted film's row [5780]: moved 0.0162 mm (x +0.0000, y -0.0162, z +0.0000)
+  head's row 5796 = fitted film's row [5795]: moved 0.2914 mm (x +0.0000, y -0.2914, z +0.0000)
+  head's row 5798 = fitted film's row [5797]: moved 0.1906 mm (x +0.0000, y +0.1906, z +0.0000)
+  head's row 5810 = fitted film's row [5809]: moved 0.3617 mm (x +0.0000, y -0.3617, z +0.0000)
+  head's row 5811 = fitted film's row [5810, 21748]: moved 0.2619 mm (x +0.0000, y -0.2619, z +0.0000)
+  head's row 5814 = fitted film's row [5813, 21750]: moved 0.1401 mm (x +0.0000, y -0.1401, z +0.0000)
+  head's row 5828 = fitted film's row [5827]: moved 0.1639 mm (x +0.0000, y -0.1639, z +0.0000)
+  head's row 5830 = fitted film's row [5829]: moved 0.1444 mm (x +0.0000, y -0.1444, z +0.0000)
+  head's row 5831 = fitted film's row [5830]: moved 0.1521 mm (x +0.0000, y -0.1521, z +0.0000)
+  head's row 5883 = fitted film's row [5882, 21760]: moved 0.1813 mm (x +0.0000, y +0.1813, z +0.0000)
+  head's row 5884 = fitted film's row [5883]: moved 0.3341 mm (x +0.0000, y +0.3341, z +0.0000)
+  head's row 5886 = fitted film's row [5885]: moved 0.3314 mm (x +0.0000, y +0.3314, z +0.0000)
+  head's row 5887 = fitted film's row [5886]: moved 0.3435 mm (x +0.0000, y +0.3435, z +0.0000)
+  head's row 5888 = fitted film's row [5887, 21761]: moved 0.3427 mm (x +0.0000, y +0.3427, z +0.0000)
+  head's row 5938 = fitted film's row [5937]: moved 0.0521 mm (x +0.0000, y +0.0521, z +0.0000)
+  head's row 6642 = fitted film's row [21897, 24495]: moved 0.2087 mm (x +0.0000, y +0.2087, z +0.0000)
+  head's row 6657 = fitted film's row [21905, 24455]: moved 0.1019 mm (x +0.0000, y -0.1019, z +0.0000)
+  head's row 27761 = fitted film's row [5549, 21706]: moved 0.3345 mm (x +0.0000, y +0.3345, z +0.0000)
+  head's row 27797 = fitted film's row [5759, 21742]: moved 0.0548 mm (x +0.0000, y -0.0548, z +0.0000)
+  head's row 27803 = fitted film's row [5810, 21748]: moved 0.2619 mm (x +0.0000, y -0.2619, z +0.0000)
+  head's row 27805 = fitted film's row [5813, 21750]: moved 0.1401 mm (x +0.0000, y -0.1401, z +0.0000)
+  head's row 27815 = fitted film's row [5882, 21760]: moved 0.1813 mm (x +0.0000, y +0.1813, z +0.0000)
+  head's row 27816 = fitted film's row [5887, 21761]: moved 0.3427 mm (x +0.0000, y +0.3427, z +0.0000)
+  head's row 27952 = fitted film's row [21897, 24495]: moved 0.2087 mm (x +0.0000, y +0.2087, z +0.0000)
+  head's row 27964 = fitted film's row [21905, 24455]: moved 0.1019 mm (x +0.0000, y -0.1019, z +0.0000)
+parts of those 29 rows in the fitted trial film: {24455: 5, 24495: 5} (every other: part 0, the head's skin)
+of the head's skin: 27: [5545, 5549, 5759, 5778, 5780, 5795, 5797, 5809, 5810, 5813, 5827, 5829, 5830, 5882, 5883, 5885, 5886, 5887, 5937, 21706, 21742, 21748, 21750, 21760, 21761, 21897, 21905]
+27 is the gate's count; the list above is reckoned from the three files, not read off the gate (its message prints five and '...(22)').

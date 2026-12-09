@@ -1,0 +1,21 @@
+rough, spoken frame, close (m353 row 7), slit between the two middle upper teeth, box x 299..299, y 72..81, all px 10 of 10: lining 10 px mean Lum 7
+rough, spoken frame, close (m353 row 7), slit, one column either side, box x 298..300, y 72..81, all px 30 of 30: skin 5 px mean Lum 54; upper row 9 px mean Lum 115; lining 11 px mean Lum 8; other (the pick, lit meshes without parts, mixed edge px) 5 px mean Lum 82
+rough, spoken frame, close (m353 row 7), dark over the tops of the middle upper teeth, box x 290..306, y 50..53, dark px 53 of 68: skin 53 px mean Lum 28
+rough, spoken frame, close (m353 row 7), red at the left corner, box x 117..133, y 103..115, red px 107 of 221: skin 107 px mean Lum 77
+rough, spoken frame, close (m353 row 7), red at the right corner, box x 466..482, y 90..100, red px 88 of 187: skin 88 px mean Lum 44
+rough, spoken frame, close (m353 row 7), red at the right corner, upper, box x 470..483, y 77..88, red px 33 of 168: skin 33 px mean Lum 41
+rough, spoken frame, close (m353 row 7), dark lines along the pad's edge, right, box x 390..400, y 154..174, dark px 183 of 231: tongue 20 px mean Lum 2; lining 161 px mean Lum 1; other (the pick, lit meshes without parts, mixed edge px) 2 px mean Lum 1
+rough, spoken frame, close (m353 row 7), dark lines along the pad's edge, left, box x 197..215, y 165..175, dark px 209 of 209: tongue 209 px mean Lum 6
+film, spoken frame, close (m353 row 5), red strips at the left corner, box x 115..135, y 105..140, red px 154 of 756: skin 154 px mean Lum 68
+film, spoken frame, close (m353 row 5), red plane at the left corner, box x 128..180, y 125..173, red px 538 of 2597: skin 504 px mean Lum 74; lining 34 px mean Lum 53
+film, spoken frame, close (m353 row 5), red band across the upper left teeth, box x 138..215, y 55..82, red px 452 of 2184: skin 451 px mean Lum 69; lining 1 px mean Lum 51
+film, spoken frame, close (m353 row 5), red patch under the lower teeth, box x 277..318, y 210..218, red px 271 of 378: skin 271 px mean Lum 81
+film, spoken frame, close (m353 row 5), notch in the lip edge at the right, box x 453..463, y 118..125, all px 88 of 88: skin 20 px mean Lum 121; lining 68 px mean Lum 7
+rough, laugh, close (m353 row 3), stair-stepped edge of the upper lip, box x 410..470, y 78..90, all px 793 of 793: skin 539 px mean Lum 141; upper row 187 px mean Lum 176; lining 38 px mean Lum 1; other (the pick, lit meshes without parts, mixed edge px) 29 px mean Lum 150
+rough, laugh, close (m353 row 3), near-black ticks beside the right corner, box x 549..550, y 78..84, dark px 7 of 14: lining 7 px mean Lum 0
+rough, laugh, close (m353 row 3), near black beside the right corner, box x 540..553, y 54..75, dark px 168 of 308: skin 38 px mean Lum 23; lining 130 px mean Lum 2
+rough, laugh, close (m353 row 3), orange-red band along the lower lip's inner edge, box x 40..160, y 45..150, red px 176 of 12826: skin 122 px mean Lum 92; lining 54 px mean Lum 70
+film, laugh, close (m353 row 1), red strips at the left corner, box x 37..70, y 41..76, red px 190 of 1224: skin 187 px mean Lum 71; lining 3 px mean Lum 49
+film, laugh, close (m353 row 1), red three-cornered plane at the left corner, box x 55..100, y 60..90, red px 307 of 1426: skin 297 px mean Lum 70; lining 10 px mean Lum 45
+film, laugh, close (m353 row 1), right corner, box x 480..556, y 45..95, red px 69 of 3927: skin 59 px mean Lum 47; lining 10 px mean Lum 50
+film, laugh, close (m353 row 1), pale sliver beside a slit at the right corner end, box x 540..556, y 45..75, all px 527 of 527: skin 414 px mean Lum 82; lining 113 px mean Lum 8
