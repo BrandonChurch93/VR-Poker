@@ -26,7 +26,7 @@ import { inTheRoom, workingEnd } from "./things";
 export const FLARE_LOOK = {
   colour: 0xff3418,
   /** What the world's live light would be at full burn, in three.js's units for a point light, and how far it reaches. Not drawn here. */
-  lightStrength: 1.6,
+  lightStrength: 0.77,
   lightReachM: 6,
   coreM: 0.045,
   glowM: 0.36,

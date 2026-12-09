@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import { look } from "../core/config";
 import type { FrameInfo } from "../core/world";
+import { FLARE_LOOK } from "../shop/flare3d";
 import {
   eyesPointConfig,
   liveLampCone,
@@ -1082,7 +1083,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     neon.intensity = live.neon;
     if (now.flare && now.flare.level > 0) {
       flare.position.set(now.flare.tip[0], now.flare.tip[1], now.flare.tip[2]);
-      flare.intensity = 1.6 * now.flare.level;
+      flare.intensity = FLARE_LOOK.lightStrength * now.flare.level;
       if (flare.parent !== group) group.add(flare);
     } else {
       flare.intensity = 0;
