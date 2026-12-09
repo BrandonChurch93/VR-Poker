@@ -136,6 +136,7 @@ const BROWSER_TESTS = [
   "tests/page.b3198-portraits.test.ts",
   "tests/page.b3531-worker.test.ts",
   "tests/page.b3635-reload.test.ts",
+  "tests/page.b4045-reloadparts.test.ts",
   "tests/page.contextlost.test.ts",
   "tests/page.firstframe.test.ts",
   "tests/page.opaquesort.test.ts",
@@ -145,6 +146,8 @@ const BROWSER_TESTS = [
   "tests/page.soundlist.test.ts",
   "tests/page.test.ts",
   "tests/shop.canvas.browser.test.ts",
+  // tests/shop.flaredraws.browser opens a page (the lead's B4000 (2a)); listed here by the shop by rule 7.
+  "tests/shop.flaredraws.browser.test.ts",
   "tests/room.shaders.test.ts",
   "tests/scene.sal.collar.browser.test.ts",
   // The faces' three browser files of 689a0fa4, listed by the joiner on the lead's B2345 (5b) with the faces' owner's yes.
