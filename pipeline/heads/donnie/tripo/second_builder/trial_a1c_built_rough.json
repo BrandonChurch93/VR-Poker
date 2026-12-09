@@ -1,0 +1,92 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/rest_points_toward_his_surface.py",
+ "toolSha256": "803d006c7dcc14086ed81997d3626c9dfc96aac7bfd2ed177340fd977cd2eed1",
+ "how": "THE POINTS: the points of the skin triangles (the first fit.linings.trianglesThatOwnTexels of the head draw) whose middle lies\nwithin --within mm of --at at rest, that stand over --off-mm from his nearest point (his file placed by his_surface.placed):\nthe selection of fold_at_a_place_his_and_the_heads.py's print. THE MOVE: each goes --part of the way (1.0: all the way) to his\nnearest point. Every other point of the head draw that stands at the PLACE of a moved skin point (within 0.001 mm: a seam's\ndouble, a lining's rim point) goes with it to the same new place, so no gap opens. THE NORMALS: for the moved SKIN points\nalone, glbedit.normals over the skin triangles on the new places (the area-weighted mean over the triangles round every point\nat its place); a point that goes with a moved one and is not skin keeps its normal; no other point's normal is written.\nPOSITION's min and max are written anew. His file is only read. numpy, scipy, glbio.py, glbedit.py, his_surface.py.",
+ "his": {
+  "file": "donnie_head_tripo_5b6fceb5.glb",
+  "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+  "points": 2547792,
+  "triangles": 4995584,
+  "placedBy": {
+   "mmAUnit": 529.262,
+   "rollDeg": -0.089,
+   "yawDeg": -0.041,
+   "originInTheFilesUnits": [
+    -0.0012,
+    0.51888,
+    0.2155
+   ],
+   "irisFrontMm": 6.0
+  }
+ },
+ "of": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "bytes": 3550244
+ },
+ "out": {
+  "file": "a1c.rough.glb",
+  "sha256": "b4b77682e6b947dc26df5f835b9a174033b402f56860f0657b8faea82e52e17b",
+  "bytes": 3550244
+ },
+ "atMm": [
+  38.0,
+  -90.6,
+  16.2
+ ],
+ "withinMm": 10.0,
+ "offMm": 1.0,
+ "part": 0.5,
+ "skinPointsWithin": 93,
+ "skinPointsMoved": 25,
+ "placesMoved": 17,
+ "otherPointsThatWentWithThem": 9,
+ "ofThemSkin": 0,
+ "moveMm": {
+  "median": 0.93,
+  "greatest": 2.04
+ },
+ "movedSkinPointsNormalTurnDeg": {
+  "median": 21.7,
+  "greatest": 38.1,
+  "over30": 9
+ },
+ "movedSkinPoints": [
+  2782,
+  2783,
+  2789,
+  2790,
+  2795,
+  2845,
+  2846,
+  2847,
+  2848,
+  2849,
+  2850,
+  2865,
+  2866,
+  3066,
+  3067,
+  3068,
+  3075,
+  3076,
+  3077,
+  6487,
+  6488,
+  6501,
+  6541,
+  6616,
+  6624
+ ],
+ "wentWith": [
+  5025,
+  5026,
+  5027,
+  5028,
+  5029,
+  5030,
+  5031,
+  6617,
+  6625
+ ]
+}
