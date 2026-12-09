@@ -345,6 +345,23 @@ describe("Donnie's far frame as the game draws it (capture, night.open, seed 2, 
   }
 });
 
+// B4335 (3), lead, Dec 8, 6:29 PM MT: "Clause (b)'s 9 px at tick 40 and 2 px at tick 100 (the line's pair 0 and 0) get a row of their
+// own with the bar 0, seen red on the candidate, before any pair is named; mend it or list it by name." The rows stand on film at the
+// ticks where clause (b) took 0 px on the landed film ac37fba3 and on the joined line's pair db9ba1f1 (40, 71 and 100). Tick 125, where
+// it takes 31 px on both pairs, and rough keep their counts in the dots rows' lines with no bar of their own.
+describe("Donnie's far frame as the game draws it (the same stills): on film clause (b), the pieces within 1 px of the lips' line, takes no px at the ticks where it took none on the landed film (B4335 (3))", () => {
+  const LINE_TOOK_BAR = 0;
+  for (const tick of TICKS.filter((t) => TOOK.film[t] === 0)) {
+    it(`film, tick ${tick}, the samples as the tier ships them: clause (b) takes ${LINE_TOOK_BAR} px (the pieces of the mouth's piece that are not the largest, hold no teeth colour and lie whole within ${LINE_PX} px of the lips' line; ${TOOK.film[tick]} px on ${TOOK_ON.film})`, async () => {
+      const r = await of("film"); const t = r.way.on.find((q) => q.tick === tick)!;
+      const took = t.d.byLine.reduce((x, y) => x + y, 0);
+      console.log(`[fardots] film, ${r.head}; tick ${t.tick}, line ${t.lineId}: clause (b) takes ${took} px in pieces of ${t.d.byLine.join(", ") || "none"}; the piece shows at ${t.d.shows} px, the opening ${t.d.opening} px`);
+      expect(t.lineId, "the tick stands inside his line").toBe(LINE);
+      expect(took, `clause (b) took pieces of ${t.d.byLine.join(", ")} px`).toBeLessThanOrEqual(LINE_TOOK_BAR);
+    }, 900_000);
+  }
+});
+
 describe("Donnie's far frame as the game draws it (the same stills): no triangle of the mouth's piece stands before the skin's front at a px that shows (B3880 (2))", () => {
   const BEFORE_BAR = 0;
   const FAR_MM = 50;
