@@ -1,0 +1,152 @@
+B5317 (2): A STACK DRAWN ON ITS WAY INSIDE A POT STACK AT REST, both nights, the men's givers set. No build, no picture,
+no row. From the table's second builder. Every number MEASURED by me, NOT CHECKED by the first table builder until he
+says so. Headset: UNKNOWN (against every second here).
+
+WHICH FILE DRAWS A STACK BETWEEN ITS STAMPS (read): src/scenes/table/onmove.ts, drawnOnMove(world, t, tick), called by
+src/scenes/table/draw.ts (lines 1848 and 1959): the table's. It stands the stack where it lay, rides it at the hold the
+man's scene gives (src/scenes/men/reach.ts for Vince and Donnie, src/scenes/sal/built/handsteps.ts for Sal) and lets it
+go on to its landing place. A stack with no stamp (the player's own) is drawn where the world has it.
+
+TWO ROADS, THE SAME NUMBERS. Checkout /home/user/workspace/VR-Poker at e08ada2440066655a8821a46396932c8e07e8653 (game
+code ab14c7dc's), 0 changes, 0 zz before and after each run; one run at a time, nothing beside; night.first, the made-up
+player, the sound's list read first; a seed a process.
+  ROAD 2 (as tests/men.moneyhand reads it): Vince and Donnie seated from the rough files by tests/men.reach.helpers.ts,
+    Sal's giver from his baked hold tracks; the place and turn from drawnOnMove.
+    (set -m; ZZ_SEEDS=2 /tmp/wayheap2.sh /home/user/prints/b5317.2.wayheap2.s2.e08ada24.raw.txt > /tmp/wh2.log 2>&1 &)
+      1:34:48 to 1:35:48 PM MT, 59.63 s, EXIT 0
+    (set -m; ZZ_SEEDS=1987 /tmp/wayheap2.sh /home/user/prints/b5317.2.wayheap2.s1987.e08ada24.raw.txt > /tmp/wh2b.log 2>&1 &)
+      1:36:11 to 1:38:04 PM MT, 112.30 s, EXIT 0
+    each runs NO_COLOR=1 npx vitest run --project unit tests/zz_wayheap2.test.ts
+  ROAD 3 (the first table builder's, his 1:34 PM mail; sceneOf from stills/table_builder_twenty 10d5488a): the three
+    built men and the table built, sal.draw, vince.draw, donnie.draw, tableSystem.draw on EVERY tick; the place and
+    turn read off the row of the mesh "every stack".
+    (set -m; ZZ_SEEDS=2 /tmp/wayheap3.sh /home/user/prints/b5317.2.wayheap3.s2.e08ada24.raw.txt > /tmp/wh3.log 2>&1 &)
+      1:38:04 to 1:41:23 PM MT, 197.83 s, EXIT 0
+    (set -m; ZZ_SEEDS=1987 /tmp/wayheap3.sh /home/user/prints/b5317.2.wayheap3.s1987.e08ada24.raw.txt > /tmp/wh3b.log 2>&1 &)
+      1:41:55 to 1:47:43 PM MT, 346.34 s, EXIT 0
+    each runs NO_COLOR=1 npx vitest run --project unit tests/zz_wayheap3.test.ts
+  The probes, the scripts and the four raw prints are beside this print as .txt. On both seeds the two roads give the
+  same ticks, moves, counts by kind and by seat, and deepest mm (the lines below, one under the other).
+
+WHAT IS COUNTED. ON ITS WAY: a stack drawn 0.005 mm or more from where the world has it, or one the world still moves.
+AT REST: a pot stack (data.spot "pot") the world holds at rest and that is drawn where the world has it. IN ONE ANOTHER:
+the two boxes 134 x 6 x 63 mm, each at its drawn place and turn, cross; how far = the least push that parts them.
+A move = one stack on one stamp.
+
+                                                             seed 2            seed 1987
+  ticks of the night                                         71,492            122,309
+  ticks with a stack on its way inside a pot stack at rest
+    by 0.50 mm or more                                       940               1,909
+    by more than 0.001 mm                                    983               2,009
+  the deepest                                                6.00 mm           6.00 mm
+  moves                                                      635               1,272
+    of them inside one by 0.50 mm or more on some tick       126               237
+    by 3.00 mm or more                                       118               224
+    by the whole 6.00 mm                                     38                55
+  by kind, inside one / moves (the deepest)
+    ante                                                     0 / 66            1 / 121 (5.38 mm)
+    bet                                                      27 / 56 (5.98)    46 / 95 (5.99)
+    call                                                     38 / 86 (6.00)    84 / 181 (6.00)
+    raise                                                    23 / 61 (5.97)    56 / 138 (6.00)
+    the pot's going to the winner                            0 / 299           0 / 582
+    top-up                                                   0 / 18            0 / 91
+    no stamp (the player's own, drawn on the world's way)    38 / 49 (6.00)    50 / 64 (6.00)
+  the men's bets, calls and raises together                  88 / 203          186 / 414
+  two stacks on their way inside one another, ticks          2,522             5,415
+  the most a stack on its way is tilted from level           0.00 degrees      0.00 degrees
+  the first ticks                                            3789 on           3740 on (stack.You.14 in stack.Vince.14)
+
+BESIDE IT, the world's own way with no giver set (my 1:32 PM print b5296.2.wayheap, c9ab84ff): 1,276 and 2,414 ticks,
+111 of 660 and 197 of 1,379 moves, 103 and 186 by the whole 6.00 mm. With the givers the men's stacks pass through
+fewer by the whole height (38 and 55) and more by a part of it.
+
+NOT READ: Sal on road 2 is not drawn (his giver is his baked tracks); road 3 draws him and agrees. The film tier is
+not run (both roads are the rough tier). What a reader sees of it in a picture: no picture was drawn.
+
+THE RAW LINES
+--- b5317.2.wayheap2.s2.e08ada24.raw.txt
+WAYHEAP2 seed 2: GIVERS SET: Vince and Donnie (rough, from disk, drawn on 39578 man-ticks), Sal (rough, baked hold tracks)
+WAYHEAP2 seed 2: END 71492 ticks (last world.tick 71492). Ticks with a pot stack at rest 62018; ticks with a stack on its way 7640 (stack-ticks: 
+18629 drawn by drawnOnMove, 6330 on the world's own way with drawnOnMove null)
+WAYHEAP2 seed 2: TICKS on which a stack on its way lies in a pot stack at rest: by more than 0.001 mm 983; by 0.50 mm or more 940 (the first: 3789, 
+3790, 3791, 3792, 3793, 3794, 3795, 3796, 3797, 3798, 3799, 3800); ticks on which two stacks on their way lie in one another by 0.50 mm or more 2522
+WAYHEAP2 seed 2: THE DEEPEST: 6.00 mm at tick 3789, stack.You.14 on its way in stack.Vince.14 at rest
+WAYHEAP2 seed 2: MOVES (one stack on one stamp): 635; of them in a pot stack at rest by 0.50 mm or more on some tick: 126; by 3.00 mm or more: 118; 
+by 6.00 mm (a whole stack's height) or more: 38; the most a stack on its way is tilted from level 0.00 degrees
+WAYHEAP2 seed 2: BY KIND OF MOVE (kind: moves, of them in a pot stack at rest by 0.50 mm or more, the deepest, stack-ticks on the way, stack-ticks in 
+one): ante: 66, 0, 0.00 mm, 2285, 0 | bet: 56, 27, 5.98 mm, 1886, 197 | call: 86, 38, 6.00 mm, 2831, 268 | pot: 299, 0, 0.00 mm, 12600, 0 | raise: 
+61, 23, 5.97 mm, 2025, 138 | top_up: 18, 0, 0.00 mm, 1314, 0 | undefined: 49, 38, 6.00 mm, 2018, 630
+WAYHEAP2 seed 2: BY SEAT (seat: moves, of them in one by 0.50 mm or more): Sal: 220, 21 | Vince: 140, 19 | Donnie: 231, 48 | You: 1, 1
+WAYHEAP2 seed 2: THE EIGHT DEEPEST MOVES: stack.You.14 undefined of null since undefined: 6.00 mm in stack.Vince.14 at tick 3789, in one on 34 of its 
+60 ticks on the way | stack.You.12 undefined of null since undefined: 6.00 mm in stack.Vince.12 at tick 9165, in one on 17 of its 63 ticks on the way 
+| stack.You.10 undefined of null since undefined: 6.00 mm in stack.Vince.2 at tick 40015, in one on 19 of its 64 ticks on the way | stack.You.13 
+undefined of null since undefined: 6.00 mm in stack.Vince.12 at tick 27380, in one on 17 of its 63 ticks on the way | stack.You.8 undefined of null 
+since undefined: 6.00 mm in stack.Donnie.8 at tick 13317, in one on 17 of its 66 ticks on the way | stack.You.11 undefined of null since undefined: 
+6.00 mm in stack.You.13 at tick 13315, in one on 34 of its 61 ticks on the way | stack.You.4 undefined of null since undefined: 6.00 mm in 
+stack.You.9 at tick 14111, in one on 5 of its 70 ticks on the way | stack.You.6 undefined of null since undefined: 6.00 mm in stack.Donnie.4 at tick 
+14088, in one on 18 of its 66 ticks on the way
+--- b5317.2.wayheap3.s2.e08ada24.raw.txt
+WAYHEAP3 seed 2: END 71492 ticks (last world.tick 71492). Ticks with a pot stack at rest 62018; ticks with a stack on its way 7640 (stack-ticks: 
+16859 drawn 0.005 mm or more from the world's place, 8100 drawn where the world has it and moved by the world; stack-ticks of a stack with no drawn 
+row 199)
+WAYHEAP3 seed 2: TICKS on which a stack on its way lies in a pot stack at rest: by more than 0.001 mm 983; by 0.50 mm or more 940 (the first: 3789, 
+3790, 3791, 3792, 3793, 3794, 3795, 3796, 3797, 3798, 3799, 3800); ticks on which two stacks on their way lie in one another by 0.50 mm or more 2522
+WAYHEAP3 seed 2: THE DEEPEST: 6.00 mm at tick 3789, stack.You.14 on its way in stack.Vince.14 at rest
+WAYHEAP3 seed 2: MOVES (one stack on one stamp): 635; of them in a pot stack at rest by 0.50 mm or more on some tick: 126; by 3.00 mm or more: 118; 
+by 6.00 mm (a whole stack's height) or more: 38; the most a stack on its way is tilted from level 0.00 degrees
+WAYHEAP3 seed 2: BY KIND OF MOVE (kind: moves, of them in a pot stack at rest by 0.50 mm or more, the deepest, stack-ticks on the way, stack-ticks in 
+one): ante: 66, 0, 0.00 mm, 2285, 0 | bet: 56, 27, 5.98 mm, 1886, 197 | call: 86, 38, 6.00 mm, 2831, 268 | pot: 299, 0, 0.00 mm, 12600, 0 | raise: 
+61, 23, 5.97 mm, 2025, 138 | top_up: 18, 0, 0.00 mm, 1314, 0 | undefined: 49, 38, 6.00 mm, 2018, 630
+WAYHEAP3 seed 2: BY SEAT (seat: moves, of them in one by 0.50 mm or more): Sal: 220, 21 | Vince: 140, 19 | Donnie: 231, 48 | You: 1, 1
+WAYHEAP3 seed 2: THE EIGHT DEEPEST MOVES: stack.You.14 undefined of null since undefined: 6.00 mm in stack.Vince.14 at tick 3789, in one on 34 of its 
+60 ticks on the way | stack.You.12 undefined of null since undefined: 6.00 mm in stack.Vince.12 at tick 9165, in one on 17 of its 63 ticks on the way 
+| stack.You.10 undefined of null since undefined: 6.00 mm in stack.Vince.2 at tick 40015, in one on 19 of its 64 ticks on the way | stack.You.13 
+undefined of null since undefined: 6.00 mm in stack.Donnie.14 at tick 27366, in one on 17 of its 63 ticks on the way | stack.You.11 undefined of null 
+since undefined: 6.00 mm in stack.You.13 at tick 13315, in one on 34 of its 61 ticks on the way | stack.You.4 undefined of null since undefined: 6.00 
+mm in stack.You.9 at tick 14111, in one on 5 of its 70 ticks on the way | stack.You.6 undefined of null since undefined: 6.00 mm in stack.Donnie.4 at 
+tick 14088, in one on 18 of its 66 ticks on the way | stack.You.7 undefined of null since undefined: 6.00 mm in stack.Donnie.9 at tick 14091, in one 
+on 34 of its 67 ticks on the way
+--- b5317.2.wayheap2.s1987.e08ada24.raw.txt
+WAYHEAP2 seed 1987: GIVERS SET: Vince and Donnie (rough, from disk, drawn on 75731 man-ticks), Sal (rough, baked hold tracks)
+WAYHEAP2 seed 1987: END 122309 ticks (last world.tick 122309). Ticks with a pot stack at rest 109448; ticks with a stack on its way 14554 
+(stack-ticks: 41427 drawn by drawnOnMove, 10658 on the world's own way with drawnOnMove null)
+WAYHEAP2 seed 1987: TICKS on which a stack on its way lies in a pot stack at rest: by more than 0.001 mm 2009; by 0.50 mm or more 1909 (the first: 
+3740, 3741, 3742, 3743, 3744, 3745, 3746, 3747, 3748, 3749, 3750, 3751); ticks on which two stacks on their way lie in one another by 0.50 mm or more 
+5415
+WAYHEAP2 seed 1987: THE DEEPEST: 6.00 mm at tick 3740, stack.You.14 on its way in stack.Vince.14 at rest
+WAYHEAP2 seed 1987: MOVES (one stack on one stamp): 1272; of them in a pot stack at rest by 0.50 mm or more on some tick: 237; by 3.00 mm or more: 
+224; by 6.00 mm (a whole stack's height) or more: 55; the most a stack on its way is tilted from level 0.00 degrees
+WAYHEAP2 seed 1987: BY KIND OF MOVE (kind: moves, of them in a pot stack at rest by 0.50 mm or more, the deepest, stack-ticks on the way, stack-ticks 
+in one): ante: 121, 1, 5.38 mm, 4329, 4 | bet: 95, 46, 5.99 mm, 3332, 339 | call: 181, 84, 6.00 mm, 5907, 596 | pot: 582, 0, 0.00 mm, 24348, 0 | 
+raise: 138, 56, 6.00 mm, 4839, 397 | top_up: 91, 0, 0.00 mm, 5620, 0 | undefined: 64, 50, 6.00 mm, 3710, 1275
+WAYHEAP2 seed 1987: BY SEAT (seat: moves, of them in one by 0.50 mm or more): Sal: 551, 49 | Vince: 235, 52 | Donnie: 430, 89 | You: 4, 2
+WAYHEAP2 seed 1987: THE EIGHT DEEPEST MOVES: stack.You.14 undefined of null since undefined: 6.00 mm in stack.Vince.14 at tick 3740, in one on 17 of 
+its 30 ticks on the way | stack.You.13 undefined of null since undefined: 6.00 mm in stack.Vince.13 at tick 9030, in one on 18 of its 102 ticks on 
+the way | stack.You.10 undefined of null since undefined: 6.00 mm in stack.Vince.10 at tick 14112, in one on 51 of its 126 ticks on the way | 
+stack.You.8 undefined of null since undefined: 6.00 mm in stack.Vince.13 at tick 16700, in one on 34 of its 64 ticks on the way | stack.You.9 
+undefined of null since undefined: 6.00 mm in stack.Vince.13 at tick 16704, in one on 28 of its 97 ticks on the way | stack.You.7 undefined of null 
+since undefined: 6.00 mm in stack.You.11 at tick 18113, in one on 34 of its 65 ticks on the way | stack.You.2 undefined of null since undefined: 6.00 
+mm in stack.You.11 at tick 18819, in one on 34 of its 70 ticks on the way | stack.You.3 undefined of null since undefined: 6.00 mm in stack.Vince.8 
+at tick 18821, in one on 34 of its 74 ticks on the way
+--- b5317.2.wayheap3.s1987.e08ada24.raw.txt
+WAYHEAP3 seed 1987: END 122309 ticks (last world.tick 122309). Ticks with a pot stack at rest 109448; ticks with a stack on its way 14554 
+(stack-ticks: 38316 drawn 0.005 mm or more from the world's place, 13769 drawn where the world has it and moved by the world; stack-ticks of a stack 
+with no drawn row 1345)
+WAYHEAP3 seed 1987: TICKS on which a stack on its way lies in a pot stack at rest: by more than 0.001 mm 2009; by 0.50 mm or more 1909 (the first: 
+3740, 3741, 3742, 3743, 3744, 3745, 3746, 3747, 3748, 3749, 3750, 3751); ticks on which two stacks on their way lie in one another by 0.50 mm or more 
+5415
+WAYHEAP3 seed 1987: THE DEEPEST: 6.00 mm at tick 3740, stack.You.14 on its way in stack.Vince.14 at rest
+WAYHEAP3 seed 1987: MOVES (one stack on one stamp): 1272; of them in a pot stack at rest by 0.50 mm or more on some tick: 237; by 3.00 mm or more: 
+224; by 6.00 mm (a whole stack's height) or more: 55; the most a stack on its way is tilted from level 0.00 degrees
+WAYHEAP3 seed 1987: BY KIND OF MOVE (kind: moves, of them in a pot stack at rest by 0.50 mm or more, the deepest, stack-ticks on the way, stack-ticks 
+in one): ante: 121, 1, 5.38 mm, 4329, 4 | bet: 95, 46, 5.99 mm, 3332, 339 | call: 181, 84, 6.00 mm, 5907, 596 | pot: 582, 0, 0.00 mm, 24348, 0 | 
+raise: 138, 56, 6.00 mm, 4839, 397 | top_up: 91, 0, 0.00 mm, 5620, 0 | undefined: 64, 50, 6.00 mm, 3710, 1275
+WAYHEAP3 seed 1987: BY SEAT (seat: moves, of them in one by 0.50 mm or more): Sal: 551, 49 | Vince: 235, 52 | Donnie: 430, 89 | You: 4, 2
+WAYHEAP3 seed 1987: THE EIGHT DEEPEST MOVES: stack.You.14 undefined of null since undefined: 6.00 mm in stack.Vince.14 at tick 3740, in one on 17 of 
+its 30 ticks on the way | stack.You.13 undefined of null since undefined: 6.00 mm in stack.Vince.13 at tick 9030, in one on 18 of its 102 ticks on 
+the way | stack.You.10 undefined of null since undefined: 6.00 mm in stack.Vince.10 at tick 14112, in one on 51 of its 126 ticks on the way | 
+stack.You.8 undefined of null since undefined: 6.00 mm in stack.Vince.13 at tick 16700, in one on 34 of its 64 ticks on the way | stack.You.9 
+undefined of null since undefined: 6.00 mm in stack.Vince.13 at tick 16704, in one on 28 of its 97 ticks on the way | stack.You.11 undefined of null 
+since undefined: 6.00 mm in stack.Vince.13 at tick 16698, in one on 14 of its 31 ticks on the way | stack.You.7 undefined of null since undefined: 
+6.00 mm in stack.Donnie.9 at tick 48998, in one on 34 of its 65 ticks on the way | stack.You.2 undefined of null since undefined: 6.00 mm in 
+stack.Donnie.9 at tick 18819, in one on 34 of its 70 ticks on the way

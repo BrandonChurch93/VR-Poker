@@ -1,0 +1,30 @@
+HEAD e08ada2440066655a8821a46396932c8e07e8653 changes 0 (the probe tests/zz_wayheap2.test.ts untracked beside)
+PROBE /home/user/probes/zz_wayheap2.test.ts sha256 44cc3521ffd697fac2530825132750e15a15587519394651937c795ddf75b180
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_wayheap2.test.ts   (by /tmp/wayheap2.sh /home/user/prints/b5317.2.wayheap2.s1987.e08ada24.raw.txt)
+START 1:36:11 PM free 3202 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_wayheap2.test.ts > zz_wayheap2 > seed 1987: stacks drawn on their way against the pot's stacks at rest
+WAYHEAP2 seed 1987: GIVERS SET: Vince and Donnie (rough, from disk, drawn on 75731 man-ticks), Sal (rough, baked hold tracks)
+WAYHEAP2 seed 1987: END 122309 ticks (last world.tick 122309). Ticks with a pot stack at rest 109448; ticks with a stack on its way 14554 (stack-ticks: 41427 drawn by drawnOnMove, 10658 on the world's own way with drawnOnMove null)
+WAYHEAP2 seed 1987: TICKS on which a stack on its way lies in a pot stack at rest: by more than 0.001 mm 2009; by 0.50 mm or more 1909 (the first: 3740, 3741, 3742, 3743, 3744, 3745, 3746, 3747, 3748, 3749, 3750, 3751); ticks on which two stacks on their way lie in one another by 0.50 mm or more 5415
+WAYHEAP2 seed 1987: THE DEEPEST: 6.00 mm at tick 3740, stack.You.14 on its way in stack.Vince.14 at rest
+WAYHEAP2 seed 1987: MOVES (one stack on one stamp): 1272; of them in a pot stack at rest by 0.50 mm or more on some tick: 237; by 3.00 mm or more: 224; by 6.00 mm (a whole stack's height) or more: 55; the most a stack on its way is tilted from level 0.00 degrees
+WAYHEAP2 seed 1987: BY KIND OF MOVE (kind: moves, of them in a pot stack at rest by 0.50 mm or more, the deepest, stack-ticks on the way, stack-ticks in one): ante: 121, 1, 5.38 mm, 4329, 4 | bet: 95, 46, 5.99 mm, 3332, 339 | call: 181, 84, 6.00 mm, 5907, 596 | pot: 582, 0, 0.00 mm, 24348, 0 | raise: 138, 56, 6.00 mm, 4839, 397 | top_up: 91, 0, 0.00 mm, 5620, 0 | undefined: 64, 50, 6.00 mm, 3710, 1275
+WAYHEAP2 seed 1987: BY SEAT (seat: moves, of them in one by 0.50 mm or more): Sal: 551, 49 | Vince: 235, 52 | Donnie: 430, 89 | You: 4, 2
+WAYHEAP2 seed 1987: THE EIGHT DEEPEST MOVES: stack.You.14 undefined of null since undefined: 6.00 mm in stack.Vince.14 at tick 3740, in one on 17 of its 30 ticks on the way | stack.You.13 undefined of null since undefined: 6.00 mm in stack.Vince.13 at tick 9030, in one on 18 of its 102 ticks on the way | stack.You.10 undefined of null since undefined: 6.00 mm in stack.Vince.10 at tick 14112, in one on 51 of its 126 ticks on the way | stack.You.8 undefined of null since undefined: 6.00 mm in stack.Vince.13 at tick 16700, in one on 34 of its 64 ticks on the way | stack.You.9 undefined of null since undefined: 6.00 mm in stack.Vince.13 at tick 16704, in one on 28 of its 97 ticks on the way | stack.You.7 undefined of null since undefined: 6.00 mm in stack.You.11 at tick 18113, in one on 34 of its 65 ticks on the way | stack.You.2 undefined of null since undefined: 6.00 mm in stack.You.11 at tick 18819, in one on 34 of its 70 ticks on the way | stack.You.3 undefined of null since undefined: 6.00 mm in stack.Vince.8 at tick 18821, in one on 34 of its 74 ticks on the way
+
+ ✓ |unit| tests/zz_wayheap2.test.ts (1 test) 109388ms
+     ✓ seed 1987: stacks drawn on their way against the pot's stacks at rest  109386ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  20:36:11
+   Duration  112.30s (transform 2.18s, setup 0ms, import 2.74s, tests 109.39s, environment 0ms)
+
+EXIT 0
+END 1:38:04 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+WAYHEAP2 DONE
