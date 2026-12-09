@@ -30,6 +30,7 @@ import { liveOf, seatHeadYawBounds } from "../../faces/live";
 import type { Accent, Face, FaceWorld, HeadNumbers, Performance, Seat } from "../../faces/types";
 import type { Character } from "../sal/puppet/character";
 import { faceBodyOf, frameOf } from "../sal/puppet/pose";
+import { BREATH_ACT_CHEST_M, BREATH_ACT_DIP_RAD, breathActAt } from "./breathact";
 import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST_RAD, shouldersBandAt, type Book, type Drawn } from "./drawn";
 import { faceRowWorld, withBodyBreath } from "./facerow";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
@@ -109,6 +110,8 @@ export interface HeadSumOptions {
   lines?: { get(id: string | null | undefined): Performance | null };
   /** For a row: the pose drawn in place of his book's (the reach's later step of a push's clip). */
   drawn?: Readonly<Drawn>;
+  /** False: the breath act is not summed (src/scenes/men/breathact.ts), as his drawer's `breathAct: false`: for the tests. */
+  breathAct?: false;
 }
 
 /** His head as drawn on a tick. `q`: the turn of the head's root in the room (x, y, z, w): +z where his face points before any look of the eyes, +y up, +x his left. */
@@ -516,6 +519,10 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
     if (SIP_RELEASE[man]?.headRise && now.as === "PLAYS" && riseInsideEase(world, man, s, now.step, sips.get(now.name), c)) {
       face = { ...face, head: faceOn(laid, s.actionSince, offs, held, pace).head };
     }
+    // The breath act (the lead's B4069 (4); src/scenes/men/breathact.ts), as his drawer lays it: the head's dip on top of
+    // the face's own pitch, the chest's sink with the breath's rise; through a sip taken off by the sip's share.
+    const breathAct = o.breathAct === false ? 0 : breathActAt(s.lineId, s.lineSince, tick, k, clock.tickHz) * (1 - Math.min(1, Math.max(0, off)));
+    if (breathAct > 0) face = { ...face, head: { ...face.head, pitch: face.head.pitch + BREATH_ACT_DIP_RAD * breathAct } };
     const idle = spec.character.idle;
     const breath =
       spec.breath === "own"
@@ -527,7 +534,7 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       said.step = drawn.step;
       said.laugh = overs.length > 0 ? overs[overs.length - 1]!.size : 0;
     }
-    const end = standOver(laid, face, idle.breathM * breath * (1 - Math.min(1, off)), overs);
+    const end = standOver(laid, face, idle.breathM * breath * (1 - Math.min(1, off)) + BREATH_ACT_CHEST_M * breathAct, overs);
     const q = qMul(seatTurn, end.Wm);
     const n = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
     return { p: toRoom(add(end.M, qTurn(end.Wm, MIDDLE))), q: [q[0] / n, q[1] / n, q[2] / n, q[3] / n], halfM: [half[0], half[1], half[2]], radiusM: size.radiusM };

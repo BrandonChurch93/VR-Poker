@@ -1,0 +1,7 @@
+heartbeat: film 9,990,576 B (trial pairs, outside git): x's rows, the lit strip's row and the band at four stills are read; the far frame with the shadows off is in hand
+
+No pair is named: 85191cf9's pair stays the named one. No head file and
+no code changes in this commit. Film's spare stays 9,424 B; points
+28,273 film, 7,981 rough.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

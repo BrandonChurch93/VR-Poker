@@ -73,12 +73,14 @@ describe("the projection (kit/12-SOUND.md, section 5) at the measured prices", (
     expect(callCost(2.5, 11)).toBe(28);
     expect(callCost(277, 0.44)).toBe(122);
   });
-  it("counts the sounds as the manager did by hand: 7,611 in all", () => {
+  // 7,611 as the manager counted by hand; 7,617 since the lead's B4285 (3), Dec 8, 2026: the row table.fingertap,
+  // 0.5 s at 11 a second, rounded up to 6, in order 3 (1,926 before).
+  it("counts the sounds as the manager did by hand, and the tap of B4285 (3) with them: 7,617 in all", () => {
     const plan = planOf(start());
     expect(plan.prices.sound).toBe(11);
     expect(row(plan, "priceTest").atPrice + row(plan, "order1").atPrice).toBe(1254);
     expect(row(plan, "order2").atPrice).toBe(2278);
-    expect(row(plan, "order3").atPrice).toBe(1926);
+    expect(row(plan, "order3").atPrice).toBe(1932);
     expect(row(plan, "shop").atPrice).toBe(2153);
     expect(row(plan, "review").units.reduce((t, u) => t + u.amount, 0)).toBe(3606 + 3 * 4);
   });

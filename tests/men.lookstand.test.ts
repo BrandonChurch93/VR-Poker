@@ -160,7 +160,27 @@ const nightOf = (seed: number): Read => {
 // where 96,388 stood; silent lengths). Mover: the talk's 26f44378 (the join's merge a7c24d7b), which moves seed 3's
 // played night: MEASURED by the joiner by halving on next20, where his own pin went 32 -> 35 by the same commit.
 // Seeds 2 and 1987 read their pins 28 and 37 there (last ticks 67,059 and 113,921).
-const PINNED: Record<number, number> = { 2: 28, 3: 35, 1987: 37 };
+// PINNED ANEW BY THE LEAD'S B4895 (1) (Dec 9, 2026): 27 / 37 / 37 on seeds 2 / 3 / 1987 where 28 / 35 / 37 stood
+// (seed 2 down 1, seed 3 up 2, seed 1987 the same). THE TREE: the join's 7f344724 with nothing of the men's code
+// over it. MEASURED there by this file's own line, silent lengths, twice, Dec 9, 2026: with src/scenes/sal/puppet/
+// system.ts byte-equal to 7f344724's (ended 3:39:48 AM MT) and with the laugh's mend of B4842 (2) laid in it (ended
+// 3:36:46 AM MT), the same numbers in both: seed 2 last tick 67,059, 2,080 new looks, 304 young, 27 over 0.5 rad
+// (the old rule 27); seed 3 last tick 96,413, 2,960 new looks, 443 young, 37 (the old rule 37); seed 1987 last tick
+// 113,921, 3,569 new looks, 520 young, 37 (the old rule 37). The last ticks are the ones the pins before were read
+// with. The two rule rows are untouched and hold on all three nights. On 10e7613e with the men's fda9dd6e the file
+// read 28 / 35 / 37 (about 12:29 AM MT the same day).
+// THE MOVER, MEASURED by the joiner by halving (his mail of 3:58:51 AM MT, Dec 9, 2026; this file alone): on the
+// join's 7452a51e 3 of 3 passed (94.06 s); on its next link 963743b6, the merge of the sound's 8f01a5b0 and nothing
+// else, 2 failed with these numbers (94.44 s). The same commit turned the three chained hashes of
+// tests/men.rowswhole.test.ts with the same last ticks. Not halved by the men's builder. WHY THAT LINK MOVES A
+// COUNT OF LOOKS, STATED from its diff (src/talk/engine.ts, `underAt`; src/talk/tuning.ts, `underLineNotBefore`),
+// not traced look by look: it moves the START of a row and no row's length. A sound laid under another man's line
+// began at half of that line; it now begins on the earlier of that tick and the tick that lets it end with the
+// line, and never before a quarter of the line. The men's puppet chooses a look from who has a row in the talk on
+// that tick (`world.talk.speaking`, src/scenes/sal/puppet/system.ts), so the looks begun about such a row fall on
+// other ticks; the time from the look before is another, and which looks are young (under 0.6 s) and how far the
+// head stands from its new point on the first step are other counts. WHICH looks moved: UNKNOWN.
+const PINNED: Record<number, number> = { 2: 27, 3: 37, 1987: 37 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {

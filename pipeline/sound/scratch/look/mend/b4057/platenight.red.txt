@@ -1,0 +1,41 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/sound.platenight.test.ts (12 tests | 1 failed) 49675ms
+     ✓ the list is read and the night begins 80ms
+     ✓ ticks 0 to 19999, or to the night's end  7189ms
+     ✓ ticks 20000 to 39999, or to the night's end  6170ms
+     ✓ ticks 40000 to 59999, or to the night's end  6293ms
+     ✓ ticks 60000 to 79999, or to the night's end  6076ms
+     ✓ ticks 80000 to 99999, or to the night's end  6734ms
+     ✓ ticks 100000 to 119999, or to the night's end  933ms
+     ✓ ticks 120000 to 139999, or to the night's end 0ms
+     ✓ ticks 140000 to 159999, or to the night's end 0ms
+     ✓ ticks 160000 to 179999, or to the night's end 0ms
+     ✓ ticks 180000 to 199999, or to the night's end 0ms
+     × the night is over, and no plate goes before its row's last sounding by more than the give 16194ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.platenight.test.ts > a whole first night (seed 3): the plates against the sound the page plays > the night is over, and no plate goes before its row's last sounding by more than the give
+AssertionError: rows of the night that the game's list holds and that have no cut wav in this tree: 1 of 230; the test reads each row's length from its cut wav and cannot be read on a tree without them: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "the row E1.01: the game's list holds it and names audio/voice/cuts/E1.01.wav as its cut, and this tree holds no cut wav for it (the file is not on the disk)",
++ ]
+
+ ❯ tests/sound.platenight.test.ts:61:238
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  21:37:43
+   Duration  51.96s (transform 1.64s, setup 0ms, import 2.09s, tests 49.67s, environment 0ms)
+

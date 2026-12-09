@@ -1,0 +1,21 @@
+import { describe, it } from "vitest";
+import { writeFileSync } from "node:fs";
+import { config } from "../src/core/config";
+import { startNight } from "../src/capture/worldtake";
+import { menHandsAndFansBoxes } from "../src/ui/system";
+describe("zz dump", () => {
+  it("dump", () => {
+    const night = startNight({ preset: "review.hand", seed: 2, captions: true, autoplay: true, mode: "capture" });
+    const { engine } = night;
+    const out: string[] = [];
+    for (let i = 0; i < 3600 && !engine.world.game.over; i++) {
+      engine.step(1);
+      const w = engine.world;
+      const th = w.things.list.map((t) => `${t.id}|${t.p.map((v) => v.toFixed(4)).join(",")}|${t.where}|${t.heldBy ?? ""}`);
+      const boxes = menHandsAndFansBoxes(w, config).map((b) => `${b.min.map((v) => v.toFixed(3)).join(",")}/${b.max.map((v) => v.toFixed(3)).join(",")}`);
+      const caps = w.ui.captions.map((c) => `${c.speaker}:${c.lineId}:${c.place ? c.place.p.map((v) => v.toFixed(3)).join(",") : "-"}`);
+      out.push(JSON.stringify({ tick: w.tick, th, boxes, caps, hands: [w.hands.left.wrist.p, w.hands.right.wrist.p].map((p) => p.map((v) => +v.toFixed(4))), holds: [w.hands.left.holds, w.hands.right.holds] }));
+    }
+    writeFileSync(process.env.ZZ_OUT!, out.join("\n"));
+  });
+});

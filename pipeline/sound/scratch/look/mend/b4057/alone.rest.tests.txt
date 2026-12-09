@@ -1,0 +1,30 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.restbuy.test.ts (6 tests) 2737ms
+     ✓ a real call is refused outside the saved credential's wrapper, and the ledger is not written  436ms
+     ✓ a unit that is not among the lines without a voice is refused on paper too  515ms
+     ✓ --rest stands alone: no piece, no line, no note beside it  1557ms
+ ✓ |unit| tests/sound.rest.test.ts (54 tests) 505ms
+ ✓ |unit| tests/sound.secondnow.test.ts (21 tests) 51ms
+ ✓ |unit| tests/sound.noword.test.ts (23 tests) 8531ms
+     ✓ the rows the check names that stand on the lead's word: D1.r03, measured from its cut, named by (d), not cut  423ms
+     ✓ every kept row of the list that goes first is not named by the four lines, as its cut measures now  2588ms
+     ✓ versions A, B and C, measured again from the files made for Brandon's ear, read as the numbers printed beside every take  478ms
+     ✓ every row with no word that has a cut carries them, in its record and in the copy beside its file in each set  4010ms
+     ✓ every row the list of rows not kept names has no file and no cut, and the plan holds a scene left with only such rows  490ms
+ ✓ |unit| tests/sound.restloop.test.ts (8 tests) 16493ms
+     ✓ two units down the order: each its plan, its call, its ledger row and its measuring; the loop stops at the calls asked for and at the mark of credits given  5027ms
+     ✓ the mark read before the call: a unit whose planned charge would carry the job past the mark is not begun (B997 (3))  2110ms
+     ✓ the guard refuses a unit that is not the order's next, on paper and at the call, and writes no row  919ms
+     ✓ a charge more than 10 in 100 over the plan stops the loop at once, and the guard then refuses every later call (B514)  5143ms
+     ✓ the stop at the ceiling: with one credit of the job left no unit fits, no call is made and no row is written  1205ms
+     ✓ a dry loop with no made-up answer for the order's next unit stops before anything, and a real loop refuses to start without the saved credential's handle  353ms
+     ✓ a one-word take that holds its word twice is a miss at its measuring, though the hearings' rule alone passes it (B559 (3))  1614ms
+
+ Test Files  5 passed (5)
+      Tests  112 passed (112)
+   Start at  22:56:54
+   Duration  16.95s (transform 713ms, setup 0ms, import 1.55s, tests 28.32s, environment 1ms)
+
+exit 0

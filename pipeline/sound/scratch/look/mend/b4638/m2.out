@@ -1,0 +1,10 @@
+BEGIN 9:57:56 PM MT: the sound's 6edb5d32b95933ab54940b0a8fa9b4a27954aaab on the join's 0137207e7a41ab76b73ea64e74962ac45b94cf64; free 5431 MiB
+merge exit 1
+conflicts (2): pipeline/faces/records/bake.json public/faces/index.json 
+pipeline/faces/records/bake.json: the sound's side taken for this read (a made file of the faces' tool)
+public/faces/index.json: the sound's side taken for this read (a made file of the faces' tool)
+merged tree (git write-tree): ea6ac9155e2e4e74d6b25a0dd20c58834b93bb3e
+the nights files (talk.siren, men.rowswhole, livesound.listread, faces.sal-laugh-nights, faces.laugh-sound): vitest exit 0
+ Test Files  5 passed (5)
+      Tests  31 passed (31)
+END: branch agent/pipeline-sound, tip eb6991bdb5fc5b3a6dfbc62852c60d06eb2f4c07, status lines 0, MERGE_HEAD stands: no, free 5429 MiB

@@ -1,0 +1,510 @@
+{
+ "what": "Where the page holds Vince's toothpick, against where the file's own ride would lay it.  page_weights.mjs reads, from the page's own scene at the laugh's still and at the far frame, every shape's weight that is not 0, the head's place in the room and the place of the node `toothpick` under the node `head`. The head file is laid with those weights (files only) and the stick is read twice: at the place the page holds it, and at the node's rest place plus the sum of weight times the file's extras.rideM (src/faces/head.ts lays that for a man whose thing src/faces/names.ts names in OWN_THING). Read each time: the least distance from the stick's surface to the lower lip's showing skin, to the other skin, to the upper row and to the lower row, and from the stick's inner end to the upper row. Printed, with no bar of its own: the bar is pick_hold.json's (1.0 mm against the upper row at every pose). ",
+ "commit": "2142e9cc92dc74224e1961a4b29e71e8f522fbde",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "theGamesCommit": "2ac85fdfe0f180e1d4c34d498e18201f89107541",
+ "theTreesLineThatNamesTheMensOwnThings": [
+  "export const OWN_THING: Readonly<Record<string, string>> = { Sal: \"cigar\" };"
+ ],
+ "itNamesVince": false,
+ "reader": {
+  "file": "pipeline/heads/vince/tripo/page_weights.mjs, copied into the scratch worktree's pipeline/mouth",
+  "gitBlob": "c32eec8f661dfaa59dd6e333bbbeba50298d6bf9"
+ },
+ "bar": "none of its own; pick_hold.json's stands (1.0 mm against the upper row at every pose)",
+ "tiers": {
+  "film": {
+   "file": "9a42574320bb29b28731a0e3b805aec720f54071",
+   "theNodesRestPlaceM": [
+    0.021401,
+    -0.104399,
+    0.052791
+   ],
+   "shapesTheFilesRideNames": 62,
+   "laugh": {
+    "says": "what the page lays on Vince's head at the laugh's still (line C6.21, 60 ticks into the laugh that starts at tick 1,200): every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights.mjs",
+    "state": {
+     "tick": 1260,
+     "seed": 1987,
+     "lineId": "C6.21",
+     "action": "laugh",
+     "actionSince": 1200,
+     "mouth": [
+      -0.6678,
+      1.2521,
+      0.0044
+     ],
+     "head": [
+      -0.8573,
+      1.3425,
+      0.0052
+     ]
+    },
+    "shapes": {
+     "eyeBlinkLeft": 0.05721,
+     "eyeLookDownLeft": 0.09575,
+     "eyeLookInLeft": 0.13887,
+     "eyeSquintLeft": 0.57,
+     "eyeBlinkRight": 0.05721,
+     "eyeLookDownRight": 0.09575,
+     "eyeLookInRight": 0.03015,
+     "eyeSquintRight": 0.57,
+     "jawOpen": 0.28,
+     "mouthSmileLeft": 1,
+     "mouthSmileRight": 1,
+     "mouthStretchLeft": 0.45,
+     "mouthStretchRight": 0.45,
+     "mouthLowerDownLeft": 0.2,
+     "mouthLowerDownRight": 0.2,
+     "mouthUpperUpLeft": 0.14,
+     "mouthUpperUpRight": 0.14,
+     "browInnerUp": 0.9,
+     "cheekSquintLeft": 0.5,
+     "cheekSquintRight": 0.5,
+     "noseSneerLeft": 0.11,
+     "noseSneerRight": 0.11
+    },
+    "headsPlaceInTheRoom": [
+     0.665373,
+     0.029865,
+     -0.745913,
+     0,
+     0.010752,
+     0.998712,
+     0.049578,
+     0,
+     0.746433,
+     -0.041008,
+     0.664195,
+     0,
+     -0.799019,
+     1.322833,
+     0.092054,
+     1
+    ],
+    "thePageHoldsTheNodeAtM": [
+     0.021401,
+     -0.104399,
+     0.052791
+    ],
+    "thatIsFromItsRestPlaceMm": 0.0,
+    "theFilesRideAtTheseWeightsMm": {
+     "long": 19.62,
+     "xyz": [
+      11.64,
+      -6.65,
+      -14.33
+     ]
+    },
+    "thePageMovesTheStickByTheFilesRide": false,
+    "theStick": {
+     "whereThePageHoldsIt": {
+      "theLowerLipsShowingSkin": {
+       "clearMm": 14.2,
+       "atMmAlongFromTheInnerEnd": 4.5
+      },
+      "theOtherSkin": {
+       "clearMm": 1.82,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theUpperRow": {
+       "clearMm": 2.42,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theLowerRow": {
+       "clearMm": 23.41,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theInnerEndFromTheUpperRowMm": 5.42,
+      "theInnerEndFromTheLowerRowMm": 26.41
+     },
+     "whereTheFilesRideWouldLayIt": {
+      "theLowerLipsShowingSkin": {
+       "clearMm": -0.13,
+       "atMmAlongFromTheInnerEnd": 2.5
+      },
+      "theOtherSkin": {
+       "clearMm": 9.65,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theUpperRow": {
+       "clearMm": 0.94,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theLowerRow": {
+       "clearMm": 14.07,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theInnerEndFromTheUpperRowMm": 3.94,
+      "theInnerEndFromTheLowerRowMm": 17.07
+     }
+    }
+   },
+   "far": {
+    "says": "what the page lays on Vince's head at the far frame (night.open, seed 2, tick 3998): every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights.mjs",
+    "state": {
+     "startedAtTick": 0,
+     "tick": 3998,
+     "seed": 2,
+     "lineId": "D5.08",
+     "lineSince": 3985,
+     "lineUntil": 4132,
+     "action": "idle",
+     "actionSince": 3300,
+     "lookAt": "Donnie",
+     "lookSince": 3988,
+     "mouth": [
+      -0.747,
+      1.1712,
+      -0.0197
+     ],
+     "head": [
+      -0.8634,
+      1.3433,
+      0.0105
+     ]
+    },
+    "shapes": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookInLeft": 0.0463,
+     "eyeLookUpLeft": 0.9,
+     "eyeSquintLeft": 0.28627,
+     "eyeBlinkRight": 0.35,
+     "eyeLookInRight": 0.08567,
+     "eyeLookUpRight": 0.9,
+     "eyeSquintRight": 0.28627,
+     "jawOpen": 0.2549,
+     "mouthPressLeft": 0.13725,
+     "mouthPressRight": 0.13725,
+     "browDownLeft": 0.34118,
+     "browDownRight": 0.34118,
+     "noseSneerLeft": 0.16863,
+     "noseSneerRight": 0.16863,
+     "vince_toothpickBite": 1
+    },
+    "headsPlaceInTheRoom": [
+     0.008262,
+     -0.01987,
+     -0.999768,
+     0,
+     0.341593,
+     0.939714,
+     -0.015854,
+     0,
+     0.939811,
+     -0.341383,
+     0.014552,
+     0,
+     -0.695206,
+     1.289616,
+     -0.000897,
+     1
+    ],
+    "thePageHoldsTheNodeAtM": [
+     0.021401,
+     -0.104399,
+     0.052791
+    ],
+    "thatIsFromItsRestPlaceMm": 0.0,
+    "theFilesRideAtTheseWeightsMm": {
+     "long": 10.91,
+     "xyz": [
+      1.46,
+      -7.34,
+      -7.94
+     ]
+    },
+    "thePageMovesTheStickByTheFilesRide": false,
+    "theStick": {
+     "whereThePageHoldsIt": {
+      "theLowerLipsShowingSkin": {
+       "clearMm": 10.22,
+       "atMmAlongFromTheInnerEnd": 3.5
+      },
+      "theOtherSkin": {
+       "clearMm": -2.59,
+       "atMmAlongFromTheInnerEnd": 1.0
+      },
+      "theUpperRow": {
+       "clearMm": 2.42,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theLowerRow": {
+       "clearMm": 21.96,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theInnerEndFromTheUpperRowMm": 5.42,
+      "theInnerEndFromTheLowerRowMm": 24.96
+     },
+     "whereTheFilesRideWouldLayIt": {
+      "theLowerLipsShowingSkin": {
+       "clearMm": -0.22,
+       "atMmAlongFromTheInnerEnd": 3.5
+      },
+      "theOtherSkin": {
+       "clearMm": 2.52,
+       "atMmAlongFromTheInnerEnd": 0.5
+      },
+      "theUpperRow": {
+       "clearMm": -0.95,
+       "atMmAlongFromTheInnerEnd": 1.5
+      },
+      "theLowerRow": {
+       "clearMm": 11.83,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theInnerEndFromTheUpperRowMm": 2.47,
+      "theInnerEndFromTheLowerRowMm": 14.83
+     }
+    }
+   }
+  },
+  "rough": {
+   "file": "8a8b419f0b25f33722ccd21276984643abbab22b",
+   "theNodesRestPlaceM": [
+    0.021017,
+    -0.104945,
+    0.054216
+   ],
+   "shapesTheFilesRideNames": 63,
+   "laugh": {
+    "says": "what the page lays on Vince's head at the laugh's still (line C6.21, 60 ticks into the laugh that starts at tick 1,200): every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights.mjs",
+    "state": {
+     "tick": 1260,
+     "seed": 1987,
+     "lineId": "C6.21",
+     "action": "laugh",
+     "actionSince": 1200,
+     "mouth": [
+      -0.6678,
+      1.2521,
+      0.0044
+     ],
+     "head": [
+      -0.8573,
+      1.3425,
+      0.0052
+     ]
+    },
+    "shapes": {
+     "eyeBlinkLeft": 0.05721,
+     "eyeLookDownLeft": 0.09575,
+     "eyeLookInLeft": 0.13887,
+     "eyeSquintLeft": 0.57,
+     "eyeBlinkRight": 0.05721,
+     "eyeLookDownRight": 0.09575,
+     "eyeLookInRight": 0.03015,
+     "eyeSquintRight": 0.57,
+     "jawOpen": 0.28,
+     "mouthSmileLeft": 1,
+     "mouthSmileRight": 1,
+     "mouthStretchLeft": 0.45,
+     "mouthStretchRight": 0.45,
+     "mouthLowerDownLeft": 0.2,
+     "mouthLowerDownRight": 0.2,
+     "mouthUpperUpLeft": 0.14,
+     "mouthUpperUpRight": 0.14,
+     "browInnerUp": 0.9,
+     "cheekSquintLeft": 0.5,
+     "cheekSquintRight": 0.5,
+     "noseSneerLeft": 0.11,
+     "noseSneerRight": 0.11
+    },
+    "headsPlaceInTheRoom": [
+     0.665373,
+     0.029865,
+     -0.745913,
+     0,
+     0.010752,
+     0.998712,
+     0.049578,
+     0,
+     0.746433,
+     -0.041008,
+     0.664195,
+     0,
+     -0.799019,
+     1.322833,
+     0.092054,
+     1
+    ],
+    "thePageHoldsTheNodeAtM": [
+     0.021017,
+     -0.104945,
+     0.054216
+    ],
+    "thatIsFromItsRestPlaceMm": 0.0,
+    "theFilesRideAtTheseWeightsMm": {
+     "long": 19.87,
+     "xyz": [
+      10.57,
+      -7.94,
+      -14.84
+     ]
+    },
+    "thePageMovesTheStickByTheFilesRide": false,
+    "theStick": {
+     "whereThePageHoldsIt": {
+      "theLowerLipsShowingSkin": {
+       "clearMm": 15.24,
+       "atMmAlongFromTheInnerEnd": 4.0
+      },
+      "theOtherSkin": {
+       "clearMm": 3.39,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theUpperRow": {
+       "clearMm": 5.74,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theLowerRow": {
+       "clearMm": 24.76,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theInnerEndFromTheUpperRowMm": 8.74,
+      "theInnerEndFromTheLowerRowMm": 27.76
+     },
+     "whereTheFilesRideWouldLayIt": {
+      "theLowerLipsShowingSkin": {
+       "clearMm": -0.09,
+       "atMmAlongFromTheInnerEnd": 2.0
+      },
+      "theOtherSkin": {
+       "clearMm": 11.51,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theUpperRow": {
+       "clearMm": 3.59,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theLowerRow": {
+       "clearMm": 13.9,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theInnerEndFromTheUpperRowMm": 6.59,
+      "theInnerEndFromTheLowerRowMm": 16.9
+     }
+    }
+   },
+   "far": {
+    "says": "what the page lays on Vince's head at the far frame (night.open, seed 2, tick 3998): every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights.mjs",
+    "state": {
+     "startedAtTick": 0,
+     "tick": 3998,
+     "seed": 2,
+     "lineId": "D5.08",
+     "lineSince": 3985,
+     "lineUntil": 4132,
+     "action": "idle",
+     "actionSince": 3300,
+     "lookAt": "Donnie",
+     "lookSince": 3988,
+     "mouth": [
+      -0.747,
+      1.1712,
+      -0.0197
+     ],
+     "head": [
+      -0.8634,
+      1.3433,
+      0.0105
+     ]
+    },
+    "shapes": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookInLeft": 0.0463,
+     "eyeLookUpLeft": 0.9,
+     "eyeSquintLeft": 0.28627,
+     "eyeBlinkRight": 0.35,
+     "eyeLookInRight": 0.08567,
+     "eyeLookUpRight": 0.9,
+     "eyeSquintRight": 0.28627,
+     "jawOpen": 0.2549,
+     "mouthPressLeft": 0.13725,
+     "mouthPressRight": 0.13725,
+     "browDownLeft": 0.34118,
+     "browDownRight": 0.34118,
+     "noseSneerLeft": 0.16863,
+     "noseSneerRight": 0.16863,
+     "vince_toothpickBite": 1
+    },
+    "headsPlaceInTheRoom": [
+     0.008262,
+     -0.01987,
+     -0.999768,
+     0,
+     0.341593,
+     0.939714,
+     -0.015854,
+     0,
+     0.939811,
+     -0.341383,
+     0.014552,
+     0,
+     -0.695206,
+     1.289616,
+     -0.000897,
+     1
+    ],
+    "thePageHoldsTheNodeAtM": [
+     0.021017,
+     -0.104945,
+     0.054216
+    ],
+    "thatIsFromItsRestPlaceMm": 0.0,
+    "theFilesRideAtTheseWeightsMm": {
+     "long": 11.81,
+     "xyz": [
+      0.78,
+      -7.89,
+      -8.76
+     ]
+    },
+    "thePageMovesTheStickByTheFilesRide": false,
+    "theStick": {
+     "whereThePageHoldsIt": {
+      "theLowerLipsShowingSkin": {
+       "clearMm": 11.08,
+       "atMmAlongFromTheInnerEnd": 2.5
+      },
+      "theOtherSkin": {
+       "clearMm": -2.01,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theUpperRow": {
+       "clearMm": 5.74,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theLowerRow": {
+       "clearMm": 23.39,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theInnerEndFromTheUpperRowMm": 8.74,
+      "theInnerEndFromTheLowerRowMm": 26.39
+     },
+     "whereTheFilesRideWouldLayIt": {
+      "theLowerLipsShowingSkin": {
+       "clearMm": -0.33,
+       "atMmAlongFromTheInnerEnd": 3.0
+      },
+      "theOtherSkin": {
+       "clearMm": 3.18,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theUpperRow": {
+       "clearMm": 1.5,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theLowerRow": {
+       "clearMm": 12.24,
+       "atMmAlongFromTheInnerEnd": 0.0
+      },
+      "theInnerEndFromTheUpperRowMm": 4.5,
+      "theInnerEndFromTheLowerRowMm": 15.24
+     }
+    }
+   }
+  }
+ }
+}

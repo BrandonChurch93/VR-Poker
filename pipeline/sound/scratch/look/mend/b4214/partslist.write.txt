@@ -1,0 +1,8 @@
+Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 757. Without: 26.
+
+| group | rows | own file | none |
+|---|---|---|---|
+| sound | 132 | 131 | 1 |
+| music | 5 | 5 | 0 |
+| voice | 645 | 621 | 24 |
+| mix | 1 | 0 | 1 |

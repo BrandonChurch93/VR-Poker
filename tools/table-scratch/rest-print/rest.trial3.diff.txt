@@ -1,0 +1,77 @@
+diff --git a/src/scenes/table/letgo.ts b/src/scenes/table/letgo.ts
+index 4f6fbb3c3..bdcd8c1a4 100644
+--- a/src/scenes/table/letgo.ts
++++ b/src/scenes/table/letgo.ts
+@@ -1874,28 +1874,33 @@ const liftedWay = (list: readonly Thing[], t: Thing, st: readonly Standing[], to
+   }
+   if (top > over) return liftedWay(list, t, st, to, endQ, heads, top, start);
+   if (start || !wayMeetsAHead(heads, from, pts, hh, hr)) return { pts, turnOn };
+-  for (let k = 1; k <= WAY_ASIDE.rings; k++) {
+-    const d = k * WAY_ASIDE.stepM;
+-    for (let j = 0; j < WAY_ASIDE.ways; j++) {
+-      const a = (2 * Math.PI * j) / WAY_ASIDE.ways;
+-      const q: Vec3 = [from[0] + d * Math.cos(a), from[1], from[2] + d * Math.sin(a)];
+-      // Aside, it comes no nearer a man's post than roundMen lets a way come, or (begun nearer: over his
+-      // shoulders, by his head) no nearer than it is.
+-      if (MEN_SOLIDS.some((m) => farFromLeg([m.x, m.z], [from[0], from[2]], [q[0], q[2]]) < Math.min(m.r + r + LET_GO.manClearM, hyp2(from[0] - m.x, from[2] - m.z)) - 1e-9)) continue;
+-      if (headTopOnLeg(heads, from[0], from[1], from[2], q[0], q[1], q[2], hh, hr, LET_GO.sampleM) !== -Infinity) continue;
+-      // The leg aside: clear of what stands, and not into the table's side.
+-      let clear = true;
+-      for (let i = 1; i <= k && clear; i++) {
+-        const x = from[0] + (q[0] - from[0]) * (i / k);
+-        const z = from[2] + (q[2] - from[2]) * (i / k);
+-        if (!clearBy(st, x, z, r, LET_GO.standClearM, from[1] - half)) clear = false;
+-        else if (!onFelt(x, z, r) && hyp2(x, z) - r < TABLE.radius && from[1] - half < railY + LET_GO.liftClearM) clear = false;
++  // TRIAL: aside at its own height first; then from up to 6 lifts of 30 mm at its place, under the head.
++  for (let pass = 0; pass < 7; pass++) {
++    const ay = from[1] + pass * 0.03;
++    if (pass > 0 && headTopOnLeg(heads, from[0], from[1], from[2], from[0], ay, from[2], hh, hr, LET_GO.sampleM) !== -Infinity) break;
++    // Begun nearer a standing thing than a leg may come: no nearer than it is (as at a man's post).
++    const c0 = clearanceAt(st, from[0], from[2], r, ay - half);
++    for (let k = 1; k <= WAY_ASIDE.rings; k++) {
++      const d = k * WAY_ASIDE.stepM;
++      for (let j = 0; j < WAY_ASIDE.ways; j++) {
++        const a = (2 * Math.PI * j) / WAY_ASIDE.ways;
++        const q: Vec3 = [from[0] + d * Math.cos(a), ay, from[2] + d * Math.sin(a)];
++        if (MEN_SOLIDS.some((m) => farFromLeg([m.x, m.z], [from[0], from[2]], [q[0], q[2]]) < Math.min(m.r + r + LET_GO.manClearM, hyp2(from[0] - m.x, from[2] - m.z)) - 1e-9)) continue;
++        if (headTopOnLeg(heads, from[0], ay, from[2], q[0], q[1], q[2], hh, hr, LET_GO.sampleM) !== -Infinity) continue;
++        let clear = true;
++        for (let i = 1; i <= k && clear; i++) {
++          const x = from[0] + (q[0] - from[0]) * (i / k);
++          const z = from[2] + (q[2] - from[2]) * (i / k);
++          if (c0 >= LET_GO.standClearM ? !clearBy(st, x, z, r, LET_GO.standClearM, ay - half) : clearanceAt(st, x, z, r, ay - half) < c0 - 1e-9) clear = false;
++          else if (!onFelt(x, z, r) && hyp2(x, z) - r < TABLE.radius && ay - half < railY + LET_GO.liftClearM) clear = false;
++        }
++        if (!clear) continue;
++        const on = liftedWay(list, t, st, to, endQ, heads, -Infinity, q);
++        if (wayMeetsAHead(heads, q, on.pts, half, r)) continue;
++        on.pts.unshift([q[0], q[1], q[2], 0]);
++        if (pass > 0) on.pts.unshift([from[0], ay, from[2], 0]);
++        return { pts: on.pts, turnOn: on.turnOn < 0 ? -1 : on.turnOn + 1 + (pass > 0 ? 1 : 0) };
+       }
+-      if (!clear) continue;
+-      const on = liftedWay(list, t, st, to, endQ, heads, -Infinity, q);
+-      if (wayMeetsAHead(heads, q, on.pts, half, r)) continue;
+-      on.pts.unshift([q[0], q[1], q[2], 0]);
+-      return { pts: on.pts, turnOn: on.turnOn < 0 ? -1 : on.turnOn + 1 };
+     }
+   }
+   return { pts, turnOn };
+@@ -2399,7 +2404,7 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
+       if (slideClear(standingOf(list, t), [t.p[0], t.p[2]], goal.at, r, LET_GO.standClearM)) startHomeWay(things, t, goal.at, goal.q);
+       else {
+         t.data.letGoLifted = Number(t.data.letGoLifted ?? 0) + 1;
+-        const over = liftedWay(list, t, standingOf(list, t), goal.at, goal.q);
++        const over = liftedWay(list, t, standingOf(list, t), goal.at, goal.q, heads);
+         startGoWay(things, t, over.pts, goal.q, over.turnOn);
+       }
+       continue;
+@@ -2410,7 +2415,7 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
+     if (way) startGoWay(things, t, way.map((p): Pt => [p[0], supportY(list, t, p[0], p[1]) + halfOf(there), p[1], 1]), goal.q);
+     else {
+       t.data.letGoLifted = Number(t.data.letGoLifted ?? 0) + 1;
+-      const over = liftedWay(list, t, standingOf(list, t), goal.at, goal.q);
++      const over = liftedWay(list, t, standingOf(list, t), goal.at, goal.q, heads);
+       startGoWay(things, t, over.pts, goal.q, over.turnOn);
+     }
+   }

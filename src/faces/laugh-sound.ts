@@ -37,6 +37,17 @@ const JAW_ATTACK_SEC = 0.035;
 /** Mouth release time after burst end (seconds; eases smoothly toward shut in silences). */
 const JAW_RELEASE_SEC = 0.035;
 
+/** Breath/exhale row IDs whose sidecars must not drive laughSoundActive or head shake (even when packed without text_sent; B4334 (3) / B4381 (1)). */
+export const BREATH_EXHALE_ROW_IDS: ReadonlySet<string> = new Set(["D2.r04", "D2.r01", "F1.27"]);
+
+/** True when a sidecar's `text_sent` describes a breath/exhale cue (not a laugh), e.g. D2.r04 (B4334 (3) / B4381 (1)). */
+export const isBreathSidecar = (json: unknown): boolean => {
+  if (!json || typeof json !== "object") return false;
+  const text = (json as Record<string, unknown>).text_sent;
+  if (typeof text !== "string") return false;
+  return /\b(?:breath\s+out|exhales?)\b/i.test(text) && !/\b(?:laugh|laughs|laughing|chuckle|giggle|scoff)\b/i.test(text);
+};
+
 /** Parses `{ seconds, bursts, level30 }` from a sound record JSON, or returns null if absent/invalid. */
 export const readLaughSound = (json: unknown): LaughSound | null => {
   if (!json || typeof json !== "object") return null;

@@ -1,0 +1,28 @@
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { system } from "../src/scenes/table";
+const TICKS = 20000;
+const run = (on: boolean) => {
+  const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+  const men = n.engine.world.men as unknown as Record<string, { head?: number[]; headDrawn?: { p: number[]; q: number[]; halfM: number[]; radiusM: number } }>;
+  const rows = ["Sal", "Vince", "Donnie"].map((name) => ({ name, d: { p: [0, 0, 0], q: [0, 0, 0, 1], halfM: [0.137, 0.1892, 0.1687], radiusM: 0.137 } }));
+  const ms = new Float64Array(TICKS);
+  let i = 0;
+  const real = system.step;
+  let t0 = 0;
+  system.step = (world, inputs, tick, ctx) => { t0 = performance.now(); real.call(system, world, inputs, tick, ctx); ms[i] = performance.now() - t0; };
+  for (i = 0; i < TICKS; i++) {
+    if (on) for (const r of rows) { const h = men[r.name]?.head; if (h) { r.d.p[0] = h[0]; r.d.p[1] = h[1]; r.d.p[2] = h[2]; men[r.name].headDrawn = r.d; } }
+    n.engine.step(1);
+  }
+  system.step = real;
+  const sorted = Array.from(ms).sort((a, b) => a - b);
+  let sum = 0; for (const v of sorted) sum += v;
+  return `${on ? "on" : "off"} median ${sorted[TICKS >> 1].toFixed(4)} mean ${(sum / TICKS).toFixed(4)} p99 ${sorted[Math.floor(TICKS * 0.99)].toFixed(3)} worst ${sorted[TICKS - 1].toFixed(2)}`;
+};
+it("cost", () => {
+  const out: string[] = [];
+  run(false);
+  for (let k = 0; k < 3; k++) for (const on of process.env.ZZ_MODE === "off" ? [false] : [false, true]) out.push(run(on));
+  console.log("COST\n" + out.join("\n"));
+}, 600000);

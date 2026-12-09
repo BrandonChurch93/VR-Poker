@@ -37,7 +37,7 @@ export const REACTIVE_LAUGH_ROWS: Readonly<Record<ManName, readonly string[]>> =
     "F1.05",
   ],
   Vince: [
-    "F1.17", // shipped via D2.r04
+    "F1.17", // shipped via D2.r04; a breath, not a laugh (the sound's owner's measure of the take, B4057: one level pulse, 0 voiced frames of 61; the lead's B4063, Dec 8, 2026): no row of the table of beats
   ],
   Donnie: [
     "F1.31",
@@ -75,6 +75,24 @@ export const laughRowsFor = (world: World, man: ManName): { shipped: string[]; p
     else plannedOnly.push(f1);
   }
   return { shipped, plannedOnly };
+};
+
+/**
+ * The row of `man`'s pool that a line of his sounds (the lead's B4826 (3), Dec 9, 2026: "a row said aloud is a row
+ * said ... whatever said it"): the line itself where the pool holds it; else, for a cue of his whose sound is one of
+ * his reactive laugh rows, the pool's row of that sound (the row's own file where it ships, else the cue that stands
+ * for it). Null where the line is no laugh of his pool. Before this a cue said in a moment was counted only where
+ * the pool held the cue's own id: D1.r03 (F1.02), D2.r02 (F1.01) and D1.r02 (F1.31) never were, and B2.r01 no longer
+ * once F1.01 shipped by its own file (the sound's 1a4e0646).
+ */
+export const laughPoolRowOf = (world: World, man: ManName, lineId: string): string | null => {
+  const pool = laughRowsFor(world, man).shipped;
+  if (pool.includes(lineId)) return lineId;
+  const row = LINE.get(lineId) as { sound_id?: string; kind?: string; speaker?: string } | undefined;
+  const soundId = row?.sound_id;
+  if (!row || row.kind !== "cue" || row.speaker !== man || !soundId || !REACTIVE_LAUGH_ROWS[man].includes(soundId)) return null;
+  if (pool.includes(soundId)) return soundId;
+  return CUES_FOR_LAUGH_SOUND.get(`${man}:${soundId}`)?.find((id) => pool.includes(id)) ?? null;
 };
 
 /** STAND-IN numbers of the men's own: how far the player's head or a hand goes in one puppet step before a man sees it move (metres), and how long that keeps his eyes (seconds). */
@@ -370,6 +388,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   /** True only while the block "THE BODY'S LAUGH BY THE ROW'S BEATS" begins a run of the laugh (read in `start`). */
   let byBeats = false;
   const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
+    // The row he asked of the talk on this very step, for the laugh that begins with it (the record below).
+    const askedNow = rawName === "laugh" ? askedRow : null;
     if (rawName === "laugh") {
       // No laugh begins before the beats of the row it belongs to: the row he asked for on this step, else the row he is saying.
       const row = askedRow ?? s.lineId;
@@ -453,8 +473,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       s.beforesLong = long;
     }
     // The line as it stands on this action's first tick (the line's copy is made before any start on a step).
-    s.lineAtStart = s.lineId ?? s.lastLineId ?? null;
-    s.lineSinceAtStart = s.lineSince;
+    // A laugh begun with a row he asked for on this step (the game's own laugh): that row, which the talk lays
+    // from the tick before this one and his line's copy takes at his next step; without it the record held the
+    // row BEFORE it (MEASURED Dec 8, 2026, seed 1987, Vince's laugh of tick 19,696 with D2.r04: A9.32).
+    s.lineAtStart = askedNow ?? s.lineId ?? s.lastLineId ?? null;
+    s.lineSinceAtStart = askedNow !== null ? T - 1 : s.lineSince;
     let v = 0;
     if (def.variants > 1) {
       // A run of the laugh begun by the row's beats (below) draws from a stream nothing else reads (B1920 (2)), as
@@ -677,11 +700,16 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (act && !may) may = { action: act.action };
     const free = s.queue.length === 0 && (s.action === "idle" || T >= orderedUntil(s) || safeActionOf(s.action).kind !== "game");
     const lm = laughOf(world);
-    if (mine && mine.momentId !== null && !lm.seenScriptedStarts.has(mine.startTick) && laughRowsFor(world, me).shipped.includes(mine.lineId)) {
+    // A laugh of his said in a moment counts among his laughs of the night and is the row he said last, under the
+    // pool's own id of its sound (B4826 (3); `laughPoolRowOf`), so the pick below never says that sound next. What
+    // the player had loaded at the row's start (`notLoaded`) is not read (the lead's B4842 (3)): the count is the
+    // same on every machine.
+    const saidRow = mine && mine.momentId !== null && !lm.seenScriptedStarts.has(mine.startTick) ? laughPoolRowOf(world, me, mine.lineId) : null;
+    if (mine && saidRow) {
       lm.seenScriptedStarts.add(mine.startTick);
       lm.laughsThisNight++;
-      lm.lastLaughRow = mine.lineId;
-      lm.lastLaughRowAt.set(mine.lineId, mine.startTick);
+      lm.lastLaughRow = saidRow;
+      lm.lastLaughRowAt.set(saidRow, mine.startTick);
     }
     if (musts.length > 0 && may?.action === "laugh") lm.pendingLaugh = true;
     if (musts.length === 0 && free && !may && lm.pendingLaugh) {

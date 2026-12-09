@@ -1,0 +1,105 @@
+
+ RUN  v4.1.12 /dev/shm/wt3
+
+stdout | tests/zz_side3.test.ts > zz > side3
+ZZSIDE3
+each cell: travel from the tick the hand is in him / ticks behind / turns back round his axis while behind on that tick and on its last moving tick (all turns back, the following of the hand's own hops among them)
+as it stands (held inside 72 mm, whatever the ways)
+  PART 3, 50 mm past his axis then back to 50 mm short of it, held 0 | 3 | 10 ticks between: 1869 mm / 38 t / 0 (0) | 1869 mm / 38 t / 0 (0) | 1869 mm / 38 t / 0 (0)
+  PART 3, 50 mm past his axis then back to 70 mm short of it, held 0 | 3 | 10 ticks between: 1869 mm / 38 t / 0 (0) | 1869 mm / 38 t / 0 (0) | 1869 mm / 38 t / 0 (0)
+  PART 3, 50 mm past his axis then back to 80 mm short of it, held 0 | 3 | 10 ticks between: 939 mm / 17 t / 1 (1) | 1214 mm / 23 t / 1 (1) | 1858 mm / 37 t / 1 (1)
+  to a stop 50 mm past | on his axis | side to side 50 to 50 mm | on through to 0.35 m past: 990 mm / 19 t / 0 (0) | 458 mm / 7 t / 0 (0) | 1336 mm / 24 t / 0 (0) | 994 mm / 20 t / 0 (0)
+  JITTER at his axis 120 ticks, within 2 mm: anywhere | hopping across the hand's way | hopping along it: 7059 mm / 149 t / 0 (5) | 6011 mm / 126 t / 0 (6) | 7288 mm / 154 t / 0 (4)
+  JITTER at his axis 120 ticks, within 5 mm: anywhere | hopping across the hand's way | hopping along it: 7059 mm / 149 t / 0 (5) | 6011 mm / 126 t / 0 (6) | 7288 mm / 154 t / 0 (4)
+  JITTER at his axis 120 ticks, within 20 mm: anywhere | hopping across the hand's way | hopping along it: 7011 mm / 134 t / 0 (8) | 5837 mm / 63 t / 0 (115) | 6918 mm / 84 t / 0 (110)
+  JITTER at his axis 120 ticks, within 50 mm: anywhere | hopping across the hand's way | hopping along it: 12275 mm / 133 t / 0 (9) | 6236 mm / 62 t / 0 (117) | 5861 mm / 61 t / 0 (119)
+set angle 20 deg
+  PART 3, 50 mm past his axis then back to 50 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1490 mm / 29 t / 1 (1)
+  PART 3, 50 mm past his axis then back to 70 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1490 mm / 29 t / 1 (1)
+  PART 3, 50 mm past his axis then back to 80 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1490 mm / 29 t / 1 (1)
+  to a stop 50 mm past | on his axis | side to side 50 to 50 mm | on through to 0.35 m past: 990 mm / 19 t / 0 (0) | 458 mm / 7 t / 0 (0) | 1336 mm / 24 t / 0 (0) | 994 mm / 20 t / 0 (0)
+  JITTER at his axis 120 ticks, within 2 mm: anywhere | hopping across the hand's way | hopping along it: 6230 mm / 128 t / 40 (49) | 6073 mm / 129 t / 120 (120) | 5634 mm / 62 t / 2 (60)
+  JITTER at his axis 120 ticks, within 5 mm: anywhere | hopping across the hand's way | hopping along it: 6230 mm / 128 t / 40 (49) | 6073 mm / 129 t / 120 (120) | 5634 mm / 62 t / 2 (60)
+  JITTER at his axis 120 ticks, within 20 mm: anywhere | hopping across the hand's way | hopping along it: 6989 mm / 133 t / 45 (47) | 11458 mm / 128 t / 120 (120) | 11111 mm / 61 t / 0 (60)
+  JITTER at his axis 120 ticks, within 50 mm: anywhere | hopping across the hand's way | hopping along it: 11534 mm / 116 t / 37 (46) | 27166 mm / 127 t / 120 (120) | 5861 mm / 61 t / 0 (119)
+set angle 40 deg
+  PART 3, 50 mm past his axis then back to 50 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1490 mm / 29 t / 1 (1)
+  PART 3, 50 mm past his axis then back to 70 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1490 mm / 29 t / 1 (1)
+  PART 3, 50 mm past his axis then back to 80 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1490 mm / 29 t / 1 (1)
+  to a stop 50 mm past | on his axis | side to side 50 to 50 mm | on through to 0.35 m past: 990 mm / 19 t / 0 (0) | 458 mm / 7 t / 0 (0) | 1336 mm / 24 t / 0 (0) | 994 mm / 20 t / 0 (0)
+  JITTER at his axis 120 ticks, within 2 mm: anywhere | hopping across the hand's way | hopping along it: 6217 mm / 127 t / 40 (49) | 6073 mm / 129 t / 120 (120) | 5634 mm / 62 t / 2 (60)
+  JITTER at his axis 120 ticks, within 5 mm: anywhere | hopping across the hand's way | hopping along it: 6217 mm / 127 t / 40 (49) | 6073 mm / 129 t / 120 (120) | 5634 mm / 62 t / 2 (60)
+  JITTER at his axis 120 ticks, within 20 mm: anywhere | hopping across the hand's way | hopping along it: 6901 mm / 129 t / 44 (49) | 11458 mm / 128 t / 120 (120) | 11111 mm / 61 t / 0 (60)
+  JITTER at his axis 120 ticks, within 50 mm: anywhere | hopping across the hand's way | hopping along it: 11313 mm / 114 t / 36 (48) | 27166 mm / 127 t / 120 (120) | 5861 mm / 61 t / 0 (119)
+set angle 60 deg
+  PART 3, 50 mm past his axis then back to 50 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1490 mm / 29 t / 1 (1)
+  PART 3, 50 mm past his axis then back to 70 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1490 mm / 29 t / 1 (1)
+  PART 3, 50 mm past his axis then back to 80 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1490 mm / 29 t / 1 (1)
+  to a stop 50 mm past | on his axis | side to side 50 to 50 mm | on through to 0.35 m past: 990 mm / 19 t / 0 (0) | 458 mm / 7 t / 0 (0) | 1336 mm / 24 t / 0 (0) | 994 mm / 20 t / 0 (0)
+  JITTER at his axis 120 ticks, within 2 mm: anywhere | hopping across the hand's way | hopping along it: 6414 mm / 132 t / 39 (48) | 6073 mm / 129 t / 120 (120) | 5634 mm / 62 t / 2 (60)
+  JITTER at his axis 120 ticks, within 5 mm: anywhere | hopping across the hand's way | hopping along it: 6414 mm / 132 t / 39 (48) | 6073 mm / 129 t / 120 (120) | 5634 mm / 62 t / 2 (60)
+  JITTER at his axis 120 ticks, within 20 mm: anywhere | hopping across the hand's way | hopping along it: 7096 mm / 133 t / 36 (44) | 11458 mm / 128 t / 120 (120) | 11111 mm / 61 t / 0 (60)
+  JITTER at his axis 120 ticks, within 50 mm: anywhere | hopping across the hand's way | hopping along it: 11263 mm / 114 t / 33 (44) | 27166 mm / 127 t / 120 (120) | 5861 mm / 61 t / 0 (119)
+set angle 90 deg
+  PART 3, 50 mm past his axis then back to 50 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1869 mm / 38 t / 0 (0)
+  PART 3, 50 mm past his axis then back to 70 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1869 mm / 38 t / 0 (0)
+  PART 3, 50 mm past his axis then back to 80 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1858 mm / 37 t / 1 (1)
+  to a stop 50 mm past | on his axis | side to side 50 to 50 mm | on through to 0.35 m past: 990 mm / 19 t / 0 (0) | 458 mm / 7 t / 0 (0) | 1336 mm / 24 t / 0 (0) | 994 mm / 20 t / 0 (0)
+  JITTER at his axis 120 ticks, within 2 mm: anywhere | hopping across the hand's way | hopping along it: 6465 mm / 132 t / 36 (44) | 6073 mm / 129 t / 120 (120) | 5634 mm / 62 t / 2 (60)
+  JITTER at his axis 120 ticks, within 5 mm: anywhere | hopping across the hand's way | hopping along it: 6465 mm / 132 t / 36 (44) | 6073 mm / 129 t / 120 (120) | 5634 mm / 62 t / 2 (60)
+  JITTER at his axis 120 ticks, within 20 mm: anywhere | hopping across the hand's way | hopping along it: 7201 mm / 136 t / 39 (44) | 11458 mm / 128 t / 120 (120) | 11111 mm / 61 t / 0 (60)
+  JITTER at his axis 120 ticks, within 50 mm: anywhere | hopping across the hand's way | hopping along it: 11505 mm / 117 t / 30 (42) | 27166 mm / 127 t / 120 (120) | 5861 mm / 61 t / 0 (119)
+set angle 120 deg
+  PART 3, 50 mm past his axis then back to 50 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1869 mm / 38 t / 0 (0)
+  PART 3, 50 mm past his axis then back to 70 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1869 mm / 38 t / 0 (0)
+  PART 3, 50 mm past his axis then back to 80 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1858 mm / 37 t / 1 (1)
+  to a stop 50 mm past | on his axis | side to side 50 to 50 mm | on through to 0.35 m past: 990 mm / 19 t / 0 (0) | 458 mm / 7 t / 0 (0) | 1336 mm / 24 t / 0 (0) | 994 mm / 20 t / 0 (0)
+  JITTER at his axis 120 ticks, within 2 mm: anywhere | hopping across the hand's way | hopping along it: 6201 mm / 125 t / 32 (42) | 6073 mm / 129 t / 120 (120) | 5634 mm / 62 t / 2 (60)
+  JITTER at his axis 120 ticks, within 5 mm: anywhere | hopping across the hand's way | hopping along it: 6201 mm / 125 t / 32 (42) | 6073 mm / 129 t / 120 (120) | 5634 mm / 62 t / 2 (60)
+  JITTER at his axis 120 ticks, within 20 mm: anywhere | hopping across the hand's way | hopping along it: 6850 mm / 126 t / 32 (40) | 11458 mm / 128 t / 120 (120) | 11111 mm / 61 t / 0 (60)
+  JITTER at his axis 120 ticks, within 50 mm: anywhere | hopping across the hand's way | hopping along it: 11503 mm / 118 t / 27 (40) | 6106 mm / 62 t / 2 (117) | 5861 mm / 61 t / 0 (119)
+set angle 180 deg
+  PART 3, 50 mm past his axis then back to 50 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1869 mm / 38 t / 0 (0)
+  PART 3, 50 mm past his axis then back to 70 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1869 mm / 38 t / 0 (0)
+  PART 3, 50 mm past his axis then back to 80 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1858 mm / 37 t / 1 (1)
+  to a stop 50 mm past | on his axis | side to side 50 to 50 mm | on through to 0.35 m past: 990 mm / 19 t / 0 (0) | 458 mm / 7 t / 0 (0) | 1336 mm / 24 t / 0 (0) | 994 mm / 20 t / 0 (0)
+  JITTER at his axis 120 ticks, within 2 mm: anywhere | hopping across the hand's way | hopping along it: 6094 mm / 125 t / 21 (28) | 5654 mm / 65 t / 0 (57) | 5634 mm / 62 t / 2 (60)
+  JITTER at his axis 120 ticks, within 5 mm: anywhere | hopping across the hand's way | hopping along it: 6094 mm / 125 t / 21 (28) | 5654 mm / 65 t / 0 (57) | 5634 mm / 62 t / 2 (60)
+  JITTER at his axis 120 ticks, within 20 mm: anywhere | hopping across the hand's way | hopping along it: 6696 mm / 121 t / 22 (30) | 5837 mm / 63 t / 0 (115) | 11111 mm / 61 t / 0 (60)
+  JITTER at his axis 120 ticks, within 50 mm: anywhere | hopping across the hand's way | hopping along it: 11103 mm / 114 t / 22 (38) | 6236 mm / 62 t / 0 (117) | 5861 mm / 61 t / 0 (119)
+set angle 240 deg
+  PART 3, 50 mm past his axis then back to 50 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 1869 mm / 38 t / 0 (0) | 1869 mm / 38 t / 0 (0)
+  PART 3, 50 mm past his axis then back to 70 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 1869 mm / 38 t / 0 (0) | 1869 mm / 38 t / 0 (0)
+  PART 3, 50 mm past his axis then back to 80 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 1214 mm / 23 t / 1 (1) | 1858 mm / 37 t / 1 (1)
+  to a stop 50 mm past | on his axis | side to side 50 to 50 mm | on through to 0.35 m past: 990 mm / 19 t / 0 (0) | 458 mm / 7 t / 0 (0) | 1336 mm / 24 t / 0 (0) | 994 mm / 20 t / 0 (0)
+  JITTER at his axis 120 ticks, within 2 mm: anywhere | hopping across the hand's way | hopping along it: 5741 mm / 117 t / 16 (21) | 5654 mm / 65 t / 0 (57) | 5634 mm / 62 t / 2 (60)
+  JITTER at his axis 120 ticks, within 5 mm: anywhere | hopping across the hand's way | hopping along it: 5741 mm / 117 t / 16 (21) | 5654 mm / 65 t / 0 (57) | 5634 mm / 62 t / 2 (60)
+  JITTER at his axis 120 ticks, within 20 mm: anywhere | hopping across the hand's way | hopping along it: 6380 mm / 117 t / 16 (21) | 5837 mm / 63 t / 0 (115) | 11111 mm / 61 t / 0 (60)
+  JITTER at his axis 120 ticks, within 50 mm: anywhere | hopping across the hand's way | hopping along it: 12447 mm / 132 t / 10 (22) | 6236 mm / 62 t / 0 (117) | 5861 mm / 61 t / 0 (119)
+set angle 300 deg
+  PART 3, 50 mm past his axis then back to 50 mm short of it, held 0 | 3 | 10 ticks between: 1869 mm / 38 t / 0 (0) | 1869 mm / 38 t / 0 (0) | 1869 mm / 38 t / 0 (0)
+  PART 3, 50 mm past his axis then back to 70 mm short of it, held 0 | 3 | 10 ticks between: 1869 mm / 38 t / 0 (0) | 1869 mm / 38 t / 0 (0) | 1869 mm / 38 t / 0 (0)
+  PART 3, 50 mm past his axis then back to 80 mm short of it, held 0 | 3 | 10 ticks between: 939 mm / 17 t / 1 (1) | 1214 mm / 23 t / 1 (1) | 1858 mm / 37 t / 1 (1)
+  to a stop 50 mm past | on his axis | side to side 50 to 50 mm | on through to 0.35 m past: 990 mm / 19 t / 0 (0) | 458 mm / 7 t / 0 (0) | 1336 mm / 24 t / 0 (0) | 994 mm / 20 t / 0 (0)
+  JITTER at his axis 120 ticks, within 2 mm: anywhere | hopping across the hand's way | hopping along it: 6858 mm / 143 t / 4 (10) | 5654 mm / 65 t / 0 (57) | 5634 mm / 62 t / 2 (60)
+  JITTER at his axis 120 ticks, within 5 mm: anywhere | hopping across the hand's way | hopping along it: 6858 mm / 143 t / 4 (10) | 5654 mm / 65 t / 0 (57) | 5634 mm / 62 t / 2 (60)
+  JITTER at his axis 120 ticks, within 20 mm: anywhere | hopping across the hand's way | hopping along it: 6698 mm / 125 t / 6 (14) | 5837 mm / 63 t / 0 (115) | 11111 mm / 61 t / 0 (60)
+  JITTER at his axis 120 ticks, within 50 mm: anywhere | hopping across the hand's way | hopping along it: 11468 mm / 126 t / 4 (17) | 6236 mm / 62 t / 0 (117) | 5861 mm / 61 t / 0 (119)
+no hold at all
+  PART 3, 50 mm past his axis then back to 50 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1490 mm / 29 t / 1 (1)
+  PART 3, 50 mm past his axis then back to 70 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1490 mm / 29 t / 1 (1)
+  PART 3, 50 mm past his axis then back to 80 mm short of it, held 0 | 3 | 10 ticks between: 571 mm / 9 t / 1 (1) | 847 mm / 15 t / 1 (1) | 1490 mm / 29 t / 1 (1)
+  to a stop 50 mm past | on his axis | side to side 50 to 50 mm | on through to 0.35 m past: 990 mm / 19 t / 0 (0) | 458 mm / 7 t / 0 (0) | 1311 mm / 23 t / 1 (1) | 994 mm / 20 t / 0 (0)
+  JITTER at his axis 120 ticks, within 2 mm: anywhere | hopping across the hand's way | hopping along it: 6301 mm / 130 t / 43 (49) | 6073 mm / 129 t / 120 (120) | 5726 mm / 121 t / 119 (119)
+  JITTER at his axis 120 ticks, within 5 mm: anywhere | hopping across the hand's way | hopping along it: 6301 mm / 130 t / 43 (49) | 6073 mm / 129 t / 120 (120) | 5726 mm / 121 t / 119 (119)
+  JITTER at his axis 120 ticks, within 20 mm: anywhere | hopping across the hand's way | hopping along it: 6934 mm / 131 t / 44 (49) | 11458 mm / 128 t / 120 (120) | 11111 mm / 61 t / 0 (119)
+  JITTER at his axis 120 ticks, within 50 mm: anywhere | hopping across the hand's way | hopping along it: 11642 mm / 118 t / 43 (54) | 27166 mm / 127 t / 120 (120) | 5861 mm / 61 t / 0 (119)
+
+ ✓  unit  tests/zz_side3.test.ts (1 test) 4193ms
+     ✓ side3  4192ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  13:41:50
+   Duration  5.02s (transform 533ms, setup 0ms, import 652ms, tests 4.19s, environment 0ms)
+

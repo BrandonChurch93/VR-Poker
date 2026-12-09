@@ -1,0 +1,161 @@
+{
+ "what": "the head's own skin showing lit inside the open mouth at the laugh's peak (lead's B2833 (1), B2862 (2)): by the mouth's builder's still (his proofb29.mjs: the game's room, the seat's eye at 13.3 degrees upright, line C6.21 at the voice's peak, 1280 by 720) and his paint (his maskloop.py's flat colours by part) with one colour more, blue on the skin the head's file names in extras.skinBehindTheLips, so that the lower lip's crest shows in the paint as the line where the blue runs out. lip_crest_lit.sh draws the lit still and the painted still of each tier and counts.",
+ "commit": "53d4a9bda9d561def3baa264f28528a740f3cd09",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+ "drawer": {
+  "file": "the mouth's builder's proofb29.mjs, as mailed, copied into the scratch worktree's pipeline/mouth",
+  "sha256": "1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1"
+ },
+ "still": {
+  "man": "Vince",
+  "line": "C6.21",
+  "face": "laugh",
+  "preset": "hand.before-draw",
+  "w": 1280,
+  "h": 720,
+  "cam": "0,1.25,0.898,-0.827,1.26,0,13.3",
+  "uprightDeg": 13.3
+ },
+ "lumOver": 60,
+ "lum": "Rec. 709 luma of the lit still's 8 bit values",
+ "rows": {
+  "film": {
+   "underTheLowerRow": {
+    "skinPx": 92,
+    "litOverLum": 85,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 89.8,
+    "theirLumMost": 158.3,
+    "boxOfThemPx": [
+     595,
+     535,
+     700,
+     552
+    ],
+    "lowerRowPxInTheBox": 1166,
+    "upperRowPxInItsBox": 3588
+   },
+   "theLeftCornersFold": {
+    "skinPx": 575,
+    "litOverLum": 300,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 95.3,
+    "theirLumMost": 160.6,
+    "boxOfThemPx": [
+     440,
+     438,
+     500,
+     484
+    ],
+    "lowerRowPxInTheBox": 1166,
+    "upperRowPxInItsBox": 3588
+   },
+   "theRightCornersFold": {
+    "skinPx": 328,
+    "litOverLum": 267,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 142.4,
+    "theirLumMost": 164.7,
+    "boxOfThemPx": [
+     710,
+     435,
+     748,
+     529
+    ],
+    "lowerRowPxInTheBox": 1166,
+    "upperRowPxInItsBox": 3588
+   },
+   "overTheUpperRow": {
+    "skinPx": 0,
+    "litOverLum": 0,
+    "barPx": 0,
+    "met": true,
+    "theirLumMiddle": null,
+    "theirLumMost": null,
+    "boxOfThemPx": null,
+    "lowerRowPxInTheBox": 1166,
+    "upperRowPxInItsBox": 3588
+   }
+  },
+  "rough": {
+   "underTheLowerRow": {
+    "skinPx": 24,
+    "litOverLum": 24,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 156.3,
+    "theirLumMost": 186.9,
+    "boxOfThemPx": [
+     657,
+     540,
+     695,
+     553
+    ],
+    "lowerRowPxInTheBox": 1338,
+    "upperRowPxInItsBox": 3323
+   },
+   "theLeftCornersFold": {
+    "skinPx": 407,
+    "litOverLum": 179,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 116.0,
+    "theirLumMost": 199.9,
+    "boxOfThemPx": [
+     452,
+     438,
+     559,
+     480
+    ],
+    "lowerRowPxInTheBox": 1338,
+    "upperRowPxInItsBox": 3323
+   },
+   "theRightCornersFold": {
+    "skinPx": 424,
+    "litOverLum": 413,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 181.9,
+    "theirLumMost": 201.5,
+    "boxOfThemPx": [
+     700,
+     431,
+     749,
+     529
+    ],
+    "lowerRowPxInTheBox": 1338,
+    "upperRowPxInItsBox": 3323
+   },
+   "overTheUpperRow": {
+    "skinPx": 175,
+    "litOverLum": 17,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 89.6,
+    "theirLumMost": 116.3,
+    "boxOfThemPx": [
+     562,
+     455,
+     646,
+     461
+    ],
+    "lowerRowPxInTheBox": 1338,
+    "upperRowPxInItsBox": 3323
+   }
+  }
+ },
+ "notMet": [
+  "film underTheLowerRow: 85 px against 0",
+  "film theLeftCornersFold: 300 px against 0",
+  "film theRightCornersFold: 267 px against 0",
+  "rough underTheLowerRow: 24 px against 0",
+  "rough theLeftCornersFold: 179 px against 0",
+  "rough theRightCornersFold: 413 px against 0",
+  "rough overTheUpperRow: 17 px against 0"
+ ]
+}

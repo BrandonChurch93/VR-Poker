@@ -1,0 +1,9 @@
+The two reads of chains.sh, Dec 8, 2026 (ended before a clock read of 11:38:57 AM MT), on 33665aa55661cedc2ed7b1127fe51dfa3b7e8c77; each vitest exit 0, 1 of 1.
+NOW (the tip as it stands)                        MEASURED seed 2: last tick 67059; both e2a102439332e890; game alone ea2edb93d2ecbb64; talk alone 4dadb9cf2beb47f7; 385 lines started
+NOW (the tip as it stands)                        MEASURED seed 3: last tick 96524; both a62cb5907cf039ee; game alone e90043609c05ff53; talk alone 17f3a90f3fd39291; 524 lines started
+NOW (the tip as it stands)                        MEASURED seed 1987: last tick 113921; both ce02366e72ee7eff; game alone d1abd424e7e25f96; talk alone 7c6d5602873140c6; 658 lines started
+BEFORE (the list of files of 557bb133 laid in)    MEASURED seed 2: last tick 67059; both e2a102439332e890; game alone ea2edb93d2ecbb64; talk alone 4dadb9cf2beb47f7; 385 lines started
+BEFORE (the list of files of 557bb133 laid in)    MEASURED seed 3: last tick 96524; both 661d1469c24b88b1; game alone e90043609c05ff53; talk alone afde691de1d3bbce; 524 lines started
+BEFORE (the list of files of 557bb133 laid in)    MEASURED seed 1987: last tick 113921; both 17f7f3c7b2c59215; game alone d1abd424e7e25f96; talk alone f59a4ec329f3f68c; 658 lines started
+The lines the talk engine started (id, start tick, end tick): the same on both trees for all three seeds. D2.r02: seed 2 never; seed 3 once, ticks 72752 to 72800; seed 1987 once, ticks 49619 to 49667 (the engine's own length for it in a silent-length night).
+The set's failed row on that tip: tests/talk.siren > a night in which no siren is due ...: seed 3, the chained hash: expected 'a62cb5907cf039ee' to be '661d1469c24b88b1'.

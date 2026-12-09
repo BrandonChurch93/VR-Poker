@@ -1,0 +1,16 @@
+     ✓ seed 1987: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played  65409ms
+     × seed 1987: at decode times x1, x4 and x10 no later line of a row of the talk is held (B3771 (2)) 15ms
+     ✓ seed 1987: at decode times x1, x4 and x10 the same man's next line cuts no sample over -45 dB off a held line's end (B3771 (3)) 2ms
+     ✓ seed 2: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played  31583ms
+     × seed 2: at decode times x1, x4 and x10 no later line of a row of the talk is held (B3771 (2)) 7ms
+     ✓ seed 2: at decode times x1, x4 and x10 the same man's next line cuts no sample over -45 dB off a held line's end (B3771 (3)) 1ms
+     ✓ seed 3: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played  45863ms
+     × seed 3: at decode times x1, x4 and x10 no later line of a row of the talk is held (B3771 (2)) 6ms
+     ✓ seed 3: at decode times x1, x4 and x10 the same man's next line cuts no sample over -45 dB off a held line's end (B3771 (3)) 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: seed 1987, decode x1: 56 later lines of a row are held; the first: [{"id":"D4.03","tick":3708,"momentId":"D4.m01","heldTicks":1,"ticksAfterFirst":188,"decodeMs":3,"noticeTicks":0},{"id":"D2.71","tick":28616,"momentId":"D2.m04","heldTicks":1,"ticksAfterFirst":456,"decodeMs":4.9,"noticeTicks":0},{"id":"D2.72","tick":29314,"momentId":"D2.m04","heldTicks":1,"ticksAfterFirst":1154,"deco
+AssertionError: seed 2, decode x1: 27 later lines of a row are held; the first: [{"id":"D4.03","tick":3708,"momentId":"D4.m01","heldTicks":1,"ticksAfterFirst":188,"decodeMs":3,"noticeTicks":0},{"id":"B2.02","tick":15651,"momentId":"B2.m01","heldTicks":1,"ticksAfterFirst":151,"decodeMs":5.7,"noticeTicks":0},{"id":"B2.03","tick":15829,"momentId":"B2.m01","heldTicks":1,"ticksAfterFirst":329,"decodeMs
+AssertionError: seed 3, decode x1: 51 later lines of a row are held; the first: [{"id":"D2.98","tick":17855,"momentId":"D2.m05","heldTicks":1,"ticksAfterFirst":100,"decodeMs":3.3,"noticeTicks":0},{"id":"D2.99","tick":17999,"momentId":"D2.m05","heldTicks":1,"ticksAfterFirst":244,"decodeMs":1.5,"noticeTicks":0},{"id":"D2.100","tick":18056,"momentId":"D2.m05","heldTicks":1,"ticksAfterFirst":301,"deco
+ Test Files  1 failed (1)
+      Tests  3 failed | 6 passed (9)
+   Duration  144.99s (transform 1.45s, setup 0ms, import 1.88s, tests 142.93s, environment 0ms)

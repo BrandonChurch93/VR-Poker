@@ -1,0 +1,85 @@
+// SCRATCH (not for commit), B3618 (2) and the glass print: per age of a whole take-off, the reaching hand's
+// bones. Writes /tmp/k/thirteen/arm2.<CELL>.<tier>.json.
+import { writeFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import * as THREE from "three";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Inputs, InputSource, World } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { readTheList } from "../src/sound/testing/listread";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { seatSal } from "../src/scenes/sal/built/man";
+
+const TICKS = Number(process.env.ARM2_TICKS ?? 220);
+const CELL = process.env.ARM2_CELL ?? "stands";
+const NAMES = ["thumb", "index", "middle", "ring", "little"];
+describe("scratch arm2", () => {
+  for (const tier of (process.env.ARM2_TIERS ?? "rough,film").split(",") as ("rough" | "film")[]) {
+    it(`${tier}`, async () => {
+      await readTheList();
+      const man = await joinFromDisk(tier);
+      seatSal(man, config);
+      try {
+        man.stepped = false;
+        const night = startNight({ preset: "night.later", seed: 1987 });
+        const world = night.engine.world as World;
+        const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []) as unknown as {
+          at(tick: number, w: Readonly<World>): Inputs;
+        };
+        let n = 0;
+        night.setSource({
+          name: "scripted",
+          gripBlend: 1,
+          at(tick: number, w: Readonly<World>): Inputs {
+            const inputs = hands.at(tick, w);
+            if (n === 30) inputs.presses.push("shop.buy:clippers");
+            n++;
+            return inputs;
+          },
+        } as unknown as InputSource);
+        for (let i = 0; i < 600; i++) night.engine.step(1);
+        const thing = world.things.list.find((t) => typeof t.data?.bought === "string" && t.where === "table");
+        expect(thing).toBeDefined();
+        const since = world.tick + 1;
+        const named = { thing: thing!.id, since };
+        const side = thing!.p[0] < 0 ? "R" : "L";
+        const hold = side === "R" ? man.body.holds.R : man.body.holds.L;
+        const handNode = man.root.getObjectByName(`hand_${side}`)!;
+        const bones = NAMES.flatMap((nm) => [1, 2, 3].map((j) => man.root.getObjectByName(`${nm}_${j}_${side}`)!));
+        const v = new THREE.Vector3();
+        const q = new THREE.Quaternion();
+        const rows: unknown[] = [];
+        const read = (age: number): void => {
+          man.root.updateMatrixWorld(true);
+          const a3 = (o: THREE.Object3D): number[] => o.getWorldPosition(v).toArray();
+          const local = (o: THREE.Object3D): number[] => handNode.worldToLocal(o.getWorldPosition(v)).toArray();
+          rows.push({
+            age,
+            hold: a3(hold),
+            hand: a3(handNode),
+            handQ: handNode.getWorldQuaternion(q).toArray(),
+            bonesWorld: bones.map(a3),
+            bonesLocal: bones.map(local),
+            // each finger bone's own turn (local quaternion), to say what a blend runs from and to
+            bonesQ: bones.map((b) => b.quaternion.toArray()),
+            thingWhere: world.things.list.find((t) => t.id === thing!.id)?.where ?? "gone",
+          });
+        };
+        man.drawAt(world as never, world.tick);
+        read(-1);
+        for (let i = 0; i < TICKS; i++) {
+          night.engine.step(1);
+          (world.shop as { takeOff: unknown }).takeOff = { ...named };
+          man.drawAt(world as never, world.tick);
+          read(world.tick - since);
+        }
+        writeFileSync(`/tmp/k/thirteen/arm2.${CELL}.${tier}.json`, JSON.stringify({ tier, cell: CELL, side, since, names: NAMES, rows }));
+        console.log(`ARM2 ${CELL} ${tier} side ${side}: ${rows.length} rows written`);
+      } finally {
+        man.dispose();
+      }
+    }, 300_000);
+  }
+});

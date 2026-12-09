@@ -73,9 +73,21 @@ describe("the seated page at a desktop", () => {
     await page.click("#sit");
     await page.waitForFunction(() => (window as any).vrPoker.seated());
   }, 120_000);
-  afterAll(async () => {
+  // B4241 (1), a TEST change, the same as tests/page.contextlost's (fc4f7f78) and tests/page.soundlist's
+  // (d3731cbf): the browser and the server are closed inside the last case's own body and its own limit when the
+  // file is read whole; this hook then has nothing left to close. No limit is changed. Why: files of this shape
+  // fell on "Hook timed out in 10000ms" in whole reads of the page group (Dec 8, 2026, the third reader's,
+  // STATED by the lead); this file has not been seen to fall that way. A read that leaves the last case out
+  // still closes here, under the hook's own limit.
+  let closed = false;
+  const closeAll = async () => {
+    if (closed) return;
+    closed = true;
     await browser?.close();
     await server?.close();
+  };
+  afterAll(async () => {
+    await closeAll();
   });
 
   it("rests on room.v1's line, and a press on the player's own cards takes them; the note is not over them", async () => {
@@ -119,6 +131,7 @@ describe("the seated page at a desktop", () => {
   // the window's width at 16:9 down to 1,280 px wide. Pressing ` toggles the builder's note open under
   // the picture, where it overlaps neither the cards' box nor a man's head box and takes no pointer.
   it("B2821 (2): player page hides builder's text and fills width at 16:9; ` toggles the note cleanly under the picture", async () => {
+    try {
     for (const [width, height] of [
       [1280, 720],
       [1670, 940],
@@ -199,5 +212,10 @@ describe("the seated page at a desktop", () => {
     await page.keyboard.press("Backquote");
     expect(await page.evaluate(() => document.getElementById("note")!.hidden)).toBe(true);
     expect(errors).toEqual([]);
+    } finally {
+      // The last case: the close is inside this body and this case's limit (B4241 (1)); the
+      // lines above are left at their own indent so that the change reads as these few lines.
+      await closeAll();
+    }
   }, 240_000);
 });

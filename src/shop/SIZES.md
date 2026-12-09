@@ -80,3 +80,16 @@ The two models are now built to the sides proposed above, in `src/shop/props3d.t
 - The extinguisher: the tank is 87.5 mm across (it was 132.9); it is taller by what its dome is lower, so the neck is where it was; the lever reaches +x, the hose and the horn hang at -x before the tank; the label is narrower by the tank's share. 698 triangles, as before. Between the old round box and the model, until the table's commit: the model stands inside the round by 2.5 mm each side across and 20 mm before and behind.
 - The card's picture of the extinguisher is the model as it was made (`buildExtinguisher(false)`), held by the same test at 0.07092 x 0.13793 x 0.0485 units.
 - Until `kinds.ts` holds the two boxes the earlier section's "proposed, not done" stands for the boxes; the table's builder lands them with his file of places in a commit of his own.
+
+## The dart lies on two fins (Dec 8, 2026; the lead's B4730 (1) and B4744 (1))
+
+The readers of the darts' sheet (m365) named the dart standing on one fin, its flights a plus, "a lie that darts put down on a table could not hold". The shop now rolls every dart an eighth of a turn about its length within its own shape (`src/shop/dartlay.ts`), so it rests on two fins. MEASURED by `tests/shop.things3d.test.ts`, both tiers:
+
+| Kind | Drawn now (mm) | Was | Flights from tip to tip, in the dart's own frame | Against the kind's box `[0.012, 0.012, 0.14]` |
+| --- | --- | --- | --- | --- |
+| dart | 17.0, 17.0, 140.0 | 22.0, 22.0, 140.0 | 22.00 and 22.00 (as made) | +5.0, +5.0, 0 |
+
+- The flights are not narrower: a plate is 22.0 mm from tip to tip as its maker made it, and 2.0 mm thick; rolled an eighth of a turn its box is 22.0 x cos 45 + 2.0 x sin 45 = 17.0 mm across and up. The shaft is 8.5 mm up (it was 11).
+- The row that held the box across and up at 22 within 1.0 mm is reworded for the dart: flights 22.00 within 1.0 from tip to tip in its own frame, the box across and up no more than 22.00, the length 140 within 1.0.
+- The box proposed above for the kind (`[0.022, 0.022, 0.14]`) was the plus's box; the dart as it lies is 17.0 across. The kind's box is the table's file and nothing of it is changed here.
+- No turn and no slide of a dart's own is in its shape (B4744 (2)). Three darts of one order lie 20 mm from middle to middle, so the room between two tails is 3.0 mm, under a px from the seat: the three tails still read as one red shape (NOT MET, by name).

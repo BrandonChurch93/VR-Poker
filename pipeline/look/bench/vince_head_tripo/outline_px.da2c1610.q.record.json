@@ -1,0 +1,53 @@
+{
+ "what": "The lips' outline at the laugh's still, from the seat's eye at 13.3 degrees (lead's B3084 (2): it shifts by no more than 2 px anywhere). Read on the two paints, in the cut x 400-880, y 330-690: the opening is the px of the mouth's own parts (upper row, lower row, parts 3, 4 and 5 in the paint's colours). Two outlines, both written: the edge of that opening (the edge of all the head's skin against the mouth's parts, the skin behind the line counted as skin), and the edge of the opening with the px that have blue in them (the edge of the skin BEFORE the line). The shift is the greatest distance in px from a px of one still's edge to the nearest px of the other still's edge, both ways; the px of the edge that lie on the cut's rim are left out. The bar is the lead's: no more than barPx on either outline, both tiers. With a sixth word (lead's B3121 (7): a corner trial with the limit lifted inside the two corner boxes alone) the bar is read on the px of the edges outside the boxes named, and the shift inside the boxes is written beside it with no bar; the boxes are written into the record.",
+ "commit": "da2c16102af105f1b8a07b4fbd23fd2fecb610bc",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "cutPx": [
+  400,
+  330,
+  880,
+  690
+ ],
+ "barPx": 2.0,
+ "laugh": "starts at tick 1,200, the still stands 60 ticks on; whether a blink stands in it: UNKNOWN",
+ "rows": {
+  "film": {
+   "allTheSkinAgainstTheMouthsParts": {
+    "shiftPx": 1.0,
+    "pxOfTheOpeningBeforeAndAfter": [
+     19003,
+     18969
+    ],
+    "pxThatDiffer": 48
+   },
+   "theSkinBeforeTheLine": {
+    "shiftPx": 2.0,
+    "pxBeforeAndAfter": [
+     20114,
+     20061
+    ],
+    "pxThatDiffer": 67
+   }
+  },
+  "rough": {
+   "allTheSkinAgainstTheMouthsParts": {
+    "shiftPx": 1.0,
+    "pxOfTheOpeningBeforeAndAfter": [
+     18466,
+     18459
+    ],
+    "pxThatDiffer": 7
+   },
+   "theSkinBeforeTheLine": {
+    "shiftPx": 1.0,
+    "pxBeforeAndAfter": [
+     19424,
+     19413
+    ],
+    "pxThatDiffer": 15
+   }
+  }
+ },
+ "notMet": []
+}

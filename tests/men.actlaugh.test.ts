@@ -50,6 +50,16 @@ interface Open {
 }
 interface Read { begun: number; done: number; held: number; other: number; steps: number; none: string[]; short: string[]; change: { by: number; at: string } }
 
+/**
+ * The tick the read of a row's whole laugh ends before: the step it stops on. A row of ONE beat has no whole part
+ * (src/scenes/men/laughs.ts: its laugh is over at the row's end, so the overlay is whole on the step it begins on and
+ * falls from there to the row's end; `stop` is `from`): its read is the one step it begins on (the lead's B4027 (2),
+ * Dec 8, 2026: "(i) stands (the test reads the one step the row begins on, bars as they are, no src change), with
+ * the same guard: a row with no step read stays red"; the guard is `none` below: a row with 0 drawn steps read
+ * is listed and the row fails).
+ */
+const lastOf = (at: { from: number; stop: number }): number => Math.max(at.stop, at.from + K);
+
 /** One night read: `walk` plays it and calls `each` on every tick. */
 const readNight = (seed: number, seated: SeatedMen, out: Read, walk: (each: (world: World) => void) => void): number => {
   const line: Partial<Record<Man, { id: string; since: number }>> = {};
@@ -77,7 +87,7 @@ const readNight = (seed: number, seated: SeatedMen, out: Read, walk: (each: (wor
       });
     }
     for (const o of open) {
-      if (!o.at || tick < o.at.from || tick >= o.at.stop) continue;
+      if (!o.at || tick < o.at.from || tick >= lastOf(o.at)) continue;
       const s = world.men[o.man];
       const man = seated.men[o.man];
       man.drawAt(world, tick);
@@ -91,7 +101,7 @@ const readNight = (seed: number, seated: SeatedMen, out: Read, walk: (each: (wor
     }
     for (let i = open.length - 1; i >= 0; i--) {
       const o = open[i]!;
-      if (o.at && tick < o.at.stop) continue;
+      if (o.at && tick < lastOf(o.at)) continue;
       const head = `seed ${seed}, ${o.man}, line ${o.lineId} since tick ${o.since}; he is at ${o.has}`;
       if (!o.at || o.steps === 0) out.none.push(`${head}: ${o.at ? `no drawn step read from ${o.at.from} to ${o.at.stop}` : "the row has no laugh to lay"}`);
       else {

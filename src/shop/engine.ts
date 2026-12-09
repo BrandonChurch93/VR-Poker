@@ -232,8 +232,10 @@ export class ShopEngine {
   private flareStruckThing: string | null = null;
   /** The extinguisher's blast as the world is told of it: kept past its end while its cloud clears. */
   private blastShown: ShopBlast | null = null;
-  /** The play hooks of the loops stopped on a gag's last tick (onGagEnd), to be asked for again if the night goes on. */
+  /** The play hooks of the loops stopped at a gag's end (onGagEnd), to be asked for again if the night goes on. */
   private heldOver: ShopSoundHook[] = [];
+  /** The first tick past the gag's last tick: the tick the held-over loops are asked for again on, if it is stepped. */
+  private heldOverFrom = 0;
   // B2078 (4). What each part of world.shop says on this tick, filled in place by syncWorld and held against the
   // world's part (`keptRecord`, `keptRows`). The world is never handed one of these: it gets a copy.
   private readonly nowCard: ShopCardFace = { view: "grid", category: "", selected: null, hovered: null, focus: null, dollars: 0 };
@@ -477,7 +479,7 @@ export class ShopEngine {
     this.lastValidTick = this.tick;
     // THE NIGHT WENT ON PAST A GAG'S LAST TICK (onGagEnd; the lead's B3586 (1)): the take is named longer than the
     // gag. The loops stopped there whose source still runs are asked for again, each under its key.
-    if (this.heldOver.length > 0) {
+    if (this.heldOver.length > 0 && this.tick >= this.heldOverFrom) {
       for (const h of this.heldOver) if (this.loopRuns(h.id)) this.sounds.push({ ...h, tick: this.tick });
       this.heldOver = [];
     }
@@ -627,6 +629,19 @@ export class ShopEngine {
     return { effect, resolutions };
   }
 
+  /**
+   * One of the talk's own names (catalog.ts, TABLE_NAMES_THE_SHOP_RAISES) raised as it is, where no use of a thing
+   * and no hand on a man stands for it (`peanut.eat`: the player eats a peanut). No temper is counted, no sound is
+   * asked for and nothing is spent: the giver hands it to the game as it hands the shop's own events. Any other
+   * name raises nothing; the answer says whether it was raised.
+   */
+  raiseTableName(name: string): boolean {
+    const tableName = TABLE_NAMES_THE_SHOP_RAISES.get(name);
+    if (!tableName) return false;
+    this.raisedEvents.push({ event: name, tick: this.ensureValidTick(), man: tableName.man, moment: null, temperDelta: 0 });
+    return true;
+  }
+
   /** How many loose quarters cracked rolls have made tonight. */
   get looseQuartersMade(): number {
     return this.quartersMade;
@@ -739,22 +754,43 @@ export class ShopEngine {
    * under the same keys (step, `heldOver`). The tape itself is music, no loop of the list, and is not touched.
    * A take that has told the shop its last stepped tick (the system's takeEndsAt, B3633) is ended here on that
    * tick instead, and the gag's own length then writes nothing.
+   *
+   * THE BOOMBOX'S HISS IS STOPPED ITS FADE SOONER (the lead's B3774 (4), Dec 8, 2026: "The boombox's stop row comes
+   * 3 ticks sooner so that 0 of 24 loop voices are alive at the gag's last tick"). A stop row of the shop fades
+   * over the sound's own stop fade (syncWorld; 3 ticks), so the hiss, stopped on the gag's last tick, sounded 50 ms
+   * past it. At a gag's own length the system asks from `gagEndLeadTicks` before the last tick on, saying how many
+   * ticks are to go: the hiss is stopped when its fade is what is left, every other voice on the last tick as
+   * before, and the voices are asked for again only on a tick past the gag's last.
    */
-  onGagEnd(): void {
-    const voices: readonly (readonly [string, string, string])[] = [
-      ["tape.hiss", "boombox", "boombox.hiss"],
-      ["ext.blast", "extinguisher", "ext.blast"],
-      ["clip.cut", "clippers", CLIPPERS_CUT_KEY],
-      ["clip.buzz", "clippers", CLIPPERS_BUZZ_KEY],
-      ["flare.burn", "flare", FLARE_BURN_KEY],
-      ["spray.stream", "hairspray", SPRAY_STREAM_KEY],
+  onGagEnd(ticksToGo = 0): void {
+    const voices: readonly (readonly [string, string, string, boolean])[] = [
+      ["tape.hiss", "boombox", "boombox.hiss", true],
+      ["ext.blast", "extinguisher", "ext.blast", false],
+      ["clip.cut", "clippers", CLIPPERS_CUT_KEY, false],
+      ["clip.buzz", "clippers", CLIPPERS_BUZZ_KEY, false],
+      ["flare.burn", "flare", FLARE_BURN_KEY, false],
+      ["spray.stream", "hairspray", SPRAY_STREAM_KEY, false],
     ];
-    this.heldOver = [];
-    for (const [id, source, key] of voices) {
-      if (!this.loopRuns(id)) continue;
+    const toGo = Number.isFinite(ticksToGo) ? Math.max(0, Math.floor(ticksToGo)) : 0;
+    const from = this.tick + toGo + 1;
+    if (this.heldOverFrom !== from) this.heldOver = [];
+    this.heldOverFrom = from;
+    for (const [id, source, key, itsFadeSooner] of voices) {
+      if (toGo > (itsFadeSooner ? this.stopFadeTicks() : 0)) continue;
+      if (!this.loopRuns(id) || this.heldOver.some((h) => h.key === key)) continue;
       this.sounds.push({ id, tick: this.tick, source, action: "stop", key, cause: "night ended" });
       this.heldOver.push({ id, tick: this.tick, source, key, loop: true });
     }
+  }
+
+  /** The ticks a stop row of the shop fades over: the sound's own, as its `quiet` writes it (src/sound/log.ts). */
+  private stopFadeTicks(): number {
+    return Math.max(1, Math.round(TUNING.stopFadeSeconds * this.config.clock.tickHz));
+  }
+
+  /** How many ticks before a gag's last tick onGagEnd is first to be asked: the stop fade (B3774 (4)). */
+  gagEndLeadTicks(): number {
+    return this.stopFadeTicks();
   }
 
   /** Resets night-scoped state (Sal bald again, cut hair whole, tempers 0, bought history cleared). */
@@ -1109,7 +1145,7 @@ export class ShopEngine {
         // A stop row says its fade (the lead's B3593 (2), B3605 (3)): the sound's own, as its `quiet` writes it
         // (src/sound/log.ts), so that the log says what plays. Before, every stop row of the shop held fadeTicks 0
         // and the player ended the voice in 0 s.
-        ...(s.action === "stop" ? { fadeTicks: Math.max(1, Math.round(TUNING.stopFadeSeconds * this.config.clock.tickHz)) } : {}),
+        ...(s.action === "stop" ? { fadeTicks: this.stopFadeTicks() } : {}),
       });
     }
     return this.sounds.length;

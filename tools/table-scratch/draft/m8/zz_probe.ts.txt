@@ -1,0 +1,3 @@
+import { startNight } from "./src/capture/worldtake";
+import { warmCallsAgain } from "./src/scenes/table/warm";
+(window as unknown as { zz: unknown }).zz = { startNight, warmCallsAgain };

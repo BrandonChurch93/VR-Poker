@@ -1,0 +1,339 @@
+lip_inner_edge_print.py at commit 990929c9be27e44c6d3d5abb0a7067b3f76e052a, zero +changes: true; "headMirrored": false; nothing drawn here; the pair read: pair x as placed (be506651); the stills: 1280 by 720, the eye 0,1.25,0.898,-0.827,1.26,0,13.3, the faces' laugh on line C6.21, the game's commit f4a01da7e6992fd37b5ecf7b2c5b51cafe4bcb6c: lit and my paint by parts drawn by lip_crest_lit.sh with the tree at f84476624a2036eeaba32444bb31669d56e7d2fa (the work folder's name says so; its logs hold no commit line), the light's mouth box off and flat colour drawn by scratch/laugh_cut.mjs from commit df9d414dabc3d10d9a3e15e5022643aae4195570 with zero +changes; the copy: the top right quarter (x 1200 to 2399, y 0 to 895) of a /tmp copy of references/approved/VR Poker - R4 F2 - 2400x1792.png, cut in /dev/shm, px equal to the copy the other rows read (sha256 867225425cad3b5038fe2e36291af5e59864e7825345c6904d2bd625e234ff50)
+the pair read: /dev/shm/vh/pairs/x: film blob c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81, rough blob 83483fad785a2a51de3b094bd46f2ae5352e6b7e
+film: the opening 305 columns wide (still x 400 to 704); px of the still's cut that differ by more than 8 between lit and the mouth box off: 1278, of them on the lip's skin 0, on the skin behind the lips 0
+  at 0.20 of the width, still x 459 to 463 (5 columns):
+    row | part (px of the row) | lit             | mouth box off   | flat colour     | red's share lit, mouth box off, flat colour
+     -4 | tongue                 5 of   5 | ( 24,   5,   3) | ( 22,   4,   3) | (185, 102, 102) | 0.79, 0.82, 0.45
+     -3 | tongue                 3 of   5 | ( 62,  22,  15) | ( 62,  22,  15) | (180, 102, 101) | 0.65, 0.65, 0.43
+     -2 | skin behind the lips   2 of   5 | (165,  82,  63) | (164,  82,  63) | (181, 105, 103) | 0.50, 0.50, 0.42
+     -1 | skin behind the lips   4 of   5 | (182,  97,  76) | (182,  97,  76) | (183, 111, 110) | 0.47, 0.47, 0.39
+     +0 | other or blend         5 of   5 | (182,  98,  76) | (182,  98,  76) | (186, 116, 114) | 0.46, 0.46, 0.38
+     +1 | lip's skin             3 of   5 | (187, 105,  82) | (187, 105,  82) | (190, 122, 119) | 0.44, 0.44, 0.36
+     +2 | lip's skin             4 of   5 | (183, 100,  78) | (183, 100,  78) | (192, 125, 122) | 0.45, 0.45, 0.35
+     +3 | lip's skin             5 of   5 | (175,  95,  73) | (175,  95,  73) | (193, 126, 123) | 0.46, 0.46, 0.35
+     +4 | lip's skin             5 of   5 | (161,  85,  65) | (161,  85,  65) | (193, 127, 124) | 0.47, 0.47, 0.34
+     +5 | lip's skin             5 of   5 | (152,  79,  60) | (152,  79,  60) | (194, 128, 125) | 0.48, 0.48, 0.34
+     +6 | lip's skin             5 of   5 | (147,  75,  56) | (147,  75,  56) | (194, 128, 124) | 0.49, 0.49, 0.34
+     +7 | lip's skin             5 of   5 | (142,  71,  53) | (142,  71,  53) | (193, 127, 124) | 0.50, 0.50, 0.34
+     +8 | lip's skin             5 of   5 | (138,  68,  51) | (138,  68,  51) | (193, 126, 123) | 0.51, 0.51, 0.35
+     +9 | lip's skin             5 of   5 | (135,  66,  49) | (135,  66,  49) | (192, 126, 123) | 0.51, 0.51, 0.34
+    +10 | lip's skin             5 of   5 | (129,  63,  46) | (129,  63,  46) | (191, 125, 122) | 0.51, 0.51, 0.35
+    +11 | lip's skin             5 of   5 | (120,  57,  42) | (120,  57,  42) | (190, 125, 121) | 0.53, 0.53, 0.34
+  at 0.35 of the width, still x 504 to 508 (5 columns):
+    row | part (px of the row) | lit             | mouth box off   | flat colour     | red's share lit, mouth box off, flat colour
+     -4 | tongue                 5 of   5 | ( 39,  11,   7) | ( 39,  11,   7) | (177,  99, 100) | 0.72, 0.72, 0.44
+     -3 | tongue                 5 of   5 | ( 38,  11,   7) | ( 38,  11,   7) | (176,  99, 100) | 0.71, 0.71, 0.44
+     -2 | other or blend         3 of   5 | (141,  69,  52) | (141,  69,  52) | (178, 106, 105) | 0.51, 0.51, 0.40
+     -1 | skin behind the lips   5 of   5 | (162,  77,  59) | (162,  77,  59) | (177, 102,  99) | 0.52, 0.52, 0.42
+     +0 | lip's skin             3 of   5 | (156,  75,  57) | (156,  75,  57) | (179, 105, 103) | 0.52, 0.52, 0.41
+     +1 | lip's skin             5 of   5 | (154,  75,  57) | (154,  75,  57) | (181, 108, 105) | 0.51, 0.51, 0.40
+     +2 | lip's skin             5 of   5 | (161,  81,  61) | (161,  81,  61) | (183, 111, 108) | 0.50, 0.50, 0.39
+     +3 | lip's skin             5 of   5 | (170,  88,  68) | (170,  88,  68) | (185, 114, 111) | 0.48, 0.48, 0.38
+     +4 | lip's skin             5 of   5 | (178,  95,  74) | (178,  95,  74) | (186, 116, 114) | 0.47, 0.47, 0.38
+     +5 | lip's skin             5 of   5 | (182,  99,  77) | (182,  99,  77) | (188, 118, 116) | 0.46, 0.46, 0.37
+     +6 | lip's skin             5 of   5 | (183, 100,  78) | (183, 100,  78) | (189, 120, 117) | 0.45, 0.45, 0.37
+     +7 | lip's skin             5 of   5 | (183, 101,  78) | (183, 101,  78) | (189, 121, 118) | 0.45, 0.45, 0.36
+     +8 | lip's skin             5 of   5 | (182, 100,  78) | (182, 100,  78) | (190, 122, 119) | 0.45, 0.45, 0.36
+     +9 | lip's skin             5 of   5 | (179,  98,  75) | (179,  98,  75) | (190, 122, 119) | 0.45, 0.45, 0.36
+    +10 | lip's skin             5 of   5 | (176,  95,  73) | (176,  95,  73) | (190, 122, 119) | 0.46, 0.46, 0.36
+    +11 | lip's skin             5 of   5 | (171,  91,  70) | (171,  91,  70) | (190, 122, 119) | 0.47, 0.47, 0.36
+  at 0.50 of the width, still x 550 to 554 (5 columns):
+    row | part (px of the row) | lit             | mouth box off   | flat colour     | red's share lit, mouth box off, flat colour
+     -4 | lip's skin             3 of   5 | (166,  64,  47) | (166,  64,  47) | (186,  94,  90) | 0.61, 0.61, 0.49
+     -3 | other or blend         4 of   5 | (179,  64,  47) | (179,  64,  47) | (194,  85,  79) | 0.64, 0.64, 0.56
+     -2 | skin behind the lips   5 of   5 | (169,  62,  46) | (169,  62,  46) | (192,  90,  85) | 0.63, 0.63, 0.53
+     -1 | skin behind the lips   5 of   5 | (158,  68,  51) | (158,  68,  51) | (182,  98,  95) | 0.57, 0.57, 0.46
+     +0 | other or blend         5 of   5 | (166,  85,  64) | (166,  85,  64) | (183, 113, 109) | 0.49, 0.49, 0.38
+     +1 | lip's skin             5 of   5 | (172,  89,  68) | (172,  89,  68) | (185, 114, 111) | 0.48, 0.48, 0.38
+     +2 | lip's skin             5 of   5 | (175,  92,  70) | (175,  92,  70) | (186, 116, 112) | 0.47, 0.47, 0.38
+     +3 | lip's skin             5 of   5 | (178,  95,  73) | (178,  95,  73) | (187, 117, 113) | 0.47, 0.47, 0.37
+     +4 | lip's skin             5 of   5 | (179,  96,  73) | (179,  96,  73) | (187, 118, 114) | 0.46, 0.46, 0.37
+     +5 | lip's skin             5 of   5 | (177,  94,  72) | (177,  94,  72) | (188, 119, 115) | 0.47, 0.47, 0.37
+     +6 | lip's skin             5 of   5 | (175,  93,  71) | (175,  93,  71) | (188, 119, 116) | 0.47, 0.47, 0.37
+     +7 | lip's skin             5 of   5 | (172,  91,  70) | (172,  91,  70) | (189, 120, 116) | 0.47, 0.47, 0.37
+     +8 | lip's skin             5 of   5 | (170,  90,  68) | (170,  90,  68) | (189, 121, 117) | 0.47, 0.47, 0.36
+     +9 | lip's skin             5 of   5 | (169,  89,  68) | (169,  89,  68) | (190, 122, 118) | 0.47, 0.47, 0.36
+    +10 | lip's skin             5 of   5 | (169,  89,  68) | (169,  89,  68) | (190, 122, 119) | 0.47, 0.47, 0.36
+    +11 | lip's skin             5 of   5 | (166,  87,  66) | (166,  87,  66) | (191, 123, 120) | 0.48, 0.48, 0.36
+  at 0.65 of the width, still x 596 to 600 (5 columns):
+    row | part (px of the row) | lit             | mouth box off   | flat colour     | red's share lit, mouth box off, flat colour
+     -4 | tongue                 5 of   5 | ( 36,  10,   6) | ( 36,  10,   6) | (176, 100, 100) | 0.72, 0.72, 0.43
+     -3 | tongue                 5 of   5 | ( 34,   9,   6) | ( 34,   9,   6) | (176, 100, 100) | 0.74, 0.74, 0.43
+     -2 | tongue                 5 of   5 | ( 33,   8,   5) | ( 33,   8,   5) | (176, 100, 100) | 0.76, 0.76, 0.43
+     -1 | tongue                 5 of   5 | ( 50,  17,  11) | ( 50,  17,  11) | (177, 100, 101) | 0.66, 0.66, 0.44
+     +0 | other or blend         4 of   5 | (144,  70,  52) | (144,  70,  52) | (180, 108, 106) | 0.51, 0.51, 0.40
+     +1 | other or blend         3 of   5 | (184, 100,  77) | (184, 100,  77) | (185, 114, 111) | 0.46, 0.46, 0.38
+     +2 | lip's skin             5 of   5 | (185, 101,  78) | (185, 101,  78) | (187, 117, 113) | 0.45, 0.45, 0.37
+     +3 | lip's skin             5 of   5 | (188, 104,  80) | (188, 104,  80) | (188, 119, 115) | 0.45, 0.45, 0.37
+     +4 | lip's skin             5 of   5 | (195, 111,  87) | (195, 111,  87) | (189, 120, 116) | 0.43, 0.43, 0.37
+     +5 | lip's skin             5 of   5 | (194, 111,  87) | (194, 111,  87) | (190, 121, 118) | 0.43, 0.43, 0.36
+     +6 | lip's skin             5 of   5 | (196, 113,  88) | (196, 113,  88) | (190, 122, 118) | 0.42, 0.42, 0.36
+     +7 | lip's skin             5 of   5 | (197, 114,  89) | (197, 114,  89) | (191, 123, 119) | 0.42, 0.42, 0.36
+     +8 | lip's skin             5 of   5 | (197, 114,  90) | (197, 114,  90) | (191, 124, 120) | 0.42, 0.42, 0.35
+     +9 | lip's skin             5 of   5 | (197, 115,  90) | (197, 115,  90) | (192, 125, 122) | 0.42, 0.42, 0.35
+    +10 | lip's skin             5 of   5 | (196, 114,  90) | (196, 114,  90) | (192, 126, 123) | 0.42, 0.42, 0.34
+    +11 | lip's skin             5 of   5 | (193, 112,  87) | (193, 112,  87) | (192, 126, 123) | 0.42, 0.42, 0.34
+  at 0.80 of the width, still x 641 to 645 (5 columns):
+    row | part (px of the row) | lit             | mouth box off   | flat colour     | red's share lit, mouth box off, flat colour
+     -4 | gum                    3 of   5 | ( 66,  17,  13) | ( 66,  17,  13) | (192,  91,  92) | 0.74, 0.74, 0.53
+     -3 | gum                    3 of   5 | ( 62,  15,  11) | ( 62,  15,  11) | (192,  91,  92) | 0.76, 0.76, 0.53
+     -2 | gum                    3 of   5 | ( 62,  15,  11) | ( 62,  15,  11) | (192,  91,  92) | 0.76, 0.76, 0.53
+     -1 | gum                    3 of   5 | (110,  59,  39) | (110,  59,  39) | (203, 113, 104) | 0.46, 0.46, 0.44
+     +0 | other or blend         5 of   5 | (222, 174, 138) | (222, 174, 138) | (234, 182, 154) | 0.22, 0.22, 0.22
+     +1 | other or blend         5 of   5 | (250, 214, 191) | (250, 214, 191) | (250, 214, 191) | 0.14, 0.14, 0.14
+     +2 | other or blend         5 of   5 | (251, 216, 195) | (251, 216, 195) | (251, 216, 195) | 0.14, 0.14, 0.14
+     +3 | other or blend         5 of   5 | (250, 216, 194) | (250, 216, 194) | (250, 216, 194) | 0.14, 0.14, 0.14
+     +4 | other or blend         5 of   5 | (249, 214, 192) | (249, 214, 192) | (249, 214, 192) | 0.14, 0.14, 0.14
+     +5 | other or blend         5 of   5 | (248, 212, 189) | (248, 212, 189) | (248, 212, 189) | 0.15, 0.15, 0.15
+     +6 | other or blend         5 of   5 | (246, 209, 184) | (246, 209, 184) | (246, 209, 184) | 0.15, 0.15, 0.15
+     +7 | other or blend         5 of   5 | (243, 205, 178) | (243, 205, 178) | (243, 205, 178) | 0.16, 0.16, 0.16
+     +8 | other or blend         5 of   5 | (240, 200, 171) | (240, 200, 171) | (240, 200, 171) | 0.17, 0.17, 0.17
+     +9 | other or blend         5 of   5 | (236, 194, 163) | (236, 194, 163) | (236, 194, 163) | 0.18, 0.18, 0.18
+    +10 | other or blend         5 of   5 | (230, 187, 153) | (230, 187, 153) | (230, 187, 153) | 0.19, 0.19, 0.19
+    +11 | other or blend         3 of   5 | (223, 178, 142) | (223, 178, 142) | (223, 178, 142) | 0.20, 0.20, 0.20
+  every column of the middle six tenths of the width (183 columns):
+    row | part (px of the row) | lit             | mouth box off   | flat colour     | red's share lit, mouth box off, flat colour
+     -4 | tongue               118 of 183 | ( 43,  12,   8) | ( 43,  12,   8) | (177, 100, 100) | 0.72, 0.72, 0.44
+     -3 | tongue                94 of 183 | ( 62,  21,  15) | ( 62,  21,  15) | (179, 100, 100) | 0.66, 0.66, 0.44
+     -2 | skin behind the lips  79 of 183 | (159,  65,  48) | (159,  65,  48) | (182, 102, 101) | 0.59, 0.59, 0.44
+     -1 | skin behind the lips 140 of 183 | (167,  84,  64) | (167,  84,  64) | (183, 103, 101) | 0.50, 0.50, 0.44
+     +0 | other or blend       113 of 183 | (168,  83,  63) | (168,  83,  63) | (182, 109, 107) | 0.51, 0.51, 0.40
+     +1 | lip's skin           147 of 183 | (177,  92,  71) | (177,  92,  71) | (185, 113, 110) | 0.48, 0.48, 0.39
+     +2 | lip's skin           163 of 183 | (178,  96,  73) | (178,  96,  73) | (186, 116, 112) | 0.46, 0.46, 0.38
+     +3 | lip's skin           165 of 183 | (181,  98,  75) | (181,  98,  75) | (187, 117, 114) | 0.46, 0.46, 0.37
+     +4 | lip's skin           173 of 183 | (183, 100,  77) | (183, 100,  77) | (188, 119, 116) | 0.45, 0.45, 0.37
+     +5 | lip's skin           174 of 183 | (183, 100,  78) | (183, 100,  78) | (189, 121, 117) | 0.45, 0.45, 0.36
+     +6 | lip's skin           175 of 183 | (182, 100,  78) | (182, 100,  78) | (190, 122, 119) | 0.45, 0.45, 0.36
+     +7 | lip's skin           175 of 183 | (182, 100,  77) | (182, 100,  77) | (191, 123, 119) | 0.45, 0.45, 0.36
+     +8 | lip's skin           175 of 183 | (180,  99,  76) | (180,  99,  76) | (191, 124, 120) | 0.45, 0.45, 0.35
+     +9 | lip's skin           175 of 183 | (179,  97,  75) | (179,  97,  75) | (191, 124, 121) | 0.46, 0.46, 0.35
+    +10 | lip's skin           175 of 183 | (176,  95,  73) | (176,  95,  73) | (191, 125, 121) | 0.46, 0.46, 0.35
+    +11 | lip's skin           180 of 183 | (172,  94,  72) | (172,  94,  72) | (192, 125, 121) | 0.45, 0.45, 0.35
+  the skin behind the lips in sight right over the lip's skin, in those columns: in 140 of 183 columns, its height there 2.0 px at the middle, 3 at the most
+rough: the opening 301 columns wide (still x 400 to 700); px of the still's cut that differ by more than 8 between lit and the mouth box off: 3888, of them on the lip's skin 0, on the skin behind the lips 0
+  at 0.20 of the width, still x 458 to 462 (5 columns):
+    row | part (px of the row) | lit             | mouth box off   | flat colour     | red's share lit, mouth box off, flat colour
+     -4 | other or blend         3 of   5 | ( 49,  13,   9) | ( 44,  12,   8) | (192,  96,  97) | 0.73, 0.73, 0.50
+     -3 | other or blend         3 of   5 | ( 44,  12,   7) | ( 40,  11,   7) | (191,  96,  97) | 0.73, 0.72, 0.50
+     -2 | other or blend         3 of   5 | ( 77,  22,  17) | ( 77,  22,  17) | (189,  94,  93) | 0.71, 0.71, 0.50
+     -1 | skin behind the lips   3 of   5 | (230, 130, 102) | (230, 130, 102) | (188,  93,  92) | 0.43, 0.43, 0.51
+     +0 | lip's skin             3 of   5 | (197, 107,  84) | (197, 107,  84) | (180, 102, 101) | 0.46, 0.46, 0.43
+     +1 | lip's skin             3 of   5 | (203, 115,  92) | (203, 115,  92) | (184, 109, 108) | 0.43, 0.43, 0.41
+     +2 | lip's skin             3 of   5 | (211, 125, 101) | (211, 125, 101) | (188, 114, 113) | 0.41, 0.41, 0.39
+     +3 | lip's skin             3 of   5 | (223, 142, 116) | (223, 142, 116) | (189, 117, 115) | 0.36, 0.36, 0.38
+     +4 | lip's skin             3 of   5 | (228, 149, 123) | (228, 149, 123) | (189, 119, 116) | 0.35, 0.35, 0.37
+     +5 | lip's skin             3 of   5 | (229, 152, 126) | (229, 152, 126) | (190, 122, 120) | 0.34, 0.34, 0.36
+     +6 | lip's skin             3 of   5 | (228, 151, 125) | (228, 151, 125) | (191, 124, 122) | 0.34, 0.34, 0.35
+     +7 | lip's skin             3 of   5 | (222, 145, 119) | (222, 145, 119) | (191, 125, 122) | 0.35, 0.35, 0.35
+     +8 | lip's skin             3 of   5 | (215, 137, 111) | (215, 137, 111) | (192, 127, 123) | 0.36, 0.36, 0.34
+     +9 | lip's skin             3 of   5 | (206, 128, 101) | (206, 128, 101) | (192, 129, 125) | 0.38, 0.38, 0.33
+    +10 | lip's skin             3 of   5 | (200, 122,  96) | (200, 122,  96) | (192, 129, 125) | 0.39, 0.39, 0.33
+    +11 | lip's skin             3 of   5 | (195, 117,  91) | (195, 117,  91) | (192, 128, 124) | 0.40, 0.40, 0.33
+  at 0.35 of the width, still x 503 to 507 (5 columns):
+    row | part (px of the row) | lit             | mouth box off   | flat colour     | red's share lit, mouth box off, flat colour
+     -4 | tongue                 5 of   5 | ( 61,  22,  16) | ( 61,  22,  16) | (176,  99, 100) | 0.64, 0.64, 0.44
+     -3 | tongue                 3 of   5 | ( 60,  21,  15) | ( 60,  21,  15) | (176,  99, 100) | 0.65, 0.65, 0.44
+     -2 | skin behind the lips   4 of   5 | (224, 148, 121) | (224, 148, 121) | (179, 111, 109) | 0.34, 0.34, 0.38
+     -1 | skin behind the lips   5 of   5 | (235, 161, 134) | (235, 161, 134) | (180, 109, 105) | 0.31, 0.31, 0.39
+     +0 | lip's skin             4 of   5 | (178,  92,  71) | (178,  92,  71) | (179, 105, 102) | 0.48, 0.48, 0.41
+     +1 | lip's skin             5 of   5 | (185,  99,  76) | (185,  99,  76) | (181, 108, 105) | 0.46, 0.46, 0.40
+     +2 | lip's skin             5 of   5 | (190, 104,  81) | (190, 104,  81) | (182, 109, 106) | 0.45, 0.45, 0.40
+     +3 | lip's skin             5 of   5 | (196, 110,  86) | (196, 110,  86) | (183, 111, 108) | 0.44, 0.44, 0.39
+     +4 | lip's skin             5 of   5 | (203, 117,  93) | (203, 117,  93) | (184, 113, 110) | 0.42, 0.42, 0.39
+     +5 | lip's skin             5 of   5 | (206, 121,  96) | (206, 121,  96) | (185, 114, 111) | 0.41, 0.41, 0.38
+     +6 | lip's skin             5 of   5 | (208, 123,  98) | (208, 123,  98) | (186, 115, 112) | 0.41, 0.41, 0.38
+     +7 | lip's skin             5 of   5 | (209, 126, 100) | (209, 126, 100) | (186, 117, 113) | 0.40, 0.40, 0.37
+     +8 | lip's skin             5 of   5 | (211, 128, 102) | (211, 128, 102) | (187, 118, 115) | 0.39, 0.39, 0.37
+     +9 | lip's skin             5 of   5 | (213, 131, 104) | (213, 131, 104) | (188, 119, 116) | 0.38, 0.38, 0.37
+    +10 | lip's skin             5 of   5 | (215, 133, 107) | (215, 133, 107) | (189, 120, 117) | 0.38, 0.38, 0.37
+    +11 | lip's skin             5 of   5 | (215, 134, 107) | (215, 134, 107) | (190, 121, 118) | 0.38, 0.38, 0.36
+  at 0.50 of the width, still x 548 to 552 (5 columns):
+    row | part (px of the row) | lit             | mouth box off   | flat colour     | red's share lit, mouth box off, flat colour
+     -4 | tongue                 5 of   5 | ( 70,  26,  19) | ( 70,  26,  19) | (176,  99, 100) | 0.63, 0.63, 0.44
+     -3 | tongue                 5 of   5 | ( 68,  25,  18) | ( 68,  25,  18) | (176,  99, 100) | 0.63, 0.63, 0.44
+     -2 | skin behind the lips   2 of   5 | (160,  85,  65) | (160,  85,  65) | (177, 103, 103) | 0.47, 0.47, 0.42
+     -1 | skin behind the lips   5 of   5 | (233, 147, 119) | (233, 147, 119) | (180, 104,  99) | 0.37, 0.37, 0.42
+     +0 | other or blend         3 of   5 | (201, 112,  87) | (201, 112,  87) | (179, 104, 100) | 0.44, 0.44, 0.42
+     +1 | lip's skin             5 of   5 | (190, 104,  80) | (190, 104,  80) | (184, 112, 108) | 0.45, 0.45, 0.39
+     +2 | lip's skin             5 of   5 | (193, 108,  84) | (193, 108,  84) | (184, 113, 109) | 0.44, 0.44, 0.39
+     +3 | lip's skin             5 of   5 | (195, 110,  86) | (195, 110,  86) | (185, 114, 110) | 0.44, 0.44, 0.38
+     +4 | lip's skin             5 of   5 | (197, 111,  87) | (197, 111,  87) | (185, 114, 111) | 0.44, 0.44, 0.38
+     +5 | lip's skin             5 of   5 | (196, 111,  86) | (196, 111,  86) | (186, 115, 111) | 0.43, 0.43, 0.38
+     +6 | lip's skin             5 of   5 | (195, 111,  86) | (195, 111,  86) | (186, 116, 112) | 0.43, 0.43, 0.38
+     +7 | lip's skin             5 of   5 | (194, 110,  85) | (194, 110,  85) | (187, 117, 113) | 0.43, 0.43, 0.37
+     +8 | lip's skin             5 of   5 | (193, 109,  85) | (193, 109,  85) | (187, 118, 114) | 0.44, 0.44, 0.37
+     +9 | lip's skin             5 of   5 | (192, 108,  84) | (192, 108,  84) | (188, 118, 115) | 0.44, 0.44, 0.37
+    +10 | lip's skin             5 of   5 | (191, 108,  84) | (191, 108,  84) | (188, 119, 116) | 0.43, 0.43, 0.37
+    +11 | lip's skin             5 of   5 | (191, 107,  83) | (191, 107,  83) | (189, 120, 117) | 0.44, 0.44, 0.37
+  at 0.65 of the width, still x 593 to 597 (5 columns):
+    row | part (px of the row) | lit             | mouth box off   | flat colour     | red's share lit, mouth box off, flat colour
+     -4 | tongue                 5 of   5 | ( 62,  22,  16) | ( 61,  22,  16) | (178, 100, 100) | 0.65, 0.64, 0.44
+     -3 | tongue                 5 of   5 | ( 60,  21,  15) | ( 60,  21,  15) | (177,  99, 100) | 0.65, 0.65, 0.44
+     -2 | other or blend         3 of   5 | (201, 113,  88) | (201, 113,  88) | (178, 103, 101) | 0.44, 0.44, 0.42
+     -1 | skin behind the lips   5 of   5 | (233, 152, 124) | (233, 152, 124) | (182, 109, 105) | 0.35, 0.35, 0.40
+     +0 | lip's skin             3 of   5 | (216, 131, 104) | (216, 131, 104) | (186, 115, 111) | 0.39, 0.39, 0.38
+     +1 | lip's skin             5 of   5 | (214, 129, 102) | (214, 129, 102) | (187, 116, 112) | 0.40, 0.40, 0.38
+     +2 | lip's skin             5 of   5 | (216, 131, 105) | (216, 131, 105) | (187, 117, 113) | 0.39, 0.39, 0.37
+     +3 | lip's skin             5 of   5 | (217, 134, 108) | (217, 134, 108) | (188, 118, 115) | 0.38, 0.38, 0.37
+     +4 | lip's skin             5 of   5 | (219, 137, 111) | (219, 137, 111) | (189, 120, 117) | 0.37, 0.37, 0.37
+     +5 | lip's skin             5 of   5 | (218, 138, 112) | (218, 138, 112) | (190, 121, 119) | 0.37, 0.37, 0.36
+     +6 | lip's skin             5 of   5 | (217, 137, 111) | (217, 137, 111) | (190, 121, 119) | 0.37, 0.37, 0.36
+     +7 | lip's skin             5 of   5 | (216, 135, 110) | (216, 135, 110) | (190, 121, 119) | 0.38, 0.38, 0.36
+     +8 | lip's skin             5 of   5 | (215, 134, 109) | (215, 134, 109) | (190, 121, 119) | 0.38, 0.38, 0.36
+     +9 | lip's skin             5 of   5 | (215, 133, 108) | (215, 133, 108) | (190, 121, 119) | 0.38, 0.38, 0.36
+    +10 | lip's skin             5 of   5 | (214, 132, 107) | (214, 132, 107) | (190, 121, 119) | 0.38, 0.38, 0.36
+    +11 | lip's skin             5 of   5 | (213, 132, 107) | (213, 132, 107) | (190, 122, 120) | 0.38, 0.38, 0.36
+  at 0.80 of the width, still x 638 to 642 (5 columns):
+    row | part (px of the row) | lit             | mouth box off   | flat colour     | red's share lit, mouth box off, flat colour
+     -4 | other or blend         3 of   5 | (238, 197, 166) | (238, 197, 166) | (238, 197, 166) | 0.17, 0.17, 0.17
+     -3 | other or blend         3 of   5 | (233, 190, 158) | (233, 190, 158) | (233, 190, 158) | 0.18, 0.18, 0.18
+     -2 | other or blend         3 of   5 | (227, 182, 147) | (227, 182, 147) | (227, 182, 147) | 0.20, 0.20, 0.20
+     -1 | tongue                 3 of   5 | (218, 172, 135) | (218, 172, 135) | (218, 172, 135) | 0.21, 0.21, 0.21
+     +0 | other or blend         5 of   5 | (211, 163, 125) | (211, 163, 125) | (211, 163, 125) | 0.23, 0.23, 0.23
+     +1 | other or blend         5 of   5 | (195, 146, 107) | (195, 146, 107) | (195, 146, 107) | 0.25, 0.25, 0.25
+     +2 | other or blend         5 of   5 | (172, 123,  86) | (172, 123,  86) | (172, 123,  86) | 0.28, 0.28, 0.28
+     +3 | other or blend         5 of   5 | (135,  91,  60) | (135,  91,  60) | (135,  91,  60) | 0.33, 0.33, 0.33
+     +4 | other or blend         5 of   5 | (113,  74,  47) | (113,  74,  47) | (113,  74,  47) | 0.35, 0.35, 0.35
+     +5 | other or blend         5 of   5 | (105,  68,  42) | (105,  68,  42) | (105,  68,  42) | 0.35, 0.35, 0.35
+     +6 | other or blend         5 of   5 | ( 97,  62,  38) | ( 97,  62,  38) | ( 97,  62,  38) | 0.36, 0.36, 0.36
+     +7 | other or blend         5 of   5 | ( 89,  56,  34) | ( 89,  56,  34) | ( 89,  56,  34) | 0.37, 0.37, 0.37
+     +8 | other or blend         5 of   5 | ( 80,  50,  30) | ( 80,  50,  30) | ( 80,  50,  30) | 0.38, 0.38, 0.38
+     +9 | other or blend         5 of   5 | (140,  76,  55) | (140,  76,  55) | (113,  67,  58) | 0.46, 0.46, 0.41
+    +10 | other or blend         3 of   5 | (227, 151, 125) | (227, 151, 125) | (193, 129, 126) | 0.33, 0.33, 0.33
+    +11 | lip's skin             3 of   5 | (224, 152, 126) | (224, 152, 126) | (193, 129, 126) | 0.32, 0.32, 0.33
+  every column of the middle six tenths of the width (181 columns):
+    row | part (px of the row) | lit             | mouth box off   | flat colour     | red's share lit, mouth box off, flat colour
+     -4 | tongue               136 of 181 | ( 65,  23,  17) | ( 63,  22,  16) | (177,  99, 100) | 0.65, 0.65, 0.44
+     -3 | tongue               132 of 181 | ( 64,  23,  16) | ( 63,  22,  16) | (176,  99, 100) | 0.64, 0.65, 0.44
+     -2 | other or blend        60 of 181 | (200, 113,  88) | (200, 113,  88) | (180, 103, 103) | 0.43, 0.43, 0.43
+     -1 | skin behind the lips 155 of 181 | (230, 145, 117) | (230, 145, 117) | (184, 104, 101) | 0.37, 0.37, 0.43
+     +0 | lip's skin           100 of 181 | (206, 118,  92) | (206, 118,  92) | (182, 107, 104) | 0.43, 0.43, 0.41
+     +1 | lip's skin           156 of 181 | (196, 110,  86) | (196, 110,  86) | (183, 110, 106) | 0.44, 0.44, 0.40
+     +2 | lip's skin           165 of 181 | (199, 114,  88) | (199, 114,  88) | (185, 113, 109) | 0.43, 0.43, 0.39
+     +3 | lip's skin           166 of 181 | (206, 122,  96) | (206, 122,  96) | (186, 115, 111) | 0.41, 0.41, 0.38
+     +4 | lip's skin           170 of 181 | (209, 124,  99) | (209, 124,  99) | (186, 117, 113) | 0.41, 0.41, 0.37
+     +5 | lip's skin           170 of 181 | (209, 126, 100) | (209, 126, 100) | (187, 118, 115) | 0.40, 0.40, 0.37
+     +6 | lip's skin           170 of 181 | (210, 127, 101) | (210, 127, 101) | (188, 118, 116) | 0.40, 0.40, 0.37
+     +7 | lip's skin           170 of 181 | (210, 127, 102) | (210, 127, 102) | (188, 119, 117) | 0.40, 0.40, 0.37
+     +8 | lip's skin           170 of 181 | (210, 127, 102) | (210, 127, 102) | (189, 120, 117) | 0.40, 0.40, 0.37
+     +9 | lip's skin           170 of 181 | (210, 128, 102) | (210, 128, 102) | (189, 120, 118) | 0.39, 0.39, 0.37
+    +10 | lip's skin           172 of 181 | (211, 129, 103) | (211, 129, 103) | (189, 121, 119) | 0.39, 0.39, 0.36
+    +11 | lip's skin           172 of 181 | (209, 128, 102) | (209, 128, 102) | (190, 122, 119) | 0.39, 0.39, 0.36
+  the skin behind the lips in sight right over the lip's skin, in those columns: in 155 of 181 columns, its height there 1.0 px at the middle, 5 at the most
+the copy (F2_laugh.copy.png, 1200 by 896, sha256 867225425cad3b50): the opening 196 columns wide (x 501 to 696); seen from the front, the stills from the seat
+  at 0.20 of the width, x 538 to 542 (5 columns):
+    row | part (px of the row) | the copy        | red's share the copy
+     -4 | in the opening               | ( 38,  11,   8) | 0.71
+     -3 | in the opening               | ( 45,   8,   7) | 0.82
+     -2 | in the opening               | ( 52,   8,   3) | 0.85
+     -1 | in the opening               | (109,  57,  50) | 0.48
+     +0 | under the opening            | (160,  99,  89) | 0.38
+     +1 | under the opening            | (170, 105,  95) | 0.38
+     +2 | under the opening            | (182, 111,  97) | 0.39
+     +3 | under the opening            | (189, 115, 100) | 0.39
+     +4 | under the opening            | (203, 128, 111) | 0.37
+     +5 | under the opening            | (207, 135, 111) | 0.35
+     +6 | under the opening            | (207, 138, 113) | 0.33
+     +7 | under the opening            | (214, 144, 122) | 0.33
+     +8 | under the opening            | (215, 147, 125) | 0.32
+     +9 | under the opening            | (211, 144, 120) | 0.32
+    +10 | under the opening            | (201, 131, 110) | 0.35
+    +11 | under the opening            | (187, 119,  98) | 0.36
+  at 0.35 of the width, x 567 to 571 (5 columns):
+    row | part (px of the row) | the copy        | red's share the copy
+     -4 | in the opening               | (179, 146, 139) | 0.18
+     -3 | in the opening               | (191, 161, 154) | 0.16
+     -2 | in the opening               | (196, 166, 156) | 0.15
+     -1 | in the opening               | (195, 165, 154) | 0.15
+     +0 | under the opening            | (193, 154, 144) | 0.20
+     +1 | under the opening            | (193, 141, 128) | 0.27
+     +2 | under the opening            | (191, 130, 114) | 0.32
+     +3 | under the opening            | (198, 127, 108) | 0.36
+     +4 | under the opening            | (215, 138, 115) | 0.36
+     +5 | under the opening            | (218, 140, 116) | 0.36
+     +6 | under the opening            | (222, 146, 120) | 0.34
+     +7 | under the opening            | (224, 150, 123) | 0.33
+     +8 | under the opening            | (221, 149, 122) | 0.33
+     +9 | under the opening            | (223, 151, 123) | 0.32
+    +10 | under the opening            | (222, 150, 123) | 0.32
+    +11 | under the opening            | (221, 147, 121) | 0.33
+  at 0.50 of the width, x 597 to 601 (5 columns):
+    row | part (px of the row) | the copy        | red's share the copy
+     -4 | in the opening               | (204, 181, 170) | 0.11
+     -3 | in the opening               | (207, 184, 170) | 0.11
+     -2 | in the opening               | (207, 182, 170) | 0.12
+     -1 | in the opening               | (209, 180, 167) | 0.14
+     +0 | under the opening            | (210, 174, 159) | 0.17
+     +1 | under the opening            | (212, 165, 148) | 0.22
+     +2 | under the opening            | (205, 146, 128) | 0.29
+     +3 | under the opening            | (196, 127, 107) | 0.35
+     +4 | under the opening            | (221, 150, 128) | 0.32
+     +5 | under the opening            | (227, 156, 133) | 0.31
+     +6 | under the opening            | (226, 158, 135) | 0.30
+     +7 | under the opening            | (227, 162, 140) | 0.29
+     +8 | under the opening            | (227, 163, 142) | 0.28
+     +9 | under the opening            | (229, 167, 146) | 0.27
+    +10 | under the opening            | (228, 168, 145) | 0.26
+    +11 | under the opening            | (228, 169, 146) | 0.26
+  at 0.65 of the width, x 626 to 630 (5 columns):
+    row | part (px of the row) | the copy        | red's share the copy
+     -4 | in the opening               | (191, 163, 149) | 0.15
+     -3 | in the opening               | (201, 176, 165) | 0.12
+     -2 | in the opening               | (206, 181, 171) | 0.12
+     -1 | in the opening               | (201, 172, 161) | 0.14
+     +0 | under the opening            | (197, 161, 147) | 0.18
+     +1 | under the opening            | (187, 134, 118) | 0.28
+     +2 | under the opening            | (182, 118, 101) | 0.35
+     +3 | under the opening            | (194, 125, 106) | 0.36
+     +4 | under the opening            | (211, 139, 117) | 0.34
+     +5 | under the opening            | (217, 144, 125) | 0.34
+     +6 | under the opening            | (220, 150, 130) | 0.32
+     +7 | under the opening            | (219, 152, 131) | 0.31
+     +8 | under the opening            | (219, 153, 133) | 0.30
+     +9 | under the opening            | (222, 156, 133) | 0.30
+    +10 | under the opening            | (221, 156, 135) | 0.29
+    +11 | under the opening            | (221, 156, 135) | 0.29
+  at 0.80 of the width, x 655 to 659 (5 columns):
+    row | part (px of the row) | the copy        | red's share the copy
+     -4 | in the opening               | ( 71,  33,  28) | 0.54
+     -3 | in the opening               | ( 69,  31,  24) | 0.55
+     -2 | in the opening               | ( 71,  29,  19) | 0.59
+     -1 | in the opening               | ( 87,  40,  23) | 0.54
+     +0 | under the opening            | (161, 121,  98) | 0.25
+     +1 | under the opening            | (229, 195, 165) | 0.15
+     +2 | under the opening            | (229, 195, 161) | 0.15
+     +3 | under the opening            | (224, 189, 155) | 0.16
+     +4 | under the opening            | (230, 192, 156) | 0.17
+     +5 | under the opening            | (229, 183, 151) | 0.20
+     +6 | under the opening            | (218, 168, 139) | 0.23
+     +7 | under the opening            | (201, 145, 116) | 0.28
+     +8 | under the opening            | (187, 129, 100) | 0.31
+     +9 | under the opening            | (182, 124,  95) | 0.32
+    +10 | under the opening            | (175, 114,  90) | 0.35
+    +11 | under the opening            | (160, 103,  80) | 0.36
+  every column of the middle six tenths of the width (118 columns):
+    row | part (px of the row) | the copy        | red's share the copy
+     -4 | in the opening               | (169, 134, 128) | 0.21
+     -3 | in the opening               | (186, 154, 146) | 0.17
+     -2 | in the opening               | (192, 163, 154) | 0.15
+     -1 | in the opening               | (196, 165, 154) | 0.16
+     +0 | under the opening            | (196, 157, 144) | 0.20
+     +1 | under the opening            | (195, 142, 128) | 0.27
+     +2 | under the opening            | (195, 130, 112) | 0.33
+     +3 | under the opening            | (195, 127, 107) | 0.35
+     +4 | under the opening            | (212, 139, 117) | 0.34
+     +5 | under the opening            | (219, 145, 123) | 0.34
+     +6 | under the opening            | (221, 150, 126) | 0.32
+     +7 | under the opening            | (222, 152, 129) | 0.32
+     +8 | under the opening            | (222, 153, 130) | 0.31
+     +9 | under the opening            | (222, 153, 129) | 0.31
+    +10 | under the opening            | (222, 154, 130) | 0.31
+    +11 | under the opening            | (221, 152, 130) | 0.31
+film: the lower lip's fold line's points (160): the picture's colour there at the middle (198, 113, 104); the vertex colour (255, 255, 255); the two multiplied (198, 113, 104)
+film: the points of the skin behind the lips of the lower lip, off the line (225): the picture's colour there at the middle (255, 255, 255); the vertex colour (157,  52,  44); the two multiplied (157,  52,  44)
+film: the lower lip's showing skin's points (jawOpen moves them by half its greatest step or more) (783): the picture's colour there at the middle (219, 140, 130); the vertex colour (255, 255, 255); the two multiplied (219, 140, 130)
+film: the picture 2048 by 2048; base colour factor None
+rough: the lower lip's fold line's points (18): the picture's colour there at the middle (190, 102,  94); the vertex colour (255, 255, 255); the two multiplied (190, 102,  94)
+rough: the points of the skin behind the lips of the lower lip, off the line (35): the picture's colour there at the middle (255, 255, 255); the vertex colour (157,  52,  44); the two multiplied (157,  52,  44)
+rough: the lower lip's showing skin's points (jawOpen moves them by half its greatest step or more) (308): the picture's colour there at the middle (218, 143, 132); the vertex colour (255, 255, 255); the two multiplied (218, 143, 132)
+rough: the picture 1024 by 1024; base colour factor None

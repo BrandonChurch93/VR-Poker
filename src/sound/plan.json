@@ -71,17 +71,6 @@
    "why": "the row says \"the cards on the floor\"; the cards are the table's; the floor is the room's"
   },
   {
-   "id": "money.drop",
-   "thing": "the pile in the middle",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "stacks dropped or tossed onto the pot",
-   "holds": "money",
-   "why": "the row says \"stacks dropped or tossed onto the pot\""
-  },
-  {
    "id": "money.roll",
    "thing": "the roll",
    "mark": "RULED",

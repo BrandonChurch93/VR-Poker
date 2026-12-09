@@ -3,6 +3,7 @@
 import type { ManState } from "../../../core/world";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../../sal/puppet/actions";
 import { clipStepsOf, drawnAt, drawnCutOfStartAt, enteredAt, enteredBeforeAt, lateOfStartAt, type Book, type Drawn } from "../../men/drawn";
+import { breathSliceOf, laughIsBreath } from "../../men/breathact";
 import { laughOnBeats } from "../../men/laughs";
 import { PUSH_STEPS } from "../../men/pushsteps";
 import type { SipRow } from "../../men/sip";
@@ -139,11 +140,18 @@ const ARMS = (name: string, step: number): readonly number[] | null => {
   if (!own) ARMS_HELD.set(key, (own = row.map((x) => x / arms.parts)));
   return own;
 };
+/** The performance of a start by the puppet's action and its line's act: what the action's LENGTH is counted by (`clipSteps`). */
+const nameOfAction: Book["nameOf"] = (start, k, names) =>
+  actFor({ action: start.action, actionSince: start.since, lineId: start.line, lineSince: start.lineSince, lastLineId: start.line }, k, names) ??
+  playedFor(start.action, start.variant, names).name;
 export const BOOK: Book = {
   home: HOME_PERFORMANCE,
-  nameOf: (start, k, names) =>
-    actFor({ action: start.action, actionSince: start.since, lineId: start.line, lineSince: start.lineSince, lastLineId: start.line }, k, names) ??
-    playedFor(start.action, start.variant, names).name,
+  // A laugh of the game begun with a row that is a breath (D2.r04: src/scenes/men/breathact.ts) draws no laugh: he
+  // holds his home pose under it and the breath's one pulse is laid on that (his man.ts; the lead's B4069 (4), Dec 8,
+  // 2026: "where the row said is that wav, the game's laugh action draws the breath and not the laugh").
+  nameOf: (start, k, names) => (laughIsBreath(start.action, start.since, start.line, start.lineSince, k) ? null : nameOfAction(start, k, names)),
+  // The row a laugh began with is read from his slice (the puppet's record of the start holds the row before it).
+  sliceOf: (s, k) => breathSliceOf(s, k),
   stepsOf: (name) => CLIP_STEPS[name] ?? null,
   sipOf: (name) => SIPS[name] ?? null,
   arms: arms.chain,
@@ -179,7 +187,11 @@ export const lateOfStart = (s: Readonly<ManState>, since: number, k: number, nam
 export const drawnCutOfStart = (s: Readonly<ManState>, since: number, k: number, names: ReadonlySet<string>): number | null | undefined => drawnCutOfStartAt(BOOK, s, since, k, names);
 
 /** The puppet steps of the performance drawn for the action just written on his slice (the puppet's `clipSteps`); null where none is. */
-export const clipSteps = (s: Readonly<ManState>, k: number): number | null => clipStepsOf(BOOK, s, k, CLIP_NAMES);
+// The LENGTH of his action is not changed by what is drawn under a breath row: a laugh of the game begun with one
+// lasts as long as the laugh's clip, as it did, so the night's ticks are the same and only what is drawn of him
+// under the row differs (B4069 (4)).
+const LENGTH_BOOK: Book = { ...BOOK, nameOf: nameOfAction, sliceOf: undefined };
+export const clipSteps = (s: Readonly<ManState>, k: number): number | null => clipStepsOf(LENGTH_BOOK, s, k, CLIP_NAMES);
 
 /** The most puppet steps any of an action's variants is drawn for; null where none is drawn (for a business he may not begin unless it can end). */
 export const longestSteps = (action: string): number | null => {

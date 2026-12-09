@@ -1,0 +1,53 @@
+{
+ "renderedFrom": {
+  "commit": "f9bfaf3bf1a539c811aa2f559e2d94558777c156",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb of this commit, byte for byte (git show; sha256 22c9c976835378a6ed54ffcf1295b026981d80844381f95c5dc332b077da90e0), laid into a sparse worktree of whole-game e6807c57 (never pushed) and drawn by the game's page"
+ },
+ "filmBytes": 9564272,
+ "roughBytes": 2903568,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 frame"
+ },
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "face": "the laugh's peak, head back",
+ "layout": "top: the lit frame; bottom: the same frame with every triangle's edges drawn, hidden lines removed: the head file's white, the body's (the skinned meshes bound to the bone the head hangs on) orange, the rest of the room dim blue; the same cut of the frame, enlarged 2 times",
+ "cutOfTheFrame": [
+  240,
+  640,
+  720,
+  960
+ ],
+ "enlarged": 2,
+ "readersBox": {
+  "x": [
+   300,
+   660
+  ],
+  "y": [
+   700,
+   935
+  ]
+ },
+ "fileFormat": "JPEG at quality 90 (B906 (7)); the numbers are read from the frames' own PNG pixels before the cut, not from this file",
+ "measuredInTheReadersBox": {
+  "shareOfPixelsDrawnByTheHeadFilesSkin": 0.731,
+  "whiteLinePixels": 8426,
+  "orangeLinePixels": 1637
+ },
+ "picture": "f9bfaf3b_rough_necks_base_from_the_seat_x3_laughs_peak_enlarged_2_times_top_lit_bottom_wireframe_head_white_body_orange.jpg",
+ "sha256": "1f193428a5f411d6556889a2a8dbf737df4b9bdeff161dc5b869cb960f043f90"
+}

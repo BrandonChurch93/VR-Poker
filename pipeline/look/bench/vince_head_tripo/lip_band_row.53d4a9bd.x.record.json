@@ -1,0 +1,94 @@
+{
+ "what": "the step lip_band's row (lead's B2934 (1)(a)): with jawOpen alone at each weight named, the lower lip's front row stands over the lip's top line by no more than the bar, on both tiers, as the seat's eye sees it through the 13.3 and the 26.3 degree lens. Read from the file's places and moves: for each column of the step (1 file-thousandth apart, within the step's half width of the middle) the front row's point and the point that is the lip's top line at rest, each carried by jawOpen's whole move at that weight; their difference up the picture.",
+ "commit": "53d4a9bda9d561def3baa264f28528a740f3cd09",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "stepsShares": {
+  "jawOpen": 2.0
+ },
+ "pair": {
+  "film": {
+   "blob": "c443e45862169d19070faed7be81d89c215105cd",
+   "bytes": 9990576
+  },
+  "rough": {
+   "blob": "bd96d8ac80bda74ce9ef160ec50f299398b09b95",
+   "bytes": 3540812
+  }
+ },
+ "rows": {
+  "film": {
+   "columnsRead": 25,
+   "columnsLeftOutWhereTheRowsPointIsTheTopLinesPoint": 0,
+   "0.42": {
+    "13.3": {
+     "overPxMost": -96.81,
+     "atColumnFileThousandths": -4.0,
+     "overPxAtTheMiddle": -98.92,
+     "barPx": 1.0,
+     "met": true
+    },
+    "26.3": {
+     "overPxMost": -48.31,
+     "atColumnFileThousandths": -4.0,
+     "overPxAtTheMiddle": -49.36,
+     "barPx": 1.0,
+     "met": true
+    }
+   },
+   "0.5": {
+    "13.3": {
+     "overPxMost": -104.74,
+     "atColumnFileThousandths": -4.0,
+     "overPxAtTheMiddle": -107.13,
+     "barPx": 1.0,
+     "met": true
+    },
+    "26.3": {
+     "overPxMost": -52.27,
+     "atColumnFileThousandths": -4.0,
+     "overPxAtTheMiddle": -53.46,
+     "barPx": 1.0,
+     "met": true
+    }
+   }
+  },
+  "rough": {
+   "columnsRead": 25,
+   "columnsLeftOutWhereTheRowsPointIsTheTopLinesPoint": 0,
+   "0.42": {
+    "13.3": {
+     "overPxMost": -66.66,
+     "atColumnFileThousandths": -2.0,
+     "overPxAtTheMiddle": -66.66,
+     "barPx": 1.0,
+     "met": true
+    },
+    "26.3": {
+     "overPxMost": -33.27,
+     "atColumnFileThousandths": -2.0,
+     "overPxAtTheMiddle": -33.27,
+     "barPx": 1.0,
+     "met": true
+    }
+   },
+   "0.5": {
+    "13.3": {
+     "overPxMost": -70.58,
+     "atColumnFileThousandths": -2.0,
+     "overPxAtTheMiddle": -70.58,
+     "barPx": 1.0,
+     "met": true
+    },
+    "26.3": {
+     "overPxMost": -35.22,
+     "atColumnFileThousandths": -2.0,
+     "overPxAtTheMiddle": -35.22,
+     "barPx": 1.0,
+     "met": true
+    }
+   }
+  }
+ },
+ "notMet": []
+}

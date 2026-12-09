@@ -1,0 +1,8 @@
+{
+ "what": "the step lip_band's row (lead's B2934 (1)(a)): with jawOpen alone at each weight named, the lower lip's front row stands over the lip's top line by no more than the bar, on both tiers, as the seat's eye sees it through the 13.3 and the 26.3 degree lens. Read from the file's places and moves: for each column of the step (1 file-thousandth apart, within the step's half width of the middle) the front row's point and the point that is the lip's top line at rest, each carried by jawOpen's whole move at that weight; their difference up the picture.",
+ "jawOpenAlone": [0.42, 0.5],
+ "barPx": 1.0,
+ "upThePictureAFileUnitPx": {"13.3": [180.0, 2770.0, -60.0], "26.3": [89.8, 1382.3, -29.9]},
+ "upThePictureIs": "px up the 1280 by 720 still a file unit along the file's x, y and z: MEASURED at 13.3 degrees by an affine fit of 14 painted points of the skin found in the laugh's still of 85191cf93 from the seat's eye (rms 4.9 px; his head as the laugh holds it); 26.3 degrees is that times tan(6.65 degrees) / tan(13.15 degrees) = 0.499, STATED from the lenses",
+ "theNights": "tests/faces.head.vince.test.ts reads the greatest jawOpen Vince reaches in the engine's nights of seeds 2, 1987 and 3 and asks that it stay under 1 / the step's share of jawOpen (lead's B2934 (1)(b))"
+}

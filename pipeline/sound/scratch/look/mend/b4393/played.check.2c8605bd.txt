@@ -1,0 +1,1 @@
+sound:played: src/sound/PLAYED.md is what the tool writes now (89 rows, 20 played today, 69 planned (RULED), 0 UNKNOWN; 281 files read).

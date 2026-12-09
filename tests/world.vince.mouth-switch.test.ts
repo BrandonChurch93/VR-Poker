@@ -56,18 +56,18 @@ describe("B3284 (2): Vince mouth-inside switch gating", () => {
 
   it("enables the switch on Vince's game-drawn mouth (no userData.mouthInside)", () => {
     const { mat } = makeHeadScene("Vince", false);
-    expect(mat.customProgramCacheKey()).toContain("|vm2");
+    expect(mat.customProgramCacheKey()).toContain("|vm3");
   });
 
   it("keeps the switch OFF on Vince when userData.mouthInside is present", () => {
     const { mat } = makeHeadScene("Vince", true);
-    expect(mat.customProgramCacheKey()).not.toContain("|vm2");
+    expect(mat.customProgramCacheKey()).not.toContain("|vm3");
   });
 
   it("keeps the switch OFF on Sal and Donnie (0.0 effect)", () => {
     const sal = makeHeadScene("Sal", false);
     const donnie = makeHeadScene("Donnie", false);
-    expect(sal.mat.customProgramCacheKey()).not.toContain("|vm2");
-    expect(donnie.mat.customProgramCacheKey()).not.toContain("|vm2");
+    expect(sal.mat.customProgramCacheKey()).not.toContain("|vm3");
+    expect(donnie.mat.customProgramCacheKey()).not.toContain("|vm3");
   });
 });
