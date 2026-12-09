@@ -1,0 +1,168 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/corner_slit_points_at.py",
+ "toolSha256": "99f51fbb30666bbffe2391b0769bef571d95c97b6fba6f576c8f033ad29e8e75",
+ "says": "B4467 (3): which pair of points trial y1's -0.25 mm is (film, the page's closed smile, 2 mm inside the picture-right corner), beside the standing fitted film head. Trial y1 is not landed.",
+ "how": "corner_slit_points_at.py: a READER on a fitted head file's own points (B4467 (3): which pair of points an opening of the\ncorner's slit read by corner_slit_by_points.py is). On that reader's loop (the skin's edge the mouth's piece hangs on, cut at its\ntwo ends in x into an upper and a lower chain) it names, at one face and one distance inside a corner (along x), the two points of\neach chain on either side of that x (the reader draws a straight line between them): their numbers, where they stand at rest and at\nthe face (mm, the head's frame), each chain's height there, and the opening (upper less lower; under 0 = the lower edge stands over\nthe upper). It draws nothing, changes no file and judges nothing.\n",
+ "face": {
+  "mouthSmileLeft": 0.74,
+  "mouthSmileRight": 0.74,
+  "cheekSquintLeft": 0.48,
+  "cheekSquintRight": 0.48
+ },
+ "side": "pictureRight",
+ "mmInsideTheCorner": 2.0,
+ "checkout": {
+  "commit": "fa97b69ee22826d47a20faae4fd6785158ddd84d",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "heads": {
+  "standing": {
+   "file": "w7.n.film.glb",
+   "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "cornersPoint": 2342,
+   "cornerAtTheFaceMm": [
+    47.13,
+    -76.75,
+    9.13
+   ],
+   "atXMm": 45.13,
+   "upperEdge": {
+    "heightAtXMm": -77.02,
+    "points": [
+     {
+      "point": 2720,
+      "restMm": [
+       35.32,
+       -90.87,
+       19.49
+      ],
+      "atTheFaceMm": [
+       44.63,
+       -77.55,
+       11.22
+      ]
+     },
+     {
+      "point": 2588,
+      "restMm": [
+       36.02,
+       -90.33,
+       18.37
+      ],
+      "atTheFaceMm": [
+       45.49,
+       -76.65,
+       10.0
+      ]
+     }
+    ]
+   },
+   "lowerEdge": {
+    "heightAtXMm": -77.88,
+    "points": [
+     {
+      "point": 2105,
+      "restMm": [
+       34.69,
+       -90.56,
+       17.27
+      ],
+      "atTheFaceMm": [
+       45.01,
+       -77.88,
+       11.2
+      ]
+     },
+     {
+      "point": 2157,
+      "restMm": [
+       35.97,
+       -91.34,
+       16.74
+      ],
+      "atTheFaceMm": [
+       46.71,
+       -77.91,
+       10.81
+      ]
+     }
+    ]
+   },
+   "openMm": 0.86
+  },
+  "trial_y1_not_landed": {
+   "file": "y1.n.film.glb",
+   "sha256": "c969cd15d8df1f37180f0d4a750a38e75c0245e86bcd2ff46ea6ae266074af97",
+   "cornersPoint": 2342,
+   "cornerAtTheFaceMm": [
+    47.13,
+    -76.75,
+    9.13
+   ],
+   "atXMm": 45.13,
+   "upperEdge": {
+    "heightAtXMm": -76.94,
+    "points": [
+     {
+      "point": 2720,
+      "restMm": [
+       35.32,
+       -90.87,
+       19.49
+      ],
+      "atTheFaceMm": [
+       44.81,
+       -77.27,
+       11.38
+      ]
+     },
+     {
+      "point": 2588,
+      "restMm": [
+       36.02,
+       -90.33,
+       18.37
+      ],
+      "atTheFaceMm": [
+       45.72,
+       -76.35,
+       10.41
+      ]
+     }
+    ]
+   },
+   "lowerEdge": {
+    "heightAtXMm": -76.69,
+    "points": [
+     {
+      "point": 2105,
+      "restMm": [
+       34.69,
+       -90.56,
+       17.27
+      ],
+      "atTheFaceMm": [
+       44.69,
+       -76.69,
+       10.61
+      ]
+     },
+     {
+      "point": 2157,
+      "restMm": [
+       35.97,
+       -91.34,
+       16.74
+      ],
+      "atTheFaceMm": [
+       46.0,
+       -76.69,
+       9.89
+      ]
+     }
+    ]
+   },
+   "openMm": -0.25
+  }
+ }
+}
