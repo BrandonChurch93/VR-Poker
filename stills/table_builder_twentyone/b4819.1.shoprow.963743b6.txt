@@ -1,0 +1,33 @@
+HEAD 963743b64e8c4f3ff719d141780b88dafe9633b4 changes 0
+COMMAND NO_COLOR=1 npx vitest run --project browser tests/shop.dartsapart.browser.test.ts
+START 2:13:08 AM free 4291 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > film: three darts are drawn, and the reading finds each one's flights as the maker builds them
+MEASURED film, shop.darts, tick 1080: bought.1: flights 22.3 mm from corner to corner across, 28.9 mm long, their middle line from (0.2000, 0.7484, 0.0800) to (0.2001, 0.7484, 0.1089); bought.1.2: flights 22.3 mm from corner to corner across, 28.9 mm long, their middle line from (0.2200, 0.7484, 0.0800) to (0.2201, 0.7484, 0.1089); bought.1.3: flights 22.3 mm from corner to corner across, 28.9 mm long, their middle line from (0.2400, 0.7484, 0.0800) to (0.2401, 0.7484, 0.1089); the maker's dart is 22.0 mm across
+
+stdout | tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > film: CLOTH SHOWS BETWEEN THE FLIGHTS OF EACH TWO NEIGHBOURING DARTS, from the seat
+MEASURED film, shop.darts, tick 1080, from the seat at 1360x765: between the flights of bought.1 and bought.1.2: 3 cloth px of 113; between the flights of bought.1.2 and bought.1.3: 3 cloth px of 112
+
+stdout | tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > film: no corner of a dart as drawn lies further out of the order's outline than the maker's dart as the table lays it
+MEASURED film, shop.darts, tick 1080: the order's outline is 52.0 by 140.0 mm; the maker's dart as the table lays it is 5.00 mm out of it; the furthest corner drawn is 2.49 mm out (bought.1)
+
+stdout | tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > rough: three darts are drawn, and the reading finds each one's flights as the maker builds them
+MEASURED rough, shop.darts, tick 1080: bought.1: flights 22.3 mm from corner to corner across, 28.9 mm long, their middle line from (0.2000, 0.7484, 0.0800) to (0.2001, 0.7484, 0.1089); bought.1.2: flights 22.3 mm from corner to corner across, 28.9 mm long, their middle line from (0.2200, 0.7484, 0.0800) to (0.2201, 0.7484, 0.1089); bought.1.3: flights 22.3 mm from corner to corner across, 28.9 mm long, their middle line from (0.2400, 0.7484, 0.0800) to (0.2401, 0.7484, 0.1089); the maker's dart is 22.0 mm across
+
+stdout | tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > rough: CLOTH SHOWS BETWEEN THE FLIGHTS OF EACH TWO NEIGHBOURING DARTS, from the seat
+MEASURED rough, shop.darts, tick 1080, from the seat at 1360x765: between the flights of bought.1 and bought.1.2: 3 cloth px of 112; between the flights of bought.1.2 and bought.1.3: 4 cloth px of 112
+
+stdout | tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > rough: no corner of a dart as drawn lies further out of the order's outline than the maker's dart as the table lays it
+MEASURED rough, shop.darts, tick 1080: the order's outline is 52.0 by 140.0 mm; the maker's dart as the table lays it is 5.00 mm out of it; the furthest corner drawn is 2.49 mm out (bought.1)
+
+ ✓ |browser| tests/shop.dartsapart.browser.test.ts (6 tests) 107106ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  09:13:09
+   Duration  108.26s (transform 436ms, setup 0ms, import 966ms, tests 107.11s, environment 0ms)
+
+END 2:14:57 AM

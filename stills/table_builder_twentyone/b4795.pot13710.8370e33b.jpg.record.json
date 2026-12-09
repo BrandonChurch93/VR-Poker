@@ -1,0 +1,56 @@
+{
+ "file": "b4795.pot13710.8370e33b.jpg",
+ "px": [
+  774,
+  502
+ ],
+ "bytes": 75476,
+ "sha256": "fe3199b65e4b34710810f66fc94837bcba09a9f31760e6cb0da27fa5ddf529f5",
+ "what": "the pot at tick 13710 of night.first, seed 2, the player played by the game, on 8370e33b139f862d58b727f2ac271b8f51d3e3ed, from the seat, the film tier",
+ "box in the 2720x1530 still (x0, y0, x1, y1)": [
+  1165,
+  672,
+  1552,
+  923
+ ],
+ "how the box is made": "the line's ring (160 mm about the table's middle) at the felt (0.74 m) and 72 mm over it, seen from the take's head, and 12 px more on every side",
+ "scaling": "2 times as large (LANCZOS), JPEG quality 90; no label drawn",
+ "px a mm in the still at the table's middle on the felt": {
+  "across": 1.0841,
+  "down the picture, for a mm toward the seat": 0.4958,
+  "the middle falls at px": [
+   1358.8,
+   817.5
+  ],
+  "its depth from the eye, m": 1.0078
+ },
+ "px a mm in the cut": {
+  "across": 2.1682,
+  "down the picture": 0.9917
+ },
+ "whole still (not pushed: it holds heads)": {
+  "file": "/home/user/stills/b4795pot/cap12.8370e33b.film.png",
+  "bytes": 6598370,
+  "sha256": "e61f357fd97c5d75793694fdaae294f37b609bce6bca9dff0c6e415097f24ccf"
+ },
+ "take": {
+  "file": "/home/user/stills/b4795pot/cap12.8370e33b.take.json",
+  "bytes": 83737,
+  "sha256": "c67df349a0602e8236c50a0b17bfef22fc96d74d3f60f17749f50450d4a72779",
+  "head": {
+   "p": [
+    0,
+    1.2,
+    0.898
+   ],
+   "q": [
+    -0.2111089662701525,
+    -0.0006225931238875912,
+    -0.00013446553110135252,
+    0.9774623259528576
+   ]
+  }
+ },
+ "NOT CHECKED": "by the first builder",
+ "Headset": "UNKNOWN"
+}
