@@ -1,0 +1,206 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/stills_px_differing_outside_a_box.py",
+ "toolSha256": "6f802ccb27f8c2f8121680cb8e67dd102fdf8445f0f5e9246faa2fc0731abba9",
+ "how": "THE BAR (B4605 (4), the lead's, written here before any still of the trial is read): outside the corner's box --bar (0) px\ndiffering by more than --over (8) at rest, at the page's closed smile and at the laugh, on both tiers.\nA px's difference: the greatest of the differences of its red, green and blue (0 to 255). The box is x0,y0 to x1,y1, both\nedges inside. PER PAIR: both stills' sha256 and, where a .record.json lies beside a still, the head file's sha256 and the face's\nname from it; the px differing by more than --over outside the box and inside it; the greatest difference outside; the px\noutside differing by more than 16 and 32; the box that holds the differing px outside; and the 6 cells of 40 px by 40 px\noutside the box that hold the most of them. numpy and PIL.",
+ "says": "",
+ "pairs": [
+  {
+   "pair": "rough_hold",
+   "a": {
+    "file": "k60F.rough.hold.png",
+    "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e",
+    "head": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "face": "laughHold_k60",
+    "tier": "rough",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "b": {
+    "file": "a1F.rough.hold.png",
+    "sha256": "c6c34ef8140c0eb903e511e1bf2f7d6d25441813b7374c042f1d342d8c645a9d",
+    "head": "8e134ddc36c400e14a306c0d664330968c09250bfa50b4f561d430c6f9d7519e",
+    "face": "laughHold_k60",
+    "tier": "rough",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    858,
+    530,
+    893,
+    558
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 61,
+   "pxDifferingInsideTheBox": 12,
+   "greatestDifferenceOutside": 120,
+   "greatestDifferenceInside": 185,
+   "outsideOver16": 40,
+   "outsideOver32": 23,
+   "boxOfThePxDifferingOutside": [
+    740,
+    532,
+    852,
+    577
+   ],
+   "cellsOf40pxWithTheMost": [
+    {
+     "x": 760,
+     "y": 560,
+     "px": 32
+    },
+    {
+     "x": 800,
+     "y": 560,
+     "px": 25
+    },
+    {
+     "x": 840,
+     "y": 520,
+     "px": 2
+    },
+    {
+     "x": 720,
+     "y": 520,
+     "px": 1
+    },
+    {
+     "x": 840,
+     "y": 560,
+     "px": 1
+    }
+   ],
+   "bar": 0,
+   "withinTheBar": false
+  },
+  {
+   "pair": "rough_smile",
+   "a": {
+    "file": "w7F.rough.smile.png",
+    "sha256": "6ab93ab6055dcc475d71acfde59fb9c2f73b158b79474d6f299aaef000c6f820",
+    "head": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "face": "pageSmileDonnie01cede1a",
+    "tier": "rough",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "b": {
+    "file": "a1F.rough.smile.png",
+    "sha256": "f641e0fccf46def368df330399d324f181492c7a8667889f4a541d8e5543a47d",
+    "head": "8e134ddc36c400e14a306c0d664330968c09250bfa50b4f561d430c6f9d7519e",
+    "face": "pageSmileDonnie01cede1a",
+    "tier": "rough",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    850,
+    508,
+    890,
+    545
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 6,
+   "pxDifferingInsideTheBox": 7,
+   "greatestDifferenceOutside": 25,
+   "greatestDifferenceInside": 136,
+   "outsideOver16": 4,
+   "outsideOver32": 0,
+   "boxOfThePxDifferingOutside": [
+    835,
+    528,
+    848,
+    530
+   ],
+   "cellsOf40pxWithTheMost": [
+    {
+     "x": 840,
+     "y": 520,
+     "px": 4
+    },
+    {
+     "x": 800,
+     "y": 520,
+     "px": 2
+    }
+   ],
+   "bar": 0,
+   "withinTheBar": false
+  },
+  {
+   "pair": "rough_rest",
+   "a": {
+    "file": "w7F.rough.rest.png",
+    "sha256": "b623e9bb5a1d24078f9137a09366f59375a8c33c4561b5d42e8ccc8dca1cf79a",
+    "head": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "face": "rest, the look held on the place given",
+    "tier": "rough",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "b": {
+    "file": "a1F.rough.rest.png",
+    "sha256": "f1b92b4b57487685e0dd552ac937f936a4328a943d03b00446ae75abcf4f89ff",
+    "head": "8e134ddc36c400e14a306c0d664330968c09250bfa50b4f561d430c6f9d7519e",
+    "face": "rest, the look held on the place given",
+    "tier": "rough",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    850,
+    508,
+    890,
+    545
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 18,
+   "pxDifferingInsideTheBox": 0,
+   "greatestDifferenceOutside": 133,
+   "greatestDifferenceInside": 0,
+   "outsideOver16": 14,
+   "outsideOver32": 7,
+   "boxOfThePxDifferingOutside": [
+    741,
+    546,
+    849,
+    549
+   ],
+   "cellsOf40pxWithTheMost": [
+    {
+     "x": 840,
+     "y": 520,
+     "px": 12
+    },
+    {
+     "x": 800,
+     "y": 520,
+     "px": 4
+    },
+    {
+     "x": 720,
+     "y": 520,
+     "px": 2
+    }
+   ],
+   "bar": 0,
+   "withinTheBar": false
+  }
+ ],
+ "checkout": {
+  "commit": "6fd39236fb9e151b7b437963ab43cc6ed9a4d5c0",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

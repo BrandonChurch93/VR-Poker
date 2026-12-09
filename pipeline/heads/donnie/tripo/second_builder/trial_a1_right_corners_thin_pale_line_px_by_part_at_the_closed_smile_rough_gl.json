@@ -1,0 +1,1131 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/thin_pale_line_px_by_part.py",
+ "toolSha256": "a55515d0f01f07092e0a1c92f287ba1b2491112d16fb2272b8400ff37c8933bc",
+ "says": "trial a1 (not landed), rough, the page's closed smile, gl, 26.3: B4646 bar (2)",
+ "how": "Lum is 0.2126 R + 0.7152 G + 0.0722 B of the still's 8-bit px. The box is read as px_by_part_in_a_box.py reads one (x0 to x1 - 1,\ny0 to y1 - 1). A LINE PX is a px of the box whose Lum stands --over or more over BOTH its neighbours across: the px left and right\nof it, or the px above and under it (whichever pair gives the greater least rise). For each line px the trace (trace_box.py's, of\nthe same still) names what the page draws there (the head's skin, a mouth's piece by number, another draw), and the same for its\ntwo neighbours across; with the head's own picture's colour there (the paint, no light) at the px and at the two neighbours. Said\nin all: the line px by kind; of the line px on the head's skin with both neighbours on the head's skin: the median rise as drawn\nand the median rise of the PAINT (the px's paint Lum less the mean of the two neighbours'), how many have a paint rise of half\nthe drawn rise or more (the paint itself is paler there), how many lie on another triangle than both neighbours, how many have a\nchannel at 255, how the triangle faces the camera against its neighbours' (median difference of facesTheCamera).",
+ "still": {
+  "file": "a1F.rough.smile.png",
+  "sha256": "f641e0fccf46def368df330399d324f181492c7a8667889f4a541d8e5543a47d"
+ },
+ "trace": {
+  "file": "a1.tr.rough.smile.json",
+  "head": {
+   "file": "a1.n.rough.glb",
+   "sha256": "8e134ddc36c400e14a306c0d664330968c09250bfa50b4f561d430c6f9d7519e",
+   "tier": "rough"
+  },
+  "shapesLaid": {
+   "mouthSmileLeft": 0.74,
+   "mouthSmileRight": 0.74,
+   "cheekSquintLeft": 0.48,
+   "cheekSquintRight": 0.48,
+   "eyeBlinkLeft": 0.0101,
+   "eyeLookDownLeft": 0.057,
+   "eyeLookOutLeft": 0.4317,
+   "eyeBlinkRight": 0.0101,
+   "eyeLookDownRight": 0.057,
+   "eyeLookInRight": 0.5954
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  }
+ },
+ "box": [
+  850,
+  508,
+  890,
+  545
+ ],
+ "overLum": 12.0,
+ "pxOfTheBox": 1480,
+ "linePx": 50,
+ "linePxByKind": {
+  "the head's skin": 48,
+  "the mouth's piece 4": 2
+ },
+ "linePxOnTheSkinWithBothNeighboursOnTheSkin": {
+  "px": 48,
+  "pxXFromTo": [
+   850,
+   889
+  ],
+  "pxYFromTo": [
+   508,
+   544
+  ],
+  "medianDrawnLum": 169.6,
+  "medianRiseOverTheirMeanAsDrawn": 58.9,
+  "medianPaintLum": 142.7,
+  "medianPaintRiseOverTheirMean": 1.9,
+  "withAPaintRiseOfHalfTheDrawnRiseOrMore": 1,
+  "onAnotherTriangleThanBoth": 16,
+  "withAChannelAt255": 3,
+  "medianFacesTheCameraOverTheirMean": 0.0
+ },
+ "rows": [
+  {
+   "px": [
+    854,
+    508
+   ],
+   "across": "left and right",
+   "drawnLum": 30.2,
+   "riseOverBothAsDrawn": 14.0,
+   "riseOverTheirMeanAsDrawn": 17.0,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3936",
+   "channelAt255": false,
+   "paintLum": 49.2,
+   "paintRiseOverTheirMean": -2.5,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.0
+  },
+  {
+   "px": [
+    876,
+    508
+   ],
+   "across": "left and right",
+   "drawnLum": 30.2,
+   "riseOverBothAsDrawn": 14.9,
+   "riseOverTheirMeanAsDrawn": 16.7,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 2197",
+   "channelAt255": false,
+   "paintLum": 52.9,
+   "paintRiseOverTheirMean": -1.6,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.0
+  },
+  {
+   "px": [
+    886,
+    508
+   ],
+   "across": "left and right",
+   "drawnLum": 42.5,
+   "riseOverBothAsDrawn": 16.3,
+   "riseOverTheirMeanAsDrawn": 16.6,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 436",
+   "channelAt255": false,
+   "paintLum": 58.0,
+   "paintRiseOverTheirMean": 0.7,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.077
+  },
+  {
+   "px": [
+    871,
+    509
+   ],
+   "across": "left and right",
+   "drawnLum": 28.3,
+   "riseOverBothAsDrawn": 14.0,
+   "riseOverTheirMeanAsDrawn": 17.3,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3936",
+   "channelAt255": false,
+   "paintLum": 48.7,
+   "paintRiseOverTheirMean": -4.6,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.0
+  },
+  {
+   "px": [
+    887,
+    510
+   ],
+   "across": "left and right",
+   "drawnLum": 32.9,
+   "riseOverBothAsDrawn": 15.5,
+   "riseOverTheirMeanAsDrawn": 17.7,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 436",
+   "channelAt255": false,
+   "paintLum": 55.4,
+   "paintRiseOverTheirMean": -0.5,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.077
+  },
+  {
+   "px": [
+    888,
+    512
+   ],
+   "across": "left and right",
+   "drawnLum": 30.3,
+   "riseOverBothAsDrawn": 23.0,
+   "riseOverTheirMeanAsDrawn": 23.9,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 436",
+   "channelAt255": false,
+   "paintLum": 56.4,
+   "paintRiseOverTheirMean": 1.4,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.001
+  },
+  {
+   "px": [
+    854,
+    518
+   ],
+   "across": "left and right",
+   "drawnLum": 97.8,
+   "riseOverBothAsDrawn": 12.2,
+   "riseOverTheirMeanAsDrawn": 34.8,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3895",
+   "channelAt255": false,
+   "paintLum": 118.5,
+   "paintRiseOverTheirMean": 16.0,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.023
+  },
+  {
+   "px": [
+    850,
+    519
+   ],
+   "across": "above and under",
+   "drawnLum": 196.6,
+   "riseOverBothAsDrawn": 18.5,
+   "riseOverTheirMeanAsDrawn": 98.4,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 1189",
+   "channelAt255": false,
+   "paintLum": 123.0,
+   "paintRiseOverTheirMean": 8.5,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": -0.027
+  },
+  {
+   "px": [
+    852,
+    519
+   ],
+   "across": "above and under",
+   "drawnLum": 187.1,
+   "riseOverBothAsDrawn": 19.9,
+   "riseOverTheirMeanAsDrawn": 89.0,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3895",
+   "channelAt255": false,
+   "paintLum": 151.3,
+   "paintRiseOverTheirMean": 36.9,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.0
+  },
+  {
+   "px": [
+    853,
+    519
+   ],
+   "across": "above and under",
+   "drawnLum": 198.4,
+   "riseOverBothAsDrawn": 44.4,
+   "riseOverTheirMeanAsDrawn": 101.1,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3895",
+   "channelAt255": false,
+   "paintLum": 154.1,
+   "paintRiseOverTheirMean": 27.1,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.0
+  },
+  {
+   "px": [
+    854,
+    519
+   ],
+   "across": "above and under",
+   "drawnLum": 188.6,
+   "riseOverBothAsDrawn": 52.5,
+   "riseOverTheirMeanAsDrawn": 71.6,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3895",
+   "channelAt255": false,
+   "paintLum": 151.1,
+   "paintRiseOverTheirMean": 16.4,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.0
+  },
+  {
+   "px": [
+    855,
+    519
+   ],
+   "across": "above and under",
+   "drawnLum": 179.8,
+   "riseOverBothAsDrawn": 57.3,
+   "riseOverTheirMeanAsDrawn": 75.8,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3895",
+   "channelAt255": false,
+   "paintLum": 151.4,
+   "paintRiseOverTheirMean": 24.2,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.023
+  },
+  {
+   "px": [
+    856,
+    519
+   ],
+   "across": "above and under",
+   "drawnLum": 179.1,
+   "riseOverBothAsDrawn": 59.8,
+   "riseOverTheirMeanAsDrawn": 100.5,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3895",
+   "channelAt255": false,
+   "paintLum": 151.6,
+   "paintRiseOverTheirMean": 15.3,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.023
+  },
+  {
+   "px": [
+    857,
+    519
+   ],
+   "across": "above and under",
+   "drawnLum": 169.7,
+   "riseOverBothAsDrawn": 53.6,
+   "riseOverTheirMeanAsDrawn": 95.7,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3907",
+   "channelAt255": false,
+   "paintLum": 152.1,
+   "paintRiseOverTheirMean": 37.8,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": -0.024
+  },
+  {
+   "px": [
+    858,
+    519
+   ],
+   "across": "above and under",
+   "drawnLum": 159.5,
+   "riseOverBothAsDrawn": 46.6,
+   "riseOverTheirMeanAsDrawn": 86.7,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3907",
+   "channelAt255": false,
+   "paintLum": 151.0,
+   "paintRiseOverTheirMean": 28.0,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.0
+  },
+  {
+   "px": [
+    859,
+    519
+   ],
+   "across": "above and under",
+   "drawnLum": 165.3,
+   "riseOverBothAsDrawn": 52.2,
+   "riseOverTheirMeanAsDrawn": 96.8,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3907",
+   "channelAt255": false,
+   "paintLum": 151.5,
+   "paintRiseOverTheirMean": 37.8,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": -0.037
+  },
+  {
+   "px": [
+    860,
+    519
+   ],
+   "across": "above and under",
+   "drawnLum": 148.3,
+   "riseOverBothAsDrawn": 34.9,
+   "riseOverTheirMeanAsDrawn": 83.8,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3907",
+   "channelAt255": false,
+   "paintLum": 150.8,
+   "paintRiseOverTheirMean": 30.4,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": -0.037
+  },
+  {
+   "px": [
+    876,
+    521
+   ],
+   "across": "above and under",
+   "drawnLum": 103.4,
+   "riseOverBothAsDrawn": 16.8,
+   "riseOverTheirMeanAsDrawn": 18.2,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 6467",
+   "channelAt255": false,
+   "paintLum": 156.1,
+   "paintRiseOverTheirMean": 3.6,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.117
+  },
+  {
+   "px": [
+    870,
+    523
+   ],
+   "across": "left and right",
+   "drawnLum": 166.2,
+   "riseOverBothAsDrawn": 85.7,
+   "riseOverTheirMeanAsDrawn": 87.1,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 6429",
+   "channelAt255": false,
+   "paintLum": 148.1,
+   "paintRiseOverTheirMean": 0.1,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.0
+  },
+  {
+   "px": [
+    869,
+    524
+   ],
+   "across": "above and under",
+   "drawnLum": 184.1,
+   "riseOverBothAsDrawn": 103.6,
+   "riseOverTheirMeanAsDrawn": 116.6,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3891",
+   "channelAt255": false,
+   "paintLum": 142.8,
+   "paintRiseOverTheirMean": -1.5,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": 0.061
+  },
+  {
+   "px": [
+    870,
+    524
+   ],
+   "across": "above and under",
+   "drawnLum": 195.2,
+   "riseOverBothAsDrawn": 29.0,
+   "riseOverTheirMeanAsDrawn": 89.8,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 4061",
+   "channelAt255": false,
+   "paintLum": 142.7,
+   "paintRiseOverTheirMean": -2.2,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": 0.214
+  },
+  {
+   "px": [
+    871,
+    524
+   ],
+   "across": "above and under",
+   "drawnLum": 166.9,
+   "riseOverBothAsDrawn": 89.3,
+   "riseOverTheirMeanAsDrawn": 107.2,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 1244",
+   "channelAt255": false,
+   "paintLum": 144.8,
+   "paintRiseOverTheirMean": -0.6,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": -0.173
+  },
+  {
+   "px": [
+    862,
+    525
+   ],
+   "across": "above and under",
+   "drawnLum": 161.0,
+   "riseOverBothAsDrawn": 100.5,
+   "riseOverTheirMeanAsDrawn": 110.2,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3892",
+   "channelAt255": false,
+   "paintLum": 142.5,
+   "paintRiseOverTheirMean": 9.2,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": 0.251
+  },
+  {
+   "px": [
+    855,
+    526
+   ],
+   "across": "above and under",
+   "drawnLum": 149.8,
+   "riseOverBothAsDrawn": 22.3,
+   "riseOverTheirMeanAsDrawn": 61.6,
+   "kind": "the mouth's piece 4",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 11509",
+   "channelAt255": false,
+   "paintLum": 245.0,
+   "paintRiseOverTheirMean": 99.8,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": 0.027
+  },
+  {
+   "px": [
+    856,
+    526
+   ],
+   "across": "above and under",
+   "drawnLum": 197.1,
+   "riseOverBothAsDrawn": 23.1,
+   "riseOverTheirMeanAsDrawn": 86.2,
+   "kind": "the mouth's piece 4",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 11509",
+   "channelAt255": true,
+   "paintLum": 245.0,
+   "paintRiseOverTheirMean": 103.0,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": 0.013
+  },
+  {
+   "px": [
+    857,
+    526
+   ],
+   "across": "above and under",
+   "drawnLum": 200.3,
+   "riseOverBothAsDrawn": 94.5,
+   "riseOverTheirMeanAsDrawn": 123.5,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3902",
+   "channelAt255": false,
+   "paintLum": 142.7,
+   "paintRiseOverTheirMean": 4.9,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": -0.232
+  },
+  {
+   "px": [
+    858,
+    526
+   ],
+   "across": "above and under",
+   "drawnLum": 209.0,
+   "riseOverBothAsDrawn": 157.8,
+   "riseOverTheirMeanAsDrawn": 158.3,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3903",
+   "channelAt255": true,
+   "paintLum": 132.3,
+   "paintRiseOverTheirMean": -4.5,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": -0.292
+  },
+  {
+   "px": [
+    859,
+    526
+   ],
+   "across": "above and under",
+   "drawnLum": 184.1,
+   "riseOverBothAsDrawn": 127.7,
+   "riseOverTheirMeanAsDrawn": 129.7,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3903",
+   "channelAt255": false,
+   "paintLum": 131.1,
+   "paintRiseOverTheirMean": -3.5,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": -0.561
+  },
+  {
+   "px": [
+    860,
+    526
+   ],
+   "across": "above and under",
+   "drawnLum": 113.8,
+   "riseOverBothAsDrawn": 50.2,
+   "riseOverTheirMeanAsDrawn": 54.8,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3903",
+   "channelAt255": false,
+   "paintLum": 151.1,
+   "paintRiseOverTheirMean": 16.5,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": -0.44
+  },
+  {
+   "px": [
+    850,
+    527
+   ],
+   "across": "above and under",
+   "drawnLum": 184.9,
+   "riseOverBothAsDrawn": 64.8,
+   "riseOverTheirMeanAsDrawn": 102.8,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3902",
+   "channelAt255": false,
+   "paintLum": 148.1,
+   "paintRiseOverTheirMean": 8.9,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": -0.366
+  },
+  {
+   "px": [
+    851,
+    527
+   ],
+   "across": "above and under",
+   "drawnLum": 204.5,
+   "riseOverBothAsDrawn": 70.6,
+   "riseOverTheirMeanAsDrawn": 117.2,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3902",
+   "channelAt255": false,
+   "paintLum": 142.7,
+   "paintRiseOverTheirMean": 2.6,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": -0.486
+  },
+  {
+   "px": [
+    852,
+    527
+   ],
+   "across": "above and under",
+   "drawnLum": 212.3,
+   "riseOverBothAsDrawn": 68.7,
+   "riseOverTheirMeanAsDrawn": 120.1,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3902",
+   "channelAt255": true,
+   "paintLum": 142.7,
+   "paintRiseOverTheirMean": 11.5,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": -0.487
+  },
+  {
+   "px": [
+    853,
+    527
+   ],
+   "across": "above and under",
+   "drawnLum": 198.9,
+   "riseOverBothAsDrawn": 77.7,
+   "riseOverTheirMeanAsDrawn": 121.0,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3902",
+   "channelAt255": false,
+   "paintLum": 130.3,
+   "paintRiseOverTheirMean": -3.1,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": -0.283
+  },
+  {
+   "px": [
+    854,
+    527
+   ],
+   "across": "above and under",
+   "drawnLum": 169.3,
+   "riseOverBothAsDrawn": 19.4,
+   "riseOverTheirMeanAsDrawn": 41.6,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3902",
+   "channelAt255": false,
+   "paintLum": 132.3,
+   "paintRiseOverTheirMean": -3.1,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": -0.283
+  },
+  {
+   "px": [
+    856,
+    527
+   ],
+   "across": "left and right",
+   "drawnLum": 174.1,
+   "riseOverBothAsDrawn": 46.5,
+   "riseOverTheirMeanAsDrawn": 57.4,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3902",
+   "channelAt255": false,
+   "paintLum": 142.7,
+   "paintRiseOverTheirMean": 1.4,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.03
+  },
+  {
+   "px": [
+    862,
+    527
+   ],
+   "across": "above and under",
+   "drawnLum": 74.2,
+   "riseOverBothAsDrawn": 13.2,
+   "riseOverTheirMeanAsDrawn": 23.2,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 1104",
+   "channelAt255": false,
+   "paintLum": 130.6,
+   "paintRiseOverTheirMean": 1.5,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": 0.223
+  },
+  {
+   "px": [
+    859,
+    528
+   ],
+   "across": "left and right",
+   "drawnLum": 165.4,
+   "riseOverBothAsDrawn": 36.0,
+   "riseOverTheirMeanAsDrawn": 37.6,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 1107",
+   "channelAt255": false,
+   "paintLum": 136.2,
+   "paintRiseOverTheirMean": 2.2,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.082
+  },
+  {
+   "px": [
+    863,
+    528
+   ],
+   "across": "left and right",
+   "drawnLum": 83.6,
+   "riseOverBothAsDrawn": 22.6,
+   "riseOverTheirMeanAsDrawn": 23.0,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 1106",
+   "channelAt255": false,
+   "paintLum": 132.3,
+   "paintRiseOverTheirMean": 4.4,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.0
+  },
+  {
+   "px": [
+    868,
+    528
+   ],
+   "across": "left and right",
+   "drawnLum": 136.3,
+   "riseOverBothAsDrawn": 30.5,
+   "riseOverTheirMeanAsDrawn": 60.4,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 1106",
+   "channelAt255": false,
+   "paintLum": 129.9,
+   "paintRiseOverTheirMean": 3.9,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.001
+  },
+  {
+   "px": [
+    868,
+    529
+   ],
+   "across": "left and right",
+   "drawnLum": 181.8,
+   "riseOverBothAsDrawn": 13.0,
+   "riseOverTheirMeanAsDrawn": 28.8,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 1202",
+   "channelAt255": false,
+   "paintLum": 130.8,
+   "paintRiseOverTheirMean": 2.8,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.029
+  },
+  {
+   "px": [
+    871,
+    529
+   ],
+   "across": "left and right",
+   "drawnLum": 182.3,
+   "riseOverBothAsDrawn": 17.6,
+   "riseOverTheirMeanAsDrawn": 62.9,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3963",
+   "channelAt255": false,
+   "paintLum": 132.3,
+   "paintRiseOverTheirMean": 3.7,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": 0.067
+  },
+  {
+   "px": [
+    875,
+    532
+   ],
+   "across": "above and under",
+   "drawnLum": 200.2,
+   "riseOverBothAsDrawn": 13.1,
+   "riseOverTheirMeanAsDrawn": 13.2,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 4022",
+   "channelAt255": true,
+   "paintLum": 141.8,
+   "paintRiseOverTheirMean": -1.3,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.008
+  },
+  {
+   "px": [
+    878,
+    533
+   ],
+   "across": "above and under",
+   "drawnLum": 179.4,
+   "riseOverBothAsDrawn": 16.5,
+   "riseOverTheirMeanAsDrawn": 17.4,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 4022",
+   "channelAt255": false,
+   "paintLum": 148.6,
+   "paintRiseOverTheirMean": -0.5,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.007
+  },
+  {
+   "px": [
+    872,
+    536
+   ],
+   "across": "left and right",
+   "drawnLum": 196.5,
+   "riseOverBothAsDrawn": 12.4,
+   "riseOverTheirMeanAsDrawn": 14.9,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3965",
+   "channelAt255": false,
+   "paintLum": 148.2,
+   "paintRiseOverTheirMean": 0.0,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": -0.027
+  },
+  {
+   "px": [
+    889,
+    538
+   ],
+   "across": "left and right",
+   "drawnLum": 156.0,
+   "riseOverBothAsDrawn": 22.1,
+   "riseOverTheirMeanAsDrawn": 53.7,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 2929",
+   "channelAt255": false,
+   "paintLum": 158.4,
+   "paintRiseOverTheirMean": 37.2,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.0
+  },
+  {
+   "px": [
+    868,
+    540
+   ],
+   "across": "above and under",
+   "drawnLum": 139.2,
+   "riseOverBothAsDrawn": 14.1,
+   "riseOverTheirMeanAsDrawn": 16.4,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3948",
+   "channelAt255": false,
+   "paintLum": 152.2,
+   "paintRiseOverTheirMean": 0.4,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.029
+  },
+  {
+   "px": [
+    884,
+    543
+   ],
+   "across": "above and under",
+   "drawnLum": 170.5,
+   "riseOverBothAsDrawn": 16.4,
+   "riseOverTheirMeanAsDrawn": 16.7,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 2929",
+   "channelAt255": false,
+   "paintLum": 159.5,
+   "paintRiseOverTheirMean": 0.2,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.127
+  },
+  {
+   "px": [
+    882,
+    544
+   ],
+   "across": "above and under",
+   "drawnLum": 175.8,
+   "riseOverBothAsDrawn": 17.7,
+   "riseOverTheirMeanAsDrawn": 30.4,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 439",
+   "channelAt255": false,
+   "paintLum": 158.3,
+   "paintRiseOverTheirMean": -0.8,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": -0.038
+  },
+  {
+   "px": [
+    888,
+    544
+   ],
+   "across": "above and under",
+   "drawnLum": 166.6,
+   "riseOverBothAsDrawn": 13.6,
+   "riseOverTheirMeanAsDrawn": 18.8,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 439",
+   "channelAt255": false,
+   "paintLum": 161.2,
+   "paintRiseOverTheirMean": -0.1,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": -0.127
+  },
+  {
+   "px": [
+    889,
+    544
+   ],
+   "across": "above and under",
+   "drawnLum": 169.4,
+   "riseOverBothAsDrawn": 14.1,
+   "riseOverTheirMeanAsDrawn": 20.5,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 439",
+   "channelAt255": false,
+   "paintLum": 161.5,
+   "paintRiseOverTheirMean": 0.0,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": -0.231
+  }
+ ],
+ "checkout": {
+  "commit": "6fd39236fb9e151b7b437963ab43cc6ed9a4d5c0",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
