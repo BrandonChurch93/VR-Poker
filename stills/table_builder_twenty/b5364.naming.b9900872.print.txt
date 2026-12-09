@@ -1,0 +1,24 @@
+table_builder_twenty, on b9900872ba2a90b99eda6d3fe15d7028958f4c46, changes 0, each alone, one after the other. Headset: UNKNOWN.
+START 2:25:01 PM
+
+real	0m4.201s
+user	0m12.387s
+sys	0m2.087s
+tsc exit 0
+tsc exit 0
+== tests/table.dealjoin, 2:25:09 PM
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  76.26s (transform 1.68s, setup 0ms, import 2.18s, tests 73.88s, environment 0ms)
+exit 0
+== tests/shop.economy-stress, 2:26:26 PM
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Duration  85.38s (transform 1.93s, setup 0ms, import 2.46s, tests 82.74s, environment 0ms)
+exit 0
+== tests/hands.playthrough, 2:27:53 PM
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Duration  66.45s (transform 1.63s, setup 0ms, import 2.08s, tests 64.19s, environment 0ms)
+exit 0
+END 2:29:00 PM; status 0
