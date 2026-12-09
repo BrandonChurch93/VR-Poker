@@ -4798,3 +4798,17 @@ All MEASURED here unless marked.
 - Running: the record's tool in bis on 9ad1bc06 (begun 12:04 AM), the chain asleep meanwhile. Then IN44's reads on the top: tsc, the three, tests/hands.fan-pinch, the men's rows, the faces', the light's, the sound's.
 - OWED on the top after that: the made files once more for the head's film glb (not made yet on db6f2aa4), then the browser rows.
 - Mails to the lead through (1605).
+
+### 12:23 AM MT, Dec 9 (clock read 12:23:54 AM before this was written)
+- The unread line over db6f2aa4, MEASURED (agent/whole-game-upper-unread-2 read back 4d28ef909b5b2942b2f833a203e045677d94c050):
+  - 9ad1bc06c7563e47d152ce4e6d6460859dde4ffa: the join's made files (see 12:04 AM).
+  - 729ecbd14837e93fdee5ff138c7a7b1a6e4e8ba6: the join's record by the tool in bis (alone, 12:04:27 to 12:07:48 AM, exit 0): one sha row (Sal's film glb, 5356fb21..., the sha its owner names), no number. Record 15 named 0 differ.
+  - 62cf4f0beeb8ad7c230e300778361776d42cb48a: the light's ba44e55813173374776e9c0e38d76b0508a31e1d (one TEST commit, tests/world.vince.sockets.test.ts, 0.419 and 0.533; B4748, B4754 (1)). By B4437 (a).
+  - 81f566f0c6ef6b81b811fcaca4419e7ba0ee2f2f: the faces' 3d466c0e79cd9af597782cceabcad40c9846adce (one TEST commit, tests/faces.laugh-floor.test.ts, A1's values; B4750 (3)). By B446 on his reads.
+  - 4d28ef909b5b2942b2f833a203e045677d94c050: the shop's 8bb93819f5e04e9993536b0099f03c18a9e18827 (a dart on two fins; 6 files; B4730 (1), B4744 (1), B4769). By B446 on his reads on a merge with 81f566f0.
+  - Marks 48 in 31 files on each (the grep on tests/*.test.ts); approved 15 OK.
+- MEASURED on 81f566f0 (the gate of the hands' 57c8ea0c, Sal's head's aabb19bd, the light's ba44e558 by B4437 (a)), each one command: tsc 0; tests/table.dealjoin 1 file 5 of 5, 78.31 s; tests/shop.economy-stress 1 file 12 of 12, 86.65 s; tests/hands.playthrough 1 file 6 of 6, 69.99 s; tests/hands.fan-pinch with tests/table.handsteps 2 files 18 of 18; tests/men.linewait with tests/men.laughsaid 2 files, 3 failed of 14 (linewait's row, red by name by B4741, owner of the mend the sound; Sal's two D2.r02 rows, the men's builder's); tests/livesound.listread 1 file 5 of 5; tests/world.vince.sockets with three of the light's files, 4 files 17 of 17; the sound's 10 files 169 of 169. NOT READ here on it (passed over by name; the back reader reads tests/men. and tests/faces. whole there): tests/men.rowswhole, the faces' six files.
+- RED OFF THE LIST on the unread line: tests/faces.sal-laugh-pitch-ease.test.ts line 121 ("peak whole pitch 999.00 deg: expected 999 to be less than or equal to -1.95"). THE MOVER, MEASURED, the one file alone, 2 rows each: 27ea4914 2 of 2 (-2.00 deg); a7d83cd5 1 failed of 2; ac358fec 2 of 2; 414a51c7 2 of 2; 10e7613e 1 failed of 2. So the mover is a7d83cd5 = the faces' 1c900686 (A1). Said in (1608) and to the faces' owner. By B4771 (3): no tip at or over a7d83cd5 is rested until the row is green or the lead names it.
+- By B4762 (1): tests/men.breathact 4 and tests/men.breathcorners 3 are named on the list for the links from d054db0a up to the link before 10e7613e (F1.17 in Vince's pool). STATED by the back reader on 81f566f0: breathact 6 of 6, breathcorners 4 of 4, the three Vince rows of laughsaid green.
+- tests/world.vince.sockets: red by name on the tip 0c9c5c51 (owner the light), green on the unread line from 62cf4f0b.
+- The tip stays at 0c9c5c51. Mails to the lead through (1609).
