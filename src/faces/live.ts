@@ -1123,7 +1123,16 @@ export const addsAt = (
     const byMan = tuned ? { hold: 1, pulse: 1 } : (L.laughByMan?.[man] ?? { hold: 1, pulse: 1 });
     const tSec = (tick - soundLaughRow.startTick) / c.clock.tickHz;
     const ls = laughSoundAt(laughSound, tSec);
-    add(adds, holdMix, ls.hold * byMan.hold);
+    // B613 / B4530: on wordless sound laughs, any jawOpen carried in holdMix (e.g. Donnie's B4383 hold)
+    // follows ls.jaw so silences >= 0.15 s ease jawOpen toward shut while eyes/cheeks hold through < 0.5 s.
+    const holdJaw = holdMix.jawOpen;
+    if (holdJaw) {
+      const { jawOpen: _drop, ...holdRest } = holdMix;
+      add(adds, holdRest, ls.hold * byMan.hold);
+      add(adds, { jawOpen: holdJaw }, ls.jaw * byMan.hold);
+    } else {
+      add(adds, holdMix, ls.hold * byMan.hold);
+    }
     add(adds, pulseMix, ls.jaw * byMan.pulse);
     headPitch += ls.shake * 3.5 * RAD;
     headYaw += ls.shake * 1.5 * RAD;
