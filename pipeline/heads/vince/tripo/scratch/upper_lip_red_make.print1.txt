@@ -1,0 +1,10 @@
+upper_lip_red_make.py on the placed pair (film ce2108cb, rough b8de1b3f), the ONE make of means (a) by the lead's B5369 (4). Print of bar U8. MEASURED 2:57:39 PM MT, Dec 9, 2026.
+Tool at 54df8988 on agent/head-vince-upper-lip-red. The made pair lies in /tmp alone; nothing is placed; no draw exists yet.
+command: python3 -B upper_lip_red_make.py public/assets/men upper_lip_red_set.json /tmp/vh/ulr/pair
+
+film | points written 181 to (255, 204, 204) | of them skin behind the lips 0 | bytes that differ 362 | of them outside COLOR_0's stretch 0 | sizes 9989532 9989532 | placed blob ce2108cbbc380eef25c1ad16bf692e433231bf95 | made blob fd91f01916b891913d0053ed1c085fbb0dacb0c7
+rough | points written 42 to (255, 204, 204) | of them skin behind the lips 0 | bytes that differ 84 | of them outside COLOR_0's stretch 0 | sizes 3539896 3539896 | placed blob b8de1b3f95d5de4ba7b3567688b892013957f8fc | made blob ce369312fe78ea01978e984a31e4bc9ba62cbd54
+
+film file: 9,989,532 B before and after, +0 B; limit 10,000,000 B; spare 10,468 B before and after.
+rough file: 3,539,896 B before and after, +0 B.
+lip_crest_paint.py on the made pair: its two paint files differ from the ones held for the placed pair (cmp), so bar U7's paint stills are owed anew for this trial.
