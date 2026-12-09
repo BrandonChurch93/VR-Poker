@@ -455,6 +455,24 @@ THREAD_COLOUR = {"film": "#ad7b79", "rough": "#7f656b"}
 # under its bar of 0.33, and no thread in reach brought it back.) The film's sheet, twice as fine, keeps one place.
 WEAVE_SUB = {"film": ((0.0, 0.0),), "rough": ((-0.25, 0.0), (0.25, 0.0))}
 
+# The cuff's weave is turned a quarter against the sleeve's (ruling B5038: the quarter is the kind). On H3, H4 and H5
+# the cuff is cut across the cloth, so its ribs run the other way from the body's. On the cuff's rows of the picture
+# (under CUFF_WEAVE_UNDER_V: the band, the hem and the hem's step, down to the foot of the step) the weave is read at
+# a place that gives CUFF_RIBS_ROUND ribs round the arm, running the other way, and CUFF_RIBS_ALONG along it, in
+# place of the body's 120 and TWILL_RIBS_V. Both are whole numbers: the ribs meet where the picture comes round.
+# MEASURED on the four standing files (tests/hands.cuff-weave-turn.test.ts, by the cloth's own metres per u and per
+# v on the cuff's rows and on the sleeve's): the cuff's ribs stand 85.1 to 89.7 degrees off the sleeve's. The row
+# holds the counts on the pictures and the angle on the files.
+CUFF_RIBS_ROUND = 125.0
+CUFF_RIBS_ALONG = 128.0
+CUFF_WEAVE_UNDER_V = 0.196
+
+
+def cuff_weave_place(us, vs, vv):
+    """Where the weave is read for the texels at (us, vs): where they lie on the sleeve, turned on the cuff's rows."""
+    cuff = vv < CUFF_WEAVE_UNDER_V
+    return np.where(cuff, -us * (CUFF_RIBS_ROUND / 120.0), us), np.where(cuff, vs * (CUFF_RIBS_ALONG / TWILL_RIBS_V), vs)
+
 
 def generate_textures(level):
     res = 1024 if level == "film" else 512
@@ -573,6 +591,7 @@ def generate_textures(level):
     weave_h = np.zeros((res, res), dtype=np.float64)
     for du, dv in subs:
         us, vs = uu + du / res, vv + dv / res
+        us, vs = cuff_weave_place(us, vs, vv)
         phase = (us * twill_u + vs * twill_v) % 1.0
         # Crisp anti-aliased twill rib profile (fine authentic vintage blue denim, crisp on film & rough)
         twill_rib = np.clip((phase - 0.50) / 0.14, 0.0, 1.0) * np.clip((0.96 - phase) / 0.10, 0.0, 1.0)
@@ -612,6 +631,7 @@ def generate_textures(level):
     pale_thread = np.zeros((res, res), dtype=np.float64)
     for du, dv in subs:
         us, vs = uu + du / res, vv + dv / res
+        us, vs = cuff_weave_place(us, vs, vv)
         phase = (us * twill_u + vs * twill_v) % 1.0
         fleck_n = float_paleness(us, vs, twill_u, twill_v, float_spread)
         fleck = 0.20 + 0.80 * np.round(np.clip((fleck_n + BROAD_FLOATS * broad - BROAD_FLOATS_LESS - 0.20) / 0.50, 0.0, 1.0) * 2.0) / 2.0
