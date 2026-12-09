@@ -1,0 +1,137 @@
+B4973 (c): THE EXTINGUISHER'S ROW "hit on Vince" IN A FALL CLEAR OF HIM: WHICH LINE WROTE IT, AND HOW FAR IT STOOD FROM THE HEAD'S DRAWN SKIN ONE TICK BEFORE. A print; no mend.
+Written 6:09:16 AM MT (clock read), by table_builder_twentyone. Every number is MEASURED by me by the command below, NOT CHECKED by the first builder. Headset: UNKNOWN.
+Checkout: 92f33020b38d7869a0dc3ec5c5225d3f000c596f. WHILE THE PROBE RAN THE TREE HAD 1 CHANGE: src/scenes/table/things.ts with six printing lines put in by /home/user/probes/throwmark.patch.py (throwmark.patch.py.txt beside this print; the six lines are printed whole below), and the untracked probe tests/zz_throwpart.test.ts (zz_throwpart.test.ts.txt on this branch, sha256 5c4801295b807431bec670913f9f12c78f280286b7c946b7253aeece0ba9548b: tests/table.throwman.test.ts with printing lines). After the one read: git checkout -- src/scenes/table/things.ts, the probe taken out; status 0, probes 0. Nothing committed to any line.
+COMMAND, whole: /tmp/throwmark.sh /home/user/prints/b4973.c.throwmark.92f33020.txt   (throwmark.sh.txt beside; it runs: NO_COLOR=1 npx vitest run --project unit tests/zz_throwpart.test.ts -t "leaning and bowed: the same"; 6:07:42 to 6:08:00 AM; free memory before 4023 MB; nothing beside it)
+The marks: line numbers are those of things.ts on 92f33020 before the marks. Line 1249 = the thing is taken as ON him (come down on him: his post's top or his drawn head from above); line 1264 = SIDEWAYS, HIS POST (pushed out of the post's round, bounceOff); line 1273 = SIDEWAYS, HIS DRAWN HEAD (headMeets at slack 0, set at HEAD_OUT, bounceOff; in a loop of up to HEAD_TRIES); lines 1517, 1520, 1523 = the three lines that write a row "hit" (by cameSpeed; by fellOn; sideways by speed). A mark prints only for the extinguisher and Vince. "tick" is the world's tick (the fall's +47 is world tick 49).
+
+THE ANSWER.
+(1) WHICH OF THE TWO SIDEWAYS LINES: HIS DRAWN HEAD (line 1273), NOT his post (line 1264). In the fall over (-439.0, 210.0) mm (ix 6, iz 3), on world tick 49 (+47), the marks print, in this order and nothing else for that fall:
+      line 1273 (sideways: his drawn head) tick 49 x -504.07 z 113.88 v (0.118, 0.000, 0.042)
+      line 1273 (sideways: his drawn head) tick 49 x -504.07 z 113.88 v (0.118, 0.000, 0.042)      (the head's loop ran twice)
+      line 1523 (row sideways) tick 49 x -504.07 z 113.88 v (0.118, 0.000, 0.042) speed 0.372 lay false cameOn -1
+    So the row was written by line 1523 (the sideways row, speed 0.372 m/s over SIM.bounceMin, lay false, cameOn -1), after the head's sideways line 1273 set touched and touchedMan to Vince. Line 1264 (the post) printed 0 times in that fall; line 1249 (on him) 0 times; lines 1517 and 1520 0 times. (x, z in the marks are the thing's place when the mark ran, before the tick's end: the tick-by-tick row below has the place at the tick's end.)
+(2) ONE TICK BEFORE (world tick 48, +46), at the tick's end: the extinguisher's middle (-503.74, 930.00, 116.33) mm, underside 740.00 mm, top 1120.00 mm, v (-0.093, 0.000, -0.402) m/s; FROM HIS DRAWN HEAD'S SKIN 1.25 mm (outside it); from his post's side 88.82 mm; the head's underside 1097.30 mm, its top 1468.70 mm (so the extinguisher's top 1120.00 mm stands 22.70 mm over the head's underside: it meets the head's lower part from the side). That tick's own row: landed on felt 0.409 m/s. Two ticks before (+45): 4.80 mm; three (+44): 6.53 mm. On the row's tick (+47) at its end: 0.22 mm, v (0.080, 0.000, 0.028) m/s; after: 0.37 mm, at rest.
+(3) In the whole run of the extinguisher's 117 falls, line 1264 (his post, sideways) printed 0 times, line 1273 (his drawn head, sideways) 4 times (both in this one fall), line 1523 (row sideways) 1 time, line 1249 (on him) 2 times, line 1520's mark 2 times (both with fellOn 0.000, under the least: its row not written), line 1517 (row by cameSpeed) 76 times. The probe's own count stands as before: 117 falls; clear of him 45, of those said hit on Vince 1; on him 63, said 63.
+NOT READ: why the line of the fall, 33.9 mm clear of the head's shadow at the let-go, is carried to the head: the rows say it (hit on keys at +27, then four rows hit on rail going along the rail towards him, landed on felt at +46); the cause beyond those rows is UNKNOWN to me. No mend built, none offered.
+
+THE RUN'S OUTPUT, WHOLE:
+HEAD 92f33020b38d7869a0dc3ec5c5225d3f000c596f changes 1:  M src/scenes/table/things.ts (src/scenes/table/things.ts MARKED by /home/user/probes/throwmark.patch.py, sha256 of the marked file cb75623dc1ca5ee0f1448d2502c6edeccaf17058c7cf573a25e0856e405e68a4; the probe tests/zz_throwpart.test.ts untracked beside, sha256 5c4801295b807431bec670913f9f12c78f280286b7c946b7253aeece0ba9548b)
+THE MARKS (git diff --stat):  1 file changed, 6 insertions(+)
+--- a/src/scenes/table/things.ts
++++ b/src/scenes/table/things.ts
++        if (t.kind === "extinguisher" && m.name === "Vince") console.log(`ZZM line 1249 (comes down on him: on) tick ${tick} x ${(x * 1000).toFixed(2)} z ${(z * 1000).toFixed(2)} v (${t.v.map((c) => c.toFixed(3)).join(", ")})`);
++        if (t.kind === "extinguisher" && m.name === "Vince") console.log(`ZZM line 1264 (sideways: his post) tick ${tick} x ${(x * 1000).toFixed(2)} z ${(z * 1000).toFixed(2)} v (${t.v.map((c) => c.toFixed(3)).join(", ")})`);
++        if (t.kind === "extinguisher" && m.name === "Vince") console.log(`ZZM line 1273 (sideways: his drawn head) tick ${tick} x ${(x * 1000).toFixed(2)} z ${(z * 1000).toFixed(2)} v (${t.v.map((c) => c.toFixed(3)).join(", ")})`);
++    if (t.kind === "extinguisher" && MEN_SOLIDS[cameOn].name === "Vince") console.log(`ZZM line 1517 (row by cameSpeed) tick ${tick} x ${(x * 1000).toFixed(2)} z ${(z * 1000).toFixed(2)} v (${t.v.map((c) => c.toFixed(3)).join(", ")}) cameSpeed ${cameSpeed.toFixed(3)}`);
++    if (t.kind === "extinguisher" && MEN_SOLIDS[onMan].name === "Vince") console.log(`ZZM line 1520 (row by fellOn) tick ${tick} x ${(x * 1000).toFixed(2)} z ${(z * 1000).toFixed(2)} v (${t.v.map((c) => c.toFixed(3)).join(", ")}) fellOn ${fellOn.toFixed(3)} speed ${speed.toFixed(3)}`);
++    if (t.kind === "extinguisher" && (touchedMan ?? touched) === "Vince") console.log(`ZZM line 1523 (row sideways) tick ${tick} x ${(x * 1000).toFixed(2)} z ${(z * 1000).toFixed(2)} v (${t.v.map((c) => c.toFixed(3)).join(", ")}) speed ${speed.toFixed(3)} lay ${lay} cameOn ${cameOn}`);
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_throwpart.test.ts -t "leaning and bowed: the same"
+START 6:07:42 AM
+ZZM line 1517 (row by cameSpeed) tick 24 x -1139.00 z 0.00 v (-0.300, 0.000, 0.000) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -1069.00 z -140.00 v (-0.250, 0.000, -0.166) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -1069.00 z -70.00 v (-0.285, 0.000, -0.095) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -1069.00 z 0.00 v (-0.300, 0.000, 0.000) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -1069.00 z 70.00 v (-0.285, 0.000, 0.095) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -1069.00 z 140.00 v (-0.250, 0.000, 0.166) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -999.00 z -210.00 v (-0.166, 0.000, -0.250) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -999.00 z -140.00 v (-0.212, 0.000, -0.212) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -999.00 z -70.00 v (-0.268, 0.000, -0.134) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -999.00 z 0.00 v (-0.300, 0.000, 0.000) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -999.00 z 70.00 v (-0.268, 0.000, 0.134) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -999.00 z 140.00 v (-0.212, 0.000, 0.212) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -999.00 z 210.00 v (-0.166, 0.000, 0.250) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -929.00 z -210.00 v (-0.095, 0.000, -0.285) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -929.00 z -140.00 v (-0.134, 0.000, -0.268) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -929.00 z -70.00 v (-0.212, 0.000, -0.212) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -929.00 z 0.00 v (-0.300, 0.000, 0.000) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -929.00 z 70.00 v (-0.212, 0.000, 0.212) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -929.00 z 140.00 v (-0.134, 0.000, 0.268) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -929.00 z 210.00 v (-0.095, 0.000, 0.285) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -859.00 z -280.00 v (0.000, 0.000, -0.300) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -859.00 z -210.00 v (0.000, 0.000, -0.300) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -859.00 z -140.00 v (0.000, 0.000, -0.300) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -859.00 z -70.00 v (0.000, 0.000, -0.300) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -859.00 z 0.00 v (0.000, 0.000, 0.300) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -859.00 z 70.00 v (0.000, 0.000, 0.300) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -859.00 z 140.00 v (0.000, 0.000, 0.300) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -859.00 z 210.00 v (0.000, 0.000, 0.300) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -859.00 z 280.00 v (0.000, 0.000, 0.300) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -789.00 z -210.00 v (0.095, 0.000, -0.285) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -789.00 z -140.00 v (0.134, 0.000, -0.268) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -789.00 z -70.00 v (0.212, 0.000, -0.212) cameSpeed 3.760
+ZZM line 1273 (sideways: his drawn head) tick 26 x -782.91 z -76.22 v (0.100, -0.082, -0.266)
+ZZM line 1517 (row by cameSpeed) tick 20 x -789.00 z 0.00 v (-0.937, -2.699, 0.000) cameSpeed 3.025
+ZZM line 1517 (row by cameSpeed) tick 25 x -863.12 z 0.00 v (-0.936, 0.000, 0.000) cameSpeed 3.639
+ZZM line 1517 (row by cameSpeed) tick 24 x -789.00 z 70.00 v (0.212, 0.000, 0.212) cameSpeed 3.760
+ZZM line 1273 (sideways: his drawn head) tick 26 x -782.91 z 76.22 v (0.100, -0.082, 0.266)
+ZZM line 1517 (row by cameSpeed) tick 24 x -789.00 z 140.00 v (0.134, 0.000, 0.268) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -789.00 z 210.00 v (0.095, 0.000, 0.285) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 24 x -719.00 z -210.00 v (0.166, 0.000, -0.250) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 20 x -719.00 z -140.00 v (-0.540, -2.770, -0.645) cameSpeed 3.025
+ZZM line 1517 (row by cameSpeed) tick 25 x -761.68 z -190.99 v (-0.539, 0.000, -0.644) cameSpeed 3.684
+ZZM line 1517 (row by cameSpeed) tick 18 x -719.00 z -70.00 v (-1.214, -1.429, -0.676) cameSpeed 2.780
+ZZM line 1517 (row by cameSpeed) tick 27 x -895.74 z -168.39 v (-1.210, 0.000, -0.674) cameSpeed 3.214
+ZZM line 1517 (row by cameSpeed) tick 18 x -719.00 z 0.00 v (-1.300, -0.989, 0.000) cameSpeed 2.698
+ZZM line 1517 (row by cameSpeed) tick 29 x -951.49 z 0.00 v (-1.295, 0.000, 0.000) cameSpeed 3.074
+ZZM line 1517 (row by cameSpeed) tick 18 x -719.00 z 70.00 v (-1.214, -1.429, 0.676) cameSpeed 2.780
+ZZM line 1517 (row by cameSpeed) tick 27 x -895.74 z 168.39 v (-1.210, 0.000, 0.674) cameSpeed 3.214
+ZZM line 1517 (row by cameSpeed) tick 20 x -719.00 z 140.00 v (-0.540, -2.770, 0.645) cameSpeed 3.025
+ZZM line 1517 (row by cameSpeed) tick 25 x -761.68 z 190.99 v (-0.539, 0.000, 0.644) cameSpeed 3.684
+ZZM line 1517 (row by cameSpeed) tick 24 x -719.00 z 210.00 v (0.166, 0.000, 0.250) cameSpeed 3.760
+ZZM line 1517 (row by cameSpeed) tick 18 x -649.00 z -140.00 v (-0.624, -1.700, -1.203) cameSpeed 2.780
+ZZM line 1517 (row by cameSpeed) tick 17 x -649.00 z -70.00 v (-0.732, -0.426, -0.630) cameSpeed 2.616
+ZZM line 1517 (row by cameSpeed) tick 31 x -817.77 z -215.39 v (-0.735, 0.000, -0.633) cameSpeed 2.868
+ZZM line 1517 (row by cameSpeed) tick 17 x -649.00 z 0.00 v (-0.564, -0.128, 0.000) cameSpeed 2.616
+ZZM line 1517 (row by cameSpeed) tick 36 x -887.98 z 0.00 v (-0.816, 0.000, 0.000) cameSpeed 2.729
+ZZM line 1517 (row by cameSpeed) tick 17 x -649.00 z 70.00 v (-0.732, -0.426, 0.630) cameSpeed 2.616
+ZZM line 1517 (row by cameSpeed) tick 31 x -817.77 z 215.39 v (-0.735, 0.000, 0.633) cameSpeed 2.868
+ZZM line 1517 (row by cameSpeed) tick 18 x -649.00 z 140.00 v (-0.624, -1.700, 1.203) cameSpeed 2.780
+ZZM line 1517 (row by cameSpeed) tick 18 x -579.00 z -140.00 v (-0.208, -1.223, -1.327) cameSpeed 2.698
+ZZM line 1517 (row by cameSpeed) tick 17 x -579.00 z -70.00 v (-0.114, -0.033, -0.277) cameSpeed 2.616
+ZZM line 1517 (row by cameSpeed) tick 17 x -579.00 z 0.00 v (-0.300, -0.000, 0.000) cameSpeed 2.616
+ZZM line 1517 (row by cameSpeed) tick 51 x -885.23 z 0.00 v (-0.777, 0.000, 0.000) cameSpeed 2.765
+ZZM line 1517 (row by cameSpeed) tick 17 x -579.00 z 70.00 v (-0.114, -0.033, 0.277) cameSpeed 2.616
+ZZM line 1517 (row by cameSpeed) tick 18 x -579.00 z 140.00 v (-0.208, -1.223, 1.327) cameSpeed 2.698
+ZZM line 1517 (row by cameSpeed) tick 18 x -509.00 z -140.00 v (0.301, -1.314, -1.314) cameSpeed 2.698
+ZZM line 1517 (row by cameSpeed) tick 17 x -509.00 z -70.00 v (0.159, -0.048, -0.312) cameSpeed 2.616
+ZZM line 1517 (row by cameSpeed) tick 17 x -509.00 z 0.00 v (0.300, -0.000, 0.000) cameSpeed 2.616
+ZZM line 1517 (row by cameSpeed) tick 17 x -509.00 z 70.00 v (0.159, -0.048, 0.312) cameSpeed 2.616
+ZZM line 1517 (row by cameSpeed) tick 18 x -509.00 z 140.00 v (0.301, -1.314, 1.314) cameSpeed 2.698
+ZZM line 1517 (row by cameSpeed) tick 19 x -439.00 z -140.00 v (0.658, -2.102, -1.079) cameSpeed 2.861
+ZZM line 1517 (row by cameSpeed) tick 17 x -439.00 z -70.00 v (0.856, -0.590, -0.680) cameSpeed 2.616
+ZZM line 1517 (row by cameSpeed) tick 17 x -439.00 z 0.00 v (0.712, -0.211, 0.000) cameSpeed 2.616
+ZZM line 1517 (row by cameSpeed) tick 17 x -439.00 z 70.00 v (0.856, -0.590, 0.680) cameSpeed 2.616
+ZZM line 1517 (row by cameSpeed) tick 19 x -439.00 z 140.00 v (0.658, -2.102, 1.079) cameSpeed 2.861
+ZZM line 1273 (sideways: his drawn head) tick 49 x -504.07 z 113.88 v (0.118, 0.000, 0.042)
+ZZM line 1273 (sideways: his drawn head) tick 49 x -504.07 z 113.88 v (0.118, 0.000, 0.042)
+ZZM line 1523 (row sideways) tick 49 x -504.07 z 113.88 v (0.118, 0.000, 0.042) speed 0.372 lay false cameOn -1
+ZZX extinguisher: A FALL CLEAR OF HIM SAID HIT ON VINCE: let fall over (-439.0, 210.0) mm (ix 6, iz 3); its radius 65.0 mm, half height 190.0 mm; its line from his head's shadow 33.9 mm, from his post 184.6 mm (clear is over 5 mm of both); the table's middle is (0, 0), the felt's edge 486.6 mm from it is where it falls
+ZZX   things on the table within 200 mm of its line at the let-go: keys at (-413.5, 208.6) 25.5 mm off, top 748.0 mm; stack.You.0 at (-327.8, 288.2) 136.0 mm off, top 746.0 mm; stack.You.2 at (-326.7, 288.3) 137.0 mm off, top 752.0 mm; stack.You.4 at (-327.3, 287.4) 135.9 mm off, top 758.0 mm; stack.You.6 at (-327.3, 287.8) 136.2 mm off, top 764.0 mm; stack.You.8 at (-327.3, 287.6) 136.0 mm off, top 770.0 mm; stack.You.10 at (-327.5, 288.1) 136.2 mm off, top 776.0 mm; stack.You.12 at (-327.9, 287.2) 135.2 mm off, top 782.0 mm; stack.You.14 at (-327.9, 287.8) 135.6 mm off, top 788.0 mm; stack.Vince.1 at (-336.3, 107.0) 145.4 mm off, top 746.0 mm; stack.Vince.3 at (-337.1, 105.8) 145.8 mm off, top 752.0 mm; stack.Vince.5 at (-337.0, 107.0) 144.9 mm off, top 758.0 mm; stack.Vince.7 at (-336.6, 106.4) 145.7 mm off, top 764.0 mm; stack.Vince.9 at (-336.3, 106.4) 145.9 mm off, top 770.0 mm; stack.Vince.11 at (-336.6, 106.9) 145.4 mm off, top 776.0 mm; stack.Vince.13 at (-336.5, 106.9) 145.4 mm off, top 782.0 mm
+ZZX   what happened to it, every row: +27 hit on keys 4.58 m/s, its middle (-440.2, 938.0, 210.1) mm | +35 hit on rail 0.41 m/s, its middle (-474.8, 938.0, 204.6) mm | +38 hit on rail 0.52 m/s, its middle (-484.1, 938.0, 181.4) mm | +41 hit on rail 0.52 m/s, its middle (-492.6, 938.0, 157.0) mm | +44 hit on rail 0.52 m/s, its middle (-499.8, 936.0, 132.2) mm | +46 landed on felt 0.41 m/s, its middle (-503.7, 930.0, 116.3) mm | +47 hit on Vince 0.37 m/s, its middle (-503.4, 930.0, 114.1) mm
+ZZX   its way (every 4th tick to +60): +0 (-439.0, 1998.0, 210.0) +1 (-439.0, 1993.2, 210.0) +4 (-439.0, 1962.5, 210.0) +8 (-439.0, 1883.5, 210.0) +12 (-439.0, 1760.9, 210.0) +16 (-439.0, 1594.7, 210.0) +20 (-439.0, 1384.8, 210.0) +24 (-439.0, 1131.4, 210.0) +28 (-445.2, 938.0, 210.3) +32 (-465.2, 938.0, 211.4) +36 (-477.8, 938.0, 197.4) +40 (-489.9, 938.0, 165.2) +44 (-499.8, 936.0, 132.2) +48 (-503.0, 930.0, 114.2) +52 (-503.0, 930.0, 114.2) +56 (-503.0, 930.0, 114.2)
+ZZP   tick by tick:
+ZZP   +42 (world tick 44): middle (-495.14, 938.00, 148.76) mm, underside 748.00, top 1128.00; v (-0.148, 0.000, -0.495) m/s; from his post's side 108.10 mm (under 0: in it); from his drawn head's skin 16.87 mm (under 0: the skin in it), the head's underside 1097.30 mm, its top 1468.70 mm; data.cameTick undefined, data.on felt, data.edge keys; rows: no row
+ZZP   +43 (world tick 45): middle (-497.54, 938.00, 140.49) mm, underside 748.00, top 1128.00; v (-0.140, 0.000, -0.497) m/s; from his post's side 102.80 mm (under 0: in it); from his drawn head's skin 10.81 mm (under 0: the skin in it), the head's underside 1097.30 mm, its top 1468.70 mm; data.cameTick undefined, data.on felt, data.edge keys; rows: no row
+ZZP   +44 (world tick 46): middle (-499.81, 935.96, 132.19) mm, underside 745.96, top 1125.96; v (-0.132, -0.164, -0.499) m/s; from his post's side 97.74 mm (under 0: in it); from his drawn head's skin 6.53 mm (under 0: the skin in it), the head's underside 1097.30 mm, its top 1468.70 mm; data.cameTick undefined, data.on felt, data.edge ; rows: hit on rail 0.516 m/s
+ZZP   +45 (world tick 47): middle (-501.94, 931.19, 123.86) mm, underside 741.19, top 1121.19; v (-0.123, -0.327, -0.501) m/s; from his post's side 92.93 mm (under 0: in it); from his drawn head's skin 4.80 mm (under 0: the skin in it), the head's underside 1097.30 mm, its top 1468.70 mm; data.cameTick undefined, data.on felt, data.edge ; rows: no row
+ZZP   +46 (world tick 48): middle (-503.74, 930.00, 116.33) mm, underside 740.00, top 1120.00; v (-0.093, 0.000, -0.402) m/s; from his post's side 88.82 mm (under 0: in it); from his drawn head's skin 1.25 mm (under 0: the skin in it), the head's underside 1097.30 mm, its top 1468.70 mm; data.cameTick undefined, data.on felt, data.edge ; rows: landed on felt 0.409 m/s
+ZZP   +47 (world tick 49): middle (-503.41, 930.00, 114.12) mm, underside 740.00, top 1120.00; v (0.080, 0.000, 0.028) m/s; from his post's side 88.45 mm (under 0: in it); from his drawn head's skin 0.22 mm (under 0: the skin in it), the head's underside 1097.30 mm, its top 1468.70 mm; data.cameTick undefined, data.on felt, data.edge ; rows: hit on Vince 0.372 m/s
+ZZP   +48 (world tick 50): middle (-503.05, 930.00, 114.25) mm, underside 740.00, top 1120.00; v (0.003, 0.000, 0.001) m/s; from his post's side 88.84 mm (under 0: in it); from his drawn head's skin 0.37 mm (under 0: the skin in it), the head's underside 1097.30 mm, its top 1468.70 mm; data.cameTick undefined, data.on felt, data.edge ; rows: no row
+ZZP   +49 (world tick 51): middle (-503.05, 930.00, 114.25) mm, underside 740.00, top 1120.00; v (0.000, 0.000, 0.000) m/s; from his post's side 88.84 mm (under 0: in it); from his drawn head's skin 0.37 mm (under 0: the skin in it), the head's underside 1097.30 mm, its top 1468.70 mm; data.cameTick undefined, data.on felt, data.edge ; rows: no row
+ZZP   +50 (world tick 52): middle (-503.05, 930.00, 114.25) mm, underside 740.00, top 1120.00; v (0.000, 0.000, 0.000) m/s; from his post's side 88.84 mm (under 0: in it); from his drawn head's skin 0.37 mm (under 0: the skin in it), the head's underside 1097.30 mm, its top 1468.70 mm; data.cameTick undefined, data.on felt, data.edge ; rows: no row
+ZZX   at the end: (-503.0, 930.0, 114.2) mm, table
+ZZM line 1517 (row by cameSpeed) tick 19 x -369.00 z -70.00 v (1.127, -2.100, -0.574) cameSpeed 2.861
+ZZM line 1517 (row by cameSpeed) tick 18 x -369.00 z 0.00 v (1.381, -1.541, -0.000) cameSpeed 2.780
+ZZM line 1517 (row by cameSpeed) tick 19 x -369.00 z 70.00 v (1.127, -2.100, 0.574) cameSpeed 2.861
+ZZM line 1249 (comes down on him: on) tick 45 x -378.70 z -23.17 v (1.173, 0.029, -0.263)
+ZZM line 1520 (row by fellOn) tick 45 x -378.70 z -23.17 v (1.173, 0.000, -0.263) fellOn 0.000 speed 0.232
+ZZM line 1249 (comes down on him: on) tick 46 x -369.25 z -25.29 v (1.173, 0.000, -0.261)
+ZZM line 1520 (row by fellOn) tick 46 x -369.25 z -25.29 v (1.173, 0.000, -0.261) fellOn 0.000 speed 1.161
+ZZX extinguisher: 117 falls; clear of him 45, of those said hit on Vince 1; on him 63, said 63
+ZZX boombox: 117 falls; clear of him 35, of those said hit on Vince 0; on him 78, said 78
+ZZX camera: 117 falls; clear of him 51, of those said hit on Vince 0; on him 63, said 63
+ZZX quarters: 117 falls; clear of him 67, of those said hit on Vince 0; on him 48, said 48
+AssertionError: extinguisher: falls clear of him said hit on Vince: expected 1 to be +0 // Object.is equality
+      Tests  1 failed | 36 skipped (37)
+   Duration  16.92s (transform 2.39s, setup 0ms, import 3.03s, tests 13.65s, environment 0ms)
+END 6:08:00 AM

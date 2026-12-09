@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+# Outside the tree, never committed. Marks the lines of src/scenes/table/things.ts (on 92f33020) by which a thing
+# is said to touch a man and the three lines that write a row "hit", for ONE read; the file is put back after
+# (git checkout -- src/scenes/table/things.ts). A mark prints only for the extinguisher and Vince.
+import sys
+f = 'src/scenes/table/things.ts'
+L = open(f).read().split('\n')
+def mark(n, name, man, extra=''):
+    # n is the 1-based line; the mark goes before it, at its indent
+    line = L[n - 1]
+    ind = line[:len(line) - len(line.lstrip())]
+    return ind + f'if (t.kind === "extinguisher" && {man} === "Vince") console.log(`ZZM line {n} ({name}) tick ${{tick}} x ${{(x * 1000).toFixed(2)}} z ${{(z * 1000).toFixed(2)}} v (${{t.v.map((c) => c.toFixed(3)).join(", ")}}){extra}`);'
+want = {
+    1249: ('touchedMan = m.name;', 'comes down on him: on', 'm.name', ''),
+    1264: ('touchedMan = m.name;', 'sideways: his post', 'm.name', ''),
+    1273: ('touchedMan = m.name;', 'sideways: his drawn head', 'm.name', ''),
+    1517: ('sayImpact(things, t, "hit", q3(t.p), cameSpeed, MEN_SOLIDS[cameOn].name, tick);', 'row by cameSpeed', 'MEN_SOLIDS[cameOn].name', ' cameSpeed ${cameSpeed.toFixed(3)}'),
+    1520: ('if (fellOn > SIM.bounceMin) sayImpact(things, t, "hit", q3(t.p), hyp2(speed, fellOn), MEN_SOLIDS[onMan].name, tick);', 'row by fellOn', 'MEN_SOLIDS[onMan].name', ' fellOn ${fellOn.toFixed(3)} speed ${speed.toFixed(3)}'),
+    1523: ('sayImpact(things, t, "hit", q3(t.p), speed, touchedMan ?? touched, tick);', 'row sideways', '(touchedMan ?? touched)', ' speed ${speed.toFixed(3)} lay ${lay} cameOn ${cameOn}'),
+}
+for n, (text, *_ ) in want.items():
+    assert L[n - 1].strip() == text, (n, L[n - 1])
+for n in sorted(want, reverse=True):
+    text, name, man, extra = want[n]
+    L.insert(n - 1, mark(n, name, man, extra))
+open(f, 'w').write('\n'.join(L))
+print('marked', sorted(want))

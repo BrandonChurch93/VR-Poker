@@ -1,0 +1,10 @@
+#!/bin/bash
+# $1 = out file. ONE read: things.ts marked in the working tree, the probe run once, things.ts put back.
+cd /home/user/workspace/VR-Poker
+[ "$(git status --short | wc -l)" = 0 ] || { echo "TREE NOT CLEAN"; exit 1; }
+python3 /home/user/probes/throwmark.patch.py || { git checkout -- src/scenes/table/things.ts; exit 1; }
+cp /home/user/probes/zz_throwpart.test.ts tests/
+{ echo "HEAD $(git rev-parse HEAD) changes $(git status --short | grep -v 'tests/zz_' | wc -l): $(git status --short | grep -v 'tests/zz_' | tr '\n' ' ')(src/scenes/table/things.ts MARKED by /home/user/probes/throwmark.patch.py, sha256 of the marked file $(sha256sum src/scenes/table/things.ts | cut -c1-64); the probe tests/zz_throwpart.test.ts untracked beside, sha256 $(sha256sum tests/zz_throwpart.test.ts | cut -c1-64))"; echo "THE MARKS (git diff --stat): $(git diff --stat | tail -1)"; git diff -U0 src/scenes/table/things.ts | grep '^[+-]' | cut -c1-400; echo "COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_throwpart.test.ts -t \"leaning and bowed: the same\""; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; NO_COLOR=1 npx vitest run --project unit tests/zz_throwpart.test.ts -t "leaning and bowed: the same" 2>&1 | grep -E "^ZZX|^ZZP|^ZZM|AssertionError|Tests  |Duration"; echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"; } > $1 2>&1
+rm tests/zz_throwpart.test.ts
+git checkout -- src/scenes/table/things.ts
+echo "after: status $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')"
