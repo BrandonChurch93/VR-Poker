@@ -15,6 +15,8 @@ interface FlapMetrics {
   f103FilmMaxSpanYMm: number;
   d210WorstDiffMm: number;
   d210DropCount: number;
+  orphanLaughDropCount: number;
+  worstOrphanLaughMm: number;
 }
 
 function measureRoughUpperLipFlap(): FlapMetrics {
@@ -123,6 +125,28 @@ for rv in r_cand:
     f_d210_dy = float(f_d210[fv, 1] - f_pos[fv, 1] * 1000.0)
     d210_diffs.append(r_d210_dy - f_d210_dy)
 
+adj = {i: set() for i in range(len(r_pos))}
+for a, b, c in r_inds:
+    if r_part[a] == 0 and r_part[b] == 0 and r_part[c] == 0:
+        adj[int(a)].update([int(b), int(c)])
+        adj[int(b)].update([int(a), int(c)])
+        adj[int(c)].update([int(a), int(b)])
+
+r_ul_mm = r_targs['sal_laughUpperLip'][:, 1] * 1000.0
+r_mouth = np.where(
+    (r_part == 0)
+    & (np.abs(r_pos[:, 0] * 1000.0) <= 28.0)
+    & (r_pos[:, 1] * 1000.0 >= -82.0) & (r_pos[:, 1] * 1000.0 <= -64.0)
+    & (r_pos[:, 2] * 1000.0 >= 44.0)
+)[0]
+orphan_diffs = []
+for rv in r_mouth:
+    nbs = list(adj[int(rv)])
+    if not nbs:
+        continue
+    nb_mean = float(np.mean([r_ul_mm[n] for n in nbs]))
+    orphan_diffs.append(float(r_ul_mm[rv] - nb_mean))
+
 print(json.dumps({
     "jawOpenDropCount": sum(1 for x in jo_diffs if x < -2.0),
     "worstJawOpenDiffMm": round(min(jo_diffs), 3),
@@ -130,6 +154,8 @@ print(json.dumps({
     "f103FilmMaxSpanYMm": round(max_left_span(f_pos, f_part, f_inds, f_f103), 3),
     "d210WorstDiffMm": round(min(d210_diffs), 3),
     "d210DropCount": sum(1 for x in d210_diffs if x < -1.5),
+    "orphanLaughDropCount": sum(1 for x in orphan_diffs if x < -1.0),
+    "worstOrphanLaughMm": round(min(orphan_diffs), 3),
 }))
 `;
   const out = execFileSync("python3", ["-c", script, filmPath, roughPath], {
@@ -154,5 +180,11 @@ describe("B4329 (4) / B4367 (2): Sal rough upper-lip flap vs film", () => {
     const m = measureRoughUpperLipFlap();
     expect(m.d210DropCount, `d210WorstDiffMm=${m.d210WorstDiffMm}`).toBe(0);
     expect(m.d210WorstDiffMm).toBeGreaterThanOrEqual(-1.5);
+  });
+
+  it("rough mouth _PART == 0 vertices have 0 orphaned sal_laughUpperLip drop-spikes (< 1-ring mean - 1.0 mm)", () => {
+    const m = measureRoughUpperLipFlap();
+    expect(m.orphanLaughDropCount, `worstOrphanLaughMm=${m.worstOrphanLaughMm}`).toBe(0);
+    expect(m.worstOrphanLaughMm).toBeGreaterThanOrEqual(-1.0);
   });
 });
