@@ -1,0 +1,15 @@
+VT69 rough, the travel pose (C6.10, the curves' frame 14), face {"eyeSquintLeft": 0.2667, "eyeSquintRight": 0.2863, "mouthLeft": 0.0275, "mouthFrownLeft": 0.0353, "mouthFrownRight": 0.0353, "browDownLeft": 0.1765, "browDownR: hard points 370
+  row 5745, part 1, at x 35.86, y -108.21, z 28.16 mm (rest 35.86, -108.21, 28.16; moved 0.00 mm in this face)
+     crosses ahead at 6.73 mm: a triangle of part 0 (corners' parts [0, 0, 0]), corners' rows [5118, 5117, 5119], its middle at [39.0, -110.4, 29.7] mm
+     tilted rays: 1 and 1 crossings; the nearest soft point: row 1917 of part 0, 2.52 mm off; back along z by more than 6.73 mm leaves the straight ray no crossing
+     carried by: viseme_aa 0.00 mm [0.0, 0.0, 0.0]; viseme_TH 0.00 mm [0.0, 0.0, 0.0]; vince_toothpickBite 0.00 mm [0.0, 0.0, 0.0]; mouthLeft 0.00 mm [0.0, 0.0, 0.0]
+  counted through: 1
+VT69 film, the fit's laugh, face {"mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "eyeSquintLeft": 0.57, "eyeSquintRight": 0.57, "noseSneerLeft":: hard points 1730
+  row 22537, part 1, at x 40.23, y -97.07, z -10.30 mm (rest 40.23, -97.07, -10.30; moved 0.00 mm in this face)
+     crosses ahead at 1.64 mm: a triangle of part 5 (corners' parts [5, 5, 5]), corners' rows [24209, 24210, 24258], its middle at [46.3, -94.4, -8.8] mm
+     tilted rays: 3 and 1 crossings; the nearest soft point: row 24260 of part 5, 8.09 mm off; back along z by more than 1.64 mm leaves the straight ray no crossing
+     carried by: noseSneerRight 0.00 mm [0.0, 0.0, 0.0]; noseSneerLeft 0.00 mm [0.0, 0.0, 0.0]; mouthUpperUpRight 0.00 mm [0.0, 0.0, 0.0]; mouthUpperUpLeft 0.00 mm [0.0, 0.0, 0.0]
+  counted through: 1
+the same two points in the fit's other faces and with single shapes (is the point's own place moved, and does the soft triangle named above move):
+  rough row 5745: the triangle's corners are carried by: viseme_aa 11.73 mm (mean [-1.12, -4.66, -5.45]); vince_toothpickBite 5.27 mm (mean [1.67, 1.07, -3.49]); mouthLeft 0.50 mm (mean [0.35, 0.18, -0.25]); mouthFrownLeft 0.28 mm (mean [0.08, -0.18, -0.06]); viseme_TH 0.07 mm (mean [-0.0, -0.02, -0.04])
+  film row 22537: the triangle's corners are carried by: mouthSmileLeft 32.40 mm (mean [2.65, 14.1, -17.98]); jawOpen 20.31 mm (mean [-6.2, -8.34, -6.03]); cheekSquintLeft 1.34 mm (mean [0.58, 0.53, -0.67]); mouthUpperUpLeft 1.23 mm (mean [0.11, 1.15, -0.11]); noseSneerLeft 1.09 mm (mean [-0.16, 1.05, -0.05])
