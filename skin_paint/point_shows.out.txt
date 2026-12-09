@@ -1,0 +1,14 @@
+film laugh: point 5830 at px (521.4, 468.6); COLOR_0 [157, 52, 44]; triangles 6, that show at all 0; area that shows 0.00 px on 0 px
+film laugh: point 5529 at px (538.4, 468.1); COLOR_0 [13, 4, 4]; triangles 6, that show at all 0; area that shows 0.00 px on 0 px
+film laugh: point 5530 at px (538.2, 467.4); COLOR_0 [13, 4, 4]; triangles 6, that show at all 0; area that shows 0.00 px on 0 px
+film laugh: point 5801 at px (508.1, 469.8); COLOR_0 [13, 4, 4]; triangles 6, that show at all 0; area that shows 0.00 px on 0 px
+film laugh: point 5816 at px (507.9, 469.5); COLOR_0 [13, 4, 4]; triangles 6, that show at all 0; area that shows 0.00 px on 0 px
+film laugh: point 5831 at px (521.5, 468.0); COLOR_0 [13, 4, 4]; triangles 6, that show at all 0; area that shows 0.00 px on 0 px
+film laugh: point 27805 at px (521.2, 471.1); COLOR_0 [157, 52, 44]; triangles 4, that show at all 0; area that shows 0.00 px on 0 px
+film rest: point 5830 at px (640.9, 365.7); COLOR_0 [157, 52, 44]; triangles 6, that show at all 0; area that shows 0.00 px on 0 px
+film rest: point 5529 at px (642.7, 366.0); COLOR_0 [13, 4, 4]; triangles 6, that show at all 0; area that shows 0.00 px on 0 px
+film rest: point 5530 at px (642.7, 366.2); COLOR_0 [13, 4, 4]; triangles 6, that show at all 1; area that shows 0.03 px on 1 px, x 642..642, y 366..366
+film rest: point 5801 at px (639.5, 366.1); COLOR_0 [13, 4, 4]; triangles 6, that show at all 0; area that shows 0.00 px on 0 px
+film rest: point 5816 at px (639.4, 365.9); COLOR_0 [13, 4, 4]; triangles 6, that show at all 0; area that shows 0.00 px on 0 px
+film rest: point 5831 at px (640.9, 365.8); COLOR_0 [13, 4, 4]; triangles 6, that show at all 1; area that shows 0.03 px on 1 px, x 642..642, y 366..366
+film rest: point 27805 at px (640.8, 365.7); COLOR_0 [157, 52, 44]; triangles 4, that show at all 0; area that shows 0.00 px on 0 px
