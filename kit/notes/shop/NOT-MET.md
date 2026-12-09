@@ -2,7 +2,7 @@
 
 Kept by the shop's builder (`/root/shop_wire_builder`). NOTES, NOT FOR THE LINE: this file is on a branch of the
 shop's own so that a replaced machine does not lose it (the lead's B5162 (7)). It is offered to no one.
-Written 9:35 AM MT, Dec 9, 2026, from the builder's own running list. Each line is STATED unless it gives a command.
+Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave a time not read from it), from the builder's own running list. Each line is STATED unless it gives a command.
 
 ## Open
 
