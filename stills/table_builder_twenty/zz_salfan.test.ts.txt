@@ -1,0 +1,27 @@
+// A reading tool of table_builder_twenty's, no bar: salFanUp (src/scenes/table/cards.ts) alone, with a Sal
+// written by hand: idle from tick 0, "deal the draw" from tick 400 (a tick his body steps: 400 - 400 is a
+// whole step of 4). Printed in ticks of the way (times FAN_WAY_TICKS) for the ticks 398 to 414, beside what
+// the world's own rule gives a fan laid on tick 401 (stepFanWays: FAN_WAY_TICKS when laid, none on a tick his
+// body steps, 4/3 on the others). A second road for the second builder's first-tick numbers.
+import { it } from "vitest";
+import { FAN_WAY_TICKS, salFanUp, salLaysCardsDown } from "../src/scenes/table/cards";
+
+it("salfan", () => {
+  for (const [action, variant] of [["deal the draw", 0], ["dealer draws", 0]] as const) {
+    const sal = { action, variant, actionSince: 400, actionUntil: 800, before: { action: "idle", variant: 0, since: 0 }, befores: [{ action: "idle", variant: 0, since: 0 }] };
+    const idle = { action: "idle", variant: 0, actionSince: 0, actionUntil: 400, before: null, befores: [] };
+    const rows: string[] = [];
+    let world = FAN_WAY_TICKS;
+    let was = NaN;
+    for (let tick = 398; tick <= 414; tick++) {
+      const s = tick < 400 ? idle : sal;
+      const up = salFanUp(s, tick) * FAN_WAY_TICKS;
+      // The world: not laid before tick 401 (the table's step lays it the tick after the cut); from 402 it steps.
+      if (tick >= 402) world = (tick - 400) % 4 === 0 ? world : Math.max(0, world - 4 / 3 < 1e-9 ? 0 : world - 4 / 3);
+      const drawn = tick <= 400 ? up : Math.min(up, world);
+      rows.push(`${tick - 400 >= 0 ? "+" : ""}${tick - 400}: down ${salLaysCardsDown(s, tick) ? 1 : 0}, salFanUp ${up.toFixed(3)}${tick >= 401 ? `, the world's ${world.toFixed(3)}` : ""}, drawn ${drawn.toFixed(3)}${Number.isFinite(was) ? ` (a step of ${(was - drawn).toFixed(3)} ticks of the way)` : ""}`);
+      was = drawn;
+    }
+    console.log(`SALFAN ${action}:\n  ${rows.join("\n  ")}`);
+  }
+});
