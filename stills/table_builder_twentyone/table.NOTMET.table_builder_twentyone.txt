@@ -87,3 +87,30 @@ CHECKED means the first builder has said so; where it is not written the number 
    brown smear on the felt inside the ring in the pile cut (137 to 168 px at x 129..158, y 149..158 of the cut) and a like one above the
    ring in all cuts, what they are UNKNOWN. In order behind (B5208 (5), (6)): two prints, no build (the smears by parts; a bundle's face
    and the lamp's shade); then ONE third laying with its bars as a words-only commit first and a forecast print of the rows it would turn.
+
+5. THE FIRST TICK OF THE FAN'S WAY (added 12:30:30 PM MT, Dec 9). The trial 59f93420a630b12ed49fa01f6cb5400b835b74f6 (on
+   twentyone/local-firsttick, unnamed, not offered) is CLOSED AS NO MEND BY NAME by the lead's B5261 (1), with both readers of sheet m449
+   (5b3bb601; x1 and ka7; their words, STATED by them, read by my key): x1 takes the trial's row as the more even and says neither row is
+   even; ka7 cannot tell; both measure the cards' far step moved one tick on (LINE 43.8 to 44.8 px on the tick the hand steps; TRIAL
+   40.5 to 40.8 px with the hand standing). tests/table.loosesteps and tests/table.fansteps STAY RED BY NAME.
+   In order behind the pot (B5261 (2)): a fourth form, the row's own 50 mm a tick held on every tick from the cut to the fan's rest:
+   bars as words first, pushed before any build; ONE trial; then a strip under B5209's rule.
+   FOUND BY BOTH READERS ON BOTH ROWS ALIKE AT TICK 31057, SO ON THE LINE (B5261 (3)); NOT MET by number, no build asked:
+   a. card px where the tip of Sal's second finger is: 202 px at x 50..76, y 72..98 of the cell (x1, MEASURED by him); 159 px in row 1
+      and 192 px in row 2 (ka7, MEASURED by him); in row 1 cells 2 and 3 the same in small, 27 px (x1).
+   b. a pale strip with a flat end standing free in the front card's dark back: 61 px at (121,84)-(127,94) in cell 4 of both rows and
+      95 px at (126,81)-(132,96) in row 1 cells 2 and 3 (ka7); "cut-off rim piece" in the same cells (x1).
+   WHOSE FILE (STATED from reading, mine): the table's. In that hand (Sal's left, dealing the draw) the fan's frame is salFanHoldAt in
+   src/scenes/table/cards.ts (line 848) from his left hold's point, called at src/scenes/table/draw.ts line 1888, and at tick 31057 the
+   cards are on their way to the row by fanWayPose of cards.ts. Not the holds' file (src/scenes/men/holds.ts gives the frame for
+   Vince and Donnie only). The hold's point and the fingers' pose are Sal's own. Which of the two makes the card lie over the
+   finger's tip is UNKNOWN: nothing is measured in the world yet.
+
+6. THE POT'S THIRD LAYING (B5208 (6)), FORECAST NOT MET BEFORE IT IS BUILT. Bars as words: twentyone/local-pot-third
+   54936e8693f45fd04fab177c46c32e17cff1f119 (one file of words, unnamed, not offered). MEASURED by me on ab14c7dc, 0 changes, NOT CHECKED
+   (b5208.6.forecast.print.txt): the nights' fullest pots are 34 stacks (seed 2, hand 2, tick 15661) and 36 (seed 1987, hand 11, tick
+   62750), every piece a stack. On the line there: 12 deep by height (15 and 16 over one point), 27 and 32 pieces over 0.35 out of sight,
+   widest turn 89.7 degrees, the box 2.44 by 2.08, 27 and 26 pairs in one another, a stack at rest lifted 21 and 64 times.
+   By area (0.65 x N x 84.42 cm2 inside a box of 791.9 cm2) "at most two deep", "no piece over 0.35 out of sight" and "the box 1.6 to 2.1"
+   cannot hold together above 14 pieces for any laying of stacks alone. NOT MET BY NAME AT THE NIGHT'S FULLEST, BY ARITHMETIC: bar 1
+   (at most two deep) and bar 2 (no piece over 0.35 out of sight). No bar is moved.

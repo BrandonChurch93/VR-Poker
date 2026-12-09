@@ -1,0 +1,113 @@
+B5208 (6), THE FORECAST PRINT OF A THIRD LAYING OF THE POT, BEFORE ANY ROW IS TOUCHED AND BEFORE ANYTHING IS BUILT
+by /root/table_builder_twentyone (the table's second builder). Words and one probe; no build, no draw, no picture.
+Every number here is MINE and NOT CHECKED by the first builder unless a line says whose it is. Headset: UNKNOWN (every ms and s).
+
+0. WHAT WAS RUN (whole lines)
+   checkout: /home/user/workspace/VR-Poker detached at ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1, 0 changes
+             (its table code is the line 26d2d379's; the probe untracked beside it and taken out again: after, changes 0, zz 0).
+   /tmp/potthird.sh /tmp/potthird.out        (copy beside this print: potthird.sh.txt)
+     = cp /home/user/probes/zz_potthird.test.ts tests/zz_potthird.test.ts
+       NO_COLOR=1 npx vitest run --project unit tests/zz_potthird.test.ts
+       rm -f tests/zz_potthird.test.ts
+   probe: zz_potthird.test.ts.txt beside this print, sha256 the PROBE line of the raw print names.
+   raw print: b5208.6.line-against-bars.ab14c7dc.txt beside this print: START 12:21:06 PM, END 12:21:58 PM, EXIT 0, 2 passed,
+              51.27 s by vitest's own count.
+   What the probe does: the WORLD alone (nothing drawn), night.first played to its end by the made-up player on seeds 2 and 1987,
+   the sound's list read first as the page reads it. For each hand the LAST tick on which the most pieces lie in the pot, all at
+   rest (the hand's fullest); at that tick, from straight above, the six readings of 1. The roads of bars 5 and 6 are those of
+   rows (6) and (4) of the first builder's tests/table.potlay (c73fa9d3), moved word for word.
+
+1. THE SIX BARS (the lead's B5208 (6), his words) AND HOW I READ EACH (the reading is mine; say if a bar is read wrongly)
+   "at the pot's fullest in whole nights of seeds 2 and 1987": the hand of the night with the most pieces in the pot, at its fullest.
+   bar 1 "at most two deep": over no point of the felt more than two pieces (a grid of 2 mm over the heap's box), and by height
+         the highest underside not over one thickness (6 mm) above the lowest.
+   bar 2 "no piece over 0.35 out of sight": for each piece the share of its own outline (67 x 32 points of 2 mm) that lies under
+         a piece whose middle is higher by over 0.05 mm; the largest share at most 0.35.
+   bar 3 "turns mixed with the widest between 60 and 90 degrees": the widest angle between two pieces' long edges (0 to 90).
+   bar 4 "the box 1.6 to 2.1 broad": the box about all the outlines along the room's x and z, its broader side over one long edge
+         of a stack (134 mm): 214.4 to 281.4 mm.
+   bar 5 "0 pairs of stacks in one another by the road that reads 23 to 27 on the line": row (6)'s road (outlines over one another
+         in plan by over 0.05 mm AND in height by over 0.05 mm).
+   bar 6 "no stack at rest lifted in a tick": row (4)'s road, over the whole night: a pot stack at rest changes its place in a tick.
+
+2. THE LINE AGAINST THE BARS (MEASURED, the raw print's lines 10 to 55)
+                              seed 2                        seed 1987                      bar          on the line
+   ticks, hands with a pot    71,492 ticks, 12 hands        122,309 ticks, 23 hands
+   the night's fullest        hand 2, tick 15661            hand 11, tick 62750
+   pieces (all are stacks)    34                            36
+   bar 1 deep                 12 by height, 15 by cover     12 by height, 16 by cover      at most 2    RED
+   bar 2 out of sight         1.000 at most, 27 over 0.35   1.000 at most, 32 over 0.35    0 over 0.35  RED
+   bar 3 widest turn          89.7 degrees                  89.7 degrees                   60 to 90     inside the bar as it lies
+   bar 4 box, x by z          2.44 by 2.08                  2.44 by 2.08                   1.6 to 2.1   RED (2.44)
+   bar 5 pairs sharing space  27                            26                             0            RED
+   bar 6 lifted at rest       21 times, 21 upward           64 times, 64 upward            0            RED
+   The hands' fullest counts, sorted: seed 2: 4, 11, 11, 12, 14, 14, 15, 17, 20, 22, 26, 34;
+   seed 1987: 5, 5, 8, 10, 10, 10, 11, 12, 13, 13, 13, 16, 16, 19, 19, 20, 20, 20, 21, 24, 33, 34, 36.
+   Hands with 14 or more pieces at their fullest: 8 of 12 and 12 of 23. With 10 or fewer: 1 of 12 and 6 of 23. With 4: 1 of 35.
+   No roll and no bill lay in the pot at any hand's fullest: every piece is a stack of 134 x 6 x 63 mm.
+   The four antes alone (seed 2, hand 1, tick 8548): deep 4 by height and by cover, out of sight 0.911 at most (3 over 0.35),
+   widest turn 85.6 degrees, box 1.22 by 1.41, 0 pairs sharing space.
+
+3. THE SUM THAT RULES THE TRIAL BEFORE IT IS BUILT (plain sums of mine, no run; NOT CHECKED)
+   A stack seen from above is 134 x 63 mm = 84.42 cm2. If no piece is over 0.35 out of sight, N pieces show at least
+   0.65 x N x 84.42 cm2 of themselves, and what shows lies inside the box.
+     a box 2.1 long edges square (281.4 mm) is 791.9 cm2:      N at most 791.9 / 54.87 = 14.4, so 14 pieces
+     the ring's own disc (LINE.radius 160 mm) is 804.2 cm2:    N at most 14.6, so 14 pieces
+   A nearer sum with "at most two deep": the upper pieces lie on the lower ones, so the upper layer covers at most 0.35 of the
+   lower layer's area; with the lower layer shut in the box (at most 9 by area, 8 laid side by side as 2 by 4) the upper layer is
+   at most 3 lying wholly on it, or about 4 to 5 lying half over gaps: 10 to 12 pieces at the very most, fewer with mixed turns.
+   WHAT THE BEST LAYING IS, piece by piece, is UNKNOWN: none is built or reckoned yet.
+   THE NIGHTS' FULLEST POTS ARE 34 AND 36 STACKS. So bars 1, 2 and 4 cannot hold together at the night's fullest for ANY laying
+   of stacks alone: with the box held, 34 pieces over 791.9 cm2 are 2,870 cm2 of stacks, 3.6 deep on the average, and at least
+   20 of the 34 lie more than 0.35 out of sight. This is arithmetic, not a build: a third laying is forecast NOT MET on bars 1
+   and 2 (or on 4, if it spreads instead) at the fullest of both nights, and could meet all six at the fullest of at most
+   7 of the 35 hands (those with 10 pieces or fewer).
+   WHAT WOULD MAKE THE COUNT SMALL (STATED from reading, not built, not proposed as done): config/showcase.json gives stackValue 10
+   and rollValue 50, a roll is five stacks; the kind "roll" is in src/scenes/table/kinds.ts (line 43) and money.ts breaks a roll
+   into stacks (breakRoll, line 133) but never makes one of five stacks in the pot. 36 stacks' worth would be 7 rolls and 1 stack,
+   8 pieces. The lead's B5208 says "No roll is built in this pass", so that is not in this trial.
+
+4. WHICH ROWS OF THE GROUP A THIRD LAYING WOULD TURN (a forecast; nothing is run with a laying, no row is touched)
+   The group: NO_COLOR=1 npx vitest run --project unit --project nights tests/table.   On the line 26d2d379 (my print
+   b4973.d.group.line.26d2d379.txt, MEASURED earlier by me): 82 files, 1 failed, 1037 passed, 1 expected fail, 686.36 s.
+   The one red on the line, not the pot's: tests/table.throwman, "on the night's own tick, with his head as the world says it ..."
+   (line 1040), Donnie's head.
+   What the second laying turned is the nearest forecast there is (STATED: the first builder's prints, read by me on
+   stills/table_builder_twenty 46f998c4, b5137.group.5d4c6689.txt (16 failed, 771.29 s) and b5137.group.3172ea94.txt (13 failed,
+   729.95 s); not run by me):
+   a. tests/table.serve.places, 10 rows, "<item>: the list in the file is the list its maker makes now" for ball, beer,
+      bottle_rocket, darts, dice, glass, hairspray, lighter, quarters, tonic (line 45). FORECAST: TURN, all ten or fewer.
+      Why (STATED from reading src/scenes/table/serve-list.ts and setup.ts line 69): the lists are searched on the table as it is
+      set, whose antes lie at potPlace(0..3); a place of an ante moved moves the search's answers. They come back only by making
+      serve-places.json again, which B5254 (1) keeps for the darts' trial alone: so they would stand red BY NAME with the trial.
+   b. tests/table.potfree, "no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house
+      card: the heap's first 60 places asked for a stack" (line 97; red at line 113 with the second laying on both commits).
+      FORECAST: TURN if none of the laying's first 60 places lies over a card (the row then says it reads nothing).
+      And "with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of
+      the two low cards that no piece before it took" (line 76): HOLDS only if the laying stays one list potPlace(n) walked in
+      order; a laying that chooses by what lies there already TURNS it.
+   c. tests/table.steady-alloc, 2 rows: "night.first of seed 2, the warm pass's calls made again after the set-up: lack makes no
+      list ... and makes under 0.28 MB in its own frame" (0.869 MB on 5d4c6689, line 1072; not red on 3172ea94) and "... in a
+      process of its own: the engine makes lack fast and throws that fast code away 0 times" (line 1209; red on both).
+      FORECAST: UNKNOWN until run; a laying that is a fixed list with no search at the laying is the one that could hold them.
+   d. tests/table.layout, 2 rows: "keeps the ranking card at (0, 0.161) turned 90 degrees, 5.0 mm or more from every thing at
+      rest (B1235 1; B1899 2)" (line 203) and "measures a laid card as it lies: cases that must fail, and the one the old
+      arithmetic passed wrongly" (line 217). Red on 5d4c6689 (the fourth ante 5.4 mm from the card), not red on 3172ea94.
+      FORECAST: TURN unless every ante of the set table lies 6.0 mm or more from the card's near edge at z 108.5 mm; the trial
+      would be laid to hold them.
+   e. tests/table.cards line 388 and tests/table.dynamics line 525 (a pot stack's middle inside LINE.potDiscRadius, 125 mm):
+      FORECAST: HOLD if the laying keeps every middle inside 125 mm; the box of bar 4 alone does not say so (a middle at a
+      corner of a 2.1 box could lie 154 mm out), so the laying has to hold it of itself.
+   f. Outside the group, not mine: tests/hands.betpile-men, 1 row red with the second laying (STATED, the first builder's commit
+      message of 3172ea94). FORECAST: TURN; it is the hands' file and I do not touch it.
+   g. The first builder's tests/table.potlay (rows (1) to (6), 18 tests) is not on my line ab14c7dc; whether a third laying
+      holds its rows is UNKNOWN until both stand on one tree.
+   h. The six bars themselves, as rows written before the trial, seen on the line first: by 2. above five would be red on the
+      line and bar 3 would not (89.7 degrees lies inside 60 to 90): a bar the line meets as it stands. With the trial, by 3.,
+      bars 1 and 2 stay red at the night's fullest.
+   Files of the group that name the pot's code and that I forecast UNTURNED, by reading only (UNKNOWN until run): answertaken,
+   dealfrom, freeplace, namedplace, slideback, physics, tier-and-engine, grabbed, fanrow, dealjoin, handsteps.
+
+5. NOT IN THIS PRINT
+   No laying is built or reckoned. No row is written, run, or touched. The group is not run. No picture. The sums of 3. are not
+   measured on a made heap. What the readers would take of a heap 4 deep in mixed turns against the line's is UNKNOWN.

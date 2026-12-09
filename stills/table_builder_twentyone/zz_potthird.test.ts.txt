@@ -1,0 +1,168 @@
+// zz_potthird: THE LINE'S POT READ AGAINST THE SIX BARS OF A THIRD LAYING (the lead's B5208 (6)), before any word of a bar is
+// committed and before any row is touched. A probe: untracked, never committed, taken out again. Nothing is asserted but that
+// the nights were played. The WORLD alone (no drawing): night.first played to its end by the made-up player on seeds 2 and 1987,
+// the sound's list read first as the page reads it (as tests/table.potlay of c73fa9d3 does; its roads are moved here word for
+// word where a bar names them: overlap, share, inPot, atRest).
+// For every hand: the tick at which the most pieces lie in the pot, all of them at rest (the hand's fullest)
+// (THE LAST such tick: the line lifts a stack at rest when a later one is laid under it, so the first is not the heap as it lies),
+// and at that tick, seen from straight above:
+//   n           the pieces, by kind
+//   deep        by height: the highest underside over the lowest, in thicknesses, plus one; by cover: the most pieces over one
+//               point of the felt (a grid of 2 mm over the heap's box)
+//   out of sight for each piece the share of its own outline (a grid of 2 mm in its own frame, 67 x 32 points, the points' middles)
+//               that lies under a piece whose middle is higher by over 0.05 mm; the largest share and how many are over 0.35
+//   turns       the widest angle between two pieces' long edges (0 to 90 degrees)
+//   box         the box about all the outlines along the room's x and z, each over one long edge (134 mm)
+//   sharing     the pairs that share space by the road of row (6) of tests/table.potlay (27, 26 on the line)
+// Over the night: how often a pot stack at rest changed its place in a tick (row (4)'s road).
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { Thing, World } from "../src/core/world";
+import { kindOf, yawOf } from "../src/scenes/table/kinds";
+import { readTheList } from "../src/sound/testing/listread";
+
+const SEEDS = (process.env.ZZ_SEEDS ?? "2,1987").split(",").map(Number);
+const FLOOR_M = 0.00005;
+const SIZE = kindOf("stack").size;
+const HL = SIZE[0] / 2;
+const HT = SIZE[1] / 2;
+const HW = SIZE[2] / 2;
+type At = { id: string; x: number; y: number; z: number; yaw: number };
+const overlap = (a: At, b: At): number => {
+  const ac = Math.cos(a.yaw);
+  const as = Math.sin(a.yaw);
+  const bc = Math.cos(b.yaw);
+  const bs = Math.sin(b.yaw);
+  const dx = b.x - a.x;
+  const dz = b.z - a.z;
+  const c = Math.abs(ac * bc + as * bs);
+  const s = Math.abs(ac * bs - as * bc);
+  const along = HL * c + HW * s;
+  const across = HL * s + HW * c;
+  return Math.min(HL + along - Math.abs(dx * ac - dz * as), HW + across - Math.abs(dx * as + dz * ac), HL + along - Math.abs(dx * bc - dz * bs), HW + across - Math.abs(dx * bs + dz * bc));
+};
+const share = (a: At, b: At): boolean => overlap(a, b) > FLOOR_M && 2 * HT - Math.abs(a.y - b.y) > FLOOR_M;
+const atOf = (t: Thing): At => ({ id: t.id, x: t.p[0], y: t.p[1], z: t.p[2], yaw: yawOf(t.q) });
+const inPot = (t: Thing): boolean => (t.kind === "stack" || t.kind === "roll" || t.kind === "bill") && !!t.data && t.data.spot === "pot";
+const atRest = (t: Thing): boolean => t.data.path !== true && t.where === "table" && t.heldBy === null;
+/** Is the room's point (x, z) inside the outline of a lying stack (its long edge along its own x, turned by yaw about +y)? */
+const holds = (a: At, x: number, z: number): boolean => {
+  const c = Math.cos(a.yaw);
+  const s = Math.sin(a.yaw);
+  const dx = x - a.x;
+  const dz = z - a.z;
+  return Math.abs(dx * c - dz * s) <= HL && Math.abs(dx * s + dz * c) <= HW;
+};
+const corners = (a: At): [number, number][] => {
+  const c = Math.cos(a.yaw);
+  const s = Math.sin(a.yaw);
+  return [[-HL, -HW], [HL, -HW], [HL, HW], [-HL, HW]].map(([u, v]) => [a.x + u! * c + v! * s, a.z - u! * s + v! * c]);
+};
+type Snap = { tick: number; all: At[]; kinds: Record<string, number> };
+const readSnap = (sn: Snap) => {
+  const all = sn.all;
+  const low = Math.min(...all.map((a) => a.y));
+  const deepHigh = Math.round((Math.max(...all.map((a) => a.y)) - low) / (2 * HT)) + 1;
+  const cs = all.flatMap(corners);
+  const x0 = Math.min(...cs.map((c) => c[0]));
+  const x1 = Math.max(...cs.map((c) => c[0]));
+  const z0 = Math.min(...cs.map((c) => c[1]));
+  const z1 = Math.max(...cs.map((c) => c[1]));
+  let deepCover = 0;
+  for (let x = x0 + 0.001; x < x1; x += 0.002) for (let z = z0 + 0.001; z < z1; z += 0.002) {
+    let n = 0;
+    for (const a of all) if (holds(a, x, z)) n += 1;
+    if (n > deepCover) deepCover = n;
+  }
+  const hidden: number[] = [];
+  for (const a of all) {
+    const c = Math.cos(a.yaw);
+    const s = Math.sin(a.yaw);
+    const over = all.filter((b) => b !== a && b.y - a.y > FLOOR_M && overlap(a, b) > 0);
+    let under = 0;
+    let of = 0;
+    for (let u = -HL + 0.001; u < HL; u += 0.002) for (let v = -HW + 0.001; v < HW; v += 0.002) {
+      of += 1;
+      const x = a.x + u * c + v * s;
+      const z = a.z - u * s + v * c;
+      if (over.some((b) => holds(b, x, z))) under += 1;
+    }
+    hidden.push(under / of);
+  }
+  let widest = 0;
+  for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+    let d = Math.abs((((all[i]!.yaw - all[j]!.yaw) * 180) / Math.PI) % 180);
+    if (d > 90) d = 180 - d;
+    if (d > widest) widest = d;
+  }
+  let pairs = 0;
+  for (let a = 0; a < all.length; a++) for (let b = a + 1; b < all.length; b++) if (share(all[a]!, all[b]!)) pairs += 1;
+  return { n: all.length, deepHigh, deepCover, hiddenMost: Math.max(...hidden), hiddenOver: hidden.filter((h) => h > 0.35).length, widest, boxX: (x1 - x0) / (2 * HL), boxZ: (z1 - z0) / (2 * HL), pairs };
+};
+
+describe("zz_potthird", () => {
+  for (const seed of SEEDS) {
+    it(`seed ${seed}: the line's pot against the six bars`, async () => {
+      await readTheList();
+      const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const world: World = n.engine.world;
+      const say = (s: string) => console.info(`POTTHIRD seed ${seed}: ${s}`);
+      let ticks = 0;
+      let hand = 0;
+      let best: Snap | null = null;
+      let night: { hand: number; snap: Snap } | null = null;
+      const lay = new Map<string, At>();
+      let lifted = 0;
+      let liftedUp = 0;
+      const counts: number[] = [];
+      const rows: string[] = [];
+      const close = () => {
+        if (!best) return;
+        hand += 1;
+        const r = readSnap(best);
+        counts.push(r.n);
+        rows.push(`hand ${hand}, its fullest at tick ${best.tick}: ${r.n} pieces (${Object.entries(best.kinds).map(([k, v]) => `${v} ${k}`).join(", ")}); deep ${r.deepHigh} by height, ${r.deepCover} by cover; out of sight at most ${r.hiddenMost.toFixed(3)}, ${r.hiddenOver} pieces over 0.35; widest turn ${r.widest.toFixed(1)} degrees; box ${r.boxX.toFixed(2)} along x, ${r.boxZ.toFixed(2)} along z; ${r.pairs} pairs sharing space`);
+        if (!night || r.n > night.snap.all.length) night = { hand, snap: best };
+        best = null;
+      };
+      for (let i = 0; i < 400000 && !world.game.over; i++) {
+        n.engine.step(1);
+        ticks += 1;
+        const pot = (world.things.list as Thing[]).filter(inPot);
+        if (pot.length === 0) {
+          close();
+          lay.clear();
+          continue;
+        }
+        for (const t of pot) {
+          if (!atRest(t) || t.kind !== "stack") {
+            lay.delete(t.id);
+            continue;
+          }
+          const was = lay.get(t.id);
+          const now = atOf(t);
+          if (was && Math.hypot(now.x - was.x, now.y - was.y, now.z - was.z) > 1e-9) {
+            lifted += 1;
+            if (now.y - was.y > 1e-9) liftedUp += 1;
+          }
+          lay.set(t.id, now);
+        }
+        const lying = pot.filter(atRest);
+        if (lying.length === pot.length && lying.length >= (best ? best.all.length : 1)) {
+          const kinds: Record<string, number> = {};
+          for (const t of lying) kinds[t.kind] = (kinds[t.kind] ?? 0) + 1;
+          best = { tick: world.tick, all: lying.map(atOf), kinds };
+        }
+      }
+      close();
+      expect(ticks).toBeGreaterThan(1000);
+      say(`night.first to its end, ${ticks} ticks, ${hand} hands with a pot; stack size ${(SIZE[0] * 1000).toFixed(0)} x ${(SIZE[1] * 1000).toFixed(0)} x ${(SIZE[2] * 1000).toFixed(0)} mm`);
+      for (const r of rows) say(r);
+      const sorted = [...counts].sort((a, b) => a - b);
+      say(`the hands' fullest counts, sorted: ${sorted.join(", ")}`);
+      say(`hands whose fullest is 4 pieces or fewer: ${counts.filter((c) => c <= 4).length}; 5 to 8: ${counts.filter((c) => c > 4 && c <= 8).length}; 9 to 13: ${counts.filter((c) => c > 8 && c <= 13).length}; 14 or more: ${counts.filter((c) => c >= 14).length}; of ${counts.length}`);
+      if (night) say(`THE NIGHT'S FULLEST is hand ${(night as { hand: number }).hand}'s (the line above)`);
+      say(`over the night a pot stack at rest changed its place in a tick ${lifted} times, ${liftedUp} of them upward`);
+    }, 600000);
+  }
+});

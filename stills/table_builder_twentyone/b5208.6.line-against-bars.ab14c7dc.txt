@@ -1,0 +1,70 @@
+HEAD ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 changes 0 (the probe tests/zz_potthird.test.ts untracked beside)
+PROBE /home/user/probes/zz_potthird.test.ts sha256 43c590836cc2917628a29ef5c59def2faa8032c3e46cb7430407f63c6efddc59
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_potthird.test.ts   (by /tmp/potthird.sh /tmp/potthird.out)
+START 12:21:06 PM free 3344 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_potthird.test.ts > zz_potthird > seed 2: the line's pot against the six bars
+POTTHIRD seed 2: night.first to its end, 71492 ticks, 12 hands with a pot; stack size 134 x 6 x 63 mm
+POTTHIRD seed 2: hand 1, its fullest at tick 8548: 4 pieces (4 stack); deep 4 by height, 4 by cover; out of sight at most 0.911, 3 pieces over 0.35; widest turn 85.6 degrees; box 1.22 along x, 1.41 along z; 0 pairs sharing space
+POTTHIRD seed 2: hand 2, its fullest at tick 15661: 34 pieces (34 stack); deep 12 by height, 15 by cover; out of sight at most 1.000, 27 pieces over 0.35; widest turn 89.7 degrees; box 2.44 along x, 2.08 along z; 27 pairs sharing space
+POTTHIRD seed 2: hand 3, its fullest at tick 22653: 14 pieces (14 stack); deep 7 by height, 10 by cover; out of sight at most 1.000, 10 pieces over 0.35; widest turn 89.7 degrees; box 1.86 along x, 1.62 along z; 9 pairs sharing space
+POTTHIRD seed 2: hand 4, its fullest at tick 28736: 11 pieces (11 stack); deep 7 by height, 9 by cover; out of sight at most 1.000, 9 pieces over 0.35; widest turn 89.7 degrees; box 1.76 along x, 1.56 along z; 4 pairs sharing space
+POTTHIRD seed 2: hand 5, its fullest at tick 33632: 20 pieces (20 stack); deep 9 by height, 11 by cover; out of sight at most 1.000, 16 pieces over 0.35; widest turn 89.7 degrees; box 2.16 along x, 1.80 along z; 16 pairs sharing space
+POTTHIRD seed 2: hand 6, its fullest at tick 39446: 17 pieces (17 stack); deep 8 by height, 10 by cover; out of sight at most 1.000, 14 pieces over 0.35; widest turn 89.7 degrees; box 2.00 along x, 1.80 along z; 11 pairs sharing space
+POTTHIRD seed 2: hand 7, its fullest at tick 43848: 14 pieces (14 stack); deep 8 by height, 10 by cover; out of sight at most 1.000, 11 pieces over 0.35; widest turn 89.7 degrees; box 1.86 along x, 1.62 along z; 7 pairs sharing space
+POTTHIRD seed 2: hand 8, its fullest at tick 48545: 15 pieces (15 stack); deep 7 by height, 10 by cover; out of sight at most 1.000, 12 pieces over 0.35; widest turn 89.7 degrees; box 1.86 along x, 1.80 along z; 10 pairs sharing space
+POTTHIRD seed 2: hand 9, its fullest at tick 52447: 11 pieces (11 stack); deep 6 by height, 9 by cover; out of sight at most 1.000, 9 pieces over 0.35; widest turn 89.7 degrees; box 1.76 along x, 1.56 along z; 5 pairs sharing space
+POTTHIRD seed 2: hand 10, its fullest at tick 57687: 22 pieces (22 stack); deep 9 by height, 12 by cover; out of sight at most 1.000, 18 pieces over 0.35; widest turn 89.7 degrees; box 2.16 along x, 1.93 along z; 17 pairs sharing space
+POTTHIRD seed 2: hand 11, its fullest at tick 62095: 12 pieces (12 stack); deep 7 by height, 10 by cover; out of sight at most 1.000, 9 pieces over 0.35; widest turn 89.7 degrees; box 1.76 along x, 1.62 along z; 6 pairs sharing space
+POTTHIRD seed 2: hand 12, its fullest at tick 69812: 26 pieces (26 stack); deep 11 by height, 14 by cover; out of sight at most 1.000, 20 pieces over 0.35; widest turn 89.7 degrees; box 2.42 along x, 2.03 along z; 15 pairs sharing space
+POTTHIRD seed 2: the hands' fullest counts, sorted: 4, 11, 11, 12, 14, 14, 15, 17, 20, 22, 26, 34
+POTTHIRD seed 2: hands whose fullest is 4 pieces or fewer: 1; 5 to 8: 0; 9 to 13: 3; 14 or more: 8; of 12
+POTTHIRD seed 2: THE NIGHT'S FULLEST is hand 2's (the line above)
+POTTHIRD seed 2: over the night a pot stack at rest changed its place in a tick 21 times, 21 of them upward
+
+stdout | tests/zz_potthird.test.ts > zz_potthird > seed 1987: the line's pot against the six bars
+POTTHIRD seed 1987: night.first to its end, 122309 ticks, 23 hands with a pot; stack size 134 x 6 x 63 mm
+POTTHIRD seed 1987: hand 1, its fullest at tick 8369: 12 pieces (12 stack); deep 7 by height, 10 by cover; out of sight at most 1.000, 9 pieces over 0.35; widest turn 89.7 degrees; box 1.76 along x, 1.62 along z; 6 pairs sharing space
+POTTHIRD seed 1987: hand 2, its fullest at tick 12733: 10 pieces (10 stack); deep 7 by height, 8 by cover; out of sight at most 1.000, 7 pieces over 0.35; widest turn 88.9 degrees; box 1.69 along x, 1.56 along z; 4 pairs sharing space
+POTTHIRD seed 1987: hand 3, its fullest at tick 19960: 33 pieces (33 stack); deep 13 by height, 15 by cover; out of sight at most 1.000, 30 pieces over 0.35; widest turn 89.7 degrees; box 2.44 along x, 2.07 along z; 19 pairs sharing space
+POTTHIRD seed 1987: hand 4, its fullest at tick 25057: 13 pieces (13 stack); deep 6 by height, 10 by cover; out of sight at most 1.000, 9 pieces over 0.35; widest turn 89.7 degrees; box 1.76 along x, 1.62 along z; 9 pairs sharing space
+POTTHIRD seed 1987: hand 5, its fullest at tick 30350: 13 pieces (13 stack); deep 6 by height, 10 by cover; out of sight at most 1.000, 9 pieces over 0.35; widest turn 89.7 degrees; box 1.76 along x, 1.62 along z; 9 pairs sharing space
+POTTHIRD seed 1987: hand 6, its fullest at tick 32878: 5 pieces (5 stack); deep 5 by height, 5 by cover; out of sight at most 0.954, 4 pieces over 0.35; widest turn 85.6 degrees; box 1.22 along x, 1.41 along z; 0 pairs sharing space
+POTTHIRD seed 1987: hand 7, its fullest at tick 40540: 34 pieces (34 stack); deep 12 by height, 15 by cover; out of sight at most 1.000, 27 pieces over 0.35; widest turn 89.7 degrees; box 2.44 along x, 2.08 along z; 27 pairs sharing space
+POTTHIRD seed 1987: hand 8, its fullest at tick 44084: 8 pieces (8 stack); deep 6 by height, 7 by cover; out of sight at most 1.000, 6 pieces over 0.35; widest turn 88.5 degrees; box 1.56 along x, 1.56 along z; 2 pairs sharing space
+POTTHIRD seed 1987: hand 9, its fullest at tick 51583: 24 pieces (24 stack); deep 11 by height, 13 by cover; out of sight at most 1.000, 20 pieces over 0.35; widest turn 89.7 degrees; box 2.34 along x, 1.97 along z; 15 pairs sharing space
+POTTHIRD seed 1987: hand 10, its fullest at tick 57140: 20 pieces (20 stack); deep 9 by height, 11 by cover; out of sight at most 1.000, 17 pieces over 0.35; widest turn 89.7 degrees; box 2.16 along x, 1.80 along z; 14 pairs sharing space
+POTTHIRD seed 1987: hand 11, its fullest at tick 62750: 36 pieces (36 stack); deep 12 by height, 16 by cover; out of sight at most 1.000, 32 pieces over 0.35; widest turn 89.7 degrees; box 2.44 along x, 2.08 along z; 26 pairs sharing space
+POTTHIRD seed 1987: hand 12, its fullest at tick 67983: 20 pieces (20 stack); deep 9 by height, 11 by cover; out of sight at most 1.000, 17 pieces over 0.35; widest turn 89.7 degrees; box 2.16 along x, 1.80 along z; 14 pairs sharing space
+POTTHIRD seed 1987: hand 13, its fullest at tick 73248: 19 pieces (19 stack); deep 10 by height, 11 by cover; out of sight at most 1.000, 15 pieces over 0.35; widest turn 89.7 degrees; box 2.00 along x, 1.80 along z; 11 pairs sharing space
+POTTHIRD seed 1987: hand 14, its fullest at tick 79895: 20 pieces (20 stack); deep 10 by height, 11 by cover; out of sight at most 1.000, 17 pieces over 0.35; widest turn 89.7 degrees; box 2.16 along x, 1.80 along z; 10 pairs sharing space
+POTTHIRD seed 1987: hand 15, its fullest at tick 85759: 16 pieces (16 stack); deep 8 by height, 10 by cover; out of sight at most 1.000, 11 pieces over 0.35; widest turn 89.7 degrees; box 1.86 along x, 1.80 along z; 12 pairs sharing space
+POTTHIRD seed 1987: hand 16, its fullest at tick 89932: 21 pieces (21 stack); deep 10 by height, 12 by cover; out of sight at most 1.000, 17 pieces over 0.35; widest turn 89.7 degrees; box 2.16 along x, 1.93 along z; 13 pairs sharing space
+POTTHIRD seed 1987: hand 17, its fullest at tick 94698: 10 pieces (10 stack); deep 7 by height, 8 by cover; out of sight at most 1.000, 7 pieces over 0.35; widest turn 88.9 degrees; box 1.69 along x, 1.56 along z; 4 pairs sharing space
+POTTHIRD seed 1987: hand 18, its fullest at tick 99002: 11 pieces (11 stack); deep 7 by height, 9 by cover; out of sight at most 1.000, 9 pieces over 0.35; widest turn 89.7 degrees; box 1.76 along x, 1.56 along z; 4 pairs sharing space
+POTTHIRD seed 1987: hand 19, its fullest at tick 104125: 19 pieces (19 stack); deep 10 by height, 11 by cover; out of sight at most 1.000, 15 pieces over 0.35; widest turn 89.7 degrees; box 2.00 along x, 1.80 along z; 11 pairs sharing space
+POTTHIRD seed 1987: hand 20, its fullest at tick 108358: 10 pieces (10 stack); deep 7 by height, 8 by cover; out of sight at most 1.000, 7 pieces over 0.35; widest turn 88.9 degrees; box 1.69 along x, 1.56 along z; 4 pairs sharing space
+POTTHIRD seed 1987: hand 21, its fullest at tick 112414: 13 pieces (13 stack); deep 7 by height, 10 by cover; out of sight at most 1.000, 9 pieces over 0.35; widest turn 89.7 degrees; box 1.76 along x, 1.62 along z; 8 pairs sharing space
+POTTHIRD seed 1987: hand 22, its fullest at tick 118871: 16 pieces (16 stack); deep 9 by height, 10 by cover; out of sight at most 1.000, 12 pieces over 0.35; widest turn 89.7 degrees; box 1.86 along x, 1.80 along z; 11 pairs sharing space
+POTTHIRD seed 1987: hand 23, its fullest at tick 121438: 5 pieces (5 stack); deep 5 by height, 5 by cover; out of sight at most 0.954, 4 pieces over 0.35; widest turn 85.6 degrees; box 1.22 along x, 1.41 along z; 0 pairs sharing space
+POTTHIRD seed 1987: the hands' fullest counts, sorted: 5, 5, 8, 10, 10, 10, 11, 12, 13, 13, 13, 16, 16, 19, 19, 20, 20, 20, 21, 24, 33, 34, 36
+POTTHIRD seed 1987: hands whose fullest is 4 pieces or fewer: 0; 5 to 8: 3; 9 to 13: 8; 14 or more: 12; of 23
+POTTHIRD seed 1987: THE NIGHT'S FULLEST is hand 11's (the line above)
+POTTHIRD seed 1987: over the night a pot stack at rest changed its place in a tick 64 times, 64 of them upward
+
+ ✓ |unit| tests/zz_potthird.test.ts (2 tests) 48683ms
+     ✓ seed 2: the line's pot against the six bars  16784ms
+     ✓ seed 1987: the line's pot against the six bars  31897ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  19:21:07
+   Duration  51.27s (transform 1.89s, setup 0ms, import 2.41s, tests 48.68s, environment 0ms)
+
+EXIT 0
+END 12:21:58 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+POTTHIRD DONE
