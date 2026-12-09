@@ -1,0 +1,49 @@
+// A reading tool of table_builder_twenty's, no bar: the world alone, whole nights; every pot push (the pieces stamped
+// with a "pot" move on one tick): to whom the game pushed it, whose stamp, how many pieces, how many were written
+// to go alone (mvAlone, handsteps.ts stampMen), and how many ticks after the stamp the action was written.
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { Thing } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+
+it("potalone", { timeout: 600_000 }, async () => {
+  await readTheList();
+  for (const seed of String(process.env.ZZ_SEEDS ?? "2,1987,5").split(",").map(Number)) {
+    const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    let ticks = 0, lastTo = "";
+    const salDoes: string[] = []; let watch = -1, acts: string[] = [];
+    const pushes = new Map<string, { to: string; seat: string; first: number; ids: Set<string>; alone: Set<string>; waits: Set<number>; knowns: Set<number>; nths: Set<number>; t0: Set<number> }>();
+    for (let i = 0; i < 400000 && !world.game.over; i++) {
+      n.engine.step(1);
+      ticks++;
+      for (const h of world.game.happenings as { kind: string; to?: string[] }[]) if (h.kind === "pot_pushed") lastTo = (h.to ?? []).join("+");
+      for (const h of world.game.happenings as { kind: string; to?: string[] }[]) if (h.kind === "pot_pushed" && (h.to ?? []).join("+") === "You") { watch = world.tick; acts = []; }
+      if (watch >= 0) {
+        const act = String((world.men as Record<string, { action: string } | undefined>).Sal?.action);
+        if (acts[acts.length - 1]?.split(" @")[0] !== act) acts.push(`${act} @+${world.tick - watch}`);
+        if (world.tick - watch >= 240) { salDoes.push(`tick ${watch}: ${acts.join(" > ")}`); watch = -1; }
+      }
+      for (const t of world.things.list as Thing[]) {
+        if (!t || t.kind !== "stack" || !t.data || t.data.mvKind !== "pot") continue;
+        const key = `${String(t.data.mvSeat)}|${String(t.data.mvFirst)}`;
+        let p = pushes.get(key);
+        if (!p) { p = { to: lastTo, seat: String(t.data.mvSeat), first: Number(t.data.mvFirst), ids: new Set(), alone: new Set(), waits: new Set(), knowns: new Set(), nths: new Set(), t0: new Set() }; pushes.set(key, p); }
+        p.ids.add(t.id);
+        p.nths.add(Number(t.data.mvNth));
+        if (typeof t.data.pathT0 === "number" && t.data.path === true) p.t0.add(Number(t.data.pathT0));
+        if (typeof t.data.mvSince === "number") { p.knowns.add(Number(t.data.mvKnown)); p.waits.add(Number(t.data.mvKnown) - p.first); if (t.data.mvAlone === true) p.alone.add(t.id); }
+      }
+    }
+    const all = [...pushes.values()];
+    const by = (f: (p: (typeof all)[number]) => string) => { const m = new Map<string, number>(); for (const p of all) m.set(f(p), (m.get(f(p)) ?? 0) + 1); return [...m.entries()].sort().map(([k, c]) => `${k}: ${c}`).join("; "); };
+    const allAlone = all.filter((p) => p.alone.size === p.ids.size), none = all.filter((p) => p.alone.size === 0), mixed = all.filter((p) => p.alone.size > 0 && p.alone.size < p.ids.size);
+    const pieces = (l: typeof all) => l.reduce((s, p) => s + p.ids.size, 0);
+    console.log(`POTALONE seed ${seed}: ${ticks} ticks; pot pushes (seat's stamp, one tick) ${all.length}, pieces ${pieces(all)}.\n` +
+      `  every piece written to go alone: ${allAlone.length} pushes, ${pieces(allAlone)} pieces (the most in one ${Math.max(0, ...allAlone.map((p) => p.ids.size))}); none alone: ${none.length} pushes, ${pieces(none)} pieces (the most in one ${Math.max(0, ...none.map((p) => p.ids.size))}); some alone: ${mixed.length}.\n` +
+      `  pushes with more than one tick of mvKnown among their pieces: ${all.filter((p) => p.knowns.size > 1).length}; pushes of 2 or more pieces ${all.filter((p) => p.ids.size > 1).length}, of them with one world's path start for all ${all.filter((p) => p.ids.size > 1 && p.t0.size <= 1).length}.\n` +
+      `  by (the game's to -> the stamp's seat, alone or by a hand): ${by((p) => `${p.to} -> ${p.seat} ${p.alone.size === p.ids.size ? "alone" : p.alone.size === 0 ? "hand" : "mixed"}`)}\n` +
+      `  what Sal does in the 240 ticks from a push to You:\n    ${salDoes.join("\n    ")}\n` +
+      `  ticks from the stamp to the written action, alone pushes: ${by((p) => (p.alone.size ? [...p.waits].join(",") : "(hand)"))}; hand pushes: ${by((p) => (p.alone.size ? "(alone)" : [...p.waits].join(",")))}`);
+  }
+});

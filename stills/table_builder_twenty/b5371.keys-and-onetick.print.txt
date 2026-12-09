@@ -74,3 +74,25 @@ seed 1987: 21,913 ticks (68,348 to 90,260), one stack: stack.Vince.21 at (-353.5
 THE MOVING WADS' DEPTH IN THE KEYS, seed 5 (from /tmp/wadnight.s5.e7f5dc47.raw.txt): the keys are the deepest thing
    in 28 of the 50 rows that name them: 0.24 to 3.99 mm (3.99 mm at tick 50,273, stack.You.19, Donnie's call).
    The keys are 8 mm high, so 4.00 mm is the most a point can be inside them: the wad's box goes through their middle.
+
+E. WHICH POTS OF A NIGHT GO ALONE (MEASURED, the world alone, tests/zz_potalone.test.ts on e7f5dc47, 1 passed, 1 min 6 s)
+                                             seed 2     seed 1987     seed 5
+  pot pushes / pieces                        12 / 200    23 / 388     18 / 289
+  written to go alone (mvAlone), pushes       1           9            5
+    their pieces (the most in one push)      34 (34)    162 (34)      71 (19)
+    every one of them: the game's push to You, stamped as Sal's, the action written 4 ticks after the stamp
+  not written alone, pushes                  11          14           13     (a man's own pot: Donnie 4, 9, 5;
+    Sal 4, 4, 4; Vince 3, 1, 4; the action written 0 to 3 ticks after the stamp)
+  pushes with pieces on some alone, some not  0           0            0
+  pushes whose pieces have one world's path start for all: 0 of 12, 0 of 23, 0 of 18 (the world keeps them apart).
+  AS DRAWN (from /tmp/wadin.pot1987.e7f5dc47.raw.txt): Donnie's own pot at tick 62,751, not written alone in the
+  world, was drawn "steps alone" for 36 of 36 pieces all the same, all off their place on tick 62,753.
+  STATED from the code: src/scenes/men/reach.ts (Vince's and Donnie's giver) is for a man's stacks TO the pot
+  (line 57) and gives no steps for a "pot" move; with a giver at the seat and no steps, onmove.ts stepsOnMove
+  falls to aloneSteps(move, mvKnown) (line 36), one tick for all. src/scenes/sal/built/handsteps.ts line 231
+  has steps for "pot", and Sal's own pot is drawn riding (40, 21, 16 wads of Sal's pot ride in the wad nights).
+  NOT READ: a whole night's count as drawn of Donnie's and Vince's pots.
+  WHAT SAL DOES in the 240 ticks from a push to You (MEASURED, the same tool, 1 passed, 1 min 6 s): on 15 of 15
+  pushes (1, 9, 5 a night) he is idle on the push's tick and begins "gather the cards" 120 to 123 ticks on
+  (230 ticks on at tick 53,710 of seed 5). He does "pull in the pot" on none. handsteps.ts line 391: the pot's
+  named action is "pull in the pot", his: "pull in the pot" or "gather the cards".

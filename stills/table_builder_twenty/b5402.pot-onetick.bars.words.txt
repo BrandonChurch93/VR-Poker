@@ -1,0 +1,53 @@
+THE POT'S PIECES LEAVING ON ONE TICK: THE BARS AS WORDS, written before any build (the lead's B5402 (3)).
+table_builder_twenty, Dec 9, 2026. Line read: e7f5dc47e7924beb1ebb36baf521b3757c7fcd5a. Headset: UNKNOWN.
+
+THE FIND (print b5371.keys-and-onetick.print.txt, parts B and E): a pot that goes alone (the game's push to You,
+stamped as Sal's; and a man's own pot at a seat whose giver has no steps for a pot) is drawn with every piece
+off its place on one tick (34 of 34 at tick 15,666 on seed 2; 36 of 36 at tick 62,753 on seed 1987), while the
+world's own path of piece k starts 3 k ticks after the first (money.ts line 312). The drawn way of a piece
+that goes alone starts from mvKnown and reads neither the piece's number nor the path's start.
+
+WHAT THE BUILD MAY TOUCH: the reader of the drawn way alone (src/scenes/table/handsteps.ts aloneSteps or
+src/scenes/table/onmove.ts stepsOnMove) and one shared number for the 3 ticks. Nothing the world reads or
+writes. No stamp key is added. ONE trial on scratch, named to no one. TEST first (red once on the line), MEND second.
+
+THE BARS. Read on the two pushes the find was measured on (seed 2, the pot stamped on tick 15,662, 34 pieces,
+to You; seed 1987, the pot stamped on tick 62,751, 36 pieces, Donnie's own), night.first, the made-up player,
+rough tier, the three men's real givers, as drawn.
+
+1. EACH PIECE'S FIRST TICK OFF ITS PLACE, AGAINST THE WORLD'S OWN. For every piece: the first tick its drawn
+   place is off where it lay (by more than 0.001 mm) is not before the first tick the world's place is off
+   where it lay, and is at most 4 ticks after it (4 is the stamp's own wait, 60 / 15; a piece cannot be drawn
+   going before its action is written). Printed for all 34 and all 36: both ticks and their difference.
+   On the line this is NOT MET by the find itself (the last of 34 is drawn going about 99 ticks before the world's).
+2. NO MORE THAN 2 PIECES LEAVE ON ONE DRAWN TICK (two world starts, 3 ticks apart, can both fall inside the
+   4 ticks' wait; a third cannot). The line: 34 and 36.
+3. THE ORDER IS THE WORLD'S: no piece is drawn leaving before a piece the world sends before it (the heap is
+   taken from its top down, the lead's B844 (2)). 0 pairs out of order.
+4. NO STEP OVER THE LINE'S OWN LARGEST. The largest drawn step of a pot's piece in one tick on the trial is not
+   over the line's on the same push: 48.65 mm (seed 2) and 48.09 mm (seed 1987), MEASURED on the line. And the
+   table's own count of drawn steps over 50 mm and over 60 mm in tests/table.loosesteps and tests/table.fansteps
+   is not more than the line's.
+5. THE END IS THE WORLD'S PLACE. Every piece's drawn way ends at the place the world rests it (0.001 mm), and on
+   the tick the drawing goes back to the world's own place the step is not over 0.001 mm more than the way's
+   own step. Printed, no bar: the last drawn landing tick beside the world's last rest tick, line and trial.
+6. THE WORLD'S LISTS THE SAME TO THE BYTE. Whole nights of seeds 2 and 1987, the world alone: the sha256 of
+   every happening in order, and the sha256 of every thing's place, turn, where and holder on every tick, are
+   the same on the line and on the trial.
+7. NOTHING ELSE IS DRAWN OTHERWISE. On the same two nights as drawn, every stack on a move that is not a pot
+   going alone has the same drawn place on every tick, line against trial (0 rows differ). A pot that rides
+   Sal's hand (his giver's own steps) is among them.
+8. THE ROWS. npx tsc --noEmit exit 0. The table's group (npx vitest run --project unit --project nights
+   tests/table.) red by the named list alone. The joiner's three (tests/table.dealjoin, tests/shop.economy-stress,
+   tests/hands.playthrough) green. No limit lengthened, no row skipped or weakened. `new WeakMap` in
+   src/scenes/table stays 4.
+9. THE TIME IS PRINTED, NOT PASSED: the table's draw ms on the two pushes, line beside trial. No ms bar. Headset: UNKNOWN.
+
+NAMED, NOT MENDED BY THIS, whatever the bars read: the push drawn through the ashtray and through the player's
+roll (34 of 34 and 27 of 34 on seed 2); one straight line with the height in it; 6.0 mm between two ticks at
+the push's end; a pot's stack lifted in one tick; the heap's height rule; that Sal stands idle while the pot
+goes to the player (15 of 15 pushes to You on three nights: idle, then gather the cards 120 to 123 ticks on,
+230 on once); that Donnie's and Vince's own pots go by no hand (men/reach.ts PUSH_KINDS has no pot).
+A NEW FIND THE BUILD MAY MAKE: pieces of a pot standing drawn while others of it are on their way lie in or
+over one another for up to 3 ticks a piece more than on the line; it is printed by the wad's tool
+(pairs of drawn pot pieces in one another, ticks, deepest), line beside trial, and named if it grows.
