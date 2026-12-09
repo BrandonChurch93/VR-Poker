@@ -128,3 +128,9 @@ for xx in range(X0, X1 + 1):
     for yi in range(0, tt_[0]):
         if col_[yi, 9] >= 0.5: ov.append((xx, Y0 + yi, lum[yi, xx - X0], col_[yi, 9]))
 print(f"  px of the box that are half or more the lining and stand ABOVE their column's highest px holding 0.3 or more of the upper teeth: {len(ov)}" + ("" if not ov else ": " + "; ".join(f"({x},{y}) luma {l:.0f}, lining {q_:.2f}" for x, y, l, q_ in ov)))
+xm = (X0 + X1) / 2.0
+for nm_, sel in (("the picture's left half of the box", lambda x: x < xm), ("the picture's right half", lambda x: x >= xm)):
+    dk = [(xx, yy) for yy in range(Y0, Y1 + 1) for xx in range(X0, X1 + 1) if sel(xx) and 0 < lum[yy - Y0, xx - X0] < 70 and share[yy - Y0, xx - X0].sum() >= 32]
+    if not dk: print(f"  px under luma 70 (half or more on the head's mesh), {nm_}: 0"); continue
+    sh = np.sum([share[y - Y0, x - X0] for x, y in dk], 0) / 64
+    print(f"  px under luma 70 (half or more on the head's mesh), {nm_}: {len(dk)} (x {min(x for x, y in dk)}..{max(x for x, y in dk)}, y {min(y for x, y in dk)}..{max(y for x, y in dk)}; under luma 35: {sum(1 for x, y in dk if lum[y - Y0, x - X0] < 35)}); what is nearest the eye in them, px in area: " + "; ".join(f"{NAMES[k]} {sh[k]:.2f}" for k in range(len(NAMES)) if sh[k] > 0))
