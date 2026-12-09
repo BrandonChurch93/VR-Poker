@@ -1,0 +1,6 @@
+1:25:36 PM before the control: root 415 MB, /dev/shm 3203 MB, load 0.28, memory 5995 MB
+rough sha256 ad91a0d7e99d875f7379938c4981c598e092433d44a2c48cfe1772d5a2ce6e7e blob 7ed77f3c 3142148 B
+(c0) MET: the control is ad91a0d7e99d875f7379938c4981c598e092433d44a2c48cfe1772d5a2ce6e7e, VT90L's rough byte for byte
+1:25:48 PM before VT92r: root 415 MB, /dev/shm 3200 MB, load 0.39, memory 5995 MB
+rough sha256 6331d24e64845ed0036c2b22da3f4b8ad3bfcb57c69e688c365231bdb7b578a6 blob eb52dec9 3142148 B
+1:25:59 PM after: root 416 MB, /dev/shm 3196 MB

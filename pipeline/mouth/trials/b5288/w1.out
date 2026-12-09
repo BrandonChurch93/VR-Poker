@@ -1,0 +1,22 @@
+the laugh's peak | made: the opening 272 px; under 35: 0 (0.0000); under 70: 186 (0.6838); middle luma 42.1 (42.0774); by part (px, lit middle luma, px under 35): lining 211, 39.4, 0; tongue 61, 88.8, 0; gums 0
+the laugh's peak | placed: the opening 336 px; under 35: 87 (0.2589); under 70: 278 (0.8274); middle luma 41.4 (41.4488); by part (px, lit middle luma, px under 35): lining 62, 1.6, 47; tongue 139, 43.3, 10; gums 135, 40.4, 30
+the laugh's peak | was: the opening 272 px; under 35: 157 (0.5772); under 70: 189 (0.6949); middle luma 29.5 (29.5354); by part (px, lit middle luma, px under 35): lining 211, 27.2, 157; tongue 61, 88.8, 0; gums 0
+  (W1) the laugh's peak, share under 35: made 0.0000 against placed 0.2589: MET
+  (W1) the laugh's peak, share under 70: made 0.6838 against placed 0.8274: MET
+  (W1) the laugh's peak, middle luma: made 42.0774 against placed 41.4488: MET
+  the distance to F2's copy (its read is between its two rows only, by the picture alone, another camera and light; an unlike read): share under 70 0.68 against 0.38; under 35 0.00 against 0.28; middle luma 42.1 against 107.4
+  (W1c) the laugh's peak: ad91a0d7 drawn again reads under 35 157, under 70 189, middle 29.5; Report 251's print (157, 189, 29.5): the same
+  (h1) the laugh's peak: the lining's lit middle luma 39.4 against the tongue's 88.8: MET
+  (h2) the laugh's peak: px differing by more than 2 levels: 233 in the whole still (233 in the mask's box, 0 outside it); of them under half lining: 27, by part {'kind 1': 3, 'kind 3': 5, 'upper teeth': 12, 'tongue': 6, 'lining': 1}; with no share of the lining at all: 0: MET
+  (h3) the laugh, the lining's px with red over 50: x 604..612: made 49, ad91a0d7 49; x 650..658: made 56, ad91a0d7 56; the two ends together 105 against 105: MET; in the whole lining 211 against 211
+the widest speech | made: the opening 802 px; under 35: 1 (0.0012); under 70: 585 (0.7294); middle luma 49.7 (49.7060); by part (px, lit middle luma, px under 35): lining 550, 47.1, 1; tongue 228, 102.9, 0; gums 24, 91.7, 0
+the widest speech | placed: the opening 887 px; under 35: 115 (0.1297); under 70: 648 (0.7306); middle luma 42.7 (42.6614); by part (px, lit middle luma, px under 35): lining 7, 69.5, 3; tongue 268, 44.0, 43; gums 612, 42.7, 69
+the widest speech | was: the opening 802 px; under 35: 388 (0.4838); under 70: 586 (0.7307); middle luma 35.9 (35.9199); by part (px, lit middle luma, px under 35): lining 550, 30.5, 388; tongue 228, 102.9, 0; gums 24, 91.7, 0
+  (W1) the widest speech, share under 35: made 0.0012 against placed 0.1297: MET
+  (W1) the widest speech, share under 70: made 0.7294 against placed 0.7306: MET
+  (W1) the widest speech, middle luma: made 49.7060 against placed 42.6614: MET
+  the distance to F2's copy (its read is between its two rows only, by the picture alone, another camera and light; an unlike read): share under 70 0.73 against 0.38; under 35 0.00 against 0.28; middle luma 49.7 against 107.4
+  (W1c) the widest speech: ad91a0d7 drawn again reads under 35 388, under 70 586, middle 35.9; Report 251's print (388, 586, 35.9): the same
+  (h1) the widest speech: the lining's lit middle luma 47.1 against the tongue's 102.9: MET
+  (h2) the widest speech: px differing by more than 2 levels: 587 in the whole still (587 in the mask's box, 0 outside it); of them under half lining: 34, by part {'kind 1': 7, 'kind 3': 8, 'upper teeth': 5, 'lower teeth': 1, 'gums': 3, 'tongue': 9, 'lining': 1}; with no share of the lining at all: 0: MET
+NOT MET here: none

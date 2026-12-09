@@ -1,0 +1,7 @@
+corners.out: a read made AFTER the build, no bar: (h3)'s count is the same on both files because every px of the lining has red over 50 on both; the lining's lit colour by place at the laugh's peak
+VT92r x 604..612: 49 px; middle colour (96, 23, 16); red least 96, greatest 218; red over 100: 11; over 150: 7; middle luma 38.0
+VT92r x 650..658: 56 px; middle colour (96, 23, 16); red least 94, greatest 185; red over 100: 10; over 150: 5; middle luma 38.0
+VT92r x 613..649: 106 px; middle colour (104, 26, 19); red least 85, greatest 238; red over 100: 74; over 150: 15; middle luma 42.1
+ad91a0d7 x 604..612: 49 px; middle colour (76, 16, 11); red least 61, greatest 215; red over 100: 9; over 150: 7; middle luma 28.4
+ad91a0d7 x 650..658: 56 px; middle colour (74, 15, 10); red least 65, greatest 182; red over 100: 10; over 150: 3; middle luma 27.1
+ad91a0d7 x 613..649: 106 px; middle colour (74, 15, 10); red least 59, greatest 238; red over 100: 27; over 150: 7; middle luma 27.2
