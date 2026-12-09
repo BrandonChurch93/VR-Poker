@@ -118,8 +118,10 @@ export const plainRadius = (kind: Kind): number => Math.min(kind.size[0], kind.s
  * `pitchM`: how far the middles of two neighbours of one order are apart, where that is not the kind's breadth
  * and SERVE.besideM. `headToTail`: every second thing of the order lies turned half a turn. Both are the darts'
  * (the lead's B4843 (1)): a dart is drawn 22 mm across at its flights, 11.55 mm at its barrel's broadest and
- * under 6 mm at its point, so no flight may lie beside a flight; head to tail, 15 mm apart, the drawn darts are
- * 1.25 mm apart and the three are 52 mm across, the order's outline (tests/table.dartflights).
+ * 6.04 mm across at the base of its point (the first table builder's read, Dec 9, 2026; from there it narrows
+ * to the tip; this line said "under 6 mm at its point"), so no flight may lie beside a flight; head to tail,
+ * 15 mm apart, the drawn darts are 1.25 mm apart and the three are 52 mm across, the order's outline
+ * (tests/table.dartflights).
  */
 export const BOUGHT: Record<string, { kind: string; count: number; pitchM?: number; headToTail?: boolean }> = {
   lighter: { kind: "lighter", count: 1 },
