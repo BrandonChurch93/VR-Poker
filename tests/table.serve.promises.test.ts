@@ -13,6 +13,11 @@
 // sets them down side by side. For the choice of a place the order is one outline (`orderKind`). Held here:
 // from the tick they are made to the tick they rest no two things of an order overlap; at rest they are
 // separate loose things 5 mm or more apart, in one turn (the darts parallel, the dice likewise).
+// A TRIAL (the lead's B4880 (3), Dec 9, 2026), where an order of darts is laid head to tail: the darts' rows
+// are written anew, for the darts alone. Their turn: the first and the third in one turn, the second half a
+// turn from them. Apart: 1.0 mm or more between the darts as the shop draws them, rough and film, read as
+// tests/table.dartflights.test.ts reads them, in place of 5 mm between boxes that do not hold the flights.
+// The dice's rows are word for word as they were.
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
@@ -22,6 +27,8 @@ import {
   memberStep, orderChoice, orderKind, orderLandings, serveCarry, servePalm, servePlacesOf, servePoseAt, serveSide, serveStart, serveWayOf, shapeAt, system, type Flat, type Landing,
 } from "../src/scenes/table";
 import { startNight } from "../src/capture/worldtake";
+import { buildShopScene } from "../src/shop/draw3d";
+import { apart, closed, ctx as drawCtx, frame, makeStage, seenFromAbove } from "./table.asdrawn.helpers";
 import salPlaces from "../src/scenes/sal/built/places.json";
 
 const clock = clockNumbers();
@@ -294,7 +301,7 @@ describe("one order is one group: two dice, three darts (ruling B380, 3)", () =>
   // that one, then on the next it takes, and the next: four tables, four different places.
   // MEASURED: with three of the darts' places taken by a die each, a fourth three of darts has no place left
   // of its list and goes by the floor; so the darts are tried with none, one and two taken.
-  it.each(SEVERAL.flatMap((item) => (item === "darts" ? [0, 1, 2] : [0, 1, 2, 3]).map((taken) => [item, taken] as [string, number])))("%s with %i of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn", (item, taken) => {
+  it.each(SEVERAL.filter((item) => item !== "darts").flatMap((item) => (item === "darts" ? [0, 1, 2] : [0, 1, 2, 3]).map((taken) => [item, taken] as [string, number])))("%s with %i of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn", (item, taken) => {
     const n = night();
     n.step(2);
     const before: string[] = [];
@@ -341,6 +348,108 @@ describe("one order is one group: two dice, three darts (ruling B380, 3)", () =>
       expect(leastBetween(made), `${item} after ${settle}`).toBeGreaterThanOrEqual(APART - 1e-9);
     }
     if (taken === 0) console.log(`MEASURED, ${item}: least gap between two of the order over ${ticks} ticks of the way ${(least * 1000).toFixed(2)} mm; at rest ${(leastBetween(made) * 1000).toFixed(2)} mm (no hand on it: the table draws none)`);
+  });
+
+  // THE DARTS' ROWS, WRITTEN ANEW (the lead's B4880 (3)). The table as above, with none, one and two of the
+  // darts' places taken. What differs from the dice's rows, and nothing else:
+  //   the turn: the first and the third dart in one turn, the second half a turn about the upright from them,
+  //   each number of the turn within the same tolerance as the dice's (9 places);
+  //   apart: no two darts AS THE SHOP DRAWS THEM nearer than 1.0 mm, seen from above, on any tick of the way
+  //   and at rest, on both tiers. Each tier's drawer is given three darts that stand, tick by tick, where the
+  //   table has its three and in their turns, and every triangle it draws is read (table.asdrawn.helpers).
+  const DRAWN_APART = 0.001;
+  const TIERS = ["rough", "film"] as const;
+  /** Half a turn about the upright before `q`: (0, 1, 0, 0) times q. */
+  const halfTurnFrom = (q: readonly number[]): number[] => [q[2], q[3], -q[0], -q[1]];
+  /** The three darts of an order as each tier's shop draws them where the table has them now; the least distance between two, seen from above. */
+  const drawnDarts = (kindName: string, ids: string[]) => {
+    const tiers = TIERS.map((tier) => {
+      const drawer = buildShopScene(makeStage(tier), drawCtx);
+      const world = emptyWorld(config, config.seed, "capture", "hand.before-draw");
+      const copies = ids.map((id) => makeThing(world.things, kindName, [0, 0, 0], { id, owner: "You", data: { bought: "bought.1" } }));
+      return { tier, drawer, world, copies };
+    });
+    let frames = 0;
+    return {
+      /** The least distance between two of them as drawn, by tier, m (0: one is in another). */
+      least: (made: Thing[]): number[] => {
+        frames++;
+        return tiers.map(({ tier, drawer, world, copies }) => {
+          copies.forEach((c, n) => { c.p = [...made[n].p] as Vec3; c.q = [...made[n].q] as Thing["q"]; });
+          drawer.draw(world, frame(frames), closed, 500);
+          const seen = copies.map((c) => {
+            const model = drawer.activePropsGroup.children.find((m) => m.userData.thing === c.id);
+            expect(model, `${tier}: the shop draws ${c.id}`).toBeDefined();
+            return seenFromAbove(model!);
+          });
+          let least = Infinity;
+          for (let i = 0; i < seen.length; i++) for (let j = 0; j < i; j++) least = Math.min(least, apart(seen[i], seen[j]));
+          return least;
+        });
+      },
+      dispose: () => tiers.forEach((t) => t.drawer.dispose()),
+    };
+  };
+
+  it.each([0, 1, 2].map((taken) => ["darts", taken] as [string, number]))("%s with %i of its places taken: no two of them as they are drawn are nearer than 1 mm on any tick from the tick they are made to rest, and at rest they are loose, 1 mm or more apart as drawn, the first and the third in one turn and the second half a turn from them", (item, taken) => {
+    const n = night();
+    n.step(2);
+    const before: string[] = [];
+    for (let k = 0; k < taken; k++) {
+      const l = orderChoice(n.world.things.list, item)!.landing;
+      expect(l.on).toBe("felt");
+      before.push(`${l.at} ${l.yaw}`);
+      const t = makeThing(n.world.things, "die", [0, 0, 0], { id: `in-the-way.${k}`, owner: "You" });
+      layAt(n.world.things, t, l.at[0], l.at[1], landingQ(0));
+    }
+    const place = orderChoice(n.world.things.list, item)!.landing;
+    expect(place.on).toBe("felt");
+    expect(before).not.toContain(`${place.at} ${place.yaw}`);
+    expect(new Set(before).size).toBe(taken);
+    n.slide("bought.1", item);
+    n.step(1);
+    const ids = boughtIds("bought.1", BOUGHT[item].count);
+    const made = ids.map((id) => n.world.things.list.find((t) => t.id === id)!);
+    expect(made.every(Boolean)).toBe(true);
+    expect(made.length).toBe(3);
+    const way = serveWayOf(n.world.things.list, made[0])!;
+    expect(way.byFloor).toBe(false);
+    const drawn = drawnDarts(BOUGHT[item].kind, ids);
+    // Tick by tick, as the table moves them: side by side, none as drawn in another, each at the others' height.
+    let ticks = 0;
+    const least = TIERS.map(() => Infinity);
+    for (let tick = way.fromTick; tick <= way.restTick; tick++) {
+      ticks++;
+      drawn.least(made).forEach((gap, k) => {
+        least[k] = Math.min(least[k], gap);
+        expect(gap, `${item} as drawn, ${TIERS[k]}, at tick ${tick}`).toBeGreaterThanOrEqual(DRAWN_APART - 1e-9);
+      });
+      for (const t of made) expect(t.p[1], `${item} at tick ${tick}`).toBeCloseTo(made[0].p[1], 12);
+      n.step(1);
+    }
+    expect(ticks).toBeGreaterThanOrEqual(slideTicks - 1);
+    // At rest, and three seconds on: loose things of the table, apart as drawn, head to tail.
+    let atRest: number[] = [];
+    for (const settle of [0, 180]) {
+      n.step(settle);
+      const half = halfTurnFrom(made[0].q);
+      for (const t of made) {
+        expect(t.where, `${t.id} after ${settle}`).toBe("table");
+        expect(t.data.path, `${t.id} after ${settle}`).not.toBe(true);
+        expect(isFree(t), `${t.id} after ${settle}`).toBe(true);
+        // The first and the third in one turn; the second half a turn from them (q and -q are one turn).
+        const turned = made.indexOf(t) === 1;
+        const want = turned ? half : made[0].q;
+        const sign = turned && want[0] * t.q[0] + want[1] * t.q[1] + want[2] * t.q[2] + want[3] * t.q[3] < 0 ? -1 : 1;
+        for (let a = 0; a < 4; a++) expect(t.q[a], `${t.id} after ${settle}${turned ? ", half a turn from the first" : ""}`).toBeCloseTo(sign * want[a], 9);
+        const step = memberStep(item, made.indexOf(t), place.yaw);
+        expect(Math.hypot(t.p[0] - (place.at[0] + step[0]), t.p[2] - (place.at[1] + step[1])), `${t.id} after ${settle}`).toBeLessThan(1e-6);
+      }
+      atRest = drawn.least(made);
+      atRest.forEach((gap, k) => expect(gap, `${item} as drawn, ${TIERS[k]}, after ${settle}`).toBeGreaterThanOrEqual(DRAWN_APART - 1e-9));
+    }
+    drawn.dispose();
+    if (taken === 0) console.log(`MEASURED, ${item}: least distance between two of the order as drawn over ${ticks} ticks of the way ${TIERS.map((tier, k) => `${tier} ${(least[k] * 1000).toFixed(2)} mm`).join(", ")}; at rest ${TIERS.map((tier, k) => `${tier} ${(atRest[k] * 1000).toFixed(2)} mm`).join(", ")}; between their boxes at rest ${(leastBetween(made) * 1000).toFixed(2)} mm (no hand on it: the table draws none)`);
   });
 });
 
