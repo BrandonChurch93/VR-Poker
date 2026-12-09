@@ -1,0 +1,25 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_donnie.test.ts > probe
+[zzp] t113 fan (615.8, 1288.6, -105.2) script hand (813.8, 1268.9, 15.0) world wrist (771.3, 1331.8, 93.7)
+[zzp] t114 fan (652.7, 1298.0, -141.9) script hand (832.4, 1268.0, 7.9) world wrist (796.9, 1341.2, 107.5)
+[zzp] t115 fan (687.6, 1301.1, -162.2) script hand (851.0, 1267.0, 0.7) world wrist (815.7, 1344.3, 80.8)
+[zzp] t116 fan (752.6, 1301.1, -180.7) script hand (869.6, 1266.1, -6.4) world wrist (849.4, 1344.3, 86.7)
+[zzp] t117 fan (792.7, 1299.7, -182.0) script hand (888.2, 1265.1, -13.5) world wrist (851.2, 1342.9, 67.5)
+[zzp] t118 fan (797.9, 1300.5, -182.0) script hand (906.8, 1264.2, -20.6) world wrist (871.4, 1343.7, 53.5)
+[zzp] t119 fan (859.3, 1297.3, -182.3) script hand (925.4, 1263.3, -27.8) world wrist (899.7, 1340.5, 41.2)
+[zzp] t120 fan (901.4, 1285.6, -180.5) script hand (944.0, 1262.3, -34.9) world wrist (932.4, 1328.8, 31.6)
+[zzp] t121 fan (963.4, 1266.8, -163.3) script hand (962.6, 1261.4, -42.0) world wrist (963.8, 1310.0, 29.7)
+[zzp] t122 fan (978.2, 1253.9, -155.9) script hand (981.2, 1260.4, -49.1) world wrist (977.9, 1297.1, 27.6)
+[zzp] t123 fan (987.6, 1242.5, -150.4) script hand (999.8, 1259.5, -56.2) world wrist (987.7, 1285.7, 26.8)
+[zzd] Donnie, the row's start, 20 mm a tick, 0.35 m past: cards 5, held on 190 ticks of 193; any card's largest step 67.6 mm (card.3 at tick 116); ticks with a step over 50 mm 4; ticks with a card's middle in his head 0; the nearest a card's middle came, in head radii, 1.315; the fan's middle from the hand's place at the most 235.8 mm, at the end 68.0 mm
+
+ ✓ |unit| tests/zz_donnie.test.ts (1 test) 1747ms
+   ✓ probe  1746ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:08:32
+   Duration  4.00s (transform 1.63s, setup 0ms, import 2.10s, tests 1.75s, environment 0ms)
+
