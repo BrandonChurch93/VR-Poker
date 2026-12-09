@@ -45,7 +45,9 @@ rows on film and rough and film's "at rest none of the mouth's light parts shows
 
 How far, since the bars count "at all" (`refitmoves`, `diffby.vt90L_vt90R.txt`):
 
-- Skin: 27 rows move, at rest by 0.0012 mm at most, each standing at a row his file moved (his 29 less the 2 the fit takes out).
+- Skin: 27 rows move, at rest by 0.000045 mm at most and in jawOpen by 0.000095 mm at most, in no other shape, each standing at a row his file moved
+  (his 29 less the 2 the fit takes out). MENDED 12:02 PM MT, Dec 9: this line read "at rest by 0.0012 mm at most"; that number is refitrows.py's greatest
+  over ALL rows that move and is the hollow's (32 hollow rows and 4 gum rows move at rest, 0.00117 mm at most), not the skin's. Measured anew for B5244.
 - Piece: 1,595 rows move, at rest 36 of them (0.0012 mm at most). In jawOpen 1,161 rows differ by over 0.001 mm, 63 by over 0.01 mm, 2 by over 0.5 mm. In
   every viseme the greatest is 0.0082 mm (viseme_TH). FOUR rows differ by over 0.1 mm in a shape: gum rows 23025 (jawOpen 1.0 mm, mouthSmileLeft 0.85 mm),
   23026 (mouthSmileLeft 0.25 mm), 23997 (jawOpen 0.78 mm) and hollow row 24223 (mouthSmileLeft 1.0775 mm): the points the fit pushes to make room, which

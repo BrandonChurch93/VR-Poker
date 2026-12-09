@@ -1,0 +1,10 @@
+roomMade: faces 27; fields worse than the refit's: 2
+  WORSE face laugh/farthestMm: 1.1 -> 1.35
+  WORSE face laugh/gumFarthestMm: 1.1 -> 1.35
+fields that differ and are not worse: 6
+  face jawOpen1/points: 14 -> 13
+  face jawOpen1/gumPoints: 14 -> 13
+  mouthSmile both/points: 5 -> 4
+  mouthSmile both/farthestMm: 1.6 -> 1.35
+  mouthSmile both/gumFarthestMm: 1.6 -> 1.35
+  mouthSmile both/gumPoints: 5 -> 4

@@ -1,0 +1,7 @@
+before fit: root 418 MB, shm 3428 MB, load 0.25, mem 6159 MB; tool blob a831966e9bd621bb1243645cf34163e880b40a02; 18:51:37
+in: film e46e8164da9b7d0c blob ce2108cb; rough cf2fda54cd2315dc blob b8de1b3f
+rough sha256 ad91a0d7e99d875f7379938c4981c598e092433d44a2c48cfe1772d5a2ce6e7e blob 7ed77f3c 3142148 B
+film sha256 785e70658e24fb9282fb840a733567675e54112c4c642151992f0ec44ae1c053 blob 1cc48a3a 8458088 B
+rough: over b79ccfcb ad91a0d7e99d875f VT90R ad91a0d7e99d875f VT90L ad91a0d7e99d875f; same bytes as VT90R: yes
+film: over b79ccfcb 785e70658e24fb92 VT90R 785e70658e24fb92 VT90L 271177acf2e8ac75; same bytes as VT90R: yes
+after fit: root 418 MB, shm 3416 MB; 18:55:20
