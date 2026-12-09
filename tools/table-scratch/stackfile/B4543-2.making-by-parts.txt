@@ -1,0 +1,28 @@
+B4543 (2): what in the making of the two props files differs from one making to the next. No mend.
+Script: pipeline/blender/table/build_props.py as of 2a3930f5258b63ce136e37576578a78592f60d9a, Blender 5.3.0 (hash 02f0899d78e3), --factory-startup, the same print pictures (make_print_textures.py) for every making; 7 makings a tier, one after another, on one machine.
+Read by tools/table-scratch/stackfile/making_parts.py <the makings>. The triangle sets are compared at 4 decimals.
+
+FILM
+makings 7 whole-file sha256 distinct 5
+JSON chunk distinct 1
+pictures 63 that differ in any making 0
+  table.thing.bottle-opener prim 0 TEXCOORD_0: 2 forms in 7 makings, by making 1 2 1 2 2 2 2; count 681; rows that differ at most 17; largest difference 5.960e-08; the same set of rows in another order: False
+  table.thing.bottle-opener prim 0 TANGENT: 2 forms in 7 makings, by making 1 1 1 1 1 2 1; count 681; rows that differ at most 1; largest difference 1.000e-04; the same set of rows in another order: False
+  table.thing.bottle-opener prim 0 indices: 2 forms in 7 makings, by making 1 2 1 2 2 2 2; count 1788; entries that differ at most 36
+  table.thing.bottle-opener prim 0: the drawn triangles (place, normal, picture corner of each corner) are NOT the same set in every making; triangles in making 1 not in another, at most 7 of 596
+  table.thing.lighter prim 0 TEXCOORD_0: 4 forms in 7 makings, by making 1 2 3 2 2 2 4; count 1981; rows that differ at most 107; largest difference 1.192e-07; the same set of rows in another order: False
+  table.thing.lighter prim 0 indices: 3 forms in 7 makings, by making 1 2 3 2 2 2 2; count 2820; entries that differ at most 216
+  table.thing.lighter prim 0: the drawn triangles (place, normal, picture corner of each corner) are the SAME set in every making: 940 triangles; only the order of the rows differs
+meshes 20 accessor views read 110 that differ in any making 5
+
+ROUGH
+makings 7 whole-file sha256 distinct 1
+JSON chunk distinct 1
+pictures 63 that differ in any making 0
+meshes 20 accessor views read 110 that differ in any making 0
+
+THE ROUGH FILE'S CUT PICTURES: far_pictures.py as it stands in commit bb07afaad (pipeline/look/bench/table_pack/far_pictures.py, on origin agent/table-pack), run by the two lines written in commit 58704d21 and in pipeline/blender/table/README.md:
+  far_pictures.py <making> a.glb --half "prop.ashtray.mat"
+  far_pictures.py a.glb b.glb --half "prop.keys.mat@4;prop.glass.mat:mr@4"
+  the making of the script before the mend (two makings): 2,469,392 -> 2,389,724 (sha256 2975c5a6df481e67...) -> 2,355,900 bytes, sha256 bdf2eba0ff4f2dd4455f4ac0a584a185c534f4cec77016b645bfaf305ee9e474 = the committed rough file before the mend (26d2d379)
+  the making of the mended script: 2,469,392 -> 2,389,724 -> 2,355,900 bytes, sha256 7aae4ee2e19fb736800d274b4f8a64b8e95cb0f587bc06f0d062954bb9e66a82 = the committed rough file of 3101489c
