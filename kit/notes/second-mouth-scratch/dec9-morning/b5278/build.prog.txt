@@ -1,0 +1,21 @@
+start 12:59:17 PM memory 7159 disk 3291
+tree bca8745a94a39cc4236fcb032a8c20367e0a862a; before: film db9ba1f1825a6223 rough 6d6ee6fb1cdd56d6; the line's record names 9deed3b5ff9b4e0439e72243670eefe3c22e4953
+build.sh exit 0 after 60 s
+donnie film: d7dfe83a0532faaa914f54826ddcc1e05747567f5701ccecc0c727a7fcb0ea4c 7731212 B
+donnie rough: 695d329a66214251ee7bea1022577c12644bd7ce55bb0608359d02f200631653 3489212 B
+bytes_record.py exit 0 after 61 s
+donnie film: in 657a61c8cad6, the tool fit_mouth.py writes d7dfe83a0532, the file in public/assets/men d7dfe83a0532
+donnie rough: in 0ede6f9a0444, the tool fit_mouth.py writes 695d329a6621, the file in public/assets/men 695d329a6621
+donnie: from and readAt 9deed3b5ff9b4e0439e72243670eefe3c22e4953, landed true; written to pipeline/mouth/built/bytes.json
+ M pipeline/mouth/built/bytes.json
+ M pipeline/mouth/built/donnie.film.json
+ M pipeline/mouth/built/donnie.film.nodes.json
+ M pipeline/mouth/built/donnie.rough.json
+ M public/assets/men/donnie-head.film.glb
+ M public/assets/men/donnie-head.rough.glb
+made pipeline/mouth/built/bytes.json 1833 B bff6b5b7a16dba7d44eff4789c5ef40249beaac5b2d1ff91b464000c16124daa
+made pipeline/mouth/built/donnie.film.json 20524 B 9ea3c29816b2539237c85750a4c2bfcc186c468d6e18778e93925b1ddb1e0989
+made pipeline/mouth/built/donnie.film.nodes.json 525 B ee4194d5beb0b1423117db4bc632a4ca7b82245a29efde19a2285c85d056d6f2
+made pipeline/mouth/built/donnie.rough.json 12719 B 96e4b3458a9015590f7ea1db4fec882ec1e8bcc12fd49d24f2f91c9301945358
+made public/assets/men/donnie-head.film.glb 7731212 B d7dfe83a0532faaa914f54826ddcc1e05747567f5701ccecc0c727a7fcb0ea4c
+made public/assets/men/donnie-head.rough.glb 3489212 B 695d329a66214251ee7bea1022577c12644bd7ce55bb0608359d02f200631653
