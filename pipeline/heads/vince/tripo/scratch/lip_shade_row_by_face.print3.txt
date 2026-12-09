@@ -1,0 +1,45 @@
+PRINT 3 of the trial branch: bars P1 and P2 of the pair before the shade, and R5's four counts of the placed pair.
+Clock read: 1:56:49 PM Mountain, Dec 9. Lead's B5333 (3) and (4). Nothing placed. No still of the made pair was drawn.
+
+THE PAIR BEFORE THE SHADE (bars scratch/pair_before_shade.bars.txt at 708ae96c; tool scratch/pair_before_shade.py at
+ec07c46a5cd0d025d5ad86b2b1d856fd3bf46200, committed before it ran)
+  P1  COLOR_0 alone, sizes equal. MEASURED: film 422 points set back ((13,4,4) 393, (20,20,20) 29), 1,266 bytes differ,
+      0 of them outside COLOR_0's stretch, 9,989,532 B both; rough 45 points ((13,4,4) 45), 135 bytes differ, 0 outside,
+      3,539,896 B both. Bar 0 outside and equal sizes. MET, both tiers.
+  P2  lip_shade.py of b79ccfcb on the made pair gives the placed blobs. MEASURED: rough gives
+      b8de1b3f95d5de4ba7b3567688b892013957f8fc, the placed blob: equal. Film gives
+      32510333449ce94ec4319aa50d56826e16446666; the placed blob is ce2108cbbc380eef25c1ad16bf692e433231bf95: NOT equal.
+      Bar both equal. NOT MET. By the bar the made pair is not the pair before the shade, no still of it is drawn, and
+      R4 (the lip shade row's first count on the turned head) stays NOT READ.
+      Read at once, no bar: 3 bytes differ, one point, film's 5830 (skin behind the lips, not the line's own, place
+      (-0.00557, -0.10589, 0.05599)): placed (157,52,44); lip_shade.py today makes it (13,4,4). The tool keeps a point of
+      the lower middle while its jawOpen move in y is under -0.004 m; point 5830's is -0.004060 in the film file of
+      before 0db74d3a8 (blob 72111dd2) and -0.003772 in the placed file; it is one of the 29 points 0db74d3a8 moved and
+      the only point that crosses -0.004 between the two files. The same make on the film file of before 0db74d3a8
+      (set back, then lip_shade.py) gives that file's own blob 72111dd267045354bc5684d048816b2779a702a1.
+  P3  not read (the row was not run on the made pair).
+  P4  nothing placed; the film file stays 9,989,532 B (+0 B; spare 10,468 B).
+
+THE TWO LIT DRAWS of the placed pair (B5333 (3)), /tmp/vh/draw4.sh, one at a time, game a47f466e (local merge of the
+joiner's 704ab234 with b79ccfcb), drawer proofb29.mjs sha256 1f6c3531...:
+  rough  1:52:35 to 1:52:55 PM, exit 0, 20 s; before: memory 7,166 MB, root 3,070 MB, /dev/shm 3,979 MB (empty);
+         still 968,691 B sha256 8a6d8bdfb7ec2c68...
+  film   1:53:00 to 1:54:03 PM, exit 0, 63 s; before: memory 7,183 MB, root 3,070 MB, /dev/shm 3,979 MB (empty);
+         still 997,710 B sha256 1e4a9ea189e92a4f...
+
+R5: lip_crest_lit.json's FOUR COUNTS OF THE PLACED PAIR on the turned head (px of the skin behind the lips lit over luma
+60 in each box as cut by face_place.py; lip_crest_lit.py of b79ccfcb with LIP_CREST_BY_FACE=1; lip_crest_made.py's made
+case read first). These are the numbers a trial is read against under R5; the row's own bar is 0 a box.
+                              skin px   lit over 60   made case (white / black)   reading
+  film   underTheLowerRow         0          -         0 of 0 / 0                 NO READING on this still, NOT MET by name
+  film   theLeftCornersFold     558        391         558 of 558 / 0             red on the made case; 391 against 0 NOT MET
+  film   theRightCornersFold    320        305         320 of 320 / 0             red on the made case; 305 against 0 NOT MET
+  film   overTheUpperRow          0          -         0 of 0 / 0                 NO READING on this still, NOT MET by name
+  rough  underTheLowerRow         2          2         2 of 2 / 0                 red on the made case; 2 against 0 NOT MET
+  rough  theLeftCornersFold     476        390         476 of 476 / 0             red on the made case; 390 against 0 NOT MET
+  rough  theRightCornersFold    337        327         337 of 337 / 0             red on the made case; 327 against 0 NOT MET
+  rough  overTheUpperRow         18          6         18 of 18 / 0               red on the made case; 6 against 0 NOT MET
+  Beside it, STATED by the record lip_crest_lit.f6613f47.x.onf4a01da7 on the branch (another pair, game f4a01da7), skin
+  px / lit: film left 558 / 337, right 324 / 280, under 0 / 0, upper 0 / 0; rough left 476 / 378, right 342 / 283,
+  under 2 / 2, upper 18 / 6.
+Records beside this print: lip_crest_lit.b79ccfcb.placed.ona47f466e.record.json, lip_crest_made.b79ccfcb.placed.ona47f466e.json.

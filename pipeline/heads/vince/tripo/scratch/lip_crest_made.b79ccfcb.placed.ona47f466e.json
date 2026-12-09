@@ -1,0 +1,259 @@
+{
+ "what": "lip_crest_made.py <work of lip_crest_lit.sh> <scratch folder> <out json> <commit> <changes> <game's commit>\n\nThe made case of lip_crest_lit's four boxes cut again by the face's own place (lead's B3669 (1): each box \"is shown red\non a made case before its reading counts\"). On the work's own paints, with the boxes cut by LIP_CREST_BY_FACE=1:\n  white   the lit still is made all white: every px a box counts as the head's skin is lit over lumOver, so each of the\n          four rows must read NOT MET with litOverLum equal to its skinPx, and skinPx over 0;\n  black   the lit still is made all black: each of the four rows must read 0.\nBoth are read by lip_crest_lit.py itself. A row reads red on the made case when both hold; a row whose box holds no px\nit counts on this still (skinPx 0) cannot read red, has no reading on this still, and is written so by name. Exit 0\nwhen the two cases were read, whatever they say; the rows that did not read red are printed.\nThe made stills stand in the scratch folder and go nowhere else; the work is not written to.",
+ "commit": "b79ccfcb006b6505fe7cca9a1fe6f83841ac6d41",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "a47f466e2f4d11cdef65c575f29c4b79b0c02634",
+ "work": "/tmp/vh/sr",
+ "theBoxesCutAgain": {
+  "why": "lead's B3669 (1); face_place.py",
+  "firstPlaces": {
+   "film": {
+    "cornerLeft": [
+     439,
+     444.5
+    ],
+    "rowsLeftEnd": [
+     453,
+     443.0
+    ],
+    "rowsRightEnd": [
+     724,
+     461.5
+    ],
+    "cornerRight": [
+     744,
+     458.0
+    ]
+   },
+   "rough": {
+    "cornerLeft": [
+     452,
+     445.5
+    ],
+    "rowsLeftEnd": [
+     455,
+     446.0
+    ],
+    "rowsRightEnd": [
+     723,
+     470.5
+    ],
+    "cornerRight": [
+     738,
+     444.5
+    ]
+   }
+  },
+  "film": {
+   "places": {
+    "cornerLeft": [
+     349,
+     444.0
+    ],
+    "rowsLeftEnd": [
+     392,
+     456.0
+    ],
+    "rowsRightEnd": [
+     652,
+     451.5
+    ],
+    "cornerRight": [
+     704,
+     423.0
+    ]
+   },
+   "boxes": {
+    "underTheLowerRow": [
+     456,
+     512,
+     648,
+     632
+    ],
+    "theLeftCornersFold": [
+     340,
+     402,
+     495,
+     522
+    ],
+    "theRightCornersFold": [
+     619,
+     402,
+     750,
+     522
+    ],
+    "overTheUpperRow": [
+     495,
+     402,
+     619,
+     522
+    ]
+   }
+  },
+  "rough": {
+   "places": {
+    "cornerLeft": [
+     358,
+     444.5
+    ],
+    "rowsLeftEnd": [
+     392,
+     450.0
+    ],
+    "rowsRightEnd": [
+     651,
+     449.0
+    ],
+    "cornerRight": [
+     700,
+     433.0
+    ]
+   },
+   "boxes": {
+    "underTheLowerRow": [
+     455,
+     512,
+     648,
+     632
+    ],
+    "theLeftCornersFold": [
+     336,
+     402,
+     493,
+     522
+    ],
+    "theRightCornersFold": [
+     619,
+     402,
+     752,
+     522
+    ],
+    "overTheUpperRow": [
+     493,
+     402,
+     619,
+     522
+    ]
+   }
+  }
+ },
+ "cases": {
+  "white": {
+   "exit": 1,
+   "rows": {
+    "film": {
+     "underTheLowerRow": {
+      "skinPx": 0,
+      "litOverLum": 0,
+      "met": false
+     },
+     "theLeftCornersFold": {
+      "skinPx": 558,
+      "litOverLum": 558,
+      "met": false
+     },
+     "theRightCornersFold": {
+      "skinPx": 320,
+      "litOverLum": 320,
+      "met": false
+     },
+     "overTheUpperRow": {
+      "skinPx": 0,
+      "litOverLum": 0,
+      "met": false
+     }
+    },
+    "rough": {
+     "underTheLowerRow": {
+      "skinPx": 2,
+      "litOverLum": 2,
+      "met": false
+     },
+     "theLeftCornersFold": {
+      "skinPx": 476,
+      "litOverLum": 476,
+      "met": false
+     },
+     "theRightCornersFold": {
+      "skinPx": 337,
+      "litOverLum": 337,
+      "met": false
+     },
+     "overTheUpperRow": {
+      "skinPx": 18,
+      "litOverLum": 18,
+      "met": false
+     }
+    }
+   }
+  },
+  "black": {
+   "exit": 1,
+   "rows": {
+    "film": {
+     "underTheLowerRow": {
+      "skinPx": 0,
+      "litOverLum": 0,
+      "met": false
+     },
+     "theLeftCornersFold": {
+      "skinPx": 558,
+      "litOverLum": 0,
+      "met": true
+     },
+     "theRightCornersFold": {
+      "skinPx": 320,
+      "litOverLum": 0,
+      "met": true
+     },
+     "overTheUpperRow": {
+      "skinPx": 0,
+      "litOverLum": 0,
+      "met": false
+     }
+    },
+    "rough": {
+     "underTheLowerRow": {
+      "skinPx": 2,
+      "litOverLum": 0,
+      "met": true
+     },
+     "theLeftCornersFold": {
+      "skinPx": 476,
+      "litOverLum": 0,
+      "met": true
+     },
+     "theRightCornersFold": {
+      "skinPx": 337,
+      "litOverLum": 0,
+      "met": true
+     },
+     "overTheUpperRow": {
+      "skinPx": 18,
+      "litOverLum": 0,
+      "met": true
+     }
+    }
+   }
+  }
+ },
+ "readsRedOnTheMadeCase": {
+  "film": {
+   "underTheLowerRow": false,
+   "theLeftCornersFold": true,
+   "theRightCornersFold": true,
+   "overTheUpperRow": false
+  },
+  "rough": {
+   "underTheLowerRow": true,
+   "theLeftCornersFold": true,
+   "theRightCornersFold": true,
+   "overTheUpperRow": true
+  }
+ },
+ "rowsWithNoReadingOnThisStill": [
+  "film underTheLowerRow",
+  "film overTheUpperRow"
+ ]
+}
