@@ -797,7 +797,13 @@ def main():
         if nm == "jawOpen" and "lowerRowUpAtJawOpenMm" in fit:
             # the lower row and its gum drop less than the jaw's fit by this much at jawOpen 1 (the fit follows the chin,
             # whose skin drops further than the lip's crest does): the row's tops stand over the lip in the open laugh
-            dX[i][(pp == 2) | ((pp == 4) & (pj > 0.5))] += np.array([0.0, float(fit["lowerRowUpAtJawOpenMm"]) * 0.001, 0.0])
+            # lowerRowUpAtJawOpenMmByTier {tier: mm}: on that tier alone this many mm in place of lowerRowUpAtJawOpenMm
+            # (B4219 (3): the look's pitch at the faces' 0.8 lets the seat see one px more of the film row). A fit without
+            # the knob, or a tier it does not name, is left byte for byte as it was.
+            lru_ = (fit.get("lowerRowUpAtJawOpenMmByTier") or {}).get(a.tier)
+            if lru_ is not None:
+                report["lowerRowUpAtJawOpenMmByTier"] = {a.tier: float(lru_)}
+            dX[i][(pp == 2) | ((pp == 4) & (pj > 0.5))] += np.array([0.0, float(fit["lowerRowUpAtJawOpenMm"] if lru_ is None else lru_) * 0.001, 0.0])
         if nm in slide:
             dX[i] += pj[:, None] * np.array(slide[nm])
         for k, wgt in tongue_by_shape.get(nm, {}).items():
