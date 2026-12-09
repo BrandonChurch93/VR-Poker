@@ -827,3 +827,38 @@ rows; the 18 rows UNKNOWN on both (B3185 (3)); the shape-normal
 rows (B2266 (5)); the pale line's row. The suite's last reread
 (8:31 PM, Dec 8): 362 rows, 172 red, 190 pass; no head file of
 the repo has changed since (STATED).
+
+## Trial h2 as read (2:07 PM MT, Dec 9; 97f1ebd29)
+
+h2 is h1b with the standing steps put back on the rows welded to
+the loop's lower half (B5292 (3)); raw film ab6a5802, rough
+3247caca; not placed, named to the lead alone. MEASURED over the
+second mouth's fit c72fe573a:
+
+- J1 film NOT MET, red by value: mouth px left of x 845 at the
+  closed smile 88 on gl, 88 on ss; the bar is at most 2; the
+  standing film reads 104. J1 rough met (0, 0).
+- J2, J3 met on film and rough, gl and ss. J4 met.
+- J5: rest and widest speech 0 px. The hold NOT MET by number:
+  film 73 px, 229 points, 0.797 mm; rough 358 px, 69 points,
+  1.071 mm; no worse than h1b (431 px, 245; 511 px, 81), so by
+  B5292 (4) h2 does not fail that part. h1b's shortfall stays.
+- J7 after chain 1: 362 rows, 320 red (36 by value, 284 unread),
+  0 red by value that are not so on the standing pair. The
+  mouth's chains follow; the eyes' chains are unread.
+- So lever (a) keeps the lower tooth row and loses the closed
+  line on film. The ONE trial of B5275 is spent; nothing more is
+  built on this line without the lead's word.
+
+## The eyes' print (2:07 PM MT, Dec 9; 554d96bcb)
+
+The far eye's box at the laugh's peak, 26.3, gl, standing raw
+heads. MEASURED: the reader's tallest column on film is 13 px
+(6 a ball draws, 7 the head's skin), on rough 19 (14 ball, 5
+skin); of ball px alone film 12, rough 14. The reader's opening
+holds 82 skin px on film and 148 on rough. At x 731 the film's
+ball is 13 px tall by the trace and 9 by the reader: its top
+three px there read as skin by the reader's rule (read inline by
+me). I hold no next form for the eyes by the lids' points:
+e1 at k 0.3 gave 17 with E1 and E2 NOT MET. Whose the colour is
+(the ball's paint, the light) is UNKNOWN; no build.

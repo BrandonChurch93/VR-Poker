@@ -103,3 +103,21 @@ State at 12:29 PM MT, Dec 9:
 - No trial for the lip's lower edge over the tooth tops
   (B5195 (3)), none for the finds of sheet m440's readers.
 - Nothing of the second mouth's far-frame corner (B4011 (5)).
+
+## State at 2:07 PM MT, Dec 9 (after B5292 to B5319)
+
+- e1 at k 0.3 is CLOSED (B5306 (2)); its numbers are in NOT_MET.md.
+- The branch agent/head-donnie-second-pair-on-line-4e2fcf66-
+  NOT-TO-LAY (B5301): 708fd2123 the raw pair of 47ee8bdd on the
+  line's tip; 010bfedb my join record remade on the fitted rough
+  695d329a (23 of 167 columns). Named to the second mouth alone.
+- Trial h2 (B5292 (3)): tool trial_h2_loop_rows_put_back.py, job
+  trial_h2_build_fit_stills_reads.sh; read in 97f1ebd29. J1 film
+  red by value (88 against 2). Its suite: queue jobs 0963 (chain
+  1, done), 0964 (chain 2), outputs /dev/shm/g/h2s, the folder
+  copy /dev/shm/x/fold.h2. No sheet and no naming (B5319).
+- The eyes' print: eye_opening_px_by_the_draw.py (80158b787),
+  read in 554d96bcb. No next form held; no build.
+- Rebuild h2: the tool on /dev/shm/t/w7.{film,rough}.glb (the
+  standing raw pair) and h1b's raw pair, tree /dev/shm/fs1 (the
+  second mouth's c72fe573a), as the job's lines 24 and 25 say.
