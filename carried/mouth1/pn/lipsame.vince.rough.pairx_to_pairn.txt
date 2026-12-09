@@ -1,0 +1,11 @@
+before /tmp/vinB/inx/vince-head.rough.glb: points 7439; after /tmp/vinB/inn/vince-head.rough.glb: points 7439
+   the same row for row: uv True, colour True, _PART True, triangles True; shapes 68 and 68, names the same True; shapes whose place deltas differ 0; whose normal deltas differ 0
+   rows whose POSITION differs 71 (by part {np.int64(0): np.int64(71)}; box x -43.1..40.7 y -160.1..-119.2 z 34.0..59.9 mm; greatest move 2.191 mm)
+   rows whose NORMAL differs 109 (by part {np.int64(0): np.int64(109)}; box x -43.9..48.1 y -166.9..-115.7 z 27.1..61.6 mm; greatest turn 11.08 degrees)
+   skin points at a place a point of parts 1 to 5 shares: 0; skin points in a triangle that holds a point of parts 1 to 5: 32 (64 such triangles)
+THE LIPS' EDGE: 32 skin points at 32 places, box x -44.7..42.2 y -111.3..-102.9 z 23.3..61.2 mm; of them with POSITION differing 0, with NORMAL differing 0
+THE LIPS (skin within 6 mm of the edge): 177 points, box x -49.5..45.3 y -111.6..-102.9 z 23.3..63.5 mm; of them with POSITION differing 0, with NORMAL differing 0
+   the least way from a point of the edge to a differing row: 9.08 mm (the differing row nearest: y -117.4 mm; the edge's lowest y -111.3 mm)
+PICTURE his_normal (1024 x 1024): texels differing 1205; their box u 0.6807..0.7393, v 0.0371..0.0586; greatest step 31 of 255
+   skin triangles holding a point of the edge: 66; of them whose uv box (grown 1 texel) holds a differing texel: 0
+   skin triangles holding a point of the lips: 275; of them whose uv box (grown 1 texel) holds a differing texel: 0

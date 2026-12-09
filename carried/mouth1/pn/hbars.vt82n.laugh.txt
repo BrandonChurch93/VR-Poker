@@ -1,0 +1,12 @@
+VT82n laugh 13.3: upper row x 309..635, y 568..634; hollow px 15187 (x 226..717, y 538..677), median [41, 5, 3], red over 70: 380, over 50: 3113, red 85 to 95: 48
+   gums' px in the parts still: 71, of them below the upper row's lower edge (y over 634): 71
+   left corner (x 235..270, y 545..580): hollow px 771, median red 54 (5th centile 32, 95th 54), median colour [54, 19, 11], red over 70: 23, neighbour steps over 20: 41
+   right corner (x 660..700, y 545..585): hollow px 1323, median red 54 (5th centile 34, 95th 54), median colour [54, 19, 11], red over 70: 12, neighbour steps over 20: 22
+   red over 70 in the two boxes: 35
+   against the base's still: px differing at all 63954, by over 8: 14194; outside the hollow's px and 1 px of rim: differing at all 63003, by over 8: 14153 (x 290..626, y 670..833, greatest 79); the parts stills: px differing 412
+VT82n laugh 26.3: upper row x 425..587, y 555..586; hollow px 3761 (x 383..628, y 539..608), median [41, 6, 3], red over 70: 131, over 50: 813, red 85 to 95: 9
+   gums' px in the parts still: 14, of them below the upper row's lower edge (y over 586): 14
+   against the base's still: px differing at all 16108, by over 8: 3572; outside the hollow's px and 1 px of rim: differing at all 15827, by over 8: 3560 (x 416..582, y 604..686, greatest 77); the parts stills: px differing 127
+VT82n laugh from the seat: upper row x 502..555, y 545..554; hollow px 419 (x 488..569, y 540..562), median [42, 6, 3], red over 70: 47, over 50: 123, red 85 to 95: 6
+   gums' px in the parts still: 0, of them below the upper row's lower edge (y over 554): 0
+   against the base's still: px differing at all 1810, by over 8: 411; outside the hollow's px and 1 px of rim: differing at all 1766, by over 8: 410 (x 499..553, y 562..586, greatest 38); the parts stills: px differing 25
