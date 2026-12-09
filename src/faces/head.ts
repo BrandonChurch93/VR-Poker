@@ -82,7 +82,7 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
   const eyeOwn = eyeOwnDegreesOf(man, set);
   // The own thing, by the name of its node. Its ride comes from the file (`extras.rideM` of that node) or not at all.
   const thing = OWN_THING[man] ? root.getObjectByName(OWN_THING[man]!) ?? null : null;
-  if (thing && OWN_POSE[man]) {
+  if (thing && OWN_POSE[man] && ((thing as THREE.Mesh).isMesh || thing.children.length > 0)) {
     const pose = OWN_POSE[man]!;
     thing.position.set(
       thing.position.x + pose.offsetM[0],
