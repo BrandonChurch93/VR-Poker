@@ -483,6 +483,75 @@ the lead's word and UNKNOWN to me until then):
 - both tiers, row 8 (side talk): a dark gap at the front teeth
   in the open mouth (w1).
 
+## The ONE proposal after h1b's sheet (B5072): the film's lower lid
+
+Written 12:09 PM MT, Dec 9, after sheet m452 went out. Bars
+first; nothing is built before them; a trial is scratch, film
+alone, not placed, named to no one.
+
+- THE LINE: at the laugh's peak the film's eye at the picture's
+  left (eyeball_R) shows less ball than the rough's and than the
+  copy of F3's opening.
+- WHETHER IT SHOWS AT 1 TO 1: UNKNOWN (no reader has been asked).
+  MEASURED ad hoc by me at 70 from the seat, 1 to 1, dark px in
+  the eye's box (r under 115 and g under 95), left / right: the
+  copy of F3 scaled 0.3336 54 / 69, film 17 / 30, rough 26 / 31.
+  Of the 37 px between film and the copy at the left, 9 lie
+  between film and rough (the sums by me).
+- MEASURED by the folder's readings on the standing pair:
+  lid_edge_at_the_laugh_on_the_page.json, ball px, left / right:
+  26.3 gl film 184 / 247, rough 214 / 251 (rough over film 1.163,
+  1.016); 26.3 ss 1.180, 1.045; 13.3 gl 1.155, 1.060; 13.3 ss
+  1.147, 1.065. The four rows "rough against film within 10 in
+  100" are red by value at the left eye.
+  eye_dark_over_the_opening_at_the_laugh.json (26.3, gl), left /
+  right: the opening's tallest column the copy 18 / 18, film 13
+  / 17, rough 19 / 18; dark over opening the copy 0.748 / 0.742,
+  film 0.476 / 0.575, rough 0.460 / 0.478.
+- THE CAUSE PRINT (22b107e93, flat along the seat's line, step
+  0.2 mm): eyeball_R's seen area at the laugh film 144.6 mm2
+  (rest 294.6), rough 159.6 (rest 278.3); the lower edge rises
+  from rest 4.2, 4.0, 3.4, 2.6 mm on film at 0, +2, +4, +6 mm
+  and 3.0, 1.6, 1.2, 0.6 mm on rough; the upper edge alike (5.3
+  to 3.5 and 5.3 to 3.3). cheekSquintRight left out gives back
+  138.4 mm2 on film and 113.5 on rough. eyeball_L: 173.7, 175.8.
+- THE LEVER (one): the POSITION rows of the film's
+  cheekSquintRight at the lower lid's points of that eye, scaled
+  toward the rough's rise.
+- SAID PLAINLY: the row's first direction was the lead's, the
+  other way (on rough the lower lid covers the ball as on film).
+  This proposal moves film toward rough because the copy's
+  opening stands with rough's (the copy 18, rough 19, film 13).
+  Which way is the lead's word. The dark's share of the opening (0.476
+  against 0.748) is NOT in this lever: no ball point is moved
+  and nothing is mended toward a black disc.
+- BARS, written before any build:
+  E1 eyeball_R's seen area at the laugh's peak by the cause
+     print's tool: within 5 in 100 of rough's 159.6 mm2 (151.6
+     to 167.6; today 144.6). eyeball_L's changes under 1 mm2.
+  E2 the page's four rows, rough against film within 10 in 100
+     at each eye, 26.3 and 13.3, gl and ss: met at both eyes.
+  E3 the opening's tallest column at the left, 26.3 gl, at
+     least 16 px (today 13; the copy 18); dark over opening at
+     the left not under today's 0.476.
+  E4 the film's lower lid's edge steps under 1.3 px in every
+     column and 0 px cross the ball, at the laugh at 26.3 and
+     13.3 on gl and ss, and at cheekSquintRight 1 alone; 0 faces
+     of the skin turned there and at the closed smile.
+  E5 changed: POSITION rows of cheekSquintRight at lower-lid
+     points of that eye alone. No rest point, no normal, no
+     paint, no ball point, no other shape, no point added; the
+     rough's bytes unchanged.
+  E6 the film's bars: at most 30,000 points, 10,000,000 B, 7
+     draws.
+  E7 the gate: no row that passes on the standing pair turns
+     red by value; the lids' and the eyes' rows read on both
+     drawers; rows unread named.
+  E8 a sheet by lot with a null row, 70 at 1 to 1 and 26.3, the
+     key to the lead alone. A difference no reader sees at 1 to
+     1 is no step (B3311); a trial that reads under the standing
+     head on a row does not place (B4920 (3)).
+
 ## Rows that stay red by name
 
 bytes.json; the holds' lips.measured.json on Donnie's film; the
