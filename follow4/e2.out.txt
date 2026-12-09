@@ -1,0 +1,37 @@
+by action: clip; step lengths mm from the step onto the let go's (s0) to the 9th after it; largest change between neighbours among s0..s9 (and among s1..s8)
+Vince ante.2 since 3540 vince.action.push-a-bet.3 let go tick 3576 actions over the steps ['ante.2']
+    without 55.730 0.000 0.000 6.839 12.592 16.000 7.922 0.000 7.922 16.000 | largest change 55.730 (s0 to s1); among s1..s8 8.078 (s5 to s6)
+    with    55.730 7.166 7.166 7.166 7.166 7.166 7.166 0.000 7.922 16.000 | largest change 48.564 (s0 to s1); among s1..s8 7.922 (s7 to s8)
+Donnie ante.0 since 8848 donnie.action.push-a-bet.1 let go tick 8896 actions over the steps ['ante.0']
+    without 49.234 0.238 0.021 5.434 5.427 2.880 44.018 44.010 47.057 47.068 | largest change 48.996 (s0 to s1); among s1..s8 41.139 (s5 to s6)
+    with    49.234 2.700 2.698 2.725 2.777 2.880 44.018 44.010 47.057 47.068 | largest change 46.534 (s0 to s1); among s1..s8 41.139 (s5 to s6)
+Vince ante.1 since 8880 vince.action.push-a-bet.2 let go tick 8940 actions over the steps ['ante.1']
+    without 50.916 3.476 8.675 13.886 19.535 47.911 57.809 48.763 33.687 12.583 | largest change 47.440 (s0 to s1); among s1..s8 28.376 (s4 to s5)
+    with    50.916 11.600 11.468 11.321 11.164 47.911 57.809 48.763 33.687 12.583 | largest change 39.316 (s0 to s1); among s1..s8 36.747 (s4 to s5)
+Vince push a bet.0 since 10828 vince.action.push-a-bet.1 let go tick 10868 actions over the steps ['push a bet.0']
+    without 55.414 0.910 2.011 7.276 12.617 19.316 47.934 57.793 48.746 33.668 | largest change 54.504 (s0 to s1); among s1..s8 28.618 (s5 to s6)
+    with    55.414 5.340 5.280 5.245 5.229 19.316 47.934 57.793 48.746 33.668 | largest change 50.074 (s0 to s1); among s1..s8 28.618 (s5 to s6)
+Donnie call.0 since 11184 donnie.action.call.1 let go tick 11228 actions over the steps ['call.0']
+    without 48.889 1.151 5.516 5.469 1.223 43.792 43.815 47.207 47.185 47.164 | largest change 47.738 (s0 to s1); among s1..s8 42.569 (s4 to s5)
+    with    48.889 3.739 3.757 3.764 1.223 43.792 43.815 47.207 47.185 47.164 | largest change 45.151 (s0 to s1); among s1..s8 42.569 (s4 to s5)
+Vince call.1 since 11888 vince.action.call.2 let go tick 11948 actions over the steps ['call.1']
+    without 50.916 2.003 7.338 12.750 18.641 47.946 57.788 48.741 33.663 12.557 | largest change 48.913 (s0 to s1); among s1..s8 29.305 (s4 to s5)
+    with    50.916 10.099 10.134 10.194 10.273 47.946 57.788 48.741 33.663 12.557 | largest change 40.817 (s0 to s1); among s1..s8 37.673 (s4 to s5)
+Donnie push a bet.0 since 13104 donnie.action.push-a-bet.1 let go tick 13152 actions over the steps ['push a bet.0']
+    without 49.234 1.196 1.259 5.524 5.464 2.421 43.839 43.862 47.164 47.144 | largest change 48.039 (s0 to s1); among s1..s8 41.418 (s5 to s6)
+    with    49.234 2.914 2.938 2.933 2.926 2.421 43.839 43.862 47.164 47.144 | largest change 46.321 (s0 to s1); among s1..s8 41.418 (s5 to s6)
+Vince call.2 since 13504 vince.action.call.3 let go tick 13552 actions over the steps ['call.2']
+    without 54.695 0.815 2.239 7.685 13.182 19.623 47.958 57.783 48.737 33.660 | largest change 53.880 (s0 to s1); among s1..s8 28.334 (s5 to s6)
+    with    54.695 5.422 5.525 5.647 5.784 19.623 47.958 57.783 48.737 33.660 | largest change 49.273 (s0 to s1); among s1..s8 28.334 (s5 to s6)
+Donnie raise.2 since 13796 donnie.action.raise.3 let go tick 13836 actions over the steps ['raise.2']
+    without 48.821 0.407 0.650 0.875 7.514 7.129 6.976 37.114 51.298 47.339 | largest change 48.414 (s0 to s1); among s1..s8 30.138 (s6 to s7)
+    with    48.821 1.934 2.050 2.177 2.304 7.129 6.976 37.114 51.298 47.339 | largest change 46.887 (s0 to s1); among s1..s8 30.138 (s6 to s7)
+Vince call.0 since 14276 vince.action.call.1 let go tick 14316 actions over the steps ['call.0']
+    without 55.414 0.999 1.996 7.323 12.727 19.443 47.944 57.789 48.742 33.664 | largest change 54.415 (s0 to s1); among s1..s8 28.501 (s5 to s6)
+    with    55.414 5.263 5.264 5.290 5.337 19.443 47.944 57.789 48.742 33.664 | largest change 50.151 (s0 to s1); among s1..s8 28.501 (s5 to s6)
+Donnie ante.1 since 16028 donnie.action.push-a-bet.2 let go tick 16068 actions over the steps ['ante.1']
+    without 48.889 0.998 0.830 5.432 5.371 2.811 44.004 44.013 47.039 47.034 | largest change 47.891 (s0 to s1); among s1..s8 41.193 (s5 to s6)
+    with    48.889 2.845 2.796 2.742 2.710 2.811 44.004 44.013 47.039 47.034 | largest change 46.045 (s0 to s1); among s1..s8 41.193 (s5 to s6)
+Vince ante.2 since 16060 vince.action.push-a-bet.3 let go tick 16096 actions over the steps ['ante.2']
+    without 55.730 0.000 0.000 6.839 12.592 16.000 7.922 0.000 7.922 16.000 | largest change 55.730 (s0 to s1); among s1..s8 8.078 (s5 to s6)
+    with    55.730 7.166 7.166 7.166 7.166 7.166 7.166 0.000 7.922 16.000 | largest change 48.564 (s0 to s1); among s1..s8 7.922 (s7 to s8)

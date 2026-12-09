@@ -1,0 +1,628 @@
+MODEL whiskey_bottle: meshes tablethingwhiskey-bottle (under tablethingwhiskey-bottle); triangles 768; box x -45.1 to 45.1, y -140.0 to 140.0, z -45.1 to 45.1 mm in the file; size 90.2 x 280.0 x 90.2 mm; the kind's box 92.0 x 280.0 x 92.0 mm. Set here: the middle of the model's box on the thing's place, turned by the thing's turn.
+MODEL beer_bottle: meshes tablethingbeer-bottle (under tablethingbeer-bottle); triangles 364; box x -30.0 to 30.0, y -115.0 to 115.0, z -29.2 to 29.2 mm in the file; size 60.0 x 230.0 x 58.5 mm; the kind's box 60.0 x 230.0 x 60.0 mm. Set here: the middle of the model's box on the thing's place, turned by the thing's turn.
+Donnie: fingers' vertices of the left hand 527 (index 105, middle 108, pinky 101, ring 107, thumb 106)
+a card's box 63.50 x 0.30 x 89.00 mm
+TICK 27695 idle.0 since 27260 drawn donnie.action.idle-at-the-table.1 step 0
+  BOTTLE whiskey_bottle kind whiskey_bottle place [328.0,880.0,199.0] turn [0.0000,0.0000,0.0000,1.0000] held by null; foot at y 740.00 mm
+    index: least 124.66 mm to the surface (index_1_L); vertices inside the solid 0
+    middle: least 96.93 mm to the surface (middle_1_L); vertices inside the solid 0
+    pinky: least 71.38 mm to the surface (pinky_1_L); vertices inside the solid 0
+    ring: least 78.32 mm to the surface (ring_1_L); vertices inside the solid 0
+    thumb: least 177.40 mm to the surface (thumb_1_L); vertices inside the solid 0
+  CARD card.11 part stands place [437.5,971.2,11.5] first 27693 nth 0
+    index: least 121.86 mm to the card's box; least 122.00 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 135.44 mm to the card's box; least 136.47 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 178.83 mm to the card's box; least 180.88 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 155.79 mm to the card's box; least 157.99 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 152.92 mm to the card's box; least 153.04 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.13 part stands place [434.6,973.3,0.2] first 27693 nth 1
+    index: least 128.09 mm to the card's box; least 128.22 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 142.38 mm to the card's box; least 143.07 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 187.42 mm to the card's box; least 188.99 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 163.66 mm to the card's box; least 165.34 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 160.75 mm to the card's box; least 160.86 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.23 part stands place [434.3,974.7,-10.6] first 27693 nth 2
+    index: least 134.03 mm to the card's box; least 134.16 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 149.06 mm to the card's box; least 149.70 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 195.50 mm to the card's box; least 196.97 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 171.12 mm to the card's box; least 172.69 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 167.22 mm to the card's box; least 167.33 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.25 part stands place [436.8,967.5,-31.8] first 27693 nth 4
+    index: least 138.98 mm to the card's box; least 139.10 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 155.69 mm to the card's box; least 156.50 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 205.02 mm to the card's box; least 206.54 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 179.40 mm to the card's box; least 181.21 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 171.84 mm to the card's box; least 171.96 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.49 part stands place [434.2,972.2,-21.7] first 27693 nth 3
+    index: least 137.41 mm to the card's box; least 137.54 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 153.24 mm to the card's box; least 153.85 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 201.27 mm to the card's box; least 202.68 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 176.18 mm to the card's box; least 177.68 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 171.42 mm to the card's box; least 171.53 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+TICK 27696 fold.1 since 27696 drawn donnie.action.fold.2 step 0
+  BOTTLE whiskey_bottle kind whiskey_bottle place [328.0,880.0,199.0] turn [0.0000,0.0000,0.0000,1.0000] held by null; foot at y 740.00 mm
+    index: least 114.87 mm to the surface (index_1_L); vertices inside the solid 0
+    middle: least 88.83 mm to the surface (middle_1_L); vertices inside the solid 0
+    pinky: least 58.53 mm to the surface (pinky_1_L); vertices inside the solid 0
+    ring: least 70.20 mm to the surface (ring_1_L); vertices inside the solid 0
+    thumb: least 159.52 mm to the surface (thumb_1_L); vertices inside the solid 0
+  CARD card.11 part stands place [426.8,957.6,2.6] first 27693 nth 0
+    index: least 103.29 mm to the card's box; least 103.58 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 41
+    middle: least 115.26 mm to the card's box; least 118.31 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 155.81 mm to the card's box; least 161.60 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 133.89 mm to the card's box; least 139.74 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 127.36 mm to the card's box; least 127.49 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.13 part stands place [423.4,958.8,-7.1] first 27693 nth 1
+    index: least 106.59 mm to the card's box; least 106.87 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 18
+    middle: least 119.71 mm to the card's box; least 123.13 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 162.32 mm to the card's box; least 167.06 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 139.53 mm to the card's box; least 144.79 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 133.17 mm to the card's box; least 133.30 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.23 part stands place [423.1,960.1,-15.8] first 27693 nth 2
+    index: least 110.53 mm to the card's box; least 110.79 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 124.54 mm to the card's box; least 127.77 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 168.72 mm to the card's box; least 173.22 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 145.25 mm to the card's box; least 150.25 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 138.03 mm to the card's box; least 138.15 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.25 part stands place [424.7,952.3,-33.1] first 27693 nth 4
+    index: least 110.58 mm to the card's box; least 110.91 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 126.47 mm to the card's box; least 129.98 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 174.27 mm to the card's box; least 178.97 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 149.20 mm to the card's box; least 154.44 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 139.97 mm to the card's box; least 140.08 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.49 part stands place [422.2,956.9,-25.2] first 27693 nth 3
+    index: least 111.01 mm to the card's box; least 111.23 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 126.05 mm to the card's box; least 129.05 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 172.19 mm to the card's box; least 176.41 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 147.86 mm to the card's box; least 152.55 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 140.14 mm to the card's box; least 140.26 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+TICK 27697 fold.1 since 27696 drawn donnie.action.fold.2 step 0
+  BOTTLE whiskey_bottle kind whiskey_bottle place [328.0,880.0,199.0] turn [0.0000,0.0000,0.0000,1.0000] held by null; foot at y 740.00 mm
+    index: least 114.87 mm to the surface (index_1_L); vertices inside the solid 0
+    middle: least 88.83 mm to the surface (middle_1_L); vertices inside the solid 0
+    pinky: least 58.53 mm to the surface (pinky_1_L); vertices inside the solid 0
+    ring: least 70.20 mm to the surface (ring_1_L); vertices inside the solid 0
+    thumb: least 159.52 mm to the surface (thumb_1_L); vertices inside the solid 0
+  CARD card.11 part goes place [401.7,944.5,-22.3] first 27693 nth 0
+    index: least 103.02 mm to the card's box; least 103.15 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 116.79 mm to the card's box; least 119.05 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 162.94 mm to the card's box; least 168.25 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 138.26 mm to the card's box; least 143.07 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 140.66 mm to the card's box; least 140.76 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.13 part goes place [394.6,944.6,-27.7] first 27693 nth 1
+    index: least 107.74 mm to the card's box; least 107.87 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 121.23 mm to the card's box; least 123.01 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 167.76 mm to the card's box; least 172.73 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 142.84 mm to the card's box; least 147.13 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 146.48 mm to the card's box; least 146.60 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.23 part goes place [392.0,945.9,-40.3] first 27693 nth 2
+    index: least 119.10 mm to the card's box; least 119.29 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 131.55 mm to the card's box; least 135.32 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 177.81 mm to the card's box; least 180.89 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 152.83 mm to the card's box; least 157.29 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 155.48 mm to the card's box; least 155.60 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.25 part goes place [396.3,937.7,-56.4] first 27693 nth 4
+    index: least 117.65 mm to the card's box; least 117.77 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 132.69 mm to the card's box; least 134.79 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 182.51 mm to the card's box; least 187.18 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 156.10 mm to the card's box; least 160.30 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 153.99 mm to the card's box; least 154.10 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.49 part goes place [397.0,941.8,-53.3] first 27693 nth 3
+    index: least 118.54 mm to the card's box; least 118.67 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 133.75 mm to the card's box; least 135.29 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 182.92 mm to the card's box; least 186.49 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 156.90 mm to the card's box; least 160.18 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 154.43 mm to the card's box; least 154.55 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+TICK 27698 fold.1 since 27696 drawn donnie.action.fold.2 step 0
+  BOTTLE whiskey_bottle kind whiskey_bottle place [328.0,880.0,199.0] turn [0.0000,0.0000,0.0000,1.0000] held by null; foot at y 740.00 mm
+    index: least 114.87 mm to the surface (index_1_L); vertices inside the solid 0
+    middle: least 88.83 mm to the surface (middle_1_L); vertices inside the solid 0
+    pinky: least 58.53 mm to the surface (pinky_1_L); vertices inside the solid 0
+    ring: least 70.20 mm to the surface (ring_1_L); vertices inside the solid 0
+    thumb: least 159.52 mm to the surface (thumb_1_L); vertices inside the solid 0
+  CARD card.11 part goes place [377.8,931.3,-45.9] first 27693 nth 0
+    index: least 113.16 mm to the card's box; least 113.28 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 126.27 mm to the card's box; least 127.51 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 174.46 mm to the card's box; least 179.53 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 148.59 mm to the card's box; least 152.32 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 154.91 mm to the card's box; least 155.01 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.13 part goes place [367.3,930.5,-47.1] first 27693 nth 1
+    index: least 117.21 mm to the card's box; least 117.33 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 129.79 mm to the card's box; least 130.79 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 177.48 mm to the card's box; least 181.93 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 151.73 mm to the card's box; least 155.35 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 161.98 mm to the card's box; least 162.07 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.23 part goes place [362.4,931.6,-63.3] first 27693 nth 2
+    index: least 133.47 mm to the card's box; least 135.37 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 142.39 mm to the card's box; least 147.69 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 187.90 mm to the card's box; least 188.04 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 162.97 mm to the card's box; least 164.12 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 179.75 mm to the card's box; least 179.83 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.25 part goes place [369.2,923.0,-77.9] first 27693 nth 4
+    index: least 130.55 mm to the card's box; least 130.87 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 143.31 mm to the card's box; least 146.07 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 195.03 mm to the card's box; least 197.29 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 167.22 mm to the card's box; least 171.58 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 174.49 mm to the card's box; least 174.57 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.49 part goes place [372.8,926.6,-79.4] first 27693 nth 3
+    index: least 131.24 mm to the card's box; least 131.38 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 145.33 mm to the card's box; least 146.73 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 197.48 mm to the card's box; least 201.59 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 169.58 mm to the card's box; least 173.25 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 174.01 mm to the card's box; least 174.09 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+TICK 27699 fold.1 since 27696 drawn donnie.action.fold.2 step 0
+  BOTTLE whiskey_bottle kind whiskey_bottle place [328.0,880.0,199.0] turn [0.0000,0.0000,0.0000,1.0000] held by null; foot at y 740.00 mm
+    index: least 114.87 mm to the surface (index_1_L); vertices inside the solid 0
+    middle: least 88.83 mm to the surface (middle_1_L); vertices inside the solid 0
+    pinky: least 58.53 mm to the surface (pinky_1_L); vertices inside the solid 0
+    ring: least 70.20 mm to the surface (ring_1_L); vertices inside the solid 0
+    thumb: least 159.52 mm to the surface (thumb_1_L); vertices inside the solid 0
+  CARD card.11 part goes place [355.2,918.1,-68.1] first 27693 nth 0
+    index: least 127.72 mm to the card's box; least 127.86 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 138.36 mm to the card's box; least 141.49 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 188.17 mm to the card's box; least 190.30 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 161.07 mm to the card's box; least 165.92 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 175.77 mm to the card's box; least 175.85 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.13 part goes place [341.6,916.3,-65.4] first 27693 nth 1
+    index: least 133.23 mm to the card's box; least 133.37 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 141.41 mm to the card's box; least 145.08 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 189.00 mm to the card's box; least 190.43 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 162.76 mm to the card's box; least 166.97 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 183.51 mm to the card's box; least 183.60 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.23 part goes place [334.4,917.2,-84.7] first 27693 nth 2
+    index: least 154.07 mm to the card's box; least 158.84 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 155.49 mm to the card's box; least 155.93 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 197.86 mm to the card's box; least 197.94 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 172.73 mm to the card's box; least 172.82 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 208.19 mm to the card's box; least 209.40 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.25 part goes place [343.4,908.2,-97.7] first 27693 nth 4
+    index: least 150.34 mm to the card's box; least 150.52 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 158.80 mm to the card's box; least 163.38 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 208.53 mm to the card's box; least 208.94 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 181.00 mm to the card's box; least 182.82 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 197.20 mm to the card's box; least 197.28 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.49 part goes place [349.7,911.5,-103.6] first 27693 nth 3
+    index: least 150.86 mm to the card's box; least 150.94 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 162.18 mm to the card's box; least 164.82 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 214.32 mm to the card's box; least 215.72 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 185.84 mm to the card's box; least 189.11 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 196.56 mm to the card's box; least 196.64 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+TICK 27700 fold.1 since 27696 drawn donnie.action.fold.2 step 1
+  BOTTLE whiskey_bottle kind whiskey_bottle place [328.0,880.0,199.0] turn [0.0000,0.0000,0.0000,1.0000] held by null; foot at y 740.00 mm
+    index: least 111.58 mm to the surface (index_1_L); vertices inside the solid 0
+    middle: least 85.54 mm to the surface (middle_1_L); vertices inside the solid 0
+    pinky: least 54.79 mm to the surface (pinky_1_L); vertices inside the solid 0
+    ring: least 66.90 mm to the surface (ring_1_L); vertices inside the solid 0
+    thumb: least 156.26 mm to the surface (thumb_1_L); vertices inside the solid 0
+  CARD card.11 part goes place [333.9,904.9,-88.9] first 27693 nth 0
+    index: least 149.43 mm to the card's box; least 149.68 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 156.21 mm to the card's box; least 161.58 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 204.08 mm to the card's box; least 204.28 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 177.31 mm to the card's box; least 178.75 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 197.42 mm to the card's box; least 197.49 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.13 part goes place [317.4,902.1,-82.5] first 27693 nth 1
+    index: least 155.50 mm to the card's box; least 156.24 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 158.49 mm to the card's box; least 163.15 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 202.29 mm to the card's box; least 202.36 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 177.22 mm to the card's box; least 177.99 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 206.33 mm to the card's box; least 206.39 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.23 part goes place [308.0,902.9,-104.6] first 27693 nth 2
+    index: least 171.35 mm to the card's box; least 171.40 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 168.63 mm to the card's box; least 168.70 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 212.67 mm to the card's box; least 212.74 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 186.40 mm to the card's box; least 186.47 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 229.92 mm to the card's box; least 230.40 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.25 part goes place [318.9,893.4,-115.8] first 27693 nth 4
+    index: least 172.83 mm to the card's box; least 174.67 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 177.50 mm to the card's box; least 179.21 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 223.41 mm to the card's box; least 223.47 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 196.86 mm to the card's box; least 196.93 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 222.58 mm to the card's box; least 222.63 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.49 part goes place [327.6,896.3,-125.8] first 27693 nth 3
+    index: least 174.41 mm to the card's box; least 175.14 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 182.28 mm to the card's box; least 186.64 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 232.68 mm to the card's box; least 232.75 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 204.94 mm to the card's box; least 205.54 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 221.57 mm to the card's box; least 221.63 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+TICK 27701 fold.1 since 27696 drawn donnie.action.fold.2 step 1
+  BOTTLE whiskey_bottle kind whiskey_bottle place [328.0,880.0,199.0] turn [0.0000,0.0000,0.0000,1.0000] held by null; foot at y 740.00 mm
+    index: least 111.58 mm to the surface (index_1_L); vertices inside the solid 0
+    middle: least 85.54 mm to the surface (middle_1_L); vertices inside the solid 0
+    pinky: least 54.79 mm to the surface (pinky_1_L); vertices inside the solid 0
+    ring: least 66.90 mm to the surface (ring_1_L); vertices inside the solid 0
+    thumb: least 156.26 mm to the surface (thumb_1_L); vertices inside the solid 0
+  CARD card.11 part goes place [313.7,891.6,-108.2] first 27693 nth 0
+    index: least 170.25 mm to the card's box; least 171.63 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 173.92 mm to the card's box; least 176.17 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 218.70 mm to the card's box; least 218.76 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 192.72 mm to the card's box; least 192.85 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 220.68 mm to the card's box; least 220.74 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.13 part goes place [294.7,887.8,-98.5] first 27693 nth 1
+    index: least 177.10 mm to the card's box; least 179.59 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 175.28 mm to the card's box; least 176.38 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 215.34 mm to the card's box; least 215.40 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 190.79 mm to the card's box; least 190.85 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 230.58 mm to the card's box; least 230.95 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.23 part goes place [283.2,888.5,-123.0] first 27693 nth 2
+    index: least 187.92 mm to the card's box; least 187.97 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 184.95 mm to the card's box; least 185.00 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 229.39 mm to the card's box; least 229.45 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 202.71 mm to the card's box; least 202.77 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 245.29 mm to the card's box; least 245.34 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.25 part goes place [295.7,878.6,-132.0] first 27693 nth 4
+    index: least 194.78 mm to the card's box; least 198.57 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 194.89 mm to the card's box; least 195.04 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 238.26 mm to the card's box; least 238.31 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 211.93 mm to the card's box; least 211.98 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 247.52 mm to the card's box; least 248.79 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.49 part goes place [306.6,881.1,-146.0] first 27693 nth 3
+    index: least 197.77 mm to the card's box; least 200.21 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 201.62 mm to the card's box; least 203.95 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 249.67 mm to the card's box; least 249.71 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 222.51 mm to the card's box; least 222.56 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 247.37 mm to the card's box; least 247.45 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+TICK 27702 fold.1 since 27696 drawn donnie.action.fold.2 step 1
+  BOTTLE whiskey_bottle kind whiskey_bottle place [328.0,880.0,199.0] turn [0.0000,0.0000,0.0000,1.0000] held by null; foot at y 740.00 mm
+    index: least 111.58 mm to the surface (index_1_L); vertices inside the solid 0
+    middle: least 85.54 mm to the surface (middle_1_L); vertices inside the solid 0
+    pinky: least 54.79 mm to the surface (pinky_1_L); vertices inside the solid 0
+    ring: least 66.90 mm to the surface (ring_1_L); vertices inside the solid 0
+    thumb: least 156.26 mm to the surface (thumb_1_L); vertices inside the solid 0
+  CARD card.11 part goes place [294.9,878.3,-126.2] first 27693 nth 0
+    index: least 191.33 mm to the card's box; least 195.19 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 191.65 mm to the card's box; least 192.05 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 234.39 mm to the card's box; least 234.44 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 208.40 mm to the card's box; least 208.45 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 243.95 mm to the card's box; least 244.68 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.13 part goes place [273.5,873.5,-113.3] first 27693 nth 1
+    index: least 196.78 mm to the card's box; least 197.50 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 191.47 mm to the card's box; least 191.51 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 229.95 mm to the card's box; least 230.00 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 205.48 mm to the card's box; least 205.52 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 252.77 mm to the card's box; least 256.06 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.23 part goes place [260.0,874.1,-139.8] first 27693 nth 2
+    index: least 206.45 mm to the card's box; least 206.49 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 203.71 mm to the card's box; least 203.76 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 248.39 mm to the card's box; least 248.43 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 221.65 mm to the card's box; least 221.69 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 262.69 mm to the card's box; least 262.73 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.25 part goes place [273.8,863.7,-146.5] first 27693 nth 4
+    index: least 214.57 mm to the card's box; least 215.16 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 211.26 mm to the card's box; least 211.29 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 253.98 mm to the card's box; least 254.02 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 228.05 mm to the card's box; least 228.09 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 269.66 mm to the card's box; least 272.09 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.49 part goes place [286.7,865.9,-164.2] first 27693 nth 3
+    index: least 220.45 mm to the card's box; least 223.28 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 220.65 mm to the card's box; least 221.03 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 267.24 mm to the card's box; least 267.27 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 239.93 mm to the card's box; least 239.97 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 271.96 mm to the card's box; least 273.32 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+TICK 27703 fold.1 since 27696 drawn donnie.action.fold.2 step 1
+  BOTTLE whiskey_bottle kind whiskey_bottle place [328.0,880.0,199.0] turn [0.0000,0.0000,0.0000,1.0000] held by null; foot at y 740.00 mm
+    index: least 111.58 mm to the surface (index_1_L); vertices inside the solid 0
+    middle: least 85.54 mm to the surface (middle_1_L); vertices inside the solid 0
+    pinky: least 54.79 mm to the surface (pinky_1_L); vertices inside the solid 0
+    ring: least 66.90 mm to the surface (ring_1_L); vertices inside the solid 0
+    thumb: least 156.26 mm to the surface (thumb_1_L); vertices inside the solid 0
+  CARD card.11 part goes place [277.3,865.0,-142.8] first 27693 nth 0
+    index: least 210.86 mm to the card's box; least 212.46 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 208.34 mm to the card's box; least 208.44 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 250.71 mm to the card's box; least 250.74 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 224.85 mm to the card's box; least 224.88 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 265.11 mm to the card's box; least 268.25 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.13 part goes place [253.9,859.2,-127.0] first 27693 nth 1
+    index: least 213.86 mm to the card's box; least 213.89 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 207.58 mm to the card's box; least 207.61 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 245.52 mm to the card's box; least 245.56 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 221.29 mm to the card's box; least 221.33 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 271.81 mm to the card's box; least 272.53 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.23 part goes place [238.4,859.7,-155.1] first 27693 nth 2
+    index: least 225.74 mm to the card's box; least 225.77 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 223.03 mm to the card's box; least 223.06 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 268.62 mm to the card's box; least 268.65 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 241.44 mm to the card's box; least 241.48 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 281.72 mm to the card's box; least 281.74 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.25 part goes place [253.3,848.8,-159.3] first 27693 nth 4
+    index: least 231.88 mm to the card's box; least 231.90 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 227.58 mm to the card's box; least 227.61 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 270.05 mm to the card's box; least 270.07 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 244.19 mm to the card's box; least 244.22 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 288.63 mm to the card's box; least 288.74 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.49 part goes place [267.8,850.7,-180.5] first 27693 nth 3
+    index: least 240.76 mm to the card's box; least 241.21 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 238.64 mm to the card's box; least 238.67 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 284.48 mm to the card's box; least 284.51 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 257.05 mm to the card's box; least 257.08 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 294.11 mm to the card's box; least 296.71 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+TICK 27704 fold.1 since 27696 drawn donnie.action.fold.2 step 2
+  BOTTLE whiskey_bottle kind whiskey_bottle place [328.0,880.0,199.0] turn [0.0000,0.0000,0.0000,1.0000] held by null; foot at y 740.00 mm
+    index: least 101.43 mm to the surface (index_1_L); vertices inside the solid 0
+    middle: least 73.94 mm to the surface (middle_1_L); vertices inside the solid 0
+    pinky: least 42.06 mm to the surface (pinky_1_L); vertices inside the solid 0
+    ring: least 53.17 mm to the surface (ring_1_L); vertices inside the solid 0
+    thumb: least 140.56 mm to the surface (thumb_1_L); vertices inside the solid 0
+  CARD card.11 part goes place [260.9,851.6,-158.0] first 27693 nth 0
+    index: least 203.11 mm to the card's box; least 203.15 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 200.01 mm to the card's box; least 200.05 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 246.71 mm to the card's box; least 246.75 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 218.73 mm to the card's box; least 218.77 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 260.77 mm to the card's box; least 261.95 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.13 part goes place [235.8,844.8,-139.5] first 27693 nth 1
+    index: least 203.76 mm to the card's box; least 203.79 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 198.14 mm to the card's box; least 198.17 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 240.25 mm to the card's box; least 240.29 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 214.05 mm to the card's box; least 214.09 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 264.48 mm to the card's box; least 264.51 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.23 part goes place [218.4,845.2,-168.8] first 27693 nth 2
+    index: least 220.71 mm to the card's box; least 220.73 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 219.00 mm to the card's box; least 219.03 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 267.80 mm to the card's box; least 267.84 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 238.93 mm to the card's box; least 238.97 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 277.83 mm to the card's box; least 277.86 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.25 part goes place [234.0,833.9,-170.3] first 27693 nth 4
+    index: least 222.19 mm to the card's box; least 222.21 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 218.32 mm to the card's box; least 218.34 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 263.47 mm to the card's box; least 263.50 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 235.94 mm to the card's box; least 235.97 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 281.27 mm to the card's box; least 281.29 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.49 part goes place [250.0,835.4,-194.8] first 27693 nth 3
+    index: least 233.35 mm to the card's box; least 233.37 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 231.50 mm to the card's box; least 231.52 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 279.86 mm to the card's box; least 279.89 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 251.09 mm to the card's box; least 251.11 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 289.95 mm to the card's box; least 290.30 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+TICK 27705 fold.1 since 27696 drawn donnie.action.fold.2 step 2
+  BOTTLE whiskey_bottle kind whiskey_bottle place [328.0,880.0,199.0] turn [0.0000,0.0000,0.0000,1.0000] held by null; foot at y 740.00 mm
+    index: least 101.43 mm to the surface (index_1_L); vertices inside the solid 0
+    middle: least 73.94 mm to the surface (middle_1_L); vertices inside the solid 0
+    pinky: least 42.06 mm to the surface (pinky_1_L); vertices inside the solid 0
+    ring: least 53.17 mm to the surface (ring_1_L); vertices inside the solid 0
+    thumb: least 140.56 mm to the surface (thumb_1_L); vertices inside the solid 0
+  CARD card.11 part goes place [245.8,838.2,-171.7] first 27693 nth 0
+    index: least 218.49 mm to the card's box; least 218.51 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 215.19 mm to the card's box; least 215.22 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 261.42 mm to the card's box; least 261.45 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 233.50 mm to the card's box; least 233.53 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 277.08 mm to the card's box; least 277.18 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.13 part goes place [219.2,830.4,-150.8] first 27693 nth 1
+    index: least 219.00 mm to the card's box; least 219.02 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 212.85 mm to the card's box; least 212.88 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 254.61 mm to the card's box; least 254.64 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 228.57 mm to the card's box; least 228.59 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 279.47 mm to the card's box; least 279.49 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.23 part goes place [200.0,830.8,-181.0] first 27693 nth 2
+    index: least 240.18 mm to the card's box; least 240.20 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 238.22 mm to the card's box; least 238.24 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 286.29 mm to the card's box; least 286.31 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 257.60 mm to the card's box; least 257.63 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 297.01 mm to the card's box; least 297.02 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.25 part goes place [216.0,818.9,-179.5] first 27693 nth 4
+    index: least 238.17 mm to the card's box; least 238.18 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 233.61 mm to the card's box; least 233.63 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 277.57 mm to the card's box; least 277.59 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 250.52 mm to the card's box; least 250.54 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 297.18 mm to the card's box; least 297.18 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.49 part goes place [233.3,820.1,-207.1] first 27693 nth 3
+    index: least 250.27 mm to the card's box; least 250.28 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 247.96 mm to the card's box; least 247.97 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 295.19 mm to the card's box; least 295.21 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 266.78 mm to the card's box; least 266.80 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 307.03 mm to the card's box; least 307.04 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+TICK 27706 fold.1 since 27696 drawn donnie.action.fold.2 step 2
+  BOTTLE whiskey_bottle kind whiskey_bottle place [328.0,880.0,199.0] turn [0.0000,0.0000,0.0000,1.0000] held by null; foot at y 740.00 mm
+    index: least 101.43 mm to the surface (index_1_L); vertices inside the solid 0
+    middle: least 73.94 mm to the surface (middle_1_L); vertices inside the solid 0
+    pinky: least 42.06 mm to the surface (pinky_1_L); vertices inside the solid 0
+    ring: least 53.17 mm to the surface (ring_1_L); vertices inside the solid 0
+    thumb: least 140.56 mm to the surface (thumb_1_L); vertices inside the solid 0
+  CARD card.11 part goes place [231.9,824.7,-184.1] first 27693 nth 0
+    index: least 233.91 mm to the card's box; least 233.92 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 230.40 mm to the card's box; least 230.42 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 275.92 mm to the card's box; least 275.94 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 248.20 mm to the card's box; least 248.22 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 292.29 mm to the card's box; least 292.30 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.13 part goes place [204.2,816.0,-161.1] first 27693 nth 1
+    index: least 234.38 mm to the card's box; least 234.39 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 227.53 mm to the card's box; least 227.55 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 268.90 mm to the card's box; least 268.92 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 243.15 mm to the card's box; least 243.16 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 294.40 mm to the card's box; least 294.41 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.23 part goes place [183.2,816.3,-191.7] first 27693 nth 2
+    index: least 259.07 mm to the card's box; least 259.08 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 256.80 mm to the card's box; least 256.81 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 303.88 mm to the card's box; least 303.90 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 275.53 mm to the card's box; least 275.54 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 315.56 mm to the card's box; least 315.57 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.25 part goes place [199.3,803.9,-186.9] first 27693 nth 4
+    index: least 253.83 mm to the card's box; least 253.83 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 248.21 mm to the card's box; least 248.22 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 291.18 mm to the card's box; least 291.19 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 264.71 mm to the card's box; least 264.72 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 312.65 mm to the card's box; least 312.65 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.49 part goes place [217.6,804.8,-217.4] first 27693 nth 3
+    index: least 266.72 mm to the card's box; least 266.72 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 263.95 mm to the card's box; least 263.96 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 309.87 mm to the card's box; least 309.88 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 281.95 mm to the card's box; least 281.95 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 323.27 mm to the card's box; least 323.27 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+TICK 27707 fold.1 since 27696 drawn donnie.action.fold.2 step 2
+  BOTTLE whiskey_bottle kind whiskey_bottle place [328.0,880.0,199.0] turn [0.0000,0.0000,0.0000,1.0000] held by null; foot at y 740.00 mm
+    index: least 101.43 mm to the surface (index_1_L); vertices inside the solid 0
+    middle: least 73.94 mm to the surface (middle_1_L); vertices inside the solid 0
+    pinky: least 42.06 mm to the surface (pinky_1_L); vertices inside the solid 0
+    ring: least 53.17 mm to the surface (ring_1_L); vertices inside the solid 0
+    thumb: least 140.56 mm to the surface (thumb_1_L); vertices inside the solid 0
+  CARD card.11 part goes place [219.3,811.2,-195.0] first 27693 nth 0
+    index: least 249.06 mm to the card's box; least 249.06 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 245.15 mm to the card's box; least 245.16 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 289.95 mm to the card's box; least 289.96 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 262.53 mm to the card's box; least 262.54 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 307.07 mm to the card's box; least 307.07 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.13 part goes place [190.7,801.5,-170.1] first 27693 nth 1
+    index: least 249.55 mm to the card's box; least 249.55 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 242.03 mm to the card's box; least 242.04 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 282.79 mm to the card's box; least 282.80 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 257.44 mm to the card's box; least 257.45 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 308.99 mm to the card's box; least 309.00 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.23 part goes place [168.0,801.7,-200.8] first 27693 nth 2
+    index: least 276.77 mm to the card's box; least 276.78 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 274.11 mm to the card's box; least 274.12 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 320.08 mm to the card's box; least 320.09 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 292.16 mm to the card's box; least 292.16 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 332.95 mm to the card's box; least 332.95 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.25 part goes place [184.0,788.8,-192.6] first 27693 nth 4
+    index: least 268.89 mm to the card's box; least 268.90 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 262.24 mm to the card's box; least 262.25 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 304.04 mm to the card's box; least 304.05 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 278.26 mm to the card's box; least 278.26 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 327.30 mm to the card's box; least 327.30 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.49 part goes place [203.0,789.5,-225.8] first 27693 nth 3
+    index: least 282.48 mm to the card's box; least 282.49 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 278.76 mm to the card's box; least 278.76 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 323.71 mm to the card's box; least 323.71 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 296.35 mm to the card's box; least 296.35 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 338.80 mm to the card's box; least 338.80 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+TICK 27708 fold.1 since 27696 drawn donnie.action.fold.2 step 3
+  BOTTLE whiskey_bottle kind whiskey_bottle place [328.0,880.0,199.0] turn [0.0000,0.0000,0.0000,1.0000] held by null; foot at y 740.00 mm
+    index: least 95.88 mm to the surface (index_1_L); vertices inside the solid 0
+    middle: least 68.41 mm to the surface (middle_1_L); vertices inside the solid 0
+    pinky: least 27.28 mm to the surface (pinky_1_L); vertices inside the solid 0
+    ring: least 44.95 mm to the surface (ring_1_L); vertices inside the solid 0
+    thumb: least 120.58 mm to the surface (thumb_1_L); vertices inside the solid 0
+  CARD card.11 part landed place [208.0,797.7,-204.6] first 27693 nth 0
+    index: least 222.36 mm to the card's box; least 222.36 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 220.46 mm to the card's box; least 220.46 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 270.15 mm to the card's box; least 270.17 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 240.41 mm to the card's box; least 240.42 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 281.78 mm to the card's box; least 281.79 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.13 part landed place [178.7,787.0,-178.0] first 27693 nth 1
+    index: least 220.58 mm to the card's box; least 220.58 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 215.50 mm to the card's box; least 215.50 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 260.06 mm to the card's box; least 260.07 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 232.21 mm to the card's box; least 232.22 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 282.93 mm to the card's box; least 282.93 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.23 part goes place [154.4,787.2,-208.4] first 27693 nth 2
+    index: least 251.97 mm to the card's box; least 251.97 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 251.02 mm to the card's box; least 251.02 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 301.38 mm to the card's box; least 301.39 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 271.41 mm to the card's box; least 271.41 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 309.12 mm to the card's box; least 309.12 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.25 part goes place [169.9,773.7,-196.6] first 27693 nth 4
+    index: least 239.38 mm to the card's box; least 239.39 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 234.73 mm to the card's box; least 234.74 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 279.67 mm to the card's box; least 279.67 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 251.73 mm to the card's box; least 251.73 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 300.51 mm to the card's box; least 300.52 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.49 part goes place [189.4,774.2,-232.2] first 27693 nth 3
+    index: least 255.36 mm to the card's box; least 255.37 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 253.50 mm to the card's box; least 253.51 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 302.21 mm to the card's box; least 302.21 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 272.82 mm to the card's box; least 272.82 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 313.33 mm to the card's box; least 313.34 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+TICK 27709 fold.1 since 27696 drawn donnie.action.fold.2 step 3
+  BOTTLE whiskey_bottle kind whiskey_bottle place [328.0,880.0,199.0] turn [0.0000,0.0000,0.0000,1.0000] held by null; foot at y 740.00 mm
+    index: least 95.88 mm to the surface (index_1_L); vertices inside the solid 0
+    middle: least 68.41 mm to the surface (middle_1_L); vertices inside the solid 0
+    pinky: least 27.28 mm to the surface (pinky_1_L); vertices inside the solid 0
+    ring: least 44.95 mm to the surface (ring_1_L); vertices inside the solid 0
+    thumb: least 120.58 mm to the surface (thumb_1_L); vertices inside the solid 0
+  CARD card.11 part landed place [197.2,784.1,-213.4] first 27693 nth 0
+    index: least 236.19 mm to the card's box; least 236.20 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 233.87 mm to the card's box; least 233.87 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 282.43 mm to the card's box; least 282.44 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 253.08 mm to the card's box; least 253.08 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 295.52 mm to the card's box; least 295.52 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.13 part landed place [167.5,772.5,-185.3] first 27693 nth 1
+    index: least 234.60 mm to the card's box; least 234.61 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 228.66 mm to the card's box; least 228.67 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 272.36 mm to the card's box; least 272.36 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 245.02 mm to the card's box; least 245.02 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 296.48 mm to the card's box; least 296.48 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.23 part landed place [142.4,772.6,-214.4] first 27693 nth 2
+    index: least 265.41 mm to the card's box; least 265.42 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 263.84 mm to the card's box; least 263.84 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 312.77 mm to the card's box; least 312.77 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 283.31 mm to the card's box; least 283.31 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 322.77 mm to the card's box; least 322.78 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.25 part landed place [157.1,758.6,-198.7] first 27693 nth 4
+    index: least 252.08 mm to the card's box; least 252.10 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 246.05 mm to the card's box; least 246.06 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 289.48 mm to the card's box; least 289.48 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 262.37 mm to the card's box; least 262.38 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 313.01 mm to the card's box; least 313.02 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.49 part landed place [176.9,758.8,-236.6] first 27693 nth 3
+    index: least 268.51 mm to the card's box; least 268.53 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 265.92 mm to the card's box; least 265.93 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 312.86 mm to the card's box; least 312.87 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 284.14 mm to the card's box; least 284.15 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 326.74 mm to the card's box; least 326.75 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+TICK 27710 fold.1 since 27696 drawn donnie.action.fold.2 step 3
+  BOTTLE whiskey_bottle kind whiskey_bottle place [328.0,880.0,199.0] turn [0.0000,0.0000,0.0000,1.0000] held by null; foot at y 740.00 mm
+    index: least 95.88 mm to the surface (index_1_L); vertices inside the solid 0
+    middle: least 68.41 mm to the surface (middle_1_L); vertices inside the solid 0
+    pinky: least 27.28 mm to the surface (pinky_1_L); vertices inside the solid 0
+    ring: least 44.95 mm to the surface (ring_1_L); vertices inside the solid 0
+    thumb: least 120.58 mm to the surface (thumb_1_L); vertices inside the solid 0
+  CARD card.11 part landed place [186.5,770.6,-222.3] first 27693 nth 0
+    index: least 250.76 mm to the card's box; least 250.78 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 248.07 mm to the card's box; least 248.08 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 295.48 mm to the card's box; least 295.48 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 266.55 mm to the card's box; least 266.56 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 309.86 mm to the card's box; least 309.87 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.13 part landed place [156.2,758.0,-192.7] first 27693 nth 1
+    index: least 249.40 mm to the card's box; least 249.42 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 242.71 mm to the card's box; least 242.72 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 285.48 mm to the card's box; least 285.49 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 258.70 mm to the card's box; least 258.71 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 310.69 mm to the card's box; least 310.70 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.23 part landed place [131.2,758.0,-219.7] first 27693 nth 2
+    index: least 278.35 mm to the card's box; least 278.37 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 276.17 mm to the card's box; least 276.18 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 323.59 mm to the card's box; least 323.59 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 294.70 mm to the card's box; least 294.71 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 335.85 mm to the card's box; least 335.87 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.25 part landed place [145.0,743.4,-200.0] first 27693 nth 4
+    index: least 264.85 mm to the card's box; least 264.88 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 257.51 mm to the card's box; least 257.53 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 299.33 mm to the card's box; least 299.34 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 273.12 mm to the card's box; least 273.13 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 325.48 mm to the card's box; least 325.50 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+  CARD card.49 part landed place [165.0,743.4,-240.0] first 27693 nth 3
+    index: least 281.67 mm to the card's box; least 281.69 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    middle: least 278.04 mm to the card's box; least 278.06 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    pinky: least 323.48 mm to the card's box; least 323.49 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    ring: least 295.48 mm to the card's box; least 295.50 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+    thumb: least 339.72 mm to the card's box; least 339.73 mm to a corner of it; vertices inside the box 0; vertices over or under its outline (square to its face) 0
+TOTALS over the ticks read:
+  whiskey_bottle index: least 95.88 mm (tick 27708); ticks with a vertex inside 0
+  whiskey_bottle middle: least 68.41 mm (tick 27708); ticks with a vertex inside 0
+  whiskey_bottle pinky: least 27.28 mm (tick 27708); ticks with a vertex inside 0
+  whiskey_bottle ring: least 44.95 mm (tick 27708); ticks with a vertex inside 0
+  whiskey_bottle thumb: least 120.58 mm (tick 27708); ticks with a vertex inside 0
+  whiskey_bottle ANY: least - mm (); ticks with a vertex inside 0
+  CARD card.11 index: least 103.02 mm (tick 27697); ticks with a vertex inside 0
+  CARD card.11 middle: least 115.26 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.11 pinky: least 155.81 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.11 ring: least 133.89 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.11 thumb: least 127.36 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.13 index: least 106.59 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.13 middle: least 119.71 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.13 pinky: least 162.32 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.13 ring: least 139.53 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.13 thumb: least 133.17 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.23 index: least 110.53 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.23 middle: least 124.54 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.23 pinky: least 168.72 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.23 ring: least 145.25 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.23 thumb: least 138.03 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.25 index: least 110.58 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.25 middle: least 126.47 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.25 pinky: least 174.27 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.25 ring: least 149.20 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.25 thumb: least 139.97 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.49 index: least 111.01 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.49 middle: least 126.05 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.49 pinky: least 172.19 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.49 ring: least 147.86 mm (tick 27696); ticks with a vertex inside 0
+  CARD card.49 thumb: least 140.14 mm (tick 27696); ticks with a vertex inside 0

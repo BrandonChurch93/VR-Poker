@@ -1,0 +1,58 @@
+LINE (37413905)
+ row 5 ticks 27695 to 27698
+   thumb  bottle: by tick 177.40 177.40 177.40 177.40 mm, least 177.40, ticks inside 0 | cards: by tick 152.92 151.51 166.27 186.39 mm, least 151.51; to a corner least 151.62; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   index  bottle: by tick 124.66 124.66 124.66 124.66 mm, least 124.66, ticks inside 0 | cards: by tick 121.86 113.94 124.48 138.38 mm, least 113.94; to a corner least 114.08; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   middle bottle: by tick 96.93 96.93 96.93 96.93 mm, least 96.93, ticks inside 0 | cards: by tick 135.44 127.67 137.57 151.16 mm, least 127.67; to a corner least 127.89; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   ring   bottle: by tick 78.32 78.32 78.32 78.32 mm, least 78.32, ticks inside 0 | cards: by tick 155.79 149.60 160.67 175.18 mm, least 149.60; to a corner least 150.45; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   pinky  bottle: by tick 71.38 71.38 71.38 71.38 mm, least 71.38, ticks inside 0 | cards: by tick 178.83 174.01 186.65 202.83 mm, least 174.01; to a corner least 174.82; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   ALL    bottle least 71.38 mm, ticks with a finger vertex inside 0 of 4; cards least 113.94 mm
+ row 7 ticks 27699 to 27702
+   thumb  bottle: by tick 177.40 168.07 168.07 168.07 mm, least 168.07, ticks inside 0 | cards: by tick 208.72 220.96 245.51 269.53 mm, least 208.72; to a corner least 208.80; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   index  bottle: by tick 124.66 117.13 117.13 117.13 mm, least 117.13, ticks inside 0 | cards: by tick 159.82 172.07 194.91 216.95 mm, least 159.82; to a corner least 159.89; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   middle bottle: by tick 96.93 90.75 90.75 90.75 mm, least 90.75, ticks inside 0 | cards: by tick 169.38 179.32 198.40 216.79 mm, least 169.38; to a corner least 170.69; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   ring   bottle: by tick 78.32 71.21 71.21 71.21 mm, least 71.21, ticks inside 0 | cards: by tick 192.54 200.39 215.54 231.05 mm, least 192.54; to a corner least 196.46; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   pinky  bottle: by tick 71.38 61.67 61.67 61.67 mm, least 61.67, ticks inside 0 | cards: by tick 220.60 226.06 240.19 255.54 mm, least 220.60; to a corner least 224.05; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   ALL    bottle least 61.67 mm, ticks with a finger vertex inside 0 of 4; cards least 159.82 mm
+ row 8 ticks 27703 to 27706
+   thumb  bottle: by tick 168.07 144.24 144.24 144.24 mm, least 144.24, ticks inside 0 | cards: by tick 290.94 273.54 289.81 305.08 mm, least 273.54; to a corner least 274.43; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   index  bottle: by tick 117.13 101.14 101.14 101.14 mm, least 101.14, ticks inside 0 | cards: by tick 236.64 215.84 231.44 246.98 mm, least 215.84; to a corner least 215.87; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   middle bottle: by tick 90.75 74.45 74.45 74.45 mm, least 74.45, ticks inside 0 | cards: by tick 233.23 210.85 225.79 240.60 mm, least 210.85; to a corner least 210.88; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   ring   bottle: by tick 71.21 55.67 55.67 55.67 mm, least 55.67, ticks inside 0 | cards: by tick 247.38 226.92 241.65 256.34 mm, least 226.92; to a corner least 226.96; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   pinky  bottle: by tick 61.67 42.53 42.53 42.53 mm, least 42.53, ticks inside 0 | cards: by tick 271.61 253.18 267.74 282.14 mm, least 253.18; to a corner least 253.22; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   ALL    bottle least 42.53 mm, ticks with a finger vertex inside 0 of 4; cards least 210.85 mm
+ row 9 ticks 27707 to 27710
+   thumb  bottle: by tick 144.24 120.58 120.58 120.58 mm, least 120.58, ticks inside 0 | cards: by tick 319.93 281.78 295.52 309.86 mm, least 281.78; to a corner least 281.79; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   index  bottle: by tick 101.14 95.88 95.88 95.88 mm, least 95.88, ticks inside 0 | cards: by tick 262.17 220.58 234.60 249.40 mm, least 220.58; to a corner least 220.58; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   middle bottle: by tick 74.45 68.41 68.41 68.41 mm, least 68.41, ticks inside 0 | cards: by tick 255.15 215.50 228.66 242.71 mm, least 215.50; to a corner least 215.50; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   ring   bottle: by tick 55.67 44.95 44.95 44.95 mm, least 44.95, ticks inside 0 | cards: by tick 270.69 232.21 245.02 258.70 mm, least 232.21; to a corner least 232.22; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   pinky  bottle: by tick 42.53 27.28 27.28 27.28 mm, least 27.28, ticks inside 0 | cards: by tick 296.10 260.06 272.36 285.48 mm, least 260.06; to a corner least 260.07; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   ALL    bottle least 27.28 mm, ticks with a finger vertex inside 0 of 4; cards least 215.50 mm
+FOLD TRIAL (0e57a428)
+ row 5 ticks 27695 to 27698
+   thumb  bottle: by tick 177.40 159.52 159.52 159.52 mm, least 159.52, ticks inside 0 | cards: by tick 152.92 127.36 140.66 154.91 mm, least 127.36; to a corner least 127.49; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   index  bottle: by tick 124.66 114.87 114.87 114.87 mm, least 114.87, ticks inside 0 | cards: by tick 121.86 103.29 103.02 113.16 mm, least 103.02; to a corner least 103.15; ticks inside a card 0; ticks with a vertex square over or under a card 1
+   middle bottle: by tick 96.93 88.83 88.83 88.83 mm, least 88.83, ticks inside 0 | cards: by tick 135.44 115.26 116.79 126.27 mm, least 115.26; to a corner least 118.31; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   ring   bottle: by tick 78.32 70.20 70.20 70.20 mm, least 70.20, ticks inside 0 | cards: by tick 155.79 133.89 138.26 148.59 mm, least 133.89; to a corner least 139.74; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   pinky  bottle: by tick 71.38 58.53 58.53 58.53 mm, least 58.53, ticks inside 0 | cards: by tick 178.83 155.81 162.94 174.46 mm, least 155.81; to a corner least 161.60; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   ALL    bottle least 58.53 mm, ticks with a finger vertex inside 0 of 4; cards least 103.02 mm
+ row 7 ticks 27699 to 27702
+   thumb  bottle: by tick 159.52 156.26 156.26 156.26 mm, least 156.26, ticks inside 0 | cards: by tick 175.77 197.42 220.68 243.95 mm, least 175.77; to a corner least 175.85; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   index  bottle: by tick 114.87 111.58 111.58 111.58 mm, least 111.58, ticks inside 0 | cards: by tick 127.72 149.43 170.25 191.33 mm, least 127.72; to a corner least 127.86; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   middle bottle: by tick 88.83 85.54 85.54 85.54 mm, least 85.54, ticks inside 0 | cards: by tick 138.36 156.21 173.92 191.47 mm, least 138.36; to a corner least 141.49; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   ring   bottle: by tick 70.20 66.90 66.90 66.90 mm, least 66.90, ticks inside 0 | cards: by tick 161.07 177.22 190.79 205.48 mm, least 161.07; to a corner least 165.92; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   pinky  bottle: by tick 58.53 54.79 54.79 54.79 mm, least 54.79, ticks inside 0 | cards: by tick 188.17 202.29 215.34 229.95 mm, least 188.17; to a corner least 190.30; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   ALL    bottle least 54.79 mm, ticks with a finger vertex inside 0 of 4; cards least 127.72 mm
+ row 8 ticks 27703 to 27706
+   thumb  bottle: by tick 156.26 140.56 140.56 140.56 mm, least 140.56, ticks inside 0 | cards: by tick 265.11 260.77 277.08 292.29 mm, least 260.77; to a corner least 261.95; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   index  bottle: by tick 111.58 101.43 101.43 101.43 mm, least 101.43, ticks inside 0 | cards: by tick 210.86 203.11 218.49 233.91 mm, least 203.11; to a corner least 203.15; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   middle bottle: by tick 85.54 73.94 73.94 73.94 mm, least 73.94, ticks inside 0 | cards: by tick 207.58 198.14 212.85 227.53 mm, least 198.14; to a corner least 198.17; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   ring   bottle: by tick 66.90 53.17 53.17 53.17 mm, least 53.17, ticks inside 0 | cards: by tick 221.29 214.05 228.57 243.15 mm, least 214.05; to a corner least 214.09; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   pinky  bottle: by tick 54.79 42.06 42.06 42.06 mm, least 42.06, ticks inside 0 | cards: by tick 245.52 240.25 254.61 268.90 mm, least 240.25; to a corner least 240.29; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   ALL    bottle least 42.06 mm, ticks with a finger vertex inside 0 of 4; cards least 198.14 mm
+ row 9 ticks 27707 to 27710
+   thumb  bottle: by tick 140.56 120.58 120.58 120.58 mm, least 120.58, ticks inside 0 | cards: by tick 307.07 281.78 295.52 309.86 mm, least 281.78; to a corner least 281.79; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   index  bottle: by tick 101.43 95.88 95.88 95.88 mm, least 95.88, ticks inside 0 | cards: by tick 249.06 220.58 234.60 249.40 mm, least 220.58; to a corner least 220.58; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   middle bottle: by tick 73.94 68.41 68.41 68.41 mm, least 68.41, ticks inside 0 | cards: by tick 242.03 215.50 228.66 242.71 mm, least 215.50; to a corner least 215.50; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   ring   bottle: by tick 53.17 44.95 44.95 44.95 mm, least 44.95, ticks inside 0 | cards: by tick 257.44 232.21 245.02 258.70 mm, least 232.21; to a corner least 232.22; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   pinky  bottle: by tick 42.06 27.28 27.28 27.28 mm, least 27.28, ticks inside 0 | cards: by tick 282.79 260.06 272.36 285.48 mm, least 260.06; to a corner least 260.07; ticks inside a card 0; ticks with a vertex square over or under a card 0
+   ALL    bottle least 27.28 mm, ticks with a finger vertex inside 0 of 4; cards least 215.50 mm

@@ -1,0 +1,54 @@
+lines 254200 254200
+S rows 246000 with any difference 0 largest mm 0.0 ; W rows 8200 rows whose action/clip/step columns differ (W and S) 0
+W rows with wrist differing at all: 39
+('Vince', 'ante.2', 3540) rows 5 ticks 3580 to 3596 largest mm 14.6516
+   tick 3580 clip vince.action.push-a-bet.3 step 10 drawn vince.action.push-a-bet.3 10 d mm 7.1660
+   tick 3584 clip vince.action.push-a-bet.3 step 11 drawn vince.action.push-a-bet.3 11 d mm 13.7875
+   tick 3588 clip vince.action.push-a-bet.3 step 12 drawn vince.action.push-a-bet.3 12 d mm 14.6516
+   tick 3592 clip vince.action.push-a-bet.3 step 13 drawn vince.action.push-a-bet.3 13 d mm 9.5895
+   tick 3596 clip vince.action.push-a-bet.3 step 14 drawn vince.action.push-a-bet.3 14 d mm 0.7557
+('Donnie', 'ante.0', 8848) rows 3 ticks 8900 to 8908 largest mm 5.3954
+   tick 8900 clip donnie.action.push-a-bet.1 step 13 drawn donnie.action.push-a-bet.1 13 d mm 2.6977
+   tick 8904 clip donnie.action.push-a-bet.1 step 14 drawn donnie.action.push-a-bet.1 14 d mm 5.3954
+   tick 8908 clip donnie.action.push-a-bet.1 step 15 drawn donnie.action.push-a-bet.1 15 d mm 2.6764
+('Vince', 'ante.1', 8880) rows 3 ticks 8944 to 8952 largest mm 10.9303
+   tick 8944 clip vince.action.push-a-bet.2 step 16 drawn vince.action.push-a-bet.2 16 d mm 8.1349
+   tick 8948 clip vince.action.push-a-bet.2 step 17 drawn vince.action.push-a-bet.2 17 d mm 10.9303
+   tick 8952 clip vince.action.push-a-bet.2 step 18 drawn vince.action.push-a-bet.2 18 d mm 8.3712
+('Vince', 'push a bet.0', 10828) rows 3 ticks 10872 to 10880 largest mm 9.4392
+   tick 10872 clip vince.action.push-a-bet.1 step 11 drawn vince.action.push-a-bet.1 11 d mm 6.1409
+   tick 10876 clip vince.action.push-a-bet.1 step 12 drawn vince.action.push-a-bet.1 12 d mm 9.4392
+   tick 10880 clip vince.action.push-a-bet.1 step 13 drawn vince.action.push-a-bet.1 13 d mm 7.3997
+('Donnie', 'call.0', 11184) rows 2 ticks 11232 to 11236 largest mm 3.5962
+   tick 11232 clip donnie.action.call.1 step 12 drawn donnie.action.call.1 12 d mm 3.5962
+   tick 11236 clip donnie.action.call.1 step 13 drawn donnie.action.call.1 13 d mm 1.7778
+('Vince', 'call.1', 11888) rows 3 ticks 11952 to 11960 largest mm 10.9303
+   tick 11952 clip vince.action.call.2 step 16 drawn vince.action.call.2 16 d mm 8.1349
+   tick 11956 clip vince.action.call.2 step 17 drawn vince.action.call.2 17 d mm 10.9303
+   tick 11960 clip vince.action.call.2 step 18 drawn vince.action.call.2 18 d mm 8.3712
+('Donnie', 'push a bet.0', 13104) rows 3 ticks 13156 to 13164 largest mm 5.3954
+   tick 13156 clip donnie.action.push-a-bet.1 step 13 drawn donnie.action.push-a-bet.1 13 d mm 2.6977
+   tick 13160 clip donnie.action.push-a-bet.1 step 14 drawn donnie.action.push-a-bet.1 14 d mm 5.3954
+   tick 13164 clip donnie.action.push-a-bet.1 step 15 drawn donnie.action.push-a-bet.1 15 d mm 2.6764
+('Vince', 'call.2', 13504) rows 3 ticks 13556 to 13564 largest mm 9.4392
+   tick 13556 clip vince.action.call.3 step 13 drawn vince.action.call.3 13 d mm 6.1409
+   tick 13560 clip vince.action.call.3 step 14 drawn vince.action.call.3 14 d mm 9.4392
+   tick 13564 clip vince.action.call.3 step 15 drawn vince.action.call.3 15 d mm 7.3997
+('Donnie', 'raise.2', 13796) rows 3 ticks 13840 to 13848 largest mm 5.3882
+   tick 13840 clip donnie.action.raise.3 step 11 drawn donnie.action.raise.3 11 d mm 1.7961
+   tick 13844 clip donnie.action.raise.3 step 12 drawn donnie.action.raise.3 12 d mm 3.5921
+   tick 13848 clip donnie.action.raise.3 step 13 drawn donnie.action.raise.3 13 d mm 5.3882
+('Vince', 'call.0', 14276) rows 3 ticks 14320 to 14328 largest mm 9.4392
+   tick 14320 clip vince.action.call.1 step 11 drawn vince.action.call.1 11 d mm 6.1409
+   tick 14324 clip vince.action.call.1 step 12 drawn vince.action.call.1 12 d mm 9.4392
+   tick 14328 clip vince.action.call.1 step 13 drawn vince.action.call.1 13 d mm 7.3997
+('Donnie', 'ante.1', 16028) rows 3 ticks 16072 to 16080 largest mm 5.3954
+   tick 16072 clip donnie.action.push-a-bet.2 step 11 drawn donnie.action.push-a-bet.2 11 d mm 2.6977
+   tick 16076 clip donnie.action.push-a-bet.2 step 12 drawn donnie.action.push-a-bet.2 12 d mm 5.3954
+   tick 16080 clip donnie.action.push-a-bet.2 step 13 drawn donnie.action.push-a-bet.2 13 d mm 2.6764
+('Vince', 'ante.2', 16060) rows 5 ticks 16100 to 16116 largest mm 14.6516
+   tick 16100 clip vince.action.push-a-bet.3 step 10 drawn vince.action.push-a-bet.3 10 d mm 7.1660
+   tick 16104 clip vince.action.push-a-bet.3 step 11 drawn vince.action.push-a-bet.3 11 d mm 13.7875
+   tick 16108 clip vince.action.push-a-bet.3 step 12 drawn vince.action.push-a-bet.3 12 d mm 14.6516
+   tick 16112 clip vince.action.push-a-bet.3 step 13 drawn vince.action.push-a-bet.3 13 d mm 9.5895
+   tick 16116 clip vince.action.push-a-bet.3 step 14 drawn vince.action.push-a-bet.3 14 d mm 0.7557
