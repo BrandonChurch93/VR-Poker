@@ -24,48 +24,48 @@
     9,
     10
    ],
-   "sips": 78,
+   "sips": 76,
    "yawAtFirstStep": {
-    "least": -4.51,
+    "least": -4.6,
     "most": 1.08
    },
    "lookOwnYawInsideASip": {
     "least": -25.69,
     "most": 1.69
    },
-   "sipsWhereTheLookOwnYawPasses12": 34,
+   "sipsWhereTheLookOwnYawPasses12": 31,
    "sipsWithAHandPointInTheStandingGlass": 0,
    "handDeepestMm": 0,
    "nights": [
     {
      "seed": 1,
-     "ticks": 101078,
+     "ticks": 101282,
      "sips": 8,
      "yawAtFirstStep": {
-      "least": -0.98,
+      "least": 0,
       "most": 1.08
      },
      "lookOwnYawInsideASip": {
-      "least": -14.98,
+      "least": -25.69,
       "most": 1.4
      },
-     "sipsWhereTheLookOwnYawPasses12": 2,
+     "sipsWhereTheLookOwnYawPasses12": 3,
      "sipsWithAHandPointInTheStandingGlass": 0,
      "handDeepestMm": 0
     },
     {
      "seed": 2,
      "ticks": 71488,
-     "sips": 6,
+     "sips": 4,
      "yawAtFirstStep": {
       "least": -4.51,
-      "most": 0.21
+      "most": 0
      },
      "lookOwnYawInsideASip": {
       "least": -25.05,
       "most": 0
      },
-     "sipsWhereTheLookOwnYawPasses12": 3,
+     "sipsWhereTheLookOwnYawPasses12": 2,
      "sipsWithAHandPointInTheStandingGlass": 0,
      "handDeepestMm": 0
     },
@@ -87,7 +87,7 @@
     },
     {
      "seed": 4,
-     "ticks": 133438,
+     "ticks": 133332,
      "sips": 14,
      "yawAtFirstStep": {
       "least": -4.51,
@@ -119,17 +119,17 @@
     },
     {
      "seed": 6,
-     "ticks": 101233,
-     "sips": 12,
+     "ticks": 101460,
+     "sips": 11,
      "yawAtFirstStep": {
-      "least": -4.51,
+      "least": -4.59,
       "most": 1.08
      },
      "lookOwnYawInsideASip": {
       "least": -25.05,
-      "most": 1.08
+      "most": 1.22
      },
-     "sipsWhereTheLookOwnYawPasses12": 6,
+     "sipsWhereTheLookOwnYawPasses12": 4,
      "sipsWithAHandPointInTheStandingGlass": 0,
      "handDeepestMm": 0
     },
@@ -151,17 +151,17 @@
     },
     {
      "seed": 8,
-     "ticks": 110201,
-     "sips": 8,
+     "ticks": 109909,
+     "sips": 6,
      "yawAtFirstStep": {
-      "least": -4.51,
+      "least": -4.6,
       "most": 1.08
      },
      "lookOwnYawInsideASip": {
-      "least": -25.05,
+      "least": -25.65,
       "most": 1.08
      },
-     "sipsWhereTheLookOwnYawPasses12": 3,
+     "sipsWhereTheLookOwnYawPasses12": 1,
      "sipsWithAHandPointInTheStandingGlass": 0,
      "handDeepestMm": 0
     },
@@ -183,17 +183,17 @@
     },
     {
      "seed": 10,
-     "ticks": 99405,
-     "sips": 4,
+     "ticks": 100204,
+     "sips": 7,
      "yawAtFirstStep": {
-      "least": -4.51,
+      "least": -3.14,
       "most": 0
      },
      "lookOwnYawInsideASip": {
-      "least": -25.05,
+      "least": -21.8,
       "most": 0
      },
-     "sipsWhereTheLookOwnYawPasses12": 3,
+     "sipsWhereTheLookOwnYawPasses12": 4,
      "sipsWithAHandPointInTheStandingGlass": 0,
      "handDeepestMm": 0
     }
@@ -218,13 +218,13 @@
     9,
     10
    ],
-   "sips": 206,
+   "sips": 208,
    "yawAtFirstStep": {
     "least": -0.78,
     "most": 5.73
    },
    "lookOwnYawInsideASip": {
-    "least": -0.67,
+    "least": -0.78,
     "most": 7.84
    },
    "sipsWhereTheLookOwnYawPasses12": 0,
@@ -233,11 +233,11 @@
    "nights": [
     {
      "seed": 1,
-     "ticks": 101078,
-     "sips": 19,
+     "ticks": 101282,
+     "sips": 16,
      "yawAtFirstStep": {
       "least": -0.78,
-      "most": 5.71
+      "most": 5.64
      },
      "lookOwnYawInsideASip": {
       "least": -0.52,
@@ -250,13 +250,13 @@
     {
      "seed": 2,
      "ticks": 71488,
-     "sips": 16,
+     "sips": 19,
      "yawAtFirstStep": {
-      "least": -0.52,
-      "most": 5.46
+      "least": -0.47,
+      "most": 5.64
      },
      "lookOwnYawInsideASip": {
-      "least": -0.52,
+      "least": -0.47,
       "most": 7.84
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
@@ -281,14 +281,14 @@
     },
     {
      "seed": 4,
-     "ticks": 133438,
-     "sips": 21,
+     "ticks": 133332,
+     "sips": 26,
      "yawAtFirstStep": {
       "least": -0.47,
       "most": 5.65
      },
      "lookOwnYawInsideASip": {
-      "least": -0.53,
+      "least": -0.47,
       "most": 7.84
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
@@ -313,15 +313,15 @@
     },
     {
      "seed": 6,
-     "ticks": 101233,
-     "sips": 19,
+     "ticks": 101460,
+     "sips": 21,
      "yawAtFirstStep": {
       "least": -0.47,
       "most": 5.64
      },
      "lookOwnYawInsideASip": {
       "least": -0.47,
-      "most": 7.62
+      "most": 7.84
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
      "sipsWithAHandPointInTheStandingGlass": 0,
@@ -345,14 +345,14 @@
     },
     {
      "seed": 8,
-     "ticks": 110201,
-     "sips": 21,
+     "ticks": 109909,
+     "sips": 20,
      "yawAtFirstStep": {
-      "least": -0.47,
+      "least": -0.78,
       "most": 5.64
      },
      "lookOwnYawInsideASip": {
-      "least": -0.47,
+      "least": -0.78,
       "most": 7.84
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
@@ -377,14 +377,14 @@
     },
     {
      "seed": 10,
-     "ticks": 99405,
-     "sips": 22,
+     "ticks": 100204,
+     "sips": 18,
      "yawAtFirstStep": {
-      "least": -0.67,
+      "least": -0.55,
       "most": 5.64
      },
      "lookOwnYawInsideASip": {
-      "least": -0.67,
+      "least": -0.47,
       "most": 7.84
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
