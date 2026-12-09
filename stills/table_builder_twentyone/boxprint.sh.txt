@@ -1,0 +1,6 @@
+#!/bin/bash
+# $1 = stem, $2..$5 = the box in the cut's px; prints the body and a short view
+cd /home/user/stills && python3 /home/user/probes/paintcut.py /home/user/stills/paint $1 /home/user/stills/sheet/$1.take.json /home/user/stills/paintcuts $2 $3 $4 $5 > /tmp/paintcut.$1.body.txt; echo "exit $?"
+B=/tmp/paintcut.$1.body.txt
+grep -n "^pile " $B | cut -c1-330; grep -n "THE BOX\|  pile . colour\|no pile's own colour\|of those\|whole cut" $B | cut -c1-330; sed -n '/^stacks on a way/,$p' $B | cut -c1-900
+for t in film rough; do echo "MAP $t (run lengths per row, first to last differing):"; sed -n "/tier $t:\$/,/whole cut, tier $t/p" $B | grep "  y " | awk '{print $3}' | sort | uniq -c | sort -rn | head -40; done

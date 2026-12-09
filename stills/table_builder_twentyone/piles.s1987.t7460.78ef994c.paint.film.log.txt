@@ -1,0 +1,26 @@
+HEAD 78ef994cd95b2b3f28809e3a0307001f78c39417 changes: 0
+COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.paint.mjs --take /home/user/stills/sheet/piles.s1987.t7460.78ef994c.take.json --tier film --format seatStill --out /home/user/stills/paint/piles.s1987.t7460.78ef994c.paint.film.png
+START 5:56:29 AM load 1.13 1.94 1.88 2/172 24224 free 4011 MB
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+PAINT top Scene; {"renders":16,"found":16,"patched":1,"compiled":1,"rows":60,"painted":12,"perColour":{"1,0,0":12},"vertexHit":true,"materials":["MeshPhysicalMaterial"]}
+PAINT pile 0 colour (1, 0, 0) 12 stacks: stack.Donnie.10 stack.Donnie.12 stack.Donnie.13 stack.Donnie.14 stack.You.12 stack.You.14 stack.Vince.12 stack.Vince.14 stack.Sal.10 stack.Sal.12 stack.Sal.13 stack.Sal.14
+PAINT stack stack.Donnie.10 pile 0 nth 9 mvSince 6704 mvCut 6788 take (-3.81, 797.00, -7.16) drawn (-3.81, 797.00, -7.16) apart 0.00 mm
+PAINT stack stack.Donnie.12 pile 0 nth 7 mvSince undefined mvCut undefined take (-1.90, 785.00, -7.94) drawn (-1.90, 785.00, -7.94) apart 0.00 mm
+PAINT stack stack.Donnie.13 pile 0 nth 8 mvSince 6704 mvCut 6788 take (-2.24, 791.00, -3.27) drawn (-2.24, 791.00, -3.27) apart 0.00 mm
+PAINT stack stack.Donnie.14 pile 0 nth 0 mvSince undefined mvCut undefined take (0.00, 743.00, 0.00) drawn (0.00, 743.00, 0.00) apart 0.00 mm
+PAINT stack stack.You.12 pile 0 nth 4 mvSince undefined mvCut undefined take (-6.25, 767.00, -9.12) drawn (-6.25, 767.00, -9.12) apart 0.00 mm
+PAINT stack stack.You.14 pile 0 nth 3 mvSince undefined mvCut undefined take (-4.50, 761.00, -4.09) drawn (-4.50, 761.00, -4.09) apart 0.00 mm
+PAINT stack stack.Vince.12 pile 0 nth 5 mvSince undefined mvCut undefined take (-2.12, 773.00, -5.54) drawn (-2.12, 773.00, -5.54) apart 0.00 mm
+PAINT stack stack.Vince.14 pile 0 nth 1 mvSince undefined mvCut undefined take (-2.00, 749.00, 1.68) drawn (-2.00, 749.00, 1.68) apart 0.00 mm
+PAINT stack stack.Sal.10 pile 0 nth 11 mvSince 7416 mvCut null take (-10.76, 809.00, -2.11) drawn (-129.62, 803.42, -331.78) apart 350.49 mm
+PAINT stack stack.Sal.12 pile 0 nth 6 mvSince undefined mvCut undefined take (-2.08, 779.00, -11.36) drawn (-2.08, 779.00, -11.36) apart 0.00 mm
+PAINT stack stack.Sal.13 pile 0 nth 10 mvSince 7416 mvCut null take (-9.51, 803.00, -6.09) drawn (-82.83, 809.42, -268.47) apart 272.52 mm
+PAINT stack stack.Sal.14 pile 0 nth 2 mvSince undefined mvCut undefined take (-3.66, 755.00, -0.72) drawn (-3.66, 755.00, -0.72) apart 0.00 mm
+frame 0 of 1 of the take /home/user/stills/sheet/piles.s1987.t7460.78ef994c.take.json (sha256 44ac90837fce, start tick 7460), tier film, 2720x1530, loaded in 7.3 s, drawn in 200.73 s -> /home/user/stills/paint/piles.s1987.t7460.78ef994c.paint.film.png
+
+real	3m29.008s
+user	0m4.316s
+sys	0m1.794s
+END 5:59:58 AM load 3.99 3.00 2.32 1/164 24976 free 4006 MB

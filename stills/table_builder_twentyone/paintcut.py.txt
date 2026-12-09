@@ -62,7 +62,7 @@ for tier in ('film', 'rough'):
     others = {k: v for k, v in cnt.items() if k not in exact}
     P(f"  no pile's own colour: {sum(others.values())} px, in {len(others)} colours: " + ", ".join(f"{k} x{v}" for k, v in sorted(others.items(), key=lambda kv: -kv[1])))
     if others:
-        P(f"  of those: greatest green channel {max(k[1] for k in others)}, least red+blue {min(k[0]+k[2] for k in others)} (pile 1's colour has green {drawnColour[(1,tier)][1][1]}; the felt near the piles is about (101, 129, 80))")
+        P(f"  of those: greatest green channel {max(k[1] for k in others)}, least red+blue {min(k[0]+k[2] for k in others)} (pile 1's colour has green {KNOWN[1][1]}; the felt near the piles is about (101, 129, 80))")
     P(f"  the box row by row, a letter a px (0, 1, 2 = that pile's own colour; . = any other colour):")
     for y in range(by0, by1 + 1):
         P(f"  y {y}  " + "".join(str(exact[px[x, y]]) if px[x, y] in exact else "." for x in range(bx0, bx1 + 1)))
