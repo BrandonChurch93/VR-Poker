@@ -1,0 +1,8 @@
+vt89w/vince_film_seat6_aaWidest.parts.png: lower row px 5260; joined pieces 4: 5176 px x 484..640 y 860..913; 61 px x 657..672 y 842..849; 19 px x 670..677 y 834..838; 4 px x 454..456 y 840..841
+   gums px 1180, x 445..681, y 822..883; of them under y 860 (the lower row's top): 328
+vt90Lw/vince_film_seat6_aaWidest.parts.png: lower row px 5180; joined pieces 2: 5176 px x 484..640 y 860..913; 4 px x 454..456 y 840..841
+   gums px 1106, x 445..675, y 822..883; of them under y 860 (the lower row's top): 328
+vt89w/vince_film_seat_aaWidest.parts.png: lower row px 1275; joined pieces 4: 1261 px x 512..589 y 700..726; 11 px x 599..604 y 692..694; 2 px x 606..607 y 688..688; 1 px x 497..497 y 690..690
+   gums px 256, x 493..609, y 681..710; of them under y 700 (the lower row's top): 69
+vt90Lw/vince_film_seat_aaWidest.parts.png: lower row px 1262; joined pieces 2: 1261 px x 512..589 y 700..726; 1 px x 497..497 y 690..690
+   gums px 243, x 493..606, y 681..710; of them under y 700 (the lower row's top): 69

@@ -1,0 +1,8 @@
+/gumKeptBehindTheSkinByItsTriangles/face aaWidest/farthestMm: 2.5 -> 4.0
+/gumKeptBehindTheSkinByItsTriangles/face aaWidest/placesOutBefore: 17 -> 20
+IN ONE ALONE /lowerToothSink [{"tooth": "x +16.8 z -30.7", "points": 61, "loweredMoreMm": 2.0, "toothPieceRows": [1307, 1308, 1309, 1310, 1311, 1312, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1322, 1323, 1324, 1325, 1326, 1327, 1328, 1329, 1330, 1331, 1332, 1333, 1334, 1335, 1336, 1337, 1338, 1339, 1340, 1341, 1342, 1343, 1344, 1345, 1346, 1347, 1348, 1349, 1350, 1351, 1352, 1353, 1354, 1355, 1356, 1357, 1358, 1359, 1360, 1361, 1362, 1363, 1364, 1365, 1366, 1367], "gumLowered": {"sigmaMm": 3.0, "points": 21, "ofItsGum": 21, "ofTheLowerGum": 162, "greatestMm": 2.0, "meanMmOverThePointsLowered": 1.925, "pieceRow
+/neck/backwardStepsBent/jawOpen[0]: 264 -> 267
+/neck/backwardStepsBent/viseme_E[0]: 160 -> 161
+/neck/backwardStepsBent/viseme_O[0]: 230 -> 231
+/neck/backwardStepsBent/viseme_TH[0]: 186 -> 188
+/neck/backwardStepsBent/viseme_kk[0]: 137 -> 138

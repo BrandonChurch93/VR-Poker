@@ -1,0 +1,12 @@
+vince_film_seat6_aaWidest: px differing at all: lit 733 (by over 8: 472, greatest 75), parts 435
+   their box x 616..683, y 823..869; D = x 596..703, y 803..889
+   the level trial: lower row's paint 5260 px in the still, 1139 in D; gums' paint 1180 px in the still, 454 in D (y 825..883); lit mean RGB on the px that differ [121, 58, 45]
+   the one-tooth trial: lower row's paint 5180 px in the still, 1059 in D; gums' paint 1106 px in the still, 380 in D (y 837..883); lit mean RGB on the px that differ [108, 43, 31]
+   the level trial: the lower row's paint in D: x 596..677, y 834..889; its top edge by column (first 40 columns from the right): [834, 835, 835, 835, 835, 835, 835, 835, 843, 843, 843, 843, 843, 843, 844, 844, 844, 844, 844, 844, 845, 870, 864, 863, 862, 861, 860, 860, 861, 861, 861, 861, 861, 862, 862, 862, 863, 863, 863, 863]
+   the one-tooth trial: the lower row's paint in D: x 596..640, y 860..889; its top edge by column (first 40 columns from the right): [870, 864, 863, 862, 861, 860, 860, 861, 861, 861, 861, 861, 862, 862, 862, 863, 863, 863, 863, 864, 864, 864, 865, 865, 865, 865, 866, 866, 866, 867, 867, 867, 868, 868, 869, 869, 870, 871, 872, 874]
+vince_film_seat_aaWidest: px differing at all: lit 193 (by over 8: 113, greatest 64), parts 121
+   their box x 579..611, y 681..704; D = x 559..631, y 661..724
+   the level trial: lower row's paint 1275 px in the still, 557 in D; gums' paint 256 px in the still, 90 in D (y 683..710); lit mean RGB on the px that differ [121, 60, 46]
+   the one-tooth trial: lower row's paint 1262 px in the still, 544 in D; gums' paint 243 px in the still, 77 in D (y 689..710); lit mean RGB on the px that differ [109, 45, 34]
+   the level trial: the lower row's paint in D: x 559..607, y 688..724; its top edge by column (first 40 columns from the right): [688, 688, 692, 692, 692, 692, 692, 692, 702, 701, 700, 700, 701, 701, 701, 702, 702, 702, 702, 703, 703, 703, 704, 704, 704, 705, 706, 707, 707, 707, 707, 707, 707, 707, 707, 707, 707, 707, 707]
+   the one-tooth trial: the lower row's paint in D: x 559..589, y 700..724; its top edge by column (first 40 columns from the right): [702, 701, 700, 700, 701, 701, 701, 702, 702, 702, 702, 703, 703, 703, 704, 704, 704, 705, 706, 707, 707, 707, 707, 707, 707, 707, 707, 707, 707, 707, 707]
