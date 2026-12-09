@@ -1,0 +1,24 @@
+HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes 0
+COMMAND python3 /home/user/probes/whichchair.py /home/user/workspace/VR-Poker
+START 2:45:01 AM
+== film: /home/user/workspace/VR-Poker/public/models/table/table.film.glb; node table.chairs, its own move: none; a root of the scene: True; primitives 1
+   corners 1248, triangles 624, joined pieces 52
+   pieces nearest the seat You at (0, 0.898): 13 pieces, 156 triangles; x -0.2150..0.2150, y 0.0000..0.8960, z 0.6880..1.1080; farthest piece middle from the seat 254.7 mm
+   pieces nearest the seat Sal at (0, -0.859): 13 pieces, 156 triangles; x -0.2150..0.2150, y 0.0000..0.8960, z -1.0690..-0.6490; farthest piece middle from the seat 254.7 mm
+   pieces nearest the seat Vince at (-0.859, 0): 13 pieces, 156 triangles; x -1.0690..-0.6490, y 0.0000..0.8960, z -0.2150..0.2150; farthest piece middle from the seat 254.7 mm
+   pieces nearest the seat Donnie at (0.857, 0): 13 pieces, 156 triangles; x 0.6470..1.0670, y 0.0000..0.8960, z -0.2150..0.2150; farthest piece middle from the seat 254.7 mm
+   bought.2: eye (0.0000, 1.2000, 0.8980) to the dart's middle (0.3320, 0.0110, 0.8600), 1235.1 mm; triangles of table.chairs met before the dart: 2
+      met 768.7 mm from the eye at (0.2066, 0.4600, 0.8743); the triangle faces (-0.00, 1.00, 0.00); it is of a joined piece of 12 triangles, x -0.2150..0.2150, y 0.4280..0.4600, z 0.6880..1.1080, whose middle is nearest the seat You (0.0 mm from it seen from above)
+      met 799.8 mm from the eye at (0.2150, 0.4300, 0.8734); the triangle faces (1.00, 0.00, 0.00); it is of a joined piece of 12 triangles, x -0.2150..0.2150, y 0.4280..0.4600, z 0.6880..1.1080, whose middle is nearest the seat You (0.0 mm from it seen from above)
+== rough: /home/user/workspace/VR-Poker/public/models/table/table.rough.glb; node table.chairs, its own move: none; a root of the scene: True; primitives 1
+   corners 1248, triangles 624, joined pieces 52
+   pieces nearest the seat You at (0, 0.898): 13 pieces, 156 triangles; x -0.2150..0.2150, y 0.0000..0.8960, z 0.6880..1.1080; farthest piece middle from the seat 254.7 mm
+   pieces nearest the seat Sal at (0, -0.859): 13 pieces, 156 triangles; x -0.2150..0.2150, y 0.0000..0.8960, z -1.0690..-0.6490; farthest piece middle from the seat 254.7 mm
+   pieces nearest the seat Vince at (-0.859, 0): 13 pieces, 156 triangles; x -1.0690..-0.6490, y 0.0000..0.8960, z -0.2150..0.2150; farthest piece middle from the seat 254.7 mm
+   pieces nearest the seat Donnie at (0.857, 0): 13 pieces, 156 triangles; x 0.6470..1.0670, y 0.0000..0.8960, z -0.2150..0.2150; farthest piece middle from the seat 254.7 mm
+   bought.2: eye (0.0000, 1.2000, 0.8980) to the dart's middle (0.3320, 0.0110, 0.8600), 1235.1 mm; triangles of table.chairs met before the dart: 2
+      met 768.7 mm from the eye at (0.2066, 0.4600, 0.8743); the triangle faces (-0.00, 1.00, 0.00); it is of a joined piece of 12 triangles, x -0.2150..0.2150, y 0.4280..0.4600, z 0.6880..1.1080, whose middle is nearest the seat You (0.0 mm from it seen from above)
+      met 799.8 mm from the eye at (0.2150, 0.4300, 0.8734); the triangle faces (1.00, 0.00, 0.00); it is of a joined piece of 12 triangles, x -0.2150..0.2150, y 0.4280..0.4600, z 0.6880..1.1080, whose middle is nearest the seat You (0.0 mm from it seen from above)
+END 2:45:01 AM
+READ (the second builder's, from the lines above; no draw made for it): the dart bought.2 on the floor is behind THE PLAYER'S OWN CHAIR: the seat board of the chair nearest the seat You (x -0.2150..0.2150, y 0.4280..0.4600, z 0.6880..1.1080), met on its top face 8.4 mm inside its right edge (x 0.2066 of 0.2150), and left through its right side at y 0.4300. The same in both tiers' files.
+COMPUTED from the eye (0, 1.2, 0.898) and that edge (x 0.2150, y 0.4600), python3 inline: a point at height 0.011 m beside the chair, at the depth of the dart, is behind the seat board while its x is under 0.3455 m; the dart's middle is at x 0.3320, 13.5 mm inside that. For the left side the same with the sign turned.
