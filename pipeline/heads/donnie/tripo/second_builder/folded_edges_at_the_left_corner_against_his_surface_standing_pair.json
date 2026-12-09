@@ -1,0 +1,394 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/folded_edges_points_and_his_surface.py",
+ "toolSha256": "6f3d08798f1b9eded0101be03f684b3156b80cd14f4355199a66b0e9dbf8e0fc",
+ "how": "The edges are counted as fold_at_a_place_his_and_the_heads.py counts them (skin triangles = the first\nfit.linings.trianglesThatOwnTexels of the head draw; two triangles sharing two places; one of them within --within mm of --at).\nFOR EACH HEAD: the edges folding over --over deg; the triangles on them and, of those, how many are TURNED (their flat normal\nover 90 deg from his surface's own normal at his point nearest the triangle's middle) and how many lie over 1 mm off his surface;\nthe points on those edges (points at one place being one): how many, their distance in mm to his nearest point (median,\ngreatest, how many over 1 mm) and, for the points over 1 mm off, whether they lie BEHIND his surface (against his normal) or\nbefore it; the area in mm2 of the turned triangles; each edge as a row (its middle in mm, its fold, its two triangles' angles\nto his normal, its two ends' mm to his surface). His normals: the area-weighted mean of his triangles' flat normals at each of\nhis points. numpy, scipy, glbio.py and his_surface.py (one folder up).",
+ "says": "the picture-left mouth corner: the standing raw pair's edges folding over 90 deg at rest against Brandon's own surface",
+ "atMm": [
+  -38.0,
+  -90.6,
+  16.2
+ ],
+ "withinMm": 10.0,
+ "overDeg": 90.0,
+ "his": {
+  "file": "donnie_head_tripo_5b6fceb5.glb",
+  "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+  "points": 2547792,
+  "triangles": 4995584,
+  "placedBy": {
+   "mmAUnit": 529.262,
+   "rollDeg": -0.089,
+   "yawDeg": -0.041,
+   "originInTheFilesUnits": [
+    -0.0012,
+    0.51888,
+    0.2155
+   ],
+   "irisFrontMm": 6.0
+  }
+ },
+ "heads": {
+  "rough": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "skinTrianglesWithin": 107,
+   "skinTrianglesAreaWithinMm2": 357.5,
+   "edgesFoldingOver": 11,
+   "trianglesOnThem": 19,
+   "ofThemTurnedOver90FromHisNormal": 6,
+   "turnedTrianglesAreaMm2": 3.6,
+   "trianglesOver1MmOffHis": 2,
+   "pointsOnThem": 14,
+   "pointsMmToHis": {
+    "median": 0.08,
+    "greatest": 1.55,
+    "over1Mm": 2
+   },
+   "pointsOver1MmOff": {
+    "behindHisSurface": 2,
+    "beforeHisSurface": 0
+   },
+   "edges": [
+    {
+     "middleMm": [
+      -35.8,
+      -91.4,
+      17.5
+     ],
+     "foldDeg": 178.2,
+     "trianglesDegFromHisNormal": [
+      175.1,
+      8.1
+     ],
+     "endsMmToHis": [
+      0.03,
+      0.26
+     ],
+     "endPoints": [
+      524,
+      6578
+     ],
+     "triangles": [
+      2887,
+      3752
+     ]
+    },
+    {
+     "middleMm": [
+      -34.4,
+      -91.6,
+      17.9
+     ],
+     "foldDeg": 178.2,
+     "trianglesDegFromHisNormal": [
+      173.2,
+      6.4
+     ],
+     "endsMmToHis": [
+      0.26,
+      0.06
+     ],
+     "endPoints": [
+      6578,
+      446
+     ],
+     "triangles": [
+      2888,
+      3751
+     ]
+    },
+    {
+     "middleMm": [
+      -35.1,
+      -90.7,
+      16.4
+     ],
+     "foldDeg": 123.1,
+     "trianglesDegFromHisNormal": [
+      75.9,
+      108.4
+     ],
+     "endsMmToHis": [
+      1.14,
+      1.55
+     ],
+     "endPoints": [
+      742,
+      2809
+     ],
+     "triangles": [
+      1095,
+      3843
+     ]
+    },
+    {
+     "middleMm": [
+      -42.4,
+      -91.1,
+      12.8
+     ],
+     "foldDeg": 108.2,
+     "trianglesDegFromHisNormal": [
+      102.7,
+      7.7
+     ],
+     "endsMmToHis": [
+      0.06,
+      0.0
+     ],
+     "endPoints": [
+      355,
+      483
+     ],
+     "triangles": [
+      3869,
+      6379
+     ]
+    },
+    {
+     "middleMm": [
+      -35.8,
+      -91.1,
+      16.9
+     ],
+     "foldDeg": 106.0,
+     "trianglesDegFromHisNormal": [
+      80.9,
+      51.6
+     ],
+     "endsMmToHis": [
+      0.03,
+      1.14
+     ],
+     "endPoints": [
+      524,
+      742
+     ],
+     "triangles": [
+      3748,
+      6363
+     ]
+    },
+    {
+     "middleMm": [
+      -42.3,
+      -88.7,
+      14.9
+     ],
+     "foldDeg": 105.2,
+     "trianglesDegFromHisNormal": [
+      2.8,
+      102.7
+     ],
+     "endsMmToHis": [
+      0.0,
+      0.02
+     ],
+     "endPoints": [
+      483,
+      420
+     ],
+     "triangles": [
+      3849,
+      3869
+     ]
+    },
+    {
+     "middleMm": [
+      -35.6,
+      -91.8,
+      16.9
+     ],
+     "foldDeg": 97.7,
+     "trianglesDegFromHisNormal": [
+      174.4,
+      79.0
+     ],
+     "endsMmToHis": [
+      0.41,
+      0.15
+     ],
+     "endPoints": [
+      6637,
+      563
+     ],
+     "triangles": [
+      2886,
+      3749
+     ]
+    },
+    {
+     "middleMm": [
+      -36.2,
+      -91.4,
+      17.1
+     ],
+     "foldDeg": 97.7,
+     "trianglesDegFromHisNormal": [
+      175.1,
+      80.9
+     ],
+     "endsMmToHis": [
+      0.03,
+      0.41
+     ],
+     "endPoints": [
+      524,
+      6637
+     ],
+     "triangles": [
+      2887,
+      3748
+     ]
+    },
+    {
+     "middleMm": [
+      -31.4,
+      -91.0,
+      19.9
+     ],
+     "foldDeg": 93.8,
+     "trianglesDegFromHisNormal": [
+      2.1,
+      113.8
+     ],
+     "endsMmToHis": [
+      0.02,
+      0.18
+     ],
+     "endPoints": [
+      700,
+      6628
+     ],
+     "triangles": [
+      3739,
+      3756
+     ]
+    },
+    {
+     "middleMm": [
+      -35.9,
+      -91.8,
+      16.8
+     ],
+     "foldDeg": 90.3,
+     "trianglesDegFromHisNormal": [
+      4.2,
+      86.1
+     ],
+     "endsMmToHis": [
+      0.05,
+      0.1
+     ],
+     "endPoints": [
+      419,
+      6644
+     ],
+     "triangles": [
+      1080,
+      3772
+     ]
+    },
+    {
+     "middleMm": [
+      -34.4,
+      -91.8,
+      17.7
+     ],
+     "foldDeg": 90.3,
+     "trianglesDegFromHisNormal": [
+      5.7,
+      17.2
+     ],
+     "endsMmToHis": [
+      0.1,
+      0.06
+     ],
+     "endPoints": [
+      6644,
+      446
+     ],
+     "triangles": [
+      1081,
+      3771
+     ]
+    }
+   ]
+  },
+  "film": {
+   "file": "donnie-head.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "skinTrianglesWithin": 194,
+   "skinTrianglesAreaWithinMm2": 356.2,
+   "edgesFoldingOver": 2,
+   "trianglesOnThem": 3,
+   "ofThemTurnedOver90FromHisNormal": 1,
+   "turnedTrianglesAreaMm2": 0.0,
+   "trianglesOver1MmOffHis": 0,
+   "pointsOnThem": 3,
+   "pointsMmToHis": {
+    "median": 0.01,
+    "greatest": 0.02,
+    "over1Mm": 0
+   },
+   "pointsOver1MmOff": {
+    "behindHisSurface": 0,
+    "beforeHisSurface": 0
+   },
+   "edges": [
+    {
+     "middleMm": [
+      -36.1,
+      -91.4,
+      17.2
+     ],
+     "foldDeg": 120.5,
+     "trianglesDegFromHisNormal": [
+      2.5,
+      123.4
+     ],
+     "endsMmToHis": [
+      0.01,
+      0.02
+     ],
+     "endPoints": [
+      1903,
+      2158
+     ],
+     "triangles": [
+      9820,
+      9821
+     ]
+    },
+    {
+     "middleMm": [
+      -36.1,
+      -91.4,
+      17.2
+     ],
+     "foldDeg": 95.3,
+     "trianglesDegFromHisNormal": [
+      123.4,
+      27.5
+     ],
+     "endsMmToHis": [
+      0.01,
+      0.01
+     ],
+     "endPoints": [
+      1903,
+      7689
+     ],
+     "triangles": [
+      9821,
+      9843
+     ]
+    }
+   ]
+  }
+ },
+ "checkout": {
+  "commit": "f70bc2139f4e0ac36e631b4b2ac5f29005d707e6",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
