@@ -2863,15 +2863,16 @@ describe("Donnie's upper lip's edge does not hang under the line between the mou
  * above (the head's own points put where the still's record says they stood). THE BARS ARE THE LEAD'S: the values of the pair as it
  * stood when the row was written (film ecafd11e, rough 0ede6f9a), by the second builder's own count, and a file's bow must stand
  * within 0.01 W of them: film gl +0.032 W, rough gl +0.027 W (second_builder/lip_edge_bow_at_sound_f132_frame_23_of_trials.json; the
- * trials there, none landed: x1 -0.027 and -0.033, x2 -0.037 and -0.043, x6 -0.088 and -0.096, each red on this row). The ss bars are
- * not written: ss was not drawn when the row was written, so the ss rows are red by absence until the pair as it stood is read on ss
- * and its two numbers are written here before any other file's. The row must be of the fitted file of this very head file. It does
- * not say how the lip looks. The readers' other count at this frame (the bare lip over the teeth at the middle) has no reader here.
+ * trials there, none landed: x1 -0.027 and -0.033, x2 -0.037 and -0.043, x6 -0.088 and -0.096, each red on this row). The ss bars
+ * were not written with the row (ss was not drawn then; the two ss rows stood red by absence); they are written from the pair as it
+ * stood, read on its own ss stills before any other file's: film ss +0.032 W, rough ss +0.027 W (the reader works on the head's
+ * points, so the two drawers give one number). The row must be of the fitted file of this very head file. It does not say how the
+ * lip looks. The readers' other count at this frame (the bare lip over the teeth at the middle) has no reader here.
  */
 describe("Donnie's upper lip's edge at sound F1.32 frame 23 stands where it stood on ecafd11e and 0ede6f9a (B4220 (2), (4))", () => {
   const file = `${DIR}/lip_edge_bow_at_sound_f132_frame_23_fitted.json`;
   const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
-  const BARS = { film: { gl: 0.032, ss: null }, rough: { gl: 0.027, ss: null } };
+  const BARS = { film: { gl: 0.032, ss: 0.032 }, rough: { gl: 0.027, ss: 0.027 } };
   for (const tier of ["film", "rough"]) {
     for (const d of ["gl", "ss"]) {
       it(`${tier}, sound F1.32 frame 23, 26.3 handed to setCamera, drawer ${d}: the lip's edge at the mouth's middle stands within 0.01 W of where it stood on the pair ecafd11e and 0ede6f9a, read on this head file's fitted file`, () => {
