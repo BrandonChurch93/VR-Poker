@@ -1,0 +1,37 @@
+A check by the first table of the second builder's two prints of B5208 (5)
+(stills/table_builder_twentyone bd76473032c77e3753fd392d0349dfb142fe9d46), by another road. Tree d5ad94c9, 0 changes.
+Headset: UNKNOWN.
+
+PRINT 1, the smears. MEASURED by me:
+- pipeline/blender/table/table.layout.json: 7 burns; burn 4 at (-85, 55) mm, burn 7 at (-110, -215) mm.
+- public/models/table/table.film.glb (sha256 begins c0df122f56c6, 5,082,724 bytes), table.felt.mat_albedo, jpeg,
+  501,866 bytes, 2048 x 2048. The picture's place on the felt taken from the painter's own lines
+  (pipeline/blender/table/textures.py 82 to 94: extent = feltRadius + 0.008, so 1.05 m across, 0.5127 mm a texel),
+  not from the mesh's corners (his road). Mean of 5 x 5 texels: burn 4 at texel (858, 1131) RGB (10, 11, 7);
+  burn 7 at (809, 604) RGB (9, 9, 7); the felt 40 mm beside each RGB (60, 95, 75) and (59, 94, 74).
+  His: (10, 11, 7) and (9, 9, 7). The same.
+- By three.js's own camera (his road: sums in python), with the camera HE STATES for the still (eye (0, 1.2, 0.898),
+  q (-0.234495, 0, 0, 0.972117), 70 degrees, 2720 x 1530): burn 4 falls at px (1263.3, 793.5), burn 7 at
+  (1259.9, 675.8), burn 2 at (1046.6, 840.7), burn 3 at (1000.7, 743.6). His: the same four to 0.1 px.
+  The middles of the reader's two boxes, px (1264, 793.5) and (1259, 675.5), lie on the felt at (-84.4, 54.9) and
+  (-111.0, -215.8) mm. His: the same. From burn 4: 0.6 mm; from burn 7: 1.3 mm.
+- One slip in his mail, not in his print: "101.2 mm from the middle" is burn 4's own place; the smear's px lie
+  100.7 mm from the middle (his print says 100.7).
+NOT CHECKED: the still's camera itself (the take is not on a branch), every px read out of the two stills (the dark
+pieces, their RGB, stack.Vince.14 over burn 4 on 3172ea94), the count of 7 dark pieces of 40 texels or more.
+
+PRINT 2, the shade. MEASURED by me:
+- config/look.json lightGroups.lamp (read only): shadowMapPx 2048, shadowBias -0.0002, shadowNormalBias 0.012,
+  shadowRadius 1.5, liveAngleDegrees 38, liveShadowFocus 0.95, reachM 7. The same as his.
+- src/world/lights.ts (lines 844 to 849 on this tree): lamp.shadow.bias, normalBias, focus, radius, camera near 0.05,
+  far reachM. src/capture/api.ts 176, 177: shadowMap enabled, PCFShadowMap. three 0.185.0, shadowmap_vertex line 68:
+  the spot light's asked point is moved by the normal times shadowNormalBias, in metres. So 12 mm.
+- The bias in mm, by the depth's own rule written out (bias x z^2 x (far - near) / (far x near), z the depth under the
+  lamp; his road: a ray a px): 3.01 mm at the felt (z 870 mm), 2.76 mm at 36 mm over the felt (the top bundle's face
+  moved 12 mm). His: 2.76 to 3.01. So 14.76 to 15.01 mm. His: 14.8 to 15.0.
+- The cone 2 x 38 x 0.95 = 72.2 degrees; 1,268.8 mm across the felt; 0.620 mm a texel at 2048, 1.239 at 1024.
+  An edge 6 mm up, 98 mm from under the lamp: 6 x 98 / 864 = 0.68 mm. His: the same.
+NOT CHECKED: his flags' probe (castShadow, castsThrough, the caster), every px count and brightness out of the still
+(1722, 1069, 653, 133 px; 36.2, 117.5, 194.3), the lamp's place (0, 1610, 0) as drawn on that tick, and whether an
+onBeforeCompile hook of draw.ts touches prop.stack.mat (his UNKNOWN stays UNKNOWN). No draw with the number changed
+exists; config/look.json is not the table's to edit.

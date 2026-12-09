@@ -1,0 +1,38 @@
+// A reading tool of table_builder_twenty's, no bar: a check by another road of the second builder's
+// smears print (B5208 (5)): where burns 4 and 7 of the layout fall in a seat still of 2720 x 1530,
+// by three.js's own camera (his road: sums in python).
+import * as THREE from "three";
+import { it } from "vitest";
+import { gameViews } from "../src/capture/views";
+import { config } from "../src/core/config";
+import { TABLE } from "../src/scenes/table";
+it("burnpx", () => {
+  const W = 2720, H = 1530;
+  const EYE = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+  const c = new THREE.PerspectiveCamera(config.formats.seatFovDegrees, W / H, 0.05, 30);
+  c.position.set(EYE[0], EYE[1], EYE[2]);
+  const v1 = gameViews["room.v1"];
+  const d = [v1.aim[0] - v1.from[0], v1.aim[1] - v1.from[1], v1.aim[2] - v1.from[2]];
+  c.lookAt(EYE[0] + d[0], EYE[1] + d[1], EYE[2] + d[2]);
+  c.updateProjectionMatrix(); c.updateMatrixWorld(true);
+  const c2 = new THREE.PerspectiveCamera(70, W / H, 0.05, 30);
+  c2.position.set(0, 1.2, 0.898);
+  c2.quaternion.set(-0.234495, 0, 0, 0.972117).normalize();
+  c2.updateProjectionMatrix(); c2.updateMatrixWorld(true);
+  for (const [name, x, z] of [["burn 4", -0.085, 0.055], ["burn 7", -0.110, -0.215], ["burn 2", -0.255, 0.135], ["burn 3", -0.345, -0.045]] as const) {
+    const v = new THREE.Vector3(x, TABLE.feltY, z).project(c2);
+    console.log(`BURNPX by the second builder's stated camera (eye (0, 1.2, 0.898), q (-0.234495, 0, 0, 0.972117)): ${name} falls at px (${((v.x + 1) * 0.5 * W).toFixed(1)}, ${((1 - v.y) * 0.5 * H).toFixed(1)})`);
+  }
+  // The reader's px back onto the felt: the middles of the two boxes he gave.
+  for (const [name, X, Y] of [["inside the ring", 1264, 793.5], ["above the ring", 1259, 675.5]] as const) {
+    const ray = new THREE.Vector3((X / W) * 2 - 1, 1 - (Y / H) * 2, 0.5).unproject(c2).sub(c2.position).normalize();
+    const k = (TABLE.feltY - c2.position.y) / ray.y;
+    console.log(`BURNPX the px (${X}, ${Y}) (${name}) lies on the felt at (${((c2.position.x + ray.x * k) * 1000).toFixed(1)}, ${((c2.position.z + ray.z * k) * 1000).toFixed(1)}) mm`);
+  }
+  const down = Math.atan2(-d[1], Math.sqrt(d[0] * d[0] + d[2] * d[2])) * 180 / Math.PI;
+  console.log(`BURNPX eye (${EYE.join(", ")}), room.v1 from (${v1.from.join(", ")}) aim (${v1.aim.join(", ")}), turned ${down.toFixed(2)} degrees down, ${config.formats.seatFovDegrees} degrees upright, px for a slope of 1: ${(H / 2 / Math.tan(config.formats.seatFovDegrees * Math.PI / 360)).toFixed(2)}; feltY ${TABLE.feltY}`);
+  for (const [name, x, z] of [["burn 4", -0.085, 0.055], ["burn 7", -0.110, -0.215], ["burn 1", -0.175, 0.305], ["burn 2", -0.255, 0.135]] as const) {
+    const v = new THREE.Vector3(x, TABLE.feltY, z).project(c);
+    console.log(`BURNPX ${name} at (${x}, ${z}) falls at px (${((v.x + 1) * 0.5 * W).toFixed(1)}, ${((1 - v.y) * 0.5 * H).toFixed(1)})`);
+  }
+});
