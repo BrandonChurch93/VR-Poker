@@ -1,0 +1,103 @@
+{
+ "what": "the trial \"rest lips close\": pair n's film file with both parts of the first mouth's closing on the rows his file names and those that stand on their places: the place at rest moved, jawOpen's move there changed by minus 2.00 times it; nothing else",
+ "commit": "d5206ac33708400487c5ddb18493e0feed8c4111",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "bars": "pipeline/heads/vince/tripo/scratch/rest_lips_close.bars.txt",
+ "read": {
+  "file": "built/vince-head.film.glb",
+  "blob": "72111dd267045354bc5684d048816b2779a702a1",
+  "bytes": 9989532,
+  "points": 28273
+ },
+ "theFirstMouthsFile": {
+  "file": "/tmp/vh/vince_film_lips27.json",
+  "blob": "ecfb605248f2ced83b630382891f5777941e62ac",
+  "rowsNamed": 27,
+  "rowsOfThisFileMoved": [
+   5546,
+   5550,
+   5760,
+   5779,
+   5781,
+   5796,
+   5798,
+   5810,
+   5811,
+   5814,
+   5828,
+   5830,
+   5831,
+   5883,
+   5884,
+   5886,
+   5887,
+   5888,
+   5938,
+   6642,
+   6657,
+   27761,
+   27797,
+   27803,
+   27805,
+   27815,
+   27816,
+   27952,
+   27964
+  ]
+ },
+ "written": {
+  "file": "/tmp/vh/trial/vince-head.film.glb",
+  "blob": "ce2108cbbc380eef25c1ad16bf692e433231bf95",
+  "bytes": 9989532,
+  "points": 28273,
+  "spareUnderTheBound": 10468
+ },
+ "L2": {
+  "greatestMoveAtRestMm": 0.3617,
+  "rowsMoved": 29,
+  "greatestDistanceFromTheFileReadByJawOpenMm": {
+   "0": 0.3617,
+   "0.25": 0.1809,
+   "0.36": 0.1013,
+   "0.5": 0.0,
+   "0.75": 0.1808,
+   "1.0": 0.3617
+  },
+  "barNoMoreThanMm": 0.4,
+  "met": true
+ },
+ "L3": {
+  "shapes": 68,
+  "shapesWhoseBytesDiffer": [
+   "jawOpen"
+  ],
+  "shapesWhoseMovesDifferAsRead": [
+   "jawOpen"
+  ],
+  "jawOpen": {
+   "rowsWhoseMoveDiffers": 29,
+   "allAmongTheMovedRows": true,
+   "greatestChangeMm": {
+    "x": 0.0,
+    "y": 0.7234,
+    "z": 0.0
+   },
+   "furthestFromMinusTwoTimesTheMoveAtRestMm": 7e-06
+  },
+  "met": true
+ },
+ "M1": {
+  "bytesBefore": 9989532,
+  "bytesAfter": 9989532,
+  "pointsBefore": 28273,
+  "pointsAfter": 28273,
+  "met": true
+ },
+ "M2": {
+  "bytesThatDiffer": 166,
+  "allInsideTheMovedRowsPlacesAndJawOpenValues": true,
+  "theListIsTheSame": true,
+  "met": true
+ }
+}

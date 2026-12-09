@@ -1,0 +1,168 @@
+{
+ "what": "The dark band between the upper lip and the upper teeth at the far frame (lead's B3382 (2), B3422 (3)): the engine's night, seed 2, tick 3,998 (Vince speaks line D5.08, his face turned to Donnie), from the seat's eye at 13.3 degrees, 1280 by 720, as far_frame.sh draws it lit and with lip_crest_paint.py's flat colours by part.",
+ "commit": "9a86e03e7b8197d47c910f65b327df79c66fae04",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "theGamesCommitTheStillsWereDrawnOn": "f4a01da7e6992fd37b5ecf7b2c5b51cafe4bcb6c",
+ "pair": {
+  "film": {
+   "blob": "94558afbf774f928ff3dd7c8580fb84fd8870e75",
+   "bytes": 9983084
+  },
+  "rough": {
+   "blob": "f12b7c71fd5d14497e5e1860820c6b5556cd1e00",
+   "bytes": 3534928
+  }
+ },
+ "reads": {
+  "seamLumOver": 40,
+  "upMostPx": 40,
+  "barColumns": 0
+ },
+ "theCopy": "0 columns: STATED by the lead's two readers (B3382 (2)), not read here",
+ "theCopysDarkPx": {
+  "box": [
+   540,
+   535,
+   690,
+   582
+  ],
+  "columnsWithTheUpperRow": 132,
+  "columnsRead": 132,
+  "columnsThatHoldAPxAtOrUnderSeamLumOver": 0,
+  "px": 0,
+  "shareOfTheColumns": 0.0,
+  "leastLumInThe6PxOverTheTeeth": 69.1
+ },
+ "darkPxBar": "the share of a tier's read columns that hold a px of the head's own at or under seamLumOver is no greater than the copy's 0.0000 (0 of 132 columns)",
+ "stills": {
+  "theLaughsStill": {
+   "says": "the laugh's still as lip_crest_lit.sh draws it (line C6.21, 60 ticks into the laugh that starts at tick 1,200; a blink of 0.057 stands in it)",
+   "lit": "lit/vince_%s_cam_laugh.png",
+   "paint": "paint/vince_%s_cam_laugh.png",
+   "film": {
+    "columnsWithTheUpperRow": 261,
+    "columnsRead": 261,
+    "columnsThatHoldPxOfTheHeadsOwn": 239,
+    "fromXToX": [
+     392,
+     652
+    ],
+    "theHeadsOwnPx": 1217,
+    "tallMeanPx": 5.09,
+    "tallGreatestPx": 13,
+    "theTeethsOwnHeightInThoseColumnsMeanPx": 21.02,
+    "pxByPart": {
+     "gums": 81,
+     "theHeadsSkinBehindTheLips": 143,
+     "mixed": 230,
+     "theHeadsSkinBeforeTheLine": 1074
+    },
+    "columnsThatHoldPxOfTheFirstMouthsPieces": 81,
+    "mixedPx": 230,
+    "ofTheHeadsOwnPxThoseAtOrUnderSeamLumOver": {
+     "says": "the row counts the skin behind the lips by part, lit or not; this says how many of the row's px stand dark on the lit still. Its bar is the copy's own share of columns where FAR_BAND_COPY names the copy; else it is printed with no bar",
+     "px": 1084,
+     "columnsThatHoldOne": 190,
+     "pxByPart": {
+      "theHeadsSkinBeforeTheLine": 1074,
+      "theHeadsSkinBehindTheLips": 10
+     },
+     "lumOfTheHeadsOwnPxQuartiles": [
+      33.3,
+      34.7,
+      37.5
+     ],
+     "shareOfTheColumnsRead": 0.728
+    },
+    "withinUpMostPxOfTheUpperRow": {
+     "boxPx": [
+      352,
+      412,
+      693,
+      541
+     ],
+     "pxByPart": {
+      "upperTeeth": 5449,
+      "lowerTeeth": 0,
+      "tongue": 1341,
+      "gums": 5644,
+      "theMouthsLining": 1795,
+      "theHeadsSkinOnTheMouthsLoop": 0,
+      "theHeadsSkinBehindTheLips": 934,
+      "theHeadsSkinSeenFromBehind": 0
+     },
+     "theHeadsSkinBehindTheLipsPxAtOrUnderSeamLumOver": 54
+    }
+   },
+   "rough": {
+    "columnsWithTheUpperRow": 262,
+    "columnsRead": 262,
+    "columnsThatHoldPxOfTheHeadsOwn": 259,
+    "fromXToX": [
+     392,
+     654
+    ],
+    "theHeadsOwnPx": 1412,
+    "tallMeanPx": 5.45,
+    "tallGreatestPx": 9,
+    "theTeethsOwnHeightInThoseColumnsMeanPx": 21.69,
+    "pxByPart": {
+     "mixed": 255,
+     "theHeadsSkinBehindTheLips": 314,
+     "theHeadsSkinBeforeTheLine": 1098,
+     "gums": 30,
+     "theMouthsLining": 5
+    },
+    "columnsThatHoldPxOfTheFirstMouthsPieces": 35,
+    "mixedPx": 255,
+    "ofTheHeadsOwnPxThoseAtOrUnderSeamLumOver": {
+     "says": "the row counts the skin behind the lips by part, lit or not; this says how many of the row's px stand dark on the lit still. Its bar is the copy's own share of columns where FAR_BAND_COPY names the copy; else it is printed with no bar",
+     "px": 1378,
+     "columnsThatHoldOne": 259,
+     "pxByPart": {
+      "theHeadsSkinBehindTheLips": 280,
+      "theHeadsSkinBeforeTheLine": 1098
+     },
+     "lumOfTheHeadsOwnPxQuartiles": [
+      32.8,
+      35.3,
+      37.1
+     ],
+     "shareOfTheColumnsRead": 0.9885
+    },
+    "withinUpMostPxOfTheUpperRow": {
+     "boxPx": [
+      352,
+      407,
+      695,
+      538
+     ],
+     "pxByPart": {
+      "upperTeeth": 5668,
+      "lowerTeeth": 5,
+      "tongue": 979,
+      "gums": 3781,
+      "theMouthsLining": 2304,
+      "theHeadsSkinOnTheMouthsLoop": 0,
+      "theHeadsSkinBehindTheLips": 1053,
+      "theHeadsSkinSeenFromBehind": 4
+     },
+     "theHeadsSkinBehindTheLipsPxAtOrUnderSeamLumOver": 404
+    }
+   }
+  }
+ },
+ "theLampsShadowsInTheStills": {
+  "film": "on",
+  "rough": "on"
+ },
+ "bar": "0 columns on each tier",
+ "met": false,
+ "notMet": [
+  "theLaughsStill film: 239 of 261 columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (5.09 px tall on the mean, 13 at the most, against teeth 21.02 px tall) against 0",
+  "theLaughsStill film: 190 of 261 columns of the upper row (0.7280) hold a px of the head's own at or under Lum 40 between the teeth's top and the lip showing, 1084 px, against the copy's 0 of 132 columns (0.0000)",
+  "theLaughsStill rough: 259 of 262 columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (5.45 px tall on the mean, 9 at the most, against teeth 21.69 px tall) against 0",
+  "theLaughsStill rough: 259 of 262 columns of the upper row (0.9885) hold a px of the head's own at or under Lum 40 between the teeth's top and the lip showing, 1378 px, against the copy's 0 of 132 columns (0.0000)"
+ ]
+}

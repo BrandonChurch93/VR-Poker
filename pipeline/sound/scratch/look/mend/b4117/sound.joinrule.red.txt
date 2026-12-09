@@ -1,0 +1,48 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/sound.joinrule.test.ts (11 tests | 3 failed) 14ms
+     ✓ takes its two numbers from where they already stand 2ms
+     ✓ moves the join past a short sound that stands nearer the row before 0ms
+     ✓ moves once, never twice 0ms
+     ✓ stays where the sound after the silence is longer than 0.1 s 0ms
+     ✓ stays where the silence before the sound is a wall of 0.2 s or more 0ms
+     ✓ stays where the sound stands nearer the next sound than the row before 0ms
+     ✓ stays where no measured silence follows the sound, or the silence is not in the list 0ms
+     × puts the laugh's join inside the manager's silence of 4.06 to 4.37 s 4ms
+     × moves the join of no shipped row 1ms
+     ✓ finds no kept take of today that is cut by the rule: only a take bought from now on names it 4ms
+     × writes the report that is on disk (the time of reading aside) 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.joinrule.test.ts > the rule on the kept takes, dry (pipeline/sound/joinrule.mjs) > puts the laugh's join inside the manager's silence of 4.06 to 4.37 s
+Error: kept takes whose record is on the disk and whose wav is not: 1 (audio/voice/source/peanut.note.wordless.wav); this tree holds no such wav (the file is not on the disk); the row reads each kept take's samples and cannot be read on a tree without them
+ ❯ needTakes tests/sound.joinrule.test.ts:77:29
+
+ ❯ tests/sound.joinrule.test.ts:81:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/sound.joinrule.test.ts > the rule on the kept takes, dry (pipeline/sound/joinrule.mjs) > moves the join of no shipped row
+Error: kept takes whose record is on the disk and whose wav is not: 1 (audio/voice/source/peanut.note.wordless.wav); this tree holds no such wav (the file is not on the disk); the row reads each kept take's samples and cannot be read on a tree without them
+ ❯ needTakes tests/sound.joinrule.test.ts:77:29
+
+ ❯ tests/sound.joinrule.test.ts:99:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| tests/sound.joinrule.test.ts > the rule on the kept takes, dry (pipeline/sound/joinrule.mjs) > writes the report that is on disk (the time of reading aside)
+Error: kept takes whose record is on the disk and whose wav is not: 1 (audio/voice/source/peanut.note.wordless.wav); this tree holds no such wav (the file is not on the disk); the row reads each kept take's samples and cannot be read on a tree without them
+ ❯ needTakes tests/sound.joinrule.test.ts:77:29
+
+ ❯ tests/sound.joinrule.test.ts:118:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 8 passed (11)
+   Start at  22:09:28
+   Duration  2.77s (transform 294ms, setup 0ms, import 2.56s, tests 14ms, environment 0ms)
+

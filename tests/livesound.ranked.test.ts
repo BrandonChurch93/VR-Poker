@@ -47,7 +47,7 @@ describe("src/sound/ranked.json, the order of every sound's pieces from soft to 
     const list = shipped();
     const want = Object.entries(list.items).filter(([, item]) => item.kind === "sound" || item.kind === "loop").map(([id]) => id).sort();
     expect(Object.keys(file().orders)).toEqual(want);
-    expect(want.length).toBe(131); // 130, and rocket.launch since the lead's B3654 B (its one piece ships as a cut of its third take)
+    expect(want.length).toBe(132); // 130, rocket.launch since the lead's B3654 B (its one piece ships as a cut of its third take), and table.fingertap since his B4285 (3)
     // Every order names each of the sound's shipped pieces once.
     for (const id of want) expect([...file().orders[id]].sort((a, b) => a - b), id).toEqual(list.items[id].pieces.map((_, i) => i));
   });
@@ -86,9 +86,9 @@ describe("src/sound/ranked.json, the order of every sound's pieces from soft to 
     expect(t.rankedCounts(t.rankedOrders(madeUp))).toEqual({ sounds: 4, several: 3, byPeak: 2, moved: 2 });
   });
 
-  it("today's counts, MEASURED on the shipped list: 131 sounds, 98 of several pieces, all 98 by peakDb, 73 not in the order they were cut; cards.deal runs 0, 3, 4, 2, 1", () => {
+  it("today's counts, MEASURED on the shipped list: 132 sounds, 98 of several pieces, all 98 by peakDb, 73 not in the order they were cut; cards.deal runs 0, 3, 4, 2, 1", () => {
     const f = file();
-    expect(f.counts).toEqual({ sounds: 131, several: 98, byPeak: 98, moved: 73 });
+    expect(f.counts).toEqual({ sounds: 132, several: 98, byPeak: 98, moved: 73 }); // 131 until table.fingertap (B4285 (3), Dec 8, 2026)
     expect(f.inCutOrder).toEqual([]);
     expect(f.orders["cards.deal"]).toEqual([0, 3, 4, 2, 1]);
     // Two sounds ship fewer pieces than the planner's list promises: the file has the shipped count. rocket.launch
@@ -191,9 +191,9 @@ describe("the sounding span of a shipped sound, with no number written by hand (
         pieces++;
       });
     }
-    // MEASURED today: 118 sounds that are not loops, 291 pieces, every one with a span.
-    expect(f.spanCounts).toEqual({ sounds: 118, pieces: 291, without: [] });
-    expect(pieces).toBe(291);
+    // MEASURED today: 119 sounds that are not loops, 292 pieces, every one with a span (118 and 291 until table.fingertap, B4285 (3)).
+    expect(f.spanCounts).toEqual({ sounds: 119, pieces: 292, without: [] });
+    expect(pieces).toBe(292);
     expect(t.spanCounts(t.soundingSpans(raw()))).toEqual(f.spanCounts);
   });
 

@@ -1,0 +1,12 @@
+const fs=require("fs");
+const tier=process.env.TIER||"rough"; const name=process.env.MESH||"sal_body";
+const b=fs.readFileSync(`public/assets/men/sal-body.${tier}.glb`);
+const jl=b.readUInt32LE(12);const j=JSON.parse(b.slice(20,20+jl).toString());const bin=b.subarray(20+jl+8);
+const acc=(i)=>{const a=j.accessors[i],bv=j.bufferViews[a.bufferView];const n={SCALAR:1,VEC2:2,VEC3:3,VEC4:4}[a.type];const off=(bv.byteOffset||0)+(a.byteOffset||0);const sz={5121:1,5123:2,5125:4,5126:4}[a.componentType];const stride=bv.byteStride||n*sz;const out=[];for(let k=0;k<a.count;k++){const r=[];for(let c=0;c<n;c++){const o=off+k*stride+c*sz;r.push(a.componentType===5126?bin.readFloatLE(o):a.componentType===5125?bin.readUInt32LE(o):a.componentType===5123?bin.readUInt16LE(o):bin.readUInt8(o));}out.push(r);}return {out,a};};
+const m=j.meshes.find(m=>m.name===name);const p=m.primitives[0];
+const pos=acc(p.attributes.POSITION).out, idx=acc(p.indices).out.map(r=>r[0]); const colA=p.attributes.COLOR_0!==undefined?acc(p.attributes.COLOR_0):null;
+const col=colA?colA.out.map(r=>r.map(x=>colA.a.componentType===5126?x:x/(colA.a.componentType===5123?65535:255))):null;
+const uniq=new Set(pos.map(r=>r.map(x=>Math.round(x*20000)).join(",")));
+console.log(name,tier,"verts",pos.length,"unique places",uniq.size,"tris",idx.length/3, "colour type",colA&&colA.a.componentType, colA&&colA.a.type);
+const used=new Set(idx);console.log("used verts",used.size);
+module.exports={pos,idx,col,j};

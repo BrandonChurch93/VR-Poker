@@ -1,0 +1,99 @@
+rest_lips_close: THE READER'S PRINT (rest_lips_close.bars.txt A3, commit 115f8491). L1: the inside alone, a part of the mouth or nothing, between the lips at rest.
+Made by pipeline/heads/vince/tripo/scratch/rest_slit_px.py and the paints lip_crest_paint.py (P) and scratch/rest_inside_paint.py (Q) at clean 5acaf2d2f62fe258340a6296c0b44b0c7e81214c of agent/head-vince, zero +changes (git status --short read 0 lines before this print was written outside the tree). headMirrored: false.
+By /root/vince_head_second, Dec 9, 2026; draws 7:21:36 AM to 7:40:31 AM MT, ONE at a time, nothing beside any of them.
+
+THE STILLS. Drawer pipeline/mouth/proofb29.mjs = blob 0062428fce5052cc0a308b20e8c2af97173381bd of agent/mouth-inside-trials (pipeline/mouth/trials/scratch/proofb29.mjs), sha256 1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1, laid untracked in the tree.
+Tree: local merge c697548fc2782f617f7338ee52356162844df0e3, never pushed, parents e70b61c8a3bd4cbda7e5cff71a799acedd35f9ab (the joiner's unread top as he named it 7:11 AM MT; the top moved to cc321ab3 at 7:12 AM by the lead's B5069 (5), one made file of Sal's: not fetched) and d5206ac33708400487c5ddb18493e0feed8c4111 (agent/head-vince). Pair n and the trial on the same tree.
+Command, a head and a paint: node pipeline/mouth/proofb29.mjs --man Vince --tiers <tier> --views <views> --faces rest --head <painted file> --preset hand.before-draw --w <w> --h <h> --cam 0.025355,1.210721,0.873585,-0.736934,1.219256,0.126761,13.3 --out <folder>; seed 1987.
+Tick: 1,260 by the drawer's code, READ NOT RUN (it sets the world's tick to 1200 + 60 for a face with no tick named, after 60 steps); the drawer reports no tick for the rest face (no ticks.jsonl line). Beside it, RUN: page_weights.mjs --mode rest on the same tree read back tick 1,260, seed 1987, action idle (exit 0 in 66 s, 7:14:46 AM MT), and the head's place in the room the lips' box is laid by.
+Heads: film pair n blob 72111dd267045354bc5684d048816b2779a702a1; film trial blob ce2108cbbc380eef25c1ad16bf692e433231bf95 (9,989,532 B, /tmp/vh/trial, on no branch, made 7:04 AM MT by scratch/rest_lips_close.py at d5206ac3); rough pair n blob b8de1b3f (the same in pair n and in the trial: one draw).
+Views: seat1 = the seat's eye [0, 1.25, 0.898] on [-0.859, 1.23, 0] at 70 degrees (1 to 1). cam = THE TRUE FRONT: the eye on the head's own z through the lips' middle, 1.0672 m from it, 13.3 degrees (lead's B5078 (4)). The lips' middle in the room: [-0.736934, 1.219256, 0.126761] m.
+Flat grey of every still: [208, 191, 191].
+
+THE BAR (A3, written before any still): L1 reads MET on a still when STRICT (the mouth's parts alone) is 0 columns AND SHARE is 0 px. The inside shows from the seat when SHARE on the trial's film still from seat1 at 1280 by 720 is over 0 px, or STRICT there is over 0 columns.
+
+FILM
+film, 1280 by 720, view seat1: box x 613 to 667, y 359 to 374; 2.075 mm a px at the lips; N 2 px hold 3 mm; own px in the box 880; eyeballs' middles laid at {'eyeball_L': ([665, 317], 'off the grey'), 'eyeball_R': ([618, 317], 'off the grey')}
+  pair n, paint P: STRICT parts alone 0 columns 0 px {}; parts and blue 22 columns; blue alone 22 columns 26 px box [630, 365, 651, 366]; no bar, parts' colours with no test of above and below 1 px {'tongue': 1} box [662, 372, 662, 372]; laying by the blue: in the box
+  pair n, paint Q: STRICT parts alone 0 columns 0 px; SHARE 3 px in 3 columns box [639, 366, 641, 366], greatest channel difference 4, sum 12, by way {'upper row': 3}; the px [x, y, colour]: [[639, 366, [211, 187, 187]], [640, 366, [211, 187, 187]], [641, 366, [211, 187, 187]]]
+  TRIAL,  paint P: STRICT parts alone 0 columns 0 px {}; parts and blue 22 columns; blue alone 22 columns 26 px box [630, 365, 651, 366]; no bar, parts' colours with no test of above and below 1 px {'tongue': 1} box [662, 372, 662, 372]; laying by the blue: in the box
+  TRIAL,  paint Q: STRICT parts alone 0 columns 0 px; SHARE 0 px in 0 columns, greatest channel difference 0, sum 0, by way {}; the px [x, y, colour]: []
+  px that differ, pair n's still against the trial's, paint P: whole still 9 px in 4 columns box [638, 365, 641, 367] greatest 72; in the box 9 px
+  px that differ, pair n's still against the trial's, paint Q: whole still 3 px in 3 columns box [639, 366, 641, 366] greatest 4; in the box 3 px
+  L1 on pair n's still: NOT MET
+  L1 on the trial's still: MET
+
+film, 1280 by 720, view cam: box x 480 to 800, y 316 to 404; 0.346 mm a px at the lips; N 9 px hold 3 mm; own px in the box 28569; eyeballs' middles laid at {'eyeball_L': ([791, 68], 'off the grey'), 'eyeball_R': ([514, 72], 'off the grey')}
+  pair n, paint P: STRICT parts alone 2 columns 2 px {'gums': 2} box [642, 359, 644, 360]; parts and blue 191 columns; blue alone 191 columns 789 px box [524, 353, 785, 368]; no bar, parts' colours with no test of above and below 36 px {'gums': 2, 'tongue': 34} box [642, 357, 789, 404]; laying by the blue: in the box
+  pair n, paint Q: STRICT parts alone 0 columns 0 px; SHARE 17 px in 10 columns box [636, 359, 645, 363], greatest channel difference 21, sum 176, by way {'upper row': 17}; the px [x, y, colour]: [[642, 359, [214, 184, 184]], [643, 359, [217, 180, 180]], [644, 359, [221, 175, 175]], [645, 359, [211, 187, 187]], [640, 360, [214, 184, 184]], [641, 360, [217, 180, 180]], [642, 360, [224, 171, 170]], [643, 360, [221, 175, 175]], [638, 361, [211, 187, 187]], [639, 361, [217, 180, 180]], [640, 361, [221, 175, 175]], [641, 361, [217, 180, 180]], [637, 362, [214, 184, 184]], [638, 362, [221, 175, 175]], [639, 362, [214, 184, 184]], [636, 363, [214, 184, 184]], [637, 363, [211, 187, 187]]]
+  TRIAL,  paint P: STRICT parts alone 0 columns 0 px {}; parts and blue 191 columns; blue alone 191 columns 792 px box [524, 353, 785, 368]; no bar, parts' colours with no test of above and below 34 px {'tongue': 34} box [716, 357, 789, 404]; laying by the blue: in the box
+  TRIAL,  paint Q: STRICT parts alone 0 columns 0 px; SHARE 0 px in 0 columns, greatest channel difference 0, sum 0, by way {}; the px [x, y, colour]: []
+  px that differ, pair n's still against the trial's, paint P: whole still 185 px in 28 columns box [627, 352, 654, 369] greatest 131; in the box 185 px
+  px that differ, pair n's still against the trial's, paint Q: whole still 17 px in 10 columns box [636, 359, 645, 363] greatest 21; in the box 17 px
+  L1 on pair n's still: NOT MET
+  L1 on the trial's still: MET
+
+FILM, beside, no bar (lead's B5066 (1)), paint Q alone
+film, 2720 by 1530, view seat1: box x 1304 to 1417, y 763 to 795; 0.977 mm a px at the lips; N 4 px hold 3 mm; own px in the box 3762; eyeballs' middles laid at {'eyeball_L': ([1412, 674], 'off the grey'), 'eyeball_R': ([1314, 675], 'off the grey')}
+  pair n, paint Q: STRICT parts alone 0 columns 0 px; SHARE 8 px in 6 columns box [1359, 778, 1364, 780], greatest channel difference 27, sum 75, by way {'upper row': 8}; the px [x, y, colour]: [[1361, 778, [211, 187, 187]], [1362, 778, [217, 180, 180]], [1363, 778, [211, 187, 187]], [1364, 778, [211, 187, 187]], [1359, 779, [214, 184, 184]], [1360, 779, [227, 165, 164]], [1361, 779, [217, 180, 180]], [1359, 780, [214, 184, 184]]]
+  TRIAL,  paint Q: STRICT parts alone 0 columns 0 px; SHARE 0 px in 0 columns, greatest channel difference 0, sum 0, by way {}; the px [x, y, colour]: []
+  px that differ, pair n's still against the trial's, paint Q: whole still 8 px in 6 columns box [1359, 778, 1364, 780] greatest 27; in the box 8 px
+  L1 on pair n's still: NOT MET
+  L1 on the trial's still: MET
+
+ROUGH (pair n's own blob in pair n and in the trial, M3: one draw, its numbers are what stands)
+rough, 1280 by 720, view seat1: box x 613 to 667, y 359 to 374; 2.075 mm a px at the lips; N 2 px hold 3 mm; own px in the box 880; eyeballs' middles laid at {'eyeball_L': ([665, 317], 'off the grey'), 'eyeball_R': ([618, 317], 'off the grey')}
+  pair n, paint P: STRICT parts alone 0 columns 0 px {}; parts and blue 30 columns; blue alone 30 columns 34 px box [624, 365, 661, 367]; no bar, parts' colours with no test of above and below 0 px {}; laying by the blue: in the box
+  pair n, paint Q: STRICT parts alone 0 columns 0 px; SHARE 8 px in 8 columns box [618, 360, 665, 368], greatest channel difference 50, sum 150, by way {'lining': 3, 'upper row': 4, 'other': 1}; the px [x, y, colour]: [[665, 360, [220, 202, 202]], [618, 361, [220, 202, 202]], [656, 361, [221, 175, 175]], [642, 364, [221, 175, 175]], [619, 365, [220, 202, 202]], [648, 365, [221, 175, 175]], [643, 366, [221, 175, 175]], [655, 368, [248, 241, 180]]]
+  L1 on pair n's still: NOT MET
+
+rough, 1280 by 720, view cam: box x 480 to 800, y 316 to 404; 0.346 mm a px at the lips; N 9 px hold 3 mm; own px in the box 28569; eyeballs' middles laid at {'eyeball_L': ([791, 68], 'off the grey'), 'eyeball_R': ([514, 72], 'off the grey')}
+  pair n, paint P: STRICT parts alone 0 columns 0 px {}; parts and blue 198 columns; blue alone 198 columns 908 px box [537, 351, 774, 363]; no bar, parts' colours with no test of above and below 30 px {'tongue': 30} box [713, 361, 785, 404]; laying by the blue: in the box
+  pair n, paint Q: STRICT parts alone 0 columns 0 px; SHARE 2 px in 2 columns box [776, 363, 785, 374], greatest channel difference 15, sum 27, by way {'gums': 1, 'lining': 1}; the px [x, y, colour]: [[776, 363, [220, 176, 201]], [785, 374, [220, 202, 202]]]
+  L1 on pair n's still: NOT MET
+
+  On rough's seat1 still the px off the grey do not lie on one line: they stand scattered over the box (x 618 to 665, y 360 to 368), one px each. What they are: UNKNOWN (not traced). The trial does not touch rough.
+
+THE NULL READ (A3): on pair n's film still from seat1 at 1280 by 720 STRICT reads 0 columns, so STRICT cannot tell the trial from pair n at 1 to 1; SHARE reads 3 px on pair n and 0 px on the trial, so SHARE can.
+
+THE FIRST BUILDER'S FOUR STILLS, READ BY THIS READER AS A SECOND READING (lead's B5069 (1)); not drawn again. agent/head-vince-first-rest d5a4d49e0cbbbc5a76fa632ab5d423eee41dc558, pipeline/look/bench/vince_head_tripo/first_rest/, film, 1280 by 720, paint P alone, drawn by him on a tree at f4a01da7 (STATED by his record), two draws side by side: a first reading and no proof (his word).
+his seat's eye (from 0, 1.25, 0.898 aim -0.827, 1.26, 0, 13.3 degrees), 1280 by 720, view cam: box x 423 to 743, y 430 to 518; 0.345 mm a px at the lips; N 9 px hold 3 mm; own px in the box 28569; eyeballs' middles laid at {'eyeball_L': ([729, 177], 'off the grey'), 'eyeball_R': ([452, 180], 'off the grey')}
+  pair n, paint P: STRICT parts alone 7 columns 9 px {'gums': 9} box [582, 473, 590, 476]; parts and blue 186 columns; blue alone 186 columns 751 px box [464, 468, 725, 483]; no bar, parts' colours with no test of above and below 54 px {'gums': 15, 'tongue': 39} box [579, 465, 727, 518]; laying by the blue: in the box
+  TRIAL,  paint P: STRICT parts alone 0 columns 0 px {}; parts and blue 186 columns; blue alone 186 columns 766 px box [464, 468, 725, 483]; no bar, parts' colours with no test of above and below 39 px {'tongue': 39} box [667, 465, 727, 518]; laying by the blue: in the box
+  px that differ, pair n's still against the trial's, paint P: whole still 198 px in 28 columns box [570, 467, 597, 483] greatest 223; in the box 198 px
+
+  His print: 15 px of the gums' colour in 13 columns on pair n against 0 on the trial (a part's px with flat grey OR BLUE above and below, inside a box laid by hand). This reader: 15 px of the gums' colour on pair n with no test of above and below (the other 39 px of the 54 pass the tongue's colour test, x 667 to 727: the toothpick's lit wood by his word) against 0 of the gums' colour on the trial; with the flat grey alone above and below (STRICT) 9 px in 7 columns against 0. THE COUNTS AGREE: 15 against 0.
+his faceFront (from about 0.3839, 1.23, 0 aim -0.859, 1.23, 0, 13.31 degrees: 50.88 degrees off the head's own z), 1280 by 720, view cam: box x 139 to 443, y 348 to 431; 0.363 mm a px at the lips; N 9 px hold 3 mm; own px in the box 4680; eyeballs' middles laid at {'eyeball_L': ([501, 97], 'off the grey'), 'eyeball_R': ([329, 115], 'ON THE GREY')}
+  pair n, paint P: STRICT parts alone 0 columns 0 px {}; parts and blue 0 columns; blue alone 0 columns 0 px; no bar, parts' colours with no test of above and below 0 px {}; laying by the blue: no blue px near: the blue cannot say
+  TRIAL,  paint P: STRICT parts alone 0 columns 0 px {}; parts and blue 0 columns; blue alone 0 columns 0 px; no bar, parts' colours with no test of above and below 0 px {}; laying by the blue: no blue px near: the blue cannot say
+  px that differ, pair n's still against the trial's, paint P: whole still 77 px in 15 columns box [278, 382, 300, 397] greatest 109; in the box 77 px
+
+  From that eye the lips stand on the head's outline: this reader's own-px mask (the skin's grey on all four sides) leaves them out (own px in the box 4,680 of 25,620; the right eyeball's middle falls on the grey), so its 0 is NOT a reading of the lips. Counted in the same box with no own-px mask (a count by hand, the same colour tests): pair n 11 px of the upper row's colour in 11 columns and 24 of the gums' in 14 columns; the trial 11 in 11 and 23 in 13. THE COUNTS AGREE with his print (11 and 24 against 11 and 23): from that eye the trial does not shut the lips.
+
+THE SIDE EYE, FROM THE FILES, NO DRAW (lead's B5069 (4)). The head's place at rest as page_weights.mjs read it (tick 1,260): the head's own z in the room [0.714284, -0.007998, 0.699811]. The seat's eye [0, 1.25, 0.898] stands 2.83 degrees off that z through the lips' middle, 1.0672 m from it.
+  The lean in the files: src/hands/reach.ts line 46 REACH.leanMostM 0.35 m ("the made-up player's lean at the most", ruling B866 (3)); line 61 BOUND.leanMostM 0.08 m; both behind flags, off unless asked. No line was found that holds a headset player's own head back (a rule for it: UNKNOWN).
+  The widest angle off the head's own z from an eye within that lean of the seat's eye (2.83 degrees + asin(lean / 1.0672 m)): 7.13 degrees at 0.08 m; 21.98 degrees at 0.35 m.
+  The first builder's faceFront eye stands 50.88 degrees off the head's own z; an eye at that angle would stand about 0.79 m from the seat's eye. It lies OUTSIDE the 0.35 m lean.
+
+A DEFECT OF THE PAINT, SAID: paint Q as first committed (08e10f80, one draw alone on the node head) gave a still with no head and no toothpick drawn (pair n, film, seat1, 7:25 AM MT). Why the page drops it: UNKNOWN. That still is read by nothing. Q at 5acaf2d2 keeps the paint's second draw as one triangle of no area and gives the stick a material of its own; every Q still above is of that paint.
+ALSO DRAWN AND NOT READ: pair n film paint P from the drawer's seat6 (13.31 degrees from the seat's eye), in the first run, before the lead's B5069 (1) was in view.
+
+WHAT THIS PRINT DOES NOT SAY: line 996 of tests/faces.head.vince.test.ts as the gate reads it (not run when this was written); any reader's eye (no blind sheet yet). No look is called good here.
+
+THE STILLS' BYTES AND sha256 (PNG as the page gave them; on the builder's machine under /tmp/vh/stills, the four of film seat1 at 1280 by 720 committed beside this print):
+  d1530/n/paintQ/vince_film_seat1_rest.png  4440380 B  c092d7dbf944e26358c49094193fe23161da6d41be86d60360ddc489b89dde40
+  d1530/t/paintQ/vince_film_seat1_rest.png  4440345 B  4641cf764faf43c1798bc43e1ab1c6ebe7a76cf202bf7c5e2ac1ff971db5accc
+  d720/n/paintP/vince_film_cam_rest.png  608955 B  afe1eaae5542b8d1a43e53bd2ccfa1b08f13e1da68c63c12334be554d556be28
+  d720/n/paintP/vince_film_seat1_rest.png  1218802 B  e1eb00e123bb269e0a0702bb55ca39aeec8a6dff52a3c8296f6cbd4fda678310
+  d720/n/paintP/vince_film_seat6_rest.png  609166 B  ffec7313e5b9d5b49929cee1ceef444ef501e4b0fbc9f89cd95723a8bd46d275
+  d720/n/paintP/vince_rough_cam_rest.png  520710 B  c4ca82f4ebadac8068327e43e6658de55d9fd8a157a70daef7c873a737266277
+  d720/n/paintP/vince_rough_seat1_rest.png  1268357 B  a2bbf40795b8d84dcdf52e5a4e322609789c5a2dfcad821a3484acb1776f2239
+  d720/n/paintQ/vince_film_cam_rest.png  589046 B  48cffc910604d5ffb8d96f6a1c0bf323a4975a6fdbfa2f62ef410dd89fab26bb
+  d720/n/paintQ/vince_film_seat1_rest.png  1214148 B  481f881bb7ec379ac22a5e6439f784d370ae1222e42c19608ebea94373c0ac8a
+  d720/n/paintQ/vince_rough_cam_rest.png  496802 B  3ebdcb2aab8890f04e9137428f71c3db16606aed7d51cf7c59cf100ba49df1e3
+  d720/n/paintQ/vince_rough_seat1_rest.png  1262919 B  d4cf38a863975fc89d4b0afcc85b36182bb8b90724d28b7933ccf054fe27d0bf
+  d720/t/paintP/vince_film_cam_rest.png  608994 B  956b187267c7472f9a515c876c1c12124a7ee8db94cf9d23bd46fb958acb2830
+  d720/t/paintP/vince_film_seat1_rest.png  1218801 B  4a528d5b2a7a44d1a3aafa4d7c33a23aaa294f12c1d799c082334ade285a6bb5
+  d720/t/paintQ/vince_film_cam_rest.png  588945 B  6445b06d8aa97606ea6545aa44a9df335c107345e3470aed762c7b04e8ae8a3e
+  d720/t/paintQ/vince_film_seat1_rest.png  1214120 B  74cf7b22df14674cbbf630175ead4adfca4f4cfd20d2da72b6a853dedd4735c5
+  q1_first_paint_no_head/vince_film_seat1_rest.png  1234742 B  9ccb69ade0a389c327afb3b48206364d84fffdc7a8ccd00d00974d2eff6e9ea2

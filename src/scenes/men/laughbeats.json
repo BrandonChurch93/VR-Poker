@@ -1,20 +1,20 @@
 {
- "made": "the faces of the heads' merge 22, bf79c0dd (agent/tripo-heads-in-game), Dec 6, 2026",
+ "made": "the join's unread top a7d83cd5 (agent/whole-game-upper-unread-2), Dec 8, 2026",
  "rows": {
   "F1.01": {
-   "sound": null,
-   "silent": true,
+   "sound": "a2d556ea2bab5fa9",
+   "silent": false,
    "kind": "sound",
-   "beats": [12, 23, 34, 45],
-   "end": 72,
+   "beats": [13, 27, 42],
+   "end": 73,
    "letters": null
   },
   "F1.02": {
-   "sound": null,
-   "silent": true,
+   "sound": "6df2425218248277",
+   "silent": false,
    "kind": "sound",
-   "beats": [12, 23, 34, 45],
-   "end": 72,
+   "beats": [20, 36, 53, 70],
+   "end": 98,
    "letters": null
   },
   "F1.03": {
@@ -34,11 +34,11 @@
    "letters": null
   },
   "F1.05": {
-   "sound": null,
-   "silent": true,
+   "sound": "9552b50958e4a81a",
+   "silent": false,
    "kind": "sound",
-   "beats": [12, 23, 34, 45],
-   "end": 72,
+   "beats": [13, 26, 40],
+   "end": 71,
    "letters": null
   },
   "F1.31": {
@@ -106,11 +106,11 @@
    "letters": null
   },
   "D2.r02": {
-   "sound": null,
-   "silent": true,
+   "sound": "f2c0f839538ae481",
+   "silent": false,
    "kind": "sound",
-   "beats": [12, 23, 34, 45],
-   "end": 72,
+   "beats": [14, 26, 38, 51, 65],
+   "end": 104,
    "letters": null
   },
   "D1.r03": {

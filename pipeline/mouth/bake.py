@@ -109,13 +109,21 @@ def main():
             n["translation"] = [float(x) for x in t]
             n["extras"]["rideM"] = {k: [0.0, 0.0, 0.0] for k in ride}
             rode[n.get("name")] = [round(float(x), 5) for x in t]
-    part = np.round(d["attrs"]["_PART"][:, 0]).astype(int)
     F = d["idx"].astype(np.int64)
-    mi = d["mesh"]["extras"]["mouthInside"]; n_add, L = mi["points"], mi["loopPoints"]
-    loop = np.arange(len(part) - L, len(part)); is_loop = np.zeros(len(part), bool); is_loop[loop] = True
-    hollow_pt = (part == 5) | is_loop
-    tri_h = hollow_pt[F].all(1) & (part[F] == 5).any(1)
-    note = {"face": a.face, "mix": mix, "shapesNotInTheHead": missing, "ownThingMovedTo": rode, "hollowTriangles": int(tri_h.sum())}
+    # A head that names no hollow (no piece fitted into it yet: its mesh has no `mouthInside`) bakes all the same: a face
+    # is made of the head's own shapes. Only --probe and --cut read the hollow, and on such a head they stop with a word.
+    mi = (d["mesh"].get("extras") or {}).get("mouthInside")
+    if mi is None:
+        if a.probe or a.cut:
+            sys.exit(f"bake.py: --probe and --cut read the hollow, and the head `{head_name}` of {a.glb} names none (no mouthInside)")
+        note = {"face": a.face, "mix": mix, "shapesNotInTheHead": missing, "ownThingMovedTo": rode, "hollowTriangles": 0, "headNamesNoHollow": True}
+    else:
+        part = np.round(d["attrs"]["_PART"][:, 0]).astype(int)
+        n_add, L = mi["points"], mi["loopPoints"]
+        loop = np.arange(len(part) - L, len(part)); is_loop = np.zeros(len(part), bool); is_loop[loop] = True
+        hollow_pt = (part == 5) | is_loop
+        tri_h = hollow_pt[F].all(1) & (part[F] == 5).any(1)
+        note = {"face": a.face, "mix": mix, "shapesNotInTheHead": missing, "ownThingMovedTo": rode, "hollowTriangles": int(tri_h.sum())}
     if a.cut:
         cen = P[F[tri_h]].mean(1)
         back = cen[np.argmin(cen[:, 2])]

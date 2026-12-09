@@ -1,0 +1,16 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz.scratch.laughpool-red.test.ts > a row of the men's own pool with no sound file is never chosen by the game (the lead's B2749 (2)) > asked for a row six times, a man starts only rows that have a file; with the files of all his rows but one taken away he starts that one alone
+SCRATCH Sal: asked 60 times, started 4: F1.03 F1.02 F1.05 F1.02
+SCRATCH Donnie: asked 60 times, started 4: F1.33 F1.34 F1.31 F1.35
+
+ ✓ |unit| tests/zz.scratch.laughpool-red.test.ts (3 tests) 18425ms
+     ✓ asked for a row six times, a man starts only rows that have a file; with the files of all his rows but one taken away he starts that one alone  17564ms
+     ✓ each row of Vince's pool that the script calls a breath reads 5 pitched frames in 100 or fewer on its cut  821ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  06:24:22
+   Duration  20.84s (transform 1.63s, setup 0ms, import 2.14s, tests 18.42s, environment 0ms)
+

@@ -1,0 +1,6 @@
+# ez.sh <outdir> [samples]: eye close-ups from the working tree: Z front both eyes 4x, Y side 3x, X three-quarter 3x
+cd /home/user/workspace/VR-Poker; export PYTHONDONTWRITEBYTECODE=1
+S=${2:-20}; W=out/work/vince_head; BL=.tools/blender/blender
+($BL --background --factory-startup --python pipeline/heads/vince/export_head.py -- $W render $1 out/work/vince/vince-body.film.glb $S "frame:Z:front:1200x896:0.000200,-0.045000,0.012000:0.137096:eyeLookDownLeft=0.12,eyeLookDownRight=0.12,mouthPressLeft=0.3,mouthPressRight=0.3,mouthFrownLeft=0.25,mouthFrownRight=0.3,browOuterUpLeft=0.25,vince_toothpickBite=0.5" > /tmp/vh/ez_z.log 2>&1 &
+ $BL --background --factory-startup --python pipeline/heads/vince/export_head.py -- $W render $1_s out/work/vince/vince-body.film.glb $S "frame:Y:side:1200x896:0.000000,-0.030000,0.012000:0.145404:eyeLookDownLeft=0.12,eyeLookDownRight=0.12,mouthPressLeft=0.3,mouthPressRight=0.3,mouthFrownLeft=0.25,mouthFrownRight=0.3,browOuterUpLeft=0.25,vince_toothpickBite=0.5" "frame:X:threequarter:1200x896:0.000000,-0.030000,0.012000:0.182795:eyeLookDownLeft=0.12,eyeLookDownRight=0.12,mouthPressLeft=0.3,mouthPressRight=0.3,mouthFrownLeft=0.25,mouthFrownRight=0.3,browOuterUpLeft=0.25,vince_toothpickBite=0.5" > /tmp/vh/ez_s.log 2>&1 &
+ wait)

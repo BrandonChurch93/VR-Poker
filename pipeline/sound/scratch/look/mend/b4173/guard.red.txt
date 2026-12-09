@@ -1,0 +1,146 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/sound.rest.test.ts (60 tests | 6 failed) 470ms
+     ✓ a sequence is one scene; a row answered and its replies are one scene; every other row is alone 3ms
+     ✓ no row is in two units, and every row without a voice is in one 0ms
+     ✓ a unit's characters are the texts as sent, and its credits those times the price, rounded up 0ms
+     ✓ a row with a voice is left out of what is kept; a scene whose rows all have one is no unit 1ms
+     ✓ the order: the most plays in a night for each credit first; an exchange stands at the place of its most played line 1ms
+     ✓ plays in a night are the mean of the table's three kinds of night 0ms
+     ✓ a shop row that is not on the lead's list holds its unit; a scene over a request's characters is held 1ms
+     ✓ buys down the order while a unit fits; one that does not fit is passed over; a held or unspoken unit is never bought 1ms
+     ✓ the share is the plays of rows with a voice over all plays, for one kind of night; a cue is not counted 0ms
+     ✓ lets the order's next unit through, and no other 1ms
+     ✓ a row of this job is known by its reason, and its charge is counted; other rows are not 1ms
+     ✓ one take of every unit before any second: a unit with its take is refused, and the next one is the order's next 0ms
+     ✓ refuses a call that would take the job over its ceiling, and a held unit 1ms
+       ✓ the numbers are the lead's: a floor of 150 free credits of 25,000, and his order's first group 0ms
+       ✓ only with the ruling asked for: his order's next unit goes through, though the plan's order names another; no other unit does 1ms
+       ✓ the job's old ceiling does not stop it; the floor does: a call that would leave under 150 free credits is refused 0ms
+       ✓ a first take of his order gets no second take now, though it missed a check; a held unit stays held 0ms
+       ✓ every unit of his order is a unit of the plan as it stands, not held and spoken in a night, or has its one take in the ledger, made on his ruling 128ms
+       ✓ the numbers are the lead's: 25 units by rank at 1,002 planned, a stop at 750 free credits, and the 14 not bought at 439, none of them in the ledger 4ms
+       ✓ a call of the cut stops at 750 free credits by what the ledger charged; a unit of B2143's first group keeps its 150; after that group the next unit is rank 1 1ms
+       ✓ a take of the cut that missed a check is made again once, over the same stop; not after a pass, not twice, never a third; a unit outside the cut has none 1ms
+       ✓ every unit of the cut is a unit of the plan as it stands, not held and spoken in a paper night, or has its takes in the ledger made on the cut: one, or one and its one take again 95ms
+       ✓ the numbers are the lead's: 26,400, 20 units in three groups of 2, 4 and 14 in his order, and at most two takes more 1ms
+       ✓ a first take goes in his order and no other, and is not asked for twice; a unit outside his list is refused; so are --second, --third and --retry 1ms
+       ✓ a unit held out at ship with a hearing that wrote a word other than the row's counts as a miss: one take again, no third (B2655 (1)) 1ms
+       ✓ held out with another word heard is read from the game's list and the hearings' record, row by row (B2655 (1)) 1ms
+       ✓ the rows left without a voice: the six a night can play, one take each and one more at the most, 700 credits for the job, 26,100 on the meter (B2728 (2)) 1ms
+       ✓ a unit that stood as not met (two takes on an older ruling) has its one take of B2638 as the row's third take, under its own file 1ms
+       ✓ a take that missed is made again with its reason, at most twice; not unmeasured, not after a pass; the fourth and fifth takes of a row are read as its takes 2ms
+       ✓ the hard stop is 26,400 by what the ledger charged, and a take again leaves the credits of every first take still owed 0ms
+       ✓ every unit of his list is a unit of the plan as it stands and not held, or has a voice file by a take made on B2638 92ms
+     ✓ a second take: only for a unit that missed a check, only once, only after the whole first pass 1ms
+     ✓ a failed call that kept nothing has one retry, and a unit with its take has none 0ms
+     ✓ B514: a charge more than 10 in 100 over the plan's number stops every further call 0ms
+     ✓ every id of the lead's shop list is a row of the script 0ms
+     ✓ every row without a voice is in one unit and no row is in two; no unit is held but one left with only rows named in their scene's take or one that keeps a row whose tag holds a clause; none is over a request's characters 1ms
+     ✓ the table of plays was made on this tree's script 70ms
+     ✓ the order goes down by plays for each credit, and what the ceiling buys stays inside it 1ms
+     ✓ the tags' characters are billed: every kept voice call was charged its characters sent times 0.44, to the nearest credit 38ms
+     ✓ a take that passes ships; a row in the list whose take does not pass, or that is held, stays with its old file; a row not in the list stays out 0ms
+     ✓ ship asks it before it takes a row's files and entry away 1ms
+     ✓ is held, so no command buys such a row twice in this pass; a scene with another row without a voice is not held 0ms
+     ✓ names the check missed, the rule, every row's words as they are sent, and says the words are not new 0ms
+     ✓ holds no phrase by which a tool reads a verdict off a note, no semicolon inside the words, and no double quote 0ms
+     ✓ the guard puts it whole in the second take's ledger note, which still begins as every remake's does 0ms
+     ✓ the files are every tests/sound.*.test.ts; they took 247 s, over 60 s, so they run every third unit with no push between 0ms
+     ✓ the loop pushes in one place only, after the files read 0 failed; a failed file stops the run with nothing pushed 0ms
+     ✓ a unit that does not fit is skipped for the next that fits: the run no longer stops there 0ms
+     ✓ the numbers are the lead's, and a take has a file of its own up to the row's eighth 0ms
+     ✓ one thing changed is the bracket or the letters outside it, never both and never nothing 0ms
+     ✓ the first call: the row's fifth take, its change named in the note that the ledger holds before the call 1ms
+     ✓ no call for another row, without a named change, with the same words again, or with two things changed 0ms
+     ✓ a call only after the last take is measured and missed; four at the most; none after a take that passes 1ms
+     ✓ 36 credits for the four and the hard stop of 26,400 on the whole ledger 0ms
+     × the numbers are the lead's 6ms
+     × a row not in the list is refused; the list's first row goes first and sends its first string, kept as the next file of the row 1ms
+     × a hum is not bought before the check holds the rule of its kind (B4173 (5)) 0ms
+     × a take again: only after every row has its first take, only for a measured miss, with a reason, the second string, in the list's order; no third call 0ms
+     × a row with no older take has its take again as its remake; after it no third call, and a take cut to one sound at no call is not bought again (B4173 (4)) 0ms
+     × the cap of 25,999 on the whole ledger, and a charge more than 10 in 100 over its plan stops the buying 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.rest.test.ts > a wordless row bought alone by the rule: the list's rows in its order, the first string once, the second once after a miss, no third, nothing over 25,999 (B4173 (3), (4)) > the numbers are the lead's
+TypeError: Cannot read properties of undefined (reading 'rule')
+ ❯ tests/sound.rest.test.ts:947:14
+    945|   const hum = { ...R, humCheck: "humFaults" };
+    946|   it("the numbers are the lead's", () => {
+    947|     expect(R.rule).toContain("B4173");
+       |              ^
+    948|     expect([R.tag, R.calls, R.budget]).toEqual(["B4173", 2, 25999]);
+    949|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |unit| tests/sound.rest.test.ts > a wordless row bought alone by the rule: the list's rows in its order, the first string once, the second once after a miss, no third, nothing over 25,999 (B4173 (3), (4)) > a row not in the list is refused; the list's first row goes first and sends its first string, kept as the next file of the row
+TypeError: b4173Guard is not a function
+ ❯ tests/sound.rest.test.ts:951:12
+    949|   });
+    950|   it("a row not in the list is refused; the list's first row goes firs…
+    951|     expect(b4173Guard(old, unit("F1.26"), 8, { list, sent: "[dry] Hah!…
+       |            ^
+    952|     expect(b4173Guard(old, unit("F1.06"), 6, { list, sent: "[pained] U…
+    953|     expect(b4173Guard(old, unit("F1.05"), 8, { list, sent: "[low] Hmhm…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |unit| tests/sound.rest.test.ts > a wordless row bought alone by the rule: the list's rows in its order, the first string once, the second once after a miss, no third, nothing over 25,999 (B4173 (3), (4)) > a hum is not bought before the check holds the rule of its kind (B4173 (5))
+TypeError: b4173Guard is not a function
+ ❯ tests/sound.rest.test.ts:969:75
+    967|   });
+    968|   it("a hum is not bought before the check holds the rule of its kind …
+    969|     const a = bought(old, "F1.05", 8, 7, tail("F1.05.take1.fifth", tru…
+       |                                                                           ^
+    970|     const b = bought(a, "F1.06", 6, 6, tail("F1.06.take1", true), b417…
+    971|     expect(R.humCheck).toBe(null);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |unit| tests/sound.rest.test.ts > a wordless row bought alone by the rule: the list's rows in its order, the first string once, the second once after a miss, no third, nothing over 25,999 (B4173 (3), (4)) > a take again: only after every row has its first take, only for a measured miss, with a reason, the second string, in the list's order; no third call
+TypeError: b4173Guard is not a function
+ ❯ tests/sound.rest.test.ts:976:16
+    974|   });
+    975|   it("a take again: only after every row has its first take, only for …
+    976|     const g1 = b4173Guard(old, unit("F1.05"), 8, { list, sent: "[chuck…
+       |                ^
+    977|     const a = bought(old, "F1.05", 8, 7, tail("F1.05.take1.fifth", fal…
+    978|     expect(b4173Guard(a, unit("F1.05"), 6, { list, sent: "[low] Hmhmhm…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |unit| tests/sound.rest.test.ts > a wordless row bought alone by the rule: the list's rows in its order, the first string once, the second once after a miss, no third, nothing over 25,999 (B4173 (3), (4)) > a row with no older take has its take again as its remake; after it no third call, and a take cut to one sound at no call is not bought again (B4173 (4))
+TypeError: b4173Guard is not a function
+ ❯ tests/sound.rest.test.ts:991:16
+    989|   });
+    990|   it("a row with no older take has its take again as its remake; after…
+    991|     const g1 = b4173Guard(old, unit("F1.05"), 8, { list, sent: "[chuck…
+       |                ^
+    992|     const a = bought(old, "F1.05", 8, 7, tail("F1.05.take1.fifth", tru…
+    993|     const b = bought(a, "F1.06", 6, 6, tail("F1.06.take1", false), b41…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |unit| tests/sound.rest.test.ts > a wordless row bought alone by the rule: the list's rows in its order, the first string once, the second once after a miss, no third, nothing over 25,999 (B4173 (3), (4)) > the cap of 25,999 on the whole ledger, and a charge more than 10 in 100 over its plan stops the buying
+TypeError: b4173Guard is not a function
+ ❯ tests/sound.rest.test.ts:1010:12
+    1008|     const meter = (n: number) => bought(old, "A1.01", n, n);
+    1009|     const spent = old.reduce((t, r) => t + Number(r.credits_charged), …
+    1010|     expect(b4173Guard(meter(25999 - spent - 8), unit("F1.05"), 8, { li…
+       |            ^
+    1011|     expect(b4173Guard(meter(25999 - spent - 7), unit("F1.05"), 8, { li…
+    1012|     const g1 = b4173Guard(old, unit("F1.05"), 8, { list, sent: "[chuck…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 54 passed (60)
+   Start at  23:01:19
+   Duration  1.12s (transform 248ms, setup 0ms, import 444ms, tests 470ms, environment 0ms)
+
+exit 1

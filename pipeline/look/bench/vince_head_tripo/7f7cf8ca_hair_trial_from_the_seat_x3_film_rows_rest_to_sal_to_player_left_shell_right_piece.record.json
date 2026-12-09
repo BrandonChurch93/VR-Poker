@@ -1,0 +1,168 @@
+{
+ "made": "Dec 5, 2026, 21:07 UTC",
+ "agent": "vince_head_builder",
+ "commit": "7f7cf8ca6628ec2a109c3813546a0a36a37a8223",
+ "changes": "0",
+ "what": "the film tier standing on Vince's body in the game's own scene, drawn by the game's page from the seat (camera at 0, 1.2, 0.9 looking at -0.83, 1.285, 0.0, field of view 16.67 degrees: 3x), no shape set. rows: at rest; the head bone turned about the room's upright toward Sal's head; toward the seat. left: the fitted head with its own hair shell. right: the same head with the hair builder's piece in the shell's place. Both carry a roughness picture (0.4183 where a texel lies on his hair, 0.78 elsewhere). The head's two files stood in for public/assets/men/vince-head.*.glb in a scratch worktree only; the repo's own two files are the old head's, untouched",
+ "sourceFile": {
+  "name": "vince_head_tripo_e754451b.glb",
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "note": "Brandon's Tripo head, outside git (lead's B971)"
+ },
+ "filmSha256": "8d17838a0365e4090ab8ae2336ecb73a138e2dfa0495d14046baf37b507192ab",
+ "roughSha256": "d2bf5bc69230657f715dbd24050d60b0c0612168c55514292bb1dd1f8c7ee601",
+ "filesNote": "filmSha256, roughSha256 and tiers are the head with the hair builder's piece; shell is the head with its own hair shell; neither is committed (built by hair_trial.sh from this commit, his file and the piece)",
+ "tiers": {
+  "film": {
+   "file": "vince-head.film.glb",
+   "bytes": 9699704,
+   "sha256": "8d17838a0365e4090ab8ae2336ecb73a138e2dfa0495d14046baf37b507192ab",
+   "points": 28413,
+   "triangles": 51985,
+   "draws": 8,
+   "shapes": 68
+  },
+  "rough": {
+   "file": "vince-head.rough.glb",
+   "bytes": 3456532,
+   "sha256": "d2bf5bc69230657f715dbd24050d60b0c0612168c55514292bb1dd1f8c7ee601",
+   "points": 7979,
+   "triangles": 13991,
+   "draws": 4,
+   "shapes": 68
+  }
+ },
+ "shell": {
+  "film": {
+   "file": "vince-head.film.glb",
+   "bytes": 9572380,
+   "sha256": "56e7f16e2015eb1d923088517ecd0c29113517d57bf283b502fcf0b639ef4bdd",
+   "points": 28571,
+   "triangles": 51949,
+   "draws": 8,
+   "shapes": 68
+  },
+  "rough": {
+   "file": "vince-head.rough.glb",
+   "bytes": 3394956,
+   "sha256": "00438b71a01e8073cbd558f3d7f0d0a3473bee79b42391eae70489bc40ea49f8",
+   "points": 7986,
+   "triangles": 13664,
+   "draws": 4,
+   "shapes": 68
+  }
+ },
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "jpegQuality": 90,
+ "sha256": "2c506789b0c5206abc594952e01e993ec790d46dcbe16ba8b320817cde9510ca",
+ "engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree",
+ "light": "the game's own light at the scratch worktree's commit; skin, eye white and hair colour from the seat are the light's",
+ "game": {
+  "scratchWorktreeCommit": "e6807c57feffa051b40fb7546dc18f705ad44f8d",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb",
+   " M src/capture/api.ts"
+  ],
+  "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, untracked there) and the head's two files replaced by the trial's; 'toSal' and 'toPlayer' turn the head bone alone about the room's upright toward Sal's head and toward the seat, 70 degrees at most",
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67
+ },
+ "tier": "film",
+ "numbers": {
+  "rest": {
+   "shell": {
+    "headTurnedDeg": 0.0,
+    "headPixels": 553055,
+    "backFirstPixels": 4261,
+    "ofThoseTheRoomShowsThrough": 0,
+    "hairPixels": 84567,
+    "meanStepOfLuma": 2.965,
+    "skinInsideTheHairPixels": 15,
+    "skinInsideTheHairLargestPatchSmallerSidePx": 2,
+    "roomInsideTheHairPixels": 0,
+    "roomInsideTheHairLargestPatchSmallerSidePx": 0,
+    "meanStepOfLumaAtV1sSize": 5.764
+   },
+   "piece": {
+    "headTurnedDeg": 0.0,
+    "headPixels": 553081,
+    "backFirstPixels": 3754,
+    "ofThoseTheRoomShowsThrough": 0,
+    "hairPixels": 82894,
+    "meanStepOfLuma": 2.589,
+    "skinInsideTheHairPixels": 4,
+    "skinInsideTheHairLargestPatchSmallerSidePx": 1,
+    "roomInsideTheHairPixels": 0,
+    "roomInsideTheHairLargestPatchSmallerSidePx": 0,
+    "meanStepOfLumaAtV1sSize": 5.636
+   }
+  },
+  "toSal": {
+   "shell": {
+    "headTurnedDeg": 53.3,
+    "headPixels": 564323,
+    "backFirstPixels": 5235,
+    "ofThoseTheRoomShowsThrough": 0,
+    "hairPixels": 233236,
+    "meanStepOfLuma": 2.513,
+    "skinInsideTheHairPixels": 40,
+    "skinInsideTheHairLargestPatchSmallerSidePx": 3,
+    "roomInsideTheHairPixels": 0,
+    "roomInsideTheHairLargestPatchSmallerSidePx": 0,
+    "meanStepOfLumaAtV1sSize": 5.417
+   },
+   "piece": {
+    "headTurnedDeg": 53.3,
+    "headPixels": 564370,
+    "backFirstPixels": 4275,
+    "ofThoseTheRoomShowsThrough": 0,
+    "hairPixels": 231010,
+    "meanStepOfLuma": 2.416,
+    "skinInsideTheHairPixels": 12,
+    "skinInsideTheHairLargestPatchSmallerSidePx": 1,
+    "roomInsideTheHairPixels": 0,
+    "roomInsideTheHairLargestPatchSmallerSidePx": 0,
+    "meanStepOfLumaAtV1sSize": 5.272
+   }
+  },
+  "toPlayer": {
+   "shell": {
+    "headTurnedDeg": -49.3,
+    "headPixels": 477928,
+    "backFirstPixels": 1105,
+    "ofThoseTheRoomShowsThrough": 0,
+    "hairPixels": 29766,
+    "meanStepOfLuma": 5.549,
+    "skinInsideTheHairPixels": 18,
+    "skinInsideTheHairLargestPatchSmallerSidePx": 5,
+    "roomInsideTheHairPixels": 15,
+    "roomInsideTheHairLargestPatchSmallerSidePx": 4,
+    "meanStepOfLumaAtV1sSize": 7.928
+   },
+   "piece": {
+    "headTurnedDeg": -49.3,
+    "headPixels": 477894,
+    "backFirstPixels": 1150,
+    "ofThoseTheRoomShowsThrough": 0,
+    "hairPixels": 29054,
+    "meanStepOfLuma": 2.975,
+    "skinInsideTheHairPixels": 0,
+    "skinInsideTheHairLargestPatchSmallerSidePx": 0,
+    "roomInsideTheHairPixels": 15,
+    "roomInsideTheHairLargestPatchSmallerSidePx": 4,
+    "meanStepOfLumaAtV1sSize": 6.192
+   }
+  }
+ }
+}

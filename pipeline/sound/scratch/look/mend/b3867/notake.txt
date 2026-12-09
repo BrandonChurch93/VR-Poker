@@ -1,0 +1,8 @@
+the trigger list: 279 rows naming 279 moments of 279 (0 named and not in script/moments.json); moments no row names: 0
+entries those rows can ask for, and the lines named by id (RESUME_LINE 3, LOU_LINES 8, DONNIE_PLAIN 5, SAL_BIG 3): 611 different ids: line 598, cue 12, sound 1
+WITH NO TAKE (no item in the shipped list under its id, nor under its sound_id): 1
+  D2.r02 (cue, Sal; asked by D2.m02; sound_id F1.01): 34 characters, 15 credits a take at 0.4397 a character: "a short laugh through the nose"
+  D2.r02 in audio/LEDGER.csv, bought alone: 4 calls, as sent 20 characters, charged 9, 9, 9, 9 (eleven_v4); so one take more as it was sent: 9 credits (the script's text is not what is sent for a cue)
+in all 15 credits for one take each, 30 for two (B2728: at most 2 takes); left under the hard stop 26,400 - 25,290 = 1,110
+for knowing: entries of the 0 moments no row names that have no take: 0
+for knowing: rows of script/lines.json (657) with no item in the shipped list: 30: D2.r02, F1.01, F1.02, F1.05, F1.06, F1.07, F1.08, F1.09, F1.10, F1.11, F1.12, F1.13, F1.14, F1.15, F1.16, F1.17, F1.21, F1.28, F1.30, F1.36, F1.37, F1.38, F1.39, F1.40, F1.41, F1.42, F1.43, F1.44, F1.45, F1.46

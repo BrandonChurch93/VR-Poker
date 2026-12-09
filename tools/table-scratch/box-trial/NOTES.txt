@@ -1,0 +1,28 @@
+The camera's whole box out of a man: two trials, scratch only, neither landed (Dec 8, 2026, 5:31 to 5:47 AM MT).
+Both over 42c25a0271fd340c41772f0a5af8bf6f4e017fe1 / 82873d14a1f3de4cf5cf592c912c57ba3155b018; src/scenes/table/queries.ts `carry` only.
+All numbers MEASURED in the scratch. Headset: UNKNOWN.
+
+Trial 1 (queries.trial1.diff.txt): a held box that is not a card is kept out, and goes round, by its own box's
+reach as the hand turns it (camera 0.0475 m up, 0.0899 m out, against 0.0475 and 0.060).
+- whole-box row: in his post 0 ticks on 12 carries (was up to 33); in his head 1 and 2 ticks at leaning 1.1 m,
+  20 and 40 mm a tick (0.999, 0.998 of the way), 0 on the rest (was up to 26, 0.816).
+- four files (throwman, handsteps, fansteps, held): 52 passed, 1 expected, 9 failed of 62, 350.69 s. Six rows
+  that pass on the tip fail: gap to the head's skin 30.2 mm against 10; beside his temple 10.2 mm from the hand
+  against 1; at his post 29.9 mm against 1; ticks behind through his head 33, 34 against 20; through his post
+  96 against 20; lowered through his shoulders 38, 47, 48 against 20.
+- with the test's outline also read at 0.0899 (throwman.zzr.diff.txt, env ZZR=0.0899): ticks behind through his
+  head 20, 20, 12, 12, 9, 9, 7, 7 / 21, 21, 11, 11, 6, 6, 3, 4; post 0.9 m at 20 mm: 21; shoulders upright
+  1.1 m 21, 13, 10, 8; leaning 1.1 m 26, 18, 12, 3; leaning 1.0 m 21, 13, 9, 7; clear ticks up to 9 against 8;
+  step 56.9 mm against 50 at leaning 1.1 m, 20 mm; from the hand 403.7 mm against 400.
+
+Trial (k) (queries.trialk.diff.txt): the route on the round 0.060 m; then keepOut once more at the box's reach
+as a last push.
+- the 8 rows with "camera" in the name: 3 passed, 5 failed; ticks behind 33 (head), 96 (post), 39 (shoulders)
+  under the round reading.
+- with ZZR=0.0899: through his head 20, 20, 12, 12, 9, 8, 7, 7 / 21, 21, 11, 11, 6, 6, 3, 4; post 0.9 m 21, 13,
+  10, 9; 1.0 m 22, 14, 9, 7; shoulders upright 1.1 m 22, 13, 10, 8; leaning 1.1 m 29, then a step of 624.4 mm
+  at 40 and 624.7 mm at 80 mm a tick (bars 100, 200); leaning 1.0 m 31, 19, 11, 8. Worse than trial 1.
+
+By arithmetic, not a read: half round his post at the box's reach is 0.3099 m x pi = 0.974 m; at the step
+bar's 50 mm that is 19.5 ticks for the half round alone, against the bar of 20 ticks behind, before any tick
+over his shoulders or straight on to the hand. At the round 0.060 m it is 0.880 m.

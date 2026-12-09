@@ -428,9 +428,13 @@ describe("B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth
           expect(mouth.dMouthOpenIod, `Sal ${tier} laugh mouth opening delta ${mouth.dMouthOpenIod.toFixed(4)} IOD (${mouth.dMouthOpenMm.toFixed(2)}mm) < 0.176`).toBeGreaterThanOrEqual(0.176);
           expect(mouth.mouthGapIod, `Sal ${tier} laugh lip gap ${mouth.mouthGapIod.toFixed(4)} IOD (${mouth.mouthGapMm.toFixed(2)}mm) < 0.19`).toBeGreaterThanOrEqual(0.19);
         }
-        // B797 (2): Sal lower lip stays up at the cigar
-        expect(face.shapes.jawOpen ?? 0, "Sal jawOpen must stay inside B797 (2) narrow gap band").toBeLessThanOrEqual(0.50);
-        expect(face.shapes.mouthLowerDownLeft ?? 0, "Sal lower lip must stay up at the cigar").toBeLessThanOrEqual(0.20);
+        // B797 (2) / B4637 (2) / B4661 (1) / B4689 (2): old mouthLowerDownLeft <= 0.20 weight lock
+        // removed per B4637 (2) (cigar-lip gap guarded directly on both tiers by
+        // tests/faces.sal-laugh-cigar-lip-gap.browser.test.ts); A1 (mLDL=0.22) lifts upper lip and lowers jaw.
+        expect(face.shapes.jawOpen ?? 0, "Sal A1 jawOpen stays <= 0.25").toBeLessThanOrEqual(0.25);
+        expect(face.shapes.mouthUpperUpLeft ?? 0, "Sal A1 mouthUpperUpLeft >= 0.45").toBeGreaterThanOrEqual(0.45);
+        expect(face.shapes.mouthUpperUpRight ?? 0, "Sal A1 mouthUpperUpRight >= 0.45").toBeGreaterThanOrEqual(0.45);
+        expect(face.shapes.mouthLowerDownRight ?? 0, "Sal A1 mouthLowerDownRight >= 0.22").toBeGreaterThanOrEqual(0.22);
       }
       if (clip.man === "Vince") {
         // B1231 (1): Vince F2 laugh peak bars (a)-(d)

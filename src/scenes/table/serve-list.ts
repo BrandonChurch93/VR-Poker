@@ -15,6 +15,8 @@
 //      on its own first place: the place taken after one other thing was bought;
 //   A and B together in the order of the room each has on T's table alone, most first: so on T's table the
 //   first place is the search's own, and the first clear one is the roomiest of the list that is clear;
+//   E. but an order named in `LEAVES` takes as its first place the roomiest of A and B that leaves each
+//      order named beside it a felt place on T's table (see `LEAVES`);
 //   C. then the places the search finds on the felt with nothing loose on it, each with the ones before it
 //      standing (up to `LIST.onBare`): for a table the things of T's key have been taken off;
 //   D. then the places the search finds on T's table with every seat's five cards lying in its row, each
@@ -62,22 +64,22 @@ const firstOnT = (item: string, onT: readonly Thing[]): Landing | null => {
   return firsts.get(item)!;
 };
 
-/** The list of one order of the menu, as rows of the file. */
-export const makeServePlaces = (item: string): PlaceRow[] => {
-  const kind = orderKind(item);
-  if (!kind) return [];
+interface Found { at: Flat; yaw: number; roomT: number }
+/**
+ * A and B of one order's list on T's table, most room first. `first` says where each other order stands for
+ * B: more than one place for an order may be given, and the place after each is asked.
+ */
+const onTableList = (item: string, onT: readonly Thing[], firsts: (other: string) => readonly { at: Flat; yaw: number }[]): { out: Found[]; add: (l: Landing) => boolean } => {
+  const kind = orderKind(item)!;
   const carry = serveCarry(kind);
-  const t = emptyWorld(config, config.seed);
-  setPictureT(t.things);
-  const onT = t.things.list;
-  const out: { at: Flat; yaw: number; roomT: number }[] = [];
+  const out: Found[] = [];
   const add = (l: Landing): boolean => {
     if (l.on !== "felt") return false;
     if (!out.some((p) => p.at[0] === l.at[0] && p.at[1] === l.at[1] && p.yaw === l.yaw)) out.push({ at: l.at, yaw: l.yaw, roomT: roomAt(onT, kind, l.at, l.yaw, serveStart(kind, serveSide(l.at[0]))) });
     return true;
   };
   // A.
-  let standing: Flat[][] = [];
+  const standing: Flat[][] = [];
   for (let n = 0; n < LIST.onT; n++) {
     const l = landingFor(onT, kind, carry, standing);
     if (!add(l)) break;
@@ -87,12 +89,76 @@ export const makeServePlaces = (item: string): PlaceRow[] => {
   for (const other of Object.keys(BOUGHT)) {
     const otherKind = other === item ? null : orderKind(other);
     if (!otherKind) continue;
-    const first = firstOnT(other, onT);
-    if (first && first.on === "felt") add(landingFor(onT, kind, carry, [shapeAt(otherKind, first.at[0], first.at[1], first.yaw)]));
+    for (const first of firsts(other)) add(landingFor(onT, kind, carry, [shapeAt(otherKind, first.at[0], first.at[1], first.yaw)]));
   }
   // Most room on T's table first; of two with the same room, the one found first.
   const found = new Map(out.map((p, n) => [p, n]));
   out.sort((a, b) => b.roomT - a.roomT || found.get(a)! - found.get(b)!);
+  return { out, add };
+};
+const searchFirsts = (onT: readonly Thing[]) => (other: string): { at: Flat; yaw: number }[] => {
+  const first = firstOnT(other, onT);
+  return first && first.on === "felt" ? [first] : [];
+};
+
+/**
+ * E. THE FIRST PLACE OF AN ORDER NAMED IN `LEAVES` (the lead's B4071, 2). MEASURED before this (Dec 8, 2026,
+ * tests/table.rocketflare.test.ts, ten of the shop's nights): the flare bought first lay aslant at (0.200,
+ * 0.160), the roomiest place of T's table, across the one free patch at the player's right; the rocket's four
+ * places of that patch were under it and the rocket went by the floor in 9 nights of 9, where the shop's guard
+ * lets no rocket be launched; the rocket bought first at (0.200, 0.140) sent the flare by the floor the same
+ * way. On T's table the search finds the rocket no felt place at all with the flare on that first place, and
+ * finds it one with the flare on (0.25, 0.16) lengthwise. So an order named here takes as its FIRST place the
+ * roomiest of its A and B places that leaves each order named beside it a felt place on T's table by the
+ * search; where none does, the search's own as before. The other places keep their order. Every other
+ * order's list also holds the place the search finds for it after such a first place (B).
+ *
+ * MEASURED with it (the same row): the second of the two lies on the felt in 6 nights of 10, either way
+ * round, against 9 for the rocket alone. NOT reached: hand.draw, hand.pot and hand.showdown of seed 1, where
+ * a card of Donnie's row lies under the way to (0.25, 0.16) and nothing is lifted over a lying card
+ * (`arcOver`); on that table no place within Sal's reach (whole centimetres, 12 turns) leaves the other one.
+ */
+export const LEAVES: Readonly<Record<string, readonly string[]>> = { flare: ["bottle_rocket"], bottle_rocket: ["flare"] };
+const listFirsts = new Map<string, { at: Flat; yaw: number } | null>();
+const listFirst = (item: string, onT: readonly Thing[]): { at: Flat; yaw: number } | null => {
+  if (!listFirsts.has(item)) {
+    const kind = orderKind(item);
+    const named = LEAVES[item];
+    let first: { at: Flat; yaw: number } | null = null;
+    if (kind && named) {
+      for (const p of onTableList(item, onT, searchFirsts(onT)).out) {
+        const here = [shapeAt(kind, p.at[0], p.at[1], p.yaw)];
+        if (named.every((other) => { const k = orderKind(other); return !k || landingFor(onT, k, serveCarry(k), here).on === "felt"; })) {
+          first = p;
+          break;
+        }
+      }
+    }
+    listFirsts.set(item, first);
+  }
+  return listFirsts.get(item)!;
+};
+
+/** The list of one order of the menu, as rows of the file. */
+export const makeServePlaces = (item: string): PlaceRow[] => {
+  const kind = orderKind(item);
+  if (!kind) return [];
+  const carry = serveCarry(kind);
+  const t = emptyWorld(config, config.seed);
+  setPictureT(t.things);
+  const onT = t.things.list;
+  // A and B; for B each other order stands on the search's own place and, where E gives it another first place, on that too.
+  const search = searchFirsts(onT);
+  const { out, add } = onTableList(item, onT, (other) => {
+    const own = search(other);
+    const first = listFirst(other, onT);
+    return first && !own.some((p) => p.at[0] === first.at[0] && p.at[1] === first.at[1] && p.yaw === first.yaw) ? [...own, first] : own;
+  });
+  // E.
+  const mine = listFirst(item, onT);
+  const at = mine ? out.findIndex((p) => p.at[0] === mine.at[0] && p.at[1] === mine.at[1] && p.yaw === mine.yaw) : -1;
+  if (at > 0) out.unshift(...out.splice(at, 1));
+  let standing: Flat[][] = [];
   // C.
   standing = [];
   for (let n = 0; n < LIST.onBare; n++) {

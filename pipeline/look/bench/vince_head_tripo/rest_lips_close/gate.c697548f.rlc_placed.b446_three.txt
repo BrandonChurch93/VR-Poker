@@ -1,0 +1,8 @@
+B446's three (tests/hands.playthrough.test.ts, tests/shop.economy-stress.test.ts, tests/table.dealjoin.test.ts) and tests/scene.men.holds.test.ts on the game tree c697548fc2782f617f7338ee52356162844df0e3 (the joiner's e70b61c8 merged with d5206ac3; pushed as scratch/vince_head_second-game-tree, named to no one) with what agent/head-vince 0db74d3a8f0acdb749ca40aa00d8c9b7ca3aa157 places laid over it: film blob ce2108cbbc380eef25c1ad16bf692e433231bf95, rough blob b8de1b3f95d5de4ba7b3567688b892013957f8fc (the tree's own), shape_pins.json 6f63c3490290ae94ebd569b2fdd5754a3f989964, shape_pins.points.json fdb72406a2bf2e5ee3d9e61357a255f2f2d4b21c, and at src/scenes/men/ the holds' two files of pipeline/heads/vince/tripo/trials/rest_lips_close/men_holds/. Run alone (no draw, no other run beside), begun 10:19:39 AM and ended 10:21:11 AM Mountain Time, Dec 9, 2026 (clock read); vitest's exit 0; the tree put back after (git status there: its two untracked files of before, nothing else; film blob 72111dd2 again).
+ ✓ |unit| tests/scene.men.holds.test.ts (15 tests) 8698ms
+ ✓ |unit| tests/hands.playthrough.test.ts (6 tests) 70895ms
+ ✓ |unit| tests/shop.economy-stress.test.ts (12 tests) 88052ms
+ ✓ |unit| tests/table.dealjoin.test.ts (5 tests) 79662ms
+ Test Files  4 passed (4)
+      Tests  38 passed (38)
+   Duration  91.30s (transform 4.84s, setup 0ms, import 7.45s, tests 247.31s, environment 0ms)

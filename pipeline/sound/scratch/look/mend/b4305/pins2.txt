@@ -1,0 +1,17 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's
+The list's timing: 633 lines on the list, 633 with a timing, 3488 words, 0 not passed.
+
+ ✓ |unit| tests/livesound.loader.test.ts (23 tests) 2731ms
+     ✓ gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night  2295ms
+ ✓ |unit| tests/livesound.listread.test.ts (5 tests) 26905ms
+     ✓ before it is called no line is timed from the list, and silentLengths says so in its words  526ms
+     ✓ seed 2: the list read ends in tick 71,492 with 2,098 sound rows, 154 of them the tap; silent lengths in tick 67,059 with 1,989, 120 of them the tap; each says which in its first line and in its kept take, under two names  26053ms
+
+ Test Files  2 passed (2)
+      Tests  28 passed (28)
+   Start at  01:06:55
+   Duration  27.26s (transform 1.03s, setup 0ms, import 842ms, tests 29.64s, environment 0ms)
+

@@ -1,0 +1,3 @@
+Shipped table.fingertap: table.fingertap
+On disk: public/audio/opus/ 39.895 MB; public/audio/mp3/ 48.827 MB; 305 sound files and 633 voice files a set.
+Read back from disk: 1278 of 1278 files written or kept by this run pass (decodes, length, sounds where its source does).

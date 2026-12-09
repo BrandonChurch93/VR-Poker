@@ -1,0 +1,71 @@
+import { it } from "vitest";
+import { config } from "../src/core/config";
+import type { Quat, Vec3 } from "../src/core/world";
+import { FAN_ID, HAND, SEATS, spotOf } from "../src/scenes/table";
+import { startNight } from "../src/capture/worldtake";
+import { scriptedSource, type ScriptRow } from "../src/core/inputs";
+
+type Drawn = { p: Vec3; q: Quat; halfM: Vec3; radiusM: number; next?: { p: Vec3; q: Quat } };
+const far3 = (a: readonly number[], b: readonly number[]) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2);
+const turned = (q: Quat, v: Vec3): Vec3 => {
+  const [x, y, z, w] = q;
+  const ix = w * v[0] + y * v[2] - z * v[1], iy = w * v[1] + z * v[0] - x * v[2], iz = w * v[2] + x * v[1] - y * v[0], iw = -x * v[0] - y * v[1] - z * v[2];
+  return [ix * w + iw * -x + iy * -z - iz * -y, iy * w + iw * -y + iz * -x - ix * -z, iz * w + iw * -z + ix * -y - iy * -x];
+};
+it("donnie by tick", () => {
+  const man = (process.env.MAN ?? "Donnie") as "Vince" | "Donnie";
+  const speed = Number(process.env.SPEED ?? 0.02);
+  const past = 0.35;
+  const n = startNight({ preset: "hand.before-draw", seed: config.seed, mode: "capture", autoplay: false });
+  const world = n.engine.world;
+  const head = (): Drawn | undefined => (world.men[man] as unknown as { headDrawn?: Drawn }).headDrawn;
+  const d0 = head()!;
+  const p0: Vec3 = process.env.VIAY ? [SEATS[man].at[0], Number(process.env.VIAY), SEATS[man].at[1]] : [d0.p[0], d0.p[1], d0.p[2]];
+  const o = HAND.gripOffset;
+  const t0 = world.tick;
+  const LEAD = 80;
+  const from: Vec3 = [p0[0] < 0 ? -0.2 : 0.2, 1.3, 0.25];
+  const len = far3(from, p0);
+  const to: Vec3 = [p0[0] + ((p0[0] - from[0]) * past) / len, p0[1] + ((p0[1] - from[1]) * past) / len, p0[2] + ((p0[2] - from[2]) * past) / len];
+  const steps = Math.max(1, Math.ceil(far3(from, to) / speed));
+  const mine = world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You");
+  const mid0: Vec3 = [0, 1, 2].map((k) => mine.reduce((s, t) => s + t.p[k], 0) / Math.max(1, mine.length)) as Vec3;
+  const at0: Vec3 = [mid0[0], mid0[1] + 0.01, mid0[2]];
+  const rows: ScriptRow[] = [];
+  const hands: Record<number, Vec3> = {};
+  const hand = (tick: number, p: Vec3) => { hands[tick] = p; rows.push({ tick: t0 + tick, right: { tracked: true, wrist: { p: [p[0] - o[0], p[1] - o[1], p[2] - o[2]], q: [0, 0, 0, 1] }, pinch: 1, holds: FAN_ID } }); };
+  const between = (a: Vec3, b: Vec3, u: number): Vec3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+  hand(0, at0);
+  for (let i = 1; i <= 30; i++) hand(10 + i, between(at0, from, i / 30));
+  for (let i = 1; i <= steps; i++) hand(LEAD + i, between(from, to, i / steps));
+  n.setSource(scriptedSource(rows, config));
+  const fan = () => world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You" && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+  let was: Vec3 | null = null;
+  let hwas: Vec3 | null = null;
+  let wwas: Vec3 | null = null;
+  let sat: Vec3 | null = null;
+  let most = 0, mostAt = -1;
+  const out: string[] = [`${man} ${speed * 1000} mm a tick; aim (${p0.map((v) => v.toFixed(3)).join(", ")}); from (${from.join(", ")}); len ${len.toFixed(3)}; steps ${steps}; half ${d0.halfM.map((v) => v.toFixed(3)).join(", ")}`];
+  const lo = Number(process.env.LO ?? 100), hi = Number(process.env.HI ?? 135);
+  for (let i = 1; i <= LEAD + steps + 60; i++) {
+    n.engine.step(1);
+    const c = fan();
+    const m = c[Math.floor(c.length / 2)];
+    const d = head()!;
+    if (!m) continue;
+    const h = hands[Math.min(i - 1, LEAD + steps)] ?? hands[LEAD + steps];
+    if (i === LEAD) sat = [m.p[0] - from[0], m.p[1] - from[1], m.p[2] - from[2]];
+    const st = was ? far3(m.p, was) : 0;
+    if (i > LEAD + 1 && st > most) { most = st; mostAt = i; }
+    const hst = hwas ? far3(d.p, hwas) : 0;
+    const inv: Quat = [-d.q[0], -d.q[1], -d.q[2], d.q[3]];
+    const own = turned(inv, [m.p[0] - d.p[0], m.p[1] - d.p[1], m.p[2] - d.p[2]]);
+    const at = Math.sqrt((own[0] / d.halfM[0]) ** 2 + (own[1] / d.halfM[1]) ** 2 + (own[2] / d.halfM[2]) ** 2);
+    if (i >= lo && i <= hi) out.push(`tick ${i}: step ${(st * 1000).toFixed(1)} mm; mid (${m.p.map((v) => v.toFixed(3)).join(", ")}); head (${d.p.map((v) => v.toFixed(3)).join(", ")}) moved ${(hst * 1000).toFixed(1)} mm this tick, ${(far3(d.p, p0) * 1000).toFixed(1)} from the aim; mid at ${at.toFixed(3)} of the skin; from where it sits by the hand ${sat && h ? (far3(m.p, [h[0] + sat[0], h[1] + sat[1], h[2] + sat[2]]) * 1000).toFixed(1) : "?"} mm; round ${"roundX" in m.data ? `(${Number(m.data.roundX).toFixed(3)}, ${Number(m.data.roundZ).toFixed(3)})` : "no"}; world hand (${world.hands.right.wrist.p.map((v: number) => v.toFixed(3)).join(", ")}) stepped ${wwas ? (far3(world.hands.right.wrist.p, wwas) * 1000).toFixed(1) : "?"} mm, ${h ? (far3(world.hands.right.wrist.p, [h[0] - o[0], h[1] - o[1], h[2] - o[2]]) * 1000).toFixed(1) : "?"} mm from the script's`);
+    was = [m.p[0], m.p[1], m.p[2]];
+    hwas = [d.p[0], d.p[1], d.p[2]];
+    wwas = [world.hands.right.wrist.p[0], world.hands.right.wrist.p[1], world.hands.right.wrist.p[2]];
+  }
+  out.push(`MOST step ${(most * 1000).toFixed(1)} mm at tick ${mostAt}`);
+  console.log("ZZDON\n" + out.join("\n"));
+}, 600000);

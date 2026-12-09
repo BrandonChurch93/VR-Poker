@@ -1,0 +1,52 @@
+{
+ "what": "A trial by places (lead's B3084 (2)), made on a pair that is already built: the line's own points (the points of extras.skinBehindTheLips, part 0, that share a triangle with the skin before the line; places taken as one across a seam) move toward the hollow in jawOpen's move alone: over the upper row (the points that do not go with the jaw: jawOpen's move not under upperOverM) at any place, and at the two corners (the points that go with the jaw, from fromM to each side of the middle at rest, whole from fullM). With the step whole (jawOpen 1 / share) a point stands backM further back (to -z); the corners' points also outM times that further out from the middle. The first ring behind the line goes with the middle of its line's points, so that the wall behind is not stretched. Moved, not shaded: no colour changes (lead's B2956 (4)). No point is added, no rest place and no texel changes; each file keeps its count of bytes (the least and greatest written beside jawOpen's moves in the file's text are left as they were). A point that is not in jawOpen's list stays. The lead's limits (0 px changed at rest; the lips' outline at the laugh's still shifting by no more than 2 px) are read by rest_diff.sh and outline_px.py. A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record.",
+ "commit": "62190004595f86f5bc610d412a49465344a69588",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "step": {
+  "share": 2.0,
+  "fromM": 0.014,
+  "fullM": 0.022,
+  "upperOverM": -0.004,
+  "backM": 0.002,
+  "outM": 0.33
+ },
+ "film": {
+  "theLinesOwnPlaces": 198,
+  "ofThemOverTheUpperRowMoved": 27,
+  "ringPlacesBehindTheLine": 168,
+  "placesMoved": 325,
+  "placesNotInJawOpensListThatStay": 0,
+  "pointsMoved": 534,
+  "greatestMoveWithTheStepWholeM": 0.0021060864179800413,
+  "coloursChanged": 0,
+  "bytesBeforeAndAfter": [
+   9990576,
+   9990576
+  ],
+  "gitBlobBeforeAndAfter": [
+   "a748185e44bcb6a5ac592fcaf2717c27013f456d",
+   "a0db1243b04f2cd02791c21e8d3954625653cc7e"
+  ],
+  "sha256After": "dd428fc815c705041906295bd8001e2f46e2e133078dce4469a671237cd05220"
+ },
+ "rough": {
+  "theLinesOwnPlaces": 35,
+  "ofThemOverTheUpperRowMoved": 14,
+  "ringPlacesBehindTheLine": 35,
+  "placesMoved": 61,
+  "placesNotInJawOpensListThatStay": 0,
+  "pointsMoved": 94,
+  "greatestMoveWithTheStepWholeM": 0.0021060864179800413,
+  "coloursChanged": 0,
+  "bytesBeforeAndAfter": [
+   3540812,
+   3540812
+  ],
+  "gitBlobBeforeAndAfter": [
+   "1227c160da3d4cc28f4a0ba65684d27472723b43",
+   "42f102abe4b4e99bb23e39d1803ceeb28e4f1751"
+  ],
+  "sha256After": "fc24e142614e9ce939f82300fd40a94576920da9ae78d9b7919efc2a260335df"
+ }
+}

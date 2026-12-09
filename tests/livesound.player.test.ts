@@ -322,7 +322,9 @@ describe("the pieces and the loops", () => {
     expect(whole.connected).toBe(false);
     expect(sound.parts().player?.sounding()).not.toContain("line:Sal");
   });
-  it("holds a line that is fetched and not decoded, decodes it, and starts it where the night has come to", async () => {
+  // THE TRIAL of the lead's B3745 (2) (Dec 8, 2026): before it this row ended "and starts it where the night has come
+  // to" and read nine ticks into the file. If the trial is taken back, this row goes back with it.
+  it("holds a line that is fetched and not decoded, decodes it, and starts it at its own first sample", async () => {
     // Room for one decoded line of 1.5 s (0.27 MB at 48 kHz, one channel): the two others stay as they came.
     // (No music on this made-up site: the line is the one thing that can be held.)
     const { audio, sound, night } = await page({ music: [] }, true, 0.3);
@@ -344,11 +346,48 @@ describe("the pieces and the loops", () => {
     expect(loader?.stats().decodedLineMegabytes).toBeLessThanOrEqual(0.3);
     sound.system.draw?.(world, { ...live, tick: 110, frame: -1 });
     const [line] = startsOf(audio, 1.5);
-    // Said on tick 100, started on the frame of tick 110: nine ticks into its file, never from its top.
-    expect(line.started?.offset).toBeCloseTo(9 / hz, 9);
+    // Said on tick 100, started on the frame of tick 110: from its top, nine ticks behind the night.
+    expect(line.started?.offset).toBe(0);
     expect(sound.parts().player?.stats().waitingForFile).toBe(0);
     // The log holds the line on the tick it was said, as it does with every file loaded.
     expect(world.sound.events.find((e) => e.id === "A1.02")?.tick).toBe(100);
+  });
+  // THE TAIL (the lead's B3771 (3), B3783 (1), (2)): the wait is by the held line's lag and no longer than what is
+  // left of the held line. The same row on the loader and the player alone is in tests/livesound.demand.
+  it("makes the same man's next line wait for a held line by its lag: held nine ticks, the next starts nine ticks behind the night at its own first sample, and is counted as waiting for a line, not for a file", async () => {
+    const { audio, sound, night } = await page({ music: [] }, true, 0.3);
+    const world = night(110, { lines: [{ tick: 100, speaker: "Sal", lineId: "A1.02", ticks: 90 }] });
+    await settle();
+    sound.system.draw?.(world, { ...live, tick: 110, frame: -1 });
+    const [held] = startsOf(audio, 1.5);
+    expect(held.started?.offset).toBe(0);
+    const draw = (tick: number) => {
+      audio.advance(1 / hz);
+      (world as { tick: number }).tick = tick;
+      world.talk.started = [];
+      sound.system.draw?.(world, { ...live, tick, frame: -1 });
+    };
+    for (let tick = 111; tick <= 190; tick++) draw(tick);
+    // Sal's next line, on the tick the first ends by the night: the row of the first with another id and tick. A row
+    // of tick 190 is played on the draw of tick 191, as every row is.
+    const row = world.sound.events.find((e) => e.id === "A1.02");
+    expect(row?.key).toBe("line:Sal");
+    world.sound.events.push({ ...(row as NonNullable<typeof row>), tick: 190, id: "D2.01" });
+    draw(191);
+    const waits = () => sound.parts().player?.stats() ?? { waitingForFile: NaN, waitingForLine: NaN };
+    expect(startsOf(audio, 1.5).length).toBe(1);
+    expect([waits().waitingForFile, waits().waitingForLine]).toEqual([0, 1]);
+    await settle();
+    for (let tick = 192; tick < 200; tick++) draw(tick);
+    // Eight ticks on it has not started and the held line has not been told to stop.
+    expect(startsOf(audio, 1.5).length).toBe(1);
+    expect(held.stopped).toBeNull();
+    draw(200);
+    const [, next] = startsOf(audio, 1.5);
+    expect(next.started?.offset).toBe(0);
+    expect([waits().waitingForFile, waits().waitingForLine]).toEqual([0, 0]);
+    // The next one starts no sooner than the held line's own end.
+    expect(next.started?.when ?? NaN).toBeGreaterThanOrEqual((held.started?.when ?? NaN) + 1.5 - 1e-9);
   });
   it("skips a sound whose file is not loaded, counts it, and goes on", async () => {
     const { audio, sound, night } = await page({ without: [1, 2, 3, 4, 5].map((n) => `audio/opus/sfx/cards.deal.${n}.ogg`) });

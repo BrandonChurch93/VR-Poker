@@ -1373,6 +1373,67 @@ def main():
                 said[nm_] = {"piecePointsWithAStep": int((far_[pc_rows] > 0).sum()), "piecePointsOverHalfTheGreatest": int((far_[pc_rows] > cut_).sum()), "greatestMm": round(float(far_.max()) * 1000, 3)}
                 new_shapes[si_][pc_rows] = 0.0
         report["lipsShapesSkinOnly"] = said
+    # laughLowerRow (B4038; a TRIAL; off unless a fit names it, and a fit without it is left byte for byte as it was):
+    # {"name": "sal_laughLowerRow", "atPose": {"<shape>": weight, ...}, "pitchDeg": b, "axisBehindFrontMm": d[, "rollDeg": a, "rollAtXMm": x]}.
+    # One more shape on the head's draw, the laugh's own, for the lower row: at weight 1 on the named pose (the laugh at its
+    # peak) the lower row and the jaw's side of the gum are turned as one stiff thing, the front teeth up, by b degrees about a
+    # level axis across the head, d mm behind the row's front at its tops' height (then a degrees about the line of sight
+    # through x, when named). No other point has a step in it: the skin, the lips' crest, the upper row, the tongue and the
+    # hollow stay. At a weight under 1 the step is the turn's step scaled (at 9 degrees a tooth is at most 0.3 percent short at
+    # weight 0.5). The game drives it; no face names it until the faces' owner adds it (the trial drives it by the weight of
+    # sal_laughUpperLip).
+    llr = fit.get("laughLowerRow")
+    if llr:
+        nm_new = llr.get("name", "sal_laughLowerRow")
+        if nm_new in names:
+            sys.exit(f"laughLowerRow: the head already carries a shape named {nm_new}")
+        Ppose = np.asarray(newP, float).copy()
+        for nm_, w_ in llr["atPose"].items():
+            if nm_ in names:
+                Ppose += float(w_) * np.asarray(new_shapes[names.index(nm_)], float)
+        npart_ = np.asarray(new_part).ravel().round().astype(int)
+        jaw_ = np.linalg.norm(np.asarray(new_shapes[names.index("jawOpen")], float), axis=1)
+        sel_ = (npart_ == 2) | ((npart_ == 4) & (jaw_ > 0.5 * float(np.median(jaw_[npart_ == 2]))))
+        row_ = Ppose[npart_ == 2]; b_ = np.radians(float(llr.get("pitchDeg", 0))); a_ = np.radians(float(llr.get("rollDeg", 0)))
+        piv_ = np.array([float(llr.get("rollAtXMm", 0)) * 0.001, row_[:, 1].max(), row_[:, 2].max() - float(llr.get("axisBehindFrontMm", 0)) * 0.001])
+        q_ = Ppose[sel_] - piv_
+        q1_ = np.stack([q_[:, 0], q_[:, 1] * np.cos(b_) + q_[:, 2] * np.sin(b_), -q_[:, 1] * np.sin(b_) + q_[:, 2] * np.cos(b_)], 1)
+        q2_ = np.stack([q1_[:, 0] * np.cos(a_) + q1_[:, 1] * np.sin(a_), -q1_[:, 0] * np.sin(a_) + q1_[:, 1] * np.cos(a_), q1_[:, 2]], 1)
+        d_new = np.zeros((len(newP), 3)); d_new[sel_] = q2_ - q_
+        # alongCrestMm [[x mm, lift mm], ...] (B4238, Sal's (B); off unless named): after the turn, each lower tooth as one whole thing
+        # (no tooth bends; a tooth is one joined lump of _PART 2) goes straight up by the table's lift at the tooth's own middle x
+        # at the pose, and each point of the jaw's side of the gum by the table's lift at its own x. The table is the rise of the
+        # lower lip's crest a head pair brought (measured by lowstrip.py's lines on the two fits), so the tops stand over the crest
+        # as they did before it.
+        ac_ = llr.get("alongCrestMm")
+        teeth_up_ = []
+        if ac_:
+            from scipy.sparse import coo_matrix as _coo
+            from scipy.sparse.csgraph import connected_components as _cc
+            xs_ = np.array([a for a, b in ac_], float); ys_ = np.array([b for a, b in ac_], float)
+            tf_ = np.asarray(newF)[(npart_[np.asarray(newF)] == 2).all(1)]
+            _, lump_ = _cc(_coo((np.ones(len(tf_) * 3), (tf_.reshape(-1), tf_[:, [1, 2, 0]].reshape(-1))), shape=(len(newP), len(newP))), directed=False)
+            posed_ = Ppose + d_new
+            for l_ in np.unique(lump_[npart_ == 2]):
+                m_ = (lump_ == l_) & (npart_ == 2); xm_ = 0.5 * (posed_[m_, 0].min() + posed_[m_, 0].max()) * 1000
+                up_ = float(np.interp(xm_, xs_, ys_, left=0.0, right=0.0)); d_new[m_, 1] += up_ * 0.001
+                teeth_up_.append([round(float(xm_), 2), round(up_, 3), int(m_.sum())])
+            g_ = sel_ & (npart_ == 4); d_new[g_, 1] += np.interp(posed_[g_, 0] * 1000, xs_, ys_, left=0.0, right=0.0) * 0.001
+            teeth_up_.sort()
+        new_shapes = list(new_shapes) + [d_new]; names = list(names) + [nm_new]
+        if shape_normals is not None:
+            shape_normals = list(shape_normals) + [None]
+        draw["mesh"].setdefault("extras", {})["targetNames"] = list(names)
+        if "weights" in draw["mesh"]:
+            draw["mesh"]["weights"] = list(draw["mesh"]["weights"]) + [0.0]
+        far_ = np.linalg.norm(d_new, axis=1)
+        report["laughLowerRow"] = {"name": nm_new, "atPose": llr["atPose"], "pitchDeg": float(llr.get("pitchDeg", 0)), "axisBehindFrontMm": float(llr.get("axisBehindFrontMm", 0)),
+                                   "rollDeg": float(llr.get("rollDeg", 0)), "rollAtXMm": float(llr.get("rollAtXMm", 0)),
+                                   "pointsWithAStep": int((far_ > 1e-9).sum()), "byPart": {int(p_): int(((far_ > 1e-9) & (npart_ == p_)).sum()) for p_ in np.unique(npart_)},
+                                   "greatestStepMm": round(float(far_.max()) * 1000, 3), "frontTopsUpMm": round(float(d_new[npart_ == 2][np.argmax(Ppose[npart_ == 2][:, 2]), 1]) * 1000, 3),
+                                   "shapesAfter": len(names)}
+        if ac_:
+            report["laughLowerRow"]["alongCrestMm"] = ac_; report["laughLowerRow"]["teethUp"] = teeth_up_
     prim["targets"] = [{"POSITION": rw.add_shape(d)} for d in new_shapes]
     if shape_normals is not None:
         zero = np.zeros((len(P), 3))

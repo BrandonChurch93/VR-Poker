@@ -1,0 +1,39 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.rest.test.ts (62 tests) 546ms
+ ✓ |unit| tests/sound.noplace.test.ts (21 tests) 4795ms
+     ✓ every such row: the listed number equals BS.1770 over both channels of the shipped file within 0.1 dB  683ms
+     ✓ bed.room_tone: -37.23 over both channels and -40.36 folded, as the tools' owner measured; the list says -37.2  818ms
+     ✓ a piece with no place and two channels carries `lufsChannels: 2` and `foldLufs`, the one-channel number within 0.05 dB  503ms
+     ✓ the list's record has the same on each set's file  443ms
+     ✓ bed.fan_motor is placed, its shipped file has two channels, and its number is the one-channel one as before  445ms
+     ✓ every other bed piece of the list: the listed number is the one-channel one, to the last digit  1506ms
+ ✓ |unit| tests/sound.thirdbuy.test.ts (10 tests) 4554ms
+     ✓ a take with a hole: exit 3; the ledger's row and the record say so; a fourth buy is refused; the repo's own files are not written  1426ms
+     ✓ a take with no hole: exit 0, the ledger's row says the checks passed, and the plan reads the first take as bought  832ms
+     ✓ refused with nothing written: a row the lead did not name; no reason; the third buy beside another kind of call  2064ms
+ ✓ |unit| tests/sound.ledgercheck.test.ts (1 test) 571ms
+     ✓ adds up: every kept file has a closed row, and a folder of kept cuts is not read as a file  569ms
+ ✓ |unit| tests/sound.plan.test.ts (27 tests) 153ms
+ ✓ |unit| tests/sound.restbuy.test.ts (7 tests) 14755ms
+     ✓ a real call is refused outside the saved credential's wrapper, and the ledger is not written  391ms
+     ✓ a unit that is not among the lines without a voice is refused on paper too  546ms
+     ✓ --rest stands alone: no piece, no line, no note beside it  1584ms
+     ✓ --b4173 on paper: each row of the list is read with its first string under that ruling's guard, with --miss its second; a row off the list is refused; nothing is written  12025ms
+ ✓ |unit| tests/sound.noword.test.ts (28 tests) 25684ms
+     ✓ the rows the check names that stand on the lead's word: D1.r03, measured from its cut, named by (d), not cut  426ms
+     ✓ every kept row of the list that goes first is not named by the four lines, as its cut measures now  3411ms
+     ✓ versions A, B and C, measured again from the files made for Brandon's ear, read as the numbers printed beside every take  412ms
+     ✓ every row with no word that has a cut carries them, in its record and in the copy beside its file in each set  4374ms
+     ✓ every row the list of rows not kept names has no file and no cut, and the plan holds a scene left with only such rows  561ms
+     ✓ red on three takes on record that are no hum, each a kept cut of one burst  2749ms
+     ✓ three held notes or more, no word, no long silence, inside the row's length: no line names it  5910ms
+     ✓ each line of the rule names its own miss  7259ms
+
+ Test Files  7 passed (7)
+      Tests  156 passed (156)
+   Start at  23:19:54
+   Duration  26.50s (transform 1.27s, setup 0ms, import 2.97s, tests 51.06s, environment 1ms)
+
+exit 0

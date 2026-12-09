@@ -1,0 +1,613 @@
+{
+ "what": "the front hairline on the rough head (lead's B2063 (5), B2091 (2), (3), B2101 (4)). Four stills a head, Vince at the page's rest, Brandon's file drawn the same way in the head file's frame: x3 and x1 are the hair's builder's game_three_views.mjs (the seat's place 0,1.25,0.898; x3 26.3 degrees upright aimed at -0.81,1.47,-0.02; x1 70 degrees upright aimed at 0,1.25,-0.88; 1920 by 1080 px; --on-top, view rest:0:0); bt26 and bt70 are holes.mjs with the game's bone turn (gameTurn yawDeg -30, pitchDeg 0, neckShare 0.4; place 0,1.2,0.9; aim -0.83,1.285,0.0; 26.3 and 70 degrees upright; 1920 px; lit only; --ride file). ROW GD (B2091 (2)): the hair's builder's rule GD by his own reader dent_glint_row.py in his boxes; in each view the between px of the box and the largest body of between px are each at most Brandon's file's own count in the same box of the same view plus GD.addPx. ROW MO2 (B2101 (4)): reader mo2's crumb rule in mo2's boxes on cells cut and saved as sheet x5's were; in each of x5's four rows the head's count is at most his file's count on sheet x5 itself plus MO2.addPx. The edge's distance from his file's edge is read and told and is no bar (B2101 (4)). hairline_px.sh draws and hairline_px.py reads.",
+ "drawnFromCommit": "69e77b73598ae0af2051f45567c7fa86c46234ba",
+ "changesInTheTree": 0,
+ "gameTreesCommit": "06199b4e5f4381e22c0ea5642d7374509c2456ea",
+ "theHeadsCommitDrawnOn": "06199b4e5f4381e22c0ea5642d7374509c2456ea",
+ "hisCommit": "513508375cc545d15ebd7c2f25120e287cc5329e",
+ "headMirrored": false,
+ "brandonsFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inGit": false
+ },
+ "heads": {
+  "p85191cf9": {
+   "blob": "f12b7c71fd5d14497e5e1860820c6b5556cd1e00",
+   "sha256": "b4e389f56a133da746b2e695fea84afd92276fbe51cccfb99c22376252a2c1d2"
+  },
+  "pc6730e3f": {
+   "blob": "c561acd530d39be3ff5596eedb0e16fec4598218",
+   "sha256": "af74af9c279354a2d782fa6cc5da48dd150ad0b43421a183be0ecd04747abcce"
+  },
+  "p4df66b46": {
+   "blob": "b6eff9da7c433a524c3689bfe965b9bcdbf64a4a",
+   "sha256": "effe9ed1357c3b51ab937a131ce1dff85c52c8859af3ab8013fb10c85a1adc44"
+  }
+ },
+ "stills": {
+  "his": {
+   "x3": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+   "x1": "e85cb7d4dde03daff9d238c3c22a6d2d6d8ce1c04966aa1ea4f6e54491b06e08",
+   "bt26": "af35d69a0c971bf036ae3d8c3ecf278dbb1572987096b522a487ae2549bf57ff",
+   "bt70": "98392a40f5a8cd336c524802fcb4779071cc4f6f80013d70cd5526c452c5382d"
+  },
+  "p85191cf9": {
+   "x3": "009b3781780f6a24f52e03ecc93d600eacd4df9e06c96dfddd5b6d1b3ce59af8",
+   "x1": "cd22ea8ce3d0fa7ba09efcb8f375f770b57a6e03b6315e34f561a8c6f09f2f1a",
+   "bt26": "17e942dbe4a57fb7ff87a7b2b9f6b3c58d2060f36c3be84a408f346970cf6ce1",
+   "bt70": "f430f936dd4758360f1ce1294ff3621c51d5897357e2d5b97a50becc3f3a6c73"
+  },
+  "pc6730e3f": {
+   "x3": "67851bba634da20cf5ca3f2d1077d185175a800737a558fd9705e53d03b15f6e",
+   "x1": "7340199c97398693a6c141af295bdcad063ff55285505fdba1296c901ddeb2f8",
+   "bt26": "73180760ad5262c10a8862881f026ffdd50419f45e9e6957158cd5bc45da9b6e",
+   "bt70": "2331b9871a20f352f11d3360f86030e424ce4e6c41926ac0431f14190f909dec"
+  },
+  "p4df66b46": {
+   "x3": "306eb40c77705a4c5baaf5ca0dca9eec7f7787a467ce7b4e94ce789520370778",
+   "x1": "3f92e354c4efee3588ff62b88b64efa100a2607d400bb89a1f29d558a5cf09a4",
+   "bt26": "17e942dbe4a57fb7ff87a7b2b9f6b3c58d2060f36c3be84a408f346970cf6ce1",
+   "bt70": "f430f936dd4758360f1ce1294ff3621c51d5897357e2d5b97a50becc3f3a6c73"
+  }
+ },
+ "GD": {
+  "x3": {
+   "box": [
+    1010,
+    540,
+    1070,
+    585
+   ],
+   "hisFile": {
+    "betweenPx": 12,
+    "largestBodyPx": 3
+   },
+   "bar": {
+    "betweenPx": 13,
+    "largestBodyPx": 4
+   },
+   "hisFileAsTheHairsBuilderStated": "12 between px, largest body 3 (lead's B2091 (2); the hair's builder at 9:05 PM MT)",
+   "heads": {
+    "p85191cf9": {
+     "betweenPx": 25,
+     "largestBodyPx": 9,
+     "bodies": 14,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    },
+    "pc6730e3f": {
+     "betweenPx": 25,
+     "largestBodyPx": 9,
+     "bodies": 14,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    },
+    "p4df66b46": {
+     "betweenPx": 25,
+     "largestBodyPx": 9,
+     "bodies": 14,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    }
+   }
+  },
+  "x1": {
+   "box": [
+    309,
+    359,
+    343,
+    384
+   ],
+   "hisFile": {
+    "betweenPx": 3,
+    "largestBodyPx": 1
+   },
+   "bar": {
+    "betweenPx": 4,
+    "largestBodyPx": 2
+   },
+   "hisFileAsTheHairsBuilderStated": "3 between px, largest body 1",
+   "heads": {
+    "p85191cf9": {
+     "betweenPx": 12,
+     "largestBodyPx": 3,
+     "bodies": 10,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    },
+    "pc6730e3f": {
+     "betweenPx": 12,
+     "largestBodyPx": 3,
+     "bodies": 10,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    },
+    "p4df66b46": {
+     "betweenPx": 12,
+     "largestBodyPx": 3,
+     "bodies": 10,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    }
+   }
+  },
+  "bt26": {
+   "box": [
+    940,
+    345,
+    1010,
+    385
+   ],
+   "hisFile": {
+    "betweenPx": 59,
+    "largestBodyPx": 19
+   },
+   "bar": {
+    "betweenPx": 60,
+    "largestBodyPx": 20
+   },
+   "hisFileAsTheHairsBuilderStated": "59 between px, largest body 19 (through the hair's builder's hook)",
+   "heads": {
+    "p85191cf9": {
+     "betweenPx": 31,
+     "largestBodyPx": 15,
+     "bodies": 3,
+     "met": {
+      "betweenPx": true,
+      "largestBodyPx": true
+     }
+    },
+    "pc6730e3f": {
+     "betweenPx": 31,
+     "largestBodyPx": 15,
+     "bodies": 3,
+     "met": {
+      "betweenPx": true,
+      "largestBodyPx": true
+     }
+    },
+    "p4df66b46": {
+     "betweenPx": 31,
+     "largestBodyPx": 15,
+     "bodies": 3,
+     "met": {
+      "betweenPx": true,
+      "largestBodyPx": true
+     }
+    }
+   }
+  },
+  "bt70": {
+   "box": [
+    952,
+    753,
+    978,
+    770
+   ],
+   "hisFile": {
+    "betweenPx": 6,
+    "largestBodyPx": 3
+   },
+   "bar": {
+    "betweenPx": 7,
+    "largestBodyPx": 4
+   },
+   "hisFileAsTheHairsBuilderStated": "6 between px, largest body 3 (through the hair's builder's hook)",
+   "heads": {
+    "p85191cf9": {
+     "betweenPx": 8,
+     "largestBodyPx": 6,
+     "bodies": 3,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    },
+    "pc6730e3f": {
+     "betweenPx": 8,
+     "largestBodyPx": 6,
+     "bodies": 3,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    },
+    "p4df66b46": {
+     "betweenPx": 8,
+     "largestBodyPx": 6,
+     "bodies": 3,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    }
+   }
+  }
+ },
+ "MO2": {
+  "1": {
+   "view": "x3",
+   "boxInCell": [
+    89,
+    70,
+    207,
+    135
+   ],
+   "hisFileOnX5": 1,
+   "bar": 4,
+   "hisFileOnTheSheetMadeHere": 1,
+   "hisFileOnTheStillBeforeTheJpeg": 0,
+   "heads": {
+    "p85191cf9": {
+     "crumbPx": 0,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 1.73,
+     "edgesLargestDistancePx_noBar": 6,
+     "columnsWithoutHair": 0
+    },
+    "pc6730e3f": {
+     "crumbPx": 0,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 1.73,
+     "edgesLargestDistancePx_noBar": 6,
+     "columnsWithoutHair": 0
+    },
+    "p4df66b46": {
+     "crumbPx": 0,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 1.73,
+     "edgesLargestDistancePx_noBar": 6,
+     "columnsWithoutHair": 0
+    }
+   }
+  },
+  "2": {
+   "view": "x1",
+   "boxInCell": [
+    46,
+    52,
+    112,
+    95
+   ],
+   "hisFileOnX5": 0,
+   "bar": 3,
+   "hisFileOnTheSheetMadeHere": 0,
+   "hisFileOnTheStillBeforeTheJpeg": 0,
+   "heads": {
+    "p85191cf9": {
+     "crumbPx": 0,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 0.77,
+     "edgesLargestDistancePx_noBar": 3,
+     "columnsWithoutHair": 0
+    },
+    "pc6730e3f": {
+     "crumbPx": 0,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 0.77,
+     "edgesLargestDistancePx_noBar": 3,
+     "columnsWithoutHair": 0
+    },
+    "p4df66b46": {
+     "crumbPx": 0,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 0.77,
+     "edgesLargestDistancePx_noBar": 3,
+     "columnsWithoutHair": 0
+    }
+   }
+  },
+  "3": {
+   "view": "bt26",
+   "boxInCell": [
+    0,
+    55,
+    228,
+    132
+   ],
+   "hisFileOnX5": 14,
+   "bar": 17,
+   "hisFileOnTheSheetMadeHere": 14,
+   "hisFileOnTheStillBeforeTheJpeg": 14,
+   "heads": {
+    "p85191cf9": {
+     "crumbPx": 1,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 1,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 2.78,
+     "edgesLargestDistancePx_noBar": 10,
+     "columnsWithoutHair": 0
+    },
+    "pc6730e3f": {
+     "crumbPx": 1,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 1,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 2.78,
+     "edgesLargestDistancePx_noBar": 10,
+     "columnsWithoutHair": 0
+    },
+    "p4df66b46": {
+     "crumbPx": 1,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 1,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 2.78,
+     "edgesLargestDistancePx_noBar": 10,
+     "columnsWithoutHair": 0
+    }
+   }
+  },
+  "4": {
+   "view": "bt70",
+   "boxInCell": [
+    49,
+    44,
+    123,
+    82
+   ],
+   "hisFileOnX5": 0,
+   "bar": 3,
+   "hisFileOnTheSheetMadeHere": 1,
+   "hisFileOnTheStillBeforeTheJpeg": 0,
+   "heads": {
+    "p85191cf9": {
+     "crumbPx": 0,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 0.95,
+     "edgesLargestDistancePx_noBar": 3,
+     "columnsWithoutHair": 0
+    },
+    "pc6730e3f": {
+     "crumbPx": 0,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 0.95,
+     "edgesLargestDistancePx_noBar": 3,
+     "columnsWithoutHair": 0
+    },
+    "p4df66b46": {
+     "crumbPx": 0,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 0.95,
+     "edgesLargestDistancePx_noBar": 3,
+     "columnsWithoutHair": 0
+    }
+   }
+  }
+ },
+ "HD": {
+  "bt26": {
+   "hisView": "bone26",
+   "boxInTheStill": [
+    820,
+    305,
+    1047,
+    381
+   ],
+   "hisFile": {
+    "halfDarkPx": 200,
+    "columnsWithHalfDark": 146,
+    "columns": 228,
+    "hairPx": 10160,
+    "steps2": 7
+   },
+   "heads": {
+    "p85191cf9": {
+     "halfDarkPx": 246,
+     "columnsWithHalfDark": 82,
+     "hairPx": 10040,
+     "steps2": 8,
+     "ofHis": 1.23,
+     "edgeMeanDistanceFromHisPx": 2.79,
+     "columnsWithoutHair": 0,
+     "met": true
+    },
+    "pc6730e3f": {
+     "halfDarkPx": 246,
+     "columnsWithHalfDark": 82,
+     "hairPx": 10040,
+     "steps2": 8,
+     "ofHis": 1.23,
+     "edgeMeanDistanceFromHisPx": 2.79,
+     "columnsWithoutHair": 0,
+     "met": true
+    },
+    "p4df66b46": {
+     "halfDarkPx": 246,
+     "columnsWithHalfDark": 82,
+     "hairPx": 10040,
+     "steps2": 8,
+     "ofHis": 1.23,
+     "edgeMeanDistanceFromHisPx": 2.79,
+     "columnsWithoutHair": 0,
+     "met": true
+    }
+   },
+   "bar": {
+    "timesHisFiles": [
+     0.85,
+     1.25
+    ],
+    "px": [
+     170.0,
+     250.0
+    ]
+   }
+  },
+  "x3": {
+   "hisView": "rest26",
+   "boxInTheStill": [
+    949,
+    520,
+    1066,
+    584
+   ],
+   "hisFile": {
+    "halfDarkPx": 65,
+    "columnsWithHalfDark": 57,
+    "columns": 118,
+    "hairPx": 4156,
+    "steps2": 2
+   },
+   "heads": {
+    "p85191cf9": {
+     "halfDarkPx": 92,
+     "columnsWithHalfDark": 63,
+     "hairPx": 3969,
+     "steps2": 4,
+     "ofHis": 1.415,
+     "edgeMeanDistanceFromHisPx": 1.74,
+     "columnsWithoutHair": 0
+    },
+    "pc6730e3f": {
+     "halfDarkPx": 92,
+     "columnsWithHalfDark": 63,
+     "hairPx": 3969,
+     "steps2": 4,
+     "ofHis": 1.415,
+     "edgeMeanDistanceFromHisPx": 1.74,
+     "columnsWithoutHair": 0
+    },
+    "p4df66b46": {
+     "halfDarkPx": 92,
+     "columnsWithHalfDark": 63,
+     "hairPx": 3969,
+     "steps2": 4,
+     "ofHis": 1.415,
+     "edgeMeanDistanceFromHisPx": 1.74,
+     "columnsWithoutHair": 0
+    }
+   }
+  },
+  "x1": {
+   "hisView": "restSeat",
+   "boxInTheStill": [
+    276,
+    342,
+    341,
+    384
+   ],
+   "hisFile": {
+    "halfDarkPx": 18,
+    "columnsWithHalfDark": 18,
+    "columns": 66,
+    "hairPx": 1563,
+    "steps2": 0
+   },
+   "heads": {
+    "p85191cf9": {
+     "halfDarkPx": 33,
+     "columnsWithHalfDark": 28,
+     "hairPx": 1521,
+     "steps2": 0,
+     "ofHis": 1.833,
+     "edgeMeanDistanceFromHisPx": 0.76,
+     "columnsWithoutHair": 0
+    },
+    "pc6730e3f": {
+     "halfDarkPx": 33,
+     "columnsWithHalfDark": 28,
+     "hairPx": 1521,
+     "steps2": 0,
+     "ofHis": 1.833,
+     "edgeMeanDistanceFromHisPx": 0.76,
+     "columnsWithoutHair": 0
+    },
+    "p4df66b46": {
+     "halfDarkPx": 33,
+     "columnsWithHalfDark": 28,
+     "hairPx": 1521,
+     "steps2": 0,
+     "ofHis": 1.833,
+     "edgeMeanDistanceFromHisPx": 0.76,
+     "columnsWithoutHair": 0
+    }
+   }
+  },
+  "bt70": {
+   "hisView": "boneSeat",
+   "boxInTheStill": [
+    914,
+    734,
+    987,
+    771
+   ],
+   "hisFile": {
+    "halfDarkPx": 18,
+    "columnsWithHalfDark": 18,
+    "columns": 74,
+    "hairPx": 1650,
+    "steps2": 0
+   },
+   "heads": {
+    "p85191cf9": {
+     "halfDarkPx": 48,
+     "columnsWithHalfDark": 23,
+     "hairPx": 1636,
+     "steps2": 0,
+     "ofHis": 2.667,
+     "edgeMeanDistanceFromHisPx": 0.96,
+     "columnsWithoutHair": 0
+    },
+    "pc6730e3f": {
+     "halfDarkPx": 48,
+     "columnsWithHalfDark": 23,
+     "hairPx": 1636,
+     "steps2": 0,
+     "ofHis": 2.667,
+     "edgeMeanDistanceFromHisPx": 0.96,
+     "columnsWithoutHair": 0
+    },
+    "p4df66b46": {
+     "halfDarkPx": 48,
+     "columnsWithHalfDark": 23,
+     "hairPx": 1636,
+     "steps2": 0,
+     "ofHis": 2.667,
+     "edgeMeanDistanceFromHisPx": 0.96,
+     "columnsWithoutHair": 0
+    }
+   }
+  }
+ },
+ "notMet": [
+  "GD x3 p85191cf9: betweenPx 25 over 13 (his file 12 plus 1)",
+  "GD x3 p85191cf9: largestBodyPx 9 over 4 (his file 3 plus 1)",
+  "GD x3 pc6730e3f: betweenPx 25 over 13 (his file 12 plus 1)",
+  "GD x3 pc6730e3f: largestBodyPx 9 over 4 (his file 3 plus 1)",
+  "GD x3 p4df66b46: betweenPx 25 over 13 (his file 12 plus 1)",
+  "GD x3 p4df66b46: largestBodyPx 9 over 4 (his file 3 plus 1)",
+  "GD x1 p85191cf9: betweenPx 12 over 4 (his file 3 plus 1)",
+  "GD x1 p85191cf9: largestBodyPx 3 over 2 (his file 1 plus 1)",
+  "GD x1 pc6730e3f: betweenPx 12 over 4 (his file 3 plus 1)",
+  "GD x1 pc6730e3f: largestBodyPx 3 over 2 (his file 1 plus 1)",
+  "GD x1 p4df66b46: betweenPx 12 over 4 (his file 3 plus 1)",
+  "GD x1 p4df66b46: largestBodyPx 3 over 2 (his file 1 plus 1)",
+  "GD bt70 p85191cf9: betweenPx 8 over 7 (his file 6 plus 1)",
+  "GD bt70 p85191cf9: largestBodyPx 6 over 4 (his file 3 plus 1)",
+  "GD bt70 pc6730e3f: betweenPx 8 over 7 (his file 6 plus 1)",
+  "GD bt70 pc6730e3f: largestBodyPx 6 over 4 (his file 3 plus 1)",
+  "GD bt70 p4df66b46: betweenPx 8 over 7 (his file 6 plus 1)",
+  "GD bt70 p4df66b46: largestBodyPx 6 over 4 (his file 3 plus 1)"
+ ],
+ "met": false
+}

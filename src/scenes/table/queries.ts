@@ -10,9 +10,9 @@ import { valueAt } from "../../core/random";
 import { REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
-import { SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_ROUND, heldRound, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
+import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
-import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
+import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, pileTurnOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
 import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
 import { hyp2, hyp3 } from "./hyp";
@@ -27,8 +27,8 @@ export const HAND = {
   /** How near a thing must be to the grip point to be grabbed, metres. */
   grabRadiusM: 0.07,
   /** The flat of the hand as a pusher: a circle of this radius, this far under the grip point. */
-  pushRadiusM: 0.045,
-  palmBelowM: 0.025,
+  pushRadiusM: HAND_FLAT.radiusM,
+  palmBelowM: HAND_FLAT.belowM,
   /** A push faster than this puts a tall thing on its side. */
   tipPushSpeed: 1.2,
   /**
@@ -259,8 +259,12 @@ export const heldPoseOf = (things: ThingsSlice, id: string, thing: Pose): Pose =
   return { p: [thing.p[0] + d[0], thing.p[1] + d[1], thing.p[2] + d[2]], q: qMul(thing.q, qAxis([1, 0, 0], -Math.PI / 2)) };
 };
 
-/** What a hand holds goes where the hand is. */
-export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose, heads?: HeadsSaid) => {
+/**
+ * What a hand holds goes where the hand is. `handStepM`: how far the hand itself went on this tick, when the
+ * caller knows it (the table's step); under HELD_AT_AXIS.stillStepM a hand at a man's seat's axis leaves the
+ * thing on the side of his post it is on (things.ts, HELD_AT_AXIS).
+ */
+export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose, heads?: HeadsSaid, handStepM?: number) => {
   const safeGrip: Pose = { p: grip.p, q: qUnit(grip.q) };
   if (id === FAN_ID) return void poseFan(things, "You", safeGrip, side, heads);
   const t = thingById(things, id);
@@ -270,7 +274,7 @@ export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pos
   // A tall thing held leaning is as wide as it is tall for this: nothing held is ever in a solid.
   const half = kindOf(t.kind).tips ? Math.max(kindOf(t.kind).size[0], kindOf(t.kind).size[1]) / 2 : halfOf(t);
   // With the men's drawn heads handed on by the step, a man is his head over his shoulders (things.ts, keepOut).
-  const out = keepOut(pose.p, half, radiusOf(t), heads);
+  const out = keepOut(pose.p, half, radiusOf(t), heads, handStepM !== undefined && handStepM < HELD_AT_AXIS.stillStepM ? t.p : undefined);
   // The hand through his head's middle: the thing goes round his head to the far side, not there in one tick.
   // (`roundX`, `roundZ`: where it was put on its way round, on the tick before; `roundHx`, `roundHy`, `roundHz`:
   // where the hand had it then. They hold only while it is still there.)
@@ -589,6 +593,47 @@ export const releaseTo = (things: ThingsSlice, id: string, at: readonly [number,
   return sendTo(things, t, place, qLying(yawOf(t.q), faceUp), heads);
 };
 
+/**
+ * A STACK LET FALL OVER A PLACE THAT IS NOT FREE (the lead's B4927 (2), Dec 9, 2026: "the let-fall takes the
+ * nearest free place by the rule the put-down uses, with the dice among the things kept clear"). A stack is
+ * not one of letgo.ts's five kinds, so a hand's let-go of it was a bare fall (dropFree) wherever it was held.
+ * MEASURED before this (tests/table.letfall, "a stack the player lets fall onto a die"): the player's stack
+ * held still with 5 mm of its end over a die came to rest after 9 ticks with its underside on the felt, in
+ * the die's outline, the die not moved.
+ * Now: a stack let go slower than LAY_DOWN_SPEED over the felt is asked the put-down's own place for where it
+ * is (letGoPlace: every standing thing, the dice among them, and the other men's piles kept clear; its own
+ * man's piles and the pot's money are not read, as there). Where that is the place it is over, it falls as
+ * before, to the last bit. Where it is another place, the stack goes there as a put-down does (letgo.ts,
+ * sendTo), turned about the upright as the hand had it. Thrown faster, over the floor, or with no free
+ * place: the bare fall, as before. Only a stack: no other kind's fall is changed.
+ *
+ * NARROWED (the same day): asked of every let-fall, the put-down's rule (5 mm from every standing thing)
+ * took seven standing rows' stacks away from where their hands let them go (MEASURED on the pot piles' trial, bec0ad45:
+ * tests/table.cards 1, freeplace 2, moneydrop 2, rideover 2). The place is asked only where the stack, as it
+ * would lie under where the hand has it, shares outline with a die that lies on the table (`overADie`):
+ * the fall the red row names. Over a glass, a bottle or any other standing thing the stack falls as
+ * before (tests/table.freeplace's control asks that such a fall move the thing it falls into).
+ */
+const overADie = (things: ThingsSlice, t: Thing): boolean => {
+  const own = footprintOf({ ...t, q: qLying(yawOf(t.q), true) });
+  const list = things.list;
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
+    if (!g || g === t || g.kind !== "die" || g.where !== "table" || g.heldBy !== null) continue;
+    const theirs = footprintOf(g);
+    if (theirs.length > 0 && gapBetween(own, theirs) <= 0) return true;
+  }
+  return false;
+};
+const letFallToFreePlace = (things: ThingsSlice, t: Thing, v: Vec3, heads?: HeadsSaid): boolean => {
+  if (t.kind !== "stack" || !(hyp3(v[0], v[1], v[2]) < LAY_DOWN_SPEED)) return false;
+  if (groundAt(t.p[0], t.p[2]).name !== "felt") return false;
+  if (!overADie(things, t)) return false;
+  const place = letGoPlace(things, t.id, [t.p[0], t.p[2]]);
+  if (!place || hyp2(place[0] - t.p[0], place[1] - t.p[2]) <= OWN_PLACE_M) return false;
+  return sendTo(things, t, place, qLying(yawOf(t.q), true), heads);
+};
+
 export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0], heads?: HeadsSaid): void => {
   const sv = clampVelocity(v, SIM.maxSpeed);
   const sw = sanitizeSpin(w);
@@ -629,6 +674,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
   if (layRankingHome(things, t, sv)) return;
   // The roll, the keys, the two cards of words and the player's own glass (the lead's B1295, 3): letgo.ts.
   if (letGo(things, t, sv, sw, homeOf(things, t), undefined, heads)) return;
+  if (letFallToFreePlace(things, t, sv, heads)) return;
   dropFree(t, sv, sw);
 };
 
@@ -646,6 +692,28 @@ export const throwOf = (was: readonly Vec3[] | undefined, now: Vec3): { v: Vec3;
   const v: Vec3 = [0, 0, 0];
   for (const r of record) for (let a = 0; a < 3; a++) v[a] += r[a] / HAND.throwTicks;
   return { v, record };
+};
+
+/**
+ * The bowl of peanuts put into its seat, not thrown (things.ts, BOWL_SEAT, PUT, NOT THROWN): the speed it is
+ * let go with. `v` is the let-go's speed (throwOf's mean), `record` the hand's record with this tick's motion
+ * last. For any other thing, for the bowl farther than `takesM` from its seat, and for a hand whose ticks
+ * before this one moved faster than `slideSpeed` in the mean, it is `v`.
+ */
+export const putAtSeat = (things: ThingsSlice, id: string, v: Vec3, record: readonly Vec3[]): Vec3 => {
+  const last = record[record.length - 1];
+  const t = thingById(things, id);
+  if (!last || !t || !nearItsSeat(t)) return v;
+  let x = 0;
+  let y = 0;
+  let z = 0;
+  for (let i = 0; i < record.length - 1; i++) {
+    x += record[i]![0] / HAND.throwTicks;
+    y += record[i]![1] / HAND.throwTicks;
+    z += record[i]![2] / HAND.throwTicks;
+  }
+  if (hyp2(x, z) > BOWL_SEAT.slideSpeed) return v;
+  return [x, y, z];
 };
 
 // ---- a knock ----
@@ -771,7 +839,8 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
   const uz = mz / moved;
   const pushed: string[] = [];
   for (const t of things.list) {
-    if (!isFree(t) || t.where === "air") continue;
+    // The bowl of peanuts in its seat takes no push (things.ts, BOWL_SEAT): a hand reaches level into it.
+    if (!isFree(t) || t.where === "air" || inItsSeat(t)) continue;
     if (t.p[1] + halfOf(t) < palm || t.p[1] - halfOf(t) > now[1] + HAND.palmBelowM) continue;
     const dx = t.p[0] - now[0];
     const dz = t.p[2] - now[2];
@@ -790,6 +859,10 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
     wake(t);
     // For slipOffCard (things.ts): a thing a hand pushes on this tick goes as the hand pushes it.
     t.data.pushed = true;
+    // And where the hand stood as it pushed: a thing on its way off a card does not go back through the
+    // hand that pushed it and stands there still (things.ts, standersFor; the lead's B4055).
+    t.data.byX = now[0];
+    t.data.byZ = now[2];
     if (kindOf(t.kind).tips && speed > HAND.tipPushSpeed) tipOver(things, t);
     pushed.push(t.id);
   }
@@ -821,8 +894,10 @@ export const homeOf = (things: ThingsSlice, t: Thing): { at: Flat; q: Quat } | n
       return { at: place.at, q: qLying(place.yaw) };
     }
     const spots = moneySpots(t.owner as SeatName);
-    const spot = t.kind === "roll" ? spots.roll : spots.stacks[Math.max(0, Number(t.data.pile ?? 0)) % spots.stacks.length];
-    return { at: spot.at, q: qLying(spot.yaw) };
+    if (t.kind === "roll") return { at: spots.roll.at, q: qLying(spots.roll.yaw) };
+    // A stack comes home turned as its pile lays its stacks (money.ts, pileTurnOf: T's turn and the pile's half turn).
+    const pile = Math.max(0, Number(t.data.pile ?? 0)) % spots.stacks.length;
+    return { at: spots.stacks[pile].at, q: qLying(pileTurnOf(t.owner as SeatName, pile)) };
   }
   if (typeof t.data.homeX === "number" && typeof t.data.homeZ === "number") return { at: [t.data.homeX, t.data.homeZ], q: qLying(Number(t.data.homeYaw ?? 0)) };
   return null;

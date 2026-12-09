@@ -1,0 +1,57 @@
+money.drop's pieces from soft to hard: by the shipped list piece 2, piece 1, piece 4, piece 3; by the plan (no list read) piece 2, piece 1, piece 4, piece 3
+full speed for money 1 m/s; softest gain 0.125; the level's seeded spread +-1.5 dB
+a tossed stack: 1.48 m/s, force 1.00, gain before the spread 1.000 (the table's row 0.951: -0.44 dB from it)
+  shipped list: the force names piece 3; the draw, no piece played before: piece 3 2 of 3, piece 4 1 of 3
+    after piece 2: piece 3 2 of 3, piece 4 1 of 3
+    after piece 1: piece 3 2 of 3, piece 4 1 of 3
+    after piece 4: piece 3 2 of 2
+    after piece 3: piece 4 1 of 1
+  plan: the force names piece 3; the draw, no piece played before: piece 3 2 of 3, piece 4 1 of 3
+    after piece 2: piece 3 2 of 3, piece 4 1 of 3
+    after piece 1: piece 3 2 of 3, piece 4 1 of 3
+    after piece 4: piece 3 2 of 2
+    after piece 3: piece 4 1 of 1
+the script's put-down: 0.62 m/s, force 0.62, gain before the spread 0.454 (the table's row 0.393: -1.25 dB from it)
+  shipped list: the force names piece 4; the draw, no piece played before: piece 1 1 of 4, piece 3 1 of 4, piece 4 2 of 4
+    after piece 2: piece 1 1 of 4, piece 3 1 of 4, piece 4 2 of 4
+    after piece 1: piece 3 1 of 3, piece 4 2 of 3
+    after piece 4: piece 1 1 of 2, piece 3 1 of 2
+    after piece 3: piece 1 1 of 3, piece 4 2 of 3
+  plan: the force names piece 4; the draw, no piece played before: piece 1 1 of 4, piece 3 1 of 4, piece 4 2 of 4
+    after piece 2: piece 1 1 of 4, piece 3 1 of 4, piece 4 2 of 4
+    after piece 1: piece 3 1 of 3, piece 4 2 of 3
+    after piece 4: piece 1 1 of 2, piece 3 1 of 2
+    after piece 3: piece 1 1 of 3, piece 4 2 of 3
+dropped where the hand is: 0.64 m/s, force 0.64, gain before the spread 0.473 (the table's row 0.412: -1.20 dB from it)
+  shipped list: the force names piece 4; the draw, no piece played before: piece 1 1 of 4, piece 3 1 of 4, piece 4 2 of 4
+    after piece 2: piece 1 1 of 4, piece 3 1 of 4, piece 4 2 of 4
+    after piece 1: piece 3 1 of 3, piece 4 2 of 3
+    after piece 4: piece 1 1 of 2, piece 3 1 of 2
+    after piece 3: piece 1 1 of 3, piece 4 2 of 3
+  plan: the force names piece 4; the draw, no piece played before: piece 1 1 of 4, piece 3 1 of 4, piece 4 2 of 4
+    after piece 2: piece 1 1 of 4, piece 3 1 of 4, piece 4 2 of 4
+    after piece 1: piece 3 1 of 3, piece 4 2 of 3
+    after piece 4: piece 1 1 of 2, piece 3 1 of 2
+    after piece 3: piece 1 1 of 3, piece 4 2 of 3
+a tossed roll, first landing: 1.39 m/s, force 1.00, gain before the spread 1.000 (the table's row 0.878: -1.13 dB from it)
+  shipped list: the force names piece 3; the draw, no piece played before: piece 3 2 of 3, piece 4 1 of 3
+    after piece 2: piece 3 2 of 3, piece 4 1 of 3
+    after piece 1: piece 3 2 of 3, piece 4 1 of 3
+    after piece 4: piece 3 2 of 2
+    after piece 3: piece 4 1 of 1
+  plan: the force names piece 3; the draw, no piece played before: piece 3 2 of 3, piece 4 1 of 3
+    after piece 2: piece 3 2 of 3, piece 4 1 of 3
+    after piece 1: piece 3 2 of 3, piece 4 1 of 3
+    after piece 4: piece 3 2 of 2
+    after piece 3: piece 4 1 of 1
+the roll's bounce, 22 ticks later: 0.49 m/s, force 0.49, gain before the spread 0.346 (the table's row 0.363: 0.41 dB from it)
+  shipped list: the force names piece 1; the draw, no piece played before: piece 1 2 of 4, piece 2 1 of 4, piece 4 1 of 4
+    after piece 2: piece 1 2 of 3, piece 4 1 of 3
+    after piece 1: piece 2 1 of 2, piece 4 1 of 2
+    after piece 4: piece 1 2 of 3, piece 2 1 of 3
+    after piece 3: piece 1 2 of 4, piece 2 1 of 4, piece 4 1 of 4
+  plan: the force names piece 1; the draw, no piece played before: piece 1 2 of 4, piece 2 1 of 4, piece 4 1 of 4
+    after piece 2: piece 1 2 of 3, piece 4 1 of 3
+    after piece 1: piece 2 1 of 2, piece 4 1 of 2
+    after piece 4: piece 1 2 of 3, piece 2 1 of 3
+    after piece 3: piece 1 2 of 4, piece 2 1 of 4, piece 4 1 of 4

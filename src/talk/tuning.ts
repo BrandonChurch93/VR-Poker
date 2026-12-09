@@ -9,8 +9,13 @@ export const TUNING = {
    *  one (section 6 times spoken lines only). */
   wordlessSeconds: 0.8,
   /** "under the line" (section 4, rule 6): how far into the line before it the reaction sound starts,
-   *  as a share of that line's length. The kit says only that it plays beneath the line. */
+   *  as a share of that line's length. The kit says only that it plays beneath the line. A sound that would
+   *  run past the line's end from there starts earlier, on the tick that lets it end with the line (the lead's
+   *  B4741, Dec 9, 2026; src/talk/engine.ts, underAt()). */
   underLineAt: 0.5,
+  /** The floor of that (the lead's B4759 (2), Dec 9, 2026): a sound under a line never begins before this share
+   *  of the line. So a sound of up to 0.75 of its line still ends with it (tests/talk.underline.test.ts). */
+  underLineNotBefore: 0.25,
   /** Script block C1: "Four sips in a minute". The minute, in seconds. The script's own word. */
   sipWindowSeconds: 60,
   /** kit/addenda/014, section 3.3 (the manager's call M69): the first line of D1.m15 "lands its own beat

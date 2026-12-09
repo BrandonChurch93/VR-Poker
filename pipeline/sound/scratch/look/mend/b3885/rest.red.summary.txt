@@ -1,0 +1,27 @@
+53:     × the numbers are the lead's, and a take has a file of its own up to the row's eighth 6ms
+54:     × one thing changed is the bracket or the letters outside it, never both and never nothing 0ms
+55:     × the first call: the row's fifth take, its change named in the note that the ledger holds before the call 0ms
+56:     × no call for another row, without a named change, with the same words again, or with two things changed 0ms
+57:     × a call only after the last take is measured and missed; four at the most; none after a take that passes 0ms
+58:     × 36 credits for the four and the hard stop of 26,400 on the whole ledger 0ms
+60:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+62: FAIL  |unit| tests/sound.rest.test.ts > D2.r02 alone: four calls at the most, 36 credits, one named change in each, and none after a take that passes (B3885 (3)) > the numbers are the lead's, and a take has a file of its own up to the r
+74: FAIL  |unit| tests/sound.rest.test.ts > D2.r02 alone: four calls at the most, 36 credits, one named change in each, and none after a take that passes (B3885 (3)) > one thing changed is the bracket or the letters outside it, never both a
+86: FAIL  |unit| tests/sound.rest.test.ts > D2.r02 alone: four calls at the most, 36 credits, one named change in each, and none after a take that passes (B3885 (3)) > the first call: the row's fifth take, its change named in the note that 
+98: FAIL  |unit| tests/sound.rest.test.ts > D2.r02 alone: four calls at the most, 36 credits, one named change in each, and none after a take that passes (B3885 (3)) > no call for another row, without a named change, with the same words aga
+110: FAIL  |unit| tests/sound.rest.test.ts > D2.r02 alone: four calls at the most, 36 credits, one named change in each, and none after a take that passes (B3885 (3)) > a call only after the last take is measured and missed; four at the mos
+122: FAIL  |unit| tests/sound.rest.test.ts > D2.r02 alone: four calls at the most, 36 credits, one named change in each, and none after a take that passes (B3885 (3)) > 36 credits for the four and the hard stop of 26,400 on the whole ledger
+135: Test Files  1 failed (1)
+136:      Tests  6 failed | 48 passed (54)
+138:   Duration  1.08s (transform 230ms, setup 0ms, import 377ms, tests 403ms, environment 0ms)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.rest.test.ts (54 tests) 331ms
+
+ Test Files  1 passed (1)
+      Tests  54 passed (54)
+   Start at  18:12:44
+   Duration  828ms (transform 202ms, setup 0ms, import 329ms, tests 331ms, environment 0ms)
+
+exit 0

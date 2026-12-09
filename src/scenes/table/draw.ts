@@ -19,6 +19,7 @@ import { levelLiquidOf, levelLiquidRoom } from "./level";
 import { FAR, makeOneCaster } from "./farcast";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
+import { sendIfChanged } from "../../core/sendonce";
 import { CARD_UV_OFFSET_ATTR, cardAtlasOffset, cardFaceAtlasTexture, forCardFaces } from "./card-atlas";
 import * as worldLights from "../../world/lights";
 import { hyp2, hyp3, hyp4 } from "./hyp";
@@ -1631,7 +1632,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       geometry.setAttribute(WHISKEY_FIT_ATTR, rows);
     }
     rows.setXYZW(row, fit ? fit.shape : 0, fit ? fit.heel : 0, fit ? fit.heelScale : 0, fit ? fit.floor : 0);
-    rows.needsUpdate = true;
+    sendIfChanged(rows);
   };
   putWhiskeyFit(0, null);
   // The whiskey of the glasses the men carry (B651, 3): the inside of each glass cut by a level plane, so its top
@@ -1994,7 +1995,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           }
           const [uOff, vOff] = cardAtlasOffset(cardIdx);
           uvAttr.setXY(row, uOff, vOff);
-          uvAttr.needsUpdate = true;
+          sendIfChanged(uvAttr);
           // In a man's hand his seat's number; in the player's hand (his fan or a single card: `heldBy` is his
           // hand's side) the player's; every other card 0.
           const heldCode = manHeldSeat.get(t.id) ?? (t.heldBy === "left" || t.heldBy === "right" ? CARD_HELD_SEAT_CODE.You : 0);
@@ -2008,7 +2009,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
             m.mesh.geometry.setAttribute(CARD_HELD_SEAT_ATTR, heldAttr);
           }
           heldAttr.setX(row, heldCode);
-          heldAttr.needsUpdate = true;
+          sendIfChanged(heldAttr);
           // No card in front of it, until the held cards are set beside each other below.
           (m.mesh.userData.cardFronts as (readonly number[])[])[row] = NO_CARD_IN_FRONT;
           if (heldCode > 0) {
@@ -2106,7 +2107,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         const f = fronts[row] ?? NO_CARD_IN_FRONT;
         frontAttr.setXYZW(row, f[0]!, f[1]!, f[2]!, f[3]!);
       }
-      frontAttr.needsUpdate = true;
+      sendIfChanged(frontAttr);
     }
     for (const m of many.values()) m.mesh.visible = m.count() > 0;
     if (oneCaster) {

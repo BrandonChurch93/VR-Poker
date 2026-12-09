@@ -1,0 +1,43 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/faces.sal-laugh-nights.test.ts (2 tests) 16933ms
+     ✓ Sal laughs aloud in >= 8 of 10 nights, <= 4 times per night, with no row repeated inside lockout  15573ms
+     ✓ with the laugh pool dry, Sal never laughs (no silent laughing face)  1310ms
+stdout | tests/men.rowswhole.test.ts > the rows whole: config.game.orderedRowsWhole > with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written
+MEASURED key false, seed 2: last tick 67059, chained sha256 e2a102439332e890…, the standing reading; 13 hands, 88.5 s a hand between starts (mean); steps held at the gate 0
+
+stdout | tests/men.rowswhole.test.ts > the rows whole: config.game.orderedRowsWhole > with the key true: Sal's ordered rows run whole, no order is dropped, the player's step is never held, and a row holds no step longer than its own length
+MEASURED key true, seed 2: 13 hands (key false 13), 97.5 s a hand between starts, mean (key false 88.5), last tick 73521 (67059); Sal's ordered actions with a built row 151, whole 151, the row longer than the engine's seconds in 140; rows that held a step 104, 134.2 s in all, the longest 2.8 s at Sal|deal the draw|0|63332; by seat {"Donnie":1937,"Sal":5414,"Vince":700}; orders that waited in his queue 3, 2.7 s in all, the longest 1.4 s; for the player 3, for a man none; dropped 0
+MEASURED key true, seed 3: 18 hands (key false 18), 99.5 s a hand between starts, mean (key false 89.1), last tick 108114 (96524); Sal's ordered actions with a built row 222, whole 222, the row longer than the engine's seconds in 203; rows that held a step 161, 211.1 s in all, the longest 2.97 s at Sal|deal the draw|0|45768; by seat {"Donnie":2876,"Sal":8149,"Vince":1638}; orders that waited in his queue 6, 5.7 s in all, the longest 1.33 s; for the player 6, for a man none; dropped 0
+MEASURED key true, seed 1987: 23 hands (key false 23), 92.6 s a hand between starts, mean (key false 82.6), last tick 127493 (113921); Sal's ordered actions with a built row 275, whole 275, the row longer than the engine's seconds in 252; rows that held a step 185, 238.4 s in all, the longest 3.05 s at Sal|deal the draw|0|48748; by seat {"Donnie":3235,"Sal":9673,"Vince":1393}; orders that waited in his queue 5, 3.4 s in all, the longest 1.07 s; for the player 5, for a man none; dropped 0
+
+ ❯ |unit| tests/men.rowswhole.test.ts (3 tests | 1 failed) 227107ms
+     ✓ the key is false today 2ms
+     × with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written 64244ms
+     ✓ with the key true: Sal's ordered rows run whole, no order is dropped, the player's step is never held, and a row holds no step longer than its own length  162859ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.rowswhole.test.ts > the rows whole: config.game.orderedRowsWhole > with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written
+AssertionError: seed 3, the chained sha256 of world.game and world.talk: expected 'a62cb5907cf039ee' to be '661d1469c24b88b1' // Object.is equality
+
+Expected: "661d1469c24b88b1"
+Received: "a62cb5907cf039ee"
+
+ ❯ tests/men.rowswhole.test.ts:145:101
+    143|       const n = read(seed, false);
+    144|       expect(n.lastTick, `seed ${seed}, last tick`).toBe(STANDING[seed…
+    145|       expect(n.chain.slice(0, 16), `seed ${seed}, the chained sha256 o…
+       |                                                                                                     ^
+    146|       expect(n.gate, `seed ${seed}: the gate's count`).toEqual({ rows:…
+    147|       expect(n.engineUntilSeen, `seed ${seed}: engineUntil is not writ…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 4 passed (5)
+   Start at  01:25:12
+   Duration  229.23s (transform 2.92s, setup 0ms, import 3.86s, tests 244.04s, environment 0ms)
+

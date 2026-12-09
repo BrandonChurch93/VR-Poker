@@ -86,6 +86,80 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
   return out;
 };
 
+// ---- a held thing brought down on the table's rail (kit/13-SHOP.md, section 5: the quarters) ----
+
+/** A roll of quarters struck on the rail: the thing's id in world.things and the id of its order (its `data.bought`). */
+export interface HeardStrike {
+  readonly thing: string;
+  readonly uid: string;
+}
+
+/**
+ * The rolls of quarters cracked on this tick ("Crack the paper roll on the table edge"; the lead's B3816 (3a), Dec
+ * 8, 2026): every row of world.things.happened that says a thing in the player's hand met the rail, what "struck",
+ * on "rail" (src/scenes/table/queries.ts, readStruck: brought down on the rail's top, or into one of its faces,
+ * no slower than the table's own least speed), where the thing is a bought roll of quarters a hand of the player
+ * holds. The table writes one row for a blow and none again for the same thing inside its own gap; the shop adds
+ * no bar of its own. Any other thing struck on the rail is not the shop's to answer.
+ */
+export const strikesHeard = (world: Readonly<World>): HeardStrike[] => {
+  const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
+  const out: HeardStrike[] = [];
+  for (const row of rows) {
+    if (!row || row.what !== "struck" || row.on !== "rail") continue;
+    const thing = world.things.list.find((t) => t.id === row.id);
+    if (!thing || thing.kind !== "quarters") continue;
+    if (!SIDES.some((side) => world.hands?.[side]?.holds === thing.id)) continue;
+    const uid = (thing.data as Record<string, unknown> | undefined)?.bought;
+    if (typeof uid !== "string" || uid.length === 0 || out.some((o) => o.thing === thing.id)) continue;
+    out.push({ thing: thing.id, uid });
+  }
+  return out;
+};
+
+// ---- a peanut that landed in a man's glass (the talk's row C6.m05) ----
+
+/** A peanut that landed in a man's own glass: the peanut's id in world.things and the man whose glass it is. */
+export interface HeardInGlass {
+  readonly thing: string;
+  readonly man: ManName;
+}
+
+/**
+ * The peanuts that landed in a man's glass on this tick (the lead's B3816 (3b), Dec 8, 2026): every row of
+ * world.things.happened that says a thing of kind "peanut" landed, what "landed", on the id of a glass whose owner
+ * is one of the three men (src/scenes/table/peanut.ts, IN A GLASS: free, not going up, at the mouth of a glass that
+ * stands open; the glass counts it and the peanut is sent away). The table writes one row for one peanut; the shop
+ * adds no bar of its own. A peanut that landed anywhere else (the felt, the player's own glass) is not heard here.
+ */
+export const peanutsInGlassHeard = (world: Readonly<World>): HeardInGlass[] => {
+  const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
+  const out: HeardInGlass[] = [];
+  for (const row of rows) {
+    if (!row || row.what !== "landed" || typeof row.on !== "string") continue;
+    const thing = world.things.list.find((t) => t.id === row.id);
+    if (!thing || thing.kind !== "peanut") continue;
+    const glass = world.things.list.find((t) => t.id === row.on);
+    const man = glass ? mansGlass(glass) : null;
+    if (man === null || out.some((o) => o.thing === thing.id)) continue;
+    out.push({ thing: thing.id, man });
+  }
+  return out;
+};
+
+// ---- a peanut the player ate (the talk's row C6.m01) ----
+
+/**
+ * The table's count of peanuts the player has eaten tonight (the lead's B3816 (3c), Dec 8, 2026: "write the
+ * happening from the table's count"): world.things.made["peanut.eaten"], which the table raises by one for a peanut
+ * in the player's hand that came within its own reach of his mouth (src/scenes/table/peanut.ts, EATEN). 0 where the
+ * table has counted none. The shop adds no bar of its own: it says one peanut.eat for each one the count goes up.
+ */
+export const peanutsEatenCount = (world: Readonly<World>): number => {
+  const n = world.things?.made?.["peanut.eaten"];
+  return typeof n === "number" && Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+};
+
 // ---- a held thing worked by the hand that holds it (kit/13-SHOP.md, section 5: "What you do") ----
 //
 // The world's own hand does not say what the index finger does while a thing is held: world.hands[side].pinch is
@@ -158,15 +232,30 @@ export const DRAWN_HEAD_LEAN_M = 0.42;
  * the row THE LEAN'S BOUND of tests/shop.drawnhead-asks.test.ts shows red if a staged move does. The gate-free
  * road (a held thing asks with no first look) is the named fallback if a third move breaks the bound (B3240 (3)).
  * tests/shop.drawnhead-asks.test.ts holds the hands' gate, both sides, the serve, the take-off and the bound.
+ *
+ * A BARE WRIST'S LOOK IS FROM HIS EYES OF THE LAYOUT ALONE (the lead's B4384, Dec 8, 2026): the second side, his
+ * stand-in head, does not open it (`byStandIn` false, touchesHeard's ask alone; a held thing's look keeps both
+ * sides, as it was). WHY: Vince's and Donnie's stand-in heads lean in to play further than their heads are drawn
+ * to (MEASURED on the join's 01b414f69, 7:45 PM MT, three nights of 40,000 ticks, every tick read: the stand-in
+ * head at the most 305.5 mm from Vince's eyes of the layout and 345.2 mm from Donnie's, the middle of the head as
+ * drawn 241.1 and 152.1 mm; Sal's 424.0 and 257.8), and came within this number of a wrist at rest on the table.
+ * The shop then asked a sum on every such tick, for a head the wrist was 0.79 m from at the nearest: night.first,
+ * 40,000 ticks, seed 2: 336 sums of Vince's and 860 of Donnie's; seed 1987: 432 and 996; and on 12 ticks a seed
+ * the table had summed the same man in the same step (tests/men.headcost, four rows red). His eyes of the layout
+ * were 0.89 m and more from those wrists: with the eyes alone, no sum.
+ * What the eyes alone cannot miss: a wrist is in a man's zone within his largest halfM plus HEAD_MARGIN_M of the
+ * middle (Sal 0.328 m, Vince 0.275, Donnie 0.283), and the middle within DRAWN_HEAD_LEAN_M of his eyes (the row
+ * THE LEAN'S BOUND), so within 0.748 m of his eyes at the most, inside this number and the hands' gate both.
  */
 export const DRAWN_HEAD_ASK_M = HEAD_REACH_M + DRAWN_HEAD_LEAN_M;
 /** A man whose head is given as drawn, and the place asked about too far from him for it to matter: nothing was asked. */
 const FAR = "far" as const;
-const drawnHeadOf = (world: Readonly<World>, man: ManName, near: Vec3): DrawnHead | typeof FAR | null => {
+/** `byStandIn` (left out: it does): whether his stand-in head opens the look too; a bare wrist's look is from his eyes alone. */
+const drawnHeadOf = (world: Readonly<World>, man: ManName, near: Vec3, byStandIn = true): DrawnHead | typeof FAR | null => {
   const h = world.men?.[man]?.headDrawn;
   if (!h || !isPlace(h.halfM) || !h.halfM.every((n) => n > 0)) return null;
   const standIn = world.men?.[man]?.head;
-  if (dist(near, eyesOf(man)) > DRAWN_HEAD_ASK_M && !(isPlace(standIn) && dist(near, standIn) <= DRAWN_HEAD_ASK_M)) return FAR;
+  if (dist(near, eyesOf(man)) > DRAWN_HEAD_ASK_M && !(byStandIn && isPlace(standIn) && dist(near, standIn) <= DRAWN_HEAD_ASK_M)) return FAR;
   if (!isPlace(h.p) || !Array.isArray(h.q) || h.q.length !== 4) return null;
   if (!h.q.every((n) => typeof n === "number" && Number.isFinite(n))) return null;
   return h;
@@ -595,7 +684,7 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
       // drawn, grown by HEAD_MARGIN_M. A man whose head is not given as drawn has none by this measure.
       let least = 1;
       for (const name of MEN) {
-        const drawn = drawnHeadOf(world, name, real);
+        const drawn = drawnHeadOf(world, name, real, false);
         const out = drawn === FAR || drawn === null ? Infinity : outOfHead(drawn, real, HEAD_MARGIN_M);
         if (out <= least) {
           least = out;

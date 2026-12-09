@@ -2,15 +2,15 @@
  "id": "F1.02",
  "man": "Sal",
  "route": "pulses",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.64,
+ "frames": 99,
  "timing": {
-  "from": "silent",
+  "from": "pulses",
   "checked": false,
   "field": null,
-  "file": null,
-  "sha": null
+  "file": "public/audio/opus/voice/F1.02.json",
+  "sha": "043f66f7e9049880"
  },
  "lead": {
   "seconds": 0,
@@ -21,13 +21,13 @@
  "sounds": [],
  "closures": 0,
  "lipToTeeth": 0,
- "pastTop": 10,
+ "pastTop": 16,
  "wordless": [
   {
    "sound": "laugh",
    "size": 1,
    "from": 1,
-   "to": 71,
+   "to": 97,
    "pulses": 4
   }
  ],
@@ -40,8 +40,9 @@
   ]
  ],
  "warnings": [
-  "10 values were past the top of a shape's range before they were kept inside it"
+  "16 values were past the top of a shape's range before they were kept inside it"
  ],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/F1.02.wav"
 }

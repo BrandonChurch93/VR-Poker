@@ -63,6 +63,34 @@ const boxInThingFrame = (model: THREE.Object3D, t: Thing): THREE.Box3 => {
   return box;
 };
 
+/**
+ * A dart's flights from tip to tip, in mm, in the dart's own frame: the reach of the model's corners along each of
+ * its two plates, which lie an eighth of a turn about its length from the thing's own across and up.
+ */
+const flightsTipToTipMm = (model: THREE.Object3D, t: Thing): [number, number] => {
+  model.updateMatrixWorld(true);
+  const undo = new THREE.Matrix4().compose(new THREE.Vector3(...t.p), new THREE.Quaternion(...t.q), new THREE.Vector3(1, 1, 1)).invert();
+  const v = new THREE.Vector3();
+  const reach = [
+    [Infinity, -Infinity],
+    [Infinity, -Infinity],
+  ];
+  model.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const at = mesh.geometry.getAttribute("position");
+    for (let i = 0; i < at.count; i++) {
+      v.fromBufferAttribute(at, i).applyMatrix4(mesh.matrixWorld).applyMatrix4(undo);
+      const along = [(v.x + v.y) * Math.SQRT1_2, (v.x - v.y) * Math.SQRT1_2];
+      for (let k = 0; k < 2; k++) {
+        reach[k][0] = Math.min(reach[k][0], along[k]);
+        reach[k][1] = Math.max(reach[k][1], along[k]);
+      }
+    }
+  });
+  return [(reach[0][1] - reach[0][0]) * 1000, (reach[1][1] - reach[1][0]) * 1000];
+};
+
 describe("the shop's models at the pose of their things", () => {
   // B421, point 3: eighteen, not eleven. The promise that stays: every kind the shop draws is a kind of the
   // table's list, and is the kind its order is served as.
@@ -153,7 +181,14 @@ describe("the shop's models at the pose of their things", () => {
   // holds the two models at their own measures as numbers, whichever box the kind has at the time: with the old
   // boxes (dart 12 x 12 x 140, extinguisher a 130 round) the dart is 10 mm past its box across and up and the
   // extinguisher is inside its round; with the new ones both are their boxes within 1.0 mm like the rest.
-  it("each kind's model is its kind's box within 1.0 mm on every side, on both tiers; the dart and the extinguisher are their own measures, and never further past their kind's box than the old box was short", () => {
+  // REWORDED FOR THE DART (the lead's B4730 (1) and B4744 (1), Dec 8, 2026). As written this row held the dart's
+  // box across and up at 22 within 1.0 mm, and that is the box of a dart standing on ONE fin (its flights a plus):
+  // the old lie the two readers of sheet m365 named ("a lie that darts put down on a table could not hold"). A
+  // dart put down lies on two fins, an eighth of a turn about its length (src/shop/dartlay.ts), and its box is
+  // then 17.0 mm across and up. So for the dart: its flights from tip to tip, read in the dart's own frame (along
+  // each of its two plates), are 22.00 within 1.0 mm, its box across and up is no more than 22.00, and its length
+  // is 140 within 1.0 as before. The extinguisher's words are as they were.
+  it("each kind's model is its kind's box within 1.0 mm on every side, on both tiers; the dart and the extinguisher are their own measures (the dart's flights 22 from tip to tip in its own frame, its box across no more than 22), and never further past their kind's box than the old box was short", () => {
     const OWN_MM: Readonly<Record<string, readonly [number, number, number]>> = { dart: [22, 22, 140], extinguisher: [125, 380, 90] };
     const OLD_BOX_MM: Readonly<Record<string, readonly [number, number, number]>> = { dart: [12, 12, 140], extinguisher: [130, 380, 130] };
     const rows: string[] = [];
@@ -178,11 +213,21 @@ describe("the shop's models at the pose of their things", () => {
         const own = OWN_MM[t.kind];
         for (let a = 0; a < 3; a++) {
           if (own) {
-            expect(Math.abs(size[a] * 1000 - own[a]), `${tier} ${t.kind} side ${"xyz"[a]}: its own measure, mm`).toBeLessThanOrEqual(1.0);
+            if (t.kind === "dart" && a < 2) {
+              // the box across and up: no more than the flights' own width; the flights themselves are read below
+              expect(size[a] * 1000, `${tier} dart side ${"xyz"[a]}: its box across, no more than its flights' ${own[a]} mm`).toBeLessThanOrEqual(own[a]);
+            } else expect(Math.abs(size[a] * 1000 - own[a]), `${tier} ${t.kind} side ${"xyz"[a]}: its own measure, mm`).toBeLessThanOrEqual(1.0);
             expect(offMm[a], `${tier} ${t.kind} side ${"xyz"[a]}: past its kind's box, mm`).toBeLessThanOrEqual(Math.max(0, own[a] - OLD_BOX_MM[t.kind][a]) + 1.0);
             // once the kind's box is the proposed one, the model is that box like every other
             if (want.every((n, k) => Math.abs(n * 1000 - own[k]) < 1e-6)) expect(Math.abs(offMm[a]), `${tier} ${t.kind} side ${"xyz"[a]}: off its box, mm`).toBeLessThanOrEqual(1.0);
           } else expect(Math.abs(offMm[a]), `${tier} ${t.kind} side ${"xyz"[a]}: off its box, mm`).toBeLessThanOrEqual(1.0);
+        }
+        if (t.kind === "dart") {
+          // The flights from tip to tip in the dart's own frame: the reach of its corners along each of its two
+          // plates, which lie an eighth of a turn from the thing's own across and up.
+          const tips = flightsTipToTipMm(model, t);
+          rows.push(`${tier} dart: flights from tip to tip in its own frame ${tips.map((n) => n.toFixed(2)).join(" and ")} mm`);
+          for (const [i, mm] of tips.entries()) expect(Math.abs(mm - OWN_MM.dart[i]), `${tier} dart: flight ${i + 1} from tip to tip in its own frame, mm`).toBeLessThanOrEqual(1.0);
         }
       }
       // every one of the eighteen kinds was measured, the two that wait among them

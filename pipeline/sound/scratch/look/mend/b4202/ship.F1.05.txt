@@ -1,0 +1,4 @@
+Timing check (kit/addenda/009, section 4): 1 cuts, 1 pass.
+Shipped 1 voice cuts of the scene F1.05.
+On disk: public/audio/opus/ 39.855 MB; public/audio/mp3/ 48.779 MB; 304 sound files and 629 voice files a set.
+Read back from disk: 1268 of 1268 files written or kept by this run pass (decodes, length, sounds where its source does).
