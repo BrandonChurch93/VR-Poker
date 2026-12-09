@@ -740,14 +740,15 @@ describe("what comes to the pot another way, or leaves a pile (the lead's B4827)
       const at = clearOnRing(n, t, 0.15);
       expect(at, "a clear place on the ring 0.15 m from the middle").not.toBeNull();
       n.carryAndLetGo(t, [at![0], FELT + 0.04, at![1]]);
-      const ticks = n.rest(t);
+      // Read as it is let go, over the place: once at rest it may have gone in.
       const then = { at: [t.p[0], t.p[2]] as Flat, far: Math.max(...cornersOf(t)) };
+      const ticks = n.rest(t);
       n.step(Math.ceil(config.shop.returnSeconds * clock.tickHz));
       n.restAll();
       const outside = n.stacks().filter((o) => cornersOf(o).some((c) => c > LINE.radius + 1e-9));
       const farthest = n.stacks().reduce((m, o) => Math.max(m, ...cornersOf(o)), 0);
-      const r = read(`${t.id}, the top of the pile of ${small.length}, taken up and let go at rest over clear felt at (${mm(at![0])}, ${mm(at![1])}) mm, its middle ${mm(Math.hypot(at![0], at![1]))} mm from the table's middle (the line ${mm(LINE.radius)}); the rule: ${String(t.data.letGoRule)}; at rest after ${ticks} ticks at (${mm(then.at[0])}, ${mm(then.at[1])}) mm, its farthest corner ${mm(then.far)} mm from the middle; read ${config.shop.returnSeconds} s later: it lies at ${where(t)}; the farthest corner of a stack of the pot ${mm(farthest)} mm from the middle; with a corner outside the line ${outside.length}${outside.length ? ` (${outside.map((o) => o.id).join(", ")})` : ""}`, n);
-      expect(then.far, "its farthest corner from the middle when it first lay at rest, metres (else this row reads nothing)").toBeGreaterThan(LINE.radius);
+      const r = read(`${t.id}, the top of the pile of ${small.length}, taken up and let go at rest over clear felt at (${mm(at![0])}, ${mm(at![1])}) mm, its middle ${mm(Math.hypot(at![0], at![1]))} mm from the table's middle (the line ${mm(LINE.radius)}); the rule: ${String(t.data.letGoRule)}; let go at (${mm(then.at[0])}, ${mm(then.at[1])}) mm, its farthest corner ${mm(then.far)} mm from the middle; at rest and on no path after ${ticks} ticks; read ${config.shop.returnSeconds} s later: it lies at ${where(t)}; the farthest corner of a stack of the pot ${mm(farthest)} mm from the middle; with a corner outside the line ${outside.length}${outside.length ? ` (${outside.map((o) => o.id).join(", ")})` : ""}`, n);
+      expect(then.far, "its farthest corner from the middle as it is let go, metres (else this row reads nothing)").toBeGreaterThan(LINE.radius);
       expect(r.count, "stacks of the pot on the table").toBe(15);
       expect(outside.map((o) => o.id), "stacks of the pot at rest with a corner outside the line").toEqual([]);
       owed(r);
