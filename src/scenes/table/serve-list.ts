@@ -119,6 +119,14 @@ const searchFirsts = (onT: readonly Thing[]) => (other: string): { at: Flat; yaw
  * (`arcOver`); on that table no place within Sal's reach (whole centimetres, 12 turns) leaves the other one.
  */
 export const LEAVES: Readonly<Record<string, readonly string[]>> = { flare: ["bottle_rocket"], bottle_rocket: ["flare"] };
+/** Whether an order standing at a place leaves each order named beside it in `LEAVES` a felt place on T's table. */
+const leavesNamed = (item: string, onT: readonly Thing[], p: { at: Flat; yaw: number }): boolean => {
+  const kind = orderKind(item);
+  const named = LEAVES[item];
+  if (!kind || !named) return true;
+  const here = [shapeAt(kind, p.at[0], p.at[1], p.yaw)];
+  return named.every((other) => { const k = orderKind(other); return !k || landingFor(onT, k, serveCarry(k), here).on === "felt"; });
+};
 const listFirsts = new Map<string, { at: Flat; yaw: number } | null>();
 const listFirst = (item: string, onT: readonly Thing[]): { at: Flat; yaw: number } | null => {
   if (!listFirsts.has(item)) {
@@ -127,8 +135,7 @@ const listFirst = (item: string, onT: readonly Thing[]): { at: Flat; yaw: number
     let first: { at: Flat; yaw: number } | null = null;
     if (kind && named) {
       for (const p of onTableList(item, onT, searchFirsts(onT)).out) {
-        const here = [shapeAt(kind, p.at[0], p.at[1], p.yaw)];
-        if (named.every((other) => { const k = orderKind(other); return !k || landingFor(onT, k, serveCarry(k), here).on === "felt"; })) {
+        if (leavesNamed(item, onT, p)) {
           first = p;
           break;
         }
@@ -154,8 +161,12 @@ export const makeServePlaces = (item: string): PlaceRow[] => {
     const first = listFirst(other, onT);
     return first && !own.some((p) => p.at[0] === first.at[0] && p.at[1] === first.at[1] && p.yaw === first.yaw) ? [...own, first] : own;
   });
-  // E.
-  const mine = listFirst(item, onT);
+  // E. The roomiest of the WHOLE of A and B that leaves each named order a place. `listFirst` reads A and B
+  // with every other order on the search's own place only (it must, to say where the others stand for B); a
+  // place that came into B behind another order's E place was not in that reading, and with more room than
+  // the first and leaving the named orders a place it stood second in the list
+  // (tests/table.serve.places.test.ts, the LEAVES row, asks the first of the whole list).
+  const mine = LEAVES[item] ? (out.find((p) => leavesNamed(item, onT, p)) ?? listFirst(item, onT)) : listFirst(item, onT);
   const at = mine ? out.findIndex((p) => p.at[0] === mine.at[0] && p.at[1] === mine.at[1] && p.yaw === mine.yaw) : -1;
   if (at > 0) out.unshift(...out.splice(at, 1));
   let standing: Flat[][] = [];
