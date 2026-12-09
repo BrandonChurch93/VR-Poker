@@ -1,0 +1,123 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/head_files_rows_that_differ_by_rest_place.py",
+ "toolSha256": "186a546ada8c68ac49f4cb893ab6e9b9c8e8e6ef90ad38f72a79ee8d4ef4415a",
+ "says": "trial r1's bar 11: what differs between the fitted standing rough (6d6ee6fb) and the fitted r1 rough (1e228f82), draw by draw: what the join's fit moves with mouthLowerDown is in the draws that are not the head's skin",
+ "how": "For each draw (mesh, its first primitive): for every attribute at rest (POSITION, NORMAL, TEXCOORD_0, ..) and for every entry of\nevery shape (its name, POSITION / NORMAL / TANGENT), the rows whose values are not the same number for number in the two files:\ntheir count, the box of their REST places in BASE (mm = the file's own units times 1000), how many of them lie at rest x of\n--x-over-mm or over, their greatest move in mm (for a POSITION entry), and their count by _PART where the draw holds _PART\n(0 is the head's skin). The index lists and the pictures inside the files are compared whole (same or not). numpy; glbio.py.",
+ "restXLineMm": 27.0,
+ "pairs": {
+  "fitted_standing_rough_to_fitted_r1_rough": {
+   "base": {
+    "file": "w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "bytes": 3489212
+   },
+   "other": {
+    "file": "r1.n.rough.glb",
+    "sha256": "1e228f821a41bab230cf400e27f6af5393ca129d18e94b81fd9bc7283ddc79cb",
+    "bytes": 3489928
+   },
+   "draws": {
+    "eyeball_L": {
+     "points": 110,
+     "holdsPart": false,
+     "rest": {},
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 0
+    },
+    "eyeball_R": {
+     "points": 110,
+     "holdsPart": false,
+     "rest": {},
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 0
+    },
+    "head": {
+     "points": 6785,
+     "holdsPart": true,
+     "rest": {},
+     "shapes": {
+      "mouthLowerDownLeft.POSITION": {
+       "rows": 72,
+       "restMmFromTo": {
+        "x": [
+         -6.4,
+         30.11
+        ],
+        "y": [
+         -89.66,
+         -63.88
+        ],
+        "z": [
+         12.98,
+         37.3
+        ]
+       },
+       "rowsAtRestXOfTheLineOrOver": 1,
+       "greatestDifferenceLength": 0.004756,
+       "rowsByPart": {
+        "0": 66,
+        "5": 6
+       }
+      },
+      "mouthLowerDownRight.POSITION": {
+       "rows": 104,
+       "restMmFromTo": {
+        "x": [
+         -41.57,
+         5.98
+        ],
+        "y": [
+         -91.22,
+         -63.88
+        ],
+        "z": [
+         -11.3,
+         37.55
+        ]
+       },
+       "rowsAtRestXOfTheLineOrOver": 0,
+       "greatestDifferenceLength": 0.005518,
+       "rowsByPart": {
+        "0": 94,
+        "5": 10
+       }
+      }
+     },
+     "indexListTheSame": true,
+     "shapesInAll": 57
+    },
+    "teeth_upper": {
+     "points": 154,
+     "holdsPart": false,
+     "rest": {},
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 2
+    },
+    "teeth_lower": {
+     "points": 154,
+     "holdsPart": false,
+     "rest": {},
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 16
+    }
+   },
+   "picturesThatDiffer": [],
+   "inAll": {
+    "restEntriesThatDiffer": [],
+    "shapeEntriesThatDiffer": [
+     "head.mouthLowerDownLeft.POSITION",
+     "head.mouthLowerDownRight.POSITION"
+    ],
+    "indexListsThatDiffer": []
+   }
+  }
+ },
+ "checkout": {
+  "commit": "291c07e9abbafca3ca4d40586b7d406643155d9b",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

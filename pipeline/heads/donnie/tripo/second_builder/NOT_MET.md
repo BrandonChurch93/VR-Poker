@@ -203,6 +203,18 @@ folder's own readings on the standing pair.
   they carry the film's upper lip down at the laugh. The rough
   holds no such step. A trial that carries it to the rough alone
   is the next line: bars before the draw, scratch, not placed.
+  TRIAL r1 (scratch, rough alone, NOT placed, named to no one):
+  drawn after its 11 bars (e55eca136). MEASURED (the prints
+  trial_r1_read_*): the band at the laugh's peak 0.997, 0.872,
+  0.900, 0.982 at x +6, -6, +15, -15 mm; the row's own 0.90 is
+  NOT reached at -6 mm. The upper lip's seen rows 14, 12, 14;
+  the upper teeth 0.091 W; the dark line over the tooth tops 35
+  of 167 columns on gl and on ss (standing 72, 73). The gate: 0
+  rows red by value that pass on the standing pair; 70 rows of
+  the folder that pass on the standing pair hold no reading of
+  r1 and stay UNREAD by name. The fit carries 16 rows of the
+  head draw's part 5 with it, one at rest x 30.11 mm. A sheet by
+  lot comes before any word on it.
 - B2686 (3) at the laugh's peak (mix laughPeak), red by value,
   gl and ss alike: film 24 px of skin inside the opening in four
   groups, 7 px at 871,529 to 877,531 and 5 at 869,549 to 872,553
