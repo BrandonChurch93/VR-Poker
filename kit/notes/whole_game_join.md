@@ -5261,3 +5261,12 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: 963
 - Z94 963c2c052da1996f8885eb55832a4120b3353fe1 (the holds' TEST 3babebd1): tsc 0; three 84.59 / 87.82 / 70.09 s; tests/men.outsidesip 2 of 2, 121.49 s; largest head step outside a sip 0.2304 rad (seed 2, tick 62,848), 0.2331 (seed 1987, tick 49,652), 0.2377 (seed 3, tick 20,188) against the bar 0.24.
 - f29e4959 (the second table's MEND): tsc 0; three 79.17 / 95.13 / 70.48 s; throwman, loosesteps, fansteps running.
 - Mails: (1679) limits, (1680) the refusal and the lay, (1681) the tip, (1682) Z93 and Z94.
+
+### 11:30 AM MT, Dec 9 (clock read 11:30:27 AM): Z95 pushed; two refusals; Vince's browser files on Z93
+
+All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f29e4959a0feebf65bb6a2e65d31d17ae25ffed1.
+
+- Z95 f29e4959a0feebf65bb6a2e65d31d17ae25ffed1 (the second table's MEND 6114557f): tsc 0; three 79.17 / 95.13 / 70.48 s; tests/table.throwman 37 rows, 36 passed, 1 expected fail, 0 failed, 48.30 s (the row world.men.Donnie.headDrawn green: off the red list from Z95); tests/table.loosesteps 1 failed of 1, 206.99 s ("the table's steps over 60 mm: 2 card, Sal doing deal the draw"); tests/table.fansteps 1 failed, 5 passed, 291.15 s (rough seed 2, "steps over 60 mm: expected 2"); both as before the lay, red by name (B5191 (6)).
+- Vince's five browser files on Z93 077151a5, each alone, 10 s between: tests/world.vince.eyewhite 6 passed, 1 failed, 118.11 s (rough right eye, 6.0456 against 6, the named row); tests/world.vince.mouth-inside.browser 2 of 2, 91.04 s; tests/world.vince.mouthbox 2 of 2, 111.93 s; tests/faces.vince-pick-lip-crossing.browser 2 of 2, 136.92 s; tests/faces.vince-pick-teeth-slit.browser running.
+- Refused, (1683): Vince's head's ae313df7 (named without the three; B5191 (7) lifts B5060 and B5063 for 7a0b7d32 alone). Its builder then named b79ccfcb006b6505fe7cca9a1fe6f83841ac6d41 in its place (ae313df7 + a guard in tests/faces.head.vince.test.ts) with tsc 0 and the three 81.95 / 90.02 / 71.91 s on his merge a47f466e (STATED). Fetched and read, not laid: 13 commits, each with the trailer once as last line; against 7a0b7d32 the game's files that differ are shape_pins.json, shape_pins.points.json and the test file (23 lines added, no limit, no mark, no skip); dry merge clean. It waits for the lead's word.
+- shape_pins.points.json on Z93 names pair n's film blob: NOT as meant, its builder's miss (STATED by him); nothing reads red for it on Z93; its mend is in b79ccfcb.
