@@ -51,3 +51,13 @@ EXPECTED (STATED before the fit, not drawn). (E1), (E3), (E2), (E4): as VT88 (th
 tooth goes down by up to 2.0 mm, so fewer px than VT88's 91 are expected; whether 71 or fewer is not known. (R): at risk, said now: the gum is lowered
 toward the mouth's floor, and `gumFarthestMm` or `gumPoints` on a face may rise. (N1): expected 0 by the knob's make. (N2): UNKNOWN; the gum's rows reach
 toward the next tooth, and if any of them is seen outside the box it is NOT MET by name.
+
+## Added under B5160 (2), after the trial was read; nothing above this line is changed
+
+MY FIRST LETTER of (N1) stands above as written ("glbsame names no accessor but POSITION and the shapes' place deltas") and stays NOT MET by its letter,
+by name: NORMAL differs on 24 gum rows.
+
+THE LEAD'S RESTATEMENT (B5160 (2), his words): "It asked what no moved row can give: a normal turns where its triangle moves. The lead restates it, under
+this ruling's number in the bars' file beside your first letter: NORMAL may differ only on a row that moves or shares a triangle with a row that moves."
+Its read: `../b5160/normrows.py` (rows whose NORMAL differs; of them, rows that move; rows that do not move and share a triangle with a row that moves;
+rows that do neither: the bar is 0 of these).
