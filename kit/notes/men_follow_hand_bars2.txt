@@ -1,0 +1,48 @@
+THE FOLLOW, SECOND FORM (the lead's B5155 (2)): bars, written 10:33 AM MT, Dec 9, 2026, before any build and before any draw.
+WHY A SECOND FORM: the first form (kit/notes/men_follow_hand_bars.txt; scratch/generated_men_builder-follow-trial 2f9650c4) fell a
+rule row in its pin read, MEASURED on the merge of aa526493 with the join's top cc321ab3: tests/men.moneyhand (blob 77482474),
+"Donnie: while a later start's slice is on over the push's late clip, no step of his right wrist is over 60 mm": 1 step over,
+81.0 mm (seed 1987 tick 98,616, donnie.action.lean-back.3 step 0, his push since 98,532 over donnie.action.sip.3 cut after step
+29), 226 steps read; without the change 0 over, the largest 54.4 mm, 214 steps read. Its number is not moved and nothing is laid
+over it. The gate of that read was still running when these bars were written; its list of pins is mailed apart.
+
+THE SECOND FORM, as the lead worded it: "keeps the clip's push pose, the let go's tick and the wad's whole way as they are and
+changes the hand's own steps alone ... its way home begun at once after it". Built over the shove trial's reach.ts (blob 88cee1a8),
+in the body's solve alone (the giver's hold and wantAt are not written in):
+  Where the clip's own wrist stands (a step under REACH.stillM, 4 mm) on one of the first two steps after the last let go of a move
+  that takes a stack, the wrist's way from the let go's step to step n after it is gone in n even shares of its length, along the
+  clip's own path, the file's wrist on those steps. n = REACH.goOnSteps = 6, less where the clip's wrist stands again before it
+  (from the third step on) or where the reach's own ease ends before it. On the let go's step and from step n on the wrist is
+  the clip's own. The hand's turn is the clip's own on every step. Numbers not moved after a draw.
+
+FORECAST (computed from the print without the change, /tmp/gen/wr/ride/fw.before.txt, seed 2, rough; no build yet):
+- Vince ante.2 (clip push-a-bet.3, let go 3,576): the wrist's steps after the let go today 0.00, 0.00, 6.84, 12.59, 16.00, 7.92
+  (way 43.4 mm); with the form 7.17, 7.23, 6.96, 7.23, 7.23, 7.23. The wrist ahead of the clip's own on those steps by 7.2, 13.9,
+  14.5, 9.5, 0.7, 0.0 mm.
+- Donnie ante.2 (let go 3,564): his steps after the let go today 8.27, 8.54, 5.50, 5.43, 2.57: none stands, so the form does
+  NOTHING on his ante. Said here before the build: his wad's leap beside a hand that goes 8 mm a step stays as it is.
+
+BARS
+G1. Vince's ante of seed 2, the wrist's 6 drawn steps after the let go: each 6.9 to 7.3 mm (the forecast, within 0.1 mm of it).
+G2. Vince: drawn steps of the wrist under REACH.stillM among the first two after the let go: 0 (today 2). (F2 kept.)
+G3. The wrist on every drawn step up to and with the let go's, and from the 6th after it on, against the same tree without the
+    change: the same within 0.05 mm, both men, the whole of the print's ticks (3,140 to 16,397).
+G4. The wad and every stack: every drawn place on every tick of the print the same as without the change (0.00 mm): touch, let
+    go, last moving tick, resting place. C1 and C2 of the first bars are nothing by construction; read here, not assumed.
+G5. Donnie: every drawn step of his wrist in the print the same within 0.05 mm.
+G6. No step of a wrist over 60 mm: tests/men.wrists60 6 of 6; tests/men.moneyhand 15 of 15, the row that fell the first form
+    among them, its largest step printed against 54.4 mm; tests/men.reach line 112 (0) and line 115 (0); lines 62 and 63 untouched.
+G7. tests/men.shovehold 3 of 3 (F3 kept). The arm short on every step from the touch to 6 steps after the let go no worse than
+    without the change (F5 kept).
+G8. 0 pins moved: the whole of tests/men and the scenes' rows read as on the same merge without the change (73 files, 589 rows:
+    562 passed, 25 expected fail, 2 failed, RED BY NAME, tests/men.pacestep Vince sip.1 and sip.2). A pin that moves closes the form
+    by name.
+WHICH OF THE FIRST BARS FALL AWAY: F1 (the shorts 38.25 and 12.75 mm: no short is laid). F6 is kept and made whole in G4. F2, F3,
+F4, F5 kept as G2, G7, G6, G7. C1 and C2 fall away (G4). C3 stays as it was worded: after the first let go of two nothing is changed.
+NOT BARRED, READ AND MAILED (the form's cost; UNKNOWN before the run):
+D1. Where a later start cuts the push's clip on one of the 5 retimed steps, the wrist is up to 14.5 mm from the clip's own (Vince's
+    ante), so the step into the next clip may be longer or shorter by as much. Read in G6's rows; no bar moved for it.
+D2. The hand's turn is not retimed: on those steps the wrist is ahead on its way and the turn is the clip's own step's.
+D3. Size: 7.2 mm a drawn step beside the wad's 168 mm. Whether an eye reads it is UNKNOWN; a strip by lot through the clerk
+    only if G1 to G8 are met.
+D4. Other push clips and other grabs: which of them have a stand after the last let go, and their n, printed by clip after the build.
