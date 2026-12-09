@@ -36,6 +36,7 @@ both = sorted(set(A) & set(B)); cross = {}
 for k in both: n = A[k][0] + ' | ' + B[k][0]; cross[n] = cross.get(n, 0) + 1
 ishead = lambda k: k.startswith('head')
 hb = [k for k in both if ishead(A[k][0]) and ishead(B[k][0])]; df = [k for k in hb if max(abs(int(A[k][1][i]) - int(B[k][1][i])) for i in range(3)) > 8]
+sk = [k for k in both if A[k][0] == 'head part 0' and ishead(B[k][0])]; sd = [k for k in sk if max(abs(int(A[k][1][i]) - int(B[k][1][i])) for i in range(3)) > 8]
 oth = {}
 for k in both:
     if ishead(B[k][0]) and not ishead(A[k][0]): oth[A[k][0]] = oth.get(A[k][0], 0) + 1
@@ -44,6 +45,8 @@ out = dict(tool='pipeline/heads/donnie/tripo/second_builder/two_traces_of_a_box_
     b=dict(name=nb, trace=pb.split('/')[-1], traceSha256=sha(pb), still=TB.get('still'), head=TB.get('head'), pxInTheBox=len(B), pxByTheDraw=by(B)),
     pxInBoth=len(both), crossCountDrawInA_DrawInB=dict(sorted(cross.items(), key=lambda kv: -kv[1])),
     theHeadsDrawInBoth=dict(px=len(hb), differingByMoreThan8=len(df), theirBox=None if not df else [min(k[0] for k in df), min(k[1] for k in df), max(k[0] for k in df), max(k[1] for k in df)]),
-    theHeadsDrawInB_AnotherDrawInA=oth)
+    theHeadsDrawInB_AnotherDrawInA=oth,
+    # added after the first prints (the keys above are as they were): the px where A shows the head's part 0 (the skin) and B the head's draw
+    theSkinPart0InA_TheHeadsDrawInB=dict(px=len(sk), differingByMoreThan8=len(sd), theirBox=None if not sd else [min(k[0] for k in sd), min(k[1] for k in sd), max(k[0] for k in sd), max(k[1] for k in sd)]))
 json.dump(out, open(a.out, 'w'), indent=1)
-print(json.dumps(dict(box=out['box'], a=out['a']['pxByTheDraw'], b=out['b']['pxByTheDraw'], headInBoth=out['theHeadsDrawInBoth'], headInB_otherInA=oth)))
+print(json.dumps(dict(box=out['box'], a=out['a']['pxByTheDraw'], b=out['b']['pxByTheDraw'], headInBoth=out['theHeadsDrawInBoth'], headInB_otherInA=oth, skinInA_headInB=out['theSkinPart0InA_TheHeadsDrawInB'])))

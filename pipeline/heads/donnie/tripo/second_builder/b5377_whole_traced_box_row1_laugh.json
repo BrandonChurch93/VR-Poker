@@ -1,0 +1,69 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/two_traces_of_a_box_px_by_the_draw.py",
+ "says": "B5377 (2), the whole traced box about the finds of row1 at laugh (the readers px may stand a few px off): the fitted standing film over fs1 (c2ba657f) against the raw standing film (ecafd11e, no mouth), page tree c72fe573a, gl, 26.3",
+ "box": [
+  866,
+  515,
+  920,
+  545
+ ],
+ "a": {
+  "name": "fittedOverFs1",
+  "trace": "tr.S.laugh.866_515_920_545.json",
+  "traceSha256": "16460129f88fb2e7e4638cc320bf2b7834ec96d82736b2a4ba808b3594eb1174",
+  "still": {
+   "file": "w7S.film.laugh.png",
+   "sha256": "8f68470fd89c6388002b16be27ec4685720454d2882b4e2f55c0adf59bc4ec4c"
+  },
+  "head": {
+   "file": "w7.fs1.n.film.glb",
+   "sha256": "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f",
+   "tier": "film"
+  },
+  "pxInTheBox": 1620,
+  "pxByTheDraw": {
+   "head part 0": 1415,
+   "head part 5": 181,
+   "teeth_upper": 21,
+   "head part 4": 3
+  }
+ },
+ "b": {
+  "name": "rawNoMouth",
+  "trace": "tr.R.laugh.866_515_920_545.json",
+  "traceSha256": "1523d129212e439c9534f21fe7c9df5ba3e43e7c26dd6b5ed733c57dabf04758",
+  "still": {
+   "file": "w7R.film.laugh.png",
+   "sha256": "29ce20dc09d4868ba9afe7dc60b641860baace59ff91a80a6a818f79e3458463"
+  },
+  "head": {
+   "file": "w7.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "tier": "film"
+  },
+  "pxInTheBox": 1620,
+  "pxByTheDraw": {
+   "head": 1620
+  }
+ },
+ "pxInBoth": 1620,
+ "crossCountDrawInA_DrawInB": {
+  "head part 0 | head": 1415,
+  "head part 5 | head": 181,
+  "teeth_upper | head": 21,
+  "head part 4 | head": 3
+ },
+ "theHeadsDrawInBoth": {
+  "px": 1599,
+  "differingByMoreThan8": 188,
+  "theirBox": [
+   866,
+   528,
+   881,
+   544
+  ]
+ },
+ "theHeadsDrawInB_AnotherDrawInA": {
+  "teeth_upper": 21
+ }
+}

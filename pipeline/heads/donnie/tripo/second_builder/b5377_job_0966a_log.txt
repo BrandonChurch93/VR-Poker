@@ -1,0 +1,19 @@
+fs tree c72fe573a differs 0; free 3062 MB 3:11:08 PM
+w7R.film.laugh exit 0 3:11:40 PM
+w7R.film.hold exit 0 3:12:13 PM
+w7R.film.a679f171 exit 0 3:12:45 PM
+stills done
+trace S laugh 866,515,920,545 exit 0 3:12:59 PM
+trace R laugh 866,515,920,545 exit 0 3:13:14 PM
+read row1_lump laugh exit 0 3:13:14 PM
+read row1_dark_bit laugh exit 0 3:13:14 PM
+trace S hold 866,522,914,548 exit 0 3:13:25 PM
+trace R hold 866,522,914,548 exit 0 3:13:37 PM
+read row3_lump hold exit 0 3:13:37 PM
+trace S a679f171 770,562,794,588 exit 0 3:13:43 PM
+trace R a679f171 770,562,794,588 exit 0 3:13:49 PM
+read row4_left_corner a679f171 exit 0 3:13:49 PM
+trace S a679f171 878,562,902,588 exit 0 3:13:55 PM
+trace R a679f171 878,562,902,588 exit 0 3:14:01 PM
+read row4_right_corner a679f171 exit 0 3:14:01 PM
+done 3:14:01 PM
