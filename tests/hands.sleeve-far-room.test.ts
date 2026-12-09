@@ -11,6 +11,10 @@
 // rows 224 to 239 from the top, the denim's own 512 px of width). They run light and dark with the sleeve's ribs
 // (120 round, 134 along), not with the cuff's (125 round the other way, 128 along).
 //
+// The bend sheet's far row itself (the sheet's row 240) is made from the heights on both sides of it, and one of
+// those sides is the cuff's first row: its up-and-down part held the cuff's ribs as strongly as the sleeve's. That
+// one row is read too, across the arm (120 ribs against 125).
+//
 // The film tier has no room: its denim picture is read as a tile, and at the far ring a read goes over into the
 // rows at v 0. That line is not held here (NOT MET, by name, in the hands' reports).
 import { readFileSync } from "node:fs";
@@ -174,6 +178,29 @@ const roomRibStrength = (side: Side, ribs: [number, number]): number => {
   return (re * re + im * im) / (n * n);
 };
 
+/**
+ * How strongly the bend sheet's far row (v = 1) runs up and down with `ribs` round the arm: its green part, the
+ * bend along the arm, the one that is made from the rows on both sides (mean square, of 255).
+ */
+const farRowBendStrength = (side: Side, ribs: number): number => {
+  const { json, bin } = readGlb(side, "rough");
+  const pic = pictureOf(json, bin, "rough_sheet_normal");
+  const size = ROUGH_DENIM.size;
+  const farRow = pic.height - ROUGH_DENIM.fromFoot;
+  const green = (x: number): number => pic.rgb[(farRow * pic.width + ROUGH_DENIM.x + x) * 3 + 1];
+  let mean = 0;
+  for (let x = 0; x < size; x++) mean += green(x);
+  mean /= size;
+  let re = 0;
+  let im = 0;
+  for (let x = 0; x < size; x++) {
+    const phase = (2 * Math.PI * x * ribs) / size;
+    re += (green(x) - mean) * Math.cos(phase);
+    im -= (green(x) - mean) * Math.sin(phase);
+  }
+  return (re * re + im * im) / (size * size);
+};
+
 describe("the room past the far end of his sleeve's picture runs with the sleeve's weave", () => {
   for (const side of SIDES) {
     it(`${side} hand, rough tier: the 16 rows of room past the denim's far row carry the sleeve's ribs, not the cuff's`, () => {
@@ -181,6 +208,13 @@ describe("the room past the far end of his sleeve's picture runs with the sleeve
       const cuffs = roomRibStrength(side, CUFF_RIBS);
       console.log(`${side} rough: the room past the far row reads ${own.toFixed(2)} with the sleeve's ribs, ${cuffs.toFixed(2)} with the cuff's`);
       expect(own, "the room's rows with the sleeve's ribs, against the cuff's ribs there").toBeGreaterThan(OWN_RIBS_TIMES * cuffs);
+    });
+
+    it(`${side} hand, rough tier: the bend sheet's far row bends along the arm with the sleeve's ribs, not the cuff's`, () => {
+      const own = farRowBendStrength(side, Math.abs(SLEEVE_RIBS[0]));
+      const cuffs = farRowBendStrength(side, Math.abs(CUFF_RIBS[0]));
+      console.log(`${side} rough: the bend sheet's far row reads ${own.toFixed(2)} with the sleeve's ribs, ${cuffs.toFixed(2)} with the cuff's`);
+      expect(own, "the far row's bend with the sleeve's ribs, against the cuff's ribs there").toBeGreaterThan(OWN_RIBS_TIMES * cuffs);
     });
   }
 });
