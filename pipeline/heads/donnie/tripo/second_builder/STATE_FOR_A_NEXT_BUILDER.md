@@ -1,6 +1,6 @@
 # Where the second builder's work stands (for a lost machine)
 
-Written 11:31 AM MT, Dec 9; the order rewritten 1:05 PM.
+Written 11:31 AM MT, Dec 9; the order rewritten 1:25 PM.
 STATED by me unless a line says
 MEASURED; the proofs are the commits named. Rewritten as parts
 end. The list of what is NOT MET is NOT_MET.md beside this file.
@@ -63,25 +63,39 @@ State at 12:29 PM MT, Dec 9:
    12:35 PM). The lead's B5275 (12:39 PM): h1b is NOT carried
    as it stands. By B5283 (12:49 PM) the key, the record, the
    rows and the answers by my key lie here (84a21e5ee).
-6. IN HAND, state at 1:05 PM: the eye's trial e1 at k 0.3 goes
-   to its end (B5275 (1), B5283): chain 5 film ended 1:04:54 PM
-   (exit 0); chain 5 rough (job 0957) runs; job 0958 is chain 6
-   and the rows (/dev/shm/g/e1/e1.rows.after6.json); then chain
-   7 (lids film about 6,170 s, far eye), rows, red rows by
-   name. E1 is NOT MET at k 0.3 by number (197.1 mm2 over
-   167.6); a sheet only on bars met and the lead's word.
-7. NEXT, after the eye's trial (B5275 (4)): the ONE mouth trial
-   h2. Bars J1 to J8 and the print are in NOT_MET.md (7ed6feda3,
-   eeaf0beb4, a11bbe932): h1b's fewer lower teeth at the laugh
-   come through the fit's reading of the lip loop's lower half
-   in mouthLowerDown; lever (a): h1b with the standing steps
-   put back on the rows welded to that half (film 16, rough
-   14). Tool trial_h2_loop_rows_put_back.py (6796aa473; needs
-   lip_loop_rows_of_two_heads_and_their_steps.py and a tree of
-   c72fe573a's pipeline/mouth, /dev/shm/fs1 or /tmp/w/fs). Job
-   trial_h2_build_fit_stills_reads.sh (a9f2904a9), NOT RUN yet:
-   one queue job, after e1's rows. J5's part at the carried
-   hold is said NOT MET ahead (a11bbe932).
+6. CLOSED by the lead's B5306 (2) (1:22 PM): the eye's trial e1
+   at k 0.3 (film b4d290c3) as it stands. Its numbers are in
+   NOT_MET.md (93f84f5b4): E1, E2 (the other way), E3 (17 for
+   18) and E4's faces NOT MET; no sheet. Chains 5 and 6 ended
+   with exit 0 (1:14 PM). The far eye's job 0959 runs to its
+   end; the lids' film job 0960 is struck (B5306 (3)).
+7. DONE (B5301 (3), 1:20 PM): the head pair of 47ee8bdd before
+   the mouth, as files, off the line's tip 4e2fcf666: branch
+   agent/head-donnie-second-pair-on-line-4e2fcf66-NOT-TO-LAY,
+   commit 708fd2123fe4a05a212e9d5a2f9f4d2c3c24ca4a (worktree
+   /tmp/w/pl, sparse). NOT TO LAY; named to the second mouth
+   alone (1:24 PM) and its hash to the lead. The records that
+   go red by it are named in pipeline/heads/donnie/NOT_TO_LAY.md
+   on that branch; mine (line_above_the_tooth_tops_on_the_
+   join.json) is read again when his fitted rough stands. Six
+   steps lie from the line's film 657a61c8 to ecafd11e; readers
+   UNKNOWN for 675c7a583, 3e1e7bad7, 6027d941a.
+   OWED (B5301 (4)): the folder's suite read once with that
+   pair, beside the count on 47ee8bdd: queue job 0959a, prints
+   in /dev/shm/g/pl.
+8. IN HAND (B5275 (4), B5292 (3), B5306 (3)): the ONE mouth
+   trial h2, lever (a): h1b with the standing steps put back on
+   the rows welded to the fit's lip loop's lower half (film 16,
+   rough 14). Bars J1 to J8 in NOT_MET.md; by B5292 (4) J5's
+   hold part is printed for h1b and h2 side by side, and h2
+   fails it only if worse than h1b (film 245 points, 0.797 mm;
+   rough 81, 1.071 mm). Tool trial_h2_loop_rows_put_back.py
+   (6796aa473; needs a tree of c72fe573a's pipeline/mouth,
+   /dev/shm/fs1 or /tmp/w/fs). Job trial_h2_build_fit_stills_
+   reads.sh (7c26a4dc6) is queue job 0961; prints in
+   /dev/shm/g/h2, log /dev/shm/g/h2/log.txt. Report at its rows.
+9. THEN (B5306 (4)): if a next form for the eyes is held, its
+   bars as words before any build.
 
 ## Not to be done without the lead's word
 

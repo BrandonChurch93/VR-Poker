@@ -789,6 +789,14 @@ alone, not placed, named to no one.
   So at k 0.3 E1, E2, E3 (17 for 18) and E4's faces stand NOT
   MET; no sheet (B5258 (4): bars met first). The far eye and
   the lids run next in the queue (jobs 0959, 0960).
+- CLOSED by the lead's B5306 (2) (1:22 PM MT, Dec 9): e1 at
+  k 0.3 is closed as it stands, with the numbers above on this
+  list. The lids' film job (0960) is struck; the far eye's job
+  (0959) runs to its end. NOT MET by name stays: the film's far
+  eye at the laugh shows less of the ball than rough and the
+  copy (tallest column 13 against 19 and 18; ball px 184
+  against rough's 214 at 26.3 gl). No next form is built
+  before its bars are written as words (B5306 (4)).
 
 ## Rows that stay red by name
 
