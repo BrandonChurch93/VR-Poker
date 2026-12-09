@@ -1,0 +1,59 @@
+THE LIPS' LINE AT REST BY COLOUR BEHIND THE LIPS: BARS AS WORDS. NOT OPENED. (lead's B5453 (4)(c); clock read
+4:19:01 PM MT, Dec 9, 2026.) Vince's second head builder. Words alone: no tool for these bars is made by this commit, no
+trial exists, no build, no draw, nothing placed. The lead opens this trial or none; until then the two lines and the
+bright skin behind the lips stay NOT MET by name (B5453 (5)).
+
+WHAT WAS READ BEFORE THESE WORDS (scratch skin_paint/line_row_kinds.print.txt and line_dark_sum.print.txt; a raster read
+and ONE sum, no draw; a sum decides nothing)
+  On the placed pair at rest from seat1: film's line's row y 366 shows in x 641..644 an island of two triangles of showing
+  skin (points 5521, 5537, 5943, 6448) and skin behind the lips 2 to 3 times as light, before any light, as beside it;
+  rough's line's row y 365 shows skin behind the lips of a light colour across the 11 middle columns.
+  The sets the sum darkened: film 333 points (38 of the rest's row with the island's four, 306 at the first mouth's
+  builder's three places of the laugh, joined by place), rough 66 points (11 and 55).
+  By the sum, k on COLOR_0's three colours: film's second line comes to 20 or under first at k 0.30 (15.3; at 0.35 it
+  reads 20.6), rough's first line to 0.51 or over first at k 0.80 (0.511; at 0.75 it reads 0.516). The sum's own error,
+  read on the second form of the upper lip's red against its draw: greatest 8 (film) and 11 (rough) levels on a px, rough's
+  second line 12.5 by the sum against 10.7 by the draw. The sum takes the light as the same on every cell of a px.
+
+THE MEANS (ONE, if the lead opens it)
+  COLOR_0 alone, its three colours multiplied by one k a tier on named points behind the lips' line and, on film, the
+  island's four points; +0 B; no POSITION, no shape row, no triangle, no texel, nothing outside COLOR_0. The points and
+  the k are named in a committed file before the make; the make is ONE.
+
+WHAT STANDS IN ITS WAY, SAID BEFORE ANY BAR (not mine to lift)
+  U6 of scratch/upper_lip_red_rest.bars.txt (88113c80) and R4 of scratch/lips_line_rest.bars.txt hold, by B2956 (4) and
+  B3058 (1), that the line's own points (film 424, rough 73) and the points kept at the lower middle keep their COLOR_0 to
+  the byte and that no point behind the lips changes. Of film's 333 points 178 are the line's own, 7 are kept at the
+  lower middle, 24 are both, 120 are shaded already and 4 are the island's (skin before the lips). Of rough's 66: 31 the
+  line's own, 7 kept, 18 both, 10 shaded already. So this means cannot hold U6 as U6 is written, on any k under 1. I
+  reword no bar. Either the lead lifts the two rulings for named points, or this trial is not opened.
+  Means a of lips_line_rest.bars.txt (the shade's tool, more of the skin behind the lips made dark) was SHUT twice for the
+  same cause (Report 40).
+
+THE BARS (each read on ONE draw a tier of the same picture by the same reader; the pair they are read against is the pair
+that stands placed on the day the trial is opened)
+  D1  film's second line: lips_line_rest.py's R2 on film reads no more than 20 (its own number; today 56.1574).
+  D2  rough's first line: lips_line_rest.py's R1 on rough reads no less than 0.51 (its own number; today 0.484035).
+  D3  the other two are not paid for it: film's R1 no less than today's 0.582537; rough's R2 no greater than today's
+      12.8556; and the line's row stays where it is (film y 366, rough y 365). By the sum rough's row moves to y 366 and
+      its R2 reads 57.1 at k 0.20: a k that low on rough is forecast NOT MET here.
+  D4  U1 to U10 of scratch/upper_lip_red_rest.bars.txt (88113c80) UNCHANGED, each read on the trial, U1's "no more than
+      4" and U3's "no more than 2" being the lead's allowances with no measured basis beyond the copy's 0 (B5358 (4)).
+      U6 among them is as written; see WHAT STANDS IN ITS WAY.
+  D5  the tests, as U9: npx tsc --noEmit exit 0; gate5.sh the same 14 red rows by name and none new; tests/faces.head.vince
+      the same 47 rows by name (31 passed, 5 expected fail, 11 failed, the same 11); the joiner's three (B446) each alone
+      with its time. No timeout is lengthened.
+  D6  files, as U8: +0 B (film stays 9,989,532 B against 10,000,000 B, spare 10,468 B; rough 3,539,896 B); 0 bytes
+      differ outside COLOR_0; the changed points are the written points only.
+  D7  the laugh: lip_crest_lit.py with LIP_CREST_BY_FACE=1 on the laugh's lit still, each of the eight counts no greater
+      than the placed pair's; lip_shade_row.py with LIP_SHADE_ROW_BY_FACE=1 as U6 has it. The first mouth's builder's
+      rule (R over 180 and R over G over 1.9) finds 0 px on my laugh still of the placed pair on both tiers, so no bar of
+      mine can be set on his 461 px: they are read on HIS still by HIM.
+  D8  the first mouth: of the set, 11 points on film and 8 on rough are rows that share a triangle with the lining (the
+      opening's loop rows, whose COLOR_0 fit_mouth.py reads; all at the laugh's places, 0 at the rest's row). Before
+      anything is carried or placed, the first mouth's fit is read again by its builder on the trial's pair, and his
+      word is mailed to the lead with the gate's rows.
+  D9  U10's list and every other item NOT MET by name stay as they are: the trial may not claim one and may not move one
+      unsaid.
+  Then, all MET: ONE blind sheet with a null row to two readers through the clerk, the key to the lead alone; nothing
+  placed before both readers and the lead's word. Any NOT MET: named, numbers only, no second make without a word.
