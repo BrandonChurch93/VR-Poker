@@ -1,0 +1,11 @@
+normal_map_patch.py at commit 65e215c0df0ab10a801bab41f04f33e2aa0f236e, zero +changes; headMirrored false
+the first: pair x's rough file, blob 83483fad785a2a51de3b094bd46f2ae5352e6b7e, 3540812 B; the second: pair n's rough file, blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B; the placed rough file public/assets/men/vince-head.rough.glb, blob b8de1b3f95d5de4ba7b3567688b892013957f8fc
+the eyes' places (their nodes): L [ 0.0478 -0.0013  0.0043] R [-0.0528 -0.0027  0.0013], half height 0.0280; the head's box [-0.137 -0.195 -0.243] to [0.137 0.183 0.095]
+between the eyes: |x - -0.0025| under 0.0279, y -0.0300 to 0.0539, z over -0.0252: 287 points, 429 triangles with all three corners there; their texels (rim of about 1.5): 24859 in x 19-812 y 59-560 of a 1024 map
+texels that differ between the two normal maps: 1205 in the whole map (x 697-756, y 38-59); among the patch's texels: 0
+POSITION: points that differ at all 71 of 7439; among the patch's 287: 0
+NORMAL: points that differ at all 109 of 7439; among the patch's 287: 0
+TANGENT: points that differ at all 109 of 7439; among the patch's 287: 0
+TEXCOORD_0: points that differ at all 0 of 7439; among the patch's 287: 0
+triangles the same in both: True; normalTexture scale: 1.0 and 1.0
+the second file's normal map over the patch's texels: mean rgb [126.3 123.8 249.3]; the tilt off the surface's own normal: median 8.3 deg, 90th in a hundred 30.0, greatest 83.5; share tilted over 10 deg 0.423; mean green (up in the map) 123.8 against 127.5 level

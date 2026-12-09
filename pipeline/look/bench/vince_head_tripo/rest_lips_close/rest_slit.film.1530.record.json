@@ -1,0 +1,317 @@
+{
+ "what": "rest_slit_px.py, rest_lips_close.bars.txt A3",
+ "tier": "film",
+ "sizePx": [
+  2720,
+  1530
+ ],
+ "lipsMiddleRoomM": [
+  -0.736934,
+  1.219256,
+  0.126761
+ ],
+ "boxHalfMm": [
+  55.0,
+  15.0
+ ],
+ "greyWithin": 3,
+ "views": {
+  "seat1": {
+   "pairN": {
+    "camera": {
+     "from": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aim": [
+      -0.859,
+      1.23,
+      0
+     ],
+     "fovDegrees": 70.0
+    },
+    "lipsMiddlePx": [
+     1360.6,
+     778.9
+    ],
+    "mmAPxAtTheLips": 0.9767,
+    "pxThatHold3mm": 4,
+    "boxPx": [
+     1304,
+     763,
+     1417,
+     795
+    ],
+    "Q": {
+     "still": "vince_film_seat1_rest.png",
+     "flatGrey": [
+      208,
+      191,
+      191
+     ],
+     "pxOfTheSkinsLargestPiece": 62175,
+     "ownPxInTheBox": 3762,
+     "greyOwnPxInTheBox": 3754,
+     "STRICT partsAlone": {
+      "px": 0,
+      "columns": 0,
+      "byColour": {}
+     },
+     "noBar partsColourOnOwnPxInTheBoxWithoutTheAboveAndBelowTest": {
+      "px": 0,
+      "columns": 0,
+      "byColour": {}
+     },
+     "SHARE": {
+      "px": 8,
+      "columns": 6,
+      "boxPx": [
+       1359,
+       778,
+       1364,
+       780
+      ],
+      "mostPxInAColumn": 2,
+      "greatestChannelDifference": 27,
+      "sumOfGreatestChannelDifferences": 75,
+      "byWay": {
+       "upper row": 8
+      },
+      "thePx": [
+       [
+        1361,
+        778,
+        [
+         211,
+         187,
+         187
+        ]
+       ],
+       [
+        1362,
+        778,
+        [
+         217,
+         180,
+         180
+        ]
+       ],
+       [
+        1363,
+        778,
+        [
+         211,
+         187,
+         187
+        ]
+       ],
+       [
+        1364,
+        778,
+        [
+         211,
+         187,
+         187
+        ]
+       ],
+       [
+        1359,
+        779,
+        [
+         214,
+         184,
+         184
+        ]
+       ],
+       [
+        1360,
+        779,
+        [
+         227,
+         165,
+         164
+        ]
+       ],
+       [
+        1361,
+        779,
+        [
+         217,
+         180,
+         180
+        ]
+       ],
+       [
+        1359,
+        780,
+        [
+         214,
+         184,
+         184
+        ]
+       ]
+      ]
+     },
+     "noBar ownPxInTheBoxOffTheGreyWithoutTheAboveAndBelowTest": {
+      "px": 8,
+      "columns": 6,
+      "boxPx": [
+       1359,
+       778,
+       1364,
+       780
+      ],
+      "mostPxInAColumn": 2,
+      "greatestChannelDifference": 27
+     },
+     "laying byTheEyes": {
+      "eyeball_L": {
+       "px": [
+        1412,
+        674
+       ],
+       "colour": [
+        0,
+        0,
+        0
+       ],
+       "offTheGrey": true,
+       "ownPx": true
+      },
+      "eyeball_R": {
+       "px": [
+        1314,
+        675
+       ],
+       "colour": [
+        0,
+        0,
+        0
+       ],
+       "offTheGrey": true,
+       "ownPx": true
+      }
+     }
+    }
+   },
+   "trial": {
+    "camera": {
+     "from": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aim": [
+      -0.859,
+      1.23,
+      0
+     ],
+     "fovDegrees": 70.0
+    },
+    "lipsMiddlePx": [
+     1360.6,
+     778.9
+    ],
+    "mmAPxAtTheLips": 0.9767,
+    "pxThatHold3mm": 4,
+    "boxPx": [
+     1304,
+     763,
+     1417,
+     795
+    ],
+    "Q": {
+     "still": "vince_film_seat1_rest.png",
+     "flatGrey": [
+      208,
+      191,
+      191
+     ],
+     "pxOfTheSkinsLargestPiece": 62183,
+     "ownPxInTheBox": 3762,
+     "greyOwnPxInTheBox": 3762,
+     "STRICT partsAlone": {
+      "px": 0,
+      "columns": 0,
+      "byColour": {}
+     },
+     "noBar partsColourOnOwnPxInTheBoxWithoutTheAboveAndBelowTest": {
+      "px": 0,
+      "columns": 0,
+      "byColour": {}
+     },
+     "SHARE": {
+      "px": 0,
+      "columns": 0,
+      "greatestChannelDifference": 0,
+      "sumOfGreatestChannelDifferences": 0,
+      "byWay": {},
+      "thePx": []
+     },
+     "noBar ownPxInTheBoxOffTheGreyWithoutTheAboveAndBelowTest": {
+      "px": 0,
+      "columns": 0,
+      "greatestChannelDifference": 0
+     },
+     "laying byTheEyes": {
+      "eyeball_L": {
+       "px": [
+        1412,
+        674
+       ],
+       "colour": [
+        0,
+        0,
+        0
+       ],
+       "offTheGrey": true,
+       "ownPx": true
+      },
+      "eyeball_R": {
+       "px": [
+        1314,
+        675
+       ],
+       "colour": [
+        0,
+        0,
+        0
+       ],
+       "offTheGrey": true,
+       "ownPx": true
+      }
+     }
+    }
+   },
+   "pxThatDiffer pairN against trial": {
+    "Q": {
+     "wholeStill": {
+      "px": 8,
+      "columns": 6,
+      "boxPx": [
+       1359,
+       778,
+       1364,
+       780
+      ],
+      "mostPxInAColumn": 2,
+      "greatestChannelDifference": 27
+     },
+     "inTheBox": {
+      "px": 8,
+      "columns": 6,
+      "boxPx": [
+       1359,
+       778,
+       1364,
+       780
+      ],
+      "mostPxInAColumn": 2,
+      "greatestChannelDifference": 27
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,92 @@
+toothpick_ride_2.bars.txt: THE BARS OF THE TRIAL "toothpick ride 2" (lead's B5167 (4): "A second trial of the stick
+comes after item 6 under new bars written from this gate's numbers, K5 at 0 on film first.").
+Written by /root/vince_head_second before any tool of this trial exists, before any search, make or still.
+The first trial "toothpick ride" (branch agent/head-vince-toothpick-ride, 9c2bba84) is CLOSED by name (B5167 (1)).
+
+THE FIRST TRIAL'S GATE, MEASURED by me (gate5.sh alone, tree c697548f, pair n -> the first trial; both 13 failed):
+    line 540  red -> green on both tiers (film: laugh's length outside the lips 0.377 -> 0.332 of the mouth's width
+              against F2's 0.305 give or take 0.06; rest 0.478 -> 0.427 against 0.415 give or take 0.06)
+    line 719  red -> green on both tiers
+    line 585  red on both: film -1.94 -> -1.84 mm, rough -2.46 -> -2.28 mm (the row asks -0.30 to +0.50 mm)
+    line 596  red on both: 2 places showing at the rise's 0.3 and at 0.4 (pair n film: 2 at 0.2 and 2 at 0.3)
+    line 665  red on both: film open at 0.9 and 1.0 (3 and 7 of 13); rough 1 at 0.4, then 5, 10, 13, 13 from 0.7
+              (pair n film: 3, 6, 9, 13, 13, 13 of 13 from 0.5)
+    B3962 (2) litStickOnTeethPx at C6.21 frame 40: film close 0 -> 26, film seat 0 -> 2; rough 0 -> 0, 0 -> 0
+    B4059 (a) litStickOnTeethPx: film 0 -> 18; rough 0 -> 0
+    The first trial's step (the faces' owner's): translation + [-0.003800, +0.005800, -0.004000] m,
+    rideM.jawOpen + [0, -0.005500, 0] m. The measure his step was derived from (59 and 6 px on pair n) is, by his
+    own mail of 9:32 AM MT, UNKNOWN; pair n reads 0 and 0 on all four views on his tree and on mine.
+
+WHAT THE ONE TRIAL CHANGES, AND NOTHING ELSE. As the first trial: in each tier's head file (pair n: film blob
+72111dd2, rough blob b8de1b3f), in the file's JSON list alone, on the node named `toothpick`: its translation and
+its extras.rideM.jawOpen. No point of any mesh, no byte of the binary part, no other entry of rideM, no other node,
+no material. OWN_POSE.Vince and everything under src/faces/ stay as written (the faces' owner's). The step (three
+numbers on the translation, three on rideM.jawOpen, metres, 6 decimals) is the SAME on both tiers, added to each
+tier's standing values as the first trial's print read them (54712dc2).
+
+HOW THE STEP IS FOUND: BY A SEARCH, NOT BY HAND. No number of the step is chosen by me or STATED by anyone.
+S1  The reader is the rows' own code: tests/faces.head.vince.test.ts as it stands at this commit (blob f4548f5a),
+    copied by the tool with no line of a row's reading changed; the one thing given to it from outside is the
+    candidate's translation and rideM.jawOpen on the node, in place of the file's.
+S2  A candidate QUALIFIES when lines 540, 585, 596, 665 and 719 all read green by that code on BOTH tiers.
+S3  The lattice (which steps are read, its bounds and its spacing, and at most ONE finer pass about the coarse
+    pass's best) is written in the tool, and the tool is committed, before it reads a head file. Bounds said here:
+    no component of the translation's step beyond 8 mm, none of rideM.jawOpen's beyond 20 mm.
+S4  THE CHOICE among the candidates that qualify, in this order: (i) the least count by the stand-in of S5 on film,
+    then on rough; (ii) line 585's number on film nearest +0.10 mm (the middle of the row's band); (iii) the least
+    length of the step. The tool prints the count of candidates read, how many meet each row on each tier, how many
+    qualify, and the chosen step with every row's numbers.
+S5  A STAND-IN for the stick on the upper teeth, NO BAR, a count only, because the true measure is a page draw and
+    cannot be read on a thousand candidates: places on the stick's skin whose line to the eye meets nothing of the
+    head and whose line away from the eye meets an upper tooth first, from the seat's eye and from the head's
+    front, in the faces' own laugh at its full rise and in the laugh with jawOpen 0.50 (the two poses the rows
+    hold; frame 40's jawOpen, 0.45 as the faces' owner STATED, lies between). The print reads the stand-in on
+    pair n (true measure 0) and on the first trial's step (true measure 26 and 2 on film). If it does not part
+    the two (pair n's count not below the first trial's on film), the print says so and (i) is left out of S4.
+S6  IF NO CANDIDATE QUALIFIES, NOTHING IS MADE: the trial is CLOSED UNMADE by name, and the print (the counts by
+    row and tier, and the candidate that meets the most rows with its numbers) goes to the lead and to the faces'
+    owner. No row is eased, no second lattice, no other entry of the file is moved in this trial. Whether two
+    entries can meet rows read at three different laughs (the faces' own at jawOpen 0.36, the row's at 0.50, frame
+    40's) is UNKNOWN before the search.
+
+THE BARS, each MET or NOT MET; none is reworded after its number is read. Read in this order.
+T0  FIRST, BEFORE THE GATE (B5167 (4)): the one file tests/faces.vince-pick-teeth-slit.browser.test.ts (blob
+    486a37f7), alone, on tree c697548f holding the trial's two files: litStickOnTeethPx 0 AND slitLighterPx 0 on
+    film close and on film seat. Pair n: 0 and 0 on both (MEASURED 9:28 AM MT); the first trial 26 and 2.
+    NOT MET on film -> the trial is CLOSED by name there: no gate, no still, no sheet.
+    The same read's rough close and rough seat: 0 and 0 (a bar; read from the same run).
+T1  The one file tests/faces.vince-pick-lip-crossing.browser.test.ts (blob 901a2bd4), alone, next: hiddenByLipPx 0
+    and litStickOnTeethPx 0 on film and on rough (the first trial: film 18).
+T2  THE ROWS by the gate (gate5.sh alone, tree c697548f), both tiers: lines 540, 585, 596, 665, 719 not red.
+    In numbers: 585 between -0.30 and +0.50 mm; 596 no place showing at any of the 11 tenths; 665 0 of 13 open
+    at every tenth; 540 all four cells within F2's give or take; 719 all four closed faces upper, lower, free.
+T3  NO NEW RED: the gate's red lines on the trial hold no line that is not red on pair n by the same gate on the
+    same tree (pair n's 13, /tmp/vh/rr/gate5.pair_n.reds.txt; the holds' hash row is not counted, B5123 (1)).
+    Line 996 on film reads on the trial the same three cells as on pair n (no weight front 154, proofs' eye 624,
+    resting face 0): this trial moves no lip, and it must neither hide that red nor add to it.
+T4  THE FILE, each tier: the binary part's sha256 is pair n's; the JSON list parsed differs from pair n's in
+    exactly two places (nodes[toothpick].translation, nodes[toothpick].extras.rideM.jawOpen) and reads there the
+    chosen step added to the standing values, to 6 decimals; every other key and value equal. Read by the tool
+    from the written file.
+T5  THE FILM FILE'S BYTES. The film file is 9,989,532 B against the limit 10,000,000 B (spare 10,468 B). The trial
+    adds no byte: the film file written is no longer than 9,989,532 B (the first trial's was 9,989,500 B: the
+    translation's three long numbers written as three of 6 decimals). The tool prints the list's length before
+    and after, the padding and the whole file's bytes BEFORE it writes, and writes nothing if longer.
+T6  THE LIPS ARE NOT TOUCHED: rest_slit_px.py on the trial's film still from seat1 at 1280 by 720 (paint Q) reads
+    the STRICT and SHARE px it reads on pair n's.
+T7  THE READERS, after the gate: one blind sheet through /root/sheet_clerk, pair n beside the trial, cells by
+    lot, one null row, nothing on the sheet naming a cell, F2's cell beside. The laugh (C6.21 at tick 60, B5150)
+    and the rest, from seat1 and the true front, film at the size the seat decides (B5066). The questions are of
+    things that can be described: does the stick's inner end stop free in the dark of the open mouth (what both
+    readers of the mouth's builder's sheet m429 named in every Vince laugh cell); does the stick lie on the lower
+    lip, sink into it or stand off it; does it cross a tooth; at rest, where does it come out between the lips.
+    The key goes to the lead alone. This file does not say what answer is good.
+
+ORDER: this file -> the tool, its own commit, before it reads a head file -> the print (the search's counts, the
+chosen step or NO CANDIDATE, the standing values, T5's arithmetic), its own commit, before any draw -> the make on
+a branch of its own (agent/head-vince-toothpick-ride-2; a commit that holds the film file begins
+"film <bytes> B (spare <spare> B): ") -> T0 alone -> T1 alone -> the gate alone -> the stills, ONE draw at a time
+-> the sheet. Nothing is placed in public/assets/men/ or in pipeline/heads/vince/tripo/built/ before the gate and
+the sheet are both read and the lead has ruled; before any placing the faces' owner and the first mouth's builder
+are mailed. THE BASE: pair n's two files as placed. The trial "rest lips close" changes the film file's binary
+part alone and this trial the list alone; which base is placed is the lead's ruling.
