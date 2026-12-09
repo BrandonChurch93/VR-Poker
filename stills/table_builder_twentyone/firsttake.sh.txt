@@ -1,0 +1,18 @@
+#!/bin/bash
+# /tmp/firsttake.sh <tree8> <ticks, comma list>: the takes of the first tick's strip on that tree; nothing else may run.
+cd /home/user/workspace/VR-Poker || exit 9
+OUT=/home/user/prints/firsttick.takes.$1.txt
+[ "$(git rev-parse --short=8 HEAD)" = "$1" ] || { echo "WRONG HEAD" > $OUT; echo FIRSTTAKE DONE >> $OUT; exit 1; }
+[ "$(git status --short | wc -l)" = 0 ] || { echo "TREE NOT CLEAN" > $OUT; echo FIRSTTAKE DONE >> $OUT; exit 1; }
+[ "$(pgrep -af 'still-file|chrome|vitest' | grep -v pgrep | wc -l)" = 0 ] || { echo "SOMETHING RUNS" > $OUT; echo FIRSTTAKE DONE >> $OUT; exit 1; }
+cp /home/user/probes/zz_firsttake.test.ts tests/
+{
+echo "HEAD $(git rev-parse HEAD) changes $(git status --short | grep -v 'tests/zz_' | wc -l) (the probe tests/zz_firsttake.test.ts untracked beside, sha256 $(sha256sum tests/zz_firsttake.test.ts | cut -c1-64))"
+echo "COMMAND ZZ_TICKS=$2 ZZ_CUT=31056 ZZ_OUTDIR=/home/user/stills/firsttick ZZ_TAG=$1 NO_COLOR=1 npx vitest run --project unit tests/zz_firsttake.test.ts"
+echo "START $(TZ=America/Boise date '+%-I:%M:%S %p') MT; free $(free -m | awk '/Mem:/{print $7}') MB available"
+ZZ_TICKS=$2 ZZ_CUT=31056 ZZ_OUTDIR=/home/user/stills/firsttick ZZ_TAG=$1 NO_COLOR=1 npx vitest run --project unit tests/zz_firsttake.test.ts 2>&1 | grep -E "^ZZT|Error|rror:|Tests  |Duration|expected"
+echo "VITEST EXIT ${PIPESTATUS[0]}"
+echo "END $(TZ=America/Boise date '+%-I:%M:%S %p') MT"
+} > $OUT 2>&1
+rm tests/zz_firsttake.test.ts
+echo "after: status $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')" >> $OUT; echo FIRSTTAKE DONE >> $OUT

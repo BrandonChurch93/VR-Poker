@@ -1,0 +1,45 @@
+# The strip of the first tick of Sal's fan on its way down as ONE picture (the lead's B5183 (3); B4714 (1), (2), (5)). Outside the tree.
+# python3 /home/user/probes/firstsheet.py <out png> <key print (stays on this machine; the key to the lead alone)>
+# Two rows, one kind a row (LINE ab14c7dc, TRIAL 59f93420), which kind lies in which row by lot. A row is three ticks of the same
+# night left to right in time (31055, 31056, 31057: the tick before the cut, the cut, the tick after), from the seat's eye, each
+# cell the cut BOX of a 2720x1530 film seat still at its drawn size, not scaled; and ONE CELL OF EACH ROW IS SHOWN TWICE, the second
+# time right after the first (which cell, by lot, for each row apart): four cells a row.
+# Marks in the ground only: row 1, row 2 and 1, 2, 3, 4 over the columns. Nothing is printed in a cell.
+# The lot: python secrets.SystemRandom. B4714 (5): a row here is one kind in all its cells and the two rows are the two kinds, so
+# no lot can lay one kind in the same cell in every row; the check is made and written all the same.
+import sys, hashlib, secrets
+from PIL import Image, ImageDraw, ImageFont
+out, key = sys.argv[1:3]
+S = '/home/user/stills/firsttick/first.t%d.%s.film.png'
+BOX = (1450, 400, 1770, 720); W, H = BOX[2] - BOX[0], BOX[3] - BOX[1]; GAP = 20; GREY = (96, 96, 96); LEFT = 130; TOP = 70
+TICKS = [31055, 31056, 31057]
+TREE = {'LINE': 'ab14c7dc', 'TRIAL': '59f93420'}
+sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
+rng = secrets.SystemRandom()
+k = ["THE KEY of the strip of the first tick of Sal's fan (for the lead alone; never pushed). Lots by python secrets.SystemRandom.",
+     "command: python3 " + " ".join(sys.argv)]
+draws = 0
+while True:
+    draws += 1
+    rows = ['LINE', 'TRIAL']; rng.shuffle(rows)
+    twice = [rng.randrange(3), rng.randrange(3)]
+    cells = [[TICKS[i] for i in sorted(list(range(3)) + [twice[r]])] for r in range(2)]
+    same = any(len({rows[r] for r in range(2)}) == 1 for c in range(4))
+    k.append(f"lot draw {draws}: rows top to bottom {rows}; the cell shown twice (0, 1, 2 = tick 31055, 31056, 31057): row 1 {twice[0]}, row 2 {twice[1]} -> {'one kind in the same cell in every row: DRAWN AGAIN' if same else 'kept (B4714 (5): no cell holds one kind in every row)'}")
+    if not same: break
+im = Image.new('RGB', (LEFT + 4 * W + 5 * GAP, TOP + 2 * H + 3 * GAP), GREY)
+d = ImageDraw.Draw(im); f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 26)
+for c in range(4): d.text((LEFT + GAP + c * (W + GAP) + W // 2 - 8, 22), str(c + 1), font=f, fill=(235, 235, 235))
+for r in range(2):
+    d.text((22, TOP + GAP + r * (H + GAP) + H // 2 - 14), f"row {r + 1}", font=f, fill=(235, 235, 235))
+    for c, t in enumerate(cells[r]):
+        src = S % (t, TREE[rows[r]])
+        x, y = LEFT + GAP + c * (W + GAP), TOP + GAP + r * (H + GAP)
+        im.paste(Image.open(src).convert('RGB').crop(BOX), (x, y))
+        k.append(f"row {r + 1} cell {c + 1}: {rows[r]} {TREE[rows[r]]}, tick {t}, cut {BOX} of {src} ({sha(src)[:16]}..), laid at ({x}, {y}) to ({x + W}, {y + H})")
+im.save(out, optimize=True)
+import os
+k.append(f"the picture: {out}, {im.size[0]}x{im.size[1]} px, {os.path.getsize(out)} bytes, sha256 {sha(out)}; ground {GREY}, gaps {GAP} px; marks in the ground only: row 1, row 2 and 1, 2, 3, 4 (DejaVuSans 26 px, (235, 235, 235))")
+k.append("Headset: UNKNOWN")
+open(key, 'w').write("\n".join(k) + "\n")
+print(f"{out} {im.size[0]}x{im.size[1]} {os.path.getsize(out)} bytes sha256 {sha(out)}")

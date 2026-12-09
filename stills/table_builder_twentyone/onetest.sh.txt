@@ -1,0 +1,15 @@
+#!/bin/bash
+# /tmp/onetest.sh <test file> <out txt>: one test file alone on the checkout as it stands; prints the whole command, the commit and the times.
+cd /home/user/workspace/VR-Poker || exit 9
+T="$1"; OUT="$2"
+{
+echo "HEAD $(git rev-parse HEAD); changes $(git status --short | wc -l); zz_ files $(ls tests | grep -c '^zz_')"
+echo "free memory before: $(free -m | awk '/Mem:/{print $7}') MB available"
+echo "COMMAND NO_COLOR=1 npx vitest run --project unit $T"
+echo "START $(TZ=America/Boise date '+%-I:%M:%S %p') MT"
+NO_COLOR=1 npx vitest run --project unit "$T" 2>&1
+echo "VITEST EXIT $?"
+echo "END $(TZ=America/Boise date '+%-I:%M:%S %p') MT"
+echo "after: changes $(git status --short | wc -l)"
+} > "$OUT" 2>&1
+echo ONETEST DONE >> "$OUT"

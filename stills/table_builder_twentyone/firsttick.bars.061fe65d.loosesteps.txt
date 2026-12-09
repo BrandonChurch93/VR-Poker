@@ -1,0 +1,35 @@
+HEAD 061fe65d133ad869fc9c97b4d03ef751d860467d; changes 0; zz_ files 0
+free memory before: 7178 MB available
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.loosesteps.test.ts
+START 11:09:03 AM MT
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.loosesteps.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+MEASURED rough, seed 2, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 10567248 steps of drawn things (89933 on a path, 2429 of those a card with some of its way from a hand left): over 60 mm by the table 2 (2 card, Sal doing "deal the draw"), its largest step 60.5 mm at tick 31056, card.39, Sal doing "deal the draw"; with a man's hold that itself went over 60 mm 0; in the player's hands 0
+MEASURED the same night, the ten largest steps over 60 mm of a thing that went with a man's hold: none
+MEASURED the same night, a man's glass drawn in his hand: steps over 60 mm 0
+MEASURED the same night, the first tick of Sal's fan on its way down (a cut): 36 cuts (7 "sip", 24 "deal the draw", 2 "show his cards", 3 "dealer draws"); the largest step of a card of his on the cut 0.22 to 60.52 mm (the largest: tick 31056, card.39, his L hold went 26.53 mm); over 50 mm on 4 (tick 26332 50.28 mm with a hold's step of 11.92 mm; tick 31056 60.52 mm with a hold's step of 26.53 mm; tick 42092 50.34 mm with a hold's step of 11.87 mm; tick 55152 50.39 mm with a hold's step of 11.81 mm); every cut: 4888 36.28 (hold 0.11), 5964 46.58 (hold 11.59), 6208 44.71 (hold 11.53), 6460 44.56 (hold 11.69), 8308 0.77 (hold 0.77), 11980 36.83 (hold 0.20), 12140 44.54 (hold 11.95), 12560 44.46 (hold 11.89), 12716 38.05 (hold 9.16), 18716 44.82 (hold 11.71), 20272 44.70 (hold 11.84), 26332 50.28 (hold 11.92), 26500 44.51 (hold 11.80), 27888 36.25 (hold 0.78), 31056 60.52 (hold 26.53), 31336 38.35 (hold 9.88), 31596 24.97 (hold 12.44), 37280 49.08 (hold 14.29), 37420 44.96 (hold 11.70), 42092 50.34 (hold 11.87), 46120 37.82 (hold 9.56), 46452 39.22 (hold 10.49), 47056 36.63 (hold 0.31), 50964 33.73 (hold 5.07), 51124 44.86 (hold 11.66), 51304 44.60 (hold 11.93), 53836 29.39 (hold 12.42), 55152 50.39 (hold 11.81), 55504 44.59 (hold 11.65), 55656 38.35 (hold 9.18), 57080 42.87 (hold 1.60), 65476 36.34 (hold 0.74), 66664 43.04 (hold 6.10), 67040 46.18 (hold 11.95), 67220 34.19 (hold 6.06), 69448 0.22 (hold 0.22)
+
+ ❯ |unit| tests/table.loosesteps.test.ts (1 test | 1 failed) 201236ms
+     × rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer 201234ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.loosesteps.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+AssertionError: the largest step of a card of Sal's fan on a cut, at tick 31056, card.39; over 50 mm on 4 of 36 cuts: expected 0.06052132878666425 to be less than or equal to 0.05
+ ❯ tests/table.loosesteps.test.ts:285:200
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  18:09:04
+   Duration  204.18s (transform 2.32s, setup 0ms, import 2.77s, tests 201.24s, environment 0ms)
+
+VITEST EXIT 1
+END 11:12:29 AM MT
+after: changes 0
+ONETEST DONE

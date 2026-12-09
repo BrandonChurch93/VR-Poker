@@ -1,0 +1,19 @@
+# firstdiff.py: the two trees' film seat stills of the first tick's strip, tick by tick, px for px.
+# python3 /home/user/probes/firstdiff.py
+import hashlib
+import numpy as np
+from PIL import Image
+S = '/home/user/stills/firsttick/first.t%d.%s.film.png'
+sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
+for t in (31055, 31056, 31057):
+    fa, fb = S % (t, 'ab14c7dc'), S % (t, '59f93420')
+    a = np.asarray(Image.open(fa).convert('RGB')).astype(int); b = np.asarray(Image.open(fb).convert('RGB')).astype(int)
+    d = np.abs(a - b).max(axis=2)
+    ys, xs = np.nonzero(d)
+    box = f"box x {xs.min()} to {xs.max()}, y {ys.min()} to {ys.max()}" if len(xs) else "no box"
+    print(f"tick {t}: ab14c7dc sha256 {sha(fa)} against 59f93420 sha256 {sha(fb)}: {'THE SAME FILE' if sha(fa) == sha(fb) else 'not the same file'}; of {a.shape[1]} x {a.shape[0]} px differ at all {len(xs)}, by more than 8 {int((d > 8).sum())}, by more than 24 {int((d > 24).sum())}; {box}; greatest difference {int(d.max())}")
+for tree in ('ab14c7dc', '59f93420'):
+    for t0, t1 in ((31055, 31056), (31056, 31057)):
+        a = np.asarray(Image.open(S % (t0, tree)).convert('RGB').crop((1450, 400, 1770, 720))).astype(int); b = np.asarray(Image.open(S % (t1, tree)).convert('RGB').crop((1450, 400, 1770, 720))).astype(int)
+        d = np.abs(a - b).max(axis=2)
+        print(f"{tree}, the sheet's cut (1450, 400)-(1770, 720), tick {t0} against {t1}: of 102400 px differ at all {int((d > 0).sum())}, by more than 8 {int((d > 8).sum())}, by more than 24 {int((d > 24).sum())}")

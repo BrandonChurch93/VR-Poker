@@ -1,0 +1,16 @@
+HEAD ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 changes 0 (the probe tests/zz_firsttake.test.ts untracked beside, sha256 db99d1d36ef3ccb5fea7fef8d99cc28c5d141a204c543621a7c3c549051786c3)
+COMMAND ZZ_TICKS=31055,31056,31057 ZZ_CUT=31056 ZZ_OUTDIR=/home/user/stills/firsttick ZZ_TAG=ab14c7dc NO_COLOR=1 npx vitest run --project unit tests/zz_firsttake.test.ts
+START 11:27:38 AM MT; free 7177 MB available
+ZZT LINES TIMED: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+ZZT TICK 31055 (-1): Sal doing "idle".0 since 30708; salFanUp 1.0000; his cards: card.5 slot 0 spot fan fanUp none at (29.2, 1001.7, -467.9) mm | card.10 slot 3 spot fan fanUp none at (-14.9, 1006.4, -467.5) mm | card.38 slot 2 spot fan fanUp none at (0.0, 1007.5, -466.3) mm | card.39 slot 4 spot fan fanUp none at (-29.2, 1002.7, -470.0) mm | card.40 slot 1 spot fan fanUp none at (14.9, 1005.9, -466.4) mm
+ZZT TAKE /home/user/stills/firsttick/first.t31055.ab14c7dc.take.json, 90356 bytes, sha256 54a0e7ae1f64662bc97efed152a43e29eb75ea27272c2984a14fc542b8111221; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+ZZT TICK 31056 (+0): Sal doing "deal the draw".0 since 31056; salFanUp 0.9167; his cards: card.5 slot 0 spot fan fanUp none at (29.2, 1001.7, -467.9) mm | card.10 slot 3 spot fan fanUp none at (-14.9, 1006.4, -467.5) mm | card.38 slot 2 spot fan fanUp none at (0.0, 1007.5, -466.3) mm | card.39 slot 4 spot fan fanUp none at (-29.2, 1002.7, -470.0) mm | card.40 slot 1 spot fan fanUp none at (14.9, 1005.9, -466.4) mm
+ZZT TAKE /home/user/stills/firsttick/first.t31056.ab14c7dc.take.json, 89407 bytes, sha256 7892ed86d3b6d21eb973d4a4e579dc9e1d52a9b564fcaab0022b20984335f487; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+ZZT TICK 31057 (+1): Sal doing "deal the draw".0 since 31056; salFanUp 0.8333; his cards: card.5 slot 0 spot row fanUp 10.667 at (27.5, 972.6, -444.2) mm | card.10 slot 3 spot row fanUp 10.667 at (-19.0, 976.8, -443.9) mm | card.38 slot 2 spot row fanUp 10.667 at (-3.3, 977.8, -442.8) mm | card.39 slot 4 spot row fanUp 10.667 at (-34.2, 973.6, -446.1) mm | card.40 slot 1 spot row fanUp 10.667 at (12.4, 976.4, -442.9) mm
+ZZT TAKE /home/user/stills/firsttick/first.t31057.ab14c7dc.take.json, 90687 bytes, sha256 50846b4d211907e3d96cfd7adcd4b618fdcd07af6ea60b1f4b37f1fa5ed7a8c0; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+      Tests  1 passed (1)
+   Duration  13.29s (transform 1.85s, setup 0ms, import 2.35s, tests 10.76s, environment 0ms)
+VITEST EXIT 0
+END 11:27:52 AM MT
+after: status 0 zz 0
+FIRSTTAKE DONE

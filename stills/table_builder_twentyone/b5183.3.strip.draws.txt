@@ -1,0 +1,129 @@
+THE STRIP OF THE FIRST TICK: its takes and its six draws (the lead's B5183 (3)). table_builder_twentyone, written 11:52:31 AM MT.
+Every number MEASURED by me with the commands below, NOT CHECKED. No key is in this print. Headset: UNKNOWN.
+
+THE TREES: LINE ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1; TRIAL 59f93420a630b12ed49fa01f6cb5400b835b74f6 (twentyone/local-firsttick: 061fe65d bars, eeca8fdb the trial in cards.ts, 59f93420 the row's words; git diff --stat ab14c7dc 59f93420 names src/scenes/table/cards.ts and tests/table.loosesteps.test.ts alone).
+    src/scenes/table/cards.ts      | 25 +++++++++++++---
+    tests/table.loosesteps.test.ts | 68 ++++++++++++++++++++++++++++++++++++++++++
+    2 files changed, 89 insertions(+), 4 deletions(-)
+
+THE TAKES (the night of tests/table.loosesteps: night.first, seed 2, mode capture, the game plays the player, the list read; ticks 31055, 31056, 31057; the head at the seat's eye turned to the felt's middle). The probe is pushed beside as zz_firsttake.test.ts.txt, the script as firsttake.sh.txt.
+ /tmp/firsttake.sh 59f93420 31055,31056,31057   ->
+   HEAD 59f93420a630b12ed49fa01f6cb5400b835b74f6 changes 0 (the probe tests/zz_firsttake.test.ts untracked beside, sha256 db99d1d36ef3ccb5fea7fef8d99cc28c5d141a204c543621a7c3c549051786c3)
+   COMMAND ZZ_TICKS=31055,31056,31057 ZZ_CUT=31056 ZZ_OUTDIR=/home/user/stills/firsttick ZZ_TAG=59f93420 NO_COLOR=1 npx vitest run --project unit tests/zz_firsttake.test.ts
+   START 11:27:08 AM MT; free 7182 MB available
+   ZZT LINES TIMED: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+   ZZT TICK 31055 (-1): Sal doing "idle".0 since 30708; salFanUp 1.0000; his cards: card.5 slot 0 spot fan fanUp none at (29.2, 1001.7, -467.9) mm | card.10 slot 3 spot fan fanUp none at (-14.9, 1006.4, -467.5) mm | card.38 slot 2 spot fan fanUp none at (0.0, 1007.5, -466.3) mm | card.39 slot 4 spot fan fanUp none at (-29.2, 1002.7, -470.0) mm | card.40 slot 1 spot fan fanUp none at (14.9, 1005.9, -466.4) mm
+   ZZT TAKE /home/user/stills/firsttick/first.t31055.59f93420.take.json, 90356 bytes, sha256 54a0e7ae1f64662bc97efed152a43e29eb75ea27272c2984a14fc542b8111221; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+   ZZT TICK 31056 (+0): Sal doing "deal the draw".0 since 31056; salFanUp 1.0000; his cards: card.5 slot 0 spot fan fanUp none at (29.2, 1001.7, -467.9) mm | card.10 slot 3 spot fan fanUp none at (-14.9, 1006.4, -467.5) mm | card.38 slot 2 spot fan fanUp none at (0.0, 1007.5, -466.3) mm | card.39 slot 4 spot fan fanUp none at (-29.2, 1002.7, -470.0) mm | card.40 slot 1 spot fan fanUp none at (14.9, 1005.9, -466.4) mm
+   ZZT TAKE /home/user/stills/firsttick/first.t31056.59f93420.take.json, 89407 bytes, sha256 7892ed86d3b6d21eb973d4a4e579dc9e1d52a9b564fcaab0022b20984335f487; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+   ZZT TICK 31057 (+1): Sal doing "deal the draw".0 since 31056; salFanUp 0.8889; his cards: card.5 slot 0 spot row fanUp 10.667 at (27.5, 972.6, -444.2) mm | card.10 slot 3 spot row fanUp 10.667 at (-19.0, 976.8, -443.9) mm | card.38 slot 2 spot row fanUp 10.667 at (-3.3, 977.8, -442.8) mm | card.39 slot 4 spot row fanUp 10.667 at (-34.2, 973.6, -446.1) mm | card.40 slot 1 spot row fanUp 10.667 at (12.4, 976.4, -442.9) mm
+   ZZT TAKE /home/user/stills/firsttick/first.t31057.59f93420.take.json, 90687 bytes, sha256 50846b4d211907e3d96cfd7adcd4b618fdcd07af6ea60b1f4b37f1fa5ed7a8c0; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+         Tests  1 passed (1)
+      Duration  10.17s (transform 1.98s, setup 0ms, import 2.53s, tests 7.42s, environment 0ms)
+   VITEST EXIT 0
+   END 11:27:19 AM MT
+   after: status 0 zz 0
+   FIRSTTAKE DONE
+ /tmp/firsttake.sh ab14c7dc 31055,31056,31057   ->
+   HEAD ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 changes 0 (the probe tests/zz_firsttake.test.ts untracked beside, sha256 db99d1d36ef3ccb5fea7fef8d99cc28c5d141a204c543621a7c3c549051786c3)
+   COMMAND ZZ_TICKS=31055,31056,31057 ZZ_CUT=31056 ZZ_OUTDIR=/home/user/stills/firsttick ZZ_TAG=ab14c7dc NO_COLOR=1 npx vitest run --project unit tests/zz_firsttake.test.ts
+   START 11:27:38 AM MT; free 7177 MB available
+   ZZT LINES TIMED: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+   ZZT TICK 31055 (-1): Sal doing "idle".0 since 30708; salFanUp 1.0000; his cards: card.5 slot 0 spot fan fanUp none at (29.2, 1001.7, -467.9) mm | card.10 slot 3 spot fan fanUp none at (-14.9, 1006.4, -467.5) mm | card.38 slot 2 spot fan fanUp none at (0.0, 1007.5, -466.3) mm | card.39 slot 4 spot fan fanUp none at (-29.2, 1002.7, -470.0) mm | card.40 slot 1 spot fan fanUp none at (14.9, 1005.9, -466.4) mm
+   ZZT TAKE /home/user/stills/firsttick/first.t31055.ab14c7dc.take.json, 90356 bytes, sha256 54a0e7ae1f64662bc97efed152a43e29eb75ea27272c2984a14fc542b8111221; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+   ZZT TICK 31056 (+0): Sal doing "deal the draw".0 since 31056; salFanUp 0.9167; his cards: card.5 slot 0 spot fan fanUp none at (29.2, 1001.7, -467.9) mm | card.10 slot 3 spot fan fanUp none at (-14.9, 1006.4, -467.5) mm | card.38 slot 2 spot fan fanUp none at (0.0, 1007.5, -466.3) mm | card.39 slot 4 spot fan fanUp none at (-29.2, 1002.7, -470.0) mm | card.40 slot 1 spot fan fanUp none at (14.9, 1005.9, -466.4) mm
+   ZZT TAKE /home/user/stills/firsttick/first.t31056.ab14c7dc.take.json, 89407 bytes, sha256 7892ed86d3b6d21eb973d4a4e579dc9e1d52a9b564fcaab0022b20984335f487; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+   ZZT TICK 31057 (+1): Sal doing "deal the draw".0 since 31056; salFanUp 0.8333; his cards: card.5 slot 0 spot row fanUp 10.667 at (27.5, 972.6, -444.2) mm | card.10 slot 3 spot row fanUp 10.667 at (-19.0, 976.8, -443.9) mm | card.38 slot 2 spot row fanUp 10.667 at (-3.3, 977.8, -442.8) mm | card.39 slot 4 spot row fanUp 10.667 at (-34.2, 973.6, -446.1) mm | card.40 slot 1 spot row fanUp 10.667 at (12.4, 976.4, -442.9) mm
+   ZZT TAKE /home/user/stills/firsttick/first.t31057.ab14c7dc.take.json, 90687 bytes, sha256 50846b4d211907e3d96cfd7adcd4b618fdcd07af6ea60b1f4b37f1fa5ed7a8c0; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+         Tests  1 passed (1)
+      Duration  13.29s (transform 1.85s, setup 0ms, import 2.35s, tests 10.76s, environment 0ms)
+   VITEST EXIT 0
+   END 11:27:52 AM MT
+   after: status 0 zz 0
+   FIRSTTAKE DONE
+ THE SAME FILES ON BOTH TREES (cd /home/user/stills/firsttick && sha256sum *.json | sort):
+   3a696606f31f94ce6b1295bf574f6023f85e631839eba56ce9edaef5a7eabb93  first.t31056.59f93420.film.png.record.json
+   3d8bbf32602c3359b36664ba0ec2705cc822a5c84f5e9e55d0e7aa1d7a58f615  first.t31055.59f93420.film.png.record.json
+   50846b4d211907e3d96cfd7adcd4b618fdcd07af6ea60b1f4b37f1fa5ed7a8c0  first.t31057.59f93420.take.json
+   50846b4d211907e3d96cfd7adcd4b618fdcd07af6ea60b1f4b37f1fa5ed7a8c0  first.t31057.ab14c7dc.take.json
+   54a0e7ae1f64662bc97efed152a43e29eb75ea27272c2984a14fc542b8111221  first.t31055.59f93420.take.json
+   54a0e7ae1f64662bc97efed152a43e29eb75ea27272c2984a14fc542b8111221  first.t31055.ab14c7dc.take.json
+   7892ed86d3b6d21eb973d4a4e579dc9e1d52a9b564fcaab0022b20984335f487  first.t31056.59f93420.take.json
+   7892ed86d3b6d21eb973d4a4e579dc9e1d52a9b564fcaab0022b20984335f487  first.t31056.ab14c7dc.take.json
+   79f64be9070910ff324e59919951259aff2f80b6cbd5b5c1caf4fcae7a9c40fa  first.t31056.ab14c7dc.film.png.record.json
+   cd844cd9d2df28b44b6dbf91b38a99814beb944f1a59f6f19d8c91c3a4a03e6e  first.t31057.59f93420.film.png.record.json
+   d731721056f80f3f326e66e0a48e25e6ae26c26d64e9e6b4dc5045d0529a4ae9  first.t31057.ab14c7dc.film.png.record.json
+   fdd6183e45625be670f20174f36d0402163247b2e187424df4eaa1d070526a55  first.t31055.ab14c7dc.film.png.record.json
+
+THE DRAWS (one at a time, one after the other, nothing beside them): (set -m; /tmp/firstdraw.sh ab14c7dc 31056 31055 31057 > /tmp/fd1.out 2>&1 &) then (set -m; /tmp/firstdraw.sh 59f93420 31056 31055 31057 > /tmp/fd2.out 2>&1 &); the script is pushed beside as firstdraw.sh.txt.
+ tick 31056 on ab14c7dc:
+   HEAD ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 changes: 0
+   COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.rows.mjs --take /home/user/stills/firsttick/first.t31056.ab14c7dc.take.json --tier film --format seatStill --out /home/user/stills/firsttick/first.t31056.ab14c7dc.film.png
+   PROBE /home/user/probes/still-file.rows.mjs sha256 1c402dbac9a8c1b85797d8214bd3d9dda38195f24a4bae8c27dfa140b6ed23dd; TAKE /home/user/stills/firsttick/first.t31056.ab14c7dc.take.json 89407 bytes sha256 7892ed86d3b6d21eb973d4a4e579dc9e1d52a9b564fcaab0022b20984335f487
+   START 11:28:22 AM load 0.60 0.94 0.89 2/168 14710 free 3405 MB
+   APART COUNT: 0 of 60 rows drawn over 0.005 mm from the take's place
+   real	3m32.748s
+   END 11:31:55 AM load 4.69 2.60 1.56 1/166 15373 free 3386 MB
+   OUT /home/user/stills/firsttick/first.t31056.ab14c7dc.film.png 6754737 bytes sha256 6391f49435b19c7ba325592b68c535e560a6ae93f273832e6c38a0bd25390af7
+   stacks drawn apart from the take: 0 lines (the count line above says 0 of 60: none to print with both places)
+ tick 31055 on ab14c7dc:
+   HEAD ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 changes: 0
+   COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.rows.mjs --take /home/user/stills/firsttick/first.t31055.ab14c7dc.take.json --tier film --format seatStill --out /home/user/stills/firsttick/first.t31055.ab14c7dc.film.png
+   PROBE /home/user/probes/still-file.rows.mjs sha256 1c402dbac9a8c1b85797d8214bd3d9dda38195f24a4bae8c27dfa140b6ed23dd; TAKE /home/user/stills/firsttick/first.t31055.ab14c7dc.take.json 90356 bytes sha256 54a0e7ae1f64662bc97efed152a43e29eb75ea27272c2984a14fc542b8111221
+   START 11:31:55 AM load 4.69 2.60 1.56 2/175 15492 free 3386 MB
+   APART COUNT: 0 of 60 rows drawn over 0.005 mm from the take's place
+   real	3m29.430s
+   END 11:35:25 AM load 4.03 3.27 2.03 1/164 16142 free 3398 MB
+   OUT /home/user/stills/firsttick/first.t31055.ab14c7dc.film.png 6759526 bytes sha256 0196a3104ca65395a6e5e83320a5ff92f0ae7a393a901857a39de487dc349e25
+   stacks drawn apart from the take: 0 lines (the count line above says 0 of 60: none to print with both places)
+ tick 31057 on ab14c7dc:
+   HEAD ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 changes: 0
+   COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.rows.mjs --take /home/user/stills/firsttick/first.t31057.ab14c7dc.take.json --tier film --format seatStill --out /home/user/stills/firsttick/first.t31057.ab14c7dc.film.png
+   PROBE /home/user/probes/still-file.rows.mjs sha256 1c402dbac9a8c1b85797d8214bd3d9dda38195f24a4bae8c27dfa140b6ed23dd; TAKE /home/user/stills/firsttick/first.t31057.ab14c7dc.take.json 90687 bytes sha256 50846b4d211907e3d96cfd7adcd4b618fdcd07af6ea60b1f4b37f1fa5ed7a8c0
+   START 11:35:25 AM load 3.79 3.23 2.02 2/174 16266 free 3388 MB
+   APART COUNT: 0 of 60 rows drawn over 0.005 mm from the take's place
+   real	3m30.096s
+   END 11:38:55 AM load 4.38 3.65 2.43 1/163 16976 free 3390 MB
+   OUT /home/user/stills/firsttick/first.t31057.ab14c7dc.film.png 6755545 bytes sha256 f9b018a7c651be4b6000d2b79a81f952ccd721fa4f63d6033736098fb7d7a966
+   stacks drawn apart from the take: 0 lines (the count line above says 0 of 60: none to print with both places)
+ tick 31056 on 59f93420:
+   HEAD 59f93420a630b12ed49fa01f6cb5400b835b74f6 changes: 0
+   COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.rows.mjs --take /home/user/stills/firsttick/first.t31056.59f93420.take.json --tier film --format seatStill --out /home/user/stills/firsttick/first.t31056.59f93420.film.png
+   PROBE /home/user/probes/still-file.rows.mjs sha256 1c402dbac9a8c1b85797d8214bd3d9dda38195f24a4bae8c27dfa140b6ed23dd; TAKE /home/user/stills/firsttick/first.t31056.59f93420.take.json 89407 bytes sha256 7892ed86d3b6d21eb973d4a4e579dc9e1d52a9b564fcaab0022b20984335f487
+   START 11:39:23 AM load 3.03 3.39 2.37 2/168 17410 free 3391 MB
+   APART COUNT: 0 of 60 rows drawn over 0.005 mm from the take's place
+   real	3m30.371s
+   END 11:42:54 AM load 4.06 3.69 2.69 1/173 18287 free 3364 MB
+   OUT /home/user/stills/firsttick/first.t31056.59f93420.film.png 6756981 bytes sha256 f20fa5a6ec234811243fa13a20c71d03e4d87f82d0bd62c61901b177499d69f4
+   stacks drawn apart from the take: 0 lines (the count line above says 0 of 60: none to print with both places)
+ tick 31055 on 59f93420:
+   HEAD 59f93420a630b12ed49fa01f6cb5400b835b74f6 changes: 0
+   COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.rows.mjs --take /home/user/stills/firsttick/first.t31055.59f93420.take.json --tier film --format seatStill --out /home/user/stills/firsttick/first.t31055.59f93420.film.png
+   PROBE /home/user/probes/still-file.rows.mjs sha256 1c402dbac9a8c1b85797d8214bd3d9dda38195f24a4bae8c27dfa140b6ed23dd; TAKE /home/user/stills/firsttick/first.t31055.59f93420.take.json 90356 bytes sha256 54a0e7ae1f64662bc97efed152a43e29eb75ea27272c2984a14fc542b8111221
+   START 11:42:54 AM load 4.06 3.69 2.69 2/182 18406 free 3354 MB
+   APART COUNT: 0 of 60 rows drawn over 0.005 mm from the take's place
+   real	3m30.475s
+   END 11:46:25 AM load 4.21 3.95 3.01 1/173 19132 free 3343 MB
+   OUT /home/user/stills/firsttick/first.t31055.59f93420.film.png 6759526 bytes sha256 0196a3104ca65395a6e5e83320a5ff92f0ae7a393a901857a39de487dc349e25
+   stacks drawn apart from the take: 0 lines (the count line above says 0 of 60: none to print with both places)
+ tick 31057 on 59f93420:
+   HEAD 59f93420a630b12ed49fa01f6cb5400b835b74f6 changes: 0
+   COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.rows.mjs --take /home/user/stills/firsttick/first.t31057.59f93420.take.json --tier film --format seatStill --out /home/user/stills/firsttick/first.t31057.59f93420.film.png
+   PROBE /home/user/probes/still-file.rows.mjs sha256 1c402dbac9a8c1b85797d8214bd3d9dda38195f24a4bae8c27dfa140b6ed23dd; TAKE /home/user/stills/firsttick/first.t31057.59f93420.take.json 90687 bytes sha256 50846b4d211907e3d96cfd7adcd4b618fdcd07af6ea60b1f4b37f1fa5ed7a8c0
+   START 11:46:25 AM load 4.21 3.95 3.01 2/182 19251 free 3349 MB
+   APART COUNT: 0 of 60 rows drawn over 0.005 mm from the take's place
+   real	3m27.484s
+   END 11:49:52 AM load 4.02 3.94 3.19 1/172 20003 free 3343 MB
+   OUT /home/user/stills/firsttick/first.t31057.59f93420.film.png 6755545 bytes sha256 f9b018a7c651be4b6000d2b79a81f952ccd721fa4f63d6033736098fb7d7a966
+   stacks drawn apart from the take: 0 lines (the count line above says 0 of 60: none to print with both places)
+
+PX FOR PX: COMMAND python3 /home/user/probes/firstdiff.py
+   tick 31055: ab14c7dc sha256 0196a3104ca65395a6e5e83320a5ff92f0ae7a393a901857a39de487dc349e25 against 59f93420 sha256 0196a3104ca65395a6e5e83320a5ff92f0ae7a393a901857a39de487dc349e25: THE SAME FILE; of 2720 x 1530 px differ at all 0, by more than 8 0, by more than 24 0; no box; greatest difference 0
+   tick 31056: ab14c7dc sha256 6391f49435b19c7ba325592b68c535e560a6ae93f273832e6c38a0bd25390af7 against 59f93420 sha256 f20fa5a6ec234811243fa13a20c71d03e4d87f82d0bd62c61901b177499d69f4: not the same file; of 2720 x 1530 px differ at all 5025, by more than 8 4814, by more than 24 4020; box x 1497 to 1633, y 421 to 509; greatest difference 189
+   tick 31057: ab14c7dc sha256 f9b018a7c651be4b6000d2b79a81f952ccd721fa4f63d6033736098fb7d7a966 against 59f93420 sha256 f9b018a7c651be4b6000d2b79a81f952ccd721fa4f63d6033736098fb7d7a966: THE SAME FILE; of 2720 x 1530 px differ at all 0, by more than 8 0, by more than 24 0; no box; greatest difference 0
+   ab14c7dc, the sheet's cut (1450, 400)-(1770, 720), tick 31055 against 31056: of 102400 px differ at all 46932, by more than 8 21932, by more than 24 13102
+   ab14c7dc, the sheet's cut (1450, 400)-(1770, 720), tick 31056 against 31057: of 102400 px differ at all 4171, by more than 8 3335, by more than 24 2266
+   59f93420, the sheet's cut (1450, 400)-(1770, 720), tick 31055 against 31056: of 102400 px differ at all 46840, by more than 8 21231, by more than 24 12328
+   59f93420, the sheet's cut (1450, 400)-(1770, 720), tick 31056 against 31057: of 102400 px differ at all 5476, by more than 8 5155, by more than 24 4224
+
+THE SHEET (no key here): sheets/table_builder_twentyone commit 5b3bb601fa5943b4e54aea2a2853f5cde6860ba1, sheets/table_builder_twentyone/sheet.far-hand-two-rows.png, 455254 bytes, 1510 x 770 px, sha256 53dbf48fc9864cf1842f70cb4cfbc142a08f8fff696a9b82920341b0d71b607d; composer firstsheet.py (pushed beside; the lots are drawn when it runs and are not in it); each cell the cut (1450, 400)-(1770, 720) of a still above, not scaled. The stills themselves are not pushed.
