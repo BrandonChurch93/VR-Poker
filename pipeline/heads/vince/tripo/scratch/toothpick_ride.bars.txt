@@ -12,7 +12,8 @@ THE NUMBERS ARE THE FACES' OWNER'S (/root/faces_owner_nine, mail of 7:47 AM MT D
     rough  translation [+0.017217, -0.099145, +0.050216]   rideM.jawOpen [+0.000836, -0.051719, -0.024974]
     (his standing values + [-0.003800, +0.005800, -0.004000] on the translation and + [0, -0.005500, 0] on
     rideM.jawOpen; derived by him from rows 585 and 596 and from C6.21 frame 40 of the laugh, jawOpen 0.45, where he
-    measured on pair n litStickOnTeethPx 59 on film and 6 on rough; "change NONE" of the other rideM entries; "use
+    measured on pair n litStickOnTeethPx [TWO NUMBERS STRUCK, film's and rough's: see the note at this file's end];
+    "change NONE" of the other rideM entries; "use
     pair n's film/rough files as written"; OWN_POSE.Vince "stays exact as written".)
 They stay STATED until this trial's print reads, from pair n's two files themselves, the node's standing translation
 and standing rideM.jawOpen and says whether his standing values are the files' (lead's B5078 (2)). If they are not,
@@ -66,3 +67,9 @@ placing the faces' owner and the first mouth's builder are mailed.
 THE BASE: pair n's two files as placed (the faces' owner's word). The trial "rest lips close" changes the film
 file's binary part alone and this trial the list alone: laid on either base the two changes do not meet; which base
 is placed is the lead's ruling.
+
+STRUCK ON THE LEAD'S WORD (B5185 (3), Dec 9; a words-only change, made after this trial was closed by name in B5167 (1)):
+the two numbers the faces' owner gave above for litStickOnTeethPx on pair n at C6.21 frame 40, one for film and one
+for rough, are withdrawn by him by name (STATED by the lead in B5185 (3); STATED by the faces' owner in his mail of
+9:32 AM MT that they are unsubstantiated and that pair n reads 0 and 0 on all four views on 4385871d3). They are
+taken out of the line above. No bar K1 to K6, no number of a bar and no other word of this file is changed.
