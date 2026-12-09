@@ -5359,3 +5359,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Mails: (1694) to the lead HIGH; the back reader HIGH (Z101 after Z100 in his order); the third reader low; the holds' builder low (c0fc7cda: he is to say whether it stands without the fit).
 - Third reader on 4e2fcf66 (STATED): tests/page.b3635-reload film 66.04 s and rough 5.111 s against 5 s (rough read 4.55 s on b8802e5d): both on the list by name, not called MET.
 - Next mail number (1695). Next insert IN76, step names l_t56_*.
+
+### 2:21 PM MT, Dec 9 (clock read 2:21:29 PM): the first table's b9900872 refused under B446; the holds' c0fc7cda off the list
+
+- NAMED by the first table's builder (2:18 PM, under the lead's B5364 (2)): TEST e7f5dc47e7924beb1ebb36baf521b3757c7fcd5a (tests/table.turnshort.test.ts new) and MEND b9900872ba2a90b99eda6d3fe15d7028958f4c46 (src/scenes/table/onmove.ts at line 174), branch agent/blender-table-trial-turn over 26d2d37919df26485372bdfb1c88aa85c82ca2a2. His naming has no tsc and no times of the three. REFUSED under B446, not fetched; told to him and to the lead in (1695). MEASURED: 26d2d379 is an ancestor of Z101 (`git merge-base --is-ancestor`); src/scenes/table/onmove.ts has no change between 26d2d379 and Z101 (`git diff --stat`, 1 file asked, 0 lines). When named again with tsc 0 and the three: two merges, TEST then MEND; the throwman Donnie's row (off the list from Z95) is read on the merge.
+- STATED by the holds' builder (2:18 PM): c0fc7cda is not to be laid and is offered no more; lips.measured.json and holds.measured.json are made again by `npm run men:holds` in the link that lays Donnie's film head. Off my list. He reads the other 67 files of tests/men on his scratch merge fc23c308, one at a time (77 files in the group by his count, not 78).
+- Third reader on 4e2fcf66 (STATED, 2:16 PM): scene.sal.lid-rim and scene.sal.lower-lip-step red, both on the list, same values as on b8802e5d; 3 of 82 files ended.
+- Next mail number (1696).
