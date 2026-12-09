@@ -4917,3 +4917,20 @@ All MEASURED here unless marked.
 - MEASURED on 7f3447244bdb98a1cae88a7e9b06e27b9e05a123, the page's browser group on a build of that commit (`vitest` browser, tests/page., still running), files ended so far 7: tests/page.b3635-reload 4 rows 2 failed (film and rough, both on the list by name); opaquesort 5 of 5; firstframe 9 of 9; b4045-reloadparts 3 of 3; settier 2 of 2; page.test 16 of 16; b3531-worker 3 of 3.
 - Mails sent: (1628) to the lead; the page builder, the third reader, the back reader, the men's builder.
 - The tip stays 0c9c5c51.
+
+### 3:19 AM MT Dec 9 (clock read 3:19:13 AM in its own step)
+
+- LAID, unread: the light's 829f13fcc17128876d131e967cb8a577bf086753 (named by him 3:15 AM; one commit over his 2afd8001; trailer present) as d00fb453a9f847dcab94f33892c210a4dac31f3d, a merge of its own over 7cdb389b; pushed, `agent/whole-game-upper-unread-2` = d00fb453 (ls-remote 3:17:57 AM, MEASURED). 4 files (`git diff --stat`, 4 files): src/world/lights.ts +10 −4, new tests/world.vince.crease-seam.browser.test.ts (2 rows, in the browser list), vite.config.ts 1 line, pipeline/look/film-lab-record.json. No conflict (dry merge tree 2128b5fd = the merge's tree). Marks 48 in 31 files; record 15 named 0 differ; approved 15 OK. His gate STATED on a clean apply over 0c9c5c51 (tsc 0; the three 23 of 23). Laid by B4825 (4) and B4437 (a): my tsc and the three on the merge are its gate, NOT READ yet. Whether the grade is off the eye whites: UNKNOWN until tests/world.vince.eyewhite is read on it.
+- Local commit never pushed, for the read before the mend: 3ef8c0400a69a8d52a29c98f055688bb46d9771d (branch wg-keep-twm-crease): 7cdb389b + his test file and its line in vite.config.ts, without his src/world/lights.ts.
+- B4850 (the lead, 3:05 AM): (1) the page's 240 s build hook allowed as it stands, never raised, its measured time beside it in the gate's line; (3) F1.17 stays out of Vince's pool, the row that expects D2.r04 is right; (4) tests/world.hand.skin.seat's record row; (5) reload rows' first lines to the page's builder (sent 3:07 AM).
+- B4850 (4), MEASURED by git on each link (the record's sha256 for public/models/hands/left-hand.film.glb beside the blob's own): the hands' 8e7404ef laid as f7d79e76 moved the four hands' glb and no record came with it; record aec8fd1c against tree 6a3bfc47 on six links (f7d79e76, e71f625f, ac358fec, 414a51c7, 3dbaf3ea, 4ffc1e8e); my link 219994c59eabc295d94ea2b8410e37142808313a makes it again (6a3bfc47 = 6a3bfc47 there and on the top). A SLIP OF MINE: by B2275 (2) the record and the read of that file were owed on f7d79e76 itself. The row is red by name on those six. The file's rows on the top: not read yet (queued on d00fb453).
+- MEASURED on 7f3447244bdb98a1cae88a7e9b06e27b9e05a123:
+  - `vitest` browser project, tests/page., 14 files, on a build of that commit, 2,631.98 s: 13 files passed, 1 failed; 58 rows passed, 2 failed (tests/page.b3635-reload film line 329 "expected 65.044 to be less than or equal to 5"; rough line 572 "expected 5.007 to be less than or equal to 5"; both on the list by name).
+  - tests/shop.dartsapart.browser (1 file) 6 of 6, 109.13 s.
+  - tests/scene.sal.b2701-iris-lower-arc.browser (1 file) 2 of 2 failed, 84.24 s (off the list by name since 1f68b5ad; owner Sal's head by B4825 (3)).
+  - tests/scene.sal.body-wholestep (1 file) 27 of 27, 404.91 s.
+- STATED by the back reader (3:11 AM): mover of tests/scene.sal.laugh-line-at-start line 78 = 6125c83f (the merge of the sound's 6edb5d32); green on 597ff2d5. STATED by the page builder (3:07 AM) on 44cf6878: reloadparts 4 of 4; b3635-reload 2 passed 1 failed (film 64.39 s; rough 4.77 s).
+- The light's agent name is /root/world_light_m193 (from his mail).
+- Chain: IN50 began 3:18:08 AM on 7cdb389b (tsc exit 0); IN51 waits (the light's link's reads and the made files on d00fb453).
+- Mails: (1629), (1630), (1631) to the lead; the light, the page builder, the readers, the men's builder.
+- The tip stays 0c9c5c51.
