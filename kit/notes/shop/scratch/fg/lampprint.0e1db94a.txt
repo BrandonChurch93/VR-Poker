@@ -1,0 +1,29 @@
+[90mstdout[2m | tests/zz.lampprint.scratch.test.ts[2m > [22m[2mSCRATCH PRINT, NO BAR: the lamp's press and a print's thing[2m > [22m[2mprints
+[22m[39mPRINT at the state of tick 600 (a snap pressed on tick 600): rows ; print things in the room 
+PRINT a print's thing first in the room at tick 602: id made.1, where air, data {"rest":0,"on":"felt","made":"made.1","from":"bought.1"}, owner You; the world's rows then: print_1 tick 600 developedAt 840; flashTick 600
+PRINT at the state of tick 810 (a snap pressed on tick 810): rows print_1@600; print things in the room made.1
+PRINT a print's thing first in the room at tick 812: id made.2, where air, data {"rest":0,"on":"felt","made":"made.2","from":"bought.1"}, owner You; the world's rows then: print_1 tick 600 developedAt 840; print_2 tick 810 developedAt 1050; flashTick 810
+PRINT at the state of tick 1020 (a snap pressed on tick 1020): rows print_1@600 print_2@810; print things in the room made.1 made.2
+PRINT a print's thing first in the room at tick 1022: id made.3, where air, data {"rest":0,"on":"felt","made":"made.3","from":"bought.1"}, owner You; the world's rows then: print_1 tick 600 developedAt 840; print_2 tick 810 developedAt 1050; print_3 tick 1020 developedAt 1260; flashTick 1020
+PRINT at the state of tick 1230 (a snap pressed on tick 1230): rows print_1@600 print_2@810 print_3@1020; print things in the room made.1 made.2 made.3
+PRINT a print's thing first in the room at tick 1232: id made.4, where air, data {"rest":0,"on":"felt","made":"made.4","from":"bought.1"}, owner You; the world's rows then: print_1 tick 600 developedAt 840; print_2 tick 810 developedAt 1050; print_3 tick 1020 developedAt 1260; print_4 tick 1230 developedAt 1470; flashTick 1230
+PRINT at the state of tick 1440 (a snap pressed on tick 1440): rows print_1@600 print_2@810 print_3@1020 print_4@1230; print things in the room made.1 made.2 made.3 made.4
+PRINT a print's thing first in the room at tick 1442: id made.5, where air, data {"rest":0,"on":"felt","made":"made.5","from":"bought.1"}, owner You; the world's rows then: print_1 tick 600 developedAt 840; print_2 tick 810 developedAt 1050; print_3 tick 1020 developedAt 1260; print_4 tick 1230 developedAt 1470; print_5 tick 1440 developedAt 1680; flashTick 1440
+PRINT at the state of tick 1650 (a snap pressed on tick 1650): rows print_1@600 print_2@810 print_3@1020 print_4@1230 print_5@1440; print things in the room made.1 made.2 made.3 made.4 made.5
+PRINT a print's thing first in the room at tick 1652: id made.6, where air, data {"rest":0,"on":"felt","made":"made.6","from":"bought.1"}, owner You; the world's rows then: print_1 tick 600 developedAt 840; print_2 tick 810 developedAt 1050; print_3 tick 1020 developedAt 1260; print_4 tick 1230 developedAt 1470; print_5 tick 1440 developedAt 1680; print_6 tick 1650 developedAt 1890; flashTick 1650
+PRINT at the state of tick 1860 (a snap pressed on tick 1860): rows print_1@600 print_2@810 print_3@1020 print_4@1230 print_5@1440 print_6@1650; print things in the room made.1 made.2 made.3 made.4 made.5 made.6
+PRINT a print's thing first in the room at tick 1862: id made.7, where air, data {"rest":0,"on":"felt","made":"made.7","from":"bought.1"}, owner You; the world's rows then: print_2 tick 810 developedAt 1050; print_3 tick 1020 developedAt 1260; print_4 tick 1230 developedAt 1470; print_5 tick 1440 developedAt 1680; print_6 tick 1650 developedAt 1890; print_7 tick 1860 developedAt 2100; flashTick 1860
+PRINT at the state of tick 2070 (a snap pressed on tick 2070): rows print_2@810 print_3@1020 print_4@1230 print_5@1440 print_6@1650 print_7@1860; print things in the room made.2 made.3 made.4 made.5 made.6 made.7
+PRINT a print's thing first in the room at tick 2072: id made.8, where air, data {"rest":0,"on":"felt","made":"made.8","from":"bought.1"}, owner You; the world's rows then: print_3 tick 1020 developedAt 1260; print_4 tick 1230 developedAt 1470; print_5 tick 1440 developedAt 1680; print_6 tick 1650 developedAt 1890; print_7 tick 1860 developedAt 2100; print_8 tick 2070 developedAt 2310; flashTick 2070
+PRINT the lamp (lamp.chain pressed on tick 300):
+  tick 1: on true level 1.000 pulls 0 changedAt -1
+  tick 301: on false level 0.972 pulls 1 changedAt 300
+  tick 302: on false level 0.944 pulls 1 changedAt 300
+  tick 303: on false level 0.917 pulls 1 changedAt 300
+  tick 304: on false level 0.889 pulls 1 changedAt 300
+  tick 320: on false level 0.444 pulls 1 changedAt 300
+  tick 336: on false level 0.000 pulls 1 changedAt 300
+PRINT at the end, tick 2340: rows print_3@1020 print_4@1230 print_5@1440 print_6@1650 print_7@1860 print_8@2070; print things in the room made.3(table) made.4(table) made.5(table) made.6(table) made.7(table) made.8(table); away made.1 made.2
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Duration [22m 4.15s[2m (transform 2.06s, setup 0ms, import 2.62s, tests 1.32s, environment 0ms)[22m

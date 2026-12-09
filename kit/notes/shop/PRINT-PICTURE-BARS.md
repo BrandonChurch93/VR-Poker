@@ -34,21 +34,30 @@ arithmetic), UNKNOWN.
   its +z (src/scenes/table/kinds.ts line 76), at the middle of the lens of the shop's model.
 - THE FACE: the print's upper side, 88 by 107 mm. THE FIELD: the part of the face that carries the picture.
 - THE TARGET: the small picture the lens's draw is kept in, one to a kept print.
-- THE READING POSE: the print's face square to the eye, its middle 0.35 m from the eye (DEFAULT; the hands hold
-  no pose of their own for reading).
-- THE SNAP'S SAMPLE: the first drawn sample whose tick is T or later, for a print that has no picture yet.
+- THE READING POSE: the print's face square to the eye, its middle 0.35 m from the eye (DEFAULT). The hands' own
+  pose for a thing held up to look (src/hands/poses.ts, `lookPose`, lines 158 to 159) has the wrist at 0.10 0.91
+  0.44, which is 0.553 m from the eye at 0 1.2 0.9 and 22.9 degrees off square (STATED, arithmetic). CORRECTED at
+  12:38 PM MT: the first push of this file said the hands hold no pose of their own for reading; they do.
+- THE SNAP'S SAMPLE: the first drawn sample whose world holds the print's row and whose print has no picture yet.
+  MEASURED (`npx vitest run tests/zz.lampprint.scratch.test.ts`, 1 passed, 4.15 s; the tool is
+  scratch/fg/lampprint.scratch.test.ts): a snap pressed on tick 600 gives a row with tick 600 that is first in the
+  world of tick 601, and the print's thing is first in the room in the world of tick 602. So the snap's sample is
+  T + 1 where every tick is drawn, and T + 1 or T + 2 in a capture of two ticks a frame. CORRECTED at 12:38 PM MT:
+  the first push said T, or one tick later.
 
 ## Bars
 
 P1. WHAT THE PICTURE IS. The target holds one draw of the room through the lens, as the lens and the room stand
-in the world of the snap's sample: the same scene, lights and shadows the eye's draw of that sample has, with the
-camera's own model and nothing else left out. It is drawn once. In live play with every tick drawn, and in a
-capture when T falls on a drawn tick, the snap's sample is the snap's tick; in a capture when T falls between two
-drawn ticks it is one tick later (at most 1 tick: ticks a frame less 1). Measured by a browser row: the row draws
+in the world of the snap's sample: the same scene, lights and shadows the eye's draw of that sample has, with
+nothing left out. The lens's near plane, 0.05 m from the front of the lens glass, is past the camera's own box,
+whose front is 40.05 mm ahead of the glass (MEASURED below), so the camera's own model is never in the draw; a
+finger before the lens is. It is drawn once, 1 or 2 ticks after T as said under Words. Measured by a browser row:
+the row draws
 the snap's frame, then makes its own draw of the same world through a lens it works out for itself from
 `world.things`, into a target of its own, and the two are the same px, 0 differing.
 
-P2. NEVER A PICTURE OF ANOTHER TICK. A print whose snap's sample was not drawn within one frame of T (a still or
+P2. NEVER A PICTURE OF ANOTHER TICK. A print whose row is first met by a drawn sample more than 2 ticks after T
+in a capture, or more than config clock.maxCatchUpTicks (4) ticks after T in live play (a still or
 a frame asked straight at a later frame; a page loaded again with prints kept; a lost drawing context) keeps the
 plain face, as today, and the drawer counts it by name where a row can read it. It does not draw the room of a
 later tick into it. Measured: `still("eyes", f)` at a frame after D with no frame drawn between shows the face
@@ -59,7 +68,8 @@ P3. THE SIZE. The target is 512 by 512 px on both tiers (DEFAULT). From: the fie
 reading pose that is 12.88 degrees; on the headset at config captions.readingPixelsPerDegree 25 it is 322 px; on
 the film seat still (2,720 by 1,530, 70 degrees upright) it is 246.6 px; at 1,360 by 765 it is 123.3 px (STATED,
 arithmetic). 512 is the least power of two over 322. 256 covers the film still and is 0.80 of the headset's px at
-the reading pose. At rest on the felt from the seat the field is 56 px at 1,360 by 765 (from the pile's MEASURED
+the reading pose. At the hands' own look pose (0.553 m) the field is 8.17 degrees: 204 px on the headset, 156 px
+on the film seat still; 256 covers that pose and 512 covers both. At rest on the felt from the seat the field is 56 px at 1,360 by 765 (from the pile's MEASURED
 62.6 px for 88 mm, Mail 187).
 
 P4. THE FIELD ON THE FACE. 79 by 79 mm, 4.5 mm in from the two long edges and from one short edge, 23.5 mm in
@@ -73,9 +83,10 @@ P5. THE LENS'S ANGLE. One square draw, 45 degrees both ways (DEFAULT; a starting
 as one named constant in the shop's files; the kit gives none). Near plane 0.05 m, far plane the eye's own.
 
 P6. COMING UP, BY TICKS. With m = (tick - T) / (D - T), held to 0..1: each px of the field is the plain colour
-times (1 - m) plus the picture times m. It reads the tick alone: no clock of the page, no frame count. Measured:
-at T the face is today's plain face, 0 px differing from a draw with the picture left out; the field's mean
-difference from the plain face does not fall from T to T + 60, T + 120, T + 180, D; from D to D + 60 the field's
+times (1 - m) plus the picture times m. It reads the tick alone: no clock of the page, no frame count. The
+print's thing is first in the room at T + 2, where m is 2 of 240. Measured: the field's mean difference from the
+plain face (a draw of the same sample with the picture left out) does not fall from T + 2 to T + 60, T + 120,
+T + 180, D; from D to D + 60 the field's
 px are the same, 0 differing, in a take where nothing else in view moves or a row that holds the room still.
 
 P7. THE PICTURE DOES NOT CHANGE AFTER THE SNAP. The target's px at D + 600 are the target's px of the snap's
@@ -95,7 +106,9 @@ second draw of the room in that one frame and is said beside it.
 
 P10. THE CAP. At most 6 targets are alive (config shop.printsKept 6; no new number). The 7th snap takes the
 target of the print that is let go, so from the 7th snap on no target is made. One depth buffer of the target's
-size serves all of them. Bytes said before the build from the format read in P13. All are let go when the night's
+size serves all of them. Bytes: 8-bit, 512 by 512 by 4 is 1.05 MB a target, 1.40 MB with its smaller copies for
+a print seen small; six are 8.4 MB and the depth buffer 1.05 MB (STATED, arithmetic), against
+budgets.rough.textureMb 256. All are let go when the night's
 drawer is taken down. Measured: 8 snaps in one night; the count of targets alive after each; 6 after the 6th, the
 7th and the 8th.
 
@@ -113,16 +126,49 @@ That holds for the snap's own frame too: the lens's draw leaves the eye's draw o
 renderer's target, its shadow maps, its headset state and its counts put back), 0 px differing but for the
 print's own px.
 
-## Read before the build, each a print with no build
+## The reads before the build, MEASURED 12:30 to 12:35 PM MT, Dec 9 (no build)
 
-- The lens's draw on both tiers into a half-float target: the share of px with any channel over 1.0. If 0, the
-  target is 8-bit; if not, half-float. Bytes then said for P10: 512 by 512 by 4 is 1.05 MB a target in 8-bit,
-  2.10 MB in half-float, a third more with the smaller copies for a print seen small.
-- Whether a resting print stands in the rough tier's one still shape today (src/shop/roughthing.ts), and the
-  frame's draws with 6 prints at rest today, both tiers.
-- Which preset or script puts the lamp out (the talk's fact `lamp.out` is there; no preset is known to the
-  builder yet).
-- The camera thing's model as scaled into its kind's box: the lens's middle in the thing's own space, in mm.
+`node kit/notes/shop/scratch/fg/lensread.mjs 0e1db94a` (exit 0; night.later, seed 1987, the camera bought and
+shot 7 times, frame 1185, tick 2370; text in scratch/fg/lensread.0e1db94a.txt) and
+`npx vitest run tests/zz.lampprint.scratch.test.ts` (1 passed, 4.15 s; text in scratch/fg/lampprint.0e1db94a.txt).
+
+- WHO DRAWS A PRINT TODAY. Not the shop. A print's thing carries `data` {made, from} and no `bought` (MEASURED:
+  "id made.1 ... data {"rest":0,"on":"felt","made":"made.1","from":"bought.1"}"), so the table's draw draws it
+  as the stand-in of `shop.item.camera` (src/scenes/table/draw.ts lines 332 and 1958; src/shop/things.ts lines
+  65 to 74). On the rough tier the one holder of the shop's with a still-shape flag is the camera's
+  (`shop.prop.camera`, in the one still shape); 6 prints lay in the room. The one still shape is not in the film
+  tier's scene. So the question "is a resting print in the shop's one still shape" has the answer no: it is not
+  the shop's shape at all.
+- WHAT THAT MEANS FOR THE BUILD (DEFAULT): the shop lays the FIELD alone, as one thin shape of its own, on the
+  upper side of the table's plain print, at the print thing's own place and turn; the paper stays the table's.
+  No line of the table's is written. The other way (the shop draws the whole print) needs the table's draw to
+  pass over a print: src/scenes/table/draw.ts, the table's builder's; not asked for.
+- WHICH THING IS WHICH ROW. The world's row of a print (`print_K`, tick, developedAt) names no thing, and the
+  thing (`made.N`) names no row. MEASURED over 8 shots: the rows in their order and the print things in the room
+  in the order of their numbers are the same prints, with the newest row's thing not yet there for one tick and
+  the dropped print's thing gone the tick after its row. DEFAULT: the drawer pairs them from the newest back,
+  from the world alone. A row over 8 shots with a roll of quarters cracked between (the made numbers are shared)
+  is to prove it. Exact, if wanted: the thing's id in the world's row (`ShopPrint` in src/core/world.ts, not the
+  shop's file; not written).
+- THE LENS'S MIDDLE (film tier, the drawn model's lens glass, colour 0x16242c, in the camera thing's own space):
+  x -16.69 to 16.69 mm, y -2.83 to 31.05 mm, z -0.77 to 26.95 mm. The front of the glass, middle: 0.00 14.11
+  26.95 mm. The camera's box is 134 mm deep (src/scenes/table/kinds.ts line 76), its front 67 mm ahead of the
+  thing's middle: 40.05 mm ahead of the glass. On the rough tier the camera's shapes are joined and the glass is
+  not found by its colour; the model is one for both tiers (src/shop/ROUGH-THINGS.md line 52).
+- LIGHT OVER 1.0 BEFORE THE GRADE. A 512 by 512 float draw from the eye's own place and way at 45 degrees:
+  rough 14,976 of 262,144 px with a channel over 1.0 (0.0571), the greatest 35.3, mean Lum 0.1893; film 14,825
+  (0.0566), the greatest 29.3, mean Lum 0.1909. Draws 305 and 594,540 triangles on rough; 530 and 3,800,940 on
+  film. Float and half-float targets can be drawn into on this page. The frame itself is drawn into a target on
+  both tiers on this page.
+- THE FORMAT (DEFAULT): 8-bit. The field is paper: the picture is the paper's own colour and the room lights it
+  as it lights the border; light over 1.0 in the lens's draw is paper white. A half-float target would keep
+  what paper cannot show.
+- NOT MEASURED BY THIS TOOL: the draw through the camera thing's own lens. The tool left out every shape of the
+  game for that draw (204 shapes; it took the game's root for the camera's holder) and drew nothing; the tool's
+  error. The ms it printed (1.6 to 6.7 ms a draw) are not taken as a draw's cost: 3.8 million triangles in 1.6
+  ms on a software drawing card is not believed, and P9's print waits on a read of 1 px after each draw.
+- THE LAMP. The press `lamp.chain` in a night's script (src/scenes/room/room.ts line 44) puts it out: pressed on
+  tick 300, `room.lamp.on` false from tick 301, `level` 0.972 at 301, 0.444 at 320, 0.000 at 336 (36 ticks).
 
 ## Named, not in these bars
 
@@ -142,7 +188,7 @@ print's own px.
 
 ## Order after this push
 
-1. The prints of "Read before the build".
+1. The reads before the build: done, above.
 2. Rows for P1, P2, P6, P7, P8, P10, P11, P13 written and SEEN FAILING on a branch of the builder's own.
 3. The build, in the shop's files alone. If a line of another builder's is needed, it is named with its owner
    and not written.
