@@ -29,6 +29,13 @@ for a in args:
         c = op.copy(); c[:, :a0] = False; c[:, a1 + 1:] = False; dk = c & (lum < 15)
         by = ', '.join(f'{NAMES[i] if i >= 0 else "mix"} {int((dk & (k == i)).sum())}' for i in MOUTH + [-2] if (dk & (k == i)).sum())
         print(f'   corner at the picture\'s {side} (x {a0} to {a1}): {int(c.sum())} px; under Lum 10: {int((c & (lum < 10)).sum())}; under Lum 15: {int(dk.sum())} ({by}); dark share over W squared {dk.sum() / W ** 2:.4f}; its Lum median {np.median(lum[c]):.1f}')
+    # the piece's px OUTSIDE the opening (a part of the mouth drawn where the skin should stand before it), within 150 px of the opening's box
+    near = np.zeros_like(op); near[max(y0 - 150, 0):y1 + 151, max(x0 - 150, 0):x1 + 151] = True
+    for i in MOUTH:
+        o = near & ~op & (k == i)
+        if o.sum():
+            lo_, no = ndi.label(o); big = sorted(((int((lo_ == j).sum()), j) for j in range(1, no + 1)), reverse=True)[:3]
+            print(f"   OUTSIDE the opening, {NAMES[i]}: {int(o.sum())} px in {no} patches; the largest: " + '; '.join(f"{c} px at x {np.nonzero(lo_ == j)[1].min()} to {np.nonzero(lo_ == j)[1].max()}, y {np.nonzero(lo_ == j)[0].min()} to {np.nonzero(lo_ == j)[0].max()}" for c, j in big))
     if paint: cells.append((lab, lit, op, lum, (x0, x1, y0, y1)))
 if paint:
     from PIL import ImageDraw

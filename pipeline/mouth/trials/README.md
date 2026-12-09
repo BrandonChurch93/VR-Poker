@@ -2852,6 +2852,17 @@ room-making never saw it. `gumthrough.py` at that face: VT59 film 34 places (the
 VT61): 21 places (1.20 mm); `vince.VT62.json` (VT59 with that face added to `faces` and nothing else): rough 0 places and 0 tooth points in the flesh (VT59
 rough: 2), film 8 places (the farthest 0.52 mm) and 1 point in the flesh at the recipe's own `laugh`. NOT MET on film; not drawn.
 
+`vince.VT64.json` (B4238, Vince (1)): VT62 with `film.gumByTriangles` and nothing else. The tool's change is `gumByTriangles.patch` (flesh.py's new pass
+`gum_in_by_triangles` and its call in fit_mouth.py; OFF unless a fit names it; the repo's tools are not changed, the fit ran from a copy by `fitvin5.sh` with
+`VTOOL=<copy>`). Why a pass by triangles: on VT62's film no POINT of the gum stood before the skin; 8 places inside its triangles did, over the fold under the
+lower lip, and the room-making counts points only. A tried way that did not hold, dropped: VT63 = VT62 with `tuckSeenOutside` on film: still 8 places, and 27
+tooth points in the flesh at the game's laugh.
+MEASURED, VT64 film (sha256 f0c87ae60bfe..., blob 8cb2671b, 8,460,216 B, piece 4,234 triangles): `gumthrough.py` at the game's laugh 0 places; tooth points in
+the flesh there 0; the pass: 24 faces, 197 places out before, 0 after, the farthest step 4.0 mm. Drawn at 13.3 degrees upright, VT59 film to VT64 film, by
+`vopen.py`: gum's px outside the opening 831 to 0; lining's px outside 231 to 9; px under Lum 10 in the opening 3,181 to 2,615; right corner 1,334 to 872; left
+corner 1,847 to 1,743; lower row 70 px on both. NOT MET by count: 1 point of an upper tooth in the flesh at the recipe's own `laugh` (VT62 and VT64; VT59 0).
+Rough stays VT62's (0 places, 0 points).
+
 ## B4238, Sal's (B): the lower row lifted along the crest's rise over the head pair a60d195ec (folder `b4238/`)
 
 The head pair a60d195ec halves the lip crest's drop in `sal_cigarClench` (B4149), so in the laugh the lower lip's crest stands higher from x +6 to +39 mm (film up

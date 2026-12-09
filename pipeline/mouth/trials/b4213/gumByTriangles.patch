@@ -1,0 +1,94 @@
+--- pipeline/mouth/flesh.py	2026-12-09 00:35:34.568347812 +0000
++++ pipeline/mouth/flesh.py	2026-12-09 00:35:34.588347812 +0000
+@@ -329,6 +329,71 @@
+     return new_shapes
+ 
+ 
++def gum_in_by_triangles(newP, newF, new_part, new_shapes, names, fit, report):
++    """make_room counts the piece's POINTS, and only those that lie between the hollow and the skin. A gum's triangle can
++    stand before a hollow of the skin (the fold under the lower lip) where none of its corners does (Vince, film, the game's
++    laugh: 8 places on the lower gum 0.52 mm before the chin's skin, drawn as 831 px on the chin). This pass takes seven
++    places on each triangle of the gum (_PART 4) in every face of the sweep; a place is out when it lies in the flesh, or when
++    no skin stands before it along +z and the skin lies behind it by under `gumBeforeSkinWithinMm` (3). A triangle with a place
++    out steps whole toward the hollow's middle, half a millimetre a try and `gumTries` (8) tries at most; the step goes into
++    the face's leading shape (at rest into the place). The skin and the teeth are not moved.
++    OFF unless a fit sets `gumByTriangles`."""
++    soft_all = newF[np.isin(new_part[newF[:, 0]], (0, 5))]
++    skin = newF[new_part[newF[:, 0]] == 0]
++    T = newF[(new_part[newF] == 4).all(1)]
++    BW = np.array([[1, 1, 1], [1, 1, 0], [1, 0, 1], [0, 1, 1], [4, 1, 1], [1, 4, 1], [1, 1, 4]], float); BW /= BW.sum(1)[:, None]
++    within = float(fit.get("gumBeforeSkinWithinMm", 3.0)) * 0.001; tries = int(fit.get("gumTries", 8))
++    def places_out(P):
++        Q = (BW[None, :, :, None] * P[T][:, None, :, :]).sum(2).reshape(-1, 3)
++        Pq = np.concatenate([P, Q]); idx = np.arange(len(P), len(Pq))
++        out = flesh_mask(Pq, soft_all, Pq[idx])
++        a, b, c = P[skin[:, 0]], P[skin[:, 1]], P[skin[:, 2]]
++        area = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (c[:, 0] - a[:, 0]) * (b[:, 1] - a[:, 1]); ok = np.abs(area) > 1e-14
++        lo, hi = Q.min(0) - 0.002, Q.max(0) + 0.002                      # only the skin near the gum is gone through
++        near = ok & (np.maximum.reduce([a[:, 0], b[:, 0], c[:, 0]]) > lo[0]) & (np.minimum.reduce([a[:, 0], b[:, 0], c[:, 0]]) < hi[0]) \
++                  & (np.maximum.reduce([a[:, 1], b[:, 1], c[:, 1]]) > lo[1]) & (np.minimum.reduce([a[:, 1], b[:, 1], c[:, 1]]) < hi[1])
++        a, b, c, area = a[near], b[near], c[near], area[near]
++        for j, p in enumerate(Q):
++            if out[j]:
++                continue
++            w0 = ((b[:, 0] - p[0]) * (c[:, 1] - p[1]) - (c[:, 0] - p[0]) * (b[:, 1] - p[1])) / area
++            w1 = ((c[:, 0] - p[0]) * (a[:, 1] - p[1]) - (a[:, 0] - p[0]) * (c[:, 1] - p[1])) / area; w2 = 1 - w0 - w1
++            m = (w0 >= 0) & (w1 >= 0) & (w2 >= 0)
++            if m.any():
++                z = w0[m] * a[m, 2] + w1[m] * b[m, 2] + w2[m] * c[m, 2]
++                out[j] = (not (z > p[2]).any()) and bool(((z < p[2]) & (z > p[2] - within)).any())
++        return out.reshape(len(T), len(BW)).any(1), int(out.sum())
++    made = {}
++    for nm, f in sweep_faces(names, fit).items():
++        ws = [(names.index(k), w) for k, w in f.items() if k in names and w > 0]
++        if nm != "rest" and not ws:
++            continue
++        lead, lead_w = max(ws, key=lambda iw: iw[1] * float(np.abs(new_shapes[iw[0]]).max())) if ws else (None, 1.0)
++        first = None; left = 0; total = np.zeros((len(newP), 3))
++        for _try in range(tries + 1):
++            P = newP.copy()
++            for i, w in ws:
++                P = P + w * new_shapes[i]
++            tri_out, left = places_out(P)
++            if first is None:
++                first = left
++            if not left or _try == tries:
++                break
++            rows = np.unique(T[tri_out])
++            d = P[new_part == 5].mean(0) - P[rows]; dist = np.linalg.norm(d, axis=1, keepdims=True)
++            move = np.zeros((len(newP), 3)); move[rows] = d / np.maximum(dist, 1e-9) * np.minimum(0.0005, 0.5 * dist)
++            total += move
++            if lead is None:
++                newP += move
++            else:
++                new_shapes[lead] = new_shapes[lead] + move / lead_w
++        if first:
++            made[nm] = {"into": "the piece's place at rest" if lead is None else names[lead], "placesOutBefore": first, "placesOutAfter": left,
++                        "points": int((np.abs(total).max(1) > 0).sum()), "farthestMm": round(float(np.linalg.norm(total, axis=1).max()) * 1000, 2)}
++    report["gumKeptBehindTheSkinByItsTriangles"] = made
++    return new_shapes
++
++
+ def tuck_seen_outside(newP, newF, new_part, new_shapes, names, fit, report, n_loop):
+     """Where a head's skin crumples at a mouth corner, a triangle of the hollow hung on the lip loop can show past the
+     lips' outline. This pass draws every face of the sweep from the four proof views (the reader of look.py, the mouth's
+--- pipeline/mouth/fit_mouth.py	2026-12-09 00:35:34.572347812 +0000
++++ pipeline/mouth/fit_mouth.py	2026-12-09 00:35:52.916347812 +0000
+@@ -18,7 +18,7 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, HERE)
+ import glbio  # noqa: E402
+-from flesh import odd_along, make_room, keep_in_head, tuck_seen_outside  # noqa: E402
++from flesh import odd_along, make_room, keep_in_head, tuck_seen_outside, gum_in_by_triangles  # noqa: E402
+ import flesh as _flesh  # noqa: E402
+ 
+ MOUTH_PARTS = (1, 2, 3, 4, 5)
+@@ -931,6 +931,8 @@
+         new_shapes = keep_in_head(newP, newF, new_part, new_shapes, names, fit, report, L)
+     if fit.get("makeRoom", True):
+         new_shapes = make_room(newP, newF, new_part, new_shapes, names, fit, report)
++    if fit.get("gumByTriangles", False):
++        new_shapes = gum_in_by_triangles(newP, newF, new_part, new_shapes, names, fit, report)
+     if fit.get("tuckSeenOutside", False):
+         new_shapes = tuck_seen_outside(newP, newF, new_part, new_shapes, names, fit, report, L)
+     if rk:
