@@ -1,0 +1,108 @@
+// PROBE, never committed (taken out again): the first builder's four reads of 3:04:02 AM on the piles' trial, by the
+// second builder's own road. A played night (night.first, seed ZZ_SEED, the player played by the game) to its third
+// pot pushed. THE POT'S STACKS here, by where they lie and not by their mark alone: every stack at rest on the table
+// (in no hand, on no way) that is in no man's pile and whose middle is inside the line (layout.ts, LINE.radius).
+// Beside it the count by the mark (data.spot === "pot") is printed, so a difference of the two is seen.
+// In one another: two stacks whose heights overlap and whose outlines overlap by 0.001 mm or more along every
+// axis of either outline (separating axes; no area is clipped). Over the cap: a stack whose top is higher than
+// POT_PILE_CAP stacks, read from where it lies (the laying's own counter is printed beside). On the felt or on a
+// stack of the pot under it: its underside on the felt, or on the top of a stack at rest under its outline.
+import { describe, expect, it } from "vitest";
+import type { Thing } from "../src/core/world";
+import { startNight } from "../src/capture/worldtake";
+import { footprintOf, kindOf } from "../src/scenes/table";
+import { LINE, TABLE } from "../src/scenes/table/layout";
+import { POT_PILE_CAP } from "../src/scenes/table/money";
+
+type Poly = readonly (readonly [number, number])[];
+const overlap = (a: Poly, b: Poly): number => {
+  let least = Infinity;
+  for (const poly of [a, b]) for (let i = 0; i < poly.length; i++) {
+    const p = poly[i], q = poly[(i + 1) % poly.length];
+    const nx = -(q[1] - p[1]), nz = q[0] - p[0], len = Math.hypot(nx, nz);
+    if (len === 0) continue;
+    let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+    for (const v of a) { const d = (v[0] * nx + v[1] * nz) / len; a0 = Math.min(a0, d); a1 = Math.max(a1, d); }
+    for (const v of b) { const d = (v[0] * nx + v[1] * nz) / len; b0 = Math.min(b0, d); b1 = Math.max(b1, d); }
+    const over = Math.min(a1, b1) - Math.max(a0, b0);
+    if (over <= 0) return 0;
+    least = Math.min(least, over);
+  }
+  return least;
+};
+
+describe("zz pot reads", () => {
+  it("reads the night", () => {
+    const SEED = Number(process.env.ZZ_SEED ?? 2);
+    const TALL = kindOf("stack").size[1];
+    const n = startNight({ preset: "night.first", seed: SEED, autoplay: true });
+    let pots = 0, ticks = 0, reads = 0;
+    const potTicks: number[] = [];
+    let was = "";
+    let mostPairs = 0, mostPairsAt = 0, deepest = 0, highest = 0, highestAt = "", mostOver = 0, mostOverAt = 0, mostStacks = 0, mostByMark = 0;
+    let notHeldInside = 0, notHeldOutside = 0, insideMost = 0, offLevel = 0, markOnly = 0, lieOnly = 0, made = 0, leastHold = Infinity, leastHoldAt = "";
+    const notHeldSaid: string[] = [];
+    const seen = new Set<string>();
+    const spots = new Set<string>();
+    while (pots < 3 && ticks < 30000) {
+      n.engine.step(1);
+      ticks++;
+      for (const e of n.engine.world.game.happenings) if (e.kind === "pot_pushed") { pots++; potTicks.push(ticks); }
+      const world = n.engine.world as unknown as { things: { list: Thing[]; made: Record<string, number> } };
+      made = Math.max(made, Number(world.things.made["pot.overcap"] ?? 0));
+      const rest = world.things.list.filter((t) => Boolean(t) && t.kind === "stack" && t.where === "table" && t.heldBy === null && t.data?.path !== true && t.data?.spot !== "pile");
+      const pot = rest.filter((t) => Math.hypot(t.p[0], t.p[2]) <= LINE.radius);
+      const byMark = rest.filter((t) => t.data?.spot === "pot");
+      const sig = rest.map((t) => `${t.id}:${t.p.join(",")}:${t.q[1]},${t.q[3]}:${String(t.data?.spot)}`).join("|");
+      if (sig === was) continue;
+      was = sig;
+      reads++;
+      for (const t of rest) spots.add(`${String(t.data?.spot)}${Math.hypot(t.p[0], t.p[2]) <= LINE.radius ? "" : " outside"}`);
+      markOnly = Math.max(markOnly, byMark.filter((t) => !pot.includes(t)).length);
+      lieOnly = Math.max(lieOnly, pot.filter((t) => !byMark.includes(t)).length);
+      mostStacks = Math.max(mostStacks, pot.length);
+      mostByMark = Math.max(mostByMark, byMark.length);
+      // The wider of the two lists is read, so that neither road's stacks are left out.
+      const all = [...new Set([...pot, ...byMark])];
+      const fp = all.map((t) => footprintOf(t) as Poly);
+      let pairs = 0, over = 0;
+      for (let i = 0; i < all.length; i++) {
+        const a = all[i];
+        const under = a.p[1] - TALL / 2 - TABLE.feltY, top = under + TALL;
+        if (top > highest + 1e-9) { highest = top; highestAt = `${a.id}, tick ${ticks}`; }
+        if (top > POT_PILE_CAP * TALL + 1e-6) over++;
+        if (Math.abs(under / TALL - Math.round(under / TALL)) * TALL > 1e-6) offLevel++;
+        for (let j = i + 1; j < all.length; j++) {
+          if (TALL - Math.abs(a.p[1] - all[j].p[1]) <= 1e-6) continue;
+          const d = overlap(fp[i], fp[j]);
+          if (d >= 1e-6) { pairs++; deepest = Math.max(deepest, d); }
+        }
+        const inside = fp[i].every((c) => Math.hypot(c[0], c[1]) <= LINE.radius + 1e-9);
+        let held = Math.abs(under) <= 1e-6;
+        if (!held) for (let j = 0; j < all.length; j++) {
+          if (j === i) continue;
+          const b = all[j];
+          if (Math.abs(b.p[1] + TALL / 2 - TABLE.feltY - under) > 1e-6) continue;
+          const d = overlap(fp[i], fp[j]);
+          if (d >= 1e-6) { held = true; if (d < leastHold) { leastHold = d; leastHoldAt = `${a.id} on ${b.id}, tick ${ticks}`; } }
+        }
+        const key = `${a.id}:${a.p.join(",")}`;
+        if (!held && !seen.has(key)) {
+          seen.add(key);
+          if (inside) notHeldInside++; else notHeldOutside++;
+          if (notHeldSaid.length < 6) notHeldSaid.push(`${a.id} at (${(a.p[0] * 1000).toFixed(1)}, ${(a.p[2] * 1000).toFixed(1)}) mm, underside ${(under * 1000).toFixed(2)} mm, tick ${ticks}, ${inside ? "inside" : "not wholly inside"} the line`);
+        }
+      }
+      insideMost = Math.max(insideMost, all.filter((_, i) => fp[i].every((c) => Math.hypot(c[0], c[1]) <= LINE.radius + 1e-9)).length);
+      if (pairs > mostPairs) { mostPairs = pairs; mostPairsAt = ticks; }
+      if (over > mostOver) { mostOver = over; mostOverAt = ticks; }
+    }
+    expect(pots).toBe(3);
+    console.log(`ZZR night.first, seed ${SEED}, the player played by the game, ${ticks} ticks to the third pot pushed (pots pushed at ${potTicks.join(", ")}); ${reads} ticks on which the stacks at rest in no pile changed.`);
+    console.log(`ZZR seed ${SEED} THE POT'S STACKS AT REST: the most at once by where they lie (middle inside the line of ${(LINE.radius * 1000).toFixed(0)} mm) ${mostStacks}; by the mark (data.spot "pot") ${mostByMark}; by the mark but not inside the line, the most at once ${markOnly}; inside the line without the mark, the most at once ${lieOnly}; marks seen on stacks at rest in no pile: ${[...spots].sort().join(", ")}; wholly inside the line (every corner), the most at once ${insideMost}.`);
+    console.log(`ZZR seed ${SEED} (1) PAIRS IN ONE ANOTHER, the most at once: ${mostPairs}${mostPairs ? ` (tick ${mostPairsAt}; the deepest ${(deepest * 1000).toFixed(3)} mm)` : ""}.`);
+    console.log(`ZZR seed ${SEED} (2) THE HIGHEST TOP: ${(highest * 1000).toFixed(2)} mm over the felt (${highestAt}); a stack is ${(TALL * 1000).toFixed(2)} mm tall, so ${(highest / TALL).toFixed(2)} stacks.`);
+    console.log(`ZZR seed ${SEED} (3) OVER THE CAP (a top higher than ${POT_PILE_CAP} stacks, ${(POT_PILE_CAP * TALL * 1000).toFixed(2)} mm), the most at once by where they lie: ${mostOver}${mostOver ? ` (tick ${mostOverAt})` : ""}; the laying's own counter things.made["pot.overcap"]: ${made}.`);
+    console.log(`ZZR seed ${SEED} (4) NOT ON THE FELT AND ON NO STACK OF THE POT UNDER IT (each stack and place counted once): wholly inside the line ${notHeldInside}; not wholly inside ${notHeldOutside}${notHeldSaid.length ? `: ${notHeldSaid.join("; ")}` : ""}; undersides that are no whole number of stacks over the felt (stack-reads) ${offLevel}; the least overlap of a stack with the one that holds it ${Number.isFinite(leastHold) ? `${(leastHold * 1000).toFixed(2)} mm (${leastHoldAt})` : "none lay on another"}.`);
+  }, 900_000);
+});

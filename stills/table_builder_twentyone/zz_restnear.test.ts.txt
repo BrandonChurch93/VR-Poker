@@ -1,0 +1,28 @@
+// PROBE, never committed: around tick ZZ_TICK of the played night (night.first, seed ZZ_SEED, autoplay), the ticks at
+// which the stacks in no man's pile are at rest: none on a way, none in a hand, none in the air, and none moved, came
+// or went on that tick.
+import { describe, it } from "vitest";
+import type { Thing } from "../src/core/world";
+import { startNight } from "../src/capture/worldtake";
+describe("zz rest near", () => {
+  it("reads", () => {
+    const TICK = Number(process.env.ZZ_TICK), SEED = Number(process.env.ZZ_SEED), W = 400;
+    const n = startNight({ preset: "night.first", seed: SEED, autoplay: true });
+    let was = "";
+    const rows: string[] = [];
+    let run = "", from = 0;
+    for (let tick = 1; tick <= TICK + W; tick++) {
+      n.engine.step(1);
+      if (tick < TICK - W - 1) continue;
+      const loose = (n.engine.world as unknown as { things: { list: Thing[] } }).things.list.filter((t) => t && t.kind === "stack" && t.data?.spot !== "pile");
+      const sig = loose.map((t) => `${t.id}:${t.where}:${String(t.heldBy)}:${t.p.map((v) => v.toFixed(6)).join(",")}`).join("|");
+      const busy = loose.filter((t) => t.data?.path === true || t.heldBy !== null || t.where !== "table");
+      const state = busy.length ? `NOT AT REST (${busy.length} on a way, in a hand or in the air: ${busy.slice(0, 3).map((t) => t.id).join(", ")})` : sig !== was ? `a stack moved, came or went` : `AT REST, ${loose.length} stacks in no pile`;
+      was = sig;
+      if (tick < TICK - W) continue;
+      if (state !== run) { if (run) rows.push(`${from}..${tick - 1}: ${run}`); run = state; from = tick; }
+    }
+    rows.push(`${from}..${TICK + W}: ${run}`);
+    console.log(`ZZN seed ${SEED}, ticks ${TICK - W}..${TICK + W} about ${TICK}:\n` + rows.map((r) => `ZZN   ${r}`).join("\n"));
+  }, 300000);
+});

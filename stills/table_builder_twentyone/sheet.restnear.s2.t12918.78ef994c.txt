@@ -1,0 +1,28 @@
+HEAD 78ef994cd95b2b3f28809e3a0307001f78c39417 changes 0 (the probe tests/zz_restnear.test.ts untracked beside)
+COMMAND ZZ_SEED=2 ZZ_TICK=12918 NO_COLOR=1 npx vitest run --project unit tests/zz_restnear.test.ts
+START 4:17:40 AM
+ZZN seed 2, ticks 12518..13318 about 12918:
+ZZN   12518..12518: a stack moved, came or went
+ZZN   12519..12683: AT REST, 14 stacks in no pile
+ZZN   12684..12713: NOT AT REST (2 on a way, in a hand or in the air: stack.You.8, stack.You.11)
+ZZN   12714..12716: NOT AT REST (1 on a way, in a hand or in the air: stack.You.8)
+ZZN   12717..12717: a stack moved, came or went
+ZZN   12718..12885: AT REST, 16 stacks in no pile
+ZZN   12886..12916: NOT AT REST (2 on a way, in a hand or in the air: stack.Vince.8, stack.Vince.11)
+ZZN   12917..12919: NOT AT REST (1 on a way, in a hand or in the air: stack.Vince.8)
+ZZN   12920..12920: a stack moved, came or went
+ZZN   12921..13032: AT REST, 18 stacks in no pile
+ZZN   13033..13063: NOT AT REST (4 on a way, in a hand or in the air: stack.You.14, stack.Sal.10, stack.Sal.12)
+ZZN   13064..13066: NOT AT REST (3 on a way, in a hand or in the air: stack.Sal.10, stack.Sal.12, stack.Sal.13)
+ZZN   13067..13069: NOT AT REST (2 on a way, in a hand or in the air: stack.Sal.10, stack.Sal.13)
+ZZN   13070..13072: NOT AT REST (1 on a way, in a hand or in the air: stack.Sal.10)
+ZZN   13073..13073: a stack moved, came or went
+ZZN   13074..13177: AT REST, 22 stacks in no pile
+ZZN   13178..13208: NOT AT REST (4 on a way, in a hand or in the air: stack.Donnie.4, stack.Donnie.6, stack.Donnie.7)
+ZZN   13209..13211: NOT AT REST (3 on a way, in a hand or in the air: stack.Donnie.4, stack.Donnie.6, stack.Donnie.7)
+ZZN   13212..13214: NOT AT REST (2 on a way, in a hand or in the air: stack.Donnie.4, stack.Donnie.7)
+ZZN   13215..13217: NOT AT REST (1 on a way, in a hand or in the air: stack.Donnie.4)
+ZZN   13218..13218: a stack moved, came or went
+ZZN   13219..13318: AT REST, 26 stacks in no pile
+      Tests  1 passed (1)
+END 4:17:48 AM

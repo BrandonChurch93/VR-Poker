@@ -1,0 +1,19 @@
+HEAD 78ef994cd95b2b3f28809e3a0307001f78c39417 changes 0 (the probe tests/zz_restnear.test.ts untracked beside)
+COMMAND ZZ_SEED=1987 ZZ_TICK=5165 NO_COLOR=1 npx vitest run --project unit tests/zz_restnear.test.ts
+START 4:17:48 AM
+ZZN seed 1987, ticks 4765..5565 about 5165:
+ZZN   4765..4808: AT REST, 4 stacks in no pile
+ZZN   4809..4838: NOT AT REST (1 on a way, in a hand or in the air: stack.You.12)
+ZZN   4839..4839: a stack moved, came or went
+ZZN   4840..5003: AT REST, 5 stacks in no pile
+ZZN   5004..5034: NOT AT REST (1 on a way, in a hand or in the air: stack.Vince.12)
+ZZN   5035..5035: a stack moved, came or went
+ZZN   5036..5149: AT REST, 6 stacks in no pile
+ZZN   5150..5180: NOT AT REST (1 on a way, in a hand or in the air: stack.Sal.12)
+ZZN   5181..5181: a stack moved, came or went
+ZZN   5182..5339: AT REST, 7 stacks in no pile
+ZZN   5340..5370: NOT AT REST (1 on a way, in a hand or in the air: stack.Donnie.12)
+ZZN   5371..5371: a stack moved, came or went
+ZZN   5372..5565: AT REST, 8 stacks in no pile
+      Tests  1 passed (1)
+END 4:17:54 AM
