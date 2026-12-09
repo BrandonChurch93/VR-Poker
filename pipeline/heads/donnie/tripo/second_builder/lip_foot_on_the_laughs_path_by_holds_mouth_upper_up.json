@@ -1,0 +1,303 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lip_foot_on_the_laughs_path.py",
+ "toolSha256": "b992c60e2791fe2a46034568d6c18f5c55d07def88029d1a9c5d57f686c02b68",
+ "says": "B4245, B4217: the upper lip's foot at face x 0 along the laugh's path (hold + p x pulse as src/faces/live.ts on 01cede1a lays it) for mouthUpperUp at the hold of 0 (as it stands), 0.5 and 0.75, the peak's 0.25 kept; the pair as it stands (film ecafd11e, rough 0ede6f9a), the files before the join's fit",
+ "hold": {
+  "mouthSmileLeft": 0.75,
+  "mouthSmileRight": 0.75,
+  "cheekSquintLeft": 0.5,
+  "cheekSquintRight": 0.5,
+  "mouthLowerDownLeft": 0.4,
+  "mouthLowerDownRight": 0.4
+ },
+ "pulse": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 0.25,
+  "mouthSmileRight": 0.25,
+  "cheekSquintLeft": 0.25,
+  "cheekSquintRight": 0.25,
+  "mouthLowerDownLeft": 0.6,
+  "mouthLowerDownRight": 0.6
+ },
+ "peaksMouthUpperUp": 0.25,
+ "p": [
+  0,
+  0.25,
+  0.5,
+  0.75,
+  1
+ ],
+ "faceXMm": 0,
+ "checkout": {
+  "commit": "c8e724feb00717c35619fdbdb0cbe100b61a4d2e",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "heads": {
+  "film": {
+   "file": "donnie-head.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "bytes": 9909776,
+   "tier": "film",
+   "cornerPoints": [
+    2111,
+    2342
+   ],
+   "points": 15756,
+   "byHoldsMouthUpperUp": {
+    "0": {
+     "pulsesMouthUpperUp": 0.25,
+     "steps": [
+      {
+       "p": 0,
+       "mouthUpperUp": 0.0,
+       "point": 9283,
+       "footYMm": -83.53,
+       "mmUnderTheCornerLine": 5.67
+      },
+      {
+       "p": 0.25,
+       "mouthUpperUp": 0.0625,
+       "point": 9283,
+       "footYMm": -82.64,
+       "mmUnderTheCornerLine": 3.93
+      },
+      {
+       "p": 0.5,
+       "mouthUpperUp": 0.125,
+       "point": 9290,
+       "footYMm": -81.84,
+       "mmUnderTheCornerLine": 2.3
+      },
+      {
+       "p": 0.75,
+       "mouthUpperUp": 0.1875,
+       "point": 3943,
+       "footYMm": -81.4,
+       "mmUnderTheCornerLine": 1.03
+      },
+      {
+       "p": 1,
+       "mouthUpperUp": 0.25,
+       "point": 3943,
+       "footYMm": -81.31,
+       "mmUnderTheCornerLine": 0.1
+      }
+     ]
+    },
+    "0.5": {
+     "pulsesMouthUpperUp": -0.25,
+     "steps": [
+      {
+       "p": 0,
+       "mouthUpperUp": 0.5,
+       "point": 9290,
+       "footYMm": -76.52,
+       "mmUnderTheCornerLine": 2.43
+      },
+      {
+       "p": 0.25,
+       "mouthUpperUp": 0.4375,
+       "point": 9290,
+       "footYMm": -77.46,
+       "mmUnderTheCornerLine": 1.59
+      },
+      {
+       "p": 0.5,
+       "mouthUpperUp": 0.375,
+       "point": 9290,
+       "footYMm": -78.4,
+       "mmUnderTheCornerLine": 0.75
+      },
+      {
+       "p": 0.75,
+       "mouthUpperUp": 0.3125,
+       "point": 9290,
+       "footYMm": -79.34,
+       "mmUnderTheCornerLine": -0.09
+      },
+      {
+       "p": 1,
+       "mouthUpperUp": 0.25,
+       "point": 3943,
+       "footYMm": -81.31,
+       "mmUnderTheCornerLine": 0.1
+      }
+     ]
+    },
+    "0.75": {
+     "pulsesMouthUpperUp": -0.5,
+     "steps": [
+      {
+       "p": 0,
+       "mouthUpperUp": 0.75,
+       "point": 9360,
+       "footYMm": -73.28,
+       "mmUnderTheCornerLine": 1.08
+      },
+      {
+       "p": 0.25,
+       "mouthUpperUp": 0.625,
+       "point": 9360,
+       "footYMm": -75.03,
+       "mmUnderTheCornerLine": 0.57
+      },
+      {
+       "p": 0.5,
+       "mouthUpperUp": 0.5,
+       "point": 9360,
+       "footYMm": -76.77,
+       "mmUnderTheCornerLine": 0.07
+      },
+      {
+       "p": 0.75,
+       "mouthUpperUp": 0.375,
+       "point": 9360,
+       "footYMm": -78.52,
+       "mmUnderTheCornerLine": -0.44
+      },
+      {
+       "p": 1,
+       "mouthUpperUp": 0.25,
+       "point": 3943,
+       "footYMm": -81.31,
+       "mmUnderTheCornerLine": 0.1
+      }
+     ]
+    }
+   }
+  },
+  "rough": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "bytes": 3550244,
+   "tier": "rough",
+   "cornerPoints": [
+    524,
+    475
+   ],
+   "points": 6677,
+   "byHoldsMouthUpperUp": {
+    "0": {
+     "pulsesMouthUpperUp": 0.25,
+     "steps": [
+      {
+       "p": 0,
+       "mouthUpperUp": 0.0,
+       "point": 979,
+       "footYMm": -83.53,
+       "mmUnderTheCornerLine": 5.57
+      },
+      {
+       "p": 0.25,
+       "mouthUpperUp": 0.0625,
+       "point": 979,
+       "footYMm": -82.71,
+       "mmUnderTheCornerLine": 3.81
+      },
+      {
+       "p": 0.5,
+       "mouthUpperUp": 0.125,
+       "point": 979,
+       "footYMm": -81.89,
+       "mmUnderTheCornerLine": 2.05
+      },
+      {
+       "p": 0.75,
+       "mouthUpperUp": 0.1875,
+       "point": 979,
+       "footYMm": -81.07,
+       "mmUnderTheCornerLine": 0.29
+      },
+      {
+       "p": 1,
+       "mouthUpperUp": 0.25,
+       "point": 979,
+       "footYMm": -80.25,
+       "mmUnderTheCornerLine": -1.47
+      }
+     ]
+    },
+    "0.5": {
+     "pulsesMouthUpperUp": -0.25,
+     "steps": [
+      {
+       "p": 0,
+       "mouthUpperUp": 0.5,
+       "point": 979,
+       "footYMm": -76.2,
+       "mmUnderTheCornerLine": 1.59
+      },
+      {
+       "p": 0.25,
+       "mouthUpperUp": 0.4375,
+       "point": 979,
+       "footYMm": -77.21,
+       "mmUnderTheCornerLine": 0.82
+      },
+      {
+       "p": 0.5,
+       "mouthUpperUp": 0.375,
+       "point": 979,
+       "footYMm": -78.23,
+       "mmUnderTheCornerLine": 0.06
+      },
+      {
+       "p": 0.75,
+       "mouthUpperUp": 0.3125,
+       "point": 979,
+       "footYMm": -79.24,
+       "mmUnderTheCornerLine": -0.71
+      },
+      {
+       "p": 1,
+       "mouthUpperUp": 0.25,
+       "point": 979,
+       "footYMm": -80.25,
+       "mmUnderTheCornerLine": -1.47
+      }
+     ]
+    },
+    "0.75": {
+     "pulsesMouthUpperUp": -0.5,
+     "steps": [
+      {
+       "p": 0,
+       "mouthUpperUp": 0.75,
+       "point": 979,
+       "footYMm": -72.54,
+       "mmUnderTheCornerLine": -0.4
+      },
+      {
+       "p": 0.25,
+       "mouthUpperUp": 0.625,
+       "point": 979,
+       "footYMm": -74.46,
+       "mmUnderTheCornerLine": -0.67
+      },
+      {
+       "p": 0.5,
+       "mouthUpperUp": 0.5,
+       "point": 979,
+       "footYMm": -76.39,
+       "mmUnderTheCornerLine": -0.94
+      },
+      {
+       "p": 0.75,
+       "mouthUpperUp": 0.375,
+       "point": 979,
+       "footYMm": -78.32,
+       "mmUnderTheCornerLine": -1.21
+      },
+      {
+       "p": 1,
+       "mouthUpperUp": 0.25,
+       "point": 979,
+       "footYMm": -80.25,
+       "mmUnderTheCornerLine": -1.47
+      }
+     ]
+    }
+   }
+  }
+ }
+}
