@@ -529,7 +529,7 @@ const edgesFor = (list: readonly Thing[], self: Thing, x: number, z: number, r: 
     for (let i = 0; i < list.length; i++) {
       const g = list[i];
       if (!g || g === self || g.heldBy !== null || (g.where !== "table" && g.where !== "floor") || !Array.isArray(g.p)) continue;
-      if (g.data?.path || !hasKind(g.kind) || isFlat(g)) continue;
+      if ((g.data?.path && typeof g.data.takeSince !== "number") || !hasKind(g.kind) || isFlat(g)) continue;
       edgeList.push(g);
     }
     edgeRead = true;
@@ -1465,7 +1465,7 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
       const gx = x - g.p[0];
       const gz = z - g.p[2];
       if (gx > EDGE_FAR_M || gx < -EDGE_FAR_M || gz > EDGE_FAR_M || gz < -EDGE_FAR_M) continue;
-      if (g.data?.path || !hasKind(g.kind) || isFlat(g)) continue;
+      if ((g.data?.path && typeof g.data.takeSince !== "number") || !hasKind(g.kind) || isFlat(g)) continue;
       const gTop = g.p[1] + halfOf(g);
       if (under < gTop - SIM.eps || low >= gTop || gTop <= stop || !(steep || (stood === g.id && under <= gTop + EDGE_ON_M))) continue;
       const d = hyp2(gx, gz);
