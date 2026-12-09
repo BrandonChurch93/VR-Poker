@@ -39,6 +39,25 @@
 //   RED AGAIN with the changed file, 3:46:05 to 3:50:55 AM MT, the same tree, the folder built from f78e5764
 //     (no change in src in it), the film row alone: RED, 650, 641, 641 calls for 50, 41, 41 loads, the most
 //     for one load 16; 6,626,308 B, then 1,003,296 B a frame; 4,654 to 4,656 draw calls a frame.
+//   B5022 (1), Dec 9, 2026: this file built only when dist/packs/manifest.json was missing and so read
+//     whatever folder lay in dist (the joiner's read of 5:40 to 5:46 AM MT fell on a folder built at 3:25 AM
+//     from 7cdb389b, before the change in src, and is void: STATED by the joiner). It now asks
+//     tools/lib/diststamp.mjs (distForThisTree) as the other eight page files that build do. No assertion
+//     of the row is changed.
+//     BEFORE, 6:40:05 to 6:46:32 AM MT, c9b42fb5 with the file as it was, dist built from 3608ae26: no
+//       build, nothing printed of the folder; it read the other tree's folder: 2 of 2 passed, 385.81 s
+//       (film 14, 5, 5 calls for 14, 5, 5 loads, the most for one load 1; rough 15, 13, 13 for 15, 13, 13).
+//     AFTER, 6:47:30 to 6:54:01 AM MT, c9b42fb5 with this change not yet committed, the same folder in
+//       dist: it built anew ("Stamp: dist.stamp.json, commit c9b42fb5e851, uncommitted changes
+//       956e5784e60d.") and read that: 2 of 2 passed, 390.02 s (film 14, 5, 5 for 14, 5, 5, the most 1,
+//       4,654 to 4,656 draw calls a frame; rough 15, 13, 13 for 15, 13, 13, 81 draw calls a frame).
+//   READS ON 3608ae26 (the line with d36681a3 laid), each on a folder built from it. Mine, 6:29:13 to
+//     6:35:34 AM MT: 2 of 2 passed, 380.49 s. The joiner's (STATED): 1 passed, 1 failed, 315.09 s: film RED
+//     on this file's own check (each frame must hold draw calls): the third frame given held 0 calls and 0
+//     draw calls and the drawer waited 0.01 s; the bar's two lines held on every frame that drew. That is
+//     the picture of the first read after the change (3:23 AM above), put down there to waiting on one
+//     drawer only; it has come again with every drawer waited for, so that was not the whole of it.
+//     The cause: UNKNOWN.
 //
 // THE TRIAL'S OTHER TWO BARS (B4797 (3); MEASURED Dec 9, 2026, one machine, software drawing, each read alone).
 //   The seat stills, 2720x1530, the same px before and after on both tiers: film sha256 2faf2d241d2b...
@@ -53,11 +72,11 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { extname, normalize, resolve } from "node:path";
-import { execSync } from "node:child_process";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser, Page } from "playwright-core";
 // @ts-expect-error plain .mjs helper, no types
 import { launch } from "../tools/lib/browser.mjs";
+import { distForThisTree } from "../tools/lib/diststamp.mjs";
 
 const SEATED_FOR_MS = 2000;
 const FRAMES = 3;
@@ -181,7 +200,7 @@ describe("B4797 (3), a trial: in a seated frame no load is sent to the drawer mo
   let baseUrl = "";
 
   beforeAll(async () => {
-    if (!existsSync(resolve(distDir, "packs/manifest.json"))) execSync("npm run build", { stdio: "inherit", cwd: process.cwd() });
+    distForThisTree({ root: process.cwd(), command: "npm run build", present: () => existsSync(resolve(distDir, "packs/manifest.json")) });
     server = createServer((req, res) => {
       const p = decodeURIComponent((req.url || "/").split("?")[0]);
       const file = resolve(distDir, `.${normalize(p.endsWith("/") ? `${p}index.html` : p)}`);
