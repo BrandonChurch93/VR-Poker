@@ -7,9 +7,10 @@
 # The page draws clay_head one-sided (doubleSided absent in the file), so a triangle seen from its back is not drawn by the page.
 import sys, json, math, numpy as np
 sys.path.insert(0, "/dev/shm/mi/vh2")
-import mouth_read as M
+import mouth_read as M, os
+TIER = os.environ.get("TIER", "film")   # TIER=rough reads the rough fitted file (ad91a0d7) with the rough page weights
 S = 8; BX0, BY0, BX1, BY1 = 575, 330, 705, 420; W = (BX1 - BX0) * S; H = (BY1 - BY0) * S
-g = M.load("/dev/shm/mi/v79/VT90Rp/vince-head.film.glb"); h = g["head"]; T = h["T"]; part = h["part"]; R = h["P"] * 1000
+g = M.load(f"/dev/shm/mi/v79/VT90Rp/vince-head.{TIER}.glb"); h = g["head"]; T = h["T"]; part = h["part"]; R = h["P"] * 1000
 eye = np.array([0, 1.25, 0.898]); aim = np.array([-0.859, 1.23, 0.0]); f = aim - eye; f /= np.linalg.norm(f); r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f); t = math.tan(math.radians(70) / 2)
 def raster(X, Y, Z, tris):
     depth = np.full((H, W), np.inf); tid = np.full((H, W), -1, np.int64)
@@ -40,7 +41,7 @@ def read(name, w, world):
             gg = gap[m]; rows_ = np.unique(trl[tl[front][m]]); yy = ys[m]; xx = xs[m]
             print(f"   {nm_}: {int(m.sum())} sub-px ({m.sum() / 64:.1f} px); in front by least {gg.min():.2f}, middle {float(np.median(gg)):.2f}, greatest {gg.max():.2f} mm; over 1 mm: {(gg > 1).sum() / 64:.1f} px, over 3 mm: {(gg > 3).sum() / 64:.1f} px; x {BX0 + xx.min() // S}..{BX0 + xx.max() // S}, y {BY0 + yy.min() // S}..{BY0 + yy.max() // S}; the lining's rows there: {len(rows_)} ({rows_.min()}..{rows_.max()}), rest y {R[rows_, 1].min():+.1f}..{R[rows_, 1].max():+.1f}, z {R[rows_, 2].min():+.1f}..{R[rows_, 2].max():+.1f}")
             srow = np.unique(trs[ts[front][m]]); print(f"      the skin's rows behind it: {len(srow)} ({srow.min()}..{srow.max()}), rest x {R[srow, 0].min():+.1f}..{R[srow, 0].max():+.1f}, y {R[srow, 1].min():+.1f}..{R[srow, 1].max():+.1f}, z {R[srow, 2].min():+.1f}..{R[srow, 2].max():+.1f}")
-d = json.load(open("/dev/shm/mi/vh2/page_weights.laugh.film.placed.json")); d0 = json.load(open("/dev/shm/mi/vh2/page_weights.rest.film.placed.json"))
+d = json.load(open(f"/dev/shm/mi/vh2/page_weights.laugh.{TIER}.placed.json")); d0 = json.load(open(f"/dev/shm/mi/vh2/page_weights.rest.{TIER}.placed.json"))
 read("the laugh's peak (the page's weights and placing)", dict(d["shapes"]), d["world"])
 read("rest (the page's weights and placing at rest)", dict(d0["shapes"]), d0["world"])
 read("the widest speech (viseme_aa 1, jawOpen 0.749; placed as at rest)", {"viseme_aa": 1.0, "jawOpen": 0.749}, d0["world"])

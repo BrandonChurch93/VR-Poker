@@ -23,6 +23,17 @@ through the skin are 0 at the three poses. b5266 found the same on the lit still
 SEEN in the picture: the read lies as a band under the lower lip from corner to corner, its two ends (red, over 3 mm) under the mouth's corners; the
 lit still beside it shows skin there and no band.
 
+## The rough fitted file (ad91a0d7), added 3:41 PM MT (lin2.rough.out; `TIER=rough`, the rough page weights; lin2.out came out the same byte for byte when run again)
+
+| pose | lining seen from its back, before the file's own skin seen from its front | in front by (least, middle, greatest) | over 1 mm | over 3 mm | where | lining seen from its FRONT before skin seen from its front |
+| --- | --- | --- | --- | --- | --- | --- |
+| the laugh's peak | 144.7 px in area | 0.00, 0.83, 3.63 mm | 61.3 px | 9.5 px | x 601..660, y 358..389 | 0 |
+| rest | 43.0 px | 0.00, 0.40, 1.93 mm | 7.0 px | 0.0 px | x 633..651, y 376..382 | 0 |
+| the widest speech (placed as at rest) | 0.0 px (1 sub-px) | 0.38 mm | 0.0 px | 0.0 px | x 626, y 369 | 6 sub-px (0.1 px in area), 15.08 to 15.15 mm in front, x 644..645, y 400, the lining's rows 6203..6207 |
+
+The last cell: the print calls it "through the skin and drawn". That name is STATED by the script and not shown: the skin 15 mm behind it may be a
+fold facing the eye inside the opening. Its cause is UNKNOWN; no probe was made (B5370 (7): rough's 7 px stay UNKNOWN, no probe is ordered).
+
 ## lin1.out, and why it is not relied on
 
 The side by the nearest skin triangle is not to be trusted far from the skin (the skin is an open sheet; a row deep in the throat has its nearest
@@ -35,7 +46,7 @@ on the skin itself (under 0.01 mm) at every pose. It reads rows, not the triangl
 - Whether the shadow passes draw these triangles and whether that darkens any skin. STATED from the code and config, not measured: on film the heads
   cast (src/faces/headcast.ts takes them out on rough only); the men's top light's shadow carries normalBias 0.024 and the lamp's 0.012
   (config/look.json), against the greatest 6.47 mm here. No draw was made to read it.
-- Any other eye than seat 1's. The rough file.
+- Any other eye than seat 1's.
 
 ## What follows, as words only
 
