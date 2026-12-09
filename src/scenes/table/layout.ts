@@ -221,9 +221,12 @@ export const PLACES: Place[] = [
     ],
   },
   {
-    key: 5, id: "keys", name: "Car keys", colour: "amber", at: [-0.39, 0.2], on: "felt", seat: "You", madeBy: "table", inT: true,
+    key: 5, id: "keys", name: "Car keys", colour: "amber", at: [-0.4135, 0.2086], on: "felt", seat: "You", madeBy: "table", inT: true,
     read: "ring at pixel (560, 917.5) with three keys fanned to the right; the middle of the whole is pixel (571, 913)",
-    parts: [{ kind: "keys", at: [-0.39, 0.2], yaw: 0 }],
+    // A TRIAL (the lead's B4843 (2) and B4892 (2), Dec 9, 2026): the keys moved 25 mm toward 160 degrees, from
+    // (-0.39, 0.2), so that Vince's two piles part inside 0.40 of a stack's breadth and the keys' outline stays
+    // clear of the player's first pile as the parting has it. The read above stays T's.
+    parts: [{ kind: "keys", at: [-0.4135, 0.2086], yaw: 0 }],
   },
   {
     key: 6, id: "ashtray", name: "Ashtray", colour: "amber", at: [-0.152, 0.182], on: "felt", seat: "You", madeBy: "table", inT: true,
@@ -301,13 +304,18 @@ export const PLACES: Place[] = [
     parts: [
       // THE PARTING, A TRIAL (the lead's B4760 (3), Dec 9, 2026): T is a flat plan; the build keeps T's side and order of
       // the two piles and gives up the overlap. Both piles moved along T's own step, the first back, the second on,
-      // 34.10 mm each (0.541 of a stack's breadth), OVER the 0.40 the lead named, and the second turned 15 degrees
-      // on (105 to 120): this corner parts by no less. With T's turn kept (and with any turn under +15) the second
-      // lies in the keys' box as tests/table.audit.test.ts reads it wherever the piles part; behind the first
-      // stands his glass. At the scatter's cap (money.ts, PILE_CAP) the two piles' outlines lie 1 mm apart.
+      // 22.92 mm each (0.364 of a stack's breadth), inside the 0.40 the lead named, and the second turned
+      // 15 degrees back (105 to 90), with the keys moved (the lead's B4843 (2); see "keys" above). The place is
+      // chosen by the rule with the lead's clause before it: among the places with 3 mm of room or more, the least
+      // turn, then the least move; if no place has 3 mm, the place with the most room. Room: the second pile's
+      // least distance, at the scatter's cap (money.ts, PILE_CAP), from every other thing but his own first pile
+      // (the lead's B4892 (3)), by landing.ts's outline and by the model's box as tests/table.audit.test.ts reads
+      // it grown 0.5 mm (tests/table.vincecorner.test.ts); the two piles 1 mm or more apart at the cap, as the
+      // parting has them. Before the keys moved (the first builder's 975afcd9): 34.10 mm each (0.541), the second
+      // turned 15 on, (-0.4151, -0.0016) and (-0.3299, 0.1156).
       // Before: (-0.395, 0.026) and (-0.35, 0.088), the second turned 105. The read above stays T's.
-      { kind: "stack", at: [-0.4151, -0.0016], yaw: deg(90) },
-      { kind: "stack", at: [-0.3299, 0.1156], yaw: deg(120) },
+      { kind: "stack", at: [-0.4085, 0.0075], yaw: deg(90) },
+      { kind: "stack", at: [-0.3365, 0.1065], yaw: deg(90) },
       { kind: "roll", at: [-0.275, 0.008], yaw: 0 },
     ],
   },
