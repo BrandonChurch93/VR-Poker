@@ -2,7 +2,7 @@
 // reader with a MADE-UP giver of steps. No scene is built here; the steps are invented from the move alone,
 // so this holds the reader and the stamp, not any man's clips. The men's scenes test their own givers.
 //
-// Over hand.whole and the seeds 2, 5 and 9, for every move of chips or cards by a man's hand, as drawn:
+// Over hand.whole and the seeds 2, 5, 9, 10 and 11, for every move of chips or cards by a man's hand, as drawn:
 //   nothing leaves before the hand is at it; at the touch the thing is within 30 mm of the hold;
 //   no step is over 60 mm in a tick.
 // "Nothing leaves": before the touch the thing is never further from where the move starts than it was the
@@ -22,13 +22,26 @@ import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 
 const clock = clockNumbers();
 const MEN: ManName[] = ["Sal", "Vince", "Donnie"];
-const SEEDS = [2, 5, 9];
+// Seeds 10 and 11 since the lead's B4853 (2), Dec 9, 2026: MEASURED with the giver as it was, both had one
+// step of 62.2 mm on the line the pot piles' trial stands on (26d2d379), and seed 9 one more on the trial.
+const SEEDS = [2, 5, 9, 10, 11];
 const far = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 /** The made-up giver: the hand is at the thing some ticks after the move's first tick, later for each next thing, and carries it half the way, a little above. */
 const RIDE = 16;
-const madeUp: StepsGiver = (move) => {
-  const touch = move.first + 8 + 4 * (move.nth % 8);
+/**
+ * `wait`: the ticks from the move's first tick to the touch of its first thing.
+ * 8 for the rows that make their own move (one of them holds this giver's touch at 108 for a first of 100).
+ * 12 for the played hands (the lead's B4853 (2): "the giver's touch 4 ticks later as ONE change"). Why: the
+ * game may write a man's action up to 3 ticks after the move's first tick; a card that comes down from his
+ * hand to its row does so from the tick the action is written to the touch, so with a touch 8 ticks after
+ * the first tick and the action written 2 ticks late it had 5 ticks for 350 mm: 62.2 mm a tick (MEASURED,
+ * seed 9, card.9, Donnie's fold, tick 8577; with the action written on the first tick: 7 steps of 50.0 mm).
+ * A made-up hand that is at the thing a fixed count after the first tick, whenever its action began, is the
+ * giver's making and not a man's; the bar of 60 mm is not changed.
+ */
+const madeUpAt = (wait: number): StepsGiver => (move) => {
+  const touch = move.first + wait + 4 * (move.nth % 8);
   const from = move.from;
   const to = move.to;
   return {
@@ -40,6 +53,9 @@ const madeUp: StepsGiver = (move) => {
     },
   };
 };
+
+const madeUp = madeUpAt(8);
+const madeUpLater = madeUpAt(12);
 
 const takeAway: (() => void)[] = [];
 afterEach(() => {
@@ -220,7 +236,7 @@ const readNight = (seed: number): Read => {
 describe("hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn", () => {
   for (const seed of SEEDS) {
     it(`seed ${seed}: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick`, () => {
-      for (const man of MEN) takeAway.push(registerHandSteps(man, madeUp));
+      for (const man of MEN) takeAway.push(registerHandSteps(man, madeUpLater));
       const r = readNight(seed);
       console.log(`Hand steps, MEASURED (hand.whole, seed ${seed}, made-up giver): ${r.moves} moves ${JSON.stringify(r.byKind)}; left early ${r.leftEarly}; over 30 mm at the touch ${r.farAtTouch} (farthest ${r.farthestAtTouchMm.toFixed(1)} mm); over 60 mm in a tick ${r.over60} (longest ${r.longestStepMm.toFixed(1)} mm: ${r.longestIs}); a move begun before the one before had landed ${r.overtaken}, of them a step over 60 mm ${r.overtakenOver60}; no steps ${JSON.stringify(r.noSteps)}.`);
       expect(r.moves).toBeGreaterThan(40);
