@@ -1,0 +1,6 @@
+film: the fit's report, the refit VT82n against VT89: fields 1031, the same 1028, differing 3
+  /lowerRowLight/gain: None -> 1.2
+  /lowerRowLight/greatestAfter: None -> 0.792
+  /lowerRowLight/points: None -> 804
+roomMade: faces 27; fields worse than the refit's: 0
+fields that differ and are not worse: 0

@@ -1,0 +1,4 @@
+vt82n/vince_film_seat6_laugh.parts.png against vt89/vince_film_seat6_laugh.parts.png: px that differ 0
+vt82n/vince_film_seat6_laugh.png against vt89/vince_film_seat6_laugh.png: px that differ 3288
+vt82n/vince_film_seat_laugh.parts.png against vt89/vince_film_seat_laugh.parts.png: px that differ 0
+vt82n/vince_film_seat_laugh.png against vt89/vince_film_seat_laugh.png: px that differ 849

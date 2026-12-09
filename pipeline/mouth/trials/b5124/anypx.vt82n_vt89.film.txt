@@ -1,0 +1,10 @@
+vt89/vince_film_seat6_laugh.png against vt82n: lit px differing at all 3288; the parts' stills differ in 0 px
+   lower row: 2698 px, x 401..575, y 668..697, greatest step 14, median step 13; of them touching a px of the lower row's paint (8 neighbours): 2698
+   mixed: 417 px, x 400..579, y 668..698, greatest step 13, median step 9; of them touching a px of the lower row's paint (8 neighbours): 374
+   tongue: 133 px, x 400..567, y 667..692, greatest step 8, median step 4; of them touching a px of the lower row's paint (8 neighbours): 84
+   skin: 40 px, x 401..580, y 682..698, greatest step 6, median step 2; of them touching a px of the lower row's paint (8 neighbours): 3
+vt89/vince_film_seat_laugh.png against vt82n: lit px differing at all 849; the parts' stills differ in 0 px
+   lower row: 637 px, x 471..555, y 604..618, greatest step 14, median step 13; of them touching a px of the lower row's paint (8 neighbours): 637
+   mixed: 162 px, x 470..559, y 604..619, greatest step 13, median step 9; of them touching a px of the lower row's paint (8 neighbours): 157
+   tongue: 37 px, x 470..553, y 603..613, greatest step 9, median step 4; of them touching a px of the lower row's paint (8 neighbours): 35
+   skin: 13 px, x 494..557, y 611..619, greatest step 6, median step 3; of them touching a px of the lower row's paint (8 neighbours): 10

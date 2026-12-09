@@ -1,0 +1,11 @@
+vt89/vince_rough_seat6_laugh.png: the box x 210..731, y 527..706; W 334 px
+(1) lower row px 3251, median Lum 179.4, mean RGB [199, 172, 154]; upper row px 14443, median Lum 178.7, mean RGB [192, 165, 147]; lower over upper 1.004
+    the lower row's columns x 396..561; runs of columns 8 percent or more under the median of the columns within 8 px: 3, of them inside the row 2
+      x 480..480 (1 columns, their mean Lum [154]): the px carry the lower row's paint; the darkest x 480, y 689, lit (173, 146, 127); px in these columns' span between the row's top and bottom that carry another paint: {}
+      x 521..521 (1 columns, their mean Lum [154]): the px carry the lower row's paint; the darkest x 521, y 693, lit (161, 133, 113); px in these columns' span between the row's top and bottom that carry another paint: {}
+(2) bright red px in the box 156, by part {'skin': 90, 'hollow': 62, 'mixed': 4}; pieces of 10 px or more: 3
+      32 px, x 210..218, y 536..543, mean RGB [175, 61, 46], by part {'skin': 32}; left of the lower row; its middle at -0.27 W from the upper row's left end
+      15 px, x 250..264, y 580..594, mean RGB [181, 60, 44], by part {'hollow': 14, 'skin': 1}; left of the lower row; its middle at -0.14 W from the upper row's left end
+      12 px, x 676..687, y 593..604, mean RGB [151, 65, 47], by part {'hollow': 12}; right of the lower row; its middle at 1.13 W from the upper row's left end
+(3) the left corner x 222..275: px by part {'skin': 7823, 'hollow': 1897}
+    rows of px with the hollow's paint in two or more runs: 0; the greatest count of runs in a row: 1; the px between the runs (the fins) by part: {}

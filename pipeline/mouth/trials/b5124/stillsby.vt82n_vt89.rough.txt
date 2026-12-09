@@ -1,0 +1,4 @@
+vt82n/vince_rough_seat6_laugh.parts.png against vt89/vince_rough_seat6_laugh.parts.png: px that differ 0
+vt82n/vince_rough_seat6_laugh.png against vt89/vince_rough_seat6_laugh.png: px that differ 3532
+vt82n/vince_rough_seat_laugh.parts.png against vt89/vince_rough_seat_laugh.parts.png: px that differ 0
+vt82n/vince_rough_seat_laugh.png against vt89/vince_rough_seat_laugh.png: px that differ 919

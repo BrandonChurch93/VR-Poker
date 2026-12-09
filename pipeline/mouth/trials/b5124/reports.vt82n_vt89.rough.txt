@@ -1,0 +1,6 @@
+rough: the fit's report, the refit VT82n against VT89: fields 637, the same 634, differing 3
+  /lowerRowLight/gain: None -> 1.5
+  /lowerRowLight/greatestAfter: None -> 0.99
+  /lowerRowLight/points: None -> 154
+roomMade: faces 24; fields worse than the refit's: 0
+fields that differ and are not worse: 0

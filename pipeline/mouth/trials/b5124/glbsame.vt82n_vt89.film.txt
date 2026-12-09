@@ -1,0 +1,33 @@
+VT82n against VT89
+ 1. asset: the same: True
+ 1. extensionsUsed: 1 and 1; the same: True
+ 1. materials: 3 and 3; the same: True
+ 1. nodes 6 and 6; in A alone []; in B alone []; of the same name with another place, turn, size or extras: 0 []
+ 1. samplers: 1 and 1; the same: True
+ 1. scene: the same: True
+ 1. scenes: 1 and 1; the same: True
+ 1. textures: 4 and 4; the same: True
+ 1. pictures 4 and 4; bytes the same: True; [('ea24421dfd6d', 'ea24421dfd6d'), ('a89ca7ba99ff', 'a89ca7ba99ff'), ('19906b8699d0', '19906b8699d0'), ('d52b8f4fc019', 'd52b8f4fc019')]
+ 2. draw eyeball_L#0: points 417 and 417, triangles 736 and 736; every attribute, the triangles and every shape the same bytes
+ 2. draw eyeball_R#0: points 417 and 417, triangles 736 and 736; every attribute, the triangles and every shape the same bytes
+ 2. draw head#0: points 24524 and 24524, triangles 43171 and 43171; differs in ['COLOR_0']; shapes 68 and 68, differing 0; mesh extras ['mouthInside', 'targetNames'] and ['mouthInside', 'targetNames']
+ 2. draw toothpick#0: points 60 and 60, triangles 116 and 116; every attribute, the triangles and every shape the same bytes
+ 3. the eyeballs' middles in the file, mm: A [[47.81, -1.33, 112.0], [-52.84, -2.72, 109.04]]; B [[47.81, -1.33, 112.0], [-52.84, -2.72, 109.04]]
+ 3. the draw `head`: rows 24524 and 24524; rows by part A {0: 15910, 1: 804, 2: 804, 3: 122, 4: 324, 5: 315, 6: 6039, 7: 206}; B {0: 15910, 1: 804, 2: 804, 3: 122, 4: 324, 5: 315, 6: 6039, 7: 206}
+ 3. the two draws hold the same places row for row: rows are laid over each other by their number
+ 3. rows of the head's parts of A: 22155; with a row of B that stands the same within 0.0001: 22155; without: 0
+ 3. the eyeballs' middles in the draw's own frame, mm: [[47.81, -1.33, 4.27], [-52.84, -2.72, 1.31]]; rows of A within 45 mm of either: 5767, of the head's parts 5767, of the mouth's piece 0
+ 3. round the eyes (45 mm): rows 5767, standing the same 5767, moved, turned or gone 0
+      COLOR_0: rows that differ 0, greatest step 0
+      NORMAL: rows that differ 0, greatest step 0
+      TEXCOORD_0: rows that differ 0, greatest step 0
+      _PART: rows that differ 0, greatest step 0
+      shapes in A alone []; in B alone []
+      shapes of the same name: with a place delta differing over 0.0001 mm on these rows: 0, greatest 0.0000 mm []; with a normal delta differing: 0, greatest 0
+ 3. the whole head's parts: rows 22155, standing the same 22155, moved, turned or gone 0
+      COLOR_0: rows that differ 0, greatest step 0
+      NORMAL: rows that differ 0, greatest step 0
+      TEXCOORD_0: rows that differ 0, greatest step 0
+      _PART: rows that differ 0, greatest step 0
+      shapes in A alone []; in B alone []
+      shapes of the same name: with a place delta differing over 0.0001 mm on these rows: 0, greatest 0.0000 mm []; with a normal delta differing: 0, greatest 0
