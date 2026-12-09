@@ -36,12 +36,25 @@ export const FLARE_LOOK = {
    */
   poolAlpha: 0.5,
   poolLiftM: 0.002,
-  glareM: 3.2,
+  /**
+   * The glare's width. It was 3.2 m. The lead's bar (B5253 (5), B5269): from the seat the cloth round the burning
+   * end rises at least 4 times as much as the far wall (tests/shop.flarewall.browser.test.ts, H1). MEASURED Dec 9,
+   * 2026 at tick 950 of gag.use.flare.strike: 1.57 on rough and 1.58 on film with 3.2 m and the haze's own colour;
+   * 5.95 on both with 1.6 m and `hazeShade` 0.25.
+   */
+  glareM: 1.6,
   glareAlpha: 0.2,
   smokeGrey: [0.5, 0.48, 0.47] as const,
   smokeLit: [1.0, 0.3, 0.16] as const,
   puffAlpha: 0.42,
   hazeAlpha: 0.075,
+  /**
+   * The share of its colour that a sheet of the hanging smoke is drawn with, its alpha kept (B5269, B5338 (a)).
+   * MEASURED Dec 9, 2026, the same frame, the sheets alone against the same picture without them: at 1 they raised
+   * the far wall's box by +18.73 (rough) and +18.86 (film) mean Lum, where the room's own smoke raises it +5.84
+   * and +5.80 before the strike; at 0.25, -1.56 and -1.50. The puffs are not changed by it (H5, H8).
+   */
+  hazeShade: 0.25,
   sparks: 12,
   sparkLifeSeconds: 0.55,
   sparkM: 0.012,
@@ -330,9 +343,9 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
           tip[2] * 0.5 - 0.3 + Math.sin(a + drift) * far,
           HAZE.acrossM * (0.75 + 0.5 * hash01(i, 419)),
           FLARE_LOOK.hazeAlpha * smoke,
-          FLARE_LOOK.smokeGrey[0] * grey * (1 - tint) + FLARE_LOOK.smokeLit[0] * tint,
-          FLARE_LOOK.smokeGrey[1] * grey * (1 - tint) + FLARE_LOOK.smokeLit[1] * tint,
-          FLARE_LOOK.smokeGrey[2] * grey * (1 - tint) + FLARE_LOOK.smokeLit[2] * tint,
+          FLARE_LOOK.hazeShade * (FLARE_LOOK.smokeGrey[0] * grey * (1 - tint) + FLARE_LOOK.smokeLit[0] * tint),
+          FLARE_LOOK.hazeShade * (FLARE_LOOK.smokeGrey[1] * grey * (1 - tint) + FLARE_LOOK.smokeLit[1] * tint),
+          FLARE_LOOK.hazeShade * (FLARE_LOOK.smokeGrey[2] * grey * (1 - tint) + FLARE_LOOK.smokeLit[2] * tint),
           SMOKE,
           false,
           false,
