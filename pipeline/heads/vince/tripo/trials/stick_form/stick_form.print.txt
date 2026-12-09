@@ -1,0 +1,28 @@
+the stick's form trial, the print before any pair is written (lead's B4635, B3757). Nothing is placed by it; pair x stays at be506651.
+Made at the clean commit b1f1508b77a8e53a86837d96cbc25b3a2e4a4ba8 of agent/head-vince (zero +changes). headMirrored false.
+
+THE FORM NOW, in both files of pair x (MEASURED from the files: film c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81, 9,990,576 B, 28,273 points; rough 83483fad785a2a51de3b094bd46f2ae5352e6b7e, 3,540,812 B):
+node toothpick, 60 points in five rings of twelve, 67.00 mm from the inner end's ring to the outer end's.
+  ring 0 at  0.00 mm, 3.60 mm wide (the inner end)
+  ring 1 at  1.50 mm, 6.00 mm wide
+  ring 2 at 53.60 mm, 6.00 mm wide (0.80 of the length)
+  ring 3 at 62.98 mm, 4.00 mm wide (0.94 of the length)
+  ring 4 at 67.00 mm, 1.50 mm wide (the outer end)
+So the stick is even to 0.80 of its length and narrows over its last fifth. Widths at 0.25 / 0.50 / 0.75 / 0.90 of the length: 6.00 / 6.00 / 6.00 / 4.86 mm.
+
+THE COPY, STATED by the faces' owner (9:13 PM MT, read off F2): thickest around mid-stick; 0.68 to 0.96 of the mid thickness out to three-quarters; narrowing over the last quarter to a small rounded point of 0.0136 to 0.0156 of the mouth's width (against a thickness of 10 / 185 = 0.054 of it in the laugh's panel: 0.25 to 0.29 of the thickness); 63 mm long at his fourth pose (-10.0, +4.5, -7.0) mm, 8.5 degrees about z.
+
+THE ONE CHANGE OF FORM TO BE TRIED (pick_form.py, the same 60 points and triangles; the inner end's ring, its chamfer, the middle line, the greatest width, the node's rest place and extras.rideM as they stand):
+  {"lengthMm": 63, "evenTo": 0.5, "shoulderAt": 0.75, "shoulderShare": 0.82, "tipShare": 0.27}
+  ring 2 at 31.50 mm, 6.00 mm wide; ring 3 at 47.25 mm, 4.92 mm wide; ring 4 at 63.00 mm, 1.62 mm wide.
+  Widths at 0.25 / 0.50 / 0.75 / 0.90 of the length: 6.00 / 6.00 / 4.92 / 2.94 mm. The outer end comes in by 4.00 mm; the inner end stays.
+  Film is to stay at 9,990,576 B and 28,273 points; the pair's bytes before and after are printed with the pair, and if film's count of bytes would change the pair is not written and a line goes to the lead first.
+
+WHAT EACH OF THE FIVE ROWS READS OF THE STICK (STATED from reading tests/faces.head.vince.test.ts at e3692b69, stickOf at its line 201 and the rows at 540 to 760):
+  the stick is taken as its middle line between the two ends furthest apart along it, its greatest distance of a point from that line (radius), and the inner end's own radius (points within 0.5 mm of that end).
+  cells: the radius, the outer end and the place on the line nearest the lips. lip: the radius and the line. tooth: the line from the inner end to the outer end and nothing of the thickness. end: the inner end's place and its own radius. out: the radius and the line.
+  So of this change the rows can read only the outer end's place 4 mm further in (the same as the solve's "outer -4 mm" on the file as it stands). STATED before the reading: the ten rows read as the solve's round 0 at the fourth pose: red tooth on film (rise 0.3: 1, 0.4: 2), red tooth and end on rough.
+
+WHAT THE SOLVE ALREADY MEASURED OF THE OTHER NUMBERS A FORM HAS (stick_solve.f0c851fd.x.print.txt, r3, at the fourth pose with no move added): the line passes through a showing upper tooth at 10.8 and 12.2 mm from the inner end on film (rise 0.3 and 0.4), 5.8 to 6.7 mm on rough. With the inner end cut and no move added: cut by 4, 6, 8 or 10 mm film's tooth stays red (0.3: 1, 0.4: 2) and film's end opens from rise 0.9, 0.8, 0.7, 0.3; cut by 12 mm film's tooth is crossed at 0.4 (1) and the end is open from rise 0.2; cut by 14 mm no tooth is crossed and end (open from rise 0.0) and out are red on both tiers. No length of the inner part passes tooth and end together on film.
+
+THE COPY'S OWN INNER END (read by me on an 8x crop of F2's laugh panel, give or take 2 px; a reading of the copy, not of our head): the stick's inner end stands in the opening at about (622, 563) px of the 1200 x 896 panel, a narrowed end under the lower edge of an upper tooth and over the tongue, with nothing of the head between it and the eye. The end row asks 0 of 13 places of the inner end open to the seat at every tenth of the rise (lead's B3855 (2)). No bar is moved by me; this is said so the lead can rule on it.
