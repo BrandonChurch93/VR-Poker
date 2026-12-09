@@ -1,0 +1,8 @@
+START Wed Dec  9 11:59:20 MST 2026
+dump after exit 1 68 s (lane 2, ended 12:00:28)
+men.foldcard exit 0 31 s (lane 2, ended 12:00:59)  Tests 6 passed (6)
+foldcast after exit 0 407 s (lane 1, ended 12:06:07)
+men.wrists60 exit 0 407 s (lane 2, ended 12:07:46)  Tests 6 passed (6)
+men.rowswhole exit 0 163 s (lane 2, ended 12:10:29)  Tests 3 passed (3)
+scene.vince.body-wholestep exit 0 267 s (lane 1, ended 12:10:34)  Tests 6 passed | 3 expected fail (9)
+scene.donnie.body-wholestep exit 0 304 s (lane 1, ended 12:15:38)  Tests 6 passed | 3 expected fail (9)

@@ -1,0 +1,56 @@
+Donnie: stamp before 5918 after 5918; last tick before 8918 after 8918; rows before 1067040 after 1067040
+rows in one dump alone: 0
+  A other things alone: 20792 rows, 0 differ (> 0.001 mm or 1e-6 of a turn)
+  D other cards and stacks: 929968 rows, 0 differ (> 0.001 mm or 1e-6 of a turn)
+  D the fold's cards: 34200 rows, 0 differ (> 0.001 mm or 1e-6 of a turn)
+  W Donnie.hand_L: 6840 rows, 12 differ (> 0.001 mm or 1e-6 of a turn); most 40.000 mm at tick 5920 Donnie.hand_L; ticks 5920 to 5931 (12 ticks: [5920, 5921, 5922, 5923, 5924, 5925, 5926, 5927, 5928, 5929, 5930, 5931])
+  W Donnie.hand_R: 6840 rows, 0 differ (> 0.001 mm or 1e-6 of a turn)
+  W Donnie.head: 6840 rows, 0 differ (> 0.001 mm or 1e-6 of a turn)
+  W Donnie.holdL: 6840 rows, 12 differ (> 0.001 mm or 1e-6 of a turn); most 40.000 mm at tick 5920 Donnie.holdL; ticks 5920 to 5931 (12 ticks: [5920, 5921, 5922, 5923, 5924, 5925, 5926, 5927, 5928, 5929, 5930, 5931])
+  W Sal.hand_L: 6840 rows, 0 differ (> 0.001 mm or 1e-6 of a turn)
+  W Sal.hand_R: 6840 rows, 0 differ (> 0.001 mm or 1e-6 of a turn)
+  W Sal.head: 6840 rows, 0 differ (> 0.001 mm or 1e-6 of a turn)
+  W Sal.holdL: 6840 rows, 0 differ (> 0.001 mm or 1e-6 of a turn)
+  W Vince.hand_L: 6840 rows, 0 differ (> 0.001 mm or 1e-6 of a turn)
+  W Vince.hand_R: 6840 rows, 0 differ (> 0.001 mm or 1e-6 of a turn)
+  W Vince.head: 6840 rows, 0 differ (> 0.001 mm or 1e-6 of a turn)
+  W Vince.holdL: 6840 rows, 0 differ (> 0.001 mm or 1e-6 of a turn)
+  S the fold's cards' stamps, parts and world places: 6005 rows before, 6005 after, 0 differ
+  M his action and its first tick: 6840 ticks, 0 differ
+  card.19: parts' first ticks before {'stands': 5919, 'goes': 5921, 'landed': 5932, 'world': 5957} after {'stands': 5919, 'goes': 5921, 'landed': 5932, 'world': 5957}; same True
+  card.27: parts' first ticks before {'stands': 5919, 'goes': 5921, 'landed': 5934, 'world': 5955} after {'stands': 5919, 'goes': 5921, 'landed': 5934, 'world': 5955}; same True
+  card.3: parts' first ticks before {'stands': 5919, 'goes': 5921, 'landed': 5932, 'world': 5953} after {'stands': 5919, 'goes': 5921, 'landed': 5932, 'world': 5953}; same True
+  card.36: parts' first ticks before {'stands': 5919, 'goes': 5921, 'landed': 5934, 'world': 5961} after {'stands': 5919, 'goes': 5921, 'landed': 5934, 'world': 5961}; same True
+  card.51: parts' first ticks before {'stands': 5919, 'goes': 5921, 'landed': 5932, 'world': 5949} after {'stands': 5919, 'goes': 5921, 'landed': 5932, 'world': 5949}; same True
+  Donnie L wrist around the stamp 5918 (tick: step before mm | step after mm | after minus before mm (flat, up)):
+    5916:   0.00 |   0.00 |   0.00,  0.000 | Donnie idle.0 since 5608
+    5917:   0.00 |   0.00 |   0.00,  0.000 | Donnie idle.0 since 5608
+    5918:   0.00 |   0.00 |   0.00,  0.000 | Donnie idle.0 since 5608
+    5919:   0.00 |   0.00 |   0.00,  0.000 | Donnie idle.0 since 5608
+    5920:   0.06 |  40.00 |  40.00,  0.000 | from the asked place (the card's way, same length) 0.000 mm | Donnie fold.1 since 5920
+    5921:   0.00 |   0.00 |  40.00,  0.000 | from the asked place (the card's way, same length) 0.000 mm | Donnie fold.1 since 5920
+    5922:   0.00 |   0.00 |  40.00,  0.000 | from the asked place (the card's way, same length) 0.000 mm | Donnie fold.1 since 5920
+    5923:   0.00 |   0.00 |  40.00,  0.000 | from the asked place (the card's way, same length) 0.000 mm | Donnie fold.1 since 5920
+    5924:  14.81 |   3.61 |  26.67,  0.000 | from the asked place (the card's way, same length) 0.000 mm | Donnie fold.1 since 5920
+    5925:   0.00 |   0.00 |  26.67,  0.000 | from the asked place (the card's way, same length) 0.000 mm | Donnie fold.1 since 5920
+    5926:   0.00 |   0.00 |  26.67,  0.000 | from the asked place (the card's way, same length) 0.000 mm | Donnie fold.1 since 5920
+    5927:   0.00 |   0.00 |  26.67,  0.000 | from the asked place (the card's way, same length) 0.000 mm | Donnie fold.1 since 5920
+    5928:  38.21 |  25.45 |  13.33,  0.000 | from the asked place (the card's way, same length) 0.000 mm | Donnie fold.1 since 5920
+    5929:   0.00 |   0.00 |  13.33,  0.000 | from the asked place (the card's way, same length) 0.000 mm | Donnie fold.1 since 5920
+    5930:   0.00 |   0.00 |  13.33,  0.000 | from the asked place (the card's way, same length) 0.000 mm | Donnie fold.1 since 5920
+    5931:   0.00 |   0.00 |  13.33,  0.000 | from the asked place (the card's way, same length) 0.000 mm | Donnie fold.1 since 5920
+    5932:  52.25 |  39.48 |   0.00,  0.000 | Donnie fold.1 since 5920
+    5933:   0.00 |   0.00 |   0.00,  0.000 | Donnie fold.1 since 5920
+    5934:   0.00 |   0.00 |   0.00,  0.000 | Donnie fold.1 since 5920
+    5935:   0.00 |   0.00 |   0.00,  0.000 | Donnie fold.1 since 5920
+    5936:  56.92 |  56.92 |   0.00,  0.000 | Donnie fold.1 since 5920
+    5937:   0.00 |   0.00 |   0.00,  0.000 | Donnie fold.1 since 5920
+    5938:   0.00 |   0.00 |   0.00,  0.000 | Donnie fold.1 since 5920
+    5939:   0.00 |   0.00 |   0.00,  0.000 | Donnie fold.1 since 5920
+    5940:  52.23 |  52.23 |   0.00,  0.000 | Donnie fold.1 since 5920
+    5941:   0.00 |   0.00 |   0.00,  0.000 | Donnie fold.1 since 5920
+  before: L wrist's steps onto ticks 5919 to 5923: 0.0, 0.1, 0.0, 0.0, 0.0 mm; travel 0.1 mm; largest 0.1 mm
+  after: L wrist's steps onto ticks 5919 to 5923: 0.0, 40.0, 0.0, 0.0, 0.0 mm; travel 40.0 mm; largest 40.0 mm
+  before: L wrist's steps over 60 mm in the take: 0 []; the largest 56.9 mm
+  after: L wrist's steps over 60 mm in the take: 0 []; the largest 56.9 mm
+  after: ticks 5919 to 5941 that are no whole multiple of 4 with an L wrist's step over 0.001 mm: 0 []
