@@ -1,0 +1,23 @@
+{
+ "file": "p88.png",
+ "sha256": "63b774fea583968f82d03e15a998fee21ab3f6ebe73f42f310c8bf47572d90e1",
+ "px": [1138, 832],
+ "says": "A print for the lead, not a sheet by lot and not for a reader: Donnie, rough, the ends of the upper teeth (the second reader's four gaps of B5088), the joined rough 6d6ee6fb at the left and the pair's rough 695d329a at the right, the laugh's peak and the hold from the seat at setCamera 26.3",
+ "scaling": "each cell is the still's box x 770 to 909, y 490 to 579 of 1600 x 900, every px drawn 4 by 4 (nearest, no px mixed)",
+ "camera": {"placeM": [0, 1.25, 0.898], "aimM": [0.827, 1.26, 0], "fovDeg": 26.3},
+ "drawer": "gl", "tier": "rough", "pageCheckoutTheStillsWereDrawnIn": "0750577ce27c3b5d239d9c11b98662cb3d61f15e",
+ "stills": {
+  "laugh, joined 6d6ee6fb": "b847a460ab6bdecf2e04d63050732ef10cf4c25dda76dce90e5dd4e955a873c0",
+  "laugh, the pair's 695d329a": "cf2c3fea7eba1b53ecafb25fd889cb522e5da895007d0cdc7ddaa48b8634c7a3",
+  "hold, joined 6d6ee6fb": "cd0a51228e7686d8367df725a7460dc0c634ba9cf545bb29d41e4743a78311ce",
+  "hold, the pair's 695d329a": "24403e548fbeda001d1f63830976c58f3491a73d7bf028bb383a6017fa00d4d1"
+ },
+ "measured": {
+  "tool": "gaps_rd.py (scratch/mouth_builder_second-tools, kit/notes/second-mouth-scratch/dec9-morning/g1): per row of a box, runs of px darker than 130 (mean of R, G, B) with px of 150 or more on both sides",
+  "laugh, right end, x 866-896, y 530-551": {"joined": {"darkPx": 109, "mostGapsInARow": 3, "columns": 15}, "pair": {"darkPx": 49, "mostGapsInARow": 3, "columns": 10}},
+  "laugh, left end, x 772-802, y 530-551": {"joined": {"darkPx": 80, "mostGapsInARow": 3, "columns": 18}, "pair": {"darkPx": 15, "mostGapsInARow": 2, "columns": 8}},
+  "hold, right end, x 866-896, y 534-548": {"joined": {"darkPx": 106, "mostGapsInARow": 3, "columns": 16}, "pair": {"darkPx": 38, "mostGapsInARow": 2, "columns": 8}},
+  "hold, left end, x 772-802, y 534-548": {"joined": {"darkPx": 66, "mostGapsInARow": 3, "columns": 13}, "pair": {"darkPx": 17, "mostGapsInARow": 2, "columns": 8}}
+ },
+ "judges": "no look; no bar"
+}
