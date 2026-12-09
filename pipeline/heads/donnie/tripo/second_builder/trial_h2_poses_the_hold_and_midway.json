@@ -1,0 +1,4 @@
+{
+ "carriedHold": {"mouthSmileLeft":0.75,"mouthSmileRight":0.75,"cheekSquintLeft":0.5,"cheekSquintRight":0.5,"mouthLowerDownLeft":0.4,"mouthLowerDownRight":0.4,"browOuterUpLeft":0.34,"browOuterUpRight":0.38,"browInnerUp":0.36,"jawOpen":0.6,"mouthUpperUpLeft":0.22,"mouthUpperUpRight":0.22},
+ "midwayHoldToPeak": {"mouthSmileLeft":0.875,"mouthSmileRight":0.875,"cheekSquintLeft":0.625,"cheekSquintRight":0.625,"mouthLowerDownLeft":0.7,"mouthLowerDownRight":0.7,"browOuterUpLeft":0.34,"browOuterUpRight":0.38,"browInnerUp":0.36,"jawOpen":0.6,"mouthUpperUpLeft":0.235,"mouthUpperUpRight":0.235}
+}

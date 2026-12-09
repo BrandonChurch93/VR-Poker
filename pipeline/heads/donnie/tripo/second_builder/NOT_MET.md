@@ -617,6 +617,17 @@ Nothing is built before the eye's trial has its rows.
   J5 at rest, the carried hold and the widest speech the
      stills over the fit hold 0 px that differ by more than 8
      from the standing pair's over the same fit.
+     SAID BEFORE ANY DRAW (1:00 PM MT, Dec 9), the number not
+     changed: at the carried hold h1b's own lever leaves the
+     head apart from the standing head's, MEASURED film 245
+     points, most 0.797 mm; rough 81 points, most 1.071 mm
+     (midway to the peak 0.398 and 0.536 mm; head_points_
+     standing_against_h1b_at_the_hold_and_midway_T.json): the
+     lift at mouthSmile 0.75 less its taking back at
+     mouthLowerDown 0.4. So J5's part at the carried hold is
+     expected NOT MET by any trial that keeps h1b's closed line
+     by this lever; it is read and said by its number, and
+     whether that row counts is the lead's.
   J6 the bars of the tiers (rough 14,000 triangles, 4 draws,
      8,000 points; film 30,000 points, 10,000,000 B, 7 draws);
      no rest point, no normal, no paint, no ball point moved.
