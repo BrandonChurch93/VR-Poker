@@ -112,11 +112,11 @@ describe("B4334 (3): Vince D2.r04 nose-exhale cue is not played as an open-mouth
       }
     }
 
-    expect(maxJaw).toBeLessThanOrEqual(0.12);
+    expect(maxJaw).toBeLessThanOrEqual(0.03);
     expect(maxSmile).toBeLessThanOrEqual(0.2);
-    expect(maxLowerDown).toBeLessThanOrEqual(0.15);
-    expect(jawAtMark).toBeGreaterThan(0.03);
-    expect(funnelAtMark).toBeGreaterThan(0.08);
+    expect(maxLowerDown).toBeLessThanOrEqual(0.02);
+    expect(jawAtMark).toBeLessThanOrEqual(0.03);
+    expect(funnelAtMark).toBeLessThanOrEqual(0.02);
     expect(maxJawLate).toBeLessThanOrEqual(0.02);
     expect(maxPitchAbsDeg).toBeLessThan(1.5);
   });
@@ -172,5 +172,57 @@ describe("B4334 (3): Vince D2.r04 nose-exhale cue is not played as an open-mouth
     expect(adds.cheekSquintLeft ?? 0).toBeGreaterThan(0.2);
     expect(adds.jawOpen ?? 0).toBe(0);
     expect(Math.abs(headYaw)).toBeGreaterThan(0.001);
+  });
+
+  it("B4761 (2): D2.r04 is a closed-mouth nose breath on every frame (jawOpen <= 0.03, no lip-parting shape or viseme > 0.02, noseSneer <= 0.15)", () => {
+    const perf = readPerformance(JSON.parse(readFileSync("public/faces/D2.r04.json", "utf8")));
+    expect(perf).not.toBeNull();
+    const lipShapes = [
+      "mouthFunnel",
+      "mouthPucker",
+      "mouthUpperUpLeft",
+      "mouthUpperUpRight",
+      "mouthLowerDownLeft",
+      "mouthLowerDownRight",
+    ];
+    let maxJaw = 0;
+    let maxJawFrame = -1;
+    let maxLip = 0;
+    let maxLipShape = "";
+    let maxLipFrame = -1;
+    let maxViseme = 0;
+    let maxNose = 0;
+    for (let f = 0; f < perf!.frames; f++) {
+      const v = valuesAt(perf!, f);
+      const jaw = v.jawOpen ?? 0;
+      if (jaw > maxJaw) { maxJaw = jaw; maxJawFrame = f; }
+      for (const s of lipShapes) {
+        const val = v[s] ?? 0;
+        if (val > maxLip) { maxLip = val; maxLipShape = s; maxLipFrame = f; }
+      }
+      for (const [k, val] of Object.entries(v)) {
+        if (k.startsWith("viseme_") && val > maxViseme) maxViseme = val;
+      }
+      const nose = Math.max(v.noseSneerLeft ?? 0, v.noseSneerRight ?? 0);
+      if (nose > maxNose) maxNose = nose;
+    }
+    console.log(
+      `MEASURED B4761 (2) D2.r04.json: maxJaw=${maxJaw.toFixed(3)}@f${maxJawFrame}, maxLip=${maxLip.toFixed(3)}(${maxLipShape})@f${maxLipFrame}, maxViseme=${maxViseme.toFixed(3)}, maxNose=${maxNose.toFixed(3)}`,
+    );
+    expect(maxJaw, `D2.r04 max jawOpen ${maxJaw.toFixed(3)} at f${maxJawFrame}`).toBeLessThanOrEqual(0.03);
+    expect(maxLip, `D2.r04 max lip-parting ${maxLipShape}=${maxLip.toFixed(3)} at f${maxLipFrame}`).toBeLessThanOrEqual(0.02);
+    expect(maxViseme, `D2.r04 max viseme ${maxViseme.toFixed(3)}`).toBeLessThanOrEqual(0.02);
+    expect(maxNose, `D2.r04 max noseSneer ${maxNose.toFixed(3)}`).toBeGreaterThan(0);
+    expect(maxNose, `D2.r04 max noseSneer ${maxNose.toFixed(3)}`).toBeLessThanOrEqual(0.15);
+
+    const wordless = JSON.parse(readFileSync("pipeline/faces/wordless.json", "utf8"));
+    const findKind = (text: string) => {
+      const low = text.toLowerCase();
+      return (wordless.kinds.find((k: { words: string[] }) => k.words.some((w: string) => low.includes(w))) || wordless.fallback).kind;
+    };
+    expect(findKind("one breath out through the nose")).toBe("nose_breath");
+    expect(findKind("a quiet exhale through the nose")).toBe("nose_breath");
+    expect(findKind("a short laugh through the nose")).toBe("laugh");
+    expect(findKind("a long tired sigh")).toBe("sigh");
   });
 });
