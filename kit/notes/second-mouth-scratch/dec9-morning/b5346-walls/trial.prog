@@ -1,0 +1,28 @@
+start 2:10:44 PM memory 7157 disk 3216 base bcbbbe7cec31e2bd19432646fd0917d77837c39b approved OK 15
+S0 b65855cf4ecc44d76d7550d4d1ef6013582377b2 files pipeline/mouth/fit_mouth.py 
+ * [new branch]          b65855cf4ecc44d76d7550d4d1ef6013582377b2 -> scratch/mouth_builder_second-trial-onelight-walls
+ s0: start 2:10:47 PM memory 7163 disk 3214
+ s0: build.sh exit 0 after 56 s
+ s0: bytes_record.py exit 0 after 55 s
+ s0: after: film 1b847a62d9b9b9ce50b893218debac781aaa76a0521e8597c22513367f866e17 rough 695d329a66214251ee7bea1022577c12644bd7ce55bb0608359d02f200631653
+ s0: files that differ from the tree: 0
+DONE wtJ 4afd7ee6e stray 0 2:12:42 PM
+BAR 2 first half: with the knob absent both files keep their bytes
+S 2c6a23a7b4374cfd3c5b1c2242a8c1050e0934d2 files pipeline/mouth/fit/donnie.json 
+ s: start 2:12:42 PM memory 7123 disk 3211
+ s: build.sh exit 0 after 55 s
+ s: bytes_record.py exit 0 after 56 s
+ s: after: film 1b847a62d9b9b9ce50b893218debac781aaa76a0521e8597c22513367f866e17 rough cbfce76fd4c64526a5cc0f9c88d4655080f05016436b5509124d4d37d6e83318
+ s: files that differ from the tree: 3
+ s:  M pipeline/mouth/built/bytes.json
+ s:  M pipeline/mouth/built/donnie.rough.json
+ s:  M public/assets/men/donnie-head.rough.glb
+ s: made pipeline/mouth/built/bytes.json 1833 B 2963827ae98281be3ea9a0ecf822321da449771b6dcdc751482ea41315279814
+ s: made pipeline/mouth/built/donnie.rough.json 12887 B d3d05bcf43f0cae457cd45a2e5b070751a59b3a49dcd7716e90e88bd6bc37e1e
+ s: made public/assets/men/donnie-head.rough.glb 3489212 B cbfce76fd4c64526a5cc0f9c88d4655080f05016436b5509124d4d37d6e83318
+DONE wtJ 4afd7ee6e stray 0 2:14:37 PM
+T ffe20c6b33cc9ba3034d8cbcab7e84795e414286 parent 2c6a23a7b files pipeline/mouth/built/bytes.json pipeline/mouth/built/donnie.rough.json pipeline/mouth/fit/donnie.json pipeline/mouth/fit_mouth.py public/assets/men/donnie-head.rough.glb 
+   b65855cf4..ffe20c6b3  ffe20c6b33cc9ba3034d8cbcab7e84795e414286 -> scratch/mouth_builder_second-trial-onelight-walls
+rows: tree ffe20c6b33cc9ba3034d8cbcab7e84795e414286 film 1b847a62 rough cbfce76f; differs:  2:14:43 PM
+rows: vitest exit 1: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯    Duration  36.14s (transform 2:15:20 PM
+page T ⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯ | CAP ended after 94 s; wtJ 4afd7ee6e stray 0 2:16:55 PM
