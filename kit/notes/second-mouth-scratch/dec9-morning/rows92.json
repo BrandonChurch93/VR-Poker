@@ -1,0 +1,122 @@
+[
+ {
+  "says": "film, the laugh's peak, close at 26.3 degrees from the seat",
+  "box": [
+   642,
+   443,
+   962,
+   661
+  ],
+  "times": 1,
+  "stills": [
+   "/tmp/s92/st/fs1_film_laugh_seat26.3.png",
+   "/tmp/s92/st/fs1e_film_laugh_seat26.3.png"
+  ],
+  "left": {
+   "still": "/tmp/don/f3copy.png",
+   "box": [
+    1640,
+    440,
+    1960,
+    658
+   ],
+   "says": "copy of F3, laugh, at its own px, the same cut in every row"
+  }
+ },
+ {
+  "says": "film, the laugh's peak, from the seat at 70 degrees",
+  "box": [
+   660,
+   341,
+   980,
+   559
+  ],
+  "times": 1,
+  "stills": [
+   "/tmp/s92/st/fs1_film_laugh_seat70.png",
+   "/tmp/s92/st/fs1e_film_laugh_seat70.png"
+  ],
+  "left": {
+   "still": "/tmp/don/f3copy.png",
+   "box": [
+    1640,
+    440,
+    1960,
+    658
+   ],
+   "says": "copy of F3, laugh, at its own px, the same cut in every row"
+  }
+ },
+ {
+  "says": "film, the laugh's hold (laughHold_k60), close at 26.3 degrees from the seat",
+  "box": [
+   642,
+   443,
+   962,
+   661
+  ],
+  "times": 1,
+  "stills": [
+   "/tmp/s92/st/fs1_film_hold_seat26.3.png",
+   "/tmp/s92/st/fs1e_film_hold_seat26.3.png"
+  ],
+  "left": {
+   "still": "/tmp/don/f3copy.png",
+   "box": [
+    1640,
+    440,
+    1960,
+    658
+   ],
+   "says": "copy of F3, laugh, at its own px, the same cut in every row"
+  }
+ },
+ {
+  "says": "film, one spoken frame (A6.79 frame 171), close at 26.3 degrees from the seat",
+  "box": [
+   642,
+   443,
+   962,
+   661
+  ],
+  "times": 1,
+  "stills": [
+   "/tmp/s92/st/fs1_film_spoken_seat26.3.png",
+   "/tmp/s92/st/fs1e_film_spoken_seat26.3.png"
+  ],
+  "left": {
+   "still": "/tmp/don/f3copy.png",
+   "box": [
+    1640,
+    440,
+    1960,
+    658
+   ],
+   "says": "copy of F3, laugh, at its own px, the same cut in every row"
+  }
+ },
+ {
+  "says": "film, the laugh's hold from the seat at 70 degrees: the row twice, one film head drawn twice apart",
+  "box": [
+   660,
+   341,
+   980,
+   559
+  ],
+  "times": 1,
+  "stills": [
+   "/tmp/s92/st/pna_film_hold_seat70.png",
+   "/tmp/s92/st/pnb_film_hold_seat70.png"
+  ],
+  "left": {
+   "still": "/tmp/don/f3copy.png",
+   "box": [
+    1640,
+    440,
+    1960,
+    658
+   ],
+   "says": "copy of F3, laugh, at its own px, the same cut in every row"
+  }
+ }
+]
