@@ -3091,6 +3091,13 @@ describe("Donnie's upper lip's foot by the head's own points: the laugh's hold a
  * 1.5 and 2 mm inside each corner. Film alone: the rough's loop lies behind the lips' roll and is not a thing seen (its page row
  * above reads 0). It is a rule on points for THIS hold: if the faces' file gives the hold a jaw the corner opens by the jaw and the
  * row is to be read on that hold anew before any mend. It does not say how the corner looks; the page's row above says what is seen.
+ *
+ * B4383 (1), 7:00 PM MT, Dec 8: the lead carries a jaw of 0.60 at the hold. By points the corner then opens by the jaw (1.78, 3.27,
+ * 4.77, 6.09 mm at picture right, 1.19, 2.11, 3.29, 3.82 at picture left): on that hold the edge is the open mouth's and this bar
+ * says nothing. The face of the page that still lays the smile with NO jaw is Donnie's closed smile (SMILE_MIX_BY_MAN.Donnie in
+ * src/faces/live.ts on 01cede1a: mouthSmile 0.74, cheekSquint 0.48; STATED from that file, which this row does not open). ROWS
+ * FIRST, the same bar on that face: the skin's edge open by no more than 0.6 mm at 0.5, 1, 1.5, 2 mm inside each corner. The rows
+ * of the hold with no jaw stand as they are until the join's tip carries the jaw; they are then of a hold the page no longer lays.
  */
 describe("Donnie's lips' skin beside the mouth corners at the laugh's hold stands open by no more than 0.6 mm (B4327 (4))", () => {
   const file = `${DIR}/second_builder/corner_slit_by_points_fitted.json`;
@@ -3109,6 +3116,22 @@ describe("Donnie's lips' skin beside the mouth corners at the laugh's hold stand
       const o = t.faces.hold[side].openMmAtMmInsideTheCorner;
       const at = ["0.5", "1", "1.5", "2"].map((k) => o[k]);
       console.log(`donnie tripo head, film fitted ${t.sha256.slice(0, 8)}, the laugh's hold, ${side}: the skin's edge stands open ${JSON.stringify(at)} mm at 0.5, 1, 1.5, 2 mm inside the corner (bar: each no more than 0.6); widest within 8 mm ${t.faces.hold[side].widestOpenMmWithin8Mm}`);
+      for (const v of at) expect(typeof v).toBe("number");
+      expect(Math.max(...at)).toBeLessThanOrEqual(0.6);
+    });
+    it(`film, the page's closed smile of Donnie (mouthSmile 0.74, cheekSquint 0.48, no jaw), the corner at ${side === "pictureRight" ? "picture right" : "picture left"}: the skin's own edge stands open by no more than 0.6 mm at 0.5, 1, 1.5 and 2 mm inside the corner, read by points on this head file's fitted file`, () => {
+      expect(doc, `no ${file}`).toBeTruthy();
+      const rec = `${DIR}/fitted_by_the_joins_fit_film.json`;
+      expect(existsSync(rec), `no ${rec}`).toBe(true);
+      const f = JSON.parse(readFileSync(rec, "utf8"));
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.film.glb`)).digest("hex");
+      expect(f.raw.sha256, "the fitted file is made from this folder's film head").toBe(own);
+      const t = doc.tiers?.film;
+      expect(t && t.sha256 === f.fitted.sha256, `no reading of the fitted file ${f.fitted.sha256.slice(0, 8)} in ${file}`).toBeTruthy();
+      expect(doc.faces.thePagesSmile, `no face thePagesSmile in ${file}`).toEqual({ mouthSmileLeft: 0.74, mouthSmileRight: 0.74, cheekSquintLeft: 0.48, cheekSquintRight: 0.48 });
+      const o = t.faces.thePagesSmile[side].openMmAtMmInsideTheCorner;
+      const at = ["0.5", "1", "1.5", "2"].map((k) => o[k]);
+      console.log(`donnie tripo head, film fitted ${t.sha256.slice(0, 8)}, the page's closed smile, ${side}: the skin's edge stands open ${JSON.stringify(at)} mm at 0.5, 1, 1.5, 2 mm inside the corner (bar: each no more than 0.6); widest within 8 mm ${t.faces.thePagesSmile[side].widestOpenMmWithin8Mm}`);
       for (const v of at) expect(typeof v).toBe("number");
       expect(Math.max(...at)).toBeLessThanOrEqual(0.6);
     });
