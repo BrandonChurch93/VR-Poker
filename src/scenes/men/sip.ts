@@ -207,6 +207,13 @@ export interface SipRelease {
    * shoulders' alone). What it is for is in SIP_RELEASE.Donnie's note; how it is taken: `headReleaseOf`, `LookOff`.
    */
   headFall?: readonly number[];
+  /**
+   * HIS HEAD AND NECK'S OWN RISE BEFORE THE GRAB (the lead's B4332 (1), Dec 8, 2026: "the head's and the neck's own
+   * rise in five fifths; the shoulders' riseByStep untouched"). Read as `riseByStep` is, by the head and neck alone,
+   * and only by a man who has a `headFall` (`headReleaseOf`); where it is not given the head and neck rise by
+   * `riseByStep`. What it is for is in SIP_RELEASE.Donnie's note.
+   */
+  headRise?: readonly number[];
 }
 export const SIP_RELEASE: Readonly<Partial<Record<"Vince" | "Donnie", SipRelease>>> = {
   Vince: { fall: Array.from({ length: SIP_EASE_STEPS }, () => 1 / SIP_EASE_STEPS) },
@@ -227,17 +234,25 @@ export const SIP_RELEASE: Readonly<Partial<Record<"Vince" | "Donnie", SipRelease
   // 0.2306 rad (tests/men.siprelease). `fall` and `short` are bound by his wrists and the glass (above) and stay;
   // the wrists hang from the shoulders, not from the head and neck, so the head and neck give the look back by
   // five equal fifths. sip.1 and sip.3 have six steps after `back`: their sixth gives back none of the head's.
-  Donnie: { fall: [0.09, 0.2, 0.25, 0.26, 0.1, 0.1], short: { 5: [0.26, 0.28, 0.26, 0.1, 0.1] }, riseByStep: [0.1, 0.12, 0.28, 0.28, 0.22], headFall: [0.2, 0.2, 0.2, 0.2, 0.2] },
+  // DONNIE'S HEAD AND NECK IN THE RISE (B4332 (1)). `riseByStep` takes 0.28 of the look off on each of the clip's
+  // steps 3 and 4, and until this list the head and neck rose by it too: on the page's night (film, seed 2) his
+  // head's step was 0.2352 and 0.2223 rad at ticks 12,300 and 12,304 of a sip.2 begun while he looks at the
+  // player, 0.2081 and 0.2088 of it the share's part; on the three nights of tests/men.siprelease the share's part
+  // was over 0.20 rad on 22 of 277 drawn steps of a rise, the largest 0.2281. `riseByStep` is bound by his wrists
+  // (above) and stays; the head and neck take the look off by five equal fifths (`headRise`), on the same five
+  // steps of the clip, all off from its step 5 on as before.
+  Donnie: { fall: [0.09, 0.2, 0.25, 0.26, 0.1, 0.1], short: { 5: [0.26, 0.28, 0.26, 0.1, 0.1] }, riseByStep: [0.1, 0.12, 0.28, 0.28, 0.22], headFall: [0.2, 0.2, 0.2, 0.2, 0.2], headRise: [0.2, 0.2, 0.2, 0.2, 0.2] },
 };
 const HEAD_RELEASE = new WeakMap<Readonly<SipRelease>, SipRelease>();
 /**
  * The release a man's head and neck give the look back by: his own with `headFall` for every list after `back`
- * (his rise before the grab is the same one); null where he has no `headFall`. The same object on every call.
+ * (his rise before the grab is `headRise` where he has one, else the same `riseByStep`); null where he has no
+ * `headFall`. The same object on every call.
  */
 export const headReleaseOf = (release?: Readonly<SipRelease>): Readonly<SipRelease> | null => {
   if (!release?.headFall) return null;
   let own = HEAD_RELEASE.get(release);
-  if (!own) HEAD_RELEASE.set(release, (own = { fall: release.headFall, ...(release.riseByStep ? { riseByStep: release.riseByStep } : {}) }));
+  if (!own) HEAD_RELEASE.set(release, (own = { fall: release.headFall, ...((release.headRise ?? release.riseByStep) ? { riseByStep: release.headRise ?? release.riseByStep } : {}) }));
   return own;
 };
 /** The falls of a man's own release in this sip: its list for the steps the clip has after `back`, else the man's. */
