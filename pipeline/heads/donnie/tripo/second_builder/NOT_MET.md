@@ -900,3 +900,24 @@ numbers MEASURED (04441ef8e, b5413_*.json; 50e92c727, b5377_*).
 The two frames: the second mouth's stills and mine both hold the
 look on 0, 1.25, 0.898 and differ by more than a shift (best
 match mean 19.6 to 22.8, not 0); why: UNKNOWN.
+
+### The lump's place in the head's files (3:38 PM MT, Dec 9)
+
+STATED by the second mouth (his mail 187, lump5.py): on the
+upper lip's loop at the laugh's peak one point of the newer head
+stands 1.43 mm over its neighbour at x +42.9 mm (raw 1.42); the
+older head of the line (db9ba1f1) holds an arc there with 0.9 mm
+its greatest step.
+MEASURED by me (136be1c38's reader;
+b5413_lump_four_loop_points_at_the_laugh_by_shape.json): the
+loop's points 3215, 3068, 2996, 2918 (x +40.0, +42.9, +44.9,
++46.4 mm at the peak) stand at y -76.11, -76.63, -78.14, -79.05
+in the film before u2 (c79d6710) and in v2 (33b25fd1): steps
+-0.52, -1.51, -0.91. In the standing film (w7, ecafd11e), in
+h1b and in h2: -80.52, -79.10, -79.60, -80.27: steps +1.42,
+-0.50, -0.66. The whole of that change is the y of
+mouthLowerDownLeft at these points: -4.41, -2.48, -1.47, -1.22
+mm less than before. So the step of 1.42 mm came with w7's rows
+of mouthLowerDownLeft: the head's, mine. Whether a reader sees
+the lump less with those four rows evened: UNKNOWN; no bar is
+written and no build is ordered.
