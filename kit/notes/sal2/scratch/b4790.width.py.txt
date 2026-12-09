@@ -5,8 +5,8 @@ from PIL import Image
 from scipy import ndimage as nd
 CUT=(1193,516,1525,818)
 a=np.asarray(Image.open('/dev/shm/sal2w/copy_v1.png').convert('RGB').crop(CUT)).astype(float); R,G,B=a[...,0],a[...,1],a[...,2]; Rz=np.maximum(R,1); L=0.299*R+0.587*G+0.114*B
-def base():
-    sk=(R>=85)&(G>B)&(G/Rz<=0.58)&(B/Rz<=0.50); lit=(R>=125)&(R-G>=50)&(B/Rz>=0.45)
+def base(rb=85):
+    sk=(R>=rb)&(G>B)&(G/Rz<=0.58)&(B/Rz<=0.50); lit=(R>=125)&(R-G>=50)&(B/Rz>=0.45)
     lab,n=nd.label(sk); big=1+int(np.argmax(nd.sum(sk,lab,range(1,n+1)))); sk=nd.binary_fill_holes(lab==big)
     H,Wd=sk.shape; xs=np.nonzero(sk[:H//2].any(0))[0]; cx=int((xs.min()+xs.max())//2)
     broad=max(int(np.nonzero(r)[0].max()-np.nonzero(r)[0].min()+1) for r in sk if r.any())
@@ -90,3 +90,23 @@ print("THE TWO-EDGES FORM on the rows another reader took (y2 on m377: left row 
 for s,row in (('left',114),('right',122)):
     xs=np.nonzero(o[s]['mask'][row])[0]; el,er,sl,sr=edges(row,int(xs.min()),int(xs.max()),0)
     print(f"   {s}, row y {row}: tone band x {xs.min()}..{xs.max()}, {len(xs)} px = {len(xs)/W:.3f} W; two edges x {el}..{er} = {er-el+1} px = {(er-el+1)/W:.3f} W")
+
+print("THE RULE WITH NO TONE BOUND ON THE BAND (the row from the chin row and W alone; added after the first print):")
+def free(row,rows=0):
+    # each side: the px of greatest Lum on the row outside the head's skin and within 0.25 W of the skin's outermost px of that row; from it each way, the px step with the greatest fall of Lum within 0.15 W
+    Lr=L[max(0,row-rows):row+rows+1].mean(0); xs=np.nonzero(sk[row])[0]; s0,s1=int(xs.min()),int(xs.max()); q=int(round(0.25*W)); r=int(round(0.15*W)); out={}
+    for side,rng in (('left',range(max(1,s0-q),s0)),('right',range(s1+1,min(len(Lr)-2,s1+q)+1))):
+        pk=max(rng,key=lambda x:Lr[x])
+        dl=[(Lr[x]-Lr[x-1],x) for x in range(max(1,pk-r),pk+1)]; dr=[(Lr[x]-Lr[x+1],x) for x in range(pk,min(len(Lr)-2,pk+r)+1)]
+        out[side]=(max(dl)[1],max(dr)[1],pk,Lr[pk],max(dl)[0],max(dr)[0])
+    return out,s0,s1
+for f in (0.14,0.16,0.18,0.20,0.22):
+    row=jaw-int(round(f*W)); o2,s0,s1=free(row)
+    print(f"   row y {row} ({f:.2f} W over the chin row; the skin on it x {s0}..{s1}): "+"; ".join(f"{s}: brightest px x {o2[s][2]} (Lum {o2[s][3]:.0f}), band x {o2[s][0]}..{o2[s][1]} = {o2[s][1]-o2[s][0]+1} px = {(o2[s][1]-o2[s][0]+1)/W:.3f} W (steps of {o2[s][4]:.0f} and {o2[s][5]:.0f})" for s in ('left','right')))
+row=jaw-int(round(0.18*W))
+for rows in (1,2):
+    o2,s0,s1=free(row,rows); print(f"   row y {row}, Lum the mean of the {2*rows+1} rows about it: "+"; ".join(f"{s}: band x {o2[s][0]}..{o2[s][1]} = {o2[s][1]-o2[s][0]+1} px = {(o2[s][1]-o2[s][0]+1)/W:.3f} W" for s in ('left','right')))
+print("W and the chin row with the skin's R bound moved 10 levels each way (the skin: R >= bound, G > B, G/R <= 0.58, B/R <= 0.50; the largest joined piece, its holes filled):")
+W0,jaw0=W,jaw
+for rb in (75,85,95):
+    sk_,cx_,jaw_,nose_,W_,a_,b_=base(rb); print(f"   skin R >= {rb}: centre column x {cx_}; chin row y {jaw_}; measure row y {nose_}; head on it x {a_}..{b_}; W = {W_} px ({W_/W0-1:+.1%})")

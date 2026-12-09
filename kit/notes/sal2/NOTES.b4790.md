@@ -97,6 +97,21 @@ Run on /dev/shm/sal2w/copy_v1.png, a copy (sha256 417bacf7..., line 9 of the man
   at y 141; right 20 px at y 132, 38 px at y 148). On y2's own rows (left y 114, right y 122) my tone band gives
   11 and 14 px against his 10 and 13. The five measures of the copy differ by where the jaw row is taken (the chin
   row y 174, or the jaw line beside the wing at y 135 to 144), not by the tone bound.
+- The two-edges form above still takes its row from the tone piece's top (with R >= 185 the left has no row). The
+  print's last part gives a rule with no tone bound on the band: the row is 0.18 W over the chin row (y 135); each
+  side, the px of greatest Lum outside the head's skin and within 0.25 W of it; from that px each way, the px step
+  with the greatest fall of Lum within 0.15 W; the width is the px from edge to edge, both in, over W. The copy by
+  it: left x 68..94 = 27 px = 0.126 W, right x 253..273 = 21 px = 0.098 W (the same with Lum the mean of 3 and of 5
+  rows). The row at 0.16 and 0.20 W: left 31 and 25 px, right 23 and 19 px (within a fifth); at 0.14 and 0.22 W:
+  left 34 and 22 px (MORE than a fifth at 0.14), right 25 and 18 px. W and the chin row with the skin's R bound
+  75 / 85 / 95: W 214 / 214 / 214 px, chin row y 176 / 174 / 173.
+  THE RULE FOR THE NEXT SHEET'S QUESTIONS, word for word:
+  "Lum = 0.299 R + 0.587 G + 0.114 B. The chin row is the lowest row of the face's skin at the head's centre
+  column. W is the head's breadth, lit rim in, on the row 0.60 W over the chin row. The measure row is 0.18 W over
+  the chin row. On it, each side: take the px of greatest Lum outside the face's skin and within 0.25 W of the
+  skin; from that px go toward the face and away from it, to 0.15 W each way; the band's edge each way is the px
+  step where Lum falls the most. The width is the px from edge to edge, both ends in, over W. Write the row, the
+  two x and W."
 
 ## 5. NOT MET, by name
 

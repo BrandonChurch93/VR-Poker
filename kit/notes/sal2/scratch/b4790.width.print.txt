@@ -30,3 +30,15 @@ THE TWO-EDGES FORM on the rows about the half-way row (how much the row's choice
 THE TWO-EDGES FORM on the rows another reader took (y2 on m377: left row y 114, x 71..80 = 10 px; right row y 122, x 260..272 = 13 px), the tone band of R >= 175 on that row first:
    left, row y 114: tone band x 70..80, 11 px = 0.051 W; two edges x 69..81 = 13 px = 0.061 W
    right, row y 122: tone band x 259..272, 14 px = 0.065 W; two edges x 258..273 = 16 px = 0.075 W
+THE RULE WITH NO TONE BOUND ON THE BAND (the row from the chin row and W alone; added after the first print):
+   row y 144 (0.14 W over the chin row; the skin on it x 107..236): left: brightest px x 95 (Lum 198), band x 70..103 = 34 px = 0.159 W (steps of 69 and 66); right: brightest px x 253 (Lum 206), band x 248..272 = 25 px = 0.117 W (steps of 72 and 66)
+   row y 140 (0.16 W over the chin row; the skin on it x 103..240): left: brightest px x 71 (Lum 199), band x 69..99 = 31 px = 0.145 W (steps of 79 and 40); right: brightest px x 257 (Lum 206), band x 251..273 = 23 px = 0.107 W (steps of 77 and 73)
+   row y 135 (0.18 W over the chin row; the skin on it x 95..245): left: brightest px x 83 (Lum 196), band x 68..94 = 27 px = 0.126 W (steps of 77 and 28); right: brightest px x 261 (Lum 202), band x 253..273 = 21 px = 0.098 W (steps of 64 and 75)
+   row y 131 (0.20 W over the chin row; the skin on it x 91..249): left: brightest px x 81 (Lum 196), band x 68..92 = 25 px = 0.117 W (steps of 83 and 26); right: brightest px x 262 (Lum 202), band x 255..273 = 19 px = 0.089 W (steps of 50 and 86)
+   row y 127 (0.22 W over the chin row; the skin on it x 89..252): left: brightest px x 79 (Lum 186), band x 68..89 = 22 px = 0.103 W (steps of 59 and 25); right: brightest px x 264 (Lum 205), band x 256..273 = 18 px = 0.084 W (steps of 54 and 97)
+   row y 135, Lum the mean of the 3 rows about it: left: band x 68..94 = 27 px = 0.126 W; right: band x 253..273 = 21 px = 0.098 W
+   row y 135, Lum the mean of the 5 rows about it: left: band x 68..94 = 27 px = 0.126 W; right: band x 253..273 = 21 px = 0.098 W
+W and the chin row with the skin's R bound moved 10 levels each way (the skin: R >= bound, G > B, G/R <= 0.58, B/R <= 0.50; the largest joined piece, its holes filled):
+   skin R >= 75: centre column x 164; chin row y 176; measure row y 48; head on it x 58..271; W = 214 px (+0.0%)
+   skin R >= 85: centre column x 163; chin row y 174; measure row y 46; head on it x 58..271; W = 214 px (+0.0%)
+   skin R >= 95: centre column x 161; chin row y 173; measure row y 45; head on it x 58..271; W = 214 px (+0.0%)
