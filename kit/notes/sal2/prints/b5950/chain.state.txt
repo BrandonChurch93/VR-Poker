@@ -1,0 +1,25 @@
+START disk 1712 12:11:35 PM
+on 45814ad0 for the film draw | status 0 disk 1712 12:11:35 PM
+base_film_2 disk before 1712 EXIT 0 disk 1690 MB 12:13:36 PM
+on 675acb13 for the film draw | status 0 disk 1690 12:13:42 PM
+build_film_2 disk before 1690 EXIT 0 disk 1688 MB 12:15:34 PM
+FILM DONE | status 0 disk 1688 12:15:39 PM
+LEFT after scene.sal.b2712-laugh-pupil-hidden.browser: 22761, killed
+LEFT after scene.sal.blink-slit.browser: 25427, killed
+LEFT after scene.sal.closed-lid-colour.browser: 28454, killed
+LEFT after scene.sal.closed-lid-spread.browser: 31110, killed
+LEFT after scene.sal.collar-fold-dark.browser: 943, killed
+LEFT after scene.sal.eye-glint.browser: 5956, killed
+LEFT after scene.sal.eyewhite-film.browser: 17801, killed
+LEFT after scene.sal.laugh-flap.browser: 20759, killed
+LEFT after scene.sal.lid-rim.browser: 23702, killed
+LEFT after scene.sal.lower-lip-step.browser: 27677, killed
+LEFT after scene.sal.rough-lid-wedge-block.browser: 31022, killed
+LEFT after scene.sal.under-eye-color.browser: 3215, killed
+LEFT after scene.sal.whole-blink.browser: 5421, killed
+BUILD FILES DONE | status 0 disk 1688 12:54:01 PM
+on 45814ad0 for the 3 files | status 0 disk 1688 12:54:02 PM
+LEFT after scene.sal.b2701-iris-lower-arc.browser: 9110, killed
+LEFT after scene.sal.lid-rim.browser: 11158, killed
+LEFT after scene.sal.lower-lip-step.browser: 15107, killed
+ALL DONE tree ff16c96a | status 0 disk 1688 1:01:05 PM

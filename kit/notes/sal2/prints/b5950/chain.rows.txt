@@ -1,0 +1,17 @@
+build tests/scene.sal.b2712-laugh-pupil-hidden.browser.test.ts exit 0 | Tests 2 passed (2) | ports seen: 4501 arg4501  | vite or chromium up before 0 after 1 | disk before 1688 after 1688 12:17:31 PM
+build tests/scene.sal.blink-slit.browser.test.ts exit 0 | Tests 1 passed (1) | ports seen: 4601 arg4601  | vite or chromium up before 0 after 1 | disk before 1688 after 1688 12:19:49 PM
+build tests/scene.sal.closed-lid-colour.browser.test.ts exit 0 | Tests 1 passed (1) | ports seen: 36991 arg36991  | vite or chromium up before 0 after 1 | disk before 1688 after 1688 12:21:48 PM
+build tests/scene.sal.closed-lid-spread.browser.test.ts exit 0 | Tests 1 passed (1) | ports seen: 4757 arg4757  | vite or chromium up before 0 after 1 | disk before 1688 after 1688 12:23:21 PM
+build tests/scene.sal.collar-fold-dark.browser.test.ts exit 0 | Tests 1 passed | 1 expected fail (2) | ports seen: 4868 arg4868  | vite or chromium up before 0 after 1 | disk before 1688 after 1688 12:24:58 PM
+build tests/scene.sal.collar.browser.test.ts exit 0 | Tests 8 passed | 1 expected fail (9) | ports seen: 33263 38377  | vite or chromium up before 0 after 0 | disk before 1688 after 1688 12:27:02 PM
+build tests/scene.sal.eye-glint.browser.test.ts exit 0 | Tests 6 passed | 2 expected fail (8) | ports seen: 4668 arg4668  | vite or chromium up before 0 after 1 | disk before 1688 after 1688 12:36:27 PM
+build tests/scene.sal.eyewhite-film.browser.test.ts exit 0 | Tests 1 passed (1) | ports seen: 4577 arg4577  | vite or chromium up before 0 after 1 | disk before 1688 after 1688 12:38:42 PM
+build tests/scene.sal.laugh-flap.browser.test.ts exit 0 | Tests 1 passed (1) | ports seen: 4786 arg4786  | vite or chromium up before 0 after 1 | disk before 1688 after 1688 12:40:49 PM
+build tests/scene.sal.lid-rim.browser.test.ts exit 1 | Tests 1 failed (1) | ports seen: 4657 arg4657  | vite or chromium up before 0 after 1 | disk before 1688 after 1688 12:43:47 PM
+build tests/scene.sal.lower-lip-step.browser.test.ts exit 1 | Tests 1 failed (1) | ports seen: 4777 arg4777  | vite or chromium up before 0 after 1 | disk before 1688 after 1688 12:46:21 PM
+build tests/scene.sal.rough-lid-wedge-block.browser.test.ts exit 0 | Tests 1 passed (1) | ports seen: 4741 arg4741  | vite or chromium up before 0 after 1 | disk before 1688 after 1688 12:47:49 PM
+build tests/scene.sal.under-eye-color.browser.test.ts exit 0 | Tests 2 passed (2) | ports seen: 4560 4820 arg4560 arg4820  | vite or chromium up before 0 after 1 | disk before 1688 after 1688 12:51:19 PM
+build tests/scene.sal.whole-blink.browser.test.ts exit 0 | Tests 1 passed (1) | ports seen: 4574 arg4574  | vite or chromium up before 0 after 1 | disk before 1688 after 1688 12:53:57 PM
+base tests/scene.sal.b2701-iris-lower-arc.browser.test.ts exit 1 | Tests 2 failed (2) | ports seen: 4709 arg4709  | vite or chromium up before 0 after 1 | disk before 1688 after 1688 12:55:31 PM
+base tests/scene.sal.lid-rim.browser.test.ts exit 1 | Tests 1 failed (1) | ports seen: 4825 arg4825  | vite or chromium up before 0 after 1 | disk before 1688 after 1688 12:58:27 PM
+base tests/scene.sal.lower-lip-step.browser.test.ts exit 1 | Tests 1 failed (1) | ports seen: 4605 arg4605  | vite or chromium up before 0 after 1 | disk before 1688 after 1688 1:01:00 PM
