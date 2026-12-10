@@ -22,17 +22,21 @@ import { faceAt } from "../src/faces/face";
 import { readPerformance } from "../src/faces/performance";
 
 const EYE_LOOK_RE = /^eyeLook/;
+const BROW_RE = /^brow/i;
 const VINCE_PRESET_REST: Record<string, number> = Object.fromEntries(
-  Object.entries(vincePresets.faces.rest as Record<string, number>).filter(([k]) => !EYE_LOOK_RE.test(k)),
+  Object.entries(vincePresets.faces.rest as Record<string, number>).filter(
+    ([k]) => !EYE_LOOK_RE.test(k) && !BROW_RE.test(k),
+  ),
 );
 
-describe("B5533 (2): Vince presets.json resting face laid strictly between lines", () => {
-  it("lays presets.json faces.rest whole at pure rest, eases out on small adds, and never sums into smile, scowl, laugh, or spoken line", () => {
+describe("B5533 (2) / B5562 (b): Vince presets.json resting mouth laid strictly between lines (brow untouched)", () => {
+  it("lays presets.json faces.rest mouth shapes whole at pure rest (browOuterUpLeft = 0), eases out on small adds, and never sums into smile, scowl, laugh, or spoken line", () => {
     const world = emptyWorld(config, 2);
     const restFace = faceAt({ man: "Vince", world, tick: 0, config });
     for (const [k, v] of Object.entries(VINCE_PRESET_REST)) {
       expect(restFace.shapes[k], `Vince rest ${k}`).toBeCloseTo(v, 6);
     }
+    expect(restFace.shapes.browOuterUpLeft ?? 0, "B5562 (b) browOuterUpLeft stays 0").toBe(0);
 
     // Small add eases rest out strictly between 0 and 1
     const smallFace = faceAt({ man: "Vince", world, tick: 0, config, body: { brow: 0.05 } });

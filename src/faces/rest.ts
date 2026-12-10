@@ -13,11 +13,15 @@ const SHEETS: Partial<Record<ManName, Record<string, number>>> = {
 };
 
 /**
- * B5533 (2): Vince's presets.json resting face laid strictly between lines (whole where nothing is added,
- * eased out as an add comes in, never summed into a laugh, smile, scowl, or spoken line).
+ * B5533 (2) & B5562 (b): Vince's presets.json resting mouth laid strictly between lines (whole where nothing
+ * is added, eased out as an add comes in, never summed into a laugh, smile, scowl, or spoken line).
+ * Excludes browOuterUpLeft (0.25 in presets.json) per B5562 (a)-(b) so Vince's right brow and lid fold
+ * remain identical to the base rest.
  */
 const BETWEEN_LINES_SHEETS: Partial<Record<ManName, Record<string, number>>> = {
-  Vince: vincePresets.faces.rest as Record<string, number>,
+  Vince: Object.fromEntries(
+    Object.entries(vincePresets.faces.rest as Record<string, number>).filter(([k]) => !/^brow/i.test(k)),
+  ),
 };
 
 /** The resting face of a man: the shapes of his neutral preset that his head carries. */
