@@ -33,6 +33,8 @@ const snapFrame = (k: number): number => frameOf(snapTick(k) + 2);
 const BEFORE = frameOf(T0 - 200);
 /** The frames after the snap's frame: T + 4, T + 120, D and D + 60. */
 const AFTER_TICKS = [T0 + 4, T0 + 120, T0 + DEVELOP, T0 + DEVELOP + 60] as const;
+/** The frames after a snap's own that a part of its lens's draw may fall on, on the rough tier (the lead's B5656 (2): "no more than 5 frames" in all). */
+const SPREAD_FRAMES = 4;
 const LATE = frameOf(LATE_T + DEVELOP + 60);
 /**
  * The film tier's last still: D + 660 of the first snap. It was the rough tier's (LATE, tick 2700), with the first
@@ -420,12 +422,31 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
    * at its D + 660. The part "page" draws D + 60 alone of the frames after the snap's (P7 reads its target) and none
    * with the fields left out; the part "nights" draws no last still (P7 and P2 are the page's).
    */
+  // THE SPREAD (the lead's B5656 and B5672, Dec 9, 2026; kit/notes/shop/LENS-SPREAD-WORDS.md, ruled: "P1 then reads the
+  // target at the frame it is whole"). On the rough tier the lens's draw of a snap may be made in parts on the snap's
+  // frame and the 4 frames after it, so each snap's frame is followed here by those 4 frames, drawn in order, and a
+  // row that reads a snap's target or asks whether a print has its picture reads it at the 5th frame from the snap's
+  // (`wholeOf`). On film the whole draw is one part on the snap's frame and every still is as it was. No still that was
+  // drawn before is left out; the first frame after the first snap's (T + 4) was drawn already, with its twin.
+  const SPREAD = tier === "rough" ? SPREAD_FRAMES : 0;
   const plan: Ask[] = [{ frame: BEFORE }, { frame: snapFrame(0), px: T0 }, { frame: snapFrame(0), own: true }];
   if (part === "page") plan.push({ frame: frameOf(T0 + DEVELOP + 60), px: T0 });
-  else for (const t of AFTER_TICKS) plan.push({ frame: frameOf(t), px: t === T0 + DEVELOP + 60 ? T0 : undefined }, { frame: frameOf(t), out: true });
+  else {
+    for (const [j, t] of AFTER_TICKS.entries()) {
+      plan.push({ frame: frameOf(t), px: t === T0 + DEVELOP + 60 ? T0 : undefined }, { frame: frameOf(t), out: true });
+      // After T + 4 and its twin: the 3rd, 4th and 5th frames from the first snap's, the target read at the 5th.
+      if (j === 0) for (let f = 2; f <= SPREAD; f++) plan.push({ frame: snapFrame(0) + f, px: f === SPREAD ? T0 : undefined });
+    }
+  }
   const AFTER_AT = 3;
-  const SNAPS_AT = AFTER_AT + AFTER_TICKS.length * 2;
-  if (tier === "rough" && part === "whole") for (let k = 1; k < SNAPS; k++) plan.push({ frame: snapFrame(k), px: k === OLD_KEPT ? snapTick(k) : undefined });
+  /** The stills put in after T + 4 and its twin: the 3rd to the 5th frame from the first snap's (rough), none on film. */
+  const SPREAD_STILLS = Math.max(0, SPREAD - 1);
+  const SNAPS_AT = AFTER_AT + AFTER_TICKS.length * 2 + SPREAD_STILLS;
+  /** Each later snap on the rough tier: its frame and the 4 after it. */
+  const SNAP_STILLS = 1 + SPREAD;
+  if (tier === "rough" && part === "whole") {
+    for (let k = 1; k < SNAPS; k++) for (let f = 0; f <= SPREAD; f++) plan.push({ frame: snapFrame(k) + f, px: k === OLD_KEPT && f === SPREAD ? snapTick(k) : undefined });
+  }
   if (part !== "nights") plan.push(tier === "rough" ? { frame: LATE, px: snapTick(OLD_KEPT) } : { frame: FILM_LAST, px: T0 });
   /** The same frames of P8 in a night with the camera bought and no snap. */
   const bare: Ask[] = part === "page" ? [] : [{ frame: snapFrame(0) }, { frame: snapFrame(0) }, ...AFTER_TICKS.map((t) => ({ frame: frameOf(t) }))];
@@ -433,6 +454,8 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
   const again: Ask[] = part === "page" ? [] : [{ frame: BEFORE }, { frame: snapFrame(0), px: T0 }];
   /** P12: the first snap alone in a night whose lamp was put out on tick 300. */
   const dark: Ask[] = part === "page" ? [] : [{ frame: snapFrame(0), px: T0 }, { frame: snapFrame(0), own: true }];
+  // The spread: on the rough tier both nights go on to the 5th frame from the snap's, where the target is read.
+  for (const asks of part === "page" ? [] : [again, dark]) for (let f = 1; f <= SPREAD; f++) asks.push({ frame: snapFrame(0) + f, px: f === SPREAD ? T0 : undefined });
   const darkScript: Script = [{ tick: 30, presses: ["shop.buy:camera"] }, { tick: LAMP_OUT_T, presses: ["lamp.chain"] }, { tick: T0, presses: [SNAP] }];
   const shots: Shot[] = [];
   const bares: Shot[] = [];
@@ -444,8 +467,15 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
     expect(shots[i], `still ${i} of ${plan.length} (frame ${plan[i]?.frame}) was drawn`).toBeDefined();
     return shots[i];
   };
-  const after = (j: number): Shot => at(AFTER_AT + j * 2);
-  const afterOut = (j: number): Shot => at(AFTER_AT + j * 2 + 1);
+  const after = (j: number): Shot => at(AFTER_AT + j * 2 + (j > 0 ? SPREAD_STILLS : 0));
+  const afterOut = (j: number): Shot => at(AFTER_AT + j * 2 + 1 + (j > 0 ? SPREAD_STILLS : 0));
+  /** The still of snap k's own frame (k from 1, the rough tier's later snaps). */
+  const snapAt = (k: number): Shot => at(SNAPS_AT + (k - 1) * SNAP_STILLS);
+  /** The still at which snap k's target is whole: the 5th frame from the snap's on the rough tier; on film the snap's frame's own still. */
+  const wholeOf = (k: number): Shot => (SPREAD === 0 ? at(1) : k === 0 ? at(AFTER_AT + 2 + SPREAD_STILLS - 1) : at(SNAPS_AT + (k - 1) * SNAP_STILLS + SPREAD));
+  /** The same still of the fresh page and of the night with the lamp out. */
+  const wholeAgain = (): Shot => agains[1 + SPREAD];
+  const wholeDark = (): Shot => (SPREAD === 0 ? darks[0] : darks[1 + SPREAD]);
   /** The still of D + 60 with the fields in it. */
   const d60 = (): Shot => (part === "page" ? at(AFTER_AT) : after(3));
 
@@ -512,7 +542,9 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
     }
     if (tier === "rough") {
       for (let k = 1; k < SNAPS; k++) {
-        const s = at(SNAPS_AT + k - 1);
+        const s = snapAt(k);
+        expect(s.tick, `the still of snap ${k + 1}'s frame`).toBe(snapTick(k) + 2);
+        expect(wholeOf(k).tick, `the still at which snap ${k + 1}'s target is read: the 5th frame from the snap's`).toBe(snapTick(k) + 2 + SPREAD * PER);
         expect(s.rows.at(-1)?.tick, `snap ${k + 1}'s row at its frame`).toBe(snapTick(k));
         expect(s.rows.length, `rows kept after snap ${k + 1}`).toBe(Math.min(k + 1, KEPT));
         expect(s.printThings.length, `prints in the room after snap ${k + 1}`).toBe(Math.min(k + 1, KEPT));
@@ -530,6 +562,8 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
       expect(late.rows.filter((r) => r.tick !== T0 && late.tick > r.developedAt).length, "rows of later snaps that had come up before film's last still first met them").toBeGreaterThan(0);
     }
     for (const [i, s] of bares.entries()) expect([s.rows.length, s.printThings.length], `the night with no snap, still ${i}`).toEqual([0, 0]);
+    expect(wholeOf(0).tick, "the still at which the first snap's target is read: the 5th frame from the snap's on the rough tier, the snap's frame on film").toBe(T0 + 2 + SPREAD * PER);
+    if (part !== "page") expect([wholeAgain().tick, wholeDark().tick], "the same still on the fresh page and in the night with the lamp out").toEqual([T0 + 2 + SPREAD * PER, T0 + 2 + SPREAD * PER]);
     if (part === "page") {
       expect(at(1).lampOn, "the lamp at the first snap's frame: on in the night with the snaps").toBe(true);
       expect(d60().tick, "the page's one still after the snap's frame is D + 60").toBe(T0 + DEVELOP + 60);
@@ -540,12 +574,12 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
     console.log(`MEASURED ${tier}: ${shots.length} stills of the night with ${SNAPS + 2} presses of the snap (ticks ${shots.map((s) => s.tick).join(" ")}), the eye's draws of the scene in each ${shots.map((s) => s.renders).join(" ")}; ${bares.length} stills of the night with no snap, ${agains.length} of the fresh page, ${darks.length} of the night with the lamp out; the tool ${shots[1].pictures ? "is on the page" : "is NOT on the page"}`);
   });
 
-  has("whole", "page")("P1: the row's own draw of the snap's frame through its own lens is the print's target, 0 px differing, and is not all one colour", () => {
-    const [first, second] = [at(1), at(2)];
+  has("whole", "page")("P1: the row's own draw of the snap's frame through its own lens is the print's target, 0 px differing, and is not all one colour (the target read at the frame it is whole: the lead's B5656)", () => {
+    const [first, second] = [wholeOf(0), at(2)];
     pictures(first);
     const mine = targetRead(second.own);
     const px = differingBytes(first.target, second.own, 4);
-    console.log(`MEASURED ${tier}: the print's target after the snap's frame (tick ${first.tick}) against the row's own draw (${second.ownSaid}): ${px} px of ${mine.px} differ; the row's own draw holds ${mine.colours} colours, mean Lum ${mine.lum.toFixed(2)}`);
+    console.log(`MEASURED ${tier}: the print's target read at tick ${first.tick} against the row's own draw of the snap's frame (${second.ownSaid}): ${px} px of ${mine.px} differ; the row's own draw holds ${mine.colours} colours, mean Lum ${mine.lum.toFixed(2)}`);
     expect(second.own, `the row's own draw: ${second.ownSaid}`).not.toBeNull();
     expect(first.target, "the print's target was read").not.toBeNull();
     expect(mine.px, "the target's px").toBe(PRINT_PICTURE.px * PRINT_PICTURE.px);
@@ -570,7 +604,10 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
     expect(pictures(before).lensDraws, "no lens's draw before the first snap").toBe(0);
     expect(pictures(first).lensDraws, "one lens's draw at the first draw of the snap's frame").toBe(1);
     expect(pictures(second).lensDraws, "no lens's draw at the second draw of the snap's frame").toBe(1);
-    expect(pictures(second).prints.map((p) => p.picture), "the print has its picture").toEqual([true]);
+    // The spread: on the rough tier the print has its picture when its target is whole; the still read is the 5th frame from the snap's.
+    const whole = SPREAD === 0 ? second : wholeOf(0);
+    expect(pictures(whole).prints.map((p) => p.picture), `the print has its picture (tick ${whole.tick})`).toEqual([true]);
+    expect(pictures(whole).lensDraws, `one lens's draw by tick ${whole.tick}`).toBe(1);
   });
 
   has("whole", "nights")("P6: the print's share is (tick - T) / (D - T) held to 0..1 at every still, and what the field moves in the still does not fall from T + 4 to T + 120 to D and is over nothing at D", () => {
@@ -587,13 +624,16 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
   has("whole", "page")("P7: the target's px at D + 60 and at the last still are the target's px of the snap's frame, 0 differing", () => {
     pictures(at(1));
     const last = at(plan.length - 1);
-    const then = differingBytes(at(1).target, d60().target, 4);
-    const from = tier === "rough" ? at(SNAPS_AT + OLD_KEPT - 1) : at(1);
+    // The spread: "the target's px of the snap's frame" are read at the still its target is whole at (wholeOf).
+    const firstWhole = wholeOf(0);
+    const then = differingBytes(firstWhole.target, d60().target, 4);
+    const from = tier === "rough" ? wholeOf(OLD_KEPT) : at(1);
+    const snapped = tier === "rough" ? snapTick(OLD_KEPT) : T0;
     const end = differingBytes(from.target, last.target, 4);
-    console.log(`MEASURED ${tier}: the first print's target at tick ${d60().tick} against the snap's frame: ${then} px differ; the target of the snap of tick ${from.tick - 2} at tick ${last.tick} (${last.tick - (from.tick - 2) - DEVELOP} ticks after its D) against its snap's frame: ${end} px differ`);
-    expect(at(1).target, "the first print's target at the snap's frame was read").not.toBeNull();
-    expect(from.target, "the target at its snap's frame was read").not.toBeNull();
-    expect(last.tick - (from.tick - 2) - DEVELOP, "the last still is 600 ticks or more after D").toBeGreaterThanOrEqual(600);
+    console.log(`MEASURED ${tier}: the first print's target at tick ${d60().tick} against the one read at tick ${firstWhole.tick}: ${then} px differ; the target of the snap of tick ${snapped} at tick ${last.tick} (${last.tick - snapped - DEVELOP} ticks after its D) against the one read at tick ${from.tick}: ${end} px differ`);
+    expect(firstWhole.target, "the first print's target was read at the frame it is whole").not.toBeNull();
+    expect(from.target, "the target was read at the frame it is whole").not.toBeNull();
+    expect(last.tick - snapped - DEVELOP, "the last still is 600 ticks or more after D").toBeGreaterThanOrEqual(600);
     expect(then, "px differing at D + 60").toBe(0);
     expect(end, "px differing at the last still").toBe(0);
   });
@@ -619,7 +659,14 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
     for (const j of AFTER_TICKS.keys()) expect(madeSum(pictures(after(j))), `what the print's drawer has made by tick ${after(j).tick}: ${JSON.stringify(pictures(after(j)).made)}`).toBe(made);
   });
 
-  has("whole", "nights")("P9, P14: one lens's draw on the snap's frame and none on any other; a snap pressed 90 ticks after one that worked makes no row and no draw; the fields cost no more than 1 draw and 2 triangles a pictured print in a draw of the scene; on the rough tier no other still of the 180 ticks after the snap is over budgets.rough", () => {
+  // THE LINE ON TICKS, WORDED ANEW BY THE LEAD'S B5672 (1) (Dec 9, 2026): "the lens's draws begin on each snap's frame,
+  // met in time; the parts fall on that frame and on the frames after it within the bar of no more than 5 frames; no
+  // draw of the lens falls on any other tick."
+  // THE OLD LINE, REPLACED by that word and kept here: "one lens's draw on the snap's frame and none on any other";
+  // in the row, "the ticks of the lens's draws: each snap's frame met in time, and no other".
+  // `lensTicks` is still the tick each whole draw began on, and `lensDraws` how many began; where the parts fell is
+  // counted here from the page (a draw into a target named shop.print.picture.*), not taken from the drawer.
+  has("whole", "nights")("P9, P14: the lens's draws begin on each snap's frame, met in time; the parts fall on that frame and on the frames after it within the bar of no more than 5 frames; no draw of the lens falls on any other tick; a snap pressed 90 ticks after one that worked makes no row and no draw; the fields cost no more than 1 draw and 2 triangles a pictured print in a draw of the scene; on the rough tier no other still of the 180 ticks after the snap is over budgets.rough", () => {
     const first = at(1);
     const p = pictures(first);
     const budget = config.budgets.rough;
@@ -639,11 +686,22 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
       if (s.renders !== o.renders) dear.push(`tick ${t}: ${s.renders} draws of the scene against ${o.renders} with the fields left out`);
       if (calls > pictured || triangles > 2 * pictured) dear.push(`tick ${t}: the fields cost ${calls} draws and ${triangles} triangles for ${pictured} pictured`);
       if (tier === "rough" && t - T0 <= RECHARGE && (s.calls / s.renders > budget.drawCalls || s.triangles / s.renders > budget.triangles)) over.push(`tick ${t}: ${s.calls / s.renders} draws and ${s.triangles / s.renders} triangles`);
+      // The spread: a part of the lens's draw that falls on this still is of its frame's count too.
+      if (tier === "rough" && t - T0 <= RECHARGE && s.lens.renders > 0 && (s.calls / s.renders + s.lens.calls > budget.drawCalls || s.triangles / s.renders + s.lens.triangles > budget.triangles)) over.push(`tick ${t} with the lens's part: ${s.calls / s.renders + s.lens.calls} draws and ${s.triangles / s.renders + s.lens.triangles} triangles`);
     }
+    // Where the lens's draws fell, by the page's own count: on each snap's frame, on the 4 frames after it, and on no other still.
+    const fell = shots.filter((s) => s.lens.renders > 0).map((s) => s.tick);
+    const stray = fell.filter((tick) => !inTime.some((from) => tick >= from && tick <= from + SPREAD * PER));
+    const begun = inTime.filter((from) => shots.some((s) => s.tick === from && s.lens.renders > 0));
+    const most = Math.max(0, ...inTime.map((from) => new Set(fell.filter((tick) => tick >= from && tick <= from + SPREAD * PER)).size));
+    console.log(`MEASURED ${tier}: the page counted a lens's draw at the stills of ticks ${fell.join(" ")}; the most frames one snap's parts fell on: ${most}`);
+    expect(stray, "stills with a lens's draw that are not a snap's frame or one of the 4 frames after it").toEqual([]);
+    expect(begun, "the snaps met in time whose lens's draw began on the snap's frame").toEqual(inTime);
+    expect(most, "the most frames one snap's parts fell on").toBeLessThanOrEqual(1 + SPREAD_FRAMES);
     console.log(`MEASURED ${tier}: ${told.join("; ")}`);
     expect(p.lensCost, "the lens's draw was counted").not.toBeNull();
     expect(p.lensCost!.calls, "the lens's draws").toBeGreaterThan(0);
-    expect(all.lensTicks, "the ticks of the lens's draws: each snap's frame met in time, and no other").toEqual(inTime);
+    expect(all.lensTicks, "the ticks the lens's draws began on: each snap's frame met in time, and no other").toEqual(inTime);
     for (let i = 1; i < all.lensTicks.length; i++) expect(all.lensTicks[i] - all.lensTicks[i - 1], `ticks between lens's draws ${i} and ${i + 1}`).toBeGreaterThanOrEqual(RECHARGE);
     expect(after(1).tick, "the still after the early press").toBeGreaterThan(EARLY_T);
     expect(after(1).rows.map((r) => r.tick), "the rows after a snap pressed 90 ticks after the first").toEqual([T0]);
@@ -654,7 +712,8 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
   });
 
   has("whole")(`P10: 8 snaps in one night: the targets alive after each are 1, 2, 3, 4, 5, ${KEPT}, ${KEPT}, ${KEPT}, and no target is made from the 7th snap on`, () => {
-    const each = [at(2), ...Array.from({ length: SNAPS - 1 }, (_, k) => at(SNAPS_AT + k))];
+    // The spread: each snap is read at the still its target is whole at (the 5th frame from the snap's).
+    const each = [wholeOf(0), ...Array.from({ length: SNAPS - 1 }, (_, k) => wholeOf(k + 1))];
     const p = each.map(pictures);
     console.log(`MEASURED ${tier}: targets alive after each of ${SNAPS} snaps: ${p.map((x) => x.targets).join(" ")}; targets made: ${p.map((x) => x.made.targets).join(" ")}; textures made: ${p.map((x) => x.made.textures).join(" ")}; the lens's draws: ${p.map((x) => x.lensDraws).join(" ")}`);
     expect(p.map((x) => x.targets), "targets alive after each snap").toEqual(Array.from({ length: SNAPS }, (_, k) => Math.min(k + 1, KEPT)));
@@ -678,19 +737,21 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
 
   has("whole", "nights")("P11: a fresh page, the same seed and take, the same frames in the same order: the target's px are the first page's, 0 differing", () => {
     pictures(at(1));
-    const px = differingBytes(at(1).target, agains[1]?.target ?? null, 4);
-    console.log(`MEASURED ${tier}: the first print's target on a fresh page against the first page's: ${px} px of ${PRINT_PICTURE.px * PRINT_PICTURE.px} differ; the two stills of the snap's frame: ${agains[1] ? differing(at(1), agains[1]) : -1} px differ`);
-    expect(at(1).target, "the first page's target was read").not.toBeNull();
-    expect(agains[1]?.target ?? null, "the fresh page's target was read").not.toBeNull();
+    // The spread: both pages' targets are read at the still the target is whole at.
+    const px = differingBytes(wholeOf(0).target, wholeAgain()?.target ?? null, 4);
+    console.log(`MEASURED ${tier}: the first print's target on a fresh page against the first page's (both read at tick ${wholeOf(0).tick}): ${px} px of ${PRINT_PICTURE.px * PRINT_PICTURE.px} differ; the two stills of the snap's frame: ${agains[1] ? differing(at(1), agains[1]) : -1} px differ`);
+    expect(wholeOf(0).target, "the first page's target was read").not.toBeNull();
+    expect(wholeAgain()?.target ?? null, "the fresh page's target was read").not.toBeNull();
     expect(px, "px differing between the two pages' targets").toBe(0);
   });
 
   has("whole", "nights")("P12: the same snap with the lamp put out on tick 300: the row's own draw is the print's target, 0 px differing, and its mean Lum is under that of the snap with the lamp on", () => {
-    const [first, second] = [darks[0], darks[1]];
+    // The spread: both targets are read at the still the target is whole at; the row's own draw is of the snap's frame.
+    const [first, second] = [wholeDark(), darks[1]];
     expect(first, "the night with the lamp out was drawn").toBeDefined();
     pictures(first);
     const out = targetRead(first.target);
-    const on = targetRead(at(1).target);
+    const on = targetRead(wholeOf(0).target);
     const px = differingBytes(first.target, second.own, 4);
     console.log(`MEASURED ${tier}: the lamp out: the print's target against the row's own draw (${second.ownSaid}): ${px} px differ; ${out.colours} colours; mean Lum ${out.lum.toFixed(2)} against ${on.lum.toFixed(2)} with the lamp on`);
     expect(first.target, "the print's target with the lamp out was read").not.toBeNull();
