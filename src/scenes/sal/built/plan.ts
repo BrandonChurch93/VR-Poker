@@ -139,6 +139,7 @@ export const planAt = (
       since: number;
       line: string | null;
       lineSince: number;
+      span?: number;
     },
     atTick: number,
   ): Now => {
@@ -168,11 +169,13 @@ export const planAt = (
     // was drawn, from the ticks it ran (it ended a step after `atTick`, where the next one began). One that
     // was cut before its end had the game's whole window to run in (handsteps.ts: 0.9 s less 2 ticks), and
     // the state keeps no end for it: that window is taken.
-    const kEff = stepTicksOf(
-      prevName,
-      Math.max(atTick + k - b.since, Math.round(0.9 * clock.tickHz) - 2),
-      k,
-    );
+    // B5516 (3): man.ts `beforeNowAt`, the same: an entry that holds the ticks its action was given is read at
+    // the pace it was drawn at; one without it by the rule above.
+    const given =
+      b.span !== undefined && Number.isFinite(b.span) && b.span > 0
+        ? b.span
+        : Math.max(atTick + k - b.since, Math.round(0.9 * clock.tickHz) - 2);
+    const kEff = stepTicksOf(prevName, given, k);
     const rawStep = Math.floor((Math.floor((atTick - b.since) / k) * k) / kEff);
     const step = Number.isFinite(rawStep)
       ? Math.max(0, Math.min(maxStep, rawStep))

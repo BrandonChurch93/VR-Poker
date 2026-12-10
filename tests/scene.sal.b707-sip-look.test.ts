@@ -10,7 +10,7 @@ import { startNight } from "../src/capture/worldtake";
 import { config, clockNumbers } from "../src/core/config";
 import glassSteps from "../src/scenes/sal/built/glass.json";
 import { seatSal, SIP_LOOK_EASE_STEPS, sipLookWeight, type BuiltSal } from "../src/scenes/sal/built/man";
-import { BEFORES_LONG_STEPS, BEFORES_MOST, BEFORES_STEPS, beforesAfterStart } from "../src/scenes/sal/puppet/system";
+import { BEFORES_LONG_STEPS, BEFORES_MOST, BEFORES_STEPS, beforesAfterStart, spanGiven } from "../src/scenes/sal/puppet/system";
 import { builtOnDisk, joinFromDisk, lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
 import { joinVince, seatVince } from "../src/scenes/vince/built/man";
@@ -381,11 +381,20 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
   // drawn twice, by two men of his own, one handed the world as it stands and one handed his slice with the
   // lists of no most: both wrists, both holds and the head the same to 0.1 mm. The longest lists are
   // printed, not barred.
+  // The lead's B5564 (1), (2) and B5570 (2), Dec 9, 2026: the game's entry carries the ticks its action was
+  // given (`span`, the pace mend, tests/scene.sal.ended-pace) and a drawer reads it, so the row's own writing
+  // carries the key too: by the puppet's own rule called from src (`spanGiven`), not written here a second
+  // time and not copied from the game's entry. No number of the row moved; the compare is whole as it was.
+  // Two choices, the men's scenes' builder's, left standing by the lead: (a) the rule is fed with the man's
+  // slice as it stood after the tick BEFORE the start (this row sees a slice between ticks only); (b) the
+  // night's first entry, written before this row's first step (the idle not yet begun, no span), is taken
+  // as it stands. Printed: the starts read, the starts whose span is unlike the game's (barred: none) and
+  // the entries with no span with their ticks (red if one falls after the row's first step).
   built(
     "no start the most (16) lets go moves a built man: three nights, each man drawn with the game's list and with no most, wrists, holds and head the same to 0.1 mm on every puppet step (rough)",
     async () => {
-      type Before = { since: number; action: string; variant: number };
-      type Slice = { action: string; actionSince: number; before: Before | null; befores: Before[]; beforesLong: Before[] };
+      type Before = { since: number; action: string; variant: number; span?: number };
+      type Slice = { action: string; actionSince: number; actionUntil: number; before: Before | null; befores: Before[]; beforesLong: Before[] };
       interface Drawer { root: THREE.Object3D; bones: readonly THREE.Object3D[]; body: { holds: { L: THREE.Object3D; R: THREE.Object3D } }; drawAt(world: unknown, tick: number): unknown }
       const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
       const held = new Map<string, unknown>();
@@ -430,6 +439,11 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
         return list;
       };
       const said: string[] = [];
+      let startsRead = 0;
+      let firstsRead = 0;
+      const spanUnlike: string[] = [];
+      const noSpan: string[] = [];
+      const noSpanAfter: string[] = [];
       let worstMm = 0;
       let worstAt = "";
       let stepsDiffer = 0;
@@ -437,31 +451,60 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
       for (const { seed } of SEED_PARTS) {
         const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
         const world = night.engine.world;
-        const bare = MEN.map(() => ({ list: [] as Before[], long: [] as Before[], key: "", bitten: false, mostOwn: 0, mostBare: 0, tickBare: -1, differ: 0, mm: 0, mmAt: "" }));
+        // `taken` is the game's entry this row took last (the game writes another object at every start it
+        // records); `since` and `until` are the man's slice as it stood after the tick before.
+        const bare = MEN.map((m) => {
+          const s = world.men[m.name] as unknown as Slice;
+          return { list: [] as Before[], long: [] as Before[], taken: null as Before | null, since: s.actionSince, until: s.actionUntil, bitten: false, mostOwn: 0, mostBare: 0, tickBare: -1, differ: 0, mm: 0, mmAt: "" };
+        });
+        // One entry of the row's own writing, laid over its lists and held against the game's.
+        const lay = (m: (typeof MEN)[number], i: number, own: Before, game: Before): void => {
+          const s = world.men[m.name] as unknown as Slice;
+          const sh = bare[i]!;
+          sh.taken = game;
+          startsRead++;
+          if (own.span !== game.span) spanUnlike.push(`seed ${seed} ${m.name} tick ${world.tick} ("${game.action}" since ${game.since}): the game's ${game.span}, the rule's ${own.span}`);
+          if (own.span === undefined) noSpan.push(`seed ${seed} ${m.name} tick ${world.tick} ("${own.action}" since ${own.since})`);
+          const T = s.actionSince;
+          sh.list = noMost([own, ...sh.list], T, m.keep);
+          const long: Before[] = [];
+          for (const x of [own, ...sh.long]) {
+            long.push(x);
+            if (long.length >= sh.list.length && T - x.since >= BEFORES_LONG_STEPS * k) break;
+          }
+          sh.long = long;
+          // The row's own writing against the game's: the game's list is this one's newest BEFORES_MOST.
+          expect(s.befores, `seed ${seed} ${m.name} tick ${world.tick}: the game's list is the newest ${BEFORES_MOST} of the list with no most`).toEqual(sh.list.slice(0, BEFORES_MOST));
+          // The long list: the same, until the most first bites; from there the game's is the head of this one.
+          if (sh.list.length > BEFORES_MOST) sh.bitten = true;
+          expect(s.beforesLong, `seed ${seed} ${m.name} tick ${world.tick}: the long list`).toEqual(sh.bitten ? sh.long.slice(0, s.beforesLong.length) : sh.long);
+          if (s.befores.length > sh.mostOwn) sh.mostOwn = s.befores.length;
+          if (sh.list.length > sh.mostBare) { sh.mostBare = sh.list.length; sh.tickBare = world.tick; }
+        };
+        // (b): the night's first entry, written before this row's first step, as it stands.
+        MEN.forEach((m, i) => {
+          const s = world.men[m.name] as unknown as Slice;
+          if (!s.before) return;
+          firstsRead++;
+          lay(m, i, { ...s.before }, s.before);
+        });
         while (!world.game.over) {
           for (let n = 0; n < k && !world.game.over; n++) {
             night.engine.step(1);
             MEN.forEach((m, i) => {
               const s = world.men[m.name] as unknown as Slice;
               const sh = bare[i]!;
-              const key = s.before ? `${s.before.action} ${s.before.variant} ${s.before.since}` : "";
-              if (key === sh.key || !s.before) return;
-              sh.key = key;
-              const T = s.actionSince;
-              sh.list = noMost([s.before, ...sh.list], T, m.keep);
-              const long: Before[] = [];
-              for (const x of [s.before, ...sh.long]) {
-                long.push(x);
-                if (long.length >= sh.list.length && T - x.since >= BEFORES_LONG_STEPS * k) break;
-              }
-              sh.long = long;
-              // The row's own writing against the game's: the game's list is this one's newest BEFORES_MOST.
-              expect(s.befores, `seed ${seed} ${m.name} tick ${world.tick}: the game's list is the newest ${BEFORES_MOST} of the list with no most`).toEqual(sh.list.slice(0, BEFORES_MOST));
-              // The long list: the same, until the most first bites; from there the game's is the head of this one.
-              if (sh.list.length > BEFORES_MOST) sh.bitten = true;
-              expect(s.beforesLong, `seed ${seed} ${m.name} tick ${world.tick}: the long list`).toEqual(sh.bitten ? sh.long.slice(0, s.beforesLong.length) : sh.long);
-              if (s.befores.length > sh.mostOwn) sh.mostOwn = s.befores.length;
-              if (sh.list.length > sh.mostBare) { sh.mostBare = sh.list.length; sh.tickBare = world.tick; }
+              // (a): the two numbers the rule is fed with are the slice's as it stood after the tick before.
+              const since = sh.since;
+              const until = sh.until;
+              sh.since = s.actionSince;
+              sh.until = s.actionUntil;
+              if (!s.before || s.before === sh.taken) return;
+              // The entry's span: the puppet's own rule, called, and never the game's entry's own key.
+              const { span: _theGames, ...rest } = s.before;
+              const own: Before = { ...rest, ...spanGiven(since, until) };
+              if (own.span === undefined) noSpanAfter.push(`seed ${seed} ${m.name} tick ${world.tick} ("${own.action}" since ${own.since})`);
+              lay(m, i, own, s.before);
             });
           }
           MEN.forEach((m, i) => {
@@ -486,7 +529,12 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
           if (sh.mm > worstMm) { worstMm = sh.mm; worstAt = `seed ${seed} ${m.name} ${sh.mmAt}`; }
         });
       }
+      console.log(
+        `MEASURED the span of every entry of the row's own writing, by the puppet's rule (spanGiven) fed with the slice after the tick before the start: starts read ${startsRead} (${firstsRead} of them the nights' first entries, taken as they stand), the span unlike the game's on ${spanUnlike.length}${spanUnlike.length ? ` (the first: ${spanUnlike[0]})` : ""}; entries with no span ${noSpan.length}: ${noSpan.join("; ")}`,
+      );
       console.log(`MEASURED befores, the three nights, every man drawn twice on every puppet step (rough; ${stepsDrawn} draws of two, the lists differing on ${stepsDiffer}); the most ${BEFORES_MOST}: ${said.join("; ")}`);
+      expect(spanUnlike, "starts whose span by the rule is unlike the game's").toEqual([]);
+      expect(noSpanAfter, "entries with no span written after the row's first step").toEqual([]);
       expect(worstMm, `the farthest a wrist, a hold or the head is drawn from where it is drawn with no most (${worstAt})`).toBeLessThanOrEqual(0.1);
     },
     900_000,
