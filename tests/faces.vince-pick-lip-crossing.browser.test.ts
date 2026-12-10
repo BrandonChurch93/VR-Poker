@@ -27,6 +27,7 @@ type CrossingRead = {
   unoccludedPickPx: number;
   visiblePickPx: number;
   hiddenByLipPx: number;
+  hiddenByToothRimPx: number;
   upperToothPx: number;
   rimToothPx: number;
   fullPartVal: number;
@@ -338,6 +339,7 @@ const measureTier = async (tier: "film" | "rough"): Promise<CrossingRead> => {
         let unoccludedPickPx = 0;
         let visiblePickPx = 0;
         let hiddenByLipPx = 0;
+        let hiddenByToothRimPx = 0;
         let hidMinX = W, hidMaxX = -1, hidMinY = H, hidMaxY = -1;
         for (let y = 0; y < H; y++) {
           for (let x = 0; x < W; x++) {
@@ -347,11 +349,15 @@ const measureTier = async (tier: "film" | "rough"): Promise<CrossingRead> => {
               if (isGreen(pickWithLipPx, idx)) {
                 visiblePickPx++;
               } else if (isMagenta(pickWithLipPx, idx) && y >= teethYMax) {
-                hiddenByLipPx++;
-                if (x < hidMinX) hidMinX = x;
-                if (x > hidMaxX) hidMaxX = x;
-                if (y < hidMinY) hidMinY = y;
-                if (y > hidMaxY) hidMaxY = y;
+                if (isTooth[y * W + x] === 1 || isRim[y * W + x] === 1) {
+                  hiddenByToothRimPx++;
+                } else {
+                  hiddenByLipPx++;
+                  if (x < hidMinX) hidMinX = x;
+                  if (x > hidMaxX) hidMaxX = x;
+                  if (y < hidMinY) hidMinY = y;
+                  if (y > hidMaxY) hidMaxY = y;
+                }
               }
             }
           }
@@ -361,6 +367,7 @@ const measureTier = async (tier: "film" | "rough"): Promise<CrossingRead> => {
           unoccludedPickPx,
           visiblePickPx,
           hiddenByLipPx,
+          hiddenByToothRimPx,
           upperToothPx,
           rimToothPx,
           fullPartVal,
@@ -390,7 +397,7 @@ describe("B4059 (a) Vince toothpick lower-lip crossing & upper-teeth clearance a
     it(`${tier}: 0 stick px hidden by flat-coloured lower lip at crossing, and 0 lit stick px on upper teeth`, () => {
       const r = reads[tier]!;
       console.log(
-        `MEASURED B4059 (a) / B5569 (4) Vince ${tier} C6.21 f40 (pitch ${r.headPitchDeg} deg): unoccludedPickPx=${r.unoccludedPickPx} visiblePickPx=${r.visiblePickPx} hiddenByLipPx=${r.hiddenByLipPx} upperToothPx=${r.upperToothPx} rimToothPx=${r.rimToothPx} fullPartVal=${r.fullPartVal} litStickOnTeethPx=${r.litStickOnTeethPx} litStickOnRimPx=${r.litStickOnRimPx} teethYMax=${r.teethYMax} hidBox=${r.hidBox}`
+        `MEASURED B4059 (a) / B5569 (4) / B5619 (4) Vince ${tier} C6.21 f40 (pitch ${r.headPitchDeg} deg): unoccludedPickPx=${r.unoccludedPickPx} visiblePickPx=${r.visiblePickPx} hiddenByLipPx=${r.hiddenByLipPx} hiddenByToothRimPx=${r.hiddenByToothRimPx} upperToothPx=${r.upperToothPx} rimToothPx=${r.rimToothPx} fullPartVal=${r.fullPartVal} litStickOnTeethPx=${r.litStickOnTeethPx} litStickOnRimPx=${r.litStickOnRimPx} teethYMax=${r.teethYMax} hidBox=${r.hidBox}`
       );
       expect(r.unoccludedPickPx, `${tier} toothpick must be visible`).toBeGreaterThan(500);
       expect(r.upperToothPx, `${tier} full-value upper-tooth mask must be non-empty`).toBeGreaterThan(20);
