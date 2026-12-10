@@ -186,8 +186,10 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
       return fromYaw + whole * (1 - (1 - u) * (1 - u));
     };
     q = qLying(yawAt(tick - leaves), isCard ? t.data.toFaceUp === true : true);
-    // A card that goes on from his hand goes over what stands under its way (overway.ts): the height alone.
-    if (isCard && leaves >= steps.touch) {
+    // A dealt card that goes on from his hand goes over what stands under its way (overway.ts): the height
+    // alone, and on the deal alone (the lead's B5824 (2)): a card of a gather, a fold or a discard is drawn at
+    // the reader's own height.
+    if (isCard && move.kind === "deal" && leaves >= steps.touch) {
       const y = heightOverWay(list, (s) => standsAsDrawn(world, s, tick), lands - leaves, (k) => ({ p: placeOnMove(move, steps, leaves + k, tickHz).p, yaw: yawAt(k) }), tick - leaves);
       if (y !== at.p[1]) p = [at.p[0], y, at.p[2]];
     }
