@@ -1,0 +1,45 @@
+under_lip_normals.make.print.txt -- Vince's head, line 8, the ONE scratch trial of B5870 (3): THE MAKE'S PRINT (N5, N6 and the port of N1). Written 7:08:30 AM MT, Dec 10, 2026, by /root/vince_head_second. Run in the head's tree at agent/head-vince 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7; tool under_lip_normals_make.py (blob 3bc2a78cb39bd1c4919f46e1c8d990a860094e7a), pushed before its run at 795ae354; run once a tier, exit 0. The made files stand in /tmp alone; nothing placed; named to no one. Bars: under_lip_normals.bars.txt at d13e2c8f.
+READ AGAINST THE BARS (each bar written before its number):
+  N5 film: +0 B, 229 bytes differ, all inside the NORMAL rows of the 25 points, 0 elsewhere, JSON equal: MET. N5 rough: +0 B, 42 bytes differ, 22 in the NORMAL rows of 1698 and 1776, 20 in their TANGENT rows, 0 elsewhere, JSON equal: MET.
+  N6 film: unit within 1e-6; 19.90 from the laugh's own surface; from the rest's own surface 5982 at 46.5 (bar: no more than 46.6), the other 24 at most 9.1 (bar: under 10): MET. N6 rough: 1698 at 35.7, 1776 at 30.5 (bar: no more than 35.8): MET.
+  N1 by the PORT only (the row's own print is read in the head's test, next): 0 over 20 on film, 0 on rough.
+
+film
+carried: /tmp/vh/excess/line8_by_shape.py, blob 1a061b3cba01512db40f7d5c5d19113422f3d150
+THE PORT AGAINST THE ROW'S OWN PRINT (points, median, over 10, over 20, greatest): the row (81, 16.7, 60, 25, 66.4), this tool (81, 16.7, 60, 25, 66.4): EQUAL
+film: 25 points over 20 at 16 places; each stops at 19.9 degrees from the laugh's own surface
+   place of [5982]: stored (-0.1239, 0.7412, 0.6598) -> (-0.4339, 0.0561, 0.8992); length 0.99999999; turned 46.5 degrees; from the laugh's own surface 66.4 -> 19.90; from the REST's own surface 0.0 -> 46.5
+   place of [6440]: stored (0.0897, -0.4632, 0.8817) -> (0.0987, -0.5972, 0.7960); length 1.00000000; turned 9.1 degrees; from the laugh's own surface 29.0 -> 19.90; from the REST's own surface 0.0 -> 9.1
+   place of [5945]: stored (-0.0054, -0.7047, 0.7095) -> (-0.0061, -0.8042, 0.5943); length 0.99999998; turned 8.7 degrees; from the laugh's own surface 28.6 -> 19.90; from the REST's own surface 0.0 -> 8.7
+   place of [5935]: stored (-0.1086, -0.5267, 0.8431) -> (-0.1192, -0.6418, 0.7576); length 0.99999997; turned 8.2 degrees; from the laugh's own surface 28.1 -> 19.90; from the REST's own surface 0.0 -> 8.2
+   place of [6664, 27970, 27259, 27261]: stored (0.2477, 0.4751, -0.8444) -> (0.3271, 0.4993, -0.8023); length 1.00000003; turned 5.3 degrees; from the laugh's own surface 25.2 -> 19.90; from the REST's own surface 0.0 -> 5.3
+   place of [5514]: stored (0.0011, -0.4480, 0.8940) -> (-0.0005, -0.5024, 0.8646); length 0.99999999; turned 3.5 degrees; from the laugh's own surface 23.4 -> 19.90; from the REST's own surface 0.0 -> 3.5
+   place of [6474]: stored (0.4085, -0.4973, 0.7654) -> (0.4452, -0.5099, 0.7361); length 0.99999999; turned 2.8 degrees; from the laugh's own surface 22.7 -> 19.90; from the REST's own surface 0.0 -> 2.8
+   place of [5957]: stored (-0.3574, -0.6310, 0.6885) -> (-0.3911, -0.6398, 0.6616); length 1.00000002; turned 2.5 degrees; from the laugh's own surface 22.4 -> 19.90; from the REST's own surface 0.0 -> 2.5
+   place of [6509]: stored (0.1881, -0.6147, 0.7660) -> (0.1986, -0.6438, 0.7390); length 1.00000000; turned 2.4 degrees; from the laugh's own surface 22.3 -> 19.90; from the REST's own surface 0.0 -> 2.4
+   place of [6475]: stored (0.4065, -0.5619, 0.7205) -> (0.4311, -0.5683, 0.7008); length 1.00000000; turned 1.8 degrees; from the laugh's own surface 21.7 -> 19.90; from the REST's own surface 0.0 -> 1.8
+   place of [6006]: stored (-0.2577, -0.5525, 0.7927) -> (-0.2774, -0.5673, 0.7754); length 1.00000001; turned 1.7 degrees; from the laugh's own surface 21.6 -> 19.90; from the REST's own surface 0.0 -> 1.7
+   place of [5868]: stored (-0.1628, -0.5223, 0.8371) -> (-0.1688, -0.5410, 0.8239); length 1.00000003; turned 1.4 degrees; from the laugh's own surface 21.3 -> 19.90; from the REST's own surface 0.0 -> 1.4
+   place of [6652, 27257, 27960, 27255]: stored (0.3799, 0.5338, -0.7555) -> (0.3983, 0.5390, -0.7422); length 1.00000000; turned 1.3 degrees; from the laugh's own surface 21.2 -> 19.90; from the REST's own surface 0.0 -> 1.3
+   place of [27279, 27277, 6700, 27999]: stored (-0.1414, 0.4156, -0.8985) -> (-0.1593, 0.4093, -0.8984); length 1.00000002; turned 1.1 degrees; from the laugh's own surface 21.0 -> 19.90; from the REST's own surface 0.0 -> 1.1
+   place of [6460]: stored (0.3342, -0.4679, 0.8181) -> (0.3392, -0.4699, 0.8149); length 0.99999998; turned 0.4 degrees; from the laugh's own surface 20.3 -> 19.90; from the REST's own surface 0.0 -> 0.4
+   place of [6373]: stored (0.1712, -0.3874, 0.9059) -> (0.1721, -0.3914, 0.9040); length 0.99999998; turned 0.3 degrees; from the laugh's own surface 20.2 -> 19.90; from the REST's own surface 0.0 -> 0.3
+placed: 9989532 B, sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843, blob 4bcaaff2541e780a61e9c549424e8c0e0a355568
+made:   9989532 B, sha256 f54f76e9b47415b4cc386b4ec936c81e56a573959b98998a87cf4e9618931d14, blob ea366b6611f836089c16a81f8c2015da4900c83d
+N5: +0 B; bytes that differ: 229; inside the NORMAL rows of the turned points: 229 (rows of 25 points); inside the TANGENT rows of the turned points: 0; anywhere else: 0; the JSON part equal: True
+N1, THE PORT on the made file (points, median, over 10, over 20, greatest): (81, 16.7, 60, 0, 19.9); on the placed file (81, 16.7, 60, 25, 66.4)
+N6: the turned normals from the laugh's own surface 19.90 to 19.90 degrees; from the REST's own surface: greatest 46.5 at 5982; the others' greatest 9.1; over 10: 1, over 20: 1; the band's other 56 points as stored
+
+rough
+carried: /tmp/vh/excess/line8_by_shape.py, blob 1a061b3cba01512db40f7d5c5d19113422f3d150
+THE PORT AGAINST THE ROW'S OWN PRINT (points, median, over 10, over 20, greatest): the row (26, 9.9, 12, 2, 55.6), this tool (26, 9.9, 12, 2, 55.6): EQUAL
+rough: 2 points over 20 at 2 places; each stops at 19.9 degrees from the laugh's own surface
+   place of [1698]: stored (0.0206, 0.4660, 0.8845) -> (0.0078, 0.8950, 0.4460); length 1.00000000; turned 35.7 degrees; from the laugh's own surface 55.6 -> 19.90; from the REST's own surface 0.0 -> 35.7
+   place of [1776]: stored (0.0625, 0.7812, 0.6211) -> (0.0695, 0.9880, 0.1381); length 0.99999999; turned 30.5 degrees; from the laugh's own surface 50.4 -> 19.90; from the REST's own surface 0.0 -> 30.5
+   tangent of 1698: (-0.9977, 0.0664, -0.0117, +1), against the turned normal 4.65e-02 before -> (-0.9992, 0.0249, -0.0325, +1), against it 3.87e-11, length off unit 2.41e-08
+   tangent of 1776: (-0.9510, 0.2354, -0.2004, +1), against the turned normal 1.39e-01 before -> (-0.9700, 0.0992, -0.2217, +1), against it 4.36e-09, length off unit 4.33e-09
+placed: 3539896 B, sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f, blob b8de1b3f95d5de4ba7b3567688b892013957f8fc
+made:   3539896 B, sha256 9644f41fba1184a828822f40f0e12a5439b00ff9462503adba5d8e8f80b9d460, blob 055316af426dd27665cbdce6bc8540802b8aecca
+N5: +0 B; bytes that differ: 42; inside the NORMAL rows of the turned points: 22 (rows of 2 points); inside the TANGENT rows of the turned points: 20; anywhere else: 0; the JSON part equal: True
+N1, THE PORT on the made file (points, median, over 10, over 20, greatest): (26, 9.9, 12, 0, 19.9); on the placed file (26, 9.9, 12, 2, 55.6)
+N6: the turned normals from the laugh's own surface 19.90 to 19.90 degrees; from the REST's own surface: greatest 35.7 at 1698; the others' greatest 30.5; over 10: 2, over 20: 2; the band's other 24 points as stored
