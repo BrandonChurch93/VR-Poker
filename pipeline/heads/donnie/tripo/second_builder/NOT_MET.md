@@ -1922,3 +1922,36 @@ rim step took 2 (film) and 5 (rough) of the lids points back within
 not a step since 86a2d7839. UNKNOWN still: what in the making of
 that first file set the lids points forward (not read: the files
 before 86a2d7839 are the older head, which is not used or drawn).
+
+## B5750: the same from the seat, in px of place (read alone, no build)
+
+MEASURED by `brandons_file_against_a_head_from_the_seat_in_px.py` (commit da3e147c7; proof
+`brandons_file_against_a_head_from_the_seat_in_px_standing.json`, 0 files differing; maps `..._standing_film.seat.png`,
+`..._standing_rough.seat.png`): a pinhole at the seat (place 0, 1.25, 0.898; aim 0.827, 1.26, 0; upright angle 26.3; 1600 by 900),
+the head set in the room by a still record's world matrix; both files laid the same way into depth pictures, at rest.
+The numbers give 0.5915 mm a px at the mouth's middle; the stills gave 0.5863 (0.9 % apart, by my sum).
+A px here is a px of PLACE, not of colour: no light, no paint.
+
+Px where Brandon's file stands NEARER the seat than the head file by over 1 mm (over 3 mm), of the px his file covers in the part:
+
+| part | px his covers | film | rough |
+|---|---|---|---|
+| brow, his left | 4,056 | 1,031 (322) | 1,589 (986) |
+| brow, his right | 3,063 | 672 (187) | 1,068 (603) |
+| lids | 7,559 | 99 (0) | 353 (5) |
+| nose | 7,064 | 45 (7) | 590 (28) |
+| lips | 5,961 | 120 (44) | 968 (19) |
+| chin | 9,516 | 1 (0) | 107 (0) |
+| hairline | 28,645 | 549 (316) | 8,811 (1,187) |
+| ears | 8,031 | 242 (70) | 2,242 (878) |
+| whole (above the collar) | 187,225 | 7,569 (3,656) | 38,238 (11,158) |
+
+Px where his file stands FARTHER by over 1 mm (over 3 mm): film lids 501 (3), ears 226 (110), hairline 224 (13), lips 79 (0),
+brows 35 and 19 (0); rough hairline 2,106 (554), lids 902 (2), ears 466 (127), nose 273 (32), brows 161 and 151 (0).
+Px his file covers and the head file does not, in a part: film ears 20, hairline 5, all other parts 0; rough ears 99 (18 clear of
+the head file by over 1 px), hairline 5. The whole's 4,163 (film) and 4,813 (rough) his-alone px stand outside the parts' boxes.
+Px the head file covers and his does not: film 42 (0 clear), rough 192 (14 clear).
+
+STATED: on the film the brows hold the largest share of a part's px (25 % and 22 % over 1 mm, by my sum); no other part of the film
+holds over 3.1 % (ears 3.0 %, by my sum). This agrees with the read by points above and with trial b3 as worded. Trial b3 is NOT built.
+UNKNOWN: what a reader sees of it in a lit picture at 1x.

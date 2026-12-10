@@ -786,3 +786,9 @@ State at 12:29 PM MT, Dec 9:
   that stand off his front stood so at 86a2d7839 already (NOT_MET.md,
   last section). No build. b3 stays words. Sheet m507 out; key and
   record unpushed. Next queue number 1023.
+
+### 2:27 AM MT, Dec 10: the by-part read from the seat in px (B5750), no build
+- Tool `brandons_file_against_a_head_from_the_seat_in_px.py` (da3e147c7), job 1023, 32 s; proof JSON and two maps in this folder.
+- MEASURED: film brows 1,031 of 4,056 px (his left) and 672 of 3,063 (his right) with his file over 1 mm nearer the seat; 322 and
+  187 over 3 mm. See NOT_MET.md, last section. Camera's numbers give 0.5915 mm a px at the mouth's middle.
+- b3 waits on the lead's word; nothing built. m507: y2 answered 2:21 AM; the second reader not yet. Tip 010bfedb: all three open.
