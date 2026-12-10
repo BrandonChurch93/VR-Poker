@@ -408,3 +408,37 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
 - NOT MET, carried: no row for flame or spark at the burning end; the pale dots by the burning end; H7 as
   written; the snap by an unturned wrist (the hands'); the stick seen through the player's glass (the first
   table's forecast owed).
+
+## Dec 9, evening (written 6:45 PM MT): gate 6, the paper's half, the mouth's trial, the lens's draw read twice
+
+- GATE 6 (MEASURED 5:27:17 to 6:09:50 PM MT on a scratch merge, unpushed, of agent/shop-print-picture afbf2b66
+  and the joiner's f37f95b1): tsc exit 0; `npx vitest run tests/shop.`: 86 files, 85 passed, 1 failed; 1,056
+  tests, 1,047 passed, 8 expected failures, 1 failed (flareglow film (c) 0.604 against 0.35, the light's), 38 m
+  27 s; dealjoin 5 of 5 in 1 m 22.0 s; economy-stress 12 of 12 in 1 m 28.3 s; playthrough 6 of 6 in 1 m 10.8 s.
+  The picture's branch is still named to no one: its one trial and sheet are owed (B5253 (4)) and the joiner's tip
+  has moved (590df9d0 at 6:11 PM).
+- THE SHEET flare_light_06 (clerk's m476): both readers' answers came 5:53 and 5:56 PM and were read by the key;
+  the reads went to the lead in mails 219 and 220 and are not written here. Nothing lands before the lead's word.
+  The clerk's line: the sheet holds no pair laid again with its sides swapped (taken up on sheet 07).
+- THE SLOT AND ITS PAPER: built, agent/shop-slot-paper aa0649e9; the words, the numbers, my struck 44.7 mm and
+  the mouth's trial are in kit/notes/shop/SLOT-PAPER.md.
+- NOT MET: THE SNAP'S FRAME ON THE ROUGH TIER, read a second time (MEASURED, `node
+  kit/notes/shop/scratch/lensparts2.mjs rough`, 84.8 s, on aa0649e9, tick 602 of night.later seed 1987; text in
+  scratch/lensparts2.rough.txt). The lens's draw whole: 43 draws and 105,262 triangles (105,498 on afbf2b66: the
+  shop's one still shape, 248 triangles, is no longer drawn in it and the coming paper, 12, is). Outside by the
+  sphere, a skinned shape's taken in the drawn pose: 22 shapes, 24 draws, 44,002 triangles (no skinned shape's
+  word moved from the first read, which took the bind pose's sphere: said). In by the sphere and outside by its
+  box against the six planes: 7 shapes, 7 draws, 16,830 triangles (room.crates, room.kegs, every stack,
+  room.floor, every whiskey_bottle, every roll, shop.slot.paper). Outside by either: 29 shapes, 31 draws, 60,832
+  triangles, and none of them changes a px of the picture when hidden. Changing 0 px and yet in by both: 4 shapes,
+  4 draws, 21,060 triangles (left_hand 10,120, donnie_body 6,964, the table 2,440, the rail 1,536). Three's own
+  walk for the nine skinned shapes' spheres took 76.40 ms in all in the page on THIS machine, the boxes 29.20 ms
+  (one call each, the first calls; no headset number is stated from here).
+  STATED by sums: with the sphere and the box both, the lens's draw would be 12 draws and 44,430 triangles and
+  the frame 98 and 223,914 against 100 and 200,000: draws inside, triangles over by 23,914. With every shape that
+  cannot show left out: 94 and 202,854. The eye's draw alone leaves the lens 14 draws and 20,516 triangles; the 8
+  shapes that show are 8 and 23,370, of which the right hand is 9,644. No build. No bar moves.
+- NOT MET, carried: the table's print (63,482 px) and the right hand (28,725 px) in the print's picture, to be
+  read again after the slot's row and the half turn; the field on the card's paper 58.5 mm on 88; the smoke over
+  the flare by the readers of sheet 06; no flame or spark; the pale specks; H7 as written; the snap by an unturned
+  wrist; the stick in the glass's outline; H5 (b) narrow on the parted build.

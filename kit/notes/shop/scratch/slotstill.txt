@@ -1,0 +1,18 @@
+MEASURED [mouth, rough] HEAD aa0649e90699c970eaccbfaef74c6cabb6a31a07, 0 lines of git status; night.later seed 1987 tick 500; the camera table at 0.210 0.787 0.130; print rows at none; 0 print things in the room; /dev/shm/gp/slot/mouth.rough.t500.png
+MEASURED [mouth, rough] HEAD aa0649e90699c970eaccbfaef74c6cabb6a31a07, 0 lines of git status; night.later seed 1987 tick 630; the camera table at 0.210 0.787 0.130; print rows at 600; 1 print things in the room; /dev/shm/gp/slot/mouth.rough.t630.png
+MEASURED [mouth, rough] HEAD aa0649e90699c970eaccbfaef74c6cabb6a31a07, 0 lines of git status; night.later seed 1987 tick 700; the camera table at 0.210 0.787 0.130; print rows at 600; 1 print things in the room; /dev/shm/gp/slot/mouth.rough.t700.png
+[rough] 28.2 s
+MEASURED [mouth, film] HEAD aa0649e90699c970eaccbfaef74c6cabb6a31a07, 0 lines of git status; night.later seed 1987 tick 500; the camera table at 0.210 0.787 0.130; print rows at none; 0 print things in the room; /dev/shm/gp/slot/mouth.film.t500.png
+MEASURED [mouth, film] HEAD aa0649e90699c970eaccbfaef74c6cabb6a31a07, 0 lines of git status; night.later seed 1987 tick 630; the camera table at 0.210 0.787 0.130; print rows at 600; 1 print things in the room; /dev/shm/gp/slot/mouth.film.t630.png
+MEASURED [mouth, film] HEAD aa0649e90699c970eaccbfaef74c6cabb6a31a07, 0 lines of git status; night.later seed 1987 tick 700; the camera table at 0.210 0.787 0.130; print rows at 600; 1 print things in the room; /dev/shm/gp/slot/mouth.film.t700.png
+[film] 220.8 s
+DONE mouth
+MEASURED [base, rough] HEAD afbf2b661989ffb1e22365b89923ad9d2292e47c, 0 lines of git status; night.later seed 1987 tick 500; the camera table at 0.210 0.787 0.130; print rows at none; 0 print things in the room; /dev/shm/gp/slot/base.rough.t500.png
+MEASURED [base, rough] HEAD afbf2b661989ffb1e22365b89923ad9d2292e47c, 0 lines of git status; night.later seed 1987 tick 630; the camera table at 0.210 0.787 0.130; print rows at 600; 1 print things in the room; /dev/shm/gp/slot/base.rough.t630.png
+MEASURED [base, rough] HEAD afbf2b661989ffb1e22365b89923ad9d2292e47c, 0 lines of git status; night.later seed 1987 tick 700; the camera table at 0.210 0.787 0.130; print rows at 600; 1 print things in the room; /dev/shm/gp/slot/base.rough.t700.png
+[rough] 28.5 s
+MEASURED [base, film] HEAD afbf2b661989ffb1e22365b89923ad9d2292e47c, 0 lines of git status; night.later seed 1987 tick 500; the camera table at 0.210 0.787 0.130; print rows at none; 0 print things in the room; /dev/shm/gp/slot/base.film.t500.png
+MEASURED [base, film] HEAD afbf2b661989ffb1e22365b89923ad9d2292e47c, 0 lines of git status; night.later seed 1987 tick 630; the camera table at 0.210 0.787 0.130; print rows at 600; 1 print things in the room; /dev/shm/gp/slot/base.film.t630.png
+MEASURED [base, film] HEAD afbf2b661989ffb1e22365b89923ad9d2292e47c, 0 lines of git status; night.later seed 1987 tick 700; the camera table at 0.210 0.787 0.130; print rows at 600; 1 print things in the room; /dev/shm/gp/slot/base.film.t700.png
+[film] 222.3 s
+DONE base
