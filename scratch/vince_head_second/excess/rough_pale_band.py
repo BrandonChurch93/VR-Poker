@@ -3,7 +3,7 @@
 draw, no bar moved; nothing written but its print. Report 207 found on rough, straight under the gap of the lips' line at rest, a band of
 close px that read pale (q under 13, luma over 120) and over the files' unlit level, which the raster calls "behind the lips". This reads
 by the files what could stand there: the same surface, or another surface (teeth, gums, tongue) lying right behind it.
-THE RECIPE, written before any of its numbers was read (Dec 10, 2026; the clock as I last read it before this line: 10:46:22 AM MT):
+THE RECIPE, written before any of its numbers was read (Dec 10, 2026; the clock as I last read it before this line: 10:45:59 AM MT; the first push of this file, 25da0b69, carried here a time I had not read, struck by this commit before any run):
  per tier (rough is the object; film beside it by the same sums), on the close view (13.3 degrees) and the earlier rest read
   restb.<tier>.json, the same region of close px as line12_spot_close.py's grids (the map fitted the same way, thin).
  for each close px, at its middle: EVERY triangle of the head whose projection holds that point, with its depth there (interpolated as
