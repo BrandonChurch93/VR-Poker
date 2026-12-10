@@ -1,0 +1,16 @@
+file base.film.glb; shapes set on the head 12 (jawOpen, mouthSmileLeft, mouthSmileRight, mouthLowerDownLeft, mouthLowerDownRight, mouthUpperUpLeft, mouthUpperUpRight, browInnerUp, browOuterUpLeft, browOuterUpRight, cheekSquintLeft, cheekSquintRight); on teeth_upper mouthSmileLeft, mouthSmileRight; on teeth_lower jawOpen, mouthLowerDownLeft, mouthLowerDownRight
+OWN (teeth_upper alone): the row on x -40.0 to +39.6 mm (796 columns of 0.1 mm); tenths (mm): at -x 15.44, middle 21.22, at +x 15.35: 0.728 and 0.724 of the middle; end bands of a sixth against the middle third: 16.01, 20.87, 16.25: 0.767 and 0.779; the outermost 8 in 100: 15.19 and 15.02: 0.728 and 0.720 of the middle third
+   every 20th of the row (x mm: height mm): -40.0: 4.5 -36.0: 16.0 -32.0: 16.7 -28.0: 16.8 -24.0: 20.4 -20.1: 18.6 -16.1: 18.4 -12.1: 17.1 -8.1: 21.8 -4.2: 21.9 -0.2: 18.0 +3.8: 21.9 +7.8: 22.0 +11.7: 19.0 +15.7: 19.1 +19.7: 19.0 +23.7: 20.6 +27.6: 17.1 +31.6: 17.0 +35.6: 16.1 +39.6: 4.5
+SEEN (with the head and the lower teeth before it): the row on x -40.0 to +39.6 mm (796 columns of 0.1 mm); tenths (mm): at -x 9.97, middle 12.64, at +x 10.69: 0.789 and 0.846 of the middle; end bands of a sixth against the middle third: 10.07, 12.41, 10.64: 0.811 and 0.857; the outermost 8 in 100: 9.87 and 10.62: 0.796 and 0.856 of the middle third
+   every 20th of the row (x mm: height mm): -40.0: 4.5 -36.0: 10.1 -32.0: 10.4 -28.0: 10.2 -24.0: 11.4 -20.1: 10.0 -16.1: 11.0 -12.1: 10.0 -8.1: 12.8 -4.2: 13.0 -0.2: 12.0 +3.8: 12.8 +7.8: 12.8 +11.7: 11.4 +15.7: 11.0 +19.7: 10.1 +23.7: 11.3 +27.6: 10.3 +31.6: 10.9 +35.6: 10.9 +39.6: 4.5
+SEEN: right above the row's top px, columns: skin 793, hollow 3; right under its lowest px: hollow 796
+OWN px not SEEN: 60500 of 149640 (40.4 in 100); what stands before them: skin 60500
+   the tenth at -x: OWN mean 15.44 mm, SEEN mean 9.97 mm, hidden 5.48 mm a column
+   the middle tenth: OWN mean 21.22 mm, SEEN mean 12.64 mm, hidden 8.58 mm a column
+   the tenth at +x: OWN mean 15.35 mm, SEEN mean 10.69 mm, hidden 4.66 mm a column
+paint of teeth_upper (COLOR_0 as stored, Lum of 1.0) at its SEEN points, by mm under the row's top seen px of the column:
+   1.0 to 2.0 mm: 60 points, Lum median 0.398, least 0.292, most 0.488
+   2.0 to 3.0 mm: 45 points, Lum median 0.389, least 0.273, most 0.508
+   3.0 to 5.0 mm: 1 points, Lum median 0.335, least 0.335, most 0.335
+   5.0 to 8.0 mm: 82 points, Lum median 0.782, least 0.460, most 0.999
+   8.0 to 12.0 mm: 175 points, Lum median 0.749, least 0.401, most 0.999

@@ -1,0 +1,5 @@
+file base.film.glb; columns of the seen upper row 796 (0.1 mm each), x -40.0 to +39.6 mm
+skin right above the row's top px that looks down (face normal y under -0.3), the run from the tooth top up: columns with a run 220 of 796; mean 0.30 mm, median 0.00 mm, most 2.20 mm; over 1 mm in 94 columns, over 3 mm in 0
+   by tenths of the row: at -x 0.00 mm, middle 0.00 mm, at +x 0.70 mm; all runs together 24.1 sq mm
+   the first skin px above the tooth top, its face normal y: median +0.01, least -0.93, most +0.71; under -0.3 in 220 columns, under -0.7 in 124
+   of the first 3 mm of skin above the tooth top, the share that looks down: mean 0.158; by tenths: at -x 0.340, middle 0.000, at +x 0.416

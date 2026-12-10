@@ -1,0 +1,5 @@
+file base.rough.glb; columns of the seen upper row 751 (0.1 mm each), x -39.2 to +35.8 mm
+skin right above the row's top px that looks down (face normal y under -0.3), the run from the tooth top up: columns with a run 619 of 751; mean 1.13 mm, median 0.30 mm, most 8.30 mm; over 1 mm in 146 columns, over 3 mm in 95
+   by tenths of the row: at -x 0.22 mm, middle 0.76 mm, at +x 0.80 mm; all runs together 84.9 sq mm
+   the first skin px above the tooth top, its face normal y: median -0.83, least -0.99, most +0.99; under -0.3 in 619 columns, under -0.7 in 420
+   of the first 3 mm of skin above the tooth top, the share that looks down: mean 0.439; by tenths: at -x 0.104, middle 0.253, at +x 0.270
