@@ -2061,3 +2061,34 @@ is read here and no row is written for one. No line of cap.ts or takeoff.ts chan
 **Not read.** The tick on which the flare was named (between 1300 and 1350). Why the table gives the glass a
 place by the floor and not on the felt: the table's landing, not the shop's. The state's `shop.bought` still
 lists the flare after it has gone; whether that list is meant to keep an order that has gone is not read here.
+
+## 38. Seed 166's row: what being the file's first row costs, a read (4:20 PM MT)
+
+**What this is.** A read on the local merge fcab55c7 checked out detached, 4:16 to 4:19 PM MT, six runs of
+tests/shop.nightover-press.test.ts alone, one at a time, no browser, the free disk printed before each and read
+(6,104 MB each time). No file changed; no row, bar, pin or limit touched; nothing named. Command:
+`npx vitest run --project unit tests/shop.nightover-press.test.ts --reporter=json --outputFile=<file>`, whole
+(B1, B2), and with vitest's own `-t "the game's refusal"` (R1, R2) or `-t "seed 1:"` (T1, T2), so that one long
+row runs as the first and only row of the file and the others are skipped. Every run exit 0. Logs
+/tmp/fg/lv/l6/ (log.txt, B1, R1, T1, R2, T2, B2 .json and .out).
+
+| the row | run first in the file, ms | run later in the file, ms |
+|---|---|---|
+| seed 166's night | 21,701 and 21,474 (B1, B2) | not read: it is the file's first row |
+| the refusal, which plays seed 166's night again | 21,310 and 21,875 (R1, R2) | 19,703 and 19,538 (third, B1, B2) |
+| seed 1's night | 20,951 and 21,548 (T1, T2) | 20,081 and 19,725 (second, B1, B2) |
+
+All MEASURED.
+
+**What is read.**
+- A row that runs first reads longer than the same row run later in the file: the refusal by 1,607 to 2,337 ms,
+  seed 1's row by 870 to 1,823 ms.
+- The refusal run first (21,310 and 21,875) reads as seed 166's own row does first (21,474 and 21,701). So
+  seed 166's row is the longest of its file because it is the first, not because of its night: STATED from the
+  six runs, two reads of each.
+- With section 35: alone, about 1.6 to 2.3 s of that row is what a first row costs; beside two other files
+  from the start it reads 2.7 to 3.3 s longer still, and the rows after it 0 to 1.3 s longer.
+
+**What it does not tell.** What a first row does that a later one does not (the first run of the game's code
+in a fresh worker is a guess of mine, not read). The one red read of 31,285 in the group: not reached, cause
+UNKNOWN. No bar in ms is drawn from this machine. No time limit is touched.
