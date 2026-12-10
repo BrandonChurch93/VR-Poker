@@ -2168,7 +2168,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         const wz = _kClipHold.z + (servePlan.target[2] - _kClipHold.z) * kw;
         serveRig.applyArm(servePlan, () => wristGuard.apply());
         root.updateMatrixWorld(true);
-        keysHandOver(keysUpperR, keysForeR, keysHandR, keysCupR, body.holds.R, wx, wy, wz, wx - _kSh.x, wz - _kSh.z, kw);
+        // B5551 (1), scratch: the wrist's guard holds after the hand is levelled; the arm alone is turned after it.
+        keysHandOver(keysUpperR, keysForeR, keysHandR, keysCupR, body.holds.R, wx, wy, wz, wx - _kSh.x, wz - _kSh.z, kw, () => wristGuard.apply());
         root.updateMatrixWorld(true);
       } else {
         serveRig.applyArm(servePlan, () => wristGuard.apply());

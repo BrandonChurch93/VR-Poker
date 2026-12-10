@@ -27,6 +27,8 @@ export const KEYS_CARRY_RISE_M = 0.03;
 export const KEYS_WAY_RISE_M = 0.04;
 /** The ticks over which the arm comes in over the clip's pose and goes out again. */
 export const KEYS_BLEND_TICKS = 10;
+/** B5551 (1): turns of the arm alone after the wrist's guard has held, so the hold stands on the place again. */
+export const KEYS_ARM_ALONE_TURNS = 2;
 /** How far beyond the hold the knuckle `middle_1_R` stands with the hand level (measured 53.8 mm on the built body). */
 export const KEYS_KNUCKLE_M = 0.055;
 /** The most he leans for it (the take-off's own most for a carry, ./takeoff.ts). */
@@ -161,6 +163,12 @@ const levelHand = (hand: THREE.Object3D, cup: THREE.Object3D, hold: THREE.Object
  * After the arm's rig: turns his right hand level over the felt and turns the arm's two bones so the body's hold
  * stands on (`wx`, `wy`, `wz`), or as near it as the arm is long. The elbow keeps the side the rig gave it. The
  * bones' parents must be up to date; nothing is kept.
+ *
+ * THE WRIST (the lead's B5551 (1), scratch; the row's bar (e)): with `guard` (his scene's own wrist guard,
+ * ./wrist.ts) the hand is levelled, THEN the guard clamps the wrist to its three limits, and only the arm's two
+ * bones are turned after that, so the wrist the guard left is the wrist that is drawn: the hand is as level as
+ * the wrist may bend, no more. Two more turns of the arm alone bring the hold onto the place again (the hand
+ * rides on the forearm's turn). Without `guard` the form of 6d94b5d7 stands (the hand levelled last, no clamp).
  */
 export const keysHandOver = (
   upper: THREE.Object3D,
@@ -174,10 +182,11 @@ export const keysHandOver = (
   headX: number,
   headZ: number,
   weight: number,
+  guard?: () => void,
 ): void => {
   if (!(weight > 1e-4)) return;
-  for (let round = 0; round < 2; round++) {
-    levelHand(hand, cup, hold, headX, headZ, weight);
+  /** Turns the arm's two bones so the hold stands on the place, the hand held as it stands to the room. False: no arm to turn. */
+  const armToPlace = (): boolean => {
     // Where the wrist must stand for the hold to stand on the place.
     hold.getWorldPosition(_hH);
     hand.getWorldPosition(_hB);
@@ -186,7 +195,7 @@ export const keysHandOver = (
     fore.getWorldPosition(_hE);
     const a = _hE.distanceTo(_hS);
     const b = _hB.distanceTo(_hE);
-    if (!(a > 1e-6) || !(b > 1e-6)) return;
+    if (!(a > 1e-6) || !(b > 1e-6)) return false;
     const d = Math.max(Math.abs(a - b) + 1e-4, Math.min(a + b - 1e-4, _hP.distanceTo(_hS)));
     // The elbow's bend for that distance, about the axis it bends on now.
     _hU.subVectors(_hS, _hE);
@@ -207,6 +216,19 @@ export const keysHandOver = (
       _hQ.setFromUnitVectors(_hU.normalize(), _hV.normalize());
       turnInRoom(upper, _hQ);
     }
+    return true;
+  };
+  for (let round = 0; round < 2; round++) {
+    levelHand(hand, cup, hold, headX, headZ, weight);
+    if (guard) {
+      guard();
+      upper.updateMatrixWorld(true);
+    }
+    if (!armToPlace()) return;
   }
-  levelHand(hand, cup, hold, headX, headZ, weight);
+  if (!guard) {
+    levelHand(hand, cup, hold, headX, headZ, weight);
+    return;
+  }
+  for (let more = 0; more < KEYS_ARM_ALONE_TURNS; more++) if (!armToPlace()) return;
 };
