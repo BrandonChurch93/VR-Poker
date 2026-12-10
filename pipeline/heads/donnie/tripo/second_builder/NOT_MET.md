@@ -3080,3 +3080,12 @@ px for px at both angles; the count by places reads 1 px at 13.3 where the drawe
 
 UNKNOWN: the drawer ss at this state (not drawn); the other 628 triangles of area 0 at rest (the count reads them not at
 the front here); other states of play. Nothing mended; no head file changed.
+
+## 5:29 AM MT, Dec 10: the page's own seat state on the drawer ss: 0 px (a read; no mend)
+
+Job 1075 (`job_1075_area0_own_state_ss.sh`; scratch stills, not in git, sent to no one): the same tree and state as jobs
+1072 and 1074, drawer ss. MEASURED by `stills_px_that_differ_with_their_places.py`'s print
+(`scratch_area0_drawn_at_the_pages_own_seat_state_px_at_26_less45_ss.json`, `..._at_13_less45_ss.json`): the standing
+rough's still against the still of the copy without the 45: 0 px differ at 26.3; 0 px differ at 13.3. So at the page's own
+state for the look held on the seat both drawers give the same px with and without those 45 triangles. UNKNOWN: other
+states of play. Nothing mended; no head file changed.

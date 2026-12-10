@@ -1,0 +1,29 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/stills_px_that_differ_with_their_places.py",
+ "says": "the page's own seat state; 13.3, ss, rough 0ede6f9a against the copy without the 45",
+ "rows": [
+  {
+   "pair": "own13less45ss",
+   "a": "/dev/shm/rr3/a0/own.with.ss.13.png",
+   "b": "/dev/shm/rr3/a0/own.less45.ss.13.png",
+   "aSha256": "1f6122888a53cce8835a806e9016bc91498aeb09f97a1060a1e58daa4ea411fd",
+   "bSha256": "1f6122888a53cce8835a806e9016bc91498aeb09f97a1060a1e58daa4ea411fd",
+   "px": [
+    1600,
+    900
+   ],
+   "pxThatDiffer": 0,
+   "over8": 0,
+   "over16": 0,
+   "over32": 0,
+   "greatest": 0,
+   "box": null,
+   "splitAtColumn": 754,
+   "leftOfTheSplit": 0,
+   "rightOfTheSplit": 0,
+   "over8LeftOfTheSplit": 0,
+   "over8RightOfTheSplit": 0,
+   "places": []
+  }
+ ]
+}
