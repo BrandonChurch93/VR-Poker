@@ -1,0 +1,6 @@
+stamp "PR101 begins: B5802 (3) scratch stills on rough, bfa3d3fa then 1713e7ab (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5802/stills.mjs --mode draw --tier rough --out /tmp/stills_b5802/bfa3d3fa --frames /tmp/stills_b5802/bfa3d3fa/laugh_frames.json > /tmp/stills_b5802/rough_bfa.log 2>&1; stamp "stills rough on bfa3d3fa exit $? (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+sleep 10
+step 1713e7ab4d53fb29803702c0f482b4a38b4666b4 l_t76_st_co1713 none
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5802/stills.mjs --mode draw --tier rough --out /tmp/stills_b5802/1713e7ab --frames /tmp/stills_b5802/bfa3d3fa/laugh_frames.json > /tmp/stills_b5802/rough_1713.log 2>&1; stamp "stills rough on 1713e7ab exit $? (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+stamp "PR101 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"

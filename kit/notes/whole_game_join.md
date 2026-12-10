@@ -5923,3 +5923,14 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   - Nothing NOT MET in the build half. Not run (not asked now): the whole `npm test`, `npm run parts`.
 - The scratch stills (B5802 (3)): script `kit/notes/whole_game_join_tools/stills_b5802.mjs` (run from outside the tree, so the tree stays clean). Rest: take hand.before-draw, seed 1987, frame 33, view room.v1, as my earlier men.mjs stills (MEASURED from pipeline/look/bench/whole_game_join1/men_seat_film.png.record.json: seed 1987, preset hand.before-draw, frame 33, 2720x1530 film). My earlier seat stills held NO laugh; so the laugh's frame is found, not chosen: take night.first, seed 1988, each man's laugh line alone (Sal F1.03, Vince C6.21, Donnie F1.33, the three clips tests/faces.laugh-squeeze.test.ts names), captions off; a scan on rough at 320x180 reads jawOpen of his head at every frame and the first frame of the greatest jawOpen is drawn. The same frames and cameras are used on 1713e7ab. PR100 (the scan on bfa3d3fa) placed 4:27 AM.
 - Clock reads: 4:17:37, 4:22:09, 4:22:52, 4:26:40 AM.
+
+### 4:48 AM MT, Dec 10: (1744) sent; the scan of the three laugh lines on bfa3d3fa
+- (1744) to the lead at 4:32 AM: the build half (all MEASURED, nothing NOT MET), the stills' state and the STATED method for the laugh's peak.
+- MEASURED (PR100, `n27_prio.keep100`, exit 0, 0 status lines, 4:26:54 to 4:45:29 AM), on bfa3d3fa81434d2aed95b7bc658c187efdcc04c9, rough, 320x180, take night.first seed 1988, each line alone, captions off, 601 frames each (1,200 ticks), jawOpen of the man's head read at every frame (`stills_b5802/laugh_frames.bfa3d3fa.json` holds all 601 values a man):
+  - Sal F1.03: greatest jawOpen 0.22 at frame 68, 1 frame at that value.
+  - Vince C6.21: greatest jawOpen 0.36 at frame 83, 1 frame at that value.
+  - Donnie F1.33: greatest jawOpen 0.6 at frame 88, 1 frame at that value.
+- These three frames are what "his laugh's peak" means in the scratch stills: a measure, not a choice of mine; UNKNOWN whether it is the frame a builder would name (Sal's browser file reads F1.03 at frame 124, Vince's at frames 40 and 46 of C6.21).
+- PR101 (`n27_prio.keep101`) placed 4:49 AM: the 7 rough stills on bfa3d3fa, then the same 7 on 1713e7ab4d53fb29803702c0f482b4a38b4666b4, same frames and cameras.
+- Back reader's line 4:34 AM (STATED): unit whole on bfa3d3fa alive since 3:36:00 AM; red so far 11 files, 28 rows, all on the list; none off the list. Third reader's line 4:38 AM (STATED): browser whole 37 of 83 files, 9 failed rows, all named before; none off the list; end about 5:23 AM.
+- Clock reads: 4:27:25, 4:31:42, 4:37:49, 4:39:31, 4:48:25 AM.
