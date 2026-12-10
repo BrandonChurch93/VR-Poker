@@ -1,0 +1,118 @@
+join_line_read.print.txt -- the print of join_line_read.sh (scratch fe1e37ee, pushed before its run; exit 0; ended 11:00:03 AM MT, Dec 10, 2026). Names and blob ids only, by GitHub's API; no tree fetched, no draw, nothing changed. No word made.
+my game tree's head: a47f466e2f4d11cdef65c575f29c4b79b0c02634 | the joined tip: bfa3d3fa81434d2aed95b7bc658c187efdcc04c9
+compare mine...tip: diverged, the tip ahead 159, behind 3; merge base e70b61c8a3bd4cbda7e5cff71a799acedd35f9ab; files the tip changed since the base: 153
+== those files by place (count, place):
+     37 pipeline/heads
+     30 pipeline/look
+     22 src/scenes
+      7 public/assets
+      6 src/faces
+      5 pipeline/faces
+      2 src/world
+      2 src/shop
+      2 pipeline/mouth
+      2 kit/notes
+      1 vite.config.ts/
+      1 tools/clip.mjs
+      1 tests/world.flare.light.test.ts
+      1 tests/table.turnshort.test.ts
+      1 tests/table.letfall.test.ts
+      1 tests/shop.waitcomes.test.ts
+      1 tests/shop.tablewait.test.ts
+      1 tests/shop.flarewall.browser.test.ts
+      1 tests/shop.flareglow.browser.test.ts
+      1 tests/scene.vince.body-wholestep.test.ts
+      1 tests/scene.sal.smoke-track.test.ts
+      1 tests/scene.sal.money-top-landing.test.ts
+      1 tests/scene.sal.idle-sipcut.test.ts
+      1 tests/scene.sal.ended-pace.test.ts
+      1 tests/scene.sal.collar-cap.test.ts
+      1 tests/scene.sal.b707-sip-look.test.ts
+      1 tests/scene.donnie.body-wholestep.test.ts
+      1 tests/page.b5071-heldframe.test.ts
+      1 tests/page.b4797-uploads.test.ts
+      1 tests/mouth.bake.test.ts
+      1 tests/men.siprelease.test.ts
+      1 tests/men.sip.test.ts
+      1 tests/men.reachjoins.test.ts
+      1 tests/men.pacejoin.test.ts
+      1 tests/men.outsidesip.test.ts
+      1 tests/men.joinread.test.ts
+      1 tests/men.headturn.test.ts
+      1 tests/men.followhand.test.ts
+      1 tests/faces.vince-pick-teeth-slit.browser.test.ts
+      1 tests/faces.vince-pick-lip-crossing.browser.test.ts
+      1 tests/faces.vince-between-lines-rest.test.ts
+      1 tests/faces.sal-cigar-mouth-hold.test.ts
+      1 tests/faces.sal-cigar-b5539-ease.test.ts
+      1 tests/faces.head.vince.test.ts
+      1 tests/faces.downward-head-cap.test.ts
+      1 tests/faces.config.test.ts
+      1 src/core
+      1 src/capture
+== blob by blob, files I take the page to read for Vince's head (mine = my game tree's head, tip = the joined tip):
+  DIFFER  src/world/lights.ts  mine f4ad45012514b5089d3cd818536fe4f0fd9da054  tip 100e9233f64047534d45888269ca2980d3b27735
+  DIFFER  src/world/materials.ts  mine b90ca626b9107ec724525d9f536c79a4fca6e100  tip 2f0ed31153a0504d179dc6b5417fff82b0df0925
+  DIFFER  src/faces/face.ts  mine 4c268e7e126823b2bee595a5cadc42f1a61ad5e2  tip 13a74e0c1aa51d2d18f88e30df719d3789116eaf
+  DIFFER  src/faces/head.ts  mine c577502a34995d4c28778f305a1398ff06eb31a7  tip 9988414b864f376d78dd75d822e1be9451526186
+  DIFFER  src/faces/live.ts  mine 7e97ad2ae89ca7805ee50d32c9159ee091f1f27e  tip 69c900b9e474169969662e3ac06ed3a1a480c8e8
+  DIFFER  src/faces/names.ts  mine 5463d1aa227f5a75342713e4ac06d4e5bba50c76  tip c630f8ff25735f22bfc420aeb7185b176ea7b052
+  DIFFER  src/faces/rest.ts  mine d5f28d0627fd3ef069ca78553fe40b5fe0f9c19e  tip c98f6b21a75c77253d082d7d0df2b1b3750975e0
+  DIFFER  src/faces/types.ts  mine c0025c3e768c9a13d37865dfa71e6fe73b46b6f6  tip 5c30a3548fa2cf097dc95a5549fedfd4493f3028
+  DIFFER  src/scenes/vince/built/head.json  mine 89f3c18cdbd8315bbdacc6260b3094517b602dd2  tip 3936255949b6820d91e529840d6227d74d53919e
+  DIFFER  src/scenes/vince/built/man.ts  mine e25d7a5a54c3eaadf18af2f8dc2e201c027b7862  tip 8e1f0f5dd60ff52bf976448e018bb18df0d31f04
+  DIFFER  src/scenes/men/headsum.ts  mine 4244c37c539d01b3d797590c32e3f6b01bcc46d7  tip 341fba0ab03ff3c8f3ed972647f387773486d5bb
+  DIFFER  src/scenes/men/lips.measured.json  mine d0a74cab65d96a3aa0d4565aa81f8532c0de8379  tip fe5fc24b696e939e7128691d2edb9d1315cdf9a6
+  DIFFER  src/scenes/men/holds.measured.json  mine 0f28367e61f8084f4f1af4424715949a97eb3749  tip 8785c64d7461e145cdff5f09f8be85e8758fc52b
+  DIFFER  src/scenes/men/lookhold.ts  mine f0ca6332933ac087d473cb5cc94842c942cad923  tip 3736b06853eeea4ba586609ade51dcbc67b5b148
+  DIFFER  src/scenes/men/reach.ts  mine b9b655fed7986ff5cef0e9f92cc5032cc35e2dd4  tip d7ff98efeea55fcfea5757e6480078f77ebc6a78
+  SAME  config/look.json  mine 15a5ac9440b2c54cb020ee9eef2e06e6a6486257  tip 15a5ac9440b2c54cb020ee9eef2e06e6a6486257
+== the head's two files:
+  the joined tip:
+    vince-head.film.glb ce2108cbbc380eef25c1ad16bf692e433231bf95 9989532 B
+    vince-head.rough.glb b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B
+  my game tree's head:
+    100644 blob ce2108cbbc380eef25c1ad16bf692e433231bf95 9989532	public/assets/men/vince-head.film.glb
+    100644 blob b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896	public/assets/men/vince-head.rough.glb
+  my game tree's working files (git hash-object):
+    vince-head.film.glb ce2108cbbc380eef25c1ad16bf692e433231bf95
+    vince-head.rough.glb b8de1b3f95d5de4ba7b3567688b892013957f8fc
+  the placed pair, agent/head-vince 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7:
+    100644 blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532	public/assets/men/vince-head.film.glb
+    100644 blob b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896	public/assets/men/vince-head.rough.glb
+  the film stills I hold were drawn of (drawB.out, its line 3):
+    BEFORE 4:32:47 AM: mem avail 7183 MB; root free 2523M; shm free 3979M; head 4bcaaff2
+== src/world/materials.ts, mine against the tip, the lines that differ:
+>   uFlarePos: { value: THREE.Vector3 };
+>   uFlareColour: { value: THREE.Color };
+>   uFlareLevel: { value: number };
+>     uFlarePos: { value: new THREE.Vector3() },
+>     uFlareColour: { value: new THREE.Color(0xff3418) },
+>     uFlareLevel: { value: 0 },
+> uniform vec3 uFlarePos;
+> uniform vec3 uFlareColour;
+> uniform float uFlareLevel;
+<     reflectedLight.indirectDiffuse = sum * material.diffuseColor;
+<     // The shine: tighter and stronger the smoother the surface.
+<     reflectedLight.directSpecular = material.specularColor * uRelight.z * (tight * 0.04) * (fromLamp * shineLamp + fromNeon * shineNeon);
+>     vec3 specSum = fromLamp * shineLamp + fromNeon * shineNeon;
+>     if (uFlareLevel > 0.0) {
+>       vec3 toFlareW = uFlarePos - wRoom;
+>       float dF = length(toFlareW);
+>       float attenF = pow(clamp(1.0 - pow(dF / 6.0, 4.0), 0.0, 1.0), 2.0) / (dF * dF + 1.0);
+>       vec3 toFlareV = normalize((viewMatrix * vec4(uFlarePos, 1.0)).xyz + vViewPosition);
+>       float ndlF = max(dot(normal, toFlareV), 0.0);
+>       vec3 fromFlare = uFlareColour * (uFlareLevel * attenF * ndlF);
+>       sum += fromFlare;
+>       float shineFlare = pow(max(dot(normal, normalize(toFlareV + toEye)), 0.0), tight);
+>       specSum += fromFlare * shineFlare;
+>     }
+>     reflectedLight.indirectDiffuse = sum * material.diffuseColor;
+>     // The shine: tighter and stronger the smoother the surface.
+>     reflectedLight.directSpecular = material.specularColor * uRelight.z * (tight * 0.04) * specSum;
+== src/world/lights.ts, mine against the tip: lines that differ: 44
+== src/scenes/vince/built/head.json, mine against the tip:
+6c6
+<   "head.film": "public/assets/men/vince-head.film.glb blob 72111dd267045354bc5684d048816b2779a702a1",
+---
+>   "head.film": "public/assets/men/vince-head.film.glb blob ce2108cbbc380eef25c1ad16bf692e433231bf95",
