@@ -2,21 +2,35 @@
 // The bars are kit/notes/shop/PRINT-PICTURE-BARS.md on the shop's notes branch, P1 to P14; what needs no page is in
 // src/shop/printpicture.ts. Here: the targets, the lens's draw and the field on each kept print's face.
 //
-// FORM A (the lead's B5338 (b)): one whole draw of the room through the lens on the snap's frame, and none on any
-// other frame. The draw is made when the eye's own draw of that frame has ended (the scene's onAfterRender), so
-// that the lamp's and the flare's shadows are that frame's own and are not drawn again, and so that the eye's draw
+// FORM A (the lead's B5338 (b)), AS THE COUNT: each shape the lens sees is drawn once, one whole draw of the room
+// through the lens in sum, begun on the snap's frame, of the room as it stood on the snap's tick.
+// THE SPREAD (the lead's B5656, B5672; kit/notes/shop/LENS-SPREAD-WORDS.md): on the rough tier that one draw is
+// made in PARTS, whole shapes each, on the snap's frame and the frames after it. A frame's part is what fits the
+// room left under budgets.rough: the bars less the larger of what this frame has drawn when the eye's draw ends
+// and what the frame before drew in all (the lens's own part not counted). The solid shapes go by triangles,
+// largest first; the shapes that are seen through, that write or test no depth, or that carry a draw order of
+// their own go together, after every solid one, so that three.js orders them among themselves as in one draw.
+// Where nothing left fits a frame's room, the solid shape of the fewest triangles (or, with no solid one left,
+// the others together) is drawn all the same and the part is told as `over`: the snap's frame always holds a
+// part, and a picture is not left unmade. The first part clears the target; the later ones draw onto it.
+// The room is kept at the first part and written in for each later one (src/shop/lenskeep3d.ts): the picture is
+// of one tick. The same tick drawn again holds no part. A film or preview still has no such bar: its whole draw
+// is one part, on the snap's frame.
+// Each part is made when the eye's own draw of that frame has ended (the scene's onAfterRender), so that the
+// lamp's and the flare's shadows are the snap's frame's own and are not drawn again, and so that the eye's draw
 // is over before anything of it is touched (src/core/instances.ts fills each drawn row for the camera of the draw
 // in hand: a draw inside the eye's own would leave the lens's rows in it). What the renderer held is put back: its
 // target, its headset flag, its shadow flag and its counts; the lens's draws and triangles are kept apart
-// (`lensCost`). A film still draws the room 16 times: the lens's draw follows the first.
+// (`lensCost`, `parts`). A film still draws the room 16 times: the lens's draw follows the first.
 // The field is one flat shape of two triangles on the print's face (`shop.print.field.N`): the paper's own
 // material numbers (src/shop/props3d.ts, the plain piece: roughness 0.7, metalness 0), its colour the plain
 // colour times (1 - m) plus the picture times m, m by the row's two ticks (developShare). It is laid on the
 // table's thing of the print (thingOfPrint); the table draws the plain print under it (the lead's B5282).
-// ON THE LENS'S OWN TICK THE FIELD IS LAID WITH m AT 0: the target is not yet drawn when the eye's draw of that
-// frame is made, so the field is the plain colour in that frame however often the frame is drawn (m there would
-// be 1 or 2 of 240 in a capture, up to 4 of 240 in live play); the field's program is made in that frame and not
-// in a later one (bar P8). The print's own field is left out of its own lens's draw: its target is drawn into.
+// UNTIL THE PICTURE IS WHOLE THE FIELD IS LAID WITH m AT 0, through the frame of the last part, however often
+// that frame is drawn: the target is not whole when the eye's draw of that frame is made. From the next frame it
+// is laid with the row's own m (`prints[].drawn` tells the m it is laid with). The field's program is made in the
+// snap's frame and not in a later one (bar P8). The print's own field is left out of its own lens's draw: its
+// target is drawn into.
 // THE HAND THAT HOLDS THE CAMERA IS LEFT OUT OF THE LENS'S DRAW BY ITS OWN NAME (the lead's B5561 (6)): the root
 // the hands name `hands.built.<side>` (the hand, its cuff and its sleeve) of the side that holds the camera's
 // thing on the tick the draw is asked for is not shown while the lens's draw is made, and is shown again as it was
@@ -26,30 +40,42 @@
 // is left out.
 // WHAT STANDS OUTSIDE THE LENS'S VIEW IS LEFT OUT OF THE LENS'S DRAW (the lead's B5574 (5); src/shop/lensview3d.ts):
 // by its sphere or its box against the lens's six planes, read once in that draw, and shown again after it.
-// A row with no picture: first met late (bar P2), or met in time with no camera thing in the room, or its frame
-// was never drawn by a scene this drawer stands in. Each is named in `late` and stays plain.
+// A row with no picture: first met late (bar P2), or met in time with no camera thing in the room, or met while
+// another row's draw is still in parts, or its frame was never drawn by a scene this drawer stands in. Each is
+// named in `late` and stays plain.
 import * as THREE from "three";
 import { config, type ShowcaseConfig } from "../core/config";
 import type { FrameInfo, HandSide, Thing, World } from "../core/world";
 import { KINDS } from "../scenes/table/kinds";
+import { buildLensKeep, type LensKeepTold } from "./lenskeep3d";
 import { leaveOutOfView, showAgain } from "./lensview3d";
 import { HAND_ROOT, PRINT_PICTURE, PictureSlots, developShare, holdingHand, lensOf, snapInTime, thingOfPrint } from "./printpicture";
 
 export interface PrintPicturesLast {
   /** The targets alive. */
   targets: number;
-  /** The lens's draws made since the drawer was put up, the world's tick of each, and the renderer's own count of the last. */
+  /** The lens's whole draws begun since the drawer was put up, the world's tick each began on, and the renderer's own count of the last, its parts summed. */
   lensDraws: number;
   lensTicks: number[];
   lensCost: { calls: number; triangles: number } | null;
+  /**
+   * Every part drawn since the drawer was put up: its row, the tick it was drawn on, the renderer's own count of it,
+   * its shapes, its time here with the keeping and the handing back (ms), the room it was chosen for (null: no bar
+   * on this tier) and whether it was drawn over that room.
+   */
+  parts: { row: string; tick: number; calls: number; triangles: number; shapes: number; ms: number; room: { calls: number; triangles: number } | null; over: boolean }[];
+  /** What was kept at the last snap whose draw took more than one part; null when none has. */
+  kept: LensKeepTold | null;
+  /** Shapes that left the scene before their part came. */
+  lensGone: number;
   /** The shapes left out of the last lens's draw for standing outside its view, and the time that reading took here, ms. */
   lensView: { leftOut: number; ms: number } | null;
   /** What the drawer has made since it was put up. */
-  made: { targets: number; textures: number; materials: number; shapes: number };
+  made: { targets: number; textures: number; materials: number; shapes: number; maps: number };
   /** The kept rows left plain because they were first met late (bar P2). */
   late: string[];
-  /** Each kept row: its thing's id, whether it has its picture, how far it has come up. */
-  prints: { row: string; thing: string | null; picture: boolean; share: number }[];
+  /** Each kept row: its thing's id, whether its picture is whole, how far it has come up, and the share its field is laid with. */
+  prints: { row: string; thing: string | null; picture: boolean; share: number; drawn: number }[];
 }
 
 export interface PrintPictures {
@@ -58,7 +84,7 @@ export interface PrintPictures {
   draw(world: Readonly<World>, frame: FrameInfo | undefined): void;
   /** What stood at the frame last drawn: for the capture tools and the tests. */
   last(): PrintPicturesLast;
-  /** The px of a kept row's target, rows from the bottom, 4 bytes a px; null when it has none or no draw has been made. */
+  /** The px of a kept row's target, rows from the bottom, 4 bytes a px; null when it has none or its picture is not whole. */
   px(row: string): { w: number; h: number; rgba: Uint8Array } | null;
   dispose(): void;
 }
@@ -71,7 +97,9 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
   const N = PRINT_PICTURE.px;
   const kind = KINDS.print;
   const paper = new THREE.Color(kind.colour);
-  const made = { targets: 0, textures: 0, materials: 0, shapes: 0 };
+  const made = { targets: 0, textures: 0, materials: 0, shapes: 0, maps: 0 };
+  const bars = cfg.budgets.rough;
+  const keeper = buildLensKeep();
   const slots = new PictureSlots(cap);
   const targets: (THREE.WebGLRenderTarget | null)[] = [];
   let depth: THREE.DepthTexture | null = null;
@@ -111,13 +139,33 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
   const lensCamera = new THREE.PerspectiveCamera(PRINT_PICTURE.lensDegrees, 1, PRINT_PICTURE.nearM, 100);
 
   // What the drawer knows of each kept row: made when the row is first met, let go when the row is no longer kept.
-  interface Known { id: string; tick: number; key: string; slot: number; late: boolean; pictured: boolean; lensTick: number }
+  interface Known { id: string; tick: number; key: string; slot: number; late: boolean; pictured: boolean; lensTick: number; wholeTick: number }
   const known: Known[] = [];
   const lensTicks: number[] = [];
+  /** The row whose lens's draw is asked for or is in parts; null at every other time. */
   let pending: Known | null = null;
   let pendingTick = 0;
   /** The hand that holds the camera on the tick the lens's draw is asked for, or null: left out of that draw. */
   let pendingHand: HandSide | null = null;
+  /** Whether the first part is drawn; the tick of the part last drawn; whether the frame in hand may hold a part. */
+  let begun = false;
+  let partTick = -1;
+  let armed = false;
+  let drawTick = 0;
+  let limited = true;
+  let keptAny = false;
+  let gone = 0;
+  /** What the frame before drew in all, read before the page resets its counts. */
+  const before = { calls: 0, triangles: 0 };
+  /** The shapes still to be drawn: the solid ones first, by triangles, largest first. */
+  interface Left { o: THREE.Object3D; calls: number; triangles: number; solid: boolean }
+  const left: Left[] = [];
+  const part = new Set<THREE.Object3D>();
+  const rest: THREE.Object3D[] = [];
+  const masked: THREE.Object3D[] = [];
+  const masks: number[] = [];
+  const parts: PrintPicturesLast["parts"] = [];
+  let sighted = false;
   let busy = false;
   let lastRenderer: THREE.WebGLRenderer | null = null;
   let lensCost: { calls: number; triangles: number } | null = null;
@@ -125,7 +173,7 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
   /** The shapes hidden for the lens's draw in hand; empty at every other time. */
   const outOfView: THREE.Object3D[] = [];
   // What stood at the frame last drawn, one record a kept row, used again each frame.
-  const lastPrints: { row: string; thing: string | null; known: Known | null; share: number }[] = [];
+  const lastPrints: { row: string; thing: string | null; known: Known | null; share: number; drawn: number }[] = [];
   let lastCount = 0;
   const knownOf = (row: Readonly<{ id: string; tick: number }>): Known | null => {
     for (let k = 0; k < known.length; k++) if (known[k].id === row.id && known[k].tick === row.tick) return known[k];
@@ -147,42 +195,216 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
     return target;
   };
 
+  const lensFrustum = new THREE.Frustum();
+  const lensScreen = new THREE.Matrix4();
+  type Drawn = THREE.Mesh & { isInstancedMesh?: boolean; count?: number; isSprite?: boolean; isPoints?: boolean; isLine?: boolean };
+  const isDrawn = (o: THREE.Object3D): o is Drawn => {
+    const x = o as { isMesh?: boolean; isPoints?: boolean; isLine?: boolean; isSprite?: boolean };
+    return x.isMesh === true || x.isPoints === true || x.isLine === true || x.isSprite === true;
+  };
+  /**
+   * What one shape costs the renderer, as three.js counts it (WebGLRenderer.renderBufferDirect, WebGLInfo.update):
+   * a draw for each shown material's run of the geometry, twice for a material seen through from both sides; the
+   * triangles of a run are its count over 3, times the instances drawn. Puts the shape into `left` if it draws.
+   */
+  const cost = (o: Drawn): void => {
+    const g = o.geometry as (THREE.BufferGeometry & { isInstancedBufferGeometry?: boolean; instanceCount?: number; _maxInstanceCount?: number }) | undefined;
+    if (!g) return;
+    const index = g.index;
+    const position = g.attributes.position as THREE.BufferAttribute | undefined;
+    if (!index && (!position || position.count === 0)) return;
+    const total = index ? index.count : position!.count;
+    const many = o.isInstancedMesh ? (o.count ?? 0) : g.isInstancedBufferGeometry ? Math.min(g.instanceCount ?? 0, g._maxInstanceCount ?? Infinity) : 1;
+    if (many <= 0) return;
+    let calls = 0;
+    let triangles = 0;
+    let solid = o.renderOrder === 0 && (o as { isMesh?: boolean }).isMesh === true;
+    const run = (m: THREE.Material | undefined, start: number, count: number): void => {
+      if (!m || !m.visible) return;
+      const from = Math.max(g.drawRange.start, start, 0);
+      const to = Math.min(g.drawRange.start + g.drawRange.count, start + count, total);
+      const n = to - from;
+      if (n < 0 || !Number.isFinite(n)) return;
+      const wire = (m as { wireframe?: boolean }).wireframe === true;
+      const twice = m.transparent && m.side === THREE.DoubleSide && !m.forceSinglePass ? 2 : 1;
+      calls += twice;
+      if ((o as { isMesh?: boolean }).isMesh === true && !wire) triangles += twice * many * (n / 3);
+      else if (o.isSprite) triangles += twice * (n / 3);
+      if (m.transparent || !m.depthWrite || !m.depthTest || m.depthFunc !== THREE.LessEqualDepth || !m.colorWrite || m.stencilWrite || wire) solid = false;
+    };
+    if (Array.isArray(o.material)) {
+      for (let i = 0; i < g.groups.length; i++) run(o.material[g.groups[i].materialIndex ?? 0], g.groups[i].start, g.groups[i].count);
+    } else run(o.material, 0, Infinity);
+    if (calls === 0) return;
+    left.push({ o, calls, triangles, solid });
+  };
+  /** three.js's own test of a shape against the lens's view (WebGLRenderer.projectObject): what it leaves out is not counted. */
+  const inLensView = (o: Drawn): boolean => !o.frustumCulled || (o.isSprite ? lensFrustum.intersectsSprite(o as unknown as THREE.Sprite) : lensFrustum.intersectsObject(o));
+  const walkShown = (o: THREE.Object3D): void => {
+    if (!o.visible) return;
+    if (isDrawn(o) && o.layers.test(lensCamera.layers) && inLensView(o)) cost(o);
+    const kids = o.children;
+    for (let i = 0; i < kids.length; i++) walkShown(kids[i]);
+  };
+  const inScene = (o: THREE.Object3D, scene: THREE.Scene): boolean => {
+    let root: THREE.Object3D = o;
+    while (root.parent) root = root.parent;
+    return root === scene;
+  };
+  /** Chooses this frame's part from what is left, by the room; returns whether it is drawn over the room. */
+  const choose = (roomCalls: number, roomTriangles: number): boolean => {
+    part.clear();
+    let calls = 0;
+    let triangles = 0;
+    let solids = 0;
+    let last = -1;
+    let otherCalls = 0;
+    let otherTriangles = 0;
+    for (let i = 0; i < left.length; i++) {
+      const s = left[i];
+      if (!s.solid) {
+        otherCalls += s.calls;
+        otherTriangles += s.triangles;
+        continue;
+      }
+      solids++;
+      last = i;
+      if (calls + s.calls > roomCalls || triangles + s.triangles > roomTriangles) continue;
+      part.add(s.o);
+      calls += s.calls;
+      triangles += s.triangles;
+    }
+    if (part.size === solids && solids < left.length && calls + otherCalls <= roomCalls && triangles + otherTriangles <= roomTriangles) {
+      for (let i = 0; i < left.length; i++) if (!left[i].solid) part.add(left[i].o);
+    }
+    if (part.size > 0 || left.length === 0) return false;
+    // Nothing left fits this frame's room: the solid shape of the fewest triangles, or the others together.
+    if (last >= 0) part.add(left[last].o);
+    else for (let i = 0; i < left.length; i++) part.add(left[i].o);
+    return true;
+  };
+
   const lensDraw = (r: THREE.WebGLRenderer, scene: THREE.Scene, eye: THREE.Camera): void => {
     // Only after the eye's own draw of the room: not after a draw that gives every shape one material.
-    if (busy || pending === null || scene.overrideMaterial) return;
+    if (busy || pending === null || !armed || scene.overrideMaterial) return;
     const job = pending;
-    pending = null;
+    const first = !begun;
+    armed = false;
     busy = true;
     lastRenderer = r;
+    const from = performance.now();
     const count = r.info.render;
-    const keep = { target: r.getRenderTarget(), face: r.getActiveCubeFace(), level: r.getActiveMipmapLevel(), xr: r.xr.enabled, shadows: r.shadowMap.autoUpdate, reset: r.info.autoReset, calls: count.calls, triangles: count.triangles, points: count.points, lines: count.lines };
+    const keep = { target: r.getRenderTarget(), face: r.getActiveCubeFace(), level: r.getActiveMipmapLevel(), xr: r.xr.enabled, shadows: r.shadowMap.autoUpdate, reset: r.info.autoReset, calls: count.calls, triangles: count.triangles, points: count.points, lines: count.lines, clear: r.autoClear, back: scene.background, walk: scene.matrixWorldAutoUpdate, hook: scene.onBeforeRender };
     const field = fields[job.slot];
     const shown = field.visible;
-    const hand = pendingHand ? (scene.getObjectByName(HAND_ROOT[pendingHand]) ?? null) : null;
+    const hand = first && pendingHand ? (scene.getObjectByName(HAND_ROOT[pendingHand]) ?? null) : null;
     const handShown = hand ? hand.visible : false;
+    let told: PrintPicturesLast["parts"][number] | null = null;
     try {
-      field.visible = false;
-      if (hand) hand.visible = false;
-      const far = (eye as THREE.PerspectiveCamera).far;
-      if (Number.isFinite(far) && far > PRINT_PICTURE.nearM) lensCamera.far = far;
-      lensCamera.layers.mask = eye.layers.mask;
-      lensCamera.updateProjectionMatrix();
       r.xr.enabled = false;
       r.shadowMap.autoUpdate = false;
       r.info.autoReset = false;
-      const from = performance.now();
-      const leftOut = leaveOutOfView(scene, lensCamera, outOfView);
-      lensView = { leftOut, ms: performance.now() - from };
-      r.setRenderTarget(targetOf(job.slot));
-      r.clear();
-      r.render(scene, lensCamera);
-      lensCost = { calls: count.calls - keep.calls, triangles: count.triangles - keep.triangles };
-      job.pictured = true;
-      lensTicks.push(pendingTick);
+      if (first) {
+        field.visible = false;
+        if (hand) hand.visible = false;
+        const far = (eye as THREE.PerspectiveCamera).far;
+        if (Number.isFinite(far) && far > PRINT_PICTURE.nearM) lensCamera.far = far;
+        lensCamera.layers.mask = eye.layers.mask;
+        lensCamera.updateProjectionMatrix();
+        const at = performance.now();
+        const leftOut = leaveOutOfView(scene, lensCamera, outOfView);
+        lensView = { leftOut, ms: performance.now() - at };
+        // The shapes the lens draws, as they stand now: the solid ones first, by triangles, largest first.
+        left.length = 0;
+        lensScreen.multiplyMatrices(lensCamera.projectionMatrix, lensCamera.matrixWorldInverse);
+        lensFrustum.setFromProjectionMatrix(lensScreen, THREE.WebGLCoordinateSystem, lensCamera.reversedDepth);
+        walkShown(scene);
+        left.sort((a, b) => (a.solid === b.solid ? b.triangles - a.triangles : a.solid ? -1 : 1));
+        begun = true;
+        lensTicks.push(pendingTick);
+        lensCost = { calls: 0, triangles: 0 };
+      } else {
+        for (let i = left.length - 1; i >= 0; i--) {
+          if (inScene(left[i].o, scene)) continue;
+          left.splice(i, 1);
+          gone++;
+        }
+      }
+      const roomCalls = limited ? bars.drawCalls - Math.max(keep.calls, before.calls) : Infinity;
+      const roomTriangles = limited ? bars.triangles - Math.max(keep.triangles, before.triangles) : Infinity;
+      const over = choose(roomCalls, roomTriangles);
+      if (part.size > 0) {
+        const whole = first && part.size === left.length;
+        if (!whole) {
+          // Every shape that is not of this part is given no layer for this draw (a hidden parent would hide its children).
+          rest.length = 0;
+          for (let i = 0; i < left.length; i++) if (!part.has(left[i].o)) rest.push(left[i].o);
+          masked.length = 0;
+          masks.length = 0;
+          scene.traverse((o) => {
+            if (!isDrawn(o) || part.has(o) || o.layers.mask === 0) return;
+            masked.push(o);
+            masks.push(o.layers.mask);
+            o.layers.mask = 0;
+          });
+          // Inside the draw, when the scene's own before-draw hook has run: the room is kept (the first part) or the kept room is written in.
+          const was = scene.onBeforeRender;
+          scene.onBeforeRender = (...given) => {
+            was.apply(scene, given);
+            if (first) {
+              keeper.take(r, scene, rest);
+              keptAny = true;
+            } else keeper.put(scene, part);
+          };
+          if (!first) {
+            // three.js refreshes a skeleton's bones, a shape's lists and an instanced row once for each frame number
+            // (WebGLObjects.update), and steps the number only after it has listed a draw's shapes; the eye's shadow
+            // pass has refreshed them under the number this draw would list with, so the kept bones, lists and rows
+            // written in here would not be sent. The number is three.js's own count of draws; it is stepped once more.
+            count.frame++;
+            keeper.mapsIn();
+            scene.matrixWorldAutoUpdate = false;
+            r.autoClear = false;
+            scene.background = null;
+          }
+        }
+        r.setRenderTarget(targetOf(job.slot));
+        if (first) r.clear();
+        r.render(scene, lensCamera);
+        const calls = count.calls - keep.calls;
+        const triangles = count.triangles - keep.triangles;
+        lensCost!.calls += calls;
+        lensCost!.triangles += triangles;
+        told = { row: job.id, tick: drawTick, calls, triangles, shapes: part.size, ms: 0, room: limited ? { calls: roomCalls, triangles: roomTriangles } : null, over };
+        parts.push(told);
+        for (let i = left.length - 1; i >= 0; i--) if (part.has(left[i].o)) left.splice(i, 1);
+        if (first && !whole) {
+          const spares = keeper.told().spares;
+          keeper.holdMaps(r);
+          made.maps += keeper.told().spares - spares;
+        }
+      }
+      partTick = drawTick;
+      if (left.length === 0) {
+        job.pictured = true;
+        job.wholeTick = drawTick;
+        pending = null;
+      }
     } finally {
-      field.visible = shown;
-      showAgain(outOfView);
-      if (hand) hand.visible = handShown;
+      scene.onBeforeRender = keep.hook;
+      for (let i = 0; i < masked.length; i++) masked[i].layers.mask = masks[i];
+      masked.length = 0;
+      masks.length = 0;
+      if (!first) keeper.handBack();
+      scene.matrixWorldAutoUpdate = keep.walk;
+      r.autoClear = keep.clear;
+      scene.background = keep.back;
+      part.clear();
+      if (first) {
+        field.visible = shown;
+        showAgain(outOfView);
+        if (hand) hand.visible = handShown;
+      }
       r.xr.enabled = keep.xr;
       r.shadowMap.autoUpdate = keep.shadows;
       r.setRenderTarget(keep.target, keep.face, keep.level);
@@ -192,10 +414,11 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
       count.points = keep.points;
       count.lines = keep.lines;
       busy = false;
+      if (told) told.ms = performance.now() - from;
     }
   };
-  // The scene this drawer stands in. Its onAfterRender is taken ONLY WHILE a lens's draw waits, and given back as
-  // soon as that draw is made or let go: on every frame but a snap's the scene's own is untouched. (It was taken
+  // The scene this drawer stands in. Its onAfterRender is taken ONLY WHILE a part of a lens's draw waits, and given
+  // back as soon as that part is drawn or let go: on every frame that holds no part the scene's own is untouched. (It was taken
   // once, the first time a frame was laid, and kept. MEASURED Dec 9, 2026, tests/shop.printpicture.browser.test.ts,
   // rough tier: a tool that puts its own function there for one still and puts the old one back, as that file's
   // stills do, took this drawer's with it: after the still of tick 400 no lens's draw was made, 0 of 8.)
@@ -221,7 +444,7 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
     const ours: THREE.Scene["onAfterRender"] = (...given) => {
       before.apply(scene, given);
       lensDraw(given[0] as THREE.WebGLRenderer, scene, given[2]);
-      if (pending === null && !busy && hookedOurs === ours) unhook();
+      if (!armed && !busy && hookedOurs === ours) unhook();
     };
     scene.onAfterRender = ours;
     hooked = scene;
@@ -245,8 +468,15 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
       const rows = Array.isArray(world.shop?.prints) ? world.shop.prints : [];
       const live = !frame || frame.frame < 0;
       const scene = sceneOf();
-      // A lens's draw asked for on another tick was never made on its own: that row stays plain.
-      if (pending !== null && world.tick !== pendingTick) {
+      drawTick = world.tick;
+      limited = !frame || frame.tier === "rough";
+      // What the frame before drew in all: read here, before the page that draws resets its counts for this frame.
+      if (lastRenderer) {
+        before.calls = lastRenderer.info.render.calls;
+        before.triangles = lastRenderer.info.render.triangles;
+      }
+      // A lens's draw asked for on another tick was never begun on its own: that row stays plain.
+      if (pending !== null && !begun && world.tick !== pendingTick) {
         pending.late = true;
         pending.slot = -1;
         pending = null;
@@ -260,7 +490,6 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
         if (pending === e) pending = null;
         known.splice(k, 1);
       }
-      if (pending === null) unhook();
       for (let i = 0; i < fields.length; i++) fields[i].visible = false;
       lastCount = 0;
       for (let i = 0; i < rows.length; i++) {
@@ -268,9 +497,10 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
         let e = knownOf(row);
         if (!e) {
           // First met (this alone makes anything): in time and with a lens to draw through, or plain for good.
-          e = { id: row.id, tick: row.tick, key: `${row.id}@${row.tick}`, slot: -1, late: true, pictured: false, lensTick: world.tick };
+          e = { id: row.id, tick: row.tick, key: `${row.id}@${row.tick}`, slot: -1, late: true, pictured: false, lensTick: world.tick, wholeTick: Infinity };
           known.push(e);
-          const lens = scene && snapInTime(world.tick, row.tick, live, cfg) ? cameraOf(world) : null;
+          // One lens's draw at a time: a row met while another's is still in parts stays plain.
+          const lens = scene && pending === null && snapInTime(world.tick, row.tick, live, cfg) ? cameraOf(world) : null;
           const at = lens ? lensOf(lens) : null;
           const took = at ? slots.take(e.key, known.filter((k) => k.slot >= 0).map((k) => k.key)) : null;
           if (at && took) {
@@ -282,12 +512,13 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
             pending = e;
             pendingTick = world.tick;
             pendingHand = lens ? holdingHand(world, lens) : null;
-            // The same frame drawn again before the lens's draw is made (a still asked twice) keeps the one hook.
-            if (scene) hook(scene);
+            begun = false;
+            partTick = -1;
           }
         }
         const thing = thingOfPrint(world, row);
         const share = developShare(world.tick, row);
+        let laid = 0;
         if ((e.pictured || pending === e) && e.slot >= 0 && thing) {
           const field = fields[e.slot];
           const target = targets[e.slot]!;
@@ -297,19 +528,37 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
             field.material.map = target.texture;
             field.material.needsUpdate = true;
           }
-          shares[e.slot].value = world.tick > e.lensTick ? share : 0;
-          field.visible = true;
+          // Until the frame after the target is whole the paper is the plain paper: no field is laid over it. On the
+          // frame the row is met, before the lens's first part, the field is drawn once and writes no colour and no
+          // depth: three.js makes its program and sends its lists on the snap's frame, not on the frame it is first seen.
+          const whole = e.pictured && world.tick > e.wholeTick;
+          laid = whole ? share : 0;
+          shares[e.slot].value = laid;
+          field.material.colorWrite = whole;
+          field.material.depthWrite = whole;
+          field.visible = whole || (pending === e && !begun);
         }
         let rec = lastPrints[lastCount];
         if (!rec) {
-          rec = { row: "", thing: null, known: null, share: 0 };
+          rec = { row: "", thing: null, known: null, share: 0, drawn: 0 };
           lastPrints[lastCount] = rec;
         }
         rec.row = row.id;
         rec.thing = thing ? thing.id : null;
         rec.known = e;
         rec.share = share;
+        rec.drawn = laid;
         lastCount++;
+      }
+      // A part waits for this frame: the first of a draw asked for on this tick (the same frame drawn again before it
+      // is made keeps the one hook), or the next of a draw in parts on a tick that holds none yet.
+      armed = pending !== null && scene !== null && (!begun || world.tick !== partTick);
+      if (armed && scene) hook(scene);
+      else unhook();
+      // The first sight of the room's lists, once, when the camera is first in it (src/shop/lenskeep3d.ts).
+      if (limited && scene && !sighted && cameraOf(world)) {
+        sighted = true;
+        keeper.see(scene);
       }
     },
     last(): PrintPicturesLast {
@@ -320,10 +569,13 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
         lensDraws: lensTicks.length,
         lensTicks: [...lensTicks],
         lensCost: lensCost ? { ...lensCost } : null,
+        parts: parts.map((p) => ({ ...p, room: p.room ? { ...p.room } : null })),
+        kept: keptAny ? keeper.told() : null,
+        lensGone: gone,
         lensView: lensView ? { ...lensView } : null,
         made: { ...made },
         late: known.filter((e) => e.late).map((e) => e.id),
-        prints: lastPrints.slice(0, lastCount).map((p) => ({ row: p.row, thing: p.thing, picture: p.known !== null && p.known.pictured, share: p.share })),
+        prints: lastPrints.slice(0, lastCount).map((p) => ({ row: p.row, thing: p.thing, picture: p.known !== null && p.known.pictured, share: p.share, drawn: p.drawn })),
       };
     },
     px(row): { w: number; h: number; rgba: Uint8Array } | null {
@@ -341,7 +593,9 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
     },
     dispose(): void {
       pending = null;
+      armed = false;
       unhook();
+      keeper.dispose();
       for (const target of targets) target?.dispose();
       targets.length = 0;
       depth?.dispose();
