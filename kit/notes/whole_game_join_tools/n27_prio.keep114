@@ -1,0 +1,7 @@
+stamp "PR114 begins: Z131 3d532969, the nights' 30 files in parts (no reader reads them on this top): faces+hands+join (9), shop+table+world (7), the placer alone (1), men (4), scene (9) (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t81_z131_n_fhj nights tests/faces. tests/hands. tests/join.
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t81_z131_n_stw nights tests/shop. tests/table. tests/world.
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t81_z131_n_placer nights tests/ui.placer-budget
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t81_z131_n_men nights tests/men.
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t81_z131_n_scene nights tests/scene.
+stamp "PR114 ends (free $(df -m / | tail -1 | awk '{print $4}') MB; status: $(git status --short | tr '\n' ';' | cut -c1-120))"
