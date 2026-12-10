@@ -20,7 +20,7 @@ for TIER in "$@"; do
 done
 for n in 1.taken 2.held 3.before 4.ended 5.after 6.rest 7.whole; do add $D/pothand.$n.15e565a9.take.json b5560.strip.facts/pothand.$n.15e565a9.take.json; done
 for f in /tmp/pothandtake3.15e565a9.raw.txt /tmp/pothandtake2.15e565a9.raw.txt /tmp/pothandtake.15e565a9.raw.txt /tmp/b5560.3a.potletms.print.txt /tmp/pothandend.6df82b66.raw.txt /tmp/pothandend.far.6df82b66.raw.txt /tmp/pothandend.rest.6df82b66.raw.txt /tmp/pothand.c.build.txt /tmp/pothand.c.line.txt; do [ -f $f ] && add $f b5560.strip.facts/$(basename $f); done
-for f in zz_pothandtake.test.ts pothanddraw.sh zz_potletms.test.ts zz_pothandend.test.ts still-file.many.mjs strip_push.sh; do add /tmp/probe/$f tools/$f.txt; done
+for f in pxdiff.py b5578.4.pxdiff.print.txt zz_pothandtake.test.ts pothanddraw.sh zz_potletms.test.ts zz_pothandend.test.ts still-file.many.mjs strip_push.sh; do add /tmp/probe/$f tools/$f.txt; done
 tr=$(git write-tree); unset GIT_INDEX_FILE
 c=$(git commit-tree $tr -p $tip -m "$MSG" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>")
 git push -q origin $c:refs/heads/stills/table_builder_twenty && echo "PUSHED $c over $tip"

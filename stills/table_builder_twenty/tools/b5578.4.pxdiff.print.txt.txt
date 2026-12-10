@@ -1,0 +1,21 @@
+pothand.1.taken.15e565a9.rough.png against pothand.1.taken.15e565a9.rough.again.png: 336 px differ of 4161600 (2720 x 1530); box x 1239 to 1407, y 978 to 979; largest difference of a channel 6 of 255 at (1240, 979); px differing by more than 2: 167; by more than 8: 0
+         0       0       0       0       0       0       0       0
+         0       0       0       0       0       0       0       0
+         0       0       0       0       0       0       0       0
+         0       0       0     241      95       0       0       0
+         0       0       0       0       0       0       0       0
+         0       0       0       0       0       0       0       0
+pothand.1.taken.15e565a9.preview.png against pothand.1.taken.15e565a9.preview.again.png: 167 px differ of 4161600 (2720 x 1530); box x 1240 to 1406, y 978 to 979; largest difference of a channel 2 of 255 at (1240, 979); px differing by more than 2: 0; by more than 8: 0
+         0       0       0       0       0       0       0       0
+         0       0       0       0       0       0       0       0
+         0       0       0       0       0       0       0       0
+         0       0       0     120      47       0       0       0
+         0       0       0       0       0       0       0       0
+         0       0       0       0       0       0       0       0
+pothand.1.taken.15e565a9.film.png against pothand.1.taken.15e565a9.film.again.png: 426 px differ of 4161600 (2720 x 1530); box x 1240 to 1406, y 978 to 980; largest difference of a channel 1 of 255 at (1240, 978); px differing by more than 2: 0; by more than 8: 0
+         0       0       0       0       0       0       0       0
+         0       0       0       0       0       0       0       0
+         0       0       0       0       0       0       0       0
+         0       0       0     329      97       0       0       0
+         0       0       0       0       0       0       0       0
+         0       0       0       0       0       0       0       0

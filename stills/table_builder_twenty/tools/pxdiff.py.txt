@@ -1,0 +1,12 @@
+# /tmp/probe/pxdiff.py <a.png> <b.png>: how many px differ between two stills, in which box, the largest difference of a channel, and where it is.
+import sys
+from PIL import Image, ImageChops
+import numpy as np
+a = np.asarray(Image.open(sys.argv[1]).convert('RGB')).astype(int); b = np.asarray(Image.open(sys.argv[2]).convert('RGB')).astype(int)
+d = np.abs(a - b).max(axis=2); ys, xs = np.nonzero(d)
+if len(xs) == 0: print(f"{sys.argv[1]} against {sys.argv[2]}: 0 px differ of {d.size}"); sys.exit(0)
+i = d.argmax(); my, mx = divmod(i, d.shape[1])
+print(f"{sys.argv[1]} against {sys.argv[2]}: {len(xs)} px differ of {d.size} ({a.shape[1]} x {a.shape[0]}); box x {xs.min()} to {xs.max()}, y {ys.min()} to {ys.max()}; largest difference of a channel {d.max()} of 255 at ({mx}, {my}); px differing by more than 2: {(d > 2).sum()}; by more than 8: {(d > 8).sum()}")
+# where: counts on a grid of 8 x 6 cells
+H, W = d.shape; g = [[int((d[r * H // 6:(r + 1) * H // 6, c * W // 8:(c + 1) * W // 8] > 0).sum()) for c in range(8)] for r in range(6)]
+for row in g: print("   " + " ".join(f"{v:7d}" for v in row))
