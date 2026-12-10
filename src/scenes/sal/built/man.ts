@@ -14,6 +14,7 @@ import type { ShopServe, Thing } from "../../../core/world";
 import { speakingOnStep } from "./steptalk";
 import { applyBody, bodyOf, mountHead, moveOwnThing, type Body } from "../../../faces/body";
 import { faceAt } from "../../../faces/face";
+import { breathAt } from "../../../faces/live";
 import { applyFace, type Head } from "../../../faces/head";
 import { rideOf } from "../../../faces/names";
 import type { Face, FaceWorld, Performance, Seat } from "../../../faces/types";
@@ -497,6 +498,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     hand: options.body.getObjectByName(`hand_${side}`) ?? null,
     at: new THREE.Vector3(),
     shed: new THREE.Vector3(),
+    /** What the guards move this wrist at the half of each mix under the newest pose's, by that mix's share (B5708 (2)); his right wrist's alone is filled (B5720 (3)). Kept by no draw. */
+    under: new THREE.Vector3(),
   }));
   /** The bones the clear of his right arm out of his money may turn (B1344 (3); the wrist guard after it may turn the left arm's), and their turns kept within one draw (B2905 (A)). Kept by no draw. */
   const clearBones = reachArms.flatMap((arm) => (arm.upper && arm.fore && arm.hand ? [arm.upper, arm.fore, arm.hand] : []));
@@ -1415,6 +1418,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // Build stateless transition chain from `s.befores` / `s.before` when transitioning between clips or mid-clip cuts.
     // Pure function of `(world.men.Sal, tick)`: changes only on puppet steps, zero cross-frame state.
     const blendChain: { pose: Now; weight: number }[] = [];
+    /** The action of the start under each pose of `blendChain`, in its order (B5708 (2)); empty where the chain is the walk home's own. */
+    const blendUnder: string[] = [];
     /** The newest pose's steps into its mix and the mix's length (the chain's first link), -1 with no plain chain. */
     let mixTopElapsed = -1;
     glassCarry.set(0, 0, 0);
@@ -1499,6 +1504,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             lowEased = false;
             carryWeight *= 1 - weight;
             blendChain.push({ pose: curNow, weight });
+            blendUnder.push(history[hi]!.action);
             blendBase = prev;
             blendBaseAction = history[hi]!.action;
             if (!cigarGlide && own && want === "head") {
@@ -1525,6 +1531,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             weights.push(blendChain[bi]!.weight);
           }
           blendChain.length = 0;
+          blendUnder.length = 0;
           blendBase = cutSipEase.backPose;
           blendBaseAction = null;
           let sum = 1 - wh;
@@ -1546,7 +1553,43 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
      * of the mix that the sip's reaching pose and what lies under it still hold, and turns with the mix's
      * steps. 0 in a sip's own pose (the guard there is the sip's), in a walk home, and with no such pose in
      * the mix: the code as it stood.
+     * B5708 (2), Dec 10, 2026: where the reaching sip was itself begun out of an idle and still in its mix when
+     * it was cut (`reachedByShare`), its guard stood by the sip's own share of the mix on the step before (B2798),
+     * not in full. Counted as if in full, the share went from 0.200 to 0.978 on the tick of the cut and the push
+     * changed its side in one step (his left hold 86.8, 85.6 and 81.4 mm after "shuffle" variant 1; 19 of the
+     * 4,620 cuts of tests/scene.sal.idle-sipcut row 1 on 47016648). There the share is the sip's pose's own share
+     * of the mix: its weight, by what the poses laid over it leave.
      */
+    /** 0 to 1: how much of the live look (and of his breath's rise) is laid on at a pose; see where `look` is mixed, below. */
+    const lookOf = (p: Now): number => {
+      if (p.as !== "PLAYS") return 1;
+      const steps = clips.get(p.name)?.steps;
+      const cRow = steps === cigar[p.name]?.steps ? cigar[p.name] : undefined;
+      const gRow = steps === SIP_GLASS_WINDOWS[p.name]?.steps ? SIP_GLASS_WINDOWS[p.name] : undefined;
+      return Math.min(lookWeight(p.step, cRow), sipLookWeight(p.step, gRow));
+    };
+    /**
+     * B5720 (3), Dec 10, 2026: how far his breath had his chest risen `back` of his body's steps before the last one,
+     * before the look's share, metres. The standing glass's guard runs after his breath is laid on his chest (it
+     * carries both arms), and the reads of the mix one, two and three steps back (the glass's carry, below) were
+     * made without it: his hand stood 4.1 mm lower in the read of a step than it had stood on that step, and the
+     * guard, a search in stages, moved it 109.7 mm in the read where it had moved it 0 mm on the step (0.64 of that
+     * carried into the next: hand_L 61.1 and his left hold 65.2 mm after "shuffle" variant 1, an idle of 5 steps
+     * and sip variant 1 cut on its step 2; tests/scene.sal.idle-sipcut row 1). The breath is the face's own call
+     * (`breathAt`) at that step's tick with the row he says now; a face handed to the draw gives its own. His
+     * shoulders' yaw is not laid in those reads: it is read from his seat, after the pose.
+     */
+    const breathRiseBack = (back: number): number => {
+      let b: { chest: number; depth: number };
+      if (o.face) b = o.face.breath;
+      else {
+        const gone = sinceBodyStep(safeTick, s.actionSince, k);
+        b = breathAt(safeWorld, "Sal", Math.max(0, faceTick - gone - back * k), c, options.lines?.get(s.lineId) ?? options.lines?.get(s.lastLineId) ?? null);
+      }
+      const v = b.chest * b.depth;
+      return BREATH_M * Math.max(-2, Math.min(2, Number.isFinite(v) ? v : 0));
+    };
+    const reachedByShare = (bi: number): boolean => bi >= 1 && o.sipGuardByShare !== false && blendUnder[bi] === "idle";
     const cutReachShare = (newest: number | null = null): number => {
       if (cutSipEase || carryingCutSip || !blendBase || blendChain.length === 0) return 0;
       if (now.as === "PLAYS" && SIP_GLASS_WINDOWS[now.name]) return 0;
@@ -1556,10 +1599,21 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       };
       let share = 1;
       for (let bi = 0; bi < blendChain.length; bi++) {
-        if (reaching(blendChain[bi]!.pose)) return share;
+        if (reaching(blendChain[bi]!.pose)) return reachedByShare(bi) ? share * blendChain[bi]!.weight : share;
         share *= 1 - (bi === 0 && newest !== null ? newest : blendChain[bi]!.weight);
       }
       return reaching(blendBase) ? share : 0;
+    };
+    /** Whether the reaching sip that `cutReachShare` counts was guarded by its share (`reachedByShare`): the guard then keeps the sip's wide turn (sip.ts, `wideTurn`) and is not told of a cut. */
+    const cutReachWide = (): boolean => {
+      if (cutSipEase || carryingCutSip || !blendBase || blendChain.length === 0) return false;
+      if (now.as === "PLAYS" && SIP_GLASS_WINDOWS[now.name]) return false;
+      for (let bi = 1; bi < blendChain.length; bi++) {
+        const p = blendChain[bi]!.pose;
+        const row = p.as === "PLAYS" ? SIP_GLASS_WINDOWS[p.name] : undefined;
+        if (row && p.step < row.grab) return reachedByShare(bi);
+      }
+      return false;
     };
     /**
      * Whether the reaching sip that `cutReachShare` counts was cut `back` steps before this one at most
@@ -1578,6 +1632,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       if (over < 0) {
         if (!reaching(blendBase)) return false;
         over = blendChain.length - 1;
+      } else if (reachedByShare(over + 1)) {
+        // B5708 (2): that sip's guard stood by its share, not in full, so there is no full share to keep.
+        return false;
       }
       // The chain's first pose began at `actionSince`; each one under it at the start its `befores` row holds.
       const history = s.befores && s.befores.length > 0 ? s.befores : s.before ? [s.before] : [];
@@ -1716,14 +1773,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         e.as = p.as;
         readPosed(e.n);
       };
-      /** Writes the mix of the chain's poses. `newest`: the newest pose is laid on at that share, whatever its own. */
-      const mixPoses = (newest: number | null): void => {
+      /**
+       * Writes the mix of the chain's poses. `newest`: the newest pose is laid on at that share, whatever its own.
+       * `from` (B5708 (2)): the pose of the chain that is taken as the newest; the poses laid over it are left out.
+       */
+      const mixPoses = (newest: number | null, from = 0): void => {
         posed(base);
         if (straight) {
           root.updateMatrixWorld(true);
           for (const arm of reachArms) arm.hand?.getWorldPosition(arm.at);
         }
-        for (let bi = blendChain.length - 1; bi >= 0; bi--) {
+        for (let bi = blendChain.length - 1; bi >= from; bi--) {
           const seg = blendChain[bi]!;
           for (let i = 0; i < bones.length; i++) {
             const o = bones[i]!;
@@ -1732,7 +1792,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             fromScale[i]!.copy(o.scale);
           }
           posed(seg.pose);
-          const w = newest !== null && bi === 0 ? newest : seg.weight;
+          const w = newest !== null && bi === from ? newest : seg.weight;
           if (straight) {
             root.updateMatrixWorld(true);
             for (const arm of reachArms) if (arm.hand) arm.at.lerp(arm.hand.getWorldPosition(_v), w);
@@ -1774,6 +1834,53 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // left. Read from the state and the tick alone; kept by no draw. Inside a sip's walk home the newest pose
       // of the chain is read the same way, so that an action ending into the idle there is drawn as it is
       // without the cut sip (row 6's pin); the glass's part stays out of it, his hand being at its glass.
+      // B5708 (2), Dec 10, 2026: the bell above is the newest pose's alone. Where a start is laid over a pose that
+      // was itself still in its mix (an idle cutting a sip 3 steps old that began out of an idle 3 steps old), the
+      // pose under it had its own half's reading laid on the step before by its own bell (0.64 at a share of
+      // 0.200: 23.7 mm of his right wrist), and on the tick of the new start only the new pose's bell was left
+      // (0.087: 2.9 mm). His right hand came down into his stacks and the clear of his standing money moved it
+      // 78.3 mm in that one step and let it go on the next (hand_R 60.1 and 78.8 mm after "pull in the pot"
+      // variant 2; tests/scene.sal.idle-sipcut row 1). So each mix under the newest keeps its own reading by its
+      // own share: read at its half as it was read when its pose was the newest (the same guards, that pose's
+      // rest and its action's money), and laid on by its bell times what the poses over it leave of it. With one
+      // pose in the chain, and in a walk home's ease, nothing is read and nothing is laid: the code as it stood.
+      for (const arm of reachArms) arm.under.set(0, 0, 0);
+      if (!cutSipEase && blendUnder.length === blendChain.length) {
+        let left = 1 - blendChain[0]!.weight;
+        for (let lv = 1; lv < blendChain.length; lv++) {
+          const wl = blendChain[lv]!.weight;
+          const share = 4 * wl * (1 - wl) * left;
+          left *= 1 - wl;
+          if (share < 1e-4) continue;
+          const lp = blendChain[lv]!.pose;
+          const lvIdle = lp.name.includes(".idle-at-the-table.");
+          const lvAction = blendUnder[lv - 1];
+          const lvTouches = lvAction === "push a bet" || lvAction === "pull in the pot" || lvAction === "lose";
+          const lvRest = lvIdle ? 1 : restRightWeightAt(lp.name, lp.step);
+          const lvTop = !lvTouches || lvRest > 0 ? salStacksTopY : 0;
+          let lvStack = 1;
+          if (!lvTouches && (blendBaseAction === "push a bet" || blendBaseAction === "pull in the pot" || blendBaseAction === "lose") && restRightWeightAt(base.name, base.step) <= 0) {
+            let baseShare = 1;
+            for (let bi = lv; bi < blendChain.length; bi++) baseShare *= 1 - (bi === lv ? 0.5 : blendChain[bi]!.weight);
+            lvStack = 1 - baseShare;
+          }
+          mixPoses(0.5, lv);
+          root.updateMatrixWorld(true);
+          for (const arm of reachArms) arm.hand?.getWorldPosition(arm.shed);
+          liftBlendClearance(undefined, lvTop, lvIdle ? 0.5 : lvRest, lvStack);
+          outOfGlass(lp);
+          root.updateMatrixWorld(true);
+          // B5720 (3): his right wrist alone. Laid on his left wrist as well it moved his hand by the standing glass
+          // on starts that have no sip in them (hand_L 67.0 mm in step 6 of "offer the keys hand" and of "wave it
+          // back" after "shuffle" variant 1 and an idle of 1 step; tests/scene.sal.idle-start row 1: 0 starts over
+          // with part (L) alone, 2 with this reading alone on both wrists).
+          const rightUnder = reachArms[1]!;
+          if (rightUnder.hand) {
+            rightUnder.shed.subVectors(rightUnder.hand.getWorldPosition(_v), rightUnder.shed);
+            rightUnder.under.addScaledVector(rightUnder.shed, share);
+          }
+        }
+      }
       mixPoses(0.5);
       root.updateMatrixWorld(true);
       for (const arm of reachArms) arm.hand?.getWorldPosition(arm.shed);
@@ -1801,6 +1908,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           const topPose = top.pose;
           if (topPose.as === "PLAYS") top.pose = { name: topPose.name, step: Math.max(0, topPose.step - back), as: topPose.as };
           mixPoses(wBack);
+          // B5720 (3): his chest as his breath had it on that step, by the look of the mix as it is read here.
+          let lookBack = blendBase ? lookOf(blendBase) : 1;
+          for (let bi = blendChain.length - 1; bi >= 0; bi--) lookBack += (lookOf(blendChain[bi]!.pose) - lookBack) * (bi === 0 ? wBack : blendChain[bi]!.weight);
+          riseOnTop(chest, breathRiseBack(back) * lookBack);
           top.pose = topPose;
           const shareBack = cutReachShare(wBack);
           root.updateMatrixWorld(true);
@@ -1811,9 +1922,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           root.updateMatrixWorld(true);
           leftArm.hand.getWorldPosition(glassFrom);
           const justBack = cutReachJust(back);
-          if (sipRig.clearStandingGlass(safeWorld, shareBack, justBack)) {
+          const wideBack = cutReachWide();
+          if (sipRig.clearStandingGlass(safeWorld, shareBack, justBack, wideBack)) {
             wristGuard.apply();
-            sipRig.clearStandingGlass(safeWorld, shareBack, justBack);
+            sipRig.clearStandingGlass(safeWorld, shareBack, justBack, wideBack);
             liftBlendClearance("L");
             root.updateMatrixWorld(true);
             leftArm.hand.getWorldPosition(_v).sub(glassFrom);
@@ -1880,8 +1992,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const bellLeft = bell * (1 - cutReachShare());
       root.updateMatrixWorld(true);
       for (const arm of reachArms) {
-        if (!arm.hand || arm.shed.lengthSq() < 1e-8) continue;
-        reachWrist(arm, arm.hand.getWorldPosition(arm.at).addScaledVector(arm.shed, arm === reachArms[0] ? bellLeft : bell));
+        const underOn = arm !== reachArms[0] && arm.under.lengthSq() >= 1e-8;
+        if (!arm.hand || (arm.shed.lengthSq() < 1e-8 && !underOn)) continue;
+        arm.hand.getWorldPosition(arm.at).addScaledVector(arm.shed, arm === reachArms[0] ? bellLeft : bell);
+        if (underOn) arm.at.add(arm.under);
+        reachWrist(arm, arm.at);
       }
       const blendRestW = idleNow ? (blendChain[0]?.weight ?? 1) : restRightNow;
       const moneyCarried = moneyCarry.y > 1e-4 && !!rightArm.hand;
@@ -2204,13 +2319,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // The look held still round the cigar's take (LOOK_STILL) and through a sip (B707: eased out over
     // grab-6..grab, nil on grab..back, eased back in over back..back+6), eased across blendChain on cuts
     // so head, neck and shoulders never snap and the glass hold stays within 5 mm / 1 deg of the clip.
-    const lookOf = (p: Now): number => {
-      if (p.as !== "PLAYS") return 1;
-      const steps = clips.get(p.name)?.steps;
-      const cRow = steps === cigar[p.name]?.steps ? cigar[p.name] : undefined;
-      const gRow = steps === SIP_GLASS_WINDOWS[p.name]?.steps ? SIP_GLASS_WINDOWS[p.name] : undefined;
-      return Math.min(lookWeight(p.step, cRow), sipLookWeight(p.step, gRow));
-    };
+    // (`lookOf` stands above the mix since B5720 (3): the reads of the mix steps back ask it.)
     // B798 / B1129: ease shoulders.yaw across the full pre-grab (0..grab) and post-back (back..steps-1)
     // spans of a sip so shoulder turn-back never stacks onto sip.3's R-hand cigar reach (> 60 mm/tick).
     const shoulderLookOf = (p: Now): number => {
@@ -2409,6 +2518,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const sipMixed = !!sipRowNow && !!blendBase && blendChain.length > 0 && !cutSipEase && !carryingCutSip && s.cut !== true && s.before?.action === "idle" && o.sipGuardByShare !== false;
       const towardGrip: boolean | number = sipRowNow ? (sipMixed ? blendChain[0]!.weight : true) : cutReachShare();
       const justCut = !sipRowNow && cutReachJust();
+      // B5708 (2): a sip that was guarded by its share and then cut keeps its share's guard, turn and all.
+      const wideTurn = sipMixed || (!sipRowNow && cutReachWide());
       // What is kept of the guard's work on the steps before (see the mix above): never less than that.
       const leftHand = reachArms[0]!.hand;
       const carried = glassCarry.lengthSq() >= 1e-8 && !!leftHand;
@@ -2416,9 +2527,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         root.updateMatrixWorld(true);
         leftHand!.getWorldPosition(glassFrom);
       }
-      if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed)) {
+      if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn)) {
         wristGuard.apply();
-        sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed);
+        sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn);
         liftBlendClearance("L");
       }
       if (carried) {
@@ -2426,9 +2537,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         if (leftHand!.getWorldPosition(_v).sub(glassFrom).lengthSq() < glassCarry.lengthSq()) {
           reachWrist(reachArms[0]!, _v.copy(glassFrom).add(glassCarry));
           liftBlendClearance("L");
-          if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed)) {
+          if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn)) {
             wristGuard.apply();
-            sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed);
+            sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn);
             liftBlendClearance("L");
           }
         }
