@@ -713,3 +713,12 @@ State at 12:29 PM MT, Dec 9:
   picture; the lip's border is the mesh's), the dip (closed, not
   mended), more tooth (waits on answers through the lead). Next
   queue number 1015.
+
+- 1:31 AM MT, Dec 10: B5740 (1:29 AM): the edges are a found thing,
+  not mended. NEXT by the lead: the first of the three things open
+  at tip 010bfedb: the fitted pair over it. The read and trial
+  p1's bars and forecast are in NOT_MET.md (last section) before
+  the build. p1 runs as queue job 1015 on /dev/shm/pl1 (the tip's
+  pipeline/mouth by git archive); outputs /dev/shm/f/w7.pl1.*.
+  u1's stills rr.u1, rr3.u1, fold.u1 are cleared (not the sheet,
+  not the key).

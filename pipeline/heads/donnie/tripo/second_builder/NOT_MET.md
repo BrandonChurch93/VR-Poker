@@ -1521,3 +1521,59 @@ What follows from the numbers:
   mustache lit 1.47 px, unlit 2.24 px; lip lit 1.41 px, unlit
   1.86 px (on 101 of 160 columns). ss against gl, px over 8:
   mustache 0 lit and 0 unlit; lip 8 lit and 4 unlit.
+
+## The tip 010bfedb's first open thing: the fitted pair over it (B5740, 1:31 AM MT, Dec 10)
+
+The three things open at the tip of agent/head-donnie-second-pair-
+on-line-4e2fcf66-NOT-TO-LAY, in my order: (1) the fitted pair made
+over it; (2) the others' records remade; (3) the readers of its
+three steps 675c7a583, 3e1e7bad7, 6027d941a. B5740: the first one;
+a read with no build, then at most ONE worded trial on scratch.
+
+The read (no build, no file changed):
+- MEASURED: the tip holds the pair before the mouth: film ecafd11e,
+  rough 0ede6f9a. No mouth's piece is in either.
+- MEASURED: a fitted pair over those same two files stands in the
+  second mouth's tree c72fe573a (agent/mouth-second-pair-fs1): film
+  c2ba657f, 7,732,964 B; rough 695d329a, 3,489,212 B. My own run of
+  that tree's fit on scratch wrote the same two sha256.
+- MEASURED: that tree does not stand on the line's tip: 4e2fcf66
+  is not under c72fe573a (merge base fc7c1554e).
+- MEASURED: pipeline/mouth differs in 25 files between the tip and
+  c72fe573a; fit_mouth.py (196 lines), fit/donnie.json (59),
+  teeth_nodes.py (13) and glbio.py (13) are among them. Both
+  fit_mouth.py take the same six flags.
+- MEASURED: at the tip 8 test files name Donnie's head files, and
+  9 files outside the head's folder name the older sha256
+  (db9ba1f1, 6d6ee6fb, 657a61c8); they are the second open thing.
+- MEASURED: of 926 refs on origin none stands at 4e2fcf66 now.
+- UNKNOWN: which ref is the line today (I ask the joiner nothing).
+- UNKNOWN: what the mouth's tool AS THE TIP HOLDS IT writes over
+  the pair: whether it runs, and which bytes.
+- STATED by the second mouth (1:31 PM MT, Dec 9): his fit writes
+  695d329a over this pair.
+
+ONE trial, p1 (scratch, named to the lead alone, nothing laid):
+pipeline/mouth of 010bfedb taken out by git archive into a scratch
+folder; its fit_mouth.py and teeth_nodes.py run on /dev/shm/t/
+w7.film.glb (ecafd11e) and w7.rough.glb (0ede6f9a) by
+fit_a_trial_pair_on_a_tree_of_the_mouths.sh. No head file is
+changed; public/ of no tree is written.
+
+Bars of p1, written before the build:
+- P1: fit_mouth.py and teeth_nodes.py end with exit 0 on both
+  tiers.
+- P2: the fitted film: 7 draws, at most 30,000 points, at most
+  10,000,000 B. The fitted rough: at most 4 draws, 14,000
+  triangles, 8,000 points.
+- P3: the scratch folder's pipeline/mouth reads the same before and
+  after (the script's own line).
+- P4, no bar, said by sha256: whether the two fitted files are
+  c2ba657f and 695d329a.
+
+FORECAST (not measured): P1 met (the same six flags); P2 met; P3
+met; P4: the bytes differ from c2ba657f and 695d329a, since the
+fit's own file and its numbers for Donnie differ between the two
+trees. If they differ, the fitted pair over the tip needs the
+second mouth's tool on the line first: the mouth's and the lead's,
+not a head file's.
