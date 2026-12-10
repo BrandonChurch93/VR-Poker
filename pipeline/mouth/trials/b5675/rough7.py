@@ -66,3 +66,19 @@ for sy in range(390, 398):
         if num[y, x] < 0.25 or b.L[y, x] >= 125: print(f"   px ({sx}, {sy}): lit {rgb(b.F[y, x])}, luminance {b.L[y, x]:.1f}, the number {num[y, x]:.2f}; flat {rgb(FLb[y, x])}; rows {rows}, stored " + "; ".join(rgb(b.C[i]) for i in rows))
 m = np.zeros(tong.shape, bool); m[390 - bb[1]:398 - bb[1], 638 - bb[0]:645 - bb[0]] = True; m &= tong
 print(f"all-tongue px of that box {int(m.sum())}: lit middle {rgb(np.median(b.F[m], 0))}, flat middle {rgb(np.median(FLb[m], 0))}; the rest of the tongue ({int((tong & ~m).sum())} px): lit middle {rgb(np.median(b.F[tong & ~m], 0))}, flat middle {rgb(np.median(FLb[tong & ~m], 0))}; printed above: the px of the box with the number under 0.25 or luminance 125 or more")
+# ADDED after the first run (rough7.first.out), one addition, pushed before the rerun; nothing above is changed. Why: (i) line 1's run on rough reads 23003 px: the
+# rough group's mean [188, 148, 119] is within 30 of the showing skin's colour, so the run leaks into the skin and line 4's "on it" proves little; the stick is laid
+# here by the FILM close still's run instead (the same room, eye and aim; the stick is no part of either head's file). (ii) px (654, 362) is off any run and dark at close.
+print("==== (A) 5. ADDED: the stick by the film's close still, and px (654, 362)'s neighbours")
+f = Lay("film", "laugh"); fm = p3mark(f.sh, f.L); lab, n = ndi.label(fm, structure=E8); sz = np.bincount(lab.ravel())[1:]; Gf = lab == 1 + int(sz.argmax()); meanf = f.F[Gf].mean(0); l2, _ = ndi.label((np.abs(f.F - meanf).max(2) <= 30) | Gf, structure=E8); ids = np.unique(l2[Gf]); runf = np.isin(l2, ids[ids > 0]); ry, rx = np.where(runf)
+d = np.abs(c.F - f.F).max(2); print(f"   the film close still's stick: the greatest pale group {int(Gf.sum())} px, mean {rgb(meanf)}; its run {int(runf.sum())} px, x {rx.min() + x0}..{rx.max() + x0}, y {ry.min() + y0}..{ry.max() + y0}; the ROUGH close still on those px: mean {rgb(c.F[runf].mean(0))} (film {rgb(f.F[runf].mean(0))}); px of the run within 30 levels of the film's still {int((d[runf] <= 30).sum())}; of rough's close group's {int(G.sum())} px, on the film's run {int((G & runf).sum())}, within 2 px of it {int((G & ndi.binary_dilation(runf, structure=E8, iterations=2)).sum())}")
+sxf = np.unique(np.stack([np.floor(640 + (rx + x0 + 0.5 - 640) * KZ).astype(int), np.floor(360 + (ry + y0 + 0.5 - 360) * KZ).astype(int)], 1), axis=0)
+print(f"   the film's run laid on the seat's px: {len(sxf)} px, x {sxf[:, 0].min()}..{sxf[:, 0].max()}, y {sxf[:, 1].min()}..{sxf[:, 1].max()}; of the 7 pale px on it: " + ", ".join(f"({x + bx[0]}, {y + bx[1]}) {'yes' if ((sxf[:, 0] == x + bx[0]) & (sxf[:, 1] == y + bx[1])).any() else 'no'}" for y, x in zip(ys, xs)))
+own = {k: np.median(a.F[a.sh[:, :, k] == S8 * S8], 0) for k in range(7) if (a.sh[:, :, k] == S8 * S8).sum() >= 5}; print("   the seat's parts' own px, middle colour: " + "; ".join(f"{KN[k]} {rgb(q)}" for k, q in own.items()))
+for sy in range(360, 365):
+    print("   y " + str(sy) + ": " + " | ".join(f"x {sx}: {rgb(a.F[sy - bx[1], sx - bx[0]])} " + ",".join(f"{KN[k][:9]} {int(a.sh[sy - bx[1], sx - bx[0], k])}" for k in range(8) if a.sh[sy - bx[1], sx - bx[0], k]) for sx in range(652, 657)))
+p = a.F[362 - bx[1], 654 - bx[0]]; base = own[6]
+for k, q in own.items():
+    if k == 6: continue
+    fr = (p - base) / np.where(np.abs(q - base) < 1, np.nan, q - base); print(f"   px (654, 362) as lining mixed with {KN[k]}: the share a channel " + ", ".join(f"{x:.2f}" for x in fr) + f" (spread {np.nanmax(fr) - np.nanmin(fr):.2f})")
+dist = ndi.distance_transform_edt(linm); print(f"   px (654, 362): px to the nearest px that is not all lining by the lay: {dist[362 - bx[1], 654 - bx[0]]:.1f}; the 6 px on the stick: " + ", ".join(f"{dist[y, x]:.1f}" for y, x in zip(ys, xs) if not (x + bx[0] == 654 and y + bx[1] == 362)))

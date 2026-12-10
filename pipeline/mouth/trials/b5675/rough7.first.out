@@ -1,0 +1,63 @@
+rough7.py (WORDS_rough7.md): rough VT95r 27ea6640; stills of the base tree b581e6db, seat lmB_r70 and close lmB_r13; stored colours in 255ths; no bar
+==== (A) THE LAUGH'S PEAK FROM THE SEAT (70 degrees): rule (P3s)'s pale px
+1. the box x 585..680, y 340..400; all-lining px 141, not judged 0; pale px 7 at x 644..654, y 362..373; the greatest times 7.38
+   the close still (13.3 degrees): pale px by (P3) 200 in 1 groups; the greatest 200 px at x 664..688, y 431..446, mean [188, 148, 119] (off the film's stick colour [171, 126, 94] by 25 at most a channel): the stick's run 23003 px, x 459..826, y 330..512, 409 px corner to corner
+2. each px:
+   px (654, 362): luminance 85.7, the middle beside 26.4, 3.25 times; lit [138, 73, 58]; flat [28, 7, 6]; the light's share a channel 2.32, 2.56, 1.76; cells: lining 64; triangles 10215 (lining, 64 cells, rows [6179, 6194, 6193], stored [41, 10, 9]; [18, 4, 4]; [24, 6, 5])
+      the same place at close: x 724..729, y 372..377 (36 px): mean [71, 14, 10], luminance 25..26; in the stick's run 0; pale by (P3) at close 0; all-lining by the close lay 36
+   px (644, 372): luminance 135.0, the middle beside 28.6, 4.72 times; lit [177, 127, 90]; flat [29, 7, 6]; the light's share a channel 3.80, 7.53, 4.21; cells: lining 64; triangles 10255 (lining, 64 cells, rows [6206, 6193, 6207], stored [42, 10, 9]; [24, 6, 5]; [29, 7, 6])
+      the same place at close: x 664..669, y 432..437 (36 px): mean [162, 119, 92], luminance 28..217; in the stick's run 32; pale by (P3) at close 32; all-lining by the close lay 36
+   px (645, 372): luminance 200.6, the middle beside 27.2, 7.38 times; lit [236, 194, 162]; flat [29, 7, 6]; the light's share a channel 7.27, 19.16, 14.91; cells: lining 64; triangles 10255 (lining, 64 cells, rows [6206, 6193, 6207], stored [42, 10, 9]; [24, 6, 5]; [29, 7, 6])
+      the same place at close: x 670..675, y 432..437 (36 px): mean [208, 163, 136], luminance 28..220; in the stick's run 31; pale by (P3) at close 31; all-lining by the close lay 36
+   px (646, 372): luminance 148.4, the middle beside 27.1, 5.48 times; lit [196, 139, 101]; flat [29, 7, 6]; the light's share a channel 4.80, 9.18, 5.38; cells: lining 64; triangles 10255 (lining, 64 cells, rows [6206, 6193, 6207], stored [42, 10, 9]; [24, 6, 5]; [29, 7, 6])
+      the same place at close: x 676..681, y 432..437 (36 px): mean [163, 114, 98], luminance 28..221; in the stick's run 19; pale by (P3) at close 19; all-lining by the close lay 36
+   px (647, 372): luminance 97.2, the middle beside 26.8, 3.62 times; lit [145, 87, 58]; flat [29, 7, 6]; the light's share a channel 2.47, 3.39, 1.75; cells: lining 64; triangles 10255 (lining, 64 cells, rows [6206, 6193, 6207], stored [42, 10, 9]; [24, 6, 5]; [29, 7, 6])
+      the same place at close: x 682..687, y 432..437 (36 px): mean [107, 50, 40], luminance 28..221; in the stick's run 7; pale by (P3) at close 7; all-lining by the close lay 36
+   px (645, 373): luminance 73.3, the middle beside 27.9, 2.63 times; lit [105, 67, 42]; flat [31, 8, 7]; the light's share a channel 1.17, 1.91, 0.91; cells: lining 64; triangles 10255 (lining, 64 cells, rows [6206, 6193, 6207], stored [42, 10, 9]; [24, 6, 5]; [29, 7, 6])
+      the same place at close: x 670..675, y 438..443 (36 px): mean [117, 78, 52], luminance 23..194; in the stick's run 30; pale by (P3) at close 30; all-lining by the close lay 36
+   px (646, 373): luminance 172.2, the middle beside 27.2, 6.34 times; lit [212, 165, 127]; flat [31, 7, 6]; the light's share a channel 5.45, 12.80, 8.33; cells: lining 64; triangles 10255 (lining, 64 cells, rows [6206, 6193, 6207], stored [42, 10, 9]; [24, 6, 5]; [29, 7, 6])
+      the same place at close: x 676..681, y 438..443 (36 px): mean [197, 153, 120], luminance 74..214; in the stick's run 36; pale by (P3) at close 36; all-lining by the close lay 36
+3. the pale px: (lit) mean [173, 122, 91], luminance 73.3..200.6, middle 135.0; (flat) mean [30, 7, 6], luminance middle 11.8; (the light's share) middle a channel 3.80, 7.53, 4.21
+3. the surround (all-lining px within 3 px, not pale: 53 px): (lit) mean [73, 15, 10], luminance 23.0..32.6, middle 26.8; (flat) mean [28, 7, 6], luminance middle 11.3; (the light's share) middle a channel 0.60, 0.17, 0.13
+   pale over surround: lit luminance 5.04 times; flat luminance 1.05 times; the light's share 25.10 times
+   triangles under the pale px together: 2: [10215, 10255]; rows [6179, 6193, 6194, 6206, 6207]
+4. the stick's run of the close still, laid on the seat's px: 782 px, x 609..671, y 355..385; of the 7 pale px, on it 6
+   the lamp out: no still with the lamp out is in hand; none drawn: UNKNOWN by this read
+==== (B) THE WIDEST SPEECH FROM THE SEAT: the tongue's px at x 638..644, y 390..397
+the box x 595..695, y 345..410; all-tongue px 199: middle colour [161, 95, 73]; with (greatest less least channel) over greatest under 0.25: 5
+   px (638, 390): lit [190, 127, 106], luminance 138.9, the number 0.44; flat [79, 39, 37]; rows [6118, 6119, 6130, 6131], stored [103, 51, 49]; [89, 44, 42]; [42, 21, 20]; [37, 18, 17]
+   px (639, 390): lit [188, 128, 108], luminance 139.3, the number 0.43; flat [81, 40, 38]; rows [6118, 6119, 6130, 6131], stored [103, 51, 49]; [89, 44, 42]; [42, 21, 20]; [37, 18, 17]
+   px (640, 390): lit [187, 129, 109], luminance 139.9, the number 0.42; flat [83, 41, 39]; rows [6118, 6119, 6130, 6131], stored [103, 51, 49]; [89, 44, 42]; [42, 21, 20]; [37, 18, 17]
+   px (641, 390): lit [186, 130, 110], luminance 140.5, the number 0.41; flat [84, 42, 40]; rows [6117, 6118, 6130, 6131], stored [89, 44, 42]; [103, 51, 49]; [42, 21, 20]; [37, 18, 17]
+   px (642, 390): lit [188, 129, 109], luminance 140.1, the number 0.42; flat [82, 41, 39]; rows [6117, 6118, 6130], stored [89, 44, 42]; [103, 51, 49]; [42, 21, 20]
+   px (643, 390): lit [190, 128, 107], luminance 139.7, the number 0.44; flat [80, 39, 38]; rows [6117, 6118, 6130], stored [89, 44, 42]; [103, 51, 49]; [42, 21, 20]
+   px (644, 390): lit [191, 127, 105], luminance 139.0, the number 0.45; flat [77, 38, 36]; rows [6117, 6118, 6129, 6130], stored [89, 44, 42]; [103, 51, 49]; [37, 18, 17]; [42, 21, 20]
+   px (638, 391): lit [176, 132, 116], luminance 140.2, the number 0.34; flat [91, 45, 43]; rows [6106, 6118, 6119, 6131], stored [113, 56, 54]; [103, 51, 49]; [89, 44, 42]; [37, 18, 17]
+   px (639, 391): lit [174, 133, 118], luminance 140.6, the number 0.32; flat [94, 46, 44]; rows [6106, 6118, 6119, 6131], stored [113, 56, 54]; [103, 51, 49]; [89, 44, 42]; [37, 18, 17]
+   px (640, 391): lit [171, 134, 120], luminance 140.9, the number 0.30; flat [97, 48, 46]; rows [6106, 6118, 6119, 6130, 6131], stored [113, 56, 54]; [103, 51, 49]; [89, 44, 42]; [42, 21, 20]; [37, 18, 17]
+   px (641, 391): lit [167, 135, 122], luminance 140.9, the number 0.27; flat [99, 49, 47]; rows [6105, 6106, 6117, 6118, 6119, 6130, 6131], stored [98, 49, 46]; [113, 56, 54]; [89, 44, 42]; [103, 51, 49]; [89, 44, 42]; [42, 21, 20]; [37, 18, 17]
+   px (642, 391): lit [169, 134, 121], luminance 140.5, the number 0.28; flat [98, 48, 46]; rows [6105, 6117, 6118, 6130], stored [98, 49, 46]; [89, 44, 42]; [103, 51, 49]; [42, 21, 20]
+   px (643, 391): lit [172, 133, 119], luminance 140.3, the number 0.31; flat [95, 47, 45]; rows [6105, 6117, 6118, 6130], stored [98, 49, 46]; [89, 44, 42]; [103, 51, 49]; [42, 21, 20]
+   px (644, 391): lit [176, 133, 117], luminance 141.0, the number 0.34; flat [92, 46, 44]; rows [6105, 6117, 6118, 6130], stored [98, 49, 46]; [89, 44, 42]; [103, 51, 49]; [42, 21, 20]
+   px (638, 392): lit [173, 133, 118], luminance 140.4, the number 0.32; flat [95, 47, 45]; rows [6106, 6107, 6118, 6119], stored [113, 56, 54]; [98, 49, 46]; [103, 51, 49]; [89, 44, 42]
+   px (639, 392): lit [170, 134, 120], luminance 140.6, the number 0.29; flat [98, 48, 46]; rows [6106, 6118, 6119], stored [113, 56, 54]; [103, 51, 49]; [89, 44, 42]
+   px (640, 392): lit [167, 135, 122], luminance 140.9, the number 0.27; flat [101, 50, 48]; rows [6106, 6118, 6119], stored [113, 56, 54]; [103, 51, 49]; [89, 44, 42]
+   px (641, 392): lit [164, 136, 125], luminance 141.2, the number 0.24; flat [104, 51, 49]; rows [6105, 6106, 6118, 6119], stored [98, 49, 46]; [113, 56, 54]; [103, 51, 49]; [89, 44, 42]
+   px (642, 392): lit [166, 135, 122], luminance 140.7, the number 0.27; flat [101, 50, 48]; rows [6105, 6106, 6117, 6118], stored [98, 49, 46]; [113, 56, 54]; [89, 44, 42]; [103, 51, 49]
+   px (643, 392): lit [169, 134, 120], luminance 140.4, the number 0.29; flat [98, 49, 47]; rows [6105, 6117, 6118], stored [98, 49, 46]; [89, 44, 42]; [103, 51, 49]
+   px (644, 392): lit [173, 133, 118], luminance 140.4, the number 0.32; flat [96, 47, 45]; rows [6105, 6117, 6118], stored [98, 49, 46]; [89, 44, 42]; [103, 51, 49]
+   px (638, 393): lit [172, 133, 118], luminance 140.2, the number 0.31; flat [95, 47, 45]; rows [6106, 6107, 6118, 6119, 6120], stored [113, 56, 54]; [98, 49, 46]; [103, 51, 49]; [89, 44, 42]; [57, 28, 27]
+   px (639, 393): lit [168, 134, 121], luminance 140.3, the number 0.28; flat [100, 49, 47]; rows [6106, 6107, 6118, 6119], stored [113, 56, 54]; [98, 49, 46]; [103, 51, 49]; [89, 44, 42]
+   px (640, 393): lit [165, 135, 123], luminance 140.5, the number 0.25; flat [103, 51, 49]; rows [6106, 6118, 6119], stored [113, 56, 54]; [103, 51, 49]; [89, 44, 42]
+   px (641, 393): lit [163, 137, 126], luminance 141.7, the number 0.23; flat [105, 52, 50]; rows [6105, 6106, 6118, 6119], stored [98, 49, 46]; [113, 56, 54]; [103, 51, 49]; [89, 44, 42]
+   px (642, 393): lit [166, 135, 123], luminance 140.7, the number 0.26; flat [102, 51, 49]; rows [6105, 6106, 6117, 6118], stored [98, 49, 46]; [113, 56, 54]; [89, 44, 42]; [103, 51, 49]
+   px (643, 393): lit [169, 134, 120], luminance 140.4, the number 0.29; flat [99, 49, 47]; rows [6105, 6117, 6118], stored [98, 49, 46]; [89, 44, 42]; [103, 51, 49]
+   px (644, 393): lit [172, 133, 118], luminance 140.2, the number 0.31; flat [96, 48, 45]; rows [6105, 6117, 6118], stored [98, 49, 46]; [89, 44, 42]; [103, 51, 49]
+   px (638, 394): lit [175, 132, 116], luminance 140.0, the number 0.34; flat [93, 46, 44]; rows [6106, 6107, 6119, 6120], stored [113, 56, 54]; [98, 49, 46]; [89, 44, 42]; [57, 28, 27]
+   px (639, 394): lit [167, 135, 122], luminance 140.9, the number 0.27; flat [100, 50, 48]; rows [6106, 6107, 6118, 6119], stored [113, 56, 54]; [98, 49, 46]; [103, 51, 49]; [89, 44, 42]
+   px (640, 394): lit [164, 136, 124], luminance 141.1, the number 0.24; flat [105, 52, 50]; rows [6106, 6107, 6118, 6119], stored [113, 56, 54]; [98, 49, 46]; [103, 51, 49]; [89, 44, 42]
+   px (641, 394): lit [163, 137, 126], luminance 141.7, the number 0.23; flat [107, 53, 51]; rows [6105, 6106, 6118, 6119], stored [98, 49, 46]; [113, 56, 54]; [103, 51, 49]; [89, 44, 42]
+   px (642, 394): lit [164, 136, 124], luminance 141.1, the number 0.24; flat [104, 52, 49]; rows [6105, 6106, 6117, 6118], stored [98, 49, 46]; [113, 56, 54]; [89, 44, 42]; [103, 51, 49]
+   px (643, 394): lit [168, 134, 121], luminance 140.3, the number 0.28; flat [99, 49, 47]; rows [6105, 6106, 6117, 6118], stored [98, 49, 46]; [113, 56, 54]; [89, 44, 42]; [103, 51, 49]
+   px (644, 394): lit [172, 134, 118], luminance 140.9, the number 0.31; flat [96, 48, 45]; rows [6105, 6117, 6118], stored [98, 49, 46]; [89, 44, 42]; [103, 51, 49]
+all-tongue px of that box 35: lit middle [171, 134, 120], flat middle [97, 48, 46]; the rest of the tongue (164 px): lit middle [147, 86, 66], flat middle [34, 17, 16]; printed above: the px of the box with the number under 0.25 or luminance 125 or more
