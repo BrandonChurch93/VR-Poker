@@ -11,6 +11,7 @@ no rule) and for the forecast still (the still's linear light times new flat ove
 import sys, os, numpy as np
 from scipy import ndimage as ndi
 D = os.path.dirname(os.path.abspath(__file__)); src = open(f"{D}/lowrow100.py").read(); exec(src[:src.index("allrows = []")])
+exec(src[src.index("def forecast("):src.index("for pose, nm in")])  # MEND after the first run (fore101.first.out stopped at the first forecast: the name forecast was cut off with the tail of lowrow100.py); one line, nothing else changed
 ROWS = np.array([23910, 23911, 23920, 23921, 23922]); hold = np.where(np.isin(a.T, ROWS).any(1))[0]; ks = {}
 for t in hold: ks[KN[a.kind[t]]] = ks.get(KN[a.kind[t]], 0) + 1
 patch = np.zeros(low.shape, bool)
