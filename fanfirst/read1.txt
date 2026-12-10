@@ -1,0 +1,69 @@
+The table builder's tip b3dfa1e05fb3e735cc9fd253b8cdb3faabab99f7 (agent/blender-table-trial-fanfirst, as fetched 2:33 AM MT Dec 10) read on a local, never pushed merge
+ed9a8ca3a4d3a9f3b09c75003bbbb7b331db75de = 1713e7ab4d53fb29803702c0f482b4a38b4666b4 (the join's unread-2 top) x b3dfa1e0; tree 2802fefc; against 1713e7ab the merge differs in 2 files:
+src/scenes/table/cards.ts (blob 34d17a7c, changed), tests/table.fanfirst.test.ts (blob e2741c13, new). Scratch /tmp/gen/h19t hashed against the tree: DIFFER 44 (audio 5, pipeline 39), NEW 4.
+STAGE 0, each file alone in one lane (a PIL read of two strips and an rm of own scratch ran beside fansteps' first 80 s):
+stage 0 START Thu Dec 10 02:40:45 MST 2026
+table.fansteps exit 0 303 s (stage 0 alone, ended 02:45:48)  Tests 6 passed (6)
+table.loosesteps exit 0 220 s (stage 0 alone, ended 02:49:28)  Tests 1 passed (1)
+table.fanfirst exit 0 2 s (stage 0 alone, ended 02:49:30)  Tests 3 passed (3)
+tsc exit 0 5 s
+men.foldcard exit 1 1 s (stage 0 alone, ended 02:49:36) 
+men.followhand exit 0 7 s (stage 0 alone, ended 02:49:43)  Tests 5 passed (5)
+men.reachjoins exit 0 28 s (stage 0 alone, ended 02:50:11)  Tests 2 passed (2)
+men.pacestep exit 1 13 s (stage 0 alone, ended 02:50:24)  Tests 2 failed | 12 passed | 7 expected fail (21)
+men.foldcard: no such file on 1713e7ab (it is the fold trial's); exit 1 = 'No test files found', not a row.
+men.pacestep (blob 0d203861): the 2 failed are the rows RED BY NAME (B3598 (2)): '79 of 549' against 64, '78 of 550' against 63; the same counts as alone on 1713e7ab (1:5x AM).
+loosesteps (blob 88d0288c) printed: steps over 60 mm of a thing that went with a man's hold: none; a man's glass in his hand: steps over 60 mm 0.
+
+LANES X, Y (side by side), then Z (sipcuts alone, tools; siplooks beside glassnight):
+lane X START Thu Dec 10 02:50:53 MST 2026
+lane Y START Thu Dec 10 02:50:53 MST 2026
+men.followhand exit 0 9 s (lane X, ended 02:51:02)  Tests 5 passed (5)
+men.rowswhole exit 0 163 s (lane Y, ended 02:53:36)  Tests 3 passed (3)
+men.reach exit 0 336 s (lane X, ended 02:56:38)  Tests 10 passed (10)
+men.joinread exit 0 443 s (lane Y, ended 03:00:59)  Tests 3 passed (3)
+men.cutclock exit 0 82 s (lane Y, ended 03:02:22)  Tests 8 passed | 1 expected fail (9)
+men.wrists60 exit 0 403 s (lane X, ended 03:03:21)  Tests 6 passed (6)
+men.laughsaid exit 0 76 s (lane X, ended 03:04:37)  Tests 12 passed (12)
+men.linewait exit 0 87 s (lane X, ended 03:06:04)  Tests 2 passed (2)
+men.laughbeats exit 0 6 s (lane X, ended 03:06:10)  Tests 3 passed (3)
+men.salglassbetween exit 0 408 s (lane Y, ended 03:09:10)  Tests 3 passed (3)
+men.cuts exit 0 184 s (lane Y, ended 03:12:14)  Tests 5 passed (5)
+men.laughcount exit 0 98 s (lane Y, ended 03:13:52)  Tests 25 passed (25)
+men.headdrawn exit 0 972 s (lane X, ended 03:22:22)  Tests 11 passed | 3 expected fail (14)
+men.sip exit 0 240 s (lane X, ended 03:26:22)  Tests 5 passed (5)
+men.headturn exit 0 220 s (lane X, ended 03:30:02)  Tests 2 passed (2)
+men.lookstand exit 0 96 s (lane X, ended 03:31:38)  Tests 3 passed (3)
+men.actlaugh exit 0 80 s (lane X, ended 03:32:58)  Tests 2 passed (2)
+men.pacebefore exit 0 281 s (lane X, ended 03:37:40)  Tests 21 passed (21)
+short exit 1 1504 s (lane Y, ended 03:38:56)
+men.secondturn exit 0 86 s (lane X, ended 03:39:06)  Tests 6 passed (6)
+scene.vince.actions exit 0 3 s (lane X, ended 03:39:09)  Tests 2 passed | 2 skipped (4)
+scene.vince.body exit 0 2 s (lane X, ended 03:39:11)  Tests 8 passed | 2 skipped (10)
+scene.vince.body-wholestep exit 0 260 s (lane X, ended 03:43:31)  Tests 6 passed | 3 expected fail (9)
+scene.vince.loading exit 0 1 s (lane X, ended 03:43:32)  Tests 4 passed | 1 skipped (5)
+men.salholdstands exit 0 331 s (lane Y, ended 03:44:27)  Tests 3 passed (3)
+scene.donnie.body-wholestep exit 0 302 s (lane X, ended 03:48:34)  Tests 6 passed | 3 expected fail (9)
+men.moneyhand exit 0 492 s (lane Y, ended 03:56:49)  Tests 15 passed (15)
+lane Z START Thu Dec 10 03:56:52 MST 2026
+men.sipcuts exit 0 259 s (alone, ended 04:01:11)
+sipyaw exit 0 167 s
+headtable exit 0 3 s
+tsc exit 0 5 s
+B446's three:
+table.dealjoin exit 0 84 s (lane Y, lane X done: no, ended 03:45:51)  Tests 5 passed (5)
+shop.economy-stress exit 0 94 s (lane Y, lane X done: no, ended 03:47:25)  Tests 12 passed (12)
+hands.playthrough exit 0 72 s (lane Y, lane X done: yes, ended 03:48:37)  Tests 6 passed (6)
+tools:
+clipsteps exit 0 1 s (ended 04:04:07)
+glassnight --check START 04:04:07
+siplooks --check START 04:04:07
+siplooks --check exit 0 468 s (ended 04:11:55)
+glassnight --check exit 0 967 s (ended 04:20:14)
+ALL END Thu Dec 10 04:20:14 MST 2026
+
+MEN logs 23 files {'passed': 76, 'failed': 1} tests {'passed': 575, 'failed': 2, 'expected fail': 25, 'skipped': 0, 'todo': 0} sum 602
+short batch:  Test Files 1 failed | 54 passed (55); Tests 2 failed | 381 passed | 20 expected fail (403);
+sipcuts (one read, alone), by sums: Vince 9.317, Donnie 11.279 ms a start; base 1713e7ab's two reads of the turn about: 9.040, 9.326 / 11.135, 11.279; the trial merge's gate read 9.021 / 11.104
+rows read between 26.8 s and 30 s: men.pacebefore 'seed 3: beforesLong' 27,436 ms (own timeout 120,000); men.laughbuild overlay rows 29,343 and 29,608 ms (own timeout 240,000)
+written 4:20 AM MT Dec 10
