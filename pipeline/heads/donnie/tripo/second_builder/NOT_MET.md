@@ -3519,3 +3519,31 @@ and RH before any pass leaves 53 of his seen points over 3 mm at his left ear, s
 bars 4 and 5 are met is UNKNOWN. A check of the tool on itself: its cells before the first pass must read as job 1084's
 (seat 26.3, ours nearer over 3 mm: 216 and 4; mirrored 26.3: 17 and 314).
 If a bar reads red: I write which and by how much; no further rule of this kind is worded; nothing is built (B5863 (1)).
+
+## 3:40 PM MT, Dec 10: the rough hairline: QH3 with the places as a float32 file holds them COUNTED (job 1153, 585 s): the same on every bar
+
+Report: second_builder/qh3/hairline_qh3_float32.json and .log (tool at 17d252964, 0 tracked files differing; rough 0ede6f9a
+read, not written). Still a count in memory, not a measurement of a head file: no file was written.
+
+The tool's check on itself: its float64 forecast reads as job 1151's (6 passes; 529, 1,095; 2,129, 3,192; mirrored 482,
+1,199; 1,894, 3,365).
+
+MEASURED by the tool's print, on the 36 moved points' places rounded as a float32 file holds them (the greatest difference
+of a rounded place from its float64 place is 0.0000049 mm; the standing places rounded the same way differ from the read
+ones by 0.0 mm): every number of the five bars reads as the float64 forecast of 3:10 PM:
+
+| bar | float32 places | float64 (3:10 PM) | reads |
+|---|---|---|---|
+| 1 his seen points over 3 mm; over 2 mm; greatest | 0; 786; 2.70 mm | 0; 786; 2.70 mm | met |
+| 2 turned over; newly against normals; of area 0; places split | 0; 0; 0; 0 | 0; 0; 0; 0 | met |
+| 3 moved outside the box; greatest move; moves over 1.50 mm | 0; 1.489 mm; 0 | 0; 1.489 mm; 0 | met |
+| 4 seat 26.3: ours nearer; his nearer over 3 mm | 529; 1,095 (standing 554; 1,187) | 529; 1,095 | met |
+| 4 seat 13.3: ours nearer; his nearer over 3 mm | 2,129; 3,192 (standing 2,209; 3,366) | 2,129; 3,192 | met |
+| 5 seat mirrored 26.3: ours nearer; his nearer over 3 mm | 482; 1,199 (standing 482; 1,281) | 482; 1,199 | met; the first AS standing |
+| 5 seat mirrored 13.3: ours nearer; his nearer over 3 mm | 1,894; 3,365 (standing 1,921; 3,488) | 1,894; 3,365 | met |
+
+So the UNKNOWN of 3:10 PM on the float32 rounding of the places is answered by count: the cell that stands as standing
+reads 482 against 482 on the rounded places too. Still UNKNOWN: what the gates read on a written file (unit rows, the
+page's rows on both drawers; normals are not changed by the rule, so the light on the moved triangles is not counted here);
+whether a reader sees any of it at 1x (B3311). Nothing is built; the ONE build stays unspent; no bar is moved; the rough
+hairline stays NOT MET by name on 0ede6f9a.
