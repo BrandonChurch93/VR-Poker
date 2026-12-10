@@ -379,7 +379,10 @@ export interface RowSpot {
   inT: boolean;
 }
 export const ROWS: Record<SeatName, RowSpot> = {
-  You: { at: [0, 0.418], step: [CARD_STEP, 0], yaw: 0, inT: true },
+  // 24 mm from card to card (the lead's B5880 (2), Dec 10, 2026; before, CARD_STEP, 74 mm as T's item 1 lies): at
+  // 74 mm the first card rested under the player's left hand and the fifth under his right, and they came in
+  // through the hands. 24 mm is the widest step that reads 0 under and 0 through on seeds 2, 3, 5 and 8, by sums.
+  You: { at: [0, 0.418], step: [0.024, 0], yaw: 0, inT: true },
   Sal: { at: [-0.03, -0.255], step: [-0.022, 0], yaw: Math.PI, inT: false },
   Vince: { at: [-0.26, -0.11], step: [0, -0.022], yaw: Math.PI / 2, inT: false },
   Donnie: { at: [0.255, -0.095], step: [0, 0.022], yaw: -Math.PI / 2, inT: false },
