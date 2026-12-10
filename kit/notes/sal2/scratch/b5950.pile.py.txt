@@ -1,0 +1,17 @@
+# B5950 (4b): from the BYPARTS lines: on each tick the stacks whose sides the point stands inside (one pile), the pile's top, how far the
+# point stands under it, and the box it stands in. half height of a stack 3.0 mm.
+import re, sys
+for tag in sys.argv[1:]:
+    print('==', tag)
+    for l in open(f'/tmp/k/b5950/p.{tag}.txt'):
+        m = re.match(r'BYPARTS tick (\d+) "([^"]+)" age (\d+) \| point \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) \| BY MEASURE: shoulder joint y ([\d.]+), elbow joint y ([\d.]+), wrist joint y ([\d.]+); the forearm\'s line falls ([-\d.]+) mm over its ([\d.]+) mm; point ([\d.]+) mm along it: drop along the line ([-\d.]+) mm; drop off the line ([-\d.]+) mm of ([\d.]+) mm off it', l)
+        if not m: continue
+        tick, act, age = int(m[1]), m[2], int(m[3]); y = float(m[5]); el, wr = float(m[8]), float(m[9]); dal, doff, off = float(m[13]), float(m[14]), float(m[15])
+        st = re.findall(r'(OWN|WON) (stack\.[A-Za-z]+\.\d+) \(middle y ([\d.]+)\): the point ([-\d.]+) mm over its top, ([-\d.]+) mm over its foot, (inside its sides|outside its sides by [\d.]+ mm)', l)
+        ins = [(k, n, float(my)) for k, n, my, _, _, s in st if s == 'inside its sides']
+        if ins:
+            top = max(my + 3.0 for _, _, my in ins); foot = min(my - 3.0 for _, _, my in ins)
+            box = [f'{k} {n}' for k, n, my in ins if my - 3.0 < y < my + 3.0]
+            pile = f'inside the sides of {len(ins)} stacks, y {foot:.1f} to {top:.1f}; point {top - y:.1f} mm under the pile\'s top; in the box of {", ".join(box) or "none"}'
+        else: pile = 'inside the sides of no stack'
+        print(f'tick {tick} age {age}: point y {y:.1f} = elbow {el:.1f} - {dal:.1f} along the line - {doff:.1f} off the line ({off:.1f} mm off it); the line at the point y {el - dal:.1f}; wrist joint y {wr:.1f} | {pile}')
