@@ -67,6 +67,10 @@
 // film tier keeps "not on nothing", P1, P13, P7 and P2 here. The rows are written once, in
 // tests/shop.printpicture.rows.ts; each keeps its words.
 import { printPictureRows } from "./shop.printpicture.rows";
+import { printSpreadRows } from "./shop.printspread.rows";
 
 printPictureRows("rough", "whole");
 printPictureRows("film", "page");
+// The lens's draw spread over frames (the lead's B5656, B5672; P16.1 to P16.8), written once in tests/shop.printspread.rows.ts.
+printSpreadRows("rough");
+printSpreadRows("film");
