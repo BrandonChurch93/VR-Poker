@@ -1,0 +1,159 @@
+// SCRATCH PROBE (the lead's B5913 (3)): zz.keepmoved11.test.ts again on the 5 first ticks with more than 8 differing
+// steps, laying out the steps PAST the eighth (the 19 not read). A count, not a proof.
+// SCRATCH PROBE (the lead's B5908 (3)): the read of zz.keepmoved2.test.ts on the other 11 first differing ticks of
+// tests/men.pacekeep on the build. The rows' own read: night.first, rough, the nights in the rows' order (seeds 3, 2,
+// 1987, 1, 4, 5) in one process with the same seated men, the keep emptied before each night, every 4th tick each man
+// drawn with the keep on and again with it off, his head's sum both ways; each night run to the later of its two
+// first ticks and no further. The faces' `turnAt` (src/faces/face.ts) is wrapped: for the man's draw, each asking of
+// the turn on a step of the 40 steps before his first tick is noted with what it was handed (a copy of the seat, the
+// body's numbers and the world); asked with the keep on it is the asking that was kept, with the keep off on the first
+// tick it is the fresh one. For each step whose two askings differ, each thing handed to the fresh asking is put into
+// the kept one, one at a time, and the faces asked again. A count on the commit plus one probe file, not a proof.
+// Nothing of src/ is changed; no key is widened.
+import { describe, expect, it, vi } from "vitest";
+
+const H = vi.hoisted(() => {
+  interface Call { at: number; fresh: boolean; step: number; input: Record<string, unknown>; yaw: number; headYaw: number }
+  const P = { on: false, fresh: false, now: 0, who: "", from: 0, last: -1, calls: [] as Call[], orig: null as null | ((i: unknown) => { shoulders: { yaw: number }; head: { yaw: number } }) };
+  return { P };
+});
+vi.mock("../src/faces/face", async (importOriginal) => {
+  const m = (await importOriginal()) as Record<string, unknown>;
+  const orig = m.turnAt as (i: unknown) => { shoulders: { yaw: number }; head: { yaw: number } };
+  H.P.orig = orig;
+  return {
+    ...m,
+    turnAt: (input: Record<string, unknown>): unknown => {
+      const out = orig(input);
+      const tick = input.tick as number;
+      if (H.P.on && input.man === H.P.who && tick >= H.P.from && tick <= H.P.last && (!H.P.fresh || H.P.now === H.P.last)) {
+        H.P.calls.push({ at: H.P.now, fresh: H.P.fresh, step: tick, input: { ...input, world: structuredClone(input.world), seat: structuredClone(input.seat), body: structuredClone(input.body) }, yaw: out.shoulders.yaw, headYaw: out.head.yaw });
+      }
+      return out;
+    },
+  };
+});
+
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headDrawnAt as sumDonnie } from "../src/scenes/donnie/built/headdrawn";
+import * as sip from "../src/scenes/men/sip";
+import { headDrawnAt as sumVince } from "../src/scenes/vince/built/headdrawn";
+import { readTheList } from "../src/sound/testing/listread";
+import { seatMen } from "./men.reach.helpers";
+
+const MEN = ["Vince", "Donnie"] as const;
+type Name = (typeof MEN)[number];
+const FIRST: readonly { seed: number; ticks: Partial<Record<Name, number>> }[] = [
+  { seed: 2, ticks: { Vince: 8536, Donnie: 23588 } },
+  { seed: 1987, ticks: { Vince: 62560 } },
+  { seed: 1, ticks: { Donnie: 16388 } },
+  { seed: 4, ticks: { Donnie: 24020 } },
+];
+const KEEP = (sip as unknown as { PACE_KEEP: { on: boolean; tap: unknown[] | null; empty(): void } }).PACE_KEEP;
+const j = (x: unknown): string => JSON.stringify(x) ?? "undefined";
+type Rec = Record<string, unknown>;
+const flat = (x: unknown, out: number[] = []): number[] => {
+  if (typeof x === "number") out.push(x);
+  else if (x && typeof x === "object") for (const v of Object.values(x as object)) flat(v, out);
+  return out;
+};
+
+describe("probe: what moved on the other 11 first differing ticks (the lead's B5908 (3))", () => {
+  it("lays the kept and the fresh askings side by side", async () => {
+    await readTheList();
+    const clock = clockNumbers(config);
+    const K = Math.max(1, Math.round(clock.tickHz / clock.puppetStepHz));
+    const seated = await seatMen("rough");
+    let cases = 0;
+    for (const night of FIRST) {
+      seated.enter();
+      KEEP.empty();
+      const run = startNight({ preset: "night.first" as never, seed: night.seed, mode: "capture", autoplay: true });
+      const lastTick = Math.max(...Object.values(night.ticks));
+      const held: Record<string, typeof H.P.calls> = { Vince: [], Donnie: [] };
+      while (!(run.engine.world as World).game.over && (run.engine.world as World).tick < lastTick) {
+        run.engine.step(1);
+        const w = run.engine.world as World;
+        if (w.tick % 4 !== 0) continue;
+        for (const who of MEN) {
+          const T = night.ticks[who] ?? -1;
+          H.P.who = who; H.P.now = w.tick; H.P.last = T; H.P.from = T - 40 * K; H.P.calls = held[who]!;
+          H.P.on = T >= w.tick;
+          H.P.fresh = false;
+          KEEP.on = true;
+          const tapOn: unknown[] = [];
+          KEEP.tap = tapOn;
+          const a = (seated.men[who] as unknown as { drawAt(w: World, t: number): { face: { shoulders: { yaw: number }; head: { yaw: number } } } }).drawAt(w, w.tick);
+          H.P.fresh = true;
+          KEEP.on = false;
+          const tapOff: unknown[] = [];
+          KEEP.tap = tapOff;
+          const b = (seated.men[who] as unknown as { drawAt(w: World, t: number): { face: { shoulders: { yaw: number }; head: { yaw: number } } } }).drawAt(w, w.tick);
+          H.P.on = false;
+          KEEP.tap = null;
+          KEEP.on = true;
+          (who === "Donnie" ? sumDonnie : sumVince)(w, w.tick, config);
+          KEEP.on = false;
+          (who === "Donnie" ? sumDonnie : sumVince)(w, w.tick, config);
+          KEEP.on = true;
+          if (w.tick !== T) continue;
+          cases++;
+          const fa = flat(tapOn), fb = flat(tapOff);
+          let tapDiffer = fa.length === fb.length ? 0 : -1;
+          if (tapDiffer === 0) for (let i = 0; i < fa.length; i++) if (!Object.is(fa[i], fb[i])) tapDiffer++;
+          const s = w.men[who] as unknown as Rec;
+          const tag = `KEEPMOVED19 seed ${night.seed} ${who} tick ${T}`;
+          console.log(`${tag}: the drawn shoulders' yaw kept ${a.face.shoulders.yaw} fresh ${b.face.shoulders.yaw}${Object.is(a.face.shoulders.yaw, b.face.shoulders.yaw) ? " (the same)" : " (DIFFER)"}; the drawn head's yaw ${Object.is(a.face.head.yaw, b.face.head.yaw) ? "the same" : "DIFFERS"}; of the ${fa.length} numbers handed to the pace ${tapDiffer} differ; the action ${j(s.action)} since ${j(s.actionSince)}, his look at ${j(s.lookAt)} since ${j(s.lookSince)}`);
+          const calls = held[who]!;
+          const steps = [...new Set(calls.map((c) => c.step))].sort((x, y) => x - y);
+          const ask = (input: unknown): { y: number; h: number } => { const o = H.P.orig!(input); return { y: o.shoulders.yaw, h: o.head.yaw }; };
+          let differing = 0;
+          for (const step of steps) {
+            const on = calls.filter((c) => c.step === step && !c.fresh);
+            const keptAt = on.length > 0 ? Math.max(...on.map((c) => c.at)) : -1;
+            const kept = on.filter((c) => c.at === keptAt);
+            const fresh = calls.filter((c) => c.step === step && c.fresh && c.at === T);
+            if (kept.length === 0 || fresh.length === 0) continue;
+            const n = Math.min(kept.length, fresh.length);
+            let root = -1;
+            for (let i = 0; i < n; i++) if (!Object.is(kept[i]!.yaw, fresh[i]!.yaw) || !Object.is(kept[i]!.headYaw, fresh[i]!.headYaw)) { root = i; break; }
+            if (root < 0) continue;
+            differing++;
+            if (differing <= 8) continue;
+            const ka = kept[root]!, fb2 = fresh[root]!;
+            const kl = kept[n - 1]!, fl = fresh[n - 1]!;
+            const tell = (input: unknown): string => {
+              const o = ask(input);
+              const t = Object.is(o.y, ka.yaw) ? "" : Object.is(o.y, fb2.yaw) ? "brings the fresh turn" : "another turn";
+              const h = Object.is(o.h, ka.headYaw) ? "" : Object.is(o.h, fb2.headYaw) ? "brings the fresh head's yaw" : "another head's yaw";
+              return [t, h].filter((x) => x).join(" and ");
+            };
+            const wa = ka.input.world as Rec, wb = fb2.input.world as Rec;
+            const keys = [...new Set([...Object.keys(wa), ...Object.keys(wb)])].filter((k) => j(wa[k]) !== j(wb[k]));
+            const top = [["the seat", { ...ka.input, seat: fb2.input.seat }], ["the body's numbers", { ...ka.input, body: fb2.input.body }], ["the line's files", { ...ka.input, performance: fb2.input.performance, lastPerformance: fb2.input.lastPerformance }], ["the world", { ...ka.input, world: wb }]] as const;
+            const topSaid = top.map(([name, input]) => ({ name, t: tell(input) })).filter((x) => x.t).map((x) => `${x.name} ${x.t}`);
+            const worldSaid = keys.map((k) => ({ k, t: tell({ ...ka.input, world: { ...wa, [k]: wb[k] } }) })).filter((x) => x.t).map((x) => `${x.k} ${x.t}`);
+            const ta = (wa.talk ?? {}) as Rec, tb = (wb.talk ?? {}) as Rec;
+            const talkSaid = Object.keys({ ...ta, ...tb }).filter((k) => j(ta[k]) !== j(tb[k])).map((k) => ({ k, t: tell({ ...ka.input, world: { ...wa, talk: { ...ta, [k]: tb[k] } } }) })).filter((x) => x.t).map((x) => `talk.${x.k} ${x.t}`);
+            const ma = wa.men as Record<string, Rec>, mb = wb.men as Record<string, Rec>;
+            const menSaid: string[] = [];
+            for (const m of Object.keys(ma)) for (const f of Object.keys({ ...ma[m], ...mb[m] })) {
+              if (j(ma[m]![f]) === j(mb[m]![f])) continue;
+              const t = tell({ ...ka.input, world: { ...wa, men: { ...ma, [m]: { ...ma[m], [f]: mb[m]![f] } } } });
+              if (t) menSaid.push(`${m}.${f} ${t} [${j(ma[m]![f]).slice(0, 80)} -> ${j(mb[m]![f]).slice(0, 80)}]`);
+            }
+            const speak = (t: Rec): string => j(((t.speaking ?? []) as Rec[]).map((x) => `${j(x.speaker)} ${j(x.lineId)} ${j(x.startTick)}-${j(x.endTick)}${x.cutTick === null || x.cutTick === undefined ? "" : ` cut ${j(x.cutTick)}`}`));
+            const again = ask(ka.input);
+            console.log(`${tag} STEP ${step} (${(T - step) / K} drawn steps before; kept on tick ${keptAt}; ${kept.length} and ${fresh.length} askings): the step's turn kept ${kl.yaw} fresh ${fl.yaw} (${(((fl.yaw - kl.yaw) * 180) / Math.PI).toFixed(6)} degrees); the first asking that differs is asking ${root + 1}: turn ${ka.yaw} -> ${fb2.yaw}, head's yaw ${ka.headYaw} -> ${fb2.headYaw} (${(((fb2.headYaw - ka.headYaw) * 180) / Math.PI).toFixed(6)} degrees); its seat ${j(ka.input.seat) === j(fb2.input.seat) ? "the same to the bit" : "DIFFERS"}, the body's numbers ${j(ka.input.body) === j(fb2.input.body) ? "the same" : `DIFFER ${j(ka.input.body)} -> ${j(fb2.input.body)}`}, the line's files ${ka.input.performance === fb2.input.performance && ka.input.lastPerformance === fb2.input.lastPerformance ? "the same" : "OTHERS"}; asked again as kept: ${Object.is(again.y, ka.yaw) && Object.is(again.h, ka.headYaw) ? "the kept numbers" : "NOT the kept numbers"}; PUT IN ALONE: [${topSaid.join("; ")}]; OF THE WORLD (differing: ${keys.join(", ")}): [${worldSaid.join("; ")}]; OF TALK: [${talkSaid.join("; ")}]; OF THE MEN'S SLICES: [${menSaid.join("; ")}]; speaking when kept ${speak(ta)}, fresh ${speak(tb)}`);
+          }
+          console.log(`${tag}: ${differing} steps whose kept and fresh askings differ${differing > 8 ? " (those past the first 8 laid out)" : ""}; ${calls.length} askings noted`);
+          held[who] = [];
+        }
+      }
+      seated.leave();
+    }
+    expect(cases).toBe(5);
+  }, 900_000);
+});

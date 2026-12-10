@@ -1,0 +1,27 @@
+THE 19 STEPS NOT YET LAID OUT ON THE FIRST TICKS: WHAT ELSE MOVES ONCE THE TALK IS IN THE KEY
+Written 9:29 AM MT, Dec 10, by the men's glass holds' builder, on B5913 (3).
+
+WHAT THIS IS. A count on the build fa4ce337721544f8a532bbea38eb49cc4b8ff6fe plus one probe file
+(probes/zz.keepmoved19.test.ts.txt: the probe of pacekeep.moved11.txt on the 5 first ticks with more than 8 differing
+steps, laying out the steps PAST the eighth), not a proof. tsc exit 0; 1 passed of 1; 212 s; free 2,099 MB before and
+after, 2,044 in the run; load before 1.04 1.05 0.96. All 5 ticks came again with the same counts of differing steps.
+
+READ (MEASURED), 19 of 19: the first asking that differs is the first; its turn is the same to the bit and its head's
+yaw is other; its seat the same to the bit, the body's numbers the same, the line's files the same; asked again as
+kept it gives the kept numbers; of the things put in alone only the world brings the fresh head's yaw; of the world's
+differing fields only talk; of talk only talk.speaking; no man's slice. With the 68 of pacekeep.moved11.txt that is
+87 of 87 differing steps on the 11 ticks. NOTHING ELSE, by name, brings a fresh number on them.
+
+EACH (seed, man, first tick: steps laid out here; drawn steps before the tick, from - to; most the first asking's
+head's yaw differs, degrees)
+  seed 2 Vince 8536: 1; 2 - 2; 3.974765
+  seed 2 Donnie 23588: 11; 12 - 2; 3.965467
+  seed 1987 Vince 62560: 2; 3 - 2; 3.977796
+  seed 1 Donnie 16388: 1; 2 - 2; 0.004548
+  seed 4 Donnie 24020: 4; 5 - 2; 0.005707
+
+BESIDE IT (MEASURED, pacekeep.cost.txt): on the six whole nights 0 of 991 differing askings took no answer kept under
+another talk.speaking.
+NOT READ: in a differing step the askings after the first were laid out only on tick 15,700 of seed 3 (print 3087ba8f:
+there the second asking's seat alone brings the fresh turn); any tick
+after a night's first by this probe; the narrower key of B5913 (1) against the whole list.
