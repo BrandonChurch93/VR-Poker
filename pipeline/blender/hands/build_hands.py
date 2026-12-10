@@ -1928,6 +1928,27 @@ SLEEVE_GATHER_IN_M = 0.020
 # the button's place off the built files).
 PLACKET_TURN_STRIPS = 9
 BUTTON_BEHIND_HEM_M = 0.024
+# The sleeve's folds across the forearm (ruling B2366, 4, third: in the mesh, across the whole forearm). On the copy of
+# H5 the forearm holds four to six soft dents that slant across it; before any dent pass the sleeve past its gathers
+# held only wide waves and no dent that slants (mesh_dents.py on the four built files: 0).
+# A SCRATCH TRIAL (the lead's B5900, 4): the dents run along the weave's own rib. The cloth's picture lays
+# SLEEVE_RIBS_ROUND ribs round the arm and TWILL_RIBS_V along it, so a rib is the line on which
+# SLEEVE_RIBS_ROUND x u + TWILL_RIBS_V x v stands still; a dent whose phase is a number of that sum bends the cloth about
+# the rib and does not turn it (tests/hands.sleeve-rib-turn.test.ts reads that turn). The weave runs the same way
+# round both arms, so the right sleeve's dents are NOT the left's in a mirror here.
+# SLEEVE_DENT_M is the ONE number for how deep they are: the deepest place lies 0.5 of it under the sleeve's own run
+# and the cloth between two dents 0.3 of it over. SLEEVE_DENT_ROUND dents lie round the arm.
+# By sum before the build (pipeline/look/bench/hands_tools/SLEEVE_DENT_BUILD_SUMS.md on the words' branch): the fold
+# row reads its counts from 2.64 to 2.94 mm only, and the ribs' row reads no edge over its bar only with the quads
+# cut along the rib's side (below) and SLEEVE_RINGS rings.
+SLEEVE_DENT_M = 0.00279
+SLEEVE_DENT_ROUND = 7
+SLEEVE_RIBS_ROUND = 120.0   # the body's ribs round the arm on the cloth's picture (twill_u)
+# The rings of the sleeve's first part and of its far part, by tier: twice what stood (30 and 16, 14 and 1; the rough
+# tier's far part holds no fold and keeps its one ring). The shadow pass's cuff on the rough tier stands at
+# ROUGH_SHADOW_CUFF_RINGS, so that the rough hands' ruled share of triangles holds.
+SLEEVE_RINGS = {"film": (60, 32), "rough": (28, 1)}
+ROUGH_SHADOW_CUFF_RINGS = int(OPT.get("shadowCuffRings", 7))
 
 
 def _smooth01(x):
@@ -1935,7 +1956,16 @@ def _smooth01(x):
     return x * x * (3.0 - 2.0 * x)
 
 
-def build_denim_cuff(side, level):
+def _sleeve_dent(u_frac, v_run):
+    """How far the sleeve's cloth lies in (negative) or out of its own run at a place of its picture (u round the arm,
+    v along it, carried on past the first part of the sleeve), metres: SLEEVE_DENT_ROUND soft dents that run along the
+    weave's own rib. A whole number of dents lies round the arm, so the long seam stays closed."""
+    phase = 2.0 * math.pi * SLEEVE_DENT_ROUND * (u_frac + TWILL_RIBS_V / SLEEVE_RIBS_ROUND * v_run)
+    groove = (0.5 + 0.5 * math.cos(phase)) ** 2          # a dent a third of the way from one to the next; its mean is 0.375
+    return -SLEEVE_DENT_M * (groove - 0.375) * 0.8
+
+
+def build_denim_cuff(side, level, rings_sleeve=None):
     """
     Both cuffs extend right up to the base of the palm (y_start = +0.004 m) to hide
     the wrist join as in H3-H5 (kit/03 line 117).
@@ -1951,7 +1981,8 @@ def build_denim_cuff(side, level):
 
     segs_u = 56 if level == "film" else 28
     rings_cuff = 12 if level == "film" else 6
-    rings_sleeve = 30 if level == "film" else 14
+    if rings_sleeve is None:
+        rings_sleeve = SLEEVE_RINGS[level][0]   # the caller may ask for other rings (the shadow pass's cuff)
 
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
@@ -2009,7 +2040,7 @@ def build_denim_cuff(side, level):
     # arm than the forearm's. The folds go on at `SLEEVE_FAR_FOLD` of their size
     # in the film tier; the rough tier has one ring at the far end and no fold there (its triangles are ruled).
     far_span = SLEEVE_FAR_END_M - abs(sleeve_end)
-    rings_far = 16 if level == "film" else 1
+    rings_far = SLEEVE_RINGS[level][1]
     far_fold_of = {}
     strip_again_at = len(profile) - 1   # the ring whose faces above take the strip from its start again
     for k in range(1, rings_far + 1):
@@ -2112,7 +2143,7 @@ def build_denim_cuff(side, level):
                     diag2 = math.sin(th * 3.0 - sl_t * 19.0 + 1.6) * 0.0032
                     cross_f = math.cos(sl_t * 26.0 + th * 1.5) * 0.0026 * 0.35
                     cross_f *= _smooth01(u_frac / SEAM_CLOSE_U) * _smooth01((1.0 - u_frac) / SEAM_CLOSE_U)
-                    fold += (diag1 + diag2 + cross_f) * far[1]
+                    fold += (diag1 + diag2 + cross_f + _sleeve_dent(u_frac, 1.0 + v_uv - FAR_STRIP_FROM)) * far[1]
                 else:
                     # Under the hem the sleeve keeps the cuff's own soft shape (and the placket's lift), and its gathers
                     # and wrinkles come in over SLEEVE_GATHER_IN_M up the arm. At their full size on the first ring
@@ -2130,7 +2161,7 @@ def build_denim_cuff(side, level):
                         else:
                             step = 1.0 - (u_frac - 0.532) / 0.016
                             hem_fold += (step * step * (3.0 - 2.0 * step)) * 0.0028
-                    fold += (gather + diag1 + diag2 + cross_f) * g + hem_fold * (1.0 - g)
+                    fold += (gather + diag1 + diag2 + cross_f + _sleeve_dent(u_frac, v_uv)) * g + hem_fold * (1.0 - g)
 
             x = cx * (rad_x + fold)
             z = cz * (rad_z + fold) - 0.002
@@ -2155,8 +2186,11 @@ def build_denim_cuff(side, level):
             v3, u3, _ = rB[s]
             if i == strip_again_at:
                 va = FAR_STRIP_FROM
-            f = bm.faces.new((v0, v1, v2, v3))
-            uvs = [(u0, va), (u1, va), (u2, vb), (u3, vb)]
+            # The quad is named from its second point: Blender cuts a quad from the point it is named from to the one
+            # opposite, so the cut runs from the near ring's point at strip s + 1 to the next ring's at strip s, the
+            # side the weave's rib leans to (MEASURED on a four-point mesh, Blender 5.3.0: quad_cut_probe.py).
+            f = bm.faces.new((v1, v2, v3, v0))
+            uvs = [(u1, va), (u2, vb), (u3, vb), (u0, va)]
             for loop, uv in zip(f.loops, uvs):
                 loop[uv_layer].uv = uv
 
@@ -2667,7 +2701,7 @@ def build_and_export_hand(side, level, tex_paths):
         # What the lamp's shadow pass draws: a coarser clay hand and the cuff, the same bones.
         shadow_clay = build_clay_hand_mesh(side, joints, level, ROUGH_SHADOW_RATIO)
         assign_clay_weights(shadow_clay, side, joints)
-        shadow_cuff, shadow_btn = build_denim_cuff(side, level)
+        shadow_cuff, shadow_btn = build_denim_cuff(side, level, ROUGH_SHADOW_CUFF_RINGS)
         bpy.data.objects.remove(shadow_btn, do_unlink=True)
         for obj, part in ((shadow_clay, "clay"), (shadow_cuff, "cuff")):
             parts_tris["shadow " + part] = sum(len(p.vertices) - 2 for p in obj.data.polygons)

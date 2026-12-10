@@ -6,9 +6,9 @@
       "side": "left",
       "level": "film",
       "file": "public/models/hands/left-hand.film.glb",
-      "bytes": 8588184,
-      "kb": 8386.9,
-      "totalTris": 144740,
+      "bytes": 8755440,
+      "kb": 8550.2,
+      "totalTris": 149892,
       "meshCount": 7,
       "boneCount": 25,
       "skinningWarnings": 0,
@@ -22,8 +22,8 @@
           "tris": 1960
         },
         "left_denim_cuff": {
-          "verts": 3752,
-          "tris": 7446
+          "verts": 6328,
+          "tris": 12598
         },
         "left_cuff_button": {
           "verts": 312,
@@ -50,9 +50,9 @@
       "side": "right",
       "level": "film",
       "file": "public/models/hands/right-hand.film.glb",
-      "bytes": 8187292,
-      "kb": 7995.4,
-      "totalTris": 143562,
+      "bytes": 8354552,
+      "kb": 8158.7,
+      "totalTris": 148714,
       "meshCount": 4,
       "boneCount": 25,
       "skinningWarnings": 0,
@@ -66,8 +66,8 @@
           "tris": 1960
         },
         "right_denim_cuff": {
-          "verts": 3752,
-          "tris": 7446
+          "verts": 6328,
+          "tris": 12598
         },
         "right_cuff_button": {
           "verts": 312,

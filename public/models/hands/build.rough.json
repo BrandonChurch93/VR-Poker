@@ -6,20 +6,20 @@
       "side": "left",
       "level": "rough",
       "file": "public/models/hands/left-hand.rough.glb",
-      "bytes": 1676068,
-      "kb": 1636.8,
-      "totalTris": 14792,
+      "bytes": 1689784,
+      "kb": 1650.2,
+      "totalTris": 15184,
       "meshCount": 3,
       "boneCount": 25,
       "skinningWarnings": 0,
       "perMesh": {
         "left_hand": {
-          "verts": 5111,
-          "tris": 10120
+          "verts": 5503,
+          "tris": 10904
         },
         "left_hand_shadow": {
-          "verts": 2344,
-          "tris": 4654
+          "verts": 2148,
+          "tris": 4262
         },
         "left_watch_dial": {
           "verts": 19,
@@ -29,12 +29,12 @@
       "parts": {
         "clay": 6834,
         "nails": 820,
-        "cuff": 1650,
+        "cuff": 2434,
         "button": 332,
         "strap": 160,
         "case": 324,
         "shadow clay": 3004,
-        "shadow cuff": 1650
+        "shadow cuff": 1258
       },
       "seconds": 5.33,
       "blender": "5.3.0"
@@ -43,29 +43,29 @@
       "side": "right",
       "level": "rough",
       "file": "public/models/hands/right-hand.rough.glb",
-      "bytes": 1633352,
-      "kb": 1595.1,
-      "totalTris": 14300,
+      "bytes": 1647072,
+      "kb": 1608.5,
+      "totalTris": 14692,
       "meshCount": 2,
       "boneCount": 25,
       "skinningWarnings": 0,
       "perMesh": {
         "right_hand": {
-          "verts": 4855,
-          "tris": 9644
+          "verts": 5247,
+          "tris": 10428
         },
         "right_hand_shadow": {
-          "verts": 2345,
-          "tris": 4656
+          "verts": 2149,
+          "tris": 4264
         }
       },
       "parts": {
         "clay": 6842,
         "nails": 820,
-        "cuff": 1650,
+        "cuff": 2434,
         "button": 332,
         "shadow clay": 3006,
-        "shadow cuff": 1650
+        "shadow cuff": 1258
       },
       "seconds": 5.27,
       "blender": "5.3.0"
