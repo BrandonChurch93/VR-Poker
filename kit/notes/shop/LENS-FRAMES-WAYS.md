@@ -2259,8 +2259,8 @@ src/shop/flare.ts and nowhere else (`git grep -l "BLAST_CLOUD_CLEAR_SECONDS" 9a2
 three drawers hold neither word (`git grep -n -i -E "cloud|blast" 9a228d22 -- src/shop/flare3d.ts
 src/shop/pieces3d.ts src/shop/draw3d.ts | wc -l` printed 0). So no white blast is drawn, by this read. The
 card's sentence: "A white blast that puts out the flare, the lighter, the cigar and any soot fire, and frosts
-what it hits". What it puts out is counted by the engine (the flare went out on the squeeze in the nights of
-section 36, by their state); the blast itself and the frost are seen nowhere.
+what it hits". What it puts out is counted by the engine (src/shop/AGAINST-KIT13.md's own row, not read again
+here); no drawer of the blast or of the frost was found.
 
 **Section 6, hands on the men: lines of src/shop/AGAINST-KIT13.md that no longer hold.**
 - Its line 97 and its item 1: "No hand is read on a man in play". src/shop/hears.ts (the lead's B2793 and
