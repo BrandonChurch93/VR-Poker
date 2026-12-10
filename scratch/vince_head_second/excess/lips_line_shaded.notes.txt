@@ -1,0 +1,12 @@
+lips_line_shaded.notes.txt -- said in Report 226: by files, no draw, no page, no build. Written before the tool is run.
+States: BARE and the six ladder steps C, P20, P10, P00, B25, B00 (held stills and each step's own page pose); both tiers; the 11 columns x 637..647.
+For each state and tier, by shade_sum.py's raster of the head file and the state's pose (8 x 8 cells a px; no stick, body, room or light):
+  R1        lips_line_rest.py's share (computed here by its own lines; BARE, C and P00 were controlled against the tool in Report 223)
+  ln        the middle luma of the line's px over the 11 columns
+  WINDOW    the 5 rows about the line's row (row - 2 .. row + 2) x 11 columns = 55 px = 3,520 cells: cells whose place (nearest corner of the
+            triangle shown) is shaded (class 0); is the line's own or at the lower middle with its own paint (classes 1, 2, 3); is skin before the
+            lips (class 5); and columns of 11 with any shaded cell in the window
+  LINE PX   the 11 px the tool takes as the line = 704 cells: cells whose place is shaded; cells whose place is skin before the lips
+One line a state and tier:  state | tier | press | bite | row y | R1 against 0.51 | ln | window: shaded, own paint behind, before the lips, columns with shaded | line px: shaded, before the lips
+MEANING: "shaded" cells are the cells where lip_shade.py's dark paint shows from the seat by the raster. No bar is made, moved or reworded.
+No line is cut. Nothing is built on it. No word on how a state reads to the eye.
