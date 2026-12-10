@@ -1,0 +1,20 @@
+bp() { ps -eo pcpu,comm --sort=-pcpu | sed 1d | head -3 | tr -s ' ' | tr '\n' ';'; }
+bes() { echo "free $(df -m / | tail -1 | awk '{print $4}') MB; load $(cut -d' ' -f1-3 /proc/loadavg); vitest+tsc+chrome alive $(pgrep -fc 'vitest|tsc --noEmit|chrome'); busiest by cpu: $(bp)"; }
+pv() { sed 's/\x1b\[[0-9;]*m//g' /tmp/n20_B_$1.log | grep -E 'seed:|leastWorstMs|worstsMs' | tr -s ' ' | tr '\n' ' ' | cut -c1-420; }
+stamp "PR125 begins: tests/ui.placer-budget on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 three times the way of 3:01 PM: the tree checked out from 3d532969 to 0743e0b4, tsc, then the read at once ($(bes))"
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t91_co_1 none x
+sleep 30
+stamp "C1 before the checkout and tsc: $(bes)"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t91_placer_C1 nights tests/ui.placer-budget
+stamp "C1 values: $(pv l_t91_placer_C1) | after: $(bes)"
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t91_co_2 none x
+sleep 30
+stamp "C2 before the checkout and tsc: $(bes)"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t91_placer_C2 nights tests/ui.placer-budget
+stamp "C2 values: $(pv l_t91_placer_C2) | after: $(bes)"
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t91_co_3 none x
+sleep 30
+stamp "C3 before the checkout and tsc: $(bes)"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t91_placer_C3 nights tests/ui.placer-budget
+stamp "C3 values: $(pv l_t91_placer_C3) | after: $(bes)"
+stamp "PR125 ends: HEAD $(git rev-parse HEAD); status lines $(git status --short | wc -l)"

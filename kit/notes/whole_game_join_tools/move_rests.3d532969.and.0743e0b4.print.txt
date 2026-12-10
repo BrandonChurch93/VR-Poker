@@ -1,0 +1,51 @@
+WHAT THE LAST MOVE OF THE JOINED LINE RESTED ON, AND THE SAME LIST FOR THE UNREAD TOP AS IT STANDS (B5983 (4)(b)).
+Written by the joiner from the notes (kit/notes/whole_game_join.md) and the prints, no run, after a clock read of 4:28:38 PM MT, Dec 10, 2026. It rules nothing and moves nothing.
+
+A. THE MOVE TO 3d532969e4cbbdee711ac2e2ff9962a75e84be64 (agent/whole-game-upper, from bfa3d3fa81434d2aed95b7bc658c187efdcc04c9)
+ The word: the lead's B5936 (3), 11:05 AM MT, Dec 10 ("move the tip to 3d532969 as the plain move you named, no new commit, the placer's file read alone right before it (B5761) ... Nothing to main in either case").
+ The move: 11:06 AM (between the clock reads 11:06:39 and 11:07:05 AM), `git push origin 3d532969…:refs/heads/agent/whole-game-upper`, printed bfa3d3fa8..3d532969e, no force, no new commit. MEASURED.
+ What was READ on the hash before the move:
+  1. The unit whole: the back reader, ONE run, `npx vitest run --project unit`, ended 10:36 AM: 728 files, 6,329 rows, 6,214 passed, 27 failed (26 red by value, all named; tests/tools.media's clip row not readable there), 56 expected failures, 32 skipped, 0 fell on time. STATED by him.
+  2. The browser group whole: the third reader, ended 10:48 AM: 83 files, 347 rows, 323 passed, 9 failed (all named), 15 expected failures, 0 skipped, 0 browsers lost, 0 rows fell on time. STATED by him. ONE whole; his second was running at the move (7 of 83 files).
+  3. The nights: mine, five commands, 30 files, 215 rows, 215 passed, 0 skipped, ended 10:11 AM. MEASURED.
+  4. The placer alone right before the move (B5761): mine, `--project nights tests/ui.placer-budget`, 1 file, 2 of 2, ended 11:06:19 AM (seed 2 least 1.652 ms, seed 1987 least 0.913 ms). MEASURED.
+  5. The 28 rows the back reader's machine skipped (B5936 (2)): mine, 7 commands, 1 file each, 11:05 AM: 27 skipped on my machine too (NOT READ, UNKNOWN by name), 1 read and passed (tests/pipeline-faces). None red. None of the 27 had been read on bfa3d3fa before that tip's move, so none held the move. MEASURED.
+  6. The four rows of tests/scene.vince.actions and tests/scene.vince.body that stand on my read alone (B5652 (4)): mine, 4 of 4 and 10 of 10. MEASURED.
+  7. tsc exit 0; build exit 0; the three alone 5 of 5, 12 of 12, 6 of 6; tests/scene.men.holds 15 of 15, tests/men.sipaim 8 of 8, tests/men.lipsplace 6 of 6: mine. MEASURED.
+  8. Record check 15 named, 0 differ (7:37 AM); the made files' commands move no made file (7:46 AM); approved 0 lines, 15 OK: mine. MEASURED.
+  9. The line's own checks at 11:06:39 AM: bfa3d3fa an ancestor; 5 commits between, author Brandon Church and the trailer once on each; 8 files, +10 -10; 0 files under references/approved, config/look.json, kit/CLOCK.json, kit/PROGRESS.md, parts/PARTS.json, src/core, src/capture; disk 1,257 MB. MEASURED.
+ The count it moved with: 35 against 36 by value (26 unit + 9 browser), none off the list in any read then known.
+ What was NOT READ on the hash at the move:
+  - The unit files by me (I read them in parts on bfa3d3fa, not on 3d532969); the unit whole stood on the back reader's one run.
+  - The 27 skipped rows (seven files): NOT READ on any machine.
+  - tests/tools.media's clip row: not readable on my machine nor the back reader's; the third reader's last read of it was on 8fe04290 (STATED).
+  - The four found faults F1 to F4: UNKNOWN on the hash at the move by B5936 (5); read by me after it, 11:19 to 11:23 AM, all four STAND.
+  - A second reading of any whole: none had ended.
+ What came to light on the hash AFTER the move (so the move did not rest on it):
+  - tests/engine.headset, two rows fell in the third reader's second whole (11:46 AM); green in his first whole, in my read alone and in his three alone.
+  - tests/page.b3635-reload, three rows fell with a lost browser in his third whole (2:17:40 PM); in my four readings of the file no browser was lost, the B4478 (2) row read red by value 2 of 4 and the rough reload 3 of 4.
+  - His second whole ended 1:54 PM: 83 files, 347 rows, 321 passed, 11 failed (the named nine and the two headset rows). STATED.
+
+B. THE SAME LIST FOR 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (agent/whole-game-upper-unread-2 since 2:24 PM, on the lead's B5973 (1)) AS IT STANDS AT 4:28 PM
+ No word moves the joined line to it. The lead rules at the third reader's END.
+  1. The unit whole: the back reader, ONE run, ended 4:08 PM: 728 files, 6,329 rows, 6,216 passed, 25 failed (24 red by value, all named; the clip row not readable there), 56 expected failures, 32 skipped, 0 fell on time; against his whole of 3d532969 2 rows differ, both failed to passed (the table's two). STATED by him. READ.
+  2. The browser group whole: the third reader, begun 2:26:06 PM, NOT ENDED: 30 of 83 files, 151 rows at 4:26 PM; failed 9, the named nine; none off the list; no browser lost; the reload file's three rows and the headset file's two rows green in it. STATED by him. His END is expected about 5:32 PM, then three readings alone of each of the two files.
+  3. The nights: mine, five commands, 30 files, 215 rows, 3:01 to 4:08 PM: every row passed in every reading but the placer's seed 2 once. MEASURED. READ.
+  4. The placer alone right before a move (B5761): NOT READ as such; it is owed right before any move. Its readings on the hash so far, mine, 13: seed 2 red 1 of 13 (2.613 ms at 3:01:53 PM, after a checkout and a tsc), green 12 of 13 (three alone, three after a tsc, three with nothing before, three after a checkout and a tsc); seed 1987 green 13 of 13. MEASURED. The back reader's six: green (STATED).
+  5. The rows the back reader's machine skipped (32 there): NOT READ on this hash by me.
+  6. The four rows of tests/scene.vince.actions and tests/scene.vince.body (B5652 (4)): NOT READ on this hash by me; skipped on the back reader's machine.
+  7. tsc exit 0; the three alone 5 of 5, 12 of 12, 6 of 6; tests/table.loosesteps 1 of 1 and tests/table.fansteps 6 of 6: mine. MEASURED. The build: NOT made by me on this hash; exit 0 on the back reader's and the third reader's machines (STATED).
+  8. Record check 15 named, 0 differ; the made files' commands move no made file; approved 15 OK: mine, about 2:10 PM. MEASURED.
+  9. The line's own checks (read again 4:28 PM, MEASURED): 3d532969 an ancestor; 2 commits between (b263872d0a4915f5b54684204e799cccf50903e7 and the merge 0743e0b4), author Brandon Church and the trailer once on each; 1 file, src/scenes/table/cards.ts, +9 -2; 0 files under the seven guarded paths.
+ The count: 33 against 36 by value (24 unit + 9 browser).
+ Beside the count, red by turns, cause UNKNOWN (B5973 (2), B5983 (2)), six rows; they hold any lay to main and the third review stop:
+  - tests/engine.headset, two rows: on this hash one reading, green (third reader's whole, 3:27 PM, STATED).
+  - tests/page.b3635-reload, three rows: on this hash one reading, green (third reader's whole, 2:34 PM, STATED). No reading of mine on this hash.
+  - tests/ui.placer-budget seed 2: on this hash red 1 of 13 of mine, green 6 of 6 of the back reader's.
+ NOT READ on the hash:
+  - The browser whole to its end (53 of 83 files still to come at 4:26 PM).
+  - Rows 5 and 6 above (mine to read).
+  - tests/tools.media's clip row.
+  - The four found faults F1 to F4 (F1 counts the table's draws on rough; the link changes a file of the table).
+  - A second reading of any whole.
+ What differs from the list of A: there the browser whole had ENDED and no row was known red by turns; here the browser whole has not ended and six rows stand red by turns with no cause named.

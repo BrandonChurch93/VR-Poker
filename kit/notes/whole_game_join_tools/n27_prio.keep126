@@ -1,0 +1,5 @@
+stamp "PR126 begins: B5983 (4)(a) scratch stills from 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5: rest, film (seat, Sal, Vince, Donnie at 3x), then rough (seat alone); HEAD $(git rev-parse HEAD); status lines $(git status --short | wc -l); free $(df -m / | tail -1 | awk '{print $4}') MB"
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5983/stills.mjs --mode draw --tier film --only rest --out /tmp/stills_b5983/0743e0b4 > /tmp/stills_b5983/film_0743.log 2>&1; stamp "stills film rest on 0743e0b4 exit $? (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+sleep 10
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5983/stills.mjs --mode draw --tier rough --only rest --seat-only --out /tmp/stills_b5983/0743e0b4 > /tmp/stills_b5983/rough_0743.log 2>&1; stamp "stills rough seat on 0743e0b4 exit $? (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+stamp "PR126 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"

@@ -6300,3 +6300,16 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - All my readings of the row on the hash now: seed 2 red 1 of 10, green 9 of 10; seed 1987 green 10 of 10.
 - Back reader (STATED, 4:18 PM, on the lead's B5984 (2)): the file six times on 0743e0b4 on his machine, three with nothing before and three each one second after a tsc: all six 2 of 2; seed 2 least 0.8 to 1.619 ms, seed 1987 least 0.795 to 1.284 ms; a single worst over 2.0 for seed 2 in every one of the six.
 - Clock reads: 4:16:31, 4:23:13 PM.
+
+### 4:28 PM MT, Dec 10: the placer three times after a checkout and a tsc (PR125): green; B5983 (4)(b)'s list written; the stills draw
+- PR125 (`n27_prio.keep125`; MEASURED) on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, the way of 3:01 PM: the tree checked out to 3d532969 (tsc exit 0), 30 s, then checked out to 0743e0b4, tsc (exit 0), and `--project nights tests/ui.placer-budget` (1 file) at once. Disk 1,230 MB throughout; busiest processes falcon-sensor-b 2.2 %, node 0.4 %, asi_exec 0.3 %; no vitest, tsc or chrome alive before any.
+  | C1 | checkout + tsc ended 4:24:50 PM | begun 4:24:51 PM | ended 4:25:02 PM | load before 0.27, after 0.93 | seed 2 worsts 6.887, 1.602, 5.621, least 1.602 | seed 1987 worsts 2.52, 0.844, 0.902, least 0.844 | 2 of 2 |
+  | C2 | checkout + tsc ended 4:25:42 PM | begun 4:25:43 PM | ended 4:25:53 PM | load before 0.71, after 1.05 | seed 2 worsts 3.096, 1.109, 3.966, least 1.109 | seed 1987 worsts 1.341, 0.843, 0.675, least 0.675 | 2 of 2 |
+  | C3 | checkout + tsc ended 4:26:32 PM | begun 4:26:33 PM | ended 4:26:44 PM | load before 0.78, after 1.03 | seed 2 worsts 1.607, 1.182, 1.661, least 1.182 | seed 1987 worsts 1.278, 0.886, 0.996, least 0.886 | 2 of 2 |
+  After it the tree stands on 0743e0b4, status 0 lines.
+- All my readings of the row on the hash: 13; seed 2 red 1 of 13, green 12 of 13; seed 1987 green 13 of 13. The red did not come again in any of the three ways. No cause named.
+- (1778) to the lead at 4:23 PM: the six readings in one table.
+- B5983 (4)(b): `kit/notes/whole_game_join_tools/move_rests.3d532969.and.0743e0b4.print.txt`: what the move to 3d532969 rested on (the lead's B5936 (3); the unit whole STATED by the back reader, the browser whole STATED by the third reader, the nights and the placer MEASURED by me, the 28 skipped rows, the four Vince rows, the checks) and the same list for 0743e0b4 as it stands (the browser whole not ended; six rows red by turns; rows 5 and 6 not read by me on it). From the notes and prints; one `git log`/`git diff` read of the two commits at 4:28 PM.
+- B5983 (4)(a): PR126 (`n27_prio.keep126`) draws from 0743e0b4 with `stills_b5983.mjs` (the bytes of stills_b5802.mjs but for: `--only rest`, `--seat-only`, the disk read before each draw with the floor 1,100 MB + 20, the record's words): film rest (seat, Sal, Vince, Donnie at 3x), then rough (seat alone). Begun 4:27:59 PM; disk 1,230 MB.
+- Third reader (STATED, 4:26 PM): browser whole on 0743e0b4, 30 of 83 files, 151 rows, failed 9, the named nine; none off the list.
+- Clock reads: 4:28:05, 4:28:38 PM.
