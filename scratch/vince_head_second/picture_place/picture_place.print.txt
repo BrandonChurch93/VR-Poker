@@ -1,0 +1,26 @@
+picture_place: a read by the file, no draw, no bar, nothing made. MEASURED Dec 9, 2026 MT by /root/vince_head_second; header written 10:19:30 PM MT; run at 10:19 PM. Asked by the px print 10cadb9a of the make "rough fold normal" way (a): how much of the darker mean in the two made triangles (-7.5 to -11.6 Lum against the placed's stills) the picture's place gives.
+python3 -B picture_place.py public/assets/men/vince-head.rough.glb <rough_fold_swap.px.print.txt>, exit 0:
+his_colour 1024 x 1024; his_normal 1024 x 1024
+close_rest
+   made [1776, 1767, 1870]: 62 px (in a placed triangle, the fold's own set apart; 56 of them in the placed 4023); the two places stand apart in the colour picture by a mean of 0.5 texels, greatest 1.3
+      the colour picture's Lum at the made's place less at the placed's: mean -2.14, least -5.9, greatest -0.0 (the picture's mean Lum there: made 139.2, placed 141.3)
+      the normal picture's vector at the made's place against at the placed's: mean 4.29 degrees apart, greatest 20.86; its lean off the surface's own normal: made mean 13.76 degrees, placed mean 16.14
+   made [1776, 1870, 1689]: 62 px (in a placed triangle, the fold's own set apart; 56 of them in the placed 4023); the two places stand apart in the colour picture by a mean of 0.5 texels, greatest 1.2
+      the colour picture's Lum at the made's place less at the placed's: mean -1.88, least -5.2, greatest +0.1 (the picture's mean Lum there: made 141.8, placed 143.7)
+      the normal picture's vector at the made's place against at the placed's: mean 2.84 degrees apart, greatest 16.41; its lean off the surface's own normal: made mean 12.03 degrees, placed mean 14.06
+close_laugh
+   made [1776, 1767, 1870]: 139 px (in a placed triangle, the fold's own set apart; 139 of them in the placed 4023); the two places stand apart in the colour picture by a mean of 0.7 texels, greatest 2.0
+      the colour picture's Lum at the made's place less at the placed's: mean -3.61, least -11.7, greatest +0.0 (the picture's mean Lum there: made 139.2, placed 142.8)
+      the normal picture's vector at the made's place against at the placed's: mean 6.75 degrees apart, greatest 31.00; its lean off the surface's own normal: made mean 13.43 degrees, placed mean 17.96
+   made [1776, 1870, 1689]: 220 px (in a placed triangle, the fold's own set apart; 220 of them in the placed 4023); the two places stand apart in the colour picture by a mean of 0.8 texels, greatest 2.1
+      the colour picture's Lum at the made's place less at the placed's: mean -3.38, least -13.4, greatest +0.2 (the picture's mean Lum there: made 141.4, placed 144.7)
+      the normal picture's vector at the made's place against at the placed's: mean 5.28 degrees apart, greatest 27.74; its lean off the surface's own normal: made mean 12.00 degrees, placed mean 15.54
+close_speak_t14
+   made [1776, 1767, 1870]: 43 px (in a placed triangle, the fold's own set apart; 43 of them in the placed 4023); the two places stand apart in the colour picture by a mean of 0.8 texels, greatest 2.6
+      the colour picture's Lum at the made's place less at the placed's: mean -4.11, least -14.7, greatest +0.0 (the picture's mean Lum there: made 139.8, placed 143.9)
+      the normal picture's vector at the made's place against at the placed's: mean 7.26 degrees apart, greatest 31.37; its lean off the surface's own normal: made mean 13.55 degrees, placed mean 18.63
+   made [1776, 1870, 1689]: 94 px (in a placed triangle, the fold's own set apart; 94 of them in the placed 4023); the two places stand apart in the colour picture by a mean of 0.9 texels, greatest 2.6
+      the colour picture's Lum at the made's place less at the placed's: mean -4.11, least -15.2, greatest +0.0 (the picture's mean Lum there: made 141.3, placed 145.5)
+      the normal picture's vector at the made's place against at the placed's: mean 5.93 degrees apart, greatest 29.45; its lean off the surface's own normal: made mean 12.04 degrees, placed mean 15.95
+
+READ: the made triangles read the colour picture 0.5 to 0.9 texels (mean) from where the placed triangle read it at the same px, and the picture is darker there by a mean of 1.9 to 4.1 Lum of its own numbers; the normal picture's vector there stands a mean of 2.8 to 7.3 degrees from the placed place's and leans 2 to 5 degrees less. The still's darker mean in those triangles is -7.5 to -11.6: the colour picture's place is a part of it and not the whole. What the rest is made of (the normal picture's place, the tangent's 3.14 degrees, the light) is UNKNOWN: this read does not light anything. The px counted here are not the px print's (there the fold's ring of 1 px is set apart; here only the px in both placed triangles). Shares are taken flat on the screen.
