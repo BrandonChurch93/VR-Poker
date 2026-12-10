@@ -36,3 +36,17 @@ The move goes to the hand's way alone (./keys wrapped); the table's keys are not
 ## Disk
 
 MB free before and after each run, in the mail.
+
+## Added at 6:35 AM MT, after the first rough run (said as it is: these words come after one read, before the reads they name)
+
+MEASURED on the first rough run: on night 11 no step of the 50 reads 0 and 0 (least left 16 and 699 at 100 mm, 30 degrees off).
+So one more read on night 11 alone, rough, words first:
+
+- ways 0, 30, -30, 60, -60 degrees off the way from his money at 120, 140, 160, 180, 200 mm;
+- ways 90, -90, 120, -120, 150, -150, 180 degrees off it at 20, 40, 60, 80, 100, 120, 140, 160, 180, 200 mm;
+- the same counts and the same guards; beside each place its distance from the table's middle (the felt's edge is at 600 mm), so a place
+  off the felt is seen as such and is not given as an answer.
+- A turn of +90 degrees takes the way (1, 0) to (0, -1) in (x, z).
+
+The film run and the table's sums stay as written above; the film pairs are 0:40-60, 30:40-60 (night 7), 0:50-70, -30:50-70 (night 3),
+60:50-70, 0:80-100 (night 13), 0:100, -30:100 (night 11), each read on all four nights.
