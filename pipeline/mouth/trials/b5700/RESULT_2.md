@@ -19,7 +19,10 @@ Also NOT THERE on (1)'s stills at 35, 30 and 40 degrees, and at close (RESULT_ro
 (another tree's still) holds the same px [138, 73, 58]: not VT95r's bytes.
 SEEN in the picture (stills/mouth1/b5700_2_pale.png): in the first crop one lighter, brown-red px stands alone in the dark wedge of the lining, one px
 under the lip's edge (the 11th px from the left, the 9th from the top); in the other six crops the wedge is dark there. Four of the crops (2560 x 1440, 69,
-71, 72 degrees) hold a black px at the wedge's tip, the corner of the mouth: the kind (1) read.
+71, 72 degrees) show a px that looks black at the wedge's tip, the corner of the mouth: the kind (1) read. Their numbers, read after the look by a few
+lines of code that were not pushed beforehand (said here; they open the stills and print the px with every channel 30 or under in the crop's region):
+2560 x 1440 (1318, 719) [0, 2, 3]; 69 degrees (659, 359) [0, 9, 11]; 71 degrees (658, 360) [0, 0, 0]; 72 degrees (658, 359) [19, 20, 18]; none at 68 degrees,
+at 1920 x 1080 or on the first still's crop. So one of the four is [0, 0, 0]; the other three are dark with the red gone.
 
 ## MEASURED: which triangle
 - The px is whole on ONE triangle: 10215 (lining), 4,096 of 4,096 cells of the finer lay; rows 6179, 6194, 6193; stored [41, 10, 9], [18, 4, 4], [24, 6, 5].
