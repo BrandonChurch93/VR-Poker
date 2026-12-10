@@ -1,0 +1,137 @@
+B5581 (3): the sheen trial's four reads, as far as read at Wed Dec  9 20:34:34 MST 2026 (Mountain Time). No file of the game is changed; nothing goes to agent/rough-bodies. Stills of scratch h19b (b8802e5d), take gag.use.flare.strike, seed 1987, rough, 1360x765, ticks 950 and 1,500.
+
+WHAT IS UNSOUND IN MY OWN READER (MEASURED, found while reading (b) and (c))
+1. The id still's 'hands-red' class as first cut (red 120 or more, green and blue under half of it) also takes the black-painted rest of him, which the room's light draws dark red (red level 120-159): of that class 22,983 px at tick 950 and 17,287 at tick 1,500 are that; the hands' paint is the px of red level 200 or more (9,032 and 8,109 px). Section (b2) reads by that; sections (b1) and 'mask' below are the first cut and are kept as printed, their 'hands-red' words are wrong.
+2. The satin test (green minus the larger of red and blue over 40) misses px that are greener than red and blue and fail it: 30,222 px at tick 950, 23,447 at tick 1,500 (washed by the light, or mixed, or not satin: UNKNOWN which). On them kind 3 stands more than 8 levels off today's on 321 and 295 px, largest 155 and 152. S2's counts for every kind (5,029 and 12,407 satin px) are counts on the px that PASS the test only.
+3. The body draw has 11 paints (read from the file's points): satin black 0.006,0.006,0.008 (1,726 points), hands 0.64,0.307,0.211 (962), jeans (662), 0.68,0.395,0.275 (376), rib black 0.008,0.008,0.010 (368; pipeline/blender/donnie/body.json line 222), 0.805,0.785,0.745 (312), zipper 0.06,0.035,0.012 (260), satin cream 0.835,0.705,0.495 (179), 0.835,0.81,0.765 (132), chain (122), 0.56,0.385,0.145 (88). The id still tells four classes only; rib, zipper, tee and the second skin paint are all black in it.
+
+(a) DRAW TIMES
+B5581 (3)(a): the still's drawSeconds, five reads each, taken turn about (today's, kind 3, today's, ...), ALONE (0 other heavy processes at the start), scratch h19b on b8802e5d, 20:20:39-20:29:08 MT
+tick 950 today's: reads in order 15.51, 14.69, 15.67, 13.59, 14.70 s; least 13.59, median 14.70, mean 14.83, largest 15.67, spread 2.09; stats {"calls": 85, "triangles": 179488, "points": 0, "lines": 0, "samples": 1, "geometries": 78, "textures": 127, "programs": 64, "perSample": {"calls": 83, "triangl
+tick 950 kind 3: reads in order 15.35, 14.19, 15.92, 14.85, 16.24 s; least 14.19, median 15.35, mean 15.31, largest 16.24, spread 2.06; stats {"calls": 85, "triangles": 179488, "points": 0, "lines": 0, "samples": 1, "geometries": 78, "textures": 128, "programs": 64, "perSample": {"calls": 83, "triangl
+   tick 950: kind 3 minus today's, read by read (pairs in the order drawn): -0.16, -0.50, +0.24, +1.27, +1.55 s; mean +0.48; medians' difference +0.66; means' difference +0.48; kind 3 slower in 3 of 5 pairs
+   S3's bar as written (today's larger read plus the difference of today's two reads) from this run's first two reads of today's: 15.51 + 0.82 = 16.33 s; kind 3's reads over it: 0 of 5 (largest 16.24); today's own reads 3 to 5 over it: 0 of 3
+   against the first run's bar 16.35 s: kind 3 over on 0 of 5; today's over on 0 of 5
+tick 1500 today's: reads in order 16.05, 16.37, 14.98, 14.45, 15.38 s; least 14.45, median 15.38, mean 15.45, largest 16.37, spread 1.92; stats {"calls": 84, "triangles": 179488, "points": 0, "lines": 0, "samples": 1, "geometries": 78, "textures": 127, "programs": 63, "perSample": {"calls": 82, "triangl
+tick 1500 kind 3: reads in order 15.10, 15.68, 15.78, 15.01, 14.00 s; least 14.00, median 15.10, mean 15.12, largest 15.78, spread 1.79; stats {"calls": 84, "triangles": 179488, "points": 0, "lines": 0, "samples": 1, "geometries": 78, "textures": 128, "programs": 63, "perSample": {"calls": 82, "triangl
+   tick 1500: kind 3 minus today's, read by read (pairs in the order drawn): -0.94, -0.69, +0.80, +0.56, -1.38 s; mean -0.33; medians' difference -0.27; means' difference -0.33; kind 3 slower in 2 of 5 pairs
+   S3's bar as written (today's larger read plus the difference of today's two reads) from this run's first two reads of today's: 16.37 + 0.33 = 16.70 s; kind 3's reads over it: 0 of 5 (largest 15.78); today's own reads 3 to 5 over it: 0 of 3
+   against the first run's bar 17.25 s: kind 3 over on 0 of 5; today's over on 0 of 5
+
+(b2) S1's BOXES AGAINST THE HANDS' PAINT (red level 200 or more) AND THE JEANS
+tick 950: hands' paint px (id red level 200 or more) 9032; inside the two hands' boxes and the slivers' box 2757, outside 6275; jeans px 10785, inside the jeans' box 10532
+   today's: near-white px on the hands' paint 228 (inside the three boxes 159, outside 69); on jeans 267 (inside its box 265, outside 2)
+   kind 1: near-white px on the hands' paint 192 (inside the three boxes 131, outside 61); on jeans 294 (inside its box 289, outside 5)
+   kind 2: near-white px on the hands' paint 10 (inside the three boxes 0, outside 10); on jeans 0 (inside its box 0, outside 0)
+   kind 3: near-white px on the hands' paint 10 (inside the three boxes 0, outside 10); on jeans 0 (inside its box 0, outside 0)
+tick 1500: hands' paint px (id red level 200 or more) 8109; inside the two hands' boxes and the slivers' box 3261, outside 4848; jeans px 11128, inside the jeans' box 10828
+   today's: near-white px on the hands' paint 174 (inside the three boxes 32, outside 142); on jeans 275 (inside its box 271, outside 4)
+   kind 1: near-white px on the hands' paint 154 (inside the three boxes 18, outside 136); on jeans 289 (inside its box 285, outside 4)
+   kind 2: near-white px on the hands' paint 4 (inside the three boxes 0, outside 4); on jeans 0 (inside its box 0, outside 0)
+   kind 3: near-white px on the hands' paint 4 (inside the three boxes 0, outside 4); on jeans 0 (inside its box 0, outside 0)
+
+(b1) S1's BOXES, FIRST CUT (its 'hands-red' is UNSOUND, see 1)
+== tick 950 (frame 475): the id still against today's: px that differ by more than 8 levels 90372; of them hands-red (r 120 or more, g and b under half of r) 32015, jeans-blue 10785, satin-green 5029, the rest of him (dark) 42543
+   box nearer hand (x 981-1039, y 525-565, 2419 px): hands-red 1057, jeans-blue 0, satin-green 0, the rest of him 1262, not his body (same as today's) 100; today's near-white px in it 40: on hands-red 25, jeans-blue 0, satin-green 0, the rest of him 15, not his body 0
+   box farther hand (x 939-1009, y 492-520, 2059 px): hands-red 1787, jeans-blue 0, satin-green 0, the rest of him 49, not his body (same as today's) 223; today's near-white px in it 134: on hands-red 134, jeans-blue 0, satin-green 0, the rest of him 0, not his body 0
+   box jeans (x 1100-1280, y 650-764, 20815 px): hands-red 2946, jeans-blue 10532, satin-green 0, the rest of him 4323, not his body (same as today's) 3014; today's near-white px in it 290: on hands-red 3, jeans-blue 265, satin-green 0, the rest of him 22, not his body 0
+   box slivers (x 1036-1046, y 465-520, 616 px): hands-red 49, jeans-blue 0, satin-green 0, the rest of him 567, not his body (same as today's) 0; today's near-white px in it 1: on hands-red 0, jeans-blue 0, satin-green 0, the rest of him 1, not his body 0
+   whole frame, today's near-white px on hands-red: 8192 in x 933-1301, y 308-734
+   whole frame, today's near-white px on jeans-blue: 267 in x 1098-1272, y 620-743
+   whole frame, today's near-white px on satin-green: 14 in x 1295-1299, y 336-339
+   hands-red px lie in x 933-1305, y 305-753
+== tick 1500 (frame 750): the id still against today's: px that differ by more than 8 levels 86384; of them hands-red (r 120 or more, g and b under half of r) 25396, jeans-blue 11128, satin-green 12407, the rest of him (dark) 37453
+   box nearer hand (x 981-1039, y 525-565, 2419 px): hands-red 1571, jeans-blue 0, satin-green 0, the rest of him 722, not his body (same as today's) 126; today's near-white px in it 0: on hands-red 0, jeans-blue 0, satin-green 0, the rest of him 0, not his body 0
+   box farther hand (x 939-1009, y 492-520, 2059 px): hands-red 1782, jeans-blue 0, satin-green 0, the rest of him 69, not his body (same as today's) 208; today's near-white px in it 36: on hands-red 36, jeans-blue 0, satin-green 0, the rest of him 0, not his body 0
+   box jeans (x 1100-1280, y 650-764, 20815 px): hands-red 302, jeans-blue 10828, satin-green 0, the rest of him 6846, not his body (same as today's) 2839; today's near-white px in it 286: on hands-red 2, jeans-blue 271, satin-green 0, the rest of him 13, not his body 0
+   box slivers (x 1036-1046, y 465-520, 616 px): hands-red 108, jeans-blue 0, satin-green 0, the rest of him 508, not his body (same as today's) 0; today's near-white px in it 0: on hands-red 0, jeans-blue 0, satin-green 0, the rest of him 0, not his body 0
+   whole frame, today's near-white px on hands-red: 7163 in x 929-1279, y 303-734
+   whole frame, today's near-white px on jeans-blue: 275 in x 1098-1273, y 619-743
+   whole frame, today's near-white px on satin-green: 117 in x 1243-1359, y 323-399
+   hands-red px lie in x 929-1304, y 300-753
+
+MASK, FIRST CUT (its 'skin paint' is UNSOUND, see 1)
+== tick 950: px of the id still: skin paint 32015 (5839 in the four boxes), jeans 10785 (10532 in the boxes), satin 5029 (0), the rest of him 42543 (6201)
+   today's: near-white px on skin paint 8192 (in the boxes 162, outside 8030); on jeans 267 (in 265, outside 2); on satin 14; on the rest of him 986 (in 38, outside 948)
+   today's again: near-white px on skin paint 8192 (in the boxes 162, outside 8030); on jeans 267 (in 265, outside 2); on satin 14; on the rest of him 986 (in 38, outside 948)
+   kind 1: near-white px on skin paint 7956 (in the boxes 131, outside 7825); on jeans 294 (in 289, outside 5); on satin 5; on the rest of him 558 (in 21, outside 537)
+   kind 2: near-white px on skin paint 7157 (in the boxes 0, outside 7157); on jeans 0 (in 0, outside 0); on satin 0; on the rest of him 77 (in 0, outside 77)
+   kind 3: near-white px on skin paint 7157 (in the boxes 0, outside 7157); on jeans 0 (in 0, outside 0); on satin 14; on the rest of him 779 (in 0, outside 779)
+== tick 1500: px of the id still: skin paint 25396 (3763 in the four boxes), jeans 11128 (10828 in the boxes), satin 12407 (0), the rest of him 37453 (8145)
+   today's: near-white px on skin paint 7163 (in the boxes 38, outside 7125); on jeans 275 (in 271, outside 4); on satin 117; on the rest of him 952 (in 13, outside 939)
+   today's again: near-white px on skin paint 7163 (in the boxes 38, outside 7125); on jeans 275 (in 271, outside 4); on satin 117; on the rest of him 952 (in 13, outside 939)
+   kind 1: near-white px on skin paint 6979 (in the boxes 18, outside 6961); on jeans 289 (in 285, outside 4); on satin 75; on the rest of him 552 (in 0, outside 552)
+   kind 2: near-white px on skin paint 6158 (in the boxes 0, outside 6158); on jeans 0 (in 0, outside 0); on satin 0; on the rest of him 54 (in 0, outside 54)
+   kind 3: near-white px on skin paint 6158 (in the boxes 0, outside 6158); on jeans 0 (in 0, outside 0); on satin 102; on the rest of him 759 (in 0, outside 759)
+
+(c) KIND 3's 3 AND 40 PX (on the px that pass the satin test, see 2)
+== tick 950: satin px of the id still 5029: on its own edge (a neighbour of the 8 is not satin) 586, inside 4443
+   kind 3 more than 8 levels off today's: 3 px; of them on the id still's edge 3, inside 0
+      with a neighbour of the 8 that is his skin (red): 0
+      with a neighbour of the 8 that is jeans (blue): 0
+      with a neighbour of the 8 that is the rest of him (dark): 3
+      with a neighbour of the 8 that is not his body: 1
+      on those px kind 2 (sheen colour 0 everywhere) is off today's by more than 8 on 3; kind 3's difference is no larger than kind 2's on 3
+      the id still's colour: inside the satin median [140, 190, 48]; on these px: green minus the larger of red and blue from 41 to 45 (inside: 5th centile 42, median 47)
+      x 1293, y 324: today [146, 65, 56] kind 3 [137, 64, 55] kind 2 [127, 52, 46] id [167, 208, 87]; edge True; beside: rest, room
+      x 1296, y 675: today [232, 152, 128] kind 3 [224, 118, 94] kind 2 [119, 37, 33] id [133, 176, 46]; edge True; beside: rest
+      x 1294, y 676: today [211, 128, 106] kind 3 [183, 60, 49] kind 2 [119, 37, 33] id [137, 182, 50]; edge True; beside: rest
+   INSIDE the satin (no neighbour of another kind): kind 3 off today's by more than 8 on 0, the largest 0; by more than 2 on 0; by more than 0 on 0 of 4443
+== tick 1500: satin px of the id still 12407: on its own edge (a neighbour of the 8 is not satin) 1589, inside 10818
+   kind 3 more than 8 levels off today's: 40 px; of them on the id still's edge 40, inside 0
+      with a neighbour of the 8 that is his skin (red): 0
+      with a neighbour of the 8 that is jeans (blue): 0
+      with a neighbour of the 8 that is the rest of him (dark): 40
+      with a neighbour of the 8 that is not his body: 25
+      on those px kind 2 (sheen colour 0 everywhere) is off today's by more than 8 on 40; kind 3's difference is no larger than kind 2's on 38
+      the id still's colour: inside the satin median [146, 192, 67]; on these px: green minus the larger of red and blue from 41 to 55 (inside: 5th centile 42, median 45)
+      x 1292, y 320: today [169, 62, 54] kind 3 [118, 57, 51] kind 2 [110, 49, 44] id [159, 208, 86]; edge True; beside: rest, room
+      x 1293, y 320: today [154, 66, 57] kind 3 [122, 63, 55] kind 2 [109, 48, 44] id [158, 207, 86]; edge True; beside: rest, room
+      x 1295, y 320: today [153, 85, 72] kind 3 [140, 84, 71] kind 2 [108, 48, 44] id [156, 206, 84]; edge True; beside: rest, room
+      x 1296, y 320: today [164, 93, 78] kind 3 [146, 91, 77] kind 2 [108, 48, 44] id [155, 206, 83]; edge True; beside: rest, room
+      x 1297, y 320: today [154, 76, 65] kind 3 [131, 74, 63] kind 2 [105, 45, 41] id [124, 171, 57]; edge True; beside: rest, room
+      x 1298, y 320: today [148, 81, 68] kind 3 [136, 80, 68] kind 2 [105, 45, 41] id [123, 170, 57]; edge True; beside: rest, room
+      x 1283, y 323: today [246, 211, 197] kind 3 [130, 70, 61] kind 2 [119, 58, 52] id [161, 209, 88]; edge True; beside: rest, room
+      x 1282, y 324: today [246, 210, 196] kind 3 [130, 70, 61] kind 2 [120, 59, 52] id [160, 208, 87]; edge True; beside: rest, room
+      x 1281, y 325: today [246, 209, 195] kind 3 [130, 70, 61] kind 2 [121, 60, 53] id [160, 208, 87]; edge True; beside: rest, room
+      x 1280, y 326: today [245, 208, 193] kind 3 [130, 70, 61] kind 2 [122, 61, 54] id [160, 208, 87]; edge True; beside: rest, room
+      x 1279, y 327: today [245, 207, 192] kind 3 [130, 71, 61] kind 2 [123, 62, 55] id [159, 208, 86]; edge True; beside: rest, room
+      x 1278, y 328: today [244, 205, 190] kind 3 [131, 71, 61] kind 2 [124, 63, 55] id [159, 207, 86]; edge True; beside: rest, room
+      x 1277, y 329: today [244, 203, 188] kind 3 [131, 71, 61] kind 2 [126, 64, 56] id [158, 207, 85]; edge True; beside: rest, room
+      x 1276, y 330: today [243, 201, 185] kind 3 [131, 71, 61] kind 2 [127, 66, 57] id [158, 206, 85]; edge True; beside: rest, room
+      x 1275, y 331: today [243, 199, 182] kind 3 [132, 71, 62] kind 2 [128, 67, 58] id [157, 206, 84]; edge True; beside: rest, room
+      x 1274, y 332: today [241, 195, 177] kind 3 [123, 61, 54] kind 2 [121, 59, 52] id [127, 171, 58]; edge True; beside: rest, room
+      x 1272, y 334: today [245, 204, 188] kind 3 [131, 70, 60] kind 2 [129, 67, 59] id [154, 203, 81]; edge True; beside: rest, room
+      x 1271, y 335: today [249, 215, 202] kind 3 [132, 71, 62] kind 2 [130, 68, 60] id [175, 217, 100]; edge True; beside: rest, room
+      x 1268, y 337: today [248, 214, 201] kind 3 [128, 66, 58] kind 2 [126, 64, 56] id [152, 202, 80]; edge True; beside: rest, room
+      x 1265, y 339: today [246, 213, 200] kind 3 [133, 71, 62] kind 2 [132, 70, 61] id [154, 203, 81]; edge True; beside: rest, room
+      x 1263, y 340: today [231, 187, 168] kind 3 [130, 67, 58] kind 2 [129, 66, 57] id [128, 170, 58]; edge True; beside: rest, room
+      x 1264, y 340: today [247, 215, 203] kind 3 [138, 77, 66] kind 2 [136, 75, 65] id [176, 217, 101]; edge True; beside: rest, room
+      x 1262, y 341: today [244, 212, 198] kind 3 [134, 73, 63] kind 2 [133, 72, 62] id [156, 204, 82]; edge True; beside: rest, room
+      x 1261, y 342: today [246, 215, 203] kind 3 [135, 73, 63] kind 2 [134, 72, 62] id [155, 203, 81]; edge True; beside: rest, room
+      x 1257, y 344: today [244, 214, 202] kind 3 [138, 75, 64] kind 2 [136, 74, 64] id [155, 203, 81]; edge True; beside: rest, room
+      x 1254, y 345: today [145, 59, 52] kind 3 [124, 57, 51] kind 2 [122, 57, 51] id [148, 197, 76]; edge True; beside: rest
+      x 1247, y 346: today [141, 53, 48] kind 3 [117, 51, 46] kind 2 [116, 49, 45] id [130, 172, 59]; edge True; beside: rest
+      x 1251, y 346: today [151, 64, 56] kind 3 [129, 62, 55] kind 2 [126, 62, 55] id [151, 200, 78]; edge True; beside: rest
+      x 1252, y 346: today [143, 64, 56] kind 3 [131, 63, 55] kind 2 [127, 63, 56] id [168, 212, 93]; edge True; beside: rest
+      x 1248, y 347: today [151, 66, 57] kind 3 [131, 64, 56] kind 2 [128, 64, 56] id [153, 201, 79]; edge True; beside: rest
+      x 1249, y 347: today [144, 66, 58] kind 3 [133, 65, 57] kind 2 [129, 66, 57] id [170, 213, 95]; edge True; beside: rest
+      x 1245, y 348: today [148, 68, 59] kind 3 [133, 66, 58] kind 2 [130, 66, 58] id [154, 202, 80]; edge True; beside: rest
+      x 1246, y 348: today [240, 207, 192] kind 3 [132, 66, 58] kind 2 [130, 66, 58] id [149, 198, 76]; edge True; beside: rest
+      x 1242, y 349: today [145, 68, 59] kind 3 [134, 67, 58] kind 2 [132, 67, 59] id [155, 202, 81]; edge True; beside: rest
+      x 1243, y 349: today [240, 208, 194] kind 3 [134, 68, 59] kind 2 [132, 68, 59] id [151, 199, 77]; edge True; beside: rest
+      x 1231, y 350: today [132, 63, 55] kind 3 [123, 53, 48] kind 2 [123, 54, 49] id [140, 186, 67]; edge True; beside: rest
+      x 1232, y 350: today [132, 62, 55] kind 3 [121, 52, 47] kind 2 [122, 52, 47] id [137, 181, 64]; edge True; beside: rest
+      x 1138, y 545: today [255, 115, 80] kind 3 [202, 70, 58] kind 2 [130, 43, 40] id [152, 193, 70]; edge True; beside: rest
+      x 1296, y 675: today [222, 150, 128] kind 3 [209, 116, 95] kind 2 [106, 41, 37] id [122, 176, 50]; edge True; beside: rest
+      x 1294, y 676: today [200, 128, 106] kind 3 [163, 60, 51] kind 2 [106, 41, 37] id [127, 182, 53]; edge True; beside: rest
+   INSIDE the satin (no neighbour of another kind): kind 3 off today's by more than 8 on 0, the largest 0; by more than 2 on 0; by more than 0 on 0 of 10818
+MAP: mesh donnie_body: second UV set, 5187 points, distinct places 2: (0.2500, 0.5000) x 3282; (0.7500, 0.5000) x 1905
+   material donnie_painted: {"sheenColorFactor": [1, 1, 1], "sheenRoughnessFactor": 0.28, "sheenColorTexture": {"index": 0, "texCoord": 1}}
+   texture 0: image donnie_sheen_satin 2x1 px, 72 B, mode RGB, texels [(0, 0, 0), (255, 255, 255)]; sampler {"magFilter": 9728, "minFilter": 9728, "wrapS": 33071, "wrapT": 33071}
+
+(d) S4's THREE TEST FILES ON KIND 3's FILE (blob e24cde0e in place of 1d932e15 in scratch h19b, ALONE, 20:29:08-20:34:15 MT; the scratch's own file read back after)
+scene.donnie.body-wholestep (kind 3's file) exit 0 301 s (ended 20:34:09)  Tests 6 passed | 3 expected fail (9)
+men.collarband (kind 3's file) exit 0 3 s (ended 20:34:12)  Tests 5 passed (5)
+men.collargap (kind 3's file) exit 0 3 s (ended 20:34:15)  Tests 2 passed (2)
+On today's file: tests/scene.donnie.body-wholestep 6 passed, 3 expected fail (gate g37, on the merge c57bbb77); tests/men.collarband 5 tests and tests/men.collargap 2 tests, both whole (gate g37's short batch).
