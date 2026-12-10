@@ -190,3 +190,33 @@ State at 12:29 PM MT, Dec 9:
   a reading that are not so on the standing pair (48b55e271).
 - When the readers answer: the answers by the key go to the lead;
   nothing lands without his word.
+
+## State at 5:45 PM MT, Dec 9 (m474 answered; n1's eyes' chains run)
+
+- m474 (n1's sheet) is answered by both readers, x1 and z2; the
+  answers lie in /dev/shm/k/{x1,z2}_m474.txt and, by my key, in
+  /dev/shm/k/m474.answers_by_key.json. The lead has my line of
+  5:37 PM. The key and the answers by the key are NOT pushed: the
+  lead's tally and word come first. Nothing of n1 is named.
+- The lead's rulings since 5:00 PM: the sheet stands as laid, no
+  second sheet; from my next sheet on, one row is a pair drawn
+  again px for px with its sides changed (B5193); the grouping of
+  the unread rows by cause (unread_rows_by_the_chain_that_reads_
+  them.py, c320cec84; the ladder is h1b's rows files in the order
+  chain 1, 3a, 3, 8, 4, 9, 6 and the far eye, 7 lids film, 7 lids
+  rough, 7b) comes AFTER the chains; then the worst group's bars
+  in words to the lead, no build.
+- n1's rows so far (527261a13): 362 rows, 216 red (178 with a
+  reading, 38 unread); 20 red with a reading that pass on the
+  standing pair: 19 by record, 1 the reader's stop on the fit over
+  fs1. A lesson: a chain's wrapper says exit 0 though a step
+  inside left exit 1; read the copy's own log
+  (/dev/shm/x/rr.K/chainN.log.txt) for "exit [1-9]" after each
+  chain. A chain on film alone leaves chain 3's two composes
+  stopped: both tiers must be read.
+- Queue: 0979 chain 5 (film) runs since 5:45 PM; then 0980 chain
+  6, 0981 chain 7 far eye, 0982 chain 7 lids, each followed by its
+  rows (n1.rows.after5, 6, 7f, 7l in /dev/shm/g/n1s).
+- Scratch cleared at 5:39 PM: /dev/shm/x/fold.h1b, rr3.h1b and
+  /dev/shm/x/rr.h2/b (h2's box traces). h2's copy
+  /dev/shm/x/fold.h2 stands; h2's eyes' chains have not run.
