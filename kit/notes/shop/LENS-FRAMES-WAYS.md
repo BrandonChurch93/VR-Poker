@@ -1624,3 +1624,42 @@ and untouched.
 and one carry along +x. No picture, no headset number. The trial stays closed NOT MET by name; 7284e227 stays on
 scratch, named to no one; the first-drawing row stays at 13 against 10 on 1e8988f6; bar 4 at 6 and 7 against 5;
 no bar, pin or limit moved; nothing named to the joiner.
+
+## 30. Two lines of section 29 made MEASURED: where the room's lamp stops drawing the carried lighter, and why the cloned caster was not drawn (12:54 PM MT)
+
+Both by throwaway prints on scratch/shop_wire_builder-shadowpass at 702f4966 (the mended reader), taken back by
+`git checkout` after each; nothing committed to the test file or to src. Free disk 6,132 MB before each.
+
+**(a) The edge along x, read again after the mend.** A throwaway row in `tests/shop.oneshadow.test.ts` built the
+room of own shapes, set the room's own lamp as `roomLamp()` sets it, carried the lighter d along +x, drew, and
+counted the lighter's triangles in the lamp's shadow pass. It does not use `timesDrawn`. MEASURED
+(`npx vitest run --project unit tests/shop.oneshadow.test.ts -t "THROWAWAY edge print"`, 1 passed, 22 skipped):
+
+- The lighter (bought.1) rests at (0.1850, 0.7747, 0.2150). The lamp is a SpotLight at (0, 1.6100, 0), its target
+  at (0, 0.6100, 0), angle 38.000 deg; its box: fov 72.200 deg, aspect 1, near 0.05, far 7.
+- Carried 0, 0.1, 0.2, 0.3, 0.4 m: 140 triangles each. Carried 0.5, 0.75, 1, 1.5, 2, 2.5, 3 m: 0 each.
+- By the mm: 0.481, 0.482, 0.483, 0.484 m: 140 each; 0.485, 0.486, 0.487 m: 0 each. The edge of section 26
+  (0.484 m drawn, 0.485 m not) stands as read by this print.
+- It is the lamp's box that leaves it out. The lighter's caster has `frustumCulled` true and a sphere of radius
+  0.0488 m. Against the planes of the lamp's box as the pass sets them: carried 0 m the sphere's middle is
+  0.3184 m inside the nearest plane; at 0.484 m it is 0.0484 m outside (less than the radius: drawn,
+  `intersectsObject` true); at 0.485 m it is 0.0492 m outside (more than the radius: not drawn,
+  `intersectsObject` false); at 3 m it is 2.0813 m outside (`intersectsObject` false).
+
+So the cause of the red row "row B carried 3 m under the room's lamp" is MEASURED: at 3 m the lighter's caster
+stands 2.0813 m outside the lamp's box and three's shadow pass culls it; the room of own shapes draws 0 of its
+triangles, and the row's line 453 asks for more than 0. The row stays red by name on the base and on the build,
+not skipped, not reworded (B5956, 3).
+
+**(b) Why the cloned caster of the second throwaway (section 29) was not drawn.** With that throwaway in
+`src/shop/draw3d.ts` (print "clones 1") and a print in row B before its read of "that draw", MEASURED
+(`npx vitest run --project unit tests/shop.oneshadow.test.ts -t "somewhere else than at the last draw is drawn"`):
+the lighter's holder has 2 children, both named shop.prop.lighter.rough, both with `castShadow` true, 140
+triangles, layers 1, in the scene, at the same place (3.201, 0.740, 0.215). The first (the caster) has `visible`
+true and is drawn by the pass under the row's lamp; the second (the clone) has `visible` false and is not drawn.
+three's shadow pass skips a shape that is not visible. The clone took `visible` false from the caster at the
+moment it was cloned. What sets the caster visible again after that moment and does not reach the clone is
+STATED, not read: the still shape's sync, which runs after the shadow shape's.
+
+**What this changes.** Nothing in a row or a bar. The fourth throwaway of section 29 stands as the base's control
+for a double draw of the carried lighter.
