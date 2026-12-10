@@ -332,3 +332,37 @@ a named commit of the tip's line. One draw each. Held cells with the lamp left o
 31. With live.ts as at c1c16b694 the held look's upper edge on the eye at the picture's left reads 2.0 at column 581
     (bar: under 1.3; lamp left out). With the tip's live.ts it reads 1.0 there. One draw each.
 32. This read lays whole versions of the file; the commit's lines were not laid alone on my page's live.ts.
+
+## Added after job 1131 (MEASURED): the tip's line halved for the film's far-eye lower edge, gl
+
+At each place of the tip's own line (git rev-list --first-parent; place 1 = bfa3d3fa, place 448 = 2e3f4fe7) all of that
+commit's `src` and `config` were put in my scratch page with my two light files kept as mine; every page loaded; one
+film gl draw each; standing pair. Far eye: ball px; columns, lower, upper, crossed.
+
+| place | commit | far eye | lower edge |
+|---|---|---|---|
+| 448 | 2e3f4fe7 (my page) | 138; 9, 1.0, 0.5, 0 | 1.0 |
+| 392 | 22e35f8a0 | 138; 9, 1.0, 0.5, 0 | 1.0 |
+| 364 | a5ba310dc | 138; 9, 1.0, 0.5, 0 | 1.0 |
+| 350 | be27df5d1 | 138; 9, 1.0, 0.5, 0 | 1.0 |
+| 349 | c409b3247 | 137; 9, 1.5, 1.0, 0 | 1.5 |
+| 348 | 7326dbe6c | 137; 9, 1.5, 1.0, 0 | 1.5 |
+| 346 | 4e5e30f7f | 137; 9, 1.5, 1.0, 0 | 1.5 |
+| 343 | 8c67a2b84 | 137; 9, 1.5, 1.0, 0 | 1.5 |
+| 336 | fc2693c00 | 137; 9, 1.5, 1.0, 0 | 1.5 |
+| 224 | 97c821976 | 138; 9, 1.5, 1.0, 0 | 1.5 |
+| 1 | bfa3d3fa (the tip) | 138; 9, 1.5, 1.0, 0 | 1.5 |
+
+33. The film's lower edge goes from 1.0 to 1.5 (bar: under 1.3) between place 350 and place 349: at **c409b3247**
+    (Dec 08 01:36, parents be27df5d1 and f9610166e, "Join: the wrist's f9610166 with dfbd3794 under it (Vince's and
+    Donnie's whole-step rows and their hunks ...)"). By git diff be27df5d1 c409b3247 it changes under `src` and
+    `config` two files only: `src/scenes/donnie/built/man.ts` (13 lines; one hunk at line 392 in `joinDonnie`: between
+    two steps of his body, on the page, the shoulders' turn and the chest's breath are taken from his face as it stood
+    on his body's last step) and `src/scenes/vince/built/man.ts` (15 lines). The commit under it on Donnie's man.ts:
+    f9610166e (Dec 08 00:46, "Donnie (B2864): his body reads his face's shoulders' turn and breath at its own whole
+    step; the row with it"). Patch: `b5926/halving/be27df5d1_to_c409b3247_donnie_man_ts.patch`. Whose: the wrist's, by
+    the join's words (STATED); the hunk is not of the head's mounting and is not mine.
+34. The halving assumes one place of change; the nine middle places read without a break (four inside, five over).
+    Vince's man.ts was not parted from Donnie's by a draw. Why half a px of the lower edge moves: UNKNOWN.
+35. The far eye's ball px (137 or 138), upper edge (1.0) and crossed (0) stay inside the bar at every place with my
+    light kept.
