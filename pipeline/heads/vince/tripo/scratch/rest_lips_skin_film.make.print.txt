@@ -1,0 +1,136 @@
+rest_lips_skin_film.make.print.txt -- Vince's head, FILM: the ONE scratch build of rest_lips_skin_film.bars.txt, every bar read.
+Written by /root/vince_head_second, clock read 3:52:35 AM MT, Dec 10, 2026. Every number MEASURED (run and read) unless said.
+The make: pipeline/heads/vince/tripo/scratch/rest_lips_skin_make.py (561ed53a), points 5798 and 5810 of the skin behind the upper lip
+each moved 0.15 mm down (0.1499 mm as float32), POSITION rows alone. On /tmp alone; nothing placed; nothing named.
+
+SAID BY ME: rest_lips_skin_pins_compare.py (the read of P1 and P2) was first run as lines typed at the prompt BEFORE it was a file
+and before it was pushed; it is pushed now as it was run, and was run again from the file with the same print. The pin tools
+themselves (shape_pins.py, shape_pins_points.py) are the head's own, unchanged copies, and ran after both bars' words were pushed.
+
+THE MAKE (make.out, as run):
+  point 5798: (-0.008176, -0.108453, 0.056088) -> (-0.008174, -0.108603, 0.056083) m; moved 0.1499 mm; row at bytes 150504..150515 of the file; others at its place: none
+  point 5810: (-0.005516, -0.107660, 0.057282) -> (-0.005514, -0.107810, 0.057277) m; moved 0.1499 mm; row at bytes 150648..150659 of the file; others at its place: none
+  placed: 9989532 B, sha256 e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9, blob ce2108cbbc380eef25c1ad16bf692e433231bf95
+  made:   9989532 B, sha256 77b59728ed9907132086263639487f125b6e13a17917d14f8252244672021951, blob 124d3da2c2659ca88993a472712910309ec6d457
+  R2: bytes that differ: 12, at 150504..150657 of the file; all inside the POSITION rows of points [5798, 5810]; the JSON part equal: True
+  R3: made 9989532 B against 9,989,532 B: +0 B
+
+  R1  row 996 on film (the head's own test): 0 | 0 | 0 | 0 cells of a tooth, the gums or the tongue in its four cells; row green: MET
+  R2  12 bytes differ, all inside the POSITION rows of 5798 and 5810; the JSON part equal: MET
+  R3  made film 9,989,532 B against 9,989,532 B: +0 B: MET
+  R4  the rough not written (blob b8de1b3f as placed); src, config, OWN_POSE not written: MET
+  R10 neither moved point has another point at its place: MET
+
+THE PIN RECORDS WRITTEN AGAIN (the lead's B5783 (2), B5788), on /tmp/vh/restteeth/pins alone, by the head's own two tools over the made
+film and the placed rough, with the standing record's commit word (0db74d3a8f0acdb749ca40aa00d8c9b7ca3aa157) and no mend name
+(the standing record names none). The standing records on agent/head-vince are as they were.
+  shape_pins.json new against standing: byte for byte EQUAL, 12,204 B.
+  shape_pins.points.json new against standing (pins.compare.out, as run):
+    bytes standing 954278 new 954278
+    keys equal True
+    what equal
+    pairOf equal
+    pairBefore equal
+    shapePinsSha256 equal
+    withinM equal
+    shapes equal
+    film points 28273 28273 equal
+    film blob ce2108cbbc380eef25c1ad16bf692e433231bf95 124d3da2c2659ca88993a472712910309ec6d457 DIFFERS
+    film rest rows 28273 28273 differ 2 [5798, 5810]
+        5798 [-0.008175605908036232, -0.1084534227848053, 0.056088246405124664] [-0.008173955604434013, -0.10860327631235123, 0.05608314648270607] mm 0.149949366216112
+        5810 [-0.005515635013580322, -0.10766042768955231, 0.05728226900100708] [-0.005513985175639391, -0.10781028121709824, 0.057277169078588486] mm 0.1499493610918883
+    film moves rows 28273 28273 differ 0 []
+    rough points 7439 7439 equal
+    rough blob b8de1b3f95d5de4ba7b3567688b892013957f8fc b8de1b3f95d5de4ba7b3567688b892013957f8fc equal
+    rough rest rows 7439 7439 differ 0 []
+    rough moves rows 7439 7439 differ 0 []
+  git hash-object on the made film: 124d3da2c2659ca88993a472712910309ec6d457; on the placed film: ce2108cbbc380eef25c1ad16bf692e433231bf95;
+  on the placed rough: b8de1b3f95d5de4ba7b3567688b892013957f8fc.
+  P1 (rows that differ belong to 5798 or 5810 on film; the rough's rows differ in 0 places; the one line film "blob" said by name): MET
+  P2 (new film blob line = the made film's blob; standing film blob line = the placed film's blob; the rough's blob line equal): MET
+
+  R5  READ AGAIN AS IT IS WORDED, ON THE RE-WRITTEN RECORDS (the made film and the new shape_pins.points.json copied into the game's
+      tree, the head's own test alone, 46 s, the tree put back after: the film's blob there ce2108cb again):
+        Tests 10 failed | 32 passed | 5 expected fail (47); the placed pair: 11 failed | 31 passed | 5 expected fail (47).
+        The 47 rows' marks side by side: one row differs, the 11th (film, "at rest none of the mouth's light parts shows between the
+        lips", row 996): red on placed, green on the make. The 10 red are the toothpick's five rows on each tier, as on placed.
+        The row of the pins ("every shape but the ones the mend names moves every point ... (lead's B1855 (4)(a))") green on both tiers.
+      R5 on the re-written records: MET.
+      R5 as first read, on the STANDING records (Report 143): 11 failed, the pin row red on film (5798, 5810 at 0.1499 mm): NOT MET.
+  R6  the faces' owner's three files, rows naming Vince, make 166 s and placed 152 s: 10 passed | 9 expected fail | 8 skipped on both,
+      the 27 rows and marks equal, none red: MET
+
+  R7  the draws, ONE at a time, nothing beside. The widest speech shape: C6.07's jawOpen greatest 98 of 255 at frame 14: tick 14.
+      Draw A (placed film): 3:37:18 to 3:43:09 AM, 350 s, exit 0. Before: memory 7,186 MB, root 2,581 MB, /dev/shm 3,979 MB.
+      Draw B (made film):   3:43:24 to 3:49:15 AM, 350 s, exit 0. Before: memory 7,180 MB, root 2,577 MB, /dev/shm 3,979 MB.
+      The read (rest_lips_skin_px.py, 903b418e, pushed before any draw), as run:
+    vince_film_close_laugh.png   draw A sha256 1e4a9ea189e92a4f.. | draw B 1e4a9ea189e92a4f..
+       the page: tick 1260, line C6.21, action laugh; mesh head of 28273 points; triangles 36927 [5796, 5798, 5810], 16763 [5888, 5942, 5943]; camera fov 13.3; shapes in draw A and draw B equal: True
+       mouth weights: {"jawOpen": 0.36, "mouthSmileLeft": 1, "mouthSmileRight": 1, "mouthStretchLeft": 0.45, "mouthStretchRight": 0.45, "mouthLowerDownLeft": 0.2, "mouthLowerDownRight": 0.2, "mouthUpperUpLeft": 0.14, "mouthUpperUpRight": 0.14}
+       the five points px: {"5798": [508.24, 469.41], "5810": [521.35, 469.29], "5886": [508.31, 546.5], "5887": [508.38, 546.55], "5888": [508.49, 548.12]}; the slit's place: x 504..525 y 465..552
+       px that differ at all: 0 in the still; INSIDE the slit's place 0 (greatest 0 levels; paler by over 3.0 Lum 0, darker 0); OUTSIDE 0
+       R7b (counted and named, no bar): outside the slit's place 0 px differ, none, greatest 0 levels; paler by over 3.0 Lum 0, darker by over 3.0 Lum 0; greatest paler +0.0, greatest darker +0.0
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_close_rest.png   draw A sha256 74a1716ef9dc761e.. | draw B 8af7c0744098bbbe..
+       the page: tick 1260, line None, action idle; mesh head of 28273 points; triangles 36927 [5796, 5798, 5810], 16763 [5888, 5942, 5943]; camera fov 13.3; shapes in draw A and draw B equal: True
+       mouth weights: {}
+       the five points px: {"5798": [579.08, 476.94], "5810": [586.89, 474.78], "5886": [580.13, 477.13], "5887": [580.13, 476.83], "5888": [580.19, 476.76]}; the slit's place: x 575..590 y 470..481
+       px that differ at all: 4 in the still; INSIDE the slit's place 3 (greatest 49 levels; paler by over 3.0 Lum 0, darker 2); OUTSIDE 1
+       R7b (counted and named, no bar): outside the slit's place 1 px differ, x 596..596 y 472..472, greatest 1 levels; paler by over 3.0 Lum 0, darker by over 3.0 Lum 0; greatest paler +0.0, greatest darker -0.9
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_close_smile.png   draw A sha256 a32f0973eecf9fcf.. | draw B 49e8ecbcbf616922..
+       the page: tick 1260, line None, action laugh; mesh head of 28273 points; triangles 36927 [5796, 5798, 5810], 16763 [5888, 5942, 5943]; camera fov 13.3; shapes in draw A and draw B equal: True
+       mouth weights: {"mouthSmileLeft": 0.4875, "mouthSmileRight": 0.4875}
+       the five points px: {"5798": [503.44, 462.43], "5810": [512.67, 458.49], "5886": [503.5, 464.04], "5887": [503.56, 463.8], "5888": [503.66, 463.82]}; the slit's place: x 499..516 y 454..468
+       px that differ at all: 35 in the still; INSIDE the slit's place 27 (greatest 96 levels; paler by over 3.0 Lum 0, darker 24); OUTSIDE 8
+       R7b (counted and named, no bar): outside the slit's place 8 px differ, x 517..522 y 456..457, greatest 73 levels; paler by over 3.0 Lum 0, darker by over 3.0 Lum 7; greatest paler +0.0, greatest darker -61.3
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 1 (px darker by over 10.0 Lum: 6; the largest set 6 px): NOT MET
+    vince_film_close_speak_t14.png   draw A sha256 866ae8df131596f9.. | draw B 071a13516946e581..
+       the page: tick 1214, line C6.07, action idle; mesh head of 28273 points; triangles 36927 [5796, 5798, 5810], 16763 [5888, 5942, 5943]; camera fov 13.3; shapes in draw A and draw B equal: True
+       mouth weights: {"jawOpen": 0.3843, "mouthLeft": 0.0196, "vince_toothpickBite": 1}
+       the five points px: {"5798": [580.3, 469.44], "5810": [587.95, 469.37], "5886": [579.61, 526.03], "5887": [579.56, 525.98], "5888": [579.56, 527.3]}; the slit's place: x 575..591 y 465..531
+       px that differ at all: 25 in the still; INSIDE the slit's place 22 (greatest 14 levels; paler by over 3.0 Lum 0, darker 11); OUTSIDE 3
+       R7b (counted and named, no bar): outside the slit's place 3 px differ, x 573..574 y 469..470, greatest 2 levels; paler by over 3.0 Lum 0, darker by over 3.0 Lum 0; greatest paler +0.0, greatest darker -1.9
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_seat_laugh.png   draw A sha256 92e89d153893238f.. | draw B 92e89d153893238f..
+       the page: tick 1260, line C6.21, action laugh; mesh head of 28273 points; triangles 36927 [5796, 5798, 5810], 16763 [5888, 5942, 5943]; camera fov 70; shapes in draw A and draw B equal: True
+       mouth weights: {"jawOpen": 0.36, "mouthSmileLeft": 1, "mouthSmileRight": 1, "mouthStretchLeft": 0.45, "mouthStretchRight": 0.45, "mouthLowerDownLeft": 0.2, "mouthLowerDownRight": 0.2, "mouthUpperUpLeft": 0.14, "mouthUpperUpRight": 0.14}
+       the five points px: {"5798": [627.82, 365.72], "5810": [630, 365.7], "5886": [627.84, 378.52], "5887": [627.85, 378.53], "5888": [627.87, 378.79]}; the slit's place: x 625..632 y 363..380
+       px that differ at all: 0 in the still; INSIDE the slit's place 0 (greatest 0 levels; paler by over 3.0 Lum 0, darker 0); OUTSIDE 0
+       R7a (bar 0): outside the slit's place 0 px differ: MET
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_seat_rest.png   draw A sha256 c02ea7ec4138fa24.. | draw B c02ea7ec4138fa24..
+       the page: tick 1260, line None, action idle; mesh head of 28273 points; triangles 36927 [5796, 5798, 5810], 16763 [5888, 5942, 5943]; camera fov 70; shapes in draw A and draw B equal: True
+       mouth weights: {}
+       the five points px: {"5798": [639.6, 366.97], "5810": [640.9, 366.62], "5886": [639.77, 367.01], "5887": [639.78, 366.96], "5888": [639.78, 366.94]}; the slit's place: x 637..642 y 364..369
+       px that differ at all: 0 in the still; INSIDE the slit's place 0 (greatest 0 levels; paler by over 3.0 Lum 0, darker 0); OUTSIDE 0
+       R7a (bar 0): outside the slit's place 0 px differ: MET
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_seat_smile.png   draw A sha256 68a8ef720380dda6.. | draw B 238d0162f28e37d5..
+       the page: tick 1260, line None, action laugh; mesh head of 28273 points; triangles 36927 [5796, 5798, 5810], 16763 [5888, 5942, 5943]; camera fov 70; shapes in draw A and draw B equal: True
+       mouth weights: {"mouthSmileLeft": 0.4875, "mouthSmileRight": 0.4875}
+       the five points px: {"5798": [627.02, 364.56], "5810": [628.56, 363.9], "5886": [627.03, 364.82], "5887": [627.04, 364.78], "5888": [627.06, 364.79]}; the slit's place: x 625..630 y 361..366
+       px that differ at all: 4 in the still; INSIDE the slit's place 4 (greatest 25 levels; paler by over 3.0 Lum 0, darker 4); OUTSIDE 0
+       R7a (bar 0): outside the slit's place 0 px differ: MET
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_seat_speak_t14.png   draw A sha256 3859dce6161a13b6.. | draw B 0538071b88a8c082..
+       the page: tick 1214, line C6.07, action idle; mesh head of 28273 points; triangles 36927 [5796, 5798, 5810], 16763 [5888, 5942, 5943]; camera fov 70; shapes in draw A and draw B equal: True
+       mouth weights: {"jawOpen": 0.3843, "mouthLeft": 0.0196, "vince_toothpickBite": 1}
+       the five points px: {"5798": [639.8, 365.73], "5810": [641.08, 365.72], "5886": [639.69, 375.13], "5887": [639.68, 375.13], "5888": [639.68, 375.34]}; the slit's place: x 637..643 y 363..377
+       px that differ at all: 2 in the still; INSIDE the slit's place 2 (greatest 1 levels; paler by over 3.0 Lum 0, darker 0); OUTSIDE 0
+       R7a (bar 0): outside the slit's place 0 px differ: MET
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    R7a over the four seat stills: MET. R7c over the eight stills: NOT MET.
+      The close smile's px outside the slit's place, one by one (x, y: Lum in draw A -> in draw B):
+        518,456: 100.9 -> 39.6   520,456: 136.7 -> 97.4   521,456: 178.4 -> 161.3   522,456: 191.1 -> 185.3
+        517,457: 181.1 -> 142.1  518,457: 193.1 -> 181.2  519,457: 208.1 -> 193.1   520,457: 211.0 -> 208.8
+      All 35 px that differ in that still lie in x 503..522, y 456..462; the slit's place ends at x 516 (point 5810 at x 512.67 and 4 px).
+      Of which triangle the 8 px are: UNKNOWN (not read).
+  R7a (seat stills, 0 px differ outside the slit's place): 0 | 0 | 0 | 0: MET
+  R7b (close stills, counted, no bar): rest 1 px (1 level), smile 8 px (73 levels), laugh 0, speech 3 px (2 levels)
+  R7c (no joined set of 4 px or more darker by over 10.0 Lum outside the slit's place, eight stills): close smile 1 set of 6 px: NOT MET
+
+  R8 (the gate) NOT RUN: it runs only if R1 to R7 and R10 are MET. R9 (B446) NOT RUN: no commit is named to the joiner.
+
+READ: R7c is NOT MET. By the lead's B5774 (6) red on any bar closes the line's build. Line 6 stays NOT MET by name on the placed pair
+(film, 38 cells). The made film and the re-written record stay on /tmp; nothing placed; nothing named; no sheet asked.
