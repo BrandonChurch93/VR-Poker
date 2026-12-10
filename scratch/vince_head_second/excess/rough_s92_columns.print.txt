@@ -1,0 +1,225 @@
+rough_s92_columns.print.txt: the print of rough_s92_columns.py, a read by sum of the set S92's U4 on rough column by column; no make, no draw, nothing placed, named or laid; it rules nothing and has no bar. No line of the tool's output is cut.
+run: started 3:54:17 PM MT, done-file reads: exit 0 3:54:29 PM MT, Dec 10; under ulimit -v 3000000; stderr 0 B; lines of output 187
+IN SHORT (each MEASURED by this run; these lines are the tool's own, picked by grep and sed, none reworded):
+  - the tool's column recipe against rows_of() on all 49 pictures: EQUAL
+  - S92: DARK 92, OUT of the 133: 41 (LOWER side and not the line's own: 41); OUT by number: 1688 1689 1698 1703 1748 1749 1750 1755 1757 1761 1766 1767 1771 1776 1781 1782 1783 1784 1788 1793 1805 1835 1840 1846 1847 1848 1853 1856 1857 1862 1863 1868 1870 1871 1875 1876 1877 1885 1887 1924 6876
+  - THE WHOLE IN ONE TABLE: U4's middle, greatest and columns to spare (columns of 1 or less, less 15), by pose and picture
+      pose  | U4 with the placed pair | placed drawn       | fourth drawn       | A to the 133       | B to no paint      | S92 by I           | S92 by A           | S92 by B          
+      C     | red                    | 1.0, 10, spare 0   | 3.0, 5, spare -6   | 6.0, 8, spare -11  | 4.0, 7, spare -10  | 1.5, 10, spare -1  | 1.0, 10, spare 0   | 4.0, 7, spare -12 
+      P20   | red                    | 1.0, 10, spare 1   | 3.0, 5, spare -4   | 5.5, 8, spare -7   | 3.5, 7, spare -7   | 1.0, 10, spare 2   | 1.0, 10, spare 1   | 3.5, 7, spare -7  
+      P10   | green                  | 1.0, 9, spare 2    | 2.0, 6, spare -3   | 5.5, 8, spare -8   | 5.0, 7, spare -6   | 1.0, 9, spare 2    | 1.0, 9, spare 2    | 5.0, 7, spare -7  
+      P00   | green                  | 1.0, 9, spare 4    | 1.5, 6, spare -1   | 2.0, 7, spare -4   | 4.5, 7, spare -3   | 1.0, 9, spare 2    | 1.0, 10, spare 3   | 5.0, 7, spare -5  
+      B25   | red                    | 1.0, 10, spare 1   | 2.0, 6, spare -5   | 5.5, 7, spare -10  | 5.0, 7, spare -9   | 1.0, 10, spare 3   | 1.0, 10, spare 2   | 5.0, 7, spare -11 
+      B00   | green                  | 1.0, 9, spare 3    | 1.0, 6, spare 0    | 3.0, 8, spare -7   | 4.0, 7, spare -4   | 1.0, 9, spare 4    | 1.0, 9, spare 3    | 4.0, 7, spare -5  
+      bare  | green                  | 1.0, 9, spare 8    | 1.0, 5, spare 8    | 1.0, 8, spare 1    | 2.0, 8, spare -2   | 1.0, 9, spare 6    | 1.0, 9, spare 9    | 1.5, 8, spare -1  
+  - the columns the fourth make turned, pose by pose in the order C, P20, P10, P00, B25, B00, bare (the tool's lines '(3)'):
+      of those 9 columns S92 by I reads 1 or less in 8 and 2 or more in 1
+      of those 9 columns S92 by A reads 1 or less in 9 and 2 or more in 0
+      of those 9 columns S92 by B reads 1 or less in 1 and 2 or more in 8
+      of those 8 columns S92 by I reads 1 or less in 8 and 2 or more in 0
+      of those 8 columns S92 by A reads 1 or less in 8 and 2 or more in 0
+      of those 8 columns S92 by B reads 1 or less in 3 and 2 or more in 5
+      of those 7 columns S92 by I reads 1 or less in 6 and 2 or more in 1
+      of those 7 columns S92 by A reads 1 or less in 7 and 2 or more in 0
+      of those 7 columns S92 by B reads 1 or less in 2 and 2 or more in 5
+      of those 5 columns S92 by I reads 1 or less in 5 and 2 or more in 0
+      of those 5 columns S92 by A reads 1 or less in 5 and 2 or more in 0
+      of those 5 columns S92 by B reads 1 or less in 2 and 2 or more in 3
+      of those 8 columns S92 by I reads 1 or less in 8 and 2 or more in 0
+      of those 8 columns S92 by A reads 1 or less in 8 and 2 or more in 0
+      of those 8 columns S92 by B reads 1 or less in 2 and 2 or more in 6
+      of those 7 columns S92 by I reads 1 or less in 7 and 2 or more in 0
+      of those 7 columns S92 by A reads 1 or less in 7 and 2 or more in 0
+      of those 7 columns S92 by B reads 1 or less in 1 and 2 or more in 6
+      of those 4 columns S92 by I reads 1 or less in 3 and 2 or more in 1
+      of those 4 columns S92 by A reads 1 or less in 4 and 2 or more in 0
+      of those 4 columns S92 by B reads 1 or less in 1 and 2 or more in 3
+  - ended after 11 s; peak memory 504 MB
+===== THE TOOL'S OUTPUT, WHOLE
+rough_s92_columns.py: line_set_search2.py's model run as it stands (44 lines of its print held back); the placed rough file public/assets/men/vince-head.rough.glb, blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B; 11 s to here, peak memory 504 MB
+S92: DARK 92, OUT of the 133: 41 (LOWER side and not the line's own: 41); OUT by number: 1688 1689 1698 1703 1748 1749 1750 1755 1757 1761 1766 1767 1771 1776 1781 1782 1783 1784 1788 1793 1805 1835 1840 1846 1847 1848 1853 1856 1857 1862 1863 1868 1870 1871 1875 1876 1877 1885 1887 1924 6876
+===== C: (1) THE 28 COLUMNS' HEIGHTS OF THE LOWER LIP'S RED (the tool's column recipe against rows_of() on the 7 pictures: EQUAL; U4 with the placed pair's held still: red)
+   column x       | row y | 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 | middle | greatest | columns of 1 or less | to spare | columns of 0 | U4
+   placed drawn   |   365 |   5   1   1   2   1   1   1   1   1   1   1   1   8   8  10   2   2   8   9   9   9   9   1   1   2   1   1   1 |    1.0 |       10 |                   15 |        0 |            0 | NOT MET
+   fourth drawn   |   365 |   1   1   3   1   2   2   1   1   1   1   1   3   4   4   4   2   5   4   1   4   4   5   4   4   5   3   2   4 |    3.0 |        5 |                    9 |       -6 |            0 | NOT MET
+   A to the 133   |   365 |   6   1   1   2   2   2   3   4   5   6   8   6   6   7   7   7   7   7   7   7   7   7   1   7   2   7   7   1 |    6.0 |        8 |                    4 |      -11 |            0 | NOT MET
+   B to no paint  |   365 |   1   1   3   4   3   1   3   1   7   4   3   3   7   7   6   7   5   4   4   4   4   6   6   6   1   3   2   5 |    4.0 |        7 |                    5 |      -10 |            0 | NOT MET
+   S92 by I       |   365 |   5   1   1   1   1   1   8   1   1   1   1   1   8   8  10   2   2   8   9   9   9   9   1   1   2   1   2   1 |    1.5 |       10 |                   14 |       -1 |            0 | NOT MET
+   S92 by A       |   365 |   5   1   1   2   1   1   1   1   1   1   1   1   8   8  10   2   2   8   9   9   9   9   1   1   2   1   1   1 |    1.0 |       10 |                   15 |        0 |            0 | NOT MET
+   S92 by B       |   365 |   1   1   3   3   5   1   3   3   7   4   3   3   7   7   6   7   5   4   4   4   4   6   6   6   7   3   2   5 |    4.0 |        7 |                    3 |      -12 |            0 | NOT MET
+===== C: (2) THE COLUMNS OF HEIGHT 1: THE PX TWO BELOW THE LINE'S ROW UNDER ITS HALF-WAY MARK (mark less the px's red number)
+   placed drawn  : columns of height 1: 15; under the mark by 0.33 to 1.80 (middle 0.87); by less than 0.25: 0, by less than 0.5: 2, by less than 1.0: 9
+   S92 by I      : columns of height 1: 14; under the mark by 0.07 to 1.42 (middle 0.81); by less than 0.25: 3, by less than 0.5: 4, by less than 1.0: 8
+   S92 by A      : columns of height 1: 15; under the mark by 0.33 to 1.72 (middle 0.89); by less than 0.25: 0, by less than 0.5: 2, by less than 1.0: 9
+   S92 by B      : columns of height 1: 3; under the mark by 0.21 to 3.69 (middle 0.36); by less than 0.25: 1, by less than 0.5: 2, by less than 1.0: 2
+===== C: (3) THE 9 COLUMNS THE FOURTH MAKE TURNED (1 or less placed, 2 or more made): height, and the px two below the line's row: its R and its red number less the mark (0 or over: the count runs on)
+   x 626: placed drawn height 1, R 168, -0.33 | fourth drawn height 3, R 117, 0.22 | S92 by I height 1, R 168, -0.33 | S92 by A height 1, R 168, -0.33 | S92 by B height 3, R 157, 0.56
+   x 628: placed drawn height 1, R 181, -0.64 | fourth drawn height 2, R 12, 12.25 | S92 by I height 1, R 158, -0.07 | S92 by A height 1, R 166, -0.59 | S92 by B height 5, R 91, 0.18
+   x 629: placed drawn height 1, R 190, -0.87 | fourth drawn height 2, R 13, 13.01 | S92 by I height 1, R 167, -0.08 | S92 by A height 1, R 162, -0.97 | S92 by B height 1, R 116, -0.21
+   x 635: placed drawn height 1, R 183, -0.56 | fourth drawn height 3, R 37, 2.19 | S92 by I height 1, R 183, -0.56 | S92 by A height 1, R 183, -0.56 | S92 by B height 3, R 133, 2.23
+   x 646: placed drawn height 1, R 201, -1.02 | fourth drawn height 4, R 50, 0.06 | S92 by I height 1, R 201, -1.02 | S92 by A height 1, R 201, -1.02 | S92 by B height 6, R 171, 1.76
+   x 647: placed drawn height 1, R 198, -1.02 | fourth drawn height 4, R 47, 0.20 | S92 by I height 1, R 198, -1.02 | S92 by A height 1, R 198, -1.02 | S92 by B height 6, R 162, 1.89
+   x 649: placed drawn height 1, R 193, -0.53 | fourth drawn height 3, R 42, 0.60 | S92 by I height 1, R 193, -0.53 | S92 by A height 1, R 193, -0.53 | S92 by B height 3, R 148, 1.31
+   x 650: placed drawn height 1, R 194, -0.77 | fourth drawn height 2, R 7, 7.36 | S92 by I height 2, R 7, 11.75 | S92 by A height 1, R 194, -0.77 | S92 by B height 2, R 7, 11.75
+   x 651: placed drawn height 1, R 197, -0.89 | fourth drawn height 4, R 46, 0.42 | S92 by I height 1, R 197, -0.89 | S92 by A height 1, R 197, -0.89 | S92 by B height 5, R 159, 1.34
+   of those 9 columns S92 by I reads 1 or less in 8 and 2 or more in 1
+   of those 9 columns S92 by A reads 1 or less in 9 and 2 or more in 0
+   of those 9 columns S92 by B reads 1 or less in 1 and 2 or more in 8
+===== P20: (1) THE 28 COLUMNS' HEIGHTS OF THE LOWER LIP'S RED (the tool's column recipe against rows_of() on the 7 pictures: EQUAL; U4 with the placed pair's held still: red)
+   column x       | row y | 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 | middle | greatest | columns of 1 or less | to spare | columns of 0 | U4
+   placed drawn   |   365 |   6   1   1   1   1   1   1   1   1   1   1   1   8   8   2   2  10   9   9   9   7   2   1   1   2   1   1   1 |    1.0 |       10 |                   16 |        1 |            0 | NOT MET
+   fourth drawn   |   365 |   1   1   1   3   2   3   2   1   1   3   1   4   4   4   5   1   4   4   5   5   4   4   1   1   1   1   3   3 |    3.0 |        5 |                   11 |       -4 |            0 | NOT MET
+   A to the 133   |   365 |   1   1   1   1   3   3   3   6   5   5   6   6   7   6   7   7   7   7   7   7   7   7   1   1   5   1   1   8 |    5.5 |        8 |                    8 |       -7 |            0 | NOT MET
+   B to no paint  |   365 |   1   1   1   3   1   1   1   3   3   3   5   6   7   6   7   1   4   4   7   7   4   4   5   6   1   5   3   3 |    3.5 |        7 |                    8 |       -7 |            0 | NOT MET
+   S92 by I       |   365 |   6   1   1   1   1   1   1   1   1   1   1   1   8   8   2   2  10   9   8   9   7   2   1   1   1   1   1   1 |    1.0 |       10 |                   17 |        2 |            0 | NOT MET
+   S92 by A       |   365 |   6   1   1   1   1   1   1   1   1   1   1   1   8   8   2   2  10   9   9   9   7   2   1   1   2   1   1   1 |    1.0 |       10 |                   16 |        1 |            0 | NOT MET
+   S92 by B       |   365 |   1   1   1   3   1   1   1   3   3   3   5   6   7   6   7   1   4   4   7   7   4   4   5   6   1   5   3   3 |    3.5 |        7 |                    8 |       -7 |            0 | NOT MET
+===== P20: (2) THE COLUMNS OF HEIGHT 1: THE PX TWO BELOW THE LINE'S ROW UNDER ITS HALF-WAY MARK (mark less the px's red number)
+   placed drawn  : columns of height 1: 16; under the mark by 0.00 to 1.24 (middle 0.95); by less than 0.25: 2, by less than 0.5: 2, by less than 1.0: 8
+   S92 by I      : columns of height 1: 17; under the mark by 0.00 to 1.24 (middle 0.83); by less than 0.25: 2, by less than 0.5: 2, by less than 1.0: 10
+   S92 by A      : columns of height 1: 16; under the mark by 0.00 to 1.48 (middle 0.95); by less than 0.25: 2, by less than 0.5: 2, by less than 1.0: 8
+   S92 by B      : columns of height 1: 8; under the mark by 0.09 to 2.40 (middle 0.79); by less than 0.25: 1, by less than 0.5: 2, by less than 1.0: 5
+===== P20: (3) THE 8 COLUMNS THE FOURTH MAKE TURNED (1 or less placed, 2 or more made): height, and the px two below the line's row: its R and its red number less the mark (0 or over: the count runs on)
+   x 627: placed drawn height 1, R 180, -1.24 | fourth drawn height 3, R 97, 1.01 | S92 by I height 1, R 180, -1.24 | S92 by A height 1, R 180, -1.24 | S92 by B height 3, R 167, 1.21
+   x 628: placed drawn height 1, R 187, -0.78 | fourth drawn height 2, R 12, 12.24 | S92 by I height 1, R 171, -0.57 | S92 by A height 1, R 163, -0.88 | S92 by B height 1, R 115, -0.89
+   x 629: placed drawn height 1, R 193, -1.13 | fourth drawn height 3, R 13, 10.02 | S92 by I height 1, R 175, -0.53 | S92 by A height 1, R 150, -1.25 | S92 by B height 1, R 130, -0.35
+   x 630: placed drawn height 1, R 202, -1.23 | fourth drawn height 2, R 14, 11.46 | S92 by I height 1, R 173, -0.61 | S92 by A height 1, R 145, -1.48 | S92 by B height 1, R 122, -0.09
+   x 633: placed drawn height 1, R 172, -0.22 | fourth drawn height 3, R 31, 1.47 | S92 by I height 1, R 172, -0.22 | S92 by A height 1, R 172, -0.22 | S92 by B height 3, R 116, 1.31
+   x 635: placed drawn height 1, R 174, -0.00 | fourth drawn height 4, R 32, 1.42 | S92 by I height 1, R 174, -0.00 | S92 by A height 1, R 174, -0.00 | S92 by B height 6, R 119, 1.63
+   x 650: placed drawn height 1, R 195, -0.83 | fourth drawn height 3, R 44, 2.00 | S92 by I height 1, R 195, -0.83 | S92 by A height 1, R 195, -0.83 | S92 by B height 3, R 154, 1.70
+   x 651: placed drawn height 1, R 199, -0.80 | fourth drawn height 3, R 49, 1.36 | S92 by I height 1, R 199, -0.80 | S92 by A height 1, R 199, -0.80 | S92 by B height 3, R 168, 1.53
+   of those 8 columns S92 by I reads 1 or less in 8 and 2 or more in 0
+   of those 8 columns S92 by A reads 1 or less in 8 and 2 or more in 0
+   of those 8 columns S92 by B reads 1 or less in 3 and 2 or more in 5
+===== P10: (1) THE 28 COLUMNS' HEIGHTS OF THE LOWER LIP'S RED (the tool's column recipe against rows_of() on the 7 pictures: EQUAL; U4 with the placed pair's held still: green, a set must keep it)
+   column x       | row y | 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 | middle | greatest | columns of 1 or less | to spare | columns of 0 | U4
+   placed drawn   |   365 |   1   1   1   1   1   1   1   1   1   1   1   1   2   9   2   2   8   9   9   9   9   2   1   1   2   1   1   1 |    1.0 |        9 |                   17 |        2 |            0 | MET
+   fourth drawn   |   365 |   1   1   1   1   3   3   1   1   1   1   4   5   2   5   2   2   4   5   5   6   1   4   1   1   1   4   5   4 |    2.0 |        6 |                   12 |       -3 |            0 | NOT MET
+   A to the 133   |   365 |   1   1   1   1   1   3   5   5   5   1   7   8   6   6   6   2   7   7   7   7   7   7   7   1   2   6   4   7 |    5.5 |        8 |                    7 |       -8 |            0 | NOT MET
+   B to no paint  |   365 |   1   1   1   1   1   1   1   5   6   1   6   6   6   6   6   4   4   7   7   7   6   4   4   6   1   7   7   5 |    5.0 |        7 |                    9 |       -6 |            0 | NOT MET
+   S92 by I       |   365 |   1   1   1   1   1   1   1   1   1   1   1   1   2   9   2   2   8   9   9   9   9   2   1   1   1   1   2   1 |    1.0 |        9 |                   17 |        2 |            0 | MET
+   S92 by A       |   365 |   1   1   1   1   1   1   1   1   1   1   1   1   2   9   2   2   8   9   9   9   9   2   1   1   2   1   1   1 |    1.0 |        9 |                   17 |        2 |            0 | MET
+   S92 by B       |   365 |   1   1   1   1   1   1   1   5   6   6   6   6   2   6   6   4   4   7   7   7   6   4   4   6   1   7   7   5 |    5.0 |        7 |                    8 |       -7 |            0 | NOT MET
+===== P10: (2) THE COLUMNS OF HEIGHT 1: THE PX TWO BELOW THE LINE'S ROW UNDER ITS HALF-WAY MARK (mark less the px's red number)
+   placed drawn  : columns of height 1: 17; under the mark by 0.22 to 1.69 (middle 0.85); by less than 0.25: 2, by less than 0.5: 6, by less than 1.0: 13
+   S92 by I      : columns of height 1: 17; under the mark by 0.22 to 3.42 (middle 0.85); by less than 0.25: 1, by less than 0.5: 4, by less than 1.0: 12
+   S92 by A      : columns of height 1: 17; under the mark by 0.22 to 1.69 (middle 0.85); by less than 0.25: 1, by less than 0.5: 4, by less than 1.0: 12
+   S92 by B      : columns of height 1: 8; under the mark by 0.43 to 3.19 (middle 1.10); by less than 0.25: 0, by less than 0.5: 1, by less than 1.0: 4
+===== P10: (3) THE 7 COLUMNS THE FOURTH MAKE TURNED (1 or less placed, 2 or more made): height, and the px two below the line's row: its R and its red number less the mark (0 or over: the count runs on)
+   x 628: placed drawn height 1, R 179, -1.20 | fourth drawn height 3, R 12, 12.20 | S92 by I height 1, R 179, -1.20 | S92 by A height 1, R 179, -1.20 | S92 by B height 1, R 129, -0.56
+   x 629: placed drawn height 1, R 181, -1.08 | fourth drawn height 3, R 14, 11.47 | S92 by I height 1, R 181, -1.08 | S92 by A height 1, R 181, -1.08 | S92 by B height 1, R 142, -0.96
+   x 634: placed drawn height 1, R 181, -0.47 | fourth drawn height 4, R 38, 1.17 | S92 by I height 1, R 181, -0.47 | S92 by A height 1, R 181, -0.47 | S92 by B height 6, R 136, 1.24
+   x 635: placed drawn height 1, R 179, -0.35 | fourth drawn height 5, R 35, 0.57 | S92 by I height 1, R 179, -0.35 | S92 by A height 1, R 179, -0.35 | S92 by B height 6, R 128, 1.47
+   x 649: placed drawn height 1, R 190, -0.76 | fourth drawn height 4, R 40, 0.59 | S92 by I height 1, R 190, -0.76 | S92 by A height 1, R 190, -0.76 | S92 by B height 7, R 142, 1.14
+   x 650: placed drawn height 1, R 196, -0.89 | fourth drawn height 5, R 56, 0.04 | S92 by I height 2, R 159, 0.35 | S92 by A height 1, R 196, -0.89 | S92 by B height 7, R 151, 1.98
+   x 651: placed drawn height 1, R 201, -0.85 | fourth drawn height 4, R 51, 0.04 | S92 by I height 1, R 201, -0.85 | S92 by A height 1, R 201, -0.85 | S92 by B height 5, R 174, 1.65
+   of those 7 columns S92 by I reads 1 or less in 6 and 2 or more in 1
+   of those 7 columns S92 by A reads 1 or less in 7 and 2 or more in 0
+   of those 7 columns S92 by B reads 1 or less in 2 and 2 or more in 5
+===== P00: (1) THE 28 COLUMNS' HEIGHTS OF THE LOWER LIP'S RED (the tool's column recipe against rows_of() on the 7 pictures: EQUAL; U4 with the placed pair's held still: green, a set must keep it)
+   column x       | row y | 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 | middle | greatest | columns of 1 or less | to spare | columns of 0 | U4
+   placed drawn   |   365 |   5   1   1   1   1   1   1   1   1   1   1   1   1   9   2   1   1   8   9   9   8   2   1   1   2   1   1   1 |    1.0 |        9 |                   19 |        4 |            0 | MET
+   fourth drawn   |   365 |   5   1   1   1   3   2   1   1   1   1   1   1   1   5   4   1   1   5   6   6   5   2   1   2   3   5   4   1 |    1.5 |        6 |                   14 |       -1 |            0 | NOT MET
+   A to the 133   |   365 |   5   1   1   1   1   3   1   1   1   1   1   7   7   7   2   6   7   5   7   7   7   2   1   2   2   7   4   1 |    2.0 |        7 |                   11 |       -4 |            0 | NOT MET
+   B to no paint  |   365 |   5   1   1   1   1   1   1   1   1   5   1   1   1   7   4   6   1   7   7   7   7   6   5   4   6   5   5   5 |    4.5 |        7 |                   12 |       -3 |            0 | NOT MET
+   S92 by I       |   365 |   5   1   1   1   1   1   1   1   1   1   1   1   1   9   2   2   2   3   9   9   8   2   1   1   2   1   1   1 |    1.0 |        9 |                   17 |        2 |            0 | MET
+   S92 by A       |   365 |   5   1   1   1   1   1   1   1   1   1   1   1   1   9   2   2   1  10   9   9   8   2   1   1   2   1   1   1 |    1.0 |       10 |                   18 |        3 |            0 | NOT MET
+   S92 by B       |   365 |   5   1   1   1   1   1   6   1   1   5   6   1   1   7   4   7   1   7   7   7   7   6   5   4   6   5   5   5 |    5.0 |        7 |                   10 |       -5 |            0 | NOT MET
+===== P00: (2) THE COLUMNS OF HEIGHT 1: THE PX TWO BELOW THE LINE'S ROW UNDER ITS HALF-WAY MARK (mark less the px's red number)
+   placed drawn  : columns of height 1: 19; under the mark by 0.12 to 1.95 (middle 1.24); by less than 0.25: 2, by less than 0.5: 3, by less than 1.0: 8
+   S92 by I      : columns of height 1: 17; under the mark by 0.32 to 1.95 (middle 1.15); by less than 0.25: 0, by less than 0.5: 3, by less than 1.0: 8
+   S92 by A      : columns of height 1: 18; under the mark by 0.28 to 1.95 (middle 1.18); by less than 0.25: 0, by less than 0.5: 3, by less than 1.0: 8
+   S92 by B      : columns of height 1: 10; under the mark by 0.03 to 3.44 (middle 0.45); by less than 0.25: 2, by less than 0.5: 6, by less than 1.0: 6
+===== P00: (3) THE 5 COLUMNS THE FOURTH MAKE TURNED (1 or less placed, 2 or more made): height, and the px two below the line's row: its R and its red number less the mark (0 or over: the count runs on)
+   x 628: placed drawn height 1, R 185, -1.92 | fourth drawn height 3, R 12, 10.38 | S92 by I height 1, R 185, -1.92 | S92 by A height 1, R 185, -1.92 | S92 by B height 1, R 135, -3.04
+   x 629: placed drawn height 1, R 176, -0.69 | fourth drawn height 2, R 14, 11.40 | S92 by I height 1, R 174, -0.82 | S92 by A height 1, R 175, -0.60 | S92 by B height 1, R 132, -0.40
+   x 647: placed drawn height 1, R 186, -0.12 | fourth drawn height 2, R 37, 0.93 | S92 by I height 1, R 185, -0.32 | S92 by A height 1, R 185, -0.32 | S92 by B height 4, R 133, 1.28
+   x 649: placed drawn height 1, R 190, -0.38 | fourth drawn height 5, R 40, 2.18 | S92 by I height 1, R 190, -0.38 | S92 by A height 1, R 190, -0.38 | S92 by B height 5, R 142, 1.04
+   x 650: placed drawn height 1, R 191, -0.60 | fourth drawn height 4, R 41, 0.88 | S92 by I height 1, R 191, -0.60 | S92 by A height 1, R 191, -0.60 | S92 by B height 5, R 145, 1.29
+   of those 5 columns S92 by I reads 1 or less in 5 and 2 or more in 0
+   of those 5 columns S92 by A reads 1 or less in 5 and 2 or more in 0
+   of those 5 columns S92 by B reads 1 or less in 2 and 2 or more in 3
+===== B25: (1) THE 28 COLUMNS' HEIGHTS OF THE LOWER LIP'S RED (the tool's column recipe against rows_of() on the 7 pictures: EQUAL; U4 with the placed pair's held still: red)
+   column x       | row y | 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 | middle | greatest | columns of 1 or less | to spare | columns of 0 | U4
+   placed drawn   |   365 |   6   1   1   2   1   1   1   1   1   1   1   1   9   9   2   2   8   1  10   9   9   2   1   1   2   1   1   1 |    1.0 |       10 |                   16 |        1 |            0 | NOT MET
+   fourth drawn   |   365 |   1   1   1   4   2   2   2   2   1   3   1   4   5   5   2   2   5   1   5   6   5   5   1   1   1   5   4   1 |    2.0 |        6 |                   10 |       -5 |            0 | NOT MET
+   A to the 133   |   365 |   6   1   1   1   3   3   3   3   5   6   1   6   6   7   2   7   7   7   6   7   7   6   7   2   3   7   4   1 |    5.5 |        7 |                    5 |      -10 |            0 | NOT MET
+   B to no paint  |   365 |   5   1   6   4   1   1   1   1   3   3   5   6   6   6   2   4   7   7   7   7   7   6   4   4   1   6   5   5 |    5.0 |        7 |                    6 |       -9 |            0 | NOT MET
+   S92 by I       |   365 |   6   1   1   1   1   1   1   1   1   1   1   1   9   9   2   2   8   1  10   9   9   2   1   1   1   1   1   1 |    1.0 |       10 |                   18 |        3 |            0 | NOT MET
+   S92 by A       |   365 |   6   1   1   1   1   1   1   1   1   1   1   1   9   9   2   2   8   1  10   9   9   2   1   1   2   1   1   1 |    1.0 |       10 |                   17 |        2 |            0 | NOT MET
+   S92 by B       |   365 |   5   1   6   3   5   5   1   1   3   3   5   6   6   6   2   4   7   7   7   7   7   6   4   4   1   6   5   5 |    5.0 |        7 |                    4 |      -11 |            0 | NOT MET
+===== B25: (2) THE COLUMNS OF HEIGHT 1: THE PX TWO BELOW THE LINE'S ROW UNDER ITS HALF-WAY MARK (mark less the px's red number)
+   placed drawn  : columns of height 1: 16; under the mark by 0.02 to 1.53 (middle 0.81); by less than 0.25: 1, by less than 0.5: 3, by less than 1.0: 10
+   S92 by I      : columns of height 1: 18; under the mark by 0.02 to 1.83 (middle 0.76); by less than 0.25: 2, by less than 0.5: 4, by less than 1.0: 14
+   S92 by A      : columns of height 1: 17; under the mark by 0.02 to 1.53 (middle 0.79); by less than 0.25: 2, by less than 0.5: 3, by less than 1.0: 12
+   S92 by B      : columns of height 1: 4; under the mark by 0.05 to 3.67 (middle 1.85); by less than 0.25: 2, by less than 0.5: 2, by less than 1.0: 2
+===== B25: (3) THE 8 COLUMNS THE FOURTH MAKE TURNED (1 or less placed, 2 or more made): height, and the px two below the line's row: its R and its red number less the mark (0 or over: the count runs on)
+   x 628: placed drawn height 1, R 183, -0.45 | fourth drawn height 2, R 12, 12.24 | S92 by I height 1, R 166, -0.45 | S92 by A height 1, R 163, -0.56 | S92 by B height 5, R 104, 0.00
+   x 629: placed drawn height 1, R 192, -1.07 | fourth drawn height 2, R 13, 10.01 | S92 by I height 1, R 174, -0.46 | S92 by A height 1, R 156, -1.15 | S92 by B height 5, R 128, 0.37
+   x 630: placed drawn height 1, R 201, -1.44 | fourth drawn height 2, R 14, 11.44 | S92 by I height 1, R 173, -0.63 | S92 by A height 1, R 148, -1.43 | S92 by B height 1, R 122, -0.11
+   x 631: placed drawn height 1, R 203, -1.44 | fourth drawn height 2, R 15, 10.17 | S92 by I height 1, R 175, -0.90 | S92 by A height 1, R 175, -0.90 | S92 by B height 1, R 124, -0.05
+   x 633: placed drawn height 1, R 177, -0.76 | fourth drawn height 3, R 34, 0.61 | S92 by I height 1, R 177, -0.76 | S92 by A height 1, R 177, -0.76 | S92 by B height 3, R 125, 1.29
+   x 635: placed drawn height 1, R 179, -0.53 | fourth drawn height 4, R 35, 0.55 | S92 by I height 1, R 179, -0.53 | S92 by A height 1, R 179, -0.53 | S92 by B height 6, R 128, 1.45
+   x 649: placed drawn height 1, R 191, -0.63 | fourth drawn height 5, R 41, 1.47 | S92 by I height 1, R 191, -0.63 | S92 by A height 1, R 191, -0.63 | S92 by B height 6, R 145, 1.81
+   x 650: placed drawn height 1, R 196, -0.79 | fourth drawn height 4, R 45, 0.05 | S92 by I height 1, R 196, -0.79 | S92 by A height 1, R 196, -0.79 | S92 by B height 5, R 156, 1.13
+   of those 8 columns S92 by I reads 1 or less in 8 and 2 or more in 0
+   of those 8 columns S92 by A reads 1 or less in 8 and 2 or more in 0
+   of those 8 columns S92 by B reads 1 or less in 2 and 2 or more in 6
+===== B00: (1) THE 28 COLUMNS' HEIGHTS OF THE LOWER LIP'S RED (the tool's column recipe against rows_of() on the 7 pictures: EQUAL; U4 with the placed pair's held still: green, a set must keep it)
+   column x       | row y | 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 | middle | greatest | columns of 1 or less | to spare | columns of 0 | U4
+   placed drawn   |   365 |   6   1   1   1   1   1   1   1   1   1   1   1   1   9   2   2   2   9   9   9   1   2   1   1   2   1   1   1 |    1.0 |        9 |                   18 |        3 |            0 | MET
+   fourth drawn   |   365 |   1   1   1   1   3   3   2   1   1   1   1   1   1   4   2   2   5   6   1   1   1   2   2   2   1   4   4   1 |    1.0 |        6 |                   15 |        0 |            0 | MET
+   A to the 133   |   365 |   1   1   1   1   3   3   4   1   1   6   7   7   7   6   2   2   7   7   8   7   7   5   2   2   3   1   2   1 |    3.0 |        8 |                    8 |       -7 |            0 | NOT MET
+   B to no paint  |   365 |   1   1   1   1   6   1   1   1   1   6   6   1   4   4   6   7   7   7   7   7   1   6   7   6   1   4   4   2 |    4.0 |        7 |                   11 |       -4 |            0 | NOT MET
+   S92 by I       |   365 |   6   1   1   1   1   1   1   1   1   1   1   1   1   9   2   2   2   9   9   9   1   2   1   1   1   1   1   1 |    1.0 |        9 |                   19 |        4 |            0 | MET
+   S92 by A       |   365 |   6   1   1   1   1   1   1   1   1   1   1   1   1   9   2   2   2   9   9   9   1   2   1   1   2   1   1   1 |    1.0 |        9 |                   18 |        3 |            0 | MET
+   S92 by B       |   365 |   1   1   1   1   5   6   1   1   1   6   6   1   4   4   6   7   7   7   7   7   1   6   7   6   1   4   4   2 |    4.0 |        7 |                   10 |       -5 |            0 | NOT MET
+===== B00: (2) THE COLUMNS OF HEIGHT 1: THE PX TWO BELOW THE LINE'S ROW UNDER ITS HALF-WAY MARK (mark less the px's red number)
+   placed drawn  : columns of height 1: 18; under the mark by 0.15 to 1.71 (middle 0.99); by less than 0.25: 1, by less than 0.5: 3, by less than 1.0: 9
+   S92 by I      : columns of height 1: 19; under the mark by 0.19 to 1.83 (middle 1.02); by less than 0.25: 2, by less than 0.5: 3, by less than 1.0: 8
+   S92 by A      : columns of height 1: 18; under the mark by 0.27 to 1.83 (middle 1.02); by less than 0.25: 0, by less than 0.5: 2, by less than 1.0: 7
+   S92 by B      : columns of height 1: 10; under the mark by 0.20 to 6.90 (middle 0.77); by less than 0.25: 1, by less than 0.5: 3, by less than 1.0: 6
+===== B00: (3) THE 7 COLUMNS THE FOURTH MAKE TURNED (1 or less placed, 2 or more made): height, and the px two below the line's row: its R and its red number less the mark (0 or over: the count runs on)
+   x 628: placed drawn height 1, R 189, -1.15 | fourth drawn height 3, R 12, 12.20 | S92 by I height 1, R 173, -0.98 | S92 by A height 1, R 164, -1.50 | S92 by B height 5, R 119, 0.02
+   x 629: placed drawn height 1, R 194, -0.98 | fourth drawn height 3, R 14, 11.49 | S92 by I height 1, R 178, -1.10 | S92 by A height 1, R 148, -1.10 | S92 by B height 6, R 136, 0.12
+   x 630: placed drawn height 1, R 203, -1.00 | fourth drawn height 2, R 15, 12.73 | S92 by I height 1, R 173, -0.26 | S92 by A height 1, R 137, -0.66 | S92 by B height 1, R 127, -0.79
+   x 646: placed drawn height 1, R 189, -0.38 | fourth drawn height 2, R 41, 2.07 | S92 by I height 1, R 184, -0.24 | S92 by A height 1, R 184, -0.27 | S92 by B height 7, R 141, 2.38
+   x 647: placed drawn height 1, R 185, -0.53 | fourth drawn height 2, R 38, 1.05 | S92 by I height 1, R 183, -0.64 | S92 by A height 1, R 183, -0.64 | S92 by B height 6, R 135, 1.50
+   x 649: placed drawn height 1, R 195, -0.98 | fourth drawn height 4, R 44, 0.21 | S92 by I height 1, R 195, -0.98 | S92 by A height 1, R 195, -0.98 | S92 by B height 4, R 154, 1.04
+   x 650: placed drawn height 1, R 197, -1.02 | fourth drawn height 4, R 46, 0.74 | S92 by I height 1, R 197, -1.02 | S92 by A height 1, R 197, -1.02 | S92 by B height 4, R 159, 1.15
+   of those 7 columns S92 by I reads 1 or less in 7 and 2 or more in 0
+   of those 7 columns S92 by A reads 1 or less in 7 and 2 or more in 0
+   of those 7 columns S92 by B reads 1 or less in 1 and 2 or more in 6
+===== bare: (1) THE 28 COLUMNS' HEIGHTS OF THE LOWER LIP'S RED (the tool's column recipe against rows_of() on the 7 pictures: EQUAL; U4 with the placed pair's held still: green, a set must keep it)
+   column x       | row y | 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 | middle | greatest | columns of 1 or less | to spare | columns of 0 | U4
+   placed drawn   |   365 |   1   1   1   2   1   1   1   1   1   1   1   1   1   2   1   1   1   9   1   9   1   2   1   1   1   1   1   1 |    1.0 |        9 |                   23 |        8 |            0 | MET
+   fourth drawn   |   365 |   1   1   1   1   2   1   1   1   1   1   1   1   1   5   5   1   2   1   1   1   1   1   2   1   1   1   1   1 |    1.0 |        5 |                   23 |        8 |            0 | MET
+   A to the 133   |   365 |   1   1   1   1   3   1   1   1   1   1   1   1   7   7   6   7   7   7   8   8   7   8   1   1   5   1   1   1 |    1.0 |        8 |                   16 |        1 |            0 | MET
+   B to no paint  |   365 |   1   1   1   1   1   4   1   1   1   1   1   1   7   7   6   7   4   7   1   8   8   6   2   1   5   6   6   2 |    2.0 |        8 |                   13 |       -2 |            0 | NOT MET
+   S92 by I       |   365 |   1   1   1   2   1   1   1   1   1   1   1   1   1   2   1   1   1   9   1   9   1   2   2   1   2   1   1   1 |    1.0 |        9 |                   21 |        6 |            0 | MET
+   S92 by A       |   365 |   1   1   1   1   1   1   1   1   1   1   1   1   1   2   1   1   1   9   1   9   1   2   1   1   1   1   1   1 |    1.0 |        9 |                   24 |        9 |            0 | MET
+   S92 by B       |   365 |   1   1   1   1   1   1   1   1   1   1   1   1   7   7   6   7   5   7   8   8   1   7   2   1   5   6   6   2 |    1.5 |        8 |                   14 |       -1 |            0 | NOT MET
+===== bare: (2) THE COLUMNS OF HEIGHT 1: THE PX TWO BELOW THE LINE'S ROW UNDER ITS HALF-WAY MARK (mark less the px's red number)
+   placed drawn  : columns of height 1: 23; under the mark by 0.27 to 2.59 (middle 1.44); by less than 0.25: 0, by less than 0.5: 4, by less than 1.0: 8
+   S92 by I      : columns of height 1: 21; under the mark by 0.23 to 2.58 (middle 1.49); by less than 0.25: 1, by less than 0.5: 4, by less than 1.0: 6
+   S92 by A      : columns of height 1: 24; under the mark by 0.27 to 2.60 (middle 1.53); by less than 0.25: 0, by less than 0.5: 2, by less than 1.0: 7
+   S92 by B      : columns of height 1: 14; under the mark by 0.10 to 2.95 (middle 0.59); by less than 0.25: 3, by less than 0.5: 7, by less than 1.0: 9
+===== bare: (3) THE 4 COLUMNS THE FOURTH MAKE TURNED (1 or less placed, 2 or more made): height, and the px two below the line's row: its R and its red number less the mark (0 or over: the count runs on)
+   x 628: placed drawn height 1, R 196, -0.48 | fourth drawn height 2, R 10, 13.37 | S92 by I height 1, R 185, -1.52 | S92 by A height 1, R 185, -1.52 | S92 by B height 1, R 148, -1.38
+   x 638: placed drawn height 1, R 183, -0.27 | fourth drawn height 5, R 36, 2.31 | S92 by I height 1, R 183, -0.27 | S92 by A height 1, R 183, -0.27 | S92 by B height 6, R 130, 1.55
+   x 640: placed drawn height 1, R 185, -0.59 | fourth drawn height 2, R 37, 1.88 | S92 by I height 1, R 170, -0.78 | S92 by A height 1, R 171, -0.88 | S92 by B height 5, R 155, 0.20
+   x 646: placed drawn height 1, R 200, -1.78 | fourth drawn height 2, R 38, 1.50 | S92 by I height 2, R 154, 0.81 | S92 by A height 1, R 200, -1.78 | S92 by B height 2, R 116, 1.26
+   of those 4 columns S92 by I reads 1 or less in 3 and 2 or more in 1
+   of those 4 columns S92 by A reads 1 or less in 4 and 2 or more in 0
+   of those 4 columns S92 by B reads 1 or less in 1 and 2 or more in 3
+===== THE WHOLE IN ONE TABLE: U4's middle, greatest and columns to spare (columns of 1 or less, less 15), by pose and picture
+   pose  | U4 with the placed pair | placed drawn       | fourth drawn       | A to the 133       | B to no paint      | S92 by I           | S92 by A           | S92 by B          
+   C     | red                    | 1.0, 10, spare 0   | 3.0, 5, spare -6   | 6.0, 8, spare -11  | 4.0, 7, spare -10  | 1.5, 10, spare -1  | 1.0, 10, spare 0   | 4.0, 7, spare -12 
+   P20   | red                    | 1.0, 10, spare 1   | 3.0, 5, spare -4   | 5.5, 8, spare -7   | 3.5, 7, spare -7   | 1.0, 10, spare 2   | 1.0, 10, spare 1   | 3.5, 7, spare -7  
+   P10   | green                  | 1.0, 9, spare 2    | 2.0, 6, spare -3   | 5.5, 8, spare -8   | 5.0, 7, spare -6   | 1.0, 9, spare 2    | 1.0, 9, spare 2    | 5.0, 7, spare -7  
+   P00   | green                  | 1.0, 9, spare 4    | 1.5, 6, spare -1   | 2.0, 7, spare -4   | 4.5, 7, spare -3   | 1.0, 9, spare 2    | 1.0, 10, spare 3   | 5.0, 7, spare -5  
+   B25   | red                    | 1.0, 10, spare 1   | 2.0, 6, spare -5   | 5.5, 7, spare -10  | 5.0, 7, spare -9   | 1.0, 10, spare 3   | 1.0, 10, spare 2   | 5.0, 7, spare -11 
+   B00   | green                  | 1.0, 9, spare 3    | 1.0, 6, spare 0    | 3.0, 8, spare -7   | 4.0, 7, spare -4   | 1.0, 9, spare 4    | 1.0, 9, spare 3    | 4.0, 7, spare -5  
+   bare  | green                  | 1.0, 9, spare 8    | 1.0, 5, spare 8    | 1.0, 8, spare 1    | 2.0, 8, spare -2   | 1.0, 9, spare 6    | 1.0, 9, spare 9    | 1.5, 8, spare -1  
+the tool's column recipe against rows_of() on all 49 pictures: EQUAL
+ended after 11 s; peak memory 504 MB
