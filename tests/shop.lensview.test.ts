@@ -15,6 +15,11 @@
 //   LV3. PUT BACK. When the lens's draw has ended every shape is shown as it was before it, a shape not shown
 //        before is not shown after, and a skinned shape's own sphere is what it was; so too when the draw throws.
 //
+//   LV6a (B5589 (4), 8:16 PM MT: the walk of a skinned shape's corners cost more on this machine than the leaving
+//        out saved, so it is not carried). A SKINNED SHAPE IS NOT READ AND IS NEVER LEFT OUT, whatever its sphere
+//        at rest says and wherever it is drawn; nothing of it is touched. This takes the place of LV2's two lines
+//        on the skinned shape.
+//
 // LV1, LV4 and LV5 are the picture's own page rows (tests/shop.printpicture.browser.test.ts: P1, P12, P8, P14).
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
@@ -136,7 +141,7 @@ const lay = (s: ReturnType<typeof stand>) => {
     s.laid.push({ name, o: mesh, want, before: true });
     return mesh;
   };
-  const a = skinned("skinned, inside at rest and drawn outside", false, s.at(0, 0, 1.5), s.at(0, 0, -1.5));
+  const a = skinned("skinned, inside at rest and drawn outside", true, s.at(0, 0, 1.5), s.at(0, 0, -1.5));
   const b = skinned("skinned, outside at rest and drawn inside", true, s.at(0, 0, -1.5), s.at(0, -0.1, 1.5));
   return { skinned: [a, b] };
 };
@@ -151,6 +156,24 @@ describe("the lens's view: what stands outside it is left out of the lens's draw
     console.log(`MEASURED: one lens's draw (${r.draws}); shown while it is made: ${s.laid.map((l) => `${l.name} ${r.seen[l.name] ? "yes" : "no"}`).join("; ")}`);
     expect(r.draws, "one draw of the scene through the lens").toBe(1);
     expect(wrong, "shapes drawn or left out against the bar").toEqual([]);
+  });
+
+  it("LV6a: a skinned shape is not read and is never left out: no walk of its corners is made in the lens's draw", () => {
+    const s = stand();
+    const { skinned } = lay(s);
+    let walks = 0;
+    for (const m of skinned) {
+      const own = m.computeBoundingSphere.bind(m);
+      m.computeBoundingSphere = () => { walks++; own(); };
+      const box = m.computeBoundingBox.bind(m);
+      m.computeBoundingBox = () => { walks++; box(); };
+    }
+    const r = s.run();
+    s.dispose();
+    const leftOut = skinned.filter((m) => r.seen[m.name] === false).map((m) => m.name);
+    console.log(`MEASURED: the skinned shapes left out of the lens's draw: ${leftOut.length} (${leftOut.join("; ") || "none"}); walks of a skinned shape's corners made in it: ${walks}`);
+    expect(leftOut, "skinned shapes left out").toEqual([]);
+    expect(walks, "walks of a skinned shape's corners").toBe(0);
   });
 
   it("LV3: when the lens's draw has ended every shape is shown as it was before it and a skinned shape's own sphere is what it was; so too when the draw throws", () => {
