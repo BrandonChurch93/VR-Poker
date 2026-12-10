@@ -447,14 +447,50 @@ export const lookEased = (face: Face, share: number | Readonly<LookOff>): Face =
   };
 };
 
+/** What the pace hands on of the step before (`lookPaced`: out of the band's hold, no longer than the step's pace). */
+export interface PaceWas {
+  /** The look's turn of the shoulders as the band drew it on the step before, radians. */
+  readonly turn: number;
+  /** The band that step had (`shouldersBandAt` of its count), radians. */
+  readonly band: number;
+}
+/** How near the band's edge a turn counts as held on it, radians (the edge is a sum of two numbers; a turn held on it stands within a rounding of it). */
+const PACE_ON_EDGE_RAD = 1e-12;
 /**
  * The face with the look's turn of the shoulders kept within `band` of `before` (radians; the pace after a change
  * of action: src/scenes/men/drawn.ts, `shouldersBandAt`), and the head's yaw with what the shoulders leave: the
- * sum of the two is the reader's. The same object where the shoulders stand inside the band.
+ * sum of the two is the reader's. The same object where nothing is changed.
+ *
+ * OUT OF THE BAND'S HOLD, NO LONGER THAN THE STEP'S PACE (`was`; the lead's B5462 (2) and B5474 (4), Dec 9, 2026). The
+ * band holds how far the turn STANDS from `before`, not how far it moves in one drawn step. Where the step before
+ * stood HELD on the band's edge and on this one the look's own turn is inside the band, away from that edge, the
+ * step went from the old edge to the look's own and came out longer than the step's pace (the band's widening on
+ * it). MEASURED on fc23c308 (tests/men.pacestep; prints/pace-rule-read/pacerule.read.print.txt on
+ * agent/men-glass-holds-prints): Vince, 16 of the 79 and 16 of the 78 drawn steps over the pace of his clips begun
+ * as a sip's cutter (the clip's drawn step 2 of seven clips: from -5.2572 to -4.9761 degrees, 0.2811 against 0.25;
+ * raise.3's drawn step 8: 0.4726); Donnie none.
+ * Given `was` (the turn the band drew on the step before and the band that step had), such a step is drawn no
+ * further from that turn than this step's pace, `band - was.band`.
+ * NOT IN IT, each read and left by name:
+ *   - a step with both ends inside the band: there the turn is the look's own and goes as fast as the look does
+ *     (Vince 62 and 61 of those rows, 9 from his rest; Donnie 9, 36, 33, 36);
+ *   - the mirror, the step before inside its band and this one held on the new edge (Vince 1 a row, Donnie 8, 32,
+ *     32, 32). Tried and taken out: shortened to the pace, it left the turn short of the edge and the next held
+ *     step longer by the same amount, since that step is measured from the turn the band alone would have drawn
+ *     (a try on fc23c308's files, Dec 9, 2026: Donnie's rows 17, 68, 65, 68 became 18, 72, 69, 72). To hold it a
+ *     step must know the turn really drawn before it, back through the held run; a drawing keeps nothing between
+ *     two drawings.
  */
-export const lookPaced = (face: Face, before: number, band: number): Face => {
-  // Inside the band the face handed in is handed back, the same object (a caller tells by it that nothing was changed).
-  if (Math.abs(face.shoulders.yaw - before) <= band) return face;
-  const to = before + Math.max(-band, Math.min(band, face.shoulders.yaw - before));
-  return { ...face, head: { ...face.head, yaw: face.head.yaw + face.shoulders.yaw - to }, shoulders: { yaw: to } };
+export const lookPaced = (face: Face, before: number, band: number, was: Readonly<PaceWas> | null = null): Face => {
+  const own = face.shoulders.yaw;
+  const held = Math.abs(own - before) > band;
+  let to = held ? before + Math.max(-band, Math.min(band, own - before)) : own;
+  if (was && !held && Math.abs(was.turn - before) >= was.band - PACE_ON_EDGE_RAD) {
+    const pace = Math.max(0, band - was.band);
+    to = was.turn + Math.max(-pace, Math.min(pace, to - was.turn));
+  }
+  // Where nothing is changed the face handed in is handed back, the same object (a caller tells by it that nothing was changed).
+  if (to === own) return face;
+  return { ...face, head: { ...face.head, yaw: face.head.yaw + own - to }, shoulders: { yaw: to } };
+};
 };

@@ -20,7 +20,7 @@ import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { sinceBodyStep, withShouldersHeld, yawKeptIn } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
-import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
+import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type PaceWas, type SipRow } from "../../men/sip";
 
 export const BREATH_M = VINCE.idle.breathM;
 export const CHEST = "chest";
@@ -310,9 +310,9 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         const kept = yawKeptIn(f.head.yaw, f.shoulders.yaw, held);
         return { ...f, head: { ...f.head, yaw: kept.head }, shoulders: { yaw: kept.shoulders } };
       };
-      type Pace = { before: number; band: number; sip: boolean };
+      type Pace = { before: number; band: number; sip: boolean; was?: PaceWas };
       const eased = (f: Face, offNow: number | LookOff, pace: Pace | null): Face =>
-        !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band);
+        !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band, pace.was), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band, pace.was);
       // THE READS OF ONE DRAWING SETTLE ONCE (the lead's B2995 (1), the ms a second start; Dec 7, 2026). The pace of a
       // drawing reads the look on other steps' poses (`paceBeforeOf`, `walkOutPaceOf`, `joinedPaceOf`). Each read
       // posed its step and wrote every bone's place in the room, the look's reader did it twice more, and each read
@@ -593,6 +593,25 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           try {
             const out = walkOutPaceOf(s, entered, now);
             pace = out !== undefined ? out : (joinedPaceOf(s, entered, steps, sip) ?? { before: paceBeforeOf(s, entered, sip, held), band, sip });
+            // OUT OF THE BAND'S HOLD (the lead's B5462 (2), B5474 (4), Dec 9, 2026; src/scenes/men/sip.ts, `lookPaced`,
+            // says the rule and the measure): the turn the band drew on the step before this one, read on that step's own
+            // pose at its own whole-step tick with that step's band, is handed to the pace. Not on the pace's first step
+            // (the step before is `before` itself), not on a walked step below the grab, and not where the look changed
+            // after that step's tick (the world holds the new look alone).
+            const paceStep = entered.step > 0 && steps > entered.step ? steps - entered.step : steps;
+            const wasTick = s.actionSince + (steps - 2) * k;
+            if (out === undefined && pace && paceStep > 1 && s.lookSince <= wasTick) {
+              const nowWas: Now = performanceAt(s, wasTick, k, names);
+              if ((nowWas.as === "PLAYS" && sips.has(nowWas.name)) === sip) {
+                const drawnWas: Now = man.reach ? man.reach.drawnOf(world, s, nowWas, (of) => enteredOf(of ?? s, k, names)) : nowWas;
+                const heldWas = sips.has(nowWas.name) && nowWas.step > 0 ? boundOn(nowWas.name) : null;
+                poseDrawn(drawnWas);
+                settle();
+                const bandWas = shouldersBandAt(paceStep - 1);
+                const offsWas = sip ? 0 : lookOffsAt(sips, nowWas, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince);
+                pace = { ...pace, was: { turn: faceOf(wasTick, offsWas, heldWas, { before: pace.before, band: bandWas, sip }).shoulders.yaw, band: bandWas } };
+              }
+            }
           } finally {
             reading--;
             backToDrawn(false);

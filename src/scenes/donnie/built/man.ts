@@ -18,7 +18,7 @@ import { makePoser } from "../../men/mix";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { ACT_OF_LINE, BOOK } from "./played";
-import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
+import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type PaceWas, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
 
 /** Chest rise at full breath in (metres), matching Donnie's puppet idle config. */
@@ -279,9 +279,9 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // The faces' reading of tick `at` from the bones as they stand now, with `offNow` of the look's turn taken off.
     // The bones are left as they were. Read for this drawing, and by the reach for the step before the action's
     // first (below).
-    type Pace = { before: number; band: number; sip: boolean };
+    type Pace = { before: number; band: number; sip: boolean; was?: PaceWas };
     const eased = (f: Face, offNow: number | LookOff, pace: Pace | null): Face =>
-      !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band);
+      !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band, pace.was), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band, pace.was);
     // THE READS OF ONE DRAWING SETTLE ONCE (the lead's B2995 (1), the ms a second start; Dec 7, 2026). The pace of a
     // drawing reads the look on other steps' poses (`paceBeforeOf`, `walkOutPaceOf`, `joinedPaceOf`). Each read
     // posed its step and wrote every bone's place in the room, the look's reader did it twice more, and each read
@@ -543,6 +543,24 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         try {
           const out = walkOutPaceOf(s, entered, now);
           pace = out !== undefined ? out : (joinedPaceOf(s, entered, steps, sip) ?? { before: paceBeforeOf(s, entered, sip), band, sip });
+          // OUT OF THE BAND'S HOLD (the lead's B5462 (2), B5474 (4), Dec 9, 2026; src/scenes/men/sip.ts, `lookPaced`,
+          // says the rule and the measure): the turn the band drew on the step before this one, read on that step's own
+          // pose at its own whole-step tick with that step's band, is handed to the pace. Not on the pace's first step
+          // (the step before is `before` itself), not on a walked step below the grab, and not where the look changed
+          // after that step's tick (the world holds the new look alone).
+          const paceStep = entered.step > 0 && steps > entered.step ? steps - entered.step : steps;
+          const wasTick = s.actionSince + (steps - 2) * k;
+          if (out === undefined && pace && paceStep > 1 && s.lookSince <= wasTick) {
+            const nowWas: Now = performanceAt(s, wasTick, k, names);
+            if ((nowWas.as === "PLAYS" && sips.has(nowWas.name)) === sip) {
+              const drawnWas: Now = man.reach ? man.reach.drawnOf(world as ThingsOf, s, nowWas, (of) => enteredOf(of ?? s, k, names)) : nowWas;
+              poseDrawn(drawnWas);
+              settle();
+              const bandWas = shouldersBandAt(paceStep - 1);
+              const offsWas = sip ? 0 : lookOffsAt(sips, nowWas, undefined, undefined, SIP_RELEASE.Donnie);
+              pace = { ...pace, was: { turn: faceOf(wasTick, offsWas, { before: pace.before, band: bandWas, sip }).shoulders.yaw, band: bandWas } };
+            }
+          }
         } finally {
           reading--;
           backToDrawn(false);

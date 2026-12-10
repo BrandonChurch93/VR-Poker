@@ -36,7 +36,7 @@ import { faceRowWorld, withBodyBreath } from "./facerow";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
 import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
-import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, type LookOff, type SipRow } from "./sip";
+import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, type LookOff, type PaceWas, type SipRow } from "./sip";
 
 type Q = [number, number, number, number];
 
@@ -165,7 +165,7 @@ export const lookTickBeforeOf = (s: { readonly actionSince: number; readonly loo
 
 type Turned = { head: { yaw: number; pitch: number; roll: number }; shoulders: { yaw: number } };
 type Bound = { lo: number; hi: number; weight: number };
-type Pace = { before: number; band: number; sip: boolean };
+type Pace = { before: number; band: number; sip: boolean; was?: PaceWas };
 /** A pose laid: the place and the turn of `chest`, in the man's own axes, and the spine's own turns it was laid from. */
 type Laid = { C: Vec3; Wc: Q; turns: readonly number[] };
 /** A laugh's turns of the spine's bones (none for a bone the laugh does not turn) and how much of them is laid; under 0: taken off. */
@@ -377,7 +377,7 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       return { ...f, head: { ...f.head, yaw: kept.head }, shoulders: { yaw: kept.shoulders } };
     };
     const eased = (f: Face, offNow: number | LookOff, pace: Pace | null): Face =>
-      !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band);
+      !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band, pace.was), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band, pace.was);
     const faceOn = (l: Laid, tickAt: number, offNow: number | LookOff, held: Bound | null = null, pace: Pace | null = null): Face => {
       const ask = (w: Readonly<FaceWorld>, seat: Seat): Face =>
         faceAt({
@@ -505,6 +505,19 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       const sip = isSip(now);
       const out = walkOutPaceOf(s, entered, now);
       pace = out !== undefined ? out : (joinedPaceOf(s, entered, steps, sip) ?? { before: paceBeforeOf(s, entered, sip, held), band, sip });
+      // Out of the band's hold (the lead's B5462 (2), B5474 (4), Dec 9, 2026; `lookPaced`, sip.ts), as his man.ts hands
+      // it: the turn the band drew on the step before, on that step's own pose at its own whole-step tick.
+      const paceStep = entered.step > 0 && steps > entered.step ? steps - entered.step : steps;
+      const wasTick = s.actionSince + (steps - 2) * k;
+      if (out === undefined && pace && paceStep > 1 && s.lookSince <= wasTick) {
+        const nowWas = drawnAt(book, s, wasTick, k, names);
+        if (isSip(nowWas) === sip) {
+          const drawnWas = lateDrawn(table.late, world as unknown as LateWorld, s, nowWas, spec.clipOf, (of) => enteredAt(book, of, k, names));
+          const heldWas = sips.has(nowWas.name) && nowWas.step > 0 ? boundOn(nowWas.name) : null;
+          const bandWas = shouldersBandAt(paceStep - 1);
+          pace = { ...pace, was: { turn: faceOn(laidOf(drawnWas), wasTick, sip ? 0 : offsOf(nowWas), heldWas, { before: pace.before, band: bandWas, sip }).shoulders.yaw, band: bandWas } };
+        }
+      }
     }
     let face = faceOn(laid, tick, offs, held, pace);
     // His body reads his face at its own whole step (the lead's B2864): between two steps of his body the shoulders' yaw (and Donnie's breath) is his face's of his body's last step.
