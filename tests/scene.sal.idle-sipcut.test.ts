@@ -266,4 +266,13 @@ describe("B5498 (1): an idle that cuts a sip on its first steps, the sip begun o
     },
     600_000,
   );
+  built(
+    `row 3 (B5516 (2)), by name: after "lean back" variant 2, the idle 1 step, a sip cut on its step 1 by the idle: his right hold moves no step over ${MOST_MM} mm and more than ${MOST_MM} mm over the plain cut's own`,
+    () => {
+      allRead();
+      const its = read().over.filter((o) => o.part === "hold R" && o.label.startsWith(`"lean back" variant 2, the idle 1 steps`));
+      expect(its.length, `steps over the bar: ${its.map(say).join("; ")} (63.7 and 63.2 mm in the idle's steps 4 and 5 on 20df2b6b)`).toBe(0);
+    },
+    600_000,
+  );
 });
