@@ -163,3 +163,21 @@ The logs: branch stills/table_builder_twenty, commit 8e51dc79e249bd3aa5a88365e94
 stills/table_builder_twenty/b5949/: group.f381d2d7.log, late.build3.log, late.build3.print.txt,
 loose.f381d2d7.s10.log, .s11.log, .s15.log, loosep.f381d2d7-tree.s10.log, loosep.a5830b37.s10.log,
 loosep.3d532969.s10.log, loose.a5830b37.s10.log, .s11.log, .s15.log, tools/zz_loosep.test.ts.
+
+## The third build with the lay of B5949 (3), read together (scratch, named to no one)
+
+fef89216db664c8cb86cd2321c90ab8a8af27606 on agent/blender-table-trial-handsalfan: f381d2d7 and b263872d
+merged, no clash (onmove.ts on one side, cards.ts on the other). MEASURED from that commit, 0 changes;
+Headset: UNKNOWN.
+
+- tsc 0; `new WeakMap` in src/scenes/table 4.
+- The table's group: 86 files, 1,050 rows: 1,049 pass, 1 expected fail, 0 red. 728 s.
+- The 16 seeds, made-up giver: the 18 lines of the print are those of f381d2d7, line for line (0 over
+  60 mm; 59.1 and 56.1 mm on seed 15).
+- The whole night with the men's own givers as drawn: seed 10: 3 over 60 mm (Donnie "pull in the pot",
+  61.1 mm, tick 99,360, card.22); seed 11: 0, the largest 57.7 mm; seed 15: 0, the largest 57.7 mm.
+
+What is left over 60 mm on these three seeds is the one form of kit/notes/table-fandown-handstep.b5949.md.
+The logs: stills/table_builder_twenty, commit a2318af255f9195a6b48181298301b325d24f158, folder
+stills/table_builder_twenty/b5949/: group.fef89216.log, late.fef89216.log, late.fef89216.print.txt,
+loose.fef89216.s10.log, .s11.log, .s15.log.
