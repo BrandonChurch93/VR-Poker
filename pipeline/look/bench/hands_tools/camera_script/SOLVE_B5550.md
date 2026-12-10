@@ -387,3 +387,22 @@ three ranked holds and the four starts of the search as ordered that close clear
 - UNKNOWN still: the sleeve as drawn (its mesh, its folds and the turn at the elbow) against the rail on a draw; the
   rough tier's sleeve past 320 mm; places other than the 61; a tracked hand.
 - The prints: /tmp/wp/wrap/rail.txt, rail_sum.txt, rail_straight.txt on my machine (not committed).
+
+## The four clear starts read further: the rise, and what stops the sleeve, 21:59 MT
+
+A sum, no build, nothing named. All MEASURED by me (the same two probes; not committed).
+
+- The rise after the let-go (the way in read backward, the open hand straight up from its seat, every 3 mm, both
+  tiers, the thumb round and not): no skin point inside the camera on the line on any of the four. At the seat the
+  open hand stands clear by 6.9 mm (seed 21 start 4), 3.3 (seed 41 start 2), 10.1 (seed 41 start 4), 10.0 (seed 32
+  start 4), film tier; its lowest skin 61.2, 63.0, 75.2, 80.7 mm over the base's bottom.
+- The four tips that hold, by the sum, on show: 10.6 to 14.6 mm from the camera's skin on all four starts (the bar
+  9.5 to 15.6). The index on show 16.4 to 23.6 mm (NOT MET, as said), at the press 7.3 to 8.9 mm.
+- What stops the sleeve at the 61 places (10 mm asked to the side and in height): the player's own glass at 238 of
+  the 244 place reads, the whiskey bottle at 6. The sleeve's gap is -24.8 mm at best (seed 32 start 4; -25.1 seed
+  41 start 4; -27.7 seed 41 start 2; -35.0 seed 21 start 4): it is not a near miss at any place.
+- Beside, and it rules nothing (what moves on the table is the lead's to rule): the same read with the player's
+  glass left out of the standing things. By the measured sleeve: seed 41 start 2 holds 49 of 61 places, seed 41
+  start 4 49 of 61, seed 32 start 4 16 of 61, seed 21 start 4 1 of 61. The three ranked holds do not change (13, 4
+  and 1 of 61): the whiskey bottle stops them at their other places. The reach at those places is unchanged, 0.663
+  to 0.725 m, NOT MET against 0.56.
