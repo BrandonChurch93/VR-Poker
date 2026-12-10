@@ -6086,3 +6086,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Mails: (1758) 7:38 AM to the lead; HIGH one line each to the back reader and the third reader; low to the holds' builder.
 - `sh /tmp/made_h.sh` on 3d532969 began 7:38 AM (to print whether any made file still moves).
 - Clock reads: 7:31:42, 7:32:55, 7:32:59, 7:37:24, 7:37:35, 7:38:01, 7:38:08, 7:38:36 AM.
+
+### 7:47 AM MT, Dec 10: the made files' print on Z131 3d532969: no made file moves
+- `sh /tmp/made_h.sh` on 3d532969e4cbbdee711ac2e2ff9962a75e84be64 (MEASURED; 7:38–7:46 AM; `grep -c "^rc 0" /tmp/made_h.log` = 17, no other rc; approved 0 lines, 15 OK; tree put back, status 0 lines). Moved: 1 file, audio/records/PHASE5-GATE.md, its date line alone ("Dec 8, 2026, 11:11 PM MT" to "Dec 10, 2026, 7:46 AM MT"); mover: the run's date; left out as before. The print: `whole_game_join_tools/made_h.Z131.status.txt`. No commit on top; the unread line's top stays 3d532969.
+- The third reader (STATED, 7:39:46 AM): START of the browser whole on 3d532969 (tree 6e23b40a…), begun 7:39:44 AM, end about 10:46 AM; a false start of his on ea76e03e (21 s, no file ended) counted as nothing; approved 15 OK, tsc 0, build 0 on 3d532969; 8 files differ from bfa3d3fa; the browser list the same 83 files. 7:42 AM (STATED): tests/page.b3635-reload film row red, 61.046 s against 5 (on the list).
+- The back reader (STATED, 7:42:58 AM): the men's set on ea76e03e runs since 7:14:59 AM; red so far 4 rows in 3 files (Donnie mouth-inside film, pacestep Vince sip.1 and sip.2: on the list; the holds' Vince row: B5848 (3)); 3d532969 is read next, near 8:11 AM.
+- Mailed as (1759).
+- Clock reads: 7:43:48, 7:46:55, 7:47:00 AM.
