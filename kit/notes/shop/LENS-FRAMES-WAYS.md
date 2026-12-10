@@ -526,3 +526,74 @@ part of 5 draws told over a room of 3; without the quad that frame is 100). No f
 struck on 620, heavy30a.log and heavy31b.log): the page's count runs 82 to 92 from tick 640 to 1820; from tick
 1444 to 1522 the shop's scene reads 10 draws against 4 at tick 1420, and Sal 10 against 8 from 1462. Which of
 the shop's shapes those 6 draws are is not read: UNKNOWN.
+
+## 13. The 100 of tick 1458 laid out by part, and the shop's share on it (written 7:01 AM MT)
+
+Words and sums. No build, no row, no bar moved. Scratch 46008707, rough, 320 by 180, the workspace's headless
+browser (a desktop browser drawing in software, NOT a headset). The night is section 12's: seed 1987,
+night.later, one snap pressed at tick 1456, the flare struck at tick 620, the camera held on the first held aim
+(a made-up pose) or left on the table. Logs: heavy32a.log, heavy33a.log (held), heavy33b.log (on the table).
+
+**The frame by part** (MEASURED, `window.vrPoker.measure.draws()`, the page's own measure: one plain drawing a
+row, both passes in it, no lens and no quad; STATED from src/capture/api.ts). The share is config/showcase.json,
+budgets.rough.shares, as written there; none is made here.
+
+| part | share | held, tick 1456 | held, tick 1458 | on the table, tick 1458 |
+| --- | --- | --- | --- | --- |
+| the room, smoke left out | 20 | 20 | 20 | 20 |
+| the room's smoke | 4 | 4 | 4 | 4 |
+| the table, with its caster | 20 | 25 | 25 | 25 |
+| the camera on the table, counted under the table | none of its own | 0 | 2 | 2 |
+| Sal | 12 | 9 | 10 | 10 |
+| Vince | 12 | 7 | 7 | 7 |
+| Donnie | 12 | 8 | 8 | 8 |
+| the hands | 6 | 5 | 5 | 5 |
+| the shop's scene | 10 | 13 | 16 | 13 |
+| the words | 2 | 2 | 2 | 2 |
+| the spare | 2 | | | |
+| the whole scene | | 93 | 99 | 96 |
+| the page's count (the quad in) | 100 | 94 | 100 | 97 |
+| the lens's part | | none | 1, room 1 | 3, room 4 |
+| together | 100 | 94 | 101 | 100 |
+
+The sum of the held frame's rows at tick 1458: 20 + 4 + 25 + 2 + 10 + 7 + 8 + 5 + 16 + 2 = 99, the whole
+scene as the measure gives it; 1 more for the quad is the page's 100; 1 more for the lens's part is 101.
+
+**What is over its share on that frame** (MEASURED against the shares as written; NOT MET by name, no mend):
+
+- The shop's scene: 16 draws against 10 with the camera held, 13 against 10 with it on the table; with the
+  camera's 2 under the table laid to the shop, 18 and 15. On the frame before the snap 13 and 10.
+- The table with its caster: 25 against 20, the camera's 2 left out. The table is not the shop's; named to its
+  owner by the lead's word only.
+
+The men read 25 of their 36, the hands 5 of 6, the room and its smoke at their shares, the words at theirs.
+
+**The 6 draws the snap's frame adds** (MEASURED, the same on both nights, tick 1456 to 1458): the shop's scene
+3, the camera on the table 2, Sal 1. Which shapes the shop's 3 are is not read by name: UNKNOWN (the paper in
+the slot and the first print's field are in the eye's pass at 1458 by the hooks; the third is not named).
+
+**The shop's scene at tick 1458, held, by the hooks** (MEASURED, a hook on each shape's draw in the eye's pass;
+84 hooks fired in all): the house's card 1; the first print's field 1; the paper in the slot 1; the held camera
+1; the dart 3; the things' shadow shape 1; the things that lie still 1; the flare's pieces 1; the flare's glare
+1. That is 11. The measure gives 16, so 5 more by SUM, taken to be the lamp's shadow pass; not read by hook.
+The things' shadow shape fires its hook in the eye's pass, and by its own file (src/shop/roughthing.ts, the
+"range" way) draws nothing there: STATED, so the 84 may be 83 draws. UNKNOWN which.
+
+**The darts** (MEASURED, heavy32a.log and heavy33a.log): three darts thrown are three draws in the eye's pass
+at ticks 1450, 1458 and 1480 (132 triangles each) and none at tick 1420. They are bought on tick 760 by this
+night's made-up order (STATED from the script: a buy every 180 ticks from tick 40, the darts the fifth). Why a thrown dart is a draw of its own, and not one of the things that lie still, is not read:
+UNKNOWN. By SUM they are 3 draws more in the shadow pass.
+
+**What follows, in words** (STATED, no forecast of a build):
+
+- With the camera held, the frame of tick 1458 is at 100 on the flat page before the lens draws anything, and
+  at 99 where no quad is drawn. The room the drawer finds is 1. A lens's part that drew 2 fewer has nothing to
+  give there: the part is 1 draw. Only fewer draws on the eye's side could bring that frame under the bar.
+- With the camera on the table the same frame is 97 and the part 3: together 100, at the bar, not over.
+- The shop's own share is the nearest thing in the shop's hands: 6 over on the held frame. Of the 16, the
+  darts are 3 in the eye's pass and 3 by sum in the shadow's.
+
+NOT MET or UNKNOWN from this section, by name: the shop's share of 10 at ticks 1456 and 1458 on this night
+(13 and 16 held; 13 on the table at tick 1458, and 10, at the share, on the frame before); the table's share of 20 (25, the table's); which shapes the snap's 3
+are; why the darts are apart; the shadow pass's 5 a sum; all of it on a made-up pose or a made-up order of
+buys, no player's night read; no headset number.
