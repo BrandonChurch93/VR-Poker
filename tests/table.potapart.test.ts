@@ -27,8 +27,9 @@ import { drawnOnMove } from "../src/scenes/table/onmove";
 
 const clock = clockNumbers();
 const MEN: ManName[] = ["Sal", "Vince", "Donnie"];
-/** The night's length read, in ticks. */
-const TICKS = 70_000;
+/** The night is read to its end (the lead's B5505 (5), Dec 9, 2026: before, the row stopped at 70,000 ticks and
+ * read 13 of seed 1987's 23 pots, the second table's count); no night of these seeds is as long as this, ticks. */
+const TICKS = 400_000;
 /** The stamp's own wait for the man's action, ticks (index.ts: tickHz / puppetStepHz). */
 const WAIT = clock.tickHz / clock.puppetStepHz;
 /** Off its place: further than this from where it lay, metres. */
@@ -62,7 +63,7 @@ interface Push {
 
 describe("a pot that goes by no hand is drawn leaving piece by piece, as the world sends it (B5402, 3)", () => {
   for (const seed of [2, 1987]) {
-    it(`night.first, seed ${seed}, ${TICKS} ticks, a giver with no steps at the three seats: every pot of 2 pieces or more: (1) each piece's first drawn tick off its place is the world's own or up to ${WAIT} ticks after it; (2) no more than 2 pieces leave on one drawn tick; (3) none before a piece the world sends before it; (4) and (5) no drawn step over ${(STEPS.goFirstStepM * 1000).toFixed(0)} mm, the way's end among them`, () => {
+    it(`night.first, seed ${seed}, the whole night, a giver with no steps at the three seats: every pot of 2 pieces or more: (1) each piece's first drawn tick off its place is the world's own or up to ${WAIT} ticks after it; (2) no more than 2 pieces leave on one drawn tick; (3) none before a piece the world sends before it; (4) and (5) no drawn step over ${(STEPS.goFirstStepM * 1000).toFixed(0)} mm, the way's end among them`, () => {
       for (const man of MEN) takeAway.push(registerHandSteps(man, () => null));
       const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
       const world = n.engine.world;
@@ -137,10 +138,11 @@ describe("a pot that goes by no hand is drawn leaving piece by piece, as the wor
         }
       }
       console.log(
-        `POTAPART seed ${seed}: pots of 2 pieces or more, read to their end: ${whole.length}, pieces ${whole.reduce((s, p) => s + p.pieces.size, 0)}; ` +
+        `POTAPART seed ${seed}: the night's last tick ${world.tick}, over ${String(world.game.over)}; pots of any size read to their end: ${read.length}, still open at the night's end: ${open.size}; pots of 2 pieces or more, read to their end: ${whole.length}, pieces ${whole.reduce((s, p) => s + p.pieces.size, 0)}; ` +
           `pieces drawn off their place before the world's own tick or more than ${WAIT} ticks after it: ${late.length}; the most pieces off their place on one drawn tick: ${most}; ` +
           `pairs out of the world's order: ${order.length}; the largest drawn step ${(largest * 1000).toFixed(2)} mm, steps over ${(STEPS.goFirstStepM * 1000).toFixed(0)} mm: ${steps.length}`,
       );
+      expect(world.game.over, "the night was played to its end").toBe(true);
       expect(whole.length, "a pot was read").toBeGreaterThan(0);
       expect(late, "(1) each piece's first drawn tick off its place against the world's own").toEqual([]);
       expect(atOnce, "(2) no more than 2 pieces leave on one drawn tick").toEqual([]);
