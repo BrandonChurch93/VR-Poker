@@ -21,7 +21,7 @@ it could have failed only where a real byte fell outside two neighbours. It show
 - With VT97f's byte each row's float green is narrowed (a span's middle width 0.83 of a step, least 0.02, greatest 0.98). Because the float is in no
   file, at most shares a row is ONE OF TWO bytes: 39 to 47 rows of 122 above x 0.96, none at x 0.96 (the fit made says it), 78 to 98 rows below.
 - By the lay (close, the widest speech; a lay, not a still): 63 of the 122 rows carry all the tongue's cells; 59 rows have no cell. The cells'
-  weight lies on eight rings: green 8 (0.188), 32 (0.183), 26 (0.173), 43 (0.164), 34 (0.139), 35 (0.058), 2 (0.058 and 0.025). Every row that
+  weight lies, 0.987 of it, on eight rings: green 8 (0.188), 32 (0.183), 26 (0.173), 43 (0.164), 34 (0.139), 35 (0.058), 2 (0.058 and 0.025). Every row that
   has a cell reads red over green 1.88 to 2.50 by its stored bytes; the 10 rows under 1.55 and the 10 over 2.60 have no cell.
 - The rings of green 8 and green 2 (0.271 of the weight) did NOT step at x 0.96; one step there is an eighth and a half of the row's green.
   They step for certain only at x 0.88 and under (ring 8: 8 to 7) and are one of two from x 0.955 down (ring 2: 2 or 1 at every share to 0.80).
@@ -60,3 +60,9 @@ What the tongue's film row (line 1's middle of red over green, floor 1.637) read
 MEASURED, the rows that carry cells read 1.88 to 2.50 stored where the lit row reads 1.6364; and at x 0.96 the weighted stored green fell x 0.9630
 where the still's mean lit green fell x 0.9865 (base tree) and x 0.9850 (the light's) (RESULT_VT97f.md). No share is forecast to meet the floor;
 none is proposed. If the lead's "what the row then reads" meant the lit row, this read's answer to that part is UNKNOWN.
+
+SEEN (stills/mouth1/b5617_rows122.png; `pic122.py`; px x 568..737, y 490..598, four cells x 2 nearest; cells 2 to 4 are the lay, a triangle laid flat
+at its three rows' mean, not a draw): the stored green is darkest in a band at the tongue's back (the top of the cell), lightest in a band across the
+middle, grey at the front; the real step of x 0.96 is none (grey) on the back band, one step (yellow) on a band under it, and a mix of one and two
+(orange and red triangles) on the front half; at x 0.90 the front and middle are green (step for certain) and the back band is orange (one of two).
+On the still beside it the back band's place is dark and I cannot tell it from the hollow by eye. I did not check the lay's edge against the still.
