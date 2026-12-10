@@ -34,3 +34,39 @@ MEASURED (e): a pile of 20 stacks, top 860.0 mm; the card's height on ticks 1 to
 DEALDRAWN seed 3, ticks 1 to 5300, the three men built, rough: card-ticks riding or going on a man's move 2286; with a point in a standing thing's body 0; things gone through 0
  Test Files  2 passed (2)
       Tests  9 passed (9)
+
+== 61985a33: the group (npx vitest run --project unit --project nights tests/table.), read alone ==
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |unit| tests/table.keysend.test.ts > the staked keys after the hand (B5466, B5470) > WON, night.first, seed 5, the world alone: (K2) the keys are on a way by the tick after keys_won and at rest no more than 42 ticks after that; (K1) at their home, owner You, the same row as on the tick before keys_staked, to the night's e
+AssertionError: (K2) on a way no later than the tick after keys_won is shown: expected -1 to be greater than 0
+ FAIL  |unit| tests/table.keysend.test.ts > the staked keys after the hand (B5466, B5470) > WON with the keys in the player's hand, night.first, seed 5: (K9) taken up from the middle 100 ticks after the stake and held, on keys_won they are sent nowhere and are his
+AssertionError: (K9) they are his: expected null to be 'You' // Object.is equality
+ FAIL  |unit| tests/table.keysend.test.ts > the staked keys after the hand (B5466, B5470) > LOST, night.first, seed 3, a giver for the dealer made from the puppet's own marks and right hand: (K4) the keys are off the middle no later than the grab mark's tick of his "take the keys" and at rest no later than its last tick; (K3) on
+AssertionError: (K4) the keys leave the middle: expected -1 to be greater than 0
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the 
+AssertionError: 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.06756079615767711 to be less than or equal to 0.05
+ Test Files  2 failed | 85 passed (87)
+      Tests  4 failed | 1068 passed | 1 expected fail (1073)
+real	13m1.235s
+
+== 0674f2d5 (before the builds): tests/table.throwman.test.ts alone ==
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.06756079615767711 to be less than or equal to 0.05
+ Test Files  1 failed (1)
+      Tests  1 failed | 35 passed | 1 expected fail (37)
+
+== 61985a33: the world's lines of two whole nights (D5); before the builds f1ee29c7... (seed 3) and c6c82488... (seed 2) ==
+WORLDLINES seed 3: ticks 102170, lines 4784 (EV 2791, END 1993), sha256 f1ee29c77f457e8f8ef16c8b20d2af658c4b7384042636a396922750be26cad7, /tmp/words/world.after.61985a33.seed3.txt
+WORLDLINES seed 2: ticks 71632, lines 3232 (EV 1944, END 1288), sha256 c6c824881fe33b0f92a175afd8b27a02f8c520ac75fe2a5386c53471b41c11c3, /tmp/words/world.after.61985a33.seed2.txt
+real	9m29.143s
+
+== 61985a33 against 0674f2d5, seed 3 to tick 12,000 (D3, D4, D6) ==
+CMP lines before 11931, after 11931; the same card-ticks True; parts the same on every one True
+SUM ways of a card going 106: drawn as before on every tick (0.01 mm) 77, drawn otherwise 29; along the table the largest difference 0.0000 mm, of the turn 0.0000 degrees; the tick after the last going tick the same part, place (0.01 mm) and turn (0.01 degrees) on 40 of 106
+SUM the largest step of a going card, from the tick before its way to the tick after: before 49.94 mm, after 49.94 mm (card.2 tick 10037); cards not going (stands, rides, landed): largest difference of place 0.0000 mm
+ways 106: no line the tick after on either tree 66, the same 40, differing 0; the ways drawn otherwise: 29, all Sal's deal
+lines of the deal in the dump: the same bytes on 5ff6e275 and 61985a33; lines not of the deal: the same bytes on 0674f2d5 and 61985a33
+
+== 61985a33: the cost of one drawing (zz_dealms), two reads alone; Headset: UNKNOWN ==
+read 1: ticks 4000-4300 middle 2.415 ms, most 9.983 ms; ticks 4325-4415 middle 2.048 ms, most 6.081 ms
+read 2: ticks 4000-4300 middle 2.314 ms, most 15.860 ms; ticks 4325-4415 middle 1.805 ms, most 5.580 ms
