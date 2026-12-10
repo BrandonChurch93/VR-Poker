@@ -5879,3 +5879,32 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - PR97's third step (`--project nights tests/scene. tests/men.`, 13 files one at a time, on bfa3d3fa) running since 3:42:44 AM; 4 files ended by the log at 4:01 AM, each passed: tests/scene.sal.b707-sip-look 16 rows 421.5 s, tests/scene.sal.draw-cost 5 rows 263.8 s, tests/men.headturn 2 rows 203.3 s, tests/men.cuts 5 rows 169.7 s (MEASURED). The chain is alive (pid 26565). Nothing laid.
 - Third reader (STATED), 3:42 AM: 16 of 83 files, 9 failed rows, all named; off the list none; tests/page.b4797-uploads 2 of 2 (the film row red by turns read green), tests/shop.flarewall.browser 10 of 10, tests/engine.headset 8 of 8, tests/join.shaderconsole 5 of 5, tests/page.b4045-reloadparts 4 of 4.
 - Clock reads: 3:47:42, 3:52:12, 3:56:41, 4:01:11 AM.
+
+### 4:13 AM MT, Dec 10: PR97 and PR98 ended; the unit and night files read in parts on bfa3d3fa
+- MEASURED on bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 (PR97, third step), `--project nights tests/scene. tests/men.`: 13 files one at a time, 76 rows, 76 passed, 0 failed, 0 skipped, 1,570.43 s (tests/scene.sal.b707-sip-look 16 rows 421.5 s the longest).
+- MEASURED (PR98, `n27_prio.keep98`), `--project unit pipeline/format/lib.test.mjs pipeline/heads/donnie/tripo/rough_mouth_on_the_join.test.mjs`: 2 files, 11 rows, 11 passed, 1.95 s. (`git ls-tree -r --name-only bfa3d3fa -- pipeline | grep -c '\.test\.mjs$'` gives 2; `-- tests | grep -c '\.test\.ts$'` gives 839 = 726 unit + 30 nights + 83 browser.)
+- THE SUM of my 12 commands on bfa3d3fa (each command's vitest json under /tmp/n20_B_l_t7*_top_*.json; the faces' group from the read before the push of Z129):
+
+| command (project unit unless said) | files | rows | passed | failed | expected | skipped |
+|---|---|---|---|---|---|---|
+| tests/faces. | 63 | 283 | 261 | 11 | 11 | 0 |
+| tests/table. | 85 | 1,047 | 1,044 | 2 | 1 | 0 |
+| tests/shop. | 75 | 958 | 950 | 0 | 8 | 0 |
+| tests/hands. | 78 | 462 | 461 | 0 | 1 | 0 |
+| tests/world. tests/ui. tests/room. | 69 | 289 | 288 | 1 | 0 | 0 |
+| tests/sound. tests/livesound. | 93 | 1,327 | 1,327 | 0 | 0 | 0 |
+| tests/page. tests/talk tests/tools. tests/engine. | 62 | 630 | 629 | 1 | 0 | 0 |
+| the small rest (17 words) | 55 | 393 | 362 | 4 | 1 | 26 |
+| tests/scene. by name | 90 | 479 | 461 | 8 | 9 | 1 |
+| tests/men. by name | 73 | 589 | 562 | 2 | 25 | 0 |
+| nights tests/scene. tests/men. | 13 | 76 | 76 | 0 | 0 | 0 |
+| the two pipeline/ files | 2 | 11 | 11 | 0 | 0 | 0 |
+| SUM | 758 | 6,544 | 6,432 | 29 | 56 | 27 |
+
+- 758 = 728 unit files (726 under tests/, 2 under pipeline/) + 30 night files. 17 of the 30 night files ran side by side inside unit commands (drawn in by the command's word); 13 ran one at a time in nights; tests/ui.placer-budget also alone in nights (2 of 2).
+- The 29 failed: 27 on the list of 36 by name (Vince's head 11; Sal's head 5: lip-rim 1, rough-lid 2, b4038 2; the first mouth 2: pipeline.mouth.bytes; the second mouth 1: scene.donnie.mouth-inside; the men 2: Vince's pace rows; the table 2: fansteps, loosesteps; tests/scene.sal.idle-sipcut row 1 in four parts). The list's other 9 are browser rows (Sal's head 4, the first mouth 1, the light 3, the page 1). The 2 not on the list: tests/ui.placer-budget seed 1987 side by side (passed alone; B5761: recorded, not struck, not on the list); tests/tools.media line 814 (not readable on my machine for disk; B5586 (2)).
+- NOT READ, 27 skipped rows, UNKNOWN: tests/blender.sal 14, tests/look.clay 2, tests/look.lip 4, tests/look.rides 1, tests/look.winding 4, tests/pipeline-faces 1, tests/scene.vince.loading 1.
+- This is a read in parts on my machine, not one whole (B2119). The back reader's unit whole in one run on bfa3d3fa (begun 3:36:00 AM, STATED) ends near 5:05 AM; at 4:05 AM he had 11 files with red rows (28 rows), all on the list, tools.media among them as not readable there. The third reader's browser whole on bfa3d3fa: 24 of 83 files at 4:10 AM, 9 failed rows all named, off the list none (STATED).
+- MEASURED by ls-remote at 4:10 AM: agent/whole-game-upper 1713e7ab4d53fb29803702c0f482b4a38b4666b4; agent/whole-game-upper-unread-2 bfa3d3fa81434d2aed95b7bc658c187efdcc04c9; main 4870e697d63d6de3f096ac152c0fb2d1f523c5e1 (ONE gh api call on that commit: files kit/CLOCK.json and kit/PROGRESS.md only, "kit: Status 383 (stamp 3:15 AM MT, Dec 10)", parent 681a897e; the lead's, not mine; not fetched).
+- Mail (1743) to the lead at 4:11 AM. My machine idle from 4:11:34 AM; nothing laid; the tip stays 1713e7ab until the lead's word (B5692 (2)).
+- Clock reads: 4:05:54, 4:10:23, 4:10:48, 4:11:36, 4:11:42 AM.
