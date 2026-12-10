@@ -1,0 +1,38 @@
+card.39 ON THE DEAL'S FIRST TICK: WHY IT STEPS FURTHER THAN THE HOLD (the lead's B5702, one read, no mend). Written 2026-12-10 00:06 MT.
+On the merge 19c93e1203d5b21fd9ea2b83de9c4e0044b2939c with one probe file laid (probes/zz.card39h.test.ts.txt: the probe of card39.print.txt with Sal's left
+hold's own turn, each card's place in that hold's own frame, and every card of Sal's written beside it; ticks 31040 to 31079 of seed 2, rough). A count on the commit
+plus one probe file, not a proof. tsc 0; the probe's one row ends at tick 31080 and so fails on "the night was played to its end", as meant; 97 s.
+
+tick | Sal | the L hold: its step, its turn | each of his five cards: step in the room, move in the L hold's own frame (mm)
+31048 | Sal idle.0@30708 (+340) | hold 10.7 mm, 1.49 degrees | card.5 fan.0 man 10.6 / 0.9 ; card.10 fan.3 man 10.7 / 0.5 ; card.38 fan.2 man 10.6 / 0.3 ; card.39 fan.4 man 10.6 / 0.8 ; card.40 fan.1 man 10.6 / 0.5
+31049 | Sal idle.0@30708 (+341) | hold 0.0 mm, 0.09 degrees | card.5 fan.0 man 0.0 / 0.0 ; card.10 fan.3 man 0.0 / 0.0 ; card.38 fan.2 man 0.0 / 0.0 ; card.39 fan.4 man 0.0 / 0.0 ; card.40 fan.1 man 0.0 / 0.0
+31050 | Sal idle.0@30708 (+342) | hold 0.0 mm, 0.09 degrees | card.5 fan.0 man 0.0 / 0.0 ; card.10 fan.3 man 0.0 / 0.0 ; card.38 fan.2 man 0.0 / 0.0 ; card.39 fan.4 man 0.0 / 0.0 ; card.40 fan.1 man 0.0 / 0.0
+31051 | Sal idle.0@30708 (+343) | hold 0.0 mm, 0.09 degrees | card.5 fan.0 man 0.0 / 0.0 ; card.10 fan.3 man 0.0 / 0.0 ; card.38 fan.2 man 0.0 / 0.0 ; card.39 fan.4 man 0.0 / 0.0 ; card.40 fan.1 man 0.0 / 0.0
+31052 | Sal idle.0@30708 (+344) | hold 13.2 mm, 1.82 degrees | card.5 fan.0 man 13.3 / 0.9 ; card.10 fan.3 man 13.2 / 0.5 ; card.38 fan.2 man 13.2 / 0.5 ; card.39 fan.4 man 13.3 / 0.9 ; card.40 fan.1 man 13.2 / 0.7
+31053 | Sal idle.0@30708 (+345) | hold 0.0 mm, 0.07 degrees | card.5 fan.0 man 0.0 / 0.0 ; card.10 fan.3 man 0.0 / 0.0 ; card.38 fan.2 man 0.0 / 0.0 ; card.39 fan.4 man 0.0 / 0.0 ; card.40 fan.1 man 0.0 / 0.0
+31054 | Sal idle.0@30708 (+346) | hold 0.0 mm, 0.07 degrees | card.5 fan.0 man 0.0 / 0.0 ; card.10 fan.3 man 0.0 / 0.0 ; card.38 fan.2 man 0.0 / 0.0 ; card.39 fan.4 man 0.0 / 0.0 ; card.40 fan.1 man 0.0 / 0.0
+31055 | Sal idle.0@30708 (+347) | hold 0.0 mm, 0.07 degrees | card.5 fan.0 man 0.0 / 0.0 ; card.10 fan.3 man 0.0 / 0.0 ; card.38 fan.2 man 0.0 / 0.0 ; card.39 fan.4 man 0.0 / 0.0 ; card.40 fan.1 man 0.0 / 0.0
+31056 | Sal deal the draw.0@31056 (+0) | hold 26.5 mm, 4.13 degrees | card.5 fan.0 man 59.0 / 34.0 ; card.10 fan.3 man 60.2 / 35.4 ; card.38 fan.2 man 59.8 / 34.9 ; card.39 fan.4 man 60.5 / 35.9 ; card.40 fan.1 man 59.4 / 34.5
+31057 | Sal deal the draw.0@31056 (+1) | hold 0.0 mm, 0.00 degrees | card.5 row.0 table 11.8 / 11.7 ; card.10 row.3 table 12.1 / 12.2 ; card.38 row.2 table 12.0 / 12.0 ; card.39 row.4 table 12.2 / 12.2 ; card.40 row.1 table 12.0 / 11.9
+31058 | Sal deal the draw.0@31056 (+2) | hold 0.0 mm, 0.00 degrees | card.5 row.0 air 47.0 / 47.0 ; card.10 row.3 air 48.3 / 48.3 ; card.38 row.2 air 48.0 / 48.0 ; card.39 row.4 air 48.7 / 48.7 ; card.40 row.1 air 47.6 / 47.6
+31059 | Sal deal the draw.0@31056 (+3) | hold 0.0 mm, 0.00 degrees | card.5 row.0 air 47.0 / 47.1 ; card.10 row.3 air 48.4 / 48.4 ; card.38 row.2 air 48.0 / 48.0 ; card.39 row.4 air 48.7 / 48.7 ; card.40 row.1 air 47.6 / 47.6
+31060 | Sal deal the draw.0@31056 (+4) | hold 33.1 mm, 8.78 degrees | card.5 row.0 air 22.1 / 15.6 ; card.10 row.3 air 22.1 / 16.0 ; card.38 row.2 air 22.1 / 15.8 ; card.39 row.4 air 22.1 / 16.1 ; card.40 row.1 air 22.1 / 15.8
+31061 | Sal deal the draw.0@31056 (+5) | hold 0.0 mm, 0.00 degrees | card.5 row.0 air 44.7 / 44.7 ; card.10 row.3 air 45.9 / 45.9 ; card.38 row.2 air 45.5 / 45.6 ; card.39 row.4 air 46.2 / 46.2 ; card.40 row.1 air 45.2 / 45.2
+31062 | Sal deal the draw.0@31056 (+6) | hold 0.0 mm, 0.00 degrees | card.5 row.0 air 44.6 / 44.7 ; card.10 row.3 air 45.9 / 45.9 ; card.38 row.2 air 45.6 / 45.5 ; card.39 row.4 air 46.1 / 46.2 ; card.40 row.1 air 45.2 / 45.2
+31063 | Sal deal the draw.0@31056 (+7) | hold 0.0 mm, 0.00 degrees | card.5 row.0 air 44.6 / 44.5 ; card.10 row.3 air 45.9 / 45.8 ; card.38 row.2 air 45.6 / 45.6 ; card.39 row.4 air 46.2 / 46.2 ; card.40 row.1 air 45.2 / 45.1
+31064 | Sal deal the draw.0@31056 (+8) | hold 78.4 mm, 10.74 degrees | card.5 row.0 air 26.1 / 54.4 ; card.10 row.3 air 26.2 / 53.7 ; card.38 row.2 air 26.1 / 53.9 ; card.39 row.4 air 26.1 / 53.6 ; card.40 row.1 air 26.1 / 54.1
+
+READ, MEASURED:
+ 1. card.39 is one of the five cards of Sal's own fan (card.5, card.40, card.38, card.10, card.39, slots 0 to 4), marked "fan" and in his hand up to and on tick 31056.
+ 2. Before the deal the five go with the left hold as one piece: on the hold's steps of ticks 31048 and 31052 (10.7 and 13.2 mm, 1.49 and 1.82 degrees) each card
+    steps 10.6 to 13.3 mm in the room and 0.3 to 0.9 mm in the hold's own frame.
+ 3. On tick 31056, the first of "deal the draw.0", the hold steps 26.5 mm and turns 4.13 degrees, and each of the five moves 34.0 to 35.9 mm IN THE HOLD'S OWN FRAME
+    on the same tick, still marked "fan" and in his hand. The two together are the cards' steps in the room: 59.0, 59.4, 59.8, 60.2, 60.5 mm. Two are over 60 mm
+    (card.10 60.2, card.39 60.5): the row's count of 2.
+ 4. On tick 31057 the five are marked "row" and on the table and step 11.8 to 12.2 mm with the hold still; from tick 31058 they are in the air at 47.0 to 48.7 mm a tick.
+ 5. So the card goes further than the hold because the whole fan leaves the hold's frame by 34.0 to 35.9 mm on the very tick the hold itself takes its largest
+    step of these ticks; it is not the hold's turn alone (4.13 degrees on an arm of 80.8 to 88.4 mm is some 6 mm).
+ 6. On the first parent 6a1c325a the same tick of the deal (30968) has the hold at 12.2 mm and the card at 47.9 mm (card39.print.txt): the hold's step is smaller
+    there, Sal coming from "puff his cigar.2" and not from "idle.0". The fan's move in the hold's frame was not read on the parent.
+NOT READ, and no cause named in the code: which line moves the fan in the hold's frame on the deal's first tick while the cards are still marked in his hand; whether
+ it is the table's drawing or Sal's. No mend is named; the files are not mine.
