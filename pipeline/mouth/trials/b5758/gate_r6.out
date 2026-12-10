@@ -1,0 +1,38 @@
+gate_r6.py (b5758/BARS_r6.md (U0)): the carried rough ad91a0d7 read; the 10 rows moved in memory only; no file written
+   the 10 rows: [6092, 6096, 6097, 6100, 6101, 6052, 6053, 6056, 6057, 6061]; part numbers [4] (gums 4); rest places mm: [+35.35, -122.26, +19.31]; [+38.26, -121.84, -14.89]; [+19.71, -122.26, -14.89]; [+37.82, -121.84, -24.26]; [+19.39, -122.26, -21.77]; [-39.82, -121.84, -24.26]; [-21.39, -122.26, -21.77]; [-40.26, -121.84, -14.89]; [-21.71, -122.26, -14.89]; [-21.33, -122.68, +11.37]
+   their stored normals: [+0.138, +0.508, +0.850]; [+0.259, +0.502, +0.825]; [-0.126, +0.545, +0.829]; [+0.376, +0.625, +0.684]; [-0.247, +0.725, +0.643]; [-0.085, +0.663, +0.744]; [+0.566, +0.634, +0.527]; [-0.140, +0.540, +0.830]; [+0.200, +0.529, +0.825]; [+0.152, +0.540, +0.828]
+   beside: other rows at the same rest place as a moved row (within 0.0001 mm), row by row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; triangles that hold a moved row: 32, by the part of their first row: {4: 32}; POSITION is componentType 5126, least [-0.1370219886302948, -0.19518035650253296, -0.24284727871418], greatest [0.13703212141990662, 0.18318109214305878, 0.09461408108472824]
+   THE BASE as it stands, the widest speech, close: px apart from the row 151 (3340 px with a cell of the lower teeth in 3 groups); patch 1's side 93, patch 2's side 58; where: 58 px at x 572..581, y 543..554; 93 px at x 722..737, y 544..552
+       the lower-teeth triangles of those px: [9873, 9874, 9987, 9988, 9989]
+   THE BASE, bar 4, the widest speech: THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE BASE, bar 4, the widest speech: PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE BASE, bar 4, the widest speech: at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+       so the base's four counts, the widest speech: THROUGH 0, PAST BACK 0, at the seat's size 0 and 0
+   THE BASE as it stands, the laugh's peak, close: px apart from the row 25 (1763 px with a cell of the lower teeth in 2 groups); patch 1's side 25, patch 2's side 0; where: 25 px at x 662..670, y 451..455
+       the lower-teeth triangles of those px: [9874]
+   THE BASE, bar 4, the laugh's peak: THROUGH: 7.2 px in area on 16 px of the still (5 px half or more), in 1 lumps; by part: lining 7.2
+   THE BASE, bar 4, the laugh's peak: PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE BASE, bar 4, the laugh's peak: at the seat's own size (70 degrees), the control's box: THROUGH 0.20 px in area on 3 px (0 half or more; the greatest share 8 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+       so the base's four counts, the laugh's peak: THROUGH 16, PAST BACK 0, at the seat's size 3 and 0
+==== the ladder, 0.5 mm along each row's own normal (all 10 rows), the widest speech close: px apart from the row 101: patch 1's side 46, patch 2's side 55; where: 55 px at x 572..581, y 543..552; 46 px at x 723..737, y 545..548
+==== the ladder, 1.0 mm along each row's own normal (all 10 rows), the widest speech close: px apart from the row 44: patch 1's side 0, patch 2's side 44; where: 44 px at x 572..580, y 544..551
+==== the ladder, 1.5 mm along each row's own normal (all 10 rows), the widest speech close: px apart from the row 15: patch 1's side 0, patch 2's side 15; where: 15 px at x 573..577, y 544..548
+==== the ladder, 2.0 mm along each row's own normal (all 10 rows), the widest speech close: px apart from the row 0: patch 1's side 0, patch 2's side 0; where: none
+==== the ladder, 2.5 mm along each row's own normal (all 10 rows), the widest speech close: px apart from the row 0: patch 1's side 0, patch 2's side 0; where: none
+==== the ladder, 3.0 mm along each row's own normal (all 10 rows), the widest speech close: px apart from the row 0: patch 1's side 0, patch 2's side 0; where: none
+   each side's least amount of (0.5, 1.0, 1.5, 2.0, 2.5, 3.0): patch 1's side 1.0, patch 2's side 2.0
+==== the two amounts together: patch 1's five rows 1.0 mm, patch 2's five rows 2.0 mm
+   (a) the widest speech, close: px apart from the row 0 (the base 151; 0 asked): holds; where: none
+       beside: px with a cell whose nearest triangle changed 758, whose part changed 625, in 3 lumps: 438 px at x 569..604, y 537..572; 316 px at x 696..741, y 539..564; 4 px at x 711..714, y 572..573; cells by part, before -> after: lower teeth -> gums 1871; tongue -> gums 4821; lining -> gums 1088
+   (c) the widest speech: THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (c) the widest speech: PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (c) the widest speech: at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+       (c) the widest speech: the four counts [0, 0, 0, 0] against the base's [0, 0, 0, 0] (none greater asked): holds
+   (b) the laugh's peak, close: px apart from the row 25 (the base 25; no more than the base asked): holds; where: 25 px at x 662..670, y 451..455
+       beside: px with a cell whose nearest triangle changed 43, whose part changed 29, in 1 lumps: 43 px at x 653..662, y 452..458; cells by part, before -> after: tongue -> gums 34; lining -> gums 227
+   (c) the laugh's peak: THROUGH: 7.2 px in area on 16 px of the still (5 px half or more), in 1 lumps; by part: lining 7.2
+   (c) the laugh's peak: PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (c) the laugh's peak: at the seat's own size (70 degrees), the control's box: THROUGH 0.20 px in area on 3 px (0 half or more; the greatest share 8 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+       (c) the laugh's peak: the four counts [16, 0, 3, 0] against the base's [16, 0, 3, 0] (none greater asked): holds
+gate_r6.py: (U0) HOLDS: patch 1's side 1.0 mm, patch 2's side 2.0 mm
+exit 0
