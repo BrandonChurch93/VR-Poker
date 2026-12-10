@@ -1,0 +1,15 @@
+Mail 213, mouth_builder_second, clock read 8:56:44 PM MT Dec 9. Memory free 7151 MB, disk free 3151 MB. A read alone of logs I hold: no build, no draw.
+
+The red film rows on bcbbbe7cec31, worst first, shape or colour.
+Source said plainly: I hold no film page log of the fit's own film bytes (1b847a62) on bcbbbe7cec31. The numbers are MEASURED on /tmp/s104/page_cfn.film.log (5:32 PM; trial head cfn da25b58b: normals alone turned, no colour moved; 8 failed | 8 passed | 15 skipped). Row 15's 38 | 27 and row 1's parts are from /tmp/s103/page_film3.log (4:44 PM; film 1b847a62 on tree c44b7a7d, where row 7 passes under that tree's older words). Whether row 7 is red on 1b847a62 under bcbbbe7cec31's words: by my list yes; a log of it I do not hold: UNKNOWN until read (one film page read, about 600 s).
+
+- Row 15, hold pits 38 | 27 against 0 | 0: the hollow seen in the corners' boxes. Colour (cf1) not carried; shape is edgeBack.film, closed. Not open.
+- Row 13, corners: the dark at the picture's right 15 px of a mouth of 157 px (0.096 against 0.168 within 0.04) and the row 0.828 of the mouth against 0.735: the row as lit runs about 14 px too far into the right corner. SHAPE or the ends' shade: UNKNOWN which. Rough's same row passes (0.16; 0.747). Ends closed (B5393, B5198).
+- Rows 9, 5, 12, the ends (outer 8 in 100 0.712 | 0.805 against 0.39 | 0.64; end bands' height 0.756 | 0.805 against 0.61 | 0.76; taper 0.673 | 0.668 against 0.443 | 0.697, the left alone misses): SHAPE. Ends closed.
+- Row 7, upper teeth over the lip's top band 1.057 against 0.986 within 0.05 (teeth 170, lip's band 160.8): COLOUR or light, teeth against skin. teethTopShade and the knee closed. Not open.
+- Row 8, the lip's top band over its box 1.063 against 1.18: the lower lip's skin as lit, not the piece's. Not mine by my read.
+- Row 1, dark over the tooth tops 33 px in 15 columns against 0: all 33 skin by the parts print (paint alone 143.9, as lit 56.8): the lip's shade on skin. "You mend nothing there" (B4930).
+- So on film no red row is open to a trial of mine now. On rough rows 4, 9, 2 and 10 are (mail 212).
+
+Open with you: rr2 in words (mail 212 item 3). If you want the film page read on 1b847a62 under bcbbbe7cec31 to settle row 7, say so; I do not start a 600 s run for it on my own.
+Files: /tmp/r69/mail213.txt, to the tools branch with this push. Nothing attached.
