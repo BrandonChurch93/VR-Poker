@@ -523,6 +523,38 @@ describe("one shadow-only shape for the resting bought things (B719, 2; B803)", 
     expect(miscounted.slice(0, 6), `${miscounted.length} of 12003 triangles are not counted once`).toEqual([]);
   });
 
+  // The reader's second row, the other side (the lead's B5956 (2)): a triangle the pass under test draws twice where
+  // the room of own shapes draws it once reads "own 1, pass 2", which the rows word as "drawn more often". With a
+  // reader that counts an edge's cell twice the own room's one triangle at y = 1.02 m reads 2 and the pass's two
+  // read 2: a shadow thrown twice would read as thrown once, a false green. The pass's two triangles stand where the
+  // own room's does, or where a 32-bit shape holds those corners (Math.fround), as the joined shape holds them.
+  it("the reader of the shadow pass reads a triangle the pass draws twice, where the room of own shapes draws it once, as drawn twice against once, its middle on the edge of a cell or not (x, y and z from -2 m to 2 m by the mm, and y = 1.02 m by name)", () => {
+    const from = new THREE.Object3D();
+    const read = (axis: number, q: number, drawnAt: number): string => {
+      const at = [0.0104, 0.0104, 0.0104, 0.0137, 0.0111, 0.0137, 0.0111, 0.0137, 0.0111];
+      const twice = at.slice();
+      for (let c = 0; c < 3; c++) {
+        at[c * 3 + axis] = q;
+        twice[c * 3 + axis] = drawnAt;
+      }
+      const own = passOf([{ at, sides: 1, from }], 1);
+      const pass = passOf([{ at: twice, sides: 1, from }, { at: twice.slice(), sides: 1, from }], 2);
+      return `own ${timesDrawn(own, at)}, pass ${timesDrawn(pass, at)}`;
+    };
+    expect(read(1, 1.02, Math.fround(1.02)), "y = 1.02 m, the pass's corners as a 32-bit shape holds them").toBe("own 1, pass 2");
+    expect(read(1, 1.02, 1.02), "y = 1.02 m, the pass's corners where the own room's are").toBe("own 1, pass 2");
+    const wrong: string[] = [];
+    for (let k = -2000; k <= 2000; k++) {
+      for (let axis = 0; axis < 3; axis++) {
+        for (const drawnAt of [k / 1000, Math.fround(k / 1000)]) {
+          const r = read(axis, k / 1000, drawnAt);
+          if (r !== "own 1, pass 2") wrong.push(`${"xyz"[axis]} = ${k / 1000} m, drawn at ${drawnAt}: ${r}`);
+        }
+      }
+    }
+    expect(wrong.slice(0, 6), `${wrong.length} of 24006 reads are not "own 1, pass 2"`).toEqual([]);
+  });
+
   it("things put away leave the shape; with none left it is not drawn", () => {
     const { stage, drawer, world } = built("shape");
     const shape = shapeOf(stage) as THREE.Mesh;
