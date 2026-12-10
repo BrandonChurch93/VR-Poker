@@ -389,3 +389,20 @@ first.
 - By the page's own count no frame read is over 100 (99 at most). With the lens's part added, tick 2224 is
   over by the renderer's own count, 102, whichever way the page's one draw is taken.
 - Triangles: 199,455 at tick 2202 at the lens's end, under 200,000 by 545.
+
+## 10. The fifth program looked for on the test's own night (read by 6:09 AM MT, scratch 46008707, rough)
+
+MEASURED by /tmp/fg/lv/heavy26.mjs (the camera bought at tick 30, one snap at tick 600; exit 0 in 24 s) and
+heavy27.mjs (the same night with no snap; exit 0 in 22 s). Stills as the test draws them: tick 400, then the
+snap's frame (tick 602) twice, then ticks 604 and 606. The renderer's list read after every draw of the scene.
+
+- With the snap: 63 programs after the still of tick 400, 71 after the first draw of the snap's frame; the
+  second draw of the same frame made none, and no later frame made any. The lens's draws made none.
+- With no snap: 63, then 67 on the first draw of the frame of tick 602, none after.
+- The 4 that both nights make there are depth programs with no name, held by no shape's material: not the
+  snap's.
+- The 4 more of the night with the snap are the four of section 7: a depth program with no name, the slot's
+  paper's depth program, the table's "every print", the first field's.
+- So on this tree the snap's frame makes 4 programs more than a night with no snap, on its first draw. A
+  fifth is not found here, on either read. How the earlier count of 5 was made, and on which tree, I cannot
+  read from here: UNKNOWN.
