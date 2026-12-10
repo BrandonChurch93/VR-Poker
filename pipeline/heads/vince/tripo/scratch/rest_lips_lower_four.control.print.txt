@@ -1,0 +1,168 @@
+rest_lips_lower_four.control.print.txt -- the ONE control of the lead's B5819 (3), as worded in rest_lips_lower_four.control.words.txt
+(4159dbd8, pushed before the draw). Written by /root/vince_head_second, clock read 5:01:56 AM MT, Dec 10, 2026. Every number MEASURED.
+No build. Nothing placed. NO BAR.
+
+THE DRAW: draw A2, the placed film (blob ce2108cbbc380eef25c1ad16bf692e433231bf95), by rest_lips_skin_drawG.sh (903b418e), the same
+settings as draws A and B. 4:55:00 to 5:00:45 AM, 345 s, exit 0. Before: memory 7,182 MB, root 2,510 MB, /dev/shm 3,979 MB (empty).
+THE COUNT, draw A against draw A2 (rest_lips_skin_px.py, 903b418e; its words "draw B" stand for draw A2 here; the lines "R7a", "R7c"
+are the tool's own and are no bar of this control):
+    vince_film_close_laugh.png   draw A sha256 1e4a9ea189e92a4f.. | draw B 1e4a9ea189e92a4f..
+       px that differ at all: 0 in the still; INSIDE the slit's place 0 (greatest 0 levels; paler by over 3.0 Lum 0, darker 0); OUTSIDE 0
+       R7b (counted and named, no bar): outside the slit's place 0 px differ, none, greatest 0 levels; paler by over 3.0 Lum 0, darker by over 3.0 Lum 0; greatest paler +0.0, greatest darker +0.0
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_close_rest.png   draw A sha256 74a1716ef9dc761e.. | draw B 74a1716ef9dc761e..
+       px that differ at all: 0 in the still; INSIDE the slit's place 0 (greatest 0 levels; paler by over 3.0 Lum 0, darker 0); OUTSIDE 0
+       R7b (counted and named, no bar): outside the slit's place 0 px differ, none, greatest 0 levels; paler by over 3.0 Lum 0, darker by over 3.0 Lum 0; greatest paler +0.0, greatest darker +0.0
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_close_smile.png   draw A sha256 a32f0973eecf9fcf.. | draw B a32f0973eecf9fcf..
+       px that differ at all: 0 in the still; INSIDE the slit's place 0 (greatest 0 levels; paler by over 3.0 Lum 0, darker 0); OUTSIDE 0
+       R7b (counted and named, no bar): outside the slit's place 0 px differ, none, greatest 0 levels; paler by over 3.0 Lum 0, darker by over 3.0 Lum 0; greatest paler +0.0, greatest darker +0.0
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_close_speak_t14.png   draw A sha256 866ae8df131596f9.. | draw B 866ae8df131596f9..
+       px that differ at all: 0 in the still; INSIDE the slit's place 0 (greatest 0 levels; paler by over 3.0 Lum 0, darker 0); OUTSIDE 0
+       R7b (counted and named, no bar): outside the slit's place 0 px differ, none, greatest 0 levels; paler by over 3.0 Lum 0, darker by over 3.0 Lum 0; greatest paler +0.0, greatest darker +0.0
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_seat_laugh.png   draw A sha256 92e89d153893238f.. | draw B 92e89d153893238f..
+       px that differ at all: 0 in the still; INSIDE the slit's place 0 (greatest 0 levels; paler by over 3.0 Lum 0, darker 0); OUTSIDE 0
+       R7a (bar 0): outside the slit's place 0 px differ: MET
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_seat_rest.png   draw A sha256 c02ea7ec4138fa24.. | draw B c02ea7ec4138fa24..
+       px that differ at all: 0 in the still; INSIDE the slit's place 0 (greatest 0 levels; paler by over 3.0 Lum 0, darker 0); OUTSIDE 0
+       R7a (bar 0): outside the slit's place 0 px differ: MET
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_seat_smile.png   draw A sha256 68a8ef720380dda6.. | draw B 68a8ef720380dda6..
+       px that differ at all: 0 in the still; INSIDE the slit's place 0 (greatest 0 levels; paler by over 3.0 Lum 0, darker 0); OUTSIDE 0
+       R7a (bar 0): outside the slit's place 0 px differ: MET
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_seat_speak_t14.png   draw A sha256 3859dce6161a13b6.. | draw B 3859dce6161a13b6..
+       px that differ at all: 0 in the still; INSIDE the slit's place 0 (greatest 0 levels; paler by over 3.0 Lum 0, darker 0); OUTSIDE 0
+       R7a (bar 0): outside the slit's place 0 px differ: MET
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    R7a over the four seat stills: MET. R7c over the eight stills: MET.
+  The eight stills of draw A2 are byte for byte the eight of draw A (sha256 equal, each).
+  READ (the lead's words, B5819 (3)): 0 px differ between two draws of one file, inside and outside the slit's place, on the
+  eight stills; so the px inside the slit's place of Report 157 are the make's own. The floor is 0.
+
+BY FILES: IN FRONT OR BESIDE (rest_lips_lower_four_beside.py, 0d2d0cbe, pushed before its run; a naming by a FIT, the fit's greatest
+miss printed; facing read from the fit's turn; the page's smoothing not read), as run:
+    
+    vince_film_close_rest.png: the facing on this fit: of 360 px of the patch round the slit's place the nearest triangle faces the eye at 360
+    
+    vince_film_close_rest.png: the fit's greatest miss 0.006 px, 2.894 px a mm; px inside the slit's place over 10.0 Lum: 19; of them named in draw B to a triangle with no moved point: 11
+       px 586,474 (-15.6 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 36927 [5796, 5798, 5810] skin behind the lips, faces the eye | nearest facing the eye triangle 36927 [5796, 5798, 5810] skin behind the lips, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 5 of 25; the eight round it 85 of 200; least distance 0.4 px
+          made  : nearest triangle 36927 [5796, 5798, 5810] skin behind the lips, faces the eye | nearest facing the eye triangle 36927 [5796, 5798, 5810] skin behind the lips, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 8 of 25; the eight round it 91 of 200; least distance 0.2 px
+       px 580,475 (+22.5 Lum): BESIDE, in the eight px round it
+          placed: nearest triangle 36914 [5779, 5759, 5781] skin behind the lips, faces the eye | nearest facing the eye triangle 36914 [5779, 5759, 5781] skin behind the lips, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 27 of 200; least distance 1.2 px
+          made  : nearest triangle 36914 [5779, 5759, 5781] skin behind the lips, faces the eye | nearest facing the eye triangle 36914 [5779, 5759, 5781] skin behind the lips, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 57 of 200; least distance 0.8 px
+       px 581,475 (-28.6 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 36914 [5779, 5759, 5781] skin behind the lips, faces the eye | nearest facing the eye triangle 36914 [5779, 5759, 5781] skin behind the lips, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 48 of 200; least distance 0.8 px
+          made  : nearest triangle 36914 [5779, 5759, 5781] skin behind the lips, faces the eye | nearest facing the eye triangle 36914 [5779, 5759, 5781] skin behind the lips, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 1 of 25; the eight round it 76 of 200; least distance 0.6 px
+       px 582,475 (+22.2 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 36915 [5779, 5781, 5796] skin behind the lips, faces the eye | nearest facing the eye triangle 36915 [5779, 5781, 5796] skin behind the lips, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 72 of 200; least distance 0.6 px
+          made  : nearest triangle 36915 [5779, 5781, 5796] skin behind the lips, faces the eye | nearest facing the eye triangle 36915 [5779, 5781, 5796] skin behind the lips, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 7 of 25; the eight round it 89 of 200; least distance 0.3 px
+       px 575,476 (+20.6 Lum): BESIDE, in the eight px round it
+          placed: nearest triangle 37223 [6024, 5781, 5759] skin behind the lips, faces the eye | nearest facing the eye triangle 37223 [6024, 5781, 5759] skin behind the lips, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 0 of 200; least distance 2.5 px
+          made  : nearest triangle 37223 [6024, 5781, 5759] skin behind the lips, faces the eye | nearest facing the eye triangle 37223 [6024, 5781, 5759] skin behind the lips, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 12 of 200; least distance 0.6 px
+       px 577,476 (+16.3 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 37223 [6024, 5781, 5759] skin behind the lips, faces the eye | nearest facing the eye triangle 37223 [6024, 5781, 5759] skin behind the lips, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 6 of 200; least distance 0.7 px
+          made  : nearest triangle 37223 [6024, 5781, 5759] skin behind the lips, faces the eye | nearest facing the eye triangle 37223 [6024, 5781, 5759] skin behind the lips, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 4 of 25; the eight round it 23 of 200; least distance 0.4 px
+       px 578,476 (+58.7 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 37223 [6024, 5781, 5759] skin behind the lips, faces the eye | nearest facing the eye triangle 37223 [6024, 5781, 5759] skin behind the lips, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 13 of 200; least distance 0.6 px
+          made  : nearest triangle 37223 [6024, 5781, 5759] skin behind the lips, faces the eye | nearest facing the eye triangle 37223 [6024, 5781, 5759] skin behind the lips, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 8 of 25; the eight round it 31 of 200; least distance 0.2 px
+       px 579,476 (+60.0 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 36914 [5779, 5759, 5781] skin behind the lips, faces the eye | nearest facing the eye triangle 36914 [5779, 5759, 5781] skin behind the lips, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 2 of 25; the eight round it 27 of 200; least distance 0.4 px
+          made  : nearest triangle 36914 [5779, 5759, 5781] skin behind the lips, faces the eye | nearest facing the eye triangle 36914 [5779, 5759, 5781] skin behind the lips, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 12 of 25; the eight round it 46 of 200; least distance 0.2 px
+       px 576,477 (+23.4 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 36985 [27815, 5884, 6011] skin behind the lips, faces the eye | nearest facing the eye triangle 36985 [27815, 5884, 6011] skin behind the lips, faces the eye | a moved point's triangle in the stack: 37155 [5887, 6014, 6013] 1.52 mm BEHIND the nearest, faces away; among those facing the eye: none | own square 0 of 25; the eight round it 1 of 200; least distance 1.5 px
+          made  : nearest triangle 36985 [27815, 5884, 6011] skin behind the lips, faces the eye | nearest facing the eye triangle 36985 [27815, 5884, 6011] skin behind the lips, faces the eye | a moved point's triangle in the stack: 37166 [27816, 6015, 6014] 2.08 mm BEHIND the nearest, faces away; among those facing the eye: none | own square 5 of 25; the eight round it 14 of 200; least distance 0.4 px
+       px 577,477 (+29.6 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 36985 [27815, 5884, 6011] skin behind the lips, faces the eye | nearest facing the eye triangle 36985 [27815, 5884, 6011] skin behind the lips, faces the eye | a moved point's triangle in the stack: 37166 [27816, 6015, 6014] 1.94 mm BEHIND the nearest, faces away; among those facing the eye: none | own square 1 of 25; the eight round it 5 of 200; least distance 0.6 px
+          made  : nearest triangle 36985 [27815, 5884, 6011] skin behind the lips, faces the eye | nearest facing the eye triangle 36985 [27815, 5884, 6011] skin behind the lips, faces the eye | a moved point's triangle in the stack: 37166 [27816, 6015, 6014] 2.07 mm BEHIND the nearest, faces away; among those facing the eye: none | own square 5 of 25; the eight round it 22 of 200; least distance 0.4 px
+       px 578,477 (+26.2 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 36985 [27815, 5884, 6011] skin behind the lips, faces the eye | nearest facing the eye triangle 36985 [27815, 5884, 6011] skin behind the lips, faces the eye | a moved point's triangle in the stack: 37166 [27816, 6015, 6014] 1.90 mm BEHIND the nearest, faces away; among those facing the eye: none | own square 5 of 25; the eight round it 8 of 200; least distance 0.4 px
+          made  : nearest triangle 36985 [27815, 5884, 6011] skin behind the lips, faces the eye | nearest facing the eye triangle 36985 [27815, 5884, 6011] skin behind the lips, faces the eye | a moved point's triangle in the stack: 37165 [27816, 27761, 6015] 2.07 mm BEHIND the nearest, faces away; among those facing the eye: none | own square 5 of 25; the eight round it 34 of 200; least distance 0.4 px
+       tally of the 11 px: a moved point's triangle in front at the middle (facing read) 0; beside inside the px's own square 9; beside in the eight px round it 2; neither 0
+    
+    vince_film_close_smile.png: the facing on this fit: of 420 px of the patch round the slit's place the nearest triangle faces the eye at 420
+    
+    vince_film_close_smile.png: the fit's greatest miss 0.004 px, 2.851 px a mm; px inside the slit's place over 10.0 Lum: 15; of them named in draw B to a triangle with no moved point: 4
+       px 504,462 (-12.4 Lum): BESIDE, in the eight px round it
+          placed: nearest triangle 49619 [18151, 18150, 18147] teeth_upper, faces the eye | nearest facing the eye triangle 49619 [18151, 18150, 18147] teeth_upper, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 33 of 200; least distance 1.1 px
+          made  : nearest triangle 49619 [18151, 18150, 18147] teeth_upper, faces the eye | nearest facing the eye triangle 49619 [18151, 18150, 18147] teeth_upper, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 61 of 200; least distance 0.8 px
+       px 507,462 (-17.2 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 49619 [18151, 18150, 18147] teeth_upper, faces the eye | nearest facing the eye triangle 49619 [18151, 18150, 18147] teeth_upper, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 6 of 25; the eight round it 85 of 200; least distance 0.4 px
+          made  : nearest triangle 49619 [18151, 18150, 18147] teeth_upper, faces the eye | nearest facing the eye triangle 49619 [18151, 18150, 18147] teeth_upper, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 12 of 25; the eight round it 100 of 200; least distance 0.2 px
+       px 500,463 (-19.7 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 49619 [18151, 18150, 18147] teeth_upper, faces the eye | nearest facing the eye triangle 49619 [18151, 18150, 18147] teeth_upper, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 5 of 200; least distance 0.7 px
+          made  : nearest triangle 49619 [18151, 18150, 18147] teeth_upper, faces the eye | nearest facing the eye triangle 49619 [18151, 18150, 18147] teeth_upper, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 5 of 25; the eight round it 15 of 200; least distance 0.2 px
+       px 501,463 (-25.2 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 49619 [18151, 18150, 18147] teeth_upper, faces the eye | nearest facing the eye triangle 49619 [18151, 18150, 18147] teeth_upper, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 5 of 25; the eight round it 5 of 200; least distance 0.4 px
+          made  : nearest triangle 49619 [18151, 18150, 18147] teeth_upper, faces the eye | nearest facing the eye triangle 49619 [18151, 18150, 18147] teeth_upper, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 10 of 25; the eight round it 20 of 200; least distance 0.2 px
+       tally of the 4 px: a moved point's triangle in front at the middle (facing read) 0; beside inside the px's own square 3; beside in the eight px round it 1; neither 0
+    
+    vince_film_close_laugh.png: the facing on this fit: of 1288 px of the patch round the slit's place the nearest triangle faces the eye at 1288
+    
+    vince_film_close_laugh.png: the fit's greatest miss 0.022 px, 2.836 px a mm; px inside the slit's place over 10.0 Lum: 16; of them named in draw B to a triangle with no moved point: 15
+       px 504,545 (+11.1 Lum): BESIDE, in the eight px round it
+          placed: nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 0 of 200; least distance over 4 px
+          made  : nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 4 of 200; least distance 0.9 px
+       px 506,545 (+12.8 Lum): BESIDE, in the eight px round it
+          placed: nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 0 of 200; least distance over 4 px
+          made  : nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 10 of 200; least distance 0.7 px
+       px 507,545 (+12.1 Lum): BESIDE, in the eight px round it
+          placed: nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 0 of 200; least distance 3.3 px
+          made  : nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 14 of 200; least distance 0.6 px
+       px 508,545 (+26.4 Lum): BESIDE, in the eight px round it
+          placed: nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 0 of 200; least distance 2.3 px
+          made  : nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 23 of 200; least distance 0.6 px
+       px 509,545 (+25.7 Lum): BESIDE, in the eight px round it
+          placed: nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 2 of 200; least distance 1.4 px
+          made  : nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 28 of 200; least distance 0.6 px
+       px 510,545 (-15.5 Lum): BESIDE, in the eight px round it
+          placed: nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 7 of 200; least distance 0.8 px
+          made  : nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 34 of 200; least distance 0.6 px
+       px 513,545 (-31.0 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 0 of 25; the eight round it 32 of 200; least distance 0.6 px
+          made  : nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 7 of 25; the eight round it 45 of 200; least distance 0.3 px
+       px 514,545 (-42.5 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 4 of 25; the eight round it 35 of 200; least distance 0.4 px
+          made  : nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 10 of 25; the eight round it 47 of 200; least distance 0.2 px
+       px 515,545 (-33.9 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 5 of 25; the eight round it 43 of 200; least distance 0.4 px
+          made  : nearest triangle 45663 [16224, 16134, 16160] tongue, faces the eye | nearest facing the eye triangle 45663 [16224, 16134, 16160] tongue, faces the eye | a moved point's triangle in the stack: none; among those facing the eye: none | own square 10 of 25; the eight round it 55 of 200; least distance 0.2 px
+       px 505,546 (+10.8 Lum): BESIDE, in the eight px round it
+          placed: nearest triangle 16668 [5880, 5883, 6010] lip edge (behind and showing), faces the eye | nearest facing the eye triangle 16668 [5880, 5883, 6010] lip edge (behind and showing), faces the eye | a moved point's triangle in the stack: 37155 [5887, 6014, 6013] 0.93 mm BEHIND the nearest, faces away; among those facing the eye: none | own square 0 of 25; the eight round it 0 of 200; least distance over 4 px
+          made  : nearest triangle 16668 [5880, 5883, 6010] lip edge (behind and showing), faces the eye | nearest facing the eye triangle 16668 [5880, 5883, 6010] lip edge (behind and showing), faces the eye | a moved point's triangle in the stack: 37154 [5887, 27816, 6014] 1.06 mm BEHIND the nearest, faces away; among those facing the eye: none | own square 0 of 25; the eight round it 5 of 200; least distance 0.6 px
+       px 506,546 (+18.8 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 36985 [27815, 5884, 6011] skin behind the lips, faces the eye | nearest facing the eye triangle 36985 [27815, 5884, 6011] skin behind the lips, faces the eye | a moved point's triangle in the stack: 37155 [5887, 6014, 6013] 0.74 mm BEHIND the nearest, faces away; among those facing the eye: none | own square 0 of 25; the eight round it 0 of 200; least distance over 4 px
+          made  : nearest triangle 36985 [27815, 5884, 6011] skin behind the lips, faces the eye | nearest facing the eye triangle 36985 [27815, 5884, 6011] skin behind the lips, faces the eye | a moved point's triangle in the stack: 37154 [5887, 27816, 6014] 0.89 mm BEHIND the nearest, faces away; among those facing the eye: none | own square 1 of 25; the eight round it 9 of 200; least distance 0.6 px
+       px 511,546 (-14.2 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 36995 [5884, 27815, 27826] skin behind the lips, faces the eye | nearest facing the eye triangle 36995 [5884, 27815, 27826] skin behind the lips, faces the eye | a moved point's triangle in the stack: 37156 [27816, 5887, 27828] 0.69 mm BEHIND the nearest, faces away; among those facing the eye: none | own square 5 of 25; the eight round it 10 of 200; least distance 0.2 px
+          made  : nearest triangle 36995 [5884, 27815, 27826] skin behind the lips, faces the eye | nearest facing the eye triangle 36995 [5884, 27815, 27826] skin behind the lips, faces the eye | a moved point's triangle in the stack: 37156 [27816, 5887, 27828] 0.80 mm BEHIND the nearest, faces away; among those facing the eye: none | own square 10 of 25; the eight round it 29 of 200; least distance 0.2 px
+       px 512,546 (-34.2 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 36995 [5884, 27815, 27826] skin behind the lips, faces the eye | nearest facing the eye triangle 36995 [5884, 27815, 27826] skin behind the lips, faces the eye | a moved point's triangle in the stack: 37156 [27816, 5887, 27828] 0.76 mm BEHIND the nearest, faces away; among those facing the eye: none | own square 8 of 25; the eight round it 15 of 200; least distance 0.2 px
+          made  : nearest triangle 36995 [5884, 27815, 27826] skin behind the lips, faces the eye | nearest facing the eye triangle 36995 [5884, 27815, 27826] skin behind the lips, faces the eye | a moved point's triangle in the stack: 37156 [27816, 5887, 27828] 0.86 mm BEHIND the nearest, faces away; among those facing the eye: none | own square 10 of 25; the eight round it 36 of 200; least distance 0.2 px
+       px 513,546 (-11.8 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 36995 [5884, 27815, 27826] skin behind the lips, faces the eye | nearest facing the eye triangle 36995 [5884, 27815, 27826] skin behind the lips, faces the eye | a moved point's triangle in the stack: 37156 [27816, 5887, 27828] 0.82 mm BEHIND the nearest, faces away; among those facing the eye: none | own square 10 of 25; the eight round it 22 of 200; least distance 0.2 px
+          made  : nearest triangle 36995 [5884, 27815, 27826] skin behind the lips, faces the eye | nearest facing the eye triangle 36995 [5884, 27815, 27826] skin behind the lips, faces the eye | a moved point's triangle in the stack: 37156 [27816, 5887, 27828] 0.91 mm BEHIND the nearest, faces away; among those facing the eye: 16763 1.20 mm BEHIND the nearest facing | own square 10 of 25; the eight round it 42 of 200; least distance 0.2 px
+       px 514,546 (-11.0 Lum): BESIDE, inside the px's own square
+          placed: nearest triangle 36995 [5884, 27815, 27826] skin behind the lips, faces the eye | nearest facing the eye triangle 36995 [5884, 27815, 27826] skin behind the lips, faces the eye | a moved point's triangle in the stack: 37156 [27816, 5887, 27828] 0.88 mm BEHIND the nearest, faces away; among those facing the eye: 16763 1.24 mm BEHIND the nearest facing | own square 10 of 25; the eight round it 29 of 200; least distance 0.2 px
+          made  : nearest triangle 36995 [5884, 27815, 27826] skin behind the lips, faces the eye | nearest facing the eye triangle 36995 [5884, 27815, 27826] skin behind the lips, faces the eye | a moved point's triangle in the stack: 37156 [27816, 5887, 27828] 0.96 mm BEHIND the nearest, faces away; among those facing the eye: 16763 1.05 mm BEHIND the nearest facing | own square 10 of 25; the eight round it 47 of 200; least distance 0.2 px
+       tally of the 15 px: a moved point's triangle in front at the middle (facing read) 0; beside inside the px's own square 8; beside in the eight px round it 7; neither 0
+    
+    vince_film_close_speak_t14.png: the facing on this fit: of 966 px of the patch round the slit's place the nearest triangle faces the eye at 966
+    
+    vince_film_close_speak_t14.png: the fit's greatest miss 0.020 px, 2.883 px a mm; px inside the slit's place over 10.0 Lum: 0; of them named in draw B to a triangle with no moved point: 0
+       tally of the 0 px: a moved point's triangle in front at the middle (facing read) 0; beside inside the px's own square 0; beside in the eight px round it 0; neither 0
+
+IN SHORT (counted from the lines above). Px inside the slit's place over 10.0 Lum whose nearest triangle in the made film has no
+moved point: rest 11 of 19, smile 4 of 15, laugh 15 of 16, speech 0 of 0: 30 px.
+  A moved point's triangle IN FRONT of the named one at the px's middle: 0 of 30 (with the facing read and without it). Where one
+  lies in the stack at the middle it lies BEHIND.
+  BESIDE, inside the px's own square (a moved point's triangle is the nearest facing the eye at 1 or more of 25 places): 20 of 30
+  (rest 9, smile 3, laugh 8).
+  BESIDE, in the eight px round it only: 10 of 30 (rest 2, smile 1, laugh 7). NEITHER: 0 of 30.
+  The facing on this fit: at every px's middle of the patches read the nearest triangle faces the eye (360, 420, 1288, 966 px).
+UNKNOWN: how the page's smoothing carries a neighbour's change into a px (not read); the 10 px with a moved point's triangle only
+in the eight px round them are named so and no further.
