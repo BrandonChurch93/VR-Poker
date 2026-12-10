@@ -1,0 +1,46 @@
+pr1: WORDS ALONE for the rough hold pit by ps1's kind. No build, no draw. Clock read 3:56 AM MT, Dec 10.
+No build of it without the lead's word: B5609 ("NO build now" on added wall points; the colour road on the rough pit closed), B5773 (1) (ps1 was the one).
+
+THE ITEM (MEASURED, mail 223; rough 695d329a on bcbbbe7c, the hold's close still /tmp/s107/st/base_rough_hold_seat26.3.png, bfcfbb06)
+The page's row counts 18 px of the piece under Lum 40 in the box at the picture's left (x 756 to 765, y 546 to 551); none at the right. By my read 19
+(wall triangle 11761: 18 px at Lum 31.5 to 32; wall 11764: 1 px at 31.8). From the seat 2 px. No px darker than the wall's own level.
+Triangle 11761 is about 18 by 21 mm in the head file.
+
+THE KIND, as ps1: the wall's triangles cut small where the pit px lie (new points on old triangles, no old point moved, the rim on the lip loop never
+cut), and a colour and the hollow's own normal written on the points of the triangles that cover the pit px alone. Rough alone; film stays 1b847a62.
+The step is ps1's pit_split.py with one addition, needed by the rough file: its two further attributes (_FLOW, _FLOWG) are carried to the new points by
+their weights, as every other attribute. MEASURED: film through the changed step writes the bytes it wrote for ps1 (raw 5c6843be).
+The chain without the step writes rough 695d329a (MEASURED, made again 3:54 AM).
+
+RECKONING (MEASURED by geometry on the still, pit_split.py --forecast; the cut-only files 0ca55a23 and 6bb8cb8b are never drawn)
+ cuts            points added   px that take over 0.15 of the lift: in all, in the box, outside
+ 4 by 4          21             235, 20, 215
+ 8 by 8          77             119, 20, 99
+ 4 then 4        60             62, 20, 42
+ 4 then 8        168            35, 20, 15
+ 8 then 4        158            37, 20, 17
+ 8 then 8        259            22, 19, 3
+All: 19 pit px at full lift, open cut edges 0, every touched triangle of part 5, old points lifted 0 to 2.
+ps1 on film came out at 16 | 14 outside where its reckoning said 13 | 14.
+
+WHAT IS UNKNOWN BEFORE A DRAW
+The colour. ps1's colour (9824, 5096, 6675 of 65535) draws Lum 49 to 61 on film beside a wall at 24 to 27. Rough's wall holds other colours than film's
+(1902, 251, 595 and 3194, 546, 595 against film's 4289, 1292, 2011) and draws lighter (31.5 to 32), so the tiers shade apart and ps1's colour on rough
+cannot be read off film. Two ways, the lead's to choose: (a) ps1's colour as it is (one thing changed against ps1: the tier); (b) a colour named by a
+bar, e.g. the lifted px at Lum 40 to 50, which may take a second build to find and so is not ONE build.
+
+BARS, if a build is ever ruled (worded as ps1's; none of them a moved bar)
+R1. Rough page, the hold's pit row: 0 px (today 18).
+R2. On the hold's close still, px that differ from the base's by more than Lum 8: outside the box no more than 30; in all no more than 60.
+R3. Farther than 60 px from the corner point: 0. At the picture's right corner: 0 px differ at all.
+R4. Part and depth as base at every px of a window of 120 x 80 px, within 0.01 head-file mm; old points moved 0.
+R5. Rough page: every row green on bcbbbe7c stays green (3, 6, 12, 13, 15).
+R6. scene.donnie.* on 5647fb28 with the rough file laid: no green row red; mouth-inside 1 | 15, row A no more than 16 columns.
+R7. fardots rough (DONNIE_FARDOTS_ROUGH), row against row as the base, the base read first.
+R8. Film not built: 1b847a62. The chain without the step: rough 695d329a.
+Beside, no bar: the five frames of the sheet against the base's (ps1's spot was larger at the peak than at the hold: 79 | 57 px against 56 | 43).
+
+WHAT SPEAKS AGAINST BUILDING IT NOW (MEASURED and STATED)
+The rough pit is 18 px at Lum 31.5 to 32, 2 px from the seat, at the wall's own level; the bar's 40 stands above that level. ps1 has not been read by
+any reader; mails 208 and 209 hold that every colour kind before it was read as a paler patch (STATED, the readers). A rough build before ps1 is read
+would be a second of a kind no reader has passed.

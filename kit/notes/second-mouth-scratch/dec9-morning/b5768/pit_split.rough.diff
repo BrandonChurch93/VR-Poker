@@ -1,0 +1,11 @@
+22c22,23
+< assert all(set(t) == {'POSITION'} for t in pr['targets']) and set(at) == {'POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0', '_PART'}
+---
+> FIVE = {'POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0', '_PART'}; assert all(set(t) == {'POSITION'} for t in pr['targets']) and FIVE <= set(at)
+> EXTRA = {k: glbio.acc(J, B, at[k]).astype(np.float64).reshape(N0, -1) for k in at if k not in FIVE}   # rough carries _FLOW and _FLOWG: a new point takes them by its weights, as every other attribute (film has none: its bytes are as before)
+147c148
+<     rep[side] = {'box': bx, 'pitPxLeastWeight': float(wp[pm].min()), 'pxWeightOver0.15': int((wp > 0.15).sum()), 'ofThemInTheBox': int((inb & (wp > 0.15)).sum()), 'ofThemOutsideTheBox': int((~inb & (wp > 0.15)).sum()),
+---
+>     rep[side] = {'box': bx, 'pitPxLeastWeight': float(wp[pm].min()) if pm.any() else None, 'pxWeightOver0.15': int((wp > 0.15).sum()), 'ofThemInTheBox': int((inb & (wp > 0.15)).sum()), 'ofThemOutsideTheBox': int((~inb & (wp > 0.15)).sum()),
+158a160
+>     for k, v in EXTRA.items(): new[k] = np.concatenate([v, interp(v, recipe)]); rep.setdefault('extraAttributesCarried', []).append(k)

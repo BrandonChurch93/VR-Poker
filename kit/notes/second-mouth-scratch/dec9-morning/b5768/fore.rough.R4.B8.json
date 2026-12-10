@@ -1,0 +1,62 @@
+{
+ "by": "pit_split.py",
+ "src": "cutR4.raw.glb",
+ "n": 8,
+ "amaxPx": 1.5,
+ "smallPx": 3.0,
+ "rounds": 2,
+ "pitPx": {
+  "right": 0,
+  "left": 19
+ },
+ "pitTriangles": [
+  12238,
+  12250
+ ],
+ "trianglesCut": 4,
+ "trianglesFanned": 6,
+ "cutEdgesWithOneTriangle": 0,
+ "rimTriangles": 1396,
+ "pointsBefore": 7114,
+ "pointsAdded": 147,
+ "trianglesBefore": 12342,
+ "trianglesAfter": 12636,
+ "touchedTrianglesAllOfThePiece": true,
+ "touchedTrianglesParts": [
+  5
+ ],
+ "pointsLifted": 24,
+ "oldPointsLifted": [],
+ "largestTriangleAtALiftedPointPx": 0.7268680662085715,
+ "trianglesAtLiftedPointsOverAmax": 0,
+ "right": {
+  "box": [
+   904,
+   530,
+   914,
+   536
+  ],
+  "pitPxLeastWeight": null,
+  "pxWeightOver0.15": 0,
+  "ofThemInTheBox": 0,
+  "ofThemOutsideTheBox": 0,
+  "pxAnyWeight": 0,
+  "pxAnyWeightOutsideTheBox": 0,
+  "pxWeightOver0.5OutsideTheBox": 0
+ },
+ "left": {
+  "box": [
+   756,
+   546,
+   766,
+   552
+  ],
+  "pitPxLeastWeight": 0.9999999999999999,
+  "pxWeightOver0.15": 35,
+  "ofThemInTheBox": 20,
+  "ofThemOutsideTheBox": 15,
+  "pxAnyWeight": 37,
+  "pxAnyWeightOutsideTheBox": 17,
+  "pxWeightOver0.5OutsideTheBox": 8
+ }
+}

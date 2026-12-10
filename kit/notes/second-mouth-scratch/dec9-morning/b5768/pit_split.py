@@ -19,7 +19,8 @@ names = (head.get('extras') or {}).get('targetNames') or []; at = pr['attributes
 P = glbio.acc(J, B, at['POSITION']).astype(np.float64); NR = glbio.acc(J, B, at['NORMAL']).astype(np.float64); UV = glbio.acc(J, B, at['TEXCOORD_0']).astype(np.float64)
 COL = glbio.acc(J, B, at['COLOR_0']).astype(np.float64); PART = glbio.acc(J, B, at['_PART']).astype(np.float64); F = glbio.acc(J, B, pr['indices']).reshape(-1, 3).astype(int)
 D = np.stack([glbio.acc(J, B, t['POSITION']).astype(np.float64) for t in pr['targets']]); N0 = len(P); T0 = len(F)
-assert all(set(t) == {'POSITION'} for t in pr['targets']) and set(at) == {'POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0', '_PART'}
+FIVE = {'POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0', '_PART'}; assert all(set(t) == {'POSITION'} for t in pr['targets']) and FIVE <= set(at)
+EXTRA = {k: glbio.acc(J, B, at[k]).astype(np.float64).reshape(N0, -1) for k in at if k not in FIVE}   # rough carries _FLOW and _FLOWG: a new point takes them by its weights, as every other attribute (film has none: its bytes are as before)
 part = PART.reshape(-1).round().astype(int)
 M4 = lambda e: np.array(e, float).reshape(4, 4).T; W4 = M4(rec['eyeballsInTheRoom']['eyeball_L']['hangsOnWorld']); shp = (rec.get('face') or {}).get('shapes') or {}
 cam = np.array(rec['camera']['placeM'], float); aim = np.array(rec['camera']['aimM'], float); fov = float(rec['camera']['fovDeg']); Wp, Hp = rec['px'] if isinstance(rec.get('px'), list) else rec['pxOfTheStill']
@@ -144,7 +145,7 @@ for side, bx, wn in boxes:
     pm = np.zeros(tri.shape, bool)
     for (s_, x, y) in pit:
         if s_ == side: pm[y - wn[1], x - wn[0]] = True
-    rep[side] = {'box': bx, 'pitPxLeastWeight': float(wp[pm].min()), 'pxWeightOver0.15': int((wp > 0.15).sum()), 'ofThemInTheBox': int((inb & (wp > 0.15)).sum()), 'ofThemOutsideTheBox': int((~inb & (wp > 0.15)).sum()),
+    rep[side] = {'box': bx, 'pitPxLeastWeight': float(wp[pm].min()) if pm.any() else None, 'pxWeightOver0.15': int((wp > 0.15).sum()), 'ofThemInTheBox': int((inb & (wp > 0.15)).sum()), 'ofThemOutsideTheBox': int((~inb & (wp > 0.15)).sum()),
                  'pxAnyWeight': int((wp > 1e-6).sum()), 'pxAnyWeightOutsideTheBox': int((~inb & (wp > 1e-6)).sum()), 'pxWeightOver0.5OutsideTheBox': int((~inb & (wp > 0.5)).sum())}
 if not a.forecast:
     NR2 = np.concatenate([NR, interp(NR, recipe)]); NR2 /= np.maximum(np.linalg.norm(NR2, axis=1), 1e-12)[:, None]; NR2[:N0] = NR
@@ -156,6 +157,7 @@ if not a.forecast:
     rep['oldPointsWithColourChanged'] = int((COL2[:N0] != COL).any(1).sum()); rep['oldPointsWithNormalChanged'] = int((np.abs(NR2[:N0] - NR).max(1) > 1e-7).sum()); rep['oldPointsMoved'] = int((P2[:N0] != P).any(1).sum())
     rw = glbio.Rewriter(J, B); rw.drop_prim(pr); o = {k: dict(J['accessors'][v]) for k, v in at.items()}
     new = {'POSITION': P2, 'NORMAL': NR2, 'TEXCOORD_0': UV2, 'COLOR_0': COL2, '_PART': PART2}; attrs = {}
+    for k, v in EXTRA.items(): new[k] = np.concatenate([v, interp(v, recipe)]); rep.setdefault('extraAttributesCarried', []).append(k)
     for k in at:
         norm = bool(o[k].get('normalized')); arr = new[k] / float(np.iinfo(glbio.CT[o[k]['componentType']]).max) if norm else new[k]
         attrs[k] = rw.add(arr, o[k]['type'], o[k]['componentType'], normalized=norm, target=34962, minmax=(k == 'POSITION'))
