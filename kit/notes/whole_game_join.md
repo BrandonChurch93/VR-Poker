@@ -5827,3 +5827,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Third reader (STATED): browser whole on bfa3d3fa begun 2:19:23 AM (end about 5:23 AM); the reload film row red on value 65.722 s against 5, on the list.
 - PR95 placed 2:25 AM (`kit/notes/whole_game_join_tools/n27_prio.keep95`): the placer file alone, then `--project unit tests/sound. tests/livesound.`. Disk free before it 1,515 MB.
 - Clock reads: 2:24:54, 2:25:51 AM.
+
+### 2:33 AM MT, Dec 10: PR95 ended; the sound's two groups; PR96 placed
+- MEASURED on bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 (PR95): `--project unit tests/sound. tests/livesound.`: 93 files, 1,327 rows, 1,327 passed, 0 failed, 0 expected, 0 skipped, 402.53 s. Nothing red. (`git ls-tree` gives 94 test files under those two prefixes; one is outside the unit project.)
+- PR96 placed 2:32 AM (`kit/notes/whole_game_join_tools/n27_prio.keep96`): `npm run build` on bfa3d3fa (B4832: a build stands before any read of tests/page.; the folder before it was built from b581e6db), then `--project unit tests/page. tests/talk tests/tools. tests/engine.`, then the small rest (tests/head. tests/join. tests/look. tests/game. tests/capture. tests/copy. tests/core. tests/blender. tests/sim. tests/sheet. tests/rough. tests/pipeline tests/mouth. tests/main. tests/emulator. tests/config. tests/audiochecks.). Disk free before it 1,512 MB.
+- Left after PR96 for the unit group on bfa3d3fa: tests/scene. and tests/men. (the men's unit set was read by me on b894c25a; the back reader reads it on Z128, the same tree; Z129 differs from Z128 in the faces' mask mend only).
+- Clock reads: 2:32:23, 2:32:44 AM.
