@@ -54,4 +54,5 @@ Whose file: public/assets/men/donnie-body.rough.glb (sha256 7244158f, meshes don
 and donnie-body.film.glb (5a7e3054); both last changed by b777b5ccd (the merge into agent/rough-bodies, Dec 7). They are the same
 bytes in my own tree j2, and the piece stands there too (STATED by my look at the two stills). Not the head's file. Whether it
 is a fault is UNKNOWN to me; the film's part is named a rib and its material a black rib cloth. No mend.
-Not sure: 121 and 185 px of the box stand at an edge between two parts; draws that hold under 250 px of the box are not listed.
+Not sure: 121 and 185 px of the box stand at an edge between two parts; of the draws that hold under 250 px of the box only the
+hair is listed; all stand in the b5863_collar_box_parts files.
