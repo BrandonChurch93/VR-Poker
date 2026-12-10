@@ -1,0 +1,65 @@
+RED ROWS BY NAME ON THE TIP 8fe0429016da0429fdcc70a0376ad766f72d3a67 (Z103, agent/whole-game-upper), each with its owner.
+Written by the joiner, clock read 8:06:15 PM MT, Dec 9, 2026, on the lead's B5419 (3), (4). The tip before it: 4e2fcf6663e0f87a4421a730f3e42c16102d1e15 (Z100), 34. Before that: b8802e5d0a104063ec30605b29b1f86af05ce748 (Z92), 36.
+COUNT: 34 red by name (24 unit and nights, 10 browser), 1 row named NOT MET that read green in this whole (counted apart), 2 red by turns, and 1 row not readable on the back reader's machine (counted apart, UNKNOWN). Against 36: 34.
+Where the numbers come from:
+ - browser: MEASURED by the third reader, the browser group whole and alone on 8fe04290, 5:06:05 PM to 8:04:51 PM: 82 files (74 passed, 8 with failed rows), 337 rows, 312 passed, 10 failed, 15 expected, 0 skipped, 10,725.63 s, exit 1 (his words; STATED to me). All ten on the list by name.
+ - unit: MEASURED by the back reader, the unit whole on 8fe04290, ended 6:18 PM: 721 files, 6,307 rows, 6,195 passed, 24 failed, 56 expected, 32 skipped, 5,269 s (his words; STATED to me). He states 23 of the 24 are on the list by value and nothing is off the list; the 24th is tests/tools.media line 814, not readable on his machine (disk 1.4 GB against 5 asked). The 23 unit rows of this list (5 + 2 + 1 + 11 + 2 + 2) fit his 23 by count; that sum is mine, not his word.
+ - nights: no whole of the nights group has been read on 8fe04290 (UNKNOWN on this hash as a whole). Row 34 is carried from the print of 4e2fcf66.
+Owner = the builder a ruling of the lead or the notes name as the row's mender; where none is named, the builder whose branch brought the row.
+
+SAL'S HEAD (/root/head_try2_depth_six), 9 rows
+ 1. tests/scene.sal.lip-rim.test.ts, film: lower-lip vertices part 3.19 mm against 3.
+ 2. tests/scene.sal.rough-lid-dots-and-crease.test.ts, B2474 (3)(a): rough R outer upper lid dark dot px 1 against 0.
+ 3. the same file, B2474 (3)(b): rough R rim p10 lum 129.6586 against at most 98.
+ 4. tests/head.sal-b4038-laugh-lower-row.test.ts, rough level 0.207 against 0.25.
+ 5. the same file, rough seat 0.226 against 0.25.
+ 6. tests/scene.sal.lid-rim.browser.test.ts line 259: rough 189.5 > film 174.2 + 15 (diff +15.3). Read red on 8fe04290.
+ 7. tests/scene.sal.lower-lip-step.browser.test.ts line 313: F1.03 f124 film fall 12 against 7.9. Read red on 8fe04290.
+ 8. tests/scene.sal.b2701-iris-lower-arc.browser.test.ts line 193, film: notch 2 px against 1. Read red on 8fe04290.
+ 9. the same file, rough: eyeR notch 2 px against 1. Read red on 8fe04290.
+
+THE FIRST MOUTH (/root/mouth_inside_builder), 4 rows
+10. tests/pipeline.mouth.bytes.test.ts, sal rough (B5191 (4): the refit comes as ONE commit).
+11. the same file, sal film.
+12. tests/scene.sal.laugh-flap.browser.test.ts line 259: film flapPx 27 against 0. Read red on 8fe04290.
+13. tests/faces.sal-laugh-eye-arch.test.ts line 333, film: eyeL sag/w 0.05012 against 0.05. Read red on 8fe04290.
+
+THE SECOND MOUTH (/root/mouth_builder_second), 1 row
+14. tests/scene.donnie.mouth-inside.test.ts, film: lower row 12 px against 19, 0.63 against 0.58.
+
+VINCE'S HEAD (/root/vince_head_second), 11 rows
+15 to 25. tests/faces.head.vince.test.ts: 11 rows (6 on the film head, 5 on the rough head).
+
+THE MEN (/root/generated_men_builder), 2 rows
+26. tests/men.pacestep.test.ts line 289, Vince, cutting sip.1: '79 of 549' against '64 of 549'.
+27. the same file, Vince, cutting sip.2: '78 of 550' against '63 of 550'. (B5467 (4): both stay red by name.)
+
+THE TABLE (first /root/table_builder_twenty, second /root/table_builder_twentyone), 2 rows
+28. tests/table.loosesteps.test.ts line 234, rough, the whole night of seed 2: steps over 60 mm 2 against 0.
+29. tests/table.fansteps.test.ts line 433, rough, the whole night of seed 2: steps over 60 mm 2 against 0.
+    (First red link 19c93e1203d5b21fd9ea2b83de9c4e0044b2939c, the men's a093d006; code commit ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1. B5178: no revert without the lead's word. The lead, 4:44 PM: the two stay red by name.)
+
+THE LIGHT (/root/world_light_m193), 3 rows
+30. tests/world.donnie.eyewhite.test.ts line 212, rough: L_white lum 158.7 < L_lid lum 170.1. Read red on 8fe04290.
+31. the same file line 227, film: shaded-side drop -1.1 against at least 10. Read red on 8fe04290.
+32. tests/shop.flareglow.browser.test.ts line 284, row (c): 0.614 against at most 0.35 (mover the light's 34fcb834; B5191 (3)). Read red on 8fe04290.
+
+THE PAGE (/root/page_dist_builder), 1 row
+33. tests/page.b3635-reload.test.ts line 379, film: reload committed after 63.841 s against 5 s on a software-drawing machine (66.038 s on 4e2fcf66). Read red on 8fe04290.
+
+SAL'S SCENE'S SECOND BUILDER (/root/sal_scene_second, by the lead's B5432), 1 row
+34. tests/scene.sal.b707-sip-look.test.ts (nights): the longest list of befores, 16 against under 16. Not read on 8fe04290 (carried). His row 143265887db45184ab68309a08434954254c4519 stands above this tip, on Z109 590df9d0ace8cbca5087ed9b4c2d475ec0d61d6b of the unread line.
+
+NAMED NOT MET, counted apart (not one of the 36)
+N1. tests/page.b3635-reload.test.ts line 622, rough: passed in this whole, 4.34 s against 5 s (5.111 s on 4e2fcf66, 4.55 s on b8802e5d, 4.71 s on ce45fe8e, the third reader's readings). Never called MET. Owner: the page.
+
+RED BY TURNS, 2 (they stay on the list as red until an owner says why they turn)
+T1. tests/table.steady-alloc.test.ts line 1115. On 8fe04290: not one of the back reader's failed rows by the count above (my sum, not his word). Owner: the first table.
+T2. tests/page.b4797-uploads.test.ts, film row. 2 of 2 in the third reader's whole on 8fe04290 (353.7 s for the file). Owner: the page.
+
+NOT READABLE ON THE READER'S MACHINE, counted apart (UNKNOWN)
+U1. tests/tools.media line 814: failed on the back reader's machine in the unit whole on 8fe04290 for disk (1.4 GB free against 5 asked), STATED by him. Not read on mine (my disk: 1,540 MB free). Whether it passes on a machine with the disk is UNKNOWN on this hash.
+
+BY OWNER: Sal's head 9; the first mouth 4; the second mouth 1; Vince's head 11; the men 2; the table 2; the light 3; the page 1; Sal's scene's second builder 1. Sum 34.
+THE NUMBER: 36 on Z92, 34 on Z100, 34 on Z103. No owner's rows changed between Z100 and Z103 (no link of Z101 to Z103 names a mend of a listed row).
+ABOVE THIS TIP, by this list and not by a whole: on Z113 b581e6db7d37679ff6d6a1959c96f95dabb93501: 32 against 36 (row 34 replaced on Z109 and read green there and on Z113 by the back reader and by me; row 12 read green by me on Z113, flapPx 0, from the faces' MEND 865287750930d91090698f2f0d51f76e8e187970 on Z111). I take no row off by my own word.

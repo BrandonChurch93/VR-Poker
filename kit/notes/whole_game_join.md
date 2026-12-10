@@ -5566,3 +5566,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED, IN87 on Z113, two more files ended, exit 0:
   - l_t67_n7 tests/join.oneglass.rough.5.test.ts: exit 0; files 1 passed (1); rows 1 passed (1); 285.59s
   - l_t67_n8 tests/join.oneglass.rough.9.test.ts: exit 0; files 1 passed (1); rows 1 passed (1); 436.53s
+
+### 8:06 PM MT, Dec 9 (clock read 8:06:15 PM): both reads hold on 8fe04290; prints written; the tip moves
+- STATED by the third reader (END, 8:05 PM), MEASURED on his machine: browser whole on 8fe0429016da0429fdcc70a0376ad766f72d3a67: 82 files, 337 rows, 312 passed, 10 failed (all on the list by name), 15 expected, 0 skipped, 10,725.63 s. The reload rough row passed (4.34 s). He begins the browser whole on b581e6db (Z113).
+- STATED by the back reader (END, 6:18 PM): unit whole on 8fe04290: 721 files, 6,307 rows, 6,195 passed, 24 failed (23 on the list by value; tests/tools.media line 814 not readable on his machine for disk), 56 expected, 32 skipped, 5,269 s.
+- MEASURED, mine: `git diff --name-only 4e2fcf66 8fe04290`: 5 files, none a made or model file; `bash /tmp/reccheck.sh 8fe04290`: named 15 differ 0. Prints: `kit/notes/whole_game_join_tools/made_files_movers.4e2fcf66_to_8fe04290.print.txt` (no mover to name), `kit/notes/whole_game_join_tools/red_rows.8fe04290.print.txt` (34 against 36).
+- MEASURED on Z114 1713e7ab (PR88): tsc exit 0; the three: tests/table.dealjoin 1 file 5 of 5, 94.04 s; tests/shop.economy-stress 1 file 12 of 12, 96.03 s; tests/hands.playthrough 1 file 6 of 6, 80.26 s. The men's unit read is running.

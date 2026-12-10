@@ -1,0 +1,28 @@
+Made and model files that differ between the tip 4e2fcf6663e0f87a4421a730f3e42c16102d1e15 (Z100) and the link of the unread line 8fe0429016da0429fdcc70a0376ad766f72d3a67 (Z103), each with the first-parent links of the unread line that touch it (B4567 (2)).
+Commands: `git diff --name-only 4e2fcf6663e0f87a4421a730f3e42c16102d1e15 8fe0429016da0429fdcc70a0376ad766f72d3a67` (5 files); dropped by the method of the earlier prints: tests/ (2 files), src/*.ts (3 files), kit/, tools/, vite.config.ts (0 files each). Left: 0 files.
+
+MEASURED: NO made or model file differs between the two. No mover to name.
+
+The 5 files that differ, each with its first-parent links (`git log --first-parent --format='  %H %s' 4e2fcf6663e0f87a4421a730f3e42c16102d1e15..8fe0429016da0429fdcc70a0376ad766f72d3a67 -- <file>`):
+
+src/scenes/donnie/built/man.ts
+  47a1a4a664f7ce1f6b327755a37fbb09440f4b6a Join (upper line, unread): the holds' mend 8f93f9a1 laid on a merge of its own, as ONE mend (agent/men-glass-holds-reachstart, four commits over 3babebd1: tests/men.reachjoins.test.ts new
+
+src/scenes/table/onmove.ts
+  8fe0429016da0429fdcc70a0376ad766f72d3a67 Join (upper line, unread): the first table's MEND b9900872 laid on a merge of its own (src/scenes/table/onmove.ts alone, +9 -1: a thing on a hand's way that asks no whole turn turns the s
+
+src/scenes/vince/built/man.ts
+  47a1a4a664f7ce1f6b327755a37fbb09440f4b6a Join (upper line, unread): the holds' mend 8f93f9a1 laid on a merge of its own, as ONE mend (agent/men-glass-holds-reachstart, four commits over 3babebd1: tests/men.reachjoins.test.ts new
+
+tests/men.reachjoins.test.ts
+  47a1a4a664f7ce1f6b327755a37fbb09440f4b6a Join (upper line, unread): the holds' mend 8f93f9a1 laid on a merge of its own, as ONE mend (agent/men-glass-holds-reachstart, four commits over 3babebd1: tests/men.reachjoins.test.ts new
+
+tests/table.turnshort.test.ts
+  22c1abef58ca3b6c06a8267db6d3a60019468d7f Join (upper line, unread): the first table's TEST e7f5dc47 laid on a merge of its own (agent/blender-table-trial-turn over 26d2d379: tests/table.turnshort.test.ts new, two rows, red until
+
+The three first-parent links of 4e2fcf6663e0f87a4421a730f3e42c16102d1e15..8fe0429016da0429fdcc70a0376ad766f72d3a67 (`git log --first-parent --format='%H %s'`, 3 lines):
+  8fe0429016da0429fdcc70a0376ad766f72d3a67 Join (upper line, unread): the first table's MEND b9900872 laid on a merge of its own (src/scenes/table/onmove.ts alone, +9 -1: a thing on a hand's way that asks no whole turn turns the s
+  22c1abef58ca3b6c06a8267db6d3a60019468d7f Join (upper line, unread): the first table's TEST e7f5dc47 laid on a merge of its own (agent/blender-table-trial-turn over 26d2d379: tests/table.turnshort.test.ts new, two rows, red until
+  47a1a4a664f7ce1f6b327755a37fbb09440f4b6a Join (upper line, unread): the holds' mend 8f93f9a1 laid on a merge of its own, as ONE mend (agent/men-glass-holds-reachstart, four commits over 3babebd1: tests/men.reachjoins.test.ts new
+
+Of the film record, MEASURED at this print: `bash /tmp/reccheck.sh 8fe0429016da0429fdcc70a0376ad766f72d3a67` prints 'named 15 differ 0' (15 files named in pipeline/look/film-lab-record.json, 0 differ from the hashes it holds), and the record itself does not differ between the two (`git diff --stat 4e2fcf6663e0f87a4421a730f3e42c16102d1e15 8fe0429016da0429fdcc70a0376ad766f72d3a67 -- pipeline/look/film-lab-record.json`: 0 lines).
