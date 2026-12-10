@@ -1,0 +1,157 @@
+line_paint_4.bars.txt -- Vince's head, trial "line paint 4", the FOURTH make (the lead's B5972, 2:17 PM MT, Dec 10, 2026, on his B5959, B5964,
+B5967, B5968). Written 2:20:47 PM MT by /root/vince_head_second BEFORE any tool of this make exists. Branch agent/head-vince-line-paint-4, from
+agent/head-vince 85a2bb58 (film blob 4bcaaff2, 9,989,532 B, spare 10,468 B; rough blob b8de1b3f). ONE make, on ROUGH ALONE. Nothing is placed, named
+or laid; no word goes to the faces' owner or the joiner; the made pair lies under /tmp alone. The first make is closed NOT MET on (e), four rows.
+The second make is NOT MET on (e): rough R2 at the join's rest, and its film file turned film's U4 at the bare rest from green to red (B5972 (2));
+that film file is carried into no further make. The third make (agent/head-vince-line-paint-3) is CLOSED NOT MET by the lead (B5972 (1)): film's U4
+at the bare rest, and (d) at the laugh on both tiers and at film's smile.
+
+WHAT THIS MAKE IS (B5972 (4), his words): "Rough: the third make's rough file less the 35 painted points your Report 243 names (133 remain),
+nothing else changed. Film: the film file of 85a2bb58 byte for byte, said by sha256 in the print; no film row can move with it, film's reds stay
+the placed pair's and are carried by name; film's stills are not drawn again where the placed pair's lie already."
+Film's file of 85a2bb58 by sha256, read from the clone: 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 (9,989,532 B, 0 B added, spare 10,468 B).
+Rules 1 to 8 below are line_paint_3.bars.txt's lines, byte for byte, copied here by a script; rule 9 is added.
+
+THE RULE OF THE MAKE (the tool line_paint2.py will do this and nothing else; each tier's placed file by itself):
+ 1 The pose: the join's rest as the page laid it on step C of the ladder (held: /tmp/vh/joinrest/L_C_<tier>/restb.<tier>.json; shapes mouthFrownLeft 0.25,
+   mouthFrownRight 0.3, mouthPressLeft and Right 0.3, vince_toothpickBite 0.5; the page's own place of the head). The raster and camera sum are
+   shade_sum.py's own lines as pushed (8 x 8 cells a px, the nearest surface wins, the head and the eyeballs alone). Two views, 1280 x 720: the seat
+   0,1.25,0.898,-0.859,1.23,0,70 and the close view 0,1.25,0.898,-0.827,1.26,0,13.3.
+ 2 (CHANGED, B5964 (3).) Upper and lower are told by the file at rest, which no shape moves, as in my read line_meet_look.py (its print on scratch,
+   015a98c8): the rim = lip_shade.py's line's own points of the skin as they stand in the file at rest; the rim's two ends = its least and its
+   greatest x; between the ends, bins of x of equal width, as many as (the ends' distance / 3 mm) rounded up; the slit's middle of a bin = half way
+   between the rim's greatest and least y in that bin, set at the bin's middle x; a bin with under 2 rim points has none of its own; the middle at any
+   x = the straight line between the nearest bins' middles that have one (beyond the outermost such bin, that bin's own). A point of the skin between
+   the ends is an UPPER place if it stands above the slit's middle at its x, else a LOWER place; a point of the skin outside the ends is NEITHER.
+   A cell's place = the nearest corner of the triangle it shows. The weakness named in Report 233 (rough: 8 of its 28 bins hold under 2 rim points)
+   is taken as named by the lead and is not mended in this make.
+ 3 The columns of a view = the px columns from the least to the greatest x of the line's own points (lip_shade.py's "line") as they stand in that view.
+   The rows searched = from 3 px (seat) or 18 px (close) above the least y of the line's own points to as many under the greatest.
+ 4 In each of a px column's 8 cell columns: the meeting = the topmost cell, in the rows searched, that shows a LOWER place, and the lowest cell above it
+   that shows an UPPER place. THE LINE'S PX of the px column = the ONE px row that holds the most of those cells over its 8 cell columns (a tie: the
+   upper row). A px column with no meeting has no line's px.
+ 5 THE PLACES PAINTED = the place of every cell of every line's px, of either view, that shows the head's skin; with each, every copy of it across a
+   seam (the same spot, the skin's part). A place that stands shaded today (its three colours at 20 or under) is left as it is. A place that
+   lip_shade.py keeps today (the line's own points; the lower middle; rough's wall) and that lies on a line's px IS painted: the aim names the line's
+   px, and this is said here so that it is ruled on knowingly (the lead's B2956 (4) and B3009 (1) said the line's own points keep their colour).
+ 6 The paint = lip_shade.py's: COLOR_0's three colours times tripo.json's fit.lipShade.factor (0.08), rounded as lip_shade.py rounds; the fourth
+   number is not touched. "Feathered as the standing paint is", as I read lip_shade.py's lines: a place takes the factor whole or not at all, and the
+   fall-off from a painted place to an unpainted one is the triangle's own blend; no graded number is written. The make does the same.
+ 7 Nothing else in the file changes: no byte outside the rows of COLOR_0 of the head's draw. The film file stays 9,989,532 B: 0 B added (spare 10,468 B).
+ 8 (ADDED, B5968 (3a); ROUGH ALONE.) THE RING: to the places painted by rules 1 to 7 are added every point of the head's skin whose place (a seam's
+   copies as one) is joined by a side of a triangle of the skin to a painted place, with every copy of that place. A point that stands dark already
+   (its three colours at 20 or under) is left as it is. Each added point takes rule 6's paint, whole. By my sum's count: 93 points added to the
+   second make's 75, 168 in all. Nothing else differs from the second make.
+ 9 (ADDED, B5972 (4); ROUGH ALONE.) LESS THE 35: from rough's points painted by rules 1 to 8 (168) are taken out the 35 that line_box_look.py's print
+   names as "rough Q" (the painted corners of the triangles of the head's draw shown outside the mouth box at the laugh's peak, from the seat or in
+   the close view, by the raster; Report 243). Those 35 keep the placed file's colours. 133 points stay painted, by rule 6's paint, whole. So the
+   made rough file is the third make's rough file with the 35 points' rows of COLOR_0 as the placed file has them, and no other byte differing;
+   the tool says that by the bytes. Film: no rule is run; the placed film file is copied, byte for byte.
+
+THE GATES READ BY THE SUM BEFORE THE MAKE (B5972 (5); line_less_sum.py, pushed before its run; its print line_less_sum.print.txt on scratch; its
+words on the gates were written in the tool's head before its numbers: G2 and G3 passed only if both of its pictures pass at both rests).
+ G1 "by the raster 0 px outside the mouth box at the laugh's peak on rough in both views": seat 0, close 0. PASSED.
+    The margin by the raster is 0 px: the nearest px showing a painted corner's triangle lies in the box's own leftmost column in both views (seat
+    x 606, close x 380). The raster is not the page (third make: raster 54 and 1,731 px, drawn 46 and 1,683). So a drawn px outside the box at
+    the laugh is not shut out by this sum, and by the lead's closing rule one such px closes the make.
+ G2 "R1 on rough no less than 0.51 at the join's rest and no less than 0.484 at the bare rest": the join's rest A 0.584, B 0.793; the bare rest
+    A 0.627, B 0.843. PASSED.
+ G3 "R2 on rough no more than 20 at both rests": the join's rest A 6.1, B 2.4; the bare rest A 4.2, B 1.0. PASSED.
+    (A: the placed pair's held still summed to the 133 points. B: the third make's drawn still summed to the 133 points.)
+WHAT I EXPECT ON ROUGH, written by number before the make (picture B; picture A's in brackets):
+ the join's rest: U1 8 columns with none (15) against no more than 4: red, as with the placed pair (25) and the third make (7).
+                  U4 middle 2.5, greatest 5 (6.0, 8) against "1.0 and no more than 9": red, as with the placed pair (1.0, 10) and the third make.
+                  U2 2.0 (0.0); U3 0 with none, middle 2.0 (10, 0.0). R1 0.793 (0.584); R2 2.4 (6.1).
+ the bare rest:   U1 5 columns with none (9): red, as with the placed pair (18) and the third make (5).
+                  U4 middle 1.0, greatest 5 (1.0, 8): green, as with the placed pair (1.0, 9).
+                  U2 2.5 (2.0); U3 0 with none, middle 2.0 (4, 2.0). R1 0.843 (0.627); R2 1.0 (4.2).
+ the laugh's peak: 0 px outside the box by the raster; drawn: UNKNOWN (the margin is 0 px).
+ the smile: NOT summed (I hold no pose of the page's for it): UNKNOWN until drawn. Film's band reached less far at the smile than at the laugh
+            (drawn, seat: x 604 against x 601), so I expect 0 px outside on rough; that is a guess from film and no number of rough's.
+ lip_shade_row.py's first count as a number: rough 47 (the line's own of the 133); film 0 (its file is the placed pair's).
+HOW FAR THE SUM STOOD FROM A DRAW (its picture C, the placed still summed to the third make's paint, against the third make as drawn): the join's
+ rest R1 0.584 against 0.793, R2 6.1 against 2.4, U1 21 against 7, U4 middle 6.0 against 2.5; the bare rest R1 0.627 against 0.843, R2 4.2 against
+ 1.0, U1 6 against 5, U4 1.0 and 8 against 1.0 and 5. Picture A's numbers may be off by as much; picture B stands on the third make's own draw.
+
+THE LEAD'S CLOSING RULE (B5972 (6), his words): "The third make's bars stand for the fourth, none moved and the box not moved. It is NOT MET by name
+and closed by you, with no word from me, if a drawn px lies outside the mouth box on any still, if a row green on 85a2bb58 goes red, or if R1 or R2
+on rough leaves its bar. Rows red with the placed pair that stay red (U1 at both rests, U4 at the join's rest) are carried by name and do not close
+it. If every step reads inside its bars, go on to the five steps and the tests as the third make's bars have them; nothing is placed, named or laid
+until I rule."
+
+THE BARS (the lead's B5959 (4), his words kept; each is MET or NOT MET by its number):
+ (a) the lips' line's number R1 by lips_line_rest.py, unchanged, on the seat's rest still at the join's rest (the export, its presets as kept: press
+     0.3, bite 0.5): no less than 0.51 on film and no less than 0.51 on rough. The standing bar, not moved. (Today: film 0.434, rough 0.467.)
+ (b) R1 by the same tool on the seat's rest still at the bare rest: film no lower than 0.583, rough no lower than 0.484 (today's numbers).
+ (c) the six steps C, P20, P10, P00, B25, B00 drawn again with the made pair and their R1 printed beside Report 227's (film 0.434, 0.443, 0.445, 0.447,
+     0.443, 0.446; rough 0.467, 0.458, 0.445, 0.462, 0.450, 0.468). No bar on them.
+ (d) on every still of the make, both tiers, against the held still of the placed pair in the same state by the same drawer: 0 px that differ (any
+     channel, any amount) OUTSIDE THE MOUTH BOX. The mouth box, stated here before any draw: from the seat x 606..680, y 350..396; in the close view
+     x 380..815, y 375..655 (px of 1280 x 720, both ends counted). They are the line's own points' own extent at the two rests on both tiers by
+     mouth_box.py (seat x 620.8..664.4, y 364.7..369.1; close x 465.7..728.1, y 463.4..489.9), grown by 15 px left and right, 14 up and 27 down at the
+     seat, and by 86 left and right, 88 up and 165 down in the close view (the jaw's and the head's travel in the laugh and in speech lie downward).
+     One box a view for every state; it is not moved after a draw. Printed with it: the px that differ inside the box.
+ (e) read before (85a2bb58: my held reads and logs) and after (the make), and no row green on 85a2bb58 turns red:
+     e1 upper_lip_red_row.py, unchanged (line 11: U1, U2, U3, U4 with their bars as written), on the seat's rest stills at the bare rest and at the
+        join's rest, both tiers;
+     e2 lips_line_rest.py's second number R2 with its bar as written, on the same four stills;
+     e3 the head's test, tests/faces.head.vince.test.ts, all 47 rows, alone, on the made pair (copied over the game tree's two head files for the run
+        alone and checked out after it, as in my makes before), against the log of 85a2bb58's own files (10 failed | 32 passed | 5 expected fail):
+        no row's mark differs;
+     e4 the three faces' tests -t Vince, each alone, on the made pair in the same way, against the log of 85a2bb58's own files: no row's mark differs;
+     e5 at the laugh's peak and at the widest speech shape (C6.07, tick 14), close and seat: the px that differ from the placed pair's stills, inside
+        and outside the mouth box (d); and lip_shade_row.py's two counts taken between the placed pair and the made pair: the line's own points whose
+        colour differs, and the px of the seat's laugh still that differ outside that row's three boxes. The lead's B5964 (5): "for this trial its count
+        is printed before and after on both tiers as a number and holds no make back". By my read the first count will be 61 on film and 32 on rough.
+     Any other reader of mine that holds a bar on these stills and that I meet while reading is run and printed too; none is left out knowingly.
+ (f) by my own byte check of the made files against the placed: points moved 0 (POSITION's bytes the same), triangles added 0 (the triangles' list the
+     same bytes, the counts the same), shape targets differing 0 of 68 (every target's bytes the same), the words at the file's head the same bytes,
+     each file's length the same; bytes that differ lie in the rows of COLOR_0 of the head's draw alone, in the painted places' rows alone, and in none
+     of their fourth numbers.
+
+THE SUM'S LINES AS PRINTED (line_less_sum.py, 2:19:05 to 2:19:29 PM MT):
+the laugh's peak, seat, the third make's 168 painted: px outside the mouth box that show a triangle with a painted corner 54; their painted corners 35 points
+the laugh's peak, close, the third make's 168 painted: px outside the mouth box that show a triangle with a painted corner 1731; their painted corners 35 points
+THE 35: found here 35 points; line_box_look.py's print names 35; the same points: YES
+THE 133: painted points left 133 on 104 places (of rules 1 to 7: 64 of 75; of the ring: 69 of 93; the line's own 47 of 53); they stand at rest in the file x -37.8 .. 48.9 mm, y -119.3 .. -93.6 mm; the 35 taken out: of rules 1 to 7 11, of the ring 24, the line's own 6
+G1 the laugh's peak, seat, the 133 painted: px outside the mouth box that show a triangle with a painted corner: 0 passes; the nearest such px inside the box stands from its left side 0 px, right 17, top 4, bottom 12
+G1 the laugh's peak, close, the 133 painted: px outside the mouth box that show a triangle with a painted corner: 0 passes; the nearest such px inside the box stands from its left side 0 px, right 93, top 27, bottom 72
+BY THE TREE'S READERS, rough, the join's rest from the seat (the pose /tmp/vh/joinrest/L_C_rough/restb.rough.json; film's side: /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png):
+   the held still of the PLACED pair, as drawn: the line's row y 365 | R1 0.467 NOT MET | free of the stick 0.463 | the line's luma 69.9, the lips beside 133.5 | R2 18.2 at x 641 MET | the row over x 637..647: 65 70 73 78 88 77 69 71 70 68 68 || U1 25 with none NOT MET | U2 0.0 NOT MET | U3 11 with none, middle 0.0 NOT MET | U4 middle 1.0, greatest 10 NOT MET
+   the THIRD MAKE, as DRAWN: the line's row y 365 | R1 0.793 MET | free of the stick 0.831 | the line's luma 3.8, the lips beside 18.3 | R2 2.4 at x 641 MET | the row over x 637..647: 3 4 4 5 6 4 4 4 4 4 3 || U1 7 with none NOT MET | U2 2.0 MET | U3 0 with none, middle 2.0 MET | U4 middle 2.5, greatest 5 NOT MET
+   C, the CHECK: the placed still summed to the third make's paint (622 px changed): the line's row y 365 | R1 0.584 MET | free of the stick 0.623 | the line's luma 15.3, the lips beside 37.1 | R2 6.1 at x 641 MET | the row over x 637..647: 13 15 16 17 21 17 15 15 15 15 15 || U1 21 with none NOT MET | U2 0.0 NOT MET | U3 10 with none, middle 0.0 NOT MET | U4 middle 6.0, greatest 8 NOT MET
+   A, the placed still summed to the 133 points (538 px changed): the line's row y 365 | R1 0.584 MET | free of the stick 0.582 | the line's luma 15.3, the lips beside 37.1 | R2 6.1 at x 641 MET | the row over x 637..647: 13 15 16 17 21 17 15 15 15 15 15 || U1 15 with none NOT MET | U2 0.0 NOT MET | U3 10 with none, middle 0.0 NOT MET | U4 middle 6.0, greatest 8 NOT MET
+   B, the third make's drawn still summed to the 133 points (127 px changed): the line's row y 365 | R1 0.793 MET | free of the stick 0.798 | the line's luma 3.8, the lips beside 18.3 | R2 2.4 at x 641 MET | the row over x 637..647: 3 4 4 5 6 4 4 4 4 4 3 || U1 8 with none NOT MET | U2 2.0 MET | U3 0 with none, middle 2.0 MET | U4 middle 2.5, greatest 5 NOT MET
+BY THE TREE'S READERS, rough, the bare rest from the seat (the pose /tmp/vh/pw/restb.rough.json; film's side: /tmp/vh/lower4/drawB/vince_film_seat_rest.png):
+   the held still of the PLACED pair, as drawn: the line's row y 365 | R1 0.484 NOT MET | free of the stick 0.486 | the line's luma 61.0, the lips beside 115.6 | R2 12.9 at x 641 MET | the row over x 637..647: 60 64 69 73 76 62 55 61 62 63 65 || U1 18 with none NOT MET | U2 0.0 NOT MET | U3 9 with none, middle 0.0 NOT MET | U4 middle 1.0, greatest 9 MET
+   the THIRD MAKE, as DRAWN: the line's row y 365 | R1 0.843 MET | free of the stick 0.869 | the line's luma 2.8, the lips beside 18.3 | R2 1.0 at x 640 MET | the row over x 637..647: 3 3 4 4 4 4 3 3 3 3 3 || U1 5 with none NOT MET | U2 2.0 MET | U3 0 with none, middle 2.0 MET | U4 middle 1.0, greatest 5 MET
+   C, the CHECK: the placed still summed to the third make's paint (709 px changed): the line's row y 365 | R1 0.627 MET | free of the stick 0.629 | the line's luma 12.3, the lips beside 30.9 | R2 4.2 at x 641 MET | the row over x 637..647: 12 13 15 16 17 14 11 12 12 13 13 || U1 6 with none NOT MET | U2 2.0 MET | U3 4 with none, middle 2.0 NOT MET | U4 middle 1.0, greatest 8 MET
+   A, the placed still summed to the 133 points (619 px changed): the line's row y 365 | R1 0.627 MET | free of the stick 0.602 | the line's luma 12.3, the lips beside 30.9 | R2 4.2 at x 641 MET | the row over x 637..647: 12 13 15 16 17 14 11 12 12 13 13 || U1 9 with none NOT MET | U2 2.0 MET | U3 4 with none, middle 2.0 NOT MET | U4 middle 1.0, greatest 8 MET
+   B, the third make's drawn still summed to the 133 points (138 px changed): the line's row y 365 | R1 0.843 MET | free of the stick 0.848 | the line's luma 2.8, the lips beside 18.3 | R2 1.0 at x 640 MET | the row over x 637..647: 3 3 4 4 4 4 3 3 3 3 3 || U1 5 with none NOT MET | U2 2.5 MET | U3 0 with none, middle 2.0 MET | U4 middle 1.0, greatest 5 MET
+G2, G3 at the join's rest: rough R1 no less than 0.51: A 0.584 passes, B 0.793 passes; rough R2 no more than 20: A 6.1 passes, B 2.4 passes
+   EXPECTED on rough at the join's rest (picture B, picture A's in brackets): U1 8 with none (15); U4 middle 2.5, greatest 5 (6.0, 8); U2 2.0 (0.0); U3 0 with none, middle 2.0 (10, 0.0)
+G2, G3 at the bare rest: rough R1 no less than 0.484: A 0.627 passes, B 0.843 passes; rough R2 no more than 20: A 4.2 passes, B 1.0 passes
+   EXPECTED on rough at the bare rest (picture B, picture A's in brackets): U1 5 with none (9); U4 middle 1.0, greatest 5 (1.0, 8); U2 2.5 (2.0); U3 0 with none, middle 2.0 (4, 2.0)
+THE GATES (B5972 (5)): G1 PASSED. G2 and G3 by picture A pass, by picture B pass. ALL: PASSED
+
+ORDER (rules (e), (f) of the brief; B5972 (5), (6)): this file committed and pushed -> the tool line_paint4.py, a commit -> the make by the files,
+its byte check (f) on rough, the made rough file against the third make's by the bytes, film's copy by sha256: its print, a commit, BEFORE any draw
+-> rough alone, ONE draw at a time, each named here with its purpose:
+  draw 1  the join's rest (the export /tmp/vh/tip, join_rest_draw.sh's own command, the made rough head given): bars (a), (d), (e1), (e2).
+  draw 2  the bare rest, with the laugh's peak and C6.07 at tick 14 in the same page run (under_lip_normals_draw.sh rough, the line by which the
+          placed pair's held stills were drawn): bars (b), (d), (e1), (e2), (e5)'s px.
+  draw 3  the smile: the drawer's own smile, rough, by draw 2's command with its faces set to smile alone. No still of the placed pair's rough at
+          the smile lies anywhere (rough's drawer line never had it), so it takes TWO page runs, one after the other: 3a the placed rough file,
+          3b the made rough file; bar (d) between them.
+  Film is not drawn: its file is the placed pair's, its stills lie already, its rows are the placed pair's and are carried by name.
+After each draw its numbers are read; at the first that closes the make by the lead's rule I stop, print and mail it CLOSED NOT MET by name. If
+every step reads inside its bars: the five steps (rough alone) and the tests as line_paint_3.bars.txt has them. ONE draw at a time, nothing beside
+a draw, scratch emptied and free memory and disk (root, /dev/shm) printed before each; root under 1,600 MB: stop and mail. The 14 copies of approved
+pictures lie in /tmp/vh/tip/references/approved/ (under /tmp) for the join's rest draws and are deleted when this make is closed (B5972 (8)).
+This make's stills go to /tmp/vh/linepaint4/; no held still and no still of an earlier make is written over.
+No bar is reworded after its number is read. No timeout is lengthened. No word is said on how a still reads to the eye.
+
+WHAT DIFFERS from line_paint_3.bars.txt, all of it: the head lines; WHAT THIS MAKE IS; rule 9 (added); the gates and what I expect; the lead's
+closing rule (B5972 (6) in place of B5968 (3a)'s); ORDER. Rules 1 to 8 and bars (a), (b), (c), (d), (e1) to (e5), (f) are that file's lines, byte
+for byte. In the bars' own lines "film" stands as written; with this make film's file is the placed pair's, so film's side of each bar is the
+placed pair's own number, carried by name.
