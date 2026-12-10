@@ -1,0 +1,20 @@
+p q 0 film  reds 4 | i RED laugh+0.063 rest+0.063 | ii RED 21.81 | iii RED shown 0.7:1+0 0.8:1+0 1.0:1+0 | iv ok open none | v RED past -0.69 -1.30 -0.94 -0.81 maxup 1.28 maxlo 0.08
+p q 0 rough reds 4 | i RED laugh+0.076 rest+0.100 sideEye+0.072 | ii RED 22.78 | iii ok shown none | iv RED open 0.7:1 0.8:1 0.9:5 1.0:3 | v RED past -0.71 -0.76 -0.55 -0.54 maxup 2.34 maxlo 0.12
+p q 0.25 film  reds 4 | i RED laugh+0.066 rest+0.063 | ii RED 15.86 | iii RED shown 0.4:1+0 0.5:2+0 0.6:2+0 0.7:1+0 0.8:1+0 0.9:1+0 1.0:1+0 | iv ok open none | v RED past -0.69 -1.30 -0.94 -0.81 maxup 1.28 maxlo 0.08
+p q 0.25 rough reds 4 | i RED laugh+0.075 rest+0.100 sideEye+0.072 | ii RED 16.47 | iii RED shown 0.4:1+0 0.5:1+0 0.6:1+0 0.7:1+0 0.8:1+0 0.9:1+0 1.0:1+0 | iv ok open none | v RED past -0.71 -0.76 -0.55 -0.54 maxup 2.34 maxlo 0.12
+p q 0.5 film  reds 4 | i RED laugh+0.069 rest+0.063 | ii RED 9.91 | iii RED shown 0.3:2+0 0.4:2+0 0.5:2+0 0.6:2+0 0.7:2+0 0.8:2+0 | iv ok open none | v RED past -0.69 -1.30 -0.94 -0.81 maxup 1.28 maxlo 0.08
+p q 0.5 rough reds 5 | i RED laugh+0.078 rest+0.100 sideEye+0.072 | ii RED 10.16 | iii RED shown 0.3:1+0 0.4:2+0 0.5:2+0 0.6:2+0 | iv RED open 0.7:3 0.8:4 0.9:6 1.0:7 | v RED past -0.71 -0.76 -0.55 -0.54 maxup 2.34 maxlo 0.12
+p q 0.75 film  reds 5 | i RED laugh+0.072 rest+0.063 | ii RED 3.96 | iii RED shown 0.2:1+0 0.3:2+0 0.4:2+0 | iv RED open 0.8:3 0.9:5 1.0:8 | v RED past -0.69 -1.30 -0.94 -0.81 maxup 1.28 maxlo 0.08
+p q 0.75 rough reds 5 | i RED laugh+0.081 rest+0.100 sideEye+0.072 | ii RED 3.85 | iii RED shown 0.3:2+0 | iv RED open 0.4:3 0.5:6 0.6:9 0.7:13 0.8:13 0.9:13 1.0:13 | v RED past -0.71 -0.76 -0.55 -0.54 maxup 2.34 maxlo 0.12
+p q 1 film  reds 5 | i RED laugh+0.072 rest+0.063 | ii RED -1.94 | iii RED shown 0.2:2+0 0.3:2+0 | iv RED open 0.5:3 0.6:6 0.7:9 0.8:13 0.9:13 1.0:13 | v RED past -0.69 -1.30 -0.94 -0.81 maxup 1.28 maxlo 0.08
+p q 1 rough reds 5 | i RED laugh+0.081 rest+0.100 sideEye+0.072 | ii RED -2.46 | iii RED shown 0.2:2+0 | iv RED open 0.3:5 0.4:9 0.5:13 0.6:13 0.7:13 0.8:13 0.9:13 1.0:13 | v RED past -0.71 -0.76 -0.55 -0.54 maxup 2.34 maxlo 0.12
+m q 0 film  reds 1 | i ok | ii RED 24.26 | iii ok shown none | iv ok open none | v ok past 0.29 1.08 0.76 0.55 maxup 0.19 maxlo 2.64
+m q 0 rough reds 1 | i ok | ii RED 25.17 | iii ok shown none | iv ok open none | v ok past 0.32 0.77 0.85 0.38 maxup 0.13 maxlo 2.79
+m q 0.25 film  reds 2 | i ok | ii RED 18.23 | iii RED shown 0.8:1+0 0.9:1+0 1.0:1+0 | iv ok open none | v ok past 0.29 1.08 0.76 0.55 maxup 0.19 maxlo 2.64
+m q 0.25 rough reds 2 | i ok | ii RED 18.86 | iii RED shown 0.8:1+0 1.0:1+0 | iv ok open none | v ok past 0.32 0.77 0.85 0.38 maxup 0.13 maxlo 2.79
+m q 0.5 film  reds 2 | i ok | ii RED 12.27 | iii RED shown 0.5:1+0 0.6:2+0 0.7:1+0 0.8:1+0 0.9:2+0 1.0:2+0 | iv ok open none | v ok past 0.29 1.08 0.76 0.55 maxup 0.19 maxlo 2.64
+m q 0.5 rough reds 2 | i ok | ii RED 12.55 | iii RED shown 0.5:1+0 0.6:2+0 0.7:2+0 0.8:2+0 0.9:2+0 1.0:2+0 | iv ok open none | v ok past 0.32 0.77 0.85 0.38 maxup 0.13 maxlo 2.79
+m q 0.75 film  reds 2 | i ok | ii RED 6.31 | iii RED shown 0.4:1+0 0.5:2+0 0.6:2+0 0.7:2+0 | iv ok open none | v ok past 0.29 1.08 0.76 0.55 maxup 0.19 maxlo 2.64
+m q 0.75 rough reds 2 | i ok | ii RED 6.24 | iii RED shown 0.4:1+0 0.5:2+0 0.6:2+0 | iv ok open none | v ok past 0.32 0.77 0.85 0.38 maxup 0.13 maxlo 2.79
+m q 1 film  reds 1 | i ok | ii ok 0.37 | iii RED shown 0.3:1+0 0.4:2+0 0.5:2+0 | iv ok open none | v ok past 0.29 1.08 0.76 0.55 maxup 0.19 maxlo 2.64
+m q 1 rough reds 2 | i ok | ii ok -0.07 | iii RED shown 0.3:1+0 0.4:2+0 | iv RED open 0.8:4 0.9:8 1.0:13 | v ok past 0.32 0.77 0.85 0.38 maxup 0.13 maxlo 2.79
