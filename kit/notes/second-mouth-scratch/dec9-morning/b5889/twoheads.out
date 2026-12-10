@@ -1,0 +1,35 @@
+donnie-head.film.glb (older) against base.film.glb (newer), the draw head
+   points 12499 and 12499; triangles 22333 and 22333; the same triangle list: True; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_PART'] | ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_PART']
+   rest: points that differ by over 0.001 mm: 168 of 12499, the most 2.813 mm; in the box (144 points): 6, the most 2.000 mm
+   attribute COLOR_0: points that differ: 0, in the box 0, the most 0.0000
+   attribute NORMAL: points that differ: 87, in the box 0, the most 1.7478
+   attribute TEXCOORD_0: points that differ: 0, in the box 0, the most 0.0000
+   attribute _PART: points that differ: 0, in the box 0, the most 0.0000
+   shapes 67 and 67; names only in the older []; only in the newer []
+   shapes whose step differs at a point by over 0.001 mm: 18 of 67
+      viseme_aa              points   702, the most 16.989 mm; in the box  140, the most 11.993 mm
+      jawOpen                points   713, the most 8.007 mm; in the box  138, the most 7.362 mm
+      mouthLowerDownRight    points   201, the most 6.640 mm; in the box   31, the most 3.018 mm
+      mouthSmileLeft         points    24, the most 1.600 mm; in the box    2, the most 1.500 mm
+      viseme_O               points   413, the most 0.850 mm; in the box    2, the most 0.059 mm
+      viseme_TH              points   415, the most 0.202 mm; in the box    3, the most 0.052 mm
+      viseme_E               points   415, the most 0.163 mm; in the box    4, the most 0.042 mm
+      viseme_kk              points   414, the most 0.136 mm; in the box    3, the most 0.035 mm
+      viseme_DD              points   410, the most 0.090 mm; in the box    2, the most 0.023 mm
+      viseme_U               points   410, the most 0.089 mm; in the box    2, the most 0.022 mm
+      viseme_RR              points   410, the most 0.088 mm; in the box    2, the most 0.022 mm
+      viseme_CH              points   410, the most 0.085 mm; in the box    2, the most 0.021 mm
+      viseme_I               points   412, the most 0.068 mm; in the box    4, the most 0.017 mm
+      viseme_nn              points   410, the most 0.062 mm; in the box    2, the most 0.016 mm
+   posed by mouthSmileLeft=0.467,mouthSmileRight=0.467,jawOpen=0.088 alone: points that differ by over 0.001 mm: 851, in the box 139, the most in the box 2.100 mm
+      point 12498 at rest  -36.15  -91.01   15.78 mm: older to newer moves +0.051 -0.085 -2.097 mm
+      point 12497 at rest  -36.48  -91.23   15.26 mm: older to newer moves +0.000 +0.000 -2.000 mm
+      point 12496 at rest  -35.86  -91.28   15.57 mm: older to newer moves -0.008 +0.080 -1.948 mm
+      point 12494 at rest  -35.21  -91.82   15.15 mm: older to newer moves +0.027 +0.255 -1.883 mm
+      point 12495 at rest  -35.86  -91.28   15.58 mm: older to newer moves -0.004 +0.188 -1.865 mm
+      point 12493 at rest  -36.38  -91.55   14.89 mm: older to newer moves -0.008 +0.298 -1.784 mm
+   by the mark _PART (5 is the mouth's piece), rest: part 0: 0 of 11731 points differ, the most 0.000 mm; part 3: 0 of 122 points differ, the most 0.000 mm; part 4: 162 of 324 points differ, the most 2.813 mm; part 5: 6 of 322 points differ, the most 2.000 mm
+   by the mark, posed as above, in the box: part 0: 116 of 121 points differ, the most 0.648 mm; part 5: 23 of 23 points differ, the most 2.100 mm
+   the step of mouthSmileLeft: part 4: 19 points differ, the most 1.600 mm; part 5: 5 points differ, the most 1.500 mm
+   the step of mouthSmileRight: part 4: 4 points differ, the most 1.100 mm
+   the step of jawOpen: part 0: 213 points differ, the most 7.362 mm; part 3: 122 points differ, the most 0.506 mm; part 4: 173 points differ, the most 1.534 mm; part 5: 205 points differ, the most 8.007 mm

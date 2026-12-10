@@ -1,0 +1,7 @@
+older in.film.glb: draw head, 15723 points, 26531 triangles, 67 shapes; newer donnie-head.film.glb: draw head, 15756 points, 26531 triangles, 67 shapes
+   in the box: 402 points of the newer; the nearest point of the older at rest: 402 of them at under 0.001 mm, the farthest 0.000 mm
+   the step of jawOpen            on the 402 paired points: differs by over 0.001 mm at 394, the most 8.528 mm; the step's own largest length there: older 36.396, newer 36.396 mm
+   the step of mouthSmileRight    on the 402 paired points: differs by over 0.001 mm at 0, the most 0.000 mm; the step's own largest length there: older 26.362, newer 26.362 mm
+   the step of mouthSmileLeft     on the 402 paired points: differs by over 0.001 mm at 0, the most 0.000 mm; the step's own largest length there: older 1.431, newer 1.431 mm
+   the step of viseme_SS          on the 402 paired points: differs by over 0.001 mm at 0, the most 0.000 mm; the step's own largest length there: older 12.750, newer 12.750 mm
+   the step of cheekSquintRight   on the 402 paired points: differs by over 0.001 mm at 0, the most 0.000 mm; the step's own largest length there: older 4.279, newer 4.279 mm

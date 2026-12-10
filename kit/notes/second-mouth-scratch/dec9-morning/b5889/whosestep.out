@@ -1,0 +1,7 @@
+paired at rest at under 0.001 mm in both: 94 of 121; the lines below read these alone; the other 27 are points a fit moved at rest and are not read
+skin points in the box: 94; farthest from their pair in the input at rest: older 0.000 mm, newer 0.000 mm
+the step of jawOpen on those points:
+   the fitted files, newer less older: differs at 89, the most 7.362 mm, mean 2.296 mm
+   the head's own files, newer less older: differs at 89, the most 7.362 mm, mean 2.296 mm
+   the first less the second (what the fits add to the change): over 0.001 mm at 0, the most 0.000 mm, mean 0.000 mm
+   each fit against its own input: older fit moves the step at 0 points, the most 0.000 mm; newer fit at 0, the most 0.000 mm
