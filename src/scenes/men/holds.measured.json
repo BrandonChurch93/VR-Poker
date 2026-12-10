@@ -1,9 +1,9 @@
 {
   "about": "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the files named in `files` (sha256): what the table's one glass does in each man's right hand by the rows of his glass.json, carried as the table carries Sal's (`salSipGlassPose`: rigidly from its rest by the hold's turn and move since `grab`). Distances in mm, with breath (tick = step x 4). A pad: the skin's points that the last bone of a finger carries most of; its distance is from the wall of the glass's solid (radius 39 mm, 85 mm tall), under 0 inside it. The bar (B621): the nearest pad 0 to 3 mm from the wall and the hand nowhere more than 1 mm inside.",
   "files": {
-    "vince-body.rough.glb": "be3a17fb295bbf56e3aec0fa097a2aaec13ba90903996832f03fda84be730353",
+    "vince-body.rough.glb": "b58801683672517e0048d764337dc015bbf553e32d3b22a9bc1ff3cc9b50b10a",
     "vince-head.rough.glb": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
-    "vince-body.film.glb": "a671ff88787f86536004e1b42935b0adebd0213bbf4651c8ede2275571529292",
+    "vince-body.film.glb": "b026b3946d8e27f3be815572b6d6c6781c44fdd8387597c37a65309cc24da38b",
     "vince-head.film.glb": "e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9",
     "donnie-body.rough.glb": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",
     "donnie-head.rough.glb": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
