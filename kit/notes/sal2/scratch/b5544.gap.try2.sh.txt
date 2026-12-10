@@ -1,0 +1,3 @@
+#!/bin/bash
+# try2.sh <film lid> <rough lid>: try.py's lines, short: cell: G1 base -> with; sheet px {before}; wing a -> b
+python3 /tmp/k/gap/try.py $1 $2 2>&1 | sed -E 's/: G1 base ([0-9]+) \(of which[^)]*\); with the sheet ([0-9]+) \(ends on the left wing ([0-9]+)\); the sheet shows on ([0-9]+) px, before: (\{[^}]*\}); left wing px ([0-9]+) -> ([0-9]+)/ G1 \1>\2 | px \4 \5 | wing \6>\7/'

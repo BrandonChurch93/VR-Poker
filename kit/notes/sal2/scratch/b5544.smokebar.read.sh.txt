@@ -1,0 +1,42 @@
+#!/bin/bash
+# SCRATCH B5500 (1): the smoke bar's commit read on 8fe04290 (the commit itself) and on the stopped pair 3b5bb935; then back to the branch.
+cd /home/user/workspace/vr; D=/tmp/k/smokebar; S=$D/state
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+until grep -q DONE /tmp/k/cap36/join3.befores.state 2>/dev/null; do sleep 5; done
+C=$(cat $D/commit); F=tests/scene.sal.actions-props.test.ts
+echo "START $(now) status lines $(git status --short | wc -l)" > $S
+git checkout -q --detach $C || { echo "CHECKOUT FAILED" >> $S; exit 1; }
+echo "ON $(git rev-parse HEAD)" >> $S
+npx tsc --noEmit > $D/tsc.log 2>&1; echo "TSC EXIT $? $(now)" >> $S
+npx vitest run $F --project unit > $D/file.on8fe.log 2>&1; echo "FILE on commit EXIT $? $(now) | $(sed 's/\x1b\[[0-9;]*m//g' $D/file.on8fe.log | grep -E '^ +Tests ' | tr -s ' ')" >> $S
+# the mutant: the new line, the cigar turned +8 degrees by a scratch mock of the faces' names
+python3 - <<'PY'
+s=open('/home/user/workspace/vr/tests/scene.sal.actions-props.test.ts').read()
+k=s.index('\nimport ')
+s=s[:k]+'''
+import { vi } from "vitest";
+vi.mock("../src/faces/names", async (orig) => {
+  const m = (await orig()) as Record<string, unknown>;
+  const deg = Number(process.env.CIG_DEG ?? "0");
+  if (!deg) return m;
+  const t = (deg * Math.PI) / 180;
+  const p = [-0.012004, -0.001939];
+  const off = [p[0]! - (p[0]! * Math.cos(t) - p[1]! * Math.sin(t)), p[1]! - (p[0]! * Math.sin(t) + p[1]! * Math.cos(t)), 0];
+  return { ...m, OWN_POSE: { ...(m.OWN_POSE as object), Sal: { offsetM: off, turnZRad: t } } };
+});
+'''+s[k:]
+open('/home/user/workspace/vr/tests/zz.smokebar.test.ts','w').write(s)
+PY
+for d in 8 5; do CIG_DEG=$d npx vitest run tests/zz.smokebar.test.ts --project unit -t "verifies tap-ash" > $D/mutant$d.log 2>&1; echo "MUTANT +$d deg EXIT $? $(now) | $(sed 's/\x1b\[[0-9;]*m//g' $D/mutant$d.log | grep -E 'AssertionError' | head -1 | cut -c1-160)" >> $S; done
+rm -f tests/zz.smokebar.test.ts
+/tmp/k/cap36/join3.sh smokebar; cat /tmp/k/cap36/join3.smokebar.state >> $S
+# the stopped pair
+git checkout -q --detach 3b5bb9351 || { echo "CHECKOUT 3b5 FAILED" >> $S; exit 1; }
+echo "ON $(git rev-parse HEAD)" >> $S
+npx vitest run $F --project unit > $D/file.pair.old.log 2>&1; echo "FILE on the pair, old line EXIT $? $(now) | $(sed 's/\x1b\[[0-9;]*m//g' $D/file.pair.old.log | grep -E '^ +Tests |AssertionError' | tr -s ' ' | head -3 | tr '\n' '|' | cut -c1-260)" >> $S
+git show $C:$F > $F
+npx vitest run $F --project unit > $D/file.pair.new.log 2>&1; echo "FILE on the pair, new line EXIT $? $(now) | $(sed 's/\x1b\[[0-9;]*m//g' $D/file.pair.new.log | grep -E '^ +Tests |AssertionError' | tr -s ' ' | head -3 | tr '\n' '|' | cut -c1-260)" >> $S
+git checkout -q -- $F
+git checkout -q agent/sal2-befores-row; echo "BACK $(git rev-parse --abbrev-ref HEAD) $(git rev-parse --short HEAD) status lines $(git status --short | wc -l) $(now)" >> $S
+echo ALLDONE >> $S

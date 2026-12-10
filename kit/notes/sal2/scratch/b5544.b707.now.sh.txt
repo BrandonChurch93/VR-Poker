@@ -1,0 +1,6 @@
+#!/bin/bash
+# now.sh <tag> [KEEP] [SYS]: the b707 row file (scratch copy tests/zz.b707x.test.ts) on the tree as it stands, seed 3's rows and the list row
+cd /home/user/workspace/vr
+echo "START $1 keep=$2 sys=$3 $(TZ=America/Boise date '+%-I:%M:%S %p')" >> /tmp/k/b707/state
+B707_KEEP=$2 B707_SYS=$3 FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men npx vitest run tests/zz.b707x.test.ts -t "seed 3|longest list" > /tmp/k/b707/$1.log 2>&1
+echo "END $1 exit $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> /tmp/k/b707/state

@@ -1,0 +1,8 @@
+#!/bin/bash
+# SCRATCH B5479 (4): the tap-ash row's numbers with Sal's cigar turned by 0, 2.5, 3, 5, 8, 12 degrees
+cd /home/user/workspace/vr
+for d in 0 2.5 3 5 8 12; do
+  CIG_DEG=$d FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men npx vitest run tests/zz.cigar.test.ts -t "verifies tap-ash" > /tmp/k/cigar/deg$d.log 2>&1
+  echo "deg $d EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> /tmp/k/cigar/state
+done
+echo DONE >> /tmp/k/cigar/state

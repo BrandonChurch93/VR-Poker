@@ -1,0 +1,25 @@
+// SCRATCH B5397 (3): the marks of Sal's actions that lay his fan down, by his scene's own keys (src/scenes/sal/puppet), ticks after the action begins.
+import { describe, it } from "vitest";
+import { marksOf, actionSeconds } from "../src/scenes/sal/puppet/api";
+import { SAL_FLAT_TABLE_ACTIONS } from "../src/scenes/table/cards";
+import seconds from "../src/scenes/sal/built/seconds.json";
+import { config, clockNumbers } from "../src/core/config";
+describe("SCRATCH B5397 marks", () => {
+  it("reads", () => {
+    const clock = clockNumbers(config); const out: string[] = [`tickHz ${clock.tickHz} puppetStepHz ${clock.puppetStepHz}`];
+    const steps = seconds.steps as Record<string, number>;
+    for (const action of [...SAL_FLAT_TABLE_ACTIONS]) for (const variant of [0, 1, 2]) {
+      const clip = `sal.action.${action.replace(/ /g, "-")}.${variant + 1}`; const st = steps[clip];
+      for (const args of [[], ["You", "Vince", "Donnie", "Sal"]] as (string | number)[][]) {
+        let secs = NaN; try { secs = actionSeconds(action, args); } catch (e) { secs = NaN; }
+        for (const [how, len] of [["clip", st ? st * 4 : NaN], ["seconds", Math.round(secs * clock.tickHz)]] as [string, number][]) {
+          if (!Number.isFinite(len)) continue;
+          let marks: { mark: string; tick: number }[] = [];
+          try { marks = marksOf({ action, variant, args, actionSince: 0, actionUntil: len } as never, "Sal"); } catch (e) { out.push(`${action}.${variant + 1} args ${args.length} ${how}: ${(e as Error).message.slice(0, 80)}`); continue; }
+          out.push(`${action}.${variant + 1} args ${args.length} length by ${how} ${len} ticks: ${marks.slice(0, 4).map((m) => `${m.mark}@${m.tick}`).join(", ")}${marks.length > 4 ? ` … (${marks.length})` : ""}`);
+        }
+      }
+    }
+    console.log("B5397_MARKS\n" + out.join("\n"));
+  });
+});

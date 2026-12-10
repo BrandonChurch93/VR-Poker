@@ -1,0 +1,35 @@
+# SCRATCH B5544 (4) / B5551 (5): ONE strip of the keys' take from the seat in drawn steps, both tiers: 'base' (0ababe66) against
+# 'trial' (6d94b5d7), sides by the lot of lot.py (sheet_key.json); 4 rows: film, rough, and one tier shown twice more (once the same
+# sides, once the sides changed), every row of its own draws (B5116 (2)). Cells as drawn, not scaled: each step is the px
+# x 430..810, y 410..750 of the 1280 x 960 still from the seat. The key goes to the lead alone; no key and no record is committed.
+import json, os, hashlib
+from PIL import Image, ImageDraw, ImageFont
+D='/tmp/k/keys/v4/sheet'; DR='/tmp/k/keys/v4/d'
+font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',13)
+AGES=[10,20,29,44,58,68]; BOX=(430,410,810,750); CW,CH=BOX[2]-BOX[0],BOX[3]-BOX[1]
+K=json.load(open(D+'/sheet_key.json')); rows=K['rows']
+G=4; PAD=10; LAB=24; TOP=52; SL=18
+cellW=3*CW+2*G; cellH=2*(CH+SL)+G
+Wd=PAD+2*(cellW+PAD); Ht=TOP+len(rows)*(LAB+cellH+PAD)
+Sh=Image.new('RGB',(Wd,Ht),(255,255,255)); d=ImageDraw.Draw(Sh)
+d.text((PAD,8),"Strip sal_keys_b5544: the dealer (Sal) takes the staked keys from the middle of the table; seen from the player's seat. Each cell: 6 steps of the same take, in order (1 to 6), left to right, top row first.",fill=(0,0,0),font=font)
+d.text((PAD,28),"Steps 1 to 6 are 0.17, 0.33, 0.48, 0.73, 0.97 and 1.13 s after the take begins, the same in every cell. Cells 1, 2: order by lot for each row. Px as drawn, not scaled.",fill=(0,0,0),font=font)
+y=TOP; rec=[]
+for ri,r in enumerate(rows):
+    for ci,k in enumerate(r['kinds']):
+        x=PAD+ci*(cellW+PAD); lab=f"row {ri+1}, cell {ci+1}, {r['tier']}"; d.text((x,y+4),lab,fill=(0,0,0),font=font)
+        for si,a in enumerate(AGES):
+            p=f"{DR}/{k}_{r['tier']}_{r['draw']}/{r['tier']}.age{a:02d}.png"; full=Image.open(p).convert('RGB'); assert full.size==(1280,960),(p,full.size)
+            px=x+(si%3)*(CW+G); py=y+LAB+(si//3)*(CH+SL+G)
+            d.text((px,py+2),f"step {si+1}",fill=(0,0,0),font=font); Sh.paste(full.crop(BOX),(px,py+SL))
+            rec.append(dict(row=ri+1,cell=ci+1,step=si+1,age=a,kind=k,tier=r['tier'],draw=r['draw'],what=r['what'],file=p,crop=BOX,sha256=hashlib.sha256(open(p,'rb').read()).hexdigest()))
+    y+=LAB+cellH+PAD
+out=D+'/strip_sal_keys_b5544.png'; Sh.save(out,optimize=True)
+tally={k:[sum(1 for r in rows if r['kinds'][c]==k) for c in range(2)] for k in ['base','trial']}
+# the same kind, tier and step drawn more than once: are the files px for px one picture?
+same={}
+for e in rec:
+    same.setdefault((e['kind'],e['tier'],e['step']),set()).add(e['sha256'])
+again={f"{k[0]} {k[1]} step {k[2]}":len(v) for k,v in same.items() if sum(1 for e in rec if (e['kind'],e['tier'],e['step'])==k)>1}
+json.dump({'record':rec,'tally by cell':tally,'draws of one kind, tier, step: how many different files':again},open(D+'/sheet_record.json','w'),indent=1)
+print(Sh.size, os.path.getsize(out), hashlib.sha256(open(out,'rb').read()).hexdigest(), 'tally', tally, 'different files among repeats', sorted(set(again.values())))

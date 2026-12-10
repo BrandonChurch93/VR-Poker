@@ -1,0 +1,43 @@
+# SCRATCH B5479 (4): the row's own sum (tests/scene.sal.actions-props, tap-ash): thread middle = start + (drift.x*dg, u*high, drift.z*dg), dg = u*(1.65-0.65u), u in 0..1 step 0.025; least distance to either eye. What start, lag or drift holds 0.13 m.
+import math
+eyes=[(0.06281,1.27578,-0.60047),(-0.06528,1.27496,-0.60043)]
+tips={0:(0.09590,1.08689,-0.55347),2.5:(0.09604,1.09288,-0.55433),3:(0.09599,1.09409,-0.55443),5:(0.09591,1.09890,-0.55517),8:(0.09537,1.10613,-0.55606),12:(0.09409,1.11576,-0.55723)}
+tips46={0:(-0.14581,0.99987,-0.38319),2.5:(-0.14170,1.00224,-0.38496),3:(-0.14103,1.00270,-0.38528),5:(-0.13765,1.00452,-0.38696),8:(-0.13303,1.00714,-0.38957),12:(-0.12693,1.01042,-0.39357)}
+def clear(tip,drift=(0.25,-0.02),high=0.62,fine=False):
+    best=9;bu=0
+    n=40 if not fine else 4000
+    for i in range(n+1):
+        u=i/n; dg=u*(1.65-0.65*u)
+        p=(tip[0]+drift[0]*dg,tip[1]+u*high,tip[2]+drift[1]*dg)
+        for e in eyes:
+            d=math.dist(p,e)
+            if d<best: best=d;bu=u
+    return best,bu
+def solve(f,lo,hi):
+    for _ in range(60):
+        mid=(lo+hi)/2
+        if f(mid)>=0.13: hi=mid
+        else: lo=mid
+    return hi
+for a,t in tips.items():
+    c,u=clear(t)
+    row=f"deg {a}: clearance {c*1000:.2f} mm (u {u:.3f}; short of 130 by {max(0,(0.13-c))*1000:.2f})"
+    if c<0.13:
+        # start moved by s metres along +x (away from his left eye)
+        sx=solve(lambda s:clear((t[0]+s,t[1],t[2]))[0],0,0.05)
+        sy=solve(lambda s:clear((t[0],t[1]-s,t[2]))[0],0,0.05)
+        sz=solve(lambda s:clear((t[0],t[1],t[2]+s))[0],0,0.05)
+        # lag: the start a share f of the puppet step behind the tip, on the straight line from step 46's tip
+        t0=tips46[a]
+        lf=solve(lambda f:clear(tuple(t[i]+(t0[i]-t[i])*f for i in range(3)))[0],0,1)
+        lagmm=math.dist(t,t0)*lf*1000
+        dx=solve(lambda d:clear(t,(d,-0.02))[0],0.25,1.0)
+        dz=solve(lambda d:clear(t,(0.25,d))[0],-0.02,1.0)
+        hi=solve(lambda h:clear(t,high=h)[0],0.62,3.0) if clear(t,high=3.0)[0]>=0.13 else None
+        lo=None
+        row+=f"; START moved +x {sx*1000:.2f} mm, or down {sy*1000:.2f} mm, or +z (toward the table) {sz*1000:.2f} mm; LAG {lf:.4f} of the puppet step = {lf*4:.3f} tick = {lagmm:.2f} mm behind (step 46 to 47 the tip goes {math.dist(t,t0)*1000:.0f} mm); DRIFT x {dx:.4f} (now 0.25) or drift z {dz:.4f} (now -0.02); HIGH {hi}"
+    print(row)
+# slope and the angle where 0.13 is met
+ks=sorted(tips); 
+for a,b in zip(ks,ks[1:]): print(f"{a}..{b} deg: {(clear(tips[b])[0]-clear(tips[a])[0])*1000/(b-a):.3f} mm a degree")
+c25=clear(tips[2.5])[0]; c3=clear(tips[3])[0]; print("130 mm met at", 2.5+0.5*(c25-0.13)/(c25-c3), "deg (straight line between 2.5 and 3)")

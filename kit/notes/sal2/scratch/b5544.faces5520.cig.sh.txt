@@ -1,0 +1,11 @@
+#!/bin/bash
+cd /home/user/workspace/vr
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+O=/tmp/k/faces5520
+FILES=$(rg -l "cigar|cigarTip|smoke" tests/scene.sal.*.test.ts tests/world.sal.*.test.ts | grep -v browser | sort | tr '\n' ' ')
+echo "$FILES" > $O/cig.files
+echo "cig start $(TZ=America/Boise date '+%-I:%M:%S %p') $(git rev-parse HEAD)" >> $O/state
+s=$(date +%s)
+npx vitest run $FILES --project unit --reporter=default --reporter=json --outputFile.json=$O/cig.json > $O/cig.log 2>&1
+echo "cig exit $? $(( $(date +%s) - s )) s $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $O/state
+echo "cig done" >> $O/state

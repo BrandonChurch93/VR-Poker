@@ -1,0 +1,60 @@
+# SCRATCH B5385 (6): can ONE form hold (a) to (f)? Offline, on the 12 base draws (c9dc57f9), no page, no build.
+# For each head px of the gap in each view: points on that eye's ray before the head (1 to 80 mm before it, by mm).
+# A point is read in all 6 views of its tier (3 ticks, close and seat; the body's file frame is one, the head moves):
+#   HID   behind what is drawn there (hidden: no px changes)        GAP   before a gap head px (wanted)
+#   WING  before a wing px (bar (a) broken)   SHIRT/TIE/WAIST before that cloth (G3 or another part hidden)
+#   COAT  before a coat px (cloth over cloth: seen, an edge may show)   HEAD  before a head px that is not of the gap
+import numpy as np, sys, json
+sys.path.insert(0, '/tmp/k/gap'); import ev
+EPS = 0.0003
+def cls(w, R):
+    q = w.proj(R); x = np.rint(q[:, 0]).astype(int); y = np.rint(q[:, 1]).astype(int); d = q[:, 2]
+    ok = (x >= 0) & (x < w.W) & (y >= 0) & (y < w.H) & (d > 0.05)
+    out = np.full(len(R), 'OUT', dtype=object); xi, yi = np.clip(x, 0, w.W - 1), np.clip(y, 0, w.H - 1)
+    k = w.kind[yi, xi]; hid = d > w.DEP[yi, xi] + EPS; g = w.gaphead[yi, xi]
+    lab = np.where(k == 'none', 'AIR', np.where(hid, 'HID', np.where(g, 'GAP', np.where(k == 'head', 'HEAD', np.where((k == 'wing') | (k == 'LWING'), 'WING', np.where(k == 'sal_jacket', 'COAT', np.where(k == 'other', 'OTHER', 'SHIRT')))))))
+    out[ok] = lab[ok]; return out
+res = {}
+for tier, pre in (('rough', 'r44'), ('film', 'f44')):
+    V = ev.draws('^' + pre)
+    tot = dict(px=0, strict=0, loose=0, none=0); why = {}
+    for v in V:
+        m = v.gaphead; n = int(m.sum())
+        if not n: print(tier, v.name, 'gap head px 0'); continue
+        W = np.c_[v.WX[m], v.WY[m], v.WZ[m]]; ys, xs = np.nonzero(m); L = np.linalg.norm(W - v.eye, axis=1)
+        mm = np.arange(1, 81); strict = np.zeros((n, len(mm)), bool); loose = np.zeros((n, len(mm)), bool); wingat = np.zeros((n, len(mm)), bool); labs = []
+        for i, k in enumerate(mm):
+            R = v.eye + (W - v.eye) * ((L - k / 1000.0) / L)[:, None]; F = v.file(R)
+            st = np.ones(n, bool); lo = np.ones(n, bool); wg = np.zeros(n, bool)
+            for w in V:
+                c = cls(w, w.room(F))
+                st &= np.isin(c, ['HID', 'GAP', 'OUT']); lo &= np.isin(c, ['HID', 'GAP', 'OUT', 'COAT']); wg |= (c == 'WING')
+                if w is v: assert True
+            strict[:, i], loose[:, i], wingat[:, i] = st, lo, wg
+        s_any = strict.any(1); l_any = loose.any(1)
+        # the depth range that is strict-free: least and most mm before the head
+        first = np.where(s_any, mm[np.argmax(strict, 1)], 0); width = strict.sum(1)
+        # the reason at 1 mm before the head for those with no strict depth
+        R1 = v.eye + (W - v.eye) * ((L - 0.001) / L)[:, None]; F1 = v.file(R1); r = {}
+        for w in V:
+            c = cls(w, w.room(F1))
+            for lab in set(c[~s_any]):
+                if lab in ('HID', 'GAP', 'OUT'): continue
+                r[f'{lab} in {w.name}'] = r.get(f'{lab} in {w.name}', 0) + int(((c == lab) & ~s_any).sum())
+        print(f'{tier} {v.name}: gap head px {n}; with a depth free in all 6 views (hidden or over the gap only) {int(s_any.sum())}; with a depth free if cloth over coat is let {int(l_any.sum())}; with none {int((~l_any).sum())}; free depths per px (mm of 80) 10/50/90 {np.percentile(width[s_any], [10, 50, 90]).tolist() if s_any.any() else None}; nearest free depth before the head 50/90 {np.percentile(first[s_any], [50, 90]).tolist() if s_any.any() else None}; at 1 mm before the head, what blocks those with none: {r}')
+        tot['px'] += n; tot['strict'] += int(s_any.sum()); tot['loose'] += int(l_any.sum()); tot['none'] += int((~l_any).sum())
+        # the slit: gap head px that touch a wing px in this view (4-neighbour): the head's depth less the wing's beside it, mm
+        wg4 = np.zeros_like(m); wm = (v.kind == 'wing') | (v.kind == 'LWING')
+        wg4[:, 1:] |= wm[:, :-1]; wg4[:, :-1] |= wm[:, 1:]; wg4[1:] |= wm[:-1]; wg4[:-1] |= wm[1:]
+        t = m & wg4
+        if t.any():
+            yy, xx = np.nonzero(t); room = []
+            for y, x in zip(yy, xx):
+                ds = [v.DEP[y + dy, x + dx] for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)) if wm[y + dy, x + dx]]
+                room.append((v.DEP[y, x] - max(ds)) * 1000)
+            room = np.array(room)
+            # and of those: is a point 1 mm before the head there free strictly in all 6 views
+            idx = [int(np.nonzero((ys == y) & (xs == x))[0][0]) for y, x in zip(yy, xx)]
+            print(f'    gap head px that touch the wing {int(t.sum())}: the head lies behind the wing beside it by mm 10/50/90 {np.round(np.percentile(room, [10, 50, 90]), 1).tolist()}, least {room.min():.1f}; of them with a free depth {int(s_any[idx].sum())}')
+    print(tier, 'SUM', tot); res[tier] = tot
+json.dump(res, open('/tmp/k/gap/feas.json', 'w'))

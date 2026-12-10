@@ -1,0 +1,21 @@
+# SCRATCH B5544 (4): the lot of the ONE strip of the keys' take, drawn before the draws.
+# Kinds: 'base' = 0ababe66 (the first table's 09c7bcdb + the red row; no part for the keys), 'trial' = 6d94b5d7's src (tree 0328927c).
+# Rows: film and rough once each (the two with opposite sides, which way by lot); one tier by lot shown twice more: once with the
+# same sides (the row shown twice) and once with its sides changed (the pair with its sides changed). So each kind lies twice in each
+# place. Every row is drawn anew (B5116 (2)): row n of a tier uses that tier's draw number n of each kind. Row order by lot.
+import json, os, secrets
+D='/tmp/k/keys/v4/sheet'; keyp=D+'/sheet_key.json'
+assert not os.path.exists(keyp), 'the lot is drawn once'
+rng=secrets.SystemRandom()
+o=['base','trial']; rng.shuffle(o)
+tiers=['film','rough']; X=rng.choice(tiers)
+first={'film':o[:], 'rough':o[::-1]}
+rows=[dict(tier='film',kinds=first['film'],draw=1,what='first'),dict(tier='rough',kinds=first['rough'],draw=1,what='first'),
+      dict(tier=X,kinds=first[X][:],draw=2,what='shown twice (same sides)'),dict(tier=X,kinds=first[X][::-1],draw=3,what='sides changed')]
+rng.shuffle(rows)
+tally={k:[sum(1 for r in rows if r['kinds'][c]==k) for c in range(2)] for k in o}
+assert all(v==2 for k in tally for v in tally[k]), tally
+json.dump({'rows':rows,'thrice':X},open(keyp,'w'))
+n={t:(3 if t==X else 1) for t in tiers}
+open(D+'/draws.txt','w').write(''.join(f"{k}_{t}_{i} {t}\n" for k in ['base','trial'] for t in tiers for i in range(1,n[t]+1)))
+print('lot drawn; draws.txt written (the draws alone, no sides):'); print(open(D+'/draws.txt').read())

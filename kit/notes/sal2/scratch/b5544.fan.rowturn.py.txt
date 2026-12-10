@@ -1,0 +1,85 @@
+# SCRATCH B5397 (4): the row's turn. tests/scene.sal.smoke-track.test.ts, the third part of the fan's row: the way's end is read from the world.
+p = '/home/user/workspace/vr/tests/scene.sal.smoke-track.test.ts'; s = open(p).read()
+a = '''        // (Up by 2 mm at most: at the way's end a card is laid on the edge of the card of the row it overlaps.)
+        for (let n = 0; n <= FAN_WAY_TICKS; n++) {
+          if (n > 0) tableSystem.step(simWorld, {} as never, 164 + n, ctx);
+          for (const t of row) {
+            const was = inHand.get(t.id)!;
+            expect(t.data.faceUp).toBe(false);
+            expect(dist3(t.p, was), `sip.${variant + 1} ${t.id} tick ${164 + n}: its step`).toBeLessThanOrEqual(0.06);
+            expect(t.p[1], `sip.${variant + 1} ${t.id} tick ${164 + n}: never up`).toBeLessThanOrEqual(was[1] + 0.002);
+            inHand.set(t.id, [t.p[0], t.p[1], t.p[2]]);
+          }
+        }
+        for (const t of row) {
+'''
+b = '''        // (Up by 2 mm at most: at the way's end a card is laid on the edge of the card of the row it overlaps.)
+        // The lead's B5397 (4), Dec 9, 2026: the way's END is read from the world (no card of his row holds
+        // `data.fanUp`), not counted as FAN_WAY_TICKS steps: FAN_WAY_TICKS is how many steps of the way there
+        // are, and a tick his body steps may take none of them. The ceiling is Sal's scene's own:
+        // FAN_WAY_TICKS * 4 / 3 steps of the world (twelve steps of the way at three ticks in four). What the
+        // row was written to catch (293b66fe, Call 252: his fan stayed on his left hold as the hand lifted to
+        // drink, the cards across his mouth and nose) is held by all four: the fan is out of his hand on the
+        // lay's step (above); every step to the end is 60 mm or under and never up; the end comes inside the
+        // ceiling; then every card lies on the felt.
+        let wayEnd = -1;
+        for (let n = 0; n <= FAN_WAY_CEILING && wayEnd < 0; n++) {
+          if (n > 0) tableSystem.step(simWorld, {} as never, 164 + n, ctx);
+          for (const t of row) {
+            const was = inHand.get(t.id)!;
+            expect(t.data.faceUp).toBe(false);
+            expect(dist3(t.p, was), `sip.${variant + 1} ${t.id} tick ${164 + n}: its step`).toBeLessThanOrEqual(0.06);
+            expect(t.p[1], `sip.${variant + 1} ${t.id} tick ${164 + n}: never up`).toBeLessThanOrEqual(was[1] + 0.002);
+            inHand.set(t.id, [t.p[0], t.p[1], t.p[2]]);
+          }
+          if (row.every((t) => typeof t.data.fanUp !== "number")) wayEnd = n;
+        }
+        console.log(`B5397_FAN_WAY sip.${variant + 1}: no card of his row has a way left from step ${wayEnd} after the lay's (ceiling ${FAN_WAY_CEILING})`);
+        expect(wayEnd, `sip.${variant + 1}: the way's end within ${FAN_WAY_CEILING} steps of the lay's`).toBeGreaterThanOrEqual(0);
+        for (const t of row) {
+'''
+assert s.count(a) == 1; s = s.replace(a, b)
+c = '''      for (const variant of [0, 1, 2]) {
+        simWorld.men.Sal.action = "sip";
+        simWorld.men.Sal.variant = variant;
+        simWorld.men.Sal.actionSince = 100;
+'''
+d = '''      const FAN_WAY_CEILING = (FAN_WAY_TICKS * 4) / 3;
+''' + c
+assert s.count(c) == 1; s = s.replace(c, d)
+open(p, 'w').write(s)
+s = open(p).read()
+e = '''        expect(cardsAt(simWorld.things, "row", "Sal").length, `post-sip.${variant + 1} row empty`).toBe(0);
+      }
+'''
+f = e + '''      // Printed beside, numbers and no bar (B5397): the same lay with his body's step in each of its four places
+      // against the lay's step (the row above holds the one of since 100). Before each lay his cards are let
+      // back up their whole way, so each lay begins from his hand.
+      for (const since of [100, 101, 102, 103]) {
+        simWorld.men.Sal.action = "idle";
+        simWorld.men.Sal.actionSince = 300;
+        simWorld.men.Sal.actionUntil = 300;
+        for (let n = 0; n <= FAN_WAY_CEILING * 2; n++) tableSystem.step(simWorld, {} as never, 304 + n, ctx);
+        simWorld.men.Sal.action = "sip";
+        simWorld.men.Sal.variant = 0;
+        simWorld.men.Sal.actionSince = since;
+        simWorld.men.Sal.actionUntil = 300;
+        const inFan = cardsAt(simWorld.things, "fan", "Sal").length;
+        const was = new Map(simWorld.things.list.filter((t) => t.kind === "card").map((t) => [t.id, t.p[1]]));
+        tableSystem.step(simWorld, {} as never, 164, ctx);
+        const row = cardsAt(simWorld.things, "row", "Sal");
+        let end = -1;
+        let rise = 0;
+        for (let n = 0; n <= FAN_WAY_CEILING * 1.5; n++) {
+          if (n > 0) tableSystem.step(simWorld, {} as never, 164 + n, ctx);
+          for (const t of row) {
+            rise = Math.max(rise, t.p[1] - (was.get(t.id) ?? t.p[1]));
+            was.set(t.id, t.p[1]);
+          }
+          if (end < 0 && row.every((t) => typeof t.data.fanUp !== "number")) end = n;
+        }
+        console.log(`B5397_FAN_WAY since ${since}: ${inFan} cards in his hand before the lay, ${row.length} laid; the way's end at step ${end} after the lay's; the greatest rise of a card in one step, to step ${FAN_WAY_CEILING * 1.5}, ${(rise * 1000).toFixed(1)} mm`);
+      }
+'''
+assert s.count(e) == 1; s = s.replace(e, f)
+open(p, 'w').write(s)

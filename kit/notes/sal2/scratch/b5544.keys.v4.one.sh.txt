@@ -1,0 +1,7 @@
+#!/bin/bash
+# one.sh <name> <tier>: the take's stills, the tree as it stands
+cd /home/user/workspace/vr
+D=/tmp/k/keys/v4/d; mkdir -p $D/$1
+echo "TREE $(git rev-parse HEAD) $(git status --short | wc -l) changed; body $(sha256sum public/assets/men/sal-body.$2.glb | cut -c1-8) head $(sha256sum public/assets/men/sal-head.$2.glb | cut -c1-8); START $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/$1.log
+FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men timeout 1200 node /tmp/k/keys/v4/take.mjs $D/$1 $2 >> $D/$1.log 2>&1
+echo "EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/$1.log

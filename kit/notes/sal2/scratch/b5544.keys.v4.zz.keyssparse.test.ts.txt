@@ -1,0 +1,45 @@
+// SCRATCH B5544 (4): is his drawn pose at a tick the same when the ticks before it were not drawn? Read only.
+import * as THREE from "three";
+import { afterEach, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps } from "../src/scenes/table/handsteps";
+import { readTheList } from "../src/sound/testing/listread";
+
+const AGES = [10, 20, 29, 44, 58, 68];
+const off: (() => void)[] = [];
+afterEach(() => { while (off.length) off.pop()!(); forgetNoSteps(); });
+const pass = async (tier: "film" | "rough", every: boolean) => {
+  const man = await joinFromDisk(tier);
+  seatSal(man, config);
+  const un = registerSalHandSteps(man, config);
+  const night = startNight({ preset: "night.first", seed: 7, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  while (!(world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === "keys_lost")) night.engine.step(1);
+  const lost = world.tick; const out: number[][] = []; const v = new THREE.Vector3();
+  const bones = man.bones.filter((o) => /_R$/.test(o.name) || /spine|chest|neck|head/.test(o.name));
+  for (let age = -1; age <= 68; age++) {
+    if (every || AGES.includes(age)) {
+      man.drawAt(world, world.tick); man.root.updateMatrixWorld(true);
+      if (AGES.includes(age)) { const row: number[] = []; for (const b of bones) { b.getWorldPosition(v); row.push(v.x, v.y, v.z); } out.push(row); }
+    }
+    night.engine.step(1);
+  }
+  un(); forgetNoSteps();
+  return { lost, out, names: bones.map((b) => b.name) };
+};
+it("sparse draw against every tick", async () => {
+  await readTheList();
+  const tier = (process.env.SPARSE_TIER ?? "rough") as "film" | "rough";
+  const a = await pass(tier, true), b = await pass(tier, false), c = await pass(tier, true);
+  for (const [name, x] of [["only the kept ticks drawn", b], ["every tick drawn, a second time", c]] as const) {
+    const line: string[] = [];
+    AGES.forEach((age, k) => { let most = 0, at = ""; for (let i = 0; i < a.out[k]!.length; i += 3) { const d = Math.hypot(a.out[k]![i]! - x.out[k]![i]!, a.out[k]![i + 1]! - x.out[k]![i + 1]!, a.out[k]![i + 2]! - x.out[k]![i + 2]!); if (d > most) { most = d; at = a.names[i / 3]!; } } line.push(`age ${age}: ${(most * 1000).toFixed(3)} mm ${at}`); });
+    console.log(`SPARSE ${tier} (keys_lost ${a.lost}/${x.lost}), ${name} against every tick drawn, the furthest bone of ${a.names.length}: ${line.join("; ")}`);
+  }
+  expect(1).toBe(1);
+}, 600_000);

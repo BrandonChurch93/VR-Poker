@@ -1,0 +1,40 @@
+# SCRATCH B5479 (5), B5500 (2): the keys' part laid into man.ts and handsteps.ts (keys.ts is copied beside them).
+import shutil
+R='/home/user/workspace/vr/src/scenes/sal/built/'
+shutil.copy('/tmp/k/keys/v2/keys.ts', R+'keys.ts')
+def rep(p,a,b):
+    s=open(p).read(); assert s.count(a)==1,(p,s.count(a),a[:60]); open(p,'w').write(s.replace(a,b))
+m=R+'man.ts'
+rep(m,'import { makeServeRig, serveLeanAt, type ServePlan } from "./serve";\n','import { keysMoveOf, keysPlanAt } from "./keys";\nimport { makeServeRig, serveLeanAt, type ServePlan } from "./serve";\n')
+rep(m,'    let isTakeOffPlan = false;\n','    let isTakeOffPlan = false;\n    // B5479 (5), a scratch build: his right hand at the keys he takes (./keys.ts).\n    let isKeysPlan = false;\n')
+rep(m,'''        leanRad = servePlan ? servePlan.leanRad : served ? served.leanRad : 0;
+      }
+''','''        leanRad = servePlan ? servePlan.leanRad : served ? served.leanRad : 0;
+      }
+      if (!servePlan) {
+        const keysMove = keysMoveOf(worldThings, s, safeTick);
+        if (keysMove) {
+          body.holds.R.getWorldPosition(restHoldV);
+          const keysPlan = keysPlanAt(keysMove, safeTick, serveRig.measureRestShoulders(), [restHoldV.x, restHoldV.y, restHoldV.z], serveRig.palmReachM);
+          if (keysPlan) {
+            servePlan = keysPlan;
+            isKeysPlan = true;
+            leanRad = Math.max(leanRad, keysPlan.leanRad);
+          }
+        }
+      }
+''')
+rep(m,'      if (!isTakeOffPlan && !servePlan.underTable && (','      if (!isTakeOffPlan && !isKeysPlan && !servePlan.underTable && (')
+h=R+'handsteps.ts'
+rep(h,'import { HOME_PERFORMANCE, playedFor } from "./played";\n','import { HOME_PERFORMANCE, playedFor } from "./played";\nimport { KEYS_TICKS, keysHoldAt } from "./keys";\n')
+rep(h,'''    if (move.seat !== "Sal") return null;
+''','''    if (move.seat !== "Sal") return null;
+
+    // 0. THE KEYS ("take the keys", B5479 (5), a scratch build): no clip; the part is ./keys.ts, the same way the drawer steers his right arm on.
+    if (move.kind === "keys") {
+      const touch = Math.max(move.first, move.actionSince + KEYS_TICKS.touch);
+      const letGo = Math.max(touch, move.actionSince + KEYS_TICKS.letGo);
+      return { touch, letGo, holdAt: (tick: number) => keysHoldAt(move.from, move.to, move.from, tick - move.actionSince) };
+    }
+''')
+print('patched')

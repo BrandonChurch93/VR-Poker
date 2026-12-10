@@ -1,0 +1,25 @@
+# SCRATCH B5385 (6)(d): the added cloth against the coat beside it, on the closed build's draws in hand (trial, close eye, ticks 0, 58, 124).
+import sys, json, numpy as np
+sys.path.insert(0, '/tmp/k/gap/dark'); from dark import tri_dist
+import importlib.util, io, contextlib
+src = open('/tmp/k/gap/dark/shade.py').read(); pre = src[:src.index('q = lambda')]; exec(pre)
+q = lambda v: [round(float(np.percentile(v, k)), 1) for k in (10, 50, 90)] if len(v) else None
+for tier, lidf in (('rough', '/tmp/k/gap/lid.rough.f.json'), ('film', '/tmp/k/gap/lid.film.e.json')):
+  for tick in (0, 58, 124):
+    on = load(f's_trial_{tier}_close_t{tick}', tier); lid = json.load(open(lidf)); LP = np.array(lid['P'], float); LT = np.array(lid['T'], int)
+    ys, xs = np.nonzero(on.coat); p = on.F[ys, xs]; nb = ((p >= LP.min(0) - 0.003) & (p <= LP.max(0) + 0.003)).all(1); dmin = np.full(len(p), 9.0)
+    for t in LT: dmin[nb] = np.minimum(dmin[nb], tri_dist(p[nb], LP[t[0]], LP[t[1]], LP[t[2]]))
+    add = np.zeros(on.coat.shape, bool); add[ys[dmin < 0.0004], xs[dmin < 0.0004]] = True
+    ay, ax = np.nonzero(add); box = np.zeros(add.shape, bool); box[max(0, ay.min() - 60):ay.max() + 61, max(0, ax.min() - 60):ax.max() + 61] = True; ref = on.coat & ~add & box
+    lum = on.lum; lo, hi = np.percentile(lum[ref], [10, 90]); share = float(((lum[add] >= lo) & (lum[add] <= hi)).mean())
+    bo = []; nbk = 0
+    for sy, sx in ((0, 1), (1, 0), (0, -1), (-1, 0)):
+        sh = np.zeros_like(ref); src_ = ref
+        if sx == 1: sh[:, :-1] = src_[:, 1:]
+        if sx == -1: sh[:, 1:] = src_[:, :-1]
+        if sy == 1: sh[:-1] = src_[1:]
+        if sy == -1: sh[1:] = src_[:-1]
+        b = add & sh; yy, xx = np.nonzero(b); bo += list(np.abs(lum[yy, xx] - lum[yy + sy, xx + sx]))
+    io_ = np.r_[np.abs(lum[:, 1:] - lum[:, :-1])[ref[:, 1:] & ref[:, :-1]], np.abs(lum[1:] - lum[:-1])[ref[1:] & ref[:-1]]]
+    bo = np.array(bo)
+    print(f'{tier} tick {tick}: added px {int(add.sum())}; share of them inside the coat beside\'s own 10th to 90th ({lo:.1f} to {hi:.1f}): {share * 100:.0f} in 100 (the coat\'s own: 80); border pairs added|coat {len(bo)}: step 10/50/90 {q(bo)}, share over the coat\'s own inner 90th ({np.percentile(io_, 90):.1f}): {float((bo > np.percentile(io_, 90)).mean()) * 100 if len(bo) else float("nan"):.0f} in 100 (the coat\'s own: 10); over its 99th ({np.percentile(io_, 99):.1f}): {float((bo > np.percentile(io_, 99)).mean()) * 100 if len(bo) else float("nan"):.0f} in 100 (the coat\'s own: 1)')

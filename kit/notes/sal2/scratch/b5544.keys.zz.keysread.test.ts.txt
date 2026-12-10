@@ -1,0 +1,35 @@
+// SCRATCH B5479 (5): where built Sal's right hold is on every step of the clips whose right hand goes to the pot, against the keys' road (the first table's builder's marks). Read only.
+import * as THREE from "three";
+import { expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+
+it("keys read", async () => {
+  for (const tier of ["film", "rough"] as const) {
+    const man = await joinFromDisk(tier);
+    seatSal(man, config);
+    const from = new THREE.Vector3(0, 0.744, 0);
+    const to = new THREE.Vector3(-0.245, 0.744, -0.3);
+    const v = new THREE.Vector3();
+    const names = [...man.clips.keys()].filter((n) => /pull-in-the-pot|push-the-pot|push-a-bet|gather-the-cards|take-stacks|slide|call\.|raise\./.test(n));
+    for (const name of names) {
+      const clip = man.clips.get(name)!;
+      const pts: THREE.Vector3[] = [];
+      for (let s = 0; s < clip.steps; s++) {
+        man.pose(name, s);
+        man.root.updateMatrixWorld(true);
+        pts.push(man.body.holds.R.getWorldPosition(v).clone());
+      }
+      let nf = 0, nt = 0, big = 0;
+      pts.forEach((p, i) => { if (p.distanceTo(from) < pts[nf]!.distanceTo(from)) nf = i; if (p.distanceTo(to) < pts[nt]!.distanceTo(to)) nt = i; if (i) big = Math.max(big, p.distanceTo(pts[i - 1]!)); });
+      const mm = (p: THREE.Vector3) => p.toArray().map((x) => (x * 1000).toFixed(1)).join(",");
+      console.log(`KEYS ${tier} ${name} steps ${clip.steps}: nearest the pot's middle step ${nf} ${(pts[nf]!.distanceTo(from) * 1000).toFixed(1)} mm at ${mm(pts[nf]!)}; nearest the money place step ${nt} ${(pts[nt]!.distanceTo(to) * 1000).toFixed(1)} mm at ${mm(pts[nt]!)}; greatest step ${(big * 1000).toFixed(1)} mm`);
+      if (/pull-in-the-pot\.2/.test(name)) console.log(`KEYS ${tier} ${name} every step, mm to middle / to money / y: ${pts.map((p, i) => `${i}:${(p.distanceTo(from) * 1000).toFixed(0)}/${(p.distanceTo(to) * 1000).toFixed(0)}/${(p.y * 1000).toFixed(0)}`).join(" ")}`);
+    }
+    man.pose("sal.action.idle-at-the-table.1", 0);
+    man.root.updateMatrixWorld(true);
+    console.log(`KEYS ${tier} rest hold R ${man.body.holds.R.getWorldPosition(v).toArray().map((x) => (x * 1000).toFixed(1)).join(",")}`);
+  }
+  expect(1).toBe(1);
+}, 120_000);

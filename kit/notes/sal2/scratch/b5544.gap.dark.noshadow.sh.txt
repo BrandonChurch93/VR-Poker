@@ -1,0 +1,13 @@
+#!/bin/bash
+# SCRATCH B5374 (5): ONE draw a tier with the shadows off at tick 58, close eye, the build b08f1966 under the head files of ae31794f
+# (the same as the sheet's own trial draws s_trial_*_close_t58, which are the draws with the shadows on); after the test files' run.
+D=/tmp/k/gap; H="public/assets/men/sal-head.film.glb public/assets/men/sal-head.rough.glb"
+until grep -q '^DONE' /tmp/k/cap36/all.gap.state; do sleep 5; done
+sleep 10
+cd /home/user/workspace/vr
+echo "START $(git rev-parse HEAD) $(git status --short | wc -l) changed $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/dark/noshadow.state
+[ "$(git status --short | wc -l)" = 0 ] || { echo "TREE NOT AS COMMITTED, no draw" >> $D/dark/noshadow.state; exit 1; }
+git checkout ae31794f -- $H
+for tier in rough film; do bash $D/one46.sh ns_trial_${tier}_close_t58 $tier 58 "" "" 1; echo "ns_trial_${tier}_close_t58 $(tail -1 $D/d/ns_trial_${tier}_close_t58.log)" >> $D/dark/noshadow.state; sleep 10; done
+git checkout HEAD -- $H
+echo "NSDONE $(git rev-parse HEAD) $(git status --short | wc -l) changed; heads $(sha256sum $H | cut -c1-8 | tr '\n' ' ') $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/dark/noshadow.state

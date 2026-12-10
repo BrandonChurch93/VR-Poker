@@ -1,0 +1,21 @@
+# SCRATCH B5448 (4): half.py <tier> <lid.json> <out.json> [MARG=0.002]: the half form's sheet. From a tick 124 sheet, the faces are LEFT OUT that, each alone,
+# (1) at ticks 0 or 58 (close or seat) lie before what is drawn or nearer than MARG behind it (they would show, or nearly), or
+# (2) in any of the 6 views lie before a px of his left wing or nearer than MARG behind it (they would hide the wing, or nearly).
+import sys, json, numpy as np; sys.path.insert(0, '/tmp/k/gap'); from ev import draws
+tier, inp, outp = sys.argv[1:4]; MARG = 0.002
+for a in sys.argv[4:]:
+    k, v = a.split('=')
+    if k == 'MARG': MARG = float(v)
+L = json.load(open(inp)); P = np.array(L['P'], float); T = np.array(L['T'], int); keep = np.ones(len(T), bool); why = {}
+for d in draws('^' + tier[0]):
+    early = not d.name.endswith('t124'); wing = np.isin(d.kind, ['wing', 'LWING'])
+    for i, t in enumerate(T):
+        if not keep[i]: continue
+        res, front, Z = d.read(P, T[i:i + 1], eps=-MARG)
+        if early and front.any(): keep[i] = False; why[i] = f'{d.name} shows {int(front.sum())}'
+        elif (front & wing).any(): keep[i] = False; why[i] = f'{d.name} wing {int((front & wing).sum())}'
+T2 = T[keep]; used = np.unique(T2); m = -np.ones(len(P), int); m[used] = np.arange(len(used))
+out = dict(L); out['P'] = P[used].tolist(); out['T'] = m[T2].tolist(); out['half'] = dict(src=inp, MARG=MARG, left_out=[int(i) for i in np.nonzero(~keep)[0]])
+json.dump(out, open(outp, 'w'))
+from collections import Counter
+print(tier, 'faces', len(T), '->', int(keep.sum()), 'points', len(P), '->', len(used), 'left out by:', dict(Counter(' '.join(w.split()[:2]) for w in why.values())))

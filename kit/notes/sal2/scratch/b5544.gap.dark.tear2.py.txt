@@ -1,0 +1,12 @@
+# SCRATCH B5374 (3), second half of the one read: the trial's added px at tick 124 by the part they belong to, and the near-black ones.
+import sys, json, numpy as np
+sys.path.insert(0, '/tmp/k/gap/dark'); import importlib.util
+src = open('/tmp/k/gap/dark/tear.py').read().split("q = lambda v")[0]; exec(src)
+for tier, eye, lidf in (('rough', 'close', '/tmp/k/gap/lid.rough.f.json'), ('film', 'close', '/tmp/k/gap/lid.film.e.json')):
+    b = load(f's_base_{tier}_{eye}_t124', tier); t = load(f's_trial_{tier}_{eye}_t124', tier); lid = json.load(open(lidf)); add, wh = added(t, lid)
+    n0 = len(json.load(open(lid['parts'][0]))['T']); first = add & (wh < n0); second = add & (wh >= n0)
+    ay, ax = np.nonzero(add); box = np.zeros(add.shape, bool); box[max(0, ay.min() - 60):ay.max() + 61, max(0, ax.min() - 60):ax.max() + 61] = True; ref = t.coat & ~add & box; mid = np.median(t.lum[ref])
+    for nm_, m in (('the first part (made for ticks 0 and 58)', first), ('the second part (made for tick 124)', second)):
+        if m.sum() == 0: print(tier, nm_, '0 px'); continue
+        dark = m & (t.lum < 0.5 * mid)
+        print(f"{tier} close tick 124, {nm_}: seen on {int(m.sum())} px; over the base's left wing {int((m & b.lw).sum())}, over the base's head {int((m & b.head).sum())}, over the base's coat {int((m & b.coat).sum())}, over other {int((m & ~b.lw & ~b.head & ~b.coat).sum())}; lit luma mean {t.lum[m].mean():.1f} (coat's middle beside {mid:.1f}); near-black (under half of it) {int(dark.sum())}; before the base's surface along the ray, middle {np.median((b.dist[m] - t.dist[m]) * 1000):.1f} mm, most {((b.dist[m] - t.dist[m]) * 1000).max():.1f} mm")

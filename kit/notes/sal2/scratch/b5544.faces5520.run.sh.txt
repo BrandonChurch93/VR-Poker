@@ -1,0 +1,16 @@
+#!/bin/bash
+cd /home/user/workspace/vr
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+O=/tmp/k/faces5520
+echo "start $(TZ=America/Boise date '+%-I:%M:%S %p') $(git rev-parse HEAD)" > $O/state
+npx tsc --noEmit > $O/tsc.log 2>&1; echo "tsc exit $?" >> $O/state
+for f in scene.sal.actions-props scene.sal.all-clips scene.sal.smoke-track; do
+  s=$(date +%s)
+  npx vitest run tests/$f.test.ts --project unit --reporter=default --reporter=json --outputFile.json=$O/$f.json > $O/$f.log 2>&1
+  echo "$f exit $? $(( $(date +%s) - s )) s $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $O/state
+done
+echo "three done" >> $O/state
+s=$(date +%s)
+npx vitest run tests/scene.sal. tests/world.sal. --project unit --reporter=default --reporter=json --outputFile.json=$O/unit.json > $O/unit.log 2>&1
+echo "unit exit $? $(( $(date +%s) - s )) s $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $O/state
+echo "all done" >> $O/state

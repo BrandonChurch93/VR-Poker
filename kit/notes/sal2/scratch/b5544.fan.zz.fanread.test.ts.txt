@@ -1,0 +1,83 @@
+// SCRATCH B5397 (3): ONE read, no build. Sal's scene's own numbers about the ticks after his fan is laid. Not committed in tests/.
+// FAN_TRIAL=<path of a copy of another code's cards.ts>: the table's cards module is that copy for every importer (vi.doMock).
+import * as THREE from "three";
+import { describe, expect, it, vi } from "vitest";
+const TRIAL = process.env.FAN_TRIAL;
+const d3 = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+describe("SCRATCH B5397 fan read", () => {
+  it("reads", async () => {
+    process.env.FACES_BODY_DIR = "public/assets/men"; process.env.FACES_HEAD_DIR = "public/assets/men";
+    if (TRIAL) vi.doMock("../src/scenes/table/cards", async () => await import(/* @vite-ignore */ TRIAL));
+    const { config, clockNumbers } = await import("../src/core/config");
+    const { emptyWorld } = await import("../src/core/world");
+    const { faceAt } = await import("../src/faces/face");
+    const { builtSal, builtState } = await import("../src/scenes/sal/built");
+    const { joinFromDisk } = await import("../src/scenes/sal/built/testing");
+    const { SAL } = await import("../src/scenes/sal/character");
+    const C = await import("../src/scenes/table/cards");
+    const { system: tableSystem } = await import("../src/scenes/table");
+    const { TABLE } = await import("../src/scenes/table/layout");
+    const { cardOf } = await import("../src/game/cards");
+    const glass = (await import("../src/scenes/sal/built/glass.json")).default as { performances: Record<string, { grab: number; back: number; steps: number }> };
+    const out: string[] = []; const say = (s: string) => out.push(s);
+    say(`CODE ${TRIAL ? "TRIAL copy " + TRIAL : "the tree's own cards.ts"}; FAN_WAY_TICKS ${C.FAN_WAY_TICKS}; feltY ${TABLE.feltY}`);
+    const root = new THREE.Group();
+    await builtSal({ site: "/", files: { body: "public/assets/men/sal-body", head: "public/assets/men/sal-head" }, load: () => joinFromDisk("film") })(SAL, { tier: "film", root } as never, { config } as never);
+    const man = builtState().man!;
+    const world = emptyWorld(config, 2);
+    const still = structuredClone(faceAt({ man: "Sal", world, tick: 0, config }));
+    still.head = { yaw: 0, pitch: 0, roll: 0 }; still.shoulders = { yaw: 0 }; still.breath = { ...still.breath, chest: 0 };
+    const cases = [
+      { action: "sip", variant: 0, clip: "sal.action.sip.1" }, { action: "sip", variant: 1, clip: "sal.action.sip.2" }, { action: "sip", variant: 2, clip: "sal.action.sip.3" },
+      { action: "deal", variant: 0, clip: "sal.action.deal.1" }, { action: "deal", variant: 1, clip: "sal.action.deal.2" }, { action: "deal", variant: 2, clip: "sal.action.deal.3" },
+      { action: "deal the draw", variant: 0, clip: "sal.action.deal-the-draw.1" }, { action: "deal the draw", variant: 1, clip: "sal.action.deal-the-draw.2" }, { action: "deal the draw", variant: 2, clip: "sal.action.deal-the-draw.3" },
+    ];
+    const hL = new THREE.Vector3(), hR = new THREE.Vector3();
+    const holds = (): { L: number[]; R: number[] } => { man.body.holds.L.getWorldPosition(hL); (man.body.holds as never as { R: THREE.Object3D }).R.getWorldPosition(hR); return { L: [hL.x, hL.y, hL.z], R: [hR.x, hR.y, hR.z] }; };
+    // A. THE BODY. The lay is on the tick the action begins (tick 1000). `live`: the state alone, begun from idle at tick 0
+    // (the blend from his rest is in it). `clip`: the clip's own step, as the row's first part draws it.
+    for (const tc of cases) {
+      const clip = man.clips.get(tc.clip)!; expect(clip).toBeDefined();
+      const S = { action: "idle", variant: 0, actionSince: 0, actionUntil: 1000 } as Record<string, unknown>;
+      Object.assign(world.men.Sal, S); man.drawAt(world, 999, { face: still }); const rest = holds();
+      Object.assign(world.men.Sal, { action: tc.action, variant: tc.variant, actionSince: 1000, actionUntil: 1000 + clip.steps * 4, before: { action: "idle", variant: 0, since: 0 }, befores: [{ action: "idle", variant: 0, since: 0 }] });
+      const row: string[] = []; let first10 = -1, first50 = -1, firstC10 = -1, firstC50 = -1;
+      for (let n = 0; n <= 60; n += 1) {
+        man.drawAt(world, 1000 + n, { face: still }); const live = holds();
+        man.drawAt(world, 1000 + n, { play: { name: tc.clip, step: Math.floor(n / 4) }, face: still }); const cl = holds();
+        const dl = d3(live.L, rest.L) * 1000, dc = d3(cl.L, rest.L) * 1000;
+        if (first10 < 0 && dl > 10) first10 = n; if (first50 < 0 && dl > 50) first50 = n; if (firstC10 < 0 && dc > 10) firstC10 = n; if (firstC50 < 0 && dc > 50) firstC50 = n;
+        if ([0, 4, 8, 11, 12, 13, 14, 15, 16, 20, 24].includes(n)) row.push(`n${n}: live L ${dl.toFixed(1)} (up ${((live.L[1]! - rest.L[1]!) * 1000).toFixed(1)}) R ${(d3(live.R, rest.R) * 1000).toFixed(1)} | clip L ${dc.toFixed(1)} R ${(d3(cl.R, rest.R) * 1000).toFixed(1)}`);
+      }
+      const g = glass.performances[tc.clip];
+      say(`BODY ${tc.clip} (${clip.steps} steps)${g ? `, glass grab step ${g.grab} = tick ${g.grab * 4}, back step ${g.back}` : ""}: the left hold's way from its place at rest (the tick before the lay), mm; first tick over 10 mm live ${first10} clip ${firstC10}; over 50 mm live ${first50} clip ${firstC50}; rest L y over the felt ${((rest.L[1]! - TABLE.feltY) * 1000).toFixed(1)} mm`);
+      for (const r of row) say("   " + r);
+    }
+    // B. THE WORLD, as the row's third part: the fan laid by the table's step, then stepped; here to 24 ticks after the lay.
+    const simWorld = emptyWorld(config, 2); const clock = clockNumbers(config); const ctx = { config, clock, seed: 2 } as never;
+    tableSystem.init(simWorld, ctx); simWorld.things.list = []; C.makeDeck(simWorld.things);
+    for (let slot = 0; slot < 5; slot++) { const c = C.dealCard(simWorld.things, cardOf(slot), "Sal", slot, 0, clock); c.data.path = false; c.where = "table"; }
+    simWorld.men.Sal.cards = "held"; C.pickUpRow(simWorld.things, "Sal", C.holdPoseOf("Sal"));
+    for (const tc of cases.slice(0, 4)) {
+      simWorld.men.Sal.action = tc.action; simWorld.men.Sal.variant = tc.variant; simWorld.men.Sal.actionSince = 100; simWorld.men.Sal.actionUntil = 300;
+      const was = new Map(C.cardsAt(simWorld.things, "fan", "Sal").map((t) => [t.id, [t.p[0], t.p[1], t.p[2]] as number[]]));
+      const hand0 = new Map(was);
+      tableSystem.step(simWorld, {} as never, 164, ctx);
+      const row = C.cardsAt(simWorld.things, "row", "Sal"); const line: string[] = []; let end = -1, mostStep = 0;
+      for (let n = 0; n <= 24; n++) {
+        if (n > 0) tableSystem.step(simWorld, {} as never, 164 + n, ctx);
+        let up = 0, left = 0, st = 0;
+        for (const t of row) { up = Math.max(up, t.p[1] - TABLE.feltY); const f = (t.data as { fanUp?: number }).fanUp; if (typeof f === "number") left = Math.max(left, f); st = Math.max(st, d3(t.p, was.get(t.id)!)); was.set(t.id, [t.p[0], t.p[1], t.p[2]]); }
+        mostStep = Math.max(mostStep, st);
+        if (end < 0 && row.every((t) => typeof (t.data as { fanUp?: number }).fanUp !== "number")) end = n;
+        line.push(`n${n}: ${(up * 1000).toFixed(1)} mm up, way left ${left}, step ${(st * 1000).toFixed(1)}`);
+      }
+      say(`WORLD ${tc.clip}: rows ${row.length}; the hand's place over the felt at the lay ${Math.max(...[...hand0.values()].map((p) => (p[1]! - TABLE.feltY) * 1000)).toFixed(1)} mm; no card has a way left from n = ${end}; greatest step ${(mostStep * 1000).toFixed(2)} mm`);
+      say("   " + line.join("; "));
+      simWorld.men.Sal.action = "idle"; simWorld.men.Sal.actionSince = 300; simWorld.men.Sal.actionUntil = 300;
+      for (let n = 0; n <= 40; n++) tableSystem.step(simWorld, {} as never, 304 + n, ctx);
+      say(`   back to idle: fan ${C.cardsAt(simWorld.things, "fan", "Sal").length}, row ${C.cardsAt(simWorld.things, "row", "Sal").length}`);
+    }
+    console.log("B5397_FAN\n" + out.join("\n"));
+  }, 600000);
+});

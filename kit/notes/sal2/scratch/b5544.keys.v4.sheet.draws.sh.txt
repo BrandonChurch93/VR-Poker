@@ -1,0 +1,18 @@
+#!/bin/bash
+# all draws of the strip: the base's first (tree 0ababe66 detached), then the trial's (agent/sal2-keys-trial); one Chromium at a time, 10 s between
+cd /home/user/workspace/vr; S=/tmp/k/keys/v4/sheet
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+echo "START $(now)" > $S/draws.state
+for kind in base trial; do
+  [ -n "$(git status --short)" ] && { echo "TREE NOT EMPTY, stopped" >> $S/draws.state; exit 1; }
+  if [ $kind = base ]; then git checkout -q --detach 0ababe66c85712016d8647868801ac0e1816516f; else git checkout -q --detach 6d94b5d71b290fafca59d44ef90a0b4c89868e26; fi
+  echo "$kind: tree $(git rev-parse --short HEAD) $(now)" >> $S/draws.state
+  grep "^${kind}_" $S/draws.txt | while read name tier; do
+    [ -f /tmp/k/keys/v4/d/$name/$tier.age58.png ] && { echo "$name already drawn" >> $S/draws.state; continue; }
+    bash /tmp/k/keys/v4/one.sh $name $tier </dev/null
+    echo "$name $(tail -1 /tmp/k/keys/v4/d/$name.log)" >> $S/draws.state
+    sleep 10
+  done
+done
+git checkout -q agent/sal2-keys-trial
+echo "ALL DONE tree $(git rev-parse --short HEAD) status $(git status --short | wc -l) $(now)" >> $S/draws.state

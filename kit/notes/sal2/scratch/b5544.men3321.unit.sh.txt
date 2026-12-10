@@ -1,0 +1,10 @@
+#!/bin/bash
+cd /home/user/workspace/vr; D=/tmp/k/men3321
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+git checkout -q --detach 3321c7c9dfda0b13e7b319abe3b977a717f463a6 || { echo "CHECKOUT FAILED" > $D/unit.state; exit 1; }
+echo "START $(git rev-parse HEAD) status $(git status --short | wc -l) $(now)" > $D/unit.state
+npx tsc --noEmit; echo "TSC $? $(now)" >> $D/unit.state
+npx vitest run tests/scene.sal. tests/world.sal. --project unit --reporter=default --reporter=json --outputFile.json=$D/unit.json > $D/unit.log 2>&1
+echo "UNIT EXIT $? $(now)" >> $D/unit.state
+git checkout -q agent/sal2-keys-trial; echo "BACK $(git rev-parse --short HEAD) status $(git status --short | wc -l) $(now)" >> $D/unit.state

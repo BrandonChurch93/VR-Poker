@@ -1,0 +1,21 @@
+#!/bin/bash
+# B5551 (2): the mend's reads, each alone, on the tree as it stands (the mend 5eede4bd); then seed 7's whole-step rows on 6d94b5d7 too; then the strip's draws.
+cd /home/user/workspace/vr; D=/tmp/k/keys/v5
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+echo "START $(git rev-parse HEAD) status $(git status --short | wc -l) $(now)" > $D/state
+npx tsc --noEmit; echo "TSC $? $(now)" >> $D/state
+npx vitest run tests/scene.sal.keys-part.test.ts --project unit -t "seed 3" --reporter=default --reporter=json --outputFile.json=$D/n3.json > $D/n3.log 2>&1; echo "NIGHT3 EXIT $? $(now)" >> $D/state
+npx vitest run tests/scene.sal.keys-part.test.ts --project unit -t "seed 7" --reporter=default --reporter=json --outputFile.json=$D/n7.json > $D/n7.log 2>&1; echo "NIGHT7 EXIT $? $(now)" >> $D/state
+cp $D/zz.wholestep7.test.ts tests/zz.wholestep7.test.ts
+npx vitest run tests/zz.wholestep7.test.ts --project unit --reporter=default --reporter=json --outputFile.json=$D/ws7.mend.json > $D/ws7.mend.log 2>&1; echo "WHOLESTEP7 on the mend EXIT $? $(now)" >> $D/state
+rm tests/zz.wholestep7.test.ts
+npx vitest run tests/scene.sal. tests/world.sal. --project unit --reporter=default --reporter=json --outputFile.json=$D/unit.json > $D/unit.log 2>&1; echo "UNIT EXIT $? $(now)" >> $D/state
+echo "MEND READS DONE status $(git status --short | wc -l) $(now)" >> $D/state
+git checkout -q --detach 6d94b5d71b290fafca59d44ef90a0b4c89868e26 || { echo "CHECKOUT FAILED" >> $D/state; exit 1; }
+cp $D/zz.wholestep7.test.ts tests/zz.wholestep7.test.ts
+npx vitest run tests/zz.wholestep7.test.ts --project unit --reporter=default --reporter=json --outputFile.json=$D/ws7.6d94.json > $D/ws7.6d94.log 2>&1; echo "WHOLESTEP7 on 6d94b5d7 ($(git rev-parse --short HEAD)) EXIT $? $(now)" >> $D/state
+rm tests/zz.wholestep7.test.ts
+echo "READS ALL DONE status $(git status --short | wc -l) $(now)" >> $D/state
+bash /tmp/k/keys/v4/sheet/draws.sh </dev/null
+echo "DRAWS RETURNED $(git rev-parse --short HEAD) status $(git status --short | wc -l) $(now)" >> $D/state

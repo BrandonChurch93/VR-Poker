@@ -1,0 +1,60 @@
+# SCRATCH B5348 (3): ONE read in words, no build: why the added coat faces read darker than the coat beside them.
+# Read on the sheet's own trial draws (the build b08f1966 under the head files of ae31794f): for each px, the room place (wx, wy, wz) gives the
+# surface's facing by the cross of its two px steps (same mesh on the three px); the still gives the lit luma.
+# Added px: px of sal_jacket whose file place (bindx..z) lies within 0.4 mm of a triangle of the lid. Coat beside: the other sal_jacket px
+# within 60 px of the added px' box.
+import sys, json, numpy as np
+from PIL import Image
+dec = lambda a: (a[..., 0] * 256 + a[..., 1]) / 65535.0 * 8.0 - 4.0
+def tri_dist(p, a, b, c):  # p (n,3) against one triangle: distance
+    ab, ac, ap = b - a, c - a, p - a
+    d1, d2 = ap @ ab, ap @ ac; bp = p - b; d3, d4 = bp @ ab, bp @ ac; cp = p - c; d5, d6 = cp @ ab, cp @ ac
+    va, vb, vc = d3 * d6 - d5 * d4, d5 * d2 - d1 * d6, d1 * d4 - d3 * d2
+    den = np.where(np.abs(va + vb + vc) < 1e-18, 1e-18, va + vb + vc); v = np.clip(vb / den, 0, 1); w = np.clip(vc / den, 0, 1)
+    q = a + np.outer(v, ab) + np.outer(w, ac); inside = (va >= 0) & (vb >= 0) & (vc >= 0)
+    dist = np.linalg.norm(p - q, axis=1)
+    # edges where not inside
+    def seg(p, a, b):
+        ab = b - a; t = np.clip(((p - a) @ ab) / max(1e-18, ab @ ab), 0, 1); return np.linalg.norm(p - (a + np.outer(t, ab)), axis=1)
+    e = np.minimum(np.minimum(seg(p, a, b), seg(p, b, c)), seg(p, c, a))
+    return np.where(inside, dist, e)
+def read(name, tier, lid):
+    d = f'/tmp/k/gap/d/{name}'; L = lambda n: np.asarray(Image.open(f'{d}/{tier}.{n}.png').convert('RGB')).astype(np.int64)
+    ids = L('ids'); P = json.load(open(f'{d}/{tier}.print.json')); M = P['meshes']; J = ids[..., 0] - 1
+    jj = [q['j'] for q in M if q['path'].split('<')[0] == 'sal_jacket' and 'sal' in q['path']]; coat = np.isin(J, jj)
+    W = np.dstack([dec(L('wx')), dec(L('wy')), dec(L('wz'))]); F = np.dstack([dec(L('bindx')), dec(L('bindy')), dec(L('bindz'))])
+    st = L('still'); lum = 0.299 * st[..., 0] + 0.587 * st[..., 1] + 0.114 * st[..., 2]
+    LP = np.array(lid['P'], float); LT = np.array(lid['T'], int)
+    ys, xs = np.nonzero(coat); p = F[ys, xs]; lo, hi = LP.min(0) - 0.003, LP.max(0) + 0.003; nb = ((p >= lo) & (p <= hi)).all(1)
+    dmin = np.full(len(p), 9.0)
+    for t in LT: dmin[nb] = np.minimum(dmin[nb], tri_dist(p[nb], LP[t[0]], LP[t[1]], LP[t[2]]))
+    add = np.zeros(coat.shape, bool); add[ys[dmin < 0.0004], xs[dmin < 0.0004]] = True
+    # facing by px steps
+    H, Wd = coat.shape; N = np.zeros((H, Wd, 3)); ok = np.zeros((H, Wd), bool)
+    same = (J[1:-1, 1:-1] == J[1:-1, 2:]) & (J[1:-1, 1:-1] == J[2:, 1:-1]) & (J[1:-1, 1:-1] == J[1:-1, :-2]) & (J[1:-1, 1:-1] == J[:-2, 1:-1])
+    dx = W[1:-1, 2:] - W[1:-1, :-2]; dy = W[2:, 1:-1] - W[:-2, 1:-1]; n = np.cross(dy, dx); ln = np.linalg.norm(n, axis=2)
+    n = n / np.maximum(ln, 1e-12)[..., None]; N[1:-1, 1:-1] = n; ok[1:-1, 1:-1] = same & (ln > 1e-12) & (np.abs(dx).max(2) < 0.01) & (np.abs(dy).max(2) < 0.01)
+    # same px class within the step (added with added, coat with coat)
+    okA = ok.copy(); okA[1:-1, 1:-1] &= (add[1:-1, 1:-1] == add[1:-1, 2:]) & (add[1:-1, 1:-1] == add[2:, 1:-1]) & (add[1:-1, 1:-1] == add[1:-1, :-2]) & (add[1:-1, 1:-1] == add[:-2, 1:-1])
+    log = open(d + '.log').read(); import re
+    m = re.search(r'camera: at ([-\d.,]+), looks along ([-\d.,]+)', log); eye = np.array([float(x) for x in m.group(1).split(',')])
+    toeye = eye - W; toeye /= np.linalg.norm(toeye, axis=2)[..., None]; flip = (N * toeye).sum(2) < 0; N[flip] *= -1
+    ay, ax = np.nonzero(add)
+    if len(ay) == 0: print(name, 'no added px'); return
+    y0, y1, x0, x1 = ay.min() - 60, ay.max() + 60, ax.min() - 60, ax.max() + 60
+    box = np.zeros(coat.shape, bool); box[max(0, y0):y1 + 1, max(0, x0):x1 + 1] = True
+    ref = coat & ~add & box
+    a = add & okA; r = ref & okA
+    na = N[a].mean(0); na /= np.linalg.norm(na); nr = N[r].mean(0); nr /= np.linalg.norm(nr)
+    q = lambda v: [round(float(np.percentile(v, k)), 1) for k in (10, 50, 90)] if len(v) else None
+    dots = N[r] @ na; like = dots >= 0.9; like8 = dots >= 0.8
+    print(f"{name}: added px {int(add.sum())} (with a facing read {int(a.sum())}), lit luma mean {lum[add].mean():.1f}, 10/50/90 {q(lum[add])}; coat beside {int(ref.sum())} px, mean {lum[ref].mean():.1f}, 10/50/90 {q(lum[ref])}")
+    print(f"   mean facing (room x, y, z): added {na.round(2).tolist()}, coat beside {nr.round(2).tolist()}, the angle between {np.degrees(np.arccos(np.clip(na @ nr, -1, 1))):.0f} deg; added faces' facing up (y) {na[1]:.2f} against the coat's {nr[1]:.2f}")
+    print(f"   coat px beside that face the same way as the added (dot >= 0.9): {int(like.sum())} px, luma mean {lum[r][like].mean() if like.any() else float('nan'):.1f}, 10/50/90 {q(lum[r][like])}; (dot >= 0.8): {int(like8.sum())} px, mean {lum[r][like8].mean() if like8.any() else float('nan'):.1f}")
+    # luma of the coat beside by its facing's dot with the added mean facing, in bands
+    for lo_, hi_ in ((-1, 0), (0, 0.5), (0.5, 0.8), (0.8, 0.9), (0.9, 1.01)):
+        mk = (dots >= lo_) & (dots < hi_); print(f"      coat beside, dot {lo_}..{hi_}: {int(mk.sum())} px, luma mean {lum[r][mk].mean() if mk.any() else float('nan'):.1f}")
+    # the added px by their own height in the file: upper half against lower half
+    fy = F[..., 1][add]; med = np.median(fy); print(f"   added px, upper half by file height (y >= {med:.3f}): luma {lum[add][fy >= med].mean():.1f}; lower half: {lum[add][fy < med].mean():.1f}; paint luma of the added (no light) is in the paint picture: mean {(0.299 * L('paint')[..., 0] + 0.587 * L('paint')[..., 1] + 0.114 * L('paint')[..., 2])[add].mean():.1f} against the coat beside {(0.299 * L('paint')[..., 0] + 0.587 * L('paint')[..., 1] + 0.114 * L('paint')[..., 2])[ref].mean():.1f}")
+for name, tier, lidf in [(a, b, c) for a, b, c in (x.split(':') for x in sys.argv[1:])]:
+    read(name, tier, json.load(open(lidf)))

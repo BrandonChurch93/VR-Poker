@@ -1,0 +1,13 @@
+#!/bin/bash
+# draws.sh: B5448 (4), the half form's draws, one at a time, 10 s between: 12 of the trial's body, 4 of the base's (seat, ticks 0 and 58: not in hand)
+S=/tmp/k/gap/half/state; : > $S
+one() { # name tier tick seat body
+  echo "START $1 $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $S
+  bash /tmp/k/gap/one47.sh $1 $2 $3 "$4" $5
+  echo "END $1 $(tail -1 /tmp/k/gap/d/$1.log)" >> $S; sleep 10
+}
+H=/tmp/k/gap/half; B=/tmp/k/gap/base
+for t in film rough; do one h_trial_${t}_close_t124 $t 124 "" $H/sal-body.$t.glb; one h_trial_${t}_seat_t124 $t 124 1 $H/sal-body.$t.glb; done
+for t in film rough; do for k in 0 58; do one h_trial_${t}_close_t$k $t $k "" $H/sal-body.$t.glb; done; done
+for t in film rough; do for k in 0 58; do one h_trial_${t}_seat_t$k $t $k 1 $H/sal-body.$t.glb; one h_base_${t}_seat_t$k $t $k 1 $B/sal-body.$t.glb; done; done
+echo "ALLDONE $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $S

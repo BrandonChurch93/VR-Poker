@@ -1,0 +1,445 @@
+// B707 + B703 (2) + B1030 (2): Sal's sip look-ease (head/neck/shoulders eased out over grab-6..grab, nil
+// grab..back, eased in over back..back+6; eyes keep their share), cut-sip carry-home in hand, and <= 0.30
+// rad/step head-turn cap across three WHOLE nights (seeds 1987, 2, 3) with Sal and the table drawn.
+// Each seed runs in sequential 22,500-tick parts continuing the same live night (B1251 (2)) so every part
+// finishes well under 30,000 ms alone (and inside 60,000 ms under whole-suite contention) with zero wasted
+// world re-stepping and identical hold/boundary/cut counts to a straight run.
+import { vi } from "vitest";
+vi.mock("../src/scenes/donnie/character", async (orig) => { const m = (await orig()) as { DONNIE: Record<string, unknown> }; const __KEEP = process.env.B707_KEEP; return __KEEP ? { ...m, DONNIE: { ...m.DONNIE, beforesKeepSteps: __KEEP === "none" ? undefined : Number(__KEEP) } } : m; });
+vi.mock("../src/scenes/sal/puppet/system", async (orig) => (process.env.B707_SYS ? await import(/* @vite-ignore */ process.env.B707_SYS) : await orig()));
+
+import { writeFileSync } from "node:fs";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import * as THREE from "three";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config, clockNumbers } from "../src/core/config";
+import glassSteps from "../src/scenes/sal/built/glass.json";
+import { seatSal, SIP_LOOK_EASE_STEPS, sipLookWeight, type BuiltSal } from "../src/scenes/sal/built/man";
+import { BEFORES_MOST, BEFORES_STEPS, beforesAfterStart } from "../src/scenes/sal/puppet/system";
+import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { placeOf, TABLE } from "../src/scenes/table/layout";
+import { kindOf } from "../src/scenes/table/kinds";
+import { system as tableSystem } from "../src/scenes/table";
+import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
+import { createRandom } from "../src/core/random";
+import { faceAt } from "../src/faces/face";
+import { readTheList } from "../src/sound/testing/listread";
+
+const there = builtOnDisk("rough");
+const built = it.skipIf(!there);
+
+const GLASS_ROWS = glassSteps.performances as Readonly<
+  Record<string, { grab: number; back: number; steps: number }>
+>;
+
+const frameAt = (tick: number): FrameInfo =>
+  ({
+    tick,
+    dt: 1 / config.clock.tickHz,
+    tier: "rough",
+    view: "seat",
+    camera: { position: [0, 1.35, 1.05], target: [0, 1.0, -0.45] },
+    vr: false,
+    sizes: { width: 640, height: 360 },
+  }) as unknown as FrameInfo;
+
+interface SeedPart {
+  readonly label: string;
+  readonly endTick: number | null;
+}
+
+const SEED_PARTS: ReadonlyArray<{ readonly seed: number; readonly parts: ReadonlyArray<SeedPart> }> = [
+  {
+    seed: 1987,
+    parts: [
+      { label: "ticks 0..22500", endTick: 22_500 },
+      { label: "ticks 22500..45000", endTick: 45_000 },
+      { label: "ticks 45000..67500", endTick: 67_500 },
+      { label: "ticks 67500..90000", endTick: 90_000 },
+      { label: "ticks 90000..end", endTick: null },
+    ],
+  },
+  {
+    seed: 2,
+    parts: [
+      { label: "ticks 0..22500", endTick: 22_500 },
+      { label: "ticks 22500..45000", endTick: 45_000 },
+      { label: "ticks 45000..end", endTick: null },
+    ],
+  },
+  {
+    seed: 3,
+    parts: [
+      { label: "ticks 0..22500", endTick: 22_500 },
+      { label: "ticks 22500..45000", endTick: 45_000 },
+      { label: "ticks 45000..67500", endTick: 67_500 },
+      { label: "ticks 67500..90000", endTick: 90_000 },
+      { label: "ticks 90000..end", endTick: null },
+    ],
+  },
+];
+
+interface SeedRunState {
+  night: ReturnType<typeof startNight>;
+  stillFace: ReturnType<typeof faceAt>;
+  coasterRest: THREE.Vector3;
+  prevHeadQ: THREE.Quaternion;
+  curHeadQ: THREE.Quaternion;
+  drawnHoldP: THREE.Vector3;
+  drawnHoldQ: THREE.Quaternion;
+  clipHoldP: THREE.Vector3;
+  clipHoldQ: THREE.Quaternion;
+  drawnMouth: THREE.Vector3;
+  clipMouth: THREE.Vector3;
+  prevGlassP: THREE.Vector3;
+  curGlassP: THREE.Vector3;
+  hasPrevHead: boolean;
+  hasPrevGlass: boolean;
+  lastAction: string;
+  lastSince: number;
+  stepCount: number;
+  postSipTail: number;
+  tableDraws: number;
+  totalHold: number;
+  totalBoundary: number;
+  totalCut: number;
+  maxWholeSipStepMm: number;
+  maxCutStepMm: number;
+}
+
+describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn", () => {
+  built("eases look out over grab-6..grab, holds nil on grab..back, eases in over back..back+6, and keeps eyes on target", async () => {
+    const man = await joinFromDisk("rough");
+    seatSal(man, config);
+    const w = emptyWorld(config, 2);
+    const wide = structuredClone(faceAt({ man: "Sal", world: w, tick: 0, config }));
+    wide.head = { yaw: (28 * Math.PI) / 180, pitch: (14 * Math.PI) / 180, roll: 0 };
+    wide.shoulders = { yaw: (12 * Math.PI) / 180 };
+
+    for (const [name, row] of Object.entries(GLASS_ROWS)) {
+      expect(sipLookWeight(row.grab - SIP_LOOK_EASE_STEPS, row)).toBe(1);
+      expect(sipLookWeight(row.grab - 3, row)).toBeGreaterThan(0);
+      expect(sipLookWeight(row.grab - 3, row)).toBeLessThan(1);
+      for (let s = row.grab; s <= row.back; s++) {
+        expect(sipLookWeight(s, row), `${name}@${s}`).toBe(0);
+      }
+      expect(sipLookWeight(row.back + 3, row)).toBeGreaterThan(0);
+      expect(sipLookWeight(row.back + 3, row)).toBeLessThan(1);
+      expect(sipLookWeight(row.back + SIP_LOOK_EASE_STEPS, row)).toBe(1);
+
+      const mid = Math.floor((row.grab + row.back) / 2);
+      const shown = man.drawAt(w, 0, { play: { name, step: mid }, face: wide });
+      expect(shown.look).toBe(0);
+      expect(Math.abs(shown.face.eyes.left.yaw)).toBeGreaterThan(0.1);
+    }
+    man.dispose();
+  });
+
+  let sharedMan: BuiltSal | null = null;
+  let sharedClipMan: BuiltSal | null = null;
+  let tableReady = false;
+  const seedRuns = new Map<number, SeedRunState>();
+  /** The longest list of `befores` on any man's slice, by night: read on every puppet step the rows below walk. */
+  const longestBefores = new Map<number, { most: number; man: string; tick: number; over: boolean }>();
+
+  beforeAll(async () => {
+    if (!there) return;
+    // The lead's B2713 (2), Dec 7, 2026: the three nights are played with the list read (as Sal's head's
+    // builder did in a8a05bd70), so every spoken row has its sound's length and not its silent one.
+    await readTheList();
+    sharedMan = await joinFromDisk("rough");
+    seatSal(sharedMan, config);
+    sharedClipMan = await joinFromDisk("rough");
+    seatSal(sharedClipMan, config);
+    const tableScene = new THREE.Scene();
+    const tableRoot = new THREE.Group();
+    tableScene.add(tableRoot);
+    tableScene.add(sharedMan.root);
+    const ctx: Ctx = { config, random: createRandom(2), clock: clockNumbers(config) };
+    const stage = {
+      root: tableRoot,
+      scene: tableScene,
+      camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30),
+      tier: "rough",
+      standIn: (_id: string, o: THREE.Object3D) => o,
+    } as Stage;
+    await tableSystem.build!(stage, ctx);
+    tableReady = true;
+  });
+
+  afterAll(() => {
+    sharedMan?.dispose();
+    sharedClipMan?.dispose();
+    seedRuns.clear();
+  });
+
+  const getOrCreateRun = (seed: number): SeedRunState => {
+    let run = seedRuns.get(seed);
+    if (run) return run;
+    const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = night.engine.world;
+    const stillFace = structuredClone(faceAt({ man: "Sal", world, tick: 0, config }));
+    stillFace.head = { yaw: 0, pitch: 0, roll: 0 };
+    stillFace.shoulders = { yaw: 0 };
+    stillFace.breath = { ...stillFace.breath, chest: 0 };
+    const gAt = placeOf("glass.Sal").at;
+    const gKind = kindOf("glass");
+    run = {
+      night,
+      stillFace,
+      coasterRest: new THREE.Vector3(gAt[0], TABLE.feltY + gKind.size[1] / 2, gAt[1]),
+      prevHeadQ: new THREE.Quaternion(),
+      curHeadQ: new THREE.Quaternion(),
+      drawnHoldP: new THREE.Vector3(),
+      drawnHoldQ: new THREE.Quaternion(),
+      clipHoldP: new THREE.Vector3(),
+      clipHoldQ: new THREE.Quaternion(),
+      drawnMouth: new THREE.Vector3(),
+      clipMouth: new THREE.Vector3(),
+      prevGlassP: new THREE.Vector3(),
+      curGlassP: new THREE.Vector3(),
+      hasPrevHead: false,
+      hasPrevGlass: false,
+      lastAction: "",
+      lastSince: -1,
+      stepCount: 0,
+      postSipTail: 0,
+      tableDraws: 0,
+      totalHold: 0,
+      totalBoundary: 0,
+      totalCut: 0,
+      maxWholeSipStepMm: 0,
+      maxCutStepMm: 0,
+    };
+    seedRuns.set(seed, run);
+    return run;
+  };
+
+  for (const { seed, parts } of SEED_PARTS) {
+    for (let partIndex = 0; partIndex < parts.length; partIndex++) {
+      const part = parts[partIndex]!;
+      const isLastPart = partIndex === parts.length - 1;
+      built(
+        `seed ${seed} ${part.label} (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad`,
+        async () => {
+          const man = sharedMan!;
+          const clipMan = sharedClipMan!;
+          expect(tableReady).toBe(true);
+
+          const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
+          const run = getOrCreateRun(seed);
+          const world = run.night.engine.world;
+
+          let maxHeadRad = 0;
+          let maxHoldMm = 0;
+          let maxHoldDeg = 0;
+          let maxMouthMm = 0;
+          let partHold = 0;
+          let partBoundary = 0;
+          let partCut = 0;
+
+          while (!world.game.over && (part.endTick === null || world.tick < part.endTick)) {
+            run.night.engine.step(k);
+            run.stepCount++;
+            const longest = longestBefores.get(seed) ?? { most: 0, man: "", tick: -1, over: false };
+            for (const [name, slice] of Object.entries(world.men)) {
+              const n = (slice as { befores?: readonly unknown[] }).befores?.length ?? 0;
+              if (n > longest.most) Object.assign(longest, { most: n, man: name, tick: world.tick });
+              const gm = ((globalThis as never as { __dm?: Record<string, { most: number; tick: number; at16: number; list?: unknown; act?: string }> }).__dm ??= {});
+              const key = `seed ${seed} ${name}`;
+              const e = (gm[key] ??= { most: 0, tick: -1, at16: 0 });
+              if (n > e.most) { e.most = n; e.tick = world.tick; const sl = slice as never as { action: string; variant?: string; actionSince: number; befores: { since: number; action: string; variant?: string }[] }; e.act = `${sl.action}/${sl.variant ?? ""}@${sl.actionSince}`; e.list = sl.befores.map((x) => `${x.action}/${x.variant ?? ""}@${x.since}`); }
+              if (n >= 16) e.at16++;
+            }
+            longest.over = world.game.over;
+            longestBefores.set(seed, longest);
+            if (process.env.B707_DRAW && seed === 3 && world.tick >= 52100 && world.tick <= 53700) {
+              const g = globalThis as never as { __don?: { man: { drawAt(w: unknown, t: number): unknown; root: THREE.Object3D; bones: readonly THREE.Object3D[] } }; __rows?: unknown[] };
+              if (!g.__don) {
+                const held = new Map<string, unknown>();
+                const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+                const bb = await parseGlb(repoPath("public", "assets", "men", "donnie-body.rough.glb"));
+                const hh = await parseGlb(repoPath("public", "assets", "men", "donnie-head.rough.glb"));
+                const m = joinDonnie({ config, body: bb.scene, animations: bb.animations, head: headOf("Donnie", "rough", hh.scene), lines } as never);
+                seatDonnie(m, config);
+                g.__don = { man: m as never };
+                console.log("SCRATCH_BONES " + (m as never as { bones: THREE.Object3D[] }).bones.map((o) => o.name).filter((n) => /head|hand_|neck/i.test(n)).join(","));
+              }
+              const dm = g.__don.man;
+              dm.drawAt(world, world.tick);
+              dm.root.updateMatrixWorld(true);
+              const at = (n: string) => { const o = dm.bones.find((x) => x.name === n); return o ? o.getWorldPosition(new THREE.Vector3()).toArray().map((v) => Math.round(v * 1e6) / 1e3) : null; };
+              const sl = world.men.Donnie as never as { action: string; actionSince: number; befores: unknown[]; beforesLong: unknown[] };
+              (g.__rows ??= []).push({ tick: world.tick, act: `${sl.action}@${sl.actionSince}`, n: sl.befores.length, nl: sl.beforesLong.length, R: at("hand_R"), L: at("hand_L"), H: at("head") });
+            }
+            const sal = world.men.Sal;
+            const isSipAction = sal.action === "sip";
+            if (isSipAction) run.postSipTail = 90;
+            else if (run.postSipTail > 0) run.postSipTail--;
+            const actionChanged = sal.action !== run.lastAction || sal.actionSince !== run.lastSince;
+            if (actionChanged) {
+              run.lastAction = sal.action;
+              run.lastSince = sal.actionSince;
+            }
+            const nearSip = isSipAction || run.postSipTail > 0;
+            if (!nearSip && !actionChanged && run.stepCount % 16 !== 0) {
+              run.hasPrevHead = false;
+              continue;
+            }
+
+            const shown = man.drawAt(world, world.tick);
+            man.head.root.getWorldQuaternion(run.curHeadQ);
+
+            if (run.hasPrevHead) {
+              const ang = run.prevHeadQ.angleTo(run.curHeadQ);
+              if (ang > maxHeadRad) maxHeadRad = ang;
+            }
+            run.prevHeadQ.copy(run.curHeadQ);
+            run.hasPrevHead = true;
+
+            const row = shown.now.as === "PLAYS" ? GLASS_ROWS[shown.now.name] : undefined;
+            const isHeld = Boolean(row && shown.now.step > row.grab && shown.now.step < row.back);
+            const isBoundary = Boolean(row && (shown.now.step === row.grab || shown.now.step === row.back));
+            const isCut = isHeld && sal.action !== "sip";
+
+            if (isHeld || isBoundary) {
+              man.body.holds.L.getWorldPosition(run.drawnHoldP);
+              man.body.holds.L.getWorldQuaternion(run.drawnHoldQ);
+              clipMan.drawAt(world, world.tick, { play: shown.now, face: run.stillFace });
+              clipMan.body.holds.L.getWorldPosition(run.clipHoldP);
+              clipMan.body.holds.L.getWorldQuaternion(run.clipHoldQ);
+
+              const holdMm = run.drawnHoldP.distanceTo(run.clipHoldP) * 1000;
+              const holdDeg = (run.drawnHoldQ.angleTo(run.clipHoldQ) * 180) / Math.PI;
+              if (isBoundary) {
+                partBoundary++;
+                run.totalBoundary++;
+                if (holdMm > maxHoldMm) maxHoldMm = holdMm;
+                if (holdDeg > maxHoldDeg) maxHoldDeg = holdDeg;
+              }
+              if (isHeld) {
+                partHold++;
+                run.totalHold++;
+                if (isCut) {
+                  partCut++;
+                  run.totalCut++;
+                }
+                run.drawnMouth.set(0, -0.055, 0.085).applyMatrix4(man.head.root.matrixWorld);
+                run.clipMouth.set(0, -0.055, 0.085).applyMatrix4(clipMan.head.root.matrixWorld);
+                const mouthMm = run.drawnMouth.distanceTo(run.clipMouth) * 1000;
+                if (mouthMm > maxMouthMm) maxMouthMm = mouthMm;
+              }
+              if (run.tableDraws < 10) {
+                tableSystem.draw!(world, frameAt(world.tick));
+                run.tableDraws++;
+              }
+            }
+
+            if (isHeld) {
+              man.body.holds.L.getWorldPosition(run.curGlassP);
+            } else {
+              run.curGlassP.copy(run.coasterRest);
+            }
+            if (run.hasPrevGlass) {
+              const stepMm = run.prevGlassP.distanceTo(run.curGlassP) * 1000;
+              if (isCut) {
+                if (stepMm > run.maxCutStepMm) run.maxCutStepMm = stepMm;
+              } else if (isHeld) {
+                if (stepMm > run.maxWholeSipStepMm) run.maxWholeSipStepMm = stepMm;
+              }
+            }
+            run.prevGlassP.copy(run.curGlassP);
+            run.hasPrevGlass = true;
+          }
+
+          console.log(
+            `MEASURED seed=${seed} ${part.label} (endTick=${world.tick}, over=${world.game.over}): maxHeadRad=${maxHeadRad.toFixed(4)} maxHoldMm=${maxHoldMm.toFixed(3)} maxHoldDeg=${maxHoldDeg.toFixed(3)} maxMouthMm=${maxMouthMm.toFixed(3)} part(hold=${partHold} boundary=${partBoundary} cut=${partCut}) cum(hold=${run.totalHold} boundary=${run.totalBoundary} cut=${run.totalCut})`,
+          );
+
+          expect(maxHeadRad, `seed ${seed} ${part.label} max head turn per step (rad)`).toBeLessThanOrEqual(0.3);
+          expect(maxHoldMm, `seed ${seed} ${part.label} max pick-up/set-down hold pos error (mm)`).toBeLessThanOrEqual(5);
+          expect(maxHoldDeg, `seed ${seed} ${part.label} max pick-up/set-down hold angle error (deg)`).toBeLessThanOrEqual(1);
+          expect(maxMouthMm, `seed ${seed} ${part.label} max held-step mouth pos error (mm)`).toBeLessThanOrEqual(2);
+          if (isLastPart) {
+            expect(world.game.over, `seed ${seed} reached night end`).toBe(true);
+            // B1071 (2): per-night floors at half of today's whole-night counts rounded down
+            // (today: seed 2 = 81/6/16, seed 3 = 231/15/54, seed 1987 = 353/22/79).
+            // Seed 3's three floors counted again by the joiner on next20's last tree 4a9d9ac8 (the lead's
+            // B2087 (4)) by the same rule, half of the night's counts rounded down: 196/14/25 gives 98/7/12 where
+            // 115/7/27 stood. Seeds 2 and 1987 stay. Mover: the talk's 26f44378 (the join's merge a7c24d7b), which
+            // moves seed 3's played night (it ends on tick 96,416 here where 96,388 stood). MEASURED by the joiner
+            // by halving: 23e7abd1 (before that merge) reads hold 165, boundary 16, cut 30; a7c24d7b and 47464872
+            // (the talk's 7f67aa38) read hold 196, boundary 14, cut 25. The bars of the row (5 mm, 1 deg, 2 mm,
+            // 0.30 rad) are untouched.
+            const floorBySeed: Record<number, { hold: number; boundary: number; cut: number }> = {
+              2: { hold: 40, boundary: 3, cut: 8 },
+              3: { hold: 98, boundary: 7, cut: 12 },
+              1987: { hold: 176, boundary: 11, cut: 39 },
+            };
+            const floor = floorBySeed[seed]!;
+            expect(run.totalHold, `seed ${seed} whole-night held-sip samples >= ${floor.hold}`).toBeGreaterThanOrEqual(
+              floor.hold,
+            );
+            expect(
+              run.totalBoundary,
+              `seed ${seed} whole-night boundary samples >= ${floor.boundary}`,
+            ).toBeGreaterThanOrEqual(floor.boundary);
+            expect(run.totalCut, `seed ${seed} whole-night cut-sip samples >= ${floor.cut}`).toBeGreaterThanOrEqual(
+              floor.cut,
+            );
+            if (run.totalCut > 0 && run.maxWholeSipStepMm > 0) {
+              expect(
+                run.maxCutStepMm,
+                `seed ${seed} whole-night cut glass step <= fastest whole-sip tick`,
+              ).toBeLessThanOrEqual(run.maxWholeSipStepMm + 1e-6);
+            }
+            seedRuns.delete(seed);
+          }
+        },
+        60_000,
+      );
+    }
+  }
+
+  // The lead's B2476 (3), Dec 7, 2026: `befores` holds 16 starts at the most (`BEFORES_MOST`). By his B2622 (1)
+  // the rule no longer throws where a 17th would have to be kept (a player's knocking reached it, and the
+  // game's own step must not throw): it keeps the newest 16 and the oldest goes
+  // (tests/scene.sal.befores-knocks). This row reads how long the list ever is on the nights the
+  // rows above walk to their end (seeds 1987, 2 and 3, every man's slice on every puppet step): under 16.
+  built("the longest list of befores in the three nights is under the most it may hold (16)", () => {
+    if (process.env.B707_DRAW) writeFileSync(process.env.B707_DRAW, JSON.stringify((globalThis as never as { __rows?: unknown[] }).__rows ?? []));
+    console.log("SCRATCH_B5448 " + JSON.stringify((globalThis as never as { __dm?: unknown }).__dm));
+    const said: string[] = [];
+    for (const { seed } of SEED_PARTS) {
+      const longest = longestBefores.get(seed);
+      expect(longest, `seed ${seed}: the rows above walked the night`).toBeDefined();
+      expect(longest!.over, `seed ${seed}: walked to its end`).toBe(true);
+      expect(longest!.most, `seed ${seed}: a list was read`).toBeGreaterThan(0);
+      expect(longest!.most, `seed ${seed}: the longest list, ${longest!.man} at tick ${longest!.tick}`).toBeLessThan(BEFORES_MOST);
+      said.push(`seed ${seed} ${longest!.most} starts (${longest!.man}, first at tick ${longest!.tick})`);
+    }
+    console.log(`MEASURED befores, the longest list in the three nights, every man, every puppet step: ${said.join("; ")}; the most it may hold ${BEFORES_MOST}`);
+  });
+
+  // B2622 (1): starts one puppet step apart, each begun inside the mix of the one before: 16 are kept, and
+  // where a 17th would have to be kept the rule keeps the newest 16 (it threw there till B2622).
+  it("the rule keeps 16 starts that fall inside each other's mix, and keeps the newest 16 where a 17th would have to be kept", () => {
+    const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
+    const T = 4000;
+    const starts = (n: number): { since: number }[] => Array.from({ length: n }, (_, i) => ({ since: T - (i + 1) * k }));
+    expect(BEFORES_MOST).toBe(16);
+    expect(beforesAfterStart(starts(16), T, k).length).toBe(16);
+    expect(() => beforesAfterStart(starts(17), T, k)).not.toThrow();
+    expect(beforesAfterStart(starts(17), T, k)).toEqual(starts(17).slice(0, 16));
+    expect(beforesAfterStart(starts(40), T, k)).toEqual(starts(40).slice(0, 16));
+    // And a start that had run its 9 steps ends the chain: it is kept, nothing under it is.
+    const whole = [{ since: T - 2 * k }, { since: T - (2 + BEFORES_STEPS) * k }, { since: T - 40 * k }];
+    expect(beforesAfterStart(whole, T, k)).toEqual(whole.slice(0, 2));
+    // Three starts inside each other's 9 steps, the newest begun 9 steps after the middle one: all three.
+    const three = [{ since: T - 6 * k }, { since: T - 9 * k }, { since: T - 81 * k }];
+    expect(beforesAfterStart(three, T, k)).toEqual(three);
+  });
+});

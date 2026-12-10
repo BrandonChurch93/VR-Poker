@@ -1,0 +1,7 @@
+#!/bin/bash
+# one45.sh <name> <tier> <step> <seat: 1 or empty> <body glb or empty>: the print's pictures at a tick, the tree as it stands, the body handed from /tmp if named
+cd /home/user/workspace/vr
+D=/tmp/k/gap/d; mkdir -p $D
+echo "TREE $(git rev-parse HEAD) $(git status --short | wc -l) changed: $(git status --short | tr '\n' ' '); head files $(sha256sum public/assets/men/sal-head.film.glb public/assets/men/sal-head.rough.glb | cut -c1-8 | tr '\n' ' '); body $(sha256sum ${5:-public/assets/men/sal-body.$2.glb} | cut -c1-8); START $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/$1.log
+FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men PRE=1 NOSHADOW=$6 SEAT=$4 STEP=$3 BODY=$5 timeout 900 node /tmp/k/gap/print46.mjs $D/$1 $2 >> $D/$1.log 2>&1
+echo "EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/$1.log

@@ -1,0 +1,12 @@
+#!/bin/bash
+cd /home/user/workspace/vr
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+O=/tmp/k/keys/v3/runs
+echo "start $(TZ=America/Boise date '+%-I:%M:%S %p') $(git rev-parse HEAD)" > $O/state
+s=$(date +%s)
+npx vitest run tests/table.keysend.test.ts --project unit --reporter=default --reporter=json --outputFile.json=$O/keysend.json > $O/keysend.log 2>&1
+echo "keysend exit $? $(( $(date +%s) - s )) s $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $O/state
+s=$(date +%s)
+npx vitest run tests/scene.sal. tests/world.sal. --project unit --reporter=default --reporter=json --outputFile.json=$O/unit.json > $O/unit.log 2>&1
+echo "unit exit $? $(( $(date +%s) - s )) s $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $O/state
+echo "all done" >> $O/state

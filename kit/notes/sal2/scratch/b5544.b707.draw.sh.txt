@@ -1,0 +1,6 @@
+#!/bin/bash
+# draw.sh <tag> [SYS]: as now.sh, and built Donnie (rough) drawn on every puppet step of ticks 52100..53700 of seed 3; places to /tmp/k/b707/<tag>.places.json
+cd /home/user/workspace/vr
+echo "START $1 sys=$2 $(TZ=America/Boise date '+%-I:%M:%S %p')" >> /tmp/k/b707/state
+B707_DRAW=/tmp/k/b707/$1.places.json B707_SYS=$2 FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men npx vitest run tests/zz.b707x.test.ts -t "seed 3|longest list" > /tmp/k/b707/$1.log 2>&1
+echo "END $1 exit $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> /tmp/k/b707/state

@@ -1,0 +1,24 @@
+# SCRATCH B5374 (5), second half: which cloth the G1 runs of film close tick 124 end on. Read on the sheet's own trial draw (heads of ae31794f; G1 is by ids).
+import sys, json, re, numpy as np
+from PIL import Image
+sys.path.insert(0, '/tmp/k/gap/dark'); src = open('/tmp/k/gap/dark/tear.py').read().split("q = lambda v")[0]; exec(src)
+for name, tier, win, lidf in (('s_trial_film_close_t124', 'film', (399, 419, 511, 544), '/tmp/k/gap/lid.film.e.json'), ('s_trial_rough_close_t124', 'rough', (398, 419, 511, 544), '/tmp/k/gap/lid.rough.f.json'), ('s_trial_film_close_t58', 'film', (395, 365, 500, 482), '/tmp/k/gap/lid.film.e.json')):
+    t = load(name, tier); d = f'/tmp/k/gap/d/{name}'; P = json.load(open(f'{d}/{tier}.print.json')); M = P['meshes']; nm = lambda j: M[j]['path'].split('<')[0]
+    kind = np.full(t.J.shape, 'other', dtype=object)
+    for qq in M:
+        k = nm(qq['j'])
+        if re.match(r'sal_(shirt|jacket|waistcoat|tie|body)$', k) and 'sal' in qq['path']: kind[t.J == qq['j']] = k
+    cloth = np.isin(kind, ['sal_shirt', 'sal_jacket', 'sal_waistcoat', 'sal_tie', 'sal_body']); add, wh = added(t, json.load(open(lidf))); lid = json.load(open(lidf)); n0 = len(json.load(open(lid['parts'][0]))['T'])
+    x0, y0, x1, y1 = win; H, W = cloth.shape; out = []
+    for y in range(y0, y1 + 1):
+        x = max(1, x0)
+        while x < min(W - 1, x1 + 1):
+            if t.lw[y, x - 1] and not cloth[y, x]:
+                e = x
+                while e < W and not cloth[y, e] and e - x < 80: e += 1
+                if e < W and cloth[y, e] and e - x < 80:
+                    h = int(t.head[y, x:e].sum())
+                    if h: out.append(dict(y=y, x0=x, x1=e - 1, head=h, end=('left wing' if t.lw[y, e] else kind[y, e]) + (', an added face of part ' + ('1' if wh[y, e] < n0 else '2') if add[y, e] else ''), endDepthBehindWingMm=round(float((t.dist[y, e] - t.dist[y, x - 1]) * 1000), 1)))
+                x = max(e, x + 1)
+            else: x += 1
+    print(name, 'G1', sum(o['head'] for o in out), 'px in', len(out), 'runs'); [print('  ', o) for o in out]

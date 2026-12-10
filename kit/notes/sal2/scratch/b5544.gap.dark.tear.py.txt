@@ -1,0 +1,52 @@
+# SCRATCH B5374 (3): ONE read, numbers only, no build: what tears the left wing at tick 124. Read on the sheet's own draws (base and
+# trial under the head files of ae31794f): per px the mesh and island (ids), the room place (wx, wy, wz) and the file place (bind*).
+import sys, json, re, numpy as np
+from PIL import Image
+from scipy import ndimage
+sys.path.insert(0, '/tmp/k/gap/dark'); from dark import tri_dist, dec
+def load(name, tier):
+    d = f'/tmp/k/gap/d/{name}'; L = lambda n: np.asarray(Image.open(f'{d}/{tier}.{n}.png').convert('RGB')).astype(np.int64)
+    ids = L('ids'); P = json.load(open(f'{d}/{tier}.print.json')); M = P['meshes']; J = ids[..., 0] - 1; isl = ids[..., 1] * 256 + ids[..., 2] - 1
+    nm = lambda j: M[j]['path'].split('<')[0]; sm = 'sal_shirt' if tier == 'film' else 'sal_body'; tab = P['islands'][sm]['tab']
+    js = [q['j'] for q in M if nm(q['j']) == sm and 'sal' in q['path']][0]; jj = [q['j'] for q in M if nm(q['j']) == 'sal_jacket' and 'sal' in q['path']]
+    jh = [q['j'] for q in M if q['path'].startswith('head<Scene<sal_head_mount')][0]
+    o = type('D', (), {})(); o.lw = (J == js) & np.isin(isl, [i for i, q in enumerate(tab) if q.get('wing') and q['x1'] > 0.05]); o.coat = np.isin(J, jj); o.head = J == jh; o.J = J
+    o.W = np.dstack([dec(L('wx')), dec(L('wy')), dec(L('wz'))]); o.F = np.dstack([dec(L('bindx')), dec(L('bindy')), dec(L('bindz'))])
+    st = L('still'); o.lum = 0.299 * st[..., 0] + 0.587 * st[..., 1] + 0.114 * st[..., 2]
+    m = re.search(r'camera: at ([-\d.,]+), looks along ([-\d.,]+)', open(d + '.log').read()); o.eye = np.array([float(x) for x in m.group(1).split(',')])
+    o.dist = np.linalg.norm(o.W - o.eye, axis=2); return o
+def added(o, lid):
+    LP = np.array(lid['P'], float); LT = np.array(lid['T'], int); ys, xs = np.nonzero(o.coat); p = o.F[ys, xs]
+    nb = ((p >= LP.min(0) - 0.003) & (p <= LP.max(0) + 0.003)).all(1); dmin = np.full(len(p), 9.0); which = np.full(len(p), -1)
+    for k, t in enumerate(LT):
+        dd = tri_dist(p[nb], LP[t[0]], LP[t[1]], LP[t[2]]); cur = dmin[nb]; w = which[nb]; better = dd < cur; cur[better] = dd[better]; w[better] = k; dmin[nb] = cur; which[nb] = w
+    a = np.zeros(o.coat.shape, bool); a[ys[dmin < 0.0004], xs[dmin < 0.0004]] = True; wh = np.full(o.coat.shape, -1); wh[ys, xs] = which; return a, wh
+q = lambda v: [round(float(np.percentile(v, k)), 2) for k in (10, 50, 90)] if len(v) else None
+for tier, eye, lidf, nparts in (('rough', 'close', '/tmp/k/gap/lid.rough.f.json', None), ('film', 'close', '/tmp/k/gap/lid.film.e.json', None), ('rough', 'seat', '/tmp/k/gap/lid.rough.f.json', None), ('film', 'seat', '/tmp/k/gap/lid.film.e.json', None)):
+    b = load(f's_base_{tier}_{eye}_t124', tier); t = load(f's_trial_{tier}_{eye}_t124', tier); lid = json.load(open(lidf)); add, wh = added(t, lid)
+    lost = b.lw & ~t.lw; gained = t.lw & ~b.lw
+    print(f"{tier} {eye} tick 124: left wing px base {int(b.lw.sum())}, trial {int(t.lw.sum())}; wing px of the base that are not wing in the trial {int(lost.sum())}: under added faces {int((lost & add).sum())}, under other coat faces {int((lost & t.coat & ~add).sum())}, head {int((lost & t.head).sum())}, other {int((lost & ~t.coat & ~t.head).sum())}; wing px new in the trial {int(gained.sum())}")
+    ov = lost & add
+    if ov.sum() == 0: continue
+    lab, n = ndimage.label(ov); sizes = sorted(ndimage.sum(ov, lab, range(1, n + 1)).astype(int).tolist(), reverse=True)
+    # how far before the wing's base surface the added face stands, along the eye's ray, mm
+    dep = (b.dist[ov] - t.dist[ov]) * 1000
+    print(f"   the added faces over the wing: {int(ov.sum())} px in {n} joined pieces (sizes {sizes[:8]}); they stand before the wing's own surface (base) along the eye's ray by 10/50/90 {q(dep)} mm, most {dep.max():.2f} mm, least {dep.min():.2f} mm; px where it is under 1 mm: {int((dep < 1).sum())}, under 0.5 mm: {int((dep < 0.5).sum())}")
+    # the border between wing and added px in the trial: its length and how it runs (changes of side per px row)
+    ys = np.nonzero(ov.any(1))[0]; runs = [int(np.count_nonzero(np.diff(np.r_[0, ov[y].astype(int), 0]) == 1)) for y in ys]
+    print(f"   rows of the picture with such px: {len(ys)} (y {ys.min()}..{ys.max()}); rows where the wing is broken into 2 or more runs by them: {sum(1 for y in ys if np.count_nonzero(np.diff(np.r_[0, (t.lw[y]).astype(int), 0]) == 1) >= 2)}; added runs a row: most {max(runs)}")
+    # the wing's last px of each row (its edge toward the coat): the step from row to row, base against trial
+    def edge(o):
+        e = {};
+        for y in range(ys.min(), ys.max() + 1):
+            xs = np.nonzero(o.lw[y])[0]
+            if len(xs): e[y] = int(xs.max())
+        st = [abs(e[y] - e[y - 1]) for y in e if y - 1 in e]; return (sum(1 for s in st if s > 1), max(st) if st else 0, float(np.mean(st)) if st else 0)
+    print(f"   the wing's right edge over those rows, steps of more than 1 px / the greatest step / the mean step: base {edge(b)}, trial {edge(t)}")
+    # which lid faces: by the part (front tent t0|58 or the t124 sheet) and by height
+    parts = lid.get('parts'); k = wh[ov]; LT = np.array(lid['T']); LP = np.array(lid['P'])
+    if parts:
+        n0 = len(json.load(open(parts[0]))['T']); print(f"   of them on faces of the first part ({parts[0].split('/')[-1]}): {int((k < n0).sum())}; of the second ({parts[1].split('/')[-1]}): {int((k >= n0).sum())}")
+    # near-black px among the trial's added px (lit luma under half the coat's middle luma beside)
+    ay, ax = np.nonzero(add); box = np.zeros(add.shape, bool); box[max(0, ay.min() - 60):ay.max() + 61, max(0, ax.min() - 60):ax.max() + 61] = True; ref = t.coat & ~add & box; mid = np.median(t.lum[ref])
+    print(f"   added px in all {int(add.sum())}; of them with lit luma under 0.5 of the coat's middle ({mid:.1f}): {int((t.lum[add] < 0.5 * mid).sum())}; head px of the base under added faces in the trial {int((b.head & add).sum())}; coat px of the base under added {int((b.coat & add).sum())}")

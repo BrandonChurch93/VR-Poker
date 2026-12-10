@@ -1,0 +1,8 @@
+#!/bin/bash
+# run.sh <tag> <serve.ts file> [most]: the b707 file alone on the scratch export of a1c05b0a with that serve.ts (and BEFORES_MOST put to [most])
+cd /tmp/k/b707/t; cp $2 src/scenes/sal/built/serve.ts
+git -C /home/user/workspace/vr show a1c05b0a:src/scenes/sal/puppet/system.ts > src/scenes/sal/puppet/system.ts
+if [ -n "$3" ]; then sed -i "s/^export const BEFORES_MOST = 16;/export const BEFORES_MOST = $3;/" src/scenes/sal/puppet/system.ts; fi
+echo "START $1 serve $(sha256sum src/scenes/sal/built/serve.ts | cut -c1-12) most $(grep -o 'BEFORES_MOST = [0-9]*' src/scenes/sal/puppet/system.ts) $(TZ=America/Boise date '+%-I:%M:%S %p')" >> /tmp/k/b707/state
+FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men npx vitest run tests/scene.sal.b707-sip-look.test.ts > /tmp/k/b707/$1.log 2>&1
+echo "END $1 exit $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> /tmp/k/b707/state

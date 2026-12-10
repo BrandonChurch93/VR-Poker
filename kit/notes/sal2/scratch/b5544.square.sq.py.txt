@@ -1,0 +1,40 @@
+# SCRATCH B5430 (3): Sal's pocket square, on the seat's draws in hand (1280 by 960, base c9dc57f9, ticks 0, 58, 124: no flare in them).
+import json, numpy as np
+from PIL import Image
+def L(d,t,k): return np.asarray(Image.open(f'{d}/{t}.{k}.png').convert('RGBA')).astype(float)
+def lum(a): return 0.2126*a[...,0]+0.7152*a[...,1]+0.0722*a[...,2]
+out={}
+for tick in (0,58,124):
+    F='/tmp/k/print/f44s_t%d'%tick; R='/tmp/k/print/r44s_t%d'%tick
+    jf=json.load(open(F+'/film.print.json'))['meshes']; jr=json.load(open(R+'/rough.print.json'))['meshes']
+    nf={m['j']:m['path'].split('<')[0] for m in jf}; nr={m['j']:m['path'].split('<')[0] for m in jr}
+    mr={m['j']:m['mat'] for m in jr}
+    fi=L(F,'film','ids'); ri=L(R,'rough','ids'); Jf=fi[...,0].astype(int)-1; Jr=ri[...,0].astype(int)-1
+    sq=[j for j,n in nf.items() if n=='sal_pocket_square'][0]
+    m=Jf==sq; ys,xs=np.nonzero(m)
+    fs=L(F,'film','still'); fp=L(F,'film','paint'); rs=L(R,'rough','still'); rp=L(R,'rough','paint')
+    print(f'tick {tick}: film sal_pocket_square px {m.sum()}, x {xs.min()} to {xs.max()}, y {ys.min()} to {ys.max()} of 1280 by 960')
+    def col(a,mm): return [round(float(v),1) for v in a[mm][:,:3].mean(0)]
+    print('   film there: lit RGB', col(fs,m), 'luma %.1f'%lum(fs[m]).mean(), '; paint (no light)', col(fp,m))
+    # film ring: px within 3 px of the square that are not it
+    from scipy.ndimage import binary_dilation
+    ring=binary_dilation(m,iterations=4)&~m
+    import collections
+    c=collections.Counter(nf.get(j,'none') for j in Jf[ring]); print('   film ring (4 px) by part:', dict(c))
+    jk=[j for j,n in nf.items() if n=='sal_jacket'][0]; rj=ring&(Jf==jk)
+    print('   film jacket in the ring: lit RGB', col(fs,rj), 'luma %.1f'%lum(fs[rj]).mean())
+    c=collections.Counter((nr.get(j,'none'),mr.get(j,'')) for j in Jr[m]); print('   rough, the same px, by part and material:', {f'{k[0]} [{k[1]}]':v for k,v in c.items()})
+    for part in set(nr.get(j,'none') for j in Jr[m]):
+        mm=m&np.vectorize(lambda j:nr.get(j,'none')==part)(Jr)
+        print(f'   rough {part} there ({mm.sum()} px): lit RGB', col(rs,mm), 'luma %.1f'%lum(rs[mm]).mean(), '; paint (no light)', col(rp,mm))
+    rjk=[j for j,n in nr.items() if n=='sal_jacket'][0]; rr=ring&(Jr==rjk)
+    if rr.sum(): print('   rough jacket in the ring (%d px): lit RGB'%rr.sum(), col(rs,rr), 'luma %.1f'%lum(rs[rr]).mean(), '; paint', col(rp,rr))
+    # skin of rough for comparison: sal_body px on his face/neck: take rough sal_body px above y of the square by 150 px (his head is another part); use his hand? print the rough sal_body paint over all its px outside the square
+    rb=[j for j,n in nr.items() if n=='sal_body'][0]; allb=(Jr==rb)
+    yb,xb=np.nonzero(allb); print(f'   rough sal_body in the whole frame: {allb.sum()} px, x {xb.min()}-{xb.max()}, y {yb.min()}-{yb.max()}; paint over those outside the square', col(rp,allb&~m), 'lit', col(rs,allb&~m))
+    out[tick]=(int(xs.min()),int(xs.max()),int(ys.min()),int(ys.max()))
+    if tick==0:
+        x0,x1,y0,y1=xs.min()-40,xs.max()+40,ys.min()-40,ys.max()+40
+        a=Image.fromarray(fs[y0:y1,x0:x1,:3].astype('uint8')).resize(((x1-x0)*4,(y1-y0)*4),Image.NEAREST); b=Image.fromarray(rs[y0:y1,x0:x1,:3].astype('uint8')).resize(((x1-x0)*4,(y1-y0)*4),Image.NEAREST)
+        c2=Image.fromarray(rp[y0:y1,x0:x1,:3].astype('uint8')).resize(((x1-x0)*4,(y1-y0)*4),Image.NEAREST)
+        s=Image.new('RGB',(a.width*3+20,a.height),(40,40,40)); s.paste(a,(0,0)); s.paste(b,(a.width+10,0)); s.paste(c2,(2*a.width+20,0)); s.save('/tmp/k/square/own.png')
