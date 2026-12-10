@@ -1,0 +1,36 @@
+NOTE: the px read here are the px that clause (b) took at tick 100 (read.film.on.100.json, byLineAt), handed to the slit's tools as one piece named b; where a line below says clause (c) or slit, read clause (b)'s px; the gap points column is empty (0).
+film, tick 100, samples on: clause (c) took [] px in 1 pieces; clause (b) [1, 1]; by teeth colours []; dots left 0; the opening 9370 px
+ piece b: 2 px, x 448 to 449, y 360 to 361 (the mouth's point at 640,400: -192 to -191 px across from it, -40 to -39 px down); gap points of 64 a px: least 0, median 0, most 0
+   at the px's middle the nearest that faces the eye: skin 2 px
+   by column (x: px of the slit in it | px between the skin above and the skin below | that in mm at the skin's depth | the lower skin farther than the upper by mm):
+   448: 1 | -1 | -0.37 | +0.00; 449: 1 | -1 | -0.37 | +0.00
+   the lips' gap over the piece's 2 columns: -1 to -1 px (median -1), -0.37 to -0.37 mm; 1 px is 0.374 mm at that depth
+   the pose: rigid fit on 1231 points that no shape moves, scale 1.0000, largest miss on them 0.000 mm
+   the shapes' weights at this tick (over 0.01): viseme_SS 0.835, mouthSmileRight 0.467, mouthSmileLeft 0.467, cheekSquintLeft 0.408, cheekSquintRight 0.408, browOuterUpLeft 0.353, browOuterUpRight 0.353, browInnerUp 0.294, jawOpen 0.177, eyeLookInRight 0.124, eyeSquintLeft 0.118, eyeSquintRight 0.118, eyeBlinkRight 0.092, eyeBlinkLeft 0.092, eyeLookDownRight 0.059, eyeLookDownLeft 0.059, eyeLookInLeft 0.016, viseme_I 0.016; largest miss of the fit 0.000 mm
+   the skin above and below each column, head-file mm (x, y, z of the triangle's middle at rest | at this pose | moved at rest against the head's own file by mm, the most of its 3 points | its jawOpen step against the older file, most of 3, mm):
+    448 above: -36.7, -91.6, +16.6 | -48.2, -82.1, +2.6 | 0.000 | 2.098
+    448 below: -36.7, -91.6, +16.6 | -48.2, -82.1, +2.6 | 0.000 | 2.098
+    449 above: -34.9, -90.2, +19.7 | -48.0, -81.8, +5.4 | 0.697 | 2.316
+    449 below: -34.9, -90.2, +19.7 | -48.0, -81.8, +5.4 | 0.697 | 2.316
+== against the older file b48f5f03
+the file read, posed again by the fit, against the page's own points: largest miss 0.0001 mm
+the older file in the same pose: 857 of 12499 points stand elsewhere (over 0.001 mm), skin 213, piece 644; most 2.891 mm
+the file read, teeth_upper posed by the fit against the page's own points: largest miss 0.0001 mm (its shapes at work here: mouthSmileLeft, mouthSmileRight)
+the file read, teeth_lower posed by the fit against the page's own points: largest miss 0.0001 mm (its shapes at work here: jawOpen, viseme_SS, viseme_I)
+teeth_upper at rest, the file read less the older file, head-file mm: x +0.000 to +0.000, y -4.597 to -2.441, z +0.000 to +0.000
+teeth_lower at rest, the file read less the older file, head-file mm: x +0.000 to +0.000, y +0.000 to +0.000, z +0.000 to +0.000
+-- the head alone
+the file read, at the 2 px's middles: skin 2 px
+the older file, at the 2 px's middles: hollow 2 px
+px where the two name another part: 2 of 2
+per px (x,y: the file read | the older file | the file read stands farther from the eye by mm): 449,360: skin | hollow | -2.14; 448,361: skin | hollow | +0.02
+-- the head with its file's teeth draws
+the file read, at the 2 px's middles: skin 2 px
+the older file, at the 2 px's middles: hollow 2 px
+px where the two name another part: 2 of 2
+per px (x,y: the file read | the older file | the file read stands farther from the eye by mm): 449,360: skin | hollow | -2.14; 448,361: skin | hollow | +0.02
+== against the head's own file
+shapes of the head's own file: 67; of the weights over 0.01 at this tick, names it does not hold: none
+skin points of the file read 11731; with no mate in the head's own file 0; the farthest mate 1.000 mm; skin triangles: the file read 20996, the head's own file 20993 of 26531 (its old inside 5538)
+the file read (as the page poses it): px that are not skin with skin above and below, per column, rows y 352 to 369 (1 px is 0.372 mm there): 436: 0; 437: 0; 438: 0; 439: 0; 440: 2 (y 366 to 367); 441: 2 (y 366 to 367); 442: 3 (y 365 to 367); 443: 2 (y 365 to 366); 444: 2 (y 365 to 366); 445: 2 (y 365 to 366); 446: 2 (y 365 to 366); 447: 2 (y 365 to 366); 448: 3 (y 364 to 366); 449: 4 (y 363 to 366); 450: 6 (y 362 to 367); 451: 8 (y 361 to 368); 452: 0; 453: 0; 454: 0; 455: 0; in all 38 px, the most in a column 8 px or 2.97 mm
+the head's own file, the same weights: px that are not skin with skin above and below, per column, rows y 352 to 369 (1 px is 0.371 mm there): 436: 2 (y 355 to 356); 437: 3 (y 356 to 358); 438: 7 (y 356 to 362); 439: 11 (y 357 to 367); 440: 12 (y 357 to 368); 441: 12 (y 357 to 368); 442: 10 (y 358 to 367); 443: 10 (y 358 to 367); 444: 10 (y 358 to 367); 445: 10 (y 359 to 368); 446: 9 (y 359 to 368); 447: 7 (y 362 to 368); 448: 0; 449: 0; 450: 1 (y 359 to 359); 451: 0; 452: 0; 453: 0; 454: 0; 455: 0; in all 104 px, the most in a column 12 px or 4.45 mm
