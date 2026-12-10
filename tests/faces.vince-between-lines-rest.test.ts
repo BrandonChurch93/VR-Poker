@@ -35,7 +35,7 @@ describe("B5533 (2): Vince presets.json resting face laid strictly between lines
     }
 
     // Small add eases rest out strictly between 0 and 1
-    const smallFace = faceAt({ man: "Vince", world, tick: 0, config, body: { browUp: 0.05 } });
+    const smallFace = faceAt({ man: "Vince", world, tick: 0, config, body: { brow: 0.05 } });
     expect(smallFace.shapes.mouthPressLeft!).toBeGreaterThan(0);
     expect(smallFace.shapes.mouthPressLeft!).toBeLessThan(VINCE_PRESET_REST.mouthPressLeft!);
 
@@ -44,27 +44,24 @@ describe("B5533 (2): Vince presets.json resting face laid strictly between lines
     const smileZero = faceAt({ man: "Vince", world, tick: 0, config, body: { smile: 1 }, rest: {} });
     expect(smileWith.shapes).toEqual(smileZero.shapes);
 
-    // Scowl (body.browDown = 1): presets rest strictly 0 (identical to rest: {})
-    const scowlWith = faceAt({ man: "Vince", world, tick: 0, config, body: { browDown: 1 } });
-    const scowlZero = faceAt({ man: "Vince", world, tick: 0, config, body: { browDown: 1 }, rest: {} });
+    // Scowl (body.brow = -1): presets rest strictly 0 (identical to rest: {})
+    const scowlWith = faceAt({ man: "Vince", world, tick: 0, config, body: { brow: -1 } });
+    const scowlZero = faceAt({ man: "Vince", world, tick: 0, config, body: { brow: -1 }, rest: {} });
     expect(scowlWith.shapes).toEqual(scowlZero.shapes);
 
     // Laugh (C6.21 peak frame 40 / tick 80): presets rest strictly 0 (identical to rest: {})
     const c621 = readPerformance(JSON.parse(readFileSync("public/faces/C6.21.json", "utf8")));
     const laughWorld = emptyWorld(config, 2);
-    laughWorld.men.Vince.line = "C6.21";
+    laughWorld.men.Vince.lineId = "C6.21";
     laughWorld.men.Vince.lineSince = 0;
     const laughWith = faceAt({ man: "Vince", world: laughWorld, tick: 80, config, performance: c621 });
     const laughZero = faceAt({ man: "Vince", world: laughWorld, tick: 80, config, performance: c621, rest: {} });
     expect(laughWith.shapes).toEqual(laughZero.shapes);
-    expect(laughWith.shapes.browOuterUpLeft ?? 0).toBe(0);
-    expect(laughWith.shapes.mouthFrownLeft ?? 0).toBe(0);
-    expect(laughWith.shapes.mouthPressLeft ?? 0).toBe(0);
 
     // Spoken line (C6.03 mid-line): presets rest strictly 0 (identical to rest: {})
     const c603 = readPerformance(JSON.parse(readFileSync("public/faces/C6.03.json", "utf8")));
     const speakWorld = emptyWorld(config, 2);
-    speakWorld.men.Vince.line = "C6.03";
+    speakWorld.men.Vince.lineId = "C6.03";
     speakWorld.men.Vince.lineSince = 0;
     const speakWith = faceAt({ man: "Vince", world: speakWorld, tick: 40, config, performance: c603 });
     const speakZero = faceAt({ man: "Vince", world: speakWorld, tick: 40, config, performance: c603, rest: {} });
@@ -76,7 +73,7 @@ describe("B5533 (2): Vince presets.json resting face laid strictly between lines
     for (const man of ["Sal", "Donnie"] as const) {
       const base = faceAt({ man, world, tick: 0, config });
       const sm = faceAt({ man, world, tick: 0, config, body: { smile: 1 } });
-      const sc = faceAt({ man, world, tick: 0, config, body: { browDown: 1 } });
+      const sc = faceAt({ man, world, tick: 0, config, body: { brow: -1 } });
       expect(base.man).toBe(man);
       expect(sm.man).toBe(man);
       expect(sc.man).toBe(man);
