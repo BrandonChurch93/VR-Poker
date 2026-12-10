@@ -1,0 +1,26 @@
+diff --git a/src/scenes/men/holds.measured.json b/src/scenes/men/holds.measured.json
+index 8785c64d7..c5a9c9f27 100644
+--- a/src/scenes/men/holds.measured.json
++++ b/src/scenes/men/holds.measured.json
+@@ -4,7 +4,7 @@
+     "vince-body.rough.glb": "7449c25d72a33951b0c1af7075a15f645423d4268d5b80d254920eaab2fa5b66",
+     "vince-head.rough.glb": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+     "vince-body.film.glb": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
+-    "vince-head.film.glb": "e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9",
++    "vince-head.film.glb": "29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843",
+     "donnie-body.rough.glb": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",
+     "donnie-head.rough.glb": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+     "donnie-body.film.glb": "5a7e305471ad24abd21dfc0ea6d3367968fc6dbe3b78808b04974d80732c8737",
+diff --git a/src/scenes/men/lips.measured.json b/src/scenes/men/lips.measured.json
+index fe5fc24b6..35935627a 100644
+--- a/src/scenes/men/lips.measured.json
++++ b/src/scenes/men/lips.measured.json
+@@ -85,7 +85,7 @@
+       }
+     },
+     "film": {
+-      "head": "e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9",
++      "head": "29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843",
+       "lipsInHeadMm": [
+         -1,
+         -109.1,

@@ -1,0 +1,4 @@
+stamp "PR112 begins: Z131 3d532969: a build (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t81_z131_co none
+B112=$(date +%s); npm run build > /tmp/n20_B_build_3d532969.log 2>&1; stamp "build on 3d532969 exit $? ($(( $(date +%s) - B112 )) s; free $(df -m / | tail -1 | awk '{print $4}') MB; stamp $(tr -d '\n' < dist.stamp.json | cut -c1-140); status lines $(git status --short | wc -l))"
+stamp "PR112 ends"

@@ -1,0 +1,5 @@
+stamp "PR111 begins: Z131 3d532969 (the holds' 40bf6843 on ea76e03e), not on the unread line: tsc, then the holds' file, tests/men.sipaim and tests/men.lipsplace, each alone (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t81_z131_holds unit tests/scene.men.holds.test.ts
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t81_z131_sipaim unit tests/men.sipaim.test.ts
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t81_z131_lipsplace unit tests/men.lipsplace.test.ts
+stamp "PR111 ends (free $(df -m / | tail -1 | awk '{print $4}') MB; status: $(git status --short | grep -v dist.stamp.json | tr '\n' ';' | cut -c1-120))"
