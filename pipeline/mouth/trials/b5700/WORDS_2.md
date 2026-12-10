@@ -52,3 +52,9 @@ load of 4.
 - Anything else: UNKNOWN, with what the read rules out.
 - For the black px of (1): "the files give it" only if every px of [0, 0, 0] of the four stills has a cell carried under 0 and the px with such a cell that
   are not black are printed and counted beside (a rule that marks many px that are not black tells little; the count is the proof either way).
+
+## Added 12:03 AM MT, after the six draws ended (12:02:38 AM by the chain's print) and before pale2.py was run; no still of the six was opened
+Step 3 prints one count more, beside those worded above: the px whose 4 points' carried colours, summed, are 0 or under in all three channels (each pattern),
+against the px of [0, 0, 0]. A sum of stored colours is not the light's sum (each point's light differs), so this is a forecast and not a proof: it is printed
+with its misses both ways. The lay of pale2.py is bar4s.py's rule laid at chosen points of a px by code of its own in the tool (bar4s.py's draw() lays cell
+middles alone); its shares are checked against black1.read.out's by the counts of the field and of [0, 0, 0] it prints for (1)'s stills.

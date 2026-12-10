@@ -1,0 +1,22 @@
+VT95r: sha256 27ea664055b077dc6fd47f2cb89b43271f774f7a633f777f565ff87f50c67c29; the carried rough: sha256 ad91a0d7e99d875f7379938c4981c598e092433d44a2c48cfe1772d5a2ce6e7e
+the base tree: HEAD b581e6db7d37679ff6d6a1959c96f95dabb93501; status: ?? pipeline/mouth/proofb29.mjs 
+12:00:17 AM before the draw k2_r70x2 (70 degrees, 2560 x 1440): root 820 MB, /dev/shm 2732 MB, load 0.26, memory 5530 MB
+k2_r70x2: 29 s; /dev/shm/mi/lit/k2_r70x2/vince_rough_cam_laugh.png 
+k2_r70x2: 4218195 B, sha256 eddf35316b0bb88c
+12:00:46 AM before the draw k2_r70x15 (70 degrees, 1920 x 1080): root 820 MB, /dev/shm 2728 MB, load 1.06, memory 5546 MB
+k2_r70x15: 24 s; /dev/shm/mi/lit/k2_r70x15/vince_rough_cam_laugh.png 
+k2_r70x15: 2604272 B, sha256 f4f483565b4fd49a
+12:01:10 AM before the draw k2_r69 (69 degrees, 1280 x 720): root 820 MB, /dev/shm 2726 MB, load 1.71, memory 5526 MB
+k2_r69: 21 s; /dev/shm/mi/lit/k2_r69/vince_rough_cam_laugh.png 
+k2_r69: 1293545 B, sha256 dc4e73dc698d761d
+12:01:31 AM before the draw k2_r71 (71 degrees, 1280 x 720): root 820 MB, /dev/shm 2725 MB, load 1.79, memory 5529 MB
+k2_r71: 21 s; /dev/shm/mi/lit/k2_r71/vince_rough_cam_laugh.png 
+k2_r71: 1301444 B, sha256 4ad10d80a02b2052
+12:01:53 AM before the draw k2_r68 (68 degrees, 1280 x 720): root 820 MB, /dev/shm 2723 MB, load 1.96, memory 5533 MB
+k2_r68: 22 s; /dev/shm/mi/lit/k2_r68/vince_rough_cam_laugh.png 
+k2_r68: 1290022 B, sha256 ef835577c138f49b
+12:02:15 AM before the draw k2_r72 (72 degrees, 1280 x 720): root 820 MB, /dev/shm 2722 MB, load 2.22, memory 5513 MB
+k2_r72: 23 s; /dev/shm/mi/lit/k2_r72/vince_rough_cam_laugh.png 
+k2_r72: 1306911 B, sha256 82b710030bc0d2ff
+the scratch clone is back at d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b; status: ?? pipeline/mouth/proofb29.mjs 
+12:02:38 AM the end (done): root 820 MB, /dev/shm 2721 MB
