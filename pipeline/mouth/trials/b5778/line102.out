@@ -1,0 +1,11 @@
+line102.py: VT102f 20dd89b6, film, the laugh's peak, close, by the lay alone
+   L05: THROUGH on 0 px, 0 cells (0.0 px in area)
+   L10: THROUGH on 0 px, 0 cells (0.0 px in area)
+   L15: THROUGH on 0 px, 0 cells (0.0 px in area)
+   L20: THROUGH on 31 px, 138 cells (8.6 px in area), x 781..783, y 430..454; by part: lining 138; before the skin by 0.01 to 7.41 mm (middle 2.77)
+line102.py: (W0) from L20 THROUGH on 31 px, 138 cells (31 px, 138 cells): MET
+   lining triangle 43156: 138 cells; before the skin by 0.01 to 7.41 mm (middle 2.77); rows 24484 (mouth_interior, rest +32.3, -113.3, +45.5 mm); 24483 (mouth_interior, rest +32.9, -110.4, +38.4 mm); 24253 (mouth_interior, rest +52.6, -132.2, +9.5 mm)
+line102.py: (W1) the cells' triangles hold 12 rows or fewer together (3: [24253, 24483, 24484]): MET
+line102.py: (W2) every cell stands before the showing skin by 2.00 mm or less (the greatest 7.41 mm): NOT MET
+line102.py: no form by this read
+line102.py: the row stays on the list by name whatever is read here; no still from these eyes exists
