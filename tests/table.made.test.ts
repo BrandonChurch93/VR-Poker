@@ -6,7 +6,8 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Thing, type World } from "../src/core/world";
 import { startNight } from "../src/capture/worldtake";
-import { MADE, TABLE, footprintOf, gapBetween, kindOf, madeIds, makeThing, system, thingById } from "../src/scenes/table";
+import { MADE, REST_CLEAR_M, TABLE, footprintOf, gapBetween, kindOf, madeIds, makeThing, qTurn, qUnit, system, thingById } from "../src/scenes/table";
+import { STEPS } from "../src/scenes/table/handsteps";
 
 const clock = clockNumbers();
 
@@ -26,6 +27,31 @@ const night = () => {
 };
 const madeBy = (world: World, id: string): Thing[] => world.things.list.filter((t) => t.data?.made === id);
 const seen = (t: Thing): boolean => t.where !== "away";
+/** H less T: the shop's one number. */
+const OUT_TICKS = Math.floor(Number(config.shop.printOutTicks));
+/**
+ * The print against where the paper stood as the camera stands (config.shop.cameraSlotM, the shop's one place):
+ * how far the middle of its short edge nearest the slot is from the slot's middle, how far its flat face is off
+ * the camera's own flat, and how far its long side is off the camera's own +z, by the camera's whole turn.
+ */
+const againstSlot = (camera: Thing, print: Thing): { off: number; flat: number; long: number } => {
+  const q = qUnit(camera.q);
+  const at = config.shop.cameraSlotM;
+  const turned = qTurn(q, [Number(at[0]), Number(at[1]), Number(at[2])]);
+  const slot = [camera.p[0] + turned[0], camera.p[1] + turned[1], camera.p[2] + turned[2]];
+  const half = kindOf("print").size[2] / 2;
+  const pq = qUnit(print.q);
+  const own = qTurn(pq, [0, 0, 1]);
+  const ends = [1, -1].map((s) => [print.p[0] + own[0] * s * half, print.p[1] + own[1] * s * half, print.p[2] + own[2] * s * half]);
+  const far = ends.map((e) => Math.hypot(e[0] - slot[0], e[1] - slot[1], e[2] - slot[2]));
+  const near = far[0] <= far[1] ? 0 : 1;
+  const out = qTurn(q, [0, 0, 1]);
+  const way = [ends[1 - near][0] - ends[near][0], ends[1 - near][1] - ends[near][1], ends[1 - near][2] - ends[near][2]].map((d) => d / (2 * half));
+  const up = qTurn(pq, [0, 1, 0]);
+  const cameraUp = qTurn(q, [0, 1, 0]);
+  const degrees = (cos: number): number => (Math.acos(Math.min(1, Math.max(-1, cos))) * 180) / Math.PI;
+  return { off: far[near], flat: degrees(Math.abs(up[0] * cameraUp[0] + up[1] * cameraUp[1] + up[2] * cameraUp[2])), long: degrees(way[0] * out[0] + way[1] * out[1] + way[2] * out[2]) };
+};
 
 describe("what a use of a bought thing makes", () => {
   it("the things of one row are named from its one name", () => {
@@ -102,47 +128,89 @@ describe("what a use of a bought thing makes", () => {
     expect(glass.heldBy).toBe("left");
   });
 
-  it("a print out of the camera and one cracker off the string are made beside the camera and the string, which stay where they are", () => {
+  // THE PRINT'S HALF, REWRITTEN TO H (the lead's B5655 (1), Dec 9, 2026; the bars as words in
+  // stills/table_builder_twenty/b5655.print.bars.words.txt, commit 06dd8af1, P1 to P3). Withdrawn by that word and
+  // by nothing else: the print within 5 mm of the camera's middle height, 5 mm (MADE.besideM) or more clear of the
+  // camera's outline and under 40 mm from it, nearer the player, and read 1 tick after its naming. The cracker's
+  // half stands whole.
+  it("one cracker off the string is made beside the string on the tick it is named; a print out of the camera is in the room first on tick H = T + config.shop.printOutTicks, where the paper stood, and goes from there to a free place; the camera and the string stay where they are", () => {
     const n = night();
     n.step(3);
     const camera = n.lay("bought.1", "camera", 0.2, 0.1);
     const string = n.lay("bought.2", "firecrackers", -0.2, 0.1);
     n.step(30);
+    // The camera is read from before T: it moves on no tick from the naming on.
+    const cameraAt = [camera.p[0], camera.p[2]];
     n.world.shop.made = [{ id: "made.1", kind: "print", count: 1, from: "bought.1" }, { id: "made.2", kind: "firecracker", count: 1, from: "bought.2" }];
+    // Tick T.
     n.step(1);
-    const print = thingById(n.world.things, "made.1")!;
+    // The string is read from after T, as this row has read it since it was written.
+    const stringAt = [string.p[0], string.p[2]];
     const cracker = thingById(n.world.things, "made.2")!;
-    expect(print.kind).toBe("print");
     expect(cracker.kind).toBe("firecracker");
-    // Each is made beside what it came out of, off its end nearer the player, clear of its outline, and not in it.
-    for (const [made, from] of [[print, camera], [cracker, string]] as const) {
-      const gap = gapBetween(footprintOf(made), footprintOf(from));
+    // The cracker is made beside what it came out of, off its end nearer the player, clear of its outline, and not in it.
+    {
+      const gap = gapBetween(footprintOf(cracker), footprintOf(string));
       expect(gap).toBeGreaterThan(MADE.besideM - 1e-9);
       expect(gap).toBeLessThan(0.04);
-      expect(made.p[2]).toBeGreaterThan(from.p[2]);
+      expect(cracker.p[2]).toBeGreaterThan(string.p[2]);
       // At its height (less the fall of the one tick since).
-      expect(Math.abs(made.p[1] - from.p[1])).toBeLessThan(0.005);
+      expect(Math.abs(cracker.p[1] - string.p[1])).toBeLessThan(0.005);
     }
-    const cameraAt = [camera.p[0], camera.p[2]];
-    const stringAt = [string.p[0], string.p[2]];
     const crackerAt = [cracker.p[0], cracker.p[2]];
-    n.step(180);
+    // P1: the print is in the room on H and on no tick before it.
+    const inRoom = (): boolean => { const t = thingById(n.world.things, "made.1"); return Boolean(t) && seen(t!); };
+    let early = inRoom() ? 1 : 0;
+    for (let i = 1; i < OUT_TICKS; i++) { n.step(1); if (inRoom()) early++; }
+    // Tick H.
+    n.step(1);
+    const onH = inRoom();
+    const print = thingById(n.world.things, "made.1");
+    // P2: where the paper stood, as the camera stands on H.
+    const read = print && onH ? againstSlot(camera, print) : null;
+    // P3: from H + 1 it goes on a way of the table's to a free place, and then lies free.
+    const steps: number[] = [];
+    let last = print ? [print.p[0], print.p[1], print.p[2]] : [0, 0, 0];
+    for (let i = 0; i < 180; i++) {
+      n.step(1);
+      const t = thingById(n.world.things, "made.1");
+      if (!t) continue;
+      steps.push(Math.hypot(t.p[0] - last[0], t.p[1] - last[1], t.p[2] - last[2]));
+      last = [t.p[0], t.p[1], t.p[2]];
+    }
+    const moved = steps.filter((d) => d > 1e-9);
+    const end = thingById(n.world.things, "made.1");
+    const least = end ? Math.min(...n.world.things.list.filter((g) => g !== end && seen(g) && g.heldBy === null && g.where === "table").map((g) => gapBetween(footprintOf(end), footprintOf(g)))) : Number.NaN;
+    console.log(`MEASURED, the print named on T out of a camera at rest on the felt (config.shop.printOutTicks ${OUT_TICKS}): in the room on ${early} of the ${OUT_TICKS} ticks T to H - 1; in the room on H ${onH}${read ? `; on H the middle of its near short edge ${(read.off * 1000).toFixed(2)} mm from the slot's middle, ${read.flat.toFixed(2)} degrees off the camera's flat, its long side ${read.long.toFixed(2)} degrees off the camera's +z` : ""}; in the 180 ticks after H it moved on ${moved.length}, the first step ${((moved[0] ?? 0) * 1000).toFixed(2)} mm, the longest ${(Math.max(0, ...moved) * 1000).toFixed(2)} mm, the last ${((moved[moved.length - 1] ?? 0) * 1000).toFixed(2)} mm; 180 ticks after H it is ${end?.where}, held by ${end?.heldBy}, at rest ${end?.asleep}, on a way ${Boolean(end?.data?.path)}, ${(least * 1000).toFixed(2)} mm from the nearest thing on the table, ${end ? (Math.hypot(end.p[0] - camera.p[0], end.p[2] - camera.p[2]) * 1000).toFixed(1) : "?"} mm from the camera's middle, its underside ${end ? ((end.p[1] - kindOf("print").size[1] / 2 - TABLE.feltY) * 1000).toFixed(2) : "?"} mm over the felt; the camera has moved ${Math.hypot(camera.p[0] - cameraAt[0], camera.p[2] - cameraAt[1]).toFixed(6)} m. The cracker lies ${Math.hypot(cracker.p[0] - string.p[0], cracker.p[2] - string.p[2]).toFixed(3)} m from the string's middle and ${Math.hypot(cracker.p[0] - crackerAt[0], cracker.p[2] - crackerAt[1]).toFixed(4)} m from where it was made, at rest ${cracker.asleep}; the string has moved ${Math.hypot(string.p[0] - stringAt[0], string.p[2] - stringAt[1]).toFixed(4)} m.`);
+    expect(early, "P1: the ticks T to H - 1 on which the print is in the room").toBe(0);
+    expect(onH, "P1: the print is in the room on H").toBe(true);
+    expect(print!.kind).toBe("print");
+    expect(read!.off, "P2: the middle of its near short edge from the slot's middle, in metres").toBeLessThanOrEqual(0.001);
+    expect(read!.flat, "P2: degrees off the camera's flat").toBeLessThanOrEqual(0.5);
+    expect(read!.long, "P2: its long side, degrees off the camera's +z").toBeLessThanOrEqual(0.5);
+    expect(moved.length, "P3: it goes on a way").toBeGreaterThanOrEqual(2);
+    expect(Math.max(...moved), "P3: no step over 60 mm").toBeLessThanOrEqual(0.06 + 1e-9);
+    expect(moved[0], "P3: the first step no longer than the first step of a thing that goes alone").toBeLessThanOrEqual(STEPS.goFirstStepM + 1e-9);
+    expect(moved[moved.length - 1], "P3: the last step is not the largest").toBeLessThan(Math.max(...moved));
+    expect(end!.where, "P3: it lies on the table").toBe("table");
+    expect(end!.heldBy).toBe(null);
+    expect(Boolean(end!.data?.path), "P3: on no way").toBe(false);
+    expect(least, "P3: 3 mm or more clear of every other thing").toBeGreaterThanOrEqual(REST_CLEAR_M - 1e-9);
     expect(seen(camera)).toBe(true);
     expect(seen(string)).toBe(true);
-    console.log(`MEASURED 180 ticks on: the print lies ${Math.hypot(print.p[0] - camera.p[0], print.p[2] - camera.p[2]).toFixed(3)} m from the camera's middle, its underside ${(print.p[1] - kindOf("print").size[1] / 2 - TABLE.feltY).toFixed(4)} m over the felt, at rest ${print.asleep}; the camera has moved ${Math.hypot(camera.p[0] - cameraAt[0], camera.p[2] - cameraAt[1]).toFixed(4)} m. The cracker lies ${Math.hypot(cracker.p[0] - string.p[0], cracker.p[2] - string.p[2]).toFixed(3)} m from the string's middle and ${Math.hypot(cracker.p[0] - crackerAt[0], cracker.p[2] - crackerAt[1]).toFixed(4)} m from where it was made, at rest ${cracker.asleep}; the string has moved ${Math.hypot(string.p[0] - stringAt[0], string.p[2] - stringAt[1]).toFixed(4)} m.`);
     // Nothing is pushed: what they came out of has not moved, and the cracker lies where it was made.
     expect(Math.hypot(camera.p[0] - cameraAt[0], camera.p[2] - cameraAt[1])).toBeLessThan(1e-6);
     expect(Math.hypot(string.p[0] - stringAt[0], string.p[2] - stringAt[1])).toBeLessThan(1e-6);
     expect(Math.hypot(cracker.p[0] - crackerAt[0], cracker.p[2] - crackerAt[1])).toBeLessThan(0.005);
-    expect(print.asleep && cracker.asleep).toBe(true);
-    for (const t of [print, cracker]) {
+    expect(end!.asleep && cracker.asleep).toBe(true);
+    for (const t of [end!, cracker]) {
       expect(t.p.every(Number.isFinite)).toBe(true);
       expect(seen(t)).toBe(true);
     }
     // A print the shop no longer keeps is named in `gone` by its row's id, and is taken away.
     n.world.shop.gone = ["made.1"];
     n.step(1);
-    expect(print.where).toBe("away");
+    expect(end!.where).toBe("away");
     expect(seen(cracker)).toBe(true);
   });
 

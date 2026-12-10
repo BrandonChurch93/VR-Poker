@@ -9,11 +9,11 @@
 // THE READ. The table alone on the set table (system.init), the shop's slice written by hand as in
 // tests/table.made. A bought camera is laid on the felt in a turn about the upright, a print is named out of it,
 // and the print is read on the first tick it is in the room, against the camera as it stands on that tick.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3 } from "../src/core/world";
-import { TABLE, kindOf, makeThing, system, thingById } from "../src/scenes/table";
+import { REST_CLEAR_M, TABLE, footprintOf, gapBetween, kindOf, makeThing, system, thingById } from "../src/scenes/table";
 import { landingQ } from "../src/scenes/table/landing";
 import { qTurn, qUnit } from "../src/scenes/table/kinds";
 
@@ -160,5 +160,212 @@ describe("the print is made on tick H where the paper stood", () => {
     console.log(`MEASURED, a camera away from 10 ticks before H and not back: the print in the room before it went ${seenEarly}; on ${seen} of 610 ticks after`);
     expect(seenEarly).toBe(false);
     expect(seen).toBe(0);
+  });
+});
+
+// THE CAMERA NOT AT REST ON H, A HAND ON THE PRINT, A WORLD COPIED BEFORE H (the lead's B5655 (1), Dec 9, 2026:
+// cases B as B2, H, E, J and G of the words file; the bars as words in
+// stills/table_builder_twenty/b5655.print.bars.words.txt, commit 06dd8af1, P4, P6, P7 and P8).
+//
+//   B2 and H: "the print rides the camera where the paper stood until a hand takes it or the camera lies at rest on
+//   the table, then as A."
+//
+// The camera is moved by hand here, as the hands move a held thing: its place and turn are written before the
+// table's step of each tick, and the print is read after that step against the camera as it then stands.
+describe("the print on H out of a camera that is not at rest on the table", () => {
+  /** The print against where the paper stood by the camera's WHOLE turn: the near short edge's middle from the slot's middle, the flat face off the camera's own flat, the long side off the camera's own +z. */
+  const whole = (camera: Thing, print: Thing) => {
+    const q = qUnit(camera.q);
+    const turned = qTurn(q, SLOT);
+    const slot: Vec3 = [camera.p[0] + turned[0], camera.p[1] + turned[1], camera.p[2] + turned[2]];
+    const half = kindOf("print").size[2] / 2;
+    const pq = qUnit(print.q);
+    const own = qTurn(pq, [0, 0, 1]);
+    const ends = [1, -1].map((s) => [print.p[0] + own[0] * s * half, print.p[1] + own[1] * s * half, print.p[2] + own[2] * s * half]);
+    const far = ends.map((e) => Math.hypot(e[0] - slot[0], e[1] - slot[1], e[2] - slot[2]));
+    const near = far[0] <= far[1] ? 0 : 1;
+    const out = qTurn(q, [0, 0, 1]);
+    const way = [0, 1, 2].map((k) => (ends[1 - near][k] - ends[near][k]) / (2 * half));
+    const up = qTurn(pq, [0, 1, 0]);
+    const cameraUp = qTurn(q, [0, 1, 0]);
+    const degrees = (cos: number): number => (Math.acos(Math.min(1, Math.max(-1, cos))) * 180) / Math.PI;
+    return { off: far[near], flat: degrees(Math.abs(up[0] * cameraUp[0] + up[1] * cameraUp[1] + up[2] * cameraUp[2])), long: degrees(way[0] * out[0] + way[1] * out[1] + way[2] * out[2]) };
+  };
+  /** The camera in a hand on tick `k` of its holding: 200 mm over the felt, going 1 mm a tick, turned about an axis that is neither upright nor level. */
+  const held = (camera: Thing, k: number): void => {
+    camera.heldBy = "right";
+    camera.where = "hand";
+    camera.asleep = false;
+    camera.p = [0.1 + 0.001 * k, TABLE.feltY + 0.2, 0.05 + 0.0005 * k];
+    const angle = ((25 + 0.3 * k) * Math.PI) / 180;
+    const s = Math.sin(angle / 2);
+    camera.q = [0.6 * s, 0.48 * s, 0.64 * s, Math.cos(angle / 2)];
+  };
+  const stepsOf = (n: ReturnType<typeof night>, ticks: number): number[] => {
+    const out: number[] = [];
+    let last = thingById(n.world.things, "made.1")!.p.slice();
+    for (let i = 0; i < ticks; i++) {
+      n.step(1);
+      const t = thingById(n.world.things, "made.1")!;
+      out.push(Math.hypot(t.p[0] - last[0], t.p[1] - last[1], t.p[2] - last[2]));
+      last = t.p.slice();
+    }
+    return out;
+  };
+  const clearOf = (n: ReturnType<typeof night>, t: Thing): number =>
+    Math.min(...n.world.things.list.filter((g) => g !== t && g.where === "table" && g.heldBy === null).map((g) => gapBetween(footprintOf(t), footprintOf(g))));
+
+  it("a camera in the player's hand from before T, turned and moving: the print is in the room first on H, where the paper stood by the camera's whole turn, and there on each of 40 ticks after as the camera then stands; the camera laid at rest on the felt, the print goes to a free place with no step over 60 mm, its last step not its largest, and lies 3 mm or more clear of every thing", () => {
+    const n = night();
+    n.step(3);
+    const camera = n.camera("bought.1", 0.2, 0.1, 0);
+    n.step(30);
+    let k = 0;
+    held(camera, k++);
+    n.world.shop.made = [{ id: "made.1", kind: "print", count: 1, from: "bought.1" }];
+    let early = 0;
+    for (let i = 0; i < OUT_TICKS; i++) { if (i > 0) held(camera, k++); n.step(1); if (inRoom(thingById(n.world.things, "made.1"))) early++; }
+    // Tick H, and 40 ticks on in the hand.
+    const worst = { off: 0, flat: 0, long: 0 };
+    let rode = 0;
+    for (let i = 0; i <= 40; i++) {
+      held(camera, k++);
+      n.step(1);
+      const print = thingById(n.world.things, "made.1");
+      if (!inRoom(print)) continue;
+      rode++;
+      const read = whole(camera, print);
+      worst.off = Math.max(worst.off, read.off);
+      worst.flat = Math.max(worst.flat, read.flat);
+      worst.long = Math.max(worst.long, read.long);
+    }
+    console.log(`MEASURED, a camera in the player's hand from T, turned and moving: the print in the room on ${early} of the ${OUT_TICKS} ticks T to H - 1, and on ${rode} of the 41 ticks H to H + 40; over those the middle of its near short edge at the most ${(worst.off * 1000).toFixed(2)} mm from the slot's middle, ${worst.flat.toFixed(2)} degrees off the camera's flat, its long side ${worst.long.toFixed(2)} degrees off the camera's +z`);
+    expect(early).toBe(0);
+    expect(rode).toBe(41);
+    expect(worst.off).toBeLessThanOrEqual(0.001);
+    expect(worst.flat).toBeLessThanOrEqual(0.5);
+    expect(worst.long).toBeLessThanOrEqual(0.5);
+    // The hand lays the camera on the felt: it lies at rest there from the tick after.
+    camera.heldBy = null;
+    camera.where = "table";
+    camera.asleep = true;
+    camera.v = [0, 0, 0];
+    camera.w = [0, 0, 0];
+    camera.p = [0.2, TABLE.feltY + kindOf("camera").size[1] / 2, 0.1];
+    camera.q = landingQ(0);
+    n.step(1);
+    const print = thingById(n.world.things, "made.1")!;
+    const laid = whole(camera, print);
+    const cameraAt = camera.p.slice();
+    const moved = stepsOf(n, 240).filter((d) => d > 1e-9);
+    const clear = clearOf(n, print);
+    console.log(`MEASURED, the camera laid on the felt: on that tick the print's near short edge ${(laid.off * 1000).toFixed(2)} mm from the slot's middle; in the 240 ticks after the print moved on ${moved.length}, the first step ${((moved[0] ?? 0) * 1000).toFixed(2)} mm, the longest ${(Math.max(0, ...moved) * 1000).toFixed(2)} mm, the last ${((moved[moved.length - 1] ?? 0) * 1000).toFixed(2)} mm; then it is ${print.where}, held by ${print.heldBy}, at rest ${print.asleep}, on a way ${Boolean(print.data?.path)}, ${(clear * 1000).toFixed(2)} mm from the nearest thing on the table; the camera has moved ${(Math.hypot(camera.p[0] - cameraAt[0], camera.p[1] - cameraAt[1], camera.p[2] - cameraAt[2]) * 1000).toFixed(4)} mm`);
+    expect(laid.off).toBeLessThanOrEqual(0.001);
+    expect(moved.length).toBeGreaterThanOrEqual(2);
+    expect(Math.max(...moved)).toBeLessThanOrEqual(0.06 + 1e-9);
+    expect(moved[moved.length - 1]).toBeLessThan(Math.max(...moved));
+    expect(print.where).toBe("table");
+    expect(print.heldBy).toBe(null);
+    expect(Boolean(print.data?.path)).toBe(false);
+    expect(print.asleep).toBe(true);
+    expect(clear).toBeGreaterThanOrEqual(REST_CLEAR_M - 1e-9);
+    expect(Math.hypot(camera.p[0] - cameraAt[0], camera.p[1] - cameraAt[1], camera.p[2] - cameraAt[2])).toBeLessThan(1e-6);
+  });
+
+  it("a hand takes the print while it rides a held camera: the print is the hand's from that tick, and the table moves it on none of 30 ticks after, the camera going on", () => {
+    const n = night();
+    n.step(3);
+    const camera = n.camera("bought.1", 0.2, 0.1, 0);
+    n.step(30);
+    let k = 0;
+    held(camera, k++);
+    n.world.shop.made = [{ id: "made.1", kind: "print", count: 1, from: "bought.1" }];
+    for (let i = 0; i <= OUT_TICKS + 3; i++) { if (i > 0) held(camera, k++); n.step(1); }
+    const print = thingById(n.world.things, "made.1");
+    const rides = inRoom(print) ? whole(camera, print).off : Number.NaN;
+    expect(rides, "the print rides the camera 3 ticks after H: its near short edge from the slot's middle, in metres").toBeLessThanOrEqual(0.001);
+    // The other hand has it.
+    print!.heldBy = "left";
+    print!.where = "hand";
+    print!.p = [-0.1, TABLE.feltY + 0.25, 0.2];
+    print!.q = landingQ(0.4);
+    const at = [...print!.p, ...print!.q];
+    let movedOn = 0;
+    for (let i = 0; i < 30; i++) {
+      held(camera, k++);
+      n.step(1);
+      if ([...print!.p, ...print!.q].some((v, j) => v !== at[j]) || print!.heldBy !== "left" || print!.where !== "hand") movedOn++;
+    }
+    console.log(`MEASURED, the print taken by the left hand 3 ticks after H while it rode a held camera: the table moved it or took it from the hand on ${movedOn} of 30 ticks after`);
+    expect(movedOn).toBe(0);
+  });
+
+  it("a hand takes the print on its way from a camera at rest on the felt: it is on its way on that tick, and the table moves it on none of 30 ticks after", () => {
+    const n = night();
+    n.step(3);
+    const camera = n.camera("bought.1", 0.2, 0.1, 0);
+    n.step(30);
+    n.world.shop.made = [{ id: "made.1", kind: "print", count: 1, from: "bought.1" }];
+    n.step(OUT_TICKS + 1);
+    const print = thingById(n.world.things, "made.1");
+    const onH = inRoom(print) ? whole(camera, print).off : Number.NaN;
+    expect(onH, "the print is in the room on H where the paper stood: its near short edge from the slot's middle, in metres").toBeLessThanOrEqual(0.001);
+    const before = print!.p.slice();
+    n.step(2);
+    const going = Math.hypot(print!.p[0] - before[0], print!.p[1] - before[1], print!.p[2] - before[2]);
+    expect(going, "the print has left where the paper stood 2 ticks after H: it is on its way").toBeGreaterThan(1e-6);
+    print!.heldBy = "left";
+    print!.where = "hand";
+    print!.p = [-0.1, TABLE.feltY + 0.25, 0.2];
+    print!.q = landingQ(0.4);
+    const at = [...print!.p, ...print!.q];
+    let movedOn = 0;
+    for (let i = 0; i < 30; i++) {
+      n.step(1);
+      if ([...print!.p, ...print!.q].some((v, j) => v !== at[j]) || print!.heldBy !== "left" || print!.where !== "hand") movedOn++;
+    }
+    console.log(`MEASURED, the print taken by the left hand 2 ticks after H on its way (${(going * 1000).toFixed(2)} mm gone): the table moved it or took it from the hand on ${movedOn} of 30 ticks after`);
+    expect(movedOn).toBe(0);
+  });
+
+  it("a world copied whole 20 ticks after T and stepped on by a table that never saw T gives the print first on H, at the same place and turn to the last bit, and the same 180 ticks after", async () => {
+    const n = night();
+    n.step(3);
+    n.camera("bought.1", 0.2, 0.1, 90);
+    n.step(30);
+    n.world.shop.made = [{ id: "made.1", kind: "print", count: 1, from: "bought.1" }];
+    n.step(21);
+    const tick = n.world.tick + 1;
+    const copy = structuredClone(n.world);
+    const seenAtCopy = inRoom(thingById(n.world.things, "made.1"));
+    // The table's module loaded anew: nothing it keeps outside the world has seen T.
+    vi.resetModules();
+    const fresh = await import("../src/scenes/table");
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    const stepCopy = (at: number) => { copy.tick = at; fresh.system.step(copy, stillInputs(at, config), at, ctx); copy.shop.gone = []; copy.shop.made = []; };
+    const read = (t: Thing | undefined) => (inRoom(t) ? [...t.p, ...t.q] : null);
+    const first = { own: -1, copy: -1 };
+    let onH: { own: number[] | null; copy: number[] | null } = { own: null, copy: null };
+    for (let i = 21; i <= OUT_TICKS + 180; i++) {
+      n.step(1);
+      stepCopy(tick + i - 21);
+      const a = read(thingById(n.world.things, "made.1"));
+      const b = read(fresh.thingById(copy.things, "made.1"));
+      if (a && first.own < 0) first.own = i;
+      if (b && first.copy < 0) first.copy = i;
+      if (i === OUT_TICKS) onH = { own: a, copy: b };
+    }
+    const end = { own: read(thingById(n.world.things, "made.1")), copy: read(fresh.thingById(copy.things, "made.1")) };
+    console.log(`MEASURED, a world copied 20 ticks after T: the print in the room at the copy ${seenAtCopy}; first in the room ${first.own} ticks after T in the world not copied and ${first.copy} in the copy (config.shop.printOutTicks ${OUT_TICKS}); on H the same place and turn to the last bit ${JSON.stringify(onH.own) === JSON.stringify(onH.copy)}; 180 ticks after H ${JSON.stringify(end.own) === JSON.stringify(end.copy)}`);
+    expect(seenAtCopy).toBe(false);
+    expect(first.own).toBe(OUT_TICKS);
+    expect(first.copy).toBe(OUT_TICKS);
+    expect(onH.own).not.toBeNull();
+    expect(onH.copy).toEqual(onH.own);
+    expect(end.copy).toEqual(end.own);
+  });
+
+  it("no second print is named before the first is out: config.shop.cameraRechargeSeconds in ticks is more than config.shop.printOutTicks", () => {
+    expect(Number(config.shop.cameraRechargeSeconds) * clock.tickHz).toBeGreaterThan(OUT_TICKS);
   });
 });
