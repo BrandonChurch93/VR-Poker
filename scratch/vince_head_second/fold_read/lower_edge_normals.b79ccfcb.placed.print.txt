@@ -1,0 +1,43 @@
+lower_edge_normals.py (the first builder's tool, as it stands on agent/head-vince b79ccfcb; it writes nothing) run by /root/vince_head_second on the placed pair, 8:03:20 PM MT, Dec 9, 2026; this header written 8:03:41 PM MT.
+command: python3 -B pipeline/heads/vince/tripo/scratch/lower_edge_normals.py public/assets/men pipeline/heads/vince/tripo/scratch/dark_line.onf4a01da7.json
+pair: film blob ce2108cbbc380eef25c1ad16bf692e433231bf95, rough blob b8de1b3f95d5de4ba7b3567688b892013957f8fc. A read by the files alone: no draw, no make, no bar, nothing written or placed.
+
+film: 28273 points, 50600 triangles; the head carries COLOR_0, NORMAL, POSITION, TEXCOORD_0, _PART; the 68 shapes carry POSITION
+  0 to 2 mm under the line: 38 points
+     split points: 22 in 5 places (5 of the places differ in the paint's place); normals that differ by over 1 degree at 0 places, over 10 at 0; greatest 0.0 degrees
+     stored normal against the surface's own, degrees: at rest median 0.0, nine in ten under 0.0, greatest 1.1; at the laugh median 16.1, nine in ten under 25.2, greatest 66.4
+  2 to 4 mm under the line: 11 points
+     split points: 0 in 0 places (0 of the places differ in the paint's place); normals that differ by over 1 degree at 0 places, over 10 at 0; greatest 0.0 degrees
+     stored normal against the surface's own, degrees: at rest median 0.0, nine in ten under 0.1, greatest 0.1; at the laugh median 12.3, nine in ten under 15.3, greatest 16.5
+  4 to 6 mm under the line: 9 points
+     split points: 0 in 0 places (0 of the places differ in the paint's place); normals that differ by over 1 degree at 0 places, over 10 at 0; greatest 0.0 degrees
+     stored normal against the surface's own, degrees: at rest median 0.0, nine in ten under 0.0, greatest 0.0; at the laugh median 9.6, nine in ten under 18.2, greatest 19.6
+  6 to 8 mm under the line: 9 points
+     split points: 0 in 0 places (0 of the places differ in the paint's place); normals that differ by over 1 degree at 0 places, over 10 at 0; greatest 0.0 degrees
+     stored normal against the surface's own, degrees: at rest median 0.0, nine in ten under 0.0, greatest 0.0; at the laugh median 18.5, nine in ten under 22.8, greatest 23.4
+  8 to 10 mm under the line: 14 points
+     split points: 0 in 0 places (0 of the places differ in the paint's place); normals that differ by over 1 degree at 0 places, over 10 at 0; greatest 0.0 degrees
+     stored normal against the surface's own, degrees: at rest median 0.0, nine in ten under 0.0, greatest 0.0; at the laugh median 21.4, nine in ten under 28.5, greatest 29.0
+  all five bands, 70 triangles wholly in them: a triangle's longest side at the laugh, mm: median 7.4, nine in ten under 8.8, greatest 9.9; px at 13.3 degrees: median 20.2, nine in ten under 24.8, greatest 27.9; px at 70 degrees: median 3.4, nine in ten under 4.1, greatest 4.7
+  all five bands, 84 sides shared by two triangles: the angle between the two, degrees: at rest median 6.5, nine in ten under 23.5, greatest 39.8 (over 20: 13); at the laugh median 8.2, nine in ten under 28.5, greatest 48.0 (over 20: 18)
+  all five bands, 81 points: the stored normal against the laugh's own surface, degrees: median 16.7, nine in ten under 23.4, greatest 66.4; over 10: 60, over 20: 25
+rough: 7439 points, 12646 triangles; the head carries COLOR_0, NORMAL, POSITION, TANGENT, TEXCOORD_0, TEXCOORD_1, _PART; the 68 shapes carry POSITION
+  0 to 2 mm under the line: 9 points
+     split points: 0 in 0 places (0 of the places differ in the paint's place); normals that differ by over 1 degree at 0 places, over 10 at 0; greatest 0.0 degrees
+     stored normal against the surface's own, degrees: at rest median 0.0, nine in ten under 0.0, greatest 0.0; at the laugh median 10.7, nine in ten under 23.3, greatest 50.4
+  2 to 4 mm under the line: 7 points
+     split points: 0 in 0 places (0 of the places differ in the paint's place); normals that differ by over 1 degree at 0 places, over 10 at 0; greatest 0.0 degrees
+     stored normal against the surface's own, degrees: at rest median 0.0, nine in ten under 0.0, greatest 0.0; at the laugh median 7.4, nine in ten under 27.8, greatest 55.6
+  4 to 6 mm under the line: 1 points
+     split points: 0 in 0 places (0 of the places differ in the paint's place); normals that differ by over 1 degree at 0 places, over 10 at 0; greatest 0.0 degrees
+     stored normal against the surface's own, degrees: at rest median 0.0, nine in ten under 0.0, greatest 0.0; at the laugh median 8.4, nine in ten under 8.4, greatest 8.4
+  6 to 8 mm under the line: 2 points
+     split points: 0 in 0 places (0 of the places differ in the paint's place); normals that differ by over 1 degree at 0 places, over 10 at 0; greatest 0.0 degrees
+     stored normal against the surface's own, degrees: at rest median 0.0, nine in ten under 0.0, greatest 0.0; at the laugh median 8.6, nine in ten under 10.0, greatest 10.4
+  8 to 10 mm under the line: 7 points
+     split points: 0 in 0 places (0 of the places differ in the paint's place); normals that differ by over 1 degree at 0 places, over 10 at 0; greatest 0.0 degrees
+     stored normal against the surface's own, degrees: at rest median 0.0, nine in ten under 0.0, greatest 0.0; at the laugh median 10.1, nine in ten under 14.8, greatest 15.8
+  all five bands, 28 triangles wholly in them: a triangle's longest side at the laugh, mm: median 12.8, nine in ten under 16.8, greatest 19.3; px at 13.3 degrees: median 35.2, nine in ten under 43.5, greatest 48.9; px at 70 degrees: median 5.9, nine in ten under 7.2, greatest 8.1
+  all five bands, 32 sides shared by two triangles: the angle between the two, degrees: at rest median 13.2, nine in ten under 42.7, greatest 48.1 (over 20: 11); at the laugh median 14.3, nine in ten under 39.8, greatest 167.0 (over 20: 12)
+     a pair that folds at the laugh (167.0 degrees; 6.3 at rest): triangles 4022 and 4023, points [1689, 1776, 1767] and [1689, 1767, 1870], at px (525, 545) of the still
+  all five bands, 26 points: the stored normal against the laugh's own surface, degrees: median 9.8, nine in ten under 16.1, greatest 55.6; over 10: 12, over 20: 2
