@@ -1,0 +1,7 @@
+START base 47016648d340fbd4333409e8fef1294207bc02a2 man.ts 9d3e7fd3f1e2 12:18:21 AM
+idle-sipcut EXIT 1 64 s 6 rows 2 passed 4 failed 0 skipped 0 todo
+idle-start EXIT 0 193 s 7 rows 7 passed 0 failed 0 skipped 0 todo
+walkhome-cutters EXIT 0 174 s 34 rows 34 passed 0 failed 0 skipped 0 todo
+plainchange EXIT 0 4 s 4 rows 4 passed 0 failed 0 skipped 0 todo
+handsteps EXIT 0 77 s 10 rows 10 passed 0 failed 0 skipped 0 todo
+DONE 0 12:26:53 AM

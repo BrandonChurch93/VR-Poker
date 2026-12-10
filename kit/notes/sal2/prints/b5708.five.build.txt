@@ -1,0 +1,7 @@
+START build e5bc003e83bb014ade68a795ac827529c45a32a4 man.ts 45ca8ff4c57f 12:36:50 AM
+idle-sipcut EXIT 1 74 s 6 rows 4 passed 2 failed 0 skipped 0 todo
+idle-start EXIT 1 196 s 7 rows 6 passed 1 failed 0 skipped 0 todo
+walkhome-cutters EXIT 0 172 s 34 rows 34 passed 0 failed 0 skipped 0 todo
+plainchange EXIT 0 4 s 4 rows 4 passed 0 failed 0 skipped 0 todo
+handsteps EXIT 0 75 s 10 rows 10 passed 0 failed 0 skipped 0 todo
+DONE 0 12:45:31 AM
