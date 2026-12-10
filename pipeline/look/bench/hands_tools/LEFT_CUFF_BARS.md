@@ -73,3 +73,33 @@ The only build in the hands' files that can turn (LC1) is the scripted player's 
 look (poses.ts has the left's numbers: lookBackDeg 30, lookLeanDeg 25). Before it, a sum and no build: the left
 look pose's wrist and forearm, the cuff's rings thrown on the screen at 2720, read against (LC2) and (LC3). If the
 sum says NOT MET, no build, and the numbers go to the lead.
+
+## The sum, the read on a page, and why nothing is built (23:04 MT)
+
+The sum (a probe of poses.ts and sleeve.ts on a light copy tree, the cuff's rings thrown through the eye's own view
+fitted from the page's points at frame 0, worst miss 0.000 degrees; the rest's rings came back at 110.1 and 109.8 px
+against the page's 110.0 and 109.6):
+
+| pose | wrist | cuff from the eye, mm | ring to ring, px | where on the 2720 by 1530 picture |
+|---|---|---|---|---|
+| left hand, the fan up to look | (-0.311, 0.962, 0.581) | 503 | 194.9 | (403, 991) |
+| right hand, the fan up to look | (0.334, 0.965, 0.591) | 509 | 208.5 | (2414, 1005) |
+
+The read on a page (rough, the take made 6,000 ticks long, frames 900 to 3000 by hundreds): frames 1500 to 1900 are
+the look, the fan in the RIGHT hand. There the right cuff is 207.3 px ring to ring (across 301.3 px, 498 mm from the
+eye, at (2383, 1084)), ribs 5.85 px apart, 0.04 of its px with ribs under 2 px; the left is at rest (110.0 px).
+Frames 2100 to 2500 (the fan held nearer): right 282.9 px, ribs 8.48 px. Film at the look: UNKNOWN (the film page's
+run was not back when this was written).
+
+So by the sum (LC2) and (LC3) would be MET with the fan in the left hand (194.9 px against 145; ribs about 5.5 px
+against 3.6 by the rest's share). And set against H5's whole cuff (157 px, a sum) ours at the look is 1.24 (left,
+sum) to 1.32 (right, read) of it: larger, not smaller.
+
+Why no build: the fan cannot go to the left hand in the hands' files alone. The table lays the player's money at
+(-0.29, 0.335) (src/scenes/table/layout.ts line 207, key 4, read off the approved top view: STATED) and his glass at
+(0.238, 0.328). A point 60 mm over the felt at the money's place is 0.620 m from the left shoulder and 0.785 m from
+the right one (straight lines, a sum); the reach's bar is 0.54 m and the arm is 0.56 m long. With the fan in the
+left hand the right hand cannot take his money where the table lays it. H5 has the money under the RIGHT hand; the
+top view has it on his LEFT. That is between two approved pictures and is not mine to settle.
+
+(LC1) as written therefore stays NOT MET and no build of the hands' alone can turn it.
