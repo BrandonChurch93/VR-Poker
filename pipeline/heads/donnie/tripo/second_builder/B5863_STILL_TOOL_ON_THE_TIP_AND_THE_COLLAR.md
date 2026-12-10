@@ -75,5 +75,7 @@ errors, 0 files differing. MEASURED (b5863_px_standing_pair_against_the_tips_pai
 | film seat laugh | 11,623 | 9,955 | 9,176 | 233 | 744,490 to 924,611 |
 
 Outside each box 0 px differ (the box is the tool's box of every px that differs). STATED by my look at the stills: from the seat
-each box lies on his mouth; the close frame shows his eyes and the boxes lie at its lower edge. Which bytes of the two pairs differ
+each box lies on his mouth. The close frame was looked at on one still alone (the tip's rough at the laugh): with the head turned
+as the tip turns it, the light's close place no longer frames both eyes; it shows one eye, the cheek, the nose and the top of the
+mouth, and the boxes lie in its lower part. The film's close boxes were not looked at. Which bytes of the two pairs differ
 is not read here. Nothing is mended; the mouth is not mine.
