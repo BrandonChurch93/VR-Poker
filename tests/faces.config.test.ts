@@ -141,6 +141,9 @@ const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 // Re-pinned for B4231 (3) / 3a4578b18 (B4112 / B4172 (1)): adding `sal_laughUpperLip` to config/showcase.json
 // `faces.shapes.extras.Sal` adds `"sal_laughUpperLip":0,` (22 bytes) across 10,800 Sal faces plus laugh-tick decimals (+238,088 bytes).
 // Previous pin (B3309): { faces: 32400, bytes: 62721388, sha256: "8098374f0fceddef08388f6822acdade870817c8c85847b8e1e1bdde7bec83c4" }.
+// B5653 (1) bar (words first, before re-pin): carrying Sal cigar ease (4b39bf513 / B5539 / B5611 (3))
+// adds +2,048 bytes across 32,400 faces -> re-pin BEFORE to { faces: 32400, bytes: 62961524,
+// sha256: "82338a7e643c19c77fefcbfd3936a6166312a61d40634a3887b85f07ad15ea76" } (old pin 62959476 kept in record).
 const BEFORE = { faces: 32400, bytes: 62959476, sha256: "12795e6d3cf4e6d6c5caf537e45125b54189b4ae4f17333bc14bb2229add02e2" };
 
 describe("the live layer's numbers come from config.faces.live", () => {
