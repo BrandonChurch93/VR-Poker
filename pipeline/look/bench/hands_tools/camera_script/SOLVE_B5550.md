@@ -509,3 +509,22 @@ own way is changed (the second-ranked hold read with its little finger's curl 0.
   raised with the move, which is a solve of four or five numbers and no read of one.
 
 Prints: /tmp/wp/wrap/idx/psweep.txt, kskin_ZJ45.txt, kskin_ZH70.txt.
+
+## The within-reach places counted again at (C13)'s 0.54 m (a count from the prints, 22:26 MT Dec 9)
+
+MEASURED by me from the prints of the within-reach read (no new sum). The read named at 10:24 PM (the same places
+with the index's curl at its 15.6 mm value) adds nothing and is not run: the index's curl moves neither the wrist nor
+the sleeve, so its counts are those above. What the earlier count left out is (C13)'s own number: the row asks the
+reach at the closing 0.54 m or less and the bend 75 degrees or less; the count above used 0.56 m.
+
+- The bend is 75 degrees or less at every place counted (9.5 to 60.0 degrees).
+- At 0.54 m: seed 41 start 2 keeps 5,150 places (5,349 at 0.56), seed 41 start 4 keeps 5,124 (5,318 at 0.56).
+- With the player's glass left out the counts at 0.54 m are the same, 5,150 and 5,124: every place the glass's leaving
+  adds (x 175 to 275, z 275 to 290) reads between 0.54 and 0.56 m. At (C13)'s number the glass does not stop the
+  sleeve at any place within reach.
+- The columns at 0.54 m, both starts but for x 100 to 150 (start 4 stands 5 mm further): x 0 from z 390; 25: 370;
+  50: 355; 75: 340; 100: 325; 125: 310; 150: 300; 175 to 250: 295; 275: 300; 300: 305; 325: 310; 350: 315; 375: 325;
+  400: 335; 425: 345; 450: 360. The place nearest the table's middle is (145, 300), 333 mm out (start 2), and
+  (155, 300), 338 mm out (start 4). 2,838 and 2,834 of the places lie past the felt's edge (517 mm).
+
+Print: /tmp/wp/wrap/cols3.txt.
