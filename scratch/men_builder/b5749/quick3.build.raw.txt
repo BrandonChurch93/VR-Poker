@@ -1,0 +1,56 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.sipfan.test.ts > the fan through a sip: no card's face under 90 degrees to a tested place of the seat's box, and Vince's no further toward it than at his rest (B1166 (3)) > Vince, rough: every step of every sip of his file, fans of 1 to 5 cards
+MEASURED Vince rough (the files' own steps; no night, no look, no breath): 86 steps of 2 sips, fans of 1 to 5 cards; the least angle of a card's face to a tested place 92.1 degrees (vince.action.sip.1 step 0), at step 0 92.1; steps under 90: 0 (asserted); steps under step 0's by more than 0.05: 0
+
+stdout | tests/men.wriststeps.test.ts > the wrists' steps of every clip, the clip alone (B1051 (3), B1414 (1)) > Vince, rough: no clip gives a hand more wrist steps over 60 mm than the base caf5727a had
+MEASURED Vince rough (the clip alone, 33 clips): wrist steps over 60 mm, base -> this file: left 0 -> 0, right 18 -> 18; clips with more than the base 0; the longest step of a clip with none over: left 57.6 mm (fold.1 step 11), right 56.4 mm (his-tell.1 step 1)
+
+stdout | tests/men.sipway.test.ts > a sip's way: no pad over a pile's footprint and no point of the hand under the top at any step (B1155 (2)) > Vince, rough: every step of every sip of his file
+MEASURED Vince rough (the files' own steps; no night, no look, no breath): 86 steps of 2 sips, 722 points of the right hand, 229 of them pads; steps with a pad inside a footprint 0 (the pad nearest a footprint 7.7 mm outside); steps with the hand under the top 0 (the lowest point 3.9 mm over it, under 0 is under; at the grab 4.3 mm over the felt)
+
+stdout | tests/men.sipfan.test.ts > the fan through a sip: no card's face under 90 degrees to a tested place of the seat's box, and Vince's no further toward it than at his rest (B1166 (3)) > Vince, film: every step of every sip of his file, fans of 1 to 5 cards
+MEASURED Vince film (the files' own steps; no night, no look, no breath): 86 steps of 2 sips, fans of 1 to 5 cards; the least angle of a card's face to a tested place 92.1 degrees (vince.action.sip.1 step 0), at step 0 92.1; steps under 90: 0 (asserted); steps under step 0's by more than 0.05: 0
+
+stdout | tests/men.wriststeps.test.ts > the wrists' steps of every clip, the clip alone (B1051 (3), B1414 (1)) > Vince, film: no clip gives a hand more wrist steps over 60 mm than the base caf5727a had
+MEASURED Vince film (the clip alone, 33 clips): wrist steps over 60 mm, base -> this file: left 0 -> 0, right 18 -> 18; clips with more than the base 0; the longest step of a clip with none over: left 57.6 mm (fold.1 step 11), right 56.4 mm (his-tell.1 step 1)
+
+stdout | tests/men.sipfan.test.ts > the fan through a sip: no card's face under 90 degrees to a tested place of the seat's box, and Vince's no further toward it than at his rest (B1166 (3)) > Donnie, rough: every step of every sip of his file, fans of 1 to 5 cards
+MEASURED Donnie rough (the files' own steps; no night, no look, no breath): 108 steps of 3 sips, fans of 1 to 5 cards; the least angle of a card's face to a tested place 102.2 degrees (donnie.action.sip.1 step 15), at step 0 105.7; steps under 90: 0 (asserted); steps under step 0's by more than 0.05: not held
+
+stdout | tests/men.sipway.test.ts > a sip's way: no pad over a pile's footprint and no point of the hand under the top at any step (B1155 (2)) > Vince, film: every step of every sip of his file
+MEASURED Vince film (the files' own steps; no night, no look, no breath): 86 steps of 2 sips, 1264 points of the right hand, 450 of them pads; steps with a pad inside a footprint 0 (the pad nearest a footprint 6.6 mm outside); steps with the hand under the top 0 (the lowest point 2.3 mm over it, under 0 is under; at the grab 4.3 mm over the felt)
+
+stdout | tests/men.wriststeps.test.ts > the wrists' steps of every clip, the clip alone (B1051 (3), B1414 (1)) > Donnie, rough: no clip gives a hand more wrist steps over 60 mm than the base caf5727a had
+MEASURED Donnie rough (the clip alone, 47 clips): wrist steps over 60 mm, base -> this file: left 17 -> 2, right 10 -> 10; clips with more than the base 0; the longest step of a clip with none over: left 58.5 mm (fold.3 step 11), right 56.4 mm (top-up-his-money.1 step 11)
+
+stdout | tests/men.sipfan.test.ts > the fan through a sip: no card's face under 90 degrees to a tested place of the seat's box, and Vince's no further toward it than at his rest (B1166 (3)) > Donnie, film: every step of every sip of his file, fans of 1 to 5 cards
+MEASURED Donnie film (the files' own steps; no night, no look, no breath): 108 steps of 3 sips, fans of 1 to 5 cards; the least angle of a card's face to a tested place 102.2 degrees (donnie.action.sip.1 step 15), at step 0 105.7; steps under 90: 0 (asserted); steps under step 0's by more than 0.05: not held
+
+ ✓ |unit| tests/men.sipfan.test.ts (4 tests) 489ms
+stdout | tests/men.sipway.test.ts > a sip's way: no pad over a pile's footprint and no point of the hand under the top at any step (B1155 (2)) > Donnie, rough: every step of every sip of his file
+MEASURED Donnie rough (the files' own steps; no night, no look, no breath): 108 steps of 3 sips, 591 points of the right hand, 242 of them pads; steps with a pad inside a footprint 0 (the pad nearest a footprint 44.4 mm outside); steps with the hand under the top 0 (the lowest point 5.0 mm over it, under 0 is under; at the grab 5.0 mm over the felt)
+
+stdout | tests/men.wriststeps.test.ts > the wrists' steps of every clip, the clip alone (B1051 (3), B1414 (1)) > Donnie, film: no clip gives a hand more wrist steps over 60 mm than the base caf5727a had
+MEASURED Donnie film (the clip alone, 47 clips): wrist steps over 60 mm, base -> this file: left 17 -> 2, right 10 -> 10; clips with more than the base 0; the longest step of a clip with none over: left 58.5 mm (fold.3 step 11), right 56.4 mm (top-up-his-money.1 step 11)
+
+stdout | tests/men.sipway.test.ts > a sip's way: no pad over a pile's footprint and no point of the hand under the top at any step (B1155 (2)) > Donnie, film: every step of every sip of his file
+MEASURED Donnie film (the files' own steps; no night, no look, no breath): 108 steps of 3 sips, 650 points of the right hand, 255 of them pads; steps with a pad inside a footprint 0 (the pad nearest a footprint 44.2 mm outside); steps with the hand under the top 0 (the lowest point 3.3 mm over it, under 0 is under; at the grab 3.3 mm over the felt)
+
+ ✓ |unit| tests/men.sipway.test.ts (4 tests) 698ms
+stdout | tests/men.wriststeps.test.ts > a cut at each step of Vince's sip.1 on its way to the glass, the going-over alone (B1444 (4), B1456 (4)) > Vince, rough: fewer pairs with a right wrist step over 60 mm than the base caf5727a had (the bar of 0 pairs is printed and is not held by this row; it read 0 of 338 on c999a1d6, Dec 10, 2026)
+MEASURED Vince rough (sip.1 cut after its steps 0 to 12 by 26 cutters, 338 pairs): pairs with a right wrist step over 60 mm, base -> this file: 57 -> 0; by the cut's step, base 1 0 0 0 1 6 6 18 12 2 3 4 4 | this file 0 0 0 0 0 0 0 0 0 0 0 0 0; steps with more than the base: none; the longest 56.4 mm (after step 0 by look-at-the-player.1: 2 steps in, look-at-the-player.1 step 2, mix 0.60, the clip's own step 52.6 mm); the bar of 0 pairs: MET
+
+stdout | tests/men.wriststeps.test.ts > a cut at each step of Vince's sip.1 on its way to the glass, the going-over alone (B1444 (4), B1456 (4)) > Vince, film: fewer pairs with a right wrist step over 60 mm than the base caf5727a had (the bar of 0 pairs is printed and is not held by this row; it read 0 of 338 on c999a1d6, Dec 10, 2026)
+MEASURED Vince film (sip.1 cut after its steps 0 to 12 by 26 cutters, 338 pairs): pairs with a right wrist step over 60 mm, base -> this file: 57 -> 0; by the cut's step, base 1 0 0 0 1 6 6 18 12 2 3 4 4 | this file 0 0 0 0 0 0 0 0 0 0 0 0 0; steps with more than the base: none; the longest 56.4 mm (after step 0 by look-at-the-player.1: 2 steps in, look-at-the-player.1 step 2, mix 0.60, the clip's own step 52.6 mm); the bar of 0 pairs: MET
+
+ ✓ |unit| tests/men.wriststeps.test.ts (6 tests) 1702ms
+     ✓ Vince, rough: fewer pairs with a right wrist step over 60 mm than the base caf5727a had (the bar of 0 pairs is printed and is not held by this row; it read 0 of 338 on c999a1d6, Dec 10, 2026)  730ms
+     ✓ Vince, film: fewer pairs with a right wrist step over 60 mm than the base caf5727a had (the bar of 0 pairs is printed and is not held by this row; it read 0 of 338 on c999a1d6, Dec 10, 2026)  417ms
+
+ Test Files  3 passed (3)
+      Tests  14 passed (14)
+   Start at  09:09:38
+   Duration  3.50s (transform 3.47s, setup 0ms, import 4.68s, tests 2.89s, environment 0ms)
+

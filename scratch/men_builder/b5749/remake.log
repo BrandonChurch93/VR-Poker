@@ -1,0 +1,22 @@
+== clipsteps START 02:09:54 AM: npx tsx src/scenes/men/clipsteps.tool.ts
+== clipsteps EXIT 0 02:09:57 AM
+== holds START 02:09:57 AM: npm run men:holds
+== holds EXIT 0 02:10:09 AM
+== headtable START 02:10:09 AM: npx tsx src/scenes/men/headtable.tool.ts
+== headtable EXIT 0 02:10:11 AM
+== sipyaw START 02:10:11 AM: npx tsx src/scenes/men/sipyaw.tool.ts --write
+== sipyaw EXIT 0 02:12:41 AM
+== sipcuts START 02:12:41 AM: npx tsx src/scenes/men/sipyaw.tool.ts --cuts --write
+== sipcuts EXIT 0 02:25:14 AM
+ M pipeline/blender/vince/actions.json
+ M pipeline/blender/vince/sip_aim.record.json
+ M public/assets/men/vince-body.film.glb
+ M public/assets/men/vince-body.rough.glb
+ M src/scenes/men/holds.measured.json
+ M src/scenes/men/lips.measured.json
+ M src/scenes/men/sipcuts.rows.json
+ M src/scenes/men/sipyaw.rows.json
+ M src/scenes/vince/built/arms.json
+ M src/scenes/vince/built/glass.json
+ M src/scenes/vince/built/head.json
+ M src/scenes/vince/built/seconds.json

@@ -1,0 +1,100 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b5749pos.test.ts > positions
+ROW vince.action.sip.1 {"grab":9,"back":34,"steps":43,"top":19,"lowers":24}
+POS vince.action.sip.1 0 R -634.4 810.0 188.7 hold -568.3 782.3 172.2 step L - R - hold -
+POS vince.action.sip.1 1 R -610.6 828.7 146.2 hold -546.2 804.6 120.4 step L 47.0 R 52.2 hold 60.6
+POS vince.action.sip.1 2 R -586.8 847.5 103.8 hold -524.8 830.0 68.2 step L 47.0 R 52.2 hold 61.8
+POS vince.action.sip.1 3 R -562.9 866.2 61.3 hold -503.8 857.7 18.5 step L 47.0 R 52.2 hold 60.7
+POS vince.action.sip.1 4 R -539.1 885.0 18.9 hold -482.4 885.1 -28.0 step L 47.0 R 52.2 hold 58.0
+POS vince.action.sip.1 5 R -489.1 875.0 9.0 hold -432.4 875.1 -37.9 step L 0.0 R 52.0 hold 52.0
+POS vince.action.sip.1 6 R -445.9 845.0 7.0 hold -389.2 845.0 -39.9 step L 0.0 R 52.7 hold 52.7
+POS vince.action.sip.1 7 R -402.7 814.9 5.1 hold -346.0 815.0 -41.8 step L 0.0 R 52.7 hold 52.7
+POS vince.action.sip.1 8 R -411.2 805.7 -23.2 hold -354.5 805.8 -70.0 step L 0.0 R 30.9 hold 30.9
+POS vince.action.sip.1 9 R -411.2 805.7 -23.2 hold -354.5 805.8 -70.0 step L 0.0 R 0.0 hold 0.0
+POS vince.action.sip.1 10 R -439.0 847.4 -12.5 hold -384.3 852.0 -61.5 step L 0.0 R 51.2 hold 55.7
+POS vince.action.sip.1 11 R -466.7 889.2 -1.9 hold -414.5 898.3 -52.8 step L 0.0 R 51.2 hold 56.0
+POS vince.action.sip.1 12 R -494.5 930.9 8.7 hold -445.1 944.6 -44.0 step L 0.0 R 51.2 hold 56.2
+POS vince.action.sip.1 13 R -522.3 972.7 19.3 hold -476.0 990.7 -34.9 step L 0.0 R 51.2 hold 56.3
+POS vince.action.sip.1 14 R -550.0 1014.4 29.9 hold -507.2 1036.6 -25.6 step L 0.0 R 51.2 hold 56.3
+POS vince.action.sip.1 15 R -561.0 1062.3 44.2 hold -521.9 1086.4 -13.2 step L 0.0 R 51.2 hold 53.4
+POS vince.action.sip.1 16 R -572.0 1110.3 58.5 hold -536.7 1136.2 -0.6 step L 0.0 R 51.2 hold 53.4
+POS vince.action.sip.1 17 R -582.9 1158.2 72.8 hold -551.7 1185.8 12.2 step L 0.0 R 51.2 hold 53.4
+POS vince.action.sip.1 18 R -593.9 1206.1 87.0 hold -566.8 1235.3 25.2 step L 0.0 R 51.2 hold 53.4
+POS vince.action.sip.1 19 R -604.9 1254.0 101.3 hold -582.0 1284.6 38.5 step L 0.0 R 51.2 hold 53.3
+POS vince.action.sip.1 20 R -604.9 1254.0 101.3 hold -582.0 1284.6 38.5 step L 0.0 R 0.0 hold 0.0
+POS vince.action.sip.1 21 R -604.9 1254.0 101.3 hold -582.0 1284.6 38.5 step L 0.0 R 0.0 hold 0.0
+POS vince.action.sip.1 22 R -604.9 1254.0 101.3 hold -582.0 1284.6 38.5 step L 0.0 R 0.0 hold 0.0
+POS vince.action.sip.1 23 R -604.9 1254.0 101.3 hold -582.0 1284.6 38.5 step L 0.0 R 0.0 hold 0.0
+POS vince.action.sip.1 24 R -604.9 1254.0 101.3 hold -582.0 1284.6 38.5 step L 0.0 R 0.0 hold 0.0
+POS vince.action.sip.1 25 R -593.9 1206.1 87.0 hold -566.8 1235.3 25.2 step L 0.0 R 51.2 hold 53.3
+POS vince.action.sip.1 26 R -582.9 1158.2 72.8 hold -551.7 1185.8 12.2 step L 0.0 R 51.2 hold 53.4
+POS vince.action.sip.1 27 R -572.0 1110.3 58.5 hold -536.7 1136.2 -0.6 step L 0.0 R 51.2 hold 53.4
+POS vince.action.sip.1 28 R -561.0 1062.3 44.2 hold -521.9 1086.4 -13.2 step L 0.0 R 51.2 hold 53.4
+POS vince.action.sip.1 29 R -550.0 1014.4 29.9 hold -507.2 1036.6 -25.6 step L 0.0 R 51.2 hold 53.4
+POS vince.action.sip.1 30 R -522.3 972.7 19.3 hold -476.0 990.7 -34.9 step L 0.0 R 51.2 hold 56.3
+POS vince.action.sip.1 31 R -494.5 930.9 8.7 hold -445.1 944.6 -44.0 step L 0.0 R 51.2 hold 56.3
+POS vince.action.sip.1 32 R -466.7 889.2 -1.9 hold -414.5 898.3 -52.8 step L 0.0 R 51.2 hold 56.2
+POS vince.action.sip.1 33 R -439.0 847.4 -12.5 hold -384.3 852.0 -61.5 step L 0.0 R 51.2 hold 56.0
+POS vince.action.sip.1 34 R -411.2 805.7 -23.2 hold -354.5 805.8 -70.0 step L 0.0 R 51.2 hold 55.7
+POS vince.action.sip.1 35 R -402.7 814.9 5.1 hold -346.0 815.0 -41.8 step L 0.0 R 30.9 hold 30.9
+POS vince.action.sip.1 36 R -445.9 845.0 7.0 hold -389.2 845.0 -39.9 step L 0.0 R 52.7 hold 52.7
+POS vince.action.sip.1 37 R -489.1 875.0 9.0 hold -432.4 875.1 -37.9 step L 0.0 R 52.7 hold 52.7
+POS vince.action.sip.1 38 R -539.1 885.0 18.9 hold -482.4 885.1 -28.0 step L 0.0 R 52.0 hold 52.0
+POS vince.action.sip.1 39 R -562.9 866.2 61.3 hold -503.8 857.7 18.5 step L 47.0 R 52.2 hold 58.0
+POS vince.action.sip.1 40 R -586.8 847.5 103.8 hold -524.8 830.0 68.2 step L 47.0 R 52.2 hold 60.7
+POS vince.action.sip.1 41 R -610.6 828.7 146.2 hold -546.2 804.6 120.4 step L 47.0 R 52.2 hold 61.8
+POS vince.action.sip.1 42 R -634.4 810.0 188.7 hold -568.3 782.3 172.2 step L 47.0 R 52.2 hold 60.6
+ROW vince.action.sip.2 {"grab":9,"back":34,"steps":43,"top":19,"lowers":24}
+POS vince.action.sip.2 0 R -634.4 810.0 188.7 hold -568.3 782.3 172.2 step L - R - hold -
+POS vince.action.sip.2 1 R -610.6 828.7 146.2 hold -546.2 804.6 120.4 step L 47.0 R 52.2 hold 60.6
+POS vince.action.sip.2 2 R -586.8 847.5 103.8 hold -524.8 830.0 68.2 step L 47.0 R 52.2 hold 61.8
+POS vince.action.sip.2 3 R -562.9 866.2 61.3 hold -503.8 857.7 18.5 step L 47.0 R 52.2 hold 60.7
+POS vince.action.sip.2 4 R -539.1 885.0 18.9 hold -482.4 885.1 -28.0 step L 47.0 R 52.2 hold 58.0
+POS vince.action.sip.2 5 R -489.1 875.0 9.0 hold -432.4 875.1 -37.9 step L 0.0 R 52.0 hold 52.0
+POS vince.action.sip.2 6 R -445.9 845.0 7.0 hold -389.2 845.0 -39.9 step L 0.0 R 52.7 hold 52.7
+POS vince.action.sip.2 7 R -402.7 814.9 5.1 hold -346.0 815.0 -41.8 step L 0.0 R 52.7 hold 52.7
+POS vince.action.sip.2 8 R -411.2 805.7 -23.2 hold -354.5 805.8 -70.0 step L 0.0 R 30.9 hold 30.9
+POS vince.action.sip.2 9 R -411.2 805.7 -23.2 hold -354.5 805.8 -70.0 step L 0.0 R 0.0 hold 0.0
+POS vince.action.sip.2 10 R -439.0 847.4 -12.5 hold -384.3 852.0 -61.5 step L 0.0 R 51.2 hold 55.7
+POS vince.action.sip.2 11 R -466.7 889.2 -1.9 hold -414.5 898.3 -52.8 step L 0.0 R 51.2 hold 56.0
+POS vince.action.sip.2 12 R -494.5 930.9 8.7 hold -445.1 944.6 -44.0 step L 0.0 R 51.2 hold 56.2
+POS vince.action.sip.2 13 R -522.3 972.7 19.3 hold -476.0 990.7 -34.9 step L 0.0 R 51.2 hold 56.3
+POS vince.action.sip.2 14 R -550.0 1014.4 29.9 hold -507.2 1036.6 -25.6 step L 0.0 R 51.2 hold 56.3
+POS vince.action.sip.2 15 R -561.0 1062.3 44.2 hold -521.9 1086.4 -13.2 step L 0.0 R 51.2 hold 53.4
+POS vince.action.sip.2 16 R -572.0 1110.3 58.5 hold -536.7 1136.2 -0.6 step L 0.0 R 51.2 hold 53.4
+POS vince.action.sip.2 17 R -582.9 1158.2 72.8 hold -551.7 1185.8 12.2 step L 0.0 R 51.2 hold 53.4
+POS vince.action.sip.2 18 R -593.9 1206.1 87.0 hold -566.8 1235.3 25.2 step L 0.0 R 51.2 hold 53.4
+POS vince.action.sip.2 19 R -604.9 1254.0 101.3 hold -582.0 1284.6 38.5 step L 0.0 R 51.2 hold 53.3
+POS vince.action.sip.2 20 R -604.9 1254.0 101.3 hold -582.0 1284.6 38.5 step L 0.0 R 0.0 hold 0.0
+POS vince.action.sip.2 21 R -604.9 1254.0 101.3 hold -582.0 1284.6 38.5 step L 0.0 R 0.0 hold 0.0
+POS vince.action.sip.2 22 R -604.9 1254.0 101.3 hold -582.0 1284.6 38.5 step L 0.0 R 0.0 hold 0.0
+POS vince.action.sip.2 23 R -604.9 1254.0 101.3 hold -582.0 1284.6 38.5 step L 0.0 R 0.0 hold 0.0
+POS vince.action.sip.2 24 R -604.9 1254.0 101.3 hold -582.0 1284.6 38.5 step L 0.0 R 0.0 hold 0.0
+POS vince.action.sip.2 25 R -593.9 1206.1 87.0 hold -566.8 1235.3 25.2 step L 0.0 R 51.2 hold 53.3
+POS vince.action.sip.2 26 R -582.9 1158.2 72.8 hold -551.7 1185.8 12.2 step L 0.0 R 51.2 hold 53.4
+POS vince.action.sip.2 27 R -572.0 1110.3 58.5 hold -536.7 1136.2 -0.6 step L 0.0 R 51.2 hold 53.4
+POS vince.action.sip.2 28 R -561.0 1062.3 44.2 hold -521.9 1086.4 -13.2 step L 0.0 R 51.2 hold 53.4
+POS vince.action.sip.2 29 R -550.0 1014.4 29.9 hold -507.2 1036.6 -25.6 step L 0.0 R 51.2 hold 53.4
+POS vince.action.sip.2 30 R -522.3 972.7 19.3 hold -476.0 990.7 -34.9 step L 0.0 R 51.2 hold 56.3
+POS vince.action.sip.2 31 R -494.5 930.9 8.7 hold -445.1 944.6 -44.0 step L 0.0 R 51.2 hold 56.3
+POS vince.action.sip.2 32 R -466.7 889.2 -1.9 hold -414.5 898.3 -52.8 step L 0.0 R 51.2 hold 56.2
+POS vince.action.sip.2 33 R -439.0 847.4 -12.5 hold -384.3 852.0 -61.5 step L 0.0 R 51.2 hold 56.0
+POS vince.action.sip.2 34 R -411.2 805.7 -23.2 hold -354.5 805.8 -70.0 step L 0.0 R 51.2 hold 55.7
+POS vince.action.sip.2 35 R -402.7 814.9 5.1 hold -346.0 815.0 -41.8 step L 0.0 R 30.9 hold 30.9
+POS vince.action.sip.2 36 R -445.9 845.0 7.0 hold -389.2 845.0 -39.9 step L 0.0 R 52.7 hold 52.7
+POS vince.action.sip.2 37 R -489.1 875.0 9.0 hold -432.4 875.1 -37.9 step L 0.0 R 52.7 hold 52.7
+POS vince.action.sip.2 38 R -539.1 885.0 18.9 hold -482.4 885.1 -28.0 step L 0.0 R 52.0 hold 52.0
+POS vince.action.sip.2 39 R -562.9 866.3 61.3 hold -503.8 857.7 18.5 step L 44.4 R 52.2 hold 58.0
+POS vince.action.sip.2 40 R -586.8 847.5 103.8 hold -524.8 830.0 68.2 step L 44.4 R 52.2 hold 60.7
+POS vince.action.sip.2 41 R -610.6 828.8 146.2 hold -546.2 804.6 120.4 step L 49.7 R 52.2 hold 61.8
+POS vince.action.sip.2 42 R -634.4 810.0 188.7 hold -568.3 782.3 172.2 step L 49.7 R 52.2 hold 60.6
+
+ ✓ |unit| tests/zz_b5749pos.test.ts (1 test) 278ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:09:25
+   Duration  2.39s (transform 1.50s, setup 0ms, import 1.92s, tests 278ms, environment 0ms)
+

@@ -1,0 +1,9 @@
+men.cutclock END 2:26:36 AM:       Tests  1 failed | 8 passed (9)
+men.sipcuts END 2:30:34 AM:       Tests  8 failed | 34 passed (42)
+men.emptyhold END 2:34:28 AM:       Tests  71 passed | 2 expected fail (73)
+men.moneyfar END 2:35:41 AM:       Tests  29 passed | 4 expected fail (33)
+men.pacestep END 2:35:54 AM:       Tests  4 failed | 10 passed | 7 expected fail (21)
+nights seed 1: 101287 ticks on 47016648, 101287 on the build; 97491 lines differ, the first at line 3797
+nights seed 2: 71493 ticks on 47016648, 71493 on the build; 55309 lines differ, the first at line 16185
+nights seed 3: 101815 ticks on 47016648, 101815 on the build; 50199 lines differ, the first at line 34665
+nights seed 1987: 122310 ticks on 47016648, 122310 on the build; 114270 lines differ, the first at line 8041

@@ -1,0 +1,17 @@
+TREE b52b044120766357353fecced666416390078e12
+Thu Dec 10 02:49:25 MST 2026
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+No test files found, exiting with code 1
+
+filter: tests/men.pacestep.test.ts
+projects: unit
+
+|unit| 
+
+include: tests/**/*.test.ts, pipeline/**/*.test.mjs
+exclude:  **/node_modules/**, tests/engine.headset.test.ts, tests/engine.headsetgrade.test.ts, tests/join.drawlines.test.ts, tests/join.glass.test.ts, tests/join.heads.test.ts, tests/join.shaderconsole.test.ts, tests/livesound.browser.test.ts, tests/page.contextlost.test.ts, tests/page.opaquesort.test.ts, tests/page.seatpress.test.ts, tests/page.settier.test.ts, tests/page.soundlist.test.ts, tests/page.test.ts, tests/room.shaders.test.ts, tests/table.far.browser.test.ts, tests/table.wholehand.browser.test.ts, tests/tools.bed.test.ts, tests/tools.browser.test.ts, tests/tools.emulator.test.ts, tests/tools.page.test.ts, tests/ui.words.pass5.browser.test.ts, tests/ui.words3d.test.ts, tests/hands.mouse-press.test.ts, tests/join.oneglass.film.2.test.ts, tests/join.oneglass.film.5.test.ts, tests/join.oneglass.film.9.test.ts, tests/join.oneglass.rough.2.test.ts, tests/join.oneglass.rough.5.test.ts, tests/join.oneglass.rough.9.test.ts, tests/men.cuts.test.ts, tests/men.headturn.test.ts, tests/men.lookstand.test.ts, tests/men.rowswhole.test.ts, tests/scene.sal.b707-sip-look.test.ts, tests/scene.sal.b720-hand-rule.test.ts, tests/scene.sal.b798-holdsteps.test.ts, tests/scene.sal.b931-gather.test.ts, tests/scene.sal.handsteps.test.ts, tests/scene.sal.sip-glass.test.ts, tests/scene.sal.sync-fan.test.ts, tests/shop.takeoff-night.test.ts
+
+END 1
+Thu Dec 10 02:49:26 MST 2026
