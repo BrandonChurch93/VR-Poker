@@ -552,3 +552,14 @@ State at 12:29 PM MT, Dec 9:
   out. The questions: /dev/shm/g/u1sheet/questions.txt.
 - NOT sent. It goes to the clerk when the lids' rows are read
   (part 7l, since 10:20 PM) and none is red by u1.
+
+## 11:17 PM MT, Dec 9: the lids run; the rest gap find is on the list
+
+- u1 part 7l (queue job 0998, the lids, film) runs since 10:20 PM;
+  last line of chain 7 log: lid.film.first.3 exit 0 06:10:40; steps not exit 0: 0.
+- The sheet is laid on scratch, NOT sent; it waits on the lids rows.
+- The second mouth find (rest gap at the lip loop corner points) is
+  on NOT_MET.md by name (6f95090ce); reader 41756c727; no build.
+- Mails: lead 11:06 PM, second mouth 11:06 PM. Next: rows after the
+  lids against s1 by name; then the sheet to the clerk through GitHub,
+  the key to the lead alone.
