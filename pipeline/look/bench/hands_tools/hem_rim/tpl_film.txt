@@ -1,0 +1,5 @@
+after_all_back | cuff 51.6, 49.5, 50.6, 50.9 | sleeve 49.1, 48.9, 49.0, 48.9 | rim, its own luma 58.6, 58.3, 58.8, 58.6 | last 3 px, own luma 39.9, 38.0, 38.9, 39.8
+as_it_stands | cuff 51.6, 49.5, 50.6, 50.9 | sleeve 49.1, 48.9, 49.0, 48.9 | rim, its own luma 58.6, 58.3, 58.8, 58.6 | last 3 px, own luma 39.9, 38.0, 38.9, 39.8
+sheen | cuff 52.6, 50.7, 50.8, 51.4 | sleeve 51.0, 50.5, 50.6, 50.5 | rim, its own luma 60.0, 60.3, 60.5, 60.1 | last 3 px, own luma 41.0, 40.1, 40.2, 41.3
+sheen_tops | cuff 52.6, 50.7, 50.8, 51.4 | sleeve 51.0, 50.5, 50.6, 50.5 | rim, its own luma 60.0, 60.3, 60.5, 60.1 | last 3 px, own luma 41.0, 40.1, 40.2, 41.3
+tops | cuff 51.6, 49.5, 50.6, 50.9 | sleeve 49.1, 48.9, 49.0, 48.9 | rim, its own luma 58.6, 58.3, 58.8, 58.6 | last 3 px, own luma 39.9, 38.0, 38.9, 39.8

@@ -186,3 +186,19 @@ measured again for this page.
 - The shade under the hem at frames 400 and 1500 on ad2d9f1e as it stands: 0.292 to 0.314 on rough,
   0.322 to 0.327 on film at 400, under 0.360. Frame 833 alone is barred by (H4n); the other two frames are read
   beside and wait on the lead's ruling of (HT2).
+
+
+## Added 14:46 MT (no row above is taken away)
+
+- Film at frame 1500 with the lean lessened (HEM_LEAN_READ.md): lean kept 0.25 with lip 06, 18, 12, 12 is inside
+  on film at 1500 and at 400 but for the shade's width on one line (0.018, under by 0.001), and under in the rim by
+  0.019 at 833; on rough the same form is over in the last 3 px by 0.018 to 0.036 at all three frames. It is
+  outside a bar on five of the six tier and frame pairs. A read; no form is offered by it.
+- The shade's width at frames 400 and 1500 on rough reads 0.018 (under 0.019 by one step of the measure) on 3 and
+  8 of the 10 lean forms. Left out of my 1:30 PM mail; said here.
+- The tiers' gap in the rim (HEM_TIERS_GAP_READ.md): at frame 833 as it stands the film tier's cuff body is 1.5 to
+  2.7 of 255 brighter than the rough tier's and its rim 0.2 to 0.9 dimmer; the body holds 67 to 93 in 100 of the
+  gap. Not held by the pictures, the texels, the picture's filtering, the sheen, the shine or the men's top
+  lights. Its holder: NOT FOUND. A new open row, red by name; no bar is written for it.
+- The pictures by file: the lip stands 1.39 to 1.42 over the body by medians and 1.13 by linear means on both
+  tiers; the drawn rim reads 1.14 to 1.23.

@@ -1,0 +1,15 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+   {"lights":["world.light.man-top-sal SpotLight 0.000","world.light.man-fill-sal SpotLight 0.000","world.light.man-top-vince SpotLight 0.000","world.light.man-fill-vince SpotLight 0.000","world.light.man-top-donnie SpotLight 0.000","world.light.man-fill-donnie SpotLight 0.000","world.light.lamp SpotLight 0.000 casts","world.light.neon PointLight 0.000","world.light.fill HemisphereLight 0.000","world.light.lamp-bounce HemisphereLight 0.000"],"left_hand":{"type":"MeshPhysicalMaterial","sheen":0},"right_hand":{"type":"MeshPhysicalMaterial","sheen":0}}
+drawn: as_it_stands 21:27:27
+   after the draw: ["world.light.man-top-sal 6.200","world.light.man-fill-sal 1.880","world.light.man-top-vince 6.200","world.light.man-fill-vince 1.880","world.light.man-top-donnie 6.200","world.light.man-fill-donnie 1.880","world.light.lamp 4.107 casts","world.light.neon 11.940","world.light.fill 1.500","world.light.lamp-bounce 1.176"]
+   {"lights":["world.light.man-top-sal SpotLight 0.000","world.light.man-fill-sal SpotLight 1.880","world.light.man-top-vince SpotLight 0.000","world.light.man-fill-vince SpotLight 1.880","world.light.man-top-donnie SpotLight 0.000","world.light.man-fill-donnie SpotLight 1.880","world.light.lamp SpotLight 4.107 casts","world.light.neon PointLight 11.940","world.light.fill HemisphereLight 1.500","world.light.lamp-bounce HemisphereLight 1.176"],"left_hand":{"type":"MeshPhysicalMaterial","sheen":0},"right_hand":{"type":"MeshPhysicalMaterial","sheen":0}}
+drawn: tops 21:27:39
+   after the draw: ["world.light.man-top-sal 6.200","world.light.man-fill-sal 1.880","world.light.man-top-vince 6.200","world.light.man-fill-vince 1.880","world.light.man-top-donnie 6.200","world.light.man-fill-donnie 1.880","world.light.lamp 4.107 casts","world.light.neon 11.940","world.light.fill 1.500","world.light.lamp-bounce 1.176"]
+   {"lights":["world.light.man-top-sal SpotLight 0.000","world.light.man-fill-sal SpotLight 1.880","world.light.man-top-vince SpotLight 0.000","world.light.man-fill-vince SpotLight 1.880","world.light.man-top-donnie SpotLight 0.000","world.light.man-fill-donnie SpotLight 1.880","world.light.lamp SpotLight 4.107 casts","world.light.neon PointLight 11.940","world.light.fill HemisphereLight 1.500","world.light.lamp-bounce HemisphereLight 1.176"],"left_hand":{"type":"MeshPhysicalMaterial","sheen":0},"right_hand":{"type":"MeshPhysicalMaterial","sheen":0}}
+drawn: after_all_back 21:27:50
+   after the draw: ["world.light.man-top-sal 6.200","world.light.man-fill-sal 1.880","world.light.man-top-vince 6.200","world.light.man-fill-vince 1.880","world.light.man-top-donnie 6.200","world.light.man-fill-donnie 1.880","world.light.lamp 4.107 casts","world.light.neon 11.940","world.light.fill 1.500","world.light.lamp-bounce 1.176"]
+exit 0 changed 0
+after_all_back: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+tops: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0

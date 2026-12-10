@@ -1,0 +1,18 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+   {"colour 1280x768 14":{"aniso":1,"min":1008,"mag":1006,"mips":true},"bend 1280x768 11":{"aniso":1,"min":1008,"mag":1006,"mips":true}}
+drawn: as_it_stands 21:10:30
+   {"colour 1280x768 14":{"aniso":16,"min":1008,"mag":1006,"mips":true},"bend 1280x768 11":{"aniso":1,"min":1008,"mag":1006,"mips":true}}
+drawn: aniso 21:10:42
+   {"colour 1280x768 14":{"aniso":16,"min":1008,"mag":1006,"mips":true},"bend 1280x768 11":{"aniso":16,"min":1008,"mag":1006,"mips":true}}
+drawn: aniso2 21:10:53
+   {"colour 1280x768 14":{"aniso":1,"min":1006,"mag":1006,"mips":false},"bend 1280x768 11":{"aniso":1,"min":1006,"mag":1006,"mips":false}}
+drawn: nomip 21:11:05
+   {"colour 1280x768 14":{"aniso":1,"min":1008,"mag":1006,"mips":true},"bend 1280x768 11":{"aniso":1,"min":1008,"mag":1006,"mips":true}}
+drawn: after_all_back 21:11:16
+exit 0 changed 0
+aniso: 2720x1530 px: differ at all 121335; by a step over 8 of 255: 30907; their box: x 794 to 1915, y 736 to 1529; t
+aniso2: 2720x1530 px: differ at all 124045; by a step over 8 of 255: 31287; their box: x 794 to 1916, y 736 to 1529; t
+nomip: 2720x1530 px: differ at all 118081; by a step over 8 of 255: 46875; their box: x 794 to 1916, y 735 to 1529; t
+after_all_back: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0

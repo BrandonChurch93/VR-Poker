@@ -1,0 +1,18 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+   {"colour 1024x1024 36":{"aniso":1,"min":1008,"mag":1006,"mips":true},"bend 1024x1024 22":{"aniso":1,"min":1008,"mag":1006,"mips":true},"colour 1024x1024 37":{"aniso":1,"min":1008,"mag":1006,"mips":true},"bend 1024x1024 31":{"aniso":1,"min":1008,"mag":1006,"mips":true}}
+drawn: as_it_stands 21:14:53
+   {"colour 1024x1024 36":{"aniso":16,"min":1008,"mag":1006,"mips":true},"bend 1024x1024 22":{"aniso":1,"min":1008,"mag":1006,"mips":true},"colour 1024x1024 37":{"aniso":16,"min":1008,"mag":1006,"mips":true},"bend 1024x1024 31":{"aniso":1,"min":1008,"mag":1006,"mips":true}}
+drawn: aniso 21:17:50
+   {"colour 1024x1024 36":{"aniso":16,"min":1008,"mag":1006,"mips":true},"bend 1024x1024 22":{"aniso":16,"min":1008,"mag":1006,"mips":true},"colour 1024x1024 37":{"aniso":16,"min":1008,"mag":1006,"mips":true},"bend 1024x1024 31":{"aniso":16,"min":1008,"mag":1006,"mips":true}}
+drawn: aniso2 21:20:47
+   {"colour 1024x1024 36":{"aniso":1,"min":1006,"mag":1006,"mips":false},"bend 1024x1024 22":{"aniso":1,"min":1006,"mag":1006,"mips":false},"colour 1024x1024 37":{"aniso":1,"min":1006,"mag":1006,"mips":false},"bend 1024x1024 31":{"aniso":1,"min":1006,"mag":1006,"mips":false}}
+drawn: nomip 21:23:45
+   {"colour 1024x1024 36":{"aniso":1,"min":1008,"mag":1006,"mips":true},"bend 1024x1024 22":{"aniso":1,"min":1008,"mag":1006,"mips":true},"colour 1024x1024 37":{"aniso":1,"min":1008,"mag":1006,"mips":true},"bend 1024x1024 31":{"aniso":1,"min":1008,"mag":1006,"mips":true}}
+drawn: after_all_back 21:26:40
+exit 0 changed 0
+aniso: 2720x1530 px: differ at all 224326; by a step over 8 of 255: 29077; their box: x 809 to 1917, y 736 to 1529; t
+aniso2: 2720x1530 px: differ at all 225301; by a step over 8 of 255: 27641; their box: x 811 to 1919, y 737 to 1529; t
+nomip: 2720x1530 px: differ at all 240471; by a step over 8 of 255: 86080; their box: x 808 to 1919, y 736 to 1529; t
+after_all_back: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0

@@ -1,0 +1,10 @@
+as_it_stands, left cuff | rim 0.970, 0.965, 0.981; width 0.000, 0.000, 0.000; last3 0.942, 0.938, 0.949; shade 0.769, 0.784, 0.791; sw 0.032, 0.024, 0.028; teeth 0.051, 0.052, 0.051 | outside: rim, width, shade, sw
+as_it_stands, right cuff | rim 1.146, 1.147, 1.142; width 0.024, 0.024, 0.024; last3 0.721, 0.747, 0.699; shade 0.325, 0.326, 0.327; sw 0.027, 0.027, 0.024; teeth 0.149, 0.155, 0.158 | outside: rim, width, last3, shade
+k0.5_06_22_15_15, left cuff | rim 0.980, 0.980, 0.972; width 0.000, 0.000, 0.000; last3 0.928, 0.934, 0.935; shade 1.025, 1.030, 1.049; sw 0.000, 0.000, 0.000; teeth 0.029, 0.029, 0.031 | outside: rim, width, last3, shade, sw
+k0.5_06_22_15_15, right cuff | rim 1.327, 1.340, 1.341; width 0.024, 0.022, 0.022; last3 1.123, 1.128, 1.128; shade 0.384, 0.377, 0.371; sw 0.020, 0.020, 0.020; teeth 0.116, 0.110, 0.103 | outside: width
+k0.5_06_18_12_12, left cuff | rim 0.973, 0.967, 0.975; width 0.000, 0.000, 0.000; last3 0.920, 0.929, 0.925; shade 1.020, 1.035, 1.034; sw 0.000, 0.000, 0.000; teeth 0.030, 0.032, 0.032 | outside: rim, width, last3, shade, sw
+k0.5_06_18_12_12, right cuff | rim 1.247, 1.269, 1.269; width 0.024, 0.024, 0.024; last3 1.026, 1.073, 1.018; shade 0.375, 0.378, 0.375; sw 0.022, 0.020, 0.018; teeth 0.126, 0.125, 0.118 | outside: rim, width, sw
+k0.25_06_18_12_12, left cuff | rim 1.003, 0.920, 0.923; width 0.004, 0.000, 0.000; last3 0.978, 0.907, 0.911; shade 1.109, 0.989, 0.990; sw 0.000, 0.004, 0.004; teeth 0.032, 0.053, 0.061 | outside: rim, width, last3, shade, sw
+k0.25_06_18_12_12, right cuff | rim 1.309, 1.290, 1.312; width 0.027, 0.027, 0.027; last3 1.130, 1.107, 1.117; shade 0.395, 0.387, 0.388; sw 0.020, 0.020, 0.020; teeth 0.118, 0.124, 0.122 | outside: none
+after_all_back, left cuff | rim 0.970, 0.965, 0.981; width 0.000, 0.000, 0.000; last3 0.942, 0.938, 0.949; shade 0.769, 0.784, 0.791; sw 0.032, 0.024, 0.028; teeth 0.051, 0.052, 0.051 | outside: rim, width, shade, sw
+after_all_back, right cuff | rim 1.146, 1.147, 1.142; width 0.024, 0.024, 0.024; last3 0.721, 0.747, 0.699; shade 0.325, 0.326, 0.327; sw 0.027, 0.027, 0.024; teeth 0.149, 0.155, 0.158 | outside: rim, width, last3, shade
