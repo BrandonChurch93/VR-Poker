@@ -1,0 +1,10 @@
+start 11:22:44 AM free 2810 MB; drawer ss; tier rough; page 3ee7ed37, 0 files differing; trials: b247e7113_ss=/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/b5926/commit_b247e7113.patch
+b247e7113_ss: the patch commit_b247e7113.patch laid on the page (2 files, 6 hunks, sha256 611221c6); 2 files differing 11:22:44 AM
+b247e7113_ss n.held.rough.26.ss exit 0 11:23:04 AM
+b247e7113_ss wb.held.rough.26.ss exit 0 11:23:23 AM
+b247e7113_ss blink.rough.ss exit 0 11:24:19 AM
+b247e7113_ss held.rough.26.ss lid_edge exit 0 11:24:24 AM
+b247e7113_ss held.rough.26.ss lid_edge_lamp_left_out exit 0 11:24:28 AM
+b247e7113_ss pagerows (blink) exit 1 11:24:28 AM
+b247e7113_ss: put back; 0 files differing 11:24:28 AM
+trees: j2 0 main-tracked 0 files differing; free 2810 MB; done 11:24:28 AM

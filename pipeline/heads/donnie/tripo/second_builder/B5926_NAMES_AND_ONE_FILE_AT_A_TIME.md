@@ -153,3 +153,35 @@ wTan, wTanLen, wHalfCap, wLeanCap: the half vector capped at 0.42 off the forwar
     22) and the capped half vector in the eye's shader, both of commit b247e7113.
     With the knee left at 3.0 the lamp reader leaves out 58 px on film (0 with the knee at 3.60; the tip's page 57).
 12. Hunks 2, 4 and 5 (Sal's) were left out of these trials; with hunks 1 and 3 the cells are those of the whole commit.
+
+## Added after jobs 1115 to 1118 (MEASURED): the tip's two rough reds on swiftshader alone, with that commit laid alone
+
+The B5910 file holds two rough rows NOT MET on the tip on ss alone: the blink's ball px showing (2 and 1) and the held
+look's near eye (upper edge's greatest step 2.0 at column 711). Drawn here on my page 3ee7ed37, rough, ss, as the B5910
+read drew them on the tip (held look by ring_still.mjs; blink by my copy of seat_pair), one draw each; read by the copies.
+Held cells: ball px, lower edge's greatest step, upper edge's greatest step, crossed px, by the lamp-left-out reader (the
+one the B5910 file's row holds). The drawer: the tools launch the default headless browser (SwiftShader) for any word but
+"gl" (seat_pair.mjs line 90, read); the stills' records write drawerAsked "ss".
+
+| page | held, eye at the picture's left | held, other eye | lamp px left out | blink, ball px showing |
+|---|---|---|---|---|
+| my page as it stands (job 1115) | 397, 1.0, 1.0, 0 | 492, 0.5, 1.0, 0 | 110 | 1, 0 |
+| my page with b247e7113 laid alone (job 1116) | 435, 1.0, 1.0, 0 | 523, 0.5, 1.0, 0 | 47 | 1, 0 |
+| the tip's page (B5910, job 1098) | 451, 1.0, 1.0, 0 | 480, 1.0, 2.0 at column 711, 0 | 33 | 2, 1 |
+
+13. With that commit laid alone the blink reads as on my page (1, 0) and the held look's edges read as on my page (upper
+    1.0 on both eyes); the tip's 2, 1 and 2.0 do not come with it. So these two ss reds of the tip are NOT laid to
+    b247e7113 by this read; their cause among the page's other files is UNKNOWN (the folders do not load apart).
+    The held look's ball px move with the commit (397 to 435; 492 to 523) and the lamp px left out fall from 110 to 47.
+    By lid_edge.py without the lamp's px left out the held look reads, with the commit, upper 5.0 and crossed 5 on the
+    eye at the picture's left and upper 5.0 on the other (my page: 3.0 and 0; 1.0 and 0; the tip: 5.0 and 1; 2.0 and 0).
+14. Reader note: job 1115's blink read exited 1 (the cards reading must come first); job 1117 read my page's blink with
+    its cards stills; the trial's blink still was refused by the blink part's own guard; job 1118 read both by a new
+    copy (lid_page_rows_blink_of_a_trial_page.py: that one guard replaced by a print; the counting unchanged).
+
+## STATED by the light's builder (his mail of 11:22 AM, B5939 (3), file-only, no draw; not measured by me)
+
+b247e7113 is the only world-light commit in 3ee7ed37..bfa3d3fa that touches config/look.json and the only one on
+src/world/lights.ts that changes the built eyeballs' catchlight shader on Donnie's eye (the knee and the cap); Donnie's
+sclera fill is gated by the highlight's peak, so the highlight's change moves the fill as well. Their rows read both of
+Donnie's eyes at rest; no row of theirs reads his far eye at the cards look or counts ball px or crossed columns there.

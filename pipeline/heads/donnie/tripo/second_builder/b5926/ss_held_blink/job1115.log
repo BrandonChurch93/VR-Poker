@@ -1,0 +1,10 @@
+start 11:20:58 AM free 2810 MB; drawer ss; tier rough; page 3ee7ed37, 0 files differing; trials: own_ss=none
+own_ss: my page as it stands; 0 files differing 11:20:58 AM
+own_ss n.held.rough.26.ss exit 0 11:21:19 AM
+own_ss wb.held.rough.26.ss exit 0 11:21:39 AM
+own_ss blink.rough.ss exit 0 11:22:35 AM
+own_ss held.rough.26.ss lid_edge exit 0 11:22:39 AM
+own_ss held.rough.26.ss lid_edge_lamp_left_out exit 0 11:22:43 AM
+own_ss pagerows (blink) exit 1 11:22:44 AM
+own_ss: put back; 0 files differing 11:22:44 AM
+trees: j2 0 main-tracked 0 files differing; free 2810 MB; done 11:22:44 AM
