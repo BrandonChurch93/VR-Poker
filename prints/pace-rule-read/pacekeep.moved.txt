@@ -1,0 +1,36 @@
+THE PACE'S KEEP, THE SECOND PRINT (beside pacekeep.read.txt, which is not rewritten): WHAT MOVED ON THE FIRST TICK
+Written 8:44 AM MT, Dec 10, 2026. The lead's B5891 (5). Named to no one, laid nowhere. No key widened, no second build.
+
+THE READ: two probes on the build fa4ce337721544f8a532bbea38eb49cc4b8ff6fe, each A COUNT ON THE COMMIT PLUS ONE PROBE FILE,
+NOT A PROOF (probes/zz.keepmoved.test.ts.txt, 32 s; probes/zz.keepmoved2.test.ts.txt, 33 s; tsc exit 0 with each; free
+2,099 MB before, 2,045 in the run, 2,099 after; load 0.04 and 0.28). The rows' own read on their first differing tick
+(night.first seed 3, rough, every 4th tick, each man drawn with the keep on and again with it off, his head's sum both
+ways, to tick 15,700). The faces' turnAt (src/faces/face.ts) is wrapped; each asking of Vince's draw for the step's
+tick 15,676 (K 4; the 6th step behind the one drawn on 15,700) is noted with what it was handed, the world copied.
+Then each thing handed to the fresh asking is put into the kept one, one at a time, and the faces are asked again.
+
+MEASURED
+ 1. A read back of one step asks the faces twice (first from the pose, then from where his eyes stand once the head and
+    the shoulders have taken the first read's turn).
+ 2. The answer was kept on tick 15,680: -0.02373045008338845. Asked fresh, the same step read the same number on ticks
+    15,680, 15,684, 15,688, 15,692 and 15,696, and -0.023708856555957364 on tick 15,700 (0.001237 degrees off).
+ 3. THE SECOND ASKING: what brings the kept turn to the fresh one is THE SEAT alone (the eyes' point 0.0216 mm off,
+    forward turned 0.000137 degrees, up 0.000701 degrees). The world of tick 15,700 put into the kept asking: the kept
+    turn stays. The body's numbers and the line's files are the same.
+ 4. THE FIRST ASKING: the seat is the same to the bit; the shoulders' turn is 0 both times; THE HEAD'S YAW differs:
+    kept 0.05921404309199958, fresh 0.05907885644987666 (0.000135 radians, 0.00775 degrees). What brings the fresh
+    head's yaw into the kept asking is the world, and of the world's 14 things one alone: `talk`.
+    On tick 15,680: talk.speaking holds Sal's line B1.13 (startTick 15,634, endTick 15,698). On tick 15,700: empty.
+    Put in alone, these do NOT change either number: tick, things (the list), men (every field of each man's slice
+    that differs, one at a time: Donnie's ten look fields, Sal's look fields, lineId, faceLineId, head, mouth; Vince's
+    slice does not differ), room, ui.
+ 5. So on this tick, WHAT MOVED IS NOT WHAT THE LOOK AIMS AT (Vince's look: at "cards" since 15,624; nothing of his
+    slice differs). What moved is who is speaking: the faces, asked today for the turn of an earlier tick, read
+    today's `talk`. Sal's line ended on tick 15,698; from tick 15,700 the same earlier step is answered with a head's
+    yaw 0.00775 degrees other, his eyes stand 0.0216 mm elsewhere, and the shoulders' turn of that step comes out
+    0.00124 degrees other.
+
+NOT READ: the other 11 first ticks and every later one (whether the same thing moved there); how many DRAWN turns
+differ over the nights; whether the turn the game drew on tick 15,676 itself was the kept number or the fresh one.
+STATED, by this read: `world.talk` is not in the keep's key, and a fresh going-over reads it as of the tick drawn,
+not as of the step read back.

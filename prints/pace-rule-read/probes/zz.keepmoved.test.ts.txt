@@ -1,0 +1,122 @@
+// SCRATCH PROBE (the lead's B5891 (5)): what moved between the drawing that kept a turn and the fresh read of it.
+// The read is tests/men.pacekeep's own on its first differing tick: night.first seed 3, rough, every 4th tick, each
+// man drawn with the keep on, drawn again with the keep off, his head's sum asked with it on and off; to tick 15,700.
+// The faces' `turnAt` (src/faces/face.ts) is wrapped: for Vince's draw, each asking of the turn on the step's tick
+// (the 6th step behind the one drawn on tick 15,700) is noted with what it was handed (the seat, the body's numbers,
+// the line's file, a copy of the world). After the fresh drawing of tick 15,700 the kept asking and the fresh one are
+// laid side by side, and each thing handed to the fresh one is put into the kept one, one at a time, and the turn asked
+// again: the thing that brings the kept turn to the fresh one is what moved. A count on the commit plus one probe
+// file, not a proof. Nothing of src/ is changed.
+import { describe, expect, it, vi } from "vitest";
+
+const H = vi.hoisted(() => {
+  interface Call { at: number; fresh: boolean; input: Record<string, unknown>; yaw: number; headYaw: number }
+  const P = { on: false, fresh: false, now: 0, step: -1, calls: [] as Call[], orig: null as null | ((i: unknown) => { shoulders: { yaw: number }; head: { yaw: number } }) };
+  return { P };
+});
+vi.mock("../src/faces/face", async (importOriginal) => {
+  const m = (await importOriginal()) as Record<string, unknown>;
+  const orig = m.turnAt as (i: unknown) => { shoulders: { yaw: number }; head: { yaw: number } };
+  H.P.orig = orig;
+  return {
+    ...m,
+    turnAt: (input: Record<string, unknown>): unknown => {
+      const out = orig(input);
+      if (H.P.on && input.man === "Vince" && input.tick === H.P.step) {
+        const seat = input.seat as Record<string, unknown>;
+        H.P.calls.push({
+          at: H.P.now,
+          fresh: H.P.fresh,
+          input: { ...input, world: structuredClone(input.world), seat: { eyes: [...(seat.eyes as number[])], forward: [...(seat.forward as number[])], up: [...(seat.up as number[])], eyeHalfM: seat.eyeHalfM }, body: structuredClone(input.body) },
+          yaw: out.shoulders.yaw,
+          headYaw: out.head.yaw,
+        });
+      }
+      return out;
+    },
+  };
+});
+
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headDrawnAt as sumDonnie } from "../src/scenes/donnie/built/headdrawn";
+import * as sip from "../src/scenes/men/sip";
+import { headDrawnAt as sumVince } from "../src/scenes/vince/built/headdrawn";
+import { readTheList } from "../src/sound/testing/listread";
+import { seatMen } from "./men.reach.helpers";
+
+const MEN = ["Vince", "Donnie"] as const;
+const LAST = 15700;
+const SINCE = 15572;
+const KEEP = (sip as unknown as { PACE_KEEP: { on: boolean; tap: unknown[] | null } }).PACE_KEEP;
+const j = (x: unknown): string => JSON.stringify(x) ?? "undefined";
+const angle = (a: number[], b: number[]): number => (Math.acos(Math.max(-1, Math.min(1, (a[0]! * b[0]! + a[1]! * b[1]! + a[2]! * b[2]!) / (Math.hypot(...a) * Math.hypot(...b))))) * 180) / Math.PI;
+
+describe("probe: what moved between the kept turn and the fresh one (night.first seed 3, Vince, tick 15,700)", () => {
+  it("lays the two askings side by side", async () => {
+    await readTheList();
+    const clock = clockNumbers(config);
+    const K = Math.max(1, Math.round(clock.tickHz / clock.puppetStepHz));
+    H.P.step = SINCE + (Math.floor((LAST - SINCE) / K) - 6) * K;
+    const seated = await seatMen("rough");
+    seated.enter();
+    const night = startNight({ preset: "night.first" as never, seed: 3, mode: "capture", autoplay: true });
+    let tapOn: unknown[] = [], tapOff: unknown[] = [];
+    for (let n = 0; n < LAST && !(night.engine.world as World).game.over; n++) {
+      night.engine.step(1);
+      const w = night.engine.world as World;
+      if (w.tick % 4 !== 0) continue;
+      for (const who of MEN) {
+        H.P.now = w.tick;
+        H.P.on = who === "Vince";
+        H.P.fresh = false;
+        KEEP.on = true;
+        KEEP.tap = tapOn = [];
+        seated.men[who].drawAt(w, w.tick);
+        H.P.fresh = true;
+        KEEP.on = false;
+        KEEP.tap = tapOff = [];
+        seated.men[who].drawAt(w, w.tick);
+        H.P.on = false;
+        KEEP.tap = null;
+        KEEP.on = true;
+        (who === "Donnie" ? sumDonnie : sumVince)(w, w.tick, config);
+        KEEP.on = false;
+        (who === "Donnie" ? sumDonnie : sumVince)(w, w.tick, config);
+        KEEP.on = true;
+        if (who === "Vince" && w.tick === LAST) console.log(`KEEPMOVED the walks handed to the pace on tick ${LAST}: kept ${j(tapOn).slice(0, 700)} | fresh ${j(tapOff).slice(0, 700)}`);
+      }
+    }
+    seated.leave();
+    const calls = H.P.calls;
+    console.log(`KEEPMOVED the step's tick ${H.P.step} (K ${K}); askings of the turn on it in Vince's draws: ${calls.map((c) => `${c.fresh ? "fresh" : "keep on"} at tick ${c.at}: ${c.yaw}`).join("; ").slice(0, 3000)}`);
+    const keptAt = Math.max(...calls.filter((c) => !c.fresh).map((c) => c.at));
+    const kept = calls.filter((c) => !c.fresh && c.at === keptAt);
+    const fresh = calls.filter((c) => c.fresh && c.at === LAST);
+    console.log(`KEEPMOVED the kept asking: tick ${keptAt}, ${kept.length} askings of the faces; the fresh one: tick ${LAST}, ${fresh.length} askings`);
+    for (let i = 0; i < Math.min(kept.length, fresh.length); i++) {
+      const a = kept[i]!, b = fresh[i]!;
+      const sa = a.input.seat as { eyes: number[]; forward: number[]; up: number[]; eyeHalfM: unknown }, sb = b.input.seat as typeof sa;
+      console.log(`KEEPMOVED asking ${i + 1}: the turn kept ${a.yaw} fresh ${b.yaw} (${(((b.yaw - a.yaw) * 180) / Math.PI).toFixed(6)} degrees); the head's yaw kept ${a.headYaw} fresh ${b.headYaw}`);
+      console.log(`KEEPMOVED asking ${i + 1} THE SEAT: eyes ${j(sa.eyes)} -> ${j(sb.eyes)}: ${(Math.hypot(sa.eyes[0]! - sb.eyes[0]!, sa.eyes[1]! - sb.eyes[1]!, sa.eyes[2]! - sb.eyes[2]!) * 1000).toFixed(4)} mm; forward turned ${angle(sa.forward, sb.forward).toFixed(6)} degrees; up turned ${angle(sa.up, sb.up).toFixed(6)} degrees; eyeHalfM ${j(sa.eyeHalfM)} -> ${j(sb.eyeHalfM)}`);
+      console.log(`KEEPMOVED asking ${i + 1} THE BODY'S NUMBERS: ${j(a.input.body)} -> ${j(b.input.body)}${j(a.input.body) === j(b.input.body) ? " (the same)" : ""}; the line's file the same object: ${a.input.performance === b.input.performance}, the last line's: ${a.input.lastPerformance === b.input.lastPerformance}; stepped ${j(a.input.stepped)} -> ${j(b.input.stepped)}`);
+      const wa = a.input.world as Record<string, unknown>, wb = b.input.world as Record<string, unknown>;
+      const keys = [...new Set([...Object.keys(wa), ...Object.keys(wb)])];
+      console.log(`KEEPMOVED asking ${i + 1} THE WORLD: of its ${keys.length} things these differ: ${keys.filter((k) => j(wa[k]) !== j(wb[k])).join(", ")}`);
+      const ask = (input: unknown): number => H.P.orig!(input).shoulders.yaw;
+      console.log(`KEEPMOVED asking ${i + 1} asked again as it was handed when kept: ${ask(a.input)} (kept then ${a.yaw}); as handed fresh: ${ask(b.input)} (fresh then ${b.yaw})`);
+      const tell = (name: string, input: unknown): string => { const y = ask(input); return `${name}: ${Object.is(y, a.yaw) ? "the kept turn stays" : Object.is(y, b.yaw) ? "BRINGS THE FRESH TURN" : `another turn ${y}`}`; };
+      console.log(`KEEPMOVED asking ${i + 1} ONE THING OF THE FRESH ASKING PUT INTO THE KEPT ONE: ${[tell("the seat", { ...a.input, seat: b.input.seat }), tell("the body's numbers", { ...a.input, body: b.input.body }), tell("the line's files", { ...a.input, performance: b.input.performance, lastPerformance: b.input.lastPerformance }), tell("the world", { ...a.input, world: b.input.world })].join("; ")}`);
+      const moved = keys.filter((k) => j(wa[k]) !== j(wb[k]));
+      console.log(`KEEPMOVED asking ${i + 1} ONE THING OF THE FRESH WORLD PUT INTO THE KEPT WORLD: ${moved.map((k) => tell(k, { ...a.input, world: { ...wa, [k]: wb[k] } })).join("; ")}`);
+      const ma = wa.men as Record<string, Record<string, unknown>>, mb = wb.men as Record<string, Record<string, unknown>>;
+      for (const who of Object.keys(ma)) {
+        const fields = Object.keys({ ...ma[who], ...mb[who] }).filter((f) => j(ma[who]![f]) !== j(mb[who]![f]));
+        const said = fields.map((f) => ({ f, t: tell(f, { ...a.input, world: { ...wa, men: { ...ma, [who]: { ...ma[who], [f]: mb[who]![f] } } } }) })).filter((x) => !x.t.endsWith("the kept turn stays"));
+        console.log(`KEEPMOVED asking ${i + 1} ${who}'s slice: fields that differ: ${fields.join(", ")}; those that change the turn: ${said.map((x) => `${x.t} [${j(ma[who]![x.f]).slice(0, 160)} -> ${j(mb[who]![x.f]).slice(0, 160)}]`).join("; ") || "none"}`);
+      }
+    }
+    expect(calls.length).toBeGreaterThan(0);
+  }, 600_000);
+});
