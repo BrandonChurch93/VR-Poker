@@ -1,0 +1,40 @@
+mid.out, the second mouth's builder, Dec 10, read at 3:12 PM MT. Line 5 by files AT REST and by kept logs: the notch's place sideways beside the opening's middle, film. No draw, no build. Disk 3158 MB before it.
+MEASURED: python3 -B t2_mid.py /tmp/t2d/gl base.film.1b847a62=<glb> mn1b.film.bd328d32=<glb> tip.film.db9ba1f1=<glb> head.own.film=<glb> (tool pushed before its run, da6bb4ff)
+The fourth file, the head's own film, was not read: the run stopped on it (KeyError _PART: that file holds no part numbers). The three before it printed whole.
+
+base.film.1b847a62: loop copies 75; corners x -35.43 (his right, y -91.45) and 37.36 (his left, y -90.96); their middle x 0.97
+   upper lip copies within 6 mm of that middle: 4, x -3.39 to 6.50, mean x 1.71; the lowest stands at x 0.55
+   lower lip copies within 6 mm of that middle: 4, x -3.31 to 5.75, mean x 1.30; the highest stands at x -0.24
+   upper row: box x -33.65 to 33.29, middle -0.18; the notch's top at x 0.00 to 0.25 (y -93.29), by columns of 0.25 mm
+   lower row: box x -30.51 to 30.63, middle 0.06
+   node mouth x -1.35; skin points 11731, box x -126.72 to 127.18, middle 0.23
+   SIDEWAYS: the notch stands -0.84 mm from the corners' middle (over 0: to his left of it), 1.48 mm from the node mouth
+mn1b.film.bd328d32: loop copies 75; corners x -35.43 (his right, y -91.45) and 37.36 (his left, y -90.96); their middle x 0.97
+   upper lip copies within 6 mm of that middle: 4, x -3.39 to 6.50, mean x 1.71; the lowest stands at x 0.55
+   lower lip copies within 6 mm of that middle: 4, x -3.31 to 5.75, mean x 1.30; the highest stands at x -0.24
+   upper row: box x -33.65 to 33.29, middle -0.18; the notch's top at x 0.00 to 0.25 (y -92.02), by columns of 0.25 mm
+   lower row: box x -30.51 to 30.63, middle 0.06
+   node mouth x -1.35; skin points 11731, box x -126.72 to 127.18, middle 0.23
+   SIDEWAYS: the notch stands -0.84 mm from the corners' middle (over 0: to his left of it), 1.48 mm from the node mouth
+tip.film.db9ba1f1: loop copies 81; corners x -36.48 (his right, y -91.23) and 37.36 (his left, y -90.96); their middle x 0.44
+   upper lip copies within 6 mm of that middle: 4, x -3.39 to 3.19, mean x 0.03; the lowest stands at x -0.24
+   lower lip copies within 6 mm of that middle: 4, x -5.50 to 5.75, mean x -0.01; the highest stands at x 3.00
+   upper row: box x -33.65 to 33.29, middle -0.18; the notch's top at x 0.00 to 0.25 (y -90.32), by columns of 0.25 mm
+   lower row: box x -30.51 to 30.63, middle 0.06
+   node mouth x -1.38; skin points 11731, box x -126.72 to 127.18, middle 0.23
+   SIDEWAYS: the notch stands -0.31 mm from the corners' middle (over 0: to his left of it), 1.51 mm from the node mouth
+
+MEASURED beside (python3 -B t2_notch.py /tmp/t2d/gl base.film.1b847a62=<glb> mn1b.film.bd328d32=<glb>), the row's lower edge at rest per 0.5 mm of x:
+   the notch: its top at x 0.00 to 0.50, y -93.49; the front teeth's tips y -94.49 (his right) and -94.35 (his left); its top stands 0.86 mm over the higher tip and 1.00 mm over the lower tip; width at 0.25 mm over the higher tip: 4.0 mm (x -1.50 to 2.50)
+   the notch: its top at x 0.00 to 0.50, y -92.29; the front teeth's tips y -94.49 (his right) and -94.35 (his left); its top stands 2.06 mm over the higher tip and 2.20 mm over the lower tip; width at 0.25 mm over the higher tip: 6.5 mm (x -3.00 to 3.50)
+mn1b.film.bd328d32 against base.film.1b847a62: the lower edge differs by 0.000 to 1.218 mm over the columns (mean 0.218)
+   the two edges differ in 18 columns of 0.5 mm, from the column at x -4.5 to the column at x +4.0, the most 1.218 mm (python3 read of the two printed lines).
+
+KEPT LOG (mn1b_cols.out, mail 229; laugh close, the seat at 26.3 degrees): the opening's middle column x 194, the bar's columns x 193 to 195; the notch's lowest column x 192.
+   show px on x 187 to 198: today 21 21 21 20 20 19 20 20 21 21 21 21; mn1b 20 20 20 19 18 17 18 19 19 20 20 20.
+   at the bar's columns x 193 to 195: mn1b 18, 19, 19 (bar 18: NOT MET by 1 px at x 194 and x 195). At x 191 to 193, the notch's own: 18, 17, 18.
+
+STATED, mine, from these numbers: the notch of the row stands 0.84 mm to his right of the lips' corners' middle at rest on the base (0.31 mm on the tip's film, whose right corner stands 1.05 mm further out), and 2 columns to the picture's left of the opening's middle in the laugh's still. The bar reads the opening's middle, so it reads the notch's side and not its top.
+WHOSE: the corners are the head's skin points (not mine). The row's place sideways is my fit's (origin x 0.0, upperShiftMm x 0; pipeline/mouth/fit/donnie.json).
+UNKNOWN: the same distance in the laugh's pose (this read is the rest alone); how many px a sideways move of the row would give at x 194 and 195; what it would do to bars (i), (iii) and (iv) of mn1.bars.txt.
+No trial is opened: line 5 is closed by name and stays closed to my trials (B5616 (5)); no trial on the normals (B5368).
