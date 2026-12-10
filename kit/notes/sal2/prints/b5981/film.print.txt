@@ -1,0 +1,37 @@
+B5981 (1): film on the lay anew 8dc9c5cd, once, beside 45814ad0 (bars and frame as in the head text of scratch/b5981.sh, pushed 3:56 PM before the draw)
+THE FRAME (film, night.first seed 7, keys_lost 72,515, age 29, tick 72,545, 1280 x 960):
+45814ad0    e8efdc28882dc98b6a7c2d214eac08d9d3186a3d7fe98ea08032d671af2afe4f
+the lay anew e8efdc28882dc98b6a7c2d214eac08d9d3186a3d7fe98ea08032d671af2afe4f
+PAIR BYTE FOR BYTE
+  drawn 3:56:53 to 3:58:55 PM, EXIT 0; disk 1,680 MB before, 1,678 after
+THE PROBE, six nights, film (KM_MODE=abs KABSN=0 KM_SEEDS=7,3,11,13,12,14 KM_TIERS=rough,film; 3:59:00 to 4:01:46 PM; 12 of 12 passed on both):
+  all 48 KA lines (24 rough, 24 film) of the lay anew against 45814ad0's (b5876 b.away.log): THE SAME, 0 differ
+  the film lines, 45814ad0 (<) and the lay anew (>):
+  night 7 landing  < (-35.9, -465.7)   > (-35.9, -465.7)
+  night 7 < (f) 0 (g) 1; by ages 29-58 0/0, 59-84 0/0; ticks 1 [5]; wrist 41.1/15.0/32.5 over 0; miss 33.5 at 58; from the keys' ride 33.5 at 58; hold's step 21.6 at 44; elbow's step 106.4 at 2, under 1, lowest -3.9; forearm under 0; least bone 23.3
+  night 7 > (f) 0 (g) 1; by ages 29-58 0/0, 59-84 0/0; ticks 1 [5]; wrist 41.1/15.0/32.5 over 0; miss 33.5 at 58; from the keys' ride 33.5 at 58; hold's step 21.6 at 44; elbow's step 106.4 at 2, under 1, lowest -3.9; forearm under 0; least bone 23.3
+  night 3 landing  < (-35.9, -465.7)   > (-35.9, -465.7)
+  night 3 < (f) 0 (g) 0; by ages 29-58 0/0, 59-84 0/0; ticks 0; wrist 43.6/15.0/32.5 over 0; miss 35.9 at 29; from the keys' ride 35.9 at 29; hold's step 31.2 at 8; elbow's step 98.1 at 2, under 0, lowest 6.1; forearm under 0; least bone 64.1
+  night 3 > (f) 0 (g) 0; by ages 29-58 0/0, 59-84 0/0; ticks 0; wrist 43.6/15.0/32.5 over 0; miss 35.9 at 29; from the keys' ride 35.9 at 29; hold's step 31.2 at 8; elbow's step 98.1 at 2, under 0, lowest 6.1; forearm under 0; least bone 64.1
+  night 11 landing  < (-35.9, -465.7)   > (-35.9, -465.7)
+  night 11 < (f) 0 (g) 0; by ages 29-58 0/0, 59-84 0/0; ticks 0; wrist 45.0/15.0/32.5 over 0; miss 40.4 at 29; from the keys' ride 40.4 at 29; hold's step 56.3 at 4; elbow's step 413.9 at 12, under 0, lowest 15.0; forearm under 0; least bone 50.4
+  night 11 > (f) 0 (g) 0; by ages 29-58 0/0, 59-84 0/0; ticks 0; wrist 45.0/15.0/32.5 over 0; miss 40.4 at 29; from the keys' ride 40.4 at 29; hold's step 56.3 at 4; elbow's step 413.9 at 12, under 0, lowest 15.0; forearm under 0; least bone 50.4
+  night 13 landing  < (-35.9, -465.7)   > (-35.9, -465.7)
+  night 13 < (f) 0 (g) 0; by ages 29-58 0/0, 59-84 0/0; ticks 0; wrist 45.0/15.0/32.5 over 0; miss 33.5 at 58; from the keys' ride 33.5 at 58; hold's step 27.1 at 9; elbow's step 175.5 at 15, under 2, lowest -27.3; forearm under 0; least bone 86.2
+  night 13 > (f) 0 (g) 0; by ages 29-58 0/0, 59-84 0/0; ticks 0; wrist 45.0/15.0/32.5 over 0; miss 33.5 at 58; from the keys' ride 33.5 at 58; hold's step 27.1 at 9; elbow's step 175.5 at 15, under 2, lowest -27.3; forearm under 0; least bone 86.2
+  night 12 landing  < (-35.9, -465.7)   > (-35.9, -465.7)
+  night 12 < (f) 0 (g) 11; by ages 29-58 0/0, 59-84 0/0; ticks 3 [14,15,16]; wrist 45.0/15.0/32.5 over 0; miss 33.4 at 58; from the keys' ride 33.4 at 58; hold's step 25.9 at 9; elbow's step 125.4 at 83, under 0, lowest 13.2; forearm under 0; least bone 33.2
+  night 12 > (f) 0 (g) 11; by ages 29-58 0/0, 59-84 0/0; ticks 3 [14,15,16]; wrist 45.0/15.0/32.5 over 0; miss 33.4 at 58; from the keys' ride 33.4 at 58; hold's step 25.9 at 9; elbow's step 125.4 at 83, under 0, lowest 13.2; forearm under 0; least bone 33.2
+  night 14 landing  < (-35.9, -465.7)   > (-35.9, -465.7)
+  night 14 < (f) 0 (g) 0; by ages 29-58 0/0, 59-84 0/0; ticks 0; wrist 39.1/15.0/32.5 over 0; miss 40.4 at 29; from the keys' ride 40.4 at 29; hold's step 53.8 at 5; elbow's step 446.4 at 11, under 0, lowest 15.1; forearm under 0; least bone 93.4
+  night 14 > (f) 0 (g) 0; by ages 29-58 0/0, 59-84 0/0; ticks 0; wrist 39.1/15.0/32.5 over 0; miss 40.4 at 29; from the keys' ride 40.4 at 29; hold's step 53.8 at 5; elbow's step 446.4 at 11, under 0, lowest 15.1; forearm under 0; least bone 93.4
+THE FILE tests/scene.sal.keys-part.test.ts, its 8 film rows, read on 8dc9c5cd at 1:07 to 1:11 PM (cited, not read twice), states on the lay anew:
+  × film: night.first, seed 3: no tick shows the keys moving with no hand at them
+  × film: night.first, seed 7: no tick shows the keys moving with no hand at them
+  ✓ film: night.first, seed 3: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece of it
+  × film: night.first, seed 7: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece of it
+  × film: night.first, seed 3: (h) the joint of his right elbow steps no more than 60 mm in a tick of the part
+  ✓ film: night.first, seed 3: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge
+  × film: night.first, seed 7: (h) the joint of his right elbow steps no more than 60 mm in a tick of the part
+  × film: night.first, seed 7: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge
+  its assertion lines and printed numbers against 45814ad0's two halves: THE SAME (52 lines, sorted; prints/b5950/lcmp.print.txt)

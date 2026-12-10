@@ -1,0 +1,11 @@
+START ff16c96a485b0334fda4c5d30cebbd7f64983f07 disk 1680 3:56:52 PM
+on the lay anew 8dc9c5cd | status 0 disk 1680 3:56:53 PM
+lay_film_1 disk before 1680 EXIT 0 | status 0 disk 1678 3:58:55 PM
+probe before | status 0 disk 1678 3:59:00 PM
+probe after EXIT 0 | status 0 disk 1678 4:01:46 PM
+FILM DONE | status 0 disk 1678 4:01:46 PM
+on the joined tip 3d532969 | status 0 disk 1678 4:01:47 PM
+LEFT after scene.sal.b2701-iris-lower-arc.browser: 5917, killed
+LEFT after scene.sal.lid-rim.browser: 7257, killed
+TIP DONE: 10 read, 8 red files | status 0 disk 1677 4:25:57 PM
+ALL DONE tree ff16c96a | status 0 disk 1677 4:25:58 PM

@@ -1,0 +1,31 @@
+scene.sal.idle-sipcut | the lay anew: Tests 4 failed | 2 passed (6) | the tip alone: Tests 4 failed | 2 passed (6) | THE SAME (28 lines read)
+   RED ON THE TIP WITHOUT ME | row 1, his right wrist: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and m
+   RED ON THE TIP WITHOUT ME | row 1, his left wrist: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and mo
+   RED ON THE TIP WITHOUT ME | row 1, his right hold: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and mo
+   RED ON THE TIP WITHOUT ME | row 1, his left hold: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and mor
+scene.sal.lip-rim | the lay anew: Tests 1 failed | 5 passed (6) | the tip alone: Tests 1 failed | 5 passed (6) | THE SAME (13 lines read)
+   RED ON THE TIP WITHOUT ME | film: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8ca5442 had 334 of 767 within 3 mm)
+scene.sal.rough-lid-dots-and-crease | the lay anew: Tests 2 failed | 1 passed (3) | the tip alone: Tests 2 failed | 1 passed (3) | THE SAME (13 lines read)
+   RED ON THE TIP WITHOUT ME | B2474 (3)(a): rough outer upper-lid albedo has 0 dark dot dips (> 6 lum below 5x5 median) and smooth normals (p95 <= 30)
+   RED ON THE TIP WITHOUT ME | B2474 (3)(b): rough upper-lid meeting rim carries a dark lash-line crease (p10 <= 98 lum, contrast >= 28 lum, min >= 45 lum)
+world.sal.bodymask | the lay anew: Tests 1 failed | 3 passed (4) | the tip alone: Tests 4 passed (4) | DIFFERS (5 lines)
+   RED ONLY WITH 45814ad0 (green on the tip) | film Lab record matches current film assets and light settings
+table.fansteps | the lay anew: Tests 1 failed | 5 passed (6) | the tip alone: Tests 1 failed | 5 passed (6) | THE SAME (16 lines read)
+   RED ON THE TIP WITHOUT ME | rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is show
+table.loosesteps | the lay anew: Tests 1 failed (1) | the tip alone: Tests 1 failed (1) | THE SAME (5 lines read)
+   RED ON THE TIP WITHOUT ME | rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's
+scene.sal.body-wholestep | the lay anew: Tests 7 failed | 20 passed (27) | the tip alone: Tests 27 passed (27) | DIFFERS (86 lines)
+   RED ONLY WITH 45814ad0 (green on the tip) | night.first seed 3: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the money's (his right ho
+   RED ONLY WITH 45814ad0 (the file is green whole on the tip; a green row is not printed by name) | night.first seed 3: his right hold's move in one off-step tick that is from the money (the clear and the lift) is no larger than 5 mm (B2905 (A))
+   RED ONLY WITH 45814ad0 (the file is green whole on the tip; a green row is not printed by name) | night.first seed 3: on every tick drawn no point of his right forearm, cuff or hand stands deeper than 2 mm inside the box of a stack of his standing on the table (B1344 
+   RED ONLY WITH 45814ad0 (the file is green whole on the tip; a green row is not printed by name) | night.first seed 3: on an off-step tick that is the money's his right elbow moves over 0.01 mm only on a tick where his right hold moves, and no further than his hold on 
+   RED ONLY WITH 45814ad0 (the file is green whole on the tip; a green row is not printed by name) | night.first seed 3: his right elbow's move in one off-step tick that is the money's is no larger than 5 mm (the lead's B3224 (2): the hold's own bar; a trial bar)
+   RED ONLY WITH 45814ad0 (the file is green whole on the tip; a green row is not printed by name) | night.first seed 3: his right elbow goes no further than 0.01 mm on every off-step tick that is not the money's (B2864: his body does not move between its whole steps)
+   RED ONLY WITH 45814ad0 (the file is green whole on the tip; a green row is not printed by name) | night.first seed 3: his right hold's move in one off-step tick that is the money's as the table DRAWS it (a thing of his money drawn moving, by his hand's steps or where 
+scene.sal.b2701-iris-lower-arc.browser | the lay anew: Tests 2 failed (2) | the tip alone: Tests 2 failed (2) | THE SAME (19 lines read)
+   RED ON THE TIP WITHOUT ME | film: rest-pose iris lower edge is one arc with no upward notch (<= 1px) on both eyes
+   RED ON THE TIP WITHOUT ME | rough: rest-pose iris lower edge is one arc with no upward notch (<= 1px) on both eyes
+scene.sal.lid-rim.browser | the lay anew: Tests 1 failed (1) | the tip alone: Tests 1 failed (1) | THE SAME (11 lines read)
+   RED ON THE TIP WITHOUT ME | at rest, look at his cards, and blink half, rough lower-lid rim lightest px is at most 15 levels above film on both eyes
+scene.sal.lower-lip-step.browser | the lay anew: Tests 1 failed (1) | the tip alone: Tests 1 failed (1) | THE SAME (6 lines read)
+   RED ON THE TIP WITHOUT ME | steepest 8-column fall and RMS off best 2nd-degree curve stay within scaled copy bars (6 px / 0.9 px at 134 px span)

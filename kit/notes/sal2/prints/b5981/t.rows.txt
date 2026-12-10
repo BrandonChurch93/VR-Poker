@@ -1,0 +1,10 @@
+tests/scene.sal.idle-sipcut.test.ts exit 1 | Tests 4 failed | 2 passed (6) | disk before 1678 after 1678 4:02:51 PM
+tests/scene.sal.lip-rim.test.ts exit 1 | Tests 1 failed | 5 passed (6) | disk before 1678 after 1678 4:02:52 PM
+tests/scene.sal.rough-lid-dots-and-crease.test.ts exit 1 | Tests 2 failed | 1 passed (3) | disk before 1678 after 1678 4:02:54 PM
+tests/world.sal.bodymask.test.ts exit 0 | Tests 4 passed (4) | disk before 1678 after 1678 4:03:30 PM
+tests/table.fansteps.test.ts exit 1 | Tests 1 failed | 5 passed (6) | disk before 1678 after 1678 4:08:28 PM
+tests/table.loosesteps.test.ts exit 1 | Tests 1 failed (1) | disk before 1678 after 1678 4:11:51 PM
+tests/scene.sal.body-wholestep.test.ts exit 0 | Tests 27 passed (27) | disk before 1678 after 1677 4:18:33 PM
+tests/scene.sal.b2701-iris-lower-arc.browser.test.ts exit 1 | Tests 2 failed (2) | ports seen: 4636 | up before 0 after 1 | disk before 1677 after 1677 4:20:12 PM
+tests/scene.sal.lid-rim.browser.test.ts exit 1 | Tests 1 failed (1) | ports seen: 4562 | up before 0 after 1 | disk before 1677 after 1677 4:23:20 PM
+tests/scene.sal.lower-lip-step.browser.test.ts exit 1 | Tests 1 failed (1) | ports seen: 4878 | up before 0 after 0 | disk before 1677 after 1677 4:25:55 PM
