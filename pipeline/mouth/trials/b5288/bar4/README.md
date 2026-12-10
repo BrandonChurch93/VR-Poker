@@ -25,7 +25,7 @@ What the read says:
 
 1. On the carried film file the answer to the old UNKNOWN is the first of the two: a triangle of the lining stands THROUGH the cheek's skin, by at most
    0.86 mm, on his left cheek beside the mouth's upper corner at the stick's side; nothing of the piece is seen through the back of a fold.
-2. It is 7 px of the close still (1.7 px in area) and under a tenth of a px in area at the seat's own size. Bar 4 says nothing; by the bar it is NOT MET
+2. It is 7 px of the close still (1.7 px in area) and under a tenth of a px in area at the seat's own size. Bar 4's word is "nothing of the piece through lips, cheeks or chin"; by that word it is NOT MET
    at the close view by 7 px, and at the seat's size 2 px each hold 3 cells of 64 or fewer.
 3. STATED, not measured: that this lump is the old find's place. The old px are of other stills (seat6, aimed at the mouth; VT90L) and are not carried
    into this draw; the size agrees (16 px of a still 1.5 times larger a side would be about 7 px here) and the side agrees (the cheek at the stick's side).
