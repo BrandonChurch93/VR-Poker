@@ -1,0 +1,20 @@
+lips_line_weights.print.txt -- how far each of the join's rest weights by itself moves the places of the lips' line, by the head files alone; no draw, no page. Notes and tool pushed before the run. Written 12:41:03 PM MT, Dec 10. No line of this print is cut. No word on how a state reads to the eye.
+BEFORE 12:40:34 PM: mem avail 7108 MB; root free 1939M; shm free 3896M
+stderr of the run: 0 B
+
+== film | head file public/assets/men/vince-head.film.glb | shape names holding Frown, Press or Bite: ['mouthFrownLeft', 'mouthFrownRight', 'mouthPressLeft', 'mouthPressRight', 'vince_toothpickBite'] | each of the five in the file: {'mouthFrownLeft': True, 'mouthFrownRight': True, 'mouthPressLeft': True, 'mouthPressRight': True, 'vince_toothpickBite': True}
+   places: U 22; UL 28; LL 83; SH 80 | at rest: gap (middle height of UL - middle height of LL) +2.41 mm | U over LL (least height of U - middle height of LL) +3.89 mm
+   frown alone            | U dy -0.57, -0.52, -0.45, dz -0.26 | UL dy -0.48, -0.38, -0.32, dz -0.34 | LL dy -0.56, -0.26, -0.22, dz -0.08 | SH dy -0.55, -0.40, -0.30, dz -0.33 | gap +2.23 mm | U over LL +3.65 mm
+   press alone            | U dy -0.65, -0.51, -0.36, dz -0.34 | UL dy -0.39, -0.31, -0.20, dz -0.34 | LL dy -0.17, +0.96, +1.20, dz +0.45 | SH dy -0.34, -0.23, -0.07, dz -0.29 | gap +1.09 mm | U over LL +2.43 mm
+   bite alone             | U dy -0.52, -0.35, -0.18, dz -0.16 | UL dy -0.38, -0.18, +0.05, dz +0.00 | LL dy -0.18, +0.64, +0.97, dz -1.19 | SH dy -0.37, -0.11, +0.05, dz -0.03 | gap +1.50 mm | U over LL +2.80 mm
+   all (= C)              | U dy -1.66, -1.35, -1.08, dz -0.76 | UL dy -1.19, -0.94, -0.54, dz -0.65 | LL dy -0.90, +1.35, +1.74, dz -0.80 | SH dy -1.02, -0.75, -0.54, dz -0.63 | gap +0.02 mm | U over LL +1.13 mm
+   frown + bite (= P00)   | U dy -1.06, -0.86, -0.73, dz -0.42 | UL dy -0.85, -0.56, -0.27, dz -0.33 | LL dy -0.73, +0.38, +0.70, dz -1.26 | SH dy -0.77, -0.55, -0.26, dz -0.35 | gap +1.33 mm | U over LL +2.57 mm
+   frown + press (= B00)  | U dy -1.17, -1.05, -0.90, dz -0.61 | UL dy -0.85, -0.75, -0.57, dz -0.67 | LL dy -0.72, +0.68, +0.91, dz +0.37 | SH dy -0.75, -0.61, -0.51, dz -0.60 | gap +0.97 mm | U over LL +2.25 mm
+== rough | head file public/assets/men/vince-head.rough.glb | shape names holding Frown, Press or Bite: ['mouthFrownLeft', 'mouthFrownRight', 'mouthPressLeft', 'mouthPressRight', 'vince_toothpickBite'] | each of the five in the file: {'mouthFrownLeft': True, 'mouthFrownRight': True, 'mouthPressLeft': True, 'mouthPressRight': True, 'vince_toothpickBite': True}
+   places: U 10; UL 12; LL 17; SH 16 | at rest: gap (middle height of UL - middle height of LL) +0.71 mm | U over LL (least height of U - middle height of LL) +2.03 mm
+   frown alone            | U dy -0.58, -0.49, -0.22, dz -0.27 | UL dy -0.40, -0.36, -0.31, dz -0.33 | LL dy -0.29, -0.25, -0.22, dz -0.08 | SH dy -0.58, -0.22, -0.14, dz -0.26 | gap +0.61 mm | U over LL +1.92 mm
+   press alone            | U dy -0.58, -0.44, +1.10, dz -0.33 | UL dy -0.38, -0.29, -0.23, dz -0.32 | LL dy +0.88, +0.97, +1.17, dz +0.45 | SH dy -0.34, -0.18, -0.09, dz -0.26 | gap -0.56 mm | U over LL +0.69 mm
+   bite alone             | U dy -0.45, -0.28, +0.58, dz -0.12 | UL dy -0.24, -0.09, +0.14, dz +0.00 | LL dy +0.43, +0.63, +1.04, dz -1.21 | SH dy -0.16, +0.05, +0.25, dz +0.02 | gap -0.20 mm | U over LL +1.06 mm
+   all (= C)              | U dy -1.45, -1.24, +1.46, dz -0.72 | UL dy -0.91, -0.76, -0.48, dz -0.64 | LL dy +1.12, +1.39, +1.95, dz -0.85 | SH dy -0.71, -0.40, -0.25, dz -0.47 | gap -1.49 mm | U over LL -0.29 mm
+   frown + bite (= P00)   | U dy -0.98, -0.79, +0.36, dz -0.39 | UL dy -0.55, -0.47, -0.23, dz -0.33 | LL dy +0.17, +0.37, +0.77, dz -1.29 | SH dy -0.40, -0.22, -0.06, dz -0.24 | gap -0.27 mm | U over LL +0.99 mm
+   frown + press (= B00)  | U dy -1.09, -0.97, +0.87, dz -0.60 | UL dy -0.75, -0.64, -0.59, dz -0.65 | LL dy +0.62, +0.70, +0.91, dz +0.36 | SH dy -0.75, -0.40, -0.33, dz -0.51 | gap -0.67 mm | U over LL +0.58 mm
