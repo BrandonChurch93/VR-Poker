@@ -1,0 +1,13 @@
+#!/bin/bash
+# SCRATCH B5688 (3) / B5664 (4): my browser files once on the men's builder's form <commit>; then back to my branch.
+cd /home/user/workspace/vr; D=/tmp/k/men4; c=$1; s=${c:0:8}
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+: > $D/state.$s
+git checkout -q --detach $c || { echo "CHECKOUT FAILED $c" >> $D/state.$s; exit 1; }
+echo "START $(git rev-parse HEAD) status $(git status --short | wc -l) $(now)" >> $D/state.$s
+npx tsc --noEmit; echo "TSC $? $(now)" >> $D/state.$s
+npx vitest run tests/scene.sal. tests/world.sal. --project browser --reporter=default --reporter=json --outputFile.json=$D/browser.$s.json > $D/browser.$s.log 2>&1
+echo "BROWSER $s EXIT $? $(now)" >> $D/state.$s
+git checkout -q agent/sal2-keys-trial; echo "BACK $(git rev-parse --short HEAD) status $(git status --short | wc -l) $(now)" >> $D/state.$s
+echo ALLDONE >> $D/state.$s

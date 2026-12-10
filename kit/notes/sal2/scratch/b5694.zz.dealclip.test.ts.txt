@@ -1,0 +1,35 @@
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, type Ctx } from "../src/core/world";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { system as tableSystem } from "../src/scenes/table";
+describe("probe: the deal the draw's own steps", () => {
+  it("prints", async () => {
+    const man = await joinFromDisk("rough");
+    seatSal(man, config);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+    const world = emptyWorld(config, 2);
+    tableSystem.init(world, ctx);
+    const out: string[] = [];
+    for (const name of [...man.names].filter((n) => n.includes("deal-the-draw")).sort()) {
+      const steps = man.clips.get(name)!.steps;
+      const prev = { L: new THREE.Vector3(), R: new THREE.Vector3() };
+      const row: string[] = [];
+      let most = 0, mostAt = -1;
+      for (let st = 0; st < steps; st++) {
+        man.drawAt(world, 4000, { play: { name, step: st } });
+        const L = (man.body.holds.L as unknown as THREE.Object3D).getWorldPosition(new THREE.Vector3());
+        const R = (man.body.holds.R as unknown as THREE.Object3D).getWorldPosition(new THREE.Vector3());
+        if (st > 0) { const d = L.distanceTo(prev.L) * 1000; if (d > most) { most = d; mostAt = st; } if (st <= 6) row.push(`step ${st}: L ${d.toFixed(1)} R ${(R.distanceTo(prev.R) * 1000).toFixed(1)}`); }
+        prev.L.copy(L); prev.R.copy(R);
+      }
+      out.push(`${name} (${steps} steps), played alone: ${row.join("; ")}; the left hold's largest ${most.toFixed(1)} mm into step ${mostAt}`);
+    }
+    console.log("DEALCLIP\n" + out.join("\n"));
+    expect(out.length).toBeGreaterThan(0);
+    man.dispose();
+  }, 120_000);
+});

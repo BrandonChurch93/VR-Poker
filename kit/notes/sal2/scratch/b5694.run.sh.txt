@@ -1,0 +1,10 @@
+#!/bin/bash
+# run.sh <name>: one scratch probe (tests/zz.<name>.test.ts copied on, run alone, taken off) on the tree as it stands
+cd /home/user/workspace/vr; D=/tmp/k/b5694
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+cp $D/zz.$1.test.ts tests/zz.$1.test.ts
+echo "START $1 $(git rev-parse HEAD) $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/$1.state
+npx vitest run tests/zz.$1.test.ts --project unit > $D/$1.log 2>&1
+echo "EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/$1.state
+rm -f tests/zz.$1.test.ts
+echo "DONE $(git status --short | wc -l)" >> $D/$1.state

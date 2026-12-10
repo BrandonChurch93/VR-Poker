@@ -1,0 +1,12 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index 9d3e7fd3f..20584a1eb 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -2409,6 +2409,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       const sipMixed = !!sipRowNow && !!blendBase && blendChain.length > 0 && !cutSipEase && !carryingCutSip && s.cut !== true && s.before?.action === "idle" && o.sipGuardByShare !== false;
+       const towardGrip: boolean | number = sipRowNow ? (sipMixed ? blendChain[0]!.weight : true) : cutReachShare();
+       const justCut = !sipRowNow && cutReachJust();
++      { const g = globalThis as unknown as { __probe?: unknown[] }; if (g.__probe) g.__probe.push({ towardGrip, justCut, sipMixed, cutSipEase: !!cutSipEase, carryingCutSip, moneyShare: salMoneyShare, restRightNow }); } // SCRATCH READ B5694 (2)
+       // What is kept of the guard's work on the steps before (see the mix above): never less than that.
+       const leftHand = reachArms[0]!.hand;
+       const carried = glassCarry.lengthSq() >= 1e-8 && !!leftHand;

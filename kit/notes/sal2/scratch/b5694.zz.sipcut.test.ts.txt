@@ -1,0 +1,74 @@
+// B5694 (2), scratch probe (Sal's scene second): the cuts of tests/scene.sal.idle-sipcut row 1 that stay over, step by step, with the drawer's own mix and order.
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, type Before, type Ctx } from "../src/core/world";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { system as tableSystem } from "../src/scenes/table";
+
+const CASES = [
+  { action: "shuffle", variant: 1, steps: Number(process.env.SHUF1 ?? 57), idle: 1, sip: 1, cut: 3 },
+  { action: "shuffle", variant: 1, steps: Number(process.env.SHUF1 ?? 57), idle: 5, sip: 2, cut: 3 },
+  { action: "shuffle", variant: 1, steps: Number(process.env.SHUF1 ?? 57), idle: 6, sip: 0, cut: 1 },
+  { action: "pull in the pot", variant: 2, steps: Number(process.env.POT2 ?? 27), idle: 3, sip: 0, cut: 3 },
+  { action: "deal the draw", variant: 0, steps: Number(process.env.DEAL0 ?? 20), idle: 5, sip: 2, cut: 1 },
+];
+const VARIANTS = ["as it stands", "guard not by share", "no glass", "no money of his"] as const;
+describe.skipIf(!builtOnDisk("rough"))("probe: the cuts that stay over", () => {
+  it("prints", async () => {
+    const man = await joinFromDisk("rough");
+    seatSal(man, config);
+    const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+    const parts = { hand_R: man.root.getObjectByName("hand_R")!, hand_L: man.root.getObjectByName("hand_L")!, "hold R": man.body.holds.R as unknown as THREE.Object3D, "hold L": man.body.holds.L as unknown as THREE.Object3D };
+    const names = Object.keys(parts) as (keyof typeof parts)[];
+    const out: string[] = [];
+    const since = 2000;
+    for (const c of CASES) {
+      for (const vn of VARIANTS) {
+        const world = emptyWorld(config, 2);
+        tableSystem.init(world, ctx);
+        const list = world.things.list as unknown as { id: string }[];
+        if (vn === "no glass") (world.things as unknown as { list: unknown[] }).list = list.filter((t) => t.id !== "glass.Sal");
+        if (vn === "no money of his") (world.things as unknown as { list: unknown[] }).list = list.filter((t) => !/^(stack|chip|roll)\.Sal/.test(t.id));
+        const idleAt = since + c.steps * k;
+        const sipAt = idleAt + c.idle * k;
+        const cutAt = sipAt + c.cut * k;
+        const endedB: Before = { action: c.action, variant: c.variant, since, line: null, lineSince: -1 };
+        const idleB: Before = { action: "idle", variant: 0, since: idleAt, line: null, lineSince: -1 };
+        const sipB: Before = { action: "sip", variant: c.sip, since: sipAt, line: null, lineSince: -1 };
+        out.push(`CASE "${c.action}" variant ${c.variant} (${c.steps} steps), the idle ${c.idle} steps, sip variant ${c.sip} cut on its step ${c.cut}: ${vn}`);
+        const prev: Record<string, THREE.Vector3> = {};
+        const cur = new THREE.Vector3();
+        let most = 0;
+        for (let tick = idleAt - 2 * k; tick <= cutAt + 9 * k; tick += k) {
+          world.tick = tick;
+          const s = world.men.Sal as unknown as Record<string, unknown>;
+          let phase: string;
+          if (tick < idleAt) { phase = `ended ${(tick - since) / k}`; Object.assign(s, { action: c.action, variant: c.variant, actionSince: since, actionUntil: idleAt, cut: false, cutOf: null, before: null, befores: [], homing: null }); }
+          else if (tick < sipAt) { phase = `idle ${(tick - idleAt) / k}`; Object.assign(s, { action: "idle", variant: 0, actionSince: idleAt, actionUntil: idleAt + 4000, cut: false, cutOf: null, before: endedB, befores: [endedB], homing: null }); }
+          else if (tick < cutAt) { phase = `sip ${(tick - sipAt) / k}`; Object.assign(s, { action: "sip", variant: c.sip, actionSince: sipAt, actionUntil: sipAt + 4000, cut: false, cutOf: null, before: idleB, befores: [idleB, endedB], homing: null }); }
+          else { phase = `cut+${(tick - cutAt) / k}`; Object.assign(s, { action: "idle", variant: 0, actionSince: cutAt, actionUntil: cutAt + 4000, cut: true, cutOf: sipB, before: sipB, befores: [sipB, idleB, endedB], homing: { ...sipB, cutAt } }); }
+          const shown = man.drawAt(world, tick, vn === "guard not by share" ? { sipGuardByShare: false } : undefined);
+          const mm: string[] = [];
+          for (const p of names) {
+            parts[p].getWorldPosition(cur);
+            const d = prev[p] ? cur.distanceTo(prev[p]!) * 1000 : NaN;
+            if (tick >= cutAt - k && d > most) most = d;
+            mm.push(`${p} ${Number.isFinite(d) ? d.toFixed(1) : "-"}`);
+            (prev[p] ??= new THREE.Vector3()).copy(cur);
+          }
+          const short = (n: { name: string; step: number }): string => `${n.name.replace("sal.action.", "").replace("sal.", "")}#${Number(n.step.toFixed(2))}`;
+          const mix = shown.mix ? `base ${short(shown.mix.base)} | ${shown.mix.chain.map((x) => `${short(x.pose)}@${x.weight.toFixed(3)}`).join(" > ")}` : "none";
+          if (vn === "as it stands" || tick >= cutAt - k) out.push(`  ${phase.padEnd(9)} ${mm.join(", ").padEnd(64)} now ${short(shown.now)} mix ${mix}${vn === "as it stands" ? ` order ${shown.order.join(",").slice(0, 400)}` : ""}`);
+        }
+        out.push(`  MOST from the sip's last step on: ${most.toFixed(1)} mm`);
+      }
+    }
+    console.log("SIPCUT\n" + out.join("\n"));
+    expect(out.length).toBeGreaterThan(0);
+    man.dispose();
+  }, 600_000);
+});
