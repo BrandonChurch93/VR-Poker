@@ -1,0 +1,25 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_keysplace.test.ts > keysplace
+KEYSPLACE seed 3: keys_staked shown 98720, keys_lost shown 101517; from the stake to that tick, things at rest on the table (not the keys, not cards): the least gap to the disc -64.8 mm, stack.Vince.24 [pot], tick 98931; thing-ticks under 3.0 mm 20472
+  keys_staked shown, tick 98720: the pot's pieces 0 (on a way 0); things on the table read 140; the three nearest the disc at (0.0, -70.0): ranking_card [undefined] 133.5 mm; ashtray [undefined] 180.0 mm; stack.Vince.6 [pile] 186.3 mm; the table's own free place for the keys nearest (0.0, -70.0) with 3 mm: (0.0, -70.0), 0.0 mm off
+  1 ticks after the stake, tick 98721: the pot's pieces 0 (on a way 0); things on the table read 140; the three nearest the disc at (0.0, -70.0): ranking_card [undefined] 133.5 mm; ashtray [undefined] 180.0 mm; stack.Vince.6 [pile] 186.3 mm; the table's own free place for the keys nearest (0.0, -70.0) with 3 mm: (0.0, -70.0), 0.0 mm off
+  43 ticks after the stake, tick 98763: the pot's pieces 0 (on a way 0); things on the table read 140; the three nearest the disc at (0.0, -70.0): ranking_card [undefined] 133.5 mm; ashtray [undefined] 180.0 mm; stack.Vince.6 [pile] 186.3 mm; the table's own free place for the keys nearest (0.0, -70.0) with 3 mm: (0.0, -70.0), 0.0 mm off
+  keys_lost shown, tick 101517: the pot's pieces 15 (on a way 0); things on the table read 140; the three nearest the disc at (0.0, -70.0): stack.Vince.24 [pot] -64.8 mm; stack.You.10 [pot] -56.2 mm; stack.Vince.20 [pot] -48.0 mm; the table's own free place for the keys nearest (0.0, -70.0) with 3 mm: (70.9, -161.8), 116.0 mm off
+  30 ticks after keys_lost, tick 101547: the pot's pieces 0 (on a way 0); things on the table read 130; the three nearest the disc at (0.0, -70.0): stack.You.10 [pile, on a way] -56.2 mm; stack.You.11 [pile, on a way] -44.6 mm; stack.Donnie.3 [pile, on a way] 4.3 mm; the table's own free place for the keys nearest (0.0, -70.0) with 3 mm: (1.7, 3.0), 73.0 mm off
+KEYSPLACE seed 5: keys_staked shown 50121, keys_won shown 53710; from the stake to that tick, things at rest on the table (not the keys, not cards): the least gap to the disc -64.8 mm, stack.Vince.20 [pot], tick 50332; thing-ticks under 3.0 mm 25400
+  keys_staked shown, tick 50121: the pot's pieces 0 (on a way 0); things on the table read 96; the three nearest the disc at (0.0, -70.0): ranking_card [undefined] 133.5 mm; ashtray [undefined] 180.0 mm; stack.Donnie.12 [pile] 185.8 mm; the table's own free place for the keys nearest (0.0, -70.0) with 3 mm: (0.0, -70.0), 0.0 mm off
+  1 ticks after the stake, tick 50122: the pot's pieces 0 (on a way 0); things on the table read 96; the three nearest the disc at (0.0, -70.0): ranking_card [undefined] 133.5 mm; ashtray [undefined] 180.0 mm; stack.Donnie.12 [pile] 185.8 mm; the table's own free place for the keys nearest (0.0, -70.0) with 3 mm: (0.0, -70.0), 0.0 mm off
+  43 ticks after the stake, tick 50164: the pot's pieces 0 (on a way 0); things on the table read 96; the three nearest the disc at (0.0, -70.0): ranking_card [undefined] 133.5 mm; ashtray [undefined] 180.0 mm; stack.Donnie.12 [pile] 185.8 mm; the table's own free place for the keys nearest (0.0, -70.0) with 3 mm: (0.0, -70.0), 0.0 mm off
+  keys_won shown, tick 53710: the pot's pieces 15 (on a way 0); things on the table read 116; the three nearest the disc at (0.0, -70.0): stack.Vince.20 [pot] -64.8 mm; stack.Donnie.10 [pot] -56.2 mm; stack.You.15 [pot] -48.0 mm; the table's own free place for the keys nearest (0.0, -70.0) with 3 mm: (70.9, -161.8), 116.0 mm off
+  30 ticks after keys_won, tick 53740: the pot's pieces 0 (on a way 0); things on the table read 106; the three nearest the disc at (0.0, -70.0): stack.Donnie.10 [pile, on a way] -56.2 mm; stack.You.13 [pile, on a way] -44.6 mm; stack.You.18 [pile, on a way] 4.3 mm; the table's own free place for the keys nearest (0.0, -70.0) with 3 mm: (1.7, 3.0), 73.0 mm off
+
+ ✓ |unit| tests/zz_keysplace.test.ts (1 test) 44565ms
+   ✓ keysplace  44563ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:04:24
+   Duration  46.99s (transform 1.73s, setup 0ms, import 2.22s, tests 44.56s, environment 0ms)
+

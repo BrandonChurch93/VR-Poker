@@ -1,0 +1,63 @@
+// A reading tool of table_builder_twenty's, no bar (the lead's B5503): is the place 70 mm nearer the dealer than
+// the pot's middle free for the keys? The world alone, night.first, seeds ZZ_SEEDS. The keys' disc (radius 45 mm)
+// is set at (0, -70) mm; the gap to a thing is the least distance, seen from above, from that disc to the
+// thing's own footprint (the table's footprintOf), reckoned here point against edges.
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { Thing } from "../src/core/world";
+import { footprintOf } from "../src/scenes/table/landing";
+import { REST_CLEAR_M } from "../src/scenes/table/layout";
+import { freePlaceNear } from "../src/scenes/table/queries";
+import { readTheList } from "../src/sound/testing/listread";
+
+const AT: [number, number] = [0, -0.07], R = 0.045;
+const gapTo = (poly: readonly (readonly [number, number])[]): number => {
+  let least = Infinity, inside = true, sign = 0;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length];
+    const ex = b[0] - a[0], ez = b[1] - a[1], px = AT[0] - a[0], pz = AT[1] - a[1];
+    const cross = ex * pz - ez * px;
+    if (cross !== 0) { if (sign === 0) sign = Math.sign(cross); else if (Math.sign(cross) !== sign) inside = false; }
+    const t = Math.max(0, Math.min(1, (px * ex + pz * ez) / (ex * ex + ez * ez || 1)));
+    least = Math.min(least, Math.hypot(px - ex * t, pz - ez * t));
+  }
+  return (inside ? -least : least) - R;
+};
+const mm = (v: number) => (v * 1000).toFixed(1);
+
+it("keysplace", { timeout: 600_000 }, async () => {
+  await readTheList();
+  for (const seed of String(process.env.ZZ_SEEDS ?? "3,5").split(",").map(Number)) {
+    const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    const out: string[] = [];
+    let staked = -1, ended = -1, endKind = "";
+    let spanLeast = Infinity, spanWho = "", spanTick = -1, spanUnder = 0;
+    const read = (label: string) => {
+      const list = (world.things.list as Thing[]).filter((t) => t && t.kind !== "keys" && t.kind !== "card" && t.where === "table" && t.heldBy === null);
+      const pot = (world.things.list as Thing[]).filter((t) => t && t.data?.spot === "pot" && t.kind !== "keys");
+      const rows = list.map((t) => ({ id: t.id, spot: String(t.data?.spot), path: t.data?.path === true, gap: gapTo(footprintOf(t)) })).sort((a, b) => a.gap - b.gap);
+      const ways = pot.filter((t) => t.data?.path === true).map((t) => `${t.id} to (${mm(Number(t.data.toX))}, ${mm(Number(t.data.toZ))})`);
+      const free = freePlaceNear(world.things, "keys", AT, REST_CLEAR_M);
+      out.push(`  ${label}, tick ${world.tick}: the pot's pieces ${pot.length} (on a way ${ways.length}${ways.length ? ": " + ways.slice(0, 6).join("; ") : ""}); things on the table read ${rows.length}; the three nearest the disc at (0.0, -70.0): ${rows.slice(0, 3).map((r) => `${r.id} [${r.spot}${r.path ? ", on a way" : ""}] ${mm(r.gap)} mm`).join("; ")}; the table's own free place for the keys nearest (0.0, -70.0) with 3 mm: ${free ? `(${mm(free[0])}, ${mm(free[1])}), ${mm(Math.hypot(free[0] - AT[0], free[1] - AT[1]))} mm off` : "none"}`);
+    };
+    for (let i = 0; i < 400000 && !world.game.over; i++) {
+      n.engine.step(1);
+      for (const h of world.game.happenings as { kind: string }[]) {
+        if (h.kind === "keys_staked") { staked = world.tick; read("keys_staked shown"); }
+        if (h.kind === "keys_won" || h.kind === "keys_lost") { ended = world.tick; endKind = h.kind; read(`${h.kind} shown`); }
+      }
+      if (staked >= 0 && ended < 0) {
+        if (world.tick === staked + 1 || world.tick === staked + 43) read(`${world.tick - staked} ticks after the stake`);
+        for (const t of world.things.list as Thing[]) {
+          if (!t || t.kind === "keys" || t.kind === "card" || t.where !== "table" || t.heldBy !== null || t.data?.path === true) continue;
+          const g = gapTo(footprintOf(t));
+          if (g < 0.003) spanUnder++;
+          if (g < spanLeast) { spanLeast = g; spanWho = `${t.id} [${String(t.data?.spot)}]`; spanTick = world.tick; }
+        }
+      }
+      if (ended >= 0 && world.tick === ended + 30) read(`30 ticks after ${endKind}`);
+    }
+    console.log(`KEYSPLACE seed ${seed}: keys_staked shown ${staked}, ${endKind} shown ${ended}; from the stake to that tick, things at rest on the table (not the keys, not cards): the least gap to the disc ${mm(spanLeast)} mm, ${spanWho}, tick ${spanTick}; thing-ticks under 3.0 mm ${spanUnder}\n${out.join("\n")}`);
+  }
+});

@@ -1,0 +1,51 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.keysend.test.ts > the staked keys after the hand (B5466, B5470) > WON, night.first, seed 5, the world alone: (K2) the keys are on a way by the tick after keys_won and at rest no more than 42 ticks after that; (K1) at their home, owner You, the same row as on the tick before keys_staked, to the night's end; (K7) no step over 60 mm and the last not the largest
+KEYSEND WON seed 5, THE STAKE: on a way from 50122, at rest 50164 (42 ticks); lying as staked at (0.0, 744.0, 0.0), 70.00 mm from the point 70 mm nearer the dealer than the pot's middle; the least gap to a pot piece at rest while staked 0.00 mm
+KEYSEND WON seed 5: keys_staked shown 50121, keys_won shown 53710; on a way from 53711; at rest 53753; steps 42, the largest 20.62 mm, the last 0.25 mm; at the night's last tick 97740: (-390.0, 744.0, 200.0), owner You, spot null; before the stake (-390.0, 744.0, 200.0), owner You, spot null
+
+stdout | tests/table.keysend.test.ts > the staked keys after the hand (B5466, B5470) > WON with the keys in the player's hand, night.first, seed 5: (K9) taken up from the middle 100 ticks after the stake and held, on keys_won they are sent nowhere and are his
+KEYSEND WON HELD seed 5: keys_staked shown 50121, taken up true on 50221 to (0.0, 894.0, 250.0); keys_won shown 53710; on tick 53772: where hand, held by right, path false, owner You, at (0.0, 894.0, 250.0)
+
+stdout | tests/table.keysend.test.ts > the staked keys after the hand (B5466, B5470) > LOST, night.first, seed 3, a giver for the dealer made from the puppet's own marks and right hand: (K4) the keys are off the middle no later than the grab mark's tick of his "take the keys" and at rest no later than its last tick; (K3) on the dealer's side of his line, at his money, in no hand, the dealer's, to the night's end; (B5466) as drawn they stand till the touch, ride the hold on every tick from the touch to the let go, and no riding step is longer than the hold's own; (K7) no step over 60 mm after the let go and the last not the largest
+KEYSEND LOST seed 3, THE STAKE: keys_staked shown 98720, at rest 98763; lying as staked at (0.0, 744.0, 0.0), 70.00 mm from the point 70 mm nearer the dealer than the pot's middle; the least gap to a pot piece at rest while staked 0.00 mm
+KEYSEND LOST seed 3: keys_lost shown 101517; the dealer's "take the keys" 101520 to 101592, the grab mark 101549, the let-go mark 101578; the world's place first off the middle 101549, at rest 101586; drawn first off the middle 101552; ticks from the touch to the let go 30, drawn riding 30; riding steps longer than the hold's own 0, the largest riding step 240.56 mm; the hold 96.9 mm from the keys at the touch (his scene's; the table's most is 30 mm); after the let go 10 steps, the largest 44.82 mm, the last 2.36 mm; at the night's last tick 102170: (-153.6, 744.0, -363.0), where table, held by null, owner Sal, 111.0 mm from the dealer's money's place, 394.1 mm from the middle
+
+ ❯ |unit| tests/table.keysend.test.ts (3 tests | 2 failed) 54884ms
+     × WON, night.first, seed 5, the world alone: (K2) the keys are on a way by the tick after keys_won and at rest no more than 42 ticks after that; (K1) at their home, owner You, the same row as on the tick before keys_staked, to the night's end; (K7) no step over 60 mm and the last not the largest 22407ms
+     ✓ WON with the keys in the player's hand, night.first, seed 5: (K9) taken up from the middle 100 ticks after the stake and held, on keys_won they are sent nowhere and are his  10634ms
+     × LOST, night.first, seed 3, a giver for the dealer made from the puppet's own marks and right hand: (K4) the keys are off the middle no later than the grab mark's tick of his "take the keys" and at rest no later than its last tick; (K3) on the dealer's side of his line, at his money, in no hand, the dealer's, to the night's end; (B5466) as drawn they stand till the touch, ride the hold on every tick from the touch to the let go, and no riding step is longer than the hold's own; (K7) no step over 60 mm after the let go and the last not the largest 21841ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.keysend.test.ts > the staked keys after the hand (B5466, B5470) > WON, night.first, seed 5, the world alone: (K2) the keys are on a way by the tick after keys_won and at rest no more than 42 ticks after that; (K1) at their home, owner You, the same row as on the tick before keys_staked, to the night's end; (K7) no step over 60 mm and the last not the largest
+AssertionError: (B5503) lying as staked, the keys are 70 mm nearer the dealer than the pot's middle: expected 0.07 to be less than or equal to 0.001
+ ❯ tests/table.keysend.test.ts:123:109
+    121|     expect(staked, "the keys were staked").toBeGreaterThan(0);
+    122|     expect(won, "keys_won was shown").toBeGreaterThan(staked);
+    123|     expect(stakeOff, "(B5503) lying as staked, the keys are 70 mm near…
+       |                                                                                                             ^
+    124|     expect(onWay, "(K2) on a way no later than the tick after keys_won…
+    125|     expect(onWay, "(K2) on a way no later than the tick after keys_won…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/table.keysend.test.ts > the staked keys after the hand (B5466, B5470) > LOST, night.first, seed 3, a giver for the dealer made from the puppet's own marks and right hand: (K4) the keys are off the middle no later than the grab mark's tick of his "take the keys" and at rest no later than its last tick; (K3) on the dealer's side of his line, at his money, in no hand, the dealer's, to the night's end; (B5466) as drawn they stand till the touch, ride the hold on every tick from the touch to the let go, and no riding step is longer than the hold's own; (K7) no step over 60 mm after the let go and the last not the largest
+AssertionError: (B5503) lying as staked, the keys are 70 mm nearer the dealer than the pot's middle: expected 0.07 to be less than or equal to 0.001
+ ❯ tests/table.keysend.test.ts:241:109
+    239|     );
+    240|     expect(lost, "keys_lost was shown").toBeGreaterThan(0);
+    241|     expect(stakeOff, "(B5503) lying as staked, the keys are 70 mm near…
+       |                                                                                                             ^
+    242|     expect(grab, "the dealer did \"take the keys\" and it has a grab m…
+    243|     expect(letGo, "and a let-go mark").toBeGreaterThan(grab);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  00:07:04
+   Duration  57.27s (transform 1.72s, setup 0ms, import 2.20s, tests 54.88s, environment 0ms)
+
