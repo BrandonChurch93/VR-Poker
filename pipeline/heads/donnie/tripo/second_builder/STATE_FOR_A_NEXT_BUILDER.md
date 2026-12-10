@@ -299,3 +299,29 @@ State at 12:29 PM MT, Dec 9:
   line (runs since 6:34 PM; chain 8's 15 stills exit 0 by 6:51
   PM), 0981bb far eye again, 0981c the rough's eye stills and the
   nose step, 0982 chain 7 lids.
+- 6:59 PM, Dec 9. The base line s1 ended 6:56 PM (chain 8 exit
+  0, its points step 4 of 5 as on n1; chain 9 exit 0): 362 rows,
+  192 red (189 read, 3 unread). n1's far eye readers ran again,
+  exit 0 on both drawers: 362 rows, 197 red (189 read, 8 unread).
+  n1 against s1 by name (04aa0672a, proof
+  trial_n1_rows_against_the_base_line_standing_pair_over_fs1.json):
+  189 red by value on both, 165 pass on both, 3 unread on both, 5
+  pass on s1 and unread on n1 (the film json's row, the lids'
+  two, the nose corner's two); no row passes on one and is red by
+  value on the other; the "20 red-read that pass on standing"
+  stand on s1 too, so they are the copy's and the fit's, not
+  n1's. Words differ in 5: the normals' row and the chin's four
+  (a value on s1, the record on n1).
+  Leaves (e5e2fb3c3, proof
+  trial_n1_readings_leaves_against_the_base_line_...json): 8 of
+  961 files hold value leaves that differ: the film laugh's box
+  on gl and ss (18 dark px from the head's lining to the skin),
+  corner pit at the hold fitted (one dark px from the mouth's
+  piece 4 to piece 5 on each drawer), corner pit at the carried
+  hold (one px's lum 22.1 to 23.0), the normals (27.62 to 27.7),
+  and three that differ in words or keys naming a file.
+  Mailed 6:58 PM, with a mend right after (its clock line was
+  not read anew; the clock read 6:59 PM after it).
+- Lesson: a proof written while another new proof lies
+  uncommitted says 1 file differing: commit each proof before the
+  next is written.
