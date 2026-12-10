@@ -144,18 +144,19 @@ try {
       };
 
       const p3378 = proj(3378), p6479 = proj(6479), p3401 = proj(3401), p6481 = proj(6481);
+      const p6478 = proj(6478), p6480 = proj(6480), p6482 = proj(6482), p6419 = proj(6419);
       const d1_px = Math.hypot(p3378.x - p6479.x, p3378.y - p6479.y);
       const d2_px = Math.hypot(p3401.x - p6481.x, p3401.y - p6481.y);
       const d1_mm = Math.hypot(p3378.wpos[0]-p6479.wpos[0], p3378.wpos[1]-p6479.wpos[1], p3378.wpos[2]-p6479.wpos[2]) * 1000;
       const d2_mm = Math.hypot(p3401.wpos[0]-p6481.wpos[0], p3401.wpos[1]-p6481.wpos[1], p3401.wpos[2]-p6481.wpos[2]) * 1000;
 
-      // Exact ray-triangle visibility test across the bounding box of the open seam quad (3378, 3401, 6481, 6479)
-      const xs = [p3378.x, p3401.x, p6481.x, p6479.x];
-      const ys = [p3378.y, p3401.y, p6481.y, p6479.y];
-      const x0 = Math.max(0, Math.floor(Math.min(...xs)) - 1);
-      const x1 = Math.min(w - 1, Math.ceil(Math.max(...xs)) + 1);
-      const y0 = Math.max(0, Math.floor(Math.min(...ys)) - 1);
-      const y1 = Math.min(h - 1, Math.ceil(Math.max(...ys)) + 1);
+      // Exact ray-triangle visibility test across the bounding box of the open seam quad AND the 4 hanging _PART=5 tris
+      const xs = [p3378.x, p3401.x, p6481.x, p6479.x, p6478.x, p6480.x, p6482.x];
+      const ys = [p3378.y, p3401.y, p6481.y, p6479.y, p6478.y, p6480.y, p6482.y];
+      const x0 = Math.max(0, Math.floor(Math.min(...xs)) - 2);
+      const x1 = Math.min(w - 1, Math.ceil(Math.max(...xs)) + 2);
+      const y0 = Math.max(0, Math.floor(Math.min(...ys)) - 2);
+      const y1 = Math.min(h - 1, Math.ceil(Math.max(...ys)) + 2);
 
       const rayTri = (ox, oy, oz, dx, dy, dz, a, b, c) => {
         const e1x = b[0]-a[0], e1y = b[1]-a[1], e1z = b[2]-a[2];
@@ -171,34 +172,42 @@ try {
         const vv = (dx*qx + dy*qy + dz*qz) * inv;
         if (vv < -1e-6 || u + vv > 1 + 1e-6) return null;
         const t = (e2x*qx + e2y*qy + e2z*qz) * inv;
-        return t > 1e-5 ? t : null;
+        return t > 1e-5 ? { t, front: det > 0 } : null;
       };
 
       const seamTris = [
         [p3378.wpos, p3401.wpos, p6481.wpos],
         [p3378.wpos, p6481.wpos, p6479.wpos],
       ];
-      // Collect head triangles near the seam box for exact front-occlusion test
+      const hangTris = [
+        [p6482.wpos, p6481.wpos, p6419.wpos],
+        [p6481.wpos, p6480.wpos, p6419.wpos],
+        [p6480.wpos, p6479.wpos, p6419.wpos],
+        [p6479.wpos, p6478.wpos, p6419.wpos],
+      ];
+      // Collect head triangles near the seam box for exact front-occlusion test (excluding the 4 hang tris themselves)
       const idxAttr = geom.getIndex();
       const nearTris = [];
-      const sMinX = Math.min(p3378.wpos[0], p3401.wpos[0], p6479.wpos[0], p6481.wpos[0]) - 0.015;
-      const sMaxX = Math.max(p3378.wpos[0], p3401.wpos[0], p6479.wpos[0], p6481.wpos[0]) + 0.015;
-      const sMinY = Math.min(p3378.wpos[1], p3401.wpos[1], p6479.wpos[1], p6481.wpos[1]) - 0.015;
-      const sMaxY = Math.max(p3378.wpos[1], p3401.wpos[1], p6479.wpos[1], p6481.wpos[1]) + 0.015;
-      const sMinZ = Math.min(p3378.wpos[2], p3401.wpos[2], p6479.wpos[2], p6481.wpos[2]) - 0.015;
-      const sMaxZ = Math.max(p3378.wpos[2], p3401.wpos[2], p6479.wpos[2], p6481.wpos[2]) + 0.025;
+      const sMinX = Math.min(p3378.wpos[0], p3401.wpos[0], p6479.wpos[0], p6481.wpos[0]) - 0.025;
+      const sMaxX = Math.max(p3378.wpos[0], p3401.wpos[0], p6479.wpos[0], p6481.wpos[0]) + 0.025;
+      const sMinY = Math.min(p3378.wpos[1], p3401.wpos[1], p6479.wpos[1], p6481.wpos[1]) - 0.025;
+      const sMaxY = Math.max(p3378.wpos[1], p3401.wpos[1], p6479.wpos[1], p6481.wpos[1]) + 0.025;
+      const sMinZ = Math.min(p3378.wpos[2], p3401.wpos[2], p6479.wpos[2], p6481.wpos[2]) - 0.025;
+      const sMaxZ = Math.max(p3378.wpos[2], p3401.wpos[2], p6479.wpos[2], p6481.wpos[2]) + 0.035;
       for (let t = 0; t < idxAttr.count; t += 3) {
         const i0 = idxAttr.getX(t), i1 = idxAttr.getX(t + 1), i2 = idxAttr.getX(t + 2);
+        const isHang = (i0 === 6479 || i1 === 6479 || i2 === 6479 || i0 === 6481 || i1 === 6481 || i2 === 6481);
         const ax0 = worldPos[i0*3], ay0 = worldPos[i0*3+1], az0 = worldPos[i0*3+2];
         const ax1 = worldPos[i1*3], ay1 = worldPos[i1*3+1], az1 = worldPos[i1*3+2];
         const ax2 = worldPos[i2*3], ay2 = worldPos[i2*3+1], az2 = worldPos[i2*3+2];
         if (Math.max(ax0,ax1,ax2) < sMinX || Math.min(ax0,ax1,ax2) > sMaxX) continue;
         if (Math.max(ay0,ay1,ay2) < sMinY || Math.min(ay0,ay1,ay2) > sMaxY) continue;
         if (Math.max(az0,az1,az2) < sMinZ || Math.min(az0,az1,az2) > sMaxZ) continue;
-        nearTris.push([[ax0,ay0,az0], [ax1,ay1,az1], [ax2,ay2,az2]]);
+        nearTris.push({ v: [[ax0,ay0,az0], [ax1,ay1,az1], [ax2,ay2,az2]], isHang });
       }
 
       let totalSeamPx = 0, visibleSeamPx = 0, occludedSeamPx = 0;
+      let totalHangFrontPx = 0, visibleHangFrontPx = 0, visibleHangAnyPx = 0;
       for (let py = y0; py <= y1; py++) {
         for (let px = x0; px <= x1; px++) {
           const ndcX = ((px + 0.5) / w) * 2 - 1;
@@ -211,19 +220,37 @@ try {
           let dz = rcx * ax[2] + rcy * ay[2] + rcz * az[2];
           const dl = Math.hypot(dx, dy, dz);
           dx /= dl; dy /= dl; dz /= dl;
+
+          let minOtherT = 1e9;
+          for (const nt of nearTris) {
+            if (nt.isHang) continue;
+            const h = rayTri(cam[0], cam[1], cam[2], dx, dy, dz, nt.v[0], nt.v[1], nt.v[2]);
+            if (h !== null && h.front && h.t < minOtherT) minOtherT = h.t;
+          }
+
           let tSeam = null;
           for (const st of seamTris) {
-            const th = rayTri(cam[0], cam[1], cam[2], dx, dy, dz, st[0], st[1], st[2]);
-            if (th !== null && (tSeam === null || th < tSeam)) tSeam = th;
+            const h = rayTri(cam[0], cam[1], cam[2], dx, dy, dz, st[0], st[1], st[2]);
+            if (h !== null && (tSeam === null || h.t < tSeam)) tSeam = h.t;
           }
-          if (tSeam === null) continue;
-          totalSeamPx++;
-          let occ = false;
-          for (const nt of nearTris) {
-            const th = rayTri(cam[0], cam[1], cam[2], dx, dy, dz, nt[0], nt[1], nt[2]);
-            if (th !== null && th < tSeam - 1e-4) { occ = true; break; }
+          if (tSeam !== null) {
+            totalSeamPx++;
+            if (tSeam < minOtherT - 1e-4) visibleSeamPx++; else occludedSeamPx++;
           }
-          if (occ) occludedSeamPx++; else visibleSeamPx++;
+
+          let tHangF = null, tHangA = null;
+          for (const ht of hangTris) {
+            const h = rayTri(cam[0], cam[1], cam[2], dx, dy, dz, ht[0], ht[1], ht[2]);
+            if (h !== null) {
+              if (tHangA === null || h.t < tHangA) tHangA = h.t;
+              if (h.front && (tHangF === null || h.t < tHangF)) tHangF = h.t;
+            }
+          }
+          if (tHangF !== null) {
+            totalHangFrontPx++;
+            if (tHangF < minOtherT - 1e-4) visibleHangFrontPx++;
+          }
+          if (tHangA !== null && tHangA < minOtherT - 1e-4) visibleHangAnyPx++;
         }
       }
       return {
@@ -231,6 +258,7 @@ try {
         d1_mm: +d1_mm.toFixed(4), d2_mm: +d2_mm.toFixed(4),
         d1_px: +d1_px.toFixed(3), d2_px: +d2_px.toFixed(3),
         totalSeamPx, visibleSeamPx, occludedSeamPx,
+        totalHangFrontPx, visibleHangFrontPx, visibleHangAnyPx,
         bbox: [x0, y0, x1, y1],
       };
     }, { s, peak, seatEye: SEAT_EYE, w: W, h: H });
