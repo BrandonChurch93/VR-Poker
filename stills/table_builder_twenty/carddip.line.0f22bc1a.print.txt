@@ -1,0 +1,72 @@
+DIP seed 3: last tick 102170; flights of cards in no hand 7803; flights with a point of the card in a money's body more than 0.5 mm under its top 568; ticks so 1888; flights with a point within 0.5 mm of a money's top 146, ticks so 194
+DIP seed 3: flights by the card's owner: card's owner null 3170; card's owner Donnie 999; card's owner You 176; card's owner Vince 902; card's owner Sal 2556
+DIP seed 3: card's owner You, money's owner You, the card's where/on a way [air/true]: flights 8, deepest 53.85 mm, deeper than 1 mm 8, deeper than 5 mm 8
+DIP seed 3: card's owner Vince, money's owner Sal, the card's where/on a way [air/true]: flights 75, deepest 12.61 mm, deeper than 1 mm 70, deeper than 5 mm 25
+DIP seed 3: card's owner Donnie, money's owner Donnie, the card's where/on a way [man/false]: flights 199, deepest 5.94 mm, deeper than 1 mm 199, deeper than 5 mm 22
+DIP seed 3: card's owner Vince, money's owner Vince, the card's where/on a way [man/false]: flights 50, deepest 48.63 mm, deeper than 1 mm 50, deeper than 5 mm 22
+DIP seed 3: card's owner null, money's owner You, the card's where/on a way [air/true]: flights 7, deepest 53.85 mm, deeper than 1 mm 7, deeper than 5 mm 7
+DIP seed 3: card's owner null, money's owner null, the card's where/on a way [air/true]: flights 33, deepest 5.85 mm, deeper than 1 mm 33, deeper than 5 mm 32
+DIP seed 3: card's owner Donnie, money's owner Donnie, the card's where/on a way [air/false]: flights 74, deepest 5.99 mm, deeper than 1 mm 74, deeper than 5 mm 20
+DIP seed 3: card's owner null, money's owner Sal, the card's where/on a way [air/true]: flights 64, deepest 53.73 mm, deeper than 1 mm 62, deeper than 5 mm 57
+DIP seed 3: card's owner null, money's owner Donnie, the card's where/on a way [table/true air/true]: flights 9, deepest 5.49 mm, deeper than 1 mm 9, deeper than 5 mm 6
+DIP seed 3: card's owner Donnie, money's owner Donnie, the card's where/on a way [table/false]: flights 5, deepest 5.85 mm, deeper than 1 mm 5, deeper than 5 mm 5
+DIP seed 3: card's owner Donnie, money's owner Donnie, the card's where/on a way [table/false air/false]: flights 17, deepest 5.85 mm, deeper than 1 mm 17, deeper than 5 mm 17
+DIP seed 3: card's owner null, money's owner Donnie, the card's where/on a way [table/true]: flights 1, deepest 5.54 mm, deeper than 1 mm 1, deeper than 5 mm 1
+DIP seed 3: card's owner null, money's owner Donnie, the card's where/on a way [air/true]: flights 2, deepest 1.77 mm, deeper than 1 mm 1, deeper than 5 mm 0
+DIP seed 3: card's owner Donnie, money's owner Donnie, the card's where/on a way [air/false table/false]: flights 2, deepest 5.85 mm, deeper than 1 mm 2, deeper than 5 mm 2
+DIP seed 3: card's owner Vince, money's owner Vince, the card's where/on a way [air/false]: flights 19, deepest 5.79 mm, deeper than 1 mm 19, deeper than 5 mm 7
+DIP seed 3: card's owner null, money's owner Vince, the card's where/on a way [table/true]: flights 3, deepest 4.56 mm, deeper than 1 mm 3, deeper than 5 mm 0
+DIP seed 3: card.50 (owner You) ticks 4295 to 4332, 5 ticks in a body [air/true], deepest 53.85 mm under the top of roll.You.0 (owner You) on tick 4315
+DIP seed 3: card.50 (owner null) ticks 5190 to 5257, 19 ticks in a body [air/true], deepest 53.85 mm under the top of roll.You.0 (owner You) on tick 5193
+DIP seed 3: card.13 (owner You) ticks 8611 to 8648, 4 ticks in a body [air/true], deepest 53.85 mm under the top of roll.You.0 (owner You) on tick 8631
+DIP seed 3: card.13 (owner null) ticks 9296 to 9363, 19 ticks in a body [air/true], deepest 53.85 mm under the top of roll.You.0 (owner You) on tick 9299
+DIP seed 3: card.36 (owner You) ticks 12991 to 13028, 5 ticks in a body [air/true], deepest 53.85 mm under the top of roll.You.0 (owner You) on tick 13011
+DIP seed 5: last tick 97740; flights of cards in no hand 7686; flights with a point of the card in a money's body more than 0.5 mm under its top 611; ticks so 2241; flights with a point within 0.5 mm of a money's top 155, ticks so 191
+DIP seed 5: flights by the card's owner: card's owner null 3210; card's owner Donnie 1049; card's owner You 192; card's owner Vince 867; card's owner Sal 2368
+DIP seed 5: card's owner You, money's owner You, the card's where/on a way [air/true]: flights 5, deepest 53.85 mm, deeper than 1 mm 5, deeper than 5 mm 5
+DIP seed 5: card's owner Vince, money's owner Sal, the card's where/on a way [air/true]: flights 78, deepest 11.38 mm, deeper than 1 mm 74, deeper than 5 mm 33
+DIP seed 5: card's owner Donnie, money's owner Donnie, the card's where/on a way [man/false]: flights 233, deepest 6.03 mm, deeper than 1 mm 232, deeper than 5 mm 13
+DIP seed 5: card's owner Vince, money's owner Vince, the card's where/on a way [man/false]: flights 54, deepest 48.63 mm, deeper than 1 mm 54, deeper than 5 mm 33
+DIP seed 5: card's owner Donnie, money's owner Donnie, the card's where/on a way [air/false]: flights 100, deepest 5.93 mm, deeper than 1 mm 98, deeper than 5 mm 32
+DIP seed 5: card's owner null, money's owner You, the card's where/on a way [air/true]: flights 5, deepest 53.85 mm, deeper than 1 mm 5, deeper than 5 mm 5
+DIP seed 5: card's owner null, money's owner null, the card's where/on a way [air/true]: flights 44, deepest 5.85 mm, deeper than 1 mm 44, deeper than 5 mm 44
+DIP seed 5: card's owner null, money's owner Donnie, the card's where/on a way [table/true air/true]: flights 10, deepest 5.49 mm, deeper than 1 mm 10, deeper than 5 mm 6
+DIP seed 5: card's owner null, money's owner Sal, the card's where/on a way [air/true]: flights 48, deepest 53.72 mm, deeper than 1 mm 48, deeper than 5 mm 41
+DIP seed 5: card's owner Donnie, money's owner Donnie, the card's where/on a way [table/false air/false]: flights 9, deepest 5.93 mm, deeper than 1 mm 9, deeper than 5 mm 9
+DIP seed 5: card's owner Donnie, money's owner Donnie, the card's where/on a way [table/false]: flights 3, deepest 5.85 mm, deeper than 1 mm 3, deeper than 5 mm 3
+DIP seed 5: card's owner null, money's owner Donnie, the card's where/on a way [table/true]: flights 1, deepest 5.54 mm, deeper than 1 mm 1, deeper than 5 mm 1
+DIP seed 5: card's owner null, money's owner Vince, the card's where/on a way [table/true]: flights 4, deepest 5.40 mm, deeper than 1 mm 4, deeper than 5 mm 1
+DIP seed 5: card's owner Vince, money's owner Vince, the card's where/on a way [air/false]: flights 9, deepest 5.79 mm, deeper than 1 mm 9, deeper than 5 mm 4
+DIP seed 5: card's owner Vince, money's owner Vince, the card's where/on a way [table/false air/false]: flights 5, deepest 5.85 mm, deeper than 1 mm 5, deeper than 5 mm 5
+DIP seed 5: card's owner null, money's owner Vince, the card's where/on a way [table/true air/true]: flights 1, deepest 5.29 mm, deeper than 1 mm 1, deeper than 5 mm 1
+DIP seed 5: card's owner Vince, money's owner Vince, the card's where/on a way [table/false]: flights 1, deepest 5.85 mm, deeper than 1 mm 1, deeper than 5 mm 1
+DIP seed 5: card's owner Vince, money's owner Vince, the card's where/on a way [air/false table/false]: flights 1, deepest 5.85 mm, deeper than 1 mm 1, deeper than 5 mm 1
+DIP seed 5: card.32 (owner You) ticks 4163 to 4200, 4 ticks in a body [air/true], deepest 53.85 mm under the top of roll.You.0 (owner You) on tick 4183
+DIP seed 5: card.32 (owner null) ticks 6505 to 6571, 16 ticks in a body [air/true], deepest 53.85 mm under the top of roll.You.0 (owner You) on tick 6508
+DIP seed 5: card.41 (owner You) ticks 6536 to 6576, 6 ticks in a body [air/true], deepest 53.85 mm under the top of roll.You.0 (owner You) on tick 6559
+DIP seed 5: card.41 (owner null) ticks 10268 to 10344, 8 ticks in a body [air/true], deepest 53.85 mm under the top of roll.You.0 (owner You) on tick 10271
+DIP seed 5: card.34 (owner You) ticks 11079 to 11116, 5 ticks in a body [air/true], deepest 53.85 mm under the top of roll.You.0 (owner You) on tick 11099
+DIP seed 8: last tick 110170; flights of cards in no hand 8107; flights with a point of the card in a money's body more than 0.5 mm under its top 570; ticks so 2554; flights with a point within 0.5 mm of a money's top 104, ticks so 133
+DIP seed 8: flights by the card's owner: card's owner null 3266; card's owner Donnie 1066; card's owner You 193; card's owner Vince 904; card's owner Sal 2678
+DIP seed 8: card's owner You, money's owner You, the card's where/on a way [air/true]: flights 5, deepest 53.85 mm, deeper than 1 mm 5, deeper than 5 mm 5
+DIP seed 8: card's owner Vince, money's owner Sal, the card's where/on a way [air/true]: flights 79, deepest 9.29 mm, deeper than 1 mm 78, deeper than 5 mm 34
+DIP seed 8: card's owner Donnie, money's owner Donnie, the card's where/on a way [man/false]: flights 150, deepest 5.94 mm, deeper than 1 mm 150, deeper than 5 mm 11
+DIP seed 8: card's owner Vince, money's owner Vince, the card's where/on a way [man/false]: flights 89, deepest 48.63 mm, deeper than 1 mm 88, deeper than 5 mm 39
+DIP seed 8: card's owner Donnie, money's owner Donnie, the card's where/on a way [air/false]: flights 72, deepest 5.84 mm, deeper than 1 mm 68, deeper than 5 mm 11
+DIP seed 8: card's owner null, money's owner You, the card's where/on a way [air/true]: flights 4, deepest 53.85 mm, deeper than 1 mm 4, deeper than 5 mm 4
+DIP seed 8: card's owner null, money's owner null, the card's where/on a way [air/true]: flights 64, deepest 5.85 mm, deeper than 1 mm 64, deeper than 5 mm 62
+DIP seed 8: card's owner null, money's owner Sal, the card's where/on a way [air/true]: flights 58, deepest 53.42 mm, deeper than 1 mm 58, deeper than 5 mm 53
+DIP seed 8: card's owner Vince, money's owner Vince, the card's where/on a way [air/false]: flights 23, deepest 5.91 mm, deeper than 1 mm 22, deeper than 5 mm 5
+DIP seed 8: card's owner null, money's owner Donnie, the card's where/on a way [table/true]: flights 5, deepest 5.54 mm, deeper than 1 mm 5, deeper than 5 mm 4
+DIP seed 8: card's owner null, money's owner Vince, the card's where/on a way [table/true]: flights 5, deepest 5.40 mm, deeper than 1 mm 5, deeper than 5 mm 2
+DIP seed 8: card's owner null, money's owner Vince, the card's where/on a way [air/true]: flights 1, deepest 0.78 mm, deeper than 1 mm 0, deeper than 5 mm 0
+DIP seed 8: card's owner Donnie, money's owner Donnie, the card's where/on a way [table/false air/false]: flights 7, deepest 5.85 mm, deeper than 1 mm 7, deeper than 5 mm 7
+DIP seed 8: card's owner null, money's owner Donnie, the card's where/on a way [table/true air/true]: flights 6, deepest 5.90 mm, deeper than 1 mm 6, deeper than 5 mm 6
+DIP seed 8: card's owner Donnie, money's owner Donnie, the card's where/on a way [air/false table/false]: flights 1, deepest 5.85 mm, deeper than 1 mm 1, deeper than 5 mm 1
+DIP seed 8: card's owner Donnie, money's owner Donnie, the card's where/on a way [table/false]: flights 1, deepest 5.85 mm, deeper than 1 mm 1, deeper than 5 mm 1
+DIP seed 8: card.15 (owner You) ticks 4631 to 4668, 5 ticks in a body [air/true], deepest 53.85 mm under the top of roll.You.0 (owner You) on tick 4651
+DIP seed 8: card.15 (owner null) ticks 7931 to 7997, 16 ticks in a body [air/true], deepest 53.85 mm under the top of roll.You.0 (owner You) on tick 7934
+DIP seed 8: card.41 (owner You) ticks 7962 to 8002, 6 ticks in a body [air/true], deepest 53.85 mm under the top of roll.You.0 (owner You) on tick 7985
+DIP seed 8: card.41 (owner null) ticks 11528 to 11604, 8 ticks in a body [air/true], deepest 53.85 mm under the top of roll.You.0 (owner You) on tick 11531
+DIP seed 8: card.13 (owner You) ticks 12655 to 12692, 5 ticks in a body [air/true], deepest 53.85 mm under the top of roll.You.0 (owner You) on tick 12675
+   Duration  85.94s (transform 1.63s, setup 0ms, import 2.09s, tests 83.68s, environment 0ms)
