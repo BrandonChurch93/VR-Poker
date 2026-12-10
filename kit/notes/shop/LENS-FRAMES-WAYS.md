@@ -1927,3 +1927,53 @@ read); the same frame on film.
 **Not taken.** No row is written on this night: B5850 (4) names tick 2224, which is over with the quad left out,
 and this night does not reach that. A reach split over several rows is a looser reading and is not mine to take.
 Both are the lead's to rule.
+
+## 35. Line 6, a read: seed 166's row with one, two and three files running at one time (3:55 PM MT)
+
+**What this is.** A read on the local merge fcab55c7 (9a228d22 with the joiner's 3d532969, on no pushed branch),
+checked out detached, 3:38 to 3:54 PM MT, one run at a time, the free disk printed before each (6,105 MB each
+time). The lead's B5980 took this default. No file changed; no row, bar, pin or limit touched; nothing named.
+The same four files as section 11's table: tests/shop.nightover-press.test.ts with shop.takeoff-night,
+shop.takeoff-table and shop.economy-stress.
+
+Command: `npx vitest run --project unit <the four files> --reporter=json --outputFile=<file>`, as the config
+runs them (A1, A2), with `--maxWorkers=1` added (S1, S2) and with `--maxWorkers=2` added (W2). Every run: exit
+0, 46 passed of 46. Logs /tmp/fg/lv/l6/ (log.txt, A1, S1, A2, S2, W2 .json and .out). How many files ran at one
+time is read from the files' own start and end times in the json.
+
+| run | files at one time while seed 166's row ran | seed 166, ms | seed 1, ms | refusal, ms | the run |
+|---|---|---|---|---|---|
+| A1 | three (that file, takeoff-table, economy-stress, all from 0.0 to 0.3 s) | 24,534 | 20,832 | 19,994 | 116 s |
+| A2 | three, the same | 24,779 | 20,940 | 20,583 | 119 s |
+| W2 | two (that file begun 75.4 s in, beside economy-stress to 86.2 s, then takeoff-night from 86.9 s) | 21,545 | 19,776 | 19,731 | 140 s |
+| S1 | one (that file third, 160.7 to 221.2 s) | 21,460 | 19,619 | 19,398 | 272 s |
+| S2 | one (that file third, 161.1 to 223.6 s) | 21,792 | 20,066 | 20,561 | 275 s |
+
+All MEASURED. Alone, in section 11: 21,155 to 23,146.
+
+**What is read.**
+- With one file or two at one time seed 166's row reads as it does alone: 21,460 to 21,792, three reads.
+- With three at one time it reads 24,534 and 24,779: 2,742 to 3,319 ms longer than the three reads above, on the
+  same commit, the same four files, the same hour. That is 5,221 to 5,466 ms under the limit.
+- The step falls between two files and three on this machine of 4 cores (`nproc`). So this much of the row's
+  length beside other files is laid to three files running at one time. STATED from the five runs; two reads of
+  three at one time, one read of two.
+- The other two long rows take less of it: seed 1 is 766 to 1,321 ms longer with three at one time; the refusal,
+  which plays seed 166's night again, reads 19,398 to 20,583 over all five runs with no step read. All three rows
+  of the file ran with three files at one time in A1 and A2 (takeoff-table ended at 79.8 to 80.8 s,
+  economy-stress at 92.1 to 94.1 s, that file at 65.4 to 66.4 s). Why the file's first row takes most of it:
+  UNKNOWN. Not read.
+
+**What it does not tell.**
+- The red of the group's run 2 in section 11 (31,285) is not reached here, nor is anything near it: the longest
+  read here is 24,779. What made that run 6.5 s longer than three files at one time make it here: UNKNOWN.
+- Section 11's two reads with the same four files stood at 26,432 and 26,855, on another commit and at another
+  hour; here 24,534 and 24,779. Why 1.7 to 2.3 s apart: UNKNOWN, not read.
+- Whether more than three files ever run at one time in the group: not read here (section 11 read no more than
+  three).
+- No headset is in this; no bar in ms is drawn from this machine.
+
+**Not taken.** No mend is offered. The row stands as it is and its limit is not touched. How many files the unit
+project runs at one time comes from vite.config.ts and the runner's own default (the unit project sets no count
+of its own there, STATED from the file), which is not the shop's file; it is named here and asked of no one. Seed 166's row stays carried: its length beside two other files is laid to the count of files at one
+time by this read; the one red read of 31,285 stays cause UNKNOWN.
