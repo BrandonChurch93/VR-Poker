@@ -54,6 +54,9 @@ const bodyFile = (man: string): string => join(repo, "public", "assets", "men", 
 type Man = "Vince" | "Donnie";
 /** The seeds of `hand.whole` on which the man folds (MEASURED Dec 9, 2026 by the engine alone, the list read, on seeds 1 to 40: Vince on 14 of them, seed 2 the first; Donnie on seed 17 alone). */
 const CASES: readonly (readonly [number, Man])[] = [[2, "Vince"], [17, "Donnie"]];
+/** THE FOURTH TRIAL'S ROW (the lead's B5827 (4), Dec 10, 2026; bars kit/notes/men_fold_hand_bars4.txt, N1), said before the build and not tuned toward: the take is read on to the 32nd tick from the first drawn step of his fold's cards (the whole steps T1 to T1+28 lie inside it), and no step of that wrist there is over 55.0 mm. 50.0 mm is no bar. */
+const LONG_TICKS = 32;
+const LONG_STEP_MOST_M = 0.055;
 
 /** The three built men and the table of the rough tier, built into one root as the page builds them (as tests/table.loosesteps.test.ts). */
 const sceneOf = async () => {
@@ -125,6 +128,8 @@ interface Read {
     foldSide: "L" | "R";
     window: readonly [number, number];
     foldSteps: number[];
+    /** The fourth trial's read (kit/notes/men_fold_hand_bars4.txt, N1): that wrist's steps onto the 32 ticks from the first drawn step of his fold's cards. */
+    longSteps: number[];
     anteId: string;
     anteSide: "L" | "R";
     anteRelease: number;
@@ -228,7 +233,7 @@ const readOf = async (seed: number, man: Man): Promise<Read> => {
         }
       }
       before = now;
-      if (foldCards.size > 0 && foldDone.size === foldCards.size && world.tick >= Math.min(...r.folds.map((f) => f.tick)) + 4) break;
+      if (foldCards.size > 0 && foldDone.size === foldCards.size && world.tick >= Math.min(...r.folds.map((f) => f.tick)) + LONG_TICKS - 1) break;
     }
     // Row (b)'s read: the fold's window, the ante's last 5 ticks before its release, the ante's ride.
     const ante = anteKey === null ? undefined : r.bets.find((b) => b.what.startsWith("ante") && anteKey!.startsWith(`${b.id} `));
@@ -245,6 +250,7 @@ const readOf = async (seed: number, man: Man): Promise<Read> => {
         foldSide: firstCard.side,
         window: [firstStep, firstStep + 4],
         foldSteps: stepsOf(firstCard.side, firstStep, firstStep + 4),
+        longSteps: stepsOf(firstCard.side, firstStep, firstStep + LONG_TICKS - 1),
         anteId: ante.id,
         anteSide: ante.side,
         anteRelease: ante.tick,
@@ -289,6 +295,14 @@ describe("the fold's card and the hand it leaves (the lead's B4925 (5), B5023): 
       const bar = Math.max(...r!.bets.map((b) => b.nearM));
       const over = r!.folds.filter((f) => f.nearM > bar);
       expect(over.map(line), `the bar, the most of his bets' own releases on this seed: ${mm(bar)} mm; the cards over it`).toEqual([]);
+    });
+    it(`${man}, hand.whole seed ${seed}: on the ${LONG_TICKS} ticks from the first drawn step of his fold's cards no step of his nearer wrist is over ${(LONG_STEP_MOST_M * 1000).toFixed(1)} mm (the fourth trial's N1)`, () => {
+      const h = reads.get(`${seed} ${man}`)?.hand;
+      expect(h, "the first row made the read").toBeTruthy();
+      const over = h!.longSteps.filter((x) => x > LONG_STEP_MOST_M);
+      console.log(`MEASURED rough, hand.whole seed ${seed}, ${man}: his ${h!.foldSide} wrist's steps over 1 mm onto ticks ${h!.window[0]} to ${h!.window[0] + LONG_TICKS - 1}: ${steps(h!.longSteps.filter((x) => x > 0.001))} mm; over ${(LONG_STEP_MOST_M * 1000).toFixed(1)} mm: ${over.length}`);
+      expect(h!.longSteps.every((x) => Number.isFinite(x)), "every tick of the 32 was drawn").toBe(true);
+      expect(over.map(mm), `his ${h!.foldSide} wrist's steps over ${(LONG_STEP_MOST_M * 1000).toFixed(1)} mm, mm`).toEqual([]);
     });
     it(`${man}, hand.whole seed ${seed}: RED BY NAME (B5023): over the first 5 drawn ticks of his fold's cards his nearer wrist travels at least half of what his ante's wrist travelled over the last 5 ticks before its release, and no step of it is over the largest of that ante's ride`, () => {
       const h = reads.get(`${seed} ${man}`)?.hand;
