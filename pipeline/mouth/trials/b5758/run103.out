@@ -1,0 +1,86 @@
+(U8) before: the carried film VT102f 20dd89b6; the rough VT95r 27ea6640; the carried rough ad91a0d7; agent/mouth-inside-carried on origin now: af0b0545
+2:51:36 AM before the build: root 817 MB, /dev/shm 2682 MB, load 1.40, memory 5489 MB
+move103.py: the base /dev/shm/mi/vt95/ctl/vince-head.rough.glb: sha256 ad91a0d7e99d875f7379938c4981c598e092433d44a2c48cfe1772d5a2ce6e7e, 3142148 B; POSITION 32-bit floats, 3 a row, at byte 1348620; 6240 rows; the amounts [1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 2.0] mm; the rows' part numbers [4] (gums 4)
+   row 6092: [+35.352, -122.260, +19.312] -> [+35.490, -121.752, +20.163] mm; the step 1.0000 mm along [+0.138, +0.508, +0.850]
+   row 6096: [+38.258, -121.840, -14.890] -> [+38.517, -121.338, -14.065] mm; the step 1.0000 mm along [+0.259, +0.502, +0.825]
+   row 6097: [+19.711, -122.260, -14.894] -> [+19.585, -121.714, -14.065] mm; the step 1.0000 mm along [-0.126, +0.545, +0.829]
+   row 6100: [+37.815, -121.840, -24.257] -> [+38.191, -121.215, -23.573] mm; the step 1.0000 mm along [+0.376, +0.625, +0.684]
+   row 6101: [+19.386, -122.260, -21.770] -> [+19.139, -121.535, -21.127] mm; the step 1.0000 mm along [-0.247, +0.725, +0.643]
+   row 6052: [-39.815, -121.840, -24.257] -> [-39.986, -120.515, -22.769] mm; the step 2.0000 mm along [-0.085, +0.663, +0.744]
+   row 6053: [-21.386, -122.260, -21.770] -> [-20.254, -120.991, -20.717] mm; the step 2.0000 mm along [+0.566, +0.634, +0.527]
+   row 6056: [-40.258, -121.840, -14.890] -> [-40.538, -120.760, -13.230] mm; the step 2.0000 mm along [-0.140, +0.540, +0.830]
+   row 6057: [-21.711, -122.260, -14.894] -> [-21.311, -121.201, -13.244] mm; the step 2.0000 mm along [+0.200, +0.529, +0.825]
+   row 6061: [-21.330, -122.679, +11.367] -> [-21.026, -121.599, +13.023] mm; the step 2.0000 mm along [+0.152, +0.540, +0.828]
+the out file /dev/shm/mi/vt103/VT103r/vince-head.rough.glb: sha256 f1129ab99b1dbf192997ea8b0c68914ff30d89f1f111a07d23c3efc4aaf71f61, 3142148 B
+(U2) the same length: yes; bytes that differ 89 (120 at most), all POSITION bytes of the 10 rows: yes; outside the bytes named 0: MET
+2:51:36 AM before (U1): root 817 MB, /dev/shm 2679 MB, load 1.40, memory 5491 MB
+read103.py lay: THE TRIAL: rough VT103r f1129ab9; the base the carried rough ad91a0d7
+   (U1) the widest speech, close: px with a cell of the lower teeth 3189 in 1 groups; the row 3189 px; px apart from the row 0
+   (U1) the laugh's peak, close: px with a cell of the lower teeth 1763 in 2 groups; the row 1738 px; px apart from the row 25 at x 662..670, y 451..455
+read103.py lay: (U1) the rule (P6) on rough by the lay: 0 px at the widest speech (0 asked; 151 on the base), 25 px at the laugh's peak (25 or fewer asked; 25 on the base; above 0 it stays NOT MET by name): MET
+2:51:37 AM before (U6): root 817 MB, /dev/shm 2679 MB, load 1.36, memory 5495 MB
+read103.py bar4 /dev/shm/mi/vt103/bar4.out: THE TRIAL: rough VT103r f1129ab9; the base the carried rough ad91a0d7
+   ==== THE WIDEST SPEECH; rough, VT103r: sha256 f1129ab9, 6240 rows, 10302 triangles
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+   ==== THE LAUGH'S PEAK; rough, VT103r: sha256 f1129ab9, 6240 rows, 10302 triangles
+   THROUGH: 7.2 px in area on 16 px of the still (5 px half or more), in 1 lumps; by part: lining 7.2
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.20 px in area on 3 px (0 half or more; the greatest share 8 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+read103.py bar4: (U6) bar 4 on the built file: lines read 6 of 6; the eight counts (the widest speech's four, then the laugh's four) [0, 0, 0, 0, 16, 0, 3, 0] against the base's of gate_r6.out [0, 0, 0, 0, 16, 0, 3, 0] (none greater asked): MET
+the base tree: HEAD b581e6db7d37679ff6d6a1959c96f95dabb93501; status: ?? pipeline/mouth/proofb29.mjs 
+2:51:41 AM before (U7) the four files, tr: root 817 MB, /dev/shm 2679 MB, load 1.42, memory 5467 MB
+heads in place: film 20dd89b6, rough f1129ab9
+own.tr: exit 1, 178 s
+2:54:39 AM before (U7) the 47 rows, tr: root 817 MB, /dev/shm 2680 MB, load 1.02, memory 5493 MB
+rows.tr: exit 1, 48 s
+heads put back; status: ?? pipeline/mouth/proofb29.mjs 
+(U7) the CONTROL (film VT102f, the carried rough): the 47 rows: rows 47, passed 36, failed 11 (forecast 36 passed, 11 failed); the mouth's own four files: rows 10, passed 8, failed 2 (forecast 8 passed, 2 failed); files that report 4 of 4
+   faces.b3670-vince-opening.test.ts: the control ('passed', 1)
+   mouth.bake.test.ts: the control ('passed', 1)
+   pipeline.mouth.bytes.test.ts: the control ('failed', 4)
+   world.vince.mouth-switch.test.ts: the control ('passed', 4)
+(U7) the TRIAL (film VT102f, rough VT103r): the 47 rows: rows 47, passed 36, failed 11; rows that pass in the control and not with the trial 0; that fail in the control and pass with the trial 0; names not matched 0
+   faces.b3670-vince-opening.test.ts: the control ('passed', 1); the trial ('passed', 1)
+   mouth.bake.test.ts: the control ('passed', 1); the trial ('passed', 1)
+   pipeline.mouth.bytes.test.ts: the control ('failed', 4); the trial ('failed', 4)
+   world.vince.mouth-switch.test.ts: the control ('passed', 4); the trial ('passed', 4)
+(U7) the mouth's own four files: the trial rows 10, passed 8, failed 2; rows that pass in the control and not with the trial 0; that fail in the control and pass with the trial 0; names not matched 0; files that report 4 of 4
+(U7): MET
+2:55:27 AM before the draw v103B_r13 wide 13.3: root 817 MB, /dev/shm 2678 MB, load 1.10, memory 5493 MB
+v103B_r13 rough wide: 21 s; /dev/shm/mi/lit/v103B_r13/vince_rough_cam_aaWidest.png 
+v103B_r13 aaWidest: 927136 B, sha256 994cf736e5effcc9
+read103.py u3 wide 13.3: THE TRIAL: rough VT103r f1129ab9; the base the carried rough ad91a0d7
+   the base's still /dev/shm/mi/lit/k3_c13/vince_rough_cam_aaWidest.png: sha256 51b69176b96f20e8; the trial's /dev/shm/mi/lit/v103B_r13/vince_rough_cam_aaWidest.png: sha256 994cf736e5effcc9
+   gums triangles that hold one of the 10 rows: 32; their box on this still x 542..762, y 530..618; cells of them nearest by the trial's lay 20660 (1291.2 px in area) on 1415 px; px within 3 px of such a cell 2447
+   px of the 1280 x 720 still that differ at all 1320; by over 2 of 255 in any byte 910 (x 569..740, y 537..571; greatest 86); of those within 3 px of such a cell 910 (x 569..740, y 537..571; greatest 86); ELSEWHERE 0
+read103.py u3: (U3) wide, 13.3 degrees: px that differ by over 2 elsewhere 0 (0 asked); inside 910: MET
+read103.py r1: THE TRIAL: rough VT103r f1129ab9; the base the carried rough ad91a0d7
+   the base's own lay (the carried rough, the widest speech, close): patches 2, of [93, 58] px, at x 722..737, y 544..552; x 572..581, y 543..554
+-- (R1)'s rule on THE BASE: the carried rough ad91a0d7, its own still k3_c13: the lower teeth's px with a cell 3340 in 3 groups; the main row 3189 px; patches 2
+patch 1: 93 px at x 722..737, y 544..552; core 77 px, mean colour [146, 117, 98]; ring 186 px, mean colour [178, 90, 72]
+   (a) the core's middle luminance 121.7 against the ring's 10th..90th 71.6..170.1 (least..greatest 49.7..175.6): inside
+   (b) the core's middle red over green 1.211 against the ring's 10th..90th 1.395..2.629 (least..greatest 1.317..3.528): OUTSIDE
+   (c) the core's px outside the ring's least..greatest in either number: 69 of 77 (0.896; 0.1 at most): OUTSIDE
+patch 2: 58 px at x 572..581, y 543..554; core 43 px, mean colour [157, 118, 99]; ring 168 px, mean colour [177, 96, 77]
+   (a) the core's middle luminance 127.9 against the ring's 10th..90th 52.3..159.8 (least..greatest 33.6..173.8): inside
+   (b) the core's middle red over green 1.203 against the ring's 10th..90th 1.390..2.942 (least..greatest 1.285..3.667): OUTSIDE
+   (c) the core's px outside the ring's least..greatest in either number: 28 of 43 (0.651; 0.1 at most): OUTSIDE
+   (R1) on THE BASE: the carried rough ad91a0d7, its own still k3_c13: NOT MET
+-- (R1)'s rule on THE TRIAL: rough VT103r f1129ab9, its draw v103B_r13 (sha256 994cf736e5effcc9), the SAME px, cores and rings: the lower teeth's px with a cell 3340 in 3 groups; the main row 3189 px; patches 2
+patch 1: 93 px at x 722..737, y 544..552; core 77 px, mean colour [167, 66, 48]; ring 186 px, mean colour [183, 92, 74]
+   (a) the core's middle luminance 83.2 against the ring's 10th..90th 79.3..170.1 (least..greatest 65.4..175.6): inside
+   (b) the core's middle red over green 2.609 against the ring's 10th..90th 1.395..2.598 (least..greatest 1.317..2.690): OUTSIDE
+   (c) the core's px outside the ring's least..greatest in either number: 0 of 77 (0.000; 0.1 at most): inside
+patch 2: 58 px at x 572..581, y 543..554; core 43 px, mean colour [169, 65, 48]; ring 168 px, mean colour [194, 101, 81]
+   (a) the core's middle luminance 82.0 against the ring's 10th..90th 77.8..159.8 (least..greatest 76.8..173.8): inside
+   (b) the core's middle red over green 2.631 against the ring's 10th..90th 1.390..2.627 (least..greatest 1.285..2.644): OUTSIDE
+   (c) the core's px outside the ring's least..greatest in either number: 10 of 43 (0.233; 0.1 at most): OUTSIDE
+   (R1) on THE TRIAL: rough VT103r f1129ab9, its draw v103B_r13 (sha256 994cf736e5effcc9), the SAME px, cores and rings: NOT MET
+read103.py r1: (U4) (R1) on the base's own two patches: the base's still NOT MET (forecast NOT MET), the trial's draw NOT MET (MET asked): NOT MET
+STOPPED: read103.py r1 : a bar NOT MET (or the tool stopped); the chain ends here
+the scratch clone is at d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b; status: ?? pipeline/mouth/proofb29.mjs 
+(U8) after: the carried film VT102f 20dd89b6; the rough VT95r 27ea6640; the carried rough ad91a0d7; agent/mouth-inside-carried on origin now: af0b0545
+2:55:51 AM the end (notmet-r1): root 817 MB, /dev/shm 2678 MB
+exit 8
