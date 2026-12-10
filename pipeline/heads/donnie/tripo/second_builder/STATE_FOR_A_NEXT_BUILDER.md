@@ -811,3 +811,6 @@ State at 12:29 PM MT, Dec 9:
   1 and 3; bar 5 not read; not mended, not built again, laid nowhere. Stills /dev/shm/rr3/b3 (scratch). Next queue number 1029.
 - 2:55 AM MT, Dec 10: job 1029: with no light casting a shadow the px outside the brows' box are 0 (from 223): the collar's px of
   b3 are a cast shadow. A read; no build. Next queue number 1030.
+- 2:57 AM MT, Dec 10: job 1030: after b3 one place over 3 mm stays at the outer end of each brow (133 and 61 cells of 0.5 mm) and
+  the film has 0 seen points in their boxes; b3's triangles stand before his surface by over 3 mm in 14 and 6 cells. A read.
+  Next queue number 1031.

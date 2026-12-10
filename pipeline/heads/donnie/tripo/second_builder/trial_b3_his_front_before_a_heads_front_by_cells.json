@@ -1,0 +1,175 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/his_front_before_a_heads_front_by_cells.py",
+ "says": "B5763: where his front stands before the front of the standing raw film ecafd11e and of b3 0517acc0, in the brows' boxes",
+ "checkout": {
+  "commit": "af5d39b4534b2b88846401297146f2d6e4a05238",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "rule": "gap of a cell = his frontmost z minus the head file's frontmost z (mm); a cell is 0.5 mm by 0.5 mm",
+ "heads": [
+  {
+   "name": "standing",
+   "file": {
+    "path": "/dev/shm/t/w7.film.glb",
+    "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+   },
+   "parts": {
+    "browHisLeft": {
+     "cellsBothCover": 5104,
+     "gapOver1mm": 1307,
+     "gapOver3mm": 533,
+     "gapUnderMinus1mm": 48,
+     "gapUnderMinus3mm": 0,
+     "placesOver3mm": 2,
+     "largest": [
+      {
+       "cells": 529,
+       "areaMm2": 132.25,
+       "boxMm": [
+        37.5,
+        24.0,
+        68.0,
+        34.0
+       ],
+       "meanGapMm": 4.22,
+       "greatestGapMm": 6.02,
+       "headsSeenPointsInTheBox": 27,
+       "meanSpacingOfThemMm": 3.36
+      },
+      {
+       "cells": 4,
+       "areaMm2": 1.0,
+       "boxMm": [
+        24.0,
+        33.5,
+        26.0,
+        34.0
+       ],
+       "meanGapMm": 3.25,
+       "greatestGapMm": 3.31,
+       "headsSeenPointsInTheBox": 0,
+       "meanSpacingOfThemMm": null
+      }
+     ],
+     "headsSeenPointsInTheBrowsBox": 167
+    },
+    "browHisRight": {
+     "cellsBothCover": 5104,
+     "gapOver1mm": 962,
+     "gapOver3mm": 190,
+     "gapUnderMinus1mm": 28,
+     "gapUnderMinus3mm": 0,
+     "placesOver3mm": 6,
+     "largest": [
+      {
+       "cells": 108,
+       "areaMm2": 27.0,
+       "boxMm": [
+        -70.0,
+        25.5,
+        -60.5,
+        29.5
+       ],
+       "meanGapMm": 3.43,
+       "greatestGapMm": 3.93,
+       "headsSeenPointsInTheBox": 3,
+       "meanSpacingOfThemMm": 3.56
+      },
+      {
+       "cells": 73,
+       "areaMm2": 18.25,
+       "boxMm": [
+        -27.0,
+        29.5,
+        -19.5,
+        34.0
+       ],
+       "meanGapMm": 3.46,
+       "greatestGapMm": 3.89,
+       "headsSeenPointsInTheBox": 3,
+       "meanSpacingOfThemMm": 3.35
+      },
+      {
+       "cells": 4,
+       "areaMm2": 1.0,
+       "boxMm": [
+        -29.5,
+        33.0,
+        -28.0,
+        34.0
+       ],
+       "meanGapMm": 3.06,
+       "greatestGapMm": 3.16,
+       "headsSeenPointsInTheBox": 0,
+       "meanSpacingOfThemMm": null
+      }
+     ],
+     "headsSeenPointsInTheBrowsBox": 158
+    }
+   }
+  },
+  {
+   "name": "b3",
+   "file": {
+    "path": "/dev/shm/t/b3.film.glb",
+    "sha256": "0517acc0a554005c12346e75e69d8472c9a9f0fdb475597afd15150064bdf086"
+   },
+   "parts": {
+    "browHisLeft": {
+     "cellsBothCover": 5104,
+     "gapOver1mm": 659,
+     "gapOver3mm": 133,
+     "gapUnderMinus1mm": 192,
+     "gapUnderMinus3mm": 14,
+     "placesOver3mm": 1,
+     "largest": [
+      {
+       "cells": 133,
+       "areaMm2": 33.25,
+       "boxMm": [
+        55.0,
+        29.0,
+        63.5,
+        34.0
+       ],
+       "meanGapMm": 3.93,
+       "greatestGapMm": 5.21,
+       "headsSeenPointsInTheBox": 0,
+       "meanSpacingOfThemMm": null
+      }
+     ],
+     "headsSeenPointsInTheBrowsBox": 157
+    },
+    "browHisRight": {
+     "cellsBothCover": 5104,
+     "gapOver1mm": 561,
+     "gapOver3mm": 61,
+     "gapUnderMinus1mm": 134,
+     "gapUnderMinus3mm": 6,
+     "placesOver3mm": 1,
+     "largest": [
+      {
+       "cells": 61,
+       "areaMm2": 15.25,
+       "boxMm": [
+        -70.0,
+        26.0,
+        -63.0,
+        29.0
+       ],
+       "meanGapMm": 3.33,
+       "greatestGapMm": 3.93,
+       "headsSeenPointsInTheBox": 0,
+       "meanSpacingOfThemMm": null
+      }
+     ],
+     "headsSeenPointsInTheBrowsBox": 152
+    }
+   }
+  }
+ ]
+}

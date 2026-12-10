@@ -2076,3 +2076,27 @@ lights changed): px over 8 outside the brows' box 0 (from 223); inside 714 (as w
 STATED: so the collar's px are a cast shadow: the moved brow points change what the head throws on the collar at his left. The
 shadow is the lights' (look.json names a 512 px shadow map on each man's top light for the film; not mine, not touched).
 UNKNOWN: which light's shadow it is (not read apart).
+
+### b3: why bar 1 stays red (2:57 AM MT, Dec 10; a read, no build)
+
+MEASURED (job 1030; `his_front_before_a_heads_front_by_cells.py`, af5d39b45; proof
+`trial_b3_his_front_before_a_heads_front_by_cells.json`, 0 files differing): cells of 0.5 mm, seen from the front, where his
+frontmost surface stands before ours, in each brow's box of 5,104 cells:
+
+| | over 1 mm | over 3 mm | ours before his by over 1 mm | by over 3 mm |
+|---|---|---|---|---|
+| standing, his left | 1,307 | 533 | 48 | 0 |
+| b3, his left | 659 | 133 | 192 | 14 |
+| standing, his right | 962 | 190 | 28 | 0 |
+| b3, his right | 561 | 61 | 134 | 6 |
+
+The places over 3 mm that stay in b3: his left ONE place of 133 cells (33.25 mm2 by my sum), box x 55.0 to 63.5, y 29.0 to 34.0,
+mean 3.93, greatest 5.21 mm; his right ONE place of 61 cells (15.25 mm2 by my sum), box x -70.0 to -63.0, y 26.0 to 29.0, mean
+3.33, greatest 3.93 mm. The film's seen points of the draw head inside those two boxes: 0 and 0.
+On the standing film the largest place (his left, 529 cells, box x 37.5 to 68.0, y 24.0 to 34.0) holds 27 seen points, one to
+3.36 mm; the film's brow boxes hold 167 and 158 seen points.
+STATED: at the outer end of each brow the film has no point under what stays of his surface, so a move of points along z alone
+cannot carry the film's triangles there; and where b3 did carry them, the triangles now stand before his surface by over 3 mm in
+14 and 6 cells (0 before). b3 as worded is ended red; nothing is mended. A next trial there would need points added or moved in
+x and y; that is a new trial with bars of its own, and is not worded here without the lead's word.
+Room under the bars, MEASURED before: 956 points (29,044 of 30,000), 90,224 B (9,909,776 of 10,000,000) by my sum.
