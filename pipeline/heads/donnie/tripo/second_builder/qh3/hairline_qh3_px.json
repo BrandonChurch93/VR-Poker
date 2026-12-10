@@ -1,0 +1,600 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_forecast_qh3_px_that_came_and_went_and_px_beside_the_3_mm_line.py",
+ "says": "the rough hairline: a read of the forecast QH3: px that came and went, px beside the 3 mm line; a count in memory, no head file written",
+ "checkout": {
+  "commit": "2d882401706c7b9edf0f4b22f1a169421b6d1025",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "passesRun": 6,
+ "cellsOverStandingAtTheEnd": [],
+ "forecastRuleQH3": {
+  "hisSeenPointsToOurTriangles": {
+   "hisSeenPoints": 92432,
+   "medianMm": 0.5,
+   "p95Mm": 1.44,
+   "greatestMm": 2.7,
+   "over1mm": 15208,
+   "over2mm": 786,
+   "over3mm": 0
+  },
+  "movesAndTriangles": {
+   "pointsMoved": 36,
+   "placesMoved": 33,
+   "outsideTheBox": 0,
+   "greatestMoveMm": 1.489,
+   "movesOver1p5Mm": 0,
+   "trianglesWithAMovedCorner": 154,
+   "statesRead": 13,
+   "placesSplit": 0,
+   "turnedOver": 0,
+   "newlyAgainstTheirPointsNormals": 0,
+   "ofArea0": 0,
+   "ofArea0Standing": 0
+  },
+  "moves": {
+   "pointsMovedByRuleQH": 36,
+   "pointsMoved": 36,
+   "meanMoveMm": 0.769,
+   "meanMoveByRuleQHMm": 1.056,
+   "pointsWhoseMoveIsUnderATenthOfRuleQHs": 0
+  },
+  "fromTheSeatPxInTheHairlineBox": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "before": {
+     "pxHisCovers": 28645,
+     "hisNearerOver1mm": 8811,
+     "hisNearerOver3mm": 1187,
+     "oursNearerOver1mm": 2106,
+     "oursNearerOver3mm": 554
+    },
+    "afterRuleQH3": {
+     "pxHisCovers": 28645,
+     "hisNearerOver1mm": 8786,
+     "hisNearerOver3mm": 1095,
+     "oursNearerOver1mm": 2111,
+     "oursNearerOver3mm": 529
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "before": {
+     "pxHisCovers": 66517,
+     "hisNearerOver1mm": 19805,
+     "hisNearerOver3mm": 3366,
+     "oursNearerOver1mm": 6500,
+     "oursNearerOver3mm": 2209
+    },
+    "afterRuleQH3": {
+     "pxHisCovers": 66517,
+     "hisNearerOver1mm": 20328,
+     "hisNearerOver3mm": 3192,
+     "oursNearerOver1mm": 6817,
+     "oursNearerOver3mm": 2129
+    }
+   },
+   "o2S.film.open.png.record.json at 26.3 MIRRORED": {
+    "before": {
+     "pxHisCovers": 28684,
+     "hisNearerOver1mm": 8248,
+     "hisNearerOver3mm": 1281,
+     "oursNearerOver1mm": 1949,
+     "oursNearerOver3mm": 482
+    },
+    "afterRuleQH3": {
+     "pxHisCovers": 28684,
+     "hisNearerOver1mm": 8333,
+     "hisNearerOver3mm": 1199,
+     "oursNearerOver1mm": 1966,
+     "oursNearerOver3mm": 482
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3 MIRRORED": {
+    "before": {
+     "pxHisCovers": 66478,
+     "hisNearerOver1mm": 19445,
+     "hisNearerOver3mm": 3488,
+     "oursNearerOver1mm": 5857,
+     "oursNearerOver3mm": 1921
+    },
+    "afterRuleQH3": {
+     "pxHisCovers": 66478,
+     "hisNearerOver1mm": 20192,
+     "hisNearerOver3mm": 3365,
+     "oursNearerOver1mm": 6135,
+     "oursNearerOver3mm": 1894
+    }
+   }
+  }
+ },
+ "theRead": {
+  "o2S.film.open.png.record.json at 26.3": {
+   "oursNearerOver3mm": {
+    "standing": 554,
+    "forecast": 529,
+    "pxInBoth": 527,
+    "pxThatCame": 2,
+    "pxThatWent": 27,
+    "pxThatCameWithAMovedCornerInFront": 2,
+    "boxOfThePxThatCame": {
+     "columns": [
+      690,
+      812
+     ],
+     "rows": [
+      246,
+      284
+     ]
+    },
+    "boxOfThePxThatWent": {
+     "columns": [
+      764,
+      936
+     ],
+     "rows": [
+      216,
+      270
+     ]
+    },
+    "besideThe3mmLine": [
+     {
+      "widthMm": 0.01,
+      "standingInside": 0,
+      "standingOutside": 2,
+      "forecastInside": 1,
+      "forecastOutside": 2
+     },
+     {
+      "widthMm": 0.05,
+      "standingInside": 5,
+      "standingOutside": 9,
+      "forecastInside": 7,
+      "forecastOutside": 6
+     },
+     {
+      "widthMm": 0.1,
+      "standingInside": 14,
+      "standingOutside": 23,
+      "forecastInside": 11,
+      "forecastOutside": 17
+     },
+     {
+      "widthMm": 0.25,
+      "standingInside": 39,
+      "standingOutside": 48,
+      "forecastInside": 35,
+      "forecastOutside": 41
+     }
+    ]
+   },
+   "hisNearerOver3mm": {
+    "standing": 1187,
+    "forecast": 1095,
+    "pxInBoth": 1056,
+    "pxThatCame": 39,
+    "pxThatWent": 131,
+    "pxThatCameWithAMovedCornerInFront": 38,
+    "boxOfThePxThatCame": {
+     "columns": [
+      688,
+      814
+     ],
+     "rows": [
+      188,
+      281
+     ]
+    },
+    "boxOfThePxThatWent": {
+     "columns": [
+      691,
+      940
+     ],
+     "rows": [
+      184,
+      289
+     ]
+    },
+    "besideThe3mmLine": [
+     {
+      "widthMm": 0.01,
+      "standingInside": 7,
+      "standingOutside": 4,
+      "forecastInside": 10,
+      "forecastOutside": 6
+     },
+     {
+      "widthMm": 0.05,
+      "standingInside": 34,
+      "standingOutside": 37,
+      "forecastInside": 35,
+      "forecastOutside": 35
+     },
+     {
+      "widthMm": 0.1,
+      "standingInside": 75,
+      "standingOutside": 96,
+      "forecastInside": 71,
+      "forecastOutside": 84
+     },
+     {
+      "widthMm": 0.25,
+      "standingInside": 207,
+      "standingOutside": 261,
+      "forecastInside": 170,
+      "forecastOutside": 261
+     }
+    ]
+   }
+  },
+  "o2S.film.open.13.png.record.json at 13.3": {
+   "oursNearerOver3mm": {
+    "standing": 2209,
+    "forecast": 2129,
+    "pxInBoth": 2112,
+    "pxThatCame": 17,
+    "pxThatWent": 97,
+    "pxThatCameWithAMovedCornerInFront": 17,
+    "boxOfThePxThatCame": {
+     "columns": [
+      579,
+      1082
+     ],
+     "rows": [
+      70,
+      129
+     ]
+    },
+    "boxOfThePxThatWent": {
+     "columns": [
+      578,
+      1074
+     ],
+     "rows": [
+      37,
+      110
+     ]
+    },
+    "besideThe3mmLine": [
+     {
+      "widthMm": 0.01,
+      "standingInside": 5,
+      "standingOutside": 8,
+      "forecastInside": 7,
+      "forecastOutside": 6
+     },
+     {
+      "widthMm": 0.05,
+      "standingInside": 20,
+      "standingOutside": 24,
+      "forecastInside": 33,
+      "forecastOutside": 29
+     },
+     {
+      "widthMm": 0.1,
+      "standingInside": 53,
+      "standingOutside": 54,
+      "forecastInside": 64,
+      "forecastOutside": 60
+     },
+     {
+      "widthMm": 0.25,
+      "standingInside": 128,
+      "standingOutside": 138,
+      "forecastInside": 121,
+      "forecastOutside": 131
+     }
+    ]
+   },
+   "hisNearerOver3mm": {
+    "standing": 3366,
+    "forecast": 3192,
+    "pxInBoth": 3082,
+    "pxThatCame": 110,
+    "pxThatWent": 284,
+    "pxThatCameWithAMovedCornerInFront": 105,
+    "boxOfThePxThatCame": {
+     "columns": [
+      577,
+      1063
+     ],
+     "rows": [
+      10,
+      111
+     ]
+    },
+    "boxOfThePxThatWent": {
+     "columns": [
+      581,
+      1081
+     ],
+     "rows": [
+      8,
+      129
+     ]
+    },
+    "besideThe3mmLine": [
+     {
+      "widthMm": 0.01,
+      "standingInside": 26,
+      "standingOutside": 18,
+      "forecastInside": 20,
+      "forecastOutside": 25
+     },
+     {
+      "widthMm": 0.05,
+      "standingInside": 93,
+      "standingOutside": 91,
+      "forecastInside": 89,
+      "forecastOutside": 108
+     },
+     {
+      "widthMm": 0.1,
+      "standingInside": 189,
+      "standingOutside": 191,
+      "forecastInside": 183,
+      "forecastOutside": 225
+     },
+     {
+      "widthMm": 0.25,
+      "standingInside": 443,
+      "standingOutside": 592,
+      "forecastInside": 439,
+      "forecastOutside": 650
+     }
+    ]
+   }
+  },
+  "o2S.film.open.png.record.json at 26.3 MIRRORED": {
+   "oursNearerOver3mm": {
+    "standing": 482,
+    "forecast": 482,
+    "pxInBoth": 470,
+    "pxThatCame": 12,
+    "pxThatWent": 12,
+    "pxThatCameWithAMovedCornerInFront": 12,
+    "boxOfThePxThatCame": {
+     "columns": [
+      733,
+      829
+     ],
+     "rows": [
+      199,
+      273
+     ]
+    },
+    "boxOfThePxThatWent": {
+     "columns": [
+      812,
+      826
+     ],
+     "rows": [
+      242,
+      258
+     ]
+    },
+    "besideThe3mmLine": [
+     {
+      "widthMm": 0.01,
+      "standingInside": 0,
+      "standingOutside": 6,
+      "forecastInside": 0,
+      "forecastOutside": 7
+     },
+     {
+      "widthMm": 0.05,
+      "standingInside": 10,
+      "standingOutside": 16,
+      "forecastInside": 7,
+      "forecastOutside": 17
+     },
+     {
+      "widthMm": 0.1,
+      "standingInside": 25,
+      "standingOutside": 27,
+      "forecastInside": 24,
+      "forecastOutside": 27
+     },
+     {
+      "widthMm": 0.25,
+      "standingInside": 47,
+      "standingOutside": 64,
+      "forecastInside": 45,
+      "forecastOutside": 58
+     }
+    ]
+   },
+   "hisNearerOver3mm": {
+    "standing": 1281,
+    "forecast": 1199,
+    "pxInBoth": 1134,
+    "pxThatCame": 65,
+    "pxThatWent": 147,
+    "pxThatCameWithAMovedCornerInFront": 65,
+    "boxOfThePxThatCame": {
+     "columns": [
+      741,
+      946
+     ],
+     "rows": [
+      188,
+      270
+     ]
+    },
+    "boxOfThePxThatWent": {
+     "columns": [
+      693,
+      947
+     ],
+     "rows": [
+      181,
+      287
+     ]
+    },
+    "besideThe3mmLine": [
+     {
+      "widthMm": 0.01,
+      "standingInside": 13,
+      "standingOutside": 5,
+      "forecastInside": 9,
+      "forecastOutside": 6
+     },
+     {
+      "widthMm": 0.05,
+      "standingInside": 46,
+      "standingOutside": 44,
+      "forecastInside": 30,
+      "forecastOutside": 27
+     },
+     {
+      "widthMm": 0.1,
+      "standingInside": 81,
+      "standingOutside": 82,
+      "forecastInside": 59,
+      "forecastOutside": 51
+     },
+     {
+      "widthMm": 0.25,
+      "standingInside": 187,
+      "standingOutside": 243,
+      "forecastInside": 140,
+      "forecastOutside": 182
+     }
+    ]
+   }
+  },
+  "o2S.film.open.13.png.record.json at 13.3 MIRRORED": {
+   "oursNearerOver3mm": {
+    "standing": 1921,
+    "forecast": 1894,
+    "pxInBoth": 1873,
+    "pxThatCame": 21,
+    "pxThatWent": 48,
+    "pxThatCameWithAMovedCornerInFront": 21,
+    "boxOfThePxThatCame": {
+     "columns": [
+      667,
+      1088
+     ],
+     "rows": [
+      7,
+      102
+     ]
+    },
+    "boxOfThePxThatWent": {
+     "columns": [
+      764,
+      842
+     ],
+     "rows": [
+      34,
+      80
+     ]
+    },
+    "besideThe3mmLine": [
+     {
+      "widthMm": 0.01,
+      "standingInside": 5,
+      "standingOutside": 10,
+      "forecastInside": 5,
+      "forecastOutside": 13
+     },
+     {
+      "widthMm": 0.05,
+      "standingInside": 36,
+      "standingOutside": 35,
+      "forecastInside": 34,
+      "forecastOutside": 41
+     },
+     {
+      "widthMm": 0.1,
+      "standingInside": 60,
+      "standingOutside": 69,
+      "forecastInside": 63,
+      "forecastOutside": 77
+     },
+     {
+      "widthMm": 0.25,
+      "standingInside": 139,
+      "standingOutside": 209,
+      "forecastInside": 140,
+      "forecastOutside": 211
+     }
+    ]
+   },
+   "hisNearerOver3mm": {
+    "standing": 3488,
+    "forecast": 3365,
+    "pxInBoth": 3167,
+    "pxThatCame": 198,
+    "pxThatWent": 321,
+    "pxThatCameWithAMovedCornerInFront": 198,
+    "boxOfThePxThatCame": {
+     "columns": [
+      600,
+      1092
+     ],
+     "rows": [
+      6,
+      95
+     ]
+    },
+    "boxOfThePxThatWent": {
+     "columns": [
+      582,
+      1094
+     ],
+     "rows": [
+      0,
+      129
+     ]
+    },
+    "besideThe3mmLine": [
+     {
+      "widthMm": 0.01,
+      "standingInside": 18,
+      "standingOutside": 16,
+      "forecastInside": 10,
+      "forecastOutside": 13
+     },
+     {
+      "widthMm": 0.05,
+      "standingInside": 76,
+      "standingOutside": 76,
+      "forecastInside": 72,
+      "forecastOutside": 78
+     },
+     {
+      "widthMm": 0.1,
+      "standingInside": 154,
+      "standingOutside": 164,
+      "forecastInside": 152,
+      "forecastOutside": 162
+     },
+     {
+      "widthMm": 0.25,
+      "standingInside": 385,
+      "standingOutside": 463,
+      "forecastInside": 409,
+      "forecastOutside": 463
+     }
+    ]
+   }
+  }
+ }
+}

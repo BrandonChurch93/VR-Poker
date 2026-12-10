@@ -3601,3 +3601,45 @@ in front; the boxes of those px in the picture; and for the widths 0.01, 0.05, 0
 that width inside the 3 mm line and outside it, standing and in the forecast.
 What it can say: how many px of a cell would cross the line if a depth were off by that width. What it cannot: what a
 written file reads on the page's drawers. Job 1155.
+
+## 4:10 PM MT, Dec 10: the read of the forecast QH3 (job 1155, 639 s): MEASURED as a count in memory; no build; no bar moved
+
+Record: `qh3/hairline_qh3_px.json` and `.log` (checkout 2d8824017, 0 files differing; rough 0ede6f9a; his file 0e612e02).
+The forecast itself read as in jobs 1151 and 1153: 6 passes; the eight cells 529, 1,095; 2,129, 3,192; 482, 1,199; 1,894,
+3,365. Px in the hairline box, by cell (c = ours nearer over 3 mm, h = his nearer over 3 mm):
+
+| seat, cell | standing | forecast | in both | came | of them with a moved corner in front | went |
+|---|---|---|---|---|---|---|
+| 26.3 c | 554 | 529 | 527 | 2 | 2 | 27 |
+| 26.3 h | 1,187 | 1,095 | 1,056 | 39 | 38 | 131 |
+| 13.3 c | 2,209 | 2,129 | 2,112 | 17 | 17 | 97 |
+| 13.3 h | 3,366 | 3,192 | 3,082 | 110 | 105 | 284 |
+| mirrored 26.3 c | 482 | 482 | 470 | 12 | 12 | 12 |
+| mirrored 26.3 h | 1,281 | 1,199 | 1,134 | 65 | 65 | 147 |
+| mirrored 13.3 c | 1,921 | 1,894 | 1,873 | 21 | 21 | 48 |
+| mirrored 13.3 h | 3,488 | 3,365 | 3,167 | 198 | 198 | 321 |
+
+The px of the forecast that stand OUTSIDE the 3 mm line by less than a width (they would come into the cell if a depth were
+off by that width the wrong way), and by my subtraction the room the cell has under its bar:
+
+| seat, cell | room under the bar | within 0.01 mm | 0.05 mm | 0.10 mm | 0.25 mm |
+|---|---|---|---|---|---|
+| 26.3 c | 25 | 2 | 6 | 17 | 41 |
+| 26.3 h | 92 | 6 | 35 | 84 | 261 |
+| 13.3 c | 80 | 6 | 29 | 60 | 131 |
+| 13.3 h | 174 | 25 | 108 | 225 | 650 |
+| mirrored 26.3 c | 0 | 7 | 17 | 27 | 58 |
+| mirrored 26.3 h | 82 | 6 | 27 | 51 | 182 |
+| mirrored 13.3 c | 27 | 13 | 41 | 77 | 211 |
+| mirrored 13.3 h | 123 | 13 | 78 | 162 | 463 |
+
+The standing rough itself, same counter: the mirrored 26.3 c cell has 6 px outside the line within 0.01 mm and 16 within
+0.05 mm; inside the line 0 and 10 (forecast 0 and 7).
+What this says (MEASURED as counts): the mirrored 26.3 c cell is the same count by 12 px that came and 12 that went, each
+of the 12 that came with a moved corner in front; 7 px of the forecast stand within 0.01 mm outside its line and the cell
+has no room. In a count where a depth is off by 0.01 mm that cell could read up to 489 against 482 (by my sum), red; the
+other seven cells have room over their px within 0.01 mm, and six of them over their px within 0.05 mm (the mirrored 13.3 c
+cell has 27 of room against 41 px).
+What it does not say: the same counter on the float32 places read 482 (job 1153), so the counter on a written file is
+forecast at 482; a drawer or the page's fit is not in this count. UNKNOWN without a file.
+Nothing built; no rule worded; no bar named or moved; the ONE build stays unspent; the hairline stays NOT MET by name.
