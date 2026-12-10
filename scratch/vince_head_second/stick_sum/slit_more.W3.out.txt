@@ -1,0 +1,37 @@
+the stick's own px in the box + 6 (outside the part, changed by more than 8): 210 | with, middle (195, 145, 107) | lightest (231, 188, 155)
+the part picture's luma values present in the box + 6: [0, 59, 100, 129, 150, 165, 177, 187, 195, 201, 206, 210] ... (flat: 0 and 255 only would mean no smoothing)
+  y   x  inside  without         with            part luma  stick px under (run)
+ 337  405    3    (214, 177, 139) (221, 184, 148)    219     13
+ 337  406    2    (209, 172, 133) (222, 184, 148)    216     16
+ 337  407    2    (203, 165, 125) (217, 179, 142)    216     16
+ 337  408    1    (197, 159, 119) (214, 175, 138)    213     18
+ 337  409    1    (186, 147, 107) (218, 178, 141)    206     18
+ 337  410    1    (172, 132, 93)  (217, 175, 138)    195     20
+ 337  411    0    (170, 130, 91)  (211, 169, 131)    195     21
+ 337  412    0    (154, 115, 78)  (198, 154, 115)    177     22
+ 337  413    0    (119, 82, 53)   (172, 126, 88)     150     22
+ 338  406    1    (200, 162, 122) (222, 184, 148)    210     16
+ 338  407    1    (167, 127, 89)  (219, 178, 142)    195     16
+ 338  408    0    (167, 127, 89)  (220, 179, 143)    195     18
+ 338  409    0    (148, 108, 73)  (224, 182, 147)    177     18
+ 338  410    0    (122, 84, 54)   (220, 176, 140)    150     20
+ 339  405    1    (212, 175, 137) (230, 193, 160)    206     13
+ 339  406    0    (183, 143, 103) (222, 182, 146)    195     16
+ 339  407    0    (130, 92, 60)   (218, 175, 138)    165     16
+ 340  404    1    (215, 178, 141) (229, 192, 159)    206     12
+ 340  405    0    (197, 157, 117) (227, 189, 154)    187     13
+ 341  403    1    (206, 168, 129) (220, 182, 146)    201     10
+ 341  404    0    (195, 155, 116) (220, 181, 144)    187     12
+ 341  405    0    (138, 98, 65)   (214, 171, 133)    129     13
+ 342  401    1    (173, 132, 93)  (190, 149, 109)    195     7
+ 342  402    0    (186, 145, 106) (203, 163, 123)    195     9
+ 342  403    0    (176, 136, 97)  (206, 164, 125)    177     10
+ 343  398    1    (155, 112, 76)  (159, 121, 83)     201     3
+ 343  399    0    (153, 110, 74)  (161, 122, 84)     195     5
+ 343  400    0    (140, 96, 64)   (158, 118, 80)     177     6
+ 343  401    0    (122, 79, 51)   (157, 115, 78)     150     7
+changed px outside the part by column x (rows), the stick near its tip: 398: 3, 399: 5, 400: 6, 401: 7, 402: 9, 403: 10, 404: 12, 405: 13, 406: 16, 407: 16, 408: 18, 409: 18, 410: 20, 411: 21, 412: 22, 413: 22
+W3 film close: the part picture's full value 223 on 5785 px, lesser values over 0 on 2582 px; counted 29, of them at the full value 0, under it 29 (they read 129 to 219); change against the part's value on the counted px, Pearson r -0.71; px of the part at the full value, in the band, that change by more than 8: 0
+W3 film seat: the part picture's full value 223 on 2629 px, lesser values over 0 on 540 px; counted 3, of them at the full value 0, under it 3 (they read 165 to 210); change against the part's value on the counted px, Pearson r -1.00; px of the part at the full value, in the band, that change by more than 8: 0
+W3 rough close: the part picture's full value 223 on 6641 px, lesser values over 0 on 557 px; counted 1, of them at the full value 0, under it 1 (they read 150 to 150); px of the part at the full value, in the band, that change by more than 8: 0
+W3 rough seat: the part picture's full value 223 on 2688 px, lesser values over 0 on 353 px; counted 0

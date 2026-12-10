@@ -1,0 +1,25 @@
+W3 film close: the part in the band 7924 px; counted 29
+   box x 398..413, y 337..343; by rows: 337: 9, 338: 5, 339: 3, 340: 2, 341: 3, 342: 3, 343: 4
+   on the part's rim 16; one px inside 10; two 2; three or more 1; the deepest 3 px inside
+   luma with less luma without: least 7.1, greatest 92.8; lighter on 29, darker on 0
+   colour without, middle (173, 132, 93); with, middle (218, 176, 140)
+   in the box + 6 px: px that change by more than 8: 241, of them on the part 31, of those counted 29
+   two rows under: outside the part and changed by more than 8 on 25 of 29; on the part and changed 4
+   two rows over: outside the part and changed by more than 8 on 0 of 29; on the part and changed 4
+W3 film seat: the part in the band 3053 px; counted 3
+   box x 372..374, y 317..319; by rows: 317: 1, 318: 1, 319: 1
+   on the part's rim 3; one px inside 0; two 0; three or more 0; the deepest 0 px inside
+   luma with less luma without: least 14.1, greatest 58.1; lighter on 3, darker on 0
+   colour without, middle (218, 181, 145); with, middle (232, 196, 163)
+   in the box + 6 px: px that change by more than 8: 91, of them on the part 3, of those counted 3
+   two rows under: outside the part and changed by more than 8 on 3 of 3; on the part and changed 0
+   two rows over: outside the part and changed by more than 8 on 0 of 3; on the part and changed 0
+W3 rough close: the part in the band 7198 px; counted 1
+   box x 385..385, y 337..337; by rows: 337: 1
+   on the part's rim 1; one px inside 0; two 0; three or more 0; the deepest 0 px inside
+   luma with less luma without: least 98.7, greatest 98.7; lighter on 1, darker on 0
+   colour without, middle (139, 82, 55); with, middle (228, 184, 149)
+   in the box + 6 px: px that change by more than 8: 56, of them on the part 1, of those counted 1
+   two rows under: outside the part and changed by more than 8 on 1 of 1; on the part and changed 0
+   two rows over: outside the part and changed by more than 8 on 0 of 1; on the part and changed 0
+W3 rough seat: the part in the band 3041 px; counted 0

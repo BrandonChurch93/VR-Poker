@@ -1,0 +1,15 @@
+BEFORE 7:44:43 PM: W3 11 4.25 -2 | mem avail 7183 MB; root free 2772M; shm free 3979M
+move -4.0307,5.9610,-3.8783
+laid: 71d6282d b176a7e3 
+written 15818
+vitest exit 1 in 147 s
+tree back: ce2108cb b8de1b3f 
+MEASURED B3962(2) film close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=7924 slitPx=129 litStickOnTeethPx=29 slitLighterPx=0
+MEASURED B3962(2) film seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=3053 slitPx=99 litStickOnTeethPx=3 slitLighterPx=0
+MEASURED B3962(2) rough close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=7198 slitPx=220 litStickOnTeethPx=1 slitLighterPx=0
+MEASURED B3962(2) rough seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=3041 slitPx=105 litStickOnTeethPx=0 slitLighterPx=0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+388839 W3.film.close.no.png 13800 W3.film.close.part.png 394613 W3.film.close.with.png 418488 W3.film.seat.no.png 10522 W3.film.seat.part.png 420958 W3.film.seat.with.png 397688 W3.rough.close.no.png 10245 W3.rough.close.part.png 403143 W3.rough.close.with.png 412305 W3.rough.seat.no.png 9423 W3.rough.seat.part.png 414554 W3.rough.seat.with.png 
+AFTER 7:47:11 PM: mem avail 7165 MB; root free 2769M
