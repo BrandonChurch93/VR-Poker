@@ -1,0 +1,44 @@
+A tip/donnie-head.film.glb db9ba1f1 7731296 B; B base.film.glb 1b847a62 7732964 B
+draws A: eyeball_L 434 pts 864 tris 0 shapes, eyeball_R 434 pts 864 tris 0 shapes, hair 10542 pts 20576 tris 0 shapes, head 12499 pts 22333 tris 67 shapes, teeth_upper 804 pts 1452 tris 2 shapes, teeth_lower 804 pts 1452 tris 19 shapes
+draws B: eyeball_L 434 pts 864 tris 0 shapes, eyeball_R 434 pts 864 tris 0 shapes, hair 10542 pts 20576 tris 0 shapes, head 12499 pts 22333 tris 67 shapes, teeth_upper 804 pts 1452 tris 2 shapes, teeth_lower 804 pts 1452 tris 19 shapes
+  eyeball_L: the same in every attribute, index, shape, material and extra
+  eyeball_R: the same in every attribute, index, shape, material and extra
+  hair: the same in every attribute, index, shape, material and extra
+  head: NORMAL: 157 points differ, most 1.74784; POSITION: 168 points differ, most 0.0028125; shapes: 22 of 67 differ (jawOpen 714 pts, most 0.007575; mouthPucker 1 pts, most 0.001613; mouthSmileLeft 23 pts, most 0.001433; mouthSmileRight 1 pts, most 0.0007107; mouthFrownLeft 2 pts, most 0.0009271; mouthFrownRight 1 pts, most 0.0009343)
+  teeth_upper: COLOR_0: 576 points differ, most 31719; NORMAL: 427 points differ, most 0.825007; POSITION: 804 points differ, most 0.00376852
+  teeth_lower: shapes: 14 of 19 differ (jawOpen 804 pts, most 0.001509; viseme_PP 804 pts, most 3.888e-05; viseme_TH 804 pts, most 0.0001901; viseme_DD 804 pts, most 8.286e-05; viseme_kk 804 pts, most 0.0001279; viseme_CH 804 pts, most 7.821e-05)
+A, the two teeth draws as one: points 1608, triangles 2904; shapes upper 2, lower 19, both 0, union 21; point-shape rows 16884 -> 33768; materials donnie_clay_teeth / donnie_clay_teeth; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0'] / ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0']
+A tip/donnie-head.rough.glb 6d6ee6fb 3489212 B; B base.rough.glb 695d329a 3489212 B
+draws A: eyeball_L 110 pts 216 tris 0 shapes, eyeball_R 110 pts 216 tris 0 shapes, head 6785 pts 11840 tris 57 shapes, teeth_upper 154 pts 230 tris 2 shapes, teeth_lower 154 pts 230 tris 16 shapes
+draws B: eyeball_L 110 pts 216 tris 0 shapes, eyeball_R 110 pts 216 tris 0 shapes, head 6785 pts 11840 tris 57 shapes, teeth_upper 154 pts 230 tris 2 shapes, teeth_lower 154 pts 230 tris 16 shapes
+  eyeball_L: the same in every attribute, index, shape, material and extra
+  eyeball_R: the same in every attribute, index, shape, material and extra
+  head: NORMAL: 47 points differ, most 0.797022; POSITION: 38 points differ, most 0.012
+  teeth_upper: COLOR_0: 82 points differ, most 32359; NORMAL: 154 points differ, most 0.419712; POSITION: 126 points differ, most 0.0084025
+  teeth_lower: the same in every attribute, index, shape, material and extra
+A, the two teeth draws as one: points 308, triangles 460; shapes upper 2, lower 16, both 0, union 18; point-shape rows 2772 -> 5544; materials donnie_clay_teeth / donnie_clay_teeth; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_FLOW', '_FLOWG'] / ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_FLOW', '_FLOWG']
+
+Names teeth_upper / teeth_lower on the joined tip bfa3d3fa (git ls-tree + git cat-file blob | grep -c, 97 files looked at: tests of Donnie's mouth, faces.donnie-*, pipeline.mouth.*, look.winding, world.donnie.*; pipeline/mouth tools, records, fit; src/faces/CONTRACT.md):
+pipeline/mouth/README.md 4
+pipeline/mouth/build.sh 1
+pipeline/mouth/built/donnie.film.json 2
+pipeline/mouth/built/donnie.film.nodes.json 2
+pipeline/mouth/built/donnie.rough.nodes.json 2
+pipeline/mouth/built/piece.json 4
+pipeline/mouth/fit/donnie.json 2
+pipeline/mouth/lower_row_off.py 2
+pipeline/mouth/make_piece.py 1
+pipeline/mouth/paint_tone.py 1
+pipeline/mouth/teeth_nodes.py 2
+pipeline/mouth/tone_marker.py 2
+src/faces/CONTRACT.md 2
+tests/faces.donnie-chin.test.ts 2
+tests/faces.donnie-laugh-mouth.test.ts 2
+tests/faces.laugh-shapes.test.ts 1
+tests/look.winding.test.ts 1
+tests/scene.donnie.mouth-inside.test.ts 7
+tests/scene.donnie.mouth-reach.test.ts 4
+tests/scene.donnie.mouth-rim.test.ts 4
+tests/scene.donnie.mouth-rows.test.ts 7
+tests/scene.donnie.mouth-tongue-width.test.ts 4
+On the tip: pipeline/mouth 12 files, 25 lines; tests naming his two draws 8 files, 31 lines (5 of them the second mouth's scene.donnie.mouth-* files, 26 lines); faces.laugh-shapes 1 line is a note on Vince's file. The tip holds no tests/scene.donnie.mouth-speech, no world.donnie.mouthpage, no world.donnie.fardots, no pipeline.mouth.shapenormals.
