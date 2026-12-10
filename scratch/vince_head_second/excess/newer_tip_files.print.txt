@@ -1,0 +1,17 @@
+newer_tip_files.print.txt -- B5945 (3) and Report 216: by files alone, no draw. Clock read before this line: 11:33:51 AM MT. Vince's head's builder.
+GitHub's compare bfa3d3fa81434d2aed95b7bc658c187efdcc04c9...3d532969e4cbbdee711ac2e2ff9962a75e84be64 (the joiner STATES 3d532969 as the tip at 11:20 AM): ahead 5, behind 0, 8 files:
+   modified 4bcaaff2541e780a61e9c549424e8c0e0a355568 pipeline/heads/vince/tripo/built/vince-head.film.glb
+   modified b06c75c6dc80bf810f0467599fbbabd87171870b pipeline/heads/vince/tripo/shape_pins.points.json
+   modified 4bcaaff2541e780a61e9c549424e8c0e0a355568 public/assets/men/vince-head.film.glb
+   modified 3dc7a703b5d78f6e294c9ea627880ca104352ab2 public/assets/ui/portrait-vince.png
+   modified 1d9b133c44de9a4d1e37161d2202e2db00380cce public/assets/ui/portraits.json
+   modified c5a9c9f27c967cfda4bc6d7c0cc9f873df157353 src/scenes/men/holds.measured.json
+   modified 35935627aad10882344fd0561b8732ec40233513 src/scenes/men/lips.measured.json
+   modified 6f485aea54345259f31ce5e83b278f6b58bec56b src/scenes/vince/built/head.json
+The export's own (bfa3d3fa): holds.measured.json 8785c64d7461e145cdff5f09f8be85e8758fc52b; lips.measured.json fe5fc24b696e939e7128691d2edb9d1315cdf9a6; vince/built/head.json 3936255949b6820d91e529840d6227d74d53919e
+Read by GitHub's contents at 3d532969 into shared memory, diffed against the export's, then deleted:
+   src/scenes/men/holds.measured.json: 18,077 B on both; ONE line differs, line 7, files["vince-head.film.glb"], the film file's sha256.
+   src/scenes/men/lips.measured.json: ONE line differs, line 88, a "head" sha256.
+   src/scenes/vince/built/head.json: ONE line differs, line 6, "head.film", the film file's blob name (ce2108cb... -> 4bcaaff2...).
+WHO READS holds.measured.json (rg over the export less node_modules): src/scenes/men/holds.tool.ts (writes it, line 58 MEASURED_FILE, node fs), src/scenes/men/glassnight.tool.ts (line 184, readFileSync), tests/scene.men.holds.test.ts. No file of src that is not a .tool.ts imports the json, holds.tool or glassnight.tool (cigarnight.tool.ts imports holds.tool; the only non-tool files of src that import any .tool are sal/built/testing.ts <- played.tool and men/laughs.ts <- a TYPE of laughbeats.tool).
+SO: the page does not read holds.measured.json, at rest or otherwise, by the names in the files. MEASURED by reading names; the page's built bundle was not opened.
