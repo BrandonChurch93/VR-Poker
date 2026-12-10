@@ -1,0 +1,50 @@
+== placed
+Vince's film head
+T4WHO 0.0 open 0 hidden by {"skin":13,"teeth_upper":9,"mouth_interior+skin":3}
+T4WHO 0.1 open 0 hidden by {"skin":13,"teeth_upper":11}
+T4WHO 0.2 open 0 hidden by {"skin":10,"teeth_upper":13}
+T4WHO 0.3 open 0 hidden by {"teeth_upper":13,"skin":3}
+T4WHO 0.4 open 0 hidden by {"teeth_upper":13}
+T4WHO 0.5 open 3 hidden by {"teeth_upper":10}
+T4WHO 0.6 open 6 hidden by {"teeth_upper":7}
+T4WHO 0.7 open 9 hidden by {"teeth_upper":4}
+T4WHO 0.8 open 13 hidden by {}
+T4WHO 0.9 open 13 hidden by {}
+T4WHO 1.0 open 13 hidden by {}
+Vince's rough head
+T4WHO 0.0 open 0 hidden by {"skin":13,"teeth_upper":1,"mouth_interior+skin":1}
+T4WHO 0.1 open 0 hidden by {"skin":13,"teeth_upper":6}
+T4WHO 0.2 open 0 hidden by {"teeth_upper":13,"skin":5}
+T4WHO 0.3 open 5 hidden by {"teeth_upper":8}
+T4WHO 0.4 open 9 hidden by {"teeth_upper":4}
+T4WHO 0.5 open 13 hidden by {}
+T4WHO 0.6 open 13 hidden by {}
+T4WHO 0.7 open 13 hidden by {}
+T4WHO 0.8 open 13 hidden by {}
+T4WHO 0.9 open 13 hidden by {}
+T4WHO 1.0 open 13 hidden by {}
+== make
+Vince's film head
+T4WHO 0.0 open 0 hidden by {"skin":13,"mouth_interior":13,"gums":13,"teeth_upper":13}
+T4WHO 0.1 open 0 hidden by {"skin":13,"mouth_interior":13,"gums":13,"teeth_upper":13}
+T4WHO 0.2 open 0 hidden by {"skin":13,"mouth_interior":12,"gums":10,"teeth_upper":13,"mouth_interior+skin":1}
+T4WHO 0.3 open 0 hidden by {"skin":13,"mouth_interior+skin":3,"gums":9,"teeth_upper":13,"mouth_interior":6}
+T4WHO 0.4 open 0 hidden by {"skin":13,"gums":7,"teeth_upper":13,"mouth_interior+skin":3}
+T4WHO 0.5 open 0 hidden by {"skin":8,"teeth_upper":13,"gums":5}
+T4WHO 0.6 open 0 hidden by {"teeth_upper":13,"skin":1}
+T4WHO 0.7 open 0 hidden by {"teeth_upper":13}
+T4WHO 0.8 open 0 hidden by {"teeth_upper":13}
+T4WHO 0.9 open 0 hidden by {"teeth_upper":13}
+T4WHO 1.0 open 0 hidden by {"teeth_upper":13}
+Vince's rough head
+T4WHO 0.0 open 0 hidden by {"skin":13,"mouth_interior":13,"gums":12,"teeth_upper":10}
+T4WHO 0.1 open 0 hidden by {"skin":13,"mouth_interior":13,"gums":10,"teeth_upper":13}
+T4WHO 0.2 open 0 hidden by {"skin":13,"mouth_interior":9,"gums":8,"teeth_upper":13,"mouth_interior+skin":4}
+T4WHO 0.3 open 0 hidden by {"skin":13,"teeth_upper":12,"mouth_interior+skin":2,"gums":4,"mouth_interior":3}
+T4WHO 0.4 open 0 hidden by {"skin":13,"teeth_upper":12}
+T4WHO 0.5 open 0 hidden by {"teeth_upper":13,"skin":5}
+T4WHO 0.6 open 0 hidden by {"teeth_upper":13}
+T4WHO 0.7 open 0 hidden by {"teeth_upper":13}
+T4WHO 0.8 open 4 hidden by {"teeth_upper":9}
+T4WHO 0.9 open 8 hidden by {"teeth_upper":5}
+T4WHO 1.0 open 13 hidden by {}
