@@ -705,3 +705,11 @@ State at 12:29 PM MT, Dec 9:
   word; the two tools are here by B3599. Next: the same widths on
   ss, on scratch; then no build until the lead rules. Next queue
   number 1014.
+
+- 1:23 AM MT, Dec 10: the edges' widths read on ss too (job 1014; in
+  NOT_MET.md): the same as on gl within 0.02 px. No build until
+  the lead rules on the edges. The four finds of m502 now stand:
+  the join (Brandon's file), the step (the light on his normal
+  picture; the lip's border is the mesh's), the dip (closed, not
+  mended), more tooth (waits on answers through the lead). Next
+  queue number 1015.

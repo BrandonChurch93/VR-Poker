@@ -1517,4 +1517,7 @@ What follows from the numbers:
   stands unlit is the border of the skin's draw against the
   teeth's draw: the mesh's, no picture crosses it. ONE trial: none
   on the head file; forecast unlit 0 px.
-- UNKNOWN: the same on ss (read next).
+- on ss (MEASURED, 1:23 AM, job 1014, the same bands and px size):
+  mustache lit 1.47 px, unlit 2.24 px; lip lit 1.41 px, unlit
+  1.86 px (on 101 of 160 columns). ss against gl, px over 8:
+  mustache 0 lit and 0 unlit; lip 8 lit and 4 unlit.
