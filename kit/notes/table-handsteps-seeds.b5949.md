@@ -132,3 +132,34 @@ By sums, before the build: the 16 seeds and the row as the second build (59.1 an
 The bars: 1 to 5 as above, and
 6. The whole night with the men's own givers as drawn, seeds 10, 11 and 15: no more steps over 60 mm by
    the table than bfa3d3fa reads (3, 10 and 0) and the largest no higher (61.1, 64.6 and 57.7 mm).
+
+## After the third build (f381d2d775362bdcc703331f2c06e7a63b6068f8), MEASURED from that commit, 0 changes
+
+Headset: UNKNOWN against every time here.
+
+1. The 16 seeds, made-up giver: 0 moves over 60 mm on seeds 1 to 16; over 55 mm 2, both on seed 15
+   (59.1 mm, card.33, tick 8,699; 56.1 mm, card.1, tick 8,701), as the sums. MET.
+2. The row of B5949 (1), tests/table.handsteps.moreseeds: 3 of 3 (longest 50.0, 50.0 and 59.1 mm). MET.
+3. tests/table.handsteps, seeds 2, 5 and 9: longest 50.0, 50.0 and 48.1 mm (the tip: 59.3, 56.7 and
+   50.0 mm); left early 0; over 30 mm at the touch 0. MET.
+4. The table's group: 86 files, 1,050 rows: 1,047 pass, 1 expected fail, 2 red, the two that are red on
+   the tip (tests/table.fansteps, 2 steps; tests/table.loosesteps, 2 steps, the largest 60.5 mm at tick
+   31,056, card.39, Sal "deal the draw"). 720 s. MET.
+5. tsc 0; `new WeakMap` in src/scenes/table 4. MET.
+6. The whole night with the men's own givers as drawn: seed 10: 3 over 60 mm by the table (Donnie "pull in
+   the pot", as bfa3d3fa), the largest 61.1 mm; seed 11: 10, the largest 64.6 mm; seed 15: 0, the largest
+   57.7 mm. bfa3d3fa: 3, 10, 0 and 61.1, 64.6, 57.7 mm. MET.
+
+The print of card.15 on seed 10 (read on the tree before its commit, the same lines): 40.0 mm on ticks
+44,718 and 44,719, 55.3 mm on tick 44,720 (Sal's action changes), then 13.9 mm a tick to the touch at
+44,740. The sums said about 54 mm.
+
+Not read: the group on 3d532969 by me; seeds past 16; the whole night on other seeds than 10, 11 and 15
+(the group reads seed 2); browser files; the headset. Not in words: why the drawer's place for a man's
+hand as it was when the card left it moves at a change of his action (16.8 mm on the tip, seed 10,
+card.15, tick 44,720). It is the tip's own and is not mended here.
+
+The logs: branch stills/table_builder_twenty, commit 8e51dc79e249bd3aa5a88365e949048dc6c7bf24, folder
+stills/table_builder_twenty/b5949/: group.f381d2d7.log, late.build3.log, late.build3.print.txt,
+loose.f381d2d7.s10.log, .s11.log, .s15.log, loosep.f381d2d7-tree.s10.log, loosep.a5830b37.s10.log,
+loosep.3d532969.s10.log, loose.a5830b37.s10.log, .s11.log, .s15.log, tools/zz_loosep.test.ts.
