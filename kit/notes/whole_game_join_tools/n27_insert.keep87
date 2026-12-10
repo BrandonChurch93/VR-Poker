@@ -1,0 +1,23 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN87 begins: Z113 b581e6db, the 19 nights files not yet read on it, each alone, one after another (the other 11 were read in IN85); a prio file is taken at each seam (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n1 nights tests/hands.mouse-press.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n2 nights tests/hands.stroke-calls.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n3 nights tests/join.oneglass.film.2.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n4 nights tests/join.oneglass.film.5.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n5 nights tests/join.oneglass.film.9.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n6 nights tests/join.oneglass.rough.2.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n7 nights tests/join.oneglass.rough.5.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n8 nights tests/join.oneglass.rough.9.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n9 nights tests/men.cuts.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n10 nights tests/men.headturn.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n11 nights tests/men.lookstand.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n12 nights tests/men.rowswhole.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n13 nights tests/shop.takeoff-night.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n14 nights tests/shop.takeoff-table.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n15 nights tests/table.bought.spread.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n16 nights tests/table.firstcall.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n17 nights tests/table.refusedkeys.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n18 nights tests/ui.placer-budget.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t67_n19 nights tests/world.sal.bodymask.whole.test.ts
+stamp "IN87 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
