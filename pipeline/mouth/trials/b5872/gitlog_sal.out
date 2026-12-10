@@ -1,0 +1,20 @@
+== public/assets/men/sal-head.film.glb; base a523cca8b blob 6fe1e593; tip bfa3d3fa blob b0697561
+aabb19bd | Brandon Church | Dec 09 6:47 AM | sal-head(film): restore 29 inner-corner sal_normal_film texels over unread2 (B4708(2)/B4718(2))
+    blob 6fe1e593 -> c5fdc601; ancestor of the base: no
+    joined by db6f2aa4 | Dec 09 7:01 AM | Join (upper line, unread): Sal's head's aabb19bd (agent/sal-b4718-eyewhite-nrm-on-unread2): one CODE commit over 10e7613e, 29 texels of the film's normal map on the line's own film (public/assets/men/sal-head.film.glb alone; B4708 (
+3596bfb5 | Brandon Church | Dec 09 1:39 PM | sal film: carry B4965(3) in-place sparse lid-split lift over 5f2a92a9 (m412, B5043)
+    blob c5fdc601 -> 5bb3cf0a; ancestor of the base: no
+    joined by 680cb5b6 | Dec 09 2:11 PM | Upper line (unread): Sal's head 3596bfb5 laid on a merge of its own (agent/sal-b5043-film-lid-split, one commit over 5f2a92a9, two files: public/assets/men/sal-head.film.glb, 5,451,236 B as before, under-eye rows of mouthSmileRight 
+023fffa2 | Brandon Church | Dec 09 3:34 PM | head(sal): mend B2518 (5) film browL lower edge (+0 B)
+    blob 5bb3cf0a -> b0697561; ancestor of the base: no
+    joined by 7a8acde7 | Dec 09 3:44 PM | Join (upper line, unread): Sal's head's 023fffa2, the mend of the film line of tests/scene.sal.b2518-brow-fold-nostril (public/assets/men/sal-head.film.glb alone, over its note 05d52798), named by its builder at 8:34 AM with tsc 0 a
+== public/assets/men/sal-head.rough.glb; base a523cca8b blob 089a5464; tip bfa3d3fa blob f7e0655d
+173fd3f9 | Brandon Church | Dec 09 2:55 AM | sal-head rough: replay carried upper-lip flap mend over 4dde9326 (B4448)
+    blob 089a5464 -> c647356e; ancestor of the base: no
+    joined by 89f9ef65 | Dec 09 3:14 AM | Merge Sal's head's 173fd3f9 (agent/sal-rough-upper-lip-flap-on-4dde9326, one commit over 4dde9326): the rough head's upper-lip flap carried over the first mouth's fitted rough (blob 089a5464): public/assets/men/sal-head.rough.glb (3
+5f2a92a9 | Brandon Church | Dec 09 1:29 PM | sal rough: upper-lip-only jawOpen/sal_laughUpperLip alignment + sal.laughstrip.json over c9b42fb5 (B5030)
+    blob c647356e -> c52822d0; ancestor of the base: no
+    joined by e70b61c8 | Dec 09 1:33 PM | Upper line (unread): Sal's head 5f2a92a9 laid on a merge of its own (agent/sal-b5030-rough-upper-lip-flap, one commit over c9b42fb5, two files: public/assets/men/sal-head.rough.glb, 3,359,724 to 3,397,200 B, the rough head's upper-l
+a09de377 | Brandon Church | Dec 09 3:40 PM | head(sal): mend B2518 (5) rough browL dark texels (+0 B)
+    blob c52822d0 -> f7e0655d; ancestor of the base: no
+    joined by e6e3f29d | Dec 09 3:59 PM | Join (upper line, unread): Sal's head's a09de377, the mend of the rough line of tests/scene.sal.b2518-brow-fold-nostril (public/assets/men/sal-head.rough.glb alone, over its note 32f9bf54), named by its builder at 8:42 AM with tsc 0

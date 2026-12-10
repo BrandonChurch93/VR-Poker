@@ -1,0 +1,14 @@
+f13 outside the box: 320 px in 5 groups
+   group 1: 184 px, x 738..784, y 119..134, greatest step 140
+   group 2: 12 px, x 716..728, y 128..135, greatest step 1
+   group 3: 3 px, x 626..627, y 288..289, greatest step 1
+   group 4: 1 px, x 746..746, y 334..334, greatest step 1
+   group 5: 120 px, x 525..534, y 340..355, greatest step 99
+f13 inside the box: 3618 px in 2 groups
+   group 1: 3535 px, x 546..745, y 290..335, greatest step 89
+   group 2: 83 px, x 535..545, y 343..355, greatest step 96
+f70 outside the box: 32 px in 2 groups
+   group 1: 29 px, x 650..666, y 318..324, greatest step 69
+   group 2: 3 px, x 621..621, y 356..358, greatest step 21
+f70 inside the box: 126 px in 1 groups
+   group 1: 126 px, x 622..656, y 348..359, greatest step 29
