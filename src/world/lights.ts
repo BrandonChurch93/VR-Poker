@@ -1347,10 +1347,12 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
           const donnieHairMaskOn = !DONNIE_HAIR_OFF && manKey === "donnie";
           // B3284 (2): Vince's mouth-inside switch lands ON for the game's own mouth and stays OFF
           // where the mouth builder's piece carries its own shade (`userData.mouthInside`).
-          const vinceMouthOn =
-            manKey === "vince" &&
-            !headHasOwnMouthShade(m) &&
-            Boolean(m.geometry?.getAttribute("_part"));
+          // B5554 (2): Keep Vince's skin-grade crease mask (and _part teeth/mouthInside exclusion)
+          // active regardless of `userData.mouthInside` so darkened inner-lip/corner rows never drop
+          // out of the 0.38 red grade.
+          const vincePartOn = manKey === "vince" && Boolean(m.geometry?.getAttribute("_part"));
+          const vinceMouthOn = vincePartOn && !headHasOwnMouthShade(m);
+          const vinceCreaseMaskOn = manKey === "vince";
           // B4915 (1): rough-only dark lid-crease red clamp over placed pair be506651 (0 film change, 0 rough change outside lid box).
           const vinceRoughLidCreaseOn = vinceMouthOn && frame.tier === "rough";
           const skinGradeOn = !MEN_GRADE_OFF;
@@ -1361,7 +1363,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
           mat.customProgramCacheKey = () =>
-            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" : ""}${manKey === "donnie" ? "|db1|dl1|dfhk1" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}${vinceMouthOn ? "|vm3" : ""}${vinceRoughLidCreaseOn ? "|vlc1" : ""}`;
+            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" : ""}${manKey === "donnie" ? "|db1|dl1|dfhk1" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}${vinceMouthOn ? "|vm3" : ""}${!vinceMouthOn && vincePartOn ? "|vp1" : ""}${!vinceMouthOn && vinceCreaseMaskOn ? "|vcm1" : ""}${vinceRoughLidCreaseOn ? "|vlc1" : ""}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
@@ -1378,14 +1380,14 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
               "varying float vHeadOriginWorldX;",
               "varying vec3 vHeadRestPos;",
               ...(donnieHairMaskOn ? ["varying vec3 vHeadLocalPos;"] : []),
-              ...(vinceMouthOn ? ["attribute float _part;", "varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
+              ...(vincePartOn ? ["attribute float _part;", "varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
             ];
             let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", headVDecls);
             vs = injectBlockOnce(
               vs,
               "#include <worldpos_vertex>",
               "world.lights:headSkinV",
-              `{\n  vHeadRestPos = position;\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(mat3(modelMatrix) * objectNormal);\n  vHeadFeltObjNormalY = normalize(objectNormal).y;\n  vHeadOriginWorldX = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).x;\n  vec3 hfHeadUp = normalize(mat3(modelMatrix) * vec3(0.0, 1.0, 0.0));\n  vec2 hfOutXZ = normalize(hfWp.xz + vec2(1e-5));\n  vHeadFeltBackPitch = smoothstep(0.04, 0.34, dot(hfHeadUp.xz, hfOutXZ));${donnieHairMaskOn ? "\n  vHeadLocalPos = transformed;" : ""}${vinceMouthOn ? "\n  vMouthTeeth = (_part > 0.5 && _part < 2.5) ? 1.0 : 0.0;\n  vMouthInside = (_part > 2.5 && _part < 5.5) ? 1.0 : 0.0;" : ""}\n}`,
+              `{\n  vHeadRestPos = position;\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(mat3(modelMatrix) * objectNormal);\n  vHeadFeltObjNormalY = normalize(objectNormal).y;\n  vHeadOriginWorldX = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).x;\n  vec3 hfHeadUp = normalize(mat3(modelMatrix) * vec3(0.0, 1.0, 0.0));\n  vec2 hfOutXZ = normalize(hfWp.xz + vec2(1e-5));\n  vHeadFeltBackPitch = smoothstep(0.04, 0.34, dot(hfHeadUp.xz, hfOutXZ));${donnieHairMaskOn ? "\n  vHeadLocalPos = transformed;" : ""}${vincePartOn ? "\n  vMouthTeeth = (_part > 0.5 && _part < 2.5) ? 1.0 : 0.0;\n  vMouthInside = (_part > 2.5 && _part < 5.5) ? 1.0 : 0.0;" : ""}\n}`,
             );
             shader.vertexShader = vs;
             const crownSnippet =
@@ -1433,7 +1435,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
               ...(manKey === "donnie" ? ["uniform float uDonnieLowerLidGain;"] : []),
               ...(wrapBase > 0 ? ["uniform float uHeadWrapScale;", `const float HEAD_WRAP_W = ${wrapBase.toFixed(4)};`] : []),
               ...(donnieHairMaskOn ? ["uniform float uDonnieHairGain;", "varying vec3 vHeadLocalPos;"] : []),
-              ...(vinceMouthOn ? ["varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
+              ...(vincePartOn ? ["varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
               "varying vec3 vHeadFeltWorldPos;",
               "varying vec3 vHeadFeltWorldNormal;",
               "varying float vHeadFeltBackPitch;",
@@ -1452,11 +1454,15 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
                   "  float sgL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));",
                   `  vec3 sgMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});`,
                   "  float sgMouthKeep = 1.0 - smoothstep(0.75, 1.15, length(sgMouthD));",
-                  ...(vinceMouthOn
+                  ...(vincePartOn
+                    ? ["  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside)));"]
+                    : []),
+                  ...(vinceCreaseMaskOn
                     ? [
-                        "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside)));",
                         "  float sgOrigMask = smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b);",
-                        "  float sgCreaseMask = smoothstep(0.004, 0.014, sgL) * smoothstep(0.04, 0.14, (diffuseColor.r - diffuseColor.b) / max(diffuseColor.r, 0.001));",
+                        vinceMouthOn
+                          ? "  float sgCreaseMask = smoothstep(0.004, 0.014, sgL) * smoothstep(0.04, 0.14, (diffuseColor.r - diffuseColor.b) / max(diffuseColor.r, 0.001));"
+                          : "  float sgCreaseMask = smoothstep(0.0002, 0.001, sgL) * smoothstep(0.04, 0.14, (diffuseColor.r - diffuseColor.b) / max(diffuseColor.r, 0.001));",
                         "  float sgMask = max(sgOrigMask, sgCreaseMask) * (1.0 - sgMouthKeep);",
                       ]
                     : [
