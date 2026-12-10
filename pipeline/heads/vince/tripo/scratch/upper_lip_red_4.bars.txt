@@ -1,0 +1,53 @@
+THE UPPER LIP'S RED AT REST, FOURTH FORM: BARS AS WORDS. Opened by the lead's B5916 (2) (9:27 AM MT, Dec 10, 2026): "this is the
+word B5803 holds the fourth form to. It opens in two steps." Written 9:34:12 AM MT, Dec 10, 2026, by Vince's second head builder
+(/root/vince_head_second). Words alone: no tool for these bars exists at this commit, no sum is run, no make, no draw, nothing
+placed. The placed pair is agent/head-vince 85a2bb58 (film blob 4bcaaff2, 9,989,532 B, spare 10,468 B against 10,000,000 B; rough
+blob b8de1b3f, 3,539,896 B) and is not touched.
+
+THE FORM IN WORDS (the lead's: "the red painted in the picture between the lips' line and the upper lip's upper border, with the
+third form's fall-off sideways; no point's colour, place, shape or triangle changed")
+  The means is means (b) of upper_lip_red_rest.bars.txt (88113c80): texels of his_colour, the skin's colour picture inside the head
+  file, have their green and blue lowered and their red kept. A texel's green and blue are each multiplied by (255 less the depth
+  there) over 255; the depth there is ONE base depth times the fall-off sideways of the third form (1 where the place stands no
+  more than 23 mm from the middle at rest, a straight line to 0 at 31 mm, 0 beyond) times the field's weight at that texel.
+  Film's picture is a JPEG 4:2:0; it is not decoded and encoded anew: its stored numbers are read and written by jpeglib 1.0.2 as
+  the tree's own scratch/paint_strip.py does (only the blocks of 16 by 16 under an asked texel get new numbers).
+  No COLOR_0, POSITION, shape row, triangle, UV, normal or other picture changes. Which texels the make writes, and the base depth,
+  come by a forecast sum in a committed file BEFORE the make (step two); they are not chosen here.
+
+STEP ONE, NO MAKE (the lead's: "the sum on the skin's colour picture alone for the film file's bytes against the spare of
+10,468 B; over the spare the form is dead and you mail that")
+  S1  By a sum on the picture alone (the film file built in memory, no head file written, nothing on root): the film file with the
+      field laid on THE WIDEST SET this form may ever write, at THE DEEPEST depth it may ever take, is no more than 10,000,000 B.
+      The widest set: every texel of a triangle of the head's skin that corners a point the second form wrote (the 175 film points
+      of upper_lip_red_form2.json at 2f8d002a: 166 and the 9 middle), the weight at a texel being the triangle's own blend of 1 at
+      such a corner and 0 at any other, times the fall-off. The deepest: 83 (the second form's (255,172,172)). Read beside it, same
+      set, at 70 and at 57, and with the weight 1 on every texel of those triangles (no blend), each printed.
+      The rule, written before any number: if the widest set at 83 is inside, step one is MET. If it is over, the form may still
+      stand only if the same set at 57 with the blend is inside, and then the make's depth is held to what the sum shows inside;
+      if that too is over the spare, THE FORM IS DEAD and the lead is mailed at once.
+      Printed with it: the picture's bytes before and after, what jpeglib writes back with nothing changed, the file's bytes
+      before and after, the spare before and after.
+  S2  The make's own picture (its own texels and depth, from the forecast sum) is read by the same sum and its bytes said against
+      the spare BEFORE the make (U8's second part); the file is not over 10,000,000 B.
+  Rough: its picture and its file's bytes are read the same way and printed (3,539,896 B today; no limit is named for rough).
+
+STEP TWO, ONLY INSIDE THE SPARE (the lead's: "one make on scratch ... the placed pair untouched, named to no one; read every bar
+as written, none reworded (U1 to U10 and V1 to V8, film's R1 by name), red first. If all are MET, one sheet with both controls to
+the clerk, the seat and the close view both, its key to me alone. If any is NOT MET, close the form by name and make nothing
+further.")
+  U1 to U10 as written in upper_lip_red_rest.bars.txt at 88113c80 and V1 to V8 as written in upper_lip_red_3.bars.txt at 89b7e8da,
+  word for word, none reworded here. Said so that nothing is hidden, and rewording nothing:
+   - those files name the placed pair of their day (film ce2108cb). The placed film today is 4bcaaff2; MEASURED today (Reports 190,
+     193) every number of lines 11, 12 and 14 on it equals the number on ce2108cb. Where a bar says "the placed pair's" or
+     "today's" number (U5: film R1 0.583 and R2 56, rough R1 0.484 and R2 13; U7's eight counts; U9's and V8's counts of red rows),
+     the bar's own written number is the bar; where today's pair reads another number it is printed beside and said.
+   - U9 and V8 name 11 failed rows of the head's test and 14 red in the gate; today's pair reads 10 failed | 32 passed | 5 expected
+     fail and 13 red in the gate (the lower four's placing). The bar is read as "the same red rows by name as the placed pair's
+     and none new"; the written counts are printed beside. If the lead reads this otherwise, his word stands.
+   - U6 and V1's file part speak of points' COLOR_0; this form writes none, and that is what is read: 0 points changed.
+   - film's R1 by name (U5): no less than 0.583.
+  Order: the forecast sum first (a sum decides nothing), its numbers and the set in a committed file, S2, ONE make in /tmp on
+  no line, the draws one at a time each named with its purpose first, the rows, red first. Any NOT MET: the form is closed by name
+  and nothing further is made. All MET: ONE sheet through the clerk, the placed pair and a null row as its two controls, the seat
+  and the close view both, the key to the lead alone. Nothing is placed before two readers and the lead's word.
