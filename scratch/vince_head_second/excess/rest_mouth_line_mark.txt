@@ -1,0 +1,14 @@
+rest_mouth_line_mark.txt -- a MARK in my list, no row reworded, no bar, pin or limit moved. Clock read 11:04:54 AM MT, Dec 10, 2026.
+Vince's head's builder (/root/vince_head_second), after Reports 210, 212 and 213.
+THE MARK: every LIT read of mine named below was drawn on my game tree /tmp/vh/game at a47f466e2f4d11cdef65c575f29c4b79b0c02634, which differs from
+the joined tip bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 in three ways that touch these reads (MEASURED by file read; prints join_line_read.print.txt
+and join_faces_diff.print.txt on this branch):
+ (1) the light: my tree holds the older lights.ts (blob f4ad4501..., one rough fill for the eye white); the tip holds blob 100e9233... (two rough fills).
+ (2) the resting mouth: my tree's src/faces/rest.ts has Vince's rest as every shape at 0; the tip's lays presets.json's faces.rest less the brow names
+     between lines, of which face.ts there lets five reach the head: mouthPressLeft 0.3, mouthPressRight 0.3, mouthFrownLeft 0.25, mouthFrownRight 0.3,
+     vince_toothpickBite 0.5. My rest stills were drawn with none of the five (weights.jsonl beside the stills: eye shapes alone).
+ (3) film's head file: my film stills are of the placed 4bcaaff2...; the tip's film head is ce2108cb... (rough is the same b8de1b3f... on both).
+THE ROWS UNDER THE MARK: line 11 and line 12 (the lips' line at rest, both tiers); the columns, the dark run, the gap in px and in mm and the pale band
+(Reports 207, 208, 211); the eye white's read (E3; also under eye_white_line_mark.txt); the toothpick's rest rows (parked). Under (1) and (3) alone,
+not (2) by the file's words: the rows at the laugh, the smile and speech.
+What these rows read on the join's line is UNKNOWN. Nothing is drawn again until the lead rules (B5912 (2), B5935 (3)).
