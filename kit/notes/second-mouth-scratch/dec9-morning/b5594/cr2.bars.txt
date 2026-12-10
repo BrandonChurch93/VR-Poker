@@ -1,0 +1,26 @@
+cr2: the bars, written before the draw (B5594 (4)). Second mouth's builder, Dec 9, clock read 8:25 PM MT.
+
+The thing NOT MET: the hold pit on rough, Donnie. Page tests/world.donnie.mouthpage, row "rough, the hold: no px under Lum 40 of the
+mouth's piece stands in the box at either corner of his mouth", bar 0 | 0. On the fit bcbbbe7cec31 (rough 695d329a) it reads 0 | 18 px.
+
+The trial, ONE, changing one thing: the brightness of the hollow's points of rings 2 and 3 within 0.0625 turns (fade 0.03) of the
+picture's left corner, rough alone. Colour: wall triangle 11761's own hue x 2.3 linear (point colour 0.112, 0.019, 0.021).
+6 points reached, 2 at full. Loop copies, ring 1, normals, positions, the picture's right corner and film are not touched.
+Scratch knob cornerFill.rough {"at": [0.5], "copies": false, "rings": [2, 3], "normalShare": 0} in a scratch copy of the tool;
+a fit without the knob writes 695d329a (rough) and 1b847a62 (film). File cr2 rough e92ec9e1.
+
+Bars:
+ a. rough pit row 0 | 0 (bar 0, not moved).
+ b. no rough page row that passes on bcbbbe7cec31 turns red.
+ c. film bytes stay 1b847a62.
+ d. the opening's width as the page finds it, said beside the base's.
+ e. two readers after, on a sheet that carries a changed-sides pair (B5193). If either reader calls a paler patch at that corner,
+    the trial is not carried and the pit stays NOT MET by name (B5594 (4)).
+One print, no bar: row A of tests/scene.donnie.mouth-inside (rough columns lit under 0.25; 16 against 0 on the fit), before and after.
+
+Forecast: Lum 46 (43 to 49) on the 18 px, margin 6 over 40. Risk: the same kind as the film trial cf1, a paler patch at one corner.
+
+Order, as it went: the bars went to the lead by mail 205 at 8:19 PM. A first draw of cr2 began at 8:22:27 PM and ended at 8:24:02 PM,
+before B5594 reached me. Its log is set aside unread (/tmp/s104/page_cr2.first-unread.log). After this commit: the base's row drawn
+and seen red first on bcbbbe7cec31, then cr2 drawn anew; the numbers are read from the new draw.
+Nothing is named. NOT TO LAY.
