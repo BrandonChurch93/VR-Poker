@@ -1,0 +1,129 @@
+film_u4_columns.print.txt: the print of film_u4_columns.py, a read by sum of film's U4 column by column; no make, no draw, nothing placed, named or laid; it rules nothing and has no bar. No line of the tool's output is cut.
+run: started 3:48:45 PM MT, done-file reads: exit 0 3:48:58 PM MT, Dec 10; under ulimit -v 3000000; stderr 0 B; lines of output 105
+IN SHORT (each MEASURED by this run, read from the lines below):
+  - the tool's column recipe against rows_of() on the 7 pictures: C 1 line EQUAL, bare 1 line EQUAL
+  - at the bare rest, middle and greatest of the 28 columns (the tool's lines 'bare: (1)'):
+      placed drawn: middle 1.0, greatest 9, columns of 2 or more 13
+      second drawn: middle 2.0, greatest 8, columns of 2 or more 27
+      A to the 197: middle 2.5, greatest 9, columns of 2 or more 22
+      B to no paint: middle 2.5, greatest 9, columns of 2 or more 28
+      SET 1 by I: middle 2.0, greatest 9, columns of 2 or more 21
+      SET 1 by A: middle 1.0, greatest 8, columns of 2 or more 12
+      SET 1 by B: middle 2.0, greatest 8, columns of 2 or more 23
+  - px that differ between the two drawn stills and that no point of the 197 feeds: C 0, bare 0
+  - at the bare rest the sum against the still as drawn at its far end:
+      B to no paint against placed drawn: px that differ 236 (greatest difference of one channel 155; by 1: 37, by 2 to 5: 32, by 6 to 20: 58, by more: 109); of them not held by the model 0 (greatest 0); in U4's region (310 px read by the recipe in either picture): 56 differ, greatest 57, not held 0
+      B to no paint against placed drawn: columns whose height differs: 21 of 28 (higher in the sum: 15, lower in the sum: 6); columns whose line's row differs: 2
+      A to the 197 against second drawn: px that differ 236 (greatest difference of one channel 161; by 1: 37, by 2 to 5: 35, by 6 to 20: 128, by more: 36); of them not held by the model 0 (greatest 0); in U4's region (282 px read by the recipe in either picture): 48 differ, greatest 24, not held 0
+      A to the 197 against second drawn: columns whose height differs: 12 of 28 (higher in the sum: 7, lower in the sum: 5); columns whose line's row differs: 2
+  - at the bare rest, the 10 columns x 624..633, where the placed still as drawn reads height 1 and B summed to no paint reads 2 to 9 (the tool's lines 'bare: (3)'):
+      placed drawn: columns 10; red number of the px two below the line's row 11.1 to 12.4; half-way mark 12.35 to 12.74; mark less that px 0.10 to 1.63 (the px as printed, to one place)
+      B to no paint: columns 10; red number of the px two below the line's row 14.6 to 15.6; half-way mark 12.70 to 13.26; mark less that px -2.37 to -1.69 (the px as printed, to one place)
+    so in those columns the height stands on the one px two below the line's row: under its half-way mark in the placed still as drawn, over it in B summed to no paint.
+  - ended after 12 s; peak memory 586 MB
+===== THE TOOL'S OUTPUT, WHOLE
+film_u4_columns.py: film_set_search.py's head run as it stands (2 lines of its print held back); the placed film file public/assets/men/vince-head.film.glb, blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, 9989532 B
+SET 1 as read from /tmp/vh/film8/fsearch.out: DARK 156, LIGHT 0.25 1, LIGHT 0.5 0, OUT 40 (the 34 among them); OUT beyond the 34: 5714 5737 5839 5981 6242 6545
+===== C: (1) THE 28 COLUMNS' HEIGHTS OF THE LOWER LIP'S RED (the tool's column recipe against rows_of() on the 7 pictures: EQUAL)
+   column x       | row y | 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 | middle | greatest | columns of 2 or more | columns of 0
+   placed drawn   |   365 |   1   1   6   1   7   1   1   1   1   1   1   8   8   8   9   9   8   8   9   9   9   2   2   1   1   1   1   1 |    1.5 |        9 |                   14 |            0
+   second drawn   |   366 |   4   5   6   6   6   7   7   7   7   8   8   7   7   9   9   8   8   8   9   8   9   8   9   8   1   9   7   8 |    8.0 |        9 |                   27 |            0
+   A to the 197   |   366 |   5   6   6   6   6   7   7   7   7   1   1   7   7   9   9   8   8   8   9   8   9   8   9   8   1   9   1   8 |    7.0 |        9 |                   24 |            0
+   B to no paint  |   366 |   4   5   6   6   6   8   8   8   8   8   8   8   8   7   9   8   8   8   9   8   9   2   9   9   2  10   1   9 |    8.0 |       10 |                   27 |            0
+   SET 1 by I     |   366 |   5   4   6   6   7   7   7   7   7   7   7   8   8   9   9   8   8   8   9   8   9   8   9   8   1   9   7   8 |    8.0 |        9 |                   27 |            0
+   SET 1 by A     |   366 |   5   6   6   6   7   7   7   7   7   7   7   8   8   9   9   8   8   8   9   8   9   8   9   8   1   1   1   8 |    7.5 |        9 |                   25 |            0
+   SET 1 by B     |   366 |   4   5   6   6   6   7   7   7   7   7   7   8   7   9   9   8   8   8   9   8   9   8   9   8   1   9   7   8 |    7.5 |        9 |                   27 |            0
+   line's row y1  | row y | 
+   placed drawn   |   365 | 365 365 365 364 365 364 365 365 365 365 365 365 365 365 365 365 365 365 365 365 365 365 365 365 365 365 365 365
+   second drawn   |   366 | 365 365 365 366 366 366 366 366 366 365 365 366 366 366 366 366 366 366 366 366 366 366 366 366 366 366 366 366
+   A to the 197   |   366 | 365 365 365 366 366 366 366 366 366 365 365 366 366 366 366 366 366 366 366 366 366 366 366 366 366 366 365 366
+   B to no paint  |   366 | 365 365 365 365 365 365 365 365 365 365 365 365 365 365 366 365 366 366 366 366 366 365 366 365 365 365 365 365
+   SET 1 by I     |   366 | 365 367 365 365 365 366 366 366 366 366 366 365 365 366 366 366 366 366 366 366 366 366 366 366 366 366 366 366
+   SET 1 by A     |   366 | 365 365 365 366 365 366 366 366 366 366 366 365 365 366 366 366 366 366 366 366 366 366 366 366 366 365 365 366
+   SET 1 by B     |   366 | 365 365 365 366 365 366 366 366 366 366 366 365 366 366 366 366 366 366 366 366 366 366 366 366 366 366 366 366
+===== C: (2) THE SUM AGAINST THE STILL AS DRAWN AT ITS FAR END
+   the window x 600..690, y 340..400 holds 5551 px; px the model holds (a point of the 197 feeds them): 186; px that differ between the two drawn stills: 170, of them held by the model: 170, NOT held: 0
+   B to no paint against placed drawn: px that differ 175 (greatest difference of one channel 167; by 1: 26, by 2 to 5: 28, by 6 to 20: 54, by more: 67); of them not held by the model 0 (greatest 0); in U4's region (317 px read by the recipe in either picture): 43 differ, greatest 39, not held 0
+   B to no paint against placed drawn: columns whose height differs: 18 of 28 (higher in the sum: 14, lower in the sum: 4); columns whose line's row differs: 9
+   A to the 197 against second drawn: px that differ 175 (greatest difference of one channel 166; by 1: 29, by 2 to 5: 31, by 6 to 20: 92, by more: 23); of them not held by the model 0 (greatest 0); in U4's region (281 px read by the recipe in either picture): 19 differ, greatest 25, not held 0
+   A to the 197 against second drawn: columns whose height differs: 5 of 28 (higher in the sum: 2, lower in the sum: 3); columns whose line's row differs: 1
+===== bare: (1) THE 28 COLUMNS' HEIGHTS OF THE LOWER LIP'S RED (the tool's column recipe against rows_of() on the 7 pictures: EQUAL)
+   column x       | row y | 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 | middle | greatest | columns of 2 or more | columns of 0
+   placed drawn   |   366 |   1   1   1   1   1   1   1   1   1   1   2   2   8   9   9   9   9   3   3   2   3   1   2   1   1   2   1   1 |    1.0 |        9 |                   13 |            0
+   second drawn   |   365 |   4   3   6   5   5   7   7   6   8   2   2   2   2   8   2   2   2   3   3   2   3   2   2   2   2   2   2   1 |    2.0 |        8 |                   27 |            0
+   A to the 197   |   365 |   6   6   1   6   5   8   7   6   9   1   2   2   2   8   8   7   2   3   3   2   3   1   2   1   1   2   2   1 |    2.5 |        9 |                   22 |            0
+   B to no paint  |   365 |   5   5   6   6   7   8   8   8   9   2   2   2   2   8   2   2   3   3   2   2   3   2   2   2   2   2   2   3 |    2.5 |        9 |                   28 |            0
+   SET 1 by I     |   365 |   6   5   6   5   1   7   7   6   9   8   1   1   1   8   2   2   2   3   3   2   3   2   2   2   2   1   1   1 |    2.0 |        9 |                   21 |            0
+   SET 1 by A     |   365 |   1   6   1   6   1   1   7   1   1   1   1   1   1   8   8   7   2   3   3   2   3   1   2   1   1   1   1   1 |    1.0 |        8 |                   12 |            0
+   SET 1 by B     |   365 |   5   3   6   5   5   7   7   6   8   2   1   1   2   8   2   2   2   3   3   2   3   2   2   2   2   1   1   1 |    2.0 |        8 |                   23 |            0
+   line's row y1  | row y | 
+   placed drawn   |   366 | 365 365 365 365 365 365 365 365 365 365 365 365 366 366 366 366 366 365 365 365 365 366 366 366 366 365 365 365
+   second drawn   |   365 | 365 365 365 366 367 366 366 367 366 365 365 365 365 366 366 366 365 365 365 365 365 366 366 366 366 365 365 367
+   A to the 197   |   365 | 365 365 365 366 367 365 366 367 365 365 365 365 365 366 366 366 365 365 365 365 365 366 366 366 366 365 365 367
+   B to no paint  |   365 | 365 365 365 365 365 365 365 365 365 365 365 365 365 366 366 366 365 365 365 365 365 366 366 366 366 365 365 365
+   SET 1 by I     |   365 | 365 367 364 366 365 366 366 367 365 366 366 366 366 366 366 366 365 365 365 365 365 366 366 366 366 366 367 367
+   SET 1 by A     |   365 | 365 365 365 366 365 365 366 365 365 365 366 366 366 366 366 366 365 365 365 365 365 366 366 366 366 366 367 367
+   SET 1 by B     |   365 | 365 365 365 366 366 366 366 367 366 365 366 366 366 366 366 366 365 365 365 365 365 366 366 366 366 366 367 367
+===== bare: (2) THE SUM AGAINST THE STILL AS DRAWN AT ITS FAR END
+   the window x 600..690, y 340..400 holds 5551 px; px the model holds (a point of the 197 feeds them): 254; px that differ between the two drawn stills: 224, of them held by the model: 224, NOT held: 0
+   B to no paint against placed drawn: px that differ 236 (greatest difference of one channel 155; by 1: 37, by 2 to 5: 32, by 6 to 20: 58, by more: 109); of them not held by the model 0 (greatest 0); in U4's region (310 px read by the recipe in either picture): 56 differ, greatest 57, not held 0
+   B to no paint against placed drawn: columns whose height differs: 21 of 28 (higher in the sum: 15, lower in the sum: 6); columns whose line's row differs: 2
+   A to the 197 against second drawn: px that differ 236 (greatest difference of one channel 161; by 1: 37, by 2 to 5: 35, by 6 to 20: 128, by more: 36); of them not held by the model 0 (greatest 0); in U4's region (282 px read by the recipe in either picture): 48 differ, greatest 24, not held 0
+   A to the 197 against second drawn: columns whose height differs: 12 of 28 (higher in the sum: 7, lower in the sum: 5); columns whose line's row differs: 2
+===== bare: (3) THE COLUMNS WHOSE HEIGHT DIFFERS BETWEEN B SUMMED TO NO PAINT AND THE PLACED STILL AS DRAWN (red number = 100 (R - G) / (R + G + B); the height counts px from 2 below the line's row whose red number is no less than the half-way mark, plus 1)
+   x 624 placed drawn  : height 1 | line's row y 365 | skin 10.77 | peak 14.23 | half-way mark 12.50 | red number down from y 367: 12.4 14.2 13.9 13.4 12.7 11.6 11.6 10.8 11.0 10.9 10.8 10.7 10.9
+   x 624 B to no paint : height 5 | line's row y 365 | skin 10.78 | peak 15.09 | half-way mark 12.93 | red number down from y 367: 15.1 14.1 13.9 13.4 12.7 11.6 11.6 10.8 11.0 10.9 10.8 10.7
+   x 625 placed drawn  : height 1 | line's row y 365 | skin 10.65 | peak 14.05 | half-way mark 12.35 | red number down from y 367: 12.1 14.0 13.9 14.0 12.6 12.5 12.0 11.4 11.1 11.0 10.8 10.6 10.5
+   x 625 B to no paint : height 5 | line's row y 365 | skin 10.80 | peak 15.34 | half-way mark 13.07 | red number down from y 367: 15.3 14.9 13.9 14.0 12.6 12.5 12.0 11.4 11.1 11.0 10.8 10.6
+   x 626 placed drawn  : height 1 | line's row y 365 | skin 10.62 | peak 14.29 | half-way mark 12.45 | red number down from y 367: 11.9 14.3 14.2 14.2 13.3 12.5 12.1 11.7 11.3 11.0 10.8 10.6 10.4
+   x 626 B to no paint : height 6 | line's row y 365 | skin 10.81 | peak 14.58 | half-way mark 12.70 | red number down from y 367: 14.6 14.6 14.2 14.2 13.3 12.5 12.1 11.7 11.3 11.0 10.8 10.6
+   x 627 placed drawn  : height 1 | line's row y 365 | skin 10.56 | peak 14.55 | half-way mark 12.55 | red number down from y 367: 12.2 14.4 14.6 14.3 13.7 12.8 12.3 12.0 11.5 11.0 11.0 10.4 10.3
+   x 627 B to no paint : height 6 | line's row y 365 | skin 10.81 | peak 15.46 | half-way mark 13.13 | red number down from y 367: 15.5 15.0 14.6 14.3 13.7 12.8 12.3 12.0 11.5 11.0 11.0 10.4
+   x 628 placed drawn  : height 1 | line's row y 365 | skin 10.58 | peak 14.75 | half-way mark 12.67 | red number down from y 367: 12.1 14.4 14.3 14.8 13.9 13.2 12.5 12.2 11.6 11.3 10.9 10.5 10.3
+   x 628 B to no paint : height 7 | line's row y 365 | skin 10.91 | peak 15.38 | half-way mark 13.15 | red number down from y 367: 14.9 15.4 14.3 14.8 13.9 13.2 12.5 12.2 11.6 11.3 10.9 10.5
+   x 629 placed drawn  : height 1 | line's row y 365 | skin 10.38 | peak 14.58 | half-way mark 12.48 | red number down from y 367: 12.2 14.0 13.9 14.4 14.6 13.9 13.4 12.5 11.8 11.1 10.5 10.6 10.1
+   x 629 B to no paint : height 8 | line's row y 365 | skin 10.72 | peak 15.57 | half-way mark 13.15 | red number down from y 367: 15.4 15.6 14.4 14.4 14.6 13.9 13.4 12.5 11.8 11.1 10.5 10.6
+   x 630 placed drawn  : height 1 | line's row y 365 | skin 10.47 | peak 14.75 | half-way mark 12.61 | red number down from y 367: 11.5 13.4 13.7 14.3 14.8 14.0 13.8 12.7 11.8 11.1 10.7 10.5 10.2
+   x 630 B to no paint : height 8 | line's row y 365 | skin 10.77 | peak 15.49 | half-way mark 13.13 | red number down from y 367: 15.5 13.8 14.1 14.3 14.8 14.0 13.8 12.7 11.8 11.1 10.7 10.5
+   x 631 placed drawn  : height 1 | line's row y 365 | skin 10.41 | peak 15.04 | half-way mark 12.73 | red number down from y 367: 11.1 12.8 14.0 14.4 15.0 14.2 13.3 12.8 11.9 11.2 10.9 10.3 10.1
+   x 631 B to no paint : height 8 | line's row y 365 | skin 10.78 | peak 15.04 | half-way mark 12.91 | red number down from y 367: 14.6 14.5 14.0 14.4 15.0 14.2 13.3 12.8 11.9 11.2 10.9 10.3
+   x 632 placed drawn  : height 1 | line's row y 365 | skin 10.40 | peak 15.08 | half-way mark 12.74 | red number down from y 367: 11.4 12.8 13.8 14.6 15.1 14.4 13.7 13.1 11.9 11.4 11.0 10.5 9.7
+   x 632 B to no paint : height 9 | line's row y 365 | skin 10.96 | peak 15.08 | half-way mark 13.02 | red number down from y 367: 14.9 14.9 13.8 14.6 15.1 14.4 13.7 13.1 11.9 11.4 11.0 10.5
+   x 633 placed drawn  : height 1 | line's row y 365 | skin 10.21 | peak 15.23 | half-way mark 12.72 | red number down from y 367: 12.2 12.4 13.8 14.2 14.9 15.2 14.7 13.8 12.5 11.8 10.8 10.2 9.6
+   x 633 B to no paint : height 2 | line's row y 365 | skin 10.94 | peak 15.59 | half-way mark 13.26 | red number down from y 367: 15.6 13.1 13.8 14.2 14.9 15.2 14.7 13.8 12.5 11.8 10.8 10.2
+   x 636 placed drawn  : height 8 | line's row y 366 | skin 10.17 | peak 15.06 | half-way mark 12.61 | red number down from y 368: 12.7 12.8 14.3 15.1 14.5 14.2 13.5 12.4 11.6 11.1 10.1 9.3
+   x 636 B to no paint : height 2 | line's row y 365 | skin 10.96 | peak 17.05 | half-way mark 14.01 | red number down from y 367: 17.1 13.9 12.8 14.3 15.1 14.5 14.2 13.5 12.4 11.6 11.1 10.1
+   x 637 placed drawn  : height 9 | line's row y 366 | skin 10.13 | peak 14.88 | half-way mark 12.50 | red number down from y 368: 13.3 13.1 13.5 14.4 14.9 13.8 13.3 12.6 12.1 11.2 10.2 9.0
+   x 637 B to no paint : height 8 | line's row y 366 | skin 11.16 | peak 14.88 | half-way mark 13.02 | red number down from y 368: 14.5 13.1 13.5 14.4 14.9 13.8 13.3 12.6 12.1 11.2 10.2
+   x 638 placed drawn  : height 9 | line's row y 366 | skin 10.54 | peak 14.47 | half-way mark 12.50 | red number down from y 368: 13.6 13.4 13.7 14.3 14.4 14.5 13.2 12.9 12.2 11.7 10.2 9.7
+   x 638 B to no paint : height 2 | line's row y 366 | skin 11.38 | peak 15.45 | half-way mark 13.41 | red number down from y 368: 15.4 13.4 13.7 14.3 14.4 14.5 13.2 12.9 12.2 11.7 10.2
+   x 639 placed drawn  : height 9 | line's row y 366 | skin 10.62 | peak 15.10 | half-way mark 12.86 | red number down from y 368: 14.4 13.7 13.7 14.7 15.1 15.0 13.3 13.0 12.8 11.7 10.4 9.8
+   x 639 B to no paint : height 2 | line's row y 366 | skin 11.63 | peak 16.71 | half-way mark 14.17 | red number down from y 368: 16.7 13.7 13.7 14.7 15.1 15.0 13.3 13.0 12.8 11.7 10.4
+   x 640 placed drawn  : height 9 | line's row y 366 | skin 10.64 | peak 15.05 | half-way mark 12.85 | red number down from y 368: 14.4 13.3 14.1 15.1 15.0 14.7 13.3 13.0 12.4 11.6 10.5 9.8
+   x 640 B to no paint : height 3 | line's row y 365 | skin 11.48 | peak 16.73 | half-way mark 14.10 | red number down from y 367: 16.7 16.2 13.3 14.1 15.1 15.0 14.7 13.3 13.0 12.4 11.6 10.5
+   x 642 placed drawn  : height 3 | line's row y 365 | skin 10.76 | peak 16.52 | half-way mark 13.64 | red number down from y 367: 16.5 14.4 13.4 13.4 14.2 14.7 14.7 13.8 12.4 12.2 11.8 10.8 9.7
+   x 642 B to no paint : height 2 | line's row y 365 | skin 11.59 | peak 19.59 | half-way mark 15.59 | red number down from y 367: 19.6 15.4 14.1 13.4 14.2 14.7 14.7 13.8 12.4 12.2 11.8 10.8
+   x 645 placed drawn  : height 1 | line's row y 366 | skin 10.94 | peak 14.51 | half-way mark 12.72 | red number down from y 368: 12.6 11.8 13.0 13.9 14.5 14.2 13.0 12.1 12.2 12.0 11.1 9.8
+   x 645 B to no paint : height 2 | line's row y 366 | skin 11.76 | peak 14.80 | half-way mark 13.28 | red number down from y 368: 14.8 12.1 13.0 13.9 14.5 14.2 13.0 12.1 12.2 12.0 11.1
+   x 647 placed drawn  : height 1 | line's row y 366 | skin 10.98 | peak 14.35 | half-way mark 12.66 | red number down from y 368: 12.2 11.7 12.8 13.9 14.2 14.3 13.4 12.1 11.8 11.7 11.1 10.2
+   x 647 B to no paint : height 2 | line's row y 366 | skin 11.51 | peak 14.74 | half-way mark 13.13 | red number down from y 368: 14.7 11.7 12.8 13.9 14.2 14.3 13.4 12.1 11.8 11.7 11.1
+   x 648 placed drawn  : height 1 | line's row y 366 | skin 10.90 | peak 14.17 | half-way mark 12.53 | red number down from y 368: 11.7 11.3 13.1 13.6 13.9 14.2 13.3 12.3 11.9 11.7 10.9 10.1
+   x 648 B to no paint : height 2 | line's row y 366 | skin 11.50 | peak 14.17 | half-way mark 12.83 | red number down from y 368: 13.3 11.3 13.1 13.6 13.9 14.2 13.3 12.3 11.9 11.7 10.9
+   x 650 placed drawn  : height 1 | line's row y 365 | skin 10.57 | peak 13.65 | half-way mark 12.11 | red number down from y 367: 11.8 10.2 10.8 12.6 13.1 13.7 13.4 12.7 11.6 11.0 10.9 10.7 10.1
+   x 650 B to no paint : height 2 | line's row y 365 | skin 10.87 | peak 15.79 | half-way mark 13.33 | red number down from y 367: 15.8 11.5 10.8 12.6 13.1 13.7 13.4 12.7 11.6 11.0 10.9 10.7
+   x 651 placed drawn  : height 1 | line's row y 365 | skin 10.47 | peak 13.36 | half-way mark 11.92 | red number down from y 367: 11.0 10.2 10.7 12.5 12.9 13.4 13.0 12.1 11.5 11.1 10.7 10.7 10.1
+   x 651 B to no paint : height 3 | line's row y 365 | skin 10.84 | peak 14.89 | half-way mark 12.86 | red number down from y 367: 14.9 12.9 10.7 12.5 12.9 13.4 13.0 12.1 11.5 11.1 10.7 10.7
+===== bare: (4) THE COLUMNS WHERE SET 1 READS 2 OR MORE BY B AND 1 OR LESS BY A: the points of the 163 that feed the px the recipe reads there (weight = the point's share of those px' sums, all three channels, in hundredths of the column's whole fed weight)
+   x 624: height 1 by A, 5 by B, 6 by I (placed drawn 1, second drawn 4); px read 10, of them held by the model 2; points feeding: 5, of them among the 34 held OUT: 4 | 5777 LOWER OUT 56; 5793 LOWER DARK 41; 5792 LOWER OUT 3; 5756 LOWER OUT 1; 5776 LOWER OUT 0
+   x 626: height 1 by A, 6 by B, 6 by I (placed drawn 1, second drawn 6); px read 10, of them held by the model 2; points feeding: 3, of them among the 34 held OUT: 0 | 26518 LOWER DARK 51; 26519 LOWER DARK 38; 5823 LOWER DARK 11
+   x 628: height 1 by A, 5 by B, 1 by I (placed drawn 1, second drawn 5); px read 11, of them held by the model 3; points feeding: 4, of them among the 34 held OUT: 0 | 5839 LOWER OUT 62; 5823 LOWER DARK 19; 5838 UPPER DARK 11; 5849 LOWER DARK 7
+   x 629: height 1 by A, 7 by B, 7 by I (placed drawn 1, second drawn 7); px read 11, of them held by the model 3; points feeding: 5, of them among the 34 held OUT: 0 | 5839 LOWER OUT 54; 5849 LOWER DARK 40; 5860 LOWER DARK 6; 5858 UPPER DARK 1; 5838 UPPER DARK 0
+   x 631: height 1 by A, 6 by B, 6 by I (placed drawn 1, second drawn 6); px read 12, of them held by the model 2; points feeding: 4, of them among the 34 held OUT: 0 | 5967 LOWER DARK 41; 5860 LOWER DARK 35; 5966 LOWER LIGHT 0.25 15; 5867 UPPER DARK 9
+   x 632: height 1 by A, 8 by B, 9 by I (placed drawn 1, second drawn 8); px read 11, of them held by the model 3; points feeding: 7, of them among the 34 held OUT: 0 | 5967 LOWER DARK 61; 5966 LOWER LIGHT 0.25 32; 5860 LOWER DARK 5; 5867 UPPER DARK 2; 5965 UPPER DARK (the line's own) 0; 5874 UPPER DARK (the line's own) 0; 5952 LOWER DARK 0
+   x 633: height 1 by A, 2 by B, 8 by I (placed drawn 1, second drawn 2); px read 10, of them held by the model 3; points feeding: 5, of them among the 34 held OUT: 0 | 5966 LOWER LIGHT 0.25 40; 5967 LOWER DARK 30; 5952 LOWER DARK 24; 5965 UPPER DARK (the line's own) 5; 5951 LOWER DARK 0
+   x 636: height 1 by A, 2 by B, 1 by I (placed drawn 8, second drawn 2); px read 10, of them held by the model 1; points feeding: 2, of them among the 34 held OUT: 0 | 5981 LOWER OUT 94; 6009 LOWER DARK 6
+   x 645: height 1 by A, 2 by B, 2 by I (placed drawn 1, second drawn 2); px read 10, of them held by the model 2; points feeding: 2, of them among the 34 held OUT: 0 | 6443 LOWER DARK 97; 6385 LOWER DARK 3
+   x 647: height 1 by A, 2 by B, 2 by I (placed drawn 1, second drawn 2); px read 10, of them held by the model 1; points feeding: 2, of them among the 34 held OUT: 0 | 6513 LOWER DARK 74; 6385 LOWER DARK 26
+   x 648: height 1 by A, 2 by B, 2 by I (placed drawn 1, second drawn 2); px read 10, of them held by the model 1; points feeding: 2, of them among the 34 held OUT: 0 | 6513 LOWER DARK 84; 6485 LOWER DARK 16
+   points feeding one or more of those columns: 26; by number with the count of columns: 5756(1) 5776(1) 5777(1) 5792(1) 5793(1) 5823(2) 5838(2) 5839(2) 5849(2) 5858(1) 5860(3) 5867(2) 5874(1) 5951(1) 5952(2) 5965(2) 5966(3) 5967(3) 5981(1) 6009(1) 6385(2) 6443(1) 6485(1) 6513(2) 26518(1) 26519(1)
+ended after 12 s; peak memory 586 MB
