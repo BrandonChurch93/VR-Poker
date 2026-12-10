@@ -1,0 +1,66 @@
+THE NIGHTS' THREE PLAYS AS ROWS OF tests/men.pacestep, READ ON THE BASE'S src AND ON THE READ-BACK BUILD (the lead's B5576 (2); Dec 9, 2026, written 8:18 PM MT, clock read)
+Builder: /root/men_glass_holds_builder. Bars before the rows: prints/pace-rule-read/pacestep.nights.bars.txt (9699053054bc9eebf1ac8789afd3ce27eeb553c8).
+Each read MEASURED on its clean commit, the file alone (tsc exit 0 first). Both commits are on scratch branches of mine, named to no one.
+None of the three rows is pinned or marked. ALL THREE ARE RED ON BOTH COMMITS, by name below.
+
+T2 = 5382089a1d038231452ab5ad2ac4678a4f3f797d (parent 16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950: its src, the rows added; scratch/men_glass_holds_builder-pacebar-nights)
+  men.pacestep | Tests  17 failed | 7 passed (24) | 39 s | free 2125 -> 2124 MB
+  the 21 rows that were there: 14 red (the 7 count rows and the 7 rows THE BAR, which the TEST commit 16fbd8cb means red on the base's src), 7 green (the N0 rows).
+  MEASURED P1: Vince, night.first seed 1987, idle.0 from tick 29660, the look changed on tick 29660: 7.5 s; the start is there; 
+      6 of 33 whole steps over the band's pace, the most over by 1.0590 degrees: whole step 7 (tick 29684, idle-at-the-table.1 step 
+      0): the turn 2.5396 -> 1.2306 degrees, moved 1.3090, the band widens 0.25; NO BAR: the drawn turn furthest from the look's own 
+      0.0083 degrees, whole step 8 (tick 29688): drawn 0.0083, the look's own 0.0000 degrees; the drawn turn, whole step by whole 
+      step, degrees: before 1.1842 1:2.0071 2:2.0083 3:2.0928 4:2.4936 5:3.1028 6:2.5396 7:1.2306 8:0.0083 9:0.0000 10:0.0000 
+      11:0.0000 12:0.0000 13:0.0000 14:0.0000 15:0.0000 16:0.0000 17:0.0000 18:0.0000 19:0.0000 20:0.0000 21:0.0000 22:0.0000 
+      23:0.0000 24:0.0000 25:0.0000 26:0.0000 27:0.0000 28:0.0000 29:0.0000 30:0.0000 31:0.0000 32:0.0000 33:0.0000
+  MEASURED P2: Donnie, night.first seed 1987, play with his chain.0 from tick 62232, the look changed on tick 62244: 7.9 s; the 
+      start is there; 3 of 19 whole steps over the band's pace, the most over by 3.8470 degrees: whole step 4 (tick 62244, 
+      idle-at-the-table.3 step 3): the turn 0.7500 -> 4.8470 degrees, moved 4.0970, the band widens 0.25; NO BAR: the drawn turn 
+      furthest from the look's own 2.3779 degrees, whole step 3 (tick 62240): drawn 0.7500, the look's own 3.1279 degrees; the drawn 
+      turn, whole step by whole step, degrees: before 0.0000 1:0.0000 2:0.5000 3:0.7500 4:4.8470 5:4.9757 6:4.9798 7:5.0073 8:5.0450 
+      9:4.7323 10:3.9598 11:2.8000 12:1.0733 13:0.0000 14:0.0000 15:0.0000 16:0.0000 17:0.0000 18:0.0000 19:-0.0592
+  MEASURED P3: Donnie, night.first seed 2, laugh.2 from tick 48068, the look changed on tick 48072: 10.2 s; the start is there; 
+      5 of 25 whole steps over the band's pace, the most over by 2.7859 degrees: whole step 2 (tick 48072, laugh.3 step 1): the turn 
+      4.4775 -> 1.4416 degrees, moved 3.0359, the band widens 0.25; NO BAR: the drawn turn furthest from the look's own 1.1477 
+      degrees, whole step 1 (tick 48068): drawn 4.4775, the look's own 3.3298 degrees; the drawn turn, whole step by whole step, 
+      degrees: before 4.7275 1:4.4775 2:1.4416 3:1.1309 4:0.7334 5:0.3655 6:0.1004 7:0.0000 8:0.0000 9:0.0000 10:0.0000 11:0.0000 
+      12:0.0000 13:0.0000 14:0.0000 15:0.0000 16:0.0000 17:-0.3233 18:-0.9185 19:-1.1996 20:-1.1426 21:-0.9870 22:-0.7985 23:-0.6267 
+      24:-0.5077 25:-0.4676
+
+B2 = b3b2c01baa416900fa6aa0c587d1c75c812fb6a3 (parent da87694ef7d5b457f66983f2e004dc8608cf6fb0, the read-back build, NOT NAMED; the same test file; scratch/men_glass_holds_builder-paceback-nights)
+  men.pacestep | Tests  3 failed | 21 passed (24) | 43 s | free 2124 -> 2125 MB
+  the 21 rows that were there: 21 green.
+  MEASURED P1: Vince, night.first seed 1987, idle.0 from tick 29660, the look changed on tick 29660: 7.6 s; the start is there; 
+      1 of 33 whole steps over the band's pace, the most over by 0.5729 degrees: whole step 1 (tick 29660, idle-at-the-table.1 step 
+      0): the turn 1.1842 -> 2.0071 degrees, moved 0.8229, the band widens 0.25; NO BAR: the drawn turn furthest from the look's own 
+      2.0396 degrees, whole step 8 (tick 29688): drawn 2.0396, the look's own 0.0000 degrees; the drawn turn, whole step by whole 
+      step, degrees: before 1.1842 1:2.0071 2:2.0083 3:2.0928 4:2.3428 5:2.5928 6:2.5396 7:2.2896 8:2.0396 9:0.8528 10:0.0000 
+      11:0.0000 12:0.0000 13:0.0000 14:0.0000 15:0.0000 16:0.0000 17:0.0000 18:0.0000 19:0.0000 20:0.0000 21:0.0000 22:0.0000 
+      23:0.0000 24:0.0000 25:0.0000 26:0.0000 27:0.0000 28:0.0000 29:0.0000 30:0.0000 31:0.0000 32:0.0000 33:0.0000
+  MEASURED P2: Donnie, night.first seed 1987, play with his chain.0 from tick 62232, the look changed on tick 62244: 8.3 s; the 
+      start is there; 1 of 19 whole steps over the band's pace, the most over by 4.0970 degrees: whole step 4 (tick 62244, 
+      idle-at-the-table.3 step 3): the turn 0.5000 -> 4.8470 degrees, moved 4.3470, the band widens 0.25; NO BAR: the drawn turn 
+      furthest from the look's own 2.6279 degrees, whole step 3 (tick 62240): drawn 0.5000, the look's own 3.1279 degrees; the drawn 
+      turn, whole step by whole step, degrees: before 0.0000 1:0.0000 2:0.2500 3:0.5000 4:4.8470 5:4.9757 6:4.9798 7:5.0073 8:5.0450 
+      9:4.7323 10:3.9598 11:2.8000 12:1.3000 13:0.0000 14:0.0000 15:0.0000 16:0.0000 17:0.0000 18:0.0000 19:-0.0592
+  MEASURED P3: Donnie, night.first seed 2, laugh.2 from tick 48068, the look changed on tick 48072: 10.5 s; the start is there; 
+      1 of 25 whole steps over the band's pace, the most over by 2.7859 degrees: whole step 2 (tick 48072, laugh.3 step 1): the turn 
+      4.4775 -> 1.4416 degrees, moved 3.0359, the band widens 0.25; NO BAR: the drawn turn furthest from the look's own 1.1477 
+      degrees, whole step 1 (tick 48068): drawn 4.4775, the look's own 3.3298 degrees; the drawn turn, whole step by whole step, 
+      degrees: before 4.7275 1:4.4775 2:1.4416 3:1.1916 4:0.9416 5:0.6916 6:0.4416 7:0.1916 8:0.0000 9:0.0000 10:0.0000 11:0.0000 
+      12:0.0000 13:0.0000 14:0.0000 15:0.0000 16:0.0000 17:-0.3233 18:-0.9185 19:-1.1996 20:-1.1426 21:-0.9870 22:-0.7985 23:-0.6267 
+      24:-0.5077 25:-0.4676
+
+RED BY NAME, on the build (B2), one whole step in each play, each the step on which the look changes or the action's first:
+  P1 Vince idle seed 1987: whole step 1 (tick 29660, the look changed on it): the turn 1.1842 -> 2.0071 degrees, 0.8229 against 0.25.
+  P2 Donnie play with his chain seed 1987: whole step 4 (tick 62244, the look changed on it): 0.5000 -> 4.8470, 4.3470 against 0.25
+     (on the base's src 0.7500 -> 4.8470, 4.0970: the build's step there is 0.25 degree LONGER than the base's, its walk standing lower before it).
+  P3 Donnie laugh seed 2: whole step 2 (tick 48072, the look changed on it): 4.4775 -> 1.4416, 3.0359 against 0.25, the same step as on the base's src.
+WHAT WAS READ BESIDE IT (the probe's files of the base, a count, not a proof): on those ticks the turn 'before' that the band is
+  laid about is itself another number than on the step before (P2: 0.0000 -> 4.1598 degrees; P3: 4.7275 -> 1.5662), and the read-back
+  of da87694e walks from that 'before'. A cause is not named here beyond that read; no mend is begun (B5568 (5)).
+CORRECTION OF MY NOTE (paceback.note.print.txt item 5): its 'full walk' reckoning does not take that step at the look's change, so its
+  4.0970 and 3.1271 degrees at Donnie's ticks 62244 and 48088 are the walk standing behind a turn that the base AND the build da87694e
+  both draw in one whole step. On tick 62244 the build draws the base's turn (4.8470 degrees); on tick 48088 it draws 0.4416
+  against the base's 0.1004, where the note's reckoned walk stood at 3.2275 (the probe's files, a count, not a proof).
+NOT COVERED: every other play of the nights; the film tier; the men drawn smooth; other seeds.
