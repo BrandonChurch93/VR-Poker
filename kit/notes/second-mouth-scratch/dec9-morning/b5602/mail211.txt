@@ -1,0 +1,14 @@
+Mail 211, mouth_builder_second, clock read 8:50:27 PM MT Dec 9. Memory free 7162 MB, disk free 3156 MB. A read alone: no build, no draw.
+
+Rough page row 9 (low points 3 against 6 to 8), tree bcbbbe7cec31, red at 8:26 PM.
+- The rule (MEASURED, read of the page test at bcbbbe7ce, lines 535 to 541): a level run is neighbouring columns on one y; a low point is such a run with a higher edge on both sides. A notch 1 px deep counts.
+- The edge by column on base (the page's print): his centrals one run at y 109 (38 px), the laterals at y 106, 6 px each, the canines' tips at y 105. The laterals are stairs between central and canine, no notch on either side: no low point. Low points: the two canines and the centrals' one run.
+- Cause, the same as row 4's (read of piece.rough.npz): each rough front tooth's biting edge is 3 points on one y (centrals 0.08 and 0.15 mm, laterals 0.78 and 0.85 mm); only the canines' corners stand higher (0.97 mm against 0.07).
+- Two kinds, in words only:
+  (i) corners up (rr1's kind). MEASURED on rr1: low points 3 to 4, level run 38 to 11, but the middle's height falls 19.4 to 18.3 px, so the ends' rows go farther (taper 0.821 | 0.771 to 0.948 | 0.890) and row 3 turns red (0.723 against 0.72).
+  (ii) middles down: the front middle point of the 4 incisors' biting edges (points 88, 11, 103, 26) lower by about 0.5 to 0.9 mm, corners left. Reckoned, UNKNOWN until drawn: low points 6 (2 centrals, 2 laterals, 2 canines); level run under 14; the middle's height grows, so the ends' rows 5, 8 and 11 would move toward their bars and not away; row 3's light UNKNOWN; outline px more; row 7's light UNKNOWN. In the piece the lower row's top stands at y 1.64 mm, z -3.34 and behind; the points to lower stand at z -1.05 to -1.23, in front of it.
+- (ii) is one kind for rows 4 and 9 together. It changes the rough piece's shape by a scratch copy through --piece, tool unchanged, film bytes the same.
+- I build neither without your word. If you say yes to (ii): bars first in a words-only commit, row 9 and row 4 red first on bcbbbe7cec31, one draw.
+
+Open with you: rr1's miss (mail 209 B), the seat's 2 px and the points' cost (209 C), row 2's read (210). Next mail when your word comes or by 9:35 PM MT with the next read (rough row 10: 1 point of 4 columns at x 234 to 237).
+Files: /tmp/r69/mail211.txt, goes to the tools branch with the next push. Nothing attached.
