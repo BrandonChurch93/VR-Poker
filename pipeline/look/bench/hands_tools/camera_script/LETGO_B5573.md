@@ -47,3 +47,37 @@ hand does stays UNKNOWN (B5363) and is said so: no row here is driven by tracked
   nights (night.first, seeds 1, 2, 3, 5, 1987, his tool) read the same sha256 on his tree alone and on the merge.
 - (d) B5378 (4) as said above.
 - No bar of any other row moves. No test's limit is lengthened. Nothing is named before (a) to (c) are printed.
+
+## Added 8:52 PM MT, Dec 9: what was read (all MEASURED by this unit unless said)
+
+Commits on scratch/hands_unit_twentyfive-letgo: the bars 11a6436033790b310cfeec98a9d93c1cbff000c9; the rows, red,
+5de6442195ee6f7be725003311e17261c56a4f5e; the one line 43d4117243584e1d3d5dc936a578b4c12858de8c
+(src/hands/system.ts, two lines added: a remark and
+`else if (st.gripBlend >= 1 && existing.where !== "hand") letGo = true;`).
+
+- (a) tests/hands.letgo-taken.test.ts on 5de64421: 3 failed, 1 passed of 4 ((T1), (T2), (T3) red: the slice still
+  names the keys on N + 1; (T4) green). On 43d41172: 4 of 4.
+- Printed, no bar, on the stand-in table after the line: the scripted hand that goes on naming holds the keys again
+  from N + 2 (60 of 60 ticks); the mouse's hand and the hand that names nothing: 0 of 60.
+- (b) The hands' whole group (npx vitest run --project unit --project nights tests/hands.): before, on 5de64421, 88
+  files, 3 failed, 85 passed; 537 tests, 8 failed, 528 passed, 1 expected fail. After, on 43d41172: 88 files, 2
+  failed, 86 passed; 537 tests, 5 failed, 531 passed, 1 expected fail. The one difference by file and by test's
+  name: (T1) to (T3). Red before and after alike, by name on this base: sleeve-folds 1, camera-tips (C18) to (C21).
+- (b) The nights. line_ticks (hand.whole, 9,300 ticks; the lines said and the pinned captions), seeds 1987, 2, 5, 9:
+  the same sha256 before and after, 64050c8b…, c56bbec8…, f748019c…, 6375cf4a…. A stronger read by a probe (not
+  committed): the hands' slice and every thing's row on every tick, then the whole world at the end, the same four
+  nights: the same sha256 before and after, 21a481d7…, fd571111…, 627b6537…, ed72bf32…. In them 21,066 hand-ticks
+  of a whole hold; the thing's where is "hand" on every one but 2 (the fan with no shape for one tick on seeds 2 and
+  9, the let-go that stood before). The group's own printed world hash (hands.sentto, seed 1987): a01122e2…, the same.
+- (c) On the merge's tree 0323c70ba65dba8ba6025a0747d41db52d3ac9ff (43d41172 with the first table's
+  15e565a9140bccfab68502ddbda9cfa6609daf5b, no conflict, a tree only, no commit): tests/table.pothand.test.ts 3 of
+  3; his five nights by his tool (blob fa778737) read the sha256 he mailed at 8:35 PM, each of the five:
+  seed 1 c32f1753…, seed 2 df6a96a1…, seed 3 90ee34bc…, seed 5 4008aac5…, seed 1987 6c970046….
+- His rows and nights hold the piece by the table's own call, not through the hands' system, so they cannot see
+  the line. A probe (not committed) that does: night.first seed 2, the list read, a scripted hand takes the pot's
+  piece nearest the seat through the hands' system and goes on naming it. Whole on tick 11,106; the table ends the
+  hold on N = 15,662 (came_back on pot). WITHOUT the line the slice names the piece on 240 of the 240 ticks after
+  N while the piece goes its way and rests on tick 15,693. WITH the line the slice reads null on N + 1, and on
+  N + 2 the hand that still names the piece takes it again out of the air where it let it go: held on 239 of 240
+  ticks, never landed. NOT MET by name: "a thing in the air" is ended for one tick only when a script goes on
+  naming. No second line is built: the choice is the lead's.
