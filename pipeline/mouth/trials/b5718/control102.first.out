@@ -1,0 +1,119 @@
+read102.py lay (CONTROL): THE CONTROL: VT101f against itself 80d6a64d; the base VT101f 80d6a64d
+   (Q1) the widest speech, close: px with a cell of the lower teeth 2612 in 5 groups; the row 2574 px; px apart from the row 38 (0 asked)
+   (Q1) the laugh's peak, close: px with a cell of the lower teeth 1520 in 1 groups; the row 1520 px; px apart from the row 0 (0 asked)
+read102.py lay: (Q1) the rule (P6) on film by the lay: 38 px at the widest speech (38 on the base), 0 px at the laugh's peak: NOT MET
+---- exit 8 of: lay
+read102.py bar4 /dev/shm/mi/vt101/run101.out (CONTROL): THE CONTROL: VT101f against itself 80d6a64d; the base VT101f 80d6a64d
+   ==== THE WIDEST SPEECH; film, VT101f: sha256 80d6a64d, 24524 rows, 43171 triangles
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+   ==== THE LAUGH'S PEAK; film, VT101f: sha256 80d6a64d, 24524 rows, 43171 triangles
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+read102.py bar4: (Q6) bar 4 on the built file: lines read 6 of 6, px counts [0, 0, 0, 0, 0, 0, 0, 0] (all 0 asked): MET
+---- exit 0 of: bar4 /dev/shm/mi/vt101/run101.out
+read102.py q3 wide 13.3 (CONTROL): THE CONTROL: VT101f against itself 80d6a64d; the base VT101f 80d6a64d
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5718/read102.py", line 40, in <module>
+    p, fov = sys.argv[2], sys.argv[3]; n = pose(p); X, Y = xy(n, fov); Tt = n["T"]; held = np.where(np.isin(Tt, ROWS8).any(1) & (n["kind"] == 4))[0]; hx, hy = X[Tt[held]], Y[Tt[held]]
+                                                           ~~^^^^^^^^
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5718/read102.py", line 31, in xy
+    t = math.tan(math.radians(float(fov) / 2)); globals()["T"] = n["T"]; globals()["Z"] = n["Z"]; return (n["v"] @ n["r"] / n["Z"] / (t * 1280 / 720) + 1) / 2 * 1280, (1 - n["v"] @ n["u"] / n["Z"] / t) / 2 * 720
+                              ~~~~~^^^^^
+ValueError: could not convert string to float: '/dev/shm/mi/vh2/page_weights.laugh.rough.placed.json'
+---- exit 1 of: q3 wide 13.3
+read102.py q3 laugh 13.3 (CONTROL): THE CONTROL: VT101f against itself 80d6a64d; the base VT101f 80d6a64d
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5718/read102.py", line 40, in <module>
+    p, fov = sys.argv[2], sys.argv[3]; n = pose(p); X, Y = xy(n, fov); Tt = n["T"]; held = np.where(np.isin(Tt, ROWS8).any(1) & (n["kind"] == 4))[0]; hx, hy = X[Tt[held]], Y[Tt[held]]
+                                                           ~~^^^^^^^^
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5718/read102.py", line 31, in xy
+    t = math.tan(math.radians(float(fov) / 2)); globals()["T"] = n["T"]; globals()["Z"] = n["Z"]; return (n["v"] @ n["r"] / n["Z"] / (t * 1280 / 720) + 1) / 2 * 1280, (1 - n["v"] @ n["u"] / n["Z"] / t) / 2 * 720
+                              ~~~~~^^^^^
+ValueError: could not convert string to float: '/dev/shm/mi/vh2/page_weights.laugh.rough.placed.json'
+---- exit 1 of: q3 laugh 13.3
+read102.py q3 wide 70 (CONTROL): THE CONTROL: VT101f against itself 80d6a64d; the base VT101f 80d6a64d
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5718/read102.py", line 40, in <module>
+    p, fov = sys.argv[2], sys.argv[3]; n = pose(p); X, Y = xy(n, fov); Tt = n["T"]; held = np.where(np.isin(Tt, ROWS8).any(1) & (n["kind"] == 4))[0]; hx, hy = X[Tt[held]], Y[Tt[held]]
+                                                           ~~^^^^^^^^
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5718/read102.py", line 31, in xy
+    t = math.tan(math.radians(float(fov) / 2)); globals()["T"] = n["T"]; globals()["Z"] = n["Z"]; return (n["v"] @ n["r"] / n["Z"] / (t * 1280 / 720) + 1) / 2 * 1280, (1 - n["v"] @ n["u"] / n["Z"] / t) / 2 * 720
+                              ~~~~~^^^^^
+ValueError: could not convert string to float: '/dev/shm/mi/vh2/page_weights.laugh.rough.placed.json'
+---- exit 1 of: q3 wide 70
+read102.py q3 laugh 70 (CONTROL): THE CONTROL: VT101f against itself 80d6a64d; the base VT101f 80d6a64d
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5718/read102.py", line 40, in <module>
+    p, fov = sys.argv[2], sys.argv[3]; n = pose(p); X, Y = xy(n, fov); Tt = n["T"]; held = np.where(np.isin(Tt, ROWS8).any(1) & (n["kind"] == 4))[0]; hx, hy = X[Tt[held]], Y[Tt[held]]
+                                                           ~~^^^^^^^^
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5718/read102.py", line 31, in xy
+    t = math.tan(math.radians(float(fov) / 2)); globals()["T"] = n["T"]; globals()["Z"] = n["Z"]; return (n["v"] @ n["r"] / n["Z"] / (t * 1280 / 720) + 1) / 2 * 1280, (1 - n["v"] @ n["u"] / n["Z"] / t) / 2 * 720
+                              ~~~~~^^^^^
+ValueError: could not convert string to float: '/dev/shm/mi/vh2/page_weights.laugh.rough.placed.json'
+---- exit 1 of: q3 laugh 70
+read102.py g1 (CONTROL): THE CONTROL: VT101f against itself 80d6a64d; the base VT101f 80d6a64d
+lowrow100.py (WORDS_c3.md): film VT99f 8d1974f4, its wide close still v99B_f13; the lower teeth: triangles 1452, rows 804; rows of them whose stored colour differs from today's VT96f: 0
+1. px with a cell of the lower teeth 2612 in 5 groups; the main row 2574 px, its triangles seen 202, their rows 146, stored colour middle [161, 168, 183]; px apart from the row 38
+   the parts' own px, middle colour lit / flat: showing skin [160, 119, 101] / [255, 255, 255]; skin behind the lips [160, 82, 63] / [255, 255, 255]; upper teeth [216, 188, 173] / [139, 145, 158]; lower teeth [222, 195, 181] / [169, 176, 192]; gums [168, 65, 48] / [38, 9, 9]; tongue [177, 112, 96] / [63, 33, 37]; lining [79, 18, 12] / [28, 7, 6]
+fore101.py: film VT99f, the widest speech close; the left patch 17 px, its core 5 px, the ring 110 px; the 5 rows are held by 16 triangles {'lower teeth': 16}; stored now: [23, 24, 26]; [27, 28, 31]; [24, 25, 27]; [27, 28, 31]; [31, 32, 35]; gums' rows seen in the ring 7, their stored middle [41, 11, 10]
+   THE BASE: film VT101f 80d6a64d, its still, the patch, core and ring of VT101f's lay: the patch 17 px, its core 5 px, the ring 110 px (judged); the core's mean [165, 63, 46], the ring's mean [167, 86, 70]
+      (a) the core's middle luminance 84.0 against the ring's 66.6..138.8: inside; (b) the core's middle red over green 2.625 against the ring's 1.411..2.917: inside; (c) core px outside the ring's least..greatest 0 of 5 (0 at most): inside
+   THE CONTROL: VT101f against itself 80d6a64d, its draw, the SAME px: the patch 17 px, its core 5 px, the ring 110 px (judged); the core's mean [165, 63, 46], the ring's mean [167, 86, 70]
+      (a) the core's middle luminance 84.0 against the ring's 66.6..138.8: inside; (b) the core's middle red over green 2.625 against the ring's 1.411..2.917: inside; (c) core px outside the ring's least..greatest 0 of 5 (0 at most): inside
+   beside: the 5 core px on the trial's draw: [164, 64, 47]; [163, 61, 45]; [168, 64, 47]; [168, 64, 47]; [164, 61, 45]; the 17 patch px's mean [169, 70, 53] (the base's [169, 70, 53])
+read102.py g1: (Q4) (G1) on VT101f's own 17 px, 5 core px and ring: the base holds, the trial holds: MET
+---- exit 0 of: g1
+read102.py close (CONTROL): THE CONTROL: VT101f against itself 80d6a64d; the base VT101f 80d6a64d
+-- THE BASE: film VT101f 80d6a64d, the lay of that file, its still v101B_f13
+   (T1) (P3): all-lining px 19489 (middle luminance 30.5), not judged 0; pale px 26 in 12 groups; the greatest group 7 px at x 634..640, y 414..414; the greatest px over its surround 3.33 times: the greatest group 7 px (under 30 asked): MET
+   (T2) the nick's box x 650..651, y 502..506: cells of the lining 0 of 160 (0.0 px in area); (P7): px tongue by half or more 9535; px in runs of 1 to 3 lining px between two tongue px 0 in 0 groups: MET
+   (T2s) the 8 px of today's (P7) run on this still: luminance 44.2..53.1 (mean 47.7) against the all-tongue px within 3 px of the box (55 px) 44.7..59.9: px outside 2
+-- THE CONTROL: VT101f against itself 80d6a64d, the lay of that file, its still v101B_f13
+   (T1) (P3): all-lining px 19489 (middle luminance 30.5), not judged 0; pale px 26 in 12 groups; the greatest group 7 px at x 634..640, y 414..414; the greatest px over its surround 3.33 times: the greatest group 7 px (under 30 asked): MET
+   (T2) the nick's box x 650..651, y 502..506: cells of the lining 0 of 160 (0.0 px in area); (P7): px tongue by half or more 9535; px in runs of 1 to 3 lining px between two tongue px 0 in 0 groups: MET
+   (T2s) the 8 px of today's (P7) run on this still: luminance 44.2..53.1 (mean 47.7) against the all-tongue px within 3 px of the box (55 px) 44.7..59.9: px outside 2
+   the two: (T1) the greatest pale group: the base 7 px, the trial 7 px (7 or fewer asked); (T2) the base MET, the trial MET; (P7) px the base 0, the trial 0 (0 asked); (T2s) px outside: the base 2, the trial 2 (no more than 2 asked; it stays NOT MET by name at 2); cells whose nearest kind differs between the two lays 0; px of the box that differ between the two stills 0
+read102.py close: (Q5) the widest speech close: (T1) 7 px, (T2) MET, (P7) 0 px, (T2s) 2 px outside, none worse than the base's 7, MET, 0, 2: MET
+---- exit 0 of: close
+read102.py laugh (CONTROL): THE CONTROL: VT101f against itself 80d6a64d; the base VT101f 80d6a64d
+-- THE BASE: film VT101f 80d6a64d, the lay of that file, its still v101B_f13
+   (P3): pale px 338; the greatest group 261 px, mean [171, 126, 94]: the stick (within 30 of [171, 126, 94]); its run 510 px and the px beside are left out
+   (L1) pale px left 77 in 34 groups; the greatest 17 px at x 697..713, y 417..433 (under 30 asked): MET
+   (L2) dark px 0 (0 asked): MET
+-- THE CONTROL: VT101f against itself 80d6a64d, the lay of that file, its draw v101B_f13
+   (P3): pale px 338; the greatest group 261 px, mean [171, 126, 94]: the stick (within 30 of [171, 126, 94]); its run 510 px and the px beside are left out
+   (L1) pale px left 77 in 34 groups; the greatest 17 px at x 697..713, y 417..433 (under 30 asked): MET
+   (L2) dark px 0 (0 asked): MET
+   the two: pale px left (the stick's left out): the base 77, the trial 77; on the trial alone 0; cells whose nearest part differs between the two lays 0; px that differ between the two stills 0
+read102.py laugh: (Q5) the laugh's peak close: (L1) the greatest pale group under 30 px: the base MET, the trial MET; (L2) dark px 0: the base MET, the trial MET: MET
+---- exit 0 of: laugh
+read102.py seat wide (CONTROL): THE CONTROL: VT101f against itself 80d6a64d; the base VT101f 80d6a64d
+   THE BASE: film VT101f 80d6a64d, v101B_f70: all-lining px 493, not judged 0; pale px 0: STICK 0, PAINT 0, LIGHT 0
+   THE CONTROL: VT101f against itself 80d6a64d, v101B_f70: all-lining px 493, not judged 0; pale px 0: STICK 0, PAINT 0, LIGHT 0
+   the two: pale px the base 0, the trial 0; pale on both 0; on the trial alone 0; on the base alone 0; cells whose nearest part differs between the two lays 0; px of the box that differ between the two stills 0
+read102.py seat: (Q5) (P3s) on film from the seat, the widest speech: 0: the trial 0 ({'STICK': 0, 'PAINT': 0, 'LIGHT': 0}), on the trial alone 0; the base 0: MET
+---- exit 0 of: seat wide
+read102.py seat laugh (CONTROL): THE CONTROL: VT101f against itself 80d6a64d; the base VT101f 80d6a64d
+   the stick (seat100.py's own, from today's close still): run 515 px, 137 px of the box
+   THE BASE: film VT101f 80d6a64d, v101B_f70: all-lining px 119, not judged 0; pale px 7 at x 644..647, y 371..372: STICK 7, PAINT 0, LIGHT 0
+      (644, 371): 1.52 times (luminance 50.5 against 33.1); lit [91, 41, 25]; flat [28, 7, 6], 0.94 times its surround's: STICK
+      (645, 371): 4.88 times (luminance 161.6 against 33.1); lit [203, 154, 115]; flat [28, 7, 6], 0.94 times its surround's: STICK
+      (646, 371): 4.75 times (luminance 157.3 against 33.1); lit [201, 149, 111]; flat [28, 7, 6], 0.95 times its surround's: STICK
+      (647, 371): 3.90 times (luminance 123.8 against 31.7); lit [172, 114, 79]; flat [28, 7, 6], 0.98 times its surround's: STICK
+      (645, 372): 1.59 times (luminance 52.6 against 33.1); lit [87, 45, 27]; flat [30, 8, 7], 1.00 times its surround's: STICK
+      (646, 372): 3.61 times (luminance 119.6 against 33.1); lit [160, 112, 76]; flat [30, 8, 7], 1.00 times its surround's: STICK
+      (647, 372): 4.91 times (luminance 162.6 against 33.1); lit [204, 155, 116]; flat [30, 8, 7], 1.04 times its surround's: STICK
+   THE CONTROL: VT101f against itself 80d6a64d, v101B_f70: all-lining px 119, not judged 0; pale px 7 at x 644..647, y 371..372: STICK 7, PAINT 0, LIGHT 0
+      (644, 371): 1.52 times (luminance 50.5 against 33.1); lit [91, 41, 25]; flat [28, 7, 6], 0.94 times its surround's: STICK
+      (645, 371): 4.88 times (luminance 161.6 against 33.1); lit [203, 154, 115]; flat [28, 7, 6], 0.94 times its surround's: STICK
+      (646, 371): 4.75 times (luminance 157.3 against 33.1); lit [201, 149, 111]; flat [28, 7, 6], 0.95 times its surround's: STICK
+      (647, 371): 3.90 times (luminance 123.8 against 31.7); lit [172, 114, 79]; flat [28, 7, 6], 0.98 times its surround's: STICK
+      (645, 372): 1.59 times (luminance 52.6 against 33.1); lit [87, 45, 27]; flat [30, 8, 7], 1.00 times its surround's: STICK
+      (646, 372): 3.61 times (luminance 119.6 against 33.1); lit [160, 112, 76]; flat [30, 8, 7], 1.00 times its surround's: STICK
+      (647, 372): 4.91 times (luminance 162.6 against 33.1); lit [204, 155, 116]; flat [30, 8, 7], 1.04 times its surround's: STICK
+   the two: pale px the base 7, the trial 7; pale on both 7; on the trial alone 0; on the base alone 0; cells whose nearest part differs between the two lays 0; px of the box that differ between the two stills 0
+read102.py seat: (Q5) (P3s) on film from the seat, the laugh: 7 or fewer and 0 on the trial alone: the trial 7 ({'STICK': 7, 'PAINT': 0, 'LIGHT': 0}), on the trial alone 0; the base 7: MET
+---- exit 0 of: seat laugh

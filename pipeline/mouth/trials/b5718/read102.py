@@ -9,14 +9,16 @@ process (the older tools' own heads are run as they stand and would tread on eac
   laugh                    (Q5) (L1) at the laugh's peak close (read100.py's lay_of and judge, run as they stand)
   seat <pose>              (Q5) (P3s) on film from the seat (seat100.py's seat, stick and judge, as seat102.py ran them)
 With CONTROL=1 in the environment the 'trial' is VT101f itself and its own stills (the tool's control before the build: every step must read the base's own
-numbers and 0 px of difference). No build, no draw; no file changed."""
+numbers and 0 px of difference). No build, no draw; no file changed.
+ONE MEND, found by the control before the build (control102.first.out): step q3 read its pose and angle from the command's words after pale2.py's head
+had put bar4s.py's words in their place; they are now kept at the top (ARGS). The other ten control steps ran to their ends and are not changed."""
 import sys, os, re, math, json, hashlib, numpy as np
-STEP = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__)); TR = os.path.abspath(f"{HERE}/.."); CONTROL = os.environ.get("CONTROL") == "1"
+ARGS = list(sys.argv); STEP = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__)); TR = os.path.abspath(f"{HERE}/.."); CONTROL = os.environ.get("CONTROL") == "1"
 V101 = "/dev/shm/mi/vt101/VT101f/vince-head.film.glb"; NEW = V101 if CONTROL else "/dev/shm/mi/vt102/VT102f/vince-head.film.glb"; LB, LN = "v101B", ("v101B" if CONTROL else "v102B"); ROWS8 = np.array([23933, 23934, 23939, 23940, 24071, 24072, 24077, 24078])
 TAG0 = "THE BASE: film VT101f 80d6a64d"; TAG1 = ("THE CONTROL: VT101f against itself" if CONTROL else "THE TRIAL: film VT102f") + f" {hashlib.sha256(open(NEW, 'rb').read()).hexdigest()[:8]}"
 def png(lbl, fov, pose): return f"/dev/shm/mi/lit/{lbl}_f{'13' if float(fov) < 20 else '70'}/vince_film_cam_{'laugh' if pose == 'laugh' else 'aaWidest'}.png"
 def end(ok, what): print(f"read102.py {STEP}: {what}: {'MET' if ok else 'NOT MET'}"); sys.exit(0 if ok else 8)
-print(f"read102.py {' '.join(sys.argv[1:])}{' (CONTROL)' if CONTROL else ''}: {TAG1}; the base VT101f 80d6a64d")
+print(f"read102.py {' '.join(ARGS[1:])}{' (CONTROL)' if CONTROL else ''}: {TAG1}; the base VT101f 80d6a64d")
 if STEP == "bar4":
     out = open(sys.argv[2]).read(); lines = [l for l in out.split("\n") if re.match(r"\s+(THROUGH:|PAST BACK:|at the seat's own size)", l)]; nums = [int(q) for l in lines for q in re.findall(r"(?:on|area on) (\d+) px", l)]
     for l in out.split("\n"):
@@ -37,7 +39,7 @@ if STEP == "lay":
     end(res == [0, 0], f"(Q1) the rule (P6) on film by the lay: {res[0]} px at the widest speech (38 on the base), {res[1]} px at the laugh's peak")
 if STEP == "q3":
     from PIL import Image
-    p, fov = sys.argv[2], sys.argv[3]; n = pose(p); X, Y = xy(n, fov); Tt = n["T"]; held = np.where(np.isin(Tt, ROWS8).any(1) & (n["kind"] == 4))[0]; hx, hy = X[Tt[held]], Y[Tt[held]]
+    p, fov = ARGS[2], ARGS[3]; n = pose(p); X, Y = xy(n, fov); Tt = n["T"]; held = np.where(np.isin(Tt, ROWS8).any(1) & (n["kind"] == 4))[0]; hx, hy = X[Tt[held]], Y[Tt[held]]
     x0, y0, x1, y1 = max(int(np.floor(hx.min())) - 4, 0), max(int(np.floor(hy.min())) - 4, 0), min(int(np.ceil(hx.max())) + 4, 1279), min(int(np.ceil(hy.max())) + 4, 719); al = np.zeros((720, 1280), bool); ncell = 0
     if x1 >= x0 and y1 >= y0:
         tid, zf = lay(X, Y, x0, y0, x1 - x0 + 1, y1 - y0 + 1, CE); cm = np.isin(tid, held); ncell = int(cm.sum()); m = np.zeros((720, 1280), bool); m[y0:y1 + 1, x0:x1 + 1] = cm.any(0); al = ndi.binary_dilation(m, structure=E8, iterations=3)
