@@ -14,8 +14,9 @@ Tools: pr1_why.py (pr1.why.out), pr1_why2.py (pr1.why2.g4.out, pr1.why2.g8.out).
     (At some lifted points the wall held another normal, up to 101.8 degrees off; none of those shows in a changed px.)
 (D) The colour laid on the 55 points, read at the px middle: NOT the cause of the falls. MEASURED.
     The trial's px colour is under the base's at 0 of 3,000 px. At the 5 dark px it is the base's (13.3 to 14.5 x1000, equal).
-    It IS the cause of the light spot: 94.8 x1000 where the wall holds 14.2 to 14.9 (6.5 times), and rough draws that at Lum 84 to 103
-    where film drew ps1's same colour at 49 to 61.
+    It IS the cause of the light spot: 94.8 x1000 where the wall holds 14.2 to 14.9 (6.5 times), and rough draws that at Lum 61.8 to 127.2
+    (median 89.3, the 19 px of full weight at the middle) where film drew ps1's same colour at 49 to 61.
+    (Corrected 4:50 AM: the first push of this file said 84 to 103; that was the middle of the range, not the range.)
 So by the files, read at px middles, nothing differs at the 5 dark px. The cause lies in how the tier draws.
 (E) The rough tier's draw: MEASURED as far as files reach; the cause itself STATED by me, not shown by a draw.
     MEASURED by file (src/capture/api.ts 322-323, src/core/sampler.ts 216): rough draws ONE sample into a many-sample target
