@@ -1,0 +1,46 @@
+line_less_sum.print.txt -- Vince's head, THE SUM of the lead's B5972 (5) for a FOURTH make on ROUGH ALONE: the third make's rough paint (168 points)
+less the 35 painted points Report 243 names; 133 remain. No head was made; no head file changed. Tool: line_less_sum.py on
+scratch/vince_head_second-tools, pushed before its run (its gates' words are in its head, written before its numbers); run under the cap 2:19:05 to
+2:19:29 PM MT, Dec 10, exit 0, stderr 0 bytes. Every number is MEASURED by that run; a sum is a SUM and no draw. No line is cut. No word is said on
+how a still reads to the eye.
+
+THE GATES (B5972 (5)): ALL PASSED by the sum.
+ G1 by the raster at the laugh's peak, the 133 painted: px outside the mouth box showing a triangle with a painted corner: seat 0, close 0.
+    BUT the margin is 0 px: the nearest such px inside the box lies in the box's own leftmost column in both views (seat x 606, close x 380). The
+    raster is not the page: with the third make it counted 54 and 1,731 px where the draw read 46 and 1,683 differing.
+ G2 R1 on rough: the join's rest (no less than 0.51) A 0.584, B 0.793; the bare rest (no less than 0.484) A 0.627, B 0.843.
+ G3 R2 on rough (no more than 20): the join's rest A 6.1, B 2.4; the bare rest A 4.2, B 1.0.
+ (A: the placed pair's held still summed to the 133 points. B: the third make's drawn still summed to the 133 points. Both must pass.)
+WHAT I EXPECT ON ROUGH (picture B; picture A's in brackets):
+ the join's rest: U1 8 columns with none (15), red; U4 middle 2.5, greatest 5 (6.0, 8), red; U2 2.0 (0.0); U3 0 with none, middle 2.0 (10, 0.0).
+ the bare rest:   U1 5 columns with none (9), red; U4 middle 1.0, greatest 5 (1.0, 8), green; U2 2.5 (2.0); U3 0 with none, middle 2.0 (4, 2.0).
+HOW FAR THE SUM STOOD FROM A DRAW (picture C, the placed still summed to the third make's paint, beside the third make as drawn):
+ the join's rest: R1 0.584 against 0.793 drawn; R2 6.1 against 2.4; U1 21 against 7; U4 middle 6.0 against 2.5.
+ the bare rest:   R1 0.627 against 0.843; R2 4.2 against 1.0; U1 6 against 5; U3 4 with none against 0; U4 1.0 and 8 against 1.0 and 5.
+THE SMILE on rough is NOT summed (I hold no pose of the page's for it): UNKNOWN until drawn.
+THE 133: of rules 1 to 7: 64 of 75; of the ring: 69 of 93; the line's own 47 of 53; on 104 places; at rest in the file x -37.8 .. 48.9 mm.
+
+===== the tool's lines as printed
+the laugh's peak, seat, the third make's 168 painted: px outside the mouth box that show a triangle with a painted corner 54; their painted corners 35 points
+the laugh's peak, close, the third make's 168 painted: px outside the mouth box that show a triangle with a painted corner 1731; their painted corners 35 points
+THE 35: found here 35 points; line_box_look.py's print names 35; the same points: YES
+THE 133: painted points left 133 on 104 places (of rules 1 to 7: 64 of 75; of the ring: 69 of 93; the line's own 47 of 53); they stand at rest in the file x -37.8 .. 48.9 mm, y -119.3 .. -93.6 mm; the 35 taken out: of rules 1 to 7 11, of the ring 24, the line's own 6
+G1 the laugh's peak, seat, the 133 painted: px outside the mouth box that show a triangle with a painted corner: 0 passes; the nearest such px inside the box stands from its left side 0 px, right 17, top 4, bottom 12
+G1 the laugh's peak, close, the 133 painted: px outside the mouth box that show a triangle with a painted corner: 0 passes; the nearest such px inside the box stands from its left side 0 px, right 93, top 27, bottom 72
+BY THE TREE'S READERS, rough, the join's rest from the seat (the pose /tmp/vh/joinrest/L_C_rough/restb.rough.json; film's side: /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png):
+   the held still of the PLACED pair, as drawn: the line's row y 365 | R1 0.467 NOT MET | free of the stick 0.463 | the line's luma 69.9, the lips beside 133.5 | R2 18.2 at x 641 MET | the row over x 637..647: 65 70 73 78 88 77 69 71 70 68 68 || U1 25 with none NOT MET | U2 0.0 NOT MET | U3 11 with none, middle 0.0 NOT MET | U4 middle 1.0, greatest 10 NOT MET
+   the THIRD MAKE, as DRAWN: the line's row y 365 | R1 0.793 MET | free of the stick 0.831 | the line's luma 3.8, the lips beside 18.3 | R2 2.4 at x 641 MET | the row over x 637..647: 3 4 4 5 6 4 4 4 4 4 3 || U1 7 with none NOT MET | U2 2.0 MET | U3 0 with none, middle 2.0 MET | U4 middle 2.5, greatest 5 NOT MET
+   C, the CHECK: the placed still summed to the third make's paint (622 px changed): the line's row y 365 | R1 0.584 MET | free of the stick 0.623 | the line's luma 15.3, the lips beside 37.1 | R2 6.1 at x 641 MET | the row over x 637..647: 13 15 16 17 21 17 15 15 15 15 15 || U1 21 with none NOT MET | U2 0.0 NOT MET | U3 10 with none, middle 0.0 NOT MET | U4 middle 6.0, greatest 8 NOT MET
+   A, the placed still summed to the 133 points (538 px changed): the line's row y 365 | R1 0.584 MET | free of the stick 0.582 | the line's luma 15.3, the lips beside 37.1 | R2 6.1 at x 641 MET | the row over x 637..647: 13 15 16 17 21 17 15 15 15 15 15 || U1 15 with none NOT MET | U2 0.0 NOT MET | U3 10 with none, middle 0.0 NOT MET | U4 middle 6.0, greatest 8 NOT MET
+   B, the third make's drawn still summed to the 133 points (127 px changed): the line's row y 365 | R1 0.793 MET | free of the stick 0.798 | the line's luma 3.8, the lips beside 18.3 | R2 2.4 at x 641 MET | the row over x 637..647: 3 4 4 5 6 4 4 4 4 4 3 || U1 8 with none NOT MET | U2 2.0 MET | U3 0 with none, middle 2.0 MET | U4 middle 2.5, greatest 5 NOT MET
+BY THE TREE'S READERS, rough, the bare rest from the seat (the pose /tmp/vh/pw/restb.rough.json; film's side: /tmp/vh/lower4/drawB/vince_film_seat_rest.png):
+   the held still of the PLACED pair, as drawn: the line's row y 365 | R1 0.484 NOT MET | free of the stick 0.486 | the line's luma 61.0, the lips beside 115.6 | R2 12.9 at x 641 MET | the row over x 637..647: 60 64 69 73 76 62 55 61 62 63 65 || U1 18 with none NOT MET | U2 0.0 NOT MET | U3 9 with none, middle 0.0 NOT MET | U4 middle 1.0, greatest 9 MET
+   the THIRD MAKE, as DRAWN: the line's row y 365 | R1 0.843 MET | free of the stick 0.869 | the line's luma 2.8, the lips beside 18.3 | R2 1.0 at x 640 MET | the row over x 637..647: 3 3 4 4 4 4 3 3 3 3 3 || U1 5 with none NOT MET | U2 2.0 MET | U3 0 with none, middle 2.0 MET | U4 middle 1.0, greatest 5 MET
+   C, the CHECK: the placed still summed to the third make's paint (709 px changed): the line's row y 365 | R1 0.627 MET | free of the stick 0.629 | the line's luma 12.3, the lips beside 30.9 | R2 4.2 at x 641 MET | the row over x 637..647: 12 13 15 16 17 14 11 12 12 13 13 || U1 6 with none NOT MET | U2 2.0 MET | U3 4 with none, middle 2.0 NOT MET | U4 middle 1.0, greatest 8 MET
+   A, the placed still summed to the 133 points (619 px changed): the line's row y 365 | R1 0.627 MET | free of the stick 0.602 | the line's luma 12.3, the lips beside 30.9 | R2 4.2 at x 641 MET | the row over x 637..647: 12 13 15 16 17 14 11 12 12 13 13 || U1 9 with none NOT MET | U2 2.0 MET | U3 4 with none, middle 2.0 NOT MET | U4 middle 1.0, greatest 8 MET
+   B, the third make's drawn still summed to the 133 points (138 px changed): the line's row y 365 | R1 0.843 MET | free of the stick 0.848 | the line's luma 2.8, the lips beside 18.3 | R2 1.0 at x 640 MET | the row over x 637..647: 3 3 4 4 4 4 3 3 3 3 3 || U1 5 with none NOT MET | U2 2.5 MET | U3 0 with none, middle 2.0 MET | U4 middle 1.0, greatest 5 MET
+G2, G3 at the join's rest: rough R1 no less than 0.51: A 0.584 passes, B 0.793 passes; rough R2 no more than 20: A 6.1 passes, B 2.4 passes
+   EXPECTED on rough at the join's rest (picture B, picture A's in brackets): U1 8 with none (15); U4 middle 2.5, greatest 5 (6.0, 8); U2 2.0 (0.0); U3 0 with none, middle 2.0 (10, 0.0)
+G2, G3 at the bare rest: rough R1 no less than 0.484: A 0.627 passes, B 0.843 passes; rough R2 no more than 20: A 4.2 passes, B 1.0 passes
+   EXPECTED on rough at the bare rest (picture B, picture A's in brackets): U1 5 with none (9); U4 middle 1.0, greatest 5 (1.0, 8); U2 2.5 (2.0); U3 0 with none, middle 2.0 (4, 2.0)
+THE GATES (B5972 (5)): G1 PASSED. G2 and G3 by picture A pass, by picture B pass. ALL: PASSED
