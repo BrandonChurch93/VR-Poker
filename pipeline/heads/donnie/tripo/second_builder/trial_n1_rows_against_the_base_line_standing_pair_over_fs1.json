@@ -1,0 +1,92 @@
+{
+ "tool": "suite_rows_two_files_by_name.py",
+ "says": "Trial n1 (B5443 (2); not placed, not named beyond the lead) after chains 1 to 6, 8, 9 and the far eye, against the base line s1: the standing pair fitted over the same tree fs1, chains 8 and 9 alone read again in a copy of the folder. It judges nothing.",
+ "checkout": {
+  "commit": "0614cffcf8c174ff946ce48573659bc32061aca0",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "a": {
+  "s1": "pipeline/heads/donnie/tripo/second_builder/suite_rows_standing_pair_over_fs1_in_a_copy_after_chains_8_and_9.json",
+  "rows": 362,
+  "failed": 192
+ },
+ "b": {
+  "n1": "pipeline/heads/donnie/tripo/second_builder/suite_rows_n1_in_the_copy_after_chain_7_far_eye_read_again.json",
+  "rows": 362,
+  "failed": 197
+ },
+ "statesAThenB": {
+  "red by value | red by value": 189,
+  "red, no reading | red, no reading": 3,
+  "pass | red, no reading": 5,
+  "pass | pass": 165
+ },
+ "namesInAAlone": 0,
+ "namesInBAlone": 0,
+ "rowsWhoseStateDiffers": 5,
+ "rowsRedByValueInBothWhoseWordsDiffer": 5,
+ "stateDiffers": [
+  {
+   "name": "Donnie's film head made from Brandon's file (/dev/shm/x/fold.s1/donnie-head.film.glb) is there, and it is the file its json names",
+   "s1": "pass",
+   "n1": "red, no reading",
+   "s1Says": "",
+   "n1Says": "AssertionError: expected 'e04784551acd94fabd5dc4a3d4241173c6205\u2026' to be 'ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd\u2026' // Object.is equality"
+  },
+  {
+   "name": "Donnie's lids on the page: no counted px that touches no px whose middle lies on a ball, in two draws of three (B2013 (2)) film, the preset's first frames (the page's nearest to rest): 0 counted px off the opening's edge in two draws of three",
+   "s1": "pass",
+   "n1": "red, no reading",
+   "s1Says": "",
+   "n1Says": "AssertionError: expected 'ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd\u2026' to be 'e04784551acd94fabd5dc4a3d4241173c6205\u2026' // Object.is equality"
+  },
+  {
+   "name": "Donnie's lids on the page: no counted px that touches no px whose middle lies on a ball, in two draws of three (B2013 (2)) film, the look at his cards: 0 counted px off the opening's edge in two draws of three",
+   "s1": "pass",
+   "n1": "red, no reading",
+   "s1Says": "",
+   "n1Says": "AssertionError: expected 'ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd\u2026' to be 'e04784551acd94fabd5dc4a3d4241173c6205\u2026' // Object.is equality"
+  },
+  {
+   "name": "Donnie's eyes: each painted disc on his painted disc, and no near-black px at the nose corner with the look held on the player (B2150 (4)) film: (b) held on the player from the seat, 13.3 handed to setCamera: near-black px in the nose corner's box 0",
+   "s1": "pass",
+   "n1": "red, no reading",
+   "s1Says": "",
+   "n1Says": "AssertionError: no still of this film head file (sha256 e0478455) at 13.3 in nose_corner_near_black_px_on_the_page.json: expected undefined to be truthy"
+  },
+  {
+   "name": "Donnie's eyes: each painted disc on his painted disc, and no near-black px at the nose corner with the look held on the player (B2150 (4)) film: (b) held on the player from the seat, 26.3 handed to setCamera: near-black px in the nose corner's box 0",
+   "s1": "pass",
+   "n1": "red, no reading",
+   "s1Says": "",
+   "n1Says": "AssertionError: no still of this film head file (sha256 e0478455) at 26.3 in nose_corner_near_black_px_on_the_page.json: expected undefined to be truthy"
+  }
+ ],
+ "wordsDiffer": [
+  {
+   "name": "Donnie's skin is shaded by the moved surface's normal under a face (B2266 (5)) film: in the lips' band at the laugh's peak the shaded normals stand a mean of 5 degrees or less off the moved surface's and no more than 5 in 100 of the moved skin points are off by over 20 degrees, read on this head file",
+   "s1Says": "AssertionError: expected 27.62 to be less than or equal to 5",
+   "n1Says": "AssertionError: expected 27.7 to be less than or equal to 5"
+  },
+  {
+   "name": "Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) film, drawer gl: the chin's depth over the mouth's width is at most the copy's + 0.04, read on this head file",
+   "s1Says": "AssertionError: expected 0.623 to be less than or equal to 0.552",
+   "n1Says": "AssertionError: expected 25 to be +0 // Object.is equality"
+  },
+  {
+   "name": "Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) film, drawer gl: the fold's darkest row over the chin's brightest row is at least the copy's - 0.04, read on this head file",
+   "s1Says": "AssertionError: expected 0.353 to be greater than or equal to 0.52",
+   "n1Says": "AssertionError: expected 25 to be +0 // Object.is equality"
+  },
+  {
+   "name": "Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) film, drawer ss: the chin's depth over the mouth's width is at most the copy's + 0.04, read on this head file",
+   "s1Says": "AssertionError: expected 0.63 to be less than or equal to 0.552",
+   "n1Says": "AssertionError: expected 25 to be +0 // Object.is equality"
+  },
+  {
+   "name": "Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) film, drawer ss: the fold's darkest row over the chin's brightest row is at least the copy's - 0.04, read on this head file",
+   "s1Says": "AssertionError: expected 0.362 to be greater than or equal to 0.52",
+   "n1Says": "AssertionError: expected 25 to be +0 // Object.is equality"
+  }
+ ]
+}
