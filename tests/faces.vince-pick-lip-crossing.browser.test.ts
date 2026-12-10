@@ -1,8 +1,13 @@
-// B4059 (a) (Dec 8, 2026):
+// B4059 (a) (Dec 8, 2026) & B5569 (4) (Dec 9, 2026):
 // At C6.21 frame 40 on both tiers (film, rough), with the head/lower lip painted a flat colour
 // and the toothpick painted a flat colour:
 //   1. The stick's px hidden by the lower lip at the crossing === 0.
 //   2. The stick's lit px on the upper teeth === 0.
+// Mask restated per B5569 (4) (bars unchanged at 0):
+//   - Upper-tooth mask = flat _PART === 1 (teeth_upper) draw at full interior value (partial-coverage
+//     rim px with 128 <= lum < fullVal are set aside, counted, and printed with no bar).
+//   - Count rule unchanged: Math.max(|dr|, |dg|, |db|) > 12 on inner upper-tooth px, bar === 0.
+//   - Old heuristic-mask counts kept in record (on trial make W2: 54 film px = 19 tooth-edge + 35 corner skin, 4 rough px).
 import { beforeAll, describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helper command
 import { openPage } from "../tools/lib/page.mjs";

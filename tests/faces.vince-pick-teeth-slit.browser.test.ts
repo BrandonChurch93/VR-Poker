@@ -1,9 +1,13 @@
-// B3962 (2) (Dec 8, 2026, m263 — pn 67+0 mm carried over pq 67+21 mm) & B4923 (2) (Dec 9, 2026):
+// B3962 (2) (Dec 8, 2026, m263 — pn 67+0 mm carried over pq 67+21 mm), B4923 (2) & B5569 (4) (Dec 9, 2026):
 // At pose c of C6.21 frame 40 on both tiers (film, rough) and both cameras (close, seat):
 //   1. Lit stick px lying on upper-tooth px (_PART === 1, teeth_upper) === 0.
 //   2. Px lighter than the slit's dark inside the slit between two upper teeth === 0.
-// Mask restated per B4923 (2) to read upper teeth by flat _PART colour (_PART === 1) so skin under
-// Vince's light grade (2afd8001) is never taken for teeth; no bar number moved.
+// Mask restated per B4923 (2) and B5569 (4) (bars unchanged at 0):
+//   - Upper-tooth mask = flat _PART === 1 (teeth_upper) draw at full interior value (partial-coverage
+//     rim px with 128 <= lum < fullVal are set aside, counted, and printed with no bar).
+//   - Count rules unchanged: maxDiff > 8 && lum(with) >= 100 && g >= 0.68 * r on inner upper-tooth px (bar === 0),
+//     and maxInc > 8 && lum(with) > lum(no) in inter-tooth slits (bar === 0).
+//   - Old >= 128 rim-included counts kept in record (on trial make W2: film close 29, film seat 3, rough close 1, rough seat 0).
 import { beforeAll, describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helper command
 import { openPage } from "../tools/lib/page.mjs";
