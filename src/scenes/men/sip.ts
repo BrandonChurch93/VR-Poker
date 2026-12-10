@@ -549,3 +549,72 @@ export const worldUnderLook = <W extends { readonly men: unknown }>(w: W, man: s
   const his = { ...men[man]!, lookSince: look.lookSince, lookAt: look.lookAt, lookPoint: look.lookPoint, lookFromPoint: look.lookFromPoint, lookFromEyes: look.lookFromEyes, lookFromShoulders: look.lookFromShoulders, looksLong: look.looksLong };
   return { ...w, men: { ...men, [man]: his } };
 };
+
+// SCRATCH BUILD: THE PACE'S KEEP (the lead's B5891, Dec 10, 2026; one scratch build on a branch of its builder's over
+// the sure stop, named to no one, laid nowhere; the rows: tests/men.pacekeep.test.ts, pushed before it). A MEMORY OF
+// ANSWERS AND NOTHING MORE: what the read-back loop of the pace asked on an earlier drawing (the band's turn of the
+// shoulders on a step behind the one drawn, or that the walk stops there on a sip's edge) is held by the step's tick
+// and answered again where everything it was read under is the same BY VALUE: the keeper's key (`paceKeyOf`: the
+// world's seed, the drawing's kind, and of his slice the action, its variant, its first and last tick, `from`, `cut`,
+// `cutOf`, `before`, `befores`, `homing`, his body's row and his face's row, and the three look fields
+// `worldUnderLook` leaves as they are), and on the step itself the turn before the action, the step's band, whether
+// the drawing is a sip's, and the look the step is read under (`paceLookOf`: the six fields `worldUnderLook` lays
+// over). Where the key differs the keeper is emptied whole. NOT in the key: the tick of the drawing and whatever of
+// the world outside his slice a read at an earlier tick reads today (the things on the table, the player); a kept
+// answer that differs from a fresh going-over for that is the build's stop (B5891 (5)), not a wider key.
+// `PACE_KEEP.on = false`: a drawing reads nothing of any keeper and writes nothing into one (the rows' "fresh").
+// The sentence above ("a drawing keeps nothing between two drawings") is NOT edited on scratch (B5891 (2)).
+export interface PaceKept { readonly turn: number | null; readonly before: number; readonly band: number; readonly sip: boolean; readonly look: string }
+export interface PaceKeeper { key: string; by: unknown; readonly steps: Map<number, PaceKept> }
+const paceKeepers: PaceKeeper[] = [];
+/** The keep's switch and counts (for the rows): asks answered from a keeper, asks made fresh and kept, keepers emptied for a changed key, the most steps one keeper held, the longest key. `tap`: where set, each walk handed to `lookPaced` is pushed onto it. */
+export const PACE_KEEP = {
+  on: true,
+  kept: 0,
+  fresh: 0,
+  drops: 0,
+  mostSteps: 0,
+  mostKeyChars: 0,
+  tap: null as PaceBack[] | null,
+  /** Every keeper emptied. */
+  empty(): void {
+    for (const keeper of paceKeepers) {
+      keeper.key = "";
+      keeper.by = null;
+      keeper.steps.clear();
+    }
+  },
+};
+/** A keeper of its own: one for each man's drawer and one for each man's sum of the head. */
+export const paceKeeper = (): PaceKeeper => {
+  const made: PaceKeeper = { key: "", by: null, steps: new Map() };
+  paceKeepers.push(made);
+  return made;
+};
+type PaceKeyed = Pick<ManState, "action" | "variant" | "actionSince" | "actionUntil" | "from" | "cut" | "cutOf" | "before" | "befores" | "homing" | "lineId" | "lineSince" | "lineUntil" | "lastLineId" | "faceLineId" | "faceLineSince" | "faceLineUntil" | "lookUntil" | "lookVariant" | "lookFromStand">;
+/** The keeper's key, by value (a number as JSON writes it: two numbers that differ are written differently, but for 0 and -0). */
+export const paceKeyOf = (s: Readonly<PaceKeyed>, seed: number, kind: string): string =>
+  JSON.stringify([seed, kind, s.action, s.variant, s.actionSince, s.actionUntil, s.from, s.cut, s.cutOf, s.before, s.befores, s.homing ?? null, s.lineId, s.lineSince, s.lineUntil, s.lastLineId ?? null, s.faceLineId ?? null, s.faceLineSince ?? null, s.faceLineUntil ?? null, s.lookUntil, s.lookVariant, s.lookFromStand]);
+/** The look a step is read under, by value. */
+export const paceLookOf = (s: Readonly<Looked>): string => JSON.stringify([s.lookSince, s.lookAt, s.lookPoint, s.lookFromPoint, s.lookFromEyes, s.lookFromShoulders]);
+/** The keeper's steps under `key` (emptied first where the key, or the object `by`, is another); null while the keep is off. */
+export const paceKeepUnder = (keeper: PaceKeeper, key: string, by: unknown = null): Map<number, PaceKept> | null => {
+  if (!PACE_KEEP.on) return null;
+  if (keeper.key !== key || keeper.by !== by) {
+    if (keeper.steps.size > 0) PACE_KEEP.drops++;
+    keeper.steps.clear();
+    keeper.key = key;
+    keeper.by = by;
+    if (key.length > PACE_KEEP.mostKeyChars) PACE_KEEP.mostKeyChars = key.length;
+  }
+  return keeper.steps;
+};
+/** True where the kept answer of a step was read under the same four as now. */
+export const paceKeptSame = (was: Readonly<PaceKept> | undefined, before: number, band: number, sip: boolean, look: string): was is PaceKept =>
+  was !== undefined && Object.is(was.before, before) && Object.is(was.band, band) && was.sip === sip && was.look === look;
+/** After a drawing: the size counted; over 80 steps held, the steps before `low` (the furthest tick a drawing on this step asks) are let go. */
+export const paceKeepTrim = (steps: Map<number, PaceKept>, low: number): void => {
+  if (steps.size > PACE_KEEP.mostSteps) PACE_KEEP.mostSteps = steps.size;
+  if (steps.size <= 80) return;
+  for (const tick of [...steps.keys()]) if (tick < low) steps.delete(tick);
+};

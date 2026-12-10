@@ -36,7 +36,7 @@ import { faceRowWorld, withBodyBreath } from "./facerow";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
 import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
-import { lookAsOf, lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, walkSure, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, worldUnderLook, type LookOff, type PaceBack, type SipRow } from "./sip";
+import { lookAsOf, lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, PACE_KEEP, paceKeeper, paceKeepTrim, paceKeepUnder, paceKeptSame, paceKeyOf, paceLookOf, walkSure, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, worldUnderLook, type LookOff, type PaceBack, type SipRow } from "./sip";
 
 type Q = [number, number, number, number];
 
@@ -188,6 +188,8 @@ export interface HeadSum {
 export const makeHeadSum = (spec: HeadSpec): HeadSum => {
   const { man, book, names, table } = spec;
   const sips: ReadonlyMap<string, SipRow> = new Map(Object.entries(table.sips));
+  // SCRATCH BUILD (B5891): the pace's keep of this one (src/scenes/men/sip.ts, `PACE_KEEP`).
+  const paceKept = paceKeeper();
   // The share of the look's turn and of the breath's rise a sip takes off on a drawn pose (his man.ts, `off`), and
   // what is taken off the look's turn (`offs` for Vince: by the side of the shoulders' yaw; `off` for Donnie).
   const offOf = (d: Readonly<Drawn>): number => lookOffAt(sips, d, SIP_RELEASE[man]);
@@ -533,28 +535,50 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
         const turns: number[] = [];
         const paces: number[] = [];
         let far = paceStep;
+        const keep = paceKeepUnder(paceKept, paceKeyOf(s, world.seed, `sum ${stepped ? "stepped" : "smooth"}${o.breathAct === false ? " no breath act" : ""}${o.lines ? " lines given" : ""}`), o.lines ?? c);
         for (let i = 1; i <= PACE_BACK_STEPS[man] && paceStep - i >= 1; i++) {
           const wasTick = s.actionSince + (steps - 1 - i) * k;
           // TRIAL (B5691 (1)): a step before the look's change is read under the look that was on then, where the turn before was too.
           const sWas = s.lookSince > wasTick ? (s.actionSince >= 1 && lookAsOf(s, s.actionSince - 1) ? lookAsOf(s, wasTick) : null) : s;
           if (!sWas) break;
-          const nowWas = drawnAt(book, s, wasTick, k, names);
-          if (isSip(nowWas) !== sip) break;
-          const drawnWas = lateDrawn(table.late, world as unknown as LateWorld, s, nowWas, spec.clipOf, (of) => enteredAt(book, of, k, names));
-          const heldWas = sips.has(nowWas.name) && nowWas.step > 0 ? boundOn(nowWas.name) : null;
           const bandWas = shouldersBandAt(paceStep - i);
-          lookThen = sWas === s ? null : sWas;
-          try {
-            turns.unshift(faceOn(laidOf(drawnWas), wasTick, sip ? 0 : offsOf(nowWas), heldWas, { before: pace.before, band: bandWas, sip }, true).shoulders.yaw);
-          } finally {
-            lookThen = null;
+          // SCRATCH BUILD (B5891; src/scenes/men/sip.ts, `PACE_KEEP`): the step's answer of an earlier drawing, where it was read under the same; else asked fresh as before and kept.
+          const lookWas = keep ? paceLookOf(sWas) : "";
+          const was = keep?.get(wasTick);
+          let turn: number | null = null;
+          if (paceKeptSame(was, pace.before, bandWas, sip, lookWas)) {
+            turn = was.turn;
+            PACE_KEEP.kept++;
+          } else {
+            const nowWas = drawnAt(book, s, wasTick, k, names);
+            if (isSip(nowWas) === sip) {
+              const drawnWas = lateDrawn(table.late, world as unknown as LateWorld, s, nowWas, spec.clipOf, (of) => enteredAt(book, of, k, names));
+              const heldWas = sips.has(nowWas.name) && nowWas.step > 0 ? boundOn(nowWas.name) : null;
+              lookThen = sWas === s ? null : sWas;
+              try {
+                turn = faceOn(laidOf(drawnWas), wasTick, sip ? 0 : offsOf(nowWas), heldWas, { before: pace.before, band: bandWas, sip }, true).shoulders.yaw;
+              } finally {
+                lookThen = null;
+              }
+            }
+            if (keep) {
+              keep.set(wasTick, { turn, before: pace.before, band: bandWas, sip, look: lookWas });
+              PACE_KEEP.fresh++;
+            }
           }
+          if (turn === null) break;
+          turns.unshift(turn);
           paces.unshift(bandWas - shouldersBandAt(paceStep - i - 1));
           far = paceStep - i;
           // TRIAL OF ITS OWN (B5759; src/scenes/men/sip.ts, `walkSure`): THE SURE STOP. Before the look's change the walk stops where no older step can change the turn.
           if (sWas !== s && far > 1 && walkSure(pace.before, shouldersBandAt(far - 1), turns, paces)) break;
         }
-        if (turns.length > 0) pace = { ...pace, back: { from: far === 1 ? pace.before : turns[0]!, turns, paces, pace: Math.max(0, pace.band - shouldersBandAt(paceStep - 1)) } };
+        if (keep) paceKeepTrim(keep, s.actionSince + (steps - 1 - PACE_BACK_STEPS[man]) * k);
+        if (turns.length > 0) {
+          const back: PaceBack = { from: far === 1 ? pace.before : turns[0]!, turns, paces, pace: Math.max(0, pace.band - shouldersBandAt(paceStep - 1)) };
+          pace = { ...pace, back };
+          PACE_KEEP.tap?.push(back);
+        }
       }
     }
     let face = faceOn(laid, tick, offs, held, pace);

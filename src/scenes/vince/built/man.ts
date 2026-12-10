@@ -20,7 +20,7 @@ import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { sinceBodyStep, withShouldersHeld, yawKeptIn } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
-import { lookAsOf, lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, walkSure, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, worldUnderLook, sipRowOf, type HoldPose, type LookOff, type PaceBack, type SipRow } from "../../men/sip";
+import { lookAsOf, lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, PACE_KEEP, paceKeeper, paceKeepTrim, paceKeepUnder, paceKeptSame, paceKeyOf, paceLookOf, walkSure, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, worldUnderLook, sipRowOf, type HoldPose, type LookOff, type PaceBack, type SipRow } from "../../men/sip";
 
 export const BREATH_M = VINCE.idle.breathM;
 export const CHEST = "chest";
@@ -172,6 +172,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   const c = options.config;
   const clock = clockNumbers(c);
   const k = clock.tickHz / clock.puppetStepHz;
+  // SCRATCH BUILD (B5891): the pace's keep of this one (src/scenes/men/sip.ts, `PACE_KEEP`).
+  const paceKept = paceKeeper();
   const root = new THREE.Group();
   root.name = "vince.built";
   root.add(options.body);
@@ -624,31 +626,53 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
               const turns: number[] = [];
               const paces: number[] = [];
               let far = paceStep;
+              const keep = paceKeepUnder(paceKept, paceKeyOf(s, world.seed, man.stepped ? "draw stepped" : "draw smooth"));
               for (let i = 1; i <= PACE_BACK_STEPS.Vince && paceStep - i >= 1; i++) {
                 const wasTick = s.actionSince + (steps - 1 - i) * k;
                 // TRIAL (B5691 (1)): a step before the look's change is read under the look that was on then, where the turn before was too.
                 const sWas = s.lookSince > wasTick ? (s.actionSince >= 1 && lookAsOf(s, s.actionSince - 1) ? lookAsOf(s, wasTick) : null) : s;
                 if (!sWas) break;
-                const nowWas: Now = performanceAt(s, wasTick, k, names);
-                if ((nowWas.as === "PLAYS" && sips.has(nowWas.name)) !== sip) break;
-                const drawnWas: Now = man.reach ? man.reach.drawnOf(world, s, nowWas, (of) => enteredOf(of ?? s, k, names)) : nowWas;
-                const heldWas = sips.has(nowWas.name) && nowWas.step > 0 ? boundOn(nowWas.name) : null;
-                poseDrawn(drawnWas);
-                settle();
                 const bandWas = shouldersBandAt(paceStep - i);
-                const offsWas = sip ? 0 : lookOffsAt(sips, nowWas, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince);
-                lookThen = sWas === s ? null : sWas;
-                try {
-                  turns.unshift(faceOf(wasTick, offsWas, heldWas, { before: pace.before, band: bandWas, sip }, true).shoulders.yaw);
-                } finally {
-                  lookThen = null;
+                // SCRATCH BUILD (B5891; src/scenes/men/sip.ts, `PACE_KEEP`): the step's answer of an earlier drawing, where it was read under the same; else asked fresh as before and kept.
+                const lookWas = keep ? paceLookOf(sWas) : "";
+                const was = keep?.get(wasTick);
+                let turn: number | null = null;
+                if (paceKeptSame(was, pace.before, bandWas, sip, lookWas)) {
+                  turn = was.turn;
+                  PACE_KEEP.kept++;
+                } else {
+                  const nowWas: Now = performanceAt(s, wasTick, k, names);
+                  if ((nowWas.as === "PLAYS" && sips.has(nowWas.name)) === sip) {
+                    const drawnWas: Now = man.reach ? man.reach.drawnOf(world, s, nowWas, (of) => enteredOf(of ?? s, k, names)) : nowWas;
+                    const heldWas = sips.has(nowWas.name) && nowWas.step > 0 ? boundOn(nowWas.name) : null;
+                    poseDrawn(drawnWas);
+                    settle();
+                    const offsWas = sip ? 0 : lookOffsAt(sips, nowWas, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince);
+                    lookThen = sWas === s ? null : sWas;
+                    try {
+                      turn = faceOf(wasTick, offsWas, heldWas, { before: pace.before, band: bandWas, sip }, true).shoulders.yaw;
+                    } finally {
+                      lookThen = null;
+                    }
+                  }
+                  if (keep) {
+                    keep.set(wasTick, { turn, before: pace.before, band: bandWas, sip, look: lookWas });
+                    PACE_KEEP.fresh++;
+                  }
                 }
+                if (turn === null) break;
+                turns.unshift(turn);
                 paces.unshift(bandWas - shouldersBandAt(paceStep - i - 1));
                 far = paceStep - i;
                 // TRIAL OF ITS OWN (B5759; src/scenes/men/sip.ts, `walkSure`): THE SURE STOP. Before the look's change the walk stops where no older step can change the turn.
                 if (sWas !== s && far > 1 && walkSure(pace.before, shouldersBandAt(far - 1), turns, paces)) break;
               }
-              if (turns.length > 0) pace = { ...pace, back: { from: far === 1 ? pace.before : turns[0]!, turns, paces, pace: Math.max(0, pace.band - shouldersBandAt(paceStep - 1)) } };
+              if (keep) paceKeepTrim(keep, s.actionSince + (steps - 1 - PACE_BACK_STEPS.Vince) * k);
+              if (turns.length > 0) {
+                const back: PaceBack = { from: far === 1 ? pace.before : turns[0]!, turns, paces, pace: Math.max(0, pace.band - shouldersBandAt(paceStep - 1)) };
+                pace = { ...pace, back };
+                PACE_KEEP.tap?.push(back);
+              }
             }
           } finally {
             reading--;
