@@ -18,7 +18,7 @@ import { makePoser } from "../../men/mix";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { ACT_OF_LINE, BOOK } from "./played";
-import { lookAsOf, lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, SIP_RELEASE, worldUnderLook, sipRowOf, type HoldPose, type LookOff, type PaceBack, type SipRow } from "../../men/sip";
+import { lookAsOf, lookEased, lookOffAt, lookOffsAt, lookPaced, LOOK_BACK_STEPS, PACE_BACK_STEPS, SIP_RELEASE, worldUnderLook, sipRowOf, type HoldPose, type LookOff, type PaceBack, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
 
 /** Chest rise at full breath in (metres), matching Donnie's puppet idle config. */
@@ -574,8 +574,11 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
             const turns: number[] = [];
             const paces: number[] = [];
             let far = paceStep;
+            let beforeLook = 0;
             for (let i = 1; i <= PACE_BACK_STEPS.Donnie && paceStep - i >= 1; i++) {
               const wasTick = s.actionSince + (steps - 1 - i) * k;
+              // THE SHORT WALK (a trial of its own, B5721 (4); src/scenes/men/sip.ts, `LOOK_BACK_STEPS`): no further than that before the look's change.
+              if (s.lookSince > wasTick && ++beforeLook > LOOK_BACK_STEPS) break;
               // TRIAL (B5691 (1)): a step before the look's change is read under the look that was on then, where the turn before was too.
               const sWas = s.lookSince > wasTick ? (s.actionSince >= 1 && lookAsOf(s, s.actionSince - 1) ? lookAsOf(s, wasTick) : null) : s;
               if (!sWas) break;

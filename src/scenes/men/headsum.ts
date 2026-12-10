@@ -36,7 +36,7 @@ import { faceRowWorld, withBodyBreath } from "./facerow";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
 import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
-import { lookAsOf, lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, worldUnderLook, type LookOff, type PaceBack, type SipRow } from "./sip";
+import { lookAsOf, lookEased, lookOffAt, lookOffsAt, lookPaced, LOOK_BACK_STEPS, PACE_BACK_STEPS, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, worldUnderLook, type LookOff, type PaceBack, type SipRow } from "./sip";
 
 type Q = [number, number, number, number];
 
@@ -533,8 +533,11 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
         const turns: number[] = [];
         const paces: number[] = [];
         let far = paceStep;
+        let beforeLook = 0;
         for (let i = 1; i <= PACE_BACK_STEPS[man] && paceStep - i >= 1; i++) {
           const wasTick = s.actionSince + (steps - 1 - i) * k;
+          // THE SHORT WALK (a trial of its own, B5721 (4); src/scenes/men/sip.ts, `LOOK_BACK_STEPS`): no further than that before the look's change.
+          if (s.lookSince > wasTick && ++beforeLook > LOOK_BACK_STEPS) break;
           // TRIAL (B5691 (1)): a step before the look's change is read under the look that was on then, where the turn before was too.
           const sWas = s.lookSince > wasTick ? (s.actionSince >= 1 && lookAsOf(s, s.actionSince - 1) ? lookAsOf(s, wasTick) : null) : s;
           if (!sWas) break;

@@ -20,7 +20,7 @@ import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { sinceBodyStep, withShouldersHeld, yawKeptIn } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
-import { lookAsOf, lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, worldUnderLook, sipRowOf, type HoldPose, type LookOff, type PaceBack, type SipRow } from "../../men/sip";
+import { lookAsOf, lookEased, lookOffAt, lookOffsAt, lookPaced, LOOK_BACK_STEPS, PACE_BACK_STEPS, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, worldUnderLook, sipRowOf, type HoldPose, type LookOff, type PaceBack, type SipRow } from "../../men/sip";
 
 export const BREATH_M = VINCE.idle.breathM;
 export const CHEST = "chest";
@@ -624,8 +624,11 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
               const turns: number[] = [];
               const paces: number[] = [];
               let far = paceStep;
+              let beforeLook = 0;
               for (let i = 1; i <= PACE_BACK_STEPS.Vince && paceStep - i >= 1; i++) {
                 const wasTick = s.actionSince + (steps - 1 - i) * k;
+                // THE SHORT WALK (a trial of its own, B5721 (4); src/scenes/men/sip.ts, `LOOK_BACK_STEPS`): no further than that before the look's change.
+                if (s.lookSince > wasTick && ++beforeLook > LOOK_BACK_STEPS) break;
                 // TRIAL (B5691 (1)): a step before the look's change is read under the look that was on then, where the turn before was too.
                 const sWas = s.lookSince > wasTick ? (s.actionSince >= 1 && lookAsOf(s, s.actionSince - 1) ? lookAsOf(s, wasTick) : null) : s;
                 if (!sWas) break;

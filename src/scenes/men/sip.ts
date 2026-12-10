@@ -456,6 +456,14 @@ export const lookEased = (face: Face, share: number | Readonly<LookOff>): Face =
  * sip's edge stops it first. Till then: Vince 4, Donnie 8 (da87694e).
  */
 export const PACE_BACK_STEPS: Readonly<Record<"Vince" | "Donnie", number>> = { Vince: 34, Donnie: 34 };
+/**
+ * THE SHORT WALK, A TRIAL OF ITS OWN ON SCRATCH (the lead's B5721 (4), Dec 10, 2026; the words and the bars S1 to S7:
+ * prints/pace-rule-read/lookskept.cheaper.words.txt on agent/men-glass-holds-prints): of the action's drawn steps
+ * behind the one drawn, how many at the most the walk reads BEFORE the look's change (each under the look that was
+ * on then). Every step on or after the look's change is read as before. The trial 9e098956 read as far as the
+ * walk went. The number stands on a sum of two nights (seeds 2 and 1987); bar S2 is the one it stands or falls on.
+ */
+export const LOOK_BACK_STEPS = 8;
 /** What the pace hands on of the action's drawn steps behind the one drawn (`lookPaced`: no drawn step longer than its pace). */
 export interface PaceBack {
   /** Where the walk starts, radians: the turn before the action where the read reached its first drawn step, else the band's turn on the furthest step read. */
