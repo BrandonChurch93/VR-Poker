@@ -1,0 +1,213 @@
+keys_ happenings, line: 6 trial: 6 the same
+   49715 HAPPENING {"kind":"keys_offered","holdSeconds":20,"tick":49714,"hand":9}
+   50121 HAPPENING {"kind":"keys_staked","tick":50120,"hand":9}
+   50211 HAPPENING {"kind":"keys_matched","man":"Donnie","stacks":5,"dollars":50,"tick":50210,"hand":9}
+   50301 HAPPENING {"kind":"keys_matched","man":"Vince","stacks":5,"dollars":50,"tick":50300,"hand":9}
+   50743 HAPPENING {"kind":"keys_matched","man":"Sal","stacks":5,"dollars":50,"tick":50742,"hand":9}
+   53710 HAPPENING {"kind":"keys_won","stacks":15,"dollars":150,"tick":53709,"hand":9}
+things in the logs: 172 ; things whose rows differ: 68
+50123 keys
+   line : (50123, 'air null null pot -1 p -371.650 744.000 190.590 q 0.0000 0.0347 0.0000 0.9994 way true')
+   trial: (50123, 'air null null pot -1 p -373.228 744.000 188.388 q 0.0000 0.0318 0.0000 0.9995 way true')
+50213 stack.Donnie.10
+   line : (50213, 'air null null pot -1 p 316.533 867.767 -0.221 q 0.0000 0.6780 0.0000 0.7350 way true')
+   trial: (50213, 'air null null pot -1 p 318.508 866.726 5.990 q 0.0000 0.7379 0.0000 0.6749 way true')
+50216 stack.You.18
+   line : (50216, 'air null null pot -1 p 368.121 864.913 64.013 q 0.0000 0.7015 0.0000 0.7127 way true')
+   trial: (50216, 'air null null pot -1 p 357.794 869.121 66.083 q 0.0000 0.7944 0.0000 0.6074 way true')
+50219 stack.You.19
+   line : (50219, 'air null null pot -1 p 316.067 863.297 3.268 q 0.0000 0.6129 0.0000 0.7901 way true')
+   trial: (50219, 'air null null pot -1 p 316.766 862.986 3.542 q 0.0000 0.7209 0.0000 0.6931 way true')
+50222 stack.You.8
+   line : (50222, 'air null null pot -1 p 371.186 858.751 68.982 q 0.0000 0.6997 0.0000 0.7144 way true')
+   trial: (50222, 'air null null pot -1 p 358.788 864.004 72.681 q 0.0000 0.7459 0.0000 0.6661 way true')
+50225 stack.You.13
+   line : (50225, 'air null null pot -1 p 360.587 857.966 61.302 q 0.0000 0.6877 0.0000 0.7260 way true')
+   trial: (50225, 'air null null pot -1 p 358.127 858.370 68.484 q 0.0000 0.8213 0.0000 0.5704 way true')
+50303 stack.Vince.20
+   line : (50303, 'air null null pot -1 p -468.187 947.730 -5.822 q 0.0000 -0.0085 0.0000 1.0000 way true')
+   trial: (50303, 'air null null pot -1 p -468.828 948.366 -2.154 q 0.0000 -0.0435 0.0000 0.9991 way true')
+50306 stack.Vince.21
+   line : (50306, 'air null null pot -1 p -473.111 944.851 0.874 q 0.0000 -0.0391 0.0000 0.9992 way true')
+   trial: (50306, 'air null null pot -1 p -468.688 948.421 1.879 q 0.0000 0.0587 0.0000 0.9983 way true')
+50309 stack.Vince.22
+   line : (50309, 'air null null pot -1 p -470.995 946.389 -4.298 q 0.0000 0.0506 0.0000 0.9987 way true')
+   trial: (50309, 'air null null pot -1 p -473.088 945.786 -0.991 q 0.0000 0.0876 0.0000 0.9962 way true')
+50312 stack.Vince.23
+   line : (50312, 'air null null pot -1 p -468.409 949.236 -1.114 q 0.0000 -0.0405 0.0000 0.9992 way true')
+   trial: (50312, 'air null null pot -1 p -468.865 948.352 2.217 q 0.0000 0.0709 0.0000 0.9975 way true')
+50315 stack.Vince.24
+   line : (50315, 'air null null pot -1 p -468.419 949.232 1.152 q 0.0000 0.0537 0.0000 0.9986 way true')
+   trial: (50315, 'air null null pot -1 p -473.191 946.194 -0.127 q 0.0000 -0.0570 0.0000 0.9984 way true')
+50745 stack.You.1
+   line : (50745, 'air null null pot -1 p -210.140 851.168 -245.423 q 0.0000 0.1350 0.0000 0.9908 way true')
+   trial: (50745, 'air null null pot -1 p -206.465 851.776 -242.812 q 0.0000 0.0536 0.0000 0.9986 way true')
+50748 stack.You.15
+   line : (50748, 'air null null pot -1 p -258.111 850.478 -303.345 q 0.0000 -0.0247 0.0000 0.9997 way true')
+   trial: (50748, 'air null null pot -1 p -260.655 853.900 -295.981 q 0.0000 -0.1048 0.0000 0.9945 way true')
+50751 stack.Donnie.13
+   line : (50751, 'air null null pot -1 p -255.898 849.533 -304.685 q 0.0000 0.0798 0.0000 0.9968 way true')
+   trial: (50751, 'air null null pot -1 p -255.577 848.863 -304.124 q 0.0000 0.0945 0.0000 0.9955 way true')
+50754 stack.Vince.0
+   line : (50754, 'air null null pot -1 p -220.868 844.134 -244.759 q 0.0000 0.0219 0.0000 0.9998 way true')
+   trial: (50754, 'air null null pot -1 p -221.903 845.870 -243.306 q 0.0000 0.1507 0.0000 0.9886 way true')
+50757 stack.Vince.1
+   line : (50757, 'air null null pot -1 p -253.591 844.037 -303.579 q 0.0000 0.0442 0.0000 0.9990 way true')
+   trial: (50757, 'air null null pot -1 p -264.647 841.651 -303.382 q 0.0000 -0.0345 0.0000 0.9994 way true')
+54200 stack.You.14
+   line : (54200, 'air null null pot -1 p 318.053 856.750 0.546 q 0.0000 0.6739 0.0000 0.7389 way true')
+   trial: (54200, 'air null null pot -1 p 322.593 854.548 4.953 q 0.0000 0.7070 0.0000 0.7072 way true')
+54374 stack.Vince.39
+   line : (54374, 'air null null pot -1 p -323.685 814.016 78.949 q 0.0000 0.7135 0.0000 0.7007 way true')
+   trial: (54374, 'air null null pot -1 p -331.385 810.768 82.565 q 0.0000 0.6889 0.0000 0.7249 way true')
+54404 stack.You.3
+   line : (54404, 'air null null pot -1 p -222.863 836.211 -245.776 q 0.0000 0.0437 0.0000 0.9990 way true')
+   trial: (54404, 'air null null pot -1 p -216.548 838.524 -246.588 q 0.0000 0.1228 0.0000 0.9924 way true')
+55631 stack.Vince.9
+   line : (55631, 'air null null pot -1 p 364.422 852.952 55.983 q 0.0000 0.6727 0.0000 0.7399 way true')
+   trial: (55631, 'air null null pot -1 p 363.983 853.901 61.363 q 0.0000 0.7018 0.0000 0.7124 way true')
+56238 stack.Sal.13
+   line : (56238, 'air null null pot -1 p -225.116 831.586 -242.179 q 0.0000 0.0841 0.0000 0.9965 way true')
+   trial: (56238, 'air null null pot -1 p -221.156 834.926 -240.639 q 0.0000 0.2175 0.0000 0.9761 way true')
+59486 stack.Vince.37
+   line : (59486, 'air null null pot -1 p -324.526 808.547 82.706 q 0.0000 0.7040 0.0000 0.7102 way true')
+   trial: (59486, 'air null null pot -1 p -332.225 805.292 86.337 q 0.0000 0.6792 0.0000 0.7340 way true')
+59516 stack.Sal.14
+   line : (59516, 'air null null pot -1 p -263.723 833.269 -303.585 q 0.0000 -0.0647 0.0000 0.9979 way true')
+   trial: (59516, 'air null null pot -1 p -257.161 835.567 -304.584 q 0.0000 0.0146 0.0000 0.9999 way true')
+60902 stack.Vince.38
+   line : (60902, 'air null null pot -1 p -376.179 806.067 19.449 q 0.0000 0.7060 0.0000 0.7082 way true')
+   trial: (60902, 'air null null pot -1 p -371.928 808.721 20.512 q 0.0000 0.5909 0.0000 0.8067 way true')
+60905 stack.Vince.35
+   line : (60905, 'air null null pot -1 p -321.543 803.901 84.485 q 0.0000 0.7247 0.0000 0.6890 way true')
+   trial: (60905, 'air null null pot -1 p -325.047 803.498 87.337 q 0.0000 0.7344 0.0000 0.6787 way true')
+63809 stack.You.0
+   line : (63809, 'air null null pot -1 p 319.785 851.302 4.548 q 0.0000 0.6710 0.0000 0.7415 way true')
+   trial: (63809, 'air null null pot -1 p 324.333 849.077 8.971 q 0.0000 0.7042 0.0000 0.7100 way true')
+63839 stack.Vince.36
+   line : (63839, 'air null null pot -1 p -362.077 802.572 21.380 q 0.0000 0.6401 0.0000 0.7683 way true')
+   trial: (63839, 'air null null pot -1 p -367.514 800.730 24.471 q 0.0000 0.6066 0.0000 0.7950 way true')
+63869 stack.Vince.10
+   line : (63869, 'air null null pot -1 p -225.597 825.061 -242.076 q 0.0000 0.0720 0.0000 0.9974 way true')
+   trial: (63869, 'air null null pot -1 p -219.265 827.422 -242.870 q 0.0000 0.1508 0.0000 0.9886 way true')
+64882 stack.Vince.13
+   line : (64882, 'air null null pot -1 p 361.220 847.312 56.726 q 0.0000 0.6791 0.0000 0.7341 way true')
+   trial: (64882, 'air null null pot -1 p 360.787 848.251 62.100 q 0.0000 0.7079 0.0000 0.7063 way true')
+65621 stack.Vince.33
+   line : (65621, 'air null null pot -1 p -338.294 791.618 84.448 q 0.0000 0.7336 0.0000 0.6796 way true')
+   trial: (65621, 'air null null pot -1 p -333.852 795.313 85.124 q 0.0000 0.8184 0.0000 0.5746 way true')
+65769 stack.Vince.15
+   line : (65769, 'air null null pot -1 p -261.209 827.845 -309.568 q 0.0000 0.0682 0.0000 0.9977 way true')
+   trial: (65769, 'air null null pot -1 p -257.189 830.547 -307.756 q 0.0000 -0.0833 0.0000 0.9965 way true')
+67451 stack.Vince.6
+   line : (67451, 'air null null pot -1 p -207.400 824.107 -245.601 q 0.0000 0.0546 0.0000 0.9985 way true')
+   trial: (67451, 'air null null pot -1 p -210.272 825.302 -242.983 q 0.0000 0.0687 0.0000 0.9976 way true')
+67454 stack.Vince.8
+   line : (67454, 'air null null pot -1 p -256.151 826.612 -304.254 q 0.0000 0.0818 0.0000 0.9967 way true')
+   trial: (67454, 'air null null pot -1 p -264.687 825.816 -305.178 q 0.0000 0.1000 0.0000 0.9950 way true')
+68276 stack.Vince.34
+   line : (68276, 'air null null pot -1 p -361.586 799.327 21.819 q 0.0000 0.7192 0.0000 0.6948 way true')
+   trial: (68276, 'air null null pot -1 p -361.586 800.250 21.819 q 0.0000 0.7192 0.0000 0.6948 way true')
+68279 stack.Vince.31
+   line : (68279, 'air null null pot -1 p -333.918 787.368 83.570 q 0.0000 0.6770 0.0000 0.7360 way true')
+   trial: (68279, 'air null null pot -1 p -333.918 789.676 83.570 q 0.0000 0.6770 0.0000 0.7360 way true')
+69420 stack.You.2
+   line : (69420, 'air null null pot -1 p 362.477 842.224 57.200 q 0.0000 0.7531 0.0000 0.6579 way true')
+   trial: (69420, 'air null null pot -1 p 367.080 839.765 61.850 q 0.0000 0.7824 0.0000 0.6228 way true')
+69450 stack.Vince.32
+   line : (69450, 'air null null pot -1 p -366.350 791.563 19.052 q 0.0000 0.6207 0.0000 0.7841 way true')
+   trial: (69450, 'air null null pot -1 p -371.759 789.806 22.152 q 0.0000 0.5866 0.0000 0.8099 way true')
+71092 stack.Vince.29
+   line : (71092, 'air null null pot -1 p -326.950 783.807 77.614 q 0.0000 0.6821 0.0000 0.7313 way true')
+   trial: (71092, 'air null null pot -1 p -328.091 783.794 82.930 q 0.0000 0.7108 0.0000 0.7034 way true')
+71366 stack.Sal.3
+   line : (71366, 'air null null pot -1 p 362.056 836.690 68.773 q 0.0000 0.7156 0.0000 0.6985 way true')
+   trial: (71366, 'air null null pot -1 p 364.350 837.544 69.573 q 0.0000 0.7985 0.0000 0.6020 way true')
+72494 stack.Sal.0
+   line : (72494, 'air null null pot -1 p 320.445 830.804 1.175 q 0.0000 0.7122 0.0000 0.7019 way true')
+   trial: (72494, 'air null null pot -1 p 324.824 829.715 2.551 q 0.0000 0.5980 0.0000 0.8015 way true')
+72497 stack.Sal.5
+   line : (72497, 'air null null pot -1 p 366.679 826.538 65.363 q 0.0000 0.7156 0.0000 0.6985 way true')
+   trial: (72497, 'air null null pot -1 p 363.449 829.081 67.779 q 0.0000 0.7254 0.0000 0.6884 way true')
+72636 stack.Vince.30
+   line : (72636, 'air null null pot -1 p -362.662 787.256 28.795 q 0.0000 0.7104 0.0000 0.7038 way true')
+   trial: (72636, 'air null null pot -1 p -371.509 785.178 27.335 q 0.0000 0.7203 0.0000 0.6937 way true')
+72639 stack.Vince.27
+   line : (72639, 'air null null pot -1 p -322.532 779.312 79.448 q 0.0000 0.7605 0.0000 0.6493 way true')
+   trial: (72639, 'air null null pot -1 p -322.532 782.081 79.448 q 0.0000 0.7605 0.0000 0.6493 way true')
+73819 stack.Sal.2
+   line : (73819, 'air null null pot -1 p 360.716 825.551 57.687 q 0.0000 0.7455 0.0000 0.6665 way true')
+   trial: (73819, 'air null null pot -1 p 365.320 823.088 62.336 q 0.0000 0.7753 0.0000 0.6316 way true')
+74918 stack.Vince.12
+   line : (74918, 'air null null pot -1 p 322.146 823.135 -1.315 q 0.0000 0.5984 0.0000 0.8012 way true')
+   trial: (74918, 'air null null pot -1 p 321.609 823.973 3.878 q 0.0000 0.6300 0.0000 0.7766 way true')
+76269 stack.Donnie.11
+   line : (76269, 'air null null pot -1 p 359.793 819.880 64.028 q 0.0000 0.7300 0.0000 0.6835 way true')
+   trial: (76269, 'air null null pot -1 p 362.101 820.368 64.844 q 0.0000 0.8108 0.0000 0.5854 way true')
+76272 stack.Donnie.14
+   line : (76272, 'air null null pot -1 p 318.486 819.653 0.776 q 0.0000 0.6989 0.0000 0.7152 way true')
+   trial: (76272, 'air null null pot -1 p 322.865 818.102 2.150 q 0.0000 0.5828 0.0000 0.8126 way true')
+84680 stack.Sal.8
+   line : (84680, 'air null null pot -1 p 320.150 812.569 -0.637 q 0.0000 0.6593 0.0000 0.7519 way true')
+   trial: (84680, 'air null null pot -1 p 325.310 810.906 3.837 q 0.0000 0.6415 0.0000 0.7672 way true')
+86487 stack.You.9
+   line : (86487, 'air null null pot -1 p 359.321 816.062 57.556 q 0.0000 0.7862 0.0000 0.6179 way true')
+   trial: (86487, 'air null null pot -1 p 363.688 814.944 59.036 q 0.0000 0.6838 0.0000 0.7296 way true')
+86490 stack.Sal.11
+   line : (86490, 'air null null pot -1 p 325.387 802.440 9.034 q 0.0000 0.6129 0.0000 0.7902 way true')
+   trial: (86490, 'air null null pot -1 p 322.009 805.274 11.399 q 0.0000 0.6240 0.0000 0.7814 way true')
+86915 stack.Donnie.12
+   line : (86915, 'air null null pot -1 p -205.931 820.727 -239.928 q 0.0000 0.1459 0.0000 0.9893 way true')
+   trial: (86915, 'air null null pot -1 p -211.440 817.544 -246.178 q 0.0000 0.0614 0.0000 0.9981 way true')
+86918 stack.Vince.11
+   line : (86918, 'air null null pot -1 p -258.187 818.874 -305.226 q 0.0000 -0.0468 0.0000 0.9989 way true')
+   trial: (86918, 'air null null pot -1 p -264.317 819.656 -302.889 q 0.0000 0.0622 0.0000 0.9981 way true')
+86921 stack.Sal.1
+   line : (86921, 'air null null pot -1 p -260.732 812.656 -302.848 q 0.0000 0.0510 0.0000 0.9987 way true')
+   trial: (86921, 'air null null pot -1 p -251.004 817.095 -302.415 q 0.0000 0.0177 0.0000 0.9998 way true')
+87213 stack.Sal.9
+   line : (87213, 'air null null pot -1 p 367.149 806.615 64.640 q 0.0000 0.7629 0.0000 0.6465 way true')
+   trial: (87213, 'air null null pot -1 p 358.777 811.482 61.602 q 0.0000 0.6605 0.0000 0.7508 way true')
+87216 stack.Donnie.8
+   line : (87216, 'air null null pot -1 p 354.145 805.937 62.330 q 0.0000 0.7752 0.0000 0.6318 way true')
+   trial: (87216, 'air null null pot -1 p 366.080 801.181 67.519 q 0.0000 0.7974 0.0000 0.6034 way true')
+88382 stack.You.11
+   line : (88382, 'air null null pot -1 p 314.842 801.248 0.375 q 0.0000 0.6785 0.0000 0.7346 way true')
+   trial: (88382, 'air null null pot -1 p 319.383 799.045 4.774 q 0.0000 0.7114 0.0000 0.7028 way true')
+88442 stack.Vince.7
+   line : (88442, 'air null null pot -1 p -221.412 808.362 -241.755 q 0.0000 0.0513 0.0000 0.9987 way true')
+   trial: (88442, 'air null null pot -1 p -215.109 810.689 -242.549 q 0.0000 0.1303 0.0000 0.9915 way true')
+89991 stack.Donnie.6
+   line : (89991, 'air null null pot -1 p 364.295 798.207 61.895 q 0.0000 0.7313 0.0000 0.6820 way true')
+   trial: (89991, 'air null null pot -1 p 369.496 795.826 66.677 q 0.0000 0.7151 0.0000 0.6990 way true')
+91069 stack.Donnie.9
+   line : (91069, 'air null null pot -1 p 311.622 797.097 6.502 q 0.0000 0.6316 0.0000 0.7753 way true')
+   trial: (91069, 'air null null pot -1 p 316.174 796.483 7.443 q 0.0000 0.7302 0.0000 0.6832 way true')
+91072 stack.You.6
+   line : (91072, 'air null null pot -1 p 317.471 791.954 5.326 q 0.0000 0.7053 0.0000 0.7089 way true')
+   trial: (91072, 'air null null pot -1 p 321.850 790.399 6.711 q 0.0000 0.5901 0.0000 0.8074 way true')
+91356 stack.You.7
+   line : (91356, 'air null null pot -1 p 370.302 789.653 67.811 q 0.0000 0.7812 0.0000 0.6242 way true')
+   trial: (91356, 'air null null pot -1 p 370.302 790.114 67.811 q 0.0000 0.7812 0.0000 0.6242 way true')
+91359 stack.Donnie.7
+   line : (91359, 'air null null pot -1 p 319.754 785.648 9.894 q 0.0000 0.5803 0.0000 0.8144 way true')
+   trial: (91359, 'air null null pot -1 p 319.754 787.495 9.894 q 0.0000 0.5803 0.0000 0.8144 way true')
+92327 stack.Sal.7
+   line : (92327, 'air null null pot -1 p 358.268 786.749 62.568 q 0.0000 0.7603 0.0000 0.6496 way true')
+   trial: (92327, 'air null null pot -1 p 362.879 784.262 67.229 q 0.0000 0.7892 0.0000 0.6141 way true')
+92387 stack.You.4
+   line : (92387, 'air null null pot -1 p -220.917 803.032 -248.390 q 0.0000 0.0720 0.0000 0.9974 way true')
+   trial: (92387, 'air null null pot -1 p -214.613 805.312 -249.213 q 0.0000 0.1508 0.0000 0.9886 way true')
+94965 card.24
+   line : (94965, 'table null Vince row undefined p -390.967 908.150 -39.267 q 0.7071 0.0000 0.7071 0.0000 way false')
+   trial: (94965, 'air null Vince row undefined p -390.967 906.326 -39.267 q 0.7071 0.0000 0.7071 0.0000 way false')
+94965 card.44
+   line : (94965, 'table null Vince row undefined p -390.707 914.150 -36.667 q 0.7071 0.0000 0.7071 0.0000 way false')
+   trial: (94965, 'air null Vince row undefined p -390.707 907.368 -36.667 q 0.7071 0.0000 0.7071 0.0000 way false')
+96447 card.43
+   line : (96447, 'table null Vince row undefined p -393.667 914.150 -31.862 q 0.0000 0.7071 0.0000 0.7071 way false')
+   trial: (96447, 'air null Vince row undefined p -393.667 904.636 -31.862 q 0.0000 0.7071 0.0000 0.7071 way false')
+96447 card.51
+   line : (96447, 'table null Vince row undefined p -391.615 914.150 -34.067 q 0.0000 0.7071 0.0000 0.7071 way false')
+   trial: (96447, 'air null Vince row undefined p -391.615 906.794 -34.067 q 0.0000 0.7071 0.0000 0.7071 way false')
+first-differing ticks by hundred: [(50100, 1), (50200, 5), (50300, 5), (50700, 5), (54200, 1), (54300, 1), (54400, 1), (55600, 1), (56200, 1), (59400, 1), (59500, 1), (60900, 2), (63800, 3), (64800, 1), (65600, 1), (65700, 1), (67400, 2), (68200, 2), (69400, 2), (71000, 1)]

@@ -1,0 +1,47 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_k8cause.test.ts > k8cause
+K8CAUSE tick 50210: the keys at (0.0, -70.0) where table; the pot holds 0 pieces; the stack at (342.0, 4.5) spot pile
+K8CAUSE the place the code answers for the next piece: (-33.2, 29.0)
+  place 0: (0.0, 0.0); gap to the keys where they lie 0.0; gap to the keys at the pot's middle 0.0
+  place 1: (-15.3, 9.5); gap to the keys where they lie 0.0; gap to the keys at the pot's middle 0.0
+  place 2: (5.3, -24.9); gap to the keys where they lie 0.0; gap to the keys at the pot's middle 0.0
+  place 3: (10.7, 29.3); gap to the keys where they lie 0.0; gap to the keys at the pot's middle 0.0
+  place 4: (-35.3, -7.2); gap to the keys where they lie 0.0; gap to the keys at the pot's middle 0.0
+  place 5: (35.5, -18.9); gap to the keys where they lie 0.0; gap to the keys at the pot's middle 0.0
+  place 6: (-33.2, 29.0); gap to the keys where they lie 22.1; gap to the keys at the pot's middle 0.0
+  place 7: (-9.1, -46.7); gap to the keys where they lie 0.0; gap to the keys at the pot's middle 0.0
+
+ ✓ |unit| tests/zz_k8cause.test.ts (1 test) 10911ms
+   ✓ k8cause  10910ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:58:09
+   Duration  13.35s (transform 1.78s, setup 0ms, import 2.27s, tests 10.91s, environment 0ms)
+
+==== the line's code, 0f22bc1a
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_k8cause.test.ts > k8cause
+K8CAUSE tick 50210: the keys at (0.0, 0.0) where table; the pot holds 0 pieces; the stack at (342.0, 4.5) spot pile
+K8CAUSE the place the code answers for the next piece: (-57.9, -68.9)
+  place 0: (0.0, 0.0); gap to the keys where they lie 0.0; gap to the keys at the pot's middle 0.0
+  place 1: (-15.3, 9.5); gap to the keys where they lie 0.0; gap to the keys at the pot's middle 0.0
+  place 2: (5.3, -24.9); gap to the keys where they lie 0.0; gap to the keys at the pot's middle 0.0
+  place 3: (10.7, 29.3); gap to the keys where they lie 0.0; gap to the keys at the pot's middle 0.0
+  place 4: (-35.3, -7.2); gap to the keys where they lie 0.0; gap to the keys at the pot's middle 0.0
+  place 5: (35.5, -18.9); gap to the keys where they lie 0.0; gap to the keys at the pot's middle 0.0
+  place 6: (-33.2, 29.0); gap to the keys where they lie 0.0; gap to the keys at the pot's middle 0.0
+  place 7: (-9.1, -46.7); gap to the keys where they lie 0.0; gap to the keys at the pot's middle 0.0
+
+ ✓ |unit| tests/zz_k8cause.test.ts (1 test) 11217ms
+   ✓ k8cause  11215ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:58:23
+   Duration  13.46s (transform 1.61s, setup 0ms, import 2.08s, tests 11.22s, environment 0ms)
+

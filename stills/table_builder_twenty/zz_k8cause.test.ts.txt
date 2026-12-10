@@ -1,0 +1,34 @@
+// A reading tool of table_builder_twenty's, no bar (the lead's B5505 (2)): seed 5 played to the tick before
+// Donnie's first matching stack leaves (50,210); printed: how many pieces the pot holds, the heap's places from
+// that number on, and for each the gap of a stack's outline lying there to the keys' outline where the keys lie
+// in this tree, and to the keys' outline with their middle at the pot's middle; and the place the code answers.
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { Thing } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+import { freePotPlace, potOf, potPlace } from "../src/scenes/table/money";
+import { footprintOf, gapBetween } from "../src/scenes/table/landing";
+import { qLying } from "../src/scenes/table/kinds";
+
+it("k8cause", { timeout: 900_000 }, async () => {
+  await readTheList();
+  const n = startNight({ preset: "night.first", seed: 5, mode: "capture", autoplay: true });
+  const world = n.engine.world;
+  while (world.tick < 50210) n.engine.step(1);
+  const things = world.things;
+  const keys = (things.list as Thing[]).find((t) => t && t.id === "keys")!;
+  const st = (things.list as Thing[]).find((t) => t && t.id === "stack.Donnie.10")!;
+  const count = potOf(things).length;
+  const mm = (v: number) => (v * 1000).toFixed(1);
+  console.log(`K8CAUSE tick ${world.tick}: the keys at (${mm(keys.p[0])}, ${mm(keys.p[2])}) where ${keys.where}; the pot holds ${count} pieces; the stack at (${mm(st.p[0])}, ${mm(st.p[2])}) spot ${String(st.data?.spot)}`);
+  const ans = freePotPlace(things, st, count);
+  console.log(`K8CAUSE the place the code answers for the next piece: (${mm(ans.at[0])}, ${mm(ans.at[1])})`);
+  const g = { footprintOf: footprintOf as (t: unknown) => [number, number][], gapBetween: gapBetween as (a: [number, number][], b: [number, number][]) => number, qLying };
+  const keysHere = g.footprintOf(keys);
+  const keysMid = g.footprintOf({ ...keys, p: [0, keys.p[1], 0] });
+  for (let k = count; k < count + 8; k++) {
+    const pl = potPlace(k);
+    const out = g.footprintOf({ ...st, p: [pl.at[0], st.p[1], pl.at[1]], q: g.qLying(pl.yaw) });
+    console.log(`  place ${k}: (${mm(pl.at[0])}, ${mm(pl.at[1])}); gap to the keys where they lie ${mm(g.gapBetween(out, keysHere))}; gap to the keys at the pot's middle ${mm(g.gapBetween(out, keysMid))}`);
+  }
+});
