@@ -1,0 +1,60 @@
+THE WAD RIDING IN VINCE'S HAND AGAINST HIS GLASS (list line B6; the first table builder's find, B5349). MEASURED Dec 10, 2:07 AM MT, base 1713e7ab (scratch h19z), alone.
+Probe of my own (zz_wad.test.ts beside this file as .txt; no row of the game). night.first, seed 2, rough, ticks 3,540 to 3,592. stack.Vince.14 as the table says it is drawn (drawnOnMove), its box 134.0 x 6.0 x 63.0 mm sampled every 2 mm (8,976 samples), against the solid of glass.Vince as kinds.ts has it (a disc: radius 39.0 mm, height 85.0 mm, about the thing's place). 'Deepest' = of the samples inside, the most of min(radius - r, half height - |y|). The glass's model and its hollow are not read.
+Vince's body: every vertex of his skinned meshes as drawn on the same tick against the same solid.
+wad on h19z 1713e7ab exit 0 13 s (alone, ended 02:07:05)
+
+tick | stack's part | drawn at, mm | middles apart flat, mm | samples of the box inside the glass's solid | deepest, mm | body vertices inside | nearest body vertex outside, mm (bone)
+3540 | stands | [-398.6,785.0,26.2] | 138.42 | 0 | 0.00 | 0 | 21.79 (little_2_L)
+3541 | stands | [-398.6,785.0,26.2] | 138.42 | 0 | 0.00 | 0 | 21.79 (little_2_L)
+3542 | stands | [-398.6,785.0,26.2] | 138.42 | 0 | 0.00 | 0 | 21.79 (little_2_L)
+3543 | stands | [-398.6,785.0,26.2] | 138.42 | 0 | 0.00 | 0 | 21.79 (little_2_L)
+3544 | stands | [-398.6,785.0,26.2] | 138.42 | 0 | 0.00 | 0 | 21.58 (little_2_L)
+3545 | stands | [-398.6,785.0,26.2] | 138.42 | 0 | 0.00 | 0 | 21.58 (little_2_L)
+3546 | stands | [-398.6,785.0,26.2] | 138.42 | 0 | 0.00 | 0 | 21.58 (little_2_L)
+3547 | stands | [-398.6,785.0,26.2] | 138.42 | 0 | 0.00 | 0 | 21.58 (little_2_L)
+3548 | stands | [-398.6,785.0,26.2] | 138.42 | 0 | 0.00 | 0 | 21.32 (little_2_L)
+3549 | stands | [-398.6,785.0,26.2] | 138.42 | 0 | 0.00 | 0 | 21.32 (little_2_L)
+3550 | stands | [-398.6,785.0,26.2] | 138.42 | 0 | 0.00 | 0 | 21.32 (little_2_L)
+3551 | stands | [-398.6,785.0,26.2] | 138.42 | 0 | 0.00 | 0 | 21.32 (little_2_L)
+3552 | rides | [-398.6,785.0,26.2] | 138.42 | 0 | 0.00 | 0 | 21.08 (little_2_L)
+3553 | rides | [-398.6,785.0,26.2] | 138.42 | 0 | 0.00 | 0 | 21.08 (little_2_L)
+3554 | rides | [-398.6,785.0,26.2] | 138.42 | 0 | 0.00 | 0 | 21.08 (little_2_L)
+3555 | rides | [-398.6,785.0,26.2] | 138.42 | 0 | 0.00 | 0 | 21.08 (little_2_L)
+3556 | rides | [-410.1,777.0,16.1] | 129.70 | 0 | 0.00 | 0 | 20.84 (little_2_L)
+3557 | rides | [-410.1,777.0,16.1] | 129.70 | 0 | 0.00 | 0 | 20.84 (little_2_L)
+3558 | rides | [-410.1,777.0,16.1] | 129.70 | 0 | 0.00 | 0 | 20.84 (little_2_L)
+3559 | rides | [-410.1,777.0,16.1] | 129.70 | 0 | 0.00 | 0 | 20.84 (little_2_L)
+3560 | rides | [-421.5,769.0,6.3] | 122.37 | 0 | 0.00 | 0 | 20.58 (little_2_L)
+3561 | rides | [-421.5,769.0,6.3] | 122.37 | 0 | 0.00 | 0 | 20.58 (little_2_L)
+3562 | rides | [-421.5,769.0,6.3] | 122.37 | 0 | 0.00 | 0 | 20.58 (little_2_L)
+3563 | rides | [-421.5,769.0,6.3] | 122.37 | 0 | 0.00 | 0 | 20.58 (little_2_L)
+3564 | rides | [-425.3,764.0,-10.3] | 107.61 | 52 | 3.21 | 0 | 20.33 (little_2_L)
+3565 | rides | [-425.3,764.0,-10.3] | 107.61 | 52 | 3.21 | 0 | 20.33 (little_2_L)
+3566 | rides | [-425.3,764.0,-10.3] | 107.61 | 52 | 3.21 | 0 | 20.33 (little_2_L)
+3567 | rides | [-425.3,764.0,-10.3] | 107.61 | 52 | 3.21 | 0 | 20.33 (little_2_L)
+3568 | rides | [-422.1,767.4,-34.4] | 83.92 | 884 | 27.40 | 0 | 20.07 (little_2_L)
+3569 | rides | [-422.1,767.4,-34.4] | 83.92 | 884 | 27.40 | 0 | 20.07 (little_2_L)
+3570 | rides | [-422.1,767.4,-34.4] | 83.92 | 884 | 27.40 | 0 | 20.07 (little_2_L)
+3571 | rides | [-422.1,767.4,-34.4] | 83.92 | 884 | 27.40 | 0 | 20.07 (little_2_L)
+3572 | rides | [-422.4,776.6,-56.3] | 64.44 | 1760 | 37.99 | 0 | 19.83 (little_2_L)
+3573 | rides | [-422.4,776.6,-56.3] | 64.44 | 1760 | 37.99 | 0 | 19.83 (little_2_L)
+3574 | rides | [-422.4,776.6,-56.3] | 64.44 | 1760 | 37.99 | 0 | 19.83 (little_2_L)
+3575 | rides | [-422.4,776.6,-56.3] | 64.44 | 1760 | 37.99 | 0 | 19.83 (little_2_L)
+3576 | rides | [-370.9,785.9,-58.7] | 56.61 | 2444 | 38.12 | 0 | 7.96 (thumb_3_R)
+3577 | goes | [-325.1,781.1,-49.9] | 89.82 | 460 | 21.37 | 0 | 7.96 (thumb_3_R)
+3578 | goes | [-282.4,776.7,-41.7] | 128.50 | 0 | 0.00 | 0 | 7.96 (thumb_3_R)
+3579 | goes | [-242.9,772.6,-34.1] | 166.43 | 0 | 0.00 | 0 | 7.96 (thumb_3_R)
+3580 | goes | [-206.5,768.8,-27.2] | 202.11 | 0 | 0.00 | 0 | 3.35 (thumb_3_R)
+3581 | goes | [-173.4,765.4,-20.8] | 235.06 | 0 | 0.00 | 0 | 3.35 (thumb_3_R)
+3582 | goes | [-143.3,762.3,-15.0] | over 250 | - | - | - | -
+3583 | goes | [-116.4,759.5,-9.9] | over 250 | - | - | - | -
+3584 | goes | [-92.7,757.0,-5.3] | over 250 | - | - | - | -
+3585 | goes | [-72.2,754.9,-1.4] | over 250 | - | - | - | -
+3586 | goes | [-54.8,753.1,1.9] | over 250 | - | - | - | -
+3587 | goes | [-40.6,751.6,4.7] | over 250 | - | - | - | -
+3588 | goes | [-29.5,750.5,6.8] | over 250 | - | - | - | -
+3589 | goes | [-21.6,749.7,8.3] | over 250 | - | - | - | -
+3590 | goes | [-16.9,749.2,9.2] | over 250 | - | - | - | -
+
+Ticks with a sample of the box inside the glass's solid: 14 (3564 to 3577): riding 13 (3564 to 3576), going 1 (3577). Deepest 38.12 mm at tick 3576.
+Body vertices inside the glass's solid: 0 on 42 ticks read; the nearest outside 3.35 mm (tick 3580, thumb_3_R).

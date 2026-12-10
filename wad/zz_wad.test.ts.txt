@@ -1,0 +1,223 @@
+// NO LOOSE THING OF THE TABLE GOES FURTHER THAN 60 MM IN A TICK AS IT IS DRAWN, PATHS INCLUDED (the lead's
+// rulings B528, B785 (4) and B850 (2), Dec 5, 2026). One whole night (`night.first`, seed 2, the made-up player
+// playing the player's moves; the sound's list read first as the page reads it, `readTheList`) is stepped tick
+// by tick on the rough tier, the headset's; at every tick the three built men and the table are drawn, and the
+// place every thing of `world.things` is drawn at (its row of its kind's one instanced mesh, or its own
+// object) is read against the place it was drawn at on the tick before. A thing not drawn on either tick (it
+// is away, or hidden in a hand) has no step on that tick.
+// Whose a step over 60 mm is:
+//   - the player's: the thing is in a hand of the player's on either tick (the made-up player's hands here);
+//   - a man's hold's own: a hold of a man (left or right) itself went over 60 mm in the tick and the thing is
+//     drawn within WITH_HOLD_M of it (his hand goes that far with the thing in it: the men's builders');
+//   - the table's: every other. Counted by kind and by what the man who moves it (its stamp's seat, or its
+//     seat) is doing. These are what is held: none of a card, a stack or any other thing but a man's glass, and
+//     of a man's glass GLASS_OVER_MOST or fewer (a holding line: see there).
+// What was there before (MEASURED by the joiner's probe on seeds 2, 5 and 9, which reads the world's place and
+// not the drawn one): a stack that lands on a pile was lifted to its top in one tick (466 steps, to 234 mm:
+// mended in pathAt, the pile is climbed on the way); a card laid down from a man's hand and put on a path on
+// the same tick (a fold, a discard, a gather) was at its path's start at once (577 steps, to 373 mm: mended
+// in cards.ts, what is left of its way from the hand rides on its path: wayLeftOf).
+// No browser and nothing rendered: the scene's own objects are read, as tests/table.fansteps.test.ts reads them.
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+const SEED = 2;
+/** B528: no thing goes further than this in a tick, metres. */
+const STEP_MOST_M = 0.06;
+/** The lead's bar for the largest step of all (B785, 4): under this, metres. */
+const LARGEST_UNDER_M = 0.1;
+/** A thing this near a man's hold that itself went over STEP_MOST_M in the tick went with his hand, metres. */
+const WITH_HOLD_M = 0.3;
+
+/** The table's steps over 60 mm in the night of every thing but a man's glass. */
+const TABLE_OVER_MOST = 0;
+/**
+ * A HOLDING LINE, NOT THE BAR (what is asked is 0, as the lead's B832 (3) has it for the fan): the steps over
+ * 60 mm of a man's glass that the table draws in his hand at a sip (draw.ts, carryGlass). MEASURED Dec 5, 2026
+ * on this night, 16: 8 of Donnie's while he sips; 8 of Sal's, of which 6 on the tick his sip is cut by another
+ * action with the glass still up (it is drawn back at its place on the felt at once: the largest, 407.4 mm at
+ * tick 27536, as he calls for the cards). When a glass may be in the hand is the gate's (`mayCarryGlass` of
+ * the holds' builder, ruling B818: it waits for the join's tip); this goes to 0 in the gate's commit or is
+ * said again there with what is left.
+ */
+const GLASS_OVER_MOST = 16;
+/** The three built men and the table of the rough tier, built into one root as the page builds them. */
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  return {
+    // The table's own group: its instanced meshes and the objects of the things that have one are its children.
+    root: (every! as THREE.InstancedMesh).parent as THREE.Object3D,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      tableSystem.draw!(world, f);
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+
+// PROBE (the lead's B5729 (3), list line B6; the first table builder's find B5349): no file of the game is changed. night.first,
+// rough. Over the ticks FROM to TO: each stack of Vince's on a move, as the table says it is drawn (drawnOnMove: place and
+// turn), its box of the kind's size sampled every 2 mm, against the solid of each glass on the table (the kind's disc:
+// radius and height of kinds.ts, about the thing's place, upright by its turn). Numbers only. Removed after the read.
+import { writeFileSync } from "node:fs";
+import type { Thing } from "../src/core/world";
+import { kindOf } from "../src/scenes/table/kinds";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+const W_SEED = Number(process.env.W_SEED ?? 2);
+const FROM = Number(process.env.W_FROM ?? 3540), TO = Number(process.env.W_TO ?? 3592);
+const W_OUT = process.env.W_OUT ?? "/tmp/gen/wr/wad/out.txt";
+it("the riding wad against the glasses", async () => {
+  await readTheList();
+  const scene = await sceneOf();
+  const out: string[] = [];
+  try {
+    const n = startNight({ preset: "night.first", seed: W_SEED, mode: "capture", autoplay: true });
+    const world: World = n.engine.world;
+    const S = kindOf("stack").size as readonly number[];
+    const G = kindOf("glass").size as readonly number[];
+    const R = Math.min(G[0]!, G[2]!) / 2, H = G[1]! / 2;
+    out.push(`night.first seed ${W_SEED}, rough; ticks ${FROM} to ${TO}; a stack's box ${S.map((x) => (x * 1000).toFixed(1)).join(" x ")} mm; a glass's solid: radius ${(R * 1000).toFixed(1)} mm, height ${(H * 2000).toFixed(1)} mm`);
+    const samples: THREE.Vector3[] = [];
+    const nx = Math.round(S[0]! / 0.002), ny = 3, nz = Math.round(S[2]! / 0.002);
+    for (let a = 0; a <= nx; a++) for (let b = 0; b <= ny; b++) for (let c = 0; c <= nz; c++) samples.push(new THREE.Vector3((a / nx - 0.5) * S[0]!, (b / ny - 0.5) * S[1]!, (c / nz - 0.5) * S[2]!));
+    out.push(`samples a box: ${samples.length}`);
+    const q = new THREE.Quaternion(), gq = new THREE.Quaternion(), v = new THREE.Vector3();
+    const bodyDone = new Set<number>();
+    const p3 = (p: readonly number[]) => `[${p.slice(0, 3).map((x) => (x * 1000).toFixed(1)).join(",")}]`;
+    while (world.tick < TO && !world.game.over) {
+      n.engine.step(1);
+      scene.draw(world, W_SEED);
+      const T = world.tick;
+      if (T < FROM) continue;
+      const s = (world.men as unknown as Record<string, { action: string; variant: number; actionSince: number }>).Vince!;
+      const glasses = (world.things.list as Thing[]).filter((t) => t && t.kind === "glass");
+      for (const t of world.things.list as Thing[]) {
+        if (!t || t.kind !== "stack" || t.data.mvSeat !== "Vince") continue;
+        const d = drawnOnMove(world, t, T);
+        if (!d) continue;
+        q.set(d.q[0]!, d.q[1]!, d.q[2]!, d.q[3]!);
+        const cells: string[] = [];
+        for (const g of glasses) {
+          const flat = Math.hypot(d.p[0]! - g.p[0]!, d.p[2]! - g.p[2]!);
+          if (flat > 0.25) continue;
+          gq.set(g.q[0]!, g.q[1]!, g.q[2]!, g.q[3]!).invert();
+          let inside = 0, deep = 0;
+          for (const sm of samples) {
+            v.copy(sm).applyQuaternion(q);
+            v.set(v.x + d.p[0]! - g.p[0]!, v.y + d.p[1]! - g.p[1]!, v.z + d.p[2]! - g.p[2]!).applyQuaternion(gq);
+            const r = Math.hypot(v.x, v.z);
+            if (r >= R || Math.abs(v.y) >= H) continue;
+            inside += 1;
+            const dep = Math.min(R - r, H - Math.abs(v.y));
+            if (dep > deep) deep = dep;
+          }
+          cells.push(`glass ${g.id} at ${p3(g.p)} (seat ${String(g.data?.seat ?? g.data?.owner ?? "-")}; held by ${String(g.heldBy)}): middles apart flat ${(flat * 1000).toFixed(2)} mm; samples inside ${inside}; deepest ${(deep * 1000).toFixed(2)} mm`);
+        }
+        if (!bodyDone.has(T)) {
+          bodyDone.add(T);
+          const root = builtVinceState().man!.root as THREE.Object3D;
+          root.updateMatrixWorld(true);
+          for (const g of glasses) {
+            if (Math.hypot(d.p[0]! - g.p[0]!, d.p[2]! - g.p[2]!) > 0.25) continue;
+            gq.set(g.q[0]!, g.q[1]!, g.q[2]!, g.q[3]!).invert();
+            const by: Record<string, { n: number; deep: number }> = {};
+            let all = 0;
+            let nearOut = Infinity, nearBone = "";
+            root.traverse((o) => {
+              const sk = o as THREE.SkinnedMesh;
+              if (!sk.isSkinnedMesh) return;
+              sk.skeleton.update();
+              const si = sk.geometry.getAttribute("skinIndex"), sw = sk.geometry.getAttribute("skinWeight");
+              const cnt = sk.geometry.getAttribute("position").count;
+              for (let i = 0; i < cnt; i++) {
+                sk.getVertexPosition(i, v).applyMatrix4(sk.matrixWorld);
+                v.set(v.x - g.p[0]!, v.y - g.p[1]!, v.z - g.p[2]!).applyQuaternion(gq);
+                const r = Math.hypot(v.x, v.z);
+                if (r >= R || Math.abs(v.y) >= H) {
+                  const o2 = Math.hypot(Math.max(0, r - R), Math.max(0, Math.abs(v.y) - H));
+                  if (o2 < nearOut) {
+                    nearOut = o2;
+                    let b2 = 0;
+                    for (let c = 1; c < 4; c++) if (sw.getComponent(i, c) > sw.getComponent(i, b2)) b2 = c;
+                    nearBone = sk.skeleton.bones[si.getComponent(i, b2)]!.name;
+                  }
+                  continue;
+                }
+                let b = 0;
+                for (let c = 1; c < 4; c++) if (sw.getComponent(i, c) > sw.getComponent(i, b)) b = c;
+                const name = sk.skeleton.bones[si.getComponent(i, b)]!.name;
+                const e = (by[name] ??= { n: 0, deep: 0 });
+                e.n += 1;
+                all += 1;
+                e.deep = Math.max(e.deep, Math.min(R - r, H - Math.abs(v.y)));
+              }
+            });
+            out.push(`BODY ${T} Vince's body vertices inside the solid of ${g.id}: ${all}${all ? ` (${Object.entries(by).sort((x, y) => y[1].n - x[1].n).map(([k, e]) => `${k} ${e.n}, deepest ${(e.deep * 1000).toFixed(2)} mm`).join("; ")})` : ""}; the nearest vertex outside it ${(nearOut * 1000).toFixed(2)} mm from its surface (${nearBone})`);
+          }
+        }
+        out.push(`TICK ${T} Vince ${s.action}.${s.variant} since ${s.actionSince} | ${t.id} drawn ${d.part} at ${p3(d.p)} | ${cells.join(" || ") || "no glass within 250 mm"}`);
+      }
+    }
+  } finally {
+    scene.dispose();
+  }
+  writeFileSync(W_OUT, out.join("\n") + "\n");
+  expect(out.length).toBeGreaterThan(2);
+}, 600_000);
