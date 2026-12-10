@@ -1,0 +1,649 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/trial_b3_film_brow_points_onto_brandons_front.py",
+ "says": "B5763: ONE scratch build of b3 on the standing raw film ecafd11e; laid nowhere",
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "bytes": 9909776
+ },
+ "out": {
+  "path": "/dev/shm/t/b3.film.glb",
+  "sha256": "0517acc0a554005c12346e75e69d8472c9a9f0fdb475597afd15150064bdf086",
+  "bytes": 9909776
+ },
+ "pointsMoved": {
+  "browHisLeft": 29,
+  "browHisRight": 28
+ },
+ "pointsMovedInAll": 57,
+ "pointsWhoseBytesDiffer": 57,
+ "pointsMovedOutsideTheBrowsBoxes": 0,
+ "onlyZBytesDiffer": true,
+ "bytesThatDiffer": 176,
+ "moveMm": {
+  "least": 1.058,
+  "greatest": 4.321,
+  "mean": 2.213
+ },
+ "points": 29044,
+ "draws": 7,
+ "byteSame": {
+  "NORMAL": true,
+  "TEXCOORD_0": true,
+  "COLOR_0": true,
+  "indices": true,
+  "everyShapesRows": true,
+  "theJsonPart": true
+ },
+ "placesSharedByPoints": {
+  "before": 1949,
+  "after": 1949,
+  "movedPointsWhosePlaceSplit": 0
+ },
+ "triangles": {
+  "rest": {
+   "trianglesWithAMovedPoint": 151,
+   "turnedOver": 2,
+   "backToTheFrontAfter": 4,
+   "backToTheFrontBefore": 4,
+   "ofArea0After": 0,
+   "ofArea0Before": 0,
+   "greatestAngleDegBetweenNormalAfterAndBefore": 154.1,
+   "leastAreaAfterMm2": 0.2374,
+   "leastAreaBeforeMm2": 0.3123
+  },
+  "browDownLeft at 1": {
+   "trianglesWithAMovedPoint": 151,
+   "turnedOver": 5,
+   "backToTheFrontAfter": 18,
+   "backToTheFrontBefore": 18,
+   "ofArea0After": 0,
+   "ofArea0Before": 0,
+   "greatestAngleDegBetweenNormalAfterAndBefore": 174.0,
+   "leastAreaAfterMm2": 1.0614,
+   "leastAreaBeforeMm2": 0.5646
+  },
+  "browDownRight at 1": {
+   "trianglesWithAMovedPoint": 151,
+   "turnedOver": 2,
+   "backToTheFrontAfter": 16,
+   "backToTheFrontBefore": 16,
+   "ofArea0After": 0,
+   "ofArea0Before": 0,
+   "greatestAngleDegBetweenNormalAfterAndBefore": 152.9,
+   "leastAreaAfterMm2": 0.2374,
+   "leastAreaBeforeMm2": 0.3123
+  },
+  "browInnerUp at 1": {
+   "trianglesWithAMovedPoint": 151,
+   "turnedOver": 4,
+   "backToTheFrontAfter": 10,
+   "backToTheFrontBefore": 10,
+   "ofArea0After": 0,
+   "ofArea0Before": 0,
+   "greatestAngleDegBetweenNormalAfterAndBefore": 134.4,
+   "leastAreaAfterMm2": 0.5757,
+   "leastAreaBeforeMm2": 0.5727
+  },
+  "browOuterUpLeft at 1": {
+   "trianglesWithAMovedPoint": 151,
+   "turnedOver": 2,
+   "backToTheFrontAfter": 15,
+   "backToTheFrontBefore": 15,
+   "ofArea0After": 0,
+   "ofArea0Before": 0,
+   "greatestAngleDegBetweenNormalAfterAndBefore": 154.1,
+   "leastAreaAfterMm2": 0.7166,
+   "leastAreaBeforeMm2": 0.453
+  },
+  "browOuterUpRight at 1": {
+   "trianglesWithAMovedPoint": 151,
+   "turnedOver": 5,
+   "backToTheFrontAfter": 7,
+   "backToTheFrontBefore": 7,
+   "ofArea0After": 0,
+   "ofArea0Before": 0,
+   "greatestAngleDegBetweenNormalAfterAndBefore": 151.5,
+   "leastAreaAfterMm2": 0.2374,
+   "leastAreaBeforeMm2": 0.3123
+  },
+  "the laugh's peak": {
+   "trianglesWithAMovedPoint": 151,
+   "turnedOver": 5,
+   "backToTheFrontAfter": 7,
+   "backToTheFrontBefore": 7,
+   "ofArea0After": 0,
+   "ofArea0Before": 0,
+   "greatestAngleDegBetweenNormalAfterAndBefore": 97.8,
+   "leastAreaAfterMm2": 0.4052,
+   "leastAreaBeforeMm2": 0.8666
+  }
+ },
+ "rows": {
+  "browHisLeft": [
+   {
+    "row": 6701,
+    "atMm": [
+     68.2,
+     23.76,
+     4.47
+    ],
+    "movedMm": 1.899
+   },
+   {
+    "row": 6745,
+    "atMm": [
+     20.96,
+     21.79,
+     24.29
+    ],
+    "movedMm": 1.317
+   },
+   {
+    "row": 6778,
+    "atMm": [
+     65.55,
+     24.54,
+     5.85
+    ],
+    "movedMm": 2.823
+   },
+   {
+    "row": 6893,
+    "atMm": [
+     62.37,
+     25.17,
+     7.79
+    ],
+    "movedMm": 3.161
+   },
+   {
+    "row": 6894,
+    "atMm": [
+     63.1,
+     25.15,
+     7.5
+    ],
+    "movedMm": 3.475
+   },
+   {
+    "row": 6896,
+    "atMm": [
+     66.32,
+     31.62,
+     8.85
+    ],
+    "movedMm": 1.409
+   },
+   {
+    "row": 7011,
+    "atMm": [
+     59.42,
+     25.65,
+     9.72
+    ],
+    "movedMm": 3.774
+   },
+   {
+    "row": 7013,
+    "atMm": [
+     38.02,
+     24.36,
+     20.3
+    ],
+    "movedMm": 3.48
+   },
+   {
+    "row": 7022,
+    "atMm": [
+     23.3,
+     33.26,
+     24.28
+    ],
+    "movedMm": 1.993
+   },
+   {
+    "row": 7023,
+    "atMm": [
+     18.98,
+     32.72,
+     24.06
+    ],
+    "movedMm": 2.043
+   },
+   {
+    "row": 7109,
+    "atMm": [
+     55.68,
+     26.22,
+     12.34
+    ],
+    "movedMm": 3.681
+   },
+   {
+    "row": 7110,
+    "atMm": [
+     43.75,
+     25.69,
+     18.31
+    ],
+    "movedMm": 4.321
+   },
+   {
+    "row": 7168,
+    "atMm": [
+     27.98,
+     33.52,
+     22.54
+    ],
+    "movedMm": 1.852
+   },
+   {
+    "row": 7202,
+    "atMm": [
+     49.99,
+     26.46,
+     15.96
+    ],
+    "movedMm": 2.975
+   },
+   {
+    "row": 7204,
+    "atMm": [
+     45.66,
+     26.21,
+     18.07
+    ],
+    "movedMm": 3.571
+   },
+   {
+    "row": 7210,
+    "atMm": [
+     27.95,
+     22.66,
+     24.37
+    ],
+    "movedMm": 1.353
+   },
+   {
+    "row": 7211,
+    "atMm": [
+     32.89,
+     33.77,
+     20.81
+    ],
+    "movedMm": 2.655
+   },
+   {
+    "row": 7298,
+    "atMm": [
+     40.0,
+     25.18,
+     20.85
+    ],
+    "movedMm": 3.248
+   },
+   {
+    "row": 7861,
+    "atMm": [
+     20.96,
+     21.79,
+     24.29
+    ],
+    "movedMm": 1.317
+   },
+   {
+    "row": 7865,
+    "atMm": [
+     20.96,
+     21.79,
+     24.29
+    ],
+    "movedMm": 1.317
+   },
+   {
+    "row": 7868,
+    "atMm": [
+     20.96,
+     21.79,
+     24.29
+    ],
+    "movedMm": 1.317
+   },
+   {
+    "row": 7875,
+    "atMm": [
+     27.95,
+     22.66,
+     24.37
+    ],
+    "movedMm": 1.353
+   },
+   {
+    "row": 7877,
+    "atMm": [
+     63.1,
+     25.15,
+     7.5
+    ],
+    "movedMm": 3.475
+   },
+   {
+    "row": 7879,
+    "atMm": [
+     62.37,
+     25.17,
+     7.79
+    ],
+    "movedMm": 3.161
+   },
+   {
+    "row": 7885,
+    "atMm": [
+     68.2,
+     23.76,
+     4.47
+    ],
+    "movedMm": 1.899
+   },
+   {
+    "row": 8070,
+    "atMm": [
+     38.02,
+     24.36,
+     20.3
+    ],
+    "movedMm": 3.48
+   },
+   {
+    "row": 8071,
+    "atMm": [
+     40.0,
+     25.18,
+     20.85
+    ],
+    "movedMm": 3.248
+   },
+   {
+    "row": 8073,
+    "atMm": [
+     43.75,
+     25.69,
+     18.31
+    ],
+    "movedMm": 4.321
+   },
+   {
+    "row": 8226,
+    "atMm": [
+     27.95,
+     22.66,
+     24.37
+    ],
+    "movedMm": 1.353
+   }
+  ],
+  "browHisRight": [
+   {
+    "row": 6243,
+    "atMm": [
+     -22.6,
+     21.89,
+     24.04
+    ],
+    "movedMm": 1.635
+   },
+   {
+    "row": 6318,
+    "atMm": [
+     -66.6,
+     25.2,
+     5.7
+    ],
+    "movedMm": 1.151
+   },
+   {
+    "row": 6328,
+    "atMm": [
+     -19.52,
+     23.9,
+     24.55
+    ],
+    "movedMm": 2.094
+   },
+   {
+    "row": 6393,
+    "atMm": [
+     -26.8,
+     22.72,
+     24.62
+    ],
+    "movedMm": 1.401
+   },
+   {
+    "row": 6479,
+    "atMm": [
+     -18.82,
+     27.81,
+     24.73
+    ],
+    "movedMm": 1.307
+   },
+   {
+    "row": 6605,
+    "atMm": [
+     -60.35,
+     26.38,
+     11.35
+    ],
+    "movedMm": 1.058
+   },
+   {
+    "row": 6613,
+    "atMm": [
+     -20.05,
+     30.64,
+     23.1
+    ],
+    "movedMm": 3.644
+   },
+   {
+    "row": 6675,
+    "atMm": [
+     -57.5,
+     26.28,
+     12.1
+    ],
+    "movedMm": 1.217
+   },
+   {
+    "row": 6682,
+    "atMm": [
+     -21.26,
+     32.93,
+     22.14
+    ],
+    "movedMm": 3.785
+   },
+   {
+    "row": 6683,
+    "atMm": [
+     -25.04,
+     33.17,
+     23.14
+    ],
+    "movedMm": 3.568
+   },
+   {
+    "row": 6754,
+    "atMm": [
+     -40.23,
+     25.31,
+     21.78
+    ],
+    "movedMm": 1.144
+   },
+   {
+    "row": 6805,
+    "atMm": [
+     -30.25,
+     33.85,
+     21.84
+    ],
+    "movedMm": 3.443
+   },
+   {
+    "row": 6856,
+    "atMm": [
+     -54.07,
+     26.6,
+     16.05
+    ],
+    "movedMm": 2.303
+   },
+   {
+    "row": 6868,
+    "atMm": [
+     -33.66,
+     24.12,
+     24.6
+    ],
+    "movedMm": 1.059
+   },
+   {
+    "row": 6984,
+    "atMm": [
+     -36.46,
+     24.81,
+     23.92
+    ],
+    "movedMm": 1.441
+   },
+   {
+    "row": 7019,
+    "atMm": [
+     -45.65,
+     26.13,
+     20.15
+    ],
+    "movedMm": 2.938
+   },
+   {
+    "row": 7717,
+    "atMm": [
+     -36.46,
+     24.81,
+     23.92
+    ],
+    "movedMm": 1.441
+   },
+   {
+    "row": 7721,
+    "atMm": [
+     -33.66,
+     24.12,
+     24.6
+    ],
+    "movedMm": 1.059
+   },
+   {
+    "row": 7722,
+    "atMm": [
+     -40.23,
+     25.31,
+     21.78
+    ],
+    "movedMm": 1.144
+   },
+   {
+    "row": 7729,
+    "atMm": [
+     -26.8,
+     22.72,
+     24.62
+    ],
+    "movedMm": 1.401
+   },
+   {
+    "row": 7731,
+    "atMm": [
+     -22.6,
+     21.89,
+     24.04
+    ],
+    "movedMm": 1.635
+   },
+   {
+    "row": 7746,
+    "atMm": [
+     -45.65,
+     26.13,
+     20.15
+    ],
+    "movedMm": 2.938
+   },
+   {
+    "row": 7747,
+    "atMm": [
+     -40.23,
+     25.31,
+     21.78
+    ],
+    "movedMm": 1.144
+   },
+   {
+    "row": 7753,
+    "atMm": [
+     -54.07,
+     26.6,
+     16.05
+    ],
+    "movedMm": 2.303
+   },
+   {
+    "row": 7755,
+    "atMm": [
+     -57.5,
+     26.28,
+     12.1
+    ],
+    "movedMm": 1.217
+   },
+   {
+    "row": 7757,
+    "atMm": [
+     -57.5,
+     26.28,
+     12.1
+    ],
+    "movedMm": 1.217
+   },
+   {
+    "row": 7758,
+    "atMm": [
+     -60.35,
+     26.38,
+     11.35
+    ],
+    "movedMm": 1.058
+   },
+   {
+    "row": 8221,
+    "atMm": [
+     -66.6,
+     25.2,
+     5.7
+    ],
+    "movedMm": 1.151
+   }
+  ]
+ },
+ "checkout": {
+  "commit": "363a118fbf0b57b146daded9f79f9d14d302eaf2",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

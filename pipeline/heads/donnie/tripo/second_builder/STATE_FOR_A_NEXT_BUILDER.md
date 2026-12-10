@@ -802,3 +802,7 @@ State at 12:29 PM MT, Dec 9:
   either reader; both cells far off the copy at the left alike (NOT MET by name). Key, record, rows and the readers' answers by my
   key pushed here (sheet_m507_*). Tip 010bfedb: the third thing closed; two stand open (the fitted pair, the others' records; not
   mine). The lead's word for ONE scratch build of b3 (film alone, the bars of 2:16 AM, px from the seat before and after).
+- 2:44 AM MT, Dec 10: b3 BUILT ONCE in scratch (B5763), job 1026: 57 points moved; bar 1 RED (162 of his points over 3 mm, bar 0;
+  95th 1.90, bar 1.50); bar 3 RED (2 triangles turned over at rest by the tool's rule); bars 2 and 4 met; bar 5 not read; bar 6
+  in job 1027 (fit over fs1, 8 stills at rest, px over 8). Records: trial_b3_*.json here. The trial file is in scratch alone
+  (/dev/shm/t/b3.film.glb, 0517acc0); laid nowhere. Next queue number 1028.

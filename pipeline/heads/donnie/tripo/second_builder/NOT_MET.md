@@ -1996,3 +1996,40 @@ toward the film (B5258); its places are read and not mended.
 - STATED by reader x1 (a measure he trusts least): lower teeth over the opening's width 0.750 to 0.813 in both cells against 0.444
   or 0.508 in the copy at the left; both cells alike. NOT MET, not mended (the mouth's; I build nothing in the mouth).
 - MEASURED by both readers: the step's difference is not seen at 1x at 26.3 plain (rows 1 and 2) by either.
+
+## Trial b3 BUILT ONCE in scratch (B5763): its bars, read (2:44 AM MT, Dec 10)
+
+The lead's word B5763 (2:32 AM): ONE scratch build as worded, film alone, the bars above, none moved. Tool
+`trial_b3_film_brow_points_onto_brandons_front.py` (363a118fb); job 1026; every record 0 files differing. The trial file
+(sha256 0517acc0a554005c12346e75e69d8472c9a9f0fdb475597afd15150064bdf086, from the standing raw film ecafd11e) lies in scratch
+alone, is laid nowhere and is named to no one but the lead.
+
+MEASURED: 57 points moved (29 his left, 28 his right), along z alone, by 1.058 to 4.321 mm (mean 2.213).
+
+| bar | reads | |
+|---|---|---|
+| 1. his points over 3 mm in the brows 0 (from 720) | 162 | RED by value |
+| 1. 95th percentile <= 1.50 mm (from 3.11) | 1.90 | RED by value |
+| 2. every other part's numbers equal in both readers; points moved outside the boxes 0 | equal; 0 | met |
+| 3. no triangle turned over, none of area 0 (rest, each brow shape at 1, the laugh's peak) | turned over 2 at rest, 5 at browDownLeft, 2 at browDownRight, 4 at browInnerUp, 2 at browOuterUpLeft, 5 at browOuterUpRight, 5 at the laugh's peak, of 151 triangles holding a moved point; area 0: none | RED by value |
+| 4. 29,044 points, 7 draws, 9,909,776 B; normals, UV, paint, indices, shapes byte-same | 29,044; 7; 9,909,776; all byte-same; shared places 1,949 before and after, 0 split | met |
+| 5. no new red on both drawers | not read (the long suite) | UNKNOWN |
+| 6. B3311 px over 8 at the seat | job 1027, below when read | |
+
+Bar 3's rule is the tool's (a triangle's normal after against before, dot <= 0). Beside it, MEASURED: the triangles whose normal
+points away from the front are as many after as before in every state (rest 4 and 4), as a move along z alone cannot change that.
+Greatest brow distance, his points to our triangles: 4.03 mm (from 5.15); median 0.36 (from 0.60); his points over 1 mm 2,126
+(from 4,965). Our points to his nearest point, brows at rest: 95th 0.36 mm (from 0.18), greatest 0.61 (the same); seen brow
+points 337 (from 344). Seen brow points over 1 mm behind his front: 0 and 0 (from 29 and 28).
+
+PX OF PLACE FROM THE SEAT, before and after (his file over 1 mm nearer (over 3 mm); his file over 1 mm farther (over 3 mm)):
+- 26.3, brow his left: 1,031 (322); 35 (0) before. 477 (95); 152 (1) after. Of 4,056 px.
+- 26.3, brow his right: 672 (187); 19 (0) before. 396 (94); 89 (9) after. Of 3,063 px.
+- 13.3, brow his left: 4,026 (1,261); 144 (0) before. 1,892 (383); 643 (7) after. Of 16,025 px.
+- 13.3, brow his right: 2,627 (718); 95 (0) before. 1,537 (352); 379 (36) after. Of 12,162 px.
+- Every other part's px: the same before and after.
+- Where, 26.3, over 3 mm: his left 322 px in 5 places (largest 279) before; 95 px in 2 places (largest 92, greatest 4.92 mm)
+  after. His right 187 px in 5 places (largest 100) before; 94 px in 4 places (largest 82, greatest 5.29 mm) after.
+
+STATED: b3 as worded does not meet bars 1 and 3. With no point added, 57 points do not carry our triangles onto his brows: 162 of
+his points stay over 3 mm off, at the outer ends of both brows. No bar is moved. b3 is not mended and not built again.
