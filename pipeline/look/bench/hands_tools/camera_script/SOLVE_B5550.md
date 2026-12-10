@@ -406,3 +406,23 @@ A sum, no build, nothing named. All MEASURED by me (the same two probes; not com
   start 4 49 of 61, seed 32 start 4 16 of 61, seed 21 start 4 1 of 61. The three ranked holds do not change (13, 4
   and 1 of 61): the whiskey bottle stops them at their other places. The reach at those places is unchanged, 0.663
   to 0.725 m, NOT MET against 0.56.
+
+## Where the two best clear starts are within reach, 22:00 MT
+
+A sum, no build, nothing named. MEASURED by me (the place's read on a 5 mm grid, x 0 to 450, z 50 to 600, the box's
+middle; the measured sleeve, 10 mm asked; reach at or under 0.56 m). Columns every 25 mm, each from the z given to 600:
+
+- Seed 41 start 2, the table as it stands, 5,349 places: x 0 from 390; 25 from 370; 50 from 355; 75 from 340; 100
+  from 325; 125 from 310; 150 from 300; 175 from 280; 200 and 225 from 290; 250 from 280; 275 and 300 from 285; 325
+  from 290; 350 from 295; 375 from 305; 400 from 315; 425 from 325; 450 from 335.
+  With the player's glass left out, 5,392 places: the same but x 175 to 250 from 275 and x 275 from 280.
+- Seed 41 start 4, the table as it stands, 5,318 places: x 0 from 390; 25 from 370; 50 from 355; 75 from 340; 100
+  from 330; 125 from 315; 150 from 305; 175, 200 and 225 from 290; 250, 275 and 300 from 285; 325 from 290; 350 from
+  295; 375 from 305; 400 from 315; 425 from 325; 450 from 335.
+  With the player's glass left out, 5,360 places: the same but x 200 to 250 from 275 and x 275 from 280.
+- Against the first table's 9:28 PM read (his, STATED): every one of these columns' places but three lies inside the
+  columns he read for the third-ranked hold (x 0 from 285 ... x 450 from 345), where the camera can stand at none as
+  the table stands. The three others (x 425, z 325; x 450, z 335 and 340) lie 535 to 564 mm from the table's middle,
+  past the felt's edge (517 mm). So as the table stands the camera has no place within reach for these two starts
+  either. With the glass left out the places from x 175 to 400 near z 275 to 330 are not read by him: UNKNOWN, and
+  his to read if the lead asks it.
