@@ -1,0 +1,87 @@
+join_rest_draws.print.txt -- B5938 (2): the four draws on the export of the tip bfa3d3fa (join_rest_draw.sh, scratch ce373c6d, pushed before its run) and the first readers (join_rest_read1.sh, scratch 8dfc3618, pushed before its run). Dec 10, 2026, MT. No word made; nothing placed; no bar moved.
+===== D1
+BEFORE 11:13:17 AM: mem avail 7095 MB; root free 1904M; shm free 3896M
+draw D1_rough: tier rough | head given b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B (/tmp/vh/tip/public/assets/men/vince-head.rough.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 25 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/D1_rough/vince_rough_close_rest.png
+/tmp/vh/joinrest/D1_rough/vince_rough_seat_rest.png
+   vince_rough_close_rest.png 981869 B sha256 1a11fbe763cdf5f7bd5f20e915e0bffa4417318eab77bac10cd16e461a4afc5b
+   vince_rough_seat_rest.png 1296585 B sha256 eccc71cf5d305415115694f23c095c4817e0eab0beb7d06738bc38ad7d6fd5a2
+   laid on the head at vince_rough_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [13.99, -103.44, 48.4]
+   laid on the head at vince_rough_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [13.99, -103.44, 48.4]
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+AFTER 11:13:42 AM: mem avail 7093 MB; root free 1902M; shm free 3896M
+===== D2
+BEFORE 11:13:49 AM: mem avail 7120 MB; root free 1902M; shm free 3896M
+draw D2_rough: tier rough | head given b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B (/tmp/vh/tip/public/assets/men/vince-head.rough.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 24 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/D2_rough/vince_rough_close_rest.png
+/tmp/vh/joinrest/D2_rough/vince_rough_seat_rest.png
+   vince_rough_close_rest.png 981869 B sha256 1a11fbe763cdf5f7bd5f20e915e0bffa4417318eab77bac10cd16e461a4afc5b
+   vince_rough_seat_rest.png 1296585 B sha256 eccc71cf5d305415115694f23c095c4817e0eab0beb7d06738bc38ad7d6fd5a2
+   laid on the head at vince_rough_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [13.99, -103.44, 48.4]
+   laid on the head at vince_rough_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [13.99, -103.44, 48.4]
+   X4 seat: px that differ 0 of 921600; the greatest difference 0 levels
+   X4 close: px that differ 0 of 921600; the greatest difference 0 levels
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+AFTER 11:14:15 AM: mem avail 7101 MB; root free 1900M; shm free 3896M
+===== D3
+BEFORE 11:14:21 AM: mem avail 7112 MB; root free 1900M; shm free 3896M
+draw D3_film_tip: tier film | head given ce2108cbbc380eef25c1ad16bf692e433231bf95 9989532 B (/tmp/vh/tip/public/assets/men/vince-head.film.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 114 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/D3_film_tip/vince_film_close_rest.png
+/tmp/vh/joinrest/D3_film_tip/vince_film_seat_rest.png
+   vince_film_close_rest.png 1026971 B sha256 92462a826627437a518e30deb0efa5bcfeec1f375b3213f4ed6dbe1183c623e3
+   vince_film_seat_rest.png 1246442 B sha256 cdc1a2fc4b8cf4e265517740c8bb923d99c55284ff2e8dc176b000c9ca8165bc
+   laid on the head at vince_film_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [14.68, -102.57, 47.01]
+   laid on the head at vince_film_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [14.68, -102.57, 47.01]
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+AFTER 11:16:15 AM: mem avail 7103 MB; root free 1898M; shm free 3896M
+===== D4
+BEFORE 11:16:21 AM: mem avail 7098 MB; root free 1898M; shm free 3896M
+draw D4_film_placed: tier film | head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 B (/home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 113 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/D4_film_placed/vince_film_close_rest.png
+/tmp/vh/joinrest/D4_film_placed/vince_film_seat_rest.png
+   vince_film_close_rest.png 1026970 B sha256 8dfda98f085f1e3072be2a068427786e92203ba31e40e1e368d4c920e844f57b
+   vince_film_seat_rest.png 1246685 B sha256 ad6abb69943d5bd237df30e0c6b1f9e7bcdf0066106eaf09dcb98d7484a8fadd
+   laid on the head at vince_film_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [14.68, -102.57, 47.01]
+   laid on the head at vince_film_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [14.68, -102.57, 47.01]
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+AFTER 11:18:14 AM: mem avail 7074 MB; root free 1896M; shm free 3896M
+===== the drawer's own print of D3, less its WARN lines:
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/D3_film_tip/vince_film_close_rest.png
+/tmp/vh/joinrest/D3_film_tip/vince_film_seat_rest.png
+===== join_rest_read1.sh
+===== TIP: film /tmp/vh/joinrest/D3_film_tip/vince_film_seat_rest.png | rough /tmp/vh/joinrest/D1_rough/vince_rough_seat_rest.png
+== LINE 12: lips_line_rest.py
+lips_line_rest film row y 365 | R1 share 0.434 against no less than 0.51 NOT MET | free of the stick 0.418 (no bar) | R2 12 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.467 against no less than 0.51 NOT MET | free of the stick 0.463 (no bar) | R2 18 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+== LINE 11: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.5, greatest 9 against 1.0 and no more than 9 NOT MET
+upper_lip_red_row rough row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 10 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U2; film U3; film U4; rough U1; rough U2; rough U3; rough U4
+exit 1
+===== PLACED: film /tmp/vh/joinrest/D4_film_placed/vince_film_seat_rest.png | rough /tmp/vh/joinrest/D1_rough/vince_rough_seat_rest.png
+== LINE 12: lips_line_rest.py
+lips_line_rest film row y 365 | R1 share 0.434 against no less than 0.51 NOT MET | free of the stick 0.418 (no bar) | R2 12 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.467 against no less than 0.51 NOT MET | free of the stick 0.463 (no bar) | R2 18 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+== LINE 11: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.5, greatest 9 against 1.0 and no more than 9 NOT MET
+upper_lip_red_row rough row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 10 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U2; film U3; film U4; rough U1; rough U2; rough U3; rough U4
+exit 1
+== px counts, no bar
+   film on the join's line, the tip's ce2108cb against the placed 4bcaaff2, seat: px that differ 2 of 921600 (greatest 10 levels); in the mouth's box 2 of 5096 (greatest 10, by more than 8 levels 1)
+   film 4bcaaff2, the join's line against my bare rest (drawB), seat: px that differ 9420 of 921600 (greatest 246 levels); in the mouth's box 3655 of 5096 (greatest 151, by more than 8 levels 1108)
+   rough b8de1b3f, the join's line against my bare rest, seat: px that differ 9130 of 921600 (greatest 248 levels); in the mouth's box 3656 of 5096 (greatest 134, by more than 8 levels 1131)
+ended 11:18:38 AM
