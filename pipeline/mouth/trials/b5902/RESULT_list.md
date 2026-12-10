@@ -50,3 +50,15 @@ has the same pattern with fewer red dots at the strip's two ends. I judge nothin
 ## UNKNOWN by name
 The skin's shape between the band's two lines of rows; the eye 0.20 m to the left on these points; whether any form by rows alone can bring
 the triangles' middles inside (not tried, not ruled).
+
+## The found fault of Report 343, (u1) by files (added 8:51 AM MT; fault_rows.out, check MET: 157 and 1.31)
+The row stays a found fault of the carried file by name, NOT MET, not mended. Read from both102.out's own print (12 eyes a pose, rule off):
+- The laugh's peak (12,062 to 24,658 px): 38 triangles came through; 37 are the band 43120..43156, every one of them from some eye (36 of
+  the 38 from every eye); the 38th is lining triangle **43085**, not in the band. Their rows are 42 and they are **the record's 42, row for
+  row** (none more, none fewer). So (u1) is read at the laugh: yes, the same rows.
+- The widest speech (737 to 1,709 px): 12 triangles came through, each from every eye; 9 are in the band and **3 are not: lining 43059,
+  43060, 43061**. Their rows are 18; 13 are in the record and **5 are not: 24213, 24214, 24215, 24466, 24467**. I expected a subset of the
+  band here; that was wrong by these three triangles and five rows.
+- So the band's form, which moves rows of the record alone, does not reach 43059..43061 at the widest speech, and the band as band42.py
+  and my reads above took it (43120..43156) leaves out 43085 at the laugh. Both are parts of the found fault as already counted, not new px.
+(u2), the placed film file B with the rule off: not read (a lay with the rule off is a draw by sum, not named in B5902). UNKNOWN.

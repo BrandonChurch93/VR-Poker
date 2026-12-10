@@ -1,0 +1,11 @@
+fault_rows.py: VT102f 20dd89b6b85da7e3; root 800 MB, shared memory 2639 MB
+fault_rows.py: the check: triangle 43156 at the laugh, 861 points: 157 outside, the farthest 1.31 mm (band42.out: 157, 1.31): MET
+==== the widest speech: 12 eyes with the rule off; THROUGH px least 737, greatest 1709; eyes whose line of triangles was not printed 0
+   the union of triangles that came through: 12; in the band 43120..43156: 9; not in the band: [(43059, 'lining'), (43060, 'lining'), (43061, 'lining')]
+   the band's triangles that came through from no eye: [43120, 43128, 43129, 43130, 43131, 43132, 43133, 43134, 43135, 43136, 43137, 43138, 43139, 43140, 43141, 43142, 43143, 43144, 43145, 43146, 43147, 43148, 43149, 43150, 43151, 43152, 43155, 43156]; triangles that came through from every eye: 12
+   the union's rows: 18; in the record's 42: 13; not in the record: [24213, 24214, 24215, 24466, 24467]; rows of the record on no such triangle: [24224, 24236, 24241, 24242, 24243, 24244, 24245, 24246, 24247, 24248, 24249, 24250, 24253, 24451, 24452, 24483, 24486, 24487, 24488, 24489, 24490, 24491, 24492, 24493, 24494, 24495, 24496, 24497, 24498]
+==== the laugh's peak: 12 eyes with the rule off; THROUGH px least 12062, greatest 24658; eyes whose line of triangles was not printed 0
+   the union of triangles that came through: 38; in the band 43120..43156: 37; not in the band: [(43085, 'lining')]
+   the band's triangles that came through from no eye: []; triangles that came through from every eye: 36
+   the union's rows: 42; in the record's 42: 42; not in the record: []; rows of the record on no such triangle: []
+fault_rows.py: a read of a print and of the rows' numbers alone; nothing drawn, built, placed or changed
