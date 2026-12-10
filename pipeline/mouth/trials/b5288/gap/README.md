@@ -90,7 +90,7 @@ What the read says:
 4. STATED: a raised tooth keeps the face's steps it has (the fit would make them again), and no gum is moved. NOT DONE: the rough file; the close view
    (the same eye and aim as the seat's, so the same picture enlarged); any read under light.
 
-A slip, said: this file's point 3 above and Report 266's words gave lowerBackSink's steps on the fifth teeth as 4.11 and 3.46 mm. Those are the piece's
+A slip, said: this file's point 3 above and Report 272's words (5:02 PM) gave lowerBackSink's steps on the fifth teeth as 4.11 and 3.46 mm. Those are the piece's
 own mm (the recipe's print); the fit's scale is 1.84, so in the head's mm they are 7.56 and 6.37.
 
 No trial is proposed (B5445 (1)). The item stays on the list by name, NOT MET, as the readers wrote it (B1489).
