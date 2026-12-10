@@ -112,15 +112,24 @@ export const moneyShareByStep = (m: MoneyOnWay, last: number, lastOfEnd: number)
 
 /**
  * The top the lift reads: the standing money's top (`standing`, `moneyTopInSalsPlace`; 0 with none), or higher the
- * top of a thing on its way, laid by its share over what stands (over the felt, `feltY`, with nothing standing):
- * one stack coming onto a pile raises the top by its own height over its path's ticks, and one that left lets it
- * down by as much.
+ * top of a thing on its way: one that LEFT laid by its share over what stands (over the felt, `feltY`, with
+ * nothing standing), so that it lets the top down by its own height over its path's ticks; one COMING laid by
+ * its share over the felt, so that it raises the top once its share of its whole height passes what stands.
+ * B5529 (1), Dec 9, 2026 (on scratch): a thing coming was laid over what stands as well. The base then changed
+ * in one tick where the first of several stacks on a way came to stand, and each higher one was laid by its
+ * share over the new base: the top went 6.00 mm in one tick (seed 1987, tick 81,789: 35.00 to 41.00 mm, where
+ * it had gone 1.17 mm a tick) and his right hold with it (tests/scene.sal.money-top-landing;
+ * tests/scene.sal.body-wholestep, the money's rows). Laid over the felt, a thing at the end of its way has the
+ * top it stands with, so the top does not step where it comes to stand. A thing that left is as it was: laid
+ * over the felt as well, it let the top down by its whole height (his right hold 5.44 mm in a tick, seed 2,
+ * tick 68,703, and 5.10 mm, seed 1987, tick 116,859).
  */
 export const moneyTopWithWay = (standing: number, onWay: readonly MoneyOnWay[], feltY: number): number => {
   const base = standing > feltY ? standing : feltY;
   let top = standing;
   for (const m of onWay) {
-    const y = base + (m.p[1] + moneyTopOver(m.kind) - base) * m.share;
+    const under = m.coming ? feltY : base;
+    const y = under + (m.p[1] + moneyTopOver(m.kind) - under) * m.share;
     if (y > base && y > top) top = y;
   }
   return top;
