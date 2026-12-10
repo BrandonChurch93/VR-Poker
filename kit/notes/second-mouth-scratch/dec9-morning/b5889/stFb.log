@@ -1,0 +1,26 @@
+start filmB tree 49efb6798e166fdbc1a1cc42e0ed40aafac403b2 memory 7158 disk 3234 8:17:32 AM
+tree 49efb6798e166fdbc1a1cc42e0ed40aafac403b2 own pair film a10a015d rough 4f1ccf30 differs:  8:17:43 AM
+{"out":"/tmp/t2d/stFb/two_film_hold_close.png","errors":0,"served":1,"passes":16}
+two_film_hold_close exit 0 sha c9496b7b 8:18:24 AM
+{"out":"/tmp/t2d/stFb/two_film_hold_seat.png","errors":0,"served":1,"passes":16}
+two_film_hold_seat exit 0 sha 07896965 8:19:06 AM
+{"out":"/tmp/t2d/stFb/two_film_jaw1_close.png","errors":0,"served":1,"passes":16}
+two_film_jaw1_close exit 0 sha f79fe71a 8:19:45 AM
+{"out":"/tmp/t2d/stFb/two_film_jaw1_seat.png","errors":0,"served":1,"passes":16}
+two_film_jaw1_seat exit 0 sha 7c8ad3b0 8:20:27 AM
+{"out":"/tmp/t2d/stFb/two_film_spoken_close.png","errors":0,"served":1,"passes":16}
+two_film_spoken_close exit 0 sha a0ffaeb9 8:21:04 AM
+{"out":"/tmp/t2d/stFb/two_film_spoken_seat.png","errors":0,"served":1,"passes":16}
+two_film_spoken_seat exit 0 sha d0af4f5c 8:21:47 AM
+{"out":"/tmp/t2d/stFb/one_film_hold_close.png","errors":0,"served":1,"passes":16}
+one_film_hold_close exit 0 sha c9496b7b 8:22:23 AM
+{"out":"/tmp/t2d/stFb/one_film_hold_seat.png","errors":0,"served":1,"passes":16}
+one_film_hold_seat exit 0 sha 07896965 8:23:02 AM
+{"out":"/tmp/t2d/stFb/one_film_jaw1_close.png","errors":0,"served":1,"passes":16}
+one_film_jaw1_close exit 0 sha f79fe71a 8:23:39 AM
+{"out":"/tmp/t2d/stFb/one_film_jaw1_seat.png","errors":0,"served":1,"passes":16}
+one_film_jaw1_seat exit 0 sha 7c8ad3b0 8:24:18 AM
+{"out":"/tmp/t2d/stFb/one_film_spoken_close.png","errors":0,"served":1,"passes":16}
+one_film_spoken_close exit 0 sha a0ffaeb9 8:24:53 AM
+{"out":"/tmp/t2d/stFb/one_film_spoken_seat.png","errors":0,"served":1,"passes":16}
+one_film_spoken_seat exit 0 sha d0af4f5c 8:25:33 AM
