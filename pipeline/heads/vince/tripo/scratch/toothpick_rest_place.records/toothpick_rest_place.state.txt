@@ -1,0 +1,64 @@
+THE TOOTHPICK REST PLACE TRIAL: WHERE IT STANDS, IN ONE TABLE. Written by /root/vince_head_second, clock read 7:52:38 PM MT, Dec 9, 2026.
+Words and numbers already MEASURED only; no draw, no make and no bar is made, moved or reworded by this file. Nothing is placed or named.
+The make: 2ef19747 (film blob 71d6282d, rough b176a7e3) against the placed pair (film ce2108cb, rough b8de1b3f). Bars: toothpick_rest_place.bars.txt.
+The blind sheet's key is not in this file and is in no pushed file. No look is called good here; a look is the readers'.
+
+THE BARS ON THE MAKE (film | rough)
+T1   row (i), four cells beside F2's (the presets' faces)          MET | MET    outside less F2's: laugh +0.020, rest +0.012, scowl -0.049, sideEye -0.022 |
+                                                                              +0.029, +0.046, -0.030, +0.011 (the test's bar 0.06)
+T2   row (ii), on the lower jaw's skin, laugh with jawOpen 0.50    MET | MET    +0.37 mm | -0.07 mm (the test's bar -0.3 to +0.5)
+T3   row (iii), middle line through no tooth that shows            NOT MET | NOT MET   1, 2, 2 places at 0.3, 0.4, 0.5 of the rise | 1, 2 at 0.3, 0.4
+T4   row (iv), inner end hidden from the seat (0 of 13)            MET | NOT MET       0 at every tenth | 4, 8, 13 of 13 at 0.8, 0.9, 1.0
+T5   row (v), out between the lips in the four closed faces        MET | MET    rest: upper 0.11, lower 2.16, past the lips +0.29 mm | 0.08, 2.11, +0.32
+T6   tests/faces.head.vince whole: no green row turned red         MET          38 passed, 4 failed, 5 expected fail (placed: 31, 11, 5); the 4 are red on the placed pair too
+T7   pick_hold.py: no bound reading within its bar goes outside    MET          film 0, rough 0, pose for pose. The hold's OWN bar stays NOT MET: 194 readings (placed 247)
+T8   bytes                                                         MET | MET    +0 B both; 20 and 16 bytes differ, in the JSON's toothpick translation alone; binary the same
+T9   the gate: no test red with the make that is green with placed NOT MET      5 rows in 2 files of the faces' owner (below). tsc exit 0; the joiner's three each alone pass
+T10  nothing placed or named before gate, sheet and the lead's word  MET to this hour (nothing placed, nothing named)
+T11  rest cells of (i) and (v) in two states                       (a) the presets' rest: MET | MET (T1, T5).
+                                                                   (b) the page's rest (every shape 0): MET | MET  thick 0.066, outside 0.441, slope 30.2 |
+                                                                       0.069, 0.472, 30.2 (F2 0.064, 0.415, 32.0; bars 0.015, 0.06, 5 degrees; rough's outside stands
+                                                                       0.003 inside its bar); (v) upper 0.50, lower 2.19, past +0.76 mm | 2.04, 2.52, +0.94
+                                                                   the placed pair in (b), beside it: outside 0.498 | 0.537 (outside the bar); (v) upper 3.48 | 5.00 mm
+                                                                       against the radius 3.00, past the lips -0.86 | -0.54 mm
+Rows red with the placed pair and green with the make: 7 (film (i), (ii), (iv), (v); rough (i), (ii), (v)).
+
+WHAT WAS READ SINCE ON THE ROWS NOT MET (all MEASURED by /root/vince_head_second; tools and prints on scratch/vince_head_second-tools,
+scratch/vince_head_second/stick_sum/)
+T9, file 1, tests/faces.vince-pick-lip-crossing.browser.test.ts (B4059 (a)): film 54, rough 4 (placed 0, 0).
+   Its "upper tooth" mask is by colour: 40,394 of the band's 61,440 px on film, with skin in it (where_read.py, where_more.py; what lies under
+   them is SEEN, the builder's own). Of film's 54: 19 px on rows 337 to 342 are px of a tooth's lower edge, each lighter with the stick, 0 of them
+   stick px in the flat picture with the head, the stick straight under them (edge19.py); 35 px lie in a patch at the mouth's right corner (15
+   stick px, 20 not). Rough's 4 lie on row 359 in that corner patch. Stick px on the mask above row 346: 0.
+T9, file 2, tests/faces.vince-pick-teeth-slit.browser.test.ts (B3962 (2)): film close 29, film seat 3, rough close 1, rough seat 0 (placed 0 in all).
+   Its mask is the upper teeth's own part drawn flat (full value 223; its cut is 128, so px the part covers in part are in it). Of the counted
+   px, at the full value: 0 of 29, 0 of 3, 0 of 1 (they read 129 to 219). Px at the full value that change by more than 8 with the stick: 0 at
+   every camera and tier. All counted px are lighter with the stick, which stands straight under them (slit_read.py, slit_more.py, run W3).
+   So on both files: no px that the upper teeth cover whole changes with the make's stick; the counts are px along the upper row's lower edge
+   and, in file 1, skin px of the colour mask. The rows' numbers are the faces' owner's and are not moved; T9 stays NOT MET as the tests count.
+T3 and T4, on the 45 rest places summed today (places.sh; the four e.* logs read beside it): row (iv) passes on film at 11 places, on rough at 0;
+   row (iii) passes on film at 0, on rough at 2 (where the end stands open on 13 of 13 at 1.0); the two rows pass together at no place on either
+   tier. From 0.6 or 0.7 of the rise the upper teeth are the only cover between the inner end and the seat on both tiers and both pairs
+   (mk_t4_test.py). An inner cut of 2 to 8 mm at the make's place leaves (iii) as it is and makes (iv) worse. With the ride's share at 0 at the
+   make's place rows (iii) and (iv) pass on both tiers and row (ii) reads +24.26 | +25.17 mm (ride_sum.sh).
+The hold's own bar (pick_hold.json: within 1.0 mm of the upper row at every pose): poses with the stick within 1.0 mm of the upper row: film
+   placed 4, make 50 of 78; rough placed 1, make 8. At rest (every shape 0): film 3.92 -> 0.43 mm, rough 7.74 -> 2.88 mm.
+   A reckoning, not a sum: the page's ride is a move and no turn (src/faces/names.ts, the note over rideOf); row (ii) asks the stick on the lower
+   lip at jawOpen 0.50 and the hold's bar asks it at the upper row there; by a move alone it is at one or the other. The hold's bar and the two
+   browser tests also ask opposite things of the tip: at the upper row's edge, and no changed px on that edge.
+
+WHAT THE TWO READERS STATE (tz4 and mo2, sheet m485; their words, no key here): the row with the same picture twice is row 5 and row 13 is row
+   6 with its sides changed (both readers, both by px); the higher stick's tip stands at a tooth's lower edge in seven open-mouth rows and no
+   stick crosses a tooth's face; at rest close the higher stick's butt end stands whole before the upper lip over the lips' line; mo2: the length
+   outside the lips is nearer F2's in the higher stick's cell in all 13 rows that differ. The tally against the key is the lead's.
+
+WHAT EACH OPEN ROW WOULD TAKE (none opened; each needs its own bars and the lead's word)
+   T9: a ruling on whether the two tests set the upper row's edge px (and file 1's skin px) aside, the mend being the faces' owner's; or a stick that
+       stands off the upper row's edge, which the hold's bar asks against.
+   T3: not reached at any of the 45 rest places on film; reached where the ride's share is 0, which breaks row (ii).
+   T4 rough: not reached at any rest place summed (least 7 of 13 open at 1.0, at 14 mm inward where row (i) goes red); reached at the ride's share 0.
+   The hold's own bar: a ruling on which leads at the open mouth, the upper row (the hold) or the lower lip (row (ii)).
+   A placing, if ruled: the gate again on the placed tree; src/scenes/men/holds.measured.json and lips.measured.json written again by the holds' own
+       command (the film file's sha256 changes); mails to /root/faces_owner_nine and /root/mouth_inside_builder before it.
+UNKNOWN: whether in F2's laugh the stick lies on the lower lip (not read; no copy opened); why another builder's sheet reads the stick 37.7 to 39.4
+   degrees at rest where this trial's stills read 31.1 to 31.5 on the make and 31.2 to 31.5 on the placed pair (stick_angle.py).
