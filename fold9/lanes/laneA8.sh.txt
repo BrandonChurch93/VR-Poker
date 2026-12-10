@@ -1,0 +1,11 @@
+#!/bin/bash
+cd /tmp/gen/h19z || exit 1
+W=/tmp/gen/wr/fold9
+echo "free MB $(df -m /tmp | tail -n 1 | awk '{print $4}') before tsc + men.foldcardvince on bfa3d3fa" >> $W/times
+S=$(date +%s); npx tsc --noEmit > $W/tsc.tip.log 2>&1; E=$?
+echo "tsc TIP (h19z, bfa3d3fa + the Vince row's file) exit $E lines $(wc -l < $W/tsc.tip.log) $(( $(date +%s) - S )) s (two lanes, ended $(TZ=America/Boise date +%H:%M:%S))" >> $W/times
+S=$(date +%s)
+npx vitest run --project unit tests/men.foldcardvince.test.ts > $W/foldcardvince.tip.log 2>&1; E=$?
+echo "men.foldcardvince TIP (h19z, bfa3d3fa) exit $E $(( $(date +%s) - S )) s | $(sed 's/\x1b\[[0-9;]*m//g' $W/foldcardvince.tip.log | grep -E '^ +Tests ' | head -n 1) (two lanes, ended $(TZ=America/Boise date +%H:%M:%S))" >> $W/times
+gzip -kf $W/foldcardvince.tip.log
+touch $W/foldcardvince.tip.done

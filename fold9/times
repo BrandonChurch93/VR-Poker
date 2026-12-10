@@ -74,3 +74,9 @@ free MB 3031 before armp seed 1987
 free MB 3017 before fingercut
 armp Donnie BASE (h19z, 1713e7ab) seed 1987 exit 0 80 s (two lanes, ended 06:34:51)
 fingercut Vince BASE (h19z, 1713e7ab) exit 1 115 s (two lanes, ended 06:36:20)
+free MB 3029 before tsc + men.foldcardvince on bfa3d3fa
+tsc TIP (h19z, bfa3d3fa + the Vince row's file) exit 0 lines 0 5 s (two lanes, ended 06:41:19)
+free MB 3029 before allcard
+allcard Vince TIP (h19z, bfa3d3fa) exit 1 223 s (two lanes, ended 06:45:03)
+men.foldcardvince TIP (h19z, bfa3d3fa) exit 1 237 s |       Tests  1 failed | 2 passed (3) (two lanes, ended 06:45:16)
+free MB 3029 before stamptick
