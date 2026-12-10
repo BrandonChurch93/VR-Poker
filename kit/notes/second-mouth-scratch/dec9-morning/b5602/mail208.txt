@@ -1,0 +1,24 @@
+Mail 208, second mouth's builder. Clock read 8:38:07 PM MT. Memory 7156 MB free, disk 3163 MB (MEASURED: free -m; df -m /tmp). B5602 read.
+
+1. cr3, bars first: branch scratch/mouth_builder_second-tools, commit a8bd5822edbc440a4867ae616ecbe3b97ff36648, kit/notes/second-mouth-scratch/dec9-morning/b5602/cr3.bars.txt, pushed 8:34:13 PM, before the draw (began 8:35:31 PM, ended 8:37:08 PM, 97 s). Its message says the true read for the cr2 file (8:24:39 PM).
+cr3 = cr2's colour on 2 points alone (ring 2's corner point and its ring 3 point, fade 0). Rough 5de571fa. MEASURED: the tool's report, hollowPointsFilled 2.
+Command: ENVV="DONNIE_MOUTHPAGE_ROUGH=/tmp/s104/cr3.rough.glb" bash /tmp/don/cap.sh bcbbbe7cec31e2bd19432646fd0917d77837c39b /tmp/s106/page_cr3.rough.log tests/world.donnie.mouthpage -t "rough". Red first: the base's row on bcbbbe7cec31 at 8:26 PM, 0 | 18.
+Result: 9 failed | 6 passed | 16 skipped (base 10 | 5 | 16).
+ bar 1, pit row 0 | 0: MET. The box's least Lum 48.7. Forecast 47 (41 to 48): missed, 0.7 above its range.
+ bar 2, the inside's median colour: MISSED. 64, 23, 19 against the base's 56, 21, 17 and the copy's 56, 18, 17 (red +8, green +2, blue +2). Dark inside 4,175 px. Forecast: a miss likely; it is one.
+ bar 3, no passing row red: MET. Red on both: 1, 2, 4, 5, 7, 8, 9, 10, 11.
+ bar 4, film bytes 1b847a62: MET (MEASURED 8:35 PM).
+ bar 5, the opening's width 162 px: MET.
+Side moves, peak close: taper left 0.821 -> 0.788 (as cr2); fall left 0.539 -> 0.543; row's light 186.9 on both; teeth over lip 1.206 -> 1.205; row as lit 2,074 -> 2,067 px.
+One bar missed: no stills, no sheet, nothing more on it. The choice on the miss is yours. cr3 stays on scratch, not carried.
+
+2. cr2's numbers from its stills, drawn before B5602 came (12 stills in /tmp/s107/st, unpushed; MEASURED: numpy on base and cr2 beside): px that differ from the base: peak close 1,753, peak at 70 degrees 215, hold close 1,551, hold at 70 degrees 186, spoken close 1,054; mean Lum on those px 32 to 44 -> 45 to 58; greatest rise 24.8. The row twice: 0 px differ. At the hold, close, the pit's px read 66, 23, 17 flat on the base and 114, 34, 28 on cr2.
+Why 2 points still move the median, STATED from these numbers: on rough the wall's triangles are large and one flat colour each; the 18 px of the pit are a small part of one triangle that fills a far larger share of the inside.
+
+3. Rough hold pit: NOT MET by name, bar 0 | 0, 18 px. cr1 not drawn, cr2 ended by the median, cr3 misses the median bar. Next kind in words only, no build without your word: more points on the rough wall near that corner (the piece's shape of rough, rings of 14 points), so that the lifted triangle is small. That changes the piece, not a colour.
+
+4. Next NOT MET on my list that I can read: rough page row 4, "the lower edge runs level for 38 px from x 180 at y 109, with 3 low points", bar 14 px or less; rows 10 and 11 stand on the same edge (3 low points; 1 point at x 234 to 237, y 105). I start with a read of its cause, no build, bars before any draw. If a ruling closes that row, say so and I take rough row 2 (slits: 10 columns lit under 0.8 of the row's median against 0).
+
+5. NOT MET, worst first: film hold pits 38 | 27; rough hold pit 18 px; the fit CARRIED, not named; mouth-inside film 0.63 against 0.58 on b581e6db; 7 loop edges open 6.45 mm; rough 16 columns (row A; cr2 leaves it at 16, the same columns); film page rows red 1, 5, 7, 8, 9, 12, 13, 15; rough rows red 1, 2, 4, 5, 7, 8, 9, 10, 11, 14; holds' lips row by sha256.
+
+Next mail by 9:05 PM.
