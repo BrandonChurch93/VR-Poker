@@ -52,3 +52,25 @@ nearsumg Vince BASE (h19z) seed 3 exit 0 89 s (two lanes, ended 06:16:04)
 free MB 3018 before nearsumg Donnie seed 1987
 nearsumg Donnie BASE (h19z) seed 3 exit 0 40 s (two lanes, ended 06:16:08)
 nearsumg Donnie BASE (h19z) seed 1987 exit 0 82 s (two lanes, ended 06:17:26)
+free MB 3032 before men.foldcardvince on the base h19z (1713e7ab)
+free MB 3032 before nearform Vince seed 2
+nearform Vince BASE (h19z, 1713e7ab) seed 2 exit 0 65 s (two lanes, ended 06:25:56)
+free MB 3018 before nearform Vince seed 3
+nearform Vince BASE (h19z, 1713e7ab) seed 3 exit 0 86 s (two lanes, ended 06:27:22)
+free MB 3018 before nearform Vince seed 1987
+men.foldcardvince BASE (h19z, 1713e7ab) exit 1 243 s |       Tests  1 failed | 2 passed (3) (two lanes, ended 06:28:54)
+nearform Vince BASE (h19z, 1713e7ab) seed 1987 exit 0 116 s (two lanes, ended 06:29:18)
+free MB 3018 before nearform Donnie seed 3
+nearform Donnie BASE (h19z, 1713e7ab) seed 3 exit 0 41 s (two lanes, ended 06:29:59)
+free MB 3018 before nearform Donnie seed 2
+nearform Donnie BASE (h19z, 1713e7ab) seed 2 exit 0 49 s (two lanes, ended 06:30:48)
+free MB 3017 before nearform Donnie seed 1987
+nearform Donnie BASE (h19z, 1713e7ab) seed 1987 exit 0 79 s (two lanes, ended 06:32:07)
+free MB 3031 before armp seed 3
+armp Donnie BASE (h19z, 1713e7ab) seed 3 exit 0 36 s (two lanes, ended 06:32:44)
+free MB 3031 before armp seed 2
+armp Donnie BASE (h19z, 1713e7ab) seed 2 exit 0 47 s (two lanes, ended 06:33:31)
+free MB 3031 before armp seed 1987
+free MB 3017 before fingercut
+armp Donnie BASE (h19z, 1713e7ab) seed 1987 exit 0 80 s (two lanes, ended 06:34:51)
+fingercut Vince BASE (h19z, 1713e7ab) exit 1 115 s (two lanes, ended 06:36:20)
