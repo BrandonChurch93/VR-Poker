@@ -1,0 +1,218 @@
+excess_by_shape.print.txt -- Vince's head: what carries the excess of lines 8 and 10 on the placed film and rough, as counts (lead's B5851 (5)). Reads by files alone: no make, no draw, no bar made, moved or reworded. Written 6:30:27 AM MT, Dec 10, 2026, by /root/vince_head_second.
+Run in the head's tree at agent/head-vince 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7: film blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, rough blob b8de1b3f95d5de4ba7b3567688b892013957f8fc. Tools: excess/line8_by_shape.py (blob 1a061b3cba01512db40f7d5c5d19113422f3d150) and excess/line10_by_shape.py (blob 9555202c824c901b72304d4d2b71ff85fb03ff12), each pushed before its first run; each run once a tier, exit 0, nothing beside. The weights are the test's own; no weight of src/faces is read or changed.
+
+===== LINE 8, film
+film (public/assets/men/vince-head.film.glb): 28273 points, 16050 of them skin; the line 198 places, 160 of them of the lower lip; the still: 22 shapes with a weight
+  THE PORT AGAINST THE ROW'S OWN PRINT (points, median, over 10, over 20, greatest): the row (81, 16.7, 60, 25, 66.4), this tool (81, 16.7, 60, 25, 66.4): EQUAL
+  the stored normal against the REST's own surface, the band: median 0.0, over 10 at 0, over 20 at 0, greatest 1.1
+  (1) THE 25 POINTS OVER 20 DEGREES, greatest first: point: degrees at the laugh | stored against the rest's own surface | mm under the line | points at its place | at rest (x, y, z) mm | parts of the triangles at its place
+      5982: 66.4 | 0.0 |  0.5 | 1 | (-14.8, -108.6, 59.9) | skin 2, skin (a corner behind the lips) 4
+      6440: 29.0 | 0.0 |  8.6 | 1 | (3.5, -117.8, 62.5) | skin 5
+      5945: 28.6 | 0.0 |  9.8 | 1 | (-0.7, -120.1, 61.2) | skin 4
+      5935: 28.1 | 0.0 |  8.6 | 1 | (-5.2, -117.8, 62.5) | skin 5
+      6664: 25.2 | 0.0 |  1.8 | 4 | (-22.5, -113.9, 53.3) | mouth_interior+skin 2, mouth_interior+skin (a corner behind the lips) 1, skin (a corner behind the lips) 3
+     27970: 25.2 | 0.0 |  1.8 | 4 | (-22.5, -113.9, 53.3) | mouth_interior+skin 2, mouth_interior+skin (a corner behind the lips) 1, skin (a corner behind the lips) 3
+     27259: 25.2 | 0.0 |  1.8 | 4 | (-22.5, -113.9, 53.3) | mouth_interior+skin 2, mouth_interior+skin (a corner behind the lips) 1, skin (a corner behind the lips) 3
+     27261: 25.2 | 0.0 |  1.8 | 4 | (-22.5, -113.9, 53.3) | mouth_interior+skin 2, mouth_interior+skin (a corner behind the lips) 1, skin (a corner behind the lips) 3
+      5514: 23.4 | 0.0 |  7.7 | 1 | (-0.8, -118.1, 62.6) | skin 8
+      6474: 22.7 | 0.0 |  6.3 | 1 | (23.3, -118.5, 56.5) | skin 6
+      5957: 22.4 | 0.0 |  9.4 | 1 | (-20.1, -122.4, 53.8) | skin 6
+      6509: 22.3 | 0.0 |  9.6 | 1 | (12.0, -120.5, 59.4) | skin 6
+      6475: 21.7 | 0.0 |  9.7 | 1 | (23.1, -121.9, 53.9) | skin 6
+      6006: 21.6 | 0.0 |  8.3 | 1 | (-13.4, -117.1, 61.2) | skin 6
+      5868: 21.3 | 0.0 |  8.8 | 1 | (-9.4, -117.7, 62.0) | skin 6
+      6652: 21.2 | 0.0 |  1.9 | 4 | (-26.8, -114.4, 51.6) | mouth_interior+skin 3, skin (a corner behind the lips) 3
+     27257: 21.2 | 0.0 |  1.9 | 4 | (-26.8, -114.4, 51.6) | mouth_interior+skin 3, skin (a corner behind the lips) 3
+     27960: 21.2 | 0.0 |  1.9 | 4 | (-26.8, -114.4, 51.6) | mouth_interior+skin 3, skin (a corner behind the lips) 3
+     27255: 21.2 | 0.0 |  1.9 | 4 | (-26.8, -114.4, 51.6) | mouth_interior+skin 3, skin (a corner behind the lips) 3
+     27279: 21.0 | 0.0 |  1.8 | 4 | (20.1, -113.6, 53.0) | mouth_interior+skin 2, mouth_interior+skin (a corner behind the lips) 1, skin (a corner behind the lips) 3
+     27277: 21.0 | 0.0 |  1.8 | 4 | (20.1, -113.6, 53.0) | mouth_interior+skin 2, mouth_interior+skin (a corner behind the lips) 1, skin (a corner behind the lips) 3
+      6700: 21.0 | 0.0 |  1.8 | 4 | (20.1, -113.6, 53.0) | mouth_interior+skin 2, mouth_interior+skin (a corner behind the lips) 1, skin (a corner behind the lips) 3
+     27999: 21.0 | 0.0 |  1.8 | 4 | (20.1, -113.6, 53.0) | mouth_interior+skin 2, mouth_interior+skin (a corner behind the lips) 1, skin (a corner behind the lips) 3
+      6460: 20.3 | 0.0 |  7.6 | 1 | (19.4, -119.4, 57.7) | skin 6
+      6373: 20.2 | 0.0 |  8.6 | 1 | (7.6, -117.7, 61.9) | skin 6
+      the 25 points stand at 16 places; over 40 degrees: 1 points at 1 places
+  shapes of the still that move a point of the band's triangles: 15 of 22: eyeSquintLeft 0.57, eyeSquintRight 0.57, jawOpen 0.36, mouthSmileLeft 1.00, mouthSmileRight 1.00, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthLowerDownLeft 0.20, mouthLowerDownRight 0.20, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14, cheekSquintLeft 0.50, cheekSquintRight 0.50, noseSneerLeft 0.11, noseSneerRight 0.11
+  (2) LEFT OUT, one at a time: shape(s) | over 20 | over 10 | median | greatest      (the whole still: over 20 25, over 10 60, median 16.7, greatest 66.4)
+     eyeSquintLeft                | 25 | 60 | 16.7 | 66.4
+     eyeSquintRight               | 25 | 60 | 16.7 | 66.4
+     jawOpen                      | 19 | 70 | 15.0 | 68.0
+     mouthSmileLeft               |  9 | 34 |  9.3 | 40.8
+     mouthSmileRight              |  2 | 46 | 12.2 | 38.7
+     mouthStretchLeft             | 27 | 60 | 16.4 | 64.7
+     mouthStretchRight            | 23 | 59 | 16.6 | 61.4
+     mouthLowerDownLeft           | 24 | 62 | 16.3 | 65.2
+     mouthLowerDownRight          | 23 | 60 | 16.5 | 64.3
+     mouthUpperUpLeft             | 25 | 60 | 16.7 | 66.4
+     mouthUpperUpRight            | 25 | 60 | 16.7 | 66.3
+     cheekSquintLeft              | 21 | 60 | 16.5 | 55.1
+     cheekSquintRight             | 25 | 60 | 16.5 | 55.0
+     noseSneerLeft                | 25 | 60 | 16.7 | 66.3
+     noseSneerRight               | 25 | 60 | 16.5 | 66.3
+     eyeSquint (both)             | 25 | 60 | 16.7 | 66.4
+     mouthSmile (both)            |  1 | 11 |  6.8 | 21.4
+     mouthStretch (both)          | 20 | 58 | 16.0 | 59.7
+     mouthLowerDown (both)        | 19 | 60 | 16.0 | 63.3
+     mouthUpperUp (both)          | 25 | 62 | 16.7 | 66.3
+     cheekSquint (both)           | 21 | 61 | 16.3 | 41.8
+     noseSneer (both)             | 25 | 60 | 16.5 | 66.2
+      ALONE at its weight: shape(s) | over 20 | over 10 | median | greatest
+     eyeSquint (both)             |  0 |  0 |  0.0 |  1.1
+     jawOpen                      |  0 | 12 |  5.0 | 18.3
+     mouthSmile (both)            | 13 | 62 | 14.3 | 39.1
+     mouthStretch (both)          |  0 |  0 |  2.8 |  5.1
+     mouthLowerDown (both)        |  0 |  0 |  1.0 |  5.7
+     mouthUpperUp (both)          |  0 |  0 |  0.2 |  0.9
+     cheekSquint (both)           |  0 |  1 |  0.2 | 16.2
+     noseSneer (both)             |  0 |  0 |  0.2 |  1.0
+  (3) EVERY POINT OVER 20: the shape or pair whose leaving out lowers it most, and to what; then the next
+      5982: 66.4 -> 18.0 without mouthSmile (both); -> 41.8 without cheekSquint (both)
+      6440: 29.0 ->  4.2 without mouthSmile (both); -> 24.6 without mouthStretch (both)
+      5945: 28.6 ->  5.8 without mouthSmile (both); -> 25.3 without mouthStretch (both)
+      5935: 28.1 ->  4.1 without mouthSmile (both); -> 24.2 without mouthStretch (both)
+      6664: 25.2 -> 15.1 without mouthSmile (both); -> 22.0 without jawOpen
+     27970: 25.2 -> 15.1 without mouthSmile (both); -> 22.0 without jawOpen
+     27259: 25.2 -> 15.1 without mouthSmile (both); -> 22.0 without jawOpen
+     27261: 25.2 -> 15.1 without mouthSmile (both); -> 22.0 without jawOpen
+      5514: 23.4 ->  3.0 without mouthSmile (both); -> 18.8 without mouthStretch (both)
+      6474: 22.7 ->  7.3 without mouthSmile (both); -> 19.5 without jawOpen
+      5957: 22.4 ->  7.1 without mouthSmile (both); -> 19.4 without jawOpen
+      6509: 22.3 ->  5.7 without mouthSmile (both); -> 19.5 without mouthStretch (both)
+      6475: 21.7 ->  9.4 without mouthSmile (both); -> 17.2 without jawOpen
+      6006: 21.6 ->  4.4 without mouthSmile (both); -> 20.4 without mouthStretch (both)
+      5868: 21.3 ->  4.4 without mouthSmile (both); -> 18.3 without mouthStretch (both)
+      6652: 21.2 -> 16.8 without mouthSmile (both); -> 18.3 without jawOpen
+     27257: 21.2 -> 16.8 without mouthSmile (both); -> 18.3 without jawOpen
+     27960: 21.2 -> 16.8 without mouthSmile (both); -> 18.3 without jawOpen
+     27255: 21.2 -> 16.8 without mouthSmile (both); -> 18.3 without jawOpen
+     27279: 21.0 ->  3.0 without mouthSmile (both); -> 19.0 without cheekSquint (both)
+     27277: 21.0 ->  3.0 without mouthSmile (both); -> 19.0 without cheekSquint (both)
+      6700: 21.0 ->  3.0 without mouthSmile (both); -> 19.0 without cheekSquint (both)
+     27999: 21.0 ->  3.0 without mouthSmile (both); -> 19.0 without cheekSquint (both)
+      6460: 20.3 ->  6.2 without mouthSmile (both); -> 17.9 without jawOpen
+      6373: 20.2 ->  4.4 without mouthSmile (both); -> 16.3 without mouthStretch (both)
+      by the shape that lowers it most: mouthSmile (both) 25
+
+===== LINE 8, rough
+rough (public/assets/men/vince-head.rough.glb): 7439 points, 4203 of them skin; the line 35 places, 18 of them of the lower lip; the still: 22 shapes with a weight
+  THE PORT AGAINST THE ROW'S OWN PRINT (points, median, over 10, over 20, greatest): the row (26, 9.9, 12, 2, 55.6), this tool (26, 9.9, 12, 2, 55.6): EQUAL
+  the stored normal against the REST's own surface, the band: median 0.0, over 10 at 0, over 20 at 0, greatest 0.0
+  (1) THE 2 POINTS OVER 20 DEGREES, greatest first: point: degrees at the laugh | stored against the rest's own surface | mm under the line | points at its place | at rest (x, y, z) mm | parts of the triangles at its place
+      1698: 55.6 | 0.0 |  2.5 | 1 | (-1.3, -109.3, 62.2) | skin (a corner behind the lips) 5
+      1776: 50.4 | 0.0 |  0.7 | 1 | (-5.1, -109.5, 62.2) | skin 1, skin (a corner behind the lips) 3
+      the 2 points stand at 2 places; over 40 degrees: 2 points at 2 places
+  shapes of the still that move a point of the band's triangles: 13 of 22: jawOpen 0.36, mouthSmileLeft 1.00, mouthSmileRight 1.00, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthLowerDownLeft 0.20, mouthLowerDownRight 0.20, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14, cheekSquintLeft 0.50, cheekSquintRight 0.50, noseSneerLeft 0.11, noseSneerRight 0.11
+  (2) LEFT OUT, one at a time: shape(s) | over 20 | over 10 | median | greatest      (the whole still: over 20 2, over 10 12, median 9.9, greatest 55.6)
+     jawOpen                      |  0 |  9 |  9.6 | 16.2
+     mouthSmileLeft               |  2 |  7 |  7.9 | 59.9
+     mouthSmileRight              |  2 |  7 |  8.6 | 60.5
+     mouthStretchLeft             |  2 | 10 |  9.0 | 59.0
+     mouthStretchRight            |  2 | 10 |  9.4 | 58.9
+     mouthLowerDownLeft           |  2 | 10 |  9.6 | 43.7
+     mouthLowerDownRight          |  2 |  9 |  9.6 | 43.4
+     mouthUpperUpLeft             |  2 | 12 |  9.8 | 55.3
+     mouthUpperUpRight            |  2 | 12 |  9.9 | 55.3
+     cheekSquintLeft              |  2 | 12 |  9.9 | 57.2
+     cheekSquintRight             |  2 | 12 |  9.9 | 57.2
+     noseSneerLeft                |  2 | 12 |  9.8 | 55.2
+     noseSneerRight               |  2 | 12 |  9.9 | 55.2
+     mouthSmile (both)            |  4 |  6 |  6.6 | 65.2
+     mouthStretch (both)          |  2 | 10 |  8.2 | 61.8
+     mouthLowerDown (both)        |  2 |  8 |  9.5 | 35.0
+     mouthUpperUp (both)          |  2 | 12 |  9.8 | 55.0
+     cheekSquint (both)           |  2 | 12 | 10.0 | 58.8
+     noseSneer (both)             |  2 | 12 |  9.8 | 54.8
+      ALONE at its weight: shape(s) | over 20 | over 10 | median | greatest
+     jawOpen                      |  3 |  5 |  4.6 | 49.1
+     mouthSmile (both)            |  0 |  4 |  7.5 | 14.8
+     mouthStretch (both)          |  0 |  0 |  2.8 |  8.8
+     mouthLowerDown (both)        |  0 |  4 |  1.2 | 18.0
+     mouthUpperUp (both)          |  0 |  0 |  0.2 |  0.4
+     cheekSquint (both)           |  0 |  0 |  0.2 |  3.0
+     noseSneer (both)             |  0 |  0 |  0.2 |  0.4
+  (3) EVERY POINT OVER 20: the shape or pair whose leaving out lowers it most, and to what; then the next
+      1698: 55.6 ->  2.0 without jawOpen; -> 32.7 without mouthLowerDown (both)
+      1776: 50.4 ->  3.1 without jawOpen; -> 35.0 without mouthLowerDown (both)
+      by the shape that lowers it most: jawOpen 2
+
+===== LINE 10, film
+film (public/assets/men/vince-head.film.glb): the laugh at jawOpen 0.50, the test's own weights: jawOpen 0.50, mouthSmileLeft 1.00, mouthSmileRight 1.00, mouthLowerDownLeft 0.50, mouthLowerDownRight 0.50, mouthUpperUpLeft 0.16, mouthUpperUpRight 0.16, cheekSquintLeft 0.50, cheekSquintRight 0.50, noseSneerLeft 0.11, noseSneerRight 0.11, eyeSquintLeft 0.57, eyeSquintRight 0.57
+  THE PORT AGAINST THE ROW'S OWN PRINT (wide, at 0.04, at 0.076): the row (121.8, 0.105, 0.143), this tool (121.8, 0.105, 0.143): EQUAL
+  columns: shape(s) | the opening's width | at 0.04: share (height, top y to bottom y, the column's x) | at 0.076: the same | in the band 0.045 to 0.085 and 0.092 to 0.132
+     THE WHOLE LAUGH                    | 121.8 mm | 0.105 (12.8 mm, y  -92.4 to -105.0, x  54.2) | 0.143 (17.4 mm, y  -92.6 to -109.8, x  49.8) | band: out out
+  LEFT OUT, one at a time:
+     without jawOpen                    | 126.4 mm | 0.027 ( 3.4 mm, y  -85.6 to  -88.8, x  56.0) | 0.038 ( 4.8 mm, y  -87.0 to  -91.6, x  51.4) | band: out out   against the whole laugh: -0.078 and -0.105
+     without mouthSmileLeft             | 106.4 mm | 0.118 (12.6 mm, y -112.2 to -124.6, x  39.4) | 0.175 (18.6 mm, y -108.8 to -127.2, x  35.6) | band: out out   against the whole laugh: +0.013 and +0.032
+     without mouthSmileRight            | 106.0 mm | 0.113 (12.0 mm, y  -92.2 to -104.0, x  54.9) | 0.147 (15.6 mm, y  -92.6 to -108.0, x  51.1) | band: out out   against the whole laugh: +0.008 and +0.004
+     without mouthLowerDownLeft         | 121.8 mm | 0.090 (11.0 mm, y  -92.1 to -102.9, x  54.2) | 0.123 (15.0 mm, y  -92.3 to -107.1, x  49.8) | band: out in   against the whole laugh: -0.015 and -0.020
+     without mouthLowerDownRight        | 122.0 mm | 0.107 (13.0 mm, y  -92.4 to -105.2, x  54.3) | 0.141 (17.2 mm, y  -92.6 to -109.6, x  49.9) | band: out out   against the whole laugh: +0.002 and -0.002
+     without mouthUpperUpLeft           | 121.8 mm | 0.099 (12.0 mm, y  -93.9 to -105.7, x  54.2) | 0.131 (16.0 mm, y  -94.5 to -110.3, x  49.8) | band: out in   against the whole laugh: -0.006 and -0.012
+     without mouthUpperUpRight          | 121.8 mm | 0.107 (13.0 mm, y  -92.4 to -105.2, x  54.4) | 0.141 (17.2 mm, y  -92.6 to -109.6, x  50.0) | band: out out   against the whole laugh: +0.002 and -0.002
+     without cheekSquintLeft            | 121.2 mm | 0.102 (12.4 mm, y  -92.9 to -105.1, x  53.6) | 0.144 (17.4 mm, y  -93.1 to -110.3, x  49.2) | band: out out   against the whole laugh: -0.003 and +0.001
+     without cheekSquintRight           | 121.2 mm | 0.106 (12.8 mm, y  -92.4 to -105.0, x  54.2) | 0.144 (17.4 mm, y  -92.6 to -109.8, x  49.8) | band: out out   against the whole laugh: +0.001 and +0.001
+     without noseSneerLeft              | 122.0 mm | 0.102 (12.4 mm, y  -93.6 to -105.8, x  54.4) | 0.134 (16.4 mm, y  -94.0 to -110.2, x  50.0) | band: out out   against the whole laugh: -0.003 and -0.009
+     without noseSneerRight             | 122.0 mm | 0.107 (13.0 mm, y  -92.4 to -105.2, x  54.3) | 0.141 (17.2 mm, y  -92.6 to -109.6, x  49.9) | band: out out   against the whole laugh: +0.002 and -0.002
+     without eyeSquintLeft              | 121.8 mm | 0.105 (12.8 mm, y  -92.4 to -105.0, x  54.2) | 0.143 (17.4 mm, y  -92.6 to -109.8, x  49.8) | band: out out   against the whole laugh: +0.000 and +0.000
+     without eyeSquintRight             | 121.8 mm | 0.105 (12.8 mm, y  -92.4 to -105.0, x  54.2) | 0.143 (17.4 mm, y  -92.6 to -109.8, x  49.8) | band: out out   against the whole laugh: +0.000 and +0.000
+     without mouthSmile (both)          |  90.6 mm | 0.141 (12.8 mm, y -112.8 to -125.4, x  40.1) | 0.168 (15.2 mm, y -112.0 to -127.0, x  36.9) | band: out out   against the whole laugh: +0.036 and +0.025
+     without mouthLowerDown (both)      | 121.8 mm | 0.092 (11.2 mm, y  -92.1 to -103.1, x  54.1) | 0.123 (15.0 mm, y  -92.3 to -107.1, x  49.7) | band: out in   against the whole laugh: -0.013 and -0.020
+     without mouthUpperUp (both)        | 121.6 mm | 0.099 (12.0 mm, y  -93.9 to -105.7, x  54.2) | 0.132 (16.0 mm, y  -94.5 to -110.3, x  49.8) | band: out in   against the whole laugh: -0.006 and -0.011
+     without cheekSquint (both)         | 120.8 mm | 0.106 (12.8 mm, y  -92.7 to -105.3, x  53.8) | 0.139 (16.8 mm, y  -93.1 to -109.7, x  49.6) | band: out out   against the whole laugh: +0.001 and -0.004
+     without noseSneer (both)           | 122.0 mm | 0.102 (12.4 mm, y  -93.6 to -105.8, x  54.3) | 0.136 (16.6 mm, y  -94.0 to -110.4, x  49.9) | band: out out   against the whole laugh: -0.003 and -0.007
+     without eyeSquint (both)           | 121.8 mm | 0.105 (12.8 mm, y  -92.4 to -105.0, x  54.2) | 0.143 (17.4 mm, y  -92.6 to -109.8, x  49.8) | band: out out   against the whole laugh: +0.000 and +0.000
+  AT HALF and at ONE AND A HALF TIMES its weight, the others as they are:
+     jawOpen x 0.5                      | 124.2 mm | 0.064 ( 8.0 mm, y  -89.0 to  -96.8, x  55.3) | 0.089 (11.0 mm, y  -89.8 to -100.6, x  50.7) | band: in out   against the whole laugh: -0.041 and -0.054
+     jawOpen x 1.5                      | 119.4 mm | 0.146 (17.4 mm, y  -95.9 to -113.1, x  53.4) | 0.199 (23.8 mm, y  -95.5 to -119.1, x  49.0) | band: out out   against the whole laugh: +0.041 and +0.056
+     mouthSmile (both) x 0.5            | 106.2 mm | 0.136 (14.4 mm, y -101.0 to -115.2, x  47.2) | 0.169 (18.0 mm, y -100.6 to -118.4, x  43.4) | band: out out   against the whole laugh: +0.031 and +0.026
+     mouthSmile (both) x 1.5            | 138.4 mm | 0.082 (11.4 mm, y  -82.9 to  -94.1, x  61.9) | 0.105 (14.6 mm, y  -85.7 to -100.1, x  56.9) | band: in in   against the whole laugh: -0.023 and -0.038
+     mouthLowerDown (both) x 0.5        | 122.0 mm | 0.097 (11.8 mm, y  -92.2 to -103.8, x  54.4) | 0.131 (16.0 mm, y  -92.4 to -108.2, x  50.0) | band: out in   against the whole laugh: -0.008 and -0.012
+     mouthLowerDown (both) x 1.5        | 121.8 mm | 0.110 (13.4 mm, y  -92.7 to -105.9, x  54.3) | 0.153 (18.6 mm, y  -92.7 to -111.1, x  49.9) | band: out out   against the whole laugh: +0.005 and +0.010
+     mouthUpperUp (both) x 0.5          | 121.8 mm | 0.103 (12.6 mm, y  -93.0 to -105.4, x  54.3) | 0.135 (16.4 mm, y  -93.6 to -109.8, x  49.9) | band: out out   against the whole laugh: -0.002 and -0.008
+     mouthUpperUp (both) x 1.5          | 122.0 mm | 0.110 (13.4 mm, y  -91.7 to -104.9, x  54.4) | 0.146 (17.8 mm, y  -91.7 to -109.3, x  50.0) | band: out out   against the whole laugh: +0.005 and +0.003
+     cheekSquint (both) x 0.5           | 121.4 mm | 0.105 (12.8 mm, y  -92.6 to -105.2, x  54.1) | 0.140 (17.0 mm, y  -92.8 to -109.6, x  49.7) | band: out out   against the whole laugh: +0.000 and -0.003
+     cheekSquint (both) x 1.5           | 122.4 mm | 0.106 (13.0 mm, y  -92.3 to -105.1, x  54.5) | 0.141 (17.2 mm, y  -92.5 to -109.5, x  50.1) | band: out out   against the whole laugh: +0.001 and -0.002
+     noseSneer (both) x 0.5             | 122.0 mm | 0.105 (12.8 mm, y  -93.0 to -105.6, x  54.4) | 0.138 (16.8 mm, y  -93.4 to -110.0, x  50.0) | band: out out   against the whole laugh: +0.000 and -0.005
+     noseSneer (both) x 1.5             | 121.8 mm | 0.108 (13.2 mm, y  -91.8 to -104.8, x  54.3) | 0.144 (17.6 mm, y  -92.0 to -109.4, x  49.9) | band: out out   against the whole laugh: +0.003 and +0.001
+     eyeSquint (both) x 0.5             | 121.8 mm | 0.105 (12.8 mm, y  -92.4 to -105.0, x  54.2) | 0.143 (17.4 mm, y  -92.6 to -109.8, x  49.8) | band: out out   against the whole laugh: +0.000 and +0.000
+     eyeSquint (both) x 1.5             | 121.8 mm | 0.105 (12.8 mm, y  -92.4 to -105.0, x  54.2) | 0.143 (17.4 mm, y  -92.6 to -109.8, x  49.8) | band: out out   against the whole laugh: +0.000 and +0.000
+
+===== LINE 10, rough
+rough (public/assets/men/vince-head.rough.glb): the laugh at jawOpen 0.50, the test's own weights: jawOpen 0.50, mouthSmileLeft 1.00, mouthSmileRight 1.00, mouthLowerDownLeft 0.50, mouthLowerDownRight 0.50, mouthUpperUpLeft 0.16, mouthUpperUpRight 0.16, cheekSquintLeft 0.50, cheekSquintRight 0.50, noseSneerLeft 0.11, noseSneerRight 0.11, eyeSquintLeft 0.57, eyeSquintRight 0.57
+  THE PORT AGAINST THE ROW'S OWN PRINT (wide, at 0.04, at 0.076): the row (119.8, 0.112, 0.152), this tool (119.8, 0.112, 0.152): EQUAL
+  columns: shape(s) | the opening's width | at 0.04: share (height, top y to bottom y, the column's x) | at 0.076: the same | in the band 0.045 to 0.085 and 0.092 to 0.132
+     THE WHOLE LAUGH                    | 119.8 mm | 0.112 (13.4 mm, y  -90.1 to -103.3, x  53.9) | 0.152 (18.2 mm, y  -91.1 to -109.1, x  49.5) | band: out out
+  LEFT OUT, one at a time:
+     without jawOpen                    | 123.4 mm | 0.041 ( 5.0 mm, y  -83.4 to  -88.2, x  55.5) | 0.049 ( 6.0 mm, y  -85.6 to  -91.4, x  51.1) | band: out out   against the whole laugh: -0.071 and -0.103
+     without mouthSmileLeft             | 104.2 mm | 0.148 (15.4 mm, y -107.6 to -124.6, x  38.7) | 0.225 (23.4 mm, y -104.2 to -127.4, x  34.9) | band: out out   against the whole laugh: +0.036 and +0.073
+     without mouthSmileRight            | 103.2 mm | 0.116 (12.0 mm, y  -89.9 to -101.9, x  54.8) | 0.165 (17.0 mm, y  -90.7 to -107.5, x  51.0) | band: out out   against the whole laugh: +0.004 and +0.013
+     without mouthLowerDownLeft         | 120.0 mm | 0.098 (11.8 mm, y  -89.5 to -101.1, x  54.1) | 0.132 (15.8 mm, y  -90.7 to -106.3, x  49.7) | band: out in   against the whole laugh: -0.014 and -0.020
+     without mouthLowerDownRight        | 120.2 mm | 0.110 (13.2 mm, y  -90.1 to -103.1, x  54.0) | 0.150 (18.0 mm, y  -90.9 to -108.7, x  49.8) | band: out out   against the whole laugh: -0.002 and -0.002
+     without mouthUpperUpLeft           | 119.6 mm | 0.107 (12.8 mm, y  -91.7 to -104.3, x  53.7) | 0.142 (17.0 mm, y  -92.9 to -109.7, x  49.3) | band: out out   against the whole laugh: -0.005 and -0.010
+     without mouthUpperUpRight          | 119.8 mm | 0.110 (13.2 mm, y  -89.9 to -102.9, x  54.2) | 0.152 (18.2 mm, y  -90.9 to -108.9, x  49.8) | band: out out   against the whole laugh: -0.002 and +0.000
+     without cheekSquintLeft            | 119.6 mm | 0.110 (13.2 mm, y  -90.4 to -103.4, x  53.5) | 0.151 (18.0 mm, y  -91.4 to -109.2, x  49.1) | band: out out   against the whole laugh: -0.002 and -0.001
+     without cheekSquintRight           | 119.4 mm | 0.111 (13.2 mm, y  -89.9 to -102.9, x  54.2) | 0.151 (18.0 mm, y  -90.9 to -108.7, x  49.8) | band: out out   against the whole laugh: -0.001 and -0.001
+     without noseSneerLeft              | 120.2 mm | 0.108 (13.0 mm, y  -91.6 to -104.4, x  53.9) | 0.143 (17.2 mm, y  -92.6 to -109.6, x  49.7) | band: out out   against the whole laugh: -0.004 and -0.009
+     without noseSneerRight             | 120.2 mm | 0.111 (13.4 mm, y  -89.9 to -103.1, x  54.1) | 0.150 (18.0 mm, y  -90.9 to -108.7, x  49.9) | band: out out   against the whole laugh: -0.001 and -0.002
+     without eyeSquintLeft              | 119.8 mm | 0.112 (13.4 mm, y  -90.1 to -103.3, x  53.9) | 0.152 (18.2 mm, y  -91.1 to -109.1, x  49.5) | band: out out   against the whole laugh: +0.000 and +0.000
+     without eyeSquintRight             | 119.8 mm | 0.112 (13.4 mm, y  -90.1 to -103.3, x  53.9) | 0.152 (18.2 mm, y  -91.1 to -109.1, x  49.5) | band: out out   against the whole laugh: +0.000 and +0.000
+     without mouthSmile (both)          |  87.2 mm | 0.147 (12.8 mm, y -108.5 to -123.7, x  39.4) | 0.250 (21.8 mm, y -105.1 to -126.7, x  36.2) | band: out out   against the whole laugh: +0.035 and +0.098
+     without mouthLowerDown (both)      | 120.0 mm | 0.098 (11.8 mm, y  -89.7 to -101.3, x  54.0) | 0.133 (16.0 mm, y  -90.7 to -106.5, x  49.6) | band: out out   against the whole laugh: -0.014 and -0.019
+     without mouthUpperUp (both)        | 119.4 mm | 0.107 (12.8 mm, y  -91.7 to -104.3, x  53.8) | 0.142 (17.0 mm, y  -92.9 to -109.7, x  49.4) | band: out out   against the whole laugh: -0.005 and -0.010
+     without cheekSquint (both)         | 119.0 mm | 0.111 (13.2 mm, y  -90.4 to -103.4, x  53.6) | 0.151 (18.0 mm, y  -91.4 to -109.2, x  49.2) | band: out out   against the whole laugh: -0.001 and -0.001
+     without noseSneer (both)           | 120.0 mm | 0.107 (12.8 mm, y  -91.4 to -104.0, x  54.1) | 0.143 (17.2 mm, y  -92.6 to -109.6, x  49.7) | band: out out   against the whole laugh: -0.005 and -0.009
+     without eyeSquint (both)           | 119.8 mm | 0.112 (13.4 mm, y  -90.1 to -103.3, x  53.9) | 0.152 (18.2 mm, y  -91.1 to -109.1, x  49.5) | band: out out   against the whole laugh: +0.000 and +0.000
+  AT HALF and at ONE AND A HALF TIMES its weight, the others as they are:
+     jawOpen x 0.5                      | 121.8 mm | 0.076 ( 9.2 mm, y  -86.8 to  -95.8, x  54.7) | 0.099 (12.0 mm, y  -88.4 to -100.2, x  50.3) | band: in in   against the whole laugh: -0.036 and -0.053
+     jawOpen x 1.5                      | 118.4 mm | 0.147 (17.4 mm, y  -93.3 to -110.5, x  53.3) | 0.204 (24.2 mm, y  -93.5 to -117.5, x  49.1) | band: out out   against the whole laugh: +0.035 and +0.052
+     mouthSmile (both) x 0.5            | 104.0 mm | 0.119 (12.4 mm, y  -99.5 to -113.1, x  46.9) | 0.190 (19.8 mm, y  -98.1 to -117.7, x  43.1) | band: out out   against the whole laugh: +0.007 and +0.038
+     mouthSmile (both) x 1.5            | 136.2 mm | 0.093 (12.6 mm, y  -80.6 to  -93.0, x  61.3) | 0.119 (16.2 mm, y  -83.8 to  -99.8, x  56.5) | band: out in   against the whole laugh: -0.019 and -0.033
+     mouthLowerDown (both) x 0.5        | 120.2 mm | 0.103 (12.4 mm, y  -89.8 to -102.0, x  54.1) | 0.140 (16.8 mm, y  -90.8 to -107.4, x  49.9) | band: out out   against the whole laugh: -0.009 and -0.012
+     mouthLowerDown (both) x 1.5        | 120.2 mm | 0.118 (14.2 mm, y  -90.2 to -104.2, x  54.0) | 0.160 (19.2 mm, y  -91.0 to -110.0, x  49.8) | band: out out   against the whole laugh: +0.006 and +0.008
+     mouthUpperUp (both) x 0.5          | 119.6 mm | 0.110 (13.2 mm, y  -90.8 to -103.8, x  53.8) | 0.147 (17.6 mm, y  -92.0 to -109.4, x  49.4) | band: out out   against the whole laugh: -0.002 and -0.005
+     mouthUpperUp (both) x 1.5          | 120.4 mm | 0.113 (13.6 mm, y  -89.2 to -102.6, x  54.2) | 0.153 (18.4 mm, y  -90.0 to -108.2, x  50.0) | band: out out   against the whole laugh: +0.001 and +0.001
+     cheekSquint (both) x 0.5           | 119.8 mm | 0.110 (13.2 mm, y  -90.2 to -103.2, x  53.8) | 0.150 (18.0 mm, y  -91.2 to -109.0, x  49.4) | band: out out   against the whole laugh: -0.002 and -0.002
+     cheekSquint (both) x 1.5           | 120.8 mm | 0.109 (13.2 mm, y  -89.9 to -102.9, x  54.4) | 0.149 (18.0 mm, y  -90.7 to -108.5, x  50.2) | band: out out   against the whole laugh: -0.003 and -0.003
+     noseSneer (both) x 0.5             | 120.2 mm | 0.108 (13.0 mm, y  -90.7 to -103.5, x  54.1) | 0.145 (17.4 mm, y  -91.7 to -108.9, x  49.9) | band: out out   against the whole laugh: -0.004 and -0.007
+     noseSneer (both) x 1.5             | 120.0 mm | 0.112 (13.4 mm, y  -89.3 to -102.5, x  54.1) | 0.155 (18.6 mm, y  -90.1 to -108.5, x  49.7) | band: out out   against the whole laugh: +0.000 and +0.003
+     eyeSquint (both) x 0.5             | 119.8 mm | 0.112 (13.4 mm, y  -90.1 to -103.3, x  53.9) | 0.152 (18.2 mm, y  -91.1 to -109.1, x  49.5) | band: out out   against the whole laugh: +0.000 and +0.000
+     eyeSquint (both) x 1.5             | 119.8 mm | 0.112 (13.4 mm, y  -90.1 to -103.3, x  53.9) | 0.152 (18.2 mm, y  -91.1 to -109.1, x  49.5) | band: out out   against the whole laugh: +0.000 and +0.000
