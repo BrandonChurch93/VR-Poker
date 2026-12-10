@@ -3316,3 +3316,30 @@ No bar is moved. The ONE build stays unspent.
 What the two counts say together (by the prints; a count, not a measurement of a head file): with all 33 places moved, bar 1
 is met and bar 5 is red (ours nearer, mirrored, by 48 and 55 px); with the 16 places taken out, those two cells are met and
 bar 1 is red by 5 points and bar 5 by 13 px on another cell. UNKNOWN: whether any rule meets bar 1 and bar 5 together.
+
+## 1:22 PM MT, Dec 10: the film ears, rule RHF: words and bars pushed BEFORE any count; a count in memory alone, NO build, no film byte changes
+
+Why this item: the rough hairline's held rule and its one forecast read red (above). The next of my own list in the head's
+files alone whose rule has one count and no held count is the film ears (rule R, 4:25 AM: red on bars 2, 3 and 4).
+The ONE build stays unspent; this is a count in memory, not a build; no film byte changes (B5784).
+
+THE MOVE, in words (rule RHF; in memory alone; the film alone): rule R as worded at 4:20 AM, with the holds of the rough
+ears' rule RH and 1.00 mm (the film ears' bar 3) in place of RH's 1.50 mm:
+- at the end of every round a point's move longer than 1.00 mm is shortened to 1.00 mm, its direction kept (a shortened move
+  that still reads over 1.00 mm by the float's last place is multiplied by (1 - 1e-12), so that none stands over 1.00 mm);
+- while a triangle of the head draw with a moved corner is turned over or newly against the mean of its points' normals, at
+  rest, at the laugh's peak or at any shape of the head draw at 1, the moves of its corners' places are multiplied by 0.75
+  (a place once a pass); after 40 passes such moves are set to 0;
+- the rounds end as in R and also when a round does not lower the count of his seen points over 3.00 mm at that ear.
+RHF holds nothing from the seat. Nothing else would move: no shape, no normal, no paint, no index, no other draw.
+
+THE BARS: the five named at 4:20 AM for the film ears, word for word, not moved (1: his seen points over 3 mm 0 and 0, over
+2 mm not more than 120 and 66, greatest not over 3.00 mm; 2: turned over 0, newly against normals 0, of area 0 0, places
+split 0; 3: moved outside the boxes 0, greatest move not over 1.00 mm; 4: from the seat at 26.3 and 13.3, each ear, ours
+nearer over 3 mm and his nearer over 3 mm not more than standing; 5: the same from the mirrored seat).
+Not read by a count (they need a file): the film's bars on points, bytes and draws; the rows.
+If a bar reads red in the count: I write which and by how much and build nothing. If every bar reads met: I mail the count;
+a build is the lead's to rule, and a film byte would change, which B5784 forbids for the ONE build as it stands.
+STATED beforehand: rule R read red on bar 4 at his left by 1 and 12 px (his nearer over 3 mm); RHF holds nothing from the
+seat; whether it meets bar 4 is UNKNOWN before the count. By arithmetic: his farthest seen point stands 3.41 mm off; a
+move of at most 1.00 mm can bring it to no nearer than 2.41 mm, which is under 3.00 mm, so bar 1 is not ruled out by the cap.
