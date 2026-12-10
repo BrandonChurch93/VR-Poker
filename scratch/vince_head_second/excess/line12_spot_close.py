@@ -5,7 +5,8 @@ files' behind-the-lips colour (film x 641..644 y 366; rough x 641..643 y 366). T
 page runs (13.3 degrees, the same eye, the same pose), where a seat px is about 6 px wide.
 THE RECIPE, written before any of its numbers was read (Dec 10, 2026; the clock as I last read it before this line: 10:40:32 AM MT):
  the two views share the eye, so a seat px maps to a close px by one projective map whatever the depth. The map is fitted (least squares,
-  8 numbers) on the raster's own projections of the head's points that stand in the seat box x 600..690 y 330..400 in both views; its
+  8 numbers; the first form of this tool, c2c2f954, left numpy's svd at its default, which builds a square matrix of side twice the
+  points, and was killed by the kernel for memory at 10:42 AM MT before it printed anything; this form builds 9 columns; nothing else changed) on the raster's own projections of the head's points that stand in the seat box x 600..690 y 330..400 in both views; its
   greatest error over those points is printed in close px (if over 1.0 the read is said as not placed).
  per tier, for the seat px x 639..646 on the line's row, the row over and the row under: the close px whose middle lies in the mapped box
   of the seat px; printed: their count; the close still's mean colour (mean in linear light, as sRGB of 255) beside the seat still's px
@@ -29,7 +30,8 @@ for t in ("film", "rough"):
     n = min(len(sx), len(cx), nH); m = (sx[:n] >= 600) & (sx[:n] <= 690) & (sy[:n] >= 330) & (sy[:n] <= 400) & np.isfinite(cx[:n]) & np.isfinite(cy[:n]); a = np.stack([sx[:n][m], sy[:n][m]], 1); b = np.stack([cx[:n][m], cy[:n][m]], 1)
     rows = []
     for (x, y), (u, v) in zip(a, b): rows.append([x, y, 1, 0, 0, 0, -u * x, -u * y, -u]); rows.append([0, 0, 0, x, y, 1, -v * x, -v * y, -v])
-    Hm = np.linalg.svd(np.array(rows))[2][-1].reshape(3, 3)
+    print("== %s | points in the fit: %d (the fit's matrix %d x 9)" % (t, len(a), len(rows)), flush=True)
+    Hm = np.linalg.svd(np.array(rows), full_matrices=False)[2][-1].reshape(3, 3)
     def mp(x, y): p = Hm @ np.array([x, y, 1.0]); return p[0] / p[2], p[1] / p[2]
     err = max(np.hypot(*(np.array(mp(x, y)) - np.array([u, v]))) for (x, y), (u, v) in zip(a, b))
     print("== %s | the map fitted on %d points; greatest error %.3f close px%s | a seat px is %.2f close px wide" % (t, len(a), err, "" if err <= 1.0 else " (OVER 1.0: NOT PLACED)", mp(643, 366)[0] - mp(642, 366)[0]))
