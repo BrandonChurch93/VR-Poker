@@ -3588,3 +3588,16 @@ NOT MET by name (B5792 (1)).
 The hairline's forecast QH3 is set out in the form of the brows' and the ears' pages:
 ROUGH_HAIRLINE_ONE_BUILD_WORDS_BARS_FORECAST.md (what the build would be, the bars, the count, what it risks). Nothing is
 built; the ONE build stays unspent; no bar is moved.
+
+## 3:59 PM MT, Dec 10: a read of the forecast QH3, words pushed BEFORE the count: the px that came and went, the px beside the 3 mm line
+
+Why: the forecast QH3 meets one cell with nothing to spare (the mirrored seat at 26.3, ours nearer over 3 mm, 482 against
+482). A count is not a file; this read says how near the cells stand to their bars, so that a ruling can weigh it. It is a
+READ: it names no bar, moves none, words no rule; a count in memory on the standing rough 0ede6f9a; no head file written.
+THE READ (tool `hairline_forecast_qh3_px_that_came_and_went_and_px_beside_the_3_mm_line.py`, the QH3 tool's code letter for
+letter down to its print of the moves, then): for each of the four seat reads and each of its two cells: the cell standing
+and in the forecast; the px in both; the px that came and the px that went; of the px that came, those with a moved corner
+in front; the boxes of those px in the picture; and for the widths 0.01, 0.05, 0.10 and 0.25 mm the px that stand within
+that width inside the 3 mm line and outside it, standing and in the forecast.
+What it can say: how many px of a cell would cross the line if a depth were off by that width. What it cannot: what a
+written file reads on the page's drawers. Job 1155.
