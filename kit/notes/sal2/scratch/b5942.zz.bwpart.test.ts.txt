@@ -1,0 +1,164 @@
+// SCRATCH B5942 (3): WHICH PART of his right forearm, cuff or hand stands deepest in a stack's box in the keys' part
+// (night.first seed 3, rough), by the measure of tests/scene.sal.body-wholestep.test.ts (its armPoints, worldPoints,
+// deepestIn and drawnStanding, copied; no file of the tree changed). A print, no bar.
+import * as THREE from "three";
+import { expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { sinceBodyStep } from "../src/scenes/men/lookhold";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { kindOf } from "../src/scenes/table/kinds";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
+
+const K = config.clock.tickHz / config.clock.puppetStepHz;
+const SEED = Number(process.env.BW_SEED ?? 3);
+const T0 = Number(process.env.BW_T0 ?? 101164), T1 = Number(process.env.BW_T1 ?? 101250);
+const FULL = (process.env.BW_FULL ?? "101191,101194").split(",").map(Number);
+const BONES: ReadonlySet<string> = new Set(["forearm_R", "hand_R", ...["index", "little", "middle", "ring", "thumb"].flatMap((f) => [1, 2, 3].map((n) => `${f}_${n}_R`))]);
+interface Pts { mesh: THREE.SkinnedMesh; count: number; pos: Float32Array; idx: Uint16Array; wt: Float32Array; vi: number[] }
+const armPoints = (root: THREE.Object3D): Pts[] => {
+  const groups: Pts[] = [];
+  const p = new THREE.Vector3();
+  root.traverse((o) => {
+    const m = o as THREE.SkinnedMesh;
+    if (!m.isSkinnedMesh || !m.skeleton) return;
+    const si = m.geometry.getAttribute("skinIndex"), sw = m.geometry.getAttribute("skinWeight"), gp = m.geometry.getAttribute("position");
+    if (!si || !sw || !gp) return;
+    const picked: number[] = [];
+    for (let i = 0; i < si.count; i++) {
+      let sum = 0;
+      for (let j = 0; j < 4; j++) if (BONES.has(m.skeleton.bones[si.getComponent(i, j)]?.name ?? "")) sum += sw.getComponent(i, j);
+      if (sum > 0.01) picked.push(i);
+    }
+    if (picked.length === 0) return;
+    const n = picked.length;
+    const pos = new Float32Array(n * 3), idx = new Uint16Array(n * 4), wt = new Float32Array(n * 4);
+    for (let v = 0; v < n; v++) {
+      const vi = picked[v]!;
+      p.fromBufferAttribute(gp, vi).applyMatrix4(m.bindMatrix);
+      pos[v * 3] = p.x; pos[v * 3 + 1] = p.y; pos[v * 3 + 2] = p.z;
+      for (let j = 0; j < 4; j++) { idx[v * 4 + j] = si.getComponent(vi, j); wt[v * 4 + j] = sw.getComponent(vi, j); }
+    }
+    groups.push({ mesh: m, count: n, pos, idx, wt, vi: picked });
+  });
+  return groups;
+};
+const _skin = new THREE.Matrix4(), _pt = new THREE.Vector3();
+const worldPoints = (g: Pts, each: (x: number, y: number, z: number, v: number) => void): void => {
+  const bm = g.mesh.skeleton.boneMatrices!;
+  _skin.multiplyMatrices(g.mesh.matrixWorld, g.mesh.bindMatrixInverse);
+  for (let v = 0; v < g.count; v++) {
+    const bx = g.pos[v * 3]!, by = g.pos[v * 3 + 1]!, bz = g.pos[v * 3 + 2]!;
+    let sx = 0, sy = 0, sz = 0;
+    for (let j = 0; j < 4; j++) {
+      const w = g.wt[v * 4 + j]!;
+      if (w === 0) continue;
+      const o = g.idx[v * 4 + j]! * 16;
+      sx += w * (bm[o]! * bx + bm[o + 4]! * by + bm[o + 8]! * bz + bm[o + 12]!);
+      sy += w * (bm[o + 1]! * bx + bm[o + 5]! * by + bm[o + 9]! * bz + bm[o + 13]!);
+      sz += w * (bm[o + 2]! * bx + bm[o + 6]! * by + bm[o + 10]! * bz + bm[o + 14]!);
+    }
+    _pt.set(sx, sy, sz).applyMatrix4(_skin);
+    each(_pt.x, _pt.y, _pt.z, v);
+  }
+};
+interface Standing { id: string; p: readonly number[]; q: readonly number[] }
+
+it("B5942 (3): the part of his arm deepest in a stack's box in the keys' part (a print)", async () => {
+  await readTheList();
+  const man = await joinFromDisk("rough", { stepped: false });
+  seatSal(man, config);
+  const unreg = registerSalHandSteps(man, config);
+  const right = man.body.holds.R as THREE.Object3D;
+  const elbow = man.root.getObjectByName("forearm_R")!, wrist = man.root.getObjectByName("hand_R")!;
+  expect(elbow && wrist).toBeTruthy();
+  const night = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+  const world = night.engine.world;
+  const groups = armPoints(man.root);
+  const half = kindOf("stack").size.map((v) => v / 2) as [number, number, number];
+  const inHisPlace = (t: Standing): boolean => t.p[0]! >= -0.45 && t.p[0]! <= -0.04 && t.p[2]! >= -0.46 && t.p[2]! <= -0.12;
+  const qInv = new THREE.Quaternion(), loc = new THREE.Vector3(), at = new THREE.Vector3(), atE = new THREE.Vector3(), atW = new THREE.Vector3(), ax = new THREE.Vector3(), rel = new THREE.Vector3();
+  const mm = (v: number): string => (v * 1000).toFixed(1);
+  const nameOf = (g: Pts, v: number): string => {
+    const parts: [string, number][] = [];
+    for (let j = 0; j < 4; j++) { const w = g.wt[v * 4 + j]!; if (w > 0.005) parts.push([g.mesh.skeleton.bones[g.idx[v * 4 + j]!]?.name ?? "?", w]); }
+    parts.sort((a, b) => b[1] - a[1]);
+    return parts.map(([n, w]) => `${n} ${w.toFixed(2)}`).join(" + ");
+  };
+  const lead = (g: Pts, v: number): string => {
+    let b = "", bw = -1;
+    for (let j = 0; j < 4; j++) { const w = g.wt[v * 4 + j]!; if (w > bw) { bw = w; b = g.mesh.skeleton.bones[g.idx[v * 4 + j]!]?.name ?? "?"; } }
+    return b;
+  };
+  const matOf = (m: THREE.SkinnedMesh): string => { const mt = m.material as THREE.Material | THREE.Material[]; return Array.isArray(mt) ? mt.map((x) => x.name).join("/") : mt.name; };
+  // The stacks the two rows read: `own` the stacks of his standing on the table (the world's); `won` the stacks under
+  // another man's id drawn standing in his stacks' place (the file's drawnStanding, its `won`).
+  const stacksNow = (): { own: Standing[]; won: Standing[] } => {
+    const own: Standing[] = [], won: Standing[] = [];
+    for (const t of world.things.list) {
+      if (!t || t.kind !== "stack") continue;
+      if (t.id.startsWith("stack.Sal.")) { if (t.where === "table") own.push({ id: t.id, p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]] }); continue; }
+      const dr = drawnOnMove(world, t, world.tick);
+      if (dr ? dr.hidden || (dr.part !== "stands" && dr.part !== "landed") : t.where !== "table") continue;
+      const p = dr ? dr.p : t.p, q = dr ? dr.q : t.q;
+      const st: Standing = { id: t.id, p: [p[0], p[1], p[2]], q: [q[0], q[1], q[2], q[3]] };
+      if (inHisPlace(st)) won.push(st);
+    }
+    return { own, won };
+  };
+  interface Hit { deep: number; id: string; g: Pts; v: number; w: [number, number, number]; face: string; st: Standing }
+  const read = (stacks: readonly Standing[]): { best: Hit | null; byBone: Map<string, Hit>; inside: number } => {
+    let best: Hit | null = null, inside = 0;
+    const byBone = new Map<string, Hit>();
+    for (const g of groups) {
+      g.mesh.skeleton.update();
+      worldPoints(g, (wx, wy, wz, v) => {
+        for (const t of stacks) {
+          if (Math.abs(wy - t.p[1]!) >= half[1] || Math.abs(wx - t.p[0]!) >= 0.1 || Math.abs(wz - t.p[2]!) >= 0.1) continue;
+          qInv.set(t.q[0]!, t.q[1]!, t.q[2]!, t.q[3]!).invert();
+          loc.set(wx - t.p[0]!, wy - t.p[1]!, wz - t.p[2]!).applyQuaternion(qInv);
+          const ex = Math.abs(loc.x) - half[0], ey = Math.abs(loc.y) - half[1], ez = Math.abs(loc.z) - half[2];
+          if (!(ex <= 0 && ey <= 0 && ez <= 0)) continue;
+          const deep = -Math.max(ex, ey, ez);
+          inside++;
+          const face = ey >= ex && ey >= ez ? (loc.y > 0 ? "its top" : "its foot") : "a side";
+          const h: Hit = { deep, id: t.id, g, v, w: [wx, wy, wz], face, st: t };
+          if (!best || deep > best.deep) best = h;
+          const b = lead(g, v), was = byBone.get(b);
+          if (!was || deep > was.deep) byBone.set(b, h);
+        }
+      });
+    }
+    return { best, byBone, inside };
+  };
+  const along = (w: [number, number, number]): string => {
+    elbow.getWorldPosition(atE); wrist.getWorldPosition(atW);
+    ax.subVectors(atW, atE); const L = ax.length(); ax.normalize();
+    rel.set(w[0] - atE.x, w[1] - atE.y, w[2] - atE.z);
+    const s = rel.dot(ax), off = Math.sqrt(Math.max(0, rel.lengthSq() - s * s));
+    return `${mm(s)} mm along the forearm from the elbow (forearm ${mm(L)} mm; ${mm(L - s)} mm short of the wrist joint), ${mm(off)} mm off its line`;
+  };
+  const say = (h: Hit): string => `${(h.deep * 1000).toFixed(2)} mm in ${h.id} from ${h.face}: mesh "${h.g.mesh.name}" (material "${matOf(h.g.mesh)}"), vertex ${h.g.vi[h.v]}, carried by ${nameOf(h.g, h.v)}; at (${mm(h.w[0])}, ${mm(h.w[1])}, ${mm(h.w[2])}); ${along(h.w)}; the stack at (${mm(h.st.p[0]!)}, ${mm(h.st.p[1]!)}, ${mm(h.st.p[2]!)}), its top ${mm(h.st.p[1]! + half[1])}`;
+  console.log(`BWPART seed ${SEED}: meshes with arm points: ${groups.map((g) => `"${g.mesh.name}" (${matOf(g.mesh)}) ${g.count}`).join("; ")}; the stack's box ${half.map((v) => mm(v * 2)).join(" x ")} mm`);
+  while (!world.game.over && world.tick < T1) {
+    night.engine.step(1);
+    man.drawAt(world, world.tick);
+    if (world.tick < T0) continue;
+    const s = world.men.Sal;
+    const st = stacksNow();
+    const own = read(st.own), won = read(st.won);
+    right.getWorldPosition(at); elbow.getWorldPosition(atE); wrist.getWorldPosition(atW);
+    const age = world.tick - s.actionSince;
+    console.log(`BWPART tick ${world.tick} "${s.action}" age ${age}, ${sinceBodyStep(world.tick, s.actionSince, K)} after his step | hold (${mm(at.x)}, ${mm(at.y)}, ${mm(at.z)}) wrist y ${mm(atW.y)} elbow (${mm(atE.x)}, ${mm(atE.y)}, ${mm(atE.z)}) | OWN ${st.own.length} stacks, ${own.inside} points inside, deepest ${own.best ? `${(own.best.deep * 1000).toFixed(2)} mm in ${own.best.id} [${lead(own.best.g, own.best.v)}, ${own.best.face}]` : "none"} | WON ${st.won.length} stacks, ${won.inside} points inside, deepest ${won.best ? `${(won.best.deep * 1000).toFixed(2)} mm in ${won.best.id} [${lead(won.best.g, won.best.v)}, ${won.best.face}]` : "none"}`);
+    if (FULL.includes(world.tick)) {
+      for (const [label, r] of [["OWN", own], ["WON", won]] as const) {
+        console.log(`BWPART FULL tick ${world.tick} ${label}: ${r.best ? say(r.best) : "no point inside"}`);
+        for (const [b, h] of [...r.byBone.entries()].sort((a, c) => c[1].deep - a[1].deep)) console.log(`BWPART FULL tick ${world.tick} ${label} by leading bone ${b}: ${say(h)}`);
+      }
+    }
+  }
+  unreg?.();
+}, 900_000);
