@@ -24,12 +24,15 @@
 // thing before the lens are drawn. The shadows are the eye's frame's own (they are not drawn again), so the
 // holding hand's shadow, where it falls in the lens's view, is in the picture. With the camera in no hand nothing
 // is left out.
+// WHAT STANDS OUTSIDE THE LENS'S VIEW IS LEFT OUT OF THE LENS'S DRAW (the lead's B5574 (5); src/shop/lensview3d.ts):
+// by its sphere or its box against the lens's six planes, read once in that draw, and shown again after it.
 // A row with no picture: first met late (bar P2), or met in time with no camera thing in the room, or its frame
 // was never drawn by a scene this drawer stands in. Each is named in `late` and stays plain.
 import * as THREE from "three";
 import { config, type ShowcaseConfig } from "../core/config";
 import type { FrameInfo, HandSide, Thing, World } from "../core/world";
 import { KINDS } from "../scenes/table/kinds";
+import { leaveOutOfView, showAgain } from "./lensview3d";
 import { HAND_ROOT, PRINT_PICTURE, PictureSlots, developShare, holdingHand, lensOf, snapInTime, thingOfPrint } from "./printpicture";
 
 export interface PrintPicturesLast {
@@ -39,6 +42,8 @@ export interface PrintPicturesLast {
   lensDraws: number;
   lensTicks: number[];
   lensCost: { calls: number; triangles: number } | null;
+  /** The shapes left out of the last lens's draw for standing outside its view, and the time that reading took here, ms. */
+  lensView: { leftOut: number; ms: number } | null;
   /** What the drawer has made since it was put up. */
   made: { targets: number; textures: number; materials: number; shapes: number };
   /** The kept rows left plain because they were first met late (bar P2). */
@@ -116,6 +121,9 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
   let busy = false;
   let lastRenderer: THREE.WebGLRenderer | null = null;
   let lensCost: { calls: number; triangles: number } | null = null;
+  let lensView: { leftOut: number; ms: number } | null = null;
+  /** The shapes hidden for the lens's draw in hand; empty at every other time. */
+  const outOfView: THREE.Object3D[] = [];
   // What stood at the frame last drawn, one record a kept row, used again each frame.
   const lastPrints: { row: string; thing: string | null; known: Known | null; share: number }[] = [];
   let lastCount = 0;
@@ -162,6 +170,9 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
       r.xr.enabled = false;
       r.shadowMap.autoUpdate = false;
       r.info.autoReset = false;
+      const from = performance.now();
+      const leftOut = leaveOutOfView(scene, lensCamera, outOfView);
+      lensView = { leftOut, ms: performance.now() - from };
       r.setRenderTarget(targetOf(job.slot));
       r.clear();
       r.render(scene, lensCamera);
@@ -170,6 +181,7 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
       lensTicks.push(pendingTick);
     } finally {
       field.visible = shown;
+      showAgain(outOfView);
       if (hand) hand.visible = handShown;
       r.xr.enabled = keep.xr;
       r.shadowMap.autoUpdate = keep.shadows;
@@ -308,6 +320,7 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
         lensDraws: lensTicks.length,
         lensTicks: [...lensTicks],
         lensCost: lensCost ? { ...lensCost } : null,
+        lensView: lensView ? { ...lensView } : null,
         made: { ...made },
         late: known.filter((e) => e.late).map((e) => e.id),
         prints: lastPrints.slice(0, lastCount).map((p) => ({ row: p.row, thing: p.thing, picture: p.known !== null && p.known.pictured, share: p.share })),

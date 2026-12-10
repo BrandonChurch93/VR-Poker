@@ -94,8 +94,9 @@ const lay = (s: ReturnType<typeof stand>) => {
   s.box("inside", true, s.at(0, 0, 1));
   s.box("inside, behind another", true, s.at(0, 0, 2), [0.05, 0.05, 0.05]);
   s.box("cuts the right plane", true, s.at(0.4142, 0, 1));
-  s.box("behind the lens (outside by its sphere)", false, s.at(0, 0, -1));
-  s.box("far to the left (outside by its sphere)", false, s.at(-3, 0, 1));
+  // These two carry their geometry's sphere, as a shape three.js has read once does; the rest carry none and are read by their box.
+  s.box("behind the lens (outside by its sphere)", false, s.at(0, 0, -1)).geometry.computeBoundingSphere();
+  s.box("far to the left (outside by its sphere)", false, s.at(-3, 0, 1)).geometry.computeBoundingSphere();
   // A rod 2 m long along the lens's line, 0.9 m to the right: its sphere reaches into the view, its box does not.
   s.box("a rod beside the view (inside by its sphere, outside by its box)", false, s.at(0.9, 0, 1), [0.02, 0.02, 2]);
   const over = s.box("outside, with a shape under it", true, s.at(0, 0, -1));
