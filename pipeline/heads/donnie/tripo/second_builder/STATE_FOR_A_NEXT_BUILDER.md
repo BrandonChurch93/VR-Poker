@@ -913,3 +913,7 @@ State at 12:29 PM MT, Dec 9:
 - 5:18 AM MT, Dec 10: triangles with all three corners of normal 0, from the seat (tool f441ab031; jobs 1069, 1070): film 676,
   0 px at the front in seven states; rough 354, px at the front in the two looks to a side at 0.9 alone (12 and 4 px at
   13.3). Not mended. Next queue number 1071.
+- 5:26 AM MT, Dec 10: by weight (job 1071): the rough's area-0 px begin at eyeLookOutRight 0.3 and eyeLookOutLeft 0.4 at
+  13.3 (count). At the page's own state for the look on the seat (jobs 1072 to 1074): scratch stills with and without the
+  45 named triangles differ in 0 px at both angles (gl). Scratch copies in /dev/shm/sh/a0 (less20, less42, less45), stills
+  in /dev/shm/rr3/a0; none in git. Next queue number 1075.

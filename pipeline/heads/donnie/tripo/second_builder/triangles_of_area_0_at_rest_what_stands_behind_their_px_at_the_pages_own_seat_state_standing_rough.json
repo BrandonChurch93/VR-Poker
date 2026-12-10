@@ -1,0 +1,82 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/triangles_of_area_0_at_rest_what_stands_behind_their_px.py",
+ "says": "rough 0ede6f9a; the eye shapes the page itself had set for the look held on the seat (by the record of own.with.13.png)",
+ "checkout": {
+  "commit": "f47d74541917574745a21366b82b5ea1e2c04917",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "headDrawTriangles": 11891,
+ "ofArea0AtRest": 673,
+ "atHisLeftEye": 326,
+ "atHisRightEye": 347,
+ "statesLeftOut": [],
+ "states": {
+  "eyeLookOutLeft at 0.4317 and eyeLookInRight at 0.5954 and eyeLookDownLeft at 0.057 and eyeLookDownRight at 0.057 and eyeBlinkLeft at 0.0101 and eyeBlinkRight at 0.0101": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 1,
+     "trianglesThatMakeThem": [
+      {
+       "numberInTheHeadDraw": 8190,
+       "px": 1,
+       "areaAtTheStateMm2": 0.227,
+       "middleMm": [
+        58.3,
+        1.4,
+        -7.0
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      }
+     ],
+     "nextBehindPxByDraw": {
+      "eyeball_L": 1
+     },
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": {
+      "least": 0.03,
+      "median": 0.03,
+      "greatest": 0.03
+     }
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    }
+   }
+  }
+ }
+}

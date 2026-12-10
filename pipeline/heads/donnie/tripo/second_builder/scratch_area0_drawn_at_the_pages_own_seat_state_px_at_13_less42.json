@@ -1,0 +1,29 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/stills_px_that_differ_with_their_places.py",
+ "says": "the page's own state for the look on the seat; 13.3, gl, rough 0ede6f9a against the copy without the 42",
+ "rows": [
+  {
+   "pair": "own13",
+   "a": "/dev/shm/rr3/a0/own.with.13.png",
+   "b": "/dev/shm/rr3/a0/own.less42.13.png",
+   "aSha256": "5dfbca0a2a3345598b9d7e85f030d7cdf7d094317b6746e63299efda766fb01e",
+   "bSha256": "5dfbca0a2a3345598b9d7e85f030d7cdf7d094317b6746e63299efda766fb01e",
+   "px": [
+    1600,
+    900
+   ],
+   "pxThatDiffer": 0,
+   "over8": 0,
+   "over16": 0,
+   "over32": 0,
+   "greatest": 0,
+   "box": null,
+   "splitAtColumn": 754,
+   "leftOfTheSplit": 0,
+   "rightOfTheSplit": 0,
+   "over8LeftOfTheSplit": 0,
+   "over8RightOfTheSplit": 0,
+   "places": []
+  }
+ ]
+}

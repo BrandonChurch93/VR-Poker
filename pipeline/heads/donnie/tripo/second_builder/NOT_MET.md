@@ -3056,3 +3056,27 @@ MEASURED by the JSON (px at the front at that eye; 0 at the other eye in every l
 By the record of the seat stills (`o2S.film.open.13.png.record.json`) the page itself had set eyeLookOutLeft 0.4317 and
 eyeLookInRight 0.5954 for the look held on the player's seat. UNKNOWN until read: what the rough shows at that state of the
 page's own (next: a count and scratch stills at it).
+
+## 5:26 AM MT, Dec 10: the page's OWN state for the look held on the player's seat: the rough drawn with and without (reads; no mend)
+
+The state: no face set by the tool; by the stills' records the page itself had set eyeLookOutLeft 0.4317, eyeLookInRight
+0.5954, eyeLookDownLeft and Right 0.057, eyeBlinkLeft and Right 0.0101, and had turned the eyeballs 13.81 and 17.86 degrees
+to his left. Tree /tmp/w/j2 (3ee7ed375, 0 files differing), tier rough, drawer gl, the seat, 1600 by 900.
+
+MEASURED, a count by places at those six weights (the tool of 02a61bf07 unchanged; job 1073 from f47d74541, 0 files
+differing; proof `triangles_of_area_0_at_rest_what_stands_behind_their_px_at_the_pages_own_seat_state_standing_rough.json`):
+0 px at 26.3; 1 px at 13.3 at his left eye, 1 triangle (number 8190, not among the 42), the left eyeball 0.03 mm behind it.
+
+MEASURED, scratch stills (jobs 1072 and 1074, job files beside this; stills not in git, sent to no one), px that differ
+from the standing rough's still (`scratch_area0_drawn_at_the_pages_own_seat_state_px_at_*.json`):
+
+| pair | 26.3 | 13.3 |
+|---|---|---|
+| standing against the copy without the 42 (083f1e87) | 0 | 0 |
+| standing against the copy without the 45 (01b17c77: the 42, and 7847, 8361, 8190 of the later reads) | 0 | 0 |
+
+So at the page's own state for the look on the seat, drawn by gl, the stills with and without those triangles are the same
+px for px at both angles; the count by places reads 1 px at 13.3 where the drawer shows none.
+
+UNKNOWN: the drawer ss at this state (not drawn); the other 628 triangles of area 0 at rest (the count reads them not at
+the front here); other states of play. Nothing mended; no head file changed.
