@@ -7,6 +7,10 @@
 // (b) tip jump at take (out-1 -> out) and return (back-1 -> back) < 0.01 mm (1e-5 m), both tiers;
 // (c) smoke-thread nose clearance >= 0.08 m (80 mm) on every step, both tiers;
 // (d) mouth-held poses (rest, smile, laugh peak) match b0c5eb430's +3.0 deg world transform to 0.00 mm / 0.00 deg (0 px diff);
+// B5653 (1) updated bar (d) (words first; old +3.0 deg constant kept in record above):
+//   at rest mouth-held pose, own.restTurn stays exact +3.0 deg (b0c5eb430) while own.node local quaternion
+//   holds the carried B5539 / B5611 (3) +13.5 deg rest pose (own.restTurn + +10.5 deg about Z, < 1e-7 rad);
+//   must be seen RED on base 865287750 (off by 0.18326 rad = 10.5 deg) and GREEN on trial 4b39bf513.
 // (e) mouth-held cigar rest & ride match b0c5eb430 (lip-gap file unchanged);
 // (f) cigar turn against the hand's hold <= 2.0 deg per clip step across every hand span.
 import * as THREE from "three";
@@ -101,12 +105,17 @@ describe("B5520 (2): Sal cigar +3.0 deg lift on mouth hold alone (2-step hand ea
         }
         expect(noseIdx).toBeGreaterThanOrEqual(0);
 
-        // Bar (d): at rest mouth-held pose, own.node local quaternion equals exact b0c5eb430 (+3.0 deg) restTurn (0 px diff).
+        // Bar (d) (updated per B5653 (1)): own.restTurn stays exact b0c5eb430 (+3.0 deg), while at rest
+        // mouth-held pose own.node local quaternion holds the carried B5539 / B5611 (3) +13.5 deg pose
+        // (own.restTurn + +10.5 deg about Z, < 1e-7 rad; seen RED on base 865287750 by 0.18326 rad = 10.5 deg).
         const own = man.head.own!;
         expect(own.heldBy).toBeNull();
-        expect(own.node.quaternion.angleTo(own.restTurn)).toBeLessThan(1e-7);
         const restEuler = new THREE.Euler().setFromQuaternion(own.restTurn, "XYZ");
         expect((restEuler.z * 180) / Math.PI).toBeCloseTo(3.0, 4);
+        const expectedRestQuat = own.restTurn
+          .clone()
+          .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), (10.5 * Math.PI) / 180));
+        expect(own.node.quaternion.angleTo(expectedRestQuat)).toBeLessThan(1e-7);
 
         const holdInv = new THREE.Matrix4();
         const relMat = new THREE.Matrix4();

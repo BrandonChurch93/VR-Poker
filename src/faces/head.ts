@@ -50,6 +50,11 @@ export interface Head {
     /** Unlifted hand-carry rest place and turn when OWN_POSE carries `mouthHoldOnly: true` (B5520 (2)). */
     handRest?: [number, number, number];
     handRestTurn?: THREE.Quaternion;
+    /** B5539 (4): extra mouth-hold Z lift around `pivotLocalM` eased by laugh weight and clip hand-take ramp. */
+    baseTurnZRad?: number;
+    mouthExtraTurnZRad?: number;
+    pivotLocalM?: readonly [number, number, number];
+    mouthExtraClipWeight?: number;
     /** null: in the mouth, riding the lip. "L" or "R": in that hand (`moveOwnThing` in body.ts); `applyFace` then leaves it alone. */
     heldBy: "L" | "R" | null;
   } | null;
@@ -157,7 +162,26 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
     eyeRest,
     numbers: eyeOwn ? { ...(own ?? HEAD_NUMBERS_STATED), eyeOwnDegrees: eyeOwn } : own ?? HEAD_NUMBERS_STATED,
     numbersFrom: own ? "file" : "stated",
-    own: thing ? { node: thing, rest: [thing.position.x, thing.position.y, thing.position.z], rideM: rideMOf(thing.userData), home: thing.parent ?? root, restTurn: thing.quaternion.clone(), restSize: thing.scale.clone(), ...(handRest && handRestTurn ? { handRest, handRestTurn } : {}), heldBy: null } : null,
+    own: thing
+      ? {
+          node: thing,
+          rest: [thing.position.x, thing.position.y, thing.position.z],
+          rideM: rideMOf(thing.userData),
+          home: thing.parent ?? root,
+          restTurn: thing.quaternion.clone(),
+          restSize: thing.scale.clone(),
+          ...(handRest && handRestTurn ? { handRest, handRestTurn } : {}),
+          ...(OWN_POSE[man]?.mouthExtraTurnZRad && OWN_POSE[man]?.pivotLocalM
+            ? {
+                baseTurnZRad: OWN_POSE[man]!.turnZRad,
+                mouthExtraTurnZRad: OWN_POSE[man]!.mouthExtraTurnZRad,
+                pivotLocalM: OWN_POSE[man]!.pivotLocalM,
+                mouthExtraClipWeight: 1,
+              }
+            : {}),
+          heldBy: null,
+        }
+      : null,
   };
 };
 
@@ -171,6 +195,8 @@ export const loadHead = async (options: { man: ManName; tier: Tier; url: string 
 const turn = new THREE.Quaternion();
 const euler = new THREE.Euler(0, 0, 0, "YXZ");
 const ownTurn = new THREE.Quaternion();
+const ownZQuat = new THREE.Quaternion();
+const Z_AXIS = new THREE.Vector3(0, 0, 1);
 
 /** Puts a Face on a Head: sets every shape the head carries and turns the two eyeballs. Changes nothing else. */
 export const applyFace = (head: Head, face: Face): void => {
@@ -182,9 +208,26 @@ export const applyFace = (head: Head, face: Face): void => {
     for (const name in face.shapes) if (face.shapes[name]! > 0 && !head.names.includes(name) && !head.missing.includes(name)) head.missing.push(name);
   }
   // The own thing rides the lip by the head's own numbers. With none in the file it keeps its place.
-  if (head.own?.rideM && head.own.heldBy === null) {
-    const at = rideOf(head.own.rest, head.own.rideM, face.shapes);
-    head.own.node.position.set(at[0], at[1], at[2]);
+  if (head.own && head.own.heldBy === null) {
+    let basePos: readonly [number, number, number] = head.own.rest;
+    if (head.own.mouthExtraTurnZRad && head.own.pivotLocalM && head.own.handRest && head.own.handRestTurn) {
+      const lw = Math.max(0, Math.min(1, face.laughWeight ?? 0));
+      const cw = Math.max(0, Math.min(1, head.own.mouthExtraClipWeight ?? 1));
+      const theta = (head.own.baseTurnZRad ?? 0) + head.own.mouthExtraTurnZRad * (1 - lw) * cw;
+      const [px, py] = head.own.pivotLocalM;
+      const c = Math.cos(theta);
+      const s = Math.sin(theta);
+      const dx = px - (px * c - py * s);
+      const dy = py - (px * s + py * c);
+      basePos = [head.own.handRest[0] + dx, head.own.handRest[1] + dy, head.own.handRest[2]];
+      ownZQuat.setFromAxisAngle(Z_AXIS, theta);
+      head.own.node.quaternion.copy(head.own.handRestTurn).multiply(ownZQuat);
+      if (!head.own.rideM) head.own.node.position.set(basePos[0], basePos[1], basePos[2]);
+    }
+    if (head.own.rideM) {
+      const at = rideOf(basePos, head.own.rideM, face.shapes);
+      head.own.node.position.set(at[0], at[1], at[2]);
+    }
   }
   // The head looks down its own +z; +x is his left. Yaw to his left is a turn about +y; pitch down is a turn about +x.
   for (const side of ["left", "right"] as const) {

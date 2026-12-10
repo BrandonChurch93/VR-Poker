@@ -167,7 +167,8 @@ export const faceAt = (input: FaceInput): Face => {
   }
   const look = lookAtTick(world, man, tick, c, input.seat, numbers, input.appliedLook);
   const laughSound = input.laughSound ?? input.performance?.sound ?? line.file?.sound ?? input.lastPerformance?.sound ?? null;
-  const { adds, headYaw, headPitch, laughSoundActive } = addsAt(world, man, tick, c, input.body, line, laughSound, input.wordlessStart);
+  const { adds, headYaw, headPitch, laughSoundActive, laughWeight: addsLaughWeight } = addsAt(world, man, tick, c, input.body, line, laughSound, input.wordlessStart);
+  const laughWeight = Math.max(addsLaughWeight, beatFloorJaw > 0 ? 1 : 0);
   // A blink always goes through (except none starts in a laugh's first 0.4 s): stepped, the step shows the most shut the lids are inside it.
   const laughSince = input.body?.laugh?.since ?? null;
   let blink = 0;
@@ -310,6 +311,7 @@ export const faceAt = (input: FaceInput): Face => {
     gaze: { point: look.point, held: look.held, away: look.away },
     line: { id: line.id, state: line.state, frame: line.frame, closed: line.closed, silent: line.file?.silent ?? false, mood: lineMood(line) },
     layers: { mouth: line.values && line.ease < 1 ? "line" : "live", lids: lineLook ? "line-look" : "live", ease: line.ease },
+    ...(laughWeight > 0 ? { laughWeight } : {}),
   };
 };
 
