@@ -7,7 +7,7 @@ EXPECTED RED, nine rows, from my group logs of 20df2b6b and 3321c7c9 (the sip-lo
 2. tests/scene.sal.idle-sipcut: row 1, his left wrist
 3. tests/scene.sal.idle-sipcut: row 1, his right hold
 4. tests/scene.sal.idle-sipcut: row 1, his left hold
-5. tests/scene.sal.b2518-brow-fold-nostril: smooths the torn lower edge of both brows
+5. STRUCK 7:30 PM MT, Dec 9, 2026 (the lead's B5564 (4)): tests/scene.sal.b2518-brow-fold-nostril: smooths the torn lower edge of both brows. Why: green on the joiner's top b581e6db alone (3 of 3) and green on the merge 688796ad, by my reads of 7:15 PM. Eight rows stand; idle-sipcut row 1's four parts stay red by name as mine.
 6. tests/scene.sal.lip-rim: film: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1
 7. tests/scene.sal.rough-lid-dots-and-crease: B2474 (3)(a)
 8. tests/scene.sal.rough-lid-dots-and-crease: B2474 (3)(b)
