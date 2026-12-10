@@ -1,0 +1,10 @@
+table group, each file's exit and count line, 45814ad0 (b5876 b.table.txt, 7:49 to 8:30 AM) beside the lay anew 8dc9c5cd (l.table.txt, 2:46 to 3:27 PM): 88 THE SAME, 0 DIFFER
+table.keysend | row names, states, assertion lines: THE SAME (9 lines, 1 red rows)
+table.fansteps | row names, states, assertion lines: THE SAME (16 lines, 1 red rows)
+table.loosesteps | row names, states, assertion lines: THE SAME (5 lines, 1 red rows)
+AssertionError: (K2) at rest no more than 42 ticks after that: expected 53613 to be less than or equal to 53609
+AssertionError: the table's steps over 60 mm: expected 2 to be less than or equal to 0
+AssertionError: the table's steps over 60 mm: 2 card, Sal doing "deal the draw": expected 2 to be less than or equal to 0
+rows of the 88 files on the lay anew: 1,063 = 3 red, 1,059 green, 1 expected fail
+own files, each file's exit and count line, 675acb13 (b5906 m.own.txt, 104 files without keys-part) beside the lay anew: 1 line differs, the keys-part line that m.own.txt does not hold
+rows of the 105 own files on the lay anew: 507 = 31 red, 464 green, 12 expected fail

@@ -1,0 +1,25 @@
+START ff16c96a485b0334fda4c5d30cebbd7f64983f07 disk 1687 1:07:24 PM
+on the lay anew 8dc9c5cd | status 0 disk 1687 1:07:25 PM
+tsc before | status 0 disk 1687 1:07:25 PM
+TSC exit 0 (0 lines) | status 0 disk 1687 1:07:32 PM
+own files before: 1 + 87 unit and 17 browser | status 0 disk 1687 1:07:33 PM
+LEFT after scene.sal.b2611-brow-holes.browser: 8923, killed
+LEFT after scene.sal.b2617-laugh-eye-opening.browser: 13942, killed
+LEFT after scene.sal.b2701-iris-lower-arc.browser: 16091, killed
+LEFT after scene.sal.b2712-laugh-pupil-hidden.browser: 18210, killed
+LEFT after scene.sal.blink-slit.browser: 20645, killed
+LEFT after scene.sal.closed-lid-colour.browser: 23616, killed
+LEFT after scene.sal.closed-lid-spread.browser: 26151, killed
+LEFT after scene.sal.collar-fold-dark.browser: 28348, killed
+LEFT after scene.sal.eye-glint.browser: 681, killed
+LEFT after scene.sal.eyewhite-film.browser: 12410, killed
+LEFT after scene.sal.laugh-flap.browser: 15434, killed
+LEFT after scene.sal.lid-rim.browser: 18189, killed
+LEFT after scene.sal.lower-lip-step.browser: 22020, killed
+LEFT after scene.sal.rough-lid-wedge-block.browser: 25361, killed
+LEFT after scene.sal.under-eye-color.browser: 30052, killed
+LEFT after scene.sal.whole-blink.browser: 32170, killed
+OWN DONE: 105 read, 9 red files | status 0 disk 1686 2:46:07 PM
+table files before: 88 | status 0 disk 1686 2:46:07 PM
+TABLE DONE: 88 read, 3 red files | status 0 disk 1684 3:27:52 PM
+ALL DONE tree ff16c96a | status 0 disk 1684 3:27:53 PM
