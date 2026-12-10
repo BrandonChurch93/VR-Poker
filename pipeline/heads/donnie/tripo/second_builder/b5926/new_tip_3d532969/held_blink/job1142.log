@@ -1,0 +1,20 @@
+start 1:35:40 PM free 2791 MB; drawer ss; tier rough; page 3ee7ed37, 0 files differing; trials: new_tip_ss=src,config!src@3d532969e4cbbdee711ac2e2ff9962a75e84be64,config@3d532969e4cbbdee711ac2e2ff9962a75e84be64
+new_tip_ss: in the page as at 3d532969e4cbbdee711ac2e2ff9962a75e84be64: src config; kept as mine: src@3d532969e4cbbdee711ac2e2ff9962a75e84be64 config@3d532969e4cbbdee711ac2e2ff9962a75e84be64; 149 files differing; of the kept, differing from my page: 149 1:35:40 PM
+new_tip_ss n.held.rough.26.ss exit 0 1:36:01 PM
+new_tip_ss wb.held.rough.26.ss exit 0 1:36:21 PM
+new_tip_ss blink.rough.ss exit 0 1:37:21 PM
+new_tip_ss held.rough.26.ss lid_edge exit 0 1:37:25 PM
+new_tip_ss held.rough.26.ss lid_edge_lamp_left_out exit 0 1:37:29 PM
+new_tip_ss pagerows (blink) exit 0 1:37:34 PM
+new_tip_ss: put back; 0 files differing 1:37:34 PM
+trees: j2 0 main-tracked 0 files differing; free 2791 MB; done 1:37:34 PM
+start 1:38:43 PM free 2791 MB; drawer ss; tier rough; page 3ee7ed37, 0 files differing; trials: old_tip_ss=src,config!src@bfa3d3fa,config@bfa3d3fa
+old_tip_ss: in the page as at 3d532969e4cbbdee711ac2e2ff9962a75e84be64: src config; kept as mine: src@bfa3d3fa config@bfa3d3fa; 149 files differing; of the kept, differing from my page: 149 1:38:43 PM
+old_tip_ss n.held.rough.26.ss exit 0 1:39:03 PM
+old_tip_ss wb.held.rough.26.ss exit 0 1:39:23 PM
+old_tip_ss blink.rough.ss exit 0 1:40:19 PM
+old_tip_ss held.rough.26.ss lid_edge exit 0 1:40:23 PM
+old_tip_ss held.rough.26.ss lid_edge_lamp_left_out exit 0 1:40:27 PM
+old_tip_ss pagerows (blink) exit 0 1:40:32 PM
+old_tip_ss: put back; 0 files differing 1:40:32 PM
+trees: j2 0 main-tracked 0 files differing; free 2791 MB; done 1:40:33 PM

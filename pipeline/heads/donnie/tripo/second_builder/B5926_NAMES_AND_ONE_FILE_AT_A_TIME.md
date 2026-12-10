@@ -486,3 +486,19 @@ picture's left.
     in the page's files (points 1 to 43), not in the head's. Not mended; no bar moved.
     NOT read on 3d532969: the swiftshader drawer, the held look and the blink, the suite's rows. UNKNOWN there by
     measurement; STATED from point 44: no file they read of Donnie's differs.
+
+## Added 1:41 PM MT, Dec 10, after job 1142 (MEASURED): the moved tip 3d532969 on swiftshader, rough: cards look, held look, blink
+
+46. Job 1142 (swiftshader, rough, the standing pair, one draw each, my scratch page with src and config as at the named
+    commit, drawn the same way one after the other; both pages loaded; the tree was put back to 0 files differing):
+
+    | page | cards: far eye ball px; columns, lower, upper, crossed | held look, lamp left out, the two eyes | lamp px left out | blink, ball px showing |
+    |---|---|---|---|---|
+    | src and config as at 3d532969 | 127; 10, 1.0, 3.0, 6 | 451, 1.0, 1.0, 0 and 480, 1.0, 2.0 at column 711, 0 | 33 | 2, 1 |
+    | src and config as at bfa3d3fa | 127; 10, 1.0, 3.0, 6 | 451, 1.0, 1.0, 0 and 480, 1.0, 2.0 at column 711, 0 | 33 | 2, 1 |
+
+    Reports: `b5926/new_tip_3d532969/` and its `held_blink/`.
+    So on 3d532969 the rough's cards look (upper edge 3.0, crossed 6), held look (upper edge 2.0 at column 711) and blink
+    (2, 1) read as on bfa3d3fa, cell for cell: NOT MET by name there, in the page's files (the table of points 1 to 43),
+    not in the head's. Not mended; no bar moved.
+    NOT read on 3d532969: the film on swiftshader; the suite's rows. UNKNOWN there by measurement.

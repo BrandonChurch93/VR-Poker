@@ -1,0 +1,1 @@
+{"tier": "rough", "head": "0ede6f9a", "held": null, "cards": [[2.0, 1.0, 6], [1.0, 8.0, 6], {"specks": 3}], "blink": null}

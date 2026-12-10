@@ -1,0 +1,12 @@
+start 1:34:31 PM free 2791 MB; drawer ss; tiers rough; page 3ee7ed37, 0 files differing; trials: new_tip_ss=src,config!src@3d532969e4cbbdee711ac2e2ff9962a75e84be64,config@3d532969e4cbbdee711ac2e2ff9962a75e84be64
+new_tip_ss: in the page as at 3d532969e4cbbdee711ac2e2ff9962a75e84be64: src config; kept as mine: src@3d532969e4cbbdee711ac2e2ff9962a75e84be64 config@3d532969e4cbbdee711ac2e2ff9962a75e84be64; 149 files differing; of the kept, differing from my page: 149 1:34:31 PM
+new_tip_ss/cards.rough.ss exit 0 1:35:30 PM
+new_tip_ss rough: pagerows exit 0, lamp reader exit 0 1:35:39 PM
+new_tip_ss: put back; 0 files differing 1:35:39 PM
+trees: j2 0 main-tracked 0 files differing; free 2791 MB; done 1:35:40 PM
+start 1:37:34 PM free 2791 MB; drawer ss; tiers rough; page 3ee7ed37, 0 files differing; trials: old_tip_ss=src,config!src@bfa3d3fa,config@bfa3d3fa
+old_tip_ss: in the page as at 3d532969e4cbbdee711ac2e2ff9962a75e84be64: src config; kept as mine: src@bfa3d3fa config@bfa3d3fa; 149 files differing; of the kept, differing from my page: 149 1:37:35 PM
+old_tip_ss/cards.rough.ss exit 0 1:38:33 PM
+old_tip_ss rough: pagerows exit 0, lamp reader exit 0 1:38:42 PM
+old_tip_ss: put back; 0 files differing 1:38:42 PM
+trees: j2 0 main-tracked 0 files differing; free 2791 MB; done 1:38:43 PM
