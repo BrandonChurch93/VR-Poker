@@ -26,8 +26,9 @@ SAID BEFOREHAND (in the tool's head and in WORDS_lamp.md): a line that meets a t
 - Started 12 mm off the skin along its normal (the tree's shadowNormalBias): 0 on every px, both files.
 - Every meeting has the triangle's BACK to the lamp (front to the lamp on 0 of all meetings).
 - The 15 lighter px (the streak's): the carried rough meets on 11 px, VT95r on 2 px ((757, 370) 173 against 173; (757, 371) 171 against 238).
-- The 20 control px: 3 px meet triangle 10212 on both files alike (230, 256, 256 cells; (758, 365), (759, 366), (759, 367)); 6 px meet none.
-  MY SLIP: 11 of the 20 control px hold no front of showing skin by the lay, so the control is of 9 px, not 20.
+- The 20 control px: 3 px meet triangle 10212 on both files alike (230, 256, 256 cells; (758, 365), (759, 366), (759, 367)); 3 px meet none.
+  MY SLIP: 14 of the 20 control px hold no front of showing skin by the lay, so the control is of 6 px, not 20.
+  (This file's first writing, at 92f09f4a, said 11, 9 and 6 here; lamp.out reads 14, 6 and 3. Set right before the mail.)
 - Sums over nine places and both starts: darker close px VT95r 0, carried 4,095; darker seat px 1,368 and 1,512; lighter 3,096 and 13,608; control 6,678 and 6,678.
 
 ## The answer to B5778 (3)
