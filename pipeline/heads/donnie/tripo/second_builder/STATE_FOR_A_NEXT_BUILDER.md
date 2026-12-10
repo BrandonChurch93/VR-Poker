@@ -943,3 +943,8 @@ State at 12:29 PM MT, Dec 9:
   mine; two tests read them by name). B5843 (4): ROUGH_BROWS_ONE_BUILD_WORDS_BARS_FORECAST.md pushed: rule M, b5's seven bars, the
   forecast red on bar 3 by 94 and 7; nothing built. B5843 (5): bfa3d3fa fetched as one named commit (agent/whole-game-upper); its
   pair is rough 6d6ee6fb, film db9ba1f1; no page tree made of it yet. A time of mine on the one page (6:08) set right to 6:06.
+- 6:13 AM MT, Dec 10: B5843 (5) taken: scratch page tree /tmp/w/j3 = the joined line's tip bfa3d3fa81434d2aed95b7bc658c187efdcc04c9, clean
+  (0 files differing), with j2's own leave-out list (no references but approved, no look pictures, no wav), 575 MB; its pair is rough
+  6d6ee6fb, film db9ba1f1 (MEASURED, sha256sum). A first whole tree failed for want of room (the whole tree is 5,761 MB by my sum of the
+  list); nothing was left of it. The old scratch tree /tmp/w/jn (01cede1ac, clean) was removed to make room. j2 (2e3f4fe7 with the pair
+  of a6d55268) stays for the reads already sent. Disk on / after: 2857 MB free. Later page reads are drawn in j3 and say so.
