@@ -1,0 +1,15 @@
+lines_19_20_cause.print.txt -- the print of lines_19_20_cause.py (scratch e6e413f6, pushed before this run; run under ulimit -v 3000000, exit 0, 10:51:28 AM MT). Read from the faces' test's own log of the placed pair (after_place.lower4.faces.log) and the build's record in the clone at 85a2bb58. No make, no draw, no test run; no word made here.
+the build's record, left ball: the painted disc's middle from the ball's front: up 14.19, to his left 5.90 deg | half angle 23.17 | radius 11.02 mm | so the ball's radius 28.0 mm and the disc's middle 6.9 mm over the ball's middle's height
+the build's record, right ball: the painted disc's middle from the ball's front: up 12.75, to his left -5.42 deg | half angle 21.15 | radius 10.10 mm | so the ball's radius 28.0 mm and the disc's middle 6.2 mm over the ball's middle's height
+line 20 | B2551 Row A rough: picL open w 73 disc w 30 share 0.555 | picR open w 77 disc w 33 share 0.468 | apart 0.087 | toward the nose L 0.055 R 0.032
+line 20 | B2575 (2) Row B rough: picL open w 82 disc w 35 share 0.561 | picR open w 83 disc w 39 share 0.446 | apart 0.115 | toward the nose L 0.061 R 0.054
+line 19 | rough rest L: miss 14.34 | ray pitch 14.18 against want -0.03: 14.21 | ray yaw -0.39 against want -2.34: 1.95
+line 19 | rough rest R: miss 19.13 | ray pitch 13.25 against want 0.03: 13.22 | ray yaw -11.62 against want 2.34: -13.96
+line 19 | rough tick64 L: miss 14.34 | ray pitch 11.88 against want -2.46: 14.34 | ray yaw -4.47 against want -4.53: 0.06
+line 19 | rough tick64 R: miss 17.35 | ray pitch 11.00 against want -2.39: 13.39 | ray yaw -10.51 against want 0.59: -11.10
+line 20 | B2551 Row A film: picL open w 73 disc w 30 share 0.555 | picR open w 78 disc w 32 share 0.481 | apart 0.074 | toward the nose L 0.055 R 0.019
+line 20 | B2575 (2) Row B film: picL open w 82 disc w 36 share 0.567 | picR open w 85 disc w 38 share 0.453 | apart 0.114 | toward the nose L 0.067 R 0.047
+line 19 | film rest L: miss 15.03 | ray pitch 14.21 against want -0.03: 14.24 | ray yaw 2.51 against want -2.34: 4.85
+line 19 | film rest R: miss 16.98 | ray pitch 13.36 against want 0.03: 13.33 | ray yaw -8.29 against want 2.34: -10.63
+line 19 | film tick64 L: miss 14.66 | ray pitch 11.91 against want -2.46: 14.37 | ray yaw -1.60 against want -4.53: 2.93
+line 19 | film tick64 R: miss 15.54 | ray pitch 11.08 against want -2.39: 13.47 | ray yaw -7.20 against want 0.59: -7.79
