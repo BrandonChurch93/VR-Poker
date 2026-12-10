@@ -1,0 +1,23 @@
+triangle 22328: copy 40; copy 39; row 12224 ring 1 turn 0.979
+   at rest: longest edge 4.03 mm, height 0.694 mm; copy 40 0.00 mm from its skin point, copy 39 0.00 mm from its skin point
+   tick 71: longest edge 9.17 mm, height 0.429 mm; faces the far eye: no; copy 40 0.00 mm from its skin point, copy 39 0.00 mm from its skin point
+   tick 100: longest edge 8.97 mm, height 0.328 mm; faces the far eye: yes; copy 40 0.00 mm from its skin point, copy 39 0.00 mm from its skin point
+triangle 22329: copy 39; copy 38; row 12224 ring 1 turn 0.979
+   at rest: longest edge 4.04 mm, height 0.018 mm; copy 39 0.00 mm from its skin point, copy 38 0.00 mm from its skin point
+   tick 71: longest edge 9.17 mm, height 0.958 mm; faces the far eye: yes; copy 39 0.00 mm from its skin point, copy 38 0.00 mm from its skin point
+   tick 100: longest edge 8.97 mm, height 0.960 mm; faces the far eye: yes; copy 39 0.00 mm from its skin point, copy 38 0.00 mm from its skin point
+triangle 22330: copy 38; copy 37; row 12224 ring 1 turn 0.979
+   at rest: longest edge 4.04 mm, height 0.008 mm; copy 38 0.00 mm from its skin point, copy 37 0.00 mm from its skin point
+   tick 71: longest edge 8.07 mm, height 1.218 mm; faces the far eye: yes; copy 38 0.00 mm from its skin point, copy 37 0.00 mm from its skin point
+   tick 100: longest edge 7.76 mm, height 2.474 mm; faces the far eye: yes; copy 38 0.00 mm from its skin point, copy 37 0.00 mm from its skin point
+triangle 22332: copy 36; row 12177 ring 1 turn 0.000; row 12224 ring 1 turn 0.979
+   at rest: longest edge 4.35 mm, height 1.043 mm; copy 36 0.00 mm from its skin point
+   tick 71: longest edge 5.43 mm, height 2.534 mm; faces the far eye: yes; copy 36 0.00 mm from its skin point
+   tick 100: longest edge 5.82 mm, height 1.969 mm; faces the far eye: yes; copy 36 0.00 mm from its skin point
+triangle 22205: copy 35; copy 34; row 12177 ring 1 turn 0.000
+   at rest: longest edge 3.88 mm, height 0.619 mm; copy 35 0.00 mm from its skin point, copy 34 0.00 mm from its skin point
+   tick 71: longest edge 4.39 mm, height 1.327 mm; faces the far eye: yes; copy 35 0.00 mm from its skin point, copy 34 0.00 mm from its skin point
+   tick 100: longest edge 3.68 mm, height 1.070 mm; faces the far eye: yes; copy 35 0.00 mm from its skin point, copy 34 0.00 mm from its skin point
+at rest: copies 36 to 40 apart, each from the next: 0.59, 0.01, 0.02, 0.85 mm
+tick 71: copies 36 to 40 apart, each from the next: 1.01, 2.78, 1.50, 1.61 mm
+tick 100: copies 36 to 40 apart, each from the next: 1.44, 3.76, 1.59, 1.74 mm
