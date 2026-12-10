@@ -1,0 +1,38 @@
+B5659 (4): THE COMB ON THE FILM JEANS. One probe of two draws. A read; no mend; nothing of the game's is changed or committed.
+Written Thu Dec 10 00:48:14 MST 2026 (Mountain Time). generated_men_builder.
+
+WHAT IS DRAWN (MEASURED by the code and by try 1): on the page Donnie's jeans do not wear the material of public/assets/men/donnie-body.film.glb. src/scenes/donnie/built/wear.ts (blob 3ad5b0bc) names donnie_cloth_denim among the WORN and lays the world's "denim" in its place (config/look.json lines 751-787: twill weave, 56 threads across a tile of 0.08 m, depthM 0.00035, amount 0.7, tone 0.35; noise 50 cells, amount 0.15; laid by the object's own place). Try 1 changed the glb's material three ways (normal map off; colour = the picture's mean; unlit blue): the four stills came out the same byte for byte (sha256 058eb566fb91860071abf54d8821d6052cacdf179f72c3032a42d9651613e51e), so that road told nothing of the comb. The rough tier's jeans are corner paint and carry no weave.
+
+TRY 2 (MEASURED): scratch of merge b2fdf793 (hashed against its tree at its gate: 44 files off, audio and pipeline; 0 under src or tests), film tier, 16 samples, 2720 x 1530, preset gag.use.flare.strike, seed 1987, frame 475 (tick 950), view eyes. The change was made in the scratch's copy of wear.ts only, on the one material made for Donnie's jeans, and the scratch's file was back (blob read) after each still:
+  base: as it stands (sha256 begins 058eb566fb918600)
+  (a):  the weave's slope set to 0 (the normal is not turned by the weave); colour as it stands (sha256 begins f437bc164ade7a9e)
+  (b):  the weave's height byte and tone byte replaced by their means over the layer's picture; slope as it stands (sha256 begins 22d91ddba0498a2d)
+  mask: the same material with the stand-in flag on (sha256 begins dec2063b19df9884): the jeans' px
+
+THE READ (MEASURED; read.py's print, then a second count over more windows):
+jeans' px by the paint draw: 52191; 4 px inside the outline: 46794; box x 2135-2552, y 1195-1525 (of 2720 x 1530)
+largest joined piece: 46171 px, box x 2202-2552, y 1309-1525
+fine band = Lum blurred 1 px less Lum blurred 6 px (lines of about 3 to 20 px); coarse band = blurred 6 less blurred 24
+base : mean RGB on the jeans [179.7, 123.7, 127.5], Lum mean 135.9; fine band rms 6.951 levels, px with |fine| >= 3: 25438 (54.36 %), >= 6: 11416 (24.40 %); coarse band rms 13.149
+a    : mean RGB on the jeans [179.7, 123.8, 127.6], Lum mean 135.9; fine band rms 6.908 levels, px with |fine| >= 3: 24308 (51.95 %), >= 6: 10736 (22.94 %); coarse band rms 13.262
+b    : mean RGB on the jeans [180.4, 124.5, 127.8], Lum mean 136.6; fine band rms 6.003 levels, px with |fine| >= 3: 9996 (21.36 %), >= 6: 6224 (13.30 %); coarse band rms 13.187
+a against base, on the jeans' px: differ over 0: 42585, over 8: 4010 (8.57 %), over 24: 169; largest 77; off the jeans' paint (whole frame less the paint): over 8: 0, largest 7
+b against base, on the jeans' px: differ over 0: 46458, over 8: 16695 (35.68 %), over 24: 51; largest 33; off the jeans' paint (whole frame less the paint): over 8: 57, largest 19
+windows of 128 px wholly on the jeans: 1 at (x,y) [(2260, 1398)]
+base : band power (periods 3 to 40 px) 3.046e+09; strongest: period 4.1 px, lines' normal 135 deg, 5.2 % of the band's power; period 4.1 px, lines' normal 135 deg, 5.2 % of the band's power; period 4.0 px, lines' normal 134 deg, 5.1 % of the band's power; period 4.0 px, lines' normal 134 deg, 5.1 % of the band's power
+a    : band power (periods 3 to 40 px) 2.777e+09; strongest: period 4.0 px, lines' normal 134 deg, 5.7 % of the band's power; period 4.0 px, lines' normal 134 deg, 5.7 % of the band's power; period 4.1 px, lines' normal 135 deg, 4.8 % of the band's power; period 4.1 px, lines' normal 135 deg, 4.8 % of the band's power
+b    : band power (periods 3 to 40 px) 2.562e+08; strongest: period 4.0 px, lines' normal 134 deg, 4.7 % of the band's power; period 4.0 px, lines' normal 134 deg, 4.7 % of the band's power; period 4.1 px, lines' normal 135 deg, 4.5 % of the band's power; period 4.1 px, lines' normal 135 deg, 4.5 % of the band's power
+
+Seven windows of 64 px wholly on the jeans, not overlapping; band power of Lum, periods 3 to 40 px, each window against the same window of base:
+  (a) over base: least 0.812, median 0.958, most 0.993; summed over the windows 0.933
+  (b) over base: least 0.008, median 0.048, most 0.944; summed over the windows 0.333
+
+WHAT IS THE SAME, WHAT DIFFERS (MEASURED unless marked):
+- The comb in base: rows 4.0 to 4.1 px apart, their normal at 134 to 135 degrees, in the one window of 128 px; it stands at the same period and direction in (a) and, far weaker, in (b).
+- With the slope off (a) the comb holds: band power 0.91 of base in the 128 px window (2.777e9 against 3.046e9), median 0.958 over the seven windows; px of the jeans with the fine band at 3 levels or more 51.95 % against 54.36 %.
+- With height and tone at their means (b) the comb falls: band power 0.084 of base in the 128 px window (2.562e8 against 3.046e9), median 0.048 over the seven windows (one window of the seven keeps 0.944); px with the fine band at 3 levels or more 21.36 % against 54.36 %.
+- The jeans' mean colour moves by under 1 level in both ((a) 179.7, 123.8, 127.6; (b) 180.4, 124.5, 127.8; base 179.7, 123.7, 127.5). Off the jeans: (a) 0 px over 8; (b) 57 px over 8, largest 19.
+- SEEN by me in the cut (b5659.denim.cut3.jpg, 220 x 190 px of the lap at 3 to 1, px as they are): base and (a) show the same slanting rows of light dots; in (b) the upper two thirds read plain and a faint grid stays toward the lower edge.
+- STATED: so the comb is drawn by the weave's tone and height (its light and dark threads and the dark between them), not by the turning of the normal. Which of the two bytes, tone or height, carries more is UNKNOWN: (b) changed both at once.
+- UNKNOWN: whether these rows are what the reader called a comb of thin lines (the reader's strip was the first table's, not this still); the preview tier was not drawn.
+- Taken back: my line of 10:08 PM, Dec 9, that the glb's colour picture read as a normal map was the likelier drawer. That picture is not drawn on the page.
