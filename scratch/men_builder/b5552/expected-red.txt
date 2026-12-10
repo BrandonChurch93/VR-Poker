@@ -1,0 +1,20 @@
+B5552 (2), the men's scenes' builder: the rows I expect red on the scratch merge 688796ad79b8c74138c05afa92ebc8723840c632
+(scratch/men_builder-b5552-merge: the ramp 3321c7c9, then the pace line's top a9533b28, over the joiner's unread top b581e6db).
+Written 6:59:43 PM MT, Dec 9, 2026, BEFORE any read of that merge (no tsc, no test run on it yet). Both merges were automatic (src/scenes/sal/built/man.ts merged by git, no conflict).
+
+EXPECTED RED, nine rows, from my group logs of 20df2b6b and 3321c7c9 (the sip-look row is the ninth of the nine):
+1. tests/scene.sal.idle-sipcut: row 1, his right wrist
+2. tests/scene.sal.idle-sipcut: row 1, his left wrist
+3. tests/scene.sal.idle-sipcut: row 1, his right hold
+4. tests/scene.sal.idle-sipcut: row 1, his left hold
+5. tests/scene.sal.b2518-brow-fold-nostril: smooths the torn lower edge of both brows
+6. tests/scene.sal.lip-rim: film: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1
+7. tests/scene.sal.rough-lid-dots-and-crease: B2474 (3)(a)
+8. tests/scene.sal.rough-lid-dots-and-crease: B2474 (3)(b)
+9. tests/scene.sal.b707-sip-look: the longest list of befores in the three nights is under the most it may hold (16)
+
+EXPECTED GREEN where one of my lines alone was red: tests/scene.sal.body-wholestep (2 rows red on 4e0a34e1, green with a9533b28); tests/scene.sal.money-top-landing row 1 (red on 66d410d2); tests/scene.sal.idle-sipcut rows 2 and 3; the five rows of tests/scene.sal.ended-pace.
+
+NOT KNOWN TO ME BEFORE THE READ: what is red on b581e6db alone (I never ran it; rows 5 to 8 are head files and may stand differently there after the faces' mend it names); Vince's and Donnie's groups and tests/world.* (never run by me on any of these lines): no row expected red, none known green.
+
+THE READS, each alone, unit project: npx tsc --noEmit; Sal's group (tests/scene.sal. tests/world.sal.); Vince's (tests/scene.vince. tests/world.vince.); Donnie's (tests/scene.donnie. tests/world.donnie.); tests/scene.sal.b707-sip-look by itself. The groups' file lists are my choice.
