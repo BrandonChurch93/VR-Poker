@@ -1,0 +1,169 @@
+THE FOLD'S THIRD TRIAL (45beaae6158551f80a93739cb16c624f14c99217, note 47c04209de0cade608780b74342bbc03c3300b22) READ ON THE JOIN'S LATER TOP: GATE g39. Every line MEASURED unless said.
+Written: Thu Dec 10 01:16:05 MST 2026 (TZ=America/Boise date). Gate ran 10:25:08 PM to 11:59:50 PM MT, Dec 9, 2026; the turn about readings 12:00 to 12:17 AM and 12:49 to 1:07 AM MT, Dec 10.
+Tree: local merge 3c971c1dd3b7c8fb6f2fb90c0877a2b8eb48087d (agent/whole-game-upper-unread-2 at 1713e7ab4d53fb29803702c0f482b4a38b4666b4 x 47c04209; never pushed; scratch hashed against it: 44 files differ, 5 under audio/ and 39 under pipeline/; 4 not in the tree under out/work/men_pace/).
+A stale word in the times below: 'lane X on h19g START'; that lane's script changes into /tmp/gen/h19k (the scratch of 3c971c1d), as the other lanes'.
+
+WHAT THIS ANSWERS OF THE NOTE'S LIST (kit/notes/men_fold_hand_trial3_read.txt, 'NOT IN THIS TREE'): the fold's hand and the follow's hand are read here in one tree: tests/men.followhand.test.ts 5 passed of 5 (7.3 s), tests/men.foldcard.test.ts 6 passed of 6 (29.3 s).
+RED BY NAME (the lead's B3598 (2)), red here too: tests/men.pacestep.test.ts, Vince cutting sip.1 and sip.2 (the two RED lines below).
+NOT NAMED, NOT CARRIED. 50.0 mm is no bar; the bar is 55 mm (B5590 (1)).
+
+== every file of tests/men (24 logs; short.log holds the 55 short files), then the scenes, the three, the tools
+men.actlaugh.log | 1 passed (1) | 2 passed (2) | 72.02
+men.cutclock.log | 1 passed (1) | 8 passed | 1 expected fail (9) | 78.32
+men.cuts.log | 1 passed (1) | 5 passed (5) | 182.37
+men.foldcard.log | 1 passed (1) | 6 passed (6) | 29.31
+men.followhand.log | 1 passed (1) | 5 passed (5) | 7.29
+men.headdrawn.log | 1 passed (1) | 11 passed | 3 expected fail (14) | 879.30
+men.headturn.log | 1 passed (1) | 2 passed (2) | 221.99
+men.joinread.log | 1 passed (1) | 3 passed (3) | 428.93
+men.laughbeats.log | 1 passed (1) | 3 passed (3) | 5.28
+men.laughcount.log | 1 passed (1) | 25 passed (25) | 91.62
+men.laughsaid.log | 1 passed (1) | 12 passed (12) | 69.85
+men.linewait.log | 1 passed (1) | 2 passed (2) | 84.24
+men.lookstand.log | 1 passed (1) | 3 passed (3) | 92.85
+men.moneyhand.log | 1 passed (1) | 15 passed (15) | 475.00
+men.pacebefore.log | 1 passed (1) | 21 passed (21) | 265.83
+men.reach.log | 1 passed (1) | 10 passed (10) | 323.66
+men.rowswhole.log | 1 passed (1) | 3 passed (3) | 158.23
+men.salglassbetween.log | 1 passed (1) | 3 passed (3) | 397.47
+men.salholdstands.log | 1 passed (1) | 3 passed (3) | 325.91
+men.secondturn.log | 1 passed (1) | 6 passed (6) | 83.69
+men.sip.log | 1 passed (1) | 5 passed (5) | 235.25
+men.sipcuts.log | 1 passed (1) | 41 passed | 1 expected fail (42) | 251.66
+men.wrists60.log | 1 passed (1) | 6 passed (6) | 404.29
+short.log | 1 failed | 54 passed (55) | 2 failed | 381 passed | 20 expected fail (403) | 1465.96
+   RED: × Vince, cutting sip.1: the read is made, and its count is the one the row below says (64 of 549 drawn steps of the count) 1351ms
+   RED: × Vince, cutting sip.2: the read is made, and its count is the one the row below says (63 of 550 drawn steps of the count) 1285ms
+   RED: FAIL   unit  tests/men.pacestep.test.ts > the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) > Vince, cutting sip.1: the read is made
+   RED: FAIL   unit  tests/men.pacestep.test.ts > the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) > Vince, cutting sip.2: the read is made
+MEN logs 24 files {'passed': 77, 'failed': 1} tests {'passed': 581, 'failed': 2, 'expected fail': 25, 'skipped': 0, 'todo': 0} sum 608
+slow (28337, 'short.log', 'film: the read is made: the overlay is built for Sal and for Donnie and laid on draws of both')
+slow (28631, 'short.log', 'rough: the read is made: the overlay is built for Sal and for Donnie and laid on draws of both')
+slow (29693, 'men.cutclock.log', "the night of seed 1987: every start of Vince's and Donnie's with a clip")
+slow (29994, 'men.lookstand.log', "seed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head tha")
+slow (30335, 'men.laughsaid.log', 'seed 1987: the read is made: the night ends, and each man says a laugh row that is heard')
+slow (30793, 'men.moneyhand.log', 'unlaid, rough, seed 2: no push of the night cuts a sip, and no stack is drawn away before the hand is at it')
+slow (32351, 'short.log', "seed 1987, rough: every saying of D2.r04: the chest's travel over 0 and at most 5 mm, the head's over 0 and at")
+slow (33107, 'men.pacebefore.log', "Donnie, seed 1987, tick 81112, rough files: every walked step within the sip's own step plus the band of a fir")
+slow (33365, 'men.pacebefore.log', 'seed 1987: beforesLong by its rule for the three men; Vince and Donnie, every start that cuts an action whose ')
+slow (33605, 'men.pacebefore.log', "Donnie, seed 1987, tick 81112, film files: every walked step within the sip's own step plus the band of a firs")
+slow (34700, 'short.log', 'unit  tests/men.startcost.test.ts (5 tests)')
+slow (35622, 'short.log', 'unit  tests/men.facereads.test.ts (10 tests)')
+slow (38072, 'men.lookstand.log', "seed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head ")
+slow (48059, 'short.log', "the read is made at the most the game lets a list be: Donnie's list stands at 16 on some of its draws")
+slow (48061, 'short.log', 'unit  tests/men.walk.test.ts (5 tests)')
+slow (54596, 'men.pacebefore.log', "rough files: where the reader's answer stands at 0.00 degrees his drawn shoulders step 2 degrees at the most")
+slow (61821, 'short.log', 'unit  tests/men.pacejoin.test.ts (3 tests)')
+slow (63351, 'men.actlaugh.log', "the page's three nights, the list read: no drawn step of such a laugh with none laid, none under 0.60 of the w")
+slow (66769, 'men.laughsaid.log', 'unit  tests/men.laughsaid.test.ts (12 tests)')
+slow (68748, 'men.actlaugh.log', 'unit  tests/men.actlaugh.test.ts (2 tests)')
+slow (69205, 'short.log', 'unit  tests/men.breathact.test.ts (6 tests)')
+slow (75192, 'men.cutclock.log', 'unit  tests/men.cutclock.test.ts (9 tests)')
+slow (75831, 'men.rowswhole.log', 'with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is writ')
+slow (77266, 'short.log', 'unit  tests/men.moneyfar.test.ts (33 tests)')
+slow (77486, 'men.salholdstands.log', 'night.first, seed 2, the list read, the rough files: on no such tick does his left hold go further than 5 mm; ')
+slow (78237, 'men.linewait.log', "three nights, the list read: no play of a man's waits more than 1 tick for his face, and his body's changes st")
+slow (79396, 'men.rowswhole.log', "with the key true: Sal's ordered rows run whole, no order is dropped, the player's step is never held, and a r")
+slow (80368, 'men.secondturn.log', 'unit  tests/men.secondturn.test.ts (6 tests)')
+slow (80911, 'men.linewait.log', 'unit  tests/men.linewait.test.ts (2 tests)')
+slow (88620, 'men.laughcount.log', 'the read is made: each night ends, and on the four nights a man picks a laugh after one said in a moment')
+slow (88634, 'men.laughcount.log', 'unit  tests/men.laughcount.test.ts (25 tests)')
+slow (89892, 'men.lookstand.log', 'unit  tests/men.lookstand.test.ts (3 tests)')
+slow (94825, 'men.salglassbetween.log', 'night.first, seed 2, the list read, the rough files: between two steps no point of his left hand is over 2 mm ')
+slow (97523, 'men.wrists60.log', 'the night of seed 2 read with the list, rough files: no tick over the bar')
+slow (99615, 'men.joinread.log', 'seed 2, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins dr')
+slow (110952, 'men.salholdstands.log', 'night.first, seed 3, the list read, the rough files: on no such tick does his left hold go further than 5 mm')
+slow (118716, 'short.log', "outside a sip Donnie's head's drawn step stays under 0.24 rad")
+slow (118762, 'short.log', 'unit  tests/men.outsidesip.test.ts (2 tests)')
+slow (131244, 'men.moneyhand.log', "Vince: the engine's ticks are the same laid and as they are; a stack arrives on the clock's tick while the sli")
+slow (133690, 'men.reach.log', 'rough: three whole nights of the page (night.first, seeds 2, 1987, 3)')
+slow (134432, 'men.salholdstands.log', 'night.first, seed 1987, the list read, the rough files: on no such tick does his left hold go further than 5 m')
+slow (135588, 'short.log', 'unit  tests/men.laughbuild.test.ts (30 tests)')
+slow (136259, 'men.salglassbetween.log', 'night.first, seed 3, the list read, the rough files: between two steps no point of his left hand is over 2 mm ')
+slow (136283, 'men.wrists60.log', 'the night of seed 3 read with the list, rough files: no tick over the bar')
+slow (136857, 'short.log', "put into the engine's own list of systems in place of the stand-in men, they do not move one happening of a ni")
+slow (139809, 'men.reach.log', 'film: three whole nights of the page (night.first, seeds 2, 1987, 3)')
+slow (151076, 'men.joinread.log', 'seed 3, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins dr')
+slow (152449, 'men.moneyhand.log', 'rough, Vince: three whole nights of the page (night.first, seeds 2, 1987, 3), every push of his laid over a si')
+slow (155231, 'men.rowswhole.log', 'unit  tests/men.rowswhole.test.ts (3 tests)')
+slow (157250, 'men.moneyhand.log', 'film, Vince: three whole nights of the page (night.first, seeds 2, 1987, 3), every push of his laid over a sip')
+slow (163164, 'men.salglassbetween.log', 'night.first, seed 1987, the list read, the rough files: between two steps no point of his left hand is over 2 ')
+slow (167260, 'men.wrists60.log', 'the night of seed 1987 read with the list, rough files: no tick over the bar')
+slow (174936, 'short.log', 'unit  tests/men.test.ts (27 tests)')
+slow (175071, 'men.joinread.log', 'seed 1987, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins')
+slow (178834, 'men.cuts.log', "at a cut no hand and no held thing moves further in one puppet step than the same man's largest move of it ins")
+slow (179408, 'men.cuts.log', 'unit  tests/men.cuts.test.ts (5 tests)')
+slow (192291, 'short.log', "Vince's head and Donnie's turn under 0.24 rad in every drawn step on which a sip's share comes off (Donnie's b")
+slow (192379, 'short.log', 'unit  tests/men.siprelease.test.ts (10 tests)')
+slow (203283, 'men.headdrawn.log', 'every tick of the whole night of seed 2 (night.first, rough, list read), drawn smooth: p within 15 mm of the d')
+slow (218908, 'men.headturn.log', "Vince's and Donnie's built heads turn no further than 0.30 rad in one drawn step; Sal's largest is reported ag")
+slow (218948, 'men.headturn.log', 'unit  tests/men.headturn.test.ts (2 tests)')
+slow (232017, 'men.sip.log', "from the grab to the step the glass is back the head is the clip's; the hold is the clip's at every pick-up an")
+slow (232112, 'men.sip.log', 'unit  tests/men.sip.test.ts (5 tests)')
+slow (248746, 'men.sipcuts.log', 'unit  tests/men.sipcuts.test.ts (42 tests)')
+slow (262722, 'men.pacebefore.log', 'unit  tests/men.pacebefore.test.ts (21 tests)')
+slow (267828, 'short.log', 'unit  tests/men.emptyhold.test.ts (73 tests)')
+slow (301025, 'men.headdrawn.log', 'every tick of the whole night of seed 3 (night.first, rough, list read), drawn smooth: p within 15 mm of the d')
+slow (320361, 'men.reach.log', 'unit  tests/men.reach.test.ts (10 tests)')
+slow (322873, 'men.salholdstands.log', 'unit  tests/men.salholdstands.test.ts (3 tests)')
+slow (355736, 'men.headdrawn.log', 'every tick of the whole night of seed 1987 (night.first, rough, list read), drawn smooth: p within 15 mm of th')
+slow (394250, 'men.salglassbetween.log', 'unit  tests/men.salglassbetween.test.ts (3 tests)')
+slow (401072, 'men.wrists60.log', 'unit  tests/men.wrists60.test.ts (6 tests)')
+slow (425818, 'men.joinread.log', 'unit  tests/men.joinread.test.ts (3 tests)')
+slow (471808, 'men.moneyhand.log', 'unit  tests/men.moneyhand.test.ts (15 tests)')
+slow (876400, 'men.headdrawn.log', 'unit  tests/men.headdrawn.test.ts (14 tests)')
+
+== times as written by the lanes
+lane X on h19g START Wed Dec  9 22:25:08 MST 2026
+lane Y START Wed Dec  9 22:25:08 MST 2026
+men.followhand exit 0 9 s (lane X, ended 22:25:17)  Tests 5 passed (5)
+men.rowswhole exit 0 160 s (lane Y, ended 22:27:48)  Tests 3 passed (3)
+men.reach exit 0 324 s (lane X, ended 22:30:41)  Tests 10 passed (10)
+lane Y STOPPED by hand Wed Dec  9 22:31:01 MST 2026 in men.joinread (not ended), for loosesteps on fabce558 first (lead B5659 (5)); rowswhole's line above stands; the rest of lane Y is read by laneY2.sh
+lane Y second START Wed Dec  9 22:34:54 MST 2026
+men.wrists60 exit 0 406 s (lane X, ended 22:37:27)  Tests 6 passed (6)
+men.laughsaid exit 0 71 s (lane X, ended 22:38:38)  Tests 12 passed (12)
+men.linewait exit 0 85 s (lane X, ended 22:40:03)  Tests 2 passed (2)
+men.laughbeats exit 0 6 s (lane X, ended 22:40:09)  Tests 3 passed (3)
+men.joinread exit 0 430 s (lane Y, ended 22:42:04)  Tests 3 passed (3)
+men.foldcard exit 0 30 s (lane Y, ended 22:42:34)  Tests 6 passed (6)
+men.cutclock exit 0 79 s (lane Y, ended 22:43:53)  Tests 8 passed | 1 expected fail (9)
+men.salglassbetween exit 0 399 s (lane Y, ended 22:50:32)  Tests 3 passed (3)
+men.cuts exit 0 184 s (lane Y, ended 22:53:36)  Tests 5 passed (5)
+men.headdrawn exit 0 880 s (lane X, ended 22:54:49)  Tests 11 passed | 3 expected fail (14)
+men.laughcount exit 0 92 s (lane Y, ended 22:55:08)  Tests 25 passed (25)
+men.sip exit 0 237 s (lane X, ended 22:58:46)  Tests 5 passed (5)
+men.headturn exit 0 223 s (lane X, ended 23:02:29)  Tests 2 passed (2)
+men.lookstand exit 0 94 s (lane X, ended 23:04:03)  Tests 3 passed (3)
+men.actlaugh exit 0 73 s (lane X, ended 23:05:16)  Tests 2 passed (2)
+men.pacebefore exit 0 267 s (lane X, ended 23:09:43)  Tests 21 passed (21)
+men.secondturn exit 0 84 s (lane X, ended 23:11:07)  Tests 6 passed (6)
+scene.vince.actions exit 0 2 s (lane X, ended 23:11:09)  Tests 2 passed | 2 skipped (4)
+scene.vince.body exit 0 3 s (lane X, ended 23:11:12)  Tests 8 passed | 2 skipped (10)
+scene.vince.body-wholestep exit 0 260 s (lane X, ended 23:15:32)  Tests 6 passed | 3 expected fail (9)
+scene.vince.loading exit 0 2 s (lane X, ended 23:15:34)  Tests 4 passed | 1 skipped (5)
+short exit 1 1467 s (lane Y, ended 23:19:35)
+scene.donnie.body-wholestep exit 0 300 s (lane X, ended 23:20:34)  Tests 6 passed | 3 expected fail (9)
+men.salholdstands exit 0 327 s (lane Y, ended 23:25:02)  Tests 3 passed (3)
+men.moneyhand exit 0 476 s (lane Y, ended 23:36:57)  Tests 15 passed (15)
+lane Z START Wed Dec  9 23:36:58 MST 2026
+men.sipcuts exit 0 253 s (alone, ended 23:41:11)
+sipyaw exit 0 162 s
+headtable exit 0 2 s
+tsc exit 0 5 s
+table.dealjoin exit 0 81 s (lane Y, lane X done: yes, ended 23:26:23)  Tests 5 passed (5)
+shop.economy-stress exit 0 88 s (lane Y, lane X done: yes, ended 23:27:51)  Tests 12 passed (12)
+hands.playthrough exit 0 70 s (lane Y, lane X done: yes, ended 23:29:01)  Tests 6 passed (6)
+clipsteps exit 0 1 s (ended 23:44:02)
+glassnight --check START 23:44:02
+siplooks --check START 23:44:02
+siplooks --check exit 0 444 s (ended 23:51:26)
+glassnight --check exit 0 948 s (ended 23:59:50)
+ALL END Wed Dec  9 23:59:50 MST 2026
+
+== tests/men.sipcuts.test.ts, ms a start by sums (Vince / Donnie), each run alone
+turn about 12:00 to 12:17 AM: base 1713e7ab 9.040 / 11.135; trial 3c971c1d 9.126 / 11.300; base 9.326 / 11.279; trial 9.154 / 11.145; the gate's own read of the trial 9.021 / 11.104.
+turn about 12:49 to 1:07 AM: restack df55e7eff3214a6953bc6281d20ddfe9143ee5b8 9.135 / 11.300; base 9.536 / 11.176; restack 9.231 / 11.351; base 9.412 / 11.176.
+UNKNOWN: whether any of these gaps is a tree's; one tree's reads span up to 0.496 (Vince, base) in the night.
+
+== N10: read by a probe on two folds, n10/read.txt of this branch (alone from played 0 on 20 ticks, three bones). The 30 folds of the nights NOT read.
