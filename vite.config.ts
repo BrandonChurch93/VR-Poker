@@ -210,6 +210,7 @@ const BROWSER_TESTS = [
   "tests/world.vince.face-lift.browser.test.ts",
   "tests/world.vince.left-balance.browser.test.ts",
   "tests/world.vince.cheek-redness.browser.test.ts",
+  "tests/world.vince.mouth-crease-mask.browser.test.ts",
   "tests/world.vince.crease-seam.browser.test.ts",
   "tests/world.donnie.laugh-lip-r255.browser.test.ts",
   // tests/world.vince.mouthbox opens a page and draws both tiers (the light's 2ed3193b); listed by the joiner by rule 7,
