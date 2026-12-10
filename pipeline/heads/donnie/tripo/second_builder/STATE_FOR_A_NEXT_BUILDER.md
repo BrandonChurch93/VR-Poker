@@ -910,3 +910,6 @@ State at 12:29 PM MT, Dec 9:
   (`points_with_a_normal_of_length_0_by_files.py`): the rough's head draw has 248 points whose NORMAL has length 0, the
   film's 466, Brandon's file 0; 20 of the 42 named triangles have all three corners so. Not mended (the normals road is
   closed). Next queue number 1068.
+- 5:18 AM MT, Dec 10: triangles with all three corners of normal 0, from the seat (tool f441ab031; jobs 1069, 1070): film 676,
+  0 px at the front in seven states; rough 354, px at the front in the two looks to a side at 0.9 alone (12 and 4 px at
+  13.3). Not mended. Next queue number 1071.

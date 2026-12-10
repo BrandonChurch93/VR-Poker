@@ -3005,3 +3005,29 @@ UNKNOWN also: whether the film's two triangles with all three corners of normal 
 or in a state (they are not of area 0 at rest, so the reads of 4:41 and 4:47 AM did not hold them); which step of the
 pipeline wrote normals of length 0 (not read). B4600, B4605, B5546: the rest skin's normals are not changed and the
 normals road stays closed: nothing is mended, no trial is made, no head file is changed.
+
+## 5:18 AM MT, Dec 10: triangles whose three corners carry a normal of length 0, counted from the seat (by files; no mend)
+
+Tool `triangles_with_corners_of_normal_0_from_the_seat.py` (pushed first, f441ab031; jobs 1069 and 1070 from that commit, 0
+files differing by their records). Proofs: `triangles_with_corners_of_normal_0_from_the_seat_standing_rough.json`,
+`..._standing_film.json`. A count by places, every triangle of every draw laid; no picture drawn; the eyeballs not turned.
+Seven states: rest; look to his right at 0.9 (eyeLookOutRight and eyeLookInLeft); look to his left at 0.9; both blinks at
+0.5; both blinks at 1; both down at 0.9; both up at 0.9. Both angles.
+
+MEASURED by the tool's print, px at the front made by triangles with ALL THREE corners of normal 0:
+
+| file | such triangles | not of area 0 at rest | rest | look right 0.9 | look left 0.9 | blinks 0.5 | blinks 1 | down 0.9 | up 0.9 |
+|---|---|---|---|---|---|---|---|---|---|
+| film ecafd11e | 676 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| rough 0ede6f9a | 354 | 0 | 0 | 1 px at 26.3, 12 px at 13.3 (his right eye, 8 triangles) | 1 px at 26.3, 4 px at 13.3 (his left eye, 2 triangles) | 0 | 0 | 0 | 0 |
+
+- So the film's two triangles that are not of area 0 at rest and have all three corners of normal 0 make 0 px at the front
+  in these seven states, at both angles (the UNKNOWN of 5:13 AM, answered for these states alone).
+- On the rough at "look right 0.9" the count by places reads 12 px at 13.3 from triangles with three such corners and 24
+  px from all triangles of area 0 at rest (job 1064); the scratch stills read 32 px (gl) and 34 px (ss) of 0, 0, 0. The
+  count and the drawers do not read the same number; a count by places is not a drawer.
+
+STATED by files, not run: `pipeline/heads/donnie/tripo/fit.py` lines 47 to 50 (`normals`) sums the cross products of a
+point's triangles and divides by the greater of the length and 1e-12; a point all of whose triangles have area 0 comes out
+with a normal of length 0 there. UNKNOWN: whether that is the step that wrote the NORMAL the files hold (not run, not read
+further). Nothing mended; no normal changed; no head file changed.
