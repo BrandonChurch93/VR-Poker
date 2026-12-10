@@ -1,0 +1,44 @@
+film_smile_drawn.print.txt -- Vince's head, FILM, THE SMILE: the fit of film_smile_fit.py set against the px that differ between two DRAWN stills (the
+placed pair's draw and the second make's draw, both at the bare rest's draw, both holding the smile's stills). No make, no draw, no page run, no head
+file written; it rules nothing and was asked by no one; nothing placed, named or laid. Written 3:29:36 PM MT, Dec 10. Tool: film_smile_drawn.py, pushed
+before its run; its bar stands in its head text and was mailed in Report 256 before the drawn counts were read. Run 3:28:49 to 3:29:03 PM MT from the
+clone under the cap, exit 0, stderr 0 bytes, 13 s, peak memory 1,280 MB. Every number is MEASURED by that run. No line is cut.
+
+IN SHORT
+ 1. The two draws are the same still but for the paint: shapes equal, the five named points 0.00 px apart, tick 1,260 and action laugh in both.
+ 2. THE BAR (the drawn count outside the mouth box inside the sum's range over the 7 places that held): seat 9 inside 1 to 17: MET; close 281 inside
+    52 to 470: MET. The fit is not named NOT MET by this read.
+ 3. PX BY PX under fit B, the 197:
+      seat, outside the box:  drawn 9, the sum 10; in both 9; drawn alone 0; the sum's alone 1.
+      seat, inside the box:   drawn 233, the sum 256; in both 233; drawn alone 0; the sum's alone 23.
+      close, outside the box: drawn 281, the sum 281; in both 278; drawn alone 3; the sum's alone 3.
+      close, inside the box:  drawn 6,479, the sum 6,843; in both 6,384; drawn alone 95; the sum's alone 459.
+    Of the drawn px that the sum does not hold (seat 0, close 98) none stands more than 1 px from a px the sum holds.
+ 4. So the place fitted to five points lays the 197 points' px where the draw has them to within 1 px from close, over the whole width of what the
+    paint changed (close x 366..677). The page's own place at the smile stays unprinted; what is measured is that the fit's px and the drawn px agree
+    so. The smile's rows of film_smile_fit.print.txt (the band of 96: 0 and 0; FB: 0 and 0; the 197 less the 34: 0 and 0) stand as reads by sum.
+
+===== film_smile_drawn.py's lines as printed (drawn.out)
+film_smile_drawn.py: the placed film file public/assets/men/vince-head.film.glb, blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, 9989532 B
+===== THE TWO DRAWS: are they the same still but for the paint
+   smile seat: the two draws' shapes EQUAL; their prints of the five named points stand 0.00 px apart at the most; tick 1260 and 1260, action laugh and laugh
+   smile close: the two draws' shapes EQUAL; their prints of the five named points stand 0.00 px apart at the most; tick 1260 and 1260, action laugh and laugh
+===== FIT B, fitted again by film_smile_fit.py's own lines: by the tool's sum the five points stand within: seat 0.01 px, close 0.00 px; its place in the room (m) -0.80768 1.32904 0.08849
+===== THE DRAWN PX AGAINST THE SUM'S PX under fit B (a px is named by its row and column in the 1280 x 720 still)
+   smile seat: fit B by the raster's own sum: the five points within 0.01 px
+      DRAWN: px that differ outside the mouth box: 9 (they span x 604..605, y 358..362); inside it: 233 (they span x 606..655, y 356..368)
+      THE BAR: the drawn 9 outside lies inside the sum's range 1 to 17: MET
+      SUM under fit B: px outside the box that show a triangle with a corner among the 197: 10 (they span x 604..605, y 358..363); inside it: 256 (they span x 606..655, y 356..368)
+      OUTSIDE THE BOX, px by px: in both 9; drawn alone 0; the sum's alone 1
+      INSIDE THE BOX, px by px: in both 233; drawn alone 0; the sum's alone 23 (a px may show a painted corner's triangle and not differ)
+      of the drawn px that the sum does not hold (0), the farthest stands 0 px (rows and columns added) from a px the sum holds; 0 of them stand more than 1 px off
+      the drawn px outside the box (row, column): (358, 604) (358, 605) (359, 604) (359, 605) (360, 604) (360, 605) (361, 604) (361, 605) (362, 605)
+   smile close: fit B by the raster's own sum: the five points within 0.00 px
+      DRAWN: px that differ outside the mouth box: 281 (they span x 366..379, y 426..456); inside it: 6479 (they span x 380..677, y 413..484)
+      THE BAR: the drawn 281 outside lies inside the sum's range 52 to 470: MET
+      SUM under fit B: px outside the box that show a triangle with a corner among the 197: 281 (they span x 367..379, y 426..456); inside it: 6843 (they span x 380..677, y 413..484)
+      OUTSIDE THE BOX, px by px: in both 278; drawn alone 3; the sum's alone 3
+      INSIDE THE BOX, px by px: in both 6384; drawn alone 95; the sum's alone 459 (a px may show a painted corner's triangle and not differ)
+      of the drawn px that the sum does not hold (98), the farthest stands 1 px (rows and columns added) from a px the sum holds; 0 of them stand more than 1 px off
+THE BAR IN BOTH VIEWS: MET: the drawn counts lie inside the sum's ranges; the fit is not named NOT MET by this read
+ended after 13 s; peak memory 1280 MB
