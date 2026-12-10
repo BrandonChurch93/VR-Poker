@@ -1,0 +1,32 @@
+rr1: the cause read and the bars, written before the draw (B5027; B5602 (6) "go on to the next NOT MET on your list").
+Second mouth's builder, Dec 9, clock read 8:42:33 PM MT.
+
+The thing NOT MET: rough page row 4, tests/world.donnie.mouthpage, "rough: the lower edge of his upper row runs level for no more
+px than the copy's (14 px)". On the fit bcbbbe7cec31 (rough 695d329a), red at 8:26 PM: 38 px, x 180 to 217 at y 109; 3 low points.
+Film on the same tree: 13 px, 6 low points (the row passes).
+
+Cause, MEASURED on pipeline/mouth/built/piece.rough.npz and piece.film.npz of that tree (numpy; the piece's own frame, mm):
+ - rough: the two upper central incisors' biting edges stand at y 0.08 and 0.15, each level over its whole width (5 points a ring,
+   the cap a flat fan); the gap between them is 0.28 mm wide at the edge (x -0.13 to 0.15) and is drawn in colour, not in shape
+   (make_piece.py: "the gap between two crowns, drawn in colour"; "neighbours stay within a pixel of each other at the biting edge").
+   So the page's outline reads the pair as one level run: 38 px for 16.5 mm.
+ - film: 12 points a ring, rounded, the cap's middle 0.22 mm lower; the edge between the two centrals rises to 0.9 mm at x 0.
+ One whole rough central alone is 8.3 mm wide, about 19 px: over the bar by itself. So the run has to be cut inside each tooth.
+
+The trial, ONE, changing one thing: in a copy of the rough piece (given to the tool by its own --piece; no tool change), the mesial
+corner of each of the two upper central incisors at the biting edge (4 points: 12, 13, 87, 91) raised by 1.4 mm. Each central's
+edge then stays level from its outer corner to its middle point and rises over its inner half. Colours, the other teeth, the lower
+row, film: not touched.
+
+Bars:
+ 1. rough row 4: level run 14 px or less (bar not moved).
+ 2. no rough page row that passes on bcbbbe7cec31 turns red.
+ 3. rows 10 and 11 no worse: low points not under 3; points of 4 columns or fewer not over 1; steps of 3 px or more 0.
+ 4. tests/scene.donnie.mouth-inside: 1 failed | 15 passed stays; row A's 16 columns not more.
+ 5. film bytes stay 1b847a62.
+ 6. two readers after, on a sheet with a changed-sides pair and a row with one cell twice. Nothing named before.
+
+Forecast: level run 12 px (10 to 14) at a central; low points 4. The laterals' own edges are 6.5 mm, about 15 px: if one of them
+reads level over its whole width, the run is 14 or 15 px and bar 1 is missed by the laterals: UNKNOWN until drawn.
+The notch is 8.3 mm wide at its mouth and 1.4 mm deep at the midline, far wider than film's. What it looks like is for the readers.
+Nothing is named. NOT TO LAY.
