@@ -356,3 +356,57 @@ needed: with the flare's five lists of tick T kept the picture is 0 px. No light
 moved materials' numbers there: uFlareLevel on 11 of the room's materials, the glare's opacity, the smoke's two,
 the print's share. As sums with the still's quad the largest frames stand at 101 and 200,000 (every shape) and
 100 and 199,994 (the drawer's own): the drawer's own is at the draws' bar, not over it.
+
+## AS BUILT (1:02 AM MT, Dec 10, 2026, clock read): scratch/shop_wire_builder-spread 891a6656, src/shop alone
+
+Ruled by the lead's B5656, B5672, B5713 and B5723. The spread does NOT stand until the whole browser file and the
+whole shop group are both read on the merge with nothing red off the named list (B5713 (3)); at this writing the
+browser file is read (2 failed, both P15, EXPECTED; 30 passed; 4 skipped; 491 s; merge 8bd6cf76, unpushed) and the
+shop group is running.
+
+Commits: 962e3dfd (lenskeep3d.ts, the keeper), 6a213171 (pieces3d.ts), 303c0939 (printpicture3d.ts, the spread),
+525f7e7f (a lens that sees no shape still makes its one draw), 891a6656 (the shapes laid over the fewest frames).
+
+Where the build differs from the words above, each difference seen as a red row first:
+
+- THE FRAME NUMBER. three.js r185 refreshes a skeleton, a list and an instanced shape's rows once per
+  `renderer.info.render.frame`. The eye's shadow pass refreshes them under the number the lens's later draw would
+  list with, so the kept bones stood at the new tick (P16.3 red). The number is stepped once before a later part's draw.
+- WHAT IS KEPT BESIDES (a): each drawn shape's run of its geometry (start and count) and its instance count;
+  src/shop/pieces3d.ts reads its count of pieces from that run.
+- A LIST AT FIRST SIGHT. A list already written, or one its maker says is written again (not static), is copied at
+  the keeper's first sight of it, as at a first sight on a snap's frame. Wider than B5672 (2)'s words; allowed by
+  B5713 (2). Without it the flare's night read 13,826 px (the first drawn frame of the test IS the snap's frame); with
+  it 30 lists are kept on that night, none unkept, 0 px.
+- THE FIELD UNTIL WHOLE. The print's field is not laid until the frame after the last part (share 0 was not 0 px).
+  On the snap's frame it is drawn once writing no colour and no depth, so its program and geometry are made on that
+  frame and not on a later one (P16.7): 1 draw and 2 triangles in that frame's scene.
+- A LENS THAT SEES NO SHAPE still makes its one draw on the snap's frame (tests/shop.lenshand.test.ts L4).
+- THE LAY. The shapes left are laid over frames before a share is drawn: the simple way (a frame at a time, the
+  largest solid shapes first), then, where the sums say fewer frames could hold them, each solid shape into the
+  emptiest share it fits, the fullest, or the first; the fewest frames stand. A frame draws the first share that fits
+  its own room and lays anew where none does. Seen red first: P9/P14 and P10 on the 8-snap night, whose 8th snap took
+  6 frames (25 draws against a room of 7 a frame). After: 4, 6, 4, 4, 7 draws on ticks 2202 to 2210.
+  It tries three plain ways, not every laying. A part's size is cut from the count left in its frame, so a heavier
+  scene adds frames and never count; the rows that catch added frames are P9/P14 and P16.4.
+
+MEASURED on this machine (software drawing; the headset UNKNOWN):
+
+- P16.1, scene + part by the page's count, the test's night ticks 602 to 610: 88+5, 87+4, 87+2, 87+5, 87+7 draws;
+  179,484+20,370, 179,482+20,491, +19,764, +20,056, +13,623 triangles. Held night 624 to 628: 78+6, 77+7, 77+5;
+  167,726+31,987, 167,724+32,061, +10,270. The flare's night is within the triangles by 6.
+- P16.3: 0 px of 262,144 on the test's night, the held night, the lamp-out night and the flare's night; film 0 px.
+- The room left for the lens on each snap's first frame of the 8-snap night: draws 13, 12, 11, 10, 10, 9, 8, 7;
+  triangles 20,518, 20,492, 20,466, 20,450, 20,424, 20,398, 19,878, 19,876.
+- The keeper's cost on the snap's frame, first snap of a fresh page (/tmp/fg/lv/cost.mjs, a print not committed):
+  the test's night 18 lists, 832,996 bytes, 446 things' places 57,088 bytes, 7,200 numbers 57,600 bytes, the taking
+  4.3 ms; the flare's night 30 lists, 845,748 bytes, 449 things, 8,428 numbers, 3.9 ms; the spare map 0.5 ms.
+  The spare shadow map: the lamp's, 1024 x 1024, RGBA bytes and an unsigned-int depth texture: 8,388,608 bytes as a
+  SUM from the formats; what the card holds is UNKNOWN.
+- ms by the drawer's tool, rough: the first part 8.5 to 10.5 (33.2 once, cause UNKNOWN), later parts 1.8 to 4.9; a
+  scene's draw with no part 26.5 to 30.7. No bar in ms from this machine (B5713 (1)).
+
+UNKNOWN or STATED: 5 programs are made on the second draw of the snap's frame (cause not measured); whether a
+laying in 5 frames is found on a night heavier than the 8-snap night; what a sixth frame looks like (by the build:
+the picture whole one frame later, nothing else); a second snap while a spread is open is named late; not kept:
+which picture a material holds, and the pictures' contents; the headset's ms and memory.
