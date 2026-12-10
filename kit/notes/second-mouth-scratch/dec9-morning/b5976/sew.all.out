@@ -1,0 +1,116 @@
+way shut. Base film 1b847a62. Copies 36 to 40 are rows [12454, 12455, 12456, 12457, 12458]; ring-1 rows 12224 (turn 0.979) and 12177 (turn 0.000). Triangles 40-39, 39-38, 38-37, 37-36, the closing one: [22328, 22329, 22330, 22331, 22332]
+(1) triangles on copies 37, 38, 39 in the way: 22328 (copy 40, copy 39, row 12224 ring 1 turn 0.979); 22331 (copy 37, copy 36, row 12224 ring 1 turn 0.979)
+(1) triangles the way changes or leaves without area: 22329 not written; 22330 not written
+(2) tick 71, base: of these triangles, facing the far eye: heights in sum 3.120 mm, area 11.998 mm2
+       22328 (copy 40, copy 39, row 12224 ring 1 turn 0.979): edge 9.17, height 0.429 mm, faces the far eye no
+       22329 (copy 39, copy 38, row 12224 ring 1 turn 0.979): edge 9.17, height 0.958 mm, faces the far eye yes
+       22330 (copy 38, copy 37, row 12224 ring 1 turn 0.979): edge 8.07, height 1.218 mm, faces the far eye yes
+       22331 (copy 37, copy 36, row 12224 ring 1 turn 0.979): edge 5.70, height 0.944 mm, faces the far eye yes
+(2) tick 71, shut: of these triangles, facing the far eye: heights in sum 2.252 mm, area 8.561 mm2
+       22328 (copy 40, copy 39, row 12224 ring 1 turn 0.979): edge 7.64, height 0.492 mm, faces the far eye yes
+       22331 (copy 37, copy 36, row 12224 ring 1 turn 0.979): edge 7.60, height 1.760 mm, faces the far eye yes
+(2) tick 100, base: of these triangles, facing the far eye: heights in sum 5.184 mm, area 19.315 mm2
+       22328 (copy 40, copy 39, row 12224 ring 1 turn 0.979): edge 8.97, height 0.328 mm, faces the far eye yes
+       22329 (copy 39, copy 38, row 12224 ring 1 turn 0.979): edge 8.97, height 0.960 mm, faces the far eye yes
+       22330 (copy 38, copy 37, row 12224 ring 1 turn 0.979): edge 7.76, height 2.474 mm, faces the far eye yes
+       22331 (copy 37, copy 36, row 12224 ring 1 turn 0.979): edge 5.54, height 1.421 mm, faces the far eye yes
+(2) tick 100, shut: of these triangles, facing the far eye: heights in sum 4.755 mm, area 17.189 mm2
+       22328 (copy 40, copy 39, row 12224 ring 1 turn 0.979): edge 7.27, height 1.399 mm, faces the far eye yes
+       22331 (copy 37, copy 36, row 12224 ring 1 turn 0.979): edge 7.21, height 3.356 mm, faces the far eye yes
+(3) base, near class by the kept px, ticks 40, 71, 100, 125: 0, 71, 78, 0 px; by triangle at 71: {"22263": 2, "22265": 1, "22268": 14, "22270": 1, "22271": 3, "22272": 10, "22273": 9, "22329": 18, "22330": 12, "22332": 1}; at 100: {"22205": 1, "22265": 2, "22268": 16, "22270": 6, "22272": 7, "22273": 2, "22328": 3, "22329": 24, "22330": 17}
+(3) shut, near class by the kept px, ticks 40, 71, 100, 125: 0, 56, 70, 0 px; by triangle at 71: {"22263": 2, "22265": 1, "22268": 14, "22270": 1, "22271": 3, "22272": 10, "22273": 9, "22328": 8, "22331": 7, "22332": 1}; at 100: {"22205": 1, "22265": 2, "22268": 16, "22270": 6, "22272": 7, "22273": 2, "22328": 23, "22331": 13}
+(3) base, near class by the window, the far eye of tick 100: at rest 0 px; tick 71's pose 79; tick 100's pose 93; by triangle at 100: {"22205": 1, "22265": 3, "22266": 3, "22268": 21, "22270": 10, "22272": 7, "22273": 2, "22328": 3, "22329": 24, "22330": 19}
+(3) shut, near class by the window, the far eye of tick 100: at rest 0 px; tick 71's pose 63; tick 100's pose 85; by triangle at 100: {"22205": 1, "22265": 3, "22266": 3, "22268": 21, "22270": 10, "22272": 7, "22273": 2, "22328": 24, "22331": 14}
+(4) open edges in 70 poses: sum of edges one triangle alone holds base 15134, way 15554; edges over two triangles hold base 3039, way 3039; poses that differ 70: at rest 214 to 220 (over two triangles 48 to 48); eyeBlinkLeft 214 to 220 (over two triangles 29 to 29); eyeLookDownLeft 214 to 220 (over two triangles 35 to 35); eyeLookInLeft 214 to 220 (over two triangles 33 to 33); eyeLookOutLeft 214 to 220 (over two triangles 33 to 33); eyeLookUpLeft 214 to 220 (over two triangles 46 to 46)
+(5) jawLeft: HOLES 3 at eyes (turn,tilt: lines) -15,0: 3
+(5) jawRight: HOLES 1 at eyes (turn,tilt: lines) -30,0: 1
+(5) mouthLeft: HOLES 16 at eyes (turn,tilt: lines) -45,30: 1; -30,-15: 1; -30,0: 4; -15,-30: 1; -15,-15: 3; -15,0: 4; -15,15: 2
+(5) mouthRight: HOLES 209 at eyes (turn,tilt: lines) -75,-15: 3; -75,0: 9; -75,15: 14; -60,-30: 1; -60,-15: 1; -60,0: 13; -60,15: 39; -45,-15: 13
+(5) mouthRollUpper: HOLES 13 at eyes (turn,tilt: lines) -45,15: 3; -30,0: 1; -30,15: 4; -30,30: 5
+(5) mouthShrugUpper: HOLES 3 at eyes (turn,tilt: lines) -30,-15: 1; -30,0: 1; -30,15: 1
+(5) mouthPressLeft: HOLES 2 at eyes (turn,tilt: lines) -30,-15: 1; -30,0: 1
+(5) mouthLowerDownLeft: HOLES 1 at eyes (turn,tilt: lines) -30,-15: 1
+(5) mouthUpperUpLeft: HOLES 90 at eyes (turn,tilt: lines) -60,15: 12; -45,-30: 12; -45,-15: 16; -45,0: 4; -45,15: 1; -30,-30: 13; -30,-15: 16; -30,0: 13
+(5) cheekPuff: HOLES 33 at eyes (turn,tilt: lines) -45,0: 1; -30,-15: 4; -30,0: 6; -30,15: 7; -30,30: 1; -15,-30: 5; -15,30: 9
+(5) cheekSquintLeft: HOLES 1 at eyes (turn,tilt: lines) -30,-15: 1
+(5) noseSneerLeft: HOLES 549 at eyes (turn,tilt: lines) -75,0: 60; -60,-30: 24; -60,-15: 49; -60,0: 63; -60,15: 51; -45,-30: 16; -45,-15: 7; -45,0: 4
+(5) viseme_PP: HOLES 6 at eyes (turn,tilt: lines) -45,15: 2; -30,0: 3; -30,15: 1
+(5) viseme_FF: HOLES 7 at eyes (turn,tilt: lines) -45,0: 2; -30,-15: 2; -30,0: 2; -30,15: 1
+(5) viseme_CH: HOLES 27 at eyes (turn,tilt: lines) -75,-15: 1; -75,0: 5; -60,-15: 2; -60,0: 4; -60,15: 5; -45,-15: 1; -45,0: 1; -30,0: 3
+(5) viseme_RR: HOLES 5 at eyes (turn,tilt: lines) -75,0: 2; -60,0: 2; -15,15: 1
+(5) viseme_O: HOLES 2 at eyes (turn,tilt: lines) -60,15: 2
+(5) viseme_U: HOLES 7 at eyes (turn,tilt: lines) -75,0: 4; -30,0: 2; -15,15: 1
+(5) holes in all, 70 poses by 55 eyes, lines 0.25 mm apart, front winding sign +1: lines read 142231; HOLES (a front in the base, none in the way) 975 in 18 poses (most: noseSneerLeft 549, mouthRight 209, mouthUpperUpLeft 90, cheekPuff 33, viseme_CH 27); at the eyes turned -75: 98 of 18453 lines; none in the base and a front in the way 0
+exit 0
+way near. Base film 1b847a62. Copies 36 to 40 are rows [12454, 12455, 12456, 12457, 12458]; ring-1 rows 12224 (turn 0.979) and 12177 (turn 0.000). Triangles 40-39, 39-38, 38-37, 37-36, the closing one: [22328, 22329, 22330, 22331, 22332]
+(1) triangles on copies 37, 38, 39 in the way: 22328 (copy 40, copy 39, row 12177 ring 1 turn 0.000); 22329 (copy 39, copy 38, row 12177 ring 1 turn 0.000); 22330 (copy 38, copy 37, row 12177 ring 1 turn 0.000); 22331 (copy 37, copy 36, row 12177 ring 1 turn 0.000)
+(1) triangles the way changes or leaves without area: 22328 (copy 40, copy 39, row 12177 ring 1 turn 0.000); 22329 (copy 39, copy 38, row 12177 ring 1 turn 0.000); 22330 (copy 38, copy 37, row 12177 ring 1 turn 0.000); 22331 (copy 37, copy 36, row 12177 ring 1 turn 0.000); 22332 (copy 40, row 12177 ring 1 turn 0.000, row 12224 ring 1 turn 0.979)
+(2) tick 71, base: of these triangles, facing the far eye: heights in sum 5.654 mm, area 18.875 mm2
+       22328 (copy 40, copy 39, row 12224 ring 1 turn 0.979): edge 9.17, height 0.429 mm, faces the far eye no
+       22329 (copy 39, copy 38, row 12224 ring 1 turn 0.979): edge 9.17, height 0.958 mm, faces the far eye yes
+       22330 (copy 38, copy 37, row 12224 ring 1 turn 0.979): edge 8.07, height 1.218 mm, faces the far eye yes
+       22331 (copy 37, copy 36, row 12224 ring 1 turn 0.979): edge 5.70, height 0.944 mm, faces the far eye yes
+       22332 (copy 36, row 12177 ring 1 turn 0.000, row 12224 ring 1 turn 0.979): edge 5.43, height 2.534 mm, faces the far eye yes
+(2) tick 71, near: of these triangles, facing the far eye: heights in sum 5.556 mm, area 20.269 mm2
+       22328 (copy 40, copy 39, row 12177 ring 1 turn 0.000): edge 7.61, height 0.414 mm, faces the far eye yes
+       22329 (copy 39, copy 38, row 12177 ring 1 turn 0.000): edge 7.61, height 0.957 mm, faces the far eye yes
+       22330 (copy 38, copy 37, row 12177 ring 1 turn 0.000): edge 6.52, height 0.446 mm, faces the far eye no
+       22331 (copy 37, copy 36, row 12177 ring 1 turn 0.000): edge 3.80, height 0.481 mm, faces the far eye yes
+       22332 (copy 40, row 12177 ring 1 turn 0.000, row 12224 ring 1 turn 0.979): edge 7.64, height 3.703 mm, faces the far eye yes
+(2) tick 100, base: of these triangles, facing the far eye: heights in sum 7.152 mm, area 25.041 mm2
+       22328 (copy 40, copy 39, row 12224 ring 1 turn 0.979): edge 8.97, height 0.328 mm, faces the far eye yes
+       22329 (copy 39, copy 38, row 12224 ring 1 turn 0.979): edge 8.97, height 0.960 mm, faces the far eye yes
+       22330 (copy 38, copy 37, row 12224 ring 1 turn 0.979): edge 7.76, height 2.474 mm, faces the far eye yes
+       22331 (copy 37, copy 36, row 12224 ring 1 turn 0.979): edge 5.54, height 1.421 mm, faces the far eye yes
+       22332 (copy 36, row 12177 ring 1 turn 0.000, row 12224 ring 1 turn 0.979): edge 5.82, height 1.969 mm, faces the far eye yes
+(2) tick 100, near: of these triangles, facing the far eye: heights in sum 6.549 mm, area 24.363 mm2
+       22328 (copy 40, copy 39, row 12177 ring 1 turn 0.000): edge 8.63, height 1.061 mm, faces the far eye yes
+       22329 (copy 39, copy 38, row 12177 ring 1 turn 0.000): edge 8.63, height 0.491 mm, faces the far eye no
+       22330 (copy 38, copy 37, row 12177 ring 1 turn 0.000): edge 7.13, height 0.657 mm, faces the far eye no
+       22331 (copy 37, copy 36, row 12177 ring 1 turn 0.000): edge 3.49, height 0.175 mm, faces the far eye yes
+       22332 (copy 40, row 12177 ring 1 turn 0.000, row 12224 ring 1 turn 0.979): edge 7.33, height 5.313 mm, faces the far eye yes
+(3) base, near class by the kept px, ticks 40, 71, 100, 125: 0, 71, 78, 0 px; by triangle at 71: {"22263": 2, "22265": 1, "22268": 14, "22270": 1, "22271": 3, "22272": 10, "22273": 9, "22329": 18, "22330": 12, "22332": 1}; at 100: {"22205": 1, "22265": 2, "22268": 16, "22270": 6, "22272": 7, "22273": 2, "22328": 3, "22329": 24, "22330": 17}
+(3) near, near class by the kept px, ticks 40, 71, 100, 125: 0, 56, 72, 0 px; by triangle at 71: {"22263": 2, "22265": 1, "22268": 14, "22270": 1, "22271": 3, "22272": 10, "22273": 9, "22328": 4, "22331": 1, "22332": 11}; at 100: {"22205": 1, "22265": 2, "22268": 16, "22270": 6, "22272": 7, "22273": 2, "22328": 13, "22332": 25}
+(3) base, near class by the window, the far eye of tick 100: at rest 0 px; tick 71's pose 79; tick 100's pose 93; by triangle at 100: {"22205": 1, "22265": 3, "22266": 3, "22268": 21, "22270": 10, "22272": 7, "22273": 2, "22328": 3, "22329": 24, "22330": 19}
+(3) near, near class by the window, the far eye of tick 100: at rest 0 px; tick 71's pose 64; tick 100's pose 86; by triangle at 100: {"22205": 1, "22265": 3, "22266": 3, "22268": 21, "22270": 10, "22272": 7, "22273": 2, "22328": 13, "22332": 26}
+(4) open edges in 70 poses: sum of edges one triangle alone holds base 15134, way 15134; edges over two triangles hold base 3039, way 3039; poses that differ 0: 
+(5) jawOpen: HOLES 1 at eyes (turn,tilt: lines) -60,15: 1
+(5) viseme_TH: HOLES 13 at eyes (turn,tilt: lines) -75,0: 13
+(5) holes in all, 70 poses by 55 eyes, lines 0.25 mm apart, front winding sign +1: lines read 228305; HOLES (a front in the base, none in the way) 14 in 2 poses (most: viseme_TH 13, jawOpen 1); at the eyes turned -75: 13 of 28921 lines; none in the base and a front in the way 0
+exit 0
+way from39. Base film 1b847a62. Copies 36 to 40 are rows [12454, 12455, 12456, 12457, 12458]; ring-1 rows 12224 (turn 0.979) and 12177 (turn 0.000). Triangles 40-39, 39-38, 38-37, 37-36, the closing one: [22328, 22329, 22330, 22331, 22332]
+(1) triangles on copies 37, 38, 39 in the way: 22328 (copy 40, copy 39, row 12224 ring 1 turn 0.979); 22329 (copy 39, copy 38, row 12177 ring 1 turn 0.000); 22330 (copy 38, copy 37, row 12177 ring 1 turn 0.000); 22331 (copy 37, copy 36, row 12177 ring 1 turn 0.000); 22332 (copy 39, row 12177 ring 1 turn 0.000, row 12224 ring 1 turn 0.979)
+(1) triangles the way changes or leaves without area: 22329 (copy 39, copy 38, row 12177 ring 1 turn 0.000); 22330 (copy 38, copy 37, row 12177 ring 1 turn 0.000); 22331 (copy 37, copy 36, row 12177 ring 1 turn 0.000); 22332 (copy 39, row 12177 ring 1 turn 0.000, row 12224 ring 1 turn 0.979)
+(2) tick 71, base: of these triangles, facing the far eye: heights in sum 5.654 mm, area 18.875 mm2
+       22328 (copy 40, copy 39, row 12224 ring 1 turn 0.979): edge 9.17, height 0.429 mm, faces the far eye no
+       22329 (copy 39, copy 38, row 12224 ring 1 turn 0.979): edge 9.17, height 0.958 mm, faces the far eye yes
+       22330 (copy 38, copy 37, row 12224 ring 1 turn 0.979): edge 8.07, height 1.218 mm, faces the far eye yes
+       22331 (copy 37, copy 36, row 12224 ring 1 turn 0.979): edge 5.70, height 0.944 mm, faces the far eye yes
+       22332 (copy 36, row 12177 ring 1 turn 0.000, row 12224 ring 1 turn 0.979): edge 5.43, height 2.534 mm, faces the far eye yes
+(2) tick 71, from39: of these triangles, facing the far eye: heights in sum 5.294 mm, area 22.235 mm2
+       22328 (copy 40, copy 39, row 12224 ring 1 turn 0.979): edge 9.17, height 0.429 mm, faces the far eye no
+       22329 (copy 39, copy 38, row 12177 ring 1 turn 0.000): edge 7.61, height 0.957 mm, faces the far eye yes
+       22330 (copy 38, copy 37, row 12177 ring 1 turn 0.000): edge 6.52, height 0.446 mm, faces the far eye no
+       22331 (copy 37, copy 36, row 12177 ring 1 turn 0.000): edge 3.80, height 0.481 mm, faces the far eye yes
+       22332 (copy 39, row 12177 ring 1 turn 0.000, row 12224 ring 1 turn 0.979): edge 9.17, height 3.855 mm, faces the far eye yes
+(2) tick 100, base: of these triangles, facing the far eye: heights in sum 7.152 mm, area 25.041 mm2
+       22328 (copy 40, copy 39, row 12224 ring 1 turn 0.979): edge 8.97, height 0.328 mm, faces the far eye yes
+       22329 (copy 39, copy 38, row 12224 ring 1 turn 0.979): edge 8.97, height 0.960 mm, faces the far eye yes
+       22330 (copy 38, copy 37, row 12224 ring 1 turn 0.979): edge 7.76, height 2.474 mm, faces the far eye yes
+       22331 (copy 37, copy 36, row 12224 ring 1 turn 0.979): edge 5.54, height 1.421 mm, faces the far eye yes
+       22332 (copy 36, row 12177 ring 1 turn 0.000, row 12224 ring 1 turn 0.979): edge 5.82, height 1.969 mm, faces the far eye yes
+(2) tick 100, from39: of these triangles, facing the far eye: heights in sum 5.880 mm, area 25.895 mm2
+       22328 (copy 40, copy 39, row 12224 ring 1 turn 0.979): edge 8.97, height 0.328 mm, faces the far eye yes
+       22329 (copy 39, copy 38, row 12177 ring 1 turn 0.000): edge 8.63, height 0.491 mm, faces the far eye no
+       22330 (copy 38, copy 37, row 12177 ring 1 turn 0.000): edge 7.13, height 0.657 mm, faces the far eye no
+       22331 (copy 37, copy 36, row 12177 ring 1 turn 0.000): edge 3.49, height 0.175 mm, faces the far eye yes
+       22332 (copy 39, row 12177 ring 1 turn 0.000, row 12224 ring 1 turn 0.979): edge 8.97, height 5.376 mm, faces the far eye yes
+(3) base, near class by the kept px, ticks 40, 71, 100, 125: 0, 71, 78, 0 px; by triangle at 71: {"22263": 2, "22265": 1, "22268": 14, "22270": 1, "22271": 3, "22272": 10, "22273": 9, "22329": 18, "22330": 12, "22332": 1}; at 100: {"22205": 1, "22265": 2, "22268": 16, "22270": 6, "22272": 7, "22273": 2, "22328": 3, "22329": 24, "22330": 17}
+(3) from39, near class by the kept px, ticks 40, 71, 100, 125: 0, 62, 72, 0 px; by triangle at 71: {"22263": 2, "22265": 1, "22268": 14, "22270": 1, "22271": 3, "22272": 10, "22273": 9, "22331": 1, "22332": 21}; at 100: {"22205": 1, "22265": 2, "22268": 16, "22270": 6, "22272": 7, "22273": 2, "22328": 3, "22332": 35}
+(3) base, near class by the window, the far eye of tick 100: at rest 0 px; tick 71's pose 79; tick 100's pose 93; by triangle at 100: {"22205": 1, "22265": 3, "22266": 3, "22268": 21, "22270": 10, "22272": 7, "22273": 2, "22328": 3, "22329": 24, "22330": 19}
+(3) from39, near class by the window, the far eye of tick 100: at rest 0 px; tick 71's pose 70; tick 100's pose 86; by triangle at 100: {"22205": 1, "22265": 3, "22266": 3, "22268": 21, "22270": 10, "22272": 7, "22273": 2, "22328": 3, "22332": 36}
+(4) open edges in 70 poses: sum of edges one triangle alone holds base 15134, way 15134; edges over two triangles hold base 3039, way 3039; poses that differ 0: 
+(5) jawOpen: HOLES 1 at eyes (turn,tilt: lines) -60,15: 1
+(5) viseme_TH: HOLES 13 at eyes (turn,tilt: lines) -75,0: 13
+(5) holes in all, 70 poses by 55 eyes, lines 0.25 mm apart, front winding sign +1: lines read 217820; HOLES (a front in the base, none in the way) 14 in 2 poses (most: viseme_TH 13, jawOpen 1); at the eyes turned -75: 13 of 27589 lines; none in the base and a front in the way 0
+exit 0
