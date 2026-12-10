@@ -1,0 +1,48 @@
+# px read of the fold's strip (the lead's B5765 (1)): base B (1713e7ab, scratch h19z) beside trial T (local merge 3c971c1d, h19k)
+import json, math
+from PIL import Image, ImageChops, ImageDraw, ImageFont
+B=json.load(open("vince_fold_rough_25820_B.json")); T=json.load(open("vince_fold_rough_25820_T.json"))
+for k in ("since","offs","seed","tier","page","box","tile","at","atPx"): assert B[k]==T[k],k
+assert B["cam"]==T["cam"]
+ib=Image.open("vince_fold_rough_25820_B.png").convert("RGB"); it=Image.open("vince_fold_rough_25820_T.png").convert("RGB")
+tw,th=B["tile"]; assert ib.size==it.size==(tw*16,th), ib.size
+out=[]
+out.append(f"strip {ib.size[0]} x {ib.size[1]} px, 16 tiles {tw} x {th}, cut 1 to 1 at box {B['box']} of the {B['page'][0]} x {B['page'][1]} seat view (camera {B['cam']['place']}, fov {B['cam']['fov']}), seed {B['seed']}, tier {B['tier']}, preset {B['preset']}")
+out.append("tick  off | BASE wrist px (x, y)  step px  step mm | TRIAL wrist px (x, y)  step px  step mm | trial-base px | tile px differing (any channel >0 / >8 / >32)  box of >8 in tile")
+pb=pt=None; rows=[]
+for i,(a,b) in enumerate(zip(B["tiles"],T["tiles"])):
+    assert a["tick"]==b["tick"] and a["action"]==b["action"]
+    def st(p,q,key):
+        return None if p is None else math.dist(p[key],q[key])
+    sb=st(pb,a,"wristLPx"); stt=st(pt,b,"wristLPx"); mb=st(pb,a,"wristL"); mt=st(pt,b,"wristL")
+    d=math.dist(a["wristLPx"],b["wristLPx"])
+    ca=ib.crop((i*tw,0,(i+1)*tw,th)); cb=it.crop((i*tw,0,(i+1)*tw,th))
+    df=ImageChops.difference(ca,cb); r,g,bl=df.split(); mx=ImageChops.lighter(ImageChops.lighter(r,g),bl)
+    h=mx.histogram(); n0=sum(h[1:]); n8=sum(h[9:]); n32=sum(h[33:])
+    bx=mx.point(lambda v:255 if v>8 else 0).getbbox()
+    f=lambda v: "    -" if v is None else f"{v:5.2f}"
+    fm=lambda v: "    -" if v is None else f"{v*1000:5.2f}"
+    out.append(f"{a['tick']} {a['off']:3d} | ({a['wristLPx'][0]:7.2f}, {a['wristLPx'][1]:7.2f})  {f(sb)}  {fm(mb)} | ({b['wristLPx'][0]:7.2f}, {b['wristLPx'][1]:7.2f})  {f(stt)}  {fm(mt)} | {d:5.2f} | {n0:6d} / {n8:6d} / {n32:6d}  {bx}")
+    rows.append((a["tick"],sb,stt,mb,mt,d,n0,n8,n32))
+    pb,pt=a,b
+sbs=[r[1] for r in rows if r[1] is not None]; sts=[r[2] for r in rows if r[2] is not None]
+out.append(f"largest step px: base {max(sbs):.2f} (tick {[r[0] for r in rows if r[1]==max(sbs)][0]}), trial {max(sts):.2f} (tick {[r[0] for r in rows if r[2]==max(sts)][0]}); steps over 0.005 px: base {sum(s>0.005 for s in sbs)}, trial {sum(s>0.005 for s in sts)} of 15")
+out.append(f"largest step mm: base {max(r[3] for r in rows if r[3] is not None)*1000:.2f}, trial {max(r[4] for r in rows if r[4] is not None)*1000:.2f}")
+out.append(f"wrist px apart trial from base: largest {max(r[5] for r in rows):.2f} px (tick {[r[0] for r in rows if r[5]==max(r[5] for r in rows)][0]}); tiles with 0 px differing: {sum(r[6]==0 for r in rows)} of 16; tiles with any px >8 differing: {sum(r[7]>0 for r in rows)}")
+# whole views
+wb=Image.open("vince_fold_rough_25820_B.whole.png").convert("RGB"); wt=Image.open("vince_fold_rough_25820_T.whole.png").convert("RGB")
+out.append(f"whole view pictures {wb.size} / {wt.size}")
+open("read.txt.tmp","w").write("\n".join(out)+"\n")
+# the strip for the lead: base row over trial row, 1 to 1, a band of words over each
+band=44; W=tw*16; H=2*(band+th)
+s=Image.new("RGB",(W,H),(17,17,17)); g=ImageDraw.Draw(s); fo=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",17)
+for j,(im,M,name) in enumerate(((ib,B,"BASE 1713e7ab"),(it,T,"TRIAL 3c971c1d (local merge, fold trial 3)"))):
+    y=j*(band+th); s.paste(im,(0,y+band)); p=None
+    for i,t in enumerate(M["tiles"]):
+        d="" if p is None else f"  step {math.dist(p['wristLPx'],t['wristLPx']):.2f} px"
+        g.text((i*tw+6,y+3),f"{name if i==0 else name.split(' ')[0]}  tick {t['tick']}",font=fo,fill=(238,238,238))
+        g.text((i*tw+6,y+23),f"L wrist ({t['wristLInTile'][0]:.1f}, {t['wristLInTile'][1]:.1f}) in tile{d}",font=fo,fill=(238,238,238))
+        if i: g.line((i*tw,y,i*tw,y+band-1),fill=(70,70,70),width=1)
+        p=t
+s.save("vince_fold_25816_base_over_trial3.png.tmp",format="PNG",optimize=True)
+print(s.size)

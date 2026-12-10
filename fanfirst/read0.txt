@@ -1,0 +1,16 @@
+The table builder's tip b3dfa1e05fb3e735cc9fd253b8cdb3faabab99f7 (agent/blender-table-trial-fanfirst, as fetched 2:33 AM MT Dec 10) read on a local, never pushed merge
+ed9a8ca3a4d3a9f3b09c75003bbbb7b331db75de = 1713e7ab4d53fb29803702c0f482b4a38b4666b4 (the join's unread-2 top) x b3dfa1e0; tree 2802fefc; against 1713e7ab the merge differs in 2 files:
+src/scenes/table/cards.ts (blob 34d17a7c, changed), tests/table.fanfirst.test.ts (blob e2741c13, new). Scratch /tmp/gen/h19t hashed against the tree: DIFFER 44 (audio 5, pipeline 39), NEW 4.
+STAGE 0, each file alone in one lane (a PIL read of two strips and an rm of own scratch ran beside fansteps' first 80 s):
+stage 0 START Thu Dec 10 02:40:45 MST 2026
+table.fansteps exit 0 303 s (stage 0 alone, ended 02:45:48)  Tests 6 passed (6)
+table.loosesteps exit 0 220 s (stage 0 alone, ended 02:49:28)  Tests 1 passed (1)
+table.fanfirst exit 0 2 s (stage 0 alone, ended 02:49:30)  Tests 3 passed (3)
+tsc exit 0 5 s
+men.foldcard exit 1 1 s (stage 0 alone, ended 02:49:36) 
+men.followhand exit 0 7 s (stage 0 alone, ended 02:49:43)  Tests 5 passed (5)
+men.reachjoins exit 0 28 s (stage 0 alone, ended 02:50:11)  Tests 2 passed (2)
+men.pacestep exit 1 13 s (stage 0 alone, ended 02:50:24)  Tests 2 failed | 12 passed | 7 expected fail (21)
+men.foldcard: no such file on 1713e7ab (it is the fold trial's); exit 1 = 'No test files found', not a row.
+men.pacestep (blob 0d203861): the 2 failed are the rows RED BY NAME (B3598 (2)): '79 of 549' against 64, '78 of 550' against 63; the same counts as alone on 1713e7ab (1:5x AM).
+loosesteps (blob 88d0288c) printed: steps over 60 mm of a thing that went with a man's hold: none; a man's glass in his hand: steps over 60 mm 0.
