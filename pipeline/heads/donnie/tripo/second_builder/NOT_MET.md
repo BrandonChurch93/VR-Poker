@@ -2177,3 +2177,36 @@ whole frame's px where ours stands nearer by over 3 mm: 872 from 863 at 26.3, 3,
 STATED: b4 is RED on its own bar 6 by value (1 px at 26.3; 5 and 3 px at 13.3 where our surface now stands before his by over
 3 mm from the seat, though 0 cells from the front). It stays on scratch, unnamed, laid nowhere, not mended; no cell goes to
 the clerk (B5770 (4)). No bar is moved.
+
+### b4, bar 6's px over 8 (3:20 AM MT, Dec 10)
+
+MEASURED (job 1033; tree fs1 c72fe573a, 0 files differing; b4 fitted by the second mouth's tool, sha256 begins 04e4655c; the
+standing fitted film's stills are job 1027's, the same file c2ba657f; proof `trial_b4_px_over_8_at_rest_from_the_seat.json`, 0
+files differing): px over 8 between the standing film and b4 at rest from the seat:
+
+| still | inside the brows' box | outside it |
+|---|---|---|
+| gl 26.3 | 358 | 7 (the collar at his left, box 884,720 to 953,731; greatest 10) |
+| ss 26.3 | 369 | 7 (the same box) |
+| gl 13.3 | 2,031 | 2 |
+| ss 13.3 | 2,027 | 1 |
+| gl 26.3, no light casting a shadow | 358 | 0 |
+
+By bar 6's last line (outside the box with no shadows 0): met. b4 stays RED on bar 6's line of the seat px where ours stands
+nearer by over 3 mm (1 px at 26.3; 5 and 3 px at 13.3; 0 standing). UNKNOWN whether a reader sees the 358 px at 1x: no cell goes
+to the clerk from a build red on its own bars (B5770 (4)). b4 ends here: on scratch, unnamed, laid nowhere, not mended.
+
+### The next item of my list, read before any words (3:20 AM MT, Dec 10; a read, no build)
+
+MEASURED (job 1034; `his_front_before_a_heads_front_by_cells_in_a_box.py`, 1e4f84044; proof
+`his_front_before_a_heads_front_by_cells_in_a_box_film_hairline.json`, 0 files differing): the film's hairline from the front
+(box x -100 to 100, y 70 to 130, his front at z -60 or more): 46,648 cells; his front before ours by over 1 mm in 671, by over
+3 mm in 328 cells in 90 places; ours before his by over 1 mm in 523, by over 3 mm in 32. The largest place: 134 cells (33.5 mm2
+by my sum), box x -41.0 to -9.5, y 70.0 to 92.0, mean 5.40, greatest 7.82 mm; our front there is the draw head's; 43 hair points
+and 8 head points lie in that box.
+MEASURED before (2:15 AM read): his hairline points against the film's triangles: 0 of 92,324 over 3 mm, greatest 2.59 mm.
+STATED: so the film's lock at his right is his surface within 2.59 mm of ours but with its edge at another place across the
+view: an edge set off sideways by under 2.6 mm (under 4.4 px at 26.3 by my division), not a lock that is missing.
+My list by the seat's px where his file stands nearer by over 3 mm at 26.3 (MEASURED, the 2:28 AM read): rough hairline 1,187;
+rough brows 986 and 603; rough ears 878; film brows 322 and 187 (NOT MET by name; b3 and b4 red); film hairline 316; film ears 70.
+STATED: the next worst item is the ROUGH's hairline. UNKNOWN from which seats and at how many px the rough is drawn in the film.

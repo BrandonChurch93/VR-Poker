@@ -1,0 +1,119 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/his_front_before_a_heads_front_by_cells_in_a_box.py",
+ "says": "B5770 (3): the film's hairline from the front, the standing raw film ecafd11e; a read, no build",
+ "checkout": {
+  "commit": "1e4f8404490e0808813c426da952e5e5a7c31445",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "rule": "gap of a cell = his frontmost z minus the head file's frontmost z (mm); a cell is 0.5 mm by 0.5 mm",
+ "overMm": 3.0,
+ "heads": [
+  {
+   "name": "standing",
+   "file": {
+    "path": "/dev/shm/t/w7.film.glb",
+    "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+   },
+   "parts": {
+    "hairline": {
+     "box": [
+      -100.0,
+      70.0,
+      100.0,
+      130.0
+     ],
+     "zMin": -60.0,
+     "cellsBothCover": 46648,
+     "cellsHisAlone": 0,
+     "cellsOursAlone": 0,
+     "gapOver1mm": 671,
+     "gapOverTheOver": 328,
+     "gapUnderMinus1mm": 523,
+     "gapUnderMinusTheOver": 32,
+     "placesOver": 90,
+     "largest": [
+      {
+       "cells": 134,
+       "areaMm2": 33.5,
+       "boxMm": [
+        -41.0,
+        70.0,
+        -9.5,
+        92.0
+       ],
+       "meanGapMm": 5.4,
+       "greatestGapMm": 7.82,
+       "hisMeanFrontZMm": 12.6,
+       "oursMeanFrontZMm": 7.2,
+       "headFilesSeenPointsInTheBoxByDraw": {
+        "eyeball_L": 0,
+        "eyeball_R": 0,
+        "gums": 0,
+        "hair": 43,
+        "head": 8,
+        "teeth_lower": 0,
+        "teeth_upper": 0
+       },
+       "theDrawThatMakesOurFrontInMostCells": "head",
+       "cellsOfThatDraw": 134
+      },
+      {
+       "cells": 15,
+       "areaMm2": 3.75,
+       "boxMm": [
+        6.0,
+        88.5,
+        9.0,
+        91.0
+       ],
+       "meanGapMm": 4.34,
+       "greatestGapMm": 5.68,
+       "hisMeanFrontZMm": 7.6,
+       "oursMeanFrontZMm": 3.3,
+       "headFilesSeenPointsInTheBoxByDraw": {
+        "eyeball_L": 0,
+        "eyeball_R": 0,
+        "gums": 0,
+        "hair": 0,
+        "head": 0,
+        "teeth_lower": 0,
+        "teeth_upper": 0
+       },
+       "theDrawThatMakesOurFrontInMostCells": "head",
+       "cellsOfThatDraw": 15
+      },
+      {
+       "cells": 13,
+       "areaMm2": 3.25,
+       "boxMm": [
+        75.5,
+        71.0,
+        80.0,
+        73.0
+       ],
+       "meanGapMm": 5.7,
+       "greatestGapMm": 10.24,
+       "hisMeanFrontZMm": -27.0,
+       "oursMeanFrontZMm": -32.7,
+       "headFilesSeenPointsInTheBoxByDraw": {
+        "eyeball_L": 0,
+        "eyeball_R": 0,
+        "gums": 0,
+        "hair": 1,
+        "head": 0,
+        "teeth_lower": 0,
+        "teeth_upper": 0
+       },
+       "theDrawThatMakesOurFrontInMostCells": "head",
+       "cellsOfThatDraw": 13
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

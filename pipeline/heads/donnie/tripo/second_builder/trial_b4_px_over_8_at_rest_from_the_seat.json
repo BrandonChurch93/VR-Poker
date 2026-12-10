@@ -1,0 +1,276 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/stills_px_differing_outside_a_box.py",
+ "toolSha256": "6f802ccb27f8c2f8121680cb8e67dd102fdf8445f0f5e9246faa2fc0731abba9",
+ "how": "THE BAR (B4605 (4), the lead's, written here before any still of the trial is read): outside the corner's box --bar (0) px\ndiffering by more than --over (8) at rest, at the page's closed smile and at the laugh, on both tiers.\nA px's difference: the greatest of the differences of its red, green and blue (0 to 255). The box is x0,y0 to x1,y1, both\nedges inside. PER PAIR: both stills' sha256 and, where a .record.json lies beside a still, the head file's sha256 and the face's\nname from it; the px differing by more than --over outside the box and inside it; the greatest difference outside; the px\noutside differing by more than 16 and 32; the box that holds the differing px outside; and the 6 cells of 40 px by 40 px\noutside the box that hold the most of them. numpy and PIL.",
+ "says": "B5770 (3), bar 6 of b4 (B3311): px over 8 between the standing film and b4 at rest from the seat, inside the brows' box (26.3: 680,330 to 925,385; 13.3: 562,210 to 1046,320) and outside it; both over the second mouth's pair fs1; the last pair with every light held at casting no shadow",
+ "pairs": [
+  {
+   "pair": "gl26",
+   "a": {
+    "file": "w7.rest.png",
+    "sha256": "b771bb24607fff3f2a33ddb72ef3600c40ae3db15645a8d3dc0e666560823589",
+    "head": "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f",
+    "face": "rest, the look held on the place given",
+    "tier": "film",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "b": {
+    "file": "b4.rest.png",
+    "sha256": "246b92ba3fd471dce544b712f25dff44d81013135eff0bab661b727124d871eb",
+    "head": "04e4655cbc4c7a12e2cdce7bb857ef695696ae3609b42d737fc363d75669c2f5",
+    "face": "rest, the look held on the place given",
+    "tier": "film",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    680,
+    330,
+    925,
+    385
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 7,
+   "pxDifferingInsideTheBox": 358,
+   "greatestDifferenceOutside": 10,
+   "greatestDifferenceInside": 62,
+   "outsideOver16": 0,
+   "outsideOver32": 0,
+   "boxOfThePxDifferingOutside": [
+    884,
+    720,
+    953,
+    731
+   ],
+   "cellsOf40pxWithTheMost": [
+    {
+     "x": 880,
+     "y": 720,
+     "px": 5
+    },
+    {
+     "x": 920,
+     "y": 720,
+     "px": 2
+    }
+   ],
+   "bar": 0,
+   "withinTheBar": false
+  },
+  {
+   "pair": "gl13",
+   "a": {
+    "file": "w7.rest.13.png",
+    "sha256": "6aed4a6a76843d327f7c80bc50b9d007f4c1f076282bb8d46c2afe44d92ad91e",
+    "head": "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f",
+    "face": "rest, the look held on the place given",
+    "tier": "film",
+    "drawer": "gl",
+    "fovDeg": 13.3
+   },
+   "b": {
+    "file": "b4.rest.13.png",
+    "sha256": "e0ad9844f2c0900f3a4c69c7a68a51cb215e6861ccd6621859780d0028fb33bc",
+    "head": "04e4655cbc4c7a12e2cdce7bb857ef695696ae3609b42d737fc363d75669c2f5",
+    "face": "rest, the look held on the place given",
+    "tier": "film",
+    "drawer": "gl",
+    "fovDeg": 13.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    562,
+    210,
+    1046,
+    320
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 2,
+   "pxDifferingInsideTheBox": 2031,
+   "greatestDifferenceOutside": 11,
+   "greatestDifferenceInside": 109,
+   "outsideOver16": 0,
+   "outsideOver32": 0,
+   "boxOfThePxDifferingOutside": [
+    864,
+    493,
+    864,
+    494
+   ],
+   "cellsOf40pxWithTheMost": [
+    {
+     "x": 840,
+     "y": 480,
+     "px": 2
+    }
+   ],
+   "bar": 0,
+   "withinTheBar": false
+  },
+  {
+   "pair": "ss26",
+   "a": {
+    "file": "w7.rest.ss.png",
+    "sha256": "18bf3a5a4cfad21ece57b05d9a5b65aa2ec3a6ffb28a1f47bd707080976d9beb",
+    "head": "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f",
+    "face": "rest, the look held on the place given",
+    "tier": "film",
+    "drawer": "ss",
+    "fovDeg": 26.3
+   },
+   "b": {
+    "file": "b4.rest.ss.png",
+    "sha256": "893f3e7e33037c47bc3c37e8176b537d7a36c522217f22b875588c15103b2c4e",
+    "head": "04e4655cbc4c7a12e2cdce7bb857ef695696ae3609b42d737fc363d75669c2f5",
+    "face": "rest, the look held on the place given",
+    "tier": "film",
+    "drawer": "ss",
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    680,
+    330,
+    925,
+    385
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 7,
+   "pxDifferingInsideTheBox": 369,
+   "greatestDifferenceOutside": 10,
+   "greatestDifferenceInside": 63,
+   "outsideOver16": 0,
+   "outsideOver32": 0,
+   "boxOfThePxDifferingOutside": [
+    884,
+    720,
+    953,
+    731
+   ],
+   "cellsOf40pxWithTheMost": [
+    {
+     "x": 880,
+     "y": 720,
+     "px": 5
+    },
+    {
+     "x": 920,
+     "y": 720,
+     "px": 2
+    }
+   ],
+   "bar": 0,
+   "withinTheBar": false
+  },
+  {
+   "pair": "ss13",
+   "a": {
+    "file": "w7.rest.13.ss.png",
+    "sha256": "169e5d51d6ce5b794ee75e8b757629d21ae24ce3ac7a91ae6650cf0027b54b53",
+    "head": "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f",
+    "face": "rest, the look held on the place given",
+    "tier": "film",
+    "drawer": "ss",
+    "fovDeg": 13.3
+   },
+   "b": {
+    "file": "b4.rest.13.ss.png",
+    "sha256": "619800a45f98e338deb98749520f6c8993af1c61f0eb5c63a5fca1889b6b72c6",
+    "head": "04e4655cbc4c7a12e2cdce7bb857ef695696ae3609b42d737fc363d75669c2f5",
+    "face": "rest, the look held on the place given",
+    "tier": "film",
+    "drawer": "ss",
+    "fovDeg": 13.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    562,
+    210,
+    1046,
+    320
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 1,
+   "pxDifferingInsideTheBox": 2027,
+   "greatestDifferenceOutside": 11,
+   "greatestDifferenceInside": 109,
+   "outsideOver16": 0,
+   "outsideOver32": 0,
+   "boxOfThePxDifferingOutside": [
+    864,
+    493,
+    864,
+    493
+   ],
+   "cellsOf40pxWithTheMost": [
+    {
+     "x": 840,
+     "y": 480,
+     "px": 1
+    }
+   ],
+   "bar": 0,
+   "withinTheBar": false
+  },
+  {
+   "pair": "gl26noshadow",
+   "a": {
+    "file": "w7.rest.noshadow.png",
+    "sha256": "9c20328b86c603968c250b30c4799bd937942873d9d88f93ec6f6bfff29b2754",
+    "head": "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f",
+    "face": "rest, the look held on the place given",
+    "tier": "film",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "b": {
+    "file": "b4.rest.noshadow.png",
+    "sha256": "d72a760dbfd19ff67215b2bd758bdda744a9a016b1a578ec91ef706729c3d48c",
+    "head": "04e4655cbc4c7a12e2cdce7bb857ef695696ae3609b42d737fc363d75669c2f5",
+    "face": "rest, the look held on the place given",
+    "tier": "film",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    680,
+    330,
+    925,
+    385
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 0,
+   "pxDifferingInsideTheBox": 358,
+   "greatestDifferenceOutside": 0,
+   "greatestDifferenceInside": 62,
+   "outsideOver16": 0,
+   "outsideOver32": 0,
+   "boxOfThePxDifferingOutside": null,
+   "cellsOf40pxWithTheMost": [],
+   "bar": 0,
+   "withinTheBar": true
+  }
+ ],
+ "checkout": {
+  "commit": "1e4f8404490e0808813c426da952e5e5a7c31445",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
