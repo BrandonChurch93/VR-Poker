@@ -1,0 +1,22 @@
+start tipc tree bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 stray 0 memory 7135 disk 3193 10:08:49 AM
+  men.pacestep: passed 19, failed 2, skipped 0, of 21; file errors 0; exit 1; 13 s
+      RED the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) Vince, cutting sip.1: the read i :: AssertionError: expected '79 of 549' to be '64 of 549' // Object.is equality
+      RED the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) Vince, cutting sip.2: the read i :: AssertionError: expected '78 of 550' to be '63 of 550' // Object.is equality
+  scene.sal.lip-rim: passed 5, failed 1, skipped 0, of 6; file errors 0; exit 1; 1 s
+      RED B1705 (3)(a): Sal lower lip jawOpen continuity (no square step; F1 laughing lip curve bar <= 3.0 mm per edge) film: no two edge-joined lower-lip verti :: AssertionError: expected 3.19 to be less than or equal to 3
+  scene.sal.rough-lid-dots-and-crease: passed 1, failed 2, skipped 0, of 3; file errors 0; exit 1; 2 s
+      RED B2474 (3)(a)-(c): Sal rough outer upper-lid dots, lid-meet crease, and seat-distance openings B2474 (3)(a): rough outer upper-lid albedo has 0 dark do :: AssertionError: rough R outer upper lid dark dot px (dip > 6 lum): expected 1 to be +0 // Object.is equality
+      RED B2474 (3)(a)-(c): Sal rough outer upper-lid dots, lid-meet crease, and seat-distance openings B2474 (3)(b): rough upper-lid meeting rim carries a dark :: AssertionError: rough R rim p10 lum: expected 129.6586 to be less than or equal to 98
+  faces.head.vince: passed 36, failed 11, skipped 0, of 47; file errors 0; exit 1; 48 s
+      RED Vince's film head, as shipped (public/assets/men/vince-head.film.glb) the toothpick beside F2's in each of its four cells: its thickness and its lengt :: AssertionError: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }
+      RED Vince's film head, as shipped (public/assets/men/vince-head.film.glb) in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0. :: AssertionError: expected -0.0019411381716997356 to be greater than or equal to -0.0003
+      RED Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passe :: AssertionError: expected { …(11) } to deeply equal { …(11) }
+      RED Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at every tenth of the laugh's rise the toothpick's inner end is hidden from the  :: AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+      RED Vince's film head, as shipped (public/assets/men/vince-head.film.glb) in his closed faces the toothpick comes out between the lips: both lips' showing :: AssertionError: expected { rest: { upper: true, …(2) }, …(3) } to deeply equal { rest: { upper: true, …(2) }, …(3) }
+      RED Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at rest none of the mouth's light parts shows between the lips: 0 cells of a too :: AssertionError: expected { …(4) } to deeply equal { …(4) }
+      RED Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) the toothpick beside F2's in each of its four cells: its thickness and its len :: AssertionError: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }
+      RED Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within  :: AssertionError: expected -0.002463274823649165 to be greater than or equal to -0.0003
+      RED Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line pas :: AssertionError: expected { …(11) } to deeply equal { …(11) }
+      RED Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at every tenth of the laugh's rise the toothpick's inner end is hidden from th :: AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+      RED Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) in his closed faces the toothpick comes out between the lips: both lips' showi :: AssertionError: expected { rest: { upper: true, …(2) }, …(3) } to deeply equal { rest: { upper: true, …(2) }, …(3) }
+end stray 0 memory 7139 disk 3193 10:09:53 AM
