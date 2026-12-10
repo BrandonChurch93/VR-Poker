@@ -1,0 +1,22 @@
+mn1b: THE FORECAST, in words before the build (B5745, the lead, 1:33 AM MT Dec 10). Words and reading tools only: nothing is built by this commit.
+
+THE WORD: (A). ONE more film build with fault (a) of mail 228 taken out (the knob of 8b373128, mn1b.tool.patch: no point beyond the reach moves), the
+same line (2.05 mm head file at the two front teeth's meeting side, 0 at 2.0 mm), 16 points (the 14 of mail 227 with 451 and 52), greatest rise 1.30 mm
+head file (0.74 piece). The rough file byte-same as today stays a bar. The spent build dd261660 is closed: not drawn, not carried, not named.
+THE BARS: (i) to (viii) of mn1.bars.txt (9b6bd17a), not a word changed. The lead's word on the two wordings: they stand as pushed.
+THE ROW OF THE BUILD ITSELF: mn1b_reach.py (mn1_reach.py with the lead's 16 points and 1.30 mm in place of mail 227's 14 and 1.14): seen red on the
+spent build (the knob of 02f41fc6): 18 points, 474 and 72 beyond the reach (mn1b_reach.02f41fc6.out).
+EVERY COLUMN BY NUMBER: mn1_cols.py prints each column's lip, low and show on today's still and the trial's (mn1_cols.base.out: today's alone).
+  Today, laugh close: low y 115 on x 179 to 189 and 195 to 203, the notch x 190 to 194 (114, 114, 113, 114, 114), lip y 95 throughout.
+  Today, spoken close: x 190 to 194 show 8, 8, 6, 8, 8 px.
+
+FORECAST (reckoned from the file: today's notch is 0.75 mm head file at the side and reads 2 px; mn1b's is 2.05 mm):
+ (i)   depth 4 or 5 px (5 would miss), width 7 to 9 columns.
+ (ii)  18 or 19 px on x 193 to 195 (19 would miss); 16 to 18 px at the notch's own column.
+ (iii) holds: the teeth's middles stand 5 px and more from the notch's middle; at most 1 px at k -0.04.
+ (iv)  holds: no px outside the notch's box moves by more than 8.
+ (v)   holds: no step of 3 px between neighbours on a flank that climbs 4 to 5 px over 4 columns is not sure; a step of 3 px would miss.
+ (vi)  x 192 falls from 6 px to 3 or 4; 2 would miss.
+ (vii) holds: the rough tier is not named by the knob.
+ (viii) UNKNOWN before the run.
+On any missed bar: the numbers by mail, no sheet, and stop.
