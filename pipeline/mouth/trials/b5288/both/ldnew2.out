@@ -1,0 +1,6 @@
+the left corner (cell x under 320): NEW px 115, cell x 177..319, y 178..276; before they read middle (178, 125, 108), R over 180 on 18, R over G over 1.9 on 0; after, middle (190, 92, 67); px whose R rose 111, whose G fell 115; on skin 115
+   px by the rule before AND after: 45, cell x 60..217, y 48..208; middle (210, 89, 65) -> (193, 73, 55); that moved by more than one level 44
+the right corner (cell x 440 and over): NEW px 74, cell x 492..524, y 160..208; before they read middle (191, 128, 109), R over 180 on 71, R over G over 1.9 on 1; after, middle (203, 96, 70); px whose R rose 55, whose G fell 74; on skin 69
+the line under the middle lower teeth: NEW px 18, cell x 337..376, y 275..276; before they read middle (174, 105, 88), R over 180 on 2, R over G over 1.9 on 0; after, middle (193, 91, 68); px whose R rose 18, whose G fell 18; on skin 18
+   px by the rule before AND after: 4, cell x 355..366, y 274..275; middle (189, 95, 75) -> (181, 74, 55); that moved by more than one level 4
+elsewhere: NEW px 14, cell x 320..416, y 271..277; before they read middle (171, 110, 94), R over 180 on 4, R over G over 1.9 on 0; after, middle (190, 93, 71); px whose R rose 14, whose G fell 14; on skin 14

@@ -1,0 +1,32 @@
+THE FILES. carried: 24524 rows; made on his trial: 24524 rows; bytes 8458108 / 8458108
+   rest places differ by at most 0.000000 mm; triangles the same True; parts the same True; normals differ by at most 0.000000; uv by at most 0.000000
+   shapes' names the same True (68); the greatest difference of any shape's step 0.000000 mm
+   rows whose stored colour differs: 346, by part: part 0: 346; new over old, middle 0.20
+      stored (13, 4, 4) -> (3, 1, 1) on 117 rows
+      stored (157, 52, 44) -> (31, 10, 9) on 86 rows
+      stored (255, 255, 255) -> (51, 51, 51) on 143 rows
+THE STILLS. the whole still: 2722 px differ at all, 2583 by more than one level, greatest 123; outside the close cell 0 by more than one level
+   ALL the cell: BEFORE 461 px, AFTER 270 px; of the before's px still by the rule 49, gone 412; new px by the rule 221; on the before's px: R middle 201 -> 100, R over G middle 2.35 -> 3.23, colour middle (201, 89, 66) -> (100, 32, 23); the after's px lie cell x 60..524, y 48..277, on skin 265
+   the left corner (cell x under 320): BEFORE 363 px, AFTER 160 px; of the before's px still by the rule 45, gone 318; new px by the rule 115; on the before's px: R middle 200 -> 100, R over G middle 2.39 -> 3.23, colour middle (200, 87, 65) -> (100, 32, 23); the after's px lie cell x 60..319, y 48..276, on skin 160
+   the right corner (cell x 440 and over): BEFORE 5 px, AFTER 74 px; of the before's px still by the rule 0, gone 5; new px by the rule 74; on the before's px: R middle 187 -> 159, R over G middle 2.03 -> 2.12, colour middle (187, 92, 68) -> (159, 75, 54); the after's px lie cell x 492..524, y 160..208, on skin 69
+   the line under the middle lower teeth (cell x 336..399, y 268..278): BEFORE 93 px, AFTER 22 px; of the before's px still by the rule 4, gone 89; new px by the rule 18; on the before's px: R middle 202 -> 105, R over G middle 2.24 -> 3.41, colour middle (202, 92, 70) -> (105, 32, 22); the after's px lie cell x 337..376, y 274..276, on skin 22
+   elsewhere: BEFORE 0 px, AFTER 14 px; of the before's px still by the rule 0, gone 0; new px by the rule 14; the after's px lie cell x 320..416, y 271..277, on skin 14
+   the readers' left place alone (cell x 180..235, y 172..228): BEFORE 362 px, AFTER 93 px; of the before's px still by the rule 44, gone 318; new px by the rule 49; on the before's px: R middle 200 -> 100, R over G middle 2.39 -> 3.23, colour middle (200, 87, 65) -> (100, 32, 23); the after's px lie cell x 181..223, y 176..228, on skin 93
+   the readers' right place alone (cell x 500..525, y 162..192): BEFORE 5 px, AFTER 28 px; of the before's px still by the rule 0, gone 5; new px by the rule 28; on the before's px: R middle 187 -> 159, R over G middle 2.03 -> 2.12, colour middle (187, 92, 68) -> (159, 75, 54); the after's px lie cell x 504..521, y 162..192, on skin 28
+   why a before's px left the rule: R at 180 or under 412, R over G at 1.9 or under 0 (a px may be in both)
+   px of the cell that move by more than one level, by part: nothing of the head 0 of 122809, skin 2367 of 183551, upper teeth 0 of 6627, lower teeth 90 of 1409, tongue 15 of 2642, gums 0 of 2, lining 111 of 6960; greatest 123
+picture (1370, 1270)
+
+== THE RUN (measure2.sh: one refit, one carry, one close draw; all in /dev/shm) ==
+tool blob 0ed946dbd1f8321f93657c066aa29e439105365f; input film blob 8f4a8fd105338b683704fbec2a54604b9a75651c
+5:21:03 PM before the refit (VT90R's recipe over the trial film file): root 409 MB, /dev/shm 3010 MB, load 0.38, memory 5819 MB
+film sha256 35a685180d71f1b9b4f25f36a12e767979dc3ea57e9410a35766014d43d69888 blob d48e1029 8458088 B
+refit: 212 s; {"man": "vince", "tier": "film", "in": "vince-head.film.glb", "inSha256": "6f6aececfcfeeb3db79807fcb8a8f368d029a67bdc7c752577ea4d0d83891064", "inFromCommit": "dccf8e671f639c46e121170e06795a0a75ad454f" 
+{"rows": 24524, "pieceRows": 2369, "pieceRowsChanged": {"POSITION": 36, "NORMAL": 6, "shapes": {"eyeSquintLeft": 5, "eyeSquintRight": 5, "jawForward": 110, "jawLeft": 116, "jawRight": 117, "jawOpen": 1420, "mouthClose": 110, "mouthFunnel": 114, "mouthPucker": 116, "mouthLeft": 120, "mouthRight": 118
+carried: sha256 a53f935bc686b0e8d89c01e2ed3b29fff8378bf392366d5a4177eab91692f4b9 8458108 B
+5:24:35 PM before the close draw: root 410 MB, /dev/shm 2994 MB, load 1.12, memory 5805 MB
+ldm2 before: root 410 MB, /dev/shm 2994 MB, load 1.12, mem 5803 MB, 5:24:35 PM; head a53f935bc686; words: 
+guard ok load 1.12 mem 5803 00:24:35
+ldm2: 67 s; /dev/shm/mi/probe/ldm2/vince_film_cam_laugh.png 
+141 log.txt;1002906 vince_film_cam_laugh.png;
+5:25:42 PM after: root 410 MB, /dev/shm 2993 MB

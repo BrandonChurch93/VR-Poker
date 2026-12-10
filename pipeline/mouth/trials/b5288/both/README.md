@@ -55,3 +55,35 @@ NUMBERS are not the placed files' (film: 13 of 172 at the same rest place; rough
   itself. Which commit first held the two placed blobs is not read (the scratch clone is shallow; nothing is fetched).
 Why the row counts differ, STATED from the fit's log: the fit takes the placed mouth's inside out (film 11,663 triangles) and lays its own, and
 writes the rows in its own order.
+
+## B5508 (1): the ONE measure on the SECOND line dark pair (ldmeasure2.py, ldmeasure2.out, ldnew2.py, ldnew2.out, measure2.sh), 5:21 to 5:26 PM MT, Dec 9
+
+Vince's head's builder's second trial film file (blob 8f4a8fd1 at dccf8e67, pipeline/heads/vince/tripo/scratch/line_dark_pair2/), read from a bare
+scratch repo in /dev/shm; nothing was fetched into the repo on root. One refit of VT90R's recipe over it (212 s; refit film sha256 35a68518), one
+scratch carry of the carried file's piece (made file sha256 a53f935b, 8,458,108 B), one close draw of the laugh's peak (67 s). Nothing named, nothing
+placed, no file of his or of the page changed. All MEASURED.
+
+- The files: the made file differs from the carried one e681627e in stored colour alone, on 346 rows, all skin (the first pair: 330): rest places,
+  triangles, parts, normals, uv and all 68 shapes' steps the same to 0.000000.
+- Bright orange-red px by rq3's rule (R over 180 and R over G over 1.9) in the close cell:
+
+| place | before (the carried file) | the first pair (ldmeasure.out) | the second pair |
+| --- | --- | --- | --- |
+| all the cell | 461 | 325 | 270 |
+| the left corner | 363 | 215 | 160 |
+| the right corner | 5 | 74 | 74 |
+| the line under the middle lower teeth | 93 | 22 | 22 |
+| elsewhere | 0 | 14 | 14 |
+| the readers' left place alone | 362 | 192 | 93 |
+| the readers' right place alone | 5 | 28 | 28 |
+
+- Of the before's 461 px, 49 are still by the rule and 412 are gone (all by R at 180 or under); 221 px are NEW by the rule (the first pair: 137):
+  115 in the left corner, 74 in the right, 18 on the line, 14 elsewhere. By the part mask 216 of the 221 lie on skin and 5 on the lining.
+- What the new px were before (ldnew2.out): skin tones that did not meet the rule, the left corner's middle (178, 125, 108) and after (190, 92, 67):
+  R rose on 111 of the 115 and G fell on all 115. The right corner's 74: (191, 128, 109) to (203, 96, 70), R rose on 55. So beside the darkened rows
+  the skin's px read redder and, in R, brighter than before. Why R rises where stored colours only fall is UNKNOWN to me (it is the skin's material
+  or the head's rows; not probed).
+- Seen on the picture (stills/mouth1/b5508_linedark2.png; the left corner ENLARGED 4x, nearest): the upper part of the orange band reads dark red
+  where it read orange; a bright orange patch stands at the band's lower end by the lower lip, and thin bright lines beside the darkened part.
+- The first pair's still is not in hand (the scratch was emptied after it), so the second pair is set beside the first by the printed counts and not
+  px by px. No bar was set; the readers decide (B1489).
