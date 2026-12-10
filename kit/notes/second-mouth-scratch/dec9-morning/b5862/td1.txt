@@ -1,0 +1,41 @@
+TRIAL td1 (B5862 (3)): Donnie's two teeth draws as ONE draw. Scratch, Donnie alone, named to no one, offered to no one.
+Words and bars pushed before the run. Clock read 6:45:04 AM MT, Dec 10, 2026, by the second mouth.
+
+THE ONE THING CHANGED. A scratch copy of pipeline/mouth/teeth_nodes.py gets one knob, --one NAME (off: the tool writes
+what it writes now). On: the upper and the lower row leave the draw `head` as now and are laid as ONE draw named NAME
+(teeth), the upper row's points first and then the lower's, each in its own order; one material (donnie_clay_teeth);
+every shape that moves either row, in the head's own order, on every point (rows of 0 where a shape does not move a
+point); the point mark _PART kept on the draw (1 upper, 2 lower); extras.castShadow false as now. Nothing else of the
+head file changes. No file of src and no test row changes. The two head files are made again by the bytes row's own
+recipe (git show <readAt>:public/assets/men/donnie-head.<tier>.glb, fit_mouth.py, then teeth_nodes.py), once with the
+knob off (must give the pair as it stands, by sha256) and once with it on.
+
+BASE, by the lead's rule, decided before any still of the trial and said in the mail: the joined tip bfa3d3fa's own
+pair (film db9ba1f1, rough 6d6ee6fb) IF the tip's tools make that pair again by sha256 from the tip's record AND a
+still of the tip draws in my still tool with 0 page errors; ELSE my tree bcbbbe7c (film 1b847a62, rough 695d329a).
+
+FRAMES, 12 for a pair: tiers rough and film; 1600 x 900; the seat's eye (place 0,1.25,0.898, aim 0.827,1.26,0, his
+look on the seat's eye); close = 26.3 degrees, from the seat = 70 degrees; shapes: at rest (every shape of the mouth
+0), the laugh's peak (/tmp/hd/shapes.json, the sheets' peak), the widest speech shape (viseme_aa 1, jawOpen 0.749,
+as tests/scene.donnie.mouth-speech.test.ts names it). Drawer: ANGLE on Mesa llvmpipe, one still at a time.
+The pair as it stands is drawn in the same run by the same tool; a frame of it drawn twice must differ by 0 px from
+itself (2 frames drawn twice, 1 a tier), else the bar cannot tell and I say so.
+
+BARS.
+ (a) px that differ at all (any of R, G, B) between the one-draw pair and the pair as it stands, in each of the 12
+     frames: 0. Any other count is named with its place (frame, box of the px, how many on his teeth) and the trial
+     closes red by name.
+ (b) draws of his head file in a pass, by the renderer's own count: the renderer calls each object's onBeforeRender
+     once for each draw it makes of it in a pass (render call); a scratch copy of the still tool counts those calls
+     on the objects under donnie_head_mount, pass by pass, during the still. Bar: the objects of his head file drawn
+     in a pass: rough 4, film 5 (as it stands: 5 and 6). Whatever else hangs under the mount is named beside.
+ (c) bytes of the two files before and after: counts, no bar.
+ROWS THAT WOULD THROW on the one-draw pair are listed by file in the mail from teeth.one.txt; none is run as proof and
+none is rewritten.
+STOPS. Memory under 1,500 MB or disk under 3,000 MB: no run. Wall cap 1,200 s for the draws; on a stall one print,
+then stop. A red bar closes the trial by name; no second build.
+
+THE ORDER, as it went (clock read 6:47:23 AM MT at this push): the scratch tool was written and the two files were made
+with the knob off and on BEFORE this push (6:45 to 6:48 AM); the lead's order was words first. Seen before this push:
+the knob off gives the standing pair by sha256 (695d329a, 1b847a62); the files' bytes (bar (c), no bar). Not drawn and
+not read before this push: every still, bar (a), bar (b).
