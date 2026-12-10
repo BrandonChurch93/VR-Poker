@@ -55,10 +55,14 @@ def mend_tier(glb_path: Path, tier: str) -> None:
         arr = np.frombuffer(bin_view, dtype=dt, count=acc["count"] * nc, offset=off)
         return (arr.reshape(-1, nc) if nc > 1 else arr), acc
 
-    # 1. Cigar bite-end taper (world x < 54 mm -> smooth blend; x <= 40 mm -> clenched bite-end)
+    # 1. Cigar bite-end axial taper (B5775: s <= 18.5 mm full taper, 18.5..27.5 mm blend, s >= 27.5 mm exact 0.000 mm move)
     cn = next(n for n in gltf["nodes"] if n.get("name") == "cigar")
     T_mm = np.array(cn.get("translation", [0.0, 0.0, 0.0]), dtype=np.float64) * 1e3
     cm = gltf["meshes"][cn["mesh"]]
+
+    near_c = np.array([15.15, -81.51, 29.16], dtype=np.float64)
+    axis = np.array([0.8736, -0.0889, 0.4785], dtype=np.float64)
+    axis = axis / np.linalg.norm(axis)
 
     cigar_moved = 0
     for prim in cm["primitives"]:
@@ -68,15 +72,13 @@ def mend_tier(glb_path: Path, tier: str) -> None:
             wx = float(pos[i, 0]) * 1e3 + T_mm[0]
             wy = float(pos[i, 1]) * 1e3 + T_mm[1]
             wz = float(pos[i, 2]) * 1e3 + T_mm[2]
-            if wx < 54.0:
-                # w = 1.0 for wx <= 40.0, smoothly decaying to 0.0 at wx == 54.0
-                w = 1.0 - smoothstep(40.0, 54.0, wx)
-                # Target clenched bite-end centerline at y_center = -83.2 mm, vertical scale 0.36
-                # (orig dy ~26.5 mm -> bite dy ~9.5 mm -> y in [-88.0..-78.4] mm -> >= 2.3 mm below rough upper teeth -76.05 mm)
+            s = (wx - near_c[0]) * axis[0] + (wy - near_c[1]) * axis[1] + (wz - near_c[2]) * axis[2]
+            if s < 27.5:
+                # w = 1.0 for s <= 18.5, smoothly decaying to 0.0 at s == 27.5 (stops >= 0.51 mm before band)
+                w = 1.0 - smoothstep(18.5, 27.5, s)
                 y_center = -83.2
                 wy_target = y_center + (wy - y_center) * 0.36
                 wy_new = wy * (1.0 - w) + wy_target * w
-                # Also gently tuck any far-back/high lip-side overhang in Z slightly inward only if needed (keep shaft natural)
                 pos[i, 1] = np.float32((wy_new - T_mm[1]) * 1e-3)
                 cigar_moved += 1
         # Update accessor min/max
