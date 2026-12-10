@@ -1,0 +1,172 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/stills_px_that_differ_with_their_places.py",
+ "says": "B5822 (2): seat, 26.3, gl, rough 0ede6f9a, eyeLookOutRight and eyeLookInLeft at 0.9",
+ "rows": [
+  {
+   "pair": "again26",
+   "a": "/dev/shm/rr3/a0/with.26.png",
+   "b": "/dev/shm/rr3/a0/again.26.png",
+   "aSha256": "cef58eb4ef86e14775e2c869f67842d16f58d11f7e6562dd721248b017884d06",
+   "bSha256": "cef58eb4ef86e14775e2c869f67842d16f58d11f7e6562dd721248b017884d06",
+   "px": [
+    1600,
+    900
+   ],
+   "pxThatDiffer": 0,
+   "over8": 0,
+   "over16": 0,
+   "over32": 0,
+   "greatest": 0,
+   "box": null,
+   "splitAtColumn": 777,
+   "leftOfTheSplit": 0,
+   "rightOfTheSplit": 0,
+   "over8LeftOfTheSplit": 0,
+   "over8RightOfTheSplit": 0,
+   "places": []
+  },
+  {
+   "pair": "less20at26",
+   "a": "/dev/shm/rr3/a0/with.26.png",
+   "b": "/dev/shm/rr3/a0/less20.26.png",
+   "aSha256": "cef58eb4ef86e14775e2c869f67842d16f58d11f7e6562dd721248b017884d06",
+   "bSha256": "b2fe78bb7732505409d89edcbfcc89868176f56ee4518632c93e95891b0f9b11",
+   "px": [
+    1600,
+    900
+   ],
+   "pxThatDiffer": 7,
+   "over8": 7,
+   "over16": 7,
+   "over32": 7,
+   "greatest": 243,
+   "box": [
+    706,
+    399,
+    709,
+    404
+   ],
+   "splitAtColumn": 777,
+   "leftOfTheSplit": 7,
+   "rightOfTheSplit": 0,
+   "over8LeftOfTheSplit": 7,
+   "over8RightOfTheSplit": 0,
+   "places": [
+    [
+     708,
+     399,
+     228
+    ],
+    [
+     708,
+     400,
+     231
+    ],
+    [
+     706,
+     401,
+     214
+    ],
+    [
+     707,
+     402,
+     242
+    ],
+    [
+     708,
+     402,
+     232
+    ],
+    [
+     709,
+     403,
+     231
+    ],
+    [
+     709,
+     404,
+     243
+    ]
+   ]
+  },
+  {
+   "pair": "less42at26",
+   "a": "/dev/shm/rr3/a0/with.26.png",
+   "b": "/dev/shm/rr3/a0/less42.26.png",
+   "aSha256": "cef58eb4ef86e14775e2c869f67842d16f58d11f7e6562dd721248b017884d06",
+   "bSha256": "5a81785ed6d65597cdf36041160e22bd702e331f0c5233f7ccfa7e3b87da5563",
+   "px": [
+    1600,
+    900
+   ],
+   "pxThatDiffer": 10,
+   "over8": 10,
+   "over16": 10,
+   "over32": 10,
+   "greatest": 247,
+   "box": [
+    706,
+    399,
+    709,
+    404
+   ],
+   "splitAtColumn": 777,
+   "leftOfTheSplit": 10,
+   "rightOfTheSplit": 0,
+   "over8LeftOfTheSplit": 10,
+   "over8RightOfTheSplit": 0,
+   "places": [
+    [
+     707,
+     399,
+     161
+    ],
+    [
+     708,
+     399,
+     228
+    ],
+    [
+     707,
+     400,
+     220
+    ],
+    [
+     708,
+     400,
+     231
+    ],
+    [
+     706,
+     401,
+     214
+    ],
+    [
+     707,
+     402,
+     242
+    ],
+    [
+     708,
+     402,
+     232
+    ],
+    [
+     708,
+     403,
+     247
+    ],
+    [
+     709,
+     403,
+     231
+    ],
+    [
+     709,
+     404,
+     243
+    ]
+   ]
+  }
+ ]
+}

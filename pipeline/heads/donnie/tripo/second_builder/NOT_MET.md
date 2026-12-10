@@ -2904,3 +2904,59 @@ MEASURED by files at my checkout (2dfcce92c): `src/faces/CONTRACT.md` line 214 s
 `src/faces/live.ts` line 477 divides the eye's turn by these. So eyeLookOutRight at 1 is his right eye turned 32 degrees
 outward, and at 0.5 it is 16 degrees. UNKNOWN: whether a hand of play turns an eye that far (not read); whether the join's
 files say the same. Nothing of src/faces was changed.
+
+## 5:09 AM MT, Dec 10: B5822 (2): the cap on the look-out shapes by files; the rough drawn with and without the triangles
+
+### First read, by files (not my files; read, not changed; at my checkout f9020ffc0)
+
+MEASURED by files: the greatest weight play gives `eyeLookOutLeft` and `eyeLookOutRight` is 0.9.
+- `config/showcase.json` line 863: `"eyeUse": 0.9` (`faces.live.eyeUse`; line 992 says: "The most of an eye shape a look
+  may use, so the iris stays inside the lids.").
+- `src/faces/live.ts` lines 402 and 403: each eye's turn is clamped at `eyeTurnDegrees` (out 32, in 30, up 22, down 26)
+  times `eyeUse`; lines 476 to 487 (`eyeShapes`) divide the turn by the same degrees, so no eye-look shape passes 0.9.
+- `src/faces/face.ts` line 58: `if (isEyeLook(name)) v = eyeLook[name] ?? 0;`: an eye-look shape takes that value alone
+  (no rest, no add, no line's value on top).
+UNKNOWN: whether a hand of play turns an eye to the cap (not read); whether the join's tip holds the same lines.
+
+### A count in memory at 0.9 (the tool of 02a61bf07, unchanged; job 1064 from 9d8f4207a, 0 files differing)
+
+Proof: `triangles_of_area_0_at_rest_what_stands_behind_their_px_at_0p9_standing_rough.json`. 12 states of eye-look shapes
+at 0.9 (look to his right, to his left, each with down, with up, with both blinks at 0.5; down; up; each out shape alone).
+MEASURED by the tool's print: px at the front in all 12 states but "up" alone; the most at 13.3: his right eye 25 px (look
+to his right and down), his left eye 18 px (look to his left and up); at 26.3 at most 4 and 4. At "eyeLookOutRight and
+eyeLookInLeft at 0.9": 3 px at 26.3 (his right), 24 px (his right) and 1 px (his left) at 13.3. Over the 12 states 41
+different triangles make these px; 22 of them are not among the 20 of the read at 1 and 0.5; the two sets together are 42
+(by my count over the two JSONs).
+
+### Second read: the rough DRAWN (scratch stills, not a proof, sent to no one, not in git)
+
+Job 1065 (`job_1065_area0_drawn_with_and_without.sh`, tools pushed first at f9020ffc0). Page tree /tmp/w/j2 (3ee7ed375, 0
+files differing), tier rough, drawer gl, 1600 by 900, from the seat (place 0,1.25,0.898, aim 0.827,1.26,0), his look held on
+the seat, `ring_still.mjs` with the face "outRight0p9": eyeLookOutRight 0.9, eyeLookInLeft 0.9, every other eye shape 0,
+every other shape 0. Head files: the standing rough 0ede6f9a; a scratch copy with the 20 triangles made triangles of one
+point (50cb6b75); a scratch copy with the 42 (083f1e87). The copies are index numbers alone, the same length, in /dev/shm;
+they are no trial and no head file and are laid nowhere.
+
+MEASURED by `stills_px_that_differ_with_their_places.py`'s print (`scratch_b5822_area0_drawn_px_that_differ_at_26.json`,
+`..._at_13.json`):
+
+| pair | 26.3: px that differ | greatest of 255 | box | 13.3: px that differ | greatest | box |
+|---|---|---|---|---|---|---|
+| the standing file drawn twice | 0 | 0 | none | 0 | 0 | none |
+| standing against without the 20 | 7 | 243 | 706, 399 to 709, 404 | 22 | 255 | 613, 349 to 618, 359 |
+| standing against without the 42 | 10 | 247 | 706, 399 to 709, 404 | 32 | 255 | 613, 347 to 619, 359 |
+
+- Every px that differs differs by more than 32, and all stand at his right eye (left of column 777 and 754); none at his
+  left eye.
+- MEASURED by my own read of the two stills' px (numpy, not a committed tool): in the standing file's still every one of
+  those px is 0, 0, 0 (10 of 10 at 26.3; 32 of 32 at 13.3); in the still without the 42 the same px have a mean of 225,
+  185, 167 at 26.3 and 227, 191, 175 at 13.3 (none with all three channels under 40).
+- By the records: the eyeballs stood turned as the page had them for the look on the seat (13.81 and 17.86 degrees to his
+  left), not turned out with the shape; page errors none.
+
+So the UNKNOWN of 4:57 AM has a number: at the cap, drawn by gl, the triangles show as 10 px of 0, 0, 0 at 26.3 and 32 px
+at 13.3 by the outer corner of his right eye, where the stills without them show light px.
+
+UNKNOWN: why the drawer gives 0, 0, 0 there (not read); the same on the drawer ss (not drawn); the same with the eyeball
+turned out, or in a state play itself makes; at his left eye in a look to his left (not drawn; the count reads 9 px at
+13.3); whether a reader sees it at 1x. A found thing, not mended; no bar; no head file changed; no film byte changed.

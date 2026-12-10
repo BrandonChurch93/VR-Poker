@@ -902,3 +902,7 @@ State at 12:29 PM MT, Dec 9:
   /dev/shm/t/w7.rough.glb (copies of the repo's head files), /tmp/tripo/his.inframe.glb (Brandon's file in frame; never in
   git), the seat records /dev/shm/rr3/st/o2S.film.open.png.record.json (26.3) and o2S.film.open.13.png.record.json (13.3).
 - Heavy jobs go through the queue (/dev/shm/q), one at a time. Next queue number 1064.
+- 5:09 AM MT, Dec 10 (B5822 (2)): the cap on eye-look shapes is 0.9 by files (config/showcase.json line 863; src/faces/live.ts
+  lines 402, 403). The rough drawn at eyeLookOutRight 0.9 with and without the area-0 triangles (job 1065, scratch stills in
+  /dev/shm/rr3/a0, not in git): 10 px at 26.3 and 32 px at 13.3 differ, each 0, 0, 0 in the standing file's still. Not
+  mended. Next queue number 1066.
