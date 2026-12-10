@@ -154,3 +154,66 @@ drawn, nothing built, nothing named.
 - NOT MET on it by name: the index on show 29.4 mm against 15.6 mm; the reach 0.689 to 0.740 m against 0.56 m.
 - UNKNOWN on it by name: the palm (proxy 12.2 mm), the one curl that closes the three fingers, a tracked hand, a
   finger in the lens's view, and the sum's other limits that name the housing's ends by number.
+
+## The first-ranked hold read on the camera as drawn without paper (the lead's B5597 (2)), 21:04 MT
+
+All of it MEASURED by hands_unit_twentyfive with a reading probe (never committed) on the source of the shop's scratch
+03a3a855bbdb8f954cfe930bf87fddf058aa655a, both tiers' own hand files, no build, no render. The camera's own axes: lens
++z, up +y, from the drawn body's middle. Nothing is named and nothing is built on this hold.
+
+The model: 236 triangles on both tiers (the 12 of the paper are gone). The drawn body: x -60.00 to 60.00, y -47.50 to
+47.88, z -46.92 to 46.92 mm.
+
+The housing's ends, one by one. The sum holds six by number (found with the paper on; along the lens they are moved
+here by the 20.023 mm the body's middle moved):
+- housing front z: the sum's 23.92, the drawn body 23.85 (off 0.08 mm);
+- housing back z: -40.78 against -40.77 (0.01);
+- housing top y: 48.00 against 47.88 (0.12);
+- housing half width x: 57.00 against 56.92 (0.08);
+- housing bottom y: -16.70 against -16.73 (0.03);
+- base bottom y: -47.50 against -47.50 (0.00).
+The barrel and the flash window the sum reads off the model and holds by no number: barrel's middle (0.00, 14.04),
+radius 24.62, chrome z 19.23 to 43.85; flash window x 15.38 to 46.15, y 23.27 to 41.73, out to z 31.54. The base:
+x -60.00 to 60.00, y -47.50 to -13.65, z -46.92 to 42.31.
+In the read of the hold on the 93.95 mm box only the index's front limit had been moved by the 20.023 mm; the back
+limit and the gate "a tip before the front" had not. So each limit is read again here on the drawn body's own ends:
+- the index over the top (tip 2.0 mm or more over the top face): on show 77.4 against 49.88, 27.6 mm to spare; at the
+  press 56.7, 6.8 mm to spare;
+- the index inside the top's outline (|x| to 50.0; z from the back plus 4.0 to the front less 3.9, -36.77 to 19.95):
+  on show |x| 10.2, z -14.8 (22.0 and 34.7 mm to spare); at the press |x| 14.4, z 3.8 (40.5 and 16.2 to spare);
+- a tip before the housing's front stands 9.8 mm clear of the barrel's circle and the flash window: no tip is before
+  the front (the middle finger's the nearest, 0.9 mm behind it; it is 45.8 mm outside the barrel's circle and 84.2 mm
+  outside the window all the same);
+- tips' middles off the camera on show: thumb 11.4, middle 11.9, ring 11.8, little 10.6 (band 10.5 to 14.6), index
+  29.6 (NOT MET against (C19)'s 15.6); at the press index 8.8, thumb 13.3.
+Where the hold stands on the camera, said plainly: thumb and index over the top face; the three fingers beside the end
+face at x -56.92, their tips at x -67.5 to -68.9; no tip's middle is before the housing's front.
+
+The palm, by the drawn skin and not by the 16 points of the sum (which read 12.2 mm): the skin that hangs on the
+wrist and the four fingers' hand bones, 1,753 points rough and 40,386 film. On show and at the press alike: 0 points
+inside the camera; nearest 10.0 mm (rough) and 9.1 mm (film), at (-64.2, 53.3, -30.3): 7.3 mm past the end face at x
+-56.92 and 5.4 mm over the housing's top, off that edge. The palm does not lie on the camera on this hold: it stands
+9.1 mm off it (the sum's rule asks it within 12.6 mm).
+
+Each finger's drawn skin on the hold (all three joints; each finger's nearest alike on both tiers to 0.1 mm): 0 points
+inside the camera on show and at the press. Nearest on show: middle 0.7 mm (its middle joint), ring 2.9, little 4.2, thumb 4.2, index 13.5;
+at the press: index 1.0, thumb 6.1, the three as on show. On the press's way (pinch 0 to 0.85 in 17 steps): no point
+inside.
+
+The closing. How the phrase "the one curl that closes the three fingers" is read here: a script's hand comes to its
+seat open (curls 0.05, 0.08, 0.1, 0.1, 0.1) and closes all five curls by one share (src/hands/sources/scripted.ts,
+the line that lerps the curls); so the hold was read (a) with the five together by that one share, and (b) each finger
+alone by its own curl from 0, the others as the hold has them.
+- (a) the five together, 40 steps rough, 20 film, thumb round as the hold has it: the three fingers and the thumb put
+  no skin point inside the camera on the way. The INDEX's last joint goes through the housing's top: first inside at
+  share 0.325 (rough) and 0.300 (film), deepest 5.2 mm at share 0.525 and 0.500, 45 points rough and 523 film at the
+  most, clear again from share 0.750 (1.8 mm). NOT MET against the 2.8 mm of (C20) and (W2).
+- (b) alone (the film tier's numbers; the rough tier's within 0.6 mm): thumb 0 to 0.488, clear from 33.8 mm down to 4.2; middle 0 to 0.227, 14.2 down to 0.7; ring 0 to 0.286,
+  11.8 down to 2.9; little 0 to 0.400, 16.8 down to 4.2: none inside on the way. Index 0 to 0.973: first inside at
+  curl 0.341 (film; 0.389 rough), deepest 5.3 mm (film; 4.8 rough) at curl 0.535, clear again by 0.778 (3.5 mm), 13.5
+  mm off at the end.
+So the three close clear on the model without paper; the index does not: curled to 0.973 on show it stands past the
+top's edge, and on the way there from open its tip sweeps through the top.
+
+UNKNOWN still: a tracked hand (no row reads a hand by joints on this hold). Not read: the hold's way to the seat (the
+hand coming on to the camera), the let-go's way open, and the second- and third-ranked holds on the drawn body.
