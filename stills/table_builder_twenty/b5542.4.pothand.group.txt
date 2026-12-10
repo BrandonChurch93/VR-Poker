@@ -1,0 +1,11 @@
+P7 (B5542, 4): the group and the joiner's three on the build 6df82b66 (the P4 nights and P6 read before them, each alone)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 83 passed (84)
+      Tests  1 failed | 1041 passed | 1 expected fail (1043)
+   Duration  685.53s (transform 10.51s, setup 0ms, import 56.54s, tests 1945.16s, environment 9ms)
+GROUP EXIT 1
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick
+ Test Files  3 passed (3)
+      Tests  23 passed (23)
+   Duration  89.78s (transform 4.91s, setup 0ms, import 6.87s, tests 232.56s, environment 0ms)
+THREE EXIT 0

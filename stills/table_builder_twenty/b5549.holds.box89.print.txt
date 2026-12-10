@@ -1,0 +1,138 @@
+The hands' builder's holds A (6:46 PM) and B (6:55 PM), STATED by him, read against the 62 places of the 89.3 mm box (3755cdf0) at the half turn by the table's own rule (tool zz_camroom.test.ts.txt, ZZ_HOLD=1, ZZ_STEP=200, ZZ_TURNS=180, ZZ_LIST=1)
+HOLD A: ZZ_WX=-0.0094 ZZ_WZ=-0.0946 ZZ_WY=0.854 ZZ_EX=-0.039 ZZ_EZ=-0.353
+CAMROOM the table as set: things whose height meets the hand at the wrist's place (y 0.854 +- 0.025): whiskey_bottle (328.0, 199.0) top 280.0 reach 91.0
+CAMROOM things whose height meets the hand coming over (y 0.9 to 0.923): whiskey_bottle (328.0, 199.0) top 280.0
+CAMROOM turn 180: places the camera's by the list's rules 62; of them with the wrist, the way over and the forearm all clear 0
+   Duration  5.61s (transform 578ms, setup 0ms, import 708ms, tests 4.73s, environment 0ms)
+CAMROOM the places at the half turn (x, z in mm; room; the wrist's place; the wrist's point to the nearest push reach and whose):
+  (205.0, 100.0) room 4.6, wrist (214.4, 194.6) 22.7 whiskey_bottle; forearm -80.7 glass.You; NOT CLEAR
+  (205.0, 105.0) room 3.7, wrist (214.4, 199.6) 22.6 whiskey_bottle; forearm -79.9 glass.You; NOT CLEAR
+  (205.0, 110.0) room 3.6, wrist (214.4, 204.6) 22.7 whiskey_bottle; forearm -79.2 glass.You; NOT CLEAR
+  (205.0, 115.0) room 3.5, wrist (214.4, 209.6) 23.1 whiskey_bottle; forearm -78.4 glass.You; NOT CLEAR
+  (205.0, 120.0) room 3.4, wrist (214.4, 214.6) 23.7 whiskey_bottle; forearm -77.7 glass.You; NOT CLEAR
+  (205.0, 125.0) room 3.3, wrist (214.4, 219.6) 24.5 whiskey_bottle; forearm -76.9 glass.You; NOT CLEAR
+  (205.0, 130.0) room 3.2, wrist (214.4, 224.6) 25.4 whiskey_bottle; forearm -76.2 glass.You; NOT CLEAR
+  (205.0, 135.0) room 3.1, wrist (214.4, 229.6) 26.6 whiskey_bottle; forearm -75.4 glass.You; NOT CLEAR
+  (205.0, 140.0) room 3.0, wrist (214.4, 234.6) 28.0 whiskey_bottle; forearm -74.7 glass.You; NOT CLEAR
+  (205.0, 145.0) room 2.9, wrist (214.4, 239.6) 29.6 whiskey_bottle; forearm -73.9 glass.You; NOT CLEAR
+  (210.0, 100.0) room 4.6, wrist (219.4, 194.6) 17.7 whiskey_bottle; forearm -85.6 glass.You; NOT CLEAR
+  (210.0, 105.0) room 8.7, wrist (219.4, 199.6) 17.6 whiskey_bottle; forearm -84.9 glass.You; NOT CLEAR
+  (210.0, 110.0) room 8.6, wrist (219.4, 204.6) 17.7 whiskey_bottle; forearm -84.1 glass.You; NOT CLEAR
+  (210.0, 115.0) room 8.4, wrist (219.4, 209.6) 18.1 whiskey_bottle; forearm -83.4 glass.You; NOT CLEAR
+  (210.0, 120.0) room 8.3, wrist (219.4, 214.6) 18.7 whiskey_bottle; forearm -82.6 glass.You; NOT CLEAR
+  (210.0, 125.0) room 8.2, wrist (219.4, 219.6) 19.5 whiskey_bottle; forearm -81.9 glass.You; NOT CLEAR
+  (210.0, 130.0) room 8.0, wrist (219.4, 224.6) 20.6 whiskey_bottle; forearm -81.1 glass.You; NOT CLEAR
+  (210.0, 135.0) room 7.9, wrist (219.4, 229.6) 21.8 whiskey_bottle; forearm -80.4 glass.You; NOT CLEAR
+  (210.0, 140.0) room 7.7, wrist (219.4, 234.6) 23.3 whiskey_bottle; forearm -79.6 glass.You; NOT CLEAR
+  (210.0, 145.0) room 7.6, wrist (219.4, 239.6) 24.9 whiskey_bottle; forearm -78.9 glass.You; NOT CLEAR
+  (210.0, 150.0) room 7.5, wrist (219.4, 244.6) 26.8 whiskey_bottle; forearm -78.1 glass.You; NOT CLEAR
+  (215.0, 100.0) room 4.7, wrist (224.4, 194.6) 12.7 whiskey_bottle; forearm -87.2 glass.You; NOT CLEAR
+  (215.0, 105.0) room 9.7, wrist (224.4, 199.6) 12.6 whiskey_bottle; forearm -87.6 glass.You; NOT CLEAR
+  (215.0, 110.0) room 13.6, wrist (224.4, 204.6) 12.8 whiskey_bottle; forearm -88.0 glass.You; NOT CLEAR
+  (215.0, 115.0) room 13.4, wrist (224.4, 209.6) 13.1 whiskey_bottle; forearm -88.3 glass.You; NOT CLEAR
+  (215.0, 120.0) room 13.2, wrist (224.4, 214.6) 13.8 whiskey_bottle; forearm -87.6 glass.You; NOT CLEAR
+  (215.0, 125.0) room 13.0, wrist (224.4, 219.6) 14.6 whiskey_bottle; forearm -86.8 glass.You; NOT CLEAR
+  (215.0, 130.0) room 11.6, wrist (224.4, 224.6) 15.7 whiskey_bottle; forearm -86.1 glass.You; NOT CLEAR
+  (215.0, 135.0) room 9.8, wrist (224.4, 229.6) 17.0 whiskey_bottle; forearm -85.3 glass.You; NOT CLEAR
+  (215.0, 140.0) room 8.8, wrist (224.4, 234.6) 18.5 whiskey_bottle; forearm -84.6 glass.You; NOT CLEAR
+  (215.0, 145.0) room 7.8, wrist (224.4, 239.6) 20.3 whiskey_bottle; forearm -83.8 glass.You; NOT CLEAR
+  (215.0, 150.0) room 6.8, wrist (224.4, 244.6) 22.2 whiskey_bottle; forearm -83.1 glass.You; NOT CLEAR
+  (220.0, 100.0) room 4.7, wrist (229.4, 194.6) 7.7 whiskey_bottle; forearm -82.2 glass.You; NOT CLEAR
+  (220.0, 105.0) room 9.7, wrist (229.4, 199.6) 7.6 whiskey_bottle; forearm -82.6 glass.You; NOT CLEAR
+  (220.0, 110.0) room 14.7, wrist (229.4, 204.6) 7.8 whiskey_bottle; forearm -83.0 glass.You; NOT CLEAR
+  (220.0, 115.0) room 15.8, wrist (229.4, 209.6) 8.2 whiskey_bottle; forearm -83.4 glass.You; NOT CLEAR
+  (220.0, 120.0) room 13.0, wrist (229.4, 214.6) 8.8 whiskey_bottle; forearm -83.8 glass.You; NOT CLEAR
+  (220.0, 125.0) room 10.2, wrist (229.4, 219.6) 9.7 whiskey_bottle; forearm -84.2 glass.You; NOT CLEAR
+  (220.0, 130.0) room 7.4, wrist (229.4, 224.6) 10.9 whiskey_bottle; forearm -84.6 glass.You; NOT CLEAR
+  (220.0, 135.0) room 4.9, wrist (229.4, 229.6) 12.2 whiskey_bottle; forearm -85.0 glass.You; NOT CLEAR
+  (220.0, 140.0) room 3.9, wrist (229.4, 234.6) 13.8 whiskey_bottle; forearm -85.3 glass.You; NOT CLEAR
+  (220.0, 145.0) room 2.9, wrist (229.4, 239.6) 15.6 whiskey_bottle; forearm -85.7 glass.You; NOT CLEAR
+  (225.0, 100.0) room 4.7, wrist (234.4, 194.6) 2.7 whiskey_bottle; forearm -77.3 glass.You; NOT CLEAR
+  (225.0, 105.0) room 9.7, wrist (234.4, 199.6) 2.6 whiskey_bottle; forearm -77.6 glass.You; NOT CLEAR
+  (225.0, 110.0) room 14.7, wrist (234.4, 204.6) 2.8 whiskey_bottle; forearm -78.0 glass.You; NOT CLEAR
+  (225.0, 115.0) room 11.6, wrist (234.4, 209.6) 3.2 whiskey_bottle; forearm -78.4 glass.You; NOT CLEAR
+  (225.0, 120.0) room 8.8, wrist (234.4, 214.6) 3.9 whiskey_bottle; forearm -78.8 glass.You; NOT CLEAR
+  (225.0, 125.0) room 6.1, wrist (234.4, 219.6) 4.8 whiskey_bottle; forearm -79.2 glass.You; NOT CLEAR
+  (225.0, 130.0) room 3.3, wrist (234.4, 224.6) 6.0 whiskey_bottle; forearm -79.6 glass.You; NOT CLEAR
+  (230.0, 100.0) room 4.7, wrist (239.4, 194.6) -2.3 whiskey_bottle; forearm -72.3 glass.You; NOT CLEAR
+  (230.0, 105.0) room 9.7, wrist (239.4, 199.6) -2.4 whiskey_bottle; forearm -72.7 glass.You; NOT CLEAR
+  (230.0, 110.0) room 12.0, wrist (239.4, 204.6) -2.2 whiskey_bottle; forearm -73.0 glass.You; NOT CLEAR
+  (230.0, 115.0) room 7.9, wrist (239.4, 209.6) -1.8 whiskey_bottle; forearm -73.4 glass.You; NOT CLEAR
+  (230.0, 120.0) room 4.7, wrist (239.4, 214.6) -1.0 whiskey_bottle; forearm -73.8 glass.You; NOT CLEAR
+  (235.0, 100.0) room 4.8, wrist (244.4, 194.6) -7.3 whiskey_bottle; forearm -67.3 glass.You; NOT CLEAR
+  (235.0, 105.0) room 9.8, wrist (244.4, 199.6) -7.4 whiskey_bottle; forearm -67.7 glass.You; NOT CLEAR
+  (235.0, 110.0) room 9.2, wrist (244.4, 204.6) -7.2 whiskey_bottle; forearm -68.1 glass.You; NOT CLEAR
+  (235.0, 115.0) room 5.1, wrist (244.4, 209.6) -6.7 whiskey_bottle; forearm -68.4 glass.You; NOT CLEAR
+  (240.0, 100.0) room 4.8, wrist (249.4, 194.6) -12.3 whiskey_bottle; forearm -62.3 glass.You; NOT CLEAR
+  (240.0, 105.0) room 5.7, wrist (249.4, 199.6) -12.4 whiskey_bottle; forearm -62.7 glass.You; NOT CLEAR
+  (240.0, 110.0) room 5.7, wrist (249.4, 204.6) -12.2 whiskey_bottle; forearm -63.1 glass.You; NOT CLEAR
+  (240.0, 115.0) room 2.3, wrist (249.4, 209.6) -11.7 whiskey_bottle; forearm -63.4 glass.You; NOT CLEAR
+
+HOLD B: ZZ_WX=-0.0259 ZZ_WZ=-0.0900 ZZ_WY=0.887 ZZ_EX=-0.051 ZZ_EZ=-0.348
+CAMROOM the table as set: things whose height meets the hand at the wrist's place (y 0.887 +- 0.025): whiskey_bottle (328.0, 199.0) top 280.0 reach 91.0
+CAMROOM things whose height meets the hand coming over (y 0.9 to 0.923): whiskey_bottle (328.0, 199.0) top 280.0
+CAMROOM turn 180: places the camera's by the list's rules 62; of them with the wrist, the way over and the forearm all clear 22
+   Duration  5.69s (transform 603ms, setup 0ms, import 728ms, tests 4.80s, environment 0ms)
+CAMROOM the places at the half turn (x, z in mm; room; the wrist's place; the wrist's point to the nearest push reach and whose):
+  (205.0, 100.0) room 4.6, wrist (230.9, 190.0) 6.5 whiskey_bottle; forearm 4.1 whiskey_bottle; CLEAR
+  (205.0, 105.0) room 3.7, wrist (230.9, 195.0) 6.2 whiskey_bottle; forearm 4.8 whiskey_bottle; CLEAR
+  (205.0, 110.0) room 3.6, wrist (230.9, 200.0) 6.1 whiskey_bottle; forearm 5.4 whiskey_bottle; CLEAR
+  (205.0, 115.0) room 3.5, wrist (230.9, 205.0) 6.3 whiskey_bottle; forearm 6.1 whiskey_bottle; CLEAR
+  (205.0, 120.0) room 3.4, wrist (230.9, 210.0) 6.7 whiskey_bottle; forearm 6.7 whiskey_bottle; CLEAR
+  (205.0, 125.0) room 3.3, wrist (230.9, 215.0) 7.4 whiskey_bottle; forearm 7.4 whiskey_bottle; CLEAR
+  (205.0, 130.0) room 3.2, wrist (230.9, 220.0) 8.3 whiskey_bottle; forearm 8.3 whiskey_bottle; CLEAR
+  (205.0, 135.0) room 3.1, wrist (230.9, 225.0) 9.5 whiskey_bottle; forearm 9.5 whiskey_bottle; CLEAR
+  (205.0, 140.0) room 3.0, wrist (230.9, 230.0) 10.9 whiskey_bottle; forearm 10.9 whiskey_bottle; CLEAR
+  (205.0, 145.0) room 2.9, wrist (230.9, 235.0) 12.6 whiskey_bottle; forearm 12.6 whiskey_bottle; CLEAR
+  (210.0, 100.0) room 4.6, wrist (235.9, 190.0) 1.5 whiskey_bottle; forearm -0.9 whiskey_bottle; NOT CLEAR
+  (210.0, 105.0) room 8.7, wrist (235.9, 195.0) 1.2 whiskey_bottle; forearm -0.2 whiskey_bottle; NOT CLEAR
+  (210.0, 110.0) room 8.6, wrist (235.9, 200.0) 1.1 whiskey_bottle; forearm 0.5 whiskey_bottle; CLEAR
+  (210.0, 115.0) room 8.4, wrist (235.9, 205.0) 1.3 whiskey_bottle; forearm 1.1 whiskey_bottle; CLEAR
+  (210.0, 120.0) room 8.3, wrist (235.9, 210.0) 1.8 whiskey_bottle; forearm 1.8 whiskey_bottle; CLEAR
+  (210.0, 125.0) room 8.2, wrist (235.9, 215.0) 2.5 whiskey_bottle; forearm 2.5 whiskey_bottle; CLEAR
+  (210.0, 130.0) room 8.0, wrist (235.9, 220.0) 3.5 whiskey_bottle; forearm 3.5 whiskey_bottle; CLEAR
+  (210.0, 135.0) room 7.9, wrist (235.9, 225.0) 4.7 whiskey_bottle; forearm 4.7 whiskey_bottle; CLEAR
+  (210.0, 140.0) room 7.7, wrist (235.9, 230.0) 6.2 whiskey_bottle; forearm 6.2 whiskey_bottle; CLEAR
+  (210.0, 145.0) room 7.6, wrist (235.9, 235.0) 7.9 whiskey_bottle; forearm 7.9 whiskey_bottle; CLEAR
+  (210.0, 150.0) room 7.5, wrist (235.9, 240.0) 9.8 whiskey_bottle; forearm 9.8 whiskey_bottle; CLEAR
+  (215.0, 100.0) room 4.7, wrist (240.9, 190.0) -3.4 whiskey_bottle; forearm -5.8 whiskey_bottle; NOT CLEAR
+  (215.0, 105.0) room 9.7, wrist (240.9, 195.0) -3.8 whiskey_bottle; forearm -5.2 whiskey_bottle; NOT CLEAR
+  (215.0, 110.0) room 13.6, wrist (240.9, 200.0) -3.9 whiskey_bottle; forearm -4.5 whiskey_bottle; NOT CLEAR
+  (215.0, 115.0) room 13.4, wrist (240.9, 205.0) -3.7 whiskey_bottle; forearm -3.8 whiskey_bottle; NOT CLEAR
+  (215.0, 120.0) room 13.2, wrist (240.9, 210.0) -3.2 whiskey_bottle; forearm -3.2 whiskey_bottle; NOT CLEAR
+  (215.0, 125.0) room 13.0, wrist (240.9, 215.0) -2.4 whiskey_bottle; forearm -2.4 whiskey_bottle; NOT CLEAR
+  (215.0, 130.0) room 11.6, wrist (240.9, 220.0) -1.4 whiskey_bottle; forearm -1.4 whiskey_bottle; NOT CLEAR
+  (215.0, 135.0) room 9.8, wrist (240.9, 225.0) -0.1 whiskey_bottle; forearm -0.1 whiskey_bottle; NOT CLEAR
+  (215.0, 140.0) room 8.8, wrist (240.9, 230.0) 1.5 whiskey_bottle; forearm 1.5 whiskey_bottle; CLEAR
+  (215.0, 145.0) room 7.8, wrist (240.9, 235.0) 3.2 whiskey_bottle; forearm 3.2 whiskey_bottle; CLEAR
+  (215.0, 150.0) room 6.8, wrist (240.9, 240.0) 5.3 whiskey_bottle; forearm 5.3 whiskey_bottle; CLEAR
+  (220.0, 100.0) room 4.7, wrist (245.9, 190.0) -8.4 whiskey_bottle; forearm -10.8 whiskey_bottle; NOT CLEAR
+  (220.0, 105.0) room 9.7, wrist (245.9, 195.0) -8.8 whiskey_bottle; forearm -10.1 whiskey_bottle; NOT CLEAR
+  (220.0, 110.0) room 14.7, wrist (245.9, 200.0) -8.9 whiskey_bottle; forearm -9.4 whiskey_bottle; NOT CLEAR
+  (220.0, 115.0) room 15.8, wrist (245.9, 205.0) -8.7 whiskey_bottle; forearm -8.8 whiskey_bottle; NOT CLEAR
+  (220.0, 120.0) room 13.0, wrist (245.9, 210.0) -8.2 whiskey_bottle; forearm -8.2 whiskey_bottle; NOT CLEAR
+  (220.0, 125.0) room 10.2, wrist (245.9, 215.0) -7.4 whiskey_bottle; forearm -7.4 whiskey_bottle; NOT CLEAR
+  (220.0, 130.0) room 7.4, wrist (245.9, 220.0) -6.3 whiskey_bottle; forearm -6.3 whiskey_bottle; NOT CLEAR
+  (220.0, 135.0) room 4.9, wrist (245.9, 225.0) -4.9 whiskey_bottle; forearm -4.9 whiskey_bottle; NOT CLEAR
+  (220.0, 140.0) room 3.9, wrist (245.9, 230.0) -3.2 whiskey_bottle; forearm -3.2 whiskey_bottle; NOT CLEAR
+  (220.0, 145.0) room 2.9, wrist (245.9, 235.0) -1.4 whiskey_bottle; forearm -1.4 whiskey_bottle; NOT CLEAR
+  (225.0, 100.0) room 4.7, wrist (250.9, 190.0) -13.4 whiskey_bottle; forearm -15.7 whiskey_bottle; NOT CLEAR
+  (225.0, 105.0) room 9.7, wrist (250.9, 195.0) -13.8 whiskey_bottle; forearm -15.1 whiskey_bottle; NOT CLEAR
+  (225.0, 110.0) room 14.7, wrist (250.9, 200.0) -13.9 whiskey_bottle; forearm -14.4 whiskey_bottle; NOT CLEAR
+  (225.0, 115.0) room 11.6, wrist (250.9, 205.0) -13.7 whiskey_bottle; forearm -13.7 whiskey_bottle; NOT CLEAR
+  (225.0, 120.0) room 8.8, wrist (250.9, 210.0) -13.1 whiskey_bottle; forearm -13.1 whiskey_bottle; NOT CLEAR
+  (225.0, 125.0) room 6.1, wrist (250.9, 215.0) -12.3 whiskey_bottle; forearm -12.3 whiskey_bottle; NOT CLEAR
+  (225.0, 130.0) room 3.3, wrist (250.9, 220.0) -11.1 whiskey_bottle; forearm -11.1 whiskey_bottle; NOT CLEAR
+  (230.0, 100.0) room 4.7, wrist (255.9, 190.0) -18.3 whiskey_bottle; forearm -20.7 whiskey_bottle; NOT CLEAR
+  (230.0, 105.0) room 9.7, wrist (255.9, 195.0) -18.8 whiskey_bottle; forearm -20.0 whiskey_bottle; NOT CLEAR
+  (230.0, 110.0) room 12.0, wrist (255.9, 200.0) -18.9 whiskey_bottle; forearm -19.4 whiskey_bottle; NOT CLEAR
+  (230.0, 115.0) room 7.9, wrist (255.9, 205.0) -18.7 whiskey_bottle; forearm -18.7 whiskey_bottle; NOT CLEAR
+  (230.0, 120.0) room 4.7, wrist (255.9, 210.0) -18.1 whiskey_bottle; forearm -18.1 whiskey_bottle; NOT CLEAR
+  (235.0, 100.0) room 4.8, wrist (260.9, 190.0) -23.3 whiskey_bottle; forearm -25.7 whiskey_bottle; NOT CLEAR
+  (235.0, 105.0) room 9.8, wrist (260.9, 195.0) -23.8 whiskey_bottle; forearm -25.0 whiskey_bottle; NOT CLEAR
+  (235.0, 110.0) room 9.2, wrist (260.9, 200.0) -23.9 whiskey_bottle; forearm -24.3 whiskey_bottle; NOT CLEAR
+  (235.0, 115.0) room 5.1, wrist (260.9, 205.0) -23.6 whiskey_bottle; forearm -23.7 whiskey_bottle; NOT CLEAR
+  (240.0, 100.0) room 4.8, wrist (265.9, 190.0) -28.3 whiskey_bottle; forearm -30.6 whiskey_bottle; NOT CLEAR
+  (240.0, 105.0) room 5.7, wrist (265.9, 195.0) -28.8 whiskey_bottle; forearm -29.9 whiskey_bottle; NOT CLEAR
+  (240.0, 110.0) room 5.7, wrist (265.9, 200.0) -28.9 whiskey_bottle; forearm -29.3 whiskey_bottle; NOT CLEAR
+  (240.0, 115.0) room 2.3, wrist (265.9, 205.0) -28.6 whiskey_bottle; forearm -28.6 whiskey_bottle; NOT CLEAR

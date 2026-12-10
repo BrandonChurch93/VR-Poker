@@ -21,8 +21,15 @@ import { halfOf, radiusOf } from "../src/scenes/table/things";
 const PUSH = 0.045, BAND = 0.025;
 // ZZ_WZ: the wrist behind the box's middle, metres (his -0.057 is from the 134 mm box's middle; the body's
 // middle lies 22.35 mm behind that one, so from the 89.3 mm box's middle the same wrist is at -0.03465).
-const WRIST: [number, number] = [-0.131, Number(process.env.ZZ_WZ ?? -0.057)];
-const WRIST_Y = 0.803, OVER_Y0 = 0.9, OVER_Y1 = 0.923;
+const WRIST: [number, number] = [Number(process.env.ZZ_WX ?? -0.131), Number(process.env.ZZ_WZ ?? -0.057)];
+// ZZ_HOLD=1: the hands' builder's ONE hold of 6:46 PM (STATED by him): the wrist behind the camera at
+// (ZZ_WX, ZZ_WZ) in its own axes, ZZ_WY over the felt's room height, coming straight down from ZZ_DOWN over
+// it with no move sideways; the forearm from the wrist to its elbow's end at (ZZ_EX, ZZ_EZ) in the camera's
+// own axes, at the wrist's height, half width 45 mm at the wrist widening as before (19 mm in 520).
+const HOLD = process.env.ZZ_HOLD === "1";
+const WRIST_Y = Number(process.env.ZZ_WY ?? 0.803), OVER_Y0 = 0.9, OVER_Y1 = 0.923;
+const DOWN = Number(process.env.ZZ_DOWN ?? 0.03);
+const ELBOW_L: [number, number] = [Number(process.env.ZZ_EX ?? 0), Number(process.env.ZZ_EZ ?? 0)];
 const REST: Flat = [0.14, 0.52];
 const ELBOW: Flat = [0.3, 0.95];
 const ARM_M = 0.52, ARM_W0 = 0.045, ARM_W1 = 0.064, ARM_Y0 = 0.803, ARM_Y1 = 0.84;
@@ -58,15 +65,19 @@ it("camroom", { timeout: 600_000 }, () => {
     const wrist: Flat = [at[0] + w[0], at[1] + w[1]];
     let gw = Infinity, gwWho = "", gf = Infinity, gfWho = "", go = Infinity, goWho = "";
     const far = Math.hypot(ELBOW[0] - wrist[0], ELBOW[1] - wrist[1]);
-    const end: Flat = [wrist[0] + ((ELBOW[0] - wrist[0]) / far) * ARM_M, wrist[1] + ((ELBOW[1] - wrist[1]) / far) * ARM_M];
+    const el = turn(a, ELBOW_L);
+    const end: Flat = HOLD ? [at[0] + el[0], at[1] + el[1]] : [wrist[0] + ((ELBOW[0] - wrist[0]) / far) * ARM_M, wrist[1] + ((ELBOW[1] - wrist[1]) / far) * ARM_M];
+    const armM = HOLD ? Math.hypot(end[0] - wrist[0], end[1] - wrist[1]) : ARM_M;
+    const armW1 = ARM_W0 + ((ARM_W1 - ARM_W0) * armM) / ARM_M;
+    const armY0 = HOLD ? WRIST_Y : ARM_Y0, armY1 = HOLD ? WRIST_Y : ARM_Y1;
     for (const t of list) {
       if (t.where !== "table") continue;
       const c: Flat = [t.p[0], t.p[2]];
-      if (inBand(t, WRIST_Y, OVER_Y1)) { const g = Math.hypot(c[0] - wrist[0], c[1] - wrist[1]) - reachOf(t); if (g < gw) { gw = g; gwWho = t.id; } }
-      if (inBand(t, OVER_Y0, OVER_Y1)) { const g = segFar(c, REST, wrist).far - reachOf(t); if (g < go) { go = g; goWho = t.id; } }
-      if (!isFlat(t) && t.p[1] + halfOf(t) >= ARM_Y0 - ARM_W0 && t.p[1] - halfOf(t) <= ARM_Y1 + ARM_W1) {
+      if (inBand(t, WRIST_Y, HOLD ? WRIST_Y + DOWN : OVER_Y1)) { const g = Math.hypot(c[0] - wrist[0], c[1] - wrist[1]) - reachOf(t); if (g < gw) { gw = g; gwWho = t.id; } }
+      if (!HOLD && inBand(t, OVER_Y0, OVER_Y1)) { const g = segFar(c, REST, wrist).far - reachOf(t); if (g < go) { go = g; goWho = t.id; } }
+      if (!isFlat(t) && t.p[1] + halfOf(t) >= armY0 - ARM_W0 && t.p[1] - halfOf(t) <= armY1 + armW1) {
         const f = segFar(c, wrist, end);
-        const g = f.far - (ARM_W0 + (ARM_W1 - ARM_W0) * f.s) - radiusOf(t);
+        const g = f.far - (ARM_W0 + (armW1 - ARM_W0) * f.s) - radiusOf(t);
         if (g < gf) { gf = g; gfWho = t.id; }
       }
     }
@@ -92,14 +103,14 @@ it("camroom", { timeout: 600_000 }, () => {
   for (const deg of [135, 120, 90, 225, 240, 270]) console.log(`  ${say([0.21, 0.13], deg)}`);
   const STEP = Number(process.env.ZZ_STEP ?? 100);
   const listed: string[] = [];
-  for (const deg of process.env.ZZ_ALL === "1" ? Array.from({ length: 24 }, (_, k) => k * 15) : [180, 165, 150, 135, 120, 105, 90, 195, 210, 225, 240, 270]) {
+  for (const deg of process.env.ZZ_TURNS ? process.env.ZZ_TURNS.split(",").map(Number) : process.env.ZZ_ALL === "1" ? Array.from({ length: 24 }, (_, k) => k * 15) : [180, 165, 150, 135, 120, 105, 90, 195, 210, 225, 240, 270]) {
     let n = 0, clear = 0, best: { at: Flat; least: number } | null = null, bestRoom: { at: Flat; room: number } | null = null;
     for (let xi = -0.45 * STEP; xi <= 0.45 * STEP; xi++) for (let zi = -0.1 * STEP; zi <= 0.45 * STEP; zi++) {
       const at: Flat = [xi / STEP, zi / STEP];
       const r = read(at, (deg * Math.PI) / 180);
       if (!r.ok) continue;
       n++;
-      if (deg === 180 && process.env.ZZ_LIST === "1") listed.push(`(${mm(at[0])}, ${mm(at[1])}) room ${mm(r.room)}, wrist (${mm(r.wrist[0])}, ${mm(r.wrist[1])}) ${mm(r.gw)} ${r.gwWho}`);
+      if (deg === 180 && process.env.ZZ_LIST === "1") listed.push(`(${mm(at[0])}, ${mm(at[1])}) room ${mm(r.room)}, wrist (${mm(r.wrist[0])}, ${mm(r.wrist[1])}) ${mm(r.gw)} ${r.gwWho}; forearm ${mm(r.gf)} ${r.gfWho}; ${Math.min(r.gw, r.gf, r.go) >= 0 ? "CLEAR" : "NOT CLEAR"}`);
       const least = Math.min(r.gw, r.go, r.gf);
       if (least >= 0) { clear++; if (!bestRoom || r.room > bestRoom.room) bestRoom = { at, room: r.room }; }
       if (!best || least > best.least) best = { at, least };

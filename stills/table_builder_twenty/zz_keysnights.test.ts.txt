@@ -1,0 +1,25 @@
+// A reading tool of table_builder_twenty's, no bar (the lead's B5542 (2): "you find that night by the happenings
+// alone and name the seed before the read"): the game's keys_ happenings of whole nights of ZZ_SEEDS, the world
+// alone; nothing of the keys' place, way or rest is read or printed. A night is left at keys_won or keys_lost.
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
+
+it("keysnights", { timeout: 900_000 }, async () => {
+  await readTheList();
+  for (const seed of String(process.env.ZZ_SEEDS ?? "4,6,7,8").split(",").map(Number)) {
+    const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    const out: string[] = [];
+    let end = false;
+    for (let i = 0; i < 400000 && !world.game.over && !end; i++) {
+      n.engine.step(1);
+      for (const h of world.game.happenings as { kind: string }[]) {
+        if (!h.kind.startsWith("keys_")) continue;
+        if (h.kind !== "keys_matched") out.push(`${h.kind} shown ${world.tick}`);
+        if (h.kind === "keys_won" || h.kind === "keys_lost") end = true;
+      }
+    }
+    console.log(`KEYSNIGHTS seed ${seed}: ${out.length ? out.join("; ") : `no keys_ happening in ${world.tick} ticks`}`);
+  }
+});
