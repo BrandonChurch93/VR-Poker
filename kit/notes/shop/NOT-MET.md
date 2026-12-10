@@ -526,3 +526,9 @@ clock read 9:55:59 PM before it was written and 9:56:42 PM after.
   one-frame draw on the test's night (7 frames) and the held night (4 frames), every frame within budgets.rough;
   with later maps 27,266 px and 9,792 px; with the lamp's chain pulled on tick 603, 4,216 px by 1 or 2 levels.
   A read, not a build: the snap's frame stays NOT MET.
+
+- ADDED 10:21 PM MT, Dec 9, 2026 (clock read). THE LAMP PUT OUT DURING THE SPREAD, MEASURED by the same read with
+  a fifth target A2 (see LENS-SPREAD-WORDS.md, MEASURED AFTER, THIRD): with every number of the materials of the
+  snap's tick kept besides the world and the map, 0 px of 262,144 on the lamp-out night (4,216 px without them),
+  and 0 px on the test's night and the held night. 65 numbers on 33 materials moved on the lamp-out night, 580 B;
+  3 numbers, 36 B, on the other two. A read, not a build: it stays on this list until a built row reads it.

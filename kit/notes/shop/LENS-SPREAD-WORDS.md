@@ -47,7 +47,7 @@ for the frames after, until the target is whole. No draw is added. A copy would 
 Three things here are UNKNOWN and are not hidden by the table:
 1. An instance's own numbers besides its place (a card's face, a stack's colour): which instanced shapes hold them
    and how many bytes. Not read by kept.mjs.
-2. Of the 48 shapes with a shader of their own, which are given a number that moves from tick to tick (the room's
+2. (Read since on three nights: see MEASURED AFTER, THIRD at the foot.) Of the 48 shapes with a shader of their own, which are given a number that moves from tick to tick (the room's
    lamp and neon levels and the flagged mark in src/scenes/room/shapes.ts, the smoke, the liquid, the print's own
    fields). Each such number is 4 B kept; the count is not read. The room's, the smoke's and the liquid's are not
    the shop's files.
@@ -225,3 +225,48 @@ The room the tool takes is budgets.rough less the eye's draw of the scene. The p
 triangles more in a still than the eye's draw of the scene (88 and 179,484 against 87 and 179,482). STATED, not
 read: something the still draws besides the scene. The build's room must be what is left after everything the
 frame draws, not the scene alone; the largest frames above would then stand at 95 and 199,975, and 85 and 199,787.
+
+## MEASURED AFTER, THIRD (10:20 PM MT, Dec 9, 2026, clock read): the materials' numbers, UNKNOWN 2 of (a)
+
+The same tool has a fifth target, A2: as A (world and map of tick T kept), and besides every number of every
+material is kept on the snap's frame and handed over for the lens's part and back after it: the material's own
+numbers, yes-or-noes, colours and vectors, and every number, colour, vector, matrix and array of numbers the
+renderer holds for its shader. The tool also prints which of those were not as they stood on tick T in any frame
+that held a part. On the unpushed scratch merge 194942c1, every shape drawn, about 60 s a night.
+
+| Night | A, world and map kept | A2, and the materials' numbers kept | Numbers that moved | Kept for A2 (the tool's own sum) |
+| --- | --- | --- | --- | --- |
+| the test's night, snap on 600 | 0 px | 0 px | 3 on 3 materials, 36 B | 100 materials, 11,562 values, 111,100 B |
+| the held night, snap on 622 | 0 px | 0 px | 3 on 3 materials, 36 B | 98 materials, 10,709 values, 98,888 B |
+| the lamp's chain pulled on 603 | 4,216 px, the most 2 levels | 0 px | 65 on 33 materials, 580 B | 100 materials, 11,562 values, 111,100 B |
+
+The 3 that move on every night: the smoke's uTime and uWave (16 B each) and the print's own uPrintShare (4 B).
+A is 0 px without them on the first two nights; why they change no px there is not read.
+
+The 30 names that moved on the lamp-out night, by whose file gives them (STATED from the names, the files not
+opened): the room's lampLevel (12 materials), uBulb (13), uLampLevel (2), uFanLampLevel (2), uRailLampLevel,
+uCordTarget, and the bulb's color and diffuse; the men's uHeadFeltLamp, uEyeBulbPos, uEyeBulbColor, uEyeLamp,
+uSalJacketLamp, uBodySkinLamp, uMenHandsTint, uDonnieLowerLidGain, uHeadWrapScale, uDonnieHairGain; the hands'
+uHandFillColor and uHandBulbPos; the cards' uHeldCardFill and uHeldCardFillYou; the smoke's uDown, uLamp, uTime
+and uWave; the lit words' emissive (twice) and emissiveIntensity; the print's uPrintShare. One of these is the
+shop's. The whole list is in the print spread.194942c1.mats.lampout.txt.
+
+What that says of (a) and of bar 3:
+- UNKNOWN 2 of (a) is read on three nights, not in all: a night with a thing these three do not hold (the neon's
+  flicker, the liquid, the flagged mark) may move numbers not named here.
+- MY DEFAULT for the build, named as a default: every number of the material of every shape the lens draws is
+  kept, read from the material and from what the renderer holds for its shader, and NOT a list of names. Its
+  reason: a list is right only for the nights it was read on, and a number added later by another builder would
+  be left out without a row turning red. The bytes are then at most the tool's sum, 111,100 B (it counts the
+  scene's every mesh, shown or not, and counts a number given to 13 materials 13 times); the sum for the lens's
+  drawn shapes alone is not read.
+- The cost of that default is UNKNOWN: up to 11,562 values written over and written back in each frame that
+  holds a part. No ms is said. A list of the 30 names would be 580 B and far fewer writes; I do not take it,
+  for the reason above, and name it so you can rule the other way.
+- Bar 3's proposal stays 0 px, now said with the materials' numbers of tick T kept besides the world and the map.
+  By the tool it is 0 px on all three nights. No build is begun.
+- UNKNOWN 1 of (a) (an instance's own numbers besides its place) is still not read: the tool keeps none and A
+  is 0 px on the nights read, which says only that none of them moved in a way the picture shows there.
+- STATED, not read: three of the head's numbers (uDonnieLowerLidGain, uHeadWrapScale, uDonnieHairGain) stand on
+  one material that three men share and are likely set before each man's draw; the tool sees them "moved" by
+  which man was drawn last. If so they need no keeping; the default above keeps them all the same.

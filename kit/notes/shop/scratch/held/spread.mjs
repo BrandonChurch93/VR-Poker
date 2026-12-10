@@ -20,6 +20,9 @@
 //   leaving-out leaves in), read from the scene at the end of the drawer's own draw.
 // BAR 5 (the eye's picture untouched): every still drawn here, with its part drawn after it, is laid against the
 //   same still of a second page on which nothing is drawn in parts.
+// A2 (the fifth target): as A, and besides the numbers of each drawn shape's MATERIAL are kept: the material's own
+//   plain numbers, yes/no's, colours and vectors, and every number, colour, vector, matrix or run of numbers the
+//   renderer holds for its shader. The ones that are not as they stood on the snap's tick are named with their bytes.
 // Usage: node /tmp/fg/lv/spread.mjs [rough]
 import { readFileSync } from "node:fs";
 import { openPage } from "/home/user/workspace/VR-Poker/tools/lib/page.mjs";
@@ -68,7 +71,7 @@ try {
       lens.updateProjectionMatrix();
       lens.updateMatrixWorld(true);
       const mk = () => new bound.constructor(N, N, { colorSpace: "srgb" });
-      const s = { lens, tg: { whole: mk(), tmp: mk(), A: mk(), B: mk(), C: mk(), D: mk() }, tick0: world.tick };
+      const s = { lens, tg: { whole: mk(), tmp: mk(), A: mk(), A2: mk(), B: mk(), C: mk(), D: mk() }, tick0: world.tick };
       // The shapes: shown, on the lens's layers; the print's fields are hidden in every lens's draw.
       s.fields = [];
       sc.traverse((o) => { if (typeof o.name === "string" && o.name.startsWith("shop.print.field.") && o.isMesh) s.fields.push(o); });
@@ -106,6 +109,56 @@ try {
         for (const [i, f] of s.fields.entries()) f.visible = shown[i];
       }
     };
+    const SKIP = new Set(["version", "id"]);
+    const sizeOf = (val) => (typeof val === "number" || typeof val === "boolean" ? 4 : val && val.isColor ? 12 : val && val.isVector2 ? 8 : val && val.isVector3 ? 12 : val && val.isVector4 ? 16 : val && val.isMatrix3 ? 36 : val && val.isMatrix4 ? 64 : val && typeof val.length === "number" ? 4 * val.length : 0);
+    const plain = (val) => {
+      if (typeof val === "number" || typeof val === "boolean") return val;
+      if (val && (val.isColor || val.isVector2 || val.isVector3 || val.isVector4 || val.isMatrix3 || val.isMatrix4)) return val.clone();
+      if (val && !val.isTexture && typeof val.length === "number" && val.length > 0 && typeof val[0] === "number") return Array.from(val);
+      return undefined;
+    };
+    const same = (a, b) => {
+      if (typeof a === "number" || typeof a === "boolean") return a === b;
+      if (Array.isArray(a)) { if (!b || a.length !== b.length) return false; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; }
+      return a.equals(b);
+    };
+    /** Writes `kept` into the place `holder[key]` holds: a plain number is set, anything else is written into in place. */
+    const setIn = (holder, key, kept) => {
+      const now = holder[key];
+      if (typeof kept === "number" || typeof kept === "boolean") holder[key] = kept;
+      else if (Array.isArray(kept)) { if (now && now.length === kept.length) for (let i = 0; i < kept.length; i++) now[i] = kept[i]; }
+      else if (now && typeof now.copy === "function") now.copy(kept);
+    };
+    const snapMats = (sc, r) => {
+      const map = new Map();
+      sc.traverse((o) => {
+        if (!drawable(o)) return;
+        for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+          if (!m || map.has(m)) continue;
+          const props = {}, uni = {};
+          for (const key of Object.keys(m)) { if (SKIP.has(key)) continue; const val = plain(m[key]); if (val !== undefined) props[key] = val; }
+          const held = r.properties.get(m).uniforms;
+          if (held) for (const [name, slot] of Object.entries(held)) { const val = plain(slot && slot.value); if (val !== undefined) uni[name] = val; }
+          map.set(m, { shape: path(o), props, uni, held });
+        }
+      });
+      return map;
+    };
+    const putMats = (map) => {
+      for (const [m, k] of map) {
+        for (const [key, val] of Object.entries(k.props)) setIn(m, key, val);
+        if (k.held) for (const [name, val] of Object.entries(k.uni)) if (k.held[name]) setIn(k.held[name], "value", val);
+      }
+    };
+    const movedMats = (kept, live, into) => {
+      for (const [m, k] of kept) {
+        const l = live.get(m);
+        if (!l) continue;
+        for (const [key, val] of Object.entries(k.props)) if (key in l.props && !same(val, l.props[key])) into.set(`${k.shape.split(" < ")[0]} | the material's ${key}`, sizeOf(val));
+        for (const [name, val] of Object.entries(k.uni)) if (name in l.uni && !same(val, l.uni[name])) into.set(`${k.shape.split(" < ")[0]} | the shader's ${name}`, sizeOf(val));
+      }
+    };
+    const moved = new Map();
     const snapshot = (sc, s) => {
       const k = { objs: [], mw: [], vis: [], skinned: [], morph: [], inst: [], lights: [], shadows: [], back: sc.background && sc.background.isColor ? sc.background.clone() : sc.background };
       const seen = new Set();
@@ -180,6 +233,7 @@ try {
           out.shapes = s.left.map((p) => ({ name: p.name, calls: p.calls, triangles: p.triangles, see: p.see, odd: p.odd }));
           out.sum = s.left.reduce((a, p) => [a[0] + p.calls, a[1] + p.triangles], [0, 0]);
           s.kept = snapshot(sc, s);
+          s.keptM = snapMats(sc, r);
           out.kept = { things: s.kept.objs.length, skinned: s.kept.skinned.length, morph: s.kept.morph.length, inst: s.kept.inst.length, lights: s.kept.lights.length, maps: s.kept.shadows.length };
           // C: every part on the snap's frame itself, by this frame's room.
           const all = [...s.left];
@@ -225,6 +279,11 @@ try {
             try {
               const got = lensDraw(r, sc, s, s.tg.A, only, s.first);
               row.part = [got.calls, got.triangles];
+              // A2: the materials' numbers too.
+              const liveM = snapMats(sc, r);
+              movedMats(s.keptM, liveM, moved);
+              putMats(s.keptM);
+              try { lensDraw(r, sc, s, s.tg.A2, only, s.first); } finally { putMats(liveM); }
             } finally {
               for (const [o, map, matrix] of now) { o.shadow.map = map; o.shadow.matrix.copy(matrix); }
             }
@@ -247,6 +306,9 @@ try {
         if (!s.left.length) {
           s.done = true;
           out.A = differ(s.px0, read(r, s.tg.A));
+          out.A2 = differ(s.px0, read(r, s.tg.A2));
+          out.moved = [...moved.entries()];
+          { let n = 0, bytes = 0; for (const k of s.keptM.values()) { for (const v of Object.values(k.props)) { n++; bytes += sizeOf(v); } for (const v of Object.values(k.uni)) { n++; bytes += sizeOf(v); } } out.keptM = [s.keptM.size, n, bytes]; }
           out.B = differ(s.px0, read(r, s.tg.B));
           out.D = differ(s.px0, read(r, s.tg.D));
         }
@@ -323,6 +385,12 @@ try {
       log(`MEASURED [${tier}] whole after ${r.frames.length} frames (ticks ${r.frames[0].tick} to ${r.frames.at(-1).tick}); the largest frame ${worst[0]} draws and ${worst[1]} triangles`);
       const H = (d) => `${d.n} px (over 4 levels apart ${d.n4}, over 16 ${d.n16}, over 64 ${d.n64}; the most ${d.most})`;
       log(`MEASURED [${tier}] px of 262144 that differ from the one-frame draw of the snap's tick: A (kept world, kept maps) ${H(r.A)}; B (kept world, later maps) ${H(r.B)}; D (nothing kept) ${H(r.D)}`);
+      log(`MEASURED [${tier}] A2 (as A, and the materials' numbers kept): ${H(r.A2)}`);
+      const names = new Map();
+      for (const [key, bytes] of r.moved) { const name = key.split(" | ")[1]; const at = names.get(name) ?? [0, 0, []]; at[0]++; at[1] += bytes; at[2].push(key.split(" | ")[0]); names.set(name, at); }
+      log(`MEASURED [${tier}] kept for A2: ${r.keptM[0]} materials of the scene's meshes, points and lines (shown or not), ${r.keptM[1]} numbers, colours, vectors and arrays, ${r.keptM[2]} B in all`);
+      log(`MEASURED [${tier}] numbers of materials not as they stood on the snap's tick, in any frame that held a part: ${r.moved.length} on ${new Set(r.moved.map(([k]) => k.split(" | ")[0])).size} shapes' materials, ${r.moved.reduce((a, [, b]) => a + b, 0)} B in all`);
+      for (const [name, [count, bytes, shapes]] of names) log(`MOVED [${tier}] ${name}: ${count} materials, ${bytes} B (${shapes.slice(0, 8).join(", ")}${shapes.length > 8 ? ", ..." : ""})`);
       if (r.E) log(`MEASURED [${tier}] E, ONE whole draw of the kept world on the frame after the snap's (tick ${r.E.tick}): with that frame's map ${H(r.E.later)}; with the kept map ${H(r.E.kept)}`);
     } else log(`NOT WHOLE [${tier}] after ${r.frames.length} frames`);
     if (r.bar5) log(`MEASURED [${tier}] BAR 5: each still with its part drawn after it against the same still on a second page with no parts: ${r.bar5.map(([f, n, of]) => `tick ${f * PER} ${n} px of ${of}`).join("; ")}`);
