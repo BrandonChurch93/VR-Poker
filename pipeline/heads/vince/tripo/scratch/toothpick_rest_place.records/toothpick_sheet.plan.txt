@@ -1,0 +1,38 @@
+THE BLIND SHEET OF THE TOOTHPICK REST PLACE TRIAL (lead's B5540 (1)). Written by /root/vince_head_second before any of its stills is drawn.
+The make 2ef19747 (film blob 71d6282d, rough blob b176a7e3) against the placed pair (film ce2108cb, rough b8de1b3f). Nothing is placed or named by it.
+Said first: the make's gate is NOT MET on T9 (5 browser rows: lit stick px on the upper teeth at C6.21 frame 40), on T3 (both tiers) and T4 (rough);
+the sheet reads the LOOK of the lift, which no row reads. It does not say what answer is good.
+
+THE ROWS: 12 pairs = film and rough x three faces x two eyes, the make beside the placed pair, by lot; a copy of F2's cell at the left of every row;
+one NULL row (one cell twice, px for px); one row that shows an earlier row's two cells again WITH THEIR SIDES CHANGED (px for px the same two cells).
+14 rows, one PNG, every cell cut at drawn size from a 1280 x 720 still, no scaling. Order of rows, which stands at A, the null row's kind and file and
+the changed row's kind: by lot (os.urandom). Nothing on the sheet names a cell.
+  THE FACES, as the game's page lays them (preset hand.before-draw, seed 1987), each said by its state:
+    rest   THE PAGE'S REST: the man idle, no line, tick 1,260 (the page lays no preset on him; the first mouth's read: mouth shapes at 0).
+    laugh  THE PAGE'S LAUGH: line C6.21, the laugh begun at tick 1,200, the still 60 ticks on (B5150). NOT the presets' laugh: presets.json's
+           faces.laugh (mouthSmile 1.0, jawOpen 0.3, mouthLowerDown 1.0) is laid by no page I can draw; the hold's reading of 1.79 mm and 1.71 mm off
+           the skin stands at that preset, and is asked of the page's laugh as a place to look at, not as a claim.
+    spoken ONE SPOKEN FRAME, chosen by the files before any draw: among Vince's 156 line files with a jawOpen curve (public/faces/<id>.json, tree
+           a47f466e) the frame of greatest jawOpen: line C6.07 ("Don't"), frame 14 of 156 at 60 Hz, jawOpen 98 of 255, vince_toothpickBite 255 of 255.
+           The man says C6.07 from tick 1,200; the still at tick 1,214. What the page laid at each still (every shape not 0, the stick's own place)
+           is read back from the page's scene and kept in weights.jsonl; if the page lays no jawOpen there, the row is named so and not shown as spoken.
+  THE EYES: close (seat 1's eye, 13.3 degrees: 0,1.25,0.898 to -0.827,1.26,0) and the seat (seat 1's eye at its own 70 degrees: to -0.859,1.23,0).
+  THE CUTS (640 x 400, middles in the still, those of sheet m477): rest close 598,470; laugh close 545,470; the seat 644,366 at every face; the
+  spoken frame is cut as rest. F2's cell: its rest cell (middle 600,585) for rest and spoken rows, its laugh cell (1810,565) for the laugh rows.
+THE DRAWS: four page runs, ONE at a time (the make film, the placed film, the make rough, the placed rough), each one page that draws its six
+  stills one after another (the drawer's copy proofb29s.mjs: named cameras, the spoken face, the read-back). CHECK BEFORE THE SHEET: the placed
+  film's rest close and laugh close stills of the run are set px for px against the stills in hand drawn one a run (sheet m477's); if they differ,
+  the run's stills are not used and each cell is drawn in a run of its own.
+THE QUESTIONS (things that can be described; A, B and F2 by the same rule; SEEN with the view's size, MEASURED with the rule in numbers):
+  (a) how many px differ between A and B, the greatest difference, and the box they lie in.
+  (b) the stick against the lower lip: does it lie on the lip, sink into it, or stand off it with skin or dark between (how many px off, where)?
+  (c) the stick against the upper lip and the upper teeth: does it touch the upper lip; does it lie over a tooth or cross one; is a tooth seen
+      where the stick is; how many px of the stick lie on the teeth's light?
+  (d) the stick's inner end: is it in sight; does it stop free in the mouth's dark; does anything of the stick show inside the mouth?
+  (e) where the stick leaves the lips (x, y in the cell), its length outside the lips in px, its slope; in which of A and B it stands higher; which is
+      nearer F2's in place, length and slope.
+  (f) the lips beside the stick: is the lips' line parted there; is there a gap, a dent or a lit edge beside the stick in one and not in the other?
+  (g) by eye at the cells' own px, first thing first: THE SAME or NOT THE SAME; which row shows the same picture twice; which row shows another
+      row's two pictures with their sides changed.
+  (h) anything else at the mouth that A or B has and F2 has not.
+THE KEY goes to the lead alone, in a mail of its own, when the sheet goes to the clerk.
