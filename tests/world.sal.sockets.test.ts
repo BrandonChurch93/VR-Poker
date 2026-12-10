@@ -203,7 +203,7 @@ describe("B1801 (4) & B1900 Sal +0.12 brow-to-lid socket fill (both tiers)", () 
       }
     }, 180_000);
 
-    it.fails("NOT MET on film 2f17afb7 (lift +2.62 vs >= 3.0): lifts Sal's left socket band L by 3.0..9.0 above 0.24 baseline on film", () => {
+    it("lifts Sal's left socket band L by 3.0..9.0 above 0.24 baseline on film", () => {
       const dL = res.lifted.sockL.L - res.base.sockL.L;
       expect(dL, `film sockL lift ${dL.toFixed(2)}`).toBeGreaterThanOrEqual(3.0);
       expect(dL, `film sockL lift ${dL.toFixed(2)}`).toBeLessThanOrEqual(9.0);
