@@ -1,0 +1,134 @@
+THE FOUR WALK ROWS AND THE SECOND-TURN FILE'S SECONDS (the lead's B5871 (3) and (4))
+Written 7:36 AM MT, Dec 10 (clock read). Scratch builds only, named to no one. No row rewritten; no pin, timeout or bar moved; no mend named.
+
+A. THE LINES OF 68c9eb2579cad25a0bdb457c40decaada7a10ea2, read by files, no build (STATED from the code, not counted)
+--- src/scenes/men/drawn.ts 247-266 (what is counted; the walk is kept for one going-over)
+247:   // WALKED ONCE A GOING-OVER (the lead's B3686, Dec 8, 2026: "can the list be walked once a draw"). What is drawn of
+248:   // a start of the list on a tick is a function of that start, the starts before it and the tick, and `at` asks it
+249:   // of the start before ahead of every early return; `lateOf` asks it again where a start began on the clock's end
+250:   // of the clip before it, so each such start in the list doubled the walks. MEASURED on b17daecd, rough, night.first
+251:   // seed 3, every 4th tick: Donnie, the walks of a start a draw 3.8 with 1 start in the list, 118 with 8, 1,339 with
+252:   // 16 (the most 4,017, tick 52296); 0.438 ms a draw with 1 start, 1.829 with 16. What a start of the list drew on a
+253:   // tick, and how late its clip is, are now kept for this one going-over (nothing is kept from one call to the
+254:   // next, so a slice made by hand is read as it stands): tests/men.walk holds the count.
+255:   const drew: Map<number, Drawn>[] = [];
+256:   const lateWas: (number | undefined)[] = [];
+257:   const at = (start: Readonly<StartOf>, i: number, t: number, until?: number): Drawn => {
+258:     if (i === 0 || until !== undefined || start !== history[i - 1]) return walk(start, i, t, until);
+259:     const kept = (drew[i] ??= new Map());
+260:     let d = kept.get(t);
+261:     if (!d) kept.set(t, (d = walk(start, i, t, until)));
+262:     return d;
+263:   };
+264:   const walk = (start: Readonly<StartOf>, i: number, t: number, until?: number): Drawn => {
+265:     WALKED.starts++;
+266:     const elapsed = Math.floor((t - start.since) / k);
+--- src/scenes/men/drawn.ts 195-197 (drawnAt makes a new going-over)
+195: export const drawnAt = (book: Book, s0: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Drawn => {
+196:   const s = seenBy(book, s0, k);
+197:   return goingOver(book, s, k, names).at(startOf(s), 0, tick, s.actionUntil);
+--- src/scenes/men/sip.ts 457
+457: export const PACE_BACK_STEPS: Readonly<Record<"Vince" | "Donnie", number>> = { Vince: 34, Donnie: 34 };
+--- src/scenes/vince/built/man.ts 610-624
+610:               for (let i = 1; i <= PACE_BACK_STEPS.Vince && paceStep - i >= 1; i++) {
+611:                 const wasTick = s.actionSince + (steps - 1 - i) * k;
+612:                 if (s.lookSince > wasTick) break;
+613:                 const nowWas: Now = performanceAt(s, wasTick, k, names);
+614:                 if ((nowWas.as === "PLAYS" && sips.has(nowWas.name)) !== sip) break;
+615:                 const drawnWas: Now = man.reach ? man.reach.drawnOf(world, s, nowWas, (of) => enteredOf(of ?? s, k, names)) : nowWas;
+616:                 const heldWas = sips.has(nowWas.name) && nowWas.step > 0 ? boundOn(nowWas.name) : null;
+617:                 poseDrawn(drawnWas);
+618:                 settle();
+619:                 const bandWas = shouldersBandAt(paceStep - i);
+620:                 const offsWas = sip ? 0 : lookOffsAt(sips, nowWas, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince);
+621:                 turns.unshift(faceOf(wasTick, offsWas, heldWas, { before: pace.before, band: bandWas, sip }, true).shoulders.yaw);
+622:                 paces.unshift(bandWas - shouldersBandAt(paceStep - i - 1));
+623:                 far = paceStep - i;
+624:               }
+--- src/scenes/donnie/built/man.ts 560-573
+560:             for (let i = 1; i <= PACE_BACK_STEPS.Donnie && paceStep - i >= 1; i++) {
+561:               const wasTick = s.actionSince + (steps - 1 - i) * k;
+562:               if (s.lookSince > wasTick) break;
+563:               const nowWas: Now = performanceAt(s, wasTick, k, names);
+564:               if ((nowWas.as === "PLAYS" && sips.has(nowWas.name)) !== sip) break;
+565:               const drawnWas: Now = man.reach ? man.reach.drawnOf(world as ThingsOf, s, nowWas, (of) => enteredOf(of ?? s, k, names)) : nowWas;
+566:               poseDrawn(drawnWas);
+567:               settle();
+568:               const bandWas = shouldersBandAt(paceStep - i);
+569:               const offsWas = sip ? 0 : lookOffsAt(sips, nowWas, undefined, undefined, SIP_RELEASE.Donnie);
+570:               turns.unshift(faceOf(wasTick, offsWas, { before: pace.before, band: bandWas, sip }, true).shoulders.yaw);
+571:               paces.unshift(bandWas - shouldersBandAt(paceStep - i - 1));
+572:               far = paceStep - i;
+573:             }
+--- src/scenes/men/headsum.ts 519-530
+519:         for (let i = 1; i <= PACE_BACK_STEPS[man] && paceStep - i >= 1; i++) {
+520:           const wasTick = s.actionSince + (steps - 1 - i) * k;
+521:           if (s.lookSince > wasTick) break;
+522:           const nowWas = drawnAt(book, s, wasTick, k, names);
+523:           if (isSip(nowWas) !== sip) break;
+524:           const drawnWas = lateDrawn(table.late, world as unknown as LateWorld, s, nowWas, spec.clipOf, (of) => enteredAt(book, of, k, names));
+525:           const heldWas = sips.has(nowWas.name) && nowWas.step > 0 ? boundOn(nowWas.name) : null;
+526:           const bandWas = shouldersBandAt(paceStep - i);
+527:           turns.unshift(faceOn(laidOf(drawnWas), wasTick, sip ? 0 : offsOf(nowWas), heldWas, { before: pace.before, band: bandWas, sip }, true).shoulders.yaw);
+528:           paces.unshift(bandWas - shouldersBandAt(paceStep - i - 1));
+529:           far = paceStep - i;
+530:         }
+--- performanceAt is drawnAt
+src/scenes/donnie/built/played.ts:165:export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Now => drawnAt(BOOK, s, tick, k, names);
+src/scenes/vince/built/played.ts:176:export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Now => drawnAt(BOOK, s, tick, k, names);
+
+READ SO: the rows ask that one draw, and one asking of the head's sum, walk the list no more than 10 times for each start in it.
+The full walk asks inside one draw what was drawn on each of up to 34 earlier steps; each ask is a new going-over and walks the list anew.
+A FIT, not a count: 34 x 6 = 204 beside the 247 (Vince, 6 in the list), 34 x 14 = 476 beside the 535 (Donnie, 14). Which ask in a turn carries how many: NOT READ.
+
+B. tests/men.secondturn ALONE ON THE BASE fc23c308 AND ON THE SURE STOP 23878801, ONE CHAIN (MEASURED)
+07:30:50 begin s_base fc23c30843ef760924d986ce9301de1c05a9bcfe free 2100 MB load 0.82 0.65 0.53
+07:32:24 end s_base free 2100 MB load 1.22 0.90 0.64
+07:32:24 begin s_build 23878801e022dd266199ca641dff51d3adc2daa4 free 2100 MB load 1.22 0.90 0.64
+07:34:41 end s_build free 2100 MB load 1.22 1.01 0.72
+--- s_base
+start 07:30:50 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2100 MB load 0.82 0.65 0.53 pid 22631
+now HEAD fc23c30843ef760924d986ce9301de1c05a9bcfe status lines 0
+tsc | exit 0 | lines 0 | 5 s
+men.secondturn | Tests  6 passed (6) | 85 s | free 2046 -> 2046 MB | load 1.45 0.79 0.57 -> 1.22 0.90 0.64 | status lines 0
+END 07:32:23 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2100 MB load 1.22 0.90 0.64
+MEASURED Vince, sip.1 cut by "call" then "raise": 19.8 s, 1746 second starts
+MEASURED Vince, sip.2 cut by "call" then "raise": 18.6 s, 1746 second starts
+MEASURED Donnie, sip.1 cut by "call" then "raise": 14.5 s, 1082 second starts
+MEASURED Donnie, sip.2 cut by "call" then "raise": 13.5 s, 1002 second starts
+MEASURED Donnie, sip.3 cut by "call" then "raise": 14.9 s, 1158 second starts
+      Tests  6 passed (6)
+   Duration  84.40s (transform 2.23s, setup 0ms, import 2.85s, tests 81.34s, environment 0ms)
+--- s_build
+start 07:32:24 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2100 MB load 1.22 0.90 0.64 pid 23492
+now HEAD 23878801e022dd266199ca641dff51d3adc2daa4 status lines 0
+tsc | exit 0 | lines 0 | 5 s
+men.secondturn | Tests  1 failed | 5 passed (6) | 130 s | free 2046 -> 2046 MB | load 1.20 0.90 0.64 -> 1.24 1.02 0.72 | status lines 0
+END 07:34:41 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2100 MB load 1.22 1.01 0.72
+MEASURED Vince, sip.1 cut by "call" then "raise": 30.5 s, 1746 second starts
+MEASURED Vince, sip.2 cut by "call" then "raise": 29.3 s, 1746 second starts
+MEASURED Donnie, sip.1 cut by "call" then "raise": 22.0 s, 1082 second starts
+MEASURED Donnie, sip.2 cut by "call" then "raise": 20.1 s, 1002 second starts
+MEASURED Donnie, sip.3 cut by "call" then "raise": 23.1 s, 1158 second starts
+Error: Test timed out in 30000ms.
+      Tests  1 failed | 5 passed (6)
+   Duration  128.42s (transform 2.41s, setup 0ms, import 3.07s, tests 125.12s, environment 0ms)
+
+C. THE HOLDS' ROW (B5871 (1), (2)): agent/men-glass-holds-holdsrow 40bf684358c50e547e4bf19fd5359747498001ff on ea76e03e5e66dcc887ca2289add74dfab0f0b201
+start 07:28:35 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 status lines 0 free 2101 MB load 0.81 0.31 0.40 pid 20087
+now HEAD ea76e03e5e66dcc887ca2289add74dfab0f0b201 status lines 0 free 2046 MB | vince film head 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843
+tsc | exit 0 | lines 0 | 7 s
+BEFORE scene.men.holds | Tests  1 failed | 14 passed (15) | 12 s | free 2046 -> 2046 MB | load 1.44 0.47 0.45 -> 1.74 0.58 0.48 | status lines 0
+men:holds | exit 0 | 12 s | lines 4 | free 2046 MB
+men:holds --check | exit 0 | 11 s | lines 4
+status after the command: 2 lines
+AFTER (made files in the tree, uncommitted: a count, not a proof) scene.men.holds | Tests  15 passed (15) | 10 s | free 2046 -> 2046 MB | load 1.53 0.60 0.49 -> 1.74 0.68 0.52
+restored: status lines 0
+END 07:29:31 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2100 MB load 1.68 0.69 0.52
+start 07:29:58 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2100 MB load 1.11 0.63 0.51 pid 21615
+now HEAD 40bf684358c50e547e4bf19fd5359747498001ff status lines 0
+tsc | exit 0 | lines 0 | 5 s
+scene.men.holds | Tests  15 passed (15) | 10 s | free 2046 -> 2046 MB | load 1.34 0.69 0.53 -> 1.29 0.70 0.54 | status lines 0
+men.sipaim | Tests  8 passed (8) | 3 s | free 2046 -> 2046 MB | load 1.29 0.70 0.54 -> 1.26 0.70 0.54 | status lines 0
+men.lipsplace | Tests  6 passed (6) | 3 s | free 2046 -> 2046 MB | load 1.26 0.70 0.54 -> 1.24 0.71 0.54 | status lines 0
+END 07:30:22 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2100 MB load 1.24 0.71 0.54
