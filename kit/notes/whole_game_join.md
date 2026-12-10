@@ -5862,3 +5862,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Back reader (STATED), 3:08 AM: the men's set on Z128 running since 2:39:51 AM.
 - Running: tests/men. unit by name (73 files), then nights tests/scene. tests/men.
 - Clock reads: 2:59:47, 3:04:17, 3:08:38 AM.
+
+### 3:27 AM MT, Dec 10: heartbeat
+- PR97's second step (tests/men. unit, 73 files by name, on bfa3d3fa) running since 3:08:35 AM; 6 file lines printed in its log at 3:26 AM (MEASURED by grep on /tmp/n20_B_l_t75_top_men_u.log). The chain is alive (pid 26565). Nothing laid.
+- Third reader (STATED), 3:15 AM: 11 of 83 files of the browser whole on bfa3d3fa, 9 failed rows, all named; off the list none; tests/shop.leveledge.browser 16 of 16, tests/page.opaquesort 5 of 5, tests/page.firstframe 9 of 9.
+- Clock reads: 3:13:27, 3:17:57, 3:22:26, 3:26:37 AM.
