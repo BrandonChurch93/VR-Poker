@@ -1,0 +1,35 @@
+tri102.py: the nearest-point sum gave the made-up numbers' own answers (2, 5, 1.5, 0.5 and the second triangle for the fourth): yes
+tri102.py: VT102f sha256 20dd89b6b85da7e3
+tri102.py: file B sha256 e46e8164da9b7d0c
+tri102.py: file A sha256 51a5f218f7f630fc
+   the eyes (m): E0 (+0.000, +1.250, +0.898); L20 (-0.145, +1.250, +1.036); the laugh's peak as the page lays it; the box x 300..980, y 330..719
+tri102.py: (L0) VT102f from L20: THROUGH on 31 px, 138 cells, all on lining triangle 43156 (31 px, 138 cells, x 781..783, y 430..454, triangles [43156]): MET
+   VT102f: 24524 rows, 43171 triangles; triangle 43156 is of kind 'lining', rows [24484, 24483, 24253] (mouth_interior, mouth_interior, mouth_interior)
+tri102.py: (L2) the side's check: of 27391 skin triangles before E0, 'the face looks to the eye' by the triangle's own turn (taken as it stands) agrees with 'drawn as a front' by the lay on 100.000 in 100 (99.9 or more): MET
+   the triangle at the laugh: sides 11.7, 37.9, 40.7 mm (rows 24484-24483, 24483-24253, 24253-24484); 861 points spread evenly over it
+   against the showing skin (1122 of its triangles within 60 mm): the three rows stand 24484 0.14 mm outside; 24483 3.22 mm inside; 24253 3.78 mm inside
+      of the 861 points: 157 outside (18.2 in 100 of the triangle's area), the farthest 1.31 mm; 704 inside, the deepest 4.05 mm; within 0.50 mm of the surface 194; the least distance 0.00 mm
+      the points outside lie 0.0 to 22.5 mm from row 24484, 10.4 mm or more from row 24483, 18.2 mm or more from row 24253
+   against the skin behind the lips (656 of its triangles within 60 mm): the three rows stand 24484 0.00 mm on it; 24483 0.00 mm on it; 24253 37.42 mm inside
+      of the 861 points: 627 outside (72.8 in 100 of the triangle's area), the farthest 32.82 mm; 223 inside, the deepest 37.42 mm; within 0.50 mm of the surface 41; the least distance 0.00 mm
+      the points outside lie 0.3 to 35.8 mm from row 24484, 0.3 mm or more from row 24483, 4.9 mm or more from row 24253
+   the mouth's corner on that side (of 108 rows held both by showing skin and by skin behind the lips, the one farthest to that side at rest): row 6424, rest +45.5, -107.2, +29.1 mm; from it at the laugh: row 24484 45.0 mm; row 24483 33.9 mm; row 24253 53.1 mm; the triangle's nearest point 33.9 mm
+   the 138 THROUGH cells from L20, set back on the triangle (off its plane by 0.000 mm at the most): they lie 7.4 to 22.3 mm from row 24484, 10.4 to 20.8 from row 24483, 18.4 to 33.3 from row 24253; 40.4 to 45.1 mm from the corner's row; against the showing skin 138 outside by 0.00 to 1.28 mm, 0 inside by up to 0.00 mm
+tri102.py: (L1) file B (the joiner's top d3a519d4's, e46e8164) from E0: THROUGH on 0 px, the seam with showing skin behind it on 46 px, 11.9 px in area (0 px; 46 px, 11.9): MET
+   file B (the joiner's top d3a519d4's, e46e8164): 28273 rows, 50600 triangles; the mouth's inside 11515 triangles, the seam 148, lining 4104
+   from L20, the whole box: THROUGH on 0 px, 0 cells (nowhere); the seam with showing skin behind it on 39 px, 83 cells (x 514..781, y 420..446)
+   from L20, the line's place x 771..793, y 420..464: THROUGH on 0 px, 0 cells; the seam with showing skin behind it on 5 px, 7 cells, before the skin by 0.01 to 0.21 mm
+   where the triangle's three rows rest, the nearest rows of this file: row 6689 (skin) 0.00 mm off; row 6687 (skin, behind the lips) 0.00 mm off; row 3007 (skin) 8.07 mm off; one triangle joins the three: no
+      row 6689 is held by 3 triangles: skin behind the lips 3
+      row 6687 is held by 2 triangles: skin behind the lips 2
+      row 3007 is held by 6 triangles: showing skin 6
+tri102.py: file A (main's, blob fde4464d, 51a5f218): WITHOUT A CHECK OF ITS OWN
+   file A (main's, blob fde4464d, 51a5f218): NOT READ: KeyError: 'skinBehindTheLips'
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5796/tri102.py", line 87, in <module>
+    m = lay(glb, shares, L20); K1, tid1, zf1, zs1, thr1, sthr1 = read(m); KNm = m["KN"]; tl, sl = cut(thr1, LINE), cut(sthr1, LINE)
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5796/tri102.py", line 14, in lay
+    n = {"EYE_": eye}; sys.argv = ["bar4s.py", "x", glb, POSE, shares, "asthestill"]; exec(HEAD.replace(KEY, "eye = np.array(EYE_, float);"), n); return n
+                                                                                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'skinBehindTheLips'
+tri102.py: no bar is put on any file here; the three rows of B5796 (1) stay on the list by name whatever is read
