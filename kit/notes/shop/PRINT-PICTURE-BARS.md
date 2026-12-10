@@ -507,3 +507,32 @@ f94cef8e it reads 0 px at D and D + 60 (the print at rest where, STATED from one
 felt in the still) and is cut on the way (32 and 27 px where a field lifted 0.3 mm more shows 77 and 69; cause
 UNKNOWN). The first table has named his way a fault of his build and not offered. The line is not reworded and
 not built on while that way is open: red by name.
+
+## HELD by the lead's B5687 (11:01 PM MT, Dec 9, 2026). Written 11:05 PM MT.
+
+The first table no longer offers c6fa7092 and where a print goes is not ruled. Until it is:
+- P17.3 above (new words for "not on nothing" and P10) is NOT STANDING: no row is worded anew for those three
+  reds. It was written at 10:58 PM, before B5687; it stays here unstruck, marked by this line.
+- P17.2's rows are pushed (TEST 8f4a19ab, 10:59 PM, before B5687 was read) and are RED at my tip: 3 of 10 in
+  tests/shop.printpicture.test.ts and tests/shop.marks.test.ts. Their mend is written and read (10 of 10 on the
+  unpushed merge) and is NOT committed: it is held as a patch outside the repo. It belongs with a print that is
+  away until H; it goes in, or the TEST is taken back by a commit, on the lead's word.
+- P17.4 and P17.5 are reads; nothing is built on them.
+
+P15, THE TICK IT SHOULD READ (words only, no test edited; the lead's B5687 (3)).
+As it stands P15 reads the snap's frame, T + 2. On a build that keeps the print away until H that frame holds no
+print of the table's in the room: its own print says "0 shape hidden, 0 print in the room", and its 0 px is
+green on nothing.
+The tick it should read is THE FIRST TICK ON WHICH THE SNAP'S OWN PRINT IS IN THE ROOM: the first tick the
+print's thing in world.things has a `where` other than "away". The row finds that tick from the world, tick by
+tick, and does not take it from a sum. MEASURED on f94cef8e, the camera at rest: T + 2 + shop.printOutTicks,
+tick 662 for the snap of tick 600; with the camera away at H it is later (the first table's words: the first
+tick the camera is back), which is why it is found and not summed.
+What it asks there, in two lines:
+  (1) NOT ON NOTHING: with the table's prints hidden, at least 1 shape is hidden and 1 print is in the room.
+  (2) THE PICTURE HOLDS NO PRINT OF ITS OWN SNAP: the print's target at that tick is the target of the snap's
+      frame, 0 px differing (the picture was drawn on T + 2, when its print was away, and is not drawn again).
+A third line could be asked and is NOT mine to set: the row's own draw through the lens at that tick with the
+table's prints hidden against the same draw with them shown, the px printed. 0 px there would say the print
+does not stand in the lens's view where it first lies. That is a bar on the print's place, which is not ruled;
+I print the number and bar nothing until the lead says.
