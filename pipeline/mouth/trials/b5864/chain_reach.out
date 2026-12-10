@@ -1,0 +1,22 @@
+the file read: sha256 20dd89b6b85da7e3990392445940320868886a87f20d7dc11e2a7e753ac7c512
+the base tree: HEAD b581e6db7d37679ff6d6a1959c96f95dabb93501; status: [?? pipeline/mouth/proofb29.mjs ]
+the switch is laid:  1 file changed, 11 insertions(+); proofb29.mjs: 1 line added
+6:58:18 AM before the draw C_std: root 811 MB, /dev/shm 2649 MB, load 1.17, memory 5446 MB
+guard ok load 1.17 mem 5446 13:58:18
+C_std: 84 s; bandOut: null /dev/shm/mi/b5864/C_std/vince_film_cam_laugh.png 
+C_std: 1246243 B, sha256 ff7226ed5ebb9871; bandOut: null
+6:59:42 AM before the draw C_headout: root 811 MB, /dev/shm 2648 MB, load 3.17, memory 5456 MB
+guard ok load 3.17 mem 5455 13:59:42
+C_headout: 79 s; bandOut: {"triangles":43171,"index":129513,"placesChanged":86342,"casts":true,"shadowCalls":16,"afterCalls":16} /dev/shm/mi/b5864/C_headout/vince_film_cam_laugh.png 
+C_headout: 1248616 B, sha256 305414f935a4114c; bandOut: {"triangles":43171,"index":129513,"placesChanged":86342,"casts":true,"shadowCalls":16,"afterCalls":16}
+7:01:01 AM before the compare: root 811 MB, /dev/shm 2647 MB, load 3.62, memory 5456 MB
+C_std: bandOut: null
+C_headout: bandOut: {"triangles": 43171, "index": 129513, "placesChanged": 86342, "casts": true, "shadowCalls": 16, "afterCalls": 16}
+(H0) C as it stands against Report 347's C_std: 0 px differ, greatest step 0 of 255: MET
+(H1) the switch's own count: MET
+(H2) the whole head out of the shadow pictures against as it stands: 10456 px differ of 921600, greatest step 60 of 255 at x 607, y 427 (as it stands [112, 87, 67], head out [172, 140, 116]); box x 557..682, y 287..540: MET
+     head out lighter in 10407 px, darker in 49, same light 0; mean step of light +13.67, greatest lighter +56.3, greatest darker -7.8
+     px by greatest step: 1..1: 928, 2..3: 1205, 4..7: 1695, 8..15: 2291, 16..31: 3139, 32..63: 1198, 64..255: 0
+     inside the cut x 552..711, y 335..424 (the mouth's cut of b5852_shadow.png): 2796 px differ, greatest step 59
+(S4) the scratch clone is back at d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b; status: [?? pipeline/mouth/proofb29.mjs ]; proofb29.mjs against its copy: same; 'bandOut' left in load.ts: 0; in proofb29.mjs: 0
+7:01:02 AM the end (done): root 811 MB, /dev/shm 2647 MB
