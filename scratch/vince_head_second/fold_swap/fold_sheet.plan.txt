@@ -1,0 +1,17 @@
+THE BLIND SHEET OF THE ROUGH FOLD SWAP (bar F8; lead's B5571 (12), B5592 (A)). Written by /root/vince_head_second, clock read 8:23:58 PM MT, Dec 9, 2026,
+before the sheet's tool is run. The made rough (blob 08b19ebd, unplaced) against the placed rough (b8de1b3f). Nothing is placed or named by it.
+Said first: the stills are already drawn (page runs 1 and 2 of rough_fold_swap.px.print.txt) and their px are counted: from the seat 9, 15 and 7 px
+differ, from the close camera 143, 407 and 181. The sheet reads the LOOK, which no row reads. It does not say what answer is good.
+THE ROWS: 6 pairs = rough x three faces (the page's rest; the page's laugh C6.21 tick 60; the spoken frame C6.07 tick 14) x two eyes (close 13.3
+degrees; the seat at 70), the make beside the placed, sides by lot; one NULL row (one cell twice, px for px); one row that shows an earlier row's two
+cells again WITH THEIR SIDES CHANGED. 8 rows, one PNG, every cell cut 640 x 400 at drawn size from a 1280 x 720 still, no scaling; the cuts' middles
+are the toothpick sheet's: rest close 598,470; laugh close 545,470; the spoken frame as rest; the seat 644,366. No cell of the copy is on it.
+Order of rows, which stands at A, the null row's kind and file, the changed row's kind: by lot (os.urandom); drawn again if one file stands at A in
+every pair. Nothing on the sheet names a cell. THE KEY is written outside the tree, is pushed nowhere and goes to the lead alone, in a mail of its own.
+THE QUESTIONS (to the clerk with the sheet; things that can be described, A and B by the same rule):
+  (a) by eye at the cells' own px, first thing first, each row: THE SAME or NOT THE SAME; which row shows the same picture twice; which row shows
+      another row's two pictures with their sides changed.
+  (b) where a row is NOT THE SAME: where in the cell (x, y), how many px wide and high, and what is seen there in A and in B.
+  (c) the skin between the lower lip and the chin, in A and in B: any dark mark, light mark, crease, notch or edge; where; how many px.
+  (d) how many px differ between A and B, the greatest difference, the box they lie in.
+  (e) anything else in which A and B differ, and anything on the skin under the lower lip that both have.
