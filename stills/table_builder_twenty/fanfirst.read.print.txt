@@ -1,0 +1,51 @@
+SAL'S FAN, THE FIRST TICK OF A LAY-DOWN: THE ONE BUILD READ AGAINST ITS WORDS (fanfirst.bar.words.txt, 923463de)
+table_builder_twenty, Dec 10, 2026, 1:11 AM MT. Every number MEASURED on this machine unless said. Headset: UNKNOWN.
+Timing rows were read with up to 16 files in one run, beside each other; no ms number here is a bar.
+
+A  agent/blender-table-trial-fanfirst       a3f8d1246eb5b111687e4ab40fbe5a55217907e4 (the red row, on 26d2d379)
+                                            b3dfa1e05fb3e735cc9fd253b8cdb3faabab99f7 (the mend, cards.ts alone, +20 -5)
+B  agent/blender-table-trial-fanfirst-line  cfd0688d58634e04a86826590d561ee59dfdd0cb (A laid on 0f22bc1a by git merge)
+C  agent/blender-table-trial-fanfirst-men   9ab02d10859c7db7f6dce5724e8336de88f13d80 (A laid on 19c93e12 by git merge)
+
+F1  MET. On 26d2d379 with the row: 2 failed, 1 passed (11/12 on the tick a lay-down starts; 1/12 on the tick a
+    take-up turns). On b3dfa1e0: 3 passed. salFanUp on T to T+13 of a lay-down:
+    1.0000 0.8889 0.7778 0.6667 0.6667 0.5556 0.4444 0.3333 0.3333 0.2222 0.1111 0.0000 0.0000 0.0000
+F2  MET. C, seed 2, tick 31,056, as drawn: card.5 26.5, card.10 26.5, card.38 26.5, card.39 26.5, card.40 26.5 mm
+    (forecast 26 to 28). Tick 31,057: 47.0, 48.4, 48.0, 48.7, 47.6 mm (forecast 47.0 to 48.7).
+F3  MET. 19c93e12 itself: fansteps and loosesteps red, 2 failed and 5 passed, "over 60 mm by the table 2 (Sal 2)",
+    the largest 60.5 mm. C: fansteps 6 passed, loosesteps 1 passed; over 60 mm by the table 0; fansteps' largest
+    55.8 mm (tick 57,091, card.8, Sal doing "sip", a later tick of a way); loosesteps' largest 58.6 mm (tick
+    16,096, stack.Vince.5). B: fansteps 6 passed and loosesteps 1 passed, as on 0f22bc1a; fansteps' largest
+    55.7 mm (tick 26,361, card.17), loosesteps' 58.6 mm, the same on both.
+F4  MET. twonights 2 passed on 0f22bc1a and on B.
+F5  MET. Seed 2's whole night drawn at every tick with the three men built, 0f22bc1a against B: 2,909 lines
+    (965 ends of a way between row and hand, 1,944 events), the two prints the same bytes,
+    sha256 247b69976de5100793958e57d8ac9ed7d742c5f1a812f373554329bc5a7729eb. No landing and no sound moved.
+F6  MET as counts, with one line of the words wrong: on 0f22bc1a keysend has 3 rows and all 3 are red (the keys'
+    build is on its own trial branch, not on this line); I wrote "halves (5a) and (5b)". The 14 files on
+    0f22bc1a: 13 files green, keysend red; 78 passed, 3 failed. On B: the same 13 and 1; 78 passed, 3 failed;
+    the new row's 3 passed beside them. Per file, both: keysend 0/3, serve.arcs 4, twonights 2, loosesteps 1,
+    physics 5, resilience 8, tier-and-engine 3, turnshort 2, fansteps 6, cards 16, audio-and-events 4,
+    touchtick 5, handsteps 16, touchlate 6.
+    Of the 61 MEASURED lines the 14 files print, one number differs: fansteps' "a standing card's middle from
+    the man's left hold, the farthest at an end (the bar 150 mm)": Sal 92.5 mm before, 81.1 mm after.
+F7  MET. On A: tsc 0 lines; approved 15 OK and 0 changed; new WeakMap in src/scenes/table 4; imports from
+    src/shop in src/scenes/table 0; no line in src/hands (the mend is cards.ts alone).
+
+R1  The forecast (0 ticks) was wrong as worded. The world keeps a way's ticks to six places (10.666667), so
+    the played share and the card's own differ by a few 1e-8 on nearly every tick: B 5,806 of 5,822 card-ticks
+    over 1e-9. Over 1e-6: 4,070 on 0f22bc1a, 565 on B. On all of those the card is drawn at its own share (in
+    his fan with the played share the lesser: 0 card-ticks on both). The greatest, 1.0 at tick 8,319, card.3:
+    the card's own share 0, the played share 1.
+R2  The forecast (at most 49 mm) was wrong: it held for tick 31,057's ways alone. C, seed 2, the tick after a
+    lay-down starts, 190 card-ticks: the greatest 55.1 mm (tick 57,081, card.8, Sal doing "sip"; a way of
+    496 mm). B: 54.3 mm (tick 55,065, card.8). None over 60 mm.
+
+THE STEP AT TICK 30,968, on my line 0f22bc1a (deal the draw starts there after "puff his cigar"; the parent
+6a1c325a itself is not held here): before the mend 46.4, 47.5, 47.2, 47.9, 46.8 mm; after 12.1 mm each, which
+is his hold's step alone. The first twelfth was taken there too; his hold stepped 12.1 mm there and 26.5 mm at
+31,056 on the men's merge.
+
+NOT READ: Vince's and Donnie's played share; seeds other than 2; the film; the headset.
+TOOLS: tools/fanfirst.mkprobe.py (writes the reading copy of tests/table.fansteps.test.ts; never committed to a
+code branch).
