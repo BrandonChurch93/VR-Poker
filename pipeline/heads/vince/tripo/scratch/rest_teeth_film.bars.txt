@@ -1,0 +1,62 @@
+rest_teeth_film.bars.txt -- Vince's head, FILM tier alone: LINE 6 OF THE STANDING LIST (the lead's B5774 (6): the worst open line by my
+own order, in words with its bars first, then ONE scratch build on it).
+Written by /root/vince_head_second, clock read 3:17:05 AM MT, Dec 10, 2026, BEFORE any tool, sum, make, test or draw of this build exists.
+A words-only commit. No bar below is reworded after a number is read against it (rule (d), B5365 (1)). Red on any bar closes this
+line's build (B5774 (6)). Nothing is placed, nothing is named to anyone, no sheet is laid without the lead's word.
+The film file is 9,989,532 B against a limit of 10,000,000 B (spare 10,468 B).
+
+WHY THIS LINE
+  The order of the standing list (not_met_list.print.txt, second writing 21bd36f3) is: I rows red in the gate, both tiers before one.
+  Lines 1 to 5 are parked as the toothpick; line 7 is the joiner's file. Line 6 is the first line of I that is open and mine:
+  "At rest light parts of the mouth show between the lips (lead's B4554 (2)), FILM alone: 38 cells with no weight at all from the
+  proofs' eye, bar 0" [tests/faces.head.vince.test.ts row 996].
+
+WHAT IS IN SIGHT AS THESE BARS ARE WRITTEN (said so that no bar is thought blind of it)
+  The placed pair's own test log (fold_swap/faces_head.placed.txt, scratch/vince_head_second-tools fd964a78), its four lines of this row
+  on film: his resting face, front: 0 cells of the light parts; his resting face, the proofs' eye: 0; no weight at all, front: 0; no
+  weight at all, the proofs' eye: the upper teeth 38 cells (of 0.05 mm) in 33 columns from 11.46 to 13.31 mm across, the tallest
+  0.10 mm; the lower teeth, the gums, the tongue 0. Rough: 0 in all four.
+  NOT in sight: which points and triangles of the upper teeth those 38 cells are, what stands before and beside them, how the film
+  file stores its rows. No file of this build has been made, in memory or on disk; nothing of it has been summed, tested or drawn.
+
+THE BUILD, ONE, on the placed film (blob ce2108cb, 9,989,532 B); the rough is not opened for writing.
+  (1) Points of the UPPER TEETH (the head's draw, _PART 1) alone are moved, in their POSITION rows at rest alone: no more than 24
+      points, each by no more than 0.50 mm from its placed place. No shape's row, no triangle, no other row of any point, no picture,
+      no other draw of the file is changed. Which points and how far is set by a SUM BY FILES first (the test row's own count laid on
+      the film's rows in memory with the points moved): the smallest move, in steps of 0.05 mm, at which the count reads 0 in all four
+      cells, and one step more as spare. The sum is printed and pushed before the make is written.
+  (2) If the sum finds that no move inside (1) reads 0 in all four cells, no make is written and the build is closed on this line with
+      the sum's numbers.
+
+THE BARS
+  Q1 (the line's own bar, as the test words it). On the made film: 0 cells of the upper teeth, the lower teeth, the gums and the tongue
+      between the lips in all four cells of row 996 (his resting face and no weight at all, from the front and from the proofs' eye).
+  Q2 (nothing else in the file). The made film differs from the placed film in the POSITION rows of the points named by the sum and in
+      nothing else: every other byte of the file is the placed file's (the POSITION accessor's own smallest and greatest numbers may
+      change if a moved point holds one; said by name if so). Counted by a compare of the two files, byte for byte.
+  Q3 (the film's length). The made film is no more than 9,989,532 B: no byte is added; the spare stays 10,468 B or more.
+  Q4 (the rough). The rough file is the placed one, blob b8de1b3f, 3,539,896 B, not written. src/, config/, OWN_POSE.Vince: no change.
+  Q5 (the head's test, tests/faces.head.vince.test.ts, the made film with the placed rough). Red rows: the placed pair's 11 by name
+      less this row on film, that is 10, and no other; 5 expected failures as on the placed pair, the same five by name; no row that
+      passes on the placed pair is red. The numbers of rows 540, 585, 596, 665, 719 (the toothpick's, parked) are printed beside the
+      placed pair's; they are counts beside the make and no bar.
+  Q6 (the faces' owner's rows that name Vince: tests/faces.laugh-shapes.test.ts, tests/faces.laugh-squeeze.test.ts,
+      tests/faces.eye-disc-drawn.test.ts). Each row naming Vince holds the state it holds on the placed pair (passes, or stands as an
+      expected failure); none is red. The teeth rows' gap of row 114 stays inside its band.
+  Q7 (the draws; each is named with its purpose, B5424 (2); ONE at a time, scratch emptied and memory and disk written before each).
+      Draw A, ONLY IF the placed film's six stills by drawS.sh (seat 1 at 1280 x 720 and the close cut, at rest, at the laugh C6.21 tick
+      60 and spoken C6.07) of blob ce2108cb are not in hand: the placed film; purpose: the stills the make is counted against.
+      Draw B: the made film, the same six stills; purpose: to count the px that differ from the placed film's.
+      Counted in each still: px whose Lum differs by more than 3.0, paler and darker apart (B5641 (3): both counts stand beside the
+      make). The bars: rest seat 0 px; rest close no more than 6 px; laugh seat and spoken seat no more than 8 px each; laugh close
+      and spoken close no more than 150 px each; in the three close stills every such px lies in x 380..719, y 400..619; in the
+      rest close still no px in that box is paler by more than 3.0 Lum in the make than in the placed.
+  Q8 (the gate, whole, gate5.sh, nothing beside it; the made film with the placed rough). tsc exit 0. Red rows: the placed pair's 14 by
+      name less this row on film, that is 13, and no other, save a row that holds the film file by its sha256 or its length, said by
+      name if there is one. Expected failures as on the placed pair (20).
+  Q9 (the joiner's B446). npx tsc --noEmit exit 0 and tests/table.dealjoin.test.ts, tests/shop.economy-stress.test.ts,
+      tests/hands.playthrough.test.ts each alone, each passing, with its time; no timeout lengthened.
+
+THE ORDER: these bars -> the sum's tool -> the sum's print -> (the make's tool -> the make's print) -> Q5, Q6 -> the draw(s), Q7 ->
+Q8, Q9. Tool and print are two commits. The gate is run only if Q1 to Q7 are MET. No second change is summed before the make's gate
+has read (B5526 (3)). The make is on scratch: not placed, not named, no sheet, until the lead's word.
