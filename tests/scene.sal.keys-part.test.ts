@@ -93,6 +93,8 @@ const WRIST_ROOM_DEG = 0.01;
 const EPS_M = 0.000001;
 /** (g): how far inside all six faces of a piece a drawn point must stand to be counted inside it (room for the sum). */
 const SKIN_ROOM_M = 0.0001;
+/** (h): the most the joint of his right elbow may step in a tick of the part, metres (the wrist rows' 60 mm; B5688 (1)). */
+const ELBOW_STEP_MOST_M = 0.06;
 const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 const mm = (p: readonly number[]) => `(${p.map((x) => (x * 1000).toFixed(1)).join(", ")})`;
 const shown = (world: World, kind: string) => (world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === kind);
@@ -338,6 +340,82 @@ describe("B5664 (1): the keys' part, the dealer's right hand against his money",
       expect(pieces, "his money is on the table").toBeGreaterThan(0);
       expect(boneUnder, "(f) no bone of his right hand under the top of his money").toBe(0);
       expect(skinIn, "(g) no point of the drawn hand inside a piece of his money").toBe(0);
+    }, 300_000);
+  }
+});
+
+/** B5688 (1): one read of his right elbow's joint through the part, kept by night and tier so (h) and (i) read the same ticks. */
+interface ElbowRead { lost: number; since: number; until: number; ticks: number; stepMost: number; stepAt: number; over: number[]; under: number[]; lowest: number; lowestAt: number }
+const elbowReads = new Map<string, Promise<ElbowRead>>();
+const readElbow = (tier: "film" | "rough", seed: number): Promise<ElbowRead> => {
+  const key = `${tier} ${seed}`;
+  let got = elbowReads.get(key);
+  if (!got) {
+    got = (async (): Promise<ElbowRead> => {
+      await readTheList();
+      const man = await joinFromDisk(tier);
+      seatSal(man, config);
+      takeAway.push(registerSalHandSteps(man, config));
+      const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const world = night.engine.world as World;
+      let lost = -1;
+      for (let i = 0; i < 400_000 && !world.game.over; i++) {
+        night.engine.step(1);
+        if (shown(world, "keys_lost")) { lost = world.tick; break; }
+      }
+      const joint = man.root.getObjectByName("forearm_R");
+      if (!joint) throw new Error("no bone forearm_R");
+      const at = new THREE.Vector3(), was = new THREE.Vector3();
+      const out: ElbowRead = { lost, since: -1, until: -1, ticks: 0, stepMost: 0, stepAt: -1, over: [], under: [], lowest: Infinity, lowestAt: -1 };
+      for (let i = 0; lost > 0 && i < 2000 && !world.game.over; i++) {
+        const sal = world.men.Sal!;
+        if (out.since < 0 && sal.action === ACTION) { out.since = sal.actionSince; out.until = sal.actionUntil; }
+        man.drawAt(world, world.tick);
+        man.root.updateMatrixWorld(true);
+        joint.getWorldPosition(at);
+        if (out.since >= 0 && world.tick <= out.until + 12) {
+          const age = world.tick - out.since;
+          out.ticks++;
+          if (age >= 1) {
+            const step = at.distanceTo(was);
+            if (step > out.stepMost) { out.stepMost = step; out.stepAt = age; }
+            if (step > ELBOW_STEP_MOST_M + EPS_M) out.over.push(age);
+          }
+          const up = at.y - TABLE.feltY;
+          if (Math.hypot(at.x, at.z) < TABLE.radius && up < -EPS_M) {
+            out.under.push(age);
+            if (up < out.lowest) { out.lowest = up; out.lowestAt = age; }
+          }
+        }
+        was.copy(at);
+        if (out.since >= 0 && world.tick >= out.until + 12) break;
+        night.engine.step(1);
+      }
+      return out;
+    })();
+    elbowReads.set(key, got);
+  }
+  return got;
+};
+const agesOf = (a: number[]): string => (a.length ? `${a.length} ticks (ages ${a.join(", ")})` : "no tick");
+
+describe("B5688 (1): the keys' part, the joint of the dealer's right elbow", () => {
+  for (const seed of NIGHTS) for (const tier of ["film", "rough"] as const) {
+    it.skipIf(!builtOnDisk(tier))(`${tier}: night.first, seed ${seed}: (h) the joint of his right elbow steps no more than ${ELBOW_STEP_MOST_M * 1000} mm in a tick of the part`, async () => {
+      const r = await readElbow(tier, seed);
+      console.log(`KEYS' PART, HIS RIGHT ELBOW (h) ${tier}, seed ${seed}: keys_lost ${r.lost}, "take the keys" ${r.since} to ${r.until}, ${r.ticks} ticks read; the joint's largest step in a tick ${(r.stepMost * 1000).toFixed(1)} mm (age ${r.stepAt}); over ${ELBOW_STEP_MOST_M * 1000} mm on ${agesOf(r.over)}`);
+      expect(r.lost, "keys_lost was shown").toBeGreaterThan(0);
+      expect(r.since, 'the dealer did "take the keys"').toBeGreaterThan(0);
+      expect(r.ticks, "every tick of the part was read").toBe(r.until + 12 - r.since + 1);
+      expect(r.stepMost, "(h) the joint's largest step in a tick").toBeLessThanOrEqual(ELBOW_STEP_MOST_M + EPS_M);
+    }, 300_000);
+    it.skipIf(!builtOnDisk(tier))(`${tier}: night.first, seed ${seed}: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge`, async () => {
+      const r = await readElbow(tier, seed);
+      console.log(`KEYS' PART, HIS RIGHT ELBOW (i) ${tier}, seed ${seed}: keys_lost ${r.lost}, "take the keys" ${r.since} to ${r.until}, ${r.ticks} ticks read; under the felt inside the table's edge (${(TABLE.radius * 1000).toFixed(0)} mm) on ${agesOf(r.under)}${r.under.length ? `, the lowest ${(-r.lowest * 1000).toFixed(1)} mm under at age ${r.lowestAt}` : ""}`);
+      expect(r.lost, "keys_lost was shown").toBeGreaterThan(0);
+      expect(r.since, 'the dealer did "take the keys"').toBeGreaterThan(0);
+      expect(r.ticks, "every tick of the part was read").toBe(r.until + 12 - r.since + 1);
+      expect(r.under.length, "(i) ticks the joint is under the felt inside the table's edge").toBe(0);
     }, 300_000);
   }
 });
