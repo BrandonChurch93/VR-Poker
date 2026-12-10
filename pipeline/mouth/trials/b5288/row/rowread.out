@@ -1,0 +1,28 @@
+==== film, the made file 30fd4eeb (the row's): still vt94c_made/vince_film_cam_aaWidest.png
+   the mask on the still (a check, not a bar): upper teeth by part 1105 px, middle luma 192.6; whole-skin px 111579, middle luma 126.6; the tongue by part 9527 px, still px x 580..724, y 502..586
+   LINE 1, the row's: the tongue's px that read R over G 1.55 to 2.60: 6662 px (0.699 of the tongue's); middle colour (157, 95, 80); luma middle 107.3; R over G middle 1.636 (quarter points 1.573 and 1.690); the number's middle 0.493 (0.455 and 0.528); px under 0.25: 0
+   LINE 2, beside: all the tongue's px by part: 9527 px (1.000 of the tongue's); middle colour (176, 112, 96); luma middle 124.3; R over G middle 1.580 (quarter points 1.545 and 1.670); the number's middle 0.459 (0.438 and 0.519); px under 0.25: 0
+   LINE 3, beside, not a bar: line 1 with Lum 50 to 125 laid on top: 4167 px (0.437 of the tongue's); middle colour (135, 79, 66); luma middle 89.9; R over G middle 1.677 (quarter points 1.638 and 1.701); the number's middle 0.515 (0.487 and 0.532); px under 0.25: 0
+   of the tongue's px: R over G under 1.55 on 2857, over 2.60 on 8; Lum over 125 on 4690, under 50 on 466
+   THE ROW on this file: R over G NOT MET (1.636 against 1.637 to 2.455); the number MET (0.493 against 0.462 to 0.694)
+   THE CEILING by part, (u3)'s own bar: MET (0.4590 against 0.55)
+   if line 3 were the row's: R over G MET, the number MET
+==== film, the twin e681627e (beside, not the row's): still vt94c_twin/vince_film_cam_aaWidest.png
+   the mask on the still (a check, not a bar): upper teeth by part 1105 px, middle luma 192.6; whole-skin px 111579, middle luma 126.6; the tongue by part 9527 px, still px x 580..724, y 502..586
+   LINE 1, the row's: the tongue's px that read R over G 1.55 to 2.60: 4078 px (0.428 of the tongue's); middle colour (120, 70, 57); luma middle 79.7; R over G middle 1.678 (quarter points 1.638 and 1.702); the number's middle 0.522 (0.497 and 0.532); px under 0.25: 0
+   LINE 2, beside: all the tongue's px by part: 9527 px (1.000 of the tongue's); middle colour (161, 124, 114); luma middle 132.5; R over G middle 1.311 (quarter points 1.155 and 1.667); the number's middle 0.301 (0.142 and 0.516); px under 0.25: 4597
+   LINE 3, beside, not a bar: line 1 with Lum 50 to 125 laid on top: 3390 px (0.356 of the tongue's); middle colour (123, 72, 59); luma middle 81.8; R over G middle 1.685 (quarter points 1.657 and 1.704); the number's middle 0.523 (0.500 and 0.532); px under 0.25: 0
+   of the tongue's px: R over G under 1.55 on 5441, over 2.60 on 8; Lum over 125 on 5255, under 50 on 463
+   THE ROW on this file: R over G MET (1.678 against 1.637 to 2.455); the number MET (0.522 against 0.462 to 0.694)
+   THE CEILING by part, (u3)'s own bar: MET (0.3014 against 0.55)
+   if line 3 were the row's: R over G MET, the number MET
+==== rough, the carried file ad91a0d7 (the row's): still vt94c_rough/vince_rough_cam_aaWidest.png
+   the mask on the still (a check, not a bar): upper teeth by part 1340 px, middle luma 181.7; whole-skin px 110838, middle luma 130.9; the tongue by part 8266 px, still px x 580..719, y 500..578
+   LINE 1, the row's: the tongue's px that read R over G 1.55 to 2.60: 5853 px (0.708 of the tongue's); middle colour (135, 78, 59); luma middle 89.0; R over G middle 1.692 (quarter points 1.640 and 1.720); the number's middle 0.556 (0.536 and 0.566); px under 0.25: 0
+   LINE 2, beside: all the tongue's px by part: 8266 px (1.000 of the tongue's); middle colour (154, 91, 70); luma middle 102.9; R over G middle 1.653 (quarter points 1.516 and 1.711); the number's middle 0.542 (0.474 and 0.562); px under 0.25: 241
+   LINE 3, beside, not a bar: line 1 with Lum 50 to 125 laid on top: 4633 px (0.560 of the tongue's); middle colour (131, 76, 57); luma middle 86.3; R over G middle 1.705 (quarter points 1.673 and 1.723); the number's middle 0.560 (0.547 and 0.567); px under 0.25: 0
+   of the tongue's px: R over G under 1.55 on 2397, over 2.60 on 16; Lum over 125 on 2898, under 50 on 733
+   THE ROW on this file: R over G MET (1.692 against 1.637 to 2.455); the number MET (0.556 against 0.462 to 0.694)
+   THE CEILING by part, (u3)'s own bar: MET (0.5424 against 0.55)
+   if line 3 were the row's: R over G MET, the number MET
+THE ROW (MET only if both numbers hold on both tiers, on the made film file and the carried rough file): NOT MET (film NOT MET, rough MET). The ceiling 0.55 by part: film MET, rough MET.

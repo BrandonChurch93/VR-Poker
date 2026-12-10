@@ -1,0 +1,29 @@
+==== film, the made file 30fd4eeb: made/vince-head.film.glb sha256 30fd4eeb; rows 24524, triangles 43171; the lips' rim 196 rows
+   the rows raised: upper teeth 804 (jawOpen moves them 2.470 mm at most), upper gum 162 of 324 gum rows (jawOpen moves the upper gum 4.485 mm at most, the lower gum 35.401 mm at least; the lower teeth 58.643 mm at most)
+   the front: 0.0 degrees off the front (across +0.0, up +0.0)
+   the proofs' eye: 18.9 degrees off the front (across -18.8, up -2.0)
+   seat 1's eye at the rest still: 3.0 degrees off the front (across -2.1, up +2.1); the eye 1085 mm from the rim's middle; the head's scale on the page 1.0000
+-- the upper row and its gum raised 0.00 mm in the head (the knob upperShiftMm [0, +0.0000, 0] in the piece's own mm at the fit's scale 1.84; + is up: fit_mouth.py adds the knob to the piece's y, the same y that lowerRowUpMm adds to and lowerToothSink takes from)
+   no weight at all, the front, 1964 by 294 cells: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0; not asked: the lining 0, the skin behind the lips 103990, nothing 0
+   no weight at all, the proofs' eye, 1873 by 296 cells: the upper teeth 38, the lower teeth 0, the gums 0, the tongue 0 in 33 columns from 11.46 to 13.31 mm across, the tallest 0.10 mm; not asked: the lining 0, the skin behind the lips 94098, nothing 0
+   no weight at all, seat 1's eye at the rest still, 1964 by 305 cells: the upper teeth 12, the lower teeth 0, the gums 0, the tongue 0 in 12 columns from -5.45 to -0.65 mm across, the tallest 0.05 mm; not asked: the lining 0, the skin behind the lips 103423, nothing 0
+   his resting face, the front, 2009 by 275 cells: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0; not asked: the lining 0, the skin behind the lips 38752, nothing 0
+   his resting face, the proofs' eye, 1902 by 268 cells: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0; not asked: the lining 0, the skin behind the lips 37226, nothing 0
+   his resting face, seat 1's eye at the rest still, 2007 by 284 cells: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0; not asked: the lining 0, the skin behind the lips 39254, nothing 0
+-- the upper row and its gum raised 0.10 mm in the head (the knob upperShiftMm [0, +0.0543, 0] in the piece's own mm at the fit's scale 1.84; + is up: fit_mouth.py adds the knob to the piece's y, the same y that lowerRowUpMm adds to and lowerToothSink takes from)
+   no weight at all, the front, 1964 by 294 cells: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0; not asked: the lining 0, the skin behind the lips 103990, nothing 0
+   no weight at all, the proofs' eye, 1873 by 296 cells: the upper teeth 38, the lower teeth 0, the gums 0, the tongue 0 in 33 columns from 11.46 to 13.31 mm across, the tallest 0.10 mm; not asked: the lining 0, the skin behind the lips 94098, nothing 0
+   no weight at all, seat 1's eye at the rest still, 1964 by 305 cells: the upper teeth 12, the lower teeth 0, the gums 0, the tongue 0 in 12 columns from -5.45 to -0.65 mm across, the tallest 0.05 mm; not asked: the lining 0, the skin behind the lips 103423, nothing 0
+   his resting face, the front, 2009 by 275 cells: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0; not asked: the lining 0, the skin behind the lips 38752, nothing 0
+   his resting face, the proofs' eye, 1902 by 268 cells: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0; not asked: the lining 0, the skin behind the lips 37226, nothing 0
+   his resting face, seat 1's eye at the rest still, 2007 by 284 cells: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0; not asked: the lining 0, the skin behind the lips 39254, nothing 0
+-- the upper row and its gum raised 0.15 mm in the head (the knob upperShiftMm [0, +0.0815, 0] in the piece's own mm at the fit's scale 1.84; + is up: fit_mouth.py adds the knob to the piece's y, the same y that lowerRowUpMm adds to and lowerToothSink takes from)
+   no weight at all, the front, 1964 by 294 cells: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0; not asked: the lining 0, the skin behind the lips 103990, nothing 0
+   no weight at all, the proofs' eye, 1873 by 296 cells: the upper teeth 38, the lower teeth 0, the gums 0, the tongue 0 in 33 columns from 11.46 to 13.31 mm across, the tallest 0.10 mm; not asked: the lining 0, the skin behind the lips 94098, nothing 0
+   no weight at all, seat 1's eye at the rest still, 1964 by 305 cells: the upper teeth 12, the lower teeth 0, the gums 0, the tongue 0 in 12 columns from -5.45 to -0.65 mm across, the tallest 0.05 mm; not asked: the lining 0, the skin behind the lips 103423, nothing 0
+   his resting face, the front, 2009 by 275 cells: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0; not asked: the lining 0, the skin behind the lips 38752, nothing 0
+   his resting face, the proofs' eye, 1902 by 268 cells: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0; not asked: the lining 0, the skin behind the lips 37226, nothing 0
+   his resting face, seat 1's eye at the rest still, 2007 by 284 cells: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0; not asked: the lining 0, the skin behind the lips 39254, nothing 0
+SUM at 0.00 mm: the row's four cells (resting face front, proofs; no weight front, proofs) [0, 0, 0, 38]; from seat 1's eye (no weight, resting face) [12, 0]
+SUM at 0.10 mm: the row's four cells (resting face front, proofs; no weight front, proofs) [0, 0, 0, 38]; from seat 1's eye (no weight, resting face) [12, 0]
+SUM at 0.15 mm: the row's four cells (resting face front, proofs; no weight front, proofs) [0, 0, 0, 38]; from seat 1's eye (no weight, resting face) [12, 0]

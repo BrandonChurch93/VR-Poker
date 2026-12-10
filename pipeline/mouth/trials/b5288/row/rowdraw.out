@@ -1,0 +1,5 @@
+vt94c_rough rough wide before: root 409 MB, /dev/shm 3030 MB, load 0.08, mem 5844 MB, 5:47:26 PM; head ad91a0d7e99d
+guard ok load 0.08 mem 5847 00:47:27
+vt94c_rough rough wide: 22 s; /dev/shm/mi/lit/vt94c_rough/vince_rough_cam_aaWidest.png 
+192 bake.rough.note;150 log.rough.wide.txt;927285 vince_rough_cam_aaWidest.png;
+vt94c_rough rough wide after: root 409 MB, /dev/shm 3029 MB, 5:47:49 PM
