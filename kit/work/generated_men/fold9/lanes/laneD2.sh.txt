@@ -1,0 +1,11 @@
+#!/bin/bash
+cd /tmp/gen/h19z || exit 1
+W=/tmp/gen/wr/fold9
+echo "free MB $(df -m /tmp | tail -1 | awk '{print $4}') before fingercut" >> $W/times
+cp $W/zz_fingercut.test.ts tests/zz_fingercut.test.ts
+S=$(date +%s)
+npx vitest run --project unit tests/zz_fingercut.test.ts > $W/fingercut.log 2>&1; E=$?
+rm -f tests/zz_fingercut.test.ts
+echo "fingercut Vince BASE (h19z, 1713e7ab) exit $E $(( $(date +%s) - S )) s (two lanes, ended $(TZ=America/Boise date +%H:%M:%S))" >> $W/times
+gzip -kf $W/fingercut.log
+touch $W/fingercut.done

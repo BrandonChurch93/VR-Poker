@@ -1,0 +1,8 @@
+#!/bin/bash
+W=/tmp/gen/wr/fold9; export GIT_NO_LAZY_FETCH=1
+cd /tmp/gen/h19z
+for ms in Vince:2 Vince:3 Vince:1987 Donnie:3 Donnie:2 Donnie:1987; do mn=${ms%%:*}; sd=${ms##*:}; echo "free MB $(df -m /tmp | tail -1 | awk '{print $4}') before nearform $mn seed $sd" >> $W/times
+  if [ $mn = Vince ]; then F="Va:g:0,0,1,0.75,0.5,0.25,0,0;Vb:gb:0,0,1,0.75,0.5,0.25,0,0"; else F="Da:g:1,1,1,0.1875,0.5,0.25,0,0;Db:g:1,1,1,0.1875,0.125,0.0625,0,0"; fi
+  s=$(date +%s); FORMS="$F" MAN=$mn SEED=$sd npx vitest run --project unit tests/zz_nearform.test.ts > $W/nearform.$mn.s$sd.log 2>&1; e=$?
+  echo "nearform $mn BASE (h19z, 1713e7ab) seed $sd exit $e $(( $(date +%s)-s )) s (two lanes, ended $(TZ=America/Boise date +%T))" >> $W/times
+done; rm -f tests/zz_nearform.test.ts; touch $W/nearform.done

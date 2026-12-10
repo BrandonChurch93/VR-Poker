@@ -1,0 +1,18 @@
+ARMP rows 56
+the base's laid wrist (pos.base4) against the ARMP wrist, largest difference over 56 places: 2.929 mm
+BASE: places 56; shoulder to the asked wrist beyond 499.5 mm: 0; beyond it by more than 0.2 mm: 0 on 0 folds; largest shoulder-to-wrist 492.50 mm (seed 2 stamp 43094 T1+28), that is -7.00 mm against 499.5
+     by step, the largest shoulder-to-wrist mm: 345.69 372.04 409.62 452.08 492.08 492.50 492.50 492.50
+A2: places 56; shoulder to the asked wrist beyond 499.5 mm: 6; beyond it by more than 0.2 mm: 4 on 3 folds; largest shoulder-to-wrist 506.13 mm (seed 1987 stamp 22648 T1+16), that is +6.63 mm against 499.5
+     seed 1987 stamp 22648 T1+16: asked 506.13 mm from the shoulder, 6.63 mm beyond 499.5
+     seed 3 stamp 32584 T1+16: asked 506.12 mm from the shoulder, 6.62 mm beyond 499.5
+     seed 1987 stamp 78624 T1+16: asked 505.13 mm from the shoulder, 5.63 mm beyond 499.5
+     seed 1987 stamp 22648 T1+20: asked 499.70 mm from the shoulder, 0.20 mm beyond 499.5
+     by step, the largest shoulder-to-wrist mm: 370.80 398.21 436.87 472.98 506.13 499.70 492.50 492.50
+Da: places 56; shoulder to the asked wrist beyond 499.5 mm: 6; beyond it by more than 0.2 mm: 4 on 3 folds; largest shoulder-to-wrist 506.13 mm (seed 1987 stamp 22648 T1+16), that is +6.63 mm against 499.5
+     seed 1987 stamp 22648 T1+16: asked 506.13 mm from the shoulder, 6.63 mm beyond 499.5
+     seed 3 stamp 32584 T1+16: asked 506.12 mm from the shoulder, 6.62 mm beyond 499.5
+     seed 1987 stamp 78624 T1+16: asked 505.13 mm from the shoulder, 5.63 mm beyond 499.5
+     seed 1987 stamp 22648 T1+20: asked 499.70 mm from the shoulder, 0.20 mm beyond 499.5
+     by step, the largest shoulder-to-wrist mm: 370.80 398.21 436.87 457.23 506.13 499.70 492.50 492.50
+Db: places 56; shoulder to the asked wrist beyond 499.5 mm: 0; beyond it by more than 0.2 mm: 0 on 0 folds; largest shoulder-to-wrist 495.56 mm (seed 1987 stamp 22648 T1+16), that is -3.94 mm against 499.5
+     by step, the largest shoulder-to-wrist mm: 370.80 398.21 436.87 457.23 495.56 494.29 492.50 492.50

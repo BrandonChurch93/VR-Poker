@@ -1,0 +1,4 @@
+#!/bin/bash
+W=/tmp/gen/wr/fold9
+until [ -e $W/foldcardvince.base.done ]; do sleep 3; done
+bash $W/bottle3/run7.sh "1987" D

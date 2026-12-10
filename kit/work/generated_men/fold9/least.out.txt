@@ -1,0 +1,40 @@
+folds: Vince 23, Donnie 7; grid of offsets 0 to 40.0 mm by 0.5; offsets on n = 7, 8 (T1+24, T1+28) held at 0
+Vince: THE BASE: largest step 57.75 mm; steps over 55.0: 51 of 184; by step 39.4 39.4 39.1 57.3 57.8 57.8 57.7 44.5; seat px largest 40.09
+  Vince, any offset on n = 1..6: THE LEAST LARGEST STEP 49.82 mm with offsets (n = 0..8) [0.0, 12.5, 25.5, 40.0, 31.0, 21.0, 10.5, 0.0, 0.0]; by step 48.4 48.7 48.6 49.6 49.8 49.6 49.6 44.5; seat px largest 37.87
+     every step at or under 54.5: least largest offset 16.5 mm, offsets [0.0, 0.0, 0.0, 16.5, 13.0, 9.0, 4.5, 0.0, 0.0]; largest step 54.48; by step 39.4 39.4 50.6 54.3 54.5 54.2 54.2 44.5; seat px largest 38.21, by step 30.0 30.0 38.2 37.7 37.4 36.2 35.2 22.8
+     every step at or under 54.0: least largest offset 19.0 mm, offsets [0.0, 0.0, 0.0, 19.0, 15.0, 10.0, 5.0, 0.0, 0.0]; largest step 53.82; by step 39.4 39.4 52.6 53.8 53.7 53.8 53.8 44.5; seat px largest 39.78, by step 30.0 30.0 39.8 37.4 36.8 35.9 34.9 22.8
+     every step at or under 53.0: least largest offset 23.5 mm, offsets [0.0, 0.0, 4.0, 23.5, 18.5, 12.5, 6.5, 0.0, 0.0]; largest step 52.99; by step 39.4 42.1 53.0 53.0 52.9 53.0 52.6 44.5; seat px largest 39.98, by step 30.0 32.5 40.0 36.7 36.2 35.3 34.1 22.8
+  Vince, no offset on T1 (n = 1): THE LEAST LARGEST STEP 51.16 mm with offsets (n = 0..8) [0.0, 0.0, 15.5, 33.0, 25.5, 17.0, 8.5, 0.0, 0.0]; by step 39.4 50.9 51.2 50.9 51.0 51.1 51.1 44.5; seat px largest 39.89
+     every step at or under 54.5: least largest offset 16.5 mm, offsets [0.0, 0.0, 0.0, 16.5, 13.0, 9.0, 4.5, 0.0, 0.0]; largest step 54.48; by step 39.4 39.4 50.6 54.3 54.5 54.2 54.2 44.5; seat px largest 38.21, by step 30.0 30.0 38.2 37.7 37.4 36.2 35.2 22.8
+     every step at or under 54.0: least largest offset 19.0 mm, offsets [0.0, 0.0, 0.0, 19.0, 15.0, 10.0, 5.0, 0.0, 0.0]; largest step 53.82; by step 39.4 39.4 52.6 53.8 53.7 53.8 53.8 44.5; seat px largest 39.78, by step 30.0 30.0 39.8 37.4 36.8 35.9 34.9 22.8
+     every step at or under 53.0: least largest offset 23.5 mm, offsets [0.0, 0.0, 4.0, 23.5, 18.5, 12.5, 6.5, 0.0, 0.0]; largest step 52.99; by step 39.4 42.1 53.0 53.0 52.9 53.0 52.6 44.5; seat px largest 39.98, by step 30.0 32.5 40.0 36.7 36.2 35.3 34.1 22.8
+  Vince, no offset on T1; n = 2 at most 2.0; n = 4 at most 10.0; n = 5 at most 7.5: THE LEAST LARGEST STEP 55.29 mm with offsets (n = 0..8) [0.0, 0.0, 2.0, 18.5, 10.0, 7.0, 3.5, 0.0, 0.0]; by step 39.4 40.7 50.6 50.2 55.3 54.9 54.9 44.5; seat px largest 38.15
+     every step at or under 54.5: NOT REACHED on this grid
+     every step at or under 54.0: NOT REACHED on this grid
+     every step at or under 53.0: NOT REACHED on this grid
+Donnie: THE BASE: largest step 57.07 mm; steps over 55.0: 7 of 56; by step 14.9 38.3 52.4 57.1 57.1 52.4 16.1 7.1; seat px largest 59.06
+  Donnie, any offset on n = 1..6: THE LEAST LARGEST STEP 45.84 mm with offsets (n = 0..8) [0.0, 31.0, 38.5, 31.5, 19.5, 7.5, 0.0, 0.0, 0.0]; by step 45.6 45.6 45.5 45.7 45.8 45.5 16.1 7.1; seat px largest 56.15
+     every step at or under 54.5: least largest offset 6.0 mm, offsets [0.0, 0.0, 4.0, 6.0, 3.0, 0.0, 0.0, 0.0, 0.0]; largest step 54.28; by step 14.9 42.2 54.3 54.2 54.3 52.4 16.1 7.1; seat px largest 60.28, by step 18.5 50.4 60.3 55.7 56.0 50.3 14.2 6.6
+     every step at or under 54.0: least largest offset 7.0 mm, offsets [0.0, 0.0, 5.5, 7.0, 3.5, 0.0, 0.0, 0.0, 0.0]; largest step 53.80; by step 14.9 43.7 53.8 53.7 53.8 52.4 16.1 7.1; seat px largest 59.61, by step 18.5 52.1 59.6 55.1 55.5 50.3 14.2 6.6
+     every step at or under 53.0: least largest offset 9.0 mm, offsets [0.0, 0.0, 8.5, 9.0, 4.5, 0.0, 0.0, 0.0, 0.0]; largest step 52.85; by step 14.9 46.6 52.8 52.8 52.9 52.4 16.1 7.1; seat px largest 58.27, by step 18.5 55.6 58.3 54.0 54.5 50.3 14.2 6.6
+  Donnie, no offset on T1 (n = 1): THE LEAST LARGEST STEP 51.84 mm with offsets (n = 0..8) [0.0, 0.0, 13.5, 12.5, 7.0, 1.0, 0.0, 0.0, 0.0]; by step 14.9 51.5 51.4 51.8 51.4 51.5 16.1 7.1; seat px largest 61.29
+     every step at or under 54.5: least largest offset 6.0 mm, offsets [0.0, 0.0, 4.0, 6.0, 3.0, 0.0, 0.0, 0.0, 0.0]; largest step 54.28; by step 14.9 42.2 54.3 54.2 54.3 52.4 16.1 7.1; seat px largest 60.28, by step 18.5 50.4 60.3 55.7 56.0 50.3 14.2 6.6
+     every step at or under 54.0: least largest offset 7.0 mm, offsets [0.0, 0.0, 5.5, 7.0, 3.5, 0.0, 0.0, 0.0, 0.0]; largest step 53.80; by step 14.9 43.7 53.8 53.7 53.8 52.4 16.1 7.1; seat px largest 59.61, by step 18.5 52.1 59.6 55.1 55.5 50.3 14.2 6.6
+     every step at or under 53.0: least largest offset 9.0 mm, offsets [0.0, 0.0, 8.5, 9.0, 4.5, 0.0, 0.0, 0.0, 0.0]; largest step 52.85; by step 14.9 46.6 52.8 52.8 52.9 52.4 16.1 7.1; seat px largest 58.27, by step 18.5 55.6 58.3 54.0 54.5 50.3 14.2 6.6
+  Donnie, no offset on T1; n = 2 at most 2.0; n = 4 at most 10.0; n = 5 at most 7.5: THE LEAST LARGEST STEP 55.16 mm with offsets (n = 0..8) [0.0, 0.0, 2.0, 4.5, 2.5, 0.0, 0.0, 0.0, 0.0]; by step 14.9 40.3 54.8 55.2 54.7 52.4 16.1 7.1; seat px largest 61.01
+     every step at or under 54.5: NOT REACHED on this grid
+     every step at or under 54.0: NOT REACHED on this grid
+     every step at or under 53.0: NOT REACHED on this grid
+both men, one shape: THE BASE: largest step 57.75 mm; steps over 55.0: 58 of 240; by step 39.4 39.4 52.4 57.3 57.8 57.8 57.7 44.5; seat px largest 59.06
+  both men, one shape, any offset on n = 1..6: THE LEAST LARGEST STEP 51.85 mm with offsets (n = 0..8) [0.0, 16.5, 30.0, 29.5, 23.0, 15.5, 8.0, 0.0, 0.0]; by step 51.6 51.5 51.8 51.7 51.7 51.9 51.5 44.5; seat px largest 59.61
+     every step at or under 54.5: least largest offset 16.5 mm, offsets [0.0, 0.0, 14.5, 16.5, 13.0, 9.0, 4.5, 0.0, 0.0]; largest step 54.48; by step 39.4 52.5 54.3 54.3 54.5 54.2 54.2 44.5; seat px largest 62.43, by step 30.0 62.4 59.2 54.2 54.1 45.8 35.2 22.8
+     every step at or under 54.0: least largest offset 19.0 mm, offsets [0.0, 1.5, 17.5, 19.0, 15.0, 10.0, 5.0, 0.0, 0.0]; largest step 53.93; by step 40.4 53.9 53.8 53.8 53.7 53.8 53.8 44.5; seat px largest 63.97, by step 30.9 64.0 58.4 53.5 53.0 45.3 34.9 22.8
+     every step at or under 53.0: least largest offset 23.5 mm, offsets [0.0, 8.0, 23.0, 23.5, 18.5, 12.5, 6.5, 0.0, 0.0]; largest step 52.99; by step 44.9 52.9 52.8 53.0 52.9 53.0 52.6 44.5; seat px largest 62.15, by step 35.0 62.2 56.9 52.2 51.7 44.3 34.1 22.8
+  both men, one shape, no offset on T1 (n = 1): THE LEAST LARGEST STEP 54.17 mm with offsets (n = 0..8) [0.0, 0.0, 16.0, 17.5, 13.5, 9.0, 4.5, 0.0, 0.0]; by step 39.4 53.9 53.8 53.8 54.1 54.2 54.2 44.5; seat px largest 64.14
+     every step at or under 54.5: least largest offset 16.5 mm, offsets [0.0, 0.0, 14.5, 16.5, 13.0, 9.0, 4.5, 0.0, 0.0]; largest step 54.48; by step 39.4 52.5 54.3 54.3 54.5 54.2 54.2 44.5; seat px largest 62.43, by step 30.0 62.4 59.2 54.2 54.1 45.8 35.2 22.8
+     every step at or under 54.0: NOT REACHED on this grid
+     every step at or under 53.0: NOT REACHED on this grid
+  both men, one shape, no offset on T1; n = 2 at most 2.0; n = 4 at most 10.0; n = 5 at most 7.5: THE LEAST LARGEST STEP 56.53 mm with offsets (n = 0..8) [0.0, 0.0, 2.0, 6.0, 5.0, 3.5, 2.0, 0.0, 0.0]; by step 39.4 40.7 56.2 56.4 56.5 56.5 56.1 44.5; seat px largest 62.59
+     every step at or under 54.5: NOT REACHED on this grid
+     every step at or under 54.0: NOT REACHED on this grid
+     every step at or under 53.0: NOT REACHED on this grid

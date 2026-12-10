@@ -1,0 +1,18 @@
+Vince BASE: folds 23, steps 184; over 55.0 mm: 51 on 17 folds; largest 57.75 mm (seed 1987 stamp 106508 onto T1+16); by step 39.4 39.4 39.1 57.3 57.8 57.8 57.7 44.5
+     from the seat: largest 40.09 px (seed 1987 stamp 79031 onto T1+16); by step 30.0 30.0 28.3 40.1 40.1 38.9 37.8 22.8; over 40 px: 6; the goes 17.04 to 40.00 mm
+Vince A2: folds 23, steps 184; over 55.0 mm: 0 on 0 folds; largest 54.28 mm (seed 1987 stamp 106508 onto T1+20); by step 52.0 38.6 38.2 53.6 54.2 54.3 50.0 44.5
+     from the seat: largest 40.87 px (seed 1987 stamp 121000 onto T1+0); by step 40.9 28.9 27.3 37.2 36.3 35.2 32.1 22.8; over 40 px: 6; the goes 17.04 to 40.00 mm
+Vince Va (0, 0, 1, 3/4, 1/2, 1/4, 0, 0 of A2's go, cut on the first step): folds 23, steps 184; over 55.0 mm: 11 on 11 folds; largest 70.61 mm (seed 1987 stamp 49075 onto T1+8); by step 39.4 39.4 70.6 53.6 54.2 54.3 50.0 44.5
+     from the seat: largest 53.35 px (seed 1987 stamp 49075 onto T1+8); by step 30.0 30.0 53.4 37.2 36.3 35.2 32.1 22.8; over 40 px: 11; the goes 17.04 to 40.00 mm
+     over 55.0 by step (onto T1, T1+4, ...): [0, 0, 11, 0, 0, 0, 0, 0]; the five largest [(70.61, 1987, 49075, 'T1+8'), (70.34, 3, 21379, 'T1+8'), (70.31, 3, 94211, 'T1+8'), (70.31, 2, 17913, 'T1+8'), (70.27, 2, 54323, 'T1+8')]
+Vince Vb (the same shares, the go cut to 52.0 mm on the step onto T1+8): folds 23, steps 184; over 55.0 mm: 0 on 0 folds; largest 54.03 mm (seed 1987 stamp 79031 onto T1+24); by step 39.4 39.4 52.0 52.9 53.6 54.0 54.0 44.5
+     from the seat: largest 39.37 px (seed 3 stamp 68014 onto T1+8); by step 30.0 30.0 39.4 36.7 37.0 36.1 35.1 22.8; over 40 px: 0; the goes 18.22 to 38.72 mm
+Donnie BASE: folds 7, steps 56; over 55.0 mm: 7 on 7 folds; largest 57.07 mm (seed 2 stamp 43094 onto T1+16); by step 14.9 38.3 52.4 57.1 57.1 52.4 16.1 7.1
+     from the seat: largest 59.06 px (seed 1987 stamp 22648 onto T1+12); by step 18.5 45.8 58.6 59.1 59.1 50.3 14.2 6.6; over 40 px: 28; the goes 37.47 to 40.00 mm
+Donnie A2: folds 7, steps 56; over 55.0 mm: 0 on 0 folds; largest 52.25 mm (seed 3 stamp 32584 onto T1+8); by step 52.0 38.3 52.2 48.0 47.5 43.1 8.8 7.1
+     from the seat: largest 63.84 px (seed 1987 stamp 22648 onto T1+0); by step 63.8 43.0 55.1 47.0 47.2 40.5 7.5 6.6; over 40 px: 35; the goes 37.47 to 40.00 mm
+Donnie Da (1, 1, 1, 3/16, 1/2, 1/4, 0, 0): folds 7, steps 56; over 55.0 mm: 7 on 7 folds; largest 69.01 mm (seed 1987 stamp 71738 onto T1+16); by step 52.0 38.3 52.2 29.9 69.0 43.1 8.8 7.1
+     from the seat: largest 69.98 px (seed 1987 stamp 71738 onto T1+16); by step 63.8 43.0 55.1 29.2 70.0 40.5 7.5 6.6; over 40 px: 28; the goes 37.47 to 40.00 mm
+     over 55.0 by step (onto T1, T1+4, ...): [0, 0, 0, 0, 7, 0, 0, 0]; the five largest [(69.01, 1987, 71738, 'T1+16'), (68.81, 2, 43094, 'T1+16'), (68.8, 2, 38310, 'T1+16'), (68.77, 2, 27693, 'T1+16'), (63.55, 3, 32584, 'T1+16')]
+Donnie Db (1, 1, 1, 3/16, 1/8, 1/16, 0, 0): folds 7, steps 56; over 55.0 mm: 0 on 0 folds; largest 54.67 mm (seed 2 stamp 43094 onto T1+16); by step 52.0 38.3 52.2 29.9 54.7 50.0 14.0 7.1
+     from the seat: largest 63.84 px (seed 1987 stamp 22648 onto T1+0); by step 63.8 43.0 55.1 29.2 56.0 47.8 12.2 6.6; over 40 px: 28; the goes 37.47 to 40.00 mm

@@ -1,0 +1,11 @@
+#!/bin/bash
+# after lane B (nearform) has ended: the arm's places on the base, then the bottle by sum (Da, Db)
+W=/tmp/gen/wr/fold9; export GIT_NO_LAZY_FETCH=1
+until [ -e $W/nearform.done ]; do sleep 3; done
+cd /tmp/gen/h19z
+cp $W/zz_armp.test.ts tests/zz_armp.test.ts.tmp && mv -f tests/zz_armp.test.ts.tmp tests/zz_armp.test.ts
+for sd in 3 2 1987; do echo "free MB $(df -m /tmp | tail -1 | awk '{print $4}') before armp seed $sd" >> $W/times
+  s=$(date +%s); SEED=$sd npx vitest run --project unit tests/zz_armp.test.ts > $W/armp.s$sd.log 2>&1; e=$?
+  echo "armp Donnie BASE (h19z, 1713e7ab) seed $sd exit $e $(( $(date +%s)-s )) s (two lanes, ended $(TZ=America/Boise date +%T))" >> $W/times
+done; rm -f tests/zz_armp.test.ts; touch $W/armp.done
+bash $W/bottle3/run7.sh "3 2" C

@@ -1,0 +1,7 @@
+#!/bin/bash
+W=/tmp/gen/wr/fold9; export GIT_NO_LAZY_FETCH=1
+cd /tmp/gen/h19z
+echo "free MB $(df -m /tmp | tail -1 | awk '{print $4}') before men.foldcardvince on the base h19z (1713e7ab)" >> $W/times
+s=$(date +%s); npx vitest run --project unit tests/men.foldcardvince.test.ts > $W/foldcardvince.base.log 2>&1; e=$?
+echo "men.foldcardvince BASE (h19z, 1713e7ab) exit $e $(( $(date +%s)-s )) s | $(sed 's/\x1b\[[0-9;]*m//g' $W/foldcardvince.base.log | grep -E '^ +Tests ' | head -1) (two lanes, ended $(TZ=America/Boise date +%T))" >> $W/times
+touch $W/foldcardvince.base.done

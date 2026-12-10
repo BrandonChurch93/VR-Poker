@@ -1,0 +1,38 @@
+seed 1987 stamp 10516: ticks cut {10520: 51, 10521: 4, 10522: 14}; most on tick 10520: 51 by cards ['card.12', 'card.34', 'card.39', 'card.49']; by bones: index_3_L 43, index_2_L+index_3_L 8 | inside over 4 ticks by bone: 0
+     card.12 at tick 10520: p mm -413.6 943.6 -17.7 up -0.000 -1.000 0.000 mv thing t0 first 10516
+     card.34 at tick 10520: p mm -412.5 944.2 -24.4 up -0.000 -1.000 0.000 mv thing t0 first 10516
+     card.39 at tick 10520: p mm -410.2 939.5 -32.1 up -0.000 -1.000 0.000 mv thing t0 first 10516
+     card.49 at tick 10520: p mm -418.3 942.3 -9.4 up -0.000 -1.000 0.000 mv thing t0 first 10516
+seed 1987 stamp 32292: ticks cut {32296: 50, 32297: 11, 32298: 20}; most on tick 32296: 50 by cards ['card.16', 'card.23', 'card.29', 'card.45']; by bones: index_3_L 45, index_2_L+index_3_L 5 | inside over 4 ticks by bone: middle_2_L 2
+     card.16 at tick 32296: p mm -418.3 942.3 -9.4 up -0.000 -1.000 0.000 mv thing t0 first 32292
+     card.23 at tick 32296: p mm -413.6 943.6 -17.7 up -0.000 -1.000 0.000 mv thing t0 first 32292
+     card.29 at tick 32296: p mm -410.2 939.5 -32.1 up -0.000 -1.000 0.000 mv thing t0 first 32292
+     card.45 at tick 32296: p mm -412.5 944.2 -24.4 up -0.000 -1.000 0.000 mv thing t0 first 32292
+seed 1987 stamp 69988: ticks cut {69992: 52, 69993: 13, 69994: 17}; most on tick 69992: 52 by cards ['card.18', 'card.37', 'card.6', 'card.8']; by bones: index_3_L 47, index_2_L+index_3_L 5 | inside over 4 ticks by bone: index_3_L 8, middle_2_L 2
+     card.18 at tick 69992: p mm -412.5 944.2 -24.4 up -0.000 -1.000 0.000 mv thing t0 first 69988
+     card.37 at tick 69992: p mm -413.6 943.6 -17.7 up -0.000 -1.000 0.000 mv thing t0 first 69988
+     card.6 at tick 69992: p mm -410.2 939.5 -32.1 up -0.000 -1.000 0.000 mv thing t0 first 69988
+     card.8 at tick 69992: p mm -418.3 942.3 -9.4 up -0.000 -1.000 0.000 mv thing t0 first 69988
+seed 1987 stamp 96612: ticks cut {96616: 21, 96617: 8, 96618: 3}; most on tick 96616: 21 by cards ['card.11', 'card.39', 'card.5', 'card.51']; by bones: middle_1_L+middle_2_L 13, middle_2_L 4, middle_1_L 2, hand_L+middle_1_L 2 | inside over 4 ticks by bone: middle_2_L 2
+     card.11 at tick 96616: p mm -412.5 944.2 -24.4 up -0.000 -1.000 0.000 mv thing t0 first 96612
+     card.39 at tick 96616: p mm -418.3 942.3 -9.4 up -0.000 -1.000 0.000 mv thing t0 first 96612
+     card.5 at tick 96616: p mm -413.6 943.6 -17.7 up -0.000 -1.000 0.000 mv thing t0 first 96612
+     card.51 at tick 96616: p mm -410.2 939.5 -32.1 up -0.000 -1.000 0.000 mv thing t0 first 96612
+seed 1987 stamp 106508: ticks cut {106512: 65, 106513: 10, 106514: 14}; most on tick 106512: 65 by cards ['card.12', 'card.18', 'card.20', 'card.41']; by bones: index_3_L 59, index_2_L+index_3_L 6 | inside over 4 ticks by bone: index_3_L 2
+     card.12 at tick 106512: p mm -412.5 944.2 -24.4 up -0.000 -1.000 0.000 mv thing t0 first 106508
+     card.18 at tick 106512: p mm -413.6 943.6 -17.7 up -0.000 -1.000 0.000 mv thing t0 first 106508
+     card.20 at tick 106512: p mm -410.2 939.5 -32.1 up -0.000 -1.000 0.000 mv thing t0 first 106508
+     card.41 at tick 106512: p mm -418.3 942.3 -9.4 up -0.000 -1.000 0.000 mv thing t0 first 106508
+seed 1987 stamp 121000: ticks cut {121004: 50, 121005: 13, 121006: 18}; most on tick 121004: 50 by cards ['card.12', 'card.33', 'card.43', 'card.49']; by bones: index_3_L 45, index_2_L+index_3_L 5 | inside over 4 ticks by bone: index_3_L 4, middle_2_L 2
+     card.12 at tick 121004: p mm -418.3 942.3 -9.4 up -0.000 -1.000 0.000 mv thing t0 first 121000
+     card.33 at tick 121004: p mm -413.6 943.6 -17.7 up -0.000 -1.000 0.000 mv thing t0 first 121000
+     card.43 at tick 121004: p mm -412.5 944.2 -24.4 up -0.000 -1.000 0.000 mv thing t0 first 121000
+     card.49 at tick 121004: p mm -410.2 939.5 -32.1 up -0.000 -1.000 0.000 mv thing t0 first 121000
+seed 2 stamp 25816: ticks cut {25820: 52, 25821: 4, 25822: 14}; most on tick 25820: 52 by cards ['card.3', 'card.31', 'card.41', 'card.51']; by bones: index_3_L 43, index_2_L+index_3_L 9 | inside over 4 ticks by bone: 0
+     card.3 at tick 25820: p mm -412.5 944.2 -24.4 up -0.000 -1.000 0.000 mv thing t0 first 25816
+     card.31 at tick 25820: p mm -418.3 942.3 -9.4 up -0.000 -1.000 0.000 mv thing t0 first 25816
+     card.41 at tick 25820: p mm -410.2 939.5 -32.1 up -0.000 -1.000 0.000 mv thing t0 first 25816
+     card.51 at tick 25820: p mm -413.6 943.6 -17.7 up -0.000 -1.000 0.000 mv thing t0 first 25816
+ALL 7 FOLDS, triangles cut on each fold's most-cut tick, by bones: index_3_L 282, index_2_L+index_3_L 38, middle_1_L+middle_2_L 13, middle_2_L 4, middle_1_L 2, hand_L+middle_1_L 2
+  by finger: index 320, middle 19, hand+middle 2
+ALL 7 FOLDS, vertices inside a card's box over the 4 ticks, by bone: index_3_L 14, middle_2_L 8
