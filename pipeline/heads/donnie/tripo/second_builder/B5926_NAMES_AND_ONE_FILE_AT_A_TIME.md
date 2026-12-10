@@ -389,7 +389,7 @@ All of the tip's `src` and `config` (its light too), `src/faces/live.ts` put bac
 |---|---|---|---|
 | cards look, far eye: upper edge 3.0 and 3.5, crossed 5 and 4, ball px 127 and 119 (rough, film; gl and ss) | b247e7113 | config/look.json tip lines 84 to 88 with src/world/lights.ts tip lines 508 to 512 (the half vector's cap) | the light's |
 | cards look, film far eye: lower edge 1.5 | c409b3247 (join of f9610166e) | src/scenes/donnie/built/man.ts, hunk at 392 (Vince's man.ts not parted) | the wrist's |
-| rough ss blink: ball px showing 2, 1 | c1c16b694 | src/faces/live.ts tip lines 430, 431, 618 | the faces' |
+| rough ss blink: ball px showing 2, 1 | on the line first 8bee29fbf (join of b0fb0ddf4), then c1c16b694 (points 41, 42) | config/showcase.json hunk at 867 (headShare 0.8, yaw 10), then src/faces/live.ts tip lines 430, 431, 618 | the faces' |
 | rough ss held look: upper edge 2.0 at column 711 | the tip's light and the tip's live.ts together | as the two rows above | the light's and the faces' |
 
 None of these four lies in the head's files. No bar is moved; nothing is mended by me; they stay NOT MET by name.
@@ -427,3 +427,37 @@ so it was parted on the tip's line instead.
 
 40. The film's lower edge 1.5 comes with the one hunk of `src/scenes/donnie/built/man.ts` (line 392, `joinDonnie`) and
     not with Vince's man.ts. Point 34's open part (Vince's file not parted) is closed by this draw.
+
+## Added after job 1136 (MEASURED): the tip's line halved for the rough blink, swiftshader
+
+At each place of the tip's first-parent line all of that commit's `src` and `config` in my scratch page, my two light
+files kept; every page loaded; one draw a place; standing pair. Blink: ball px showing, the two eyes from the
+picture's left.
+
+| place | commit | blink |
+|---|---|---|
+| 448 | 2e3f4fe7 (my page) | 1, 0 |
+| 336 | fc2693c00 | 1, 0 |
+| 308 | ca5f37222 | 1, 0 |
+| 307 | edc07ed8f | 1, 0 |
+| 306 | 8bee29fbf | 2, 1 |
+| 304 | 78171ff68 | 2, 1 |
+| 301 | ddb0ebaa4 | 2, 1 |
+| 294 | 28a316aa3 | 2, 1 |
+| 280 | 92cec65bc | 2, 1 |
+| 224 | 97c821976 | 2, 1 |
+| 1 | bfa3d3fa (the tip) | 2, 1 |
+
+41. The blink goes from 1, 0 to 2, 1 between place 307 and place 306: at **8bee29fbf** (Dec 08 06:54, parents
+    edc07ed8f and b0fb0ddf4, "Join: the faces' b0fb0ddf (B3190 (2): m134 Slot 1, headShare 0.80 and
+    eyeComfortDegrees.yaw 10 in config/showcase.json ...)"). By git diff edc07ed8f 8bee29fbf it changes under `src`
+    and `config` one file only: `config/showcase.json`, one hunk at line 867: "headShare" 0.6 to 0.8 and "yaw" 22 to
+    10. The commit under it: b0fb0ddf4 (Dec 08 04:41, "B3190 (2): land m134 Slot 1 (headShare 0.80,
+    eyeComfortDegrees.yaw 10) with row"). Patch: `b5926/halving_blink/edc07ed8f_to_8bee29fbf_showcase_json.patch`.
+42. On the tip those two values stand in showcase.json at 0.6 and 22 again (lines 875 and 878) and are held for Donnie
+    alone in `src/faces/live.ts` (lines 430, 431) since c1c16b694, which is not under 8bee29fbf (git merge-base
+    --is-ancestor). So both reads say the same thing by two roads: the rough ss blink's 2, 1 comes with Donnie's head
+    share 0.80 and eye comfort yaw 10, first laid in showcase.json (b0fb0ddf4), then in live.ts (c1c16b694).
+    STATED from the commits' words: that look is m134 Slot 1, a sheet's choice of the faces'; not mine.
+43. Point 38's 1, 1 (c1c16b694's lines alone on my own page) against 2, 1 here (place 306): the one px on the first
+    eye that comes only with other files of the line between place 448 and place 307 is not placed. UNKNOWN.

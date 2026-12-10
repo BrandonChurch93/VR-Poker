@@ -4,3 +4,8 @@ place 336 fc2693c00: blink 1, 0; first eye 1, as my page; now between place 224 
 place 280 92cec65bc: blink 2, 1; first eye 2, as the tip; now between place 280 and place 336 12:47:55 PM
 place 308 ca5f37222: blink 1, 0; first eye 1, as my page; now between place 280 and place 308 12:50:53 PM
 place 294 28a316aa3: blink 2, 1; first eye 2, as the tip; now between place 294 and place 308 12:53:48 PM
+place 301 ddb0ebaa4: blink 2, 1; first eye 2, as the tip; now between place 301 and place 308 12:56:47 PM
+place 304 78171ff68: blink 2, 1; first eye 2, as the tip; now between place 304 and place 308 12:59:44 PM
+place 306 8bee29fbf: blink 2, 1; first eye 2, as the tip; now between place 306 and place 308 1:02:38 PM
+place 307 edc07ed8f: blink 1, 0; first eye 1, as my page; now between place 306 and place 307 1:05:35 PM
+done: the first eye's px changes from place 307 edc07ed8f (under 2) to place 306 8bee29fbf (2 or more) 1:05:35 PM
