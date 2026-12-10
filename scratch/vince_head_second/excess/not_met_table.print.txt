@@ -1,0 +1,91 @@
+not_met_table.print.txt -- Vince's head: ONE TABLE OF EVERY LINE OF THE LIST THAT READS NOT MET ON 85a2bb58 (the lead's B5901 (5)(a)).
+Written 8:45:10 AM MT, Dec 10, 2026, by /root/vince_head_second. A READ BY FILES: no make, no draw, no bar made, moved or reworded.
+The pair: agent/head-vince 85a2bb58 (film blob 4bcaaff2, rough blob b8de1b3f). The line numbers are those of not_met_list.print.txt
+(scratch 10a9192c and before); the list was written on the pair before (film ce2108cb); rough is the same file as then.
+WHERE EACH NUMBER IS READ TODAY: [H] the head's test on 85a2bb58's own files, 5:59 AM today (10 failed | 32 passed | 5 expected fail of 47);
+[F] the three faces' tests -t Vince on the same files, 6:00 AM today; [G] the gate on the placed pair, ended 5:51 AM today (13 red:
+the ten toothpick rows, the holds' row, Sal's two); [S] the scratch rows' run of 7:40 AM today (agent/head-vince-own-peak-rows);
+[O] an older print, pair named. All are logs in my hands or prints on my branches.
+"FROM THE SEAT" says one of: COUNT (px counted in a still I hold; the still named), SUM (no still counts it; a sum, with the scale
+0.465 px a mm on film and 0.470 on rough = the opening's 58 px as STATED by reader z2 over the opening's width from the seat in my
+sum; not a measure of mine), NOT SEEN (said why), NOT COUNTED (I hold no still that counts it; UNKNOWN). No word here is a look.
+
+A. RED ROWS OF THE HEAD'S TEST (the ten toothpick rows; parked by B5851 (3))
+ 1  the toothpick's inner end hidden from the seat as the laugh rises (row 665) | bar: 0 of 13 places open at every tenth
+    film [H]: 3, 6, 9, 13, 13, 13 open at 0.5 to 1.0 | rough [H]: 5, 9, 13, 13, 13, 13, 13, 13 at 0.3 to 1.0
+    FROM THE SEAT: the row is itself read from the seat's eye (open = shows). SUM: the end is 3.6 mm across = 1.7 px. NOT COUNTED in a still.
+ 2  in his closed faces the stick passes free of the skin past the lips (row 719) | bar: 0 mm or more clear
+    film [H]: rest -0.69, scowl -1.30, sideEye -0.94, smile -0.81 mm | rough [H]: rest -0.71, scowl -0.76, sideEye -0.55, smile -0.54 mm
+    FROM THE SEAT: SUM: the deepest 1.30 mm = 0.6 px. NOT COUNTED in a still.
+ 3  the stick beside F2's in its four cells, as the seat sees them (row 540) | bar: its length outside the lips within 0.06 of F2's share
+    film [H]: laugh 0.377 (F2 0.305), rest 0.478 (0.415): out of the bar in 2 of 4; scowl 0.482 (0.468), sideEye 0.472 (0.431) inside
+    rough [H]: laugh 0.386, rest 0.515, sideEye 0.503 (0.431): out in 3 of 4; scowl 0.499 inside
+    FROM THE SEAT: the row is the seat's own picture. SUM: longer than F2's share by 9.6 mm = 4.4 px (film laugh), 6.1 mm = 2.8 px (film
+    rest), 10.6 mm = 5.0 px (rough laugh), 9.2 mm = 4.3 px (rough rest), 6.9 mm = 3.2 px (rough sideEye). NOT COUNTED in a still.
+ 4  in the laugh with jawOpen at 0.50 the stick in the lower jaw's skin (row 585) | bar: no more than 0.3 mm in
+    film [H]: -1.94 mm | rough [H]: -2.46 mm
+    FROM THE SEAT: NOT SEEN on that face: the jaw reaches 0.50 on no row of 171 (B5898 (4)). At the page's own peak see P2 below.
+ 5  the stick's middle line through an upper tooth that shows (row 596) | bar: 0 places that show
+    film [H]: 2 places at 0.2 and 2 at 0.3 of the rise | rough [H]: 2 places at 0.2
+    FROM THE SEAT: the row counts places that show from the seat or the front. NOT COUNTED: I hold no still at 0.2 or 0.3 of the rise.
+
+B. EXPECTED FAILURES OF THE HEAD'S TEST (5)
+ 8  row B: stored normals of the skin within 10 mm under the lower lip's line over 20 degrees off the laugh's own surface | bar: none
+    film [H]: 25 of 81, greatest 66.4, median 16.7 | rough [H]: 2 of 26, greatest 55.6, median 9.9
+    FROM THE SEAT: COUNT: the seat's stills of the placed pair against the make that read 0 over 20 (under_lip_normals.read.print.txt):
+    film rest 66 px differ (9 by over 3.0 Lum), film laugh 56 (7); rough rest 8 (5), rough laugh 5 (1). And NOT SEEN by readers: on
+    sheet m514 two readers, blind, named no difference in any row. The make is closed (B5901 (1)).
+ 9  row A: a side of the band over 90 degrees at the laugh | bar: none
+    film [H]: 0 over 90, greatest 48.0 (the row green) | rough [H]: 1 side, 167.0 between triangles 4022 and 4023
+    FROM THE SEAT: COUNT: the seat's stills of the placed rough against the make "rough fold point" (rough_fold_point.px.print.txt):
+    rest 6 px differ, laugh 13, spoken 5. That make is not placed (A9 (c) of its own bars NOT MET, 10 against 6, in the close view).
+10  the laugh's opening from the front near his left corner against F2's, at jawOpen 0.50 (row 865) | bar: within 0.02 of 0.065 and 0.112
+    film [H]: 0.105 and 0.143 | rough [H]: 0.112 and 0.152
+    FROM THE SEAT: NOT SEEN: the face is reached on no row of 171; the seat's own row (873) is green (film 0.155, 0.205; rough 0.158,
+    0.208); at the page's own peak the front reads in band by my sum (film 0.074, 0.095; rough 0.081, 0.106).
+
+C. OTHER FILES' ROWS THAT NAME VINCE'S HEAD
+ 7  scene.men.holds, "Vince: lips.measured.json is what is read from his head and body files now", film | bar: the record equals the read
+    [G]: red; the file names the head 2eae7bc5..., the placed film reads 29570caa... The file is in the joiner's tree.
+    FROM THE SEAT: NOT SEEN: a record, no picture.
+19  the eye's ray through the painted disc misses the look's point (B2575 (3)) | bar: within 2 degrees
+    film [F]: rest L 15.03, R 16.98; tick 64 L 14.66, R 15.54 | rough [F]: rest L 14.34, R 19.13; tick 64 L 14.34, R 17.35
+20  the two eyes' disc shares at tick 64 looking at You (B3107) | bar: apart no more than 0.050
+    film [F]: 0.567 and 0.453, apart 0.114 | rough [F]: 0.561 and 0.446, apart 0.115
+21  the eye opening's shape in the laugh | bar: greatest height no more than 1.15 of the pupil's column
+    film [F]: L 1.08, R 1.20 | rough [F]: L 1.18, R 1.20
+22  the laugh's brows into F2's band | film, rough: UNKNOWN, the log prints no number
+23  the laugh's chin drop and teeth rows gap in their bands | film, rough: UNKNOWN, the log prints no number
+24, 25  the lower-lid squeeze against F2's (B1231 (1); C6.21) | bar: ratio 0.382 to 0.582
+    film [F]: L 0.444, R 0.370 | rough [F]: L 0.407, R 0.370 (C6.21: R 0.407); which part of the row fails is not read by me
+    FROM THE SEAT, lines 19 to 25: NOT COUNTED. Their own pictures are the faces' owner's close ones (640 x 480 at 13.3 degrees),
+    not the seat's; these rows are the faces' owner's files and no make of mine reads them.
+
+D. BARS OF PRINTS, NO TEST ROW (each read on the pair before, film ce2108cb; the film file has changed since by "lower four")
+11  upper_lip_red_row.py at rest | film on 85a2bb58: UNKNOWN (not read again) | rough [O, same file]: U1 18 columns with none against
+    no more than 4; U2 middle 0.0 against 2.0 to 4.0; U3 9 with none and 0.0
+12  lips_line_rest.py at rest | film on 85a2bb58: UNKNOWN | rough [O]: R1 share 0.484 against no less than 0.51
+13  the hold's own bar (the stick within 1.0 mm of the upper row at every pose) | film: UNKNOWN on 85a2bb58 | rough [O]: 1 pose
+14  the toothpick at the page's rest | film: UNKNOWN on 85a2bb58 | rough [O]: outside 0.537 against F2's 0.415 and a bar of 0.06
+16  bar P2 of pair_before_shade (lip_shade.py gives the film file back) | film: UNKNOWN on 85a2bb58 | rough [O]: equal
+17  lid_fold_drawn.json row (b) | the light's builder's by the file's own words; not read by me
+    FROM THE SEAT, lines 11 to 17: NOT COUNTED: the stills of 11 and 12 are the close view's; 16 and 17 are no picture of mine.
+    Lines 15 and 18 of the list have no bar in force and are not rows of this table. Line 6 (light parts at rest, film) reads
+    MET on 85a2bb58 [H]: 0 cells in all four cells of the row.
+
+E. ON SCRATCH ALONE (agent/head-vince-own-peak-rows; B5898 (4): rows of their own)
+P1  at the faces' own laugh at its peak no skin behind the lower lip over 0.5 mm over the rim | bar: 0 points
+    film [S]: 27 of 134, the highest 1.31 mm | rough [S]: 3 of 27, the highest 1.93 mm
+    FROM THE SEAT: SUM (way2_forecast.print.txt, scratch 076b63bb): the fold triangles that hold a point over the rim are nearest
+    surface on 35.2 mm2 = 7.6 px (film) and 6.6 mm2 = 1.5 px (rough); the excess itself is 0.61 px high (film) and 0.91 px (rough).
+    NOT COUNTED in a still.
+P2  at the faces' own laugh at its peak the stick in the lower jaw's skin | bar: no more than 0.3 mm in
+    film [S]: -2.56 mm at 11.0 mm along | rough [S]: -2.92 mm at 9.0 mm along
+    FROM THE SEAT: SUM: 2.56 mm = 1.2 px, 2.92 mm = 1.4 px. NOT COUNTED in a still.
+
+F. NOT LINES OF THE PLACED PAIR, named so that nothing is lost: A9 (c) of the unplaced make "rough fold point" (10 against 6); Sal's two
+rows in the gate (not this head's).
+
+WHAT THE TABLE SAYS OF "SHOWS FROM THE SEAT": a px COUNT in a still exists for lines 8 and 9 alone. For every other line I hold no
+still that counts its fault; the sums put each under 2 px in its own measure but the stick's length outside the lips (line 3: 2.8
+to 5.0 px longer than F2's share) and the fold triangles of P1 on film (7.6 px of area, 0.61 px high).
