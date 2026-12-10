@@ -1,0 +1,86 @@
+(R3) the film file before: sha256 fa3640d35ffad6bad69c1ea1cb46a6c132ae84a49a195e52fffa5bc3693fc727; today's rough VT95r: 27ea664055b077dc6fd47f2cb89b43271f774f7a633f777f565ff87f50c67c29
+read98.py before: the lay on VT95r's shape (the trial moves no point), close 13.3 degrees, px x 300..980, y 330..719
+-- (R1)'s rule on today's still (lmB_r13, VT95r 27ea6640): the lower teeth's px with a cell 3340 in 3 groups; the main row 3189 px; patches 2
+patch 1: 93 px at x 722..737, y 544..552; core 77 px, mean colour [146, 117, 98]; ring 186 px, mean colour [178, 90, 72]
+   (a) the core's middle luminance 121.7 against the ring's 10th..90th 71.6..170.1 (least..greatest 49.7..175.6): inside
+   (b) the core's middle red over green 1.211 against the ring's 10th..90th 1.395..2.629 (least..greatest 1.317..3.528): OUTSIDE
+   (c) the core's px outside the ring's least..greatest in either number: 69 of 77 (0.896; 0.1 at most): OUTSIDE
+patch 2: 58 px at x 572..581, y 543..554; core 43 px, mean colour [157, 118, 99]; ring 168 px, mean colour [177, 96, 77]
+   (a) the core's middle luminance 127.9 against the ring's 10th..90th 52.3..159.8 (least..greatest 33.6..173.8): inside
+   (b) the core's middle red over green 1.203 against the ring's 10th..90th 1.390..2.942 (least..greatest 1.285..3.667): OUTSIDE
+   (c) the core's px outside the ring's least..greatest in either number: 28 of 43 (0.651; 0.1 at most): OUTSIDE
+   (R1) on today's still (lmB_r13, VT95r 27ea6640): NOT MET
+(R0) today's still must fail (R1): MET (it fails)
+9:52:56 PM before the build: root 826 MB, /dev/shm 2818 MB, load 0.17, memory 5625 MB
+paint9.py: the base /dev/shm/mi/vt95/VT95r/vince-head.rough.glb: sha256 27ea664055b077dc6fd47f2cb89b43271f774f7a633f777f565ff87f50c67c29, 3142148 B; COLOR_0: 8-bit, 4 a row, 6240 rows, at byte 1548300 of the file
+the 9 rows' part by the file's part numbers: 5970 teeth_lower, 5971 teeth_lower, 5972 teeth_lower, 5973 teeth_lower, 6046 teeth_lower, 6047 teeth_lower, 6048 teeth_lower, 6049 teeth_lower, 6050 teeth_lower
+triangles that hold one of the 9 rows: 20: [9865, 9866, 9867, 9868, 9869, 9870, 9871, 9872, 9873, 9874, 9980, 9981, 9982, 9983, 9984, 9985, 9986, 9987, 9988, 9989]; of which all three rows are of the 9: 5: [9873, 9874, 9987, 9988, 9989]; the parts of the first row of each: ['teeth_lower']
+other rows of those triangles (NOT painted; the sides shade from the painted rows to these): 7: 5966 teeth_lower [15, 14, 13]; 5967 teeth_lower [24, 22, 20]; 5968 teeth_lower [16, 15, 13]; 5969 teeth_lower [11, 10, 9]; 6043 teeth_lower [25, 23, 21]; 6044 teeth_lower [16, 14, 13]; 6045 teeth_lower [12, 11, 10]
+taken from, left: row 6096, gums, stored [30, 7, 6, 255]
+taken from, right: row 6056, gums, stored [30, 7, 6, 255]
+stored before: 5970 [29, 31, 33, 255]; 5971 [39, 41, 44, 255]; 5972 [28, 29, 32, 255]; 5973 [22, 23, 25, 255]; 6046 [17, 16, 14, 255]; 6047 [40, 42, 46, 255]; 6048 [30, 32, 34, 255]; 6049 [23, 24, 26, 255]; 6050 [29, 31, 34, 255]
+the out file /dev/shm/mi/vt98/VT98r/vince-head.rough.glb: sha256 b2f56386a34822852f70d4832f84c6430e0c211238e651516a847bc85ceaf7cd, 3142148 B
+(R2) the same length: yes; bytes that differ 26 (27 at most); of them outside the red, green and blue bytes of the 9 rows: 0; the fourth byte of the 9 rows after: [255]: MET
+==== THE WIDEST SPEECH; rough, VT98r: sha256 b2f56386, 6240 rows, 10302 triangles
+   triangles: the mouth's inside (no skin row) 848; the seam (a skin row and a row of a mouth's part) 0, of which bar4r.py named 0 by their first row as a part of the inside and 0 as other; hair, brow and the rest 2659
+   the control, the seat's 70 degrees, box x 595..695, y 345..410: px that differ from the shares in hand by a cell or more: 0 of 6666; greatest difference 0 cells of 64
+   close view (13.3 degrees), still px x 300..980, y 330..719: a part of the mouth's inside nearest on 33366.9 px in area: upper teeth 1314.1; lower teeth 3153.1; gums 805.0; tongue 8248.9; lining 19845.8; the seam nearest on 0.0 px in area
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM nearest, with showing skin behind it within 15 mm (not counted as through: it is the join): 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM seen past a fold's back: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+==== THE LAUGH'S PEAK; rough, VT98r: sha256 b2f56386, 6240 rows, 10302 triangles
+   triangles: the mouth's inside (no skin row) 848; the seam (a skin row and a row of a mouth's part) 0, of which bar4r.py named 0 by their first row as a part of the inside and 0 as other; hair, brow and the rest 2659
+   the control, the seat's 70 degrees, box x 585..680, y 340..400: px that differ from the shares in hand by a cell or more: 3 of 5856; greatest difference 8 cells of 64
+   close view (13.3 degrees), still px x 300..980, y 330..719: a part of the mouth's inside nearest on 18093.1 px in area: upper teeth 6667.1; lower teeth 1628.2; gums 15.4; tongue 2190.8; lining 7591.6; the seam nearest on 0.0 px in area
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM nearest, with showing skin behind it within 15 mm (not counted as through: it is the join): 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM seen past a fold's back: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+the base tree: HEAD b581e6db7d37679ff6d6a1959c96f95dabb93501; status: ?? pipeline/mouth/proofb29.mjs 
+9:53:00 PM before (R5) the five files with VT95r: root 826 MB, /dev/shm 2814 MB, load 0.24, memory 5619 MB
+heads in place: film fa3640d3, rough 27ea6640
+own.before: exit 1, 170 s
+9:55:50 PM before (R5) the five files with VT98r: root 826 MB, /dev/shm 2798 MB, load 1.00, memory 5594 MB
+heads in place: film fa3640d3, rough b2f56386
+own.after: exit 1, 166 s
+9:58:36 PM before (R4) the 47 rows with VT98r: root 826 MB, /dev/shm 2798 MB, load 1.04, memory 5596 MB
+rows.B: exit 1, 44 s
+heads put back; status: ?? pipeline/mouth/proofb29.mjs 
+9:59:21 PM before the ONE draw: root 826 MB, /dev/shm 2796 MB, load 1.20, memory 5594 MB
+v98B_r13 rough wide: 22 s; /dev/shm/mi/lit/v98B_r13/vince_rough_cam_aaWidest.png 
+the scratch clone is back at d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b; status: ?? pipeline/mouth/proofb29.mjs 
+(R4) the 47 rows with film VT96f and rough VT98r on the base tree: rows 47, passed 36, failed 11; B5577's read: rows 47, passed 36; rows that passed then and do not now 0; rows that failed then and pass now 0; names not matched 0: MET
+   faces.b3670-vince-opening.test.ts: today (VT95r) ('passed', 1, ''); the trial (VT98r) ('passed', 1, '')
+   mouth.bake.test.ts: today (VT95r) ('passed', 1, ''); the trial (VT98r) ('passed', 1, '')
+   pipeline.mouth.bytes.test.ts: today (VT95r) ('failed', 4, ''); the trial (VT98r) ('failed', 4, '')
+   world.vince.mouth-switch.test.ts: today (VT95r) ('passed', 4, ''); the trial (VT98r) ('passed', 4, '')
+(R5) the mouth's own five files: today rows 10, passed 8, failed 2; the trial rows 10, passed 8, failed 2; rows green today and not green with the trial 0; files that passed today and do not now 0; files run 4 and 4 of 5: NOT MET
+read98.py after: the lay on VT95r's shape (the trial moves no point), close 13.3 degrees, px x 300..980, y 330..719
+-- (R1)'s rule on today's still (lmB_r13, VT95r 27ea6640): the lower teeth's px with a cell 3340 in 3 groups; the main row 3189 px; patches 2
+patch 1: 93 px at x 722..737, y 544..552; core 77 px, mean colour [146, 117, 98]; ring 186 px, mean colour [178, 90, 72]
+   (a) the core's middle luminance 121.7 against the ring's 10th..90th 71.6..170.1 (least..greatest 49.7..175.6): inside
+   (b) the core's middle red over green 1.211 against the ring's 10th..90th 1.395..2.629 (least..greatest 1.317..3.528): OUTSIDE
+   (c) the core's px outside the ring's least..greatest in either number: 69 of 77 (0.896; 0.1 at most): OUTSIDE
+patch 2: 58 px at x 572..581, y 543..554; core 43 px, mean colour [157, 118, 99]; ring 168 px, mean colour [177, 96, 77]
+   (a) the core's middle luminance 127.9 against the ring's 10th..90th 52.3..159.8 (least..greatest 33.6..173.8): inside
+   (b) the core's middle red over green 1.203 against the ring's 10th..90th 1.390..2.942 (least..greatest 1.285..3.667): OUTSIDE
+   (c) the core's px outside the ring's least..greatest in either number: 28 of 43 (0.651; 0.1 at most): OUTSIDE
+   (R1) on today's still (lmB_r13, VT95r 27ea6640): NOT MET
+-- (R1)'s rule on the trial's ONE draw (v98B_r13, VT98r): the lower teeth's px with a cell 3340 in 3 groups; the main row 3189 px; patches 2
+patch 1: 93 px at x 722..737, y 544..552; core 77 px, mean colour [152, 54, 40]; ring 186 px, mean colour [178, 90, 72]
+   (a) the core's middle luminance 71.2 against the ring's 10th..90th 71.6..170.1 (least..greatest 49.7..175.6): OUTSIDE
+   (b) the core's middle red over green 2.923 against the ring's 10th..90th 1.395..2.629 (least..greatest 1.317..3.528): OUTSIDE
+   (c) the core's px outside the ring's least..greatest in either number: 0 of 77 (0.000; 0.1 at most): inside
+patch 2: 58 px at x 572..581, y 543..554; core 43 px, mean colour [163, 59, 43]; ring 168 px, mean colour [177, 96, 77]
+   (a) the core's middle luminance 77.6 against the ring's 10th..90th 52.3..159.8 (least..greatest 33.6..173.8): inside
+   (b) the core's middle red over green 2.807 against the ring's 10th..90th 1.390..2.942 (least..greatest 1.285..3.667): inside
+   (c) the core's px outside the ring's least..greatest in either number: 0 of 43 (0.000; 0.1 at most): inside
+   (R1) on the trial's ONE draw (v98B_r13, VT98r): NOT MET
+(R7) triangles that hold one of the 9 rows: 20, of them nearest on a cell at this view: 5: [9873, 9874, 9987, 9988, 9989]; px with such a cell 151; px that differ by over 2 of 255 in any byte: 140 (greatest 78); within 3 px of such a cell 140; ELSEWHERE 0 (px that differ at all in the whole still 140): MET
+beside, no bar: px that differ by over 2, by the px's greatest kind: skin behind the lips 9, lower teeth 118, gums 12, tongue 1; no cell of the head 0
+the picture /dev/shm/mi/vt98/b5648_vt98r.png: 1410 x 614; row 1 at 3x, row 2 at 8x, nearest neighbour both; (R1) on the trial: NOT MET
+(R3) the film file after: sha256 fa3640d35ffad6bad69c1ea1cb46a6c132ae84a49a195e52fffa5bc3693fc727; film files built by this trial: 0; today's rough VT95r after: 27ea6640
+9:59:46 PM the end (done): root 826 MB, /dev/shm 2795 MB

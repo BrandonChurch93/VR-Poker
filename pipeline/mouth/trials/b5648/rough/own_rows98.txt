@@ -1,0 +1,70 @@
+== own.before: files 4
+passed	356 ms	faces.b3670-vince-opening.test.ts :: B3653 (1) / B3670 (2): Vince laugh opening on the join's upper-line laugh opens Vince's peak laugh mouth gap to >= 0.235 IOD on both film and rough ti
+passed	798 ms	mouth.bake.test.ts :: pipeline/mouth/bake.py: a head that names no hollow Vince's head bakes viseme_aa: exit 0, no shape missing
+passed	7851 ms	pipeline.mouth.bytes.test.ts :: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it donnie rough: built again from the head pair of 9dee
+passed	53815 ms	pipeline.mouth.bytes.test.ts :: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it donnie film: built again from the head pair of 9deed
+failed	19646 ms	pipeline.mouth.bytes.test.ts :: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal rough: built again from the head pair of 7396dda
+failed	86855 ms	pipeline.mouth.bytes.test.ts :: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal film: built again from the head pair of 7396dda5
+passed	2 ms	world.vince.mouth-switch.test.ts :: B3284 (2): Vince mouth-inside switch gating detects userData.mouthInside on the head mesh or its parent
+passed	11 ms	world.vince.mouth-switch.test.ts :: B3284 (2): Vince mouth-inside switch gating enables the switch on Vince's game-drawn mouth (no userData.mouthInside)
+passed	1 ms	world.vince.mouth-switch.test.ts :: B3284 (2): Vince mouth-inside switch gating keeps the switch OFF on Vince when userData.mouthInside is present
+passed	2 ms	world.vince.mouth-switch.test.ts :: B3284 (2): Vince mouth-inside switch gating keeps the switch OFF on Sal and Donnie (0.0 effect)
+== own.after: files 4
+passed	339 ms	faces.b3670-vince-opening.test.ts :: B3653 (1) / B3670 (2): Vince laugh opening on the join's upper-line laugh opens Vince's peak laugh mouth gap to >= 0.235 IOD on both film and rough ti
+passed	603 ms	mouth.bake.test.ts :: pipeline/mouth/bake.py: a head that names no hollow Vince's head bakes viseme_aa: exit 0, no shape missing
+passed	6421 ms	pipeline.mouth.bytes.test.ts :: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it donnie rough: built again from the head pair of 9dee
+passed	52865 ms	pipeline.mouth.bytes.test.ts :: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it donnie film: built again from the head pair of 9deed
+failed	18828 ms	pipeline.mouth.bytes.test.ts :: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal rough: built again from the head pair of 7396dda
+failed	86175 ms	pipeline.mouth.bytes.test.ts :: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal film: built again from the head pair of 7396dda5
+passed	2 ms	world.vince.mouth-switch.test.ts :: B3284 (2): Vince mouth-inside switch gating detects userData.mouthInside on the head mesh or its parent
+passed	6 ms	world.vince.mouth-switch.test.ts :: B3284 (2): Vince mouth-inside switch gating enables the switch on Vince's game-drawn mouth (no userData.mouthInside)
+passed	1 ms	world.vince.mouth-switch.test.ts :: B3284 (2): Vince mouth-inside switch gating keeps the switch OFF on Vince when userData.mouthInside is present
+passed	1 ms	world.vince.mouth-switch.test.ts :: B3284 (2): Vince mouth-inside switch gating keeps the switch OFF on Sal and Donnie (0.0 effect)
+== rows.B: files 1
+passed	96 ms	faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) names its parts point by point, and carries every shape his faces use
+passed	83 ms	faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 
+passed	102 ms	faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 m
+failed	257 ms	faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) the toothpick beside F2's in each of its four cells: its thickness and its lengt
+failed	166 ms	faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.
+failed	172 ms	faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passe
+failed	469 ms	faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at every tenth of the laugh's rise the toothpick's inner end is hidden from the 
+failed	270 ms	faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) in his closed faces the toothpick comes out between the lips: both lips' showing
+passed	199 ms	faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 o
+passed	177 ms	faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of
+failed	976 ms	faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at rest none of the mouth's light parts shows between the lips: 0 cells of a too
+passed	356 ms	faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) every shape but the ones the mend names moves every point, showing and hidden, a
+passed	110 ms	faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at the laugh's still, no two triangles of the skin within 10 mm under the lower 
+passed	228 ms	faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at the laugh's still, every stored normal of the skin within 10 mm under the low
+passed	1214 ms	faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) the count has its eyes open: lower teeth pushed 6 mm down through the floor of t
+passed	328 ms	faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any 
+passed	27 ms	faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) names its parts point by point, and carries every shape his faces use
+passed	18 ms	faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 
+passed	23 ms	faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5
+failed	58 ms	faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) the toothpick beside F2's in each of its four cells: its thickness and its len
+failed	22 ms	faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 
+failed	34 ms	faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line pas
+failed	124 ms	faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at every tenth of the laugh's rise the toothpick's inner end is hidden from th
+failed	85 ms	faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) in his closed faces the toothpick comes out between the lips: both lips' showi
+passed	80 ms	faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076
+passed	54 ms	faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 
+passed	461 ms	faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at rest none of the mouth's light parts shows between the lips: 0 cells of a t
+passed	88 ms	faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) every shape but the ones the mend names moves every point, showing and hidden,
+passed	32 ms	faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at the laugh's still, no two triangles of the skin within 10 mm under the lowe
+passed	44 ms	faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at the laugh's still, every stored normal of the skin within 10 mm under the l
+passed	120 ms	faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) the count has its eyes open: lower teeth pushed 6 mm down through the floor of
+passed	165 ms	faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in an
+passed	37 ms	faces.head.vince.test.ts :: Vince's film head after loading (public/assets/men/vince-head.film.glb): draws, triangles and which meshes cast the eyeballs' and the pick's meshes sa
+passed	107 ms	faces.head.vince.test.ts :: Vince's film head after loading (public/assets/men/vince-head.film.glb): draws, triangles and which meshes cast a copy of a skin point moves with its 
+passed	152 ms	faces.head.vince.test.ts :: Vince's film head after loading (public/assets/men/vince-head.film.glb): draws, triangles and which meshes cast no triangle of the head's draw covers 
+passed	17 ms	faces.head.vince.test.ts :: Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast the eyeballs' and the pick's meshes 
+passed	10 ms	faces.head.vince.test.ts :: Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast the 40 front rows of the rough hairl
+passed	38 ms	faces.head.vince.test.ts :: Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast a copy of a skin point moves with it
+passed	49 ms	faces.head.vince.test.ts :: Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast no triangle of the head's draw cover
+passed	2 ms	faces.head.vince.test.ts :: Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast the rough head's one material reads 
+passed	13 ms	faces.head.vince.test.ts :: Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast a rough head built by fit_head.py ca
+passed	7 ms	faces.head.vince.test.ts :: Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast the rough file is 4 draws, 1 of them
+passed	68 ms	faces.head.vince.test.ts :: Vince's film head, the eyeballs' stored normals (public/assets/men/vince-head.film.glb) every stored normal of a ball faces outward from its node's or
+passed	34 ms	faces.head.vince.test.ts :: Vince's rough head, the eyeballs' stored normals (public/assets/men/vince-head.rough.glb) every stored normal of a ball faces outward from its node's 
+passed	9521 ms	faces.head.vince.test.ts :: Vince's jaw over the engine's nights (seeds 2, 1987, 3) against the step lip_band seed 2: his greatest jawOpen stays under the weight at which the ste
+passed	14082 ms	faces.head.vince.test.ts :: Vince's jaw over the engine's nights (seeds 2, 1987, 3) against the step lip_band seed 1987: his greatest jawOpen stays under the weight at which the 
+passed	11769 ms	faces.head.vince.test.ts :: Vince's jaw over the engine's nights (seeds 2, 1987, 3) against the step lip_band seed 3: his greatest jawOpen stays under the weight at which the ste
