@@ -81,7 +81,7 @@ for (const seed of SEEDS) for (const tier of TIERS) it(`${MODE} ${tier} seed ${s
   if (FULL) { expect(COMBOS.length).toBe(2); G.__K = { ...COMBOS[1]!, table: true }; }
   const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
   const world = night.engine.world as World;
-  while (!(world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === "keys_lost")) night.engine.step(1);
+  { let n = 0, was = -1, stuck = 0; const lost = () => (world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === "keys_lost"); const won = () => (world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === "keys_won"); let w = false; while (!lost() && !w && n < 200000) { night.engine.step(1); n++; w = won(); if (world.tick === was) { if (++stuck > 5) break; } else stuck = 0; was = world.tick; } if (!lost()) { console.log(`KA ${MODE} ${tier} seed ${seed}: NO keys_lost in ${n} steps (tick ${world.tick})${w ? "; keys_won was shown" : ""}`); return; } }
   const bones = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|little/.test(o.name));
   expect(bones.length).toBe(16);
   const names = new Set(bones.map((b) => b.name));

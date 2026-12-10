@@ -1,0 +1,133 @@
+// SCRATCH B5833 (3) one and two (no file wrapped; the real keys part). Header of the B5825 probe below.
+// SCRATCH B5825 (2), (3): THE SUM ON THE ARM for the second form (FORM2.b5818.md) and the least shift of the keys' landing place.
+// No file of the tree is changed: ./keys is wrapped here (vi.mock) so the man's own drawing runs with the form's three numbers
+// (the heading's turn, the flat bow of the way, the hold's flat place beside the keys at the let go), or with the landing place shifted.
+import * as THREE from "three";
+import { afterEach, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Thing, Vec3, World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { WRIST_LIMITS } from "../src/scenes/sal/built/wrist";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps } from "../src/scenes/table/handsteps";
+import { kindOf } from "../src/scenes/table/kinds";
+import { REST_CLEAR_M, TABLE, placeOf } from "../src/scenes/table/layout";
+import { footprintOf, gapBetween, shapeAt } from "../src/scenes/table/landing";
+import { freePlaceNear } from "../src/scenes/table/queries";
+import { yawOf } from "../src/scenes/table/kinds";
+import { readTheList } from "../src/sound/testing/listread";
+
+
+const off: (() => void)[] = [];
+afterEach(() => { while (off.length) off.pop()!(); forgetNoSteps(); });
+const mm = (x: number) => (x * 1000).toFixed(1);
+const SEEDS = (process.env.KM_SEEDS ?? "7,3").split(",").map(Number);
+const TIER = (process.env.KM_TIER ?? "rough") as "film" | "rough";
+const MODE = process.env.KM_MODE ?? "point";
+const SKIN_ROOM_M = 0.0001;
+const MOST = Number(process.env.KM_MOST ?? "200000");
+void WRIST_LIMITS; void TABLE; void expect;
+
+for (const seed of SEEDS) it(`${MODE} ${TIER} seed ${seed}`, async () => {
+  await readTheList();
+  const man = await joinFromDisk(TIER);
+  seatSal(man, config);
+  off.push(registerSalHandSteps(man, config));
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  const kinds = () => (world.game.happenings as unknown as { kind: string }[]).map((h) => h.kind);
+  let n = 0, stuck = 0, was = -1;
+  let wonAt = -1; while (!kinds().includes("keys_lost") && wonAt < 0 && n < MOST) { night.engine.step(1); n++; if (kinds().includes("keys_won")) wonAt = world.tick; if (world.tick === was) { if (++stuck > 5) break; } else stuck = 0; was = world.tick; }
+  if (!kinds().includes("keys_lost")) { console.log(`KB ${MODE} seed ${seed}: NO keys_lost in ${n} steps (tick ${world.tick})${wonAt >= 0 ? "; keys_won shown at tick " + wonAt : ""}; happenings with keys: ${[...new Set(kinds().filter((k) => /keys/.test(k)))].join(",") || "none"}`); return; }
+  const lostTick = world.tick;
+  const keys = (world.things.list as Thing[]).find((t) => t && t.kind === "keys")!;
+  const hisMoney = () => (world.things.list as Thing[]).filter((t) => t && (t.kind === "stack" || t.kind === "roll") && t.owner === "Sal" && t.where === "table");
+
+  if (MODE === "cards") {
+    // The table's own answer for a wanted point moved toward +x from his money's place (the search as keysLost runs it: nobody's while found).
+    const money = placeOf("money.Sal").at as readonly [number, number];
+    let waited = 0; while (typeof keys.data.takeX !== "number" && waited < 6) { night.engine.step(1); waited++; }
+    if (typeof keys.data.takeX !== "number") { console.log(`KB cards seed ${seed}: the table wrote no take place within ${waited} ticks of keys_lost (tick ${world.tick}); keys where ${keys.where}, owner ${keys.owner}, spot ${String(keys.data.spot)}`); return; }
+    const take: [number, number] = [Number(keys.data.takeX), Number(keys.data.takeZ)];
+    const o = keys.owner; keys.owner = null;
+    const ans: string[] = [];
+    for (const d of [0, 10, 20, 30, 40, 54, 60, 80, 100, 120, 150]) { const a = freePlaceNear(world.things, keys.id, [money[0] + d / 1000, money[1]], REST_CLEAR_M); ans.push(a ? `${d}: (${mm(a[0])}, ${mm(a[1])}) = (${mm(a[0] - take[0])}, ${mm(a[1] - take[1])}) off today's` : `${d}: none`); }
+    // and for the place itself asked: today's + 20 and + 54 toward +x
+    for (const d of [20, 54]) { const a = freePlaceNear(world.things, keys.id, [take[0] + d / 1000, take[1]], REST_CLEAR_M); ans.push(a ? `ask today's + ${d}: (${mm(a[0])}, ${mm(a[1])}) = (${mm(a[0] - take[0])}, ${mm(a[1] - take[1])}) off today's` : `ask today's + ${d}: none`); }
+    keys.owner = o;
+    console.log(`KB cards seed ${seed}: keys_lost seen at tick ${lostTick}, the take place written ${waited} ticks after; his money's place (${mm(money[0])}, ${mm(money[1])}); today's take (${mm(take[0])}, ${mm(take[1])}); his money pieces ${hisMoney().length}; the search for a wanted point his money + d mm toward +x: ${ans.join("; ")}`);
+    const from: [number, number] = [keys.p[0], keys.p[2]];
+    const SH = [0, 20, 54];
+    const acc = SH.map(() => ({ meetCard: 0, nearCard: 0, meetAny: 0, nearAny: 0, least: Infinity, leastWho: "", leastTick: -1, leastCard: Infinity, leastCardWho: "", restLeast: Infinity, restWho: "", restCard: Infinity, restCardWho: "", cardsMet: new Set<string>(), kindsMet: new Set<string>() }));
+    let since = -1, ticks = 0, lastMove = -1, endTick = -1;
+    const kk = kindOf("keys");
+    for (let i = 0; i < Number(process.env.KM_AFTER ?? "1500"); i++) {
+      const sal = world.men.Sal!; if (since < 0 && sal.action === "take the keys") since = sal.actionSince;
+      if (keys.where === "table" && keys.heldBy === null) {
+        const far = Math.hypot(take[0] - from[0], take[1] - from[1]);
+        const prog = far > 0 ? Math.min(1, Math.hypot(keys.p[0] - from[0], keys.p[2] - from[1]) / far) : 0;
+        ticks++;
+        const rest = prog >= 1 - 1e-6;
+        for (let si = 0; si < SH.length; si++) {
+          const A = acc[si]!;
+          const out = shapeAt(kk, keys.p[0] + (SH[si]! / 1000) * prog, keys.p[2], yawOf(keys.q));
+          let any = Infinity, anyWho = "", card = Infinity, cardWho = "";
+          for (const g of world.things.list as Thing[]) {
+            if (!g || g === keys || g.where !== "table" || g.heldBy !== null) continue;
+            if (Math.abs(g.p[0] - keys.p[0]) > 0.4 || Math.abs(g.p[2] - keys.p[2]) > 0.4) continue;
+            const gap = gapBetween(out, footprintOf(g));
+            if (gap < any) { any = gap; anyWho = `${g.id} (${g.kind}${g.owner ? " of " + g.owner : ""})`; }
+            if (/card/.test(g.kind) && gap < card) { card = gap; cardWho = `${g.id} yaw ${((yawOf(g.q) * 180) / Math.PI).toFixed(1)}`; }
+            if (gap < 0) { A.kindsMet.add(g.kind); if (/card/.test(g.kind)) A.cardsMet.add(g.id); }
+          }
+          if (card < 0) A.meetCard++; if (card < REST_CLEAR_M) A.nearCard++;
+          if (any < 0) A.meetAny++; if (any < REST_CLEAR_M) A.nearAny++;
+          if (any < A.least) { A.least = any; A.leastWho = anyWho; A.leastTick = world.tick; }
+          if (card < A.leastCard) { A.leastCard = card; A.leastCardWho = cardWho; }
+          if (rest) { if (any < A.restLeast) { A.restLeast = any; A.restWho = anyWho; } if (card < A.restCard) { A.restCard = card; A.restCardWho = cardWho; } }
+        }
+      }
+      const t0 = world.tick; try { night.engine.step(1); } catch { endTick = world.tick; break; }
+      if (world.tick === t0) { endTick = t0; break; }
+      void lastMove;
+    }
+    for (let si = 0; si < SH.length; si++) { const A = acc[si]!; console.log(`KB cards seed ${seed} shift ${SH[si]} mm +x: ticks read ${ticks} (keys_lost ${lostTick}, action from ${since}, to tick ${world.tick}${endTick >= 0 ? ", the night's end" : ""}); keys ${mm(kk.size[0]!)}x${mm(kk.size[2]!)} yaw ${((yawOf(keys.q) * 180) / Math.PI).toFixed(1)}; ticks meeting a card ${A.meetCard} (cards ${[...A.cardsMet].join(",") || "none"}), nearer a card than ${mm(REST_CLEAR_M)} ${A.nearCard}, least gap to a card ${mm(A.leastCard)} (${A.leastCardWho}); ticks meeting anything ${A.meetAny} (kinds ${[...A.kindsMet].join(",") || "none"}), nearer than ${mm(REST_CLEAR_M)} ${A.nearAny}, least gap ${mm(A.least)} to ${A.leastWho} at tick ${A.leastTick}; at rest: least gap ${mm(A.restLeast)} to ${A.restWho}, to a card ${mm(A.restCard)} (${A.restCardWho})`); }
+    return;
+  }
+
+  // MODE point: the hand's skin inside his money, each tick from keys_lost to age 29 of the action, the part as it stands.
+  const bones = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|little/.test(o.name));
+  const names = new Set(bones.map((b) => b.name));
+  const handR = man.root.getObjectByName("hand_R")!;
+  const skins: { mesh: THREE.SkinnedMesh; idx: number[] }[] = [];
+  man.root.traverse((ob) => { const m = ob as THREE.SkinnedMesh; if (!m.isSkinnedMesh) return; const si = m.geometry.getAttribute("skinIndex"), sw = m.geometry.getAttribute("skinWeight"); if (!si || !sw) return; const idx: number[] = [];
+    for (let i = 0; i < si.count; i++) { let w = 0; for (let k = 0; k < 4; k++) { const b = m.skeleton.bones[si.getComponent(i, k)]; if (b && names.has(b.name)) w += sw.getComponent(i, k); } if (w > 0.5) idx.push(i); }
+    if (idx.length) skins.push({ mesh: m, idx }); });
+  const v = new THREE.Vector3(), loc = new THREE.Vector3(), h3 = new THREE.Vector3(), w3 = new THREE.Vector3(), inv = new THREE.Matrix4();
+  let g0 = ""; let since = -1; const before: string[] = []; const perAge: string[] = []; const pts: string[] = []; let prevAction = "";
+  for (let i = 0; i < 400; i++) {
+    const sal = world.men.Sal!; if (since < 0 && sal.action === "take the keys") since = sal.actionSince;
+    const age = since < 0 ? -1 : world.tick - since;
+    if (since < 0) prevAction = String(sal.action);
+    if (age > 29) break;
+    const boxes = hisMoney().map((t) => ({ id: t.id, size: kindOf(t.kind).size, p: new THREE.Vector3(t.p[0], t.p[1], t.p[2]), qi: new THREE.Quaternion(t.q[0], t.q[1], t.q[2], t.q[3]).invert() }));
+    man.drawAt(world, world.tick); man.root.updateMatrixWorld(true);
+    handR.getWorldPosition(w3); man.body.holds.R.getWorldPosition(h3); inv.copy(handR.matrixWorld).invert();
+    let g = 0, deep = 0; const ids = new Set<string>();
+    for (const s of skins) for (const ix of s.idx) { s.mesh.getVertexPosition(ix, v).applyMatrix4(s.mesh.matrixWorld); for (const bx of boxes) { loc.copy(v).sub(bx.p).applyQuaternion(bx.qi); const d = Math.min(bx.size[0]! / 2 - Math.abs(loc.x), bx.size[1]! / 2 - Math.abs(loc.y), bx.size[2]! / 2 - Math.abs(loc.z)); if (d > SKIN_ROOM_M) { g++; ids.add(bx.id); if (d > deep) deep = d;
+      if (pts.length < 6) { const si = s.mesh.geometry.getAttribute("skinIndex"), sw = s.mesh.geometry.getAttribute("skinWeight"); const ws: string[] = []; for (let k = 0; k < 4; k++) { const w = sw.getComponent(ix, k); if (w > 0.01) ws.push(`${s.mesh.skeleton.bones[si.getComponent(ix, k)]!.name} ${w.toFixed(2)}`); } const l = v.clone().applyMatrix4(inv);
+        pts.push(`age ${age} tick ${world.tick}: mesh ${s.mesh.name || "(unnamed)"} point ${ix}, weights ${ws.join(", ")}; at (${mm(v.x)}, ${mm(v.y)}, ${mm(v.z)}), in hand_R's own frame (${mm(l.x)}, ${mm(l.y)}, ${mm(l.z)}); ${mm(d)} mm inside ${bx.id} at (${mm(bx.p.x)}, ${mm(bx.p.y)}, ${mm(bx.p.z)}) top ${mm(bx.p.y + bx.size[1]! / 2)}, in the box's frame (${mm(loc.x)}, ${mm(loc.y)}, ${mm(loc.z)}) of ${bx.size.map((x: number) => mm(x)).join("x")}`); }
+      if (pts.length === 1 && !g0) { g0 = bones.map((b) => { const q = b.getWorldPosition(new THREE.Vector3()).applyMatrix4(inv); return `${b.name} (${mm(q.x)}, ${mm(q.y)}, ${mm(q.z)})`; }).join("; "); }
+      break; } } }
+    const row = `${age < 0 ? "t" + world.tick : "a" + age}:${g}${g ? `(${mm(deep)} in ${[...ids].join("+")})` : ""} wrist y ${mm(w3.y)} hold (${mm(h3.x)}, ${mm(h3.y)}, ${mm(h3.z)})`;
+    if (age < 0) { before.push(row); if (before.length > 12) before.shift(); } else perAge.push(row);
+    night.engine.step(1);
+  }
+  const top = hisMoney().reduce((a, t) => Math.max(a, t.p[1] + kindOf(t.kind).size[1]! / 2), -Infinity);
+  console.log(`KB point ${TIER} seed ${seed}: keys_lost at tick ${lostTick}, action from ${since}, his action before it "${prevAction}"; his money ${hisMoney().length} pieces, its top ${mm(top)} (felt ${mm(TABLE.feltY)}); points inside by tick before the action (last 12): ${before.join(" | ")}`);
+  console.log(`KB point ${TIER} seed ${seed}: by age 0..29: ${perAge.join(" | ")}`);
+  for (const p of pts) console.log(`KB point ${TIER} seed ${seed}: ${p}`);
+  if (g0) console.log(`KB point ${TIER} seed ${seed}: the bones of the right hand in the frame of hand_R on that tick: ${g0}`);
+});
