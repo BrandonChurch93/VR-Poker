@@ -1,0 +1,27 @@
+HEAD 688796ad79b8c74138c05afa92ebc8723840c632
+BEFORE: 7205 MB memory available, 3525 MB root free
+START 12:31:59 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b5706nights.test.ts > the four nights by sha256, the list of shipped lines read first
+THE LIST: 327 characters of its read
+NIGHT seed 1: over at tick 101286, 11272863351 characters hashed, entries with a span in the three long lists at the end 4, sha256 fe2866901dd1cb5c738383f7d29b8ad32ba12713254cb0de8f2264c4c29aebf9
+NOSPAN seed 1: over at tick 101286, 101287 ticks' texts, sha256 of their md5s 7dd02961cfc1d36cc33118539e6be657995cb2ec39412735f1924febcf3d7cd1; ticks whose text holds a span 101131, the first 156
+NIGHT seed 2: over at tick 71492, 6709008157 characters hashed, entries with a span in the three long lists at the end 5, sha256 067c93c1800f065fd20c32ba141090fe086512c405a9c1dea65e7ce8138f8c35
+NOSPAN seed 2: over at tick 71492, 71493 ticks' texts, sha256 of their md5s c9b5c7a62cf3469efb60b1f8d26f68885d290720a15daa86735c9c3de2e44c1d; ticks whose text holds a span 70481, the first 1012
+NIGHT seed 3: over at tick 101814, 10928776387 characters hashed, entries with a span in the three long lists at the end 11, sha256 5a4a50403d2f956b9bf3c7c225a27a76f7102fa07c2168c35b5eeecd25f2f9a9
+NOSPAN seed 3: over at tick 101814, 101815 ticks' texts, sha256 of their md5s caca6dafd545d6b72fc304c233cb0b66a306da5c4b81c22d9d774c2a28bcb2d5; ticks whose text holds a span 101627, the first 188
+NIGHT seed 1987: over at tick 122309, 15508855616 characters hashed, entries with a span in the three long lists at the end 5, sha256 c264b853bd4a5c69adc571a8148e1be008796003513f84e63b1242da9fc849f5
+NOSPAN seed 1987: over at tick 122309, 122310 ticks' texts, sha256 of their md5s 888ab86f986e0791419e734f1309777e028ae30ec4529d49d6182a0c304a2c57; ticks whose text holds a span 121298, the first 1012
+
+ ✓ |unit| tests/zz_b5706nights.test.ts (1 test) 673513ms
+   ✓ the four nights by sha256, the list of shipped lines read first  673511ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  07:32:00
+   Duration  676.20s (transform 1.97s, setup 0ms, import 2.49s, tests 673.51s, environment 0ms)
+
+END 0 12:43:16 AM
+AFTER: 7228 MB memory available, 3511 MB root free

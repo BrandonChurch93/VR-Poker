@@ -1,0 +1,12 @@
+RAN b581e6db 12:31:59 AM
+RAN 688796ad 12:43:17 AM
+b581e6db seed 1, no span: SAME as 688796ad (101287 ticks)
+b581e6db seed 2, no span: SAME as 688796ad (71493 ticks)
+b581e6db seed 3, no span: SAME as 688796ad (101815 ticks)
+b581e6db seed 1987, no span: SAME as 688796ad (122310 ticks)
+RAN fa33c063 12:54:05 AM
+fa33c063 seed 1, no span: SAME as 688796ad (101287 ticks)
+fa33c063 seed 2, no span: SAME as 688796ad (71493 ticks)
+fa33c063 seed 3, no span: SAME as 688796ad (101815 ticks)
+fa33c063 seed 1987, no span: SAME as 688796ad (122310 ticks)
+ALL DONE 12:54:05 AM on c999a1d6401ee5ef13dd1ec9f42d5b4d0ad87b55 scratch/men_builder-b5552-merge
