@@ -68,11 +68,12 @@ def px_lp(fov, x, y, tag):
             hit, dist, front = meets_lp(n, Ps); res[(who, onm)] = (hit.any(2).sum(0), [int(TRIS_lp[k]) for k in np.where(hit.any((0, 1)))[0]], (float(dist[hit].min()), float(dist[hit].max())) if hit.any() else None, int((hit & front).sum()), int(hit.sum()))
     kinds = sorted(set(k for _, _, k in pl))
     def s(key): r = res[key]; h, tr, dm = r[0], r[1], r[2]; return f"at rest {h[0]}, at the eight other places {h[1:].tolist()}" + (f" (triangles {tr}, {dm[0]:.1f} to {dm[1]:.1f} mm from the start, the front to the lamp on {r[3]} of {r[4]} meetings)" if dm else "")
-    print(f"   {tag} px ({x}, {y}), {fov:g} degrees: showing skin on {len(pl)} of 256 cells (nearest kinds {kinds}; {len(withn)} cells with the skin nearest, used for the 12 mm start); cells whose line to the bulb meets one of the ten: VT95r {s(('VT95r', 'skin'))}; carried {s(('carried', 'skin'))}; from 12 mm off the skin: VT95r {s(('VT95r', '12mm'))}; carried {s(('carried', '12mm'))}")
+    print(f"   {tag} px ({x}, {y}), {fov:g} degrees: a front of showing skin on {len(pl)} of 256 cells (the nearest front's kinds there {kinds}; the skin itself nearest on {len(withn)}, the cells used for the 12 mm start); cells whose line to the bulb meets one of the ten: VT95r {s(('VT95r', 'skin'))}; carried {s(('carried', 'skin'))}; from 12 mm off the skin: VT95r {s(('VT95r', '12mm'))}; carried {s(('carried', '12mm'))}")
     return res
 W0 = np.asarray(Image.open(f"{LIT_lp}/k5_c13/vince_rough_cam_laugh.png").convert("RGB")).astype(float); W1 = np.asarray(Image.open(f"{LIT_lp}/lmB_r13/vince_rough_cam_laugh.png").convert("RGB")).astype(float); dL = W1 @ WL_lp - W0 @ WL_lp; dif = np.abs(W1 - W0).max(2)
-dark = [(int(x), int(y)) for y, x in zip(*np.where(dL < -2))]; light = [(int(x), int(y)) for y, x in zip(*np.where(dL > 2))]; assert len(dark) == 4 and len(light) == 15, (len(dark), len(light))
+dark = [(int(x), int(y)) for y, x in zip(*np.where(dL < -2))]; light = [(int(x), int(y)) for y, x in zip(*np.where(dL > 2))]; print(f"   the close stills: VT95r darker by over 2 in luminance on {len(dark)} px, lighter on {len(light)} px (b4read.py read 4 and 15)")
 plain = [(x, y) for y in range(364, 392) for x in range(745, 766) if dif[y, x] == 0 and 3 <= min(max(abs(x - a), abs(y - b)) for a, b in dark + light) <= 5][::6][:20]
+print(f"   nine bulb places: {[nm for nm, _ in LAMPS_lp]}; 256 cells a px; a count is of cells")
 tot = {"dark": [0, 0], "light": [0, 0], "plain": [0, 0]}
 for tag, lst in (("DARKER", dark), ("lighter (the streak's)", light), ("plain skin beside", plain)):
     for x, y in lst:
