@@ -1,0 +1,82 @@
+{
+  "made": "Dec 10, 2026, 10:07 AM MT",
+  "agent": "table_builder_twenty",
+  "commit": "4f040de26",
+  "configSha256": "5d3473928b32af95116525ed96d1e713c7616e9e628f6900b533e00cb19400df",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "commitFull": "4f040de26d3f853b2f7fd180b39d4778c7e62c0d",
+  "changes": 0,
+  "what": "still",
+  "view": "eyes",
+  "frame": 0,
+  "frames": 1,
+  "preset": "night.first",
+  "seed": 2,
+  "ticks": 0,
+  "startTick": 4597,
+  "takeFile": "/home/user/see/rest/see.rest.tick4597.seat.c.4f040de2.take.json",
+  "takeSha256": "b8ec8f3ee1b7ded2a7f2cecbd86cacbb4a71771f015c2c28d222955c1b75123c",
+  "takeMadeBy": [
+    "made by hand: night.first, seed 2, mode capture, the player played by the game, the list read, stepped to tick 4597 by the probe zz_resttake, said away: roll.You.0, glass.You; the head set by the probe (seat)"
+  ],
+  "head": {
+    "p": [
+      0,
+      1.2,
+      0.898
+    ],
+    "q": [
+      -0.23449547203595825,
+      0,
+      0,
+      0.9721172118600889
+    ]
+  },
+  "tier": "film",
+  "samples": 16,
+  "format": {
+    "width": 2720,
+    "height": 1530,
+    "name": "seatStill"
+  },
+  "loadSeconds": 7.562900989,
+  "drawSeconds": 179.989278323,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "standIns": [
+    "code.made-up-player",
+    "donnie.action.idle-at-the-table",
+    "room.beads",
+    "room.calendar",
+    "room.crates",
+    "room.dartboard",
+    "room.door",
+    "room.fan",
+    "room.floor",
+    "room.kegs",
+    "room.lamp",
+    "room.lamp-chain",
+    "room.light-bake",
+    "room.neon-sign",
+    "room.phone",
+    "room.radio",
+    "room.shelf",
+    "room.smoke-in-the-room",
+    "room.walls",
+    "shop.house-card",
+    "shop.item.camera",
+    "shop.item.firecrackers",
+    "shop.item.quarters",
+    "table.thing.banded-stack",
+    "vince.action.idle-at-the-table"
+  ],
+  "onePage": "take 3 of 6 drawn in one page, in this order: see.rest.tick4597.seat.a.4f040de2.take.json, see.rest.tick4597.seat.b.4f040de2.take.json, see.rest.tick4597.seat.c.4f040de2.take.json, see.rest.tick4597.side.a.4f040de2.take.json, see.rest.tick4597.side.c.4f040de2.take.json, see.rest.tick4597.v1.a.4f040de2.take.json"
+}
