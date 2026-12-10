@@ -1,0 +1,24 @@
+start td2b tree 8261cbba1593fbf77ee0ea5408458fae6c650dd8 stray 0 memory 7134 disk 3208 9:32:49 AM
+  scene.men.heads: passed 12, failed 0, skipped 0, of 12; file errors 0; exit 0; 6 s
+  scene.donnie.body: passed 6, failed 0, skipped 0, of 6; file errors 0; exit 0; 5 s
+  scene.donnie.loading: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 3 s
+  men.headdrawn: NO REPORT ([Errno 2] No such file or directory: '/tmp/t2d/rows.td2b/men.headdrawn.json'); exit 143; 537 s
+  talk.mouth-drawn: passed 2, failed 0, skipped 0, of 2; file errors 0; exit 0; 41 s
+  faces.shapes-left-out: passed 3, failed 0, skipped 0, of 3; file errors 0; exit 0; 2 s
+  faces.config: passed 9, failed 0, skipped 0, of 9; file errors 0; exit 0; 9 s
+  faces.headcast: passed 8, failed 0, skipped 0, of 8; file errors 0; exit 0; 3 s
+  look.rides: passed 2, failed 0, skipped 1, of 3; file errors 0; exit 0; 2 s
+  men.facereads: passed 10, failed 0, skipped 0, of 10; file errors 0; exit 0; 41 s
+  faces.laugh-squeeze: passed 3, failed 0, skipped 0, of 3; file errors 0; exit 0; 2 s
+  faces.smile-scowl: passed 6, failed 0, skipped 0, of 6; file errors 0; exit 0; 4 s
+  faces.donnie-m74-eye-aim: passed 2, failed 0, skipped 0, of 2; file errors 0; exit 0; 7 s
+  page.b4045-reloadparts: passed 0, failed 0, skipped 0, of 0; file errors 0; exit 1; 1 s
+  men.collarband: passed 5, failed 0, skipped 0, of 5; file errors 0; exit 0; 4 s
+  men.wayin: passed 2, failed 0, skipped 0, of 2; file errors 0; exit 0; 12 s
+  men.sipcuts: passed 42, failed 0, skipped 0, of 42; file errors 0; exit 0; 268 s
+  ui.portraits: passed 2, failed 1, skipped 0, of 3; file errors 0; exit 1; 2 s
+      RED face pictures (B555 (2), B560) lists every source file drawn from (head and body) with matching sha256 in portraits.json :: AssertionError: public/assets/men/donnie-head.film.glb: expected 'db9ba1f1825a62233e2c8e0c11eb32d89365c…' to be 'a10a015d95daad38dad8fbe39a639c7d574eb…' // Object.is equality
+  join.portraits: passed 2, failed 2, skipped 0, of 4; file errors 0; exit 1; 1 s
+      RED the join: the portraits are of the heads the join carries a portrait's sha256 is that of the film head file under public/assets/men/ :: AssertionError: expected [ Array(1) ] to deeply equal []
+      RED the join: the portraits are of the heads the join carries the check does find a portrait drawn from another head, and a man with no row :: AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+end stray 0 memory 7147 disk 3194 9:48:39 AM

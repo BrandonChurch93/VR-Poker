@@ -1,0 +1,4 @@
+men.headdrawn -t head.json, unit project, one row asked by name (the file's whole-night rows not run)
+tip bfa3d3fa81434d2aed95b7bc658c187efdcc04c9: passed 2, failed 0, skipped 12, of 14; 6 s
+trial 8261cbba1593fbf77ee0ea5408458fae6c650dd8: passed 1, failed 1, skipped 12, of 14; 5 s
+   RED each man's head.json is what the tool gives from his body's and his head's files :: src/scenes/donnie/built/head.json is not what the files give
