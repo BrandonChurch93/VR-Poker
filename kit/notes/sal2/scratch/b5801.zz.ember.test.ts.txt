@@ -1,0 +1,195 @@
+// zz.ember.test.ts: SCRATCH B5801 (2): the reads of bars E1, E2, E3 (second half), E6, E7 (first half) on the tree as it stands,
+// one tier a run (OVER_TIER), written to /tmp/k/b5801/e.<OVER_TAG>.json. No file of the scene is changed: headfit.ts is wrapped
+// here alone so that the turn a fit lays on an upper arm can be read as it is laid.
+import * as THREE from "three";
+import { describe, expect, it, vi } from "vitest";
+import { config, look } from "../src/core/config";
+import { emptyWorld } from "../src/core/world";
+import { faceAt } from "../src/faces/face";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { cigarRootOf, cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { fanCardPose, salFanHoldAt, salLaysCardsDown } from "../src/scenes/table/cards";
+import { kindOf } from "../src/scenes/table/kinds";
+import { writeFileSync } from "node:fs";
+
+const FIT: Record<string, { L: number; R: number }> = {};
+vi.mock("../src/scenes/sal/built/headfit", async (orig) => {
+  const real = (await orig()) as { makeHeadFit: (...a: unknown[]) => { apply: (name: string, step: number) => void } };
+  return {
+    ...real,
+    makeHeadFit: (root: THREE.Object3D, ...rest: unknown[]) => {
+      const fit = real.makeHeadFit(root, ...rest);
+      const L = root.getObjectByName("upper_arm_L");
+      const R = root.getObjectByName("upper_arm_R");
+      const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), qc = new THREE.Quaternion();
+      return {
+        apply: (name: string, step: number): void => {
+          if (!L || !R) return fit.apply(name, step);
+          L.getWorldQuaternion(qa); R.getWorldQuaternion(qb);
+          fit.apply(name, step);
+          const aL = THREE.MathUtils.radToDeg(qa.angleTo(L.getWorldQuaternion(qc)));
+          const aR = THREE.MathUtils.radToDeg(qb.angleTo(R.getWorldQuaternion(qc)));
+          const row = (FIT[name] ??= { L: 0, R: 0 });
+          if (aL > row.L) row.L = aL;
+          if (aR > row.R) row.R = aR;
+        },
+      };
+    },
+  };
+});
+
+const TIER = (process.env.OVER_TIER ?? "rough") as "rough" | "film";
+const TAG = process.env.OVER_TAG ?? "x";
+const r3 = (n: number): number => Math.round(n * 1e6) / 1e3; // m -> mm, 0.001 mm
+
+describe("probe: the ember's ring and what hangs on the tip", () => {
+  it("prints", async () => {
+    const man = await joinFromDisk(TIER);
+    seatSal(man, config);
+    const world = emptyWorld(config, 2);
+    const still = structuredClone(faceAt({ man: "Sal", world, tick: 0, config }));
+    still.head = { yaw: 0, pitch: 0, roll: 0 };
+    still.shoulders = { yaw: 0 };
+    still.breath = { ...still.breath, chest: 0 };
+    const own = man.head.own!;
+    const meshes: { mesh: THREE.Mesh; ember: boolean }[] = [];
+    own.node.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      meshes.push({ mesh, ember: mats.some((m) => m.name.startsWith("clay_ember")) });
+    });
+    const nAll = meshes.reduce((n, m) => n + m.mesh.geometry.attributes.position!.count, 0);
+    const nEmber = meshes.filter((m) => m.ember).reduce((n, m) => n + m.mesh.geometry.attributes.position!.count, 0);
+    const all = new Float64Array(nAll * 3);
+    const emb = new Float64Array(nEmber * 3);
+    const v = new THREE.Vector3();
+    const dir = [1, 0, 0];
+    /** The live points, the cigar's own long line (the line of greatest spread of all its points) and the ember's outer ring. */
+    const ringNow = (): { ring: [number, number, number]; n: number; far: number; c: number[]; d: number[]; emberMean: number[] } => {
+      own.node.updateWorldMatrix(true, true);
+      let a = 0, e = 0;
+      for (const { mesh, ember } of meshes) {
+        const at = mesh.geometry.attributes.position!;
+        for (let i = 0; i < at.count; i++) {
+          v.fromBufferAttribute(at, i).applyMatrix4(mesh.matrixWorld);
+          all[a++] = v.x; all[a++] = v.y; all[a++] = v.z;
+          if (ember) { emb[e++] = v.x; emb[e++] = v.y; emb[e++] = v.z; }
+        }
+      }
+      let cx = 0, cy = 0, cz = 0;
+      for (let i = 0; i < nAll; i++) { cx += all[i * 3]!; cy += all[i * 3 + 1]!; cz += all[i * 3 + 2]!; }
+      cx /= nAll; cy /= nAll; cz /= nAll;
+      let ex = 0, ey = 0, ez = 0;
+      for (let i = 0; i < nEmber; i++) { ex += emb[i * 3]!; ey += emb[i * 3 + 1]!; ez += emb[i * 3 + 2]!; }
+      ex /= nEmber; ey /= nEmber; ez /= nEmber;
+      // start from the middle-to-ember line each time, then 40 power steps
+      let dx = ex - cx, dy = ey - cy, dz = ez - cz;
+      let l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
+      for (let it = 0; it < 40; it++) {
+        let nx = 0, ny = 0, nz = 0;
+        for (let i = 0; i < nAll; i++) {
+          const px = all[i * 3]! - cx, py = all[i * 3 + 1]! - cy, pz = all[i * 3 + 2]! - cz;
+          const k = px * dx + py * dy + pz * dz;
+          nx += px * k; ny += py * k; nz += pz * k;
+        }
+        l = Math.hypot(nx, ny, nz); dx = nx / l; dy = ny / l; dz = nz / l;
+      }
+      if (dx * (ex - cx) + dy * (ey - cy) + dz * (ez - cz) < 0) { dx = -dx; dy = -dy; dz = -dz; }
+      dir[0] = dx; dir[1] = dy; dir[2] = dz;
+      let far = -Infinity;
+      for (let i = 0; i < nEmber; i++) far = Math.max(far, (emb[i * 3]! - cx) * dx + (emb[i * 3 + 1]! - cy) * dy + (emb[i * 3 + 2]! - cz) * dz);
+      let rx = 0, ry = 0, rz = 0, n = 0;
+      for (let i = 0; i < nEmber; i++) {
+        const k = (emb[i * 3]! - cx) * dx + (emb[i * 3 + 1]! - cy) * dy + (emb[i * 3 + 2]! - cz) * dz;
+        if (k > far - 0.0005) { rx += emb[i * 3]!; ry += emb[i * 3 + 1]!; rz += emb[i * 3 + 2]!; n++; }
+      }
+      return { ring: [rx / n, ry / n, rz / n], n, far, c: [cx, cy, cz], d: [dx, dy, dz], emberMean: [ex, ey, ez] };
+    };
+    const dist = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+    const out: Record<string, unknown> = { tier: TIER, points: { all: nAll, ember: nEmber } };
+
+    // HOME (as npm run sal:places poses him)
+    man.drawAt(world, 0, { face: still });
+    man.root.updateWorldMatrix(true, true);
+    const localTip = cigarTipOf(man.head)!;
+    const localRoot = cigarRootOf(man.head)!;
+    const tipHome = cigarTipNow(man.head, localTip);
+    const rootHome = cigarTipNow(man.head, localRoot);
+    const rn = ringNow();
+    // E1: the tip against the box of the ember's points in the cigar's own axes, and against the ember's far end along the long line
+    const back = new THREE.Matrix4().copy(own.node.matrixWorld).invert();
+    const box = new THREE.Box3();
+    for (let i = 0; i < nEmber; i++) box.expandByPoint(v.set(emb[i * 3]!, emb[i * 3 + 1]!, emb[i * 3 + 2]!).applyMatrix4(back));
+    const near = box.clampPoint(localTip, new THREE.Vector3()).applyMatrix4(own.node.matrixWorld);
+    const outside = dist([near.x, near.y, near.z], tipHome);
+    const tipAlong = (tipHome[0] - rn.c[0]!) * rn.d[0]! + (tipHome[1] - rn.c[1]!) * rn.d[1]! + (tipHome[2] - rn.c[2]!) * rn.d[2]!;
+    out.home = { tip: tipHome.map(r3), root: rootHome.map(r3), ring: rn.ring.map(r3), ringPoints: rn.n, emberMean: rn.emberMean.map(r3), tipToRingMm: r3(dist(tipHome, rn.ring)), tipOutsideEmberBoxMm: r3(outside), tipFromEmberFarEndAlongLineMm: r3(Math.abs(tipAlong - rn.far)) };
+
+    // E3 (second half): every drawn step of every clip
+    let worst = { mm: 0, at: "" };
+    let least = { mm: Infinity, at: "" };
+    let steps = 0;
+    let notFinite = 0;
+    for (const [name, clip] of man.clips) {
+      for (let s = 0; s < clip.steps; s++) {
+        man.drawAt(world, s * 4, { play: { name, step: s }, face: still });
+        const tip = cigarTipNow(man.head, localTip);
+        if (!tip.every(Number.isFinite)) notFinite++;
+        const r = ringNow();
+        const d = dist(tip, r.ring) * 1000;
+        steps++;
+        if (d > worst.mm) worst = { mm: d, at: `${name}@${s} (${r.n} points)` };
+        if (d < least.mm) least = { mm: d, at: `${name}@${s}` };
+      }
+    }
+    out.sweep = { clips: man.clips.size, steps, notFinite, tipToLiveRingMostMm: Number(worst.mm.toFixed(4)), at: worst.at, leastMm: Number(least.mm.toFixed(4)), leastAt: least.at };
+
+    // E6 + E7: the fitted clips
+    const ashtray = look.smoke.thread.starts[1]!;
+    const cardSz = kindOf("card").size;
+    const hx = cardSz[0] / 2, hz = cardSz[2] / 2;
+    const q = new THREE.Quaternion();
+    const parts = { hand_L: man.root.getObjectByName("hand_L")!, hand_R: man.root.getObjectByName("hand_R")!, "hold L": man.body.holds.L, "hold R": man.body.holds.R };
+    const clipsOut: Record<string, unknown> = {};
+    const idle2 = "sal.action.idle-at-the-table.2";
+    for (const name of [idle2, "sal.action.look-at-his-cards.1", "sal.action.look-at-his-cards.2", "sal.action.look-at-his-cards.3"]) {
+      const clip = man.clips.get(name);
+      if (!clip) { clipsOut[name] = null; continue; }
+      const pos: Record<string, number[][]> = { hand_L: [], hand_R: [], "hold L": [], "hold R": [] };
+      const rows: Record<string, number>[] = [];
+      const variant = Number(name.slice(-1)) - 1;
+      const laysDown = name === idle2 ? false : salLaysCardsDown({ action: "look at his cards", variant, actionSince: 0, actionUntil: clip.steps * 4 } as never, 0);
+      for (let s = 0; s < clip.steps; s++) {
+        man.drawAt(world, s * 4, { play: { name, step: s }, face: still });
+        man.root.updateWorldMatrix(true, true);
+        for (const [p, o] of Object.entries(parts)) { o.getWorldPosition(v); pos[p]!.push([r3(v.x), r3(v.y), r3(v.z)]); }
+        const tip = cigarTipNow(man.head, localTip);
+        const ring = ringNow().ring;
+        const row: Record<string, number> = { step: s, tipX: r3(tip[0]), tipToAshtray: r3(dist(tip, ashtray)), tipXOffAshtray: r3(Math.abs(tip[0] - ashtray[0])), ringToAshtray: r3(dist(ring, ashtray)), ringXOffAshtray: r3(Math.abs(ring[0] - ashtray[0])) };
+        if (name !== idle2) {
+          man.body.holds.L.getWorldPosition(v);
+          const fan = salFanHoldAt([v.x, v.y, v.z]);
+          let dTip = Infinity, dRing = Infinity;
+          for (let i = 0; i < 5; i++) {
+            const cp = fanCardPose(fan, i, 5);
+            const pts: number[][] = [[cp.p[0], cp.p[1], cp.p[2]]];
+            q.set(cp.q[0], cp.q[1], cp.q[2], cp.q[3]);
+            for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const c = new THREE.Vector3(sx * hx, 0, sz * hz).applyQuaternion(q); pts.push([cp.p[0] + c.x, cp.p[1] + c.y, cp.p[2] + c.z]); }
+            for (const pt of pts) { dTip = Math.min(dTip, dist(pt, tip)); dRing = Math.min(dRing, dist(pt, ring)); }
+          }
+          row.cardToTip = r3(dTip); row.cardToRing = r3(dRing);
+        }
+        rows.push(row);
+      }
+      clipsOut[name] = { steps: clip.steps, laysDown, fitTurnDeg: FIT[name] ?? { L: 0, R: 0 }, pos, rows };
+    }
+    out.clips = clipsOut;
+    out.fits = FIT;
+    writeFileSync(`/tmp/k/b5801/e.${TAG}.json`, JSON.stringify(out));
+    console.log("EMBER " + JSON.stringify({ home: out.home, sweep: out.sweep, fits: Object.fromEntries(Object.entries(FIT).map(([k, f]) => [k, { L: Number(f.L.toFixed(3)), R: Number(f.R.toFixed(3)) }])) }));
+    expect(steps).toBeGreaterThan(0);
+    man.dispose();
+  }, 900_000);
+});
