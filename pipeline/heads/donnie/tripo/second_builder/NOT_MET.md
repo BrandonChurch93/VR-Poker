@@ -3695,3 +3695,14 @@ cell has 5 px of room where QH3 has 0; the greatest of his seen points stands 0.
 What it does not say: the count is in float64 (QH4 on float32 places is not counted: UNKNOWN); the gates on a written
 file and a reader at 1x are UNKNOWN. A count is not a file.
 Nothing built; no bar named or moved; the ONE build stays unspent; the hairline stays NOT MET by name on 0ede6f9a.
+
+## 4:35 PM MT, Dec 10: QH4 on the places as a float32 file holds them: words pushed BEFORE the count; a count in memory, NO build
+
+Why: QH4 was counted in float64 (job 1156); a head file holds float32. The same question was read for QH3 (job 1153).
+THE COUNT (tool `hairline_forecast_qh4_with_places_as_a_float32_file_holds_them.py`: the QH4 tool's code letter for letter
+down to its print of the moves, then the one thing more as in the QH3 float32 tool): each moved point's place less the head
+node's translation, in metres, rounded to float32 and read back; on those places the five bars of 4:12 AM, none moved; for
+each seat cell its room under standing and its px outside the 3 mm line by less than 0.01 mm. The 36 moved points and their
+rounded moves are written into the record, so that a later written file, if the lead rules one, can be read against them.
+If a bar reads red on the float32 places: I write which and by how much; QH4 then stands as red by count on float32 places
+and is not offered. No rule is worded by this count; no bar is named or moved; no head file is written. Job 1157.
