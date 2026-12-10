@@ -1,0 +1,82 @@
+THE FOLD'S HAND, A FOURTH TRIAL (the lead's B5812 (2)): WORDS AND BARS, WRITTEN BEFORE ANY BUILD. NO BUILD IS BEGUN.
+Written: Thu Dec 10 05:04:25 MST 2026 (TZ=America/Boise date). No file of the game is changed by this commit.
+The lead rules on the build; until then nothing is built. Not offered, named to no one, merged nowhere.
+
+WHAT THE THIRD TRIAL LEAVES (45beaae6, read note kit/notes/men_fold_hand_trial3_read.txt; the lead's B5812 (1)): on the 30 folds
+of the nights of seeds 2, 1987 and 3 (Vince 23, Donnie 7) the whole steps over 55.0 mm go from 9 to 0 on the steps onto T1 ..
+T1+12, and stay 49 on the later steps (largest 57.75 mm); its first step is 50.03 mm on Vince's fold of seed 2, stamp 25,816.
+
+THE SUM THIS FILE STANDS ON (MEASURED by a probe that reads, no code of the game changed; then arithmetic):
+ - Probe zz_n10p (scratch only, taken out after): both wrists' drawn places on the nine whole steps T1-4 .. T1+28 of each of the
+   30 folds, on base 1713e7ab and on the local merge 3c971c1d of it with the third trial. Two lanes, 212 to 382 s a night.
+ - Arithmetic (sum.py): the form laid on the BASE's drawn places: go = the most, up to 40.0 mm, for which the step onto T1 is at
+   most the cut; laid flat toward the cards' landing; share by whole step.
+ - The sum against the third trial AS DRAWN, all 270 places: apart at the most 0.143 mm (Vince, seed 1987, stamp 106,508, the
+   step onto T1). The sum counts base 58 steps over 55.0 of 240 (9 + 49) and the third trial's form 49 (0 + 49): the counts of
+   the read note.
+ - The RIGHT wrist, third trial against base, all 270 places: apart at the most 0.0000 mm.
+
+THE LEAD'S QUESTION: "the same form carried to the three later whole steps" = the third trial's go and cut, the back by even
+shares over 6 whole steps in place of 3 (shares 1, 5/6, 4/6, 3/6, 2/6, 1/6, 0). BY THE SUM: NO. 15 steps of 240 stay over
+55.0 mm (3 onto T1 .. T1+12, 12 later), largest 55.75 mm (Vince, seed 1987, stamp 106,508, onto T1+20); the first step is as
+the third trial's (Vince's folds stamped on the fold's own clip 40.98 to 50.00 mm, Donnie's 50.00, the others 40.00 to 44.57).
+Why: the long steps are the fold CLIP's own three steps (Vince's 57.0 to 57.75, Donnie's 52.3, 57.0, 52.3). On Vince's 6 folds
+stamped on the clip's own first step the cut leaves a go of 14.56 to 15.13 mm only (his step onto T1 is 39.3 mm before any go),
+and a sixth of that a step takes about 2.1 mm off a step of 57.4.
+
+THREE FORMS THAT BRING ALL 240 STEPS TO 55.0 mm OR UNDER BY THE SUM (the lead rules which ONE is built; default A):
+ A. HOLD 3, BACK OVER 4, cut 50.0 (shares on the whole steps after the stamp: 1, 1, 1, 3/4, 1/2, 1/4, 0). 0 of 240 over 55.0;
+    largest 54.76 mm (Vince, seed 1987, stamp 106,508, onto T1+20), that is 0.24 mm under the bar, with the sum 0.143 mm
+    from the drawn at its worst. First step as the third trial's. Steps over 52.5 mm: Vince 18 of 184 (base 51), Donnie 0 of 56
+    (base 7). One number of the third trial's form changes (the shares); the cut and the go are made as they are.
+ A2. The same with cut 52.0: largest 54.28 mm; the first step grows up to 52.00 mm on the 10 folds whose go the cut shortens
+    (Vince 7, Donnie 3).
+ B. THE BACK KEYED TO THE CLIP, cut 50.0: the whole go stands until the whole step before the clip's first long step, then comes
+    off by thirds on the clip's three long steps. Largest 53.83 mm; Vince 18 of 184 over 52.5, Donnie 0. In this sum the long
+    step is found from the base's own steps; in a build it would be read from the fold clip's start, which the hand's sum does
+    not read today: a larger change, and where the clip's start stands against the stamp is STATED from the steps, not read in
+    the code.
+ Not bringing it under, by the same sum: back over 4, 5, 7 from the first step (28, 22, 18 over); hold 2 back over 5 at cut
+ 50.0 (10 over, largest 55.35); hold 3 back over 3 (11 over); hold 4 (9 over, onto T1+12, largest 57.18).
+
+WHAT ELSE MOVES WITH IT (form A)
+ - The left hand, forearm and upper arm alone are laid (STATED from src/scenes/men/foldhand.ts of 47c04209); the right wrist
+   MEASURED the same on the third trial. What rides the left hand moves with it.
+ - The hand stands up to 40.0 mm nearer the cards' landing for three whole steps more, and 30, 20, 10 mm on the three after.
+   By the sum the wrist's flat way to the landing is at the least 480.2 mm (Vince, as base) and 340.1 mm (Donnie; base 344.0).
+ - The first whole step with no share moves from T1+12 to T1+24 (bar N4's step).
+ - THE CARDS: the share is 0 on the stamp's tick and before, and the hand's sum writes nothing to the cards; that their drawn
+   path stays is STATED from the code and is bar N2. Whether the held hand stands over a going card from the seat: NOT READ.
+ - DONNIE'S BOTTLE: NOT READ for this form, and the nearest risk I can name. On the third trial his fingers' least distance
+   by row was 58.53 / 54.79 / 42.06 / 27.28 mm against the base's 71.38 / 61.67 / 42.53 / 27.28 (STATED from my notes of
+   Dec 9; alike on row 4, where that trial's share is 0; a third of the go on row 3 brought it 0.47 mm nearer). Form A lays
+   the whole go on row 3 and three quarters on row 4. No sum of mine reads fingers; it is bar N12.
+ - Sal's fold: his man's files are not among the trial's (src/scenes/donnie/built/man.ts, src/scenes/vince/built/man.ts,
+   src/scenes/men/foldhand.ts, tests/men.foldcard.test.ts): STATED from the commit's file list; NOT READ on a night.
+ - The cost: the go is made as on the third trial, from the same two poses of the clip; the share is laid on 6 whole steps a
+   fold in place of 3. Ms a start UNKNOWN until read (bar N13).
+ - From the seat: UNKNOWN. On the third trial's strip (stills 03225824) the first step was 39.22 px against the base's 29.95 and
+   the largest step 0.67 px under the base's. No px of this form exists.
+
+THE BARS (the third trial's N1 to N10 stand as written in kit/notes/men_fold_hand_bars3.txt, none moved; said anew or new here):
+ N1. As written: the left wrist's whole step at most 55 mm on every fold of the 30, read on the DRAWN wrist; AND NOW on every
+     whole step from T1 to T1+28: 0 of 240 over 55.0 mm (base 58, third trial 49); tests/men.wrists60 6 passed of 6.
+     50.0 mm is NO BAR (B5590 (1)).
+ N4. As written, with its step said: on the stamp's tick and before it, and from T1+24 on, his L wrist and left hold as without
+     the hand.
+ N6. As written: on each step with a share the wrist no further than 0.1 mm from the asked place. UNKNOWN before the build
+     whether the arm reaches the place on the held steps 2 and 3.
+ N11. The built against the sum: the drawn left wrist on each of the 240 steps within 0.2 mm of the sum's place.
+ N12. The bottle: the probe of bottle/read3.txt unchanged, on the strip's night: 0 ticks with a finger vertex inside the bottle's
+     solid; the least distance by row printed beside the base's. A row under the base's 27.28 mm is mailed as a red line.
+ N13. tests/men.sipcuts read alone, turn about with the base, two reads each; a rise is mailed as a red line (B2995 (1)(b)).
+ N14. tests/men.foldcard: the rows that read the shares 1, 2/3, 1/3 are written anew for the new shares in the build's commit
+     and named; 6 passed of 6. tests/men.followhand 5 passed of 5 in the same tree.
+ N15. The first step, fold by fold, as the third trial's drawn first step within 0.01 mm (form A; nothing in the go changes).
+ N2, N3, N5, N7, N8, N9 (tests/men.joinread 3 passed of 3, the asks' counts as on the top alone), N10: as written.
+ NO BAR, PRINTED: one strip from the seat as B5765's (Vince, seed 2, stamp 25,816, rough), base over third trial over this
+ form, the left wrist's px step tile by tile, to T1+28. No look is judged by me.
+IF ANY drawn step of the 240 is over 55.0 mm after the build, the trial is closed by name with its number; no number of the
+form is moved after the build.
+THE GATE: the list as it stands (tsc 0; every file of tests/men; the tools' checks; B446's three on a local merge with the
+join's top as fetched), two lanes, before anything is named.
