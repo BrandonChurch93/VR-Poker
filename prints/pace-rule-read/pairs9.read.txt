@@ -1,0 +1,57 @@
+THE 9 LATER PAIRS NOT READ BY pairs.read.txt: ONE RUN WITH THE SAME PROBE ON THE TRIAL, FOUR NIGHTS. Nothing built.
+Written 9:48 AM MT, Dec 10, by the men's glass holds' builder, on B5913 (4). Beside pairs.read.txt, which stays as it is.
+
+WHAT THIS IS. A count on the trial 9e098956bdee5bcdac8c26c4fdcfb128607a9099 plus one probe file (probes/zz.pairs9.test.ts.txt:
+zz.pairs4 taken to the nights of seeds 3, 1987, 2 and 1, each only to its last pair's tick), not a proof. tsc exit 0; 9 parts,
+6 passed, 3 failed; 746 s; free 2,099 MB before, 2,040 in the run, 2,095 after (the pairs' file, 4 MB, is my scratch); load
+before 0.09 0.72 0.90. The 3 red parts are the probe's own row C2, which has no base list for seeds 1 and 3 (each look's
+start over the widening counts as new there: Vince tick 28,648 and Donnie tick 40,360 of seed 3, Donnie tick 64,592 of
+seed 1); they are not what is read here and are no row of the line. B1 in all 9 parts: 0 paced steps find no kept look.
+Read by probes/pairs9read.py.txt; its whole output is pairs9.read.out.txt; the parts' lines are pairs9.parts.out.txt.
+
+MEASURED: 1,299 pairs of paced steps one after the other in one action between which the look changed (seed 3: 522, seed 1987: 189,
+seed 2: 97, seed 1: 491). The turn before differs (to 4 places) on 17: the 8 of the nights' first action (Vince tick 92, Donnie
+tick 116 on each night: no kept look asked) and the 9 below. All 9 are among the probe's pairs.
+
+THE 9 (MEASURED; the turn before on the step before, then on the later step, degrees):
+  Donnie seed 3 tick 17,756, fix his hair.1 begun 17716, the look 17628 then 17756: 5.5557 then 5.6378. The step before asked NO kept look (its look began before the action). The look of 17628:
+      on the step before 22 world reads under his own look; on the later step 22 under that look KEPT and 2 under his own.
+  Donnie seed 1987 tick 5,172, drum the rail.0 begun 5128, the look 5100 then 5172: -0.6356 then -0.5895. The step before asked NO kept look (its look began before the action). The look of 5100:
+      on the step before 24 world reads under his own look; on the later step 24 under that look KEPT and 2 under his own.
+  Vince seed 3 tick 91,408, idle.0 begun 91308, the look 91308 then 91408: -4.5261 then -4.5072. The step before asked a kept look. The look of 91308:
+      on the step before 50 world reads under his own look; on the later step 50 under that look KEPT and 2 under his own.
+  Donnie seed 3 tick 58,968, idle.0 begun 58936, the look 58860 then 58968: 5.6433 then 5.6378. The step before asked NO kept look (its look began before the action). The look of 58860:
+      on the step before 18 world reads under his own look; on the later step 18 under that look KEPT and 2 under his own.
+  Donnie seed 2 tick 8,628, idle.0 begun 8608, the look 8536 then 8628: 5.6242 then 5.6202. The step before asked a kept look. The look of 8536:
+      on the step before 12 world reads under his own look; on the later step 12 under that look KEPT and 2 under his own.
+  Donnie seed 1987 tick 40,088, idle.0 begun 40076, the look 40076 then 40088: 5.6409 then 5.6378. The step before asked a kept look. The look of 40076:
+      on the step before 6 world reads under his own look; on the later step 6 under that look KEPT and 2 under his own.
+  Donnie seed 3 tick 33,576, idle.0 begun 33452, the look 33480 then 33576: -0.4657 then -0.4676. The step before asked a kept look. The look of 33480:
+      on the step before 48 world reads under his own look; on the later step 48 under that look KEPT and 2 under his own.
+  Donnie seed 1 tick 88,192, idle.0 begun 88176, the look 88184 then 88192: 5.6364 then 5.6378. The step before asked a kept look. The look of 88184:
+      on the step before 4 world reads under his own look; on the later step 4 under that look KEPT and 2 under his own.
+  Donnie seed 2 tick 20,564, idle.0 begun 20548, the look 20548 then 20564: -0.4677 then -0.4676. The step before asked a kept look. The look of 20548:
+      on the step before 8 world reads under his own look; on the later step 8 under that look KEPT and 2 under his own.
+
+READ (MEASURED on the probe's lines):
+  1. NONE OF THE 9 LACKS A KEPT LOOK: each later step asks the look kept for the tick before its action and finds it.
+  2. In all 9 the later step reads under a look KEPT what the step before read under that same look while it was ON (his
+     own), and the turn before comes out another number: by 0.0001 to 0.0821 degrees. That is the shape of seed 4's tick
+     65,468 in pairs.read.txt (its second kind), not of tick 32,968 (a clip joined after a way: none of the 9, STATED there
+     from the steps files).
+  3. On 3 of the 9 (Donnie seed 3 ticks 17,756 and 58,968, seed 1987 tick 5,172) the step before asked no kept look at all:
+     its look had begun before the action, so the turn before was read under his own look; the later step, its look begun
+     inside the action, reads it under that look kept. There every call of the pace on the later step is handed another
+     turn before from its first call on.
+  4. On the other 6 the first call of the pace that differs is call 2 or call 4: its turn before and its band are the same
+     as on the step before, and what it is handed as the look's own turn is other.
+  5. The number read under the kept look is 5.6378 on 4 of the 9, -0.4676 on 2 and -4.5072 on 1; -0.4676 and -4.5072 are
+     also what Donnie's and Vince's first-action pairs read on every night. What these numbers are is NOT READ.
+
+STATED by read of src/scenes/men/sip.ts on the trial (lines 515 to 529): a kept look puts back lookSince, lookAt, lookPoint,
+lookFromPoint, lookFromEyes, lookFromShoulders and looksLong; every other thing of his slice and of the world is that of the
+tick drawn. WHICH of those other things makes the read under a kept look differ from the read under the same look on:
+NOT READ, and no cause is named. No mend is proposed here.
+
+NOT READ: which input differs (above); which call of the pace lies under which world read (the two lists are not one to one);
+the nights past each last pair's tick; seed 5.
