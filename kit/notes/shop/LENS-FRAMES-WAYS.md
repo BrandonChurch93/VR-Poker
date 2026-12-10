@@ -1532,3 +1532,95 @@ byte for byte. The controls are throwaway edits in `src/shop/draw3d.ts`, taken b
 **Limits.** The room's lamp is read at rest, not swung. Row B points at one thing, the lighter, and one carry
 along +x. No picture, no headset number. The trial stays closed NOT MET by name; 7284e227 stays on scratch, named
 to no one; no bar, pin or limit moved.
+
+## 29. The reader of the shadow pass miscounted: its own two rows, its mend, B5956's rows, and every run made again (12:49 PM MT)
+
+**What this section takes back.** Every count from rows A and B and their controls in sections 24, 25, 26 and 28,
+and in mails 310 to 316, is MEASURED WITH A READER KNOWN TO MISCOUNT (the lead's B5956, 2). None of them is
+carried forward. What stands is what the mended reader read, below. The old two rows do not use the reader and
+stand as they were.
+
+**How it was found.** The at-rest row (commit 6adf330f, pushed before its run, its bar "19 passed of 19") was red
+on the base on its first run: 2 failed, 17 passed of 19, under both lamps, "bought.2 (whiskey_bottle): 272
+triangles cast; 256 drawn as often, 0 not drawn, 0 drawn more often, 16 drawn less often". The whole pass read
+1 draw and 7322 triangles by sides against 22 draws and 7322 by the things' own shapes, so nothing was missing
+from the pass. The fault was in the row's reader, `timesDrawn`: it walked the cells round a triangle's middle by
+adding a cell's width to the place before rounding down, and where the middle stands on a cell's edge that lands
+on one cell twice (y = 1.02 m: cells 1019, 1020, 1020), so one draw was counted as two on one side.
+
+**The reader's own rows, each pushed before its run and seen red (MEASURED).**
+
+| commit | row | bar in words | read |
+| --- | --- | --- | --- |
+| bd89199e | the reader counts one triangle once, its middle on the edge of a cell or not (-2 m to 2 m by the mm, and y = 1.02 m by name) | fails, naming y = 1.02 m | 3 failed, 17 passed of 20: "y = 1.02 m: expected 2 to be 1" |
+| c58ff7f0 | the other side (B5956, 2): a triangle the pass draws twice where the own room draws it once reads twice against once | fails | 4 failed, 17 passed of 21: "expected 'own 2, pass 2' to be 'own 1, pass 2'": the false green, seen |
+
+**The mend and the rows of B5956, three commits over c58ff7f0, pushed in one push with no force after one units
+run on the tip** (75 passed, 3 expected fail of 78, exit 0 in 186 s; tsc exit 0; the tip by ls-remote 702f4966):
+
+- 25604007: the reader alone. `cellAt` gives the whole number of a cell; the 27 cells round the middle are
+  visited once each by whole numbers.
+- 1fc75283: the at-rest row made stricter (B5956, 6), a commit of its own: a thing the lamp's box leaves out fails
+  the row by name with its distance in m, under either lamp; all 21 must be read; the whole pass's sum is checked
+  under either lamp. As pushed at 6adf330f the row only noted a left-out thing under the room's lamp.
+- 702f4966: the test file only (B5956, 3 to 5). Row B under the room's lamp, the lighter carried 3 m along x,
+  is back word for word as at 57814da9, its old title and both checks (by diff against that text). The 0.25 m
+  carry under the room's lamp is a new row of its own beside it and replaces nothing. The file holds 22 rows.
+
+**The runs, MEASURED** (`npx vitest run --project unit tests/shop.oneshadow.test.ts`, the file alone, free disk
+6,132 to 6,134 MB before each, each run read to its end). Bars 1 to 7 were in the commits' messages before the runs.
+
+| run | bar in words | read |
+| --- | --- | --- |
+| 25604007 | 21 passed of 21; the reader's two rows pass | 21 passed of 21 |
+| 1fc75283 | 21 passed of 21 | 21 passed of 21 |
+| the base, 702f4966 | 1 failed, 21 passed of 22: row B carried 3 m under the room's lamp | 1 failed, 21 passed of 22: that row, line 453, "that draw: bought.1 (lighter) casts no triangle by its own shapes: expected 0 to be greater than 0" |
+| control b at rest, base and build (the lighter left out of the joined shape) | the at-rest row fails under both lamps and names bought.1, 140 not drawn | NOT AS WORDED. 11 failed, 11 passed on each. The at-rest row is red under both lamps at its count line 485 ("expected 20 to be 21"); the reader's line is not reached |
+| control c at rest, base and build (the lighter held twice in the joined shape) | names 140 drawn more often | NOT AS WORDED. 11 failed, 11 passed on each; red at line 485 ("expected 22 to be 21") |
+| control b carried, base (the cast flag forced false) and build (not taken into the moving shape) | row B under the row's lamp and the 0.25 m row name "that draw", 140 not drawn | as worded: 7 failed, 15 passed on each; "that draw: bought.1 (lighter): 140 triangles cast; 0 drawn as often, 140 not drawn, 0 drawn more often, 0 drawn less often" in both rows |
+| control c carried, build (own flag left on; taken twice) | both rows name 140 drawn more often | as worded: 6 failed, 16 passed and 7 failed, 15 passed; "that draw: ... 0 not drawn, 140 drawn more often" in both rows |
+| control c carried, base | both rows name 140 drawn more often | NOT AS WORDED on the first three throwaways, as worded on the fourth; see below |
+| under every control | row B 3 m under the room's lamp stays red at its own line | as worded, line 453 each time |
+| the build as it stands | 3 failed, 19 passed of 22: the old two rows and row B 3 m under the room's lamp | 3 failed, 19 passed of 22: those three ("held: expected false to be true", "expected false to be true", line 453) |
+
+**The bars that were not as worded, and what was done.**
+
+- At rest. The fault was in my bar: the at-rest row's count line (485, the joined shape counts 21 things) stands
+  before the reader's line, and a control that takes a thing out or puts it in twice moves the count. Two more
+  controls leave the count at 21. They were NOT worded before their run. The lighter's part stood 1 m off along x
+  in the joined shape: base 8 failed, 14 passed; build 10 failed, 12 passed; the at-rest row under both lamps
+  "at rest: bought.1 (lighter): 140 triangles cast; 0 drawn as often, 140 not drawn, 0 drawn more often, 0 drawn
+  less often". The whiskey bottle's part replaced by the lighter's a second time: base 8 failed, 14 passed; build
+  10 failed, 12 passed; "bought.1 (lighter): ... 140 drawn more often", "bought.2 (whiskey_bottle): 272 triangles
+  cast; 0 drawn as often, 272 not drawn", "the whole pass, triangles by sides: expected 7190 to be 7322".
+- Carried, on the base, a double draw. (1) The throwaway written at 12:36 PM and never run before cloned no shape
+  (print "clones 0 of casters 1"): 1 failed, 21 passed, a control that did nothing; the throwaway's fault. (2) The
+  caster itself cloned (print "clones 1"): 5 failed, 17 passed, but the pass on that draw made 2 draws, the joined
+  shape and one lighter shape of 140 triangles; why the clone is not drawn by the pass is UNKNOWN; row B under the
+  row's lamp and the 0.25 m row passed. (3) The lighter kept in the joined shape while it casts by its own shapes:
+  7 failed, 15 passed; rows A name "held: ... 140 drawn more often", rows B and the 0.25 m row are red at their
+  count line ("expected 21 to be 20"), the reader's line not reached. (4) With the count left at 20, the whiskey
+  bottle's part in the joined shape made the lighter's, where the lighter stands, while the lighter is out of the
+  shape (12:46 PM): 5 failed, 17 passed; row B under the row's lamp and the 0.25 m row both read "that draw:
+  bought.1 (lighter): 140 triangles cast; 0 drawn as often, 0 not drawn, 140 drawn more often, 0 drawn less
+  often"; rows A read "held: ... 140 drawn more often"; row B 3 m under the room's lamp red at line 453.
+
+**Row B carried 3 m under the room's lamp** is on the NOT MET list, red by name on the base and on the build, not
+skipped, not reworded, not an expected fail. Its cause only as the mended reader shows it: on that draw the room of
+own shapes, under the room's lamp, draws 0 triangles of the lighter ("that draw: bought.1 (lighter): 0 triangles
+cast"). That it is the lamp's box that leaves the lighter out at 3 m is STATED, not shown by this row.
+
+**The build with the rows** is a local merge, not pushed (f36bedef on tmp/shadowpass-on-build, of 8ac455a2 and
+702f4966); `git diff --stat 7284e227 HEAD -- src` is empty; tsc exit 0. Units on that merge (`npx vitest run --project unit tests/shop.print.test.ts
+tests/shop.cap.test.ts`): 75 passed, 3 expected fail of 78, exit 0 in 184 s, run after the file's own runs and
+after mail 317, which said they had not been run. Every control is a throwaway
+edit in `src/shop/draw3d.ts`, taken back by `git checkout` after its run; none is committed.
+
+**Read by the mended reader, as they stand.** On the base and on the build: rows A under both lamps, row B under
+the row's lamp, the at-rest row under both lamps and the 0.25 m row pass. On the build the old two rows are red
+and untouched.
+
+**Limits.** The room's lamp is read at rest, not swung. Rows B and the 0.25 m row point at one thing, the lighter,
+and one carry along +x. No picture, no headset number. The trial stays closed NOT MET by name; 7284e227 stays on
+scratch, named to no one; the first-drawing row stays at 13 against 10 on 1e8988f6; bar 4 at 6 and 7 against 5;
+no bar, pin or limit moved; nothing named to the joiner.
