@@ -22,3 +22,18 @@ last line is STATED by the page's code.
 - Nothing is changed by this read: no file, no bar, no row.
 
 Tools (not committed): /tmp/wp/leftcuff/twice.py, twice2.py, glbdup.py.
+
+## The print's rough rows on the main range alone
+
+MEASURED by me: the same catch, the first half of the mesh's faces (1,650 on each arm, none held twice), read by the
+print's own reader.
+
+| rough | faces that face the eye, as printed | on the main range | px of screen, as printed | on the main range | film, px |
+|---|---|---|---|---|---|
+| right cuff | 262 of 560 | 131 of 280 | 28,346 | 14,173 | 13,902 |
+| right sleeve near | 372 of 840 | 186 of 420 | 143,053 | 71,526 | 71,776 |
+| left cuff | 244 of 560 | 122 of 280 | 5,339 | 2,669 | 2,585 |
+| left sleeve near | 378 of 840 | 189 of 420 | 123,028 | 61,514 | 52,953 |
+
+Every other line of the rough rows (the rib distances, the texel's size, the angles, the band's width) is the same
+to the last digit printed.
