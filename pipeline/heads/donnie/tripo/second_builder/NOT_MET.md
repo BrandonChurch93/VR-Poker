@@ -1158,6 +1158,43 @@ Bars, all to be met before a sheet:
   px for px with its sides changed (B5193); the key to the lead alone.
 What it cannot say: whether the lip looks any other way.
 
+## Trial u1 read again by EVERY red value (12:14 AM MT, Dec 10): a fault of my by-name reader; u1 reads under s1 on four rows
+
+THE FAULT (mine): suite_rows_two_files_by_name.py compared each row's
+first red line and wrote every "expected N to be +0" as the same words
+(it took N for a count of files that differ from a commit). Many rows
+count px against a bar of 0 in those words. And a row stops at its
+first red comparison, so a value behind a record line was never read.
+What I mailed of u1 ("0 rows red by value on u1 that pass on s1";
+"words differ on 5") held by each row's STATE and first line alone.
+MEASURED (readers 6370906ca; suite_rows_every_red_value_u1_against_s1_
+by_name.json and the two prints beside it; 362 rows each, 0 states
+differ from the rows files, 0 first lines differ): 7 rows hold a value
+line that differs between u1 and s1, all film:
+- B4151 (2), the upper lip's foot at the laugh's peak, pinned within
+  0.5 mm of where it stood: u1 0.6 (by the json: -0.57, -0.60, -0.60,
+  -0.60, -0.55 mm at face x -30 to 30); s1 0.0. RED BY VALUE ON u1
+  ALONE; it lay behind the row's files count line (red by record on
+  both copies).
+- B3227 (2), columns with a px under Lum 40 in the 4 px over the tooth
+  tops, the peak: u1 20 (gl), 20 (ss); s1 13, 12. Bar 0.
+- B2686 (3), px of the skin's front inside the opening, the peak: u1
+  30, 30; s1 24, 24. Bar 0.
+- B3843 (1), px of the skin's front with the mouth's piece within
+  0.5 mm behind, the hold, gl: u1 14; s1 10. Bar 0.
+- B2834 (3), px of the head file's own in the band over the upper
+  teeth, the widest face: u1 8, 8; s1 14, 14. Bar 0.
+- B2266 (5), normals: u1 27.6; s1 27.62. Bar 5.
+- B2312 (6), row 1 itself: passes on u1; s1 0.874, 0.857, 0.831.
+So u1 reads under the standing pair on four rows (B4151 (2), B3227 (2),
+B2686 (3), B3843 (1)) and over it on three. By B4920 a trial that reads
+under the standing head on a row does not place. Row 1's bar (the band
+0.90 of its rest height) and B4151 (2)'s pin (the foot within 0.5 mm)
+pull against each other: u1 lowers the foot by 0.55 to 0.60 mm to
+reach 0.913 to 0.949.
+Sheet m502 (u1 against the standing pair) went out at 12:06 AM before
+this was read. The lead rules whether it stands.
+
 ## B5557 (3), rows 2 and 3 read by files (12:07 AM MT, Dec 10); no bar written, no build
 
 ROW 2: the upper lip lit at the mouth's middle on the page (B2266 (5)),

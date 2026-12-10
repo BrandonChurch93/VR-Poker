@@ -616,3 +616,19 @@ State at 12:29 PM MT, Dec 9:
   first red value alone; 4 of its 6 values are over the bars. No
   lever of mine is open on either (rest shape B970, paint, normals,
   light). No build before the lead word.
+
+## 12:14 AM MT, Dec 10: A FAULT OF MINE: u1 reads under s1 on four rows
+
+- My by-name reader (suite_rows_two_files_by_name.py) masked every
+  "expected N to be +0" as a files count; px counts hid behind it.
+  DO NOT USE IT for a trial against a base line. Use the two readers
+  of 6370906ca: suite_rows_every_red_value_of_each_row_with_its_
+  source_line.py on each copy (7 s each, through the queue), then
+  suite_rows_every_red_value_two_folders_by_name.py on the two.
+- u1 by every red value: see NOT_MET.md (B4151 (2) red by value on
+  u1 alone: the foot 0.55 to 0.60 mm under its pin, bar 0.5; B3227
+  (2) 20 against 13, 12; B2686 (3) 30 against 24; B3843 (1) 14
+  against 10; B2834 (3) 8 against 14). By B4920 u1 does not place.
+- Lead mailed 12:11 AM. Sheet m502 is out since 12:06 AM; the lead
+  rules whether it stands. The same mask stood in the prints of n1
+  (closed) since the reader was made.

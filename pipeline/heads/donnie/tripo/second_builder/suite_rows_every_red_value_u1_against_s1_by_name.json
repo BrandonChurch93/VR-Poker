@@ -1,0 +1,181 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/suite_rows_every_red_value_two_folders_by_name.py",
+ "says": "the trial's copy (scratch, film alone) against the base line s1, every red value by name and by source line; this takes the place of what suite_rows_two_files_by_name.py said of the two (it masked px counts against a bar of 0); no bar of its own",
+ "checkout": {
+  "commit": "6370906ca668b30dd7997240336edc9e7c9002bc",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "a": {
+  "u1": "suite_rows_every_red_value_u1_in_the_copy_after_the_lids.json",
+  "sha256": "d350474caebde81c82aef99433af561910a9b1d7e40aab6b5418794c5526ab6d",
+  "film": "c19df4c39fde0d8407ca47014294635c13126d4afa8977dd9f21d9f4e35a1ec7",
+  "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "rows": 362,
+  "failed": 192
+ },
+ "b": {
+  "s1": "suite_rows_every_red_value_standing_pair_over_fs1_in_a_copy.json",
+  "sha256": "ddac1d4ead95854f5ea47aacdd4fbac6d67e7cddb37e8a8dc46de7b0760cdd1e",
+  "film": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "rows": 362,
+  "failed": 192
+ },
+ "namesInAAlone": 0,
+ "namesInBAlone": 0,
+ "aIsNamed": "u1",
+ "bIsNamed": "s1",
+ "countsByKindOfLine": {
+  "value": {
+   "rowsWithALineInAAlone": 1,
+   "rowsWithALineInBAlone": 1,
+   "rowsWithALineInBothWhoseWordsDiffer": 5
+  },
+  "files count": {
+   "rowsWithALineInAAlone": 4,
+   "rowsWithALineInBAlone": 0,
+   "rowsWithALineInBothWhoseWordsDiffer": 28
+  },
+  "which file": {
+   "rowsWithALineInAAlone": 1,
+   "rowsWithALineInBAlone": 0,
+   "rowsWithALineInBothWhoseWordsDiffer": 4
+  }
+ },
+ "rowsWithAValueLineThatDiffers": 7,
+ "rows": [
+  {
+   "name": "Donnie's skin is shaded by the moved surface's normal under a face (B2266 (5)) film: in the lips' band at the laugh's peak the shaded normals stand a mean of 5 degrees or less off the moved surface's and no more than 5 in 100 of the moved skin points are off by over 20 degrees, read on this head file",
+   "u1State": "failed",
+   "s1State": "failed",
+   "valueLinesThatDiffer": [
+    {
+     "kind": "value",
+     "testFileLine": 1491,
+     "source": "expect(r.meanOffDeg).toBeLessThanOrEqual(5);",
+     "u1": "AssertionError: expected 27.6 to be less than or equal to 5",
+     "s1": "AssertionError: expected 27.62 to be less than or equal to 5"
+    }
+   ]
+  },
+  {
+   "name": "Donnie's upper lip keeps its height beside the middle in the laugh (B2312 (6)) film: at the laugh's peak the upper lip's painted band on the cuts x = +6, -6, +15 and -15 mm stands 0.90 of its rest height or more, read on this head file",
+   "u1State": "passed",
+   "s1State": "failed",
+   "valueLinesThatDiffer": [
+    {
+     "kind": "value",
+     "testFileLine": 1549,
+     "source": "for (const [, b] of cuts) expect(b.mixes[PEAK].heightOverRest).toBeGreaterThanOrEqual(0.9);",
+     "u1": null,
+     "s1": "AssertionError: expected 0.874 to be greater than or equal to 0.9"
+    },
+    {
+     "kind": "value",
+     "testFileLine": 1549,
+     "source": "for (const [, b] of cuts) expect(b.mixes[PEAK].heightOverRest).toBeGreaterThanOrEqual(0.9);",
+     "u1": null,
+     "s1": "AssertionError: expected 0.857 to be greater than or equal to 0.9"
+    },
+    {
+     "kind": "value",
+     "testFileLine": 1549,
+     "source": "for (const [, b] of cuts) expect(b.mixes[PEAK].heightOverRest).toBeGreaterThanOrEqual(0.9);",
+     "u1": null,
+     "s1": "AssertionError: expected 0.831 to be greater than or equal to 0.9"
+    }
+   ]
+  },
+  {
+   "name": "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) film, his laugh's peak, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
+   "u1State": "failed",
+   "s1State": "failed",
+   "valueLinesThatDiffer": [
+    {
+     "kind": "value",
+     "testFileLine": 2013,
+     "source": "expect(got.gl).toBe(0);",
+     "u1": "AssertionError: expected 30 to be +0 // Object.is equality",
+     "s1": "AssertionError: expected 24 to be +0 // Object.is equality"
+    },
+    {
+     "kind": "value",
+     "testFileLine": 2014,
+     "source": "expect(got.ss).toBe(0);",
+     "u1": "AssertionError: expected 30 to be +0 // Object.is equality",
+     "s1": "AssertionError: expected 24 to be +0 // Object.is equality"
+    }
+   ]
+  },
+  {
+   "name": "Donnie's laugh on the page: none of the head file's own stands between the upper lip's skin and the upper teeth (B2834 (3)) film, the laugh's widest face, 26.3 from the seat, both drawers: 0 px of the HEAD FILE'S OWN in the band over the upper teeth, read on this head file",
+   "u1State": "failed",
+   "s1State": "failed",
+   "valueLinesThatDiffer": [
+    {
+     "kind": "value",
+     "testFileLine": 2368,
+     "source": "expect(mine.gl, \"drawer gl\").toBe(0);",
+     "u1": "AssertionError: drawer gl: expected 8 to be +0 // Object.is equality",
+     "s1": "AssertionError: drawer gl: expected 14 to be +0 // Object.is equality"
+    },
+    {
+     "kind": "value",
+     "testFileLine": 2369,
+     "source": "expect(mine.ss, \"drawer ss\").toBe(0);",
+     "u1": "AssertionError: drawer ss: expected 8 to be +0 // Object.is equality",
+     "s1": "AssertionError: drawer ss: expected 14 to be +0 // Object.is equality"
+    }
+   ]
+  },
+  {
+   "name": "Donnie's laugh on the page: no dark line under Lum 40 stands in the 4 px above the tooth tops (B3227 (2)) film, his laugh's peak, 26.3 from the seat, both drawers: 0 columns hold a px under Lum 40 in the 4 px right above a tooth's top, read on this head file",
+   "u1State": "failed",
+   "s1State": "failed",
+   "valueLinesThatDiffer": [
+    {
+     "kind": "value",
+     "testFileLine": 2480,
+     "source": "expect(t.gl.columnsWithALine, \"drawer gl\").toBe(0);",
+     "u1": "AssertionError: drawer gl: expected 20 to be +0 // Object.is equality",
+     "s1": "AssertionError: drawer gl: expected 13 to be +0 // Object.is equality"
+    },
+    {
+     "kind": "value",
+     "testFileLine": 2481,
+     "source": "expect(t.ss.columnsWithALine, \"drawer ss\").toBe(0);",
+     "u1": "AssertionError: drawer ss: expected 20 to be +0 // Object.is equality",
+     "s1": "AssertionError: drawer ss: expected 12 to be +0 // Object.is equality"
+    }
+   ]
+  },
+  {
+   "name": "Donnie's lower lip's left corner at the hold on film, the mouth's piece behind the lip's skin (B3843 (1), B3857 (1)) film, the hold, 26.3 handed to setCamera, gl: 0 px of the skin's front with the mouth's piece within 0.5 mm behind it",
+   "u1State": "failed",
+   "s1State": "failed",
+   "valueLinesThatDiffer": [
+    {
+     "kind": "value",
+     "testFileLine": 2801,
+     "source": "expect(r.skinsFrontPxWithALiningWithinMmBehind.px).toBe(0);",
+     "u1": "AssertionError: expected 14 to be +0 // Object.is equality",
+     "s1": "AssertionError: expected 10 to be +0 // Object.is equality"
+    }
+   ]
+  },
+  {
+   "name": "Donnie's upper lip's foot by the head's own points: the laugh's hold against the corner line, the laugh's peak pinned (B4151 (2)) film, the laugh's peak: the upper lip's foot at face x -30, -15, 0, 15, 30 stands within 0.5 mm of -81.32, -81.05, -81.31, -81.19, -81.21 mm (where it stood on film ecafd11e, rough 0ede6f9a)",
+   "u1State": "failed",
+   "s1State": "failed",
+   "valueLinesThatDiffer": [
+    {
+     "kind": "value",
+     "testFileLine": 3107,
+     "source": "expect(Math.max(...off.map(Math.abs))).toBeLessThanOrEqual(0.5);",
+     "u1": "AssertionError: expected 0.6 to be less than or equal to 0.5",
+     "s1": null
+    }
+   ]
+  }
+ ]
+}
