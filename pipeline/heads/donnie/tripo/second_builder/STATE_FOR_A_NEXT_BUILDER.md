@@ -537,3 +537,18 @@ State at 12:29 PM MT, Dec 9:
   path and the measuring questions to the clerk, two readers fresh
   to it asked; the key to the lead alone by mail, never pushed
   while an answer is out.
+
+## State at 10:52 PM MT, Dec 9 (u1's sheet laid on scratch, not sent)
+
+- The sheet is laid (10:35 PM; the tool's record: commit
+  1b47f021a, 0 files differing; the stills' page c72fe573a):
+  /dev/shm/g/u1sheet/donnie_upper_lip_laughs_peak_and_hold_film_
+  and_rough_over_the_mouths_pair_setCamera_26.3_and_13.3_from_
+  the_seat_two_files_by_an_even_lot.png, 912 x 2454 px,
+  1,919,404 B, sha256 57b8a413b050; 10 rows; the lot was drawn 3
+  times for an even share (3 and 3 over the six film rows). Key
+  /dev/shm/k/u1.sheet.KEY.json (sha256 bf116bebfeaa), record
+  /dev/shm/k/u1.sheet.record.json: NOT pushed while an answer is
+  out. The questions: /dev/shm/g/u1sheet/questions.txt.
+- NOT sent. It goes to the clerk when the lids' rows are read
+  (part 7l, since 10:20 PM) and none is red by u1.
