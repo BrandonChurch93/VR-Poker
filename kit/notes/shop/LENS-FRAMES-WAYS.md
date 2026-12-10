@@ -225,3 +225,65 @@ was built. The aim of the lens is a pose I made up, not a player's pose, and it 
   frames, not 5.
 - So by sum no way of this note, alone or together, brings snap 8 of the held night to 5 frames. Bar 4 is
   NOT MET on this read as on the others, and the count bar is NOT MET on the two frames named above.
+
+## 6. After section 5: one line of it put right, the heads, and a second aim (5:33 to 5:37 AM MT)
+
+### Put right: the things' shadow shape is not a draw of the eye's pass
+
+- Section 5 lists the things' shadow shape among the shapes drawn in the eye's pass because its hook was
+  called. STATED from src/shop/roughthing.ts, lines 457 to 475: in the eye's pass its range begins past the
+  last corner, so three.js returns before the draw; the shadow pass sets the whole range for its one draw.
+  The shadow pass calls no hook of the kind I set.
+- The sums then fit the page's count to the triangle. On the table: eye's pass 11 draws (the house card 108;
+  six fields 12; the slot's paper 12; the still things 1,884; the flare's pieces 88; the glare 2), shadow pass
+  2 (the shadow shape 1,884; the slot's paper 12): 13 draws, 4,002 triangles. Held: eye's pass 12 (the same
+  with the still things at 1,648 and the camera's own shape 236), shadow pass 3 (the shadow shape 1,648; the
+  slot's paper 12; the camera's own shape 236): 15 draws, 4,002 triangles.
+- So the 2 more draws of a held camera are its own shape, once in the eye's pass and once in the shadow pass.
+  This is a sum that fits, not a read of the shadow pass itself.
+
+### Why two heads are not in the held lens's list
+
+- STATED from src/shop/printpicture3d.ts, line 250: a shape that three.js's own test puts outside the lens's
+  view is not counted and not drawn. Whether that is the reason for Donnie's and Vince's heads on that aim was
+  not read head by head.
+
+### A second made-up aim: the held camera turned 45 degrees to the player's left
+
+Same night, same hold; the wrist's turn about y is 135 degrees. At every snap the right hand holds "bought.1",
+the camera is at [0.100, 1.000, 0.596], the thing's +z (-0.707, 0, -0.707). Every frame drawn, 16 after each
+snap.
+
+| snap | frames | lens draws | lens triangles | room in draws, frame by frame |
+|---|---|---|---|---|
+| 1 | 6 | 35 | 98,608 | 12, 11, 12, 12, 13, 13 |
+| 2 | 6 | 36 | 99,860 | 11, 11, 12, 12, 12, 12 |
+| 3 | 6 | 36 | 100,064 | 10, 10, 11, 11, 11, 11 |
+| 4 | 6 | 36 | 100,076 | 9, 9, 10, 9, 9, 9 |
+| 5 | 6 | 36 | 100,304 | 8, 8, 9, 9, 9, 9 |
+| 6 | 6 | 36 | 100,316 | 7, 7, 8, 8, 8, 8 |
+| 7 | 7 | 38 | 100,354 | 6, 5, 6, 6, 6, 6, 6 |
+| 8 | 8 | 40 | 100,198 | 4, 3, 4, 4, 6, 6, 6, 5 |
+
+- One frame was told as over: tick 2216 (snap 8's eighth frame), a part of 8 draws in a room of 5, 103 draws
+  by sum. The eye's frame read at most 97 draws and 182,768 triangles.
+- The frames a snap swing with the aim: 5 to 12 on the first aim, 6 to 8 on this one.
+- Five frames' room on this aim, snap by snap, draws / triangles: 60 / 97,788; 58 / 91,298; 53 / 89,248;
+  46 / 88,472; 43 / 86,828; 38 / 86,698; 29 / 86,502; 21 / 86,684. The lens's triangles are over that on every
+  snap; its draws are over it on snaps 7 and 8.
+
+### Put right: what binds on the first held aim
+
+- Section 5 says the room in draws binds there and not the triangles. Read again from the same rows, five
+  frames' room on the first aim is 50 / 96,548; 49 / 90,058; 44 / 88,008; 37 / 87,232; 34 / 85,588;
+  29 / 85,458; 19 / 85,262; 11 / 85,456. The lens's triangles are over it on snaps 2 to 8 and its draws on
+  snaps 5 to 8. Both bind; on snap 8 the draws by far the more (40 against 11).
+- The sums on the ways in section 5 stand for snap 8's draws. Way 1 would bring snap 8's triangles under five
+  frames' room on the first aim (81,320 against 85,456); it does not bring the draws under.
+
+### The frames that go over, on every heavy night read
+
+- Four frames in all: the night of section 3 (6 draws in a room of 4), the first held aim (5 in 4 and 7 in 4),
+  this aim (8 in 5). Each is the last share, the shapes that are seen through or carry an order of their own,
+  kept together.
+- Waiting does not mend any of them by these rows: no frame of those snaps had a room as large as the share.
