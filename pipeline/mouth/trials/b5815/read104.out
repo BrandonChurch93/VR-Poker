@@ -1,0 +1,86 @@
+read104.py: VT102f 20dd89b6b85da7e3
+read104.py: VT104f aa6c8e56cda7f954
+   the eyes (m): E0 (+0.000, +1.250, +0.898); E0+R20 (+0.145, +1.250, +0.760); E0+L20 (-0.145, +1.250, +1.036); E0+U15 (+0.000, +1.400, +0.898); E0+D15 (+0.000, +1.100, +0.898); E0+IN30 (-0.207, +1.245, +0.681); C (+0.000, +1.200, +0.900); C+R20 (+0.145, +1.200, +0.762); C+L20 (-0.145, +1.200, +1.038); C+U15 (+0.000, +1.350, +0.900); C+D15 (+0.000, +1.050, +0.900); C+IN30 (-0.207, +1.207, +0.683)
+   the widest speech, E0, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 401..609
+   the widest speech, E0, VT104f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 401..609
+      px with a cell whose part differs between the two files: 0
+   the widest speech, E0+R20, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 400..606
+   the widest speech, E0+R20, VT104f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 400..606
+      px with a cell whose part differs between the two files: 0
+   the widest speech, E0+L20, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 400..605
+   the widest speech, E0+L20, VT104f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 400..605
+      px with a cell whose part differs between the two files: 0
+   the widest speech, E0+U15, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 461..646
+   the widest speech, E0+U15, VT104f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 461..646
+      px with a cell whose part differs between the two files: 0
+   the widest speech, E0+D15, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 338..564
+   the widest speech, E0+D15, VT104f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 338..564
+      px with a cell whose part differs between the two files: 0
+   the widest speech, E0+IN30, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 418..702
+   the widest speech, E0+IN30, VT104f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 418..702
+      px with a cell whose part differs between the two files: 0
+   the widest speech, C, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 380..595
+   the widest speech, C, VT104f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 380..595
+      px with a cell whose part differs between the two files: 0
+   the widest speech, C+R20, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 380..591
+   the widest speech, C+R20, VT104f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 380..591
+      px with a cell whose part differs between the two files: 0
+   the widest speech, C+L20, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 380..591
+   the widest speech, C+L20, VT104f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 380..591
+      px with a cell whose part differs between the two files: 0
+   the widest speech, C+U15, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 442..634
+   the widest speech, C+U15, VT104f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 442..634
+      px with a cell whose part differs between the two files: 0
+   the widest speech, C+D15, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 318..547
+   the widest speech, C+D15, VT104f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 318..547
+      px with a cell whose part differs between the two files: 0
+   the widest speech, C+IN30, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 388..682
+   the widest speech, C+IN30, VT104f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 388..682
+      px with a cell whose part differs between the two files: 0
+   the laugh's peak, E0, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 355..470
+   the laugh's peak, E0, VT104f: THROUGH 66 px, 383 cells on triangles [43155]; PAST BACK 0 px; the mouth's inside y 355..477
+      px with a cell whose part differs between the two files: 66, x 731..741, y 423..477
+   the laugh's peak, E0+R20, VT102f: THROUGH 0 px, 0 cells; PAST BACK 1 px on triangles [43169]; the mouth's inside y 354..468
+   the laugh's peak, E0+R20, VT104f: THROUGH 0 px, 0 cells; PAST BACK 1 px on triangles [43169]; the mouth's inside y 354..468
+      px with a cell whose part differs between the two files: 0
+   the laugh's peak, E0+L20, VT102f: THROUGH 31 px, 138 cells on triangles [43156]; PAST BACK 0 px; the mouth's inside y 361..469
+   the laugh's peak, E0+L20, VT104f: THROUGH 123 px, 1416 cells on triangles [43155]; PAST BACK 0 px; the mouth's inside y 361..474
+      px with a cell whose part differs between the two files: 145, x 779..783, y 430..474
+   the laugh's peak, E0+U15, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 390..518
+   the laugh's peak, E0+U15, VT104f: THROUGH 47 px, 190 cells on triangles [43155]; PAST BACK 0 px; the mouth's inside y 390..518
+      px with a cell whose part differs between the two files: 47, x 730..739, y 461..507
+   the laugh's peak, E0+D15, VT102f: THROUGH 0 px, 0 cells; PAST BACK 2 px on triangles [43107, 43169]; the mouth's inside y 322..419
+   the laugh's peak, E0+D15, VT104f: THROUGH 78 px, 566 cells on triangles [43155]; PAST BACK 2 px on triangles [43107, 43169]; the mouth's inside y 322..441
+      px with a cell whose part differs between the two files: 78, x 732..740, y 390..441
+   the laugh's peak, E0+IN30, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 354..513
+   the laugh's peak, E0+IN30, VT104f: THROUGH 107 px, 813 cells on triangles [43155]; PAST BACK 0 px; the mouth's inside y 354..519
+      px with a cell whose part differs between the two files: 107, x 765..777, y 446..519
+   the laugh's peak, C, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 344..453
+   the laugh's peak, C, VT104f: THROUGH 70 px, 454 cells on triangles [43155]; PAST BACK 0 px; the mouth's inside y 344..465
+      px with a cell whose part differs between the two files: 70, x 733..741, y 418..465
+   the laugh's peak, C+R20, VT102f: THROUGH 0 px, 0 cells; PAST BACK 2 px on triangles [43169]; the mouth's inside y 343..452
+   the laugh's peak, C+R20, VT104f: THROUGH 0 px, 0 cells; PAST BACK 2 px on triangles [43169]; the mouth's inside y 343..452
+      px with a cell whose part differs between the two files: 0
+   the laugh's peak, C+L20, VT102f: THROUGH 32 px, 171 cells on triangles [43156]; PAST BACK 0 px; the mouth's inside y 349..452
+   the laugh's peak, C+L20, VT104f: THROUGH 136 px, 1487 cells on triangles [43155, 43156]; PAST BACK 0 px; the mouth's inside y 349..464
+      px with a cell whose part differs between the two files: 157, x 779..784, y 408..464
+   the laugh's peak, C+U15, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 378..503
+   the laugh's peak, C+U15, VT104f: THROUGH 52 px, 257 cells on triangles [43155]; PAST BACK 0 px; the mouth's inside y 378..503
+      px with a cell whose part differs between the two files: 52, x 732..740, y 456..498
+   the laugh's peak, C+D15, VT102f: THROUGH 0 px, 0 cells; PAST BACK 3 px on triangles [43107, 43169]; the mouth's inside y 310..402
+   the laugh's peak, C+D15, VT104f: THROUGH 84 px, 629 cells on triangles [43155]; PAST BACK 3 px on triangles [43107, 43169]; the mouth's inside y 310..428
+      px with a cell whose part differs between the two files: 84, x 732..740, y 377..428
+   the laugh's peak, C+IN30, VT102f: THROUGH 0 px, 0 cells; PAST BACK 0 px; the mouth's inside y 339..489
+   the laugh's peak, C+IN30, VT104f: THROUGH 116 px, 946 cells on triangles [43155]; PAST BACK 0 px; the mouth's inside y 339..503
+      px with a cell whose part differs between the two files: 116, x 765..777, y 428..503
+read104.py: (K0) VT102f from E0 at both poses THROUGH 0, PAST BACK 0; from 0.20 m left of E0 at the laugh THROUGH 31 px, 138 cells, all on triangle 43156: MET (31 px, 138 cells, [43156])
+read104.py: (K1) no read of the 48 cut by the box: MET; cut: []
+read104.py: (B1) THROUGH on VT104f from 0.20 m left at the laugh, 0 px from the left of E0 and of C: NOT MET (123 px, 136 px; VT102f 31 px, 32 px)
+read104.py: (B2) THROUGH on VT104f 0 px from each other eye at both poses, 22 reads: NOT MET; reads over 0: [('laugh', 'E0', 66), ('laugh', 'E0+U15', 47), ('laugh', 'E0+D15', 78), ('laugh', 'E0+IN30', 107), ('laugh', 'C', 70), ('laugh', 'C+U15', 52), ('laugh', 'C+D15', 84), ('laugh', 'C+IN30', 116)]
+read104.py: (B3) PAST BACK on VT104f no more than on VT102f, 24 pairs: MET; pairs where VT104f reads more: []; the pairs (VT102f / VT104f): laugh E0+R20 1/1, laugh E0+D15 2/2, laugh C+R20 2/2, laugh C+D15 3/3
+read104.py: (B4) 0 px with a cell whose part differs, from E0 and from C at both poses: NOT MET (wide E0 0, wide C 0, laugh E0 66, laugh C 70); beside, from the other eyes: laugh E0+L20 145, laugh E0+U15 47, laugh E0+D15 78, laugh E0+IN30 107, laugh C+L20 157, laugh C+U15 52, laugh C+D15 84, laugh C+IN30 116
+   VT102f: the side's check at the laugh: 100.000 in 100 (99.9 or more): MET
+read104.py: (LN1), printed, not a bar of this trial: VT102f, the lining triangle joining rows [24484, 24483, 24253] at the laugh: 157 of 861 points outside the showing skin, the farthest 1.31 mm; sides 11.7, 37.9, 40.7 mm: NOT MET
+   VT104f: the side's check at the laugh: 100.000 in 100 (99.9 or more): MET
+read104.py: (LN1), printed, not a bar of this trial: VT104f, the lining triangle joining rows [24484, 24483, 24253] at the laugh: 2 of 861 points outside the showing skin, the farthest 0.14 mm; sides 11.7, 37.7, 41.0 mm: NOT MET
+read104.py: by the lay alone; no still, no draw in a browser, no unit test; VT104f is a scratch file, not placed, not named, offered to no one

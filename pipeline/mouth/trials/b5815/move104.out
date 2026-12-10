@@ -1,0 +1,4 @@
+move104.py: the base /dev/shm/mi/vt102/VT102f/vince-head.film.glb: sha256 20dd89b6b85da7e3990392445940320868886a87f20d7dc11e2a7e753ac7c512, 8458108 B; shape mouthSmileLeft (number 23), a thin list of 7924 rows; row 24253 (part mouth_interior) is its entry 7795; its 12 bytes at byte 4681404
+   the step: [+4.2103, +4.9665, -4.4735] -> [-0.1563, +5.8453, -6.7452] mm; the change 5.0000 mm; at the laugh (weight 1) the row moves 5.0000 mm
+the out file /dev/shm/mi/vt104/VT104f/vince-head.film.glb: sha256 aa6c8e56cda7f9541ad29f959806bc0b653b4e028ce63d30a84740b680675a7c, 8458108 B
+(B6) the same length: yes; bytes that differ 10 (12 at the most), all in the one shape's step for row 24253: yes; the JSON part (43508 B) and every other byte the same; VT102f reads 20dd89b6 after: MET
