@@ -1,0 +1,10 @@
+tests/faces.donnie-laugh-mouth.test.ts, unit project
+joined tip bfa3d3fa (rows.others.tip.out): faces.donnie-laugh-mouth: passed 3, failed 0, skipped 0, of 3; file errors 0; exit 0; 2 s
+trial 49efb679 (rows.others.c2.out): faces.donnie-laugh-mouth: passed 0, failed 0, skipped 0, of 0; file errors 1; exit 1; 1 s
+trial 8261cbba, run again 10:25 AM MT:
+ ❯  unit  tests/faces.donnie-laugh-mouth.test.ts (0 test)
+TypeError: Cannot read properties of undefined (reading 'base')
+ ❯ deformMesh tests/faces.sheet-reader.ts:233:37
+ ❯ tests/faces.donnie-laugh-mouth.test.ts:43:15
+ Test Files  1 failed (1)
+      Tests  no tests
