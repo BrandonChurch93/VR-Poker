@@ -1,0 +1,70 @@
+owntick.read.txt, written 11:08 AM MT, Dec 10, 2026, by the men's glass and holds builder, for the lead's B5934 (3).
+A COUNT on the trial 9e098956bdee5bcdac8c26c4fdcfb128607a9099 plus one probe file (probes/zz.owntick.test.ts.txt), NOT A PROOF.
+The run: 4 passed (4), 577 s, tsc exit 0; free 2,094 MB before, 2,039 MB while it ran, 2,094 MB after; load 0.07 at the start.
+The whole output is owntick.out.txt beside this file. Nothing of src/ was changed; no build; named to no one, laid nowhere.
+
+WHAT THE PROBE DOES. The faces' turnAt and faceAt are wrapped in the test alone. On every asking of a man's draw whose tick is
+before the tick drawn (a step read back), the probe hands the faces what held on the step's OWN tick in place of what the
+game hands: the talk's speaking list of that tick, and of his slice lineId, lineSince, lineUntil, lastLineId, faceLineId,
+faceLineSince, faceLineUntil of that tick (his face's row taken as src/scenes/men/facerow.ts takes it), with the line's files
+of those ids. The probe keeps these itself, tick by tick, from the world as it stood when that tick was drawn. The draw goes
+on with that answer. On the two draws of each pair (ticks T - 4 and T) every asking is also asked as the game hands it (G),
+so both are read on one run. Only the men with a pair in the night are drawn, each up to his last pair's tick.
+
+STATED, by file read on the trial: what held on an earlier tick is NOT kept where the step is read back.
+  src/talk/system.ts line 269 drops a line from world.talk.speaking on the tick it ends or is cut; src/core/world.ts (the
+  talk's slice, from line 590) holds started, speaking, coming, said, memory and no ended line with its ticks.
+  src/scenes/donnie/built/man.ts lines 329 to 335: a step read back is asked with the world of the tick drawn (under the look
+  of then) and with the line's files of his slice's lineId and lastLineId of the tick drawn. Vince's file was not read by line
+  for this; his one pair is in the count.
+  So the count below could be made only because the probe keeps the things itself. The lead's "say what would have to be
+  kept and stop there" is answered under WHAT WOULD HAVE TO BE KEPT; the count was made beside it, as a probe needs no build.
+
+MEASURED, the 9 pairs (matched askings of the same step on the two draws; whole answers compared, every leaf):
+  pair                          as the game hands it: differ / first askings   with the step's own tick's things
+  Donnie seed 2 tick 8,628      6 of 14 / 3 of 7                               0 of 14 / 0 of 7     (his own line ended)
+  Donnie seed 2 tick 20,564     8 of 10 / 4 of 5                               0 of 10 / 0 of 5     (another man's line ended)
+  Donnie seed 1987 tick 5,172   18 of 22 / 9 of 11                             0 of 22 / 0 of 11    (another man's)
+  Donnie seed 1987 tick 40,088  6 of 10 / 3 of 5                               0 of 10 / 0 of 5     (another man's)
+  Donnie seed 3 tick 17,756     20 of 20 / 10 of 10                            0 of 20 / 0 of 10    (another man's)
+  Donnie seed 3 tick 33,576     16 of 64 / 8 of 32                             0 of 64 / 0 of 32    (his own)
+  Donnie seed 3 tick 58,968     14 of 16 / 7 of 8                              0 of 16 / 0 of 8     (his own)
+  Vince seed 3 tick 91,408      45 of 54 / 23 of 27                            0 of 54 / 0 of 27    (another man's)
+  Donnie seed 1 tick 88,192     8 of 10 / 4 of 5                               0 of 10 / 0 of 5     (another man's)
+  THE FIRST ANSWER THE SAME ON BOTH DRAWS: 9 of 9, none not. The second askings too: every matched answer the same, 9 of 9.
+
+MEASURED, how often the game hands a step read back something other than what held on the step's own tick (five man-nights,
+each to his last pair's tick): of 4,607,032 askings of a step read back, 1,564,130 (34.0 in 100; by man-night 32.2 to 34.9)
+were handed another speaking list, another line thing of his slice or another line's file; another speaking list on
+1,496,834, another line thing of his slice on 538,040. No kept tick was missing (0). A list that is other need not move the
+answer: how many ANSWERS it moves over a night was NOT COUNTED (on the 9 later draws it moved 8, 8, 18, 6, 22, 18, 14, 47, 10
+answers of 18, 14, 26, 14, 24, 68, 20, 58, 14 askings, in the table's order; on the 9 earlier draws 2, 0, 0, 0, 0, 2, 0, 0, 0).
+
+WHAT WOULD HAVE TO BE KEPT (STATED by file read, with the probe's counts beside):
+  (a) The talk's speaking list as it stood on each tick a step may be read back from: for each entry lineId, speaker,
+      startTick, endTick, cutTick (5 values; the faces read all five: src/faces/live.ts lines 772, 1110 to 1181, src/faces/
+      face.ts lines 54 to 58). MEASURED: 0.520 to 0.624 entries a tick on the mean, 2 at most; the list differs from the tick
+      before on 204, 388, 931, 892 ticks of 20,565, 40,089, 91,409, 88,193 (about 1 tick in 100), so kept as changes it is
+      about 10 lists in 1,000 ticks.
+  (b) Of each man's own slice on each such tick: lineId, lineSince, lineUntil, lastLineId, faceLineId, faceLineSince,
+      faceLineUntil (7 values a man a tick; src/faces/line.ts lines 30 to 40 and src/scenes/men/facerow.ts line 34 read
+      them). The line's files come by those ids from the lines' store the man already has.
+  (c) How far back: the pace's own reads go 34 steps back for each man (src/scenes/men/sip.ts line 458), 136 ticks at 4
+      ticks a step. The other reads back (the turn before an action's first step and the held ticks: Donnie's man.ts lines
+      424, 441, 494, 536, 621, 631, 701) may reach further: how far was NOT COUNTED in this probe.
+  Where they would be kept (the world, the talk, the man's file) is not mine to say; nothing was written.
+
+THE COST AGAINST THE BARS. NOT MEASURED: no sum row and no second-turn row was run with these things, since that needs them
+in the game, which is a build. STATED by sum only: the probe asks the faces exactly as often as the game does (one asking for
+one), so nothing is added to a draw's steps; and an answer that hangs on the step's own tick alone needs no talk in a keep's
+key. By that sum the two sum rows of the walk file stay where the build fa4ce337 has them, 6.45 and 5.15 of the bar
+(MEASURED before, pacekeep.miss.txt), NOT MET; they are not brought nearer by this. The second turn against its bar: NOT
+READ. The probe's 577 s is no measure of the game's pace.
+
+WHAT STILL DIFFERS / NOT READ:
+  - With these things the drawn turn is another than today's on the ticks where the answer moves: which pinned numbers of
+    which rows would move was NOT READ.
+  - The equal rows on a build with a keep were not run: whether a kept answer then equals a fresh one on all six nights is
+    NOT READ; the 9 pairs are 9 ticks on four nights of the trial, which has no keep of the pace's answers.
+  - The 8 pairs that read no step back are as they were (no read asked).
+  - How far back the furthest read goes; Vince's file by line.
