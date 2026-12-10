@@ -1,0 +1,53 @@
+pale3.py (b5700/WORDS_2b.md): VT95r 27ea6640, rough, the laugh's peak, seat 1's eye, 70 degrees, 1280 x 720; the base tree b581e6db; no bar
+the first camera worked here against the lay's own: right 0.00e+00, up 0.00e+00, depth 0.00e+00 (all should be about 0)
+a. the turn by the lay: 1413 rows of the head lie in the box; their place by the turned camera less the first's, less (1, 0): the greatest 0.0073 px across, 0.0047 px down; a px there is 2.22 mm broad, so the greatest is 0.0161 mm
+b. the turn by the stills: the box x 596..666, y 350..382 of the first still against the new one read one px to the right: of 2343 px, differ at all 177, by over 2 14, by over 8 2; the greatest step 37
+   for the size of it, the new still NOT moved against the first, the same box: differ at all 2235, by over 2 1565, by over 8 790; the greatest step 176
+   the 8 neighbours of (654, 362) in the first against the 8 of (655, 362) in the new, the greatest step of a channel, each: [1, 0, 0, 0, 0, 0, 0, 0]; ALL within 8: the turn laid the same picture there
+      first y 361: [86, 40, 32] | [71, 13, 10] | [73, 14, 10]      new: [86, 41, 32] | [71, 13, 10] | [73, 14, 10]
+      first y 362: [69, 13, 9] | [138, 73, 58] | [74, 14, 10]      new: [69, 13, 9] | [130, 76, 62] | [74, 14, 10]
+      first y 363: [70, 13, 9] | [72, 14, 10] | [75, 15, 10]      new: [70, 13, 9] | [72, 14, 10] | [75, 15, 10]
+c. lmB_r70 (the first still, the first camera): all-lining px in the box 141 (not judged 0); pale by (P3s)'s words in the box 7; in the corner (x 648..662, y 356..370): 1
+      (654, 362) [138, 73, 58] luminance 85.7, the middle beside 26.4, 3.25 times
+   the px (654, 362): [138, 73, 58], luminance 85.7, lining 64 of 64 cells, the middle beside 26.4: PALE: THERE
+         y 361: [86, 40, 32] showing s 12,skin behi 8,lining 44 | [71, 13, 10] lining | [73, 14, 10] lining
+         y 362: [69, 13, 9] lining | [138, 73, 58] lining | [74, 14, 10] lining
+         y 363: [70, 13, 9] lining | [72, 14, 10] lining | [75, 15, 10] lining
+d. the fine lay:
+   lmB_r70 (the first still, the first camera) px (654, 362), 64 x 64 cells: triangle 10215 (lining) 4096 cells, rows [6179, 6194, 6193], stored [41, 10, 9], [18, 4, 4], [24, 6, 5]
+      triangle 10215 (lining, front): 1.0000 of the px; +0.00 mm from the nearest front one; rows [6179, 6194, 6193]; stored [41, 10, 9], [18, 4, 4], [24, 6, 5]
+      triangle 4590 (showing skin, back): 0.0541 of the px; +93.10 mm from the nearest front one; rows [2315, 2312, 2311]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 4591 (showing skin, back): 0.0432 of the px; +93.19 mm from the nearest front one; rows [2315, 2311, 2334]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 1814 (showing skin, back): 0.0235 of the px; +94.21 mm from the nearest front one; rows [2334, 2316, 2315]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 4593 (showing skin, front): 0.0112 of the px; +95.36 mm from the nearest front one; rows [2282, 2312, 2315]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 4596 (showing skin, front): 0.0127 of the px; +97.95 mm from the nearest front one; rows [2315, 2316, 2282]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 7244 (other, front): 1.0000 of the px; +101.81 mm from the nearest front one; rows [4393, 4394, 4406]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 1817 (showing skin, back): 0.4249 of the px; +103.13 mm from the nearest front one; rows [2316, 2340, 2282]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 4595 (showing skin, back): 0.4103 of the px; +105.54 mm from the nearest front one; rows [2338, 2282, 2340]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 4640 (showing skin, back): 0.0678 of the px; +108.51 mm from the nearest front one; rows [2342, 2338, 2340]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 5697 (other, back): 0.8151 of the px; +118.19 mm from the nearest front one; rows [4368, 4366, 4367]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 5688 (other, back): 0.1382 of the px; +119.38 mm from the nearest front one; rows [4368, 4367, 4318]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 7229 (other, back): 0.0467 of the px; +119.65 mm from the nearest front one; rows [4367, 4366, 4317]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+c. k2_r70t (the new still, the turned camera): all-lining px in the box 140 (not judged 0); pale by (P3s)'s words in the box 7; in the corner (x 649..663, y 356..370): 1
+      (655, 362) [130, 76, 62] luminance 86.5, the middle beside 26.4, 3.28 times
+   the px (655, 362): [130, 76, 62], luminance 86.5, lining 64 of 64 cells, the middle beside 26.4: PALE: THERE
+         y 361: [86, 41, 32] showing s 12,skin behi 8,lining 44 | [71, 13, 10] lining | [73, 14, 10] lining
+         y 362: [69, 13, 9] lining | [130, 76, 62] lining | [74, 14, 10] lining
+         y 363: [70, 13, 9] lining | [72, 14, 10] lining | [75, 15, 10] lining
+d. the fine lay:
+   k2_r70t (the new still, the turned camera) px (655, 362), 64 x 64 cells: triangle 10215 (lining) 4096 cells, rows [6179, 6194, 6193], stored [41, 10, 9], [18, 4, 4], [24, 6, 5]
+      triangle 10215 (lining, front): 1.0000 of the px; +0.00 mm from the nearest front one; rows [6179, 6194, 6193]; stored [41, 10, 9], [18, 4, 4], [24, 6, 5]
+      triangle 4590 (showing skin, back): 0.0536 of the px; +93.10 mm from the nearest front one; rows [2315, 2312, 2311]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 4591 (showing skin, back): 0.0429 of the px; +93.18 mm from the nearest front one; rows [2315, 2311, 2334]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 1814 (showing skin, back): 0.0234 of the px; +94.20 mm from the nearest front one; rows [2334, 2316, 2315]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 4593 (showing skin, front): 0.0111 of the px; +95.34 mm from the nearest front one; rows [2282, 2312, 2315]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 4596 (showing skin, front): 0.0126 of the px; +97.94 mm from the nearest front one; rows [2315, 2316, 2282]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 7244 (other, front): 1.0000 of the px; +101.81 mm from the nearest front one; rows [4393, 4394, 4406]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 1817 (showing skin, back): 0.4247 of the px; +103.12 mm from the nearest front one; rows [2316, 2340, 2282]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 4595 (showing skin, back): 0.4106 of the px; +105.53 mm from the nearest front one; rows [2338, 2282, 2340]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 4640 (showing skin, back): 0.0684 of the px; +108.51 mm from the nearest front one; rows [2342, 2338, 2340]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 5697 (other, back): 0.8142 of the px; +118.18 mm from the nearest front one; rows [4368, 4366, 4367]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 5688 (other, back): 0.1383 of the px; +119.37 mm from the nearest front one; rows [4368, 4367, 4318]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 7229 (other, back): 0.0475 of the px; +119.64 mm from the nearest front one; rows [4367, 4366, 4317]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+THE ANSWER by WORDS_2b.md: PALE at (655, 362): the pale px goes with the rays, not with the screen's place; it does not tell (i) from (ii); cause UNKNOWN between them
+pale3.py: done
