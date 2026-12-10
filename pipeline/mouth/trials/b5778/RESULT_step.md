@@ -20,8 +20,9 @@ By the bars' own words: **no form; no build.** My forecast was (S1) MET, (S2) ME
   is the tongue alone. So the edge there is a line where the moved gum comes through the tongue's face, not a rim standing clear of it.
 - The still's bytes under the level run: (590, 555) reads [130, 55, 44] on VT102f against [124, 80, 73] on VT101f; (590, 556) [130, 55, 45] against
   [115, 71, 67]; (591, 558) [139, 58, 46] against [118, 65, 57].
-- The gums run below the edge is 9 to 20 px high on VT102f in columns 582..602 (8 to 20 on VT101f): reading (b) of WORDS_step.md, "a strip of
-  red 2 px high", is not found as a gums run of 2 px in those columns.
+- The gums run below the edge, in the columns of x 582..602 that have an edge (20 of 21 on each file): 9 to 20 px high on VT102f, 6 to 20 on
+  VT101f. Reading (b) of WORDS_step.md, "a strip of red 2 px high", is not found as a gums run of 2 px in those columns. (This file's first
+  writing, at b41218a7, said "8 to 20 on VT101f" and did not name the column with no edge; set right by the print before the mail.)
 - The lead's "2 px" is STATED from the readers; the lay's stair is 3 px. Whether the stair of this read is the step the readers named is UNKNOWN:
   I have read no answer of theirs.
 
