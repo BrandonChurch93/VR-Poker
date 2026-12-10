@@ -27,7 +27,7 @@ reads a fourth lighter at the tip's rim than at its middle. The light changes ro
 ## What the files hold at the rim
 
 The plate's top is drawn with normals that at its outer rows are not the surface's own: at the root row and the tip
-row they stand 38 to 40 degrees from the surface's own normal, at the two side columns 26 to 43 degrees, and inside
+row they stand 38 to 40 degrees from the surface's own normal, at the two side columns and the corners 26 to 48 degrees, and inside
 the plate 0.2 to 0.8 degrees. The root row's normals lean toward the root by 43.1 degrees (film right), 41.7 (film
 left), 45.0 (rough right); the next row's by 10 to 11. The first row is 1.4 to 1.5 mm deep on film, 2.4 mm on rough:
 2 to 4 px on the page, and the picture's root line (0.12 of the length) lies on that same row.
