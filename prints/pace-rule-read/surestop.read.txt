@@ -1,0 +1,73 @@
+THE SURE STOP: ITS BARS READ (written 3:43 AM MT, Dec 10, the clock read)
+A second print beside surestop.build.txt (921f8748); that print is not rewritten.
+Every number here is a count on a clean commit plus one probe file, not a proof.
+
+BUILD     scratch/men_glass_holds_builder-surestop 23878801e022dd266199ca641dff51d3adc2daa4 (parent the trial 9e098956)
+TRIAL     scratch/men_glass_holds_builder-lookskept 9e098956bdee5bcdac8c26c4fdcfb128607a9099
+FULL WALK scratch/men_glass_holds_builder-fullwalk 68c9eb2579cad25a0bdb457c40decaada7a10ea2
+Not offered, named to no one, laid on nothing. The bars are U1 to U8 as pushed in fe62bcae, none moved or reworded.
+
+ONE CORRECTION to surestop.build.txt, line 15: the "48 lines" are counted among the 1,653 lines only, not among all lines.
+
+THE BUILD'S PROBE THAT WALKS WHOLE BESIDE EVERY STOP (the stop-and-mail gate): 0 on all six nights. See U3.
+
+U1  MET BY NUMBER. Five nights (seeds 2, 1987, 1, 3, 4) against the trial, line by line, MEASURED:
+    265,122 lines; lines not in both 0; lines that differ at all 32,218; lines that differ in a named field 0.
+    seed 2: 35,746 lines, 4,130 differ at all, 0 named.   seed 1987: 61,156 / 7,284 / 0.   seed 1: 50,644 / 6,015 / 0.
+    seed 3: 50,908 / 6,356 / 0.   seed 4: 66,668 / 8,433 / 0.
+    lookPaced calls on whole steps, five nights: 3,824,006 (trial) and 3,197,222 (build).
+U2  MET BY NUMBER. Seed 5 (its night runs to tick 97,596, so seed 6 was not needed), the trial drawn first, then the build:
+    48,798 lines; not in both 0; differ at all 6,150; differ in a named field 0. Calls 710,684 and 591,960.
+U3  MET BY NUMBER. Beside each drawing where the stop is taken the probe walks whole, MEASURED per night:
+    seed 2: walkSure asked 51,440 times, 16,520 drawings with a stop, differ 0, void 0.   seed 1987: 93,532 / 29,136 / 0 / 0.
+    seed 1: 78,152 / 24,060 / 0 / 0.   seed 3: 80,440 / 25,424 / 0 / 0.   seed 4: 104,080 / 33,732 / 0 / 0.
+    seed 5: 78,688 / 24,600 / 0 / 0.   Six nights: 486,332 asked, 153,472 drawings with a stop, differ 0, void 0.
+    On each night 400 drawings were drawn a third time with the stop: differ 0.
+U4  READ, in four parts:
+    (a) the look's starts over the widening: the same list as the trial's, compared line by line: 0 on seeds 2 and 1987,
+        1 on seed 1, 2 on seed 3, 1 on seed 4. These 4 stay as on the trial (base UNKNOWN); the build takes none away.
+    (b) the 11 of C3: 11 of 11 there (7 on seed 2, 4 on seed 1987), 0 over 1.50.
+    (c) every paced step over its widening: the same lists as the trial's, line by line: seed 2: 25 rows, seed 1987: 56 (81),
+        seed 1: 17, seed 3: 46 (63), seed 4: 75.
+    (d) on 23878801 alone, one file at a time: tests/men.lookskept.test.ts 5 passed of 5, 496 s; tests/men.pacestep.test.ts
+        24 passed of 24, 46 s, as read on a tree that holds the full walk, never as the line's rows.
+    SEEN ON THE WAY, not a bar: seed 5, a night not drawn before, holds 2 look's starts over the widening on the trial and
+    on the build alike: Donnie tick 43052 (0.9653 over 0.25) and Donnie tick 52204 (0.3618 over 0.25). 25 paced steps over
+    the widening on seed 5, the same list on both. Base NOT READ; no cause named.
+U5  MET BY NUMBER. A6 again on the build: 0 of 96,902 lines differ from a9355b31's (seeds 2 and 1987, both men, whole lines).
+    A6's second sentence stays NOT READ by name.
+U6  NOT MET BY NUMBER. The walk's calls under a kept look, seed 2 to tick 24,000: 2,442 (Vince), 5,086 (Donnie);
+    the bar is 1,792 and 4,124; the trial reads 10,602 and 21,016. Reads before the look's change: 1,221 and 2,543
+    (trial 5,301 and 10,508). My sum from files said 1,012 and 2,304 reads; the build makes 209 and 239 more. Why: UNKNOWN.
+U7  UNDER BOTH BARS BY NUMBER IN ONE CHAIN (the three trees one after another, seed 2 to tick 24,000, 6,000 whole-step
+    drawings each): full walk 0.854 (Vince) / 1.086 (Donnie) ms a drawing; trial 1.055 / 1.403 (1.235 / 1.292 of the full walk);
+    build 0.916 / 1.192 = 1.073 / 1.098 of the full walk; the bars are 1.13 and 1.17.
+    Load before -> after each: full walk 1.39 -> 1.80, trial 1.80 -> 1.84, build 1.84 -> 1.85 (my own chain; nothing else of mine on).
+    The fit said 1.028 / 1.124; it was a fit and is replaced by the timed read above.
+U8  tsc exit 0 in each of the 13 runs; no pin and no timeout moved; no bar moved or reworded; approved check 15 OK before
+    this commit. The whole-night files and the men's group: NOT RUN (the lead's word).
+    One start before these (2:37:11 AM) ended at tsc on my probe file, not on the build; the probe was mended and it is not counted.
+
+THE RUNS (vitest, one at a time; free MB before -> in the run -> after)
+    costsplit on the build      1 passed            48 s    2,120 -> 2,064 -> 2,118
+    cost on the full walk       1 passed            34 s    2,118 -> 2,063 -> 2,118
+    cost on the trial           1 passed            38 s    2,118 -> 2,063 -> 2,118
+    cost on the build           1 passed            35 s    2,118 -> 2,063 -> 2,118
+    night seed 4 on the build   1 failed, 5 passed  512 s   2,122 -> 2,065 -> 2,120
+    night seed 2 on the build   6 passed            250 s   2,118 -> 2,063 -> 2,118
+    night seed 1987, build      6 passed            442 s   2,118 -> 2,062 -> 2,117
+    night seed 1 on the build   1 failed, 5 passed  366 s   2,117 -> 2,062 -> 2,116
+    night seed 3 on the build   2 failed, 4 passed  385 s   2,116 -> 2,061 -> 2,116
+    night seed 5 on the trial   1 failed, 5 passed  329 s   2,116 -> 2,061 -> 2,115
+    night seed 5 on the build   1 failed, 5 passed  364 s   2,115 -> 2,060 -> 2,115
+    A6 again on the build       5 passed            479 s   2,115 -> 2,060 -> 2,115
+    lookskept, pacestep rows    5 passed, 24 passed 496 s, 46 s   2,115 -> 2,059 -> 2,114
+    Each failed part of a night is the probe's own row "no look's start over the widening" on a part that holds one of the
+    starts of U4 (a) or of seed 5; the same starts stand on the trial.
+
+STILL DIFFERS, worst first
+    1. U6 NOT MET: 2,442 / 5,086 calls over 1,792 / 4,124.
+    2. The build costs 1.073 / 1.098 of the full walk (one chain, one machine).
+    3. The look's starts over the widening: 4 on seeds 1, 3, 4 and 2 more seen on seed 5; the build changes none.
+    4. The paced first steps over the widening stay NOT MET by name; the build's lists are the trial's.
+    5. Not run: the whole-night files and the men's group.

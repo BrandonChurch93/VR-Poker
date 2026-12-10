@@ -1,0 +1,6 @@
+start 03:33:37 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2115 MB load 0.62 1.00 1.09 pid 11396
+now HEAD 23878801e022dd266199ca641dff51d3adc2daa4 status lines 0
+tsc | exit 0 | lines 0 | 5 s
+men.lookskept | Tests  5 passed (5) | 496 s | free 2060 -> 2059 MB | load 0.65 1.00 1.09 -> 1.09 1.07 1.09 | status lines 0
+men.pacestep | Tests  24 passed (24) | 46 s | free 2059 -> 2059 MB | load 1.09 1.07 1.09 -> 1.22 1.11 1.10 | status lines 0
+END 03:42:47 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2114 MB load 1.22 1.11 1.10

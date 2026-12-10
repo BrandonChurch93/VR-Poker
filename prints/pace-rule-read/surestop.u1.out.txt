@@ -1,0 +1,18 @@
+Vince seed 2: 17873 and 17873 lines, the last tick 71488 and 71488; differ at all 1352; differ in a named field 0
+Donnie seed 2: 17873 and 17873 lines, the last tick 71488 and 71488; differ at all 2778; differ in a named field 0
+IN ALL: 35746 lines; lines not in both 0; differ at all 4130; DIFFER IN A NAMED FIELD 0; calls of lookPaced on the whole steps 478174 and 398034
+Vince seed 1987: 30578 and 30578 lines, the last tick 122308 and 122308; differ at all 2407; differ in a named field 0
+Donnie seed 1987: 30578 and 30578 lines, the last tick 122308 and 122308; differ at all 4877; differ in a named field 0
+IN ALL: 61156 lines; lines not in both 0; differ at all 7284; DIFFER IN A NAMED FIELD 0; calls of lookPaced on the whole steps 877748 and 735654
+Vince seed 1: 25322 and 25322 lines, the last tick 101284 and 101284; differ at all 2051; differ in a named field 0
+Donnie seed 1: 25322 and 25322 lines, the last tick 101284 and 101284; differ at all 3964; differ in a named field 0
+IN ALL: 50644 lines; lines not in both 0; differ at all 6015; DIFFER IN A NAMED FIELD 0; calls of lookPaced on the whole steps 721442 and 600134
+Vince seed 3: 25454 and 25454 lines, the last tick 101812 and 101812; differ at all 2310; differ in a named field 0
+Donnie seed 3: 25454 and 25454 lines, the last tick 101812 and 101812; differ at all 4046; differ in a named field 0
+IN ALL: 50908 lines; lines not in both 0; differ at all 6356; DIFFER IN A NAMED FIELD 0; calls of lookPaced on the whole steps 752288 and 627594
+Vince seed 4: 33334 and 33334 lines, the last tick 133332 and 133332; differ at all 2834; differ in a named field 0
+Donnie seed 4: 33334 and 33334 lines, the last tick 133332 and 133332; differ at all 5599; differ in a named field 0
+IN ALL: 66668 lines; lines not in both 0; differ at all 8433; DIFFER IN A NAMED FIELD 0; calls of lookPaced on the whole steps 994354 and 835806
+Vince seed 5: 24399 and 24399 lines, the last tick 97592 and 97592; differ at all 2051; differ in a named field 0
+Donnie seed 5: 24399 and 24399 lines, the last tick 97592 and 97592; differ at all 4099; differ in a named field 0
+IN ALL: 48798 lines; lines not in both 0; differ at all 6150; DIFFER IN A NAMED FIELD 0; calls of lookPaced on the whole steps 710684 and 591960

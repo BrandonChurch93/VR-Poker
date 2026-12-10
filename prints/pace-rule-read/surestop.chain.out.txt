@@ -1,0 +1,27 @@
+02:46:24 before suresplit: free 2120 MB load 1.10 1.02 0.66
+02:47:16 after suresplit: free 2118 MB load 1.39 1.12 0.72 | zz.costsplit.test.ts suresplit on 23878801e022dd266199ca641dff51d3adc2daa4 | tsc exit 0 | Tests  1 passed (1) | 48 s | status lines 0 | free 2064 MB
+02:47:16 before u7fw: free 2118 MB load 1.39 1.12 0.72
+02:47:54 after u7fw: free 2118 MB load 1.80 1.30 0.80 | zz.walkhands.test.ts u7fw on 68c9eb2579cad25a0bdb457c40decaada7a10ea2 | tsc exit 0 | Tests  1 passed (1) | 34 s | status lines 0 | free 2063 MB
+02:47:54 before u7trial: free 2118 MB load 1.80 1.30 0.80
+02:48:34 after u7trial: free 2118 MB load 1.84 1.39 0.86 | zz.walkhands.test.ts u7trial on 9e098956bdee5bcdac8c26c4fdcfb128607a9099 | tsc exit 0 | Tests  1 passed (1) | 38 s | status lines 0 | free 2063 MB
+02:48:34 before u7sure: free 2118 MB load 1.84 1.39 0.86
+02:49:12 after u7sure: free 2118 MB load 1.85 1.46 0.90 | zz.walkhands.test.ts u7sure on 23878801e022dd266199ca641dff51d3adc2daa4 | tsc exit 0 | Tests  1 passed (1) | 35 s | status lines 0 | free 2063 MB
+02:49:12 before sure2form: free 2118 MB load 1.85 1.46 0.90
+02:53:24 after sure2form: free 2118 MB load 1.44 1.32 0.98 | zz.sure.test.ts sure2form on 23878801e022dd266199ca641dff51d3adc2daa4 | tsc exit 0 | Tests  6 passed (6) | 250 s | status lines 0 | free 2063 MB
+gate sure2form: seed 2 to tick 71492: walkSure asked 51440 times on the first drawings; drawings where a stop is taken 16520 (stops 16520); drawn beside with the walk whole: differ 0; void (the second drawing asked nothing) 0; drawn a third time with the stop 400, differ 0
+02:53:24 before sure1987form: free 2118 MB load 1.44 1.32 0.98
+03:00:48 after sure1987form: free 2117 MB load 1.44 1.22 1.04 | zz.sure.test.ts sure1987form on 23878801e022dd266199ca641dff51d3adc2daa4 | tsc exit 0 | Tests  6 passed (6) | 442 s | status lines 0 | free 2062 MB
+gate sure1987form: seed 1987 to tick 122309: walkSure asked 93532 times on the first drawings; drawings where a stop is taken 29136 (stops 29136); drawn beside with the walk whole: differ 0; void (the second drawing asked nothing) 0; drawn a third time with the stop 400, differ 0
+03:00:48 before sure1form: free 2117 MB load 1.44 1.22 1.04
+03:06:58 after sure1form: free 2116 MB load 1.02 1.14 1.08 | zz.sure.test.ts sure1form on 23878801e022dd266199ca641dff51d3adc2daa4 | tsc exit 0 | Tests  1 failed | 5 passed (6) | 366 s | status lines 0 | free 2062 MB
+gate sure1form: seed 1 to tick 101286: walkSure asked 78152 times on the first drawings; drawings where a stop is taken 24060 (stops 24060); drawn beside with the walk whole: differ 0; void (the second drawing asked nothing) 0; drawn a third time with the stop 400, differ 0
+03:06:58 before sure3form: free 2116 MB load 1.02 1.14 1.08
+03:13:25 after sure3form: free 2116 MB load 1.14 1.15 1.10 | zz.sure.test.ts sure3form on 23878801e022dd266199ca641dff51d3adc2daa4 | tsc exit 0 | Tests  2 failed | 4 passed (6) | 385 s | status lines 0 | free 2061 MB
+gate sure3form: seed 3 to tick 101814: walkSure asked 80440 times on the first drawings; drawings where a stop is taken 25424 (stops 25424); drawn beside with the walk whole: differ 0; void (the second drawing asked nothing) 0; drawn a third time with the stop 400, differ 0
+03:13:25 before sure5trial: free 2116 MB load 1.14 1.15 1.10
+03:18:57 after sure5trial: free 2115 MB load 1.01 1.10 1.09 | zz.sure.test.ts sure5trial on 9e098956bdee5bcdac8c26c4fdcfb128607a9099 | tsc exit 0 | Tests  1 failed | 5 passed (6) | 329 s | status lines 0 | free 2061 MB
+03:18:57 before sure5form: free 2115 MB load 1.01 1.10 1.09
+03:25:05 after sure5form: free 2115 MB load 1.12 1.19 1.16 | zz.sure.test.ts sure5form on 23878801e022dd266199ca641dff51d3adc2daa4 | tsc exit 0 | Tests  1 failed | 5 passed (6) | 364 s | status lines 0 | free 2060 MB
+gate sure5form: seed 5 to tick 97596: walkSure asked 78688 times on the first drawings; drawings where a stop is taken 24600 (stops 24600); drawn beside with the walk whole: differ 0; void (the second drawing asked nothing) 0; drawn a third time with the stop 400, differ 0
+03:25:05 before surea6: free 2115 MB load 1.12 1.19 1.16
+03:33:07 after surea6: free 2115 MB load 1.02 1.11 1.13 | zz.a6.test.ts surea6 on 23878801e022dd266199ca641dff51d3adc2daa4 | tsc exit 0 | Tests  5 passed (5) | 479 s | status lines 0 | free 2060 MB

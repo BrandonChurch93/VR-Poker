@@ -1,0 +1,22 @@
+# Bar U1/U2 reader (the sister bar's wording): the steps of two trees, line by line. usage: u1read.py <dirA> <dirB> <seed>...
+# Named fields: tick, action, action's first tick, look, step drawn, drawn turn, own turn, turn before, band, turn handed on. The walk's own: calls, from and pace, turns.
+import gzip, sys, os
+A,B=sys.argv[1],sys.argv[2]; T=dict(lines=0,differ=0,named=0,callsA=0,callsB=0,short=0); first=''
+for seed in sys.argv[3:]:
+    for who in ('Vince','Donnie'):
+        fa=f'{A}/rough.{seed}.{who}.steps.gz'; fb=f'{B}/rough.{seed}.{who}.steps.gz'
+        if not (os.path.exists(fa) and os.path.exists(fb)): print(f'{who} seed {seed}: a file is not there ({os.path.exists(fa)}, {os.path.exists(fb)})'); continue
+        a=[l.rstrip('\n') for l in gzip.open(fa,'rt') if l.strip()]; b=[l.rstrip('\n') for l in gzip.open(fb,'rt') if l.strip()]
+        if len(a)!=len(b): T['short']+=abs(len(a)-len(b))
+        n=d=0
+        for x,y in zip(a,b):
+            T['lines']+=1; p=x.split('|'); q=y.split('|')
+            T['callsA']+=int(p[6]); T['callsB']+=int(q[6])
+            if x==y: continue
+            T['differ']+=1; d+=1
+            if p[:6]!=q[:6] or p[7]!=q[7]:
+                T['named']+=1; n+=1
+                if not first: first=f'{who} seed {seed}: {x[:150]} || {y[:150]}'
+        print(f'{who} seed {seed}: {len(a)} and {len(b)} lines, the last tick {a[-1].split("|")[0]} and {b[-1].split("|")[0]}; differ at all {d}; differ in a named field {n}')
+print(f"IN ALL: {T['lines']} lines; lines not in both {T['short']}; differ at all {T['differ']}; DIFFER IN A NAMED FIELD {T['named']}; calls of lookPaced on the whole steps {T['callsA']} and {T['callsB']}")
+if first: print('the first:', first)
