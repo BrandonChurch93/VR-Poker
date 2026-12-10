@@ -1,0 +1,60 @@
+THE UPPER LIP'S RED, THIRD FORM: THE SUM AT DEPTHS UNDER 57 (lead's B5558 (7)). A sum, no make, no draw; nothing placed.
+Tool upper_lip_red_3_sum.py as committed (not changed), asked 10,20,30,40,50,56; run from the tree, started 7:25:15 PM MT, ended exit 0 at 7:26:57 PM MT, Dec 9 (both clock reads are the run's own).
+The set is the same file as before (third_set.json, sha256 begins 5124d7e26b2afe96).
+The bars are not reworded here; each stands as upper_lip_red_3.bars.txt and upper_lip_red_rest.bars.txt write it. U1's 4 and U3's 2 are the lead's allowances with no measured basis beyond the copy's 0 (B5358 (4)).
+
+== film | the second form wrote 175 | of them allowed by the grow's rules (not behind the lips, within 31 mm, V4 at rest, inside the rest read) 59 | grown to 64 | less V7's points 18 (of the seed: 18) | less not white 0 | THE SET 46
+   the set's rest places: |x| 0..30.1 mm, y -105.7..-100.0, z 50.9..67.9 | with fall 1: 34, between: 12, 0: 0 | of the second form's 9 middle points in the set: [5524, 5525, 5815, 5829, 6334]
+   second form's points left out, by why: beyond 31 mm 94 | behind the lips 0 | V4 at rest or outside the rest read 22 | V7 18
+== rough | the second form wrote 40 | of them allowed by the grow's rules (not behind the lips, within 31 mm, V4 at rest, inside the rest read) 8 | grown to 10 | less V7's points 8 (of the seed: 6) | less not white 0 | THE SET 2
+   the set's rest places: |x| 0..20.0 mm, y -102.8..-101.4, z 61.3..65.3 | with fall 1: 2, between: 0, 0: 0 | of the second form's 9 middle points in the set: film only
+   second form's points left out, by why: beyond 31 mm 18 | behind the lips 0 | V4 at rest or outside the rest read 14 | V7 6
+today, the placed pair by the readers: {'film': 'U1 12 | U2 2.0 | U3 7 and 0.0 | U4 1.0 and 9 | first line 0.583 | second line 56.2 | row y 366', 'rough': 'U1 18 | U2 0.0 | U3 9 and 0.0 | U4 1.0 and 9 | first line 0.484 | second line 12.9 | row y 365'}
+the second form's rest stills by the readers: {'film': 'U1 1 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | first line 0.583 | second line 56.2 | row y 366', 'rough': 'U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | first line 0.485 | second line 10.7 | row y 365'}
+   film | the second form by V4's measure (px that differ at rest more than 4 px above the line's row): 61 | V5 at rest: placed 1.1605, second form 1.3503 | V1 at rest (middle over left, middle over right): placed 0.942, 0.939; second form 0.959, 0.940
+   rough | the second form by V4's measure (px that differ at rest more than 4 px above the line's row): 183 | V5 at rest: placed 1.0965, second form 1.2368 | V1 at rest (middle over left, middle over right): placed 0.966, 0.952; second form 0.950, 0.985
+the laugh's box as the two rasters hold it (px): (381, 331, 828, 649) | the rasters: [(173, 0, 828, 719), (173, 0, 828, 719)]
+film the second form's own draw | laugh: px that differ 4537 | V7 px that show skin behind the lips made redder 123 | V2 height of the redder px up from the opening, middle 11.0, least 0, greatest 22, over 324 columns (x 381..704), columns with none 48 | V6 px that differ outside the band of 12 px: 1414 (of them showing skin 1148, behind 123, other 143)
+rough the second form's own draw | laugh: px that differ 12667 | V7 px that show skin behind the lips made redder 72 | V2 height of the redder px up from the opening, middle 32.0, least 0, greatest 57, over 323 columns (x 381..703), columns with none 10 | V6 px that differ outside the band of 12 px: 8792 (of them showing skin 8647, behind 72, other 73)
+== depth 10 (G and B 245 where the fall is 1)
+   film rest: U1 12 | U2 2.0 | U3 7 and 0.0 | U4 1.0 and 9 | first line 0.581 | second line 56.2 | row y 366 | px that differ 62 rows y 362..365 | V4 px more than 4 above the line's row: 0 | V5 1.1711 | V1 0.951, 0.944
+   film by the sum | laugh: px that differ 146 | V7 px that show skin behind the lips made redder 1 | V2 height of the redder px up from the opening, middle 0.0, least 0, greatest 0, over 324 columns (x 381..704), columns with none 324 | V6 px that differ outside the band of 12 px: 3 (of them showing skin 0, behind 1, other 2)
+   rough rest: U1 18 | U2 0.0 | U3 9 and 0.0 | U4 1.0 and 9 | first line 0.482 | second line 12.9 | row y 365 | px that differ 21 rows y 362..364 | V4 px more than 4 above the line's row: 0 | V5 1.0980 | V1 0.969, 0.954
+   rough by the sum | laugh: px that differ 14 | V7 px that show skin behind the lips made redder 0 | V2 height of the redder px up from the opening, middle 0.0, least 0, greatest 0, over 323 columns (x 381..703), columns with none 323 | V6 px that differ outside the band of 12 px: 0 (of them showing skin 0, behind 0, other 0)
+     V3 left end : no point of the set stands 23 to 31 mm out
+     V3 right end : no point of the set stands 23 to 31 mm out
+== depth 20 (G and B 235 where the fall is 1)
+   film rest: U1 11 | U2 2.0 | U3 6 and 0.0 | U4 1.0 and 9 | first line 0.578 | second line 56.2 | row y 366 | px that differ 84 rows y 362..365 | V4 px more than 4 above the line's row: 0 | V5 1.1839 | V1 0.959, 0.947
+   film by the sum | laugh: px that differ 231 | V7 px that show skin behind the lips made redder 2 | V2 height of the redder px up from the opening, middle 0.0, least 0, greatest 5, over 324 columns (x 381..704), columns with none 305 | V6 px that differ outside the band of 12 px: 20 (of them showing skin 0, behind 2, other 18)
+   rough rest: U1 18 | U2 0.0 | U3 9 and 0.0 | U4 1.0 and 9 | first line 0.482 | second line 12.9 | row y 365 | px that differ 35 rows y 361..364 | V4 px more than 4 above the line's row: 0 | V5 1.1006 | V1 0.973, 0.952
+   rough by the sum | laugh: px that differ 31 | V7 px that show skin behind the lips made redder 0 | V2 height of the redder px up from the opening, middle 0.0, least 0, greatest 0, over 323 columns (x 381..703), columns with none 323 | V6 px that differ outside the band of 12 px: 4 (of them showing skin 0, behind 0, other 4)
+     V3 left end : no point of the set stands 23 to 31 mm out
+     V3 right end : no point of the set stands 23 to 31 mm out
+== depth 30 (G and B 225 where the fall is 1)
+   film rest: U1 9 | U2 2.0 | U3 4 and 2.0 | U4 1.0 and 9 | first line 0.576 | second line 56.2 | row y 366 | px that differ 91 rows y 362..365 | V4 px more than 4 above the line's row: 0 | V5 1.1962 | V1 0.968, 0.951
+   film by the sum | laugh: px that differ 275 | V7 px that show skin behind the lips made redder 4 | V2 height of the redder px up from the opening, middle 0.0, least 0, greatest 6, over 324 columns (x 381..704), columns with none 285 | V6 px that differ outside the band of 12 px: 40 (of them showing skin 0, behind 4, other 36)
+   rough rest: U1 18 | U2 0.0 | U3 9 and 0.0 | U4 1.0 and 9 | first line 0.480 | second line 12.9 | row y 365 | px that differ 41 rows y 361..364 | V4 px more than 4 above the line's row: 0 | V5 1.1023 | V1 0.976, 0.954
+   rough by the sum | laugh: px that differ 40 | V7 px that show skin behind the lips made redder 0 | V2 height of the redder px up from the opening, middle 0.0, least 0, greatest 1, over 323 columns (x 381..703), columns with none 318 | V6 px that differ outside the band of 12 px: 5 (of them showing skin 0, behind 0, other 5)
+     V3 left end : no point of the set stands 23 to 31 mm out
+     V3 right end : no point of the set stands 23 to 31 mm out
+== depth 40 (G and B 215 where the fall is 1)
+   film rest: U1 9 | U2 2.0 | U3 4 and 2.0 | U4 1.0 and 9 | first line 0.574 | second line 56.2 | row y 366 | px that differ 92 rows y 362..365 | V4 px more than 4 above the line's row: 0 | V5 1.2090 | V1 0.978, 0.956
+   film by the sum | laugh: px that differ 298 | V7 px that show skin behind the lips made redder 6 | V2 height of the redder px up from the opening, middle 0.0, least 0, greatest 7, over 324 columns (x 381..704), columns with none 272 | V6 px that differ outside the band of 12 px: 50 (of them showing skin 0, behind 6, other 44)
+   rough rest: U1 18 | U2 0.0 | U3 9 and 0.0 | U4 1.0 and 9 | first line 0.479 | second line 12.9 | row y 365 | px that differ 45 rows y 361..365 | V4 px more than 4 above the line's row: 0 | V5 1.1047 | V1 0.980, 0.953
+   rough by the sum | laugh: px that differ 55 | V7 px that show skin behind the lips made redder 0 | V2 height of the redder px up from the opening, middle 0.0, least 0, greatest 2, over 323 columns (x 381..703), columns with none 316 | V6 px that differ outside the band of 12 px: 6 (of them showing skin 0, behind 0, other 6)
+     V3 left end : no point of the set stands 23 to 31 mm out
+     V3 right end : no point of the set stands 23 to 31 mm out
+== depth 50 (G and B 205 where the fall is 1)
+   film rest: U1 9 | U2 2.0 | U3 4 and 2.0 | U4 1.0 and 9 | first line 0.571 | second line 56.2 | row y 366 | px that differ 96 rows y 362..365 | V4 px more than 4 above the line's row: 0 | V5 1.2239 | V1 0.988, 0.960
+   film by the sum | laugh: px that differ 316 | V7 px that show skin behind the lips made redder 6 | V2 height of the redder px up from the opening, middle 0.0, least 0, greatest 7, over 324 columns (x 381..704), columns with none 258 | V6 px that differ outside the band of 12 px: 56 (of them showing skin 0, behind 6, other 50)
+   rough rest: U1 18 | U2 0.0 | U3 9 and 0.0 | U4 1.0 and 9 | first line 0.477 | second line 12.9 | row y 365 | px that differ 47 rows y 361..365 | V4 px more than 4 above the line's row: 0 | V5 1.1068 | V1 0.984, 0.956
+   rough by the sum | laugh: px that differ 65 | V7 px that show skin behind the lips made redder 0 | V2 height of the redder px up from the opening, middle 0.0, least 0, greatest 2, over 323 columns (x 381..703), columns with none 312 | V6 px that differ outside the band of 12 px: 8 (of them showing skin 0, behind 0, other 8)
+     V3 left end : no point of the set stands 23 to 31 mm out
+     V3 right end : no point of the set stands 23 to 31 mm out
+== depth 56 (G and B 199 where the fall is 1)
+   film rest: U1 9 | U2 2.0 | U3 4 and 2.0 | U4 1.0 and 9 | first line 0.570 | second line 56.2 | row y 366 | px that differ 97 rows y 362..365 | V4 px more than 4 above the line's row: 0 | V5 1.2323 | V1 0.995, 0.963
+   film by the sum | laugh: px that differ 325 | V7 px that show skin behind the lips made redder 7 | V2 height of the redder px up from the opening, middle 0.0, least 0, greatest 8, over 324 columns (x 381..704), columns with none 251 | V6 px that differ outside the band of 12 px: 61 (of them showing skin 0, behind 7, other 54)
+   rough rest: U1 18 | U2 0.0 | U3 9 and 0.0 | U4 1.0 and 9 | first line 0.477 | second line 12.9 | row y 365 | px that differ 48 rows y 361..365 | V4 px more than 4 above the line's row: 0 | V5 1.1083 | V1 0.986, 0.954
+   rough by the sum | laugh: px that differ 74 | V7 px that show skin behind the lips made redder 0 | V2 height of the redder px up from the opening, middle 0.0, least 0, greatest 2, over 323 columns (x 381..703), columns with none 308 | V6 px that differ outside the band of 12 px: 9 (of them showing skin 0, behind 0, other 9)
+     V3 left end : no point of the set stands 23 to 31 mm out
+     V3 right end : no point of the set stands 23 to 31 mm out
