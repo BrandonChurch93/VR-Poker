@@ -1,0 +1,214 @@
+with the carried film file: rows 47, green 36, red 11; with the made film file: rows 47, green 36, red 11
+failure prints in the log: 10 holding 11 rows; the made file's log holds the same prints line for line: True
+
+ROWS 1: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+   | AssertionError: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }
+   | - Expected
+   | + Received
+   | @@ -1,17 +1,17 @@
+   |   {
+   |     "laugh": {
+   |       "eye": true,
+   |       "face": true,
+   | -     "outside": true,
+   | +     "outside": false,
+   |       "slope": true,
+   |       "thick": true,
+   |     },
+   |     "rest": {
+   |       "eye": true,
+   |       "face": true,
+   | -     "outside": true,
+   | +     "outside": false,
+   |       "slope": true,
+   |       "thick": true,
+   |     },
+   |     "scowl": {
+   |       "eye": true,
+
+ROWS 2: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+   | AssertionError: expected -0.0019411381716997356 to be greater than or equal to -0.0003
+
+ROWS 3: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+   | AssertionError: expected { …(11) } to deeply equal { …(11) }
+   | - Expected
+   | + Received
+   | @@ -11,23 +11,23 @@
+   |       "lowerTeeth": 0,
+   |       "upperTeeth": 0,
+   |     },
+   |     "0.3": {
+   |       "lowerTeeth": 0,
+   | -     "upperTeeth": 0,
+   | +     "upperTeeth": 1,
+   |     },
+   |     "0.4": {
+   |       "lowerTeeth": 0,
+   | -     "upperTeeth": 0,
+   | +     "upperTeeth": 1,
+   |     },
+   |     "0.5": {
+   |       "lowerTeeth": 0,
+   | -     "upperTeeth": 0,
+   | +     "upperTeeth": 1,
+   |     },
+   |     "0.6": {
+   |       "lowerTeeth": 0,
+   | -     "upperTeeth": 0,
+   | +     "upperTeeth": 1,
+   |     },
+   |     "0.7": {
+   |       "lowerTeeth": 0,
+   |       "upperTeeth": 0,
+   |     },
+
+ROWS 4: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+   | AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+   | - Expected
+   | + Received
+   | @@ -3,11 +3,11 @@
+   |     "0.1": 0,
+   |     "0.2": 0,
+   |     "0.3": 0,
+   |     "0.4": 0,
+   |     "0.5": 0,
+   | -   "0.6": 0,
+   | -   "0.7": 0,
+   | -   "0.8": 0,
+   | -   "0.9": 0,
+   | -   "1.0": 0,
+   | +   "0.6": 2,
+   | +   "0.7": 6,
+   | +   "0.8": 10,
+   | +   "0.9": 13,
+   | +   "1.0": 13,
+   |   }
+
+ROWS 5: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+ROWS 5: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+   | AssertionError: expected { rest: { upper: true, …(2) }, …(3) } to deeply equal { rest: { upper: true, …(2) }, …(3) }
+   | - Expected
+   | + Received
+   |   {
+   |     "rest": {
+   | -     "free": true,
+   | +     "free": false,
+   |       "lower": true,
+   |       "upper": true,
+   |     },
+   |     "scowl": {
+   | -     "free": true,
+   | +     "free": false,
+   |       "lower": true,
+   |       "upper": true,
+   |     },
+   |     "sideEye": {
+   | -     "free": true,
+   | +     "free": false,
+   |       "lower": true,
+   |       "upper": true,
+   |     },
+   |     "smile": {
+   | -     "free": true,
+   | +     "free": false,
+   |       "lower": true,
+   |       "upper": true,
+   |     },
+   |   }
+
+ROWS 6: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))
+   | AssertionError: expected { …(4) } to deeply equal { …(4) }
+   | - Expected
+   | + Received
+   |   {
+   |     "his resting face, the front": 0,
+   |     "his resting face, the proofs' eye": 0,
+   |     "no weight at all, the front": 0,
+   | -   "no weight at all, the proofs' eye": 0,
+   | +   "no weight at all, the proofs' eye": 38,
+   |   }
+
+ROWS 7: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+   | AssertionError: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }
+   | - Expected
+   | + Received
+   | @@ -1,17 +1,17 @@
+   |   {
+   |     "laugh": {
+   |       "eye": true,
+   |       "face": true,
+   | -     "outside": true,
+   | +     "outside": false,
+   |       "slope": true,
+   |       "thick": true,
+   |     },
+   |     "rest": {
+   |       "eye": true,
+   |       "face": true,
+   | -     "outside": true,
+   | +     "outside": false,
+   |       "slope": true,
+   |       "thick": true,
+   |     },
+   |     "scowl": {
+   |       "eye": true,
+   | @@ -21,10 +21,10 @@
+   |       "thick": true,
+   |     },
+   |     "sideEye": {
+   |       "eye": true,
+   |       "face": true,
+   | -     "outside": true,
+   | +     "outside": false,
+   |       "slope": true,
+   |       "thick": true,
+   |     },
+   |   }
+
+ROWS 8: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+   | AssertionError: expected -0.002463274823649165 to be greater than or equal to -0.0003
+
+ROWS 9: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+   | AssertionError: expected { …(11) } to deeply equal { …(11) }
+   | - Expected
+   | + Received
+   | @@ -7,11 +7,11 @@
+   |       "lowerTeeth": 0,
+   |       "upperTeeth": 0,
+   |     },
+   |     "0.2": {
+   |       "lowerTeeth": 0,
+   | -     "upperTeeth": 0,
+   | +     "upperTeeth": 2,
+   |     },
+   |     "0.3": {
+   |       "lowerTeeth": 0,
+   |       "upperTeeth": 0,
+   |     },
+
+ROWS 10: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+   | AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+   | - Expected
+   | + Received
+   |   {
+   |     "0.0": 0,
+   |     "0.1": 0,
+   |     "0.2": 0,
+   | -   "0.3": 0,
+   | -   "0.4": 0,
+   | -   "0.5": 0,
+   | -   "0.6": 0,
+   | -   "0.7": 0,
+   | -   "0.8": 0,
+   | -   "0.9": 0,
+   | -   "1.0": 0,
+   | +   "0.3": 5,
+   | +   "0.4": 9,
+   | +   "0.5": 13,
+   | +   "0.6": 13,
+   | +   "0.7": 13,
+   | +   "0.8": 13,
+   | +   "0.9": 13,
+   | +   "1.0": 13,
+   |   }
+
