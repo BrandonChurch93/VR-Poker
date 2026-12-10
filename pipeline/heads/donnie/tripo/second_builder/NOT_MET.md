@@ -1400,3 +1400,37 @@ one sample a px by other means is UNKNOWN.
 B5726 (the lead, 12:59 AM) corrects a number quoted above in
 the four finds: the tooth showing is 0.466 to 0.544 against the
 copy's 0.342 to 0.365 (not 0.551 and 0.370).
+
+## The copy's dip of the upper lip's lower edge, in px (1:04 AM MT, Dec 10)
+
+B5719 (3). The edge is where the upper teeth begin under the lip,
+column by column; dip = the edge's row at the middle less the row
+beside it (0.25 to 0.35 W to each side), W the upper teeth's width
+in columns (reader 5e295b62c). MEASURED:
+
+- the copy of F3: W 109 px; the edge's row 500.0 at the middle,
+  498.0 and 498.0 beside; dip +2.00 px = 0.0183 W;
+- the standing fitted film, the laugh's peak, gl, 26.3: W 124
+  px; 534.0 at the middle, 533.0 and 533.0 beside; dip +1.00 px
+  = 0.0081 W.
+
+By my sum: the copy's 0.0183 W is 2.27 px at the film's W; the
+film lacks 1.27 px = 0.74 mm at 0.5863 mm a px.
+
+The ONE trial as words (not built before the lead has had the
+forecast): film alone; the position rows of mouthSmileLeft and
+mouthSmileRight at the upper lip's lower loop within 15 mm of
+face x 0, lowered 0.74 mm at x 0 at the peak's weights, falling
+to 0 at 15 mm to each side; nothing else. FORECAST, not
+measured:
+
+- B4151 (2)'s pin at face x 0: 0.74 mm against 0.5: red by
+  value; at x -30, -15, 15, 30: 0.0;
+- the foot's hold row at x 0 (5.67 mm against 0.9, red on the
+  standing film): about 0.56 mm more at the hold's weight 0.75,
+  so the trial reads under the standing head there (B4920);
+- on the still 1.27 px at 26.3; the bare lip's height on the
+  notch column grows by as much, which both readers of m502
+  measured as further from the copy (rows 3 and 6);
+- held inside the pin (0.5 mm) it is 0.85 px at 26.3, under one
+  px (B3311).
