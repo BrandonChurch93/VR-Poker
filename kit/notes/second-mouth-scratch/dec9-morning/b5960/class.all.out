@@ -1,0 +1,64 @@
+class.out, the second mouth's builder, Dec 10. Lines 3 and 4 by kept logs, no draw: which triangles the near class stands on, film and rough, and whose they are. Its clock line is the run's own.
+The logs' lines are STATED by those logs (my far-dots file, runs of this morning on bcbbbe7c); the join to the files is MEASURED: python3 -B farlog_class.py /tmp/t2d/gl /tmp/l9/tool <model piece npz> <fitted glb> <log> <tier> (this commit).
+
+the clock 1:12:56 PM MT; disk 3264 MB
+== the base's film 1b847a62, log /tmp/t2d/far_read.film.log (Dec 10 9:02 AM MT by date -r)
+triangle 22205: band; px tick 100: 1; copies [35, 34] at turns [0.005, 0.013]; ring points ['row 12177 ring 1 turn 0.000']; longest edge 3.88 mm, height 0.619 mm at rest; x [36.9, 36.0, 36.9]
+triangle 22263: band; px tick 71: 2; copies [0, 80] at turns [0.476, 0.496]; ring points ['row 12200 ring 1 turn 0.479']; longest edge 3.73 mm, height 1.657 mm at rest; x [-35.2, -36.1, -34.8]
+triangle 22265: band; px tick 71: 1 tick 100: 2; copies [79] at turns [0.5]; ring points ['row 12201 ring 1 turn 0.500', 'row 12200 ring 1 turn 0.479']; longest edge 2.15 mm, height 0.299 mm at rest; x [-36.5, -36.0, -34.8]
+triangle 22268: band; px tick 71: 14 tick 100: 16; copies [77, 76] at turns [0.504, 0.509]; ring points ['row 12201 ring 1 turn 0.500']; longest edge 0.97 mm, height 0.331 mm at rest; x [-35.9, -35.2, -36.0]
+triangle 22270: band; px tick 71: 1 tick 100: 6; copies [75] at turns [0.516]; ring points ['row 12202 ring 1 turn 0.521', 'row 12201 ring 1 turn 0.500']; longest edge 2.25 mm, height 0.449 mm at rest; x [-36.4, -35.8, -36.0]
+triangle 22271: band; px tick 71: 3; copies [75, 74] at turns [0.516, 0.531]; ring points ['row 12202 ring 1 turn 0.521']; longest edge 4.43 mm, height 0.766 mm at rest; x [-36.4, -35.4, -35.8]
+triangle 22272: band; px tick 71: 10 tick 100: 7; copies [74, 73] at turns [0.531, 0.541]; ring points ['row 12202 ring 1 turn 0.521']; longest edge 5.37 mm, height 1.364 mm at rest; x [-35.4, -33.9, -35.8]
+triangle 22273: band; px tick 71: 9 tick 100: 2; copies [73, 72] at turns [0.541, 0.55]; ring points ['row 12202 ring 1 turn 0.521']; longest edge 6.66 mm, height 0.686 mm at rest; x [-33.9, -32.6, -35.8]
+triangle 22328: band; px tick 100: 3; copies [40, 39] at turns [0.992, 0.997]; ring points ['row 12224 ring 1 turn 0.979']; longest edge 4.03 mm, height 0.694 mm at rest; x [36.0, 36.8, 34.3]
+triangle 22329: band; px tick 71: 18 tick 100: 24; copies [39, 38] at turns [0.997, 0.997]; ring points ['row 12224 ring 1 turn 0.979']; longest edge 4.04 mm, height 0.018 mm at rest; x [36.8, 36.8, 34.3]
+triangle 22330: band; px tick 71: 12 tick 100: 17; copies [38, 37] at turns [0.997, 0.997]; ring points ['row 12224 ring 1 turn 0.979']; longest edge 4.04 mm, height 0.008 mm at rest; x [36.8, 36.8, 34.3]
+triangle 22332: band; px tick 71: 1; copies [36] at turns [0.0]; ring points ['row 12177 ring 1 turn 0.000', 'row 12224 ring 1 turn 0.979']; longest edge 4.35 mm, height 1.043 mm at rest; x [37.4, 36.9, 34.3]
+in all: band, tick 71: 71 px; band, tick 100: 78 px
+== the base's rough 695d329a, log /tmp/s113/far_base.rough.log
+triangle 11811: band; px tick 71: 1; copies [34, 33] at turns [0.486, 0.492]; ring points ['row 6713 ring 1 turn 0.429']; longest edge 18.89 mm, height 0.974 mm at rest; x [-35.3, -35.6, -36.4]
+triangle 11816: band; px tick 71: 3 tick 100: 3; copies [30, 29] at turns [0.512, 0.53]; ring points ['row 6714 ring 1 turn 0.500']; longest edge 6.71 mm, height 0.933 mm at rest; x [-34.6, -31.8, -35.8]
+triangle 11817: band; px tick 71: 11 tick 100: 4; copies [29, 28] at turns [0.53, 0.548]; ring points ['row 6714 ring 1 turn 0.500']; longest edge 10.15 mm, height 0.662 mm at rest; x [-31.8, -29.0, -35.8]
+in all: band, tick 71: 15 px; band, tick 100: 7 px
+
+== beside, farlog.py on the log of the older fitted film b48f5f03 (/tmp/t2d/far_b48.film.log, Dec 10 11:22 AM MT by date -r); not the tip's file
+film tick 40: dots 0 at 
+film tick 71: dots 0 at 
+film tick 100: dots 0 at 
+film tick 125: dots 0 at 
+film b48f5f03, tick 40: before the skin's front 4 px, near class 4 px; px named in the line 4
+   triangle 22267 (film): 1 px, x 438 to 438, y 376 to 376, the skin 1.31 to 1.31 mm behind
+   triangle 22268 (film): 3 px, x 438 to 440, y 377 to 378, the skin 0.36 to 2.50 mm behind
+film b48f5f03, tick 71: before the skin's front 103 px, near class 103 px; px named in the line 103
+   triangle 22205 (film): 2 px, x 704 to 705, y 362 to 362, the skin 0.06 to 0.21 mm behind
+   triangle 22262 (film): 2 px, x 454 to 455, y 365 to 365, the skin 5.51 to 6.46 mm behind
+   triangle 22263 (film): 6 px, x 448 to 453, y 366 to 366, the skin 1.03 to 5.63 mm behind
+   triangle 22264 (film): 1 px, x 454 to 454, y 366 to 366, the skin 3.98 to 3.98 mm behind
+   triangle 22265 (film): 1 px, x 455 to 455, y 366 to 366, the skin 3.24 to 3.24 mm behind
+   triangle 22268 (film): 27 px, x 442 to 456, y 366 to 369, the skin 0.08 to 6.01 mm behind
+   triangle 22270 (film): 3 px, x 455 to 456, y 369 to 370, the skin 1.64 to 2.34 mm behind
+   triangle 22271 (film): 3 px, x 448 to 455, y 367 to 370, the skin 2.66 to 5.33 mm behind
+   triangle 22272 (film): 14 px, x 451 to 457, y 369 to 372, the skin 2.18 to 5.72 mm behind
+   triangle 22273 (film): 8 px, x 454 to 457, y 373 to 375, the skin 3.34 to 6.23 mm behind
+   triangle 22329 (film): 25 px, x 702 to 712, y 363 to 370, the skin 0.02 to 5.56 mm behind
+   triangle 22330 (film): 8 px, x 704 to 708, y 363 to 367, the skin 0.31 to 5.31 mm behind
+   triangle 22331 (film): 1 px, x 705 to 705, y 364 to 364, the skin 3.34 to 3.34 mm behind
+   triangle 22332 (film): 2 px, x 704 to 705, y 363 to 365, the skin 1.52 to 1.60 mm behind
+film b48f5f03, tick 100: before the skin's front 110 px, near class 110 px; px named in the line 110
+   triangle 22205 (film): 1 px, x 706 to 706, y 357 to 357, the skin 0.10 to 0.10 mm behind
+   triangle 22262 (film): 1 px, x 448 to 448, y 360 to 360, the skin 2.25 to 2.25 mm behind
+   triangle 22263 (film): 3 px, x 447 to 450, y 360 to 361, the skin 0.67 to 1.55 mm behind
+   triangle 22264 (film): 4 px, x 448 to 451, y 360 to 361, the skin 0.18 to 0.85 mm behind
+   triangle 22265 (film): 2 px, x 451 to 451, y 361 to 362, the skin 0.15 to 2.76 mm behind
+   triangle 22266 (film): 3 px, x 451 to 452, y 363 to 364, the skin 2.00 to 2.58 mm behind
+   triangle 22267 (film): 1 px, x 441 to 441, y 366 to 366, the skin 6.60 to 6.60 mm behind
+   triangle 22268 (film): 17 px, x 440 to 452, y 365 to 369, the skin 2.30 to 7.38 mm behind
+   triangle 22270 (film): 9 px, x 446 to 453, y 366 to 369, the skin 1.70 to 4.53 mm behind
+   triangle 22272 (film): 10 px, x 448 to 453, y 368 to 370, the skin 3.30 to 6.40 mm behind
+   triangle 22273 (film): 3 px, x 452 to 453, y 371 to 372, the skin 4.74 to 6.54 mm behind
+   triangle 22328 (film): 6 px, x 704 to 713, y 365 to 371, the skin 0.71 to 6.43 mm behind
+   triangle 22329 (film): 24 px, x 704 to 715, y 362 to 370, the skin 0.35 to 6.96 mm behind
+   triangle 22330 (film): 26 px, x 705 to 712, y 361 to 368, the skin 0.20 to 6.09 mm behind
+film b48f5f03, tick 125: before the skin's front 1 px, near class 1 px; px named in the line 1
+   triangle 22268 (film): 1 px, x 461 to 461, y 371 to 371, the skin 0.59 to 0.59 mm behind
