@@ -79,3 +79,19 @@ The fold row reads its counts over 0.30 mm of depth only (2.64 to 2.94 mm); unde
   0.00002 mm). The other cut and the added rings have no build to be read against.
 
 No bar moved, no test edited, no timeout lengthened. Nothing built, nothing drawn.
+
+## Added 08:26 MT: where the last edges over 34 degrees lie (the other cut, today's rings; dent_road_c_where.py)
+
+| | rough left | rough right | film left | film right |
+|---|---|---|---|---|
+| swell left out, 2.64 mm: edges over 34 | 4 | 5 | 7 | 6 |
+| of them on the half turned to the eyes | 4 | 4 | 3 | 3 |
+| of them edges that run up the arm between two strips | 4 | 5 | 6 | 6 |
+| as named, 2.88 mm: edges over 34 | 4 | 7 | 8 | 11 |
+| of them edges that run up the arm between two strips | 4 | 7 | 7 | 11 |
+
+They lie along the whole sleeve (the picture's v from 0.29 to 0.91), none under v 0.29, so no narrowing of the row's
+range would take them out. All but one are edges between two strips; with twice the rings they read 0.
+The fold test's own lines were read for the claim above that more rings do not change its count: it takes a point
+only where the picture's v lies within 0.02 of a ring of its fixed 14 (rough) or 30 (film), tests/hands.sleeve-folds.test.ts
+lines 136 to 138.
