@@ -1,0 +1,10 @@
+Mail 210, mouth_builder_second, clock read 8:49:03 PM MT Dec 9. Memory free 7161 MB, disk free 3156 MB. A read alone: no build, no draw.
+
+Rough page row 2 (slits), tree bcbbbe7cec31, red at 8:26 PM: 10 columns lit under 0.8 of the row's median (143+2 199+1 230+1 241+3 247+3), bar 0.
+- Cause (MEASURED, read of /tmp/s104/mouth/make_piece.py line 171 and of piece.rough.npz): on rough a front tooth has 5 points a ring and its two side points take the tooth's colour times 0.52, "the gap between two crowns, drawn in colour". 47 of the upper row's 154 points hold a colour under 0.8 of the median.
+- Where (reckoned from the piece at 2.29 px a mm, not drawn): x 199 is the gap between the two centrals; x 230 the gap of lateral and canine at his left; x 241 to 243 and 247 to 249 the two gaps behind his left canine; x 143 to 144 the gap behind his right canine. 6 of the 10 columns stand in the picture's right end.
+- No knob holds the 0.52: it is a number in make_piece.py, the same for every man who takes the piece. No ruling I know closes row 2. The ends' shade and teethTopShade are closed (B5198); 0.52 is neither.
+- What a trial would be, in words only: a scratch copy of the rough piece with the side points' colour lifted (0.52 toward 0.75), by the tool's own --piece. Forecast, UNKNOWN until drawn: slits fewer; row 7 (row's light 186.9 against 140 to 155) goes farther; row 3 (ends' light 0.801 | 0.712 against 0.84 | 0.72) stands 0.008 under its bar at the right and turned red on rr1 at 0.723, so it may turn red here too.
+- I build nothing on it without your word.
+
+Next, while no word: rough row 9 (low points 3 against 6 to 8) as a read in words, no build. Next mail by 9:35 PM MT.

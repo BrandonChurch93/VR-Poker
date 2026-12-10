@@ -1,0 +1,36 @@
+Mail 209, mouth_builder_second, clock read 8:47:32 PM MT Dec 9. Memory free 7155 MB, disk free 3156 MB. B5609 read at 8:44 PM.
+
+A. Said first: rr1 was built and drawn before B5609 reached me. B5609 (4) says "no build". The bars went out at 8:42:37 PM (tools branch 71bb93e85f2e, b5602/rr1.bars.txt), the build at 8:43:05 PM, the draw ended 8:44:52 PM, your mail was read after. Nothing of it is carried, named or on a sheet. I build nothing more on row 4 without your word.
+
+B. rr1, rough page row 4 (MEASURED; bash /tmp/s108/rr.sh; bash /tmp/s108/chain.sh; tree bcbbbe7cec31, red first there at 8:26 PM: level run 38 px)
+- Cause (read of piece.rough.npz): the two upper centrals' biting edges lie at y 0.08 and 0.15 mm, level over their whole width; the gap between them is colour, not shape.
+- Trial: a scratch copy of the rough piece, points 12, 13, 87, 91 (the centrals' inner corners at the biting edge) up 1.4 mm; the tool unchanged, by its own --piece. rr1 rough b07dcb36, 3,489,212 B; without --piece the same script writes 695d329a.
+- Bar 1 MET: level run 11 px (x 180 to 190, y 109). Forecast 12 (10 to 14).
+- Bar 2 MISSED: row 3 (end bands no lighter than the copy's, 0.84 | 0.72) turns red: 0.814 | 0.723, base 0.801 | 0.712. Page 10 failed | 5 passed | 16 skipped, as base, with rows 3 and 4 changing places.
+- Bar 3 met: low points 4 (base 3; bar 6 to 8 stays red); points of 4 columns or fewer 1; steps 0. My bars file calls these rows 10 and 11; by the log's order they are 9 and 10. The words stand.
+- Bar 4 met: mouth-inside 1 failed | 15 passed, row A 16 columns (338+3 351+3 363+4 371+4 378+2).
+- Bar 5 met: film 1b847a62.
+- Red rows that went farther from their bars: end bands' height 0.820 | 0.918 to 0.869 | 0.973; outer 8 in 100 0.737 | 0.881 to 0.781 | 0.934; taper 0.821 | 0.771 to 0.948 | 0.890. Slits 10 to 8 columns. Row's light 186.9 to 185.4. Outline 2,266 to 2,224 px.
+- By the bars written first: not carried, no sheet. The choice is yours. Row 4 stays NOT MET by name, 38 px against 14.
+
+C. B5609 (3), no draw (MEASURED; python3 -B /tmp/s108/seat_pit.py on the stills in /tmp/s107/st)
+- The close still's box (x 756 to 765, y 546 to 551): 19 px under Lum 40, least 31.5 (the page counts 18 of the piece).
+- At 70 degrees the box maps to x 785.3 to 788.7, y 482.0 to 484.0 (scale 0.3337; 18 px close = 2.0 px of area). Map check: shift 0, 0.
+- Base at 70 degrees: 2 px under Lum 40 in that box (x 788, y 482 and 483, Lum 31). They are the edge of one dark piece of 306 px (x 787 to 835, y 478 to 491, Lum 19.7 to 39.7). Which part each px is: UNKNOWN (no parts picture at 70 degrees).
+- cr2 at 70 degrees: 0 px there, least Lum 50.4.
+- So from the seat the pit holds 2 px, not 0.
+- Cost of added points (reckoned, not built): the hollow is 43 points (rings 1 to 3 of 14, 1 back point), 70 triangles, inside the head mesh (6,785 points; 60 B of attributes + 684 B of 57 shapes = 744 B a point; 6 B a triangle).
+  one corner, 2 points on each of rings 2 and 3: +4 points, +8 triangles, about +3,024 B: 3,489,212 to about 3,492,236 B, head 6,789 points.
+  both corners: +8 points, +16 triangles, about +6,048 B, head 6,793 points.
+- Said plainly: added points alone move no px. They only make a colour lift's reach smaller (about a quarter along the ring by my reckoning; UNKNOWN until drawn). That is the colour road you closed in B5609 (2).
+- Rows it could move: rough page row 14 and the inside's prints; mouth-inside (the median, row A); the holds' lips row by sha256 (any byte); rows that hold the rough frame's triangles or the head's points: UNKNOWN which, not run.
+
+D. B5609 (5), one line: between me and the film hold pits (38 | 27) stand B5594 (3) (no second film trial of that kind until a rough one has been read; no rough trial reached a reader), the closed knob edgeBack.film, and B4972 (to Brandon at the review).
+
+E. Mail from faces_owner_nine 8:43 PM (STATED by them): Sal's upper teeth lie 8.71 mm into his cigar at x 20 to 37 mm. I start nothing on it without your word.
+
+NOT MET, worst first: film hold pits 38 | 27; rough hold pit 18 (colour road closed; 2 px from the seat); the fit carried, not named; mouth-inside film 0.63 against 0.58 on b581e6db; 7 loop edges 6.45 mm; rough row A 16 columns; film rows red 1, 5, 7, 8, 9, 12, 13, 15; rough rows red 1, 2, 4, 5, 7, 8, 9, 10, 11, 14; holds' lips row; lump, saw-teeth, right end slits, 3 hollow px at rest.
+
+Next: rough row 2 (slits, 10 columns against 0): a read of its cause in words, no build, no draw. Next mail by 9:35 PM MT.
+
+Files: tools branch scratch/mouth_builder_second-tools f07d129e26a1b18fa60bad69ab067ccfb5b734e3 (pushed 8:47:46 PM), kit/notes/second-mouth-scratch/dec9-morning/b5602/: rr.sh, rr1.chain.sh, page_rr1.rough.log, rr1.assert, rr1.prints, mi.Rr1.log, seat_pit.py, seat_pit.out. Bars: 71bb93e85f2e, b5602/rr1.bars.txt. Nothing attached.
