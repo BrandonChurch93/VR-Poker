@@ -4,7 +4,7 @@ THE COUNT: 33 against 36 by value (B5973 (1)). 24 unit rows and 9 browser rows: 
 THE LINK ABOVE THE TIP: Z132 = a merge of its own of b263872d0a4915f5b54684204e799cccf50903e7 (the first table builder's; one file, src/scenes/table/cards.ts +9 -2) on 3d532969. No made file moved; no head file laid.
 WHICH OF THE 33 ARE READ ON THIS HASH:
  - The 9 browser rows (rows 6, 7, 8, 9, 12, 26, 27, 28, 29 below): STATED by the third reader (2:34 and 2:45 PM, his first whole of the browser group on this hash, still running: 8 of 83 files ended at 2:58 PM): all nine red with the values of 3d532969 (the film reload 63.806 s here).
- - The 24 unit rows: NOT READ on this hash yet by anyone; they stand here by reckoning from 3d532969 (the link changes one file of the table). The back reader's unit whole on this hash is running (STATED by him: begun about 2:38 PM, end near 4:11 PM).
+ - The 24 unit rows: STATED red by the back reader on this hash (END 4:08:40 PM: `npx vitest run --project unit` in ONE run, 2:37:54 to 4:08:23 PM, 728 files, 6,329 rows, 6,216 passed, 25 failed, 56 expected failures, 32 skipped, 0 fell on time, 5,429 s; the 25 are the 24 below and tests/tools.media's clip row as not readable there; against his whole of 3d532969 2 rows differ, both failed to passed: the table's two). Changed after a clock read of 4:08:58 PM; before it this line said NOT READ.
  - The two table rows that left the list: MEASURED green by me (tests/table.loosesteps, unit, 1 file, 1 of 1, 212.87 s, largest step 58.6 mm; tests/table.fansteps, unit, 1 file, 6 of 6, 291.27 s) and STATED green by the back reader (`tests/table.` unit + nights, 85 files, 1,047 rows, 1,046 passed, 0 failed, 1 expected failure).
 OTHER READS ON THIS HASH, MEASURED by me: tsc exit 0; the three alone (1 file each) 5 of 5, 12 of 12, 6 of 6; record check 15 named, 0 differ; approved 15 OK.
 Values of the rows below are those of 3d532969 unless a value is given for this hash above.
@@ -64,8 +64,13 @@ RED BY TURNS, CAUSE UNKNOWN (B5973 (2)): a class of its own, not inside the 33, 
     So on 3d532969 two of the three rows have also read red BY VALUE on my machine, not only by a lost browser. Why: UNKNOWN.
 
 NOT IN THE 33, BY NAME:
- - tests/ui.placer-budget.test.ts, seed 2: RED on this hash in one reading of mine (MEASURED, `--project nights`, 1 file, ended 3:01:53 PM: 2 rows, 1 failed; least of 3 worsts 2.613 ms against 2.0; worsts 2.613, 32.473, 3.657). OFF THE LIST. The read began one second after a tsc on the same machine. On 3d532969 alone at 11:06 AM: green, least 1.652 ms. To be read alone again; not ruled on.
- - the same file, seed 1987 (B5761): green in that reading, least 1.172 ms (worsts 1.698, 1.172, 2.053); on 3d532969 at 11:06 AM least 0.913 ms.
+ - tests/ui.placer-budget.test.ts, seed 2: RED BY TURNS on this hash on my machine, OFF THE LIST, not ruled on. Four readings of mine (MEASURED, `--project nights`, 1 file each):
+     3:01:53 PM, one second after a tsc on the machine: RED, least of 3 worsts 2.613 ms against 2.0 (worsts 2.613, 32.473, 3.657).
+     4:07:59 PM, alone, 30 s after the last run: green, least 0.639 ms (worsts 1.64, 1.113, 0.639).
+     4:08:20 PM, alone: green, least 0.818 ms (worsts 1.667, 0.818, 1.369).
+     4:08:42 PM, alone: green, least 0.969 ms (worsts 1.739, 1.106, 0.969).
+   On 3d532969 alone at 11:06 AM: green, least 1.652 ms.
+ - the same file, seed 1987 (B5761): green in all four readings on this hash: least 1.172 ms (3:01:53 PM), 0.676, 0.807, 0.81 ms (4:07 to 4:08 PM); on 3d532969 at 11:06 AM least 0.913 ms.
  - N1, T1, T2, tests/tools.media's clip row, the 27 skipped rows (UNKNOWN by name, seven files; skipped27.wants.3d532969.print.txt) and the four found faults F1 to F4: as in red_rows.3d532969.print.txt; none read again on this hash by me (the link changes no file they read except that F1 counts the table's draws: NOT READ on this hash).
-THE NIGHTS ON THIS HASH, MEASURED by me (added after a clock read of 3:41:02 PM): `--project nights tests/shop. tests/table. tests/world.` 7 files, 121 of 121 (3:05:59 PM); `--project nights tests/faces. tests/hands. tests/join.` 9 files, 16 of 16 (3:40:50 PM); men (4 files) and scene (9 files) running.
-NOT READ on this hash by me: every browser file, the unit whole.
+THE NIGHTS ON THIS HASH, MEASURED by me in five parts, one at a time (3:01 to 4:08 PM): `--project nights tests/shop. tests/table. tests/world.` 7 files, 121 of 121; `tests/faces. tests/hands. tests/join.` 9 files, 16 of 16; `tests/men.` 4 files, 13 of 13; `tests/scene.` 9 files, 63 of 63; `tests/ui.placer-budget` 1 file, 2 rows: 1 of 2 at 3:01 PM, 2 of 2 three times after. 30 files, 215 rows; no red row but the placer's seed 2 in its first reading.
+NOT READ on this hash by me: every browser file, the unit whole (the third reader's browser whole is running; the back reader's unit whole is above).

@@ -6268,3 +6268,16 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Running: scene (9 files; 1,012 s on 3d532969, so to about 4:09 PM). Queued behind it (`n27_prio.keep123`, PR123): the placer alone three times, 30 s after the scene part, 10 s between.
 - (1775) at 3:20 PM and (1776) at 3:41 PM to the lead: the parts' rows.
 - Clock read: 3:56:20 PM.
+
+### 4:09 PM MT, Dec 10: the nights on 0743e0b4 ended: 30 files, 215 rows, no red row but the placer's seed 2 in its first reading; the placer alone three times green; the back reader's unit whole ended: 25 failed, all named
+- PR122 step 5 (MEASURED): `npx vitest run --project nights tests/scene.` (9 files) on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, ended 4:07:13 PM: exit 0, 9 files passed, 63 rows, 63 passed, 0 failed, 0 skipped, 930.95 s (on 3d532969: 63 of 63, 1,012.67 s). Free 1,231 MB after; status 0 lines.
+- PR123 (MEASURED): `npx vitest run --project nights tests/ui.placer-budget` (1 file) on 0743e0b4, three times, the first 30 s after the scene part, 10 s between, nothing of mine beside but a `tail` every 30 s; vitest alive 0 before each:
+  - 4:07:59 PM (load before 0.66): exit 0, 2 of 2, 11.29 s. Seed 2 least 0.639 ms (worsts 1.64, 1.113, 0.639); seed 1987 least 0.676 ms (1.249, 1.111, 0.676); control 0.007 ms.
+  - 4:08:20 PM (load 0.67): exit 0, 2 of 2, 10.55 s. Seed 2 least 0.818 ms (1.667, 0.818, 1.369); seed 1987 least 0.807 ms (1.297, 0.807, 0.876); control 0.004 ms.
+  - 4:08:42 PM (load 0.75): exit 0, 2 of 2, 11.02 s. Seed 2 least 0.969 ms (1.739, 1.106, 0.969); seed 1987 least 0.81 ms (1.314, 0.81, 0.912); control 0.001 ms.
+  - So on this hash: seed 2 red 1 of 4 (2.613 ms at 3:01:53 PM, one second after a tsc), green 3 of 4 alone; seed 1987 green 4 of 4. Whether the tsc before it made the first reading red: UNKNOWN (not tried again that way; I name no cause).
+- The nights on 0743e0b4 in all (MEASURED by me, five commands, one at a time, 3:01 to 4:08 PM): 30 files, 215 rows: 7 files 121 of 121; 9 files 16 of 16; 4 files 13 of 13; 9 files 63 of 63; the placer 1 file 2 rows (1 of 2, then 2 of 2 three times). 0 skipped.
+- Back reader (STATED, END 4:08:40 PM): unit whole on 0743e0b4 in ONE run, 2:37:54 to 4:08:23 PM, exit 1, 5,429 s: 728 files (716 passed, 9 with red rows, 3 skipped whole), 6,329 rows, 6,216 passed, 25 failed, 56 expected failures, 32 skipped, 0 fell on time. The 25: the 24 named unit rows red by value and tests/tools.media's clip row not readable there (disk). None off the list. Against his whole of 3d532969: 2 rows differ, both failed to passed (the table's two). Skipped 32, the same as on Z131, NOT READ.
+- Third reader (STATED, 3:59 PM): browser whole on 0743e0b4: 19 of 83 files ended, 100 rows, failed 9, the named nine; none off the list; tests/page.b4797-uploads 2 of 2 (T2 green in this reading).
+- The count on 0743e0b4 by value: 33 against 36 (24 unit rows now STATED read on the hash by the back reader; 9 browser rows STATED by the third reader, his whole still running). The print is brought up to this.
+- Clock read: 4:08:58 PM.
