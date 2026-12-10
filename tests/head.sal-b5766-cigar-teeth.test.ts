@@ -203,6 +203,104 @@ describe('B5766 Sal cigar & upper teeth clearance + rest lip pocket', () => {
       const pocketOpeningMm = maxUpperLift + maxLowerDip;
       console.log(`MEASURED B5766 ${tier} rest lip pocket: upperLift=${maxUpperLift.toFixed(2)}mm lowerDip=${maxLowerDip.toFixed(2)}mm total=${pocketOpeningMm.toFixed(2)}mm`);
       expect(pocketOpeningMm, `${tier} rest lip pocket opening (mm)`).toBeGreaterThanOrEqual(1.5);
+
+      // Bar 7 (B5775): cigar band vertices moved 0.000 mm (192 film clay_band.001 verts; 230 rough band verts)
+      const baseCigarNode = base.gltf.nodes.find((n: any) => n.name === 'cigar');
+      const curCigarNode = cur.gltf.nodes.find((n: any) => n.name === 'cigar');
+      const baseCigarMesh = base.gltf.meshes[baseCigarNode.mesh];
+      const curCigarMesh = cur.gltf.meshes[curCigarNode.mesh];
+      const baseT: [number, number, number] = baseCigarNode.translation ?? [0, 0, 0];
+
+      if (tier === 'film') {
+        const bBand = readAcc(base.gltf, base.bin, baseCigarMesh.primitives[1].attributes.POSITION);
+        const cBand = readAcc(cur.gltf, cur.bin, curCigarMesh.primitives[1].attributes.POSITION);
+        expect(bBand.length / 3).toBe(192);
+        let maxBandMove = 0;
+        for (let i = 0; i < bBand.length; i += 3) {
+          const d = Math.hypot(cBand[i] - bBand[i], cBand[i + 1] - bBand[i + 1], cBand[i + 2] - bBand[i + 2]) * 1e3;
+          if (d > maxBandMove) maxBandMove = d;
+        }
+        console.log(`MEASURED B5775 film band (n=192): maxMove=${maxBandMove.toFixed(6)}mm`);
+        expect(maxBandMove, 'film clay_band.001 max move (mm)').toBe(0);
+      } else {
+        // Identify rough band vertices against film base clay_band.001 (s in [28.01..44.26] mm, dist < 2.0 mm)
+        const filmBase = parseGlb(readGitBlob(BASE_BLOBS.film));
+        const fcn = filmBase.gltf.nodes.find((n: any) => n.name === 'cigar');
+        const fT: [number, number, number] = fcn.translation ?? [0, 0, 0];
+        const fBand = readAcc(filmBase.gltf, filmBase.bin, filmBase.gltf.meshes[fcn.mesh].primitives[1].attributes.POSITION);
+        const bRough = readAcc(base.gltf, base.bin, baseCigarMesh.primitives[0].attributes.POSITION);
+        const cRough = readAcc(cur.gltf, cur.bin, curCigarMesh.primitives[0].attributes.POSITION);
+        const nearC = [15.15, -81.51, 29.16];
+        const axLen = Math.hypot(0.8736, -0.0889, 0.4785);
+        const ax = [0.8736 / axLen, -0.0889 / axLen, 0.4785 / axLen];
+        let bandCount = 0;
+        let maxBandMove = 0;
+        for (let i = 0; i < bRough.length; i += 3) {
+          const wx = (bRough[i] + baseT[0]) * 1e3;
+          const wy = (bRough[i + 1] + baseT[1]) * 1e3;
+          const wz = (bRough[i + 2] + baseT[2]) * 1e3;
+          const s = (wx - nearC[0]) * ax[0] + (wy - nearC[1]) * ax[1] + (wz - nearC[2]) * ax[2];
+          if (s >= 28.01 && s <= 44.26) {
+            let minDist = Infinity;
+            for (let j = 0; j < fBand.length; j += 3) {
+              const fx = (fBand[j] + fT[0]) * 1e3;
+              const fy = (fBand[j + 1] + fT[1]) * 1e3;
+              const fz = (fBand[j + 2] + fT[2]) * 1e3;
+              const dd = Math.hypot(wx - fx, wy - fy, wz - fz);
+              if (dd < minDist) minDist = dd;
+            }
+            if (minDist < 2.0) {
+              bandCount++;
+              const d = Math.hypot(cRough[i] - bRough[i], cRough[i + 1] - bRough[i + 1], cRough[i + 2] - bRough[i + 2]) * 1e3;
+              if (d > maxBandMove) maxBandMove = d;
+            }
+          }
+        }
+        console.log(`MEASURED B5775 rough band (n=${bandCount}): maxMove=${maxBandMove.toFixed(6)}mm`);
+        expect(bandCount).toBe(230);
+        expect(maxBandMove, 'rough band max move (mm)').toBe(0);
+      }
+
+      // Informational print (not a bar): home cigarTip delta both ways (box-middle vs far-end ring)
+      const collectLocalCigar = (g: any, b: Buffer) => {
+        const cn = g.nodes.find((n: any) => n.name === 'cigar');
+        const cm = g.meshes[cn.mesh];
+        const pts: number[] = [];
+        for (const p of cm.primitives) {
+          const a = readAcc(g, b, p.attributes.POSITION);
+          for (let i = 0; i < a.length; i++) pts.push(a[i] * 1e3);
+        }
+        for (const ci of cn.children ?? []) {
+          const chm = g.meshes[g.nodes[ci].mesh];
+          for (const p of chm.primitives) {
+            const a = readAcc(g, b, p.attributes.POSITION);
+            for (let i = 0; i < a.length; i++) pts.push(a[i] * 1e3);
+          }
+        }
+        return pts;
+      };
+      const tipMeasures = (pts: number[]) => {
+        let mnY = Infinity, mxY = -Infinity, mxX = -Infinity;
+        for (let i = 0; i < pts.length; i += 3) {
+          if (pts[i] > mxX) mxX = pts[i];
+          if (pts[i + 1] < mnY) mnY = pts[i + 1];
+          if (pts[i + 1] > mxY) mxY = pts[i + 1];
+        }
+        let rMnY = Infinity, rMxY = -Infinity;
+        for (let i = 0; i < pts.length; i += 3) {
+          if (pts[i] >= mxX - 5.0) {
+            if (pts[i + 1] < rMnY) rMnY = pts[i + 1];
+            if (pts[i + 1] > rMxY) rMxY = pts[i + 1];
+          }
+        }
+        return { boxMidY: (mnY + mxY) / 2, ringMidY: (rMnY + rMxY) / 2 };
+      };
+      const bTip = tipMeasures(collectLocalCigar(base.gltf, base.bin));
+      const cTip = tipMeasures(collectLocalCigar(cur.gltf, cur.bin));
+      const HEAD_SCALE = 1.544613;
+      const boxDeltaRoom = Math.abs(cTip.boxMidY - bTip.boxMidY) * HEAD_SCALE;
+      const ringDeltaRoom = Math.abs(cTip.ringMidY - bTip.ringMidY) * HEAD_SCALE;
+      console.log(`INFO B5775 ${tier} home cigarTip delta vs base: boxMiddle=${boxDeltaRoom.toFixed(4)}mm (local ${Math.abs(cTip.boxMidY - bTip.boxMidY).toFixed(4)}mm) | endRing=${ringDeltaRoom.toFixed(6)}mm`);
     });
   }
 });
