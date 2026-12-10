@@ -1,0 +1,45 @@
+THE FOLD'S HAND, THIRD TRIAL (the lead's B5553 (2)): WHAT THE HAND MUST STILL DO AT THE FOLD, NAMED BEFORE ANY BUILD.
+Written: Wed Dec  9 19:01:19 MST 2026 (TZ=America/Boise date). No file of the game is changed by this commit.
+
+WHY A THIRD. The second trial (eb6ef597, bars kit/notes/men_fold_hand_bars2.txt) makes the step onto the go's step from two
+poses of his own, each a whole drawing of him on another tick, and a whole drawing asks his face. MEASURED Dec 9, 2026 on a
+local merge of that trial with the join's top b8802e5d: tests/men.joinread.test.ts (blob 29edcdac, the holds' builder's file)
+3 failed of 3: on the first tick of 4, 5 and 7 folds of Vince's (seeds 3, 2, 1987) his body asks his face for two ticks and
+his sum for one; his body's asks 488,258 / 332,940 / 571,150 against 488,218 / 332,878 / 570,996 on the top alone (40, 62,
+154 more), his sum's unmoved. The lead's B5553: "the sum is not moved to count that ask"; eb6ef597 "rests as it is: not
+carried, not named"; "If the fold's hand read can go without asking the face (from the hand's own state, or from what the
+fold already holds), that is your next trial on scratch. The joinread row as it stands is its red test."
+
+THE RED TEST: tests/men.joinread.test.ts as it stands on the join's top (blob 29edcdac), not written by me, not changed.
+
+WHAT THE HAND MUST STILL DO (my own rows; every number is the second trial's bar, none is moved):
+ N1. The left wrist's whole step is at most 55 mm on every fold of his in the whole nights of seeds 2, 1987 and 3 (30 folds:
+     Vince 23, Donnie 7), read on the DRAWN wrist tick by tick from the stamp to the last tick with a share; and
+     tests/men.wrists60 6 passed of 6.
+ N2. The stamp's clause: on the takes hand.whole (Vince seed 2, Donnie seed 17), before against after, every tick: the fold's
+     stamp and every stamp field the same; the fold's cards as drawn the same; every other card and stack the same.
+ N3. tests/men.foldcard: 6 passed of 6 (row (b) of both men: the wrist's travel in the window at least half his ante's, no
+     step over its bar; row (a) of both holds).
+ N4. On the stamp's tick and before it, and from the first step with no share on: his L wrist and left hold as without the hand.
+ N5. Nothing else of him moves: his R wrist and his head's middle the same; the other two men the same.
+ N6. On each step with a share the wrist is no further than 0.1 mm from the asked place.
+ N7. tests/scene.vince.body-wholestep, tests/scene.donnie.body-wholestep, tests/men.rowswhole: counts as on the top alone.
+ N8. tsc 0; a pin that moves is named with both numbers and not written anew without the lead's word.
+AND NEW WITH THIS TRIAL:
+ N9. tests/men.joinread.test.ts 3 passed of 3, read alone; his body's asks of his face the same count as his sum's on each
+     seed (on the top alone 488,218 / 332,878 / 570,996).
+ N10. The same drawing whether the night was played to the tick or stepped to it: what the hand lays on a tick is made from
+     the world and the tick alone, nothing kept from an earlier drawing but an answer under the whole of its question.
+
+THE FORM, SAID BEFORE THE BUILD. The second trial's form and its one number stay (FB: up to 40 mm on the first whole step
+after the stamp, cut so that the step onto that step is at most 50.0 mm, back in 3 even steps). ONE thing changes: the step
+the cut is made from. It is made from two poses of his CLIP's own steps (the step drawn on the go's step's tick and on the
+whole step before it, his slice rewound as before), laid on his bones and taken off again (the bones' places kept and laid
+back), with no drawing of him and so no ask of his face. Not chosen, and why: the wrist's place kept from the drawing before
+(it is not there when a tick is drawn alone, so the hand would differ between a still and a played night, against N10, or
+fall back to the ask where the row does not look).
+UNKNOWN before the build: how far the step made that way stands from the step as it is drawn. The look's turn of his
+shoulders and his breath move the wrist between two steps and are not in the clip's poses. So whether N1 holds is UNKNOWN: it
+is read on the drawn wrist on all 30 folds after the build. If any fold's drawn step is over 55.0 mm, the trial is closed by
+name with its number, 50.0 is not moved, and the lead gets the three lines B5553 (2) asks for.
+ORDER: this file is pushed first; the build begins only after the gate of the follow's restack (g37) has ended (B5553 (3)).
