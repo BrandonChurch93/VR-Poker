@@ -69,8 +69,8 @@ The row stays a found fault of the carried file by name, NOT MET, not mended. Re
 - VT104f's (B1), (B2), (B4): NOT MET as b5815/RESULT_t104.md has them. Its "why 43155 comes through: UNKNOWN" was MEASURED later, in
   RESULT_t105.md's why (43155 on VT102f stands at 93.6 to 113.5 degrees to the twelve eyes and is drawn from none; a move of row 24253's
   side inward turns it to the eye).
-- (LN1) on VT102f: NOT MET, 157 of 861 points outside, 1.31 mm; read again as each check of this stretch (157, 1.31, four times).
+- (LN1) on VT102f: NOT MET, 157 of 861 points outside, 1.31 mm; read again as the check of three runs of this stretch (why_g2, why_rows, fault_rows: 157, 1.31 each). My first writing of this line said four times; three is the count.
 - B5796 (1)'s first row (the 34 px counted apart at the laugh from 0.20 m right, which is (V2) of b5778) and third row (the 31 px line,
-  above): NOT MET as they stand. (V2)'s own open read is a lay from R20; b5778 (V3)'s is a lay with another box. Both are draws by sum,
+  above): NOT MET as they stand. STATED: (V2)'s own open read is a lay from R20; b5778 (V3)'s is a lay with another box. Both are draws by sum,
   not named in B5902; not made.
 No file of these rows holds an UNKNOWN that a print already pushed answers, beyond the two read above ((G2)'s why and the fault's (u1)).
