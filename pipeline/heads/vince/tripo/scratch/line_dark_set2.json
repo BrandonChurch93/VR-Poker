@@ -1,0 +1,4191 @@
+{
+"what": "the SECOND make of the line dark trial (lead's B5504 (3), Dec 9): the first trial's points and k on both tiers (line_dark_set.json, bcd1cab7), and on film 16 points more at the same 0.20: the 13 the first mouth's builder named at the left corner (his mail of 4:57 PM, placed file's row numbers) and the three that stand at the same rest places as three of them (26516, 26517, 26518). All 16 are stored white and are NOT named behind the lips by the file; they show at rest from seat1 in 25 px (x 622..629, y 365..368). Rough is the first trial's set unchanged. Bars: scratch/line_dark.bars.txt D1 to D9 as written. Written 5:06:47 PM MT, Dec 9, 2026.",
+"marginsByTheSum": {
+"film": "k 0.20: second line 8.6 against 20 (0.25: 10.7, 0.15: 11.3; 0.30: 15.3, 0.10: 18.6; over 20 at 0.35 and at 0.05), first line 0.689 against 0.582537, row y 366 at every step",
+"rough": "k 0.45: first line 0.567 against 0.51 (0.51 reached at 0.80), second line 1.6 against 12.8556 (the least of the steps; 0.50: 2.1, 0.40: 2.0), row y 365; at 0.20 the row moves to y 366 and the second line reads 57.1, five steps away",
+"theSumsOwnError": "on the second form of the upper lip red against its draw: greatest 8 (film) and 11 (rough) levels on a px; rough second line 12.5 by the sum against 10.7 by the draw"
+},
+"film": {
+"placedBlob": "ce2108cbbc380eef25c1ad16bf692e433231bf95",
+"k": 0.2,
+"restSet": [
+5512,
+5521,
+5526,
+5527,
+5530,
+5532,
+5533,
+5535,
+5537,
+5735,
+5759,
+5779,
+5796,
+5810,
+5831,
+5887,
+5888,
+5942,
+5943,
+5944,
+6055,
+6240,
+6263,
+6264,
+6265,
+6284,
+6286,
+6301,
+6393,
+6447,
+6448,
+6449,
+27796,
+27797,
+27827,
+27828,
+27877,
+27878
+],
+"laughSet": [
+5512,
+5543,
+5549,
+5556,
+5557,
+5559,
+5565,
+5568,
+5569,
+5570,
+5571,
+5572,
+5575,
+5576,
+5578,
+5580,
+5581,
+5583,
+5587,
+5589,
+5591,
+5592,
+5593,
+5594,
+5596,
+5608,
+5609,
+5611,
+5612,
+5613,
+5614,
+5615,
+5616,
+5617,
+5618,
+5635,
+5636,
+5638,
+5639,
+5640,
+5641,
+5642,
+5643,
+5644,
+5645,
+5647,
+5648,
+5649,
+5663,
+5664,
+5666,
+5667,
+5668,
+5669,
+5671,
+5676,
+5696,
+5697,
+5700,
+5701,
+5702,
+5703,
+5704,
+5727,
+5728,
+5729,
+5730,
+5731,
+5750,
+5754,
+5755,
+5774,
+5775,
+5789,
+5791,
+5802,
+5818,
+5819,
+5820,
+5832,
+5833,
+5834,
+5835,
+5837,
+5843,
+5844,
+5845,
+5846,
+5854,
+5855,
+5863,
+5883,
+5884,
+5886,
+5887,
+5888,
+5894,
+5895,
+5897,
+5898,
+5899,
+5900,
+5913,
+5914,
+5915,
+5917,
+5918,
+5941,
+5942,
+5944,
+5993,
+5994,
+5995,
+5996,
+5997,
+5998,
+6010,
+6011,
+6048,
+6054,
+6060,
+6061,
+6063,
+6073,
+6074,
+6075,
+6076,
+6077,
+6081,
+6083,
+6085,
+6086,
+6096,
+6097,
+6098,
+6099,
+6101,
+6116,
+6117,
+6118,
+6119,
+6120,
+6121,
+6123,
+6126,
+6140,
+6141,
+6143,
+6144,
+6145,
+6146,
+6147,
+6152,
+6153,
+6154,
+6171,
+6172,
+6181,
+6207,
+6208,
+6209,
+6235,
+6236,
+6259,
+6260,
+6263,
+6279,
+6296,
+6307,
+6323,
+6324,
+6325,
+6326,
+6337,
+6338,
+6339,
+6340,
+6348,
+6349,
+6351,
+6359,
+6360,
+6389,
+6391,
+6392,
+6399,
+6400,
+6402,
+6403,
+6404,
+6422,
+6423,
+6424,
+6446,
+6447,
+6449,
+6497,
+6498,
+6499,
+6500,
+6514,
+6645,
+6654,
+6660,
+6673,
+6682,
+6690,
+6696,
+26432,
+26501,
+26505,
+26508,
+26510,
+26513,
+26514,
+26515,
+26535,
+26820,
+26822,
+26825,
+26826,
+27086,
+27223,
+27225,
+27237,
+27239,
+27266,
+27752,
+27760,
+27763,
+27764,
+27765,
+27766,
+27767,
+27768,
+27769,
+27770,
+27771,
+27773,
+27774,
+27775,
+27778,
+27779,
+27781,
+27784,
+27785,
+27786,
+27790,
+27791,
+27793,
+27795,
+27799,
+27806,
+27807,
+27808,
+27809,
+27811,
+27815,
+27816,
+27817,
+27818,
+27819,
+27821,
+27822,
+27823,
+27824,
+27825,
+27827,
+27828,
+27829,
+27836,
+27837,
+27838,
+27839,
+27848,
+27849,
+27851,
+27852,
+27854,
+27855,
+27858,
+27859,
+27860,
+27862,
+27867,
+27872,
+27876,
+27877,
+27880,
+27881,
+27882,
+27883,
+27886,
+27892,
+27893,
+27894,
+27900,
+27901,
+27902,
+27909,
+27910,
+27912,
+27954,
+27962,
+27983,
+27991
+],
+"points": [
+{
+"n": 5512,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 5521,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 5526,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5527,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5530,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5532,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5533,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5535,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5537,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 5543,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5549,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5556,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5557,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5559,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5565,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5568,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5569,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5570,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5571,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5572,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5575,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5576,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5578,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5580,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5581,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5583,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5587,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5589,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5591,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5592,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5593,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5594,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5596,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5608,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5609,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5611,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5612,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5613,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5614,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5615,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5616,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5617,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5618,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5635,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5636,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5638,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5639,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5640,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5641,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5642,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5643,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5644,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5645,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5647,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5648,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5649,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5663,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5664,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5666,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5667,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5668,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5669,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5671,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5676,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5696,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5697,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5700,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5701,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5702,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5703,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5704,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5727,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5728,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5729,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5730,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5731,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5735,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5750,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5754,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5755,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5759,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5774,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5775,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5779,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5789,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5791,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5796,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5802,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5810,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5818,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5819,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5820,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5831,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5832,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5833,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5834,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5835,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5837,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5843,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5844,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5845,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5846,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5854,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5855,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5863,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5883,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 5884,
+"stored": [
+157,
+52,
+44
+],
+"kind": "kept at the lower middle (not the line's own)"
+},
+{
+"n": 5886,
+"stored": [
+157,
+52,
+44
+],
+"kind": "kept at the lower middle (not the line's own)"
+},
+{
+"n": 5887,
+"stored": [
+157,
+52,
+44
+],
+"kind": "kept at the lower middle (not the line's own)"
+},
+{
+"n": 5888,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 5894,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5895,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5897,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5898,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5899,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5900,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5913,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5914,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5915,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5917,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5918,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5941,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 5942,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 5943,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 5944,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 5993,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5994,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5995,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5996,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5997,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 5998,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6010,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 6011,
+"stored": [
+157,
+52,
+44
+],
+"kind": "kept at the lower middle (not the line's own)"
+},
+{
+"n": 6048,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6054,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6055,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 6060,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6061,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6063,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6073,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6074,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6075,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6076,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6077,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6081,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6083,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6085,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6086,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6096,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6097,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6098,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6099,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6101,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6116,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6117,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6118,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6119,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6120,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6121,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6123,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6126,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6140,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6141,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6143,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6144,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6145,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6146,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6147,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6152,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6153,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6154,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6171,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6172,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6181,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6207,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6208,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6209,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6235,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6236,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6240,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6259,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6260,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6263,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6264,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6265,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6279,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6284,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6286,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6296,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6301,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6307,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6323,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6324,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6325,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6326,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6337,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6338,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6339,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6340,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6348,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6349,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6351,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6359,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6360,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6389,
+"stored": [
+157,
+52,
+44
+],
+"kind": "kept at the lower middle (not the line's own)"
+},
+{
+"n": 6391,
+"stored": [
+157,
+52,
+44
+],
+"kind": "kept at the lower middle (not the line's own)"
+},
+{
+"n": 6392,
+"stored": [
+157,
+52,
+44
+],
+"kind": "kept at the lower middle (not the line's own)"
+},
+{
+"n": 6393,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 6399,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6400,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6402,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6403,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6404,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6422,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6423,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6424,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6446,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 6447,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 6448,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 6449,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 6497,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6498,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6499,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6500,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6514,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 6645,
+"stored": [
+20,
+20,
+20
+],
+"kind": "shaded already"
+},
+{
+"n": 6654,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6660,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6673,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6682,
+"stored": [
+20,
+20,
+20
+],
+"kind": "shaded already"
+},
+{
+"n": 6690,
+"stored": [
+20,
+20,
+20
+],
+"kind": "shaded already"
+},
+{
+"n": 6696,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 26432,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 26501,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 26505,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 26508,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 26510,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 26513,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 26514,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 26515,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 26535,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 26820,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 26822,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 26825,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 26826,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27086,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27223,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27225,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27237,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27239,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27266,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27752,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 27760,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27763,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27764,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27765,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27766,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27767,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27768,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27769,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27770,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27771,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27773,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27774,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27775,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27778,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27779,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27781,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27784,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27785,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27786,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27790,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27791,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27793,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27795,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27796,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27797,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27799,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27806,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27807,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27808,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27809,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27811,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27815,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 27816,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 27817,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27818,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27819,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27821,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27822,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27823,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27824,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27825,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27827,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 27828,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 27829,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 27836,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27837,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27838,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27839,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 27848,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27849,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27851,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27852,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27854,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27855,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27858,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27859,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27860,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27862,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27867,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27872,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27876,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27877,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27878,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27880,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27881,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27882,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27883,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27886,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27892,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27893,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27894,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27900,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 27901,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 27902,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 27909,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27910,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27912,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 27954,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 27962,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 27983,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 27991,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 5756,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 5776,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 5777,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 5792,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 5804,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 5805,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 5822,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 5823,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 5838,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 5847,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 5892,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 5893,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 5836,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 26516,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 26517,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+},
+{
+"n": 26518,
+"stored": [
+255,
+255,
+255
+],
+"kind": "skin before the lips"
+}
+],
+"addedByB5504": [
+5756,
+5776,
+5777,
+5792,
+5804,
+5805,
+5822,
+5823,
+5838,
+5847,
+5892,
+5893,
+5836,
+26516,
+26517,
+26518
+]
+},
+"rough": {
+"placedBlob": "b8de1b3f95d5de4ba7b3567688b892013957f8fc",
+"k": 0.45,
+"restSet": [
+1693,
+1694,
+1696,
+1740,
+1741,
+1796,
+1830,
+1837,
+1888,
+7343,
+7358
+],
+"laughSet": [
+1686,
+1702,
+1706,
+1710,
+1714,
+1715,
+1718,
+1723,
+1724,
+1731,
+1734,
+1735,
+1754,
+1759,
+1760,
+1770,
+1771,
+1777,
+1803,
+1804,
+1809,
+1816,
+1817,
+1822,
+1824,
+1825,
+1839,
+1845,
+1851,
+1866,
+1867,
+1868,
+1919,
+6857,
+6859,
+6863,
+6866,
+7331,
+7333,
+7334,
+7335,
+7337,
+7340,
+7341,
+7342,
+7345,
+7346,
+7347,
+7350,
+7352,
+7355,
+7356,
+7359,
+7361,
+7362
+],
+"points": [
+{
+"n": 1686,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 1693,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 1694,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 1696,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 1702,
+"stored": [
+157,
+52,
+44
+],
+"kind": "kept at the lower middle (not the line's own)"
+},
+{
+"n": 1706,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 1710,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 1714,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 1715,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 1718,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 1723,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 1724,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 1731,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 1734,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 1735,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 1740,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 1741,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 1754,
+"stored": [
+157,
+52,
+44
+],
+"kind": "kept at the lower middle (not the line's own)"
+},
+{
+"n": 1759,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 1760,
+"stored": [
+157,
+52,
+44
+],
+"kind": "kept at the lower middle (not the line's own)"
+},
+{
+"n": 1770,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 1771,
+"stored": [
+157,
+52,
+44
+],
+"kind": "kept at the lower middle (not the line's own)"
+},
+{
+"n": 1777,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 1796,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 1803,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 1804,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 1809,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 1816,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 1817,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 1822,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 1824,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 1825,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 1830,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 1837,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 1839,
+"stored": [
+157,
+52,
+44
+],
+"kind": "kept at the lower middle (not the line's own)"
+},
+{
+"n": 1845,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 1851,
+"stored": [
+157,
+52,
+44
+],
+"kind": "kept at the lower middle (not the line's own)"
+},
+{
+"n": 1866,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 1867,
+"stored": [
+255,
+255,
+255
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 1868,
+"stored": [
+157,
+52,
+44
+],
+"kind": "kept at the lower middle (not the line's own)"
+},
+{
+"n": 1888,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 1919,
+"stored": [
+13,
+4,
+4
+],
+"kind": "shaded already"
+},
+{
+"n": 6857,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6859,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6863,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 6866,
+"stored": [
+255,
+255,
+255
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 7331,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 7333,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 7334,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 7335,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 7337,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 7340,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 7341,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 7342,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 7343,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 7345,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 7346,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 7347,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 7350,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 7352,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 7355,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 7356,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 7358,
+"stored": [
+157,
+52,
+44
+],
+"kind": "the line's own (not at the lower middle)"
+},
+{
+"n": 7359,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 7361,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+},
+{
+"n": 7362,
+"stored": [
+157,
+52,
+44
+],
+"kind": "both the line's own and kept at the lower middle"
+}
+]
+}
+}

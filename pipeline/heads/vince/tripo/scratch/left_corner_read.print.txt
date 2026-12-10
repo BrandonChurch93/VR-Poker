@@ -1,0 +1,77 @@
+MEASURED, clock read 5:04:22 PM MT, Dec 9, 2026 (the rest line 5:05:28 PM). A read on held stills and the page's own raster; no draw, no build.
+== film | the trial's set 333 points (k 0.2) | px of my laugh still that show his left corner box: 2002 | box x 349..426 y 428..518
+  px by how many corners of the triangle most of their cells show are in the set (placed -> trial on those px):
+    0 of 3: 1370 px | luma mean 108.1 -> 107.7 | lit mean (146,99,85) -> (146,99,85) | px with R over 180: 25 -> 23 | R over G mean 1.57 -> 1.57 | px that changed 131 | greatest R 198 -> 198
+    1 of 3: 261 px | luma mean 77.9 -> 64.3 | lit mean (121,67,57) -> (101,55,46) | px with R over 180: 3 -> 0 | R over G mean 1.87 -> 1.93 | px that changed 258 | greatest R 185 -> 180
+    2 of 3: 199 px | luma mean 77.9 -> 46.4 | lit mean (121,67,57) -> (75,39,32) | px with R over 180: 1 -> 0 | R over G mean 1.89 -> 2.05 | px that changed 199 | greatest R 185 -> 176
+    3 of 3: 172 px | luma mean 70.6 -> 26.3 | lit mean (104,62,52) -> (42,23,17) | px with R over 180: 3 -> 0 | R over G mean 1.74 -> 1.98 | px that changed 172 | greatest R 190 -> 85
+  corners under those px that the set does NOT hold: 200 points | kinds: {'shaded already': 9, "the line's own (not at the lower middle)": 10, 'skin before the lips': 181} | the file names behind the lips: 19 of 200 | stored COLOR_0: {(255, 255, 255): 120, (10, 2, 2): 36, (115, 29, 29): 18, (223, 201, 151): 17, (13, 4, 4): 9}
+    rest places of them: x -54.9..-26.8, y -115.4..-90.3, z -78.3..56.4 mm
+    the twenty with most px (point: px, of them with R over 180 on the placed still; rest x, y, z mm; kind; behind the lips by the file; stored):
+      5777: 258 px, 2 | -39.9, -109.4, 42.0 | skin before the lips | False | (255, 255, 255)
+      5792: 229 px, 1 | -38.3, -107.4, 41.9 | skin before the lips | False | (255, 255, 255)
+      5823: 203 px, 0 | -33.3, -109.3, 50.3 | skin before the lips | False | (255, 255, 255)
+      5838: 201 px, 0 | -32.2, -107.6, 49.9 | skin before the lips | False | (255, 255, 255)
+      5793: 159 px, 1 | -37.4, -110.2, 46.2 | skin before the lips | False | (255, 255, 255)
+      26518: 158 px, 0 | -36.0, -108.2, 46.2 | skin before the lips | False | (255, 255, 255)
+      5756: 151 px, 11 | -41.8, -108.9, 38.2 | skin before the lips | False | (255, 255, 255)
+      5805: 141 px, 0 | -36.0, -108.2, 46.2 | skin before the lips | False | (255, 255, 255)
+      5776: 139 px, 0 | -40.4, -107.2, 38.2 | skin before the lips | False | (255, 255, 255)
+      5804: 135 px, 0 | -38.2, -105.2, 42.1 | skin before the lips | False | (255, 255, 255)
+      5806: 124 px, 0 | -34.2, -111.5, 50.0 | skin before the lips | False | (255, 255, 255)
+      5778: 119 px, 11 | -43.2, -110.5, 37.3 | skin before the lips | False | (255, 255, 255)
+      26517: 116 px, 0 | -34.8, -106.6, 45.7 | skin before the lips | False | (255, 255, 255)
+      5892: 101 px, 10 | -43.5, -108.8, 35.2 | skin before the lips | False | (255, 255, 255)
+      5839: 98 px, 0 | -30.7, -110.4, 53.7 | skin before the lips | False | (255, 255, 255)
+      5794: 97 px, 0 | -40.8, -111.6, 40.9 | skin before the lips | False | (255, 255, 255)
+      5625: 96 px, 0 | -45.5, -104.7, 35.7 | skin before the lips | False | (255, 255, 255)
+      5893: 91 px, 0 | -42.2, -107.4, 35.3 | skin before the lips | False | (255, 255, 255)
+      5803: 89 px, 0 | -38.9, -103.6, 37.0 | skin before the lips | False | (255, 255, 255)
+      5849: 89 px, 0 | -29.6, -108.6, 53.2 | skin before the lips | False | (255, 255, 255)
+  the file's points behind the lips: 946 | in the set: 329 | points behind the lips among the corners under these px and NOT in the set: [5539, 5564, 5604, 5606, 5621, 5630, 5632, 5651, 5660, 5661, 5688, 5848, 5859, 5919, 6651, 27235, 27241, 27242, 27958]
+  his 13 rows by number on my placed film file (STATED by him as the rows under 94 left-corner px of HIS still that my set does not darken):
+      5756: in the set False | behind the lips by the file False | kind skin before the lips | stored (255, 255, 255) | rest -41.8, -108.9, 38.2 mm | under my left corner px: 151 px
+      5776: in the set False | behind the lips by the file False | kind skin before the lips | stored (255, 255, 255) | rest -40.4, -107.2, 38.2 mm | under my left corner px: 139 px
+      5777: in the set False | behind the lips by the file False | kind skin before the lips | stored (255, 255, 255) | rest -39.9, -109.4, 42.0 mm | under my left corner px: 258 px
+      5792: in the set False | behind the lips by the file False | kind skin before the lips | stored (255, 255, 255) | rest -38.3, -107.4, 41.9 mm | under my left corner px: 229 px
+      5804: in the set False | behind the lips by the file False | kind skin before the lips | stored (255, 255, 255) | rest -38.2, -105.2, 42.1 mm | under my left corner px: 135 px
+      5805: in the set False | behind the lips by the file False | kind skin before the lips | stored (255, 255, 255) | rest -36.0, -108.2, 46.2 mm | under my left corner px: 141 px
+      5822: in the set False | behind the lips by the file False | kind skin before the lips | stored (255, 255, 255) | rest -34.8, -106.6, 45.7 mm | under my left corner px: 78 px
+      5823: in the set False | behind the lips by the file False | kind skin before the lips | stored (255, 255, 255) | rest -33.3, -109.3, 50.3 mm | under my left corner px: 203 px
+      5838: in the set False | behind the lips by the file False | kind skin before the lips | stored (255, 255, 255) | rest -32.2, -107.6, 49.9 mm | under my left corner px: 201 px
+      5847: in the set False | behind the lips by the file False | kind skin before the lips | stored (255, 255, 255) | rest -31.6, -106.7, 49.5 mm | under my left corner px: 69 px
+      5892: in the set False | behind the lips by the file False | kind skin before the lips | stored (255, 255, 255) | rest -43.5, -108.8, 35.2 mm | under my left corner px: 101 px
+      5893: in the set False | behind the lips by the file False | kind skin before the lips | stored (255, 255, 255) | rest -42.2, -107.4, 35.3 mm | under my left corner px: 91 px
+      5836: in the set False | behind the lips by the file False | kind skin before the lips | stored (255, 255, 255) | rest -34.4, -105.6, 45.4 mm | under my left corner px: 66 px
+  cells of the rest read that show a triangle cornered at one of the 13: 795 | px: 25 | what those cells show: {1: 777, 3: 18}
+  REST from seat1 by the sum in its own box x 600..689, y 340..399 (my first run's wider box lay outside the raster and read nothing; struck): the trial against the placed pair 42 px; the 13 added at k 0.2 beside the trial: 21 px more changed, greatest 60 levels; the px that show a triangle cornered at one of the 13 at rest: 25, at x 622..629, y 365..368; the lines by the sum (row y, first, second) the trial (366, 0.689, 8.6), with the 13 added (366, 0.689, 8.6).
+== rough | the trial's set 66 points (k 0.45) | px of my laugh still that show his left corner box: 1791 | box x 344..460 y 427..525
+  px by how many corners of the triangle most of their cells show are in the set (placed -> trial on those px):
+    0 of 3: 1152 px | luma mean 116.9 -> 116.3 | lit mean (154,108,94) -> (153,108,93) | px with R over 180: 555 -> 556 | R over G mean 1.61 -> 1.62 | px that changed 115 | greatest R 214 -> 214
+    1 of 3: 426 px | luma mean 103.1 -> 93.7 | lit mean (151,91,79) -> (139,83,71) | px with R over 180: 188 -> 116 | R over G mean 1.84 -> 1.89 | px that changed 409 | greatest R 214 -> 213
+    2 of 3: 189 px | luma mean 93.7 -> 73.6 | lit mean (145,81,68) -> (117,63,52) | px with R over 180: 7 -> 0 | R over G mean 1.88 -> 1.96 | px that changed 189 | greatest R 207 -> 173
+    3 of 3: 24 px | luma mean 153.1 -> 110.9 | lit mean (195,143,127) -> (149,102,87) | px with R over 180: 20 -> 1 | R over G mean 1.37 -> 1.48 | px that changed 24 | greatest R 220 -> 181
+  corners under those px that the set does NOT hold: 88 points | kinds: {"the line's own (not at the lower middle)": 2, "both the line's own and kept at the lower middle": 2, 'skin before the lips': 84} | the file names behind the lips: 4 of 88 | stored COLOR_0: {(255, 255, 255): 47, (10, 2, 2): 20, (115, 29, 29): 12, (223, 201, 151): 4, (144, 41, 37): 3}
+    rest places of them: x -54.3..-17.6, y -124.7..-88.7, z -79.0..58.7 mm
+    the twenty with most px (point: px, of them with R over 180 on the placed still; rest x, y, z mm; kind; behind the lips by the file; stored):
+      1746: 504 px, 445 | -37.3, -107.5, 42.7 | skin before the lips | False | (255, 255, 255)
+      1744: 457 px, 355 | -39.5, -112.0, 39.5 | skin before the lips | False | (255, 255, 255)
+      1739: 452 px, 214 | -41.6, -108.6, 35.1 | skin before the lips | False | (255, 255, 255)
+      1712: 329 px, 5 | -45.4, -107.3, 31.4 | skin before the lips | False | (255, 255, 255)
+      1748: 329 px, 293 | -30.3, -108.5, 52.4 | skin before the lips | False | (255, 255, 255)
+      68: 232 px, 0 | -48.1, -102.0, 34.0 | skin before the lips | False | (255, 255, 255)
+      1716: 182 px, 0 | -39.1, -103.3, 45.0 | skin before the lips | False | (255, 255, 255)
+      1764: 164 px, 149 | -27.6, -106.6, 52.4 | both the line's own and kept at the lower middle | True | (255, 255, 255)
+      1756: 157 px, 152 | -28.3, -107.4, 53.0 | skin before the lips | False | (255, 255, 255)
+      6788: 152 px, 57 | -44.8, -109.3, 29.7 | skin before the lips | False | (255, 255, 255)
+      1780: 131 px, 116 | -18.9, -107.3, 56.2 | both the line's own and kept at the lower middle | True | (255, 255, 255)
+      6793: 129 px, 76 | -43.3, -112.1, 33.1 | skin before the lips | False | (255, 255, 255)
+      6858: 98 px, 0 | -38.9, -108.8, 34.6 | skin before the lips | False | (255, 255, 255)
+      1711: 89 px, 0 | -38.9, -108.8, 34.6 | skin before the lips | False | (255, 255, 255)
+      1772: 79 px, 36 | -46.7, -113.0, 29.4 | skin before the lips | False | (255, 255, 255)
+      1725: 60 px, 29 | -44.8, -109.3, 29.7 | skin before the lips | False | (255, 255, 255)
+      6782: 60 px, 0 | -52.0, -104.5, 28.0 | skin before the lips | False | (255, 255, 255)
+      1773: 58 px, 21 | -43.3, -112.1, 33.1 | skin before the lips | False | (255, 255, 255)
+      1719: 57 px, 1 | -42.9, -108.4, 31.0 | skin before the lips | False | (255, 255, 255)
+      1721: 57 px, 0 | -26.9, -108.5, 46.8 | the line's own (not at the lower middle) | True | (255, 255, 255)
+  the file's points behind the lips: 144 | in the set: 66 | points behind the lips among the corners under these px and NOT in the set: [1720, 1721, 1764, 1780]
