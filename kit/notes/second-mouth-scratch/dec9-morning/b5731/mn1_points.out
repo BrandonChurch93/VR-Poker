@@ -1,0 +1,36 @@
+film: 804 points in part 1; 24 within 1.6 piece mm (2.00 mm head file) of the midline under y 3
+   463 x -1.46 (-1.83) y 0.08 line 0.18 rise 0.10 piece = 0.18 mm head file
+   472 x -1.23 (-1.54) y 0.08 line 0.35 rise 0.27 piece = 0.47 mm head file
+   451 x -1.06 (-1.32) y 0.62 line 0.48 rise 0.00 piece = 0.00 mm head file  (stands over the line: not moved)
+   439 x -0.89 (-1.12) y 2.25 line 0.60 rise 0.00 piece = 0.00 mm head file  (stands over the line: not moved)
+   462 x -0.83 (-1.04) y 0.08 line 0.64 rise 0.56 piece = 0.99 mm head file
+   473 x -0.71 (-0.89) y 0.08 line 0.73 rise 0.65 piece = 1.14 mm head file
+   460 x -0.66 (-0.82) y 0.62 line 0.77 rise 0.15 piece = 0.26 mm head file
+    42 x -0.32 (-0.40) y 2.34 line 1.01 rise 0.00 piece = 0.00 mm head file  (stands over the line: not moved)
+   450 x -0.29 (-0.37) y 0.62 line 1.03 rise 0.41 piece = 0.72 mm head file
+   448 x -0.24 (-0.29) y 2.25 line 1.08 rise 0.00 piece = 0.00 mm head file  (stands over the line: not moved)
+   461 x -0.08 (-0.10) y 0.62 line 1.19 rise 0.57 piece = 1.00 mm head file
+   438 x -0.02 (-0.02) y 2.25 line 1.24 rise 0.00 piece = 0.00 mm head file  (stands over the line: not moved)
+    41 x +0.04 (+0.05) y 2.34 line 1.29 rise 0.00 piece = 0.00 mm head file  (stands over the line: not moved)
+    54 x +0.09 (+0.12) y 0.70 line 1.25 rise 0.55 piece = 0.97 mm head file
+    43 x +0.25 (+0.31) y 2.34 line 1.14 rise 0.00 piece = 0.00 mm head file  (stands over the line: not moved)
+    53 x +0.31 (+0.39) y 0.70 line 1.09 rise 0.39 piece = 0.69 mm head file
+   449 x +0.33 (+0.42) y 2.25 line 1.08 rise 0.00 piece = 0.00 mm head file  (stands over the line: not moved)
+    55 x +0.67 (+0.84) y 0.70 line 0.83 rise 0.13 piece = 0.22 mm head file
+    66 x +0.72 (+0.91) y 0.15 line 0.79 rise 0.64 piece = 1.11 mm head file
+    65 x +0.85 (+1.06) y 0.15 line 0.70 rise 0.54 piece = 0.95 mm head file
+    40 x +0.92 (+1.15) y 2.34 line 0.65 rise 0.00 piece = 0.00 mm head file  (stands over the line: not moved)
+    52 x +1.08 (+1.35) y 0.70 line 0.53 rise 0.00 piece = 0.00 mm head file  (stands over the line: not moved)
+    67 x +1.25 (+1.56) y 0.15 line 0.41 rise 0.25 piece = 0.44 mm head file
+    64 x +1.48 (+1.86) y 0.15 line 0.23 rise 0.08 piece = 0.14 mm head file
+  14 points would rise
+rough: 154 points in part 1; 8 within 1.6 piece mm (2.00 mm head file) of the midline under y 3
+    91 x -0.66 (-0.82) y 0.08 line 0.77 rise 0.69 piece = 1.21 mm head file
+    86 x -0.18 (-0.22) y 2.25 line 1.12 rise 0.00 piece = 0.00 mm head file  (stands over the line: not moved)
+    87 x -0.13 (-0.17) y 0.08 line 1.15 rise 1.07 piece = 1.88 mm head file
+     7 x -0.03 (-0.04) y 2.34 line 1.23 rise 0.00 piece = 0.00 mm head file  (stands over the line: not moved)
+    82 x +0.06 (+0.07) y 2.25 line 1.28 rise 0.00 piece = 0.00 mm head file  (stands over the line: not moved)
+    12 x +0.15 (+0.18) y 0.15 line 1.21 rise 1.06 piece = 1.85 mm head file
+     8 x +0.19 (+0.24) y 2.34 line 1.18 rise 0.00 piece = 0.00 mm head file  (stands over the line: not moved)
+    13 x +0.67 (+0.84) y 0.15 line 0.83 rise 0.68 piece = 1.18 mm head file
+  4 points would rise
