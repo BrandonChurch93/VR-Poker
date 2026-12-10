@@ -431,3 +431,36 @@ State at 12:29 PM MT, Dec 9:
   Not mended while the queue's jobs run it.
 - Job 0986 (chain 2, the mouth's stills, film) runs since
   7:43 PM.
+
+## State at 8:39 PM MT, Dec 9 (B5572; u1 through chain 3b)
+
+- B5572 (8:06 PM): u1 is carried on scratch as met by number on
+  the three cuts; not placed, not named. It goes to a sheet before
+  it is placed: u1 against the standing pair, rows by lot on both
+  tiers close and from the seat, one row shown twice, one pair
+  with its sides changed, a copy of F3 at the left, the key to the
+  lead alone, through the clerk to two readers fresh to it; AFTER
+  my rows are read on u1 fitted and printed; a row red by u1 is
+  said by name and the sheet waits on it. The normals road stays
+  closed. The two near rows (0.0577; 1.297) stay NOT MET by name.
+- u1's rows: after 3a (9da897874) 130 red by value, 126 unread;
+  after 3b 134 red by value, 117 unread, 111 pass. Against s1 by
+  name after each part: 0 rows red by value on u1 that pass on
+  s1. Row 1 passes in the folder's reader. Chain 3's log holds
+  2 steps at exit 1 (page compose, composites: they want the
+  rough's stills; part 3c draws them and runs both again).
+- The two near rows read at rest. u1's rest readings on the page
+  (/dev/shm/x/rr.u1/p: lips3, band, mu, llc .film.rest.json)
+  differ from the standing gate's (/tmp/rr/p) in the head's sha256
+  alone; the mouth's stills at rest, jaw 1 and the widest speech
+  are the same bytes as the standing gate's (s/film.rest.png
+  09e83022, jaw1.gl 3ae6089f, widest.gl 0c1ab040, widest.ss
+  ddb03cae).
+- For the sheet: tool sheet_rows_by_an_even_lot_a_row_again_and_
+  a_pair_turned.py (a85b7138e; tried on scratch, the try removed);
+  job trial_u1_fitted_stills_for_the_sheet.sh (76214651f), queue
+  job 0992b after part 9: stills into /dev/shm/rr3/ws (u1S.*,
+  w7S.*.13), px count into /dev/shm/g/u1sheet.
+- tests/world.donnie.eyewhite (B5572 (5)) reads the placed file;
+  not run on u1. Chain 5's eye stills against the standing
+  gate's say whether a px at the eyes moves.
