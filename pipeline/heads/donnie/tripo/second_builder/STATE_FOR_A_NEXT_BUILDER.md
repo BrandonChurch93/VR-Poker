@@ -502,3 +502,13 @@ State at 12:29 PM MT, Dec 9:
   (/tmp/rr/e); the 6 at the laugh differ in one box at the mouth
   alone (26.3: 580,410 to 691,427; 13.3: 521,462 to 745,495; a
   scratch count), none at the eyes.
+
+## State at 10:00 PM MT, Dec 9 (u1's eyes' part 5 ended)
+
+- Part 5 (the eyes' stills, film): 9:23 to 9:59 PM, exit 0, no
+  step but exit 0. 22 stills in /dev/shm/x/rr.u1/e; against the
+  standing gate's (/tmp/rr/e): 12 the same bytes; the others are
+  the laugh's stills (they differ at the mouth's box alone by a
+  scratch count on the six drawn by 9:41 PM).
+- Rows after part 5 as after 9: 177 red by value, 38 unread.
+- Part 5r (the eyes' stills, rough) runs since 9:59 PM.
