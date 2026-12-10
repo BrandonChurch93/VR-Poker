@@ -1,0 +1,11 @@
+three.out, the second mouth's builder, Dec 10. Line 3 by files at rest: the loop copies that stand at one place at his two corners, found again in the head's own film files. No draw, no build; no head file changed. Its clock line is the run's own.
+MEASURED: python3 -B t2_three.py /tmp/t2d/gl <fitted film glb> <label=head's own film glb> (twice: the base's film with the head's newer ecafd11e, the tip's film with the head's older 657a61c8).
+The parting is over all the head's points at the place, not the loop's two or three alone.
+
+the clock 1:14:26 PM MT; disk 3264 MB
+fitted /tmp/s113/base.film.glb: loop copies standing within 0.1 mm of another copy at rest: [37, 38, 39, 77, 78] (rows [12455, 12456, 12457, 12495, 12496]) at [[36.79, -91.08, 16.72], [36.8, -91.08, 16.73], [36.78, -91.08, 16.73], [-35.86, -91.28, 15.58], [-35.86, -91.28, 15.57]]
+head.newer.ecafd11e: head points within 0.1 mm of the place [36.79, -91.08, 16.72]: 8 (rows [2222, 2401, 8153, 8154, 8466, 8468, 8514, 9514]); they part most in: mouthClose 21.25 mm; mouthRight 12.84 mm; mouthLeft 8.58 mm; noseSneerLeft 8.48 mm; viseme_O 7.89 mm; shapes that part them over 0.5 mm: 34 of 67
+head.newer.ecafd11e: head points within 0.1 mm of the place [-35.86, -91.28, 15.58]: 7 (rows [2158, 7689, 8150, 8152, 8486, 8504, 9199]); they part most in: mouthClose 15.02 mm; mouthRight 7.31 mm; noseSneerRight 7.22 mm; mouthLeft 6.64 mm; cheekPuff 6.47 mm; shapes that part them over 0.5 mm: 33 of 67
+fitted /tmp/t2d/pair/two.film.glb: loop copies standing within 0.1 mm of another copy at rest: [37, 38, 39, 77, 78] (rows [12455, 12456, 12457, 12495, 12496]) at [[36.79, -91.08, 16.72], [36.8, -91.08, 16.73], [36.78, -91.08, 16.73], [-35.86, -91.28, 17.58], [-35.86, -91.28, 17.57]]
+head.older.657a61c8: head points within 0.1 mm of the place [36.79, -91.08, 16.72]: 8 (rows [2222, 2401, 8153, 8154, 8466, 8468, 8514, 9514]); they part most in: mouthClose 21.25 mm; mouthRight 12.84 mm; viseme_aa 9.33 mm; mouthLeft 8.58 mm; noseSneerLeft 8.48 mm; shapes that part them over 0.5 mm: 36 of 67
+head.older.657a61c8: head points within 0.1 mm of the place [-35.86, -91.28, 17.58]: 7 (rows [2158, 7689, 8150, 8152, 8486, 8504, 9199]); they part most in: mouthClose 15.02 mm; mouthRight 7.31 mm; noseSneerRight 7.22 mm; mouthLeft 6.64 mm; viseme_aa 6.56 mm; shapes that part them over 0.5 mm: 35 of 67
