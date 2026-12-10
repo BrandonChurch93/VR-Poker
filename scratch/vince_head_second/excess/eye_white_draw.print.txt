@@ -1,0 +1,65 @@
+eye_white_draw.print.txt -- the print of the one draw of eye_white_draw.bars.txt (lead's B5928 (2)); the bars' file was pushed before the tool, the copy and the draw.
+--- the first run of eye_white_draw.sh (NO still made: the copy's page refused at its startup check; the bars' file says it) ---
+BEFORE 10:24:56 AM: mem avail 7090 MB; root free 2392M; shm free 3902M
+game tree before: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;]; lights.ts blob f4ad45012514b5089d3cd818536fe4f0fd9da054; head file blob b8de1b3f95d5de4ba7b3567688b892013957f8fc
+the copy against the game tree, src and config (diff -rq):
+Files /tmp/vh/game/src/world/lights.ts and /dev/shm/vh/gamecopy/src/world/lights.ts differ
+269c269
+< export const VINCE_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.331, 0.29, 0.32];
+---
+> export const VINCE_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.28, 0.29, 0.30];
+the copy: 365 MB; shm free 3537M
+exit 1 in 5 s
+- config: the approved picture V3 is missing (references/approved/VR Poker - R4 V3 - 2720x1530.png)
+- config: the approved picture T is missing (references/approved/VR Poker - R4 T - 2720x1530.png)
+- config: the approved picture H3 is missing (references/approved/VR Poker - R5 H3 - 2752x1536.png)
+- config: the approved picture H4 is missing (references/approved/VR Poker - R5 H4 - 2752x1536.png)
+- config: the approved picture H5 is missing (references/approved/VR Poker - R5 H5 - 2720x1530.png)
+game tree after: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;]; lights.ts blob f4ad45012514b5089d3cd818536fe4f0fd9da054; head file blob b8de1b3f95d5de4ba7b3567688b892013957f8fc; clone status []
+AFTER 10:25:08 AM: mem avail 6690 MB; root free 2392M; shm free 3537M
+--- the second run of eye_white_draw.sh (the ONE draw) ---
+BEFORE 10:26:41 AM: mem avail 7096 MB; root free 2392M; shm free 3902M
+game tree before: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;]; lights.ts blob f4ad45012514b5089d3cd818536fe4f0fd9da054; head file blob b8de1b3f95d5de4ba7b3567688b892013957f8fc
+copies of approved pictures in the copy: 14
+the copy against the game tree, src and config (diff -rq):
+Files /tmp/vh/game/src/world/lights.ts and /dev/shm/vh/gamecopy/src/world/lights.ts differ
+269c269
+< export const VINCE_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.331, 0.29, 0.32];
+---
+> export const VINCE_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.28, 0.29, 0.30];
+the copy: 439 MB; shm free 3463M
+exit 0 in 34 s
+fatal: not a git repository (or any parent up to mount point /dev)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+/tmp/vh/eyew/draw_copy/vince_rough_close_rest.png
+/tmp/vh/eyew/draw_copy/vince_rough_close_laugh.png
+/tmp/vh/eyew/draw_copy/vince_rough_close_speak_t14.png
+/tmp/vh/eyew/draw_copy/vince_rough_seat_rest.png
+/tmp/vh/eyew/draw_copy/vince_rough_seat_laugh.png
+/tmp/vh/eyew/draw_copy/vince_rough_seat_speak_t14.png
+229 ticks.jsonl
+968840 vince_rough_close_laugh.png
+983533 vince_rough_close_rest.png
+977617 vince_rough_close_speak_t14.png
+1297964 vince_rough_seat_laugh.png
+1296764 vince_rough_seat_rest.png
+1295703 vince_rough_seat_speak_t14.png
+4430 weights.jsonl
+game tree after: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;]; lights.ts blob f4ad45012514b5089d3cd818536fe4f0fd9da054; head file blob b8de1b3f95d5de4ba7b3567688b892013957f8fc; clone status []
+AFTER 10:27:18 AM: mem avail 6656 MB; root free 2386M; shm free 3463M
+--- eye_white_draw.py (25 s) ---
+== seat | the copy's still /tmp/vh/eyew/draw_copy/vince_rough_seat_rest.png | px that differ from the held placed rough's: 144 (x 606..676 y 313..322); of them holding or touching a ball cell 141; E3 outside them 3 (bar 0): NOT MET (x 652..675 y 318..322, greatest difference 3)
+   his right eye, 29 px | film: RGB [185.1 154.8 148.8] q 6.3 R-G 30.3 | placed rough: RGB [192.9 156.1 152.7] q 7.4 R-G 36.8 | THE COPY's rough: RGB [186.2 155.6 149.6] q 6.3 (unrounded 6.287 against film's 6.287) R-G 30.6 | E1 the copy's q against film's, within 0.3: MET
+      linear over film: placed rough R 1.093 G 1.016 B 1.056 (R less G 0.076) | THE COPY's rough R 1.010 G 1.009 B 1.009 (R less G 0.001) | E2 no more than 0.020: MET | the copy's rough less film, linear [0.0050 0.0031 0.0028]; less the placed rough, linear [-0.0405 -0.0023 -0.0142]
+   his left eye, 28 px | film: RGB [180.5 149.9 143.1] q 6.4 R-G 30.6 | placed rough: RGB [187.5 150.3 146.2] q 7.5 R-G 37.2 | THE COPY's rough: RGB [181.0 149.9 143.2] q 6.4 (unrounded 6.360 against film's 6.421) R-G 31.0 | E1 the copy's q against film's, within 0.3: MET
+      linear over film: placed rough R 1.084 G 1.003 B 1.044 (R less G 0.082) | THE COPY's rough R 1.002 G 0.998 B 0.999 (R less G 0.004) | E2 no more than 0.020: MET | the copy's rough less film, linear [0.0012 -0.0006 -0.0003]; less the placed rough, linear [-0.0384 -0.0016 -0.0127]
+== close | the copy's still /tmp/vh/eyew/draw_copy/vince_rough_close_rest.png | px that differ from the held placed rough's: 4128 (x 376..804 y 154..201); of them holding or touching a ball cell 4107; E3 outside them 21 (bar 0): NOT MET (x 786..804 y 157..194, greatest difference 7)
+   his right eye, 1784 px | film: RGB [181.7 152.1 146.3] q 6.2 R-G 29.7 | placed rough: RGB [189.0 152.9 149.7] q 7.4 R-G 36.1 | THE COPY's rough: RGB [182.6 152.7 146.7] q 6.3 (unrounded 6.273 against film's 6.250) R-G 29.9 | E1 the copy's q against film's, within 0.3: MET
+      linear over film: placed rough R 1.086 G 1.009 B 1.047 (R less G 0.077) | THE COPY's rough R 1.007 G 1.006 B 1.004 (R less G 0.001) | E2 no more than 0.020: MET | the copy's rough less film, linear [0.0034 0.0018 0.0011]; less the placed rough, linear [-0.0378 -0.0010 -0.0130]
+   his left eye, 1574 px | film: RGB [177.8 147.9 141.2] q 6.3 R-G 29.9 | placed rough: RGB [185.0 148.8 144.6] q 7.4 R-G 36.2 | THE COPY's rough: RGB [178.7 148.6 141.7] q 6.3 (unrounded 6.329 against film's 6.324) R-G 30.1 | E1 the copy's q against film's, within 0.3: MET
+      linear over film: placed rough R 1.086 G 1.009 B 1.047 (R less G 0.077) | THE COPY's rough R 1.007 G 1.006 B 1.004 (R less G 0.001) | E2 no more than 0.020: MET | the copy's rough less film, linear [0.0033 0.0020 0.0011]; less the placed rough, linear [-0.0361 -0.0009 -0.0122]
+NOT MET: E3 seat; E3 close
+--- after the read (clock read 10:28:05 AM MT) ---
+the copy /dev/shm/vh/gamecopy deleted (its 14 copies of pictures with it): yes
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;]; lights.ts blob f4ad45012514b5089d3cd818536fe4f0fd9da054
+free: mem avail 7099 MB; root 2386M; shm 3902M
