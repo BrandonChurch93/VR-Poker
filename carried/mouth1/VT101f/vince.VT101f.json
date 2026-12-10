@@ -1,0 +1,11 @@
+{
+  "name": "VT101f",
+  "what": "B5675 (4): one film trial on scratch, one change: the colour bytes of 5 rows of the lower teeth at the row's far end (the picture's left) set to the middle stored colour of the gums' rows seen around them",
+  "base": "VT100f /dev/shm/mi/vt100/VT100f/vince-head.film.glb",
+  "baseSha256": "0dc70cf68289ceb9c26259071622652f9e08ab5779f42bd287449b812bf6960b",
+  "rows": [23910, 23911, 23920, 23921, 23922],
+  "storedBefore": [[23, 24, 26], [27, 28, 31], [24, 25, 27], [27, 28, 31], [31, 32, 35]],
+  "colour": [41, 11, 10],
+  "bars": "BARS_f101.md",
+  "out": "/dev/shm/mi/vt101/VT101f/vince-head.film.glb"
+}
