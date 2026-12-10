@@ -1663,3 +1663,37 @@ STATED, not read: the still shape's sync, which runs after the shadow shape's.
 
 **What this changes.** Nothing in a row or a bar. The fourth throwaway of section 29 stands as the base's control
 for a double draw of the carried lighter.
+
+## 31. Section 25's count read again by the mended reader, and the lines section 30 left "not read" (12:59 PM MT)
+
+**Section 25's count.** Section 25 read "bought.3 (glass): 664 triangles cast; 624 drawn as often, 0 not drawn,
+40 drawn more often, 0 drawn less often" under the control "the casters' own flag forced true always", before the
+reader's mend. Read again at 12:59 PM MT with the mended file, on the base 702f4966 and on the local merge for the
+build (f36bedef, unpushed), the control a throwaway edit of one line in `src/shop/draw3d.ts`
+(`m.castShadow = !rests` on the base, `m.castShadow = false` on the build, each made `= true`), taken back
+by `git checkout` after each run. Free disk 6,132 MB before each.
+
+The bar, worded before the run in a scratch file and NOT pushed (a control, no row): the at-rest row fails under
+both lamps and names that line of the glass; its whole-pass line reads 7362 against 7322; no other thing at rest
+is named.
+
+MEASURED (`npx vitest run --project unit tests/shop.oneshadow.test.ts`, each run read to its end):
+
+| run | read |
+| --- | --- |
+| the base, the flag forced true | 7 failed, 15 passed of 22. The at-rest row under both lamps: "at rest: bought.3 (glass): 664 triangles cast; 624 drawn as often, 0 not drawn, 40 drawn more often, 0 drawn less often", no other thing named; "the whole pass, triangles by sides: expected 7402 to be 7322"; the pass 2 draws |
+| the build, the flag forced true | 11 failed, 11 passed of 22. The at-rest row under both lamps: the same line of the glass, no other thing named at rest; "expected 7402 to be 7322"; the pass 2 draws. Carried, rows A and B and the 0.25 m row name the lighter 140, the beer bottle 376 and the peanut bowl 804 "drawn more often" |
+
+The line of the glass is as worded, and section 25's count stands as read by the mended reader. The whole-pass
+number is NOT AS WORDED: I wrote 7362, which is section 25's count of triangles; the row counts by sides, and the
+glass's shape of 40 triangles is drawn on both sides, so the row reads 7322 and twice 40, 7402. The fault is in my
+wording of the bar, not in the row.
+
+Section 25 ended "A row that reads every thing at rest through the pass is NOT WRITTEN." That row is written since
+6adf330f, made stricter at 1fc75283, and is the row read here.
+
+**The lines section 30 (b) left "STATED, not read".** Read after section 30's commit, STATED by reading the file
+at 702f4966: a resting thing's still part is hidden while it is in the one still shape and shown again by
+`part.visible = !inIt` (`src/shop/draw3d.ts` 2497) in the still shape's sync, which the draw calls at line
+2570, after the shadow shape's sync at line 2569, where the throwaway cloned the caster. The clone was made while
+the caster was hidden and nothing shows it again.
