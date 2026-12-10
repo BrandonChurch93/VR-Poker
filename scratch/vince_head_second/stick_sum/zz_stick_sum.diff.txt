@@ -1,0 +1,29 @@
+--- tests/faces.head.vince.test.ts	2026-12-10 00:00:57.787832592 +0000
++++ tests/zz_stick_sum.test.ts	2026-12-10 00:26:22.351832592 +0000
+@@ -202,9 +202,12 @@
+   const part = glb.parts.get("toothpick")!;
+   const prim = part.primitives[0]!;
+   const at = rideOf(part.translation, rideMOf(part.extras) ?? {}, face);
++  const CH = JSON.parse(process.env.STICK ?? "{}") as { move?: number[]; cutInner?: number; cutOuter?: number; ride?: Record<string, number[]>; nopose?: boolean; tier?: Record<string, unknown> };
++  for (let k = 0; k < 3; k++) at[k]! += (CH.move?.[k] ?? 0) / 1000;
++  for (const [nm, mv] of Object.entries(CH.ride ?? {})) for (let k = 0; k < 3; k++) at[k]! += ((face[nm] ?? 0) * mv[k]!) / 1000;
+   const Q = posed(prim, face);
+   const n = Q.length / 3;
+-  if (pose) {
++  if (pose && !CH.nopose) {
+     const c = Math.cos(pose.turnZRad);
+     const s = Math.sin(pose.turnZRad);
+     for (let i = 0; i < n; i++) {
+@@ -255,7 +258,11 @@
+     [inner, outer] = [outer, inner];
+     dir = [-dir[0]!, -dir[1]!, -dir[2]!];
+   }
+-  const far = hi - lo;
++  const cutI = (CH.cutInner ?? 0) / 1000;
++  const cutO = (CH.cutOuter ?? 0) / 1000;
++  inner = [inner[0]! + cutI * dir[0]!, inner[1]! + cutI * dir[1]!, inner[2]! + cutI * dir[2]!];
++  outer = [outer[0]! - cutO * dir[0]!, outer[1]! - cutO * dir[1]!, outer[2]! - cutO * dir[2]!];
++  const far = hi - lo - cutI - cutO;
+   const along: number[][] = [];
+   for (let t = 0; t <= far; t += 0.0005) along.push([inner[0]! + t * dir[0]!, inner[1]! + t * dir[1]!, inner[2]! + t * dir[2]!]);
+   return { inner, outer, dir, length: far, radius, innerRadius, along };
