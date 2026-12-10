@@ -245,3 +245,9 @@ State at 12:29 PM MT, Dec 9:
   proof; chains still write): 961 json files in both folders, 912
   the same bytes, 35 differing in named leaves alone, 14 with
   value leaves that differ.
+- 6:15 PM, Dec 9. n1's normals row point by point is proved by
+  files (a9d4c9e90) and stands in NOT_MET (132594796); mailed to
+  the lead 6:06 PM. No word yet; no bar, no build. Chain 5 (0979)
+  still runs: 21 steps exit 0, none other, by the copy's log.
+  Then 0980 chain 6, 0981 chain 7 far eye, 0981b the base line
+  (standing pair over fs1, chains 8 and 9), 0982 chain 7 lids.
