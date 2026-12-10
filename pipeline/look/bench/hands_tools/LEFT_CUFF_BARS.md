@@ -103,3 +103,19 @@ left hand the right hand cannot take his money where the table lays it. H5 has t
 top view has it on his LEFT. That is between two approved pictures and is not mine to settle.
 
 (LC1) as written therefore stays NOT MET and no build of the hands' alone can turn it.
+
+## Film, read on a page (23:09 MT; it replaces every "film UNKNOWN" above)
+
+Film, 2720 by 1530, the take 3,200 ticks long, frames 0, 833 and 1500 (the film sheet's own places on the cuff):
+
+| frame | cuff | ring to ring, px | across, px | mm from the eye | ribs apart, px (median) | share of its px with ribs under 2 px |
+|---|---|---|---|---|---|---|
+| 0 (rest) | left | 109.5 | 206.7 | 541 | 3.11 | 0.19 |
+| 0 (rest) | right | 109.1 | 205.1 | 542 | 3.48 | 0.10 |
+| 833 | left | 36.5 | 115.3 | 826 | 1.17 | 1.00 |
+| 833 | right | 103.2 | 196.5 | 542 | 3.25 | 0.11 |
+| 1500 (the look, fan in the right) | right | 205.7 | 302.0 | 498 | 5.73 | 0.04 |
+| 1500 | left | 109.5 | 206.6 | 541 | 3.11 | 0.19 |
+
+(LC4) on film: 1.004, MET. The film page draws its cloth's whole index (22,338, no range set) in 16 draws a hand a
+frame; the rough page draws the main range alone in 1 draw.
