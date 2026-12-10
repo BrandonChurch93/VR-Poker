@@ -1,0 +1,53 @@
+start jr3 tree 8261cbba1593fbf77ee0ea5408458fae6c650dd8 stray 0 memory 7125 disk 3193 10:36:03 AM file men.joinread row [seed 3,]
+  men.joinread: passed 1, failed 0, skipped 2, of 3; file errors 0; exit 0; 163 s
+      PASSED 158 s ::  step as his sum reads it (B4834) seed 3, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw
+end stray 0 memory 7134 disk 3193 10:38:46 AM
+start jr2 tree 8261cbba1593fbf77ee0ea5408458fae6c650dd8 stray 0 memory 7136 disk 3193 10:38:50 AM file men.joinread row [seed 2,]
+  men.joinread: passed 1, failed 0, skipped 2, of 3; file errors 0; exit 0; 114 s
+      PASSED 109 s ::  step as his sum reads it (B4834) seed 2, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw
+end stray 0 memory 7115 disk 3193 10:40:44 AM
+start jr1987 tree 8261cbba1593fbf77ee0ea5408458fae6c650dd8 stray 0 memory 7127 disk 3193 10:40:46 AM file men.joinread row [seed 1987,]
+  men.joinread: passed 1, failed 0, skipped 2, of 3; file errors 0; exit 0; 192 s
+      PASSED 188 s :: ep as his sum reads it (B4834) seed 1987, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw
+end stray 0 memory 7134 disk 3193 10:43:58 AM
+start os tree 8261cbba1593fbf77ee0ea5408458fae6c650dd8 stray 0 memory 7132 disk 3193 10:44:00 AM file men.outsidesip row []
+  men.outsidesip: passed 2, failed 0, skipped 0, of 2; file errors 0; exit 0; 119 s
+      PASSED 0 s :: Donnie's built head outside a sip, whole nights of seeds 2, 1987 and 3, the list read first (B5189) a drawn step is 4 ticks
+      PASSED 116 s :: Donnie's built head outside a sip, whole nights of seeds 2, 1987 and 3, the list read first (B5189) outside a sip Donnie's head's drawn step stays under 0.24 rad
+end stray 0 memory 7132 disk 3193 10:46:00 AM
+start wr tree 8261cbba1593fbf77ee0ea5408458fae6c650dd8 stray 0 memory 7129 disk 3193 10:46:02 AM file men.wrists60 row []
+  men.wrists60: passed 6, failed 0, skipped 0, of 6; file errors 0; exit 0; 408 s
+      PASSED 0 s :: the shoulders paced after a change of action (B2092 (2), B2183) the band: a quarter of a degree a step through a going-over's most steps, a degree and a half a step after
+      PASSED 0 s :: of the shoulders paced after a change of action (B2092 (2), B2183) no pace is read from the step on which the band is twice the most the faces' reader turns the shoulders
+      PASSED 0 s :: the look's turn of the shoulders paced after a change of action (B2092 (2), B2183) the head takes what the shoulders leave: the look's whole turn is the reader's
+      PASSED 98 s :: Vince's and Donnie's wrists go no further than 60 mm in one tick of a whole night (B2092 (2)) the night of seed 2 read with the list, rough files: no tick over the bar
+      PASSED 167 s :: Vince's and Donnie's wrists go no further than 60 mm in one tick of a whole night (B2092 (2)) the night of seed 1987 read with the list, rough files: no tick over the bar
+      PASSED 139 s :: Vince's and Donnie's wrists go no further than 60 mm in one tick of a whole night (B2092 (2)) the night of seed 3 read with the list, rough files: no tick over the bar
+end stray 0 memory 7124 disk 3193 10:52:50 AM
+start hd1 tree 8261cbba1593fbf77ee0ea5408458fae6c650dd8 stray 0 memory 7151 disk 3193 10:53:08 AM file men.headdrawn row [ticks 1 to 400 of night.later]
+  men.headdrawn: passed 2, failed 0, skipped 12, of 14; file errors 0; exit 0; 9 s
+      PASSED 3 s :: p within 30 mm, the largest move in a tick no more than the drawn head's plus 5 mm, q within the turn that moves the crown 20 mm, next within 30 mm where no action starts
+      PASSED 2 s :: p within 30 mm, the largest move in a tick no more than the drawn head's plus 5 mm, q within the turn that moves the crown 20 mm, next within 30 mm where no action starts
+end stray 0 memory 7126 disk 3193 10:53:17 AM
+start hd5 tree 8261cbba1593fbf77ee0ea5408458fae6c650dd8 stray 0 memory 7124 disk 3193 10:53:17 AM file men.headdrawn row [the read is not listed|the sum.s copy of|MEASURED, no bar]
+  men.headdrawn: passed 3, failed 0, skipped 11, of 14; file errors 0; exit 0; 15 s
+      PASSED 0 s :: ot listed among his row's fields, the state's bytes are the same before and after it is read, asked twice in a tick it says the same, and its sizes are the head's table's
+      PASSED 0 s :: the read of world.men.{Vince, Donnie}.headDrawn and the tables it is summed from the sum's copy of the reach's lookTickBefore gives what the reach's gives
+      PASSED 11 s :: read of world.men.{Vince, Donnie}.headDrawn and the tables it is summed from MEASURED, no bar: what the sum leaves out (ticks 1 to 3,000 of night.first, seed 1987, rough)
+end stray 0 memory 7129 disk 3193 10:53:32 AM
+start hd2 tree 8261cbba1593fbf77ee0ea5408458fae6c650dd8 stray 0 memory 7138 disk 3193 10:53:47 AM file men.headdrawn row [whole night of seed 2 ]
+  men.headdrawn: passed 2, failed 0, skipped 12, of 14; file errors 0; exit 0; 223 s
+      PASSED 219 s :: k of the whole night of seed 2 (night.first, rough, list read), drawn smooth: p within 15 mm of the drawn head's middle, and the pose the sum lays the clip and step drawn
+      PASSED 0 s :: e 29.724 against 29.694 mm): the whole night of seed 2 (night.first, rough, list read), drawn smooth: the slice's largest move in a tick no more than the drawn head's own
+end stray 0 memory 7119 disk 3193 10:57:30 AM
+start hd1987 tree 8261cbba1593fbf77ee0ea5408458fae6c650dd8 stray 0 memory 7129 disk 3193 10:57:39 AM file men.headdrawn row [whole night of seed 1987 ]
+  men.headdrawn: passed 2, failed 0, skipped 12, of 14; file errors 0; exit 0; 386 s
+      PASSED 382 s :: f the whole night of seed 1987 (night.first, rough, list read), drawn smooth: p within 15 mm of the drawn head's middle, and the pose the sum lays the clip and step drawn
+      PASSED 0 s :: 0.812 against 50.745 mm): the whole night of seed 1987 (night.first, rough, list read), drawn smooth: the slice's largest move in a tick no more than the drawn head's own
+end stray 0 memory 7131 disk 3193 11:04:05 AM
+start hd3 tree 8261cbba1593fbf77ee0ea5408458fae6c650dd8 stray 0 memory 7127 disk 3193 11:04:05 AM file men.headdrawn row [whole night of seed 3 ]
+  men.headdrawn: passed 3, failed 0, skipped 11, of 14; file errors 0; exit 0; 321 s
+      PASSED 316 s :: k of the whole night of seed 3 (night.first, rough, list read), drawn smooth: p within 15 mm of the drawn head's middle, and the pose the sum lays the clip and step drawn
+      PASSED 0 s :: e 50.805 against 50.737 mm): the whole night of seed 3 (night.first, rough, list read), drawn smooth: the slice's largest move in a tick no more than the drawn head's own
+      PASSED 0 s ::  where the table's box's middle is (B3525 (2); it was NOT MET until the sum was given the line's nods, lifts and beats: 2.867 mm at the most on the 472 ticks, tick 27588)
+end stray 0 memory 7142 disk 3193 11:09:26 AM
