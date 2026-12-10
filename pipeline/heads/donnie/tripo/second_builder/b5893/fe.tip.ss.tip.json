@@ -1,0 +1,117 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/dark_px_in_a_fixed_box_one_draw.py",
+ "says": "one draw; not the three draws on two drawers of far_eye_dark.py; no bar",
+ "still": "/dev/shm/rr3/t7/tip.ss/tip.film.rest.png",
+ "stillSha256": "f556ae65232f06bfa36a5e59b532e60329500d189d3710ccedf41c6276bfa875",
+ "stillPx": [
+  1280,
+  720
+ ],
+ "record": {
+  "checkout": {
+   "commit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "parents": [
+    "c8063a7a5fe19f862666ad942f0b52f6fddb541a",
+    "a9bedd2b715db1334b20bc09f810c0a89e84951c"
+   ],
+   "filesThatDifferFromTheCommit": 0
+  },
+  "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "head": {
+   "file": "/tmp/w/j3/public/assets/men/donnie-head.film.glb",
+   "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+   "bytes": 7731296,
+   "howItStands": "answered to the page's own request for /assets/men/donnie-head.film.glb",
+   "timesAsked": 1
+  },
+  "drawerAsked": "swiftshader",
+  "eyeballs": {
+   "look": "as the game's look turns them at that frame",
+   "turnFromTheNodesOwnAxesDeg": {
+    "eyeball_L": {
+     "toHisLeft": -5.28,
+     "up": -23.4
+    },
+    "eyeball_R": {
+     "toHisLeft": 6.5,
+     "up": -23.4
+    }
+   },
+   "thePagesOwnTurnAtThatFrameDeg": {
+    "eyeball_L": {
+     "down": 23.4,
+     "toHisLeft": -5.28
+    },
+    "eyeball_R": {
+     "down": 23.4,
+     "toHisLeft": 6.5
+    }
+   },
+   "ballsDownHeldToDeg": null,
+   "eyeShapesThePageHadSetAtThatFrame": {
+    "eyeLookDownLeft": 0.45,
+    "eyeLookInLeft": 0.176,
+    "eyeLookDownRight": 0.45,
+    "eyeLookInRight": 0.2166
+   },
+   "eyeShapesTheStillWasDrawnWith": {
+    "eyeLookDownLeft": 0.45,
+    "eyeLookInLeft": 0.176,
+    "eyeLookDownRight": 0.45,
+    "eyeLookInRight": 0.2166
+   },
+   "pageEyeLookKept": true
+  }
+ },
+ "box": {
+  "corners": [
+   496,
+   381,
+   512,
+   396
+  ],
+  "px": 240,
+  "darkPxLumUnder40": 82,
+  "darkestLum": 0.0,
+  "meanLum": 104.47,
+  "darkPxSpan": [
+   498,
+   383,
+   508,
+   392
+  ]
+ },
+ "crop": {
+  "corners": [
+   420,
+   330,
+   620,
+   450
+  ],
+  "px": 24000,
+  "darkPxLumUnder40": 1484,
+  "darkestLum": 0.0,
+  "meanLum": 121.13,
+  "darkPxSpan": [
+   465,
+   337,
+   619,
+   393
+  ]
+ },
+ "view": "/dev/shm/rr3/t7/tip.ss.tip.view.png",
+ "viewTimes": 6
+}

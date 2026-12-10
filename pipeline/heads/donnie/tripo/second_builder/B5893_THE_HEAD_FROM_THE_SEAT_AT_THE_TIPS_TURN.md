@@ -125,6 +125,34 @@ jacket_body 678, jacket_rib 1,107, tee 1,549, gums 982, teeth_lower
 (3,416; 678, 1,107, 1,549): in this box the cloth's px follow the
 turn, not the head file.
 
+## The far eye's box at the cards look (MEASURED, job 1093)
+
+Job 1093 exit 0, 727 s. The row far_eye_dark has the fixed box
+496,381-512,396 (240 px) on the page's still of the cards look
+(preset hand.before-draw, seed 1987, frame 33, 26.3 degrees, film,
+1280x720). Drawn once a drawer by seat_pair.mjs; read by the row's
+own rule on one draw (not the row's three draws; no bar).
+
+| page and turn | film file | gl dark px | ss dark px | set inside |
+|---|---|---|---|---|
+| tip bfa3d3fa | tip's own db9ba1f1 | 82 | 82 | 0 |
+| tip bfa3d3fa | standing ecafd11e | 82 | 82 | 0 |
+| my tree 3ee7ed37 | standing ecafd11e | 91 | 92 | 0 |
+
+The row's record on my tree holds 91 (llvmpipe) and 92 (swiftshader)
+for the standing file: the same as this read there. On the tip the
+dark is 9 and 10 px fewer, by my subtraction. Px over lum 100 set
+inside the dark: 0 on all six. The named file 657a61c8 was not drawn
+on the tip: the row's first bar (file against named) is UNKNOWN
+there. This closes the UNKNOWN of item 1 as to the box's count.
+
+Seen on far_eye_crop_420_330_620_450_times_6.gl.png and .ss.png (top
+the tip's own file, middle the standing file on the tip, bottom the
+standing file on my tree): the far eye stands inside the box on all
+three; on the tip a light spot stands in the near eye's dark, and
+none on my tree's still. That spot is on both files alike on the
+tip, so it is not the head file's.
+
 ## Not done, by ruling
 
 No build, no head file changed, no row of another owner changed.

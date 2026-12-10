@@ -1,0 +1,96 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/far_eye_dark_one_draw_by_the_rows_own_rule.py",
+ "says": "one draw a name; the rule of far_eye_dark.py without held; no bar",
+ "box": [
+  496,
+  381,
+  512,
+  396
+ ],
+ "rows": {
+  "tip.gl.tip": {
+   "still": "/dev/shm/rr3/t7/tip.gl/tip.film.rest.png",
+   "stillSha256": "3d2303ed8d10fd815ae17346f9f4f14b469597a81526311bc12349801bd88e7e",
+   "headSha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+   "pageCommit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "filesThatDifferFromTheCommit": 0,
+   "drawerAsked": "gl",
+   "fovDeg": 26.3,
+   "pageEyeLookKept": true,
+   "darkPx": 82,
+   "setInsideTheDark": [],
+   "overLum100SetInsideTheDark": [],
+   "lumOver100InTheBox": 139
+  },
+  "tip.gl.standing": {
+   "still": "/dev/shm/rr3/t7/tip.gl/standing.film.rest.png",
+   "stillSha256": "0f7abb2d6c7038c76a2675599a00b654f7e6700a16a82b0c348946f0a7275ff3",
+   "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "pageCommit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "filesThatDifferFromTheCommit": 0,
+   "drawerAsked": "gl",
+   "fovDeg": 26.3,
+   "pageEyeLookKept": true,
+   "darkPx": 82,
+   "setInsideTheDark": [],
+   "overLum100SetInsideTheDark": [],
+   "lumOver100InTheBox": 139
+  },
+  "own.gl.standing": {
+   "still": "/dev/shm/rr3/t7/own.gl/standing.film.rest.png",
+   "stillSha256": "4ea97647f814d40c6929f1ada633319b35bf8c1d9be12f4a94e505df8b2babee",
+   "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "pageCommit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+   "filesThatDifferFromTheCommit": 0,
+   "drawerAsked": "gl",
+   "fovDeg": 26.3,
+   "pageEyeLookKept": true,
+   "darkPx": 91,
+   "setInsideTheDark": [],
+   "overLum100SetInsideTheDark": [],
+   "lumOver100InTheBox": 137
+  },
+  "tip.ss.tip": {
+   "still": "/dev/shm/rr3/t7/tip.ss/tip.film.rest.png",
+   "stillSha256": "f556ae65232f06bfa36a5e59b532e60329500d189d3710ccedf41c6276bfa875",
+   "headSha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+   "pageCommit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "filesThatDifferFromTheCommit": 0,
+   "drawerAsked": "swiftshader",
+   "fovDeg": 26.3,
+   "pageEyeLookKept": true,
+   "darkPx": 82,
+   "setInsideTheDark": [],
+   "overLum100SetInsideTheDark": [],
+   "lumOver100InTheBox": 139
+  },
+  "tip.ss.standing": {
+   "still": "/dev/shm/rr3/t7/tip.ss/standing.film.rest.png",
+   "stillSha256": "0cd1abaa2d2e932441d62c638e600552f4f60117d68bc65c2101d0f6554ef534",
+   "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "pageCommit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "filesThatDifferFromTheCommit": 0,
+   "drawerAsked": "swiftshader",
+   "fovDeg": 26.3,
+   "pageEyeLookKept": true,
+   "darkPx": 82,
+   "setInsideTheDark": [],
+   "overLum100SetInsideTheDark": [],
+   "lumOver100InTheBox": 139
+  },
+  "own.ss.standing": {
+   "still": "/dev/shm/rr3/t7/own.ss/standing.film.rest.png",
+   "stillSha256": "b77c7ffd5430c209457de11be8884fc923f73900734cf0741acbaac32d91be58",
+   "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "pageCommit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+   "filesThatDifferFromTheCommit": 0,
+   "drawerAsked": "swiftshader",
+   "fovDeg": 26.3,
+   "pageEyeLookKept": true,
+   "darkPx": 92,
+   "setInsideTheDark": [],
+   "overLum100SetInsideTheDark": [],
+   "lumOver100InTheBox": 138
+  }
+ }
+}

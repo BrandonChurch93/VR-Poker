@@ -992,3 +992,4 @@ State at 12:29 PM MT, Dec 9:
 - 7:48 AM Dec 10: job 1090: world.eye.knee 6 of 6 and world.donnie.sockets 3 of 3 passed on the tip bfa3d3fa; next queue number 1091.
 - 8:07 AM Dec 10: B5893 came (8:06): a read, no build: the head from the seat on the tip at the page's turn, four faces, both tiers, whole head and close, beside the own tree's turn; own unit files once on both trees; low mails to the owners of the close place's rows. Scratch t1-t3 cleared.
 - 8:41 AM Dec 10: B5893 read done: jobs 1091 (exit 0, 1603 s) and 1092 (exit 0, 196 s); six sheets and the list in b5893/ and B5893_THE_HEAD_FROM_THE_SEAT_AT_THE_TIPS_TURN.md; no build, no head file changed; the ONE build unspent; next queue number 1093.
+- 8:58 AM Dec 10: job 1093 (exit 0, 727 s): far eye's box 496,381-512,396 at the cards look: dark px 82 on the tip (gl and ss, both film files), 91 gl and 92 ss on my tree; set inside 0 on all; in the B5893 file; next queue number 1094; no build.

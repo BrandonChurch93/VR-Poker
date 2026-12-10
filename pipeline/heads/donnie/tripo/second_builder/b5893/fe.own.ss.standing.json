@@ -1,0 +1,116 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/dark_px_in_a_fixed_box_one_draw.py",
+ "says": "one draw; not the three draws on two drawers of far_eye_dark.py; no bar",
+ "still": "/dev/shm/rr3/t7/own.ss/standing.film.rest.png",
+ "stillSha256": "b77c7ffd5430c209457de11be8884fc923f73900734cf0741acbaac32d91be58",
+ "stillPx": [
+  1280,
+  720
+ ],
+ "record": {
+  "checkout": {
+   "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+   "parents": [
+    "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+   ],
+   "filesThatDifferFromTheCommit": 0
+  },
+  "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "head": {
+   "file": "/dev/shm/t/w7.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "bytes": 9909776,
+   "howItStands": "answered to the page's own request for /assets/men/donnie-head.film.glb",
+   "timesAsked": 1
+  },
+  "drawerAsked": "swiftshader",
+  "eyeballs": {
+   "look": "as the game's look turns them at that frame",
+   "turnFromTheNodesOwnAxesDeg": {
+    "eyeball_L": {
+     "toHisLeft": -5.21,
+     "up": -23.4
+    },
+    "eyeball_R": {
+     "toHisLeft": 6.57,
+     "up": -23.4
+    }
+   },
+   "thePagesOwnTurnAtThatFrameDeg": {
+    "eyeball_L": {
+     "down": 23.4,
+     "toHisLeft": -5.21
+    },
+    "eyeball_R": {
+     "down": 23.4,
+     "toHisLeft": 6.57
+    }
+   },
+   "ballsDownHeldToDeg": null,
+   "eyeShapesThePageHadSetAtThatFrame": {
+    "eyeLookDownLeft": 0.45,
+    "eyeLookInLeft": 0.1737,
+    "eyeLookDownRight": 0.45,
+    "eyeLookInRight": 0.2189
+   },
+   "eyeShapesTheStillWasDrawnWith": {
+    "eyeLookDownLeft": 0.45,
+    "eyeLookInLeft": 0.1737,
+    "eyeLookDownRight": 0.45,
+    "eyeLookInRight": 0.2189
+   },
+   "pageEyeLookKept": true
+  }
+ },
+ "box": {
+  "corners": [
+   496,
+   381,
+   512,
+   396
+  ],
+  "px": 240,
+  "darkPxLumUnder40": 92,
+  "darkestLum": 0.0,
+  "meanLum": 104.15,
+  "darkPxSpan": [
+   498,
+   383,
+   508,
+   393
+  ]
+ },
+ "crop": {
+  "corners": [
+   420,
+   330,
+   620,
+   450
+  ],
+  "px": 24000,
+  "darkPxLumUnder40": 1510,
+  "darkestLum": 0.0,
+  "meanLum": 122.35,
+  "darkPxSpan": [
+   466,
+   338,
+   619,
+   393
+  ]
+ },
+ "view": "/dev/shm/rr3/t7/own.ss.standing.view.png",
+ "viewTimes": 6
+}

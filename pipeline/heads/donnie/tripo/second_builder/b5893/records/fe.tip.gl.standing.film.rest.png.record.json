@@ -1,0 +1,374 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/seat_pair.mjs",
+ "drawerAsked": "gl",
+ "checkout": {
+  "commit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+  "parents": [
+   "c8063a7a5fe19f862666ad942f0b52f6fddb541a",
+   "a9bedd2b715db1334b20bc09f810c0a89e84951c"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "commitLabel": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+ "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+ "tier": "film",
+ "px": "the page's own format",
+ "eyePoint": "as the page draws it",
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "lookJsonSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+ "head": {
+  "file": "/dev/shm/t/w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "bytes": 9909776,
+  "howItStands": "answered to the page's own request for /assets/men/donnie-head.film.glb",
+  "timesAsked": 1
+ },
+ "face": {
+  "name": "rest",
+  "shapes": {}
+ },
+ "wall": null,
+ "eyeballsInTheRoom": {
+  "eyeball_L": {
+   "world": [
+    -0.0779862,
+    -0.0382481,
+    0.9962205,
+    0,
+    -0.7413688,
+    0.6703201,
+    -0.0323002,
+    0,
+    -0.6665512,
+    -0.7410859,
+    -0.0806316,
+    0,
+    0.7437652,
+    1.2536989,
+    0.0416624,
+    1
+   ],
+   "hangsOn": "donnie_head",
+   "hangsOnWorld": [
+    0.0057233,
+    0,
+    0.9999836,
+    0,
+    -0.4156752,
+    0.9095101,
+    0.0023791,
+    0,
+    -0.9094952,
+    -0.4156821,
+    0.0052054,
+    0,
+    0.7268197,
+    1.244337,
+    -0.0010292,
+    1
+   ],
+   "turn": [
+    0.2025721,
+    -0.0450984,
+    0.0093394,
+    0.9781838
+   ]
+  },
+  "eyeball_R": {
+   "world": [
+    0.1086135,
+    0.0470425,
+    0.9929704,
+    0,
+    -0.7401142,
+    0.6706804,
+    0.0491816,
+    0,
+    -0.6636521,
+    -0.7402534,
+    0.1076617,
+    0,
+    0.7440967,
+    1.2524502,
+    -0.0452226,
+    1
+   ],
+   "hangsOn": "donnie_head",
+   "hangsOnWorld": [
+    0.0057233,
+    0,
+    0.9999836,
+    0,
+    -0.4156752,
+    0.9095101,
+    0.0023791,
+    0,
+    -0.9094952,
+    -0.4156821,
+    0.0052054,
+    0,
+    0.7268197,
+    1.244337,
+    -0.0010292,
+    1
+   ],
+   "turn": [
+    0.2024613,
+    0.0554982,
+    -0.0114931,
+    0.9776488
+   ]
+  }
+ },
+ "pxOfTheStill": [
+  1280,
+  720
+ ],
+ "eyeballs": {
+  "look": "as the game's look turns them at that frame",
+  "turnFromTheNodesOwnAxesDeg": {
+   "eyeball_L": {
+    "toHisLeft": -5.28,
+    "up": -23.4
+   },
+   "eyeball_R": {
+    "toHisLeft": 6.5,
+    "up": -23.4
+   }
+  },
+  "thePagesOwnTurnAtThatFrameDeg": {
+   "eyeball_L": {
+    "down": 23.4,
+    "toHisLeft": -5.28
+   },
+   "eyeball_R": {
+    "down": 23.4,
+    "toHisLeft": 6.5
+   }
+  },
+  "ballsDownHeldToDeg": null,
+  "eyeShapesThePageHadSetAtThatFrame": {
+   "eyeLookDownLeft": 0.45,
+   "eyeLookInLeft": 0.176,
+   "eyeLookDownRight": 0.45,
+   "eyeLookInRight": 0.2166
+  },
+  "eyeShapesTheStillWasDrawnWith": {
+   "eyeLookDownLeft": 0.45,
+   "eyeLookInLeft": 0.176,
+   "eyeLookDownRight": 0.45,
+   "eyeLookInRight": 0.2166
+  },
+  "pageEyeLookKept": true
+ },
+ "draws": [
+  "eyeball_L",
+  "eyeball_R",
+  "hair",
+  "head",
+  "gums",
+  "teeth_lower",
+  "teeth_upper"
+ ],
+ "materialsOfTheHeadsDraws": [
+  {
+   "draw": "eyeball_L",
+   "material": "donnie_clay_eye",
+   "kind": "MeshPhysicalMaterial",
+   "side": 2,
+   "specularIntensity": 1
+  },
+  {
+   "draw": "eyeball_R",
+   "material": "donnie_clay_eye",
+   "kind": "MeshPhysicalMaterial",
+   "side": 2,
+   "specularIntensity": 1
+  },
+  {
+   "draw": "hair",
+   "material": "donnie_clay_hair",
+   "kind": "MeshStandardMaterial",
+   "side": 2,
+   "specularIntensity": null
+  },
+  {
+   "draw": "head",
+   "material": "donnie_clay_face",
+   "kind": "MeshStandardMaterial",
+   "side": 0,
+   "specularIntensity": null
+  },
+  {
+   "draw": "gums",
+   "material": "donnie_clay_mouth",
+   "kind": "MeshStandardMaterial",
+   "side": 2,
+   "specularIntensity": null
+  },
+  {
+   "draw": "teeth_lower",
+   "material": "donnie_clay_teeth",
+   "kind": "MeshStandardMaterial",
+   "side": 2,
+   "specularIntensity": null
+  },
+  {
+   "draw": "teeth_upper",
+   "material": "donnie_clay_teeth",
+   "kind": "MeshStandardMaterial",
+   "side": 2,
+   "specularIntensity": null
+  }
+ ],
+ "programsOfThePageAfterTheStill": 104,
+ "callsOfTheStill": 4049,
+ "drawsThatTookEachShape": {},
+ "shapeNamesOnTheHead": 67,
+ "askedAndNotOnTheHead": [],
+ "lights": [
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-sal",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    2.51,
+    -0.76
+   ],
+   "castsShadow": true,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-sal",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1.27,
+    0.25
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-vince",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.76,
+    2.51,
+    0
+   ],
+   "castsShadow": true,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-vince",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.25,
+    1.27,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-donnie",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.76,
+    2.51,
+    0
+   ],
+   "castsShadow": true,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-donnie",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.25,
+    1.27,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.lamp",
+   "strength": 4.1074,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.007,
+    1.61,
+    -0.008
+   ],
+   "castsShadow": true,
+   "seen": true
+  },
+  {
+   "kind": "PointLight",
+   "name": "world.light.neon",
+   "strength": 11.94,
+   "colour": "#ff3d8c",
+   "placeM": [
+    1.27,
+    1.83,
+    -2.77
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "HemisphereLight",
+   "name": "world.light.fill",
+   "strength": 1.5,
+   "colour": "#6a5a4a",
+   "placeM": [
+    0,
+    1,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "HemisphereLight",
+   "name": "world.light.lamp-bounce",
+   "strength": 1.176,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  }
+ ],
+ "pageErrors": []
+}

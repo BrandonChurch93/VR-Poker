@@ -1,0 +1,15 @@
+job 1093 start 8:44:29 AM free 2818 MB
+standing film ecafd11e; tip film db9ba1f1 8:44:30 AM
+tip.gl exit 0 (free before 2818 MB) 8:46:03 AM
+standing.film.rest.png box dark 82 of 240 darkest 0.0 | crop dark 1480 span [466, 337, 619, 393]
+tip.film.rest.png box dark 82 of 240 darkest 0.0 | crop dark 1480 span [466, 337, 619, 393]
+own.gl exit 0 (free before 2818 MB) 8:47:05 AM
+standing.film.rest.png box dark 91 of 240 darkest 0.0 | crop dark 1505 span [466, 338, 619, 393]
+PART gl done 8:47:06 AM
+tip.ss exit 0 (free before 2818 MB) 8:53:12 AM
+standing.film.rest.png box dark 82 of 240 darkest 0.0 | crop dark 1484 span [465, 337, 619, 393]
+tip.film.rest.png box dark 82 of 240 darkest 0.0 | crop dark 1484 span [465, 337, 619, 393]
+own.ss exit 0 (free before 2818 MB) 8:56:35 AM
+standing.film.rest.png box dark 92 of 240 darkest 0.0 | crop dark 1510 span [466, 338, 619, 393]
+PART ss done 8:56:35 AM
+trees: j2 0 j3 0 files differing; free 2818 MB; done 8:56:36 AM
