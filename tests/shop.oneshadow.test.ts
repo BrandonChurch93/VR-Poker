@@ -430,7 +430,11 @@ describe("one shadow-only shape for the resting bought things (B719, 2; B803)", 
       own.drawer.dispose();
     });
 
-    it(`a thing that is somewhere else than at the last draw is drawn by the lamp's shadow pass once on that draw, at its new place, and once on the next, when it is in the shape again${under}`, () => {
+    // The lead's B5962 (2): under the room's own lamp this row's carry of 3 m was wrong in its distance (a lamp owes
+    // no shadow where it gives no light), and the row is written anew below, "under the room's own lamp, a thing
+    // carried along +x from 0 to 3 m ..."; its line of 3 m stays there as a line of the unlit carries. Under the
+    // row's own lamp the row stands as it was.
+    if (lampOf === rowLamp) it(`a thing that is somewhere else than at the last draw is drawn by the lamp's shadow pass once on that draw, at its new place, and once on the next, when it is in the shape again${under}`, () => {
       const { stage, drawer, world } = built("shape");
       const own = builtOwnShapes();
       const lamp = lampOf();
@@ -548,6 +552,168 @@ describe("one shadow-only shape for the resting bought things (B719, 2; B803)", 
     expect(`the next draw: ${stays.reads}`).toBe(`the next draw: ${stays.holds}`);
     expect(stays.middleX).toBeGreaterThan(stood.middleX + (carry * 2) / 3);
     expect(shape.userData.made).toBe(3);
+    (lamp as THREE.DirectionalLight | THREE.SpotLight).shadow.dispose();
+    drawer.dispose();
+    own.drawer.dispose();
+  });
+
+  // The lead's B5962 (2), the row B under the room's own lamp written anew. The lighter is carried along +x from 0 to
+  // 3 m in steps of 0.01 m. At each carry two draws are read through the room's own lamp's shadow pass: that draw,
+  // when the thing is somewhere else than at the last draw, and the next, when it stays. The lighter's triangles are
+  // those its own shapes cast under the row's own lamp at rest (a lamp whose box holds the whole carry), stood at each
+  // carry where its own shape stands in the room of own shapes. How often the pass draws each is set against how
+  // often the pass draws it at rest.
+  // (a) lit carries: the middle of the lighter's triangles stands inside the lamp's cone (the lamp's own place, its
+  //     target, its angle and its distance, read from the lamp). The pass draws every triangle as often as at rest,
+  //     on both draws. Bar: 0 such carries with a triangle drawn fewer or more times.
+  // (b) unlit carries: the middle stands outside the cone, and the lamp owes no shadow there. One bar alone: no
+  //     triangle is drawn more often than at rest. The counts are printed. The old row's line of 3 m is one of them,
+  //     by name.
+  // (c) printed in mm: the last carry at which the middle stands inside the lamp's box, and the last inside its cone.
+  it("under the room's own lamp, a thing carried along +x from 0 to 3 m by 0.01 m: at each carry where its middle stands inside the lamp's cone the lamp's shadow pass draws its triangles as often as at rest, on that draw and on the next; at each carry outside the cone, where the lamp owes no shadow, not more often than at rest", () => {
+    const { stage, drawer, world } = built("shape");
+    const own = builtOwnShapes();
+    const lamp = roomLamp() as THREE.SpotLight;
+    expect(lamp.isSpotLight).toBe(true);
+    expect(lamp.castShadow).toBe(true);
+    const t = world.things.list.find((x) => x.data.bought) as Thing;
+    const o = own.world.things.list.find((x) => x.id === t.id) as Thing;
+    expect(o).toBeDefined();
+    const name = `${t.id} (${t.kind})`;
+    const p0 = [t.p[0], t.p[1], t.p[2]];
+    // the lighter's triangles at rest, each kept in its own shape's space
+    const mine = new Set<THREE.Object3D>(meshesOf(model(own.drawer, t.id)));
+    const cast = readShadowPass(own.stage, rowLamp()).triangles.filter((x) => mine.has(x.from));
+    expect(cast.length, `${name} casts no triangle by its own shapes under the row's own lamp`).toBeGreaterThan(0);
+    const v = new THREE.Vector3();
+    const kept = cast.map((x) => {
+      const back = new THREE.Matrix4().copy(x.from.matrixWorld).invert();
+      const at: number[] = [];
+      for (let c = 0; c < 3; c++) {
+        v.set(x.at[c * 3], x.at[c * 3 + 1], x.at[c * 3 + 2]).applyMatrix4(back);
+        at.push(v.x, v.y, v.z);
+      }
+      return { from: x.from, at };
+    });
+    /** The lighter's triangles where its own shape stands now, in the room of own shapes. */
+    const standing = (): number[][] => {
+      own.stage.scene.updateMatrixWorld(true);
+      return kept.map((x) => {
+        const at: number[] = [];
+        for (let c = 0; c < 3; c++) {
+          v.set(x.at[c * 3], x.at[c * 3 + 1], x.at[c * 3 + 2]).applyMatrix4(x.from.matrixWorld);
+          at.push(v.x, v.y, v.z);
+        }
+        return at;
+      });
+    };
+    const middle = (tris: number[][]): THREE.Vector3 => {
+      const box = new THREE.Box3();
+      for (const at of tris) for (let c = 0; c < 3; c++) box.expandByPoint(v.set(at[c * 3], at[c * 3 + 1], at[c * 3 + 2]));
+      return box.getCenter(new THREE.Vector3());
+    };
+    const times = (pass: Pass, tris: number[][]): number[] => tris.map((at) => timesDrawn(pass, at));
+    // at rest
+    const restTris = standing();
+    const m0 = middle(restTris);
+    const rest = times(readShadowPass(stage, lamp), restTris);
+    const restSum = rest.reduce((n, x) => n + x, 0);
+    expect(restSum, `at rest: ${name}, the pass draws none of its ${rest.length} triangles`).toBeGreaterThan(0);
+    // the lamp's cone and box, read from the lamp as the pass has just set it
+    const apex = new THREE.Vector3().setFromMatrixPosition(lamp.matrixWorld);
+    const axis = new THREE.Vector3().setFromMatrixPosition(lamp.target.matrixWorld).sub(apex).normalize();
+    const inCone = (p: THREE.Vector3): boolean => {
+      const to = p.clone().sub(apex);
+      const far = to.length();
+      return far > 0 && to.angleTo(axis) <= lamp.angle && (lamp.distance === 0 || far <= lamp.distance);
+    };
+    const cam = lamp.shadow.camera;
+    const frustum = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    const inBox = (p: THREE.Vector3): boolean => frustum.containsPoint(p);
+    expect(inCone(m0), `at rest the middle of ${name} stands outside the lamp's cone`).toBe(true);
+    expect(inBox(m0), `at rest the middle of ${name} stands outside the lamp's box`).toBe(true);
+    // one read of one draw, against the count at rest
+    const read = (pass: Pass, tris: number[][]): { sum: number; fewer: number; more: number; none: number; says: string } => {
+      const got = times(pass, tris);
+      let sum = 0;
+      let fewer = 0;
+      let more = 0;
+      let none = 0;
+      got.forEach((n, i) => {
+        sum += n;
+        if (n < rest[i]) fewer++;
+        if (n > rest[i]) more++;
+        if (n === 0) none++;
+      });
+      return { sum, fewer, more, none, says: `${got.length} triangles drawn ${sum} times in all against ${restSum} at rest; ${got.length - fewer - more} as often, ${fewer} fewer times (${none} not at all), ${more} more times` };
+    };
+    const STEPS = 300;
+    const litWrong: string[] = [];
+    const unlitMore: string[] = [];
+    const unlitRuns: { from: number; to: number; says: string }[] = [];
+    let lit = 0;
+    let unlit = 0;
+    let lastLit = -1;
+    let worstOff = 0;
+    let line3 = "";
+    let more3 = -1;
+    let n = 1;
+    for (let k = 0; k <= STEPS; k++) {
+      const carry = k / 100;
+      t.p = [p0[0] + carry, p0[1], p0[2]];
+      o.p = [p0[0] + carry, p0[1], p0[2]];
+      n++;
+      drawer.draw(world, frame(n), closed, 500);
+      own.drawer.draw(own.world, frame(n), closed, 500);
+      const tris = standing();
+      const m = middle(tris);
+      worstOff = Math.max(worstOff, Math.hypot(m.x - (m0.x + carry), m.y - m0.y, m.z - m0.z));
+      const that = read(readShadowPass(stage, lamp), tris);
+      n++;
+      drawer.draw(world, frame(n), closed, 500);
+      own.drawer.draw(own.world, frame(n), closed, 500);
+      const next = read(readShadowPass(stage, lamp), tris);
+      const at = `carried ${carry.toFixed(2)} m`;
+      if (inCone(m)) {
+        lit++;
+        lastLit = k;
+        if (that.fewer + that.more > 0) litWrong.push(`${at}, lit, that draw: ${that.says}`);
+        if (next.fewer + next.more > 0) litWrong.push(`${at}, lit, the next draw: ${next.says}`);
+      } else {
+        unlit++;
+        if (that.more > 0) unlitMore.push(`${at}, the lamp owes no shadow there, that draw: ${that.says}`);
+        if (next.more > 0) unlitMore.push(`${at}, the lamp owes no shadow there, the next draw: ${next.says}`);
+        const says = `that draw ${that.sum} times, the next draw ${next.sum} times, against ${restSum} at rest`;
+        const run = unlitRuns[unlitRuns.length - 1];
+        if (run && run.says === says && run.to === k - 1) run.to = k;
+        else unlitRuns.push({ from: k, to: k, says });
+        if (k === STEPS) {
+          more3 = that.more + next.more;
+          line3 = `${at} (the old row's line), outside the lamp's cone, the lamp owes no shadow there: that draw ${that.says}; the next draw ${next.says}`;
+        }
+      }
+    }
+    // (c) by the mm, the middle carried along +x from where it stands at rest
+    const lastInside = (inside: (p: THREE.Vector3) => boolean): number => {
+      let mm = 0;
+      while (mm < 3000 && inside(new THREE.Vector3(m0.x + (mm + 1) / 1000, m0.y, m0.z))) mm++;
+      return mm;
+    };
+    const lastBox = lastInside(inBox);
+    const lastCone = lastInside(inCone);
+    console.log(`lit carries, ${name}: the middle at rest (${m0.x.toFixed(4)}, ${m0.y.toFixed(4)}, ${m0.z.toFixed(4)}); the lamp at (${apex.x.toFixed(4)}, ${apex.y.toFixed(4)}, ${apex.z.toFixed(4)}), its angle ${((lamp.angle * 180) / Math.PI).toFixed(3)} deg, its distance ${lamp.distance}; ${lit} carries lit (0.00 to ${(lastLit / 100).toFixed(2)} m), ${unlit} unlit; lit carries with a triangle drawn fewer or more times: ${litWrong.length === 0 ? "none" : litWrong.length}`);
+    console.log(`unlit carries, ${name}, the lamp owes no shadow there, its ${rest.length} triangles drawn: ${unlitRuns.map((r) => `${(r.from / 100).toFixed(2)} to ${(r.to / 100).toFixed(2)} m: ${r.says}`).join("; ")}`);
+    console.log(`unlit, ${line3}`);
+    console.log(`the last carry at which the middle of ${name} stands inside the lamp's box: ${lastBox} mm; inside the lamp's cone: ${lastCone} mm`);
+    // the triangles stand the carry on from where they stood, at every carry
+    expect.soft(worstOff, "the middle of the thing's triangles against its middle at rest and the carry, the worst of all carries, in m").toBeLessThan(SAME_CORNER);
+    expect.soft(lit + unlit, "carries read").toBe(STEPS + 1);
+    expect.soft(lit, "lit carries").toBeGreaterThan(0);
+    // (a)
+    expect.soft(litWrong, "lit carries with a triangle drawn fewer or more times than at rest").toEqual([]);
+    // (b)
+    expect.soft(unlitMore, "unlit carries with a triangle drawn more often than at rest").toEqual([]);
+    expect.soft(more3, `${line3}: triangles drawn more often than at rest`).toBe(0);
     (lamp as THREE.DirectionalLight | THREE.SpotLight).shadow.dispose();
     drawer.dispose();
     own.drawer.dispose();
