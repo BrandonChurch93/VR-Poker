@@ -1,0 +1,33 @@
+HEAD e70b61c8a3bd4cbda7e5cff71a799acedd35f9ab changes: 0
+START 8:47:08 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way
+MEASURED rough, seed 2, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 622900 steps of the men's cards in fan and row, 10091 of them drawn on a way: over 60 mm by the table 2 (Sal 2, Vince 0, Donnie 0), the largest 60.5 mm at tick 31056, card.39, Sal doing "deal the draw"; with the hold's own step over 60 mm 0 (Sal 0, Vince 0, Donnie 0); the largest of all 60.5 mm at tick 31056, card.39, Sal doing "deal the draw"; by action: Sal: deal the draw 2; standing cards over 0.15 m from the hold 0; the least face angle of a card not face up 92.0 degrees at tick 50488, card.43, Vince doing "call"
+
+ ❯ |unit| tests/table.fansteps.test.ts (6 tests | 1 failed | 5 skipped) 206854ms
+     × rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way 206852ms
+     ↓ the drawer keeps nothing: cards in the middle of a way are drawn at the same places at a tick whether every tick before it was drawn or none
+     ↓ a card that has left a hand takes none of the hand's later steps, and is drawn at the same place whether every tick before was drawn or none
+     ↓ the show's turn: a man's cards turned face up where they lie in his row turn 30 degrees a tick at the most, over 6 ticks or more, each over its place with its lower edge on the felt
+     ↓ the show's turn in closed form: from face down to face up about the card's long side in equal steps, the lower edge on the felt
+     ↓ the show's turn is to the seat: from its second tick the face, not the back, of every card of Vince's and Donnie's rows is to the player's eyes; Sal's from the fourth
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way
+AssertionError: the table's steps over 60 mm: expected 2 to be less than or equal to 0
+ ❯ tests/table.fansteps.test.ts:433:53
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  15:47:09
+   Duration  210.09s (transform 2.49s, setup 0ms, import 3.02s, tests 206.85s, environment 0ms)
+
+END 8:50:39 AM status 0 disk 3982 MB
+Headset: UNKNOWN
