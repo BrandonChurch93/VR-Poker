@@ -5580,3 +5580,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - B5586 (lead, 8:16 PM): (1) row 14 stays red by name (0.63; mover by the second mouth's read: link 8bee29fb, the faces' b0fb0ddf; STATED by the lead); (2) tests/tools.media.test.ts line 814 named to the third reader (done, HIGH); UNKNOWN by name until he reads it; (3) reload film row on b581e6db on the list; next: the lay of df55e7ef, mail when the nights end whole or by 8:50 PM.
 - Said plainly: my mail to the third reader carries "8:22 PM MT" written before a clock read; the read after it was 8:21:39 PM. A slip of mine against B486; no other time in it.
 - MEASURED: PR88's men's unit step on Z114 is still running (begun 7:57:48 PM).
+
+### 8:38 PM MT, Dec 9 (clock read 8:38:17 PM): heartbeat; the men's scenes' merge refused
+- The men's scenes' builder named f2b398c5916ff5d9764697de7266f2c4c2a666c9 (scratch/men_builder-b5552-merge, the ramp and the pace line as ONE merge over b581e6db) at 8:25 PM. NOT LAID, not fetched: no three with times (B446); the key span's five terms not all done by his own word (the lead, 5:45 PM); a new red row off the list, tests/scene.sal.idle-sipcut row 1 (STATED by him). Mail (1718) to the lead (clock read 8:26:41 PM). B5600 (lead, 8:30 PM): right on all three; "Until that word comes, lay nothing of his."
+- STATED by him (8:37 PM), on f2b398c5: tsc exit 0; tests/table.dealjoin 5 of 5, 79.96 s; tests/shop.economy-stress 12 of 12, 108.72 s; tests/hands.playthrough 6 of 6, 75.97 s. The other terms and the lead's word are still open: not laid.
+- STATED by the third reader (8:37 PM): browser whole on b581e6db, 9 of 83 files ended, 9 failed rows, all on the list; tests/shop.flarewall.browser 10 of 10; tests/scene.sal.laugh-flap.browser 1 of 1 (green).
+- MEASURED: PR88's men's unit step on Z114 1713e7ab still running (begun 7:57:48 PM); the chain is alive.
