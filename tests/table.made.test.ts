@@ -8,6 +8,7 @@ import { emptyWorld, stillInputs, type Ctx, type Thing, type World } from "../sr
 import { startNight } from "../src/capture/worldtake";
 import { MADE, REST_CLEAR_M, TABLE, footprintOf, gapBetween, kindOf, madeIds, makeThing, qTurn, qUnit, system, thingById } from "../src/scenes/table";
 import { STEPS } from "../src/scenes/table/handsteps";
+import { radiusOf } from "../src/scenes/table/things";
 
 const clock = clockNumbers();
 
@@ -216,25 +217,45 @@ describe("what a use of a bought thing makes", () => {
 
   // THE STRING ON THE CRACKER'S OWN TICK (the lead's B5676 (2), Dec 9, 2026). The row above reads the string from
   // the tick after T, as it always has. This row reads it on T itself: from before the naming to after that step.
-  it("the string of firecrackers does not move on the tick a cracker is made off it (1e-6 m), nor on the 180 ticks after", () => {
+  // ITS PLACE (the lead's B5686 (4)). The row's first form (90f99770) laid the string at (-200, 100) mm as the row
+  // above does, which is inside the set table's ashtray's round (middles 95.02 mm apart against 113.5): both
+  // slept, the cracker made in the ashtray's round woke the ashtray, and the string went 16.62 mm, the row's own
+  // hand. Here the string is laid at the same x, straight away from the ashtray along z at the first whole 10 mm
+  // at which its round is REST_CLEAR_M or more from the ashtray's round (the rounds are what the push apart
+  // reads), and the row reads EVERY thing that stood before T. The gap between the string's OUTLINE and the
+  // nearest thing's is printed, no bar. MEASURED by the same row with the string laid clear by its outline as
+  // well (the first such place along z is (-200, -90) mm): no thing moves, the cracker lying 178.57 mm from the
+  // ashtray's middle; the lead has both numbers.
+  it("no thing that stood before T moves on the tick a cracker is made off a string of firecrackers whose round is clear of the ashtray's round (1e-6 m), nor on the 180 ticks after", () => {
     const n = night();
     n.step(3);
-    const string = n.lay("bought.2", "firecrackers", -0.2, 0.1);
+    const ashtray = n.world.things.list.find((t) => t.kind === "ashtray")!;
+    const x = -0.2;
+    let z = 0.1;
+    const string = n.lay("bought.2", "firecrackers", x, z);
+    /** The gap between the string's round and the ashtray's (things.ts, radiusOf: what the push apart reads). */
+    const apart = () => Math.hypot(x - ashtray.p[0], z - ashtray.p[2]) - radiusOf(ashtray) - radiusOf(string);
+    while (apart() < REST_CLEAR_M) { z = Math.round((z - 0.01) * 100) / 100; string.p[2] = z; }
     n.step(30);
-    const before = [string.p[0], string.p[1], string.p[2]];
-    const turnBefore = [...string.q];
+    const stood = n.world.things.list.filter((t) => t.where !== "away");
+    const before = new Map(stood.map((t) => [t.id, { p: [...t.p], q: [...t.q] }]));
+    const least = Math.min(...stood.filter((t) => t !== string && t.where === "table").map((t) => gapBetween(footprintOf(string), footprintOf(t))));
+    const movedSince = (from: Map<string, { p: number[]; q: number[] }>) =>
+      stood
+        .map((t) => ({ id: t.id, by: Math.hypot(t.p[0] - from.get(t.id)!.p[0], t.p[1] - from.get(t.id)!.p[1], t.p[2] - from.get(t.id)!.p[2]), turn: Math.max(...t.q.map((v, i) => Math.abs(v - from.get(t.id)!.q[i]))) }))
+        .filter((m) => m.by >= 1e-6 || m.turn >= 1e-6);
     n.world.shop.made = [{ id: "made.2", kind: "firecracker", count: 1, from: "bought.2" }];
     // Tick T.
     n.step(1);
-    const onT = Math.hypot(string.p[0] - before[0], string.p[1] - before[1], string.p[2] - before[2]);
-    const turned = Math.max(...string.q.map((v, i) => Math.abs(v - turnBefore[i])));
-    const after = [string.p[0], string.p[1], string.p[2]];
+    const onT = movedSince(before);
+    const after = new Map(stood.map((t) => [t.id, { p: [...t.p], q: [...t.q] }]));
     n.step(180);
-    const later = Math.hypot(string.p[0] - after[0], string.p[1] - after[1], string.p[2] - after[2]);
+    const later = movedSince(after);
     const cracker = thingById(n.world.things, "made.2")!;
-    console.log(`MEASURED, one cracker made off a string at rest on the felt: on tick T the string's middle moved ${(onT * 1000).toFixed(2)} mm (${((string.p[0] - before[0]) * 1000).toFixed(2)} mm along x, ${((string.p[1] - before[1]) * 1000).toFixed(2)} mm up, ${((string.p[2] - before[2]) * 1000).toFixed(2)} mm along z, to the end of the read) and its turn's numbers by ${turned.toFixed(6)} at the most; on the 180 ticks after it moved ${(later * 1000).toFixed(4)} mm; the gap between the cracker's outline and the string's, seen from above, is then ${(gapBetween(footprintOf(cracker), footprintOf(string)) * 1000).toFixed(2)} mm`);
-    expect(onT, "the string's middle on tick T, in metres").toBeLessThan(1e-6);
-    expect(later, "the string's middle on the 180 ticks after T, in metres").toBeLessThan(1e-6);
+    const say = (list: { id: string; by: number; turn: number }[]) => (list.length ? list.map((m) => `${m.id} ${(m.by * 1000).toFixed(2)} mm`).join("; ") : "none");
+    console.log(`MEASURED, one cracker made off a string laid at (${(x * 1000).toFixed(0)}, ${(z * 1000).toFixed(0)}) mm, its round ${(apart() * 1000).toFixed(2)} mm from the ashtray's and its outline ${(least * 1000).toFixed(2)} mm from the nearest thing's: ${stood.length} things stood before T; moved on tick T: ${say(onT)}; moved on the 180 ticks after: ${say(later)}; the cracker lies at (${(cracker.p[0] * 1000).toFixed(2)}, ${(cracker.p[2] * 1000).toFixed(2)}), ${(Math.hypot(cracker.p[0] - ashtray.p[0], cracker.p[2] - ashtray.p[2]) * 1000).toFixed(2)} mm from the ashtray's middle, the gap between its outline and the string's ${(gapBetween(footprintOf(cracker), footprintOf(string)) * 1000).toFixed(2)} mm`);
+    expect(onT.map((m) => m.id), "things that stood before T and moved on tick T").toEqual([]);
+    expect(later.map((m) => m.id), "things that stood before T and moved on the 180 ticks after T").toEqual([]);
   });
 
   it("a row makes nothing when it names no kind of the table's, no thing in the world, no count, or an id already made; and never more than nine", () => {
