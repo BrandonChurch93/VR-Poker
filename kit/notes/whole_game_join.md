@@ -5955,3 +5955,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - So a film still here takes 115 to 202 s, not the 445 s of my old measure: STATED end of the 14 film stills near 5:35 AM.
 - Back reader's line 5:02 AM (STATED): unit whole on bfa3d3fa still alive since 3:36:00 AM; red unchanged, 11 files, 28 rows, all on the list; none off the list.
 - Nothing laid. The tip stays 1713e7ab. Clock read: 5:06:09 AM.
+
+### 5:24 AM MT, Dec 10: heartbeat; the back reader's END of the unit whole on bfa3d3fa; film stills under way
+- Back reader's END, 5:08:39 AM (STATED by him, MEASURED on his machine): ONE run `npx vitest run --project unit` on bfa3d3fa81434d2aed95b7bc658c187efdcc04c9, 3:36:00 to 5:08:16 AM, exit 1, 5,536 s: 728 files (714 passed, 11 with red rows, 3 skipped whole); 6,329 rows; 6,213 passed; 28 failed; 56 expected failures; 32 skipped; 0 fell on time. The 28: 27 red by value, every one on the named list (faces.head.vince 11; scene.sal.idle-sipcut row 1 in four parts; pipeline.mouth.bytes 2; head.sal-b4038 2; men.pacestep Vince sip.1, sip.2; scene.sal.rough-lid-dots-and-crease 2; scene.sal.lip-rim 1; scene.donnie.mouth-inside 1; table.fansteps 1; table.loosesteps 1) plus tests/tools.media's clip row not readable there (disk). No red row off the list. Skipped there, NOT READ (32): blender.sal 14, look.clay 2, look.lip 4, look.winding 4, look.rides 1, pipeline-faces 2, scene.vince.actions 2, scene.vince.body 2, scene.vince.loading 1.
+- Beside my read in parts (728 unit files, MEASURED by me): the same 27 red by value. The four rows of tests/scene.vince.actions and tests/scene.vince.body not read on his machine stand on my read alone (B5652 (4)).
+- Third reader's line 5:06 AM (STATED): browser whole 54 of 83 files, 9 failed rows, all named before, none off the list; end about 5:25 AM.
+- MEASURED: PR102's film stills on 1713e7ab ended exit 0 (7 stills); on bfa3d3fa 5 of 7 drawn at 5:23 AM.
+- Nothing laid. The tip stays 1713e7ab. Clock reads: 5:10:55, 5:24:14 AM.
