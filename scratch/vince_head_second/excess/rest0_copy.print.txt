@@ -1,0 +1,52 @@
+rest0_copy.print.txt -- LINE 14 OF THE LIST ON THE PLACED FILM 4bcaaff2 (lead's B5916 (1)). Written 9:31:16 AM MT, Dec 10, 2026, by
+/root/vince_head_second. Tool scratch excess/rest0_copy.sh pushed at c684bd2c BEFORE its run. A unit run alone, nothing beside it;
+no draw, no make, nothing placed; no bar made, moved or reworded. The copy is deleted; the game tree is put back.
+THE GAME TREE'S STATUS DOES NOT PRINT NOTHING: before and after alike it prints its two known untracked files
+(pipeline/mouth/page_weights.mjs, pipeline/mouth/proofb29.mjs, the drawer's) and no other line; no tracked file differs.
+The placed pair's blobs in the clone are the same before and after (film 4bcaaff2..., rough b8de1b3f...), the clone's status empty.
+
+READ OF IT (MEASURED), the page's rest = every shape at 0:
+                                              film 4bcaaff2     rough b8de1b3f    F2      the bar as the test words it
+  four cells' row, rest: length outside lips  0.498             0.537             0.415   within 0.06 of F2's: NOT MET both (0.083, 0.122 over)
+     thickness                                0.066             0.069             0.064
+     slope                                    30.3 degrees      30.3 degrees      32.0
+     the mouth's width as the seat sees it    94.27 mm          89.81 mm
+  closed faces' row, rest: the middle line
+     from the upper lip's showing skin        3.48 mm           5.00 mm                   within the radius 3.00 mm: NOT MET both
+     from the lower lip's                     0.09 mm           0.01 mm                   within the radius: MET both
+     past the lips, clear of all skin         -0.86 mm          -0.54 mm                  0 or more: NOT MET both
+  Film's numbers are each the same as on the film before the lower four (ce2108cb: 0.498, 0.066, 30.3, 3.48, 0.09, -0.86);
+  rough's are the same file and the same numbers as then. So line 14 on 85a2bb58 is a number on both tiers now, NOT MET by name
+  on both; nothing is red that was not red. The copy's 10 red rows are the ten toothpick rows of the two tiers (the same count as
+  the old copy's run); the copy is no standing row and names nothing new.
+  Beside the count in a still (seat_counts.print.txt): the stick's lit body 23.5 px on film; 0.498 of the mouth "about 48 px" wide
+  (STATED by reader y1) is 23.9 px.
+
+THE WRAPPER'S OWN OUTPUT, WHOLE
+BEFORE 9:30:52 AM: game tree a47f466e2f4d11cdef65c575f29c4b79b0c02634; its status: [?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs ]
+  game tree's blobs before: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc test 6a8fed3cd4e821f85358f39bba0658ef9abe1a68
+  the placed pair's blobs before (the clone, 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7): film 4bcaaff2541e780a61e9c549424e8c0e0a355568 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc test 6a8fed3cd4e821f85358f39bba0658ef9abe1a68; clone status: []
+  mem avail 7163 MB; root free 2416M; shm free 3979M
+the copy differs from the test in 2 lines
+547c547
+<         const face = f2.face;
+---
+>         const face = process.env.REST0 && name === "rest" ? {} : f2.face;
+724c724
+<         const face = FACES[name]!;
+---
+>         const face = process.env.REST0 && name === "rest" ? {} : FACES[name]!;
+blobs laid: film 4bcaaff2541e780a61e9c549424e8c0e0a355568 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+the copy's run: exit 1 in 6 s
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  10 failed | 37 skipped (47)
+AFTER 9:30:59 AM: game tree's status: [?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs ]
+  game tree's blobs after: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc test 6a8fed3cd4e821f85358f39bba0658ef9abe1a68
+  the placed pair's blobs after: film 4bcaaff2541e780a61e9c549424e8c0e0a355568 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc; clone status: []
+  mem avail 7156 MB; root free 2416M
+== the rows' own words, rest alone
+faces: Vince's film head, rest: the seat's eye 1.7 degrees off the head's front; the mouth 94.27 mm wide as the seat sees it; the toothpick's thickness 0.066 of it (F2 0.064), its length outside the lips 0.498 (F2 0.415), its slope 30.3 degrees (F2 32.0)
+faces: Vince's film head, rest: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 3.48 mm of the upper lip's showing skin (at 9.0 mm along) and 0.09 mm of the lower lip's (at 13.0 mm); radius 3.00 mm; past the lips it stays -0.86 mm clear of all skin
+faces: Vince's rough head, rest: the seat's eye 1.8 degrees off the head's front; the mouth 89.81 mm wide as the seat sees it; the toothpick's thickness 0.069 of it (F2 0.064), its length outside the lips 0.537 (F2 0.415), its slope 30.3 degrees (F2 32.0)
+faces: Vince's rough head, rest: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 5.00 mm of the upper lip's showing skin (at 8.5 mm along) and 0.01 mm of the lower lip's (at 11.5 mm); radius 3.00 mm; past the lips it stays -0.54 mm clear of all skin
