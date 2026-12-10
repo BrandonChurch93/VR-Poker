@@ -251,9 +251,14 @@ export interface Before {
   line: string | null;
   lineSince: number;
   /**
-   * B5516 (3), on scratch: THE JOINER'S LINE TO LAY. The ticks the action was given at its start (`actionUntil`
-   * less `actionSince` as it stood when the next one began): a drawer reads the action back at the pace it was
-   * drawn at. Left out of a slice made by hand or an old take: read as before.
+   * The ticks the action was given at its start: `actionUntil` less `actionSince` as they stood when the next
+   * action began. A type alone: nothing in src/core writes it or reads it. It has one writer, the puppet's start
+   * (src/scenes/sal/puppet/system.ts), by that file's rule `spanGiven`, which leaves the key out where the
+   * ticks are not a finite number over 0; a test that writes the list a second time calls that rule and does not
+   * write it again. Its readers are the drawer's two files (src/scenes/sal/built/man.ts and plan.ts): an ended
+   * action is read back at the pace it was drawn at. Left out of a slice made by hand or of an old take: the
+   * drawer reads the entry as it did before the key was. (B5516 (3); the note reworded by B5523 (5) and
+   * B5599 (2)(d), Dec 9, 2026.)
    */
   span?: number;
 }
