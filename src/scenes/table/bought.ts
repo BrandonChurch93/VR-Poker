@@ -308,7 +308,7 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
   for (let n = 0; n < ids.length; n++) {
     const id = ids[n];
     const landing: Landing = found[n];
-    const q = landingQ(landing.yaw);
+    const q = landingQ(landing.yaw + (row.kind === "camera" ? Math.PI : 0)); // THE TABLE'S TO LAY (the lead's B5496 (1), (2)): a bought camera stands with its back to the player, a half turn about the upright at the same place; this ONE line is the hands' scratch's own until the table's builder lays it
     const step = memberStep(item, n, landing.yaw);
     const data: Thing["data"] = { bought: uid, item, orderN: n, orderOf: ids.length, stepX: step[0], stepZ: step[1] };
     if (row.kind in SERVE.fill) data.fill = SERVE.fill[row.kind];
