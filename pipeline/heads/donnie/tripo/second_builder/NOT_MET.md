@@ -1434,3 +1434,28 @@ measured:
   measured as further from the copy (rows 3 and 6);
 - held inside the pin (0.5 mm) it is 0.85 px at 26.3, under one
   px (B3311).
+
+## Trial q1 (the dip): bars before any build (1:05 AM MT, Dec 10)
+
+B5719 (3): ONE trial on scratch, film alone, named to the lead
+alone; rough stays 0ede6f9a. Made from the standing raw film
+ecafd11e by lip_lift.py --tier film --shape mouthSmileLeft --mm
+-0.37 --x-in 0 --x-out 15 --y-full -83.8 --y-none -80.5, then
+the same with --shape mouthSmileRight (u1's own two steps, the
+amount and the width changed). Bars, written before the build:
+
+- Q1: the dip by the reader of 5e295b62c on the trial's fitted
+  film at the laugh's peak from the seat, 26.3, gl and ss: at
+  least +2.0 px (the copy's +2.00; the standing film +1.00).
+- Q2: B4151 (2)'s pin as it stands, 0.5 mm at face x -30, -15,
+  0, 15, 30. FORECAST red at x 0 (0.74). Said by value.
+- Q3: the file: the two shapes' values alone differ from
+  ecafd11e; 7 draws; at most 30,000 points and 10,000,000 B.
+- Q4: at the peak from the seat the px that differ from the
+  standing fitted film lie inside the mouth's box (650,440 to
+  950,680) on gl and on ss.
+- Q5: the suite in a private copy, by every red value (reader
+  6370906ca): no value red on the trial alone, and no row that
+  reads under the standing head (B4920).
+
+A bar not met is said by its name and value; nothing is placed.

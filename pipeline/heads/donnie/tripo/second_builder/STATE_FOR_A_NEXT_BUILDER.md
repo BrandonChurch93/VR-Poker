@@ -688,3 +688,10 @@ State at 12:29 PM MT, Dec 9:
   no. (4) more tooth: nothing until an answer comes through the
   lead. Stills on scratch: /dev/shm/g/notch, /dev/shm/g/px2.
   Next queue number 1009.
+
+- 1:05 AM MT, Dec 10: B5719 (3): the copy's dip read (b3ba812b4:
+  copy +2.00 px, film +1.00 px) and mailed 1:04 AM with the ONE
+  trial as words and its forecast (red at the pin). Trial q1's
+  bars Q1 to Q5 are in NOT_MET.md before any build. I build q1
+  on scratch from 1:15 AM unless the lead says no: job file
+  /dev/shm/q/gen/1009.q1_build.sh (not queued before 1:15).
