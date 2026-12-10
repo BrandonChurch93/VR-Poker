@@ -1,0 +1,186 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/shape_normals_off_by_point_between_two_heads.py",
+ "says": "Trial n1 (B5443 (2); not placed, not named beyond the lead) against the standing film ecafd11e on the row of B2266 (5), film, the lips' band at the laugh's peak: the off of the shaded normal point by point. MEASURED by files. It judges nothing.",
+ "checkout": {
+  "commit": "c3d2c3560fed20b29fe54efefe81462bc6e3ed74",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "tier": "film",
+ "face": "laughPeak",
+ "shapes": {
+  "jawOpen": 0.5,
+  "mouthSmileLeft": 1.0,
+  "mouthSmileRight": 1.0,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1.0,
+  "mouthLowerDownRight": 1.0,
+  "mouthUpperUpLeft": 0.0,
+  "mouthUpperUpRight": 0.0,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36
+ },
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "heads": {
+  "standing": {
+   "file": "donnie-head.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+  },
+  "n1": {
+   "file": "/dev/shm/x/fold.n1/donnie-head.film.glb",
+   "sha256": "e04784551acd94fabd5dc4a3d4241173c620529e9b4fbfbcb661884d0dc87cef"
+  }
+ },
+ "points": 15756,
+ "pointsTheFaceMoves": {
+  "standing": {
+   "all": 9637,
+   "inTheBox": 799
+  },
+  "n1": {
+   "all": 9637,
+   "inTheBox": 799
+  }
+ },
+ "meanOffDeg": {
+  "standing": {
+   "all": 13.31,
+   "inTheBox": 27.62
+  },
+  "n1": {
+   "all": 13.31,
+   "inTheBox": 27.7
+  }
+ },
+ "sumOfOffDegInTheBox": {
+  "standing": 22069.84,
+  "n1": 22132.68
+ },
+ "pointsWhosePlaceUnderTheFaceDiffersBy0_001MmOrMore": 4,
+ "pointsWhoseShadedNormalDiffersBy0_01DegOrMore": 0,
+ "pointsWhoseOffDiffersBy0_05DegOrMore": {
+  "all": 7,
+  "inTheBox": 7,
+  "sumOfBLessADegInTheBox": 62.84,
+  "rows": [
+   {
+    "point": 3068,
+    "atRestMm": [
+     30.81,
+     -89.33,
+     22.95
+    ],
+    "inTheBox": true,
+    "movedMmOn_standing": 19.793,
+    "movedMmOn_n1": 19.304,
+    "offDegOn_standing": 26.33,
+    "offDegOn_n1": 43.3,
+    "bLessADeg": 16.97,
+    "turnDegOn_standing": 26.35,
+    "turnDegOn_n1": 43.31
+   },
+   {
+    "point": 2996,
+    "atRestMm": [
+     33.1,
+     -89.88,
+     20.86
+    ],
+    "inTheBox": true,
+    "movedMmOn_standing": 20.936,
+    "movedMmOn_n1": 20.654,
+    "offDegOn_standing": 24.4,
+    "offDegOn_n1": 40.35,
+    "bLessADeg": 15.94,
+    "turnDegOn_standing": 24.67,
+    "turnDegOn_n1": 40.61
+   },
+   {
+    "point": 2918,
+    "atRestMm": [
+     34.44,
+     -90.26,
+     19.5
+    ],
+    "inTheBox": true,
+    "movedMmOn_standing": 22.222,
+    "movedMmOn_n1": 22.222,
+    "offDegOn_standing": 20.82,
+    "offDegOn_n1": 33.29,
+    "bLessADeg": 12.47,
+    "turnDegOn_standing": 21.19,
+    "turnDegOn_n1": 33.69
+   },
+   {
+    "point": 2995,
+    "atRestMm": [
+     31.35,
+     -88.83,
+     23.44
+    ],
+    "inTheBox": true,
+    "movedMmOn_standing": 19.888,
+    "movedMmOn_n1": 19.888,
+    "offDegOn_standing": 28.89,
+    "offDegOn_n1": 35.19,
+    "bLessADeg": 6.3,
+    "turnDegOn_standing": 28.89,
+    "turnDegOn_n1": 35.19
+   },
+   {
+    "point": 2852,
+    "atRestMm": [
+     33.81,
+     -89.35,
+     21.21
+    ],
+    "inTheBox": true,
+    "movedMmOn_standing": 21.3,
+    "movedMmOn_n1": 21.3,
+    "offDegOn_standing": 30.49,
+    "offDegOn_n1": 36.35,
+    "bLessADeg": 5.86,
+    "turnDegOn_standing": 30.49,
+    "turnDegOn_n1": 36.35
+   },
+   {
+    "point": 3149,
+    "atRestMm": [
+     28.42,
+     -89.0,
+     24.62
+    ],
+    "inTheBox": true,
+    "movedMmOn_standing": 18.69,
+    "movedMmOn_n1": 18.69,
+    "offDegOn_standing": 30.74,
+    "offDegOn_n1": 35.71,
+    "bLessADeg": 4.97,
+    "turnDegOn_standing": 30.74,
+    "turnDegOn_n1": 35.71
+   },
+   {
+    "point": 3215,
+    "atRestMm": [
+     27.79,
+     -89.32,
+     24.11
+    ],
+    "inTheBox": true,
+    "movedMmOn_standing": 18.078,
+    "movedMmOn_n1": 18.078,
+    "offDegOn_standing": 48.43,
+    "offDegOn_n1": 48.75,
+    "bLessADeg": 0.32,
+    "turnDegOn_standing": 48.49,
+    "turnDegOn_n1": 48.8
+   }
+  ]
+ }
+}
