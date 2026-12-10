@@ -1349,3 +1349,21 @@ ONE trial would be. Words only; nothing is built.
    0.572 to 0.686 against 0.542 to 0.555), so a lower lip's
    edge takes tooth and adds lip. ONE trial: the second
    mouth's, the upper teeth's lower edge raised; no head file.
+
+## The mustache's join over the notch is in Brandon's file (12:58 AM MT, Dec 10)
+
+B5719 (1). The standing film (ecafd11e) and Brandon's file
+itself, at rest, the head's front turned to the seat's camera,
+drawn the same way by the colour picture alone (no light), gl,
+1600 x 900 (draws at 3a541493c, reader 3ba59ae08). MEASURED on
+the 21 columns round the notch (x 655 to 675):
+
+- columns with no mustache px (a slit of skin through): the
+  film 0, Brandon's file 0;
+- the notch column (x 664): the film 17 mustache px, Brandon's
+  file 18; no skin px between them in either;
+- column by column the two counts differ by at most 2 px (by my
+  count of the two lists).
+
+So the join is in his file, not made by this build. By B970 the
+shape and paint at rest are his file's: no trial of mine.

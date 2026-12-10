@@ -1,0 +1,230 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/mustache_px_on_the_notchs_columns_of_a_still.py",
+ "says": "B5719 (1): the mustache's px on the columns round the notch, the standing film head of this folder (ecafd11e), at rest, drawn by game_three_views.mjs with the colour picture alone (no light), the head's front turned to the seat's camera (view front:47.25:0, cam seat:26.3:0.827:1.26:0, 1600 x 900, gl) by his_file_beside_the_film_at_the_notch_draws.sh at 3a541493c; no bar",
+ "checkout": {
+  "commit": "3ba59ae0829742bdfaaef0ddaf2661538c4256bf",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "still": {
+  "file": "file.film.seat.rest.front.png",
+  "sha256": "605905e33004a0b7653869e8ca51e4a20c31e4fc461ab16cfff66f4015dff6e3",
+  "recordKeys": [
+   "asDrawn",
+   "camera",
+   "cameraOfThisStill",
+   "centreInTheHeadFileM",
+   "checkout",
+   "colourFirstLevelPutOn",
+   "drawer",
+   "faceHeld",
+   "format",
+   "head",
+   "lightPartPutOn",
+   "lookJsonSha256",
+   "man",
+   "normalLevelsPutOn",
+   "page",
+   "pageErrors",
+   "pagesStats",
+   "pagesTileBias",
+   "pagesTileFirstLevel",
+   "pose",
+   "roughnessMipsPutOn",
+   "shadowsPinnedOff",
+   "stood",
+   "strandTilePutOn",
+   "tier",
+   "tool",
+   "turn",
+   "view"
+  ]
+ },
+ "rule": {
+  "lum": "0.2126 R + 0.7152 G + 0.0722 B",
+  "mustacheBox": [
+   600,
+   600,
+   640,
+   615
+  ],
+  "skinBox": [
+   640,
+   640,
+   690,
+   660
+  ],
+  "mustachesMedianLum": 41.98,
+  "skinsMedianLum": 153.32,
+  "halfWay": 97.65,
+  "box": [
+   560,
+   560,
+   780,
+   630
+  ],
+  "window": [
+   655,
+   675
+  ]
+ },
+ "notchColumn": {
+  "x": 664,
+  "mustachePx": 17,
+  "firstMustacheRow": 596,
+  "lastMustacheRow": 612,
+  "skinPxBetweenThem": 0
+ },
+ "columnsOfTheWindow": 21,
+ "columnsWithNoMustachePx": 0,
+ "fewestMustachePxOnAColumn": 17,
+ "mostMustachePxOnAColumn": 31,
+ "columns": [
+  {
+   "x": 655,
+   "mustachePx": 29,
+   "firstMustacheRow": 592,
+   "lastMustacheRow": 620,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 656,
+   "mustachePx": 29,
+   "firstMustacheRow": 592,
+   "lastMustacheRow": 620,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 657,
+   "mustachePx": 28,
+   "firstMustacheRow": 593,
+   "lastMustacheRow": 620,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 658,
+   "mustachePx": 27,
+   "firstMustacheRow": 594,
+   "lastMustacheRow": 620,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 659,
+   "mustachePx": 26,
+   "firstMustacheRow": 594,
+   "lastMustacheRow": 619,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 660,
+   "mustachePx": 25,
+   "firstMustacheRow": 595,
+   "lastMustacheRow": 619,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 661,
+   "mustachePx": 24,
+   "firstMustacheRow": 595,
+   "lastMustacheRow": 618,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 662,
+   "mustachePx": 22,
+   "firstMustacheRow": 596,
+   "lastMustacheRow": 617,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 663,
+   "mustachePx": 20,
+   "firstMustacheRow": 596,
+   "lastMustacheRow": 615,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 664,
+   "mustachePx": 17,
+   "firstMustacheRow": 596,
+   "lastMustacheRow": 612,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 665,
+   "mustachePx": 18,
+   "firstMustacheRow": 596,
+   "lastMustacheRow": 613,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 666,
+   "mustachePx": 22,
+   "firstMustacheRow": 595,
+   "lastMustacheRow": 616,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 667,
+   "mustachePx": 24,
+   "firstMustacheRow": 594,
+   "lastMustacheRow": 617,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 668,
+   "mustachePx": 25,
+   "firstMustacheRow": 594,
+   "lastMustacheRow": 618,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 669,
+   "mustachePx": 26,
+   "firstMustacheRow": 594,
+   "lastMustacheRow": 619,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 670,
+   "mustachePx": 28,
+   "firstMustacheRow": 593,
+   "lastMustacheRow": 620,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 671,
+   "mustachePx": 29,
+   "firstMustacheRow": 592,
+   "lastMustacheRow": 620,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 672,
+   "mustachePx": 29,
+   "firstMustacheRow": 592,
+   "lastMustacheRow": 620,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 673,
+   "mustachePx": 29,
+   "firstMustacheRow": 592,
+   "lastMustacheRow": 620,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 674,
+   "mustachePx": 31,
+   "firstMustacheRow": 591,
+   "lastMustacheRow": 621,
+   "skinPxBetweenThem": 0
+  },
+  {
+   "x": 675,
+   "mustachePx": 31,
+   "firstMustacheRow": 591,
+   "lastMustacheRow": 621,
+   "skinPxBetweenThem": 0
+  }
+ ]
+}
