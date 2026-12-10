@@ -1,0 +1,396 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/ring_still_root_named_flat_by_bit_planes.mjs",
+ "drawerAsked": "gl",
+ "lightsTsPlacesThatHeldTheLine": 8,
+ "sceneRootNamed": true,
+ "mountInTheRoom": {
+  "placeM": [
+   0.85109,
+   1.29101,
+   0.0097
+  ],
+  "faces": [
+   -0.74068,
+   -0.0155,
+   0.67168
+  ],
+  "up": [
+   -0.01148,
+   0.99988,
+   0.01041
+  ]
+ },
+ "donnieFieldsAfterTheStill": {
+  "action": "laugh",
+  "actionSince": 1084,
+  "actionUntil": 1560,
+  "lookPoint": [
+   0,
+   1.25,
+   0.898
+  ],
+  "lookFromPoint": [
+   0,
+   1.25,
+   0.898
+  ],
+  "lookFromEyes": [
+   0,
+   1.25,
+   0.898
+  ],
+  "lookFromShoulders": [
+   0,
+   1.25,
+   0.898
+  ],
+  "lookFromStand": [
+   0,
+   1.25,
+   0.898
+  ],
+  "lookSince": 1080,
+  "lineId": null,
+  "variant": 0,
+  "before": {
+   "action": "look at his cards",
+   "since": 4292
+  },
+  "befores": 2,
+  "tick": 1260,
+  "keys": 49
+ },
+ "checkout": {
+  "commit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+  "parents": [
+   "c8063a7a5fe19f862666ad942f0b52f6fddb541a",
+   "a9bedd2b715db1334b20bc09f810c0a89e84951c"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "page": "?mode=capture&preset=hand.before-draw&seed=1987&tier=rough&w=1600&h=900",
+ "tier": "rough",
+ "head": {
+  "file": "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+  "is": "the checkout's own"
+ },
+ "lookJsonSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 13.3
+ },
+ "px": [
+  1600,
+  900
+ ],
+ "state": "tick 1260, nobody speaking, Donnie laugh since 1084 until 1560, no line, temper 0, no tells, look on [0,1.25,0.898] from [0,1.25,0.898] (the three from-points) since 1080; still of view eyes",
+ "angle": "the number 13.3 handed to the page's setCamera from the place given; seat_angle.py reads what upright angle the picture has",
+ "eyeShapes": "the page's own at that state",
+ "eyeShapesThePageHadSetAtTheStill": {
+  "eyeBlinkLeft": 0.05,
+  "eyeLookDownLeft": 0.0736,
+  "eyeLookInLeft": 0.0347,
+  "eyeBlinkRight": 0.05,
+  "eyeLookDownRight": 0.0736,
+  "eyeLookInRight": 0.1059
+ },
+ "ballsTurnAtTheStillDeg": {
+  "eyeball_L": {
+   "downInTheNodesOwnAxes": 1.91,
+   "toHisLeft": -1.04
+  },
+  "eyeball_R": {
+   "downInTheNodesOwnAxes": 1.91,
+   "toHisLeft": 3.18
+  }
+ },
+ "eyeballsMiddlesInTheRoomM": {
+  "eyeball_L": [
+   0.84062,
+   1.29176,
+   0.07695
+  ],
+  "eyeball_R": [
+   0.78244,
+   1.29029,
+   0.01242
+  ]
+ },
+ "lookHeldOnM": [
+  0,
+  1.25,
+  0.898
+ ],
+ "eyeballsInTheRoom": {
+  "eyeball_L": {
+   "world": [
+    0.6581858,
+    -0.0002817,
+    0.7528555,
+    0,
+    -0.0366006,
+    0.9988056,
+    0.0323719,
+    0,
+    -0.7519654,
+    -0.0488617,
+    0.6573893,
+    0,
+    0.8406156,
+    1.2917616,
+    0.0769542,
+    1
+   ],
+   "hangsOn": "donnie_head",
+   "hangsOnWorld": [
+    0.6717575,
+    0,
+    0.7407711,
+    0,
+    -0.0114835,
+    0.99988,
+    0.0104137,
+    0,
+    -0.7406822,
+    -0.0155022,
+    0.6716768,
+    0,
+    0.7977575,
+    1.2898935,
+    0.0580582,
+    1
+   ],
+   "turn": [
+    0.016689,
+    -0.0090858,
+    0.0001517,
+    0.9998194
+   ]
+  },
+  "eyeball_R": {
+   "world": [
+    0.7117755,
+    0.0008592,
+    0.7024065,
+    0,
+    -0.0349167,
+    0.9988063,
+    0.0341607,
+    0,
+    -0.7015387,
+    -0.0488405,
+    0.7109559,
+    0,
+    0.7824431,
+    1.2902852,
+    0.0124217,
+    1
+   ],
+   "hangsOn": "donnie_head",
+   "hangsOnWorld": [
+    0.6717575,
+    0,
+    0.7407711,
+    0,
+    -0.0114835,
+    0.99988,
+    0.0104137,
+    0,
+    -0.7406822,
+    -0.0155022,
+    0.6716768,
+    0,
+    0.7977575,
+    1.2898935,
+    0.0580582,
+    1
+   ],
+   "turn": [
+    0.0166833,
+    0.0277181,
+    -0.0004627,
+    0.9994764
+   ]
+  }
+ },
+ "lights": [
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-sal",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    2.51,
+    -0.76
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-sal",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1.27,
+    0.25
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-vince",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.76,
+    2.51,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-vince",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.25,
+    1.27,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-donnie",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.76,
+    2.51,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-donnie",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.25,
+    1.27,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.lamp",
+   "strength": 4.1074,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1.61,
+    0
+   ],
+   "castsShadow": true,
+   "seen": true
+  },
+  {
+   "kind": "PointLight",
+   "name": "world.light.neon",
+   "strength": 11.94,
+   "colour": "#ff3d8c",
+   "placeM": [
+    1.27,
+    1.83,
+    -2.77
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "HemisphereLight",
+   "name": "world.light.fill",
+   "strength": 1.5,
+   "colour": "#6a5a4a",
+   "placeM": [
+    0,
+    1,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "HemisphereLight",
+   "name": "world.light.lamp-bounce",
+   "strength": 1.176,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  }
+ ],
+ "face": {
+  "name": "laughpeak",
+  "shapes": {
+   "eyeBlinkLeft": 0.067,
+   "eyeBlinkRight": 0.067,
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 1,
+   "mouthLowerDownLeft": 1,
+   "mouthLowerDownRight": 1,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "browInnerUp": 0.36,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75
+  },
+  "shapesSetOnHowManyMeshes": {
+   "eyeBlinkLeft": 1,
+   "eyeBlinkRight": 1,
+   "jawOpen": 2,
+   "mouthSmileLeft": 2,
+   "mouthSmileRight": 2,
+   "mouthLowerDownLeft": 2,
+   "mouthLowerDownRight": 2,
+   "mouthUpperUpLeft": 1,
+   "mouthUpperUpRight": 1,
+   "browInnerUp": 1,
+   "browOuterUpLeft": 1,
+   "browOuterUpRight": 1,
+   "cheekSquintLeft": 1,
+   "cheekSquintRight": 1
+  },
+  "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+ },
+ "pageErrors": [],
+ "pngSha256": "a95582ee037ea2a537dfb182a56ddcf80a1202587b25816203fc0bdbf675eb29"
+}

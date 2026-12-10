@@ -1,0 +1,388 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/ring_still_root_named_flat_by_bit_planes.mjs",
+ "drawerAsked": "gl",
+ "lightsTsPlacesThatHeldTheLine": 8,
+ "sceneRootNamed": true,
+ "mountInTheRoom": {
+  "placeM": [
+   0.85166,
+   1.29101,
+   0.01024
+  ],
+  "faces": [
+   -0.71264,
+   -0.01553,
+   0.70135
+  ],
+  "up": [
+   -0.01107,
+   0.99988,
+   0.01089
+  ]
+ },
+ "donnieFieldsAfterTheStill": {
+  "action": "idle",
+  "actionSince": 0,
+  "actionUntil": 0,
+  "lookPoint": [
+   0,
+   1.25,
+   0.898
+  ],
+  "lookFromPoint": [
+   0,
+   1.25,
+   0.898
+  ],
+  "lookFromEyes": [
+   0,
+   1.25,
+   0.898
+  ],
+  "lookFromShoulders": [
+   0,
+   1.25,
+   0.898
+  ],
+  "lookFromStand": [
+   0,
+   1.25,
+   0.898
+  ],
+  "lookSince": 1080,
+  "lineId": null,
+  "variant": 0,
+  "before": {
+   "action": "look at his cards",
+   "since": 4292
+  },
+  "befores": 2,
+  "tick": 1260,
+  "keys": 49
+ },
+ "checkout": {
+  "commit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+  "parents": [
+   "c8063a7a5fe19f862666ad942f0b52f6fddb541a",
+   "a9bedd2b715db1334b20bc09f810c0a89e84951c"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "page": "?mode=capture&preset=hand.before-draw&seed=1987&tier=rough&w=1600&h=900",
+ "tier": "rough",
+ "head": {
+  "file": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "timesAsked": 1
+ },
+ "lookJsonSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "px": [
+  1600,
+  900
+ ],
+ "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look on [0,1.25,0.898] from [0,1.25,0.898] (the three from-points) since 1080; still of view eyes",
+ "angle": "the number 26.3 handed to the page's setCamera from the place given; seat_angle.py reads what upright angle the picture has",
+ "eyeShapes": "the page's own at that state",
+ "eyeShapesThePageHadSetAtTheStill": {
+  "eyeBlinkLeft": 0.05,
+  "eyeLookDownLeft": 0.0736,
+  "eyeLookInLeft": 0.0348,
+  "eyeBlinkRight": 0.05,
+  "eyeLookDownRight": 0.0736,
+  "eyeLookInRight": 0.1058
+ },
+ "ballsTurnAtTheStillDeg": {
+  "eyeball_L": {
+   "downInTheNodesOwnAxes": 1.91,
+   "toHisLeft": -1.05
+  },
+  "eyeball_R": {
+   "downInTheNodesOwnAxes": 1.91,
+   "toHisLeft": 3.17
+  }
+ },
+ "eyeballsMiddlesInTheRoomM": {
+  "eyeball_L": [
+   0.84395,
+   1.29176,
+   0.07787
+  ],
+  "eyeball_R": [
+   0.78319,
+   1.29028,
+   0.01577
+  ]
+ },
+ "lookHeldOnM": [
+  0,
+  1.25,
+  0.898
+ ],
+ "eyeballsInTheRoom": {
+  "eyeball_L": {
+   "world": [
+    0.6883197,
+    -0.0002834,
+    0.7254074,
+    0,
+    -0.0352766,
+    0.9988038,
+    0.0338632,
+    0,
+    -0.7245493,
+    -0.0488986,
+    0.6874863,
+    0,
+    0.8439453,
+    1.2917591,
+    0.0778731,
+    1
+   ],
+   "hangsOn": "donnie_head",
+   "hangsOnWorld": [
+    0.7014392,
+    0,
+    0.7127293,
+    0,
+    -0.0110699,
+    0.9998795,
+    0.0108945,
+    0,
+    -0.7126434,
+    -0.0155317,
+    0.7013546,
+    0,
+    0.8003515,
+    1.2898904,
+    0.0607425,
+    1
+   ],
+   "turn": [
+    0.0166927,
+    -0.009122,
+    0.0001523,
+    0.999819
+   ]
+  },
+  "eyeball_R": {
+   "world": [
+    0.7398094,
+    0.0008597,
+    0.672816,
+    0,
+    -0.0335207,
+    0.9988045,
+    0.0355822,
+    0,
+    -0.6719811,
+    -0.0488774,
+    0.7389537,
+    0,
+    0.7831867,
+    1.2902827,
+    0.0157692,
+    1
+   ],
+   "hangsOn": "donnie_head",
+   "hangsOnWorld": [
+    0.7014392,
+    0,
+    0.7127293,
+    0,
+    -0.0110699,
+    0.9998795,
+    0.0108945,
+    0,
+    -0.7126434,
+    -0.0155317,
+    0.7013546,
+    0,
+    0.8003515,
+    1.2898904,
+    0.0607425,
+    1
+   ],
+   "turn": [
+    0.016687,
+    0.0276822,
+    -0.0004622,
+    0.9994774
+   ]
+  }
+ },
+ "lights": [
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-sal",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    2.51,
+    -0.76
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-sal",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1.27,
+    0.25
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-vince",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.76,
+    2.51,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-vince",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.25,
+    1.27,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-donnie",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.76,
+    2.51,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-donnie",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.25,
+    1.27,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.lamp",
+   "strength": 4.1074,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1.61,
+    0
+   ],
+   "castsShadow": true,
+   "seen": true
+  },
+  {
+   "kind": "PointLight",
+   "name": "world.light.neon",
+   "strength": 11.94,
+   "colour": "#ff3d8c",
+   "placeM": [
+    1.27,
+    1.83,
+    -2.77
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "HemisphereLight",
+   "name": "world.light.fill",
+   "strength": 1.5,
+   "colour": "#6a5a4a",
+   "placeM": [
+    0,
+    1,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "HemisphereLight",
+   "name": "world.light.lamp-bounce",
+   "strength": 1.176,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  }
+ ],
+ "face": {
+  "name": "speechwidest",
+  "shapes": {
+   "eyeSquintLeft": 0.1686,
+   "eyeSquintRight": 0.1686,
+   "jawOpen": 0.4206,
+   "mouthSmileLeft": 0.6784,
+   "mouthSmileRight": 0.6784,
+   "browInnerUp": 0.4235,
+   "browOuterUpLeft": 0.5098,
+   "browOuterUpRight": 0.5098,
+   "cheekSquintLeft": 0.8196,
+   "cheekSquintRight": 0.8196
+  },
+  "shapesSetOnHowManyMeshes": {
+   "eyeSquintLeft": 1,
+   "eyeSquintRight": 1,
+   "jawOpen": 2,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 2,
+   "browInnerUp": 1,
+   "browOuterUpLeft": 1,
+   "browOuterUpRight": 1,
+   "cheekSquintLeft": 1,
+   "cheekSquintRight": 1
+  },
+  "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+ },
+ "pageErrors": [],
+ "pngSha256": "80b10ef180fca68f58f97b2c5497ea49b9de5ba836e1a2d9021855ed23666e5c"
+}

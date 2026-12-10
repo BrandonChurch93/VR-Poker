@@ -1,0 +1,2107 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/ring_still_root_named_flat_by_bit_planes.mjs",
+ "drawerAsked": "gl",
+ "lightsTsPlacesThatHeldTheLine": 6,
+ "sceneRootNamed": true,
+ "mountInTheRoom": {
+  "placeM": [
+   0.80326,
+   1.27953,
+   -0.00164
+  ],
+  "faces": [
+   -0.94299,
+   -0.33282,
+   0.00242
+  ],
+  "up": [
+   -0.33282,
+   0.94299,
+   0.00085
+  ]
+ },
+ "donnieFieldsAfterTheStill": {
+  "action": "idle",
+  "actionSince": 0,
+  "actionUntil": 0,
+  "lookPoint": [
+   0,
+   0.74,
+   0
+  ],
+  "lookFromPoint": [
+   0,
+   0.74,
+   0
+  ],
+  "lookFromEyes": [
+   0,
+   0.74,
+   0
+  ],
+  "lookFromShoulders": [
+   0,
+   0.74,
+   0
+  ],
+  "lookFromStand": [
+   0,
+   0.74,
+   0
+  ],
+  "lookSince": 1080,
+  "lineId": null,
+  "variant": 0,
+  "before": {
+   "action": "look at his cards",
+   "since": 4292
+  },
+  "befores": 1,
+  "tick": 1260,
+  "keys": 45
+ },
+ "flat": {
+  "png": "/dev/shm/rr3/t6/own.film.rest.whole.flat.png",
+  "colours": "16+32k a channel, k 0..7, by the part's number",
+  "bitPlanes": 7,
+  "planes": "STILL.flat.bK.png: a part is white where bit K of its number is 1, black where 0; STILL.flat.all.png: every part white",
+  "parts": [
+   {
+    "i": 1,
+    "colour": [
+     48,
+     16,
+     16
+    ],
+    "name": "left_cuff_button",
+    "kind": "SkinnedMesh",
+    "under": "left_hand_rig < hands.built.left < the game < Scene",
+    "points": 312,
+    "material": "hand_brass",
+    "renderOrder": 0
+   },
+   {
+    "i": 2,
+    "colour": [
+     80,
+     16,
+     16
+    ],
+    "name": "left_denim_cuff",
+    "kind": "SkinnedMesh",
+    "under": "left_hand_rig < hands.built.left < the game < Scene",
+    "points": 3875,
+    "material": "hand_denim",
+    "renderOrder": 0
+   },
+   {
+    "i": 3,
+    "colour": [
+     112,
+     16,
+     16
+    ],
+    "name": "left_hand_clay",
+    "kind": "SkinnedMesh",
+    "under": "left_hand_rig < hands.built.left < the game < Scene",
+    "points": 70694,
+    "material": "hand_clay",
+    "renderOrder": 0
+   },
+   {
+    "i": 4,
+    "colour": [
+     144,
+     16,
+     16
+    ],
+    "name": "left_hand_nails",
+    "kind": "SkinnedMesh",
+    "under": "left_hand_rig < hands.built.left < the game < Scene",
+    "points": 1390,
+    "material": "hand_nail",
+    "renderOrder": 0
+   },
+   {
+    "i": 5,
+    "colour": [
+     176,
+     16,
+     16
+    ],
+    "name": "left_watch_case",
+    "kind": "SkinnedMesh",
+    "under": "left_hand_rig < hands.built.left < the game < Scene",
+    "points": 260,
+    "material": "watch_case_metal",
+    "renderOrder": 0
+   },
+   {
+    "i": 6,
+    "colour": [
+     208,
+     16,
+     16
+    ],
+    "name": "left_watch_dial",
+    "kind": "SkinnedMesh",
+    "under": "left_hand_rig < hands.built.left < the game < Scene",
+    "points": 33,
+    "material": "watch_dial",
+    "renderOrder": 0
+   },
+   {
+    "i": 7,
+    "colour": [
+     240,
+     16,
+     16
+    ],
+    "name": "left_watch_strap",
+    "kind": "SkinnedMesh",
+    "under": "left_hand_rig < hands.built.left < the game < Scene",
+    "points": 185,
+    "material": "watch_leather",
+    "renderOrder": 0
+   },
+   {
+    "i": 8,
+    "colour": [
+     16,
+     48,
+     16
+    ],
+    "name": "right_cuff_button",
+    "kind": "SkinnedMesh",
+    "under": "right_hand_rig < hands.built.right < the game < Scene",
+    "points": 312,
+    "material": "hand_brass",
+    "renderOrder": 0
+   },
+   {
+    "i": 9,
+    "colour": [
+     48,
+     48,
+     16
+    ],
+    "name": "right_denim_cuff",
+    "kind": "SkinnedMesh",
+    "under": "right_hand_rig < hands.built.right < the game < Scene",
+    "points": 3875,
+    "material": "hand_denim",
+    "renderOrder": 0
+   },
+   {
+    "i": 10,
+    "colour": [
+     80,
+     48,
+     16
+    ],
+    "name": "right_hand_clay",
+    "kind": "SkinnedMesh",
+    "under": "right_hand_rig < hands.built.right < the game < Scene",
+    "points": 70858,
+    "material": "hand_clay",
+    "renderOrder": 0
+   },
+   {
+    "i": 11,
+    "colour": [
+     112,
+     48,
+     16
+    ],
+    "name": "right_hand_nails",
+    "kind": "SkinnedMesh",
+    "under": "right_hand_rig < hands.built.right < the game < Scene",
+    "points": 1390,
+    "material": "hand_nail",
+    "renderOrder": 0
+   },
+   {
+    "i": 12,
+    "colour": [
+     144,
+     48,
+     16
+    ],
+    "name": "tablechairs",
+    "kind": "Mesh",
+    "under": "Scene < table < the game < Scene",
+    "points": 1248,
+    "material": "table.table.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 13,
+    "colour": [
+     176,
+     48,
+     16
+    ],
+    "name": "tablefelt",
+    "kind": "Mesh",
+    "under": "Scene < table < the game < Scene",
+    "points": 3073,
+    "material": "table.felt.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 14,
+    "colour": [
+     208,
+     48,
+     16
+    ],
+    "name": "tablerail",
+    "kind": "Mesh",
+    "under": "Scene < table < the game < Scene",
+    "points": 3225,
+    "material": "table.rail.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 15,
+    "colour": [
+     240,
+     48,
+     16
+    ],
+    "name": "tablerailtape",
+    "kind": "Mesh",
+    "under": "Scene < table < the game < Scene",
+    "points": 612,
+    "material": "table.rail.tape.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 16,
+    "colour": [
+     16,
+     80,
+     16
+    ],
+    "name": "tableside-crate",
+    "kind": "Mesh",
+    "under": "Scene < table < the game < Scene",
+    "points": 744,
+    "material": "table.side-crate.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 17,
+    "colour": [
+     48,
+     80,
+     16
+    ],
+    "name": "tableside-table",
+    "kind": "Mesh",
+    "under": "Scene < table < the game < Scene",
+    "points": 384,
+    "material": "table.side-table.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 18,
+    "colour": [
+     80,
+     80,
+     16
+    ],
+    "name": "tabletable",
+    "kind": "Mesh",
+    "under": "Scene < table < the game < Scene",
+    "points": 3942,
+    "material": "table.table.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 19,
+    "colour": [
+     112,
+     80,
+     16
+    ],
+    "name": "tablethe-line",
+    "kind": "Mesh",
+    "under": "Scene < table < the game < Scene",
+    "points": 3360,
+    "material": "table.the-line.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 20,
+    "colour": [
+     144,
+     80,
+     16
+    ],
+    "name": "every card",
+    "kind": "Mesh",
+    "under": "table < the game < Scene",
+    "points": 96,
+    "material": "prop.cards.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 21,
+    "colour": [
+     176,
+     80,
+     16
+    ],
+    "name": "every stack",
+    "kind": "Mesh",
+    "under": "table < the game < Scene",
+    "points": 172,
+    "material": "prop.stack.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 22,
+    "colour": [
+     208,
+     80,
+     16
+    ],
+    "name": "every roll",
+    "kind": "Mesh",
+    "under": "table < the game < Scene",
+    "points": 300,
+    "material": "prop.roll.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 23,
+    "colour": [
+     240,
+     80,
+     16
+    ],
+    "name": "every glass",
+    "kind": "Mesh",
+    "under": "table < the game < Scene",
+    "points": 632,
+    "material": "prop.glass.mat",
+    "renderOrder": 2
+   },
+   {
+    "i": 24,
+    "colour": [
+     16,
+     112,
+     16
+    ],
+    "name": "every whiskey_bottle",
+    "kind": "Mesh",
+    "under": "table < the game < Scene",
+    "points": 703,
+    "material": "prop.wbottle.mat",
+    "renderOrder": 2
+   },
+   {
+    "i": 25,
+    "colour": [
+     48,
+     112,
+     16
+    ],
+    "name": "every lighter",
+    "kind": "Mesh",
+    "under": "table < the game < Scene",
+    "points": 1981,
+    "material": "prop.lighter.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 26,
+    "colour": [
+     80,
+     112,
+     16
+    ],
+    "name": "every die",
+    "kind": "Mesh",
+    "under": "table < the game < Scene",
+    "points": 87,
+    "material": "prop.dice.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 27,
+    "colour": [
+     112,
+     112,
+     16
+    ],
+    "name": "every keys",
+    "kind": "Mesh",
+    "under": "table < the game < Scene",
+    "points": 1704,
+    "material": "prop.keys.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 28,
+    "colour": [
+     144,
+     112,
+     16
+    ],
+    "name": "every cigar_box",
+    "kind": "Mesh",
+    "under": "table < the game < Scene",
+    "points": 804,
+    "material": "prop.cbox.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 29,
+    "colour": [
+     176,
+     112,
+     16
+    ],
+    "name": "every cigar_cutter",
+    "kind": "Mesh",
+    "under": "table < the game < Scene",
+    "points": 4208,
+    "material": "prop.cutter.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 30,
+    "colour": [
+     208,
+     112,
+     16
+    ],
+    "name": "every matchbook",
+    "kind": "Mesh",
+    "under": "table < the game < Scene",
+    "points": 168,
+    "material": "prop.match.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 31,
+    "colour": [
+     240,
+     112,
+     16
+    ],
+    "name": "every peanut_bowl",
+    "kind": "Mesh",
+    "under": "table < the game < Scene",
+    "points": 3049,
+    "material": "prop.pbowl.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 32,
+    "colour": [
+     16,
+     144,
+     16
+    ],
+    "name": "every bottle_opener",
+    "kind": "Mesh",
+    "under": "table < the game < Scene",
+    "points": 681,
+    "material": "prop.opener.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 33,
+    "colour": [
+     48,
+     144,
+     16
+    ],
+    "name": "every cap",
+    "kind": "Mesh",
+    "under": "table < the game < Scene",
+    "points": 926,
+    "material": "prop.caps.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 34,
+    "colour": [
+     80,
+     144,
+     16
+    ],
+    "name": "every liquid",
+    "kind": "Mesh",
+    "under": "table < the game < Scene",
+    "points": 231,
+    "material": "prop.liquid.mat",
+    "renderOrder": 1
+   },
+   {
+    "i": 35,
+    "colour": [
+     112,
+     144,
+     16
+    ],
+    "name": "tablethingashtray_1",
+    "kind": "Mesh",
+    "under": "ashtray < table < the game < Scene",
+    "points": 838,
+    "material": "prop.ashtray.mat",
+    "renderOrder": 2
+   },
+   {
+    "i": 36,
+    "colour": [
+     144,
+     144,
+     16
+    ],
+    "name": "tablethingashtray_2",
+    "kind": "Mesh",
+    "under": "ashtray < table < the game < Scene",
+    "points": 415,
+    "material": "prop.ashtray.ash.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 37,
+    "colour": [
+     176,
+     144,
+     16
+    ],
+    "name": "tablethingbeer-case_1",
+    "kind": "Mesh",
+    "under": "beer_case < table < the game < Scene",
+    "points": 264,
+    "material": "prop.bcase.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 38,
+    "colour": [
+     208,
+     144,
+     16
+    ],
+    "name": "tablethingbeer-case_2",
+    "kind": "Mesh",
+    "under": "beer_case < table < the game < Scene",
+    "points": 1224,
+    "material": "prop.bbottle.mat",
+    "renderOrder": 0
+   },
+   {
+    "i": 39,
+    "colour": [
+     240,
+     144,
+     16
+    ],
+    "name": "ranking_card",
+    "kind": "Mesh",
+    "under": "table < the game < Scene",
+    "points": 24,
+    "material": "",
+    "renderOrder": 0
+   },
+   {
+    "i": 40,
+    "colour": [
+     16,
+     176,
+     16
+    ],
+    "name": "ranking_card face",
+    "kind": "Mesh",
+    "under": "ranking_card < table < the game < Scene",
+    "points": 99,
+    "material": "",
+    "renderOrder": 0
+   },
+   {
+    "i": 41,
+    "colour": [
+     48,
+     176,
+     16
+    ],
+    "name": "sal_body",
+    "kind": "SkinnedMesh",
+    "under": "sal_skeleton < Scene < sal.built < the game < Scene",
+    "points": 2293,
+    "material": "sal_clay_skin",
+    "renderOrder": 0
+   },
+   {
+    "i": 42,
+    "colour": [
+     80,
+     176,
+     16
+    ],
+    "name": "sal_buttons",
+    "kind": "SkinnedMesh",
+    "under": "sal_skeleton < Scene < sal.built < the game < Scene",
+    "points": 779,
+    "material": "sal_button",
+    "renderOrder": 0
+   },
+   {
+    "i": 43,
+    "colour": [
+     112,
+     176,
+     16
+    ],
+    "name": "sal_jacket",
+    "kind": "SkinnedMesh",
+    "under": "sal_skeleton < Scene < sal.built < the game < Scene",
+    "points": 13114,
+    "material": "sal.built.wool",
+    "renderOrder": 0
+   },
+   {
+    "i": 44,
+    "colour": [
+     144,
+     176,
+     16
+    ],
+    "name": "sal_pocket_square",
+    "kind": "SkinnedMesh",
+    "under": "sal_skeleton < Scene < sal.built < the game < Scene",
+    "points": 407,
+    "material": "sal_cloth_square",
+    "renderOrder": 0
+   },
+   {
+    "i": 45,
+    "colour": [
+     176,
+     176,
+     16
+    ],
+    "name": "sal_ring",
+    "kind": "SkinnedMesh",
+    "under": "sal_skeleton < Scene < sal.built < the game < Scene",
+    "points": 153,
+    "material": "sal_metal_ring",
+    "renderOrder": 0
+   },
+   {
+    "i": 46,
+    "colour": [
+     208,
+     176,
+     16
+    ],
+    "name": "sal_shirt",
+    "kind": "SkinnedMesh",
+    "under": "sal_skeleton < Scene < sal.built < the game < Scene",
+    "points": 8557,
+    "material": "sal_cloth_shirt",
+    "renderOrder": 0
+   },
+   {
+    "i": 47,
+    "colour": [
+     240,
+     176,
+     16
+    ],
+    "name": "sal_shoes",
+    "kind": "SkinnedMesh",
+    "under": "sal_skeleton < Scene < sal.built < the game < Scene",
+    "points": 1072,
+    "material": "sal_leather_shoe",
+    "renderOrder": 0
+   },
+   {
+    "i": 48,
+    "colour": [
+     16,
+     208,
+     16
+    ],
+    "name": "sal_tie",
+    "kind": "SkinnedMesh",
+    "under": "sal_skeleton < Scene < sal.built < the game < Scene",
+    "points": 1788,
+    "material": "sal_cloth_tie",
+    "renderOrder": 0
+   },
+   {
+    "i": 49,
+    "colour": [
+     48,
+     208,
+     16
+    ],
+    "name": "sal_trousers",
+    "kind": "SkinnedMesh",
+    "under": "sal_skeleton < Scene < sal.built < the game < Scene",
+    "points": 2620,
+    "material": "sal.built.wool",
+    "renderOrder": 0
+   },
+   {
+    "i": 50,
+    "colour": [
+     80,
+     208,
+     16
+    ],
+    "name": "sal_waistcoat",
+    "kind": "SkinnedMesh",
+    "under": "sal_skeleton < Scene < sal.built < the game < Scene",
+    "points": 2288,
+    "material": "sal_cloth_waistcoat",
+    "renderOrder": 0
+   },
+   {
+    "i": 51,
+    "colour": [
+     112,
+     208,
+     16
+    ],
+    "name": "head",
+    "kind": "Mesh",
+    "under": "Scene < sal_head_mount < head < neck < chest < spine_2 < spine_1 < hips",
+    "points": 37534,
+    "material": "clay_head",
+    "renderOrder": 0
+   },
+   {
+    "i": 52,
+    "colour": [
+     144,
+     208,
+     16
+    ],
+    "name": "cigar_1",
+    "kind": "Mesh",
+    "under": "cigar < head < Scene < sal_head_mount < head < neck < chest < spine_2",
+    "points": 288,
+    "material": "clay_cigar.001",
+    "renderOrder": 0
+   },
+   {
+    "i": 53,
+    "colour": [
+     176,
+     208,
+     16
+    ],
+    "name": "cigar_2",
+    "kind": "Mesh",
+    "under": "cigar < head < Scene < sal_head_mount < head < neck < chest < spine_2",
+    "points": 192,
+    "material": "clay_band.001",
+    "renderOrder": 0
+   },
+   {
+    "i": 54,
+    "colour": [
+     208,
+     208,
+     16
+    ],
+    "name": "cigar_3",
+    "kind": "Mesh",
+    "under": "cigar < head < Scene < sal_head_mount < head < neck < chest < spine_2",
+    "points": 129,
+    "material": "clay_ember.001",
+    "renderOrder": 0
+   },
+   {
+    "i": 55,
+    "colour": [
+     240,
+     208,
+     16
+    ],
+    "name": "cigar_4",
+    "kind": "Mesh",
+    "under": "cigar < head < Scene < sal_head_mount < head < neck < chest < spine_2",
+    "points": 132,
+    "material": "clay_ash.001",
+    "renderOrder": 0
+   },
+   {
+    "i": 56,
+    "colour": [
+     16,
+     240,
+     16
+    ],
+    "name": "eyeball_L",
+    "kind": "Mesh",
+    "under": "head < Scene < sal_head_mount < head < neck < chest < spine_2 < spine_1",
+    "points": 456,
+    "material": "clay_eye.001",
+    "renderOrder": 0
+   },
+   {
+    "i": 57,
+    "colour": [
+     48,
+     240,
+     16
+    ],
+    "name": "eyeball_R",
+    "kind": "Mesh",
+    "under": "head < Scene < sal_head_mount < head < neck < chest < spine_2 < spine_1",
+    "points": 456,
+    "material": "clay_eye.001",
+    "renderOrder": 0
+   },
+   {
+    "i": 58,
+    "colour": [
+     80,
+     240,
+     16
+    ],
+    "name": "vince_belt",
+    "kind": "SkinnedMesh",
+    "under": "Armature < Scene < vince.built < the game < Scene",
+    "points": 326,
+    "material": "vince_leather_belt",
+    "renderOrder": 0
+   },
+   {
+    "i": 59,
+    "colour": [
+     112,
+     240,
+     16
+    ],
+    "name": "vince_body",
+    "kind": "SkinnedMesh",
+    "under": "Armature < Scene < vince.built < the game < Scene",
+    "points": 2992,
+    "material": "vince.built.clay",
+    "renderOrder": 0
+   },
+   {
+    "i": 60,
+    "colour": [
+     144,
+     240,
+     16
+    ],
+    "name": "vince_buckle",
+    "kind": "SkinnedMesh",
+    "under": "Armature < Scene < vince.built < the game < Scene",
+    "points": 140,
+    "material": "vince_metal_buckle",
+    "renderOrder": 0
+   },
+   {
+    "i": 61,
+    "colour": [
+     176,
+     240,
+     16
+    ],
+    "name": "vince_buttons",
+    "kind": "SkinnedMesh",
+    "under": "Armature < Scene < vince.built < the game < Scene",
+    "points": 536,
+    "material": "vince_button",
+    "renderOrder": 0
+   },
+   {
+    "i": 62,
+    "colour": [
+     208,
+     240,
+     16
+    ],
+    "name": "vince_jacket",
+    "kind": "SkinnedMesh",
+    "under": "Armature < Scene < vince.built < the game < Scene",
+    "points": 7262,
+    "material": "vince.built.leather",
+    "renderOrder": 0
+   },
+   {
+    "i": 63,
+    "colour": [
+     240,
+     240,
+     16
+    ],
+    "name": "vince_shoes",
+    "kind": "SkinnedMesh",
+    "under": "Armature < Scene < vince.built < the game < Scene",
+    "points": 1146,
+    "material": "vince_leather_shoe",
+    "renderOrder": 0
+   },
+   {
+    "i": 64,
+    "colour": [
+     16,
+     16,
+     48
+    ],
+    "name": "vince_trousers",
+    "kind": "SkinnedMesh",
+    "under": "Armature < Scene < vince.built < the game < Scene",
+    "points": 1548,
+    "material": "vince_cloth_trousers",
+    "renderOrder": 0
+   },
+   {
+    "i": 65,
+    "colour": [
+     48,
+     16,
+     48
+    ],
+    "name": "vince_turtleneck",
+    "kind": "SkinnedMesh",
+    "under": "Armature < Scene < vince.built < the game < Scene",
+    "points": 3314,
+    "material": "vince.built.knit",
+    "renderOrder": 0
+   },
+   {
+    "i": 66,
+    "colour": [
+     80,
+     16,
+     48
+    ],
+    "name": "head",
+    "kind": "Mesh",
+    "under": "vince_head < Group < vince_head_mount < head < neck < chest < spine_2 < spine_1",
+    "points": 28273,
+    "material": "clay_head",
+    "renderOrder": 0
+   },
+   {
+    "i": 67,
+    "colour": [
+     112,
+     16,
+     48
+    ],
+    "name": "eyeball_L",
+    "kind": "Mesh",
+    "under": "head < vince_head < Group < vince_head_mount < head < neck < chest < spine_2",
+    "points": 417,
+    "material": "clay_eye",
+    "renderOrder": 0
+   },
+   {
+    "i": 68,
+    "colour": [
+     144,
+     16,
+     48
+    ],
+    "name": "eyeball_R",
+    "kind": "Mesh",
+    "under": "head < vince_head < Group < vince_head_mount < head < neck < chest < spine_2",
+    "points": 417,
+    "material": "clay_eye",
+    "renderOrder": 0
+   },
+   {
+    "i": 69,
+    "colour": [
+     176,
+     16,
+     48
+    ],
+    "name": "toothpick",
+    "kind": "Mesh",
+    "under": "head < vince_head < Group < vince_head_mount < head < neck < chest < spine_2",
+    "points": 60,
+    "material": "clay_toothpick",
+    "renderOrder": 0
+   },
+   {
+    "i": 70,
+    "colour": [
+     208,
+     16,
+     48
+    ],
+    "name": "donnie_chain",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "points": 680,
+    "material": "donnie_metal_chain",
+    "renderOrder": 0
+   },
+   {
+    "i": 71,
+    "colour": [
+     240,
+     16,
+     48
+    ],
+    "name": "donnie_jacket_body",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "points": 4972,
+    "material": "donnie_cloth_satin_black",
+    "renderOrder": 0
+   },
+   {
+    "i": 72,
+    "colour": [
+     16,
+     48,
+     48
+    ],
+    "name": "donnie_jacket_rib",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "points": 3238,
+    "material": "donnie_cloth_rib_black",
+    "renderOrder": 0
+   },
+   {
+    "i": 73,
+    "colour": [
+     48,
+     48,
+     48
+    ],
+    "name": "donnie_jeans",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "points": 2970,
+    "material": "donnie.built.denim",
+    "renderOrder": 0
+   },
+   {
+    "i": 74,
+    "colour": [
+     80,
+     48,
+     48
+    ],
+    "name": "donnie_jeans_stitch",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "points": 440,
+    "material": "donnie_thread_denim",
+    "renderOrder": 0
+   },
+   {
+    "i": 75,
+    "colour": [
+     112,
+     48,
+     48
+    ],
+    "name": "donnie_pockets",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "points": 316,
+    "material": "donnie.built.satin",
+    "renderOrder": 0
+   },
+   {
+    "i": 76,
+    "colour": [
+     144,
+     48,
+     48
+    ],
+    "name": "donnie_shoes",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "points": 2202,
+    "material": "donnie_leather_sneaker",
+    "renderOrder": 0
+   },
+   {
+    "i": 77,
+    "colour": [
+     176,
+     48,
+     48
+    ],
+    "name": "donnie_skin",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "points": 1450,
+    "material": "donnie.built.clay",
+    "renderOrder": 0
+   },
+   {
+    "i": 78,
+    "colour": [
+     208,
+     48,
+     48
+    ],
+    "name": "donnie_sleeve_stripes",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "points": 1916,
+    "material": "donnie_cloth_satin_black",
+    "renderOrder": 0
+   },
+   {
+    "i": 79,
+    "colour": [
+     240,
+     48,
+     48
+    ],
+    "name": "donnie_sleeves",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "points": 2548,
+    "material": "donnie.built.satin",
+    "renderOrder": 0
+   },
+   {
+    "i": 80,
+    "colour": [
+     16,
+     80,
+     48
+    ],
+    "name": "donnie_tee",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "points": 698,
+    "material": "donnie_cloth_tee",
+    "renderOrder": 0
+   },
+   {
+    "i": 81,
+    "colour": [
+     48,
+     80,
+     48
+    ],
+    "name": "donnie_zipper",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "points": 2880,
+    "material": "donnie_metal_zipper",
+    "renderOrder": 0
+   },
+   {
+    "i": 82,
+    "colour": [
+     80,
+     80,
+     48
+    ],
+    "name": "eyeball_L",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "points": 434,
+    "material": "donnie_clay_eye",
+    "renderOrder": 0
+   },
+   {
+    "i": 83,
+    "colour": [
+     112,
+     80,
+     48
+    ],
+    "name": "eyeball_R",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "points": 434,
+    "material": "donnie_clay_eye",
+    "renderOrder": 0
+   },
+   {
+    "i": 84,
+    "colour": [
+     144,
+     80,
+     48
+    ],
+    "name": "hair",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "points": 10542,
+    "material": "donnie_clay_hair",
+    "renderOrder": 0
+   },
+   {
+    "i": 85,
+    "colour": [
+     176,
+     80,
+     48
+    ],
+    "name": "head",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "points": 15756,
+    "material": "donnie_clay_face",
+    "renderOrder": 0
+   },
+   {
+    "i": 86,
+    "colour": [
+     208,
+     80,
+     48
+    ],
+    "name": "gums",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "points": 658,
+    "material": "donnie_clay_mouth",
+    "renderOrder": 0
+   },
+   {
+    "i": 87,
+    "colour": [
+     240,
+     80,
+     48
+    ],
+    "name": "teeth_lower",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "points": 460,
+    "material": "donnie_clay_teeth",
+    "renderOrder": 0
+   },
+   {
+    "i": 88,
+    "colour": [
+     16,
+     112,
+     48
+    ],
+    "name": "teeth_upper",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "points": 760,
+    "material": "donnie_clay_teeth",
+    "renderOrder": 0
+   },
+   {
+    "i": 89,
+    "colour": [
+     48,
+     112,
+     48
+    ],
+    "name": "room.walls",
+    "kind": "Mesh",
+    "under": "room.walls < the game < Scene",
+    "points": 31156,
+    "material": "room.stand-in.baked",
+    "renderOrder": 0
+   },
+   {
+    "i": 90,
+    "colour": [
+     80,
+     112,
+     48
+    ],
+    "name": "room.floor",
+    "kind": "Mesh",
+    "under": "room.floor < the game < Scene",
+    "points": 23652,
+    "material": "room.stand-in.baked",
+    "renderOrder": 0
+   },
+   {
+    "i": 91,
+    "colour": [
+     112,
+     112,
+     48
+    ],
+    "name": "room.door",
+    "kind": "Mesh",
+    "under": "room.door < the game < Scene",
+    "points": 2848,
+    "material": "room.stand-in.baked",
+    "renderOrder": 0
+   },
+   {
+    "i": 92,
+    "colour": [
+     144,
+     112,
+     48
+    ],
+    "name": "room.kegs",
+    "kind": "Mesh",
+    "under": "room.kegs < the game < Scene",
+    "points": 9036,
+    "material": "room.stand-in.baked",
+    "renderOrder": 0
+   },
+   {
+    "i": 93,
+    "colour": [
+     176,
+     112,
+     48
+    ],
+    "name": "room.crates",
+    "kind": "Mesh",
+    "under": "room.crates < the game < Scene",
+    "points": 265104,
+    "material": "room.stand-in.baked",
+    "renderOrder": 0
+   },
+   {
+    "i": 94,
+    "colour": [
+     208,
+     112,
+     48
+    ],
+    "name": "room.shelf",
+    "kind": "Mesh",
+    "under": "room.shelf < the game < Scene",
+    "points": 12045,
+    "material": "room.stand-in.baked",
+    "renderOrder": 0
+   },
+   {
+    "i": 95,
+    "colour": [
+     240,
+     112,
+     48
+    ],
+    "name": "room.lamp",
+    "kind": "Mesh",
+    "under": "room.lamp.swinging < room.lamp < the game < Scene",
+    "points": 27057,
+    "material": "room.stand-in.plain",
+    "renderOrder": 0
+   },
+   {
+    "i": 96,
+    "colour": [
+     16,
+     144,
+     48
+    ],
+    "name": "room.lamp.inside",
+    "kind": "Mesh",
+    "under": "room.lamp.swinging < room.lamp < the game < Scene",
+    "points": 1898,
+    "material": "room.lamp.inside",
+    "renderOrder": 0
+   },
+   {
+    "i": 97,
+    "colour": [
+     48,
+     144,
+     48
+    ],
+    "name": "room.lamp.bulb",
+    "kind": "Mesh",
+    "under": "room.lamp.swinging < room.lamp < the game < Scene",
+    "points": 2916,
+    "material": "",
+    "renderOrder": 0
+   },
+   {
+    "i": 98,
+    "colour": [
+     80,
+     144,
+     48
+    ],
+    "name": "room.lamp-chain",
+    "kind": "Mesh",
+    "under": "room.lamp-chain < the game < Scene",
+    "points": 6588,
+    "material": "room.stand-in.plain",
+    "renderOrder": 0
+   },
+   {
+    "i": 99,
+    "colour": [
+     112,
+     144,
+     48
+    ],
+    "name": "room.fan",
+    "kind": "Mesh",
+    "under": "room.fan < the game < Scene",
+    "points": 2352,
+    "material": "room.stand-in.plain",
+    "renderOrder": 0
+   },
+   {
+    "i": 100,
+    "colour": [
+     144,
+     144,
+     48
+    ],
+    "name": "room.fan.rotor",
+    "kind": "Mesh",
+    "under": "room.fan < the game < Scene",
+    "points": 16344,
+    "material": "room.stand-in.plain",
+    "renderOrder": 0
+   },
+   {
+    "i": 101,
+    "colour": [
+     176,
+     144,
+     48
+    ],
+    "name": "room.fan.tassel",
+    "kind": "Mesh",
+    "under": "room.fan < the game < Scene",
+    "points": 864,
+    "material": "room.stand-in.plain",
+    "renderOrder": 0
+   },
+   {
+    "i": 102,
+    "colour": [
+     208,
+     144,
+     48
+    ],
+    "name": "room.beads.strands",
+    "kind": "Mesh",
+    "under": "room.beads < the game < Scene",
+    "points": 2202,
+    "material": "room.stand-in.plain",
+    "renderOrder": 0
+   },
+   {
+    "i": 103,
+    "colour": [
+     240,
+     144,
+     48
+    ],
+    "name": "room.beads.rail",
+    "kind": "Mesh",
+    "under": "room.beads < the game < Scene",
+    "points": 76,
+    "material": "room.stand-in.plain",
+    "renderOrder": 0
+   },
+   {
+    "i": 104,
+    "colour": [
+     16,
+     176,
+     48
+    ],
+    "name": "room.neon-sign",
+    "kind": "Mesh",
+    "under": "room.neon-sign < the game < Scene",
+    "points": 370,
+    "material": "room.stand-in.baked",
+    "renderOrder": 0
+   },
+   {
+    "i": 105,
+    "colour": [
+     48,
+     176,
+     48
+    ],
+    "name": "room.neon-sign.tube",
+    "kind": "Mesh",
+    "under": "room.neon-sign < the game < Scene",
+    "points": 1335,
+    "material": "room.stand-in.glow",
+    "renderOrder": 0
+   },
+   {
+    "i": 106,
+    "colour": [
+     80,
+     176,
+     48
+    ],
+    "name": "room.dartboard",
+    "kind": "Mesh",
+    "under": "room.dartboard < the game < Scene",
+    "points": 2992,
+    "material": "room.stand-in.baked",
+    "renderOrder": 0
+   },
+   {
+    "i": 107,
+    "colour": [
+     112,
+     176,
+     48
+    ],
+    "name": "room.radio",
+    "kind": "Mesh",
+    "under": "room.radio < the game < Scene",
+    "points": 252,
+    "material": "room.stand-in.baked",
+    "renderOrder": 0
+   },
+   {
+    "i": 108,
+    "colour": [
+     144,
+     176,
+     48
+    ],
+    "name": "room.phone",
+    "kind": "Mesh",
+    "under": "room.phone < the game < Scene",
+    "points": 15399,
+    "material": "room.stand-in.baked",
+    "renderOrder": 0
+   },
+   {
+    "i": 109,
+    "colour": [
+     176,
+     176,
+     48
+    ],
+    "name": "room.phone.cradle",
+    "kind": "Mesh",
+    "under": "room.phone < the game < Scene",
+    "points": 304,
+    "material": "room.stand-in.baked",
+    "renderOrder": 0
+   },
+   {
+    "i": 110,
+    "colour": [
+     208,
+     176,
+     48
+    ],
+    "name": "room.calendar",
+    "kind": "Mesh",
+    "under": "room.calendar < the game < Scene",
+    "points": 380,
+    "material": "room.stand-in.baked",
+    "renderOrder": 0
+   },
+   {
+    "i": 111,
+    "colour": [
+     240,
+     176,
+     48
+    ],
+    "name": "world.smoke.sheets",
+    "kind": "Mesh",
+    "under": "world.smoke < room.smoke-in-the-room < the game < Scene",
+    "points": 42,
+    "material": "world.smoke.sheets",
+    "renderOrder": 5
+   },
+   {
+    "i": 112,
+    "colour": [
+     16,
+     208,
+     48
+    ],
+    "name": "world.smoke.threads",
+    "kind": "Mesh",
+    "under": "world.smoke < room.smoke-in-the-room < the game < Scene",
+    "points": 98,
+    "material": "world.smoke.threads",
+    "renderOrder": 6
+   },
+   {
+    "i": 113,
+    "colour": [
+     48,
+     208,
+     48
+    ],
+    "name": "shop.house-card.lit",
+    "kind": "Mesh",
+    "under": "shop.scene < the game < Scene",
+    "points": 324,
+    "material": "",
+    "renderOrder": 0
+   },
+   {
+    "i": 114,
+    "colour": [
+     80,
+     208,
+     48
+    ],
+    "name": "ui.watch.lug",
+    "kind": "Mesh",
+    "under": "ui.watch < the game < Scene",
+    "points": 132,
+    "material": "",
+    "renderOrder": 0
+   },
+   {
+    "i": 115,
+    "colour": [
+     112,
+     208,
+     48
+    ],
+    "name": "ui.watch.lug",
+    "kind": "Mesh",
+    "under": "ui.watch < the game < Scene",
+    "points": 132,
+    "material": "",
+    "renderOrder": 0
+   },
+   {
+    "i": 116,
+    "colour": [
+     144,
+     208,
+     48
+    ],
+    "name": "ui.watch.lug",
+    "kind": "Mesh",
+    "under": "ui.watch < the game < Scene",
+    "points": 132,
+    "material": "",
+    "renderOrder": 0
+   },
+   {
+    "i": 117,
+    "colour": [
+     176,
+     208,
+     48
+    ],
+    "name": "ui.watch.lug",
+    "kind": "Mesh",
+    "under": "ui.watch < the game < Scene",
+    "points": 132,
+    "material": "",
+    "renderOrder": 0
+   },
+   {
+    "i": 118,
+    "colour": [
+     208,
+     208,
+     48
+    ],
+    "name": "ui.watch.case",
+    "kind": "Mesh",
+    "under": "ui.watch < the game < Scene",
+    "points": 220,
+    "material": "",
+    "renderOrder": 0
+   },
+   {
+    "i": 119,
+    "colour": [
+     240,
+     208,
+     48
+    ],
+    "name": "ui.watch.bezel",
+    "kind": "Mesh",
+    "under": "ui.watch < the game < Scene",
+    "points": 481,
+    "material": "",
+    "renderOrder": 0
+   },
+   {
+    "i": 120,
+    "colour": [
+     16,
+     240,
+     48
+    ],
+    "name": "ui.watch.crystal",
+    "kind": "Mesh",
+    "under": "ui.watch < the game < Scene",
+    "points": 333,
+    "material": "",
+    "renderOrder": 0
+   },
+   {
+    "i": 121,
+    "colour": [
+     48,
+     240,
+     48
+    ],
+    "name": "ui.watch.guard",
+    "kind": "Mesh",
+    "under": "ui.watch < the game < Scene",
+    "points": 24,
+    "material": "",
+    "renderOrder": 0
+   },
+   {
+    "i": 122,
+    "colour": [
+     80,
+     240,
+     48
+    ],
+    "name": "ui.watch.guard",
+    "kind": "Mesh",
+    "under": "ui.watch < the game < Scene",
+    "points": 24,
+    "material": "",
+    "renderOrder": 0
+   },
+   {
+    "i": 123,
+    "colour": [
+     112,
+     240,
+     48
+    ],
+    "name": "ui.watch.crown",
+    "kind": "Mesh",
+    "under": "ui.watch < the game < Scene",
+    "points": 100,
+    "material": "",
+    "renderOrder": 0
+   },
+   {
+    "i": 124,
+    "colour": [
+     144,
+     240,
+     48
+    ],
+    "name": "ui.watch.dial",
+    "kind": "Mesh",
+    "under": "ui.watch < the game < Scene",
+    "points": 38,
+    "material": "",
+    "renderOrder": 0
+   }
+  ]
+ },
+ "checkout": {
+  "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+  "parents": [
+   "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "page": "?mode=capture&preset=hand.before-draw&seed=1987&tier=film&w=1600&h=900",
+ "tier": "film",
+ "head": {
+  "file": "/dev/shm/t/w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "timesAsked": 1
+ },
+ "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "px": [
+  1600,
+  900
+ ],
+ "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look on [0,0.74,0] from [0,0.74,0] (the three from-points) since 1080; still of view eyes",
+ "angle": "the number 26.3 handed to the page's setCamera from the place given; seat_angle.py reads what upright angle the picture has",
+ "eyeShapes": "the page's own at that state",
+ "eyeShapesThePageHadSetAtTheStill": {
+  "eyeBlinkLeft": 0.0716,
+  "eyeLookDownLeft": 0.3093,
+  "eyeLookInLeft": 0.1119,
+  "eyeBlinkRight": 0.0716,
+  "eyeLookDownRight": 0.3093,
+  "eyeLookInRight": 0.0764
+ },
+ "ballsTurnAtTheStillDeg": {
+  "eyeball_L": {
+   "downInTheNodesOwnAxes": 16.08,
+   "toHisLeft": -3.36
+  },
+  "eyeball_R": {
+   "downInTheNodesOwnAxes": 16.08,
+   "toHisLeft": 2.29
+  }
+ },
+ "eyeballsMiddlesInTheRoomM": {
+  "eyeball_L": [
+   0.75294,
+   1.2634,
+   0.04127
+  ],
+  "eyeball_R": [
+   0.75343,
+   1.26208,
+   -0.04561
+  ]
+ },
+ "lookHeldOnM": [
+  0,
+  0.74,
+  0
+ ],
+ "eyeballsInTheRoom": {
+  "eyeball_L": {
+   "world": [
+    -0.052666,
+    -0.0194919,
+    0.9984219,
+    0,
+    -0.5806193,
+    0.8140419,
+    -0.014735,
+    0,
+    -0.8124701,
+    -0.5804792,
+    -0.0541897,
+    0,
+    0.7529422,
+    1.263398,
+    0.0412732,
+    1
+   ],
+   "hangsOn": "donnie_head",
+   "hangsOnWorld": [
+    0.0025654,
+    0,
+    0.9999967,
+    0,
+    -0.3328181,
+    0.9429908,
+    0.0008538,
+    0,
+    -0.9429876,
+    -0.3328193,
+    0.0024192,
+    0,
+    0.7353624,
+    1.2555645,
+    -0.0014697,
+    1
+   ],
+   "turn": [
+    0.1398294,
+    -0.0290075,
+    0.0040981,
+    0.9897421
+   ]
+  },
+  "eyeball_R": {
+   "world": [
+    0.0402988,
+    0.0133184,
+    0.9990989,
+    0,
+    -0.5807884,
+    0.8139575,
+    0.0125758,
+    0,
+    -0.8130565,
+    -0.580772,
+    0.0405367,
+    0,
+    0.7534333,
+    1.2620802,
+    -0.04561,
+    1
+   ],
+   "hangsOn": "donnie_head",
+   "hangsOnWorld": [
+    0.0025654,
+    0,
+    0.9999967,
+    0,
+    -0.3328181,
+    0.9429908,
+    0.0008538,
+    0,
+    -0.9429876,
+    -0.3328193,
+    0.0024192,
+    0,
+    0.7353624,
+    1.2555645,
+    -0.0014697,
+    1
+   ],
+   "turn": [
+    0.1398614,
+    0.0198157,
+    -0.0027995,
+    0.9899688
+   ]
+  }
+ },
+ "lights": [
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-sal",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    2.51,
+    -0.76
+   ],
+   "castsShadow": true,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-sal",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1.27,
+    0.25
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-vince",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.76,
+    2.51,
+    0
+   ],
+   "castsShadow": true,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-vince",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.25,
+    1.27,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-donnie",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.76,
+    2.51,
+    0
+   ],
+   "castsShadow": true,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-donnie",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.25,
+    1.27,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.lamp",
+   "strength": 4.1074,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.007,
+    1.61,
+    -0.027
+   ],
+   "castsShadow": true,
+   "seen": true
+  },
+  {
+   "kind": "PointLight",
+   "name": "world.light.neon",
+   "strength": 11.94,
+   "colour": "#ff3d8c",
+   "placeM": [
+    1.27,
+    1.83,
+    -2.77
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "HemisphereLight",
+   "name": "world.light.fill",
+   "strength": 1.5,
+   "colour": "#6a5a4a",
+   "placeM": [
+    0,
+    1,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "HemisphereLight",
+   "name": "world.light.lamp-bounce",
+   "strength": 1.176,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  }
+ ],
+ "face": {
+  "name": "rest, the look held on the place given",
+  "shapes": {}
+ },
+ "pageErrors": [],
+ "pngSha256": "521140741547a779033385ada5d07806a59a5aa6f199e1ac30f1f528ed878e19"
+}

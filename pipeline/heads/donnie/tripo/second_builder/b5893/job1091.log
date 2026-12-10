@@ -1,0 +1,445 @@
+job 1091 start 8:10:44 AM free 2856 MB; main 191ec1ad9; j3 bfa3d3fa8 j2 3ee7ed375
+unit files on the tip j3 exit 1 7 s 8:10:51 AM
+  rows 378 passed 174 failed 204 skipped 0 todo 0
+     FAILED: Donnie's film head, as shipped (public/assets/men/donnie-head.film.glb) carries the parts the page looks for, by name
+     FAILED: Donnie's film head, as shipped (public/assets/men/donnie-head.film.glb) carries its own step at its root and its own numbers on the head
+     FAILED: Donnie's film head, as shipped (public/assets/men/donnie-head.film.glb) lids close fully: with both blinks at the file's shut value no point of an eyeball shows from the 
+     FAILED: Donnie's film head, as shipped (public/assets/men/donnie-head.film.glb) says which mesh casts on the glTF mesh as on its node, and names no material the film file does no
+     FAILED: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) carries the parts the page looks for, by name
+     FAILED: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) is no more than 4 draws and 14000 triangles, and one mesh says it casts the shadow
+     FAILED: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) carries every shape name of the config and no other
+     FAILED: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) carries its own step at its root and its own numbers on the head
+     FAILED: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) lids close fully: with both blinks at the file's shut value no point of an eyeball shows from th
+     FAILED: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) says which mesh casts on the glTF mesh as on its node, and names no material the film file does 
+   j3/pipeline/heads/donnie/head.test.mjs {'passed': 6, 'failed': 10}
+     FAILED: Donnie's eyes' discs: F3's hue and a pupil (B1646 (5) as restated by B1748 (1)) rough eyeball_L: an iris of 12 points or more, 6 degrees or more from the axis, whose hue 
+     FAILED: Donnie's eyes' discs: F3's hue and a pupil (B1646 (5) as restated by B1748 (1)) rough eyeball_R: an iris of 12 points or more, 6 degrees or more from the axis, whose hue 
+     FAILED: Donnie's upper lids at the look down: the ball shows in one stretch, with no strip of ball above the lid's edge film eyeball_L: at eyeLookDown 1 no column across the eye 
+     FAILED: Donnie's upper lids at the look down: the ball shows in one stretch, with no strip of ball above the lid's edge film eyeball_R: at eyeLookDown 1 no column across the eye 
+     FAILED: Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) film, jawOpen 0.678 alone: no skin triangle of the chin and the fold under th
+     FAILED: Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) film, viseme_aa 1 with jawOpen 0.749: no skin triangle of the chin and the fo
+     FAILED: Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) rough, jawOpen 0.678 alone: no skin triangle of the chin and the fold under t
+     FAILED: Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) rough, viseme_aa 1 with jawOpen 0.749: no skin triangle of the chin and the f
+     FAILED: Donnie's fold under the lower lip does not turn over at the page's widest speech (B1731 (6), the black line's own place) film, jawOpen 0.678 alone: no skin triangle of th
+     FAILED: Donnie's fold under the lower lip does not turn over at the page's widest speech (B1731 (6), the black line's own place) film, viseme_aa 1 with jawOpen 0.749: no skin tri
+     FAILED: Donnie's fold under the lower lip does not turn over at the page's widest speech (B1731 (6), the black line's own place) rough, viseme_aa 1 with jawOpen 0.749: no skin tr
+     FAILED: Donnie's round black middle on the page from the seat (B1787 (3) (a), B1803 (4)) rough: at the look held on the player each eye shows a round pupil apart from the disc, a
+     FAILED: Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1)) rough, 26.3 degrees upright, drawer gl: the lo
+     FAILED: Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1)) rough, 26.3 degrees upright, drawer ss: the lo
+     FAILED: Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1)) rough, 13.3 degrees upright, drawer gl: the lo
+     FAILED: Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1)) rough, 13.3 degrees upright, drawer ss: the lo
+     FAILED: Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1)) rough against film, 26.3 degrees upright, draw
+     FAILED: Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1)) rough against film, 26.3 degrees upright, draw
+     FAILED: Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1)) rough against film, 13.3 degrees upright, draw
+     FAILED: Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1)) rough against film, 13.3 degrees upright, draw
+     FAILED: Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1)) film, from the seat, rest 17 ss: each eye's dark part is 1 piece with 0 px in other pieces
+     FAILED: Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1)) film, from the seat, rest 13.3 gl: each eye's dark part is 1 piece with 0 px in other piec
+     FAILED: Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1)) film, close, at rest: each eye's dark part is 1 piece with 0 px in other pieces, read on t
+     FAILED: Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1)) rough, close, at rest: each eye's dark part is 1 piece with 0 px in other pieces, read on 
+     FAILED: Donnie's lids from the seat at 26.3 degrees upright: the edges at both looks and the shut eye (B1824 (1), (2)) rough, the look at his cards (frame 33): the lower and the 
+     FAILED: Donnie's lids from the seat at 26.3 degrees upright: the edges at both looks and the shut eye (B1824 (1), (2)) rough, the look at his cards (frame 33), on the software dr
+     FAILED: Donnie's lids from the seat at 26.3 degrees upright: the edges at both looks and the shut eye (B1824 (1), (2)) rough, eyeBlink 1, on the software drawer (red by name on s
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_R, towardTheNose: the lower edge's own step is unde
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_R, away: the lower edge's own step is under 0.5 mm 
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_R, up: the lower edge's own step is under 0.5 mm an
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_R, downAtTheCards: the lower edge's own step is und
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_R, held: the lower edge's own step is under 0.5 mm 
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_R, heldEachBallOnItsOwnLine: the lower edge's own s
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_L, towardTheNose: the lower edge's own step is unde
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_L, away: the lower edge's own step is under 0.5 mm 
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_L, up: the lower edge's own step is under 0.5 mm an
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_L, downAtTheCards: the lower edge's own step is und
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_L, held: the lower edge's own step is under 0.5 mm 
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_R, towardTheNose: the lower edge's own step is und
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_R, away: the lower edge's own step is under 0.5 mm
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_R, up: the lower edge's own step is under 0.5 mm a
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_R, downAtTheCards: the lower edge's own step is un
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_R, held: the lower edge's own step is under 0.5 mm
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_R, heldEachBallOnItsOwnLine: the lower edge's own 
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_L, towardTheNose: the lower edge's own step is und
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_L, away: the lower edge's own step is under 0.5 mm
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_L, downAtTheCards: the lower edge's own step is un
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_L, held: the lower edge's own step is under 0.5 mm
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_L, heldEachBallOnItsOwnLine: the lower edge's own 
+     FAILED: Donnie's lids on the page: no counted px that touches no px whose middle lies on a ball, in two draws of three (B2013 (2)) rough, the look at his cards, on the software d
+     FAILED: Donnie's left mouth corner at the widest speech shape, 26.3 degrees from the seat (B1838 (5)) rough: no black pixel on rows 2918 to 2920 of draw head, read on this head f
+     FAILED: Donnie's eyes' forwards, on the file and at the look held on the player (B1919 (2) (a)) film: with no aim laid each eyeball's forward lies within 1 degree of the head's f
+     FAILED: Donnie's eyes' forwards, on the file and at the look held on the player (B1919 (2) (a)) film: at the look held on the player each eye's forward lies within 1 degree of it
+     FAILED: Donnie's eyes' forwards, on the file and at the look held on the player (B1919 (2) (a)) rough: with no aim laid each eyeball's forward lies within 1 degree of the head's 
+     FAILED: Donnie's eyes' forwards, on the file and at the look held on the player (B1919 (2) (a)) rough: at the look held on the player each eye's forward lies within 1 degree of i
+     FAILED: Donnie's mouth pocket does not come out through the skin under the lower lip at the page's widest speech (B2072 (b)) film, viseme_aa 1 with jawOpen 0.749: no point of the
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) film, the fram
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) film, the fram
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) film, the look
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) film, the look
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) film, held on 
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) film, held on 
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) film, the page
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) film, the page
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) rough, the fra
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) rough, the fra
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) rough, the loo
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) rough, the loo
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) rough, held on
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) rough, held on
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) rough, the pag
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) rough, the pag
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's upper lip in the spoken frame: at line A6.79's frame 171 the upper lip's lower edge stands no lower than its place at rest (B3542 (3), bar B3551 (1)) film: the u
+     FAILED: Donnie's upper lip in the spoken frame: at line A6.79's frame 171 the upper lip's lower edge stands no lower than its place at rest (B3542 (3), bar B3551 (1)) rough: the 
+     FAILED: Donnie's rough head at point 1457: the hair's builder's rows C and SP are both met on the one file (B2129 (4)) rough: row C no more than 2 px on the line and row SP no mo
+     FAILED: Donnie's eyes: held on the player, each eyeball's forward lies within 1 degree of its line to the seat (B1945, B2174 (2)) rough: each ball's forward no more than 1 degree
+     FAILED: Donnie's eyes: held on the player, each eyeball's forward lies within 1 degree of its line to the seat (B1945, B2174 (2)) film: each ball's forward no more than 1 degree 
+     FAILED: Donnie's skin is shaded by the moved surface's normal under a face (B2266 (5)) film: in the lips' band at the laugh's peak the shaded normals stand a mean of 5 degrees or
+     FAILED: Donnie's skin is shaded by the moved surface's normal under a face (B2266 (5)) film: over the whole head at the blink the shaded normals stand a mean of 5 degrees or less
+     FAILED: Donnie's skin is shaded by the moved surface's normal under a face (B2266 (5)) rough: in the lips' band at the laugh's peak the shaded normals stand a mean of 5 degrees o
+     FAILED: Donnie's skin is shaded by the moved surface's normal under a face (B2266 (5)) rough: over the whole head at the blink the shaded normals stand a mean of 5 degrees or les
+     FAILED: Donnie's upper lip keeps its height beside the middle in the laugh (B2312 (6)) film: at the laugh's peak the upper lip's painted band on the cuts x = +6, -6, +15 and -15 
+     FAILED: Donnie's upper lip keeps its height beside the middle in the laugh (B2312 (6)) rough: at the laugh's peak the upper lip's painted band on the cuts x = +6, -6, +15 and -15
+     FAILED: Donnie's upper lip is lit at the mouth's middle on the page (B2266 (5)) film, at rest, from the seat at 26.3 degrees upright: the lit rows of the upper lip on the mouth's
+     FAILED: Donnie's upper lip is lit at the mouth's middle on the page (B2266 (5)) rough, at rest, from the seat at 26.3 degrees upright: the lit rows of the upper lip on the mouth'
+     FAILED: Donnie's upper lip is lit at the mouth's middle on the page (B2266 (5)) rough, at the laugh's peak, from the seat at 26.3 degrees upright: the lit rows of the upper lip o
+     FAILED: Donnie's upper lip is lit beside the mouth's middle on the page (B2312 (6)) film, at rest, from the seat at 26.3 degrees upright: 0.15 of the mustache's rest width each s
+     FAILED: Donnie's upper lip is lit beside the mouth's middle on the page (B2312 (6)) rough, at rest, from the seat at 26.3 degrees upright: 0.15 of the mustache's rest width each 
+     FAILED: Donnie's upper lip is lit beside the mouth's middle on the page (B2312 (6)) rough, at the laugh's peak, from the seat at 26.3 degrees upright: 0.15 of the mustache's rest
+     FAILED: Donnie's lower lip is redder than the skin under it (B2338 (8)) film, at rest, on the page from the seat at 26.3 degrees upright: the lower lip's green over red is 0.095 
+     FAILED: Donnie's lower lip is redder than the skin under it (B2338 (8)) film, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the lower lip's green over r
+     FAILED: Donnie's lower lip is redder than the skin under it (B2338 (8)) rough, at rest, on the page from the seat at 26.3 degrees upright: the lower lip's green over red is 0.095
+     FAILED: Donnie's lower lip is redder than the skin under it (B2338 (8)) rough, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the lower lip's green over 
+     FAILED: Donnie's lower lip's top rim is no brighter over the lip's body than F3's with a quarter's room (B2338 (8)) film, at rest, on the page from the seat at 26.3 degrees uprig
+     FAILED: Donnie's lower lip's top rim is no brighter over the lip's body than F3's with a quarter's room (B2338 (8)) rough, at rest, on the page from the seat at 26.3 degrees upri
+     FAILED: Donnie's mustache's colour against F3's (B2338 (9), B2488 (4)) film, at rest, on the page from the seat at 26.3 degrees upright: the mustache's px are drawn at lum 72.4 o
+     FAILED: Donnie's mustache's colour against F3's (B2338 (9), B2488 (4)) film, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the mustache's px are drawn a
+     FAILED: Donnie's mustache's colour against F3's (B2338 (9), B2488 (4)) rough, at rest, on the page from the seat at 26.3 degrees upright: the mustache's px are drawn at lum 72.4 
+     FAILED: Donnie's mustache's colour against F3's (B2338 (9), B2488 (4)) rough, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the mustache's px are drawn 
+     FAILED: Donnie's mustache's ends and thickness on the page against F3's with a quarter's room (B2338 (9)) rough, at the laugh's peak, from the seat at 26.3 degrees upright: each 
+     FAILED: Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3)) film, the page's widest speech, 26.3 from th
+     FAILED: Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3)) film, jawOpen 1, 26.3 from the seat, both dr
+     FAILED: Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3)) rough, the page's widest speech, 26.3 from t
+     FAILED: Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3)) rough, jawOpen 1, 26.3 from the seat, both d
+     FAILED: Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) rough, jawOpen 1, 26.3 from the seat, bot
+     FAILED: Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) film, the page's widest speech, 26.3 from the seat, both drawers: 0 px of the ski
+     FAILED: Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) film, his laugh's peak, 26.3 from the seat, both drawers: 0 px of the skin's fron
+     FAILED: Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) rough, the page's widest speech, 26.3 from the seat, both drawers: 0 px of the sk
+     FAILED: Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) rough, his laugh's peak, 26.3 from the seat, both drawers: 0 px of the skin's fro
+     FAILED: Donnie's laugh on the page: no lit px hangs in the black of the open mouth (B2686 (2)) rough, the laugh's widest face, 26.3 from the seat, both drawers: 0 lit px with bla
+     FAILED: Donnie's laugh on the page: no pale px of the head file edges the black of the open mouth (B2791 (2)(c)) rough, the laugh's widest face, 26.3 from the seat, both drawers:
+     FAILED: Donnie's rough head carries the hair's fold's texels step nc1 and differs from the rough before it in 17 px of the normal picture alone (B2529 (1)) rough: a chain of two 
+     FAILED: Donnie's rough head carries the hair's fold's texels step nc1 and differs from the rough before it in 17 px of the normal picture alone (B2529 (1)) rough: 17 px of the no
+     FAILED: Donnie's pale rim on the skin at the hair's front edge before the ear, by the light alone (B2571 (6)) rough, at rest, 26.3 handed to the page's camera, both drawers: the 
+     FAILED: Donnie's pale rim at the hair's front edge, bar by bar (B2660 (1)): rough, at rest, 26.3 handed to the page's camera, both drawers, read on this head file (i) the rim's l
+     FAILED: Donnie's pale rim at the hair's front edge, bar by bar (B2660 (1)): rough, at rest, 26.3 handed to the page's camera, both drawers, read on this head file (ii) the far sk
+     FAILED: Donnie's pale rim at the hair's front edge, bar by bar (B2660 (1)): rough, at rest, 26.3 handed to the page's camera, both drawers, read on this head file (iii) the line 
+     FAILED: Donnie's skin beside the hair's front edge before the ear: the wedge and the dash (B2711 (2)): rough, at rest, 26.3 handed to the page's camera, read on this head file th
+     FAILED: Donnie's skin beside the hair's front edge before the ear: the wedge and the dash (B2711 (2)): rough, at rest, 26.3 handed to the page's camera, read on this head file th
+     FAILED: Donnie's skin beside the hair's front edge before the ear: the wedge and the dash (B2711 (2)): rough, at rest, 26.3 handed to the page's camera, read on this head file th
+     FAILED: Donnie's laugh on the page: none of the head file's own stands between the upper lip's skin and the upper teeth (B2834 (3)) rough, the laugh's widest face, 26.3 from the 
+     FAILED: Donnie's laugh on the page: none of the head file's own stands between the upper lip's skin and the upper teeth (B2834 (3)) film, the laugh's widest face, 26.3 from the s
+     FAILED: Donnie's shade under the temple end of the picture-right lower lid's roll at his laugh's peak (B2957 (3)) 13.3 from the seat, both drawers: rough draws no more px under L
+     FAILED: Donnie's laugh on the page: no band under Lum 40 stands right above the tooth tops (B3227 (1), B3247 (1)) NOT MET (B3263), the bar stays 0: rough, his laugh's peak, 26.3 
+     FAILED: Donnie's laugh on the page: no dark line under Lum 40 stands in the 4 px above the tooth tops (B3227 (2)) film, his laugh's peak, 26.3 from the seat, both drawers: 0 colu
+     FAILED: Donnie's laugh on the page: no dark line under Lum 40 stands in the 4 px above the tooth tops (B3227 (2)) rough, his laugh's peak, 26.3 from the seat, both drawers: 0 col
+     FAILED: Donnie's eyes at the copy's size: the dark middle and the ring stand as the copy of F3's, by the light's reader (B3247 (3)) film, his laugh's peak, 26.3 from the seat, bo
+     FAILED: Donnie's eyes at the copy's size: the dark middle and the ring stand as the copy of F3's, by the light's reader (B3247 (3)) film, his laugh's peak, 26.3 from the seat, bo
+     FAILED: Donnie's eyes at the copy's size: the dark middle and the ring stand as the copy of F3's, by the light's reader (B3247 (3)) film, his laugh's peak, 26.3 from the seat, bo
+     FAILED: Donnie's eyes at the copy's size: each eye's dark part is as large as the copy of F3's (B3247 (4)) film, his laugh's peak, 26.3 from the seat, both drawers: each eye's da
+     FAILED: Donnie's eyes at the copy's size: each eye's dark part is as large as the copy of F3's (B3247 (4)) rough, his laugh's peak, 26.3 from the seat, both drawers: each eye's d
+     FAILED: Donnie's eyes at the laugh: the dark's share of the opening and the white's share at the left stand as the copy of F3's (B3297 (4), B3311 (2)) film, his laugh's peak, 26.
+     FAILED: Donnie's eyes at the laugh: the dark's share of the opening and the white's share at the left stand as the copy of F3's (B3297 (4), B3311 (2)) film, his laugh's peak, 26.
+     FAILED: Donnie's eyes at the laugh: the dark's share of the opening and the white's share at the left stand as the copy of F3's (B3297 (4), B3311 (2)) rough, his laugh's peak, 26
+     FAILED: Donnie's eyes at the laugh: the dark's share of the opening and the white's share at the left stand as the copy of F3's (B3297 (4), B3311 (2)) rough, his laugh's peak, 26
+     FAILED: Donnie's eyes at the laugh, 13.3 from the seat: the dark disc's width over the opening's width stands between 0.67 and 0.78 (B3325 (3)) film, his laugh's peak, the look h
+     FAILED: Donnie's eyes at the laugh, 13.3 from the seat: the dark disc's width over the opening's width stands between 0.67 and 0.78 (B3325 (3)) rough, his laugh's peak, the look 
+     FAILED: Donnie's rough head on the join at the laugh's peak: no px of the dark line above the tooth tops lies on the head's skin (B3406 (2)) rough, fitted by the join's mouth fit
+     FAILED: Donnie's rough head on the join at the laugh's peak: no px of the dark line above the tooth tops lies on the head's skin (B3406 (2)) rough, fitted by the join's mouth fit
+     FAILED: Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) film, drawer gl: the chin's depth over the mouth's 
+     FAILED: Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) film, drawer gl: the fold's darkest row over the ch
+     FAILED: Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) film, drawer ss: the chin's depth over the mouth's 
+     FAILED: Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) film, drawer ss: the fold's darkest row over the ch
+     FAILED: Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) rough, drawer gl: the chin's depth over the mouth's
+     FAILED: Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) rough, drawer gl: the fold's darkest row over the c
+     FAILED: Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) rough, drawer ss: the chin's depth over the mouth's
+     FAILED: Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) rough, drawer ss: the fold's darkest row over the c
+     FAILED: Donnie's lower lip's left corner at the hold on film, the mouth's piece behind the lip's skin (B3843 (1), B3857 (1)) film, the hold, 26.3 handed to setCamera, gl: 0 place
+     FAILED: Donnie's lower lip's left corner at the hold on film, the mouth's piece behind the lip's skin (B3843 (1), B3857 (1)) film, the hold, 26.3 handed to setCamera, gl: 0 px of
+     FAILED: Donnie's upper lip's point under the mustache stands at the mouth's middle at the laugh (B4088) film, his laugh's peak, 26.3 handed to setCamera, drawer gl: the point of 
+     FAILED: Donnie's upper lip's point under the mustache stands at the mouth's middle at the laugh (B4088) film, his laugh's peak, 26.3 handed to setCamera, drawer ss: the point of 
+     FAILED: Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) film, the laugh's hold, 26.3 handed to setCamera, drawer gl, the corner at pic
+     FAILED: Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) film, the laugh's hold, 26.3 handed to setCamera, drawer gl, the corner at pic
+     FAILED: Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) film, the laugh's hold, 26.3 handed to setCamera, drawer ss, the corner at pic
+     FAILED: Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) film, the laugh's hold, 26.3 handed to setCamera, drawer ss, the corner at pic
+     FAILED: Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) rough, the laugh's hold, 26.3 handed to setCamera, drawer gl, the corner at pi
+     FAILED: Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) rough, the laugh's hold, 26.3 handed to setCamera, drawer ss, the corner at pi
+     FAILED: Donnie's lips' skin beside the mouth corners at the laugh's hold stands open by no more than 0.6 mm (B4327 (4)) film, the laugh's hold as the join's tip lays it, the corn
+     FAILED: Donnie's lips' skin beside the mouth corners at the laugh's hold stands open by no more than 0.6 mm (B4327 (4)) film, the page's closed smile of Donnie (mouthSmile 0.74, 
+     FAILED: Donnie's lips' skin beside the mouth corners at the laugh's hold stands open by no more than 0.6 mm (B4327 (4)) rough, the page's closed smile of Donnie (mouthSmile 0.74,
+     FAILED: Donnie's lips' skin beside the mouth corners at the laugh's hold stands open by no more than 0.6 mm (B4327 (4)) film, the laugh's hold as the join's tip lays it, the corn
+     FAILED: Donnie's lips' skin beside the mouth corners at the laugh's hold stands open by no more than 0.6 mm (B4327 (4)) rough, the page's closed smile of Donnie (mouthSmile 0.74,
+     FAILED: Donnie's mouth corners at the page's closed smile show no dark px of the mouth's piece (B4383 (1), B4220 (5)'s bar) film, the page's closed smile of Donnie (mouthSmile 0.
+     FAILED: Donnie's picture-right mouth corner at the carried hold: no thin pale line on the skin (B4516 (3), B4546) rough, the hold, 26.3 handed to setCamera, gl: no more than 4 px
+   j3/pipeline/heads/donnie/tripo/shapes.test.mjs {'passed': 168, 'failed': 194}
+j3 after: differ 0 8:10:51 AM
+unit files on my own tree exit 1 6 s 8:10:57 AM
+  rows 378 passed 197 failed 181 skipped 0 todo 0
+     FAILED: Donnie's film head, as shipped (public/assets/men/donnie-head.film.glb) carries the parts the page looks for, by name
+     FAILED: Donnie's film head, as shipped (public/assets/men/donnie-head.film.glb) carries its own step at its root and its own numbers on the head
+     FAILED: Donnie's film head, as shipped (public/assets/men/donnie-head.film.glb) lids close fully: with both blinks at the file's shut value no point of an eyeball shows from the 
+     FAILED: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) carries the parts the page looks for, by name
+     FAILED: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) is no more than 4 draws and 14000 triangles, and one mesh says it casts the shadow
+     FAILED: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) carries every shape name of the config and no other
+     FAILED: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) carries its own step at its root and its own numbers on the head
+     FAILED: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) lids close fully: with both blinks at the file's shut value no point of an eyeball shows from th
+     FAILED: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) says which mesh casts on the glTF mesh as on its node, and names no material the film file does 
+   pipeline/heads/donnie/head.test.mjs {'passed': 7, 'failed': 9}
+     FAILED: Donnie's eyes' discs: F3's hue and a pupil (B1646 (5) as restated by B1748 (1)) rough eyeball_L: an iris of 12 points or more, 6 degrees or more from the axis, whose hue 
+     FAILED: Donnie's eyes' discs: F3's hue and a pupil (B1646 (5) as restated by B1748 (1)) rough eyeball_R: an iris of 12 points or more, 6 degrees or more from the axis, whose hue 
+     FAILED: Donnie's upper lids at the look down: the ball shows in one stretch, with no strip of ball above the lid's edge film eyeball_L: at eyeLookDown 1 no column across the eye 
+     FAILED: Donnie's upper lids at the look down: the ball shows in one stretch, with no strip of ball above the lid's edge film eyeball_R: at eyeLookDown 1 no column across the eye 
+     FAILED: Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) film, jawOpen 0.678 alone: no skin triangle of the chin and the fold under th
+     FAILED: Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) film, viseme_aa 1 with jawOpen 0.749: no skin triangle of the chin and the fo
+     FAILED: Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) rough, jawOpen 0.678 alone: no skin triangle of the chin and the fold under t
+     FAILED: Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) rough, viseme_aa 1 with jawOpen 0.749: no skin triangle of the chin and the f
+     FAILED: Donnie's fold under the lower lip does not turn over at the page's widest speech (B1731 (6), the black line's own place) film, jawOpen 0.678 alone: no skin triangle of th
+     FAILED: Donnie's fold under the lower lip does not turn over at the page's widest speech (B1731 (6), the black line's own place) film, viseme_aa 1 with jawOpen 0.749: no skin tri
+     FAILED: Donnie's fold under the lower lip does not turn over at the page's widest speech (B1731 (6), the black line's own place) rough, viseme_aa 1 with jawOpen 0.749: no skin tr
+     FAILED: Donnie's round black middle on the page from the seat (B1787 (3) (a), B1803 (4)) rough: at the look held on the player each eye shows a round pupil apart from the disc, a
+     FAILED: Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1)) rough, 26.3 degrees upright, drawer gl: the lo
+     FAILED: Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1)) rough, 26.3 degrees upright, drawer ss: the lo
+     FAILED: Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1)) rough, 13.3 degrees upright, drawer gl: the lo
+     FAILED: Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1)) rough, 13.3 degrees upright, drawer ss: the lo
+     FAILED: Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1)) rough against film, 26.3 degrees upright, draw
+     FAILED: Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1)) rough against film, 26.3 degrees upright, draw
+     FAILED: Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1)) rough against film, 13.3 degrees upright, draw
+     FAILED: Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1)) rough against film, 13.3 degrees upright, draw
+     FAILED: Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1)) film, from the seat, rest 17 ss: each eye's dark part is 1 piece with 0 px in other pieces
+     FAILED: Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1)) film, from the seat, rest 13.3 gl: each eye's dark part is 1 piece with 0 px in other piec
+     FAILED: Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1)) film, close, at rest: each eye's dark part is 1 piece with 0 px in other pieces, read on t
+     FAILED: Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1)) rough, close, at rest: each eye's dark part is 1 piece with 0 px in other pieces, read on 
+     FAILED: Donnie's lids from the seat at 26.3 degrees upright: the edges at both looks and the shut eye (B1824 (1), (2)) rough, the look at his cards (frame 33): the lower and the 
+     FAILED: Donnie's lids from the seat at 26.3 degrees upright: the edges at both looks and the shut eye (B1824 (1), (2)) rough, the look at his cards (frame 33), on the software dr
+     FAILED: Donnie's lids from the seat at 26.3 degrees upright: the edges at both looks and the shut eye (B1824 (1), (2)) rough, eyeBlink 1, on the software drawer (red by name on s
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_R, towardTheNose: the lower edge's own step is unde
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_R, away: the lower edge's own step is under 0.5 mm 
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_R, up: the lower edge's own step is under 0.5 mm an
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_R, downAtTheCards: the lower edge's own step is und
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_R, held: the lower edge's own step is under 0.5 mm 
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_R, heldEachBallOnItsOwnLine: the lower edge's own s
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_L, towardTheNose: the lower edge's own step is unde
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_L, away: the lower edge's own step is under 0.5 mm 
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_L, up: the lower edge's own step is under 0.5 mm an
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_L, downAtTheCards: the lower edge's own step is und
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) film, eyeball_L, held: the lower edge's own step is under 0.5 mm 
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_R, towardTheNose: the lower edge's own step is und
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_R, away: the lower edge's own step is under 0.5 mm
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_R, up: the lower edge's own step is under 0.5 mm a
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_R, downAtTheCards: the lower edge's own step is un
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_R, held: the lower edge's own step is under 0.5 mm
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_R, heldEachBallOnItsOwnLine: the lower edge's own 
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_L, towardTheNose: the lower edge's own step is und
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_L, away: the lower edge's own step is under 0.5 mm
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_L, downAtTheCards: the lower edge's own step is un
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_L, held: the lower edge's own step is under 0.5 mm
+     FAILED: Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_L, heldEachBallOnItsOwnLine: the lower edge's own 
+     FAILED: Donnie's lids on the page: no counted px that touches no px whose middle lies on a ball, in two draws of three (B2013 (2)) rough, the look at his cards, on the software d
+     FAILED: Donnie's left mouth corner at the widest speech shape, 26.3 degrees from the seat (B1838 (5)) rough: no black pixel on rows 2918 to 2920 of draw head, read on this head f
+     FAILED: Donnie's eyes' forwards, on the file and at the look held on the player (B1919 (2) (a)) film: with no aim laid each eyeball's forward lies within 1 degree of the head's f
+     FAILED: Donnie's eyes' forwards, on the file and at the look held on the player (B1919 (2) (a)) film: at the look held on the player each eye's forward lies within 1 degree of it
+     FAILED: Donnie's eyes' forwards, on the file and at the look held on the player (B1919 (2) (a)) rough: with no aim laid each eyeball's forward lies within 1 degree of the head's 
+     FAILED: Donnie's eyes' forwards, on the file and at the look held on the player (B1919 (2) (a)) rough: at the look held on the player each eye's forward lies within 1 degree of i
+     FAILED: Donnie's mouth pocket does not come out through the skin under the lower lip at the page's widest speech (B2072 (b)) film, viseme_aa 1 with jawOpen 0.749: no point of the
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) film, the page
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) film, the page
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) rough, the fra
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) rough, the fra
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) rough, the loo
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) rough, the loo
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) rough, the pag
+     FAILED: Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2)) rough, the pag
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it
+     FAILED: Donnie's upper lip in the spoken frame: at line A6.79's frame 171 the upper lip's lower edge stands no lower than its place at rest (B3542 (3), bar B3551 (1)) film: the u
+     FAILED: Donnie's upper lip in the spoken frame: at line A6.79's frame 171 the upper lip's lower edge stands no lower than its place at rest (B3542 (3), bar B3551 (1)) rough: the 
+     FAILED: Donnie's rough head at point 1457: the hair's builder's rows C and SP are both met on the one file (B2129 (4)) rough: row C no more than 2 px on the line and row SP no mo
+     FAILED: Donnie's eyes: held on the player, each eyeball's forward lies within 1 degree of its line to the seat (B1945, B2174 (2)) rough: each ball's forward no more than 1 degree
+     FAILED: Donnie's eyes: held on the player, each eyeball's forward lies within 1 degree of its line to the seat (B1945, B2174 (2)) film: each ball's forward no more than 1 degree 
+     FAILED: Donnie's skin is shaded by the moved surface's normal under a face (B2266 (5)) film: in the lips' band at the laugh's peak the shaded normals stand a mean of 5 degrees or
+     FAILED: Donnie's skin is shaded by the moved surface's normal under a face (B2266 (5)) film: over the whole head at the blink the shaded normals stand a mean of 5 degrees or less
+     FAILED: Donnie's skin is shaded by the moved surface's normal under a face (B2266 (5)) rough: in the lips' band at the laugh's peak the shaded normals stand a mean of 5 degrees o
+     FAILED: Donnie's skin is shaded by the moved surface's normal under a face (B2266 (5)) rough: over the whole head at the blink the shaded normals stand a mean of 5 degrees or les
+     FAILED: Donnie's upper lip keeps its height beside the middle in the laugh (B2312 (6)) film: at the laugh's peak the upper lip's painted band on the cuts x = +6, -6, +15 and -15 
+     FAILED: Donnie's upper lip keeps its height beside the middle in the laugh (B2312 (6)) rough: at the laugh's peak the upper lip's painted band on the cuts x = +6, -6, +15 and -15
+     FAILED: Donnie's upper lip is lit at the mouth's middle on the page (B2266 (5)) film, at rest, from the seat at 26.3 degrees upright: the lit rows of the upper lip on the mouth's
+     FAILED: Donnie's upper lip is lit at the mouth's middle on the page (B2266 (5)) rough, at rest, from the seat at 26.3 degrees upright: the lit rows of the upper lip on the mouth'
+     FAILED: Donnie's upper lip is lit at the mouth's middle on the page (B2266 (5)) rough, at the laugh's peak, from the seat at 26.3 degrees upright: the lit rows of the upper lip o
+     FAILED: Donnie's upper lip is lit beside the mouth's middle on the page (B2312 (6)) film, at rest, from the seat at 26.3 degrees upright: 0.15 of the mustache's rest width each s
+     FAILED: Donnie's upper lip is lit beside the mouth's middle on the page (B2312 (6)) rough, at rest, from the seat at 26.3 degrees upright: 0.15 of the mustache's rest width each 
+     FAILED: Donnie's upper lip is lit beside the mouth's middle on the page (B2312 (6)) rough, at the laugh's peak, from the seat at 26.3 degrees upright: 0.15 of the mustache's rest
+     FAILED: Donnie's lower lip is redder than the skin under it (B2338 (8)) film, at rest, on the page from the seat at 26.3 degrees upright: the lower lip's green over red is 0.095 
+     FAILED: Donnie's lower lip is redder than the skin under it (B2338 (8)) film, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the lower lip's green over r
+     FAILED: Donnie's lower lip is redder than the skin under it (B2338 (8)) rough, at rest, on the page from the seat at 26.3 degrees upright: the lower lip's green over red is 0.095
+     FAILED: Donnie's lower lip is redder than the skin under it (B2338 (8)) rough, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the lower lip's green over 
+     FAILED: Donnie's lower lip's top rim is no brighter over the lip's body than F3's with a quarter's room (B2338 (8)) film, at rest, on the page from the seat at 26.3 degrees uprig
+     FAILED: Donnie's lower lip's top rim is no brighter over the lip's body than F3's with a quarter's room (B2338 (8)) rough, at rest, on the page from the seat at 26.3 degrees upri
+     FAILED: Donnie's mustache's colour against F3's (B2338 (9), B2488 (4)) film, at rest, on the page from the seat at 26.3 degrees upright: the mustache's px are drawn at lum 72.4 o
+     FAILED: Donnie's mustache's colour against F3's (B2338 (9), B2488 (4)) film, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the mustache's px are drawn a
+     FAILED: Donnie's mustache's colour against F3's (B2338 (9), B2488 (4)) rough, at rest, on the page from the seat at 26.3 degrees upright: the mustache's px are drawn at lum 72.4 
+     FAILED: Donnie's mustache's colour against F3's (B2338 (9), B2488 (4)) rough, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the mustache's px are drawn 
+     FAILED: Donnie's mustache's ends and thickness on the page against F3's with a quarter's room (B2338 (9)) rough, at the laugh's peak, from the seat at 26.3 degrees upright: each 
+     FAILED: Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3)) film, the page's widest speech, 26.3 from th
+     FAILED: Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3)) film, jawOpen 1, 26.3 from the seat, both dr
+     FAILED: Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3)) rough, the page's widest speech, 26.3 from t
+     FAILED: Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3)) rough, jawOpen 1, 26.3 from the seat, both d
+     FAILED: Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) rough, jawOpen 1, 26.3 from the seat, bot
+     FAILED: Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) film, the page's widest speech, 26.3 from the seat, both drawers: 0 px of the ski
+     FAILED: Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) film, his laugh's peak, 26.3 from the seat, both drawers: 0 px of the skin's fron
+     FAILED: Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) rough, the page's widest speech, 26.3 from the seat, both drawers: 0 px of the sk
+     FAILED: Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) rough, his laugh's peak, 26.3 from the seat, both drawers: 0 px of the skin's fro
+     FAILED: Donnie's laugh on the page: no lit px hangs in the black of the open mouth (B2686 (2)) rough, the laugh's widest face, 26.3 from the seat, both drawers: 0 lit px with bla
+     FAILED: Donnie's laugh on the page: no pale px of the head file edges the black of the open mouth (B2791 (2)(c)) rough, the laugh's widest face, 26.3 from the seat, both drawers:
+     FAILED: Donnie's rough head carries the hair's fold's texels step nc1 and differs from the rough before it in 17 px of the normal picture alone (B2529 (1)) rough: a chain of two 
+     FAILED: Donnie's rough head carries the hair's fold's texels step nc1 and differs from the rough before it in 17 px of the normal picture alone (B2529 (1)) rough: 17 px of the no
+     FAILED: Donnie's pale rim on the skin at the hair's front edge before the ear, by the light alone (B2571 (6)) rough, at rest, 26.3 handed to the page's camera, both drawers: the 
+     FAILED: Donnie's pale rim at the hair's front edge, bar by bar (B2660 (1)): rough, at rest, 26.3 handed to the page's camera, both drawers, read on this head file (i) the rim's l
+     FAILED: Donnie's pale rim at the hair's front edge, bar by bar (B2660 (1)): rough, at rest, 26.3 handed to the page's camera, both drawers, read on this head file (ii) the far sk
+     FAILED: Donnie's pale rim at the hair's front edge, bar by bar (B2660 (1)): rough, at rest, 26.3 handed to the page's camera, both drawers, read on this head file (iii) the line 
+     FAILED: Donnie's skin beside the hair's front edge before the ear: the wedge and the dash (B2711 (2)): rough, at rest, 26.3 handed to the page's camera, read on this head file th
+     FAILED: Donnie's skin beside the hair's front edge before the ear: the wedge and the dash (B2711 (2)): rough, at rest, 26.3 handed to the page's camera, read on this head file th
+     FAILED: Donnie's skin beside the hair's front edge before the ear: the wedge and the dash (B2711 (2)): rough, at rest, 26.3 handed to the page's camera, read on this head file th
+     FAILED: Donnie's laugh on the page: none of the head file's own stands between the upper lip's skin and the upper teeth (B2834 (3)) rough, the laugh's widest face, 26.3 from the 
+     FAILED: Donnie's laugh on the page: none of the head file's own stands between the upper lip's skin and the upper teeth (B2834 (3)) film, the laugh's widest face, 26.3 from the s
+     FAILED: Donnie's shade under the temple end of the picture-right lower lid's roll at his laugh's peak (B2957 (3)) 13.3 from the seat, both drawers: rough draws no more px under L
+     FAILED: Donnie's laugh on the page: no band under Lum 40 stands right above the tooth tops (B3227 (1), B3247 (1)) NOT MET (B3263), the bar stays 0: rough, his laugh's peak, 26.3 
+     FAILED: Donnie's laugh on the page: no dark line under Lum 40 stands in the 4 px above the tooth tops (B3227 (2)) film, his laugh's peak, 26.3 from the seat, both drawers: 0 colu
+     FAILED: Donnie's laugh on the page: no dark line under Lum 40 stands in the 4 px above the tooth tops (B3227 (2)) rough, his laugh's peak, 26.3 from the seat, both drawers: 0 col
+     FAILED: Donnie's eyes at the copy's size: the dark middle and the ring stand as the copy of F3's, by the light's reader (B3247 (3)) film, his laugh's peak, 26.3 from the seat, bo
+     FAILED: Donnie's eyes at the copy's size: the dark middle and the ring stand as the copy of F3's, by the light's reader (B3247 (3)) film, his laugh's peak, 26.3 from the seat, bo
+     FAILED: Donnie's eyes at the copy's size: the dark middle and the ring stand as the copy of F3's, by the light's reader (B3247 (3)) film, his laugh's peak, 26.3 from the seat, bo
+     FAILED: Donnie's eyes at the copy's size: each eye's dark part is as large as the copy of F3's (B3247 (4)) film, his laugh's peak, 26.3 from the seat, both drawers: each eye's da
+     FAILED: Donnie's eyes at the copy's size: each eye's dark part is as large as the copy of F3's (B3247 (4)) rough, his laugh's peak, 26.3 from the seat, both drawers: each eye's d
+     FAILED: Donnie's eyes at the laugh: the dark's share of the opening and the white's share at the left stand as the copy of F3's (B3297 (4), B3311 (2)) film, his laugh's peak, 26.
+     FAILED: Donnie's eyes at the laugh: the dark's share of the opening and the white's share at the left stand as the copy of F3's (B3297 (4), B3311 (2)) film, his laugh's peak, 26.
+     FAILED: Donnie's eyes at the laugh: the dark's share of the opening and the white's share at the left stand as the copy of F3's (B3297 (4), B3311 (2)) rough, his laugh's peak, 26
+     FAILED: Donnie's eyes at the laugh: the dark's share of the opening and the white's share at the left stand as the copy of F3's (B3297 (4), B3311 (2)) rough, his laugh's peak, 26
+     FAILED: Donnie's eyes at the laugh, 13.3 from the seat: the dark disc's width over the opening's width stands between 0.67 and 0.78 (B3325 (3)) film, his laugh's peak, the look h
+     FAILED: Donnie's eyes at the laugh, 13.3 from the seat: the dark disc's width over the opening's width stands between 0.67 and 0.78 (B3325 (3)) rough, his laugh's peak, the look 
+     FAILED: Donnie's rough head on the join at the laugh's peak: no px of the dark line above the tooth tops lies on the head's skin (B3406 (2)) rough, fitted by the join's mouth fit
+     FAILED: Donnie's rough head on the join at the laugh's peak: no px of the dark line above the tooth tops lies on the head's skin (B3406 (2)) rough, fitted by the join's mouth fit
+     FAILED: Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) film, drawer gl: the chin's depth over the mouth's 
+     FAILED: Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) film, drawer gl: the fold's darkest row over the ch
+     FAILED: Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) film, drawer ss: the chin's depth over the mouth's 
+     FAILED: Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) film, drawer ss: the fold's darkest row over the ch
+     FAILED: Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) rough, drawer gl: the chin's depth over the mouth's
+     FAILED: Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) rough, drawer gl: the fold's darkest row over the c
+     FAILED: Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) rough, drawer ss: the chin's depth over the mouth's
+     FAILED: Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8) rough, drawer ss: the fold's darkest row over the c
+     FAILED: Donnie's lower lip's left corner at the hold on film, the mouth's piece behind the lip's skin (B3843 (1), B3857 (1)) film, the hold, 26.3 handed to setCamera, gl: 0 place
+     FAILED: Donnie's lower lip's left corner at the hold on film, the mouth's piece behind the lip's skin (B3843 (1), B3857 (1)) film, the hold, 26.3 handed to setCamera, gl: 0 px of
+     FAILED: Donnie's upper lip's point under the mustache stands at the mouth's middle at the laugh (B4088) film, his laugh's peak, 26.3 handed to setCamera, drawer gl: the point of 
+     FAILED: Donnie's upper lip's point under the mustache stands at the mouth's middle at the laugh (B4088) film, his laugh's peak, 26.3 handed to setCamera, drawer ss: the point of 
+     FAILED: Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) film, the laugh's hold, 26.3 handed to setCamera, drawer gl, the corner at pic
+     FAILED: Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) film, the laugh's hold, 26.3 handed to setCamera, drawer gl, the corner at pic
+     FAILED: Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) film, the laugh's hold, 26.3 handed to setCamera, drawer ss, the corner at pic
+     FAILED: Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) film, the laugh's hold, 26.3 handed to setCamera, drawer ss, the corner at pic
+     FAILED: Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) rough, the laugh's hold, 26.3 handed to setCamera, drawer gl, the corner at pi
+     FAILED: Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) rough, the laugh's hold, 26.3 handed to setCamera, drawer ss, the corner at pi
+     FAILED: Donnie's lips' skin beside the mouth corners at the laugh's hold stands open by no more than 0.6 mm (B4327 (4)) film, the laugh's hold as the join's tip lays it, the corn
+     FAILED: Donnie's lips' skin beside the mouth corners at the laugh's hold stands open by no more than 0.6 mm (B4327 (4)) film, the page's closed smile of Donnie (mouthSmile 0.74, 
+     FAILED: Donnie's lips' skin beside the mouth corners at the laugh's hold stands open by no more than 0.6 mm (B4327 (4)) rough, the page's closed smile of Donnie (mouthSmile 0.74,
+     FAILED: Donnie's lips' skin beside the mouth corners at the laugh's hold stands open by no more than 0.6 mm (B4327 (4)) film, the laugh's hold as the join's tip lays it, the corn
+     FAILED: Donnie's lips' skin beside the mouth corners at the laugh's hold stands open by no more than 0.6 mm (B4327 (4)) rough, the page's closed smile of Donnie (mouthSmile 0.74,
+     FAILED: Donnie's mouth corners at the page's closed smile show no dark px of the mouth's piece (B4383 (1), B4220 (5)'s bar) film, the page's closed smile of Donnie (mouthSmile 0.
+     FAILED: Donnie's picture-right mouth corner at the carried hold: no thin pale line on the skin (B4516 (3), B4546) rough, the hold, 26.3 handed to setCamera, gl: no more than 4 px
+   pipeline/heads/donnie/tripo/shapes.test.mjs {'passed': 190, 'failed': 172}
+D2.78 frame 21 of 118 word [] jawOpen byte 173 = 0.6784 x 0.62 = 0.4206 ; line files read 170 ; shapes 10
+D2.78 frame 21 of 118 word [] jawOpen byte 173 = 0.6784 x 0.62 = 0.4206 ; line files read 170 ; shapes 10
+speech shapes the same on both trees: yes; laugh shapes the same: yes 8:10:57 AM
+tip.rough.you.whole exit 0 (free before 2856 MB) 8:11:12 AM
+own.rough.you.whole exit 0 (free before 2856 MB) 8:11:29 AM
+tip.film.you.whole exit 0 (free before 2856 MB) 8:12:39 AM
+own.film.you.whole exit 0 (free before 2856 MB) 8:14:23 AM
+PART whole you done 8:14:25 AM
+tip.rough.laugh.whole exit 0 (free before 2856 MB) 8:14:52 AM
+own.rough.laugh.whole exit 0 (free before 2856 MB) 8:15:20 AM
+tip.film.laugh.whole exit 0 (free before 2856 MB) 8:16:53 AM
+own.film.laugh.whole exit 0 (free before 2856 MB) 8:18:43 AM
+PART whole laugh done 8:18:46 AM
+tip.rough.speech.whole exit 0 (free before 2856 MB) 8:19:07 AM
+own.rough.speech.whole exit 0 (free before 2856 MB) 8:19:33 AM
+tip.film.speech.whole exit 0 (free before 2856 MB) 8:21:05 AM
+own.film.speech.whole exit 0 (free before 2855 MB) 8:22:54 AM
+PART whole speech done 8:22:57 AM
+tip.rough.rest.whole exit 0 (free before 2855 MB) 8:23:18 AM
+own.rough.rest.whole exit 0 (free before 2855 MB) 8:23:45 AM
+tip.film.rest.whole exit 0 (free before 2855 MB) 8:25:01 AM
+own.film.rest.whole exit 0 (free before 2855 MB) 8:26:42 AM
+PART whole rest done 8:26:44 AM
+tip.rough.you.close exit 0 (free before 2855 MB) 8:27:02 AM
+own.rough.you.close exit 0 (free before 2855 MB) 8:27:26 AM
+tip.film.you.close exit 0 (free before 2855 MB) 8:27:59 AM
+own.film.you.close exit 0 (free before 2854 MB) 8:28:38 AM
+tip.rough.laugh.close exit 0 (free before 2854 MB) 8:28:58 AM
+own.rough.laugh.close exit 0 (free before 2854 MB) 8:29:19 AM
+tip.film.laugh.close exit 0 (free before 2854 MB) 8:29:55 AM
+own.film.laugh.close exit 0 (free before 2854 MB) 8:30:40 AM
+tip.rough.speech.close exit 0 (free before 2854 MB) 8:30:57 AM
+own.rough.speech.close exit 0 (free before 2854 MB) 8:31:15 AM
+tip.film.speech.close exit 0 (free before 2854 MB) 8:31:51 AM
+own.film.speech.close exit 0 (free before 2854 MB) 8:32:36 AM
+tip.rough.rest.close exit 0 (free before 2854 MB) 8:32:50 AM
+own.rough.rest.close exit 0 (free before 2854 MB) 8:33:08 AM
+tip.film.rest.close exit 0 (free before 2854 MB) 8:33:37 AM
+own.film.rest.close exit 0 (free before 2854 MB) 8:34:18 AM
+PART close done 8:34:18 AM
+tipst.rough.you.whole exit 0 (free before 2854 MB) 8:34:33 AM
+tipst.film.you.whole exit 0 (free before 2854 MB) 8:34:59 AM
+tipst.rough.laugh.whole exit 0 (free before 2854 MB) 8:35:14 AM
+tipst.film.laugh.whole exit 0 (free before 2854 MB) 8:35:49 AM
+tipst.rough.speech.whole exit 0 (free before 2854 MB) 8:36:03 AM
+tipst.film.speech.whole exit 0 (free before 2854 MB) 8:36:41 AM
+tipst.rough.rest.whole exit 0 (free before 2854 MB) 8:36:57 AM
+tipst.film.rest.whole exit 0 (free before 2854 MB) 8:37:27 AM
+PART tipst done 8:37:27 AM
+trees: j2 0 j3 0 main-tracked 0 files differing; free 2854 MB; done 8:37:27 AM

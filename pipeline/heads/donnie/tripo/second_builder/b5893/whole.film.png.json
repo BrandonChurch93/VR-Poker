@@ -1,0 +1,92 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/sheet_of_stills_side_by_side_at_1x.py",
+ "crop": [
+  600,
+  100,
+  1099,
+  759
+ ],
+ "scaling": "none, px for px",
+ "filter": "none",
+ "strip": "14 px above each cell: column, row, file name",
+ "cells": [
+  {
+   "row": "rest",
+   "column": "tip",
+   "still": "/dev/shm/rr3/t6/tip.film.rest.whole.png",
+   "stillSha256": "7382934c16e2562102ece9ac7031f7e19d8bcd442f35d2e427e59dd025f523ae"
+  },
+  {
+   "row": "rest",
+   "column": "own",
+   "still": "/dev/shm/rr3/t6/own.film.rest.whole.png",
+   "stillSha256": "521140741547a779033385ada5d07806a59a5aa6f199e1ac30f1f528ed878e19"
+  },
+  {
+   "row": "rest",
+   "column": "tipst",
+   "still": "/dev/shm/rr3/t6/tipst.film.rest.whole.png",
+   "stillSha256": "0f8cd2760e9c588cabf64650eb5f5a3e63bbff008bb05658e483bb1fe79ec3c1"
+  },
+  {
+   "row": "you",
+   "column": "tip",
+   "still": "/dev/shm/rr3/t6/tip.film.you.whole.png",
+   "stillSha256": "6def666832d64ccbcd1ec4f3002e7a28230c0c54fd3880a31a6ab6543fe8575f"
+  },
+  {
+   "row": "you",
+   "column": "own",
+   "still": "/dev/shm/rr3/t6/own.film.you.whole.png",
+   "stillSha256": "09e830223abe70170fe9660ee7ea02bd90247e8f3a1b20b9a8ed3a6baf863f0f"
+  },
+  {
+   "row": "you",
+   "column": "tipst",
+   "still": "/dev/shm/rr3/t6/tipst.film.you.whole.png",
+   "stillSha256": "834f2df94a58fa465a5438230cf7d63e8db6b664704be586b4ce6c411a6ed148"
+  },
+  {
+   "row": "laugh",
+   "column": "tip",
+   "still": "/dev/shm/rr3/t6/tip.film.laugh.whole.png",
+   "stillSha256": "ae472c3d31dd58b3088edf04e72dbcfe39c03ee28eb706f68f43a1825823a9e2"
+  },
+  {
+   "row": "laugh",
+   "column": "own",
+   "still": "/dev/shm/rr3/t6/own.film.laugh.whole.png",
+   "stillSha256": "8088de863cb001be7c37d29f795b4b6502ff472898810f437d63409287a64bd1"
+  },
+  {
+   "row": "laugh",
+   "column": "tipst",
+   "still": "/dev/shm/rr3/t6/tipst.film.laugh.whole.png",
+   "stillSha256": "40b7fe93d8bd560298ef523e9e0c6db159e094abac192f07d00d2aeaa8fd0dd6"
+  },
+  {
+   "row": "speech",
+   "column": "tip",
+   "still": "/dev/shm/rr3/t6/tip.film.speech.whole.png",
+   "stillSha256": "8f95894e57d657b5959a2d0492bdd9a0e82b5a24603fd08cacd1244105f56971"
+  },
+  {
+   "row": "speech",
+   "column": "own",
+   "still": "/dev/shm/rr3/t6/own.film.speech.whole.png",
+   "stillSha256": "c2d42f271b047f94bdc50a8f0dc5d188bc4c9b1e7f7c6ce88307bcea3963fdc9"
+  },
+  {
+   "row": "speech",
+   "column": "tipst",
+   "still": "/dev/shm/rr3/t6/tipst.film.speech.whole.png",
+   "stillSha256": "6e6708484c317d0881de93f2fe41957e4dabf8a8051766bd3db690bbf3287403"
+  }
+ ],
+ "sheet": "/dev/shm/rr3/t6s/whole.film.png",
+ "sheetSha256": "e91cbb556375f90e3e4fc8ac5412a65ff2cafd7790283d5a01a6ea45006cc7e3",
+ "sheetPx": [
+  1500,
+  2696
+ ]
+}

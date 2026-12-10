@@ -1,0 +1,44 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/sheet_of_stills_side_by_side_at_1x.py",
+ "crop": [
+  400,
+  0,
+  1399,
+  899
+ ],
+ "scaling": "none, px for px",
+ "filter": "none",
+ "strip": "14 px above each cell: column, row, file name",
+ "cells": [
+  {
+   "row": "laugh",
+   "column": "tip",
+   "still": "/dev/shm/rr3/t6/tip.film.laugh.close.png",
+   "stillSha256": "74ab0c9a87c380b5e0ea4fcaabbfc009fe803c66e48561fd90b0f393d2c7885e"
+  },
+  {
+   "row": "laugh",
+   "column": "own",
+   "still": "/dev/shm/rr3/t6/own.film.laugh.close.png",
+   "stillSha256": "776cee417dc18f1441e4b9b708a66020bb5313cf901988321b48c33c78f564c9"
+  },
+  {
+   "row": "speech",
+   "column": "tip",
+   "still": "/dev/shm/rr3/t6/tip.film.speech.close.png",
+   "stillSha256": "1e822d373c279364c7431f79ec94242b41627355fe810bbe33c0c8c67cbb9fa7"
+  },
+  {
+   "row": "speech",
+   "column": "own",
+   "still": "/dev/shm/rr3/t6/own.film.speech.close.png",
+   "stillSha256": "2252e4ddec74c0fe61a95a74ae509223730127179f041c38856eeef7c99f1abd"
+  }
+ ],
+ "sheet": "/dev/shm/rr3/t6s/close.film.laugh_speech.png",
+ "sheetSha256": "55a82f79fa8dabb4c841bd15905f952a1ae2f325cd76352a2b31a9f5b8f94e51",
+ "sheetPx": [
+  2000,
+  1828
+ ]
+}

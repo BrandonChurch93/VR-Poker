@@ -1,0 +1,363 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/ring_still_root_named_flat_by_bit_planes.mjs",
+ "drawerAsked": "gl",
+ "lightsTsPlacesThatHeldTheLine": 6,
+ "sceneRootNamed": true,
+ "mountInTheRoom": {
+  "placeM": [
+   0.80326,
+   1.27953,
+   -0.00164
+  ],
+  "faces": [
+   -0.94299,
+   -0.33282,
+   0.00242
+  ],
+  "up": [
+   -0.33282,
+   0.94299,
+   0.00085
+  ]
+ },
+ "donnieFieldsAfterTheStill": {
+  "action": "idle",
+  "actionSince": 0,
+  "actionUntil": 0,
+  "lookPoint": [
+   0,
+   0.74,
+   0
+  ],
+  "lookFromPoint": [
+   0,
+   0.74,
+   0
+  ],
+  "lookFromEyes": [
+   0,
+   0.74,
+   0
+  ],
+  "lookFromShoulders": [
+   0,
+   0.74,
+   0
+  ],
+  "lookFromStand": [
+   0,
+   0.74,
+   0
+  ],
+  "lookSince": 1080,
+  "lineId": null,
+  "variant": 0,
+  "before": {
+   "action": "look at his cards",
+   "since": 4292
+  },
+  "befores": 1,
+  "tick": 1260,
+  "keys": 45
+ },
+ "checkout": {
+  "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+  "parents": [
+   "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "page": "?mode=capture&preset=hand.before-draw&seed=1987&tier=rough&w=1600&h=900",
+ "tier": "rough",
+ "head": {
+  "file": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "timesAsked": 1
+ },
+ "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 13.3
+ },
+ "px": [
+  1600,
+  900
+ ],
+ "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look on [0,0.74,0] from [0,0.74,0] (the three from-points) since 1080; still of view eyes",
+ "angle": "the number 13.3 handed to the page's setCamera from the place given; seat_angle.py reads what upright angle the picture has",
+ "eyeShapes": "the page's own at that state",
+ "eyeShapesThePageHadSetAtTheStill": {
+  "eyeBlinkLeft": 0.0716,
+  "eyeLookDownLeft": 0.3093,
+  "eyeLookInLeft": 0.1119,
+  "eyeBlinkRight": 0.0716,
+  "eyeLookDownRight": 0.3093,
+  "eyeLookInRight": 0.0764
+ },
+ "ballsTurnAtTheStillDeg": {
+  "eyeball_L": {
+   "downInTheNodesOwnAxes": 16.08,
+   "toHisLeft": -3.36
+  },
+  "eyeball_R": {
+   "downInTheNodesOwnAxes": 16.08,
+   "toHisLeft": 2.29
+  }
+ },
+ "eyeballsMiddlesInTheRoomM": {
+  "eyeball_L": [
+   0.75294,
+   1.2634,
+   0.04127
+  ],
+  "eyeball_R": [
+   0.75343,
+   1.26208,
+   -0.04561
+  ]
+ },
+ "lookHeldOnM": [
+  0,
+  0.74,
+  0
+ ],
+ "eyeballsInTheRoom": {
+  "eyeball_L": {
+   "world": [
+    -0.052666,
+    -0.0194919,
+    0.9984219,
+    0,
+    -0.5806193,
+    0.8140419,
+    -0.014735,
+    0,
+    -0.8124701,
+    -0.5804792,
+    -0.0541897,
+    0,
+    0.7529422,
+    1.263398,
+    0.0412732,
+    1
+   ],
+   "hangsOn": "donnie_head",
+   "hangsOnWorld": [
+    0.0025654,
+    0,
+    0.9999967,
+    0,
+    -0.3328181,
+    0.9429908,
+    0.0008538,
+    0,
+    -0.9429876,
+    -0.3328193,
+    0.0024192,
+    0,
+    0.7353624,
+    1.2555645,
+    -0.0014697,
+    1
+   ],
+   "turn": [
+    0.1398294,
+    -0.0290075,
+    0.0040981,
+    0.9897421
+   ]
+  },
+  "eyeball_R": {
+   "world": [
+    0.0402988,
+    0.0133184,
+    0.9990989,
+    0,
+    -0.5807884,
+    0.8139575,
+    0.0125758,
+    0,
+    -0.8130565,
+    -0.580772,
+    0.0405367,
+    0,
+    0.7534333,
+    1.2620802,
+    -0.04561,
+    1
+   ],
+   "hangsOn": "donnie_head",
+   "hangsOnWorld": [
+    0.0025654,
+    0,
+    0.9999967,
+    0,
+    -0.3328181,
+    0.9429908,
+    0.0008538,
+    0,
+    -0.9429876,
+    -0.3328193,
+    0.0024192,
+    0,
+    0.7353624,
+    1.2555645,
+    -0.0014697,
+    1
+   ],
+   "turn": [
+    0.1398614,
+    0.0198157,
+    -0.0027995,
+    0.9899688
+   ]
+  }
+ },
+ "lights": [
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-sal",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    2.51,
+    -0.76
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-sal",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1.27,
+    0.25
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-vince",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.76,
+    2.51,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-vince",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.25,
+    1.27,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-donnie",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.76,
+    2.51,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-donnie",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.25,
+    1.27,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.lamp",
+   "strength": 4.1074,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1.61,
+    0
+   ],
+   "castsShadow": true,
+   "seen": true
+  },
+  {
+   "kind": "PointLight",
+   "name": "world.light.neon",
+   "strength": 11.94,
+   "colour": "#ff3d8c",
+   "placeM": [
+    1.27,
+    1.83,
+    -2.77
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "HemisphereLight",
+   "name": "world.light.fill",
+   "strength": 1.5,
+   "colour": "#6a5a4a",
+   "placeM": [
+    0,
+    1,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "HemisphereLight",
+   "name": "world.light.lamp-bounce",
+   "strength": 1.176,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  }
+ ],
+ "face": {
+  "name": "rest, the look held on the place given",
+  "shapes": {}
+ },
+ "pageErrors": [],
+ "pngSha256": "44349dc0f288ce2b0f0445ea81f858b19c1ce46f5997661da5fc8a73010516a3"
+}
