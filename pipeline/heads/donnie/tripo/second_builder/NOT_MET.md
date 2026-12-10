@@ -1459,3 +1459,62 @@ amount and the width changed). Bars, written before the build:
   reads under the standing head (B4920).
 
 A bar not met is said by its name and value; nothing is placed.
+
+## Trial q1 (the dip) is NOT BUILT (B5733 (2), 1:06 AM MT, Dec 10)
+
+The lead said no at 1:06 AM: a trial forecast to break two bars for
+under a px is not built. The dip is closed as measured and not
+mended. It stays in the list of what differs, by name and number:
+the copy +2.00 px (0.0183 W), the standing film at the laugh's peak
++1.00 px (0.0081 W); by my sum the film lacks 1.27 px, 0.74 mm.
+No file q1 was made. Bars Q1 to Q5 above were never read.
+
+## The hard step at the edges: lit against unlit (B5733 (3), 1:17 AM MT, Dec 10)
+
+A read on scratch, no build, no proof committed (the lead's word).
+The standing fitted film c2ba657f over the second mouth's tree
+(c72fe573a), the laugh's peak, gl, the seat, 26.3, 1600 x 900.
+Tools: ring_still_colour_picture_alone.mjs, edge_width_by_columns.py
+(this folder), ring_still_lights_changed.mjs, and the twice-px
+reader of 3ba59ae08. Stills in /dev/shm/g/un (scratch).
+Bands: the mustache's lower edge 720,505 to 890,525 (3,400 px);
+the lip's lower edge 725,525 to 885,538 (2,080 px). The copy of F3:
+1720,472 to 1870,492 and 1725,492 to 1865,505.
+
+MEASURED, px differing over 8, the still against twice the px halved:
+- mustache: lit 578 (295 at or beside an edge px, 283 away);
+  unlit 256 (250, 6).
+- lip: lit 48 (47, 1); unlit 59 (47, 12).
+
+MEASURED, the edge's width (a column's span of Lum, 90th less 10th
+percentile, over its greatest step between two px; the median):
+- mustache: lit 1.46 px, unlit 2.22 px, copy 2.03 px; shadows of
+  all 10 lights held off 1.45 px; the normal picture taken off
+  (the light stays) 1.84 px.
+- lip: lit 1.40 px (span 63.59), unlit 1.88 px (span 32.72, on 102
+  of 160 columns), copy 3.42 px; shadows off 1.28 px; normal
+  picture off 1.48 px.
+- column x 800 under the mustache, Lum: lit 183, 184 on the first
+  two skin px; normal picture off 101, 116; unlit 151, 166.
+- at rest, lit, front (the notch stills of cfc8e4467's read), band
+  600,610 to 730,634: the film 1.36 px, Brandon's file 1.36 px;
+  the colour picture alone 2.15 px and 2.33 px.
+- the head's colour picture is 2048 x 2048, 4.41 texels a mm at
+  the mustache (median of 226 triangles), 2.58 texels a px.
+- a draw asked with the tone curve on the unlit material differs
+  from the unlit still in 0 px: the page's Sampler lays its curve
+  on every still after the draw (STATED by src/core/sampler.ts).
+  My 1:13 AM mail said the unlit still has no tone curve: that
+  was wrong, corrected by mail at 1:17 AM.
+
+What follows from the numbers:
+- the mustache's step goes unlit, to the copy's width. It is the
+  light's, laid on the normal picture; not a cast shadow's. The
+  normal picture is from Brandon's file, and his own file under the
+  same light reads the same width at rest. This build does not
+  make it. No trial of mine (B970).
+- the lip's lower edge: about half its span is the light's. What
+  stands unlit is the border of the skin's draw against the
+  teeth's draw: the mesh's, no picture crosses it. ONE trial: none
+  on the head file; forecast unlit 0 px.
+- UNKNOWN: the same on ss (read next).

@@ -695,3 +695,13 @@ State at 12:29 PM MT, Dec 9:
   bars Q1 to Q5 are in NOT_MET.md before any build. I build q1
   on scratch from 1:15 AM unless the lead says no: job file
   /dev/shm/q/gen/1009.q1_build.sh (not queued before 1:15).
+
+- 1:17 AM MT, Dec 10: B5733 (1:06 AM): NO to q1; it was not built
+  (job file removed, no file q1 made). The dip is closed as
+  measured, not mended. B5733 (3): the hard step read lit against
+  unlit on scratch (/dev/shm/g/un; jobs 1009 to 1013); numbers in
+  NOT_MET.md; mailed 1:13 and 1:17 AM (the second corrects the
+  first on the tone curve). No proof committed, by the lead's
+  word; the two tools are here by B3599. Next: the same widths on
+  ss, on scratch; then no build until the lead rules. Next queue
+  number 1014.
