@@ -1,0 +1,59 @@
+lips_line_unlit.print.txt -- the line's px, lit luma in the still against its unlit colour by the raster, BARE and C, both tiers; no draw, no page. Notes and tool pushed before the run. Written 12:37:53 PM MT, Dec 10. No line of this print is cut. No word on how a state reads to the eye.
+BEFORE 12:37:24 PM: mem avail 7106 MB; root free 1939M; shm free 3896M
+stderr of the run: 0 B
+
+SUMMARY: state | tier | px all of kind 3 (skin behind the lips, its own paint): columns; unlit least, middle, greatest; ln least, middle, greatest; ln / unlit middle | the same over all 11 columns
+BARE | film  | all 64 cells kind 3: 4 columns; unlit 79.3, 93.6, 105.6; ln 25.5, 34.7, 39.8; ln / unlit middle 0.356 | all 11 columns: unlit 79.3, 105.6, 142.4; ln 25.5, 43.0, 69.9; ln / unlit middle 0.482
+BARE | rough | all 64 cells kind 3: 8 columns; unlit 117.8, 131.9, 140.6; ln 54.1, 60.0, 76.0; ln / unlit middle 0.474 | all 11 columns: unlit 117.8, 132.2, 140.6; ln 54.1, 61.0, 76.0; ln / unlit middle 0.472
+C    | film  | all 64 cells kind 3: 0 columns; unlit -; ln -; ln / unlit middle - | all 11 columns: unlit 144.4, 145.3, 147.3; ln 71.9, 74.8, 87.1; ln / unlit middle 0.517
+C    | rough | all 64 cells kind 3: 0 columns; unlit -; ln -; ln / unlit middle - | all 11 columns: unlit 142.4, 143.4, 144.7; ln 65.0, 69.9, 88.1; ln / unlit middle 0.487
+
+COLUMNS: state | tier | x | y1 | ln | cells by kind | unlit | unlit3 | unlit1 | ln / unlit   (kinds: 1 showing skin, its own paint; 3 skin behind the lips, its own paint; 12 skin behind the lips, FLAT paint, a corner off the line; others as shade_sum.py's NAMES)
+== BARE film | row y 366 | still /tmp/vh/lower4/drawB/vince_film_seat_rest.png | pose /tmp/vh/pw/restb.film.json
+   BARE | film | x 637 | 366 |   43.0 | 3:60,12:4 |  107.1 |  104.0 |    nan | 0.402
+   BARE | film | x 638 | 366 |   33.0 | 3:64 |   90.0 |   90.0 |    nan | 0.367
+   BARE | film | x 639 | 366 |   40.8 | 3:60,12:4 |   84.7 |   78.3 |    nan | 0.482
+   BARE | film | x 640 | 366 |   57.9 | 3:56,12:8 |  101.1 |   93.0 |    nan | 0.573
+   BARE | film | x 641 | 365 |   69.9 | 1:43,3:21 |  142.4 |  140.4 |  143.4 | 0.491
+   BARE | film | x 642 | 365 |   66.5 | 3:38,1:26 |  137.7 |  133.3 |  144.4 | 0.483
+   BARE | film | x 643 | 365 |   68.9 | 3:41,1:23 |  139.1 |  136.7 |  143.4 | 0.495
+   BARE | film | x 644 | 365 |   69.9 | 1:41,3:23 |  142.4 |  139.4 |  143.4 | 0.491
+   BARE | film | x 645 | 366 |   36.5 | 3:64 |  105.6 |  105.6 |    nan | 0.345
+   BARE | film | x 646 | 366 |   25.5 | 3:64 |   79.3 |   79.3 |    nan | 0.321
+   BARE | film | x 647 | 366 |   39.8 | 3:64 |   97.1 |   97.1 |    nan | 0.410
+== BARE rough | row y 365 | still /tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png | pose /tmp/vh/pw/restb.rough.json
+   BARE | rough | x 637 | 365 |   60.3 | 3:64 |  140.6 |  140.6 |    nan | 0.429
+   BARE | rough | x 638 | 366 |   54.1 | 3:64 |  124.6 |  124.6 |    nan | 0.434
+   BARE | rough | x 639 | 366 |   63.9 | 3:64 |  132.2 |  132.2 |    nan | 0.484
+   BARE | rough | x 640 | 366 |   65.7 | 3:61,12:3 |  130.5 |  129.6 |    nan | 0.504
+   BARE | rough | x 641 | 365 |   76.0 | 3:64 |  140.4 |  140.4 |    nan | 0.541
+   BARE | rough | x 642 | 365 |   62.1 | 3:64 |  131.7 |  131.7 |    nan | 0.472
+   BARE | rough | x 643 | 365 |   55.4 | 3:64 |  133.1 |  133.1 |    nan | 0.416
+   BARE | rough | x 644 | 365 |   61.0 | 3:50,1:14 |  136.2 |  134.3 |  142.4 | 0.448
+   BARE | rough | x 645 | 365 |   61.9 | 1:34,3:30 |  137.1 |  129.4 |  143.1 | 0.452
+   BARE | rough | x 646 | 366 |   59.6 | 3:64 |  125.1 |  125.1 |    nan | 0.477
+   BARE | rough | x 647 | 366 |   59.1 | 3:64 |  117.8 |  117.8 |    nan | 0.502
+== C film | row y 365 | still /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png | pose /tmp/vh/joinrest/L_C_film/restb.film.json
+   C | film | x 637 | 365 |   71.9 | 1:48,3:16 |  144.6 |  143.5 |  145.4 | 0.497
+   C | film | x 638 | 365 |   71.9 | 1:48,3:16 |  144.4 |  143.4 |  144.6 | 0.498
+   C | film | x 639 | 365 |   72.1 | 1:54,3:10 |  144.6 |  143.4 |  144.6 | 0.499
+   C | film | x 640 | 365 |   74.8 | 1:64 |  144.6 |    nan |  144.6 | 0.517
+   C | film | x 641 | 365 |   79.7 | 1:64 |  145.3 |    nan |  145.3 | 0.549
+   C | film | x 642 | 365 |   86.1 | 1:61,3:3 |  147.3 |  142.4 |  147.3 | 0.584
+   C | film | x 643 | 365 |   87.1 | 1:58,3:6 |  147.3 |  142.4 |  148.3 | 0.591
+   C | film | x 644 | 365 |   83.9 | 1:64 |  147.3 |    nan |  147.3 | 0.570
+   C | film | x 645 | 365 |   79.0 | 1:64 |  147.2 |    nan |  147.2 | 0.537
+   C | film | x 646 | 365 |   74.8 | 1:60,3:4 |  146.3 |  143.4 |  146.3 | 0.511
+   C | film | x 647 | 365 |   72.6 | 1:56,3:8 |  145.3 |  143.4 |  145.3 | 0.500
+== C rough | row y 365 | still /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png | pose /tmp/vh/joinrest/L_C_rough/restb.rough.json
+   C | rough | x 637 | 365 |   65.0 | 3:35,1:29 |  144.7 |  144.5 |  145.4 | 0.449
+   C | rough | x 638 | 365 |   69.9 | 1:40,3:24 |  143.4 |  142.4 |  143.4 | 0.487
+   C | rough | x 639 | 365 |   72.9 | 3:36,1:28 |  143.4 |  142.4 |  144.4 | 0.508
+   C | rough | x 640 | 365 |   78.0 | 3:52,1:12 |  143.4 |  142.4 |  144.4 | 0.544
+   C | rough | x 641 | 365 |   88.1 | 3:63,1:1 |  142.4 |  142.4 |  143.4 | 0.619
+   C | rough | x 642 | 365 |   77.0 | 3:62,1:2 |  142.4 |  142.4 |  144.4 | 0.541
+   C | rough | x 643 | 365 |   68.9 | 3:37,1:27 |  143.4 |  141.7 |  145.1 | 0.481
+   C | rough | x 644 | 365 |   70.9 | 1:53,3:11 |  144.1 |  140.5 |  144.4 | 0.492
+   C | rough | x 645 | 365 |   69.9 | 1:64 |  144.4 |    nan |  144.4 | 0.484
+   C | rough | x 646 | 365 |   68.1 | 1:64 |  144.6 |    nan |  144.6 | 0.471
+   C | rough | x 647 | 365 |   68.4 | 1:56,3:8 |  144.1 |  143.1 |  144.1 | 0.474
