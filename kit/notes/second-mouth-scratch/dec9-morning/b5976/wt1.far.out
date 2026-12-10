@@ -1,0 +1,15 @@
+wt1.far.out, the second mouth's builder, Dec 10, read at 3:41 PM MT. Trial wt1 (commit 56ac3ceb; film f616c3b4): the far dots film draw, bar (d). Draw: CAP ended after 717 s; wtJ 4afd7ee6e stray 0 3:40:57 PM.
+MEASURED: python3 -B wt1_farcmp.py <the base's far_read.film.log> far_wt1.film.log (tool d075e923, pushed before this run)
+
+base : Tests  5 failed | 6 passed | 1 expected fail | 8 skipped (20); rows read 20
+trial: Tests  5 failed | 6 passed | 1 expected fail | 8 skipped (20); rows read 20
+rows whose state differs: 0
+lines of numbers: base 17, trial 17; trial lines word for word in the base's: 17
+   trial tick 40: opening 2801 px, teeth colours 0, clause (b) 9, slit 0, dots 0
+   trial tick 40: opening 2801 px, teeth colours 0, clause (b) 9, slit 0, dots 0
+   trial tick 71: opening 8252 px, teeth colours 0, clause (b) 0, slit 0, dots 0
+   trial tick 71: opening 8252 px, teeth colours 0, clause (b) 0, slit 0, dots 0
+   trial tick 100: opening 9370 px, teeth colours 0, clause (b) 2, slit 0, dots 0
+   trial tick 100: opening 9370 px, teeth colours 0, clause (b) 2, slit 0, dots 0
+   trial tick 125: opening 853 px, teeth colours 30, clause (b) 31, slit 22, dots 0
+   trial tick 125: opening 853 px, teeth colours 30, clause (b) 31, slit 22, dots 0
