@@ -1,0 +1,90 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/stills_px_that_differ_with_their_places.py",
+ "says": "after B5822 (2): seat, 26.3, ss, rough 0ede6f9a, eyeLookOutRight and eyeLookInLeft at 0.9",
+ "rows": [
+  {
+   "pair": "less42at26ss",
+   "a": "/dev/shm/rr3/a0/with.ss.26.png",
+   "b": "/dev/shm/rr3/a0/less42.ss.26.png",
+   "aSha256": "9d1e5df5ce5ecc03467c52c51292693162991548faf2687cb67f8c781b73fd70",
+   "bSha256": "87697d60a3178b4add83388bcfb60b35a8fdd9b9f2be99c0a66632298d533c90",
+   "px": [
+    1600,
+    900
+   ],
+   "pxThatDiffer": 11,
+   "over8": 11,
+   "over16": 11,
+   "over32": 11,
+   "greatest": 240,
+   "box": [
+    706,
+    396,
+    709,
+    404
+   ],
+   "splitAtColumn": 777,
+   "leftOfTheSplit": 11,
+   "rightOfTheSplit": 0,
+   "over8LeftOfTheSplit": 11,
+   "over8RightOfTheSplit": 0,
+   "places": [
+    [
+     709,
+     396,
+     191
+    ],
+    [
+     707,
+     399,
+     161
+    ],
+    [
+     707,
+     400,
+     231
+    ],
+    [
+     708,
+     400,
+     231
+    ],
+    [
+     706,
+     401,
+     223
+    ],
+    [
+     708,
+     401,
+     232
+    ],
+    [
+     707,
+     402,
+     238
+    ],
+    [
+     708,
+     402,
+     232
+    ],
+    [
+     708,
+     403,
+     240
+    ],
+    [
+     709,
+     403,
+     232
+    ],
+    [
+     709,
+     404,
+     231
+    ]
+   ]
+  }
+ ]
+}

@@ -906,3 +906,7 @@ State at 12:29 PM MT, Dec 9:
   lines 402, 403). The rough drawn at eyeLookOutRight 0.9 with and without the area-0 triangles (job 1065, scratch stills in
   /dev/shm/rr3/a0, not in git): 10 px at 26.3 and 32 px at 13.3 differ, each 0, 0, 0 in the standing file's still. Not
   mended. Next queue number 1066.
+- 5:13 AM MT, Dec 10: drawer ss gives the same (11 px at 26.3, 34 at 13.3, each 0, 0, 0). By files
+  (`points_with_a_normal_of_length_0_by_files.py`): the rough's head draw has 248 points whose NORMAL has length 0, the
+  film's 466, Brandon's file 0; 20 of the 42 named triangles have all three corners so. Not mended (the normals road is
+  closed). Next queue number 1068.

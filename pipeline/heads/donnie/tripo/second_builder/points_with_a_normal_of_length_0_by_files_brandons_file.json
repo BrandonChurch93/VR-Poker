@@ -1,0 +1,40 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/points_with_a_normal_of_length_0_by_files.py",
+ "says": "Brandons file in frame (never in git)",
+ "checkout": {
+  "commit": "67b4c2fd7e44bc305aeffb529e60187a997fb5d7",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "file": {
+  "path": "/tmp/tripo/his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "namedFrom": [],
+ "draws": [
+  {
+   "draw": "his",
+   "points": 1575595,
+   "pointsWithANormalOfLength0": 0,
+   "pointsWithALengthNeither0Nor1": 0,
+   "triangles": 3088604,
+   "trianglesOfArea0AtRest": 0,
+   "trianglesByCornersOfNormal0": {
+    "1": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "2": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "3": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    }
+   },
+   "trianglesOfArea0AtRestWithNoCornerOfNormal0": 0,
+   "shapes": 0,
+   "shapesThatCarryNormals": 0
+  }
+ ]
+}

@@ -2960,3 +2960,48 @@ at 13.3 by the outer corner of his right eye, where the stills without them show
 UNKNOWN: why the drawer gives 0, 0, 0 there (not read); the same on the drawer ss (not drawn); the same with the eyeball
 turned out, or in a state play itself makes; at his left eye in a look to his left (not drawn; the count reads 9 px at
 13.3); whether a reader sees it at 1x. A found thing, not mended; no bar; no head file changed; no film byte changed.
+
+## 5:13 AM MT, Dec 10: the same scratch stills on the drawer ss; what the FILES hold at those triangles' points (reads; no mend)
+
+### The drawer ss (job 1066, `job_1066_area0_drawn_on_ss.sh`; scratch stills, not a proof, sent to no one, not in git)
+
+The same tree, state, seat and files as job 1065, drawer ss. MEASURED by `stills_px_that_differ_with_their_places.py`'s
+print (`scratch_b5822_area0_drawn_px_that_differ_at_26_ss.json`, `..._at_13_ss.json`):
+
+| pair | px that differ | greatest of 255 | box |
+|---|---|---|---|
+| 13.3, the standing file drawn twice | 0 | 0 | none |
+| 26.3, standing against without the 42 | 11 | 240 | 706, 396 to 709, 404 |
+| 13.3, standing against without the 42 | 34 | 255 | 613, 346 to 619, 359 |
+
+All at his right eye; all over 32. MEASURED by my own read of the px (numpy): in the standing file's stills all 11 and all
+34 are 0, 0, 0; without the 42 their mean is 222, 185, 167 and 229, 194, 178. So both drawers give px of 0, 0, 0 there
+(gl 10 and 32; ss 11 and 34).
+
+### What the files hold: points whose NORMAL has length 0
+
+Tool `points_with_a_normal_of_length_0_by_files.py` (pushed first, 67b4c2fd7; job 1067 from that commit, 0 files differing
+by its records). Proofs: `points_with_a_normal_of_length_0_by_files_standing_rough.json`, `..._standing_film.json`,
+`..._brandons_file.json`. MEASURED by the tool's print, the draw "head" (every other draw of both files reads 0):
+
+| file | points | normal of length 0 | triangles of area 0 at rest with 1, 2, 3 such corners | not of area 0 at rest with 1, 2, 3 | area 0 with none | shapes that carry normals |
+|---|---|---|---|---|---|---|
+| rough 0ede6f9a | 6,677 | 248 | 94, 143, 354 | 4, 3, 0 | 82 | 0 of 57 |
+| film ecafd11e | 15,756 | 466 | 191, 224, 674 | 14, 4, 2 | 170 | 0 of 67 |
+| Brandon's file | 1,575,595 | 0 | 0, 0, 0 | 0, 0, 0 | 0 | none |
+
+- Of the 42 triangles the reads name on the rough: 20 have all three corners of normal 0, 8 two, 10 one, 4 none; of their
+  71 points 40 have a normal of length 0.
+- The points of normal 0 stand in the box -62.4, -4.9, -10.3 to 61.2, 3.8, -2.3 (rough) and -61.4, -5.6, -8.9 to 59.5,
+  3.7, -2.3 (film): the lids' edges.
+- No shape carries normals, so by the files a normal of length 0 is of length 0 at every state.
+- Triangles NOT of area 0 at rest with such a corner: rough 7 (five of 0.5785 mm2 at 29.7, -1.1, -4.9; two of 33.3326 mm2
+  at 40.8, 2.7, -3.7, one corner each); film 20 (two of 58.0052 mm2 at -42.2, -4.2, -4.4, one corner each; two with ALL
+  three corners: 0.0933 mm2 at 58.3, -4.5, -7.6 and 0.0826 mm2 at -58.5, -5.1, -6.5).
+
+STATED, not measured: a normal of length 0 cannot be made a unit normal by a drawer, and a triangle whose three corners
+carry it has no normal to light by; that fits px of 0, 0, 0, but the cause is NOT read at the drawer, so it stays UNKNOWN.
+UNKNOWN also: whether the film's two triangles with all three corners of normal 0 stand at the front from the seat at rest
+or in a state (they are not of area 0 at rest, so the reads of 4:41 and 4:47 AM did not hold them); which step of the
+pipeline wrote normals of length 0 (not read). B4600, B4605, B5546: the rest skin's normals are not changed and the
+normals road stays closed: nothing is mended, no trial is made, no head file is changed.

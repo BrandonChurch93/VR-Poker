@@ -1,0 +1,228 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/stills_px_that_differ_with_their_places.py",
+ "says": "after B5822 (2): seat, 13.3, ss, rough 0ede6f9a, eyeLookOutRight and eyeLookInLeft at 0.9",
+ "rows": [
+  {
+   "pair": "again13ss",
+   "a": "/dev/shm/rr3/a0/with.ss.13.png",
+   "b": "/dev/shm/rr3/a0/again.ss.13.png",
+   "aSha256": "7deada50ce899d6fa6e22cb78aae66327b009b83682d896e086224eff9b464e9",
+   "bSha256": "7deada50ce899d6fa6e22cb78aae66327b009b83682d896e086224eff9b464e9",
+   "px": [
+    1600,
+    900
+   ],
+   "pxThatDiffer": 0,
+   "over8": 0,
+   "over16": 0,
+   "over32": 0,
+   "greatest": 0,
+   "box": null,
+   "splitAtColumn": 754,
+   "leftOfTheSplit": 0,
+   "rightOfTheSplit": 0,
+   "over8LeftOfTheSplit": 0,
+   "over8RightOfTheSplit": 0,
+   "places": []
+  },
+  {
+   "pair": "less42at13ss",
+   "a": "/dev/shm/rr3/a0/with.ss.13.png",
+   "b": "/dev/shm/rr3/a0/less42.ss.13.png",
+   "aSha256": "7deada50ce899d6fa6e22cb78aae66327b009b83682d896e086224eff9b464e9",
+   "bSha256": "b9c52cbb901240ddbaf21d9ab8a47079158c0a09516b275f93f69d02fc696103",
+   "px": [
+    1600,
+    900
+   ],
+   "pxThatDiffer": 34,
+   "over8": 34,
+   "over16": 34,
+   "over32": 34,
+   "greatest": 255,
+   "box": [
+    613,
+    346,
+    619,
+    359
+   ],
+   "splitAtColumn": 754,
+   "leftOfTheSplit": 34,
+   "rightOfTheSplit": 0,
+   "over8LeftOfTheSplit": 34,
+   "over8RightOfTheSplit": 0,
+   "places": [
+    [
+     616,
+     346,
+     222
+    ],
+    [
+     615,
+     347,
+     213
+    ],
+    [
+     615,
+     348,
+     227
+    ],
+    [
+     616,
+     348,
+     227
+    ],
+    [
+     614,
+     349,
+     163
+    ],
+    [
+     615,
+     349,
+     229
+    ],
+    [
+     614,
+     350,
+     230
+    ],
+    [
+     615,
+     350,
+     230
+    ],
+    [
+     613,
+     351,
+     163
+    ],
+    [
+     614,
+     351,
+     231
+    ],
+    [
+     615,
+     351,
+     231
+    ],
+    [
+     616,
+     351,
+     231
+    ],
+    [
+     613,
+     352,
+     220
+    ],
+    [
+     614,
+     352,
+     232
+    ],
+    [
+     616,
+     352,
+     232
+    ],
+    [
+     613,
+     353,
+     241
+    ],
+    [
+     614,
+     353,
+     232
+    ],
+    [
+     616,
+     353,
+     232
+    ],
+    [
+     614,
+     354,
+     238
+    ],
+    [
+     615,
+     354,
+     232
+    ],
+    [
+     616,
+     354,
+     232
+    ],
+    [
+     615,
+     355,
+     232
+    ],
+    [
+     616,
+     355,
+     232
+    ],
+    [
+     617,
+     355,
+     232
+    ],
+    [
+     615,
+     356,
+     252
+    ],
+    [
+     616,
+     356,
+     232
+    ],
+    [
+     617,
+     356,
+     232
+    ],
+    [
+     616,
+     357,
+     255
+    ],
+    [
+     617,
+     357,
+     232
+    ],
+    [
+     618,
+     357,
+     232
+    ],
+    [
+     617,
+     358,
+     250
+    ],
+    [
+     618,
+     358,
+     231
+    ],
+    [
+     618,
+     359,
+     245
+    ],
+    [
+     619,
+     359,
+     231
+    ]
+   ]
+  }
+ ]
+}

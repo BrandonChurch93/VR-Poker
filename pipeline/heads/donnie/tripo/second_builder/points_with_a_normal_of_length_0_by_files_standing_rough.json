@@ -1,0 +1,213 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/points_with_a_normal_of_length_0_by_files.py",
+ "says": "the standing rough 0ede6f9a; named: the 42 triangles of the reads at 1, 0.5 and 0.9",
+ "checkout": {
+  "commit": "67b4c2fd7e44bc305aeffb529e60187a997fb5d7",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "file": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "namedFrom": [
+  "/dev/shm/g/b4/triangles_of_area_0_at_rest_what_stands_behind_their_px_standing_rough.json",
+  "/dev/shm/g/b4/triangles_of_area_0_at_rest_what_stands_behind_their_px_at_0p9_standing_rough.json"
+ ],
+ "draws": [
+  {
+   "draw": "eyeball_L",
+   "points": 110,
+   "pointsWithANormalOfLength0": 0,
+   "pointsWithALengthNeither0Nor1": 0,
+   "triangles": 216,
+   "trianglesOfArea0AtRest": 0,
+   "trianglesByCornersOfNormal0": {
+    "1": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "2": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "3": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    }
+   },
+   "trianglesOfArea0AtRestWithNoCornerOfNormal0": 0,
+   "shapes": 0,
+   "shapesThatCarryNormals": 0
+  },
+  {
+   "draw": "eyeball_R",
+   "points": 110,
+   "pointsWithANormalOfLength0": 0,
+   "pointsWithALengthNeither0Nor1": 0,
+   "triangles": 216,
+   "trianglesOfArea0AtRest": 0,
+   "trianglesByCornersOfNormal0": {
+    "1": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "2": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "3": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    }
+   },
+   "trianglesOfArea0AtRestWithNoCornerOfNormal0": 0,
+   "shapes": 0,
+   "shapesThatCarryNormals": 0
+  },
+  {
+   "draw": "head",
+   "points": 6677,
+   "pointsWithANormalOfLength0": 248,
+   "pointsWithALengthNeither0Nor1": 5,
+   "triangles": 11891,
+   "trianglesOfArea0AtRest": 673,
+   "trianglesByCornersOfNormal0": {
+    "1": {
+     "ofArea0AtRest": 94,
+     "notOfArea0AtRest": 4
+    },
+    "2": {
+     "ofArea0AtRest": 143,
+     "notOfArea0AtRest": 3
+    },
+    "3": {
+     "ofArea0AtRest": 354,
+     "notOfArea0AtRest": 0
+    }
+   },
+   "trianglesOfArea0AtRestWithNoCornerOfNormal0": 82,
+   "shapes": 57,
+   "shapesThatCarryNormals": 0,
+   "boxOfThePointsOfNormal0Mm": [
+    [
+     -62.4,
+     -4.9,
+     -10.3
+    ],
+    [
+     61.2,
+     3.8,
+     -2.3
+    ]
+   ],
+   "notOfArea0AtRestWithACornerOfNormal0": [
+    {
+     "number": 7751,
+     "cornersOfNormal0": 2,
+     "areaMm2": 0.5785,
+     "middleMm": [
+      29.7,
+      -1.1,
+      -4.9
+     ]
+    },
+    {
+     "number": 7755,
+     "cornersOfNormal0": 2,
+     "areaMm2": 0.5785,
+     "middleMm": [
+      29.7,
+      -1.1,
+      -4.9
+     ]
+    },
+    {
+     "number": 8152,
+     "cornersOfNormal0": 2,
+     "areaMm2": 0.5785,
+     "middleMm": [
+      29.7,
+      -1.1,
+      -4.9
+     ]
+    },
+    {
+     "number": 8171,
+     "cornersOfNormal0": 1,
+     "areaMm2": 0.5785,
+     "middleMm": [
+      29.7,
+      -1.1,
+      -4.9
+     ]
+    },
+    {
+     "number": 8207,
+     "cornersOfNormal0": 1,
+     "areaMm2": 33.3326,
+     "middleMm": [
+      40.8,
+      2.7,
+      -3.7
+     ]
+    },
+    {
+     "number": 8544,
+     "cornersOfNormal0": 1,
+     "areaMm2": 0.5785,
+     "middleMm": [
+      29.7,
+      -1.1,
+      -4.9
+     ]
+    },
+    {
+     "number": 8576,
+     "cornersOfNormal0": 1,
+     "areaMm2": 33.3326,
+     "middleMm": [
+      40.8,
+      2.7,
+      -3.7
+     ]
+    }
+   ],
+   "ofTheNamedTriangles": {
+    "named": 42,
+    "cornersOfNormal0": {
+     "0": 4,
+     "1": 10,
+     "2": 8,
+     "3": 20
+    },
+    "theirPoints": 71,
+    "theirPointsOfNormal0": 40
+   }
+  },
+  {
+   "draw": "mouth",
+   "points": 868,
+   "pointsWithANormalOfLength0": 0,
+   "pointsWithALengthNeither0Nor1": 0,
+   "triangles": 1628,
+   "trianglesOfArea0AtRest": 0,
+   "trianglesByCornersOfNormal0": {
+    "1": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "2": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "3": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    }
+   },
+   "trianglesOfArea0AtRestWithNoCornerOfNormal0": 0,
+   "shapes": 15,
+   "shapesThatCarryNormals": 0
+  }
+ ]
+}

@@ -1,0 +1,404 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/points_with_a_normal_of_length_0_by_files.py",
+ "says": "the standing raw film ecafd11e",
+ "checkout": {
+  "commit": "67b4c2fd7e44bc305aeffb529e60187a997fb5d7",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "file": {
+  "path": "/dev/shm/t/w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "namedFrom": [],
+ "draws": [
+  {
+   "draw": "eyeball_L",
+   "points": 434,
+   "pointsWithANormalOfLength0": 0,
+   "pointsWithALengthNeither0Nor1": 0,
+   "triangles": 864,
+   "trianglesOfArea0AtRest": 0,
+   "trianglesByCornersOfNormal0": {
+    "1": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "2": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "3": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    }
+   },
+   "trianglesOfArea0AtRestWithNoCornerOfNormal0": 0,
+   "shapes": 0,
+   "shapesThatCarryNormals": 0
+  },
+  {
+   "draw": "eyeball_R",
+   "points": 434,
+   "pointsWithANormalOfLength0": 0,
+   "pointsWithALengthNeither0Nor1": 0,
+   "triangles": 864,
+   "trianglesOfArea0AtRest": 0,
+   "trianglesByCornersOfNormal0": {
+    "1": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "2": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "3": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    }
+   },
+   "trianglesOfArea0AtRestWithNoCornerOfNormal0": 0,
+   "shapes": 0,
+   "shapesThatCarryNormals": 0
+  },
+  {
+   "draw": "hair",
+   "points": 10542,
+   "pointsWithANormalOfLength0": 0,
+   "pointsWithALengthNeither0Nor1": 0,
+   "triangles": 20576,
+   "trianglesOfArea0AtRest": 0,
+   "trianglesByCornersOfNormal0": {
+    "1": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "2": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "3": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    }
+   },
+   "trianglesOfArea0AtRestWithNoCornerOfNormal0": 0,
+   "shapes": 0,
+   "shapesThatCarryNormals": 0
+  },
+  {
+   "draw": "head",
+   "points": 15756,
+   "pointsWithANormalOfLength0": 466,
+   "pointsWithALengthNeither0Nor1": 6,
+   "triangles": 26531,
+   "trianglesOfArea0AtRest": 1259,
+   "trianglesByCornersOfNormal0": {
+    "1": {
+     "ofArea0AtRest": 191,
+     "notOfArea0AtRest": 14
+    },
+    "2": {
+     "ofArea0AtRest": 224,
+     "notOfArea0AtRest": 4
+    },
+    "3": {
+     "ofArea0AtRest": 674,
+     "notOfArea0AtRest": 2
+    }
+   },
+   "trianglesOfArea0AtRestWithNoCornerOfNormal0": 170,
+   "shapes": 67,
+   "shapesThatCarryNormals": 0,
+   "boxOfThePointsOfNormal0Mm": [
+    [
+     -61.4,
+     -5.6,
+     -8.9
+    ],
+    [
+     59.5,
+     3.7,
+     -2.3
+    ]
+   ],
+   "notOfArea0AtRestWithACornerOfNormal0": [
+    {
+     "number": 25216,
+     "cornersOfNormal0": 1,
+     "areaMm2": 0.0386,
+     "middleMm": [
+      57.3,
+      -4.8,
+      -6.8
+     ]
+    },
+    {
+     "number": 25218,
+     "cornersOfNormal0": 1,
+     "areaMm2": 0.0933,
+     "middleMm": [
+      58.3,
+      -4.5,
+      -7.6
+     ]
+    },
+    {
+     "number": 25219,
+     "cornersOfNormal0": 1,
+     "areaMm2": 0.0933,
+     "middleMm": [
+      58.3,
+      -4.5,
+      -7.6
+     ]
+    },
+    {
+     "number": 25257,
+     "cornersOfNormal0": 1,
+     "areaMm2": 0.0386,
+     "middleMm": [
+      57.3,
+      -4.8,
+      -6.8
+     ]
+    },
+    {
+     "number": 25260,
+     "cornersOfNormal0": 1,
+     "areaMm2": 0.0933,
+     "middleMm": [
+      58.3,
+      -4.5,
+      -7.6
+     ]
+    },
+    {
+     "number": 25264,
+     "cornersOfNormal0": 1,
+     "areaMm2": 0.0933,
+     "middleMm": [
+      58.3,
+      -4.5,
+      -7.6
+     ]
+    },
+    {
+     "number": 25536,
+     "cornersOfNormal0": 1,
+     "areaMm2": 0.0933,
+     "middleMm": [
+      58.3,
+      -4.5,
+      -7.6
+     ]
+    },
+    {
+     "number": 25564,
+     "cornersOfNormal0": 3,
+     "areaMm2": 0.0933,
+     "middleMm": [
+      58.3,
+      -4.5,
+      -7.6
+     ]
+    },
+    {
+     "number": 25565,
+     "cornersOfNormal0": 2,
+     "areaMm2": 0.0933,
+     "middleMm": [
+      58.3,
+      -4.5,
+      -7.6
+     ]
+    },
+    {
+     "number": 25614,
+     "cornersOfNormal0": 1,
+     "areaMm2": 0.6756,
+     "middleMm": [
+      55.6,
+      4.0,
+      -4.6
+     ]
+    },
+    {
+     "number": 25615,
+     "cornersOfNormal0": 1,
+     "areaMm2": 0.6756,
+     "middleMm": [
+      55.6,
+      4.0,
+      -4.6
+     ]
+    },
+    {
+     "number": 26025,
+     "cornersOfNormal0": 1,
+     "areaMm2": 0.0826,
+     "middleMm": [
+      -58.5,
+      -5.1,
+      -6.5
+     ]
+    },
+    {
+     "number": 26064,
+     "cornersOfNormal0": 3,
+     "areaMm2": 0.0826,
+     "middleMm": [
+      -58.5,
+      -5.1,
+      -6.5
+     ]
+    },
+    {
+     "number": 26065,
+     "cornersOfNormal0": 2,
+     "areaMm2": 0.0826,
+     "middleMm": [
+      -58.5,
+      -5.1,
+      -6.5
+     ]
+    },
+    {
+     "number": 26366,
+     "cornersOfNormal0": 1,
+     "areaMm2": 58.0052,
+     "middleMm": [
+      -42.2,
+      -4.2,
+      -4.4
+     ]
+    },
+    {
+     "number": 26367,
+     "cornersOfNormal0": 1,
+     "areaMm2": 58.0052,
+     "middleMm": [
+      -42.2,
+      -4.2,
+      -4.4
+     ]
+    },
+    {
+     "number": 26372,
+     "cornersOfNormal0": 2,
+     "areaMm2": 0.2584,
+     "middleMm": [
+      -59.8,
+      -4.6,
+      -7.5
+     ]
+    },
+    {
+     "number": 26373,
+     "cornersOfNormal0": 2,
+     "areaMm2": 0.2584,
+     "middleMm": [
+      -59.8,
+      -4.6,
+      -7.5
+     ]
+    },
+    {
+     "number": 26422,
+     "cornersOfNormal0": 1,
+     "areaMm2": 0.3586,
+     "middleMm": [
+      -57.1,
+      3.3,
+      -5.1
+     ]
+    },
+    {
+     "number": 26423,
+     "cornersOfNormal0": 1,
+     "areaMm2": 0.3586,
+     "middleMm": [
+      -57.1,
+      3.3,
+      -5.1
+     ]
+    }
+   ]
+  },
+  {
+   "draw": "gums",
+   "points": 658,
+   "pointsWithANormalOfLength0": 0,
+   "pointsWithALengthNeither0Nor1": 0,
+   "triangles": 1304,
+   "trianglesOfArea0AtRest": 0,
+   "trianglesByCornersOfNormal0": {
+    "1": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "2": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "3": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    }
+   },
+   "trianglesOfArea0AtRestWithNoCornerOfNormal0": 0,
+   "shapes": 18,
+   "shapesThatCarryNormals": 0
+  },
+  {
+   "draw": "teeth_lower",
+   "points": 460,
+   "pointsWithANormalOfLength0": 0,
+   "pointsWithALengthNeither0Nor1": 0,
+   "triangles": 872,
+   "trianglesOfArea0AtRest": 0,
+   "trianglesByCornersOfNormal0": {
+    "1": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "2": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "3": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    }
+   },
+   "trianglesOfArea0AtRestWithNoCornerOfNormal0": 0,
+   "shapes": 18,
+   "shapesThatCarryNormals": 0
+  },
+  {
+   "draw": "teeth_upper",
+   "points": 760,
+   "pointsWithANormalOfLength0": 0,
+   "pointsWithALengthNeither0Nor1": 0,
+   "triangles": 1472,
+   "trianglesOfArea0AtRest": 0,
+   "trianglesByCornersOfNormal0": {
+    "1": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "2": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    },
+    "3": {
+     "ofArea0AtRest": 0,
+     "notOfArea0AtRest": 0
+    }
+   },
+   "trianglesOfArea0AtRestWithNoCornerOfNormal0": 0,
+   "shapes": 0,
+   "shapesThatCarryNormals": 0
+  }
+ ]
+}
