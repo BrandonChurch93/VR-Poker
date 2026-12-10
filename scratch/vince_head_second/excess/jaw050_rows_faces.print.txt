@@ -1,0 +1,22 @@
+jaw050_rows_faces.print.txt -- Vince's head: the rows at the test's lines 405 and 585 on the row's face (jawOpen 0.50) and on the page's own laugh at its peak, the placed pair. A read by files, no make, no draw, NO BAR. Written 7:29:04 AM MT, Dec 10, 2026, by /root/vince_head_second. Head's tree at agent/head-vince 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7; tool excess/jaw050_rows_faces.py (blob d44d227c7e4ef499c8f43b1ea33eca826015ad5d) pushed before its run, run once a tier, exit 0.
+
+== THE ROWS' OWN PRINTS on 85a2bb58 (/tmp/vh/rr/after_place.lower4.head.log), to lay beside the tool's lines on the row's face
+faces: Vince's film head, the laugh with jawOpen 0.50: 151 points of the lower lip's fold within 36 mm of the middle, 66 rim edges; 0 stand over 0.5 mm over the rim, the highest 0.47 mm
+faces: Vince's film head, the laugh with jawOpen 0.50: the toothpick (67.00 mm long, radius 3.00 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z) stands -1.94 mm clear of the lower jaw's skin at 11.5 mm along from its inner end
+faces: Vince's rough head, the laugh with jawOpen 0.50: 30 points of the lower lip's fold within 36 mm of the middle, 14 rim edges; 0 stand over 0.5 mm over the rim, the highest 0.45 mm
+faces: Vince's rough head, the laugh with jawOpen 0.50: the toothpick (67.00 mm long, radius 3.00 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z) stands -2.46 mm clear of the lower jaw's skin at 10.0 mm along from its inner end
+
+== the tool
+film (public/assets/men/vince-head.film.glb)
+  the page's own peak (C6.21, tick 60), every shape read back: eyeBlinkLeft 0.0572, eyeLookDownLeft 0.0958, eyeLookInLeft 0.1389, eyeSquintLeft 0.57, eyeBlinkRight 0.0572, eyeLookDownRight 0.0958, eyeLookInRight 0.0302, eyeSquintRight 0.57, jawOpen 0.36, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14, browInnerUp 0.9, cheekSquintLeft 0.5, cheekSquintRight 0.5, noseSneerLeft 0.11, noseSneerRight 0.11
+  (405) THE ROW'S FACE (LAUGH_AT_JAW_050): 151 points of the lower lip's fold within 36 mm of the middle, 66 rim edges; 0 stand over 0.5 mm over the rim, the highest 0.47 mm
+  (585) THE ROW'S FACE (LAUGH_AT_JAW_050): the toothpick (67.00 mm long, radius 3.00 mm) stands -1.91 mm clear of the lower jaw's skin at 11.5 mm along from its inner end (the bar of the row: no more than 0.50 clear, no more than 0.30 in)
+  (405) THE PAGE'S OWN PEAK: 134 points of the lower lip's fold within 36 mm of the middle, 66 rim edges; 27 stand over 0.5 mm over the rim, the highest 1.31 mm
+  (585) THE PAGE'S OWN PEAK: the toothpick (67.00 mm long, radius 3.00 mm) stands -2.50 mm clear of the lower jaw's skin at 11.0 mm along from its inner end (the bar of the row: no more than 0.50 clear, no more than 0.30 in)
+
+rough (public/assets/men/vince-head.rough.glb)
+  the page's own peak (C6.21, tick 60), every shape read back: eyeBlinkLeft 0.0572, eyeLookDownLeft 0.0958, eyeLookInLeft 0.1389, eyeSquintLeft 0.57, eyeBlinkRight 0.0572, eyeLookDownRight 0.0958, eyeLookInRight 0.0302, eyeSquintRight 0.57, jawOpen 0.36, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14, browInnerUp 0.9, cheekSquintLeft 0.5, cheekSquintRight 0.5, noseSneerLeft 0.11, noseSneerRight 0.11
+  (405) THE ROW'S FACE (LAUGH_AT_JAW_050): 30 points of the lower lip's fold within 36 mm of the middle, 14 rim edges; 0 stand over 0.5 mm over the rim, the highest 0.45 mm
+  (585) THE ROW'S FACE (LAUGH_AT_JAW_050): the toothpick (67.00 mm long, radius 3.00 mm) stands -2.35 mm clear of the lower jaw's skin at 10.0 mm along from its inner end (the bar of the row: no more than 0.50 clear, no more than 0.30 in)
+  (405) THE PAGE'S OWN PEAK: 27 points of the lower lip's fold within 36 mm of the middle, 14 rim edges; 3 stand over 0.5 mm over the rim, the highest 1.93 mm
+  (585) THE PAGE'S OWN PEAK: the toothpick (67.00 mm long, radius 3.00 mm) stands -2.78 mm clear of the lower jaw's skin at 8.5 mm along from its inner end (the bar of the row: no more than 0.50 clear, no more than 0.30 in)
