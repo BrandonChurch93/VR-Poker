@@ -1,0 +1,6 @@
+stamp "PR91 begins: the join's own made files 5cbfe8340b71b30a25866e28c427f198f3d63a50 over fd65c337: tsc, the three, tests/men.sipaim and tests/scene.men.holds (the two that name the moved files), unit"
+rm -f /tmp/three_bis.done; echo 5cbfe8340b71b30a25866e28c427f198f3d63a50 > /tmp/T3.sha; ( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step 5cbfe8340b71b30a25866e28c427f198f3d63a50 l_t72_mf_two_u unit tests/men.sipaim.test.ts tests/scene.men.holds.test.ts
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+cp /tmp/three_bis.log /tmp/three_bis.in91.log; stamp "three on 5cbfe8340b71b30a25866e28c427f198f3d63a50: $(grep -E 'Test Files|Tests |Duration' /tmp/three_bis.log | tr -s ' ' | tr '\n' ';' | cut -c1-600)"
+stamp "PR91 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"

@@ -5633,3 +5633,17 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED on fd65c337e2540c236067758b9b71bb2d751e04e8: tsc exit 0; `--project unit tests/faces.vince-between-lines-rest.test.ts tests/faces.shapes-left-out.test.ts` 2 files, 5 of 5, exit 0. PR90's other reads run.
 - Back reader's line 9:46 PM: on Z114, men's group running alone since 9:17:40 PM (STATED).
 - Mails: (1724) to the lead; low to the faces' owner. Z115 stays local; question (1723) stands.
+
+### 9:58 PM MT, Dec 9 — fd65c337 reads so far; a mover; join's own made files 5cbfe834; mails (1725)
+
+- MEASURED on fd65c337e2540c236067758b9b71bb2d751e04e8 (faces' 66f0d01859b0300083367d7dddb650cebe168d15 over Z115): tsc 0; three 93.88 / 104.35 / 83.88 s, exit 0 each (3 files); `npx vitest run --project unit tests/faces.` 62 files, 282 rows, 260 passed, 11 failed (all tests/faces.head.vince.test.ts, on the list), 11 expected, 117.63 s.
+- Faces' owner, 9:46 PM (STATED): Gate 3 on 66f0d018, `--project unit tests/faces --maxWorkers=1` 62 files, 282 rows, 271 passed, 11 failed, 0 new; the three 76.4 / 84.7 / 69.2 s; names 66f0d018, awaiting the lead's word.
+- MEASURED, made-files command on fd65c337 (began 21:48:38, ended 21:56:46): two made files move, Vince's entries only (python walk of leaves, 2 files):
+  - src/scenes/men/holds.measured.json: 14 leaves of 489. Vince rough sip.1 and sip.2: rimToLipsLeastMm and rimToLipsSignedMm 0.1 to 1, rimThroughLipsMostMm -4.3 to -4.6, rimThroughLipsStep 28 to 23. Vince film sip.1 and sip.2: rimToLipsLeastMm and rimToLipsSignedMm 0.2 to 0.5, rimThroughLipsMostMm -6.1 to -5.6.
+  - src/scenes/men/lips.measured.json: 48 leaves of 243 (Vince rough 25, Vince film 23).
+  - Mover: the link fd65c337 (66f0d018: src/faces/face.ts, src/faces/rest.ts, tests/faces.vince-between-lines-rest.test.ts). Z115 is tests only (2 files by `git diff --name-only 1713e7ab ec9a27e2`).
+- Join's own commit of the two: 5cbfe8340b71b30a25866e28c427f198f3d63a50 on wg-n7, pushed to agent/whole-game-local-not-offered-3. The date line of audio/records/PHASE5-GATE.md left out.
+- One slip, said plainly: the message of 5cbfe834 says "16 leaves" for holds.measured.json. The measured count is 14. Not rewritten (no force push).
+- PR91 placed (copy in whole_game_join_tools/n27_prio.keep91): on 5cbfe834, tsc, the three, `--project unit tests/men.sipaim.test.ts tests/scene.men.holds.test.ts` (the two files that name the moved made files, by `git grep -l` over tests, src, tools: 5 files hit, 2 of them tests).
+- Mails: (1725) to the lead; low to the faces' owner and the holds' builder.
+- Nothing pushed to the unread line. Tip 8fe04290, unread top Z114 1713e7ab.
