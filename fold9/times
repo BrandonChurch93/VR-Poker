@@ -36,3 +36,9 @@ nearall BASE (h19z) seed 2 exit 0 106 s (two lanes, ended 06:03:42)
 free MB 3021 before nearall BASE seed 3
 nearall BASE (h19z) seed 1987 exit 0 182 s (two lanes, ended 06:04:58)
 nearall BASE (h19z) seed 3 exit 0 149 s (two lanes, ended 06:06:11)
+free MB 3032 before nearsumv BASE seed 1987
+free MB 3032 before nearsumv BASE seed 2
+nearsumv Vince BASE (h19z) seed 2 exit 0 68 s (two lanes, ended 06:10:23)
+free MB 3018 before nearsumv BASE seed 3
+nearsumv Vince BASE (h19z) seed 1987 exit 0 121 s (two lanes, ended 06:11:16)
+nearsumv Vince BASE (h19z) seed 3 exit 0 88 s (two lanes, ended 06:11:52)

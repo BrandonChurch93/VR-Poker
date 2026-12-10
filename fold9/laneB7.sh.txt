@@ -1,0 +1,7 @@
+#!/bin/bash
+W=/tmp/gen/wr/fold9; export GIT_NO_LAZY_FETCH=1
+cd /tmp/gen/h19z
+for sd in 2 3; do echo "free MB $(df -m /tmp | tail -1 | awk '{print $4}') before nearsumv BASE seed $sd" >> $W/times
+  s=$(date +%s); MAN=Vince SEED=$sd npx vitest run --project unit tests/zz_nearsumv.test.ts > $W/nearsumv.s$sd.log 2>&1; e=$?
+  echo "nearsumv Vince BASE (h19z) seed $sd exit $e $(( $(date +%s)-s )) s (two lanes, ended $(TZ=America/Boise date +%T))" >> $W/times
+done; touch $W/nearsumv.laneB7.done
