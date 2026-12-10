@@ -1,0 +1,70 @@
+WHICH THING HANDED TO THE FACES MAKES A READ UNDER A KEPT LOOK DIFFER FROM THE READ UNDER THE SAME LOOK ON: THREE OF THE 9 PAIRS
+Written 9:53 AM MT, Dec 10, by the men's glass holds' builder, after pairs9.read.txt (its NOT READ). Nothing built, no mend named.
+
+WHAT THIS IS. A count on the trial 9e098956bdee5bcdac8c26c4fdcfb128607a9099 plus one probe file (probes/zz.pairsinput.test.ts.txt),
+not a proof. The men drawn as the pairs' probe draws them. The faces' turnAt and faceAt are watched, not changed: on the step
+before the pair (tick T - 4) and on the pair's tick T every asking for the man is held; an asking on T is matched to the asking
+on T - 4 for the same step's tick; for the first three that differ each thing of the earlier asking is put into the later one,
+alone, and the faces asked again. tsc exit 0; 1 passed of 1; 77 s; free 2,095 MB before and after, 2,040 in the run; load before
+0.01 0.44 0.76. Every asking asked again gives its own numbers again (9 of 9, earlier and later).
+
+MEASURED, the three pairs:
+  Donnie seed 1987 tick 5,172 ("drum the rail" since 5128): 24 askings on the step before, 26 on the pair's tick, 22 matched, 18 of them differ.
+    asking 1 (faceAt, the step's tick 5,127): the turn -0.676960 then -0.676960, the head's yaw -3.311678 then -6.132082. His look handed over the same (since 5100 at Vince).
+      The seat the same, the body's numbers the same, the line's files the same. PUT IN ALONE: the world brings the earlier head's yaw.
+      Of the world: talk brings the earlier head's yaw. Of the men's slices: nothing. Of talk: talk.speaking brings the earlier head's yaw.
+      Speaking earlier ["Sal B1.06 5002-5171"], later []. His own slice differs in: lookFromStand, lookUntil, lookVariant, head, mouth, handR.
+    asking 2 (faceAt, the step's tick 5,127): the turn -0.635554 then -0.589520, the head's yaw -3.054617 then -5.835578. His look handed over the same (since 5100 at Vince).
+      The seat OTHER, the body's numbers the same, the line's files the same. PUT IN ALONE: the seat brings the earlier turn and another head's yaw (-5.875020); the world another head's yaw (-3.015175).
+      Of the world: talk another head's yaw (-3.015175). Of the men's slices: nothing. Of talk: talk.speaking another head's yaw (-3.015175).
+      Speaking earlier ["Sal B1.06 5002-5171"], later []. His own slice differs in: lookFromStand, lookUntil, lookVariant, head, mouth, handR.
+    asking 9 (turnAt, the step's tick 5,156): the turn 0.000000 then 0.000000, the head's yaw -0.088536 then -0.080921. His look handed over the same (since 5100 at Vince).
+      The seat the same, the body's numbers the same, the line's files the same. PUT IN ALONE: the world brings the earlier head's yaw.
+      Of the world: talk brings the earlier head's yaw. Of the men's slices: nothing. Of talk: talk.speaking brings the earlier head's yaw.
+      Speaking earlier ["Sal B1.06 5002-5171"], later []. His own slice differs in: lookFromStand, lookUntil, lookVariant, head, mouth, handR.
+  Donnie seed 2 tick 8,628 ("idle" since 8608): 16 askings on the step before, 18 on the pair's tick, 14 matched, 4 of them differ.
+    asking 6 (faceAt, the step's tick 8,607): the turn 5.624202 then 5.620176, the head's yaw 38.859308 then 38.852023. His look handed over the same (since 8536 at You).
+      The seat OTHER, the body's numbers the same, the line's files OTHER. PUT IN ALONE: the seat brings the earlier turn and brings the earlier head's yaw.
+      Of the world: nothing. Of the men's slices: nothing. Of talk: nothing.
+      Speaking earlier ["Donnie B3.01 8533-8626"], later []. His own slice differs in: lineId, lookFromStand, lookUntil, lookVariant, faceLineId, head, mouth.
+    asking 12 (turnAt, the step's tick 8,616): the turn 5.637573 then 5.637563, the head's yaw 38.850988 then 38.850969. His look handed over the same (since 8536 at You).
+      The seat OTHER, the body's numbers the same, the line's files OTHER. PUT IN ALONE: the seat brings the earlier turn and brings the earlier head's yaw.
+      Of the world: nothing. Of the men's slices: nothing. Of talk: nothing.
+      Speaking earlier ["Donnie B3.01 8533-8626"], later []. His own slice differs in: lineId, lookFromStand, lookUntil, lookVariant, faceLineId, head, mouth.
+    asking 14 (turnAt, the step's tick 8,612): the turn 5.636619 then 5.636913, the head's yaw 38.849286 then 38.849810. His look handed over the same (since 8536 at You).
+      The seat OTHER, the body's numbers the same, the line's files OTHER. PUT IN ALONE: the seat brings the earlier turn and brings the earlier head's yaw.
+      Of the world: nothing. Of the men's slices: nothing. Of talk: nothing.
+      Speaking earlier ["Donnie B3.01 8533-8626"], later []. His own slice differs in: lineId, lookFromStand, lookUntil, lookVariant, faceLineId, head, mouth.
+  Donnie seed 2 tick 20,564 ("idle" since 20548): 12 askings on the step before, 14 on the pair's tick, 10 matched, 8 of them differ.
+    asking 3 (faceAt, the step's tick 20,547): the turn -0.508721 then -0.508721, the head's yaw -6.300607 then -6.306236. His look handed over the same (since 20460 at Sal).
+      The seat the same, the body's numbers the same, the line's files the same. PUT IN ALONE: the world brings the earlier head's yaw.
+      Of the world: talk brings the earlier head's yaw. Of the men's slices: nothing. Of talk: talk.speaking brings the earlier head's yaw.
+      Speaking earlier ["Sal A5.20 20470-20560"], later []. His own slice differs in: lookFromStand, lookUntil, lookVariant, head, mouth.
+    asking 4 (faceAt, the step's tick 20,547): the turn -0.467661 then -0.467629, the head's yaw -5.835943 then -5.911959. His look handed over the same (since 20460 at Sal).
+      The seat OTHER, the body's numbers the same, the line's files the same. PUT IN ALONE: the seat brings the earlier turn and another head's yaw (-5.912059); the world another head's yaw (-5.835807).
+      Of the world: talk another head's yaw (-5.835807). Of the men's slices: nothing. Of talk: talk.speaking another head's yaw (-5.835807).
+      Speaking earlier ["Sal A5.20 20470-20560"], later []. His own slice differs in: lookFromStand, lookUntil, lookVariant, head, mouth.
+    asking 7 (turnAt, the step's tick 20,556): the turn -0.515243 then -0.515243, the head's yaw -6.294566 then -6.299612. His look handed over the same (since 20548 at Vince).
+      The seat the same, the body's numbers the same, the line's files the same. PUT IN ALONE: the world brings the earlier head's yaw.
+      Of the world: talk brings the earlier head's yaw. Of the men's slices: nothing. Of talk: talk.speaking brings the earlier head's yaw.
+      Speaking earlier ["Sal A5.20 20470-20560"], later []. His own slice differs in: lookFromStand, lookUntil, lookVariant, head, mouth.
+
+READ (MEASURED on these three):
+  1. In every asking laid out, 9 of 9, the look handed to the faces is the same on both steps (since and at): the kept look is
+     the look that was on. The look kept is not what differs.
+  2. On two of the three (seed 1987 tick 5,172; seed 2 tick 20,564) the first asking that differs has the same seat, body's
+     numbers and line's files; of the things put in alone ONLY THE WORLD brings the earlier head's yaw, of the world only talk,
+     of talk only talk.speaking. On each a line of Sal's that was speaking on the step before had ended by the pair's tick
+     (B1.06 to 5,171; A5.20 to 20,560). The asking after it differs through its seat (the seat alone brings the earlier turn).
+  3. On the third (seed 2 tick 8,628) nothing of the world brings an earlier number; the seat alone brings the earlier turn and
+     head's yaw in all three askings laid out, and the line's files are other. HIS OWN line (Donnie B3.01, 8,533 to 8,626) had
+     ended by the pair's tick: his slice's lineId and faceLineId differ. What makes the seat other is upstream of the faces'
+     asking and is NOT READ here.
+
+SO, for these three of the 9: what moves the turn before is not a kept look. It is a line that ended between the two steps:
+another man's, through the talk's speaking list handed to the faces (2), or his own (1, by a way NOT READ). The first is the
+thing of pacekeep.moved.txt and pacekeep.moved11.txt (the keep's first ticks), read here on the trial, which has no keep.
+
+NOT READ: the other 6 of the 9 (a run of the same probe on them is on as this is written); what makes the seat other on tick
+8,628; the askings past the third that differs. No cause is named in code beyond which thing, put in alone, brings the
+earlier number; no mend is proposed.
