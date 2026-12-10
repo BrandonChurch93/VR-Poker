@@ -169,6 +169,20 @@
 //     (0.2166) and 77,540 (0.2336). The largest whole step in the rise 0.2304 -> 0.2618 rad.
 //   steps on which a sip gives the look back: Vince 48, 72, 6 -> 24, 48, 18 (seeds 2, 1987, 3); Donnie 50, 139,
 //     122 -> 102, 148, 132. The sum against the head root as drawn: over 0.0001 rad on 0 steps both ways.
+// READ AGAIN (the lead's B5749 (1); words only, no bar and no row moved). The numbers above are of d46192fa and
+// of older trees. MEASURED Dec 10, 2026, 1:28 to 1:32 AM MT on c999a1d6 (the line scratch/men_builder-b5552-merge),
+// this file alone, the list read first, rough, Node: 10 passed of 10, 197 s:
+//   the release (bar 0.24): 0 steps not under it; the largest whole step 0.1858 rad (Donnie, sip.2 step 29:
+//     seed 2 tick 12,404, seed 1987 tick 13,728, seed 3 tick 14,428); the largest share's part 0.1706 rad.
+//   the rise: 365 drawn steps (95, 132 and 138 on seeds 2, 1987 and 3); the share's part over 0.20 on 0, the
+//     largest 0.1847 rad (seed 1987 tick 94,636); THE WHOLE STEP OVER 0.20: 0 steps, the largest 0.1927 rad;
+//     no NOT MET line is printed by the run. Of those steps 210 are of a sip begun inside a look's ease: the
+//     whole step over 0.20 on 0 of them and on 0 of the other rises.
+//   steps on which a sip gives the look back: Vince 24, 48, 36 (seeds 2, 1987, 3); Donnie 106, 148, 157. The
+//     sum against the head root as drawn: over 0.0001 rad on 0 steps.
+// So on that tree the seven whole steps named NOT MET above read 0. Which commit made it so: UNKNOWN by run.
+// A count of three nights, not a proof; the rows' prints still say "NOT MET, each named above, not failed"
+// beside the count, and name none.
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { beforeAll, describe, expect, it } from "vitest";

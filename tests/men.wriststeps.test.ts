@@ -132,12 +132,21 @@ describe("the wrists' steps of every clip, the clip alone (B1051 (3), B1414 (1))
 // It is NOT held step by step: after the sip's steps 9 and 10 this branch has more pairs than the base (4 and 4
 // against 2 and 3; top-up-his-money.1 after the steps 8, 9 and 10 and idle-at-the-table.1 after step 9 are over
 // here and were not on the base), and the print names every such step.
+//
+// READ AGAIN (the lead's B5749 (1); words only, no bar and no row moved). The paragraph above is of Dec 6, 2026
+// and of the trees of then. MEASURED Dec 10, 2026, 1:28 AM MT on c999a1d6 (the line scratch/men_builder-b5552-merge),
+// this file alone, 6 passed of 6: 0 of 338 pairs with a right wrist step over 60 mm, rough and film alike, 0 after
+// each of the sip's steps 0 to 12 (the base 57), no step with more than the base, the longest 56.4 mm (after step
+// 0 by look-at-the-player.1, 2 steps in, the clip's own step 52.6 mm); the row's own print says "the bar of 0
+// pairs: MET". So on that tree the first bar reads MET by the number, and "poses cannot meet it" and the steps 9
+// and 10 named above are not that tree's. Which commit made it so: UNKNOWN by run. This row still holds only
+// "fewer than the base"; it does not hold 0, and it prints the count each run.
 /** Pairs over 60 mm on the base caf5727a, by the sip's step the cut is made after (0 to 12); 57 in all. */
 const BASE_CUT: readonly number[] = [1, 0, 0, 0, 1, 6, 6, 18, 12, 2, 3, 4, 4];
 
 describe("a cut at each step of Vince's sip.1 on its way to the glass, the going-over alone (B1444 (4), B1456 (4))", () => {
   for (const tier of ["rough", "film"] as const) {
-    it(`Vince, ${tier}: fewer pairs with a right wrist step over 60 mm than the base caf5727a had (the bar of 0 pairs is printed and is NOT MET)`, async () => {
+    it(`Vince, ${tier}: fewer pairs with a right wrist step over 60 mm than the base caf5727a had (the bar of 0 pairs is printed and is not held by this row; it read 0 of 338 on c999a1d6, Dec 10, 2026)`, async () => {
       const r = await cutWalk(tier);
       const over = BASE_CUT.map((_, c) => r.pairs.filter((p) => p.cut === c && p.mm > CUT_BAR_MM).length);
       const sum = (a: readonly number[]): number => a.reduce((x, y) => x + y, 0);
