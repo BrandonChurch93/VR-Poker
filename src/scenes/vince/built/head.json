@@ -1,8 +1,8 @@
 {
  "about": "Made by `npx tsx src/scenes/men/headtable.tool.ts` from the body's and the head's files. Do not edit by hand. For world.men.<man>.headDrawn (src/scenes/men/headsum.ts; the lead's B2943 (2), B2948, B3338 (1)). `spine`: the bones from the first to `chest`, whose turns on every step are the arms' table's (arms.json). `neck`, `head`, `mount`: where each hangs under the one before (`at`, metres) and its own turn (`q`: x, y, z, w); no performance of the file moves them. `middleOwn`, `halfM`: the middle and the half sizes of the box of the head's drawn points (the meshes head and hair, a marked neck's skirt left out; `boxOf` says what was counted) in the head root's own axes, from the film head; in z the half depth of the skin at and above the eyes. `eyesOwn`: his eyeballs there. `numbers`: what the face player is told of his head. `sips`: his sips' rows as his drawer reads them from the clips as posed (src/scenes/men/sip.ts). `roughApart`: how far the rough head's middle and half sizes stand off, metres, and (`lateM`) the most a length of `late` differs in the film body. `late`: what his reach counts the late steps of a push's clip from (src/scenes/men/reach.ts, `lateTable`; src/scenes/men/latestep.ts), from the ROUGH body on his seat (the tier the game's page draws). `linesHz`, `lines`: the lines he says, by id, from public/faces: the file's frames, then five numbers for each nod, lift and beat of it (the kind's place in that list, the frame, the amount, the rise, the fall), which the face player lays on his head's pitch and his breath (the lead's B3455 (2)). tests/men.headdrawn.test.ts holds it equal to the files.",
  "from": {
-  "body.film": "public/assets/men/vince-body.film.glb blob e6fdb2a63424cd57b013f6b403be5fbf3333b530",
-  "body.rough": "public/assets/men/vince-body.rough.glb blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53",
+  "body.film": "public/assets/men/vince-body.film.glb blob ddd32ea7ad47e37028c23de6f79fb20af828be02",
+  "body.rough": "public/assets/men/vince-body.rough.glb blob ba5a47ff7adf971a58b8ee831f395b7d776bca3e",
   "head.film": "public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568",
   "head.rough": "public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc"
  },
@@ -90,18 +90,18 @@
  },
  "sips": {
   "vince.action.sip.1": {
-   "grab": 12,
-   "back": 39,
-   "steps": 51,
-   "top": 23,
-   "lowers": 28
+   "grab": 9,
+   "back": 34,
+   "steps": 43,
+   "top": 19,
+   "lowers": 24
   },
   "vince.action.sip.2": {
-   "grab": 12,
-   "back": 39,
-   "steps": 54,
-   "top": 23,
-   "lowers": 28
+   "grab": 9,
+   "back": 34,
+   "steps": 43,
+   "top": 19,
+   "lowers": 24
   }
  },
  "late": {

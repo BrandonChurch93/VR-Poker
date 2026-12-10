@@ -216,7 +216,8 @@ export interface SipRelease {
   headRise?: readonly number[];
 }
 export const SIP_RELEASE: Readonly<Partial<Record<"Vince" | "Donnie", SipRelease>>> = {
-  Vince: { fall: Array.from({ length: SIP_EASE_STEPS }, () => 1 / SIP_EASE_STEPS) },
+  // B5762 (3)'s list for the clip of bb21df51 (the note above VINCE_MINUS_RISE says what it is for, its bars and its cost).
+  Vince: { fall: [0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748] },
   // DONNIE'S RISE. MEASURED with the common ease (src/scenes/men/sipyaw.rows.json on agent/whole-game-inhand
   // 5b720bc2, the same on both tiers): his right wrist 13, 41 and 41 steps over 60 mm at the shoulders' yaw at rest
   // 12.1, 15.9 and 20.0 degrees (to 73.0 mm), all before the grab. By parts at 20.0 degrees, sip.2 whole, the
@@ -359,7 +360,83 @@ export const SIP_EASE_PLUS: Readonly<Partial<Record<"Vince" | "Donnie", SipEaseP
  *    this rise:                         (a) 2.97   (b) 57.7 mm, 0 over             (c) see tests/men.headturn's pin
  * Donnie has none: his grab is on step 5 or 6 and the share has no more steps than those.
  */
-const VINCE_MINUS_RISE: readonly number[] = [0.03, 0.04, 0.04, ...Array.from({ length: 6 }, () => 0.89 / 6)];
+/*
+ * VINCE'S RELEASE LIST FOR THE CLIP OF bb21df51, AS WORDS (the lead's B5762 (3), Dec 10, 2026, written 3:03 AM MT).
+ * WORDS ONLY: no number of the code moves in the commit that adds this note; the lists below are built in one
+ * scratch build after it and in no other. On no line but scratch/men_builder-b5749-clip; offered to no one.
+ *
+ * WHY. bb21df51's clip (grab 9, top 19, lowers 24, back 34, 43 steps; 18 steps the longest way home) has 8 drawn
+ * steps after `back` and 9 before the grab, and its hand travels fastest where the lists of today move the look
+ * most. MEASURED on bb21df51 (src/scenes/men/sipyaw.rows.json, both tiers alike): his right wrist over 60 mm on 5,
+ * 25, 32, 90, 118, 118 and 118 drawn steps at the shoulders' yaw at rest -3.0, -5.9, -9.1, -11.9, -16.1, -16.8 and
+ * -20.0 degrees, to 70.1 mm; his left to 64.9 mm; d132284d reads 0 over at all 13 looks, the longest 57.7 mm.
+ *
+ * THE LIST.
+ *   after `back` (SIP_RELEASE.Vince.fall, 8 entries in place of six sixths; the part of the look given back on
+ *   the clip's steps 35 to 42):        0.1959, 0.1650, 0.1924, 0.1666, 0.0658, 0.0640, 0.0755, 0.0748
+ *   before the grab on the minus side (VINCE_MINUS_RISE, 9 entries as today; the part taken off on the clip's
+ *   steps 1 to 9):                     0.0631, 0.0638, 0.0642, 0.0642, 0.1460, 0.1500, 0.1487, 0.1500, 0.1500
+ *   The plus side's ease (8 steps ending 2 before the grab) and Donnie's lists stay as they are.
+ *
+ * HOW IT WAS FOUND: BY ARITHMETIC, NOT BY A BUILD. A probe on no commit wrote, on bb21df51 at each of the tool's
+ * looks on both tiers, the two wrists, the hold's point and the chest on every drawn step of each sip whole and
+ * cut by his rest after each step (21,348 records a tier). The shoulders' turn carries a wrist round the upright
+ * through the chest (the same wrist read back from look 0 and from look -20 agrees within 0.01 mm), so any list's
+ * steps can be worked out from those records. MEASURED of the arithmetic itself: on today's lists it gives the
+ * made file's own numbers at all 9 different yaws on both tiers (the same counts, the same longest to 0.1 mm).
+ * With the list above it gives (STATED by the arithmetic, UNKNOWN by run until the build):
+ *   right wrist 0 steps over 60 mm at every look, the longest 59.85 mm (sip.1 cut after step 19, on the way home,
+ *   the clip's step 35 at -20.0, -16.8 and -16.1; 59.84 mm on its step 36 at -11.9); left wrist 0 over, 56.84 mm;
+ *   before the grab the longest 58.80 mm. THE ROOM IS 0.15 mm after `back` and 1.2 mm before the grab. The
+ *   arithmetic's search found no 8 entries that leave more after `back` (the least longest step it reached is
+ *   59.845 mm; not proven the least; Donnie's list has 0.5 mm of room). The film body's right wrist differs from the rough one's by up to 1.9 mm on some records;
+ *   both tiers were worked and read the same to 0.01 mm at the longest steps.
+ *
+ * ITS BARS (worded before the build; none moves; a bar NOT MET is said by name and by how much, and there is no
+ * third build):
+ *   (a) src/scenes/men/sipyaw.rows.json, remade by its tool: Vince's 13 rows on each tier read R.stepsOver 0 and
+ *       L.stepsOver 0 (the bar 60 mm), as on d132284d.
+ *   (b) the five bars as they stand: B1 the longest way home 18 steps (not 21); B2 tests/men.wriststeps 0 of 338
+ *       pairs over 60 mm; B3 tests/men.emptyhold: Vince at yaw 0 not over 748 of 4,532 cuts (16.50%); B4
+ *       tests/men.moneyfar not over 252 and 11 of 663; B5 tests/men.pacestep not over its 7 rows.
+ *   (c) the hand in his standing glass: 0 reads in its wall and 0 in its hollow at every look on both tiers
+ *       (sipyaw.rows.json `hand`), and the cuts' made file the same.
+ *
+ * WHAT THE LIST COSTS IN THE LOOK'S TURN (it is a change of the look and is written as one):
+ *   after `back` the look comes back over 8 drawn steps where today it is back in 6: it is whole only on the
+ *   clip's last step (42), today two steps sooner. Its largest step is 0.1959 of the look, 3.92 degrees at the
+ *   shoulders' bound of 20, where a sixth is 3.33: 0.58 degrees more in one drawn step. And it is no longer even:
+ *   3.92, 3.30, 3.85, 3.33 degrees on the first four steps, then 1.32, 1.28, 1.51, 1.50: the turn slows to under
+ *   half its pace at the fifth step and ends slowly. 0.72 of the look is back after four steps (today 0.67).
+ *   before the grab the largest step is 0.1500, 3.00 degrees at 20: AT the lead's 3.0 of B2120 (3) with no room
+ *   (today 0.1483, 2.97). The turn begins on the clip's step 1 with 1.26 degrees (today 0.60, 0.80, 0.80 on its
+ *   first three): the clip has only 9 steps before its grab and all nine carry the turn.
+ *   his head and neck have no list of their own (no `headFall`), so they give the look back by the same entries:
+ *   his head's largest turn in one drawn step of a release and of a rise is UNKNOWN until tests/men.siprelease
+ *   and tests/men.headturn are read on the build (STATED above for the rise: every 0.01 of the share adds about
+ *   0.004 rad at the head).
+ *
+ * WHAT THE ARITHMETIC CANNOT SPEAK TO (UNKNOWN until read on the build, each by name): bar (c), the glass (the
+ * probe has no point of the hand's skin; the hold's point stands 64 mm flat from where it set the glass down on
+ * step 35 at -20.0, 58 mm today: a stand-in, not a read); B3 (its 792 of 3,696 cuts on bb21df51 are at yaw 0 after
+ * cuts by every action's first variant, which the probe did not draw; its longest step at look 0 goes 66.7 -> 63.6 mm
+ * in the probe's cuts by rest, still over 60: EXPECTED NOT MET still); B4 at yaw 0 and -20; B5's two pinned start
+ * lists, red on bb21df51 with the clip's rows, which a release list does not write; tests/men.sipcuts' six
+ * second-start rows (61.4 and 61.9 mm on bb21df51, a sip begun again while the look is still coming back);
+ * the four nights. And three rows pin the lists of today by value and will read RED on the build as pins of the
+ * list that is changed, not rewritten there: tests/men.lookbound (the minus rise and its steps 4 to 12),
+ * tests/men.sip (the same rise), tests/men.siprelease (Vince's six sixths).
+ *
+ * THE ONE BUILD OF IT (the commit after the words' e21adde7; MEASURED on it Dec 10, 2026, 3:04 to 3:49 AM MT; no
+ * third build). MET: (a) 0 steps over 60 mm at all 13 looks on both tiers, the longest right 59.9 mm, left 56.9;
+ * (c) the hand 0 in the wall and 0 in the hollow at every look and in 0 of 5,376 and 1,008 cuts; B1 18 steps; B2 0
+ * of 338; B4 138 of 468 cuts at yaw 0 and 0 of 468 at -20; the six second-start rows 0 of 1,416 each. NOT MET:
+ * B3, 792 of 3,696 cuts (21.43%) against 748 of 4,532 (16.50%), the longest 63.7 mm, the count as on bb21df51;
+ * tests/men.sip's chest step through the eases 1.78 mm against 1.5 (seed 2, tick 38,884, sip.1 step 3). Red as
+ * pins: tests/men.pacestep's four (27 of 551 twice; the two start lists), tests/men.headturn (seed 1987, 0.2241
+ * against the pinned 0.2597), and the three pins of the lists named above. So the clip is NOT offered.
+ */
+const VINCE_MINUS_RISE: readonly number[] = [0.0631, 0.0638, 0.0642, 0.0642, 0.146, 0.15, 0.1487, 0.15, 0.15];
 export const SIP_EASE_MINUS: Readonly<Partial<Record<"Vince" | "Donnie", SipEasePlus>>> = { Vince: { steps: VINCE_MINUS_RISE.length, before: 0, rise: VINCE_MINUS_RISE } };
 
 /** The shoulders' yaw of the look, radians, from which the plus side's share is taken whole (3 degrees); at 0 and under, none of it. */

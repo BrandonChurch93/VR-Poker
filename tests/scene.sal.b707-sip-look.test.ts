@@ -390,6 +390,10 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
   // night's first entry, written before this row's first step (the idle not yet begun, no span), is taken
   // as it stands. Printed: the starts read, the starts whose span is unlike the game's (barred: none) and
   // the entries with no span with their ticks (red if one falls after the row's first step).
+  // The weakness of (a), named by Sal's scene's second builder and written here as words on the lead's
+  // B5693 (5), Dec 9, 2026: the row knows a start by the game's `before` being a new object, and that test
+  // holds only while the row reads the live engine's world; a world handed over as a copy between ticks
+  // would read as a start on every tick.
   built(
     "no start the most (16) lets go moves a built man: three nights, each man drawn with the game's list and with no most, wrists, holds and head the same to 0.1 mm on every puppet step (rough)",
     async () => {
