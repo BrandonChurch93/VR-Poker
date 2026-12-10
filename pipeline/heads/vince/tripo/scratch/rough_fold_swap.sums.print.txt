@@ -1,0 +1,27 @@
+rough_fold_swap.py, its sums on the placed pair (film blob ce2108cb, rough blob b8de1b3f), no file written, no make, no draw. MEASURED 8:10:19 PM MT, Dec 9, 2026 by /root/vince_head_second; header written 8:10:42 PM MT.
+Bars: rough_fold_swap.bars.txt in force at b81c4a9d (B5571 (12)). The tool's first run (8:10:05 PM) gave the same lines with F5's greatest at one decimal; the print line was widened to four decimals and nothing else, and it was run again: this is the second run.
+command: python3 -B pipeline/heads/vince/tripo/scratch/rough_fold_swap.py public/assets/men pipeline/heads/vince/tripo/scratch/dark_line.onf4a01da7.json
+
+rough public/assets/men/vince-head.rough.glb: 3539896 bytes, sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f
+the band: 26 points; triangles wholly in it: 28 today, 28 with the swap
+F1 by the sum, today: 32 sides; over 90 degrees 0 at rest, 1 at the laugh; over 60: 0, 1; over 20: 11, 12; the greatest at the laugh 167.0 between triangles 4022 and 4023
+F1 by the sum, with the swap: 32 sides; over 90 degrees 0 at rest, 0 at the laugh; over 60: 0, 0; over 20: 11, 11; the greatest at the laugh 44.9 between triangles 1609 and 4110
+F3: the four points today [1689, 1767, 1776, 1870], with the swap [1689, 1767, 1776, 1870]; areas at rest: today 1.718 + 13.343 = 15.061 mm2, with the swap 8.210 + 6.844 = 15.054 mm2, apart 0.006 (bar 0.05); the new two face 1.66 and 0.84 degrees off the old 4023 at rest (bar 2.0)
+F4: the band's count of sides over 90 degrees, today -> with the swap (the greatest angle beside each), every shape alone at 1 and the laugh's still:
+   shapes read: 68 (and the laugh's still). With a count over 0 today or with the swap:
+     the laugh's still      1 -> 0   (greatest 167.0 -> 44.9)
+     jawOpen                1 -> 0   (greatest 144.1 -> 83.7)
+     mouthClose             1 -> 1   (greatest 131.0 -> 131.0)
+     mouthRollLower         1 -> 0   (greatest 112.8 -> 84.6)
+     viseme_PP              1 -> 1   (greatest 107.5 -> 107.5)
+     viseme_FF              2 -> 1   (greatest 130.6 -> 91.1)
+     vince_toothpickBite    1 -> 1   (greatest 94.3 -> 94.3)
+   all others: 0 -> 0. Shapes whose count is greater with the swap: none
+   the greatest angle is greater with the swap by over 1.0 degree in: none
+F5: row B on rough, 26 points: stored normals over 20 degrees off the laugh's own surface: today 2 (greatest 55.6, unrounded 55.6371; median 9.8), with the swap 2 (greatest 55.6, unrounded 55.6371; median 9.8); bar: no more than 2 and no greater than 55.6
+no file written.
+
+BY THE SUM (the row itself is read by the test on the make; a sum is not a make):
+F3 MET: areas apart 0.006 mm2 against 0.05; 1.66 and 0.84 degrees against 2.0.
+F4 MET: no shape's count is greater with the swap; the laugh's still 1 -> 0. Still over 90 alone at 1, by name: mouthClose 131.0, viseme_PP 107.5, viseme_FF 91.1, vince_toothpickBite 94.3 (not claimed, F9).
+F5 MET: 2 points and 55.6371 with the swap against today's 2 and 55.6371. Row B itself stays NOT MET by name on both tiers.
