@@ -1,0 +1,209 @@
+join_rest_columns.print.txt -- the print of join_rest_read3.sh (pushed before its run; BEFORE 11:30:43 AM, AFTER 11:32:36 AM MT; every part exit 0): columns_mm.py and line12_r2_columns.py on the join's rest by a sed copy (the two still names and film's row 366 -> 365 alone). A reading; no bar made, moved or reworded. Clock read before this line: 11:32:57 AM MT.
+It takes the place of the line 'NOT READ on the join's rest: columns_mm.py, line12_r2_columns.py' in join_rest_second_reading.txt, which was true when written (11:29 AM).
+SAID OF THE TOOLS: both open, beside the join's files, older files of mine that rerun_on.py does not map (its line 'other files opened': the bare rest's and laugh's cam stills under /tmp/vh/lit, /tmp/vh/sr/lit, /tmp/vh/ulr2/rest, /tmp/vh/pw/laugh.<tier>.json and /tmp/vh/ulr2/upper_lip_red_form2.json). Whether any number below leans on them is UNKNOWN to me by this print alone.
+BEFORE 11:30:43 AM: mem avail 7111 MB; root free 1968M; shm free 3896M
+===== PLACED: columns_mm.py | the copy's lines that differ from the tool as pushed: 1
+> STILL = {"film": "/tmp/vh/joinrest/D4_film_placed/vince_film_seat_rest.png", "rough": "/tmp/vh/joinrest/D1_rough/vince_rough_seat_rest.png"}; LY = {"film": 365, "rough": 365}
+rerun_on: /tmp/vh/joinrest/var/PLACED/columns_mm.py | film head public/assets/men/vince-head.film.glb | film stills /tmp/vh/joinrest/D4_film_placed/vince_film_seat_rest.png, /tmp/vh/joinrest/D4_film_placed/vince_film_close_rest.png
+== film | still /tmp/vh/joinrest/D4_film_placed/vince_film_seat_rest.png | the line's row y 365 | cells to a px 64
+   column x      :   624   625   626   627   628   629   630   631   632   633   634   635   636   637   638   639   640   641   642   643   644   645   646   647   648   649   650   651
+   upper lip px  :     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     2     2     2
+   rest x, mm    : -39.3 -37.3 -35.3 -33.4 -31.4 -29.3 -27.3 -25.3 -23.2 -21.2 -19.1 -17.1 -15.0 -12.9 -10.9  -8.8  -6.7  -4.6  -2.5  -0.4   1.6   3.7   5.8   7.9   9.9  12.1  14.2  16.3
+   fall-off      :  0.00  0.00  0.00  0.00  0.00  0.21  0.46  0.72  0.97  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00
+   cells read    :   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+== rough | still /tmp/vh/joinrest/D1_rough/vince_rough_seat_rest.png | the line's row y 365 | cells to a px 64
+   column x      :   624   625   626   627   628   629   630   631   632   633   634   635   636   637   638   639   640   641   642   643   644   645   646   647   648   649   650   651
+   upper lip px  :     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     2     2     2
+   rest x, mm    : -39.4 -37.4 -35.4 -33.4 -31.4 -29.3 -27.3 -25.3 -23.2 -21.2 -19.1 -17.0 -15.0 -12.9 -10.8  -8.8  -6.7  -4.6  -2.5  -0.4   1.7   3.7   5.8   7.9  10.0  12.1  14.3  16.4
+   fall-off      :  0.00  0.00  0.00  0.00  0.00  0.21  0.46  0.72  0.97  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00
+   cells read    :   188   176   173   168   168   168   168   172   176   180   188   192   192   192   192   192   192   189   185   192   192   192   192   192   192   192   192   192
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+rerun_on: names given the join's file: /tmp/vh/pw/restb.film.json x1; /tmp/vh/pw/restb.rough.json x1; public/assets/men/vince-head.film.glb x4
+rerun_on: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/lower4/drawB/vince_film_close_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png', '/tmp/vh/game/src/world/lights.ts']
+rerun_on: other files opened: /tmp/vh/lit/film/vince_film_cam_rest.png x1; /tmp/vh/lit/rough/vince_rough_cam_rest.png x1; /tmp/vh/pw/laugh.film.json x1; /tmp/vh/pw/laugh.rough.json x1; /tmp/vh/sr/lit/vince_film_cam_laugh.png x1; /tmp/vh/sr/lit/vince_rough_cam_laugh.png x1; /tmp/vh/ulr2/rest/film/vince_film_cam_rest.png x1; /tmp/vh/ulr2/rest/rough/vince_rough_cam_rest.png x1; /tmp/vh/ulr2/upper_lip_red_form2.json x1; pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0 in 28 s
+===== PLACED: line12_r2_columns.py | the copy's lines that differ from the tool as pushed: 1
+> STILL = {"film": "/tmp/vh/joinrest/D4_film_placed/vince_film_seat_rest.png", "rough": "/tmp/vh/joinrest/D1_rough/vince_rough_seat_rest.png"}; LY = {"film": 365, "rough": 365}
+rerun_on: /tmp/vh/joinrest/var/PLACED/line12_r2_columns.py | film head public/assets/men/vince-head.film.glb | film stills /tmp/vh/joinrest/D4_film_placed/vince_film_seat_rest.png, /tmp/vh/joinrest/D4_film_placed/vince_film_close_rest.png
+== film | y 364 (1 over)
+   x 637 | still luma  83.4 (linear 0.0918) | unlit luma 146.5 (linear 0.3116) | lit over unlit 0.29 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3116
+   x 638 | still luma  92.8 (linear 0.1140) | unlit luma 146.0 (linear 0.3099) | lit over unlit 0.37 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3099
+   x 639 | still luma 108.1 (linear 0.1561) | unlit luma 148.4 (linear 0.3204) | lit over unlit 0.49 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3204
+   x 640 | still luma 117.7 (linear 0.1862) | unlit luma 153.1 (linear 0.3406) | lit over unlit 0.55 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3406
+   x 641 | still luma 124.7 (linear 0.2101) | unlit luma 157.5 (linear 0.3615) | lit over unlit 0.58 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3615
+   x 642 | still luma 129.7 (linear 0.2283) | unlit luma 159.7 (linear 0.3722) | lit over unlit 0.61 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3722
+   x 643 | still luma 131.7 (linear 0.2358) | unlit luma 160.0 (linear 0.3736) | lit over unlit 0.63 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3736
+   x 644 | still luma 128.6 (linear 0.2244) | unlit luma 158.6 (linear 0.3666) | lit over unlit 0.61 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3666
+   x 645 | still luma 122.9 (linear 0.2041) | unlit luma 155.8 (linear 0.3533) | lit over unlit 0.58 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3533
+   x 646 | still luma 115.7 (linear 0.1796) | unlit luma 151.7 (linear 0.3342) | lit over unlit 0.54 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3342
+   x 647 | still luma 102.8 (linear 0.1407) | unlit luma 149.2 (linear 0.3241) | lit over unlit 0.43 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3241
+== film | y 365 (the line's row)
+   x 637 | still luma  71.9 (linear 0.0681) | unlit luma 144.8 (linear 0.3038) | lit over unlit 0.22 | cells BEHIND 16 SKIN 48 no head  0 | unlit linear BEHIND 0.2975 SKIN 0.3059
+   x 638 | still luma  71.9 (linear 0.0681) | unlit luma 144.2 (linear 0.3012) | lit over unlit 0.23 | cells BEHIND 16 SKIN 48 no head  0 | unlit linear BEHIND 0.2976 SKIN 0.3024
+   x 639 | still luma  72.1 (linear 0.0687) | unlit luma 144.5 (linear 0.3027) | lit over unlit 0.23 | cells BEHIND 10 SKIN 54 no head  0 | unlit linear BEHIND 0.2971 SKIN 0.3038
+   x 640 | still luma  74.8 (linear 0.0736) | unlit luma 144.7 (linear 0.3036) | lit over unlit 0.24 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3036
+   x 641 | still luma  79.7 (linear 0.0834) | unlit luma 145.6 (linear 0.3074) | lit over unlit 0.27 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3074
+   x 642 | still luma  86.1 (linear 0.0976) | unlit luma 147.3 (linear 0.3147) | lit over unlit 0.31 | cells BEHIND  3 SKIN 61 no head  0 | unlit linear BEHIND 0.2933 SKIN 0.3157
+   x 643 | still luma  87.1 (linear 0.0998) | unlit luma 147.5 (linear 0.3154) | lit over unlit 0.32 | cells BEHIND  6 SKIN 58 no head  0 | unlit linear BEHIND 0.2947 SKIN 0.3175
+   x 644 | still luma  83.9 (linear 0.0926) | unlit luma 147.4 (linear 0.3151) | lit over unlit 0.29 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3151
+   x 645 | still luma  79.0 (linear 0.0821) | unlit luma 146.9 (linear 0.3128) | lit over unlit 0.26 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3128
+   x 646 | still luma  74.8 (linear 0.0736) | unlit luma 146.1 (linear 0.3095) | lit over unlit 0.24 | cells BEHIND  4 SKIN 60 no head  0 | unlit linear BEHIND 0.2975 SKIN 0.3103
+   x 647 | still luma  72.6 (linear 0.0693) | unlit luma 145.3 (linear 0.3061) | lit over unlit 0.23 | cells BEHIND  8 SKIN 56 no head  0 | unlit linear BEHIND 0.2954 SKIN 0.3076
+   over the 11 columns of the line's row: r(still linear, SKIN share) +0.56 | r(still linear, unlit linear) +0.90 | SKIN share by column 0.75 0.75 0.84 1.00 1.00 0.95 0.91 1.00 1.00 0.94 0.88
+== film | y 366 (1 under)
+   x 637 | still luma 110.0 (linear 0.1645) | unlit luma 136.4 (linear 0.2706) | lit over unlit 0.61 | cells BEHIND 63 SKIN  1 no head  0 | unlit linear BEHIND 0.2706 SKIN 0.2704
+   x 638 | still luma 105.5 (linear 0.1507) | unlit luma 137.2 (linear 0.2732) | lit over unlit 0.55 | cells BEHIND 64 SKIN  0 no head  0 | unlit linear BEHIND 0.2732 SKIN nan
+   x 639 | still luma 113.7 (linear 0.1757) | unlit luma 137.4 (linear 0.2746) | lit over unlit 0.64 | cells BEHIND 64 SKIN  0 no head  0 | unlit linear BEHIND 0.2746 SKIN nan
+   x 640 | still luma 110.3 (linear 0.1645) | unlit luma 138.3 (linear 0.2779) | lit over unlit 0.59 | cells BEHIND 57 SKIN  7 no head  0 | unlit linear BEHIND 0.2772 SKIN 0.2834
+   x 641 | still luma  93.1 (linear 0.1178) | unlit luma 129.6 (linear 0.2442) | lit over unlit 0.48 | cells BEHIND 50 SKIN 14 no head  0 | unlit linear BEHIND 0.2306 SKIN 0.2926
+   x 642 | still luma  90.8 (linear 0.1129) | unlit luma 125.3 (linear 0.2291) | lit over unlit 0.49 | cells BEHIND 60 SKIN  4 no head  0 | unlit linear BEHIND 0.2317 SKIN 0.1903
+   x 643 | still luma  91.3 (linear 0.1136) | unlit luma 128.2 (linear 0.2399) | lit over unlit 0.47 | cells BEHIND 62 SKIN  2 no head  0 | unlit linear BEHIND 0.2426 SKIN 0.1562
+   x 644 | still luma  95.8 (linear 0.1244) | unlit luma 135.0 (linear 0.2651) | lit over unlit 0.47 | cells BEHIND 50 SKIN 14 no head  0 | unlit linear BEHIND 0.2565 SKIN 0.2958
+   x 645 | still luma 111.3 (linear 0.1675) | unlit luma 139.6 (linear 0.2830) | lit over unlit 0.59 | cells BEHIND 44 SKIN 20 no head  0 | unlit linear BEHIND 0.2787 SKIN 0.2925
+   x 646 | still luma 113.7 (linear 0.1757) | unlit luma 138.8 (linear 0.2799) | lit over unlit 0.63 | cells BEHIND 56 SKIN  8 no head  0 | unlit linear BEHIND 0.2772 SKIN 0.2989
+   x 647 | still luma 116.9 (linear 0.1864) | unlit luma 140.7 (linear 0.2884) | lit over unlit 0.65 | cells BEHIND 56 SKIN  8 no head  0 | unlit linear BEHIND 0.2864 SKIN 0.3021
+== rough | y 364 (1 over)
+   x 637 | still luma  85.4 (linear 0.0961) | unlit luma 146.1 (linear 0.3093) | lit over unlit 0.31 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3093
+   x 638 | still luma  83.1 (linear 0.0911) | unlit luma 145.2 (linear 0.3056) | lit over unlit 0.30 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3056
+   x 639 | still luma  89.6 (linear 0.1060) | unlit luma 144.8 (linear 0.3038) | lit over unlit 0.35 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3038
+   x 640 | still luma  99.4 (linear 0.1310) | unlit luma 147.6 (linear 0.3161) | lit over unlit 0.41 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3161
+   x 641 | still luma 110.5 (linear 0.1630) | unlit luma 152.3 (linear 0.3371) | lit over unlit 0.48 | cells BEHIND  3 SKIN 61 no head  0 | unlit linear BEHIND 0.3013 SKIN 0.3389
+   x 642 | still luma 154.6 (linear 0.3331) | unlit luma 155.3 (linear 0.3511) | lit over unlit 0.95 | cells BEHIND  7 SKIN 57 no head  0 | unlit linear BEHIND 0.3166 SKIN 0.3553
+   x 643 | still luma 110.6 (linear 0.1632) | unlit luma 156.0 (linear 0.3544) | lit over unlit 0.46 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3544
+   x 644 | still luma 106.3 (linear 0.1504) | unlit luma 154.4 (linear 0.3465) | lit over unlit 0.43 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3465
+   x 645 | still luma 101.4 (linear 0.1364) | unlit luma 152.2 (linear 0.3366) | lit over unlit 0.41 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3366
+   x 646 | still luma  93.5 (linear 0.1156) | unlit luma 148.5 (linear 0.3201) | lit over unlit 0.36 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3201
+   x 647 | still luma  88.5 (linear 0.1036) | unlit luma 146.7 (linear 0.3134) | lit over unlit 0.33 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3134
+== rough | y 365 (the line's row)
+   x 637 | still luma  65.0 (linear 0.0563) | unlit luma 144.9 (linear 0.3043) | lit over unlit 0.18 | cells BEHIND 35 SKIN 29 no head  0 | unlit linear BEHIND 0.3027 SKIN 0.3064
+   x 638 | still luma  69.9 (linear 0.0646) | unlit luma 143.2 (linear 0.2967) | lit over unlit 0.22 | cells BEHIND 24 SKIN 40 no head  0 | unlit linear BEHIND 0.2922 SKIN 0.2995
+   x 639 | still luma  72.9 (linear 0.0700) | unlit luma 143.4 (linear 0.2977) | lit over unlit 0.24 | cells BEHIND 36 SKIN 28 no head  0 | unlit linear BEHIND 0.2953 SKIN 0.3009
+   x 640 | still luma  78.0 (linear 0.0801) | unlit luma 142.9 (linear 0.2956) | lit over unlit 0.27 | cells BEHIND 52 SKIN 12 no head  0 | unlit linear BEHIND 0.2942 SKIN 0.3018
+   x 641 | still luma  88.1 (linear 0.1021) | unlit luma 142.8 (linear 0.2952) | lit over unlit 0.35 | cells BEHIND 63 SKIN  1 no head  0 | unlit linear BEHIND 0.2952 SKIN 0.2975
+   x 642 | still luma  77.0 (linear 0.0781) | unlit luma 142.7 (linear 0.2946) | lit over unlit 0.27 | cells BEHIND 62 SKIN  2 no head  0 | unlit linear BEHIND 0.2943 SKIN 0.3018
+   x 643 | still luma  68.9 (linear 0.0629) | unlit luma 143.1 (linear 0.2966) | lit over unlit 0.21 | cells BEHIND 37 SKIN 27 no head  0 | unlit linear BEHIND 0.2915 SKIN 0.3035
+   x 644 | still luma  70.9 (linear 0.0663) | unlit luma 143.9 (linear 0.2995) | lit over unlit 0.22 | cells BEHIND 11 SKIN 53 no head  0 | unlit linear BEHIND 0.2860 SKIN 0.3023
+   x 645 | still luma  69.9 (linear 0.0646) | unlit luma 144.1 (linear 0.3005) | lit over unlit 0.21 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3005
+   x 646 | still luma  68.1 (linear 0.0617) | unlit luma 144.4 (linear 0.3025) | lit over unlit 0.20 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3025
+   x 647 | still luma  68.4 (linear 0.0623) | unlit luma 143.8 (linear 0.3009) | lit over unlit 0.21 | cells BEHIND  8 SKIN 56 no head  0 | unlit linear BEHIND 0.2979 SKIN 0.3013
+   over the 11 columns of the line's row: r(still linear, SKIN share) -0.71 | r(still linear, unlit linear) -0.71 | SKIN share by column 0.45 0.62 0.44 0.19 0.02 0.03 0.42 0.83 1.00 1.00 0.88
+== rough | y 366 (1 under)
+   x 637 | still luma 137.8 (linear 0.2647) | unlit luma 131.3 (linear 0.2503) | lit over unlit 1.06 | cells BEHIND 39 SKIN 25 no head  0 | unlit linear BEHIND 0.2403 SKIN 0.2659
+   x 638 | still luma 140.0 (linear 0.2741) | unlit luma 132.2 (linear 0.2544) | lit over unlit 1.08 | cells BEHIND 47 SKIN 17 no head  0 | unlit linear BEHIND 0.2499 SKIN 0.2668
+   x 639 | still luma 131.1 (linear 0.2388) | unlit luma 134.1 (linear 0.2613) | lit over unlit 0.91 | cells BEHIND 55 SKIN  9 no head  0 | unlit linear BEHIND 0.2596 SKIN 0.2712
+   x 640 | still luma 126.8 (linear 0.2239) | unlit luma 135.1 (linear 0.2652) | lit over unlit 0.84 | cells BEHIND 56 SKIN  8 no head  0 | unlit linear BEHIND 0.2651 SKIN 0.2663
+   x 641 | still luma 127.4 (linear 0.2239) | unlit luma 120.9 (linear 0.2144) | lit over unlit 1.04 | cells BEHIND 60 SKIN  4 no head  0 | unlit linear BEHIND 0.2118 SKIN 0.2541
+   x 642 | still luma 157.2 (linear 0.3507) | unlit luma 121.2 (linear 0.2158) | lit over unlit 1.63 | cells BEHIND 64 SKIN  0 no head  0 | unlit linear BEHIND 0.2158 SKIN nan
+   x 643 | still luma 172.8 (linear 0.4278) | unlit luma 128.6 (linear 0.2424) | lit over unlit 1.76 | cells BEHIND 64 SKIN  0 no head  0 | unlit linear BEHIND 0.2424 SKIN nan
+   x 644 | still luma 126.1 (linear 0.2203) | unlit luma 131.5 (linear 0.2521) | lit over unlit 0.87 | cells BEHIND 60 SKIN  4 no head  0 | unlit linear BEHIND 0.2500 SKIN 0.2838
+   x 645 | still luma 127.6 (linear 0.2251) | unlit luma 132.9 (linear 0.2565) | lit over unlit 0.88 | cells BEHIND 43 SKIN 21 no head  0 | unlit linear BEHIND 0.2429 SKIN 0.2844
+   x 646 | still luma 129.5 (linear 0.2315) | unlit luma 137.9 (linear 0.2775) | lit over unlit 0.83 | cells BEHIND 44 SKIN 20 no head  0 | unlit linear BEHIND 0.2643 SKIN 0.3065
+   x 647 | still luma 117.1 (linear 0.1874) | unlit luma 138.5 (linear 0.2805) | lit over unlit 0.67 | cells BEHIND 40 SKIN 24 no head  0 | unlit linear BEHIND 0.2663 SKIN 0.3042
+rerun_on: names given the join's file: /tmp/vh/pw/restb.film.json x1; /tmp/vh/pw/restb.rough.json x1; public/assets/men/vince-head.film.glb x4
+rerun_on: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/lower4/drawB/vince_film_close_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png', '/tmp/vh/game/src/world/lights.ts']
+rerun_on: other files opened: /tmp/vh/joinrest/D1_rough/vince_rough_seat_rest.png x1; /tmp/vh/joinrest/D4_film_placed/vince_film_seat_rest.png x1; /tmp/vh/lit/film/vince_film_cam_rest.png x1; /tmp/vh/lit/rough/vince_rough_cam_rest.png x1; /tmp/vh/pw/laugh.film.json x1; /tmp/vh/pw/laugh.rough.json x1; /tmp/vh/sr/lit/vince_film_cam_laugh.png x1; /tmp/vh/sr/lit/vince_rough_cam_laugh.png x1; /tmp/vh/ulr2/rest/film/vince_film_cam_rest.png x1; /tmp/vh/ulr2/rest/rough/vince_rough_cam_rest.png x1; /tmp/vh/ulr2/upper_lip_red_form2.json x1; pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0 in 29 s
+===== TIP: columns_mm.py | the copy's lines that differ from the tool as pushed: 1
+> STILL = {"film": "/tmp/vh/joinrest/D3_film_tip/vince_film_seat_rest.png", "rough": "/tmp/vh/joinrest/D1_rough/vince_rough_seat_rest.png"}; LY = {"film": 365, "rough": 365}
+rerun_on: /tmp/vh/joinrest/var/TIP/columns_mm.py | film head /tmp/vh/tip/public/assets/men/vince-head.film.glb | film stills /tmp/vh/joinrest/D3_film_tip/vince_film_seat_rest.png, /tmp/vh/joinrest/D3_film_tip/vince_film_close_rest.png
+== film | still /tmp/vh/joinrest/D3_film_tip/vince_film_seat_rest.png | the line's row y 365 | cells to a px 64
+   column x      :   624   625   626   627   628   629   630   631   632   633   634   635   636   637   638   639   640   641   642   643   644   645   646   647   648   649   650   651
+   upper lip px  :     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     2     2     2
+   rest x, mm    : -39.3 -37.3 -35.3 -33.4 -31.4 -29.3 -27.3 -25.3 -23.2 -21.2 -19.1 -17.1 -15.0 -12.9 -10.9  -8.8  -6.7  -4.6  -2.5  -0.4   1.6   3.7   5.8   7.9   9.9  12.1  14.2  16.3
+   fall-off      :  0.00  0.00  0.00  0.00  0.00  0.21  0.46  0.72  0.97  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00
+   cells read    :   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192   192
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+== rough | still /tmp/vh/joinrest/D1_rough/vince_rough_seat_rest.png | the line's row y 365 | cells to a px 64
+   column x      :   624   625   626   627   628   629   630   631   632   633   634   635   636   637   638   639   640   641   642   643   644   645   646   647   648   649   650   651
+   upper lip px  :     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     2     2     2
+   rest x, mm    : -39.4 -37.4 -35.4 -33.4 -31.4 -29.3 -27.3 -25.3 -23.2 -21.2 -19.1 -17.0 -15.0 -12.9 -10.8  -8.8  -6.7  -4.6  -2.5  -0.4   1.7   3.7   5.8   7.9  10.0  12.1  14.3  16.4
+   fall-off      :  0.00  0.00  0.00  0.00  0.00  0.21  0.46  0.72  0.97  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00
+   cells read    :   188   176   173   168   168   168   168   172   176   180   188   192   192   192   192   192   192   189   185   192   192   192   192   192   192   192   192   192
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+rerun_on: names given the join's file: /tmp/vh/pw/restb.film.json x1; /tmp/vh/pw/restb.rough.json x1; public/assets/men/vince-head.film.glb x4
+rerun_on: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/lower4/drawB/vince_film_close_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png', '/tmp/vh/game/src/world/lights.ts']
+rerun_on: other files opened: /tmp/vh/lit/film/vince_film_cam_rest.png x1; /tmp/vh/lit/rough/vince_rough_cam_rest.png x1; /tmp/vh/pw/laugh.film.json x1; /tmp/vh/pw/laugh.rough.json x1; /tmp/vh/sr/lit/vince_film_cam_laugh.png x1; /tmp/vh/sr/lit/vince_rough_cam_laugh.png x1; /tmp/vh/ulr2/rest/film/vince_film_cam_rest.png x1; /tmp/vh/ulr2/rest/rough/vince_rough_cam_rest.png x1; /tmp/vh/ulr2/upper_lip_red_form2.json x1; pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0 in 28 s
+===== TIP: line12_r2_columns.py | the copy's lines that differ from the tool as pushed: 1
+> STILL = {"film": "/tmp/vh/joinrest/D3_film_tip/vince_film_seat_rest.png", "rough": "/tmp/vh/joinrest/D1_rough/vince_rough_seat_rest.png"}; LY = {"film": 365, "rough": 365}
+rerun_on: /tmp/vh/joinrest/var/TIP/line12_r2_columns.py | film head /tmp/vh/tip/public/assets/men/vince-head.film.glb | film stills /tmp/vh/joinrest/D3_film_tip/vince_film_seat_rest.png, /tmp/vh/joinrest/D3_film_tip/vince_film_close_rest.png
+== film | y 364 (1 over)
+   x 637 | still luma  83.4 (linear 0.0918) | unlit luma 146.5 (linear 0.3116) | lit over unlit 0.29 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3116
+   x 638 | still luma  92.8 (linear 0.1140) | unlit luma 146.0 (linear 0.3099) | lit over unlit 0.37 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3099
+   x 639 | still luma 108.1 (linear 0.1561) | unlit luma 148.4 (linear 0.3204) | lit over unlit 0.49 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3204
+   x 640 | still luma 117.7 (linear 0.1862) | unlit luma 153.1 (linear 0.3406) | lit over unlit 0.55 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3406
+   x 641 | still luma 124.7 (linear 0.2101) | unlit luma 157.5 (linear 0.3615) | lit over unlit 0.58 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3615
+   x 642 | still luma 129.7 (linear 0.2283) | unlit luma 159.7 (linear 0.3722) | lit over unlit 0.61 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3722
+   x 643 | still luma 131.7 (linear 0.2358) | unlit luma 160.0 (linear 0.3736) | lit over unlit 0.63 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3736
+   x 644 | still luma 128.6 (linear 0.2244) | unlit luma 158.6 (linear 0.3666) | lit over unlit 0.61 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3666
+   x 645 | still luma 122.9 (linear 0.2041) | unlit luma 155.8 (linear 0.3533) | lit over unlit 0.58 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3533
+   x 646 | still luma 115.7 (linear 0.1796) | unlit luma 151.7 (linear 0.3342) | lit over unlit 0.54 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3342
+   x 647 | still luma 102.8 (linear 0.1407) | unlit luma 149.2 (linear 0.3241) | lit over unlit 0.43 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3241
+== film | y 365 (the line's row)
+   x 637 | still luma  71.9 (linear 0.0681) | unlit luma 144.8 (linear 0.3038) | lit over unlit 0.22 | cells BEHIND 16 SKIN 48 no head  0 | unlit linear BEHIND 0.2975 SKIN 0.3059
+   x 638 | still luma  71.9 (linear 0.0681) | unlit luma 144.2 (linear 0.3012) | lit over unlit 0.23 | cells BEHIND 16 SKIN 48 no head  0 | unlit linear BEHIND 0.2976 SKIN 0.3024
+   x 639 | still luma  72.1 (linear 0.0687) | unlit luma 144.5 (linear 0.3027) | lit over unlit 0.23 | cells BEHIND 10 SKIN 54 no head  0 | unlit linear BEHIND 0.2971 SKIN 0.3038
+   x 640 | still luma  74.8 (linear 0.0736) | unlit luma 144.7 (linear 0.3036) | lit over unlit 0.24 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3036
+   x 641 | still luma  79.7 (linear 0.0834) | unlit luma 145.6 (linear 0.3074) | lit over unlit 0.27 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3074
+   x 642 | still luma  86.1 (linear 0.0976) | unlit luma 147.3 (linear 0.3147) | lit over unlit 0.31 | cells BEHIND  3 SKIN 61 no head  0 | unlit linear BEHIND 0.2933 SKIN 0.3157
+   x 643 | still luma  87.1 (linear 0.0998) | unlit luma 147.5 (linear 0.3154) | lit over unlit 0.32 | cells BEHIND  6 SKIN 58 no head  0 | unlit linear BEHIND 0.2947 SKIN 0.3175
+   x 644 | still luma  83.9 (linear 0.0926) | unlit luma 147.4 (linear 0.3151) | lit over unlit 0.29 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3151
+   x 645 | still luma  79.0 (linear 0.0821) | unlit luma 146.9 (linear 0.3128) | lit over unlit 0.26 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3128
+   x 646 | still luma  74.8 (linear 0.0736) | unlit luma 146.1 (linear 0.3095) | lit over unlit 0.24 | cells BEHIND  4 SKIN 60 no head  0 | unlit linear BEHIND 0.2975 SKIN 0.3103
+   x 647 | still luma  72.6 (linear 0.0693) | unlit luma 145.3 (linear 0.3061) | lit over unlit 0.23 | cells BEHIND  8 SKIN 56 no head  0 | unlit linear BEHIND 0.2954 SKIN 0.3076
+   over the 11 columns of the line's row: r(still linear, SKIN share) +0.56 | r(still linear, unlit linear) +0.90 | SKIN share by column 0.75 0.75 0.84 1.00 1.00 0.95 0.91 1.00 1.00 0.94 0.88
+== film | y 366 (1 under)
+   x 637 | still luma 110.0 (linear 0.1645) | unlit luma 136.4 (linear 0.2706) | lit over unlit 0.61 | cells BEHIND 63 SKIN  1 no head  0 | unlit linear BEHIND 0.2706 SKIN 0.2704
+   x 638 | still luma 105.5 (linear 0.1507) | unlit luma 137.2 (linear 0.2732) | lit over unlit 0.55 | cells BEHIND 64 SKIN  0 no head  0 | unlit linear BEHIND 0.2732 SKIN nan
+   x 639 | still luma 104.5 (linear 0.1478) | unlit luma 137.4 (linear 0.2742) | lit over unlit 0.54 | cells BEHIND 64 SKIN  0 no head  0 | unlit linear BEHIND 0.2742 SKIN nan
+   x 640 | still luma 106.3 (linear 0.1527) | unlit luma 138.3 (linear 0.2779) | lit over unlit 0.55 | cells BEHIND 57 SKIN  7 no head  0 | unlit linear BEHIND 0.2772 SKIN 0.2834
+   x 641 | still luma  93.1 (linear 0.1178) | unlit luma 129.6 (linear 0.2442) | lit over unlit 0.48 | cells BEHIND 50 SKIN 14 no head  0 | unlit linear BEHIND 0.2306 SKIN 0.2926
+   x 642 | still luma  90.8 (linear 0.1129) | unlit luma 125.3 (linear 0.2291) | lit over unlit 0.49 | cells BEHIND 60 SKIN  4 no head  0 | unlit linear BEHIND 0.2317 SKIN 0.1903
+   x 643 | still luma  91.3 (linear 0.1136) | unlit luma 128.2 (linear 0.2399) | lit over unlit 0.47 | cells BEHIND 62 SKIN  2 no head  0 | unlit linear BEHIND 0.2426 SKIN 0.1562
+   x 644 | still luma  95.8 (linear 0.1244) | unlit luma 135.0 (linear 0.2651) | lit over unlit 0.47 | cells BEHIND 50 SKIN 14 no head  0 | unlit linear BEHIND 0.2565 SKIN 0.2958
+   x 645 | still luma 111.3 (linear 0.1675) | unlit luma 139.6 (linear 0.2830) | lit over unlit 0.59 | cells BEHIND 44 SKIN 20 no head  0 | unlit linear BEHIND 0.2787 SKIN 0.2925
+   x 646 | still luma 113.7 (linear 0.1757) | unlit luma 138.8 (linear 0.2799) | lit over unlit 0.63 | cells BEHIND 56 SKIN  8 no head  0 | unlit linear BEHIND 0.2772 SKIN 0.2989
+   x 647 | still luma 116.9 (linear 0.1864) | unlit luma 140.7 (linear 0.2884) | lit over unlit 0.65 | cells BEHIND 56 SKIN  8 no head  0 | unlit linear BEHIND 0.2864 SKIN 0.3021
+== rough | y 364 (1 over)
+   x 637 | still luma  85.4 (linear 0.0961) | unlit luma 146.1 (linear 0.3093) | lit over unlit 0.31 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3093
+   x 638 | still luma  83.1 (linear 0.0911) | unlit luma 145.2 (linear 0.3056) | lit over unlit 0.30 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3056
+   x 639 | still luma  89.6 (linear 0.1060) | unlit luma 144.8 (linear 0.3038) | lit over unlit 0.35 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3038
+   x 640 | still luma  99.4 (linear 0.1310) | unlit luma 147.6 (linear 0.3161) | lit over unlit 0.41 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3161
+   x 641 | still luma 110.5 (linear 0.1630) | unlit luma 152.3 (linear 0.3371) | lit over unlit 0.48 | cells BEHIND  3 SKIN 61 no head  0 | unlit linear BEHIND 0.3013 SKIN 0.3389
+   x 642 | still luma 154.6 (linear 0.3331) | unlit luma 155.3 (linear 0.3511) | lit over unlit 0.95 | cells BEHIND  7 SKIN 57 no head  0 | unlit linear BEHIND 0.3166 SKIN 0.3553
+   x 643 | still luma 110.6 (linear 0.1632) | unlit luma 156.0 (linear 0.3544) | lit over unlit 0.46 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3544
+   x 644 | still luma 106.3 (linear 0.1504) | unlit luma 154.4 (linear 0.3465) | lit over unlit 0.43 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3465
+   x 645 | still luma 101.4 (linear 0.1364) | unlit luma 152.2 (linear 0.3366) | lit over unlit 0.41 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3366
+   x 646 | still luma  93.5 (linear 0.1156) | unlit luma 148.5 (linear 0.3201) | lit over unlit 0.36 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3201
+   x 647 | still luma  88.5 (linear 0.1036) | unlit luma 146.7 (linear 0.3134) | lit over unlit 0.33 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3134
+== rough | y 365 (the line's row)
+   x 637 | still luma  65.0 (linear 0.0563) | unlit luma 144.9 (linear 0.3043) | lit over unlit 0.18 | cells BEHIND 35 SKIN 29 no head  0 | unlit linear BEHIND 0.3027 SKIN 0.3064
+   x 638 | still luma  69.9 (linear 0.0646) | unlit luma 143.2 (linear 0.2967) | lit over unlit 0.22 | cells BEHIND 24 SKIN 40 no head  0 | unlit linear BEHIND 0.2922 SKIN 0.2995
+   x 639 | still luma  72.9 (linear 0.0700) | unlit luma 143.4 (linear 0.2977) | lit over unlit 0.24 | cells BEHIND 36 SKIN 28 no head  0 | unlit linear BEHIND 0.2953 SKIN 0.3009
+   x 640 | still luma  78.0 (linear 0.0801) | unlit luma 142.9 (linear 0.2956) | lit over unlit 0.27 | cells BEHIND 52 SKIN 12 no head  0 | unlit linear BEHIND 0.2942 SKIN 0.3018
+   x 641 | still luma  88.1 (linear 0.1021) | unlit luma 142.8 (linear 0.2952) | lit over unlit 0.35 | cells BEHIND 63 SKIN  1 no head  0 | unlit linear BEHIND 0.2952 SKIN 0.2975
+   x 642 | still luma  77.0 (linear 0.0781) | unlit luma 142.7 (linear 0.2946) | lit over unlit 0.27 | cells BEHIND 62 SKIN  2 no head  0 | unlit linear BEHIND 0.2943 SKIN 0.3018
+   x 643 | still luma  68.9 (linear 0.0629) | unlit luma 143.1 (linear 0.2966) | lit over unlit 0.21 | cells BEHIND 37 SKIN 27 no head  0 | unlit linear BEHIND 0.2915 SKIN 0.3035
+   x 644 | still luma  70.9 (linear 0.0663) | unlit luma 143.9 (linear 0.2995) | lit over unlit 0.22 | cells BEHIND 11 SKIN 53 no head  0 | unlit linear BEHIND 0.2860 SKIN 0.3023
+   x 645 | still luma  69.9 (linear 0.0646) | unlit luma 144.1 (linear 0.3005) | lit over unlit 0.21 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3005
+   x 646 | still luma  68.1 (linear 0.0617) | unlit luma 144.4 (linear 0.3025) | lit over unlit 0.20 | cells BEHIND  0 SKIN 64 no head  0 | unlit linear BEHIND nan SKIN 0.3025
+   x 647 | still luma  68.4 (linear 0.0623) | unlit luma 143.8 (linear 0.3009) | lit over unlit 0.21 | cells BEHIND  8 SKIN 56 no head  0 | unlit linear BEHIND 0.2979 SKIN 0.3013
+   over the 11 columns of the line's row: r(still linear, SKIN share) -0.71 | r(still linear, unlit linear) -0.71 | SKIN share by column 0.45 0.62 0.44 0.19 0.02 0.03 0.42 0.83 1.00 1.00 0.88
+== rough | y 366 (1 under)
+   x 637 | still luma 137.8 (linear 0.2647) | unlit luma 131.3 (linear 0.2503) | lit over unlit 1.06 | cells BEHIND 39 SKIN 25 no head  0 | unlit linear BEHIND 0.2403 SKIN 0.2659
+   x 638 | still luma 140.0 (linear 0.2741) | unlit luma 132.2 (linear 0.2544) | lit over unlit 1.08 | cells BEHIND 47 SKIN 17 no head  0 | unlit linear BEHIND 0.2499 SKIN 0.2668
+   x 639 | still luma 131.1 (linear 0.2388) | unlit luma 134.1 (linear 0.2613) | lit over unlit 0.91 | cells BEHIND 55 SKIN  9 no head  0 | unlit linear BEHIND 0.2596 SKIN 0.2712
+   x 640 | still luma 126.8 (linear 0.2239) | unlit luma 135.1 (linear 0.2652) | lit over unlit 0.84 | cells BEHIND 56 SKIN  8 no head  0 | unlit linear BEHIND 0.2651 SKIN 0.2663
+   x 641 | still luma 127.4 (linear 0.2239) | unlit luma 120.9 (linear 0.2144) | lit over unlit 1.04 | cells BEHIND 60 SKIN  4 no head  0 | unlit linear BEHIND 0.2118 SKIN 0.2541
+   x 642 | still luma 157.2 (linear 0.3507) | unlit luma 121.2 (linear 0.2158) | lit over unlit 1.63 | cells BEHIND 64 SKIN  0 no head  0 | unlit linear BEHIND 0.2158 SKIN nan
+   x 643 | still luma 172.8 (linear 0.4278) | unlit luma 128.6 (linear 0.2424) | lit over unlit 1.76 | cells BEHIND 64 SKIN  0 no head  0 | unlit linear BEHIND 0.2424 SKIN nan
+   x 644 | still luma 126.1 (linear 0.2203) | unlit luma 131.5 (linear 0.2521) | lit over unlit 0.87 | cells BEHIND 60 SKIN  4 no head  0 | unlit linear BEHIND 0.2500 SKIN 0.2838
+   x 645 | still luma 127.6 (linear 0.2251) | unlit luma 132.9 (linear 0.2565) | lit over unlit 0.88 | cells BEHIND 43 SKIN 21 no head  0 | unlit linear BEHIND 0.2429 SKIN 0.2844
+   x 646 | still luma 129.5 (linear 0.2315) | unlit luma 137.9 (linear 0.2775) | lit over unlit 0.83 | cells BEHIND 44 SKIN 20 no head  0 | unlit linear BEHIND 0.2643 SKIN 0.3065
+   x 647 | still luma 117.1 (linear 0.1874) | unlit luma 138.5 (linear 0.2805) | lit over unlit 0.67 | cells BEHIND 40 SKIN 24 no head  0 | unlit linear BEHIND 0.2663 SKIN 0.3042
+rerun_on: names given the join's file: /tmp/vh/pw/restb.film.json x1; /tmp/vh/pw/restb.rough.json x1; public/assets/men/vince-head.film.glb x4
+rerun_on: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/lower4/drawB/vince_film_close_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png', '/tmp/vh/game/src/world/lights.ts']
+rerun_on: other files opened: /tmp/vh/joinrest/D1_rough/vince_rough_seat_rest.png x1; /tmp/vh/joinrest/D3_film_tip/vince_film_seat_rest.png x1; /tmp/vh/lit/film/vince_film_cam_rest.png x1; /tmp/vh/lit/rough/vince_rough_cam_rest.png x1; /tmp/vh/pw/laugh.film.json x1; /tmp/vh/pw/laugh.rough.json x1; /tmp/vh/sr/lit/vince_film_cam_laugh.png x1; /tmp/vh/sr/lit/vince_rough_cam_laugh.png x1; /tmp/vh/ulr2/rest/film/vince_film_cam_rest.png x1; /tmp/vh/ulr2/rest/rough/vince_rough_cam_rest.png x1; /tmp/vh/ulr2/upper_lip_red_form2.json x1; pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0 in 28 s
+AFTER 11:32:36 AM: mem avail 7105 MB; root free 1968M; shm free 3896M
