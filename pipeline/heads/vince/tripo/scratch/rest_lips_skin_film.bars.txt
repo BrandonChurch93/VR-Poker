@@ -1,0 +1,66 @@
+rest_lips_skin_film.bars.txt -- Vince's head, FILM tier alone: THE SECOND FORM ON LINE 6 of the standing list, IN FORCE by the lead's
+B5779 (2). Written by /root/vince_head_second, clock read 3:26:06 AM MT, Dec 10, 2026, BEFORE any tool, sum, make, test or draw of this
+form exists. A words-only commit. No bar below is reworded after a number is read against it (rule (d), B5365 (1)). Red on any bar
+closes the build (B5774 (6)). rest_lips_skin_film.bars.draft.txt (this branch, 2dca1367) is NOT in force and is replaced by this file.
+The film file is 9,989,532 B against a limit of 10,000,000 B (spare 10,468 B). Line 6's ONE build is unspent (B5779 (1)).
+
+WHAT IS IN SIGHT AS THESE BARS ARE WRITTEN: rest_teeth_film.sum.print.txt (this branch, 016589cb): where the 38 cells lie, the triangles
+and points above and below them, their places in the proofs' eye's lines; the six runs with the tooth's points moved (38 each).
+NOT in sight: any count with a point of the skin moved; whether one of the five has another point standing at its own place; any
+draw of the film at the smile or at another tick of speech than 14; where the five points stand in px in any still.
+
+THE FORM (the lead's words, B5779 (2))
+  Points of the skin behind the lips alone, the five and no others: 5798 and 5810 of the upper lip, 5888, 5887 and 5886 of the lower;
+  each moved no more than 0.20 mm; POSITION rows at rest alone; film alone.
+THE SUM, first (rest_teeth_sum.sh as committed at 3e7f813b, the row's copy with the points moved in memory; a driver of a few lines
+that writes its moves files and calls it is committed and pushed BEFORE its first run):
+  moves along the proofs' eye's own up (-0.011, 0.999, 0.034), in steps of 0.05 mm, tried in this order:
+    L: the lower three (5888, 5887, 5886) up by 0.05, 0.10, 0.15, 0.20;   U: the upper two (5798, 5810) down by 0.05, 0.10, 0.15, 0.20;
+    B: both, the lower three up and the upper two down by 0.05, 0.10, 0.15, 0.20 each.
+  Of the ways that read 0 in all four cells the make takes the one whose move is the least (L before U before B where equal), and
+  one step of 0.05 mm more as spare where that stays inside 0.20 mm; where it does not, the move that reads 0 with no spare, said so.
+  If no move of the twelve reads 0 in all four cells: NO MAKE is written, line 6 closes NOT MET by name, and I go to line 8.
+  The sum also prints, by the file: every point of the head's draw that stands at the placed place of one of the five (within 0.001 mm).
+
+THE BARS
+  R1 (the line's own bar). On the made film, by the head's test's own row 996 (not the copy): 0 cells of a tooth, the gums or the
+      tongue in all four cells (his resting face and no weight at all, from the front and from the proofs' eye).
+  R2 (nothing else in the file moves). The made film differs from the placed film (blob ce2108cb) in the POSITION rows of the moved
+      points among the five and in nothing else, counted byte for byte (the POSITION accessor's own smallest and greatest numbers may
+      change if a moved point holds one; said by name if so).
+  R3 (the film's length). The made film is no more than 9,989,532 B.
+  R4 (the rough). The rough is the placed one, blob b8de1b3f, 3,539,896 B, unwritten. src/, config/, OWN_POSE.Vince: no change.
+  R5 (the head's test, the made film with the placed rough). Red rows: the placed pair's 11 by name less row 996 on film, that is 10,
+      and no other; the same five expected failures by name; no row that passes on the placed pair is red.
+  R6 (the faces' owner's rows naming Vince: tests/faces.laugh-shapes.test.ts, tests/faces.laugh-squeeze.test.ts,
+      tests/faces.eye-disc-drawn.test.ts). Each holds the state it holds on the placed pair; none is red.
+  R7 (the draws; ONE at a time, scratch emptied, memory and disk written before each; each named with its purpose, B5424 (2)).
+      The eight stills of a draw, film tier, 1280 x 720: the close cut (13.3 degrees) and seat 1, each at rest, at the smile (the
+      drawer's own smile at tick 60), at the laugh's peak (C6.21, tick 60) and at THE WIDEST SPEECH SHAPE: the spoken line C6.07 at
+      the first tick at which its own file's curve jawOpen (public/faces/C6.07.json) is the greatest; the tick is read from the file
+      and printed before the draw, and the page's own weights of that still are printed beside it.
+      Draw A, the placed film; purpose: the stills the make is counted against, and where the five points stand in px in each still
+        by the page's own mesh and camera.
+      Draw B, the made film; purpose: to count the px that differ from draw A's.
+      THE SLIT'S PLACE in a still: the box of the five points' px in draw A's still, widened by 4 px each way in a close still and by
+        2 px each way in a seat still.
+      R7a: in each of the four SEAT stills, px that differ at all from draw A's outside the slit's place: 0.
+      R7b: in each of the four CLOSE stills, px that differ from draw A's outside the slit's place are counted and named: how many,
+        their box, the greatest difference in levels, and how many are paler and how many darker by more than 3.0 Lum (B5641 (3):
+        both counts stand beside the make). No bar on these counts.
+      R7c (no dark wedge on the lower lip in any cell): in each of the eight stills, outside the slit's place, joined sets (8-joined)
+        of 4 px or more, each px darker in the make than in draw A by more than 10.0 Lum: 0. (The word "wedge" is the readers' of
+        m499; this count stands for it on my side. A sheet is the lead's to ask.)
+      What differs INSIDE the slit's place is counted and printed in every still; no bar.
+  R8 (the gate, whole, gate5.sh, nothing beside it; the made film with the placed rough). tsc exit 0. Red rows: the placed pair's 14 by
+      name less row 996 on film, that is 13, and no other, save a row that holds the film file by its sha256 or its length, said by
+      name if there is one. Expected failures as on the placed pair (20).
+  R9 (the joiner's B446). npx tsc --noEmit exit 0 and tests/table.dealjoin.test.ts, tests/shop.economy-stress.test.ts,
+      tests/hands.playthrough.test.ts each alone, each passing, with its time; no timeout lengthened.
+  R10 (no torn seam). No moved point has another point of the head's draw at its placed place (within 0.001 mm) that is not moved
+      alike. The form names five and no others: if a point to be moved has such another, that point is not moved, and if the row then
+      does not read 0 no make is written and the lead is told.
+
+THE ORDER: these bars -> the driver's commit -> the sum, its print -> the make's tool -> the make's print (R1 to R4, R10) -> R5, R6 ->
+draw A, draw B, R7 -> R8, R9. Tool and print are two commits. The gate is run only if R1 to R7 and R10 are MET. No second change is
+summed before the make's gate has read (B5526 (3)). The make is on scratch: not placed, not named, no sheet, until the lead's word.
