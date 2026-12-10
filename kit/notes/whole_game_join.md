@@ -5735,3 +5735,14 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Mails: (1733) to the lead; the back reader HIGH (link named); the third reader and the faces' owner low.
 - Next on the line, local: 0ba05737 (the men's merge 47016648), then its record and made files; then the old stack's three and the mask mend a9bedd2b. c999a1d6 (four comment lines over 47016648) is taken with the next laying of the men's scenes' builder's line, not this one (B5701 (3)).
 - Clock reads: 11:58:49 PM; 12:03:18, 12:07:49, 12:08:06, 12:08:33 AM.
+
+### 12:19 AM MT, Dec 10 — the men's merge's own files on 0ba05737; the back reader's ENDs Z120, Z121, Z122
+
+- MEASURED on 0ba05737b437261a5a538001508db10100b2c64e (PR92c (c)): tsc exit 0; the three ended 00:10:52, status 0 (times at the stamp after Sal's unit set); `--project unit` on its 4 own files (tests/scene.sal.b707-sip-look, tests/scene.sal.ended-pace, tests/scene.sal.idle-sipcut, tests/scene.sal.money-top-landing): 4 files, 29 rows, 25 passed, 4 failed, 0 skipped, 0 expected, 436.42 s.
+  - tests/scene.sal.b707-sip-look 16 of 16; tests/scene.sal.money-top-landing 2 of 2.
+  - tests/scene.sal.ended-pace: 5 rows, 5 ran, 5 passed, 0 skipped (its `it.skipIf(!there)` skipped nothing: the rough build is on disk here).
+  - tests/scene.sal.idle-sipcut: 6 rows, 6 ran, 0 skipped; 2 passed (row 2, row 3), 4 failed: row 1 in its four parts, cuts over the bar against 0: his right wrist 2, his left wrist 19, his right hold 2, his left hold 19. The file's own print: "21 of 4620 cuts with a step over 60 mm that is more than 60 mm over the plain cut's own (43 steps, 36 of them on the tick of the cut; hand_R in 2, hand_L in 19, hold R in 2, hold L in 19". These four are the rows the lead's B5692 (3) names: never whole, cause UNKNOWN.
+  - The rows with a limit of 600_000, time beside limit (B5701 (2)): row 1 right wrist 63,171 ms (it does the one reading the others share), left wrist 4 ms, right hold 1 ms, left hold 1 ms; row 2 1 ms; row 3 0 ms; each against 600,000 ms.
+- Dry merges on 0ba05737 (MEASURED by `git merge-tree --write-tree`): the old stack's 46c050fd, 8c75ac3f, 7d0951e9 each give the tree of the base itself (54f93e12 over 0ba05737; a8c95985 over 42fc04de): they bring hashes and no byte. a9bedd2b: no conflict.
+- Back reader (STATED): END Z120 12:09 AM (men's set 94 files, 718 rows, 679 passed, 3 failed, 31 expected, 5 skipped; the two holds rows green; nothing off the list); END Z121 12:12 AM (tests/faces. 63 files, 283 rows, 261 passed, 11 failed, 11 expected; his two things on the pin and bar (d) answered from the lead's B5682 (1)); END Z122 12:13 AM (no red row); PART 1 of Z123 12:16 AM (6 files 21 of 21; tests/faces. the same counts). Z123's END near 2:00 AM.
+- Clock reads: 12:13:39, 12:14:13, 12:14:41, 12:19:01, 12:19 AM.
