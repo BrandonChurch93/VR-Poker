@@ -1,0 +1,75 @@
+under_lip_normals.bars.txt -- Vince's head, BOTH TIERS: THE ONE SCRATCH TRIAL ON THE NORMALS' LINE (line 8 of the standing list; row B of
+the lead's B4193 (2)), named by the lead's B5870 (3). Put here by /root/vince_head_second, clock read 7:07:01 AM MT, Dec 10, 2026, BEFORE any
+tool, make, test or draw of this form exists. A words-only commit. No bar is reworded after a number is read. No bar of any row is moved.
+The film file is 9,989,532 B against a limit of 10,000,000 B (spare 10,468 B). This form adds no byte to film (bar N5).
+
+THE LEAD'S WORDS (B5870 (3)): "A form is named for one scratch trial only, the normals' line by your sum of 6:39 AM: the 25 film normals
+and the 2 rough normals turned as the sum has them, copies turned alike so that they stay copies, the two rough tangents made square to
+their normals again. Words and bars pushed before the make: the normals' row 0 on both tiers; the copies' row and the tangents' row green;
+every other row of your file as it reads on 85a2bb58, red or green, by name; stills at rest and at the laugh's peak, from the front and
+from the seat, both tiers, before and after, the px that differ counted. One make on a trial branch, named to no one, not placed. The
+look at the place that stands 46.4 degrees off is the lead's to read from your stills before any blind sheet."
+
+WHAT IS IN SIGHT AS THIS IS WRITTEN (none of it a number of the make): scratch/vince_head_second-tools 088c24ab, excess/forecast_points.print.txt
+(the sum of 6:39 AM: the least turn, each point over 20 turned to 20: film 25 normals at 16 places, 0 over 20 at the still, from the rest's
+own surface greatest 46.4 at 5982 and the other 15 places under 10; rough 2 normals, 35.6 and about 30); excess/excess_by_shape.print.txt
+(the 25 and the 2 by number); Report 171's search (the copies' row and the tangents' row). NOT in sight: any draw of a turned normal.
+
+THE FORM
+  The placed pair is read alone: film blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, rough blob b8de1b3f95d5de4ba7b3567688b892013957f8fc.
+  The points are those the row's own code reads over 20 degrees on the placed pair, found again by the make's tool and checked against
+  this list: FILM, 25 points at 16 places: 5982; 6440; 5945; 5935; 6664, 27970, 27259, 27261 (one place); 5514; 6474; 5957; 6509; 6475;
+  6006; 5868; 6652, 27257, 27960, 27255 (one place); 27279, 27277, 6700, 27999 (one place); 6460; 6373. ROUGH: 1698, 1776.
+  Each of them: its stored rest NORMAL is turned along the great arc from itself toward the laugh's own surface at its place (the row's
+  own: the triangles' own, summed by area, at the still pipeline/heads/vince/tripo/scratch/dark_line.onf4a01da7.json) and stops at 19.9
+  degrees from it. SAID OPENLY: the sum of 6:39 AM stopped at 20.0 and counted "over 20" at over 20.0001; a stored float at 20.0 may read
+  over 20 in the row, so the make stops 0.1 degree further. This is the one difference from the sum, written before the make.
+  Copies: the points of one place whose stored normals are equal are turned alike and stand bit for bit equal after; if the points of a
+  place do not hold equal normals before, the tool stops, no make is written and the lead is told.
+  Rough alone: the TANGENT of 1698 and of 1776 is made square to the turned normal (its part along the normal taken off, made unit
+  again; its hand kept).
+  Nothing else: no POSITION, no shape, no other point, no JSON, no picture. src/, config/, OWN_POSE.Vince, the pins' two files,
+  fit_head.json and tests/faces.head.vince.test.ts are not changed.
+
+THE BARS
+  N1 (the normals' row). On the made pair, by the head's test's own row B's own print (not the port): stored normals of the band more
+      than 20 degrees off the laugh's own surface: 0 on film and 0 on rough.
+      SAID BEFORE THE NUMBER: the row is written in the test as an expected failure for a head built by fit_head.py (it.fails). With a
+      count of 0 the runner marks that row failed because it no longer fails. That mark on row B, on a tier where its print reads 0, is
+      N1 MET and is not a row of N4. If row A on rough is touched in any way it is said by name under N4.
+  N2 (the copies' row, lead's B1069). "a copy of a skin point moves with its point in every shape ...": green on film and on rough, and
+      its printed count of copies equal to the placed pair's on each tier.
+  N3 (the tangents' row, rough). "a rough head built by fit_head.py carries a unit tangent at every point, square to its normal, hand
+      +1": green.
+  N4 (every other row of tests/faces.head.vince.test.ts). Against the read of 85a2bb58's own files (/tmp/vh/rr/after_place.lower4.head.log:
+      10 failed | 32 passed | 5 expected fail (47)): every row other than row B on the two tiers holds the state it holds there, red,
+      green or expected failure, by name; no row green there is red; the ten red rows are the same ten toothpick rows.
+  N5 (the bytes). Made film: 9,989,532 B (+0 B); it differs from the placed film inside the NORMAL rows of the 25 points and nowhere
+      else, byte for byte; the JSON part equal. Made rough: 3,539,896 B; it differs from the placed rough inside the NORMAL rows of
+      1698 and 1776 and the TANGENT rows of 1698 and 1776 and nowhere else; the JSON part equal.
+  N6 (the turn, by the make's own print). Every turned normal is of unit length within 1e-6 and stands 19.8 to 20.0 degrees from the
+      laugh's own surface. From the REST's own surface: film, 5982 no more than 46.6 degrees and each of the other 24 under 10; rough,
+      1698 and 1776 each no more than 35.8.
+  N7 (the draws; ONE at a time, scratch emptied, memory and disk written before each; each named with its purpose before it is made,
+      B5424 (2)). 1280 x 720, the close cut (13.3 degrees; this is "from the front") and seat 1, at rest and at the laugh's peak
+      (C6.21, tick 60). The drawers as they stand: film by rest_lips_skin_drawG.sh's own line (eight stills: rest, smile, laugh, C6.07 at
+      its widest tick), rough by drawF.sh (six stills: rest, laugh, C6.07 at tick 14), with nothing changed but the points whose px are
+      printed; the stills beyond rest and laugh are counted beside, no bar.
+      BEFORE, film: the draw of the placed film 4bcaaff2 already made (/tmp/vh/lower4/drawB, 4:32 AM today, same line, same tree
+        a47f466e, whose two draws of one file read 0 px apart in the control's print); it is not drawn again. If the lead wants it
+        anew, it is drawn anew.
+      Draw 1, the placed rough b8de1b3f; purpose: the rough stills the make is counted against (the last draw of it is of 8:18 PM
+        Dec 9).
+      Draw 2, the made rough; purpose: to count the px that differ from draw 1's and to give the lead the stills.
+      Draw 3, the made film; purpose: to count the px that differ from the film's before and to give the lead the stills.
+      COUNTED AND PRINTED for each still, NO BAR (the lead's "the px that differ counted"): px that differ at all, their box, the
+      greatest difference in levels, how many paler and how many darker by more than 3.0 Lum (B5641 (3)), and where 5982 (film) and
+      1698, 1776 (rough) stand in px. The look is not mine to say: the stills at rest and at the laugh from the front and from the
+      seat, before and after, go to the lead on this branch as they were drawn, with one picture of the place of 5982 cut from them at
+      drawn size and enlarged, named openly (it is not a blind sheet; no sheet is made before the lead's word).
+  N8 (nothing placed). The make stands in /tmp alone and on no branch's public/assets/men/ or built/; it is named to no one; the gate
+      (gate5.sh) and B446 are not run (B5870 (3) asks the head's own file and the stills).
+
+THE ORDER: these words -> the make's tool (pushed before its run) -> the make, its print (N5, N6, the port of N1) -> the head's test on
+the made pair (N1 to N4) -> draw 1, draw 2, draw 3, the px tool (pushed before its run), N7's print. Tool and print are two commits.
+A bar missed is said NOT MET by name; nothing is reworded; no second make.
