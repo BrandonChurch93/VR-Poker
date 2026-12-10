@@ -1,2 +1,0 @@
-kit/CLOCK.json
-kit/PROGRESS.md

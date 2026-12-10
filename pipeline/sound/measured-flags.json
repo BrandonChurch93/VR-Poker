@@ -1,4 +1,0 @@
-{
- "note": "A shipped piece that a measure names to listen to first, with the numbers and who measured them. Read by `sound.mjs ship`; the words go into the piece's `listenFirst` on the list and into the row's record. Nothing here changes a file and nothing here says how a piece sounds. Dec 2, 2026, 6:12 AM MT: the stretch that shipped as `money.drop.3` left the shipped set by the lead's Decision B82; its measures are in pipeline/sound/whole-events.json and audio/records/money.drop.second-cut.md.",
- "pieces": {}
-}
