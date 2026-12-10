@@ -1,4 +1,4 @@
-# B5601 (2), B5605 (4): the two scratch trials as text, and one remake of each. Written 9:04 PM MT, Dec 9
+# B5601 (2), B5605 (4): the two scratch trials as text, and one remake of each. Written 9:03 PM MT, Dec 9 (the time set right at 9:03 PM: the first line's 9:04 was written without a read of the clock)
 
 The lead's words (B5601 (2)): "their recipe, their sha256 and the command that remakes them go to your scratch branch as text; the two files
 themselves only if a remake does not give the same bytes."
