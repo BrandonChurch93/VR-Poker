@@ -1,0 +1,63 @@
+far.film.out, the second mouth's builder, Dec 10, by B5965 (3): my far-dots file, unchanged, on the joined tip's film head file, beside the base's kept log. A read; it holds no bar.
+clock at this print: 1:37:10 PM MT; disk 3263 MB, memory 7144 MB
+before the draw: wtJ 4afd7ee6e stray 0; disk 3257 memory 7145 1:24:49 PM
+the draw: ENVV=X=1 bash /tmp/don/cap.sh bcbbbe7c /tmp/l11/far_tip.film.log tests/world.donnie.fardots -t film, the run tree at bcbbbe7c with the tip's film head file db9ba1f1 laid in alone (public/assets/men/donnie-head.film.glb); test file sha256 582ce216 = bcbbbe7c's own
+its end: CAP ended after 721 s; wtJ 4afd7ee6e stray 0 1:36:50 PM; Tests  5 failed | 6 passed | 1 expected fail | 8 skipped (20); the base's kept log: Tests  5 failed | 6 passed | 1 expected fail | 8 skipped (20)
+logs kept: /tmp/l11/far_tip.film.log (tip), /tmp/s113/far_base.film.log (base)
+
+== the [fardots] lines of /tmp/s113/far_base.film.log, the samples as shipped, up to the dots' count
+1b847a62; tick 100, line E3.04, the samples as shipped (the page asked GL for no multisample store): the piece shows at 8236 px in pieces of 8234, 1, 1; the opening 9370 px, of it by teeth colours 0 px in 0 pieces and by clause (b), within 1 px of the lips' line, 2 px in 2 pieces and by clause (c), the slit, 0 px in 0 pieces; dots 0
+1b847a62; tick 125, line E3.04, the samples as shipped (the page asked GL for no multisample store): the piece shows at 341 px in pieces of 258, 30, 22, 17, 10, 3, 1; the opening 853 px, of it by teeth colours 30 px in 1 pieces and by clause (b), within 1 px of the lips' line, 31 px in 4 pieces and by clause (c), the slit, 22 px in 1 pieces; dots 0
+1b847a62; tick 40, line E3.04, the samples as shipped (the page asked GL for no multisample store): the piece shows at 1902 px in pieces of 1893, 9; the opening 2801 px, of it by teeth colours 0 px in 0 pieces and by clause (b), within 1 px of the lips' line, 9 px in 1 pieces and by clause (c), the slit, 0 px in 0 pieces; dots 0
+1b847a62; tick 71, line E3.04, the samples as shipped (the page asked GL for no multisample store): the piece shows at 7131 px in pieces of 7131; the opening 8252 px, of it by teeth colours 0 px in 0 pieces and by clause (b), within 1 px of the lips' line, 0 px in 0 pieces and by clause (c), the slit, 0 px in 0 pieces; dots 0
+== its [beforeskin] lines' counts
+sha256 1b847a62	tick 100	the piece before the skin's front at 78 (near, the skin under 50 mm behind, 78 px
+sha256 1b847a62	tick 125	the piece before the skin's front at 0 (near, the skin under 50 mm behind, 0 px
+sha256 1b847a62	tick 40	the piece before the skin's front at 0 (near, the skin under 50 mm behind, 0 px
+sha256 1b847a62	tick 71	the piece before the skin's front at 71 (near, the skin under 50 mm behind, 71 px
+
+== the [fardots] lines of /tmp/l11/far_tip.film.log, the samples as shipped, up to the dots' count
+db9ba1f1; tick 100, line E3.04, the samples as shipped (the page asked GL for no multisample store): the piece shows at 8353 px in pieces of 8353; the opening 9514 px, of it by teeth colours 0 px in 0 pieces and by clause (b), within 1 px of the lips' line, 0 px in 0 pieces and by clause (c), the slit, 0 px in 0 pieces; dots 0
+db9ba1f1; tick 125, line E3.04, the samples as shipped (the page asked GL for no multisample store): the piece shows at 341 px in pieces of 258, 30, 22, 17, 10, 3, 1; the opening 853 px, of it by teeth colours 30 px in 1 pieces and by clause (b), within 1 px of the lips' line, 31 px in 4 pieces and by clause (c), the slit, 22 px in 1 pieces; dots 0
+db9ba1f1; tick 40, line E3.04, the samples as shipped (the page asked GL for no multisample store): the piece shows at 1954 px in pieces of 1954; the opening 2896 px, of it by teeth colours 0 px in 0 pieces and by clause (b), within 1 px of the lips' line, 0 px in 0 pieces and by clause (c), the slit, 0 px in 0 pieces; dots 0
+db9ba1f1; tick 71, line E3.04, the samples as shipped (the page asked GL for no multisample store): the piece shows at 7208 px in pieces of 7208; the opening 8334 px, of it by teeth colours 0 px in 0 pieces and by clause (b), within 1 px of the lips' line, 0 px in 0 pieces and by clause (c), the slit, 0 px in 0 pieces; dots 0
+== its [beforeskin] lines' counts
+sha256 db9ba1f1	tick 100	the piece before the skin's front at 110 (near, the skin under 50 mm behind, 110 px
+sha256 db9ba1f1	tick 125	the piece before the skin's front at 1 (near, the skin under 50 mm behind, 1 px
+sha256 db9ba1f1	tick 40	the piece before the skin's front at 4 (near, the skin under 50 mm behind, 4 px
+sha256 db9ba1f1	tick 71	the piece before the skin's front at 103 (near, the skin under 50 mm behind, 103 px
+
+== python3 -B farlog_class.py, base film 1b847a62
+triangle 22205: band; px tick 100: 1; copies [35, 34] at turns [0.005, 0.013]; ring points ['row 12177 ring 1 turn 0.000']; longest edge 3.88 mm, height 0.619 mm at rest; x [36.9, 36.0, 36.9]
+triangle 22263: band; px tick 71: 2; copies [0, 80] at turns [0.476, 0.496]; ring points ['row 12200 ring 1 turn 0.479']; longest edge 3.73 mm, height 1.657 mm at rest; x [-35.2, -36.1, -34.8]
+triangle 22265: band; px tick 71: 1 tick 100: 2; copies [79] at turns [0.5]; ring points ['row 12201 ring 1 turn 0.500', 'row 12200 ring 1 turn 0.479']; longest edge 2.15 mm, height 0.299 mm at rest; x [-36.5, -36.0, -34.8]
+triangle 22268: band; px tick 71: 14 tick 100: 16; copies [77, 76] at turns [0.504, 0.509]; ring points ['row 12201 ring 1 turn 0.500']; longest edge 0.97 mm, height 0.331 mm at rest; x [-35.9, -35.2, -36.0]
+triangle 22270: band; px tick 71: 1 tick 100: 6; copies [75] at turns [0.516]; ring points ['row 12202 ring 1 turn 0.521', 'row 12201 ring 1 turn 0.500']; longest edge 2.25 mm, height 0.449 mm at rest; x [-36.4, -35.8, -36.0]
+triangle 22271: band; px tick 71: 3; copies [75, 74] at turns [0.516, 0.531]; ring points ['row 12202 ring 1 turn 0.521']; longest edge 4.43 mm, height 0.766 mm at rest; x [-36.4, -35.4, -35.8]
+triangle 22272: band; px tick 71: 10 tick 100: 7; copies [74, 73] at turns [0.531, 0.541]; ring points ['row 12202 ring 1 turn 0.521']; longest edge 5.37 mm, height 1.364 mm at rest; x [-35.4, -33.9, -35.8]
+triangle 22273: band; px tick 71: 9 tick 100: 2; copies [73, 72] at turns [0.541, 0.55]; ring points ['row 12202 ring 1 turn 0.521']; longest edge 6.66 mm, height 0.686 mm at rest; x [-33.9, -32.6, -35.8]
+triangle 22328: band; px tick 100: 3; copies [40, 39] at turns [0.992, 0.997]; ring points ['row 12224 ring 1 turn 0.979']; longest edge 4.03 mm, height 0.694 mm at rest; x [36.0, 36.8, 34.3]
+triangle 22329: band; px tick 71: 18 tick 100: 24; copies [39, 38] at turns [0.997, 0.997]; ring points ['row 12224 ring 1 turn 0.979']; longest edge 4.04 mm, height 0.018 mm at rest; x [36.8, 36.8, 34.3]
+triangle 22330: band; px tick 71: 12 tick 100: 17; copies [38, 37] at turns [0.997, 0.997]; ring points ['row 12224 ring 1 turn 0.979']; longest edge 4.04 mm, height 0.008 mm at rest; x [36.8, 36.8, 34.3]
+triangle 22332: band; px tick 71: 1; copies [36] at turns [0.0]; ring points ['row 12177 ring 1 turn 0.000', 'row 12224 ring 1 turn 0.979']; longest edge 4.35 mm, height 1.043 mm at rest; x [37.4, 36.9, 34.3]
+in all: band, tick 71: 71 px; band, tick 100: 78 px
+
+== python3 -B farlog_class.py, tip film db9ba1f1
+triangle 22205: band; px tick 71: 2 tick 100: 1; copies [35, 34] at turns [0.005, 0.014]; ring points ['row 12177 ring 1 turn 0.000']; longest edge 3.88 mm, height 0.619 mm at rest; x [36.9, 36.0, 36.9]
+triangle 22262: band; px tick 71: 2 tick 100: 1; copies [1, 0] at turns [0.479, 0.486]; ring points ['row 12200 ring 1 turn 0.479']; longest edge 4.54 mm, height 0.705 mm at rest; x [-34.5, -35.2, -34.8]
+triangle 22263: band; px tick 71: 6 tick 100: 3; copies [0, 80] at turns [0.486, 0.496]; ring points ['row 12200 ring 1 turn 0.479']; longest edge 3.73 mm, height 1.343 mm at rest; x [-35.2, -36.1, -34.8]
+triangle 22264: band; px tick 71: 1 tick 100: 4; copies [80, 79] at turns [0.496, 0.5]; ring points ['row 12200 ring 1 turn 0.479']; longest edge 2.93 mm, height 0.638 mm at rest; x [-36.1, -36.5, -34.8]
+triangle 22265: band; px tick 71: 1 tick 100: 2; copies [79] at turns [0.5]; ring points ['row 12201 ring 1 turn 0.500', 'row 12200 ring 1 turn 0.479']; longest edge 2.82 mm, height 1.292 mm at rest; x [-36.5, -36.0, -34.8]
+triangle 22266: band; px tick 100: 3; copies [79, 78] at turns [0.5, 0.504]; ring points ['row 12201 ring 1 turn 0.500']; longest edge 2.31 mm, height 0.607 mm at rest; x [-36.5, -35.9, -36.0]
+triangle 22267: band; px tick 40: 1 tick 100: 1; copies [78, 77] at turns [0.504, 0.504]; ring points ['row 12201 ring 1 turn 0.500']; longest edge 2.32 mm, height 0.003 mm at rest; x [-35.9, -35.9, -36.0]
+triangle 22268: band; px tick 40: 3 tick 71: 27 tick 100: 17 tick 125: 1; copies [77, 76] at turns [0.504, 0.509]; ring points ['row 12201 ring 1 turn 0.500']; longest edge 2.32 mm, height 0.859 mm at rest; x [-35.9, -35.2, -36.0]
+triangle 22270: band; px tick 71: 3 tick 100: 9; copies [75] at turns [0.516]; ring points ['row 12202 ring 1 turn 0.521', 'row 12201 ring 1 turn 0.500']; longest edge 3.77 mm, height 0.587 mm at rest; x [-36.4, -35.8, -36.0]
+triangle 22271: band; px tick 71: 3; copies [75, 74] at turns [0.516, 0.523]; ring points ['row 12202 ring 1 turn 0.521']; longest edge 4.43 mm, height 0.886 mm at rest; x [-36.4, -35.4, -35.8]
+triangle 22272: band; px tick 71: 14 tick 100: 10; copies [74, 73] at turns [0.523, 0.533]; ring points ['row 12202 ring 1 turn 0.521']; longest edge 5.37 mm, height 1.364 mm at rest; x [-35.4, -33.9, -35.8]
+triangle 22273: band; px tick 71: 8 tick 100: 3; copies [73, 72] at turns [0.533, 0.541]; ring points ['row 12202 ring 1 turn 0.521']; longest edge 6.66 mm, height 0.686 mm at rest; x [-33.9, -32.6, -35.8]
+triangle 22328: band; px tick 100: 6; copies [40, 39] at turns [0.992, 0.996]; ring points ['row 12224 ring 1 turn 0.979']; longest edge 4.03 mm, height 0.694 mm at rest; x [36.0, 36.8, 34.3]
+triangle 22329: band; px tick 71: 25 tick 100: 24; copies [39, 38] at turns [0.996, 0.997]; ring points ['row 12224 ring 1 turn 0.979']; longest edge 4.04 mm, height 0.018 mm at rest; x [36.8, 36.8, 34.3]
+triangle 22330: band; px tick 71: 8 tick 100: 26; copies [38, 37] at turns [0.997, 0.997]; ring points ['row 12224 ring 1 turn 0.979']; longest edge 4.04 mm, height 0.008 mm at rest; x [36.8, 36.8, 34.3]
+triangle 22331: band; px tick 71: 1; copies [37, 36] at turns [0.997, 0.0]; ring points ['row 12224 ring 1 turn 0.979']; longest edge 4.35 mm, height 0.480 mm at rest; x [36.8, 37.4, 34.3]
+triangle 22332: band; px tick 71: 2; copies [36] at turns [0.0]; ring points ['row 12177 ring 1 turn 0.000', 'row 12224 ring 1 turn 0.979']; longest edge 4.35 mm, height 1.043 mm at rest; x [37.4, 36.9, 34.3]
+in all: band, tick 40: 4 px; band, tick 71: 103 px; band, tick 100: 110 px; band, tick 125: 1 px
