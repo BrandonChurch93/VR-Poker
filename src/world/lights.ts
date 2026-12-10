@@ -1397,7 +1397,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
               : "";
             const salBrowSnippet =
               manKey === "sal"
-                ? `\n  {\n    float sbY = smoothstep(-0.012, -0.004, vHeadRestPos.y) * (1.0 - smoothstep(0.022, 0.032, vHeadRestPos.y));\n    float sbZ = smoothstep(0.005, 0.028, vHeadRestPos.z);\n    float sbX = 1.0 - smoothstep(0.068, 0.095, abs(vHeadRestPos.x));\n    float sbL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\n    float sbWarm = smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * smoothstep(0.02, 0.08, sbL);\n    float sbMask = sbY * sbZ * sbX * sbWarm * hfShadow;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * uSalBrowBandStrength) * sbMask;\n  }`
+                ? `\n  {\n    float sbY = smoothstep(-0.012, -0.004, vHeadRestPos.y) * (1.0 - smoothstep(0.022, 0.032, vHeadRestPos.y));\n    float sbZ = smoothstep(0.005, 0.028, vHeadRestPos.z);\n    float sbX = 1.0 - smoothstep(0.068, 0.095, abs(vHeadRestPos.x));\n    float sbL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\n    float sbWarm = smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * smoothstep(0.04, 0.11, sbL);\n    float sbMask = sbY * sbZ * sbX * sbWarm * hfShadow;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * uSalBrowBandStrength) * sbMask;\n  }`
                 : "";
             const [vtr, vtg, vtb] = VINCE_BROW_BAND_TINT;
             const vinceBrowSnippet =
