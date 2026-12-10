@@ -1,0 +1,14 @@
+stamp "PR123 begins: tests/ui.placer-budget alone (nights, 1 file) on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 three times, 30 s after the last run, 10 s between, nothing of mine beside (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+sleep 30
+stamp "before placer 1: load $(cut -d' ' -f1-3 /proc/loadavg); vitest alive $(pgrep -fc 'vitest'); free $(df -m / | tail -1 | awk '{print $4}') MB"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t89_placer_1 nights tests/ui.placer-budget
+stamp "placer 1 values: $(sed 's/\x1b\[[0-9;]*m//g' /tmp/n20_B_l_t89_placer_1.log | grep -E 'seed:|worstsMs|leastWorstMs' | tr -s ' ' | tr '\n' ' ' | cut -c1-500)"
+sleep 10
+stamp "before placer 2: load $(cut -d' ' -f1-3 /proc/loadavg); vitest alive $(pgrep -fc 'vitest'); free $(df -m / | tail -1 | awk '{print $4}') MB"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t89_placer_2 nights tests/ui.placer-budget
+stamp "placer 2 values: $(sed 's/\x1b\[[0-9;]*m//g' /tmp/n20_B_l_t89_placer_2.log | grep -E 'seed:|worstsMs|leastWorstMs' | tr -s ' ' | tr '\n' ' ' | cut -c1-500)"
+sleep 10
+stamp "before placer 3: load $(cut -d' ' -f1-3 /proc/loadavg); vitest alive $(pgrep -fc 'vitest'); free $(df -m / | tail -1 | awk '{print $4}') MB"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t89_placer_3 nights tests/ui.placer-budget
+stamp "placer 3 values: $(sed 's/\x1b\[[0-9;]*m//g' /tmp/n20_B_l_t89_placer_3.log | grep -E 'seed:|worstsMs|leastWorstMs' | tr -s ' ' | tr '\n' ' ' | cut -c1-500)"
+stamp "PR123 ends"

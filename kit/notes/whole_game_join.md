@@ -6262,3 +6262,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Back reader (STATED, 3:34 PM): unit whole on 0743e0b4 running; red unchanged: 9 files, 25 rows, all named; 0 time falls.
 - The session was taken up again at 3:31 PM after a break of the cell that waited (no work lost; the chain ran on, alive).
 - Clock reads: 3:31:42, 3:41:02 PM.
+
+### 3:56 PM MT, Dec 10: the nights on 0743e0b4, men: 4 of 4 files, 13 of 13
+- PR122 step 4 (MEASURED): `npx vitest run --project nights tests/men.` (4 files) on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, ended 3:51:30 PM: exit 0, 4 files passed, 13 rows, 13 passed, 0 failed, 0 skipped, 628.14 s (on 3d532969: 4 files, 13 of 13, 658.89 s). Free 1,232 MB after; status 0 lines.
+- Running: scene (9 files; 1,012 s on 3d532969, so to about 4:09 PM). Queued behind it (`n27_prio.keep123`, PR123): the placer alone three times, 30 s after the scene part, 10 s between.
+- (1775) at 3:20 PM and (1776) at 3:41 PM to the lead: the parts' rows.
+- Clock read: 3:56:20 PM.
