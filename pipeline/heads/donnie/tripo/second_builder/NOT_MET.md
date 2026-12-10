@@ -3277,3 +3277,42 @@ and word no further rule on this count. If all five read met: I mail the forecas
 no build before a ruling). A forecast by counts is not a measurement of a head file.
 STATED beforehand: with places taken out, some of his 29 seen points over 3 mm may stay over 3 mm (bar 1); UNKNOWN before
 the count. A check of the tool on itself: its cells for rule QH must read as job 1138's (530 against 482; 1,976 against 1,921).
+
+## 1:20 PM MT, Dec 10: the rough hairline: the read by places and the forecast QH2 COUNTED (job 1139): QH2 red on bars 1 and 5; NO build
+
+Words were pushed at b9a3015dd before the count. The standing rough 0ede6f9a was read, not written. The record says 0 files
+differing from that commit. Report: second_builder/qh/ (the tool's json, with all 33 places, and its log).
+The tool's check on itself: its cells for rule QH read as job 1138's (532 and 1,081; 2,130 and 3,196; mirrored 530 and 1,151;
+1,976 and 3,304; his seen points over 3 mm 0, over 2 mm 605).
+
+THE READ, MEASURED by the tool's print: rule QH moves 36 points at 33 places. Px where ours stands nearer than his by over
+3 mm: seat 26.3 came 5, went 27; seat 13.3 came 26, went 105; mirrored 26.3 came 60, went 12; mirrored 13.3 came 104, went 49.
+Every such px had a moved corner in front (0 without). Of the 33 places, 16 have a gain over 0 over the two mirrored seats
+and 5 a gain under 0. The greatest gains (place in the head's mm; move): 86 at (40.0, 102.8, -6.7), 1.329 mm; 68 at
+(32.6, 103.2, -3.8), 1.326 mm; 29 at (-6.0, 113.8, 10.6), 1.358 mm; 14 at (53.0, 124.5, -5.8), 1.334 mm; 13 at
+(76.4, 78.1, -35.7), 1.5 mm; 12 at (-81.2, 73.0, -26.7), 1.396 mm; 11 at (-83.2, 77.8, -30.4), 1.39 mm.
+
+THE FORECAST, rule QH2 (those 16 places' moves set to 0, the holds again; 20 points at 17 places move), MEASURED by the print:
+
+| bar | the forecast | reads |
+|---|---|---|
+| 1 his seen points over 3 mm | 5 (standing 29) | RED by 5 |
+| 1 greatest | 3.08 mm against 3.00 mm | RED by 0.08 mm |
+| 1 over 2 mm | 1,187 (standing 1,231) | met |
+| 2 turned over; newly against normals; of area 0; places split | 0; 0; 0; 0 | met |
+| 3 points moved outside the box; greatest move | 0; 1.489 mm | met |
+| 4 seat 26.3: ours nearer over 3 mm; his nearer over 3 mm | 530 (standing 554); 1,158 (standing 1,187) | met |
+| 4 seat 13.3: ours nearer over 3 mm; his nearer over 3 mm | 2,130 (standing 2,209); 3,265 (standing 3,366) | met |
+| 5 seat mirrored 26.3: ours nearer over 3 mm | 476 (standing 482) | met |
+| 5 seat mirrored 26.3: his nearer over 3 mm | 1,294 (standing 1,281) | RED by 13 px |
+| 5 seat mirrored 13.3: ours nearer; his nearer over 3 mm | 1,882 (standing 1,921); 3,471 (standing 3,488) | met |
+
+The differences are by my own subtraction of the tool's numbers.
+
+By the words pushed before the count: the forecast reads red on bars 1 and 5, so no further rule is worded on this count and
+nothing is built. The rough hairline stays NOT MET by name (29 of his seen points over 3 mm, greatest 3.44 mm), not mended.
+No bar is moved. The ONE build stays unspent.
+
+What the two counts say together (by the prints; a count, not a measurement of a head file): with all 33 places moved, bar 1
+is met and bar 5 is red (ours nearer, mirrored, by 48 and 55 px); with the 16 places taken out, those two cells are met and
+bar 1 is red by 5 points and bar 5 by 13 px on another cell. UNKNOWN: whether any rule meets bar 1 and bar 5 together.

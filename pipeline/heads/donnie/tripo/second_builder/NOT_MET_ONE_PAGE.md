@@ -41,6 +41,9 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    83 px) (4:19 AM). Rule QH (Q with the ears' holds), counted 1:12 PM Dec 10 (job 1138): bars 1 to 4 met (over 3 mm 0;
    over 2 mm 605; greatest move 1.5 mm; turned over and newly against normals 0); bar 5 RED on two cells: the mirrored
    seat, ours nearer over 3 mm, 530 against 482 at 26.3 and 1,976 against 1,921 at 13.3. Nothing built; no bar moved.
+   Forecast QH2 (the 16 of QH's 33 places that bring those px taken out), counted 1:20 PM (job 1139): those two cells
+   met (476; 1,882); RED on bar 1 (5 of his points over 3 mm; greatest 3.08 mm) and on bar 5 (mirrored 26.3, his nearer
+   over 3 mm, 1,294 against 1,281). No further rule worded on this count. Nothing built.
 5. FILM EARS. 12 and 8 of his points over 3 mm, greatest 3.41 mm. Rule R by the count: 1 turned over, 2 newly against normals,
    greatest move 1.502 against 1.00 mm, seat red at his left by 1 and 12 px (4:25 AM). A build: rule R on 24 points. Risk: film
    bytes change; a turned triangle.
