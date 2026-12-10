@@ -1,0 +1,30 @@
+K8'S NEW ROW, AS WORDS (the lead's B5542 (3) and B5635 (3), Dec 9, 2026). Written by table_builder_twenty.
+K8's FIRST WORDS stand as they were (b5402.keys.bars.words.txt) and stay NOT MET by name, with the cause printed
+(seed 5: 68 of 172 things differ, the keys, 63 stacks, 4 cards; seed 3: 16): the stake's place moves the keys, the
+pot's later pieces are laid by the keys' place, and cards that come down over that money come down otherwise.
+
+My three halves of about 6:10 PM could not be read back by the lead or by me. The three below are written anew
+from K8's first words, and are for the lead's yes or no to each; (4) and (5) are the lead's two.
+
+Read for a night on which the keys are staked, the line's code (0f22bc1a) against the trial, the world alone:
+  (1) The game is not touched: the night's happenings, every one, are the same to the byte on both trees (count
+      and sha256). The table's told things are printed beside them, no bar (the trial tells the keys' ways).
+  (2) Before keys_staked is shown no thing's row differs on any tick.
+  (3) From keys_staked on, the things whose rows differ are the keys, pieces of money (stack, roll) and cards, and
+      no thing of any other kind. The count per kind is printed.
+  (4) (the lead's) The seats' dollars at every hand's end are the same on both trees, and the game's own.
+  (5) (the lead's) The cards differ only where the money under them differs. Read two ways, both printed, the
+      lead to say which is the row:
+      (5a) on EVERY tick a card's row differs, the money under its middle (the pieces whose own outline holds
+           the card's middle seen from above, and their tops) differs between the trees;
+      (5b) every run of ticks one after another on which a card's row differs BEGINS on a tick on which the
+           money under its middle differs between the trees, and on every tick of the run the card's place seen
+           from above and its turn are the same on both trees (its height and where alone differ).
+For a night on which the keys are never staked K8's first words stand unchanged: every thing's row on every tick
+the same to the byte.
+
+HOW IT IS READ (tools, no bar of their own; tools/ on stills/table_builder_twenty): zz_worldsha2 (1); zz_worldlog
+and k8row.py (2), (3); zz_k8ends (4); k8at.py, zz_k8under and k8row.py (5). A "tick a row differs" is a tick on
+which the thing's row changes on either tree and the two trees' rows of that tick are not the same; a row that
+rests otherwise for many ticks is counted on the tick it came to be so.
+Nights: seeds 3 and 5 (as K8's first words), and seed 8, the second won night of the lead's B5542 (2).

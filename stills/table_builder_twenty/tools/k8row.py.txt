@@ -1,0 +1,83 @@
+# K8's NEW ROW, read for one staked night (the lead's B5542 (3), B5635 (3)); a reading tool of table_builder_twenty's.
+# usage: k8row.py <seed> <line> <trial>   (the two trees' short hashes; the files are the tools' own in /tmp:
+#   worldlog.<tree>.<seed>.txt (zz_worldlog), k8ends.<tree>.s<seed>.txt (zz_k8ends), worldsha2.<tree>.<seed>.raw.txt
+#   (zz_worldsha2), k8under.<tree>.s<seed>.txt (zz_k8under)).
+# The row's halves, written from K8's FIRST WORDS (stills b5402.keys.bars.words.txt: "The happenings of whole
+# nights ... are the same to the byte, line and trial. ... On seeds 3 and 5 the rows that differ are the keys' own
+# and no other thing's") with the lead's two; my three halves of Dec 9, about 6:10 PM, could not be read back by
+# either of us, so these are the three AS NOW WRITTEN, each for the lead's yes or no:
+#   (1) the game is not touched: the night's happenings, every one, are the same to the byte on both trees (count
+#       and sha256), and the table's told things are printed beside them;
+#   (2) before keys_staked is shown no thing's row differs on any tick;
+#   (3) from keys_staked on, the things whose rows differ are the keys, pieces of money (stack, roll) and cards,
+#       and no thing of any other kind; the count per kind is printed;
+#   the lead's (4) the seats' dollars at every hand's end are the same on both trees (and the game's own);
+#   the lead's (5) the cards differ only where the money under them differs. Read two ways, both printed:
+#       (5a) on EVERY tick a card's row differs, the money under its middle (ids and tops) differs between the trees;
+#       (5b) every run of ticks one after another on which a card's row differs BEGINS on a tick on which the
+#            money under its middle differs between the trees, and on every tick of the run the card's place seen
+#            from above and its turn are the same on both trees (its height and where alone differ).
+import sys, re, collections
+seed, L, T = sys.argv[1], sys.argv[2], sys.argv[3]
+def load(p):
+    d = collections.defaultdict(dict); hap = []
+    for line in open(p):
+        parts = line.rstrip('\n').split(' ', 2)
+        if len(parts) < 3: continue
+        if parts[1] == 'HAPPENING': hap.append(line.rstrip()); continue
+        d[parts[1]][int(parts[0])] = parts[2]
+    return d, hap
+a, ha = load(f'/tmp/worldlog.{L}.{seed}.txt'); b, hb = load(f'/tmp/worldlog.{T}.{seed}.txt')
+staked = next(int(h.split(' ')[0]) for h in ha if '"keys_staked"' in h)
+def sha(tree):
+    s = open(f'/tmp/worldsha2.{tree}.{seed}.raw.txt').read()
+    m = re.search(r'WORLDSHA2 seed %s: (\d+) ticks, over (\w+); happenings (\d+), sha256 (\w+); told things (\d+), sha256 (\w+); thing rows (\d+), sha256 (\w+); things (\d+)' % seed, s)
+    return m.groups()
+sl, st = sha(L), sha(T)
+print(f'K8ROW seed {seed}, line {L} against trial {T}; keys_staked shown {staked}')
+ok1 = sl[2:4] == st[2:4] and sl[0:2] == st[0:2]
+print(f'(1) {"MET" if ok1 else "NOT MET"}: happenings line {sl[2]}, sha256 {sl[3]}; trial {st[2]}, sha256 {st[3]}; ticks {sl[0]} and {st[0]}. Printed, no bar: told things line {sl[4]}, sha256 {sl[5][:16]}; trial {st[4]}, sha256 {st[5][:16]} ({"the same" if sl[4:6] == st[4:6] else "NOT the same"})')
+kind = lambda tid: re.sub(r'\.?[\w]*$', '', tid) if False else tid.split('.')[0]
+differ = {}
+for tid in sorted(set(a) | set(b)):
+    ticks = sorted(t for t in set(a[tid]) | set(b[tid]) if a[tid].get(t) != b[tid].get(t))
+    if ticks: differ[tid] = ticks
+first = min(t[0] for t in differ.values()) if differ else None
+early = sorted((t[0], tid) for tid, t in differ.items() if t[0] < staked)
+print(f'(2) {"MET" if not early else "NOT MET"}: things whose row differs on a tick before {staked}: {len(early)}{(" " + str(early[:5])) if early else ""}; the first tick any row differs: {first}')
+kinds = collections.Counter(kind(t) for t in differ)
+other = sorted(t for t in differ if kind(t) not in ('keys', 'stack', 'roll', 'card'))
+print(f'(3) {"MET" if not other else "NOT MET"}: things in the logs {len(set(a) | set(b))}; things whose rows differ {len(differ)}: {dict(kinds)}; of another kind than keys, money and cards: {len(other)} {other[:8]}')
+ea = [l for l in open(f'/tmp/k8ends.{L}.s{seed}.txt') if l.startswith('END')]; eb = [l for l in open(f'/tmp/k8ends.{T}.s{seed}.txt') if l.startswith('END')]
+own = 0
+for l in ea + eb:
+    for m in re.finditer(r'(\d+) dollars \(the game\'s (\d+)\)', l):
+        if m.group(1) != m.group(2): own += 1
+loose = sum(1 for l in ea + eb if not l.rstrip().endswith('the pot 0 pieces 0 dollars; money in a hand 0'))
+print(f'(4) {"MET" if ea == eb and own == 0 else "NOT MET"}: hands ended line {len(ea)}, trial {len(eb)}; the END lines {"the same to the byte" if ea == eb else "NOT the same"}; seats whose dollars on the table are not the game\'s own: {own}; ends with money in the pot or in a hand: {loose}')
+def under(tree):
+    d = {}
+    for line in open(f'/tmp/k8under.{tree}.s{seed}.txt'):
+        m = re.match(r'(\d+) (\S+) xz (\S+ \S+ q \S+ \S+ \S+ \S+) y (\S+) (\S+) \| money under its middle (\d+): ?(.*)', line.rstrip('\n'))
+        if m: d[(m.group(2), int(m.group(1)))] = (m.group(3), m.group(7), m.group(5), m.group(4))
+    return d
+ul, ut = under(L), under(T)
+cards = {t: v for t, v in differ.items() if kind(t) == 'card'}
+ticks_n = bad_a = runs_n = bad_b = moved = 0; notes = []
+for tid, ticks in cards.items():
+    run_start = None
+    for i, t in enumerate(ticks):
+        ticks_n += 1
+        x, y = ul.get((tid, t)), ut.get((tid, t))
+        if x is None or y is None: bad_a += 1; notes.append(f'{tid}@{t}: not read'); continue
+        money_differs = x[1] != y[1]
+        same_place = x[0] == y[0]
+        if not same_place: moved += 1
+        if not money_differs: bad_a += 1
+        new_run = i == 0 or ticks[i - 1] != t - 1
+        if new_run:
+            runs_n += 1
+            if not money_differs: bad_b += 1; notes.append(f'{tid} run from {t}: money under it line [{x[1]}] trial [{y[1]}], {x[2]}/{y[2]}, y {x[3]}/{y[3]}')
+print(f'(5a) {"MET" if bad_a == 0 else "NOT MET"}: cards whose rows differ {len(cards)}; card-ticks that differ {ticks_n}; of those with the money under the card\'s middle the same on both trees {bad_a}')
+print(f'(5b) {"MET" if bad_b == 0 and moved == 0 else "NOT MET"}: runs of such ticks {runs_n}; runs that do not begin over money that differs {bad_b}; card-ticks with the place seen from above or the turn not the same {moved}')
+for n in notes[:12]: print('     ' + n)
