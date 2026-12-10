@@ -139,8 +139,8 @@ export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkin
     mouthBox: [0.0, -0.072, 0.048, 0.058, 0.032, 0.075],
   },
   vince: {
-    // B4680 (m364 Lot B): drop Vince cheek redness and match copy hue/sat/R/G/R/B on both tiers.
-    grade: [0.38, 0.84, 1.11],
+    // B5532 (2) / B5541 (4) scratch trial: [0.50, 0.80, 0.88] against V1 (seat room lamp) & F2 (close even light).
+    grade: [0.50, 0.80, 0.88],
     roughMin: 0.95,
     feltStrength: 0.419,
     feltStrengthFilm: 0.533,
