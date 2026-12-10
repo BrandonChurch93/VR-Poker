@@ -28,7 +28,7 @@ export const PRINT_PICTURE = {
   lensAt: config.shop.cameraLensM as [number, number, number] as Vec3,
   /** The latest a print's row may first be met by a drawn sample, in ticks after the snap's tick, in a capture (bar P2). */
   captureLateTicks: 2,
-  /** A print's thing is first in the room this many ticks after the snap's tick (MEASURED 12:35 PM MT, Dec 9; the row of 8 shots holds it). */
+  /** A print's thing is first in world.things, away or in the room, this many ticks after the snap's tick (MEASURED 12:35 PM MT, Dec 9; the row of 8 shots holds it). */
   thingLateTicks: 2,
   /** How far ahead along the lens's line a snap still names a man, metres (the lead's B5338 (c)); it names from `nearM`. */
   subjectFarM: 2.0,
@@ -43,9 +43,11 @@ const madeNumber = (thing: Readonly<Thing>): number => {
 
 /**
  * The thing of a print's row in the room, or null (the lead's B5282 (2): from the newest back, out of the world
- * alone). The rows are oldest first; a row's thing is in the room `thingLateTicks` after the snap's tick, so a row
- * younger than that has none yet. The rows that are due are paired with the print things in the room, the newest
- * row with the thing made last, and so back; a due row with no thing left for it has none.
+ * alone). The rows are oldest first; a row's thing is in world.things `thingLateTicks` after the snap's tick, so a
+ * row younger than that has none yet. The rows that are due are paired with the print things of the world, away or
+ * in the room, the newest row with the thing made last, and so back; a due row with no thing left for it has none,
+ * and a row whose own thing is away (the print is made away on T and is in the room on T + shop.printOutTicks) is
+ * given none: never another row's thing.
  */
 export const thingOfPrint = (world: Readonly<World>, row: Readonly<ShopPrint>): Thing | null => {
   const rows = world.shop.prints;
@@ -65,14 +67,14 @@ export const thingOfPrint = (world: Readonly<World>, row: Readonly<ShopPrint>): 
     found = null;
     for (let i = 0; i < list.length; i++) {
       const thing = list[i];
-      if (!thing || thing.kind !== "print" || thing.where === "away") continue;
+      if (!thing || thing.kind !== "print") continue;
       const n = madeNumber(thing);
       if (n > best && n < under) { best = n; found = thing; }
     }
     if (!found) return null;
     under = best;
   }
-  return found;
+  return found && found.where !== "away" ? found : null;
 };
 
 /** How far the picture has come up at a tick, 0 (the plain face) to 1 (the picture), by the row's own two ticks (bar P6). */
