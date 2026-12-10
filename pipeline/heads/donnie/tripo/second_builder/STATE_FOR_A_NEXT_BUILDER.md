@@ -172,7 +172,7 @@ State at 12:29 PM MT, Dec 9:
 - The saw-teeth of row 4 (B5443 (3)): mine by name; no build
   before the lead's word.
 
-## State at 5:06 PM MT, Dec 9 (n1's sheet is out)
+## State at 5:05 PM MT, Dec 9 (n1's sheet is out)
 
 - A turn of mine was stopped by a filter between 4:44 and 5:02 PM;
   the queue ran on. The lead's word of 5:00 PM: send the five-row
