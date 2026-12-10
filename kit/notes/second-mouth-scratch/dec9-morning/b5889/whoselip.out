@@ -1,0 +1,8 @@
+A two.film.glb, B base.film.glb; skin points of B in the box 77; paired at rest under 0.001 mm in all four files: 24 (the others, moved at rest by a fit, are not read)
+   at the fit's laugh, B less A: the fitted files differ at 15 points, in y by -1.65 mm in the mean (from -5.38 to 0.00), the most 5.379 mm in all
+   the head's own files, B's less A's: differ at 15 points, in y by -1.65 mm in the mean (from -5.38 to 0.00), the most 5.379 mm in all
+   what the fits add (the first less the second): over 0.001 mm at 0, the most 0.000 mm
+      by shape mouthLowerDownLeft   (weight 1.00): the fitted files differ by at most 5.297 mm, the head's own by at most 5.297 mm
+      by shape mouthLowerDownRight  (weight 1.00): the fitted files differ by at most 5.379 mm, the head's own by at most 5.379 mm
+   the points that differ, at rest x y z -> y at the laugh in A, in B: 6.0 -84.6 37.2 -> -80.5, -84.9; -6.0 -84.6 37.1 -> -80.4, -85.0; 8.8 -84.3 37.1 -> -79.9, -84.8; -9.3 -84.0 36.6 -> -79.3, -84.7; 11.3 -84.0 36.6 -> -79.4, -84.7; -11.8 -83.4 36.0 -> -77.9, -82.6; -0.1 -81.9 38.1 -> -78.9, -80.4; 3.2 -81.5 38.1 -> -78.1, -79.7; -3.1 -81.4 38.0 -> -77.9, -79.3; 8.8 -81.0 37.5 -> -76.7, -78.0; -9.0 -80.9 37.4 -> -76.7, -78.3; 6.2 -80.8 37.9 -> -76.9, -77.7; -6.6 -80.8 37.6 -> -76.9, -77.8; 11.3 -80.5 36.7 -> -76.0, -77.0; -11.6 -80.1 36.8 -> -75.2, -75.5
+   the paired points that do not differ: rest y from -78.3 to -77.3
