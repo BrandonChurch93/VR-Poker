@@ -1,0 +1,15 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN84 begins: the faces' mouth-hold lift. Z110 60c2bb43 (TEST dee0aaa7): tsc, the three in the side tree, its file and tests/scene.sal.actions-props (both red by design); then the made files' run (sh /tmp/made_h.sh) on the join's record commit over Z111 342a35bf, which also holds the shop's flare3d.ts mend of Z107 (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+while [ ! -f /tmp/t_recordL.done ]; do sleep 5; done
+while [ ! -f /tmp/ZR.sha ]; do sleep 5; done
+rm -f /tmp/three_bis.done; echo 60c2bb435faa649219f7f3a09b13e65ac50839a6 > /tmp/T3.sha
+( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step 60c2bb435faa649219f7f3a09b13e65ac50839a6 l_t64_test unit tests/faces.sal-cigar-mouth-hold.test.ts tests/scene.sal.actions-props.test.ts
+cp /tmp/ZR.sha /tmp/RH.sha
+sh /tmp/made_h.sh > /dev/null 2>&1
+stamp "IN84: made_h: $(cat /tmp/made_h.done 2>/dev/null); files moved: $(wc -l < /tmp/made_h.status2) [$(cut -c4- /tmp/made_h.status2 | tr '\n' ' ' | cut -c1-300)]"
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+stamp "IN84: the three: $(cat /tmp/three_bis.done)"
+cp /tmp/three_bis.log /tmp/three_bis.in84.log
+stamp "IN84 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
