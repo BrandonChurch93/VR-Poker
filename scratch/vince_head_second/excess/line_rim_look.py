@@ -133,6 +133,9 @@ for vn, cam, margin in CAMS:
         keep = ns; L0 = luma(HELD); R0 = reader(L0); dif = [(lpx[x] - R0["y1"][x - X0]) if x in lpx else None for x in range(X0, X0 + 40)]
         print("%s seat, against the px lips_line_rest.py takes for the line on the held still (its row y %d), columns x 624..663: the rule's row less the reader's row: %s (- = no meeting); the same row in %d of 40, within 1 row in %d, no meeting in %d" % (
             tier, R0["row"], " ".join("-" if d is None else "%+d" % d for d in dif), sum(1 for d in dif if d == 0), sum(1 for d in dif if d is not None and abs(d) <= 1), sum(1 for d in dif if d is None)))
+        print("%s seat, columns x 637..647 (the lead's B5967 (2)): the rule's px lie on the reader's own row in %d of 11 columns; within 1 row in %d; no meeting in %d; on the one row the reader takes for the line (y %d) in %d of 11; the rule's row by column: %s; the reader's row by column: %s" % (
+            tier, sum(1 for x in range(637, 648) if x in lpx and lpx[x] == R0["y1"][x - X0]), sum(1 for x in range(637, 648) if x in lpx and abs(lpx[x] - R0["y1"][x - X0]) <= 1), sum(1 for x in range(637, 648) if x not in lpx), R0["row"], sum(1 for x in range(637, 648) if lpx.get(x) == R0["row"]),
+            " ".join(str(lpx[x]) if x in lpx else "-" for x in range(637, 648)), " ".join(str(R0["y1"][x - X0]) for x in range(637, 648))))
     del ns
 ns = keep; n = ns["nHead"]; pid = ns["pid"]; cls = ns["cls"]; Craw = np.asarray(ns["Craw"]).astype(int); both = picked["seat"] | picked["close"]; grp = set(int(pid[v]) for v in both); assert -1 not in grp
 allc = np.nonzero(np.isin(pid, list(grp)) & (pid >= 0))[0]; shaded = (Craw[allc] <= 20).all(1); paint = allc[~shaded]; P0 = ns["h"]["P"]
