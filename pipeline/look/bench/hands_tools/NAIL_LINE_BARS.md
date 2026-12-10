@@ -58,3 +58,34 @@ along the two sides and the root, fading out between 0.60 and 0.80 of the nail's
 FORECAST, not measured: the page answered the nails' trial by about the power 0.6 at the plate's light, and answers
 nearer 1 at low light, so the line should read between 0.26 and 0.59 of the skin's light before the screen's blur of
 a line 2 px wide lifts it. The forecast of the nails' trial was wrong by 0.28 to 0.32; this one may be as wrong.
+
+## The build's read (00:07 MT), all MEASURED
+
+The trial is f2655e9701a1baae01a8631ecb5c16f6211f37ef on `scratch/hands_unit_twentyfive-nailline`, on ad2d9f1e, named to
+no one and not laid. Stills of frame 400 on both tiers from that commit, 0 changed, against the stills at ad2d9f1e.
+
+| row | bar | film right | film left | rough right | rough left | |
+|---|---|---|---|---|---|---|
+| rays kept | at least 20 | 40 | 28 | 40 | 28 | MET |
+| (P2) share of rays with a line | 0.40 to 0.65 | 0.35 | 0.18 | 0.45 | 0.21 | NOT MET (one of four in) |
+| (P3) the darkest fourth | 0.40 to 0.70 | 0.41 | 0.98 | 0.30 | 0.97 | NOT MET (one of four in) |
+| (P4) width where there | 0.07 to 0.20 | 0.11 | 0.10 | 0.12 | 0.10 | MET |
+
+- (P5) MET: 54 of 55, 34 of 35, 27 of 28 and 20 of 21 byte ranges as they lay; nail_color alone on film (18,188
+  texels), rough_sheet_colour alone on rough (6,566 texels, x 1104 to 1231, y 96 to 208, inside the nails' place).
+- (P6) MET as written: film 111 px differ by more than 8, none beyond 20 px; rough 129, 7 of them beyond, at three
+  places: x 1512 to 1515, y 964 to 967 (5 px) and x 1203 and 1207, y 964 and 967 (1 px each), mirrored, 59 to 62 px
+  above the thumbs' nails, where (N6) found the index fingers' outline.
+- (P7) MET: 2.02 to 2.02, 2.04 to 2.04 (rough), 2.00 to 2.00, 2.00 to 2.00 (film).
+- (P8) tsc 0 lines. The group and the skin test NOT run: UNKNOWN; nothing is laid.
+- (P9) MET: build_hands.py, the four hand files and their two build records, nothing else.
+
+Why (P2) and (P3) fail (MEASURED on the stills; the mesh is not read yet): only 111 to 129 px of the page change.
+The line shows as one short dark piece at one corner of each thumb's nail. The plate's rim lies under the clay nearly
+all the way round, so the nail's outline on the page is where the clay's bed cuts the plate, not the plate's own edge,
+and a line painted at the rim is hidden. On the right the share before the build was already 0.19 to 0.23 from the
+thumb's shade, so the build added 0.16 to 0.22 there and 0.18 to 0.21 on the left.
+The forecast of the line's light was not tested by this read: where the line shows it is 2 px wide.
+
+The build is NOT MET by its bars and stays on scratch. No second build without a read first: which part of the plate's
+picture is on show (the clay's cut, in the plate's own u and v) is to be read on the mesh before any further line.
