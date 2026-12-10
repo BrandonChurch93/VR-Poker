@@ -1,0 +1,43 @@
+THE DEALT CARD AND THE PLAYER'S RESTING LEFT HAND: ONE BAR, AS WORDS, BEFORE ANY TOOL
+The lead's B5814 (3), Dec 10, 2026. Written 4:49:56 AM MT by table_builder_twenty. No tool exists as this is pushed.
+
+The lead's words (verbatim): "on each tick of the deal from the let go to the landing, the card's nine points as
+your tool already takes them against the player's resting left hand and sleeve as the seat draws them: the card
+neither passes through the hand nor comes to rest under it; and at the landing tick say how many px of the card
+the hand covers from the seat, both tiers. Show it red on your scratch build first, on seed 3 and on the seeds
+you name. No mend yet: mail the red rows and what a mend could be, cheapest to undo first."
+
+WHAT IS READ
+- night.first, capture, autoplay, the first deal; every card dealt to the player; each tick from the tick its
+  dealer's hand lets it go to the tick it lands, both ends in.
+- Read in the page, on the seat's own draw. With no browser the hands' system builds balls and sticks, not the
+  hand and sleeve the seat draws, so no read without a page is this bar.
+- The card: its nine points as drawn (its middle, its four corners, its four edge middles), from the matrix of
+  its row in the drawn mesh "every card".
+- The hand: every face of every mesh drawn under the page's object "hands.built.left" (the hand and its
+  sleeve), where the page has them on that draw, bones applied.
+
+BAR D8
+(a) THROUGH. On no tick from the let go to the landing has one of the nine points a face of the hand or sleeve
+    straight above it and a face of the hand or sleeve straight below it.
+(b) UNDER AT REST. On the landing tick no one of the nine points has a face of the hand or sleeve straight
+    above it.
+(c) THE PX. On the landing tick, from the seat, at rough and at film: the px of the card's own outline
+    (reckoned from its four drawn corners); the px of it that show the card (the still as it is against the
+    still with the card away); and the px of it that lie inside the reckoned outline of the hand and sleeve and
+    do not show the card. That last number is "px of the card the hand covers". The bar: 0.
+Said beside the bar, not a bar: on how many ticks of a way a point has a face straight above it only (the card
+passes under the hand and comes out), and the least height of such a face over the point.
+
+WHERE IT IS SHOWN
+- Seed 3 first, on the scratch build (agent/blender-table-trial-dealdrawn, 5ff6e275) and on its red row's
+  commit (0674f2d5, the draw before the build), (a) and (b) at rough on every tick, (c) at rough and film.
+- The seeds named: 2, 5 and 8, (a) and (b) at rough; (c) at rough.
+- The hand's file differs by tier (builtHandFile), so (a) and (b) are also read at film on the landing tick.
+
+WHAT THIS IS NOT
+- Not a row in tests/: a new browser test file goes into the browser list in vite.config.ts, which is not mine
+  to edit. It is a reading tool outside the tree, pushed to this branch with its prints.
+- Not read: the right hand; a tracked hand (UNKNOWN by name); a hand that is not at the rest the takes have;
+  cards dealt to the three men; the headset.
+- No mend is made on this bar.
