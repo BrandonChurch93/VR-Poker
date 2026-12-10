@@ -1,0 +1,6 @@
+V1, the copy at rest: the line's row is y 14 (the earlier read: 14) | mean R over G of the upper lip's 3 rows: 11 middle columns 1.6721, the 13 left of them 1.7278, the 4 right of them 1.7641 | middle over left 0.968, middle over right 0.948 | the greater of the two: 0.968
+V2, the copy at the laugh, its own px: the opening 4502 px, corners x 1706 and 1894 (of the copy), y 526..587 | the mouth's width 189 px
+   brought to 1206 x 753 px (1.8836 px to a px of the copy): the opening 15944 px, corners x 407 and 762, y 303..419 | the mouth's width 356 px
+   the upper lip's height up from the opening's upper edge, px at that width: all columns between the corners: middle 0.0, least 0, greatest 15, columns with none 269 of 356 | the middle half of them: middle 0.0, least 0, greatest 0, columns with none 178 of 178
+   the copy's height in parts of the mouth's width: 0.0000 | V2 then asks, the middle value no less than: film (356 px wide) -1.0 px, rough (351 px wide) -1.0 px
+   by tens of columns from the left corner, the middle height: 2 3 6 8 8 9 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 2 10
