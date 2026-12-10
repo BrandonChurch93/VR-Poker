@@ -1,0 +1,12 @@
+-- halflaugh
+rows [] by 0 mm: THROUGH close 0.0 px in area on 0 px (0 half or more); PAST BACK close 0.0 px on 0 px; at the seat's size THROUGH 0.00 px in area on 0 px (0 half or more), PAST BACK 0.00; the lining nearest close on 1408.9 px in area
+rows [6178] by 3 mm: THROUGH close 0.0 px in area on 0 px (0 half or more); PAST BACK close 0.0 px on 0 px; at the seat's size THROUGH 0.00 px in area on 0 px (0 half or more), PAST BACK 0.00; the lining nearest close on 1408.9 px in area
+-- smile
+rows [] by 0 mm: THROUGH close 0.0 px in area on 0 px (0 half or more); PAST BACK close 0.0 px on 0 px; at the seat's size THROUGH 0.00 px in area on 0 px (0 half or more), PAST BACK 0.00; the lining nearest close on 0.0 px in area
+rows [6178] by 3 mm: THROUGH close 0.0 px in area on 0 px (0 half or more); PAST BACK close 0.0 px on 0 px; at the seat's size THROUGH 0.00 px in area on 0 px (0 half or more), PAST BACK 0.00; the lining nearest close on 0.0 px in area
+-- smileleft
+rows [] by 0 mm: THROUGH close 0.0 px in area on 0 px (0 half or more); PAST BACK close 0.0 px on 0 px; at the seat's size THROUGH 0.00 px in area on 0 px (0 half or more), PAST BACK 0.00; the lining nearest close on 0.0 px in area
+rows [6178] by 3 mm: THROUGH close 0.0 px in area on 0 px (0 half or more); PAST BACK close 0.0 px on 0 px; at the seat's size THROUGH 0.00 px in area on 0 px (0 half or more), PAST BACK 0.00; the lining nearest close on 0.0 px in area
+-- smileaa
+rows [] by 0 mm: THROUGH close 483.2 px in area on 710 px (497 half or more), before the skin by 0.00 to 7.42 mm, triangles 10202 rows [6173, 6174, 6188] 1 cells; 10204 rows [6174, 6175, 6189] 59 cells; 10205 rows [6174, 6189, 6188] 8 cells; 10206 rows [6175, 6176, 6190] 211 cells; 10207 rows [6175, 6190, 6189] 3 cells; 10208 ro
+rows [6178] by 3 mm: THROUGH close 468.7 px in area on 696 px (478 half or more), before the skin by 0.00 to 7.42 mm, triangles 10202 rows [6173, 6174, 6188] 1 cells; 10204 rows [6174, 6175, 6189] 59 cells; 10205 rows [6174, 6189, 6188] 8 cells; 10206 rows [6175, 6176, 6190] 211 cells; 10207 rows [6175, 6190, 6189] 3 cells; 1020
