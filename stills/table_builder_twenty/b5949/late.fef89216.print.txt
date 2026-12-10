@@ -1,0 +1,18 @@
+ZZL seed 1: 0 moves with a step over 55 mm, 0 over 60 mm
+ZZL seed 2: 0 moves with a step over 55 mm, 0 over 60 mm
+ZZL seed 3: 0 moves with a step over 55 mm, 0 over 60 mm
+ZZL seed 4: 0 moves with a step over 55 mm, 0 over 60 mm
+ZZL seed 5: 0 moves with a step over 55 mm, 0 over 60 mm
+ZZL seed 6: 0 moves with a step over 55 mm, 0 over 60 mm
+ZZL seed 7: 0 moves with a step over 55 mm, 0 over 60 mm
+ZZL seed 8: 0 moves with a step over 55 mm, 0 over 60 mm
+ZZL seed 9: 0 moves with a step over 55 mm, 0 over 60 mm
+ZZL seed 10: 0 moves with a step over 55 mm, 0 over 60 mm
+ZZL seed 11: 0 moves with a step over 55 mm, 0 over 60 mm
+ZZL seed 12: 0 moves with a step over 55 mm, 0 over 60 mm
+ZZL seed 13: 0 moves with a step over 55 mm, 0 over 60 mm
+ZZL seed 14: 0 moves with a step over 55 mm, 0 over 60 mm
+ZZL seed 15: 2 moves with a step over 55 mm, 0 over 60 mm
+ZZL seed 15: 59.1 mm at tick 8699, part stands: card.33, Sal gather card nth 17 of 27; first 8690, written 8692, touch 8702; ticks from written to touch 10
+ZZL seed 15: 56.1 mm at tick 8701, part stands: card.1, Sal gather card nth 1 of 27; first 8690, written 8692, touch 8702; ticks from written to touch 10
+ZZL seed 16: 0 moves with a step over 55 mm, 0 over 60 mm
