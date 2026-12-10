@@ -1,0 +1,6 @@
+start memory 7155 disk 3156 8:44:42 PM
+Rr1 tree bcbbbe7cec31e2bd19432646fd0917d77837c39b donnie film 1b847a62 rough b07dcb36 test file blob cae5bac8 differs:  M public/assets/men/donnie-head.rough.glb  8:44:45 PM
+Rr1: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ in 5 s | AssertionError: columns lit under 0.25 of the row's median: 338+3 351+3 363+4 371+4 378+2: expected 16 to be +0 // Object.is equality| 8:44:50 PM
+start memory 7149 disk 3147 9:04:17 PM
+Rr2 tree bcbbbe7cec31e2bd19432646fd0917d77837c39b donnie film 1b847a62 rough d0a5d112 test file blob cae5bac8 differs:  M public/assets/men/donnie-head.rough.glb  9:04:19 PM
+Rr2: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ in 5 s | AssertionError: columns lit under 0.25 of the row's median: 338+3 351+3 363+4 371+4 378+2: expected 16 to be +0 // Object.is equality| 9:04:24 PM
