@@ -1,0 +1,15 @@
+{
+ "patch": "pipeline/heads/donnie/tripo/second_builder/b5926/commit_b247e7113.patch",
+ "file": "src/world/lights.ts",
+ "hunksOfThatFileInThePatch": 5,
+ "kept": {
+  "config/look.json": [
+   "@@ -81,15 +81,15 @@"
+  ],
+  "src/world/lights.ts": [
+   "@@ -194,7 +194,7 @@ export interface EyePointUniforms {",
+   "@@ -345,7 +345,11 @@ export const injectEyePointShader = ("
+  ]
+ },
+ "out": "pipeline/heads/donnie/tripo/second_builder/b5926/hunks/b247e7113_look_knee_and_cap.patch"
+}

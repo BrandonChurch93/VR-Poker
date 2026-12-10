@@ -1,0 +1,42 @@
+diff --git a/config/look.json b/config/look.json
+index 459caee84..15a5ac944 100644
+--- a/config/look.json
++++ b/config/look.json
+@@ -81,15 +81,15 @@
+       },
+       "eyesPoint": {
+         "cornea": 0.42,
+-        "roughness": 0.14,
+-        "strength": 4.3,
+-        "salBias": [0.14, 0.11],
++        "roughness": 0.052,
++        "strength": 22,
++        "salBias": [0.18, -0.17],
+         "biasByMan": {
+-          "sal": [0.10, -0.17],
++          "sal": [0.18, -0.17],
+           "vince": [0.08, -0.06],
+           "donnie": [0.14, 0.11]
+         },
+-        "note": "Catchlight mirror term on built eyeballs (`eyeball_L`, `eyeball_R`; B532/B539, per-man bias in B1644 (4)). Runs only on built eyeball materials via `onBeforeCompile` in `src/world/lights.ts`, driven by the real bulb position (`uEyeBulbPos`) and lamp-scaled bulb colour (`uEyeBulbColor`, zero when lamp is off). `biasByMan` ([viewer-right, up] radians in eyeball space) keeps Donnie at [0.14, 0.11] and sets Sal ([0.10, -0.17]) and Vince ([0.08, -0.06]) as near F1's upper-right place as each man's upper lid allows while staying >= 1 px clear of the lid edge at 6x at rest and at his everyday lid floor. Zero extra lights, zero extra draws."
++        "note": "Catchlight mirror term on built eyeballs (`eyeball_L`, `eyeball_R`; B532/B539, per-man bias B1644, tight-spark B2737 g62 4/4 & g63 12/12). Runs only on built eyeball materials via `onBeforeCompile` in `src/world/lights.ts`, driven by the real bulb position (`uEyeBulbPos`) and lamp-scaled bulb colour (`uEyeBulbColor`, zero when lamp is off). Zero extra lights, zero extra draws."
+       },
+       "shadowNormalBias": 0.012,
+       "shadowFocus": 0.7,
+diff --git a/src/world/lights.ts b/src/world/lights.ts
+index df2f98565..28915d8ec 100644
+--- a/src/world/lights.ts
++++ b/src/world/lights.ts
+@@ -345,7 +345,11 @@ export const injectEyePointShader = (
+     "    vec3 wHalf = normalize( wLightDir + geometryViewDir );",
+     "    float wLean = dot( wHalf, wForward );",
+     "    if ( wLean > 0.0 ) {",
+-    `      vec3 wAt = ( sqrt( ${keep2.toFixed(6)} * ( wLean * wLean - 1.0 ) + 1.0 ) - ${keep.toFixed(6)} * wLean ) * wHalf + ${keep.toFixed(6)} * wForward;`,
++    "      vec3 wTan = wHalf - wLean * wForward;",
++    "      float wTanLen = length( wTan );",
++    "      vec3 wHalfCap = ( wTanLen > 0.42 ) ? normalize( wForward * sqrt( 1.0 - 0.42 * 0.42 ) + ( wTan / wTanLen ) * 0.42 ) : wHalf;",
++    "      float wLeanCap = dot( wHalfCap, wForward );",
++    `      vec3 wAt = ( sqrt( ${keep2.toFixed(6)} * ( wLeanCap * wLeanCap - 1.0 ) + 1.0 ) - ${keep.toFixed(6)} * wLeanCap ) * wHalfCap + ${keep.toFixed(6)} * wForward;`,
+     "      vec3 wBall = normalize( geometryPosition - modelViewMatrix[ 3 ].xyz );",
+     "      vec3 wCornea = wBall - wAt + wHalf;",
+     "      wCornea /= max( length( wCornea ), 0.0001 );",
