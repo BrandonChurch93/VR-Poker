@@ -1,0 +1,57 @@
+THE DRAWN DEALT CARD, SECOND SCRATCH BUILD: THE WORDS AND THE BARS (the lead's B5824 (2), Dec 10, 2026)
+Written 5:13:26 AM MT by table_builder_twenty, before any line of the build. The build takes the place of
+5ff6e275 as the trial on scratch and is named to no one. Bars D2 to D7 (dealdrawn.bar.words.txt) and the form's
+words (dealdrawn.form.words.txt) stand as written; what is below is added to them. No bar here is narrowed to
+fit a mark: a bar the build does not meet is said NOT MET with its numbers.
+
+THE TWO CHANGES, IN WORDS
+(1) The form's reach is the deal alone. The height over the way (overway.ts) is read for a card that goes on
+    from a man's hand on a move of the kind "deal" and for no other: a card that goes on a gather, a fold, a
+    discard or any other move is drawn at the reader's own height, to the last bit as on 0674f2d5.
+(2) A pile is left out whole. Where the step rule (no step of the way longer than STEPS.stepMostM) has the
+    form not go over a thing, and that thing is one of a pile (things that stand one on another: a thing whose
+    middle, seen from above, lies inside the outline of another under the way and whose underside is at or
+    above that other's top less 1 mm, and so on down), the whole pile is not gone over: never its upper things
+    alone. The piles are tried tallest top first.
+
+THE BARS (rough, no browser, the three men built and drawn on every tick, ticks 1 to 12,000, seeds 2, 3, 5, 8;
+"in a thing" = a card-tick on which one of the card's nine points is inside the body of a standing thing, as
+the D2 row and zz_dealseeds count it)
+E1  Sal's deal, going and riding: 0 card-ticks in a thing on each of the four seeds.
+    (0674f2d5: 160, 140, 138, 103 on seeds 3, 2, 5, 8. 5ff6e275: 0, 0, 0, 0.)
+E2  Sal's gather, going and riding: no more card-ticks in a thing than on 0674f2d5: at most 14 on seed 3,
+    11 on seed 2, 1 on seed 5, 10 on seed 8. (5ff6e275: 25, 24, 3, 23: RED there.)
+E3  Sal's fold, going and riding: at most 1 on seed 3 (0674f2d5: 1. 5ff6e275: 4: RED there). On seeds 2, 5
+    and 8 Sal's fold is read and named with its count on 0674f2d5 beside it; it may not count more.
+E4  The largest step of a going card (from one tick's drawn place to the next, in space), over every going
+    card of the four seeds to tick 12,000, is named against the bar of 60 mm: it is not over 60 mm.
+    (0674f2d5: 49.94 mm. 5ff6e275: 59.96 mm.)
+E5  Through the player's hands (bar D8 (a), dealhand.bar.words.txt; rough 640x360 in a page, seed 3, every tick
+    from each let go to each landing of the player's five dealt cards): no more card-ticks with a point between
+    faces than on 0674f2d5: left at most 4, right at most 3. (5ff6e275: left 8, right 3: RED there.)
+    Bar D8 itself gets no mend in this build (B5824 (3)): D8 (b) and (c) are read and named, not barred here.
+E6  D2 on seed 3 to tick 5,300 (the committed row), D3 (the way along the table and the turn, to the last bit),
+    D4, D5 (the world's lines of seeds 3 and 2, the same bytes) and D7 stand and are read again on the build.
+E7  The count of "new WeakMap" in src/scenes/table stays 4; src/scenes/table opens no import from src/shop;
+    tsc 0; the group (npx vitest run --project unit --project nights tests/table.) no new red.
+
+NAMED, NOT BARRED HERE
+- Vince's fold through glass.Vince on seed 5 (12 card-ticks, ticks 5,219 to 5,222, the same on 0674f2d5): a
+  fold is not a deal, so by change (1) this build does not reach it. It stays NOT MET by name.
+- The cards drawn under the felt's top on Sal's gather and fold: found, not the build's, no mend here.
+- The rest of the first and fifth cards under the player's hands (D8 (b)): no mend here.
+
+THE ROWS
+- tests/table.dealdrawn.test.ts stands as it is (D2, seed 3, to tick 5,300).
+- A new file, tests/table.dealreach.test.ts (no browser): the four seeds to tick 12,000 in parts no part of
+  which needs a longer limit than the project's; E1, E2, E3 and E4 as rows with the numbers above. It is
+  committed first on 5ff6e275's tip and seen RED there on E2 and E3 (E1 and E4 are green there already and are
+  said so), then the build, then the same file green or NOT MET by numbers.
+- E5 has no row in tests/: a page row is a browser file and vite.config.ts is not mine. It is read by the D8
+  tools on stills/table_builder_twenty/tools and its print pushed.
+
+SAID BEFORE THE BUILD (STATED, by reasoning; UNKNOWN until read)
+E5 may stay red on this build. The 4 more card-ticks through the left hand on 5ff6e275 are the first dealt
+card's, on the deal, where the form holds it over what stands under its way before the landing and it comes
+down onto its place through the hand that rests over that place. Changes (1) and (2) do not touch that. If
+it reads red, the numbers go to the lead with no further change made.
