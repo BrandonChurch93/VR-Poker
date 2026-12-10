@@ -1,0 +1,27 @@
+the carried rough file: 3354136 B, sha256 d0c8a9011101974cb69f728d32a2ef02cb2e18b4b07b5fdef293f54ca6aeb22a
+the tip's tree: HEAD bfa3d3fa81434d2aed95b7bc658c187efdcc04c9; status: [?? pipeline/mouth/proofb29.mjs ]; the tip's rough file: 3397200 B, sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54, git blob f7e0655d
+7:35:10 AM before the draw tip_f13: root 810 MB, /dev/shm 2650 MB, load 0.41, memory 5431 MB
+guard ok load 0.41 mem 5429 14:35:10
+tip_f13: 21 s; /dev/shm/mi/b5872/tip_f13/sal_rough_cam_laugh.png 
+tip_f13: 1141926 B, sha256 0b0cfdad17165de1e68ecbab20f193c4d502d51c8c8c33e8abcd9e54fc3207ee
+7:35:32 AM before the draw tip_f70: root 810 MB, /dev/shm 2649 MB, load 1.35, memory 5409 MB
+guard ok load 1.35 mem 5408 14:35:32
+tip_f70: 23 s; /dev/shm/mi/b5872/tip_f70/sal_rough_cam_laugh.png 
+tip_f70: 1509652 B, sha256 1d87003b22a419920c2b88774a6b68eb1488df005e50b50720146f920c695a32
+7:35:55 AM before the draw car_f13: root 810 MB, /dev/shm 2647 MB, load 1.83, memory 5437 MB
+guard ok load 1.83 mem 5437 14:35:55
+car_f13: 19 s; /dev/shm/mi/b5872/car_f13/sal_rough_cam_laugh.png 
+car_f13: 1141573 B, sha256 86d4a39b9e135104de9f61ed9afaad85aaf37affa026470a89956c1ded4eb9f2
+7:36:14 AM before the draw car_f70: root 810 MB, /dev/shm 2646 MB, load 2.49, memory 5427 MB
+guard ok load 2.37 mem 5426 14:36:14
+car_f70: 23 s; /dev/shm/mi/b5872/car_f70/sal_rough_cam_laugh.png 
+car_f70: 1509554 B, sha256 53c13346b79e81a4bf1fd6f1fe65827107a8a68c92f6d34cfb4559846ad8522a
+7:36:37 AM before the compare: root 810 MB, /dev/shm 2645 MB, load 2.11, memory 5421 MB
+f13: the tip's against the carried, 1280 x 720: px that differ 3938 of 921600; the mouth's box x 535..745, y 290..465 (37136 px)
+   inside the box: 3618 px differ, greatest step 96 of 255; their own box x 535..745, y 290..355; by step 1..3: 2530, 4..15: 882, 16..63: 195, 64 and over: 11
+   outside the box: 320 px differ, greatest step 140 of 255; their own box x 525..784, y 119..355; by step 1..3: 112, 4..15: 87, 16..63: 65, 64 and over: 56
+f70: the tip's against the carried, 1280 x 720: px that differ 158 of 921600; the mouth's box x 622..658, y 348..378 (1147 px)
+   inside the box: 126 px differ, greatest step 29 of 255; their own box x 622..656, y 348..359; by step 1..3: 91, 4..15: 27, 16..63: 8, 64 and over: 0
+   outside the box: 32 px differ, greatest step 69 of 255; their own box x 621..666, y 318..358; by step 1..3: 18, 4..15: 11, 16..63: 2, 64 and over: 1
+the scratch clone is back at d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b; status: [?? pipeline/mouth/proofb29.mjs ]
+7:36:38 AM the end (done): root 810 MB, /dev/shm 2645 MB
