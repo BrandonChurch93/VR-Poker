@@ -1759,3 +1759,81 @@ fail of 78, exit 0 in 197 s. NOT run on 9a228d22: the whole group tests/shop.* a
 **Limits.** The room's lamp read at rest, not swung; one thing, the lighter, one line of carry, +x; no picture; no
 headset number. On 702f4966 the row carried 3 m stays red as it was, that branch untouched. No other bar, pin or
 limit moved; nothing named to the joiner.
+
+## 33. The lead's B5966: rule 4's numbers on 9a228d22 merged with the joiner's tip, the forecast against the read, and four faults of mine (2:48 PM MT)
+
+**The ruling.** B5966 (1): the row of section 32 is taken as written at 9a228d22, named to no one yet. (2): rule 4's
+numbers on a local merge of 9a228d22 with the joiner's tip 3d532969: tsc, the whole group tests/shop.*, then
+dealjoin, economy-stress and playthrough each alone; the red expected pushed first, by row and by name.
+
+**The forecast.** `kit/notes/shop/RULE4-EXPECTED.md`, commit 7d0075bf on this branch, pushed at 1:45 PM MT before
+the first run (tsc exit 0 and the units, 75 passed, 3 expected fail of 78, exit 0 in 183 s, before the push). That
+file is not rewritten; its faults are told here.
+
+**The tree.** fcab55c7d176abda286fe498a46068fd0d14f585, local branch tmp/rule4-litcarry, parents
+9a228d22a00684fad6df31b5671efba959db3b54 and 3d532969e4cbbdee711ac2e2ff9962a75e84be64, no conflict, pushed
+nowhere. MEASURED by `git diff --stat`: the src of 9a228d22 is the src of 1e8988f6; the joiner's side brings 21
+files of src (one of the shop's, src/shop/flare3d.ts, commit cdef09248) and tests/shop.flarewall.browser.test.ts.
+
+**The read, MEASURED**, each file alone and read to its end (scratch tools each2.sh and night3.sh, not in the tree:
+`npx vitest run --project unit <file>`, `--project browser` for a file named .browser.; the free disk, the start
+and the end by each file):
+
+- tsc on the merge: exit 0 (1:45:38 PM MT, 6,125 MB free before).
+- The group: 89 files, 1:45:43 to 2:42:10 PM MT, 3,385 s in all, 6,120 to 6,125 MB free before each. 86 exit 0, 3
+  exit 1. 1,105 rows: 1,087 passed, 6 failed, 4 skipped, 8 expected fail. No row fell on its time. Nothing stalled;
+  nothing was skipped.
+- tests/table.dealjoin.test.ts: 6,120 MB before; 2:42:27 to 2:43:50 PM; exit 0, 5 passed of 5, 83 s.
+- tests/shop.economy-stress.test.ts: 6,120 MB before; 2:43:50 to 2:45:21 PM; exit 0, 12 passed of 12, 91 s.
+- tests/hands.playthrough.test.ts: 6,120 MB before; 2:45:21 to 2:46:38 PM; exit 0, 6 passed of 6, 77 s.
+
+**The forecast against the read.**
+
+| file | forecast | read | |
+| --- | --- | --- | --- |
+| tsc | exit 0 | exit 0 | as forecast |
+| tests/shop.printpicture.browser.test.ts | 2 failed, 30 passed, 4 skipped; P15 on both tiers | exit 1 in 483 s, 2 failed, 30 passed, 4 skipped; P15 on the rough tier and on the film tier, "expected 54220 to be +0" | as forecast |
+| tests/shop.flareglow.browser.test.ts | 1 failed, 3 passed; (c); the number UNKNOWN | exit 1 in 138 s, 1 failed, 3 passed; (c): 2836 of 4696 cloth px with R over 240, 0.604, against at most 0.35 (0.614 on trees without cdef09248) | as forecast; the light's |
+| tests/shop.oneshadow.test.ts | 22 passed; 44 lit, 257 unlit, 424 mm, 431 mm | exit 0 in 7 s, 22 passed of 22; the prints the same | as forecast |
+| tests/shop.flarewall.browser.test.ts | 5 passed of 5 | exit 0 in 288 s, 10 passed of 10 | 0 failed as forecast; the count wrong (the file's 5 rows run on both tiers) |
+| tests/shop.overframe.browser.test.ts | among "the other 85 files, each exit 0" | exit 1 in 51 s, 3 failed, 3 passed of 6 | NOT as forecast: see below |
+| the other 84 files | each exit 0 | each exit 0; of the 80 unit files each count is the count read on the build in section 21, save oneshadow | as forecast |
+| dealjoin, economy-stress, playthrough | 0 failed; 12 passed; 0 failed | 5 passed; 12 passed; 6 passed | as forecast |
+
+**The red my forecast did not hold.** tests/shop.overframe.browser.test.ts, the three rows:
+
+- "the snap's first frame (tick 1458), the camera held: the page's own count of the frame and the lens's part on it
+  are together no more than budgets.rough (100 draws, 200000 triangles)": "expected 101 to be less than or equal to
+  100", 13,942 ms.
+- "the snap's first frame (tick 1458): the shop draws no more than its share of 10": "expected 12 to be less than or
+  equal to 10", 3,354 ms.
+- "the snap's first frame (tick 1458) on its first drawing: the shop draws no more than its share of 10": "expected
+  13 to be less than or equal to 10", 4,240 ms.
+
+These are the rows and the numbers section 17 reads on 1e8988f6 (exit 1 in 52 s, 3 failed, 3 passed of 6; 13
+against 10; "the two earlier red rows are unchanged (101 against 100; 12 against 10)"). The src of 9a228d22 is the
+src of 1e8988f6, and the build that meets them (7284e227, 6 passed of 6, section 21) is not in this tree. STATED:
+nothing of the joiner's side made them. Not read on 3d532969 alone: whether the tip by itself moves any of the three
+numbers is UNKNOWN.
+
+**Faults of mine, told.**
+
+1. The forecast put tests/shop.overframe.browser.test.ts among the files that exit 0 and said the first-drawing row
+   was "not a row of this tree". Both wrong: the rows are in the tree and red on its src, by my own section 17.
+2. My carried list in the mails named only "the first-drawing row 13 against 10". The other two rows of the same
+   file (101 against 100; 12 against 10) are red on the same src and were not named. Carried by name from mail 325.
+3. The forecast and mails 324 and 325 call the earlier read of the shop's 88 files "section 28's". It is section
+   21's.
+4. Mail 324 gave the group's start as 1:45:46 PM; it was 1:45:43 PM. The forecast said flarewall holds 5 rows; it
+   runs 10.
+
+**What this says of 9a228d22.** The six red rows are in three files 9a228d22 does not change, and each is red on
+1e8988f6's src by sections 17 and 21. STATED: the new file adds no red row. The group is not whole by those six
+rows; whether rule 4 is met on 9a228d22 is the lead's to read.
+
+**Other lines read.** Seed 166's row (tests/shop.nightover-press.test.ts) passed alone, the file 4 passed of 4 in
+67 s. tests/shop.economy-stress.test.ts inside the group: 12 passed of 12 in 89 s.
+
+**Limits.** One read of each file, alone; no file read beside others; the browser files in the workspace's headless
+browser, not a headset; no picture. No line of src changed; no bar, pin or limit moved; the merge is on no pushed
+branch; nothing named to the joiner.
