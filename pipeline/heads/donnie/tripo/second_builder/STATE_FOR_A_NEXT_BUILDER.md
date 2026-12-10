@@ -956,3 +956,5 @@ State at 12:29 PM MT, Dec 9:
   and 455 against bar 790 and 448: RED by 12 and 7 (my subtraction; M: 94 and 7); the seat's line 0 px at 26.3 and 13.3; bar 1's
   three other counts met for M and N (area 0: 0; places split: 0; against normals not more). Written into the brows file's last
   part. Nothing built; no bar moved; the ONE build unspent.
+- 6:20 AM MT, Dec 10: job 1082 written (not yet read): one young look from the seat's eye at the game's size, the standing rough drawn in
+  the old page tree j2 and in the new j3 (bfa3d3fa), and the joined line's own rough 6d6ee6fb in j3; px that differ. Scratch; no build.
