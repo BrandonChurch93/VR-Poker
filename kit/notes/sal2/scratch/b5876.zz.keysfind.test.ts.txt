@@ -1,0 +1,22 @@
+// SCRATCH B5544 (2): which seeds of night.first show keys_lost, by the happenings alone (the engine alone, nothing drawn). Read only.
+import { expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { World } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+
+it("keys find", async () => {
+  await readTheList();
+  const seeds = (process.env.KEYS_SEEDS ?? "1,2,4,5,6,7,8,9,10,11,12").split(",").map(Number);
+  for (const seed of seeds) {
+    const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = night.engine.world as World;
+    const seen = new Map<string, number>();
+    for (let i = 0; i < 400_000 && !world.game.over; i++) {
+      night.engine.step(1);
+      for (const h of world.game.happenings as unknown as { kind: string }[]) if (/^keys_/.test(h.kind) && !seen.has(h.kind)) seen.set(h.kind, world.tick);
+      if (seen.has("keys_lost") || seen.has("keys_won")) break;
+    }
+    console.log(`KEYSFIND seed ${seed}: ${[...seen].map(([k, t]) => `${k} ${t}`).join(", ") || "no keys happening"}; ended tick ${world.tick}, over ${world.game.over}`);
+  }
+  expect(1).toBe(1);
+}, 900_000);
