@@ -1,0 +1,36 @@
+    270    of them seed 1
+    420    of them seed 1987
+    190    of them seed 2
+    271    of them seed 3
+    502    of them seed 4
+  97891    of them the stop falls after the look's change (FORM A reads on to the change)
+ 120129  lines summed
+ 114836  lines where the sure stop is taken before the walk's end
+ 120129  lines with a walk
+   1653  the trial's turn not made again by the sum (walked whole in every form)
+furthest a sure stop is from the trial: 0.000000000 deg
+  830415  Donnie five nights            FORM A (sure stop before the look's change only): steps read
+   51406  Donnie five nights            FORM A: of them before the look's change
+  386328  Donnie five nights            FORM B (sure stop over the whole walk): steps read
+  779009  Donnie five nights            full walk: steps read (on or after the look's change)
+  267256  Donnie five nights            trial: of them before the look's change
+ 1046265  Donnie five nights            trial: steps read
+   31012  Donnie seed 2 to tick 24,000  FORM A (sure stop before the look's change only): steps read
+    2062  Donnie seed 2 to tick 24,000  FORM A: of them before the look's change
+   15045  Donnie seed 2 to tick 24,000  FORM B (sure stop over the whole walk): steps read
+   28950  Donnie seed 2 to tick 24,000  full walk: steps read (on or after the look's change)
+   10508  Donnie seed 2 to tick 24,000  trial: of them before the look's change
+   39458  Donnie seed 2 to tick 24,000  trial: steps read
+  505646  Vince  five nights            FORM A (sure stop before the look's change only): steps read
+   29681  Vince  five nights            FORM A: of them before the look's change
+  228172  Vince  five nights            FORM B (sure stop over the whole walk): steps read
+  475965  Vince  five nights            full walk: steps read (on or after the look's change)
+  150614  Vince  five nights            trial: of them before the look's change
+  626579  Vince  five nights            trial: steps read
+   19199  Vince  seed 2 to tick 24,000  FORM A (sure stop before the look's change only): steps read
+     896  Vince  seed 2 to tick 24,000  FORM A: of them before the look's change
+    8691  Vince  seed 2 to tick 24,000  FORM B (sure stop over the whole walk): steps read
+   18303  Vince  seed 2 to tick 24,000  full walk: steps read (on or after the look's change)
+    5301  Vince  seed 2 to tick 24,000  trial: of them before the look's change
+   23604  Vince  seed 2 to tick 24,000  trial: steps read
+steps the sure stop reads, lines: 0 or fewer: 3278 (2.7 %); 2 or fewer: 37652 (31.3 %); 4 or fewer: 64503 (53.7 %); 8 or fewer: 96196 (80.1 %); 12 or fewer: 115255 (95.9 %); 16 or fewer: 119840 (99.8 %); 24 or fewer: 119981 (99.9 %) ; the most 32

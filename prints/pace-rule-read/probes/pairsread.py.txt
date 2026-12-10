@@ -1,0 +1,39 @@
+# Reads the probe's pairs (zz.pairs4 on the trial, seed 4) and, from the steps files of the five nights (no run), the 11 later pairs of first12.rest.txt.
+import re, gzip, sys, collections
+P=open('/tmp/scratch/p37/stepspairs/pairs4trial/pairs.4.txt').read().split('PAIR ')[1:]
+T=collections.Counter(); rows=[]
+for p in P:
+    L=p.split('\n'); h=L[0]
+    m=re.match(r'(\w+) seed (\d+) tick (\d+) (.*) begun (\d+), the look (\d+) then (\d+); the turn before (\S+) then (\S+)',h)
+    f={l.strip().split(':',1)[0]:l.strip().split(':',1)[1].strip() for l in L[1:] if ':' in l}
+    T['pairs (two paced steps one after the other in one action, the look changed between them)']+=1
+    asked=f['lookAsOf now'].split(); none=[a for a in asked if a.endswith('>none')]
+    if not asked: T['  the later step asks no kept look at all']+=1
+    if none: T['  the later step asks a kept look and finds none']+=1
+    if m.group(8)==m.group(9): T['  the turn before the same on both']+=1; continue
+    T['  THE TURN BEFORE DIFFERS']+=1
+    cw=[c.split() for c in f['calls was'].split('; ')]; cn=[c.split() for c in f['calls now'].split('; ')]
+    first=None
+    for j,c in enumerate(cn):
+        if j>=len(cw) or c!=cw[j]: first=(j,c,cw[j] if j<len(cw) else None); break
+    kind='asks no kept look (the action begun on tick 0)' if not asked else 'asks a kept look and finds none' if none else 'holds the kept look (%s); the read that differs first is call %d of lookPaced: own %s before %s band %s -> %s (on the step before: own %s before %s band %s -> %s)' % (asked[0], first[0]+1, *first[1], *(first[2] or ['-']*4))
+    un=f['under now'].split(); firstown=next((j for j,u in enumerate(un) if u=='own'),None); laterkept=any(u!='own' for u in un[(firstown or 0):])
+    rows.append(f'{m.group(1)} seed {m.group(2)} tick {m.group(3)} {m.group(4)} begun {m.group(5)}, the look {m.group(6)} then {m.group(7)}: the turn before {m.group(8)} then {m.group(9)} deg. {kind}. World reads under: {" ".join(un[:8])}{" ..." if len(un)>8 else ""}')
+for k,v in T.items(): print(f'{v:5d} {k}')
+for r in rows: print(r)
+print('THE 11 LATER PAIRS OF first12.rest.txt, from the steps files (no run): the poses the action\'s steps were drawn on, up to the pair')
+SETS={2:'/tmp/scratch/p27/steps/trial',1987:'/tmp/scratch/p27/steps/trial',1:'/tmp/scratch/p37/steps13/s13trial',3:'/tmp/scratch/p37/steps13/s13trial',4:'/tmp/scratch/p37/stepsis/sis4trial'}
+for l in open('/tmp/scratch/p37/beforesteady.rows.txt'):
+    m=re.match(r'(\w+) seed (\d+) tick (\d+) (.*) step (\d+): the turn before moved ([0-9.]+) deg; look changed True;',l)
+    if not m or int(m.group(3))-4*int(m.group(5))==0: continue
+    who,seed,tick,step=m.group(1),int(m.group(2)),int(m.group(3)),int(m.group(5)); since=tick-4*step
+    R=[x.rstrip('\n').split('|') for x in gzip.open(f'{SETS[seed]}/rough.{seed}.{who}.steps.gz','rt') if x.strip()]
+    A=[b for b in R if int(b[2])==since and int(b[0])<=tick]
+    seq=[]; 
+    for b in A:
+        nm,st=b[4].split('.action.')[-1].split('@'); 
+        if not seq or seq[-1][0]!=nm: seq.append([nm,int(st),int(st),(int(b[0])-since)//4])
+        else: seq[-1][2]=int(st)
+    way='; '.join(f'{s[0]} steps {s[1]} to {s[2]} (from the action\'s step {s[3]})' for s in seq)
+    last=seq[-1]; kind='the clip joined after a way' if len(seq)>1 else ('the clip drawn late (its step %d on the action\'s step %d)'%(last[1],last[3]) if last[1]!=last[3] and last[2]!=last[1] else 'one clip, a held pose' if last[1]==last[2] else 'one clip from its own first step')
+    print(f'  {who} seed {seed} tick {tick} {m.group(4)} step {step}, moved {m.group(6)}: {kind}: {way}; the look began {A[-1][3]}, the look before {A[-2][3]}')

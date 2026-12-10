@@ -1,0 +1,31 @@
+THE PAIRS WHERE THE TURN BEFORE MOVES WITH THE LOOK: ONE RUN WITH A PROBE ON THE TRIAL (the lead's B5754 (4)). Nothing built.
+Men's glass and holds builder, 2:13 AM MT, Dec 10, 2026. Headset: UNKNOWN by name. Beside first12.rest.txt, which stays as it is.
+A COUNT on the trial 9e098956bdee5bcdac8c26c4fdcfb128607a9099 plus one probe file (probes/zz.pairs4.test.ts.txt: zz.seed4 with the calls of
+lookPaced, lookAsOf and worldUnderLook watched, not changed), not a proof. One night, seed 4, rough, by steps; tsc 0; 1 failed, 5 passed (the
+part of ticks 90,000 to 119,999 fails as in zz.seed4 on C2, the trial's own look's start over the widening; B1 there: 0 find none); 491 s;
+free disk 2,125 MB before, 2,068 in the run, 2,122 after; load 0.00 at the start, 1.06 at the end. No pin, no timeout, no bar moved.
+Read by probes/pairsread.py.txt; its whole output is pairs.read.out.txt.
+
+MEASURED, seed 4, both men: 722 pairs of paced steps one after the other in one action between which the look changed.
+  718  the turn before the same on both steps.
+    0  the later step asks a kept look and finds none. NO PAIR LACKS A KEPT LOOK WHERE ONE IS ASKED.
+    3  the later step asks no kept look at all (no call of lookAsOf in its drawing): the night's first action, begun on tick 0.
+    4  the turn before differs:
+       Vince tick 92 (0.0000 then -4.5072 degrees) and Donnie tick 116 (0.0000 then -0.4676): the first action; no kept look asked. STATED
+         from the trial's own line: the kept look is asked only where the action began on tick 1 or later.
+       Donnie tick 32968, idle.0 begun 32908, the look 32908 then 32968 (0.0000 then 1.0000): the kept look IS held (asked for tick 32907,
+         found: the look of 32772) and the read under it is the same on both steps. The read that differs is another: call 3 of lookPaced,
+         band 1.00, own 0.0000 on the step before and 4.9117 on this one, answering 1.0000. By the steps file the action's steps 0 to 3 were
+         drawn on the sip's pose (sip.1 steps 32 to 35, a cut sip's steps home) and idle-at-the-table.1 was joined on step 4; 1.00 degrees is
+         the band of step 4. The world reads of that drawing are under the kept look for the first four and then under the look that is ON
+         (the probe prints "own"). So: the turn a clip joined after a way is paced from is read under the look that is on now, not a kept one.
+       Donnie tick 65468, idle.0 begun 65364, the look 65308 then 65468 (0.6016 then 0.5989): the kept look IS held (asked for tick 65363,
+         found: the look of 65308). The read on the tick before the action, band 33.50, the same turn before -0.4563, answers 0.6016 on the
+         step before (the look of 65308 the slice's own) and 0.5989 under the same look kept: 0.0027 degrees apart. Which input of that
+         read differs between a look that is on and the same look kept: NOT READ.
+SO, of the two later pairs of this night: neither lacks a kept look; both are read another way, and not the same way.
+
+THE OTHER 9 OF THE 11 LATER PAIRS lie on seeds 1, 2, 3 and 1987, which this run did not draw: NOT READ by the probe. From their steps files,
+no run: none of the 9 is a clip joined after a way (each is one clip, 7 of them the held pose idle-at-the-table.1 step 0); they moved under
+0.0001 to 0.0821 degrees. Whether they are of the second kind: UNKNOWN by name.
+No cause is named in code beyond the lines above; no mend is proposed here.

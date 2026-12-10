@@ -1,0 +1,57 @@
+ONE CHEAPER FORM OF THE TRIAL THAT HOLDS ITS DRAWING, AS WORDS ALONE (the lead's B5754). Men's glass and holds builder, 2:13 AM MT, Dec 10, 2026.
+Headset: UNKNOWN by name. No build, no run. Every number marked SUM is a sum from the trial's own steps files of five nights (seeds 2, 1987,
+1, 3, 4; the trial 9e098956bdee5bcdac8c26c4fdcfb128607a9099, a trial, not offered, not named), by probes/sure.py.txt (its output: sure.out.txt):
+a sum, not a drawing and not a proof. Beside lookskept.cheaper.words.txt (the short walk, which fell on S2), which stays as it is.
+
+THE FORM: THE SURE STOP. The trial stays as it is but for one thing. The walk back reads every step on or after the look's change as today.
+Before the look's change it reads one step at a time, newest first, and after each it asks, by arithmetic alone and with no read: can any
+older step still change the turn? It cannot when this holds: the walk's turn on the step before the oldest one read lies somewhere within
+that step's band about the turn before (the band is known from the step's number); the pace is run forward over the steps already read from
+BOTH ends of that span; and both runs end on the same turn. Then every start between them ends there too (the pace never lets one turn pass
+another: my argument, STATED, not measured beyond the sum's 0 below), so the turn is the trial's own, and the walk stops. Where the two runs do not meet, the walk reads on as the trial does, to the
+trial's own end. Nothing is kept between two drawings; no number is chosen (the short walk's 8 was a number, and it fell on a night).
+It stands on two things the build must hold or the stop is not taken in that walk: every turn read back lies within its own step's band of
+the one turn before (SUM, probes/sure2.py.txt: on 120,129 of 120,129 walks to the files' rounding; 2,572 stand on the band's edge, the furthest
+outside 0.000000057 degrees, one unit of the ninth decimal), and no band narrows going forward (SUM: 0 walks). The lines it lies in are the walk's in the two man.ts and headsum.ts: the men's builder's, not mine.
+
+SUM, five nights, 120,129 paced lines with a walk:
+  the sure stop's turn against the trial's, where the stop is taken (114,836 lines): differs on 0, the furthest 0.000000000 degrees.
+  1,653 lines where the sum does not make the trial's turn again from the line (why: NOT READ): counted as walked whole in every row below.
+  steps read before the look's change:        the trial     the form      left
+    seed 2 to tick 24,000   Vince               5,301          896        16.9 %
+    seed 2 to tick 24,000   Donnie             10,508        2,062        19.6 %
+    five nights             Vince             150,614       29,681        19.7 %
+    five nights             Donnie            267,256       51,406        19.2 %
+  (5,301 and 10,508 are the trial's own, as in lookskept.cheaper.words.txt; the short walk at 8 left 2,916 and 5,799.)
+
+FORECAST, ms a drawing (a fit, nothing timed for this form; the stop's own arithmetic is not in it):
+                                              Vince     Donnie     over the full walk
+  the full walk (MEASURED, the S6 run)        0.886     1.072
+  the trial (MEASURED, the S6 run)            1.032     1.412      1.165     1.317
+  the short walk at 8 (MEASURED, the S6 run)  0.969     1.277      1.094     1.191
+  THE SURE STOP (FORECAST)                    0.911     1.205      1.028     1.124
+  the same on the earlier run's numbers       0.887     1.186      1.051     1.074
+ How made: the walk's reads under a kept look cost 932 ms of 6,609 (Vince) and 1,642 of 9,009 (Donnie) in the split run (MEASURED there); the
+ form leaves 896 of 5,301 and 2,062 of 10,508 of them (SUM). The same fit laid on the short walk gives 0.967 and 1.297 against 0.969 and 1.277
+ MEASURED. The two runs do not agree on Donnie's trial over the full walk (1.317 and 1.258), so Donnie's forecast is a span, 1.07 to 1.12.
+
+THE BARS IT WOULD BE READ BY (proposed before any read; the lead rules; none is to be reworded after):
+ U1 On the five nights of the sum (seeds 2, 1987, 1, 3, 4; 265,122 lines) against the trial's own steps: the drawn turn, the action, the
+    look, the step, the own turn, the turn before, the band and the turn handed on differ on 0 lines at the files' nine decimals; every line
+    that differs at all differs only in its count of calls and the walk's own fields.
+ U2 The same on a night not read for the sum, named now: seed 5 (seed 6 if seed 5 ends before tick 20,000), the trial drawn there first.
+ U3 Beside each drawing where the stop is taken, the probe walks whole as the trial does: the two turns differ on 0 drawings, all six nights.
+ U4 The rows as on the trial: look's starts over the widening the same list on every night; the 11 of C3 none over 1.50; every paced step
+    over its widening the same list (81, 63 and 75 on the three sets); tests/men.lookskept; the 24 of 24 of tests/men.pacestep as read on a
+    tree that holds the full walk, never as the line's rows.
+ U5 A6 again: looksLong taken off every tick, 0 of 96,902 lines differ from a9355b3107abac13adad5fc16895dbd60992ad91.
+ U6 The reads counted, seed 2 to tick 24,000, by the split probe: the walk's calls under a kept look at or under 1,792 (Vince) and 4,124
+    (Donnie) (two calls a step read), against 10,602 and 21,016 on the trial.
+ U7 The cost in ONE run beside the full walk and the trial, the load printed: at or under 1.13 (Vince) and 1.17 (Donnie) of the full walk,
+    the lead's own numbers of S6, not moved. A NOT MET is said by number.
+ U8 tsc 0; no pin and no timeout moved; the approved check; the whole-night files and the men's group only on the lead's word.
+STILL DIFFERS, worst first: by the forecast the form is still dearer than the full walk (about 3 to 5 % and 7 to 12 %); the 1,653 lines the sum
+does not make again; the stop's own arithmetic is not timed; the 30 paced first steps over the widening, the 4 look's starts over it on
+seeds 1, 3, 4 and the pairs of pairs.read.txt are untouched by this form, which draws as the trial does; L5 and L17 stay NOT MET.
+NOT PROPOSED, a number only: the same stop laid on the whole walk, the steps after the look's change too, sums to 8,691 and 15,045 steps read
+(seed 2 to tick 24,000) against the full walk's own 18,303 and 28,950. It would change the full walk's reads, which are not the trial's.

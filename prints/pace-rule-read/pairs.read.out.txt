@@ -1,0 +1,20 @@
+  722 pairs (two paced steps one after the other in one action, the look changed between them)
+    3   the later step asks no kept look at all
+  718   the turn before the same on both
+    4   THE TURN BEFORE DIFFERS
+Vince seed 4 tick 92 idle.0 begun 0, the look 0 then 92: the turn before 0.0000 then -4.5072 deg. asks no kept look (the action begun on tick 0). World reads under: own own own own own own
+Donnie seed 4 tick 116 idle.0 begun 0, the look 44 then 116: the turn before 0.0000 then -0.4676 deg. asks no kept look (the action begun on tick 0). World reads under: own own own own own own
+Donnie seed 4 tick 32968 idle.0 begun 32908, the look 32908 then 32968: the turn before 0.0000 then 1.0000 deg. holds the kept look (32968@32907>32772); the read that differs first is call 3 of lookPaced: own 4.9117 before 0.0000 band 1.00 -> 1.0000 (on the step before: own 0.0000 before 0.0000 band 1.00 -> 0.0000). World reads under: 32772 32772 32772 32772 own own 32908 32908 ...
+Donnie seed 4 tick 65468 idle.0 begun 65364, the look 65308 then 65468: the turn before 0.6016 then 0.5989 deg. holds the kept look (65468@65363>65308); the read that differs first is call 4 of lookPaced: own 0.5989 before -0.4563 band 33.50 -> 0.5989 (on the step before: own 0.6016 before -0.4563 band 33.50 -> 0.6016). World reads under: 65180 65180 65180 65180 65308 65308 65308 65308 ...
+THE 11 LATER PAIRS OF first12.rest.txt, from the steps files (no run): the poses the action's steps were drawn on, up to the pair
+  Donnie seed 4 tick 32968 idle.0 step 15, moved 1.0000: the clip joined after a way: sip.1 steps 32 to 35 (from the action's step 0); idle-at-the-table.1 steps 0 to 0 (from the action's step 4); the look began 32968, the look before 32908
+  Donnie seed 3 tick 17756 fix his hair.1 step 10, moved 0.0821: one clip from its own first step: idle-at-the-table.2 steps 0 to 10 (from the action's step 0); the look began 17756, the look before 17628
+  Donnie seed 1987 tick 5172 drum the rail.0 step 11, moved 0.0460: one clip from its own first step: idle-at-the-table.1 steps 0 to 11 (from the action's step 0); the look began 5172, the look before 5100
+  Vince seed 3 tick 91408 idle.0 step 25, moved 0.0189: one clip, a held pose: idle-at-the-table.1 steps 0 to 0 (from the action's step 0); the look began 91408, the look before 91308
+  Donnie seed 3 tick 58968 idle.0 step 8, moved 0.0055: one clip, a held pose: idle-at-the-table.1 steps 0 to 0 (from the action's step 0); the look began 58968, the look before 58860
+  Donnie seed 2 tick 8628 idle.0 step 5, moved 0.0040: one clip, a held pose: idle-at-the-table.1 steps 0 to 0 (from the action's step 0); the look began 8628, the look before 8536
+  Donnie seed 1987 tick 40088 idle.0 step 3, moved 0.0031: one clip, a held pose: idle-at-the-table.1 steps 0 to 0 (from the action's step 0); the look began 40088, the look before 40076
+  Donnie seed 4 tick 65468 idle.0 step 26, moved 0.0027: one clip, a held pose: idle-at-the-table.1 steps 0 to 0 (from the action's step 0); the look began 65468, the look before 65308
+  Donnie seed 3 tick 33576 idle.0 step 31, moved 0.0019: one clip, a held pose: idle-at-the-table.1 steps 0 to 0 (from the action's step 0); the look began 33576, the look before 33480
+  Donnie seed 1 tick 88192 idle.0 step 4, moved 0.0014: one clip, a held pose: idle-at-the-table.1 steps 0 to 0 (from the action's step 0); the look began 88192, the look before 88184
+  Donnie seed 2 tick 20564 idle.0 step 4, moved 0.0000: one clip, a held pose: idle-at-the-table.1 steps 0 to 0 (from the action's step 0); the look began 20564, the look before 20548

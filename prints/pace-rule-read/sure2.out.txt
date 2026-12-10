@@ -1,0 +1,8 @@
+  2572  (1) a turn read back outside its band
+    53  (1) kind: a sip's pose, the same turn before
+    44  (1) kind: this action, no sip's pose, its own turn before differs
+  2475  (1) kind: this action, no sip's pose, the same turn before
+the furthest outside: 0.000000057 deg (the files print 1e-09 rad, 0.000000057 deg)
+Vince seed 2 tick 33636 pull in the pot.2 step back 1: turn -4.3136 before -4.0636 band 0.25; its line: -0.078859593 -0.070923736 0.004363323 -0.075287060
+Vince seed 2 tick 33640 pull in the pot.2 step back 1: turn -4.5636 before -4.0636 band 0.50; its line: -0.081588076 -0.070923736 0.008726646 -0.079650383
+Vince seed 2 tick 33644 pull in the pot.2 step back 2: turn -4.5636 before -4.0636 band 0.50; its line: -0.081588076 -0.070923736 0.008726646 -0.079650383
