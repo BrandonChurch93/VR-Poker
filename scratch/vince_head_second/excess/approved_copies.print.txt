@@ -1,0 +1,39 @@
+approved_copies.print.txt -- the lead's B5955 (3): where the 14 copies of approved pictures lay, which tool and line, when, and whether any was ever in a commit. Written 12:35:25 PM MT, Dec 10. A read; no file changed.
+WHERE: /tmp/vh/tip/references/approved/  (the export of bfa3d3fa under /tmp; it has no .git: no .git there)
+TOOLS AND LINES (each copies from the game tree's own checkout /tmp/vh/game/references/approved/, opened for reading alone):
+/tmp/vh/joinrest/tip_prepare.sh:32:    assert v['file'].startswith('references/approved/'); shutil.copyfile(G + '/' + v['file'], C + '/' + v['file']); n += 1
+/tmp/vh/ladder/rest_ladder.sh:21:    assert v['file'].startswith('references/approved/'); shutil.copyfile(G + '/' + v['file'], C + '/' + v['file']); n += 1
+the deleting line (this one line is cut here at 80 characters; whole in rest_ladder.sh line 58):
+58:end) busy; rm -rf $T/references/approved; cp $L/J_pose/restb.rough.json $L/J_
+WHEN: files' times (UTC; MT is 7 hours less):
+-rw-r--r-- 1 user user 2140 2026-12-10 18:11:44.774528618 +0000 /tmp/vh/joinrest/tip_prepare.out
+-rw-r--r-- 1 user user 1231 2026-12-10 18:12:36.918528618 +0000 /tmp/vh/joinrest/tip_prepare2.out
+-rw-r--r-- 1 user user  455 2026-12-10 19:17:00.502528618 +0000 /tmp/vh/ladder/end.out
+/tmp/vh/joinrest/tip_prepare.out:8:copies of approved pictures in the export (deleted with it): 14 for 14 keys
+/tmp/vh/joinrest/tip_prepare2.out:8:copies of approved pictures in the export (deleted with it): 14 for 14 keys
+/tmp/vh/ladder/step_C.out:1:BEGIN 11:47:56 AM: mem avail 7110 MB; root free 1966M; shm free 3896M
+/tmp/vh/ladder/step_C.out:3:copies of approved pictures in the export (deleted at end): 14 for 14 keys
+/tmp/vh/ladder/end.out:1:L2: the export's presets.json blob 743de1d9656cd1f633bac61201ce3d2aa567c49f, kept 743de1d9656cd1f633bac61201ce3d2aa567c49f | copies of approved pictures left outside the game tree: 0
+NOW: files under a references/approved folder anywhere in /tmp, /dev/shm, /home/user outside the clone's and the game tree's own folder: 0
+IN A COMMIT? my clone is shallow: true; refs in it: 28; the game tree is a worktree of it (/home/user/workspace/VR-Poker/.git/worktrees/game)
+git log --all -- references/approved (every line):
+4a8d41e8195415e06dd976f223f06455608929cc Brandon Church Dec 09 12:58 film 9,989,532 B (spare 10,468 B): the two pin files written anew from the placed pair n, the mend names no shape (lead's B4793 (2)); no head file changed
+09ad72e71db04a12c4d4234dbdb4deb3ed6b5d5d Brandon Church Dec 09 12:54 Upper line (unread): the faces' TEST aa7b4c9c laid on a merge of its own (tests/faces.sal-laugh-cigar-lip-gap.browser.test.ts alone: the cigar's lower edge read from its own mesh at x 360 to 385 in place of the scan at y 350; the box [360, 376] as it was; B4966); gate named on its own base afde116a, tsc and the three read by the join on this merge (B4437 (a))
+   4a8d41e8195415e06dd976f223f06455608929cc is in .git/shallow: 1 (1 = the history of my clone begins there, so the folder shows as new in it)
+   09ad72e71db04a12c4d4234dbdb4deb3ed6b5d5d is in .git/shallow: 1 (1 = the history of my clone begins there, so the folder shows as new in it)
+the 16 blobs of references/approved at HEAD (15 pictures and the manifest), searched in every commit of every ref and every worktree's HEAD (git rev-list --all --objects): paths found 16, of them NOT under references/approved/: 0
+NOT READ (UNKNOWN): branches on the remote under agent/head-vince* that my clone does not hold (no branch is fetched whole):
+   refs/heads/agent/head-vince-bite-side-trial
+   refs/heads/agent/head-vince-blink-rule
+   refs/heads/agent/head-vince-chin-normals-ease-trial
+   refs/heads/agent/head-vince-chin-turn-trial
+   refs/heads/agent/head-vince-hairline-trial
+   refs/heads/agent/head-vince-on-upper
+   refs/heads/agent/head-vince-paint-strip-trial
+   refs/heads/agent/head-vince-rough-edge-trial
+   refs/heads/agent/head-vince-stick-trial
+   refs/heads/agent/head-vince-trial-lips-close
+   refs/heads/agent/head-vince-trial-lower-lip
+   refs/heads/agent/head-vince-trough-trial
+   refs/heads/agent/head-vince-unwrap-trial
+the remote's scratch/vince_head_second-game-tree: a47f466e2f4d11cdef65c575f29c4b79b0c02634 ; the game tree's HEAD (searched above): a47f466e2f4d11cdef65c575f29c4b79b0c02634
