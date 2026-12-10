@@ -1,0 +1,24 @@
+THE SISTER BAR OF S1 (the lead's B5730 (2)), READ ON THE NIGHT NAMED BEFORE ITS RUN. Men's glass and holds builder, 1:41 AM MT, Dec 10, 2026. Headset: UNKNOWN by name.
+THE BAR, the lead's words: on a night that is not among those read for S1, the drawn turn, the action, the look, the step, the own turn, the turn before,
+the band and the turn handed on differ from the trial's on 0 lines at the files' nine decimals, and every line that differs at all differs only in its
+count of calls and the walk's own fields.
+THE NIGHT AND THE WAY, named to the lead at 1:06 AM MT before any run: night.first, seed 4, the made-up player playing, rough, the two built men by
+steps, the whole night; one probe file (probes/zz.seed4.test.ts.txt, pushed at d4f6176a before the run: the rows' own file with its parts on seed 4 in
+parts of 30,000 ticks) laid once on the trial 9e098956bdee5bcdac8c26c4fdcfb128607a9099 and once on the short walk
+604e6c28a0b4fde98b32fc5de04270e51d6750dc, one after the other, after S2, S5 and S6; the reader probes/s1read.py.txt as pushed before the run.
+A count on each commit plus one probe file, not a proof.
+
+THE READ, MEASURED. The night of seed 4 ends on tick 133,336; 33,334 step lines a man, 66,668 a tree.
+ on the trial:      tsc 0; 1 failed, 5 passed (6); 435 s; free 2,128 MB before, 2,073 in the run, 2,127 after; load 1.92 to 1.09.
+ on the short walk: tsc 0; 1 failed, 5 passed (6); 406 s; free 2,127 MB before, 2,072 in the run, 2,127 after; load 1.09 to 1.00.
+ lines that differ: 5,176 of 66,668 (Vince 1,717, Donnie 3,459).
+ of them, lines where the drawn turn, the action, the look, the step, the own turn, the turn before, the band or the turn handed on differs: 0.
+ lines that differ in the count of calls and the walk's own fields alone: 5,176 of the 5,176.
+THE SISTER BAR ON SEED 4: MET by number. It does not mend S2: on seed 1 the short walk at 8 draws Vince elsewhere than the trial on 2 lines
+(shortwalk.read.txt), and that stands. Of the five nights read, four are drawn as the trial and one is not.
+
+THE ONE FAILED ROW IS THE TRIAL'S OWN AND THE SAME ON BOTH TREES (the probe has no base list for seed 4 and counts each as new): 1 of 1,377 look's starts
+over the widening: Donnie tick 101492 (pull in the pot.2, its first step) moved 1.5701 over 0.25. Over on the base or the full walk there: UNKNOWN.
+Every paced step over its widening on seed 4: 75, the same list on both trees: 59 inside a sip by the action's name, the 1 look's start, 10 other first
+steps, 5 other. The 5 other, all Donnie, idle.0: tick 84740 0.3071 over 0.25; and four steps in a row, ticks 123876, 123880, 123884, 123888: 1.9657,
+1.8572, 1.2788, 0.3029 over 0.25. No cause is named for them; they are on the trial as on the short walk. B1: 0 find none on every part, both trees.
