@@ -112,20 +112,20 @@ async function renderVariant(browser, variantName, distDir) {
           const add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
           const scale3 = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
 
-          // Match F2 framing without cutting the crown (B5280 (2)): target slightly below eye midpoint
-          const tgt = add3(mid, scale3(hy, -0.025));
-          const closeEye = add3(tgt, scale3(hz, 0.72));
+          // Match F2 framing without cutting the crown (B5280 (2)) and stay in front of the table lamp/barber pole
+          const tgt = add3(mid, scale3(hy, -0.01));
+          const closeEye = add3(tgt, scale3(hz, 0.44));
           const seatEye = [0, 1.25, 0.898];
 
           const out = {};
-          // Close front view (FOV 28 deg -> full head + crown + collar, matches F2 rest cell)
-          v.setCamera(closeEye, tgt, 28);
+          // Close front view (in front of table props, FOV 42 deg -> full head + crown + collar, matches F2 rest cell)
+          v.setCamera(closeEye, tgt, 42);
           await v.frame(0);
           let raw = await v.png();
           out.close = typeof raw === "string" ? raw : raw.dataUrl;
 
-          // Seat view (from seat eye [0, 1.25, 0.898], FOV 22 deg -> full head + crown + shoulders)
-          v.setCamera(seatEye, tgt, 22);
+          // Seat view (from seat eye [0, 1.25, 0.898], FOV 25 deg -> full head + crown + shoulders)
+          v.setCamera(seatEye, tgt, 25);
           await v.frame(0);
           raw = await v.png();
           out.seat = typeof raw === "string" ? raw : raw.dataUrl;
