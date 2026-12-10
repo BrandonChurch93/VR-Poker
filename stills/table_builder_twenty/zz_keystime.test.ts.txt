@@ -1,0 +1,90 @@
+// A reading tool of table_builder_twenty's, no bar (the keys' K11: the time is printed, not passed): the ms of
+// the table's step alone (performance.now() around the table's system.step, wrapped here) and of the table's
+// draw alone (around tableSystem.draw) on every tick of ZZ_FROM to ZZ_TO of night.first, seed ZZ_SEED (the
+// made-up player, the list read first, rough tier, the three men built with their real givers). The night runs
+// undrawn to ZZ_WARM ticks (2,000) before the window and is drawn on every tick from there. The ticks a keys_
+// happening is shown on are printed by themselves.
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, Thing, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { yawOf } from "../src/scenes/table/kinds";
+import { KINDS } from "../src/scenes/table/kinds";
+import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const SEED = Number(process.env.ZZ_SEED ?? 2);
+const ARC_DEG = 0.02;
+const HALF_DEG = 0.01;
+const deg = (r: number) => (r * 180) / Math.PI;
+const wrap = (d: number) => { const w = ((d % 360) + 540) % 360 - 180; return w === -180 ? 180 : w; };
+const num = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => { throw new Error("a stand-in was asked for: the built files did not load"); };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({ standIn: noStandIn, load: async () => { const body = await parseGlb(bodyFile("vince")); return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" }); } })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({ standIn: noStandIn, load: async () => { const body = await parseGlb(bodyFile("donnie")); return joinDonnie({ config, body: body.scene, animations: body.animations }); } })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn]).toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => { if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh; });
+  return {
+    root: (every! as THREE.InstancedMesh).parent as THREE.Object3D,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f); vince.draw(world, f); donnie.draw(world, f); const t0 = performance.now(); tableSystem.draw!(world, f); return performance.now() - t0;
+    },
+    dispose() { sal.dispose?.(); vince.dispose?.(); donnie.dispose?.(); },
+  };
+};
+
+
+it("keystime", { timeout: 900_000 }, async () => {
+  await readTheList();
+  const scene = await sceneOf();
+  try {
+    const FROM = Number(process.env.ZZ_FROM), TO = Number(process.env.ZZ_TO), WARM = Number(process.env.ZZ_WARM ?? 2000);
+    const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const world: World = n.engine.world;
+    const own = tableSystem.step;
+    let stepMs = 0, calls = 0;
+    (tableSystem as { step: typeof own }).step = (...a: Parameters<typeof own>) => { const t0 = performance.now(); own.call(tableSystem, ...a); stepMs = performance.now() - t0; calls++; };
+    const steps: number[] = [], draws: number[] = [], shown: string[] = [];
+    try {
+      while (world.tick < TO) {
+        const before = calls;
+        n.engine.step(1);
+        if (world.tick < FROM - WARM) continue;
+        const took = scene.draw(world, SEED);
+        if (world.tick < FROM) continue;
+        if (calls !== before + 1) throw new Error(`the table's step was called ${calls - before} times in tick ${world.tick}`);
+        steps.push(stepMs); draws.push(took);
+        for (const h of world.game.happenings as { kind: string }[]) if (h.kind.startsWith("keys_")) shown.push(`${h.kind} shown on tick ${world.tick}: step ${stepMs.toFixed(4)} ms, draw ${took.toFixed(4)} ms`);
+      }
+    } finally { (tableSystem as { step: typeof own }).step = own; }
+    const sum = (v: number[]) => { const s = [...v].sort((a, b) => a - b); return `mean ${(v.reduce((a, b) => a + b, 0) / v.length).toFixed(4)}, median ${s[Math.floor(s.length / 2)].toFixed(4)}, 95th of 100 ${s[Math.min(s.length - 1, Math.floor(s.length * 0.95))].toFixed(4)}, largest ${s[s.length - 1].toFixed(4)} (tick ${FROM + v.indexOf(s[s.length - 1])})`; };
+    console.log(`KEYSTIME seed ${SEED}, ticks ${FROM} to ${world.tick} (${steps.length}), drawn from tick ${FROM - WARM}, ms a tick:\n  the table's step: ${sum(steps)}\n  the table's draw: ${sum(draws)}\n  ${shown.join("\n  ") || "no keys_ happening shown in the window"}`);
+  } finally { scene.dispose(); }
+});

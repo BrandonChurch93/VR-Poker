@@ -1,0 +1,107 @@
+// A reading tool of table_builder_twenty's, no bar (the lead's read of 5:32 PM, Dec 9, 2026): where on the table
+// AS SET (setTable; no night played) the bought camera can land, back to the player, with the wrapping right
+// hand's wrist and the forearm's line clear of every standing thing. The hands' builder's numbers (his mail of
+// 5:48 PM, STATED by him): the wrist in the camera's own axes (-0.131, +0.0155, -0.057) m from its middle; the
+// forearm from the wrist toward the seat's elbow (0.300, 0.840, 0.950), 0.52 m drawn, half width 45 mm at the
+// wrist to 64 mm at its end; the open hand comes from its rest (0.140, 0.825, 0.520) at y 0.900 to 0.923 over
+// to above the wrist's place and straight down to y 0.803.
+// THE TABLE'S OWN MARGIN (queries.ts, pushWith): an empty hand's point pushes a thing whose middle is within
+// 45 mm + the thing's radius of it, seen from above, where the thing's height meets the hand's y +- 25 mm.
+// A place is the camera's by the list's own rules (tests/table.serve.places.test.ts): every corner inside the
+// reach line, Sal's palm and fingertips reach it, room on this table LANDING.clearLeastM or more, not under a
+// resting hand. Places every 1 / ZZ_STEP m (10 mm; 5 mm with ZZ_STEP=200); turns as named.
+import { it } from "vitest";
+import { config } from "../src/core/config";
+import { emptyWorld, type Thing } from "../src/core/world";
+import {
+  LANDING, LINE, SAL_REACH, SEATS, TABLE, comeDownOf, footprintOf, gapBetween, insideReach, isFlat, kindOf, roomAt, servePalm, servePlacesOf, serveSide, serveStart, setTable, shapeAt, type Flat,
+} from "../src/scenes/table";
+import { halfOf, radiusOf } from "../src/scenes/table/things";
+
+const PUSH = 0.045, BAND = 0.025;
+const WRIST: [number, number] = [-0.131, -0.057];
+const WRIST_Y = 0.803, OVER_Y0 = 0.9, OVER_Y1 = 0.923;
+const REST: Flat = [0.14, 0.52];
+const ELBOW: Flat = [0.3, 0.95];
+const ARM_M = 0.52, ARM_W0 = 0.045, ARM_W1 = 0.064, ARM_Y0 = 0.803, ARM_Y1 = 0.84;
+const mm = (v: number) => (v * 1000).toFixed(1);
+const turn = (a: number, l: readonly [number, number]): Flat => [l[0] * Math.cos(a) + l[1] * Math.sin(a), -l[0] * Math.sin(a) + l[1] * Math.cos(a)];
+const segFar = (p: Flat, a: Flat, b: Flat): { far: number; s: number } => {
+  const ex = b[0] - a[0], ez = b[1] - a[1];
+  const s = Math.max(0, Math.min(1, ((p[0] - a[0]) * ex + (p[1] - a[1]) * ez) / (ex * ex + ez * ez || 1)));
+  return { far: Math.hypot(p[0] - a[0] - ex * s, p[1] - a[1] - ez * s), s };
+};
+
+it("camroom", { timeout: 600_000 }, () => {
+  const world = emptyWorld(config, config.seed);
+  setTable(world.things);
+  const list = world.things.list as Thing[];
+  const kind = kindOf("camera");
+  const feltY = TABLE.feltY;
+  const reachOf = (t: Thing) => PUSH + (isFlat(t) ? Math.min(kindOf(t.kind).size[0], kindOf(t.kind).size[2]) / 2 : radiusOf(t));
+  const inBand = (t: Thing, y0: number, y1: number) => t.where === "table" && t.p[1] + halfOf(t) >= y0 - BAND && t.p[1] - halfOf(t) <= y1 + BAND;
+  console.log(`CAMROOM the table as set: things whose height meets the hand at the wrist's place (y ${WRIST_Y} +- 0.025): ${list.filter((t) => inBand(t, WRIST_Y, WRIST_Y)).map((t) => `${t.id} (${mm(t.p[0])}, ${mm(t.p[2])}) top ${mm(t.p[1] + halfOf(t) - feltY)} reach ${mm(reachOf(t))}`).join("; ")}`);
+  console.log(`CAMROOM things whose height meets the hand coming over (y ${OVER_Y0} to ${OVER_Y1}): ${list.filter((t) => inBand(t, OVER_Y0, OVER_Y1)).map((t) => `${t.id} (${mm(t.p[0])}, ${mm(t.p[2])}) top ${mm(t.p[1] + halfOf(t) - feltY)}`).join("; ")}`);
+  const hands: Flat[][] = [1, -1].map((s) => { const h = LANDING.handBox; return [[s * h.x0, h.z0], [s * h.x1, h.z0], [s * h.x1, h.z1], [s * h.x0, h.z1]] as Flat[]; });
+  const read = (at: Flat, a: number) => {
+    const side = serveSide(at[0]);
+    const from = serveStart(kind, side);
+    const down = comeDownOf(from, at);
+    const rest = shapeAt(kind, at[0], at[1], a);
+    const palm = servePalm(kind, side, down, a);
+    const room = roomAt(list, kind, at, a, from);
+    const ok = rest.every((p) => insideReach(p)) && palm.far <= SAL_REACH.palmM && palm.middle <= SAL_REACH.fingertipM && room >= LANDING.clearLeastM &&
+      hands.every((h) => gapBetween(rest, h) >= LANDING.clearLeastM - 1e-9 && gapBetween(shapeAt(kind, down[0], down[1], a), h) >= LANDING.clearLeastM - 1e-9);
+    const w = turn(a, WRIST);
+    const wrist: Flat = [at[0] + w[0], at[1] + w[1]];
+    let gw = Infinity, gwWho = "", gf = Infinity, gfWho = "", go = Infinity, goWho = "";
+    const far = Math.hypot(ELBOW[0] - wrist[0], ELBOW[1] - wrist[1]);
+    const end: Flat = [wrist[0] + ((ELBOW[0] - wrist[0]) / far) * ARM_M, wrist[1] + ((ELBOW[1] - wrist[1]) / far) * ARM_M];
+    for (const t of list) {
+      if (t.where !== "table") continue;
+      const c: Flat = [t.p[0], t.p[2]];
+      if (inBand(t, WRIST_Y, OVER_Y1)) { const g = Math.hypot(c[0] - wrist[0], c[1] - wrist[1]) - reachOf(t); if (g < gw) { gw = g; gwWho = t.id; } }
+      if (inBand(t, OVER_Y0, OVER_Y1)) { const g = segFar(c, REST, wrist).far - reachOf(t); if (g < go) { go = g; goWho = t.id; } }
+      if (!isFlat(t) && t.p[1] + halfOf(t) >= ARM_Y0 - ARM_W0 && t.p[1] - halfOf(t) <= ARM_Y1 + ARM_W1) {
+        const f = segFar(c, wrist, end);
+        const g = f.far - (ARM_W0 + (ARM_W1 - ARM_W0) * f.s) - radiusOf(t);
+        if (g < gf) { gf = g; gfWho = t.id; }
+      }
+    }
+    // The print by the slot's row in words (not built): from the slot, 22.3 mm before the camera's middle on the lens's side, 88 mm wide, 107 mm long, lying along the lens's way.
+    const print: Flat[] = ([[-0.044, 0.0223], [0.044, 0.0223], [0.044, 0.1293], [-0.044, 0.1293]] as [number, number][]).map((l) => { const r = turn(a, l); return [at[0] + r[0], at[1] + r[1]] as Flat; });
+    let gp = Infinity, gpWho = "";
+    for (const t of list) { if (t.where !== "table" || isFlat(t)) continue; const g = gapBetween(print, footprintOf(t)); if (g < gp) { gp = g; gpWho = t.id; } }
+    const printIn = print.every((p) => insideReach(p));
+    const printRing = Math.min(...print.map((p) => Math.hypot(p[0], p[1]))) - LINE.radius;
+    const seat = SEATS.You.at;
+    const lens = turn(a, [0, 1]);
+    const toSeat = [seat[0] - at[0], seat[1] - at[1]];
+    const facing = (lens[0] * toSeat[0] + lens[1] * toSeat[1]) / Math.hypot(toSeat[0], toSeat[1]);
+    return { ok, room, wrist, gw, gwWho, gf, gfWho, go, goWho, gp, gpWho, printIn, printRing, facing };
+  };
+  const say = (at: Flat, deg: number) => {
+    const r = read(at, (deg * Math.PI) / 180);
+    return `(${mm(at[0])}, ${mm(at[1])}) turn ${deg}: the camera's place by the list's rules ${r.ok ? "YES" : "NO"}, room ${mm(r.room)}; lens toward the seat ${(r.facing).toFixed(2)} (-1 = its back to him); wrist (${mm(r.wrist[0])}, ${mm(r.wrist[1])}); wrist's point to the table's push reach ${mm(r.gw)} (${r.gwWho}); hand coming over ${mm(r.go)} (${r.goWho}); forearm ${mm(r.gf)} (${r.gfWho}); the print: inside the reach line ${r.printIn}, nearest corner outside the betting ring by ${mm(r.printRing)}, to a standing thing ${mm(r.gp)} (${r.gpWho})`;
+  };
+  console.log("CAMROOM the list's four places, the list's turn and the half turn of it:");
+  for (const p of servePlacesOf("camera")) { const d = Math.round((p.yaw * 180) / Math.PI); console.log(`  listed ${say(p.at, d)}`); console.log(`  half turned ${say(p.at, (d + 180) % 360)}`); }
+  console.log("CAMROOM the first place with a further turn (the right end toward the player by 45, 60, 90 degrees; and away from him):");
+  for (const deg of [135, 120, 90, 225, 240, 270]) console.log(`  ${say([0.21, 0.13], deg)}`);
+  const STEP = Number(process.env.ZZ_STEP ?? 100);
+  for (const deg of [180, 165, 150, 135, 120, 105, 90, 195, 210, 225, 240, 270]) {
+    let n = 0, clear = 0, best: { at: Flat; least: number } | null = null, bestRoom: { at: Flat; room: number } | null = null;
+    for (let xi = -0.45 * STEP; xi <= 0.45 * STEP; xi++) for (let zi = -0.1 * STEP; zi <= 0.45 * STEP; zi++) {
+      const at: Flat = [xi / STEP, zi / STEP];
+      const r = read(at, (deg * Math.PI) / 180);
+      if (!r.ok) continue;
+      n++;
+      const least = Math.min(r.gw, r.go, r.gf);
+      if (least >= 0) { clear++; if (!bestRoom || r.room > bestRoom.room) bestRoom = { at, room: r.room }; }
+      if (!best || least > best.least) best = { at, least };
+    }
+    console.log(`CAMROOM turn ${deg}: places the camera's by the list's rules ${n}; of them with the wrist, the way over and the forearm all clear ${clear}`);
+    if (best) console.log(`  the clearest: ${say(best.at, deg)}`);
+    if (bestRoom) console.log(`  the roomiest clear one: ${say(bestRoom.at, deg)}`);
+  }
+});
