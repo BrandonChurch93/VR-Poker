@@ -1,0 +1,4 @@
+stamp "PR109 begins: Z130's made files' commit ea76e03e: tsc, then the head's file and the holds' file, each alone (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step ea76e03e5e66dcc887ca2289add74dfab0f0b201 l_t80_z130m_vhead unit tests/faces.head.vince.test.ts
+step ea76e03e5e66dcc887ca2289add74dfab0f0b201 l_t80_z130m_holds unit tests/scene.men.holds.test.ts
+stamp "PR109 ends (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
