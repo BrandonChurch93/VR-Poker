@@ -818,3 +818,103 @@ NOT MET or UNKNOWN from this section, by name: the shop's share at rest (11 with
 a snap (13, 12); rows for it and for the kind of tick 2224 NOT WRITTEN; tick 2216 at 101 on the flat page; bar
 4 at 8 frames; why the over frame moved a frame; whether a copy between targets counts as a draw; no player's
 night; no headset number.
+
+## 17. The lead's B5883: the row on the first drawing, and which form reaches the share and the 100 by sum (written 7:43 AM MT)
+
+Words, one row and sums. No build, no mend, no bar moved. The lead's rule (B5883 (1)): "The share counts every
+draw of the frame's first drawing."
+
+**The row on the first drawing** (B5883 (4); MEASURED, `npx vitest run --project browser
+tests/shop.overframe.browser.test.ts` on scratch/shop_wire_builder-overframe, commit 1e8988f6 on 139f9875: exit 1
+in 52 s, 3 failed | 3 passed (6)). The new row draws the frame before, which forgets the snap's row, and then
+the snap's frame, which meets it first again: the renderer counts 97 with every shape seen, 84 with the shop's
+shapes not seen, 97 met first once more; the shop 13 against 10: "expected 13 to be less than or equal to 10",
+4,107 ms. The two earlier red rows are unchanged (101 against 100; 12 against 10). The row's first writing
+failed on a wrong line of mine (it counted every part the drawer had told of, not the parts of that drawing);
+struck before the commit.
+
+**A correction to section 16.** Section 16 says a picture cannot be read while it is drawn into, so a spare
+target or leaving every field out of the lens's draw would be needed. MEASURED since (heavy38a.log, scratch
+46008707, the heavy night's snap 8, a hook on the shop's shapes in the lens's own draw): no print's field is
+drawn in the lens's draw today; of the shop's shapes the lens draws the still shape, the flare's pieces and
+the flare's glare. So the fields are already out of every lens's draw, the lens's part is made after the eye's
+draw has ended, and one sheet can be drawn into by the lens and read by the eye's draw with no spare target
+and no copy. That part of section 16's cost is struck.
+
+**The lead's first sum (B5883 (3)): what six fields as one draw reads on the row's night.** The sum is right.
+That night has one print, so one field is drawn and the form saves nothing: rest 4, the order in flight 6, the
+snap's first frame 3, tick 1458 stays at 13 and every one of the 29 frames stays as read.
+
+**The lead's second sum: what else must go to bring the 29 frames to 10 or under.** The 29 frames by shape
+(MEASURED, section 15; first drawings):
+
+| ticks | frames | the shop | made of |
+| --- | --- | --- | --- |
+| 1458 | 1 | 13 | card 1; still shape 1; shadow shape 1; flare's pieces 1; darts 3 in the eye's pass and 3 in the shadow pass; paper 1 and 1; the field's program-making draw 1 |
+| 1460 to 1470 | 6 | 12 | the same without the field |
+| 1472 to 1500 | 15 | 13 | the same with the field carrying its picture |
+| 1502 to 1514 | 7 | 12 | the same without the flare's pieces |
+
+So 3 draws must go on 16 of the frames and 2 on the other 13. On ticks 1472 to 1500 the field is the picture
+itself and cannot go. What is left to take from, by draws and by what a player would see:
+
+| what goes | draws | what a player would see change |
+| --- | --- | --- |
+| (a) the three darts' own shadow draws, dropped | 3 | three darts fly for about 1.3 s with no shadow on the cloth; their shadow comes when they lie still |
+| (b) the paper's own shadow draw, dropped | 1 | the strip of paper out of the slot, about 1 s, casts no shadow |
+| (c) the shadows of the shop's moving things (the darts, the paper, a held thing) drawn as ONE shape in the shadow pass | 4 become 1: 3 | nothing, if the shape carries the same corners where the things are (STATED; to the pixel UNKNOWN until built) |
+| (d) the field's program made before the snap's frame | 1, on tick 1458 only | nothing; it changes where bar P8 has the program made, which is the lead's word |
+| (e) the three darts drawn as one in the eye's pass | 2 | nothing; this is the candidate I took back and the lead struck |
+| the card, the still shape, the shadow shape, the flare's pieces | 1 each | the house's card, every resting thing, every resting thing's shadow, the flare's smoke and sparks: not candidates |
+
+(a) alone, or (c) alone, brings all 29 frames to 10 or under: 13 to 10 and 12 to 9. (b) and (d) together do
+not: ticks 1472 to 1500 would stay at 12.
+
+**One form on both nights and on the frame's whole count** (a SUM from the reads of sections 12 to 16; no
+build; none of it measured). The form: (A) the six fields as one draw, and (C) the shop's moving shadows as
+one shape in the shadow pass (row (c) above; a second shadow shape beside the one for the things at rest).
+
+| frame | read today | A saves | C saves | the sum | the bar |
+| --- | --- | --- | --- | --- | --- |
+| the row's night, tick 1458, the shop | 13 | 0 | 3 | 10 | 10 |
+| the row's night, ticks 1460 to 1470 and 1502 to 1514, the shop | 12 | 0 | 3 | 9 | 10 |
+| the row's night, ticks 1472 to 1500, the shop | 13 | 0 | 3 | 10 | 10 |
+| the heavy night at rest, six prints and a flare, the shop | 11 | 5 | 0 | 6 | 10 |
+| the heavy night, a snap's first frame, the shop | 13 | 5 | 0 (the paper alone moves) | 8 | 10 |
+| the heavy night, a parts' frame, the shop | 12 | 4 | 0 | 8 | 10 |
+| tick 2216, the table's heavy night, together | 101 with the quad | 4 | 0 | 97 | 100 |
+| tick 2224, first held aim, together | 102, 103 with the quad | 4 | 1 (the paper and the held camera) | 97, 98 | 100 |
+| tick 2202, first held aim, a snap's first frame, together | 100, 101 with the quad | 5 | 1 | 94, 95 | 100 |
+| tick 2020, first held aim, a parts' frame, together | 100, 101 with the quad | 4 | 1 | 95, 96 | 100 |
+| tick 2216, second held aim, together, by sum | 103, 104 with the quad | 4 | 1 | 98, 99 | 100 |
+| the night of mail 266, together, by sum | 102, 103 with the quad | 4 | 0 | 98, 99 | 100 |
+| the row's held night, tick 1458, together | 101 with the quad | 0 | 4 (three darts, the paper, the held camera: 5 become 1) | 97 | 100 |
+| the row's held night, tick 1522, together | 101 with the quad | 0 | 3 (three darts and the held camera: 4 become 1) | 98 | 100 |
+
+By this sum the form reaches the share on the row's night (the 29 frames at 10 or 9) and on the heavy night
+(8 or under), and every frame read over 100 comes under it.
+
+**What the sum does not say, by name:**
+
+- The lens's parts are laid by the room, and the room grows by what the eye's side saves. The drawer would lay
+  more of the lens's list on each frame, so the "together" numbers a build would read are not these sums: by
+  the drawer's own rule they stay at or under the bar unless one share of the list is larger than the room.
+  The frames a snap takes (bar 4) could fall. UNKNOWN until built.
+- The share with the camera held on the row's night: 16 by the page's measure (a made-up pose). The form
+  gives 16 less 4 = 12 by sum, still over 10; with (d) too, 11.
+- A night not read: six prints, a flare, an order of three in flight and a snap at once. Today's sum 19; the
+  form's sum 11 (card 1, fields 1, still shape 1, shadow shape 1, flare 2, paper 1, darts 3, moving shadows
+  1): 1 over. Every thing awake at once is a draw of its own in the eye's pass; the form does not bound that.
+- Whether the one shape of moving shadows is the same shadow to the pixel; what making it anew each frame
+  costs (the shape at rest is made anew only when its set changes; its `set` makes a new list each time):
+  UNKNOWN. No ms is stated from this machine.
+- The held camera's own shadow draw on the row's held night is a sum (section 13), not read by hook.
+
+**What (A) would have to hold, corrected:** one shape of six squares, each with its print's place, its number
+for how far developed and its own cell of one sheet (or layer of one stack) of 512 px pictures; a square with
+no whole picture drawn as nothing; the lens's draw into its cell; the program made on the first snap's frame.
+The rows that name a field by number (2 test files and 3 lines of the shop's file) and the P-rows' counts of
+targets, materials and textures would be worded anew by the lead's word.
+
+NOT MET or UNKNOWN from this section, by name: the shop's share on the first drawing (red row, 13; no mend);
+everything under "what the sum does not say"; no player's night; no headset number.
