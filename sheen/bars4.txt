@@ -1,0 +1,68 @@
+DONNIE'S ROUGH BODY'S SHEEN: THE FOURTH KIND: the bars as words, written Wed Dec  9 21:20:46 MST 2026 (Mountain Time), BEFORE its build
+and before any draw of it. Words only: no file of the game is changed by this commit; nothing of the sheen is committed to the
+men's line (B5610 (4)); agent/rough-bodies stays at ef31785a (B3137 (1)). ONE build; no bar here is moved after the draw; a bar
+not met is written NOT MET by name; nothing is tuned toward a bar (B843 (2)).
+
+THE RULINGS
+B5610 (3), written 8:48 PM MT: "YES to one build of that kind on scratch, a fourth kind, with its bars written first ... the three
+files of your (d) with today's counts (tests/scene.donnie.body-wholestep, men.collarband, men.collargap) ... Beside it one cut
+with no bar: the approved copy's zipper and collar at the left, then today's, kind 3 and the fourth kind at one size".
+B5626, clock read 9:15 PM MT, after my 8:54 PM mail: "The fourth kind is kind 3 with ONE change: the rib at 0.20. Hands and jeans
+stay at 0 ...; the two satins stay as kind 3 has them. Not your default: the recipe's other numbers (tee 0.18, denim 0.20, thread
+0.10, sneaker 0.08, skin 0.20) are not laid into the map now. ... Bars in a words-only commit before the draw: near-white px on
+hands and wrists no more than kind 3's; the lap none; the satin black no further from today's than kind 3; the rib's near-white
+said as a forecast with its bar proposed by you; draw time inside the first run's bars. Then one sheet with a null row and a
+changed-sides row."
+
+WHAT THE TWO SOURCES GIVE (MEASURED by reading, 8:50 PM MT; they do not say the same; on my list by name, B5626)
+(i) pipeline/blender/donnie/body.json lines 220 to 230 (the recipe), "sheen" a paint: satin black 0.28, satin cream 0.52,
+    rib black 0.20, tee 0.18, denim 0.20, denim thread 0.10, sneaker 0.08, chain 0.0, zipper 0.0, skin 0.20, stand-in head 0.20.
+(ii) public/assets/men/donnie-body.film.glb (2,760,148 B, 11 materials): sheen colour 1, 1, 1 on nine of them, with sheen
+    roughness 0.28 (satin black), 0.32 (satin cream), 0.5 (the seven others); the chain and the zipper carry no sheen.
+THE ZIPPER: none by both. The chain: none by both. Both stay at 0 in the fourth kind, as in kind 3.
+UNKNOWN, by name: which of the two the film's draw obeys. One read by files of that, no draw, is on my list.
+
+THE FOURTH KIND (a copy of public/assets/men/donnie-body.rough.glb, blob 1d932e15, 1,644,264 B, under /tmp; drawn in a scratch whose
+own file is put back and read back by blob)
+Kind 3 with ONE change. As kind 3: donnie_painted keeps sheen colour 1, 1, 1 and sheen roughness 0.28, ONE material kept, and
+takes a sheen colour map on a SECOND UV set written for it (TEXCOORD_1; the draw's own UV set is not written); the two satins
+(0.006, 0.006, 0.008, 1,726 points; 0.835, 0.705, 0.495, 179 points) on the map's white px; every other paint on a px at 0.
+The one change: the rib's points (vertex colour 0.008, 0.008, 0.010; 368 of the draw's 5,187 points) lie on a px at level 0.20.
+glTF reads a sheen colour map as sRGB, so 0.20 is written as round(255 * (1.055 * 0.20^(1/2.4) - 0.055)) = 124 of 255.
+The map: 4 px by 1 px (0, 124, 255, one px spare at 0), nearest, clamped; each point's second UV at its px's centre.
+MEASURED 9:12 PM MT: 0 of the draw's 8,362 triangles hold points of more than one paint, so no level is mixed across a triangle.
+
+THE BARS, at the shop's take (gag.use.flare.strike, seed 1987, 1360x765, rough), ticks 950 and 1,500 (frames 475 and 750), the
+fourth kind against today's still of the same tick drawn in the same run. The classes of px are those of the second id still
+(unlit, each paint a code colour; stills/generated_men_builder cd9c3f10 stills/men/b5581.sheen.id3reads.txt); "inside" = a px
+whose 8 neighbours are of its own class; "near-white" = least channel 190 or more. The numbers of today's and kind 3 below are
+the MEASURED ones of 8:38 PM MT.
+F1. Hands and wrists (the hands' skin paint, 11,000 / 9,091 px at ticks 950 / 1,500): near-white px no more than kind 3's 12 / 9
+    on the class and 0 / 0 inside. (today's 258 / 197, inside 174 / 124.) Printed beside it, no bar and said UNSOUND for the
+    hands at tick 1,500 (B5610 (5)): the first bars' two hand boxes.
+F2. The lap (the jeans' paint, 13,168 / 13,170 px): near-white px 0 / 0 on the class. (today's 296 / 292; kind 3 0 / 0.)
+F3. Satin black (39,924 / 40,069 px): px more than 8 levels off today's on any channel: no more than kind 3's 26 / 33 on the
+    class and 0 / 7 inside. Printed beside it: the largest difference inside (kind 3: 92 at tick 1,500).
+F4. The rib (15,054 / 14,308 px; 13,293 / 12,532 inside). FORECAST, STATED before any draw and not a measure: today's near-white
+    on it is 297 / 260 (127 / 92 inside), kind 3's 1 / 2, kind 1's 211 / 174; at a fifth of today's sheen colour I forecast no
+    near-white inside the rib and a few px at its edge against the tee and the light panels. THE BAR I PROPOSE (the lead rules
+    it; it is written here before the draw and not moved after): near-white inside the rib 0 / 0, and on the class no more than
+    30 / 26 (a tenth of today's, rounded up). UNKNOWN before the draw, by name: how many of the rib's px stay more than 8 levels
+    off today's (kind 3: 6,816 / 5,946); printed, no bar.
+F5. Draw time, by the first run's bar S3 (sheen/bars.txt): tools/still.mjs's drawSeconds, alone (no other heavy process), today's
+    and the fourth kind turn about, five reads each a tick: each read of the fourth kind is no more than today's largest read of
+    the same run plus the difference of today's largest and least of that run. All twenty numbers are printed and the count over
+    (kind 3 at 8:20 to 8:29 PM MT: 0 of 5 over at each tick). Cost in bytes, S3: the file grows by no more than 65,536 B over
+    today's 1,644,264 B (kind 3: 42,140 B).
+F6. tests/scene.donnie.body-wholestep, tests/men.collarband, tests/men.collargap on the fourth kind's file, alone, with today's
+    counts: 6 passed + 3 expected fail; 5 of 5; 2 of 2. No timeout is lengthened. The triangles' count and the still's record's
+    draw calls as today's (S4).
+PRINTED, NOT BARRED: the zipper (1,409 / 1,245 px; kind 3: 690 / 587 off today's, near-white 3 / 3), the second skin paint, the
+satin cream of the body draw and the rest: px over 8 off today's and near-white beside kind 3's; the fourth kind against kind 3
+by class (forecast: 0 px off outside the rib and its edge); each class's mean colour.
+
+BESIDE IT, NO BAR (B5610 (3)): one cut, the approved copy's zipper and collar at the left (a copy under /tmp of the approved
+picture; no file inside references/approved/ is written, moved, re-saved or handed to a tool), then today's, kind 3 and the
+fourth kind at one size. THEN one sheet for the clerk (B5610 (4), B5626): today's, kind 3 and the fourth kind by lot, one null
+row, the approved copy at the left, and a row shown again with its sides changed beside it (B5193, B5590 (5)); no question asks
+in which cell a thing reads the worse or is liked (B5399 (1)); its key to the lead alone, never pushed.
