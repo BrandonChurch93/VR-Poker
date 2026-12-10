@@ -989,6 +989,30 @@ the peak, from x +37.4 to +46.9: 3383 -80.58, 3215 -80.52, 3068
   reading that pass on the standing pair.
 - L6: the sheet is laid and not sent; it waits on L4.
 
+### n1 as read by 5:26 PM MT (MEASURED but where said)
+
+- L4 after chain 8 (b7550f8e1): 362 rows, 261 red (166 with a
+  reading, 95 unread). Red with a reading that pass on the
+  standing pair: 20. 19 by record ("expected N to be +0", N 38 to
+  47: the copy's files that differ from the commit). 1 has no
+  reading of the fitted film 44514368: corner_slit_by_points
+  stops on every film head fitted over fs1 (b9263f8a3; the fit is
+  the second mouth's, on his list).
+- NOT READ, a miss of mine: chain 3a on film alone left its two
+  composes at exit 1 (both tiers must be read), so 23 rows of the
+  mouth on the page are unread on n1. The read is queued
+  (trial_n1_the_rough_for_the_two_composes.sh), then the eyes'
+  chains 5, 6, 7 on film.
+- L6: the sheet went out at 5:07 PM MT as m474 by the lead's word
+  of 5:00 PM, before L4 was read to its end (the clerk's word:
+  readers z2 and x1, drawn by lot; none fresh was free). Five
+  rows, two null. By B5193 it lacks a row drawn again px for px
+  with its sides changed; the lead lets it stand and weighs rows
+  3 to 5 by that (STATED by the lead, 5:19 PM). From my next
+  sheet on, one row is such a pair.
+- Nothing of n1 lands or is named before both answers, the lead's
+  tally and the lead's word.
+
 ## The saw-teeth of row 4: the second mouth's forecast (3:49 PM MT)
 
 STATED by the second mouth (his mail 189, forecast.py, by sum,
