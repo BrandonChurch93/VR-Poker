@@ -163,3 +163,10 @@ the let-go). No render, no paid call.
 - UNKNOWN: a tracked hand (no row is driven by tracked joints, B5363); a controller's own source on a headset (the
   row (T3) gives the system fingers only, as that source does). Headset: UNKNOWN.
 - Not named and not laid: it stays on this scratch until the pot's piece trial is ruled.
+
+## Whose hold the rule reads (the lead's B5649 (2)), 21:45 MT
+
+The rule stays for any source that names, as built; it is not narrowed to scripted hands. A mouse that keeps its
+button down after the table ends a hold does not take the thing again until the button has been let up once (the
+source names null) or it names another thing. A controller and a tracked hand name nothing today, so the rule does
+not read them. What a tracked hand does stays UNKNOWN (B5363).
