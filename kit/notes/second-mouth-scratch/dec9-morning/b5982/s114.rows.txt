@@ -1,0 +1,30 @@
+s114.rows.txt, second mouth's builder, written 4:13:56 PM MT Dec 10 (TZ=America/Boise date), BEFORE the sheet is drawn. By the lead's B5982 (3), (4).
+No lot and no key is in this file. The rows' order and every row's sides are drawn by lot (os.urandom) at the draw; the key goes to the lead alone by mail.
+
+WHAT STANDS AGAINST WHAT
+- Film rows: trial wt1's film file f616c3b4 (commit 56ac3ceb, scratch) against the base's film file 1b847a62 (bcbbbe7c).
+- Rough rows: 695d329a is NOT the rough part. It is the base's own rough file; wt1 rides on it unchanged.
+  The rough part of B5976 (3) is the closed rough trial wr1's file 235c0bdc (commit 143982d4, scratch).
+  So the rough rows are 235c0bdc against 695d329a, the file it would take the place of.
+- All stills: the page of bcbbbe7c, 0 files changed, the head file laid under it, capture mode, 1600 by 900 px, 0 page errors.
+  Film stills lie in /tmp/l16/str, rough stills in /tmp/l11/str. None goes into a commit. No new still is drawn.
+
+THE ROWS (ten; two cells by lot each, A left, B right; every cell 320 by 218 px at full size)
+ 1 film, laugh's peak, close 26.3 deg from the seat. For: what row 7's lighter teeth do where the teeth show most.
+ 2 film, laugh's peak, from the seat at 70 deg. For: whether that is seen at the game's own distance.
+ 3 film, one spoken frame (A6.79 frame 171), close. For: the same at a small opening.
+ 4 film, the laugh's hold, close. For: the teeth behind near-shut lips; also so the row twice is not the only hold row.
+ 5 rough, laugh's peak, close. For: whether the walls drawn in 4.0 mm at ring 1 are seen in the open mouth.
+ 6 rough, laugh's peak, from the seat at 70 deg. For: the same at the game's own distance.
+ 7 rough, one spoken frame, close. For: the same at a small opening.
+ 8 rough, the laugh's hold, close. For: the corners, where the hold pit of 18 px stands on the base.
+ 9 one row the same head twice: the hold close, one tier, the base's file in two draws apart. Which tier by lot. For: the reader's own noise.
+10 one of rows 1 to 8 shown again with its sides changed. Which by lot. For: whether a reader's answer follows the file or the side.
+
+THE COPY AT THE LEFT
+- B5982 (3) asks a copy of the approved laughing mouth at the left. It is cut from /tmp/don/f3copy.png (sha256 0fdc9fa0, the MANIFEST's line for F3), box 1640,440,1960,658, 320 by 218 px, the same cut in every row.
+- A sheet that holds a copy of an approved picture is never pushed (B5156 (3), B5736, B5745, B5751). Every sheet is one commit (B4727).
+- Both kept this way: ONE lot, ONE drawing. The form with the copy lies under /tmp alone and goes by its path. The same drawing with the copy's column cut away (646 px wide) is the one commit on sheets/mouth_builder_second.
+- No reader is asked which cell stands nearer the copy (B4780).
+
+THIN HOLDS OF wt1, to stand beside the reading: row 7 by 0.4 Lum (1.034 over the bar's 0.986, 0.048 of 0.05); row 12's right end by 0.008 (0.645 over the limit 0.637); tone floor 0.969 over 0.96.
