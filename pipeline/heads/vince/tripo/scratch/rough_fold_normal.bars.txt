@@ -1,0 +1,105 @@
+rough_fold_normal.bars.txt  --  THE BARS OF ONE MORE MAKE of the rough fold swap: "rough fold normal". A commit of words only:
+no tool of this make and no make exists when this file is committed. Written Dec 9, 2026; this line by the clock read at 9:25:51 PM MT; by
+/root/vince_head_second on the lead's B5620 (3) (his clock 9:15 PM MT), his words: "Then a words-only bars commit for one more
+make: the fold kept (44.9 degrees or less where 167.0 stood) and, at the three close views, no px of the lower lip paler than
+the placed pair's by more than a number you propose and name as a proposal. One draw after that commit is mailed, then a sheet."
+No bar here is reworded after a number is read against it. Nothing is placed and nothing is named by this file.
+
+WHERE IT STANDS (B5620 (1), (2))
+  The first make (the swap alone; agent/head-vince-rough-fold-swap, rough blob 08b19ebd) is NOT placed and not named; it stays
+  on scratch, not closed. Its seven bars were MET and the gate held no new red row; on the blind sheet m492 both readers found,
+  at the close view, a mark on the lower lip in the make that the placed pair does not have (the second reader: a paler
+  three-cornered wedge with a hard slanting side), in 3 of 3 close rows; from the seat both said the same to the eye.
+
+WHAT IS MEASURED ALREADY (read by files and by the stills in hand, before this file; prints at scratch/vince_head_second-tools
+68f8f1e5, scratch/vince_head_second/wedge_read/{wedge_read.print.txt, fan_read.print.txt}; no draw was made for them)
+  The wedge lies under the two swapped triangles, 4022 [1776, 1767, 1870] and 4023 [1776, 1870, 1689]. No normal was made anew:
+  the first make differs from the placed rough in 9 bytes, all in the triangles' list.
+  Stored normals: 1776 (0.062, 0.781, 0.621) points up; 1689 (0.005, 0.186, 0.983), 1767 (-0.121, 0.039, 0.992) and 1870
+  (0.018, -0.068, 0.998) face forward; 1776 stands 40.9, 50.3 and 55.4 degrees off them. 1776 lies 0.47 mm off the side
+  1689 - 1767 at rest, 0.534 of the way along it. In the placed rough 1776 is a corner of the sliver 4022 alone (12 px at the
+  close view at rest); in the first make it is a corner of both triangles (62 + 62 px) and its upward normal is spread over them.
+  Lum (Rec. 709, of 255), first make less placed, inside the two triangles: means +6.6 and +7.2 at rest, +5.5 and +7.0 at the
+  laugh, +2.7 and +5.8 at the spoken still; px of the whole still paler by over 3: 94, 288, 111.
+  The fold's own px: at the laugh the placed sliver lies over the placed 4023 on 33 px (31 at the spoken still, 0 at rest);
+  there the first make is paler by up to +44.4 and +43.7, the fold's dark being gone.
+  1776 is shared with three small triangles above it on the lip's roll: 1565 [1770, 1776, 1777], 1570 [1689, 1777, 1776] and
+  4025 [1770, 1767, 1776] (2.39, 3.02 and 2.15 mm2 at rest); their own normals stand 20.8, 22.3 and 18.8 degrees off 1776's
+  stored normal. 1770 (0.019, 0.953, 0.301) and 1777 (-0.122, 0.795, 0.594) point up as 1776 does.
+  The normal the placed 4023 itself gives at 1776's place (1689's and 1767's stored normals, each of length 1, mixed at 1776's
+  share along that side at rest, 0.5337, and made of length 1): (-0.063, 0.108, 0.992), 45.8 degrees from 1776's stored one. The
+  two swapped triangles' own normals stand 9.6 and 11.6 degrees off it at rest, 6.6 and 11.6 at the laugh; the three small
+  triangles above stand 66.5, 67.9 and 29.1 off it at rest.
+  The head's material carries a normal picture, so TANGENT is read by the page; 1776's tangent is (-0.951, 0.235,
+  -0.200, 1); its dot with the normal named above is -0.114.
+
+SAID BEFORE ANY BAR, AND NOT HIDDEN
+  With 7,439 points kept, 1776 has ONE normal for the roll above it and the lip's front below it, and they want normals 45.8
+  degrees apart. The placed rough shows that step inside the sliver; the first make shows it as the paler wedge below. This make
+  takes it out of the two triangles below and so lays it on the three small triangles above (by the areas and the angles above
+  they are about a quarter of the two below as the close camera sees them: a SUM of mine, not a count of px). W6 is written for
+  that and may be NOT MET.
+  The form that would lay it nowhere is a SECOND POINT at 1776's place for the two swapped triangles alone. It is NOT this make:
+  tests/faces.head.vince.test.ts's row "every shape but the ones the mend names moves every point, showing and hidden, as the
+  pair before moved it (lead's B1855 (4)(a))" reads pipeline/heads/vince/tripo/shape_pins.json, which holds for rough
+  "points": 7439 and a sha256 of every shape's moves over the points in their order; one more point turns that row on rough,
+  and the pin and shape_pins.points.json (which the mouth's fit reads) would have to be written anew. That is the lead's to open.
+
+THE CHANGE PROPOSED (one make, and nothing else)
+  In the rough head file alone:
+  (1) the first make's swap as it stands: triangles 4022 and 4023 become [1776, 1767, 1870] and [1776, 1870, 1689];
+  (2) point 1776's stored NORMAL (accessor 12, row 1776, 12 bytes) becomes the normal named above: 1689's and 1767's stored
+      normals mixed at 1776's share along the side 1689 - 1767 at rest and made of length 1, written as three 4-byte floats.
+  Nothing else: no point added, no place, no shape row, no tangent, no colour, no part, no picture place, no node, no extras.
+  Film's file is not touched: film stays 9,989,532 B against 10,000,000 B, spare 10,468 B; no byte is added.
+  There is no second form.
+
+BARS (each MET or NOT MET; "today" is the placed pair: film blob ce2108cb, rough blob b8de1b3f)
+  W1  THE FOLD KEPT (the lead's): by the test's own code at the laugh's still, rough, the band within 10 mm under the lower
+      lip's line holds 0 sides over 90 degrees, and its greatest is 44.9 degrees or less where 167.0 stood. The row stands as
+      it.fails; when its number is met the gate prints that row red as a failure expected and not had: that red is this bar
+      MET, said by name.
+  W2  THE FILE: the make's file has the placed rough's count of bytes (3,539,896) and differs from it in no byte outside the
+      12 bytes of triangles 4022 and 4023 in the triangles' list and the 12 bytes of row 1776 of NORMAL; it differs from the
+      first make's file (blob 08b19ebd) in no byte outside those 12 bytes of NORMAL. Film: byte for byte the placed file.
+  W3  THE NORMAL WRITTEN: row 1776 of NORMAL has length 1 within 0.000001, stands within 0.01 degrees of the normal named
+      above, and stands 45.8 degrees (within 0.1) from the one it replaces; its dot with 1776's tangent is printed, no bar.
+  W4  ROW B IS NOT PAID FOR IT, rough (lower_edge_normals.py): stored normals over 20 degrees off the laugh's own surface at
+      no more than today's 2 points, and the greatest no greater than today's 55.6.
+  W5  NO PALER MARK AT THE CLOSE VIEW (the lead's bar; the number is MY PROPOSAL): on the close 13.3 degree camera's three
+      stills (rest, the laugh C6.21, C6.07 tick 14), rough, 1280 x 720, against the placed rough's stills in hand, no px of the
+      whole still has Lum (Rec. 709, of 255) greater than the placed's by more than 3.0, the fold's own px set apart.
+      3.0 is a PROPOSAL with no measured basis for what an eye tells beyond this: the wedge two readers told had means of
+      +2.7 to +7.2 inside its triangles. The fold's own px are the px whose middle lies in BOTH placed triangles 4022 and 4023
+      on that still (by the px of the four points the page printed in page run 3 of the first make: 0 px at rest, 33 at the
+      laugh, 31 at the spoken still) and the ring of 1 px round them; they are counted in a row of their own with their
+      greatest, with no bar, the fold's dark going being the make's purpose. Set apart by me; the lead may put them inside.
+  W6  NO DARKER MARK AT THE CLOSE VIEW (mine, the same number, a PROPOSAL as W5's): on the same three stills no px has Lum
+      less than the placed's by more than 3.0, the same px set apart.
+  W7  THE LOOK FROM THE SEAT (B5066), rough, seat1 at 1280 x 720, the same three moments: no px differs from the placed's still
+      by more than 8 levels outside the box of the four points' px grown by 2 px on every side (the first make's F7, its boxes
+      as printed there). The count and the greatest inside the box are printed with no bar.
+  W8  THE TESTS: npx tsc --noEmit exit 0; tests/faces.head.vince whole: no row green today turns red; the red rows are
+      today's by name and row A on rough beside them as W1 says. The gate (gate5.sh, alone): today's red rows by name and none
+      new but that one. The joiner's three, each alone with its time (B446).
+  W9  THE BLIND SHEET, through /root/sheet_clerk: one PNG at drawn size, the cells placed by lot, one row the same cell twice,
+      nothing on it naming a cell; the key to the lead alone. The readers' answers go to the lead as they come.
+  W10 WHAT IS NOT CLAIMED: the four shapes that fold the band alone at 1 (mouthClose, viseme_PP, viseme_FF,
+      vince_toothpickBite), row B on both tiers, and every other item NOT MET by name today stay as they are.
+  W11 NOTHING IS PLACED OR NAMED before the gate, the sheet, the mails to /root/faces_owner_nine and
+      /root/mouth_inside_builder, and the lead's word.
+
+THE DRAW, named before it is made (B5424 (2))
+  ONE page run of the sheet's drawer (drawS.sh, rough tier, the made pair), nothing beside it, scratch emptied first and the
+  free memory and disk said: its six stills (close 13.3 degrees and seat1; rest, the laugh C6.21, C6.07 tick 14). Its purpose:
+  W5, W6 and W7, and the cells of W9's sheet. The placed rough's six stills are those in hand (sha256 in the first make's
+  rough_fold_swap.px.print.txt; the page repeated them byte for byte at 8:18 PM MT).
+
+UNKNOWN TODAY
+  How many px the three small triangles above 1776 hold on each still (the page printed the px of four points only).
+  Whether a reader tells a mark of 3.0 Lum or less. Whether the edge px beside the fold all lie in the ring W5 sets apart.
+
+THE ORDER
+  this file (a commit of words, mailed) -> the tool (a commit) -> its print: the make in /tmp and W2, W3, W1, W4 by the files
+  (a commit) -> the ONE draw (W5, W6, W7), its print a commit -> the gate (W8) -> the sheet (W9) -> the mails of rule (i) ->
+  the lead's ruling. Nothing is placed before that.
