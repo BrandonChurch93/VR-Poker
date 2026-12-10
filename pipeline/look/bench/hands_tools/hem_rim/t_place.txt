@@ -1,0 +1,26 @@
+H3 third cuff (cards) | W 319 | rim 1.354 at 6.8 px in = 0.021 of W | shade 0.403 at 1.7 px out = 0.005 of W
+H3 second cuff (ring) | W 316 | rim 1.403 at 5.2 px in = 0.016 of W | shade 0.414 at 1.8 px out = 0.006 of W
+H4 third cuff (lighter) | W 313 | rim 1.307 at 4.6 px in = 0.015 of W | shade 0.574 at 2.4 px out = 0.008 of W
+H5 right cuff | W 290 | rim 1.279 at 9.5 px in = 0.033 of W | shade 0.360 at 1.5 px out = 0.005 of W
+H3 first cuff | W 316 | rim 1.340 at 4.7 px in = 0.015 of W | shade 0.379 at 2.3 px out = 0.007 of W
+H3 fourth cuff | W 316 | rim 1.365 at 6.2 px in = 0.020 of W | shade 0.399 at 2.3 px out = 0.007 of W
+H3 fifth cuff | W 316 | rim 1.328 at 5.7 px in = 0.018 of W | shade 0.405 at 2.3 px out = 0.007 of W
+H4 second cuff | W 316 | rim 1.393 at 5.7 px in = 0.018 of W | shade 0.526 at 1.8 px out = 0.006 of W
+H4 fourth cuff | W 316 | rim 1.390 at 3.7 px in = 0.012 of W | shade 0.508 at 2.8 px out = 0.009 of W
+H4 fifth cuff | W 316 | rim 1.365 at 2.7 px in = 0.009 of W | shade 0.592 at 2.3 px out = 0.007 of W
+H5 left cuff | W 290 | rim 1.267 at 8.5 px in = 0.029 of W | shade 0.257 at 3.0 px out = 0.010 of W
+ours rough 400 left, as_it_stands | W 225 | rim 1.211 at 10.0 px in = 0.044 of W | shade 0.308 at 2.0 px out = 0.009 of W
+ours rough 400 right, as_it_stands | W 225 | rim 1.232 at 9.0 px in = 0.040 of W | shade 0.296 at 2.0 px out = 0.009 of W
+ours rough 1500 right, as_it_stands | W 225 | rim 1.250 at 9.0 px in = 0.040 of W | shade 0.312 at 2.0 px out = 0.009 of W
+ours film 400 left, as_it_stands | W 225 | rim 1.137 at 9.0 px in = 0.040 of W | shade 0.354 at 2.5 px out = 0.011 of W
+ours film 400 right, as_it_stands | W 225 | rim 1.154 at 9.0 px in = 0.040 of W | shade 0.325 at 2.0 px out = 0.009 of W
+ours rough 400 left, u_06_28_18_18 | W 225 | rim 1.338 at 5.0 px in = 0.022 of W | shade 0.330 at 2.5 px out = 0.011 of W
+ours rough 400 right, u_06_28_18_18 | W 225 | rim 1.394 at 4.5 px in = 0.020 of W | shade 0.317 at 2.0 px out = 0.009 of W
+ours rough 1500 right, u_06_28_18_18 | W 225 | rim 1.393 at 4.5 px in = 0.020 of W | shade 0.325 at 2.0 px out = 0.009 of W
+ours film 400 left, u_06_28_18_18 | W 225 | rim 1.289 at 5.0 px in = 0.022 of W | shade 0.370 at 2.5 px out = 0.011 of W
+ours film 400 right, u_06_28_18_18 | W 225 | rim 1.356 at 5.0 px in = 0.022 of W | shade 0.347 at 2.0 px out = 0.009 of W
+ours rough 400 left, u_08_30_18_18 | W 225 | rim 1.381 at 5.5 px in = 0.024 of W | shade 0.327 at 2.5 px out = 0.011 of W
+ours rough 400 right, u_08_30_18_18 | W 225 | rim 1.425 at 5.0 px in = 0.022 of W | shade 0.321 at 2.0 px out = 0.009 of W
+ours rough 1500 right, u_08_30_18_18 | W 225 | rim 1.433 at 5.0 px in = 0.022 of W | shade 0.322 at 2.0 px out = 0.009 of W
+ours film 400 left, u_08_30_18_18 | W 225 | rim 1.320 at 5.5 px in = 0.024 of W | shade 0.383 at 2.0 px out = 0.009 of W
+ours film 400 right, u_08_30_18_18 | W 225 | rim 1.380 at 5.0 px in = 0.022 of W | shade 0.343 at 2.0 px out = 0.009 of W

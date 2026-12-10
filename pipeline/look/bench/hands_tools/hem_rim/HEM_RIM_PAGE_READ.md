@@ -259,3 +259,19 @@ outline by hand). The four numbers are F1, F3, F2, F4 as the tool prints them, t
   51.9 to 63.8) and F2 (0.10 to 0.31 against 0.54 to 0.68) read far outside by either outline.
 - The read swings with the outline (the right band 3.8 against 7.8 on rough): F3, F4 and the band's own size at
   this frame are not held to a place. My outlines by hand are rough; the left one's W reads 173 against 228.
+
+## Added 11:11 MT: where the rim lies in from the hem's edge (place.py, t_place.txt; nothing above is taken away)
+
+MEASURED by the bars' own tool (hem_bars.py), one line a cuff; W by hand on ours (225) and on H5 (290).
+
+| cuffs | the rim's peak lies in from the edge | the shade's dip lies out from the edge |
+|---|---|---|
+| the copies' eleven (H3, H4, H5) | 2.7 to 9.5 px = 0.009 to 0.033 of W; nine of eleven 0.009 to 0.021; H5's two 0.029 and 0.033 | 1.5 to 3.0 px = 0.005 to 0.010 of W |
+| ours as it stands, frames 400 and 1500, both tiers (5 reads) | 9.0 to 10.0 px = 0.040 to 0.044 of W | 2.0 to 2.5 px = 0.009 to 0.011 of W |
+| ours with a lip (0.06 or 0.08 first step), the same 5 places | 4.5 to 5.5 px = 0.020 to 0.024 of W | 2.0 to 2.5 px = 0.009 to 0.011 of W |
+
+- Red: as it stands our rim's peak lies further in than any of the eleven copies' (0.040 to 0.044 of W against
+  0.033 at most). No bar is written on the peak's place; this is a read beside the bars.
+- With a lip the peak reads inside the copies' span at each of the 5 places. The shade's place reads at the copies'
+  far end or 0.001 of W past it (0.011 against 0.010), with or without a lip; half a px at this size.
+- band400.py is pushed here as it was run for the table of two outlines (its second run printed the same lines).
