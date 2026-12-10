@@ -1,0 +1,14 @@
+#!/bin/bash
+# two.sh: B5748 (2) bar 5: the two files that came red on ff16c96a, each alone, on 3216b9ca; then back to the trial branch
+cd /home/user/workspace/vr; D=/tmp/k/b5748
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+git checkout -q --detach 3216b9caff04cf223a4c9e265459910c71291333 || { echo "CHECKOUT FAILED" > $D/two.state; exit 1; }
+echo "START $(git rev-parse HEAD) status $(git status --short | wc -l) $(now)" > $D/two.state
+for f in lip-rim rough-lid-dots-and-crease; do
+  npx vitest run tests/scene.sal.$f.test.ts --project unit --reporter=default --reporter=json --outputFile.json=$D/two.$f.json > $D/two.$f.log 2>&1
+  echo "$f EXIT $? $(now) $(python3 -c "
+import json;d=json.load(open('$D/two.$f.json'));print(d['numTotalTests'],'rows',d['numPassedTests'],'passed',d['numFailedTests'],'failed');[print('   RED:',x['title'][:120],'|',x['failureMessages'][0].split(chr(10))[0][:160]) for t in d['testResults'] for x in t['assertionResults'] if x['status']=='failed']")" >> $D/two.state
+done
+git checkout -q agent/sal2-wrist-trial; echo "BACK $(git rev-parse HEAD) status $(git status --short | wc -l) $(now)" >> $D/two.state
+echo DONE >> $D/two.state
