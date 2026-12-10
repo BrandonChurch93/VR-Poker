@@ -31,12 +31,13 @@ import type { Quat, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import type { ClockNumbers } from "../../core/tick";
 import { config } from "../../core/config";
 import { BOUGHT, hasKind, kindOf, qTurn, qUnit, type Kind } from "./kinds";
-import { SEATS, TABLE, type Flat } from "./layout";
+import { REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
 import { pathAt, startPath } from "./cards";
 import { halfOf, makeThing, radiusOf, wake } from "./things";
 import { START_FILL } from "./setup";
 import { comesOutAt, firstClear, floorLanding, landingQ, type Carry, type Landing, type ServePlace } from "./landing";
 import serveList from "./serve-places.json";
+import { endGoWay, freeGridPlaceNear, goAlong } from "./letgo";
 import { hyp2, hyp3 } from "./hyp";
 
 export const SERVE = {
@@ -195,7 +196,141 @@ const slotWay = (): Vec3 | null => {
   return Number.isFinite(length) && length > 1e-6 ? [x / length, 0, z / length] : null;
 };
 
-const makeMade = (things: ThingsSlice, row: MadeRow, usedUp: boolean): Thing[] => {
+/**
+ * A PRINT OUT OF THE CAMERA IS IN THE ROOM ON H, WHERE THE PAPER STOOD (the lead's B5497 to B5517 and B5655 (1),
+ * Dec 9, 2026; tests/table.printslot and the print's half of tests/table.made; the bars as words in
+ * stills/table_builder_twenty/b5655.print.bars.words.txt).
+ *
+ * T is the tick the shop names the print in world.shop.made; H is T + config.shop.printOutTicks. From T + 1 to
+ * H - 1 the shop draws the paper coming out of the slot, so the table's print is not in the room then. Every
+ * number of this is the shop's, read from config.shop: the slot's middle (cameraSlotM, in the camera thing's
+ * own space) and the ticks (printOutTicks). Nothing of it is kept outside the world: the print is a thing of
+ * world.things from T, `away`, with the tick it comes out on in `data.printOut`, so a world copied between T
+ * and H gives the same print on H.
+ *
+ *   On T      the print is made `away` (data.printOut = H). The row seen a second time makes nothing more.
+ *   On H      it is in the room where the paper stood: the middle of its near short edge on the slot's
+ *             middle, its long side along the camera's own +z, its face along the camera's own flat, by the
+ *             camera's WHOLE turn of that tick (data.printRides). A camera that is away on H: nothing; the
+ *             print comes on the first tick the camera is no longer away, as the camera stands then; never,
+ *             if it does not come back.
+ *   After H   while the camera is in a hand, in the air, on the floor or on a way, the print rides it: on
+ *             every tick it is where the paper stood as the camera stands on that tick. On the first tick the
+ *             camera lies at rest on the table (on the table, in no hand, on no way, and where the paper
+ *             stood is to the last bit where it stood the tick before) the print goes on a way of the table's
+ *             (letgo.ts, goAlong): level out of the slot along the camera's +z until its near edge is
+ *             REST_CLEAR_M clear of the camera's box, then to the free place on the felt nearest that
+ *             (freeGridPlaceNear), where it is laid. Its fastest step is the paper's own: the print's length
+ *             over printOutTicks. With no free place on the felt it is let go where the paper stood, with no
+ *             speed, a plain loose thing.
+ *   A hand    that takes the print, riding or on its way: it is the hand's from that tick; the riding or the
+ *             way ends and the table moves it no more.
+ *   `gone`    naming the print's row: a print not yet out never comes out; one riding or on its way is taken
+ *             away as any made thing.
+ * With no printOutTicks or no slot in the config the print is made on T beside the camera, as before.
+ */
+const printOutTicks = (): number => {
+  const ticks = Math.floor(Number(config.shop?.printOutTicks));
+  return Number.isFinite(ticks) && ticks >= 1 ? ticks : 0;
+};
+const slotAt = (): Vec3 | null => {
+  const at = config.shop?.cameraSlotM;
+  if (!Array.isArray(at)) return null;
+  const slot: Vec3 = [Number(at[0]), Number(at[1]), Number(at[2])];
+  return slot.every(Number.isFinite) ? slot : null;
+};
+/** Where the paper stood as the camera stands: the print's middle, half its length out of the slot's middle along the camera's own +z, in the camera's whole turn. */
+const paperPlace = (camera: Thing, slot: Vec3): { p: Vec3; q: Quat } => {
+  const q = qUnit(camera.q);
+  const at = qTurn(q, [slot[0], slot[1], slot[2] + kindOf("print").size[2] / 2]);
+  return { p: [camera.p[0] + at[0], camera.p[1] + at[1], camera.p[2] + at[2]], q };
+};
+const endPrint = (t: Thing): void => {
+  for (const key of ["printOut", "printRides"]) if (key in t.data) delete t.data[key];
+};
+/** The print begins its way from where the paper stood to a free place on the felt; let go there with no speed when there is none. */
+const sendPrint = (things: ThingsSlice, t: Thing, camera: Thing, slot: Vec3): void => {
+  endPrint(t);
+  if ("path" in t.data) delete t.data.path;
+  const out = qTurn(qUnit(camera.q), [0, 0, 1]);
+  const flat = hyp2(out[0], out[2]);
+  const way: Flat = flat > 1e-6 ? [out[0] / flat, out[2] / flat] : [0, 1];
+  // Out of the slot until its near edge is clear of the camera's box.
+  const clear = Math.max(0, kindOf(camera.kind).size[2] / 2 - slot[2] + REST_CLEAR_M);
+  const mid: Vec3 = [t.p[0] + way[0] * clear, t.p[1], t.p[2] + way[1] * clear];
+  const endQ = landingQ(Math.atan2(way[0], way[1]));
+  const free = freeGridPlaceNear(things.list, t, endQ, [mid[0], mid[2]]);
+  if (!free) {
+    t.v = [0, 0, 0];
+    t.w = [0, 0, 0];
+    wake(t);
+    return;
+  }
+  const end: Vec3 = [free[0], TABLE.feltY + kindOf(t.kind).size[1] / 2, free[1]];
+  goAlong(things, t, clear > 1e-6 ? [mid, end] : [end], endQ, kindOf(t.kind).size[2] / Math.max(1, printOutTicks()));
+};
+/** One tick of the camera's prints that are not yet plain loose things. Before the hands and the ways of this tick. */
+const stepPrints = (things: ThingsSlice, tick: number, gone: readonly string[]): void => {
+  for (const t of things.list) {
+    const d = t?.data;
+    if (!d || t.kind !== "print" || typeof d.made !== "string") continue;
+    const waits = typeof d.printOut === "number";
+    const rides = d.printRides === true;
+    if (!waits && !rides && typeof d.goN !== "number") continue;
+    // Named in `gone`: a print not yet out never comes out, and one riding or on its way is on none when it is taken away.
+    if (gone.includes(d.made)) {
+      endPrint(t);
+      endGoWay(t);
+      if ("path" in d) delete d.path;
+      continue;
+    }
+    // A hand has it: the hand's from this tick.
+    if (t.heldBy !== null) {
+      endPrint(t);
+      endGoWay(t);
+      if ("path" in d) delete d.path;
+      continue;
+    }
+    if (!waits && !rides) continue;
+    const slot = slotAt();
+    const camera = typeof d.from === "string" ? things.list.find((g) => g && g.id === d.from) : undefined;
+    const here = Boolean(slot && camera && camera.where !== "away" && camera.p.every(Number.isFinite) && camera.q.every(Number.isFinite));
+    if (waits) {
+      if (tick < Number(d.printOut) || !here) continue;
+      const at = paperPlace(camera!, slot!);
+      delete d.printOut;
+      d.printRides = true;
+      d.path = true;
+      t.p = at.p;
+      t.q = at.q;
+      t.v = [0, 0, 0];
+      t.w = [0, 0, 0];
+      t.where = "air";
+      t.asleep = false;
+      continue;
+    }
+    // It rides. A camera that is gone: the print is let go where it is, with no speed.
+    if (!here) {
+      endPrint(t);
+      if ("path" in d) delete d.path;
+      t.v = [0, 0, 0];
+      t.w = [0, 0, 0];
+      wake(t);
+      continue;
+    }
+    const at = paperPlace(camera!, slot!);
+    const same = at.p[0] === t.p[0] && at.p[1] === t.p[1] && at.p[2] === t.p[2] && at.q[0] === t.q[0] && at.q[1] === t.q[1] && at.q[2] === t.q[2] && at.q[3] === t.q[3];
+    if (same && camera!.where === "table" && camera!.heldBy === null && !camera!.data?.path) {
+      sendPrint(things, t, camera!, slot!);
+      continue;
+    }
+    t.p = at.p;
+    t.q = at.q;
+    t.where = "air";
+  }
+};
+
+const makeMade = (things: ThingsSlice, row: MadeRow, usedUp: boolean, tick: number): Thing[] => {
   if (!row || typeof row.id !== "string" || row.id === "" || typeof row.kind !== "string" || !hasKind(row.kind) || typeof row.from !== "string") return [];
   const count = Math.min(MADE.countMost, Math.floor(Number(row.count)));
   if (!(count >= 1)) return [];
@@ -203,6 +338,11 @@ const makeMade = (things: ThingsSlice, row: MadeRow, usedUp: boolean): Thing[] =
   if (!from || !hasKind(from.kind) || !from.p.every(Number.isFinite)) return [];
   const ids = madeIds(row.id, count);
   if (things.list.some((t) => t && (ids.includes(t.id) || t.data?.made === row.id))) return [];
+  // A print out of the camera: made away on T, in the room on H where the paper stood (stepPrints).
+  if (!usedUp && count === 1 && from.kind === "camera" && row.kind === "print" && printOutTicks() > 0 && slotAt() && Number.isFinite(tick)) {
+    const t = makeThing(things, row.kind, [from.p[0], from.p[1], from.p[2]], { id: ids[0], q: qUnit(from.q), owner: "You", where: "away", data: { made: row.id, from: row.from, printOut: tick + printOutTicks() } });
+    return [t];
+  }
   const kind = kindOf(row.kind);
   const size = kindOf(from.kind).size;
   // The longest side of what they come out of, in the room.
@@ -463,7 +603,8 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
   const made = Array.isArray(feed.made) ? feed.made : [];
   const gone: readonly string[] = Array.isArray(feed.gone) ? feed.gone : [];
   const usedUp: readonly string[] = Array.isArray(feed.usedUp) ? feed.usedUp : NONE;
-  for (const row of made) makeMade(things, row, Boolean(row) && gone.includes(row.from));
+  stepPrints(things, tick, gone);
+  for (const row of made) makeMade(things, row, Boolean(row) && gone.includes(row.from), tick);
   for (const uid of gone) {
     for (const t of things.list) {
       // `gone` names an order (every thing of it goes) or a row of `made` (every thing it made goes).

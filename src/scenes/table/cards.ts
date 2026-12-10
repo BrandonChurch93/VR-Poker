@@ -359,7 +359,8 @@ export const stepPaths = (things: ThingsSlice, tick: number) => {
       continue;
     }
     // A way of letgo.ts is stepped there (stepGoWays), by its own count; a way off the table in Sal's hand in takeoff.ts (stepTakenOff).
-    if (typeof t.data.goN === "number" || typeof t.data.takeSince === "number") continue;
+    // A print that rides the camera it came out of is put where the paper stood there (bought.ts, stepPrints).
+    if (typeof t.data.goN === "number" || typeof t.data.takeSince === "number" || t.data.printRides === true) continue;
     const at = pathAt(things.list, t, tick);
     if (at.done) {
       layAt(things, t, at.p[0], at.p[2], at.q);

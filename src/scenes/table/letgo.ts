@@ -558,7 +558,7 @@ const turnBetween = (a: Quat, b: Quat): number => (2 * Math.acos(Math.min(1, Mat
  * (the rule of the way home of cards.ts). It keeps a path's own numbers too, so that whoever asks where it
  * will stop (landing.ts) is told the way's end.
  */
-const startGoWay = (things: ThingsSlice, t: Thing, pts: readonly Pt[], endQ: Quat, turnOn = -1): number => {
+const startGoWay = (things: ThingsSlice, t: Thing, pts: readonly Pt[], endQ: Quat, turnOn = -1, stepM: number = HOME_WAY.stepM): number => {
   unstampMove(t);
   const d = t.data;
   for (const key of ["homeN", "homeK", "homeQx", "homeQy", "homeQz", "homeQw", "homeTx", "homeTy", "homeTz", "homeTw"]) if (key in d) delete d[key];
@@ -574,7 +574,7 @@ const startGoWay = (things: ThingsSlice, t: Thing, pts: readonly Pt[], endQ: Qua
   if (leg > 0) lens[leg - 1] = Math.max(lens[leg - 1], (turn / HOME_WAY.turnDegrees) * HOME_WAY.stepM);
   let far = 0;
   for (const l of lens) far += l;
-  const ticks = Math.max(1, Math.ceil((1.5 * far) / HOME_WAY.stepM), leg > 0 ? 1 : Math.ceil((1.5 * turn) / HOME_WAY.turnDegrees));
+  const ticks = Math.max(1, Math.ceil((1.5 * far) / stepM), leg > 0 ? 1 : Math.ceil((1.5 * turn) / HOME_WAY.turnDegrees));
   const end = all[all.length - 1];
   d.goN = Number.isFinite(ticks) ? ticks : 1;
   d.goK = 0;
@@ -611,6 +611,26 @@ const startGoWay = (things: ThingsSlice, t: Thing, pts: readonly Pt[], endQ: Qua
 };
 const dropGoWay = (t: Thing) => {
   for (const key of GO_WAY_KEYS) if (key in t.data) delete t.data[key];
+};
+/**
+ * A thing in no hand goes on a way of this file through `pts` (the points after where it is now, each a place
+ * of its middle in the room) to lie turned `endQ` at the last, its fastest step no more than `stepM` and no
+ * more than HOME_WAY.stepM, in HOME_WAY.leastTicks ticks or more. It is laid at the last point by the things'
+ * own rule (stepGoWays). For a thing the table itself sends on (bought.ts: a print out of the camera's slot).
+ */
+export const goAlong = (things: ThingsSlice, t: Thing, pts: readonly Vec3[], endQ: Quat, stepM: number): void => {
+  const most = Number.isFinite(stepM) && stepM > 0 ? Math.min(stepM, HOME_WAY.stepM) : HOME_WAY.stepM;
+  const n = startGoWay(things, t, pts.map((p): Pt => [p[0], p[1], p[2], 0]), endQ, -1, most);
+  if (n < HOME_WAY.leastTicks) {
+    t.data.goN = HOME_WAY.leastTicks;
+    t.data.pathFly = HOME_WAY.leastTicks;
+  }
+};
+/** Takes a way of this file off a thing where it is, with the path's own mark: it is on no way (a hand has it, or it is sent away). */
+export const endGoWay = (t: Thing): void => {
+  if (typeof t.data?.goN !== "number") return;
+  dropGoWay(t);
+  if ("path" in t.data) delete t.data.path;
 };
 
 /** One tick of every way of this file: the next place and turn, or, at its end, laid at its place. After `stepPaths`. */
