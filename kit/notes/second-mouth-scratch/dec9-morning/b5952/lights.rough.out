@@ -1,0 +1,21 @@
+lights.rough.out, B5952 (2), the second mouth's builder, Dec 10. MEASURED: ENVV=X=1 bash /tmp/don/cap.sh bcbbbe7c... lights.rough.log tests/world.donnie.mouthpage -t "rough: his upper row as lit stands", with the scratch copy b5952/world.donnie.mouthlights.scratch.ts laid over my own test in the run tree alone (never committed there; the tree put back). No build. No line of src/world/lights.ts changed.
+before: disk 3144 memory 7110 12:25:07 PM
+CAP ended after 109 s; wtJ 4afd7ee6e stray 0 12:26:56 PM
+tree bcbbbe7cec31e2bd19432646fd0917d77837c39b donnie film 1b847a62d9b9 rough 695d329a6621 sal film a461f884fc73 rough b59581fc60e6
+[mouthpage] rough row's light on the tree's own head: as lit a mean Lum of 186.9 over 2266 px (bars 140 to 155); no bar: the same px with the paint alone 196.3, the lit over the paint 0.95
+[mouthlights] rough on the tree's own head: the row as lit 186.9 (bars 140 to 155), the paint alone 196.3, over 2266 px; as lit again after the lights were put back 186.9; as light before the screen's curve (0 to 1): lit 0.5388, paint 0.5686
+[mouthlights] rough ONE LIGHT world.light.man-top-sal (SpotLight, strength 6.2, held true): the row's mean Lum 0.8; before the screen's curve 0.0004, 0.001 of the lit row's
+[mouthlights] rough ONE LIGHT world.light.man-fill-sal (SpotLight, strength 1.88, held true): the row's mean Lum 0.8; before the screen's curve 0.0004, 0.001 of the lit row's
+[mouthlights] rough ONE LIGHT world.light.man-top-vince (SpotLight, strength 6.2, held true): the row's mean Lum 0.8; before the screen's curve 0.0004, 0.001 of the lit row's
+[mouthlights] rough ONE LIGHT world.light.man-fill-vince (SpotLight, strength 1.88, held true): the row's mean Lum 0.8; before the screen's curve 0.0004, 0.001 of the lit row's
+[mouthlights] rough ONE LIGHT world.light.man-top-donnie (SpotLight, strength 6.2, held true): the row's mean Lum 166; before the screen's curve 0.4437, 0.823 of the lit row's
+[mouthlights] rough ONE LIGHT world.light.man-fill-donnie (SpotLight, strength 1.88, held true): the row's mean Lum 4.2; before the screen's curve 0.0016, 0.003 of the lit row's
+[mouthlights] rough ONE LIGHT world.light.lamp (SpotLight, strength 4.1074, held true): the row's mean Lum 0.8; before the screen's curve 0.0004, 0.001 of the lit row's
+[mouthlights] rough ONE LIGHT world.light.neon (PointLight, strength 11.94, held true): the row's mean Lum 0.8; before the screen's curve 0.0004, 0.001 of the lit row's
+[mouthlights] rough ONE LIGHT world.light.fill (HemisphereLight, strength 1.5, held true): the row's mean Lum 23.2; before the screen's curve 0.01, 0.019 of the lit row's
+[mouthlights] rough ONE LIGHT world.light.lamp-bounce (HemisphereLight, strength 1.176, held true): the row's mean Lum 99.1; before the screen's curve 0.1403, 0.260 of the lit row's
+[mouthlights] rough ONE LIGHT EVERY LIGHT AT 0 (-, strength 0, held true): the row's mean Lum 0.8; before the screen's curve 0.0004, 0.001 of the lit row's
+[mouthlights] rough the one-light pictures' sum before the screen's curve 0.5984 against the lit row's 0.5388
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: the upper row as lit stands at a mean Lum of 186.9 (its paint alone 196.3): expected { lit: 186.9, notLighter: false, …(1) } to deeply equal { lit: 186.9, notLighter: true, …(1) }
+      Tests  1 failed | 30 skipped (31)
