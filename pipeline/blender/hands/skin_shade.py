@@ -4,7 +4,8 @@ The skin's occlusion picture: how much of the light round it each point of the h
 grey picture through the skin's own UVs and set as the skin's occlusion picture in hand files, in place.
 
   python3 pipeline/blender/hands/skin_shade.py [--posed <rough.json> <film.json>] public/models/hands/*-hand.*.glb
-  (writes; --read only prints)
+  (writes; --read only prints; --skin makes the skin's picture alone again and leaves the button's, its ring's and
+  every UV as the file has them)
 
 Why (rulings B2840 (1) and B2858 (6) D: "a shade picture of the hand's own is allowed for the skin as an occlusion
 picture alone, not in the colour"). MEASURED Dec 7, 2026 with the watch brought up, from the seat: the skin's box
@@ -19,7 +20,8 @@ What it holds, for each point of the skin as the hand lies in the file (the bind
      distance
      (depth pictures of all those meshes from DIRS directions, STEP_M to a pixel);
   2. how far the point lies under the mean of its neighbours, over three widths (the creases, which are finer than
-     the depth pictures).
+     the depth pictures);
+  3. the palm's three pressed lines, drawn texel by texel where build_hands.py sculpts them (PALM_PRESS, below).
 The film tier's skin takes a picture of its own (clay_shade, 1024 by 1024, grey). The rough tier's hand is one
 material on one sheet that both hands share byte for byte (tests/hands.sheets.test.ts), and the two hands' skin lies at
 different places on it (MEASURED: 204,091 of 228,251 of the skin's pixels differ), so the shade cannot ride the shared
@@ -231,6 +233,53 @@ def shade_of(ms, skin):
     return np.clip((1 - np.clip(hidden * HIDDEN, 0, 0.85)) * (1 - crease), FLOOR, 1)
 
 
+# ---- the palm's pressed lines ----
+# MEASURED Dec 10, 2026 on a copy of the approved open hand, in a disc a fourth of the hand's width at the palm's
+# middle: 2 pressed lines a 12th of the hand's width or longer, the longest 0.31 to 0.34 of the width, the darkest
+# hundredth of the disc 0.834 to 0.837 of the skin's light round it. Ours with the fan held up to the eyes: 0 to 1,
+# 0.06 to 0.11, 0.944 to 0.947. build_hands.py sculpts the palm's life, head and heart lines 0.09 to 0.20 mm deep and
+# smooths after; the crease read above takes 0.04 to 0.12 off on the head and heart lines and nothing on the life
+# line. So the three lines are drawn here, texel by texel, at the places build_hands.py sculpts them, as a pressed
+# line deeper than the file's points hold it. Said plainly: this is a drawn line, in the occlusion picture alone
+# (ruling B2858 (6) D: nothing of it in the colour); no point of the file moves.
+PALM_PRESS = 0.24      # the share of its light a place on a line's middle loses
+PALM_HALF_M = 0.0005   # the line's half width (to 1/e of the press), metres
+PALM_TEXELS = 0.75     # ... and never under this many of the picture's texels, so the rough tier's picture holds it
+
+
+def palm_lines(P, N, side, half_w):
+    """How far on one of the palm's three lines each place is, 0 to 1. P and N as the file has them (x across, y up
+    out of the back, z toward the wrist); the lines as build_hands.py writes them (x across with the thumb's side
+    positive, y toward the fingertips)."""
+    t = 1.0 if side == "left" else -1.0
+    hx, y, z, nz = P[..., 0] * t, -P[..., 2], P[..., 1], N
+    palm = (z < -0.004) & (y > 0.010) & (y < 0.084) & (nz < -0.35)
+    prof = lambda d: np.exp(-(d / half_w) ** 2)
+    life_d = (np.sqrt(((hx - 0.032) / 0.032) ** 2 + ((y - 0.028) / 0.035) ** 2) - 1.0) * np.sqrt(0.032 * 0.035)
+    life = prof(life_d) * np.clip((y - 0.012) / 0.008, 0, 1) * np.clip((0.064 - y) / 0.012, 0, 1) * np.clip((hx + 0.008) / 0.012, 0, 1)
+    head = prof(y - (0.052 + 0.14 * hx - 0.0012 * np.cos(hx * 32.0))) * np.clip((hx + 0.034) / 0.010, 0, 1) * np.clip((0.026 - hx) / 0.010, 0, 1)
+    heart = prof(y - (0.063 - 0.11 * hx + 0.0014 * np.sin(hx * 28.0))) * np.clip((hx + 0.036) / 0.010, 0, 1) * np.clip((0.020 - hx) / 0.010, 0, 1)
+    return np.where(palm, np.maximum(life, np.maximum(head, heart)), 0.0)
+
+
+def skin_picture(ms, skin, side, size, pad):
+    """The skin's shade as a picture: the shade at its points drawn through its UVs, then the palm's three lines."""
+    shade = shade_of(ms, skin)
+    img, have, dist = to_picture(skin["UV"], skin["I"], shade, size, pad)
+    at = [to_picture(skin["UV"], skin["I"], skin["P"][:, k], size, pad)[0] for k in range(3)]
+    up = to_picture(skin["UV"], skin["I"], skin["N"][:, 1], size, pad)[0]
+    # a texel's width on the palm, metres: from the faces that lie on it
+    a, b, c = (skin["P"][skin["I"][:, k]] for k in range(3)); ua, ub, uc = (skin["UV"][skin["I"][:, k]] * np.array(size) for k in range(3))
+    area = np.linalg.norm(np.cross(b - a, c - a), axis=1) / 2
+    area_px = np.abs((ub[:, 0] - ua[:, 0]) * (uc[:, 1] - ua[:, 1]) - (uc[:, 0] - ua[:, 0]) * (ub[:, 1] - ua[:, 1])) / 2
+    on = palm_lines((a + b + c) / 3, (skin["N"][skin["I"]][:, :, 1]).mean(1), side, 0.004) > 0.5
+    texel = float(np.sqrt(np.median(area[on] / np.maximum(area_px[on], 1e-12))))
+    half = max(PALM_HALF_M, PALM_TEXELS * texel)
+    line = palm_lines(np.stack(at, -1), up, side, half)
+    print(f"  the palm's lines: a texel {texel * 1000:.2f} mm, half width {half * 1000:.2f} mm, texels over a tenth on a line {int(((line > 0.1) & have).sum())}")
+    return img * (1 - PALM_PRESS * line), img, have, dist, shade
+
+
 def said(path, what, shade, n, total=None):
     q = np.percentile(shade, [1, 10, 50, 90, 99]).round(3).tolist()
     print(f"{path}: {what}: {len(shade)} places, shade at 1, 10, 50, 90, 99 in 100: {q}, picture {n} bytes" + (f", file {total} bytes" if total else ""))
@@ -428,6 +477,15 @@ def grown(pic, have):
     return pic[iy, ix], dist
 
 
+SKIN_ALONE = False  # --skin: the skin's picture alone is made again; the button's, its ring's and every UV stay as the file has them
+
+
+def picture_of(j, b, name):
+    from PIL import Image
+    at = next(i for i, im in enumerate(j["images"]) if im.get("name") == name)
+    return np.asarray(Image.open(io.BytesIO(bytes(view_bytes(j, b, j["images"][at]["bufferView"])))).convert("L"))
+
+
 POSED = None  # --posed <file.json>: the cloth's and the button's points as the page sets them (cuff_posed.mjs)
 
 
@@ -469,10 +527,17 @@ def put_film(path, write_it=True):
     j, b = read(path)
     ms = meshes_of(j, b)
     clay = [m for m in ms if m["mat"] == SKIN][0]
-    shade = shade_of(ms, clay)
-    img, _, _ = to_picture(clay["UV"], clay["I"], shade, (SIZE, SIZE), PAD)
+    img, plain, _, _, shade = skin_picture(ms, clay, clay["name"].split("_")[0], (SIZE, SIZE), PAD)
     data = png((np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8))
     views = [bytes(view_bytes(j, b, i)) for i in range(len(j["bufferViews"]))]
+    if SKIN_ALONE:
+        was = picture_of(j, b, NAME); null = (np.clip(plain, 0, 1) * 255 + 0.5).astype(np.uint8); new = (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)
+        print(f"{path}: the skin's picture alone: the file's picture against the skin without the lines, texels that differ {int((was != null).sum())}; texels the lines change {int((new != null).sum())}")
+        assert (was == null).all(), "the file's skin picture is not this script's: make the whole file again"
+        set_picture(j, views, NAME, data, SKIN)
+        total = write(path, j, views) if write_it else None
+        said(path, "skin", shade, len(data), total)
+        return
     set_picture(j, views, NAME, data, SKIN)
     said(path, "skin", shade, len(data))
     # the button and the ring on the cloth round it
@@ -514,13 +579,26 @@ def put_rough(path, write_it=True):
     used = np.unique(skin_tris)
     back = np.full(len(hand["P"]), -1); back[used] = np.arange(len(used))
     skin = {"name": "skin", "P": hand["P"][used], "N": hand["N"][used], "UV": hand["UV"][used], "I": back[skin_tris]}
-    shade = shade_of(ms, skin)
-    img, have, dist = to_picture(skin["UV"], skin["I"], shade, ROUGH_SIZE, ROUGH_PAD)
+    img, plain, have, dist, shade = skin_picture(ms, skin, side, ROUGH_SIZE, ROUGH_PAD)
     # the other parts' places stay white: nothing is grown into them
     _, others, _ = to_picture(hand["UV"], hand["I"][tri_part != PART_SKIN], np.ones(len(hand["P"])), ROUGH_SIZE, 0)
     pic = np.full((ROUGH_SIZE[1], ROUGH_SIZE[0]), 255, np.uint8)
     mine = (have | (dist <= ROUGH_PAD)) & ~others
     pic[mine] = (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)[mine]
+    if SKIN_ALONE:
+        # the skin's places alone, into the picture the file has: a place is the skin's when the file's picture holds
+        # there what the skin without the lines gives (the button's and its ring's places were drawn over it)
+        name = f"{side}_skin_shade"
+        was = picture_of(j, b, name); null = (np.clip(plain, 0, 1) * 255 + 0.5).astype(np.uint8)
+        own = mine & (was == null); changed = own & (pic != was)
+        print(f"{path}: the skin's picture alone: the skin's places {int(mine.sum())}, of them the file holds the skin without the lines at {int(own.sum())}; places the lines change {int(changed.sum())}; lined places not the skin's in the file {int((mine & ~own & (pic != null)).sum())}")
+        out = was.copy(); out[own] = pic[own]
+        data = png(out)
+        views = [bytes(view_bytes(j, b, i)) for i in range(len(j["bufferViews"]))]
+        set_picture(j, views, name, data, ROUGH)
+        total = write(path, j, views) if write_it else None
+        said(path, "skin", shade, len(data), total)
+        return
     # the button, opened inside its flat square of the sheet, and the ring on the cloth round it
     b_tris = hand["I"][tri_part == PART_BUTTON]; b_used = np.unique(b_tris)
     b_back = np.full(len(hand["P"]), -1); b_back[b_used] = np.arange(len(b_used))
@@ -569,6 +647,7 @@ if __name__ == "__main__":
         at = argv.index("--posed")
         POSED = {"rough": argv[at + 1], "film": argv[at + 2]}
         del argv[at:at + 3]
+    SKIN_ALONE = "--skin" in argv
     paths = [a for a in argv if not a.startswith("--")]
     for p in paths:
         (put_rough if ".rough." in p else put_film)(p, "--read" not in sys.argv)
