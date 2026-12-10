@@ -59,6 +59,17 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
     8:31 PM, Dec 8; the slit's end; the lower lip; the picture-left corner; the far film row at tick 40, t40a closed) stand as
     written there; their numbers are not copied here.
 
+## On the tip bfa3d3fa and not on my own tree (B5910 (3), B5926)
+
+Six items read NOT MET on the tip's page with the standing pair and not on my own page; they are written, worst first, in
+B5910_ROWS_ON_THE_TIP_ONE_DRAW_A_DRAWER.md ("(3) again, with both drawers"): shapes.test 22 rows; the cards look on film; the
+cards look on rough; the rough blink on ss; the rough held look's near eye on ss; head.test 1 row. None has its cause in the
+head's files (B5926 (1) for the cards look).
+The cards look's cause, MEASURED on gl by one commit laid alone on my page (B5926_NAMES_AND_ONE_FILE_AT_A_TIME.md): b247e7113
+(B2737 (1), the eye's catchlight; config/look.json and src/world/lights.ts). With it alone the far eye reads on rough 126;
+10, 1.0, 3.0, 6 and on film 119; 9, 1.0, 3.5, 5 (my page 144; 10, 1.0, 0.5, 0 and 138; 9, 1.0, 0.5, 0; the tip 127; 10, 1.0,
+3.0, 5 and 119; 9, 1.5, 3.5, 4). STATED from the commit's words: the light's. Not mended by me; the lead carries the name.
+
 ## What stands by the lead's word
 
 The ONE scratch build (B5784 (3)) is unspent. No normal is changed. No film byte changes. Nothing is named or laid.
