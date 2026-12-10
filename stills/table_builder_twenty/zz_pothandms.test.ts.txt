@@ -1,0 +1,58 @@
+// A reading tool of table_builder_twenty's, no bar (the lead's B5542 (4), P6): the cost in ms of the table's
+// calls on the tick a hand takes a piece of the pot, on the tick it lets it go, and of the engine's step on
+// the tick the table ends a hold at the pot's push. Seed 2, the world alone; each read ZZ_N times on fresh nights.
+import { performance } from "node:perf_hooks";
+import { it } from "vitest";
+import type { Thing, Vec3 } from "../src/core/world";
+import { startNight } from "../src/capture/worldtake";
+import { potOf } from "../src/scenes/table/money";
+import { carry, hold, release } from "../src/scenes/table/queries";
+
+it("pothandms", { timeout: 900_000 }, () => {
+  const N = Number(process.env.ZZ_N ?? 5);
+  const takes: number[] = [], lets: number[] = [], ends: number[] = [], others: number[] = [];
+  for (let r = 0; r < N; r++) {
+    for (const keep of [false, true]) {
+      const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+      const world = n.engine.world;
+      const things = world.things;
+      let piece: Thing | null = null, at = -1, done = false;
+      const grip = { p: [0, 0.9, 0.25] as Vec3, q: [0, 0, 0, 1] as [number, number, number, number] };
+      for (let i = 0; i < 100000 && !world.game.over && !done; i++) {
+        const t0 = performance.now();
+        n.engine.step(1);
+        const ms = performance.now() - t0;
+        if (!piece) {
+          const pot = potOf(things);
+          if (pot.length < 6 || pot.some((t) => t.where !== "table" || t.data.path === true || !t.asleep)) continue;
+          piece = pot.slice().sort((a, b) => b.p[2] - a.p[2] || (a.id < b.id ? -1 : 1))[0]!;
+          grip.p = [0, piece.p[1] + 0.15, 0.25];
+          const a = performance.now();
+          hold(things, piece.id, "right", grip);
+          takes.push(performance.now() - a);
+          at = world.tick;
+          continue;
+        }
+        if (!keep && world.tick === at + 40) {
+          const a = performance.now();
+          release(things, piece.id, [0, 0, 0]);
+          lets.push(performance.now() - a);
+          done = true;
+          continue;
+        }
+        if (piece.heldBy !== null) {
+          carry(things, piece.id, "right", grip);
+          if (keep) others.push(ms);
+        } else if (keep) {
+          ends.push(ms);
+          done = true;
+        }
+      }
+    }
+  }
+  const say = (name: string, a: number[]) => console.log(`POTHANDMS ${name}: n ${a.length}, mean ${(a.reduce((s, x) => s + x, 0) / Math.max(1, a.length)).toFixed(4)} ms, largest ${Math.max(...a).toFixed(4)} ms`);
+  say("the take (hold)", takes);
+  say("the let go (release)", lets);
+  say("the engine's step on the tick the hold is ended at the pot's push", ends);
+  say("the engine's step on the other ticks it is held", others);
+});

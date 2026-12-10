@@ -1,0 +1,33 @@
+// A reading tool of table_builder_twenty's, no bar (the lead's B5542 (4), P4; zz_worldlog with every happening of
+// the game and every row the table tells): the world alone, a whole night of
+// ZZ_SEED: one line for every thing on every tick its row is not its row of the tick before (id, where, holder,
+// owner, place and turn in mm and thousandths, whether it is on a way), written to ZZ_OUT; two trees' files,
+// read side by side, show the first tick and thing in which the nights part.
+import { writeFileSync } from "node:fs";
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { Thing } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+
+it("worldall", { timeout: 900_000 }, async () => {
+  await readTheList();
+  const seed = Number(process.env.ZZ_SEED ?? 5);
+  const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = n.engine.world;
+  const was = new Map<string, string>();
+  const out: string[] = [];
+  for (let i = 0; i < 400000 && !world.game.over; i++) {
+    n.engine.step(1);
+    for (const h of world.game.happenings as { kind: string }[]) out.push(`${world.tick} HAPPENING ${JSON.stringify(h)}`);
+    for (const h of world.things.happened) out.push(`${world.tick} TOLD ${JSON.stringify(h)}`);
+    for (const t of world.things.list as Thing[]) {
+      if (!t) continue;
+      const row = `${t.where} ${String(t.heldBy)} ${String(t.owner)} ${String(t.data?.spot)} ${String(t.data?.pile)} p ${(t.p[0] * 1000).toFixed(3)} ${(t.p[1] * 1000).toFixed(3)} ${(t.p[2] * 1000).toFixed(3)} q ${t.q.map((v) => v.toFixed(4)).join(" ")} way ${String(t.data?.path === true)}`;
+      if (was.get(t.id) === row) continue;
+      was.set(t.id, row);
+      out.push(`${world.tick} ${t.id} ${row}`);
+    }
+  }
+  writeFileSync(String(process.env.ZZ_OUT ?? "/tmp/worldlog.txt"), out.join("\n") + "\n");
+  console.log(`WORLDALL seed ${seed}: last tick ${world.tick}, lines ${out.length}`);
+});
