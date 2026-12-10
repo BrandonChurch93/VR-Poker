@@ -5781,3 +5781,11 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Back reader (STATED), END Z123 1:33 AM: five commands on 42fc04de, nothing red off the list; his men's set 94 files, 718 rows, 679 passed, 3 failed, 31 expected, 5 skipped (four rows of tests/scene.vince.actions and tests/scene.vince.body NOT READ on his machine: they stand on my read alone, B5652 (4)); 0 rows differ in state against his Z120, Z121, Z113 reads. NOT READ by him on Z123: tests/table. whole but table.far, tests/shop., the unit whole, tests/pipeline.mouth.bytes, every browser file. He is idle and offers the table whole or the unit whole on 42fc04de.
 - Third reader (STATED), 1:32 AM: 39 of 83 files ended on ec9a27e2; 9 failed rows, all named.
 - Clock reads: 1:24:38, 1:25:35, 1:30:03, 1:30:53, 1:35:14, 1:39:45, 1:40 AM.
+
+### 1:45 AM MT, Dec 10 — the men's scenes' builder's merge pushed to the unread line: Z124 0ba05737, Z125 b894c25a, Z126 7eefc8fb, Z127 e397456a, Z128 c8063a7a
+
+- MEASURED 1:45 AM: agent/whole-game-upper-unread-2 pushed 42fc04de to **c8063a7a5fe19f862666ad942f0b52f6fddb541a**, fast-forward, no force (ls-remote after). The read line stays 1713e7ab. Approved: status 0, 15 OK. 10 files differ from 42fc04de, 0 .glb.
+- The print: whole_game_join_tools/red_rows.c8063a7a.print.txt. THE TWO COUNTS (B5692 (3)): 32 before the merge, 36 after it; the four more are tests/scene.sal.idle-sipcut row 1 in its four parts, new and never whole.
+- MEASURED on b894c25a (PR92d (b), (c)): `--project nights tests/faces. tests/scene.sal.`: 10 files, 67 of 67, 946.10 s; tests/world.sal.bodymask (`--project browser`, alone): 4 of 4, 25.42 s. B2275 (2): tests/world.sal.bodymask and tests/world.hand.skin.seat both read before the push.
+- MEASURED on bfa3d3fa (the mask mend, local): the three, tests/table.dealjoin 5 of 5, 79.64 s; tests/shop.economy-stress 12 of 12, 88.26 s; tests/hands.playthrough 6 of 6, 68.74 s; exit 0 each. Its faces unit and two browser files run now (PR92d (d)).
+- Clock reads: 1:44:38, 1:44:57, 1:45:24 AM.

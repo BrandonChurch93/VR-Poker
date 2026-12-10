@@ -1,0 +1,74 @@
+RED ROWS BY NAME ON THE UNREAD LINE'S NEW TOP c8063a7a5fe19f862666ad942f0b52f6fddb541a (agent/whole-game-upper-unread-2), each with its owner.
+Written by the joiner, clock read 1:44:57 AM MT, Dec 10, 2026, on the lead's B5419 (3), B5692 (3) and B5701. This is the unread line, not the tip for main: the read line stays 1713e7ab4d53fb29803702c0f482b4a38b4666b4 (Z114).
+THE TWO COUNTS (B5692 (3)): 32 before the men's scenes' builder's merge (on Z123 42fc04de28e9242044752a8e31c06bcc0a72ccfc), 36 after it (on Z124 0ba05737b437261a5a538001508db10100b2c64e and every link over it here). The four more are tests/scene.sal.idle-sipcut row 1 in its four parts: new rows that have never been whole, not rows that were green and turned. No row of the 32 left the list by this push.
+LINKS OF THIS PUSH over Z123 42fc04de (pushed 1:45 AM MT; `git diff --name-only 42fc04de c8063a7a`: 10 files, 0 .glb, so no head file is laid and no made file naming a head's hash was made again, B5064 (4)):
+ Z124 0ba05737b437261a5a538001508db10100b2c64e: the men's scenes' builder's merge 47016648d340fbd4333409e8fef1294207bc02a2, a merge of its own, red by name by the lead's B5692 (3). Its gate is its builder's on f2b398c5 (STATED: tsc 0, the three 79.96 / 108.72 / 75.97 s); tsc and the three read by me on the merge are its gate here (B4437 (a)).
+ Z125 b894c25aef5803b3af1aa41af7b112dd9f046ddf: the join's own record made again by command on 0ba05737 (two sha256 lines: src/scenes/sal/built/man.ts, src/scenes/sal/puppet/system.ts). Made files made again by command on 0ba05737: none moved.
+ Z126 7eefc8fbf228c25335e4439e6bfd7e11da0f4b06, Z127 e397456a93d28f2dad6ab3d7480c58435d3920bb, Z128 c8063a7a5fe19f862666ad942f0b52f6fddb541a: the old stopped stack's 46c050fd, 8c75ac3f, 7d0951e9, each a merge of its own in the old order (B5682 (2), B3398). Each has the tree of Z125 (db88bfc6ea0be6d02c67328e0f8c612c325560a1): hashes, no byte. One conflict at 8c75ac3f, in the made file pipeline/look/film-lab-record.json alone; the record of Z125 kept byte for byte.
+NOT LAID WITH THIS PUSH, said by the lead's B5701 (3): c999a1d6401ee5ef13dd1ec9f42d5b4d0ad87b55, one commit over 47016648 on scratch/men_builder-b5552-merge (four comment lines in tests/scene.sal.b707-sip-look.test.ts, STATED by its builder). It is taken with the next laying of that line, not this one. Not fetched.
+THE READS, each by its own hash (MEASURED by me unless marked):
+ - on 0ba05737: tsc exit 0; the three exit 0 (tests/table.dealjoin 5 of 5, 85.33 s; tests/shop.economy-stress 12 of 12, 86.54 s; tests/hands.playthrough 6 of 6); `--project unit` on its 4 own files (tests/scene.sal.b707-sip-look, ended-pace, idle-sipcut, money-top-landing): 4 files, 29 rows, 25 passed, 4 failed, 436.42 s; Sal's unit set (`--project unit tests/scene.sal. tests/head.sal tests/scene.men.holds.test.ts tests/men.lookhold.test.ts tests/table.far.test.ts tests/join.portraits.test.ts tests/ui.portraits.test.ts`): 104 files, 505 rows, 492 passed, 9 failed, 4 expected, 0 skipped, 956.77 s. Against the same set on 42fc04de (101 files, 492 rows): 13 rows new, 0 gone, 0 changed state.
+ - on b894c25a: tsc exit 0; tests/world.hand.skin.seat (`--project nights`, 1 file) 3 of 3; the men's unit set (`--project unit tests/men. tests/scene.vince. tests/scene.donnie. tests/scene.men.`): 94 files (90 unit and 4 nights files run under the unit project), 718 rows, 683 passed, 3 failed, 31 expected, 1 skipped, 2,470.87 s; against the same set on fd65c337: 0 rows new, 0 gone, 2 changed state (the two tests/scene.men.holds rows, red to green, by the join's made files 5cbfe834); `--project nights tests/faces. tests/scene.sal.`: 10 files, 67 of 67, 946.10 s; tests/world.sal.bodymask.test.ts (`--project browser`, 1 file, alone): 4 of 4, 25.42 s.
+ - on c8063a7a (the tree of b894c25a): the three exit 0 (tests/table.dealjoin 5 of 5, 89.07 s; tests/shop.economy-stress 12 of 12, 97.78 s; tests/hands.playthrough 6 of 6, 80.19 s). tsc not run on this hash; its tree is the tree tsc read on b894c25a.
+THE TWO FILES WITH `it.skipIf(!there)` (B5701 (1)), on my read on 0ba05737: tests/scene.sal.ended-pace.test.ts 5 rows, 5 ran, 5 passed, 0 skipped. tests/scene.sal.idle-sipcut.test.ts 6 rows, 6 ran, 2 passed, 4 failed, 0 skipped. Nothing was missing on this machine (the rough build is on disk), so no row is NOT READ by a skip here. On a machine without the rough build these 11 rows would be skipped and would be NOT READ, never passed.
+THE ROWS WITH A LIMIT OF 600_000 (B5701 (2)), time on my read beside the limit, all in tests/scene.sal.idle-sipcut.test.ts: row 1 his right wrist 63,171 ms of 600,000 (it does the one reading the others share); row 1 his left wrist 4 ms; row 1 his right hold 1 ms; row 1 his left hold 1 ms; row 2 1 ms; row 3 0 ms. The longest standing limit of the group is 900_000.
+NOT READ on these links by their own hash: the browser group whole (1 browser file read), the unit whole, the nights whole, tests/table. and tests/shop. beyond the three. UNKNOWN by name: every browser row but tests/world.sal.bodymask's; the men's scenes' builder says the same of his own reads.
+Owner = the builder a ruling of the lead or the notes name as the row's mender; where none is named, the builder whose branch brought the row.
+
+SAL'S HEAD (/root/head_try2_depth_six), 9 rows
+ 1. tests/scene.sal.lip-rim.test.ts, film: lower-lip vertices part 3.19 mm against 3. (Carried from the unit whole on 8fe04290.)
+ 2. tests/scene.sal.rough-lid-dots-and-crease.test.ts, B2474 (3)(a): rough R outer upper lid dark dot px 1 against 0. (Carried.)
+ 3. the same file, B2474 (3)(b): rough R rim p10 lum 129.6586 against at most 98. (Carried.)
+ 4. tests/head.sal-b4038-laugh-lower-row.test.ts, rough level 0.207 against 0.25. (Carried.)
+ 5. the same file, rough seat 0.226 against 0.25. (Carried.)
+ 6. tests/scene.sal.lid-rim.browser.test.ts line 259: rough 189.5 > film 174.2 + 15 (diff +15.3). Read red on b581e6db.
+ 7. tests/scene.sal.lower-lip-step.browser.test.ts line 313: F1.03 f124 film fall 12 against 7.9. Read red on b581e6db.
+ 8. tests/scene.sal.b2701-iris-lower-arc.browser.test.ts line 193, film: notch 2 px against 1. Read red on b581e6db.
+ 9. the same file, rough: eyeR notch 2 px against 1. Read red on b581e6db.
+
+THE FIRST MOUTH (/root/mouth_inside_builder), 3 rows
+10. tests/pipeline.mouth.bytes.test.ts, sal rough (B5191 (4): the refit comes as ONE commit). (Carried.)
+11. the same file, sal film. (Carried.)
+12. tests/faces.sal-laugh-eye-arch.test.ts line 333, film: eyeL sag/w 0.05012 against 0.05. Read red on b581e6db.
+
+THE SECOND MOUTH (/root/mouth_builder_second), 1 row
+13. tests/scene.donnie.mouth-inside.test.ts, film: lower row 12 px against 19, 0.6316 against 0.58. Read red on 1713e7ab. (B5586 (1): stays red by name; mover the link 8bee29fb, the faces' b0fb0ddf, STATED.)
+
+VINCE'S HEAD (/root/vince_head_second), 11 rows
+14 to 24. tests/faces.head.vince.test.ts: 11 rows (6 on the film head, 5 on the rough head). Read red on Z113 and Z115 by the back reader and on Z115 by me (tests/faces. is not touched by Z114).
+
+THE MEN (/root/generated_men_builder), 2 rows
+25. tests/men.pacestep.test.ts, Vince, cutting sip.1: '79 of 549' against '64 of 549'. Read red on 1713e7ab.
+26. the same file, Vince, cutting sip.2: '78 of 550' against '63 of 550'. Read red on 1713e7ab. (B5467 (4): both stay red by name.)
+
+THE TABLE (first /root/table_builder_twenty, second /root/table_builder_twentyone; B5629 (1): the shop's builder /root/shop_wire_builder traces them), 2 rows
+27. tests/table.loosesteps.test.ts line 234, rough, the whole night of seed 2: steps over 60 mm 2 against 0. Read red on 1713e7ab.
+28. tests/table.fansteps.test.ts line 433, rough, the whole night of seed 2: steps over 60 mm 2 against 0. Read red on 1713e7ab.
+    (First red link 19c93e1203d5b21fd9ea2b83de9c4e0044b2939c, the men's a093d006; code commit ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1. B5178: no revert without the lead's word.)
+
+THE LIGHT (/root/world_light_m193), 3 rows
+29. tests/world.donnie.eyewhite.test.ts line 212, rough: L_white lum 158.7 < L_lid lum 170.1. Read red on b581e6db.
+30. the same file line 227, film: shaded-side drop -1.1 against at least 10. Read red on b581e6db.
+31. tests/shop.flareglow.browser.test.ts line 284, row (c): 0.604 against at most 0.35 (0.614 on 8fe04290; mover the light's 34fcb834; B5191 (3)). Read red on b581e6db.
+
+THE PAGE (/root/page_dist_builder), 1 row
+32. tests/page.b3635-reload.test.ts line 379, film: reload committed after 66.635 s against 5 s on a software-drawing machine (63.841 s on 8fe04290). Read red on b581e6db.
+
+NEW WITH THE MEN'S SCENES' BUILDER'S MERGE 47016648, 4 rows (owner not named: the lead's B5692 (3) says cause UNKNOWN, the drawing Sal's scene's file; brought by /root/men_builder; Sal's scene's second builder is /root/sal_scene_second)
+33. tests/scene.sal.idle-sipcut.test.ts, row 1, his right wrist: 2 cuts with a step of hand_R over the bar against 0 (the first the row names: 78.8 mm, the plain cut's own 8.8 mm). Read red on 0ba05737. Never whole.
+34. the same file, row 1, his left wrist: 19 cuts against 0 (the first the row names: 102.9 mm, the plain cut's own 0.8 mm). Read red on 0ba05737. Never whole.
+35. the same file, row 1, his right hold: 2 cuts against 0 (the first the row names: 76.8 mm, the plain cut's own 9.8 mm). Read red on 0ba05737. Never whole.
+36. the same file, row 1, his left hold: 19 cuts against 0 (the first the row names: 104.5 mm, the plain cut's own 0.8 mm). Read red on 0ba05737. Never whole.
+    (The file's own print on 0ba05737: 21 of 4620 cuts with a step over 60 mm that is more than 60 mm over the plain cut's own; 43 steps, 36 of them on the tick of the cut. By its builder, STATED: 473 on b581e6db by the same row laid over it.)
+
+WHERE EACH OF THE 32 WAS LAST READ RED ON THIS LINE (the words "Read red on" in the rows above are those of the tip's print and name the tip's reads):
+ - rows 1 to 5: red on 0ba05737 in Sal's unit set, the same numbers.
+ - rows 13, 25, 26: red on b894c25a in the men's unit set, the same numbers.
+ - rows 14 to 24: red on 1871251e (`--project unit tests/faces.`, 63 files, 283 rows, 11 failed); not read by me above it in the unit project; `git diff --name-only 42fc04de c8063a7a -- src/faces 'tests/faces.*'` prints 0 files; the back reader read them red on 42fc04de (STATED).
+ - rows 7 and 12: red on 42fc04de, each file alone (12 against 7.9; 0.05012 against 0.05).
+ - rows 6, 8, 9, 10, 11, 27 to 32: not read by me above Z114; they stand as on the tip's print (the third reader's whole on ec9a27e2 reads the browser ones, STATED: the same nine red so far).
+
+NAMED NOT MET, counted apart: N1 tests/page.b3635-reload.test.ts line 622, rough (the page). RED BY TURNS, 2: T1 tests/table.steady-alloc.test.ts line 1115 (the first table); T2 tests/page.b4797-uploads.test.ts film row (the page; 2 of 2 in the third reader's whole on ec9a27e2 at 12:36 AM, STATED). They stay on the list as red until an owner says why they turn.
+
+BY OWNER: Sal's head 9; the first mouth 3; the second mouth 1; Vince's head 11; the men 2; the table 2; the light 3; the page 1; new with the men's scenes' builder's merge, owner not named, 4. Sum 36.
+THE NUMBER: 36 on Z92, 34 on Z100, 34 on Z103, 32 on Z114 (the read line's tip), 32 on Z123 (unread), 36 on Z124 to Z128 (unread). It rises by four rows that are new and have never been whole; none of the 32 turned green or left.
