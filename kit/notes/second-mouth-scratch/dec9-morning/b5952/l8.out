@@ -1,0 +1,82 @@
+l8.out, B5952 (3), the second mouth's builder, Dec 10. Each line MEASURED by the command it names. Bars: b5952/l8.bars.txt at 4f725568, pushed 12:14:01 PM MT before the first draw.
+TOOL ROW (bash l8_make.sh row0 / T=rough ... row0r; the tip's own fit, the tool's copy with the knobs' lines): row0 film db9ba1f1 7731296 B; disk 3159 12:16:40 PM; row0r rough 6d6ee6fb 3489212 B; disk 3156 12:17:00 PM. The tip's files: film db9ba1f1, rough 6d6ee6fb.
+DRAW 1 (bash l8_make.sh d1 l8.fit.json /tmp/k/in.film.glb 9deed3b5...): start d1 disk 3159 memory 7114 12:17:15 PM; fit 1fd348cb; in 657a61c8; from 9dee; d1 film 66fb9e3d 7731596 B; disk 3144 12:18:07 PM
+DRAW 2 (bash l8_make.sh d2 l8.fit.json /tmp/pit/in/donnie-head.film.glb 47ee8bdd...): start d2 disk 3152 memory 7127 12:19:52 PM; fit 1fd348cb; in ecafd11e; from 47ee; d2 film cc7a25d6 7733336 B; disk 3137 12:20:38 PM
+sha256 in full: 66fb9e3d679b6a4481393337d628641e16534272661d634c908db8962e423ea5  d1.film.glb cc7a25d607451ed1d6d02849cbd280480974d672579a03bc436e5b959b6b9b10  d2.film.glb 
+
+tests/scene.donnie.mouth-inside.test.ts, the tip's own file, unit project, the film line at his laugh's peak (npx vitest run ... --project unit):
+  TIP    db9ba1f1 (no knob, head 657a61c8): the opening 67 px rows (median of 47 columns): upper teeth 19, between the rows 35 (tongue 21, gum 0, hollow 14, skin 0), lower teeth 12; the tongue's share of the opening 0.313 (bar 0.2); lower over upper 0.63 (bar 0.58)
+  DRAW 1 66fb9e3d (knobs, head 657a61c8):  the opening 67 px rows (median of 47 columns): upper teeth 24, between the rows 31 (tongue 22, gum 0, hollow 9, skin 0), lower teeth 11; the tongue's share of the opening 0.328 (bar 0.2); lower over upper 0.46 (bar 0.58)
+  DRAW 2 cc7a25d6 (knobs, head ecafd11e):  the opening 62 px rows (median of 47 columns): upper teeth 20, between the rows 31 (tongue 22, gum 0, hollow 9, skin 0), lower teeth 11; the tongue's share of the opening 0.355 (bar 0.2); lower over upper 0.55 (bar 0.58)
+
+ROWS, tip (bash t2_rows.sh l8tip ..., each file alone):
+start l8tip tree 3d532969e4cbbdee711ac2e2ff9962a75e84be64 stray 0 memory 7115 disk 3175 12:14:25 PM
+  scene.donnie.mouth-inside: passed 9, failed 1, skipped 0, of 10; file errors 0; exit 1; 3 s
+      RED what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) film: :: AssertionError: his lower row stands 12 px rows tall against his upper row's 19 (0.63): expected 0.631578947368421 to be less than or equal to 0.58
+  scene.donnie.mouth-reach: passed 8, failed 0, skipped 0, of 8; file errors 0; exit 0; 24 s
+  scene.donnie.mouth-rim: passed 2, failed 0, skipped 0, of 2; file errors 0; exit 0; 3 s
+  scene.donnie.mouth-rows: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 2 s
+  scene.donnie.mouth-tongue-width: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 2 s
+  scene.donnie.mouth-neck: passed 6, failed 0, skipped 0, of 6; file errors 0; exit 0; 17 s
+  scene.donnie.mouth-tone: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 5 s
+  mouth.bake: passed 1, failed 0, skipped 0, of 1; file errors 0; exit 0; 3 s
+  faces.donnie-laugh-mouth: passed 3, failed 0, skipped 0, of 3; file errors 0; exit 0; 1 s
+  faces.donnie-chin: passed 1, failed 0, skipped 0, of 1; file errors 0; exit 0; 2 s
+  scene.men.holds: passed 15, failed 0, skipped 0, of 15; file errors 0; exit 0; 9 s
+  ui.portraits: passed 3, failed 0, skipped 0, of 3; file errors 0; exit 0; 2 s
+  join.portraits: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 1 s
+end stray 0 memory 7118 disk 3173 12:15:40 PM
+
+ROWS, d1 (bash t2_rows.sh l8d1 ..., each file alone):
+start l8d1 tree 3d532969e4cbbdee711ac2e2ff9962a75e84be64 stray 5 memory 7099 disk 3152 12:18:27 PM
+  scene.donnie.mouth-inside: passed 10, failed 0, skipped 0, of 10; file errors 0; exit 0; 2 s
+  scene.donnie.mouth-reach: passed 8, failed 0, skipped 0, of 8; file errors 0; exit 0; 25 s
+  scene.donnie.mouth-rim: passed 2, failed 0, skipped 0, of 2; file errors 0; exit 0; 2 s
+  scene.donnie.mouth-rows: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 3 s
+  scene.donnie.mouth-tongue-width: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 3 s
+  scene.donnie.mouth-neck: passed 6, failed 0, skipped 0, of 6; file errors 0; exit 0; 18 s
+  scene.donnie.mouth-tone: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 5 s
+  mouth.bake: passed 1, failed 0, skipped 0, of 1; file errors 0; exit 0; 1 s
+  faces.donnie-laugh-mouth: passed 3, failed 0, skipped 0, of 3; file errors 0; exit 0; 2 s
+  faces.donnie-chin: passed 1, failed 0, skipped 0, of 1; file errors 0; exit 0; 2 s
+  scene.men.holds: passed 14, failed 1, skipped 0, of 15; file errors 0; exit 1; 9 s
+      RED each man's glass.json and the measures stand on his body files as they are Donnie: lips.measured.json is what is read from his head and body files now :: AssertionError: Donnie film: expected { …(6) } to deeply equal { …(6) }
+  ui.portraits: passed 2, failed 1, skipped 0, of 3; file errors 0; exit 1; 2 s
+      RED face pictures (B555 (2), B560) lists every source file drawn from (head and body) with matching sha256 in portraits.json :: AssertionError: public/assets/men/donnie-head.film.glb: expected 'db9ba1f1825a62233e2c8e0c11eb32d89365c…' to be '66fb9e3d679b6a4481393337d628641e16534…' // Object.is equality
+  join.portraits: passed 2, failed 2, skipped 0, of 4; file errors 0; exit 1; 1 s
+      RED the join: the portraits are of the heads the join carries a portrait's sha256 is that of the film head file under public/assets/men/ :: AssertionError: expected [ Array(1) ] to deeply equal []
+      RED the join: the portraits are of the heads the join carries the check does find a portrait drawn from another head, and a man with no row :: AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+end stray 5 memory 7114 disk 3152 12:19:42 PM
+
+ROWS, d2 (bash t2_rows.sh l8d2 ..., each file alone):
+start l8d2 tree 3d532969e4cbbdee711ac2e2ff9962a75e84be64 stray 5 memory 7122 disk 3144 12:20:49 PM
+  scene.donnie.mouth-inside: passed 10, failed 0, skipped 0, of 10; file errors 0; exit 0; 2 s
+  scene.donnie.mouth-reach: passed 8, failed 0, skipped 0, of 8; file errors 0; exit 0; 25 s
+  scene.donnie.mouth-rim: passed 2, failed 0, skipped 0, of 2; file errors 0; exit 0; 2 s
+  scene.donnie.mouth-rows: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 3 s
+  scene.donnie.mouth-tongue-width: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 2 s
+  scene.donnie.mouth-neck: passed 6, failed 0, skipped 0, of 6; file errors 0; exit 0; 18 s
+  scene.donnie.mouth-tone: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 4 s
+  mouth.bake: passed 1, failed 0, skipped 0, of 1; file errors 0; exit 0; 2 s
+  faces.donnie-laugh-mouth: passed 3, failed 0, skipped 0, of 3; file errors 0; exit 0; 1 s
+  faces.donnie-chin: passed 1, failed 0, skipped 0, of 1; file errors 0; exit 0; 2 s
+  scene.men.holds: passed 14, failed 1, skipped 0, of 15; file errors 0; exit 1; 10 s
+      RED each man's glass.json and the measures stand on his body files as they are Donnie: lips.measured.json is what is read from his head and body files now :: AssertionError: Donnie film: expected { …(6) } to deeply equal { …(6) }
+  ui.portraits: passed 2, failed 1, skipped 0, of 3; file errors 0; exit 1; 1 s
+      RED face pictures (B555 (2), B560) lists every source file drawn from (head and body) with matching sha256 in portraits.json :: AssertionError: public/assets/men/donnie-head.film.glb: expected 'db9ba1f1825a62233e2c8e0c11eb32d89365c…' to be 'cc7a25d607451ed1d6d02849cbd280480974d…' // Object.is equality
+  join.portraits: passed 2, failed 2, skipped 0, of 4; file errors 0; exit 1; 2 s
+      RED the join: the portraits are of the heads the join carries a portrait's sha256 is that of the film head file under public/assets/men/ :: AssertionError: expected [ Array(1) ] to deeply equal []
+      RED the join: the portraits are of the heads the join carries the check does find a portrait drawn from another head, and a man with no row :: AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+end stray 5 memory 7098 disk 3144 12:22:03 PM
+
+READ d1:
+d1 laid 66fb9e3d; disk 3152 12:18:24 PM
+mouth-inside exit 0
+laid:  M pipeline/mouth/built/donnie.film.json  M pipeline/mouth/built/donnie.film.nodes.json  M pipeline/mouth/fit/donnie.json  M pipeline/mouth/fit_mouth.py  M public/assets/men/donnie-head.film.glb 
+put back db9ba1f1; stray 0 12:19:42 PM
+
+READ d2:
+d2 laid cc7a25d6; disk 3144 12:20:47 PM
+mouth-inside exit 0
+laid:  M pipeline/mouth/built/donnie.film.json  M pipeline/mouth/built/donnie.film.nodes.json  M pipeline/mouth/fit/donnie.json  M pipeline/mouth/fit_mouth.py  M public/assets/men/donnie-head.film.glb 
+put back db9ba1f1; stray 0 12:22:03 PM

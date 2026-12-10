@@ -1,0 +1,41 @@
+--- the joined tip 3d532969 pipeline/mouth/fit_mouth.py
++++ scratch copy /tmp/l8/tool/fit_mouth.py
+@@ -568,6 +568,14 @@
+     upper_rows = (pp == 1) | ((pp == 4) & (pj <= 0.5))      # the upper row and its gum: `upperShiftMm`, the piece's own millimetres
+     if "upperShiftMm" in fit:                                # a fit without the knob is left byte for byte as it was
+         V[upper_rows] += np.array(fit["upperShiftMm"], float)
++    # upperShiftMmByTier {tier: [x, y, z]}: on that tier alone the upper row and its gum go that much further, the
++    # piece's own millimetres, on top of upperShiftMm (B4178 (4)(ii): a head whose film lip stands lower over the row
++    # than its rough lip does). The scale of `upperRow` is taken about the biting edge where both shifts leave it.
++    # A fit without the knob, or a tier it does not name, is left byte for byte as it was.
++    ust = (fit.get("upperShiftMmByTier") or {}).get(a.tier)
++    if ust is not None:
++        V[upper_rows] += np.array(ust, float)
++        report["upperShiftMmByTier"] = {a.tier: list(ust)}
+     # tongueWide {"x": k, "upMm": u, "fromZ": z}: the tongue alone (part 3), in the piece's own frame, k times as wide
+     # about its middle line and u mm up, both eased in over 6 mm behind the piece's z `fromZ` (without `fromZ`: the
+     # whole tongue). A value one man's fit names, for a head whose rows stand wider than the piece's tongue fills
+@@ -588,6 +596,8 @@
+     ur = fit.get("upperRow")
+     if ur:
+         sh = np.array(fit.get("upperShiftMm", [0, 0, 0]), float)
++        if ust is not None:
++            sh = sh + np.array(ust, float)
+         V[upper_rows, 0] *= float(ur.get("x", 1.0))
+         V[upper_rows, 1] = (V[upper_rows, 1] - sh[1]) * float(ur.get("y", 1.0)) + sh[1] + float(ur.get("upMm", 0.0))
+         # rootsByTier {tier: {"fromMm": y, "k": k}}: on that tier the row's heights over y (the piece's own millimetres
+@@ -702,7 +712,13 @@
+         if nm == "jawOpen" and "lowerRowUpAtJawOpenMm" in fit:
+             # the lower row and its gum drop less than the jaw's fit by this much at jawOpen 1 (the fit follows the chin,
+             # whose skin drops further than the lip's crest does): the row's tops stand over the lip in the open laugh
+-            dX[i][(pp == 2) | ((pp == 4) & (pj > 0.5))] += np.array([0.0, float(fit["lowerRowUpAtJawOpenMm"]) * 0.001, 0.0])
++            # lowerRowUpAtJawOpenMmByTier {tier: mm}: on that tier alone this many mm in place of lowerRowUpAtJawOpenMm
++            # (B4219 (3): the look's pitch at the faces' 0.8 lets the seat see one px more of the film row). A fit without
++            # the knob, or a tier it does not name, is left byte for byte as it was.
++            lru_ = (fit.get("lowerRowUpAtJawOpenMmByTier") or {}).get(a.tier)
++            if lru_ is not None:
++                report["lowerRowUpAtJawOpenMmByTier"] = {a.tier: float(lru_)}
++            dX[i][(pp == 2) | ((pp == 4) & (pj > 0.5))] += np.array([0.0, float(fit["lowerRowUpAtJawOpenMm"] if lru_ is None else lru_) * 0.001, 0.0])
+         if nm in slide:
+             dX[i] += pj[:, None] * np.array(slide[nm])
+         for k, wgt in tongue_by_shape.get(nm, {}).items():
