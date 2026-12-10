@@ -1,0 +1,39 @@
+rest_lips_one_point.sum.print.txt -- Vince's head, FILM: THE SUM of rest_lips_one_point.bars.txt (the third form on line 6, B5803).
+Written 4:22:04 AM MT, Dec 10, 2026, by /root/vince_head_second. Tools as committed and pushed BEFORE the run: the bars at 90826110, the
+driver rest_lips_one_point_sum.sh at 8cf2b5c6, calling rest_teeth_sum.sh (3e7f813b, blob e40d573f, unchanged). ONE run of the driver,
+4:20:59 to 4:21:41 AM: eight runs of the row's copy one after another, nothing beside; no make, no draw; the film file not opened
+for writing; the game tree put back after each (read after the run: git status shows only the two untracked page tools that stood
+before; film blob ce2108cb, rough blob b8de1b3f). Every number MEASURED (run and read).
+Free at the print: memory 7184 MB; root 2553M; /dev/shm 3979M.
+
+Cells of a tooth, the gums or the tongue on FILM, in the row's four cells (his resting face from the front | his resting face from the
+proofs' eye | no weight at all from the front | no weight at all from the proofs' eye); the rough reads 0 0 0 0 in all eight runs:
+  A 0.05 mm: 0 | 0 | 0 | 27
+  A 0.10 mm: 0 | 0 | 0 | 18
+  A 0.15 mm: 0 | 0 | 0 | 8
+  A 0.20 mm: 0 | 0 | 0 | 6
+  C 0.05 mm: 0 | 0 | 0 | 21
+  C 0.10 mm: 0 | 0 | 0 | 13
+  C 0.15 mm: 0 | 0 | 0 | 8
+  C 0.20 mm: 0 | 0 | 0 | 6
+  (A: 5798 alone down; C: 5798 down and 5887 and 5886 up; along the proofs' eye's up; the placed: 0 | 0 | 0 | 38.)
+Others standing at the placed place of a point to be moved (within 0.001 mm): 5798 none; 5887 none; 5886 none.
+
+BY THE BARS' OWN WORDS
+  No move of the eight reads 0 in all four cells. NO MAKE IS WRITTEN and line 6 stays NOT MET by name (film, 38 cells on the placed
+  pair). By B5803 (2) and (4) the third form is CLOSED BY NAME with these sums beside it; there is no fourth form on this line
+  without the lead's word. R1 to R10 were read on no make. No draw was made (so B5803 (3), the closed build's draw A, was not used).
+  +0 B to film; nothing placed, nothing named, no sheet. No bar is reworded.
+THE DRIVER'S OWN PRINT, as run:
+A 0.05: film: his resting face, front: light 0; his resting face, proofs: light 0; no weight at all, front: light 0; no weight at all, proofs: light 27;  rough: light 0; light 0; light 0; light 0;  [ce2108cbbc380eef25c1ad16bf692e433231bf95 b8de1b3f95d5de4ba7b3567688b892013957f8fc vitest exit 1 ?? pipeline/mo]
+A 0.10: film: his resting face, front: light 0; his resting face, proofs: light 0; no weight at all, front: light 0; no weight at all, proofs: light 18;  rough: light 0; light 0; light 0; light 0;  [ce2108cbbc380eef25c1ad16bf692e433231bf95 b8de1b3f95d5de4ba7b3567688b892013957f8fc vitest exit 1 ?? pipeline/mo]
+A 0.15: film: his resting face, front: light 0; his resting face, proofs: light 0; no weight at all, front: light 0; no weight at all, proofs: light 8;  rough: light 0; light 0; light 0; light 0;  [ce2108cbbc380eef25c1ad16bf692e433231bf95 b8de1b3f95d5de4ba7b3567688b892013957f8fc vitest exit 1 ?? pipeline/mo]
+A 0.20: film: his resting face, front: light 0; his resting face, proofs: light 0; no weight at all, front: light 0; no weight at all, proofs: light 6;  rough: light 0; light 0; light 0; light 0;  [ce2108cbbc380eef25c1ad16bf692e433231bf95 b8de1b3f95d5de4ba7b3567688b892013957f8fc vitest exit 1 ?? pipeline/mo]
+C 0.05: film: his resting face, front: light 0; his resting face, proofs: light 0; no weight at all, front: light 0; no weight at all, proofs: light 21;  rough: light 0; light 0; light 0; light 0;  [ce2108cbbc380eef25c1ad16bf692e433231bf95 b8de1b3f95d5de4ba7b3567688b892013957f8fc vitest exit 1 ?? pipeline/mo]
+C 0.10: film: his resting face, front: light 0; his resting face, proofs: light 0; no weight at all, front: light 0; no weight at all, proofs: light 13;  rough: light 0; light 0; light 0; light 0;  [ce2108cbbc380eef25c1ad16bf692e433231bf95 b8de1b3f95d5de4ba7b3567688b892013957f8fc vitest exit 1 ?? pipeline/mo]
+C 0.15: film: his resting face, front: light 0; his resting face, proofs: light 0; no weight at all, front: light 0; no weight at all, proofs: light 8;  rough: light 0; light 0; light 0; light 0;  [ce2108cbbc380eef25c1ad16bf692e433231bf95 b8de1b3f95d5de4ba7b3567688b892013957f8fc vitest exit 1 ?? pipeline/mo]
+C 0.20: film: his resting face, front: light 0; his resting face, proofs: light 0; no weight at all, front: light 0; no weight at all, proofs: light 6;  rough: light 0; light 0; light 0; light 0;  [ce2108cbbc380eef25c1ad16bf692e433231bf95 b8de1b3f95d5de4ba7b3567688b892013957f8fc vitest exit 1 ?? pipeline/mo]
+the film's head draw: 28273 points; POSITION: 4-byte floats, a row every 12 B, the first at byte 80928 of the file
+  point 5798 at rest (-8.176, -108.453, 56.088) mm: others at its place: none
+  point 5887 at rest (-7.951, -108.253, 60.432) mm: others at its place: none
+  point 5886 at rest (-7.961, -108.345, 60.711) mm: others at its place: none
