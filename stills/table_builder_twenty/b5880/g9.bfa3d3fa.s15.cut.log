@@ -1,0 +1,429 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_g9.test.ts > zz g9 > prints one thing's move as drawn
+ZZG tick 4101: the player's card.9 (-27.0, 742.9, -367.0) path yes
+ZZG tick 4101: the player's card.13 (-27.0, 744.0, -367.0) path yes
+ZZG tick 4101: the player's card.21 (-27.0, 746.4, -367.0) path yes
+ZZG tick 4101: the player's card.38 (-27.0, 751.5, -367.0) path yes
+ZZG tick 4101: the player's card.48 (-27.0, 754.5, -367.0) path yes
+ZZG tick 4143: the player's card.13 (37.3, 869.4, -246.4) path yes
+ZZG tick 4144: the player's card.13 (29.0, 881.3, -216.5) path yes
+ZZG tick 4145: the player's card.13 (20.6, 891.3, -186.7) path yes
+ZZG tick 4146: the player's card.13 (12.3, 899.3, -156.8) path yes
+ZZG tick 4147: the player's card.13 (4.0, 905.4, -127.0) path yes
+ZZG tick 4148: the player's card.13 (-4.3, 909.5, -97.1) path yes
+ZZG tick 4149: the player's card.13 (-12.7, 911.8, -67.3) path yes
+ZZG tick 4150: the player's card.13 (-21.0, 912.1, -37.4) path yes
+ZZG tick 4151: the player's card.13 (-29.3, 910.4, -7.6) path yes
+ZZG tick 4152: the player's card.13 (-37.6, 906.9, 22.3) path yes
+ZZG tick 4153: the player's card.13 (-46.0, 901.4, 52.1) path yes
+ZZG tick 4154: the player's card.13 (-54.3, 893.9, 82.0) path yes
+ZZG tick 4155: the player's card.13 (-62.6, 884.6, 111.8) path yes
+ZZG tick 4156: the player's card.13 (-70.9, 873.3, 141.6) path yes
+ZZG tick 4157: the player's card.13 (-79.3, 860.1, 171.5) path yes
+ZZG tick 4158: the player's card.13 (-87.6, 844.9, 201.3) path yes
+ZZG tick 4159: the player's card.13 (-95.9, 827.8, 231.2) path yes
+ZZG tick 4160: the player's card.13 (-104.2, 808.8, 261.0) path yes
+ZZG tick 4161: the player's card.13 (-112.5, 787.8, 290.9) path yes
+ZZG tick 4162: the player's card.13 (-120.9, 765.0, 320.7) path yes
+ZZG tick 4163: the player's card.13 (-129.2, 740.1, 350.6) path yes
+ZZG tick 4164: the player's card.13 (-131.3, 740.1, 358.3) path yes
+ZZG tick 4165: the player's card.13 (-133.4, 740.1, 365.5) path yes
+ZZG tick 4166: the player's card.13 (-135.2, 740.1, 372.3) path yes
+ZZG tick 4167: the player's card.13 (-137.0, 740.1, 378.6) path yes
+ZZG tick 4168: the player's card.13 (-138.6, 740.1, 384.4) path yes
+ZZG tick 4169: the player's card.13 (-140.1, 740.1, 389.8) path yes
+ZZG tick 4170: the player's card.13 (-141.5, 740.1, 394.7) path yes
+ZZG tick 4171: the player's card.13 (-142.7, 740.1, 399.1) path yes
+ZZG tick 4172: the player's card.13 (-143.8, 740.1, 403.1) path yes
+ZZG tick 4173: the player's card.13 (-144.8, 740.1, 406.6) path yes
+ZZG tick 4174: the player's card.13 (-145.7, 740.1, 409.6) path yes
+ZZG tick 4175: the player's card.13 (-146.4, 740.1, 412.2) path yes
+ZZG tick 4176: the player's card.13 (-147.0, 740.1, 414.3) path yes
+ZZG tick 4177: the player's card.13 (-147.4, 740.1, 415.9) path yes
+ZZG tick 4178: the player's card.13 (-147.7, 740.1, 417.1) path yes
+ZZG tick 4179: the player's card.13 (-147.9, 740.1, 417.8) path yes
+ZZG tick 4180: the player's card.13 (-148.0, 740.1, 418.0) path no
+ZZG tick 4194: the player's card.38 (40.7, 849.5, -249.6) path yes
+ZZG tick 4195: the player's card.38 (35.5, 862.1, -219.6) path yes
+ZZG tick 4196: the player's card.38 (30.4, 872.8, -189.7) path yes
+ZZG tick 4197: the player's card.38 (25.2, 881.6, -159.8) path yes
+ZZG tick 4198: the player's card.38 (20.1, 888.6, -129.9) path yes
+ZZG tick 4199: the player's card.38 (15.0, 893.6, -99.9) path yes
+ZZG tick 4200: the player's card.38 (9.8, 896.7, -70.0) path yes
+ZZG tick 4201: the player's card.38 (4.7, 897.8, -40.1) path yes
+ZZG tick 4202: the player's card.38 (-0.5, 897.1, -10.1) path yes
+ZZG tick 4203: the player's card.38 (-5.6, 894.5, 19.8) path yes
+ZZG tick 4204: the player's card.38 (-10.7, 890.0, 49.7) path yes
+ZZG tick 4205: the player's card.38 (-15.9, 883.6, 79.6) path yes
+ZZG tick 4206: the player's card.38 (-21.0, 875.3, 109.6) path yes
+ZZG tick 4207: the player's card.38 (-26.2, 865.0, 139.5) path yes
+ZZG tick 4208: the player's card.38 (-31.3, 852.9, 169.4) path yes
+ZZG tick 4209: the player's card.38 (-36.4, 838.9, 199.4) path yes
+ZZG tick 4210: the player's card.38 (-41.6, 822.9, 229.3) path yes
+ZZG tick 4211: the player's card.38 (-46.7, 805.1, 259.2) path yes
+ZZG tick 4212: the player's card.38 (-51.9, 785.3, 289.2) path yes
+ZZG tick 4213: the player's card.38 (-57.0, 763.7, 319.1) path yes
+ZZG tick 4214: the player's card.38 (-62.2, 740.1, 349.0) path yes
+ZZG tick 4215: the player's card.38 (-63.5, 740.1, 356.9) path yes
+ZZG tick 4216: the player's card.38 (-64.8, 740.1, 364.3) path yes
+ZZG tick 4217: the player's card.38 (-66.0, 740.1, 371.2) path yes
+ZZG tick 4218: the player's card.38 (-67.1, 740.1, 377.7) path yes
+ZZG tick 4219: the player's card.38 (-68.1, 740.1, 383.6) path yes
+ZZG tick 4220: the player's card.38 (-69.0, 740.1, 389.1) path yes
+ZZG tick 4221: the player's card.38 (-69.9, 740.1, 394.1) path yes
+ZZG tick 4222: the player's card.38 (-70.7, 740.1, 398.7) path yes
+ZZG tick 4223: the player's card.38 (-71.4, 740.1, 402.7) path yes
+ZZG tick 4224: the player's card.38 (-72.0, 740.1, 406.3) path yes
+ZZG tick 4225: the player's card.38 (-72.5, 740.1, 409.4) path yes
+ZZG tick 4226: the player's card.38 (-73.0, 740.1, 412.0) path yes
+ZZG tick 4227: the player's card.38 (-73.3, 740.1, 414.2) path yes
+ZZG tick 4228: the player's card.38 (-73.6, 740.1, 415.9) path yes
+ZZG tick 4229: the player's card.38 (-73.8, 740.1, 417.0) path yes
+ZZG tick 4230: the player's card.38 (-74.0, 740.1, 417.8) path yes
+ZZG tick 4231: the player's card.38 (-74.0, 740.1, 418.0) path no
+ZZG tick 4244: the player's card.9 (45.5, 874.5, -273.9) path yes
+ZZG tick 4245: the player's card.9 (43.5, 885.8, -244.3) path yes
+ZZG tick 4246: the player's card.9 (41.6, 895.2, -214.6) path yes
+ZZG tick 4247: the player's card.9 (39.6, 903.0, -185.0) path yes
+ZZG tick 4248: the player's card.9 (37.7, 908.9, -155.4) path yes
+ZZG tick 4249: the player's card.9 (35.7, 913.1, -125.8) path yes
+ZZG tick 4250: the player's card.9 (33.8, 915.5, -96.2) path yes
+ZZG tick 4251: the player's card.9 (31.8, 916.2, -66.5) path yes
+ZZG tick 4252: the player's card.9 (29.9, 915.1, -36.9) path yes
+ZZG tick 4253: the player's card.9 (27.9, 912.2, -7.3) path yes
+ZZG tick 4254: the player's card.9 (26.0, 907.6, 22.3) path yes
+ZZG tick 4255: the player's card.9 (24.0, 901.2, 51.9) path yes
+ZZG tick 4256: the player's card.9 (22.1, 893.0, 81.6) path yes
+ZZG tick 4257: the player's card.9 (20.2, 883.1, 111.2) path yes
+ZZG tick 4258: the player's card.9 (18.2, 871.4, 140.8) path yes
+ZZG tick 4259: the player's card.9 (16.3, 858.0, 170.4) path yes
+ZZG tick 4260: the player's card.9 (14.3, 842.7, 200.0) path yes
+ZZG tick 4261: the player's card.9 (12.4, 825.7, 229.7) path yes
+ZZG tick 4262: the player's card.9 (10.4, 807.0, 259.3) path yes
+ZZG tick 4263: the player's card.9 (8.5, 786.5, 288.9) path yes
+ZZG tick 4264: the player's card.9 (6.5, 764.2, 318.5) path yes
+ZZG tick 4265: the player's card.9 (4.6, 740.1, 348.2) path yes
+ZZG tick 4266: the player's card.9 (4.1, 740.1, 356.1) path yes
+ZZG tick 4267: the player's card.9 (3.6, 740.1, 363.6) path yes
+ZZG tick 4268: the player's card.9 (3.1, 740.1, 370.6) path yes
+ZZG tick 4269: the player's card.9 (2.7, 740.1, 377.2) path yes
+ZZG tick 4270: the player's card.9 (2.3, 740.1, 383.2) path yes
+ZZG tick 4271: the player's card.9 (1.9, 740.1, 388.8) path yes
+ZZG tick 4272: the player's card.9 (1.6, 740.1, 393.8) path yes
+ZZG tick 4273: the player's card.9 (1.3, 740.1, 398.4) path yes
+ZZG tick 4274: the player's card.9 (1.0, 740.1, 402.5) path yes
+ZZG tick 4275: the player's card.9 (0.8, 740.1, 406.2) path yes
+ZZG tick 4276: the player's card.9 (0.6, 740.1, 409.3) path yes
+ZZG tick 4277: the player's card.9 (0.4, 740.1, 412.0) path yes
+ZZG tick 4278: the player's card.9 (0.3, 740.1, 414.1) path yes
+ZZG tick 4279: the player's card.9 (0.1, 740.1, 415.8) path yes
+ZZG tick 4280: the player's card.9 (0.1, 740.1, 417.0) path yes
+ZZG tick 4281: the player's card.9 (0.0, 740.1, 417.8) path yes
+ZZG tick 4282: the player's card.9 (0.0, 740.1, 418.0) path no
+ZZG tick 4295: the player's card.48 (46.8, 869.4, -246.8) path yes
+ZZG tick 4296: the player's card.48 (48.0, 880.8, -217.0) path yes
+ZZG tick 4297: the player's card.48 (49.2, 890.3, -187.3) path yes
+ZZG tick 4298: the player's card.48 (50.5, 897.9, -157.5) path yes
+ZZG tick 4299: the player's card.48 (51.7, 903.6, -127.8) path yes
+ZZG tick 4300: the player's card.48 (52.9, 907.5, -98.1) path yes
+ZZG tick 4301: the player's card.48 (54.1, 909.4, -68.3) path yes
+ZZG tick 4302: the player's card.48 (55.3, 909.5, -38.6) path yes
+ZZG tick 4303: the player's card.48 (56.5, 907.8, -8.8) path yes
+ZZG tick 4304: the player's card.48 (57.8, 904.1, 20.9) path yes
+ZZG tick 4305: the player's card.48 (59.0, 898.6, 50.6) path yes
+ZZG tick 4306: the player's card.48 (60.2, 891.2, 80.4) path yes
+ZZG tick 4307: the player's card.48 (61.4, 881.9, 110.1) path yes
+ZZG tick 4308: the player's card.48 (62.6, 870.8, 139.9) path yes
+ZZG tick 4309: the player's card.48 (63.8, 857.7, 169.6) path yes
+ZZG tick 4310: the player's card.48 (65.1, 842.8, 199.4) path yes
+ZZG tick 4311: the player's card.48 (66.3, 826.0, 229.1) path yes
+ZZG tick 4312: the player's card.48 (67.5, 807.4, 258.8) path yes
+ZZG tick 4313: the player's card.48 (68.7, 786.8, 288.6) path yes
+ZZG tick 4314: the player's card.48 (69.9, 764.4, 318.3) path yes
+ZZG tick 4315: the player's card.48 (71.1, 740.1, 348.1) path yes
+ZZG tick 4316: the player's card.48 (71.5, 740.1, 356.0) path yes
+ZZG tick 4317: the player's card.48 (71.8, 740.1, 363.5) path yes
+ZZG tick 4318: the player's card.48 (72.1, 740.1, 370.6) path yes
+ZZG tick 4319: the player's card.48 (72.3, 740.1, 377.1) path yes
+ZZG tick 4320: the player's card.48 (72.6, 740.1, 383.2) path yes
+ZZG tick 4321: the player's card.48 (72.8, 740.1, 388.7) path yes
+ZZG tick 4322: the player's card.48 (73.0, 740.1, 393.8) path yes
+ZZG tick 4323: the player's card.48 (73.2, 740.1, 398.4) path yes
+ZZG tick 4324: the player's card.48 (73.4, 740.1, 402.5) path yes
+ZZG tick 4325: the player's card.48 (73.5, 740.1, 406.1) path yes
+ZZG tick 4326: the player's card.48 (73.6, 740.1, 409.3) path yes
+ZZG tick 4327: the player's card.48 (73.8, 740.1, 411.9) path yes
+ZZG tick 4328: the player's card.48 (73.8, 740.1, 414.1) path yes
+ZZG tick 4329: the player's card.48 (73.9, 740.1, 415.8) path yes
+ZZG tick 4330: the player's card.48 (74.0, 740.1, 417.0) path yes
+ZZG tick 4331: the player's card.48 (74.0, 740.1, 417.8) path yes
+ZZG tick 4332: the player's card.48 (74.0, 740.1, 418.0) path no
+ZZG tick 4346: the player's card.21 (50.2, 850.7, -249.2) path yes
+ZZG tick 4347: the player's card.21 (54.6, 863.2, -219.3) path yes
+ZZG tick 4348: the player's card.21 (58.9, 873.8, -189.4) path yes
+ZZG tick 4349: the player's card.21 (63.3, 882.5, -159.5) path yes
+ZZG tick 4350: the player's card.21 (67.7, 889.3, -129.6) path yes
+ZZG tick 4351: the player's card.21 (72.1, 894.2, -99.7) path yes
+ZZG tick 4352: the player's card.21 (76.5, 897.2, -69.8) path yes
+ZZG tick 4353: the player's card.21 (80.9, 898.3, -39.9) path yes
+ZZG tick 4354: the player's card.21 (85.2, 897.5, -10.0) path yes
+ZZG tick 4355: the player's card.21 (89.6, 894.8, 19.9) path yes
+ZZG tick 4356: the player's card.21 (94.0, 890.2, 49.8) path yes
+ZZG tick 4357: the player's card.21 (98.4, 883.8, 79.7) path yes
+ZZG tick 4358: the player's card.21 (102.8, 875.4, 109.6) path yes
+ZZG tick 4359: the player's card.21 (107.2, 865.1, 139.5) path yes
+ZZG tick 4360: the player's card.21 (111.5, 853.0, 169.4) path yes
+ZZG tick 4361: the player's card.21 (115.9, 838.9, 199.3) path yes
+ZZG tick 4362: the player's card.21 (120.3, 822.9, 229.2) path yes
+ZZG tick 4363: the player's card.21 (124.7, 805.1, 259.0) path yes
+ZZG tick 4364: the player's card.21 (129.1, 785.3, 288.9) path yes
+ZZG tick 4365: the player's card.21 (133.5, 763.7, 318.8) path yes
+ZZG tick 4366: the player's card.21 (137.8, 740.1, 348.7) path yes
+ZZG tick 4367: the player's card.21 (139.0, 740.1, 356.6) path yes
+ZZG tick 4368: the player's card.21 (140.1, 740.1, 364.1) path yes
+ZZG tick 4369: the player's card.21 (141.1, 740.1, 371.0) path yes
+ZZG tick 4370: the player's card.21 (142.1, 740.1, 377.5) path yes
+ZZG tick 4371: the player's card.21 (142.9, 740.1, 383.5) path yes
+ZZG tick 4372: the player's card.21 (143.7, 740.1, 389.0) path yes
+ZZG tick 4373: the player's card.21 (144.5, 740.1, 394.0) path yes
+ZZG tick 4374: the player's card.21 (145.2, 740.1, 398.6) path yes
+ZZG tick 4375: the player's card.21 (145.8, 740.1, 402.7) path yes
+ZZG tick 4376: the player's card.21 (146.3, 740.1, 406.3) path yes
+ZZG tick 4377: the player's card.21 (146.7, 740.1, 409.4) path yes
+ZZG tick 4378: the player's card.21 (147.1, 740.1, 412.0) path yes
+ZZG tick 4379: the player's card.21 (147.4, 740.1, 414.2) path yes
+ZZG tick 4380: the player's card.21 (147.7, 740.1, 415.8) path yes
+ZZG tick 4381: the player's card.21 (147.9, 740.1, 417.0) path yes
+ZZG tick 4382: the player's card.21 (148.0, 740.1, 417.8) path yes
+ZZG tick 4383: the player's card.21 (148.0, 740.1, 418.0) path no
+ZZG tick 6973: the player's card.20 (-27.0, 743.4, -367.0) path yes
+ZZG tick 6973: the player's card.25 (-27.0, 744.3, -367.0) path yes
+ZZG tick 6973: the player's card.43 (-27.0, 746.7, -367.0) path yes
+ZZG tick 7004: the player's card.25 (-31.6, 762.6, -337.2) path yes
+ZZG tick 7005: the player's card.25 (-36.2, 779.2, -307.3) path yes
+ZZG tick 7006: the player's card.25 (-40.8, 794.3, -277.5) path yes
+ZZG tick 7007: the player's card.25 (-45.4, 807.7, -247.7) path yes
+ZZG tick 7008: the player's card.25 (-50.0, 819.5, -217.9) path yes
+ZZG tick 7009: the player's card.25 (-54.6, 829.8, -188.0) path yes
+ZZG tick 7010: the player's card.20 (-26.0, 761.6, -337.2) path yes
+ZZG tick 7010: the player's card.25 (-59.2, 838.4, -158.2) path yes
+ZZG tick 7011: the player's card.20 (-25.0, 778.1, -307.4) path yes
+ZZG tick 7011: the player's card.25 (-63.8, 845.4, -128.4) path yes
+ZZG tick 7012: the player's card.20 (-23.9, 793.0, -277.6) path yes
+ZZG tick 7012: the player's card.25 (-68.4, 850.9, -98.6) path yes
+ZZG tick 7013: the player's card.20 (-22.9, 806.4, -247.8) path yes
+ZZG tick 7013: the player's card.25 (-73.0, 854.7, -68.7) path yes
+ZZG tick 7014: the player's card.20 (-21.9, 818.1, -218.0) path yes
+ZZG tick 7014: the player's card.25 (-77.6, 856.9, -38.9) path yes
+ZZG tick 7015: the player's card.20 (-20.9, 828.3, -188.2) path yes
+ZZG tick 7015: the player's card.25 (-82.2, 857.6, -9.1) path yes
+ZZG tick 7016: the player's card.20 (-19.8, 836.9, -158.4) path yes
+ZZG tick 7016: the player's card.25 (-86.8, 856.6, 20.7) path yes
+ZZG tick 7016: the player's card.43 (-20.3, 765.1, -337.1) path yes
+ZZG tick 7017: the player's card.20 (-18.8, 843.9, -128.7) path yes
+ZZG tick 7017: the player's card.25 (-91.4, 854.0, 50.6) path yes
+ZZG tick 7017: the player's card.43 (-13.7, 781.8, -307.3) path yes
+ZZG tick 7018: the player's card.20 (-17.8, 849.3, -98.9) path yes
+ZZG tick 7018: the player's card.25 (-96.0, 849.8, 80.4) path yes
+ZZG tick 7018: the player's card.43 (-7.0, 796.9, -277.4) path yes
+ZZG tick 7019: the player's card.20 (-16.8, 853.2, -69.1) path yes
+ZZG tick 7019: the player's card.25 (-100.6, 844.0, 110.2) path yes
+ZZG tick 7019: the player's card.43 (-0.4, 810.4, -247.6) path yes
+ZZG tick 7020: the player's card.20 (-15.7, 855.4, -39.3) path yes
+ZZG tick 7020: the player's card.25 (-105.2, 836.7, 140.0) path yes
+ZZG tick 7020: the player's card.43 (6.3, 822.2, -217.7) path yes
+ZZG tick 7021: the player's card.20 (-14.7, 856.1, -9.5) path yes
+ZZG tick 7021: the player's card.25 (-109.8, 827.7, 169.9) path yes
+ZZG tick 7021: the player's card.43 (12.9, 832.5, -187.8) path yes
+ZZG tick 7022: the player's card.20 (-13.7, 855.1, 20.3) path yes
+ZZG tick 7022: the player's card.25 (-114.3, 817.1, 199.7) path yes
+ZZG tick 7022: the player's card.43 (19.6, 841.1, -158.0) path yes
+ZZG tick 7023: the player's card.20 (-12.7, 852.6, 50.1) path yes
+ZZG tick 7023: the player's card.25 (-118.9, 804.9, 229.5) path yes
+ZZG tick 7023: the player's card.43 (26.3, 848.1, -128.1) path yes
+ZZG tick 7024: the player's card.20 (-11.6, 848.5, 79.9) path yes
+ZZG tick 7024: the player's card.25 (-123.5, 791.1, 259.3) path yes
+ZZG tick 7024: the player's card.43 (32.9, 853.5, -98.2) path yes
+ZZG tick 7025: the player's card.20 (-10.6, 842.8, 109.7) path yes
+ZZG tick 7025: the player's card.25 (-128.1, 775.7, 289.2) path yes
+ZZG tick 7025: the player's card.43 (39.6, 857.3, -68.4) path yes
+ZZG tick 7026: the player's card.20 (-9.6, 835.5, 139.5) path yes
+ZZG tick 7026: the player's card.25 (-132.7, 758.7, 319.0) path yes
+ZZG tick 7026: the player's card.43 (46.2, 859.4, -38.5) path yes
+ZZG tick 7027: the player's card.20 (-8.6, 826.7, 169.3) path yes
+ZZG tick 7027: the player's card.25 (-137.3, 740.1, 348.8) path yes
+ZZG tick 7027: the player's card.43 (52.9, 860.0, -8.7) path yes
+ZZG tick 7028: the player's card.20 (-7.5, 816.2, 199.1) path yes
+ZZG tick 7028: the player's card.25 (-138.6, 740.1, 356.7) path yes
+ZZG tick 7028: the player's card.43 (59.5, 858.9, 21.2) path yes
+ZZG tick 7029: the player's card.20 (-6.5, 804.2, 228.9) path yes
+ZZG tick 7029: the player's card.25 (-139.7, 740.1, 364.1) path yes
+ZZG tick 7029: the player's card.43 (66.2, 856.2, 51.1) path yes
+ZZG tick 7030: the player's card.20 (-5.5, 790.5, 258.7) path yes
+ZZG tick 7030: the player's card.25 (-140.8, 740.1, 371.1) path yes
+ZZG tick 7030: the player's card.43 (72.9, 851.9, 80.9) path yes
+ZZG tick 7031: the player's card.20 (-4.5, 775.3, 288.5) path yes
+ZZG tick 7031: the player's card.25 (-141.8, 740.1, 377.5) path yes
+ZZG tick 7031: the player's card.43 (79.5, 845.9, 110.8) path yes
+ZZG tick 7032: the player's card.20 (-3.4, 758.5, 318.2) path yes
+ZZG tick 7032: the player's card.25 (-142.7, 740.1, 383.5) path yes
+ZZG tick 7032: the player's card.43 (86.2, 838.4, 140.6) path yes
+ZZG tick 7033: the player's card.20 (-2.4, 740.1, 348.0) path yes
+ZZG tick 7033: the player's card.25 (-143.5, 740.1, 389.0) path yes
+ZZG tick 7033: the player's card.43 (92.8, 829.2, 170.5) path yes
+ZZG tick 7034: the player's card.20 (-2.1, 740.1, 356.0) path yes
+ZZG tick 7034: the player's card.25 (-144.3, 740.1, 394.1) path yes
+ZZG tick 7034: the player's card.43 (99.5, 818.4, 200.4) path yes
+ZZG tick 7035: the player's card.20 (-1.9, 740.1, 363.5) path yes
+ZZG tick 7035: the player's card.25 (-145.0, 740.1, 398.6) path yes
+ZZG tick 7035: the player's card.43 (106.1, 806.0, 230.2) path yes
+ZZG tick 7036: the player's card.20 (-1.6, 740.1, 370.6) path yes
+ZZG tick 7036: the player's card.25 (-145.6, 740.1, 402.7) path yes
+ZZG tick 7036: the player's card.43 (112.8, 791.9, 260.1) path yes
+ZZG tick 7037: the player's card.20 (-1.4, 740.1, 377.1) path yes
+ZZG tick 7037: the player's card.25 (-146.2, 740.1, 406.3) path yes
+ZZG tick 7037: the player's card.43 (119.5, 776.3, 290.0) path yes
+ZZG tick 7038: the player's card.20 (-1.2, 740.1, 383.1) path yes
+ZZG tick 7038: the player's card.25 (-146.7, 740.1, 409.4) path yes
+ZZG tick 7038: the player's card.43 (126.1, 759.0, 319.8) path yes
+ZZG tick 7039: the player's card.20 (-1.0, 740.1, 388.7) path yes
+ZZG tick 7039: the player's card.25 (-147.1, 740.1, 412.0) path yes
+ZZG tick 7039: the player's card.43 (132.8, 740.1, 349.7) path yes
+ZZG tick 7040: the player's card.20 (-0.8, 740.1, 393.8) path yes
+ZZG tick 7040: the player's card.25 (-147.4, 740.1, 414.2) path yes
+ZZG tick 7040: the player's card.43 (134.5, 740.1, 357.5) path yes
+ZZG tick 7041: the player's card.20 (-0.7, 740.1, 398.4) path yes
+ZZG tick 7041: the player's card.25 (-147.7, 740.1, 415.8) path yes
+ZZG tick 7041: the player's card.43 (136.1, 740.1, 364.8) path yes
+ZZG tick 7042: the player's card.20 (-0.5, 740.1, 402.5) path yes
+ZZG tick 7042: the player's card.25 (-147.9, 740.1, 417.0) path yes
+ZZG tick 7042: the player's card.43 (137.7, 740.1, 371.7) path yes
+ZZG tick 7043: the player's card.20 (-0.4, 740.1, 406.1) path yes
+ZZG tick 7043: the player's card.25 (-148.0, 740.1, 417.8) path yes
+ZZG tick 7043: the player's card.43 (139.1, 740.1, 378.0) path yes
+ZZG tick 7044: the player's card.20 (-0.3, 740.1, 409.3) path yes
+ZZG tick 7044: the player's card.25 (-148.0, 740.1, 418.0) path no
+ZZG tick 7044: the player's card.43 (140.4, 740.1, 384.0) path yes
+ZZG tick 7045: the player's card.20 (-0.2, 740.1, 411.9) path yes
+ZZG tick 7045: the player's card.43 (141.6, 740.1, 389.4) path yes
+ZZG tick 7046: the player's card.20 (-0.1, 740.1, 414.1) path yes
+ZZG tick 7046: the player's card.43 (142.7, 740.1, 394.4) path yes
+ZZG tick 7047: the player's card.20 (-0.1, 740.1, 415.8) path yes
+ZZG tick 7047: the player's card.43 (143.7, 740.1, 398.9) path yes
+ZZG tick 7048: the player's card.20 (-0.0, 740.1, 417.0) path yes
+ZZG tick 7048: the player's card.43 (144.6, 740.1, 402.9) path yes
+ZZG tick 7049: the player's card.20 (-0.0, 740.1, 417.8) path yes
+ZZG tick 7049: the player's card.43 (145.4, 740.1, 406.4) path yes
+ZZG tick 7050: the player's card.20 (0.0, 740.1, 418.0) path no
+ZZG tick 7050: the player's card.43 (146.1, 740.1, 409.5) path yes
+ZZG tick 7051: the player's card.43 (146.7, 740.1, 412.1) path yes
+ZZG tick 7052: the player's card.43 (147.2, 740.1, 414.2) path yes
+ZZG tick 7053: the player's card.43 (147.5, 740.1, 415.9) path yes
+ZZG tick 7054: the player's card.43 (147.8, 740.1, 417.1) path yes
+ZZG tick 7055: the player's card.43 (147.9, 740.1, 417.8) path yes
+ZZG tick 7056: the player's card.43 (148.0, 740.1, 418.0) path no
+ZZG tick 7850: the player's card.38 (68.1, 781.8, 399.5) path yes
+ZZG tick 7850: the player's card.48 (57.0, 781.2, 405.3) path yes
+ZZG tick 7851: the player's card.38 (39.7, 773.4, 403.2) path yes
+ZZG tick 7851: the player's card.48 (60.4, 773.0, 407.8) path yes
+ZZG tick 7852: the player's card.38 (2.7, 762.6, 408.0) path yes
+ZZG tick 7852: the player's card.48 (64.8, 762.3, 411.1) path yes
+ZZG tick 7853: the player's card.38 (-34.2, 751.8, 412.8) path yes
+ZZG tick 7853: the player's card.48 (69.2, 751.6, 414.4) path yes
+ZZG tick 7854: the player's card.38 (-62.6, 743.5, 416.5) path yes
+ZZG tick 7854: the player's card.48 (72.6, 743.4, 417.0) path yes
+ZZG tick 7855: the player's card.38 (-74.0, 740.1, 418.0) path no
+ZZG tick 7855: the player's card.48 (74.0, 740.1, 418.0) path no
+ZZG tick 8010: the player's card.20 (-2.9, 787.2, 11.0) path yes
+ZZG tick 8010: the player's card.25 (29.5, 783.4, 23.1) path yes
+ZZG tick 8010: the player's card.38 (14.3, 787.1, 13.5) path yes
+ZZG tick 8010: the player's card.43 (-33.6, 781.2, 27.8) path yes
+ZZG tick 8010: the player's card.48 (-19.7, 784.3, 16.0) path yes
+ZZG tick 8011: the player's card.20 (-2.8, 785.0, 12.5) path yes
+ZZG tick 8011: the player's card.25 (-6.5, 774.8, 22.1) path yes
+ZZG tick 8011: the player's card.38 (-3.9, 784.9, 14.5) path yes
+ZZG tick 8011: the player's card.43 (2.2, 773.0, 25.9) path yes
+ZZG tick 8011: the player's card.48 (-1.4, 777.8, 16.5) path yes
+ZZG tick 8012: the player's card.20 (-2.7, 782.1, 14.4) path yes
+ZZG tick 8012: the player's card.25 (-53.3, 763.5, 20.9) path yes
+ZZG tick 8012: the player's card.38 (-27.5, 782.1, 15.7) path yes
+ZZG tick 8012: the player's card.43 (48.8, 762.3, 23.4) path yes
+ZZG tick 8012: the player's card.48 (22.3, 769.5, 17.0) path yes
+ZZG tick 8013: the player's card.20 (-2.6, 779.2, 16.3) path yes
+ZZG tick 8013: the player's card.25 (-100.1, 752.3, 19.6) path yes
+ZZG tick 8013: the player's card.38 (-51.1, 779.2, 16.9) path yes
+ZZG tick 8013: the player's card.43 (95.4, 751.6, 20.9) path yes
+ZZG tick 8013: the player's card.48 (46.0, 761.1, 17.6) path yes
+ZZG tick 8014: the player's card.20 (-2.5, 777.0, 17.7) path yes
+ZZG tick 8014: the player's card.25 (-136.1, 743.6, 18.7) path yes
+ZZG tick 8014: the player's card.38 (-69.2, 777.0, 17.9) path yes
+ZZG tick 8014: the player's card.43 (131.2, 743.4, 19.0) path yes
+ZZG tick 8014: the player's card.48 (64.2, 754.7, 18.1) path yes
+ZZG tick 8015: the player's card.20 (-2.5, 776.1, 18.3) path no
+ZZG tick 8015: the player's card.25 (-150.5, 740.1, 18.3) path no
+ZZG tick 8015: the player's card.38 (-76.5, 776.1, 18.3) path no
+ZZG tick 8015: the player's card.43 (145.5, 740.1, 18.3) path no
+ZZG tick 8015: the player's card.48 (71.5, 752.1, 18.3) path no
+ZZG tick 8571: a move begins: stack.Donnie.10, Donnie pot, first 8570, nth 0 of 9
+ZZG tick 8571: a move begins: stack.Donnie.12, Donnie pot, first 8570, nth 3 of 9
+ZZG tick 8571: a move begins: stack.Donnie.13, Donnie pot, first 8570, nth 1 of 9
+ZZG tick 8571: a move begins: stack.Donnie.14, Donnie pot, first 8570, nth 7 of 9
+ZZG tick 8571: a move begins: stack.You.12, Donnie pot, first 8570, nth 6 of 9
+ZZG tick 8571: a move begins: stack.You.14, Donnie pot, first 8570, nth 8 of 9
+ZZG tick 8571: a move begins: stack.Vince.14, Donnie pot, first 8570, nth 5 of 9
+ZZG tick 8571: a move begins: stack.Sal.12, Donnie pot, first 8570, nth 2 of 9
+ZZG tick 8571: a move begins: stack.Sal.14, Donnie pot, first 8570, nth 4 of 9
+ZZG tick 8691: a move begins: card.0, Sal gather, first 8690, nth 0 of 27
+ZZG tick 8691: a move begins: card.1, Sal gather, first 8690, nth 1 of 27
+ZZG tick 8691: a move begins: card.3, Sal gather, first 8690, nth 2 of 27
+ZZG tick 8691: a move begins: card.7, Sal gather, first 8690, nth 3 of 27
+ZZG tick 8691: a move begins: card.9, Sal gather, first 8690, nth 4 of 27
+ZZG tick 8691: a move begins: card.12, Sal gather, first 8690, nth 5 of 27
+ZZG tick 8691: a move begins: card.13, Sal gather, first 8690, nth 6 of 27
+ZZG tick 8691: a move begins: card.14, Sal gather, first 8690, nth 7 of 27
+ZZG tick 8691: a move begins: card.17, Sal gather, first 8690, nth 8 of 27
+ZZG tick 8691: a move begins: card.18, Sal gather, first 8690, nth 9 of 27
+ZZG tick 8691: a move begins: card.20, Sal gather, first 8690, nth 10 of 27
+ZZG tick 8691: a move begins: card.21, Sal gather, first 8690, nth 11 of 27
+ZZG tick 8691: a move begins: card.24, Sal gather, first 8690, nth 12 of 27
+ZZG tick 8691: a move begins: card.25, Sal gather, first 8690, nth 13 of 27
+ZZG tick 8691: a move begins: card.27, Sal gather, first 8690, nth 14 of 27
+ZZG tick 8691: a move begins: card.30, Sal gather, first 8690, nth 15 of 27
+ZZG tick 8691: a move begins: card.32, Sal gather, first 8690, nth 16 of 27
+ZZG tick 8691: a move begins: card.33, Sal gather, first 8690, nth 17 of 27
+ZZG tick 8691: card.33 drawn (440.8, 999.5, -3.5) mm, step 24.7 mm, part stands; world's place (440.8, 999.5, -3.5), where air; no steps on a move; Donnie drum the rail since 8660; stamps {"spot":"deck","seat":"","slot":42,"path":true,"pathT0":8690,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.0162,"landZ":-0.4198,"fromYaw":1.9239877522819762,"pathThen":"","fanUp":27,"fanDx":0.4570828005478683,"fanDy":0.061724883422586085,"fanDz":0.5139001998096296,"fanI":1,"fanN":3,"fanSeat":"Donnie","mvSeat":"Sal","mvKind":"gather","mvFirst":8690,"mvNth":17,"mvOf":27,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"fanOf":28,"fanAt":8690,"mvRide":0.02466169215901785}
+ZZG tick 8691: a move begins: card.35, Sal gather, first 8690, nth 18 of 27
+ZZG tick 8691: a move begins: card.36, Sal gather, first 8690, nth 19 of 27
+ZZG tick 8691: a move begins: card.37, Sal gather, first 8690, nth 20 of 27
+ZZG tick 8691: a move begins: card.38, Sal gather, first 8690, nth 21 of 27
+ZZG tick 8691: a move begins: card.39, Sal gather, first 8690, nth 22 of 27
+ZZG tick 8691: a move begins: card.42, Sal gather, first 8690, nth 23 of 27
+ZZG tick 8691: a move begins: card.43, Sal gather, first 8690, nth 24 of 27
+ZZG tick 8691: a move begins: card.48, Sal gather, first 8690, nth 25 of 27
+ZZG tick 8691: a move begins: card.50, Sal gather, first 8690, nth 26 of 27
+ZZG tick 8692: card.33 drawn (424.4, 997.3, -21.8) mm, step 24.7 mm, part stands; world's place (423.2, 992.8, -15.7), where air; no steps on a move; Donnie drum the rail since 8660; stamps {"spot":"deck","seat":"","slot":42,"path":true,"pathT0":8690,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.0162,"landZ":-0.4198,"fromYaw":1.9239877522819762,"pathThen":"","fanUp":26,"fanDx":0.4570828005478683,"fanDy":0.061724883422586085,"fanDz":0.5139001998096296,"fanI":1,"fanN":3,"fanSeat":"Donnie","mvSeat":"Sal","mvKind":"gather","mvFirst":8690,"mvNth":17,"mvOf":27,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"fanOf":28,"fanAt":8690,"mvRide":0.02466169215901785}
+ZZG tick 8693: card.33 drawn (382.0, 991.6, -69.5) mm, step 64.1 mm, part stands; world's place (405.6, 984.4, -28.0), where air; move first 8690, nth 17 of 27, from (0.0, 940.0, -499.0), to (-27.0, 747.6, -367.0), cutAt none, top (0.0, 940.0, -499.0), ride 0.02466169215901785; touch 8702, letGo 8718, hold -; Donnie drum the rail since 8660; stamps {"spot":"deck","seat":"","slot":42,"path":true,"pathT0":8690,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.0162,"landZ":-0.4198,"fromYaw":1.9239877522819762,"pathThen":"","fanUp":25,"fanDx":0.4570828005478683,"fanDy":0.061724883422586085,"fanDz":0.5139001998096296,"fanI":1,"fanN":3,"fanSeat":"Donnie","mvSeat":"Sal","mvKind":"gather","mvFirst":8690,"mvNth":17,"mvOf":27,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"fanOf":28,"fanAt":8690,"mvRide":0.02466169215901785,"mvAction":"gather the cards","mvVariant":0,"mvSince":8692,"mvKnown":8692,"mvCut":null}
+ZZG tick 8694: card.33 drawn (339.5, 985.9, -117.2) mm, step 64.1 mm, part stands; world's place (388.0, 974.2, -40.2), where air; move first 8690, nth 17 of 27, from (0.0, 940.0, -499.0), to (-27.0, 747.6, -367.0), cutAt none, top (0.0, 940.0, -499.0), ride 0.02466169215901785; touch 8702, letGo 8718, hold -; Donnie drum the rail since 8660; stamps {"spot":"deck","seat":"","slot":42,"path":true,"pathT0":8690,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.0162,"landZ":-0.4198,"fromYaw":1.9239877522819762,"pathThen":"","fanUp":24,"fanDx":0.4570828005478683,"fanDy":0.061724883422586085,"fanDz":0.5139001998096296,"fanI":1,"fanN":3,"fanSeat":"Donnie","mvSeat":"Sal","mvKind":"gather","mvFirst":8690,"mvNth":17,"mvOf":27,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"fanOf":28,"fanAt":8690,"mvRide":0.02466169215901785,"mvAction":"gather the cards","mvVariant":0,"mvSince":8692,"mvKnown":8692,"mvCut":null}
+ZZG tick 8695: card.33 drawn (297.1, 980.1, -165.0) mm, step 64.1 mm, part stands; world's place (370.5, 962.3, -52.5), where air; move first 8690, nth 17 of 27, from (0.0, 940.0, -499.0), to (-27.0, 747.6, -367.0), cutAt none, top (0.0, 940.0, -499.0), ride 0.02466169215901785; touch 8702, letGo 8718, hold -; Donnie drum the rail since 8660; stamps {"spot":"deck","seat":"","slot":42,"path":true,"pathT0":8690,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.0162,"landZ":-0.4198,"fromYaw":1.9239877522819762,"pathThen":"","fanUp":23,"fanDx":0.4570828005478683,"fanDy":0.061724883422586085,"fanDz":0.5139001998096296,"fanI":1,"fanN":3,"fanSeat":"Donnie","mvSeat":"Sal","mvKind":"gather","mvFirst":8690,"mvNth":17,"mvOf":27,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"fanOf":28,"fanAt":8690,"mvRide":0.02466169215901785,"mvAction":"gather the cards","mvVariant":0,"mvSince":8692,"mvKnown":8692,"mvCut":null}
+ZZG tick 8696: card.33 drawn (254.7, 974.4, -212.7) mm, step 64.1 mm, part stands; world's place (352.9, 948.8, -64.8), where air; move first 8690, nth 17 of 27, from (0.0, 940.0, -499.0), to (-27.0, 747.6, -367.0), cutAt none, top (0.0, 940.0, -499.0), ride 0.02466169215901785; touch 8702, letGo 8718, hold -; Donnie drum the rail since 8660; stamps {"spot":"deck","seat":"","slot":42,"path":true,"pathT0":8690,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.0162,"landZ":-0.4198,"fromYaw":1.9239877522819762,"pathThen":"","fanUp":22,"fanDx":0.4570828005478683,"fanDy":0.061724883422586085,"fanDz":0.5139001998096296,"fanI":1,"fanN":3,"fanSeat":"Donnie","mvSeat":"Sal","mvKind":"gather","mvFirst":8690,"mvNth":17,"mvOf":27,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"fanOf":28,"fanAt":8690,"mvRide":0.02466169215901785,"mvAction":"gather the cards","mvVariant":0,"mvSince":8692,"mvKnown":8692,"mvCut":null}
+ZZG tick 8697: card.33 drawn (212.2, 968.7, -260.4) mm, step 64.1 mm, part stands; world's place (335.3, 933.5, -77.0), where air; move first 8690, nth 17 of 27, from (0.0, 940.0, -499.0), to (-27.0, 747.6, -367.0), cutAt none, top (0.0, 940.0, -499.0), ride 0.02466169215901785; touch 8702, letGo 8718, hold -; Donnie drum the rail since 8660; stamps {"spot":"deck","seat":"","slot":42,"path":true,"pathT0":8690,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.0162,"landZ":-0.4198,"fromYaw":1.9239877522819762,"pathThen":"","fanUp":21,"fanDx":0.4570828005478683,"fanDy":0.061724883422586085,"fanDz":0.5139001998096296,"fanI":1,"fanN":3,"fanSeat":"Donnie","mvSeat":"Sal","mvKind":"gather","mvFirst":8690,"mvNth":17,"mvOf":27,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"fanOf":28,"fanAt":8690,"mvRide":0.02466169215901785,"mvAction":"gather the cards","mvVariant":0,"mvSince":8692,"mvKnown":8692,"mvCut":null}
+ZZG tick 8698: card.33 drawn (169.8, 962.9, -308.1) mm, step 64.1 mm, part stands; world's place (317.8, 916.5, -89.3), where air; move first 8690, nth 17 of 27, from (0.0, 940.0, -499.0), to (-27.0, 747.6, -367.0), cutAt none, top (0.0, 940.0, -499.0), ride 0.02466169215901785; touch 8702, letGo 8718, hold -; Donnie drum the rail since 8660; stamps {"spot":"deck","seat":"","slot":42,"path":true,"pathT0":8690,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.0162,"landZ":-0.4198,"fromYaw":1.9239877522819762,"pathThen":"","fanUp":20,"fanDx":0.4570828005478683,"fanDy":0.061724883422586085,"fanDz":0.5139001998096296,"fanI":1,"fanN":3,"fanSeat":"Donnie","mvSeat":"Sal","mvKind":"gather","mvFirst":8690,"mvNth":17,"mvOf":27,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"fanOf":28,"fanAt":8690,"mvRide":0.02466169215901785,"mvAction":"gather the cards","mvVariant":0,"mvSince":8692,"mvKnown":8692,"mvCut":null}
+ZZG tick 8699: card.33 drawn (127.3, 957.2, -355.8) mm, step 64.1 mm, part stands; world's place (300.2, 897.8, -101.5), where air; move first 8690, nth 17 of 27, from (0.0, 940.0, -499.0), to (-27.0, 747.6, -367.0), cutAt none, top (0.0, 940.0, -499.0), ride 0.02466169215901785; touch 8702, letGo 8718, hold -; Donnie drum the rail since 8660; stamps {"spot":"deck","seat":"","slot":42,"path":true,"pathT0":8690,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.0162,"landZ":-0.4198,"fromYaw":1.9239877522819762,"pathThen":"","fanUp":19,"fanDx":0.4570828005478683,"fanDy":0.061724883422586085,"fanDz":0.5139001998096296,"fanI":1,"fanN":3,"fanSeat":"Donnie","mvSeat":"Sal","mvKind":"gather","mvFirst":8690,"mvNth":17,"mvOf":27,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"fanOf":28,"fanAt":8690,"mvRide":0.02466169215901785,"mvAction":"gather the cards","mvVariant":0,"mvSince":8692,"mvKnown":8692,"mvCut":null}
+ZZG tick 8700: card.33 drawn (84.9, 951.5, -403.6) mm, step 64.1 mm, part stands; world's place (282.6, 877.3, -113.8), where air; move first 8690, nth 17 of 27, from (0.0, 940.0, -499.0), to (-27.0, 747.6, -367.0), cutAt none, top (0.0, 940.0, -499.0), ride 0.02466169215901785; touch 8702, letGo 8718, hold -; Donnie drum the rail since 8660; stamps {"spot":"deck","seat":"","slot":42,"path":true,"pathT0":8690,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.0162,"landZ":-0.4198,"fromYaw":1.9239877522819762,"pathThen":"","fanUp":18,"fanDx":0.4570828005478683,"fanDy":0.061724883422586085,"fanDz":0.5139001998096296,"fanI":1,"fanN":3,"fanSeat":"Donnie","mvSeat":"Sal","mvKind":"gather","mvFirst":8690,"mvNth":17,"mvOf":27,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"fanOf":28,"fanAt":8690,"mvRide":0.02466169215901785,"mvAction":"gather the cards","mvVariant":0,"mvSince":8692,"mvKnown":8692,"mvCut":null}
+ZZG tick 8701: card.33 drawn (42.4, 945.7, -451.3) mm, step 64.1 mm, part stands; world's place (265.1, 855.2, -126.1), where air; move first 8690, nth 17 of 27, from (0.0, 940.0, -499.0), to (-27.0, 747.6, -367.0), cutAt none, top (0.0, 940.0, -499.0), ride 0.02466169215901785; touch 8702, letGo 8718, hold -; Donnie drum the rail since 8660; stamps {"spot":"deck","seat":"","slot":42,"path":true,"pathT0":8690,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.0162,"landZ":-0.4198,"fromYaw":1.9239877522819762,"pathThen":"","fanUp":17,"fanDx":0.4570828005478683,"fanDy":0.061724883422586085,"fanDz":0.5139001998096296,"fanI":1,"fanN":3,"fanSeat":"Donnie","mvSeat":"Sal","mvKind":"gather","mvFirst":8690,"mvNth":17,"mvOf":27,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"fanOf":28,"fanAt":8690,"mvRide":0.02466169215901785,"mvAction":"gather the cards","mvVariant":0,"mvSince":8692,"mvKnown":8692,"mvCut":null}
+ZZG tick 8702: card.33 drawn (0.0, 940.0, -499.0) mm, step 64.1 mm, part rides; world's place (247.5, 831.3, -138.3), where air; move first 8690, nth 17 of 27, from (0.0, 940.0, -499.0), to (-27.0, 747.6, -367.0), cutAt none, top (0.0, 940.0, -499.0), ride 0.02466169215901785; touch 8702, letGo 8718, hold (0.0, 960.0, -499.0); Donnie drum the rail since 8660; stamps {"spot":"deck","seat":"","slot":42,"path":true,"pathT0":8690,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.0162,"landZ":-0.4198,"fromYaw":1.9239877522819762,"pathThen":"","fanUp":16,"fanDx":0.4570828005478683,"fanDy":0.061724883422586085,"fanDz":0.5139001998096296,"fanI":1,"fanN":3,"fanSeat":"Donnie","mvSeat":"Sal","mvKind":"gather","mvFirst":8690,"mvNth":17,"mvOf":27,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"fanOf":28,"fanAt":8690,"mvRide":0.02466169215901785,"mvAction":"gather the cards","mvVariant":0,"mvSince":8692,"mvKnown":8692,"mvCut":null}
+ZZG tick 8703: card.33 drawn (-0.8, 943.1, -494.9) mm, step 5.2 mm, part rides; world's place (229.9, 805.8, -150.6), where air; move first 8690, nth 17 of 27, from (0.0, 940.0, -499.0), to (-27.0, 747.6, -367.0), cutAt none, top (0.0, 940.0, -499.0), ride 0.02466169215901785; touch 8702, letGo 8718, hold (-0.8, 963.1, -494.9); Donnie drum the rail since 8660; stamps {"spot":"deck","seat":"","slot":42,"path":true,"pathT0":8690,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.0162,"landZ":-0.4198,"fromYaw":1.9239877522819762,"pathThen":"","fanUp":15,"fanDx":0.4570828005478683,"fanDy":0.061724883422586085,"fanDz":0.5139001998096296,"fanI":1,"fanN":3,"fanSeat":"Donnie","mvSeat":"Sal","mvKind":"gather","mvFirst":8690,"mvNth":17,"mvOf":27,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"fanOf":28,"fanAt":8690,"mvRide":0.02466169215901785,"mvAction":"gather the cards","mvVariant":0,"mvSince":8692,"mvKnown":8692,"mvCut":null}
+ZZG tick 8704: card.33 drawn (-1.7, 946.2, -490.8) mm, step 5.2 mm, part rides; world's place (212.3, 778.5, -162.8), where air; move first 8690, nth 17 of 27, from (0.0, 940.0, -499.0), to (-27.0, 747.6, -367.0), cutAt none, top (0.0, 940.0, -499.0), ride 0.02466169215901785; touch 8702, letGo 8718, hold (-1.7, 966.2, -490.8); Donnie drum the rail since 8660; stamps {"spot":"deck","seat":"","slot":42,"path":true,"pathT0":8690,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.0162,"landZ":-0.4198,"fromYaw":1.9239877522819762,"pathThen":"","fanUp":14,"fanDx":0.4570828005478683,"fanDy":0.061724883422586085,"fanDz":0.5139001998096296,"fanI":1,"fanN":3,"fanSeat":"Donnie","mvSeat":"Sal","mvKind":"gather","mvFirst":8690,"mvNth":17,"mvOf":27,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"fanOf":28,"fanAt":8690,"mvRide":0.02466169215901785,"mvAction":"gather the cards","mvVariant":0,"mvSince":8692,"mvKnown":8692,"mvCut":null}
+ZZG tick 8705: card.33 drawn (-2.5, 949.4, -486.6) mm, step 5.2 mm, part rides; world's place (194.8, 776.3, -175.2), where air; move first 8690, nth 17 of 27, from (0.0, 940.0, -499.0), to (-27.0, 747.6, -367.0), cutAt none, top (0.0, 940.0, -499.0), ride 0.02466169215901785; touch 8702, letGo 8718, hold (-2.5, 969.4, -486.6); Donnie drum the rail since 8660; stamps {"spot":"deck","seat":"","slot":42,"path":true,"pathT0":8690,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.0162,"landZ":-0.4198,"fromYaw":1.9239877522819762,"pathThen":"","fanUp":13,"fanDx":0.4570828005478683,"fanDy":0.061724883422586085,"fanDz":0.5139001998096296,"fanI":1,"fanN":3,"fanSeat":"Donnie","mvSeat":"Sal","mvKind":"gather","mvFirst":8690,"mvNth":17,"mvOf":27,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"fanOf":28,"fanAt":8690,"mvRide":0.02466169215901785,"mvAction":"gather the cards","mvVariant":0,"mvSince":8692,"mvKnown":8692,"mvCut":null}
+
+ ✓ |unit| tests/zz_g9.test.ts (1 test) 7457ms
+     ✓ prints one thing's move as drawn  7455ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  18:41:42
+   Duration  10.24s (transform 2.00s, setup 0ms, import 2.57s, tests 7.46s, environment 0ms)
+
+EXIT 0
