@@ -184,9 +184,10 @@ async function renderOne(label, distDir, tier) {
       { seatEye: SEAT_EYE, w: W, h: H, cols: COLS },
     );
 
-    // 4. SPOKEN FRAME (D2.10 on night.later seed 1987 via fresh page.goto)
+    // 4. SPOKEN FRAME (A1.06 "cards" widest jawOpen=0.302 at 30fps frame 59 on night.first seed 1988)
+    console.log(`[${label} ${tier}] F1.03 done, loading A1.06...`);
     await page.goto(
-      `${served.address}?mode=capture&preset=night.later&line=D2.10&seed=1987&tier=${tier}&width=${W}&height=${H}`,
+      `${served.address}?mode=capture&preset=night.first&line=A1.06&seed=1988&tier=${tier}&width=${W}&height=${H}`,
       { waitUntil: "domcontentloaded" },
     );
     await page.waitForFunction(() => Boolean(window.vrPoker?.ready), null, { timeout: 90000 });
@@ -196,7 +197,7 @@ async function renderOne(label, distDir, tier) {
         await v.ready;
         v.setFormat(w, h);
         v.setCaptions(false);
-        const takeSpoken = await v.makeTake({ preset: "night.later", seed: 1987, captions: false, line: "D2.10" });
+        const takeSpoken = await v.makeTake({ preset: "night.first", seed: 1988, captions: false, line: "A1.06" });
         await v.loadTake(takeSpoken.text);
 
         let root = window.vrPokerWorld?.lights?.group;
@@ -271,7 +272,7 @@ async function renderOne(label, distDir, tier) {
           return { dataUrl, angleDeg: Number(angleDeg.toFixed(2)), gap };
         };
 
-        const bestFrame = 110;
+        const bestFrame = 59;
         await v.frame(bestFrame);
         const mount = root.getObjectByName("sal_head_mount");
         root.updateMatrixWorld(true);
@@ -284,7 +285,7 @@ async function renderOne(label, distDir, tier) {
         return {
           spoken_close: await captureAndMeasure(bestFrame, seatEye, closeTgt, 13.3, true),
           spoken_seat: await captureAndMeasure(bestFrame, seatEye, seatTgt, 24.0, false),
-          spoken_meta: { line: "D2.10", frame: bestFrame },
+          spoken_meta: { line: "A1.06", frame: bestFrame },
         };
       },
       { seatEye: SEAT_EYE, w: W, h: H, cols: COLS },
