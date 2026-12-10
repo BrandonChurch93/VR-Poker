@@ -1,0 +1,158 @@
+// zz.pairsinput8: the same read on the 8 pairs of the nights' first action (Vince tick 92, Donnie tick 116, seeds 3, 1987, 2, 1).
+// (from) zz.pairsinput6: zz.pairsinput on the other 6 of the 9 later pairs, one test a night (each night a test of its own from the start).
+// SCRATCH PROBE zz.pairsinput (after pairs9.read.txt; the men's glass and holds builder, Dec 10, 2026): on three of the 9
+// later pairs, WHICH thing handed to the faces makes the read under a look KEPT differ from the read under the same look
+// while it was ON. The men are drawn as zz.pairs9 draws them (rough, by steps, on every tick, the reach registered). The
+// faces' `turnAt` and `faceAt` are watched, not changed: on the step before the pair (tick T - 4) and on the pair's tick T
+// every asking for the man is held (the world, the seat and the body copied). An asking on T is matched to the asking on
+// T - 4 for the same step's tick (and the same place among the askings for that tick). For the first askings that differ,
+// each thing of the EARLIER asking is put into the LATER one, one at a time, and the faces asked again. A count on the
+// trial plus one probe file, not a proof. Nothing of src/ is changed.
+import { describe, expect, it, vi } from "vitest";
+
+const H = vi.hoisted(() => {
+  interface Call { fn: string; at: number; input: Record<string, unknown>; yaw: number; headYaw: number }
+  type Fn = (i: unknown) => { shoulders: { yaw: number }; head: { yaw: number } };
+  const P = { on: false, who: "", calls: [] as Call[], real: {} as Record<string, Fn> };
+  return { P };
+});
+vi.mock("../src/faces/face", async (importOriginal) => {
+  const m = (await importOriginal()) as Record<string, unknown>;
+  const wrap = (fn: string) => {
+    const orig = m[fn] as (i: unknown) => { shoulders: { yaw: number }; head: { yaw: number } };
+    H.P.real[fn] = orig;
+    return (input: Record<string, unknown>): unknown => {
+      const out = orig(input);
+      if (H.P.on && input.man === H.P.who) H.P.calls.push({ fn, at: input.tick as number, input: { ...input, world: structuredClone(input.world), seat: structuredClone(input.seat), body: structuredClone(input.body) }, yaw: out.shoulders.yaw, headYaw: out.head.yaw });
+      return out;
+    };
+  };
+  return { ...m, turnAt: wrap("turnAt"), faceAt: wrap("faceAt") };
+});
+
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, reachDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { registerReach } from "../src/scenes/men/reach";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man";
+import { readTheList } from "../src/sound/testing/listread";
+
+type Who = "Vince" | "Donnie";
+type Rec = Record<string, unknown>;
+type Call = (typeof H.P.calls)[number];
+interface Man { drawAt(world: World, tick: number): unknown }
+const K = 4;
+const DEG = 180 / Math.PI;
+const j = (x: unknown): string => JSON.stringify(x) ?? "undefined";
+const NIGHTS: readonly { seed: number; pairs: readonly { who: Who; T: number }[] }[] = [
+  { seed: 3, pairs: [{ who: "Vince", T: 92 }, { who: "Donnie", T: 116 }] },
+  { seed: 1987, pairs: [{ who: "Vince", T: 92 }, { who: "Donnie", T: 116 }] },
+  { seed: 2, pairs: [{ who: "Vince", T: 92 }, { who: "Donnie", T: 116 }] },
+  { seed: 1, pairs: [{ who: "Vince", T: 92 }, { who: "Donnie", T: 116 }] },
+];
+
+describe("probe: which thing handed to the faces makes a read under a kept look differ from the read under the same look on", () => {
+  for (const night of NIGHTS) it(`puts each thing of the earlier asking into the later one, alone: seed ${night.seed}`, async () => {
+    await readTheList();
+    let cases = 0;
+    {
+      const run = startNight({ preset: "night.first", seed: night.seed, mode: "capture", autoplay: true });
+      const held = new Map<string, unknown>();
+      const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+      const offs: (() => void)[] = [];
+      const make = async (who: Who): Promise<Man> => {
+        const f = who.toLowerCase();
+        const b = await parseGlb(repoPath("public", "assets", "men", `${f}-body.rough.glb`));
+        const h = await parseGlb(repoPath("public", "assets", "men", `${f}-head.rough.glb`));
+        const o = { config, body: b.scene, animations: b.animations, tier: "rough", head: headOf(who, "rough", h.scene), lines, stepped: true } as never;
+        if (who === "Donnie") {
+          const m = joinDonnie(o); seatDonnie(m, config);
+          const r = reachDonnie(m, config);
+          if (!r) throw new Error("Donnie: no reach");
+          offs.push(registerReach(r));
+          return m as unknown as Man;
+        }
+        const m = joinVince(o); seatVince(m, config);
+        const r = reachVince(m, config);
+        if (!r) throw new Error("Vince: no reach");
+        offs.push(registerReach(r));
+        return m as unknown as Man;
+      };
+      const men: { who: Who; man: Man }[] = [];
+      for (const who of ["Vince", "Donnie"] as const) men.push({ who, man: await make(who) });
+      const w = run.engine.world as World;
+      const last = Math.max(...night.pairs.map((p) => p.T));
+      const before = new Map<string, Call[]>();
+      for (; !w.game.over && w.tick <= last; run.engine.step(1)) {
+        for (const a of men) {
+          const mine = night.pairs.filter((p) => p.who === a.who && (p.T === w.tick || p.T - K === w.tick));
+          H.P.on = mine.length > 0; H.P.who = a.who; H.P.calls = [];
+          a.man.drawAt(w, w.tick);
+          H.P.on = false;
+          const calls = H.P.calls;
+          for (const p of mine) {
+            const key = `${p.who}.${p.T}`;
+            if (p.T - K === w.tick) { before.set(key, calls); continue; }
+            cases++;
+            const A = before.get(key) ?? [];
+            const tag = `PAIRSINPUT8 seed ${night.seed} ${p.who} tick ${p.T}`;
+            const place = (list: Call[]): Map<Call, string> => {
+              const n = new Map<string, number>(), out = new Map<Call, string>();
+              for (const c of list) { const k = `${c.fn} ${c.at}`; const i = n.get(k) ?? 0; n.set(k, i + 1); out.set(c, `${k} #${i}`); }
+              return out;
+            };
+            const pa = place(A), pb = place(calls);
+            const byPlace = new Map<string, Call>();
+            for (const c of A) byPlace.set(pa.get(c)!, c);
+            let matched = 0;
+            const differ: { ka: Call; kb: Call; n: number }[] = [];
+            calls.forEach((kb, n) => {
+              const ka = byPlace.get(pb.get(kb)!);
+              if (!ka) return;
+              matched++;
+              if (!Object.is(ka.yaw, kb.yaw) || !Object.is(ka.headYaw, kb.headYaw)) differ.push({ ka, kb, n });
+            });
+            const s = w.men[p.who] as unknown as Rec;
+            console.log(`${tag}: the action ${j(s.action)} since ${j(s.actionSince)}, his look since ${j(s.lookSince)}; askings of the faces on tick ${p.T - K}: ${A.length}, on tick ${p.T}: ${calls.length}; matched by the step's tick ${matched}; of them ${differ.length} differ`);
+            for (const { ka, kb, n } of differ.slice(0, 3)) {
+              const real = H.P.real[kb.fn]!;
+              const ask = (input: unknown): { y: number; h: number } => { const o = real(input); return { y: o.shoulders.yaw, h: o.head.yaw }; };
+              const tell = (input: unknown): string => {
+                const o = ask(input);
+                const t = Object.is(o.y, kb.yaw) ? "" : Object.is(o.y, ka.yaw) ? "brings the earlier turn" : `another turn (${(o.y * DEG).toFixed(6)})`;
+                const h = Object.is(o.h, kb.headYaw) ? "" : Object.is(o.h, ka.headYaw) ? "brings the earlier head's yaw" : `another head's yaw (${(o.h * DEG).toFixed(6)})`;
+                return [t, h].filter((x) => x).join(" and ");
+              };
+              const againB = ask(kb.input), againA = ask(ka.input);
+              const wa = ka.input.world as Rec, wb = kb.input.world as Rec;
+              const keys = [...new Set([...Object.keys(wa), ...Object.keys(wb)])].filter((k) => j(wa[k]) !== j(wb[k]));
+              const top: [string, Rec][] = [["the seat", { ...kb.input, seat: ka.input.seat }], ["the body's numbers", { ...kb.input, body: ka.input.body }], ["the line's files", { ...kb.input, performance: ka.input.performance, lastPerformance: ka.input.lastPerformance }], ["the world", { ...kb.input, world: wa }]];
+              const topSaid = top.map(([name, input]) => ({ name, t: tell(input) })).filter((x) => x.t).map((x) => `${x.name} ${x.t}`);
+              const same = (name: string, x: unknown, y: unknown): string => `${name} ${j(x) === j(y) ? "the same" : "OTHER"}`;
+              const worldSaid = keys.map((k) => ({ k, t: tell({ ...kb.input, world: { ...wb, [k]: wa[k] } }) })).filter((x) => x.t).map((x) => `${x.k} ${x.t}`);
+              const ma = wa.men as Record<string, Rec>, mb = wb.men as Record<string, Rec>;
+              const menSaid: string[] = [];
+              const hisDiffer: string[] = [];
+              for (const m of Object.keys(mb)) for (const f of Object.keys({ ...ma[m], ...mb[m] })) {
+                if (j(ma[m]![f]) === j(mb[m]![f])) continue;
+                if (m === p.who) hisDiffer.push(f);
+                const t = tell({ ...kb.input, world: { ...wb, men: { ...mb, [m]: { ...mb[m], [f]: ma[m]![f] } } } });
+                if (t) menSaid.push(`${m}.${f} ${t} [${j(mb[m]![f]).slice(0, 90)} -> earlier ${j(ma[m]![f]).slice(0, 90)}]`);
+              }
+              const ta = (wa.talk ?? {}) as Rec, tb = (wb.talk ?? {}) as Rec;
+              const talkSaid = Object.keys({ ...ta, ...tb }).filter((k) => j(ta[k]) !== j(tb[k])).map((k) => ({ k, t: tell({ ...kb.input, world: { ...wb, talk: { ...tb, [k]: ta[k] } } }) })).filter((x) => x.t).map((x) => `talk.${x.k} ${x.t}`);
+              const speak = (t: Rec): string => j(((t.speaking ?? []) as Rec[]).map((x) => `${j(x.speaker)} ${j(x.lineId)} ${j(x.startTick)}-${j(x.endTick)}`));
+              const look = (m: Rec): string => `since ${j(m.lookSince)} at ${j(m.lookAt)}`;
+              console.log(`${tag} ASKING ${n + 1} of ${calls.length} (${kb.fn} for the step's tick ${kb.at}): the turn earlier ${(ka.yaw * DEG).toFixed(6)} later ${(kb.yaw * DEG).toFixed(6)} degrees; the head's yaw earlier ${(ka.headYaw * DEG).toFixed(6)} later ${(kb.headYaw * DEG).toFixed(6)}; asked again: the later ${Object.is(againB.y, kb.yaw) && Object.is(againB.h, kb.headYaw) ? "gives the later numbers" : "DOES NOT give the later numbers"}, the earlier ${Object.is(againA.y, ka.yaw) && Object.is(againA.h, ka.headYaw) ? "gives the earlier numbers" : "DOES NOT give the earlier numbers"}; his look in the world handed over: earlier ${look(ma[p.who]!)}, later ${look(mb[p.who]!)}; ${same("the seat", ka.input.seat, kb.input.seat)}, ${same("the body's numbers", ka.input.body, kb.input.body)}, the line's files ${ka.input.performance === kb.input.performance && ka.input.lastPerformance === kb.input.lastPerformance ? "the same" : "OTHER"}; PUT IN ALONE: [${topSaid.join("; ")}]; OF THE WORLD (differing: ${keys.join(", ")}): [${worldSaid.join("; ")}]; OF THE MEN'S SLICES (his own differing: ${hisDiffer.join(", ")}): [${menSaid.join("; ")}]; OF TALK: [${talkSaid.join("; ")}]; speaking earlier ${speak(ta)}, later ${speak(tb)}`);
+            }
+          }
+        }
+      }
+      for (const off of offs) off();
+    }
+    expect(cases).toBe(night.pairs.length);
+  }, 600_000);
+});

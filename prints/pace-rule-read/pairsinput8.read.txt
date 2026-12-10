@@ -1,0 +1,25 @@
+THE 8 PAIRS OF THE NIGHTS' FIRST ACTION, BY THE SAME INPUT READ
+Written 10:44 AM MT, Dec 10, by the men's glass holds' builder, after pairsinput6.read.txt (its NOT READ). Read only; nothing built.
+
+WHAT THIS IS. A count on the trial 9e098956bdee5bcdac8c26c4fdcfb128607a9099 plus one probe file (probes/zz.pairsinput8.test.ts.txt:
+zz.pairsinput6 with the 8 pairs), not a proof. tsc exit 0; 4 passed of 4 (one test a night, seeds 3, 1987, 2, 1); 13 s; free
+2,094 MB before and after, 2,039 in the run; load before 0.17 0.69 0.87.
+
+MEASURED, the 8 (the action "idle" since tick 0 on all; the pair's tick is the tick his look changes):
+  seed 3 Vince tick 92: 50 askings of the faces on the step before, 6 on the pair's tick; matched by the step's tick 0.
+  seed 3 Donnie tick 116: 40 askings of the faces on the step before, 6 on the pair's tick; matched by the step's tick 0.
+  seed 1987 Vince tick 92: 50 askings of the faces on the step before, 6 on the pair's tick; matched by the step's tick 0.
+  seed 1987 Donnie tick 116: 40 askings of the faces on the step before, 6 on the pair's tick; matched by the step's tick 0.
+  seed 2 Vince tick 92: 50 askings of the faces on the step before, 6 on the pair's tick; matched by the step's tick 0.
+  seed 2 Donnie tick 116: 40 askings of the faces on the step before, 6 on the pair's tick; matched by the step's tick 0.
+  seed 1 Vince tick 92: 50 askings of the faces on the step before, 6 on the pair's tick; matched by the step's tick 0.
+  seed 1 Donnie tick 116: 40 askings of the faces on the step before, 6 on the pair's tick; matched by the step's tick 0.
+
+READ (MEASURED): on all 8 the later draw asks the faces 6 times where the step before asked 50 (Vince) or 40 (Donnie), and no
+asking of the later draw is for a step's tick the earlier draw asked for: 0 matched of 6, 8 of 8. So the input read has nothing
+to put in: these 8 are not one step read twice with another answer (the 9), they are a draw that reads no step back.
+STATED, by file read on the trial (src/scenes/donnie/built/man.ts lines 580-581; the same line stands in
+src/scenes/vince/built/man.ts at line 630): a step before the look's change is read under the look that was on then only where the action began on tick 1
+or later and his look as of the tick before the action is known; else the reads back stop there. The night's first action
+begins on tick 0.
+NOT READ: which 6 askings the later draw makes. No mend is named.

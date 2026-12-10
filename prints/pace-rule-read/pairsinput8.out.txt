@@ -1,0 +1,8 @@
+PAIRSINPUT8 seed 3 Vince tick 92: the action "idle" since 0, his look since 92; askings of the faces on tick 88: 50, on tick 92: 6; matched by the step's tick 0; of them 0 differ
+PAIRSINPUT8 seed 3 Donnie tick 116: the action "idle" since 0, his look since 116; askings of the faces on tick 112: 40, on tick 116: 6; matched by the step's tick 0; of them 0 differ
+PAIRSINPUT8 seed 1987 Vince tick 92: the action "idle" since 0, his look since 92; askings of the faces on tick 88: 50, on tick 92: 6; matched by the step's tick 0; of them 0 differ
+PAIRSINPUT8 seed 1987 Donnie tick 116: the action "idle" since 0, his look since 116; askings of the faces on tick 112: 40, on tick 116: 6; matched by the step's tick 0; of them 0 differ
+PAIRSINPUT8 seed 2 Vince tick 92: the action "idle" since 0, his look since 92; askings of the faces on tick 88: 50, on tick 92: 6; matched by the step's tick 0; of them 0 differ
+PAIRSINPUT8 seed 2 Donnie tick 116: the action "idle" since 0, his look since 116; askings of the faces on tick 112: 40, on tick 116: 6; matched by the step's tick 0; of them 0 differ
+PAIRSINPUT8 seed 1 Vince tick 92: the action "idle" since 0, his look since 92; askings of the faces on tick 88: 50, on tick 92: 6; matched by the step's tick 0; of them 0 differ
+PAIRSINPUT8 seed 1 Donnie tick 116: the action "idle" since 0, his look since 116; askings of the faces on tick 112: 40, on tick 116: 6; matched by the step's tick 0; of them 0 differ
