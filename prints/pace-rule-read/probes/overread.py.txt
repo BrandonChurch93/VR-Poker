@@ -1,0 +1,25 @@
+# every paced step over its widening, from the steps files of one tree (no run). usage: overread.py <dir> <seed>...
+import gzip, sys, math
+DEG=180/math.pi; D=sys.argv[1]
+T=dict(paced=0,starts=0,so=0,over=0,sip=0,first=0,other=0,most=0.0,reads={},calls={}); rows=[]
+for seed in sys.argv[2:]:
+    for who in ('Vince','Donnie'):
+        R=[l.rstrip('\n').split('|') for l in gzip.open(f'{D}/rough.{seed}.{who}.steps.gz','rt') if l.strip()]
+        pv=None; pl=None
+        for b in R:
+            tick=int(b[0]); look=int(b[3]); yaw=float(b[5])
+            if b[7]:
+                T['paced']+=1; band=float(b[7].split()[2]); wide=0.25 if band*DEG<=2.0+1e-6 else 1.5
+                if seed=='2' and tick<24000:
+                    t=b[9].split() if len(b)>9 and b[9] else []
+                    T['reads'][who]=T['reads'].get(who,0)+sum(1 for j in range(1,len(t)+1) if tick-4*j<look)
+                if pv is not None:
+                    d=abs(yaw-pv)*DEG; st= look==tick and pl!=look
+                    T['starts']+=st
+                    if d>wide+1e-3:
+                        T['over']+=1; T['most']=max(T['most'],d)
+                        k='so' if st else ('sip' if b[1].startswith('sip.') else ('first' if tick==int(b[2]) else 'other')); T[k]+=1
+                        rows.append(f'{who} seed {seed} tick {tick} {b[1]} {d:.4f} over {wide:.2f} {k}')
+            pv=yaw; pl=look
+print('paced %(paced)d | look\'s starts %(starts)d, over the widening %(so)d | every paced step over its widening %(over)d (inside a sip %(sip)d, an action\'s first step %(first)d, other %(other)d), the most %(most).4f deg' % T, '| reads before the look\'s change in the lines, seed 2 to tick 24,000:', T['reads'])
+open(D.rstrip('/')+'.over.txt','w').write('\n'.join(sorted(rows))+'\n')

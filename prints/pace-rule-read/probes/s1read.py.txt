@@ -1,0 +1,22 @@
+# Bar S1/S2 reader: the steps of two trees, line by line. usage: s1read.py <dirA> <dirB> <seed> <seed>
+import gzip, sys, math, os
+A,B=sys.argv[1],sys.argv[2]; DEG=180/math.pi
+tl=td=0; calls={'A':0,'B':0}
+for seed in sys.argv[3:]:
+    for who in ('Vince','Donnie'):
+        fa=f'{A}/rough.{seed}.{who}.steps.gz'; fb=f'{B}/rough.{seed}.{who}.steps.gz'
+        if not (os.path.exists(fa) and os.path.exists(fb)): print(f'{who} seed {seed}: a file is not there ({os.path.exists(fa)}, {os.path.exists(fb)})'); continue
+        a=[l.rstrip('\n') for l in gzip.open(fa,'rt') if l.strip()]; b=[l.rstrip('\n') for l in gzip.open(fb,'rt') if l.strip()]
+        n=min(len(a),len(b)); d=dy=dc=dw=0; far=0.0; first=''
+        for x,y in zip(a,b):
+            if x==y: continue
+            d+=1; p=x.split('|'); q=y.split('|')
+            calls['A']+=int(p[6]); calls['B']+=int(q[6])
+            if p[5]!=q[5]:
+                dy+=1; far=max(far,abs(float(p[5])-float(q[5]))*DEG)
+                if not first: first=f'tick {p[0]} {p[1]}: {p[5]} against {q[5]}'
+            if p[6]!=q[6]: dc+=1
+            if p[:6]+p[7:8]==q[:6]+q[7:8]: dw+=1
+        tl+=n; td+=d
+        print(f'{who} seed {seed}: lines {len(a)} and {len(b)} | differ {d} | the drawn turn differs on {dy} (the furthest {far:.6f} deg{"; first " + first if first else ""}) | the calls differ on {dc} | differ in the walk\'s fields or the calls alone {dw}')
+print(f'IN ALL: {td} of {tl} lines differ')
