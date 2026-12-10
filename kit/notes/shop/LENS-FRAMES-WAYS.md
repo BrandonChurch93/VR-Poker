@@ -1203,3 +1203,15 @@ The field's one material holds six samplers. The moving darts' shape is never le
 the eye's pass when the darts are out of view). If which darts move changes between the parts of one snap's lens
 draw, the later parts may read the shape as it then is. Whether the px counted with the darts hidden are the darts
 or their shadows is UNKNOWN. Every tool named here is a scratch tool under /tmp and is not in the tree.
+
+## 22. The two ticks section 21 left UNKNOWN: the darts are seen on both (11:14 AM MT)
+
+Section 21 says of the reading with the darts' holders hidden that ticks 2202 and 1456 are UNKNOWN, the holders
+being first made inside that still. Read again with the still drawn once before the hiding and once after (scratch
+tools heavy44h2 and heavy46h2, on the build 7284e227, rough, 640x360 from the seat; a reading, no row). MEASURED:
+against the build's own still of the same tick, with the three darts hidden, 309 px differ of 230,400 at tick 2202
+of the darts-over-felt night (x 265..284, y 219..250; the page 93 where it is 94 with them) and 164 px at tick 1456
+of the row's own night with the camera on the table (x 274..290, y 191..220; the page 86 where it is 88). So the
+darts or their shadows are seen on 16 of the 16 frames and on both of the row's ticks; which of the two the px are
+is UNKNOWN, as before. The second still of a tick is a frame drawn again; that it is the same px as the first with
+nothing hidden was not read by these two tools.
