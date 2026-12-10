@@ -1,0 +1,17 @@
+TREE 1d2ce305 with what git status shows:  rough b58801683672, film b026b3946d8e, sip.ts 84d00da1f302, men.beforeshead 72cc8be4d8ec
+START 5:23:43 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.beforeshead.test.ts > befores is the head of beforesLong under a player's knocking (B2650 (2)) > 1000 ticks of the player's knocks out of turn (seed 1902): on every start of a man's, beforesLong is no shorter than befores, befores is its head entry for entry, and it is the list its rule says
+MEASURED 1000 ticks of the player's knocks (seed 1902), the world alone: starts Sal 50, Vince 2, Donnie 0; the longest befores 16 of 16 (a start kept while the one over it began under 9 steps after it), the longest beforesLong 16; starts on which befores goes on under a start 43 steps or more back: Sal 42, Vince 0, Donnie 0 (the first at tick 180); beforesLong shorter than befores on 0 starts; befores not its head on 0; not the list its rule says on 0
+
+ ✓ |unit| tests/men.beforeshead.test.ts (1 test) 2285ms
+     ✓ 1000 ticks of the player's knocks out of turn (seed 1902): on every start of a man's, beforesLong is no shorter than befores, befores is its head entry for entry, and it is the list its rule says  2283ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:23:44
+   Duration  5.06s (transform 2.03s, setup 0ms, import 2.59s, tests 2.28s, environment 0ms)
+
+EXIT 0 END 5:23:49 AM

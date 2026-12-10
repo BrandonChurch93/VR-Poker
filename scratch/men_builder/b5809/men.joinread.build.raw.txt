@@ -1,0 +1,40 @@
+TREE 1d2ce305 with what git status shows:  rough b58801683672, film b026b3946d8e, sip.ts 84d00da1f302, men.joinread e332b316544b
+START 5:45:40 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.joinread.test.ts > Vince's body reads the turn before a joined step as his sum reads it (B4834) > seed 3, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw
+JOINREAD seed 3, Vince, the list read first: 101814 ticks drawn; his face asked for 488882 times by his body (smooth) and 488882 by his sum; no ask seen on 0 ticks; the ticks his body asks for and the ticks his sum asks for differ on 0 ticks; the join's read is made by his body on 0 ticks (joined in steps on 0, no bar), and on 0 of them his body and his sum ask for different ticks; the shoulders' yaw differs between the join in steps and the smooth join on 0 ticks
+
+stdout | tests/men.joinread.test.ts > Vince's body reads the turn before a joined step as his sum reads it (B4834) > seed 2, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw
+JOINREAD seed 2, Vince, the list read first: 71492 ticks drawn; his face asked for 334558 times by his body (smooth) and 334558 by his sum; no ask seen on 0 ticks; the ticks his body asks for and the ticks his sum asks for differ on 0 ticks; the join's read is made by his body on 92 ticks (joined in steps on 92, no bar), and on 0 of them his body and his sum ask for different ticks; the shoulders' yaw differs between the join in steps and the smooth join on 0 ticks
+
+stdout | tests/men.joinread.test.ts > Vince's body reads the turn before a joined step as his sum reads it (B4834) > seed 1987, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw
+JOINREAD seed 1987, Vince, the list read first: 122309 ticks drawn; his face asked for 573588 times by his body (smooth) and 573588 by his sum; no ask seen on 0 ticks; the ticks his body asks for and the ticks his sum asks for differ on 0 ticks; the join's read is made by his body on 0 ticks (joined in steps on 0, no bar), and on 0 of them his body and his sum ask for different ticks; the shoulders' yaw differs between the join in steps and the smooth join on 0 ticks
+
+ ❯ |unit| tests/men.joinread.test.ts (3 tests | 1 failed) 442099ms
+     × seed 3, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw 158529ms
+     ✓ seed 2, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw  103159ms
+     ✓ seed 1987, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw  180357ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.joinread.test.ts > Vince's body reads the turn before a joined step as his sum reads it (B4834) > seed 3, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw
+AssertionError: ticks on which his body makes the join's read: 0, the row read no join and shows nothing: expected 0 to be greater than 0
+ ❯ tests/men.joinread.test.ts:148:134
+    146|       expect(got.ticks, "ticks drawn").toBeGreaterThan(50_000);
+    147|       expect(got.unseen, "ticks on which the wrap saw no ask of his fa…
+    148|       if (seed === 3) expect(got.joined, "ticks on which his body make…
+       |                                                                                                                                      ^
+    149|       expect(got.joinedDiffer, "ticks of the join's read on which his …
+    150|       expect(got.differ, "ticks on which his body and his sum ask his …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  12:45:41
+   Duration  445.39s (transform 2.44s, setup 0ms, import 3.10s, tests 442.10s, environment 0ms)
+
+EXIT 1 END 5:53:06 AM

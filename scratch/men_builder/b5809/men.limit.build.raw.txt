@@ -1,0 +1,16 @@
+TREE 1d2ce305 with what git status shows:  rough b58801683672, film b026b3946d8e, sip.ts 84d00da1f302, men.limit 0275c01450cf
+START 5:58:50 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.limit.test.ts > the limit on the men's built files of one page (B208, 3a) > a request that never answers: the build waits, and when the limit ends the stand-in is drawn and the reason kept
+MEASURED a drawer that never answers: the build ended when the test fired the 30 second timer by hand (no wall time), the stand-in was built once, kept: "his built files did not come within 30 seconds (B208): the stand-in is drawn"
+
+ ✓ |unit| tests/men.limit.test.ts (6 tests) 13ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  12:58:51
+   Duration  1.30s (transform 883ms, setup 0ms, import 1.11s, tests 13ms, environment 0ms)
+
+EXIT 0 END 5:58:53 AM

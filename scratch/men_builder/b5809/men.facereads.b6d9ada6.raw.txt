@@ -1,0 +1,63 @@
+TREE b6d9ada6 (b6d9ada6, the list, before the form) with what git status shows:  rough be3a17fb295b, film a671ff88787f, sip.ts 84d00da1f302, men.facereads 1bbfcac5d50d
+START 6:19:17 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.facereads.test.ts > how often a second start's drawing reads the whole face (the man as the page draws him, rough; the lead's B3302, B3307 (2)) > Vince, sip.1 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (7.53 against 2.00 calls of faceAt a drawing)
+MEASURED Vince, sip.1 cut by "call" then "raise": 9.1 s, 717 second starts, 5736 drawn steps each drawn with the pace and with none; calls of faceAt a drawing: 7.80 with the pace (the most 10), 2.00 with none (the most 2); more with the pace in 5736 of 5736 drawings; drawings by calls with the pace: 4: 360, 6: 400, 8: 4416, 10: 560; PRINTED, NO BAR: 0.271 ms inside faceAt a drawing with the pace of the drawing's 1.087, 0.075 of 0.378 with none; calls of applyBody a drawing 4.90 and 2.00; whole writes of his bones a drawing 5.38 and 4.38
+
+stdout | tests/men.facereads.test.ts > how often a second start's drawing reads the whole face (the man as the page draws him, rough; the lead's B3302, B3307 (2)) > Vince, sip.2 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (7.67 against 2.00 calls of faceAt a drawing)
+MEASURED Vince, sip.2 cut by "call" then "raise": 6.7 s, 717 second starts, 5736 drawn steps each drawn with the pace and with none; calls of faceAt a drawing: 7.80 with the pace (the most 10), 2.00 with none (the most 2); more with the pace in 5736 of 5736 drawings; drawings by calls with the pace: 4: 360, 6: 400, 8: 4416, 10: 560; PRINTED, NO BAR: 0.210 ms inside faceAt a drawing with the pace of the drawing's 0.861, 0.059 of 0.305 with none; calls of applyBody a drawing 4.90 and 2.00; whole writes of his bones a drawing 5.38 and 4.38
+
+stdout | tests/men.facereads.test.ts > how often a second start's drawing reads the whole face (the man as the page draws him, rough; the lead's B3302, B3307 (2)) > Donnie, sip.1 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (16.24 against 4.00 calls of faceAt a drawing)
+MEASURED Donnie, sip.1 cut by "call" then "raise": 7.2 s, 548 second starts, 4384 drawn steps each drawn with the pace and with none; calls of faceAt a drawing: 16.24 with the pace (the most 20), 4.00 with none (the most 4); more with the pace in 4384 of 4384 drawings; drawings by calls with the pace: 8: 180, 12: 227, 16: 3126, 20: 851; PRINTED, NO BAR: 0.461 ms inside faceAt a drawing with the pace of the drawing's 1.198, 0.123 of 0.421 with none; calls of applyBody a drawing 5.06 and 2.00; whole writes of his bones a drawing 5.00 and 4.00
+
+stdout | tests/men.facereads.test.ts > how often a second start's drawing reads the whole face (the man as the page draws him, rough; the lead's B3302, B3307 (2)) > Donnie, sip.2 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (16.54 against 4.00 calls of faceAt a drawing)
+MEASURED Donnie, sip.2 cut by "call" then "raise": 6.1 s, 510 second starts, 4080 drawn steps each drawn with the pace and with none; calls of faceAt a drawing: 16.54 with the pace (the most 20), 4.00 with none (the most 4); more with the pace in 4080 of 4080 drawings; drawings by calls with the pace: 8: 140, 12: 202, 16: 2704, 20: 1034; PRINTED, NO BAR: 0.428 ms inside faceAt a drawing with the pace of the drawing's 1.103, 0.110 of 0.384 with none; calls of applyBody a drawing 5.14 and 2.00; whole writes of his bones a drawing 5.00 and 4.00
+
+stdout | tests/men.facereads.test.ts > how often a second start's drawing reads the whole face (the man as the page draws him, rough; the lead's B3302, B3307 (2)) > Donnie, sip.3 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (16.14 against 4.00 calls of faceAt a drawing)
+MEASURED Donnie, sip.3 cut by "call" then "raise": 7.1 s, 586 second starts, 4688 drawn steps each drawn with the pace and with none; calls of faceAt a drawing: 16.14 with the pace (the most 20), 4.00 with none (the most 4); more with the pace in 4688 of 4688 drawings; drawings by calls with the pace: 8: 180, 12: 241, 16: 3506, 20: 761; PRINTED, NO BAR: 0.430 ms inside faceAt a drawing with the pace of the drawing's 1.122, 0.114 of 0.394 with none; calls of applyBody a drawing 5.03 and 2.00; whole writes of his bones a drawing 5.00 and 4.00
+
+ ❯ |unit| tests/men.facereads.test.ts (10 tests | 2 failed) 36260ms
+     × Vince, sip.1 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (7.53 against 2.00 calls of faceAt a drawing) 9078ms
+     ✓ NOT MET, WAITS ON B3302 (the faces' reader of the turn alone): Vince, sip.1 cut by "call" then "raise": a drawing with the pace reads the whole face no more often than the same drawing with no pace laid (read on the line: 7.53 against 2.00 calls of faceAt a drawing) 1ms
+     × Vince, sip.2 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (7.67 against 2.00 calls of faceAt a drawing) 6709ms
+     ✓ NOT MET, WAITS ON B3302 (the faces' reader of the turn alone): Vince, sip.2 cut by "call" then "raise": a drawing with the pace reads the whole face no more often than the same drawing with no pace laid (read on the line: 7.67 against 2.00 calls of faceAt a drawing) 1ms
+     ✓ Donnie, sip.1 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (16.24 against 4.00 calls of faceAt a drawing)  7233ms
+     ✓ NOT MET, WAITS ON B3302 (the faces' reader of the turn alone): Donnie, sip.1 cut by "call" then "raise": a drawing with the pace reads the whole face no more often than the same drawing with no pace laid (read on the line: 16.24 against 4.00 calls of faceAt a drawing) 2ms
+     ✓ Donnie, sip.2 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (16.54 against 4.00 calls of faceAt a drawing)  6089ms
+     ✓ NOT MET, WAITS ON B3302 (the faces' reader of the turn alone): Donnie, sip.2 cut by "call" then "raise": a drawing with the pace reads the whole face no more often than the same drawing with no pace laid (read on the line: 16.54 against 4.00 calls of faceAt a drawing) 3ms
+     ✓ Donnie, sip.3 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (16.14 against 4.00 calls of faceAt a drawing)  7138ms
+     ✓ NOT MET, WAITS ON B3302 (the faces' reader of the turn alone): Donnie, sip.3 cut by "call" then "raise": a drawing with the pace reads the whole face no more often than the same drawing with no pace laid (read on the line: 16.14 against 4.00 calls of faceAt a drawing) 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.facereads.test.ts > how often a second start's drawing reads the whole face (the man as the page draws him, rough; the lead's B3302, B3307 (2)) > Vince, sip.1 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (7.53 against 2.00 calls of faceAt a drawing)
+AssertionError: expected '7.80 against 2.00' to be '7.53 against 2.00' // Object.is equality
+
+Expected: "7.53 against 2.00"
+Received: "7.80 against 2.00"
+
+ ❯ tests/men.facereads.test.ts:206:92
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/men.facereads.test.ts > how often a second start's drawing reads the whole face (the man as the page draws him, rough; the lead's B3302, B3307 (2)) > Vince, sip.2 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (7.67 against 2.00 calls of faceAt a drawing)
+AssertionError: expected '7.80 against 2.00' to be '7.67 against 2.00' // Object.is equality
+
+Expected: "7.67 against 2.00"
+Received: "7.80 against 2.00"
+
+ ❯ tests/men.facereads.test.ts:206:92
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed | 5 expected fail (10)
+   Start at  13:19:18
+   Duration  39.86s (transform 2.65s, setup 0ms, import 3.37s, tests 36.26s, environment 0ms)
+
+EXIT 1 END 6:19:58 AM

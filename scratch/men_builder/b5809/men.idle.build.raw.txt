@@ -1,0 +1,26 @@
+TREE 1d2ce305 with what git status shows:  rough b58801683672, film b026b3946d8e, sip.ts 84d00da1f302, men.idle 770eb0b1d8f6
+START 5:45:17 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.idle.test.ts > the idle's own draw (B237 (3)) > each idle that begins draws the next number of the stream <unit>.idle, and nothing else reads that stream
+MEASURED over 30000 ticks of night.first:
+seed 2, Sal: 102 idles; with 3 rows the first eight play 1 0 2 0 2 1 2 0
+seed 2, Vince: 51 idles; with 3 rows the first eight play 1 0 1 0 1 2 1 0
+seed 2, Donnie: 78 idles; with 3 rows the first eight play 2 1 0 2 1 2 1 0
+seed 1987, Sal: 109 idles; with 3 rows the first eight play 1 2 1 0 2 0 2 0
+seed 1987, Vince: 56 idles; with 3 rows the first eight play 2 0 1 2 0 2 0 2
+seed 1987, Donnie: 86 idles; with 3 rows the first eight play 1 0 2 0 1 0 2 0
+seed 3, Sal: 110 idles; with 3 rows the first eight play 1 0 2 1 0 1 2 0
+seed 3, Vince: 59 idles; with 3 rows the first eight play 1 0 1 2 0 1 0 2
+seed 3, Donnie: 96 idles; with 3 rows the first eight play 1 0 2 1 2 1 0 2
+
+ ✓ |unit| tests/men.idle.test.ts (2 tests) 19081ms
+     ✓ each idle that begins draws the next number of the stream <unit>.idle, and nothing else reads that stream  19078ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  12:45:18
+   Duration  21.94s (transform 2.10s, setup 0ms, import 2.64s, tests 19.08s, environment 0ms)
+
+EXIT 0 END 5:45:40 AM

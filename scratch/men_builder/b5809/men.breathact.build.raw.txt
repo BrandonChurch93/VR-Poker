@@ -1,0 +1,70 @@
+TREE 1d2ce305 with what git status shows:  rough b58801683672, film b026b3946d8e, sip.ts 84d00da1f302, men.breathact 413a5dbc21ff
+START 5:23:49 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.breathact.test.ts > B4069 (4): the breath act under every saying of D2.r04 (night.first, the list read, the whole night; both tiers) > seed 1987, rough: every saying of D2.r04: the chest's travel over 0 and at most 5 mm, the head's over 0 and at most 10 mm, one pulse, its top drawn within 100 ms of the sound's pulse (165 ms), no clip of his laugh drawn, the head dips
+MEASURED seed 1987 (the night's end at tick 122309), rough: sayings of D2.r04 by Vince 2
+  from tick 19695 (his action: laugh from 19696 to 19808): chest 4.00 mm at the most, on ticks +9 to +12 (150 to 200 ms), one top: yes; head 5.34 mm at the most; his face lower by 3.75 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 4.3 mm, head 5.5 mm
+    the chest's travel by tick where it changes: +0 0.00, +5 2.00, +9 4.00, +13 2.40, +17 1.20, +21 0.40, +25 0.00
+  from tick 33685 (his action: idle from 33676 to 33692): chest 4.00 mm at the most, on ticks +11 to +14 (183 to 233 ms), one top: yes; head 5.34 mm at the most; his face lower by 3.80 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 4.6 mm, head 5.7 mm
+    the chest's travel by tick where it changes: +0 0.00, +7 2.00, +11 4.00, +15 2.40, +19 1.20, +23 0.40, +27 0.00
+
+stdout | tests/men.breathact.test.ts > B4069 (4): the breath act under every saying of D2.r04 (night.first, the list read, the whole night; both tiers) > seed 1987, film: every saying of D2.r04: the chest's travel over 0 and at most 5 mm, the head's over 0 and at most 10 mm, one pulse, its top drawn within 100 ms of the sound's pulse (165 ms), no clip of his laugh drawn, the head dips
+MEASURED seed 1987 (the night's end at tick 122309), film: sayings of D2.r04 by Vince 2
+  from tick 19695 (his action: laugh from 19696 to 19808): chest 4.00 mm at the most, on ticks +9 to +12 (150 to 200 ms), one top: yes; head 5.34 mm at the most; his face lower by 3.75 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 4.3 mm, head 5.5 mm
+    the chest's travel by tick where it changes: +0 0.00, +5 2.00, +9 4.00, +13 2.40, +17 1.20, +21 0.40, +25 0.00
+  from tick 33685 (his action: idle from 33676 to 33692): chest 4.00 mm at the most, on ticks +11 to +14 (183 to 233 ms), one top: yes; head 5.34 mm at the most; his face lower by 3.80 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 4.6 mm, head 5.7 mm
+    the chest's travel by tick where it changes: +0 0.00, +7 2.00, +11 4.00, +15 2.40, +19 1.20, +23 0.40, +27 0.00
+
+stdout | tests/men.breathact.test.ts > B4069 (4): the breath act under every saying of D2.r04 (night.first, the list read, the whole night; both tiers) > seed 2, rough: every saying of D2.r04: the chest's travel over 0 and at most 5 mm, the head's over 0 and at most 10 mm, one pulse, its top drawn within 100 ms of the sound's pulse (165 ms), no clip of his laugh drawn, the head dips
+MEASURED seed 2 (the night's end at tick 71492), rough: sayings of D2.r04 by Vince 3
+  from tick 33367 (his action: laugh from 33368 to 33480): chest 4.00 mm at the most, on ticks +9 to +12 (150 to 200 ms), one top: yes; head 5.34 mm at the most; his face lower by 3.76 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 4.3 mm, head 5.6 mm
+    the chest's travel by tick where it changes: +0 0.00, +5 2.00, +9 4.00, +13 2.40, +17 1.20, +21 0.40, +25 0.00
+  from tick 38879 (his action: laugh from 38880 to 38992): chest 4.00 mm at the most, on ticks +9 to +12 (150 to 200 ms), one top: yes; head 5.31 mm at the most; his face lower by 4.97 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.sip.1, vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 6.3 mm, head 17.3 mm
+    the chest's travel by tick where it changes: +0 0.00, +5 2.00, +9 4.00, +13 2.40, +17 1.20, +21 0.40, +25 0.00
+  from tick 52291 (his action: laugh from 52292 to 52404): chest 4.00 mm at the most, on ticks +9 to +12 (150 to 200 ms), one top: yes; head 5.69 mm at the most; his face lower by 4.99 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 3.7 mm, head 26.8 mm
+    the chest's travel by tick where it changes: +0 0.00, +5 2.00, +9 4.00, +13 2.40, +17 1.20, +21 0.40, +25 0.00
+
+stdout | tests/men.breathact.test.ts > B4069 (4): the breath act under every saying of D2.r04 (night.first, the list read, the whole night; both tiers) > seed 2, film: every saying of D2.r04: the chest's travel over 0 and at most 5 mm, the head's over 0 and at most 10 mm, one pulse, its top drawn within 100 ms of the sound's pulse (165 ms), no clip of his laugh drawn, the head dips
+MEASURED seed 2 (the night's end at tick 71492), film: sayings of D2.r04 by Vince 3
+  from tick 33367 (his action: laugh from 33368 to 33480): chest 4.00 mm at the most, on ticks +9 to +12 (150 to 200 ms), one top: yes; head 5.34 mm at the most; his face lower by 3.76 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 4.3 mm, head 5.6 mm
+    the chest's travel by tick where it changes: +0 0.00, +5 2.00, +9 4.00, +13 2.40, +17 1.20, +21 0.40, +25 0.00
+  from tick 38879 (his action: laugh from 38880 to 38992): chest 4.00 mm at the most, on ticks +9 to +12 (150 to 200 ms), one top: yes; head 5.31 mm at the most; his face lower by 4.97 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.sip.1, vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 6.3 mm, head 17.3 mm
+    the chest's travel by tick where it changes: +0 0.00, +5 2.00, +9 4.00, +13 2.40, +17 1.20, +21 0.40, +25 0.00
+  from tick 52291 (his action: laugh from 52292 to 52404): chest 4.00 mm at the most, on ticks +9 to +12 (150 to 200 ms), one top: yes; head 5.69 mm at the most; his face lower by 4.99 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 3.7 mm, head 26.8 mm
+    the chest's travel by tick where it changes: +0 0.00, +5 2.00, +9 4.00, +13 2.40, +17 1.20, +21 0.40, +25 0.00
+
+stdout | tests/men.breathact.test.ts > B4069 (4): the breath act under every saying of D2.r04 (night.first, the list read, the whole night; both tiers) > seed 3, rough: every saying of D2.r04: the chest's travel over 0 and at most 5 mm, the head's over 0 and at most 10 mm, one pulse, its top drawn within 100 ms of the sound's pulse (165 ms), no clip of his laugh drawn, the head dips
+MEASURED seed 3 (the night's end at tick 101814), rough: sayings of D2.r04 by Vince 4
+  from tick 51527 (his action: laugh from 51528 to 51640): chest 4.00 mm at the most, on ticks +9 to +12 (150 to 200 ms), one top: yes; head 5.27 mm at the most; his face lower by 4.96 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 3.9 mm, head 5.2 mm
+    the chest's travel by tick where it changes: +0 0.00, +5 2.00, +9 4.00, +13 2.40, +17 1.20, +21 0.40, +25 0.00
+  from tick 63835 (his action: laugh from 63836 to 63948): chest 4.00 mm at the most, on ticks +9 to +12 (150 to 200 ms), one top: yes; head 5.69 mm at the most; his face lower by 4.99 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 3.8 mm, head 29.6 mm
+    the chest's travel by tick where it changes: +0 0.00, +5 2.00, +9 4.00, +13 2.40, +17 1.20, +21 0.40, +25 0.00
+  from tick 74475 (his action: laugh from 74476 to 74588): chest 4.00 mm at the most, on ticks +9 to +12 (150 to 200 ms), one top: yes; head 5.30 mm at the most; his face lower by 4.96 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 3.7 mm, head 5.1 mm
+    the chest's travel by tick where it changes: +0 0.00, +5 2.00, +9 4.00, +13 2.40, +17 1.20, +21 0.40, +25 0.00
+  from tick 101163 (his action: laugh from 101164 to 101276): chest 4.00 mm at the most, on ticks +9 to +12 (150 to 200 ms), one top: yes; head 5.34 mm at the most; his face lower by 4.19 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 3.9 mm, head 5.3 mm
+    the chest's travel by tick where it changes: +0 0.00, +5 2.00, +9 4.00, +13 2.40, +17 1.20, +21 0.40, +25 0.00
+
+stdout | tests/men.breathact.test.ts > B4069 (4): the breath act under every saying of D2.r04 (night.first, the list read, the whole night; both tiers) > seed 3, film: every saying of D2.r04: the chest's travel over 0 and at most 5 mm, the head's over 0 and at most 10 mm, one pulse, its top drawn within 100 ms of the sound's pulse (165 ms), no clip of his laugh drawn, the head dips
+MEASURED seed 3 (the night's end at tick 101814), film: sayings of D2.r04 by Vince 4
+  from tick 51527 (his action: laugh from 51528 to 51640): chest 4.00 mm at the most, on ticks +9 to +12 (150 to 200 ms), one top: yes; head 5.27 mm at the most; his face lower by 4.96 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 3.9 mm, head 5.2 mm
+    the chest's travel by tick where it changes: +0 0.00, +5 2.00, +9 4.00, +13 2.40, +17 1.20, +21 0.40, +25 0.00
+  from tick 63835 (his action: laugh from 63836 to 63948): chest 4.00 mm at the most, on ticks +9 to +12 (150 to 200 ms), one top: yes; head 5.69 mm at the most; his face lower by 4.99 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 3.8 mm, head 29.6 mm
+    the chest's travel by tick where it changes: +0 0.00, +5 2.00, +9 4.00, +13 2.40, +17 1.20, +21 0.40, +25 0.00
+  from tick 74475 (his action: laugh from 74476 to 74588): chest 4.00 mm at the most, on ticks +9 to +12 (150 to 200 ms), one top: yes; head 5.30 mm at the most; his face lower by 4.96 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 3.7 mm, head 5.1 mm
+    the chest's travel by tick where it changes: +0 0.00, +5 2.00, +9 4.00, +13 2.40, +17 1.20, +21 0.40, +25 0.00
+  from tick 101163 (his action: laugh from 101164 to 101276): chest 4.00 mm at the most, on ticks +9 to +12 (150 to 200 ms), one top: yes; head 5.34 mm at the most; his face lower by 4.19 mm at 100 mm before the head at the most; a clip of his laugh drawn on 0 of 48 ticks; drawn: vince.action.idle-at-the-table.1 (held); from the row's first tick (all that moves him): chest 3.9 mm, head 5.3 mm
+    the chest's travel by tick where it changes: +0 0.00, +5 2.00, +9 4.00, +13 2.40, +17 1.20, +21 0.40, +25 0.00
+
+ ✓ |unit| tests/men.breathact.test.ts (6 tests) 69601ms
+     ✓ seed 1987, rough: every saying of D2.r04: the chest's travel over 0 and at most 5 mm, the head's over 0 and at most 10 mm, one pulse, its top drawn within 100 ms of the sound's pulse (165 ms), no clip of his laugh drawn, the head dips  32669ms
+     ✓ seed 2, rough: every saying of D2.r04: the chest's travel over 0 and at most 5 mm, the head's over 0 and at most 10 mm, one pulse, its top drawn within 100 ms of the sound's pulse (165 ms), no clip of his laugh drawn, the head dips  15077ms
+     ✓ seed 3, rough: every saying of D2.r04: the chest's travel over 0 and at most 5 mm, the head's over 0 and at most 10 mm, one pulse, its top drawn within 100 ms of the sound's pulse (165 ms), no clip of his laugh drawn, the head dips  21846ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  12:23:50
+   Duration  72.66s (transform 2.27s, setup 0ms, import 2.87s, tests 69.60s, environment 0ms)
+
+EXIT 0 END 5:25:03 AM

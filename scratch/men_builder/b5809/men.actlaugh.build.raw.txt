@@ -1,0 +1,32 @@
+TREE 1d2ce305 with what git status shows:  rough b58801683672, film b026b3946d8e, sip.ts 84d00da1f302, men.actlaugh 06edf9c6fffd
+START 5:22:23 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.actlaugh.test.ts > a laughing line whose act is not done has the laugh in the body (B2130 (3), B2192 (4)) > the puppet's three nights, silent lengths: no drawn step of such a laugh with none laid, none under 0.60 of the whole
+NIGHT seed 1987: the puppet's night (playMenNight), silent lengths (no list read), last tick 114162
+LINE seed 2, Donnie, line D2.78 since tick 55540; he is at look at his cards (game), ticks 55532 to 55612: the laugh from 55544 to 55584, 10 drawn steps, the whole laugh on 10, none on 0, the least 1.00 of the whole; the largest change between two neighbouring steps 0.00
+NIGHT seed 2: the puppet's night (playMenNight), silent lengths (no list read), last tick 67300
+LINE seed 3, Sal, line D2.10 since tick 55504; he is at shuffle (game), ticks 55372 to 55600: the laugh from 55520 to 55536, 4 drawn steps, the whole laugh on 3, none on 0, the least 0.68 of the whole (tick 55532); the largest change between two neighbouring steps 0.32 (tick 55532)
+LINE seed 3, Sal, line D2.38 since tick 78414; he is at shuffle (game), ticks 78416 to 78644: the laugh from 78420 to 78480, 15 drawn steps, the whole laugh on 15, none on 0, the least 1.00 of the whole; the largest change between two neighbouring steps 0.00
+NIGHT seed 3: the puppet's night (playMenNight), silent lengths (no list read), last tick 96654
+MEASURED (the puppet's nights, seeds 1987, 2, 3, silent lengths): 5 lines with the act "laugh" begun; the act done on the line's first step in 2, held off by an action of the game in 3, not done for another reason in 0; of the 3 not done: 29 drawn steps of their laughs read, lines with a step with none laid 0 (bar 0), lines with a step under 0.60 of the whole 0 (bar 0); a reading, no bar: the largest change of the laid size between two neighbouring steps 0.32 (seed 3, Sal, line D2.10, tick 55532)
+
+stdout | tests/men.actlaugh.test.ts > a laughing line whose act is not done has the laugh in the body (B2130 (3), B2192 (4)) > the page's three nights, the list read: no drawn step of such a laugh with none laid, none under 0.60 of the whole
+NIGHT seed 2: the page's night (night.first), THE LIST READ (772 items, from public/audio/manifest.json on, last tick 71492
+NIGHT seed 1987: the page's night (night.first), THE LIST READ (772 items, from public/audio/manifest.json on, last tick 122309
+LINE seed 3, Sal, line D2.10 since tick 57254; he is at idle (rest), ticks 56804 to 56820: the laugh from 57268 to 57364, 24 drawn steps, the whole laugh on 24, none on 0, the least 1.00 of the whole; the largest change between two neighbouring steps 0.00
+LINE seed 3, Sal, line D2.38 since tick 93008; he is at shuffle (game), ticks 92852 to 93080: the laugh from 93012 to 93072, 15 drawn steps, the whole laugh on 4, none on 0, the least 0.95 of the whole (tick 93040); the largest change between two neighbouring steps 0.04 (tick 93028)
+NIGHT seed 3: the page's night (night.first), THE LIST READ (772 items, from public/audio/manifest.json on, last tick 101814
+MEASURED (the page's nights, seeds 2, 1987, 3, list read): 4 lines with the act "laugh" begun; the act done on the line's first step in 2, held off by an action of the game in 1, not done for another reason in 1; of the 2 not done: 39 drawn steps of their laughs read, lines with a step with none laid 0 (bar 0), lines with a step under 0.60 of the whole 0 (bar 0); a reading, no bar: the largest change of the laid size between two neighbouring steps 0.04 (seed 3, Sal, line D2.38, tick 93028)
+
+ ✓ |unit| tests/men.actlaugh.test.ts (2 tests) 71889ms
+     ✓ the puppet's three nights, silent lengths: no drawn step of such a laugh with none laid, none under 0.60 of the whole  5400ms
+     ✓ the page's three nights, the list read: no drawn step of such a laugh with none laid, none under 0.60 of the whole  66485ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  12:22:24
+   Duration  74.98s (transform 2.30s, setup 0ms, import 2.91s, tests 71.89s, environment 0ms)
+
+EXIT 0 END 5:23:39 AM

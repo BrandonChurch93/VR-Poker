@@ -1,0 +1,13 @@
+TREE 1d2ce305 with what git status shows:  rough b58801683672, film b026b3946d8e, sip.ts 84d00da1f302, men.sipease ad5a7a171bc2
+START 6:59:07 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/men.sipease.test.ts (10 tests) 52ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  13:59:08
+   Duration  314ms (transform 59ms, setup 0ms, import 78ms, tests 52ms, environment 0ms)
+
+EXIT 0 END 6:59:09 AM

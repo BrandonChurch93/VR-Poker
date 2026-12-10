@@ -1,0 +1,32 @@
+TREE 1d2ce305 with what git status shows:  rough b58801683672, film b026b3946d8e, sip.ts 84d00da1f302, men.sipcuthome 0b478cda9fdb
+START 6:58:53 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.sipcuthome.test.ts > a sip cut by his rest after each of its steps goes to rest by the clip's own steps (B1027 (4), B1123 (1)) > Vince, rough: no wrist step over 60 mm on any way, and every way ends at rest
+MEASURED Vince rough (the sound's list read; no night walked past 4 ticks): 84 cuts, one after each step of each sip but the last; wrist steps over 60 mm 0; the longest 56.5 mm (vince.action.sip.1 cut after step 28, drawn step 9 of the way); the longest way to rest 19 drawn steps (1.267 s)
+
+stdout | tests/men.sipcuthome.test.ts > a sip cut by his rest after each of its steps goes to rest by the clip's own steps (B1027 (4), B1123 (1)) > Vince, film: no wrist step over 60 mm on any way, and every way ends at rest
+MEASURED Vince film (the sound's list read; no night walked past 4 ticks): 84 cuts, one after each step of each sip but the last; wrist steps over 60 mm 0; the longest 56.5 mm (vince.action.sip.1 cut after step 28, drawn step 9 of the way); the longest way to rest 19 drawn steps (1.267 s)
+
+stdout | tests/men.sipcuthome.test.ts > a sip cut by his rest after each of its steps goes to rest by the clip's own steps (B1027 (4), B1123 (1)) > Donnie, rough: no wrist step over 60 mm on any way, and every way ends at rest
+MEASURED Donnie rough (the sound's list read; no night walked past 4 ticks): 105 cuts, one after each step of each sip but the last; wrist steps over 60 mm 0; the longest 51.5 mm (donnie.action.sip.1 cut after step 14, drawn step 1 of the way); the longest way to rest 15 drawn steps (1.000 s)
+
+stdout | tests/men.sipcuthome.test.ts > a sip cut by his rest after each of its steps goes to rest by the clip's own steps (B1027 (4), B1123 (1)) > Donnie, film: no wrist step over 60 mm on any way, and every way ends at rest
+MEASURED Donnie film (the sound's list read; no night walked past 4 ticks): 105 cuts, one after each step of each sip but the last; wrist steps over 60 mm 0; the longest 51.6 mm (donnie.action.sip.1 cut after step 14, drawn step 1 of the way); the longest way to rest 15 drawn steps (1.000 s)
+
+stdout | tests/men.sipcuthome.test.ts > the wrists at every turn of the look, whole sips and sips cut after each step (src/scenes/men/sipyaw.rows.json) > no step of Vince's two wrists or of Donnie's left wrist is over 60 mm, on either tier, at any turn of the look
+MEASURED src/scenes/men/sipyaw.rows.json, the longest wrist step over its 15 asked turns of the look (9 different yaws a man): Vince R rough 59.9 mm; Vince L rough 56.9 mm; Donnie L rough 33.9 mm; Vince R film 59.9 mm; Vince L film 56.9 mm; Donnie L film 33.9 mm
+
+ ✓ |unit| tests/men.sipcuthome.test.ts (5 tests) 9698ms
+     ✓ Vince, rough: no wrist step over 60 mm on any way, and every way ends at rest  2558ms
+     ✓ Vince, film: no wrist step over 60 mm on any way, and every way ends at rest  1907ms
+     ✓ Donnie, rough: no wrist step over 60 mm on any way, and every way ends at rest  2646ms
+     ✓ Donnie, film: no wrist step over 60 mm on any way, and every way ends at rest  2583ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  13:58:54
+   Duration  13.07s (transform 2.51s, setup 0ms, import 3.18s, tests 9.70s, environment 0ms)
+
+EXIT 0 END 6:59:07 AM

@@ -1,0 +1,26 @@
+TREE 1d2ce305 with what git status shows:  rough b58801683672, film b026b3946d8e, sip.ts 84d00da1f302, men.salholdstands 1f5cd973b815
+START 6:51:35 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.salholdstands.test.ts > Sal's left hold between two steps of his body, his shoulders standing, his face drawn smooth > night.first, seed 2, the list read, the rough files: on no such tick does his left hold go further than 5 mm; the 10 named ticks, seen failing with the mend out in memory, 0.5 mm at the most (B2848 (1))
+MEASURED seed 2 (night.first, the list read), 71492 ticks, Sal alone, his face smooth: ticks between two steps of his body with his shoulders' yaw standing 53618; his left hold's furthest step on them 0.0 mm (); over 5 mm: 0; of the 10 ticks the lead's B2270 (2) names, 10 are such ticks, his left hold's furthest step on them 0.00 mm (tick 40794)
+MEASURED seed 2, the 10 named ticks (seen failing with the mend out in memory, B2848 (1)), tick and mm: 17113 0.00; 21631 0.00; 29362 0.00; 29841 0.00; 34445 0.00; 38937 0.00; 38939 0.00; 40162 0.00; 40223 0.00; 40794 0.00. PRINTED, NO BAR, the ten carried before (never seen failing in this night), those of them that are such ticks, tick and mm: 5025 0.00; 8722 0.00; 28669 0.00; 28670 0.00; 32261 0.00; 32263 0.00; 42415 0.00; 45033 0.00; 53582 0.00; 58418 0.00
+
+stdout | tests/men.salholdstands.test.ts > Sal's left hold between two steps of his body, his shoulders standing, his face drawn smooth > night.first, seed 1987, the list read, the rough files: on no such tick does his left hold go further than 5 mm
+MEASURED seed 1987 (night.first, the list read), 122309 ticks, Sal alone, his face smooth: ticks between two steps of his body with his shoulders' yaw standing 91731; his left hold's furthest step on them 0.0 mm (); over 5 mm: 0
+
+stdout | tests/men.salholdstands.test.ts > Sal's left hold between two steps of his body, his shoulders standing, his face drawn smooth > night.first, seed 3, the list read, the rough files: on no such tick does his left hold go further than 5 mm
+MEASURED seed 3 (night.first, the list read), 101814 ticks, Sal alone, his face smooth: ticks between two steps of his body with his shoulders' yaw standing 76360; his left hold's furthest step on them 0.0 mm (); over 5 mm: 0
+
+ ✓ |unit| tests/men.salholdstands.test.ts (3 tests) 325710ms
+     ✓ night.first, seed 2, the list read, the rough files: on no such tick does his left hold go further than 5 mm; the 10 named ticks, seen failing with the mend out in memory, 0.5 mm at the most (B2848 (1))  78363ms
+     ✓ night.first, seed 1987, the list read, the rough files: on no such tick does his left hold go further than 5 mm  135233ms
+     ✓ night.first, seed 3, the list read, the rough files: on no such tick does his left hold go further than 5 mm  112112ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  13:51:36
+   Duration  329.12s (transform 2.54s, setup 0ms, import 3.20s, tests 325.71s, environment 0ms)
+
+EXIT 0 END 6:57:06 AM

@@ -15,3 +15,96 @@ yawpos b6d9ada6 rough EXIT 0 4:52:51 AM
 yawpos b6d9ada6 film EXIT 0 4:53:08 AM
 men.sip d132284d row-read END 4:57:19 AM:       Tests  5 passed (5)
 sipcuts tool START 4:57:32 AM
+sipcuts tool EXIT 0 5:09:51 AM
+men.sipcuts END 5:13:52 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 41 passed (42)
+men.moneyfar END 5:15:08 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 29 passed | 2 expected fail (33)
+men.pacestep END 5:15:20 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 10 passed | 7 expected fail (21)
+men.siprelease END 5:18:43 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 9 passed (10)
+men.headturn END 5:22:16 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 1 passed (2)
+men.lookbound END 5:22:23 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 7 passed (8)
+men.actlaugh END 5:23:39 AM:       Tests  2 passed (2)
+men.asked END 5:23:43 AM:       Tests  2 passed (2)
+men.beforeshead END 5:23:49 AM:       Tests  1 passed (1)
+men.breathact END 5:25:03 AM:       Tests  6 passed (6)
+men.breathcorners END 5:25:12 AM:       Tests  4 passed (4)
+men.breathrow END 5:25:19 AM:       Tests  1 passed (1)
+men.clips END 5:25:37 AM:       Tests  3 passed (3)
+men.collarband END 5:25:40 AM:       Tests  5 passed (5)
+men.collargap END 5:25:43 AM:       Tests  2 passed (2)
+men.cuts END 5:28:46 AM:       Tests  5 passed (5)
+men.facereads END 5:29:24 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 3 passed | 5 expected fail (10)
+men.fold END 5:29:27 AM:       Tests  4 passed (4)
+men.headcost END 5:29:49 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 2 passed | 2 expected fail (6)
+men.headdrawn END 5:45:17 AM:       Tests  11 passed | 3 expected fail (14)
+men.idle END 5:45:40 AM:       Tests  2 passed (2)
+men.joinread END 5:53:06 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 2 passed (3)
+men.keptin END 5:53:08 AM:       Tests  3 passed (3)
+men.laughbeats-draw END 5:53:15 AM:       Tests  1 passed (1)
+men.laughbeats END 5:53:21 AM:       Tests  3 passed (3)
+men.laughbuild END 5:55:44 AM:       Tests  30 passed (30)
+men.laughcount END 5:57:17 AM:       Tests  25 passed (25)
+men.laughover END 5:57:29 AM:       Tests  9 passed (9)
+men.laughsaid END 5:58:41 AM:       Tests  12 passed (12)
+men.laughstop-headstep END 5:58:47 AM:       Tests  1 passed (1)
+men.lean END 5:58:50 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 4 passed (5)
+men.limit END 5:58:53 AM:       Tests  6 passed (6)
+men.linewait END 6:00:17 AM:       Tests  2 passed (2)
+men.lipsplace END 6:00:21 AM:       Tests  6 passed (6)
+men.lookhold END 6:00:24 AM:       Tests  4 passed (4)
+men.lookstand END 6:01:59 AM:       Tests  3 passed (3)
+men.mix END 6:02:00 AM:       Tests  4 passed (4)
+men.moneyhand END 6:10:17 AM:       Tests  15 passed (15)
+men.neckseen END 6:10:26 AM:       Tests  2 passed (2)
+men.outsidesip END 6:12:37 AM:       Tests  2 passed (2)
+men.pacebefore END 6:17:46 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 19 passed (21)
+men.pacedmix END 6:18:00 AM:       Tests  11 passed (11)
+run2.sh stopped by the builder at 6:18:23 AM on B5846 (2) and (3) start now
+ON b6d9ada6 men.lean END 6:19:17 AM:       Tests  5 passed (5)
+ON b6d9ada6 men.facereads END 6:19:58 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 3 passed | 5 expected fail (10)
+ON b6d9ada6 men.headcost END 6:20:20 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 2 passed | 2 expected fail (6)
+ON b6d9ada6 men.joinread END 6:28:11 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 2 passed (3)
+ON b6d9ada6 men.pacebefore END 6:33:09 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 19 passed (21)
+men.pacejoin END 6:34:41 AM:       Tests  3 passed (3)
+men.reach-aftertopup END 6:34:48 AM:       Tests  2 passed (2)
+men.reach END 6:40:25 AM:       Tests  10 passed (10)
+men.reachjoins END 6:40:54 AM:       Tests  2 passed (2)
+men.reachlook END 6:41:11 AM:       Tests  2 passed (2)
+men.rest END 6:41:22 AM:       Tests  5 passed (5)
+men.restglass END 6:41:25 AM:       Tests  2 passed (2)
+men.resthands END 6:41:28 AM:       Tests  4 passed (4)
+men.rowact END 6:41:34 AM:       Tests  2 passed (2)
+men.rowlook END 6:41:44 AM:       Tests  11 passed (11)
+men.rowseconds END 6:42:01 AM:       Tests  6 passed (6)
+men.rowswhole END 6:44:48 AM:       Tests  3 passed (3)
+men.salglassbetween END 6:51:35 AM:       Tests  3 passed (3)
+men.salholdstands END 6:57:06 AM:       Tests  3 passed (3)
+men.seconds END 6:57:15 AM:       Tests  2 passed (2)
+men.secondturn END 6:58:39 AM:       Tests  6 passed (6)
+men.sipaim END 6:58:42 AM:       Tests  8 passed (8)
+men.sipcut END 6:58:53 AM:       Tests  1 passed (1)
+men.sipcuthome END 6:59:07 AM:       Tests  5 passed (5)
+men.sipease END 6:59:09 AM:       Tests  10 passed (10)
+men.squeeze END 6:59:11 AM:       Tests  3 passed (3)
+men.startcost END 6:59:48 AM:       Tests  5 passed (5)
+men.tells END 6:59:54 AM:       Tests  3 passed (3)
+men END 7:03:00 AM:       Tests  27 passed (27)
+men.walk END 7:03:54 AM:       Tests  5 passed (5)
+men.wayin END 7:04:06 AM:       Tests  2 passed (2)
+men.wrists60 END 7:10:59 AM:       Tests  6 passed (6)
+tsc START 7:10:59 AM
+tsc EXIT 0 7:11:04 AM on 1d2ce305
