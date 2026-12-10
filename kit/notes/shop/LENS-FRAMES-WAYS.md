@@ -1697,3 +1697,65 @@ at 702f4966: a resting thing's still part is hidden while it is in the one still
 `part.visible = !inIt` (`src/shop/draw3d.ts` 2497) in the still shape's sync, which the draw calls at line
 2570, after the shadow shape's sync at line 2569, where the throwaway cloned the caster. The clone was made while
 the caster was hidden and nothing shows it again.
+
+## 32. The lead's B5962: row B under the room's own lamp written anew, lit carries and unlit carries (1:25 PM MT)
+
+**The ruling.** B5962 (2): the bar of the row that carried the lighter 3 m under the room's own lamp was wrong in
+its distance, and that is the lead's: a lamp owes no shadow where it gives no light. The row is written anew on a
+scratch branch off 702f4966, in `tests/shop.oneshadow.test.ts` alone, no line of src.
+
+**What was pushed, before any run.** Branch scratch/shop_wire_builder-litcarry, two commits in one push, no force,
+after tsc exit 0 and the units (75 passed, 3 expected fail of 78, exit 0 in 189 s):
+
+- bba36533: `kit/notes/shop/LITCARRY-EXPECTED.md`, the red expected by row and by control, and what the row was
+  expected to print. Forecasts, STATED.
+- 9a228d22a00684fad6df31b5671efba959db3b54: the test file alone (blob 478edfba). Offered to the lead by this hash
+  in mail 322; named to no one else.
+
+**The row.** Row B under the room's own lamp, carried 3 m, is no longer a row of its own; under the row's own lamp
+row B stands as it was. The new row, "under the room's own lamp, a thing carried along +x from 0 to 3 m by 0.01 m:
+...", carries the lighter over 301 carries and reads two draws at each (that draw, and the next when it stays),
+each of the lighter's triangles set against its count at rest. The lighter's triangles are those its own shapes
+cast under the row's own lamp at rest, stood at each carry where its own shape stands in the room of own shapes.
+
+- (a) lit carries, the middle inside the lamp's cone: 0 carries with a triangle drawn fewer or more times.
+- (b) unlit carries: one bar, no triangle drawn more often than at rest; counts printed; the old line of 3 m
+  printed by name, "the lamp owes no shadow there".
+- (c) printed in mm: the last carry with the middle inside the lamp's box, and inside its cone.
+
+Differences from the lead's words (B5962, 5): the "middle" is the middle of the box round the lighter's casting
+triangles; the cone is cut at the lamp's own distance (7, read from the lamp) and its penumbra is not read; (c) is
+found by carrying the middle by the mm against the lamp's cone and box, not by a draw at each mm; two draws are
+read at each carry.
+
+**The runs, MEASURED** (`npx vitest run --project unit tests/shop.oneshadow.test.ts`, free disk 6,131 to 6,132 MB
+before each, each read to its end); every line of the forecast read as written:
+
+| run | worded before the run | read |
+| --- | --- | --- |
+| the base, 9a228d22 | 22 rows, 0 failed, 22 passed | 22 passed of 22; the new row 3,723 ms |
+| the build (local unpushed merge ad267b3a; src the build's, `git diff --stat 7284e227 HEAD -- src` empty) | 2 failed, 20 passed: the old two rows | 2 failed, 20 passed: the old two rows, untouched; the new row 3,560 ms |
+| control, base, the lighter's cast flag forced false | 7 failed, 15 passed; (a) red at every lit carry from 0.01 m, 43; (b) not red | 7 failed, 15 passed; (a) red, 43 lit carries (0.01 to 0.43 m), "that draw: 140 triangles drawn 0 times in all against 140 at rest; 0 as often, 140 fewer times (140 not at all), 0 more times"; (b) not red |
+| control, base, the carried lighter drawn twice, the joined shape's count left | 5 failed, 17 passed; (a) red, 140 more times; (b) red at 0.44 to 0.48 m; the 3 m line not red | 5 failed, 17 passed; (a) red, 43 lit carries, "drawn 280 times ... 140 more times"; (b) red at 5 carries, 0.44 to 0.48 m, that draw; the 3 m line not red |
+| control, build, the lighter not taken into the moving shape | 7 failed, 15 passed; (a) red, not drawn; (b) not red | 7 failed, 15 passed; (a) red, 43 lit carries, not drawn; (b) not red |
+| control, build, the lighter taken twice into the moving shape | 7 failed, 15 passed; (a) red, more times; (b) red, how many UNKNOWN | 7 failed, 15 passed; (a) red, 43 lit carries, 140 more times; (b) red at 5 carries, 0.44 to 0.48 m; the 3 m line not red |
+
+**What the row prints, the same on the base and on the build.** The lighter's middle at rest (0.1850, 0.7747,
+0.2150); the lamp at (0, 1.6100, 0), angle 38.000 deg, distance 7. 44 carries lit (0.00 to 0.43 m), 257 unlit. Lit
+carries with a triangle drawn fewer or more times: none. Unlit, the lighter's 140 triangles: 0.44 to 0.48 m drawn
+140 times on that draw and 140 on the next, against 140 at rest; 0.49 to 3.00 m drawn 0 times on that draw and 140
+on the next. The 3 m line: that draw 0 times, the next draw 140 times, 0 more times. The last carry with the
+middle inside the lamp's box: 424 mm; inside the lamp's cone: 431 mm.
+
+**The lamp's box against the lamp's cone.** From 425 to 431 mm of carry the lighter's middle stands inside the
+cone and outside the box. (a) is not red there: three's pass draws the lighter's own shape while its sphere touches
+the box, to 0.484 m (section 30). The row counts what the pass draws, not what lands inside the lamp's picture;
+whether a shadow is lost in those 7 mm is UNKNOWN from this machine. It is the light's; nothing in the lamp is
+mended by the shop, and it was said to the lead in mail 322.
+
+**After the runs.** tsc exit 0 on 9a228d22 and on the merge; the units on the merge ad267b3a: 75 passed, 3 expected
+fail of 78, exit 0 in 197 s. NOT run on 9a228d22: the whole group tests/shop.* and the three whole-night files.
+
+**Limits.** The room's lamp read at rest, not swung; one thing, the lighter, one line of carry, +x; no picture; no
+headset number. On 702f4966 the row carried 3 m stays red as it was, that branch untouched. No other bar, pin or
+limit moved; nothing named to the joiner.
