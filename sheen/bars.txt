@@ -1,0 +1,44 @@
+DONNIE'S ROUGH BODY'S SHEEN: ONE scratch trial of three kinds: the bars as words, written Wed Dec  9 17:07:33 MST 2026 (Mountain Time), before any draw.
+(the lead's B4925 (4): "ONE scratch trial of three kinds: sheen roughness 0.5; sheen colour 0; a sheen colour map that leaves sheen
+on the jacket's satin px alone (one material kept, map at most 256 px, its bytes named). BARS FIRST before any draw: near-white px on
+hands and jeans 0; the jacket's satin edge against today's; cost in bytes and ms. Then one sheet by lot with a null row through the
+clerk, key to lead alone. Nothing committed to agent/rough-bodies before both readings.")
+No file of the game is changed by this commit. agent/rough-bodies stays at ef31785a (B3137 (1)).
+
+WHAT STANDS TODAY (MEASURED before, the trace of Dec 9 4:38 AM on the merge 720c5a87, and today on cbce4b47)
+public/assets/men/donnie-body.rough.glb, blob 1d932e15, 1,644,264 B. Its painted draw donnie_body (5,187 points, 8,362 triangles)
+has ONE material, donnie_painted, with sheen colour 1, 1, 1 and sheen roughness 0.28 over skin, jeans, tee, jacket and rib alike;
+the film file gives skin, denim and tee sheen roughness 0.5 and the satin 0.28 (black) and 0.32 (cream).
+At the shop's take (gag.use.flare.strike, seed 1987, 1360x765, rough, tick 950 = frame 475) px whose least channel is 190 or more:
+nearer hand (x 981-1039, y 525-565) 25; farther hand (x 939-1009, y 492-520) 124; jeans (x 1100-1280, y 650-764) 269; film 0 in
+all three. With sheen colour 0 on the whole material: 0, 0, 0, and 23,130 px of the frame differ from today's by more than 8 levels.
+
+THE THREE KINDS (each a copy of the body file under /tmp, drawn in a scratch whose own file is put back; nothing else changed)
+kind 1: donnie_painted's sheen roughness 0.28 -> 0.5.
+kind 2: donnie_painted's sheen colour 1, 1, 1 -> 0, 0, 0.
+kind 3: donnie_painted keeps sheen colour 1, 1, 1 and roughness 0.28 and takes a sheen colour map that is white where the jacket's
+        satin is and black elsewhere. MEASURED today (sheen/uv.py, uv.out.txt): the draw's own UV set cannot carry such a map:
+        of 36,076 cells of a 256 px map under the satin's triangles, 33,940 also lie under other triangles (the islands overlap;
+        1,226 triangles have no UV area). No triangle of the draw mixes satin corners with others (3,050 all satin, 5,312 none,
+        0 mixed; satin = the paints 0.006, 0.006, 0.008 and 0.835, 0.705, 0.495). So the map is laid on a SECOND UV set written
+        for it: every satin point on the map's white px, every other on its black px. The map: 2 px by 1 px. One material kept.
+
+THE BARS, at the shop's take, rough, ticks 950 and 1,500 (frames 475 and 750), each kind against today's still of the same tick
+drawn in the same run
+S1. px whose least channel is 190 or more in the two hands' boxes and the jeans' box (above; the slivers' box x 1036-1046,
+    y 465-520 read beside them): 0 in each box on each tick.
+S2. The jacket's satin against today's: on the px the satin's triangles draw (read from a still of the same tick in which those
+    triangles alone are lit flat), 0 px differ from today's by more than 8 levels on any channel. Printed beside it: the count
+    and the largest difference, and the same for the px 1 to 3 px outside the satin's outline (its edge).
+S3. Cost in bytes: the file grows by no more than 65,536 B over today's 1,644,264 B; the map's own bytes and the second UV
+    set's bytes are named. Cost in ms: the still's drawSeconds (tools/still.mjs's record; SwiftShader, 4 samples), today's read
+    twice in the same run: a kind's read is no more than today's larger read plus the difference of today's two reads.
+S4. What may not move: the triangles' count (rough_pack.json's cap), the draws' count of the still's record (calls), and
+    tests/scene.donnie.body-wholestep, tests/men.collarband, tests/men.collargap on the kind's file.
+PRINTED, NOT BARRED: px of the whole frame differing from today's by more than 8 levels; the jeans' box's mean colour against the
+film still's (today rough 180, 132, 138; film 177, 129, 134; sheen colour 0: 163, 112, 124).
+FORECAST (STATED from the trace, no draw): kind 2 meets S1 (0, 0, 0 read before) and NOT S2 (the satin loses its sheen with the
+rest); kind 1 UNKNOWN on S1, NOT S2 by its kind (the satin's roughness moves too); kind 3 UNKNOWN on both until drawn: whether
+the game's own patch of this material (src/world/lights.ts, not mine) carries a sheen colour map on a second UV set is UNKNOWN.
+THE SHEET: after the numbers, one sheet by lot with a null row, through the clerk; no question of which cell reads the worse or
+is liked (B5399 (1)); its key to the lead alone.

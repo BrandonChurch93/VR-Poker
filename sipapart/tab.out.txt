@@ -1,0 +1,14 @@
+rows read in each run: {'A1': 15, 'B1': 15, 'A2': 15, 'B2': 15}
+run  tree                         Vince: rows, mean of the printed ms a start, seconds summed / starts summed   Donnie: the same
+A1   laugh mend in (057ef3ea)   Vince: 6 rows, 9.17, 9.145 (95.8 s / 10476)   Donnie: 9 rows, 11.11, 11.125 (108.2 s / 9726)
+B1   file as at a97378a6 (5b26e9b8)   Vince: 6 rows, 9.13, 9.135 (95.7 s / 10476)   Donnie: 9 rows, 11.30, 11.279 (109.7 s / 9726)
+A2   laugh mend in (057ef3ea)   Vince: 6 rows, 9.23, 9.231 (96.7 s / 10476)   Donnie: 9 rows, 11.40, 11.413 (111.0 s / 9726)
+B2   file as at a97378a6 (5b26e9b8)   Vince: 6 rows, 9.22, 9.202 (96.4 s / 10476)   Donnie: 9 rows, 11.09, 11.073 (107.7 s / 9726)
+Vince: by seconds over starts: A2 less A1 +0.086; B2 less B1 +0.067; mean of A less mean of B +0.019 ms a start
+Vince: by the mean of the printed rows: A2 less A1 +0.07; B2 less B1 +0.08; mean of A less mean of B +0.02 ms a start
+Donnie: by seconds over starts: A2 less A1 +0.288; B2 less B1 -0.206; mean of A less mean of B +0.093 ms a start
+Donnie: by the mean of the printed rows: A2 less A1 +0.29; B2 less B1 -0.21; mean of A less mean of B +0.06 ms a start
+('A1', 'A2') like rows 15 ; largest difference of one row 0.5 ms a start (Donnie sip.2 "call" then "raise": 11.1 against 11.6); rows differing by 0.3 or more: 6
+('B1', 'B2') like rows 15 ; largest difference of one row 0.4 ms a start (Donnie sip.2 "call" then "laugh": 11.4 against 11.0); rows differing by 0.3 or more: 6
+('A1', 'B1') like rows 15 ; largest difference of one row 0.6 ms a start (Donnie sip.3 "call" then "laugh": 10.8 against 11.4); rows differing by 0.3 or more: 5
+('A2', 'B2') like rows 15 ; largest difference of one row 0.7 ms a start (Donnie sip.1 "call" then "raise": 11.6 against 10.9); rows differing by 0.3 or more: 6
