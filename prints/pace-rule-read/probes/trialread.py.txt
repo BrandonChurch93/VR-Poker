@@ -1,0 +1,41 @@
+# usage: trialread.py <dir of steps files>...   (rough.<seed>.<who>.steps.gz as the probe and the row file write them)
+import gzip, math, sys, os
+DEG = 180 / math.pi
+ROWS = [('Vince', 1987, 29660), ('Donnie', 1987, 62244), ('Donnie', 2, 48072), ('Donnie', 2, 48088)]
+def load(d, seed, who):
+    R = []
+    for l in gzip.open(f'{d}/rough.{seed}.{who}.steps.gz', 'rt'):
+        f = l.rstrip('\n').split('|')
+        R.append(dict(t=int(f[0]), act=f[1], A=int(f[2]), L=int(f[3]), clip=f[4], yaw=float(f[5]), band=float(f[7].split()[2]) if f[7] else None, before=float(f[7].split()[1]) if f[7] else None))
+    return R
+out = {}
+for d in sys.argv[1:]:
+    lab = os.path.basename(d.rstrip('/')); tot = dict(rows=0, paced=0, paced_over=0, starts=0, over=0); overs = {}; rows = {}; kinds = {}
+    for seed in (1987, 2):
+        for who in ('Vince', 'Donnie'):
+            R = load(d, seed, who); tot['rows'] += len(R)
+            for i in range(1, len(R)):
+                a, b = R[i - 1], R[i]
+                if b['band'] is None: continue
+                wide = 0.25 if b['band'] * DEG <= 2.0 + 1e-6 else 1.5
+                dd = abs(b['yaw'] - a['yaw']) * DEG
+                tot['paced'] += 1
+                if dd > wide + 1e-3:
+                    tot['paced_over'] += 1
+                    k = ('first step of the action' if b['t'] == b['A'] else 'inside the action', 'on a look\'s start' if b['L'] == b['t'] and a['L'] != b['L'] else 'no look\'s start')
+                    kinds[k] = kinds.get(k, 0) + 1
+                if b['L'] == b['t'] and a['L'] != b['L']:
+                    tot['starts'] += 1
+                    if dd > wide + 1e-3: tot['over'] += 1; overs[(who, seed, b['t'])] = (dd, wide, b['act'], b['clip'].split('.action.')[-1])
+            idx = {r['t']: i for i, r in enumerate(R)}
+            for (w, s, t) in ROWS:
+                if w == who and s == seed and t in idx:
+                    i = idx[t]; rows[(w, s, t)] = [abs(R[j]['yaw'] - R[j - 1]['yaw']) * DEG for j in range(i, min(i + 4, len(R)))]
+    out[lab] = (tot, overs, rows, kinds)
+    print(f"{lab}: whole steps {tot['rows']}; paced steps {tot['paced']}, over their widening {tot['paced_over']} {sorted(kinds.items())}; look's starts with the pace on {tot['starts']}, over the widening {tot['over']}")
+    for k, v in rows.items(): print(f"   {k[0]} seed {k[1]} tick {k[2]}: moved from the drawn step before {v[0]:.4f}; the three steps after: {', '.join('%.4f' % x for x in v[1:])}")
+labs = list(out)
+if len(labs) > 1:
+    base = out[labs[0]][1]; last = out[labs[-1]][1]
+    print(f"over on {labs[-1]} and not on {labs[0]}:", [(k, '%.4f/%.2f' % v[:2], v[2], v[3]) for k, v in sorted(last.items()) if k not in base])
+    print(f"over on {labs[-1]} ({len(last)}):", [(k[0], k[1], k[2], '%.4f/%.2f' % v[:2]) for k, v in sorted(last.items())])

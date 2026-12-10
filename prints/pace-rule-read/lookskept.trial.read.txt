@@ -1,0 +1,66 @@
+THE KEPT LOOK, THE TRIAL'S READ (B5691 (1)). Written 2026-12-09 23:51 MT.
+Trial: scratch/men_glass_holds_builder-lookskept 9e098956bdee5bcdac8c26c4fdcfb128607a9099, parent a9355b3107abac13adad5fc16895dbd60992ad91 (the rows, red: 5 failed (5), 456 s).
+A trial laid in files that are not its writer's; never offered, never named. Bars: prints/pace-rule-read/lookskept.bars.txt (101 lines), written before the run.
+
+== the run's log (q502) ==
+start 23:38:56 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2141 MB load 0.56 0.81 0.72 pid 32618
+now HEAD 9e098956bdee5bcdac8c26c4fdcfb128607a9099 status lines 0
+tsc | exit 0 | lines 0 | 5 s
+men.lookskept | Tests  5 passed (5) | 573 s | free 2087 -> 2086 MB | load 0.59 0.82 0.72 -> 1.10 1.11 0.94 | status lines 0
+END 23:48:37 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2140 MB load 1.10 1.11 0.94
+
+== tests/men.lookskept on the trial, by part (rowsread.py) ==
+night.first seed 1987, ticks 0 to 39999: 112.6 s; the part is there; ticks 40000; paced steps 8697; B1 asks 6242, find none 0; C2 starts 387, over 0, not over on the base 0; C3 1 of 1 there, 0 over 1.50
+    the named starts: Donnie 31000 1.5000
+night.first seed 1987, ticks 40000 to 79999: 120.9 s; the part is there; ticks 40000; paced steps 9654; B1 asks 6338, find none 0; C2 starts 419, over 0, not over on the base 0; C3 2 of 2 there, 0 over 1.50
+    the named starts: Donnie 43168 1.5000; Donnie 77732 1.5000
+night.first seed 1987, ticks 80000 to the night's end: 133.7 s; the part is there; ticks 42309; paced steps 10384; B1 asks 7053, find none 0; C2 starts 453, over 0, not over on the base 0; C3 1 of 1 there, 0 over 1.50
+    the named starts: Donnie 86496 1.5000
+night.first seed 2, ticks 0 to 35999: 95.0 s; the part is there; ticks 36000; paced steps 7390; B1 asks 4919, find none 0; C2 starts 320, over 0, not over on the base 0; C3 3 of 3 there, 0 over 1.50
+    the named starts: Donnie 5564 1.5000; Vince 29304 1.5000; Donnie 34296 1.5000
+night.first seed 2, ticks 36000 to the night's end: 106.0 s; the part is there; ticks 35492; paced steps 8295; B1 asks 5564, find none 0; C2 starts 362, over 0, not over on the base 0; C3 4 of 4 there, 0 over 1.50
+    the named starts: Donnie 40064 1.5000; Donnie 49156 1.5000; Donnie 53076 1.5000; Donnie 68320 1.5000
+SUMS: {'paced': 44420, 'asked': 30116, 'unheld': 0, 'starts': 1941, 'over': 0, 'new': 0, 'there': 11, 'asked11': 11, 'over11': 0}
+
+== tests/men.pacestep and the arrays on the trial (q481) ==
+start 23:48:50 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2140 MB pid 3257
+tsc exit 0 | 6 s | lines 0
+tests/men.pacestep on 9e098956bdee5bcdac8c26c4fdcfb128607a9099 | Tests  24 passed (24) | 47 s | free 2086 MB
+mv: cannot stat '/tmp/scratch/p16/fast.txt': No such file or directory
+probes | hook Tests  14 failed | 7 passed (21) | arrays Tests  14 failed | 7 passed (21) | 39 s | fast lines  | starts 185
+after: status lines 0
+END 23:50:24 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2140 MB
+ ✓  unit  tests/men.pacestep.test.ts (24 tests) 43442ms
+     ✓ Vince, from his rest: the read is made, and its count is the bar's (0 of 122 drawn steps of the count; on fc23c308: 9 of 122)  1513ms
+     ✓ Vince, cutting sip.1: the read is made, and its count is the bar's (0 of 549 drawn steps of the count; on fc23c308: 79 of 549)  2459ms
+     ✓ Vince, cutting sip.2: the read is made, and its count is the bar's (0 of 550 drawn steps of the count; on fc23c308: 78 of 550)  2318ms
+     ✓ Donnie, from his rest: the read is made, and its count is the bar's (0 of 151 drawn steps of the count; on fc23c308: 17 of 151; before the faces' c1c16b694 and 2bad8517: 17 of 148)  935ms
+     ✓ Donnie, cutting sip.1: the read is made, and its count is the bar's (0 of 606 drawn steps of the count; on fc23c308: 68 of 606; before the faces' c1c16b694 and 2bad8517: 68 of 595)  2687ms
+     ✓ Donnie, cutting sip.2: the read is made, and its count is the bar's (0 of 609 drawn steps of the count; on fc23c308: 65 of 609; before the faces' c1c16b694 and 2bad8517: 65 of 597)  2621ms
+     ✓ Donnie, cutting sip.3: the read is made, and its count is the bar's (0 of 606 drawn steps of the count; on fc23c308: 68 of 606; before the faces' c1c16b694 and 2bad8517: 68 of 595)  2615ms
+     ✓ THE BAR (K1's words on a play of the night, B5576 (2)): P1: Vince, night.first seed 1987, idle.0 from tick 29660, the look changed on tick 29660: the start is there, and no whole step of the action, its first to its 33rd, moves the drawn turn more than the band widens on that step  8351ms
+     ✓ THE BAR (K1's words on a play of the night, B5576 (2)): P2: Donnie, night.first seed 1987, play with his chain.0 from tick 62232, the look changed on tick 62244: the start is there, and no whole step of the action, its first to its 33rd, moves the drawn turn more than the band widens on that step  8640ms
+     ✓ THE BAR (K1's words on a play of the night, B5576 (2)): P3: Donnie, night.first seed 2, laugh.2 from tick 48068, the look changed on tick 48072: the start is there, and no whole step of the action, its first to its 33rd, moves the drawn turn more than the band widens on that step  11294ms
+
+== C5, no row, no forecast: the drawn turn against the base's on the 185 starts (w4.py; a count on the commit plus probe files, not a proof) ==
+W4 trial Vince: 81 starts, 3888 read steps, the drawn turn further than 1.00 degree from the base's on 0, the most 0.8453 degree at ('sip.2', 'vince.action.push-a-bet.3', 25)
+W4 trial Donnie: 104 starts, 4992 read steps, the drawn turn further than 1.00 degree from the base's on 0, the most 0.5733 degree at ('sip.2', 'donnie.action.fold.3', 9)
+
+== the steps files the rows write, read beside the base's and the full walk's (trialread.py; no bar on every paced step) ==
+base: whole steps 96902; paced steps 44416, over their widening 968 [(('first step of the action', "no look's start"), 1), (('first step of the action', "on a look's start"), 26), (('inside the action', "no look's start"), 922), (('inside the action', "on a look's start"), 19)]; look's starts with the pace on 1941, over the widening 45
+   Vince seed 1987 tick 29660: moved from the drawn step before 0.8229; the three steps after: 0.0012, 0.0845, 0.4008
+   Donnie seed 1987 tick 62244: moved from the drawn step before 4.0970; the three steps after: 0.1287, 0.0041, 0.0275
+   Donnie seed 2 tick 48072: moved from the drawn step before 3.0359; the three steps after: 0.3107, 0.3975, 0.3679
+   Donnie seed 2 tick 48088: moved from the drawn step before 0.2651; the three steps after: 0.1004, 0.0000, 0.0000
+fw: whole steps 96902; paced steps 44416, over their widening 138 [(('first step of the action', "no look's start"), 11), (('first step of the action', "on a look's start"), 26), (('inside the action', "no look's start"), 69), (('inside the action', "on a look's start"), 32)]; look's starts with the pace on 1941, over the widening 58
+   Vince seed 1987 tick 29660: moved from the drawn step before 0.8229; the three steps after: 0.0012, 0.0845, 0.2500
+   Donnie seed 1987 tick 62244: moved from the drawn step before 4.3470; the three steps after: 0.1287, 0.0041, 0.0275
+   Donnie seed 2 tick 48072: moved from the drawn step before 3.0359; the three steps after: 0.2500, 0.2500, 0.2500
+   Donnie seed 2 tick 48088: moved from the drawn step before 0.2500; the three steps after: 0.2500, 0.1916, 0.0000
+trial: whole steps 96902; paced steps 44416, over their widening 81 [(('first step of the action', "no look's start"), 12), (('inside the action', "no look's start"), 69)]; look's starts with the pace on 1941, over the widening 0
+   Vince seed 1987 tick 29660: moved from the drawn step before 0.2500; the three steps after: 0.2500, 0.2500, 0.2500
+   Donnie seed 1987 tick 62244: moved from the drawn step before 0.2500; the three steps after: 0.2500, 0.2500, 0.2500
+   Donnie seed 2 tick 48072: moved from the drawn step before 0.2500; the three steps after: 0.2500, 0.2500, 0.2500
+   Donnie seed 2 tick 48088: moved from the drawn step before 0.2500; the three steps after: 0.2500, 0.2500, 1.5000
+
+NOT READ by the trial: A4, A6, A7, A8, C6, C7, C9, the three whole-night files, the men's group.
