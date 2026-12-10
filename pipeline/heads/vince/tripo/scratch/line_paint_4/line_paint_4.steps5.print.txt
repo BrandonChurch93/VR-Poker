@@ -1,0 +1,370 @@
+line_paint_4.steps5.print.txt -- Vince's head, trial "line paint 4", the FOURTH make (the lead's B5972): THE FIVE STEPS on rough alone (bar (c)), five
+page runs one after the other by lp_draw4.sh j <step> rough <press> <bite>, 2:28:39 to 2:30:51 PM MT, Dec 10, each exit 0 (25, 24, 25, 24, 25 s), each
+against the held stills of the placed pair at the same step (/tmp/vh/joinrest/L_<step>_rough); "the weights laid are the held step's own: YES" at all
+five. Film is the placed file and is NOT drawn. Every number is MEASURED. Nothing is placed, named or laid. No word is said on how a still reads to the
+eye. Where this print cuts: steps5.out below holds chosen lines of each step's own print, cut at 330 characters by the loop that wrote it; the whole
+prints of the five draws lie in /tmp/vh/linepaint4/step_<step>.out and are printed whole under it; of lips_rest_outline.py's print, six kinds of line
+are chosen (named there) and the rest is not printed here.
+
+WHAT IS FOUND, said first: ROW U4 ON ROUGH AT TWO OF THE FIVE STEPS IS GREEN WITH THE PLACED PAIR'S HELD STILL AND RED WITH THE MAKE:
+   step P10 (press 0.1, bite 0.5): placed middle 1.0, greatest 9 (MET) -> made middle 2.0, greatest 6 (NOT MET, by its middle);
+   step P00 (press 0, bite 0.5):   placed middle 1.0, greatest 9 (MET) -> made middle 1.5, greatest 6 (NOT MET, by its middle).
+   The bars as written: (e1) reads U1 to U4 "on the seat's rest stills at the bare rest and at the join's rest"; (c) has the six steps' R1 printed with
+   "No bar on them". The lead's closing rule (B5972 (6)): "if a row green on 85a2bb58 goes red". Whether U4 at a step of the ladder is such a row is
+   NOT RULED by me: the make is neither closed by me nor taken on to the tests; it is mailed at once.
+
+THE SIX STEPS ON ROUGH, the placed pair's held still | the made file's still (step C is draw 1, the join's rest, from line_paint_4.step1.print.txt)
+ step (press, bite)   R1 (no bar at the five)   R2 (bar <= 20)   U1 (bar <= 4)    U2 (2.0 to 4.0)   U3 none, middle      U4 middle, greatest (1.0 and <= 9)
+ C   (0.3, 0.5)       0.467 | 0.793             18.2 | 2.4       25 | 5  red,red  0.0 | 2.0         11, 0.0 | 0, 2.0     1.0, 10 NOT MET | 3.0, 5 NOT MET
+ P20 (0.2, 0.5)       0.458 | 0.790             17.1 | 1.6       25 | 5  red,red  0.0 | 2.0         11, 0.0 | 0, 2.0     1.0, 10 NOT MET | 3.0, 5 NOT MET
+ P10 (0.1, 0.5)       0.445 | 0.789             15.2 | 1.4       25 | 6  red,red  0.0 | 2.0         11, 0.0 | 0, 2.0     1.0, 9  MET     | 2.0, 6 NOT MET   <- green, then red
+ P00 (0,   0.5)       0.462 | 0.811             14.1 | 1.4       24 | 3  red,MET  0.0 | 2.0         11, 0.0 | 0, 2.0     1.0, 9  MET     | 1.5, 6 NOT MET   <- green, then red
+ B25 (0.3, 0.25)      0.450 | 0.797             17.1 | 1.6       25 | 4  red,MET  0.0 | 2.0         11, 0.0 | 0, 2.0     1.0, 10 NOT MET | 2.0, 6 NOT MET
+ B00 (0.3, 0)         0.468 | 0.811             16.2 | 1.4       25 | 5  red,red  0.0 | 2.0         11, 0.0 | 0, 2.0     1.0, 9  MET     | 1.0, 6 MET
+ R2 stands at x 641 in all twelve. U2 and U3 with the placed pair are NOT MET at all six steps and MET with the make at all six.
+ (c) R1 beside Report 227's (rough 0.467, 0.458, 0.445, 0.462, 0.450, 0.468): the placed column above is the same six numbers, read again here.
+ (d) px that differ outside the mouth box at the five steps: seat 0, close 0 at every step: MET
+     (inside, seat of 3,525 and close of 122,516: P20 535 and 17,870; P10 549 and 18,272; P00 561 and 18,666; B25 542 and 18,155; B00 564 and 18,792).
+
+THE LOWER LIP'S PX HIGH BY COLUMN, x 624..651 (the 28 of U4), lips_rest_outline.py's own line, placed then made:
+ P10 placed  1 1 1 1 1 1 1 1 1 1 1 1 2 9 2 2 8 9 9 9 9 2 1 1 2 1 1 1
+ P10 made    1 1 1 1 3 3 1 1 1 1 4 5 2 5 2 2 4 5 5 6 1 4 1 1 1 4 5 4
+ P00 placed  5 1 1 1 1 1 1 1 1 1 1 1 1 9 2 1 1 8 9 9 8 2 1 1 2 1 1 1
+ P00 made    5 1 1 1 3 2 1 1 1 1 1 1 1 5 4 1 1 5 6 6 5 2 1 2 3 5 4 1
+ (all six steps, both files, with the columns' header and "its bottom": under "the reader's chosen lines" below)
+
+Two things of mine to say: while the fifth draw (B00) ran I printed a record's keys with a one-line python read (no page, no gate, about a second);
+it stood beside a draw. And the one-line reads of json records in this stretch ran without the cap.
+
+===== steps5.out (the loop's chosen lines; cut at 330 characters)
+== step P20 (press 0.2, bite 0.5): script exit 0
+DRAW J-P20 rough BEFORE 2:28:39 PM: mem avail 7111 MB; root free 1712M; shm free 3896M
+   the export's copy now says faces.rest = {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.2, "mouthPressRight": 0.2, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.5}
+draw exit 0 in 25 s
+   the weights laid are the held step's own: YES
+   (d) rough seat against the held still of the placed pair (/tmp/vh/joinrest/L_P20_rough): px that differ OUTSIDE the mouth box x 606..680, y 350..396: 0; inside it: 535 of 3525; the greatest difference 182 levels; the px that differ span x 623..668, y 356..373
+   (d) rough close against the held still of the placed pair (/tmp/vh/joinrest/L_P20_rough): px that differ OUTSIDE the mouth box x 380..815, y 375..655: 0; inside it: 17870 of 122516; the greatest difference 155 levels; the px that differ span x 479..757, y 411..514
+DRAW J-P20 rough AFTER 2:29:05 PM: mem avail 7093 MB; root free 1710M; shm free 3896M
+lips_line_rest rough row y 365 | R1 share 0.790 against no less than 0.51 MET | free of the stick 0.791 (no bar) | R2 2 at x 641 against no more than 20 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 5 against no more than 4 NOT MET | U2 middle 2.0 against 2.0 to 4.0 MET | U3 0 with none and middle 2.0 against no more than 2 and no less than 1.0 MET | U4 lower lip middle 3.0, greatest 5 against 1.0 and no more than 9 NOT MET
+== step P10 (press 0.1, bite 0.5): script exit 0
+DRAW J-P10 rough BEFORE 2:29:05 PM: mem avail 7100 MB; root free 1710M; shm free 3896M
+   the export's copy now says faces.rest = {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.1, "mouthPressRight": 0.1, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.5}
+draw exit 0 in 24 s
+   the weights laid are the held step's own: YES
+   (d) rough seat against the held still of the placed pair (/tmp/vh/joinrest/L_P10_rough): px that differ OUTSIDE the mouth box x 606..680, y 350..396: 0; inside it: 549 of 3525; the greatest difference 166 levels; the px that differ span x 623..668, y 356..373
+   (d) rough close against the held still of the placed pair (/tmp/vh/joinrest/L_P10_rough): px that differ OUTSIDE the mouth box x 380..815, y 375..655: 0; inside it: 18272 of 122516; the greatest difference 157 levels; the px that differ span x 479..758, y 411..515
+DRAW J-P10 rough AFTER 2:29:31 PM: mem avail 7092 MB; root free 1697M; shm free 3896M
+lips_line_rest rough row y 365 | R1 share 0.789 against no less than 0.51 MET | free of the stick 0.793 (no bar) | R2 1 at x 641 against no more than 20 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 6 against no more than 4 NOT MET | U2 middle 2.0 against 2.0 to 4.0 MET | U3 0 with none and middle 2.0 against no more than 2 and no less than 1.0 MET | U4 lower lip middle 2.0, greatest 6 against 1.0 and no more than 9 NOT MET
+== step P00 (press 0, bite 0.5): script exit 0
+DRAW J-P00 rough BEFORE 2:29:31 PM: mem avail 7090 MB; root free 1697M; shm free 3896M
+   the export's copy now says faces.rest = {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.0, "mouthPressRight": 0.0, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.5}
+draw exit 0 in 25 s
+   the weights laid are the held step's own: YES
+   (d) rough seat against the held still of the placed pair (/tmp/vh/joinrest/L_P00_rough): px that differ OUTSIDE the mouth box x 606..680, y 350..396: 0; inside it: 561 of 3525; the greatest difference 176 levels; the px that differ span x 623..668, y 356..373
+   (d) rough close against the held still of the placed pair (/tmp/vh/joinrest/L_P00_rough): px that differ OUTSIDE the mouth box x 380..815, y 375..655: 0; inside it: 18666 of 122516; the greatest difference 155 levels; the px that differ span x 479..758, y 411..517
+DRAW J-P00 rough AFTER 2:29:58 PM: mem avail 7106 MB; root free 1694M; shm free 3896M
+lips_line_rest rough row y 365 | R1 share 0.811 against no less than 0.51 MET | free of the stick 0.817 (no bar) | R2 1 at x 641 against no more than 20 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 3 against no more than 4 MET | U2 middle 2.0 against 2.0 to 4.0 MET | U3 0 with none and middle 2.0 against no more than 2 and no less than 1.0 MET | U4 lower lip middle 1.5, greatest 6 against 1.0 and no more than 9 NOT MET
+== step B25 (press 0.3, bite 0.25): script exit 0
+DRAW J-B25 rough BEFORE 2:29:59 PM: mem avail 7100 MB; root free 1694M; shm free 3896M
+   the export's copy now says faces.rest = {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.25}
+draw exit 0 in 24 s
+   the weights laid are the held step's own: YES
+   (d) rough seat against the held still of the placed pair (/tmp/vh/joinrest/L_B25_rough): px that differ OUTSIDE the mouth box x 606..680, y 350..396: 0; inside it: 542 of 3525; the greatest difference 180 levels; the px that differ span x 623..668, y 356..373
+   (d) rough close against the held still of the placed pair (/tmp/vh/joinrest/L_B25_rough): px that differ OUTSIDE the mouth box x 380..815, y 375..655: 0; inside it: 18155 of 122516; the greatest difference 155 levels; the px that differ span x 480..756, y 412..516
+DRAW J-B25 rough AFTER 2:30:24 PM: mem avail 7087 MB; root free 1692M; shm free 3896M
+lips_line_rest rough row y 365 | R1 share 0.797 against no less than 0.51 MET | free of the stick 0.784 (no bar) | R2 2 at x 641 against no more than 20 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 4 against no more than 4 MET | U2 middle 2.0 against 2.0 to 4.0 MET | U3 0 with none and middle 2.0 against no more than 2 and no less than 1.0 MET | U4 lower lip middle 2.0, greatest 6 against 1.0 and no more than 9 NOT MET
+== step B00 (press 0.3, bite 0): script exit 0
+DRAW J-B00 rough BEFORE 2:30:25 PM: mem avail 7097 MB; root free 1692M; shm free 3896M
+   the export's copy now says faces.rest = {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.0}
+draw exit 0 in 25 s
+   the weights laid are the held step's own: YES
+   (d) rough seat against the held still of the placed pair (/tmp/vh/joinrest/L_B00_rough): px that differ OUTSIDE the mouth box x 606..680, y 350..396: 0; inside it: 564 of 3525; the greatest difference 174 levels; the px that differ span x 623..668, y 356..373
+   (d) rough close against the held still of the placed pair (/tmp/vh/joinrest/L_B00_rough): px that differ OUTSIDE the mouth box x 380..815, y 375..655: 0; inside it: 18792 of 122516; the greatest difference 155 levels; the px that differ span x 479..755, y 411..519
+DRAW J-B00 rough AFTER 2:30:51 PM: mem avail 7098 MB; root free 1690M; shm free 3896M
+lips_line_rest rough row y 365 | R1 share 0.811 against no less than 0.51 MET | free of the stick 0.811 (no bar) | R2 1 at x 641 against no more than 20 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 5 against no more than 4 NOT MET | U2 middle 2.0 against 2.0 to 4.0 MET | U3 0 with none and middle 2.0 against no more than 2 and no less than 1.0 MET | U4 lower lip middle 1.0, greatest 6 against 1.0 and no more than 9 MET
+loop done 2:30:51 PM
+
+===== step P20: the draw's whole print (step_P20.out)
+DRAW J-P20 rough BEFORE 2:28:39 PM: mem avail 7111 MB; root free 1712M; shm free 3896M
+   the export's copy now says faces.rest = {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.2, "mouthPressRight": 0.2, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.5}
+draw J-P20: tier rough | head given 72ec5f2a50d20a0d3d8f2fba19f21cdfcdbe1188 3539896 B (/tmp/vh/linepaint4/pair/vince-head.rough.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 25 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/linepaint4/J_P20_rough/vince_rough_close_rest.png
+/tmp/vh/linepaint4/J_P20_rough/vince_rough_seat_rest.png
+   presets.json as kept: blob 743de1d9656cd1f633bac61201ce3d2aa567c49f (kept 743de1d9656cd1f633bac61201ce3d2aa567c49f)
+   vince_rough_close_rest.png 983527 B sha256 b9e98fcefc4b8774d386b9608b6c69b2b0dd174328ac49d3458c462fef6148f6
+   vince_rough_seat_rest.png 1296914 B sha256 144d9644022a17d459578ebfaeb938de7d29121171aa5f1e87a1e3c90b893697
+   laid on the head at vince_rough_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.2, "mouthPressRight": 0.2, "vince_toothpickBite": 0.5} | the stick's place mm [14.01, -103.73, 48.28]
+   laid on the head at vince_rough_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.2, "mouthPressRight": 0.2, "vince_toothpickBite": 0.5} | the stick's place mm [14.01, -103.73, 48.28]
+   the weights laid are the held step's own: YES
+   (d) rough seat against the held still of the placed pair (/tmp/vh/joinrest/L_P20_rough): px that differ OUTSIDE the mouth box x 606..680, y 350..396: 0; inside it: 535 of 3525; the greatest difference 182 levels; the px that differ span x 623..668, y 356..373
+   (d) rough close against the held still of the placed pair (/tmp/vh/joinrest/L_P20_rough): px that differ OUTSIDE the mouth box x 380..815, y 375..655: 0; inside it: 17870 of 122516; the greatest difference 155 levels; the px that differ span x 479..757, y 411..514
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+DRAW J-P20 rough AFTER 2:29:05 PM: mem avail 7093 MB; root free 1710M; shm free 3896M
+===== step P20: the readers' whole print (rows_P20.txt)
+== step P20: lips_line_rest.py (film's still the placed pair's held still, carried: /tmp/vh/joinrest/L_P20_film/vince_film_seat_rest.png)
+lips_line_rest film row y 365 | R1 share 0.443 against no less than 0.51 NOT MET | free of the stick 0.437 (no bar) | R2 10 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.790 against no less than 0.51 MET | free of the stick 0.791 (no bar) | R2 2 at x 641 against no more than 20 MET
+NOT MET: film R1
+exit 1
+== step P20: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.5, greatest 10 against 1.0 and no more than 9 NOT MET
+upper_lip_red_row rough row y 365 | U1 columns with none 5 against no more than 4 NOT MET | U2 middle 2.0 against 2.0 to 4.0 MET | U3 0 with none and middle 2.0 against no more than 2 and no less than 1.0 MET | U4 lower lip middle 3.0, greatest 5 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U2; film U3; film U4; rough U1; rough U4
+exit 1
+
+===== step P10: the draw's whole print (step_P10.out)
+DRAW J-P10 rough BEFORE 2:29:05 PM: mem avail 7100 MB; root free 1710M; shm free 3896M
+   the export's copy now says faces.rest = {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.1, "mouthPressRight": 0.1, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.5}
+draw J-P10: tier rough | head given 72ec5f2a50d20a0d3d8f2fba19f21cdfcdbe1188 3539896 B (/tmp/vh/linepaint4/pair/vince-head.rough.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 24 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/linepaint4/J_P10_rough/vince_rough_close_rest.png
+/tmp/vh/linepaint4/J_P10_rough/vince_rough_seat_rest.png
+   presets.json as kept: blob 743de1d9656cd1f633bac61201ce3d2aa567c49f (kept 743de1d9656cd1f633bac61201ce3d2aa567c49f)
+   vince_rough_close_rest.png 983768 B sha256 c194d87ae21703eb9d57e0803f8f8a2f8fb7d704b18406a13713b809e032ff95
+   vince_rough_seat_rest.png 1296989 B sha256 686fb960a923441997f26490ecf5516c78c02ca02ba4d989d09d6e18d8b34ded
+   laid on the head at vince_rough_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.1, "mouthPressRight": 0.1, "vince_toothpickBite": 0.5} | the stick's place mm [14.03, -104.01, 48.16]
+   laid on the head at vince_rough_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.1, "mouthPressRight": 0.1, "vince_toothpickBite": 0.5} | the stick's place mm [14.03, -104.01, 48.16]
+   the weights laid are the held step's own: YES
+   (d) rough seat against the held still of the placed pair (/tmp/vh/joinrest/L_P10_rough): px that differ OUTSIDE the mouth box x 606..680, y 350..396: 0; inside it: 549 of 3525; the greatest difference 166 levels; the px that differ span x 623..668, y 356..373
+   (d) rough close against the held still of the placed pair (/tmp/vh/joinrest/L_P10_rough): px that differ OUTSIDE the mouth box x 380..815, y 375..655: 0; inside it: 18272 of 122516; the greatest difference 157 levels; the px that differ span x 479..758, y 411..515
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+DRAW J-P10 rough AFTER 2:29:31 PM: mem avail 7092 MB; root free 1697M; shm free 3896M
+===== step P10: the readers' whole print (rows_P10.txt)
+== step P10: lips_line_rest.py (film's still the placed pair's held still, carried: /tmp/vh/joinrest/L_P10_film/vince_film_seat_rest.png)
+lips_line_rest film row y 365 | R1 share 0.445 against no less than 0.51 NOT MET | free of the stick 0.449 (no bar) | R2 6 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.789 against no less than 0.51 MET | free of the stick 0.793 (no bar) | R2 1 at x 641 against no more than 20 MET
+NOT MET: film R1
+exit 1
+== step P10: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 24 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 6 against no more than 4 NOT MET | U2 middle 2.0 against 2.0 to 4.0 MET | U3 0 with none and middle 2.0 against no more than 2 and no less than 1.0 MET | U4 lower lip middle 2.0, greatest 6 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U2; film U3; rough U1; rough U4
+exit 1
+
+===== step P00: the draw's whole print (step_P00.out)
+DRAW J-P00 rough BEFORE 2:29:31 PM: mem avail 7090 MB; root free 1697M; shm free 3896M
+   the export's copy now says faces.rest = {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.0, "mouthPressRight": 0.0, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.5}
+draw J-P00: tier rough | head given 72ec5f2a50d20a0d3d8f2fba19f21cdfcdbe1188 3539896 B (/tmp/vh/linepaint4/pair/vince-head.rough.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 25 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/linepaint4/J_P00_rough/vince_rough_close_rest.png
+/tmp/vh/linepaint4/J_P00_rough/vince_rough_seat_rest.png
+   presets.json as kept: blob 743de1d9656cd1f633bac61201ce3d2aa567c49f (kept 743de1d9656cd1f633bac61201ce3d2aa567c49f)
+   vince_rough_close_rest.png 983578 B sha256 64b9e80cf3acb825c4ee7f3a0a3f8ea29c12ecb896db3a6b26a8a6f18439fc00
+   vince_rough_seat_rest.png 1296738 B sha256 eba0a629cea9a294595ff18eeb6ea4a34ac6e5054a840f2289c4d3a269e8a5f7
+   laid on the head at vince_rough_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [14.06, -104.3, 48.04]
+   laid on the head at vince_rough_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [14.06, -104.3, 48.04]
+   the weights laid are the held step's own: YES
+   (d) rough seat against the held still of the placed pair (/tmp/vh/joinrest/L_P00_rough): px that differ OUTSIDE the mouth box x 606..680, y 350..396: 0; inside it: 561 of 3525; the greatest difference 176 levels; the px that differ span x 623..668, y 356..373
+   (d) rough close against the held still of the placed pair (/tmp/vh/joinrest/L_P00_rough): px that differ OUTSIDE the mouth box x 380..815, y 375..655: 0; inside it: 18666 of 122516; the greatest difference 155 levels; the px that differ span x 479..758, y 411..517
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+DRAW J-P00 rough AFTER 2:29:58 PM: mem avail 7106 MB; root free 1694M; shm free 3896M
+===== step P00: the readers' whole print (rows_P00.txt)
+== step P00: lips_line_rest.py (film's still the placed pair's held still, carried: /tmp/vh/joinrest/L_P00_film/vince_film_seat_rest.png)
+lips_line_rest film row y 365 | R1 share 0.447 against no less than 0.51 NOT MET | free of the stick 0.451 (no bar) | R2 4 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.811 against no less than 0.51 MET | free of the stick 0.817 (no bar) | R2 1 at x 641 against no more than 20 MET
+NOT MET: film R1
+exit 1
+== step P00: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 24 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 3 against no more than 4 MET | U2 middle 2.0 against 2.0 to 4.0 MET | U3 0 with none and middle 2.0 against no more than 2 and no less than 1.0 MET | U4 lower lip middle 1.5, greatest 6 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U2; film U3; rough U4
+exit 1
+
+===== step B25: the draw's whole print (step_B25.out)
+DRAW J-B25 rough BEFORE 2:29:59 PM: mem avail 7100 MB; root free 1694M; shm free 3896M
+   the export's copy now says faces.rest = {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.25}
+draw J-B25: tier rough | head given 72ec5f2a50d20a0d3d8f2fba19f21cdfcdbe1188 3539896 B (/tmp/vh/linepaint4/pair/vince-head.rough.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 24 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/linepaint4/J_B25_rough/vince_rough_close_rest.png
+/tmp/vh/linepaint4/J_B25_rough/vince_rough_seat_rest.png
+   presets.json as kept: blob 743de1d9656cd1f633bac61201ce3d2aa567c49f (kept 743de1d9656cd1f633bac61201ce3d2aa567c49f)
+   vince_rough_close_rest.png 984260 B sha256 1ebf59b4c5d97a7a386a0946880d96658a85b0d8083b0ea6cc6f3962fe68a56c
+   vince_rough_seat_rest.png 1296902 B sha256 ae99222bb62f0ddc0eb56712511d67bd3d3b33338e27abd77d59e77c68ea0ffd
+   laid on the head at vince_rough_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.25} | the stick's place mm [13.84, -104.17, 49.07]
+   laid on the head at vince_rough_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.25} | the stick's place mm [13.84, -104.17, 49.07]
+   the weights laid are the held step's own: YES
+   (d) rough seat against the held still of the placed pair (/tmp/vh/joinrest/L_B25_rough): px that differ OUTSIDE the mouth box x 606..680, y 350..396: 0; inside it: 542 of 3525; the greatest difference 180 levels; the px that differ span x 623..668, y 356..373
+   (d) rough close against the held still of the placed pair (/tmp/vh/joinrest/L_B25_rough): px that differ OUTSIDE the mouth box x 380..815, y 375..655: 0; inside it: 18155 of 122516; the greatest difference 155 levels; the px that differ span x 480..756, y 412..516
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+DRAW J-B25 rough AFTER 2:30:24 PM: mem avail 7087 MB; root free 1692M; shm free 3896M
+===== step B25: the readers' whole print (rows_B25.txt)
+== step B25: lips_line_rest.py (film's still the placed pair's held still, carried: /tmp/vh/joinrest/L_B25_film/vince_film_seat_rest.png)
+lips_line_rest film row y 365 | R1 share 0.443 against no less than 0.51 NOT MET | free of the stick 0.429 (no bar) | R2 10 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.797 against no less than 0.51 MET | free of the stick 0.784 (no bar) | R2 2 at x 641 against no more than 20 MET
+NOT MET: film R1
+exit 1
+== step B25: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 4 against no more than 4 MET | U2 middle 2.0 against 2.0 to 4.0 MET | U3 0 with none and middle 2.0 against no more than 2 and no less than 1.0 MET | U4 lower lip middle 2.0, greatest 6 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U2; film U3; rough U4
+exit 1
+
+===== step B00: the draw's whole print (step_B00.out)
+DRAW J-B00 rough BEFORE 2:30:25 PM: mem avail 7097 MB; root free 1692M; shm free 3896M
+   the export's copy now says faces.rest = {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.0}
+draw J-B00: tier rough | head given 72ec5f2a50d20a0d3d8f2fba19f21cdfcdbe1188 3539896 B (/tmp/vh/linepaint4/pair/vince-head.rough.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 25 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/linepaint4/J_B00_rough/vince_rough_close_rest.png
+/tmp/vh/linepaint4/J_B00_rough/vince_rough_seat_rest.png
+   presets.json as kept: blob 743de1d9656cd1f633bac61201ce3d2aa567c49f (kept 743de1d9656cd1f633bac61201ce3d2aa567c49f)
+   vince_rough_close_rest.png 984506 B sha256 5bbf41c279b9616e063779469c9bb19bb4a22c6b596379bd89b99fea01c256d8
+   vince_rough_seat_rest.png 1297022 B sha256 bd451c760ad9a59f18061a51fd09844e1ad02747f2d2e3dd7a9e15e80785f814
+   laid on the head at vince_rough_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3} | the stick's place mm [13.69, -104.9, 49.75]
+   laid on the head at vince_rough_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3} | the stick's place mm [13.69, -104.9, 49.75]
+   the weights laid are the held step's own: YES
+   (d) rough seat against the held still of the placed pair (/tmp/vh/joinrest/L_B00_rough): px that differ OUTSIDE the mouth box x 606..680, y 350..396: 0; inside it: 564 of 3525; the greatest difference 174 levels; the px that differ span x 623..668, y 356..373
+   (d) rough close against the held still of the placed pair (/tmp/vh/joinrest/L_B00_rough): px that differ OUTSIDE the mouth box x 380..815, y 375..655: 0; inside it: 18792 of 122516; the greatest difference 155 levels; the px that differ span x 479..755, y 411..519
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+DRAW J-B00 rough AFTER 2:30:51 PM: mem avail 7098 MB; root free 1690M; shm free 3896M
+===== step B00: the readers' whole print (rows_B00.txt)
+== step B00: lips_line_rest.py (film's still the placed pair's held still, carried: /tmp/vh/joinrest/L_B00_film/vince_film_seat_rest.png)
+lips_line_rest film row y 365 | R1 share 0.446 against no less than 0.51 NOT MET | free of the stick 0.431 (no bar) | R2 6 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.811 against no less than 0.51 MET | free of the stick 0.811 (no bar) | R2 1 at x 641 against no more than 20 MET
+NOT MET: film R1
+exit 1
+== step B00: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 24 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 5 against no more than 4 NOT MET | U2 middle 2.0 against 2.0 to 4.0 MET | U3 0 with none and middle 2.0 against no more than 2 and no less than 1.0 MET | U4 lower lip middle 1.0, greatest 6 against 1.0 and no more than 9 MET
+NOT MET: film U1; film U2; film U3; rough U1
+exit 1
+
+===== the placed pair's held stills at the six steps, the readers' whole print (rows_placed_steps.txt)
+== step C, the PLACED pair's held stills (film /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png; rough /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png)
+lips_line_rest film row y 365 | R1 share 0.434 against no less than 0.51 NOT MET | free of the stick 0.418 (no bar) | R2 12 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.467 against no less than 0.51 NOT MET | free of the stick 0.463 (no bar) | R2 18 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+upper_lip_red_row film row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.5, greatest 9 against 1.0 and no more than 9 NOT MET
+upper_lip_red_row rough row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 10 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U2; film U3; film U4; rough U1; rough U2; rough U3; rough U4
+exit 1
+== step P20, the PLACED pair's held stills (film /tmp/vh/joinrest/L_P20_film/vince_film_seat_rest.png; rough /tmp/vh/joinrest/L_P20_rough/vince_rough_seat_rest.png)
+lips_line_rest film row y 365 | R1 share 0.443 against no less than 0.51 NOT MET | free of the stick 0.437 (no bar) | R2 10 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.458 against no less than 0.51 NOT MET | free of the stick 0.469 (no bar) | R2 17 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+upper_lip_red_row film row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.5, greatest 10 against 1.0 and no more than 9 NOT MET
+upper_lip_red_row rough row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 10 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U2; film U3; film U4; rough U1; rough U2; rough U3; rough U4
+exit 1
+== step P10, the PLACED pair's held stills (film /tmp/vh/joinrest/L_P10_film/vince_film_seat_rest.png; rough /tmp/vh/joinrest/L_P10_rough/vince_rough_seat_rest.png)
+lips_line_rest film row y 365 | R1 share 0.445 against no less than 0.51 NOT MET | free of the stick 0.449 (no bar) | R2 6 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.445 against no less than 0.51 NOT MET | free of the stick 0.477 (no bar) | R2 15 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+upper_lip_red_row film row y 365 | U1 columns with none 24 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+NOT MET: film U1; film U2; film U3; rough U1; rough U2; rough U3
+exit 1
+== step P00, the PLACED pair's held stills (film /tmp/vh/joinrest/L_P00_film/vince_film_seat_rest.png; rough /tmp/vh/joinrest/L_P00_rough/vince_rough_seat_rest.png)
+lips_line_rest film row y 365 | R1 share 0.447 against no less than 0.51 NOT MET | free of the stick 0.451 (no bar) | R2 4 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.462 against no less than 0.51 NOT MET | free of the stick 0.484 (no bar) | R2 14 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+upper_lip_red_row film row y 365 | U1 columns with none 24 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 24 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+NOT MET: film U1; film U2; film U3; rough U1; rough U2; rough U3
+exit 1
+== step B25, the PLACED pair's held stills (film /tmp/vh/joinrest/L_B25_film/vince_film_seat_rest.png; rough /tmp/vh/joinrest/L_B25_rough/vince_rough_seat_rest.png)
+lips_line_rest film row y 365 | R1 share 0.443 against no less than 0.51 NOT MET | free of the stick 0.429 (no bar) | R2 10 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.450 against no less than 0.51 NOT MET | free of the stick 0.461 (no bar) | R2 17 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+upper_lip_red_row film row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 10 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U2; film U3; rough U1; rough U2; rough U3; rough U4
+exit 1
+== step B00, the PLACED pair's held stills (film /tmp/vh/joinrest/L_B00_film/vince_film_seat_rest.png; rough /tmp/vh/joinrest/L_B00_rough/vince_rough_seat_rest.png)
+lips_line_rest film row y 365 | R1 share 0.446 against no less than 0.51 NOT MET | free of the stick 0.431 (no bar) | R2 6 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.468 against no less than 0.51 NOT MET | free of the stick 0.470 (no bar) | R2 16 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+upper_lip_red_row film row y 365 | U1 columns with none 24 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+NOT MET: film U1; film U2; film U3; rough U1; rough U2; rough U3
+exit 1
+
+===== the reader's chosen lines (lips_rest_outline.py <still> rough 624 363 369; lines chosen: the line's row, the columns' header, LOWER LIP px, its bottom, the 28 columns free of the stick)
+== step C, rough, placed: /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png
+rough: /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png, 1280 x 720 px; columns 624..663; the line's row is y 365; the 28 rows y 351..378
+      x 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 652 653 654 655 656 657 658 659 660 661 662 663
+  LOWER LIP px   5   1   1   2   1   1   1   1   1   1   1   1   8   8  10   2   2   8   9   9   9   9   1   1   2   1   1   1   2   1   1   1   1   1   1   1   1   1   1   1
+  its bottom     5   1   1   1   0   0   0   0   0   1   1   1   8   8  10   2   2   8   9   9   9   9   1   1   1   1   1   1   1   0   0   0   0   0   0   0   0   0   1   1
+  rough, the 28 columns free of the stick: upper lip px high: middle 0.0, least 0, greatest 2, columns with none 25; lower lip px high: middle 1.0, least 1, greatest 10, columns with none 0; both with the line: middle 3.0; lower over upper (of the middles): 1000000000.00
+== step C, rough, made: /tmp/vh/linepaint4/J_C_rough/vince_rough_seat_rest.png
+rough: /tmp/vh/linepaint4/J_C_rough/vince_rough_seat_rest.png, 1280 x 720 px; columns 624..663; the line's row is y 365; the 28 rows y 351..378
+      x 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 652 653 654 655 656 657 658 659 660 661 662 663
+  LOWER LIP px   1   1   3   1   2   2   1   1   1   1   1   3   4   4   4   2   5   4   1   4   4   5   4   4   5   3   2   4   3   1   1   1   1   2   2   3   4   1   2   3
+  its bottom     1   1   3   3   4   4   3   3   0   1   1   3   4   4   4   2   5   4   1   4   4   5   4   4   4   3   0   4   2   0   0   0   0   1   1   2   3   0   2   3
+  rough, the 28 columns free of the stick: upper lip px high: middle 2.0, least 0, greatest 3, columns with none 5; lower lip px high: middle 3.0, least 1, greatest 5, columns with none 0; both with the line: middle 6.0; lower over upper (of the middles): 1.50
+== step P20, rough, placed: /tmp/vh/joinrest/L_P20_rough/vince_rough_seat_rest.png
+rough: /tmp/vh/joinrest/L_P20_rough/vince_rough_seat_rest.png, 1280 x 720 px; columns 624..663; the line's row is y 365; the 28 rows y 351..378
+      x 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 652 653 654 655 656 657 658 659 660 661 662 663
+  LOWER LIP px   6   1   1   1   1   1   1   1   1   1   1   1   8   8   2   2  10   9   9   9   7   2   1   1   2   1   1   1   2   8   1   1   1   1   1   1   1   1   1   1
+  its bottom     6   1   1   1   0   0   0   1   1   1   1   1   8   8   2   2  10   9   9   9   7   2   1   1   1   1   1   1   1  10   0   0   0   0   0   0   0   0   1   1
+  rough, the 28 columns free of the stick: upper lip px high: middle 0.0, least 0, greatest 2, columns with none 25; lower lip px high: middle 1.0, least 1, greatest 10, columns with none 0; both with the line: middle 3.0; lower over upper (of the middles): 1000000000.00
+== step P20, rough, made: /tmp/vh/linepaint4/J_P20_rough/vince_rough_seat_rest.png
+rough: /tmp/vh/linepaint4/J_P20_rough/vince_rough_seat_rest.png, 1280 x 720 px; columns 624..663; the line's row is y 365; the 28 rows y 351..378
+      x 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 652 653 654 655 656 657 658 659 660 661 662 663
+  LOWER LIP px   1   1   1   3   2   3   2   1   1   3   1   4   4   4   5   1   4   4   5   5   4   4   1   1   1   1   3   3   5   1   1   1   1   2   3   3   3   3   3   2
+  its bottom     1   1   1   3   4   5   4   1   1   3   1   4   4   4   5   1   4   4   5   5   4   4   1   1  -1   1   3   3   4   0   0   0   0   1   2   2   2   2   3   3
+  rough, the 28 columns free of the stick: upper lip px high: middle 2.0, least 0, greatest 3, columns with none 5; lower lip px high: middle 3.0, least 1, greatest 5, columns with none 0; both with the line: middle 6.0; lower over upper (of the middles): 1.50
+== step P10, rough, placed: /tmp/vh/joinrest/L_P10_rough/vince_rough_seat_rest.png
+rough: /tmp/vh/joinrest/L_P10_rough/vince_rough_seat_rest.png, 1280 x 720 px; columns 624..663; the line's row is y 365; the 28 rows y 351..378
+      x 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 652 653 654 655 656 657 658 659 660 661 662 663
+  LOWER LIP px   1   1   1   1   1   1   1   1   1   1   1   1   2   9   2   2   8   9   9   9   9   2   1   1   2   1   1   1   1   8   1   1   1   1   1   1   1   1   1   1
+  its bottom     1   1   1   1   1   1   1   1   1   1   1   1   2   9   2   2   8   9   9   9   9   2   1   1   1   1   1   1   1  10   0   1   0   0   0   0   0   1   1   1
+  rough, the 28 columns free of the stick: upper lip px high: middle 0.0, least 0, greatest 2, columns with none 25; lower lip px high: middle 1.0, least 1, greatest 9, columns with none 0; both with the line: middle 2.5; lower over upper (of the middles): 1000000000.00
+== step P10, rough, made: /tmp/vh/linepaint4/J_P10_rough/vince_rough_seat_rest.png
+rough: /tmp/vh/linepaint4/J_P10_rough/vince_rough_seat_rest.png, 1280 x 720 px; columns 624..663; the line's row is y 365; the 28 rows y 351..378
+      x 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 652 653 654 655 656 657 658 659 660 661 662 663
+  LOWER LIP px   1   1   1   1   3   3   1   1   1   1   4   5   2   5   2   2   4   5   5   6   1   4   1   1   1   4   5   4   4   1   1   1   1   2   3   3   1   3   3   4
+  its bottom     1   1   1   1   5   5   1   1   1   1   4   5   0   5   2   2   4   5   5   6   1   4   1   1  -1   4   4   4   4   0   0   1   0   1   2   2   0   3   3   4
+  rough, the 28 columns free of the stick: upper lip px high: middle 2.0, least 0, greatest 3, columns with none 6; lower lip px high: middle 2.0, least 1, greatest 6, columns with none 0; both with the line: middle 5.5; lower over upper (of the middles): 1.00
+== step P00, rough, placed: /tmp/vh/joinrest/L_P00_rough/vince_rough_seat_rest.png
+rough: /tmp/vh/joinrest/L_P00_rough/vince_rough_seat_rest.png, 1280 x 720 px; columns 624..663; the line's row is y 365; the 28 rows y 351..378
+      x 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 652 653 654 655 656 657 658 659 660 661 662 663
+  LOWER LIP px   5   1   1   1   1   1   1   1   1   1   1   1   1   9   2   1   1   8   9   9   8   2   1   1   2   1   1   1   1   8   1   1   1   1   1   1   1   1   1   1
+  its bottom     6   1   1   1   1   1   1   1   1   1   1   1   1   9   2   2   1   8   9   9   8   2   2   1   1   1   1   1   1  10   0   1   1   1   1   1   1   1   1   1
+  rough, the 28 columns free of the stick: upper lip px high: middle 0.0, least 0, greatest 2, columns with none 24; lower lip px high: middle 1.0, least 1, greatest 9, columns with none 0; both with the line: middle 2.0; lower over upper (of the middles): 1000000000.00
+== step P00, rough, made: /tmp/vh/linepaint4/J_P00_rough/vince_rough_seat_rest.png
+rough: /tmp/vh/linepaint4/J_P00_rough/vince_rough_seat_rest.png, 1280 x 720 px; columns 624..663; the line's row is y 365; the 28 rows y 351..378
+      x 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 652 653 654 655 656 657 658 659 660 661 662 663
+  LOWER LIP px   5   1   1   1   3   2   1   1   1   1   1   1   1   5   4   1   1   5   6   6   5   2   1   2   3   5   4   1   1   1   1   1   1   1   2   2   1   3   1   4
+  its bottom     6   1   1   1   5   4   1   1   1   1   1   1   1   5   4   2   1   5   6   6   5   2   2   2   2   5   4   1   1   0   0   1   1   1   2   2   1   3   1   4
+  rough, the 28 columns free of the stick: upper lip px high: middle 2.0, least 0, greatest 4, columns with none 3; lower lip px high: middle 1.5, least 1, greatest 6, columns with none 0; both with the line: middle 5.5; lower over upper (of the middles): 0.75
+== step B25, rough, placed: /tmp/vh/joinrest/L_B25_rough/vince_rough_seat_rest.png
+rough: /tmp/vh/joinrest/L_B25_rough/vince_rough_seat_rest.png, 1280 x 720 px; columns 624..663; the line's row is y 365; the 28 rows y 351..378
+      x 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 652 653 654 655 656 657 658 659 660 661 662 663
+  LOWER LIP px   6   1   1   2   1   1   1   1   1   1   1   1   9   9   2   2   8   1  10   9   9   2   1   1   2   1   1   1   2   0   1   1   1   1   1   1   1   1   1   1
+  its bottom     6   1   1   1   0   0   0   0   1   1   1   1   9   9   2   2   8   1  10   9   9   2   1   1   1   1   1   1   1   0   0   0   0   0   0   0   0   1   1   1
+  rough, the 28 columns free of the stick: upper lip px high: middle 0.0, least 0, greatest 2, columns with none 25; lower lip px high: middle 1.0, least 1, greatest 10, columns with none 0; both with the line: middle 3.0; lower over upper (of the middles): 1000000000.00
+== step B25, rough, made: /tmp/vh/linepaint4/J_B25_rough/vince_rough_seat_rest.png
+rough: /tmp/vh/linepaint4/J_B25_rough/vince_rough_seat_rest.png, 1280 x 720 px; columns 624..663; the line's row is y 365; the 28 rows y 351..378
+      x 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 652 653 654 655 656 657 658 659 660 661 662 663
+  LOWER LIP px   1   1   1   4   2   2   2   2   1   3   1   4   5   5   2   2   5   1   5   6   5   5   1   1   1   5   4   1   1   1   1   1   2   2   3   3   2   4   3   4
+  its bottom     1   1   1   6   4   4   4   4   1   3   1   4   5   5   2   2   5   1   5   6   5   5   1   1  -1   5   4   1   0   0   0   0   1   1   2   2   1   4   3   4
+  rough, the 28 columns free of the stick: upper lip px high: middle 2.0, least 0, greatest 3, columns with none 4; lower lip px high: middle 2.0, least 1, greatest 6, columns with none 0; both with the line: middle 6.0; lower over upper (of the middles): 1.00
+== step B00, rough, placed: /tmp/vh/joinrest/L_B00_rough/vince_rough_seat_rest.png
+rough: /tmp/vh/joinrest/L_B00_rough/vince_rough_seat_rest.png, 1280 x 720 px; columns 624..663; the line's row is y 365; the 28 rows y 351..378
+      x 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 652 653 654 655 656 657 658 659 660 661 662 663
+  LOWER LIP px   6   1   1   1   1   1   1   1   1   1   1   1   1   9   2   2   2   9   9   9   1   2   1   1   2   1   1   1   0   1   1   1   1   1   1   1   1   1   1   1
+  its bottom     6   1   1   0   0   0   0   1   1   1   1   1   1   9   2   2   2   9   9   9   1   2   1   1   1   1   1   1   0   0   1   1   1   1   1   1   1   1   2   2
+  rough, the 28 columns free of the stick: upper lip px high: middle 0.0, least 0, greatest 2, columns with none 25; lower lip px high: middle 1.0, least 1, greatest 9, columns with none 0; both with the line: middle 2.0; lower over upper (of the middles): 1000000000.00
+== step B00, rough, made: /tmp/vh/linepaint4/J_B00_rough/vince_rough_seat_rest.png
+rough: /tmp/vh/linepaint4/J_B00_rough/vince_rough_seat_rest.png, 1280 x 720 px; columns 624..663; the line's row is y 365; the 28 rows y 351..378
+      x 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 652 653 654 655 656 657 658 659 660 661 662 663
+  LOWER LIP px   1   1   1   1   3   3   2   1   1   1   1   1   1   4   2   2   5   6   1   1   1   2   2   2   1   4   4   1   1   1   1   1   1   2   2   3   3   4   2   1
+  its bottom     1   1   1   1   5   5   4   1   1   1   1   1   1   4   2   2   5   6   1   1   1   2   2   2  -1   4   4   1   0   0   1   1   1   2   2   3   3   4   3   2
+  rough, the 28 columns free of the stick: upper lip px high: middle 2.0, least 0, greatest 3, columns with none 5; lower lip px high: middle 1.0, least 1, greatest 6, columns with none 0; both with the line: middle 4.5; lower over upper (of the middles): 0.50
