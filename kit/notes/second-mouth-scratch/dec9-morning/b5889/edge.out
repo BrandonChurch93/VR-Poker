@@ -1,0 +1,10 @@
+base.rough.glb: the upper teeth's draw at the laugh's peak, 154 points, 230 triangles, x -39.48 to 35.79 mm, 125 columns of 0.602 mm
+   low points along the whole lower edge: 3 (columns from-to, px over the lowest: 24-28 at 3; 45-83 at 0; 100-104 at 3)
+   the longest level run: 39 columns (from column 45)
+   inside the row (columns 10 to 114): low points of 4 columns or fewer: 0 (); steps of 3 px or more: 0; the largest step of the whole edge 2 px
+   the edge, px over the lowest, column by column: 6 6 6 6 6 6 6 6 6 6 6 5 5 5 5 5 5 5 5 5 5 5 4 4 3 3 3 3 3 4 4 4 4 4 4 4 3 3 3 3 3 3 3 3 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2 3 3 3 3 3 3 3 4 4 4 4 4 4 3 3 3 3 3 4 4 4 5 5 5 5 5 5 5 5 6 6 6 6 6 6 6 6 6
+base.film.glb: the upper teeth's draw at the laugh's peak, 804 points, 1452 triangles, x -40.04 to 39.61 mm, 132 columns of 0.603 mm
+   low points along the whole lower edge: 4 (columns from-to, px over the lowest: 25-28 at 3; 53-61 at 0; 73-77 at 0; 105-107 at 3)
+   the longest level run: 13 columns (from column 0)
+   inside the row (columns 11 to 120): low points of 4 columns or fewer: 2 (25-28; 105-107); steps of 3 px or more: 0; the largest step of the whole edge 1 px
+   the edge, px over the lowest, column by column: 6 6 6 6 6 6 6 6 6 6 6 6 6 5 5 5 5 5 5 5 5 5 4 4 4 3 3 3 3 4 4 4 5 5 5 5 5 4 4 4 4 4 4 4 4 4 3 2 2 1 1 1 1 0 0 0 0 0 0 0 0 0 1 1 1 1 2 1 1 1 1 1 1 0 0 0 0 0 1 1 1 1 1 1 2 3 4 4 4 4 4 4 4 4 4 4 5 5 5 5 5 4 4 4 4 3 3 3 4 4 4 5 5 5 5 5 5 5 5 5 5 6 6 6 6 6 6 6 6 6 6 6

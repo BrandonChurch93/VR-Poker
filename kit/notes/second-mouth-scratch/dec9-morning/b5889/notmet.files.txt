@@ -42,7 +42,17 @@ Every number below is STATED from my own earlier mail, named beside it, unless i
    Rough 2, the page's count of the slits between his teeth: one thing with line 6. THE FILE and WHOSE: as line 6.
    Rough 4, level run 38 px against 14 (mail 262: 39 px by files, the two front teeth).
        THE FILE: pipeline/mouth/fit/donnie.json, upperRow.edgeByTier, which names film alone. WHOSE: mine. In the way: closed by name (B5368, B5485 (1)).
-   Rough 9 and 10, the lower edge's low points and its steps. THE FILE: the same knob, upperRow.edgeByTier. WHOSE: mine. A read by files of these two rows one by one: not made; which part is the lip's is UNKNOWN.
+   Rough 9, the lower edge's low points: 3 against 6 to 8 (page: x 157 to 161, 180 to 217, 234 to 237; the row on x 133 to 257).
+       MEASURED by files at 11:40 AM MT (python3 -B t2_edge.py, base rough 695d329a, the fit's laugh, 125 columns, no light, no lip; print edge.out): 3 low points at columns 24-28, 45-83, 100-104; the longest level run 39 columns. The page's own columns: 24-28, 47-84, 101-104; run 38. So on rough the draw's own outline gives the page's count.
+       MEASURED on the model before any fit (python3 -B t2_modeledge.py piece.rough.npz 125; print modeledge.out): 3 low points, the longest level run 39 columns. The film model by the same rule: 6 low points, run 18.
+       STATED by make_piece.py's own lines 132 and 138: a rough front tooth has no taper, "so that the gaps are drawn in colour"; "neighbours stay within a pixel of each other at the biting edge".
+       THE FILE: between two. pipeline/mouth/make_piece.py, the rough tier's front teeth (lines 132 to 139): the level run and the 3 low points stand in the model. Or pipeline/mouth/fit/donnie.json, upperRow.edgeByTier, which names film alone (mine; closed by name, B5368, B5485 (1)). In the way: "No second model" (B5640). The same holds for Rough 4.
+       My rule does not stand in for the page on film: there it counts 4 low points where the page counts 6. I use it for rough alone.
+   Rough 10, inside the row: 0 steps of 3 px; 1 low point of 4 columns or fewer (page: x 234 to 237 at y 105), against 0.
+       STATED by the page's own column print (the base's rough log): that tip, at his left, stands 4 columns wide (columns 101-104); its twin at his right stands 5 (24-28). The row's limit is 4. The row hangs on one column.
+       MEASURED by files (edge.out): both tips 5 columns in the draw's own outline, level from the front. The page's eye stands turned; the one column is the eye's or the lip's, which of them UNKNOWN.
+       MEASURED in the fit's file at bcbbbe7c: upperRowWideIn.rough widens his left by 1.06 and his right by 1.15. What share of the one column it carries: UNKNOWN, not drawn.
+       THE FILE: between two: pipeline/mouth/fit/donnie.json, upperRowWideIn.rough (mine), or pipeline/mouth/make_piece.py (the tip's width in the model). In the way: no trial is open; B5640.
    Rough 5, 8, 11, the row's ends against its middle. Reads (mails 258, 259): the teeth's draw is as tall at its ends as in its middle (1.023 and 1.060); only the lip hides it.
        THE FILE: the teeth's model, as line 6. In the way: "No second model" (B5640); "No mend of the ends is opened" (B5393).
    Rough 7, the row's light, 186.9 against 140 to 155. THE FILE: UNKNOWN between two: pipeline/mouth/fit/donnie.json (teethLift, teethTopShade; mine) or the lamps' file lights.ts (not mine; I touch no line of it, B5287). The bar 186.9 is not moved (B5224).
