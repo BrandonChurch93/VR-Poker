@@ -1,0 +1,16 @@
+d15.py: VT101f 80d6a64d
+d15.py: VT102f 20dd89b6
+   the laugh's peak, E0, VT102f, the old box: THROUGH 0 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 1520 px with a cell of the lower teeth); the mouth's inside nearest on 18013 px, x 422..754, y 355..470
+d15.py: (D0) from E0 with the old box, VT102f: THROUGH 0, PAST BACK 0, (P6) 0: MET (0, 0, 0)
+   the laugh's peak, D15, VT101f, the box x 300..980, y 130..519: THROUGH 0 px, PAST BACK 2 px, (P6) 406 px apart from the row (of 930 px with a cell of the lower teeth); the mouth's inside nearest on 18827 px, x 420..757, y 322..419
+      PAST BACK cells 4, px x 421..754, y 325..333; on triangles 43107 (part 6, 1 cells), 43169 (part 6, 3 cells)
+      of them in the old box's rows (y 330..519): 18596 px
+   the laugh's peak, D15, VT102f, the box x 300..980, y 130..519: THROUGH 0 px, PAST BACK 2 px, (P6) 406 px apart from the row (of 930 px with a cell of the lower teeth); the mouth's inside nearest on 18827 px, x 420..757, y 322..419
+      PAST BACK cells 4, px x 421..754, y 325..333; on triangles 43107 (part 6, 1 cells), 43169 (part 6, 3 cells)
+      of them in the old box's rows (y 330..519): 18596 px
+d15.py: (D1) the new lay's px of the mouth's inside in y 330..519, 18,596 on each file: MET (18596, 18596)
+d15.py: (V3) the mouth's inside touches no border of the box: MET (VT101f y 322..419, VT102f y 322..419; the box y 130..519)
+d15.py: (V1) THROUGH and PAST BACK on VT102f no more than on VT101f: MET (THROUGH 0 / 0, PAST BACK 2 / 2)
+d15.py: (V2) (P6) on VT102f no more than on VT101f: MET (406 / 406)
+      beside: px with a cell whose part differs between the two files: 0
+d15.py: by the lay alone; no still from this eye exists; VT102f stays as the lead ruled it whatever is read here
