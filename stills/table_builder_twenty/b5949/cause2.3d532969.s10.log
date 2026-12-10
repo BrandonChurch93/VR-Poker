@@ -1,0 +1,69 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_cause.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 10, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+ZZC tick 44716: Sal "idle" since 44664 until 44680; read back 0 start(s) to "idle" since 44664 until 44680; L hold at tick 44717 (253.9, 828.4, -503.1) mm
+ZZP card.15 tick 44716: step 17.7 mm; drawn (227.8, 903.2, -486.4); world (-29.2, 1002.7, -470.0); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (-11.6, 948.7, -301.5) mvF (NaN, NaN, NaN); path no; man 
+ZZC tick 44717: Sal "idle" since 44664 until 44680; read back 0 start(s) to "idle" since 44664 until 44680; L hold at tick 44717 (253.9, 828.4, -503.1) mm; from the hold kept 0.0 mm
+ZZP card.15 tick 44717: step 0.0 mm; drawn (227.8, 903.2, -486.4); world (-29.2, 1002.7, -470.0); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (-11.6, 948.7, -301.5) mvF (NaN, NaN, NaN); path no; man 
+ZZC tick 44718: Sal "idle" since 44664 until 44680; read back 0 start(s) to "idle" since 44664 until 44680; L hold at tick 44717 (253.9, 828.4, -503.1) mm; from the hold kept 0.0 mm
+ZZP card.15 tick 44718: step 23.0 mm; drawn (211.1, 894.2, -473.6); world (-31.7, 988.2, -458.1); onmove stands way 0.9444 p (-31.7, 988.2, -458.1); steps null; stamp Sal discard first 44717 known undefined since undefined action undefined alone undefined cut undefined ride 19.0; fan 17/18 at 44717 seat Sal fanD (44.8, 261.4, -215.0) from (-74.0, 741.3, -255.0) mvF (-74.0, 741.3, -255.0); path yes; man idle since 44664
+ZZC tick 44719: Sal "idle" since 44664 until 44680; read back 0 start(s) to "idle" since 44664 until 44680; L hold at tick 44717 (253.9, 828.4, -503.1) mm; from the hold kept 0.0 mm
+ZZP card.15 tick 44719: step 23.0 mm; drawn (194.3, 885.2, -460.7); world (-34.2, 973.7, -446.1); onmove stands way 0.8889 p (-34.2, 973.7, -446.1); steps null; stamp Sal discard first 44717 known undefined since undefined action undefined alone undefined cut undefined ride 19.0; fan 16/18 at 44717 seat Sal fanD (44.8, 261.4, -215.0) from (-74.0, 741.3, -255.0) mvF (-74.0, 741.3, -255.0); path yes; man idle since 44664
+ZZC tick 44720: Sal "dealer draws" since 44720 until 44800; read back 1 start(s) to "idle" since 44664 until 44720; L hold at tick 44717 (238.8, 828.5, -495.8) mm; from the hold kept 16.8 mm
+ZZC   field busyUntil: kept null, read back 44800; with it put back the hold is 16.8 mm from the hold kept
+ZZC   field lookAt: kept "Vince", read back "cards"; with it put back the hold is 16.8 mm from the hold kept
+ZZC   field args: kept [], read back [3]; with it put back the hold is 16.8 mm from the hold kept
+ZZC   field actionUntil: kept 44680, read back 44720; with it put back the hold is 16.8 mm from the hold kept
+ZZC   field before: kept {"action":"deal the draw","variant":0,"since":44584,"line":"A5.05","li…, read back null; with it put back the hold is 16.8 mm from the hold kept
+ZZC   field befores: kept [{"action":"deal the draw","variant":0,"since":44584,"line":"A5.05","l…, read back []; with it put back the hold is 16.8 mm from the hold kept
+ZZC   field beforesLong: kept [{"action":"deal the draw","variant":0,"since":44584,"line":"A5.05","l…, read back [{"action":"idle","variant":0,"since":44664,"line":"A5.28","lineSince"…; with it put back the hold is 16.8 mm from the hold kept
+ZZC   field lookPoint: kept [-0.8591,1.341,-0.0018], read back [0,0.865,-0.499]; with it put back the hold is 16.8 mm from the hold kept
+ZZC   field lookFromPoint: kept [0,1.2,0.9], read back [-0.8591,1.341,-0.0018000000000000238]; with it put back the hold is 16.8 mm from the hold kept
+ZZC   field lookFromEyes: kept [0,1.2,0.9], read back [-0.8591,1.341,-0.0018000000000000238]; with it put back the hold is 16.8 mm from the hold kept
+ZZC   field lookFromShoulders: kept [0,1.2,0.9], read back [-0.7337027384036986,1.3204191434232586,0.12982990397805216]; with it put back the hold is 26.0 mm from the hold kept
+ZZC   field lookFromStand: kept [0,1.2,0.9], read back [-0.8591,1.341,-0.0018]; with it put back the hold is 16.8 mm from the hold kept
+ZZC   field lookSince: kept 44664, read back 44720; with it put back the hold is 23.2 mm from the hold kept
+ZZC   field lookUntil: kept 44736, read back 44800; with it put back the hold is 16.8 mm from the hold kept
+ZZC   field lookVariant: kept 0, read back 1; with it put back the hold is 16.8 mm from the hold kept
+ZZC   field inbox: kept [{"action":"dealer draws","args":[3],"must":true}], read back []; with it put back the hold is 16.8 mm from the hold kept
+ZZC   field head: kept [-0.0041,1.284,-0.878], read back [-0.004,1.2883,-0.8595]; with it put back the hold is 16.8 mm from the hold kept
+ZZC   field mouth: kept [-0.0941,1.2319,-0.7857], read back [-0.095,1.2358,-0.7683]; with it put back the hold is 16.8 mm from the hold kept
+ZZC   all 18 fields put back: 0.0 mm from the hold kept
+ZZC   the 9 fields of his look put back (lookAt, lookPoint, lookFromPoint, lookFromEyes, lookFromShoulders, lookFromStand, lookSince, lookUntil, lookVariant): 0.0 mm from the hold kept
+ZZC   the 9 other fields put back (busyUntil, args, actionUntil, before, befores, beforesLong, inbox, head, mouth): 16.8 mm from the hold kept
+ZZC   lookSince, lookFromShoulders, lookPoint put back: 0.0 mm from the hold kept
+ZZC   lookSince, lookFromShoulders put back: 26.0 mm from the hold kept
+ZZC   read back once more: 0.0 mm from the first read
+ZZP card.15 tick 44720: step 36.0 mm; drawn (164.9, 876.3, -441.8); world (-36.7, 959.2, -434.2); onmove stands way 0.8333 p (-36.7, 959.2, -434.2); steps null; stamp Sal discard first 44717 known undefined since undefined action undefined alone undefined cut undefined ride 19.0; fan 15/18 at 44717 seat Sal fanD (44.8, 261.4, -215.0) from (-74.0, 741.3, -255.0) mvF (-74.0, 741.3, -255.0); path yes; man dealer draws since 44720
+
+ ❯ |unit| tests/zz_cause.test.ts (1 test | 1 failed) 137782ms
+     × rough, the whole night of seed 10, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer 137780ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_cause.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 10, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+AssertionError: the night was played to its end: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/zz_cause.test.ts:295:66
+    293|         holdWas = holdNow;
+    294|       }
+    295|       expect(world.game.over, "the night was played to its end").toBe(…
+       |                                                                  ^
+    296|       const named = [...byWhat.entries()].sort((a, b) => b[1] - a[1]).…
+    297|       console.log(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  21:40:20
+   Duration  140.47s (transform 2.14s, setup 0ms, import 2.52s, tests 137.78s, environment 0ms)
+
