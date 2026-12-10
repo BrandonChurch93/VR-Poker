@@ -1,0 +1,11 @@
+r6depth.py (b5758/WORDS_r6.md): the carried rough ad91a0d7, close 13.3 degrees; 16 cells a px; no bar
+==== wide: px with a cell of the lower teeth 3340 in 3 groups; the row 3189 px; px apart from the row 151
+   patch 1's box x 718..741, y 540..556: px apart from the row 93; their cells of the lower teeth 1226 (76.6 px in area); the teeth's triangles there [9873, 9874]
+      gums: behind 1226 of the 1226 cells; how far behind along the ray: least 0.00, middle 0.45, greatest 0.82 mm; cells within 0.5 mm 694, within 1 mm 1226, within 2 mm 1226; its triangles there 3, their rows 5: [6092, 6096, 6097, 6100, 6101]; of those rows, rows of a gums triangle seen in the still's box 5
+      skin behind the lips: behind none of those cells
+   patch 2's box x 568..585, y 539..558: px apart from the row 58; their cells of the lower teeth 645 (40.3 px in area); the teeth's triangles there [9987, 9988, 9989]
+      gums: behind 645 of the 645 cells; how far behind along the ray: least 0.02, middle 1.44, greatest 2.03 mm; cells within 0.5 mm 25, within 1 mm 163, within 2 mm 642; its triangles there 3, their rows 5: [6052, 6053, 6056, 6057, 6061]; of those rows, rows of a gums triangle seen in the still's box 5
+      skin behind the lips: behind none of those cells
+==== laugh: px with a cell of the lower teeth 1763 in 2 groups; the row 1738 px; px apart from the row 25
+r6depth.py: done
+exit 0
