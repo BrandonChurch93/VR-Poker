@@ -27,6 +27,11 @@ for kv in sys.argv[3:]:
     is5 = (part[T] == 5).all(1); t5 = np.nonzero(is5)[0]; skin = P[part == 0]
     p5 = np.nonzero(part == 5)[0]
     d = np.array([np.linalg.norm(skin - P[i], axis=1).min() for i in p5]); copy = np.zeros(len(P), bool); copy[p5[d < 1e-3]] = True
+    # the second rule (film, where a knob can draw a copy off the skin's edge): the fit writes its copies last, so the copies
+    # are the last L part-5 rows, L = the file's part-5 points less the model's
+    Lc = len(p5) - int((pp == 5).sum()); last = p5[-Lc:]; off = d[-Lc:]
+    print('%s: by rows: the last %d part-5 rows (%d to %d, one run: %s) are the loop\'s copies; on a skin point %d; off it %d (%s mm off, rows %s)' % (n, Lc, last.min(), last.max(), bool((np.diff(last) == 1).all()), int((off < 1e-3).sum()), int((off >= 1e-3).sum()), np.round(off[off >= 1e-3], 2).tolist(), last[off >= 1e-3].tolist()))
+    copy[:] = False; copy[last] = True
     nc = copy[T[t5]].sum(1); lo, h, s = sliv(P, T[t5])
     print('%s: part 5: points %d, of them on a skin point (under 0.001 mm; the loop\'s copies) %d, the others %d; triangles %d: with 0 copies %d, 1 copy %d, 2 copies %d, 3 copies %d' % (n, len(p5), int(copy[p5].sum()), int((~copy[p5]).sum()), len(t5), *[int((nc == k).sum()) for k in range(4)]))
     print('   slivers %d: in the band (1 or 2 copies) %d, in the hollow\'s own (0 copies) %d, all copies %d' % (int(s.sum()), int((s & (nc >= 1) & (nc <= 2)).sum()), int((s & (nc == 0)).sum()), int((s & (nc == 3)).sum())))
@@ -34,5 +39,8 @@ for kv in sys.argv[3:]:
         q = T[t5[k]]; c = copy[q]; cp = P[q[c]]; ot = P[q[~c]]
         gap = float(np.linalg.norm(cp[0] - cp[1])) if len(cp) == 2 else (float(np.linalg.norm(ot[0] - ot[1])) if len(ot) == 2 else -1)
         print('      triangle %d: copies %d; longest edge %.2f mm, height %.3f mm; its short edge %.3f mm lies between two %s; depth z of its copies %s, of its other points %s head-file mm' % (int(t5[k]), int(c.sum()), lo[k], h[k], gap, 'copies (two loop points side by side)' if len(cp) == 2 else 'ring points', np.round(cp[:, 2], 1).tolist(), np.round(ot[:, 2], 1).tolist()))
+    thin = h < 0.05
+    for k in np.nonzero(thin)[0]:
+        q = T[t5[k]]; print('      of no height (under 0.05 mm) triangle %d: copies %d; longest edge %.2f mm, height %.4f mm; its points x %s, y %s, z %s' % (int(t5[k]), int(copy[q].sum()), lo[k], h[k], np.round(P[q][:, 0], 1).tolist(), np.round(P[q][:, 1], 1).tolist(), np.round(P[q][:, 2], 1).tolist()))
     band = (nc >= 1) & (nc <= 2)
     print('   the band whole: %d triangles, longest edge %.1f to %.1f mm (median %.1f); the hollow\'s own: %d triangles, slivers %d' % (int(band.sum()), lo[band].min(), lo[band].max(), float(np.median(lo[band])), int((nc == 0).sum()), int((s & (nc == 0)).sum())))
