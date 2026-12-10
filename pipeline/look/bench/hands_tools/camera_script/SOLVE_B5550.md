@@ -292,3 +292,28 @@ shoulderPull) in a probe never committed; no night played, no build, no switch. 
   would come within 1 mm of that lean in 38 to 42 ticks.
 - NOT read, UNKNOWN: a night with the flag on (the eyes move with the head, so every picture from the seat and the
   world's state change); the sleeve and the elbow against the table's things from the leaned shoulder; (C13)'s bend.
+
+## The third-ranked hold: the table's and the shop's reads (B5633 (3)), 21:33 MT
+
+Two one-line mails went at 9:27 PM MT, nothing attached. Both answers are theirs: STATED here, MEASURED by them.
+
+- The first table's builder (9:28 PM, tool zz_camroom3 on 00d65c8a, print at stills/table_builder_twenty
+  2b867d29495264bb7aa63d8422daec3aa21873df, b5633.camroom3.print.txt): of the 19 columns I named (x every 25 mm, z
+  every 5 mm to 600) he read 1,222 places (the x between the columns not read). The camera can stand at none of
+  them as the table stands. By the serve's rules 0 of 1,222 (Sal's palm fails at all 1,222: bar 0.6577 m, e.g.
+  0.7871 m at (225, 285)). Standing room alone, Sal's reach left out: 223 of 1,222, all in x 0 to 150; clear of the
+  player's five card places, the house card, the shop's open card and the resting hands' boxes together: 0. x 175
+  to 450: 0 (the player's glass at (238, 328), or past the felt's edge, 517 mm). The one shared place (205, 150)
+  stands by the list's rules (palm 0.6557 m, room 2.8 mm); my reach there is 0.666 m, NOT MET against 0.56.
+  What would have to move, in his words: Sal's serve reach, the player's glass, the house card's and the player's
+  cards' places. Not read by him: a night's table, the sleeve against the rail, x between the columns.
+- The shop's builder (9:31 PM, a scratch test on his 03a3a855, by (L2)'s own reader from my numbers): he set the
+  hold to 0.1 mm of my tips. The lens's row does not see the middle finger, on show or at the press: 0 of 3,645
+  skin points inside the lens's view before the glass, 0 at or past the near plane; nearest the middle finger,
+  38.4 mm outside (index 49.7 on show and 48.5 at the press, thumb 87.9 and 88.5, ring 55.9, little 86.0). The
+  middle tip's middle stands 16.2 mm behind the lens's place (z 30.7 against 46.92). His reader reads the thumb and
+  fingers as chains of bones with the skin's half thickness, not the palm, the back of the hand or the wrist, and
+  not my drawn skin: on a tree with this solve the row stays UNKNOWN by name until it is drawn through the lens.
+- What stands on the third-ranked hold after both: the reach NOT MET (0.666 m against 0.56 at its one place the
+  list allows; none of the places within 0.56 m can hold the camera as the table stands); the palm 19.2 mm against
+  12.6; the index on show 18.3 against 15.6. No hold is built.
