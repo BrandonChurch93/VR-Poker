@@ -1,0 +1,8 @@
+nrm.py: the carried rough ad91a0d7 against VT95r 27ea6640
+   shape eyeball_L: NORMAL differs on 0 of 241 rows; POSITION differs on 0 of 241 rows; TEXCOORD_0 differs on 0 of 241 rows; the triangles' rows differs on 0 of 1224 rows
+   shape eyeball_R: NORMAL differs on 0 of 241 rows; POSITION differs on 0 of 241 rows; TEXCOORD_0 differs on 0 of 241 rows; the triangles' rows differs on 0 of 1224 rows
+   shape toothpick: NORMAL differs on 0 of 60 rows; POSITION differs on 0 of 60 rows; the triangles' rows differs on 0 of 348 rows
+   shape head: COLOR_0 differs on 0 of 6240 rows; NORMAL differs on 0 of 6240 rows; POSITION differs on 0 of 6240 rows; TANGENT differs on 0 of 6240 rows; TEXCOORD_0 differs on 0 of 6240 rows; TEXCOORD_1 differs on 0 of 6240 rows; _PART differs on 0 of 6240 rows; the triangles' rows differs on 0 of 30906 rows
+   shape head: 68 shape targets; rows that differ in a target: 1
+      target mouthSmileLeft (POSITION) row 6178: the carried rough [0.005222, 0.006342, -0.005754], VT95r [0.002045, 0.00737, -0.006802], a step of 3.5000 mm; the row's rest place [0.05107, -0.12718, 0.00757], its stored normal [0.0, -0.3714, 0.9285]
+nrm.py: the end; the two files' sizes 3142148 and 3142148 bytes
