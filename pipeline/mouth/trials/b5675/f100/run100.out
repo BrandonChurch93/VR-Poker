@@ -1,0 +1,68 @@
+(L8) the rough file before: sha256 27ea664055b077dc6fd47f2cb89b43271f774f7a633f777f565ff87f50c67c29; the base film VT99f: 8d1974f4cce4a413b3108f285e6c1b0856231d6f7532f8d1e675cfa61de6b4ce
+10:47:47 PM before (L0): root 824 MB, /dev/shm 2766 MB, load 0.16, memory 5583 MB
+read100.py before: the laugh's peak, close 13.3 degrees, px x 300..980, y 330..719
+-- THE BASE: film VT99f 8d1974f4, the lay of that file, its still v99B_f13
+   (P3): pale px 452; the greatest group 261 px, mean [171, 126, 94]: the stick (within 30 of [171, 126, 94]); its run 510 px and the px beside are left out
+   (L1) pale px left 191 in 34 groups; the greatest 94 px at x 441..455, y 378..390 (under 30 asked): NOT MET
+   (L2) dark px 0 (0 asked): MET
+(L0) the base must fail (L1): fails: MET
+10:47:49 PM before the build: root 824 MB, /dev/shm 2766 MB, load 0.16, memory 5581 MB
+paint100.py: the base /dev/shm/mi/vt99/VT99f/vince-head.film.glb: sha256 8d1974f4cce4a413b3108f285e6c1b0856231d6f7532f8d1e675cfa61de6b4ce, 8458108 B; COLOR_0 8-bit, 4 a row, at byte 2595108; 24524 rows
+the rows' stored colour before -> after: 24232 [38, 13, 12] -> [20, 5, 4] (held by 9 triangles); 24233 [38, 14, 13] -> [20, 5, 4] (held by 9 triangles); 24255 [38, 19, 17] -> [20, 5, 4] (held by 7 triangles); 24256 [38, 16, 14] -> [20, 5, 4] (held by 12 triangles); 24280 [38, 15, 13] -> [20, 5, 4] (held by 6 triangles); 24281 [38, 19, 17] -> [20, 5, 4] (held by 6 triangles); 24282 [38, 19, 17] -> [20, 5, 4] (held by 6 triangles); 24304 [38, 19, 17] -> [20, 5, 4] (held by 6 triangles); 
+the out file /dev/shm/mi/vt100/VT100f/vince-head.film.glb: sha256 0dc70cf68289ceb9c26259071622652f9e08ab5779f42bd287449b812bf6960b, 8458108 B
+(L3) the same length: yes; bytes that differ 24 (24 at most), all colour bytes of the 8 rows: yes; outside the bytes named 0: MET
+==== THE WIDEST SPEECH; film, VT100f: sha256 0dc70cf6, 24524 rows, 43171 triangles
+   triangles: the mouth's inside (no skin row) 4234; the seam (a skin row and a row of a mouth's part) 0, of which bar4r.py named 0 by their first row as a part of the inside and 0 as other; hair, brow and the rest 11542
+   the control, the seat's 70 degrees, box x 595..695, y 345..410: px that differ from the shares in hand by a cell or more: 4 of 6666; greatest difference 6 cells of 64
+   close view (13.3 degrees), still px x 300..980, y 330..719: a part of the mouth's inside nearest on 33694.8 px in area: upper teeth 1076.8; lower teeth 2455.5; gums 833.1; tongue 9518.0; lining 19811.4; the seam nearest on 0.0 px in area
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM nearest, with showing skin behind it within 15 mm (not counted as through: it is the join): 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM seen past a fold's back: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+==== THE LAUGH'S PEAK; film, VT100f: sha256 0dc70cf6, 24524 rows, 43171 triangles
+   triangles: the mouth's inside (no skin row) 4234; the seam (a skin row and a row of a mouth's part) 0, of which bar4r.py named 0 by their first row as a part of the inside and 0 as other; hair, brow and the rest 11542
+   the control, the seat's 70 degrees, box x 585..680, y 340..400: px that differ from the shares in hand by a cell or more: 0 of 5856; greatest difference 0 cells of 64
+   close view (13.3 degrees), still px x 300..980, y 330..719: a part of the mouth's inside nearest on 17641.8 px in area: upper teeth 6623.3; lower teeth 1406.6; gums 0.8; tongue 2647.4; lining 6963.6; the seam nearest on 0.0 px in area
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM nearest, with showing skin behind it within 15 mm (not counted as through: it is the join): 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM seen past a fold's back: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+the base tree: HEAD b581e6db7d37679ff6d6a1959c96f95dabb93501; status: ?? pipeline/mouth/proofb29.mjs 
+10:47:55 PM before (L6) the four files with VT100f: root 824 MB, /dev/shm 2758 MB, load 0.29, memory 5552 MB
+heads in place: film 0dc70cf6, rough 27ea6640
+own.after: exit 1, 169 s
+10:50:44 PM before (L6) the 47 rows with VT100f: root 824 MB, /dev/shm 2760 MB, load 1.74, memory 5572 MB
+rows.B: exit 1, 46 s
+heads put back; status: ?? pipeline/mouth/proofb29.mjs 
+10:51:31 PM before the ONE draw: root 824 MB, /dev/shm 2758 MB, load 1.32, memory 5550 MB
+v100B_f13 film laugh: 62 s; /dev/shm/mi/lit/v100B_f13/vince_film_cam_laugh.png 
+the scratch clone is back at d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b; status: ?? pipeline/mouth/proofb29.mjs 
+(L6) first part, the 47 rows with film VT100f and rough VT95r on the base tree: rows 47, passed 36, failed 11; B5577's read: rows 47, passed 36; rows that passed then and do not now 0; rows that failed then and pass now 0; names not matched 0: MET
+   faces.b3670-vince-opening.test.ts: today (VT96f, VT95r) ('passed', 1); the trial (VT100f, VT95r) ('passed', 1)
+   mouth.bake.test.ts: today (VT96f, VT95r) ('passed', 1); the trial (VT100f, VT95r) ('passed', 1)
+   pipeline.mouth.bytes.test.ts: today (VT96f, VT95r) ('failed', 4); the trial (VT100f, VT95r) ('failed', 4)
+   world.vince.mouth-switch.test.ts: today (VT96f, VT95r) ('passed', 4); the trial (VT100f, VT95r) ('passed', 4)
+(L6) second part, the mouth's own four files: today rows 10, passed 8, failed 2; the trial rows 10, passed 8, failed 2; rows green today and not green with the trial 0; files that report 4 of 4: MET
+read100.py after: the laugh's peak, close 13.3 degrees, px x 300..980, y 330..719
+-- THE BASE: film VT99f 8d1974f4, the lay of that file, its still v99B_f13
+   (P3): pale px 452; the greatest group 261 px, mean [171, 126, 94]: the stick (within 30 of [171, 126, 94]); its run 510 px and the px beside are left out
+   (L1) pale px left 191 in 34 groups; the greatest 94 px at x 441..455, y 378..390 (under 30 asked): NOT MET
+   (L2) dark px 0 (0 asked): MET
+-- THE TRIAL: film VT100f, the lay of that file, its ONE draw v100B_f13
+   (P3): pale px 338; the greatest group 261 px, mean [171, 126, 94]: the stick (within 30 of [171, 126, 94]); its run 510 px and the px beside are left out
+   (L1) pale px left 77 in 34 groups; the greatest 17 px at x 697..713, y 417..433 (under 30 asked): MET
+   (L2) dark px 0 (0 asked): MET
+(L1) MET; (L2) MET
+(L4) triangles that hold one of the 8 rows: 45; px with a cell of one 777; px that differ by over 2 of 255 in any byte: 719 (greatest 40); within 3 px of such a cell 719; ELSEWHERE 0; px that differ at all in the whole still 762; cells whose nearest part differs between the two lays 0: MET
+(L5) px of the trial's draw whose luminance stands over the base's by more than 2 levels: 0 (0 asked): MET
+beside, no bar: the base's pale groups of 5 px or more (the stick left out), the same px on the trial:
+   94 px at x 441..455, y 378..390: the base's mean [93, 40, 27], luminance middle 50.5; the trial's mean [54, 9, 5], luminance middle 18.3; of them pale on the trial 0
+   23 px at x 739..747, y 374..384: the base's mean [98, 38, 26], luminance middle 47.3; the trial's mean [68, 15, 9], luminance middle 20.8; of them pale on the trial 2
+   17 px at x 697..713, y 417..433: the base's mean [94, 30, 22], luminance middle 42.7; the trial's mean [94, 30, 22], luminance middle 42.7; of them pale on the trial 17
+   13 px at x 749..752, y 362..371: the base's mean [136, 47, 35], luminance middle 65.3; the trial's mean [126, 38, 28], luminance middle 54.3; of them pale on the trial 13
+   5 px at x 723..727, y 401..405: the base's mean [92, 25, 18], luminance middle 38.5; the trial's mean [92, 25, 18], luminance middle 38.5; of them pale on the trial 5
+the picture /dev/shm/mi/vt100/b5675_vt100f.png: 836 x 672 px, 34777 B; the laugh's peak close stills' px, two boxes of 80 x 60 px, each px drawn 5 times its size (nearest, no smoothing); left the base VT99f, right the trial VT100f
+(L8) the rough file after: sha256 27ea664055b077dc6fd47f2cb89b43271f774f7a633f777f565ff87f50c67c29; rough files built by this trial: 0; the base film VT99f after: 8d1974f4
+10:52:38 PM the end (done): root 824 MB, /dev/shm 2757 MB
