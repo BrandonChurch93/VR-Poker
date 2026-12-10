@@ -1,0 +1,81 @@
+sal_band2.py: root 799 MB, shared memory 2634 MB
+sal_band2.py: the checks: VT102f's triangle 43156 has rows 24484, 24483, 24253: MET; the rim's widest axis is x on all three: MET (the rim's box, mm: VT102f [88.7, 12.0, 38.8] about [-1.0, -108.4, 41.6]; Sal's film [78.8, 16.4, 24.1] about [-0.1, -81.3, 42.3]; Sal's rough [78.0, 16.6, 22.4] about [1.1, -82.2, 43.1])
+==== 1. VT102f: piece rows standing on a head row at rest: 74 (by lip {'lower': 25, 'upper': 49}); on two or more head rows: [(24450, [6635, 21898]), (24452, [6647, 21914]), (24483, [6653, 21927]), (24485, [6652, 21224, 21226]), (24486, [6654, 21228, 21230]), (24487, [6659, 21232, 21234]), (24488, [6658, 21935]), (24498, [6644, 21910]), (24499, [6645, 21216, 21218]), (24500, [6638, 21212, 21214]), (24501, [6636, 21208, 21210]), (24502, [6639, 21204, 21207]), (24504, [6640, 21904])]
+   pairing by every head row under a piece row: shapes over 0.05 mm at weight 1: 0 of 68: 
+   pairing by the head row parted from least: shapes over 0.05 mm at weight 1: 0 of 68: 
+   the band: 41 triangles, 47 rows (42 of the record's 42); rows that are rim rows: 25: [24451, 24452, 24466, 24467, 24483, 24484, 24485, 24486, 24487, 24488, 24489, 24490, 24491, 24492, 24493, 24494, 24495, 24496, 24497, 24498, 24499, 24500, 24501, 24502, 24503] (their lips: ['upper', 'upper', 'upper', 'upper', 'lower', 'lower', 'lower', 'lower', 'lower', 'lower', 'lower', 'lower', 'lower', 'lower', 'lower', 'lower', 'lower', 'lower', 'lower', 'lower', 'lower', 'lower', 'lower', 'lower', 'lower']); the nearest rim row of each band row at rest: least 0.00, middle 0.00, greatest 33.25 mm; that rim row's lip: {'lower': 33, 'upper': 14}
+   the band's rows in the mouth's own frame (place less the rim's middle, over the rim's half width 44.35 mm): across -1.21..+1.21, up -0.80..+0.76, forward -0.73..+0.44; the rim's rows: upper lip up -0.00..+0.14, lower lip up -0.14..+0.05
+==== 2. Sal's rough: rim rows 61 (by lip {'lower': 21, 'upper': 40}), the rim's half width 38.99 mm; the band carried by the rim's middle and width (NOT row for row): 47 places; rim rows within 1 mm of a carried place: 0, within 3 mm: 1, within 5 mm: 8 (by lip of those within 5 mm: {'upper': 8}); piece rows of any kind within 3 mm of a carried place: 1 of 583
+   THE TWO POINTS: piece row 6479 (on head row 3378; upper lip; a rim row: True): in the mouth's frame across -0.046, up +0.208, forward +0.268; the nearest carried place of the band: 9.29 mm; the nearest LOWER lip rim row: 16.02 mm
+   THE TWO POINTS: piece row 6481 (on head row 3401; upper lip; a rim row: True): in the mouth's frame across +0.021, up +0.212, forward +0.258; the nearest carried place of the band: 9.61 mm; the nearest LOWER lip rim row: 16.26 mm
+   pairing by every head row under a piece row: shapes over 0.05 mm: 3
+      mouthRollLower: 52 pair(s) on 52 piece row(s), greatest 14.4520 mm; by lip of the head rows {'lower': 21, 'upper': 31}; piece rows within 1 mm of a carried place of the band: 0, within 3 mm: 1, within 5 mm: 5; the nearest 2.58 mm
+      mouthRollUpper: 61 pair(s) on 61 piece row(s), greatest 11.4016 mm; by lip of the head rows {'lower': 21, 'upper': 40}; piece rows within 1 mm of a carried place of the band: 0, within 3 mm: 1, within 5 mm: 8; the nearest 2.58 mm
+      sal_laughUpperLip: 2 pair(s) on 2 piece row(s), greatest 2.8775 mm; by lip of the head rows {'upper': 2}; piece rows within 1 mm of a carried place of the band: 0, within 3 mm: 0, within 5 mm: 0; the nearest 9.29 mm; piece rows [6479, 6481]
+   pairing by the head row parted from least: shapes over 0.05 mm: 3
+      mouthRollLower: 52 pair(s) on 52 piece row(s), greatest 14.4520 mm; by lip of the head rows {'lower': 21, 'upper': 31}; piece rows within 1 mm of a carried place of the band: 0, within 3 mm: 1, within 5 mm: 5; the nearest 2.58 mm
+      mouthRollUpper: 61 pair(s) on 61 piece row(s), greatest 11.4016 mm; by lip of the head rows {'lower': 21, 'upper': 40}; piece rows within 1 mm of a carried place of the band: 0, within 3 mm: 1, within 5 mm: 8; the nearest 2.58 mm
+      sal_laughUpperLip: 2 pair(s) on 2 piece row(s), greatest 2.8775 mm; by lip of the head rows {'upper': 2}; piece rows within 1 mm of a carried place of the band: 0, within 3 mm: 0, within 5 mm: 0; the nearest 9.29 mm; piece rows [6479, 6481]
+==== 2. Sal's film: rim rows 70 (by lip {'lower': 21, 'upper': 49}), the rim's half width 39.41 mm; the band carried by the rim's middle and width (NOT row for row): 47 places; rim rows within 1 mm of a carried place: 0, within 3 mm: 0, within 5 mm: 7 (by lip of those within 5 mm: {'lower': 1, 'upper': 6}); piece rows of any kind within 3 mm of a carried place: 0 of 2366
+   pairing by every head row under a piece row: shapes over 0.05 mm: 33
+      mouthRollLower: 54 pair(s) on 51 piece row(s), greatest 14.1720 mm; by lip of the head rows {'lower': 21, 'upper': 33}; piece rows within 1 mm of a carried place of the band: 0, within 3 mm: 0, within 5 mm: 4; the nearest 3.90 mm
+      mouthRollUpper: 58 pair(s) on 55 piece row(s), greatest 11.1216 mm; by lip of the head rows {'lower': 6, 'upper': 52}; piece rows within 1 mm of a carried place of the band: 0, within 3 mm: 0, within 5 mm: 6; the nearest 3.56 mm
+      viseme_U: 3 pair(s) on 2 piece row(s), greatest 4.7062 mm; by lip of the head rows {'upper': 3}; piece rows within 1 mm of a carried place of the band: 0, within 3 mm: 0, within 5 mm: 0; the nearest 10.08 mm; piece rows [26178, 26208]
+      mouthDimpleRight: 2 pair(s) on 1 piece row(s), greatest 1.1832 mm; by lip of the head rows {'upper': 2}; piece rows within 1 mm of a carried place of the band: 0, within 3 mm: 0, within 5 mm: 0; the nearest 12.53 mm; piece rows [26208]
+      sal_cigarClench: 1 pair(s) on 1 piece row(s), greatest 0.7662 mm; by lip of the head rows {'upper': 1}; piece rows within 1 mm of a carried place of the band: 0, within 3 mm: 0, within 5 mm: 0; the nearest 10.08 mm; piece rows [26178]
+      the same piece rows [26178, 26208] and no other: 18 shapes: ['viseme_U', 'viseme_O', 'mouthRight', 'mouthClose', 'mouthPucker', 'viseme_CH', 'jawLeft', 'mouthFunnel', 'viseme_RR', 'cheekPuff', 'jawForward', 'viseme_SS', 'jawOpen', 'viseme_FF', 'mouthLeft', 'jawRight', 'cheekSquintLeft', 'viseme_PP']
+      the same piece rows [26208] and no other: 11 shapes: ['mouthDimpleRight', 'mouthStretchRight', 'viseme_E', 'viseme_I', 'viseme_kk', 'viseme_TH', 'viseme_DD', 'mouthSmileRight', 'cheekSquintRight', 'viseme_nn', 'mouthPressRight']
+      the same piece rows [26178] and no other: 2 shapes: ['sal_cigarClench', 'mouthDimpleLeft']
+   pairing by the head row parted from least: shapes over 0.05 mm: 2
+      mouthRollLower: 51 pair(s) on 51 piece row(s), greatest 14.1720 mm; by lip of the head rows {'lower': 21, 'upper': 30}; piece rows within 1 mm of a carried place of the band: 0, within 3 mm: 0, within 5 mm: 4; the nearest 3.90 mm
+      mouthRollUpper: 55 pair(s) on 55 piece row(s), greatest 11.1216 mm; by lip of the head rows {'lower': 6, 'upper': 49}; piece rows within 1 mm of a carried place of the band: 0, within 3 mm: 0, within 5 mm: 6; the nearest 3.56 mm
+   piece rows 26178 and 26208 in the mouth's frame (across, up, forward): [[1.0, -0.015, -0.165], [-1.0, 0.012, -0.305]]; at rest [[39.27, -81.89, 35.75], [-39.56, -80.85, 30.24]] mm; nearest carried place of the band [10.08, 12.53] mm
+==== 3. the weights: tree bfa3d3fa: Sal's rows 294 of 657; src files read (not *.tool.ts): 323
+   sal_laughUpperLip: the rows' files: listed by 0 of Sal's rows, over 0 in 0; src lines naming it: 3 in 2 file(s): [('src/faces/face.ts', 145), ('src/faces/live.ts', 952), ('src/faces/live.ts', 964)]
+   mouthRollLower: the rows' files: listed by 0 of Sal's rows, over 0 in 0; src lines naming it: 2 in 1 file(s): [('src/scenes/sal/built/sip.ts', 677), ('src/scenes/sal/built/sip.ts', 725)]
+   mouthRollUpper: the rows' files: listed by 0 of Sal's rows, over 0 in 0; src lines naming it: 2 in 1 file(s): [('src/scenes/sal/built/sip.ts', 677), ('src/scenes/sal/built/sip.ts', 725)]
+   viseme_U: the rows' files: listed by 215 of Sal's rows, over 0 in 215, greatest 255/255 = 1.000 (row A2.07); src lines naming it: 0 in 0 file(s)
+   viseme_O: the rows' files: listed by 145 of Sal's rows, over 0 in 145, greatest 255/255 = 1.000 (row A6.15); src lines naming it: 0 in 0 file(s)
+   mouthRight: the rows' files: listed by 0 of Sal's rows, over 0 in 0; src lines naming it: 0 in 0 file(s)
+   mouthClose: the rows' files: listed by 0 of Sal's rows, over 0 in 0; src lines naming it: 0 in 0 file(s)
+   mouthPucker: the rows' files: listed by 1 of Sal's rows, over 0 in 1, greatest 38/255 = 0.149 (row F1.15); src lines naming it: 2 in 1 file(s): [('src/scenes/sal/built/man.ts', 89), ('src/scenes/sal/built/man.ts', 2209)]
+   viseme_CH: the rows' files: listed by 47 of Sal's rows, over 0 in 47, greatest 217/255 = 0.851 (row A1.02); src lines naming it: 0 in 0 file(s)
+   jawLeft: the rows' files: listed by 0 of Sal's rows, over 0 in 0; src lines naming it: 0 in 0 file(s)
+   mouthFunnel: the rows' files: listed by 9 of Sal's rows, over 0 in 9, greatest 57/255 = 0.224 (row D5.01); src lines naming it: 0 in 0 file(s)
+   viseme_RR: the rows' files: listed by 188 of Sal's rows, over 0 in 188, greatest 255/255 = 1.000 (row A3.13); src lines naming it: 0 in 0 file(s)
+   cheekPuff: the rows' files: listed by 0 of Sal's rows, over 0 in 0; src lines naming it: 1 in 1 file(s): [('src/faces/names.ts', 72)]
+   jawForward: the rows' files: listed by 0 of Sal's rows, over 0 in 0; src lines naming it: 0 in 0 file(s)
+   mouthDimpleRight: the rows' files: listed by 0 of Sal's rows, over 0 in 0; src lines naming it: 0 in 0 file(s)
+   mouthStretchRight: the rows' files: listed by 6 of Sal's rows, over 0 in 6, greatest 67/255 = 0.263 (row F1.06); src lines naming it: 1 in 1 file(s): [('src/faces/live.ts', 858)]
+   viseme_E: the rows' files: listed by 169 of Sal's rows, over 0 in 169, greatest 255/255 = 1.000 (row A11.07); src lines naming it: 0 in 0 file(s)
+   viseme_SS: the rows' files: listed by 190 of Sal's rows, over 0 in 190, greatest 217/255 = 0.851 (row A10.35); src lines naming it: 0 in 0 file(s)
+   viseme_I: the rows' files: listed by 251 of Sal's rows, over 0 in 251, greatest 255/255 = 1.000 (row A5.28); src lines naming it: 0 in 0 file(s)
+   viseme_kk: the rows' files: listed by 174 of Sal's rows, over 0 in 174, greatest 217/255 = 0.851 (row A1.06); src lines naming it: 0 in 0 file(s)
+   viseme_TH: the rows' files: listed by 147 of Sal's rows, over 0 in 147, greatest 217/255 = 0.851 (row A4.09); src lines naming it: 0 in 0 file(s)
+   jawOpen: the rows' files: listed by 293 of Sal's rows, over 0 in 293, greatest 191/255 = 0.749 (row G5.04); src lines naming it: 51 in 7 file(s): [('src/capture/api.ts', 207), ('src/capture/api.ts', 681), ('src/capture/mouths.ts', 4), ('src/capture/mouths.ts', 24), ('src/capture/mouths.ts', 25), ('src/capture/mouths.ts', 37)]
+   sal_cigarClench: the rows' files: listed by 294 of Sal's rows, over 0 in 294, greatest 255/255 = 1.000 (row A1.01); src lines naming it: 0 in 0 file(s)
+   viseme_DD: the rows' files: listed by 239 of Sal's rows, over 0 in 239, greatest 217/255 = 0.851 (row A1.06); src lines naming it: 0 in 0 file(s)
+   viseme_FF: the rows' files: listed by 112 of Sal's rows, over 0 in 112, greatest 255/255 = 1.000 (row A1.06); src lines naming it: 0 in 0 file(s)
+   mouthSmileRight: the rows' files: listed by 94 of Sal's rows, over 0 in 94, greatest 217/255 = 0.851 (row D1.r03); src lines naming it: 8 in 2 file(s): [('src/faces/live.ts', 855), ('src/faces/live.ts', 899), ('src/faces/live.ts', 920), ('src/faces/live.ts', 936), ('src/faces/live.ts', 1004), ('src/faces/live.ts', 1021)]
+   mouthLeft: the rows' files: listed by 104 of Sal's rows, over 0 in 104, greatest 55/255 = 0.216 (row A1.11); src lines naming it: 0 in 0 file(s)
+   mouthDimpleLeft: the rows' files: listed by 0 of Sal's rows, over 0 in 0; src lines naming it: 0 in 0 file(s)
+   cheekSquintRight: the rows' files: listed by 181 of Sal's rows, over 0 in 181, greatest 255/255 = 1.000 (row D1.r03); src lines naming it: 9 in 1 file(s): [('src/faces/live.ts', 865), ('src/faces/live.ts', 888), ('src/faces/live.ts', 901), ('src/faces/live.ts', 922), ('src/faces/live.ts', 942), ('src/faces/live.ts', 970)]
+   viseme_nn: the rows' files: listed by 240 of Sal's rows, over 0 in 240, greatest 217/255 = 0.851 (row A1.11); src lines naming it: 0 in 0 file(s)
+   jawRight: the rows' files: listed by 0 of Sal's rows, over 0 in 0; src lines naming it: 0 in 0 file(s)
+   cheekSquintLeft: the rows' files: listed by 181 of Sal's rows, over 0 in 181, greatest 255/255 = 1.000 (row D1.r03); src lines naming it: 9 in 1 file(s): [('src/faces/live.ts', 864), ('src/faces/live.ts', 887), ('src/faces/live.ts', 900), ('src/faces/live.ts', 921), ('src/faces/live.ts', 941), ('src/faces/live.ts', 969)]
+   viseme_PP: the rows' files: listed by 176 of Sal's rows, over 0 in 176, greatest 255/255 = 1.000 (row A1.01); src lines naming it: 0 in 0 file(s)
+   mouthPressRight: the rows' files: listed by 78 of Sal's rows, over 0 in 78, greatest 98/255 = 0.384 (row A10.34); src lines naming it: 3 in 1 file(s): [('src/faces/live.ts', 1050), ('src/faces/live.ts', 1062), ('src/faces/live.ts', 1074)]
+   the tally of those 34: given a weight over 0 by a row's file: 23: ['viseme_U', 'viseme_O', 'mouthPucker', 'viseme_CH', 'mouthFunnel', 'viseme_RR', 'mouthStretchRight', 'viseme_E', 'viseme_SS', 'viseme_I', 'viseme_kk', 'viseme_TH', 'jawOpen', 'sal_cigarClench', 'viseme_DD', 'viseme_FF', 'mouthSmileRight', 'mouthLeft', 'cheekSquintRight', 'viseme_nn', 'cheekSquintLeft', 'viseme_PP', 'mouthPressRight']; by no row's file but named in src: 4: ['sal_laughUpperLip', 'mouthRollLower', 'mouthRollUpper', 'cheekPuff']; by no row's file and not named in src: 7: ['mouthRight', 'mouthClose', 'jawLeft', 'jawForward', 'mouthDimpleRight', 'mouthDimpleLeft', 'jawRight']
+   by sum over the rows' curves alone (the code's own weights NOT in it), Sal's film, every tick of every row of his: the greatest gap of
+      piece row 26178 from head row 6769: 3.9706 mm (row B7.11, tick 11)
+      piece row 26178 from head row 6786: 0.0000 mm
+      head row 6769 from head row 6786: 3.9706 mm (row B7.11, tick 11)
+      piece row 26208 from head row 6724: 4.7526 mm (row B4.01, tick 162)
+      piece row 26208 from head row 6732: 1.7328 mm (row G3.11, tick 87)
+      piece row 26208 from head row 6743: 0.0000 mm
+      head row 6724 from head row 6732: 3.4960 mm (row B4.01, tick 162)
+      head row 6724 from head row 6743: 4.7526 mm (row B4.01, tick 162)
+      head row 6732 from head row 6743: 1.7328 mm (row G3.11, tick 87)
+   head rows (6769, 6786): triangles holding each [3, 4]; triangles holding two or more of them 1; the lip of each ['upper', 'upper']; rest places [[39.27, -81.894, 35.752], [39.27, -81.894, 35.752]]
+   head rows (6724, 6732, 6743): triangles holding each [2, 3, 4]; triangles holding two or more of them 2; the lip of each ['upper', 'upper', 'upper']; rest places [[-39.559, -80.846, 30.237], [-39.559, -80.846, 30.237], [-39.559, -80.846, 30.237]]
+sal_band2.py: a read by files alone; no head posed, no lay, no draw; nothing built, placed or changed

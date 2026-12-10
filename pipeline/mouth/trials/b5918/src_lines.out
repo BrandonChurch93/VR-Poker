@@ -1,0 +1,74 @@
+== src/faces/face.ts 141..146
+          v.mouthShrugLower = Math.min(curShrug, 0.05 + fade * Math.max(0, curShrug - 0.05));
+          if (kJaw > 0) {
+            beatFloorJaw = kJaw * 0.35 * (nb.jawOpen ?? 0);
+            v.jawOpen = Math.max(v.jawOpen ?? 0, beatFloorJaw);
+            if (man === "Sal") v.sal_laughUpperLip = Math.max(v.sal_laughUpperLip ?? 0, kJaw);
+          }
+== src/faces/live.ts 950..953
+      noseSneerLeft: 0.14,
+      noseSneerRight: 0.14,
+      sal_laughUpperLip: 0.65,
+    },
+== src/faces/live.ts 962..965
+      mouthUpperUpLeft: 0.50,
+      mouthUpperUpRight: 0.50,
+      sal_laughUpperLip: 0.35,
+      eyeBlinkLeft: 0.0,
+== src/scenes/sal/built/sip.ts 674..678
+  // so the sip automatically follows any new head file (e.g. 287cb56d):
+  //   1. Prefer a named lip anchor on the head (`sal_lips` / `lips` / `mouth_lips`) if present.
+  //   2. Otherwise measure the point between the upper and lower lips from the head's lip morph
+  //      targets (vertices moving > 50% of peak displacement on `mouthRollUpper`/`mouthRollLower`,
+  //      else `mouthUpperUpLeft/Right` + `mouthLowerDownLeft/Right`), projected to the front-most
+== src/scenes/sal/built/sip.ts 722..726
+      return all.filter((x) => x.far > cut).map(({ mesh, i }) => ({ mesh, i }));
+    };
+    const lipShapePairs: ReadonlyArray<{ upper: readonly string[]; lower: readonly string[] }> = [
+      { upper: ["mouthRollUpper"], lower: ["mouthRollLower"] },
+      { upper: ["mouthUpperUpLeft", "mouthUpperUpRight"], lower: ["mouthLowerDownLeft", "mouthLowerDownRight"] },
+== src/faces/names.ts 70..73
+  name.startsWith("mouth") ||
+  name === "tongueOut" ||
+  name === "cheekPuff" ||
+  (man !== undefined && ownShapes(man, c).includes(name));
+== src/scenes/sal/built/sip.ts 728..766
+    for (const pair of lipShapePairs) {
+      const upper = collectLip(pair.upper);
+      const lower = collectLip(pair.lower);
+      if (upper.length > 0 && lower.length > 0) return { anchor: null, upper, lower };
+    }
+    return { anchor: null, upper: [], lower: [] };
+  };
+  let cachedLipSource: LipSource | null = null;
+  const _vLipTmp = new THREE.Vector3();
+  const _vLipUpper = new THREE.Vector3();
+  const _vLipLower = new THREE.Vector3();
+  const _vHeadFwd = new THREE.Vector3();
+  const _vHeadUp = new THREE.Vector3();
+  const readLiveLipsWorld = (own: NonNullable<Head["own"]>, out: THREE.Vector3, quietShapes?: Readonly<Record<string, number>> | null): void => {
+    if (!cachedLipSource) cachedLipSource = resolveLipSource();
+    if (quietShapes && !cachedLipSource.anchor) {
+      // Read with the shapes of his face with no row said, then put back what the head wears.
+      const kept = head.skins.map(({ mesh }) => mesh.morphTargetInfluences!.slice());
+      for (const { mesh, at } of head.skins) {
+        const values = mesh.morphTargetInfluences!;
+        for (const name in at) values[at[name]!] = quietShapes[name] ?? 0;
+      }
+      readLiveLipsWorld(own, out, null);
+      head.skins.forEach(({ mesh }, i) => {
+        const values = mesh.morphTargetInfluences!;
+        const was = kept[i]!;
+        for (let j = 0; j < values.length; j++) values[j] = was[j]!;
+      });
+      return;
+    }
+    if (cachedLipSource.anchor) {
+      cachedLipSource.anchor.getWorldPosition(out);
+      return;
+    }
+    const { upper, lower } = cachedLipSource;
+    if (upper.length > 0 && lower.length > 0) {
+      _vHeadFwd.set(0, 0, 1).transformDirection(head.root.matrixWorld).normalize();
+      _vHeadUp.set(0, 1, 0).transformDirection(head.root.matrixWorld).normalize();
+      _vLipUpper.set(0, 0, 0);
