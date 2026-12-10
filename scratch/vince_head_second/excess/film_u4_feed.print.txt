@@ -1,0 +1,61 @@
+film_u4_feed.print.txt -- Vince's head: A READ BY COUNT (the lead's B5972 (7)), no make, no draw, no head file written; it rules nothing and is a
+count for a later film make. Tool film_u4_feed.py, pushed before its run; run from the clone under the cap 2:35:27 to 2:35:31 PM MT, Dec 10, exit 0,
+stderr 0 bytes, peak memory 231 MB. The file read: the SECOND make's film file (/tmp/vh/linepaint2/pair/vince-head.film.glb; closed, carried into no
+make), laid at the bare rest and rastered from the seat. Every number is MEASURED by that run. The raster is not the page: a px may show a painted
+corner's triangle and not read darker. Nothing is summed for any row. No line is cut. No word is said on how a still reads to the eye.
+
+IN SHORT
+ CHECK: the drawer's 5 named points, this raster against the draw's own print: 0.01 px apart at the most: read.
+ The second make's film paint: 197 points (seat alone 58, close alone 10, both views 129; UPPER 91, LOWER 97, neither 9; the line's own 61).
+ F, the painted points that feed the px UNDER the line's row (y 366 down to each column's bottom) in the 14 columns that rose: 74 points on 57 places.
+    By rule: seat alone 16, close alone 1, both views 57.   By side: UPPER 35, LOWER 39, neither 0.   The line's own: 31.
+    They stand at rest x -41.8 .. 17.2 mm; in this pose their own places lie at x 623.4 .. 651.9 px, y 364.9 .. 368.2 px.
+ F is not apart from the line's row: 24 of the 74 feed the line's row y 365 as well in the 28 columns (9 of them in the 11 middle columns), 50 feed
+    no px of it; and 42 of the 74 also feed px under the row (y 366..368) in the 14 columns of the 28 that did NOT rise.
+ In the columns x 628..631 the reader's row y 365 shows few or no cells of a painted corner's triangle (7, 0, 0 and 24 of 64) while the px under it
+    show 167 to 222 of 448 to 512: there the painted points lie under the row the reader took for the line.
+ The 34 of film's px outside the box (line_box_look.py): seat alone 11, close alone 4, both 19; UPPER 10, LOWER 18, neither 6; the line's own 3.
+ F and the 34: 7 points are in both; either: 101.
+ WHAT A FILM BAND WOULD HOLD:   without F: 123.   without the 34: 163.   WITHOUT F AND WITHOUT THE 34: 96 points on 80 places
+    (seat alone 34, close alone 5, both 57; UPPER 48, LOWER 45, neither 3; the line's own 27 of 61; at rest x -36.1 .. 46.1 mm).
+ Of those 96, 17 feed the line's row y 365 in the 28 columns, of the 45 that feed it today; in the 11 middle columns 12 of 21.
+ UNKNOWN, not read here: how U4, U1, R1 or R2 on film would read with the 96; no sum was run.
+
+===== the tool's lines as printed (film_u4_feed.out)
+film_u4_feed.py: the raster's lines from /tmp/vh/seam/shade_sum.py; the file /tmp/vh/linepaint2/pair/vince-head.film.glb; the pose /tmp/vh/pw/restb.film.json; the record's painted 197, onTheLinesPx seat 169, close 124
+CHECK: the drawer's 5 named points, this raster against the draw's own print: the greatest distance 0.01 px (read); 8 cells a px side
+ALL PAINTED (the second make's film): 197 points. By rule: seat alone 58, close alone 10, both 129, neither view 0. By side: UPPER 91, LOWER 97, neither 9. The line's own: 61. On 160 places.
+   they stand, at rest in the file, x -48.7 .. 46.1 mm of the middle, y -111.6 .. -103.4 mm; in this pose from the seat x 620.2 .. 664.7 px, y 364.3 .. 368.5 px
+the painted points' own places in this pose: x 620.2 .. 664.7 px, y 364.3 .. 368.5 px; the line's row of the made still y 365
+BY COLUMN (px under the line's row; cells that show a painted corner's triangle of the cells that show the head; the painted corners by side and by rule):
+   x 624: y 366..369 (4 px): cells 161 of 256; painted corners 7 (UPPER 1, LOWER 6, neither 0; seat alone 4, close alone 0, both 3, neither view 0) | the line's row y 365: cells 64 of 64; painted corners 5, of them also under the row 2
+   x 625: y 366..368 (3 px): cells 179 of 192; painted corners 10 (UPPER 3, LOWER 7, neither 0; seat alone 3, close alone 0, both 7, neither view 0) | the line's row y 365: cells 64 of 64; painted corners 9, of them also under the row 6
+   x 626: y 366..371 (6 px): cells 159 of 384; painted corners 11 (UPPER 5, LOWER 6, neither 0; seat alone 2, close alone 0, both 9, neither view 0) | the line's row y 365: cells 64 of 64; painted corners 9, of them also under the row 4
+   x 627: y 366..371 (6 px): cells 162 of 384; painted corners 6 (UPPER 3, LOWER 3, neither 0; seat alone 0, close alone 0, both 6, neither view 0) | the line's row y 365: cells 46 of 64; painted corners 5, of them also under the row 2
+   x 628: y 366..372 (7 px): cells 192 of 448; painted corners 7 (UPPER 4, LOWER 3, neither 0; seat alone 1, close alone 0, both 6, neither view 0) | the line's row y 365: cells 7 of 64; painted corners 4, of them also under the row 4
+   x 629: y 366..373 (8 px): cells 222 of 512; painted corners 9 (UPPER 6, LOWER 3, neither 0; seat alone 2, close alone 0, both 7, neither view 0) | the line's row y 365: cells 0 of 64; painted corners 0, of them also under the row 0
+   x 630: y 366..373 (8 px): cells 167 of 512; painted corners 11 (UPPER 6, LOWER 5, neither 0; seat alone 3, close alone 0, both 8, neither view 0) | the line's row y 365: cells 0 of 64; painted corners 0, of them also under the row 0
+   x 631: y 366..373 (8 px): cells 169 of 512; painted corners 10 (UPPER 7, LOWER 3, neither 0; seat alone 4, close alone 0, both 6, neither view 0) | the line's row y 365: cells 24 of 64; painted corners 1, of them also under the row 1
+   x 632: y 366..374 (9 px): cells 192 of 576; painted corners 13 (UPPER 9, LOWER 4, neither 0; seat alone 3, close alone 0, both 10, neither view 0) | the line's row y 365: cells 62 of 64; painted corners 3, of them also under the row 3
+   x 633: y 366..367 (2 px): cells 128 of 128; painted corners 14 (UPPER 9, LOWER 5, neither 0; seat alone 3, close alone 0, both 11, neither view 0) | the line's row y 365: cells 64 of 64; painted corners 3, of them also under the row 3
+   x 645: y 366..368 (3 px): cells 185 of 192; painted corners 17 (UPPER 5, LOWER 12, neither 0; seat alone 4, close alone 0, both 13, neither view 0) | the line's row y 365: cells 64 of 64; painted corners 7, of them also under the row 5
+   x 647: y 366..368 (3 px): cells 162 of 192; painted corners 17 (UPPER 8, LOWER 9, neither 0; seat alone 3, close alone 0, both 14, neither view 0) | the line's row y 365: cells 64 of 64; painted corners 7, of them also under the row 6
+   x 648: y 366..368 (3 px): cells 169 of 192; painted corners 14 (UPPER 5, LOWER 9, neither 0; seat alone 2, close alone 0, both 12, neither view 0) | the line's row y 365: cells 64 of 64; painted corners 6, of them also under the row 3
+   x 650: y 366..367 (2 px): cells 98 of 128; painted corners 10 (UPPER 6, LOWER 4, neither 0; seat alone 0, close alone 1, both 9, neither view 0) | the line's row y 365: cells 64 of 64; painted corners 3, of them also under the row 2
+F, the painted points that feed the px under the line's row in the 14 columns: 74 points. By rule: seat alone 16, close alone 1, both 57, neither view 0. By side: UPPER 35, LOWER 39, neither 0. The line's own: 31. On 57 places.
+   they stand, at rest in the file, x -41.8 .. 17.2 mm of the middle, y -110.9 .. -104.2 mm; in this pose from the seat x 623.4 .. 651.9 px, y 364.9 .. 368.2 px
+F by number: 5584 5590 5685 5686 5714 5756 5776 5777 5792 5793 5804 5805 5822 5823 5838 5839 5847 5849 5858 5859 5860 5867 5874 5950 5951 5952 5964 5965 5966 5967 6242 6263 6265 6285 6385 6388 6389 6391 6392 6443 6444 6447 6454 6455 6456 6457 6485 6486 6487 6513 6514 6515 6530 6531 6544 6545 26517 26518 26519 27782 27812 27814 27833 27834 27877 27878 27890 27899 27900 27901 27908 27912 27913 27914
+the line's row y 365: painted points that feed it in the 28 columns x 624..651: 45; in the 11 middle x 637..647: 21; in the 14 columns of the 28 that did not rise: 27
+of F: feed the line's row as well, in the 28 columns: 24; in the 11 middle: 9; in the 14 columns that did not rise: 13; F that feed no px of the line's row in the 28 columns: 50
+of F: feed px under the line's row (y 366..368) in the 14 columns of the 28 that did NOT rise: 42 (painted points that feed those px: 80)
+THE 34 (line_box_look.py's film Q, the px outside the box at the laugh and the smile): 34 points. By rule: seat alone 11, close alone 4, both 19, neither view 0. By side: UPPER 10, LOWER 18, neither 6. The line's own: 3. On 34 places.
+   they stand, at rest in the file, x -48.7 .. -36.1 mm of the middle, y -111.1 .. -103.6 mm; in this pose from the seat x 620.2 .. 626.1 px, y 364.5 .. 367.7 px
+F and the 34: in both 7; F alone 67; the 34 alone 27; either 101
+LEFT without F: 123 points. By rule: seat alone 42, close alone 9, both 72, neither view 0. By side: UPPER 56, LOWER 58, neither 9. The line's own: 30. On 106 places.
+   they stand, at rest in the file, x -48.7 .. 46.1 mm of the middle, y -111.6 .. -103.4 mm; in this pose from the seat x 620.2 .. 664.7 px, y 364.3 .. 368.5 px
+LEFT without the 34: 163 points. By rule: seat alone 47, close alone 6, both 110, neither view 0. By side: UPPER 81, LOWER 79, neither 3. The line's own: 58. On 127 places.
+   they stand, at rest in the file, x -37.4 .. 46.1 mm of the middle, y -111.6 .. -103.4 mm; in this pose from the seat x 625.5 .. 664.7 px, y 364.3 .. 368.5 px
+LEFT without F and without the 34: 96 points. By rule: seat alone 34, close alone 5, both 57, neither view 0. By side: UPPER 48, LOWER 45, neither 3. The line's own: 27. On 80 places.
+   they stand, at rest in the file, x -36.1 .. 46.1 mm of the middle, y -111.6 .. -103.4 mm; in this pose from the seat x 626.1 .. 664.7 px, y 364.3 .. 368.5 px
+LEFT without F and without the 34: of them feed the line's row y 365 in the 28 columns: 17 of the 45 that feed it today; in the 11 middle: 12 of 21
+peak memory of this run: 231 MB
