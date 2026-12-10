@@ -1,0 +1,251 @@
+under_lip_normals.read.print.txt -- Vince's head, line 8, the ONE scratch trial of B5870 (3): N1 TO N4 (the head's test on the made pair) AND N7 (the draws, counts). Written 7:18:54 AM MT, Dec 10, 2026, by /root/vince_head_second. Bars: under_lip_normals.bars.txt at d13e2c8f. Made film blob ea366b6611f836089c16a81f8c2015da4900c83d, made rough blob 055316af426dd27665cbdce6bc8540802b8aecca; both in /tmp alone; nothing placed; named to no one; the gate and B446 not run (N8).
+
+READ AGAINST THE BARS (each written before its number):
+  N1: row B's own print: film over 20 at 0 (greatest 19.9), rough over 20 at 0 (greatest 19.9): MET on both tiers. As said before the number, the runner marks row B failed on both tiers ('Expect test to fail'), because the row is written as an expected failure.
+  N2: the copies' row green on film and rough; copies 1891 (film) and 549 (rough), equal to the read of 85a2bb58: MET.
+  N3: the tangents' row green; furthest from square 7.20e-8: MET.
+  N4: 57 lines of rows in each log; the lines that differ: the file's own count line (10 failed -> 12 failed) and row B on film and on rough; no other. Totals 12 failed | 32 passed | 3 expected fail (47) against 10 | 32 | 5: MET.
+  N7: counts below, NO BAR. The film's before is /tmp/vh/lower4/drawB (the placed film 4bcaaff2, 4:32 AM); draw 1, 2, 3 as named in the bars.
+
+== the runner's log (under_lip_normals_headtest.sh at 87b65316)
+tree a47f466e2f4d11cdef65c575f29c4b79b0c02634; status before: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs 
+laid public/assets/men/vince-head.film.glb 4bcaaff2541e780a61e9c549424e8c0e0a355568 commit's 4bcaaff2541e780a61e9c549424e8c0e0a355568
+laid public/assets/men/vince-head.rough.glb b8de1b3f95d5de4ba7b3567688b892013957f8fc commit's b8de1b3f95d5de4ba7b3567688b892013957f8fc
+laid pipeline/heads/vince/tripo/built/vince-head.film.glb 4bcaaff2541e780a61e9c549424e8c0e0a355568 commit's 4bcaaff2541e780a61e9c549424e8c0e0a355568
+laid pipeline/heads/vince/tripo/built/vince-head.rough.glb b8de1b3f95d5de4ba7b3567688b892013957f8fc commit's b8de1b3f95d5de4ba7b3567688b892013957f8fc
+laid pipeline/heads/vince/tripo/built/fit_head.json 601fe4f81869eb256181e0783df4e5bb686a7397 commit's 601fe4f81869eb256181e0783df4e5bb686a7397
+laid pipeline/heads/vince/tripo/shape_pins.json 96fd21dcb98b9a02664131b259581e6323e4e3a6 commit's 96fd21dcb98b9a02664131b259581e6323e4e3a6
+laid pipeline/heads/vince/tripo/shape_pins.points.json b06c75c6dc80bf810f0467599fbbabd87171870b commit's b06c75c6dc80bf810f0467599fbbabd87171870b
+laid tests/faces.head.vince.test.ts 6a8fed3cd4e821f85358f39bba0658ef9abe1a68 commit's 6a8fed3cd4e821f85358f39bba0658ef9abe1a68
+made laid public/assets/men/vince-head.film.glb ea366b6611f836089c16a81f8c2015da4900c83d
+made laid pipeline/heads/vince/tripo/built/vince-head.film.glb ea366b6611f836089c16a81f8c2015da4900c83d
+made laid public/assets/men/vince-head.rough.glb 055316af426dd27665cbdce6bc8540802b8aecca
+made laid pipeline/heads/vince/tripo/built/vince-head.rough.glb 055316af426dd27665cbdce6bc8540802b8aecca
+== tests/faces.head.vince.test.ts, start 7:08:47 AM
+tests/faces.head.vince.test.ts exit 1 in 45 s
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 32 passed | 3 expected fail (47)
+   Start at  14:08:49
+   Duration  43.54s (transform 1.21s, setup 0ms, import 1.57s, tests 41.71s, environment 0ms)
+
+status after: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs ; film back ce2108cbbc380eef25c1ad16bf692e433231bf95; end 7:09:33 AM
+DONE
+
+== rows that differ between the read of 85a2bb58 (/tmp/vh/rr/after_place.lower4.head.log) and the made pair (diff of the rows' lines)
+1c1
+<  ❯ |unit| tests/faces.head.vince.test.ts (47 tests | 10 failed)
+---
+>  ❯ |unit| tests/faces.head.vince.test.ts (47 tests | 12 failed)
+15c15
+<      ✓ at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)
+---
+>      × at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)
+31c31
+<      ✓ at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)
+---
+>      × at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)
+
+== the three rows' own prints on the made pair
+faces: Vince's film head, the skin within 10 mm under the lower lip's line: 81 points; stored normal against the laugh's own surface: median 16.7 degrees, over 10 degrees at 60 points, over 20 at 0, greatest 19.9
+faces: Vince's rough head, the skin within 10 mm under the lower lip's line: 26 points; stored normal against the laugh's own surface: median 9.9 degrees, over 10 degrees at 12 points, over 20 at 0, greatest 19.9
+faces: Vince's film head, 1891 copies of skin points (one place, one normal at rest); shapes in which a copy parts from its point by over 0.01 mm at weight 1: {}
+faces: Vince's rough head, 549 copies of skin points (one place, one normal at rest); shapes in which a copy parts from its point by over 0.01 mm at weight 1: {}
+faces: Vince's rough head (built by fit_head.py): 7439 points with a tangent; furthest from unit length 4.58e-8, furthest from square to the normal 7.20e-8, of the other hand 0
+
+== every row of the made pair's run, as the runner wrote it
+ ❯ |unit| tests/faces.head.vince.test.ts (47 tests | 12 failed)
+     ✓ names its parts point by point, and carries every shape his faces use
+     ✓ a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes
+     ✓ in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle
+     × the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+     × in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+     × at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+     × at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+     × in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+     ✓ at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2))
+     ✓ at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2))
+     ✓ at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2)) 
+     ✓ every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+     ✓ at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)
+     × at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)
+     ✓ the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted 
+     ✓ no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces 
+     ✓ names its parts point by point, and carries every shape his faces use
+     ✓ a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes
+     ✓ in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle
+     × the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+     × in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+     × at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+     × at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+     × in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+     ✓ at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2))
+     ✓ at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2))
+     ✓ at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2)) 
+     ✓ every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+     ✓ at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)
+     × at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)
+     ✓ the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted
+     ✓ no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces
+     ✓ the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes
+     ✓ a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069)
+     ✓ no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2))
+     ✓ the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes
+     ✓ the 40 front rows of the rough hairline hold 4 texels a square millimetre or more at the middle, in the one colour picture (lead's B1696 (3))
+     ✓ a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069)
+     ✓ no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2))
+     ✓ the rough head's one material reads its roughness from a picture on the second unwrapping, and no metal
+     ✓ a rough head built by fit_head.py carries a unit tangent at every point, square to its normal, hand +1
+     ✓ the rough file is 4 draws, 1 of them casting, and under 14,000 triangles
+     ✓ every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim
+     ✓ every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim
+     ✓ seed 2: his greatest jawOpen stays under the weight at which the step is whole 
+     ✓ seed 1987: his greatest jawOpen stays under the weight at which the step is whole 
+     ✓ seed 3: his greatest jawOpen stays under the weight at which the step is whole 
+ ❯ tests/faces.head.vince.test.ts:579:20
+ ❯ tests/faces.head.vince.test.ts:593:21
+ ❯ tests/faces.head.vince.test.ts:662:23
+ ❯ tests/faces.head.vince.test.ts:716:20
+ ❯ tests/faces.head.vince.test.ts:735:20
+ ❯ tests/faces.head.vince.test.ts:579:20
+ ❯ tests/faces.head.vince.test.ts:593:21
+ ❯ tests/faces.head.vince.test.ts:662:23
+ ❯ tests/faces.head.vince.test.ts:716:20
+
+== draw 1 (the placed rough)
+tier rough; faces rest,laugh,speak; C6.07 at tick 14
+BEFORE 7:10:13 AM: mem avail 7187 MB; root free 2464M; shm free 3979M; head b8de1b3f95d5de4ba7b3567688b892013957f8fc
+exit 0 in 40 s
+/tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png
+/tmp/vh/normals/draw1_rough_placed/vince_rough_close_laugh.png
+/tmp/vh/normals/draw1_rough_placed/vince_rough_close_speak_t14.png
+/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png
+/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_laugh.png
+/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_speak_t14.png
+253 ticks.jsonl
+968691 vince_rough_close_laugh.png
+983367 vince_rough_close_rest.png
+977420 vince_rough_close_speak_t14.png
+1298013 vince_rough_seat_laugh.png
+1296755 vince_rough_seat_rest.png
+1295674 vince_rough_seat_speak_t14.png
+4502 weights.jsonl
+?? pipeline/mouth/page_weights.mjs
+?? pipeline/mouth/proofb29.mjs
+AFTER 7:10:53 AM: mem avail 7180 MB; root free 2462M
+== draw 2 (the made rough)
+tier rough; faces rest,laugh,speak; C6.07 at tick 14
+BEFORE 7:10:53 AM: mem avail 7183 MB; root free 2462M; shm free 3979M; head 055316af426dd27665cbdce6bc8540802b8aecca
+exit 0 in 37 s
+/tmp/vh/normals/draw2_rough_made/vince_rough_close_rest.png
+/tmp/vh/normals/draw2_rough_made/vince_rough_close_laugh.png
+/tmp/vh/normals/draw2_rough_made/vince_rough_close_speak_t14.png
+/tmp/vh/normals/draw2_rough_made/vince_rough_seat_rest.png
+/tmp/vh/normals/draw2_rough_made/vince_rough_seat_laugh.png
+/tmp/vh/normals/draw2_rough_made/vince_rough_seat_speak_t14.png
+249 ticks.jsonl
+968575 vince_rough_close_laugh.png
+983400 vince_rough_close_rest.png
+977418 vince_rough_close_speak_t14.png
+1297986 vince_rough_seat_laugh.png
+1296764 vince_rough_seat_rest.png
+1295674 vince_rough_seat_speak_t14.png
+4490 weights.jsonl
+?? pipeline/mouth/page_weights.mjs
+?? pipeline/mouth/proofb29.mjs
+AFTER 7:11:30 AM: mem avail 7194 MB; root free 2455M
+== draw 3 (the made film)
+tier film; faces rest,smile,laugh,speak; C6.07 at tick 14
+BEFORE 7:11:41 AM: mem avail 7198 MB; root free 2455M; shm free 3979M; head ea366b6611f836089c16a81f8c2015da4900c83d
+exit 0 in 365 s
+/tmp/vh/normals/draw3_film_made/vince_film_close_rest.png
+/tmp/vh/normals/draw3_film_made/vince_film_close_smile.png
+/tmp/vh/normals/draw3_film_made/vince_film_close_laugh.png
+/tmp/vh/normals/draw3_film_made/vince_film_close_speak_t14.png
+/tmp/vh/normals/draw3_film_made/vince_film_seat_rest.png
+/tmp/vh/normals/draw3_film_made/vince_film_seat_smile.png
+/tmp/vh/normals/draw3_film_made/vince_film_seat_laugh.png
+/tmp/vh/normals/draw3_film_made/vince_film_seat_speak_t14.png
+245 ticks.jsonl
+997705 vince_film_close_laugh.png
+1026806 vince_film_close_rest.png
+1015275 vince_film_close_smile.png
+1008131 vince_film_close_speak_t14.png
+1248692 vince_film_seat_laugh.png
+1246562 vince_film_seat_rest.png
+1248506 vince_film_seat_smile.png
+1248231 vince_film_seat_speak_t14.png
+6235 weights.jsonl
+?? pipeline/mouth/page_weights.mjs
+?? pipeline/mouth/proofb29.mjs
+AFTER 7:17:46 AM: mem avail 7189 MB; root free 2447M
+
+== N7 rough (under_lip_normals_px.py at ae9dc5f5): draw 1 against draw 2
+vince_rough_close_laugh.png
+   before sha256 8a6d8bdfb7ec2c68763eb1101416905dfa5a38a58bc346b96487b030021b81cc | after sha256 6e2768f8f79ad7eacd0e0ca8108f613ff2997e6a4c1dccefa401887e89f2bdca
+   the page: tick 1260, line C6.21, action laugh; shapes in the two draws equal: True; named points px: {"1689": [542.15, 543.87], "1698": [541.66, 542.41], "1767": [508.11, 545.18], "1776": [523.34, 546.59]}
+   px that differ at all: 74 of 921600; box x 508..566 y 541..545; greatest 24 levels; paler by over 3.0 Lum 47 (greatest +23.6), darker by over 3.0 Lum 0 (greatest -0.1); differing by over 10 levels 19
+   the cut for the lead: x 484..579 y 508..579, enlarged by 5; px that differ inside the cut: 74
+vince_rough_close_rest.png
+   before sha256 9be7448f29bd6dcf3de10373252c806e7877f4205f96459f295c6dbb94d14e35 | after sha256 f5171d0ade40f86a6fb8f0a321ac2dbc542cf21d2330368003785f184537eda0
+   the page: tick 1260, line None, action idle; shapes in the two draws equal: True; named points px: {"1689": [599.59, 483.15], "1698": [599.59, 480.01], "1767": [578.73, 480.87], "1776": [588.61, 480.56]}
+   px that differ at all: 202 of 921600; box x 579..615 y 474..482; greatest 24 levels; paler by over 3.0 Lum 134 (greatest +23.7), darker by over 3.0 Lum 0 (greatest -1.0); differing by over 10 levels 58
+   the cut for the lead: x 546..641 y 444..515, enlarged by 5; px that differ inside the cut: 202
+vince_rough_close_speak_t14.png   (beside: not one of the four stills of N7)
+   before sha256 4ba3f9e24e446e8be1f963ea7b1d4c1af8cec5b347dcddf5121fe0f61d6b7565 | after sha256 804c151ef7280434095425132c8e8e27cfff55f3d1576be51b0bd7685512e81e
+   the page: tick 1214, line C6.07, action idle; shapes in the two draws equal: True; named points px: {"1689": [600.27, 519.34], "1698": [599.75, 521.81], "1767": [579.27, 523.08], "1776": [588.87, 524.47]}
+   px that differ at all: 2 of 921600; box x 579..599 y 519..522; greatest 1 levels; paler by over 3.0 Lum 0 (greatest +0.8), darker by over 3.0 Lum 0 (greatest -0.2); differing by over 10 levels 0
+vince_rough_seat_laugh.png
+   before sha256 424652ffafe0da76e91e82adbf4d4b76df2d42dd7e938adfe212950728c8d112 | after sha256 2e3888e69abe7732ec439bdd56ab4021f2eff1c98bf5944f00aebac6aa0844cb
+   the page: tick 1260, line C6.21, action laugh; shapes in the two draws equal: True; named points px: {"1689": [633.46, 378.09], "1698": [633.38, 377.85], "1767": [627.81, 378.3], "1776": [630.34, 378.54]}
+   px that differ at all: 5 of 921600; box x 627..634 y 377..378; greatest 5 levels; paler by over 3.0 Lum 1 (greatest +4.2), darker by over 3.0 Lum 0 (greatest +0.0); differing by over 10 levels 0
+   the cut for the lead: x 608..655 y 360..395, enlarged by 10; px that differ inside the cut: 5
+vince_rough_seat_rest.png
+   before sha256 a6873d5f7f2c1a4056108926f2161d38517b54ce84990538332750459a0f60e6 | after sha256 265a2d304d7e783e805fb1b0be2a914a28860b2f65bf1c30cdbd7ff5d361af62
+   the page: tick 1260, line None, action idle; shapes in the two draws equal: True; named points px: {"1689": [643.01, 368.01], "1698": [643.01, 367.49], "1767": [639.54, 367.63], "1776": [641.18, 367.58]}
+   px that differ at all: 8 of 921600; box x 639..645 y 366..367; greatest 19 levels; paler by over 3.0 Lum 5 (greatest +17.9), darker by over 3.0 Lum 0 (greatest -2.0); differing by over 10 levels 2
+   the cut for the lead: x 618..665 y 350..385, enlarged by 10; px that differ inside the cut: 8
+vince_rough_seat_speak_t14.png   (beside: not one of the four stills of N7)
+   before sha256 4b37502c07307371f55e0d0a4fb21887c2adb3222aa7a4748528f5a1fb44694c | after sha256 4b37502c07307371f55e0d0a4fb21887c2adb3222aa7a4748528f5a1fb44694c
+   the page: tick 1214, line C6.07, action idle; shapes in the two draws equal: True; named points px: {"1689": [643.12, 374.02], "1698": [643.04, 374.43], "1767": [639.63, 374.64], "1776": [641.23, 374.88]}
+   px that differ at all: 0 of 921600; box none; greatest 0 levels; paler by over 3.0 Lum 0 (greatest +0.0), darker by over 3.0 Lum 0 (greatest +0.0); differing by over 10 levels 0
+the picture for the lead: under_lip_normals.place.rough.png, 990 x 1542 px, 56431 B, sha256 b6cfdd890063ed3eafdeccebf1dcf8bf53ceea73f3e0b8fb328c45e73802465e
+
+== N7 film: /tmp/vh/lower4/drawB against draw 3
+vince_film_close_laugh.png
+   before sha256 fe9682a68b4712b21f597a1f4c00917a500184200c0e7574e3eee4437205274b | after sha256 1d3e8f7cd8b52661cb6d63fea980a123eacdb01942d2e647f1b6a52ec2896001
+   the page: tick 1260, line C6.21, action laugh; shapes in the two draws equal: True; named points px: {"5945": [544.11, 581.89], "5982": [479.52, 539.73], "6440": [563.37, 578.75], "6664": [446.28, 538.17], "27279": [631.77, 532.49]}
+   px that differ at all: 1400 of 921600; box x 450..645 y 532..583; greatest 32 levels; paler by over 3.0 Lum 0 (greatest +0.7), darker by over 3.0 Lum 325 (greatest -27.8); differing by over 10 levels 59
+   the cut for the lead: x 432..527 y 504..575, enlarged by 5; px that differ inside the cut: 478
+vince_film_close_rest.png
+   before sha256 9f5f920d6e35a71615a33b7ea7fa8b3d9a048b846677839fb7980605edbfb665 | after sha256 bd084908e289bbf2303df4d88122a58b2b26f73d9b42c0ba17525eec33161666
+   the page: tick 1260, line None, action idle; shapes in the two draws equal: True; named points px: {"5945": [601.05, 511.44], "5982": [560.31, 477.88], "6440": [613.5, 504.93], "6664": [537.38, 492.44], "27279": [660.21, 491.55]}
+   px that differ at all: 1909 of 921600; box x 532..679 y 475..526; greatest 37 levels; paler by over 3.0 Lum 0 (greatest +0.0), darker by over 3.0 Lum 399 (greatest -32.0); differing by over 10 levels 66
+   the cut for the lead: x 512..607 y 442..513, enlarged by 5; px that differ inside the cut: 884
+vince_film_close_smile.png   (beside: not one of the four stills of N7)
+   before sha256 3a92098d37aa361f873b173212b3b24696e721ebe3347bcb2e2ed5ad1d36127c | after sha256 15f57b77c8c4472f0db5191033c1a3aa8a0b4887a3bebd51452bc5fccdb57f1c
+   the page: tick 1260, line None, action laugh; shapes in the two draws equal: True; named points px: {"5945": [529.93, 499.01], "5982": [480.41, 463.41], "6440": [544.42, 493.65], "6664": [454.73, 475.22], "27279": [598.64, 470.5]}
+   px that differ at all: 1787 of 921600; box x 453..615 y 458..509; greatest 36 levels; paler by over 3.0 Lum 0 (greatest +0.0), darker by over 3.0 Lum 388 (greatest -30.3); differing by over 10 levels 79
+vince_film_close_speak_t14.png   (beside: not one of the four stills of N7)
+   before sha256 8eed9cd8ef5b98f5a8849fdc47b5c31b9df024388af3c6702d8f222064f754cf | after sha256 a5f8b94d9f9d1cb6efa583af40ca31a7beb0740e965c83f793fb3d3b526e1701
+   the page: tick 1214, line C6.07, action idle; shapes in the two draws equal: True; named points px: {"5945": [602.18, 552.93], "5982": [560.47, 524.05], "6440": [615.1, 547.16], "6664": [536.56, 534.01], "27279": [664.52, 527.79]}
+   px that differ at all: 1677 of 921600; box x 533..684 y 520..564; greatest 43 levels; paler by over 3.0 Lum 0 (greatest +1.0), darker by over 3.0 Lum 351 (greatest -38.1); differing by over 10 levels 60
+vince_film_seat_laugh.png
+   before sha256 ce61ae4d761d511abeb3fb92a86f8fe596fd350a9d947b0c9a33fbbdd6a77e7a | after sha256 57fa8cebec557b8b7514cdbfc47dfb195f7d2c756515a3b6576b8a6858c2c40f
+   the page: tick 1260, line C6.21, action laugh; shapes in the two draws equal: True; named points px: {"5945": [633.79, 384.4], "5982": [623.06, 377.39], "6440": [636.99, 383.88], "6664": [617.54, 377.13], "27279": [648.36, 376.21]}
+   px that differ at all: 56 of 921600; box x 619..649 y 376..384; greatest 14 levels; paler by over 3.0 Lum 0 (greatest +0.0), darker by over 3.0 Lum 7 (greatest -12.4); differing by over 10 levels 1
+   the cut for the lead: x 599..646 y 359..394, enlarged by 10; px that differ inside the cut: 50
+vince_film_seat_rest.png
+   before sha256 9a35bcdb143496be1b3b042a725f8c909cb3e74d7a89fcbfa14b5d2ec164fb14 | after sha256 080a4aab837071b215770fcc1d3f4db9c5e1546ff519dddfaa476bb292b903c1
+   the page: tick 1260, line None, action idle; shapes in the two draws equal: True; named points px: {"5945": [643.26, 372.71], "5982": [636.48, 367.13], "6440": [645.33, 371.63], "6664": [632.67, 369.55], "27279": [653.1, 369.41]}
+   px that differ at all: 66 of 921600; box x 632..655 y 366..374; greatest 14 levels; paler by over 3.0 Lum 0 (greatest +0.0), darker by over 3.0 Lum 9 (greatest -13.1); differing by over 10 levels 1
+   the cut for the lead: x 612..659 y 349..384, enlarged by 10; px that differ inside the cut: 66
+vince_film_seat_smile.png   (beside: not one of the four stills of N7)
+   before sha256 911b8677e6eb6a49a66014927adfbe0a03a5381b48b25733b85563cce04e2d88 | after sha256 9596d4ba45ba184d20489d802b84574906139e2ce1ec479ba6791678b560951a
+   the page: tick 1260, line None, action laugh; shapes in the two draws equal: True; named points px: {"5945": [631.43, 370.64], "5982": [623.2, 364.72], "6440": [633.84, 369.75], "6664": [618.93, 366.68], "27279": [642.85, 365.91]}
+   px that differ at all: 60 of 921600; box x 619..645 y 364..371; greatest 15 levels; paler by over 3.0 Lum 0 (greatest +0.0), darker by over 3.0 Lum 9 (greatest -12.6); differing by over 10 levels 2
+vince_film_seat_speak_t14.png   (beside: not one of the four stills of N7)
+   before sha256 3859dce6161a13b6bacc66453d76187d1695a428bf27885126e398cc3e3e1917 | after sha256 d95f61bfd27c7788a0717c65eb02683d26bc6ee5e0f5a7570bbd71322b35e50a
+   the page: tick 1214, line C6.07, action idle; shapes in the two draws equal: True; named points px: {"5945": [643.44, 379.61], "5982": [636.51, 374.8], "6440": [645.59, 378.65], "6664": [632.53, 376.45], "27279": [653.81, 375.44]}
+   px that differ at all: 57 of 921600; box x 632..656 y 374..380; greatest 28 levels; paler by over 3.0 Lum 0 (greatest +0.0), darker by over 3.0 Lum 10 (greatest -23.8); differing by over 10 levels 1
+the picture for the lead: under_lip_normals.place.film.png, 990 x 1542 px, 60651 B, sha256 eb4ec8c4042958ebbcf7948b16a47af6d0bfa9faf2925b5ede824a180275a643
