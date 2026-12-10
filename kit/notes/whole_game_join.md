@@ -5621,3 +5621,15 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED on Z115 ec9a27e2 (PR89a's end): tests/faces.vince-pick-lip-crossing.browser 2 of 2, 141.79 s; tests/faces.vince-pick-teeth-slit.browser 4 of 4, 144.03 s.
 - MEASURED on Z113 b581e6db (IN87): tests/men.cuts 1 file, 5 of 5, 179.11 s (nights, alone). 9 of 19 ended, all exit 0.
 - PR90 placed (`/tmp/n27_prio.keep90`): `--project unit tests/faces.` on Z118; then on fd65c337: tsc, the three, its own file, tests/faces. unit, made files, the men's unit files, nights tests/faces. tests/men., eleven browser files. Mail (1722) to the lead.
+
+### 9:46 PM MT, Dec 9 — Z118 faces' unit read; mail (1724)
+
+- MEASURED, stopped stack Z118 7d0951e965d9ead9f20d96959f4b81f9dc780ac6: `npx vitest run --project unit tests/faces.` 62 files, 281 rows, 257 passed, 13 failed, 11 expected, 113.95 s, exit 1. On Z115 ec9a27e2ba1d8164518e97f553549f33794ae3fd the same command gave 61 files, 280 rows, 11 failed.
+- The two more rows (off the list; the faces' owner named both at 9:36 PM):
+  - tests/faces.config.test.ts:155, bytes 62961524 against 62959476, sha256 82338a7e643c19c77fefcbfd3936a6166312a61d40634a3887b85f07ad15ea76 against 12795e6d3cf4e6d6c5caf537e45125b54189b4ae4f17333bc14bb2229add02e2.
+  - tests/faces.sal-cigar-mouth-hold.test.ts:107, 0.18325957145940616 rad against 1e-7.
+- The other 11 are rows of tests/faces.head.vince.test.ts, on the list.
+- The stack stays stopped and local (3411bba3e620c637105f03e2119259334b080d23 on agent/whole-game-local-not-offered-2). Nothing mended.
+- MEASURED on fd65c337e2540c236067758b9b71bb2d751e04e8: tsc exit 0; `--project unit tests/faces.vince-between-lines-rest.test.ts tests/faces.shapes-left-out.test.ts` 2 files, 5 of 5, exit 0. PR90's other reads run.
+- Back reader's line 9:46 PM: on Z114, men's group running alone since 9:17:40 PM (STATED).
+- Mails: (1724) to the lead; low to the faces' owner. Z115 stays local; question (1723) stands.
