@@ -1,0 +1,12 @@
+right box 906 540 916 546
+  tri 24869: 25 px in the box of 120 px in all; base Lum 20.3 to 24.3 (under 40: 25); cf1 Lum 55.7 to 56.6 (under 40: 0); bary least [0.19, 0.0, 0.32]; points: p13881 part5 ring3 turn0.0000 | p13930 part5 ring4 turn0.0208 | p13929 part5 ring4 turn0.0000
+  tri 24962: 2 px in the box of 142 px in all; base Lum 21.3 to 24.3 (under 40: 2); cf1 Lum 56.4 to 56.6 (under 40: 0); bary least [0.02, 0.31, 0.6]; points: p13928 part5 ring3 turn0.9792 | p13881 part5 ring3 turn0.0000 | p13929 part5 ring4 turn0.0000
+  tri 25233: 1 px in the box of 3 px in all; base Lum 42.3 to 42.3 (under 40: 0); cf1 Lum 60.8 to 60.8 (under 40: 0); bary least [0.32, 0.52, 0.16]; points: copy14065 turn0.9965 | copy14064 turn0.9966 | p13832 part5 ring1 turn0.9792
+  tri 25234: 6 px in the box of 10 px in all; base Lum 9.1 to 28.8 (under 40: 6); cf1 Lum 55.4 to 56.5 (under 40: 0); bary least [0.02, 0.11, 0.05]; points: copy14064 turn0.9966 | copy14063 turn0.9967 | p13832 part5 ring1 turn0.9792
+  tri 25235: 1 px in the box of 3 px in all; base Lum 7.5 to 7.5 (under 40: 1); cf1 Lum 55.4 to 55.4 (under 40: 0); bary least [0.33, 0.53, 0.13]; points: copy14063 turn0.9967 | copy14062 turn0.0000 | p13832 part5 ring1 turn0.9792
+  tri 25236: 4 px in the box of 6 px in all; base Lum 9.1 to 15.9 (under 40: 4); cf1 Lum 55.4 to 55.4 (under 40: 0); bary least [0.27, 0.07, 0.01]; points: copy14062 turn0.0000 | p13785 part5 ring1 turn0.0000 | p13832 part5 ring1 turn0.9792
+left box 759 545 769 551
+  tri 24914: 5 px in the box of 129 px in all; base Lum 26.4 to 26.6 (under 40: 5); cf1 Lum 60.1 to 61.0 (under 40: 0); bary least [0.0, 0.02, 0.82]; points: p13904 part5 ring3 turn0.4792 | p13905 part5 ring3 turn0.5000 | p13953 part5 ring4 turn0.5000
+  tri 24915: 3 px in the box of 139 px in all; base Lum 26.4 to 26.6 (under 40: 3); cf1 Lum 60.1 to 60.1 (under 40: 0); bary least [0.06, 0.84, 0.01]; points: p13904 part5 ring3 turn0.4792 | p13953 part5 ring4 turn0.5000 | p13952 part5 ring4 turn0.4792
+  tri 24917: 14 px in the box of 145 px in all; base Lum 25.6 to 102.6 (under 40: 12); cf1 Lum 59.8 to 114.7 (under 40: 0); bary least [0.06, 0.0, 0.58]; points: p13905 part5 ring3 turn0.5000 | p13954 part5 ring4 turn0.5208 | p13953 part5 ring4 turn0.5000
+  tri 25174: 8 px in the box of 20 px in all; base Lum 15.6 to 88.7 (under 40: 7); cf1 Lum 58.8 to 102.7 (under 40: 0); bary least [0.02, 0.2, 0.14]; points: copy14101 turn0.5161 | p13810 part5 ring1 turn0.5208 | p13809 part5 ring1 turn0.5000

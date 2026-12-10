@@ -1,0 +1,41 @@
+ps1: ONE scratch build on the film hold pits (B5768). Bars in words, pushed before the build. Clock read 2:59 AM MT, Dec 10.
+
+WHICH ITEM, AND WHY (MEASURED, mail 223 and b5768/boxes.out)
+The film hold pits are the worse of the two: 38 | 27 px close against rough's 0 | 18; both corners against one; from the seat 7 and 6 px against 2;
+and 10 | 1 of film's px lie under Lum 20, darker than the inside's own level (24 to 27), which rough has none of.
+
+WHAT STOOD IN THE WAY (MEASURED now, b5768/fore.out, cf2_fore.py: no build, no draw)
+The box at each corner sees the deep wall (rings 3 and 4 of the hollow), in triangles of 120 to 145 px each, and the small band triangles on the lip loop.
+So the knob cornerFill lifts 392 | 406 px at its least reach (8 hollow points) and 450 | 436 at cf1's reach (cf1 drew about 410 | 430): the reach does not
+cut the patch. A cut of the reach alone is not built.
+
+THE ONE THING CHANGED, against cf1 (film 81774a6e, pits 0 | 0, a patch of about 410 | 430 px)
+The lift's reach. The wall's triangles are cut small where the 65 pit px lie (new points on the old triangles, each with its weights' share of every
+attribute and every shape's step; no old point moves, no head point is touched), and cf1's own colour (9824, 5096, 6675 of 65535) and the hollow's own
+normal are written on the points of the triangles that cover the pit px alone. Two cuts of 4 by 4. Step: pit_split.py (scratch), between fit_mouth.py and
+teeth_nodes.py; fit_mouth.py and the fit are bcbbbe7c's; without the step the chain writes 1b847a62. No knob of the tool is used: edgeBack.film,
+teethTopShade, the lights and the head's shape are not touched. The normals written are the hollow's own on the lifted points, as cornerFill wrote them
+in cf1 (B5485 (4)); no other normal changes.
+Rulings this build stands on and against, said plainly: B5768 opens ONE build on this item. B4972, B5684 (road 4) and B5594 (3) had closed it;
+I take B5768 as the word over them for this one build alone.
+
+FORECAST (MEASURED by reckoning on the base's hold still, b5768/fore.ps1.json; no file drawn)
+Points added 408 (162 + 246), triangles 25,237 -> 26,053; cut edges with one triangle alone 0; every touched triangle is of part 5.
+Points lifted 84. Pit px that take the full lift: 38 of 38 | 27 of 27 (least weight 1.00); on those px cf1 drew Lum 55.4 to 61.0.
+px with weight over 0.15 (a rise of about Lum 8): 52 | 43, of them outside the boxes 13 | 14. File: about 0.4 MB larger (UNKNOWN until built).
+
+BARS (any one NOT MET: ps1 stays on scratch, no second build)
+B1. Film page, the hold's pit row (row 15): 0 | 0 px (today 38 | 27).
+B2. The lift stays at the boxes. On the hold's close still (the base's record, /tmp/s104/base.hold.png), px that differ from the base's by more than
+    Lum 8: outside the two boxes no more than 30 at each corner (half a box); in all no more than 90 at each corner.
+B3. Farther than 60 px from both corner points: 0 px differ by more than Lum 8.
+B4. The surface stands. Reckoned at the hold in both windows of 120 x 80 px: every px keeps its part and its depth within 0.01 mm of the base's.
+    The step's report: old points moved 0; old points with a colour or a normal changed are lifted points alone.
+B5. Film page: every row green on bcbbbe7c stays green (2, 3, 4, 6, 10, 11, 14, 16).
+B6. tests/scene.donnie.* in the unit project with the film file laid: no row green on the merge 5647fb28 (the same pair) turns red; mouth-inside
+    1 failed | 15 passed, the red row the rough row A alone.
+B7. tests/world.donnie.fardots, film (DONNIE_FARDOTS_FILM): dots as on the base at the four ticks.
+B8. The chain without the step: film 1b847a62. Rough is not built and stays 695d329a.
+NOT READ ON A SCRATCH FILE (they hold the landed file's bytes): tests/pipeline.mouth.bytes, the two record rows of tests/scene.men.holds.
+UNKNOWN before the draw: what a reader sees of a spot of about 50 px at Lum 55 to 61 beside an inside at 24 to 27; the seat's numbers; the peak and
+the spoken frames (B5 reads the peak's rows). No sheet without the lead's word.
