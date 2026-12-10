@@ -1,0 +1,16 @@
+tree /tmp/w/j3 tip bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 differ 0 free 2861 MB start 7:42:42 AM
+pair rough 6d6ee6fb film db9ba1f1
+tests/world.eye.knee.test.ts exit 0 230 s end 7:46:32 AM
+  rows 6 passed 6 failed 0 skipped 0
+   PASSED: world.eye.knee (B1958 (2)): 26.3 deg catchlight >= 235 on dark disc, 0 px > 20 lum outside eyes rough tier rough Sal: both eyes >= 235 lum on dark dis
+   PASSED: world.eye.knee (B1958 (2)): 26.3 deg catchlight >= 235 on dark disc, 0 px > 20 lum outside eyes rough tier rough Vince: both eyes >= 235 lum on dark d
+   PASSED: world.eye.knee (B1958 (2)): 26.3 deg catchlight >= 235 on dark disc, 0 px > 20 lum outside eyes rough tier rough Donnie: both eyes >= 235 lum on dark 
+   PASSED: world.eye.knee (B1958 (2)): 26.3 deg catchlight >= 235 on dark disc, 0 px > 20 lum outside eyes film tier film Sal: both eyes >= 235 lum on dark disc,
+   PASSED: world.eye.knee (B1958 (2)): 26.3 deg catchlight >= 235 on dark disc, 0 px > 20 lum outside eyes film tier film Vince: both eyes >= 235 lum on dark dis
+   PASSED: world.eye.knee (B1958 (2)): 26.3 deg catchlight >= 235 on dark disc, 0 px > 20 lum outside eyes film tier film Donnie: both eyes >= 235 lum on dark di
+tests/world.donnie.sockets.test.ts exit 0 76 s end 7:47:48 AM
+  rows 3 passed 3 failed 0 skipped 0
+   PASSED: B1761 (2) Donnie 0.12 brow-to-lid socket fill (both tiers) exports DONNIE_BROW_BAND_STRENGTH = 0.12
+   PASSED: B1761 (2) Donnie 0.12 brow-to-lid socket fill (both tiers) lifts Donnie socket bands by 8..14 L above untouched and keeps hue within 2 deg of cheek on
+   PASSED: B1761 (2) Donnie 0.12 brow-to-lid socket fill (both tiers) lifts Donnie socket bands by 8..14 L above untouched and keeps hue within 2 deg of cheek on
+differ after 0 free 2856 MB done 7:47:49 AM

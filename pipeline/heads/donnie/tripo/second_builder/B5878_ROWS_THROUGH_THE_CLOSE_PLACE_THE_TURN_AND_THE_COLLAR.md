@@ -104,3 +104,18 @@ mean of r,g,b under 40.
   public/assets/men/donnie-body.film.glb (5a7e3054, 2,760,148 B).
 - Both files last changed by b777b5ccd (Dec 7); same bytes in both trees.
 - One low mail to /root/men_builder with these counts; no mend asked.
+
+## Added 7:48 AM MT: the two test files run on the tip (MEASURED, job 1090)
+
+Scratch tree /tmp/w/j3 at bfa3d3fa, the tip's own pair (rough 6d6ee6fb,
+film db9ba1f1), nothing laid, 0 files differing before and after, the
+browser project, one file at a time. b5878_t1090.log and the two JSONs.
+
+- tests/world.eye.knee.test.ts: exit 0, 230 s, 6 rows, 6 passed, 0
+  failed, 0 skipped. Rough Donnie and film Donnie among the passed.
+- tests/world.donnie.sockets.test.ts: exit 0, 76 s, 3 rows, 3 passed,
+  0 failed, 0 skipped.
+
+So the 57 and 55 px of eyeball_L outside boxR on the tip do not turn
+the outside-eyes count of those two rows from 0. This replaces the
+UNKNOWN written above.
