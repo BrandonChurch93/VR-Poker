@@ -3343,3 +3343,41 @@ a build is the lead's to rule, and a film byte would change, which B5784 forbids
 STATED beforehand: rule R read red on bar 4 at his left by 1 and 12 px (his nearer over 3 mm); RHF holds nothing from the
 seat; whether it meets bar 4 is UNKNOWN before the count. By arithmetic: his farthest seen point stands 3.41 mm off; a
 move of at most 1.00 mm can bring it to no nearer than 2.41 mm, which is under 3.00 mm, so bar 1 is not ruled out by the cap.
+
+## 1:25 PM MT, Dec 10: the film ears, rule RHF COUNTED in memory (job 1140): red on bars 4 and 5; NO build; no film byte changed
+
+Words and bars were pushed at 042191c52 before the count; the record says 0 files differing from that commit. The standing
+film ecafd11e was read, not written. Report: second_builder/rhf/ (the tool's json and its log). The tool's lines before the
+move give the standing numbers (35,983 seen points, 12 over 3 mm, greatest 3.41 mm; 35,654, 8, 3.32 mm).
+
+MEASURED by the tool's print (his left ear, his right ear; 1 round at each; 16 and 8 points moved, mean move 0.844 mm, 87
+triangles with a moved corner, 33 states read; held: 24 points shortened to 1.00 mm, 10 passes of 0.75, 0 moves set to 0):
+
+| bar | the count | reads |
+|---|---|---|
+| 1 his seen points over 3 mm | 0, 0 (standing 12, 8) | met |
+| 1 over 2 mm; greatest | 14, 9 (standing 120, 66); 2.41, 2.32 mm | met |
+| 2 turned over; newly against normals; of area 0; places split | 0; 0; 0; 0 | met |
+| 3 points moved outside the boxes | 0 | met |
+| 3 greatest move | 1.0 mm; moves over 1.00 mm 0 | met |
+| 4 seat 26.3, his nearer over 3 mm | 68, 2 (standing 68, 2) | met |
+| 4 seat 13.3, his nearer over 3 mm | 283, 12 (standing 276, 12) | RED at his left by 7 px |
+| 4 seat, ours nearer over 3 mm | 94, 0 (standing 110, 0) at 26.3; 398, 2 (standing 461, 2) at 13.3 | met |
+| 5 seat mirrored 26.3, both ways | 1, 104 and 1, 80 (as standing) | met |
+| 5 seat mirrored 13.3, his nearer over 3 mm | 10, 430 (standing 10, 429) | RED at his right by 1 px |
+| 5 seat mirrored 13.3, ours nearer over 3 mm | 4, 320 (standing 4, 320) | met |
+
+The differences are by my own subtraction of the tool's numbers.
+
+By the words pushed before the count: bars 4 and 5 read red, so nothing is built on rule RHF. The film ears stay NOT MET by
+name (12 and 8 of his seen points over 3 mm, greatest 3.41 mm), not mended. No bar is moved. No film byte changed. The ONE
+build stays unspent.
+
+Against rule R's count (4:25 AM), by the two prints: bars 2 and 3 read red there and read met here; bar 4 read red at his
+left by 1 and 12 px there and by 0 and 7 px here; bar 5 read met there and reads red by 1 px here.
+UNKNOWN: whether any other rule meets all five bars; whether a reader sees a move of 1.00 mm at 1x (B3311).
+
+WHERE MY LIST STANDS after these counts (STATED from this file): each item in the head's files alone whose move can be counted
+has a rule counted and a held rule counted, and each reads red on a bar written before its count: rough brows (M, N), film
+brows (K, L, M, S), rough ears (R, RH), rough hairline (Q, QH, QH2), film ears (R, RHF). The other items stand under rulings
+that stop a build (the lids rows, rows 1 to 3, the saw-teeth, m507 and q1, the found things, the older rows).

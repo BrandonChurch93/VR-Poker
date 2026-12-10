@@ -47,6 +47,9 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
 5. FILM EARS. 12 and 8 of his points over 3 mm, greatest 3.41 mm. Rule R by the count: 1 turned over, 2 newly against normals,
    greatest move 1.502 against 1.00 mm, seat red at his left by 1 and 12 px (4:25 AM). A build: rule R on 24 points. Risk: film
    bytes change; a turned triangle.
+   Rule RHF (R with the holds, each move held to 1.00 mm), counted 1:25 PM Dec 10 (job 1140): bars 1, 2, 3 met (over 3 mm
+   0 and 0; greatest move 1.0 mm; turned over 0); RED on bar 4 (seat 13.3, his left, his nearer over 3 mm, 283 against 276)
+   and bar 5 (mirrored 13.3, his right, 430 against 429). Nothing built; no film byte changed.
 6. THE FOUR ROUGH LIDS ROWS (B2892 (2), B2902 (1)). The eye at the picture's left shows on rough 1.163, 1.180, 1.155, 1.147 of
    film's ball px; the bar is 0.9 to 1.1. B5258: film moves toward the copy, rough is not moved toward film; the ONE trial is
    spent (e1). A build: the film's lower lid toward the copy. Risk: film bytes; the rows' other eye (1.016 to 1.065, inside).
