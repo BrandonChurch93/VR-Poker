@@ -730,3 +730,10 @@ State at 12:29 PM MT, Dec 9:
   the third open thing as a read alone (what the commits and the
   handover say of readers for 675c7a583, 3e1e7bad7, 6027d941a);
   no build. Next queue number 1016.
+
+- 1:35 AM MT, Dec 10: the tip's third open thing read with no build
+  (NOT_MET.md, last section): m49's record names 6027d941a's two
+  films; h50 is named by word alone for 675c7a583; 3e1e7bad7 has
+  no sheet in the repo. ONE trial as words (a sheet for 3e1e7bad7)
+  is NOT built: it waits on the lead's word. The second thing (the
+  others' records) is the others'. All three stay open.

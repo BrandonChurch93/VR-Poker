@@ -1612,3 +1612,43 @@ The forecast held on P4. What follows:
   on the line. That is the mouth's and the lead's, not a head
   file's. The first thing stays OPEN; no head file changes it.
 - The film 2da45963 is named in no record and is laid nowhere.
+
+## The tip's third open thing: the readers of three steps (a read alone, 1:35 AM MT, Dec 10)
+
+No build, no file changed. What this repo holds of readers for
+the three film steps that lie under ecafd11e and were landed
+before the second builder came:
+
+- 675c7a583 (657a61c8 to e5d84f06; jawOpen on 60 points):
+  STATED in its own message: "The lead's B2512 (2): on sheet h50
+  the dash on the chin stands in the named file and not in this
+  one (STATED by the lead)". MEASURED: no file of the head's
+  folder with sheet or lot in its name holds e5d84f06, and no
+  record of a sheet h50 lies in the folder. UNKNOWN: who read h50
+  and how many readers.
+- 3e1e7bad7 (e5d84f06 to e4ee031d; jawOpen 1,166 and viseme_aa
+  1,303 points): its message says "named to no one" and names no
+  sheet. MEASURED: no sheet record holds both e5d84f06 and
+  e4ee031d. UNKNOWN: any reader.
+- 6027d941a (e4ee031d to c79d6710; trial n3's film): MEASURED: the
+  record of sheet m49 (commit f6a5376c6) names both e4ee031d and
+  c79d6710, two head files by lot, film over rough, the laugh's
+  peak at 26.3. UNKNOWN: what its readers answered and how many
+  they were (a record holds no answer).
+
+So by the repo: one step has a sheet's record (6027d941a, m49), one
+a sheet named by the lead's word alone (675c7a583, h50), one none
+(3e1e7bad7). The answers lie with the lead's mails, not here.
+
+ONE trial as words (not built; a sheet goes out only on the lead's
+word): for 3e1e7bad7 alone, a sheet by lot of e5d84f06 against
+e4ee031d, each fitted by the second mouth's tool, at the widest
+speech and at jawOpen 1 from the seat, 26.3, gl and ss, the copy
+of F3 at the left, one row drawn again px for px with its sides
+changed, to the clerk through GitHub, key to the lead alone. Bars:
+the two files are the commits' own bytes (git show, sha256 said);
+the sheet's rule as B5193 and B4714 have it. FORECAST: none of
+the readers' answers (UNKNOWN). STATED by the step's message: skin
+drawn inside the opening at the widest speech 262 px before, 45
+after. NOT_MET.md line 405 has this step as the mover of the far
+film row at tick 40 (10 px), which is closed (B5195).
