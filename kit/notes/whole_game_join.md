@@ -6238,3 +6238,12 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - A fault of the chain's heartbeat: the chain's own `git push` failed twice ("CONNECT tunnel failed, response 407": the chain's shell has no way out); its two commits were made and I pushed them at 2:50:30 PM between reads 2 and 3 (20 minutes after the push of 2:30 PM). The chain is given no push again.
 - PR122 (`n27_prio.keep122`), on 0743e0b4: the placer alone, then the nights in parts (table's part first; none was red on 3d532969), disk before each, floor 1,000 MB. The dist in the whole tree stays the build of 3d532969; no tests/page. file is read in PR122.
 - Clock read: 3:00:13 PM.
+
+### 3:02 PM MT, Dec 10: the placer on 0743e0b4: seed 2 RED (2.613 ms against 2.0), seed 1987 green; read one second after a tsc
+- PR122 step 1 (MEASURED): `npx vitest run --project nights tests/ui.placer-budget` (1 file) on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, ended 3:01:53 PM: exit 1, 2 rows, 1 passed, 1 failed, 12.88 s. Seed 2 FAILED at line 106: least of 3 worsts 2.613 ms against 2.0 (worsts 2.613, 32.473, 3.657). Seed 1987 passed: least 1.172 ms (worsts 1.698, 1.172, 2.053). Control loop least 0.025 ms. Off the list of 36.
+- Beside it: the chain's checkout of 0743e0b4 and tsc (exit 0, 3:01:39 PM) ended one second before the read began; load 0.87 2.34 3.14 after. Nothing else of mine ran.
+- On 3d532969 alone at 11:06 AM (PR116): 2 of 2; seed 2 least 1.652 ms (worsts 1.652, 2.499, 2.348); seed 1987 least 0.913 ms (worsts 1.979, 0.913, 1.364).
+- Whether src/scenes/table/cards.ts (+9 -2) moves the time, or the read stood too near the tsc: UNKNOWN. To be read alone three times after the nights' parts (PR123), nothing before it.
+- (1773) to the lead at 3:00 PM (the reload file's three reads alone); one low mail to the page's builder with the B4478 (2) values (B4978 (2)). (1774) to the lead at 3:02 PM (the placer).
+- A slip: the clock read of 3:01:30 PM stood in a block with other commands; it is written nowhere else.
+- Clock read: 3:02:36 PM.
