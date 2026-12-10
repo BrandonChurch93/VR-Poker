@@ -811,8 +811,8 @@
       }
     },
     "sip_lift_low": {"lean": -1.461, "between": ["sip_lift", "sip_grab", 0.078]},
-    "sip_beside_home": {"base": "sip_beside", "R": {"dir": [0.2709, -0.961, 0.0551], "palm": [0.8413, 0.2407, -0.4841]}},
-    "sip_near_home": {"base": "sip_near", "R": {"dir": [0.254, -0.9662, 0.0443], "palm": [0.7382, 0.2006, -0.6441]}},
+    "sip_beside_home": {"base": "sip_beside", "lean": -2.1, "R": {"dir": [0.2709, -0.961, 0.0551], "palm": [0.8413, 0.2407, -0.4841]}},
+    "sip_near_home": {"base": "sip_near", "lean": -2.7, "R": {"dir": [0.254, -0.9662, 0.0443], "palm": [0.7382, 0.2006, -0.6441]}},
     "sip_back_mid": {"lean": -6.15, "between": ["sip_near_home", "sip_lean_back", 0.5]}
   },
   "performances": [
