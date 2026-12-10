@@ -51,3 +51,32 @@ build is named to no one, laid on nothing, and no sheet is made of it.
 - If the rows cannot be met without an even layer, that is said and the work stops there (B5811 (2)).
 - What a tracked hand, a headset, another seed or another pose reads is UNKNOWN: the rows read two frames of one take.
 - The earlier grain trial (scratch, NOT MET by name) stays as it is; this build does not stand on it.
+
+## The build's plan and its forecast, written at 05:07 MT before anything is built (the probe's numbers, not the game's)
+
+The tool: pipeline/blender/hands/grain_normal.py, committed with the build. It works on the two film files that
+stand and touches one picture (clay_normal) and one line of one material (hand_clay's normalTexture) in each.
+
+- The picture is laid on the hand's own layout (as clay_shade is; the 1.4 tiling of the normalTexture is taken off
+  and the material's share goes from 0.20 to 1, with the standing picture's leans carried at 0.20 of themselves), so
+  a place in the picture is a place on the hand. MEASURED by the tool: 0.285 mm a texel (left), 0.296 (right).
+- The depth is laid by two maps from the clay mesh itself: the SIDE (the back of the hand against the palm, by the
+  mesh's own normal) and the RISE (1 on the fingers and at the knuckles, 1.6 toward the wrist). The back's fine lean
+  is 0.097 at the knuckles, the palm's 0.0275. The back's grain is a value noise of 1.30 mm cells, the palm's a band
+  of noise near 2.0 mm. Texels no triangle covers are flat. The nails are another mesh and another picture.
+- Why these numbers (STATED, mine; a fit to two frames of one take, said as that): the earlier trial's probe stills,
+  read anew on the tiles what stands gives (MEASURED, grain_same_tiles_read.py), say the same lean reads about twice
+  as large on the palm held up to look as on the backs at rest (bright bin, a 60th: 0.97 against 0.48; a 25th: 2.13
+  against 0.74), and no larger in the dimmer tiles than in the bright (0.51 against 0.48 at rest), where the copies
+  read 1.2 to 1.7 times larger. One depth over the hand therefore cannot meet the rows at both frames; a depth by
+  place can. The dimmer tiles lie toward the wrist in both frames, hence the rise. What this map does in any other
+  pose is UNKNOWN.
+- A CORRECTION to my mail of 4:50, mine: "0.78 and 0.82 on the fan's hand" was read on 18 tiles of 103; on the same
+  103 tiles the probe reads 0.97 (bright) and 1.12 (dimmer) at a 60th.
+- The sum, made before the build (MEASURED by the tool's --sum on copies of the standing files): clay_normal
+  530,719 to 856,124 bytes (left) and 815,905 (right); the files 8,588,184 to 8,913,589 and 8,187,292 to 8,472,478,
+  a cost of 325,405 and 285,186 bytes, under the cap of 10,485,760.
+- (GN4) by the tool on the built picture: largest over least 5.64 (left, 37 squares), 5.87 (right, 21 squares).
+- The forecast of the grain rows, by scaling the probe's reads (not a measure): at rest, bright 1.0 to 1.2; 1.3 to
+  1.5; 1.4 to 1.6; dimmer 1.5 to 1.7. The fan's hand, bright 1.1 to 1.2; 1.4 to 1.6; 1.4 to 1.6; dimmer 1.5 to 1.7.
+  The windows are narrow against what a scaling can promise; each row is read and named as it reads.
