@@ -464,6 +464,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const keysCupR = root.getObjectByName("middle_1_R") ?? null;
   const _kClipHold = new THREE.Vector3();
   const _kSh = new THREE.Vector3();
+  // B5906 (4), scratch: the finger bones of his right hand and the pose each was built in. The keys' part opens the
+  // hand to it by its own weight (the joined ./serve.ts leaves the fingers as the clip curls them, B3714 (2)).
+  const keysFingersR = bones
+    .map((bone, i) => ({ bone, q: rest[i]!.q }))
+    .filter((f) => /^(?:thumb|index|middle|ring|little)_[123]_R$/.test(f.bone.name));
   root.updateMatrixWorld(true);
   // How the bone `head` stands at rest, seen from the man's own axes: his look "before any look is added" is read against it.
   root.getWorldQuaternion(_man);
@@ -2368,6 +2373,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         const wx = _kClipHold.x + (servePlan.target[0] - _kClipHold.x) * kw;
         const wy = _kClipHold.y + (servePlan.target[1] - _kClipHold.y) * kw;
         const wz = _kClipHold.z + (servePlan.target[2] - _kClipHold.z) * kw;
+        // B5906 (4), scratch: the hand opens with the part's weight, so the palm may come down to the keys.
+        if (kw > 1e-4) for (const f of keysFingersR) f.bone.quaternion.slerp(f.q, kw);
         serveRig.applyArm(servePlan, () => wristGuard.apply());
         root.updateMatrixWorld(true);
         // B5551 (1), scratch: the wrist's guard holds after the hand is levelled; the arm alone is turned after it.
