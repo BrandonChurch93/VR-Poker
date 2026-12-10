@@ -27,8 +27,10 @@ On the copies a nail is the hand's own clay, a little lighter and a little less 
 it, 0.00 to 0.09 less saturated, the hue 0 to 3 degrees from the skin's. H5's fingertip under the fan is not used: the
 skin beside it lies in shade.
 
-## Ours today (MEASURED; seed 1987, the eyes' view, 2720 by 1530, frame 400, both hands at rest; the thumbs' nails are
-## the only nails on show at rest)
+## Ours today
+
+MEASURED; seed 1987, the eyes' view, 2720 by 1530, frame 400, both hands at rest; the thumbs' nails are the only nails
+on show at rest.
 
 Places: right thumb's nail (1509,1025), skin below it (1512,1042), skin beside it (1496,1026); left thumb's nail
 (1211,1025), skin below it (1208,1042), skin beside it (1224,1026).
@@ -70,7 +72,9 @@ skin meshes; and if the light's grade is changed later the nail's picture has to
   byte for byte. Rough: the sheet's colour picture changes inside the nails' place alone; every other picture and
   every mesh byte for byte.
 - (N6) No px of the page changes off the nails: at frame 400 on both tiers every px that differs from the still
-  before by more than 8 of 255 lies within 12 px of a nail's place (the two thumbs' nails).
+  before by more than 8 of 255 lies within 20 px of a nail's place (the two thumbs' nails; a nail is about 18 px wide there.
+  First pushed as 12 px, mended to 20 before the bars were mailed and before any build, since 12 px does not hold the
+  nail's own ends).
 - (N7) tsc 0; the hands' group with nothing red beyond the rows red by name; `tests/world.hand.skin.test.ts` green
   and untouched; no file over its size bar.
 - (N8) Nothing else moves: no pose, no hold, no bar in force, nothing of the light's, the table's or the shop's.
