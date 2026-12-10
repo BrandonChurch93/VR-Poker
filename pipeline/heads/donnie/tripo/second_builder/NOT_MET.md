@@ -2468,3 +2468,47 @@ MEASURED, triangles of area under 0.000001 mm2 at rest, by file:
 STATED: both head files of the repo hold them. Whether the join's files are these bytes: UNKNOWN to me (not read; I name
 nothing to the joiner). Not mended.
 A scratch look, no proof: the film file of the scratch page tree /tmp/w/j2 (c79d6710) holds 1,259 too.
+
+## 4:01 AM MT, Dec 10: a move along the seat's sight: words and bars pushed BEFORE any count (B5792 (3)); a count alone, NO build
+
+B5792 (3:54 AM): (1) the ONE build stays unspent; nothing is built on a rule whose count is red; no bar is moved; the brows
+stay NOT MET by name. (3) A count in memory alone of the move along the seat's sight, rough and film; the words first.
+
+A SLIP OF MINE, said: at 3:48 AM I wrote that the seat "looks from his right side". By the record the seat's camera stands in
+the head's frame at 333.7, -46.3, 1115.1 mm (x to his left): 16.7 degrees to his LEFT of face on, 2.3 degrees below, 1,165 mm
+off. No number hung on that word.
+
+THE MOVE, in words (rule S; in memory alone):
+- The sight: for each point of the head draw the straight line from that point to the seat's camera.
+- The leaders: the points of the head draw in the brows' boxes (12 <= |x| <= 70, 12 <= y <= 34) that the seat sees at rest
+  (no farther than 0.75 mm behind our front in their px) and before which Brandon's file stands nearer to the seat by over
+  1.0 mm along the sight (the gap; read in the seat's picture at 13.3, where a px is finest). A leader moves toward the seat
+  along its sight by three quarters of its gap.
+- The neighbours of the leaders inside the boxes move along their own sight by the lesser of the mean of their leading
+  neighbours' moves and three quarters of their own gap (0 if his file does not stand before them).
+- No move is over the tier's bar on the greatest move (film 3.25 mm, rough 3.00 mm): a longer one is set to it.
+- A triangle with a moved corner that is turned over, or newly against its points' normals, in any of the seven states has its
+  corners' moves set to the least of the three; points that share a place take the least move among them.
+- Rule T: S, and then, while a cell from the front in a brow's box shows our surface before his by over 3 mm, the moved
+  triangles that make our front in such a cell have their corners' moves multiplied by three quarters, round by round (at
+  most 40), places and turned triangles held as in S.
+- Nothing else of a file would move: no point outside the boxes, no other draw, no shape, no normal, no paint, no index.
+
+THE BARS, as they stand, none moved (film: b4's of 3:05 AM; rough: b5's of 3:27 AM with the 13.3 line of 3:38 AM). Read in
+the count:
+1. Triangles turned over 0 at rest, at the five brow shapes at 1 and at the laugh's peak; of area 0 among those with a moved
+   corner 0; places split 0; against their points' normals not more than before in each state.
+2. Front cells where ours stands before his by over 3 mm: 0 and 0 (both tiers).
+3. Front cells where his stands before ours by over 3 mm: film not more than 357 and 70; rough not more than 790 and 448.
+4. Points moved outside the boxes 0; greatest move film not over 3.25 mm, rough not over 3.00 mm.
+6. From the seat: px where his stands nearer by over 3 mm fewer than standing in each brow (film at 26.3 and 13.3: 322, 187
+   and 1,261, 718; rough at 26.3: 986, 603); px where ours stands nearer by over 3 mm 0 and 0 at 26.3 and at 13.3.
+Not read by a count (they need a file): bar 4's bytes, bar 5 (the other parts), bar 6's px over 8, bar 7 (the rows).
+
+ONE BAR MORE, on a view this move is not led by; the view and the number named first:
+8. THE VIEW: the seat set over to his other side: the seat's camera and aim mirrored through the head's middle plane (x to
+   -x in the head's frame), so 16.7 degrees to his RIGHT of face on, the same 1,165 mm off, at 26.3 and at 13.3, 1600 x 900.
+   THE NUMBER: px in each brow where ours stands nearer to that camera than his file by over 3 mm: 0 and 0, at both angles,
+   on film and on rough.
+If every bar read here is met in the count, I mail it and the lead rules on the ONE build. If not, I say which bar binds and by
+how much, and stop there. No build. The tool is a new file, pushed before its count.
