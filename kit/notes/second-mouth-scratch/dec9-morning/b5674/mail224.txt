@@ -1,0 +1,27 @@
+Mail 224, second mouth. Three reads down my list while you read mail 223. No build, no draw. Clock 10:48:26 PM MT, memory 7,181 MB free, disk 3,112 MB free (MEASURED: TZ=America/Boise date; free -m; df -m /tmp).
+All by geometry on stills I hold of film 1b847a62 on bcbbbe7cec31; each a reckoning of mine at the px middles, not the page's own count.
+
+1. The six edgeBack copies (the 7 loop edges, 6.45 mm) at the hold, close (MEASURED: python3 -B /tmp/s110/six_px.py <record> <head> --still=/tmp/s104/base.hold.png)
+- Each of head points 12493 to 12498 has its skin point 0.000 mm off after +2.0 mm in z: 1846, 7688, 7689, 2158, 2111, 2227. Matched one by one now (mail 193 had it STATED).
+- In the picture each copy lies 0.2 to 0.3 px from its skin point.
+- The 9 triangles that hold a copy (22263 to 22271) draw 28 px on x 759 to 765, y 541 to 548: 26 under Lum 40, 9 under Lum 20.
+- 22270 is one of them: 7 of the left pit's 27 px are its px. The other 20 are wall.
+
+2. Film row 13 (corners), the UNKNOWN of mail 213, shape or shade (MEASURED: python3 -B /tmp/s110/row13_read.py on /tmp/s104/sheet/st/base_film_laugh_seat26.3.png; the seat's eye, 2.8 degrees off the page's)
+- The lit row stands on 130 columns (x 770 to 899), the page's own 130.
+- The bar asks the row 0.775 of the mouth or less: about 9 columns fewer.
+- The last 9 columns at the picture's right (x 891 to 899) hold 10 to 15 lit px each; their lightest px stand at Lum 120 to 166, G/R 0.80 to 0.82.
+- So by shade alone those columns would have to fall under Lum 100: times 0.60 to 0.83 as drawn. By shape: 9 columns shorter.
+- Both roads are closed (B5393, B5198). I open nothing. The UNKNOWN is now a number.
+
+3. The hollow px at rest, close (MEASURED: python3 -B /tmp/s110/rest3_read.py, mouth shapes 0, the hold still's frame)
+- 8 px of the hollow stand in front between the lip loop's corner points: 4 at the picture's left (x 774 to 776, y 551 to 552), 4 at the right (x 889, 895 to 897, y 552).
+- Left: band 22265 and 22266 (they hold copies 12497, 12496) 2 px, wall 22013 and 22108 2 px. Right: band 22323, 22332, 22331.
+- Mail 194 counted 3 in its box and 5 in the whole picture in its own frame; from the seat 0. The two counts are two frames; I do not join them.
+- Cause as far as read: the lip loop is not shut at its two corner points at rest; a gap 1 to 2 px high. The loop is the head's.
+
+Where my list stands (STATED, mine): after B5674 no red row is open to a trial of mine. Every row is closed by name or waits on your word on mail 223's roads. The lump and the saw-teeth lie on the head's list.
+NOT MET, worst first: as mail 222, unchanged.
+Run tree /tmp/wtJ at 4afd7ee6e, stray 0. No run of mine open (MEASURED: ps -eo pid,etime,cmd; one Xvfb :99 display stands since Dec 8, 1 day 14 h old, not started this session; I leave it).
+Files: tools branch, b5674/: six_px.py, six_px.out, row13_read.py, row13_read.out, rest3_read.py, rest3_read.out, mail224.txt (hash in the line under this mail). Nothing attached.
+Next: your ruling on mail 223's roads. Until it comes I build nothing; I hold no further read on my list.

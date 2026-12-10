@@ -1,0 +1,17 @@
+head points 12499 the six [12493, 12494, 12495, 12496, 12497, 12498] triangles that hold one: [22263, 22264, 22265, 22266, 22267, 22268, 22269, 22270, 22271]
+ triangle 22263 points [12418, 12498, 12200] parts [5, 5, 5] px drawn in front: 0 
+ triangle 22264 points [12498, 12497, 12200] parts [5, 5, 5] px drawn in front: 0 
+ triangle 22265 points [12497, 12201, 12200] parts [5, 5, 5] px drawn in front: 8 x 760 to 765, y 541 to 543, Lum 12.9 to 38.2, under 40: 8, under 20: 4
+ triangle 22266 points [12497, 12496, 12201] parts [5, 5, 5] px drawn in front: 2 x 763 to 764, y 543 to 543, Lum 20.8 to 23.6, under 40: 2, under 20: 0
+ triangle 22267 points [12496, 12495, 12201] parts [5, 5, 5] px drawn in front: 3 x 760 to 762, y 543 to 543, Lum 17.8 to 24.0, under 40: 3, under 20: 2
+ triangle 22268 points [12495, 12494, 12201] parts [5, 5, 5] px drawn in front: 4 x 759 to 762, y 544 to 544, Lum 18.1 to 56.6, under 40: 3, under 20: 2
+ triangle 22269 points [12494, 12493, 12201] parts [5, 5, 5] px drawn in front: 0 
+ triangle 22270 points [12493, 12202, 12201] parts [5, 5, 5] px drawn in front: 11 x 762 to 765, y 544 to 548, Lum 15.6 to 88.7, under 40: 10, under 20: 1
+ triangle 22271 points [12493, 12492, 12202] parts [5, 5, 5] px drawn in front: 0 
+box x 742 to 801, y 525 to 569; px of those triangles together 28; picture-left corner point 1705 at px 762.1, 545.9
+  copy 12493 at px 759.1, 544.9; its skin point 1846 (0.000 mm off after +2.0 mm in z) at px 758.9, 545.1
+  copy 12494 at px 760.0, 545.4; its skin point 7688 (0.000 mm off after +2.0 mm in z) at px 759.8, 545.6
+  copy 12495 at px 759.1, 544.1; its skin point 7689 (0.000 mm off after +2.0 mm in z) at px 758.9, 544.3
+  copy 12496 at px 759.7, 543.3; its skin point 2158 (0.000 mm off after +2.0 mm in z) at px 759.5, 543.5
+  copy 12497 at px 760.3, 542.5; its skin point 2111 (0.000 mm off after +2.0 mm in z) at px 760.1, 542.7
+  copy 12498 at px 760.3, 542.1; its skin point 2227 (0.000 mm off after +2.0 mm in z) at px 760.0, 542.3

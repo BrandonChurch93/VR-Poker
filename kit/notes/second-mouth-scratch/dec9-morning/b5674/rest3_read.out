@@ -1,0 +1,25 @@
+rest pose; picture-left corner point 1705 at px 775.4, 553.1; box x 755 to 918, y 538 to 568
+ triangle 22265 parts [5, 5, 5] points [12497, 12201, 12200] the last six (edgeBack copies): [12497] px [(775, 551)] rest mm [[-36.5, -91.2, 15.3], [-36.0, -91.2, 15.3], [-34.8, -90.0, 15.4]]
+ triangle 22266 parts [5, 5, 5] points [12497, 12496, 12201] the last six (edgeBack copies): [12497, 12496] px [(774, 552)] rest mm [[-36.5, -91.2, 15.3], [-35.9, -91.3, 15.6], [-36.0, -91.2, 15.3]]
+ triangle 22013 parts [5, 5, 5] points [12297, 12346, 12345] the last six (edgeBack copies): [] px [(775, 552)] rest mm [[-44.4, -90.8, -11.3], [-37.3, -96.3, -24.7], [-37.5, -90.8, -24.8]]
+ triangle 22108 parts [5, 5, 5] points [12345, 12346, 12394] the last six (edgeBack copies): [] px [(776, 552)] rest mm [[-37.5, -90.8, -24.8], [-37.3, -96.3, -24.7], [-27.3, -94.5, -25.0]]
+ triangle 22323 parts [5, 5, 5] points [12462, 12461, 12223] the last six (edgeBack copies): [] px [(889, 552)] rest mm [[31.6, -90.0, 19.5], [32.4, -91.1, 19.9], [34.8, -94.4, 9.5]]
+ triangle 22332 parts [5, 5, 5] points [12454, 12177, 12224] the last six (edgeBack copies): [] px [(895, 552)] rest mm [[37.4, -91.0, 16.6], [36.9, -91.0, 14.6], [34.3, -91.3, 13.5]]
+ triangle 22331 parts [5, 5, 5] points [12455, 12454, 12224] the last six (edgeBack copies): [] px [(896, 552), (897, 552)] rest mm [[36.8, -91.1, 16.7], [37.4, -91.0, 16.6], [34.3, -91.3, 13.5]]
+px of the piece in front in the box: 8
+    ssssssssssssssssssssssssssssssss
+    ssssssssssssssssssssssssssssssss
+    ssssssssssssssssssssssssssssssss
+    ssssssssssssssssssssssssssssssss
+    ssssssssssssssssssssssssssssssss
+    ssssssss5sssssssssssssssssssssss
+    sssssss555ssssssssssssssssssssss
+    ssssssssssssssssssssssssssssssss
+    ssssssssssssssssssssssssssssssss
+    ssssssssssssssssssssssssssssssss
+    ssssssssssssssssssssssssssssssss
+    ssssssssssssssssssssssssssssssss
+    ssssssssssssssssssssssssssssssss
+    ssssssssssssssssssssssssssssssss
+    ssssssssssssssssssssssssssssssss
+    ssssssssssssssssssssssssssssssss
