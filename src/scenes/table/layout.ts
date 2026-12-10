@@ -274,6 +274,11 @@ export const PLACES: Place[] = [
     ],
   },
   {
+    key: null, id: "keys.Sal", name: "Where the boss lays the keys he takes", colour: null, at: [-0.0359, -0.4657], on: "felt", seat: "Sal", madeBy: "table", inT: false,
+    read: "not in T. SCRATCH (the lead's B5876 (3), Dec 10, 2026; Sal's scene's second builder; no landing before the table's builder's word). Nothing is made at it: the place the search is asked for on keys_lost (keysend.ts). 467.1 mm from the middle, 266.8 mm from the middle of his money's place, on his +x side of it",
+    parts: [],
+  },
+  {
     key: 15, id: "cigar.Sal", name: "Boss's cigar (one, in his mouth)", colour: "white", at: [0.05, -0.659], on: "a man", seat: "Sal", madeBy: "sal", inT: true,
     read: "brown bar between the boss and the table, middle at pixel (818.5, 430.5) (settled S4: one cigar, in his mouth)",
     parts: [],
