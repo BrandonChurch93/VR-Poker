@@ -1,0 +1,19 @@
+stamp "PR92d begins: (a) the men's merge 47016648 with the join's own record, b894c25aef5803b3af1aa41af7b112dd9f046ddf: tsc, tests/world.hand.skin.seat, the men's unit set; the three on the old stack's top c8063a7a5fe19f862666ad942f0b52f6fddb541a (the same tree as b894c25a, db88bfc6); (b) nights tests/faces. tests/scene.sal. on b894c25aef5803b3af1aa41af7b112dd9f046ddf, the three on the mask mend bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 beside; (c) tests/world.sal.bodymask browser on b894c25aef5803b3af1aa41af7b112dd9f046ddf; (d) the mask mend bfa3d3fa81434d2aed95b7bc658c187efdcc04c9: tsc, tests/faces. unit, its two browser files (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+rm -f /tmp/three_bis.done; echo c8063a7a5fe19f862666ad942f0b52f6fddb541a > /tmp/T3.sha; ( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step b894c25aef5803b3af1aa41af7b112dd9f046ddf l_t73_mm_seat_n nights tests/world.hand.skin.seat.test.ts
+step b894c25aef5803b3af1aa41af7b112dd9f046ddf l_t73_mm_men_u unit tests/men. tests/scene.vince. tests/scene.donnie. tests/scene.men.
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+cp /tmp/three_bis.log /tmp/three_bis.in92d_s.log; stamp "three on c8063a7a5fe19f862666ad942f0b52f6fddb541a: $(grep -E 'Test Files|Tests |Duration' /tmp/three_bis.log | tr -s ' ' | tr '\n' ';' | cut -c1-600)"
+rm -f /tmp/three_bis.done; echo bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 > /tmp/T3.sha; ( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step b894c25aef5803b3af1aa41af7b112dd9f046ddf l_t73_mm_nights nights tests/faces. tests/scene.sal.
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+cp /tmp/three_bis.log /tmp/three_bis.in92d_a.log; stamp "three on bfa3d3fa81434d2aed95b7bc658c187efdcc04c9: $(grep -E 'Test Files|Tests |Duration' /tmp/three_bis.log | tr -s ' ' | tr '\n' ';' | cut -c1-600)"
+sleep 10
+step b894c25aef5803b3af1aa41af7b112dd9f046ddf l_t73_mm_b1 browser tests/world.sal.bodymask.test.ts
+stamp "PR92d (c) ends: the men's merge's reads on b894c25aef5803b3af1aa41af7b112dd9f046ddf are in"
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t74_mk_faces_u unit tests/faces.
+sleep 10
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t74_mk_b1 browser tests/faces.vince-pick-lip-crossing.browser.test.ts
+sleep 10
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t74_mk_b2 browser tests/faces.vince-pick-teeth-slit.browser.test.ts
+stamp "PR92d ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
