@@ -1,0 +1,25 @@
+TREE bc9d55e3 with what git status shows:  rough 291b37be0c23, film 77fef50f5625, men.sipway 0d88ddc814b1
+START 2:04:02 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.sipway.test.ts > a sip's way: no pad over a pile's footprint and no point of the hand under the top at any step (B1155 (2)) > Vince, rough: every step of every sip of his file
+MEASURED Vince rough (the files' own steps; no night, no look, no breath): 86 steps of 2 sips, 722 points of the right hand, 229 of them pads; steps with a pad inside a footprint 0 (the pad nearest a footprint 7.7 mm outside); steps with the hand under the top 0 (the lowest point 3.9 mm over it, under 0 is under; at the grab 4.3 mm over the felt)
+
+stdout | tests/men.sipway.test.ts > a sip's way: no pad over a pile's footprint and no point of the hand under the top at any step (B1155 (2)) > Vince, film: every step of every sip of his file
+MEASURED Vince film (the files' own steps; no night, no look, no breath): 86 steps of 2 sips, 1264 points of the right hand, 450 of them pads; steps with a pad inside a footprint 0 (the pad nearest a footprint 5.9 mm outside); steps with the hand under the top 0 (the lowest point 2.3 mm over it, under 0 is under; at the grab 4.3 mm over the felt)
+
+stdout | tests/men.sipway.test.ts > a sip's way: no pad over a pile's footprint and no point of the hand under the top at any step (B1155 (2)) > Donnie, rough: every step of every sip of his file
+MEASURED Donnie rough (the files' own steps; no night, no look, no breath): 108 steps of 3 sips, 591 points of the right hand, 242 of them pads; steps with a pad inside a footprint 0 (the pad nearest a footprint 44.4 mm outside); steps with the hand under the top 0 (the lowest point 5.0 mm over it, under 0 is under; at the grab 5.0 mm over the felt)
+
+stdout | tests/men.sipway.test.ts > a sip's way: no pad over a pile's footprint and no point of the hand under the top at any step (B1155 (2)) > Donnie, film: every step of every sip of his file
+MEASURED Donnie film (the files' own steps; no night, no look, no breath): 108 steps of 3 sips, 650 points of the right hand, 255 of them pads; steps with a pad inside a footprint 0 (the pad nearest a footprint 44.2 mm outside); steps with the hand under the top 0 (the lowest point 3.3 mm over it, under 0 is under; at the grab 3.3 mm over the felt)
+
+ ✓ |unit| tests/men.sipway.test.ts (4 tests) 458ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  21:04:03
+   Duration  1.79s (transform 905ms, setup 0ms, import 1.16s, tests 458ms, environment 0ms)
+
+EXIT 0 END 2:04:05 PM

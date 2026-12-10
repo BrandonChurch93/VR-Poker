@@ -1,0 +1,25 @@
+TREE bc9d55e3 with what git status shows:  rough 291b37be0c23, film 77fef50f5625, men.rest 8951fae9dc90
+START 2:05:31 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.rest.test.ts > the men's points at rest: where the others look and where a line sounds from (B205) > the repository's own pinned points are Sal's scene's file, number for number; with no file Sal's would be the stand-in's own at rest
+MEASURED Sal: pinned eye point [-0.0012,1.2689,-0.5884], pinned mouth [-0.0065,1.1303,-0.5329]; the stand-in at rest: eye point [-0.0015,1.3079,-0.7313] (148 mm from the pinned), mouth [-0.0015,1.2299,-0.7242] (216 mm); the look at Vince [-0.8591,1.341,-0.0018], at Donnie [0.8555,1.2965,-0.0018]
+
+stdout | tests/men.rest.test.ts > the men's points at rest: where the others look and where a line sounds from (B205) > in a night every look at a man goes to his point, and every line's `at` is the pinned or rest mouth of its speaker
+MEASURED a made-up night, seed 2, 20000 ticks: 19636 man-ticks of a look at a man (8408 at Sal), 0 not at his point; 114 lines, 0 not at the speaker's mouth; mouths {"Sal.mouth":[-0.0065,1.1303,-0.5329],"Vince.mouth":[-0.6556,1.2607,-0.0014],"Donnie.mouth":[0.6654,1.2062,-0.0014]}
+
+stdout | tests/men.rest.test.ts > the men's points at rest: where the others look and where a line sounds from (B205) > the numbers are the same with and without the built files on the machine
+MEASURED 4000 ticks, seed 2, with four made-up files at public/assets/men/ of the working folder and without: 38 looks at a man and 25 lines, the same text both times
+
+ ✓ |unit| tests/men.rest.test.ts (5 tests) 6328ms
+     ✓ the look point a man is given for Sal is that point, whoever looks  349ms
+     ✓ in a night every look at a man goes to his point, and every line's `at` is the pinned or rest mouth of its speaker  4807ms
+     ✓ the numbers are the same with and without the built files on the machine  1162ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  21:05:32
+   Duration  9.02s (transform 1.92s, setup 0ms, import 2.50s, tests 6.33s, environment 0ms)
+
+EXIT 0 END 2:05:41 PM

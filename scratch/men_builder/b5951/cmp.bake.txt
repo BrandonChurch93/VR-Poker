@@ -1,0 +1,79 @@
+men: 27 passed; the same print line for line (against 77035a24: not read on the tip)
+men.actlaugh: 2 passed; the same print line for line (against 77035a24: not read on the tip)
+men.asked: 2 passed; the same print line for line (against 77035a24: not read on the tip)
+men.beforeshead: 1 passed; the same print line for line (against 77035a24: not read on the tip)
+men.breathact: 6 passed; the same print line for line (against 77035a24: not read on the tip)
+men.breathcorners: 4 passed; the same print line for line (against 77035a24: not read on the tip)
+men.breathrow: 1 passed; the same print line for line (against 77035a24: not read on the tip)
+men.clips: 3 passed; the same print line for line (against 77035a24: not read on the tip)
+men.collarband: tip 5 passed | bake 5 passed; lines differing 1 (against 77035a24: not read on the tip)
+men.collargap: 2 passed; the same print line for line (against 77035a24: not read on the tip)
+men.cutclock: 1 failed | 8 passed; the same print line for line
+men.cuts: 5 passed; the same print line for line (against 77035a24: not read on the tip)
+men.emptyhold: 2 failed | 71 passed; the same print line for line
+men.facereads: tip 2 failed | 3 passed | 5 expected fail | bake 2 failed | 3 passed | 5 expected fail; lines differing 10
+men.farwrists: 4 passed; the same print line for line (against 77035a24: not read on the tip)
+men.fold: 4 passed; the same print line for line (against 77035a24: not read on the tip)
+men.followhand: 5 passed; the same print line for line
+men.headcost: 2 failed | 2 passed | 2 expected fail; the same print line for line
+men.headdrawn: tip 11 passed | 3 expected fail | bake 11 passed | 3 expected fail; lines differing 16 (against 77035a24: not read on the tip)
+men.headturn: 1 failed | 1 passed; the same print line for line
+men.idle: 2 passed; the same print line for line (against 77035a24: not read on the tip)
+men.joinread: 1 failed | 2 passed; the same print line for line
+men.keptin: 3 passed; the same print line for line (against 77035a24: not read on the tip)
+men.laughbeats: 3 passed; the same print line for line (against 77035a24: not read on the tip)
+men.laughbeats-draw: 1 passed; the same print line for line (against 77035a24: not read on the tip)
+men.laughbuild: 30 passed; the same print line for line (against 77035a24: not read on the tip)
+men.laughcount: 25 passed; the same print line for line (against 77035a24: not read on the tip)
+men.laughover: 9 passed; the same print line for line (against 77035a24: not read on the tip)
+men.laughsaid: 12 passed; the same print line for line (against 77035a24: not read on the tip)
+men.laughstop-headstep: 1 passed; the same print line for line (against 77035a24: not read on the tip)
+men.lean: 5 passed; the same print line for line (against 77035a24: not read on the tip)
+men.limit: 6 passed; the same print line for line (against 77035a24: not read on the tip)
+men.linewait: 2 passed; the same print line for line (against 77035a24: not read on the tip)
+men.lipsplace: 6 passed; the same print line for line (against 77035a24: not read on the tip)
+men.lookbound: 1 failed | 7 passed; the same print line for line
+men.lookhold: 4 passed; the same print line for line (against 77035a24: not read on the tip)
+men.lookstand: 3 passed; the same print line for line (against 77035a24: not read on the tip)
+men.mix: 4 passed; the same print line for line (against 77035a24: not read on the tip)
+men.moneyfar: 2 failed | 29 passed | 2 expected fail; the same print line for line
+men.moneyhand: tip 15 passed | bake 15 passed; lines differing 4 (against 77035a24: not read on the tip)
+men.neckseen: 2 passed; the same print line for line (against 77035a24: not read on the tip)
+men.outsidesip: 2 passed; the same print line for line (against 77035a24: not read on the tip)
+men.pacebefore: 2 failed | 19 passed; the same print line for line
+men.pacedmix: tip 11 passed | bake 11 passed; lines differing 2 (against 77035a24: not read on the tip)
+men.pacejoin: 3 passed; the same print line for line (against 77035a24: not read on the tip)
+men.pacestep: 4 failed | 10 passed | 7 expected fail; the same print line for line
+men.reach: 10 passed; the same print line for line (against 77035a24: not read on the tip)
+men.reach-aftertopup: 2 passed; the same print line for line (against 77035a24: not read on the tip)
+men.reachjoins: 2 passed; the same print line for line (against 77035a24: not read on the tip)
+men.reachlook: 2 passed; the same print line for line (against 77035a24: not read on the tip)
+men.rest: 5 passed; the same print line for line (against 77035a24: not read on the tip)
+men.restglass: 2 passed; the same print line for line (against 77035a24: not read on the tip)
+men.resthands: 4 passed; the same print line for line (against 77035a24: not read on the tip)
+men.rowact: 2 passed; the same print line for line (against 77035a24: not read on the tip)
+men.rowlook: 11 passed; the same print line for line (against 77035a24: not read on the tip)
+men.rowseconds: 6 passed; the same print line for line (against 77035a24: not read on the tip)
+men.rowswhole: 3 passed; the same print line for line (against 77035a24: not read on the tip)
+men.salglassbetween: 3 passed; the same print line for line (against 77035a24: not read on the tip)
+men.salholdstands: 3 passed; the same print line for line (against 77035a24: not read on the tip)
+men.seconds: 2 passed; the same print line for line (against 77035a24: not read on the tip)
+men.secondturn: 6 passed; the same print line for line (against 77035a24: not read on the tip)
+men.sip: tip 1 failed | 4 passed | bake 1 failed | 4 passed; lines differing 6
+men.sipaim: tip 8 passed | bake 8 passed; lines differing 8 (against 77035a24: not read on the tip)
+men.sipcut: 1 passed; the same print line for line (against 77035a24: not read on the tip)
+men.sipcuthome: 5 passed; the same print line for line (against 77035a24: not read on the tip)
+men.sipcuts: 1 failed | 41 passed; the same print line for line
+men.sipease: 10 passed; the same print line for line (against 77035a24: not read on the tip)
+men.sipfan: 4 passed; the same print line for line (against 77035a24: not read on the tip)
+men.siprelease: 1 failed | 9 passed; the same print line for line
+men.sipway: 4 passed; the same print line for line (against 77035a24: not read on the tip)
+men.squeeze: 3 passed; the same print line for line (against 77035a24: not read on the tip)
+men.startcost: tip 5 passed | bake 5 passed; lines differing 8 (against 77035a24: not read on the tip)
+men.tells: 3 passed; the same print line for line (against 77035a24: not read on the tip)
+men.walk: tip 5 passed | bake 5 passed; lines differing 4 (against 77035a24: not read on the tip)
+men.wayin: 2 passed; the same print line for line (against 77035a24: not read on the tip)
+men.wrists60: 6 passed; the same print line for line (against 77035a24: not read on the tip)
+men.wriststeps: 6 passed; the same print line for line (against 77035a24: not read on the tip)
+scene.men.holds: tip 15 passed | bake 15 passed; lines differing 16 (against 77035a24: not read on the tip)
+bake against tip: files 78, the same line for line 68; sum of bake: {'passed': 577, 'failed': 21, 'expected fail': 19}

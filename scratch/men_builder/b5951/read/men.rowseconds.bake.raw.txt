@@ -1,0 +1,21 @@
+TREE bc9d55e3 with what git status shows:  rough 291b37be0c23, film 77fef50f5625, men.rowseconds 0362ac9190c0
+START 2:07:07 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.rowseconds.test.ts > the seconds of a built row by place and count (M83) > in a night with the key true (a trial in memory): each of Sal's draws lasts its own row by place and count, and never less than the engine's seconds
+MEASURED, seed 2, key true, a made-up table: Sal's draws read by place and count 12, by the variant's length 3
+
+stdout | tests/men.rowseconds.test.ts > the seconds of a built row by place and count (M83) > in a night with key true and drawPieces (silent lengths): Sal's draw rows follow way (ii) piece sums and engine floor
+MEASURED, seed 2 (silent lengths), key true, drawPieces way (ii): 14 draw rows checked, 4 take-ups, 4 one-sweep ends
+
+ ✓ |unit| tests/men.rowseconds.test.ts (6 tests) 12942ms
+     ✓ in a night with the key true (a trial in memory): each of Sal's draws lasts its own row by place and count, and never less than the engine's seconds  7329ms
+     ✓ in a night with key true and drawPieces (silent lengths): Sal's draw rows follow way (ii) piece sums and engine floor  5598ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  21:07:08
+   Duration  15.51s (transform 1.83s, setup 0ms, import 2.34s, tests 12.94s, environment 0ms)
+
+EXIT 0 END 2:07:24 PM

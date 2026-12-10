@@ -1,0 +1,17 @@
+TREE bc9d55e3 with what git status shows:  rough 291b37be0c23, film 77fef50f5625, men.laughbeats-draw 969fb446207d
+START 2:03:36 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.laughbeats-draw.test.ts > a laugh begun by the row's beats moves no other draw of the night > the man's `.variant` stream stands as it was after every row of the list said to an idle man
+MEASURED in the puppet: 19 rows read (F1.01 Sal 1 run 0 draws; F1.03 Sal 6 runs 0 draws; F1.04 Sal 2 runs 0 draws; F1.05 Sal 1 run 0 draws; F1.31 Donnie 1 run 0 draws; F1.32 Donnie 4 runs 0 draws; F1.33 Donnie 5 runs 0 draws; F1.34 Donnie 2 runs 0 draws; F1.35 Donnie 4 runs 0 draws; B2.r01 Sal 1 run 0 draws; D2.r02 Sal 1 run 0 draws; D1.r03 Sal 1 run 0 draws; G5.r01 Sal 2 runs 0 draws; B6.r01 Donnie 1 run 0 draws; D1.r02 Donnie 1 run 0 draws; C10.r01 Donnie 1 run 0 draws; D2.10 Sal 1 run 0 draws; D2.38 Sal 1 run 1 draw; D2.78 Donnie 1 run 1 draw), 0 off the bar; 3 left out, another action began on the man: F1.02, D2.106, D1.r01; 0 passed over, this tree has no sound of theirs or they are out of the list: 
+
+ ✓ |unit| tests/men.laughbeats-draw.test.ts (1 test) 2494ms
+     ✓ the man's `.variant` stream stands as it was after every row of the list said to an idle man  2492ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  21:03:37
+   Duration  5.30s (transform 2.01s, setup 0ms, import 2.62s, tests 2.49s, environment 0ms)
+
+EXIT 0 END 2:03:43 PM

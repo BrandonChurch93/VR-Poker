@@ -93,3 +93,159 @@ the tree put back 12:58:18 PM: git status prints 0 lines
 back on scratch/men_builder-b5951-joined 4b8abc89 12:58:30 PM: git status prints 0 lines, disk 1840 MB
 ON 4b8abc89 tag bake2 12:58:37 PM, disk 1840 MB
 DISK before men.headdrawn: 1840 MB 12:58:37 PM
+bake2 men.headdrawn END 1:14:21 PM:  Tests 11 passed | 3 expected fail (14)
+ENDED tag bake2 1:14:21 PM, disk 1840 MB
+DISK before the cuts' tool: 1840 MB 1:14:21 PM
+bake: the cuts' tool EXIT 0 1:26:34 PM
+ON 4b8abc89 tag bake 1:26:34 PM, disk 1840 MB
+DISK before men.facereads: 1840 MB 1:26:34 PM
+bake men.facereads END 1:27:13 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 2 failed | 3 passed | 5 expected fail (10)
+DISK before men.moneyfar: 1840 MB 1:27:13 PM
+bake men.moneyfar END 1:28:30 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 2 failed | 29 passed | 2 expected fail (33)
+DISK before men.cutclock: 1840 MB 1:28:30 PM
+bake men.cutclock END 1:29:47 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 8 passed (9)
+DISK before men.siprelease: 1840 MB 1:29:47 PM
+bake men.siprelease END 1:33:00 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 9 passed (10)
+DISK before men.sip: 1840 MB 1:33:00 PM
+bake men.sip END 1:36:53 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 4 passed (5)
+DISK before men.emptyhold: 1840 MB 1:36:53 PM
+bake men.emptyhold END 1:40:52 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 2 failed | 71 passed (73)
+DISK before men.headturn: 1840 MB 1:40:52 PM
+bake men.headturn END 1:44:23 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 1 passed (2)
+DISK before men.sipcuts: 1840 MB 1:44:23 PM
+bake men.sipcuts END 1:48:24 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 41 passed (42)
+DISK before men.pacebefore: 1840 MB 1:48:24 PM
+bake men.pacebefore END 1:53:03 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 2 failed | 19 passed (21)
+DISK before men.joinread: 1840 MB 1:53:03 PM
+bake men.joinread END 2:00:38 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 2 passed (3)
+ENDED tag bake 2:00:38 PM, disk 1840 MB
+ON bc9d55e3 tag bake 2:00:38 PM, disk 1840 MB
+DISK before men: 1840 MB 2:00:38 PM
+bake men END 2:03:36 PM:  Tests 27 passed (27)
+DISK before men.laughbeats-draw: 1840 MB 2:03:36 PM
+bake men.laughbeats-draw END 2:03:43 PM:  Tests 1 passed (1)
+DISK before men.laughstop-headstep: 1840 MB 2:03:43 PM
+bake men.laughstop-headstep END 2:03:49 PM:  Tests 1 passed (1)
+DISK before men.reach-aftertopup: 1840 MB 2:03:49 PM
+bake men.reach-aftertopup END 2:03:55 PM:  Tests 2 passed (2)
+DISK before men.resthands: 1840 MB 2:03:55 PM
+bake men.resthands END 2:03:58 PM:  Tests 4 passed (4)
+DISK before men.wriststeps: 1840 MB 2:03:58 PM
+bake men.wriststeps END 2:04:02 PM:  Tests 6 passed (6)
+DISK before men.sipway: 1840 MB 2:04:02 PM
+bake men.sipway END 2:04:05 PM:  Tests 4 passed (4)
+DISK before men.sipfan: 1840 MB 2:04:05 PM
+bake men.sipfan END 2:04:08 PM:  Tests 4 passed (4)
+DISK before men.farwrists: 1840 MB 2:04:08 PM
+bake men.farwrists END 2:04:09 PM:  Tests 4 passed (4)
+DISK before men.keptin: 1840 MB 2:04:09 PM
+bake men.keptin END 2:04:10 PM:  Tests 3 passed (3)
+DISK before men.mix: 1840 MB 2:04:10 PM
+bake men.mix END 2:04:12 PM:  Tests 4 passed (4)
+DISK before men.sipease: 1840 MB 2:04:12 PM
+bake men.sipease END 2:04:13 PM:  Tests 10 passed (10)
+DISK before men.squeeze: 1840 MB 2:04:13 PM
+bake men.squeeze END 2:04:15 PM:  Tests 3 passed (3)
+DISK before men.collarband: 1840 MB 2:04:15 PM
+bake men.collarband END 2:04:19 PM:  Tests 5 passed (5)
+DISK before men.collargap: 1840 MB 2:04:19 PM
+bake men.collargap END 2:04:21 PM:  Tests 2 passed (2)
+DISK before men.fold: 1840 MB 2:04:21 PM
+bake men.fold END 2:04:25 PM:  Tests 4 passed (4)
+DISK before men.limit: 1840 MB 2:04:25 PM
+bake men.limit END 2:04:27 PM:  Tests 6 passed (6)
+DISK before men.lookhold: 1840 MB 2:04:27 PM
+bake men.lookhold END 2:04:30 PM:  Tests 4 passed (4)
+DISK before men.restglass: 1840 MB 2:04:30 PM
+bake men.restglass END 2:04:33 PM:  Tests 2 passed (2)
+DISK before men.asked: 1840 MB 2:04:33 PM
+bake men.asked END 2:04:36 PM:  Tests 2 passed (2)
+DISK before men.beforeshead: 1840 MB 2:04:36 PM
+bake men.beforeshead END 2:04:42 PM:  Tests 1 passed (1)
+DISK before men.laughbeats: 1840 MB 2:04:42 PM
+bake men.laughbeats END 2:04:48 PM:  Tests 3 passed (3)
+DISK before men.rowact: 1840 MB 2:04:48 PM
+bake men.rowact END 2:04:53 PM:  Tests 2 passed (2)
+DISK before men.tells: 1840 MB 2:04:53 PM
+bake men.tells END 2:04:59 PM:  Tests 3 passed (3)
+DISK before men.breathrow: 1840 MB 2:04:59 PM
+bake men.breathrow END 2:05:06 PM:  Tests 1 passed (1)
+DISK before men.breathcorners: 1840 MB 2:05:06 PM
+bake men.breathcorners END 2:05:15 PM:  Tests 4 passed (4)
+DISK before men.neckseen: 1840 MB 2:05:15 PM
+bake men.neckseen END 2:05:22 PM:  Tests 2 passed (2)
+DISK before men.seconds: 1840 MB 2:05:22 PM
+bake men.seconds END 2:05:31 PM:  Tests 2 passed (2)
+DISK before men.rest: 1840 MB 2:05:31 PM
+bake men.rest END 2:05:41 PM:  Tests 5 passed (5)
+DISK before men.rowlook: 1840 MB 2:05:41 PM
+bake men.rowlook END 2:05:51 PM:  Tests 11 passed (11)
+DISK before men.sipcut: 1840 MB 2:05:51 PM
+bake men.sipcut END 2:06:02 PM:  Tests 1 passed (1)
+DISK before men.laughover: 1840 MB 2:06:02 PM
+bake men.laughover END 2:06:14 PM:  Tests 9 passed (9)
+DISK before men.wayin: 1840 MB 2:06:15 PM
+bake men.wayin END 2:06:26 PM:  Tests 2 passed (2)
+DISK before men.pacedmix: 1840 MB 2:06:26 PM
+bake men.pacedmix END 2:06:38 PM:  Tests 11 passed (11)
+DISK before men.sipcuthome: 1840 MB 2:06:38 PM
+bake men.sipcuthome END 2:06:51 PM:  Tests 5 passed (5)
+DISK before men.reachlook: 1840 MB 2:06:51 PM
+bake men.reachlook END 2:07:07 PM:  Tests 2 passed (2)
+DISK before men.rowseconds: 1840 MB 2:07:07 PM
+bake men.rowseconds END 2:07:24 PM:  Tests 6 passed (6)
+DISK before men.clips: 1840 MB 2:07:24 PM
+bake men.clips END 2:07:42 PM:  Tests 3 passed (3)
+DISK before men.idle: 1840 MB 2:07:42 PM
+bake men.idle END 2:08:05 PM:  Tests 2 passed (2)
+DISK before men.reachjoins: 1840 MB 2:08:05 PM
+bake men.reachjoins END 2:08:33 PM:  Tests 2 passed (2)
+DISK before men.startcost: 1840 MB 2:08:33 PM
+bake men.startcost END 2:09:10 PM:  Tests 5 passed (5)
+DISK before men.walk: 1840 MB 2:09:10 PM
+bake men.walk END 2:10:03 PM:  Tests 5 passed (5)
+DISK before men.laughsaid: 1840 MB 2:10:03 PM
+bake men.laughsaid END 2:11:13 PM:  Tests 12 passed (12)
+DISK before men.pacejoin: 1840 MB 2:11:13 PM
+bake men.pacejoin END 2:12:19 PM:  Tests 3 passed (3)
+DISK before men.breathact: 1840 MB 2:12:19 PM
+bake men.breathact END 2:13:38 PM:  Tests 6 passed (6)
+DISK before men.actlaugh: 1840 MB 2:13:38 PM
+bake men.actlaugh END 2:14:56 PM:  Tests 2 passed (2)
+DISK before men.secondturn: 1840 MB 2:14:56 PM
+bake men.secondturn END 2:16:18 PM:  Tests 6 passed (6)
+DISK before men.linewait: 1840 MB 2:16:18 PM
+bake men.linewait END 2:17:46 PM:  Tests 2 passed (2)
+DISK before men.laughcount: 1840 MB 2:17:46 PM
+bake men.laughcount END 2:19:21 PM:  Tests 25 passed (25)
+DISK before men.lookstand: 1840 MB 2:19:21 PM
+bake men.lookstand END 2:20:57 PM:  Tests 3 passed (3)
+DISK before men.outsidesip: 1840 MB 2:20:57 PM
+bake men.outsidesip END 2:23:01 PM:  Tests 2 passed (2)
+DISK before men.laughbuild: 1840 MB 2:23:01 PM
+bake men.laughbuild END 2:25:28 PM:  Tests 30 passed (30)
+DISK before men.rowswhole: 1840 MB 2:25:28 PM
+bake men.rowswhole END 2:28:12 PM:  Tests 3 passed (3)
+DISK before men.cuts: 1840 MB 2:28:12 PM
+bake men.cuts END 2:31:14 PM:  Tests 5 passed (5)
+DISK before men.salholdstands: 1840 MB 2:31:15 PM
+bake men.salholdstands END 2:36:46 PM:  Tests 3 passed (3)
+DISK before men.reach: 1840 MB 2:36:46 PM
+bake men.reach END 2:42:15 PM:  Tests 10 passed (10)
+DISK before men.salglassbetween: 1839 MB 2:42:15 PM
+bake men.salglassbetween END 2:49:00 PM:  Tests 3 passed (3)
+DISK before men.wrists60: 1839 MB 2:49:00 PM
+bake men.wrists60 END 2:55:50 PM:  Tests 6 passed (6)
+DISK before men.moneyhand: 1839 MB 2:55:50 PM
+bake men.moneyhand END 3:03:49 PM:  Tests 15 passed (15)
+ENDED tag bake 3:03:49 PM, disk 1839 MB

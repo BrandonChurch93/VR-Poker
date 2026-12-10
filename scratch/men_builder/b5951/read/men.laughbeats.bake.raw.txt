@@ -1,0 +1,23 @@
+TREE bc9d55e3 with what git status shows:  rough 291b37be0c23, film 77fef50f5625, men.laughbeats 4d69f041b237
+START 2:04:42 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.laughbeats.test.ts > the body's laugh by the row's beats > the table of beats is what this tree's face files give
+MEASURED laughbeats.json (the join's unread top a7d83cd5 (agent/whole-game-upper-unread-2), Dec 8, 2026): 22 rows the same as this tree's face files, 0 passed over
+
+stdout | tests/men.laughbeats.test.ts > the body's laugh by the row's beats > by the rule alone every row with a sound meets its bar, on every place of the step and every length of a run
+MEASURED the rule alone: 22 rows with a sound, 704 cases (8 lengths of a run x 4 places of the step), 0 off their bar; from the first to the last tick of the laugh 25 to 507 ticks
+
+stdout | tests/men.laughbeats.test.ts > the body's laugh by the row's beats > in the puppet every row this tree has the sound of meets its bar, said to an idle man
+MEASURED in the puppet: 22 rows said (F1.01 Sal 9-48; F1.02 Sal 19-74; F1.03 Sal 13-520; F1.04 Sal 12-183; F1.05 Sal 11-46; F1.31 Donnie 12-107; F1.32 Donnie 12-343; F1.33 Donnie 19-458; F1.34 Donnie 3-126; F1.35 Donnie 12-327; D2.106 Sal 3-34; B2.r01 Sal 19-66; D1.r01 Sal 13-48; D2.r02 Sal 13-72; D1.r03 Sal 9-72; G5.r01 Sal 12-167; B6.r01 Donnie 11-58; D1.r02 Donnie 2-45; C10.r01 Donnie 13-104; D2.10 Sal 15-110; D2.38 Sal 3-66; D2.78 Donnie 4-43), 0 off their bar; 0 passed over, this tree has no sound of theirs: 
+
+ ✓ |unit| tests/men.laughbeats.test.ts (3 tests) 2330ms
+     ✓ in the puppet every row this tree has the sound of meets its bar, said to an idle man  2313ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  21:04:43
+   Duration  4.93s (transform 1.88s, setup 0ms, import 2.42s, tests 2.33s, environment 0ms)
+
+EXIT 0 END 2:04:48 PM

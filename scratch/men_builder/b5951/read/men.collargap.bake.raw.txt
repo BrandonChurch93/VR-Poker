@@ -1,0 +1,19 @@
+TREE bc9d55e3 with what git status shows:  rough 291b37be0c23, film 77fef50f5625, men.collargap 7fc5dda657f1
+START 2:04:19 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.collargap.test.ts > Donnie's rib band ends where his jacket's front edge ends, as P3's does (B1797 (3)) > rough: from his side the band's front end stands within 0.02 of the head's height of P3's 0.018 behind the jacket's front edge's top, and within 0.03 of P3's 0.532 in front of the jacket's back outline
+collargap rough: band 100 points, front end x 775.0 y 1122.0 z -78.8 mm; jacket's front edge's top near x 773.3 y 1092.9, far x 773.0 y 1092.9, mean x 773.2; bone neck x 839.8 y 1090.0; gap 1.8 mm = 0.005 of the head's height (P3 0.018); the jacket's back outline 13.0 mm under its rim (y 1152.0) x 955.1: the band's front end 0.528 in front of it (P3 0.532), the jacket's front edge 0.533 (P3 0.550)
+
+stdout | tests/men.collargap.test.ts > Donnie's rib band ends where his jacket's front edge ends, as P3's does (B1797 (3)) > film: from his side the band's front end stands within 0.02 of the head's height of P3's 0.018 behind the jacket's front edge's top, and within 0.03 of P3's 0.532 in front of the jacket's back outline
+collargap film: band 1566 points, front end x 774.7 y 1106.0 z -82.3 mm; jacket's front edge's top near x 773.4 y 1092.9, far x 773.1 y 1092.9, mean x 773.2; bone neck x 839.8 y 1090.0; gap 1.5 mm = 0.004 of the head's height (P3 0.018); the jacket's back outline 13.0 mm under its rim (y 1152.0) x 955.1: the band's front end 0.529 in front of it (P3 0.532), the jacket's front edge 0.533 (P3 0.550)
+
+ ✓ |unit| tests/men.collargap.test.ts (2 tests) 268ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  21:04:20
+   Duration  1.67s (transform 921ms, setup 0ms, import 1.17s, tests 268ms, environment 0ms)
+
+EXIT 0 END 2:04:21 PM

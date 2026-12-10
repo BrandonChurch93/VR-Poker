@@ -1,0 +1,8 @@
+B5951 (3): the cuts made file made again against the baked bodies (scratch)
+
+src/scenes/men/sipcuts.rows.json by npx tsx src/scenes/men/sipyaw.tool.ts --cuts --write, exit 0.
+787 leaves before and after; the two differing are the sha256 of Vince rough and film bodies.
+Cuts by game and react with a point inside: 0 of 5376 Vince, 0 of 6720 Donnie, both tiers, as before.
+Scratch only: named to no one, on no line. No pin rewritten, no mark changed, no bar moved.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

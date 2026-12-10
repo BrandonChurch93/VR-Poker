@@ -1,0 +1,19 @@
+TREE bc9d55e3 with what git status shows:  rough 291b37be0c23, film 77fef50f5625, men.tells e26e3b6238e6
+START 2:04:53 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.tells.test.ts > the men: the tick each tell was put on and taken off > tellSince and tellUntil track every put-on and take-off across whole nights (silent lengths)
+seed 2 (silent lengths): 67300 ticks; the game said "a tell shows" 11 times and "a tell stops" 11 times; on the slices 11 words put on, 11 taken off
+seed 1987 (silent lengths): 114162 ticks; the game said "a tell shows" 20 times and "a tell stops" 20 times; on the slices 20 words put on, 20 taken off
+seed 3 (silent lengths): 96654 ticks; the game said "a tell shows" 14 times and "a tell stops" 14 times; on the slices 14 words put on, 14 taken off
+
+ ✓ |unit| tests/men.tells.test.ts (3 tests) 3342ms
+     ✓ tellSince and tellUntil track every put-on and take-off across whole nights (silent lengths)  3148ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  21:04:54
+   Duration  4.73s (transform 954ms, setup 0ms, import 1.21s, tests 3.34s, environment 0ms)
+
+EXIT 0 END 2:04:59 PM
