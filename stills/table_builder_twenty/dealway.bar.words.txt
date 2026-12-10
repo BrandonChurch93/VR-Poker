@@ -1,0 +1,22 @@
+THE CARD'S WAY THROUGH A STANDING THING: THE BAR AS WORDS, BEFORE ITS ROW
+table_builder_twenty, Dec 9, 2026, 11:40 PM MT. No build. Not ruled by the lead; his to strike or change.
+
+What was read (stills carddip.line.0f22bc1a.print.txt, commit de20dd52): on the line 0f22bc1a, night.first,
+seeds 3, 5 and 8, a card dealt to the player's first place goes through the player's own roll at the felt's
+height (seed 3, card.50, tick 4,315: its corner 15.1 mm inside the roll's round), 8 / 5 / 5 deals of a night,
+and 7 / 5 / 4 gathers; the deal's and the gather's ways go through Sal's money, and the gather's through the
+pot's.
+
+D1  night.first, seed 3, the world alone, ticks 1 to 5,300 (the night's first deal and its first gather).
+    On no tick is a point of a card that is in no hand and on a way of the table's inside the outline, seen
+    from above, of a thing that stands on the table in no hand, is no card and is on no way itself, while the
+    point is over that thing's underside and more than 0.5 mm under its top.
+    Nine points of the card are read: its middle, its four corners and its four edge middles, turned by the
+    card's own turn of that tick.
+    Read against every such thing, of every kind and every owner, not the money alone.
+
+What the row does not read: a card's edge between the nine points; a card in a man's fan; a man's card let go
+and falling on no way (the item "Vince's laid cards touching his own pile on the way down"); any other seed;
+any tick after 5,300; what is seen from the seat.
+
+IF THE BAR IS NOT MET: numbers only, in the mail, and the bar stays as written here.
