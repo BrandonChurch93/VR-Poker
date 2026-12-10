@@ -1,0 +1,33 @@
+SCRATCH td2 (B5889, lead, clock read 7:47 AM MT, Dec 10): Donnie's two teeth draws as ONE on a scratch branch of the second mouth's own over the joined tip
+bfa3d3fa81434d2aed95b7bc658c187efdcc04c9. Words and bars written at 7:51:45 AM MT (clock read), before any file of the branch is made, before any row is run on it and before any still is drawn.
+Named to no one, laid nowhere. The NOT MET list stands unchanged.
+
+WHAT IS ON THE BRANCH (scratch/mouth_builder_second-td2, parent bfa3d3fa), two commits, the row first:
+  commit 1: the tool's knob per man (pipeline/mouth/teeth_nodes.py --one NAME; the fit's key teethOne for Donnie alone; pipeline/mouth/build.sh hands it on; off for a man whose fit does not name it,
+            and then the tool writes what it writes on bfa3d3fa) and the two head files public/assets/men/donnie-head.{rough,film}.glb as the tool writes them with the knob: one draw named teeth,
+            the upper row's points then the lower's, the mark _PART kept on every point (1 upper, 2 lower). On this commit my 5 files are run, each alone, and are seen as they stand.
+  commit 2: the 12 lines of code in my 5 files (tests/scene.donnie.mouth-inside, -reach, -rim, -rows, -tongue-width) that find the teeth by a draw's name are changed so that they find them in the
+            one draw. BY WHAT: by the mark _PART on the points of the draw named teeth (1 = upper row, 2 = lower row), the same mark those files read on the draw named head for a man whose teeth lie
+            in his head's draw. A file that holds the draws teeth_upper and teeth_lower is still read as before; no bar and no number of a bar in those files moves.
+  NOT TOUCHED: tests/faces.donnie-chin.test.ts, tests/faces.donnie-laugh-mouth.test.ts, tests/look.winding.test.ts (not mine; their lines go to their owners and the lead in one low mail);
+            every other test file; pipeline/mouth/built/bytes.json and tests/pipeline.mouth.bytes.test.ts (that row builds without the knob; what it reads on the branch is printed, not changed).
+
+BARS (the lead's, B5889 (3)); a bar that reads red is named red with its place; none is moved:
+  (a) px that differ at all between the one-draw pair (the branch's own two files) and the pair as it stands (bfa3d3fa's two files), drawn on the branch's tree, 1600 x 900, captions off: 0, in each of
+      24 frames. The 12 of td1: rest, the laugh's peak (jawOpen 0.6, mouthSmile 1, cheekSquint 0.75, mouthLowerDown 1, mouthUpperUp 0.25, the brows), the widest speech shape (viseme_aa 1, jawOpen 0.749);
+      each close (26.3 degrees) and from the seat (70 degrees), rough and film.
+      THE 12 MORE, named here before they are drawn; each close (26.3 degrees) and from the seat (70 degrees), rough and film:
+        hold    the laugh's hold: mouthSmileLeft/Right 0.75, cheekSquintLeft/Right 0.5, mouthLowerDownLeft/Right 0.4, mouthUpperUpLeft/Right 0.22, jawOpen 0.6, browOuterUpLeft 0.34,
+                browOuterUpRight 0.38, browInnerUp 0.36
+        jaw1    the jaw alone, wide: jawOpen 1
+        spoken  a spoken line's shape: viseme_aa 1, mouthFrownLeft/Right 0.302, browInnerUp 0.835, browOuterUpLeft/Right 0.259, eyeBlinkLeft/Right 0.044, eyeWideLeft/Right 0.251
+      Same place, aim and look as td1 (place 0,1.25,0.898; aim 0.827,1.26,0). One still at a time, each under 300 s, each run under a wall cap of 1,200 s; on a stall one print, then stop.
+  (b) draws of his head file in a pass, by the renderer's own calls (onBeforeRender on the meshes under donnie_head_mount): rough 4, film 5, in every still of the one-draw pair.
+  (c) my own test files, each alone (npx vitest run <file>, the unit project; no browser file): passed, failed and skipped as counts on bfa3d3fa and on the branch's tip; the bar: the same counts.
+      The files: the 5 named above, and tests/scene.donnie.mouth-neck, scene.donnie.mouth-tone, world.donnie.mouthbox, mouth.bake, pipeline.mouth.bytes.
+      Row first: the 5 are run on commit 1 before commit 2 is made, and what they read there is printed with commit 1's hash.
+  (d) npx tsc --noEmit on the branch's tip: exit 0.
+  (e) the two head files inside the limits their tests hold: each limit found by file and named with the test that holds it, the file's count beside it.
+  NO BAR: the frame time by the page's own measure (the page's frame-time readout, ?stats=1, and the stamps of its drawn frames), before (bfa3d3fa) and after (the branch's tip), the same address,
+      tier, size and seed, over the same 300 drawn frames after the first 30; mean, median, worst. Printed with the machine's drawer; it is software here and says nothing of a headset.
+Memory and disk are printed before and after each run; nothing runs under 1,500 MB of memory or 3,000 MB of disk.
