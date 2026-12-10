@@ -1,0 +1,38 @@
+seat100.py (WORDS_c1.md): film, the laugh's peak, seat 1 at 70 degrees; rule (P3s); stored colours in 255ths; no bar
+the stick: the film close still's run 515 px (mean [171, 126, 94]), laid on the seat's px and grown by 1 px: 137 px of the box x 585..680, y 340..400
+1. today VT96f fa3640d3, the still lmB_f70: all-lining px 119, not judged 0; pale px 14 at x 606..655, y 362..372: STICK 7, PAINT 6, LIGHT 1
+      (653, 362): 2.20 times (luminance 50.5 against 23.0); lit [94, 40, 27]; flat [38, 17, 15], 2.13 times its surround's: PAINT
+      (654, 362): 2.21 times (luminance 51.3 against 23.2); lit [94, 41, 28]; flat [38, 18, 16], 2.18 times its surround's: PAINT
+      (655, 362): 1.51 times (luminance 52.0 against 34.6); lit [94, 42, 28]; flat [38, 18, 16], 2.14 times its surround's: PAINT
+      (606, 363): 2.46 times (luminance 50.5 against 20.6); lit [94, 40, 27]; flat [38, 17, 15], 2.38 times its surround's: PAINT
+      (655, 363): 1.93 times (luminance 52.8 against 27.4); lit [94, 43, 29]; flat [37, 17, 15], 2.03 times its surround's: PAINT
+      (607, 364): 2.20 times (luminance 45.3 against 20.6); lit [87, 35, 24]; flat [35, 15, 14], 2.18 times its surround's: PAINT
+      (655, 364): 1.55 times (luminance 38.3 against 24.7); lit [83, 27, 18]; flat [32, 9, 8], 1.34 times its surround's: LIGHT
+      (644, 371): 1.52 times (luminance 50.5 against 33.1); lit [91, 41, 25]; flat [28, 7, 6], 0.94 times its surround's: STICK
+      (645, 371): 4.88 times (luminance 161.6 against 33.1); lit [203, 154, 115]; flat [28, 7, 6], 0.94 times its surround's: STICK
+      (646, 371): 4.75 times (luminance 157.3 against 33.1); lit [201, 149, 111]; flat [28, 7, 6], 0.95 times its surround's: STICK
+      (647, 371): 3.90 times (luminance 123.8 against 31.7); lit [172, 114, 79]; flat [28, 7, 6], 0.98 times its surround's: STICK
+      (645, 372): 1.59 times (luminance 52.6 against 33.1); lit [87, 45, 27]; flat [30, 8, 7], 1.00 times its surround's: STICK
+      (646, 372): 3.61 times (luminance 119.6 against 33.1); lit [160, 112, 76]; flat [30, 8, 7], 1.00 times its surround's: STICK
+      (647, 372): 4.91 times (luminance 162.6 against 33.1); lit [204, 155, 116]; flat [30, 8, 7], 1.04 times its surround's: STICK
+2. the trial VT99f 8d1974f4, its still v99B_f70: all-lining px 119, not judged 0; pale px 9 at x 606..647, y 363..372: STICK 7, PAINT 2, LIGHT 0
+      (606, 363): 2.46 times (luminance 50.5 against 20.6); lit [94, 40, 27]; flat [38, 17, 15], 2.38 times its surround's: PAINT
+      (607, 364): 2.20 times (luminance 45.3 against 20.6); lit [87, 35, 24]; flat [35, 15, 14], 2.18 times its surround's: PAINT
+      (644, 371): 1.52 times (luminance 50.5 against 33.1); lit [91, 41, 25]; flat [28, 7, 6], 0.94 times its surround's: STICK
+      (645, 371): 4.88 times (luminance 161.6 against 33.1); lit [203, 154, 115]; flat [28, 7, 6], 0.94 times its surround's: STICK
+      (646, 371): 4.75 times (luminance 157.3 against 33.1); lit [201, 149, 111]; flat [28, 7, 6], 0.95 times its surround's: STICK
+      (647, 371): 3.90 times (luminance 123.8 against 31.7); lit [172, 114, 79]; flat [28, 7, 6], 0.98 times its surround's: STICK
+      (645, 372): 1.59 times (luminance 52.6 against 33.1); lit [87, 45, 27]; flat [30, 8, 7], 1.00 times its surround's: STICK
+      (646, 372): 3.61 times (luminance 119.6 against 33.1); lit [160, 112, 76]; flat [30, 8, 7], 1.00 times its surround's: STICK
+      (647, 372): 4.91 times (luminance 162.6 against 33.1); lit [204, 155, 116]; flat [30, 8, 7], 1.04 times its surround's: STICK
+3. THE FORECAST for VT100f 0dc70cf6 (no draw): the two files' lays alike cell for cell: yes; rows whose stored colour differs 8; px forecast to move by over 2 of 255: 26 at x 604..658, y 359..364, the greatest move 25
+   the forecast still by the rule: all-lining px 119, not judged 0; pale px 7 at x 644..647, y 371..372: STICK 7, PAINT 0, LIGHT 0
+      (644, 371): 1.52 times (luminance 50.5 against 33.1); lit [91, 41, 25]; flat [28, 7, 6], 0.94 times its surround's: STICK
+      (645, 371): 4.88 times (luminance 161.6 against 33.1); lit [203, 154, 115]; flat [28, 7, 6], 0.94 times its surround's: STICK
+      (646, 371): 4.75 times (luminance 157.3 against 33.1); lit [201, 149, 111]; flat [28, 7, 6], 0.95 times its surround's: STICK
+      (647, 371): 3.90 times (luminance 123.8 against 31.7); lit [172, 114, 79]; flat [28, 7, 6], 0.98 times its surround's: STICK
+      (645, 372): 1.59 times (luminance 52.6 against 33.1); lit [87, 45, 27]; flat [30, 8, 7], 1.00 times its surround's: STICK
+      (646, 372): 3.61 times (luminance 119.6 against 33.1); lit [160, 112, 76]; flat [30, 8, 7], 1.00 times its surround's: STICK
+      (647, 372): 4.91 times (luminance 162.6 against 33.1); lit [204, 155, 116]; flat [30, 8, 7], 1.04 times its surround's: STICK
+   of VT99f's 9 pale px, pale in the forecast 7; pale in the forecast and not on VT99f 0; px forecast darker than the all-lining px's 5th centile of VT99f's still (19.1) by over 2 levels among the px that move: 0
+   VT100f at the seat on a still: UNKNOWN (not drawn); the lines above are a forecast by files, the page's grade left out
