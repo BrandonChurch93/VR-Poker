@@ -1,0 +1,24 @@
+rr2: bars, written before any build or draw. Words only. Clock read 9:02:09 PM MT, Dec 9, 2026. The lead's word: B5616 (1), 9:02 PM MT.
+
+Rows red first, tree bcbbbe7cec31e2bd19432646fd0917d77837c39b, read at 8:26 PM MT (/tmp/s106/page_base.rough.log; rough 695d329a):
+- rough page row 4, tests/world.donnie.mouthpage: the lower edge runs level for 38 px (x 180 to 217, y 109) against 14 px or less.
+- rough page row 9: 3 low points (x 157 to 161 at y 105; x 180 to 217 at y 109; x 234 to 237 at y 105) against 6 to 8.
+
+Cause (read of piece.rough.npz): each rough upper incisor's biting edge is 3 points on one y (centrals 0.08 and 0.15 mm, laterals 0.78 and 0.85 mm);
+the laterals stand as stairs with no notch.
+
+The one thing changed: the front middle point of the 4 upper incisors' biting edges (points 88, 11, 103, 26) lower by 0.5 mm in y; corners left.
+A scratch copy of the rough piece handed to the tool's own --piece; the tool unchanged; film not touched. Rough alone.
+
+Bars:
+ 1. rough row 4: level run 14 px or less (bar not moved).
+ 2. no rough page row that passes on bcbbbe7cec31 (rows 3, 6, 12, 13, 15) turns red.
+ 3. rows 5, 8, 11 no farther from their bars than base: end bands' height 0.82 | 0.918; outer 8 in 100 0.737 | 0.881; taper 0.821 | 0.771.
+ 4. row 10: points of 4 columns or fewer not over 1; steps of 3 px or more 0.
+ 5. tests/scene.donnie.mouth-inside: 1 failed | 15 passed stays; row A's 16 columns not more.
+ 6. film bytes stay 1b847a62.
+ 7. two readers after, on a sheet with a changed-sides pair and a row with one cell twice. Nothing named before.
+If any of 1 to 6 is missed: not carried, nothing named, no second trial before a mail (B5616 (2)).
+
+Forecast, said before the draw: level run 12 px (9 to 14); low points 6 (5 to 7), so row 9 may pass; row 3's light UNKNOWN (base stands 0.008
+under its bar at the picture's right); whether a lateral's point meets the lower row at rest: UNKNOWN until built.
