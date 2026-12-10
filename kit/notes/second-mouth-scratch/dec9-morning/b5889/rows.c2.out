@@ -1,0 +1,20 @@
+start c2 tree 49efb6798e166fdbc1a1cc42e0ed40aafac403b2 stray 0 memory 7140 disk 3187 7:56:57 AM
+  scene.donnie.mouth-inside: passed 9, failed 1, skipped 0, of 10; file errors 0; exit 1; 2 s
+      RED what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) film: :: AssertionError: his lower row stands 12 px rows tall against his upper row's 19 (0.63): expected 0.631578947368421 to be less than or equal to 0.58
+  scene.donnie.mouth-reach: passed 8, failed 0, skipped 0, of 8; file errors 0; exit 0; 25 s
+  scene.donnie.mouth-rim: passed 2, failed 0, skipped 0, of 2; file errors 0; exit 0; 2 s
+  scene.donnie.mouth-rows: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 3 s
+  scene.donnie.mouth-tongue-width: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 3 s
+  scene.donnie.mouth-neck: passed 6, failed 0, skipped 0, of 6; file errors 0; exit 0; 18 s
+  scene.donnie.mouth-tone: passed 0, failed 4, skipped 0, of 4; file errors 0; exit 1; 3 s
+      RED Donnie's teeth against his skin, as the page draws their paint (B2348 (2), B2360 (4): each row apart) rough: the front of his upper row reads no less  :: Error: Command failed: python3 pipeline/mouth/paint_tone.py public/assets/men/donnie-head.rough.glb 1.92 2.48 2.28 0 -0.084 0.01 0.036 0.012 0.018
+      RED Donnie's teeth against his skin, as the page draws their paint (B2348 (2), B2360 (4): each row apart) rough: the front of his lower row reads no less  :: Error: Command failed: python3 pipeline/mouth/paint_tone.py public/assets/men/donnie-head.rough.glb 1.92 2.48 2.28 0 -0.084 0.01 0.036 0.012 0.018
+      RED Donnie's teeth against his skin, as the page draws their paint (B2348 (2), B2360 (4): each row apart) film: the front of his upper row reads no less t :: Error: Command failed: python3 pipeline/mouth/paint_tone.py public/assets/men/donnie-head.film.glb 1.92 2.48 2.28 0 -0.084 0.01 0.036 0.012 0.018
+      RED Donnie's teeth against his skin, as the page draws their paint (B2348 (2), B2360 (4): each row apart) film: the front of his lower row reads no less t :: Error: Command failed: python3 pipeline/mouth/paint_tone.py public/assets/men/donnie-head.film.glb 1.92 2.48 2.28 0 -0.084 0.01 0.036 0.012 0.018
+  mouth.bake: passed 1, failed 0, skipped 0, of 1; file errors 0; exit 0; 2 s
+  pipeline.mouth.bytes: passed 0, failed 4, skipped 0, of 4; file errors 0; exit 1; 172 s
+      RED the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it donnie rough: built again from the head pair of 9dee :: AssertionError: donnie's landed rough file is what his fit builds: expected '6d6ee6fb1cdd56d6de90305269b436b399fec…' to be '4f1ccf30e6303c2d8068fd1fc70d402708c63…' // Object.is equality
+      RED the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it donnie film: built again from the head pair of 9deed :: AssertionError: donnie's landed film file is what his fit builds: expected 'db9ba1f1825a62233e2c8e0c11eb32d89365c…' to be 'a10a015d95daad38dad8fbe39a639c7d574eb…' // Object.is equality
+      RED the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal rough: built again from the head pair of 7396dda :: AssertionError: sal's landed rough file is what his fit builds: expected 'e9947cac015a56b8273123eb0056f75b7e12d…' to be 'b59581fc60e6c303bd4b9fd8b76795bac9d6b…' // Object.is equality
+      RED the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal film: built again from the head pair of 7396dda5 :: AssertionError: sal's landed film file is what his fit builds: expected '120129b402d5b89f1dbf34081126acfec8a47…' to be 'a461f884fc73ff3e70d25a894b15b998620e3…' // Object.is equality
+end stray 0 memory 7147 disk 3165 8:00:48 AM

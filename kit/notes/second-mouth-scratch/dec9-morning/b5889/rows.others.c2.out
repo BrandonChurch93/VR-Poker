@@ -1,0 +1,7 @@
+start others.c2 tree 49efb6798e166fdbc1a1cc42e0ed40aafac403b2 stray 0 memory 7157 disk 3165 8:01:40 AM
+  faces.donnie-chin: passed 1, failed 0, skipped 0, of 1; file errors 0; exit 0; 3 s
+  faces.donnie-laugh-mouth: passed 0, failed 0, skipped 0, of 0; file errors 1; exit 1; 1 s
+      FILE Cannot read properties of undefined (reading 'base')
+  look.winding: passed 0, failed 0, skipped 4, of 4; file errors 0; exit 0; 1 s
+  faces.laugh-shapes: passed 10, failed 0, skipped 0, of 10; file errors 0; exit 0; 5 s
+end stray 0 memory 7134 disk 3165 8:01:50 AM

@@ -1,0 +1,1 @@
+npx tsc --noEmit on 49efb6798e166fdbc1a1cc42e0ed40aafac403b2 (with pipeline/look/bench/hands_tools laid from the same commit by git archive, since my sparse tree leaves it out): exit 0 in 6 s; lines printed 0; 8:01:34 AM
