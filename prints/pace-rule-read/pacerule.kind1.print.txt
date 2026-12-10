@@ -1,0 +1,68 @@
+KIND 1 OF THE STEPS OVER THE SHOULDERS' PACE: ONE READ, AND A SUM (the lead's B5510 (3)), Dec 9, 2026
+The holds' builder. Nothing built for this print; no test line edited; no pin moved.
+
+WHAT WAS READ. The arrays and the hook's list of tests/men.pacestep, taken by two scratch probes (copies of the test with
+a print added, laid by a run script and taken away after) on the scratch build 5e9d57b06e9615f9d480698b7e4f3d286ab5ca45
+(label "hold") and on its base fc23c30843ef760924d986ce9301de1c05a9bcfe (label "base"): 185 starts, 48 drawn steps each.
+"The unpaced turn" is man.drawAt(world, tick, { paced: false }).face.shoulders.yaw: the reader's own turn on that step's
+pose with the sip's taking-off laid on it, no pace. Kind 1 is a counted drawn step over the pace on which the unpaced
+turn is inside the band on that step and on the step before. Counts on the commits plus two probe files, said so.
+
+PART 1, THE SPLIT (kind1.py; A and B by number). The base gives the same seven lines as the build, count for count.
+KIND1 hold | Vince rest | 9 | A, the unpaced turn on both steps is the one of the same clip steps from his rest (within 0.0002 degree): 9 {7: 4, 8: 4, 9: 1} | B, it is not: 0 {}, of them the from-rest step alone over the pace: 0 | no from-rest step read: 0
+      A: the step moves 0.2525 to 1.5498, pace [0.25, 1.5]
+KIND1 hold | Vince sip.1 | 62 | A, the unpaced turn on both steps is the one of the same clip steps from his rest (within 0.0002 degree): 28 {7: 13, 8: 12, 9: 3} | B, it is not: 34 {3: 16, 4: 16, 5: 2}, of them the from-rest step alone over the pace: 0 | no from-rest step read: 0
+      B: the unpaced turn stands off the from-rest one on the step before by -0.6606 to -0.2194, on the step by -0.4395 to 0.0000; the off part moves 0.2194 to 0.2211 a step; the from-rest step moves 0.0585 to 0.1759
+      A: the step moves 0.2525 to 1.7702, pace [0.25, 1.5]
+KIND1 hold | Vince sip.2 | 61 | A, the unpaced turn on both steps is the one of the same clip steps from his rest (within 0.0002 degree): 22 {7: 8, 8: 12, 9: 2} | B, it is not: 39 {3: 16, 4: 16, 5: 2, 7: 5}, of them the from-rest step alone over the pace: 5 | no from-rest step read: 0
+      B: the unpaced turn stands off the from-rest one on the step before by -0.6606 to 0.2213, on the step by -0.4395 to 0.0000; the off part moves 0.1413 to 0.2213 a step; the from-rest step moves 0.0585 to 0.6996
+      A: the step moves 0.2525 to 1.7702, pace [0.25, 1.5]
+KIND1 hold | Donnie rest | 9 | A, the unpaced turn on both steps is the one of the same clip steps from his rest (within 0.0002 degree): 9 {2: 3, 3: 5, 4: 1} | B, it is not: 0 {}, of them the from-rest step alone over the pace: 0 | no from-rest step read: 0
+      A: the step moves 0.2654 to 0.4452, pace [0.25]
+KIND1 hold | Donnie sip.1 | 36 | A, the unpaced turn on both steps is the one of the same clip steps from his rest (within 0.0002 degree): 36 {2: 12, 3: 20, 4: 4} | B, it is not: 0 {}, of them the from-rest step alone over the pace: 0 | no from-rest step read: 0
+      A: the step moves 0.2654 to 0.4452, pace [0.25]
+KIND1 hold | Donnie sip.2 | 33 | A, the unpaced turn on both steps is the one of the same clip steps from his rest (within 0.0002 degree): 33 {2: 12, 3: 16, 4: 4, 5: 1} | B, it is not: 0 {}, of them the from-rest step alone over the pace: 0 | no from-rest step read: 0
+      A: the step moves 0.2654 to 0.4890, pace [0.25]
+KIND1 hold | Donnie sip.3 | 36 | A, the unpaced turn on both steps is the one of the same clip steps from his rest (within 0.0002 degree): 36 {2: 12, 3: 20, 4: 4} | B, it is not: 0 {}, of them the from-rest step alone over the pace: 0 | no from-rest step read: 0
+      A: the step moves 0.2654 to 0.4452, pace [0.25]
+
+A, 9 of Vince's from-rest 9, 28 of 62, 22 of 61; all of Donnie's 9, 36, 33, 36. On both steps the unpaced turn is, within
+0.0002 degree, the turn of the same two clip steps of the same clip begun from his rest. The same clip step is drawn on
+other ticks after a cut (after the sip's steps 8, 20, 32, 44) and the turn is the same: it follows the clip's step, not
+the tick. MEASURED. By which path the clip's step reaches the turn is STATED from the code, not measured: each man.ts
+hands the faces' reader the seat as the action left it (the mount's place, its forward and up), and src/faces/live.ts
+turns the look's aim into that seat's frame before it takes the shoulders' share. Vince: clip steps 7 and 8 of call.1,
+push-a-bet.1, push-a-bet.3 and raise.1, step 9 of raise.3 (and step 7 of raise.3 after the sip's step 44); a step of
+0.2525 to 1.7702 degrees. Donnie: clip steps 2, 3, 4 (5 once); a step of 0.2654 to 0.4890 degree.
+
+B, Vince only, 34 of 62 and 39 of 61: clip steps 3 and 4 (5 for call.3) after a cut after the sip's steps 8 and 20, and
+in sip.2 clip step 7 after its steps 32 and 44 (5). The unpaced turn stands off the from-rest one by 0.66, 0.44, 0.22
+and 0 degree on clip steps 2, 3, 4, 5: a part that comes off by 0.2194 to 0.2213 degree a step, on top of the clip's own
+step there (0.0585 to 0.1759, by itself under the pace). MEASURED. Which line of the code that part is, is UNKNOWN: no
+cause named. (The code has one list of equal steps for Vince's turn after a sip is left, SIP_RELEASE.Vince, six sixths;
+that the part is this list was not measured.)
+
+In neither is the band at fault by its own words: it holds how far the turn stands from the turn before the action, and
+on these steps the turn stands inside it. The step is long because the unpaced turn itself steps that far.
+
+PART 2, A SUM, NOTHING BUILT (depth.py, on the base's arrays): the pace carried back d drawn steps.
+B[j] is the turn today's tree draws on step j (the band alone). A drawing of step j that reads d steps back starts from
+B[j-d] (or from the turn before the action, if j-d is before its first drawn step) and goes forward step by step, each
+step toward B by no more than that step's pace. Counted as the rows count. "whole" reads back to the action's first step.
+reads back: none | 1 | 2 | 3 | 4 | 6 | 8 | 12 | whole
+DEPTH Vince rest | counted 122 | over the pace: 9 4 1 0 0 0 0 0 0 | greatest lag behind today's turn, degrees: 0.00 0.58 0.71 0.71 0.71 0.71 0.71 0.71 0.71
+DEPTH Vince sip.1 | counted 549 | over the pace: 79 62 35 15 0 0 0 0 0 | greatest lag behind today's turn, degrees: 0.00 0.58 0.71 0.71 0.71 0.71 0.71 0.71 0.71
+DEPTH Vince sip.2 | counted 550 | over the pace: 78 62 35 15 0 0 0 0 0 | greatest lag behind today's turn, degrees: 0.00 0.58 0.85 0.85 0.85 0.85 0.85 0.85 0.85
+DEPTH Donnie rest | counted 151 | over the pace: 17 17 17 17 15 3 0 0 0 | greatest lag behind today's turn, degrees: 0.00 0.23 0.32 0.38 0.38 0.38 0.38 0.38 0.38
+DEPTH Donnie sip.1 | counted 606 | over the pace: 68 68 68 68 60 12 0 0 0 | greatest lag behind today's turn, degrees: 0.00 0.23 0.34 0.41 0.41 0.41 0.41 0.41 0.41
+DEPTH Donnie sip.2 | counted 609 | over the pace: 65 65 65 64 57 12 0 0 0 | greatest lag behind today's turn, degrees: 0.00 0.24 0.43 0.51 0.57 0.57 0.57 0.57 0.57
+DEPTH Donnie sip.3 | counted 606 | over the pace: 68 68 68 68 60 12 0 0 0 | greatest lag behind today's turn, degrees: 0.00 0.23 0.34 0.41 0.41 0.41 0.41 0.41 0.41
+
+Read: 4 steps back bring Vince's three rows to 0; 8 bring Donnie's four to 0. The greatest lag behind today's turn is
+0.85 degree (Vince), 0.57 (Donnie), the same as reading the whole way. One step back (the scratch build's reach, taken
+for every step) leaves Vince 4, 62, 62 and Donnie as he is. A sum on 185 starts of one test; whether 8 are enough on
+every night is UNKNOWN. What each read back costs in asks of the face and in ms is not in this sum; the scratch build's
+ONE read back moved tests/men.headcost's counts (seed 2: Vince 4.65 to 5.32 a sum, 10 to 12 at the most; Donnie 5.80 to
+6.90, 20 to 24; seed 1987: Vince 4.96 to 5.71, 12 to 16; Donnie 5.82 to 7.00, 20 to 24. The numbers moved from are the
+rows' pins, STATED; the numbers moved to are MEASURED on 5e9d57b0. The pins stand; the two rows are red on the scratch
+build by name).

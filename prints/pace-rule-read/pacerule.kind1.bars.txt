@@ -1,0 +1,32 @@
+KIND 1: THE BARS, IN WORDS, BEFORE ANY BUILD (the lead's B5510 (3)), Dec 9, 2026
+The holds' builder. Written before anything is built for kind 1. Nothing is built until the lead's word.
+
+THE RULE THE BARS ARE WRITTEN FOR (the lead rules it; the read is prints/pace-rule-read/pacerule.kind1.print.txt):
+the shoulders' drawn turn goes toward the band's turn by no more than the pace of that drawn step, counted from where
+the pace drew it on the step before; that turn is found by reading back no more than d drawn steps of the action, never
+before its first. One rule in src/scenes/men, both men; headsum.ts the same in the same commit (B4700 (4)); in the two
+man.ts only the callers' hand-over, and only with the lead's word for it (B5189). d is the lead's to rule: the sum
+gives 4 for Vince's rows and 8 for Donnie's.
+
+K1. tests/men.pacestep reads 0 steps over the pace on every row of both men (0 of 122, 549, 550; 151, 606, 609, 606), as
+    the TEST commit 16fbd8cb has the rows. A row over 0 stays red by name with its number; no pin is fitted.
+K2. No row higher than on the scratch build 5e9d57b0 (9, 63, 62; 17, 68, 65, 68), by the hook's list, and no kind of it
+    higher (both free: 9, 62, 61; 9, 36, 33, 36; free then held: 0, 1, 1; 8, 32, 32, 32).
+K3. The 15 added cases of the faces' owner's print at 0 (on 5e9d57b0: 1 of 15, raise.3 after the sip's step 44).
+K4. The lag: on no read step of the 185 starts does the drawn turn stand further than 1.00 degree from the turn the
+    base fc23c308 draws (the sum: 0.85 the most).
+K5. The wrists: on no drawn tick of the nights of seeds 1987 and 2, both tiers, does a wrist stand further than 8.0 mm
+    from where the base has it.
+K6. The nights' traces against the base: the count of lines that differ, by kind. Counts, no bar.
+K7. The asks of the face, said before the build: tests/men.headcost's two count rows are read and their numbers named;
+    no pin moves. A bar of mine, with its margin: no sum's asks, on the average of a night, more than twice the row's
+    pin (Vince 9.30 and 9.92, Donnie 11.60 and 11.64 a sum). And no test of the men's group dies of its time; no
+    timeout is lengthened; a row that dies of its time stops the build and is mailed.
+K8. tsc 0; tests/men.headturn 2 of 2 with its pins untouched; tests/faces.eye-disc-drawn 10 passed, 4 expected fail;
+    tests/scene.men.holds 15 of 15; tests/men.joinread 3 of 3; then, with the lead's word, the men's group whole with
+    no row red that is green on the base but the rows of K1 and K7 by name; the three whole-night files each alone.
+K9. No other test line edited, no pin moved, nothing named to anyone before the lead's word.
+
+WHAT THE BARS DO NOT COVER, by name: whether d steps back are enough on every night (the sum is 185 starts of one
+test); part B's line in the code (UNKNOWN, no cause named); the look changed inside the action (a read back takes the
+look as it is on the drawing's tick).
