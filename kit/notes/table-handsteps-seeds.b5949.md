@@ -101,3 +101,34 @@ alone. tests/table.fansteps then read the drawn hand's offset changing 36.4 mm i
 
 Not read: the group on 3d532969 by me (its two red rows are STATED by the joiner); the four moves with
 the men's own givers; seeds past 16; browser files; the headset.
+
+## A fault found on the second build, and the third build's paper (before its build)
+
+MEASURED on a5830b37, the whole night with the men's own givers as drawn (the group reads seed 2 only):
+seed 10 has 6 steps over 60 mm by the table where bfa3d3fa has 3; the 3 new are cards of Sal's, "dealer
+draws", sent as discard, the largest 65.2 mm at tick 44,720 (card.15). Seed 11: 10 and 10. Seed 15: 0 and
+0, the largest 59.7 mm where bfa3d3fa has 57.7 mm. The second build is not to be taken.
+
+The cause, by print (card.15, seed 10): first tick 44,717; the wait's ticks 44,718 and 44,719 step
+50.0 mm as drawn; on tick 44,720 Sal's action changes from "idle" to "dealer draws", and the place the
+drawer gives for his hand as it was on tick 44,717 moves 16.7 mm (the drawn hand's offset (257.0, -99.6,
+-16.5) mm before, (242.0, -99.4, -9.3) mm after); the drawn way reads 413 mm before and 398 mm after, so
+the wait is reckoned anew (5.5 mm more). 50 + 5.5 + about 10 = 65.2 mm. The same move on the tip
+3d532969 (MEASURED): 23.0, 23.0, then 36.0 mm on tick 44,720, then 22.1 mm; the offset moves the same
+16.8 mm there. So the hand's move at the change of action is the tip's own (tests/table.fansteps reads it
+on seed 2 only, under 0.5 mm; its cause is not in words yet and is not mended here), and a wait of 50 mm
+as drawn leaves it 10 mm where it takes 15. The touch on that night is 20 ticks after the action is
+written: the fast wait was not needed there.
+
+The third build, in words: in the wait the card gives up, a tick, no more than 50 mm of the world's way
+(as the first build) and no more than 40 mm of the way as it is drawn (twice the world's own 20 mm; 20 mm
+are left for the hand's move at the change of action). With no drawer the first holds alone, so the
+made-up giver's reads are those of the second build.
+
+By sums, before the build: the 16 seeds and the row as the second build (59.1 and 56.1 mm on seed 15,
+50.0 mm on seeds 10 and 11). Card.15 on seed 10's whole night: 40.0 mm on ticks 44,718 and 44,719, about
+54 mm on tick 44,720.
+
+The bars: 1 to 5 as above, and
+6. The whole night with the men's own givers as drawn, seeds 10, 11 and 15: no more steps over 60 mm by
+   the table than bfa3d3fa reads (3, 10 and 0) and the largest no higher (61.1, 64.6 and 57.7 mm).
