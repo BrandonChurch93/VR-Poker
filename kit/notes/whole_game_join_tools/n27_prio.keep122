@@ -1,0 +1,17 @@
+flr() { [ "$(df -m / | tail -1 | awk '{print $4}')" -ge 1000 ]; }
+stamp "PR122 begins: B5973 (4), on the unread top 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5: the placer alone (nights, 1 file), then the nights in parts, the table's part first: shop+table+world (7), faces+hands+join (9), men (4), scene (9); one run at a time, disk before each, floor 1000 MB (free $(df -m / | tail -1 | awk '{print $4}') MB; load $(cut -d' ' -f1-3 /proc/loadavg); chrome+vitest alive $(pgrep -fc 'chrome|vitest'))"
+flr && step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t88_placer_alone nights tests/ui.placer-budget
+stamp "after the placer: free $(df -m / | tail -1 | awk '{print $4}') MB; load $(cut -d' ' -f1-3 /proc/loadavg); status lines $(git status --short | wc -l)"
+sleep 10
+flr && step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t88_n_stw nights tests/shop. tests/table. tests/world.
+stamp "after shop+table+world: free $(df -m / | tail -1 | awk '{print $4}') MB; load $(cut -d' ' -f1-3 /proc/loadavg); status lines $(git status --short | wc -l)"
+sleep 10
+flr && step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t88_n_fhj nights tests/faces. tests/hands. tests/join.
+stamp "after faces+hands+join: free $(df -m / | tail -1 | awk '{print $4}') MB; load $(cut -d' ' -f1-3 /proc/loadavg); status lines $(git status --short | wc -l)"
+sleep 10
+flr && step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t88_n_men nights tests/men.
+stamp "after men: free $(df -m / | tail -1 | awk '{print $4}') MB; load $(cut -d' ' -f1-3 /proc/loadavg); status lines $(git status --short | wc -l)"
+sleep 10
+flr && step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t88_n_scene nights tests/scene.
+stamp "after scene: free $(df -m / | tail -1 | awk '{print $4}') MB; load $(cut -d' ' -f1-3 /proc/loadavg); status lines $(git status --short | wc -l)"
+stamp "PR122 ends"
