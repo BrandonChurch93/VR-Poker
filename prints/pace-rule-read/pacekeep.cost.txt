@@ -1,0 +1,68 @@
+WHAT THE KEEP WOULD COST WITH THE TALK'S SPEAKING LIST IN ITS KEY: A COUNT ON THE SIX NIGHTS
+Written 9:27 AM MT, Dec 10, by the men's glass holds' builder, on B5908 (4) and B5913 (3).
+
+WHAT THIS IS. A count on the build fa4ce337721544f8a532bbea38eb49cc4b8ff6fe plus one probe file
+(probes/zz.keepcost.test.ts.txt), not a proof. One process, the six whole nights with the rows' own sequence (a draw
+and a sum a man on every 4th tick, each with the keep on and without); tsc exit 0; 1 passed of 1; 996 s; free 2,099 MB
+before and after, 2,045 in the run; load before 1.03 0.94 0.67. Nothing is changed in what the keep answers.
+
+WHAT IS COUNTED. Each kept answer is tagged with talk.speaking (the whole list, as JSON) of the world it was asked
+under. An answer taken from the keep on a drawing whose world's talk.speaking is another is a CROSSED answer: one the
+key would refuse. Each asking whose numbers handed to the pace differ, kept against fresh, is counted, and of those
+the ones that took NO crossed answer (they would still differ with the talk in the key).
+
+WHAT THE COUNT IS NOT. (a) A crossed answer is counted on every later asking that takes it; with the key it would be
+asked fresh once and kept again under the new list, so the count of crossed answers is in the main ABOVE what the key
+would ask fresh. (b) Where a list comes back to one it was before, the key would ask again and this count does not
+see it: there it is BELOW. So 'fresh would go to' is a count under the model 'refused every time', not a forecast of
+the build; how far above or below is NOT READ. (c) The tag is the WHOLE list of every speaker; the key ruled in
+B5913 (1) (the other men's active entries by speaker, start, end, cut; his own where the laugh's shake can apply)
+is NOT what was counted. (d) The game's own askings inside a step are not told apart from the probe's.
+
+EACH NIGHT (MEASURED): seed, ticks, times talk.speaking changed, all askings as the build counts them (kept, fresh)
+  seed 3: 101,814 ticks; 1,030 changes; 495,401 from the keep, 61,531 fresh
+  seed 2: 71,492 ticks; 748 changes; 312,352 from the keep, 38,655 fresh
+  seed 1987: 122,309 ticks; 1,254 changes; 579,733 from the keep, 71,889 fresh
+  seed 1: 101,286 ticks; 1,015 changes; 471,729 from the keep, 59,401 fresh
+  seed 4: 133,336 ticks; 1,385 changes; 659,379 from the keep, 81,276 fresh
+  seed 5: 97,596 ticks; 1,042 changes; 465,408 from the keep, 59,146 fresh
+
+EACH MAN, DRAW AND SUM (MEASURED): askings with the keep on; steps from the keep; steps fresh; crossed answers, in how
+many askings; fresh under the model and times; askings that differ, of them with no crossed answer
+  seed 3 Vince draw: 25,453; 90,165; 11,510; 13,634 in 1,843; 25,144 (2.185 times); 9, 0
+  seed 3 Vince sum: 25,453; 90,165; 11,510; 13,634 in 1,843; 25,144 (2.185 times); 9, 0
+  seed 3 Donnie draw: 25,453; 145,486; 19,219; 22,609 in 3,044; 41,828 (2.176 times); 59, 0
+  seed 3 Donnie sum: 25,453; 145,485; 19,219; 22,609 in 3,044; 41,828 (2.176 times); 59, 0
+  seed 2 Vince draw: 17,873; 55,825; 6,800; 8,589 in 1,071; 15,389 (2.263 times); 23, 0
+  seed 2 Vince sum: 17,873; 55,825; 6,799; 8,589 in 1,071; 15,388 (2.263 times); 23, 0
+  seed 2 Donnie draw: 17,873; 93,959; 12,504; 14,126 in 1,919; 26,630 (2.130 times); 46, 0
+  seed 2 Donnie sum: 17,873; 93,959; 12,504; 14,126 in 1,919; 26,630 (2.130 times); 46, 0
+  seed 1987 Vince draw: 30,577; 105,174; 12,912; 17,292 in 2,193; 30,204 (2.339 times); 10, 0
+  seed 1987 Vince sum: 30,577; 105,174; 12,912; 17,292 in 2,193; 30,204 (2.339 times); 10, 0
+  seed 1987 Donnie draw: 30,577; 172,458; 22,994; 28,629 in 3,964; 51,623 (2.245 times); 47, 0
+  seed 1987 Donnie sum: 30,577; 172,458; 22,994; 28,629 in 3,964; 51,623 (2.245 times); 47, 0
+  seed 1 Vince draw: 25,321; 86,942; 10,707; 12,478 in 1,633; 23,185 (2.165 times); 2, 0
+  seed 1 Vince sum: 25,321; 86,942; 10,707; 12,478 in 1,633; 23,185 (2.165 times); 2, 0
+  seed 1 Donnie draw: 25,321; 139,014; 18,966; 19,990 in 2,820; 38,956 (2.054 times); 102, 0
+  seed 1 Donnie sum: 25,321; 139,019; 18,961; 20,030 in 2,830; 38,991 (2.056 times); 102, 0
+  seed 4 Vince draw: 33,334; 120,316; 14,583; 18,606 in 2,429; 33,189 (2.276 times); 80, 0
+  seed 4 Vince sum: 33,334; 120,316; 14,583; 18,606 in 2,429; 33,189 (2.276 times); 80, 0
+  seed 4 Donnie draw: 33,334; 193,910; 26,008; 31,337 in 4,283; 57,345 (2.205 times); 74, 0
+  seed 4 Donnie sum: 33,334; 193,910; 26,008; 31,337 in 4,283; 57,345 (2.205 times); 74, 0
+  seed 5 Vince draw: 24,399; 86,011; 10,715; 13,446 in 1,725; 24,161 (2.255 times); 14, 0
+  seed 5 Vince sum: 24,399; 86,011; 10,715; 13,446 in 1,725; 24,161 (2.255 times); 9, 0
+  seed 5 Donnie draw: 24,399; 135,184; 18,832; 21,896 in 2,950; 40,728 (2.163 times); 32, 0
+  seed 5 Donnie sum: 24,399; 135,184; 18,832; 21,896 in 2,950; 40,728 (2.163 times); 32, 0
+
+SUMS over the six nights and both men (by sum of the lines above):
+  draw: 313,914 askings; 1,424,444 steps from the keep, 185,750 fresh (11.5 in 100 of the steps); crossed 222,632 in 29,874 askings (7.45 a crossed
+    asking); fresh under the model 408,382 (2.20 times; 25.4 in 100 of the steps); askings that differ 498, with no crossed answer 0
+  sum: 313,914 askings; 1,424,448 steps from the keep, 185,744 fresh (11.5 in 100 of the steps); crossed 222,672 in 29,884 askings (7.45 a crossed
+    asking); fresh under the model 408,416 (2.20 times; 25.4 in 100 of the steps); askings that differ 493, with no crossed answer 0
+
+READ (MEASURED): of the 991 askings on the six nights whose numbers handed to the pace differ, kept against fresh, 0 took
+no crossed answer: every one of them took at least one answer kept under another talk.speaking.
+STATED from that and from the 12 first ticks (on each, talk.speaking put in alone brings the fresh number): with the
+whole speaking list in the key the equal rows would read 0 numbers on the six nights, the first ticks among them.
+That is a sum and a read, not a build; it stays STATED until a build with the key runs the rows.
+NOT READ: the most crossed answers in one asking; whether the narrower key of B5913 (1) leaves any asking differing.
