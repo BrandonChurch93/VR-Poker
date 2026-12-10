@@ -351,3 +351,39 @@ housing's top (15.6 mm is the bar). Nothing is built and nothing is named on any
 - UNKNOWN on the four: the rise after the let-go; (L2) (the shop's reader has not read them); a tracked hand; the
   sleeve against the rail.
 - The print of all 13: /tmp/wp/wrap/sum13.txt on my machine (not committed; the numbers above are from it).
+
+## The sleeve against the rail (B5649 (4): the read taken from the standing list), 21:57 MT
+
+A sum, no build, nothing named. All MEASURED by me with a probe that is not committed (zz.rail on the shop's
+03a3a855 source tree). The rail is read as drawn: the triangles of the nodes of public/models/table/table.rough.glb
+and table.film.glb (read only; the nodes carry no transform). The rail there: x and z out to 0.600 m, y 0.700 to
+0.752 m, so its top stands 12 mm over the felt (0.740 m); 1,536 triangles rough, 6,144 film.
+
+How the sleeve is read: the forearm from the wrist to the elbow as src/hands/sleeve.ts reckons the elbow (elbowFor),
+every 10 mm, 24 points round the measured oval of each slice (the film sleeve's half depth and half width, the same
+numbers as the place's read above); the least distance from any of those points to any triangle. Past the elbow the
+oval of the last measured slice is kept (an assumption) on two lines, both printed: toward the shoulder (as the
+code's words say the upper-arm piece runs), and straight on to 480 mm from the wrist. Read at all 61 places for the
+three ranked holds and the four starts of the search as ordered that close clear.
+
+| hold | least gap to the rail over the 61 places, mm (rough, film) | at its own places, mm | where on the sleeve | straight on past the elbow, mm |
+|---|---|---|---|---|
+| first-ranked | 73.1, 73.0 | 73.0 (13 places) | the forearm's elbow end | 68.1 |
+| second-ranked | 72.0, 71.9 | 71.9 (4 places) | the forearm's elbow end | 70.0 |
+| third-ranked | 65.5, 65.4 | 66.0 (1 place) | the forearm's elbow end | 64.2 |
+| seed 21 start 4 | 45.8, 45.7 | 47.9 (1 place by the line) | the forearm's elbow end | 45.4 |
+| seed 41 start 2 | 37.3, 37.2 | 37.2 (14 by the line) | the forearm's elbow end | 36.8 |
+| seed 41 start 4 | 40.2, 40.2 | 40.2 (49 by the line) | the forearm's elbow end | 39.8 |
+| seed 32 start 4 | 46.2, 46.1 | 46.1 (16 by the line) | the forearm's elbow end | 45.8 |
+
+- The 10 mm the table asks is held against the rail by every one of the seven at every one of the 61 places (least
+  36.8 mm on either line past the elbow); 0 sleeve points inside the rail. The rail's tape is over 200 mm away (it
+  lies on the other side of the table). Beside: the table's body 58.4 mm or more, the felt 50.7 mm or more, the side
+  table 148.5 mm or more.
+- What the read also shows, and it is the reach again: at these places the elbow as reckoned stands 0.427 to 0.498 m
+  from the shoulder while the upper arm is 0.300 m long (the wrist is past the arm's reach; sleeve.ts then runs the
+  forearm toward the elbow by the seat). So the forearm's part of this read is as the code places it; the upper-arm
+  piece's line is not one the two bones can hold. The reach stays NOT MET by name.
+- UNKNOWN still: the sleeve as drawn (its mesh, its folds and the turn at the elbow) against the rail on a draw; the
+  rough tier's sleeve past 320 mm; places other than the 61; a tracked hand.
+- The prints: /tmp/wp/wrap/rail.txt, rail_sum.txt, rail_straight.txt on my machine (not committed).
