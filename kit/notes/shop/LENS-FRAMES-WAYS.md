@@ -918,3 +918,42 @@ targets, materials and textures would be worded anew by the lead's word.
 
 NOT MET or UNKNOWN from this section, by name: the shop's share on the first drawing (red row, 13; no mend);
 everything under "what the sum does not say"; no player's night; no headset number.
+
+## 18. Why the flare's pieces stop being drawn at tick 1502 on the row's night (written 7:50 AM MT)
+
+A read, no build, no row, no bar. Scratch tool /tmp/fg/lv/heavy39.mjs (not in the tree) on scratch 46008707,
+rough, 320×180, a headless browser, not a headset: the row's night (seed 1987, night.later, the camera on the
+table, the flare struck at tick 620, the snap at tick 1456), the flare's row in the world, the flare's thing and
+the two flare shapes read at eleven ticks. MEASURED, `node /tmp/fg/lv/heavy39.mjs`, exit 0 in 42 s
+(heavy39a.log):
+
+| tick | the flare's row | the flare's thing | shop.flare.pieces | shop.flare.glare |
+| --- | --- | --- | --- | --- |
+| 640 | since 620, until 1820 | on the floor, asleep | seen, 78 corners | seen |
+| 700 | since 620, until 1820 | on the floor, asleep | seen, 180 corners | seen |
+| 1000, 1300, 1458, 1490, 1500 | since 620, until 970 | away | seen, 42 corners | not seen |
+| 1502, 1504 | since 620, until 970 | away | not seen, 0 corners | not seen |
+| 1600, 1800 | none | away | not seen, 0 corners | not seen |
+
+So on the row's night no flare burns at the snap. The flare lay on the floor, burnt from tick 620 and went out
+at tick 970, when its thing left the room: src/shop/engine.ts, "A burning flare that has left the room is gone"
+(STATED from the file). What section 15 calls "the flare's pieces" on ticks 1458 to 1500 is the smoke that still
+hangs: 42 corners are 7 pieces of 6 corners, the sheets of haze (STATED from src/shop/flare3d.ts; the count of
+sheets not read from the file).
+
+**Why tick 1502.** STATED from the files, with a SUM that falls on the measured tick. A piece is drawn "when its
+alpha is over 0.002" (src/shop/pieces3d.ts). A sheet of haze has alpha 0.075 × the smoke (flare3d.ts,
+hazeAlpha), and the smoke is what had gathered × what has not yet cleared (src/shop/flare.ts: 9 s to fill,
+10 s to clear, both smoothed). Burnt 350 ticks of 540: gathered 0.7157. By that sum the sheet's alpha is
+0.004913 at tick 1458, 0.002021 at tick 1500 and 0.001912 at tick 1502: over the 0.002 at 1500 and under it at
+1502. MEASURED: drawn at 1500, not drawn at 1502. The engine keeps the flare's row to tick 970 + 600 = 1570
+(FLARE_SMOKE_CLEAR_SECONDS 10); the last 68 ticks of it draw nothing.
+
+So the 1 draw of ticks 1458 to 1500 is hanging smoke of a flare that has gone, and the shop reads 12 on ticks
+1502 to 1514 because that smoke has thinned under the pieces' own floor of 0.002. Nothing is at fault in it by
+my reading (STATED). A flare still burning at a snap would read 2 there (the pieces and the glare), as on the
+heavy night (section 16).
+
+NOT MET or UNKNOWN from this section, by name: which rule sent the flare's thing away between ticks 700 and
+1000 (the cap or the take-off; not read); why the flare lay on the floor (the table's landing; not read); the
+count of haze sheets is a division, not read from the file; no row holds any of this; no headset number.
