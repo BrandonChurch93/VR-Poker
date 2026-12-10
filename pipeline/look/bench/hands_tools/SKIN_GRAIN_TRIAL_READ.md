@@ -71,3 +71,16 @@ forecast likely NOT MET, so. (G3), (G5), (G8): forecast MET, all three a miss.
   do not ask for it to move. A rough tier inside it needs a fainter grain or none.
 - A lean alone gave no grain at rest. Whether a stipple in the clay's colour picture may be worded is the lead's to
   say (B2840 (1), B2858 (6) D speak of the shade picture in the colour); I word nothing there without it.
+
+## Added 03:25 MT, reads alone
+
+- (G6) read again with the hands' clay found by the page itself (SKIN_GRAIN_REST_READ.md; 3 px let round it): px
+  differing by more than 8 that lie off it: rough 0 of 16 and 0 of 881; the film probe 0 of 72 and 0 of 3,660. By
+  colour alone the film probe read 1 px off; by the clay itself 0. Both stand as read.
+- The palm trial's (PL5) read again the same way: no number moves (rough: the 3 px at frame 400 lie on the left
+  hand's clay, as mailed; 0 px off the clay at either frame, either tier).
+- A sum, no hand file made: the rough sheet with the trial's grain times 0.75, 0.5, 0.35, 0.25 packs, as the script
+  writes it, to 890,320; 762,567; 687,404; 625,174 bytes (the sum gives 401,035 for what stands and 978,687 for the
+  trial, the files 401,092 and 978,744). Inside the weave's 700,000 the grain is at most 0.35 of the trial's, which
+  by the trial's read (0.0071 to 0.0092 at the look) would be 0.0025 to 0.0032 on the page: under (G1). So a lean's
+  grain on the rough tier cannot meet (G1) inside the weave's bar.
