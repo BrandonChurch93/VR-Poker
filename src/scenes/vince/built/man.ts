@@ -20,7 +20,7 @@ import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { sinceBodyStep, withShouldersHeld, yawKeptIn } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
-import { lookAsOf, lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, worldUnderLook, sipRowOf, type HoldPose, type LookOff, type PaceBack, type SipRow } from "../../men/sip";
+import { lookAsOf, lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, walkSure, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, worldUnderLook, sipRowOf, type HoldPose, type LookOff, type PaceBack, type SipRow } from "../../men/sip";
 
 export const BREATH_M = VINCE.idle.breathM;
 export const CHEST = "chest";
@@ -645,6 +645,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
                 }
                 paces.unshift(bandWas - shouldersBandAt(paceStep - i - 1));
                 far = paceStep - i;
+                // TRIAL OF ITS OWN (B5759; src/scenes/men/sip.ts, `walkSure`): THE SURE STOP. Before the look's change the walk stops where no older step can change the turn.
+                if (sWas !== s && far > 1 && walkSure(pace.before, shouldersBandAt(far - 1), turns, paces)) break;
               }
               if (turns.length > 0) pace = { ...pace, back: { from: far === 1 ? pace.before : turns[0]!, turns, paces, pace: Math.max(0, pace.band - shouldersBandAt(paceStep - 1)) } };
             }

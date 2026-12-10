@@ -36,7 +36,7 @@ import { faceRowWorld, withBodyBreath } from "./facerow";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
 import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
-import { lookAsOf, lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, worldUnderLook, type LookOff, type PaceBack, type SipRow } from "./sip";
+import { lookAsOf, lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, walkSure, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, worldUnderLook, type LookOff, type PaceBack, type SipRow } from "./sip";
 
 type Q = [number, number, number, number];
 
@@ -551,6 +551,8 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
           }
           paces.unshift(bandWas - shouldersBandAt(paceStep - i - 1));
           far = paceStep - i;
+          // TRIAL OF ITS OWN (B5759; src/scenes/men/sip.ts, `walkSure`): THE SURE STOP. Before the look's change the walk stops where no older step can change the turn.
+          if (sWas !== s && far > 1 && walkSure(pace.before, shouldersBandAt(far - 1), turns, paces)) break;
         }
         if (turns.length > 0) pace = { ...pace, back: { from: far === 1 ? pace.before : turns[0]!, turns, paces, pace: Math.max(0, pace.band - shouldersBandAt(paceStep - 1)) } };
       }

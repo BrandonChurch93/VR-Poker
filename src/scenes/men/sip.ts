@@ -501,6 +501,26 @@ export const lookPaced = (face: Face, before: number, band: number, back: Readon
   return { ...face, head: { ...face.head, yaw: face.head.yaw + own - to }, shoulders: { yaw: to } };
 };
 
+/**
+ * TRIAL OF ITS OWN: THE SURE STOP (the lead's B5759, Dec 10, 2026; on a scratch branch beside the trial of the looks
+ * kept, never offered, never named; the words and the bars: prints/pace-rule-read/lookskept.surestop.words.txt on
+ * agent/men-glass-holds-prints). True where no step older than the furthest one read can change the turn the walk
+ * of `lookPaced` ends on: whatever the walk stood on before that step lies within `span` of `before` (the band of
+ * the step before it: every turn read back is held within its own step's band of `before`, and no band narrows
+ * going forward), so the walk is run over the steps read from both ends of that span, and where the two runs stand
+ * on the same turn after a step read, every start between them stands there too (`noFurther` never lets one turn
+ * pass another). Arithmetic alone, no read. `turns` and `paces` as in `PaceBack`, the furthest first.
+ */
+export const walkSure = (before: number, span: number, turns: readonly number[], paces: readonly number[]): boolean => {
+  let lo = before - span;
+  let hi = before + span;
+  for (let i = 0; i < turns.length; i++) {
+    lo = noFurther(lo, turns[i]!, paces[i]!);
+    hi = noFurther(hi, turns[i]!, paces[i]!);
+    if (lo === hi) return true;
+  }
+  return false;
+};
 // TRIAL: THE LOOKS KEPT (the lead's B5691 (1), Dec 9, 2026; a trial for the read alone, on a scratch branch, never
 // offered, never named; the bars: prints/pace-rule-read/lookskept.bars.txt on agent/men-glass-holds-prints, section G).
 // The man's slice keeps the looks that were on before the look that is on (`looksLong`, src/core/world.ts; written by
