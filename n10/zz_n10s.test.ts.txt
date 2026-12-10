@@ -1,0 +1,143 @@
+import { writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { gamePresets } from "../src/capture/presets";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, Thing, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { PUSH_KINDS } from "../src/scenes/men/reach";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+type Man = "Vince" | "Donnie";
+/** The seeds of `hand.whole` on which the man folds (MEASURED Dec 9, 2026 by the engine alone, the list read, on seeds 1 to 40: Vince on 14 of them, seed 2 the first; Donnie on seed 17 alone). */
+const CASES: readonly (readonly [number, Man])[] = [[2, "Vince"], [17, "Donnie"]];
+
+/** The three built men and the table of the rough tier, built into one root as the page builds them (as tests/table.loosesteps.test.ts). */
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  return {
+    root: (every! as THREE.InstancedMesh).parent as THREE.Object3D,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      tableSystem.draw!(world, f);
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+
+// PROBE, NOT A ROW OF THE GAME (B5729 (3), list lines A2 and A4): night.first, rough, drawn on every tick. Every fold of
+// Vince's and Donnie's found by its cards' stamps; the left wrist's (hand_L) step onto each of the whole steps T1, T1 + 4, ...
+// T1 + 24 (T1 = the first whole step after the stamp), with his action at the stamp. The cap is this probe's own.
+const SEED = Number(process.env.SEED ?? 2);
+const OUT = process.env.OUT ?? `/tmp/gen/wr/n10/steps.s${SEED}.txt`;
+const MENS = ["Vince", "Donnie"] as const;
+const handOf = (man: Man): THREE.Object3D => {
+  const manRoot = (man === "Vince" ? builtVinceState().man! : builtDonnieState().man!).root as THREE.Object3D;
+  let out: THREE.Object3D | null = null;
+  manRoot.traverse((o) => {
+    if ((o as THREE.Bone).isBone && o.name === "hand_L") out = o;
+  });
+  return out!;
+};
+describe("probe: the left wrist's whole steps through every fold of a night", () => {
+  it(`seed ${SEED}`, async () => {
+    await readTheList();
+    const out: string[] = [];
+    const scene = await sceneOf();
+    try {
+      const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+      const world: World = n.engine.world;
+      const b = { Vince: handOf("Vince"), Donnie: handOf("Donnie") };
+      const seen = new Set<string>();
+      const folds: { man: Man; stamp: number; t1: number; act: string; steps: Map<number, number> }[] = [];
+      const was: Partial<Record<Man, THREE.Vector3>> = {};
+      const v = new THREE.Vector3();
+      const t0 = Date.now();
+      while (!world.game.over && world.tick < 400_000) {
+        n.engine.step(1);
+        scene.draw(world, SEED);
+        for (const t of world.things.list as Thing[]) {
+          if (t.kind !== "card" || t.data.mvKind !== "fold") continue;
+          const man = t.data.mvSeat as Man;
+          if (man !== "Vince" && man !== "Donnie") continue;
+          const stamp = Number(t.data.mvFirst);
+          const key = `${man} ${stamp}`;
+          if (!Number.isFinite(stamp) || seen.has(key)) continue;
+          seen.add(key);
+          const t1 = (Math.floor(stamp / 4) + 1) * 4;
+          const sl = (world.men as unknown as Record<string, { action: string; variant: number; actionSince: number }>)[man]!;
+          folds.push({ man, stamp, t1, act: `${sl.action}.${sl.variant} since ${sl.actionSince} (seen on tick ${world.tick})`, steps: new Map() });
+        }
+        for (const man of MENS) {
+          b[man].getWorldPosition(v);
+          const w = was[man];
+          if (w) {
+            const step = v.distanceTo(w) * 1000;
+            for (const f of folds) if (f.man === man && world.tick >= f.t1 && world.tick <= f.t1 + 24 && (world.tick - f.t1) % 4 === 0) f.steps.set(world.tick, step);
+            // A step off the whole step, inside a fold's window, is said by name.
+            for (const f of folds) if (f.man === man && world.tick > f.t1 && world.tick < f.t1 + 24 && (world.tick - f.t1) % 4 !== 0 && step > 0.001) out.push(`${man} fold stamped ${f.stamp}: a step OFF the whole step on tick ${world.tick}: ${step.toFixed(3)} mm`);
+          }
+          (was[man] ??= new THREE.Vector3()).copy(v);
+        }
+      }
+      out.push(`seed ${SEED}: played to tick ${world.tick} (game over ${world.game.over}) in ${Date.now() - t0} ms; folds found ${folds.length}`);
+      for (const f of folds) out.push(`${f.man} fold stamped ${f.stamp} | ${f.act} | T1 ${f.t1} | steps onto T1, +4, ... +24: ${[0, 4, 8, 12, 16, 20, 24].map((k) => (f.steps.has(f.t1 + k) ? f.steps.get(f.t1 + k)!.toFixed(2) : "-")).join(" ")}`);
+      writeFileSync(OUT, out.join("\n") + "\n");
+      expect(folds.length).toBeGreaterThan(0);
+    } finally {
+      scene.dispose();
+    }
+  }, 900_000);
+});
