@@ -1,0 +1,24 @@
+rest_lips_lower_four.pins.bar.txt -- Vince's head, FILM: THE TWO PIN BARS for the build of rest_lips_lower_four.bars.txt, as the lead
+ruled them for the second form's build (B5783 (2), B5788), with the points' names of this form in the place of that form's.
+Written by /root/vince_head_second, clock read 4:27:04 AM MT, Dec 10, 2026, BEFORE the make exists and BEFORE the pin tools are run on it.
+Words alone. Said to the lead before (Report 155, item 3). No bar of rest_lips_lower_four.bars.txt is reworded; R5 is read as it is
+worded, and its print says it was read on the re-written records. No byte of film changes by this; no second make. The standing pin
+records on agent/head-vince stay as they are.
+
+HOW THEY ARE WRITTEN: copies of the two tools (pipeline/heads/vince/tripo/shape_pins.py, shape_pins_points.py), of mouth_read.py and
+of the standing shape_pins.json in a folder of /tmp, run there over a folder holding the made film and the placed rough (blob
+b8de1b3f), with the standing records' own word for the commit (0db74d3a8f0acdb749ca40aa00d8c9b7ca3aa157) and no mend name (the
+standing record names none). Nothing is written in the tree by the tools. The read: rest_lips_skin_pins_compare.py as committed
+(43a3ccc7), unchanged.
+
+THE BARS
+  P1: every row of the new records that differs from the standing records belongs to point 5888, 5887, 5886 or 27816 on film, and
+      the rough's rows differ in 0 places. Read so: shape_pins.json new against standing, byte for byte: equal.
+      shape_pins.points.json: film "rest" taken apart into its 28,273 rows of 12 B: the rows that differ are 5888, 5887, 5886 and
+      27816 and no other; film "moves" in its 28,273 rows of 8 B: 0 differ; rough "points", "blob", "rest", "moves": equal; every
+      other line of the file equal, the one line film "blob" said by name (P2).
+  P2 (the lead's B5788): in the new points record the film's blob line equals the git blob of the made film as read by
+      git hash-object on that file; the standing record's film blob line equals the git blob of the placed film read the same
+      way; and the rough's blob line is equal in both records.
+  If P1 and P2 are both MET, R5 is read as it is worded, and the print says it was read on the re-written records.
+  If any other line or row differs: stop, no R5, mail which.
