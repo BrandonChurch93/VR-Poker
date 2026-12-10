@@ -1,0 +1,4 @@
+start probe tree bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 memory 7078 disk 3280 6:49:39 AM
+tree bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 own pair film db9ba1f1 rough 6d6ee6fb differs:  6:49:42 AM
+{"out":"/tmp/t1d/probe/probe_two_rough_peak_close.png","errors":0,"served":1,"passes":1}
+probe_two_rough_peak_close exit 0 sha 5c99ee7b 6:49:56 AM

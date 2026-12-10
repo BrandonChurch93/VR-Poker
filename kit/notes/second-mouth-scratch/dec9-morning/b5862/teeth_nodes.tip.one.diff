@@ -1,0 +1,37 @@
+--- /tmp/t1d/teeth_nodes.tip.before.py	2026-12-10 13:49:39.053249378 +0000
++++ /tmp/t1d/tip/pipeline/mouth/teeth_nodes.py	2026-12-10 13:49:39.077249378 +0000
+@@ -24,7 +24,7 @@
+ 
+ def main():
+     ap = argparse.ArgumentParser()
+-    ap.add_argument("src"); ap.add_argument("out"); ap.add_argument("--material", default="donnie_clay_teeth"); ap.add_argument("--report", default=None)
++    ap.add_argument("src"); ap.add_argument("out"); ap.add_argument("--material", default="donnie_clay_teeth"); ap.add_argument("--report", default=None); ap.add_argument("--one", default=None, help="SCRATCH td1 (B5862 (3)): lay the two rows as ONE draw of this name; off, the tool writes what it writes without the knob")
+     a = ap.parse_args()
+     g, b = glbio.load(a.src); rw = glbio.Rewriter(g, b)
+     for nm in NAMES.values():
+@@ -81,8 +81,15 @@
+             head_prim[key] = prim[key]
+     mesh["primitives"] = [head_prim]
+     report["head"].update({"trianglesAfter": int(len(keptF)), "pointsAfter": int(len(rows))})
++    if a.one:
++        # SCRATCH td1: the upper row's points and then the lower's, each in its own order; the lower's triangles point past the upper's points;
++        # every shape that moves either row, in the head's order; the mark _PART kept (1 upper, 2 lower); POSITION alone in the shapes, as the two draws
++        assert glbio.node_of(g, a.one)[1] is None, f"{a.src} holds a node named {a.one} already"
++        (_, r1, f1, m1), (_, r2, f2, m2) = new
++        new = [(a.one, np.concatenate([r1, r2]), np.concatenate([f1, f2 + len(r1)]), sorted(set(m1) | set(m2)))]
++        report["one"] = {"name": a.one, "points": int(len(r1) + len(r2)), "triangles": int(len(f1) + len(f2)), "shapes": len(new[0][3])}
+     for nm, rows_, F_, moving in new:
+-        p = lay(mat_i, rows_, F_, moving, False)
++        p = lay(mat_i, rows_, F_, moving, bool(a.one))
+         m = {"name": nm, "primitives": [p]}
+         extras = {k: v for k, v in mesh.get("extras", {}).items() if k not in ("targetNames", "mouthInside")}
+         if moving:
+@@ -98,7 +105,7 @@
+         parent["children"].append(len(g["nodes"]) - 1)
+     report["bytesBefore"] = Path(a.src).stat().st_size
+     report["bytesAfter"] = int(rw.write(a.out))
+-    report["drawsAdded"] = 2
++    report["drawsAdded"] = len(new)
+     if a.report:
+         json.dump(report, open(a.report, "w"), indent=1)
+     print(json.dumps(report))
