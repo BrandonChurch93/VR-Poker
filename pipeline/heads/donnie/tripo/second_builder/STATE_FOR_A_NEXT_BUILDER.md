@@ -849,3 +849,8 @@ State at 12:29 PM MT, Dec 9:
   led by), then a count in memory of a move along the seat's sight, rough and film. A scratch test of an ear tool
   (/dev/shm/sh/ear_move_arithmetic_on_the_rough.py, NOT committed) read 5 triangles turned at rest: put aside. Next queue
   number 1048.
+- 4:11 AM MT, Dec 10: B5792 (3) counted (job 1049, tool pushed first at 65ed9e4ad): the move along the seat's sight reads red
+  in memory on both tiers. Film: bar 3 his right 97 against 70; seat ours nearer over 3 mm 0, 1 at 26.3 and 3, 7 at 13.3.
+  Rough: bar 3 958, 594 against 790, 448; seat 13.3 4, 0; the seat mirrored at 13.3 7, 0. Stopped there; NO build; the ONE
+  build unspent; brows NOT MET by name. Next of my own list after the brows and the rough ears (put aside red by a scratch
+  count): the rough hairline (29 points over 3 mm), words with bars first, a count in memory, no build. Next queue number 1050.

@@ -2512,3 +2512,45 @@ ONE BAR MORE, on a view this move is not led by; the view and the number named f
    on film and on rough.
 If every bar read here is met in the count, I mail it and the lead rules on the ONE build. If not, I say which bar binds and by
 how much, and stop there. No build. The tool is a new file, pushed before its count.
+
+## 4:11 AM MT, Dec 10: the move along the seat's sight, COUNTED in memory: red on both tiers; NO build (B5792 (3))
+
+The tool was pushed before its run (65ed9e4ad); job 1049 ran it from that commit (0 files differing by its records).
+Proofs: `brow_move_along_the_seats_sight_arithmetic_standing_film.json` (repo film ecafd11e, greatest move held to 3.25 mm)
+and `brow_move_along_the_seats_sight_arithmetic_standing_rough.json` (repo rough 0ede6f9a, held to 3.00 mm). Led by the
+seat's picture at 13.3. A count in memory, not a file: no head file was written, none changed.
+
+MEASURED by the tool's print (his left brow, his right brow):
+
+| bar | film, rule S | film reads | rough, rule S | rough reads |
+|---|---|---|---|---|
+| 1 turned over, seven states | 0 in each | met | 0 in each | met |
+| 1 of area 0 among the moved; places split | 0; 0 | met | 0; 0 | met |
+| 1 against normals, after (before) | 1, 6, 11, 4, 3, 9, 2 (1, 6, 11, 6, 4, 11, 2) | met | 2, 2, 0, 2, 2, 3, 3 (the same) | met |
+| 2 front cells, ours before his over 3 mm | 0, 0 | met | 0, 0 | met |
+| 3 front cells, his before ours over 3 mm | 347, 97 against 357, 70 | RED on his right by 27 | 958, 594 against 790, 448 | RED by 168 and 146 |
+| 4 points outside the boxes; greatest move | 0; 2.962 mm | met | 0; 2.579 mm | met |
+| 6 seat 26.3, his nearer over 3 mm | 236, 105 (standing 322, 187) | met | 721, 532 (standing 986, 603) | met |
+| 6 seat 13.3, his nearer over 3 mm | 920, 408 (standing 1,261, 718) | met | 2,915, 2,060 (standing 3,892, 2,302) | no bar at 13.3 on rough |
+| 6 seat 26.3, ours nearer over 3 mm | 0, 1 against 0, 0 | RED by 1 px | 0, 0 | met |
+| 6 seat 13.3, ours nearer over 3 mm | 3, 7 against 0, 0 | RED by 3 and 7 px | 4, 0 against 0, 0 | RED by 4 px |
+| 8 the seat mirrored, 26.3, ours nearer over 3 mm | 0, 0 | met | 0, 0 | met |
+| 8 the seat mirrored, 13.3, ours nearer over 3 mm | 0, 0 | met | 7, 0 against 0, 0 | RED by 7 px |
+
+Points moved: film 83 (34 leaders, 78 neighbours moved, mean move 0.583 mm); rough 32 (18 leaders, 20 neighbours moved,
+mean 0.533 mm). Rule T made 0 rounds on both tiers (no front cell showed ours before his by over 3 mm), so T reads as S.
+The standing line of the same run gave the standing numbers of the earlier readers (film front 533, 190; seat 322, 187 and
+1,261, 718; rough front 1,277, 696; seat 986, 603 and 3,892, 2,302; ours nearer over 3 mm 0 everywhere). The seat mirrored,
+standing, his nearer over 3 mm: film 399, 109 at 26.3 and 1,548, 434 at 13.3; rough 784, 481 and 3,050, 1,838.
+
+WHICH BAR BINDS, and by how much:
+- Film: bar 3 on his right brow (97 against 70, over by 27 cells) and bar 6's seat line (1 px at 26.3; 3 and 7 px at 13.3
+  against 0).
+- Rough: bar 3 (958 and 594 against 790 and 448, over by 168 and 146 cells), bar 6's seat line at 13.3 (4 px against 0) and
+  bar 8 at 13.3 (7 px against 0).
+
+So by the count not every bar reads met on either tier. By B5792 (1) and (3): nothing is built on a rule whose count is
+red; I stop here on this move. The ONE build stays unspent. No bar is moved. The brows stay NOT MET by name, film and rough.
+
+UNKNOWN: where in the brows the px of ours nearer over 3 mm lie (not read); how the move would read in a drawn picture (no
+file was made); whether any other rule of a move meets all the bars.
