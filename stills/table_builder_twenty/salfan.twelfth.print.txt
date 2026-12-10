@@ -1,0 +1,9 @@
+Sal's fan on the first tick of "deal the draw" (seed 2, tick 31,056 on the men's merge), by the table's files alone on tree 49025ee7dfbe6363850f18bf2ceff40e0844f628, no night played and nothing drawn.
+The left hold's two places are STATED: from Sal's second's print (agent/sal2-collar-wing-bars 90b0530a, kit/notes/sal2/prints/b5694.1.card39.print.txt), [291, 833, -535] and [269, 837, -521] mm, whole mm.
+Reckoned: fanCardPose(salFanHoldAt(hold), i, 5), rowCardPose("Sal", i), fanWayPose at the share 11/12 (cards.ts). Headset: UNKNOWN.
+TW card 0 of 5, slot 0: row (14.0, 740.1, -255.0); in hand (300.3, 911.0, -515.8); hand to row 423.3 mm, a twelfth of it 35.3 mm; the hold's own step 26.4 mm; the card's step in the room from the hand's place of the step before to 11/12 of the way 59.0 mm
+TW card 1 of 5, slot 1: row (-8.0, 740.1, -255.0); in hand (286.6, 915.4, -511.6); hand to row 428.2 mm, a twelfth of it 35.7 mm; the hold's own step 26.4 mm; the card's step in the room from the hand's place of the step before to 11/12 of the way 59.4 mm
+TW card 2 of 5, slot 2: row (-30.0, 740.1, -255.0); in hand (272.1, 917.0, -508.2); hand to row 432.0 mm, a twelfth of it 36.0 mm; the hold's own step 26.4 mm; the card's step in the room from the hand's place of the step before to 11/12 of the way 59.8 mm
+TW card 3 of 5, slot 3: row (-52.0, 740.1, -255.0); in hand (257.3, 915.8, -505.8); hand to row 435.2 mm, a twelfth of it 36.3 mm; the hold's own step 26.4 mm; the card's step in the room from the hand's place of the step before to 11/12 of the way 60.1 mm
+TW card 4 of 5, slot 4: row (-74.0, 740.1, -255.0); in hand (242.9, 911.8, -504.4); hand to row 438.3 mm, a twelfth of it 36.5 mm; the hold's own step 26.4 mm; the card's step in the room from the hand's place of the step before to 11/12 of the way 60.5 mm
+      Tests  1 passed (1)
