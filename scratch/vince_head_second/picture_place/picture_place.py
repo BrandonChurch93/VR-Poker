@@ -2,6 +2,8 @@
 """picture_place.py <placed rough glb> <rough_fold_swap.px.print.txt (the four points' px)> [line]: a read by the file, no draw, writes nothing.
 With the word "line" the made triangles read the pictures as they would with AN ADDED POINT at 1776's place whose picture place is on the line
 1689 - 1767 at 1776's share along it (0.5337): a forecast by the file, nothing made.
+With a MADE rough glb in the word's stead the made triangles read the pictures by the made file's own rows: its triangles 4022 and 4023 must be
+[k, 1767, 1870] and [k, 1870, 1689], and the picture place of their corner k is taken from the made file's TEXCOORD_0 (rough_fold_point's A7).
 At each px of the close stills that lies in a made triangle ([1776, 1767, 1870], [1776, 1870, 1689]) the place in the head's pictures
 (TEXCOORD_0) that the MADE triangle reads there, and the place the PLACED triangle reads there (4023 [1689, 1767, 1870] where the px lies in
 it, else the sliver 4022 [1689, 1776, 1767]); px in both placed triangles (the fold's own) are set apart. The colour picture (his_colour) and
@@ -14,6 +16,14 @@ glb, pxprint = sys.argv[1:3]; LINE = len(sys.argv) > 3 and sys.argv[3] == "line"
 def acc(i, n):
     a = J["accessors"][i]; bv = J["bufferViews"][a["bufferView"]]; return np.frombuffer(b, "<f4", a["count"] * n, b0 + bv.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, n).astype(float)
 at = [p["attributes"] for m in J["meshes"] for p in m["primitives"] if p["attributes"].get("NORMAL") == 12][0]; UV = acc(at["TEXCOORD_0"], 2); UVM = UV.copy()
+if len(sys.argv) > 3 and not LINE:
+    mb = open(sys.argv[3], "rb").read(); ml = struct.unpack("<I", mb[12:16])[0]; MJ = json.loads(mb[20:20 + ml]); m0 = 20 + ml + 8
+    mp = [p for m in MJ["meshes"] for p in m["primitives"] if "TANGENT" in p["attributes"]][0]
+    def macc(i, n, ty="<f4"):
+        a = MJ["accessors"][i]; bv = MJ["bufferViews"][a["bufferView"]]; return np.frombuffer(mb, ty, a["count"] * n, m0 + bv.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, n)
+    MU = macc(mp["attributes"]["TEXCOORD_0"], 2).astype(float); mt = macc(mp["indices"], 3, "<u2"); k = int(mt[4022][0])
+    assert mt[4022].tolist() == [k, 1767, 1870] and mt[4023].tolist() == [k, 1870, 1689] and (MU[[1689, 1767, 1870, 1776]] == UV[[1689, 1767, 1870, 1776]]).all(), (mt[4022], mt[4023])
+    UVM[1776] = MU[k]; print("THE MADE FILE %s (%d B): its triangles 4022 %s and 4023 %s; their corner %d reads the pictures at (%.8f, %.8f) where 1776 reads them at (%.8f, %.8f); the other three corners' picture places are the placed's" % (sys.argv[3], len(mb), mt[4022].tolist(), mt[4023].tolist(), k, *MU[k], *UV[1776]))
 if LINE: UVM[1776] = UV[1689] * (1 - 0.5337) + UV[1767] * 0.5337; print("FORECAST with an added point: the made triangles' corner at 1776's place reads the pictures at (%.5f, %.5f) where 1776 reads them at (%.5f, %.5f)" % (*UVM[1776], *UV[1776]))
 def img(i):
     bv = J["bufferViews"][J["images"][i]["bufferView"]]; o = b0 + bv.get("byteOffset", 0); return np.asarray(Image.open(io.BytesIO(b[o:o + bv["byteLength"]])).convert("RGB")).astype(float)
