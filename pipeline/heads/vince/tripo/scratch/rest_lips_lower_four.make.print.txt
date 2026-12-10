@@ -1,0 +1,209 @@
+rest_lips_lower_four.make.print.txt -- Vince's head, FILM: the ONE scratch build of rest_lips_lower_four.bars.txt (B5805), every bar read.
+Written by /root/vince_head_second, clock read 4:42:47 AM MT, Dec 10, 2026. Every number MEASURED (run and read) unless said.
+The make: pipeline/heads/vince/tripo/scratch/rest_lips_lower_four_make.py (e25ab281), points 5888, 5887, 5886 and 27816 of the skin
+behind the lips each moved 0.15 mm up (0.1499 mm as float32) along (-0.011, 0.999, 0.034), POSITION rows alone; 5798, 5810 and 5943
+not moved. On /tmp alone; nothing placed; nothing named; the gate not run (B5805 (4)).
+Order on the branch: bars in force 817006ff -> the sum's driver 1ee1a1ab -> the sum's print 041050b9 (9 | 0 | 0 | 0 cells at 0.05 to
+0.20 mm: the least reading 0 is 0.10 mm; with one step of spare 0.15 mm) -> the make's tool e25ab281 -> the pin bars' words d508c3fc
+-> the reading tool of B5805 (6) 9cd43121 -> this print. Each tool pushed before its run.
+
+THE MAKE (make.out, as run):
+  point 5888: (-0.007914, -0.108250, 0.059819) -> (-0.007916, -0.108100, 0.059824) m; moved 0.1499 mm; row at bytes 151584..151595 of the file; others at its place: [27816]
+  point 5887: (-0.007951, -0.108253, 0.060432) -> (-0.007953, -0.108103, 0.060437) m; moved 0.1499 mm; row at bytes 151572..151583 of the file; others at its place: none
+  point 5886: (-0.007961, -0.108345, 0.060711) -> (-0.007963, -0.108195, 0.060716) m; moved 0.1499 mm; row at bytes 151560..151571 of the file; others at its place: none
+  point 27816: (-0.007914, -0.108250, 0.059819) -> (-0.007916, -0.108100, 0.059824) m; moved 0.1499 mm; row at bytes 414720..414731 of the file; others at its place: [5888]
+  R10: 5888 and 27816 stand at one place after the move too (their three numbers bit for bit equal): True; no other moved point has another at its place
+  placed: 9989532 B, sha256 e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9, blob ce2108cbbc380eef25c1ad16bf692e433231bf95
+  made:   9989532 B, sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843, blob 4bcaaff2541e780a61e9c549424e8c0e0a355568
+  R2: bytes that differ: 24, at 151560..414729 of the file; all inside the POSITION rows of points [5886, 5887, 5888, 27816]; the JSON part equal: True
+  R3: made 9989532 B against 9,989,532 B: +0 B
+
+  R1  row 996 on film (the head's own test): 0 | 0 | 0 | 0 cells of a tooth, the gums or the tongue in its four cells; row green: MET
+  R2  24 bytes differ, all inside the POSITION rows of 5886, 5887, 5888 and 27816; the JSON part equal: MET
+  R3  made film 9,989,532 B against 9,989,532 B: +0 B: MET
+  R4  the rough not written (blob b8de1b3f as placed); src, config, OWN_POSE not written: MET
+  R10 (as the lead changed its one sentence for this form, B5805 (3)): 5888 and 27816 stand at one place and are moved alike (their
+      three numbers bit for bit equal after the move); 5887 and 5886 have no other point at their place: MET
+
+THE PIN RECORDS WRITTEN AGAIN (bars rest_lips_lower_four.pins.bar.txt, d508c3fc, pushed before the make), on /tmp/vh/lower4/pins alone,
+by the head's own two tools (unchanged copies) over the made film and the placed rough, with the standing record's commit word
+(0db74d3a8f0acdb749ca40aa00d8c9b7ca3aa157) and no mend name. The standing records on agent/head-vince are as they were.
+  shape_pins.json new against standing: byte for byte EQUAL, 12,204 B.
+  shape_pins.points.json new against standing (rest_lips_skin_pins_compare.py as committed at 43a3ccc7, as run):
+    bytes standing 954278 new 954278
+    keys equal True
+    what equal
+    pairOf equal
+    pairBefore equal
+    shapePinsSha256 equal
+    withinM equal
+    shapes equal
+    film points 28273 28273 equal
+    film blob ce2108cbbc380eef25c1ad16bf692e433231bf95 4bcaaff2541e780a61e9c549424e8c0e0a355568 DIFFERS
+    film rest rows 28273 28273 differ 4 [5886, 5887, 5888, 27816]
+        5886 [-0.007961021736264229, -0.10834486037492752, 0.06071135774254799] [-0.007962672039866447, -0.10819500684738159, 0.06071645766496658] mm 0.149949366216112
+        5887 [-0.00795136857777834, -0.1082526370882988, 0.06043200194835663] [-0.007953018881380558, -0.10810278356075287, 0.06043710187077522] mm 0.149949366216112
+        5888 [-0.007914014160633087, -0.1082502231001854, 0.05981890484690666] [-0.007915664464235306, -0.10810036957263947, 0.059824004769325256] mm 0.149949366216112
+        27816 [-0.007914014160633087, -0.1082502231001854, 0.05981890484690666] [-0.007915664464235306, -0.10810036957263947, 0.059824004769325256] mm 0.149949366216112
+    film moves rows 28273 28273 differ 0 []
+    rough points 7439 7439 equal
+    rough blob b8de1b3f95d5de4ba7b3567688b892013957f8fc b8de1b3f95d5de4ba7b3567688b892013957f8fc equal
+    rough rest rows 7439 7439 differ 0 []
+    rough moves rows 7439 7439 differ 0 []
+  git hash-object on the made film: 4bcaaff2541e780a61e9c549424e8c0e0a355568; on the placed film: ce2108cbbc380eef25c1ad16bf692e433231bf95;
+  on the placed rough: b8de1b3f95d5de4ba7b3567688b892013957f8fc.
+  P1 (rows that differ belong to 5888, 5887, 5886 or 27816 on film; the rough's rows differ in 0 places; film "blob" said by name): MET
+  P2 (new film blob line = the made film's blob; standing film blob line = the placed film's blob; the rough's blob line equal): MET
+
+  R5  READ AS IT IS WORDED, ON THE RE-WRITTEN RECORDS (the made film and the new shape_pins.points.json copied into the game's
+      tree, the head's own test alone, 46 s, the tree put back after: the film's blob there ce2108cb again):
+        Tests 10 failed | 32 passed | 5 expected fail (47); the placed pair: 11 failed | 31 passed | 5 expected fail (47).
+        The 47 rows' marks side by side: one row differs, the 11th (film, "at rest none of the mouth's light parts shows between the
+        lips", row 996): red on placed, green on the make. The 10 red are the toothpick's five rows on each tier, as on placed.
+        The row of the pins ("every shape but the ones the mend names moves every point ...") green on both tiers.
+        The 47 rows' marks are also equal, row for row, to the closed second-form build's on its re-written records.
+      R5 on the re-written records: MET. (On the STANDING records it was not read for this build.)
+  R6  the faces' owner's three files, run as on placed (-t Vince), 152 s: 10 passed | 9 expected fail | 8 skipped; placed the same;
+      the 27 rows and marks equal, none red: MET
+      SAID BY ME: a first run of the three files, 158 s, was made without the name filter: 18 passed | 9 expected fail (27), none red;
+      the 19 rows that run on placed held equal marks, the 8 skipped on placed (Donnie's and Sal's own rows) ran and passed.
+
+  R7  the draws, ONE at a time, nothing beside. The widest speech shape: C6.07's jawOpen greatest 98 of 255 at frame 14: tick 14.
+      Draw A is the closed build's draw A (B5805 (5)): the placed film, blob ce2108cbbc380eef25c1ad16bf692e433231bf95, sha256
+        e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9; 3:37:18 to 3:43:09 AM, 350 s, exit 0.
+      Draw B (made film, blob 4bcaaff2): 4:32:47 to 4:38:35 AM, 347 s, exit 0. Before: memory 7,183 MB, root 2,523 MB, /dev/shm 3,979 MB.
+      Both by rest_lips_skin_drawG.sh as committed (903b418e), the same settings: --man Vince, film tier, 1280 x 720, cameras
+        close=0,1.25,0.898,-0.827,1.26,0,13.3 and seat=0,1.25,0.898,-0.859,1.23,0,70, faces rest, smile, laugh, speak, --line C6.21,
+        --speak C6.07 --speakTick 14, --preset hand.before-draw.
+      The read (rest_lips_skin_px.py, 903b418e), as run:
+    vince_film_close_laugh.png   draw A sha256 1e4a9ea189e92a4f.. | draw B fe9682a68b4712b2..
+       the page: tick 1260, line C6.21, action laugh; mesh head of 28273 points; triangles 36927 [5796, 5798, 5810], 16763 [5888, 5942, 5943]; camera fov 13.3; shapes in draw A and draw B equal: True
+       mouth weights: {"jawOpen": 0.36, "mouthSmileLeft": 1, "mouthSmileRight": 1, "mouthStretchLeft": 0.45, "mouthStretchRight": 0.45, "mouthLowerDownLeft": 0.2, "mouthLowerDownRight": 0.2, "mouthUpperUpLeft": 0.14, "mouthUpperUpRight": 0.14}
+       the five points px: {"5798": [508.24, 469.41], "5810": [521.35, 469.29], "5886": [508.31, 546.5], "5887": [508.38, 546.55], "5888": [508.49, 548.12]}; the slit's place: x 504..525 y 465..552
+       px that differ at all: 40 in the still; INSIDE the slit's place 40 (greatest 45 levels; paler by over 3.0 Lum 14, darker 8); OUTSIDE 0
+       R7b (counted and named, no bar): outside the slit's place 0 px differ, none, greatest 0 levels; paler by over 3.0 Lum 0, darker by over 3.0 Lum 0; greatest paler +0.0, greatest darker +0.0
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_close_rest.png   draw A sha256 74a1716ef9dc761e.. | draw B 9f5f920d6e35a716..
+       the page: tick 1260, line None, action idle; mesh head of 28273 points; triangles 36927 [5796, 5798, 5810], 16763 [5888, 5942, 5943]; camera fov 13.3; shapes in draw A and draw B equal: True
+       mouth weights: {}
+       the five points px: {"5798": [579.08, 476.94], "5810": [586.89, 474.78], "5886": [580.13, 477.13], "5887": [580.13, 476.83], "5888": [580.19, 476.76]}; the slit's place: x 575..590 y 470..481
+       px that differ at all: 45 in the still; INSIDE the slit's place 45 (greatest 75 levels; paler by over 3.0 Lum 23, darker 5); OUTSIDE 0
+       R7b (counted and named, no bar): outside the slit's place 0 px differ, none, greatest 0 levels; paler by over 3.0 Lum 0, darker by over 3.0 Lum 0; greatest paler +0.0, greatest darker +0.0
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_close_smile.png   draw A sha256 a32f0973eecf9fcf.. | draw B 3a92098d37aa361f..
+       the page: tick 1260, line None, action laugh; mesh head of 28273 points; triangles 36927 [5796, 5798, 5810], 16763 [5888, 5942, 5943]; camera fov 13.3; shapes in draw A and draw B equal: True
+       mouth weights: {"mouthSmileLeft": 0.4875, "mouthSmileRight": 0.4875}
+       the five points px: {"5798": [503.44, 462.43], "5810": [512.67, 458.49], "5886": [503.5, 464.04], "5887": [503.56, 463.8], "5888": [503.66, 463.82]}; the slit's place: x 499..516 y 454..468
+       px that differ at all: 48 in the still; INSIDE the slit's place 47 (greatest 32 levels; paler by over 3.0 Lum 7, darker 19); OUTSIDE 1
+       R7b (counted and named, no bar): outside the slit's place 1 px differ, x 498..498 y 463..463, greatest 11 levels; paler by over 3.0 Lum 0, darker by over 3.0 Lum 1; greatest paler +0.0, greatest darker -9.9
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_close_speak_t14.png   draw A sha256 866ae8df131596f9.. | draw B 8eed9cd8ef5b98f5..
+       the page: tick 1214, line C6.07, action idle; mesh head of 28273 points; triangles 36927 [5796, 5798, 5810], 16763 [5888, 5942, 5943]; camera fov 13.3; shapes in draw A and draw B equal: True
+       mouth weights: {"jawOpen": 0.3843, "mouthLeft": 0.0196, "vince_toothpickBite": 1}
+       the five points px: {"5798": [580.3, 469.44], "5810": [587.95, 469.37], "5886": [579.61, 526.03], "5887": [579.56, 525.98], "5888": [579.56, 527.3]}; the slit's place: x 575..591 y 465..531
+       px that differ at all: 2 in the still; INSIDE the slit's place 2 (greatest 7 levels; paler by over 3.0 Lum 2, darker 0); OUTSIDE 0
+       R7b (counted and named, no bar): outside the slit's place 0 px differ, none, greatest 0 levels; paler by over 3.0 Lum 0, darker by over 3.0 Lum 0; greatest paler +0.0, greatest darker +0.0
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_seat_laugh.png   draw A sha256 92e89d153893238f.. | draw B ce61ae4d761d511a..
+       the page: tick 1260, line C6.21, action laugh; mesh head of 28273 points; triangles 36927 [5796, 5798, 5810], 16763 [5888, 5942, 5943]; camera fov 70; shapes in draw A and draw B equal: True
+       mouth weights: {"jawOpen": 0.36, "mouthSmileLeft": 1, "mouthSmileRight": 1, "mouthStretchLeft": 0.45, "mouthStretchRight": 0.45, "mouthLowerDownLeft": 0.2, "mouthLowerDownRight": 0.2, "mouthUpperUpLeft": 0.14, "mouthUpperUpRight": 0.14}
+       the five points px: {"5798": [627.82, 365.72], "5810": [630, 365.7], "5886": [627.84, 378.52], "5887": [627.85, 378.53], "5888": [627.87, 378.79]}; the slit's place: x 625..632 y 363..380
+       px that differ at all: 2 in the still; INSIDE the slit's place 2 (greatest 20 levels; paler by over 3.0 Lum 0, darker 1); OUTSIDE 0
+       R7a (bar 0): outside the slit's place 0 px differ: MET
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_seat_rest.png   draw A sha256 c02ea7ec4138fa24.. | draw B 9a35bcdb143496be..
+       the page: tick 1260, line None, action idle; mesh head of 28273 points; triangles 36927 [5796, 5798, 5810], 16763 [5888, 5942, 5943]; camera fov 70; shapes in draw A and draw B equal: True
+       mouth weights: {}
+       the five points px: {"5798": [639.6, 366.97], "5810": [640.9, 366.62], "5886": [639.77, 367.01], "5887": [639.78, 366.96], "5888": [639.78, 366.94]}; the slit's place: x 637..642 y 364..369
+       px that differ at all: 4 in the still; INSIDE the slit's place 4 (greatest 10 levels; paler by over 3.0 Lum 3, darker 0); OUTSIDE 0
+       R7a (bar 0): outside the slit's place 0 px differ: MET
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_seat_smile.png   draw A sha256 68a8ef720380dda6.. | draw B 911b8677e6eb6a49..
+       the page: tick 1260, line None, action laugh; mesh head of 28273 points; triangles 36927 [5796, 5798, 5810], 16763 [5888, 5942, 5943]; camera fov 70; shapes in draw A and draw B equal: True
+       mouth weights: {"mouthSmileLeft": 0.4875, "mouthSmileRight": 0.4875}
+       the five points px: {"5798": [627.02, 364.56], "5810": [628.56, 363.9], "5886": [627.03, 364.82], "5887": [627.04, 364.78], "5888": [627.06, 364.79]}; the slit's place: x 625..630 y 361..366
+       px that differ at all: 2 in the still; INSIDE the slit's place 2 (greatest 1 levels; paler by over 3.0 Lum 0, darker 0); OUTSIDE 0
+       R7a (bar 0): outside the slit's place 0 px differ: MET
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    vince_film_seat_speak_t14.png   draw A sha256 3859dce6161a13b6.. | draw B 3859dce6161a13b6..
+       the page: tick 1214, line C6.07, action idle; mesh head of 28273 points; triangles 36927 [5796, 5798, 5810], 16763 [5888, 5942, 5943]; camera fov 70; shapes in draw A and draw B equal: True
+       mouth weights: {"jawOpen": 0.3843, "mouthLeft": 0.0196, "vince_toothpickBite": 1}
+       the five points px: {"5798": [639.8, 365.73], "5810": [641.08, 365.72], "5886": [639.69, 375.13], "5887": [639.68, 375.13], "5888": [639.68, 375.34]}; the slit's place: x 637..643 y 363..377
+       px that differ at all: 0 in the still; INSIDE the slit's place 0 (greatest 0 levels; paler by over 3.0 Lum 0, darker 0); OUTSIDE 0
+       R7a (bar 0): outside the slit's place 0 px differ: MET
+       R7c (bar 0): outside the slit's place, joined sets of 4 px or more darker by over 10.0 Lum: 0 (px darker by over 10.0 Lum: 0; the largest set 0 px): MET
+    R7a over the four seat stills: MET. R7c over the eight stills: MET.
+  R7a (seat stills, 0 px differ outside the slit's place): 0 | 0 | 0 | 0: MET
+  R7b (close stills, counted, no bar): rest 0 px, smile 1 px (at 498,463; 11 levels; darker by 9.9 Lum; darker by over 3.0 Lum 1,
+      paler 0), laugh 0, speech 0
+  R7c (no joined set of 4 px or more darker by over 10.0 Lum outside the slit's place, eight stills): 0 sets, 0 such px: MET
+
+  INSIDE THE SLIT'S PLACE (the lead's B5805 (6); NO BAR): the px in each close still that differ by over 10.0 Lum between the two
+  draws and which triangles they are of (rest_lips_lower_four_inside.py, 9cd43121, as run; the naming is by a FIT of the picture's
+  map on the page's printed px, the fit's greatest miss printed; facing and the page's smoothing are not read):
+    
+    vince_film_close_rest.png: the slit's place x 575..590 y 470..481; the fit's greatest miss 0.006 px, 2.894 px a mm; px inside that differ at all: 45; by over 10.0 Lum: 19 (darker in the make 2, paler 17)
+       px 586,474: Lum 59.6 -> 44.0 (-15.6) | draw A nearest: triangle 36927 [5796, 5798, 5810] skin behind the lips | draw B nearest: triangle 36927 [5796, 5798, 5810] skin behind the lips
+       px 580,475: Lum 4.0 -> 26.5 (+22.5) | draw A nearest: triangle 36914 [5779, 5759, 5781] skin behind the lips | draw B nearest: triangle 36914 [5779, 5759, 5781] skin behind the lips
+       px 581,475: Lum 52.6 -> 24.0 (-28.6) | draw A nearest: triangle 36914 [5779, 5759, 5781] skin behind the lips | draw B nearest: triangle 36914 [5779, 5759, 5781] skin behind the lips
+       px 582,475: Lum 20.7 -> 42.9 (+22.2) | draw A nearest: triangle 36915 [5779, 5781, 5796] skin behind the lips | draw B nearest: triangle 36915 [5779, 5781, 5796] skin behind the lips
+       px 583,475: Lum 44.3 -> 59.5 (+15.3) | draw A nearest: triangle 36927 [5796, 5798, 5810] skin behind the lips | draw B nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT
+       px 575,476: Lum 22.1 -> 42.7 (+20.6) | draw A nearest: triangle 37223 [6024, 5781, 5759] skin behind the lips | draw B nearest: triangle 37223 [6024, 5781, 5759] skin behind the lips
+       px 577,476: Lum 43.9 -> 60.3 (+16.3) | draw A nearest: triangle 37223 [6024, 5781, 5759] skin behind the lips | draw B nearest: triangle 37223 [6024, 5781, 5759] skin behind the lips
+       px 578,476: Lum 42.8 -> 101.6 (+58.7) | draw A nearest: triangle 37223 [6024, 5781, 5759] skin behind the lips | draw B nearest: triangle 37223 [6024, 5781, 5759] skin behind the lips
+       px 579,476: Lum 60.3 -> 120.3 (+60.0) | draw A nearest: triangle 36914 [5779, 5759, 5781] skin behind the lips | draw B nearest: triangle 36914 [5779, 5759, 5781] skin behind the lips
+       px 580,476: Lum 92.5 -> 137.5 (+45.1) | draw A nearest: triangle 36914 [5779, 5759, 5781] skin behind the lips | draw B nearest: triangle 36997 [5887, 5886, 27827] skin behind the lips, OF A MOVED POINT
+       px 581,476: Lum 97.5 -> 142.7 (+45.1) | draw A nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT | draw B nearest: triangle 36998 [5887, 27827, 27828] skin behind the lips, OF A MOVED POINT
+       px 583,476: Lum 107.2 -> 127.8 (+20.5) | draw A nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT | draw B nearest: triangle 37156 [27816, 5887, 27828] skin behind the lips, OF A MOVED POINT
+       px 584,476: Lum 103.2 -> 120.0 (+16.8) | draw A nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT | draw B nearest: triangle 37156 [27816, 5887, 27828] skin behind the lips, OF A MOVED POINT
+       px 585,476: Lum 98.0 -> 112.8 (+14.7) | draw A nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT | draw B nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT
+       px 586,476: Lum 93.5 -> 104.1 (+10.6) | draw A nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT | draw B nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT
+       px 587,476: Lum 90.4 -> 100.9 (+10.5) | draw A nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT | draw B nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT
+       px 576,477: Lum 119.3 -> 142.6 (+23.4) | draw A nearest: triangle 36985 [27815, 5884, 6011] skin behind the lips; under it, 1.52 mm behind, triangle 37155 [5887, 6014, 6013] skin behind the lips of a moved point | draw B nearest: triangle 36985 [27815, 5884, 6011] skin behind the lips; under it, 2.08 mm behind, triangle 37166 [27816, 6015, 6014] skin behind the lips of a moved point
+       px 577,477: Lum 119.0 -> 148.6 (+29.6) | draw A nearest: triangle 36985 [27815, 5884, 6011] skin behind the lips; under it, 1.94 mm behind, triangle 37166 [27816, 6015, 6014] skin behind the lips of a moved point | draw B nearest: triangle 36985 [27815, 5884, 6011] skin behind the lips; under it, 2.07 mm behind, triangle 37166 [27816, 6015, 6014] skin behind the lips of a moved point
+       px 578,477: Lum 129.4 -> 155.6 (+26.2) | draw A nearest: triangle 36985 [27815, 5884, 6011] skin behind the lips; under it, 1.90 mm behind, triangle 37166 [27816, 6015, 6014] skin behind the lips of a moved point | draw B nearest: triangle 36985 [27815, 5884, 6011] skin behind the lips; under it, 2.07 mm behind, triangle 37165 [27816, 27761, 6015] skin behind the lips of a moved point
+    
+    vince_film_close_smile.png: the slit's place x 499..516 y 454..468; the fit's greatest miss 0.004 px, 2.851 px a mm; px inside that differ at all: 47; by over 10.0 Lum: 15 (darker in the make 10, paler 5)
+       px 504,462: Lum 179.1 -> 166.8 (-12.4) | draw A nearest: triangle 49619 [18151, 18150, 18147] teeth_upper | draw B nearest: triangle 49619 [18151, 18150, 18147] teeth_upper
+       px 507,462: Lum 198.3 -> 181.2 (-17.2) | draw A nearest: triangle 49619 [18151, 18150, 18147] teeth_upper | draw B nearest: triangle 49619 [18151, 18150, 18147] teeth_upper
+       px 508,462: Lum 181.2 -> 159.8 (-21.4) | draw A nearest: triangle 16764 [5943, 5944, 5550] lip edge (behind and showing) | draw B nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT
+       px 509,462: Lum 151.2 -> 123.2 (-28.0) | draw A nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT | draw B nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT
+       px 500,463: Lum 170.7 -> 151.0 (-19.7) | draw A nearest: triangle 49619 [18151, 18150, 18147] teeth_upper | draw B nearest: triangle 49619 [18151, 18150, 18147] teeth_upper
+       px 501,463: Lum 182.3 -> 157.0 (-25.2) | draw A nearest: triangle 49619 [18151, 18150, 18147] teeth_upper | draw B nearest: triangle 49619 [18151, 18150, 18147] teeth_upper
+       px 502,463: Lum 182.5 -> 156.0 (-26.4) | draw A nearest: triangle 49619 [18151, 18150, 18147] teeth_upper | draw B nearest: triangle 36991 [5886, 5887, 6013] skin behind the lips, OF A MOVED POINT
+       px 503,463: Lum 199.4 -> 181.8 (-17.6) | draw A nearest: triangle 49619 [18151, 18150, 18147] teeth_upper | draw B nearest: triangle 36991 [5886, 5887, 6013] skin behind the lips, OF A MOVED POINT
+       px 504,463: Lum 191.8 -> 181.0 (-10.8) | draw A nearest: triangle 49619 [18151, 18150, 18147] teeth_upper | draw B nearest: triangle 36998 [5887, 27827, 27828] skin behind the lips, OF A MOVED POINT
+       px 505,463: Lum 176.1 -> 146.5 (-29.6) | draw A nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT | draw B nearest: triangle 36998 [5887, 27827, 27828] skin behind the lips, OF A MOVED POINT
+       px 507,463: Lum 112.0 -> 128.8 (+16.8) | draw A nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT | draw B nearest: triangle 36998 [5887, 27827, 27828] skin behind the lips, OF A MOVED POINT
+       px 508,463: Lum 112.5 -> 125.8 (+13.3) | draw A nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT | draw B nearest: triangle 36998 [5887, 27827, 27828] skin behind the lips, OF A MOVED POINT
+       px 509,463: Lum 108.5 -> 121.8 (+13.2) | draw A nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT | draw B nearest: triangle 36998 [5887, 27827, 27828] skin behind the lips, OF A MOVED POINT
+       px 510,463: Lum 108.0 -> 118.5 (+10.5) | draw A nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT | draw B nearest: triangle 36998 [5887, 27827, 27828] skin behind the lips, OF A MOVED POINT
+       px 511,463: Lum 105.0 -> 115.3 (+10.3) | draw A nearest: triangle 16763 [5888, 5942, 5943] lip edge (behind and showing), OF A MOVED POINT | draw B nearest: triangle 36998 [5887, 27827, 27828] skin behind the lips, OF A MOVED POINT
+    
+    vince_film_close_laugh.png: the slit's place x 504..525 y 465..552; the fit's greatest miss 0.022 px, 2.836 px a mm; px inside that differ at all: 40; by over 10.0 Lum: 16 (darker in the make 8, paler 8)
+       px 504,545: Lum 53.0 -> 64.1 (+11.1) | draw A nearest: triangle 45663 [16224, 16134, 16160] tongue | draw B nearest: triangle 45663 [16224, 16134, 16160] tongue
+       px 506,545: Lum 43.1 -> 55.9 (+12.8) | draw A nearest: triangle 45663 [16224, 16134, 16160] tongue | draw B nearest: triangle 45663 [16224, 16134, 16160] tongue
+       px 507,545: Lum 44.1 -> 56.2 (+12.1) | draw A nearest: triangle 45663 [16224, 16134, 16160] tongue | draw B nearest: triangle 45663 [16224, 16134, 16160] tongue
+       px 508,545: Lum 30.5 -> 56.9 (+26.4) | draw A nearest: triangle 45663 [16224, 16134, 16160] tongue | draw B nearest: triangle 45663 [16224, 16134, 16160] tongue
+       px 509,545: Lum 30.5 -> 56.2 (+25.7) | draw A nearest: triangle 45663 [16224, 16134, 16160] tongue | draw B nearest: triangle 45663 [16224, 16134, 16160] tongue
+       px 510,545: Lum 71.7 -> 56.2 (-15.5) | draw A nearest: triangle 45663 [16224, 16134, 16160] tongue | draw B nearest: triangle 45663 [16224, 16134, 16160] tongue
+       px 513,545: Lum 113.7 -> 82.7 (-31.0) | draw A nearest: triangle 45663 [16224, 16134, 16160] tongue | draw B nearest: triangle 45663 [16224, 16134, 16160] tongue
+       px 514,545: Lum 152.1 -> 109.6 (-42.5) | draw A nearest: triangle 45663 [16224, 16134, 16160] tongue | draw B nearest: triangle 45663 [16224, 16134, 16160] tongue
+       px 515,545: Lum 158.3 -> 124.4 (-33.9) | draw A nearest: triangle 45663 [16224, 16134, 16160] tongue | draw B nearest: triangle 45663 [16224, 16134, 16160] tongue
+       px 516,545: Lum 118.0 -> 128.2 (+10.1) | draw A nearest: triangle 16764 [5943, 5944, 5550] lip edge (behind and showing) | draw B nearest: triangle 36998 [5887, 27827, 27828] skin behind the lips, OF A MOVED POINT
+       px 505,546: Lum 121.9 -> 132.7 (+10.8) | draw A nearest: triangle 16668 [5880, 5883, 6010] lip edge (behind and showing); under it, 0.93 mm behind, triangle 37155 [5887, 6014, 6013] skin behind the lips of a moved point | draw B nearest: triangle 16668 [5880, 5883, 6010] lip edge (behind and showing); under it, 1.06 mm behind, triangle 37154 [5887, 27816, 6014] skin behind the lips of a moved point
+       px 506,546: Lum 107.0 -> 125.8 (+18.8) | draw A nearest: triangle 36985 [27815, 5884, 6011] skin behind the lips; under it, 0.74 mm behind, triangle 37155 [5887, 6014, 6013] skin behind the lips of a moved point | draw B nearest: triangle 36985 [27815, 5884, 6011] skin behind the lips; under it, 0.89 mm behind, triangle 37154 [5887, 27816, 6014] skin behind the lips of a moved point
+       px 511,546: Lum 148.5 -> 134.3 (-14.2) | draw A nearest: triangle 36995 [5884, 27815, 27826] skin behind the lips; under it, 0.69 mm behind, triangle 37156 [27816, 5887, 27828] skin behind the lips of a moved point | draw B nearest: triangle 36995 [5884, 27815, 27826] skin behind the lips; under it, 0.80 mm behind, triangle 37156 [27816, 5887, 27828] skin behind the lips of a moved point
+       px 512,546: Lum 172.3 -> 138.0 (-34.2) | draw A nearest: triangle 36995 [5884, 27815, 27826] skin behind the lips; under it, 0.76 mm behind, triangle 37156 [27816, 5887, 27828] skin behind the lips of a moved point | draw B nearest: triangle 36995 [5884, 27815, 27826] skin behind the lips; under it, 0.86 mm behind, triangle 37156 [27816, 5887, 27828] skin behind the lips of a moved point
+       px 513,546: Lum 149.0 -> 137.3 (-11.8) | draw A nearest: triangle 36995 [5884, 27815, 27826] skin behind the lips; under it, 0.82 mm behind, triangle 37156 [27816, 5887, 27828] skin behind the lips of a moved point | draw B nearest: triangle 36995 [5884, 27815, 27826] skin behind the lips; under it, 0.91 mm behind, triangle 37156 [27816, 5887, 27828] skin behind the lips of a moved point
+       px 514,546: Lum 148.0 -> 137.0 (-11.0) | draw A nearest: triangle 36995 [5884, 27815, 27826] skin behind the lips; under it, 0.88 mm behind, triangle 37156 [27816, 5887, 27828] skin behind the lips of a moved point | draw B nearest: triangle 36995 [5884, 27815, 27826] skin behind the lips; under it, 0.96 mm behind, triangle 37156 [27816, 5887, 27828] skin behind the lips of a moved point
+    
+    vince_film_close_speak_t14.png: the slit's place x 575..591 y 465..531; the fit's greatest miss 0.020 px, 2.883 px a mm; px inside that differ at all: 2; by over 10.0 Lum: 0 (darker in the make 0, paler 0)
+  In short (counted from the lines above): by over 10.0 Lum: rest 19 px (2 darker in the make, 17 paler), smile 15 (10 darker, 5
+  paler), laugh 16 (8 darker, 8 paler), speech 0. Seat stills, px that differ at all inside: rest 4, smile 2, laugh 2, speech 0.
+
+  R8 (the gate) NOT RUN and R9 (B446) NOT RUN: by the lead's word (B5805 (4): the gate not run, named to no one).
+
+READ: R1, R2, R3, R4, R5 (on the re-written records), R6, R7a, R7c, R10, P1, P2: MET. R7b counted, no bar. R8, R9 NOT RUN.
+Line 6 stays NOT MET by name on the PLACED pair (film, 38 cells) until the lead places another. The made film and the re-written
+record stay on /tmp; nothing placed; nothing named. One sheet by lot goes to the clerk (B5805 (6)); the key stays with the builder.
