@@ -3,9 +3,9 @@
  "barMm": 60,
  "insideMm": 2,
  "bodies": {
-  "vince-body.rough.glb": "7449c25d72a33951b0c1af7075a15f645423d4268d5b80d254920eaab2fa5b66",
+  "vince-body.rough.glb": "b58801683672517e0048d764337dc015bbf553e32d3b22a9bc1ff3cc9b50b10a",
   "donnie-body.rough.glb": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",
-  "vince-body.film.glb": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
+  "vince-body.film.glb": "b026b3946d8e27f3be815572b6d6c6781c44fdd8387597c37a65309cc24da38b",
   "donnie-body.film.glb": "5a7e305471ad24abd21dfc0ea6d3367968fc6dbe3b78808b04974d80732c8737"
  },
  "band": {
@@ -44,18 +44,18 @@
    "yawAtRest": -20,
    "R": {
     "stepsOver": 0,
-    "longestMm": 57.7,
+    "longestMm": 59.9,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 57.7
+     "longestMm": 58.8
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.2
+     "longestMm": 51.2
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.4
+     "longestMm": 59.9
     },
     "rest": {
      "stepsOver": 0,
@@ -64,10 +64,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 42.1,
+    "longestMm": 56.9,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 42.1
+     "longestMm": 53.9
     },
     "between": {
      "stepsOver": 0,
@@ -75,7 +75,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 56.9
     },
     "rest": {
      "stepsOver": 0,
@@ -83,13 +83,13 @@
     }
    },
    "hand": {
-    "reads": 128,
+    "reads": 72,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -103,18 +103,18 @@
    "yawAtRest": -16.8,
    "R": {
     "stepsOver": 0,
-    "longestMm": 56.2,
+    "longestMm": 59.8,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 56.2
+     "longestMm": 57.9
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.2
+     "longestMm": 51.2
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.4
+     "longestMm": 59.8
     },
     "rest": {
      "stepsOver": 0,
@@ -123,10 +123,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 40.5,
+    "longestMm": 55.6,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 40.5
+     "longestMm": 52.2
     },
     "between": {
      "stepsOver": 0,
@@ -134,7 +134,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 55.6
     },
     "rest": {
      "stepsOver": 0,
@@ -142,13 +142,13 @@
     }
    },
    "hand": {
-    "reads": 146,
+    "reads": 72,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -162,18 +162,18 @@
    "yawAtRest": -16.1,
    "R": {
     "stepsOver": 0,
-    "longestMm": 56.1,
+    "longestMm": 59.8,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 56.1
+     "longestMm": 57.6
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.2
+     "longestMm": 51.2
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.4
+     "longestMm": 59.8
     },
     "rest": {
      "stepsOver": 0,
@@ -182,10 +182,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 40.4,
+    "longestMm": 55.5,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 40.4
+     "longestMm": 52
     },
     "between": {
      "stepsOver": 0,
@@ -193,7 +193,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 55.5
     },
     "rest": {
      "stepsOver": 0,
@@ -201,13 +201,13 @@
     }
    },
    "hand": {
-    "reads": 146,
+    "reads": 72,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -221,18 +221,18 @@
    "yawAtRest": -11.9,
    "R": {
     "stepsOver": 0,
-    "longestMm": 55.4,
+    "longestMm": 59.8,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 55.2
+     "longestMm": 56
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.2
+     "longestMm": 51.2
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.4
+     "longestMm": 59.8
     },
     "rest": {
      "stepsOver": 0,
@@ -241,10 +241,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 39.5,
+    "longestMm": 55.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 39.5
+     "longestMm": 50.6
     },
     "between": {
      "stepsOver": 0,
@@ -252,7 +252,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 36.8
+     "longestMm": 55.2
     },
     "rest": {
      "stepsOver": 0,
@@ -260,13 +260,13 @@
     }
    },
    "hand": {
-    "reads": 153,
+    "reads": 86,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -280,18 +280,18 @@
    "yawAtRest": -9.1,
    "R": {
     "stepsOver": 0,
-    "longestMm": 54.7,
+    "longestMm": 58.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54.7
+     "longestMm": 55.1
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.2
+     "longestMm": 51.2
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 53.3
+     "longestMm": 58.2
     },
     "rest": {
      "stepsOver": 0,
@@ -300,10 +300,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.9,
+    "longestMm": 54.4,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.9
+     "longestMm": 49.6
     },
     "between": {
      "stepsOver": 0,
@@ -311,7 +311,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 36.8
+     "longestMm": 54.4
     },
     "rest": {
      "stepsOver": 0,
@@ -319,13 +319,13 @@
     }
    },
    "hand": {
-    "reads": 182,
+    "reads": 90,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -339,18 +339,18 @@
    "yawAtRest": -5.9,
    "R": {
     "stepsOver": 0,
-    "longestMm": 54,
+    "longestMm": 56.5,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54
+     "longestMm": 54.2
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.2
+     "longestMm": 51.2
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 53.1
+     "longestMm": 56.5
     },
     "rest": {
      "stepsOver": 0,
@@ -359,10 +359,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.2,
+    "longestMm": 53.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.2
+     "longestMm": 48.5
     },
     "between": {
      "stepsOver": 0,
@@ -370,7 +370,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 36.7
+     "longestMm": 53.2
     },
     "rest": {
      "stepsOver": 0,
@@ -378,13 +378,13 @@
     }
    },
    "hand": {
-    "reads": 188,
+    "reads": 98,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -398,18 +398,18 @@
    "yawAtRest": -3,
    "R": {
     "stepsOver": 0,
-    "longestMm": 53.5,
+    "longestMm": 55.3,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 53.5
+     "longestMm": 53.7
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.2
+     "longestMm": 51.2
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 52.9
+     "longestMm": 55.3
     },
     "rest": {
      "stepsOver": 0,
@@ -418,10 +418,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 37.6,
+    "longestMm": 52.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 37.6
+     "longestMm": 47.6
     },
     "between": {
      "stepsOver": 0,
@@ -429,7 +429,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 36.6
+     "longestMm": 52.2
     },
     "rest": {
      "stepsOver": 0,
@@ -437,13 +437,13 @@
     }
    },
    "hand": {
-    "reads": 200,
+    "reads": 114,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -457,18 +457,18 @@
    "yawAtRest": 0,
    "R": {
     "stepsOver": 0,
-    "longestMm": 52.7,
+    "longestMm": 54.1,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 52.7
+     "longestMm": 53.3
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.2
+     "longestMm": 51.2
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 52.7
+     "longestMm": 54.1
     },
     "rest": {
      "stepsOver": 0,
@@ -477,10 +477,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 36.8,
+    "longestMm": 51.1,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 36.8
+     "longestMm": 46.7
     },
     "between": {
      "stepsOver": 0,
@@ -488,7 +488,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 36.5
+     "longestMm": 51.1
     },
     "rest": {
      "stepsOver": 0,
@@ -496,13 +496,13 @@
     }
    },
    "hand": {
-    "reads": 226,
+    "reads": 118,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -516,18 +516,18 @@
    "yawAtRest": 2.2,
    "R": {
     "stepsOver": 0,
-    "longestMm": 55.5,
+    "longestMm": 53.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54.2
+     "longestMm": 53.2
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.2
+     "longestMm": 51.2
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.5
+     "longestMm": 52.8
     },
     "rest": {
      "stepsOver": 0,
@@ -536,10 +536,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.3,
+    "longestMm": 50.4,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.3
+     "longestMm": 47.4
     },
     "between": {
      "stepsOver": 0,
@@ -547,7 +547,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 50.4
     },
     "rest": {
      "stepsOver": 0,
@@ -555,13 +555,13 @@
     }
    },
    "hand": {
-    "reads": 242,
+    "reads": 128,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -575,18 +575,18 @@
    "yawAtRest": 2.2,
    "R": {
     "stepsOver": 0,
-    "longestMm": 55.5,
+    "longestMm": 53.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54.2
+     "longestMm": 53.2
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.2
+     "longestMm": 51.2
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.5
+     "longestMm": 52.8
     },
     "rest": {
      "stepsOver": 0,
@@ -595,10 +595,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.3,
+    "longestMm": 50.4,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.3
+     "longestMm": 47.4
     },
     "between": {
      "stepsOver": 0,
@@ -606,7 +606,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 50.4
     },
     "rest": {
      "stepsOver": 0,
@@ -614,13 +614,13 @@
     }
    },
    "hand": {
-    "reads": 242,
+    "reads": 128,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -634,18 +634,18 @@
    "yawAtRest": 2.2,
    "R": {
     "stepsOver": 0,
-    "longestMm": 55.5,
+    "longestMm": 53.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54.2
+     "longestMm": 53.2
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.2
+     "longestMm": 51.2
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.5
+     "longestMm": 52.8
     },
     "rest": {
      "stepsOver": 0,
@@ -654,10 +654,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.3,
+    "longestMm": 50.4,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.3
+     "longestMm": 47.4
     },
     "between": {
      "stepsOver": 0,
@@ -665,7 +665,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 50.4
     },
     "rest": {
      "stepsOver": 0,
@@ -673,13 +673,13 @@
     }
    },
    "hand": {
-    "reads": 242,
+    "reads": 128,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -693,18 +693,18 @@
    "yawAtRest": 2.2,
    "R": {
     "stepsOver": 0,
-    "longestMm": 55.5,
+    "longestMm": 53.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54.2
+     "longestMm": 53.2
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.2
+     "longestMm": 51.2
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.5
+     "longestMm": 52.8
     },
     "rest": {
      "stepsOver": 0,
@@ -713,10 +713,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.3,
+    "longestMm": 50.4,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.3
+     "longestMm": 47.4
     },
     "between": {
      "stepsOver": 0,
@@ -724,7 +724,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 50.4
     },
     "rest": {
      "stepsOver": 0,
@@ -732,13 +732,13 @@
     }
    },
    "hand": {
-    "reads": 242,
+    "reads": 128,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -752,18 +752,18 @@
    "yawAtRest": 2.2,
    "R": {
     "stepsOver": 0,
-    "longestMm": 55.5,
+    "longestMm": 53.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54.2
+     "longestMm": 53.2
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.2
+     "longestMm": 51.2
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.5
+     "longestMm": 52.8
     },
     "rest": {
      "stepsOver": 0,
@@ -772,10 +772,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.3,
+    "longestMm": 50.4,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.3
+     "longestMm": 47.4
     },
     "between": {
      "stepsOver": 0,
@@ -783,7 +783,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 50.4
     },
     "rest": {
      "stepsOver": 0,
@@ -791,13 +791,13 @@
     }
    },
    "hand": {
-    "reads": 242,
+    "reads": 128,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -811,18 +811,18 @@
    "yawAtRest": 2.2,
    "R": {
     "stepsOver": 0,
-    "longestMm": 55.5,
+    "longestMm": 53.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54.2
+     "longestMm": 53.2
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.2
+     "longestMm": 51.2
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.5
+     "longestMm": 52.8
     },
     "rest": {
      "stepsOver": 0,
@@ -831,10 +831,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.3,
+    "longestMm": 50.4,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.3
+     "longestMm": 47.4
     },
     "between": {
      "stepsOver": 0,
@@ -842,7 +842,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 50.4
     },
     "rest": {
      "stepsOver": 0,
@@ -850,13 +850,13 @@
     }
    },
    "hand": {
-    "reads": 242,
+    "reads": 128,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -870,18 +870,18 @@
    "yawAtRest": 2.2,
    "R": {
     "stepsOver": 0,
-    "longestMm": 55.5,
+    "longestMm": 53.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54.2
+     "longestMm": 53.2
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.2
+     "longestMm": 51.2
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.5
+     "longestMm": 52.8
     },
     "rest": {
      "stepsOver": 0,
@@ -890,10 +890,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.3,
+    "longestMm": 50.4,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.3
+     "longestMm": 47.4
     },
     "between": {
      "stepsOver": 0,
@@ -901,7 +901,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 50.4
     },
     "rest": {
      "stepsOver": 0,
@@ -909,13 +909,13 @@
     }
    },
    "hand": {
-    "reads": 242,
+    "reads": 128,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -1814,18 +1814,18 @@
    "yawAtRest": -20,
    "R": {
     "stepsOver": 0,
-    "longestMm": 57.7,
+    "longestMm": 59.9,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 57.7
+     "longestMm": 58.8
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.4
+     "longestMm": 51.4
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.4
+     "longestMm": 59.9
     },
     "rest": {
      "stepsOver": 0,
@@ -1834,10 +1834,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 42.1,
+    "longestMm": 56.9,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 42.1
+     "longestMm": 53.9
     },
     "between": {
      "stepsOver": 0,
@@ -1845,7 +1845,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 56.9
     },
     "rest": {
      "stepsOver": 0,
@@ -1853,13 +1853,13 @@
     }
    },
    "hand": {
-    "reads": 128,
+    "reads": 72,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -1873,18 +1873,18 @@
    "yawAtRest": -16.8,
    "R": {
     "stepsOver": 0,
-    "longestMm": 56.2,
+    "longestMm": 59.8,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 56.2
+     "longestMm": 57.9
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.4
+     "longestMm": 51.4
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.4
+     "longestMm": 59.8
     },
     "rest": {
      "stepsOver": 0,
@@ -1893,10 +1893,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 40.5,
+    "longestMm": 55.6,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 40.5
+     "longestMm": 52.2
     },
     "between": {
      "stepsOver": 0,
@@ -1904,7 +1904,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 55.6
     },
     "rest": {
      "stepsOver": 0,
@@ -1912,13 +1912,13 @@
     }
    },
    "hand": {
-    "reads": 146,
+    "reads": 72,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -1932,18 +1932,18 @@
    "yawAtRest": -16.1,
    "R": {
     "stepsOver": 0,
-    "longestMm": 56.1,
+    "longestMm": 59.8,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 56.1
+     "longestMm": 57.6
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.4
+     "longestMm": 51.4
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.4
+     "longestMm": 59.8
     },
     "rest": {
      "stepsOver": 0,
@@ -1952,10 +1952,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 40.4,
+    "longestMm": 55.5,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 40.4
+     "longestMm": 52
     },
     "between": {
      "stepsOver": 0,
@@ -1963,7 +1963,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 55.5
     },
     "rest": {
      "stepsOver": 0,
@@ -1971,13 +1971,13 @@
     }
    },
    "hand": {
-    "reads": 146,
+    "reads": 72,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -1991,18 +1991,18 @@
    "yawAtRest": -11.9,
    "R": {
     "stepsOver": 0,
-    "longestMm": 55.4,
+    "longestMm": 59.8,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 55.2
+     "longestMm": 56
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.4
+     "longestMm": 51.4
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.4
+     "longestMm": 59.8
     },
     "rest": {
      "stepsOver": 0,
@@ -2011,10 +2011,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 39.5,
+    "longestMm": 55.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 39.5
+     "longestMm": 50.6
     },
     "between": {
      "stepsOver": 0,
@@ -2022,7 +2022,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 36.8
+     "longestMm": 55.2
     },
     "rest": {
      "stepsOver": 0,
@@ -2030,13 +2030,13 @@
     }
    },
    "hand": {
-    "reads": 153,
+    "reads": 86,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -2050,18 +2050,18 @@
    "yawAtRest": -9.1,
    "R": {
     "stepsOver": 0,
-    "longestMm": 54.7,
+    "longestMm": 58.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54.7
+     "longestMm": 55.1
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.4
+     "longestMm": 51.4
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 53.3
+     "longestMm": 58.2
     },
     "rest": {
      "stepsOver": 0,
@@ -2070,10 +2070,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.9,
+    "longestMm": 54.4,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.9
+     "longestMm": 49.6
     },
     "between": {
      "stepsOver": 0,
@@ -2081,7 +2081,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 36.8
+     "longestMm": 54.4
     },
     "rest": {
      "stepsOver": 0,
@@ -2089,13 +2089,13 @@
     }
    },
    "hand": {
-    "reads": 182,
+    "reads": 90,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -2109,18 +2109,18 @@
    "yawAtRest": -5.9,
    "R": {
     "stepsOver": 0,
-    "longestMm": 54,
+    "longestMm": 56.5,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54
+     "longestMm": 54.2
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.4
+     "longestMm": 51.4
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 53.1
+     "longestMm": 56.5
     },
     "rest": {
      "stepsOver": 0,
@@ -2129,10 +2129,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.2,
+    "longestMm": 53.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.2
+     "longestMm": 48.5
     },
     "between": {
      "stepsOver": 0,
@@ -2140,7 +2140,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 36.7
+     "longestMm": 53.2
     },
     "rest": {
      "stepsOver": 0,
@@ -2148,13 +2148,13 @@
     }
    },
    "hand": {
-    "reads": 188,
+    "reads": 98,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -2168,18 +2168,18 @@
    "yawAtRest": -3,
    "R": {
     "stepsOver": 0,
-    "longestMm": 53.5,
+    "longestMm": 55.3,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 53.5
+     "longestMm": 53.7
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.4
+     "longestMm": 51.4
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 52.9
+     "longestMm": 55.3
     },
     "rest": {
      "stepsOver": 0,
@@ -2188,10 +2188,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 37.6,
+    "longestMm": 52.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 37.6
+     "longestMm": 47.6
     },
     "between": {
      "stepsOver": 0,
@@ -2199,7 +2199,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 36.6
+     "longestMm": 52.2
     },
     "rest": {
      "stepsOver": 0,
@@ -2207,13 +2207,13 @@
     }
    },
    "hand": {
-    "reads": 200,
+    "reads": 114,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -2227,18 +2227,18 @@
    "yawAtRest": 0,
    "R": {
     "stepsOver": 0,
-    "longestMm": 52.7,
+    "longestMm": 54.1,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 52.7
+     "longestMm": 53.3
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.4
+     "longestMm": 51.4
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 52.7
+     "longestMm": 54.1
     },
     "rest": {
      "stepsOver": 0,
@@ -2247,10 +2247,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 36.8,
+    "longestMm": 51.1,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 36.8
+     "longestMm": 46.7
     },
     "between": {
      "stepsOver": 0,
@@ -2258,7 +2258,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 36.5
+     "longestMm": 51.1
     },
     "rest": {
      "stepsOver": 0,
@@ -2266,13 +2266,13 @@
     }
    },
    "hand": {
-    "reads": 226,
+    "reads": 118,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -2286,18 +2286,18 @@
    "yawAtRest": 2.2,
    "R": {
     "stepsOver": 0,
-    "longestMm": 55.5,
+    "longestMm": 53.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54.2
+     "longestMm": 53.2
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.4
+     "longestMm": 51.4
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.5
+     "longestMm": 52.8
     },
     "rest": {
      "stepsOver": 0,
@@ -2306,10 +2306,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.3,
+    "longestMm": 50.4,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.3
+     "longestMm": 47.4
     },
     "between": {
      "stepsOver": 0,
@@ -2317,7 +2317,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 50.4
     },
     "rest": {
      "stepsOver": 0,
@@ -2325,13 +2325,13 @@
     }
    },
    "hand": {
-    "reads": 242,
+    "reads": 128,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -2345,18 +2345,18 @@
    "yawAtRest": 2.2,
    "R": {
     "stepsOver": 0,
-    "longestMm": 55.5,
+    "longestMm": 53.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54.2
+     "longestMm": 53.2
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.4
+     "longestMm": 51.4
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.5
+     "longestMm": 52.8
     },
     "rest": {
      "stepsOver": 0,
@@ -2365,10 +2365,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.3,
+    "longestMm": 50.4,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.3
+     "longestMm": 47.4
     },
     "between": {
      "stepsOver": 0,
@@ -2376,7 +2376,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 50.4
     },
     "rest": {
      "stepsOver": 0,
@@ -2384,13 +2384,13 @@
     }
    },
    "hand": {
-    "reads": 242,
+    "reads": 128,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -2404,18 +2404,18 @@
    "yawAtRest": 2.2,
    "R": {
     "stepsOver": 0,
-    "longestMm": 55.5,
+    "longestMm": 53.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54.2
+     "longestMm": 53.2
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.4
+     "longestMm": 51.4
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.5
+     "longestMm": 52.8
     },
     "rest": {
      "stepsOver": 0,
@@ -2424,10 +2424,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.3,
+    "longestMm": 50.4,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.3
+     "longestMm": 47.4
     },
     "between": {
      "stepsOver": 0,
@@ -2435,7 +2435,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 50.4
     },
     "rest": {
      "stepsOver": 0,
@@ -2443,13 +2443,13 @@
     }
    },
    "hand": {
-    "reads": 242,
+    "reads": 128,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -2463,18 +2463,18 @@
    "yawAtRest": 2.2,
    "R": {
     "stepsOver": 0,
-    "longestMm": 55.5,
+    "longestMm": 53.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54.2
+     "longestMm": 53.2
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.4
+     "longestMm": 51.4
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.5
+     "longestMm": 52.8
     },
     "rest": {
      "stepsOver": 0,
@@ -2483,10 +2483,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.3,
+    "longestMm": 50.4,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.3
+     "longestMm": 47.4
     },
     "between": {
      "stepsOver": 0,
@@ -2494,7 +2494,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 50.4
     },
     "rest": {
      "stepsOver": 0,
@@ -2502,13 +2502,13 @@
     }
    },
    "hand": {
-    "reads": 242,
+    "reads": 128,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -2522,18 +2522,18 @@
    "yawAtRest": 2.2,
    "R": {
     "stepsOver": 0,
-    "longestMm": 55.5,
+    "longestMm": 53.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54.2
+     "longestMm": 53.2
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.4
+     "longestMm": 51.4
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.5
+     "longestMm": 52.8
     },
     "rest": {
      "stepsOver": 0,
@@ -2542,10 +2542,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.3,
+    "longestMm": 50.4,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.3
+     "longestMm": 47.4
     },
     "between": {
      "stepsOver": 0,
@@ -2553,7 +2553,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 50.4
     },
     "rest": {
      "stepsOver": 0,
@@ -2561,13 +2561,13 @@
     }
    },
    "hand": {
-    "reads": 242,
+    "reads": 128,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -2581,18 +2581,18 @@
    "yawAtRest": 2.2,
    "R": {
     "stepsOver": 0,
-    "longestMm": 55.5,
+    "longestMm": 53.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54.2
+     "longestMm": 53.2
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.4
+     "longestMm": 51.4
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.5
+     "longestMm": 52.8
     },
     "rest": {
      "stepsOver": 0,
@@ -2601,10 +2601,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.3,
+    "longestMm": 50.4,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.3
+     "longestMm": 47.4
     },
     "between": {
      "stepsOver": 0,
@@ -2612,7 +2612,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 50.4
     },
     "rest": {
      "stepsOver": 0,
@@ -2620,13 +2620,13 @@
     }
    },
    "hand": {
-    "reads": 242,
+    "reads": 128,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
@@ -2640,18 +2640,18 @@
    "yawAtRest": 2.2,
    "R": {
     "stepsOver": 0,
-    "longestMm": 55.5,
+    "longestMm": 53.2,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 54.2
+     "longestMm": 53.2
     },
     "between": {
      "stepsOver": 0,
-     "longestMm": 47.4
+     "longestMm": 51.4
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 55.5
+     "longestMm": 52.8
     },
     "rest": {
      "stepsOver": 0,
@@ -2660,10 +2660,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 38.3,
+    "longestMm": 50.4,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 38.3
+     "longestMm": 47.4
     },
     "between": {
      "stepsOver": 0,
@@ -2671,7 +2671,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 38.1
+     "longestMm": 50.4
     },
     "rest": {
      "stepsOver": 0,
@@ -2679,13 +2679,13 @@
     }
    },
    "hand": {
-    "reads": 242,
+    "reads": 128,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0
    },
    "forearmAndCuff": {
-    "reads": 1680,
+    "reads": 990,
     "readsInWall": 0,
     "readsInHollow": 0,
     "deepestMm": 0

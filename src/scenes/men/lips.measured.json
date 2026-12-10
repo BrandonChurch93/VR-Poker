@@ -25,7 +25,7 @@
       ],
       "sips": {
         "vince.action.sip.1": {
-          "step": 23,
+          "step": 19,
           "rimLowestToLipsMm": 1,
           "rimNearestToLipsMm": 1,
           "tiltDeg": 53.3,
@@ -54,7 +54,7 @@
           ]
         },
         "vince.action.sip.2": {
-          "step": 23,
+          "step": 19,
           "rimLowestToLipsMm": 1,
           "rimNearestToLipsMm": 1,
           "tiltDeg": 53.3,
@@ -108,7 +108,7 @@
       ],
       "sips": {
         "vince.action.sip.1": {
-          "step": 23,
+          "step": 19,
           "rimLowestToLipsMm": 0.7,
           "rimNearestToLipsMm": 0.6,
           "tiltDeg": 53.3,
@@ -137,7 +137,7 @@
           ]
         },
         "vince.action.sip.2": {
-          "step": 23,
+          "step": 19,
           "rimLowestToLipsMm": 0.7,
           "rimNearestToLipsMm": 0.6,
           "tiltDeg": 53.3,

@@ -36,6 +36,14 @@
 // 0.1227 mm at tick 51,908; Vince's on 16 ticks, most 0.7881 mm at tick 52,328; a reach on on 53 ticks of each
 // window). No hold is written and no mend is opened (the lead's B5204 (2)): the rows stand NOT MET by number.
 // No cause is named here beyond the read above; the film tier and other nights are UNKNOWN.
+//
+// READ AGAIN (the lead's B5749 (1); words only, no bar and no row moved). "RED TODAY" above is of 41430786.
+// MEASURED Dec 10, 2026, 1:28 AM MT on c999a1d6 (the line scratch/men_builder-b5552-merge), this file alone:
+// 2 passed of 2, 30 s. Donnie, seed 1987, ticks 51,880 to 51,960: his right wrist apart between the joins by
+// more than 0.001 mm on 0 of 81 ticks, most 0.0000 mm, his right hold apart on 0 ticks, a reach on on 53 ticks.
+// Vince, seed 3, ticks 52,300 to 52,380: the same, 0 of 81 ticks, 0.0000 mm, the hold on 0, a reach on on 53.
+// So on that tree the two rows are green. Which commit made it so: UNKNOWN by run. The rough tier alone, as
+// the rows read it; the film tier and other nights stay UNKNOWN; not measured on a page.
 import * as THREE from "three";
 import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
