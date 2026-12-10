@@ -1,0 +1,15 @@
+start tip tree bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 stray 0 memory 7137 disk 3097 7:52:09 AM
+  scene.donnie.mouth-inside: passed 9, failed 1, skipped 0, of 10; file errors 0; exit 1; 3 s
+      RED what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) film: :: AssertionError: his lower row stands 12 px rows tall against his upper row's 19 (0.63): expected 0.631578947368421 to be less than or equal to 0.58
+  scene.donnie.mouth-reach: passed 8, failed 0, skipped 0, of 8; file errors 0; exit 0; 25 s
+  scene.donnie.mouth-rim: passed 2, failed 0, skipped 0, of 2; file errors 0; exit 0; 3 s
+  scene.donnie.mouth-rows: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 3 s
+  scene.donnie.mouth-tongue-width: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 2 s
+  scene.donnie.mouth-neck: passed 6, failed 0, skipped 0, of 6; file errors 0; exit 0; 18 s
+  scene.donnie.mouth-tone: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 6 s
+  world.donnie.mouthbox: passed 0, failed 0, skipped 0, of 0; file errors 0; exit 1; 1 s
+  mouth.bake: passed 1, failed 0, skipped 0, of 1; file errors 0; exit 0; 2 s
+  pipeline.mouth.bytes: passed 2, failed 2, skipped 0, of 4; file errors 0; exit 1; 174 s
+      RED the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal rough: built again from the head pair of 7396dda :: AssertionError: sal's landed rough file is what his fit builds: expected 'e9947cac015a56b8273123eb0056f75b7e12d…' to be 'b59581fc60e6c303bd4b9fd8b76795bac9d6b…' // Object.is equality
+      RED the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal film: built again from the head pair of 7396dda5 :: AssertionError: sal's landed film file is what his fit builds: expected '120129b402d5b89f1dbf34081126acfec8a47…' to be 'a461f884fc73ff3e70d25a894b15b998620e3…' // Object.is equality
+end stray 0 memory 7156 disk 3199 7:56:08 AM
