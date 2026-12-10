@@ -1,0 +1,9 @@
+THE SHORT WALK AT 8 STEPS: BAR S4 AS READ (beside shortwalk.read.txt, which stays as it is). Men's glass and holds builder, 1:50 AM MT, Dec 10, 2026.
+Headset: UNKNOWN by name. S4, as written before the read (lookskept.cheaper.words.txt): A6 again: the field looksLong taken off every tick, 0 of 96,902
+lines differ from a9355b3107abac13adad5fc16895dbd60992ad91.
+READ, MEASURED: the A6 probe (probes/zz.a6.test.ts.txt with one line changed, the folder its step lines are written to; laid here as
+probes/zz.a6short.test.ts.txt) on 604e6c28a0b4fde98b32fc5de04270e51d6750dc, clean: tsc 0; 5 passed (5); 477 s; free 2,127 MB before, 2,071 in the run,
+2,126 after; load 0.72 at its start. Parts 92.5, 102.2, 109.1, 77.0, 86.6 s. The step lines against a9355b31's own (seeds 2 and 1987, both men):
+0 of 96,902 lines differ. S4: MET by number. A count on the commit plus one probe file, not a proof.
+THE SHORT WALK'S BARS IN ALL: S1 NOT MET as worded; the sister bar MET on seed 4; S2 NOT MET (seed 1: the 8 falls); S3's five rows passed, pacestep not
+run; S4 MET; S5 MET at the number; S6 Vince MET 1.094, Donnie NOT MET 1.191 over 1.17; S7's whole-night files and men's group not run (the lead's word).

@@ -1,0 +1,38 @@
+THE PACED FIRST STEP: WHICH STATEMENT SETS THE TURN BEFORE, AND ONE MEND AS WORDS (the lead's B5721 (5)). Men's glass and holds builder, 1:50 AM MT, Dec 10, 2026.
+Headset: UNKNOWN by name. A read with no build and no run. The counts are from the trial's own step lines of five nights (seeds 2, 1987, 1, 3, 4; the
+trial 9e098956bdee5bcdac8c26c4fdcfb128607a9099; 265,122 whole-step lines, 125,259 paced), by probes/firstwhich.py.txt, firstlines.py.txt, firstcost.py.txt:
+counts and sums, not proofs. The statements are STATED, read in the trial's files; none was run apart. No line of a man.ts is written by me.
+
+THE STATEMENT (STATED). The turn before is set in paceBeforeUnder: Vince's man.ts line 491, Donnie's 441, headsum.ts 458 (the sum's twin, mine):
+the shoulders' turn read on the pose of the step before, with the pace of the action before handed to it. That pace is made at Vince 467 or 476,
+Donnie 415 or 424, headsum.ts 444 or 451, and it holds three things: the action before's own turn before, its band, and whether it was a sip. It holds
+NO walk back. The walk back is laid on a pace in one place alone, where the step being drawn is paced (Vince 649, Donnie 598, headsum.ts 555). So the
+step before is read as its own turn held in its band, and not as it was drawn where its walk had held it short of that.
+
+THE COUNT THAT STANDS BEHIND IT (MEASURED from the files): paced first steps of an action on the five nights: 4,981.
+  2,907  the step before was paced, and the turn before IS its drawn turn.
+     35  the step before was paced, and the turn before is its turn WITHOUT its walk back (its own turn held in its band), which is not its drawn turn:
+         off by 0.0189 to 1.3201 degrees, the middle one 0.2500. 28 of these 35 first steps move over their widening. None of the 35 follows a sip.
+     26  the step before was paced, and the turn before is none of these (most of them off by 0.003 to 0.14 degrees; 7 follow a sip). None over the widening.
+  2,013  the step before had no pace: on 1,954 the turn before is its drawn turn, on 59 it is not; 2 of them over the widening.
+ Paced first steps over their widening on the five nights: 30 (12 on seeds 2 and 1987, 7 on seeds 1 and 3, 11 on seed 4; 4 of them are also a look's
+ start). 28 of the 30 are of the one kind above. The other 2, the 26 and the 59: no cause named.
+
+ONE MEND, AS WORDS: THE STEP BEFORE IS READ THROUGH ITS OWN WALK. Where the action before was still paced on its last step, the pace handed to the
+read of that step (Vince 467 and 476, Donnie 415 and 424, headsum.ts 444 and 451) carries that step's own walk back, made as the drawing made it
+(the same loop as at 649, 598, 555, on the action before's steps, each under the look that was on then), so the turn before is the turn that was drawn.
+Nothing is kept between two drawings. Whose lines: the two man.ts are the men's builder's; headsum.ts is mine and changes in the same commit as the
+reads it sums (B4700 (4)); the bars are F1 to F5 as accepted.
+FORECAST OF WHAT IT BUYS (by reckoning, not drawn): on the 35 the turn before becomes the drawn turn, so their first step moves no further than its
+band's first widening, 0.25 degrees: the 28 over the widening become 0 and F2's 12 rows turn green; F1's count on seeds 2 and 1987 falls from 40 by
+the share of the 40 that is of this kind (on the five nights 35 of 61 where the step before was paced). The 26 of no kind, the 59 after an unpaced
+step and their 2 over the widening: UNKNOWN, so F1 at 0 is NOT forecast. The 990 paced lines of those 35 actions are drawn elsewhere than on the
+trial (their band's middle moves by the same 0.0189 to 1.3201 degrees); every other line as on the trial.
+FORECAST OF WHAT IT COSTS (a sum and a fit, rough): the turn before is read anew on every paced drawing of an action, not on its first step alone,
+so the walk of the step before is read on each of them. Seed 2, the first 24,000 ticks: 16,352 more step reads for Vince and 34,753 for Donnie
+(SUM), that is 32,704 and 69,506 more calls of lookPaced beside the trial's 52,994 and 90,052 (MEASURED before). At 45 microseconds a call (the fit
+for a call under the look that is on): +0.245 ms a drawing for Vince and +0.521 for Donnie, +24 % and +37 % over the trial's 1.032 and 1.412 in
+the S6 run, and the trial with the mend would stand at 1.44 and 1.80 of the full walk. At 85 microseconds (the fit for a walk's call under a kept
+look): +0.463 and +0.985 ms, +45 % and +70 %. So it is dear: it buys 28 first steps over their widening in 125,259 paced lines.
+A cheaper form I can name without keeping anything between two drawings, I do not have: a shortened walk for the step before is the short walk
+again, which fell on seed 1 (S2). The weighing is the lead's.

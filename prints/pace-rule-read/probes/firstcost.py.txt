@@ -1,0 +1,23 @@
+# A SUM from the trial's steps files (no run): the reads a walk back for the step before would add, were the turn before read through that walk on every paced drawing.
+import gzip
+for who in ('Vince','Donnie'):
+    R=[l.rstrip('\n').split('|') for l in gzip.open(f'/tmp/scratch/p27/steps/trial/rough.2.{who}.steps.gz','rt') if l.strip()]
+    add=0; lines=0; paced=0; walk=0; Lprev=0; firsts=0; since=None
+    for i,b in enumerate(R):
+        tick=int(b[0])
+        if tick>=24000: break
+        lines+=1
+        if not b[7]: continue
+        paced+=1; walk+=len(b[9].split()) if len(b)>9 and b[9] else 0
+        if int(b[2])!=since:
+            since=int(b[2]); Lprev=0
+            # the last whole step of the action before: the line before the action's first line
+            j=i
+            while j>0 and int(R[j][2])==since: j-=1
+            p=R[j] if int(R[j][2])!=since else None
+            if p is not None and p[7]:
+                Lprev=(len(p[9].split()) if len(p)>9 and p[9] else 0)+1   # its walk's steps, and the step itself is read already
+                Lprev-=1
+            firsts+=1
+        add+=Lprev
+    print(f'{who} seed 2 to tick 24,000: {lines} whole-step lines, {paced} paced, {firsts} actions with a paced step; the walks as drawn read {walk} steps; the walk of the step before would add {add} step reads ({2*add} calls of lookPaced at two a read), {add/lines:.3f} a drawing')

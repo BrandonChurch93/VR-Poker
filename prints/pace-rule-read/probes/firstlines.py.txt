@@ -1,0 +1,24 @@
+# A COUNT from the trial's steps files (no run): the paced lines of the actions whose turn before is of kind C (firstwhich.py), which a changed turn before would draw elsewhere.
+import gzip, math
+DEG=180/math.pi; E=1e-6/DEG
+def clamp(own,bef,band): return bef+max(-band,min(band,own-bef)) if abs(own-bef)>band else own
+SETS=[('/tmp/scratch/p27/steps/trial',(2,1987)),('/tmp/scratch/p37/steps13/s13trial',(1,3)),('/tmp/scratch/p37/stepsis/sis4trial',(4,))]
+acts=0; lines=0; total=0; paced=0; most=0.0; offs=[]
+for D,seeds in SETS:
+    for seed in seeds:
+        for who in ('Vince','Donnie'):
+            R=[l.rstrip('\n').split('|') for l in gzip.open(f'{D}/rough.{seed}.{who}.steps.gz','rt') if l.strip()]
+            total+=len(R); paced+=sum(1 for b in R if b[7])
+            for i,b in enumerate(R):
+                if i==0 or not b[7] or int(b[0])!=int(b[2]): continue
+                p=R[i-1]
+                if not p[7]: continue
+                bef=float(b[7].split()[1]); pd=float(p[5]); po,pb,pband,pto=[float(x) for x in p[7].split()]
+                if abs(bef-pd)<=E or abs(bef-pto)<=E or abs(bef-clamp(po,pb,pband))>E: continue
+                acts+=1; offs.append(abs(bef-pd)*DEG); most=max(most,abs(bef-pd)*DEG)
+                j=i
+                while j<len(R) and R[j][2]==b[2]:
+                    if R[j][7]: lines+=1
+                    j+=1
+offs.sort()
+print(f'five nights on the trial: {total} whole-step lines, {paced} paced; actions of kind C {acts}; their paced lines {lines}; the turn before off the drawn turn by {offs[0]:.4f} to {most:.4f} deg, the middle one {offs[len(offs)//2]:.4f}')

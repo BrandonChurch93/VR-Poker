@@ -1,0 +1,39 @@
+# A COUNT from the trial's steps files (no run): on a paced first step of an action, what the turn before equals on the step before.
+import gzip, math, sys
+DEG=180/math.pi; E=1e-6/DEG
+def clamp(own,bef,band): return bef+max(-band,min(band,own-bef)) if abs(own-bef)>band else own
+SETS=[('/tmp/scratch/p27/steps/trial',(2,1987)),('/tmp/scratch/p37/steps13/s13trial',(1,3)),('/tmp/scratch/p37/stepsis/sis4trial',(4,))]
+tot={}
+def add(k,n=1): tot[k]=tot.get(k,0)+n
+ex={}
+for D,seeds in SETS:
+    for seed in seeds:
+        for who in ('Vince','Donnie'):
+            R=[l.rstrip('\n').split('|') for l in gzip.open(f'{D}/rough.{seed}.{who}.steps.gz','rt') if l.strip()]
+            for i,b in enumerate(R):
+                if i==0 or not b[7] or int(b[0])!=int(b[2]): continue
+                p=R[i-1]; add('paced first steps')
+                if int(p[0])!=int(b[0])-4: add('  the line before is not 4 ticks before (left out)'); continue
+                own,bef,band,to=[float(x) for x in b[7].split()]
+                pd=float(p[5]); wide=0.25 if band*DEG<=2.0+1e-6 else 1.5
+                over=abs(float(b[5])-pd)*DEG>wide+1e-3
+                if not p[7]:
+                    k='the step before had no pace'; same=abs(bef-pd)<=E
+                    add(k); add(k+(': before is its drawn turn' if same else ': before is NOT its drawn turn'))
+                    if over: add(k+': the first step over its widening')
+                    continue
+                po,pb,pband,pto=[float(x) for x in p[7].split()]
+                walked=bool(p[8]); nowalk=clamp(po,pb,pband); sip=p[4].find('.sip.')>=0 or p[1].startswith('sip.')
+                if abs(bef-pd)<=E: k='A before is the drawn turn of the step before'
+                elif abs(bef-pto)<=E: k='B before is the turn handed on there (not the drawn turn: a sip took off)'
+                elif abs(bef-nowalk)<=E: k='C before is the step before\'s turn WITHOUT its walk back (own turn held in its band), and the walk had held it elsewhere'
+                else: k='D none of these'
+                add(k); 
+                if over: add(k+' | the first step over its widening')
+                if k[0] in 'CD':
+                    add(k+(' | the step before a sip' if sip else ' | the step before not a sip'))
+                    add(k[0]+' reads the walk of the step before would add',len(p[9].split()) if len(p)>9 and p[9] else 0)
+                    ex.setdefault(k[0],[]).append(f'{who} seed {seed} tick {b[0]} {b[1]} after {p[1]}: before {bef:.9f}, drawn before {pd:.9f}, handed on {pto:.9f}, without the walk {nowalk:.9f}, off {abs(bef-pd)*DEG:.4f} deg{" OVER" if over else ""}')
+                add('reads the walk of the step before would add, every paced first step',len(p[9].split()) if len(p)>9 and p[9] else 0)
+for k in sorted(tot): print(f'{tot[k]:7d}  {k}')
+open('/tmp/scratch/p37/firstwhich.rows.txt','w').write('\n'.join(f'{k} {x}' for k in sorted(ex) for x in ex[k])+'\n')
