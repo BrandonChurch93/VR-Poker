@@ -737,3 +737,13 @@ State at 12:29 PM MT, Dec 9:
   no sheet in the repo. ONE trial as words (a sheet for 3e1e7bad7)
   is NOT built: it waits on the lead's word. The second thing (the
   others' records) is the others'. All three stay open.
+
+- 1:46 AM MT, Dec 10: B5750 (1:39 AM): YES to ONE sheet by lot for
+  3e1e7bad7 (e5d84f06 against e4ee031d, widest speech shape and
+  jaw full open, a row twice, a row turned); queue job 1016 fits
+  both films by fs1's tool and draws 10 stills to /dev/shm/rr3/st
+  (running). Then a read alone of film and rough against Brandon's
+  file by part: new tool head_against_brandons_file_by_part.py
+  (tested on scratch; no proof JSON yet; it goes through the queue
+  as job 1017). Then ONE trial as words with bars; no build before
+  the lead's word. Next queue number 1018.
