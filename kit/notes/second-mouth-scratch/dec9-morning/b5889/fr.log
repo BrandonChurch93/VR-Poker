@@ -1,0 +1,10 @@
+start tree 49efb6798e166fdbc1a1cc42e0ed40aafac403b2 memory 7148 disk 3213 8:25:44 AM
+tree 49efb6798e166fdbc1a1cc42e0ed40aafac403b2 stray 0
+frames 31 to 330 by the page's count: mean 770.58 ms, median 1033.30 ms, worst 4283.10 ms; frame callbacks between 299; served 1; page errors 0; 235 s
+before1 (two.rough.glb 6d6ee6fb) exit 0 8:29:59 AM
+frames 31 to 330 by the page's count: mean 751.58 ms, median 1033.30 ms, worst 3216.40 ms; frame callbacks between 299; served 1; page errors 0; 228 s
+after1 (one.rough.glb 4f1ccf30) exit 0 8:33:59 AM
+frames 31 to 330 by the page's count: mean 744.97 ms, median 1033.20 ms, worst 3166.60 ms; frame callbacks between 299; served 1; page errors 0; 227 s
+before2 (two.rough.glb 6d6ee6fb) exit 0 8:37:56 AM
+frames 31 to 330 by the page's count: mean 776.47 ms, median 1016.70 ms, worst 3649.90 ms; frame callbacks between 299; served 1; page errors 0; 235 s
+after2 (one.rough.glb 4f1ccf30) exit 0 8:42:04 AM

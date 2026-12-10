@@ -1,0 +1,111 @@
+{
+ "what": "t2_frames",
+ "url": "?stats=1&tier=rough&seed=2",
+ "tier": "rough",
+ "head": "/tmp/t2d/pair/two.rough.glb",
+ "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+ "served": 1,
+ "tree": null,
+ "info": {
+  "tier": "rough",
+  "format": {
+   "width": 1280,
+   "height": 720
+  },
+  "commit": "49efb6798"
+ },
+ "drawer": "ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)",
+ "errors": [],
+ "pageWrites": [
+  {
+   "write": 1,
+   "drawnFrameByThePagesCount": 30,
+   "stampMs": 2280.4,
+   "frameCallbacksSoFar": 30,
+   "text": "66.7 ms a frame, worst 816.7 ms, 15.0 frames a second, tier rough"
+  },
+  {
+   "write": 2,
+   "drawnFrameByThePagesCount": 60,
+   "stampMs": 3847.1,
+   "frameCallbacksSoFar": 60,
+   "text": "59.3 ms a frame, worst 816.7 ms, 16.9 frames a second, tier rough"
+  },
+  {
+   "write": 3,
+   "drawnFrameByThePagesCount": 90,
+   "stampMs": 4713.6,
+   "frameCallbacksSoFar": 90,
+   "text": "49.1 ms a frame, worst 816.7 ms, 20.4 frames a second, tier rough"
+  },
+  {
+   "write": 4,
+   "drawnFrameByThePagesCount": 120,
+   "stampMs": 5713.6,
+   "frameCallbacksSoFar": 120,
+   "text": "45.1 ms a frame, worst 816.7 ms, 22.2 frames a second, tier rough"
+  },
+  {
+   "write": 5,
+   "drawnFrameByThePagesCount": 150,
+   "stampMs": 42962.1,
+   "frameCallbacksSoFar": 149,
+   "text": "339.0 ms a frame, worst 3349.8 ms, 2.9 frames a second, tier rough"
+  },
+  {
+   "write": 6,
+   "drawnFrameByThePagesCount": 180,
+   "stampMs": 73810.9,
+   "frameCallbacksSoFar": 179,
+   "text": "583.0 ms a frame, worst 3383.2 ms, 1.7 frames a second, tier rough"
+  },
+  {
+   "write": 7,
+   "drawnFrameByThePagesCount": 210,
+   "stampMs": 106809.6,
+   "frameCallbacksSoFar": 209,
+   "text": "850.8 ms a frame, worst 4283.1 ms, 1.2 frames a second, tier rough"
+  },
+  {
+   "write": 8,
+   "drawnFrameByThePagesCount": 240,
+   "stampMs": 138191.7,
+   "frameCallbacksSoFar": 239,
+   "text": "1104.0 ms a frame, worst 4283.1 ms, 0.9 frames a second, tier rough"
+  },
+  {
+   "write": 9,
+   "drawnFrameByThePagesCount": 270,
+   "stampMs": 169723.8,
+   "frameCallbacksSoFar": 269,
+   "text": "1056.3 ms a frame, worst 4283.1 ms, 0.9 frames a second, tier rough"
+  },
+  {
+   "write": 10,
+   "drawnFrameByThePagesCount": 300,
+   "stampMs": 201955.7,
+   "frameCallbacksSoFar": 299,
+   "text": "1067.9 ms a frame, worst 4283.1 ms, 0.9 frames a second, tier rough"
+  },
+  {
+   "write": 11,
+   "drawnFrameByThePagesCount": 330,
+   "stampMs": 233454.5,
+   "frameCallbacksSoFar": 329,
+   "text": "1055.4 ms a frame, worst 3183.2 ms, 0.9 frames a second, tier rough"
+  }
+ ],
+ "frames31to330": {
+  "byThePagesCount": 300,
+  "meanMsByThePagesStamps": 770.5803333333333,
+  "frameCallbacksBetween": 299,
+  "medianMs": 1033.300000000003,
+  "worstMs": 4283.100000000006,
+  "leastMs": 16.5
+ },
+ "wallSecondsToThe11thWrite": 234.741,
+ "under": [
+  "note: VR Poker, still being built.\nHand 0, none | pot $0 | you $200 | Sal: start hand\nMouse hands: move the mouse to aim a hand, press on a thing to take it, let go to put it down; the keys are under How to play. For now, beside the hands: A ante or call, B bet or raise, 1 to 5 mark cards, D draw, S show, Y stake the keys.\ntick 0, seed 2, 80 draws, 178952 triangles, 1 samples\nsound: the first set (ogg a",
+  "stats: 1055.4 ms a frame, worst 3183.2 ms, 0.9 frames a second, tier rough"
+ ]
+}
