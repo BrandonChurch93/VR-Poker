@@ -64,7 +64,7 @@ the place's terms where the ordered solve has read 1. It is run first on the 89.
 93.95 mm box's places are awaited, then on the 93.95 mm box's. The ordered solve's answer is given by read 1 as
 ordered; this one is given beside it as "with the sleeve".
 
-## Amended 7:25 PM by the lead's B5559, before the second solve runs: the sleeve's read rules
+## Amended 7:23 PM by the lead's B5559, before the second solve runs: the sleeve's read rules
 
 This section goes before the two above wherever they differ. Nothing of the second solve had run when it was pushed
 (the prototype of the 7:12 PM section had: the 89.3 mm box's places, seeds 21, 32, 42, with the table's size).
