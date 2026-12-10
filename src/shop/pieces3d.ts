@@ -240,8 +240,8 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
   const depth = new Float64Array(most);
   const order = new Uint16Array(most);
   const toLens = new THREE.Matrix4();
-  const writeOrder = (): void => {
-    for (let k = 0; k < n; k++) {
+  const writeOrder = (many: number): void => {
+    for (let k = 0; k < many; k++) {
       const v = order[k] * 4;
       index.setX(k * 6, v);
       index.setX(k * 6 + 1, v + 1);
@@ -252,17 +252,21 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
     }
     index.needsUpdate = true;
   };
-  // Before each drawing: the farthest piece from the lens that draws goes first.
+  // Before each drawing: the farthest piece from the lens that draws goes first. How many pieces there are is read
+  // from the run the shape draws (`end` sets it to 6 for each piece), not from the count of the last `put`s: a
+  // drawing of the pieces as they stood on an earlier tick (the print's picture drawn in parts,
+  // src/shop/printpicture3d.ts) writes that tick's rows and that tick's run in, and its pieces are that many.
   mesh.onBeforeRender = (_renderer, _scene, camera) => {
-    if (n < 2) return;
+    const many = Math.min(most, Math.floor(geometry.drawRange.count / 6));
+    if (many < 2) return;
     const e = toLens.multiplyMatrices(camera.matrixWorldInverse, mesh.matrixWorld).elements;
-    for (let k = 0; k < n; k++) {
+    for (let k = 0; k < many; k++) {
       const v = k * 4;
       depth[k] = -(e[2] * position.getX(v) + e[6] * position.getY(v) + e[10] * position.getZ(v) + e[14]);
     }
-    for (let k = 0; k < n; k++) order[k] = k;
+    for (let k = 0; k < many; k++) order[k] = k;
     // An insertion sort: few pieces, nearly in order from one drawing to the next, and equal ones keep their order.
-    for (let k = 1; k < n; k++) {
+    for (let k = 1; k < many; k++) {
       const o = order[k];
       let j = k - 1;
       while (j >= 0 && depth[order[j]] < depth[o]) {
@@ -271,7 +275,7 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
       }
       order[j + 1] = o;
     }
-    writeOrder();
+    writeOrder(many);
   };
 
   return {
@@ -338,7 +342,7 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
     },
     end(): number {
       for (let k = 0; k < n; k++) order[k] = k;
-      writeOrder();
+      writeOrder(n);
       position.needsUpdate = true;
       size.needsUpdate = true;
       colour.needsUpdate = true;
