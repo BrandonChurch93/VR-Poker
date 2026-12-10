@@ -1,0 +1,13 @@
+MAIL 204, second mouth's builder, B5582 (1). Clock 8:11 PM MT. Nothing named.
+THE ROW IS MINE: tests/scene.donnie.mouth-inside, film, lower row over upper, bar 0.58 (unmoved). It is row 14 of the joiner's list of 3:28 PM on b8802e5d, the same numbers; nothing moved it today.
+MEASURED, the file alone in the unit project, bash /tmp/s105/mi.sh <tag>:<commit> (logs /tmp/s105/mi.<tag>.log), 8:08 to 8:11 PM:
+- b581e6db7d37679ff6d6a1959c96f95dabb93501 (film db9ba1f1): RED, 1 failed | 9 passed. Film lower 12, upper 19: 0.63. Rough 9 / 19: 0.47.
+- WHAT MOVED IT: neither the head nor the piece. The link 8bee29fbf55bc35f2658b34d535d5ce1c565c79e = the faces' b0fb0ddf (config/showcase.json: headShare 0.80, eyeComfortDegrees.yaw 10; B3190 (2)). Its first parent edc07ed8f322095d702970276f347b7ea82b7a7f: 10 passed, film 11 / 21: 0.52, rough 8 / 18: 0.44. On 8bee29fb: 2 failed, film 12 / 19: 0.63, rough 10 / 17: 0.59. Donnie's film head is db9ba1f1 on all three; the test file's blob 254370fb on all three.
+- THE MEND, on scratch, seen red first on b581e6db as above: the carried fit over Donnie's newer head. bcbbbe7cec31e2bd19432646fd0917d77837c39b: film 11 / 20: 0.55, the row passes. As files over b581e6db: scratch/mouth_builder_second-b5582-fit-over-b581e6db at 511b2fbb31f50d76b65254165147a15a9ab2acaa (NOT TO LAY; 29 files, vite.config.ts by merge-file exit 0; film 1b847a62, rough 695d329a): film 11 / 20: 0.55 passes; the file reads 1 failed | 15 passed.
+- The one red there: rough columns lit under 0.25: 16 against 0 (row A, NOT MET by name, B5485 (1)); it comes with the piece.
+- UNKNOWN: which of the pair gives the 0.55, the newer head or the fit; 708fd2123 alone holds no fitted mouth (8 failed), so it does not split them.
+- No other file was run on 511b2fbb3; no gate. The mend cannot be named: the fit stays carried until Donnie's newer head stands on the joiner's line (B5368 (2)).
+ALSO, from the clerk (5:46 PM), for you by B5193: s104 holds one row twice but no pair shown again with its sides changed; the clerk laid it as m480 as it is. The changed-sides pair goes on my next sheet.
+Both readings of m480 are with me (mo2 6:06 PM, w1 6:12 PM); the tally is yours. Record and key go beside the sheet next (B5029 (5)).
+NEXT: the record and key beside s104; then the next NOT MET of my list by name with its bar, in the next mail before 8:40 PM.
+Free memory 7,159 MB, disk 3,187 MB (8:10:50 PM).

@@ -1,0 +1,54 @@
+
+ RUN  v4.1.12 /tmp/wtJ
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > rough: his tongue holds no less than 0.2 of the opening between his lips in the middle third of his upper row (the copy of F3: 0.27)
+Donnie rough, cell 640x480 at 13.3 degrees from the seat, his head upright in the picture, laugh's peak (jawOpen 0.6): the opening 64 px rows (median of 43 columns): upper teeth 19, between the rows 36 (tongue 23, gum 0, hollow 13, skin 0), lower teeth 9; the tongue's share of the opening 0.359 (bar 0.2); lower over upper 0.47 (bar 0.58)
+
+ ✓  unit  tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > rough: his tongue holds no less than 0.2 of the opening between his lips in the middle third of his upper row (the copy of F3: 0.27) 363ms
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > rough: the paint of the first 4 px rows of his upper teeth under his lip is no more than 0.68 of the paint at the row's middle, as light (the copy of F3: 0.54 as light, 0.76 as the picture holds it)
+Donnie rough: the paint of his upper row, px rows from under the lip down over the row's middle, as light (median of the columns): 0.46 0.52 0.59 0.65 0.71 0.77 0.83 0.89; the first 4 rows' mean 0.556 (bar 0.68); as a picture holds it 0.78 (the copy 0.76)
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > rough: no two tooth tops of his lower row one tooth apart stand more than 4 px apart in height (the copy of F3: 3 px)
+Donnie rough: his lower row's tooth tops, 78 columns (x 278 to 355), a tooth 11 px: the largest step between two tops a tooth apart 3 px at x 284 (bar 4); beside, no bar: the columns' height at the 90th part over the middle third's 1.11 (the copy 1.0); every 8th column top/height: 284/2 285/4 286/6 288/9 289/9 290/10 289/10 288/10 287/8 286/6
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: his tongue holds no less than 0.2 of the opening between his lips in the middle third of his upper row (the copy of F3: 0.27)
+Donnie film, cell 640x480 at 13.3 degrees from the seat, his head upright in the picture, laugh's peak (jawOpen 0.6): the opening 67 px rows (median of 47 columns): upper teeth 19, between the rows 35 (tongue 21, gum 0, hollow 14, skin 0), lower teeth 12; the tongue's share of the opening 0.313 (bar 0.2); lower over upper 0.63 (bar 0.58)
+
+ ✓  unit  tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > rough: his lower row is no more than 0.58 as tall as his upper row in the middle third of his upper row (the copy of F3: 0.37 by the band, 0.46 by the reader ka7) 0ms
+ ✓  unit  tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > rough: the paint of the first 4 px rows of his upper teeth under his lip is no more than 0.68 of the paint at the row's middle, as light (the copy of F3: 0.54 as light, 0.76 as the picture holds it) 1ms
+ ✓  unit  tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > rough: no two tooth tops of his lower row one tooth apart stand more than 4 px apart in height (the copy of F3: 3 px) 0ms
+ ✓  unit  tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: his tongue holds no less than 0.2 of the opening between his lips in the middle third of his upper row (the copy of F3: 0.27) 308ms
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: the paint of the first 4 px rows of his upper teeth under his lip is no more than 0.68 of the paint at the row's middle, as light (the copy of F3: 0.54 as light, 0.76 as the picture holds it)
+Donnie film: the paint of his upper row, px rows from under the lip down over the row's middle, as light (median of the columns): 0.47 0.5 0.56 0.62 0.68 0.75 0.81 0.87; the first 4 rows' mean 0.530 (bar 0.68); as a picture holds it 0.77 (the copy 0.76)
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: no two tooth tops of his lower row one tooth apart stand more than 4 px apart in height (the copy of F3: 3 px)
+Donnie film: his lower row's tooth tops, 88 columns (x 274 to 361), a tooth 11 px: the largest step between two tops a tooth apart 3 px at x 280 (bar 4); beside, no bar: the columns' height at the 90th part over the middle third's 1.00 (the copy 1.0); every 8th column top/height: 286/2 287/6 288/10 289/11 291/12 292/13 291/13 291/12 290/12 288/11 288/6
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > Donnie's lower row of teeth stands level from side to side at his laugh's peak, read from his head's file > rough: the top of his lower row at his left end stands within 1.5 mm of the top at his right end
+Donnie rough: his lower row at his laugh's peak, from the file (62.0 mm wide at rest): the tops of its eight parts from his right to his left -112.9 -112.7 -112.9 -113.6 -113.3 -112.7 -112.1 -112.1 mm; his left end less his right end 0.8 mm (bar 1.5)
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > Donnie's lower row of teeth stands level from side to side at his laugh's peak, read from his head's file > film: the top of his lower row at his left end stands within 1.5 mm of the top at his right end
+Donnie film: his lower row at his laugh's peak, from the file (61.1 mm wide at rest): the tops of its eight parts from his right to his left -112.4 -112.4 -112.7 -113.6 -113.4 -112.2 -112.0 -111.9 mm; his left end less his right end 0.5 mm (bar 1.5)
+
+ ×  unit  tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: his lower row is no more than 0.58 as tall as his upper row in the middle third of his upper row (the copy of F3: 0.37 by the band, 0.46 by the reader ka7) 5ms
+   → his lower row stands 12 px rows tall against his upper row's 19 (0.63): expected 0.631578947368421 to be less than or equal to 0.58
+ ✓  unit  tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: the paint of the first 4 px rows of his upper teeth under his lip is no more than 0.68 of the paint at the row's middle, as light (the copy of F3: 0.54 as light, 0.76 as the picture holds it) 1ms
+ ✓  unit  tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: no two tooth tops of his lower row one tooth apart stand more than 4 px apart in height (the copy of F3: 3 px) 1ms
+ ✓  unit  tests/scene.donnie.mouth-inside.test.ts > Donnie's lower row of teeth stands level from side to side at his laugh's peak, read from his head's file > rough: the top of his lower row at his left end stands within 1.5 mm of the top at his right end 53ms
+ ✓  unit  tests/scene.donnie.mouth-inside.test.ts > Donnie's lower row of teeth stands level from side to side at his laugh's peak, read from his head's file > film: the top of his lower row at his left end stands within 1.5 mm of the top at his right end 56ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: his lower row is no more than 0.58 as tall as his upper row in the middle third of his upper row (the copy of F3: 0.37 by the band, 0.46 by the reader ka7)
+AssertionError: his lower row stands 12 px rows tall against his upper row's 19 (0.63): expected 0.631578947368421 to be less than or equal to 0.58
+ ❯ tests/scene.donnie.mouth-inside.test.ts:324:124
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  03:08:52
+   Duration  1.88s (transform 650ms, setup 0ms, import 887ms, tests 791ms, environment 0ms)
+

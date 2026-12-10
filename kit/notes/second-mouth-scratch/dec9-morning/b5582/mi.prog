@@ -1,0 +1,15 @@
+start memory 7172 disk 3190 8:08:47 PM
+N tree b581e6db7d37679ff6d6a1959c96f95dabb93501 donnie film db9ba1f1 rough 6d6ee6fb test file blob 254370fb differs:  8:08:51 PM
+N: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ in 3 s | AssertionError: his lower row stands 12 px rows tall against his upper row's 19 (0.63): expected 0.631578947368421 to be less than or equal to 0.58| 8:08:54 PM
+start memory 7153 disk 3189 8:09:19 PM
+P tree edc07ed8f322095d702970276f347b7ea82b7a7f donnie film db9ba1f1 rough df17e536 test file blob 254370fb differs:  8:09:21 PM
+P:       Tests  10 passed (10) in 2 s |  8:09:23 PM
+L tree 8bee29fbf55bc35f2658b34d535d5ce1c565c79e donnie film db9ba1f1 rough df17e536 test file blob 254370fb differs:  8:09:24 PM
+L: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯ in 2 s | AssertionError: his lower row stands 10 px rows tall against his upper row's 17 (0.59): expected 0.5882352941176471 to be less than or equal to 0.58|AssertionError: his lower row stands 12 px rows tall against his upper row's 19 (0.63): expected 0.631578947368421 to be less than or equal to 0.58| 8:09:26 PM
+H tree 708fd2123fe4a05a212e9d5a2f9f4d2c3c24ca4a donnie film ecafd11e rough 0ede6f9a test file blob 254370fb differs:  8:09:28 PM
+H: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯ in 2 s | AssertionError: his tongue holds 0 of the opening's 58 px rows (0.000); between the rows stand 31: gum 31, hollow 0, skin 0: expected 0 to be greater than or equal to 0.2|AssertionError: the top 4 px rows of his upper teeth are painted 1.000 of the row's middle: expected 1 to be less than or equal to 0.68|AssertionError: two tooth tops of his lower row a tooth (10 px) apart stand 7 px apart in height at x 279: expected 7 to be less than or equal to 4| 8:09:30 PM
+F tree bcbbbe7cec31e2bd19432646fd0917d77837c39b donnie film 1b847a62 rough 695d329a test file blob cae5bac8 differs:  8:09:31 PM
+F: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ in 5 s | AssertionError: columns lit under 0.25 of the row's median: 338+3 351+3 363+4 371+4 378+2: expected 16 to be +0 // Object.is equality| 8:09:36 PM
+start memory 7159 disk 3187 8:10:50 PM
+S2 tree 511b2fbb31f50d76b65254165147a15a9ab2acaa donnie film 1b847a62 rough 695d329a test file blob cae5bac8 differs:  8:10:53 PM
+S2: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ in 5 s | AssertionError: columns lit under 0.25 of the row's median: 338+3 351+3 363+4 371+4 378+2: expected 16 to be +0 // Object.is equality| 8:10:58 PM

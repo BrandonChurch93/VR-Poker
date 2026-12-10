@@ -1,0 +1,9 @@
+SCRATCH, NOT TO LAY (B5582 (1)): the fit as files over the joiner's top b581e6db, to read tests/scene.donnie.mouth-inside
+
+The 28 files in which bcbbbe7ce differs from its parent 708fd2123 are laid byte for byte over
+b581e6db7d37679ff6d6a1959c96f95dabb93501; vite.config.ts is a three-way merge-file (base 708fd2123, exit 0).
+No head line is merged (B5278). The two head files laid are the fitted ones over the newer head of 708fd2123;
+that head does not stand on b581e6db (its head files there are those of the older line head).
+Named to no one, offered to no one.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
