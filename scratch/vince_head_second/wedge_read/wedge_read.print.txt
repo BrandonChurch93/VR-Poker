@@ -1,0 +1,79 @@
+placed rough: 3539896 bytes, sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f
+made rough:   3539896 bytes, sha256 f2c957eda330e8297239130d37202e7a6e20164847e0d2d5be460ab2335879d1
+bytes that differ: 9, from 561776 to 561787
+1. THE LISTS: POSITION the same; NORMAL the same; TEXCOORD_0 the same; COLOR_0 the same; _PART the same; TANGENT the same; TEXCOORD_1 the same; indices 6 rows differ
+   the head carries POSITION, NORMAL, TEXCOORD_0, COLOR_0, _PART, TANGENT, TEXCOORD_1; its 68 shapes carry POSITION. NO NORMAL WAS MADE ANEW: the stored normals are the same 7439 rows in both files.
+2. THE TRIANGLES that differ: [4022, 4023]; placed [1689, 1776, 1767] and [1689, 1767, 1870]; made [1776, 1767, 1870] and [1776, 1870, 1689]
+   the four points [1689, 1767, 1776, 1870]; the side the two share: placed [1689, 1767], made [1776, 1870] (the other way across the same four)
+3. THE FOUR POINTS' STORED NORMALS (the same in both files), and how far apart they stand, degrees:
+   1689: place (-1.32, -110.33, 62.64) mm, normal (0.005, 0.186, 0.983)
+   1767: place (-8.48, -109.59, 61.87) mm, normal (-0.121, 0.039, 0.992)
+   1776: place (-5.09, -109.46, 62.22) mm, normal (0.062, 0.781, 0.621)
+   1870: place (-0.50, -114.11, 62.44) mm, normal (0.018, -0.068, 0.998)
+   1689-1767 11.1; 1689-1776 40.9; 1689-1870 14.6; 1767-1776 50.3; 1767-1870 10.1; 1776-1870 55.4
+   in the middle of the side shared: placed (mean of [1689, 1767]) against made (mean of [1776, 1870]): 18.3 degrees apart
+4. THE TWO TRIANGLES' OWN NORMALS at the page's weights of each still: the angle between the two (the fold), and each one's angle off the mean of its three stored normals:
+   close_rest       placed: fold 6.3; off its stored normals 20.1 and 8.9 | made: fold 2.3; off 19.8 and 25.5 | the two shared sides' middles stand 2.79 mm apart
+   close_laugh      placed: fold 167.0; off its stored normals 141.5 and 9.0 | made: fold 5.4; off 16.8 and 25.5 | the two shared sides' middles stand 5.46 mm apart
+   close_speak_t14  placed: fold 142.1; off its stored normals 123.4 and 4.4 | made: fold 46.8; off 24.7 and 26.6 | the two shared sides' middles stand 3.60 mm apart
+5. WHAT THE MIDDLE OF THE FOUR IS GIVEN (the mean over the shared side's two points), placed against made:
+   TEXCOORD_0: placed [0.7157, 0.0904], made [0.7116, 0.0904]; apart 0.0041 of the paint's side
+      the four points' own: 1689 [0.7096, 0.0919]; 1767 [0.7218, 0.0889]; 1776 [0.7174, 0.0918]; 1870 [0.7059, 0.0891]
+   COLOR_0: placed [1.0, 1.0, 1.0, 1.0], made [1.0, 1.0, 1.0, 1.0]
+      the four points' own: 1689 [1.0, 1.0, 1.0, 1.0]; 1767 [1.0, 1.0, 1.0, 1.0]; 1776 [1.0, 1.0, 1.0, 1.0]; 1870 [1.0, 1.0, 1.0, 1.0]
+   TANGENT: placed [-0.976, 0.1938, -0.076, 1.0], made [-0.9717, 0.1776, -0.087, 1.0]
+   TEXCOORD_1: placed [0.5, 0.5], made [0.5, 0.5]; apart 0.0000 of the paint's side
+      the four points' own: 1689 [0.5, 0.5]; 1767 [0.5, 0.5]; 1776 [0.5, 0.5]; 1870 [0.5, 0.5]
+   _PART of the four: [0.0, 0.0, 0.0, 0.0]
+6. ON THE STILLS ALREADY DRAWN (F7's page runs; 1280 x 720; a px is in a triangle when its middle is; Lum is Rec. 709): made less placed
+   close_rest       px that differ 143 (greatest 16); in the four triangles' px 120, beside them 23
+        made [1776, 1767, 1870]: 62 px, 61 differ, made paler by over 3 Lum at 47, darker by over 3 at 0, mean Lum made less placed +6.6, greatest paler +13.8, greatest darker +0.0
+        made [1776, 1870, 1689]: 62 px, 59 differ, made paler by over 3 Lum at 47, darker by over 3 at 0, mean Lum made less placed +7.2, greatest paler +15.2, greatest darker -0.2
+        placed [1689, 1776, 1767]: 12 px (0 of them also in the other placed triangle: the fold laid over itself)
+        placed [1689, 1767, 1870]: 112 px (0 of them also in the other placed triangle: the fold laid over itself)
+        the placed [1689, 1776, 1767]'s px that lie in neither made triangle: 0 px, made less placed there: greatest paler +0.0, greatest darker +0.0
+        beside the four triangles' px: greatest paler -0.1, greatest darker -4.0
+        the step in Lum across each side of the made two (2 px to one side less 2 px to the other, mean of the size over the side's inner 3/5): 1776-1870 made 8.9 placed 6.4; 1776-1767 made 17.8 placed 21.4; 1767-1870 made 10.3 placed 10.4; 1870-1689 made 7.6 placed 3.4; 1689-1776 made 20.5 placed 11.0; 1689-1767 made 11.8 placed 7.8; 
+        all the lower lip's px of the cut: the make paler than the placed by over 3 Lum at 94 px, over 8 at 49, over 16 at 0; the greatest +15.2
+   close_laugh      px that differ 407 (greatest 46); in the four triangles' px 382, beside them 25
+        made [1776, 1767, 1870]: 139 px, 133 differ, made paler by over 3 Lum at 90, darker by over 3 at 3, mean Lum made less placed +5.5, greatest paler +18.0, greatest darker -6.2
+        made [1776, 1870, 1689]: 220 px, 216 differ, made paler by over 3 Lum at 169, darker by over 3 at 0, mean Lum made less placed +7.0, greatest paler +17.9, greatest darker -1.6
+        placed [1689, 1776, 1767]: 33 px (33 of them also in the other placed triangle: the fold laid over itself)
+        placed [1689, 1767, 1870]: 392 px (33 of them also in the other placed triangle: the fold laid over itself)
+        the placed [1689, 1776, 1767]'s px that lie in neither made triangle: 33 px, made less placed there: greatest paler +44.4, greatest darker -3.2
+        beside the four triangles' px: greatest paler +17.7, greatest darker -1.8
+        the step in Lum across each side of the made two (2 px to one side less 2 px to the other, mean of the size over the side's inner 3/5): 1776-1870 made 10.6 placed 4.5; 1776-1767 made 72.9 placed 72.6; 1767-1870 made 11.2 placed 8.8; 1870-1689 made 5.0 placed 1.7; 1689-1776 made 11.1 placed 13.3; 1689-1767 made 72.7 placed 66.3; 
+        all the lower lip's px of the cut: the make paler than the placed by over 3 Lum at 288 px, over 8 at 162, over 16 at 17; the greatest +44.4
+   close_speak_t14  px that differ 181 (greatest 66); in the four triangles' px 163, beside them 18
+        made [1776, 1767, 1870]: 43 px, 41 differ, made paler by over 3 Lum at 14, darker by over 3 at 4, mean Lum made less placed +2.7, greatest paler +14.6, greatest darker -9.4
+        made [1776, 1870, 1689]: 94 px, 91 differ, made paler by over 3 Lum at 67, darker by over 3 at 1, mean Lum made less placed +5.8, greatest paler +19.9, greatest darker -3.4
+        placed [1689, 1776, 1767]: 31 px (31 of them also in the other placed triangle: the fold laid over itself)
+        placed [1689, 1767, 1870]: 168 px (31 of them also in the other placed triangle: the fold laid over itself)
+        the placed [1689, 1776, 1767]'s px that lie in neither made triangle: 31 px, made less placed there: greatest paler +43.7, greatest darker -63.4
+        beside the four triangles' px: greatest paler +24.9, greatest darker -52.3
+        the step in Lum across each side of the made two (2 px to one side less 2 px to the other, mean of the size over the side's inner 3/5): 1776-1870 made 12.8 placed 5.6; 1776-1767 made 73.0 placed 72.8; 1767-1870 made 13.0 placed 7.4; 1870-1689 made 6.6 placed 2.3; 1689-1776 made 45.1 placed 39.8; 1689-1767 made 104.8 placed 95.4; 
+        all the lower lip's px of the cut: the make paler than the placed by over 3 Lum at 111 px, over 8 at 65, over 16 at 24; the greatest +43.7
+   seat_rest        px that differ 9 (greatest 19); in the four triangles' px 2, beside them 7
+        made [1776, 1767, 1870]: 1 px, 1 differ, made paler by over 3 Lum at 1, darker by over 3 at 0, mean Lum made less placed +8.9, greatest paler +8.9, greatest darker +8.9
+        made [1776, 1870, 1689]: 1 px, 1 differ, made paler by over 3 Lum at 1, darker by over 3 at 0, mean Lum made less placed +18.2, greatest paler +18.2, greatest darker +18.2
+        placed [1689, 1776, 1767]: 0 px (0 of them also in the other placed triangle: the fold laid over itself)
+        placed [1689, 1767, 1870]: 2 px (0 of them also in the other placed triangle: the fold laid over itself)
+        the placed [1689, 1776, 1767]'s px that lie in neither made triangle: 0 px, made less placed there: greatest paler +0.0, greatest darker +0.0
+        beside the four triangles' px: greatest paler +7.9, greatest darker -7.7
+        all the lower lip's px of the cut: the make paler than the placed by over 3 Lum at 3 px, over 8 at 2, over 16 at 1; the greatest +18.2
+   seat_laugh       px that differ 15 (greatest 18); in the four triangles' px 13, beside them 2
+        made [1776, 1767, 1870]: 5 px, 5 differ, made paler by over 3 Lum at 3, darker by over 3 at 0, mean Lum made less placed +7.3, greatest paler +17.1, greatest darker +2.2
+        made [1776, 1870, 1689]: 7 px, 7 differ, made paler by over 3 Lum at 4, darker by over 3 at 1, mean Lum made less placed +4.3, greatest paler +14.5, greatest darker -3.6
+        placed [1689, 1776, 1767]: 1 px (1 of them also in the other placed triangle: the fold laid over itself)
+        placed [1689, 1767, 1870]: 13 px (1 of them also in the other placed triangle: the fold laid over itself)
+        the placed [1689, 1776, 1767]'s px that lie in neither made triangle: 1 px, made less placed there: greatest paler +15.3, greatest darker +15.3
+        beside the four triangles' px: greatest paler -3.9, greatest darker -7.3
+        all the lower lip's px of the cut: the make paler than the placed by over 3 Lum at 8 px, over 8 at 5, over 16 at 1; the greatest +17.1
+   seat_speak_t14   px that differ 7 (greatest 33); in the four triangles' px 5, beside them 2
+        made [1776, 1767, 1870]: 1 px, 1 differ, made paler by over 3 Lum at 1, darker by over 3 at 0, mean Lum made less placed +6.4, greatest paler +6.4, greatest darker +6.4
+        made [1776, 1870, 1689]: 3 px, 2 differ, made paler by over 3 Lum at 2, darker by over 3 at 0, mean Lum made less placed +14.0, greatest paler +26.6, greatest darker +0.0
+        placed [1689, 1776, 1767]: 2 px (2 of them also in the other placed triangle: the fold laid over itself)
+        placed [1689, 1767, 1870]: 6 px (2 of them also in the other placed triangle: the fold laid over itself)
+        the placed [1689, 1776, 1767]'s px that lie in neither made triangle: 2 px, made less placed there: greatest paler +32.6, greatest darker -2.1
+        beside the four triangles' px: greatest paler -3.0, greatest darker -3.9
+        all the lower lip's px of the cut: the make paler than the placed by over 3 Lum at 4 px, over 8 at 3, over 16 at 2; the greatest +32.6

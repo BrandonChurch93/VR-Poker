@@ -1,0 +1,28 @@
+points that stand in 1776's place: [1776]
+triangles that meet at 1776 in the made rough: 5: 1565 [1770, 1776, 1777]; 1570 [1689, 1777, 1776]; 4022 [1776, 1767, 1870]; 4023 [1776, 1870, 1689]; 4025 [1770, 1767, 1776]
+1776's stored normal (0.062, 0.781, 0.621)
+1776 stands 0.534 of the way from 1689 to 1767 and 0.47 mm off that side at rest; RULE 1 (the placed big triangle's own shading carried to 1776: the two ends' stored normals mixed at that share): (-0.063, 0.108, 0.992), 45.8 degrees from the stored one
+rest (no shape): RULE 2 (the fan's own normals summed by area): (-0.054, 0.278, 0.959), 35.9 degrees from the stored one, 10.0 from rule 1
+     triangle 1565 [1770, 1776, 1777]: 2.39 mm2, its own normal 20.8 degrees off 1776's stored normal, 66.5 off rule 1
+     triangle 1570 [1689, 1777, 1776]: 3.02 mm2, its own normal 22.3 degrees off 1776's stored normal, 67.9 off rule 1
+     triangle 4022 [1776, 1767, 1870]: 8.21 mm2, its own normal 55.4 degrees off 1776's stored normal, 9.6 off rule 1   <- one of the swapped two
+     triangle 4023 [1776, 1870, 1689]: 6.84 mm2, its own normal 57.2 degrees off 1776's stored normal, 11.6 off rule 1   <- one of the swapped two
+     triangle 4025 [1770, 1767, 1776]: 2.15 mm2, its own normal 18.8 degrees off 1776's stored normal, 29.1 off rule 1
+close_rest: RULE 2 (the fan's own normals summed by area): (-0.054, 0.278, 0.959), 35.9 degrees from the stored one, 10.0 from rule 1
+     triangle 1565 [1770, 1776, 1777]: 2.39 mm2, its own normal 20.8 degrees off 1776's stored normal, 66.5 off rule 1
+     triangle 1570 [1689, 1777, 1776]: 3.02 mm2, its own normal 22.3 degrees off 1776's stored normal, 67.9 off rule 1
+     triangle 4022 [1776, 1767, 1870]: 8.21 mm2, its own normal 55.4 degrees off 1776's stored normal, 9.6 off rule 1   <- one of the swapped two
+     triangle 4023 [1776, 1870, 1689]: 6.84 mm2, its own normal 57.2 degrees off 1776's stored normal, 11.6 off rule 1   <- one of the swapped two
+     triangle 4025 [1770, 1767, 1776]: 2.15 mm2, its own normal 18.8 degrees off 1776's stored normal, 29.1 off rule 1
+close_laugh: RULE 2 (the fan's own normals summed by area): (-0.117, 0.270, 0.956), 37.1 degrees from the stored one, 10.0 from rule 1
+     triangle 1565 [1770, 1776, 1777]: 4.57 mm2, its own normal 48.3 degrees off 1776's stored normal, 94.0 off rule 1
+     triangle 1570 [1689, 1777, 1776]: 6.37 mm2, its own normal 32.1 degrees off 1776's stored normal, 74.8 off rule 1
+     triangle 4022 [1776, 1767, 1870]: 17.23 mm2, its own normal 52.4 degrees off 1776's stored normal, 6.6 off rule 1   <- one of the swapped two
+     triangle 4023 [1776, 1870, 1689]: 27.90 mm2, its own normal 56.9 degrees off 1776's stored normal, 11.6 off rule 1   <- one of the swapped two
+     triangle 4025 [1770, 1767, 1776]: 4.33 mm2, its own normal 29.2 degrees off 1776's stored normal, 75.0 off rule 1
+close_speak_t14: RULE 2 (the fan's own normals summed by area): (-0.139, 0.701, 0.699), 13.3 degrees from the stored one, 38.9 from rule 1
+     triangle 1565 [1770, 1776, 1777]: 4.01 mm2, its own normal 49.5 degrees off 1776's stored normal, 95.1 off rule 1
+     triangle 1570 [1689, 1777, 1776]: 5.25 mm2, its own normal 43.3 degrees off 1776's stored normal, 77.0 off rule 1
+     triangle 4022 [1776, 1767, 1870]: 5.93 mm2, its own normal 15.7 degrees off 1776's stored normal, 34.7 off rule 1   <- one of the swapped two
+     triangle 4023 [1776, 1870, 1689]: 11.72 mm2, its own normal 54.9 degrees off 1776's stored normal, 14.7 off rule 1   <- one of the swapped two
+     triangle 4025 [1770, 1767, 1776]: 3.68 mm2, its own normal 38.3 degrees off 1776's stored normal, 84.2 off rule 1
