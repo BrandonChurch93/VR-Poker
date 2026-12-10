@@ -39,6 +39,10 @@
 //   P13. THE LENS'S DRAW LEAVES THE EYE'S DRAW OF ITS FRAME AS IT WAS. The snap's frame drawn twice: the first
 //        draw has the lens's draw in it, the second has not (the print has its picture by then); the two stills
 //        are the same px, 0 differing.
+//   P15. THE SNAP'S OWN PRINT IS NOT IN ITS PICTURE (Dec 9, 2026; a fault found on a scratch merge with the first
+//        table's print made off the slot's side on the snap's tick: 54,220 px of 262,144). The row's own draw of
+//        P1, made once more with the table's prints hidden (at the first snap the one print in the room is that
+//        snap's own), is the row's own draw, 0 px differing. With P1 that says it of the print's target.
 //
 // HOW IT READS. The shop's tool on the page, `window.vrPokerShop.printPictures()` (src/shop/draw3d.ts), gives for
 // the frame last drawn: `targets`, the targets alive; `lensDraws`, the lens's draws made since the drawer was put
