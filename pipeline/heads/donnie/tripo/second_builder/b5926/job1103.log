@@ -1,0 +1,18 @@
+start 10:23:41 AM free 2813 MB; page 3ee7ed37, 0 files differing; trials: lights_look_materials=src/world/lights.ts,config/look.json,src/world/materials.ts lights_look_lids=src/world/lights.ts,config/look.json,src/faces/lids.ts
+lights_look_materials: in the page as on the tip: src/world/lights.ts config/look.json src/world/materials.ts; 3 files differing 10:23:41 AM
+lights_look_materials/cards.rough.gl exit 1 10:24:16 AM
+lights_look_materials pagerows rough exit 1 10:24:21 AM
+lights_look_materials lamp reader rough exit 1 10:24:22 AM
+lights_look_materials/cards.film.gl exit 1 10:24:56 AM
+lights_look_materials pagerows film exit 1 10:25:01 AM
+lights_look_materials lamp reader film exit 1 10:25:01 AM
+lights_look_materials: put back; 0 files differing 10:25:01 AM
+lights_look_lids: in the page as on the tip: src/world/lights.ts config/look.json src/faces/lids.ts; 3 files differing 10:25:02 AM
+lights_look_lids/cards.rough.gl exit 0 10:25:29 AM
+lights_look_lids pagerows rough exit 1 10:25:35 AM
+lights_look_lids lamp reader rough exit 1 10:25:35 AM
+lights_look_lids/cards.film.gl exit 0 10:27:09 AM
+lights_look_lids pagerows film exit 1 10:27:14 AM
+lights_look_lids lamp reader film exit 1 10:27:15 AM
+lights_look_lids: put back; 0 files differing 10:27:15 AM
+trees: j2 0 main-tracked 0 files differing; free 2813 MB; done 10:27:15 AM

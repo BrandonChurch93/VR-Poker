@@ -1,0 +1,11 @@
+lights                       film  far [92, 8, 1.0, 4.5, 3] near [169, 20, 1.0, 5.5, 4] away 3 lamp px 124
+lights_and_look              film  far [120, 10, 1.0, 3.5, 5] near [218, 26, 1.0, 4.5, 5] away 0 lamp px 0
+lights_and_look_r            rough far [126, 10, 1.0, 3.0, 6] near [227, 25, 1.0, 5.0, 11] away 1 lamp px 34
+lights_look_lids             rough far [126, 10, 1.0, 3.0, 6] near [227, 25, 1.0, 5.0, 11] away 1 lamp px 34
+lights_look_lids             film  far [120, 10, 1.0, 3.5, 5] near [218, 26, 1.0, 4.5, 5] away 0 lamp px 0
+lights_r                     rough far [98, 7, 1.0, 0.5, 4] near [178, 18, 1.0, 4.0, 5] away 4 lamp px 117
+look                         rough far [144, 10, 1.0, 0.5, 0] near [270, 25, 1.0, 0.5, 0] away 0 lamp px 0
+look                         film  far [139, 9, 1.0, 1.5, 0] near [262, 26, 1.0, 0.5, 0] away 0 lamp px 0
+nothing_r                    rough far [144, 10, 1.0, 0.5, 0] near [270, 25, 1.0, 0.5, 0] away 0 lamp px 0
+own_page                     rough far [144, 10, 1.0, 0.5, 0] near [270, 25, 1.0, 0.5, 0] away 0 lamp px 0
+own_page                     film  far [138, 9, 1.0, 0.5, 0] near [261, 26, 1.0, 0.5, 0] away 0 lamp px 0
