@@ -1,0 +1,30 @@
+wt1 (the wider tip): bars, written before any build or draw. Words only. Clock read 10:26:52 PM MT, Dec 9, 2026.
+The lead's word: B5640 (3), B5654 (row 10 read as take (b)), B5668 ("bars in place of a forecast").
+
+Rows red first, tree bcbbbe7cec31e2bd19432646fd0917d77837c39b, read at 8:26 PM MT (/tmp/s106/page_base.rough.log; rough 695d329a):
+- rough page row 4, tests/world.donnie.mouthpage: the lower edge runs level for 38 px (x 180 to 217, y 109) against 14 px or less.
+- rough page row 9: 3 low points against 6 to 8.
+- rough page row 10: 1 low point of 4 columns or fewer (the canine's tip, x 234 to 237) against 0; steps of 3 px or more 0.
+
+The one thing changed against the middles-down trial (rr2, rough d0a5d112, 0.875 mm in the head file, 0.5 in the piece's number, one point a tooth):
+the lowered tip is 2 points wide. On each of the 4 upper incisors the biting edge's one middle point becomes two, at 0.30 and 0.70 of the
+tooth's width (corners 0.015 and 0.985; the middle today 0.50), both 0.875 mm lower in the head file (0.5 in the piece's number).
+The knob upperEdgeTips in fit_mouth.py, read from Donnie's fit under rough alone; absent, the tool writes today's bytes.
+Cost as mailed (mail 219): +4 points, +8 triangles, about +330 B on Donnie's rough head file (3,489,212 B today).
+
+Bars:
+ 1. rough row 4 as written: level run 14 px or less.
+ 2. rough row 9 as written: 6 to 8 low points.
+ 3. rough row 10 read as the lead's take (b), for this trial alone: no point of 4 columns or fewer added to the base's one at x 234 to 237;
+    no step of 3 px or more. Row 10 as written stays NOT MET by name (cause: the canines' corner rise, not opened here).
+ 4. no point 1 column wide.
+ 5. no row that passes on bcbbbe7cec31 turns red: rough page rows 3, 6, 12, 13, 15; tests/scene.donnie.mouth-inside stays 1 failed | 15 passed.
+ 6. the knob off for every man but Donnie: no fit but the trial's copy of Donnie's names it; with the knob absent the changed tool
+    writes Donnie's rough file as 695d329a byte for byte.
+ 7. the film file byte for byte 1b847a62: made again with the changed tool and the trial's fit.
+ 8. the cost: +4 points, +8 triangles; the bytes added printed beside the 330 B reckoned.
+A bar missed ends the trial: not carried, nothing named, no sheet, a mail (B5668). If the shape road ends here it closes by name (B5640 (3)).
+If every bar holds: one sheet with a null row and a changed-sides row to the clerk, the key to the lead alone; nothing carried before the lead's tally.
+
+Forecast of rows 4 and 9: UNKNOWN. The sum that would give it failed its own check (mails 217, 218; B5640 (2)).
+ONE build of the trial's file, ONE draw.
