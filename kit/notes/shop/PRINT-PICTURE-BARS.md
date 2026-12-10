@@ -464,3 +464,46 @@ the lead. Headset: UNKNOWN from this machine (B5305).
 
 Order: this file pushed; then the rows, each seen red on 194942c1 before a line of src/shop changes; then the
 build in src/shop alone.
+
+## P17, the rows on the first table's print (made away on T, in the room on H). Written Dec 9, 2026, 10:58 PM MT,
+before a row of them is run. Base: the unpushed merge f94cef8e (194942c1 + c6fa7092 + my 9254e2d9).
+
+Where the names stand. T is the snap's tick, the row's `tick`. The print's thing is in world.things, away, from
+T + 2 (PRINT_PICTURE.thingLateTicks, MEASURED on 8 shots) and in the room from T + 2 + shop.printOutTicks
+(MEASURED: 62 ticks after the snap on 8 shots, the camera at rest). The first table names that tick H.
+
+P17.1 THE ROW'S THING (pushed: TEST 90b32158, mend 9254e2d9). On every tick a kept row is given its own thing when
+that thing is in the room and no thing while its own is away, never another row's. Seen red: 1,920 faults.
+
+P17.2 THE SHARE RUNS FROM THE PAPER'S OUT (the words file (c), ruled in B5656 (1)). D, the row's `developedAt`,
+is T + shop.printOutTicks + the ticks of shop.printDevelopSeconds: config's two numbers, no new one. The share is
+(tick - (T + printOutTicks)) / (D - (T + printOutTicks)), held to 0..1; with no printOutTicks in the config it is
+(tick - T) / (D - T) as before. P6's sum and P7's "D + 60" follow D. The old line of P6, "(tick - T) / (D - T)",
+is replaced by this word, Dec 9, 2026; it stays above, unstruck.
+  SAID SO IT IS RULED WITH OPEN EYES: the ruled sum counts from T + printOutTicks, and the thing is first in the
+  room 2 ticks after that. So on its first tick in the room the print's share is 2 parts of 240 by the sum, not
+  0. I keep the ruled sum and add no number; if the share is to be 0 on the first tick in the room, that is the
+  lead's word and the sum then takes the 2 ticks of thingLateTicks, a number that is already in my file.
+
+P17.3 NOT ON NOTHING and P10, reworded for the ruled build. At each snap's frame (T + 2) the snap's row is in the
+world and its print's thing is in world.things, away; no print of that snap is in the room. At the still of
+T + 120 the first print's thing is in the room and the row is given it. P10: after each of 8 snaps every kept
+print but the newest has its picture and its thing; the newest has its picture's target and no thing in the
+room. The old lines ("the first print's thing is in the room" at the snap's frame; "every kept print has its
+picture and its thing") were true of a print made in the room on T and are replaced, Dec 9, 2026.
+
+P17.4 P8, WHOSE EACH COUNT IS. MEASURED on f94cef8e, rough: at the first tick the print is in the room the
+renderer's geometries rise by 2 and its programs by 3 against a night with no snap. One geometry and one program
+are the field's (mine); one geometry and one program are the table's shape "every print"; one program is named
+by no material of the scene (UNKNOWN whose).
+  MINE: the field's shape and program are paid on the snap's frame, never on a later frame. Row: of the
+  programs and geometries first held after the snap's frame, none is on a shape of the print's drawer.
+  THE TABLE'S: P8's line "rise by no more than in the same frames of a night with no snap" cannot be met by a
+  build that first draws the print's own shape at H. It is not reworded by me: it stays red, named as the
+  table's part, until the lead rules whose it is to pay and when.
+
+P17.5 P6's LINE ON WHAT THE FIELD MOVES IN THE EYE'S STILL stands on where the print lies in that still. On
+f94cef8e it reads 0 px at D and D + 60 (the print at rest where, STATED from one look, a caption lies over the
+felt in the still) and is cut on the way (32 and 27 px where a field lifted 0.3 mm more shows 77 and 69; cause
+UNKNOWN). The first table has named his way a fault of his build and not offered. The line is not reworded and
+not built on while that way is open: red by name.
