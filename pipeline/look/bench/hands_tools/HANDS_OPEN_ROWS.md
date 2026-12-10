@@ -239,3 +239,12 @@ measured again for this page.
   shine, bend and the shade picture together 0.022; the lamps on the colour picture 0.027; the picture as drawn with
   no lamp 0.018; one plain material -0.002. No one part holds it; why the lamps raise the lip more on rough is NOT
   FOUND. A read; no bar is written, no row moves.
+
+## Added 16:43 MT (no row above is taken away)
+
+- NOT MET, the tiers' gap in the rim on the right cuff at frame 833, read px by px across the hem (four lines
+  averaged): in the band -12 to -8 px from the edge the film reads 0.070 under rough as it stands, 0.043 matte,
+  0.034 with no lamp, +0.001 on one plain material. With no lamp the film's lip starts 1.7 px nearer the edge,
+  has its most 1 px nearer and is 1.2 px narrower over 1.10 of the cuff; the lamps' fall toward the edge (from
+  near -11 px, the same on both tiers down to -9 px) puts the lit rim at -9 to -10 px on both. Why the film's lip
+  lies nearer the edge is UNKNOWN (next read, by file). A read; no bar is written, no row moves.

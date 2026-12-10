@@ -321,3 +321,68 @@ What each step holds, as the fall of the gap from the step before (gap_steps.py)
 
 - No one switch on the film page closes the tiers' gap at this frame; the three parts are each near 0.02 in the
   rim's number. I name no road and build nothing.
+
+## Added 16:43 MT: the hem's profile px by px on both tiers, with no lamp, matte, plain and as it stands (`parts10.mjs`, `hy.sh`, `prof_tab.py`, `t_prof_tab.txt`; `prof_gap.py`, `t_prof_gap.txt`)
+
+Frame 833, the right cuff, the four lines averaged, each still over its own cuff. One run on each tier: as it
+stands, unlit (the picture at strength 0.5, no lamp), matte, plain, and all back. Controls MEASURED: exit 0 and
+changed 0 on both tiers; the last draw against the first 0 px on both; the state printed before and after each
+draw (`oy_rough.log`, `oy_film.log`). 0 px is the edge as it stands on each tier; minus is in the cuff.
+
+| px from the edge | -12 | -11 | -10 | -9 | -8 | -7 | -6 | -5 | -4 | -3 | -2 | -1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| as it stands, rough | 1.177 | 1.211 | 1.221 | 1.217 | 1.194 | 1.153 | 1.088 | 1.006 | 0.941 | 0.875 | 0.796 | 0.717 |
+| as it stands, film | 1.101 | 1.128 | 1.151 | 1.154 | 1.135 | 1.119 | 1.076 | 1.028 | 0.955 | 0.872 | 0.787 | 0.720 |
+| matte, rough | 1.166 | 1.190 | 1.209 | 1.207 | 1.193 | 1.164 | 1.114 | 1.031 | 0.958 | 0.870 | 0.786 | 0.695 |
+| matte, film | 1.112 | 1.152 | 1.166 | 1.166 | 1.155 | 1.146 | 1.105 | 1.061 | 0.983 | 0.902 | 0.812 | 0.736 |
+| unlit, rough | 1.104 | 1.128 | 1.130 | 1.149 | 1.158 | 1.142 | 1.134 | 1.100 | 1.067 | 0.998 | 0.921 | 0.816 |
+| unlit, film | 1.055 | 1.084 | 1.111 | 1.121 | 1.129 | 1.139 | 1.128 | 1.114 | 1.086 | 1.025 | 0.952 | 0.864 |
+| plain, rough | 0.983 | 0.975 | 0.972 | 0.965 | 0.951 | 0.932 | 0.906 | 0.875 | 0.844 | 0.841 | 0.832 | 0.828 |
+| plain, film | 0.984 | 0.979 | 0.974 | 0.967 | 0.945 | 0.917 | 0.889 | 0.854 | 0.822 | 0.821 | 0.809 | 0.808 |
+
+Film less rough, each over its own cuff (MEASURED, `t_prof_gap.txt`):
+
+| still | mean over -12 to -8 px (where the lit rim lies) | from, to | mean over -7 to -1 px (the hem's foot) | from, to |
+|---|---|---|---|---|
+| as it stands | -0.070 | -0.083, -0.059 | -0.003 | -0.034, +0.022 |
+| matte | -0.043 | -0.054, -0.038 | +0.018 | -0.018, +0.041 |
+| unlit | -0.034 | -0.049, -0.019 | +0.019 | -0.006, +0.048 |
+| plain | +0.001 | -0.006, +0.004 | -0.020 | -0.023, -0.015 |
+
+The lip's place with no lamp (MEASURED):
+
+| | first reads 1.10 of the cuff at | the most, at | under the cuff again at | over 1.10 for |
+|---|---|---|---|---|
+| unlit, rough | -12.1 px | 1.158 at -8 px | -3.0 px | 7.1 px |
+| unlit, film | -10.4 px | 1.139 at -7 px | -2.7 px | 5.9 px |
+| matte, rough | -13.1 px | 1.209 at -10 px | -4.6 px | 7.3 px |
+| matte, film | -12.4 px | 1.166 at -10 px | -4.2 px | 6.5 px |
+| as it stands, rough | -13.4 px | 1.221 at -10 px | -4.9 px | 7.2 px |
+| as it stands, film | -12.0 px | 1.154 at -9 px | -4.6 px | 5.5 px |
+
+What is MEASURED here:
+
+- With no lamp the film's lip starts 1.7 px nearer the edge than rough's (-10.4 against -12.1 px), has its most
+  1 px nearer (-7 against -8 px) and is 1.2 px narrower over 1.10 (5.9 against 7.1 px). In the band -12 to -8 px
+  the film reads 0.034 under rough with no lamp; in the band -7 to -1 px it reads 0.019 over rough.
+- The lamps on one plain grey material fall toward the edge alike on both tiers down to -9 px (0.965 and 0.967)
+  and from -8 px the film is the darker by 0.015 to 0.023 (0.006 at -8 px). The fall starts near -11 px and
+  reaches 0.84 (rough) and 0.82 (film) at -4 px.
+- So the lit rim stands at -9 to -10 px on both tiers, 1 to 3 px inside the place of the picture's own most
+  (-8 and -7 px): the lamps' fall cuts the lip's outer side. At -9 and -10 px the film's picture with no lamp
+  reads 0.028 and 0.019 under rough's.
+- In the band -12 to -8 px: of the 0.070 as it stands, 0.034 is there with no lamp, 0.009 more comes with the
+  lamps on the matte cuff (0.043), and 0.027 more with sheen, shine, bend and the shade picture (0.070). The plain
+  material parts the tiers by 0.001 in that band.
+- This is a band's mean, not the rim's number of the bar's tool. By the most of each profile the gap reads 0.067
+  as it stands, 0.043 matte, 0.019 unlit; the 4:23 section's steps by line (0.022, 0.027, 0.018) were read at each
+  still's own most, which lies at a different px on each tier with no lamp. Both are printed; neither replaces
+  the other.
+- "Unlit times plain" does not give the matte number (1.112 against 1.209 on rough, 1.086 against 1.166 on
+  film), so the lamps do more to the lip than a flat fall: the product is 0.10 and 0.08 short. What makes that
+  up (the bend picture's answer to the lamps on the lip) is not parted here.
+
+UNKNOWN: why the film's lip lies 1 to 1.7 px nearer the edge and narrower with no lamp (the picture's map onto
+each tier's mesh, the pictures' sizes 512 and 1024, or the mesh's own edge); what a tracked hand does; any frame
+but 833. STATED by me: the next read is by file, the lip's place and width in mm on each tier's mesh.
+A read; no bar is written, no row moves, nothing is built.

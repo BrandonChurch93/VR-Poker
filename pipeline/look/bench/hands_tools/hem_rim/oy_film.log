@@ -1,0 +1,23 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+   set {"left_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":1,"shine":0.4399999976158142,"bend":0.949999988079071,"ao":1},"right_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":1,"shine":0.4399999976158142,"bend":0.949999988079071,"ao":1}}
+drawn: as_it_stands 23:30:22
+   after the draw {"left_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":1,"shine":0.4399999976158142,"bend":0.949999988079071,"ao":1},"right_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":1,"shine":0.4399999976158142,"bend":0.949999988079071,"ao":1}}
+   set {"left_denim_cuff":{"mat":"hand_denim","color":"#000000","emissive":"#ffffff","emissivePic":true,"emI":0.5,"map":true,"sheen":0,"shine":0,"bend":0,"ao":0},"right_denim_cuff":{"mat":"hand_denim","color":"#000000","emissive":"#ffffff","emissivePic":true,"emI":0.5,"map":true,"sheen":0,"shine":0,"bend":0,"ao":0}}
+drawn: unlit 23:33:18
+   after the draw {"left_denim_cuff":{"mat":"hand_denim","color":"#000000","emissive":"#ffffff","emissivePic":true,"emI":0.5,"map":true,"sheen":0,"shine":0,"bend":0,"ao":0},"right_denim_cuff":{"mat":"hand_denim","color":"#000000","emissive":"#ffffff","emissivePic":true,"emI":0.5,"map":true,"sheen":0,"shine":0,"bend":0,"ao":0}}
+   set {"left_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":0,"shine":0,"bend":0,"ao":0},"right_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":0,"shine":0,"bend":0,"ao":0}}
+drawn: matte 23:36:14
+   after the draw {"left_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":0,"shine":0,"bend":0,"ao":0},"right_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":0,"shine":0,"bend":0,"ao":0}}
+   set {"left_denim_cuff":{"mat":"plain10","color":"#808080","emissive":"#000000","emissivePic":false,"emI":1,"map":false,"sheen":0,"shine":1,"bend":1,"ao":1},"right_denim_cuff":{"mat":"plain10","color":"#808080","emissive":"#000000","emissivePic":false,"emI":1,"map":false,"sheen":0,"shine":1,"bend":1,"ao":1}}
+drawn: plain 23:39:05
+   after the draw {"left_denim_cuff":{"mat":"plain10","color":"#808080","emissive":"#000000","emissivePic":false,"emI":1,"map":false,"sheen":0,"shine":1,"bend":1,"ao":1},"right_denim_cuff":{"mat":"plain10","color":"#808080","emissive":"#000000","emissivePic":false,"emI":1,"map":false,"sheen":0,"shine":1,"bend":1,"ao":1}}
+   set {"left_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":1,"shine":0.4399999976158142,"bend":0.949999988079071,"ao":1},"right_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":1,"shine":0.4399999976158142,"bend":0.949999988079071,"ao":1}}
+drawn: after_all_back 23:42:00
+   after the draw {"left_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":1,"shine":0.4399999976158142,"bend":0.949999988079071,"ao":1},"right_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":1,"shine":0.4399999976158142,"bend":0.949999988079071,"ao":1}}
+exit 0 changed 0
+after_all_back: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+unlit: 2720x1530 px: differ at all 248617; by a step over 8 of 255: 233952; their box: x 771 to 1920, y 735 to 1529; 
+matte: 2720x1530 px: differ at all 240161; by a step over 8 of 255: 79232; their box: x 826 to 1886, y 735 to 1529; t
+plain: 2720x1530 px: differ at all 253504; by a step over 8 of 255: 252069; their box: x 688 to 1921, y 735 to 1529; 
