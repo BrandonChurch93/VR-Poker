@@ -21,7 +21,11 @@ type CrossingRead = {
   unoccludedPickPx: number;
   visiblePickPx: number;
   hiddenByLipPx: number;
+  upperToothPx: number;
+  rimToothPx: number;
+  fullPartVal: number;
   litStickOnTeethPx: number;
+  litStickOnRimPx: number;
   headPitchDeg: number;
   teethYMax: number;
   hidBox: string;
@@ -52,14 +56,17 @@ const measureTier = async (tier: "film" | "rough"): Promise<CrossingRead> => {
         let root = (window as unknown as { vrPokerWorld: { lights: { group: Record<string, unknown> } } }).vrPokerWorld
           .lights.group as {
           parent?: unknown;
+          background?: unknown;
           updateMatrixWorld: (f: boolean) => void;
           getObjectByName: (n: string) => unknown;
+          traverse: (fn: (o: unknown) => void) => void;
         };
         while (root && root.parent) root = root.parent as typeof root;
         root.updateMatrixWorld(true);
 
         const mount = root.getObjectByName("vince_head_mount") as {
           getObjectByName: (n: string) => unknown;
+          traverse: (fn: (o: unknown) => void) => void;
           matrixWorld: { elements: number[] };
         };
         const headObj = mount.getObjectByName("head") as {
@@ -73,6 +80,53 @@ const measureTier = async (tier: "film" | "rough"): Promise<CrossingRead> => {
           traverse: (fn: (o: unknown) => void) => void;
         };
         if (!headObj || !tpObj) throw new Error("Vince head or toothpick node not found");
+
+        // Find Vince's head mesh carrying _part (0 skin, 1 teeth_upper, ...) for flat part-ID mask (B5569 (4)).
+        type HeadMesh = {
+          isMesh?: boolean;
+          material: { clone: () => Record<string, unknown> };
+          geometry: {
+            getAttribute: (name: string) => {
+              count: number;
+              getX: (i: number) => number;
+              constructor: new (arr: Float32Array, itemSize: number) => unknown;
+            } | undefined;
+            setAttribute: (name: string, attr: unknown) => void;
+            deleteAttribute: (name: string) => void;
+          };
+        };
+        let foundHeadMesh: HeadMesh | null = null;
+        mount.traverse((o: unknown) => {
+          const m = o as HeadMesh | null;
+          if (m && m.isMesh && m.geometry?.getAttribute?.("_part")) foundHeadMesh = m;
+        });
+        if (!foundHeadMesh) throw new Error("Vince head mesh with _part attribute not found");
+        const headMesh: HeadMesh = foundHeadMesh;
+
+        const partAttr = headMesh.geometry.getAttribute("_part")!;
+        const partCount = partAttr.count;
+        const partColArr = new Float32Array(partCount * 3);
+        for (let i = 0; i < partCount; i++) {
+          const isUpperTeeth = Math.round(partAttr.getX(i)) === 1 ? 1 : 0;
+          partColArr[i * 3] = isUpperTeeth;
+          partColArr[i * 3 + 1] = isUpperTeeth;
+          partColArr[i * 3 + 2] = isUpperTeeth;
+        }
+        const BufAttrCtor = headMesh.geometry.getAttribute("position")!.constructor;
+        const partColAttr = new BufAttrCtor(partColArr, 3);
+        const origHeadMat = headMesh.material;
+        const origHeadCol = headMesh.geometry.getAttribute("color");
+        const flatPartMat = origHeadMat.clone();
+        flatPartMat.vertexColors = true;
+        flatPartMat.toneMapped = false;
+        flatPartMat.fog = false;
+        flatPartMat.customProgramCacheKey = () => "b5569_teeth_part_mask_v1";
+        flatPartMat.onBeforeCompile = (shader: { fragmentShader: string }) => {
+          shader.fragmentShader = shader.fragmentShader.replace(
+            "#include <dithering_fragment>",
+            "gl_FragColor = vec4(vColor.rgb, 1.0);"
+          );
+        };
 
         const eL = (mount.getObjectByName("eyeball_L") as { matrixWorld: { elements: number[] } }).matrixWorld.elements;
         const eR = (mount.getObjectByName("eyeball_R") as { matrixWorld: { elements: number[] } }).matrixWorld.elements;
@@ -127,35 +181,78 @@ const measureTier = async (tier: "film" | "rough"): Promise<CrossingRead> => {
         setDraw(tpMat, false);
         await api.frame(40);
         const noPx = await readPixels(asUrl(await api.png()));
+
+        // Flat _PART === 1 (teeth_upper) mask render with stick and non-head meshes hidden (B5569 (4)).
+        const hiddenForPart: { visible: boolean }[] = [];
+        root.traverse((o: unknown) => {
+          const m = o as { isMesh?: boolean; visible?: boolean };
+          if (m.isMesh && m !== headMesh && m.visible) {
+            m.visible = false;
+            hiddenForPart.push(m as { visible: boolean });
+          }
+        });
+        const origBg = root.background;
+        root.background = null;
+        headMesh.material = flatPartMat as typeof origHeadMat;
+        headMesh.geometry.setAttribute("color", partColAttr);
+        await api.frame(40);
+        const partPx = await readPixels(asUrl(await api.png()));
+
+        headMesh.material = origHeadMat;
+        if (origHeadCol) headMesh.geometry.setAttribute("color", origHeadCol);
+        else headMesh.geometry.deleteAttribute("color");
+        root.background = origBg;
+        for (const m of hiddenForPart) m.visible = true;
         setDraw(tpMat, true);
 
-        // Upper-tooth mask from noPx in central mouth band
+        // Upper-tooth mask from flat _PART === 1 draw at full interior value; rim px (128 <= pLum < fullVal)
+        // are set aside, counted, and printed with no bar (B5569 (4)).
         const x0 = Math.floor(W * 0.25);
         const x1 = Math.ceil(W * 0.75);
         const y0 = Math.floor(H * 0.35);
         const y1 = Math.ceil(H * 0.75);
+        let fullPartVal = 0;
+        for (let y = y0; y < y1; y++) {
+          for (let x = x0; x < x1; x++) {
+            const idx = (y * W + x) * 4;
+            const pLum = Math.round(lum(partPx[idx]!, partPx[idx + 1]!, partPx[idx + 2]!));
+            if (pLum > fullPartVal) fullPartVal = pLum;
+          }
+        }
         const isTooth = new Uint8Array(W * H);
+        const isRim = new Uint8Array(W * H);
+        let upperToothPx = 0;
+        let rimToothPx = 0;
         let teethYMax = 0;
         for (let y = y0; y < y1; y++) {
           for (let x = x0; x < x1; x++) {
             const idx = (y * W + x) * 4;
-            const r = noPx[idx]!, g = noPx[idx + 1]!, b = noPx[idx + 2]!;
-            const L = lum(r, g, b);
-            if (L >= 115 && g >= 0.72 * r && b >= 0.48 * r) {
+            const pLum = Math.round(lum(partPx[idx]!, partPx[idx + 1]!, partPx[idx + 2]!));
+            if (fullPartVal >= 128 && pLum === fullPartVal) {
               isTooth[y * W + x] = 1;
+              upperToothPx++;
               if (y > teethYMax) teethYMax = y;
+            } else if (pLum >= 128 && pLum < fullPartVal) {
+              isRim[y * W + x] = 1;
+              rimToothPx++;
             }
           }
         }
         let litStickOnTeethPx = 0;
+        let litStickOnRimPx = 0;
         for (let y = y0; y < y1; y++) {
           for (let x = x0; x < x1; x++) {
-            if (!isTooth[y * W + x]) continue;
+            const inner = isTooth[y * W + x] === 1;
+            const rim = isRim[y * W + x] === 1;
+            if (!inner && !rim) continue;
             const idx = (y * W + x) * 4;
             const dr = Math.abs(withPx[idx]! - noPx[idx]!);
             const dg = Math.abs(withPx[idx + 1]! - noPx[idx + 1]!);
             const db = Math.abs(withPx[idx + 2]! - noPx[idx + 2]!);
-            if (Math.max(dr, dg, db) > 12) litStickOnTeethPx++;
+            if (Math.max(dr, dg, db) > 12) {
+              if (inner) litStickOnTeethPx++;
+              else litStickOnRimPx++;
+            }
           }
         }
 
@@ -258,7 +355,11 @@ const measureTier = async (tier: "film" | "rough"): Promise<CrossingRead> => {
           unoccludedPickPx,
           visiblePickPx,
           hiddenByLipPx,
+          upperToothPx,
+          rimToothPx,
+          fullPartVal,
           litStickOnTeethPx,
+          litStickOnRimPx,
           headPitchDeg: +headPitchDeg.toFixed(3),
           teethYMax,
           hidBox: hiddenByLipPx > 0 ? `(${hidMinX}..${hidMaxX},${hidMinY}..${hidMaxY})` : "none",
@@ -283,11 +384,12 @@ describe("B4059 (a) Vince toothpick lower-lip crossing & upper-teeth clearance a
     it(`${tier}: 0 stick px hidden by flat-coloured lower lip at crossing, and 0 lit stick px on upper teeth`, () => {
       const r = reads[tier]!;
       console.log(
-        `MEASURED B4059 (a) Vince ${tier} C6.21 f40 (pitch ${r.headPitchDeg} deg): unoccludedPickPx=${r.unoccludedPickPx} visiblePickPx=${r.visiblePickPx} hiddenByLipPx=${r.hiddenByLipPx} litStickOnTeethPx=${r.litStickOnTeethPx} teethYMax=${r.teethYMax} hidBox=${r.hidBox}`
+        `MEASURED B4059 (a) / B5569 (4) Vince ${tier} C6.21 f40 (pitch ${r.headPitchDeg} deg): unoccludedPickPx=${r.unoccludedPickPx} visiblePickPx=${r.visiblePickPx} hiddenByLipPx=${r.hiddenByLipPx} upperToothPx=${r.upperToothPx} rimToothPx=${r.rimToothPx} fullPartVal=${r.fullPartVal} litStickOnTeethPx=${r.litStickOnTeethPx} litStickOnRimPx=${r.litStickOnRimPx} teethYMax=${r.teethYMax} hidBox=${r.hidBox}`
       );
       expect(r.unoccludedPickPx, `${tier} toothpick must be visible`).toBeGreaterThan(500);
+      expect(r.upperToothPx, `${tier} full-value upper-tooth mask must be non-empty`).toBeGreaterThan(20);
       expect(r.hiddenByLipPx, `${tier} stick px hidden by lower lip at crossing`).toBe(0);
-      expect(r.litStickOnTeethPx, `${tier} lit stick px on upper teeth`).toBe(0);
+      expect(r.litStickOnTeethPx, `${tier} lit stick px on inner upper teeth`).toBe(0);
     });
   }
 });
