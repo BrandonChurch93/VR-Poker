@@ -1,0 +1,10 @@
+start 10:46:14 AM free 2811 MB; page 3ee7ed37, 0 files differing; trials: b247e7113_lights_lines=b247e7113:src/world/lights.ts
+b247e7113_lights_lines: the lines of b247e7113 in src/world/lights.ts laid on the page (1 files, 64 patch lines); 1 files differing 10:46:15 AM
+b247e7113_lights_lines/cards.rough.gl exit 0 10:46:45 AM
+b247e7113_lights_lines pagerows rough exit 1 10:46:51 AM
+b247e7113_lights_lines lamp reader rough exit 1 10:46:51 AM
+b247e7113_lights_lines/cards.film.gl exit 0 10:48:34 AM
+b247e7113_lights_lines pagerows film exit 1 10:48:40 AM
+b247e7113_lights_lines lamp reader film exit 1 10:48:40 AM
+b247e7113_lights_lines: put back; 0 files differing 10:48:40 AM
+trees: j2 0 main-tracked 0 files differing; free 2811 MB; done 10:48:40 AM

@@ -94,3 +94,20 @@ Cells: ball px; columns, lower, upper, crossed (far eye, then near eye); ball px
 Files: b5926/ (job logs 1100 to 1108, the copies' reports NAME.pagerows.gl.json and NAME.cards.TIER.lamp_left_out.json,
 cells_after_job_1108.txt, commit_b247e7113.patch). Tools: job_1100, job_1101, job_1104, job_1108 scripts and their queue
 files; job_1102_read_the_trial_pages_stills.sh; readers_for_a_trial_page/; cards_cells_of_the_trial_pages.py.
+
+## Added after job 1109 (MEASURED): that commit's lines in lights.ts alone
+
+| in my page | tier | far eye | near eye | away | lamp px | job |
+|---|---|---|---|---|---|---|
+| b247e7113's lines in src/world/lights.ts alone (64 patch lines), my look.json | rough | 98; 7, 1.0, 0.5, 4 | 178; 18, 1.0, 4.0, 5 | 4 | 117 | 1109 |
+| b247e7113's lines in src/world/lights.ts alone, my look.json | film | 91; 7, 1.0, 4.5, 3 | 169; 20, 1.0, 5.5, 4 | 3 | 124 | 1109 |
+
+7. This takes point 5's first UNKNOWN away. The lights.ts lines of b247e7113 without its look.json lines give the rough
+   cells that the tip's whole lights.ts alone gave (98; 7, 1.0, 0.5, 4; away 4; lamp px 117) and on film 91 against 92
+   with the same edge cells. Its look.json lines without its lights.ts lines are the trial "look" (that commit alone
+   changed look.json): rough as my page, film upper 1.5. The two halves together give 126 and 119 with upper 3.0 and 3.5.
+   So among the 32 commits of the tip's line on lights.ts, the cells of the tip's whole lights.ts put in alone are those
+   of this one commit's lines, on rough px for px.
+8. Not drawn: the tip's page with that commit taken out. Its reverse does not apply to the tip's lights.ts by git apply
+   (git apply -R --check: "patch failed: src/world/lights.ts:194"); a reverse by hand would be a change of my own to the
+   page's file and is not made.
