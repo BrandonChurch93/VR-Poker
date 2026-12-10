@@ -3,7 +3,7 @@
 # ONE line of the copy's src/world/lights.ts (the rough triple set to film's), draws the rough tier by the held draw's own line, then
 # says the game tree and the head files are as they were. The copy is deleted by the caller after the read (eye_white_draw.py), not here.
 # The copy: real copies of src, tools, config, script, scripts, parts, sound, node_modules and the root's files; audio/FORMAT.json and
-# pipeline/blender/sal/sal.json alone of their folders; public is a link to the game tree's public (read, never written); NO references/.
+# pipeline/blender/sal/sal.json alone of their folders; public is a link to the game tree's public (read, never written); references/approved holds COPIES of the 14 pictures the config names.
 # Refuses to run beside another run. Empties its scratch first; prints memory and disk.
 G=/tmp/vh/game; C=/dev/shm/vh/gamecopy; OUT=/tmp/vh/eyew/draw_copy; HEADF=/home/user/workspace/VR-Poker/public/assets/men/vince-head.rough.glb
 if pgrep -f 'chrome|vitest|vite|tsc|gate5' >/dev/null; then echo "REFUSED: another run stands"; pgrep -af 'chrome|vitest|vite|tsc|gate5' | cut -c1-120 | head -3; exit 9; fi
@@ -13,7 +13,14 @@ echo "game tree before: HEAD $(git -C $G rev-parse HEAD); status [$(git -C $G st
 cd $G || exit 2
 cp -a src tools config script scripts parts sound node_modules index.html vite.config.ts package.json package-lock.json tsconfig.json "$C"/ || exit 2
 mkdir -p "$C/audio" "$C/pipeline/blender/sal" "$C/pipeline/mouth" "$C/out"; cp -a audio/FORMAT.json "$C/audio/"; cp -a pipeline/blender/sal/sal.json "$C/pipeline/blender/sal/"; ln -s $G/public "$C/public"
-test ! -e "$C/references" || exit 3
+# the 14 pictures config/showcase.json names: COPIES in shared memory (the build asks only whether they stand on disk); deleted with the copy
+python3 -B - <<'PY' || exit 3
+import json, os, shutil
+G, C = '/tmp/vh/game', '/dev/shm/vh/gamecopy'; os.makedirs(C + '/references/approved')
+for k, v in json.load(open(G + '/config/showcase.json'))['keys'].items():
+    assert v['file'].startswith('references/approved/'); shutil.copyfile(G + '/' + v['file'], C + '/' + v['file'])
+print('copies of approved pictures in the copy:', len(os.listdir(C + '/references/approved')))
+PY
 python3 -B - <<'PY' || exit 2
 p = '/dev/shm/vh/gamecopy/src/world/lights.ts'; s = open(p).read()
 old = 'export const VINCE_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.331, 0.29, 0.32];'
