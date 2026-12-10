@@ -130,6 +130,25 @@ try {
     const boxes = await boxesOf(page, MOUNTS[man], GROUPS[man], camera);
     writeFileSync(join(outDir, `${man}_3x_rest_${tier}.boxes.json`), JSON.stringify({ commit: fullCommit(), what: "B5839 (3) scratch: boxes in the still's px, x0 y0 x1 y1, from the head's drawn points through the still's camera numbers (up 0 1 0, fov the frame's height)", tier, format, camera, frame: REST_FRAME, boxes }, null, 1) + "\n");
     console.log(`boxes: head ${JSON.stringify(boxes && boxes.head && boxes.head.map(Math.round))}`);
+    // The face as posed for the still: every face shape's value on each shape under the mount that carries shapes, and
+    // how each part under the mount stands (its own place and turn against its parent).
+    const posed = await page.evaluate((name) => {
+      let scene = window.vrPokerWorld.lights.group;
+      while (scene.parent) scene = scene.parent;
+      const mount = scene.getObjectByName(name);
+      const out = { shapes: {}, parts: {} };
+      mount.traverse((m) => {
+        if (m.isMesh && m.morphTargetDictionary && m.morphTargetInfluences) {
+          const v = {};
+          for (const k in m.morphTargetDictionary) v[k] = m.morphTargetInfluences[m.morphTargetDictionary[k]];
+          out.shapes[m.name || "(no name)"] = v;
+        }
+        if (m !== mount && (m.isMesh || /eyeball|toothpick|cigar|head/i.test(m.name || ""))) out.parts[(m.name || "(no name)") + (out.parts[m.name] ? "#" + m.id : "")] = { place: m.position.toArray(), turn: m.quaternion.toArray() };
+      });
+      return out;
+    }, MOUNTS[man]);
+    writeFileSync(join(outDir, `${man}_3x_rest_${tier}.posed.json`), JSON.stringify({ commit: fullCommit(), what: "B5848 (2) scratch: the face as posed for the still", tier, frame: REST_FRAME, posed }, null, 1) + "\n");
+    console.log(`posed: ${Object.keys(posed.shapes).length} shapes with face shapes, ${Object.keys(posed.parts).length} parts`);
   } catch (e) { console.error(`boxes failed: ${e.message}`); }
   await page.evaluate(() => window.vrPoker.setCamera(null));
 } catch (e) { code = 1; console.error(`rest failed: ${e.message}`); for (const l of consoleLines.slice(-8)) console.error("  page " + l); } finally { await close(); }

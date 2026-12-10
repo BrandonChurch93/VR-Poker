@@ -1,0 +1,20 @@
+A 1871251e/seat_rest_film.png sha256 ee0dd12aab50
+B 5cbfe834/seat_rest_film.png sha256 5b146d012ed7
+px that differ 18205 of 4161600; greatest channel step 188
+box they fill: x 1470..1775, y 145..639 (305 by 494 px, 150670 px; 12.1 % of the box differs)
+  px with a channel step of 1 or more: 18205
+  px with a channel step of 2 or more: 12193
+  px with a channel step of 4 or more: 9370
+  px with a channel step of 8 or more: 6949
+  px with a channel step of 16 or more: 4522
+  px with a channel step of 32 or more: 2880
+  px with a channel step of 64 or more: 1850
+the px by eighths of their own box (rows top to bottom, columns left to right):
+       0      0      0      0      0    176   1281    776
+       0      0      0      0      0      0    817   1867
+       0      0      0      0      0    348   1875    604
+       0      0      0      0     55   1693    307      0
+       0      0      0      0   1121    540      0      0
+       0      0      0    985    717      0      0      0
+       0      0    819    436      0      0      0      0
+    1273   1686    829      0      0      0      0      0

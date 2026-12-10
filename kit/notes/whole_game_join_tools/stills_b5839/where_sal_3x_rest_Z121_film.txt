@@ -1,0 +1,39 @@
+A 1871251e/sal_3x_rest_film.png sha256 cbd17af4d883
+B 5cbfe834/sal_3x_rest_film.png sha256 61b3b92c776d
+px that differ 94778 of 4161600; greatest channel step 209
+box they fill: x 1494..2250, y 0..955 (756 by 955 px, 721980 px; 13.1 % of the box differs)
+  px with a channel step of 1 or more: 94778
+  px with a channel step of 2 or more: 79900
+  px with a channel step of 4 or more: 66222
+  px with a channel step of 8 or more: 54179
+  px with a channel step of 16 or more: 38257
+  px with a channel step of 32 or more: 24694
+  px with a channel step of 64 or more: 15985
+the head's drawn points (all shapes under the head mount, 7 shapes; posed True): box x 867..1759, y 236..1377 (892 by 1141 px): 32635 of the 94778 px lie inside (34.4 %), 62143 outside
+  mouth (every point the shapes move at all): box x 987..1591, y 554..1201 (604 by 647 px): 9261 of the 94778 px inside (9.8 %), 85517 outside
+  mouth (points moved a tenth of the shape's greatest step or more): box x 1011..1591, y 608..1201 (580 by 593 px): 9261 of the 94778 px inside (9.8 %), 85517 outside
+    shapes found: 6; points moved at all 12814
+  jaw (every point the shapes move at all): box x 987..1591, y 621..1153 (604 by 532 px): 9261 of the 94778 px inside (9.8 %), 85517 outside
+  jaw (points moved a tenth of the shape's greatest step or more): box x 1011..1591, y 711..1127 (580 by 416 px): 9261 of the 94778 px inside (9.8 %), 85517 outside
+    shapes found: 1; points moved at all 4399
+  shape head: 26221 points, 70 face shapes, box x 867..1591, y 236..1377: 9261 px inside
+  shape cigar_1: 288 points, 0 face shapes, box x 1427..1732, y 818..910: 20397 px inside
+  shape cigar_2: 192 points, 0 face shapes, box x 1536..1576, y 818..910: 3678 px inside
+  shape cigar_3: 129 points, 0 face shapes, box x 1748..1759, y 825..905: 744 px inside
+  shape cigar_4: 132 points, 0 face shapes, box x 1726..1753, y 821..909: 2207 px inside
+  shape eyeball_L: 456 points, 0 face shapes, box x 1415..1556, y 529..670: 0 px inside
+  shape eyeball_R: 456 points, 0 face shapes, box x 1182..1329, y 521..668: 0 px inside
+the px by eighths of their own box (rows top to bottom, columns left to right):
+       0      0      0      0      0    267   8834   5053
+       0      0      0      0      0   3935   7038      0
+       0      0      0      0     42   8014   1009      0
+       0      0      0      0   4345   5130      0      0
+       0      0      0   2329   6772     54      0      0
+       0      0    541   6627    216      0      0      0
+    1270   1425   4627    877      0      0      0      0
+    7643  10238   8492      0      0      0      0      0
+more counts (the head's box x 867..1759, y 236..1377; the cigar's three shapes' boxes together x 1427..1759, y 818..910):
+  px inside the cigar's boxes: 22536; inside the head's box and not the cigar's: 10099
+  px outside the head's box: 62143; their box x 1759..2250, y 0..802; above the head's box (y under 236): 24967; right of it (x 1759 and over): 62143; left of it: 0; under it: 0
+  of the px outside the head's box, with a channel step of 8 or more: 23011; 32 or more: 2131
+  px above the cigar's boxes (y under 818) inside the head's box: 2507; under them (y 910 and over): 7592

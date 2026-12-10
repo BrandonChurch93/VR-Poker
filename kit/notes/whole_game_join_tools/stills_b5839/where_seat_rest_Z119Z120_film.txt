@@ -1,0 +1,20 @@
+A 5cbfe834/seat_rest_film.png sha256 5b146d012ed7
+B /home/user/workspace/VR-Poker-hb/kit/notes/whole_game_join_tools/stills_b5802/1713e7ab/seat_rest_film.png sha256 2d706435cbe6
+px that differ 57356 of 4161600; greatest channel step 172
+box they fill: x 152..604, y 356..636 (452 by 280 px, 126560 px; 45.3 % of the box differs)
+  px with a channel step of 1 or more: 57356
+  px with a channel step of 2 or more: 27140
+  px with a channel step of 4 or more: 15979
+  px with a channel step of 8 or more: 9162
+  px with a channel step of 16 or more: 4074
+  px with a channel step of 32 or more: 1668
+  px with a channel step of 64 or more: 727
+the px by eighths of their own box (rows top to bottom, columns left to right):
+     179    770    158      1      0    391     24      0
+     230   1073    894    988    682   1289    655      0
+     556    785    718   1393   1041   1727   1384      0
+     480    926   1018    513   1354   1848   1858     91
+     409    958   1111    897   1871   1867   1388      0
+      41   1089   1332   1219   1561   1963   1588    572
+       0    587   1666   1845   1815   1930   1495      8
+       0    102    787   1567   1691   1834   1137      0
