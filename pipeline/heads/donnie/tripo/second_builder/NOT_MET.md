@@ -3031,3 +3031,28 @@ STATED by files, not run: `pipeline/heads/donnie/tripo/fit.py` lines 47 to 50 (`
 point's triangles and divides by the greater of the length and 1e-12; a point all of whose triangles have area 0 comes out
 with a normal of length 0 there. UNKNOWN: whether that is the step that wrote the NORMAL the files hold (not run, not read
 further). Nothing mended; no normal changed; no head file changed.
+
+## 5:24 AM MT, Dec 10: from which weight of a look-out shape the rough's area-0 triangles come to the front (a count; no mend)
+
+The tool of 02a61bf07, unchanged; job 1071 from 6cb6d7acd (0 files differing by its record). Proof:
+`triangles_of_area_0_at_rest_what_stands_behind_their_px_by_weight_standing_rough.json` (rough 0ede6f9a). Each look-out
+shape alone; a count by places; the eyeballs not turned; no picture drawn.
+
+MEASURED by the JSON (px at the front at that eye; 0 at the other eye in every line; 0.9 and 1 from jobs 1064 and 1063):
+
+| weight | eyeLookOutRight, 26.3 | eyeLookOutRight, 13.3 | eyeLookOutLeft, 26.3 | eyeLookOutLeft, 13.3 |
+|---|---|---|---|---|
+| 0.1 | 0 | 0 | 0 | 0 |
+| 0.2 | 0 | 0 | 0 | 0 |
+| 0.3 | 0 | 1 | 0 | 0 |
+| 0.4 | 0 | 4 | 0 | 1 |
+| 0.5 | 1 | 8 | 0 | 1 |
+| 0.6 | 1 | 12 | 0 | 2 |
+| 0.7 | 2 | 14 | 0 | 3 |
+| 0.8 | 3 | 17 | 0 | 5 |
+| 0.9 | 3 | 24 | 1 | 9 |
+| 1 | 3 | 28 | 1 | 9 |
+
+By the record of the seat stills (`o2S.film.open.13.png.record.json`) the page itself had set eyeLookOutLeft 0.4317 and
+eyeLookInRight 0.5954 for the look held on the player's seat. UNKNOWN until read: what the rough shows at that state of the
+page's own (next: a count and scratch stills at it).
