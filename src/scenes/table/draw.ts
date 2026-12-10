@@ -10,7 +10,7 @@ import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
 import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, showTurnOf, spotOf, wayFromOf, wayShareOf } from "./cards";
-import { drawnOnMove } from "./onmove";
+import { drawnOnMove, saysDrawnWayFar } from "./onmove";
 import { drawsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
 import { builtState } from "../sal/built";
@@ -1759,6 +1759,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     _holdLQ.premultiply(_rootQ);
     return { p: [_holdL.x, _holdL.y, _holdL.z], q: [_holdLQ.x, _holdLQ.y, _holdLQ.z, _holdLQ.w] };
   };
+  let takeBackWayFar: (() => void) | null = null;
   setDrawer((world: Readonly<World>, frame: FrameInfo) => {
     if (disposed) return;
     guides.visible = (frame?.diagnostic ?? "none") !== "none";
@@ -1830,8 +1831,25 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       kept.set(key, pose);
       return pose;
     };
+    // How long the way of a card that left a built man's fan is as it is drawn here, for the wait of
+    // `drawnOnMove` (B5949 (2)): from the card in his built hand, as that hand was on the tick the card left
+    // it, to the start of the card's path. Said anew on every frame, by the men built on that frame.
+    const wayFars = new Map<string, (t: Readonly<Thing>) => number | null>();
+    takeBackWayFar?.();
+    takeBackWayFar = saysDrawnWayFar((t) => {
+      const from = wayFromOf(t);
+      return from ? (wayFars.get(from.seat)?.(t) ?? null) : null;
+    });
     const carryFan = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, byPlay: (now: () => HeldNow) => number, fanAt: (holdL: Pose) => Pose): void => {
       if (!man || !world.men?.[name] || !frame || !Number.isFinite(frame.tick)) return;
+      wayFars.set(name, (t) => {
+        const from = wayFromOf(t);
+        if (!from) return null;
+        nowOf(man);
+        const then = from.at !== null && from.at < frame.tick ? holdLThen(name, man, from.at) : readHoldLPose(man.body.holds.L as THREE.Object3D);
+        const inHand = fanCardPose(fanAt(then), from.i, from.n);
+        return hyp3(inHand.p[0] - Number(t.data.fromX), inHand.p[1] - Number(t.data.fromY), inHand.p[2] - Number(t.data.fromZ));
+      });
       const inFan = (t: Thing): boolean => spotOf(t) === "fan";
       // His fan, and the cards of his row that are still on their way down from his hand.
       const fan = list
@@ -2139,6 +2157,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const disposeMount = (): void => {
     if (disposed) return;
     disposed = true;
+    takeBackWayFar?.();
+    takeBackWayFar = null;
     if (activeDispose === disposeMount) {
       activeDispose = null;
       setDrawer(null);
