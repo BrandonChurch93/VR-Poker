@@ -1,0 +1,27 @@
+Mail 221, mouth_builder_second, clock read 10:31:18 PM MT Dec 9. Memory free 7159 MB, disk free 3131 MB. B5668: the wider tip (wt1). It ends on its bars: bar 2 MISSED. Not carried, nothing named, no sheet.
+
+Order kept: bars in words pushed 10:26:56 PM (tools branch cfd6410a, b5640/wt1.bars.txt), then the builds 10:27:09 to 10:28:04 PM, then ONE draw 10:28:34 to 10:30:17 PM.
+Rows red first on bcbbbe7cec31 (8:26 PM, rough 695d329a): row 4 level run 38 px; row 9 3 low points; row 10 1 point.
+
+MEASURED (bash /tmp/s110/wt.sh; bash /tmp/s110/chain.sh; logs /tmp/s110/page_wt1.rough.log, /tmp/s108/mi.Wt1.log)
+- The trial's file: rough a9accd15, 3,489,540 B. The 8 lowered points stand 0.86 to 0.91 mm under their tooth's corners in the head file (0.5 in the piece's number), at 0.30 and 0.70 of the width.
+- Page, rough: Tests  9 failed | 6 passed | 16 skipped (31). Rows red: 1, 2, 5, 7, 8, 9, 10, 11, 14. Rows passing: 3, 4, 6, 12, 13, 15.
+
+Bars
+ 1. MET. Row 4 passes: level run 13 px (x 202 to 214, y 110) against 14.
+ 2. MISSED. Row 9: 4 low points against 6 to 8 (x 157 to 161 at y 105; x 189 to 193 at y 111; x 202 to 214 at y 110; x 234 to 237 at y 105). The base 3, the middles-down trial 5.
+ 3. MET as read by take (b): 1 point of 4 columns or fewer, the base's own at x 234 to 237; 0 steps of 3 px or more. Row 10 as written stays red, NOT MET by name.
+ 4. MET. No point 1 column wide: the low points are 5, 5, 13 and 4 columns wide.
+ 5. MET. Rows 3, 6, 12, 13, 15 pass. Mouth-inside: Tests  1 failed | 15 passed (16), as the base. Said beside: its red row A reads 17 columns against the base's 16.
+ 6. MET. With the knob absent the changed tool writes 695d329a, 3,489,212 B. Of the fits in the tool's folder only the trial's copy of Donnie's names the knob (rg -c upperEdgeTips: sal.json and vince.json none).
+ 7. MET. Film made again with the changed tool and the trial's fit: 1b847a62, 7,732,964 B.
+ 8. MET. +4 points, +8 triangles (upper row 154 to 158 points, 230 to 238 triangles; head 6,785 points as before). +328 B against 330 reckoned.
+
+Why row 9 missed, read off the edge by column: the two laterals give no low point. Each lateral's lowered run (y 107, x 170 to 178 and x 219 to 226) runs on into its central's corner (y 108, then 109) with no higher px between: a stair. So 4 incisors give 2 low points, the canines 2.
+No bar, printed: ends' height 0.783 | 0.877; outer 8 in 100 0.704 | 0.842; taper 0.774 | 0.726; slits 10 columns; from the seat's eye 5 low points, level run 15 px.
+
+By B5640 (3): the shape road on the upper row's edge closes by name. Rows 4 and 9 stay NOT MET by name on the carried fit (38 px against 14; 3 low points against 6 to 8).
+My next cheapest road, one line: the canines' corner rise (1.575 mm in the head file, 0.9 in the piece's number) made less in a scratch piece copy, for row 10 as written; no tool change, no added point, one build and one draw of about 105 s; forecast UNKNOWN; you rule it after this result, I open nothing.
+
+NOT MET, worst first: film hold pits 38 | 27; rough hold pit 18 close, 2 from the seat; the fit carried, not named; mouth-inside film 0.63 against 0.58 on b581e6db; 7 loop edges 6.45 mm; rough row A 16 columns; film rows red 1, 5, 7 (UNKNOWN on 1b847a62), 8, 9, 12, 13, 15; rough rows red 1, 2, 4, 5, 7, 8, 9, 10, 11, 14; holds' lips row; lump, saw-teeth, right end slits, 3 hollow px at rest.
+The run tree rests at 4afd7ee6e, stray 0; nothing runs. Next mail on your word or by 11:00 PM MT. Nothing attached. File: /tmp/r69/mail221.txt.
