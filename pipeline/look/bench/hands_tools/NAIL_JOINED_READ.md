@@ -41,7 +41,9 @@ places over 0.03 lie toward the tip. Whether that is the picture lying over a sh
 
 The picture's line is 0.54 of the plate's light by its own texels (the darkest new texel 137, 92, 78). On the page
 the darkest px beside each thumb's nail is 0.10, 0.10, 0.11, 0.13 of the plate's light (0.13 to 0.16 of the skin's),
-and 164, 149, 142, 136 px lie under half the skin's light, along the root's rim; the side lines read lighter. So the
+and 42, 35, 31, 28 px that were not so before lie under half the skin's light, 28 to 39 of them below the nail's
+middle on the page (the root's rim); the side lines read lighter. (Corrected: this file first said 164, 149, 142,
+136 px; that count took in 108 to 122 px of the felt beside the hands, dark before the build too.) So the
 root's dark is not the picture's line. Which face draws it is UNKNOWN (the plate's 0.85 mm root wall, now on show,
 and the shade under it are not read apart).
 
