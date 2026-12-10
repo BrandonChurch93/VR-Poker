@@ -1,0 +1,16 @@
+ ❯ |unit| tests/table.throwman.test.ts (37 tests | 1 failed) 47314ms
+     × on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick 1813ms
+ ❯ |unit| tests/table.made.test.ts (6 tests | 1 failed) 1089ms
+     × a print out of the camera and one cracker off the string are made beside the camera and the string, which stay where they are 39ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |unit| tests/table.made.test.ts > what a use of a bought thing makes > a print out of the camera and one cracker off the string are made beside the camera and the string, which stay where they are
+AssertionError: expected 0.1 to be greater than 0.1
+ ❯ tests/table.made.test.ts:122:25
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick
+AssertionError: 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.06756079615767711 to be less than or equal to 0.05
+ ❯ tests/table.throwman.test.ts:1040:75
+ Test Files  2 failed | 82 passed (84)
+      Tests  2 failed | 1039 passed | 1 expected fail (1042)
+   Duration  675.86s (transform 10.02s, setup 0ms, import 55.66s, tests 1917.00s, environment 8ms)
+exit 1
+6:19:13 PM
