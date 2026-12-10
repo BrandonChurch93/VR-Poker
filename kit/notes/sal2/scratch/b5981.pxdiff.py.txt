@@ -1,0 +1,21 @@
+# B5981 (1): two stills side by side: sha256 of each; where they differ, the px that differ counted (any channel), the largest
+# difference in levels, the box of the differing px, and the count by quarter of the picture. Reads only; writes nothing.
+#   python3 pxdiff.py <45814ad0's file> <the lay anew's file>
+import sys, hashlib
+import numpy as np
+from PIL import Image
+a, b = sys.argv[1], sys.argv[2]
+ha, hb = (hashlib.sha256(open(p, "rb").read()).hexdigest() for p in (a, b))
+print("45814ad0   ", ha); print("the lay anew", hb)
+if ha == hb: print("PAIR BYTE FOR BYTE"); sys.exit(0)
+A = np.asarray(Image.open(a).convert("RGBA")).astype(int); B = np.asarray(Image.open(b).convert("RGBA")).astype(int)
+print("sizes", A.shape, B.shape)
+if A.shape != B.shape: print("SIZES DIFFER"); sys.exit(0)
+d = np.abs(A - B).max(axis=2); m = d > 0
+n = int(m.sum()); print(f"DO NOT PAIR BYTE FOR BYTE: {n} px differ of {m.size} ({100 * n / m.size:.4f} %); largest difference {int(d.max())} levels")
+if n:
+    ys, xs = np.nonzero(m); print(f"box of the differing px: x {xs.min()} to {xs.max()}, y {ys.min()} to {ys.max()}")
+    for t in (1, 2, 4, 8, 16, 32): print(f"  px differing by more than {t} levels: {int((d > t).sum())}")
+    H, W = m.shape
+    for name, sl in (("upper left", (slice(0, H // 2), slice(0, W // 2))), ("upper right", (slice(0, H // 2), slice(W // 2, W))), ("lower left", (slice(H // 2, H), slice(0, W // 2))), ("lower right", (slice(H // 2, H), slice(W // 2, W)))):
+        print(f"  {name}: {int(m[sl].sum())} px")
