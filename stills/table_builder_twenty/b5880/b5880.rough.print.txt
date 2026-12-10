@@ -1,0 +1,43 @@
+B5880 reads on form G's scratch build 4f040de2 (base 61985a33), table_builder_twenty, Dec 10, 2026. Headset: UNKNOWN.
+
+== restpx.py at rough, tick 4597 of night.first seed 2 (mode capture, the player played by the game) ==
+(A) rough 2720x1530, tick 4597, 61985a33 against 4f040de2: px that differ 53056 of 4161600, in the box x 1062 to 1656, y 1037 to 1151; px the row's cards change on 61985a33: 51312, on 4f040de2: 31039; px that differ and lie outside both: 0; with the row said away on both trees the two stills differ in 0 px
+(B) rough 2720x1530 seat, 4f040de2, tick 4597: roll.You.0 at (-172, 292) mm, foot 740, top 794 mm: outline 11134 px, drawn (differs with it said away) 3821 px; left hand 167273 px, in the outline 7789, of those the thing is drawn over the hand on 2033 and the hand over the thing on 5756; right hand 168147 px, in the outline 0, of those the thing is drawn over the hand on 0 and the hand over the thing on 0
+(B) rough 2720x1530 seat, 4f040de2, tick 4597: glass.You at (238, 328) mm, foot 740, top 825 mm: outline 21469 px, drawn (differs with it said away) 14970 px; left hand 167273 px, in the outline 0, of those the thing is drawn over the hand on 0 and the hand over the thing on 0; right hand 168147 px, in the outline 6158, of those the thing is drawn over the hand on 1308 and the hand over the thing on 4850
+(B) rough 2720x1530 side, 4f040de2, tick 4597: roll.You.0 at (-172, 292) mm, foot 740, top 794 mm: outline 46194 px, drawn (differs with it said away) 13711 px; left hand 359227 px, in the outline 19792, of those the thing is drawn over the hand on 8410 and the hand over the thing on 11382; right hand 111080 px, in the outline 0, of those the thing is drawn over the hand on 0 and the hand over the thing on 0
+(B) rough 2720x1530 side, 4f040de2, tick 4597: glass.You at (238, 328) mm, foot 740, top 825 mm: outline 15478 px, drawn (differs with it said away) 9002 px; left hand 359227 px, in the outline 0, of those the thing is drawn over the hand on 0 and the hand over the thing on 0; right hand 111080 px, in the outline 5921, of those the thing is drawn over the hand on 178 and the hand over the thing on 5743
+
+== the takes (zz_resttake) ==
+ZZS LINES TIMED: THE LIST READ (762 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.
+ZZS REST tick 4597
+ZZS ROW CARD card.15 kind card size 0.0635 0.0003 0.089 where table p -0.048 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS ROW CARD card.26 kind card size 0.0635 0.0003 0.089 where table p -0.024 0.7404499999999999 0.418 q 0 0 1 6.123233995736766e-17
+ZZS ROW CARD card.11 kind card size 0.0635 0.0003 0.089 where table p 0 0.7407499999999999 0.418 q 0 0 1 6.123233995736766e-17
+ZZS ROW CARD card.45 kind card size 0.0635 0.0003 0.089 where table p 0.024 0.7410499999999999 0.418 q 0 0 1 6.123233995736766e-17
+ZZS ROW CARD card.42 kind card size 0.0635 0.0003 0.089 where table p 0.048 0.7413499999999998 0.418 q 0 0 1 6.123233995736766e-17
+ZZS ROW THING roll.You.0 kind roll size 0.066 0.054 0.054 where table p -0.172 0.767 0.292 q 0 0 0 1
+ZZS ROW THING glass.You kind glass size 0.078 0.085 0.078 where table p 0.238 0.7825 0.328 q 0 0 0 1
+ZZS TAKE seat a: tick 4597, /home/user/see/rest/see.rest.tick4597.seat.a.4f040de2.take.json, 65351 bytes, sha256 385c0d10343b68bb0407ec8766a006918e2a11671fda92c6861a0f10da17016d
+ZZS TAKE seat b: tick 4597, /home/user/see/rest/see.rest.tick4597.seat.b.4f040de2.take.json, 65402 bytes, sha256 ade982f816d4e993047e95c5bb44ed981f90cf8493a33b56f4b5de7da50b758b
+ZZS TAKE seat c: tick 4597, /home/user/see/rest/see.rest.tick4597.seat.c.4f040de2.take.json, 65383 bytes, sha256 b8ec8f3ee1b7ded2a7f2cecbd86cacbb4a71771f015c2c28d222955c1b75123c
+ZZS TAKE v1 a: tick 4597, /home/user/see/rest/see.rest.tick4597.v1.a.4f040de2.take.json, 65349 bytes, sha256 ca6c8dcf0a53e862d16e1265115c0affebf5d504b59b884ce32a1691f3ae124e
+ZZS TAKE side a: tick 4597, /home/user/see/rest/see.rest.tick4597.side.a.4f040de2.take.json, 65393 bytes, sha256 de513da000ecb7c0d1ae2b23f3a1d19fd1ef5134f062c0df1763d1a2dd720025
+ZZS TAKE side c: tick 4597, /home/user/see/rest/see.rest.tick4597.side.c.4f040de2.take.json, 65425 bytes, sha256 9cc6f4156e99db3c8dee76ef391893321602e812ae1064543c4c124b9ed6ec6e
+ZZS HAND AT REST tick 4597 left: holds null, wrist p (-180.00, 775.80, 420.00) mm, q (0.000000, 0.000000, 0.000000, 1.000000)
+ZZS HAND AT REST tick 4597 right: holds null, wrist p (180.00, 775.80, 420.00) mm, q (0.000000, 0.000000, 0.000000, 1.000000)
+ZZS PICK-UP: no hand holds fan.You by tick 5600
+ZZS head seat p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+ZZS head side p (-0.5, 0.86, 0.33), q (-0.053868, -0.691704, -0.051874, 0.718299)
+ZZS head v1 p (0, 1.2, 0.898), q (-0.088025, 0.000000, 0.000000, 0.996118)
+
+61985a33: ZZS REST tick 4597
+61985a33: ZZS ROW CARD card.15 kind card size 0.0635 0.0003 0.089 where table p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+61985a33: ZZS ROW CARD card.26 kind card size 0.0635 0.0003 0.089 where table p -0.074 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+61985a33: ZZS ROW CARD card.11 kind card size 0.0635 0.0003 0.089 where table p 0 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+61985a33: ZZS ROW CARD card.45 kind card size 0.0635 0.0003 0.089 where table p 0.074 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+61985a33: ZZS ROW CARD card.42 kind card size 0.0635 0.0003 0.089 where table p 0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+61985a33: ZZS ROW THING roll.You.0 kind roll size 0.066 0.054 0.054 where table p -0.172 0.767 0.292 q 0 0 0 1
+61985a33: ZZS ROW THING glass.You kind glass size 0.078 0.085 0.078 where table p 0.238 0.7825 0.328 q 0 0 0 1
+61985a33: ZZS HAND AT REST tick 4597 left: holds null, wrist p (-180.00, 775.80, 420.00) mm, q (0.000000, 0.000000, 0.000000, 1.000000)
+61985a33: ZZS HAND AT REST tick 4597 right: holds null, wrist p (180.00, 775.80, 420.00) mm, q (0.000000, 0.000000, 0.000000, 1.000000)
+61985a33: ZZS PICK-UP: no hand holds fan.You by tick 5600
