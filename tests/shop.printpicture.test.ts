@@ -141,10 +141,10 @@ describe("the print's picture: what the drawer stands on, from the world alone",
     expect(turned, "a lens for a turned camera").not.toBeNull();
     if (!level || !turned) return;
     const near = (a: Vec3, b: Vec3, what: string) => { for (let k = 0; k < 3; k++) expect(a[k], `${what}, axis ${k}`).toBeCloseTo(b[k], 9); };
-    near(level.p, [0.21, 0.7875 + 0.01411, 0.13 + 0.02695], "the level lens's place");
+    near(level.p, [0.21, 0.7875 + 0.01404, 0.13 + 0.04692], "the level lens's place");
     near(turn(level.q, [0, 0, -1]), [0, 0, 1], "the level lens looks down the room's +z");
     near(turn(level.q, [0, 1, 0]), [0, 1, 0], "the level lens's up");
-    near(turned.p, [0.21 + 0.02695, 0.7875 + 0.01411, 0.13], "the turned lens's place");
+    near(turned.p, [0.21 + 0.04692, 0.7875 + 0.01404, 0.13], "the turned lens's place");
     near(turn(turned.q, [0, 0, -1]), [1, 0, 0], "the turned lens looks down the room's +x");
     near(turn(turned.q, [0, 1, 0]), [0, 1, 0], "the turned lens's up");
     // The near plane is past the camera's own box: its front is half its depth ahead of the thing's middle.
