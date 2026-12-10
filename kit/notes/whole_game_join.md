@@ -5773,3 +5773,11 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - The men's unit set on b894c25a began 00:44:14 and runs (36 minutes so far); the chain (pid 26565) is alive. The three on c8063a7a (MEASURED, ended 00:48:09): tests/table.dealjoin 5 of 5, 89.07 s; tests/shop.economy-stress 12 of 12, 97.78 s; tests/hands.playthrough 6 of 6, 80.19 s; exit 0 each.
 - Third reader (STATED), 1:04 AM: 25 of 83 files ended on ec9a27e2; 9 failed rows, all named; tests/faces.vince-pick-teeth-slit.browser 4 of 4. Back reader (STATED), 1:12 AM: his men's set on Z123 running since 12:43:48 AM.
 - Clock reads: 1:06:27, 1:10:57, 1:15:26, 1:19:55, 1:20 AM.
+
+### 1:40 AM MT, Dec 10 — the men's unit set on b894c25a; the back reader's END Z123
+
+- MEASURED on b894c25a (PR92d (a)): the men's unit set (`--project unit tests/men. tests/scene.vince. tests/scene.donnie. tests/scene.men.`): 94 files (90 unit and 4 nights files run under the unit project), 718 rows, 683 passed, 3 failed, 31 expected, 1 skipped (tests/scene.vince.loading, a standing skip), 2,470.87 s, ended 01:25:26. The three failed, on the list with the old numbers: tests/men.pacestep Vince cutting sip.1 '79 of 549' against '64 of 549', sip.2 '78 of 550' against '63 of 550'; tests/scene.donnie.mouth-inside film 0.6316 against 0.58. Against the same set on fd65c337 by a compare of the two json files: 0 rows new, 0 gone, 2 changed state (the two tests/scene.men.holds rows, failed to passed, by 5cbfe834).
+- Nights `tests/faces. tests/scene.sal.` on b894c25a began 01:25:26 and runs; the three on bfa3d3fa beside it.
+- Back reader (STATED), END Z123 1:33 AM: five commands on 42fc04de, nothing red off the list; his men's set 94 files, 718 rows, 679 passed, 3 failed, 31 expected, 5 skipped (four rows of tests/scene.vince.actions and tests/scene.vince.body NOT READ on his machine: they stand on my read alone, B5652 (4)); 0 rows differ in state against his Z120, Z121, Z113 reads. NOT READ by him on Z123: tests/table. whole but table.far, tests/shop., the unit whole, tests/pipeline.mouth.bytes, every browser file. He is idle and offers the table whole or the unit whole on 42fc04de.
+- Third reader (STATED), 1:32 AM: 39 of 83 files ended on ec9a27e2; 9 failed rows, all named.
+- Clock reads: 1:24:38, 1:25:35, 1:30:03, 1:30:53, 1:35:14, 1:39:45, 1:40 AM.
