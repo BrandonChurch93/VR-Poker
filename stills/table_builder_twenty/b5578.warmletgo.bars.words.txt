@@ -1,0 +1,35 @@
+THE WARM LET GO OF A PIECE OF THE POT: THE BARS, AS WORDS, BEFORE ANY ROW OR BUILD
+table_builder_twenty, Dec 9, 2026, written after a clock read of 8:13 PM MT, by the lead's B5578 (1):
+"Build the warm let go on scratch, bars first in a words-only commit: one let go at the night's start, before
+the first drawn frame of the seat, so that the first let go a player makes reads under 2.0 ms. Rows: (a) the
+first let go of a fresh process under 2.0 ms in each of at least five fresh processes, printed each; seen red
+first on the tree as it is (your 3.1848 ms in 1 of 3); (b) the warm call's own ms printed, and where it falls;
+(c) the nights you hold the same by sha256 before and after."
+
+What was read before these words (MEASURED on 15e565a9, Node, each line a fresh process; Headset: UNKNOWN):
+the first let go of a pot's piece 3.1848, 1.4999, 1.5391 ms; the second to fifth 0.17 to 0.40 ms. With one let
+go of a pot's piece made first on a table of its own (1.3986 and 1.3381 ms): 0.2793 and 0.2431 ms.
+
+W1 (the lead's (a)). In a fresh process a night is started (night.first, seed 2, the made-up player, the world
+   alone). On the first tick the pot holds 6 pieces at rest the right hand takes the piece nearest the seat by
+   the table's own hold, carries it 40 ticks standing still, and lets it go by the table's own release. That
+   call, the first let go the process makes, costs under 2.0 ms by the process's own clock. Read in five fresh
+   processes, one after another, each printed; each of the five is under. The bar is 2.0 ms and is not moved.
+   Shown red first on 15e565a9. The red hangs on the machine: there the first was over in 1 of 3 processes, so
+   how many of the processes read are over is printed, and how many runs it took to see one.
+W2 (the lead's (b)). Printed, no bar: the warm let go's own cost in ms, read as its first call in a fresh
+   process after the warm calls' passes on a table of its own, as the set-up makes it; and where it falls: in
+   the table's set-up, once in a process, on a table of its own that is dropped, before the first tick and so
+   before the first drawn frame of the seat. The night's start in ms is printed beside each read of W1.
+W3 (the lead's (c)). The nights I hold (seeds 1, 2, 3, 5, 1987: every thing's row on every tick it changes,
+   every happening of the game and every row the table tells; tool zz_worldall) are the same by sha256 on the
+   build as on 15e565a9.
+W4. Nothing else goes red: the group (npx vitest run --project unit --project nights tests/table.) and the
+   joiner's three read on the build against 6df82b66's (Donnie's row alone red); tsc 0; "new WeakMap" in
+   src/scenes/table stays 4; the approved pictures 15 OK.
+
+Not covered by these words, said by name: the first let go of a process of any other kind of thing (the keys',
+the glass's: the let-go tick stays NOT MET by name); the push's ending of a hold (0.9779 / 1.5176 ms read); the
+let go once at 2.7029 ms that was not the first of its process (cause UNKNOWN). Every ms is Node on this
+machine; Headset: UNKNOWN.
+No bar here is narrowed or moved after a read. Any NOT MET goes to the lead as numbers.
