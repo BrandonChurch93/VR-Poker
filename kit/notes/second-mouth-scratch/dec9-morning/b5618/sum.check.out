@@ -1,0 +1,13 @@
+the sum's check, the depth camera of least cost on base and rr1 (cost 0.216): camera [1.6753, -0.0056, 0.0639, 197.738, -0.0217, -1.8632, -0.0236, -60.7221, -0.1246, -0.0372, -0.6156]
+base (in the fit) columns of 119 that differ: 2
+  where, column:sum/drawn(sum's edge): 147:103/102(103.00) 219:107/106(107.03)
+  sum:   level run 38 (180, 217, 109); low points 3 [(157, 161, 105), (180, 217, 109), (234, 237, 105)]; points of 4 columns or fewer [(234, 237, 105)]; steps []
+  drawn: level run 38 (180, 217, 109); low points 3 [(157, 161, 105), (180, 217, 109), (234, 237, 105)]; points of 4 columns or fewer [(234, 237, 105)]; steps []
+rr1 (in the fit) columns of 119 that differ: 3
+  where, column:sum/drawn(sum's edge): 147:103/102(103.00) 193:108/107(108.00) 219:107/106(107.03)
+  sum:   level run 11 (180, 190, 109); low points 4 [(157, 161, 105), (180, 190, 109), (208, 217, 109), (234, 237, 105)]; points of 4 columns or fewer [(234, 237, 105)]; steps []
+  drawn: level run 11 (180, 190, 109); low points 4 [(157, 161, 105), (180, 190, 109), (208, 217, 109), (234, 237, 105)]; points of 4 columns or fewer [(234, 237, 105)]; steps []
+rr2 (KEPT OUT of the fit: the check) columns of 119 that differ: 15
+  where, column:sum/drawn(sum's edge): 147:103/102(103.00) 178:107/106(107.03) 182:110/109(110.13) 187:111/110(111.08) 188:111/110(111.27) 190:111/110(111.29) 191:111/110(111.14) 197:110/109(110.21) 198:110/109(110.06) 202:110/109(110.05) 203:110/109(110.22) 208:111/110(111.06) 209:111/110(111.21) 213:110/109(110.36) 214:110/109(110.14)
+  sum:   level run 10 (134, 143, 101); low points 4 [(157, 161, 105), (187, 191, 111), (208, 209, 111), (234, 237, 105)]; points of 4 columns or fewer [(208, 209, 111), (234, 237, 105)]; steps []
+  drawn: level run 9 (204, 212, 110); low points 5 [(157, 161, 105), (171, 177, 107), (189, 189, 111), (204, 212, 110), (234, 237, 105)]; points of 4 columns or fewer [(189, 189, 111), (234, 237, 105)]; steps []

@@ -1,0 +1,24 @@
+flat 0: cost 1.786; differ of 119: base 7 rr1 8 | kept out rr2 20
+flat 1: cost 1.590; differ of 119: base 4 rr1 4 | kept out rr2 12
+flat 2: cost 1.394; differ of 119: base 4 rr1 5 | kept out rr2 17
+flat 3: cost 1.468; differ of 119: base 4 rr1 5 | kept out rr2 18
+flat 4: cost 2.338; differ of 119: base 6 rr1 7 | kept out rr2 20
+flat 5: cost 2.374; differ of 119: base 4 rr1 4 | kept out rr2 15
+depth 0: cost 1.786; differ of 119: base 7 rr1 8 | kept out rr2 20 | [-0.0, 0.0, -0.0]
+depth 1: cost 1.590; differ of 119: base 4 rr1 4 | kept out rr2 12 | [-0.0, -0.0, -0.0]
+depth 2: cost 1.393; differ of 119: base 4 rr1 5 | kept out rr2 17 | [0.0001, -0.0, 0.0]
+depth from flat 1: cost 0.229 (flat 1.590); differ of 119: base 2 rr1 2 | kept out rr2 15 | depth numbers [-0.302, 0.072, -0.496]
+depth from flat 2: cost 0.242 (flat 1.394); differ of 119: base 1 rr1 2 | kept out rr2 14 | depth numbers [-0.038, -0.173, -0.504]
+depth from flat 3: cost 0.503 (flat 1.468); differ of 119: base 3 rr1 3 | kept out rr2 14 | depth numbers [-0.008, -0.007, -0.201]
+depth from flat 5: cost 0.216 (flat 2.374); differ of 119: base 2 rr1 3 | kept out rr2 15 | depth numbers [-0.125, -0.037, -0.616]
+the check at 0.5 mm as built (rr2 drawn: level run 9 at x 204 to 212; 5 low points; points of 4 columns or fewer: x 189, and x 234 to 237):
+  flat camera: level run 9 (134, 142, 101); low points 4; points [(208, 209, 111), (235, 238, 105)]
+  flat camera: level run 9 (134, 142, 101); low points 4; points [(188, 190, 111), (209, 209, 111), (235, 238, 105)]
+  flat camera: level run 9 (135, 143, 101); low points 4; points [(208, 209, 111), (235, 237, 105)]
+  flat camera: level run 9 (135, 143, 101); low points 4; points [(208, 209, 111), (235, 237, 105)]
+  flat camera: level run 9 (134, 142, 101); low points 4; points [(208, 209, 111), (235, 238, 105)]
+  flat camera: level run 9 (134, 142, 101); low points 4; points [(209, 209, 111), (235, 237, 105)]
+  depth camera: level run 10 (134, 143, 101); low points 4; points [(208, 209, 111), (234, 237, 105)]
+  depth camera: level run 10 (134, 143, 101); low points 4; points [(208, 209, 111), (234, 237, 105)]
+  depth camera: level run 10 (134, 143, 101); low points 4; points [(209, 209, 111), (235, 238, 105)]
+  depth camera: level run 10 (134, 143, 101); low points 4; points [(208, 209, 111), (234, 237, 105)]
