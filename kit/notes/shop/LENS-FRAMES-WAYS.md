@@ -1501,3 +1501,34 @@ in the lamp's, the fields stay 1.
 
 No row, bar, pin or limit is changed by this section. The trial stays closed NOT MET by name; 7284e227 stays on
 scratch, named to no one.
+
+## 28. Row B under the room's own lamp: the thing carried 0.25 m, inside the lamp's box (12:16 PM MT)
+
+**Why.** Section 26, read two: row B carried the lighter 3 m along x under both lamps; the room's lamp's box draws
+the lighter carried up to 0.484 m and not from 0.485 m, so under that lamp the row was red on the base (seen:
+57814da9, 1 failed of 17) by its own carry and could tell nothing of a build. A default taken without a ruling
+and said to the lead in mail 314.
+
+**The change.** Commit 0ec85f401b49ba4561bd4fc8b3e462b2a7ad18ab over 57814da9 on
+scratch/shop_wire_builder-shadowpass, the test file only, pushed before its first run with its bars in words in
+the message. Under the room's lamp the thing is carried 0.25 m; under the row's own lamp 3 m as before. The check
+that the joined shape's own box grows by more than 2 m is kept for the 3 m carry only; the check on where the
+matched triangles stand reads two thirds of the carry (2 m of 3 m, as before). The row's title under the room's
+lamp ends ", the thing carried 0.25 m so that it stays in that box". The old two rows are untouched.
+
+**The runs, MEASURED** (`npx vitest run --project unit tests/shop.oneshadow.test.ts`, free disk 6,134 to 6,135 MB
+before each), each bar as worded before the run:
+
+| run | bar in words | read |
+| --- | --- | --- |
+| the base with the rows (0ec85f40) | the whole file passes | 17 passed of 17 |
+| control (b) on the build, the lighter left out of the joined shape and not drawn by its own | row B fails under both lamps and names 140 not drawn | 6 failed, 11 passed: the old two; row A under both lamps ("held: ... 140 not drawn"); row B under both lamps ("that draw: bought.1 (lighter): 140 triangles cast; 0 drawn as often, 140 not drawn") |
+| control (c) on the build, the lighter's own flag left true while it is in the joined shape | row B fails under both lamps and names 140 drawn more often | 5 failed, 12 passed: old row 1; row A under both lamps ("held: ... 140 drawn more often"); row B under both lamps ("that draw: ... 140 drawn more often") |
+| the build as it stands with the rows | only the old two rows fail | 2 failed, 15 passed: the old two ("held: expected false to be true", "expected false to be true") |
+
+The build with the rows is a local merge (8ac455a2, of c0c762f5 and 0ec85f40), not pushed; its src is the build's
+byte for byte. The controls are throwaway edits in `src/shop/draw3d.ts`, taken back by `git checkout` after each.
+
+**Limits.** The room's lamp is read at rest, not swung. Row B points at one thing, the lighter, and one carry
+along +x. No picture, no headset number. The trial stays closed NOT MET by name; 7284e227 stays on scratch, named
+to no one; no bar, pin or limit moved.
