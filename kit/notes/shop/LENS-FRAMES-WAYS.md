@@ -737,3 +737,84 @@ NOT MET or UNKNOWN from this section, by name: the shop's share over on 29 frame
 share on the heavy night's snap 8 (13 by section 1's read, not laid out by shape); bar 4 at 7 frames on this
 night; why the flare's pieces are not drawn from tick 1502; the 1 at tick 1456 between the row and the scratch
 read; how often a snap falls in an order's flight; no player's night; no headset number.
+
+## 16. The shop's share at rest on the heavy night, and what six fields as one draw would be (written 7:30 AM MT)
+
+Words, reads and sums. No build, no mend, no bar moved. Scratch 46008707, rough, 320 by 180, the workspace's
+headless browser, NOT a headset. Log: heavy37a.log (scratch tool heavy37.mjs with HEAVY_TEST=1 HEAVY_GAP=180
+HEAVY_ORDER=darts,lighter,firecrackers,bottle_rocket,flare; exit 0 in 140 s). The night is section 1's: seed
+1987, night.later, snaps at 600, 1000, 1200, 1400, 1600, 1800, 2000 and 2200, the flare struck at 1970, the
+camera on the table (no made-up pose; the buys and the snaps' ticks are made up). The first 16 frames of each
+snap are drawn before a later tick is read, so the prints carry their pictures. The shop's draws are its hooks
+less 1 (section 15).
+
+| ticks | what stands | the page's count | the lens's part | the shop's draws | against 10 |
+| --- | --- | --- | --- | --- | --- |
+| 1960 | six prints kept, no flare, nothing happening | 93 | none | 9 | under |
+| 1990, 2190 | the same and the flare burning | 93, 94 | none | 11 | OVER by 1, at rest |
+| 2002 | snap 7's first frame | 95 | 4, room 6 | 13 | over by 3 |
+| 2202 | snap 8's first frame | 96 | 4, room 5 | 13 | over by 3 |
+| 2204 to 2216 | snap 8's parts, 7 frames | 95 | 3, 2, 2, 5, 5, 1, 6 told over a room of 5 | 12 | over by 2 |
+| 2218 to 2258 | the picture whole, the paper still out | 96 to 95 | none | 13 | over by 3 |
+| 2262, 2300 | the paper gone | 93 | none | 11 | OVER by 1, at rest |
+
+**By shape** (MEASURED, the hooks' names): at rest the house's card 1, the six prints' fields 6, the still shape
+1, the shadow shape 1 in the shadow pass: 9. The flare's pieces 1 and its glare 1: 11. A snap's paper 1 in
+each pass: 13. On the parts' frames the new print's field is not drawn (fields 0, 2, 3, 4 and 5 are): 12.
+
+**So each kept, pictured print is one draw of the shop's**, and six of them with a burning flare put the shop
+one over its share with nothing in flight and no snap, for as long as the flare burns (1,200 ticks). NOT MET
+by name. With five prints the same sum is 10.
+
+**No row for it, by name.** The read needs six pictured prints: six snaps, each with its frames drawn. The
+scratch read took 140 s; the limit of 30,000 ms is not touched. NOT WRITTEN, the same kind as the row for tick
+2224 (section 11).
+
+**The frame's whole count on snap 8, the camera on the table** (a sum of two reads of one frame): tick 2202
+100; ticks 2204 to 2214: 98, 97, 97, 100, 100, 96; tick 2216: 95 + 6 = 101, the part told over. Snap 8 took 8
+frames (bar 4 NOT MET). This is the over frame of section 3, read there on tick 2214; why it falls a frame
+later here and one draw lower is not read (the stills drawn before differ): UNKNOWN. Snap 7's first frame: 99.
+
+**Six fields as one draw: the sums** (a SUM, no build, no forecast of a measured build):
+
+| frame | read | fields drawn | as one draw | the sum |
+| --- | --- | --- | --- | --- |
+| the shop at rest, six prints, flare | 11 | 6 | saves 5 | 6 |
+| the shop on a snap's first frame | 13 | 6 | saves 5 | 8 |
+| the shop on a parts' frame | 12 | 5 | saves 4 | 8 |
+| tick 2216, the table's night, together | 101 | 5 | saves 4 | 97 |
+| tick 2224, the first held aim, together (section 11) | 102, 103 with the quad | 5 | saves 4 | 98, 99 with the quad |
+| tick 2202, together | 100 | 6 | saves 5 | 95 |
+
+My mail 290 gave 96 for tick 2216 and 97 for tick 2224; those were wrong by 1 (I took 5 on a parts' frame) and
+were corrected in mail 291. The row's night of sections 12 to 15 has one print: this way gives nothing there;
+its over frames are the darts' flight and the paper.
+
+**What differs print to print today** (STATED from src/shop/printpicture3d.ts, `buildPrintPictures`): each of
+the six fields is its own mesh on one shared flat shape of two triangles, with its own material, its own
+target of 512 px as the material's picture, its own number m (how far developed), its own place (the print's
+thing), its own switch for writing colour and depth (off on the frame its program is made, bar P8), and its
+own being shown or not. The print's own field is left out of its own lens's draw, because its target is being
+drawn into.
+
+**What one draw would have to hold** (STATED, words only; none of it built or measured):
+
+- one shape of six squares (or six copies of one), each carrying its print's place, its m and which picture
+  is its own; a square with no picture yet drawn as nothing;
+- the six pictures where one material can read them all: one sheet or one stack of six. The lens draws into a
+  picture over several frames while the other prints lie in view; a picture cannot be read while it is drawn
+  into, so either every field is left out of every lens's draw (the lens's picture would then show plain
+  prints on the table where today it shows their pictures), or the lens draws into a spare target and the
+  whole picture is copied into the sheet on the frame after its last part. Whether that copy counts as a
+  draw: UNKNOWN;
+- the program made once, on the first snap's frame (bar P8 names the field's program on the snap's frame);
+- the rows that name a field by its number would be worded anew: the names stand in 2 test files
+  (tests/shop.printpicture.rows.ts, tests/shop.printpicture.browser.test.ts) and 3 lines of the shop's file
+  (MEASURED, `rg -c "print\.field" tests src`); the counts of targets, materials and textures that P-rows
+  hold would change. That is the lead's word to give, not mine.
+- It is a larger build than the lens's part drawing 2 fewer (section 11). I do not start it.
+
+NOT MET or UNKNOWN from this section, by name: the shop's share at rest (11 with six prints and a flare), on
+a snap (13, 12); rows for it and for the kind of tick 2224 NOT WRITTEN; tick 2216 at 101 on the flat page; bar
+4 at 8 frames; why the over frame moved a frame; whether a copy between targets counts as a draw; no player's
+night; no headset number.
