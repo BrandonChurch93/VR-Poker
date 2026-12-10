@@ -1,0 +1,32 @@
+stamp "PR92c begins: (a) the cigar ease's made file 42fc04de28e9242044752a8e31c06bcc0a72ccfc (over the join's own record 464a6b6a over 1871251e): tsc, the three, the link's own files, Sal's unit set, tests/world.hand.skin.seat nights; (b) its browser files one at a time; (c) the men's scenes' builder's merge 47016648 laid as 0ba05737b437261a5a538001508db10100b2c64e: tsc, the three, its own files, Sal's unit set; (d) the record and the made files made again (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+rm -f /tmp/three_bis.done; echo 42fc04de28e9242044752a8e31c06bcc0a72ccfc > /tmp/T3.sha; ( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step 42fc04de28e9242044752a8e31c06bcc0a72ccfc l_t72_ce_own2_u unit tests/faces.sal-cigar-b5539-ease.test.ts tests/scene.sal.actions-props.test.ts tests/scene.sal.headsteps.test.ts tests/faces.sal-cigar-mouth-hold.test.ts
+step 42fc04de28e9242044752a8e31c06bcc0a72ccfc l_t72_ce_sal_u unit tests/scene.sal. tests/head.sal tests/scene.men.holds.test.ts tests/men.lookhold.test.ts tests/table.far.test.ts tests/join.portraits.test.ts tests/ui.portraits.test.ts
+step 42fc04de28e9242044752a8e31c06bcc0a72ccfc l_t72_ce_seat_n nights tests/world.hand.skin.seat.test.ts
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+cp /tmp/three_bis.log /tmp/three_bis.in92c_e.log; stamp "three on 42fc04de28e9242044752a8e31c06bcc0a72ccfc: $(grep -E 'Test Files|Tests |Duration' /tmp/three_bis.log | tr -s ' ' | tr '\n' ';' | cut -c1-600)"
+sleep 10
+step 42fc04de28e9242044752a8e31c06bcc0a72ccfc l_t72_ce_b1 browser tests/world.sal.bodymask.test.ts
+sleep 10
+step 42fc04de28e9242044752a8e31c06bcc0a72ccfc l_t72_ce_b2 browser tests/faces.sal-laugh-cigar-lip-gap.browser.test.ts
+sleep 10
+step 42fc04de28e9242044752a8e31c06bcc0a72ccfc l_t72_ce_b3 browser tests/faces.downward-head-cap.test.ts
+sleep 10
+step 42fc04de28e9242044752a8e31c06bcc0a72ccfc l_t72_ce_b4 browser tests/faces.sal-laugh-eye-arch.test.ts
+sleep 10
+step 42fc04de28e9242044752a8e31c06bcc0a72ccfc l_t72_ce_b5 browser tests/scene.sal.laugh-flap.browser.test.ts
+sleep 10
+step 42fc04de28e9242044752a8e31c06bcc0a72ccfc l_t72_ce_b6 browser tests/scene.sal.lower-lip-step.browser.test.ts
+sleep 10
+step 42fc04de28e9242044752a8e31c06bcc0a72ccfc l_t72_ce_b7 browser tests/faces.sal-laugh-upper-lip-drawn.browser.test.ts
+sleep 10
+step 42fc04de28e9242044752a8e31c06bcc0a72ccfc l_t72_ce_b8 browser tests/faces.sal-smile-teeth-band.test.ts
+stamp "PR92c (b) ends: the ease's reads on 42fc04de28e9242044752a8e31c06bcc0a72ccfc are in"
+rm -f /tmp/three_bis.done; echo 0ba05737b437261a5a538001508db10100b2c64e > /tmp/T3.sha; ( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step 0ba05737b437261a5a538001508db10100b2c64e l_t73_mm_own_u unit tests/scene.sal.b707-sip-look.test.ts tests/scene.sal.ended-pace.test.ts tests/scene.sal.idle-sipcut.test.ts tests/scene.sal.money-top-landing.test.ts
+step 0ba05737b437261a5a538001508db10100b2c64e l_t73_mm_sal_u unit tests/scene.sal. tests/head.sal tests/scene.men.holds.test.ts tests/men.lookhold.test.ts tests/table.far.test.ts tests/join.portraits.test.ts tests/ui.portraits.test.ts
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+cp /tmp/three_bis.log /tmp/three_bis.in92c_z.log; stamp "three on 0ba05737b437261a5a538001508db10100b2c64e: $(grep -E 'Test Files|Tests |Duration' /tmp/three_bis.log | tr -s ' ' | tr '\n' ';' | cut -c1-600)"
+echo 0ba05737b437261a5a538001508db10100b2c64e > /tmp/TL.sha; rm -f /tmp/t_recordL.done; sh /tmp/rec_L.sh; cp /tmp/rec_new30.json /tmp/rec_new30.mm.json; stamp "record on 0ba05737b437261a5a538001508db10100b2c64e: $(cat /tmp/t_recordL.done)"
+echo 0ba05737b437261a5a538001508db10100b2c64e > /tmp/RH.sha; sh /tmp/made_h.sh; cp /tmp/made_h.patch /tmp/made_h.mm.patch; cp /tmp/made_h.status2 /tmp/made_h.mm.status2; cp /tmp/made_h.log /tmp/made_h.mm.log; stamp "made_h on 0ba05737b437261a5a538001508db10100b2c64e: $(cat /tmp/made_h.done) status lines $(wc -l < /tmp/made_h.mm.status2)"
+stamp "PR92c ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
