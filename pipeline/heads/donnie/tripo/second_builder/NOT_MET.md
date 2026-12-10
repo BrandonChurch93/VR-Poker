@@ -3225,3 +3225,37 @@ his nearer over 3 mm not more than standing; 5: the same from the mirrored seat)
 If a bar reads red in the count: I write which and by how much and build nothing. If every bar reads met: I mail the count;
 a build is the lead's to rule. STATED beforehand: rule Q read red on bar 4 by 223 px and on bar 5 by 49, 30 and 83 px; the
 holds are not made for those; whether QH meets them is UNKNOWN before the count.
+
+## 1:12 PM MT, Dec 10: the rough hairline, rule QH COUNTED in memory (job 1138): red on bar 5 alone; NO build
+
+Words and bars were pushed at d85a7e1c3 before the count. The standing rough 0ede6f9a was read, not written. Report:
+second_builder/qh/ (the tool's json and its log).
+
+MEASURED by the tool's print (rule QH ended after 2 rounds; 36 points moved, mean move 1.056 mm, 154 triangles with a moved
+corner, 13 states read; held: 1 point shortened to 1.50 mm, 22 passes of 0.75, 0 moves set to 0):
+
+| bar | the count | reads |
+|---|---|---|
+| 1 his seen points over 3 mm | 0 (standing 29) | met |
+| 1 over 2 mm; greatest | 605 (standing 1,231); 2.68 mm | met |
+| 2 turned over; newly against normals; of area 0; places split | 0; 0; 0; 0 | met |
+| 3 points moved outside the box | 0 | met |
+| 3 greatest move | 1.5 mm by the print; moves over 1.50 mm 0 | met |
+| 4 seat 26.3: ours nearer over 3 mm; his nearer over 3 mm | 532 (standing 554); 1,081 (standing 1,187) | met |
+| 4 seat 13.3: ours nearer over 3 mm; his nearer over 3 mm | 2,130 (standing 2,209); 3,196 (standing 3,366) | met |
+| 5 seat mirrored 26.3: ours nearer over 3 mm | 530 (standing 482) | RED by 48 px |
+| 5 seat mirrored 26.3: his nearer over 3 mm | 1,151 (standing 1,281) | met |
+| 5 seat mirrored 13.3: ours nearer over 3 mm | 1,976 (standing 1,921) | RED by 55 px |
+| 5 seat mirrored 13.3: his nearer over 3 mm | 3,304 (standing 3,488) | met |
+
+The differences in px are by my own subtraction of the tool's numbers. The seat's px are those whose nearest place of his
+lies in the hairline box (28,645 px at 26.3; 66,517 at 13.3; mirrored 28,684 and 66,478), as in the count of rule Q.
+
+By the words pushed before the count: bar 5 reads red on two cells, so nothing is built on rule QH. The rough hairline stays
+NOT MET by name (29 of his seen points over 3 mm, greatest 3.44 mm), not mended. No bar is moved. The ONE build stays unspent.
+
+Against rule Q's count (4:19 AM), by the two prints: bars 2, 3 and 4 read red there and read met here; bar 5 read red on
+three cells there (49, 30, 83 px) and on two here (48, 55 px). This is a count in memory, not a measurement of a head file.
+
+UNKNOWN: which of the 36 moved points bring the px of ours nearer from the mirrored seat; whether any other rule meets all
+five bars; whether a reader sees any of this at 1x (B3311).
