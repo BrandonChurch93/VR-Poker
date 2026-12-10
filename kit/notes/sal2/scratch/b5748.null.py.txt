@@ -1,0 +1,24 @@
+# null.py <base tag> <build tag>: B5748 (2) bar 3. On the cuts that outside.build2.json names (no drawn step with a
+# wrist clamped and the hands inside 76 mm at a call of the last block on 3216b9ca), every drawn step's world place of
+# the four parts on the build against the base; the bar is 0.001 mm. Also the same over all cuts, for the count.
+import json,sys,math
+a=json.load(open(f'pos.{sys.argv[1]}.json')); b=json.load(open(f'pos.{sys.argv[2]}.json'))
+out=set(json.load(open('outside.build2.json')))
+assert [r['label'] for r in a]==[r['label'] for r in b]
+def far(ra,rb):
+    m=0;w=None
+    for sa,sb in zip(ra['steps'],rb['steps']):
+        for p in sa['pos']:
+            d=math.dist(sa['pos'][p],sb['pos'][p])
+            if d>m: m=d;w=(sa['step'],p)
+    return m,w
+no=0;nb=0;mo=0;ch=[]
+for ra,rb in zip(a,b):
+    m,w=far(ra,rb)
+    if ra['label'] in out:
+        no+=1; mo=max(mo,m)
+        if m>0.001: nb+=1; print('  APART outside:',ra['label'],round(m,4),w)
+    elif m>0.001: ch.append((ra['label'],round(m,2),w))
+print(f'NULL ROW: cuts outside 76 mm {no} of {len(a)}; apart by more than 0.001 mm on {nb}; the most apart {mo:.4f} mm')
+print(f'the other {len(a)-no} cuts: apart by more than 0.001 mm on {len(ch)}')
+for c in ch: print('  ',c)

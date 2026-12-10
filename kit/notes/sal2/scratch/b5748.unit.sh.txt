@@ -1,0 +1,10 @@
+#!/bin/bash
+# unit.sh <tag>: B5748 (2) bar 5: the whole unit group of Sal's files (tests/scene.sal.* and tests/world.sal.*), once, on the tree as it stands
+cd /home/user/workspace/vr; D=/tmp/k/b5748
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+echo "START $(git rev-parse HEAD) status $(git status --short | wc -l) $(now)" > $D/unit.$1.state
+npx tsc --noEmit; echo "TSC $? $(now)" >> $D/unit.$1.state
+npx vitest run tests/scene.sal. tests/world.sal. --project unit --reporter=default --reporter=json --outputFile.json=$D/unit.$1.json > $D/unit.$1.log 2>&1
+echo "UNIT EXIT $? $(now)" >> $D/unit.$1.state
+echo "DONE $(git status --short | wc -l)" >> $D/unit.$1.state
