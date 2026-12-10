@@ -1,0 +1,128 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index 45ca8ff4c..2187e8415 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -477,6 +477,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+    * mix (`GLASS_CARRY`). Set to nothing at the start of each draw and read in the same draw: kept by no draw.
+    */
+   const glassCarry = new THREE.Vector3();
++  const __mm = (v: THREE.Vector3): string => `${(v.x * 1000).toFixed(1)},${(v.y * 1000).toFixed(1)},${(v.z * 1000).toFixed(1)}`; const __pr = (): unknown[] | undefined => (globalThis as unknown as { __probe?: unknown[] }).__probe; const __only = ((globalThis as unknown as { process?: { env?: Record<string, string | undefined> } }).process?.env?.B5720 ?? ""); // SCRATCH B5720
+   const glassFrom = new THREE.Vector3();
+   /**
+    * What the lift over his money raised his right wrist on the steps before, of which a share is kept by the
+@@ -1560,7 +1561,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+      * of the mix: its weight, by what the poses laid over it leave. `from`: the pose of the chain that is taken
+      * as the newest (the mixes under the newest are read the same way; see `under`).
+      */
+-    const reachedByShare = (bi: number): boolean => bi >= 1 && o.sipGuardByShare !== false && blendUnder[bi] === "idle";
++    const reachedByShare = (bi: number): boolean => __only !== "R" && __only !== "NONE" && bi >= 1 && o.sipGuardByShare !== false && blendUnder[bi] === "idle"; // SCRATCH B5720
+     const cutReachShare = (newest: number | null = null, from = 0): number => {
+       if (cutSipEase || carryingCutSip || !blendBase || blendChain.length <= from) return 0;
+       const top = blendChain[from]!.pose;
+@@ -1817,7 +1818,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       // rest and its action's money), and laid on by its bell times what the poses over it leave of it. With one
+       // pose in the chain, and in a walk home's ease, nothing is read and nothing is laid: the code as it stood.
+       for (const arm of reachArms) arm.under.set(0, 0, 0);
+-      if (!cutSipEase && blendUnder.length === blendChain.length) {
++      if (__only !== "L" && __only !== "NONE" && !cutSipEase && blendUnder.length === blendChain.length) { // SCRATCH B5720
+         let left = 1 - blendChain[0]!.weight;
+         for (let lv = 1; lv < blendChain.length; lv++) {
+           const wl = blendChain[lv]!.weight;
+@@ -1880,6 +1881,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+           top.pose = topPose;
+           const shareBack = cutReachShare(wBack);
+           root.updateMatrixWorld(true);
++          const __bm = leftArm.hand.getWorldPosition(new THREE.Vector3()); let __bg = "none"; // SCRATCH B5720
+           const underBack = leftArm.under.lengthSq() >= 1e-8;
+           if (leftArm.shed.lengthSq() >= 1e-8 || underBack) {
+             leftArm.hand.getWorldPosition(leftArm.at).addScaledVector(leftArm.shed, 4 * wBack * (1 - wBack) * (1 - shareBack));
+@@ -1898,11 +1900,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+             liftBlendClearance("L");
+             root.updateMatrixWorld(true);
+             leftArm.hand.getWorldPosition(_v).sub(glassFrom);
++            __bg = __mm(_v); // SCRATCH B5720
+             _v.multiplyScalar(GLASS_CARRY[back - 1]!);
+             if (Math.abs(_v.x) > Math.abs(glassCarry.x)) glassCarry.x = _v.x;
+             if (Math.abs(_v.y) > Math.abs(glassCarry.y)) glassCarry.y = _v.y;
+             if (Math.abs(_v.z) > Math.abs(glassCarry.z)) glassCarry.z = _v.z;
+           }
++          __pr()?.push({ BACK: back, poseStep: topPose.as === "PLAYS" ? Math.max(0, topPose.step - back) : -1, wBack, shareBack, justBack, wideBack, layShedMm: leftArm.shed.length() * 4 * wBack * (1 - wBack) * (1 - shareBack) * 1000, layUnderMm: leftArm.under.length() * ((1 - wBack) / (1 - blendChain[0]!.weight)) * 1000, mixL: __mm(__bm), laidL: __mm(glassFrom), guardMove: __bg, factor: GLASS_CARRY[back - 1]!, carryNow: __mm(glassCarry) }); // SCRATCH B5720
+         }
+       }
+       // The lift over his money lets go over steps as well (B2220 (4), B2576 (2)). In the ease that ends a
+@@ -1960,6 +1964,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       // by the rest (it lifted the wrist 19.6 mm on the step after the cut, against a push that was not made).
+       const bellLeft = bell * (1 - cutReachShare());
+       root.updateMatrixWorld(true);
++      const __l0 = reachArms[0]!.hand ? reachArms[0]!.hand!.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(); // SCRATCH B5720
+       for (const arm of reachArms) {
+         const underOn = arm.under.lengthSq() >= 1e-8;
+         if (!arm.hand || (arm.shed.lengthSq() < 1e-8 && !underOn)) continue;
+@@ -1973,6 +1978,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         root.updateMatrixWorld(true);
+         rightArm.hand!.getWorldPosition(moneyFrom);
+       }
++      root.updateMatrixWorld(true); const __l1 = reachArms[0]!.hand ? reachArms[0]!.hand!.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(); // SCRATCH B5720
+       liftBlendClearance(undefined, salStacksTopY, blendRestW, stackShareAt(false));
+       if (moneyCarried) {
+         root.updateMatrixWorld(true);
+@@ -1981,6 +1987,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+           liftBlendClearance("R", salStacksTopY, blendRestW, stackShareAt(false));
+         }
+       }
++      if (__pr()) { root.updateMatrixWorld(true); __pr()!.push({ LAY: 1, pose: `${now.name.split(".").slice(-2).join(".")}#${now.step}`, chain: blendChain.map((c, i) => `${c.pose.name.split(".").slice(-2).join(".")}#${c.pose.step}@${c.weight.toFixed(3)}/${blendUnder[i] ?? "?"}`).join(" > "), w0, bell, bellLeft, shedL: __mm(reachArms[0]!.shed), underL: __mm(reachArms[0]!.under), mixL: __mm(__l0), laidL: __mm(__l1), liftedL: __mm(reachArms[0]!.hand!.getWorldPosition(new THREE.Vector3())) }); } // SCRATCH B5720
+     } else {
+       pose(now.name, now.step);
+       if (salStacksTopY > 0) {
+@@ -2373,8 +2380,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       }
+       handTarget.decompose(own.node.position, own.node.quaternion, own.node.scale);
+     }
++    if (__pr()) { root.updateMatrixWorld(true); __pr()!.push({ BETWEEN: "before applyBody", handL: reachArms[0]!.hand ? __mm(reachArms[0]!.hand!.getWorldPosition(new THREE.Vector3())) : "-" }); } // SCRATCH B5720
+     applyBody(body, face);
+     order.push("applyBody");
++    if (__pr()) { root.updateMatrixWorld(true); __pr()!.push({ BETWEEN: "after applyBody", handL: reachArms[0]!.hand ? __mm(reachArms[0]!.hand!.getWorldPosition(new THREE.Vector3())) : "-" }); } // SCRATCH B5720
+     // 5. The scene's two: the shoulders and the chest, on top, from this frame's pose alone.
+     // With the sip's own hold of the shoulders (B1694 (2)) the yaw is the same on every tick of it: the live one.
+     const stepRead = stepFace !== null && !servePlan;
+@@ -2384,8 +2393,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     }
+     yawOnTop(chest, face.shoulders.yaw + takeYaw);
+     order.push("shoulders");
++    if (__pr()) { root.updateMatrixWorld(true); __pr()!.push({ BETWEEN: "after the shoulders' yaw", yaw: face.shoulders.yaw + takeYaw, handL: reachArms[0]!.hand ? __mm(reachArms[0]!.hand!.getWorldPosition(new THREE.Vector3())) : "-" }); } // SCRATCH B5720
+     riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look);
+     order.push("breath");
++    if (__pr()) { root.updateMatrixWorld(true); __pr()!.push({ BETWEEN: "after the breath's rise", riseMm: BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look * 1000, look, handL: reachArms[0]!.hand ? __mm(reachArms[0]!.hand!.getWorldPosition(new THREE.Vector3())) : "-" }); } // SCRATCH B5720
+     if (stepRead && stepFace) {
+       // The left hand's calls below read the face of his body's last step: its shapes on his head and its breath on
+       // his chest. The yaw on his chest is the live one, so the clearings are solved where his chest turns to.
+@@ -2502,23 +2513,29 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         root.updateMatrixWorld(true);
+         leftHand!.getWorldPosition(glassFrom);
+       }
++      root.updateMatrixWorld(true); const __f0 = leftHand ? leftHand.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(); let __fg = false; let __fc = false; let __fg2 = false; // SCRATCH B5720
+       if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn)) {
++        __fg = true; // SCRATCH B5720
+         wristGuard.apply();
+         sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn);
+         liftBlendClearance("L");
+       }
++      root.updateMatrixWorld(true); const __f1 = leftHand ? leftHand.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(); // SCRATCH B5720
+       if (carried) {
+         root.updateMatrixWorld(true);
+         if (leftHand!.getWorldPosition(_v).sub(glassFrom).lengthSq() < glassCarry.lengthSq()) {
++          __fc = true; // SCRATCH B5720
+           reachWrist(reachArms[0]!, _v.copy(glassFrom).add(glassCarry));
+           liftBlendClearance("L");
+           if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn)) {
++            __fg2 = true; // SCRATCH B5720
+             wristGuard.apply();
+             sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn);
+             liftBlendClearance("L");
+           }
+         }
+       }
++      if (__pr() && leftHand) { root.updateMatrixWorld(true); const __f2 = leftHand.getWorldPosition(new THREE.Vector3()); __pr()!.push({ FINAL: 1, towardGrip: typeof towardGrip === "number" ? towardGrip : towardGrip ? 1 : 0, justCut, wideTurn, beforeGuardL: __mm(__f0), guardMoved: __fg, guardMove: __mm(__f1.clone().sub(__f0)), carry: __mm(glassCarry), carryLaid: __fc, guardAgain: __fg2, carryMove: __mm(__f2.clone().sub(__f1)), endL: __mm(__f2) }); } // SCRATCH B5720
+     }
+     if (stepRead) {
+       // The live face again: his chest as the live face has it (his arms ride it) and the live shapes on his head.

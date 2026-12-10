@@ -1,0 +1,13 @@
+#!/bin/bash
+# parts.sh: B5720 (2)(b). On the scratch copy of e5bc003e with the switch line (man.b5720.toggle.diff.txt): the two files
+# idle-sipcut and idle-start, each alone, unit project, with neither part (NONE, the null: must read as the base), part (L) alone, part (R) alone.
+cd /home/user/workspace/vr; D=/tmp/k/b5708
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+echo "START $(git rev-parse HEAD) man.ts $(git hash-object src/scenes/sal/built/man.ts | cut -c1-12) $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/parts.state
+for run in NONE:idle-sipcut L:idle-sipcut L:idle-start R:idle-sipcut R:idle-start NONE:idle-start; do
+  only=${run%%:*}; f=${run##*:}; s=$(date +%s)
+  B5720=$only npx vitest run tests/scene.sal.$f.test.ts --project unit --reporter=default --reporter=json --outputFile.json=$D/parts.$only.$f.json > $D/parts.$only.$f.log 2>&1
+  echo "$only $f EXIT $? $(( $(date +%s) - s )) s $(python3 -c "
+import json;d=json.load(open('$D/parts.$only.$f.json'));print(d['numTotalTests'],'rows',d['numPassedTests'],'passed',d['numFailedTests'],'failed',d['numPendingTests'],'skipped',d.get('numTodoTests',0),'todo')")" >> $D/parts.state
+done
+echo "DONE $(git status --short | wc -l) $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/parts.state

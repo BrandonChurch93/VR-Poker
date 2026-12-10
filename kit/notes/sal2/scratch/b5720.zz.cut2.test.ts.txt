@@ -1,0 +1,69 @@
+// B5720 (2)(a), scratch probe (Sal's scene second): the one cut left over the bar on e5bc003e, every term of the left hand's way
+// on the steps round the cut, as the scratch read lines in man.ts hand them out. Rough, the row's own written state.
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, type Before, type Ctx } from "../src/core/world";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { system as tableSystem } from "../src/scenes/table";
+import { readFileSync, writeFileSync } from "node:fs";
+
+const src = readFileSync("tests/scene.sal.idle-sipcut.test.ts", "utf8");
+const ENDED: { action: string; variant: number; steps: number }[] = [...src.matchAll(/\{ action: "([^"]+)", variant: (\d+), steps: (\d+) \}/g)].map((m) => ({ action: m[1]!, variant: Number(m[2]), steps: Number(m[3]) }));
+const TAG = process.env.CUT2_TAG ?? "x";
+const CASES = (process.env.CUT2_CASES ?? "shuffle/1/5/1/2").split(";").map((c) => c.split("/")).map(([a, v, i, s, n]) => ({ action: a!, variant: Number(v), idleSteps: Number(i), sip: Number(s), sipSteps: Number(n) }));
+
+describe.skipIf(!builtOnDisk("rough"))("probe: the one cut", () => {
+  it("prints", async () => {
+    const man = await joinFromDisk("rough");
+    seatSal(man, config);
+    const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+    const world = emptyWorld(config, 2);
+    tableSystem.init(world, ctx);
+    const hand = man.root.getObjectByName("hand_L")!;
+    const hold = man.body.holds.L as unknown as THREE.Object3D;
+    const since = 2000;
+    const out: string[] = [];
+    const mm = (v: THREE.Vector3): string => `${(v.x * 1000).toFixed(1)},${(v.y * 1000).toFixed(1)},${(v.z * 1000).toFixed(1)}`;
+    for (const c of CASES) {
+      const ended = ENDED.find((e) => e.action === c.action && e.variant === c.variant)!;
+      const idleAt = since + ended.steps * k;
+      const sipAt = idleAt + c.idleSteps * k;
+      const cutAt = sipAt + c.sipSteps * k;
+      const endedB: Before = { action: ended.action, variant: ended.variant, since, line: null, lineSince: -1 };
+      const idleB: Before = { action: "idle", variant: 0, since: idleAt, line: null, lineSince: -1 };
+      const sipB: Before = { action: "sip", variant: c.sip, since: sipAt, line: null, lineSince: -1 };
+      out.push(`CUT "${c.action}" variant ${c.variant}, the idle ${c.idleSteps} steps, sip variant ${c.sip} cut on its step ${c.sipSteps}`);
+      const cur = new THREE.Vector3();
+      const prev = new THREE.Vector3();
+      const curH = new THREE.Vector3();
+      const prevH = new THREE.Vector3();
+      let hasPrev = false;
+      for (let tick = sipAt - k; tick <= cutAt + Number(process.env.CUT2_STEPS ?? "5") * k; tick += k) {
+        world.tick = tick;
+        const s = world.men.Sal as unknown as Record<string, unknown>;
+        let phase: string;
+        if (tick < sipAt) { phase = `idle ${(tick - idleAt) / k}`; Object.assign(s, { action: "idle", variant: 0, actionSince: idleAt, actionUntil: idleAt + 4000, cut: false, cutOf: null, before: endedB, befores: [endedB], homing: null }); }
+        else if (tick < cutAt) { phase = `sip ${(tick - sipAt) / k}`; Object.assign(s, { action: "sip", variant: c.sip, actionSince: sipAt, actionUntil: sipAt + 4000, cut: false, cutOf: null, before: idleB, befores: [idleB, endedB], homing: null }); }
+        else { phase = `cut+${(tick - cutAt) / k}`; Object.assign(s, { action: "idle", variant: 0, actionSince: cutAt, actionUntil: cutAt + 4000, cut: true, cutOf: sipB, before: sipB, befores: [sipB, idleB, endedB], homing: { ...sipB, cutAt } }); }
+        (globalThis as unknown as { __probe?: unknown[] }).__probe = [];
+        man.drawAt(world, tick);
+        const g = (globalThis as unknown as { __probe: Record<string, unknown>[] }).__probe ?? [];
+        (globalThis as unknown as { __probe?: unknown[] }).__probe = undefined;
+        hand.getWorldPosition(cur);
+        hold.getWorldPosition(curH);
+        out.push(`  ${phase}: hand_L at ${mm(cur)} step ${hasPrev ? (cur.distanceTo(prev) * 1000).toFixed(1) : "-"} mm (move ${hasPrev ? mm(cur.clone().sub(prev)) : "-"}); hold L step ${hasPrev ? (curH.distanceTo(prevH) * 1000).toFixed(1) : "-"} mm`);
+        for (const x of g) out.push("      " + Object.entries(x).map(([a, b]) => `${a} ${typeof b === "number" ? Number(b.toFixed(3)) : String(b)}`).join(", "));
+        prev.copy(cur);
+        prevH.copy(curH);
+        hasPrev = true;
+      }
+    }
+    writeFileSync(`/tmp/k/b5708/cut2.${TAG}.txt`, out.join("\n") + "\n");
+    expect(out.length).toBeGreaterThan(0);
+    man.dispose();
+  }, 300_000);
+});

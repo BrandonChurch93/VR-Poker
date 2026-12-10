@@ -1,0 +1,30 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index 45ca8ff4c..32fbcc6a6 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -477,6 +477,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+    * mix (`GLASS_CARRY`). Set to nothing at the start of each draw and read in the same draw: kept by no draw.
+    */
+   const glassCarry = new THREE.Vector3();
++  const __only = ((globalThis as unknown as { process?: { env?: Record<string, string | undefined> } }).process?.env?.B5720 ?? ""); // SCRATCH B5720 (b)
+   const glassFrom = new THREE.Vector3();
+   /**
+    * What the lift over his money raised his right wrist on the steps before, of which a share is kept by the
+@@ -1560,7 +1561,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+      * of the mix: its weight, by what the poses laid over it leave. `from`: the pose of the chain that is taken
+      * as the newest (the mixes under the newest are read the same way; see `under`).
+      */
+-    const reachedByShare = (bi: number): boolean => bi >= 1 && o.sipGuardByShare !== false && blendUnder[bi] === "idle";
++    const reachedByShare = (bi: number): boolean => __only !== "R" && __only !== "NONE" && bi >= 1 && o.sipGuardByShare !== false && blendUnder[bi] === "idle"; // SCRATCH B5720 (b)
+     const cutReachShare = (newest: number | null = null, from = 0): number => {
+       if (cutSipEase || carryingCutSip || !blendBase || blendChain.length <= from) return 0;
+       const top = blendChain[from]!.pose;
+@@ -1817,7 +1818,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       // rest and its action's money), and laid on by its bell times what the poses over it leave of it. With one
+       // pose in the chain, and in a walk home's ease, nothing is read and nothing is laid: the code as it stood.
+       for (const arm of reachArms) arm.under.set(0, 0, 0);
+-      if (!cutSipEase && blendUnder.length === blendChain.length) {
++      if (__only !== "L" && __only !== "NONE" && !cutSipEase && blendUnder.length === blendChain.length) { // SCRATCH B5720 (b)
+         let left = 1 - blendChain[0]!.weight;
+         for (let lv = 1; lv < blendChain.length; lv++) {
+           const wl = blendChain[lv]!.weight;
