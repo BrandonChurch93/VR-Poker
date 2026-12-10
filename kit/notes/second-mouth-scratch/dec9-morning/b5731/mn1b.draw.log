@@ -1,0 +1,8 @@
+start memory 7172 disk 3066 head bd328d32 1:36:08 AM
+tree bcbbbe7cec31e2bd19432646fd0917d77837c39b film 1b847a62 differs:  1:36:13 AM
+{"out":"/tmp/s111/st/mn1_film_laugh_seat26.3.png","errors":0,"served":1}
+mn1 film laugh_seat26.3 exit 0 1:37:01 AM
+{"out":"/tmp/s111/st/mn1_film_laugh_seat70.png","errors":0,"served":1}
+mn1 film laugh_seat70 exit 0 1:37:44 AM
+{"out":"/tmp/s111/st/mn1_film_spoken_seat26.3.png","errors":0,"served":1}
+mn1 film spoken_seat26.3 exit 0 1:38:22 AM

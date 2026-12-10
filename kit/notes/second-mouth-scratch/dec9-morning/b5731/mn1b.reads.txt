@@ -1,0 +1,14 @@
+mn1b: THE READS (B5745). Film bd328d32 (7,732,964 B) on bcbbbe7c's page, three stills drawn once each (draw111.sh), read against today's stills of s104 (film 1b847a62).
+mn1b_bars.out = python3 mn1_bars.py <base laugh close> <mn1b laugh close> <base spoken close> <mn1b spoken close> <base laugh 70> <mn1b laugh 70>; mn1b_cols.out = python3 mn1_cols.py on the four close stills.
+ (i)   by the reader as pushed: depth 3 px, 6 columns (x 190 to 195): HOLDS. But its level is a tie on the trial: 13 columns at y 114 and 13 at y 115 over x 178 to 210
+       (today: 20 at y 115, 11 at y 114). Against today's level y 115 the notch is 4 px deep and 12 columns wide (x 187 to 198): the width misses 9. Not counted as held.
+ (ii)  MISSED: 19 px = 0.114 W on x 193 to 195 (today 20; the bar 18). At the notch's own column (x 191 to 193): 18 px (today 20).
+ (iii) HOLDS: 21, 20, 21, 20 px against today's 21, 21, 21, 20.
+ (iv)  dark band 0 px in the 7 columns; 0 px differ by more than 8 under y 115 or over y 110 (lower teeth 0 px). The reader's own clause misses by 1 px: x 186, y 115
+       (change 37 of 255), one column outside the notch's box x 187 to 198. 34 px differ by more than 8 in all, x 186 to 198, y 110 to 115.
+ (v)   not run. (viii) not run. A bar is missed, so the page is not run.
+ (vi)  HOLDS: every one of the row's columns shows the same px as today (x 192: 6 px; 1 column under 3 px, x 144, on both). 29 px differ by more than 8, x 187 to 197, y 110 to 115.
+ (vii) HOLDS: rough 695d329a, 3,489,212 B, with the knob named and with it absent; film 1b847a62 with it absent.
+ From the seat at 70 degrees, no bar: 8 px differ by more than 8 (x 149 to 153, y 143 to 145 of the cut 660,341 to 980,559).
+ The build's own row (mn1b_reach.py): 16 points, none beyond the reach, greatest rise 1.30 mm head file (0.74 piece) at 461 and 54.
+NO SHEET. mn1b stays on scratch: not carried, not named.
