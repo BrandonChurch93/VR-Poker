@@ -1,0 +1,172 @@
+trace.all.out, the second mouth's builder, Dec 10, by B5970 (3): the joined tip's red at the far frame, traced by files. No build, no draw. A read; it holds no bar.
+clock at this print: 2:11:19 PM MT; disk 3216 MB, memory 7155 MB
+the tip 3d532969: rough 6d6ee6fb, film db9ba1f1. my base bcbbbe7c: rough 695d329a, film 1b847a62. the tip's head's own film 657a61c8 read by: git show 9deed3b5:public/assets/men/donnie-head.film.glb
+
+== python3 -B t2_trace.py
+(A) the fit, pipeline/mouth/fit/donnie.json: base 6f35b0bf, tip 1fd348cb; entries 49 and 44
+   edgeBack: BASE ALONE: {"film": [{"turnFrom": 0.495, "turnTo": 0.52, "mm": 2.0}]}
+   edgeBackNote: words alone, base alone
+   oneLight/rough/parts/1: base 0.25; tip "absent"
+   oneLight/rough/parts/4: base 0.5; tip "absent"
+   oneLight/rough/parts/5: base 1.0; tip "absent"
+   oneLight/rough/toward: base [0.0, 0.5, 1.0]; tip "absent"
+   teethEndsShade: BASE ALONE: {"rough": {"left": [[16.0, 1.0], [19.0, 0.85], [27.0, 0.6]], "right": [[14.0, 1.0], [18.0, 0.7], [24.0, 0.7], [26.5, 0.3]]}, "film": {"left": [[11.0, 1.0], [17.5, 0.83], [26.7, 0.53]], "right": [[11.0, 1.0], [17.7, 0.66], [26.5, 0.45]]}}
+   upperRow/edgeByTier/film/flatMm: base 0.0; tip "absent"
+   upperRow/edgeByTier/film/notchMm: base 0.6; tip "absent"
+   upperRow/edgeByTier/film/stepMm: base 1.2; tip "absent"
+   upperRow/edgeByTier/film/teeth: base 6; tip "absent"
+   upperRow/edgeByTier/film/underMm: base 1.6; tip "absent"
+   upperRow/edgeByTier/film/wideMm: base 0.8; tip "absent"
+   upperRow/rootsByTier/film/across/fromMm: base 5; tip "absent"
+   upperRow/rootsByTier/film/across/toMm: base 15; tip "absent"
+   upperRow/rootsByTier/film/across/upMm: base 1.5; tip "absent"
+   upperRow/rootsByTier/film/fromMm: base 3.0; tip "absent"
+   upperRow/rootsByTier/film/k: base 1.4; tip "absent"
+   upperRow/rootsByTier/rough/across/fromMm: base 8; tip "absent"
+   upperRow/rootsByTier/rough/across/toMm: base 18; tip "absent"
+   upperRow/rootsByTier/rough/across/upMm: base 1.5; tip "absent"
+   wallsIn: BASE ALONE: {"rough": [{"rings": [1], "turnFrom": 0.7, "turnTo": 0.8, "mm": 2.5}]}
+   wallsInNote: words alone, base alone
+(B) the tool's files that differ (sha256, lines taken out of the base's | lines put in on the tip):
+   fit_mouth.py: base 208ef277, tip 3e68722d; 175 | 3
+   teeth_nodes.py: base 6357fe4c, tip e976f1db; 12 | 1
+   glbio.py: base 49527ba7, tip 6fe38b52; 12 | 1
+   paint_tone.py: the same, 2f8533ca
+   make_piece.py: the same, d522b103
+   built/piece.rough.npz: the same, f0c6d5d6
+   built/piece.film.npz: the same, 85ce9740
+(C) the piece's points: the model's files piece.rough.npz and piece.film.npz, as (B) says
+(D) the head's own pair each was built from: base from 708fd212 (rough 0ede6f9a, film ecafd11e); tip from 9deed3b5 (rough 0ede6f9a, film 657a61c8), by built/bytes.json
+   rough: the same file, 0ede6f9a: 0 differ
+   film: base ecafd11e 9909776 B; tip 657a61c8 9884164 B
+   head's own film, head: points 15756 and 15723; triangles 8843 and 8843; the counts differ, rows are not matched here
+   head's own film, teeth_upper: points 760 and 760; triangles 490 and 490; places differ at 0 rows, the largest move 0.000 mm; COLOR_0 0 rows; NORMAL 0 rows; index the same; shapes that differ 0 of 0
+   head's own film, teeth_lower: points 460 and 460; triangles 290 and 290; places differ at 0 rows, the largest move 0.000 mm; COLOR_0 0 rows; NORMAL 0 rows; index the same; shapes that differ 0 of 18
+   head's own film, eyeball_L: points 434 and 434; triangles 288 and 288; places differ at 0 rows, the largest move 0.000 mm; COLOR_0 0 rows; NORMAL 0 rows; index the same; shapes that differ 0 of 0
+   head's own film, eyeball_R: points 434 and 434; triangles 288 and 288; places differ at 0 rows, the largest move 0.000 mm; COLOR_0 0 rows; NORMAL 0 rows; index the same; shapes that differ 0 of 0
+(E) the fitted rough files: base 695d329a, tip 6d6ee6fb
+   fitted rough, head: points 6785 and 6785; triangles 3946 and 3946; places differ at 38 rows, the largest move 12.000 mm (row 6553); COLOR_0 0 rows; NORMAL 47 rows; TEXCOORD_0 0 rows; _FLOW 0 rows; _FLOWG 0 rows; _PART 0 rows; index the same; shapes that differ 0 of 57
+      part 0: 4955 rows (tip 4955); places differ at 0, the largest 0.000 mm; normals at 0; colours at 0; shapes' largest difference 0.000 mm
+      part 3: 62 rows (tip 62); places differ at 0, the largest 0.000 mm; normals at 0; colours at 0; shapes' largest difference 0.000 mm
+      part 4: 104 rows (tip 104); places differ at 36, the largest 12.000 mm; normals at 47; colours at 0; shapes' largest difference 0.000 mm
+      part 5: 78 rows (tip 78); places differ at 2, the largest 2.500 mm rows [6717, 6718]; normals at 0; colours at 0; shapes' largest difference 0.000 mm
+      part 6: 1586 rows (tip 1586); places differ at 0, the largest 0.000 mm; normals at 0; colours at 0; shapes' largest difference 0.000 mm
+   fitted rough, teeth_upper: points 154 and 154; triangles 76 and 76; places differ at 126 rows, the largest move 8.402 mm (row 30); COLOR_0 82 rows; NORMAL 154 rows; TEXCOORD_0 0 rows; _FLOW 0 rows; _FLOWG 0 rows; index the same; shapes that differ 0 of 2
+   fitted rough, teeth_lower: points 154 and 154; triangles 76 and 76; places differ at 0 rows, the largest move 0.000 mm; COLOR_0 0 rows; NORMAL 0 rows; TEXCOORD_0 0 rows; _FLOW 0 rows; _FLOWG 0 rows; index the same; shapes that differ 0 of 16
+(E) the fitted film files: base 1b847a62, tip db9ba1f1
+   fitted film, head: points 12499 and 12499; triangles 7444 and 7444; places differ at 168 rows, the largest move 2.813 mm (row 11801); COLOR_0 0 rows; NORMAL 157 rows; TEXCOORD_0 0 rows; _PART 0 rows; index the same; shapes that differ 22 of 67, the largest 16.989 mm in viseme_aa
+      part 0: 11731 rows (tip 11731); places differ at 0, the largest 0.000 mm; normals at 0; colours at 0; shapes' largest difference 12.118 mm
+      part 3: 122 rows (tip 122); places differ at 0, the largest 0.000 mm; normals at 0; colours at 0; shapes' largest difference 0.506 mm
+      part 4: 324 rows (tip 324); places differ at 162, the largest 2.813 mm; normals at 157; colours at 0; shapes' largest difference 2.214 mm
+      part 5: 322 rows (tip 322); places differ at 6, the largest 2.000 mm rows [12493, 12494, 12495, 12496, 12497, 12498]; normals at 0; colours at 0; shapes' largest difference 16.989 mm
+   fitted film, teeth_upper: points 804 and 804; triangles 484 and 484; places differ at 804 rows, the largest move 3.769 mm (row 51); COLOR_0 576 rows; NORMAL 427 rows; TEXCOORD_0 0 rows; index the same; shapes that differ 0 of 2
+   fitted film, teeth_lower: points 804 and 804; triangles 484 and 484; places differ at 0 rows, the largest move 0.000 mm; COLOR_0 0 rows; NORMAL 0 rows; TEXCOORD_0 0 rows; index the same; shapes that differ 14 of 19, the largest 1.509 mm in jawOpen
+
+== python3 -B t2_ownshapes.py
+the head's own film files: base 15756 points, tip 15723; places at rest: 12769 distinct in the base, 12769 in the tip, 12769 in both; tip rows with no place in the base 0; base places with no row in the tip 0
+shape names: 67 and 67, the same
+shapes whose moves differ at matched places: 4 of 67
+   jawOpen: 1166 places, the largest 41.335 mm at [-2.6, -124.4, -16.5]
+   viseme_aa: 1303 places, the largest 34.555 mm at [-2.6, -124.4, -16.5]
+   mouthLowerDownLeft: 289 places, the largest 6.783 mm at [20.7, -84.7, 32.8]
+   mouthLowerDownRight: 268 places, the largest 6.640 mm at [-20.4, -84.6, 31.4]
+
+== python3 -B t2_cause.py rough
+rough: rows whose places differ between the base's file and the tip's: 38; by part {"4": 36, "5": 2}
+READ A, the near class at every px middle of the window, by triangle
+   tick 40, the base as it lies: near 0 px (outside the skin 0); {}
+   tick 40, the tip as it lies: near 0 px (outside the skin 0); {}
+   tick 40, the base with the tip's part 5: near 0 px (outside the skin 0); {}
+   tick 40, the base with the tip's part 4: near 0 px (outside the skin 0); {}
+   tick 40, the base with the tip's upper teeth: near 0 px (outside the skin 0); {}
+   tick 71, the base as it lies: near 46 px (outside the skin 33); {"11811": 7, "11812": 1, "11813": 2, "11814": 5, "11815": 3, "11816": 10, "11817": 18}
+   tick 71, the tip as it lies: near 54 px (outside the skin 41); {"11741": 8, "11811": 7, "11812": 1, "11813": 2, "11814": 5, "11815": 3, "11816": 10, "11817": 18}
+   tick 71, the base with the tip's part 5: near 54 px (outside the skin 41); {"11741": 8, "11811": 7, "11812": 1, "11813": 2, "11814": 5, "11815": 3, "11816": 10, "11817": 18}
+   tick 71, the base with the tip's part 4: near 46 px (outside the skin 33); {"11811": 7, "11812": 1, "11813": 2, "11814": 5, "11815": 3, "11816": 10, "11817": 18}
+   tick 71, the base with the tip's upper teeth: near 46 px (outside the skin 33); {"11811": 7, "11812": 1, "11813": 2, "11814": 5, "11815": 3, "11816": 10, "11817": 18}
+   tick 100, the base as it lies: near 32 px (outside the skin 25); {"11811": 12, "11812": 1, "11814": 2, "11815": 1, "11816": 9, "11817": 7}
+   tick 100, the tip as it lies: near 32 px (outside the skin 25); {"11811": 12, "11812": 1, "11814": 2, "11815": 1, "11816": 9, "11817": 7}
+   tick 100, the base with the tip's part 5: near 32 px (outside the skin 25); {"11811": 12, "11812": 1, "11814": 2, "11815": 1, "11816": 9, "11817": 7}
+   tick 100, the base with the tip's part 4: near 32 px (outside the skin 25); {"11811": 12, "11812": 1, "11814": 2, "11815": 1, "11816": 9, "11817": 7}
+   tick 100, the base with the tip's upper teeth: near 32 px (outside the skin 25); {"11811": 12, "11812": 1, "11814": 2, "11815": 1, "11816": 9, "11817": 7}
+   tick 125, the base as it lies: near 0 px (outside the skin 0); {}
+   tick 125, the tip as it lies: near 0 px (outside the skin 0); {}
+   tick 125, the base with the tip's part 5: near 0 px (outside the skin 0); {}
+   tick 125, the base with the tip's part 4: near 0 px (outside the skin 0); {}
+   tick 125, the base with the tip's upper teeth: near 0 px (outside the skin 0); {}
+READ B, the px where the tip's kept log names a dot and the base's does not
+   tick 71: dots base 1, tip 4; on the tip alone 3 (538,465 539,465 614,465); on the base alone 0 ()
+      on the tip alone, 3 px by 64 points, the base as it lies: nearest front {"skin": 192}; the piece's triangles {}; of their rows, those that differ between the files {}
+      on the tip alone, 3 px by 64 points, the tip as it lies: nearest front {"skin": 192}; the piece's triangles {}; of their rows, those that differ between the files {}
+      on the tip alone, 3 px by 64 points, the base with the tip's part 5: nearest front {"skin": 192}; the piece's triangles {}; of their rows, those that differ between the files {}
+      on the tip alone, 3 px by 64 points, the base with the tip's part 4: nearest front {"skin": 192}; the piece's triangles {}; of their rows, those that differ between the files {}
+      on the tip alone, 3 px by 64 points, the base with the tip's upper teeth: nearest front {"skin": 192}; the piece's triangles {}; of their rows, those that differ between the files {}
+   tick 100: dots base 4, tip 25; on the tip alone 24 (534,462 566,462 567,462 568,462 569,462 570,462 ...); on the base alone 3 (502,454 511,455 520,456)
+      on the tip alone, 24 px by 64 points, the base as it lies: nearest front {"skin": 1536}; the piece's triangles {}; of their rows, those that differ between the files {}
+      on the tip alone, 24 px by 64 points, the tip as it lies: nearest front {"skin": 1445, "piece part 5": 91}; the piece's triangles {"11741": 91}; of their rows, those that differ between the files {"11741": [6717, 6718]}
+      on the tip alone, 24 px by 64 points, the base with the tip's part 5: nearest front {"skin": 1445, "piece part 5": 91}; the piece's triangles {"11741": 91}; of their rows, those that differ between the files {"11741": [6717, 6718]}
+      on the tip alone, 24 px by 64 points, the base with the tip's part 4: nearest front {"skin": 1536}; the piece's triangles {}; of their rows, those that differ between the files {}
+      on the tip alone, 24 px by 64 points, the base with the tip's upper teeth: nearest front {"skin": 1536}; the piece's triangles {}; of their rows, those that differ between the files {}
+      on the base alone, 3 px by 64 points, the base as it lies: nearest front {"skin": 192}; the piece's triangles {}; of their rows, those that differ between the files {}
+      on the base alone, 3 px by 64 points, the tip as it lies: nearest front {"skin": 192}; the piece's triangles {}; of their rows, those that differ between the files {}
+      on the base alone, 3 px by 64 points, the base with the tip's part 5: nearest front {"skin": 192}; the piece's triangles {}; of their rows, those that differ between the files {}
+      on the base alone, 3 px by 64 points, the base with the tip's part 4: nearest front {"skin": 192}; the piece's triangles {}; of their rows, those that differ between the files {}
+      on the base alone, 3 px by 64 points, the base with the tip's upper teeth: nearest front {"skin": 192}; the piece's triangles {}; of their rows, those that differ between the files {}
+
+== python3 -B t2_cause.py film (the window x 420 to 680: his right corner)
+film: rows whose places differ between the base's file and the tip's: 168; by part {"4": 162, "5": 6}
+READ A, the near class at every px middle of the window, by triangle
+   tick 40, the base as it lies: near 0 px (outside the skin 0); {}
+   tick 40, the tip as it lies: near 4 px (outside the skin 2); {"22267": 1, "22268": 3}
+   tick 40, the base with the tip's part 5: near 2 px (outside the skin 1); {"22267": 1, "22268": 1}
+   tick 40, the base with the tip's part 4: near 0 px (outside the skin 0); {}
+   tick 40, the base with the tip's upper teeth: near 0 px (outside the skin 0); {}
+   tick 40, the base with the tip's shapes: near 0 px (outside the skin 0); {}
+   tick 71, the base as it lies: near 47 px (outside the skin 26); {"22263": 2, "22265": 1, "22268": 16, "22270": 4, "22271": 5, "22272": 10, "22273": 9}
+   tick 71, the tip as it lies: near 74 px (outside the skin 35); {"22262": 2, "22263": 6, "22264": 1, "22265": 1, "22268": 33, "22270": 4, "22271": 5, "22272": 14, "22273": 8}
+   tick 71, the base with the tip's part 5: near 61 px (outside the skin 32); {"22263": 4, "22264": 1, "22265": 1, "22268": 32, "22270": 1, "22271": 3, "22272": 10, "22273": 9}
+   tick 71, the base with the tip's part 4: near 47 px (outside the skin 26); {"22263": 2, "22265": 1, "22268": 16, "22270": 4, "22271": 5, "22272": 10, "22273": 9}
+   tick 71, the base with the tip's upper teeth: near 47 px (outside the skin 26); {"22263": 2, "22265": 1, "22268": 16, "22270": 4, "22271": 5, "22272": 10, "22273": 9}
+   tick 71, the base with the tip's shapes: near 65 px (outside the skin 40); {"22262": 2, "22263": 1, "22264": 2, "22265": 1, "22268": 26, "22270": 3, "22271": 8, "22272": 14, "22273": 8}
+   tick 100, the base as it lies: near 46 px (outside the skin 35); {"22265": 3, "22266": 3, "22268": 21, "22270": 10, "22272": 7, "22273": 2}
+   tick 100, the tip as it lies: near 78 px (outside the skin 57); {"22262": 1, "22263": 3, "22264": 4, "22265": 2, "22266": 8, "22267": 5, "22268": 29, "22270": 13, "22272": 10, "22273": 3}
+   tick 100, the base with the tip's part 5: near 49 px (outside the skin 37); {"22263": 1, "22265": 3, "22266": 5, "22267": 2, "22268": 18, "22270": 11, "22272": 7, "22273": 2}
+   tick 100, the base with the tip's part 4: near 46 px (outside the skin 35); {"22265": 3, "22266": 3, "22268": 21, "22270": 10, "22272": 7, "22273": 2}
+   tick 100, the base with the tip's upper teeth: near 46 px (outside the skin 35); {"22265": 3, "22266": 3, "22268": 21, "22270": 10, "22272": 7, "22273": 2}
+   tick 100, the base with the tip's shapes: near 69 px (outside the skin 51); {"22262": 1, "22263": 1, "22264": 2, "22265": 1, "22266": 8, "22267": 2, "22268": 29, "22270": 12, "22272": 10, "22273": 3}
+   tick 125, the base as it lies: near 0 px (outside the skin 0); {}
+   tick 125, the tip as it lies: near 1 px (outside the skin 1); {"22268": 1}
+   tick 125, the base with the tip's part 5: near 1 px (outside the skin 1); {"22268": 1}
+   tick 125, the base with the tip's part 4: near 0 px (outside the skin 0); {}
+   tick 125, the base with the tip's upper teeth: near 0 px (outside the skin 0); {}
+   tick 125, the base with the tip's shapes: near 0 px (outside the skin 0); {}
+
+== python3 -B t2_cause.py film 681,330,900,480 (his left corner)
+film: rows whose places differ between the base's file and the tip's: 168; by part {"4": 162, "5": 6}
+READ A, the near class at every px middle of the window, by triangle
+   tick 40, the base as it lies: near 0 px (outside the skin 0); {}
+   tick 40, the tip as it lies: near 0 px (outside the skin 0); {}
+   tick 40, the base with the tip's part 5: near 0 px (outside the skin 0); {}
+   tick 40, the base with the tip's part 4: near 0 px (outside the skin 0); {}
+   tick 40, the base with the tip's upper teeth: near 0 px (outside the skin 0); {}
+   tick 40, the base with the tip's shapes: near 0 px (outside the skin 0); {}
+   tick 71, the base as it lies: near 31 px (outside the skin 21); {"22329": 18, "22330": 12, "22332": 1}
+   tick 71, the tip as it lies: near 38 px (outside the skin 21); {"22205": 2, "22329": 25, "22330": 8, "22331": 1, "22332": 2}
+   tick 71, the base with the tip's part 5: near 31 px (outside the skin 21); {"22329": 18, "22330": 12, "22332": 1}
+   tick 71, the base with the tip's part 4: near 31 px (outside the skin 21); {"22329": 18, "22330": 12, "22332": 1}
+   tick 71, the base with the tip's upper teeth: near 31 px (outside the skin 21); {"22329": 18, "22330": 12, "22332": 1}
+   tick 71, the base with the tip's shapes: near 38 px (outside the skin 21); {"22205": 2, "22329": 25, "22330": 8, "22331": 1, "22332": 2}
+   tick 100, the base as it lies: near 47 px (outside the skin 23); {"22205": 1, "22328": 3, "22329": 24, "22330": 19}
+   tick 100, the tip as it lies: near 57 px (outside the skin 23); {"22205": 1, "22328": 6, "22329": 24, "22330": 26}
+   tick 100, the base with the tip's part 5: near 47 px (outside the skin 23); {"22205": 1, "22328": 3, "22329": 24, "22330": 19}
+   tick 100, the base with the tip's part 4: near 47 px (outside the skin 23); {"22205": 1, "22328": 3, "22329": 24, "22330": 19}
+   tick 100, the base with the tip's upper teeth: near 47 px (outside the skin 23); {"22205": 1, "22328": 3, "22329": 24, "22330": 19}
+   tick 100, the base with the tip's shapes: near 57 px (outside the skin 23); {"22205": 1, "22328": 6, "22329": 24, "22330": 26}
+   tick 125, the base as it lies: near 0 px (outside the skin 0); {}
+   tick 125, the tip as it lies: near 0 px (outside the skin 0); {}
+   tick 125, the base with the tip's part 5: near 0 px (outside the skin 0); {}
+   tick 125, the base with the tip's part 4: near 0 px (outside the skin 0); {}
+   tick 125, the base with the tip's upper teeth: near 0 px (outside the skin 0); {}
+   tick 125, the base with the tip's shapes: near 0 px (outside the skin 0); {}
+
+the draw's own numbers beside: rough dots base 6, 1, 4, 2, tip 6, 4, 25, 2; film near class base 0, 71, 78, 0, tip 4, 103, 110, 1 (the window names more px than the draw, which reads only the px its two stills name)
