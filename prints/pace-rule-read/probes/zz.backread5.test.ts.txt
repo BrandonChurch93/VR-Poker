@@ -1,0 +1,100 @@
+// zz.backread5: the probe zz.backread (B5462 (b)) with ONE change, the night drawn is seed 5 (the lead's B5790 (2)): the base's read of the two look's starts.
+// SCRATCH PROBE, never committed (the men's builder's UNKNOWN (1) of 6:25 PM MT, Dec 9, 2026; the bars' "not covered"): on the
+// nights of seeds 1987 and 2, rough, the men as the page draws them by steps: every drawing made on a whole-step tick of the action,
+// with the last call of `lookPaced` in it (what it was handed and what it gave back). Read by /tmp/scratch/p21/backread.py.
+import { vi } from "vitest";
+const g = vi.hoisted(() => ({ calls: 0, last: null as null | { own: number; before: number; band: number; to: number; back: null | { from: number; turns: readonly number[]; paces: readonly number[]; pace: number } } }));
+vi.mock("../src/scenes/men/sip", async (original) => {
+  const real = await original<typeof import("../src/scenes/men/sip")>();
+  const lookPaced = (...a: Parameters<typeof real.lookPaced>): ReturnType<typeof real.lookPaced> => {
+    const r = (real.lookPaced as (...x: unknown[]) => ReturnType<typeof real.lookPaced>)(...a);
+    g.calls++;
+    g.last = { own: a[0].shoulders.yaw, before: a[1], band: a[2], to: r.shoulders.yaw, back: ((a as unknown[])[3] as never) ?? null };
+    return r;
+  };
+  return { ...real, lookPaced };
+});
+import { mkdirSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
+import * as THREE from "three";
+import { beforeAll, describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, reachDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { registerReach } from "../src/scenes/men/reach";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man";
+import { readTheList } from "../src/sound/testing/listread";
+
+const LABEL = process.env.TRACE_LABEL ?? "";
+const DIR = `/tmp/scratch/p21/${LABEL}`;
+const K = 4;
+const f9 = (n: number): string => n.toFixed(9);
+interface Shown { now: { name: string; step: number; as: string }; face: { head: { yaw: number; pitch: number; roll: number }; shoulders: { yaw: number } } }
+interface Man { stepped: boolean; drawAt(world: World, tick: number): Shown; root: THREE.Object3D }
+const boneOf = (man: Man, name: string): THREE.Object3D => {
+  let found: THREE.Object3D | null = null;
+  man.root.traverse((o) => { if ((o as THREE.Bone).isBone && o.name === name) found = o; });
+  if (!found) throw new Error(`no bone ${name}`);
+  return found;
+};
+const f6 = (n: number): string => n.toFixed(6);
+
+const run = async (tier: "rough" | "film", seed: number): Promise<void> => {
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const held = new Map<string, unknown>();
+  const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+  const offs: (() => void)[] = [];
+  const make = async (who: "Vince" | "Donnie", stepped: boolean): Promise<Man> => {
+    const f = who.toLowerCase();
+    const b = await parseGlb(repoPath("public", "assets", "men", `${f}-body.${tier}.glb`));
+    const h = await parseGlb(repoPath("public", "assets", "men", `${f}-head.${tier}.glb`));
+    const o = { config, body: b.scene, animations: b.animations, tier, head: headOf(who, tier, h.scene), lines, stepped } as never;
+    if (who === "Donnie") {
+      const m = joinDonnie(o); seatDonnie(m, config);
+      const r = reachDonnie(m, config);
+      if (!r) throw new Error("Donnie: no reach");
+      if (stepped) offs.push(registerReach(r));
+      return m as unknown as Man;
+    }
+    const m = joinVince(o); seatVince(m, config);
+    const r = reachVince(m, config);
+    if (!r) throw new Error("Vince: no reach");
+    if (stepped) offs.push(registerReach(r));
+    return m as unknown as Man;
+  };
+  try {
+    const all: { key: string; man: Man; R: THREE.Object3D; L: THREE.Object3D; out: string[] }[] = [];
+    for (const who of ["Vince", "Donnie"] as const) for (const stepped of [true]) {
+      const man = await make(who, stepped);
+      expect(man.stepped).toBe(stepped);
+      all.push({ key: `${tier}.${seed}.${who}.${stepped ? "steps" : "smooth"}`, man, R: boneOf(man, "hand_R"), L: boneOf(man, "hand_L"), out: [] });
+    }
+    const w = night.engine.world as World;
+    let ticks = 0;
+    for (; !w.game.over; night.engine.step(1)) {
+      ticks++;
+      for (const a of all) {
+        const who = a.key.split(".")[2] as "Vince" | "Donnie";
+        const m = w.men[who];
+        g.calls = 0; g.last = null;
+        const s = a.man.drawAt(w, w.tick);
+        if ((w.tick - m.actionSince) % K !== 0) continue;
+        const l = g.last as null | { own: number; before: number; band: number; to: number; back: null | { from: number; turns: readonly number[]; paces: readonly number[]; pace: number } };
+        a.out.push(`${w.tick}|${m.action}.${m.variant}|${m.actionSince}|${m.lookSince}|${s.now.name}@${s.now.step}|${f9(s.face.shoulders.yaw)}|${g.calls}|${l ? `${f9(l.own)} ${f9(l.before)} ${f9(l.band)} ${f9(l.to)}` : ""}|${l && l.back ? `${f9(l.back.from)} ${f9(l.back.pace)}` : ""}|${l && l.back ? l.back.turns.map(f9).join(" ") : ""}`);
+      }
+    }
+    mkdirSync(DIR, { recursive: true });
+    for (const a of all) writeFileSync(`${DIR}/${a.key}.gz`, gzipSync(a.out.join("\n") + "\n"));
+    console.log(`TRACE ${LABEL} | ${tier} seed ${seed} | ${ticks} ticks drawn, last tick ${w.tick - 1} | ${all.length} traces written`);
+  } finally {
+    for (const off of offs) off();
+  }
+};
+
+describe("B5462 (b): the nights' traces", () => {
+  beforeAll(async () => { expect(LABEL.length).toBeGreaterThan(0); const said = await readTheList(); console.log(`LISTREAD ${said.said}`); });
+  for (const [tier, seed] of [["rough", 5]] as const) it(`${tier} seed ${seed}`, async () => { await run(tier, seed); }, 900_000);
+});

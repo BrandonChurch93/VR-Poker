@@ -1,0 +1,231 @@
+U8'S REST ON THE SURE STOP 23878801e022dd266199ca641dff51d3adc2daa4 (the lead's B5790 (2))
+Written 7:06 AM MT, Dec 10 (clock read). Scratch only: the sure stop, the trial and the full walk are named to no one and laid on nothing.
+Every number below is MEASURED by my own runs in the worktree carryj, one run at a time, and copied here from the runs' own files by a script.
+The base read is a count on the commit plus one probe file (probes/zz.backread5.test.ts.txt), not a proof. No pin, timeout or bar was moved; nothing skipped; no cause named; no mend.
+
+1. THE CHAIN'S OWN LOG (times MT; free MB and load before and after each run)
+03:57:53 before base5: free 2114 MB load 0.04 0.08 0.42
+04:00:13 after base5: free 2113 MB load 1.34 0.57 0.56 | zz.backread5.test.ts base5 on 16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950 | tsc exit 0 | Tests  1 passed (1) | 138 s | status lines 0 | free 2059 MB
+04:00:13 before table.dealjoin: free 2113 MB load 1.34 0.57 0.56
+04:01:49 after table.dealjoin: free 2113 MB load 1.27 0.80 0.65 | table.dealjoin | Tests  5 passed (5) | 88 s | free 2059 -> 2059 MB | load 1.55 0.63 0.58 -> 1.27 0.80 0.65 | status lines 0 | tsc | exit 0 | lines 0 | 5 s
+04:01:49 before shop.economy-stress: free 2113 MB load 1.27 0.80 0.65
+04:03:34 after shop.economy-stress: free 2113 MB load 1.20 0.95 0.73 | shop.economy-stress | Tests  12 passed (12) | 98 s | free 2059 -> 2059 MB | load 1.41 0.83 0.66 -> 1.20 0.95 0.73 | status lines 0 | tsc | exit 0 | lines 0 | 4 s
+04:03:34 before hands.playthrough: free 2113 MB load 1.20 0.95 0.73
+04:05:07 after hands.playthrough: free 2113 MB load 1.13 1.01 0.78 | hands.playthrough | Tests  6 passed (6) | 85 s | free 2059 -> 2059 MB | load 1.26 0.97 0.73 -> 1.15 1.01 0.77 | status lines 0 | tsc | exit 0 | lines 0 | 5 s
+04:05:07 before men: free 2113 MB load 1.13 1.01 0.78
+06:53:45 after men: free 2113 MB load 1.75 1.44 1.28 | men's group, one worker | Test Files  2 failed | 74 passed (76) | Tests  5 failed | 555 passed | 18 expected fail (578) | 10109 s | free 2059 -> 2058 MB | load 1.52 1.10 0.80 -> 1.73 1.43 1.27 | status lines 0
+
+2. THE MEN'S GROUP ON THE SURE STOP, ONE WORKER (npx vitest run tests/men.*.test.ts --no-file-parallelism --maxWorkers=1)
+start 04:05:07 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2113 MB load 1.13 1.01 0.78 pid 22008
+now HEAD 23878801e022dd266199ca641dff51d3adc2daa4 status lines 0 | files tests/men.*.test.ts 76
+tsc | exit 0 | lines 0 | 5 s
+men's group, one worker | Test Files  2 failed | 74 passed (76) | Tests  5 failed | 555 passed | 18 expected fail (578) | 10109 s | free 2059 -> 2058 MB | load 1.52 1.10 0.80 -> 1.73 1.43 1.27 | status lines 0
+END 06:53:44 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2113 MB load 1.75 1.44 1.28
+ Test Files  2 failed | 74 passed (76)
+      Tests  5 failed | 555 passed | 18 expected fail (578)
+   Duration  10108.29s (transform 4.92s, setup 0ms, import 37.46s, tests 10056.26s, environment 8ms)
+
+2a. Every file's result line, in the order the runner printed them
+ ✓  unit  tests/men.laughcount.test.ts (25 tests) 95518ms
+ ✓  unit  tests/men.headdrawn.test.ts (14 tests) 1780336ms
+ ✓  unit  tests/men.joinread.test.ts (3 tests) 814179ms
+ ✓  unit  tests/men.lookskept.test.ts (5 tests) 515146ms
+ ✓  unit  tests/men.moneyhand.test.ts (15 tests) 666345ms
+ ✓  unit  tests/men.salglassbetween.test.ts (3 tests) 411797ms
+ ✓  unit  tests/men.wrists60.test.ts (6 tests) 794997ms
+ ✓  unit  tests/men.sipcuts.test.ts (42 tests) 387218ms
+ ✓  unit  tests/men.reach.test.ts (10 tests) 494779ms
+ ✓  unit  tests/men.salholdstands.test.ts (3 tests) 327628ms
+ ✓  unit  tests/men.headturn.test.ts (2 tests) 307232ms
+ ✓  unit  tests/men.emptyhold.test.ts (73 tests) 317822ms
+ ✓  unit  tests/men.pacebefore.test.ts (21 tests) 308107ms
+ ✓  unit  tests/men.sip.test.ts (5 tests) 360174ms
+ ✓  unit  tests/men.siprelease.test.ts (10 tests) 365736ms
+ ✓  unit  tests/men.cuts.test.ts (5 tests) 216124ms
+ ✓  unit  tests/men.rowswhole.test.ts (3 tests) 174164ms
+ ✓  unit  tests/men.laughbuild.test.ts (30 tests) 153081ms
+ ✓  unit  tests/men.outsidesip.test.ts (2 tests) 189670ms
+ ✓  unit  tests/men.lookstand.test.ts (3 tests) 98288ms
+ ❯  unit  tests/men.secondturn.test.ts (6 tests | 1 failed) 127178ms
+ ✓  unit  tests/men.cutclock.test.ts (9 tests) 80610ms
+ ✓  unit  tests/men.linewait.test.ts (2 tests) 86634ms
+ ✓  unit  tests/men.moneyfar.test.ts (33 tests) 209652ms
+ ✓  unit  tests/men.breathact.test.ts (6 tests) 76528ms
+ ✓  unit  tests/men.pacejoin.test.ts (3 tests) 92395ms
+ ✓  unit  tests/men.actlaugh.test.ts (2 tests) 78440ms
+ ✓  unit  tests/men.laughsaid.test.ts (12 tests) 73348ms
+ ✓  unit  tests/men.startcost.test.ts (5 tests) 49350ms
+ ❯  unit  tests/men.walk.test.ts (5 tests | 4 failed) 85183ms
+ ✓  unit  tests/men.pacestep.test.ts (24 tests) 42623ms
+ ✓  unit  tests/men.facereads.test.ts (10 tests) 49673ms
+ ✓  unit  tests/men.reachjoins.test.ts (2 tests) 26410ms
+ ✓  unit  tests/men.idle.test.ts (2 tests) 20716ms
+ ✓  unit  tests/men.headcost.test.ts (6 tests) 18440ms
+ ✓  unit  tests/men.clips.test.ts (3 tests) 15216ms
+ ✓  unit  tests/men.rowseconds.test.ts (6 tests) 14175ms
+ ✓  unit  tests/men.reachlook.test.ts (2 tests) 13599ms
+ ✓  unit  tests/men.sipcuthome.test.ts (5 tests) 17439ms
+ ✓  unit  tests/men.laughover.test.ts (9 tests) 8814ms
+ ✓  unit  tests/men.pacedmix.test.ts (11 tests) 9058ms
+ ✓  unit  tests/men.wayin.test.ts (2 tests) 9706ms
+ ✓  unit  tests/men.rest.test.ts (5 tests) 6880ms
+ ✓  unit  tests/men.rowlook.test.ts (11 tests) 5759ms
+ ✓  unit  tests/men.sipcut.test.ts (1 test) 6402ms
+ ✓  unit  tests/men.breathcorners.test.ts (4 tests) 5517ms
+ ✓  unit  tests/men.neckseen.test.ts (2 tests) 5293ms
+ ✓  unit  tests/men.breathrow.test.ts (1 test) 4802ms
+ ✓  unit  tests/men.seconds.test.ts (2 tests) 5846ms
+ ✓  unit  tests/men.tells.test.ts (3 tests) 3518ms
+ ✓  unit  tests/men.laughstop-headstep.test.ts (1 test) 2492ms
+ ✓  unit  tests/men.lookbound.test.ts (8 tests) 7293ms
+ ✓  unit  tests/men.laughbeats.test.ts (3 tests) 2422ms
+ ✓  unit  tests/men.laughbeats-draw.test.ts (1 test) 2724ms
+ ✓  unit  tests/men.beforeshead.test.ts (1 test) 2284ms
+ ✓  unit  tests/men.lean.test.ts (5 tests) 865ms
+ ✓  unit  tests/men.reach-aftertopup.test.ts (2 tests) 1642ms
+ ✓  unit  tests/men.rowact.test.ts (2 tests) 979ms
+ ✓  unit  tests/men.lipsplace.test.ts (6 tests) 930ms
+ ✓  unit  tests/men.wriststeps.test.ts (6 tests) 1016ms
+ ✓  unit  tests/men.collarband.test.ts (5 tests) 895ms
+ ✓  unit  tests/men.restglass.test.ts (2 tests) 974ms
+ ✓  unit  tests/men.lookhold.test.ts (4 tests) 815ms
+ ✓  unit  tests/men.asked.test.ts (2 tests) 711ms
+ ✓  unit  tests/men.resthands.test.ts (4 tests) 596ms
+ ✓  unit  tests/men.sipway.test.ts (4 tests) 529ms
+ ✓  unit  tests/men.fold.test.ts (4 tests) 423ms
+ ✓  unit  tests/men.sipaim.test.ts (8 tests) 318ms
+ ✓  unit  tests/men.collargap.test.ts (2 tests) 279ms
+ ✓  unit  tests/men.sipfan.test.ts (4 tests) 239ms
+ ✓  unit  tests/men.squeeze.test.ts (3 tests) 148ms
+ ✓  unit  tests/men.keptin.test.ts (3 tests) 80ms
+ ✓  unit  tests/men.sipease.test.ts (10 tests) 23ms
+ ✓  unit  tests/men.farwrists.test.ts (4 tests) 11ms
+ ✓  unit  tests/men.limit.test.ts (6 tests) 13ms
+ ✓  unit  tests/men.mix.test.ts (4 tests) 9ms
+
+2b. The runner's own text of the 5 failed rows
+ FAIL   unit  tests/men.secondturn.test.ts > the look's turn of the shoulders at a second start (the man as the page draws him, rough; the lead's B3137 (3)) > Vince, sip.1 cut by "call" then "raise": the turn steps no more than 1.50 degrees onto the second start's clip, and on the other 7 of its first 8 drawn steps no more than 0.25 degrees and the look's own turn on that step
+Error: Test timed out in 30000ms.
+ ❯ tests/men.secondturn.test.ts:175:5
+ FAIL   unit  tests/men.walk.test.ts > the walk down his list of starts (rough, night.first seed 3 to tick 53,360, every 4th tick; the lead's B3686) > Vince: no draw walks more than 10 starts for each start in his list (no bar: his list stands at 6 at most in this read; ms a draw with 1 in it and with 6, two reads each: 0.456 and 0.408, 0.443 and 0.391; with the walk kept 0.446 and 0.378, 0.448 and 0.385)
+AssertionError: the furthest over: 136 walks with 2 in the list (the bar there 20), tick 28748; the most in one draw: 247 walks with 6 in the list, tick 25856: expected 6.8 to be less than or equal to 1
+ ❯ tests/men.walk.test.ts:118:106
+ FAIL   unit  tests/men.walk.test.ts > the walk down his list of starts (rough, night.first seed 3 to tick 53,360, every 4th tick; the lead's B3686) > Vince: the sum of his head, asked once, walks no more than 10 starts for each start in his list
+AssertionError: the furthest over: 134 walks with 2 in the list (the bar there 20), tick 28748; the most in one asking: 247 walks with 6 in the list, tick 25856: expected 6.7 to be less than or equal to 1
+ ❯ tests/men.walk.test.ts:122:105
+ FAIL   unit  tests/men.walk.test.ts > the walk down his list of starts (rough, night.first seed 3 to tick 53,360, every 4th tick; the lead's B3686) > Donnie: no draw walks more than 10 starts for each start in his list (no bar: the mean ms a draw with 16 in his list against 1 in it, two reads each: 5.01 times (2.131 against 0.425 ms) and 5.17 times (2.233 against 0.432); with the walk kept 0.98 times (0.407 against 0.416) and 1.28 times (0.543 against 0.423))
+AssertionError: the furthest over: 67 walks with 1 in the list (the bar there 10), tick 44740; the most in one draw: 535 walks with 14 in the list, tick 52016: expected 6.7 to be less than or equal to 1
+ ❯ tests/men.walk.test.ts:118:106
+ FAIL   unit  tests/men.walk.test.ts > the walk down his list of starts (rough, night.first seed 3 to tick 53,360, every 4th tick; the lead's B3686) > Donnie: the sum of his head, asked once, walks no more than 10 starts for each start in his list
+AssertionError: the furthest over: 67 walks with 1 in the list (the bar there 10), tick 44740; the most in one asking: 535 walks with 14 in the list, tick 52016: expected 6.7 to be less than or equal to 1
+ ❯ tests/men.walk.test.ts:122:105
+
+3. THE TWO RED FILES EACH ALONE ON THE FULL WALK 68c9eb25, THE TRIAL 9e098956 AND THE SURE STOP 23878801
+06:54:16 begin r_fullwalk 68c9eb2579cad25a0bdb457c40decaada7a10ea2 free 2113 MB load 1.33 1.36 1.26
+06:57:54 end r_fullwalk free 2113 MB load 1.18 1.36 1.28
+06:57:54 begin r_trial 9e098956bdee5bcdac8c26c4fdcfb128607a9099 free 2113 MB load 1.18 1.36 1.28
+07:01:58 end r_trial free 2113 MB load 1.23 1.31 1.27
+07:01:58 begin r_build 23878801e022dd266199ca641dff51d3adc2daa4 free 2113 MB load 1.23 1.31 1.27
+07:05:47 end r_build free 2113 MB load 1.19 1.24 1.25
+--- r_fullwalk
+start 06:54:16 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2113 MB load 1.33 1.36 1.26 pid 11778
+now HEAD 68c9eb2579cad25a0bdb457c40decaada7a10ea2 status lines 0
+tsc | exit 0 | lines 0 | 5 s
+men.walk | Tests  4 failed | 1 passed (5) | 82 s | free 2058 -> 2058 MB | load 1.47 1.39 1.27 -> 1.46 1.44 1.29 | status lines 0
+men.secondturn | Tests  6 passed (6) | 128 s | free 2058 -> 2058 MB | load 1.46 1.44 1.29 -> 1.18 1.36 1.28 | status lines 0
+END 06:57:54 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2113 MB load 1.18 1.36 1.28
+WALK Vince: 13340 draws, the list 6 at most (0 draws at 16); the most walks in a draw by the list's length: 67 (1), 136 (2), 140 (3), 177 (4), 149 (5), 247 (6); in the sum of his head: 67 (1), 134 (2), 140 (3), 177 (4), 149 (5), 247 (6); mean ms a draw: 1.399 (1), 0.584 (2), 0.793 (3), 0.567 (4), 1.729 (5), 0.945 (6)
+WALK Donnie: 13340 draws, the list 16 at most (310 draws at 16); the most walks in a draw by the list's length: 67 (1), 103 (2), 140 (3), 177 (4), 190 (5), 251 (6), 280 (7), 271 (8), 352 (9), 377 (10), 379 (11), 356 (12), 342 (13), 535 (14), 287 (15), 454 (16); in the sum of his head: 67 (1), 103 (2), 140 (3), 177 (4), 190 (5), 251 (6), 280 (7), 271 (8), 352 (9), 377 (10), 379 (11), 356 (12), 342 (13), 535 (14), 287 (15), 454 (16); mean ms a draw: 1.198 (1), 0.935 (2), 1.281 (3), 1.036 (4), 1.416 (5), 0.992 (6), 1.490 (7), 0.917 (8), 1.093 (9), 1.222 (10), 2.529 (11), 1.531 (12), 1.850 (13), 0.562 (14), 1.500 (15), 0.830 (16)
+AssertionError: the furthest over: 136 walks with 2 in the list (the bar there 20), tick 28748; the most in one draw: 247 walks with 6 in the list, tick 25856: expected 6.8 to be less than or equal to 1
+AssertionError: the furthest over: 134 walks with 2 in the list (the bar there 20), tick 28748; the most in one asking: 247 walks with 6 in the list, tick 25856: expected 6.7 to be less than or equal to 1
+AssertionError: the furthest over: 67 walks with 1 in the list (the bar there 10), tick 44740; the most in one draw: 535 walks with 14 in the list, tick 52016: expected 6.7 to be less than or equal to 1
+AssertionError: the furthest over: 67 walks with 1 in the list (the bar there 10), tick 44740; the most in one asking: 535 walks with 14 in the list, tick 52016: expected 6.7 to be less than or equal to 1
+     ✓ Vince, sip.1 cut by "call" then "raise": the turn s
+     ✓ Vince, sip.2 cut by "call" then "raise": the turn s
+     ✓ Donnie, sip.1 cut by "call" then "raise": the turn 
+     ✓ Donnie, sip.2 cut by "call" then "raise": the turn 
+     ✓ Donnie, sip.3 cut by "call" then "raise": the turn 
+29.8 s, 1746 second starts
+29.0 s, 1746 second starts
+21.8 s, 1082 second starts
+19.9 s, 1002 second starts
+23.0 s, 1158 second starts
+--- r_trial
+start 06:57:54 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2113 MB load 1.32 1.39 1.29 pid 13333
+now HEAD 9e098956bdee5bcdac8c26c4fdcfb128607a9099 status lines 0
+tsc | exit 0 | lines 0 | 5 s
+men.walk | Tests  4 failed | 1 passed (5) | 104 s | free 2058 -> 2058 MB | load 1.54 1.43 1.30 -> 1.17 1.34 1.28 | status lines 0
+men.secondturn | Tests  1 failed | 5 passed (6) | 131 s | free 2058 -> 2058 MB | load 1.17 1.34 1.28 -> 1.23 1.31 1.27 | status lines 0
+END 07:01:57 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2113 MB load 1.23 1.31 1.27
+WALK Vince: 13340 draws, the list 6 at most (0 draws at 16); the most walks in a draw by the list's length: 67 (1), 136 (2), 140 (3), 177 (4), 149 (5), 251 (6); in the sum of his head: 67 (1), 134 (2), 140 (3), 177 (4), 149 (5), 251 (6); mean ms a draw: 1.524 (1), 0.854 (2), 0.982 (3), 0.751 (4), 1.797 (5), 1.124 (6)
+WALK Donnie: 13340 draws, the list 16 at most (310 draws at 16); the most walks in a draw by the list's length: 67 (1), 103 (2), 140 (3), 177 (4), 214 (5), 251 (6), 288 (7), 417 (8), 362 (9), 399 (10), 379 (11), 473 (12), 342 (13), 547 (14), 287 (15), 621 (16); in the sum of his head: 67 (1), 103 (2), 140 (3), 177 (4), 214 (5), 251 (6), 288 (7), 417 (8), 362 (9), 399 (10), 379 (11), 473 (12), 342 (13), 547 (14), 287 (15), 621 (16); mean ms a draw: 1.315 (1), 1.418 (2), 1.754 (3), 1.588 (4), 1.751 (5), 1.390 (6), 1.744 (7), 1.388 (8), 1.312 (9), 1.504 (10), 2.817 (11), 2.503 (12), 1.949 (13), 0.742 (14), 1.591 (15), 1.109 (16)
+AssertionError: the furthest over: 136 walks with 2 in the list (the bar there 20), tick 28748; the most in one draw: 251 walks with 6 in the list, tick 16780: expected 6.8 to be less than or equal to 1
+AssertionError: the furthest over: 67 walks with 1 in the list (the bar there 10), tick 7912; the most in one asking: 251 walks with 6 in the list, tick 16780: expected 6.7 to be less than or equal to 1
+AssertionError: the furthest over: 67 walks with 1 in the list (the bar there 10), tick 10552; the most in one draw: 621 walks with 16 in the list, tick 52588: expected 6.7 to be less than or equal to 1
+AssertionError: the furthest over: 67 walks with 1 in the list (the bar there 10), tick 10552; the most in one asking: 621 walks with 16 in the list, tick 52588: expected 6.7 to be less than or equal to 1
+     × Vince, sip.1 cut by "call" then "raise": the turn st
+     ✓ Vince, sip.2 cut by "call" then "raise": the turn s
+     ✓ Donnie, sip.1 cut by "call" then "raise": the turn 
+     ✓ Donnie, sip.2 cut by "call" then "raise": the turn 
+     ✓ Donnie, sip.3 cut by "call" then "raise": the turn 
+     ✓ the page and the night never pass `paced: false`: n
+30.5 s, 1746 second starts
+29.5 s, 1746 second starts
+22.6 s, 1082 second starts
+20.7 s, 1002 second starts
+23.6 s, 1158 second starts
+Error: Test timed out in 30000ms.
+--- r_build
+start 07:01:58 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2113 MB load 1.23 1.31 1.27 pid 15112
+now HEAD 23878801e022dd266199ca641dff51d3adc2daa4 status lines 0
+tsc | exit 0 | lines 0 | 5 s
+men.walk | Tests  4 failed | 1 passed (5) | 90 s | free 2058 -> 2058 MB | load 1.21 1.30 1.27 -> 1.20 1.29 1.27 | status lines 0
+men.secondturn | Tests  2 failed | 4 passed (6) | 132 s | free 2058 -> 2058 MB | load 1.20 1.29 1.27 -> 1.19 1.24 1.25 | status lines 0
+END 07:05:47 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2113 MB load 1.19 1.24 1.25
+WALK Vince: 13340 draws, the list 6 at most (0 draws at 16); the most walks in a draw by the list's length: 67 (1), 136 (2), 140 (3), 177 (4), 149 (5), 247 (6); in the sum of his head: 67 (1), 134 (2), 140 (3), 177 (4), 149 (5), 247 (6); mean ms a draw: 1.411 (1), 0.644 (2), 0.871 (3), 0.619 (4), 1.855 (5), 1.066 (6)
+WALK Donnie: 13340 draws, the list 16 at most (310 draws at 16); the most walks in a draw by the list's length: 67 (1), 103 (2), 140 (3), 177 (4), 190 (5), 251 (6), 288 (7), 271 (8), 352 (9), 377 (10), 379 (11), 356 (12), 342 (13), 535 (14), 287 (15), 454 (16); in the sum of his head: 67 (1), 103 (2), 140 (3), 177 (4), 190 (5), 251 (6), 288 (7), 271 (8), 352 (9), 377 (10), 379 (11), 356 (12), 342 (13), 535 (14), 287 (15), 454 (16); mean ms a draw: 1.254 (1), 1.085 (2), 1.498 (3), 1.199 (4), 1.519 (5), 1.125 (6), 1.660 (7), 1.088 (8), 1.075 (9), 1.422 (10), 2.795 (11), 1.722 (12), 2.331 (13), 0.600 (14), 1.505 (15), 0.923 (16)
+AssertionError: the furthest over: 136 walks with 2 in the list (the bar there 20), tick 28748; the most in one draw: 247 walks with 6 in the list, tick 25856: expected 6.8 to be less than or equal to 1
+AssertionError: the furthest over: 134 walks with 2 in the list (the bar there 20), tick 28748; the most in one asking: 247 walks with 6 in the list, tick 25856: expected 6.7 to be less than or equal to 1
+AssertionError: the furthest over: 67 walks with 1 in the list (the bar there 10), tick 44740; the most in one draw: 535 walks with 14 in the list, tick 52016: expected 6.7 to be less than or equal to 1
+AssertionError: the furthest over: 67 walks with 1 in the list (the bar there 10), tick 44740; the most in one asking: 535 walks with 14 in the list, tick 52016: expected 6.7 to be less than or equal to 1
+     × Vince, sip.1 cut by "call" then "raise": the turn st
+     × Vince, sip.2 cut by "call" then "raise": the turn st
+     ✓ Donnie, sip.1 cut by "call" then "raise": the turn 
+     ✓ Donnie, sip.2 cut by "call" then "raise": the turn 
+     ✓ Donnie, sip.3 cut by "call" then "raise": the turn 
+     ✓ the page and the night never pass `paced: false`: n
+30.8 s, 1746 second starts
+30.1 s, 1746 second starts
+22.5 s, 1082 second starts
+20.7 s, 1002 second starts
+23.1 s, 1158 second starts
+Error: Test timed out in 30000ms.
+
+4. THE SAME TWO FILES ON THE BASE fc23c30843ef760924d986ce9301de1c05a9bcfe (my men's group of Dec 9, begun 2:06:58 PM MT)
+men.secondturn | Tests  6 passed (6) | 89 s | free 2191 -> 2191 MB
+men.walk | Tests  5 passed (5) | 52 s | free 2191 -> 2190 MB
+WALK Vince: 13340 draws, the list 6 at most (0 draws at 16); the most walks in a draw by the list's length: 6 (1), 13 (2), 16 (3), 17 (4), 26 (5), 27 (6); in the sum of his head: 3 (1), 9 (2), 12 (3), 17 (4), 22 (5), 27 (6); mean ms a draw: 0.480 (1), 0.361 (2), 0.430 (3), 0.372 (4), 0.623 (5), 0.426 (6)
+WALK Donnie: 13340 draws, the list 16 at most (310 draws at 16); the most walks in a draw by the list's length: 6 (1), 7 (2), 21 (3), 21 (4), 26 (5), 45 (6), 38 (7), 46 (8), 42 (9), 47 (10), 85 (11), 57 (12), 62 (13), 67 (14), 31 (15), 81 (16); in the sum of his head: 3 (1), 7 (2), 12 (3), 17 (4), 22 (5), 29 (6), 38 (7), 46 (8), 42 (9), 47 (10), 52 (11), 57 (12), 62 (13), 67 (14), 31 (15), 77 (16); mean ms a draw: 0.443 (1), 0.458 (2), 0.589 (3), 0.549 (4), 0.654 (5), 0.531 (6), 0.723 (7), 0.529 (8), 0.543 (9), 0.604 (10), 0.827 (11), 0.752 (12), 0.761 (13), 0.361 (14), 0.456 (15), 0.428 (16)
+19.7 s, 1746 second starts
+19.4 s, 1746 second starts
+15.3 s, 1082 second starts
+14.2 s, 1002 second starts
+16.3 s, 1158 second starts
+
+5. WHAT LIES BETWEEN THE BASE AND THE FULL WALK (git diff --stat, MEASURED)
+68c9eb2579cad25a0bdb457c40decaada7a10ea2 SCRATCH BUILD, named to no one: the full walk (the pace reads back to the action's first drawn step)
+5382089a1d038231452ab5ad2ac4678a4f3f797d TEST: tests/men.pacestep gains the nights' three plays as rows (B5576 (2)); meant red, none pinned
+16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950 TEST (B5474 (3)): tests/men.pacestep's rows are the bar itself, 0 of each total, plain
+ tests/men.pacestep.test.ts | 172 ++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 163 insertions(+), 9 deletions(-)
+ src/scenes/donnie/built/man.ts | 46 +++++++++++++++++++++++++++++-------
+ src/scenes/men/headsum.ts      | 41 +++++++++++++++++++++++++-------
+ src/scenes/men/sip.ts          | 53 +++++++++++++++++++++++++++++++++++++-----
+ src/scenes/vince/built/man.ts  | 47 ++++++++++++++++++++++++++++++-------
+ 4 files changed, 157 insertions(+), 30 deletions(-)
+
+6. READ SO
+- tests/men.walk: 4 rows red on the full walk, the trial and the sure stop; 5 of 5 green on the base. The rows do not come with the sure stop. Which line of 68c9eb25 carries it is NOT READ.
+- tests/men.secondturn: every fail is 'Test timed out in 30000ms' (the config's limit; the rows have none of their own). No value was judged in a failed row. Vince's two rows sit within 1 s of the limit on all three scratch builds; red or green there moved between the group and the run alone.
+- U8 on the sure stop: tsc 0; the three whole-night files green; the men's group NOT MET by number (section 2).
+- The base's seed 5 (section 1, first line; the list is surestop.base5.over.txt): read by the probe, a count not a proof.

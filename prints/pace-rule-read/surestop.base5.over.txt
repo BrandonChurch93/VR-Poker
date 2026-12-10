@@ -1,0 +1,566 @@
+Donnie seed 5 tick 10592 drum the rail.0 1.6363 over 1.50 other
+Donnie seed 5 tick 10696 idle.0 1.8040 over 1.50 other
+Donnie seed 5 tick 10700 idle.0 1.6173 over 1.50 other
+Donnie seed 5 tick 11756 idle.0 1.6363 over 1.50 other
+Donnie seed 5 tick 12368 play with his chain.0 0.2792 over 0.25 other
+Donnie seed 5 tick 12372 play with his chain.0 0.2805 over 0.25 other
+Donnie seed 5 tick 13472 idle.0 1.6363 over 1.50 other
+Donnie seed 5 tick 13596 idle.0 0.3175 over 0.25 other
+Donnie seed 5 tick 13600 idle.0 0.7697 over 0.25 other
+Donnie seed 5 tick 13604 idle.0 0.4828 over 0.25 other
+Donnie seed 5 tick 13616 idle.0 3.6378 over 1.50 so
+Donnie seed 5 tick 14988 drum the rail.0 0.5000 over 0.25 other
+Donnie seed 5 tick 15504 idle.0 0.5895 over 0.25 other
+Donnie seed 5 tick 15972 idle.0 4.0360 over 0.25 so
+Donnie seed 5 tick 16004 idle.0 1.8851 over 1.50 other
+Donnie seed 5 tick 16264 idle.0 0.3558 over 0.25 other
+Donnie seed 5 tick 16292 fix his hair.0 0.5000 over 0.25 other
+Donnie seed 5 tick 16364 fix his hair.0 1.7068 over 1.50 other
+Donnie seed 5 tick 16368 fix his hair.0 1.5792 over 1.50 other
+Donnie seed 5 tick 16672 ante.0 0.2764 over 0.25 other
+Donnie seed 5 tick 16684 ante.0 0.4686 over 0.25 other
+Donnie seed 5 tick 17164 drum the rail.0 0.3237 over 0.25 other
+Donnie seed 5 tick 17168 drum the rail.0 0.3688 over 0.25 other
+Donnie seed 5 tick 17172 drum the rail.0 0.6315 over 0.25 other
+Donnie seed 5 tick 17176 drum the rail.0 0.3722 over 0.25 other
+Donnie seed 5 tick 18764 idle.0 1.6363 over 1.50 other
+Donnie seed 5 tick 18800 drum the rail.0 0.3200 over 0.25 other
+Donnie seed 5 tick 18804 drum the rail.0 0.7472 over 0.25 other
+Donnie seed 5 tick 18884 idle.0 0.5895 over 0.25 other
+Donnie seed 5 tick 18972 idle.0 1.8379 over 1.50 other
+Donnie seed 5 tick 19164 idle.0 0.3168 over 0.25 other
+Donnie seed 5 tick 19168 idle.0 0.7489 over 0.25 other
+Donnie seed 5 tick 19588 idle.0 1.6363 over 1.50 other
+Donnie seed 5 tick 19648 eat a peanut.0 0.2552 over 0.25 other
+Donnie seed 5 tick 19652 eat a peanut.0 0.8545 over 0.25 other
+Donnie seed 5 tick 19660 eat a peanut.0 1.7632 over 1.50 other
+Donnie seed 5 tick 19664 eat a peanut.0 1.5719 over 1.50 other
+Donnie seed 5 tick 20852 idle.0 2.0639 over 1.50 other
+Donnie seed 5 tick 21344 idle.0 1.8096 over 1.50 other
+Donnie seed 5 tick 21348 idle.0 1.5582 over 1.50 other
+Donnie seed 5 tick 22548 drum the rail.0 0.3211 over 0.25 other
+Donnie seed 5 tick 22552 drum the rail.0 0.2753 over 0.25 other
+Donnie seed 5 tick 23016 sip.0 1.6659 over 1.50 sip
+Donnie seed 5 tick 23108 idle.0 1.7910 over 1.50 other
+Donnie seed 5 tick 23724 look at his cards.0 2.0761 over 1.50 other
+Donnie seed 5 tick 24040 idle.0 1.6363 over 1.50 other
+Donnie seed 5 tick 24244 idle.0 1.5851 over 0.25 so
+Donnie seed 5 tick 25468 idle.0 1.6363 over 1.50 other
+Donnie seed 5 tick 26904 idle.0 1.6335 over 0.25 other
+Donnie seed 5 tick 27092 ante.0 0.2764 over 0.25 other
+Donnie seed 5 tick 27104 ante.0 0.4686 over 0.25 other
+Donnie seed 5 tick 27436 idle.0 1.6363 over 1.50 other
+Donnie seed 5 tick 27484 idle.0 1.8053 over 1.50 other
+Donnie seed 5 tick 28384 play with his chain.0 1.6844 over 1.50 other
+Donnie seed 5 tick 29116 play with his chain.0 0.7603 over 0.25 other
+Donnie seed 5 tick 29120 play with his chain.0 0.9897 over 0.25 other
+Donnie seed 5 tick 29220 idle.0 1.7632 over 1.50 other
+Donnie seed 5 tick 29224 idle.0 1.5719 over 1.50 other
+Donnie seed 5 tick 29392 play with his chain.0 1.5903 over 0.25 other
+Donnie seed 5 tick 29396 play with his chain.0 0.4097 over 0.25 other
+Donnie seed 5 tick 29404 play with his chain.0 2.4486 over 1.50 so
+Donnie seed 5 tick 29432 play with his chain.0 1.5866 over 1.50 other
+Donnie seed 5 tick 29436 play with his chain.0 1.9005 over 1.50 other
+Donnie seed 5 tick 29800 play with his chain.0 0.2792 over 0.25 other
+Donnie seed 5 tick 29804 play with his chain.0 0.2805 over 0.25 other
+Donnie seed 5 tick 29936 idle.0 1.7632 over 1.50 other
+Donnie seed 5 tick 29940 idle.0 1.5719 over 1.50 other
+Donnie seed 5 tick 30180 drum the rail.0 0.2943 over 0.25 other
+Donnie seed 5 tick 30224 idle.0 0.2952 over 0.25 other
+Donnie seed 5 tick 30656 idle.0 1.8040 over 1.50 other
+Donnie seed 5 tick 30660 idle.0 1.6173 over 1.50 other
+Donnie seed 5 tick 30792 drum the rail.0 0.3558 over 0.25 other
+Donnie seed 5 tick 31184 idle.0 0.3168 over 0.25 other
+Donnie seed 5 tick 31188 idle.0 0.7489 over 0.25 other
+Donnie seed 5 tick 31588 idle.0 1.6363 over 1.50 other
+Donnie seed 5 tick 31772 take stacks back.0 0.3212 over 0.25 other
+Donnie seed 5 tick 31784 take stacks back.0 1.5162 over 1.50 other
+Donnie seed 5 tick 31788 take stacks back.0 1.8361 over 1.50 other
+Donnie seed 5 tick 31876 idle.0 0.3517 over 0.25 other
+Donnie seed 5 tick 32460 idle.0 1.8851 over 1.50 other
+Donnie seed 5 tick 32780 idle.0 0.3176 over 0.25 other
+Donnie seed 5 tick 32784 idle.0 0.7815 over 0.25 other
+Donnie seed 5 tick 32788 idle.0 0.9710 over 0.25 other
+Donnie seed 5 tick 33004 lean back.0 2.2064 over 1.50 other
+Donnie seed 5 tick 33044 idle.0 0.6379 over 0.25 so
+Donnie seed 5 tick 33064 idle.0 0.3176 over 0.25 other
+Donnie seed 5 tick 33068 idle.0 0.7815 over 0.25 other
+Donnie seed 5 tick 33076 idle.0 1.8040 over 1.50 other
+Donnie seed 5 tick 33080 idle.0 1.6173 over 1.50 other
+Donnie seed 5 tick 33276 ante.1 0.2935 over 0.25 other
+Donnie seed 5 tick 33288 ante.1 0.2637 over 0.25 other
+Donnie seed 5 tick 33292 ante.1 0.4961 over 0.25 other
+Donnie seed 5 tick 33580 idle.0 1.5233 over 1.50 other
+Donnie seed 5 tick 33704 play with his chain.0 2.1025 over 1.50 other
+Donnie seed 5 tick 33708 play with his chain.0 1.6287 over 1.50 other
+Donnie seed 5 tick 33804 idle.0 1.8040 over 1.50 other
+Donnie seed 5 tick 33808 idle.0 1.6173 over 1.50 other
+Donnie seed 5 tick 34156 look at his cards.2 0.7897 over 0.25 so
+Donnie seed 5 tick 34196 look at his cards.2 1.5971 over 1.50 other
+Donnie seed 5 tick 34328 idle.0 1.5469 over 1.50 other
+Donnie seed 5 tick 34380 idle.0 1.5021 over 1.50 other
+Donnie seed 5 tick 34772 idle.0 1.7632 over 1.50 other
+Donnie seed 5 tick 34776 idle.0 1.5719 over 1.50 other
+Donnie seed 5 tick 35084 idle.0 0.5895 over 0.25 other
+Donnie seed 5 tick 3524 ante.1 0.2935 over 0.25 other
+Donnie seed 5 tick 3536 ante.1 0.2637 over 0.25 other
+Donnie seed 5 tick 3540 ante.1 0.4961 over 0.25 other
+Donnie seed 5 tick 35484 idle.0 0.5895 over 0.25 other
+Donnie seed 5 tick 38548 laugh.0 0.3269 over 0.25 other
+Donnie seed 5 tick 3904 drum the rail.0 0.5431 over 0.25 other
+Donnie seed 5 tick 3908 drum the rail.0 0.8173 over 0.25 other
+Donnie seed 5 tick 3912 drum the rail.0 0.5081 over 0.25 other
+Donnie seed 5 tick 39288 ante.0 0.2764 over 0.25 other
+Donnie seed 5 tick 39300 ante.0 0.4686 over 0.25 other
+Donnie seed 5 tick 39592 idle.0 1.1806 over 0.25 other
+Donnie seed 5 tick 39596 idle.0 0.5694 over 0.25 other
+Donnie seed 5 tick 39608 idle.0 1.6013 over 1.50 so
+Donnie seed 5 tick 39644 idle.0 1.8322 over 1.50 other
+Donnie seed 5 tick 40160 look at his cards.0 2.0761 over 1.50 other
+Donnie seed 5 tick 40588 idle.0 1.8161 over 1.50 other
+Donnie seed 5 tick 41488 play with his chain.0 0.2792 over 0.25 other
+Donnie seed 5 tick 41492 play with his chain.0 0.2805 over 0.25 other
+Donnie seed 5 tick 41828 lean back.1 0.3044 over 0.25 other
+Donnie seed 5 tick 41832 lean back.1 0.3570 over 0.25 other
+Donnie seed 5 tick 41940 idle.0 0.5895 over 0.25 other
+Donnie seed 5 tick 42360 drum the rail.0 1.6327 over 0.25 other
+Donnie seed 5 tick 42364 drum the rail.0 0.3673 over 0.25 other
+Donnie seed 5 tick 42416 idle.0 0.2550 over 0.25 other
+Donnie seed 5 tick 42420 idle.0 0.8545 over 0.25 other
+Donnie seed 5 tick 42424 idle.0 0.5944 over 0.25 other
+Donnie seed 5 tick 42972 sip.2 0.2750 over 0.25 sip
+Donnie seed 5 tick 43048 idle.0 0.9653 over 0.25 other
+Donnie seed 5 tick 43052 idle.0 0.9653 over 0.25 so
+Donnie seed 5 tick 43092 idle.0 0.2967 over 0.25 other
+Donnie seed 5 tick 43096 idle.0 1.2368 over 0.25 other
+Donnie seed 5 tick 43820 fix his hair.2 0.2983 over 0.25 other
+Donnie seed 5 tick 43824 fix his hair.2 0.3127 over 0.25 other
+Donnie seed 5 tick 43828 fix his hair.2 0.5235 over 0.25 other
+Donnie seed 5 tick 43832 fix his hair.2 0.5932 over 0.25 other
+Donnie seed 5 tick 44980 idle.0 1.7531 over 1.50 other
+Donnie seed 5 tick 45028 idle.0 1.8468 over 1.50 other
+Donnie seed 5 tick 45244 idle.0 0.5895 over 0.25 other
+Donnie seed 5 tick 46196 idle.0 1.6363 over 1.50 other
+Donnie seed 5 tick 46996 play with his chain.0 0.2792 over 0.25 other
+Donnie seed 5 tick 47000 play with his chain.0 0.2805 over 0.25 other
+Donnie seed 5 tick 47192 idle.0 1.7632 over 1.50 other
+Donnie seed 5 tick 47968 idle.0 0.2552 over 0.25 other
+Donnie seed 5 tick 47972 idle.0 0.8545 over 0.25 other
+Donnie seed 5 tick 47976 idle.0 1.0944 over 0.25 other
+Donnie seed 5 tick 48244 idle.0 2.1501 over 1.50 other
+Donnie seed 5 tick 4828 idle.0 2.1501 over 1.50 other
+Donnie seed 5 tick 48868 idle.0 0.3212 over 0.25 other
+Donnie seed 5 tick 48900 idle.0 1.5124 over 1.50 other
+Donnie seed 5 tick 49532 idle.0 1.8166 over 1.50 other
+Donnie seed 5 tick 49704 idle.0 0.3176 over 0.25 other
+Donnie seed 5 tick 49708 idle.0 0.7815 over 0.25 other
+Donnie seed 5 tick 49712 idle.0 0.9710 over 0.25 other
+Donnie seed 5 tick 50440 play with his chain.0 0.3072 over 0.25 other
+Donnie seed 5 tick 50472 play with his chain.0 2.1352 over 1.50 other
+Donnie seed 5 tick 50476 play with his chain.0 1.5034 over 1.50 other
+Donnie seed 5 tick 50528 idle.0 0.3176 over 0.25 other
+Donnie seed 5 tick 50540 idle.0 1.8040 over 1.50 other
+Donnie seed 5 tick 50544 idle.0 1.6173 over 1.50 other
+Donnie seed 5 tick 51344 idle.0 1.5671 over 1.50 other
+Donnie seed 5 tick 51760 idle.0 1.8040 over 1.50 other
+Donnie seed 5 tick 51764 idle.0 1.6173 over 1.50 so
+Donnie seed 5 tick 52160 eat a peanut.0 0.3558 over 0.25 other
+Donnie seed 5 tick 52192 eat a peanut.0 2.1501 over 1.50 other
+Donnie seed 5 tick 52196 eat a peanut.0 1.5168 over 1.50 other
+Donnie seed 5 tick 52204 idle.0 0.4080 over 0.25 so
+Donnie seed 5 tick 52256 idle.0 2.0701 over 1.50 other
+Donnie seed 5 tick 52260 idle.0 1.7172 over 1.50 other
+Donnie seed 5 tick 52528 idle.0 1.5808 over 1.50 other
+Donnie seed 5 tick 52856 lean back.0 0.6630 over 0.25 other
+Donnie seed 5 tick 52972 idle.0 0.3212 over 0.25 other
+Donnie seed 5 tick 52984 idle.0 1.5162 over 1.50 other
+Donnie seed 5 tick 52988 idle.0 1.8361 over 1.50 other
+Donnie seed 5 tick 53164 drum the rail.0 0.3558 over 0.25 other
+Donnie seed 5 tick 53196 drum the rail.0 2.1501 over 1.50 other
+Donnie seed 5 tick 53200 drum the rail.0 1.5168 over 1.50 other
+Donnie seed 5 tick 53316 idle.0 1.7632 over 1.50 other
+Donnie seed 5 tick 53320 idle.0 1.5719 over 1.50 other
+Donnie seed 5 tick 53528 idle.0 1.8166 over 1.50 other
+Donnie seed 5 tick 53812 idle.0 0.3619 over 0.25 other
+Donnie seed 5 tick 53844 idle.0 2.1501 over 1.50 other
+Donnie seed 5 tick 53848 idle.0 1.5174 over 1.50 other
+Donnie seed 5 tick 54596 sip.0 0.6186 over 0.25 sip
+Donnie seed 5 tick 54600 sip.0 0.6373 over 0.25 sip
+Donnie seed 5 tick 54604 sip.0 1.0871 over 0.25 sip
+Donnie seed 5 tick 54608 sip.0 0.9471 over 0.25 sip
+Donnie seed 5 tick 54612 sip.0 0.6460 over 0.25 sip
+Donnie seed 5 tick 55684 idle.0 0.2552 over 0.25 other
+Donnie seed 5 tick 55688 idle.0 0.8545 over 0.25 other
+Donnie seed 5 tick 55692 idle.0 0.8444 over 0.25 other
+Donnie seed 5 tick 56712 idle.0 2.0362 over 1.50 other
+Donnie seed 5 tick 5716 idle.0 1.6363 over 1.50 so
+Donnie seed 5 tick 57404 idle.0 1.6363 over 1.50 other
+Donnie seed 5 tick 57672 play with his chain.0 0.3439 over 0.25 other
+Donnie seed 5 tick 58040 idle.0 0.4248 over 0.25 other
+Donnie seed 5 tick 58056 idle.0 3.9330 over 0.25 so
+Donnie seed 5 tick 58088 idle.0 1.9104 over 1.50 other
+Donnie seed 5 tick 58360 laugh.0 1.3000 over 0.25 other
+Donnie seed 5 tick 58384 laugh.0 1.8382 over 1.50 other
+Donnie seed 5 tick 58388 laugh.0 2.4096 over 1.50 other
+Donnie seed 5 tick 58460 laugh.1 0.2878 over 0.25 other
+Donnie seed 5 tick 58464 laugh.1 0.4607 over 0.25 other
+Donnie seed 5 tick 58480 laugh.1 0.7643 over 0.25 other
+Donnie seed 5 tick 58484 laugh.1 0.9337 over 0.25 other
+Donnie seed 5 tick 58556 laugh.0 0.4560 over 0.25 other
+Donnie seed 5 tick 58560 laugh.0 0.3509 over 0.25 other
+Donnie seed 5 tick 58576 laugh.0 0.7682 over 0.25 other
+Donnie seed 5 tick 58660 laugh.1 0.2878 over 0.25 other
+Donnie seed 5 tick 58664 laugh.1 0.4607 over 0.25 other
+Donnie seed 5 tick 58680 laugh.1 0.7643 over 0.25 other
+Donnie seed 5 tick 58684 laugh.1 0.9337 over 0.25 other
+Donnie seed 5 tick 58756 laugh.0 0.4560 over 0.25 other
+Donnie seed 5 tick 58760 laugh.0 0.3509 over 0.25 other
+Donnie seed 5 tick 58776 laugh.0 0.7682 over 0.25 other
+Donnie seed 5 tick 58836 idle.0 1.7632 over 1.50 other
+Donnie seed 5 tick 58840 idle.0 1.5719 over 1.50 other
+Donnie seed 5 tick 59148 idle.0 1.2500 over 0.25 other
+Donnie seed 5 tick 5916 idle.0 0.3176 over 0.25 other
+Donnie seed 5 tick 59160 idle.0 3.1417 over 0.25 so
+Donnie seed 5 tick 59192 idle.0 1.8312 over 1.50 other
+Donnie seed 5 tick 5920 idle.0 0.7815 over 0.25 other
+Donnie seed 5 tick 5924 idle.0 0.9710 over 0.25 other
+Donnie seed 5 tick 59324 ante.1 0.2935 over 0.25 other
+Donnie seed 5 tick 59336 ante.1 0.2637 over 0.25 other
+Donnie seed 5 tick 59340 ante.1 0.4961 over 0.25 other
+Donnie seed 5 tick 60620 idle.0 1.7632 over 1.50 other
+Donnie seed 5 tick 60624 idle.0 1.5719 over 1.50 other
+Donnie seed 5 tick 60844 idle.0 0.5895 over 0.25 other
+Donnie seed 5 tick 62324 idle.0 1.7531 over 1.50 other
+Donnie seed 5 tick 63140 play with his chain.0 1.8738 over 0.25 other
+Donnie seed 5 tick 63204 lean back.1 0.2693 over 0.25 other
+Donnie seed 5 tick 63208 lean back.1 0.2908 over 0.25 other
+Donnie seed 5 tick 63212 lean back.1 0.2644 over 0.25 other
+Donnie seed 5 tick 63312 idle.0 0.3176 over 0.25 other
+Donnie seed 5 tick 63316 idle.0 0.7815 over 0.25 other
+Donnie seed 5 tick 63320 idle.0 0.9710 over 0.25 other
+Donnie seed 5 tick 63396 drum the rail.0 1.9302 over 1.50 other
+Donnie seed 5 tick 63400 drum the rail.0 1.5229 over 1.50 other
+Donnie seed 5 tick 63440 idle.0 0.3176 over 0.25 other
+Donnie seed 5 tick 63444 idle.0 0.7815 over 0.25 other
+Donnie seed 5 tick 63448 idle.0 0.9710 over 0.25 other
+Donnie seed 5 tick 63484 idle.0 0.2943 over 0.25 other
+Donnie seed 5 tick 63672 ante.0 0.4198 over 0.25 other
+Donnie seed 5 tick 63680 ante.0 0.6345 over 0.25 other
+Donnie seed 5 tick 63684 ante.0 0.5801 over 0.25 other
+Donnie seed 5 tick 63928 idle.0 1.7329 over 1.50 other
+Donnie seed 5 tick 64616 idle.0 1.5339 over 1.50 other
+Donnie seed 5 tick 64972 idle.0 1.8166 over 1.50 other
+Donnie seed 5 tick 65108 play with his chain.0 0.2792 over 0.25 other
+Donnie seed 5 tick 65112 play with his chain.0 0.2805 over 0.25 other
+Donnie seed 5 tick 65236 idle.0 1.8040 over 1.50 other
+Donnie seed 5 tick 65240 idle.0 1.6173 over 1.50 other
+Donnie seed 5 tick 66776 eat a peanut.0 1.6530 over 1.50 other
+Donnie seed 5 tick 66876 idle.0 1.7632 over 1.50 other
+Donnie seed 5 tick 66880 idle.0 1.5719 over 1.50 other
+Donnie seed 5 tick 67648 idle.0 1.8063 over 1.50 other
+Donnie seed 5 tick 67972 drum the rail.0 0.2552 over 0.25 other
+Donnie seed 5 tick 67976 drum the rail.0 0.8545 over 0.25 other
+Donnie seed 5 tick 67980 drum the rail.0 0.8444 over 0.25 other
+Donnie seed 5 tick 68376 fix his hair.1 0.5000 over 0.25 other
+Donnie seed 5 tick 68464 idle.0 0.2544 over 0.25 other
+Donnie seed 5 tick 68468 idle.0 0.8545 over 0.25 other
+Donnie seed 5 tick 68472 idle.0 0.3330 over 0.25 other
+Donnie seed 5 tick 68724 play with his chain.0 0.5895 over 0.25 so
+Donnie seed 5 tick 69140 play with his chain.0 0.7500 over 0.25 other
+Donnie seed 5 tick 69236 idle.0 0.3159 over 0.25 other
+Donnie seed 5 tick 69248 idle.0 1.8064 over 1.50 other
+Donnie seed 5 tick 69252 idle.0 1.6338 over 1.50 other
+Donnie seed 5 tick 69408 drum the rail.0 1.0000 over 0.25 other
+Donnie seed 5 tick 69484 idle.0 0.3176 over 0.25 other
+Donnie seed 5 tick 69488 idle.0 0.7815 over 0.25 other
+Donnie seed 5 tick 69492 idle.0 0.9710 over 0.25 other
+Donnie seed 5 tick 69644 drum the rail.0 0.3564 over 0.25 other
+Donnie seed 5 tick 69676 drum the rail.0 2.1522 over 1.50 other
+Donnie seed 5 tick 69680 drum the rail.0 1.5168 over 1.50 so
+Donnie seed 5 tick 69704 idle.0 0.5438 over 0.25 other
+Donnie seed 5 tick 69708 idle.0 0.8109 over 0.25 other
+Donnie seed 5 tick 69712 idle.0 0.2575 over 0.25 other
+Donnie seed 5 tick 69796 idle.0 1.7236 over 1.50 other
+Donnie seed 5 tick 69800 idle.0 1.6347 over 1.50 other
+Donnie seed 5 tick 70592 lean back.2 0.3327 over 0.25 other
+Donnie seed 5 tick 71048 idle.0 0.3558 over 0.25 other
+Donnie seed 5 tick 71080 idle.0 2.1501 over 1.50 other
+Donnie seed 5 tick 71084 idle.0 1.5168 over 1.50 other
+Donnie seed 5 tick 71968 drum the rail.0 0.5845 over 0.25 so
+Donnie seed 5 tick 72000 drum the rail.0 1.8040 over 1.50 other
+Donnie seed 5 tick 72004 drum the rail.0 1.6173 over 1.50 other
+Donnie seed 5 tick 7256 idle.0 1.6363 over 1.50 other
+Donnie seed 5 tick 73212 lean back.1 0.5239 over 0.25 other
+Donnie seed 5 tick 73220 lean back.1 0.9205 over 0.25 other
+Donnie seed 5 tick 73224 lean back.1 0.4863 over 0.25 other
+Donnie seed 5 tick 73692 ante.2 0.2529 over 0.25 other
+Donnie seed 5 tick 73696 ante.2 0.2814 over 0.25 other
+Donnie seed 5 tick 73700 ante.2 0.3029 over 0.25 other
+Donnie seed 5 tick 73704 ante.2 0.4840 over 0.25 other
+Donnie seed 5 tick 73968 idle.0 1.8166 over 1.50 other
+Donnie seed 5 tick 74496 look at his cards.1 0.2583 over 0.25 other
+Donnie seed 5 tick 74512 look at his cards.1 0.2528 over 0.25 other
+Donnie seed 5 tick 76748 sip.0 0.5302 over 0.25 sip
+Donnie seed 5 tick 76760 lean back.2 0.2570 over 0.25 other
+Donnie seed 5 tick 77224 play with his chain.0 1.6844 over 1.50 other
+Donnie seed 5 tick 77348 idle.0 1.9517 over 1.50 other
+Donnie seed 5 tick 77352 idle.0 1.8175 over 1.50 other
+Donnie seed 5 tick 77416 ante.0 0.2764 over 0.25 other
+Donnie seed 5 tick 77428 ante.0 0.4686 over 0.25 other
+Donnie seed 5 tick 77540 drum the rail.0 1.6363 over 1.50 other
+Donnie seed 5 tick 78236 look at his cards.2 1.7240 over 1.50 other
+Donnie seed 5 tick 78240 look at his cards.2 1.6923 over 1.50 other
+Donnie seed 5 tick 78640 idle.0 0.3558 over 0.25 other
+Donnie seed 5 tick 78672 idle.0 2.1501 over 1.50 other
+Donnie seed 5 tick 78676 idle.0 1.5168 over 1.50 other
+Donnie seed 5 tick 80636 idle.0 1.6363 over 1.50 other
+Donnie seed 5 tick 80760 sip.2 0.4313 over 0.25 sip
+Donnie seed 5 tick 80764 sip.2 1.6636 over 0.25 sip
+Donnie seed 5 tick 80768 sip.2 1.8036 over 0.25 sip
+Donnie seed 5 tick 80772 sip.2 1.5153 over 0.25 sip
+Donnie seed 5 tick 80960 idle.0 1.8166 over 1.50 other
+Donnie seed 5 tick 81000 idle.0 1.7809 over 1.50 other
+Donnie seed 5 tick 81420 idle.0 1.6363 over 1.50 other
+Donnie seed 5 tick 81552 drum the rail.0 1.7632 over 1.50 other
+Donnie seed 5 tick 81556 drum the rail.0 1.5719 over 1.50 other
+Donnie seed 5 tick 8168 play with his chain.0 0.5905 over 0.25 other
+Donnie seed 5 tick 8172 play with his chain.0 0.9844 over 0.25 other
+Donnie seed 5 tick 82040 idle.0 1.5067 over 1.50 other
+Donnie seed 5 tick 82804 ante.1 0.2926 over 0.25 other
+Donnie seed 5 tick 82816 ante.1 0.2609 over 0.25 other
+Donnie seed 5 tick 82820 ante.1 0.4885 over 0.25 other
+Donnie seed 5 tick 84676 idle.0 1.6363 over 1.50 other
+Donnie seed 5 tick 84836 idle.0 1.7632 over 1.50 other
+Donnie seed 5 tick 84840 idle.0 1.5719 over 1.50 other
+Donnie seed 5 tick 85708 idle.0 2.1506 over 1.50 other
+Donnie seed 5 tick 85712 idle.0 1.5163 over 1.50 other
+Donnie seed 5 tick 86592 idle.0 2.1501 over 1.50 other
+Donnie seed 5 tick 86596 idle.0 1.5168 over 1.50 other
+Donnie seed 5 tick 8724 show his cards.2 0.7171 over 0.25 other
+Donnie seed 5 tick 8732 show his cards.2 0.8308 over 0.25 other
+Donnie seed 5 tick 8736 show his cards.2 0.4170 over 0.25 other
+Donnie seed 5 tick 87684 lean back.1 0.2673 over 0.25 other
+Donnie seed 5 tick 87688 lean back.1 0.7275 over 0.25 other
+Donnie seed 5 tick 87716 lean back.1 1.8149 over 1.50 other
+Donnie seed 5 tick 87720 lean back.1 1.5735 over 1.50 other
+Donnie seed 5 tick 88040 idle.0 1.8040 over 1.50 other
+Donnie seed 5 tick 88044 idle.0 1.6173 over 1.50 other
+Donnie seed 5 tick 88072 eat a peanut.0 0.2943 over 0.25 other
+Donnie seed 5 tick 88212 idle.0 2.1501 over 1.50 other
+Donnie seed 5 tick 88216 idle.0 1.5168 over 1.50 other
+Donnie seed 5 tick 88244 ante.0 0.4170 over 0.25 other
+Donnie seed 5 tick 88248 ante.0 0.4049 over 0.25 other
+Donnie seed 5 tick 88276 ante.0 1.5241 over 1.50 other
+Donnie seed 5 tick 8888 idle.0 1.5067 over 1.50 other
+Donnie seed 5 tick 89180 idle.0 1.7811 over 1.50 other
+Donnie seed 5 tick 89244 idle.0 1.8721 over 1.50 other
+Donnie seed 5 tick 89368 idle.0 1.6528 over 1.50 other
+Donnie seed 5 tick 89464 idle.0 0.3176 over 0.25 other
+Donnie seed 5 tick 89468 idle.0 0.7815 over 0.25 other
+Donnie seed 5 tick 89472 idle.0 0.9710 over 0.25 other
+Donnie seed 5 tick 9112 laugh.1 0.2739 over 0.25 other
+Donnie seed 5 tick 9124 laugh.1 0.3269 over 0.25 other
+Donnie seed 5 tick 9128 laugh.1 0.3025 over 0.25 other
+Donnie seed 5 tick 92204 ante.2 0.2584 over 0.25 other
+Donnie seed 5 tick 92208 ante.2 0.2583 over 0.25 other
+Donnie seed 5 tick 92212 ante.2 0.3792 over 0.25 other
+Donnie seed 5 tick 92328 idle.0 1.6363 over 1.50 other
+Donnie seed 5 tick 92392 play with his chain.0 0.3173 over 0.25 other
+Donnie seed 5 tick 92400 play with his chain.0 0.6554 over 0.25 other
+Donnie seed 5 tick 92404 play with his chain.0 1.1897 over 0.25 other
+Donnie seed 5 tick 92408 play with his chain.0 0.3439 over 0.25 other
+Donnie seed 5 tick 92560 idle.0 1.8594 over 1.50 other
+Donnie seed 5 tick 93244 idle.0 1.7780 over 1.50 other
+Donnie seed 5 tick 93296 idle.0 1.5079 over 1.50 other
+Donnie seed 5 tick 93456 idle.0 1.6363 over 1.50 other
+Donnie seed 5 tick 94080 idle.0 0.5895 over 0.25 other
+Donnie seed 5 tick 94552 fix his hair.2 0.7500 over 0.25 other
+Donnie seed 5 tick 94640 idle.0 0.2550 over 0.25 other
+Donnie seed 5 tick 94644 idle.0 0.8545 over 0.25 other
+Donnie seed 5 tick 94648 idle.0 0.5944 over 0.25 other
+Donnie seed 5 tick 94800 fix his hair.0 0.3348 over 0.25 other
+Donnie seed 5 tick 94808 fix his hair.0 0.8212 over 0.25 other
+Donnie seed 5 tick 94812 fix his hair.0 0.5456 over 0.25 other
+Donnie seed 5 tick 95324 drum the rail.0 1.6401 over 0.25 other
+Donnie seed 5 tick 95656 play with his chain.0 1.7426 over 0.25 other
+Donnie seed 5 tick 95660 play with his chain.0 0.2574 over 0.25 other
+Donnie seed 5 tick 95740 idle.0 2.6575 over 1.50 so
+Donnie seed 5 tick 96568 lean back.0 1.7126 over 1.50 other
+Donnie seed 5 tick 96648 idle.0 0.3217 over 0.25 other
+Donnie seed 5 tick 96652 idle.0 0.7970 over 0.25 other
+Donnie seed 5 tick 96656 idle.0 0.9672 over 0.25 other
+Donnie seed 5 tick 96848 play with his chain.0 4.1403 over 0.25 so
+Donnie seed 5 tick 97032 idle.0 1.8040 over 1.50 other
+Donnie seed 5 tick 97176 idle.0 0.3558 over 0.25 other
+Donnie seed 5 tick 97208 idle.0 2.1501 over 1.50 other
+Donnie seed 5 tick 97212 idle.0 1.5168 over 1.50 other
+Vince seed 5 tick 10500 ante.1 0.3972 over 0.25 other
+Vince seed 5 tick 14092 idle.0 1.5465 over 1.50 other
+Vince seed 5 tick 14636 idle.0 1.6416 over 1.50 other
+Vince seed 5 tick 15900 sip.1 0.2783 over 0.25 sip
+Vince seed 5 tick 15904 sip.1 1.3005 over 0.25 sip
+Vince seed 5 tick 16712 ante.2 0.3259 over 0.25 other
+Vince seed 5 tick 22840 ante.1 0.3942 over 0.25 other
+Vince seed 5 tick 22848 ante.1 0.8822 over 0.25 other
+Vince seed 5 tick 22852 ante.1 1.0969 over 0.25 other
+Vince seed 5 tick 23748 look at his cards.2 2.1368 over 1.50 other
+Vince seed 5 tick 26152 lean back.2 0.3330 over 0.25 other
+Vince seed 5 tick 26156 lean back.2 0.3752 over 0.25 other
+Vince seed 5 tick 26164 lean back.2 1.0790 over 0.25 other
+Vince seed 5 tick 27136 ante.2 0.3259 over 0.25 other
+Vince seed 5 tick 27976 look at his cards.1 0.2826 over 0.25 so
+Vince seed 5 tick 28220 idle.0 1.5397 over 1.50 other
+Vince seed 5 tick 32068 idle.0 0.3941 over 0.25 other
+Vince seed 5 tick 32752 idle.0 0.2565 over 0.25 other
+Vince seed 5 tick 32756 idle.0 0.6186 over 0.25 other
+Vince seed 5 tick 32760 idle.0 0.8990 over 0.25 other
+Vince seed 5 tick 32764 idle.0 1.6416 over 1.50 other
+Vince seed 5 tick 34348 idle.0 1.5135 over 1.50 other
+Vince seed 5 tick 34424 idle.0 1.6714 over 1.50 other
+Vince seed 5 tick 34744 lean in.0 0.4136 over 0.25 other
+Vince seed 5 tick 34860 idle.0 1.5170 over 1.50 other
+Vince seed 5 tick 34864 idle.0 1.7301 over 1.50 other
+Vince seed 5 tick 35004 raise.0 0.4627 over 0.25 other
+Vince seed 5 tick 35008 raise.0 0.5119 over 0.25 other
+Vince seed 5 tick 35024 raise.0 1.6498 over 1.50 other
+Vince seed 5 tick 35028 raise.0 1.8773 over 1.50 other
+Vince seed 5 tick 3540 ante.2 0.6401 over 0.25 so
+Vince seed 5 tick 3560 ante.2 0.3427 over 0.25 other
+Vince seed 5 tick 3564 ante.2 0.2525 over 0.25 other
+Vince seed 5 tick 36592 idle.0 0.3116 over 0.25 other
+Vince seed 5 tick 36604 idle.0 0.5599 over 0.25 other
+Vince seed 5 tick 36608 idle.0 1.3489 over 0.25 other
+Vince seed 5 tick 38056 idle.0 0.6574 over 0.25 other
+Vince seed 5 tick 38164 idle.0 1.5397 over 1.50 other
+Vince seed 5 tick 39320 ante.1 0.2640 over 0.25 other
+Vince seed 5 tick 39324 ante.1 0.3693 over 0.25 other
+Vince seed 5 tick 39328 ante.1 0.4840 over 0.25 other
+Vince seed 5 tick 41368 idle.0 1.5397 over 1.50 other
+Vince seed 5 tick 42288 idle.0 1.5551 over 1.50 other
+Vince seed 5 tick 42760 idle.0 1.7889 over 1.50 other
+Vince seed 5 tick 43864 show his cards.2 0.3102 over 0.25 other
+Vince seed 5 tick 43888 show his cards.2 1.7305 over 1.50 other
+Vince seed 5 tick 43892 show his cards.2 1.9092 over 1.50 other
+Vince seed 5 tick 44236 idle.0 1.2051 over 0.25 other
+Vince seed 5 tick 44268 idle.0 1.5827 over 1.50 other
+Vince seed 5 tick 44324 idle.0 1.6416 over 1.50 other
+Vince seed 5 tick 44432 idle.0 0.2704 over 0.25 other
+Vince seed 5 tick 4452 look at his cards.1 2.1368 over 1.50 other
+Vince seed 5 tick 44648 ante.2 0.3259 over 0.25 other
+Vince seed 5 tick 46652 idle.0 1.7889 over 1.50 other
+Vince seed 5 tick 48900 show his cards.0 0.3102 over 0.25 other
+Vince seed 5 tick 48924 show his cards.0 1.7095 over 1.50 other
+Vince seed 5 tick 48928 show his cards.0 1.9039 over 1.50 other
+Vince seed 5 tick 49472 idle.0 1.5000 over 0.25 other
+Vince seed 5 tick 51316 shoot his cuffs.0 0.3791 over 0.25 other
+Vince seed 5 tick 51320 shoot his cuffs.0 0.3709 over 0.25 other
+Vince seed 5 tick 51412 idle.0 1.7889 over 1.50 other
+Vince seed 5 tick 52 idle.0 1.5099 over 1.50 other
+Vince seed 5 tick 52064 shoot his cuffs.0 0.3335 over 0.25 other
+Vince seed 5 tick 52068 shoot his cuffs.0 0.2550 over 0.25 other
+Vince seed 5 tick 52196 idle.0 1.5827 over 1.50 other
+Vince seed 5 tick 52856 lean back.2 1.6207 over 0.25 other
+Vince seed 5 tick 52888 lean back.2 1.5832 over 1.50 other
+Vince seed 5 tick 53048 idle.0 1.6416 over 1.50 other
+Vince seed 5 tick 53360 shoot his cuffs.0 0.6711 over 0.25 other
+Vince seed 5 tick 53364 shoot his cuffs.0 0.7752 over 0.25 other
+Vince seed 5 tick 55540 idle.0 1.5578 over 1.50 other
+Vince seed 5 tick 56020 idle.0 1.7189 over 1.50 other
+Vince seed 5 tick 56444 idle.0 0.2888 over 0.25 other
+Vince seed 5 tick 57524 idle.0 1.6416 over 1.50 other
+Vince seed 5 tick 58624 sip.0 0.4308 over 0.25 sip
+Vince seed 5 tick 58636 sip.0 0.2760 over 0.25 sip
+Vince seed 5 tick 59368 ante.2 0.3259 over 0.25 other
+Vince seed 5 tick 60132 look at his cards.0 0.5900 over 0.25 so
+Vince seed 5 tick 60948 idle.0 1.7889 over 1.50 other
+Vince seed 5 tick 61088 idle.0 1.5397 over 1.50 other
+Vince seed 5 tick 61144 idle.0 1.5170 over 1.50 other
+Vince seed 5 tick 61148 idle.0 1.7301 over 1.50 other
+Vince seed 5 tick 62776 idle.0 1.7186 over 1.50 other
+Vince seed 5 tick 6296 sip.2 0.4976 over 0.25 sip
+Vince seed 5 tick 6320 sip.2 0.7427 over 0.25 sip
+Vince seed 5 tick 63308 idle.0 1.7263 over 1.50 other
+Vince seed 5 tick 6340 sip.2 1.8552 over 1.50 sip
+Vince seed 5 tick 63696 ante.0 0.6821 over 0.25 so
+Vince seed 5 tick 63720 ante.0 0.5195 over 0.25 other
+Vince seed 5 tick 63724 ante.0 0.3315 over 0.25 other
+Vince seed 5 tick 64616 idle.0 1.6132 over 1.50 other
+Vince seed 5 tick 6516 idle.0 0.2565 over 0.25 other
+Vince seed 5 tick 6520 idle.0 0.6186 over 0.25 other
+Vince seed 5 tick 6524 idle.0 0.8990 over 0.25 other
+Vince seed 5 tick 6528 idle.0 1.6416 over 1.50 other
+Vince seed 5 tick 65380 idle.0 1.7186 over 1.50 other
+Vince seed 5 tick 68272 idle.0 0.3197 over 0.25 other
+Vince seed 5 tick 68364 idle.0 1.5827 over 1.50 other
+Vince seed 5 tick 68472 show his cards.2 0.3102 over 0.25 other
+Vince seed 5 tick 68496 show his cards.2 1.7087 over 1.50 other
+Vince seed 5 tick 68500 show his cards.2 1.9125 over 1.50 other
+Vince seed 5 tick 69100 idle.0 0.3376 over 0.25 other
+Vince seed 5 tick 69104 idle.0 0.6624 over 0.25 other
+Vince seed 5 tick 69332 ante.2 0.3259 over 0.25 other
+Vince seed 5 tick 70864 lean in.0 0.4136 over 0.25 other
+Vince seed 5 tick 70972 push a bet.0 0.2953 over 0.25 other
+Vince seed 5 tick 70976 push a bet.0 0.3985 over 0.25 other
+Vince seed 5 tick 70988 push a bet.0 1.6015 over 1.50 other
+Vince seed 5 tick 73720 ante.0 0.2640 over 0.25 other
+Vince seed 5 tick 73724 ante.0 0.3693 over 0.25 other
+Vince seed 5 tick 73728 ante.0 0.2880 over 0.25 other
+Vince seed 5 tick 73732 ante.0 0.7242 over 0.25 other
+Vince seed 5 tick 7556 idle.0 1.6416 over 1.50 other
+Vince seed 5 tick 76520 sip.2 0.4308 over 0.25 sip
+Vince seed 5 tick 76532 sip.2 0.2760 over 0.25 sip
+Vince seed 5 tick 77444 ante.1 0.2814 over 0.25 other
+Vince seed 5 tick 77448 ante.1 0.3517 over 0.25 other
+Vince seed 5 tick 77452 ante.1 0.3008 over 0.25 other
+Vince seed 5 tick 77456 ante.1 0.5371 over 0.25 other
+Vince seed 5 tick 77584 idle.0 0.3197 over 0.25 other
+Vince seed 5 tick 77692 idle.0 1.5827 over 1.50 so
+Vince seed 5 tick 79624 smooth his jacket.0 1.0000 over 0.25 other
+Vince seed 5 tick 80844 idle.0 0.2717 over 0.25 other
+Vince seed 5 tick 80860 idle.0 0.7244 over 0.25 other
+Vince seed 5 tick 80864 idle.0 1.1799 over 0.25 other
+Vince seed 5 tick 80868 idle.0 0.5203 over 0.25 other
+Vince seed 5 tick 82172 show his cards.2 0.4265 over 0.25 other
+Vince seed 5 tick 82176 show his cards.2 0.3420 over 0.25 other
+Vince seed 5 tick 82204 show his cards.2 1.7855 over 1.50 other
+Vince seed 5 tick 82208 show his cards.2 1.8193 over 1.50 other
+Vince seed 5 tick 82272 laugh.1 0.3335 over 0.25 other
+Vince seed 5 tick 82276 laugh.1 0.2550 over 0.25 other
+Vince seed 5 tick 82848 ante.2 0.3890 over 0.25 other
+Vince seed 5 tick 82856 ante.2 1.5428 over 1.50 other
+Vince seed 5 tick 83708 look at his cards.0 0.6728 over 0.25 so
+Vince seed 5 tick 85128 idle.0 1.7186 over 1.50 other
+Vince seed 5 tick 85172 idle.0 1.6388 over 1.50 other
+Vince seed 5 tick 85988 idle.0 0.3299 over 0.25 other
+Vince seed 5 tick 85992 idle.0 0.3802 over 0.25 other
+Vince seed 5 tick 85996 idle.0 0.2513 over 0.25 other
+Vince seed 5 tick 89188 idle.0 1.5164 over 1.50 other
+Vince seed 5 tick 90240 lean back.1 0.5280 over 0.25 other
+Vince seed 5 tick 90244 lean back.1 0.9996 over 0.25 other
+Vince seed 5 tick 91352 shoot his cuffs.0 0.3197 over 0.25 other
+Vince seed 5 tick 91772 idle.0 0.2565 over 0.25 other
+Vince seed 5 tick 91776 idle.0 0.6186 over 0.25 other
+Vince seed 5 tick 91780 idle.0 0.8990 over 0.25 other
+Vince seed 5 tick 91784 idle.0 1.6416 over 1.50 other
+Vince seed 5 tick 92240 ante.1 0.3890 over 0.25 other
+Vince seed 5 tick 93248 idle.0 1.5124 over 1.50 other
+Vince seed 5 tick 93756 smooth his jacket.0 0.5924 over 0.25 so
+Vince seed 5 tick 93792 idle.0 0.4374 over 0.25 other
+Vince seed 5 tick 93800 idle.0 0.5810 over 0.25 other
+Vince seed 5 tick 93804 idle.0 0.6779 over 0.25 other
+Vince seed 5 tick 94140 idle.0 1.5170 over 1.50 other
+Vince seed 5 tick 94144 idle.0 1.7301 over 1.50 other
+Vince seed 5 tick 96120 idle.0 0.2889 over 0.25 other
+Vince seed 5 tick 96128 idle.0 0.6708 over 0.25 other
+Vince seed 5 tick 96132 idle.0 1.1730 over 0.25 other
+Vince seed 5 tick 96240 idle.0 1.5397 over 1.50 other
+Vince seed 5 tick 96308 show his cards.2 0.5811 over 0.25 other
+Vince seed 5 tick 96312 show his cards.2 0.5123 over 0.25 other
+Vince seed 5 tick 96540 lean back.2 1.6802 over 0.25 other
+Vince seed 5 tick 96572 lean back.2 1.5832 over 1.50 other
+Vince seed 5 tick 96628 idle.0 0.3131 over 0.25 other
+Vince seed 5 tick 96632 idle.0 0.4596 over 0.25 other
+Vince seed 5 tick 96636 idle.0 0.8990 over 0.25 other
+Vince seed 5 tick 96640 idle.0 1.6416 over 1.50 other
+Vince seed 5 tick 96848 idle.0 1.0788 over 0.25 so
+Vince seed 5 tick 96976 idle.0 1.6404 over 1.50 other
