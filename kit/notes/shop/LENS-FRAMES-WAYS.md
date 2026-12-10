@@ -475,3 +475,54 @@ reads alone (a fourth read alone, made earlier, was 23,146), by 1.4 to 10.1 s. T
 its file and is the longest of the three in all 8 runs, though the refusal plays the same night. Alone it
 stands 6.9 to 8.8 s under the limit. What in the machine makes it longer beside other files is not read:
 UNKNOWN. It is laid neither to the join nor to the load by me. No time limit is touched.
+
+## 12. A row for a frame over the bar by the lead's count, and what stays unwritten (written 6:52 AM MT)
+
+**The row, by name.** tests/shop.overframe.browser.test.ts, on the pushed branch
+scratch/shop_wire_builder-overframe, commit 765cfe4d (one commit on 8bd6cf76; the file is listed among the
+browser files in vite.config.ts by rule 7). It is offered to no one. Its second row: "the snap's first frame
+(tick 1458), the camera held: the page's own count of the frame and the lens's part on it are together no more
+than budgets.rough". SEEN FAILING, MEASURED, `npx vitest run --project browser
+tests/shop.overframe.browser.test.ts` on 765cfe4d's tree: exit 1 in 25 s, 1 failed | 1 passed (2); 101 draws
+against 100 (the page's own count 100, the lens's part 1) and 196,455 triangles against 200,000; the red row
+14,885 ms and the row before it 7,830 ms, both under the default limit, which is not touched. No mend is made.
+
+**Its night.** `night.later`, seed 1987; the camera bought on tick 30; flare, firecrackers, extinguisher,
+bottle_rocket, darts, whiskey_bottle, lighter, glass bought 180 ticks apart from tick 40; the flare struck on
+tick 620; the camera in a scripted right hand from tick 420 (the first held aim of section 5); one snap on tick
+1456; stills of ticks 1456 and 1458. The pose is made up; no player's pose is read.
+
+**What it pins.** The quad's kind of over: the frame before reads 94 (on 46008707) or 95 (on 8bd6cf76), the
+snap's own frame's count rises to 100 with the quad, the room by the shop's sum is 1, one draw is laid, and the
+flat page reads 101. On the headset's path, by files, that frame would read 100: STATED, no headset number
+read. With the camera lying on the table the same snap reads 100 on four of its 7 frames and none over
+(MEASURED on scratch 46008707, /tmp/fg/lv/heavy29d.log).
+
+**What stays NOT WRITTEN, by name.** A row for the kind of tick 2224 of section 9: a part told over its room,
+102 draws with no quad counted. No night found reaches such a frame inside 30,000 ms: the 8-snap night needs
+the stills of every earlier snap (with them skipped the earlier prints stay plain and the frame reads 5 draws
+fewer, heavy28a.log), and in a fresh page the first still alone costs 12.2 to 12.9 s (a later still with a
+part 0.8 to 2.3 s, with none 0.6 to 0.7 s; makeTake 1.4 to 3.7 s; all MEASURED on scratch).
+
+**That held night's snap read to its end** (MEASURED, scratch 46008707, rough, /tmp/fg/lv/heavy29f.log, 64
+stills from tick 1458). The snap's parts fell on 33 frames, ticks 1458 to 1522:
+
+| ticks | page's own count | room | lens's part | together, quad in |
+|---|---|---|---|---|
+| 1458 | 100 | 1 | 1 | 101 |
+| 1460 | 99 | 0 | 1, told over | 100 |
+| 1462 to 1514 (27 frames) | 99 | 1 | 1 | 100 |
+| 1516 | 97 | 1 | 1 | 98 |
+| 1518 | 97 | 3 | 3 | 100 |
+| 1520 | 97 | 3 | 2 | 99 |
+| 1522 | 96 | 3 | 5, told over | 101 |
+
+From tick 1524 no part, the page's count 88 or 89. So on this made-up pose bar 4 (no more than 5 frames a snap)
+is NOT MET by 33 frames, and two frames read 101 on the flat page: the first (the quad's kind) and the last (a
+part of 5 draws told over a room of 3; without the quad that frame is 100). No frame of this night reads over
+100 with the quad left out.
+
+**Where the count rises on that night** (MEASURED, scratch, the page's own `measure.draws`, no snap, the flare
+struck on 620, heavy30a.log and heavy31b.log): the page's count runs 82 to 92 from tick 640 to 1820; from tick
+1444 to 1522 the shop's scene reads 10 draws against 4 at tick 1420, and Sal 10 against 8 from 1462. Which of
+the shop's shapes those 6 draws are is not read: UNKNOWN.
