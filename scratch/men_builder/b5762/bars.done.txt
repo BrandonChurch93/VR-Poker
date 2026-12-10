@@ -1,0 +1,21 @@
+men.cutclock END 3:20:07 AM:       Tests  1 failed | 8 passed (9)
+men.sipcuts END 3:24:08 AM:       Tests  1 failed | 41 passed (42)
+men.emptyhold END 3:28:03 AM:       Tests  71 passed | 2 expected fail (73)
+men.moneyfar END 3:29:16 AM:       Tests  2 failed | 29 passed | 2 expected fail (33)
+men.pacestep END 3:29:30 AM:       Tests  4 failed | 10 passed | 7 expected fail (21)
+men.wriststeps END 3:29:33 AM:       Tests  6 passed (6)
+men.sipway END 3:29:36 AM:       Tests  4 passed (4)
+men.sipfan END 3:29:39 AM:       Tests  4 passed (4)
+men.siprelease END 3:32:57 AM:       Tests  1 failed | 9 passed (10)
+men.headturn END 3:36:32 AM:       Tests  1 failed | 1 passed (2)
+men.lookbound END 3:36:39 AM:       Tests  1 failed | 7 passed (8)
+men.sip END 3:37:10 AM:       Tests  2 failed | 3 passed (5)
+men.farwrists END 3:37:12 AM:       Tests  4 passed (4)
+nights seed 1 against 47016648: 101287 ticks there, 101287 on the list's build; 97491 lines differ, the first at line 3797
+nights seed 1 against b5749bld: 101287 ticks there, 101287 on the list's build; 0 lines differ, the first at line 0
+nights seed 2 against 47016648: 71493 ticks there, 71493 on the list's build; 55309 lines differ, the first at line 16185
+nights seed 2 against b5749bld: 71493 ticks there, 71493 on the list's build; 0 lines differ, the first at line 0
+nights seed 3 against 47016648: 101815 ticks there, 101815 on the list's build; 50199 lines differ, the first at line 34665
+nights seed 3 against b5749bld: 101815 ticks there, 101815 on the list's build; 0 lines differ, the first at line 0
+nights seed 1987 against 47016648: 122310 ticks there, 122310 on the list's build; 114270 lines differ, the first at line 8041
+nights seed 1987 against b5749bld: 122310 ticks there, 122310 on the list's build; 0 lines differ, the first at line 0

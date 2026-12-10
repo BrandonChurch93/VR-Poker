@@ -1,0 +1,48 @@
+rough today
+  look -20.00  R over 118 longest 70.14 (sip.2 C19 15 afterBack yaw -20.00) | L over 118 longest 64.94 | hold over  320 longest 80.81 (sip.2 C19 15 afterBack yaw -20.00)
+  look -16.84  R over 118 longest 69.84 (sip.2 C19 14 afterBack yaw -16.67) | L over  78 longest 64.94 | hold over  230 longest 79.35 (sip.2 C39 0 afterBack yaw -19.75)
+  look -16.14  R over 118 longest 68.79 (sip.2 C19 14 afterBack yaw -16.46) | L over  48 longest 64.60 | hold over  233 longest 79.09 (sip.2 C38 1 afterBack yaw -19.50)
+  look -11.93  R over  90 longest 68.12 (sip.2 C35 3 afterBack yaw -15.83) | L over  20 longest 63.07 | hold over  238 longest 78.34 (sip.2 C35 4 afterBack yaw -18.75)
+  look  -9.09  R over  32 longest 65.89 (sip.2 C35 3 afterBack yaw -13.74) | L over   3 longest 60.73 | hold over  204 longest 75.81 (sip.2 C35 4 afterBack yaw -16.24)
+  look  -5.86  R over  25 longest 63.07 (sip.2 C35 3 afterBack yaw -11.07) | L over   0 longest 57.81 | hold over  204 longest 72.62 (sip.2 C35 4 afterBack yaw -13.04)
+  look  -3.03  R over   5 longest 60.59 (sip.2 C35 3 afterBack yaw -8.72) | L over   0 longest 55.28 | hold over  163 longest 69.83 (sip.2 C35 4 afterBack yaw -10.21)
+  look   0.00  R over   0 longest 57.82 (sip.2 C35 3 afterBack yaw -6.05) | L over   0 longest 52.50 | hold over   82 longest 66.69 (sip.2 C35 4 afterBack yaw -7.01)
+  look   2.24  R over   0 longest 53.67 (sip.2 C19 16 afterBack yaw 2.15) | L over   0 longest 51.23 | hold over  168 longest 63.53 (sip.2 C19 16 afterBack yaw 2.15)
+rough the list
+  look -20.00  R over   0 longest 59.85 (sip.1 C19 10 afterBack yaw -3.92) | L over   0 longest 56.84 | hold over  354 longest 70.53 (sip.1 C19 16 afterBack yaw -18.50)
+  look -16.84  R over   0 longest 59.85 (sip.1 C19 10 afterBack yaw -3.92) | L over   0 longest 55.48 | hold over  354 longest 69.09 (sip.1 C39 1 afterBack yaw -18.04)
+  look -16.14  R over   0 longest 59.85 (sip.1 C19 10 afterBack yaw -3.92) | L over   0 longest 55.39 | hold over  353 longest 68.99 (sip.1 C38 2 afterBack yaw -17.81)
+  look -11.93  R over   0 longest 59.84 (sip.1 C19 11 afterBack yaw -7.15) | L over   0 longest 55.13 | hold over  289 longest 68.66 (sip.1 C35 5 afterBack yaw -17.12)
+  look  -9.09  R over   0 longest 58.20 (sip.1 C19 11 afterBack yaw -6.12) | L over   0 longest 54.22 | hold over  233 longest 67.58 (sip.1 C35 5 afterBack yaw -14.79)
+  look  -5.86  R over   0 longest 56.56 (sip.1 C19 11 afterBack yaw -4.95) | L over   0 longest 53.08 | hold over  169 longest 66.17 (sip.1 C35 5 afterBack yaw -11.83)
+  look  -3.03  R over   0 longest 55.43 (sip.2 C35 3 afterBack yaw -8.22) | L over   0 longest 52.08 | hold over  130 longest 64.96 (sip.1 C35 5 afterBack yaw -9.21)
+  look   0.00  R over   0 longest 54.25 (sip.2 C35 3 afterBack yaw -5.71) | L over   0 longest 50.97 | hold over   83 longest 63.59 (sip.1 C35 5 afterBack yaw -6.26)
+  look   2.24  R over   0 longest 53.14 (sip.1 W 7 beforeGrab yaw 0.00) | L over   0 longest 50.21 | hold over  168 longest 62.39 (sip.2 C19 16 afterBack yaw 1.99)
+  rough sip.1 today 34: 0.0 deg, 0 mm flat, +0 up | 35: -3.3 deg, 58 mm flat, +9 up | 36: -6.7 deg, 91 mm flat, +38 up | 37: -10.0 deg, 132 mm flat, +67 up | 38: -13.3 deg, 185 mm flat, +77 up | 39: -16.7 deg, 254 mm flat, +49 up | 40: -20.0 deg, 328 mm flat, +20 up | 41: -20.0 deg, 385 mm flat, -5 up | 42: -20.0 deg, 442 mm flat, -27 up
+  rough sip.1 the list 34: 0.0 deg, 0 mm flat, +0 up | 35: -3.9 deg, 64 mm flat, +9 up | 36: -7.2 deg, 95 mm flat, +38 up | 37: -11.1 deg, 138 mm flat, +67 up | 38: -14.4 deg, 190 mm flat, +77 up | 39: -15.7 deg, 249 mm flat, +49 up | 40: -17.0 deg, 311 mm flat, +20 up | 41: -18.5 deg, 376 mm flat, -5 up | 42: -20.0 deg, 442 mm flat, -27 up
+  rough sip.2 today 34: 0.0 deg, 0 mm flat, +0 up | 35: -3.3 deg, 58 mm flat, +9 up | 36: -6.7 deg, 91 mm flat, +38 up | 37: -10.0 deg, 132 mm flat, +67 up | 38: -13.3 deg, 185 mm flat, +77 up | 39: -16.7 deg, 255 mm flat, +49 up | 40: -20.0 deg, 331 mm flat, +20 up | 41: -20.0 deg, 386 mm flat, -5 up | 42: -20.0 deg, 442 mm flat, -27 up
+  rough sip.2 the list 34: 0.0 deg, 0 mm flat, +0 up | 35: -3.9 deg, 64 mm flat, +9 up | 36: -7.2 deg, 95 mm flat, +38 up | 37: -11.1 deg, 138 mm flat, +67 up | 38: -14.4 deg, 190 mm flat, +77 up | 39: -15.7 deg, 250 mm flat, +49 up | 40: -17.0 deg, 313 mm flat, +20 up | 41: -18.5 deg, 377 mm flat, -5 up | 42: -20.0 deg, 442 mm flat, -27 up
+film today
+  look -20.00  R over 118 longest 70.14 (sip.2 C19 15 afterBack yaw -20.00) | L over 118 longest 64.94 | hold over  320 longest 80.81 (sip.2 C19 15 afterBack yaw -20.00)
+  look -16.84  R over 118 longest 69.84 (sip.2 C19 14 afterBack yaw -16.67) | L over  78 longest 64.94 | hold over  230 longest 79.35 (sip.2 C39 0 afterBack yaw -19.75)
+  look -16.14  R over 118 longest 68.79 (sip.2 C19 14 afterBack yaw -16.46) | L over  48 longest 64.60 | hold over  233 longest 79.09 (sip.2 C38 1 afterBack yaw -19.50)
+  look -11.93  R over  90 longest 68.12 (sip.2 C35 3 afterBack yaw -15.83) | L over  20 longest 63.07 | hold over  238 longest 78.34 (sip.2 C35 4 afterBack yaw -18.75)
+  look  -9.09  R over  32 longest 65.89 (sip.2 C35 3 afterBack yaw -13.74) | L over   3 longest 60.73 | hold over  204 longest 75.81 (sip.2 C35 4 afterBack yaw -16.24)
+  look  -5.86  R over  25 longest 63.07 (sip.2 C35 3 afterBack yaw -11.07) | L over   0 longest 57.81 | hold over  204 longest 72.62 (sip.2 C35 4 afterBack yaw -13.04)
+  look  -3.03  R over   5 longest 60.59 (sip.2 C35 3 afterBack yaw -8.72) | L over   0 longest 55.28 | hold over  163 longest 69.83 (sip.2 C35 4 afterBack yaw -10.21)
+  look   0.00  R over   0 longest 57.82 (sip.2 C35 3 afterBack yaw -6.05) | L over   0 longest 52.50 | hold over   82 longest 66.69 (sip.2 C35 4 afterBack yaw -7.01)
+  look   2.24  R over   0 longest 53.67 (sip.2 C19 16 afterBack yaw 2.15) | L over   0 longest 51.23 | hold over  168 longest 63.53 (sip.2 C19 16 afterBack yaw 2.15)
+film the list
+  look -20.00  R over   0 longest 59.85 (sip.1 C19 10 afterBack yaw -3.92) | L over   0 longest 56.84 | hold over  354 longest 70.53 (sip.1 C19 16 afterBack yaw -18.50)
+  look -16.84  R over   0 longest 59.85 (sip.1 C19 10 afterBack yaw -3.92) | L over   0 longest 55.48 | hold over  354 longest 69.09 (sip.1 C39 1 afterBack yaw -18.04)
+  look -16.14  R over   0 longest 59.85 (sip.1 C19 10 afterBack yaw -3.92) | L over   0 longest 55.39 | hold over  353 longest 68.99 (sip.1 C38 2 afterBack yaw -17.81)
+  look -11.93  R over   0 longest 59.84 (sip.1 C19 11 afterBack yaw -7.15) | L over   0 longest 55.13 | hold over  289 longest 68.66 (sip.1 C35 5 afterBack yaw -17.12)
+  look  -9.09  R over   0 longest 58.20 (sip.1 C19 11 afterBack yaw -6.12) | L over   0 longest 54.22 | hold over  233 longest 67.58 (sip.1 C35 5 afterBack yaw -14.79)
+  look  -5.86  R over   0 longest 56.56 (sip.1 C19 11 afterBack yaw -4.95) | L over   0 longest 53.08 | hold over  169 longest 66.17 (sip.1 C35 5 afterBack yaw -11.83)
+  look  -3.03  R over   0 longest 55.43 (sip.2 C35 3 afterBack yaw -8.22) | L over   0 longest 52.08 | hold over  130 longest 64.96 (sip.1 C35 5 afterBack yaw -9.21)
+  look   0.00  R over   0 longest 54.25 (sip.2 C35 3 afterBack yaw -5.71) | L over   0 longest 50.97 | hold over   83 longest 63.59 (sip.1 C35 5 afterBack yaw -6.26)
+  look   2.24  R over   0 longest 53.14 (sip.1 W 7 beforeGrab yaw 0.00) | L over   0 longest 50.21 | hold over  168 longest 62.39 (sip.2 C19 16 afterBack yaw 1.99)
+  film sip.1 today 34: 0.0 deg, 0 mm flat, +0 up | 35: -3.3 deg, 58 mm flat, +9 up | 36: -6.7 deg, 91 mm flat, +38 up | 37: -10.0 deg, 132 mm flat, +67 up | 38: -13.3 deg, 185 mm flat, +77 up | 39: -16.7 deg, 254 mm flat, +49 up | 40: -20.0 deg, 328 mm flat, +20 up | 41: -20.0 deg, 385 mm flat, -5 up | 42: -20.0 deg, 442 mm flat, -27 up
+  film sip.1 the list 34: 0.0 deg, 0 mm flat, +0 up | 35: -3.9 deg, 64 mm flat, +9 up | 36: -7.2 deg, 95 mm flat, +38 up | 37: -11.1 deg, 138 mm flat, +67 up | 38: -14.4 deg, 190 mm flat, +77 up | 39: -15.7 deg, 249 mm flat, +49 up | 40: -17.0 deg, 311 mm flat, +20 up | 41: -18.5 deg, 376 mm flat, -5 up | 42: -20.0 deg, 442 mm flat, -27 up
+  film sip.2 today 34: 0.0 deg, 0 mm flat, +0 up | 35: -3.3 deg, 58 mm flat, +9 up | 36: -6.7 deg, 91 mm flat, +38 up | 37: -10.0 deg, 132 mm flat, +67 up | 38: -13.3 deg, 185 mm flat, +77 up | 39: -16.7 deg, 255 mm flat, +49 up | 40: -20.0 deg, 331 mm flat, +20 up | 41: -20.0 deg, 386 mm flat, -5 up | 42: -20.0 deg, 442 mm flat, -27 up
+  film sip.2 the list 34: 0.0 deg, 0 mm flat, +0 up | 35: -3.9 deg, 64 mm flat, +9 up | 36: -7.2 deg, 95 mm flat, +38 up | 37: -11.1 deg, 138 mm flat, +67 up | 38: -14.4 deg, 190 mm flat, +77 up | 39: -15.7 deg, 250 mm flat, +49 up | 40: -17.0 deg, 313 mm flat, +20 up | 41: -18.5 deg, 377 mm flat, -5 up | 42: -20.0 deg, 442 mm flat, -27 up

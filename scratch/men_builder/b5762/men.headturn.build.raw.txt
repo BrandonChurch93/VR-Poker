@@ -1,0 +1,53 @@
+TREE the list's build over e21adde7 (uncommitted at this read): rough be3a17fb295b, film a671ff88787f, sip.ts cb3fa096f6eb
+START 3:32:57 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.headturn.test.ts
+LISTREAD THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/men.headturn.test.ts > the built heads: the largest turn between two drawn steps over whole nights of seeds 2, 1987 and 3 (B667 (b)) > Vince's and Donnie's built heads turn no further than 0.30 rad in one drawn step; Sal's largest is reported against 0.60 and does not fail
+MEASURED seed 2 Sal: largest head turn in one drawn step 0.2294 rad at tick 9660 (laugh, line D1.r03); reported against 0.6
+MEASURED seed 2 Vince: largest head turn in one drawn step 0.2388 rad at tick 5036 (lean in); bar 0.3
+MEASURED seed 2 Donnie: largest head turn in one drawn step 0.2304 rad at tick 62848 (idle); bar 0.3
+MEASURED seed 1987 Sal: largest head turn in one drawn step 0.3076 rad at tick 115604 (deal the draw, line D2.r02); reported against 0.6
+MEASURED seed 1987 Vince: largest head turn in one drawn step 0.2241 rad at tick 19984 (pull in the pot); bar 0.3
+MEASURED seed 1987 Donnie: largest head turn in one drawn step 0.2331 rad at tick 49652 (idle); bar 0.3
+MEASURED seed 3 Sal: largest head turn in one drawn step 0.2490 rad at tick 93020 (shuffle, line D2.38); reported against 0.6
+MEASURED seed 3 Vince: largest head turn in one drawn step 0.2389 rad at tick 15028 (idle); bar 0.3
+MEASURED seed 3 Donnie: largest head turn in one drawn step 0.2377 rad at tick 20188 (idle); bar 0.3
+
+ ❯ |unit| tests/men.headturn.test.ts (2 tests | 1 failed) 210713ms
+     ✓ a drawn step is 4 ticks 2ms
+     × Vince's and Donnie's built heads turn no further than 0.30 rad in one drawn step; Sal's largest is reported against 0.60 and does not fail 210662ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.headturn.test.ts > the built heads: the largest turn between two drawn steps over whole nights of seeds 2, 1987 and 3 (B667 (b)) > Vince's and Donnie's built heads turn no further than 0.30 rad in one drawn step; Sal's largest is reported against 0.60 and does not fail
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 1987 Vince: 0.2241 rad at tick 19984, pinned 0.2597",
++ ]
+
+ ❯ tests/men.headturn.test.ts:304:19
+    302|     }
+    303|     expect(over).toEqual([]);
+    304|     expect(moved).toEqual([]);
+       |                   ^
+    305|   }, 900_000);
+    306| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  10:32:58
+   Duration  214.07s (transform 2.46s, setup 0ms, import 3.14s, tests 210.71s, environment 0ms)
+
+END 1 3:36:32 AM

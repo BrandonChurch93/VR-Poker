@@ -1,0 +1,24 @@
+START 3:37:12 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b5706nights.test.ts > the four nights by sha256, the list of shipped lines read first
+THE LIST: 327 characters of its read
+NIGHT seed 1: over at tick 101286, 11273253441 characters hashed, entries with a span in the three long lists at the end 6, sha256 c45154ec05ce1d0a7b1728814069c355f80bd40bf341b4619565ca0cf01732b6
+NOSPAN seed 1: over at tick 101286, 101287 ticks' texts, sha256 of their md5s a1b724d123bb9186fd4e5a4b8f5a27afd0c13029a73a90ccfb2adadb3e6a49bf; ticks whose text holds a span 101131, the first 156
+NIGHT seed 2: over at tick 71492, 6709862842 characters hashed, entries with a span in the three long lists at the end 5, sha256 e3f5d20bb5afe6fc8361e0466dc73980a87785294a116c246958f785f0b117eb
+NOSPAN seed 2: over at tick 71492, 71493 ticks' texts, sha256 of their md5s 98c0bcc06cd1ad6c6ae0956a0f2f063e29ab9a1f7cb68ae2fd9f817c22e081cc; ticks whose text holds a span 70481, the first 1012
+NIGHT seed 3: over at tick 101814, 10927687952 characters hashed, entries with a span in the three long lists at the end 10, sha256 074caabc1e5d3a11a44aee85df5cba6a7e49d1e61fa2c37b32798751a72dd276
+NOSPAN seed 3: over at tick 101814, 101815 ticks' texts, sha256 of their md5s 43f754defb2f891a379d4d89667c311427c8880ca2f5cec02959b3817be828c7; ticks whose text holds a span 101627, the first 188
+NIGHT seed 1987: over at tick 122309, 15511984929 characters hashed, entries with a span in the three long lists at the end 5, sha256 ae2e304bffaa084a07c13ac6e3f2cc889ac918ce77005ec903af6ef833492d80
+NOSPAN seed 1987: over at tick 122309, 122310 ticks' texts, sha256 of their md5s 993358dd5373f45f311d10ecbdba8b6f035312375c45ee443bc0aba092f30440; ticks whose text holds a span 121298, the first 1012
+
+ ✓ |unit| tests/zz_b5706nights.test.ts (1 test) 683272ms
+   ✓ the four nights by sha256, the list of shipped lines read first  683270ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  10:37:13
+   Duration  686.10s (transform 2.07s, setup 0ms, import 2.63s, tests 683.27s, environment 0ms)
+
+END 0 3:48:39 AM

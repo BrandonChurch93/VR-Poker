@@ -1,0 +1,12 @@
+== sipyaw START 03:04:13 AM: npx tsx src/scenes/men/sipyaw.tool.ts --write
+== sipyaw EXIT 0 03:06:29 AM
+== clipsteps START 03:06:29 AM: npx tsx src/scenes/men/clipsteps.tool.ts
+== clipsteps EXIT 0 03:06:30 AM
+== holds START 03:06:30 AM: npm run men:holds
+== holds EXIT 0 03:06:41 AM
+== headtable START 03:06:41 AM: npx tsx src/scenes/men/headtable.tool.ts
+== headtable EXIT 0 03:06:44 AM
+== sipcuts START 03:06:44 AM: npx tsx src/scenes/men/sipyaw.tool.ts --cuts --write
+== sipcuts EXIT 0 03:18:44 AM
+ M src/scenes/men/sip.ts
+ M src/scenes/men/sipyaw.rows.json
