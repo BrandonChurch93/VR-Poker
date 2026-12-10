@@ -933,3 +933,8 @@ State at 12:29 PM MT, Dec 9:
   Nothing built. Next queue number 1079.
 - 6:02 AM MT, Dec 10: mail of 5:58 AM sent on B5834 (3). Job 1079 (a blink on top of the two looks): 0 px at fov 70; 2 px at 13.3 on
   the look to his left. The 2 px lie at his far eye's opening (NOT_MET.md, last part). Nothing built. Next queue number 1080.
+- 6:06 AM MT, Dec 10: B5843 came (6:06 AM). (2) the laugh's peak on the two looks (job 1080): 0 px from the seat's eye at fov 70; 0 and
+  4 px at 13.3. The area-0 thing rests as found and not drawn in play; read no further. Next by B5843: (3) the five draws of the
+  head's group on rough by name, which two could be one (list and sums, no build); (4) rough brows: words, bars, forecast by sums,
+  pushed before any build, the ONE build only on the lead's word; (5) the joined line's tip is bfa3d3fa: take it at a clean stop.
+  Mail due 6:40 AM, disk first. Next queue number 1081.

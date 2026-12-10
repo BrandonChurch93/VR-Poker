@@ -3144,3 +3144,25 @@ both stand at his right eye, the far one from the seat, at the edge of its openi
 STATED: at the game's size (fov 70, 1280 by 720) every pair drawn today at the largest look-out weight of play reads 0 px, with
 and without a blink. The thing rests as found and not drawn in play in these states. UNKNOWN: the cause at the drawer; a laugh
 or a spoken line on top; the film's cuts. Nothing built; no normal changed.
+
+## 6:06 AM MT, Dec 10: the laugh's peak on top of the two looks (B5843 (2)): 0 px from the seat's eye; the thing rests (a read; no mend)
+
+Job 1080 (`job_1080_look_out_at_the_largest_with_the_laughs_peak_on_top.sh`, pushed first, 6e2862886; tree j2 at 3ee7ed375, 0
+files differing before and after). The peak's shapes read anew by `laugh_peak.sh` (line F1.33, the body's mouthOpen 1, the tick of
+the largest jawOpen), 14 shapes laid on by the still's tool: eyeBlink 0.067 both, jawOpen 0.6, mouthSmile 1 both, mouthLowerDown 1
+both, mouthUpperUp 0.25 both, browInnerUp 0.36, browOuterUp 0.34 and 0.38, cheekSquint 0.75 both; the eyeLook shapes the page's own
+(each still's record: look-out 0.9 with look-in 0.9 of the other eye). Standing rough 0ede6f9a against the scratch copy without the
+673 triangles of area 0 at rest (5bba4ce9); drawer gl. Scratch stills, not a proof, sent to no one, not in git.
+MEASURED (px that differ):
+| state | look to his right | look to his left |
+|---|---|---|
+| the laugh's peak, the seat's eye, fov 70, 1280 by 720 | 0 | 0 |
+| the laugh's peak, 13.3, 1600 by 900 (not the game's size) | 0 | 4 (3 by over 32 of 255; greatest 110) |
+The 4 px at 13.3: 720, 364 (with 14, 1, 0; without 124, 91, 73), 721, 364 (differs by 51), 720, 365 (with 15, 1, 0; without
+123, 90, 73), 536, 382 (differs by 3). STATED from a 6x cut of that scratch still, by my own look: the three at 720 to 721 stand at
+his left eye (the near one), at the edge of its opening beside the white.
+A CORRECTION to my mail of 6:03 AM as it was read: the control without a blink gave 2 px, greatest 22, at 536, 383 and 538, 389;
+the read with blink 0.5 gave 2 px, greatest 42, at 536, 384 and 537, 384. Two reads, two pairs of px.
+STATED (B5843 (2)): from the seat's eye at the game's size every pair reads 0 px: at look-out 0.9 alone, with a blink, and with the
+laugh's peak. The thing RESTS AS FOUND AND NOT DRAWN IN PLAY, named so on `NOT_MET_ONE_PAGE.md`; I read it no further. The cause at
+the drawer stays UNKNOWN. No normal changed; the ONE build not spent on it.
