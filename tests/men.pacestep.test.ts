@@ -35,15 +35,16 @@ import { config } from "../src/core/config";
 import type { ManState, World } from "../src/core/world";
 import { headOf } from "../src/faces/head";
 import { DONNIE } from "../src/scenes/donnie/character";
-import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { joinDonnie, reachDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
 import * as donnie from "../src/scenes/donnie/built/played";
 import { shouldersBandAt } from "../src/scenes/men/drawn";
+import { registerReach } from "../src/scenes/men/reach";
 import { wayHomeOf, type SipRow } from "../src/scenes/men/sip";
 import { ACTIONS } from "../src/scenes/sal/puppet/actions";
 import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
 import { BEFORES_STEPS, beforesAfterStart } from "../src/scenes/sal/puppet/system";
 import { VINCE } from "../src/scenes/vince/character";
-import { joinVince, seatVince } from "../src/scenes/vince/built/man";
+import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man";
 import * as vince from "../src/scenes/vince/built/played";
 import { readTheList } from "../src/sound/testing/listread";
 
@@ -315,6 +316,140 @@ describe("the pace of the shoulders' turn, step by step (the man as the page dra
       const r = await readOf(who, from);
       expect(r.counted).toBeGreaterThan(0);
       expect(`${r.fast} of ${r.counted} drawn steps of the count over the band's pace`).toBe(`0 of ${r.counted} drawn steps of the count over the band's pace`);
+    }, 240_000);
+  }
+});
+
+// THE NIGHTS' PLAYS (the lead's B5576 (2), Dec 9, 2026: "the 185 starts ... do not stand for the nights. The nights'
+// worst plays are not among them ... So tests/men.pacestep gains starts for those three plays, bars first in a
+// words-only commit ...; a row red there is said by name, none is pinned"). The bars, before these rows:
+// prints/pace-rule-read/pacestep.nights.bars.txt on agent/men-glass-holds-prints 9699053054bc9eebf1ac8789afd3ce27eeb553c8
+// (N1 to N6). The start is the night's own: night.first of the play's seed, the made-up player playing, stepped to
+// the whole step before the action's first tick; the man rough, drawn by steps with his reach registered, on every
+// tick as the page draws him. THE BAR is K1's words: on each whole step of the action, its first to its 33rd or its
+// last where that is sooner, the drawn turn of the shoulders moves from the whole step before by no more than the
+// band widens on that step, within PACE_WITHIN_DEGREES. No count is pinned and no row is marked.
+const NIGHT_STEPS = 33;
+const NIGHT_PLAYS = [
+  { key: "P1", who: "Vince", seed: 1987, action: "idle", variant: 0, since: 29660, lookSince: 29660 },
+  { key: "P2", who: "Donnie", seed: 1987, action: "play with his chain", variant: 0, since: 62232, lookSince: 62244 },
+  { key: "P3", who: "Donnie", seed: 2, action: "laugh", variant: 2, since: 48068, lookSince: 48072 },
+] as const;
+type NightPlay = (typeof NIGHT_PLAYS)[number];
+interface NightRead { seconds: number; there: string; counted: number; fast: number; fastMost: number; fastAt: string; furthest: number; furthestAt: string; turns: string }
+interface NightStage { step(n: number): void; world: World; man(who: "Vince" | "Donnie"): Promise<Built>; last: Promise<unknown> }
+const nightStages = new Map<number, Promise<NightStage>>();
+const nightStageOf = (seed: number): Promise<NightStage> => {
+  let made = nightStages.get(seed);
+  if (!made) {
+    made = (async () => {
+      await readTheList();
+      const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const held = new Map<string, unknown>();
+      const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+      const men = new Map<string, Promise<Built>>();
+      const make = async (who: "Vince" | "Donnie"): Promise<Built> => {
+        const low = who.toLowerCase();
+        const b = await parseGlb(repoPath("public", "assets", "men", `${low}-body.rough.glb`));
+        const h = await parseGlb(repoPath("public", "assets", "men", `${low}-head.rough.glb`));
+        const o = { config, body: b.scene, animations: b.animations, tier: "rough", head: headOf(who, "rough", h.scene), lines, stepped: true } as never;
+        if (who === "Donnie") {
+          const m = joinDonnie(o); seatDonnie(m, config);
+          const r = reachDonnie(m, config);
+          if (!r) throw new Error("Donnie: no reach");
+          registerReach(r);
+          return m as unknown as Built;
+        }
+        const m = joinVince(o); seatVince(m, config);
+        const r = reachVince(m, config);
+        if (!r) throw new Error("Vince: no reach");
+        registerReach(r);
+        return m as unknown as Built;
+      };
+      return {
+        step: (n: number) => { night.engine.step(n); },
+        world: night.engine.world as World,
+        man: (who: "Vince" | "Donnie") => { let m = men.get(who); if (!m) { m = make(who); men.set(who, m); } return m; },
+        last: Promise.resolve(),
+      };
+    })();
+    nightStages.set(seed, made);
+  }
+  return made;
+};
+const nightReads = new Map<string, Promise<NightRead>>();
+/** The plays of one night are read in the order of their ticks, each after the one before it. */
+const nightReadOf = (p: NightPlay): Promise<NightRead> => {
+  let made = nightReads.get(p.key);
+  if (!made) {
+    made = (async () => {
+      const stage = await nightStageOf(p.seed);
+      const after = stage.last;
+      let done!: () => void;
+      stage.last = new Promise<void>((ok) => { done = ok; });
+      try {
+        await after;
+        return await nightReadNow(stage, p);
+      } finally { done(); }
+    })();
+    nightReads.set(p.key, made);
+  }
+  return made;
+};
+const nightReadNow = async (stage: NightStage, p: NightPlay): Promise<NightRead> => {
+  const t0 = performance.now();
+  const man = await stage.man(p.who);
+  const w = stage.world;
+  const m = w.men[p.who] as ManState;
+  const out: NightRead = { seconds: 0, there: "the start is there", counted: 0, fast: 0, fastMost: 0, fastAt: "", furthest: 0, furthestAt: "", turns: "" };
+  const notThere = (why: string): NightRead => { out.there = `the start is not there: ${why}`; out.seconds = (performance.now() - t0) / 1000; return out; };
+  if (w.tick > p.since - K) return notThere(`the night stands on tick ${w.tick}, past ${p.since - K}`);
+  while (w.tick < p.since - K && !w.game.over) stage.step(Math.min(400, p.since - K - w.tick));
+  if (w.tick !== p.since - K) return notThere(`the night ends on tick ${w.tick}`);
+  let was = man.drawAt(w, w.tick).face.shoulders.yaw;
+  const turns: string[] = [`before ${(was * DEG).toFixed(4)}`];
+  let lookSeen = p.lookSince < p.since;
+  for (let i = 1; i <= NIGHT_STEPS; i++) {
+    let shown: Shown | null = null;
+    for (let k = 0; k < K; k++) { stage.step(1); shown = man.drawAt(w, w.tick); }
+    const tick = p.since + (i - 1) * K;
+    if (w.tick !== tick) return notThere(`the night stands on tick ${w.tick}, not on ${tick}`);
+    if (m.action !== p.action || m.variant !== p.variant || m.actionSince !== p.since) {
+      if (i === 1) return notThere(`on tick ${tick} he plays ${m.action}.${m.variant} begun on tick ${m.actionSince}`);
+      break;
+    }
+    if (tick === p.lookSince) { if (m.lookSince !== p.lookSince) return notThere(`on tick ${tick} the look was last changed on tick ${m.lookSince}`); lookSeen = true; }
+    const yaw = shown!.face.shoulders.yaw;
+    const free = man.drawAt(w, w.tick, { paced: false }).face.shoulders.yaw;
+    const moved = Math.abs(yaw - was), pace = shouldersBandAt(i) - shouldersBandAt(i - 1);
+    out.counted++;
+    turns.push(`${i}:${(yaw * DEG).toFixed(4)}`);
+    if ((moved - pace) * DEG > PACE_WITHIN_DEGREES) {
+      out.fast++;
+      if ((moved - pace) * DEG > out.fastMost) { out.fastMost = (moved - pace) * DEG; out.fastAt = `whole step ${i} (tick ${tick}, ${short(shown!.now.name)} step ${shown!.now.step}): the turn ${(was * DEG).toFixed(4)} -> ${(yaw * DEG).toFixed(4)} degrees, moved ${(moved * DEG).toFixed(4)}, the band widens ${(pace * DEG).toFixed(2)}`; }
+    }
+    const off = Math.abs(yaw - free) * DEG;
+    if (off > out.furthest) { out.furthest = off; out.furthestAt = `whole step ${i} (tick ${tick}): drawn ${(yaw * DEG).toFixed(4)}, the look's own ${(free * DEG).toFixed(4)} degrees`; }
+    was = yaw;
+  }
+  if (!lookSeen) return notThere(`the action ended before tick ${p.lookSince}, where the look was to change`);
+  out.turns = turns.join(" ");
+  out.seconds = (performance.now() - t0) / 1000;
+  return out;
+};
+const nightTitleOf = (p: NightPlay): string => `${p.key}: ${p.who}, night.first seed ${p.seed}, ${p.action}.${p.variant} from tick ${p.since}, the look changed on tick ${p.lookSince}`;
+const nightSaidOf = (p: NightPlay, r: NightRead): string =>
+  `MEASURED ${nightTitleOf(p)}: ${r.seconds.toFixed(1)} s; ${r.there}; ${r.fast} of ${r.counted} whole steps over the band's pace${r.fast > 0 ? `, the most over by ${r.fastMost.toFixed(4)} degrees: ${r.fastAt}` : ""}; ` +
+  `NO BAR: the drawn turn furthest from the look's own ${r.furthest.toFixed(4)} degrees${r.furthestAt ? `, ${r.furthestAt}` : ""}; the drawn turn, whole step by whole step, degrees: ${r.turns}`;
+
+describe("the pace of the shoulders' turn on the nights' own plays (the man rough, by steps, on the night itself; the lead's B5576 (2))", () => {
+  for (const p of NIGHT_PLAYS) {
+    it(`THE BAR (K1's words on a play of the night, B5576 (2)): ${nightTitleOf(p)}: the start is there, and no whole step of the action, its first to its ${NIGHT_STEPS}rd, moves the drawn turn more than the band widens on that step`, async () => {
+      const r = await nightReadOf(p);
+      console.log(nightSaidOf(p, r));
+      expect(r.there).toBe("the start is there");
+      expect(r.counted).toBeGreaterThan(0);
+      expect(`${r.fast} of ${r.counted} whole steps over the band's pace`).toBe(`0 of ${r.counted} whole steps over the band's pace`);
     }, 240_000);
   }
 });
