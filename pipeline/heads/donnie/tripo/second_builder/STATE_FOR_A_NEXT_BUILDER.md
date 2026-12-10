@@ -591,3 +591,15 @@ State at 12:29 PM MT, Dec 9:
   the copy) where s1 reads 0.623, 0.353, 0.63, 0.362.
 - Next: the sheet to the clerk through GitHub, the key to the lead
   alone; u1 named to no one but the lead.
+
+## 12:02 AM MT, Dec 10: the u1 sheet is SENT; answers are out
+
+- Sheet: branch sheets/donnie_head_second, commit e2e99f6682e3 (one
+  png, sha256 begins 57b8a413b050); clerk mailed 12:02 AM with the
+  questions (/dev/shm/g/u1sheet/questions.txt), two fresh readers.
+- The key went to the lead alone by mail, 12:02 AM. It lies at
+  /dev/shm/k/u1.sheet.KEY.json and is NOT pushed while an answer is
+  out. u1 is named to no one but the lead.
+- When the readers answer: answers by key to the lead; nothing is
+  placed without his word.
+- Next: row 2 of the list (0.0577 against 0.060), read alone on s1.
