@@ -1,5 +1,5 @@
 THE CARD'S WAY THROUGH A STANDING THING: THE BAR AS WORDS, BEFORE ITS ROW
-table_builder_twenty, Dec 9, 2026, 11:40 PM MT. No build. Not ruled by the lead; his to strike or change.
+table_builder_twenty, Dec 9, 2026, 11:38 PM MT. No build. Not ruled by the lead; his to strike or change.
 
 What was read (stills carddip.line.0f22bc1a.print.txt, commit de20dd52): on the line 0f22bc1a, night.first,
 seeds 3, 5 and 8, a card dealt to the player's first place goes through the player's own roll at the felt's
