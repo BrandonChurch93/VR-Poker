@@ -99,3 +99,7 @@ free MB 3027 before stampall seeds 1987
 free MB 3027 before stampall seeds 3,2
 stampall TIP (h19z, bfa3d3fa) seeds 1987 exit 0 37 s (two lanes, ended 07:07:05)
 stampall TIP (h19z, bfa3d3fa) seeds 3,2 exit 0 44 s (two lanes, ended 07:07:12)
+free MB 3026 before discard seeds 3,2
+free MB 3026 before discard seeds 1987
+discard TIP (h19z, bfa3d3fa) seeds 1987 exit 0 105 s (two lanes, ended 07:11:09)
+discard TIP (h19z, bfa3d3fa) seeds 3,2 exit 0 136 s (two lanes, ended 07:11:40)
