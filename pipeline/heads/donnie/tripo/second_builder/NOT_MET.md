@@ -3730,3 +3730,11 @@ copy of the rough under /dev/shm/ or /tmp/, and nothing else; it stops, writing 
 change, if a byte outside the named rows would differ, or if --in is not the file the record was counted on. With --out it
 is run ONLY on the lead's word: it is the ONE build. Without --out it writes no head file and says what a write would
 change; that dry read I run now (a read of two files; no file written; no build).
+
+## 4:59 PM MT, Dec 10: the writer's dry read (MEASURED; no --out; NO file written; no build)
+
+Record `qh4/hairline_qh4_writer_dry.json` (checkout 1b2e46f2e, 0 files differing; --in 0ede6f9a, the file the record was
+counted on; wrote: none). A write of QH4's record would change 36 rows of the head draw's POSITION and 302 bytes, all in
+those rows; the moves differ from the record's by at most 0.0000005 mm; least move 0.024 mm, greatest 1.489 mm, mean
+0.732 mm; the accessor's min and max stay, so the JSON part and the byte count would stay. The rough 0ede6f9a is unchanged
+(sha256 read after). Nothing built; the ONE build stays unspent.
