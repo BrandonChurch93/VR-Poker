@@ -1,0 +1,37 @@
+THE DRAWN DEALT CARD OVER STANDING THINGS: the reads after the 3:04 AM mail. Written 3:16:24 AM MT, Dec 10, 2026. Headset: UNKNOWN on every ms and s.
+
+== D5 the world's lines before (0674f2d598b6789744e2bddf4007f95273d7736d), the probe alone ==
+WORLDLINES seed 3: ticks 102170, lines 4784 (EV 2791, END 1993), sha256 f1ee29c77f457e8f8ef16c8b20d2af658c4b7384042636a396922750be26cad7, /tmp/words/world.before.0674f2d5.seed3.txt
+WORLDLINES seed 2: ticks 71632, lines 3232 (EV 1944, END 1288), sha256 c6c824881fe33b0f92a175afd8b27a02f8c520ac75fe2a5386c53471b41c11c3, /tmp/words/world.before.0674f2d5.seed2.txt
+      Tests  2 passed (2)
+   Duration  540.00s (transform 2.17s, setup 0ms, import 2.64s, tests 537.18s, environment 0ms)
+== after (ca3f3eb8031573da6ea2b49c3de4f992f0950e33), from the run of the 14 files ==
+WORLDLINES seed 3: ticks 102170, lines 4784 (EV 2791, END 1993), sha256 f1ee29c77f457e8f8ef16c8b20d2af658c4b7384042636a396922750be26cad7, /tmp/words/world.after.ca3f3eb8.seed3.txt
+WORLDLINES seed 2: ticks 71632, lines 3232 (EV 1944, END 1288), sha256 c6c824881fe33b0f92a175afd8b27a02f8c520ac75fe2a5386c53471b41c11c3, /tmp/words/world.after.ca3f3eb8.seed2.txt
+cmp of the two files of seed 3 and of the two of seed 2: no byte differs (a second road beside the sha256).
+
+== what one drawing costs on the ticks of the first deal (tools/zz_dealms.test.ts; rough, no browser, one run on each tree, beside nothing) ==
+0674f2d5:
+DEALMS ticks 4000-4300: 301 drawings; middle 2.330 ms, mean 2.904 ms, 95th 6.566 ms, most 9.259 ms
+DEALMS ticks 4325-4415: 91 drawings; middle 1.460 ms, mean 1.472 ms, 95th 2.071 ms, most 2.782 ms
+DEALMS cards going at once on ticks 4325-4415: most 7, mean 4.77
+ca3f3eb8:
+DEALMS ticks 4000-4300: 301 drawings; middle 2.312 ms, mean 2.928 ms, 95th 6.548 ms, most 9.450 ms
+DEALMS ticks 4325-4415: 91 drawings; middle 1.753 ms, mean 1.863 ms, 95th 3.348 ms, most 4.161 ms
+DEALMS cards going at once on ticks 4325-4415: most 7, mean 4.77
+
+== the form's row from made-up ways (tests/table.overway.test.ts, commit 5ff6e275acad20d58999767df06db5946b42d1f9) ==
+ RUN  v4.1.12 /home/user/wt
+stdout | tests/table.overway.test.ts > the height of a card over what stands under its way (B5764 (2), the form) > (b) a roll 120 mm short of the landing: the card's underside at its top or higher over it, never under the line, no step over 60 mm
+MEASURED (b): a point over the roll on ticks 23 to 31 (9); the height there 797.7 797.1 796.6 796.1 795.6 795.2 794.8 794.5 794.1 mm for a top of 794.0 mm; the line's 754.6 752.9 751.4 749.9 748.6 747.3 746.2 745.1 744.2 mm; the largest step 49.4 mm (the line's 49.5 mm); the fall after tick 31: 11.3 10.0 8.7 7.3 6.0 4.7 3.3 2.0 0.7 mm
+ ✓ |unit| tests/table.overway.test.ts (4 tests) 30ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  10:13:37
+   Duration  534ms (transform 271ms, setup 0ms, import 330ms, tests 30ms, environment 0ms)
+
+== one film still at 1280x720 on ca3f3eb8 ==
+START 3:14:25 AM load 0.52 1.02 1.27 2/105 16784 free 7513 MB available
+DRAWN see.scan.tick4350.a.ca3f3eb8.film.png: take see.scan.tick4350.a.ca3f3eb8.take.json (sha256 76bf7d644802d0e2, start tick 4350), 1672326 bytes, sha256 54f85235eb98b20a885faeb53d06c4538c5c80aedf1fa57bf5666e5e62556e24, drawn in 76.08 s; renders 16, rows 60; the row card.50: not among the rows
+real	1m23.997s
+END 3:15:49 AM load 2.85 1.62 1.46 1/100 17171
