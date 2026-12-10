@@ -2032,3 +2032,32 @@ comments lay entries to rulings of the lead's on files that fell on their own li
 tests/shop.nightover-press.test.ts is not. The list stands apart only when the command names none of its files:
 a command that names `tests/shop.` names two of them, and then every file runs in the unit project beside the
 rest. vite.config.ts is not the shop's file. Named; nothing is asked of anyone; no time limit is touched.
+
+## 37. Why the flare is away on the glass's night: the cap's rule, as written (4:12 PM MT)
+
+**What this is.** One run of a scratch tool outside the tree (/tmp/fg/lv/heavy39.mjs: heavy38.mjs with the state
+read at a list of ticks), 9a228d22's src checked out detached, rough tier, night.later, seed 1987, the glass's
+night of section 36 (d3), 4:11 PM MT. The free disk printed before it and read: 6,105 MB. No row written, no
+file changed, no limit touched, nothing named. Log /tmp/fg/lv/heavy39-e1.log.
+
+**MEASURED, from the game's state at 16 ticks.**
+- Ticks 500 to 1300: the flare (bought.2) lies by the floor, where "floor", at 0.352 0.019 0.86.
+- Tick 1300: no serve; the orders standing are glass, dice, peanuts, ball, quarters, darts; the bought things in
+  the room are the camera (on the felt), the flare, the firecrackers and the extinguisher (all three by the
+  floor) and the beer (on the felt).
+- Tick 1350: the glass's serve has begun (reaching_under since tick 1316); the flare's row says where "away";
+  the firecrackers and the extinguisher lie by the floor still. It stays so to tick 1482. The state's
+  `shop.takeOff` is null at every tick read; `shop.gone` is empty at every tick read (it holds a name for one
+  tick, and that tick was not among the 16).
+- The glass's own row, in section 36's run d5, says it is to lie by the floor (`on: "floor"`).
+
+**What is read.** STATED from the words at the head of src/shop/cap.ts: at most three orders lie by the floor,
+and before a new order comes out from under the table the oldest order the head does not see is named to go.
+Three orders lay by the floor, the glass was the fourth for the floor, the flare was the oldest: it went as the
+glass's serve began. On the dice's night the dice come to the felt and no order goes. So the flare's going is
+the cap's rule working as written, and the strike pressed on tick 1450 finds no flare on that night. No fault
+is read here and no row is written for one. No line of cap.ts or takeoff.ts changes.
+
+**Not read.** The tick on which the flare was named (between 1300 and 1350). Why the table gives the glass a
+place by the floor and not on the felt: the table's landing, not the shop's. The state's `shop.bought` still
+lists the flare after it has gone; whether that list is meant to keep an order that has gone is not read here.
