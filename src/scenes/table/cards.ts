@@ -1308,7 +1308,11 @@ const SAL_FAN_LOOK_TICKS = FAN_WAY_TICKS * 3;
 
 /**
  * How far Sal's fan is from his row to his hand at a tick by what he plays: 0 in the row, 1 in the hand. Each
- * tick it goes 1 / FAN_WAY_TICKS toward where `salLaysCardsDown` has it, the tick it changes included. From his
+ * tick it goes 1 / FAN_WAY_TICKS toward where `salLaysCardsDown` has it; the tick he starts to lay it down it
+ * stands, since his body steps into the new action on that tick and the world's own way takes no step of its
+ * own on such a tick either (`stepFanWays`): the card goes with his hand alone there (the lead's B5897, Dec 10,
+ * 2026: with both on one tick two cards of seed 2's night stepped 60.5 and 60.1 mm). The tick he takes it up is
+ * included, as before. From his
  * state and the tick alone: his starts before this one are read back through `before` and `befores`, which
  * keep 9 puppet steps; what is older is not known here, and the drawer takes the lesser of this and the card's
  * own `fanUpOf`. It is what is drawn on the tick he starts to lay his fan down, before the table's step has
@@ -1333,7 +1337,10 @@ export const salFanUp = (sal: SalCardActionState | null | undefined, tick: numbe
     downs.push(known ? salLaysCardsDown(slice, t, ticksPerStep) : downs[downs.length - 1]!);
   }
   let up = downs[downs.length - 1] ? 0 : 1;
-  for (let ago = downs.length - 2; ago >= 0; ago -= 1) up = downs[ago] ? Math.max(0, up - 1 / FAN_WAY_TICKS) : Math.min(1, up + 1 / FAN_WAY_TICKS);
+  for (let ago = downs.length - 2; ago >= 0; ago -= 1) {
+    if (downs[ago] && !downs[ago + 1]) continue;
+    up = downs[ago] ? Math.max(0, up - 1 / FAN_WAY_TICKS) : Math.min(1, up + 1 / FAN_WAY_TICKS);
+  }
   return up;
 };
 
