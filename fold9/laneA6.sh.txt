@@ -1,0 +1,7 @@
+#!/bin/bash
+W=/tmp/gen/wr/fold9; export GIT_NO_LAZY_FETCH=1
+cd /tmp/gen/h19z
+for ms in Vince:1987 Donnie:3; do mn=${ms%%:*}; sd=${ms##*:}; echo "free MB $(df -m /tmp | tail -1 | awk '{print $4}') before nearsumg $mn seed $sd" >> $W/times
+  s=$(date +%s); SHARES=0.0625,0.125,0.1875,0.2708333333,0.2916666667,0.3125 MAN=$mn SEED=$sd npx vitest run --project unit tests/zz_nearsumg.test.ts > $W/nearsumg.$mn.s$sd.log 2>&1; e=$?
+  echo "nearsumg $mn BASE (h19z) seed $sd exit $e $(( $(date +%s)-s )) s (two lanes, ended $(TZ=America/Boise date +%T))" >> $W/times
+done; touch $W/nearsumg.laneA6.done

@@ -42,3 +42,13 @@ nearsumv Vince BASE (h19z) seed 2 exit 0 68 s (two lanes, ended 06:10:23)
 free MB 3018 before nearsumv BASE seed 3
 nearsumv Vince BASE (h19z) seed 1987 exit 0 121 s (two lanes, ended 06:11:16)
 nearsumv Vince BASE (h19z) seed 3 exit 0 88 s (two lanes, ended 06:11:52)
+free MB 3032 before nearsumg Vince seed 2
+free MB 3032 before nearsumg Vince seed 1987
+nearsumg Vince BASE (h19z) seed 2 exit 0 67 s (two lanes, ended 06:14:35)
+free MB 3018 before nearsumg Vince seed 3
+nearsumg Vince BASE (h19z) seed 1987 exit 0 120 s (two lanes, ended 06:15:28)
+free MB 3018 before nearsumg Donnie seed 3
+nearsumg Vince BASE (h19z) seed 3 exit 0 89 s (two lanes, ended 06:16:04)
+free MB 3018 before nearsumg Donnie seed 1987
+nearsumg Donnie BASE (h19z) seed 3 exit 0 40 s (two lanes, ended 06:16:08)
+nearsumg Donnie BASE (h19z) seed 1987 exit 0 82 s (two lanes, ended 06:17:26)

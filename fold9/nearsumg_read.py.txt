@@ -1,0 +1,26 @@
+import re, os, json, gzip
+S = {}; rowsout = []
+for man, seeds in (("Vince", (3, 2, 1987)), ("Donnie", (3, 1987))):
+    for s in seeds:
+        for l in open(f"nearsumg.{man}.s{s}.log", errors="replace"):
+            l = re.sub(r'\x1b\[[0-9;]*m', '', l)
+            m = re.match(r'SUM (\d+) (\d+) (\d+) ([\d.]+) least ([\d.]+) inside (\d+) cut (\d+) hide (\d+) of (\d+) above (\d+) below (\d+)', l)
+            if m:
+                g = m.groups(); S[(man, int(g[0]), int(g[1]), int(g[2]), g[3])] = dict(least=float(g[4]), inside=int(g[5]), cut=int(g[6]), hide=int(g[7]), of=int(g[8])); rowsout.append(man + " " + l.strip())
+with gzip.open("nearsumg.rows.txt.gz.tmp", "wt") as f: f.write("\n".join(rowsout) + "\n")
+os.replace("nearsumg.rows.txt.gz.tmp", "nearsumg.rows.txt.gz")
+gov = json.load(open("gov.json")); out = []
+SH = sorted({k[4] for k in S}); out.append(f"rows {len(S)} shares {SH}")
+for man in ("Vince", "Donnie"):
+    folds = sorted({(k[1], k[2]) for k in S if k[0] == man}); out.append(f"{man}: folds {len(folds)}")
+    idle = [f for f in folds if gov[man][str(f[0])][str(f[1])]["act"].startswith("idle")]
+    for st in range(8):
+        for sh in SH:
+            R = {f: S[(man, f[0], f[1], st, sh)] for f in folds}
+            cut = [f for f in folds if R[f]["cut"] > 0]; ins = [f for f in folds if R[f]["inside"] > 0]
+            if st in ((0, 1) if man == "Vince" else (2, 3)) or cut or ins:
+                out.append(f"SWEEP {man} step {st} (T1+{4*st}) share {sh}: folds cut {len(cut)} of {len(folds)} (idle-stamped {len([f for f in cut if f in idle])} of {len(idle)}), inside {len(ins)}, most cut {max(r['cut'] for r in R.values())}, hide sum {sum(r['hide'] for r in R.values())} most {max(r['hide'] for r in R.values())}, least min {min(r['least'] for r in R.values()):.2f}")
+    for f in folds:
+        g = gov[man][str(f[0])][str(f[1])]; st = 0 if man == "Vince" else 3
+        out.append(f"FOLD {man} seed {f[0]} stamp {f[1]} {g['act']} G {g['g']*1000:.2f}: step {st} cut " + " ".join(str(S[(man, f[0], f[1], st, sh)]['cut']) for sh in SH) + " | least " + " ".join(f"{S[(man, f[0], f[1], st, sh)]['least']:.2f}" for sh in SH) + " | hide " + " ".join(str(S[(man, f[0], f[1], st, sh)]['hide']) for sh in SH))
+open("nearsumg_read.out.txt.tmp", "w").write("\n".join(out) + "\n"); os.replace("nearsumg_read.out.txt.tmp", "nearsumg_read.out.txt")
