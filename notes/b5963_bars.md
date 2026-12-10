@@ -30,3 +30,13 @@ Ruled by `/root` in B5963 (1:20 PM MT, Dec 10). Written and pushed before any mo
    - `0` new points, `0` new tris; `sal-head.film.glb <= 9,500,000 B`, `sal-head.rough.glb <= 3,397,200 B`; 7 protected rough vertices and `_PART 1..5` untouched; every morph target other than `sal_cigarClench` byte-for-byte identical to `ae31794f1`; max neighbour travel step in lower-lip/cigar zone `<= ae31794f1`.
 5. **Bar 5 (No lip regressions)**:
    - No lip row green on `ae31794f1` turns red; pre-existing base reds stay named.
+
+## B5969 (4) — Hand-Grab Aim Vector (`cigarRootOwn` in `src/scenes/sal/built/headsteps.json`, sum only — file untouched)
+- `sal_head_mount` sits under bone `head` with identity rotation and uniform scale `1.55` on both tiers (`sal-body.{rough,film}.glb`).
+- Moving the cigar node by `+dZ` in head-local coordinates shifts `cigarRootOwn` (head-bone axes, metres) by `[0, 0, +1.55 * dZ]`:
+  - **film** (`dZ = +0.0170 m`): delta = **`[0, 0, +0.02635] m`** (`+26.35 mm` in `+Z`), moving `cigarRootOwn` from `[0.0154, 0.1414, 0.2228]` to **`[0.0154, 0.1414, 0.2492]`**.
+  - **rough** (`dZ = +0.0178 m`): delta = **`[0, 0, +0.02759] m`** (`+27.59 mm` in `+Z`), moving `cigarRootOwn` from `[0.0154, 0.1414, 0.2228]` to **`[0.0154, 0.1414, 0.2504]`**.
+- Expected `tests/scene.sal.mouth-drawn.test.ts` (B3051, bar `<= 10.0 mm`) value with `headsteps.json` updated to the film vector `[0.0154, 0.1414, 0.2492]` (as a sum, not a run):
+  - **film**: returns to the `ae31794f1` base value (**`<= 1.0 mm`** at rest and turned to Vince/Donnie, `< 10.0 mm`).
+  - **rough**: residual tier delta is `1.55 * (0.0178 - 0.0170) = +0.00124 m` (`+1.24 mm` in `+Z`), so `base + 1.24 mm` (**`<= ~2.2 mm`**, `< 10.0 mm`).
+
