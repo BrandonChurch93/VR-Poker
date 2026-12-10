@@ -327,12 +327,26 @@
   }
  },
  "wallsIn": {
+  "film": [
+   {
+    "rings": [1],
+    "turnFrom": 0.97,
+    "turnTo": 0.99,
+    "mm": 4.0
+   }
+  ],
   "rough": [
    {
     "rings": [1],
     "turnFrom": 0.7,
     "turnTo": 0.8,
     "mm": 2.5
+   },
+   {
+    "rings": [1],
+    "turnFrom": 0.49,
+    "turnTo": 0.51,
+    "mm": -4.0
    }
   ]
  },
