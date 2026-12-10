@@ -217,3 +217,44 @@ top's edge, and on the way there from open its tip sweeps through the top.
 
 UNKNOWN still: a tracked hand (no row reads a hand by joints on this hold). Not read: the hold's way to the seat (the
 hand coming on to the camera), the let-go's way open, and the second- and third-ranked holds on the drawn body.
+
+## The second- and third-ranked holds read the same way on the drawn body, 21:10 MT
+
+MEASURED by hands_unit_twentyfive with the same probe and the same sum, the camera without paper, no build. Read
+because the first-ranked hold fails the closing. Nothing is named and nothing is built on either.
+
+The third-ranked (seed 43's search beside, start 5; by the sleeve 1 of 61 places, (205, 150), reach 0.666 m; over the
+table's places 0.666 to 0.718 m). The camera in the hand (-9.3, -102.5, -100.0) mm, turn 0.2175, -0.9730, 0.0078,
+0.0767; curls thumb 0.500, index 0.377, middle 0.249, ring 0.190, little 0.972, round 0.985. Cost 1.73, all of it the
+palm's term.
+- Where it stands: the hand over the top from behind, the fingers along the lens; the thumb's tip behind the back face
+  (-5.1, 24.1, -52.0); index, middle and ring over the top (y 60.5 to 66.2); the little finger curled past the end at
+  (-63.7, 51.9, -48.3).
+- The closing, the five together by one share and each alone: no skin point inside the camera on the way, on either
+  tier (nearest printed on the way: 1.1 mm rough at share 0.875 of 40 steps, 1.7 mm film at share 0.750 of 20). The
+  press's way: none inside (nearest 1.1 mm).
+- The skin on the hold: 0 points inside on show and at the press. Nearest on show (film): index 11.9, middle 5.6, ring
+  4.6, little 2.5, thumb 4.7 mm; at the press index 1.1.
+- The palm by the drawn skin: nearest 19.2 mm film, 19.3 rough (the sum's proxy 16.1). NOT MET against the 12.6 mm
+  the sum asks: the palm is not on the camera.
+- Tips' middles off the camera: thumb 11.2, middle 14.4, ring 13.1, little 10.9 (band 10.5 to 14.6); index 18.3 on
+  show (NOT MET against (C19)'s 15.6), 7.5 at the press.
+- The limits by the drawn ends: index over the top 16.3 mm to spare on show, 5.5 at the press; inside the outline, 4.2
+  mm to spare at the front on show. The middle finger's tip is BEFORE the housing's front by 6.9 mm, 12.6 mm over the
+  top, 33.0 mm outside the barrel's circle and 49.5 mm outside the flash window (9.8 asked). Whether it is in the
+  lens's view is UNKNOWN (the shop's row; not read by him on this hold).
+
+The second-ranked (start 0; by the sleeve 4 of 61 places, reach 0.673 to 0.724 m). The camera in the hand (21.4,
+-88.2, -107.5) mm, turn -0.1946, 0.9775, 0.0630, 0.0523; curls 0.349, 0.294, 0.263, 0.208, 1.000, round 0.841. Cost
+3.91 on the drawn body.
+- The closing: the LITTLE finger's last joint goes through the camera: first inside at share 0.200, deepest 8.6 mm
+  film (8.5 rough) at share 0.550, and at the end 21 points film (3 rough) are still inside by 0.3 mm (0.2). NOT MET
+  against the 2.8 mm on the way.
+- The palm by the drawn skin: nearest 16.8 mm film, 16.9 rough. NOT MET against 12.6.
+- Middle and ring tips are before the housing's front by 6.7 and 4.2 mm (19.5 and 22.1 mm outside the barrel's
+  circle, 14.8 and 31.5 outside the flash window).
+
+So of the three: the first fails the closing by its index (5.2 mm) and has its palm 9.1 mm off; the second fails the
+closing by its little finger (8.6 mm) and the palm's 12.6; the third closes clear on both tiers but its palm stands
+19.2 mm off, it holds one place of 61 by the sleeve, and one of its fingers is before the housing's front. The reach
+is NOT MET on all three (0.666 m at the least against 0.56 m).
