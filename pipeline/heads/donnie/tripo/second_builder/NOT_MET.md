@@ -3381,3 +3381,27 @@ WHERE MY LIST STANDS after these counts (STATED from this file): each item in th
 has a rule counted and a held rule counted, and each reads red on a bar written before its count: rough brows (M, N), film
 brows (K, L, M, S), rough ears (R, RH), rough hairline (Q, QH, QH2), film ears (R, RHF). The other items stand under rulings
 that stop a build (the lids rows, rows 1 to 3, the saw-teeth, m507 and q1, the found things, the older rows).
+
+## 2:59 PM MT, Dec 10: the rough hairline: ONE more forecast by counts (rule QH3), words pushed BEFORE the count; NO build
+
+Why: the moved tip's read is whole (points 44 to 55 of B5926_NAMES_AND_ONE_FILE_AT_A_TIME.md). At 1:20 PM the two counts left
+one thing UNKNOWN: whether any rule meets bar 1 and bar 5 together. The words of 1:20 PM said no further rule is worded on
+THAT count; this is a new count, a forecast by counts alone, as B5863 (1) asks before any further rule is worded ("A further
+rule is worded only if its forecast by counts meets all five bars; no build before a ruling"). The ONE build stays unspent.
+
+THE FORECAST, rule QH3, in words (in memory alone; the rough 0ede6f9a alone; no head file written): rule QH as at 1:09 PM.
+Then passes, at most 16: the four seat reads (26.3 and 13.3, each again mirrored) are counted with the moves as they stand.
+The eight cells of bars 4 and 5 are, in each read, the px of ours nearer over 3 mm and the px of his nearer over 3 mm. If no
+cell stands over its standing count the passes end. Else, for each cell over standing, each px in the cell now and not at
+standing (came) and each px in it at standing and not now (went) is given to the moved places that are corners of the head
+triangle in front in that px; a place's gain is came less went over the cells that stand over standing in that pass; the
+moves of the places with a gain over 0 are multiplied by 0.75; the holds of QH are run again; the next pass begins. The
+passes also end when no moved place has a gain over 0. Nothing else would move: no shape, no normal, no paint, no index, no
+other draw, no film byte.
+
+THE BARS: the five of 4:12 AM, word for word, not moved (as written at 1:09 PM above).
+If a bar reads red: I write which and by how much; no further rule of this kind is worded; nothing is built. If every bar
+reads met: I mail the count and word the rule for the lead; a build is the lead's to rule (B5863 (1), B5878 (3), B5893 (4)).
+STATED beforehand: QH read red on bar 5 by 48 and 55 px; QH2 read red on bar 1 by 5 points and 0.08 mm and on bar 5 by 13 px.
+Whether QH3 meets all five is UNKNOWN before the count. A check of the tool on itself: its standing cells and its cells
+before the first pass must read as job 1139's for rule QH (mirrored: 530 against 482; 1,976 against 1,921).
