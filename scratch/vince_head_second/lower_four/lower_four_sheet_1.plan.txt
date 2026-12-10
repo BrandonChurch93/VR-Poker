@@ -1,0 +1,14 @@
+lower_four_sheet_1.plan.txt -- the ONE sheet by lot of the lead's B5805 (6) for the scratch build "the lower four" (film).
+Written by /root/vince_head_second, clock read 4:40:41 AM MT, Dec 10, 2026, before the sheet's tool exists. No draw is made for it.
+WHAT IT HOLDS: one PNG, every row at drawn size. Cells cut 640 x 400 from the 1280 x 720 stills in hand: draw A (the placed film,
+blob ce2108cb) and draw B (the made film, blob 4bcaaff2). Pairs: the close cut at rest, the smile, the laugh's peak and the widest
+speech shape; seat 1 at rest, the smile and the laugh's peak: 7 rows, in each the made beside the placed, the side by lot.
+Seat 1 at the speech shape is NOT a pair: the two draws' stills are byte for byte one file there (sha256 3859dce6161a13b6.. both).
+One row more shows one of the 7 again with its sides changed (which, by lot). One row shows the same picture twice (the null row;
+its still and its build by lot). 9 rows, their order by lot. All lots by os.urandom.
+ON THE SHEET: the rows' numbers and nothing else: no word, no letter over a side, no name of a file or a build.
+THE KEY is written outside the tree, is not pushed, and stays with me (B5805 (6)).
+ASKED OF THE READERS (two fresh, through /root/sheet_clerk; the same words to both): for each row, are the two pictures the same
+or not; if not, where they differ and what is seen there in the left and in the right; whether anything light shows between the
+lips where they are shut; whether a dark mark stands on or beside a lip. No word of mine names a side or a build.
+NO BAR OF NUMBERS is set on the answers by me; the lead rules on them. Nothing is placed before the lead's word.
