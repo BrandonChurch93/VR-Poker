@@ -1,0 +1,10 @@
+start 1:45:34 PM free 2790 MB; drawer ss; tier rough; page 3ee7ed37, 0 files differing; trials: showcase_hunk_alone=/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/b5926/halving_blink/edc07ed8f_to_8bee29fbf_showcase_json.patch
+showcase_hunk_alone: the patch laid alone on my page; 1 files differing:  M config/showcase.json  1:45:34 PM
+showcase_hunk_alone n.held.rough.26.ss exit 0 1:45:54 PM
+showcase_hunk_alone wb.held.rough.26.ss exit 0 1:46:13 PM
+showcase_hunk_alone blink.rough.ss exit 0 1:47:07 PM
+showcase_hunk_alone held.rough.26.ss lid_edge exit 0 1:47:12 PM
+showcase_hunk_alone held.rough.26.ss lid_edge_lamp_left_out exit 0 1:47:16 PM
+showcase_hunk_alone pagerows (blink) exit 0 1:47:21 PM
+showcase_hunk_alone: put back; 0 files differing 1:47:21 PM
+trees: j2 0 main-tracked 0 files differing; free 2791 MB; done 1:47:21 PM

@@ -511,3 +511,22 @@ picture's left.
     174, 204, 0. Rows whose word differs between the two runs: 0. Report: `b5926/new_tip_3d532969/unit/`.
     So the unit rows of B5910 (3) (shapes.test's 22 rows red on the tip alone; head.test's row on the tip's own film) stand
     on 3d532969 as written there. No test was changed, skipped or given more time. Not mended.
+
+## Added 1:48 PM MT, Dec 10, after job 1144 (MEASURED): the showcase.json hunk of 8bee29fbf alone on my page (point 43)
+
+48. Job 1144 (rough, swiftshader, the standing pair, one draw each): the one hunk of config/showcase.json that 8bee29fbf
+    brought (headShare 0.6 to 0.8, eyeComfortDegrees.yaw 22 to 10), laid ALONE on my page by git apply (1 file differing;
+    put back to 0 after):
+
+    | page | cards, far eye | held look, lamp left out, the two eyes | lamp px left out | blink, ball px showing |
+    |---|---|---|---|---|
+    | my page with the showcase.json hunk alone (job 1144) | 146; 10, 1.0, 0.5, 0 | 412, 1.0, 2.0 at column 581, 0 and 465, 0.5, 1.0, 0 | 89 | 1, 1 |
+    | my page with c1c16b694's live.ts lines alone (job 1135, point 38) | 146; 10, 1.0, 0.5, 0 | 412, 1.0, 2.0 at column 581, 0 and 465, 0.5, 1.0, 0 | 89 | 1, 1 |
+    | my page as it stands | 144; 10, 1.0, 0.5, 0 | 397, 1.0, 1.0, 0 and 492, 0.5, 1.0, 0 | 110 | 1, 0 |
+
+    So the two roads to Donnie's head share 0.80 and eye comfort yaw 10 (showcase.json, live.ts) read alike on my page,
+    cell for cell: the blink 1, 1 and the held look's upper edge 2.0 at column 581. Reports: `b5926/showcase_hunk_alone/`.
+49. What is still not placed: the line reads 2, 1 from place 306 on and 1, 0 at place 307; with the head share's change
+    alone my page reads 1, 1. So one px on the first eye in the blink comes only with that change AND other files of the
+    line between place 448 and place 307 together. Which files: UNKNOWN. It is one px, on the swiftshader drawer alone
+    (on gl the blink reads 0, 0 on the tip and on my page, B5910 (2)). I read it no further without a word.
