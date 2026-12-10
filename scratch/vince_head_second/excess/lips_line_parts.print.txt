@@ -1,0 +1,86 @@
+lips_line_parts.print.txt -- the lead's B5955 (4): the lips' line's number R1 by its parts, on three held states and both tiers; no draw, no page. Notes (terms, states, the table's columns, control) and tool pushed before the run. Written 12:35:08 PM MT, Dec 10. No line of this print is cut. No word on how a state reads to the eye.
+BEFORE 12:32:35 PM: mem avail 7113 MB; root free 1939M; shm free 3896M
+stderr of the run: 0 B
+
+TABLE 1: state | tier | row y | the 7 row means y 363..369 | middle column | y1 | ln | up | low | lp | sh = share | bar | short by | ln that would meet at this lp | ln over it by | lp that would meet at this ln | lp short of it by | against film BARE: ln, up, low | control
+BARE | film  | 366 | 123.0 86.4 69.4 56.2 126.8 132.7 130.7 | x 637 | 366 | 43.0 | 72.9 | 133.3 | 103.1 | 0.583 | 0.51 MET | -0.073 | 50.5 | -7.5 | 87.8 | -15.3 | ln +0.0, up +0.0, low +0.0 | CONTROL the tool's own share 0.583, row 366: THE SAME
+BARE | rough | 365 | 106.0 85.0 64.6 89.7 143.6 141.0 132.6 | x 646 | 366 | 59.6 | 74.1 | 157.1 | 115.6 | 0.484 | 0.51 NOT MET | +0.026 | 56.6 | +3.0 | 121.7 | +6.1 | ln +16.6, up +1.2, low +23.9 | CONTROL the tool's own share 0.484, row 365: THE SAME
+C    | film  | 365 | 139.8 114.4 77.6 104.8 132.0 131.4 114.8 | x 641 | 365 | 79.7 | 155.2 | 126.7 | 140.9 | 0.434 | 0.51 NOT MET | +0.076 | 69.1 | +10.7 | 162.7 | +21.7 | ln +36.7, up +82.3, low -6.6 | CONTROL the tool's own share 0.434, row 365: THE SAME
+C    | rough | 365 | 125.9 102.1 72.4 135.8 141.2 131.1 117.2 | x 637 | 365 | 65.0 | 104.8 | 139.2 | 122.0 | 0.467 | 0.51 NOT MET | +0.043 | 59.8 | +5.2 | 132.7 | +10.6 | ln +22.0, up +32.0, low +5.9 | CONTROL the tool's own share 0.467, row 365: THE SAME
+P00  | film  | 365 | 134.1 104.4 72.9 81.0 128.2 133.9 124.3 | x 641 | 365 | 73.8 | 147.4 | 119.2 | 133.3 | 0.447 | 0.51 NOT MET | +0.063 | 65.3 | +8.5 | 150.6 | +17.3 | ln +30.8, up +74.6, low -14.0 | CONTROL the tool's own share 0.447, row 365: THE SAME
+P00  | rough | 365 | 117.7 96.7 69.7 108.2 136.0 139.7 121.9 | x 637 | 365 | 63.0 | 98.6 | 135.5 | 117.0 | 0.462 | 0.51 NOT MET | +0.048 | 57.4 | +5.6 | 128.6 | +11.5 | ln +20.0, up +25.8, low +2.2 | CONTROL the tool's own share 0.462, row 365: THE SAME
+
+TABLE 2: x | y1 | ln | up | low | lp | sh | ln over 0.49 * lp by | what the px shows by the raster, kind:cells of 64 (no stick, body, room or light is drawn by the raster)
+kinds: 0 = nothing; 1 = showing skin, its own paint; 2 = showing skin, FLAT paint; 3 = skin behind the lips, its own paint; 4 = skin behind the lips, FLAT paint, the line's own points alone; 5 = upper teeth; 6 = lower teeth; 7 = gums; 8 = tongue; 9 = lining; 10 = another part; 11 = an eyeball; 12 = skin behind the lips, FLAT paint, a corner OFF the line
+== BARE film | row y 366 | medians over the 11 columns (no bar): ln 43.0, up 84.1, low 127.8, lp 111.7 | columns of 11 with sh no less than 0.51: 6 | still /tmp/vh/lower4/drawB/vince_film_seat_rest.png | pose /tmp/vh/pw/restb.film.json
+   x 637 | 366 |   43.0 |   72.9 |  133.3 |  103.1 | 0.583 |   -7.5 | up px 1:64 ; line px 3:60,12:4 ; low px 1:64   <- the middle column
+   x 638 | 366 |   33.0 |   74.1 |  130.3 |  102.2 | 0.677 |  -17.0 | up px 1:64 ; line px 3:64 ; low px 1:64
+   x 639 | 366 |   40.8 |   78.3 |  126.8 |  102.5 | 0.602 |   -9.4 | up px 1:64 ; line px 3:60,12:4 ; low px 1:64
+   x 640 | 366 |   57.9 |   84.1 |  127.7 |  105.9 | 0.453 |   +6.0 | up px 1:64 ; line px 3:56,12:8 ; low px 1:64
+   x 641 | 365 |   69.9 |  134.6 |  118.0 |  126.3 | 0.447 |   +8.0 | up px 1:64 ; line px 1:43,3:21 ; low px 3:37,12:15,1:12
+   x 642 | 365 |   66.5 |  138.7 |  114.2 |  126.4 | 0.474 |   +4.6 | up px 1:64 ; line px 3:38,1:26 ; low px 3:55,12:9
+   x 643 | 365 |   68.9 |  139.5 |  113.4 |  126.4 | 0.455 |   +7.0 | up px 1:64 ; line px 3:41,1:23 ; low px 3:57,12:7
+   x 644 | 365 |   69.9 |  135.7 |  127.8 |  131.7 | 0.470 |   +5.3 | up px 1:64 ; line px 1:41,3:23 ; low px 3:38,12:16,1:10
+   x 645 | 366 |   36.5 |   89.1 |  138.0 |  113.5 | 0.679 |  -19.2 | up px 1:64 ; line px 3:64 ; low px 1:64
+   x 646 | 366 |   25.5 |   82.1 |  141.2 |  111.7 | 0.772 |  -29.2 | up px 1:64 ; line px 3:64 ; low px 1:64
+   x 647 | 366 |   39.8 |   76.8 |  143.0 |  109.9 | 0.638 |  -14.0 | up px 1:64 ; line px 3:64 ; low px 1:64
+== BARE rough | row y 365 | medians over the 11 columns (no bar): ln 61.0, up 91.6, low 146.4, lp 115.6 | columns of 11 with sh no less than 0.51: 3 | still /tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png | pose /tmp/vh/pw/restb.rough.json
+   x 637 | 365 |   60.3 |   91.6 |  135.6 |  113.6 | 0.469 |   +4.6 | up px 1:64 ; line px 3:64 ; low px 1:46,3:18
+   x 638 | 366 |   54.1 |   74.8 |  139.2 |  107.0 | 0.495 |   +1.7 | up px 1:64 ; line px 3:64 ; low px 1:64
+   x 639 | 366 |   63.9 |   78.0 |  146.4 |  112.2 | 0.430 |   +9.0 | up px 1:54,3:10 ; line px 3:64 ; low px 1:64
+   x 640 | 366 |   65.7 |   84.4 |  140.5 |  112.4 | 0.415 |  +10.6 | up px 1:37,3:27 ; line px 3:61,12:3 ; low px 1:64
+   x 641 | 365 |   76.0 |  119.4 |  140.9 |  130.1 | 0.416 |  +12.2 | up px 1:64 ; line px 3:64 ; low px 3:42,1:21,12:1
+   x 642 | 365 |   62.1 |  122.4 |  151.4 |  136.9 | 0.547 |   -5.0 | up px 1:64 ; line px 3:64 ; low px 3:57,1:7
+   x 643 | 365 |   55.4 |  118.4 |  146.4 |  132.4 | 0.581 |   -9.4 | up px 1:64 ; line px 3:64 ; low px 3:59,1:5
+   x 644 | 365 |   61.0 |  113.5 |  155.7 |  134.6 | 0.547 |   -5.0 | up px 1:64 ; line px 3:50,1:14 ; low px 3:44,1:19,12:1
+   x 645 | 365 |   61.9 |  110.8 |  139.4 |  125.1 | 0.505 |   +0.6 | up px 1:64 ; line px 1:34,3:30 ; low px 3:28,1:27,12:9
+   x 646 | 366 |   59.6 |   74.1 |  157.1 |  115.6 | 0.484 |   +3.0 | up px 1:64 ; line px 3:64 ; low px 1:64   <- the middle column
+   x 647 | 366 |   59.1 |   72.3 |  155.1 |  113.7 | 0.480 |   +3.4 | up px 1:64 ; line px 3:64 ; low px 1:64
+== C film | row y 365 | medians over the 11 columns (no bar): ln 74.8, up 143.4, low 129.5, lp 137.4 | columns of 11 with sh no less than 0.51: 0 | still /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png | pose /tmp/vh/joinrest/L_C_film/restb.film.json
+   x 637 | 365 |   71.9 |  113.0 |  132.2 |  122.6 | 0.414 |  +11.8 | up px 1:64 ; line px 1:48,3:16 ; low px 1:59,3:5
+   x 638 | 365 |   71.9 |  122.7 |  129.5 |  126.1 | 0.430 |  +10.1 | up px 1:64 ; line px 1:48,3:16 ; low px 1:59,3:5
+   x 639 | 365 |   72.1 |  132.7 |  125.7 |  129.2 | 0.442 |   +8.8 | up px 1:64 ; line px 1:54,3:10 ; low px 1:64
+   x 640 | 365 |   74.8 |  143.4 |  127.0 |  135.2 | 0.447 |   +8.5 | up px 1:64 ; line px 1:64 ; low px 1:64
+   x 641 | 365 |   79.7 |  155.2 |  126.7 |  140.9 | 0.434 |  +10.7 | up px 1:64 ; line px 1:64 ; low px 1:61,3:3   <- the middle column
+   x 642 | 365 |   86.1 |  157.0 |  125.6 |  141.3 | 0.391 |  +16.8 | up px 1:64 ; line px 1:61,3:3 ; low px 1:46,3:16,12:2
+   x 643 | 365 |   87.1 |  155.2 |  128.6 |  141.9 | 0.386 |  +17.5 | up px 1:64 ; line px 1:58,3:6 ; low px 1:46,3:18
+   x 644 | 365 |   83.9 |  152.2 |  133.2 |  142.7 | 0.412 |  +14.0 | up px 1:64 ; line px 1:64 ; low px 1:61,3:3
+   x 645 | 365 |   79.0 |  143.4 |  138.0 |  140.7 | 0.438 |  +10.1 | up px 1:64 ; line px 1:64 ; low px 1:64
+   x 646 | 365 |   74.8 |  133.6 |  141.2 |  137.4 | 0.456 |   +7.5 | up px 1:64 ; line px 1:60,3:4 ; low px 1:64
+   x 647 | 365 |   72.6 |  129.1 |  145.0 |  137.0 | 0.470 |   +5.4 | up px 1:64 ; line px 1:56,3:8 ; low px 1:64
+== C rough | row y 365 | medians over the 11 columns (no bar): ln 69.9, up 127.6, low 138.4, lp 133.5 | columns of 11 with sh no less than 0.51: 1 | still /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png | pose /tmp/vh/joinrest/L_C_rough/restb.rough.json
+   x 637 | 365 |   65.0 |  104.8 |  139.2 |  122.0 | 0.467 |   +5.2 | up px 1:64 ; line px 3:35,1:29 ; low px 1:64   <- the middle column
+   x 638 | 365 |   69.9 |  104.6 |  138.4 |  121.5 | 0.425 |  +10.3 | up px 1:64 ; line px 1:40,3:24 ; low px 1:64
+   x 639 | 365 |   72.9 |  115.8 |  140.4 |  128.1 | 0.431 |  +10.1 | up px 1:64 ; line px 3:36,1:28 ; low px 1:64
+   x 640 | 365 |   78.0 |  127.6 |  135.7 |  131.7 | 0.408 |  +13.5 | up px 1:64 ; line px 3:52,1:12 ; low px 1:64
+   x 641 | 365 |   88.1 |  147.6 |  133.7 |  140.6 | 0.374 |  +19.2 | up px 1:64 ; line px 3:63,1:1 ; low px 1:64
+   x 642 | 365 |   77.0 |  140.6 |  143.4 |  142.0 | 0.458 |   +7.4 | up px 1:64 ; line px 3:62,1:2 ; low px 1:58,3:6
+   x 643 | 365 |   68.9 |  132.4 |  134.7 |  133.5 | 0.484 |   +3.5 | up px 1:64 ; line px 3:37,1:27 ; low px 1:58,3:6
+   x 644 | 365 |   70.9 |  129.4 |  136.6 |  133.0 | 0.467 |   +5.7 | up px 1:64 ; line px 1:53,3:11 ; low px 1:64
+   x 645 | 365 |   69.9 |  139.6 |  138.0 |  138.8 | 0.497 |   +1.8 | up px 1:64 ; line px 1:64 ; low px 1:64
+   x 646 | 365 |   68.1 |  126.7 |  158.0 |  142.4 | 0.521 |   -1.6 | up px 1:64 ; line px 1:64 ; low px 1:64
+   x 647 | 365 |   68.4 |  116.0 |  155.0 |  135.5 | 0.496 |   +2.0 | up px 1:64 ; line px 1:56,3:8 ; low px 1:64
+== P00 film | row y 365 | medians over the 11 columns (no bar): ln 71.9, up 137.4, low 128.7, lp 132.6 | columns of 11 with sh no less than 0.51: 1 | still /tmp/vh/joinrest/L_P00_film/vince_film_seat_rest.png | pose /tmp/vh/joinrest/L_P00_film/restb.film.json
+   x 637 | 365 |   71.9 |  105.6 |  128.9 |  117.2 | 0.387 |  +14.4 | up px 1:64 ; line px 1:32,3:32 ; low px 3:32,1:31,12:1
+   x 638 | 366 |   63.5 |   85.4 |  130.0 |  107.7 | 0.410 |  +10.8 | up px 1:64 ; line px 3:56,12:8 ; low px 1:64
+   x 639 | 365 |   70.9 |  128.6 |  123.9 |  126.3 | 0.439 |   +9.0 | up px 1:64 ; line px 1:42,3:22 ; low px 1:36,3:28
+   x 640 | 365 |   71.9 |  137.4 |  127.8 |  132.6 | 0.458 |   +6.9 | up px 1:64 ; line px 1:56,3:8 ; low px 1:40,3:16,12:8
+   x 641 | 365 |   73.8 |  147.4 |  119.2 |  133.3 | 0.447 |   +8.5 | up px 1:64 ; line px 1:62,3:2 ; low px 1:35,3:24,12:5   <- the middle column
+   x 642 | 365 |   75.8 |  151.2 |  117.3 |  134.3 | 0.436 |  +10.0 | up px 1:64 ; line px 1:48,3:16 ; low px 3:43,1:20,12:1
+   x 643 | 365 |   76.0 |  151.2 |  117.4 |  134.3 | 0.434 |  +10.2 | up px 1:64 ; line px 1:45,3:19 ; low px 3:42,1:20,12:2
+   x 644 | 365 |   75.8 |  147.4 |  128.7 |  138.0 | 0.451 |   +8.1 | up px 1:64 ; line px 1:62,3:2 ; low px 1:36,3:24,12:4
+   x 645 | 365 |   73.8 |  138.4 |  137.5 |  137.9 | 0.465 |   +6.2 | up px 1:64 ; line px 1:62,3:2 ; low px 1:43,3:13,12:8
+   x 646 | 366 |   58.4 |  103.6 |  141.8 |  122.7 | 0.524 |   -1.8 | up px 1:64 ; line px 3:63,12:1 ; low px 1:64
+   x 647 | 365 |   69.9 |  122.1 |  142.4 |  132.3 | 0.472 |   +5.1 | up px 1:64 ; line px 1:42,3:22 ; low px 1:40,3:24
+== P00 rough | row y 365 | medians over the 11 columns (no bar): ln 67.1, up 119.7, low 138.5, lp 128.0 | columns of 11 with sh no less than 0.51: 0 | still /tmp/vh/joinrest/L_P00_rough/vince_rough_seat_rest.png | pose /tmp/vh/joinrest/L_P00_rough/restb.rough.json
+   x 637 | 365 |   63.0 |   98.6 |  135.5 |  117.0 | 0.462 |   +5.6 | up px 1:64 ; line px 3:47,1:17 ; low px 1:60,3:4   <- the middle column
+   x 638 | 365 |   65.9 |   97.4 |  121.5 |  109.4 | 0.398 |  +12.3 | up px 1:64 ; line px 3:39,1:25 ; low px 1:52,3:12
+   x 639 | 366 |   66.9 |   84.4 |  150.0 |  117.2 | 0.429 |   +9.5 | up px 1:64 ; line px 3:61,12:3 ; low px 1:64
+   x 640 | 365 |   76.0 |  119.7 |  136.3 |  128.0 | 0.406 |  +13.3 | up px 1:64 ; line px 3:64 ; low px 1:48,3:15,12:1
+   x 641 | 365 |   81.9 |  135.3 |  128.5 |  131.9 | 0.379 |  +17.3 | up px 1:64 ; line px 3:64 ; low px 1:43,3:21
+   x 642 | 365 |   74.8 |  136.6 |  135.5 |  136.0 | 0.450 |   +8.1 | up px 1:64 ; line px 3:64 ; low px 3:34,1:30
+   x 643 | 365 |   67.9 |  126.6 |  139.2 |  132.9 | 0.489 |   +2.8 | up px 1:64 ; line px 3:52,1:12 ; low px 3:34,1:30
+   x 644 | 365 |   67.1 |  121.5 |  145.0 |  133.3 | 0.496 |   +1.8 | up px 1:64 ; line px 1:38,3:26 ; low px 1:42,3:22
+   x 645 | 365 |   67.9 |  124.7 |  138.5 |  131.6 | 0.484 |   +3.4 | up px 1:64 ; line px 1:60,3:4 ; low px 1:48,3:16
+   x 646 | 366 |   59.6 |   86.4 |  150.8 |  118.6 | 0.497 |   +1.5 | up px 1:64 ; line px 3:64 ; low px 1:64
+   x 647 | 365 |   66.4 |  108.0 |  143.0 |  125.5 | 0.471 |   +4.9 | up px 1:64 ; line px 1:44,3:20 ; low px 1:60,3:4
