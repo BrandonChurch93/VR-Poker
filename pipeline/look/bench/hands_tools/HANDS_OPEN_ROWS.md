@@ -48,3 +48,40 @@ tests/hands.normal-sign.test.ts (browser): 2 failed, 3 passed. Left and right fi
 ## Closed by name
 
 - The thumb (B5811, 1). The camera's place (B5662).
+
+## Added 08:25 MT: read or closed since this page was written (no row above is taken away)
+
+STATED here means carried from my own reads pushed on this branch this morning, by their file's name; none is
+measured again for this page.
+
+### The sleeve's dents: two rows opposed on today's mesh (by sums; not shown for every mesh)
+
+| row | bar | on what stands (ad2d9f1e) | with the dent pass as the joined tip holds it (build b96314da, closed NOT MET by name) |
+|---|---|---|---|
+| the fold row (tests/hands.sleeve-folds.test.ts) | rough 3 and 3, film 4 and 4 | 0, 0, 0, 0: NOT MET | 3, 3, 4, 4 |
+| the ribs' row (tests/hands.sleeve-rib-turn.test.ts) | no edge over 34 degrees | 0 (30.7), 0 (33.1), 0 (28.1), 0 (28.1) | 99 (72.9), 65 (63.3), 281 (66.2), 187 (64.1): red 4 of 4 |
+
+- Thirteen forms of the dent, by sum: none holds both rows (SLEEVE_DENT_FORMS_READ.md).
+- More rings: no form reads 0 on all four at twice or three times the rings; the count rises on the left rough
+  sleeve (SLEEVE_DENT_RINGS_READ.md).
+- A dent laid only on calm cloth: the calm cloth is one joined field a sleeve, and a dent at the fold row's least
+  depth raises a calm edge by 36 to 52 degrees where 14 is the room (SLEEVE_DENT_CALM_READ.md).
+- The dents run along the weave's rib, as named: fold row 2, 3, 4, 4 at best; ribs 0 on all four only with the
+  quads' other cut and twice the rings (SLEEVE_DENT_ROAD_C_READ.md). With the pass's slow swell left out (a read
+  beside, not named before its sum): 3, 3, 4, 4 from 2.64 to 2.94 mm and ribs 0 on all four with the other cut and
+  twice the rings, which is outside the rough hands' share of triangles as the source stands
+  (SLEEVE_RINGS_SHARE_READ.md). The cut can be set by a build (SLEEVE_CUT_READ.md).
+- The joined tip bfa3d3fa holds the dent pass and no ribs' row; its four hand files read 98, 65, 312 and 197 edges
+  over 34 degrees by rib_turn.py. On the lead's list for the join.
+
+### Closed by name since
+
+- The cloth's groove build 35fe7a09: not taken, not placed; row 831 stays red by name at 134 (B5844).
+- The rest's move eb19a90a: closed red; the hands' rest is not moved (B5865).
+- The dent build b96314da: closed NOT MET by name (B5890).
+- A second grain build in the normal layer of that form (B5831); the occlusion road (B5791).
+
+### Still UNKNOWN
+
+- How any dent of these sums reads against H5 by eye: nothing was drawn for them.
+- Whether the two rows are opposed on every mesh.
