@@ -1,0 +1,2 @@
+tri56.py: the check: 43155 and 43156 on VT102f, points outside of 45: 16, 9 (pre104.out: 16, 8): NOT MET
+tri56.py: the check is NOT MET: the read is void
