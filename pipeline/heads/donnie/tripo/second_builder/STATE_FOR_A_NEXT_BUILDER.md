@@ -795,3 +795,5 @@ State at 12:29 PM MT, Dec 9:
 - 2:29 AM MT, Dec 10: job 1024, the same read at 13.3 (NOT_MET.md, last part). m507: x1 answered 2:28 AM; both readers find the
   corner pockets in the same file in all seven differing rows; the line went to the lead 2:28 AM; key and record unpushed until
   the lead's word. b3 not built. Next queue number 1025.
+- 2:32 AM MT, Dec 10: job 1025, where the px over 3 mm stand (NOT_MET.md, "Where"). Film: outer end of his left brow 279 px joined,
+  hairline's lock at x -24.5 171 px, outer end of his right brow 100 px. No build. Next queue number 1026.

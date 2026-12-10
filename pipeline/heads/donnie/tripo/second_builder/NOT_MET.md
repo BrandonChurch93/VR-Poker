@@ -1965,3 +1965,28 @@ chin 9 of 38,004 (0). Film, his farther over 1 mm (over 3): lids 2,136 (15), ear
 Rough, his nearer over 1 mm (over 3): hairline 19,805 (3,366), ears 8,881 (3,551), brow his left 6,150 (3,892), brow his right
 4,162 (2,302), lips 3,843 (129), nose 2,352 (98), lids 1,451 (47), chin 434 (1).
 STATED: the film's brows hold 25.1 % and 21.6 % of their px (by my sum), as at 26.3 (25.4 % and 21.9 %).
+
+### Where (job 1025; `where_from_the_seat_brandons_file_stands_before_a_head.py`, 9dc217dd5; proof `..._standing.json`, 0 files differing)
+
+MEASURED at 26.3, the joined places of px where his file stands over 3 mm nearer the seat, the largest of each part
+(px; box in the picture x0, y0, x1, y1; middle in the head's frame x, y, z mm; greatest mm):
+
+Film:
+- brow his left, 322 px in 5 places: 279 px at 879, 337, 903, 351; head 59.8, 29.6, 14.4 (x 53.2 to 65.9); 5.59. Then 35 px, head 44.1, 26.7, 22.5; 3.42.
+- brow his right, 187 px in 5 places: 100 px at 687, 347, 704, 356; head -64.2, 27.8, 11.9 (x -70.0 to -55.4); 5.46. Then 65 px, head -24.1, 32.0, 26.6; 4.13.
+- hairline, 316 px in 66 places: 171 px at 730, 244, 781, 281; head -24.5, 79.6, 12.2; 8.73. Then 40 px, head 4.8, 86.4, 10.3; 8.08.
+- ears, 70 px in 29 places: the largest 16 px, head 111.1, -3.5, -115.9; 8.58.
+- lips, 44 px in 3 places, each 1 px high on the picture's rows 545 and 546: 26 px, head 1.0, -89.4, 31.3; 7.59; 13 px; 5 px.
+- nose 7 px in 7 places; lids 0; chin 0.
+
+Rough:
+- brow his left, 986 px in 2 places: 895 px at 844, 337, 911, 352; head 52.8, 29.8, 17.3 (x 34.2 to 69.8); 6.90.
+- brow his right, 603 px in 7 places: 380 px, head -46.4, 30.5, 21.7 (x -69.5 to -33.6); 7.85. Then 110 px and 96 px.
+- hairline, 1,187 px in 59 places: 208 px, head -79.5, 96.7, -33.7; 34.57. Then 104 px; 30.35.
+- ears, 878 px in 23 places: 513 px at 1010, 364, 1043, 426; head 116.3, 10.6, -112.4; 19.73. Then 195 px; 29.97.
+- nose 28 px in 14 places (greatest 15.93); lips 19 px in 2 places (head x -40.9 and 41.7, y -83); lids 5 px; chin 0.
+
+STATED: the film's largest joined place in a face part is the outer end of his left brow (279 px), then the film hairline's lock at
+x -24.5 (171 px), then the outer end of his right brow (100 px). The film lips' 44 px lie on the mouth's line at y -89 (the seat
+sees in between the lips where his file is one closed skin); that is the mouth's, where I build nothing. The rough is not moved
+toward the film (B5258); its places are read and not mended.
