@@ -1,0 +1,12 @@
+sum5.py: the roof sum's check with the page's grade backward and forward (BARS_s5.md)
+(S0) the base still vt95w_was reads [29.5354, 157, 189, 19, 35.9199, 388, 586, 0.7363]; sum3.linear.out's print of ad91a0d7's drawn still [29.5354, 157.0, 189.0, 19.0, 35.9199, 388.0, 586.0, 0.7363]: MET
+(S1) laugh: the grade backward then forward on the opening's 272 px: px off by over 1 level in a channel 0, off by 1 0, the greatest 0; px of the opening with a channel at 0 in the still: 0
+(S1) wide: the grade backward then forward on the opening's 802 px: px off by over 1 level in a channel 0, off by 1 0, the greatest 0; px of the opening with a channel at 0 in the still: 1
+(S1): MET
+VT93r, SUMMED: (g1) rows at the full value 2 (limit 2); the laugh: middle luma 40.0124 (limit 41.4488), under 35 6 (0.0221; limit 0.2589), under 70 186 (0.6838; limit 0.8274), (h3) 21 (limit 19), lining 38.7 under tongue 88.8; the widest speech: middle luma 48.2138 (limit 42.6614), under 35 7 (0.0087; limit 0.1297), under 70 585 (0.7294; limit 0.7306), (d1) D 0.8618 (41.6 over 48.2; limit 0.8682), lining 44.8 under tongue 102.9
+   the drawn still read (sum3.linear.out): the laugh middle 40.1548, under 35 1, under 70 187, (h3) 20; the widest middle 47.4986, under 35 1, under 70 585, D 0.8754
+   (S2) VT93r: the laugh's middle luma -0.1424 (limit 0.5): in; (h3) +1 px (limit 0): OUT; D -0.0136 (limit 0.01): OUT. Beside, no bar: under 35 +5 and +6 px; under 70 -1 and +0 px; the widest's middle +0.7152
+VT92r, SUMMED: (g1) rows at the full value 4 (limit 2); the laugh: middle luma 42.0774 (limit 41.4488), under 35 5 (0.0184; limit 0.2589), under 70 184 (0.6765; limit 0.8274), (h3) 21 (limit 19), lining 39.5 under tongue 88.8; the widest speech: middle luma 50.4212 (limit 42.6614), under 35 5 (0.0062; limit 0.1297), under 70 585 (0.7294; limit 0.7306), (d1) D 0.8888 (45.1 over 50.7; limit 0.8682), lining 47.3 under tongue 102.9
+   the drawn still read (sum3.linear.out): the laugh middle 42.0774, under 35 0, under 70 186, (h3) 21; the widest middle 49.7060, under 35 1, under 70 585, D 0.8977
+   (S2) VT92r: the laugh's middle luma +0.0000 (limit 0.5): in; (h3) +0 px (limit 0): in; D -0.0089 (limit 0.01): in. Beside, no bar: under 35 +5 and +4 px; under 70 -2 and +0 px; the widest's middle +0.7152
+(S2): NOT MET: the sum gives NO FORECAST; no table, no second model
