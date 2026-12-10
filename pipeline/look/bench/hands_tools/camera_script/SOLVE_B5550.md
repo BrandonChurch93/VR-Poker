@@ -487,3 +487,25 @@ MEASURED by me, by the sum and then on the drawn skin of both tiers; only the on
   by 19.5 and 22.1 mm and outside the flash window by 14.8 and 31.5 mm (9.8 asked).
 
 Prints: /tmp/wp/wrap/idx/sweep_KJ.txt, kskin_YJ18.txt, kskin_YJ22.txt, kskin_YK18.txt.
+
+## The palm on the second- and third-ranked holds, the hand moved along the palm's own way (a read, 22:24 MT Dec 9)
+
+MEASURED by me, by the sum and then on the drawn skin (film); no hold built. Only the hand's place along the palm's
+own way is changed (the second-ranked hold read with its little finger's curl 0.22, the curl at which it closes).
+
+- By the sum the palm's nearest point comes on by 0.9 mm for each 1 mm the hand moves, and the three holding tips'
+  middles come on by 0.7 to 0.9 mm with it. The second-ranked hold's three tips leave 9.5 mm at the first 2 mm
+  (9.4, 9.0, 8.7); the third-ranked hold's little finger at 4 mm (8.9) and its ring at 4 mm (9.2).
+- On the drawn skin at the place where the palm reads the bar:
+
+  | hold | moved, mm | palm, mm (12.6 asked) | inside on show, deepest mm | index inside at the press, mm (2.8 asked) |
+  |---|---|---|---|---|
+  | second-ranked | 4.5 | 12.8 | little 1.5, ring 1.8, middle 1.2 | 3.4 |
+  | third-ranked | 7.0 | 12.5 | little 0.8, ring 1.8 | 5.3 |
+
+- So the palm's bar is paid by the tips: where the palm stands at 12.6 mm, two or three holding tips' middles read
+  under 9.5 mm off with their skin 0.8 to 1.8 mm inside (within (C20)'s 2.8), and the index's last joint sinks 3.4
+  and 5.3 mm at the press (over 2.8). No one number mends the palm; it asks the fingers opened and the press's end
+  raised with the move, which is a solve of four or five numbers and no read of one.
+
+Prints: /tmp/wp/wrap/idx/psweep.txt, kskin_ZJ45.txt, kskin_ZH70.txt.
