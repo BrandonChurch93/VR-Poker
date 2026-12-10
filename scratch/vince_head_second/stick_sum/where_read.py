@@ -13,7 +13,7 @@ mask = band & (L >= 115) & (g >= 0.72*r) & (b >= 0.48*r)
 d = np.abs(A['with'] - A['no']).max(axis=2); lit = mask & (d > 12)
 lp = A['lip']; green = (lp[..., 1] > lp[..., 0] + 35) & (lp[..., 1] > lp[..., 2] + 35)
 print(f'{n} {t}: picture {W} x {H}; band x {x0}..{x1-1}, y {y0}..{y1-1}; mask px {int(mask.sum())}; mask lowest row {int(np.where(mask.any(axis=1))[0].max()) if mask.any() else None}; counted px {int(lit.sum())}')
-ys = np.where(mask.any(axis=1))[0]
+print(f'  mask px on rows 350 to 359: {int(mask[350:360].sum())} (by row: ' + ' '.join(f'{y}:{int(mask[y].sum())}' for y in range(350, 360)) + ')')
 print('  mask px by 16 rows: ' + ' '.join(f'{y}:{int(mask[y:y+16].sum())}' for y in range(y0, y1, 16)))
 if lit.any():
     yy, xx = np.where(lit); print(f'  counted px box x {xx.min()}..{xx.max()}, y {yy.min()}..{yy.max()}; of them stick px (green with the flat head) {int((lit & green).sum())}, not stick px {int((lit & ~green).sum())}')

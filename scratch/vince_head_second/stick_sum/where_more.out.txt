@@ -1,0 +1,24 @@
+W1 film: mask 40394 px of the band's 61440; joined patches of 50 px or more:
+   35109 px, x 160..479, y 173..345, mean R 192 G 151 B 130, G over R 0.786, B over R 0.674; counted px in it 0 (stick px 0, not 0); stick px lying over it 0
+   4255 px, x 292..398, y 168..219, mean R 175 G 130 B 111, G over R 0.742, B over R 0.636; counted px in it 0 (stick px 0, not 0); stick px lying over it 0
+   765 px, x 437..479, y 323..359, mean R 192 G 144 B 126, G over R 0.751, B over R 0.660; counted px in it 0 (stick px 0, not 0); stick px lying over it 0
+   116 px, x 176..206, y 339..359, mean R 179 G 129 B 112, G over R 0.724, B over R 0.625; counted px in it 0 (stick px 0, not 0); stick px lying over it 0
+   rows 350 to 359: 421 px, x 188..479
+W1 rough: mask 40098 px of the band's 61440; joined patches of 50 px or more:
+   33941 px, x 160..479, y 169..343, mean R 193 G 151 B 130, G over R 0.784, B over R 0.671; counted px in it 0 (stick px 0, not 0); stick px lying over it 0
+   4650 px, x 277..399, y 168..220, mean R 175 G 129 B 111, G over R 0.741, B over R 0.635; counted px in it 0 (stick px 0, not 0); stick px lying over it 0
+   929 px, x 431..479, y 318..359, mean R 202 G 154 B 137, G over R 0.764, B over R 0.678; counted px in it 0 (stick px 0, not 0); stick px lying over it 0
+   487 px, x 160..216, y 318..359, mean R 200 G 150 B 133, G over R 0.749, B over R 0.665; counted px in it 0 (stick px 0, not 0); stick px lying over it 0
+   rows 350 to 359: 584 px, x 188..479
+W2 film: mask 40394 px of the band's 61440; joined patches of 50 px or more:
+   35109 px, x 160..479, y 173..345, mean R 192 G 151 B 130, G over R 0.786, B over R 0.674; counted px in it 19 (stick px 0, not 19); stick px lying over it 0
+   4255 px, x 292..398, y 168..219, mean R 175 G 130 B 111, G over R 0.742, B over R 0.636; counted px in it 0 (stick px 0, not 0); stick px lying over it 0
+   765 px, x 437..479, y 323..359, mean R 192 G 144 B 126, G over R 0.751, B over R 0.660; counted px in it 35 (stick px 15, not 20); stick px lying over it 15
+   116 px, x 176..206, y 339..359, mean R 179 G 129 B 112, G over R 0.724, B over R 0.625; counted px in it 0 (stick px 0, not 0); stick px lying over it 0
+   rows 350 to 359: 421 px, x 188..479
+W2 rough: mask 40098 px of the band's 61440; joined patches of 50 px or more:
+   33941 px, x 160..479, y 169..343, mean R 193 G 151 B 130, G over R 0.784, B over R 0.671; counted px in it 0 (stick px 0, not 0); stick px lying over it 0
+   4650 px, x 277..399, y 168..220, mean R 175 G 129 B 111, G over R 0.741, B over R 0.635; counted px in it 0 (stick px 0, not 0); stick px lying over it 0
+   929 px, x 431..479, y 318..359, mean R 202 G 154 B 137, G over R 0.764, B over R 0.678; counted px in it 4 (stick px 2, not 2); stick px lying over it 2
+   487 px, x 160..216, y 318..359, mean R 200 G 150 B 133, G over R 0.749, B over R 0.665; counted px in it 0 (stick px 0, not 0); stick px lying over it 0
+   rows 350 to 359: 584 px, x 188..479

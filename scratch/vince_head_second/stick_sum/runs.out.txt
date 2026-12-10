@@ -1,0 +1,64 @@
+BEFORE 7:02:51 PM: A s 0 d 4.25 t -2 move 3.4800,1.4741,2.7888 | mem avail 7187 MB; root free 2785M; shm free 3979M
+laid: 84690690 0bb3ac5f 
+vitest exit 1 in 138 s
+tree back: ce2108cb b8de1b3f 
+MEASURED B4059 (a) Vince film C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=2356 visiblePickPx=2330 hiddenByLipPx=0 litStickOnTeethPx=35 teethYMax=359 hidBox=none
+MEASURED B4059 (a) Vince rough C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=2067 visiblePickPx=2067 hiddenByLipPx=0 litStickOnTeethPx=4 teethYMax=359 hidBox=none
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+AFTER 7:05:10 PM: mem avail 7185 MB; root free 2780M
+BEFORE 7:05:24 PM: B s 9 d 4.25 t -2 move -2.6651,5.1452,-2.6661 | mem avail 7192 MB; root free 2780M; shm free 3979M
+laid: 68e14fcc daf49e64 
+vitest exit 1 in 137 s
+tree back: ce2108cb b8de1b3f 
+MEASURED B4059 (a) Vince film C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=2293 visiblePickPx=2199 hiddenByLipPx=0 litStickOnTeethPx=52 teethYMax=359 hidBox=none
+MEASURED B4059 (a) Vince rough C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=1966 visiblePickPx=1966 hiddenByLipPx=0 litStickOnTeethPx=4 teethYMax=359 hidBox=none
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+AFTER 7:07:43 PM: mem avail 7168 MB; root free 2780M
+BEFORE 7:08:40 PM: C s 11 d 3.75 t -2 move -4.2710,5.9110,-4.3139 | mem avail 7182 MB; root free 2780M; shm free 3979M
+laid: a39a3872 d65d11e9 
+vitest exit 1 in 137 s
+tree back: ce2108cb b8de1b3f 
+MEASURED B4059 (a) Vince film C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=2264 visiblePickPx=2130 hiddenByLipPx=0 litStickOnTeethPx=48 teethYMax=359 hidBox=none
+MEASURED B4059 (a) Vince rough C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=1976 visiblePickPx=1976 hiddenByLipPx=0 litStickOnTeethPx=3 teethYMax=359 hidBox=none
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+AFTER 7:10:59 PM: mem avail 7191 MB; root free 2780M
+BEFORE 7:11:11 PM: D s 11 d 0 t -2 move -6.0733,5.5355,-7.5806 | mem avail 7183 MB; root free 2780M; shm free 3979M
+laid: 37d9a25c 02c21436 
+vitest exit 1 in 137 s
+tree back: ce2108cb b8de1b3f 
+MEASURED B4059 (a) Vince film C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=2198 visiblePickPx=2047 hiddenByLipPx=0 litStickOnTeethPx=22 teethYMax=359 hidBox=none
+MEASURED B4059 (a) Vince rough C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=1940 visiblePickPx=1940 hiddenByLipPx=0 litStickOnTeethPx=0 teethYMax=359 hidBox=none
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+AFTER 7:13:30 PM: mem avail 7178 MB; root free 2780M
+BEFORE 7:16:07 PM: W1 placed   | mem avail 7192 MB; root free 2780M; shm free 3979M
+laid: ce2108cb b8de1b3f 
+written 12183
+vitest exit 0 in 138 s
+tree back: ce2108cb b8de1b3f 
+MEASURED B4059 (a) Vince film C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=2299 visiblePickPx=2274 hiddenByLipPx=0 litStickOnTeethPx=0 teethYMax=359 hidBox=none
+MEASURED B4059 (a) Vince rough C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=2034 visiblePickPx=2034 hiddenByLipPx=0 litStickOnTeethPx=0 teethYMax=359 hidBox=none
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+334803 W1.film.alone.png 125006 W1.film.lip.png 388839 W1.film.no.png 395879 W1.film.with.png 292219 W1.rough.alone.png 117187 W1.rough.lip.png 397688 W1.rough.no.png 403394 W1.rough.with.png 
+AFTER 7:18:25 PM: mem avail 7183 MB; root free 2778M
+BEFORE 7:18:30 PM: W2 11 4.25 -2 | mem avail 7196 MB; root free 2777M; shm free 3979M
+move -4.0307,5.9610,-3.8783
+laid: 71d6282d b176a7e3 
+written 12183
+vitest exit 1 in 137 s
+tree back: ce2108cb b8de1b3f 
+MEASURED B4059 (a) Vince film C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=2273 visiblePickPx=2141 hiddenByLipPx=0 litStickOnTeethPx=54 teethYMax=359 hidBox=none
+MEASURED B4059 (a) Vince rough C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=1986 visiblePickPx=1986 hiddenByLipPx=0 litStickOnTeethPx=4 teethYMax=359 hidBox=none
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+334833 W2.film.alone.png 124764 W2.film.lip.png 388839 W2.film.no.png 394613 W2.film.with.png 292124 W2.rough.alone.png 117044 W2.rough.lip.png 397688 W2.rough.no.png 403143 W2.rough.with.png 
+AFTER 7:20:48 PM: mem avail 7175 MB; root free 2775M

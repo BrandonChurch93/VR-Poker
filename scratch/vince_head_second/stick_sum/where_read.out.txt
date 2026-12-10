@@ -1,0 +1,22 @@
+W1 film: picture 640 x 480; band x 160..479, y 168..359; mask px 40394; mask lowest row 359; counted px 0
+  mask px on rows 350 to 359: 421 (by row: 350:36 351:39 352:40 353:41 354:41 355:43 356:43 357:43 358:47 359:48)
+  mask px by 16 rows: 168:1930 184:2659 200:3186 216:2856 232:3565 248:4634 264:5058 280:4750 296:4227 312:3921 328:2952 344:656
+  stick px in the band: 124; box x 401..427, y 351..359; its highest px (x 402, y 351)
+W1 rough: picture 640 x 480; band x 160..479, y 168..359; mask px 40098; mask lowest row 359; counted px 0
+  mask px on rows 350 to 359: 584 (by row: 350:49 351:52 352:53 353:54 354:57 355:59 356:61 357:64 358:66 359:69)
+  mask px by 16 rows: 168:2096 184:2989 200:3328 216:2922 232:3765 248:4395 264:5038 280:4497 296:4080 312:3900 328:2238 344:850
+  stick px in the band: 36; box x 396..409, y 356..359; its highest px (x 397, y 356)
+W2 film: picture 640 x 480; band x 160..479, y 168..359; mask px 40394; mask lowest row 359; counted px 54
+  mask px on rows 350 to 359: 421 (by row: 350:36 351:39 352:40 353:41 354:41 355:43 356:43 357:43 358:47 359:48)
+  mask px by 16 rows: 168:1930 184:2659 200:3186 216:2856 232:3565 248:4634 264:5058 280:4750 296:4227 312:3921 328:2952 344:656
+  counted px box x 401..449, y 337..359; of them stick px (green with the flat head) 15, not stick px 39
+  counted px by row: 337:7 338:3 339:2 340:2 341:2 342:3 355:2 356:4 357:6 358:10 359:13
+  the counted px without the stick: R 198 G 150 B 126; luma 121..183
+  stick px in the band: 497; box x 399..444, y 339..359; its highest px (x 408, y 339)
+W2 rough: picture 640 x 480; band x 160..479, y 168..359; mask px 40098; mask lowest row 359; counted px 4
+  mask px on rows 350 to 359: 584 (by row: 350:49 351:52 352:53 353:54 354:57 355:59 356:61 357:64 358:66 359:69)
+  mask px by 16 rows: 168:2096 184:2989 200:3328 216:2922 232:3765 248:4395 264:5038 280:4497 296:4080 312:3900 328:2238 344:850
+  counted px box x 431..434, y 359..359; of them stick px (green with the flat head) 2, not stick px 2
+  counted px by row: 359:4
+  the counted px without the stick: R 212 G 157 B 139; luma 166..171
+  stick px in the band: 525; box x 384..432, y 337..359; its highest px (x 386, y 337)

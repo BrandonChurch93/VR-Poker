@@ -1,0 +1,18 @@
+== f.s0.d0.t0.log
+  film  reds 5 | i RED laugh+0.072 rest+0.063 | ii RED -1.94 | iii RED shown 0.2:2+0 0.3:2+0 | iv RED open 0.5:3 0.6:6 0.7:9 0.8:13 0.9:13 1.0:13 | v RED past -0.69 -1.30 -0.94 -0.81 maxup 1.28 maxlo 0.08
+  rough reds 5 | i RED laugh+0.081 rest+0.100 sideEye+0.072 | ii RED -2.46 | iii RED shown 0.2:2+0 | iv RED open 0.3:5 0.4:9 0.5:13 0.6:13 0.7:13 0.8:13 0.9:13 1.0:13 | v RED past -0.71 -0.76 -0.55 -0.54 maxup 2.34 maxlo 0.12
+== f.s0.d4.25.t-2.log
+  film  reds 3 | i RED laugh+0.096 rest+0.114 sideEye+0.077 | ii ok 0.37 | iii RED shown 0.3:1+0 0.4:2+0 0.5:2+0 | iv RED open 0.7:7 0.8:13 0.9:13 1.0:13 | v ok past 0.29 1.08 0.76 0.54 maxup 0.19 maxlo 2.64
+  rough reds 2 | i RED laugh+0.106 rest+0.153 scowl+0.073 sideEye+0.114 | ii ok -0.07 | iii ok shown none | iv RED open 0.2:3 0.3:11 0.4:13 0.5:13 0.6:13 0.7:13 0.8:13 0.9:13 1.0:13 | v ok past 0.32 0.77 0.85 0.38 maxup 0.13 maxlo 2.79
+== f.s11.d0.t-2.log
+  film  reds 5 | i RED scowl-0.081 | ii RED -2.08 | iii RED shown 0.2:1+0 0.3:2+0 | iv RED open 0.5:1 0.6:2 0.7:2 1.0:1 | v RED past -1.60 -0.96 -1.30 -1.49 maxup 0.16 maxlo 0.46
+  rough reds 5 | i RED scowl-0.068 | ii RED -2.51 | iii RED shown 0.3:2+0 | iv RED open 0.5:2 0.6:6 0.7:4 0.8:5 0.9:8 1.0:13 | v RED past -0.73 -0.62 -0.69 -1.13 maxup 1.74 maxlo 0.57
+== f.s11.d3.75.t-2.log
+  film  reds 1 | i ok | ii ok 0.08 | iii RED shown 0.3:1+0 0.4:2+0 | iv ok open none | v ok past 0.27 0.67 0.76 0.27 maxup 0.08 maxlo 2.38
+  rough reds 3 | i ok | ii RED -0.35 | iii RED shown 0.3:1+0 0.4:2+0 | iv RED open 0.8:4 0.9:8 1.0:13 | v ok past 0.15 0.60 0.36 0.33 maxup 0.15 maxlo 2.52
+== f.s9.d4.25.t-2.log
+  film  reds 2 | i ok | ii ok 0.37 | iii RED shown 0.3:1+0 0.4:2+0 0.5:2+0 | iv RED open 1.0:3 | v ok past 0.29 1.08 0.76 0.54 maxup 0.19 maxlo 2.64
+  rough reds 3 | i RED rest+0.065 | ii ok -0.07 | iii RED shown 0.3:1+0 0.4:2+0 | iv RED open 0.7:3 0.8:8 0.9:12 1.0:13 | v ok past 0.32 0.77 0.85 0.38 maxup 0.13 maxlo 2.79
+== f.s11.d4.25.t-2.log
+  film  reds 1 | i ok | ii ok 0.37 | iii RED shown 0.3:1+0 0.4:2+0 0.5:2+0 | iv ok open none | v ok past 0.29 1.08 0.76 0.55 maxup 0.19 maxlo 2.64
+  rough reds 2 | i ok | ii ok -0.07 | iii RED shown 0.3:1+0 0.4:2+0 | iv RED open 0.8:4 0.9:8 1.0:13 | v ok past 0.32 0.77 0.85 0.38 maxup 0.13 maxlo 2.79
