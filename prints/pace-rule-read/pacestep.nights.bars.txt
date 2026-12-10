@@ -1,0 +1,43 @@
+THE NIGHTS' PLAYS IN tests/men.pacestep, THE BARS BEFORE THE ROWS (the lead's B5576 (2); Dec 9, 2026, written 8:12 PM MT, clock read)
+Builder: /root/men_glass_holds_builder. Words only: no file of src or tests is in this commit. The rows come after it.
+
+WHY: the 185 starts of tests/men.pacestep do not stand for the nights (B5576 (2)). The three plays the nights read worst
+(prints/pace-rule-read/paceback.note.print.txt, items 2 and 5) are not among them. Read again line by line from the
+probe's files of the base (a count, not a proof), each is a play with the LOOK CHANGED at or just after the action's start:
+  P1. Vince, night.first seed 1987, idle from tick 29660 (after "shoot his cuffs"), the look changed on the action's own
+      tick 29660; the clip drawn is vince.action.idle-at-the-table.1 step 0 held.
+  P2. Donnie, seed 1987, "play with his chain" from tick 62232 (after idle), the look changed on tick 62244, the action's
+      4th whole step; the clip drawn on those steps is still donnie.action.idle-at-the-table.3 (steps 0 to 4). On the
+      base the turn before the action that the band stands from goes 0.0000 -> 4.1598 degrees on the look's change and
+      the drawn turn 0.7500 -> 4.8470 in that one step.
+  P3. Donnie, seed 2, "laugh" from tick 48068 (after idle), the look changed on tick 48072, the action's 2nd whole step;
+      the clip donnie.action.laugh.3. On the base the turn the band stands from goes 4.7275 -> 1.5662 on the look's
+      change and the drawn turn 4.4775 -> 1.4416 in that one step.
+  (So in my note the 4.0970 and 3.1271 degrees of P2 and P3 were the full walk standing from a step the BASE itself
+  takes in one whole step at the look's change inside the action. Said here because the note did not say it.)
+
+THE ROWS, as they will be written (a TEST commit on a scratch branch of mine, named to no one: meant-red rows, B5199 (3)):
+N1. One row a play, three rows, in a describe of their own at the end of tests/men.pacestep.test.ts. No existing row,
+    count, pin or timeout of the file is touched.
+N2. The start is the night's own: the night night.first of the play's seed, the made-up player playing, stepped to the
+    tick before the action's first; the man rough, as the page draws him by steps. The row first holds that the start
+    is there as named above (his action, the tick it began, the tick the look changed): a night that has moved fails
+    the row by name ("the start is not there") and is not read further.
+N3. THE BAR, K1's own words and nothing wider: on each whole step of the action, from its first to its 33rd or to its
+    last whole step where that is sooner (on the 34th the band is at its most and nothing is paced), the drawn turn of
+    the shoulders moves from the turn drawn on the whole step before it (for the first: the turn drawn on the whole
+    step before the action's first tick) by no more than the band widens on that step
+    (shouldersBandAt(i) - shouldersBandAt(i - 1), i = 1 on the action's first whole step: 0.25 degree on steps 1 to
+    8, 1.5 after), within 0.000001 degree. The row is green at 0 steps over and red at any other count.
+N4. PRINTED BESIDE IT, NO BAR: the steps counted, the steps over, the most over with its tick and both turns, and the
+    furthest the drawn turn stands from the look's own (paced: false) on those steps.
+N5. NONE IS PINNED AND NONE IS MARKED: no count row, no expected-fail mark, no number of a read in a title. A row red
+    on a commit is said by name with its numbers in the mail and in the print.
+N6. The rows are read on the base 16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950 (the TEST commit with the rows added: src
+    unchanged) and on da87694ef7d5b457f66983f2e004dc8608cf6fb0 (the same test file laid on it in a commit of its own),
+    each on its clean commit, the file alone, and printed. The rows' timeout is the file's own 240,000 ms a row; if a
+    row dies of its time it is mailed and the limit is not made longer.
+WHAT I EXPECT, said before the read and not a bar: P1, P2 and P3 red on the base (P1 by the look's own turn inside the
+band, 1.3090 and 1.2223 degrees a step; P2 and P3 by the step at the look's change); on da87694e UNKNOWN.
+NOT COVERED, by name: every other play of the nights (the three are the worst of two nights by one reckoning); the film
+tier; the men drawn smooth; seeds other than 1987 and 2.
