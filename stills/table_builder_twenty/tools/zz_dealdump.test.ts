@@ -85,7 +85,7 @@ const sceneOf = async () => {
 };
 
 const SEED = 3;
-const LAST_TICK = 5300;
+const LAST_TICK = Number(process.env.ZZ_LAST ?? 5300);
 describe("zz dealdump", () => {
   it("writes the drawn cards on a man's move", async () => {
     await readTheList();
