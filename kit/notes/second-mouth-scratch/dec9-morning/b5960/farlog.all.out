@@ -1,0 +1,24 @@
+farlog.out, the second mouth's builder, Dec 10. Line 4 by a kept log, no draw: which triangles the rough near class stands on. The clock: 1:11:49 PM MT at this print's writing.
+The log: /tmp/s113/far_base.rough.log (36484 B, file time Dec 10 4:00 AM MT by date -r), my far-dots file on the base's rough 695d329a, a run of this morning. Its lines are STATED by that log; the reading of them is MEASURED by the python lines in farlog.py (this commit) and two python reads beside (the triangles' copies and turns by fit_mouth.loop_turns as it lies; the ring points by the model's arrays).
+
+rough tick 40: dots 6 at 503,400 504,404 505,409 506,413 507,418 508,422
+rough tick 71: dots 1 at 448,358
+rough tick 100: dots 4 at 618,424 502,454 511,455 520,456
+rough tick 125: dots 2 at 690,365 617,419
+rough 695d329a, tick 40: before the skin's front 0 px, near class 0 px; px named in the line 0
+rough 695d329a, tick 71: before the skin's front 15 px, near class 15 px; px named in the line 15
+   triangle 11811 (a sliver of the band by t2_band.py): 1 px, x 445 to 445, y 362 to 362, the skin 1.15 to 1.15 mm behind
+   triangle 11816 (not among the seven slivers): 3 px, x 453 to 454, y 372 to 374, the skin 3.82 to 4.62 mm behind
+   triangle 11817 (a sliver of the band by t2_band.py): 11 px, x 454 to 457, y 372 to 375, the skin 3.25 to 4.58 mm behind
+rough 695d329a, tick 100: before the skin's front 7 px, near class 7 px; px named in the line 7
+   triangle 11816 (not among the seven slivers): 3 px, x 451 to 453, y 368 to 370, the skin 3.50 to 4.00 mm behind
+   triangle 11817 (a sliver of the band by t2_band.py): 4 px, x 452 to 453, y 367 to 369, the skin 2.57 to 3.52 mm behind
+rough 695d329a, tick 125: before the skin's front 0 px, near class 0 px; px named in the line 0
+base rough 695d329a, triangle 11811: parts [5, 5, 5]; copies [34, 33] at turns [0.486, 0.492]; other rows [6713]; edges [1.12, 18.89, 18.35] mm; height over the longest 0.97 mm (0.052 of it); x [-35.3, -35.6, -36.4] y [-89.0, -90.0, -76.8] z [15.4, 15.2, 1.8]
+base rough 695d329a, triangle 11816: parts [5, 5, 5]; copies [30, 29] at turns [0.512, 0.53]; other rows [6714]; edges [3.54, 6.71, 3.42] mm; height over the longest 0.93 mm (0.139 of it); x [-34.6, -31.8, -35.8] y [-91.3, -91.7, -90.3] z [14.9, 17.1, 11.9]
+base rough 695d329a, triangle 11817: parts [5, 5, 5]; copies [29, 28] at turns [0.53, 0.548]; other rows [6714]; edges [3.53, 10.15, 6.71] mm; height over the longest 0.66 mm (0.065 of it); x [-31.8, -29.0, -35.8] y [-91.7, -91.8, -90.3] z [17.1, 19.3, 11.9]
+the hollow's own rows in the base's rough: 6707 to 6749 (43), the model's part-5 points in their order (43)
+   row 6713 = the model's point 480: ring 1, its place round the mouth (turn) 0.429; at x -36.4 y -76.8 z 1.8 head-file mm
+   row 6714 = the model's point 481: ring 1, its place round the mouth (turn) 0.500; at x -35.8 y -90.3 z 11.9 head-file mm
+   ring 1: 14 points; those at turns 0.40 to 0.62: 0.429 (row 6713, x -36.4 y -76.8 z 1.8) 0.500 (row 6714, x -35.8 y -90.3 z 11.9) 0.571 (row 6715, x -35.7 y -102.4 z 1.6)
+   the base's fit: wallsIn {"rough": [{"rings": [1], "turnFrom": 0.7, "turnTo": 0.8, "mm": 2.5}]}; rings {"cornerTurns": 0.1, "backMm": 2.0, "inMm": 0.5, "gapMm": 1.5, "gapInAFaceMm": 0.5, "widen": true, "cornerLining": {"points": 8, "share": 0.8}}; ringFollowsLips null
