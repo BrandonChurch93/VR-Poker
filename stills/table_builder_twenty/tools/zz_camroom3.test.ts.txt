@@ -1,0 +1,136 @@
+// A reading tool of table_builder_twenty's, no bar, no build (the hands' builder's ask of 9:27 PM MT, Dec 9, by
+// the lead's B5633 (3)): the same read as zz_camroom2 (the lead's B5598), at the places of his THIRD-ranked hold
+// (STATED by him: box middles on a 5 mm grid, by column x every 25 mm from the z named below up to z 600 mm,
+// where that hold's reach is 0.56 m or less). The words below are zz_camroom2's own.
+// A reading tool of table_builder_twenty's, no bar (the lead's B5598, Dec 9, 2026, a sum and no build): whether
+// the bought camera's box, at the half turn (its back to the player), has room to stand at the places the hands'
+// builder's second solve names (his mail of 8:19 PM MT: box middles x 0 to 450, z 285 to 600 mm from the table's
+// middle, where his first hold's reach is 0.56 m or less), on the table AS SET (setTable; no night played).
+// A place is the camera's by the list's own rules (tests/table.serve.places.test.ts), read here rule by rule:
+//   A every corner inside the reach line; B Sal's palm reaches it; C his fingertips reach its middle;
+//   D room on this table LANDING.clearLeastM or more (roomAt: the felt's edge and every standing thing, with
+//     the way down); E not under a resting hand.
+// Beside them, not rules of the list: F the box against the player's five card places (PLACES cards.You);
+// G against the shop's card open on the felt (src/shop/touch.ts openCardFeltPose: middle (0, 240) mm, 190 by
+// 125 mm at 0.86, tilted 0.36 rad: 163.4 by 100.6 mm seen from above), written here by hand as STATED there.
+import { it } from "vitest";
+import { config } from "../src/core/config";
+import { emptyWorld, type Thing } from "../src/core/world";
+import {
+  LANDING, PLACES, SAL_REACH, TABLE, comeDownOf, footprintOf, gapBetween, insideReach, isFlat, kindOf, roomAt, servePalm, serveSide, serveStart, setTable, shapeAt, type Flat,
+} from "../src/scenes/table";
+
+const mm = (v: number) => (v * 1000).toFixed(1);
+// The hands' builder's ranges (STATED by him), x in mm: [z0, z1] pairs.
+const HIS: Record<number, [number, number][]> = {
+  0: [[285, 600]], 25: [[280, 600]], 50: [[275, 600]], 75: [[270, 600]], 100: [[265, 600]], 125: [[265, 600]], 150: [[260, 600]], 175: [[260, 600]], 200: [[260, 600]], 225: [[265, 600]], 250: [[270, 600]], 275: [[275, 600]], 300: [[280, 600]], 325: [[285, 600]], 350: [[295, 600]], 375: [[305, 600]], 400: [[315, 600]], 425: [[330, 600]], 450: [[345, 600]],
+};
+
+it("camroom3", { timeout: 600_000 }, () => {
+  const world = emptyWorld(config, config.seed);
+  setTable(world.things);
+  const list = world.things.list as Thing[];
+  const kind = kindOf("camera");
+  const a = Math.PI;
+  console.log(`CAMROOM3 the camera's box ${kind.size.map(mm).join(" by ")} mm; LANDING.clearLeastM ${mm(LANDING.clearLeastM)}; palmM ${SAL_REACH.palmM}, fingertipM ${SAL_REACH.fingertipM}; felt's radius ${mm(TABLE.feltRadius)}`);
+  console.log(`CAMROOM3 the table as set, things on it with x >= -100 and z >= 150 mm: ${list.filter((t) => t.where === "table" && t.p[0] >= -0.1 && t.p[2] >= 0.15).map((t) => `${t.id} ${t.kind} (${mm(t.p[0])}, ${mm(t.p[2])}) top ${mm(t.p[1] + kindOf(t.kind).size[1] / 2 - TABLE.feltY)}${isFlat(t) ? " flat" : ""}`).join("; ")}`);
+  const hands: Flat[][] = [1, -1].map((s) => { const h = LANDING.handBox; return [[s * h.x0, h.z0], [s * h.x1, h.z0], [s * h.x1, h.z1], [s * h.x0, h.z1]] as Flat[]; });
+  console.log(`CAMROOM3 the resting hands' boxes: ${hands.map((h) => h.map((p) => `(${mm(p[0])}, ${mm(p[1])})`).join(" ")).join(" | ")}`);
+  const cards = PLACES.find((p) => p.id === "cards.You")!.parts!.map((p) => shapeAt(kindOf("card"), p.at[0], p.at[1], 0));
+  const open: Flat[] = [[-0.0817, 0.1897], [0.0817, 0.1897], [0.0817, 0.2903], [-0.0817, 0.2903]];
+  const read = (at: Flat) => {
+    const side = serveSide(at[0]);
+    const from = serveStart(kind, side);
+    const down = comeDownOf(from, at);
+    const rest = shapeAt(kind, at[0], at[1], a);
+    const palm = servePalm(kind, side, down, a);
+    const room = roomAt(list, kind, at, a, from);
+    const A = rest.every((p) => insideReach(p));
+    const B = palm.far <= SAL_REACH.palmM;
+    const C = palm.middle <= SAL_REACH.fingertipM;
+    const D = room >= LANDING.clearLeastM;
+    const E = hands.every((h) => gapBetween(rest, h) >= LANDING.clearLeastM - 1e-9 && gapBetween(shapeAt(kind, down[0], down[1], a), h) >= LANDING.clearLeastM - 1e-9);
+    let near = Infinity, who = "";
+    for (const t of list) { if (t.where !== "table") continue; const g = gapBetween(rest, footprintOf(t)); if (g < near) { near = g; who = t.id; } }
+    const felt = TABLE.feltRadius - Math.max(...rest.map((p) => Math.hypot(p[0], p[1])));
+    const F = Math.min(...cards.map((c) => gapBetween(rest, c)));
+    const G = gapBetween(rest, open);
+    const hand = Math.min(...hands.map((h) => gapBetween(rest, h)));
+    return { A, B, C, D, E, ok: A && B && C && D && E, room, palm, near, who, felt, F, G, hand };
+  };
+  const say = (at: Flat) => {
+    const r = read(at);
+    return `(${mm(at[0])}, ${mm(at[1])}): by the list's rules ${r.ok ? "YES" : "NO"} [A corners inside the reach line ${r.A}; B palm ${r.palm.far.toFixed(4)} m ${r.B}; C fingertips ${r.palm.middle.toFixed(4)} m ${r.C}; D room ${mm(r.room)} mm ${r.D}; E resting hands ${r.E} (${mm(r.hand)} mm)]; the box to the nearest thing ${mm(r.near)} mm (${r.who}); its far corner inside the felt's edge by ${mm(r.felt)} mm; to the player's card places ${mm(r.F)} mm; to the shop's open card ${mm(r.G)} mm`;
+  };
+  console.log("CAMROOM3 his nearest places to the 61:");
+  for (const at of [[0.225, 0.285], [0.2, 0.29], [0.175, 0.305], [0.15, 0.32], [0.25, 0.29], [0.275, 0.295], [0.3, 0.3]] as Flat[]) console.log(`  ${say(at)}`);
+  // His places, column by column (x every 25 mm as he printed them, z every 5 mm).
+  let his = 0, yes = 0;
+  const fails: Record<string, number> = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+  const firstFail: Record<string, number> = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+  let clearOfCards = 0, clearOfOpen = 0, yesAll = 0;
+  const rows: string[] = [];
+  for (const [xs, ranges] of Object.entries(HIS)) {
+    const x = Number(xs) / 1000;
+    const zs: number[] = [];
+    let n = 0;
+    const why: Record<string, number> = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+    for (const [z0, z1] of ranges) for (let z = z0; z <= z1; z += 5) {
+      n++; his++;
+      const r = read([x, z / 1000]);
+      for (const k of ["A", "B", "C", "D", "E"] as const) if (!r[k]) { fails[k]++; why[k]++; }
+      const f = (["A", "B", "C", "D", "E"] as const).find((k) => !r[k]);
+      if (f) firstFail[f]++;
+      if (r.ok) { yes++; zs.push(z); if (r.F >= 0.003) clearOfCards++; if (r.G >= 0.003) clearOfOpen++; if (r.F >= 0.003 && r.G >= 0.003) yesAll++; }
+    }
+    rows.push(`  x ${xs}: ${n} of his places; the camera's by the list's rules ${zs.length}${zs.length ? ` (z ${zs[0]} to ${zs[zs.length - 1]}${zs.length !== (zs[zs.length - 1] - zs[0]) / 5 + 1 ? ", with gaps" : ""})` : ""}; not met: A ${why.A}, B ${why.B}, C ${why.C}, D ${why.D}, E ${why.E}`);
+  }
+  console.log(`CAMROOM3 his places on the 19 columns he printed (x every 25 mm, z every 5 mm): ${his}; the camera's by the list's rules ${yes}; of those 3 mm or more clear of the player's card places ${clearOfCards}, of the shop's open card ${clearOfOpen}, of both ${yesAll}\n  a rule not met, counted at every place it fails: A ${fails.A}, B ${fails.B}, C ${fails.C}, D ${fails.D}, E ${fails.E}\n${rows.join("\n")}`);
+  // STANDING ROOM ALONE, Sal's reach left out: his places where the box is REST_CLEAR_M (3 mm) or more clear of
+  // every thing that stands (not flat) on the table as set and wholly on the felt; and of those, the ones clear
+  // of the player's card places, of the house card where it lies, of the shop's open card, of the resting hands.
+  {
+    const lying = list.find((t) => t.id === "house_card");
+    const lyingPoly = lying ? footprintOf(lying) : null;
+    let n = 0, stand = 0, sCards = 0, sLying = 0, sOpen = 0, sHands = 0, sAll = 0, sAllButHands = 0;
+    const out: string[] = [];
+    for (const [xs, ranges] of Object.entries(HIS)) {
+      const x = Number(xs) / 1000;
+      const zs: number[] = [], zAll: number[] = [], zNoHands: number[] = [];
+      for (const [z0, z1] of ranges) for (let z = z0; z <= z1; z += 5) {
+        n++;
+        const rest = shapeAt(kind, x, z / 1000, a);
+        let near = Infinity;
+        for (const t of list) { if (t.where !== "table" || isFlat(t)) continue; near = Math.min(near, gapBetween(rest, footprintOf(t))); }
+        const felt = TABLE.feltRadius - Math.max(...rest.map((p) => Math.hypot(p[0], p[1])));
+        if (!(near >= 0.003 && felt >= 0)) continue;
+        stand++; zs.push(z);
+        const c = Math.min(...cards.map((q) => gapBetween(rest, q))) >= 0.003;
+        const l = !lyingPoly || gapBetween(rest, lyingPoly) >= 0.003;
+        const o = gapBetween(rest, open) >= 0.003;
+        const h = hands.every((q) => gapBetween(rest, q) >= LANDING.clearLeastM - 1e-9);
+        if (c) sCards++; if (l) sLying++; if (o) sOpen++; if (h) sHands++;
+        if (c && l && o) { sAllButHands++; zNoHands.push(z); }
+        if (c && l && o && h) { sAll++; zAll.push(z); }
+      }
+      const span = (v: number[]) => (v.length ? `${v.length} (z ${v[0]} to ${v[v.length - 1]}${v.length !== (v[v.length - 1] - v[0]) / 5 + 1 ? ", with gaps" : ""})` : "0");
+      out.push(`  x ${xs}: clear of standing things and on the felt ${span(zs)}; and of the cards' places, the lying card and the open card ${span(zNoHands)}; and of the resting hands ${span(zAll)}`);
+    }
+    console.log(`CAMROOM3 standing room alone at his ${n} places: 3 mm clear of every standing thing as set and wholly on the felt ${stand}; of those clear of the player's card places ${sCards}, of the house card where it lies ${sLying}, of the shop's open card ${sOpen}, of the resting hands' boxes ${sHands}; of the three cards ${sAllButHands}; of all four ${sAll}\n${out.join("\n")}`);
+    if (lyingPoly) console.log(`CAMROOM3 the house card where it lies: ${lyingPoly.map((p) => `(${mm(p[0])}, ${mm(p[1])})`).join(" ")}; the player's card places x ${mm(Math.min(...cards.flat().map((p) => p[0])))} to ${mm(Math.max(...cards.flat().map((p) => p[0])))}, z ${mm(Math.min(...cards.flat().map((p) => p[1])))} to ${mm(Math.max(...cards.flat().map((p) => p[1])))}`);
+  }
+  // Every place of the grid at the half turn, x 0 to 450, z 150 to 600 mm, 5 mm: where the list's rules hold at all.
+  const byX: string[] = [];
+  let all = 0, far: { at: Flat; z: number } | null = null;
+  for (let xi = 0; xi <= 450; xi += 5) {
+    const zs: number[] = [];
+    for (let zi = 50; zi <= 600; zi += 5) { const r = read([xi / 1000, zi / 1000]); if (r.ok) { zs.push(zi); all++; if (!far || zi > far.z) far = { at: [xi / 1000, zi / 1000], z: zi }; } }
+    if (xi % 25 === 0 || (xi >= 200 && xi <= 245)) byX.push(`  x ${xi}: ${zs.length}${zs.length ? ` (z ${zs[0]} to ${zs[zs.length - 1]}${zs.length !== (zs[zs.length - 1] - zs[0]) / 5 + 1 ? `, with gaps: ${zs.join(" ")}` : ""})` : ""}`);
+  }
+  console.log(`CAMROOM3 every place x 0 to 450, z 50 to 600 mm, 5 mm, at the half turn: the camera's by the list's rules ${all}; the one nearest the seat: ${far ? say(far.at) : "none"}\n${byX.join("\n")}`);
+  // What stops the camera on the way from the 61 toward his places: the column x 225 and x 205, z 100 to 300.
+  for (const x of [0.205]) {
+    console.log(`CAMROOM3 the column x ${mm(x)}, z 150 to 300 by 10 mm:`);
+    for (let z = 150; z <= 290; z += 20) console.log(`  ${say([x, z / 1000])}`);
+  }
+});
