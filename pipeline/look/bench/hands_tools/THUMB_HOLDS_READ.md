@@ -76,3 +76,21 @@ is read off the files each run:
 
 By H5 the thumb is already 2 to 4 in 100 broad; by H3 it is 11 to 15 in 100 narrow. A build inside (TH1) would move
 it by 0.6 to 1.5 mm at most, toward H3 and away from H5. I measure no difference here that both pictures agree on.
+
+## Added 04:23 MT: the room the fan's rows leave a thumb's build (a read, two tests run as they stand)
+
+`npx vitest run --project unit tests/hands.fan-thumb.test.ts tests/hands.fan-hold.test.ts` on the standing files:
+2 files, 18 of 18 passed (MEASURED). Nothing was changed, no limit touched.
+
+- tests/hands.fan-thumb.test.ts prints the pad's patch on the top card. The left hand (the bound one): rough 47
+  points, its middle 21.5 mm inside the card's nearest edge; film 403 points, 21.6 mm; the same for one to five cards.
+  The bar is 10 mm. A thumb 0.6 to 1.5 mm broader across cannot move the patch's middle by more than its own change:
+  that row keeps 10 mm or more of room (STATED from the two numbers; not run on a build).
+- tests/hands.fan-hold.test.ts holds "the thumb's pad is 0 to 0.5 mm in the face of the top card ... no card passes
+  through the palm or the thumb's root". The test passes and does not print how deep the pad lies today: the room
+  inside 0.5 mm is UNKNOWN. A build that changes the thumb's breadth ACROSS alone (`THUMB_RX`) and leaves its
+  thickness toward the card (`THUMB_RZ`) leaves the pad's lowest points where they are (STATED from the build's
+  source, not run); one that also thickens it moves the pad toward the face by half the change, 0.3 to 0.75 mm, which
+  is more than that row's whole 0.5 mm.
+- So if a thumb's build is ever ruled, its bar (TH1) should also say: across alone, the thickness byte for byte the
+  same in the source's numbers. My view stays that no build is asked while H3 and H5 disagree.
