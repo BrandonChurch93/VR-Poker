@@ -1,0 +1,34 @@
+Made and model files that differ between the tip b8802e5d0a104063ec30605b29b1f86af05ce748 and the link of the unread line 4e2fcf6663e0f87a4421a730f3e42c16102d1e15 (Z100), each with the first-parent links of the unread line that moved it (git log --first-parent --format=%H <tip>..<link> -- <file>), newest first. Written by the joiner. The list is git diff --name-only <tip> <link>, 81 files, less tests/, src/*.ts, kit/, tools/, vite.config.ts (10 files) and less the units' own added prints, scripts and trial files under pipeline/heads/vince/tripo/{scratch,trials}, pipeline/heads/vince/tripo/*.py and pipeline/look/bench/ (61 files): 10 files stay.
+
+pipeline/heads/vince/tripo/built/vince-head.film.glb
+  e52c719de44a0f99d845049f2763a9dc9ac26d9c Join (upper line, unread): Vince's head 7a0b7d32 laid on a merge of its own (agent/head-vince, 43 commits over 4a8d41e8: the rest lips trial ruled CARRIED by the lead's B5185 (1), named by B5191 (7
+
+pipeline/heads/vince/tripo/shape_pins.json
+  d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b Join (upper line, unread): Vince's head b79ccfcb laid on a merge of its own (agent/head-vince, 13 commits over 7a0b7d32: the two pin files written anew from the placed pair, and the guard in tests/
+  e52c719de44a0f99d845049f2763a9dc9ac26d9c Join (upper line, unread): Vince's head 7a0b7d32 laid on a merge of its own (agent/head-vince, 43 commits over 4a8d41e8: the rest lips trial ruled CARRIED by the lead's B5185 (1), named by B5191 (7
+
+pipeline/heads/vince/tripo/shape_pins.points.json
+  d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b Join (upper line, unread): Vince's head b79ccfcb laid on a merge of its own (agent/head-vince, 13 commits over 7a0b7d32: the two pin files written anew from the placed pair, and the guard in tests/
+  e52c719de44a0f99d845049f2763a9dc9ac26d9c Join (upper line, unread): Vince's head 7a0b7d32 laid on a merge of its own (agent/head-vince, 43 commits over 4a8d41e8: the rest lips trial ruled CARRIED by the lead's B5185 (1), named by B5191 (7
+
+pipeline/look/film-lab-record.json
+  f50323211251c0ebe251db5ad8f9fa10418f4a68 Join (upper line, unread): the light's 74b39966 laid on a merge of its own (agent/world-light-b5135-vince-eyewhite, one commit over 405266ee: src/world/lights.ts, Vince's rough per-eyeball sclera f
+
+public/assets/men/vince-head.film.glb
+  e52c719de44a0f99d845049f2763a9dc9ac26d9c Join (upper line, unread): Vince's head 7a0b7d32 laid on a merge of its own (agent/head-vince, 43 commits over 4a8d41e8: the rest lips trial ruled CARRIED by the lead's B5185 (1), named by B5191 (7
+
+public/assets/ui/portrait-vince.png
+  077151a5ac90daf42a11e428d392f4a5402ac6de Join's own (upper line, unread): five made files made again by their commands on e52c719d after Vince's head 7a0b7d32 (B1222 (2), B5191 (7))
+
+public/assets/ui/portraits.json
+  077151a5ac90daf42a11e428d392f4a5402ac6de Join's own (upper line, unread): five made files made again by their commands on e52c719d after Vince's head 7a0b7d32 (B1222 (2), B5191 (7))
+
+src/scenes/men/holds.measured.json
+  077151a5ac90daf42a11e428d392f4a5402ac6de Join's own (upper line, unread): five made files made again by their commands on e52c719d after Vince's head 7a0b7d32 (B1222 (2), B5191 (7))
+
+src/scenes/men/lips.measured.json
+  077151a5ac90daf42a11e428d392f4a5402ac6de Join's own (upper line, unread): five made files made again by their commands on e52c719d after Vince's head 7a0b7d32 (B1222 (2), B5191 (7))
+
+src/scenes/vince/built/head.json
+  077151a5ac90daf42a11e428d392f4a5402ac6de Join's own (upper line, unread): five made files made again by their commands on e52c719d after Vince's head 7a0b7d32 (B1222 (2), B5191 (7))
+

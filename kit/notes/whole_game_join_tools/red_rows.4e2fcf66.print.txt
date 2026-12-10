@@ -1,0 +1,64 @@
+RED ROWS BY NAME ON THE TIP 4e2fcf6663e0f87a4421a730f3e42c16102d1e15 (Z100, agent/whole-game-upper), each with its owner.
+Written by the joiner, clock read 5:10:24 PM MT, Dec 9, 2026, on the lead's B5419 (3), (4). The tip before it: b8802e5d0a104063ec30605b29b1f86af05ce748 (Z92), 36.
+COUNT: 34 red by name (24 unit and nights, 10 browser), 1 row named NOT MET that read red in this whole (counted apart), and 2 red by turns. Against 36: 34.
+Where the numbers come from:
+ - browser: MEASURED by the third reader, the browser group whole and alone on 4e2fcf66, ended 5:04:26 PM: 82 files, 337 rows, 311 passed, 11 failed, 15 expected, 0 skipped, 10,939.44 s (his words; STATED to me).
+ - unit and nights: no whole of either group has been read on 4e2fcf66 (UNKNOWN on this hash as a whole). The 24 rows are carried from the print of b8802e5d less the row a link above it turned green; each link Z93 to Z100 was read by the back reader with its own files (STATED by him, nothing red off the list). The unit whole on 8fe04290 (Z103) is being read by the back reader since 4:50:23 PM.
+Owner = the builder a ruling of the lead or the notes name as the row's mender; where none is named, the builder whose branch brought the row.
+
+SAL'S HEAD (/root/head_try2_depth_six), 9 rows
+ 1. tests/scene.sal.lip-rim.test.ts, film: lower-lip vertices part 3.19 mm against 3.
+ 2. tests/scene.sal.rough-lid-dots-and-crease.test.ts, B2474 (3)(a): rough R outer upper lid dark dot px 1 against 0.
+ 3. the same file, B2474 (3)(b): rough R rim p10 lum 129.6586 against at most 98.
+ 4. tests/head.sal-b4038-laugh-lower-row.test.ts, rough level 0.207 against 0.25.
+ 5. the same file, rough seat 0.226 against 0.25.
+ 6. tests/scene.sal.lid-rim.browser.test.ts line 259: rough 189.5 > film 174.2 + 15 (diff +15.3). Read red on 4e2fcf66.
+ 7. tests/scene.sal.lower-lip-step.browser.test.ts line 313: F1.03 f124 film fall 12 against 7.9. Read red on 4e2fcf66.
+ 8. tests/scene.sal.b2701-iris-lower-arc.browser.test.ts line 193, film: notch 2 px against 1. Read red on 4e2fcf66.
+ 9. the same file, rough: eyeR notch 2 px against 1. Read red on 4e2fcf66.
+
+THE FIRST MOUTH (/root/mouth_inside_builder), 4 rows
+10. tests/pipeline.mouth.bytes.test.ts, sal rough (B5191 (4): the refit comes as ONE commit).
+11. the same file, sal film.
+12. tests/scene.sal.laugh-flap.browser.test.ts line 259: film flapPx 27 against 0. Read red on 4e2fcf66.
+13. tests/faces.sal-laugh-eye-arch.test.ts line 333, film: eyeL sag/w 0.05012 against 0.05. Read red on 4e2fcf66.
+
+THE SECOND MOUTH (/root/mouth_builder_second), 1 row
+14. tests/scene.donnie.mouth-inside.test.ts, film: lower row 12 px against 19, 0.63 against 0.58.
+
+VINCE'S HEAD (/root/vince_head_second), 11 rows
+15 to 25. tests/faces.head.vince.test.ts: 11 rows. MEASURED by the joiner above this tip, on 3b5bb935 (over Z103): `--project unit tests/faces.`, 60 files, 279 rows, 11 failed, all in this file.
+
+THE MEN (/root/generated_men_builder), 2 rows
+26. tests/men.pacestep.test.ts line 289, Vince, cutting sip.1: '79 of 549' against '64 of 549'.
+27. the same file, Vince, cutting sip.2: '78 of 550' against '63 of 550'. (B5467 (4): both stay red by name.)
+
+THE TABLE (first /root/table_builder_twenty, second /root/table_builder_twentyone), 2 rows
+28. tests/table.loosesteps.test.ts line 234, rough, the whole night of seed 2: steps over 60 mm 2 against 0.
+29. tests/table.fansteps.test.ts line 433, rough, the whole night of seed 2: steps over 60 mm 2 against 0.
+    (First red link 19c93e1203d5b21fd9ea2b83de9c4e0044b2939c, the men's a093d006; code commit ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1. B5178: no revert without the lead's word. The lead, 4:44 PM: the two stay red by name; the cap of Sal's hold is closed unbuilt.)
+    OFF THE LIST AT THIS TIP: tests/table.throwman.test.ts, Donnie's row (0.0676 against 0.05 on Z92): green from Z95 f29e4959a (the second table's 6114557f), STATED by the back reader on Z95.
+
+THE LIGHT (/root/world_light_m193), 3 rows
+30. tests/world.donnie.eyewhite.test.ts line 212, rough: L_white lum 158.7 < L_lid lum 170.1. Read red on 4e2fcf66.
+31. the same file line 227, film: shaded-side drop -1.1 against at least 10. Read red on 4e2fcf66.
+32. tests/shop.flareglow.browser.test.ts line 284, row (c): 0.614 against at most 0.35 (mover the light's 34fcb834; B5191 (3)). Read red on 4e2fcf66.
+    OFF THE LIST AT THIS TIP: tests/world.vince.eyewhite.test.ts, rough right eye (6.0456 against 6 on Z92): green from Z97 f5032321 (the light's 74b39966); 7 of 7 in the third reader's whole on 4e2fcf66.
+
+THE PAGE (/root/page_dist_builder), 1 row
+33. tests/page.b3635-reload.test.ts line 379, film: reload committed after 66.038 s against 5 s on a software-drawing machine. Read red on 4e2fcf66.
+
+SAL'S SCENE'S SECOND BUILDER (/root/sal_scene_second, by the lead's B5432), 1 row
+34. tests/scene.sal.b707-sip-look.test.ts (nights): the longest list of befores, 16 against under 16. Bringer a1c05b0a. B5438 (2): his word is to READ it, not mend. (On the hands' core 782f5094 the joiner read it at seed 2, tick 62796; on b8802e5d seed 3, tick 52120.)
+
+NAMED NOT MET, READ RED IN THIS WHOLE, counted apart (not one of the 36)
+N1. tests/page.b3635-reload.test.ts line 622, rough: 5.111 s against 5 s (the third reader's whole on 4e2fcf66; one read, not read alone again). The page's rough row was never called MET (the print of b8802e5d, row 35). Owner: the page.
+
+RED BY TURNS, 2 (they stay on the list as red until an owner says why they turn)
+T1. tests/table.steady-alloc.test.ts line 1115. Green in the back reader's reads on Z95 and on Z103 (22 of 22, STATED by him). Owner: the first table.
+T2. tests/page.b4797-uploads.test.ts, film row. 2 of 2 in the third reader's whole on 4e2fcf66 (354.7 s for the file). Owner: the page.
+
+BY OWNER: Sal's head 9; the first mouth 4; the second mouth 1; Vince's head 11; the men 2; the table 2; the light 3; the page 1; Sal's scene's second builder 1. Sum 34.
+THE NUMBER: 36 on Z92, 34 on Z100. No owner's rows changed but the table's (3 to 2) and the light's (4 to 3), each by the owner's own link.
+ABOVE THIS TIP: on Z103 8fe0429016da0429fdcc70a0376ad766f72d3a67 by this list: 34 against 36 (no link of Z101 to Z103 names a mend of a listed row).
+RED BY DESIGN INSIDE b8802e5d..4e2fcf66 AND GREEN AT ITS END: Z99's three tests/page.b5071-heldframe rows (3 of 3 on 4e2fcf66 in the third reader's whole).
