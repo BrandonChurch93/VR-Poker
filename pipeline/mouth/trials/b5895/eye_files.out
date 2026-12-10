@@ -1,0 +1,25 @@
+tip: 3,397,200 B, sha256 b59581fc60e6c303, git blob f7e0655d
+   mesh 'cigar.001': points 506, indices 1,560 (520 triangles), material 'clay_cigar_atlas', its colour picture: cigar_atlas_base; normal picture: None
+   mesh 'eyeball_L.001': points 302, indices 1,284 (428 triangles), material 'clay_eye_atlas', its colour picture: eye_rough; normal picture: None
+   mesh 'eyeball_R.001': points 302, indices 1,284 (428 triangles), material 'clay_eye_atlas', its colour picture: eye_rough; normal picture: None
+   mesh 'head.001': points 6,525, indices 35,127 (11,709 triangles), material 'clay_head.002', its colour picture: sal_mended_albedo_rough; normal picture: sal_normal_rough
+   mesh 'cigar_3': points 129, indices 672 (224 triangles), material 'clay_ember', its colour picture: cigar_ember_base; normal picture: None
+carried: 3,354,136 B, sha256 d0c8a9011101974c, git blob 523eaa32
+   mesh 'cigar.001': points 506, indices 1,560 (520 triangles), material 'clay_cigar_atlas', its colour picture: cigar_atlas_base; normal picture: None
+   mesh 'eyeball_L.001': points 302, indices 1,284 (428 triangles), material 'clay_eye_atlas', its colour picture: eye_rough; normal picture: None
+   mesh 'eyeball_R.001': points 302, indices 1,284 (428 triangles), material 'clay_eye_atlas', its colour picture: eye_rough; normal picture: None
+   mesh 'head.001': points 6,525, indices 35,127 (11,709 triangles), material 'clay_head.002', its colour picture: sal_mended_albedo_rough; normal picture: sal_normal_rough
+   mesh 'cigar_3': points 129, indices 672 (224 triangles), material 'clay_ember', its colour picture: cigar_ember_base; normal picture: None
+picture 0 'cigar_atlas_base' (image/png): tip 206,718 B sha256 e534028e4672, carried 206,718 B sha256 e534028e4672: the same bytes
+picture 1 'eye_rough' (image/png): tip 9,636 B sha256 63f7f82f12bc, carried 9,636 B sha256 63f7f82f12bc: the same bytes
+picture 2 'sal_mended_albedo_rough' (image/png): tip 569,893 B sha256 330904ca6a01, carried 569,919 B sha256 539601bba213: DIFFER
+   size tip 1024 x 1024, carried 1024 x 1024, mode RGB / RGB
+   texels that differ: 5; box x 118..120, y 136..137 (from the picture's top); greatest step 70; steps of 16 or more: 5
+   at those texels, mean brightness (0..255): tip 130.8, carried 85.1; texels darker in the tip 0, brighter 5
+   groups of touching texels: 1
+      group of 5 texels, x 118..120, y 136..137, greatest step 70; mesh 'head.001': 17 triangles whose box on the picture meets it, 16 points, at rest x 31.2..44.4, y 3.0..8.5, z 32.0..35.0 mm (the file's own frame; whole mesh x -107.1..104.7, y -248.0..108.3, z -182.8..73.5)
+picture 3 'cigar_ember_emit' (image/jpeg): tip 19,278 B sha256 71c14003f3cf, carried 19,278 B sha256 71c14003f3cf: the same bytes
+picture 4 'cigar_ember_base' (image/jpeg): tip 28,308 B sha256 9d3f7b74fe2a, carried 28,308 B sha256 9d3f7b74fe2a: the same bytes
+picture 5 'sal_normal_rough' (image/png): tip 565,337 B sha256 cbbfe6bd49d1, carried 565,337 B sha256 cbbfe6bd49d1: the same bytes
+picture 6 'sal_mr_rough' (image/png): tip 1,865 B sha256 83301477f401, carried 1,865 B sha256 83301477f401: the same bytes
+eye_files.py: a read alone; nothing built, drawn or changed
