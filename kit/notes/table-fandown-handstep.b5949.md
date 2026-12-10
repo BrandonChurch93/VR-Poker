@@ -53,3 +53,40 @@ hand's step on that tick is larger than 46 mm.
 The prints: branch stills/table_builder_twenty, commit 1f550fe4a65dc1da2a1b2d1f48e31857c813802a, folder
 stills/table_builder_twenty/b5949/: looseh.3d532969.s10.card22.log, loosep.3d532969.s10.card22.log,
 tools/zz_loosep2.test.ts.
+
+## How wide it is: the whole night of every seed from 1 to 16 (MEASURED)
+
+On scratch fef89216db664c8cb86cd2321c90ab8a8af27606 (the third build of B5949 (2) with b263872d), clean,
+the men's own givers, every thing as drawn, one night at a time. Seed 2 is the group's own row
+(tests/table.loosesteps). Headset: UNKNOWN.
+
+| seed | steps over 60 mm by the table | the largest step of the night |
+| --- | --- | --- |
+| 1 | 0 | 58.6 mm, stack.Vince.11, Vince "ante" |
+| 2 | 0 | 58.6 mm, stack.Vince.5 |
+| 3 | 0 | 59.7 mm, card.49, Sal "lean back" |
+| 4 | 2, both on tick 111,364: card.11 60.8 mm, card.47 60.3 mm | 60.8 mm |
+| 5 | 0 | 58.6 mm, stack.Sal.12, Vince "ante" |
+| 6 | 3, all on tick 85,744: card.0 61.0, card.20 60.6, card.32 60.2 mm | 61.0 mm |
+| 7 | 0 | 58.6 mm, stack.Vince.11, Vince "ante" |
+| 8 | 0 | 58.6 mm, stack.Sal.14, Vince "ante" |
+| 9 | 0 | 58.6 mm, stack.Vince.8, Vince "ante" |
+| 10 | 3, on tick 99,360 (card.22 61.1 mm) | 61.1 mm |
+| 11 | 0 | 57.7 mm, stack.Vince.7, Vince "call" |
+| 12 | 0 | 58.6 mm, stack.Vince.13, Vince "ante" |
+| 13 | 0 | 57.7 mm, stack.Vince.11, Vince "call" |
+| 14 | 0 | 56.1 mm, stack.You.4, Vince "raise" |
+| 15 | 0 | 57.7 mm, stack.Vince.13, Vince "ante" |
+| 16 | 7: 5 on tick 14,772 (61.0, 60.6, 60.4, 60.2, 60.0 mm), 2 on tick 59,440 (60.8, 60.3 mm) | 61.0 mm |
+
+15 steps over 60 mm on 4 of the 16 seeds, on 5 ticks, the largest 61.1 mm; on every one of the 5 ticks
+Donnie is doing "pull in the pot". 14 of the 15 are named to him by the probe; card.47 on seed 4 is named
+by its old stamp (Sal, "sent as deal", first tick 110,535) and steps on the same tick as card.11; whose
+fan it is in was not printed. No step over 60 mm of any other form on the 16 seeds.
+
+Not read: seeds past 16; the print of card.22's kind on the other four ticks (their cause is taken from
+the one print above, by the same action and the same size); browser files; the headset.
+
+The logs: stills/table_builder_twenty, commit 86487ed925a55e59f99b6b814b99b53dfdbd3a44, folder
+stills/table_builder_twenty/b5949/: loose.fef89216.s1.log to .s16.log (no .s2), tools/zz_loose.test.ts,
+tools/loose.sh.
