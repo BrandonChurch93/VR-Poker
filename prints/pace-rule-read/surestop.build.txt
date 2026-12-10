@@ -1,0 +1,27 @@
+THE SURE STOP: THE BUILD, AND TWO THINGS SAID BEFORE ANY BAR IS READ (the lead's B5759). Men's glass and holds builder, 2:39 AM MT, Dec 10, 2026.
+Headset: UNKNOWN by name. Beside lookskept.surestop.words.txt (fe62bcae), which stays as it is; its bars U1 to U8 are not moved or reworded.
+
+THE BUILD: branch scratch/men_glass_holds_builder-surestop, commit 23878801e022dd266199ca641dff51d3adc2daa4, parent the trial
+9e098956bdee5bcdac8c26c4fdcfb128607a9099. A trial of its own, not offered, not named, laid on nothing. 4 files, +29 -3: src/scenes/men/sip.ts
+(walkSure, arithmetic alone, 20 lines); one line each in the walk of src/scenes/vince/built/man.ts, src/scenes/donnie/built/man.ts and
+src/scenes/men/headsum.ts, and walkSure in each one's import. Nothing is measured on it in this print.
+
+1. WHY THE SUM DID NOT MAKE 1,653 LINES AGAIN (a read of the trial's step files, no run; probes/notagain.py.txt, notagain.out.txt):
+   1,647 of them stand 1.170e-09 rad or under (0.000000067 degrees) from the line's turn: the files print nine decimals and the sum called a
+         line made again at 5e-10 rad or under. 1,592 of these are off by one unit of the ninth decimal or under, 55 by a little more. The
+         sum's own rounding, not another walk.
+       6 are made again when the walk begins on the line's own "from" (the turn before, where the walk reaches the action's first step) and
+         not on the furthest turn read, as the sum began it. src/scenes/men/sip.ts, lookPaced, begins on "from" (STATED from its lines).
+   Also MEASURED there: on 48 lines the furthest turn read stands more than one pace from "from".
+   The build does not lean on where the walk begins: whichever of the two the trial begins on lies between the two ends the test runs from.
+
+2. BAR U6 WILL LIKELY READ NOT MET, SAID NOW. The sum behind U6 (896 and 2,062 steps, so 1,792 and 4,124 calls) let the two runs meet on the
+   step DRAWN as well. The build cannot: the drawn step's own turn is not known before its reads are made, so the build's test asks that the two
+   runs meet on a step READ. The same sum with the build's own test (probes/surebuild.py.txt, surebuild.out.txt): 1,012 and 2,304 steps read
+   before the look's change, seed 2 to tick 24,000, so about 2,024 and 4,608 calls against the bar's 1,792 and 4,124. Its turn against the
+   trial's, where the stop is taken (110,101 lines of the five nights): differs on 0. The bar stays as pushed; the number will be said as read.
+
+THE PROBE OF U1 TO U3: probes/zz.sure.test.ts.txt. One night a run (PROBE_SEED); the step lines as before; beside EVERY drawing where the stop
+is taken (every tick, not the whole steps alone) the same tick is drawn again with walkSure answering false, so the walk goes whole as on the
+trial, and the two turns of the shoulders are compared to the bit. A second drawing that asked walkSure nothing is counted void. The first 400
+are drawn a third time with the stop, to see that drawing twice changes nothing.

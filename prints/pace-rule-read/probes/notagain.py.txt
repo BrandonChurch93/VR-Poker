@@ -1,0 +1,43 @@
+# A READ of the trial's steps files (no run; the lead's B5759): why the sum sure.py does not make 1,653 lines again from the line.
+import gzip, math, collections
+DEG=180/math.pi
+def nf(a,to,most): return a+(most if to>a else -most) if abs(to-a)>most else to
+def clamp(own,bef,band): return bef+max(-band,min(band,own-bef)) if abs(own-bef)>band else own
+def paceof(band): return (0.25 if band*DEG<=2.0+1e-6 else 1.5)/DEG
+SETS=[('/tmp/scratch/p27/steps/trial',(2,1987)),('/tmp/scratch/p37/steps13/s13trial',(1,3)),('/tmp/scratch/p37/stepsis/sis4trial',(4,))]
+T=collections.Counter(); ex=[]; far=0.0; far0=0.0
+for D,seeds in SETS:
+    for seed in seeds:
+        for who in ('Vince','Donnie'):
+            R=[l.rstrip('\n').split('|') for l in gzip.open(f'{D}/rough.{seed}.{who}.steps.gz','rt') if l.strip()]
+            for i,b in enumerate(R):
+                if not b[7] or not b[8]: continue
+                tick=int(b[0]); own,bef,band,to=[float(x) for x in b[7].split()]
+                turns=[float(x) for x in b[9].split()] if len(b)>9 and b[9] else []
+                frm,pace=[float(x) for x in b[8].split()]; L=len(turns); A=[R[i-k] for k in range(L,0,-1)]
+                bands=[float(a[7].split()[2]) for a in A]
+                tgt=clamp(own,bef,band)
+                def end(at,paces,last):
+                    for t,p in zip(turns,paces): at=nf(at,t,p)
+                    return nf(at,tgt,last)
+                T['lines with a walk']+=1
+                if L and abs(end(turns[0],[paceof(x) for x in bands],pace)-to)<=5e-10: continue
+                if not L and abs(nf(frm,tgt,pace)-to)<=5e-10 and abs(to-to)<1: pass
+                T['not made again by sure.py (the walk begun on its furthest turn, each pace taken from the band)']+=1
+                a1=abs(end(frm,[paceof(x) for x in bands],pace)-to)<=5e-10
+                step=(tick-int(b[2]))//4
+                reach=L==step    # the walk reached the action's first step
+                if a1:
+                    T['  made again when the walk begins on the line\'s own `from`']+=1
+                    T['    of them: the walk reaches the action\'s first step'+('' if reach else ' NOT')]+=1
+                    T['    of them: `from` is the turn before' if abs(frm-bef)<=5e-10 else '    of them: `from` is another turn']+=1
+                else:
+                    T['  NOT made again with `from` either']+=1
+                    dd=abs(end(frm,[paceof(x) for x in bands],pace)-to); far=max(far,dd)
+                    T['    of them off by 1.0e-09 rad or under (one unit of the files\' ninth decimal)' if dd<=1.0000001e-9 else '    of them off by more than 1.0e-09 rad']+=1
+                    d0=abs(end(turns[0],[paceof(x) for x in bands],pace)-to); far0=max(far0,d0)
+                    if len(ex)<4: ex.append(f'{who} seed {seed} tick {tick} {b[1]} step {step} walk {L}: from {frm*DEG:.4f} before {bef*DEG:.4f} first turn {turns[0]*DEG if L else 0:.4f} band0 {bands[0]*DEG if L else 0:.2f} to {to*DEG:.4f} sum {end(frm,[paceof(x) for x in bands],pace)*DEG:.4f} pace {pace*DEG:.2f}')
+                if L and abs(turns[0]-frm)>5e-10: T['  the first turn read is not `from`']+=1
+                if L and abs(turns[0]-frm)>paceof(bands[0])+5e-10: T['  the first turn read is further than one pace from `from`']+=1
+for k,v in T.items(): print(f'{v:7d} {k}')
+print(f'the furthest the sum stands from the line\'s turn on those lines: {far:.3e} rad begun on `from`, {far0:.3e} rad begun on the furthest turn ({far0*DEG:.9f} deg); sure.py called a line made again at 5e-10 rad or under')
