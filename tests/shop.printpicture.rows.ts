@@ -10,14 +10,14 @@ import { openPage } from "../tools/lib/page.mjs";
 import { config } from "../src/core/config";
 import { PRINT_PICTURE } from "../src/shop/printpicture";
 
-const PRESET = "night.later";
-const SIZE = { width: 320, height: 180 } as const;
+export const PRESET = "night.later";
+export const SIZE = { width: 320, height: 180 } as const;
 const HZ = config.clock.tickHz;
-const PER = HZ / config.clock.captureFps;
-const DEVELOP = Math.round(config.shop.printDevelopSeconds * HZ);
+export const PER = HZ / config.clock.captureFps;
+export const DEVELOP = Math.round(config.shop.printDevelopSeconds * HZ);
 const RECHARGE = Math.round(config.shop.cameraRechargeSeconds * HZ);
 const KEPT = config.shop.printsKept;
-const SNAP = `shop.use:${JSON.stringify({ item: "camera", kind: "snap", centerMan: null })}`;
+export const SNAP = `shop.use:${JSON.stringify({ item: "camera", kind: "snap", centerMan: null })}`;
 /** The first snap, alone until it has come up and 60 ticks more; then 7 more, each a recharge and 20 ticks after the last; then one that is met late. */
 const T0 = 600;
 const SNAPS = 8;
@@ -27,7 +27,7 @@ const EARLY_T = T0 + 90;
 const LATE_T = snapTick(SNAPS - 1) + RECHARGE + 20;
 const TICKS = LATE_T + DEVELOP + 120;
 const LAMP_OUT_T = 300;
-const frameOf = (tick: number): number => tick / PER;
+export const frameOf = (tick: number): number => tick / PER;
 /** A still of the frame that first holds the snap's row and its print's thing: 2 ticks after the snap. */
 const snapFrame = (k: number): number => frameOf(snapTick(k) + 2);
 const BEFORE = frameOf(T0 - 200);
@@ -54,16 +54,18 @@ export type Tier = "rough" | "film";
  * (the stills with the fields left out, the night with no snap, the fresh page, the lamp out), in the nights' file.
  */
 export type Part = "whole" | "page" | "nights";
-interface Pictures {
+export interface Pictures {
   targets: number;
   lensDraws: number;
   lensTicks: number[];
   lensCost: { calls: number; triangles: number } | null;
   made: { targets: number; textures: number; materials: number; shapes: number };
   late: string[];
-  prints: { row: string; thing: string | null; picture: boolean; share: number }[];
+  prints: { row: string; thing: string | null; picture: boolean; share: number; drawn?: number }[];
+  /** P16: every part of a lens's draw the drawer has drawn: the row, the world's tick of the frame it fell on, its draws, triangles and shapes, and its ms with the keeping and the handing back. */
+  parts?: { row: string; tick: number; calls: number; triangles: number; shapes: number; ms: number }[];
 }
-interface Ask {
+export interface Ask {
   frame: number;
   /** The fields given no layer for this still. */
   out?: boolean;
@@ -71,8 +73,10 @@ interface Ask {
   own?: boolean;
   /** The target's px of the row whose snap's tick this is. */
   px?: number;
+  /** P16.2: each shape's draws are counted in this still: in the drawer's own lens's draws and in the row's own draw. */
+  shapes?: boolean;
 }
-interface Shot {
+export interface Shot {
   frame: number;
   tick: number;
   w: number;
@@ -95,11 +99,25 @@ interface Shot {
   /** The row's own draw made once more with the table's prints hidden (P15), and how many shapes that hid. */
   ownBare: string | null;
   ownBareHid: number;
+  /**
+   * P16: the drawer's own lens's draws in this still, counted here and not by the drawer: how many, and the renderer's
+   * count and the ms between the scene's before-draw and after-draw hooks of each; `sceneMs` is the same of the eye's last draw.
+   */
+  lens: { renders: number; calls: number; triangles: number; ms: number };
+  sceneMs: number;
+  /** The renderer's count over the row's own draw. */
+  ownCount: { calls: number; triangles: number } | null;
+  /** P16.2: every shape drawn so far on this page in a lens's draw of the drawer's or in the row's own draw: its name, and its draws in each. */
+  shapes: { name: string; parts: number; own: number }[] | null;
+  /** The hand that holds the camera's thing, or null. */
+  holder: string | null;
+  /** The shop's flare as the world tells it: the ticks it burns from and until, or null. */
+  flare: { since: number; until: number } | null;
 }
-type Page = { evaluate: <A, R>(fn: (a: A) => Promise<R>, a: A) => Promise<R> };
-type Script = { tick: number; presses: string[] }[];
+export type Page = { evaluate: <A, R>(fn: (a: A) => Promise<R>, a: A) => Promise<R> };
+export type Script = { tick: number; presses?: string[]; [more: string]: unknown }[];
 
-const load = async (page: Page, script: Script): Promise<void> => {
+export const load = async (page: Page, script: Script, ticks: number = TICKS): Promise<void> => {
   await page.evaluate(
     async ({ preset, seed, script, ticks }: { preset: string; seed: number; script: Script; ticks: number }) => {
       /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -108,12 +126,12 @@ const load = async (page: Page, script: Script): Promise<void> => {
       await v.loadTake(made.text);
       /* eslint-enable @typescript-eslint/no-explicit-any */
     },
-    { preset: PRESET, seed: config.seed, script, ticks: TICKS },
+    { preset: PRESET, seed: config.seed, script, ticks },
   );
 };
 
 /** The row's own lens, worked out here from the camera's thing: the thing's turn of the glass's middle, and half a turn about the thing's upright. */
-const lensFrom = (camera: { p: number[]; q: number[] }): { p: number[]; q: number[] } => {
+export const lensFrom = (camera: { p: number[]; q: number[] }): { p: number[]; q: number[] } => {
   const [x, y, z, w] = camera.q;
   // The thing's three axes in the room, from its turn.
   const ax = [1 - 2 * (y * y + z * z), 2 * (x * y + z * w), 2 * (x * z - y * w)];
@@ -125,9 +143,10 @@ const lensFrom = (camera: { p: number[]; q: number[] }): { p: number[]; q: numbe
   return { p, q: [-z, w, x, -y] };
 };
 
-const shot = async (page: Page, ask: Ask, lens: { p: number[]; q: number[] } | null): Promise<Shot> =>
+/** `hide`: the name of a shape left out of the row's own draw with everything under it (the hand that holds the camera, by its name). */
+export const shot = async (page: Page, ask: Ask, lens: { p: number[]; q: number[] } | null, hide: string | null = null): Promise<Shot> =>
   page.evaluate(
-    async ({ ask, lens, deg, near, side }: { ask: Ask; lens: { p: number[]; q: number[] } | null; deg: number; near: number; side: number }) => {
+    async ({ ask, lens, deg, near, side, hide }: { ask: Ask; lens: { p: number[]; q: number[] } | null; deg: number; near: number; side: number; hide: string | null }) => {
       /* eslint-disable @typescript-eslint/no-explicit-any */
       const w = window as any;
       const v = w.vrPoker;
@@ -152,10 +171,37 @@ const shot = async (page: Page, ask: Ask, lens: { p: number[]; q: number[] } | n
       let ownBare: string | null = null;
       let ownBareHid = 0;
       let ownSaid = ask.own ? "the row's own draw was not reached" : "not asked";
+      // P16: the drawer's own lens's draws, counted here between this scene's two hooks; and each shape's draws.
+      const lensSum = { renders: 0, calls: 0, triangles: 0, ms: 0 };
+      let began = { calls: 0, triangles: 0, at: 0 };
+      let lensNow = false;
+      let ownNow = false;
+      let sceneFrom = 0;
+      let sceneMs = 0;
+      let ownCount: { calls: number; triangles: number } | null = null;
+      const isLens = (r: any): boolean => String(r?.getRenderTarget?.()?.texture?.name ?? "").startsWith("shop.print.picture.");
+      const counted: { parts: Map<any, number>; own: Map<any, number> } = (w.__printSpreadShapes ??= { parts: new Map(), own: new Map() });
+      const hookedShapes: [any, any][] = [];
+      if (ask.shapes) {
+        scene.traverse((o: any) => {
+          if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return;
+          const was = o.onAfterRender;
+          hookedShapes.push([o, was]);
+          o.onAfterRender = function (this: unknown, ...b: any[]) {
+            if (lensNow) counted.parts.set(o, (counted.parts.get(o) ?? 0) + 1);
+            else if (ownNow) counted.own.set(o, (counted.own.get(o) ?? 0) + 1);
+            return was.apply(this, b);
+          };
+        });
+      }
       const wasBefore = scene.onBeforeRender;
       const wasAfter = scene.onAfterRender;
       scene.onBeforeRender = function (this: unknown, ...a: any[]) {
         depth++;
+        if (isLens(a[0])) {
+          lensNow = true;
+          began = { calls: Number(a[0].info.render.calls), triangles: Number(a[0].info.render.triangles), at: performance.now() };
+        } else if (depth === 1) sceneFrom = performance.now();
         // The print's own lens's draw, made by the drawer when the eye's draw has ended, is not one of the eye's draws
         // (it was counted as one: "the eye's 2 draws" on rough, 17 on film, and the frame's sum printed from it was wrong).
         const lensDraw = String(a[0]?.getRenderTarget?.()?.texture?.name ?? "").startsWith("shop.print.picture.");
@@ -172,7 +218,16 @@ const shot = async (page: Page, ask: Ask, lens: { p: number[]; q: number[] } | n
       };
       scene.onAfterRender = function (this: unknown, ...a: any[]) {
         try {
+          const lensEnds = lensNow && isLens(a[0]);
+          if (lensEnds) {
+            lensNow = false;
+            lensSum.renders++;
+            lensSum.calls += Number(a[0].info.render.calls) - began.calls;
+            lensSum.triangles += Number(a[0].info.render.triangles) - began.triangles;
+            lensSum.ms += performance.now() - began.at;
+          } else if (depth === 1) sceneMs = performance.now() - sceneFrom;
           wasAfter.apply(this, a);
+          if (lensEnds) return;
           if (depth !== 1 || !ask.own || own !== null || ownSaid.startsWith("failed") || scene.overrideMaterial) return;
           const r = a[0];
           const eye = a[2];
@@ -190,14 +245,27 @@ const shot = async (page: Page, ask: Ask, lens: { p: number[]; q: number[] } | n
           const count = r.info.render;
           const keep = { xr: r.xr.enabled, shadows: r.shadowMap.autoUpdate, calls: count.calls, triangles: count.triangles, points: count.points, lines: count.lines };
           const shown = fields.map((f) => f.visible);
+          const hidden = hide ? (a[1].getObjectByName(hide) ?? null) : null;
+          const hiddenShown = hidden ? hidden.visible : false;
+          if (hide && !hidden) {
+            ownSaid = `failed: no shape named ${hide} is in the scene to leave out of the row's own draw`;
+            return;
+          }
           try {
             // The snap's own field is left out, as it is from the print's own lens's draw; at the first snap no other field is in the room.
             for (const f of fields) f.visible = false;
+            if (hidden) hidden.visible = false;
             r.xr.enabled = false;
             r.shadowMap.autoUpdate = false;
             r.setRenderTarget(target);
             r.clear();
-            r.render(a[1], cam);
+            ownNow = true;
+            try {
+              r.render(a[1], cam);
+            } finally {
+              ownNow = false;
+            }
+            ownCount = { calls: Number(count.calls) - keep.calls, triangles: Number(count.triangles) - keep.triangles };
             const px = new Uint8Array(side * side * 4);
             r.readRenderTargetPixels(target, 0, 0, side, side, px);
             own = b64(px);
@@ -220,6 +288,7 @@ const shot = async (page: Page, ask: Ask, lens: { p: number[]; q: number[] } | n
             }
           } finally {
             for (const [i, f] of fields.entries()) f.visible = shown[i];
+            if (hidden) hidden.visible = hiddenShown;
             r.xr.enabled = keep.xr;
             r.shadowMap.autoUpdate = keep.shadows;
             r.setRenderTarget(bound);
@@ -241,6 +310,7 @@ const shot = async (page: Page, ask: Ask, lens: { p: number[]; q: number[] } | n
       } finally {
         scene.onBeforeRender = wasBefore;
         scene.onAfterRender = wasAfter;
+        for (const [o, was] of hookedShapes) o.onAfterRender = was;
         for (const [i, f] of fields.entries()) f.layers.mask = masks[i];
         if (renderer) {
           calls = Number(renderer.info.render.calls);
@@ -254,6 +324,13 @@ const shot = async (page: Page, ask: Ask, lens: { p: number[]; q: number[] } | n
       const printThings = things.filter((t) => t.kind === "print" && t.where !== "away").map((t) => String(t.id));
       const cameraThing = things.find((t) => t.kind === "camera" && t.where !== "away");
       const camera = cameraThing ? { p: Array.from(cameraThing.p as number[]), q: Array.from(cameraThing.q as number[]) } : null;
+      const holder = cameraThing ? ((["left", "right"] as const).find((side) => world?.hands?.[side]?.holds === cameraThing.id) ?? null) : null;
+      const nameOf = (o: any): string => {
+        const names: string[] = [];
+        for (let p = o; p && names.length < 3; p = p.parent) if (p.name) names.push(String(p.name));
+        return names.join(" < ") || `(no name, ${String(o.type)})`;
+      };
+      const shapes = ask.shapes ? [...new Set([...counted.parts.keys(), ...counted.own.keys()])].map((o) => ({ name: nameOf(o), parts: counted.parts.get(o) ?? 0, own: counted.own.get(o) ?? 0 })) : null;
       const lamp = world?.room?.lamp;
       const tool = w.vrPokerShop && typeof w.vrPokerShop.printPictures === "function" ? w.vrPokerShop.printPictures() : null;
       let target: string | null = null;
@@ -278,14 +355,14 @@ const shot = async (page: Page, ask: Ask, lens: { p: number[]; q: number[] } | n
         rgb[i * 3 + 2] = d[i * 4 + 2];
       }
       const memory = renderer ? { textures: Number(renderer.info.memory.textures), geometries: Number(renderer.info.memory.geometries), programs: Number(renderer.info.programs?.length ?? 0) } : null;
-      return { frame: ask.frame, tick: Number(world?.tick), w: c.width, h: c.height, b64: b64(rgb), renders, calls, triangles, memory, pictures: tool, rows, printThings, camera, lampOn: lamp ? Boolean(lamp.on) : null, fieldsOut: ask.out ? fields.length : 0, target, own, ownSaid, ownBare, ownBareHid };
+      return { frame: ask.frame, tick: Number(world?.tick), w: c.width, h: c.height, b64: b64(rgb), renders, calls, triangles, memory, pictures: tool, rows, printThings, camera, lampOn: lamp ? Boolean(lamp.on) : null, fieldsOut: ask.out ? fields.length : 0, target, own, ownSaid, ownBare, ownBareHid, lens: lensSum, sceneMs, ownCount, shapes, holder, flare: world?.shop?.flare ? { since: Number(world.shop.flare.since), until: Number(world.shop.flare.until) } : null };
       /* eslint-enable @typescript-eslint/no-explicit-any */
     },
-    { ask, lens, deg: PRINT_PICTURE.lensDegrees, near: PRINT_PICTURE.nearM, side: PRINT_PICTURE.px },
+    { ask, lens, deg: PRINT_PICTURE.lensDegrees, near: PRINT_PICTURE.nearM, side: PRINT_PICTURE.px, hide },
   );
 
 /** How many px differ between two runs of bytes, `step` bytes a px. */
-const differingBytes = (a: string | null, b: string | null, step: number): number => {
+export const differingBytes = (a: string | null, b: string | null, step: number): number => {
   if (a === null || b === null) return -1;
   const x = Buffer.from(a, "base64");
   const y = Buffer.from(b, "base64");
@@ -301,9 +378,9 @@ const differingBytes = (a: string | null, b: string | null, step: number): numbe
   }
   return n;
 };
-const differing = (a: Shot, b: Shot): number => differingBytes(a.b64, b.b64, 3);
+export const differing = (a: Shot, b: Shot): number => differingBytes(a.b64, b.b64, 3);
 /** The sum over px and channels of how far two stills are apart, in levels. */
-const apart = (a: Shot, b: Shot): number => {
+export const apart = (a: Shot, b: Shot): number => {
   const x = Buffer.from(a.b64, "base64");
   const y = Buffer.from(b.b64, "base64");
   let n = 0;
@@ -311,7 +388,7 @@ const apart = (a: Shot, b: Shot): number => {
   return n;
 };
 /** A target's mean Lum (Rec. 709 on the bytes) and how many colours it holds. */
-const targetRead = (t: string | null): { lum: number; colours: number; px: number } => {
+export const targetRead = (t: string | null): { lum: number; colours: number; px: number } => {
   if (t === null) return { lum: Number.NaN, colours: 0, px: 0 };
   const x = Buffer.from(t, "base64");
   const seen = new Set<number>();
@@ -328,7 +405,7 @@ const pictures = (s: Shot): Pictures => {
   return s.pictures!;
 };
 const madeSum = (p: Pictures): number => p.made.targets + p.made.textures + p.made.materials + p.made.shapes;
-const memoryOf = (s: Shot): string => (s.memory ? `textures ${s.memory.textures}, geometries ${s.memory.geometries}, programs ${s.memory.programs}` : "no renderer reached");
+export const memoryOf = (s: Shot): string => (s.memory ? `textures ${s.memory.textures}, geometries ${s.memory.geometries}, programs ${s.memory.programs}` : "no renderer reached");
 
 export const printPictureRows = (tier: Tier, part: Part): void => void describe(`the print's picture in the page, ${tier} tier (B5253 (4), B5338 (b): P1, P2, P6 to P14)`, () => {
   /** A row of the parts named: written once here, held by the file whose part it is. */
