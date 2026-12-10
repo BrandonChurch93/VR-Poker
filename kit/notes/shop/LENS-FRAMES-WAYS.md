@@ -1274,3 +1274,62 @@ each of its casting triangles is drawn with as many sides as the drawer with the
 **Controls ruled (B5940 (3)), red first:** (a) the new rows pass on 1e8988f6; (b) on the build with one moving
 thing left out of the moving shape they fail and name the thing; (c) on the build with one thing drawn by its own
 flag and by the moving shape they fail. If (b) or (c) passes the rows cannot tell, and I say so and stop.
+
+## 24. The lead's B5940: the two new rows, their controls, and the build as it stands (11:25 to 11:33 AM MT)
+
+**Where section 23's words and the rows as written part (told, not mended in section 23):** section 23 said the
+room "with the shape off" and a lamp "straight over the table". As written the room that says what "once" is has
+BOTH the one shadow shape and the one still shape asked off (`{ oneShadowShape: "off", oneStillShape: "off" }`), so
+every bought thing casts by its own shapes and by nothing else; and the lamp stands a little off straight down
+(0.4, 12, 0.3 looking at 0, 0, 0), its box 30 m wide and 0.1 to 40 m deep. Corners are matched to 1e-6 m, the bound
+the file's row for the 21 resting things already holds; no new number.
+
+**The rows, one commit over 1e8988f6, test file only (231 lines added, 0 removed):**
+scratch/shop_wire_builder-shadowpass = 70ea7dcb1311355754ac7ecc7f47ecd0e393a2b6 (MEASURED, git ls-remote). Pushed
+before the first run on the build, bars in words in its message. Before the push: `npx tsc --noEmit` exit 0; units
+75 passed | 3 expected fail (78) in 190 s; approved folder: status empty, 15 OK.
+
+- Row A: "a thing in a hand, awake, on a path or in the air is drawn by the lamp's shadow pass, every triangle
+  that casts, once; and is not in the at-rest shape".
+- Row B: "a thing that is somewhere else than at the last draw is drawn by the lamp's shadow pass once on that
+  draw, at its new place, and once on the next, when it is in the shape again".
+
+**A fault of the method, told:** the rows passed on their first run, on the base, at 11:28:03 AM, before the push.
+They were seen failing only under the controls below.
+
+**Controls, MEASURED,** each `npx vitest run --project unit tests/shop.oneshadow.test.ts` alone; free disk
+6,153 MB before each:
+
+| control | tree | clock | file | new row A | new row B | old rows 1, 2 |
+|---|---|---|---|---|---|---|
+| (a) | 1e8988f6 + rows (70ea7dcb) | 11:32:28 | 15 passed (15) | passes | passes | pass |
+| (b) | build, one moving thing left out of the joined shape | 11:32:44 | 4 failed, 11 passed | fails: "held: bought.1 (lighter): 140 triangles cast; 0 drawn as often, 140 not drawn, 0 drawn more often, 0 drawn less often" | fails: "that draw: bought.1 (lighter): 140 triangles cast; 0 drawn as often, 140 not drawn, 0 drawn more often, 0 drawn less often" | fail as on the build |
+| (c) | build, the thing drawn by its own flag and by the joined shape | 11:32:46 | 2 failed, 13 passed | fails: "held: bought.1 (lighter): 140 triangles cast; 0 drawn as often, 0 not drawn, 140 drawn more often, 0 drawn less often" | fails: "that draw: bought.1 (lighter): 140 triangles cast; 0 drawn as often, 0 not drawn, 140 drawn more often, 0 drawn less often" | pass (the flag is back) |
+| (4) | build as it stands | 11:32:54 | 2 failed, 13 passed | passes | passes | fail: "held: expected false to be true"; "expected false to be true" |
+
+The build's tree for (b), (c) and (4) is a local merge commit, never pushed (7d5304b6 = 70ea7dcb with 7284e227;
+src/shop/draw3d.ts byte for byte the build's by `diff -q`). The throwaways were never committed and were taken back
+by `git checkout` after each run: (b) in `syncMovingShadow` the first holder that would join the moving shape is
+skipped; (c) the build's line 2463 `m.castShadow = false` reads `m.castShadow = !rests`.
+
+**What the new rows print where they pass ((a) and (4), the same on both):** held, bought.1 (lighter): 140
+triangles cast, 140 drawn as often; awake, bought.4 (beer_bottle): 376 of 376; on a path, bought.6 (peanut_bowl):
+804 of 804; in the air, bought.7.3 (dart): 132 of 132; each the same again put back; moved 3 m, bought.1 (lighter):
+140 of 140 before, on that draw and on the next. 0 not drawn, 0 more often, 0 less often in every line.
+
+**Two more controls on the base, not asked, MEASURED:**
+
+- The moving thing's flag forced false (base line 2460): 4 failed, 11 passed; the new rows fail with the old two.
+- The flag forced true always: 4 failed, 11 passed, but the new rows PASS; the rows that fail are old rows 1 and 2
+  and the two rows that read the resting things' flags. Read by a throwaway print at rest: the thing's own shape
+  has `visible` false; the pass makes 2 draws and takes 0 triangles from the thing's own shapes. So at rest that
+  flag does not reach the pass. One of the 2 draws comes from a shape with no name; which shape is UNKNOWN.
+
+**Limits, STATED:** row A stops at its first failing case, so (b) and (c) name only "held", bought.1 (lighter);
+awake, on a path and in the air are unread under the controls. The lamp is the row's own, not the room's; the room
+lamp's box is not read. Not read: which way a triangle winds; the slot paper in the joined shape; the things at
+rest other than the one named; any picture; any headset number.
+
+**Where it stands:** the trial stays closed NOT MET by name (B5896 (3e)); 7284e227 stays on scratch, named to no
+one; the old two rows stand as they read, not removed, reworded, skipped or marked; what becomes of them is the
+lead's to rule. The first-drawing row stays NOT MET at 13 against 10. No bar, pin or limit moved.
