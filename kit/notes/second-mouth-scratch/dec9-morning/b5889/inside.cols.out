@@ -1,0 +1,13 @@
+rough: 43 columns, x 298 to 340; upper px median 19 (least 17, most 20); lower px median 9 (least 8, most 10); lower over upper by the medians 0.474 (bar 0.58)
+   lower px a column, how many columns: 8 px: 4, 9 px: 22, 10 px: 17
+   the lower row's first px y: median 289 (least 287, most 291); its last px y: median 298 (least 295, most 299); the upper row's first y median 234, last y median 252
+   holes in the lower row (last - first + 1 - px): columns with a hole 0
+   under the lower row's last px: skin 43; over its first px: tongue 43
+   every 4th column (x: lower first-last/px): 298: 288-295/8 302: 288-296/9 306: 289-297/9 310: 290-298/9 314: 290-299/10 318: 290-299/10 322: 290-298/9 326: 289-298/10 330: 289-298/10 334: 288-297/10 338: 288-296/9
+film: 47 columns, x 297 to 343; upper px median 19 (least 17, most 21); lower px median 12 (least 9, most 14); lower over upper by the medians 0.632 (bar 0.58)
+   lower px a column, how many columns: 9 px: 1, 10 px: 1, 11 px: 5, 12 px: 22, 13 px: 17, 14 px: 1
+   the lower row's first px y: median 292 (least 290, most 293); its last px y: median 303 (least 300, most 304); the upper row's first y median 237, last y median 256
+   holes in the lower row (last - first + 1 - px): columns with a hole 0
+   under the lower row's last px: skin 47; over its first px: tongue 47
+   every 4th column (x: lower first-last/px): 297: 292-301/10 301: 291-302/12 305: 292-303/12 309: 293-303/11 313: 292-304/13 317: 292-304/13 321: 292-304/13 325: 291-304/14 329: 292-303/12 333: 292-303/12 337: 291-302/12 341: 290-301/12
+to meet 0.58 with the upper row as it stands: film's lower median may be at most 11 px (it is 12); rough's is 9

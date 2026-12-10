@@ -1,0 +1,12 @@
+tip rough 6d6ee6fb:
+   jawOpen 0.0: lower lip's skin top y -88.94 (z +31.5, 32 points); lower teeth's top y -90.75; the teeth stand over the lip's top by -1.81 mm; upper teeth y -90.79 to -76.07 (14.72 tall)
+   jawOpen 0.6: lower lip's skin top y -111.87 (z +20.2, 32 points); lower teeth's top y -102.33; the teeth stand over the lip's top by 9.53 mm; upper teeth y -90.79 to -76.07 (14.72 tall)
+tip film db9ba1f1:
+   jawOpen 0.0: lower lip's skin top y -89.14 (z +32.2, 47 points); lower teeth's top y -90.98; the teeth stand over the lip's top by -1.84 mm; upper teeth y -91.67 to -69.36 (22.32 tall)
+   jawOpen 0.6: lower lip's skin top y -113.42 (z +21.6, 47 points); lower teeth's top y -103.22; the teeth stand over the lip's top by 10.20 mm; upper teeth y -91.67 to -69.36 (22.32 tall)
+the head's own rough file:
+   jawOpen 0.0: lower lip's skin top y -89.48 (z +31.5, 35 points); no teeth draws in this file
+   jawOpen 0.6: lower lip's skin top y -111.76 (z +20.2, 35 points); no teeth draws in this file
+the head's own film file:
+   jawOpen 0.0: lower lip's skin top y -89.85 (z +31.0, 181 points); lower teeth's top y -88.03; the teeth stand over the lip's top by 1.82 mm; upper teeth y -92.86 to -75.80 (17.07 tall)
+   jawOpen 0.6: lower lip's skin top y -112.83 (z +20.4, 181 points); lower teeth's top y -112.38; the teeth stand over the lip's top by 0.46 mm; upper teeth y -92.86 to -75.80 (17.07 tall)
