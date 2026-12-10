@@ -1769,3 +1769,102 @@ FORECAST (not a measurement): nominal 7.10 px at 26.3 face on; the
 seat sees his right ear edge on or not at all, so the count of
 bar 6 may be 0. UNKNOWN until drawn.
 Not in k1: his left ear, film's ears, the lids, the hairline.
+
+## Brandon's file against our triangles by part (B5750, 2:15 AM MT, Dec 10)
+
+The same read the other way round; no build, no head file changed.
+MEASURED by brandons_file_against_a_head_by_part.py at commit
+80d478697, 0 files differing; JSON and six maps beside it
+(brandons_file_against_a_head_by_part_standing_*). For every SEEN
+point of Brandon's file in a part's box: the distance to the nearest
+place on our file's triangles at rest (the standing raw film
+ecafd11e, rough 0ede6f9a). The first read (our points to his points)
+cannot see where our triangles cut across his form between our
+points; this one can. px = mm / 0.5863 (nominal for the ears).
+
+film at rest (his points read; median, 95th, greatest mm; greatest
+px; his points over 1 mm, over 3 mm):
+  brows        13245;  0.60,  3.11,  5.15 mm;  8.78 px;  4965,  720
+  ears         71597;  0.10,  0.64,  4.97 mm;  8.48 px;  1731,  144
+  earHisRight  35605;  0.10,  0.68,  4.97 mm;  8.48 px;   928,   58
+  earHisLeft   35992;  0.10,  0.60,  4.11 mm;  7.01 px;   803,   86
+  hairline     92324;  0.08,  0.31,  2.59 mm;  4.42 px;   471,    0
+  lids         12099;  0.15,  0.91,  2.09 mm;  3.56 px;   398,    0
+  lips         10341;  0.15,  0.75,  1.45 mm;  2.47 px;   195,    0
+  nose          9203;  0.08,  0.29,  0.91 mm;  1.55 px;     0,    0
+  chin          7235;  0.07,  0.29,  0.55 mm;  0.93 px;     0,    0
+
+rough at rest (his points read; median, 95th, greatest mm; greatest
+px; his points over 1 mm, over 3 mm):
+  hairline     92324;  0.50,  1.51,  7.21 mm; 12.29 px; 15807,  317
+  ears         71597;  0.53,  4.13,  6.83 mm; 11.65 px; 21064, 6138
+  earHisRight  35605;  0.52,  4.36,  6.83 mm; 11.65 px; 10525, 3358
+  brows        13245;  1.99,  4.92,  6.24 mm; 10.64 px;  9217, 3938
+  earHisLeft   35992;  0.53,  3.74,  6.12 mm; 10.43 px; 10539, 2780
+  lids         12099;  0.27,  1.43,  4.01 mm;  6.85 px;  1490,   17
+  lips         10341;  0.39,  1.39,  2.76 mm;  4.71 px;  1481,    0
+  nose          9203;  0.18,  0.81,  1.94 mm;  3.30 px;   162,    0
+  chin          7235;  0.18,  0.58,  1.33 mm;  2.27 px;    19,    0
+
+What the numbers and the maps say (maps: grey under 0.5 mm, blue to
+1, green to 2, orange to 3, red over 3; they carry no word):
+- FILM: the brows are the part where his surface stands farthest
+  off our triangles: 4,965 of his 13,245 seen points in the brows'
+  boxes over 1 mm, 720 over 3 mm, greatest 5.15 mm (8.78 px). STATED
+  from the front map: the red stands on the outer half of his left
+  brow and in a short strip of his right; from the side map the brow
+  stands forward of our skin. Our own brow points lie on his file
+  (first read: greatest 0.61 mm), so it is our TRIANGLES that do not
+  follow his brow's mass, not our points that left it.
+- FILM, the rest of the face: lids 2.09 mm, lips 1.45 mm (195 points
+  over 1 mm, in the mustache by the map), nose 0.91, chin 0.55.
+- FILM's ears' boxes: 144 points over 3 mm of 71,597; by the side map
+  they stand at the ear's rim folds and in the hair at the box's rim.
+- ROUGH: hair and brows: hairline 15,807 points over 1 mm, brows
+  9,217 over 1 mm and 3,938 over 3 mm (greatest 6.24 mm), the ears'
+  boxes 6,138 over 3 mm. STATED from the side map: the red of the
+  ears' boxes stands in the hair before and above the ear, not on
+  the ear's folds.
+- So k1 as worded at 1:57 AM (rough, his right ear, 18 points) is
+  TAKEN BACK by me: those points stand where the hair meets the ear,
+  and the larger thing is elsewhere. It was never built.
+- Not head parts: the red at the maps' lower corners is his file's
+  collar and neck, which our head files do not hold.
+- UNKNOWN: why our triangles miss his left brow's outer half (his
+  brow may be a shell of its own over the skin, and the cut to fewer
+  points kept the skin under it; not read); how many px any of it is
+  from the seat (not drawn).
+
+Room under the bars, MEASURED from the standing raw files:
+film 29,044 points of 30,000, 9,909,776 B of 10,000,000, 7 draws;
+rough 7,765 points of 8,000, 13,951 triangles of 14,000, 4 draws.
+
+### ONE scratch trial as words: b3 (NOT built; it waits on the lead)
+
+b3: film alone, the brows alone, no point added (the bytes leave
+room for none to speak of): each of film's seen points in the
+brows' boxes whose place stands behind his file's frontmost surface
+at the same x and y by over 1 mm is moved along z onto that
+surface. Nothing else: no shape, no normal, no UV, no paint, no
+index, no other point. One cause: the brow's mass at rest, toward
+Brandon's file (B970).
+
+BARS, written before any build:
+1. By this reader, film's brows: his points over 3 mm 0 (from 720);
+   95th percentile <= 1.50 mm (from 3.11).
+2. Every other part's numbers in both readers equal the standing
+   film's; points moved outside the brows' boxes: 0.
+3. No triangle turned over, none of area 0: at rest, and with each
+   brow shape at 1 and at the laugh's peak.
+4. Film stays 29,044 points, 7 draws, 9,909,776 B; normals, UV,
+   indices and shapes byte-same.
+5. The rows on both drawers by the every-red-value readers: no
+   value red that is not red on the standing head.
+6. B3311: px over 8 between the standing and the trial stills at
+   rest from the seat (26.3 and 13.3, both drawers) in the brows'
+   box: if 0 everywhere, b3 is not a step and ends there, said so.
+FORECAST (not a measurement): UNKNOWN. If the points to move are
+few (the film has 344 seen points in the brows' boxes), bar 1 may
+not be met with no point added; then b3 ends as a red row and is
+said so. Nominal size of the thing: 5.15 mm, 8.78 px face on.
+Not in b3: rough's brows and hair, the ears, the lids, the mustache.

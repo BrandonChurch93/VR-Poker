@@ -768,3 +768,10 @@ State at 12:29 PM MT, Dec 9:
   the rough ear box's red stands in the hair before the ear, so k1
   as worded (rough, his right ear) is to be taken back in the next
   mail. No build. Next queue number 1020.
+
+- 2:15 AM MT, Dec 10: job 1019 done: the read his surface to our
+  triangles is in NOT_MET.md (last section) with JSON and six maps.
+  k1 is taken back (never built); ONE trial as words, b3 (film, the
+  brows, no point added), NOT built: no build before the lead's
+  word on its bars. Sheet m507 is out; key and record unpushed.
+  Next queue number 1020.
