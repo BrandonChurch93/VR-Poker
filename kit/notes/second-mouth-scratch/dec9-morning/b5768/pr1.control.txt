@@ -1,0 +1,31 @@
+pr1 control: the ONE control draw for my stated cause, by the lead's B5853 (3). Written 6:27 AM MT, Dec 10, before the run.
+No file of the piece is changed: the head is the closed build's, pr1.rough.glb 258d258c (commit 5a28752a). No mend follows from it.
+
+The frame: R9's own, the hold's close still (1600 x 900 at 26.3 degrees, face laughHold_k60, the rough tier), page tree bcbbbe7c, the same drawer and tool as the
+stills R9 was read on (ring_still_j.mjs, --drawer gl).
+
+The two draws of pr1:
+ T. as the rough tier draws it. Nothing changed. (Expected: the still of 4:22 AM again, 01f464dd; if not, said.)
+ C. the small triangle read inside itself. ONE thing changed, in the run tree alone and put back after: the point colour's carrier (three's vColor,
+    chunks color_pars_vertex and color_pars_fragment) is marked centroid, so a triangle that covers some sample points of a px but not its middle is shaded
+    with its colour read at a point inside the triangle instead of at the px middle outside it. Six words of shader text; no light, no normal, no size,
+    no sample count, no file of the head. The line is appended to src/faces/head.ts in /tmp/wtJ for draw C and removed by the checkout after.
+Beside, no bar: the base's head (695d329a) drawn the C way too, so that C of pr1 can also be set against a base drawn alike.
+
+Beside each: R9's two counts (pr1_row9.py against the base's still as pushed, bfcfbb06). On the tier's draw they are 5 px and 21 wall px.
+
+What my stated cause says, before the run:
+ P1. R9 (i), px newly under Lum 25 outside the box: 0 on C (5 on T).
+ P2. R9 (ii) will NOT fall to 0 on C, and I say so now: the colour written on the 55 points is itself lighter than the ceiling. Read inside its own
+     triangle at full weight it draws at Lum 89.3 (5 px of the tier's draw stand at exactly 89.3), over the ceiling of 49.9. What the cause says of (ii)
+     is the part over that: wall px over Lum 90.3 (89.3 and 1.0 for the wall's own unevenness): 0 on C (9 on T, most 127.2).
+     So on C the count of (ii) should stay near 19 to 21, all of it the colour written and none of it the tier's draw.
+How it is read:
+ - P1 holds and P2 holds: the cause is MEASURED for the falls and for the px lighter than the colour written. The patch itself is the colour's.
+ - P1 fails (any px newly under Lum 25 on C): the cause is struck, and I say so.
+ - P1 holds and P2 fails: the cause stands for the falls alone and is struck for the px over the colour written.
+ - By the lead's own wording ("if the counts fall to 0"): (i) can fall to 0; (ii) cannot under this cause, for the reason above. Both counts are
+   given as they come; the ruling on what that makes of the cause is the lead's.
+ - C the same px for px as T: the control did not take (the drawer may not honour the mark); it then says nothing either way, and no second draw
+   is made without the lead's word.
+One run, three stills, each under 300 s, the whole under 1,200 s; on a stall ONE print and stop.
