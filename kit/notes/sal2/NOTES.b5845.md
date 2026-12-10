@@ -37,7 +37,7 @@ Counts at ages 29 to 84, (f) bone-ticks under his money / (g) point-ticks inside
 | least on night 11: h60 + beside 28 + lift | 0 / 0 (0 / 0) | 0 / 0 (0 / 0) | 1 / 43 (1 / 136) | 0 / 0 (0 / 0) | 42.5 / 46.0 / 28.0 / 28.0 |
 | h90 + beside 28 + lift | 0 / 0 (0 / 0) | 0 / 0 (0 / 0) | 4 / 47 (4 / 129) | 0 / 0 (0 / 0) | 51.9 / 52.1 / 28.0 / 28.0 |
 
-- Night 11 holds it in every set of the 136. Its least, 1 / 43 rough and 1 / 136 film, lies at ages 56 to 60 (the let go).
+- Night 11 holds it in every one of the 124 sets (106 in the first run, 18 more in the second). Its least, 1 / 43 rough and 1 / 136 film, lies at ages 56 to 60 (the let go).
 - The sets that read 0 on nights 7 and 3 with h60 or h90 do so because the wrist's guard keeps the hand from that heading and the
   hold MISSES its place by 21.8 to 34.7 mm: the hold then stands 42.5 to 52.1 mm from where the keys ride, over the table's 30 mm.
 - With the hold within 30 mm of the keys on all four nights, what stays: night 11 17 / 217 rough, 17 / 560 film; night 3 0 / 5 rough, 0 / 9 film.
@@ -82,7 +82,7 @@ where his money lies); the hold 28 mm beside the keys along that way. Forecast: 
 
 ## What weakens it
 
-- Four nights; 136 sets; three headings by the way from his money, two lengths beside, one lift, one bow. Other values were not read.
+- Four nights; 124 sets (film on 32 of them); three headings by the way from his money, two lengths beside, one lift, one bow. Other values were not read.
 - The table was given none of it: the world's keys ride the way as it stands, so "from the keys' ride" for the lift is a sum
   against the lifted way, and for the bow it carries the bow's own 48 mm (bow sets are not judged by it).
 - The way from his money is taken from the nearest piece only.
