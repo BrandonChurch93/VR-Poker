@@ -1158,6 +1158,35 @@ Bars, all to be met before a sheet:
   px for px with its sides changed (B5193); the key to the lead alone.
 What it cannot say: whether the lip looks any other way.
 
+## The rest gap at the lip loop's two corner points (the second mouth's find, 10:52 PM MT, Dec 9); on the list by name at 11:06 PM
+
+STATED by the second mouth (his mail; his rest3_read.py and .out on
+scratch/mouth_builder_second-tools, commit da1f18304, kit/notes/
+second-mouth-scratch/dec9-morning/b5674): on his fitted film 1b847a62
+(his tree bcbbbe7cec31), at rest, in the hold still's frame from the
+seat at 26.3, 8 px of the mouth's hollow (part 5) stand in front
+between the lip loop's two corner points: 4 at picture's left by loop
+corner point 1705 (px 775.4, 553.1; x 774 to 776, y 551 to 552), 4 at
+picture's right (x 889 and 895 to 897, y 552); a gap 1 to 2 px high;
+0 px from the seat at 70. Two of the left px lie on his fit's
+edgeBack copies (his, closed to trials). STATED by the lead through
+him (B5684 (3)): the rest gap lies on the head's side.
+MEASURED by me (41756c727 the reader, then its json
+find_rest_gap_at_the_lip_loops_corner_points_read_on_the_raw_film.json;
+geometry alone, no draw): on the RAW standing film ecafd11e at rest,
+in the standing gate's rest still's frame (the seat, 26.3; corner
+points at px 736.0, 548.6 and 853.4, 549.2), the skin the fit keeps
+is in front on 4,435 of the 4,929 px of his box; on 494 px the raw
+head's own inside (triangles the fit takes away) is in front; on 0 px
+nothing. In the 10 x 6 px boxes at the two corner points: 21 and 12 px
+of raw inside in front. The skin points and the loop are told by the
+standing film fitted over fs1 (c2ba657f), not by his newer fit; 104
+skin points lie over 0.5 mm from their raw place (the fit's closing
+of the lips at rest, greatest 1.000 mm).
+UNKNOWN: how many of his 8 px the head's skin alone could shut; whether
+a reader sees them at 1x (B3311).
+No bar is written, no trial, no build: the lead's word first (B5217).
+
 ## The saw-teeth of row 4: the second mouth's forecast (3:49 PM MT)
 
 STATED by the second mouth (his mail 189, forecast.py, by sum,
