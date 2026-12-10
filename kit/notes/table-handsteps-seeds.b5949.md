@@ -73,3 +73,31 @@ Any bar NOT MET is reported as numbers only; no bar is moved.
   touch is the giver's. Seed 15 card.33 is 0.9 mm under by sums.
 - The four moves with the men's own givers; seeds past 16; seed 10's three "pull in the pot" moves
   with the men's own givers (cause UNKNOWN); the headset.
+
+## After the builds (MEASURED, Dec 10, 2026; Headset: UNKNOWN)
+
+First build 3a8ff0096d1faa45b52fa7716cdcccc97aa5358a (the 50 mm taken of the world's way): the row 3 of 3;
+the 16 seeds 0 over 60 mm; the group 86 files, 1,050 rows, 3 red: tests/table.fansteps (2 steps, as the
+tip), tests/table.hyp (one Math.hypot in onmove.ts) and tests/table.loosesteps, 78 steps over 60 mm on
+seed 2 where the tip has 2: 25 Sal "idle" sent as fold, 25 Sal "fold", 16 Sal "dealer draws" sent as
+discard, 10 Sal "idle" sent as discard, 2 Sal "deal the draw". Bar 4 NOT MET on that build. The cause: the
+drawer draws such a card from the built man's hand, a longer way than the world's, so 50 mm of the
+world's way is more than 60 mm as drawn.
+
+Second build a5830b379abbbb7cc5aceb80e9f0805f5608005f (the 50 mm is of the way as drawn; the drawer says
+how long that is, `saysDrawnWayFar`; two files, onmove.ts and draw.ts), read from its clean commit:
+
+| bar | reads |
+|---|---|
+| 1 | 16 seeds: 0 moves over 60 mm; over 55 mm only seed 15, 59.1 mm (card.33) and 56.1 mm (card.1), as the sums said |
+| 2 | the row 3 of 3: longest step seed 10 50.0 mm, seed 11 50.0 mm, seed 15 59.1 mm |
+| 3 | seed 2 50.0 mm (59.3 before), seed 5 50.0 mm (56.7), seed 9 48.1 mm (50.0); left early 0; over 30 mm at the touch 0 |
+| 4 | group 86 files, 1,050 rows: 1,047 pass, 1 expected fail, 2 red: tests/table.fansteps and tests/table.loosesteps, each 2 steps, the largest 60.5 mm at tick 31,056, card.39, Sal "deal the draw" |
+| 5 | tsc exit 0; `new WeakMap` 4 |
+
+A trial between the two (not committed): the drawn way's length handed to `drawnOnMove` by the drawer
+alone. tests/table.fansteps then read the drawn hand's offset changing 36.4 mm in a tick (card.43, tick
+14,412): that row asks `drawnOnMove` with no drawer's word and must get the drawer's answer.
+
+Not read: the group on 3d532969 by me (its two red rows are STATED by the joiner); the four moves with
+the men's own givers; seeds past 16; browser files; the headset.
