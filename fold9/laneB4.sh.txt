@@ -1,0 +1,10 @@
+#!/bin/bash
+W=/tmp/gen/wr/fold9; export GIT_NO_LAZY_FETCH=1
+cd /tmp/gen/h19k; cp $W/foldcardnear.test.ts tests/men.foldcardnear.test.ts.tmp; mv -f tests/men.foldcardnear.test.ts.tmp tests/men.foldcardnear.test.ts
+s=$(date +%s); npx vitest run --project unit tests/men.foldcardnear.test.ts > $W/near2.build.log 2>&1; e=$?
+echo "men.foldcardnear (with the cut count) BUILD (h19k) exit $e $(( $(date +%s)-s )) s | $(sed 's/\x1b\[[0-9;]*m//g' $W/near2.build.log | grep -E '^ +Tests ' | tr -s ' ' | cut -c1-100) (two lanes, ended $(TZ=America/Boise date +%T))" >> $W/times
+touch $W/near2.build.done
+cd /tmp/gen/h19z; cp $W/foldcardnear.test.ts tests/zz_foldcardnear.test.ts.tmp; mv -f tests/zz_foldcardnear.test.ts.tmp tests/zz_foldcardnear.test.ts
+s=$(date +%s); npx vitest run --project unit tests/zz_foldcardnear.test.ts > $W/near2.base.log 2>&1; e=$?; rm -f tests/zz_foldcardnear.test.ts
+echo "men.foldcardnear (with the cut count) BASE (h19z, as a probe) exit $e $(( $(date +%s)-s )) s | $(sed 's/\x1b\[[0-9;]*m//g' $W/near2.base.log | grep -E '^ +Tests ' | tr -s ' ' | cut -c1-100) (two lanes, ended $(TZ=America/Boise date +%T))" >> $W/times
+touch $W/near2.base.done

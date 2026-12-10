@@ -1,0 +1,11 @@
+#!/bin/bash
+W=/tmp/gen/wr/fold9; export GIT_NO_LAZY_FETCH=1
+cd /tmp/gen/h19k; cp $W/zz_arm.test.ts tests/zz_arm.test.ts.tmp; mv -f tests/zz_arm.test.ts.tmp tests/zz_arm.test.ts
+echo "free MB $(df -m /tmp | tail -1 | awk '{print $4}') before arm probe" >> $W/times
+s=$(date +%s); npx vitest run --project unit tests/zz_arm.test.ts > $W/arm.build.log 2>&1; e=$?; rm -f tests/zz_arm.test.ts
+echo "arm probe BUILD (h19k) exit $e $(( $(date +%s)-s )) s (two lanes, ended $(TZ=America/Boise date +%T))" >> $W/times
+cd /tmp/gen/h19z; cp $W/zz_arm.test.ts tests/zz_arm.test.ts.tmp; mv -f tests/zz_arm.test.ts.tmp tests/zz_arm.test.ts
+s=$(date +%s); npx vitest run --project unit tests/zz_arm.test.ts > $W/arm.base.log 2>&1; e=$?; rm -f tests/zz_arm.test.ts
+echo "arm probe BASE (h19z) exit $e $(( $(date +%s)-s )) s (two lanes, ended $(TZ=America/Boise date +%T))" >> $W/times
+touch $W/arm.done
+bash $W/runq.sh h19z base4

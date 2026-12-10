@@ -1,0 +1,25 @@
+THE SEAT'S PROJECTION, my sum against the strip's own px (16 tiles of the strip of the base): apart at the most 0.0000 px; the strip's 'at' 0.0000 px
+FOLDS: Vince: build 23, base 23; Donnie: build 7, base 7; Sal: build 22, base 0; build folds with all nine places: 52 of 52
+build folds of Vince and Donnie not in the base's list: 0 []; base folds not in the build's: 0
+Vince AS DRAWN ON THE BUILD: folds 23, steps 184: LEFT wrist over 55.0 mm: 0; over 52.5: 18; largest 54.30 mm (seed 1987 stamp 106508 onto T1+20); first step (onto T1) largest 52.12. RIGHT wrist over 55.0: 0; largest 52.49 (seed 1987 stamp 96612 onto T1+8)
+   from the seat, LEFT wrist: largest step 40.90 px (seed 1987 stamp 10516 onto T1+0); steps over 30 px: 73; over 40 px: 6
+   THE BASE, the same 23 folds: LEFT over 55.0: 51; over 52.5: 51; largest 57.75 mm (seed 1987 stamp 106508 onto T1+16); from the seat largest 40.09 px (seed 1987 stamp 79031 onto T1+16); over 30 px: 53; over 40 px: 6
+   largest px by step (onto T1, T1+4 ... T1+28): build 40.9 28.9 27.3 37.2 36.3 35.3 32.1 22.8 | base 30.0 30.0 28.3 40.1 40.1 38.9 37.8 22.8
+   largest mm by step: build 52.1 38.6 38.1 53.6 54.3 54.3 50.0 44.5 | base 39.4 39.4 39.1 57.3 57.8 57.8 57.7 44.5
+   THE SUM'S A2 against the build as drawn, left wrist, 207 places: apart at the most 0.135 mm (seed 1987 stamp 106508 place T1+4) (N11's bar 0.2)
+   RIGHT wrist, build against base, the same places: apart at the most 0.0000 mm
+   LEFT wrist on T1-4, T1+24, T1+28, build against base: apart at the most 0.0000 mm (N4: no share from T1+24)
+   the goes by the sum on these folds: 17.04 to 40.00 mm; folds whose go the cut shortens under 40.00: 7
+   wrist flat to the landing, least: build 480.2 mm, base 480.2 mm
+Donnie AS DRAWN ON THE BUILD: folds 7, steps 56: LEFT wrist over 55.0 mm: 0; over 52.5: 0; largest 52.25 mm (seed 3 stamp 32584 onto T1+8); first step (onto T1) largest 52.03. RIGHT wrist over 55.0: 0; largest 6.02 (seed 2 stamp 43094 onto T1+16)
+   from the seat, LEFT wrist: largest step 63.83 px (seed 1987 stamp 22648 onto T1+0); steps over 30 px: 35; over 40 px: 32
+   THE BASE, the same 7 folds: LEFT over 55.0: 7; over 52.5: 7; largest 57.07 mm (seed 2 stamp 43094 onto T1+16); from the seat largest 59.06 px (seed 1987 stamp 22648 onto T1+12); over 30 px: 28; over 40 px: 28
+   largest px by step (onto T1, T1+4 ... T1+28): build 63.8 43.0 55.1 47.0 47.2 40.5 7.5 6.6 | base 18.5 45.8 58.6 59.1 59.1 50.3 14.2 6.6
+   largest mm by step: build 52.0 38.3 52.2 48.0 47.5 43.1 8.8 7.1 | base 14.9 38.3 52.4 57.1 57.1 52.4 16.1 7.1
+   THE SUM'S A2 against the build as drawn, left wrist, 63 places: apart at the most 6.633 mm (seed 1987 stamp 22648 place T1+16) (N11's bar 0.2)
+   RIGHT wrist, build against base, the same places: apart at the most 0.0000 mm
+   LEFT wrist on T1-4, T1+24, T1+28, build against base: apart at the most 0.0000 mm (N4: no share from T1+24)
+   the goes by the sum on these folds: 37.47 to 40.00 mm; folds whose go the cut shortens under 40.00: 3
+   wrist flat to the landing, least: build 339.8 mm, base 344.0 mm
+Sal AS DRAWN ON THE BUILD: folds 22, steps 176: LEFT wrist over 55.0 mm: 4; over 52.5: 4; largest 147.09 mm (seed 1987 stamp 38712 onto T1+28); first step (onto T1) largest 0.78. RIGHT wrist over 55.0: 0; largest 54.37 (seed 1987 stamp 42716 onto T1+28)
+   from the seat, LEFT wrist: largest step 70.64 px (seed 1987 stamp 38712 onto T1+28); steps over 30 px: 4; over 40 px: 4

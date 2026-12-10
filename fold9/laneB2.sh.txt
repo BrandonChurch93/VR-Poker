@@ -1,0 +1,13 @@
+#!/bin/bash
+# after the positions probe: the takes' dump (cards' path, N2/N5) on the build (h19k) then on the base (h19z)
+W=/tmp/gen/wr/fold9; export GIT_NO_LAZY_FETCH=1
+until [ -f $W/runq.a2.done ]; do sleep 5; done
+for pair in "h19k after4" "h19z before4"; do set -- $pair; cd /tmp/gen/$1
+  echo "free MB $(df -m /tmp | tail -1 | awk '{print $4}') before dump $2" >> $W/times
+  cp /tmp/gen/wr/fold7/zz_folddump.gz.test.ts tests/zz_folddump.test.ts.tmp; mv -f tests/zz_folddump.test.ts.tmp tests/zz_folddump.test.ts
+  s=$(date +%s); FOLD_OUT=$W/$2 npx vitest run --project unit tests/zz_folddump.test.ts > $W/dump.$2.log 2>&1; e=$?
+  rm -f tests/zz_folddump.test.ts
+  echo "dump $2 ($1) exit $e $(( $(date +%s)-s )) s (two lanes, ended $(TZ=America/Boise date +%T))" >> $W/times
+done
+for m in "2 Vince" "17 Donnie"; do set -- $m; python3 /tmp/gen/wr/fold5/cmp5.py $W/before4.$1.$2.txt.gz $W/after4.$1.$2.txt.gz $2 > $W/cmp4.$2.txt 2>&1; done
+touch $W/laneB2.done

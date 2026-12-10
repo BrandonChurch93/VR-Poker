@@ -1,0 +1,8 @@
+tsc exit 0 6 s lines 0 (ended 05:19:21)
+men.foldcard exit 0 31 s |  Tests 8 passed (8) (two lanes, ended 05:19:52)
+men.followhand exit 0 8 s |  Tests 5 passed (5) (two lanes, ended 05:20:00)
+men.wrists60 exit 0 406 s |  Tests 6 passed (6) (two lanes, ended 05:26:46)
+scene.vince.body-wholestep exit 0 266 s |  Tests 6 passed | 3 expected fail (9) (two lanes, ended 05:31:12)
+scene.donnie.body-wholestep exit 0 298 s |  Tests 6 passed | 3 expected fail (9) (two lanes, ended 05:36:10)
+men.rowswhole exit 0 162 s |  Tests 3 passed (3) (two lanes, ended 05:38:52)
+men.joinread exit 0 440 s |  Tests 3 passed (3) (two lanes, ended 05:46:12)

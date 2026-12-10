@@ -1,0 +1,73 @@
+import sys, re, glob, math, json
+OUT = sys.argv[1]
+def load(d, kind):
+    folds = []
+    for p in sorted(glob.glob(f"{d}/pos.{kind}.s*.txt")):
+        seed = int(re.search(r"\.s(\d+)\.txt", p).group(1)); cur = None
+        for l in open(p):
+            if l.startswith("F "):
+                a, act, to = [x.strip() for x in l[2:].split("|")]
+                man, stamp, t1 = a.split()
+                cur = dict(seed=seed, man=man, stamp=int(stamp), t1=int(t1), act=act.split(" since")[0], to=tuple(map(float, to.split())), L={}, R={})
+                folds.append(cur)
+            elif l.startswith("P "):
+                v = l.split(); t = int(v[1]); f = list(map(float, v[2:]))
+                cur["L"][(t - cur["t1"]) // 4 + 1] = f[:3]; cur["R"][(t - cur["t1"]) // 4 + 1] = f[3:]
+    return folds
+base = load("/tmp/gen/wr/fold8", "base"); a2 = load("/tmp/gen/wr/fold9", "a2")
+key = lambda f: (f["seed"], f["man"], f["stamp"])
+B = {key(f): f for f in base}
+dist = math.dist
+def go_cut(frm, at, ux, uz, most, step_most):
+    dx, dy, dz = at[0] - frm[0], at[1] - frm[1], at[2] - frm[2]
+    along = dx * ux + dz * uz
+    under = along * along - (dx * dx + dy * dy + dz * dz) + step_most * step_most
+    if not (under >= 0) or not (most > 0): return 0.0
+    return max(0.0, min(most, -along + math.sqrt(under)))
+def share(n, h, m): return 0.0 if n <= 0 else 1.0 if n <= h else max(0.0, 1 - (n - h) / m)
+def laid(f, h, m, step_most, go_most=0.04):
+    P = f["L"]; to = f["to"]
+    def u(p):
+        dx, dz = to[0] - p[0], to[1] - p[2]; far = math.hypot(dx, dz); return dx / far, dz / far, far
+    ux, uz, far = u(P[1]); G = go_cut(P[0], P[1], ux, uz, min(go_most, far), step_most); Q = {0: P[0]}
+    for n in range(1, 9):
+        ux, uz, far = u(P[n]); g = min(G * share(n, h, m), far); Q[n] = [P[n][0] + ux * g, P[n][1], P[n][2] + uz * g]
+    return G, Q
+steps = lambda P: [dist(P[n], P[n - 1]) * 1000 for n in range(1, 9)]
+# the seat's camera (the strip's): place, dir, fov 70 vertical, 16/9, 1920x1080
+cp = (0, 1.2, 0.9); d = (0, -0.17539952554492513, -0.9844973369383055); th = math.tan(math.radians(35)); asp = 16 / 9
+cross = lambda a, b: (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]); dot = lambda a, b: sum(x*y for x, y in zip(a, b))
+rt = cross(d, (0, 1, 0)); rl = math.sqrt(dot(rt, rt)); rt = tuple(x / rl for x in rt); up = cross(rt, d)
+def px(p):
+    q = tuple(p[i] - cp[i] for i in range(3)); z = dot(q, d)
+    return ((dot(q, rt) / z / (th * asp) + 1) / 2 * 1920, (1 - dot(q, up) / z / th) / 2 * 1080)
+pxsteps = lambda P: [dist(px(P[n]), px(P[n - 1])) for n in range(1, 9)]
+out = []
+j = json.load(open("/tmp/gen/wr/fold5/strip/t3/vince_fold_rough_25820_B.json")); worst = 0
+for t in j["tiles"]: worst = max(worst, dist(px(t["wristL"]), t["wristLPx"]))
+out.append(f"THE SEAT'S PROJECTION, my sum against the strip's own px (16 tiles of the strip of the base): apart at the most {worst:.4f} px; the strip's 'at' {dist(px(j['at']), j['atPx']):.4f} px")
+men = ["Vince", "Donnie", "Sal"]
+out.append("FOLDS: " + "; ".join(f"{m}: build {sum(f['man']==m for f in a2)}, base {sum(f['man']==m for f in base)}" for m in men) + f"; build folds with all nine places: {sum(all(n in f['L'] for n in range(9)) for f in a2)} of {len(a2)}")
+miss = [key(f) for f in a2 if f["man"] != "Sal" and key(f) not in B]; out.append(f"build folds of Vince and Donnie not in the base's list: {len(miss)} {miss[:4]}; base folds not in the build's: {len([1 for f in base if key(f) not in {key(x) for x in a2}])}")
+for m in men:
+    fs = [f for f in a2 if f["man"] == m and all(n in f["L"] for n in range(9))]
+    if not fs: out.append(f"{m}: no fold read"); continue
+    S = [(s, key(f), n) for f in fs for n, s in enumerate(steps(f["L"]))]; SR = [(s, key(f), n) for f in fs for n, s in enumerate(steps(f["R"]))]
+    big = max(S); bigR = max(SR)
+    out.append(f"{m} AS DRAWN ON THE BUILD: folds {len(fs)}, steps {len(S)}: LEFT wrist over 55.0 mm: {sum(s > 55.0 for s, _, _ in S)}; over 52.5: {sum(s > 52.5 for s, _, _ in S)}; largest {big[0]:.2f} mm (seed {big[1][0]} stamp {big[1][2]} onto T1+{4*big[2]}); first step (onto T1) largest {max(s for s, _, n in S if n == 0):.2f}. RIGHT wrist over 55.0: {sum(s > 55.0 for s, _, _ in SR)}; largest {bigR[0]:.2f} (seed {bigR[1][0]} stamp {bigR[1][2]} onto T1+{4*bigR[2]})")
+    P = [(s, key(f), n) for f in fs for n, s in enumerate(pxsteps(f["L"]))]; pb = max(P)
+    out.append(f"   from the seat, LEFT wrist: largest step {pb[0]:.2f} px (seed {pb[1][0]} stamp {pb[1][2]} onto T1+{4*pb[2]}); steps over 30 px: {sum(s > 30 for s, _, _ in P)}; over 40 px: {sum(s > 40 for s, _, _ in P)}")
+    bs = [B[key(f)] for f in fs if key(f) in B]
+    if bs:
+        S0 = [(s, key(f), n) for f in bs for n, s in enumerate(steps(f["L"]))]; b0 = max(S0); P0 = [(s, key(f), n) for f in bs for n, s in enumerate(pxsteps(f["L"]))]; p0 = max(P0)
+        out.append(f"   THE BASE, the same {len(bs)} folds: LEFT over 55.0: {sum(s > 55.0 for s, _, _ in S0)}; over 52.5: {sum(s > 52.5 for s, _, _ in S0)}; largest {b0[0]:.2f} mm (seed {b0[1][0]} stamp {b0[1][2]} onto T1+{4*b0[2]}); from the seat largest {p0[0]:.2f} px (seed {p0[1][0]} stamp {p0[1][2]} onto T1+{4*p0[2]}); over 30 px: {sum(s > 30 for s, _, _ in P0)}; over 40 px: {sum(s > 40 for s, _, _ in P0)}")
+        # per step index the largest px, build against base
+        out.append("   largest px by step (onto T1, T1+4 ... T1+28): build " + " ".join(f"{max(s for s, _, n in P if n == i):.1f}" for i in range(8)) + " | base " + " ".join(f"{max(s for s, _, n in P0 if n == i):.1f}" for i in range(8)))
+        out.append("   largest mm by step: build " + " ".join(f"{max(s for s, _, n in S if n == i):.1f}" for i in range(8)) + " | base " + " ".join(f"{max(s for s, _, n in S0 if n == i):.1f}" for i in range(8)))
+        wsum = max((dist(laid(B[key(f)], 3, 4, 0.052)[1][n], f["L"][n]) * 1000, key(f), n) for f in fs if key(f) in B for n in range(9))
+        out.append(f"   THE SUM'S A2 against the build as drawn, left wrist, {9*len(bs)} places: apart at the most {wsum[0]:.3f} mm (seed {wsum[1][0]} stamp {wsum[1][2]} place T1+{4*wsum[2]-4}) (N11's bar 0.2)")
+        r = max(dist(B[key(f)]["R"][n], f["R"][n]) * 1000 for f in fs if key(f) in B for n in range(9)); out.append(f"   RIGHT wrist, build against base, the same places: apart at the most {r:.4f} mm")
+        late = max(dist(B[key(f)]["L"][n], f["L"][n]) * 1000 for f in fs if key(f) in B for n in (0, 7, 8)); out.append(f"   LEFT wrist on T1-4, T1+24, T1+28, build against base: apart at the most {late:.4f} mm (N4: no share from T1+24)")
+        out.append(f"   the goes by the sum on these folds: {min(laid(B[key(f)],3,4,0.052)[0] for f in fs if key(f) in B)*1000:.2f} to {max(laid(B[key(f)],3,4,0.052)[0] for f in fs if key(f) in B)*1000:.2f} mm; folds whose go the cut shortens under 40.00: {sum(laid(B[key(f)],3,4,0.052)[0] < 0.039995 for f in fs if key(f) in B)}")
+        out.append(f"   wrist flat to the landing, least: build {min(math.hypot(f['to'][0]-f['L'][n][0], f['to'][1]-f['L'][n][2]) for f in fs for n in range(9))*1000:.1f} mm, base {min(math.hypot(f['to'][0]-f['L'][n][0], f['to'][1]-f['L'][n][2]) for f in bs for n in range(9))*1000:.1f} mm")
+open(OUT, "w").write("\n".join(out) + "\n")

@@ -1,0 +1,20 @@
+free MB 3038 before pos a2 seed 2
+pos a2 (h19k) seed 2 exit 0 207 s (two lanes, ended 05:23:10)
+free MB 3039 before pos a2 seed 3
+pos a2 (h19k) seed 3 exit 0 297 s (two lanes, ended 05:28:07)
+free MB 3039 before pos a2 seed 1987
+pos a2 (h19k) seed 1987 exit 0 367 s (two lanes, ended 05:34:14)
+free MB 3039 before dump after4
+dump after4 (h19k) exit 0 72 s (two lanes, ended 05:35:31)
+free MB 3030 before dump before4
+dump before4 (h19z) exit 0 71 s (two lanes, ended 05:36:42)
+tsc with the card's row exit 0 7 s lines 0 (ended 05:37:28)
+men.foldcardnear BUILD (h19k) exit 0 103 s |  Tests 1 passed (1) (two lanes, ended 05:39:11)
+men.foldcardnear BASE (h19z, as a probe) exit 0 105 s |  Tests 1 passed (1) (two lanes, ended 05:40:56)
+men.foldcardnear (with the cut count) BUILD (h19k) exit 0 105 s |  Tests 1 passed (1) (two lanes, ended 05:42:56)
+men.foldcardnear (with the cut count) BASE (h19z, as a probe) exit 0 106 s |  Tests 1 passed (1) (two lanes, ended 05:44:42)
+free MB 3021 before arm probe
+arm probe BUILD (h19k) exit 0 35 s (two lanes, ended 05:45:58)
+arm probe BASE (h19z) exit 0 35 s (two lanes, ended 05:46:33)
+free MB 3035 before pos base4 seed 2
+free MB 3020 before nearsum

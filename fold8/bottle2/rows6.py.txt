@@ -1,0 +1,41 @@
+import re,collections,gzip,sys
+def read(f):
+    T=None; sec=None; B=collections.defaultdict(dict); C=collections.defaultdict(lambda: collections.defaultdict(dict))
+    for l in gzip.open(f,"rt"):
+        m=re.match(r'TICK (\d+) (.*)',l)
+        if m: T=int(m.group(1)); continue
+        if T is None: continue
+        if l.startswith('  BOTTLE'): sec=('B',); continue
+        m=re.match(r'  CARD (\S+) part (\S+)',l)
+        if m: sec=('C',m.group(1)); continue
+        m=re.match(r'    (\w+): least ([\d.]+) mm to the surface.*inside the solid (\d+)',l)
+        if m and sec and sec[0]=='B': B[T][m.group(1)]=(float(m.group(2)),int(m.group(3))); continue
+        m=re.match(r"    (\w+): least ([\d.]+) mm to the card.s box; least ([\d.]+) mm to a corner of it; vertices inside the box (\d+); vertices over or under its outline \(square to its face\) (\d+)",l)
+        if m and sec and sec[0]=='C': C[T][sec[1]][m.group(1)]=(float(m.group(2)),float(m.group(3)),int(m.group(4)),int(m.group(5)))
+    return B,C
+out=["DONNIE'S BOTTLE AND THE CARDS UNDER FORM A2 (hold 3, back over 4, cut 52.0), BY SUM ON THE BASE 1713e7ab, all 7 of his folds of seeds 2, 3, 1987.",
+"Each cell, a whole step from T1 to T1+28: the fingers' least distance to the bottle's surface mm / ticks with a finger vertex inside its solid / least distance to a card's box mm / finger vertices inside a card's box, summed / finger vertices over or under a card's outline, summed. 'none' = no bottle within 0.4 m or no tick read."]
+worst=[]
+for l in open("offs.txt"):
+    m=re.match(r"# seed (\d+) stamp (\d+) T1 (\d+) go ([\d.]+)",l)
+    if not m: continue
+    seed,stamp,t1,go=int(m.group(1)),int(m.group(2)),int(m.group(3)),m.group(4)
+    out.append(f"seed {seed} stamp {stamp} T1 {t1} go {go} mm")
+    res={}
+    for k in ("base","A2"):
+        B,C=read(f"out.s{seed}.{k}.txt.gz"); r=[]; res[k]=[]
+        for n in range(8):
+            ts=[t for t in range(t1+4*n,t1+4*n+4) if t in B]
+            if not ts or not all(B[t] for t in ts): r.append("none"); res[k].append(None); continue
+            bl=min(B[t][fg][0] for t in ts for fg in B[t]); ins=sum(1 for t in ts if any(B[t][fg][1]>0 for fg in B[t]))
+            cs=[C[t][c][fg] for t in ts for c in C[t] for fg in C[t][c]]
+            cl=f"{min(x[0] for x in cs):.2f}" if cs else "none"; cin=sum(x[2] for x in cs); cov=sum(x[3] for x in cs)
+            r.append(f"{bl:.2f}/{ins}/{cl}/{cin}/{cov}"); res[k].append((bl,ins))
+        out.append(f"   {k:4}: "+"  ".join(r))
+    b=[x for x in res["base"] if x]; a=[x for x in res["A2"] if x]
+    if a and b:
+        nearer=[(n,res['A2'][n][0],res['base'][n][0]) for n in range(8) if res['A2'][n] and res['base'][n] and res['A2'][n][0]<res['base'][n][0]-0.005]
+        out.append(f"   least over the fold: base {min(x[0] for x in b):.2f}, A2 {min(x[0] for x in a):.2f}; ticks inside: base {sum(x[1] for x in b)}, A2 {sum(x[1] for x in a)}; steps on which A2 stands nearer than the base on the same step: "+("; ".join(f"T1+{4*n} {x:.2f} against {y:.2f}" for n,x,y in nearer) or "none"))
+        worst.append((min(x[0] for x in a),min(x[0] for x in b),seed,stamp))
+out.append("LEAST OVER EACH FOLD, A2 against base: "+"; ".join(f"seed {s} stamp {st}: {a:.2f} against {b:.2f}" for a,b,s,st in worst))
+open(sys.argv[1],"w").write("\n".join(out)+"\n")

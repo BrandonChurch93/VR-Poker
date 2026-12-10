@@ -1,0 +1,7 @@
+#!/bin/bash
+O=/tmp/gen/wr/fold9/rows; export GIT_NO_LAZY_FETCH=1; cd /tmp/gen/h19k
+s=$(date +%s); npx tsc --noEmit > $O/tsc.log 2>&1; e=$?; echo "tsc exit $e $(( $(date +%s)-s )) s lines $(wc -l < $O/tsc.log) (ended $(TZ=America/Boise date +%T))" >> $O/times
+for f in men.foldcard men.followhand men.wrists60 scene.vince.body-wholestep scene.donnie.body-wholestep men.rowswhole men.joinread; do s=$(date +%s)
+  npx vitest run --project unit tests/$f.test.ts > $O/$f.log 2>&1; e=$?
+  echo "$f exit $e $(( $(date +%s)-s )) s | $(sed 's/\x1b\[[0-9;]*m//g' $O/$f.log | grep -E '^ +Tests ' | tr -s ' ' | cut -c1-120) (two lanes, ended $(TZ=America/Boise date +%T))" >> $O/times
+done; touch $O/done
