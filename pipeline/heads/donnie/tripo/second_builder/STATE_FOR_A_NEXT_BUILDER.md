@@ -948,3 +948,7 @@ State at 12:29 PM MT, Dec 9:
   6d6ee6fb, film db9ba1f1 (MEASURED, sha256sum). A first whole tree failed for want of room (the whole tree is 5,761 MB by my sum of the
   list); nothing was left of it. The old scratch tree /tmp/w/jn (01cede1ac, clean) was removed to make room. j2 (2e3f4fe7 with the pair
   of a6d55268) stays for the reads already sent. Disk on / after: 2857 MB free. Later page reads are drawn in j3 and say so.
+- 6:16 AM MT, Dec 10: with no word yet on B5843 (4), a count of my own choosing, NO build, no bar moved: a new reader
+  brow_move_arithmetic_one_corner_from_the_seat.py (a copy; the sent reader is not changed) counts in memory rule N (as M, but only the
+  one corner that weighs most at a red place is made smaller, not all three) and bar 1's three counts the forecast held UNKNOWN.
+  Job 1081. The reader is committed before it runs; its numbers are not read yet.
