@@ -7,9 +7,13 @@
 // THE SPREAD (the lead's B5656, B5672; kit/notes/shop/LENS-SPREAD-WORDS.md): on the rough tier that one draw is
 // made in PARTS, whole shapes each, on the snap's frame and the frames after it. A frame's part is what fits the
 // room left under budgets.rough: the bars less the larger of what this frame has drawn when the eye's draw ends
-// and what the frame before drew in all (the lens's own part not counted). The solid shapes go by triangles,
-// largest first; the shapes that are seen through, that write or test no depth, or that carry a draw order of
-// their own go together, after every solid one, so that three.js orders them among themselves as in one draw.
+// and what the frame before drew in all (the lens's own part not counted). The shapes left are LAID over frames
+// with that room for each: the simple way first (a frame at a time, the solid shapes by triangles, largest
+// first), then, if fewer frames could hold the sums, each solid shape into the emptiest share it fits, the
+// fullest or the first; the lay of the fewest frames stands, and the simple one where none is fewer. A frame draws the
+// first share of the lay that fits its own room; where none does the shapes left are laid anew for that room.
+// The shapes that are seen through, that write or test no depth, or that carry a draw order of their own go
+// together in the last share, after every solid one, so that three.js orders them among themselves as in one draw.
 // Where nothing left fits a frame's room, the solid shape of the fewest triangles (or, with no solid one left,
 // the others together) is drawn all the same and the part is told as `over`: the snap's frame always holds a
 // part, and a picture is not left unmade. The first part clears the target; the later ones draw onto it.
@@ -158,8 +162,12 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
   /** What the frame before drew in all, read before the page resets its counts. */
   const before = { calls: 0, triangles: 0 };
   /** The shapes still to be drawn: the solid ones first, by triangles, largest first. */
-  interface Left { o: THREE.Object3D; calls: number; triangles: number; solid: boolean }
+  interface Left { o: THREE.Object3D; calls: number; triangles: number; solid: boolean; share: number }
   const left: Left[] = [];
+  /** The lay standing for the shapes left: how many frames' shares it holds (0: none), and each share's sums while it is made. */
+  let layCount = 0;
+  const shareCalls: number[] = [];
+  const shareTriangles: number[] = [];
   const part = new Set<THREE.Object3D>();
   const rest: THREE.Object3D[] = [];
   const masked: THREE.Object3D[] = [];
@@ -236,7 +244,7 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
       for (let i = 0; i < g.groups.length; i++) run(o.material[g.groups[i].materialIndex ?? 0], g.groups[i].start, g.groups[i].count);
     } else run(o.material, 0, Infinity);
     if (calls === 0) return;
-    left.push({ o, calls, triangles, solid });
+    left.push({ o, calls, triangles, solid, share: -1 });
   };
   /** three.js's own test of a shape against the lens's view (WebGLRenderer.projectObject): what it leaves out is not counted. */
   const inLensView = (o: Drawn): boolean => !o.frustumCulled || (o.isSprite ? lensFrustum.intersectsSprite(o as unknown as THREE.Sprite) : lensFrustum.intersectsObject(o));
@@ -251,9 +259,137 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
     while (root.parent) root = root.parent;
     return root === scene;
   };
+  /**
+   * The simple lay, one room for every frame: a frame at a time, each solid shape left that still fits, largest
+   * first; the others with the last share if they fit it, else in a share of their own. Returns the shares, or 0
+   * where a shape alone (or the others together) is over the room.
+   */
+  const layInTurn = (roomCalls: number, roomTriangles: number): number => {
+    let solids = 0;
+    let otherCalls = 0;
+    let otherTriangles = 0;
+    for (let i = 0; i < left.length; i++) {
+      const s = left[i];
+      s.share = -1;
+      if (s.solid) solids++;
+      else {
+        otherCalls += s.calls;
+        otherTriangles += s.triangles;
+      }
+    }
+    let n = 0;
+    let placed = 0;
+    while (placed < solids) {
+      let calls = 0;
+      let triangles = 0;
+      let took = 0;
+      for (let i = 0; i < left.length; i++) {
+        const s = left[i];
+        if (!s.solid || s.share >= 0 || calls + s.calls > roomCalls || triangles + s.triangles > roomTriangles) continue;
+        s.share = n;
+        calls += s.calls;
+        triangles += s.triangles;
+        took++;
+      }
+      if (took === 0) return 0;
+      placed += took;
+      shareCalls[n] = calls;
+      shareTriangles[n] = triangles;
+      n++;
+    }
+    if (solids < left.length) {
+      if (n === 0 || shareCalls[n - 1] + otherCalls > roomCalls || shareTriangles[n - 1] + otherTriangles > roomTriangles) {
+        if (otherCalls > roomCalls || otherTriangles > roomTriangles) return 0;
+        n++;
+      }
+      for (let i = 0; i < left.length; i++) if (!left[i].solid) left[i].share = n - 1;
+    }
+    return n;
+  };
+  /**
+   * A lay of `k` shares, the others in the last: each solid shape, largest first, into the emptiest share it fits
+   * (`way` 0), the fullest (1) or the first (2), by triangles. Returns whether every shape found a share.
+   */
+  const layInto = (k: number, roomCalls: number, roomTriangles: number, way: 0 | 1 | 2): boolean => {
+    for (let b = 0; b < k; b++) {
+      shareCalls[b] = 0;
+      shareTriangles[b] = 0;
+    }
+    for (let i = 0; i < left.length; i++) {
+      const s = left[i];
+      if (s.solid) continue;
+      s.share = k - 1;
+      shareCalls[k - 1] += s.calls;
+      shareTriangles[k - 1] += s.triangles;
+    }
+    if (shareCalls[k - 1] > roomCalls || shareTriangles[k - 1] > roomTriangles) return false;
+    for (let i = 0; i < left.length; i++) {
+      const s = left[i];
+      if (!s.solid) continue;
+      let at = -1;
+      for (let b = 0; b < k; b++) {
+        if (shareCalls[b] + s.calls > roomCalls || shareTriangles[b] + s.triangles > roomTriangles) continue;
+        if (at < 0 || (way === 0 && shareTriangles[b] < shareTriangles[at]) || (way === 1 && shareTriangles[b] > shareTriangles[at])) at = b;
+        if (way === 2) break;
+      }
+      if (at < 0) return false;
+      s.share = at;
+      shareCalls[at] += s.calls;
+      shareTriangles[at] += s.triangles;
+    }
+    return true;
+  };
+  /** Lays the shapes left over the fewest frames found for this room; `layCount` is 0 where no lay holds the room. */
+  const lay = (roomCalls: number, roomTriangles: number): void => {
+    const turn = layInTurn(roomCalls, roomTriangles);
+    layCount = turn;
+    if (turn === 0) return;
+    let calls = 0;
+    let triangles = 0;
+    for (let i = 0; i < left.length; i++) {
+      calls += left[i].calls;
+      triangles += left[i].triangles;
+    }
+    const least = Math.max(1, Math.ceil(calls / roomCalls), Math.ceil(triangles / roomTriangles));
+    if (least >= turn) return;
+    for (let k = least; k < turn; k++) {
+      if (layInto(k, roomCalls, roomTriangles, 0) || layInto(k, roomCalls, roomTriangles, 1) || layInto(k, roomCalls, roomTriangles, 2)) {
+        layCount = k;
+        return;
+      }
+    }
+    layInTurn(roomCalls, roomTriangles);
+  };
   /** Chooses this frame's part from what is left, by the room; returns whether it is drawn over the room. */
   const choose = (roomCalls: number, roomTriangles: number): boolean => {
     part.clear();
+    if (left.length === 0) return false;
+    if (Number.isFinite(roomCalls) && Number.isFinite(roomTriangles)) {
+      // The standing lay's first share that fits this frame's room; if none fits, the shapes left are laid anew for it.
+      for (let again = 0; again < 2; again++) {
+        if (layCount === 0 || again === 1) lay(roomCalls, roomTriangles);
+        if (layCount === 0) break;
+        // The last share holds the others: it is drawn only when no shape is left outside it.
+        let outside = false;
+        for (let i = 0; i < left.length; i++) if (left[i].share !== layCount - 1) outside = true;
+        for (let b = 0; b < layCount; b++) {
+          if (b === layCount - 1 && outside) continue;
+          let calls = 0;
+          let triangles = 0;
+          let any = false;
+          for (let i = 0; i < left.length; i++) {
+            if (left[i].share !== b) continue;
+            calls += left[i].calls;
+            triangles += left[i].triangles;
+            any = true;
+          }
+          if (!any || calls > roomCalls || triangles > roomTriangles) continue;
+          for (let i = 0; i < left.length; i++) if (left[i].share === b) part.add(left[i].o);
+          return false;
+        }
+      }
+      layCount = 0;
+    }
     let calls = 0;
     let triangles = 0;
     let solids = 0;
@@ -316,6 +452,7 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
         lensView = { leftOut, ms: performance.now() - at };
         // The shapes the lens draws, as they stand now: the solid ones first, by triangles, largest first.
         left.length = 0;
+        layCount = 0;
         lensScreen.multiplyMatrices(lensCamera.projectionMatrix, lensCamera.matrixWorldInverse);
         lensFrustum.setFromProjectionMatrix(lensScreen, THREE.WebGLCoordinateSystem, lensCamera.reversedDepth);
         walkShown(scene);
