@@ -1,0 +1,262 @@
+// ZZ probe, never committed (taken out again): the lead's B5487 (2), a CAST BY MY OWN ROAD of the first table's
+// pot-on-one-tick trial (test aef3b018, mend 34cd2458). The night as drawn with the three men BUILT (their real
+// givers) and the table, rough; every tick the place each thing is DRAWN at is read from the scene's own
+// objects (the rows of the instanced meshes, or the thing's own object), not from drawnOnMove.
+// Every pot push (things stamped mvKind "pot", by mvSeat and mvFirst) is read from the tick its stamp is first
+// seen until every piece has left in the world and as drawn, has no path and has stood 8 ticks.
+// ZZ_SEED the night's seed; ZZ_OUT the tick-by-tick rows of every push with a piece that goes alone.
+import { writeFileSync } from "node:fs";
+import { STEPS } from "../src/scenes/table/handsteps";
+import type { Thing } from "../src/core/world";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+/** B528: no thing goes further than this in a tick, metres. */
+const STEP_MOST_M = 0.06;
+/** The lead's bar for the largest step of all (B785, 4): under this, metres. */
+const LARGEST_UNDER_M = 0.1;
+/** A thing this near a man's hold that itself went over STEP_MOST_M in the tick went with his hand, metres. */
+const WITH_HOLD_M = 0.3;
+
+/** The table's steps over 60 mm in the night of every thing but a man's glass. */
+const TABLE_OVER_MOST = 0;
+/**
+ * A HOLDING LINE, NOT THE BAR (what is asked is 0, as the lead's B832 (3) has it for the fan): the steps over
+ * 60 mm of a man's glass that the table draws in his hand at a sip (draw.ts, carryGlass). MEASURED Dec 5, 2026
+ * on this night, 16: 8 of Donnie's while he sips; 8 of Sal's, of which 6 on the tick his sip is cut by another
+ * action with the glass still up (it is drawn back at its place on the felt at once: the largest, 407.4 mm at
+ * tick 27536, as he calls for the cards). When a glass may be in the hand is the gate's (`mayCarryGlass` of
+ * the holds' builder, ruling B818: it waits for the join's tip); this goes to 0 in the gate's commit or is
+ * said again there with what is left.
+ */
+const GLASS_OVER_MOST = 16;
+/** The three built men and the table of the rough tier, built into one root as the page builds them. */
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  return {
+    // The table's own group: its instanced meshes and the objects of the things that have one are its children.
+    root: (every! as THREE.InstancedMesh).parent as THREE.Object3D,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      tableSystem.draw!(world, f);
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+
+const SEED = Number(process.env.ZZ_SEED ?? 2);
+const WAIT = clockNumbers().tickHz / clockNumbers().puppetStepHz;
+const OFF_M = 0.000001;
+const EPS_M = 0.000001;
+type V3 = [number, number, number];
+const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+const mm = (p: readonly number[] | null | undefined) => (p ? p.map((x) => (x * 1000).toFixed(2)).join(",") : "not drawn");
+interface Piece { t: Thing; nth: number; alone: boolean; action: string; layW: V3; layD: V3 | null; worldOff: number; drawnOff: number; wasD: V3 | null; step: number; stepTick: number; stepLine: string; over: string[]; still: number; done: boolean; undrawn: number }
+interface Push { key: string; seat: string; first: number; seen: number; pieces: Map<string, Piece>; rows: string[]; capped: boolean }
+
+describe("zz potcast", () => {
+  it(`rough, night.first seed ${SEED}, the three men built, as drawn`, async () => {
+    const read = await readTheList();
+    const scene = await sceneOf();
+    const out: string[] = [];
+    const say = (s: string) => { console.log(s); out.push(s); };
+    try {
+      const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+      const world: World = n.engine.world;
+      const m = new THREE.Matrix4();
+      const v = new THREE.Vector3();
+      const many: THREE.InstancedMesh[] = [];
+      const alone = new Map<string, THREE.Object3D>();
+      let beforeD = new Map<string, V3>();
+      let beforeW = new Map<string, V3>();
+      const open = new Map<string, Push>();
+      const finished = new Set<string>();
+      const readPushes: Push[] = [];
+      let ticks = 0;
+      for (let i = 0; i < Number(process.env.ZZ_TICKS ?? 400000) && !world.game.over; i++) {
+        n.engine.step(1);
+        scene.draw(world, SEED);
+        ticks += 1;
+        const tick = world.tick;
+        many.length = 0;
+        for (const o of scene.root.children) {
+          if ((o as THREE.InstancedMesh).isInstancedMesh && Array.isArray(o.userData.rows)) many.push(o as THREE.InstancedMesh);
+          else if (o.name && !alone.has(o.name)) alone.set(o.name, o);
+        }
+        const now = new Map<string, V3>();
+        for (const mesh of many) {
+          if (!mesh.visible) continue;
+          const rows = mesh.userData.rows as string[];
+          for (let r = 0; r < mesh.count; r++) {
+            const id = rows[r];
+            if (!id) continue;
+            mesh.getMatrixAt(r, m);
+            m.premultiply(mesh.matrixWorld);
+            const e = m.elements;
+            if (Math.hypot(e[4]!, e[5]!, e[6]!) <= 0) continue;
+            now.set(id, [e[12]!, e[13]!, e[14]!]);
+          }
+        }
+        const nowW = new Map<string, V3>();
+        for (const t of world.things.list as Thing[]) {
+          nowW.set(t.id, [t.p[0], t.p[1], t.p[2]]);
+          if (now.has(t.id) || t.where === "away") continue;
+          const o = alone.get(t.id);
+          if (!o || !o.visible) continue;
+          o.getWorldPosition(v);
+          now.set(t.id, [v.x, v.y, v.z]);
+        }
+        for (const t of world.things.list as Thing[]) {
+          if (!t.data || t.data.mvKind !== "pot" || typeof t.data.mvSeat !== "string") continue;
+          const key = `${String(t.data.mvSeat)}|${String(t.data.mvFirst)}`;
+          if (finished.has(key)) continue;
+          let push = open.get(key);
+          if (!push) { push = { key, seat: String(t.data.mvSeat), first: Number(t.data.mvFirst), seen: tick, pieces: new Map(), rows: [], capped: false }; open.set(key, push); }
+          if (!push.pieces.has(t.id)) {
+            const layW = beforeW.get(t.id) ?? ([Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)] as V3);
+            const layD = beforeD.get(t.id) ?? null;
+            push.pieces.set(t.id, { t, nth: Number(t.data.mvNth), alone: false, action: "", layW, layD, worldOff: -1, drawnOff: -1, wasD: layD, step: 0, stepTick: -1, stepLine: "", over: [], still: 0, done: false, undrawn: 0 });
+          }
+        }
+        for (const [key, push] of open) {
+          let going = false;
+          for (const piece of push.pieces.values()) {
+            if (piece.done) continue;
+            const t = piece.t;
+            const stamped = t.data.mvKind === "pot" && Number(t.data.mvFirst) === push.first;
+            if (stamped && t.data.mvAlone === true) piece.alone = true;
+            if (stamped && typeof t.data.mvAction === "string") piece.action = `${String(t.data.mvAction)}.${String(t.data.mvVariant)}`;
+            const at = now.get(t.id) ?? null;
+            const w = nowW.get(t.id)!;
+            if (piece.worldOff < 0 && far(w, piece.layW) > OFF_M) piece.worldOff = tick;
+            if (at && piece.layD && piece.drawnOff < 0 && far(at, piece.layD) > OFF_M) piece.drawnOff = tick;
+            if (at && !piece.layD) { piece.layD = at; }
+            let step = -1;
+            if (at && piece.wasD) {
+              step = far(at, piece.wasD);
+              const line = `${t.id} nth ${piece.nth} of ${push.seat}'s pot at ${push.first}: ${(step * 1000).toFixed(2)} mm on tick ${tick}: drawn (${mm(piece.wasD)}) -> (${mm(at)}) mm; the world's (${mm(beforeW.get(t.id))}) -> (${mm(w)}) mm; path ${t.data.path ? "yes" : "no"}; stamped ${stamped}; mvAlone ${t.data.mvAlone === true}; mvCut ${String(t.data.mvCut)}; mvKnown ${String(t.data.mvKnown)}; drawn off the world's by ${(far(at, w) * 1000).toFixed(2)} mm now and ${(beforeW.get(t.id) ? far(piece.wasD, beforeW.get(t.id)!) * 1000 : -1).toFixed(2)} mm the tick before`;
+              if (step > piece.step) { piece.step = step; piece.stepTick = tick; piece.stepLine = line; }
+              if (step > STEPS.goFirstStepM + EPS_M) piece.over.push(line);
+            }
+            if (!at) piece.undrawn += 1;
+            push.rows.push(`${tick}\t${t.id}\t${piece.nth}\t${mm(w)}\t${mm(at)}\t${step < 0 ? "-" : (step * 1000).toFixed(3)}\t${t.data.path ? "path" : "rest"}\t${stamped ? "stamped" : "nostamp"}\t${t.data.mvAlone === true ? "alone" : "-"}\t${String(t.data.mvCut)}\t${t.where}\t${t.heldBy === null ? "-" : String(t.heldBy)}`);
+            piece.wasD = at;
+            if (piece.worldOff >= 0 && piece.drawnOff >= 0 && !t.data.path && step >= 0 && step < 1e-9) piece.still += 1;
+            else piece.still = 0;
+            if (piece.still >= 8) piece.done = true;
+            else if (tick - push.seen > 3000) { piece.done = true; push.capped = true; }
+            else going = true;
+          }
+          if (!going) { open.delete(key); finished.add(key); readPushes.push(push); }
+        }
+        beforeD = now;
+        beforeW = nowW;
+      }
+      say(`ZZPOT seed ${SEED}: the list ${read.timed} (${read.said}); ticks stepped ${ticks}, last tick ${world.tick}, over ${world.game.over}; WAIT ${WAIT} ticks; STEPS.goFirstStepM ${(STEPS.goFirstStepM * 1000).toFixed(2)} mm; pushes read to their end ${readPushes.length}, still open at the night's end ${open.size} (${[...open.keys()].join(" ")})`);
+      const detail: string[] = [];
+      const tot = { alone: { pushes: 0, pieces: 0, late: 0, most: 0, order: 0, largest: 0, over: 0, overPieces: 0 }, hand: { pushes: 0, pieces: 0, late: 0, most: 0, order: 0, largest: 0, over: 0, overPieces: 0 }, mixed: { pushes: 0, pieces: 0, late: 0, most: 0, order: 0, largest: 0, over: 0, overPieces: 0 } };
+      for (const push of readPushes) {
+        const pieces = [...push.pieces.values()];
+        const nAlone = pieces.filter((p) => p.alone).length;
+        const cls = nAlone === pieces.length ? "alone" : nAlone === 0 ? "hand" : "mixed";
+        const onTick = new Map<number, number>();
+        const late: string[] = [];
+        const order: string[] = [];
+        const over: string[] = [];
+        let largest = 0;
+        let largestLine = "";
+        for (const piece of pieces) {
+          const d = piece.drawnOff - piece.worldOff;
+          if (piece.worldOff < 0 || piece.drawnOff < 0 || d < 0 || d > WAIT) late.push(`${piece.t.id} nth ${piece.nth}: the world's ${piece.worldOff}, drawn ${piece.drawnOff}`);
+          onTick.set(piece.drawnOff, (onTick.get(piece.drawnOff) ?? 0) + 1);
+          over.push(...piece.over);
+          if (piece.step > largest) { largest = piece.step; largestLine = piece.stepLine; }
+        }
+        const mostHere = Math.max(...onTick.values());
+        const byWorld = [...pieces].sort((a, b) => a.worldOff - b.worldOff);
+        for (let k = 1; k < byWorld.length; k++) if (byWorld[k]!.worldOff > byWorld[k - 1]!.worldOff && byWorld[k]!.drawnOff < byWorld[k - 1]!.drawnOff) order.push(`${byWorld[k]!.t.id} (w ${byWorld[k]!.worldOff}, d ${byWorld[k]!.drawnOff}) before ${byWorld[k - 1]!.t.id} (w ${byWorld[k - 1]!.worldOff}, d ${byWorld[k - 1]!.drawnOff})`);
+        const wOffs = pieces.map((p) => p.worldOff);
+        const dOffs = pieces.map((p) => p.drawnOff);
+        say(`ZZPOT PUSH seed ${SEED} ${push.seat}'s pot at ${push.first} (stamp first seen ${push.seen}${push.capped ? ", CAPPED at 3000 ticks" : ""}): pieces ${pieces.length}, written to go alone ${nAlone} [${cls}], action ${[...new Set(pieces.map((p) => p.action))].join("/")}; the world's first tick off ${Math.min(...wOffs)}..${Math.max(...wOffs)}, drawn ${Math.min(...dOffs)}..${Math.max(...dOffs)}; (1) late or early ${late.length}; (2) most off on one drawn tick ${mostHere}; (3) out of order ${order.length}; (4)(5) largest drawn step ${(largest * 1000).toFixed(2)} mm, steps over ${(STEPS.goFirstStepM * 1000).toFixed(0)} mm ${over.length}; ticks a piece was not drawn ${pieces.reduce((s, p) => s + p.undrawn, 0)}`);
+        if (pieces.length >= 2) {
+          const T = tot[cls as "alone" | "hand" | "mixed"];
+          T.pushes += 1; T.pieces += pieces.length; T.late += late.length; T.most = Math.max(T.most, mostHere); T.order += order.length; T.largest = Math.max(T.largest, largest); T.over += over.length; T.overPieces += pieces.filter((p) => p.over.length > 0).length;
+        }
+        {
+          for (const l of late) say(`ZZPOT   (1) ${l}`);
+          for (const l of order) say(`ZZPOT   (3) ${l}`);
+          for (const l of over) say(`ZZPOT   (4)(5) OVER ${l}`);
+          say(`ZZPOT   largest: ${largestLine}`);
+          say(`ZZPOT   drawn off by piece (nth: world's/drawn): ${pieces.sort((a, b) => a.nth - b.nth).map((p) => `${p.nth}: ${p.worldOff}/${p.drawnOff}`).join(", ")}`);
+          if (cls !== "hand" || pieces.length >= 30) detail.push(`PUSH seed ${SEED} ${push.seat}'s pot at ${push.first} [${cls}]\ttick\tid\tnth\tworld mm\tdrawn mm\tstep mm\tpath\tstamp\talone\tmvCut\twhere\theldBy`, ...push.rows);
+        }
+      }
+      for (const cls of ["alone", "hand", "mixed"] as const) {
+        const T = tot[cls];
+        say(`ZZPOT TOTAL seed ${SEED} [${cls}] pots of 2 pieces or more: ${T.pushes}, pieces ${T.pieces}; (1) off before the world's tick or more than ${WAIT} ticks after: ${T.late}; (2) the most off on one drawn tick: ${T.most}; (3) pairs out of the world's order: ${T.order}; (4)(5) the largest drawn step ${(T.largest * 1000).toFixed(2)} mm, steps over ${(STEPS.goFirstStepM * 1000).toFixed(0)} mm: ${T.over} on ${T.overPieces} pieces`);
+      }
+      if (process.env.ZZ_OUT) writeFileSync(process.env.ZZ_OUT, detail.join("\n") + "\n");
+      if (process.env.ZZ_SUM) writeFileSync(process.env.ZZ_SUM, out.join("\n") + "\n");
+    } finally {
+      scene.dispose();
+    }
+    expect(true).toBe(true);
+  }, 3_000_000);
+});

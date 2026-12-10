@@ -1,0 +1,235 @@
+B5487 (2): THE FIRST TABLE'S POT-ON-ONE-TICK TRIAL, READ BY THE SECOND TABLE'S OWN ROAD, AND THE CAUSE OF THE 0.30 mm.
+table_builder_twentyone, Dec 9, 2026. Every number here is MINE and MEASURED by the commands printed whole below, unless it
+says STATED or UNKNOWN. NOT CAST by the first table. Headset: UNKNOWN (every ms and every second here is this box's).
+Nothing is built. No file of the first table's is changed. The probes are untracked, taken out again, never committed.
+
+THE TRIAL: branch agent/blender-table-trial-potapart, MEND 34cd2458c015fe6b85148fad5c8ae075420e8179 over TEST
+aef3b0181bdb6a344c1a5db37426865d429a6946 over b9900872ba2a90b99eda6d3fe15d7028958f4c46 (aef3b018 adds one file,
+tests/table.potapart.test.ts; so the src of aef3b018 is the src of b9900872: "the line" below).
+THE BARS' WORDS (the first table's): stills/table_builder_twenty, commit 9afd6e9d5dc15f86b8b72dc9f3f013e6ce0aa7af,
+stills/table_builder_twenty/b5402.pot-onetick.bars.words.txt (9 bars, read on two pushes: seed 2 the pot stamped on
+tick 15,662, 34 pieces, to You; seed 1987 the pot stamped on tick 62,751, 36 pieces, Donnie's own).
+
+WHAT I READ AND WHAT I DID NOT
+  bars 1, 2, 3, 4 (its first half) and the table's own 50 mm: READ, by my road A, on both pushes and on every other pot.
+  bar 5 (the end is the world's place): READ on the seed 1987 push alone, by road B. Seed 2: NOT READ.
+  bar 4's second half (the counts of tests/table.loosesteps and tests/table.fansteps), bars 6, 7, 8, 9: NOT READ by me.
+
+ROAD A (mine): the night as drawn, rough, the three men BUILT with their real givers and the table; on every tick the
+place each thing is drawn at is read off the scene's own objects (the rows of the instanced meshes, or the thing's own
+object), not from drawnOnMove. Every pot push (things stamped mvKind "pot", by mvSeat and mvFirst) from the tick its
+stamp is first seen until each piece has left in the world and as drawn, has no path and has stood 8 ticks.
+ROAD B (mine, for the cause): the world alone, a giver with no steps at the three seats (as the first table's row has
+it), the one push, the drawn place by drawnOnMove and the move by stepsOnMove, the line beside the trial.
+ROAD 0 (his row, run once as it is): tests/table.potapart.test.ts on 34cd2458.
+
+ROAD 0, the commands whole:
+HEAD 34cd2458c015fe6b85148fad5c8ae075420e8179; changes 0; zz_ files 0
+free memory before: 7192 MB available
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.potapart.test.ts
+START 4:50:31 PM MT
+      Tests  2 passed (2)
+   Duration  32.19s (transform 1.83s, setup 0ms, import 2.32s, tests 29.69s, environment 0ms)
+VITEST EXIT 0
+END 4:51:04 PM MT
+after: changes 0
+
+POTAPART seed 2: pots of 2 pieces or more, read to their end: 12, pieces 200; pieces drawn off their place before the world's own tick or more than 4 ticks after it: 0; the most pieces off their place on one drawn tick: 2; pairs out of the world's order: 0; the largest drawn step 48.65 mm, steps over 50 mm: 0
+POTAPART seed 1987: pots of 2 pieces or more, read to their end: 13, pieces 247; pieces drawn off their place before the world's own tick or more than 4 ticks after it: 0; the most pieces off their place on one drawn tick: 2; pairs out of the world's order: 0; the largest drawn step 48.66 mm, steps over 50 mm: 0
+
+NOTE on road 0: his row stops at 70,000 ticks. MEASURED by road A: the night of seed 2 is 71,632 ticks and the
+night of seed 1987 is 122,309 ticks, so his row reads 13 of the 23 pots of seed 1987. And his row's bar for a step is the
+table's 50 mm (STEPS.goFirstStepM), where the words' bar 4 is "not over the line's on the same push" (48.65 and 48.09 mm).
+
+ROAD A, seed 1987, the commands whole:
+HEAD 34cd2458c015fe6b85148fad5c8ae075420e8179 changes 0 (the probe tests/zz_potcast.test.ts untracked beside)
+PROBE /home/user/probes/zz_potcast.test.ts sha256 0f7511e49a8f21e990fe55549cc99dd31cd263378a49c1c1c0352cfd0ee49f45
+COMMAND ZZ_SEED=1987 ZZ_OUT=/home/user/prints/b5487.2.potcast.trial.34cd2458.s1987.ticks.txt ZZ_SUM=/home/user/prints/b5487.2.potcast.trial.34cd2458.s1987.sum.txt NO_COLOR=1 npx vitest run --project unit tests/zz_potcast.test.ts   (by /tmp/probe.sh zz_potcast /home/user/prints/b5487.2.potcast.trial.34cd2458.s1987.raw.txt ZZ_SEED=1987 ZZ_OUT=/home/user/prints/b5487.2.potcast.trial.34cd2458.s1987.ticks.txt ZZ_SUM=/home/user/prints/b5487.2.potcast.trial.34cd2458.s1987.sum.txt)
+START 4:51:23 PM free 4727 MB
+      Tests  1 passed (1)
+   Duration  388.30s (transform 2.17s, setup 0ms, import 2.56s, tests 385.54s, environment 0ms)
+EXIT 0
+END 4:57:52 PM
+after: changes 0, zz 0
+PROBE DONE
+
+ZZPOT seed 1987: the list the list read (THE LIST READ (762 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.); ticks stepped 122309, last tick 122309, over true; WAIT 4 ticks; STEPS.goFirstStepM 50.00 mm; pushes read to their end 23, still open at the night's end 0 ()
+ZZPOT PUSH seed 1987 Sal's pot at 8369 (stamp first seen 8370): pieces 12, written to go alone 0 [hand], action pull in the pot.1; the world's first tick off 8371..8404, drawn 8409..8409; (1) late or early 12; (2) most off on one drawn tick 12; (3) out of order 0; (4)(5) largest drawn step 46.39 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Donnie's pot at 12733 (stamp first seen 12734): pieces 10, written to go alone 0 [hand], action pull in the pot.1; the world's first tick off 12735..12762, drawn 12737..12762; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 48.11 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Vince's pot at 19960 (stamp first seen 19961): pieces 33, written to go alone 0 [hand], action pull in the pot.2; the world's first tick off 19962..20058, drawn 19962..20058; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 39.08 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Sal's pot at 25057 (stamp first seen 25058): pieces 13, written to go alone 0 [hand], action pull in the pot.2; the world's first tick off 25059..25095, drawn 25085..25101; (1) late or early 13; (2) most off on one drawn tick 7; (3) out of order 4; (4)(5) largest drawn step 47.89 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Sal's pot at 30350 (stamp first seen 30351): pieces 13, written to go alone 13 [alone], action pull in the pot.0; the world's first tick off 30352..30388, drawn 30355..30388; (1) late or early 0; (2) most off on one drawn tick 2; (3) out of order 0; (4)(5) largest drawn step 48.49 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Donnie's pot at 32878 (stamp first seen 32879): pieces 5, written to go alone 0 [hand], action pull in the pot.0; the world's first tick off 32880..32892, drawn 32881..32892; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 46.96 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Sal's pot at 40540 (stamp first seen 40541): pieces 34, written to go alone 34 [alone], action pull in the pot.0; the world's first tick off 40542..40641, drawn 40545..40641; (1) late or early 0; (2) most off on one drawn tick 2; (3) out of order 0; (4)(5) largest drawn step 48.53 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Donnie's pot at 44084 (stamp first seen 44085): pieces 8, written to go alone 0 [hand], action pull in the pot.1; the world's first tick off 44086..44107, drawn 44086..44107; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 34.84 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Donnie's pot at 51583 (stamp first seen 51584): pieces 24, written to go alone 0 [hand], action pull in the pot.0; the world's first tick off 51585..51654, drawn 51585..51654; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 48.56 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Sal's pot at 57140 (stamp first seen 57141): pieces 20, written to go alone 20 [alone], action pull in the pot.0; the world's first tick off 57142..57199, drawn 57145..57199; (1) late or early 0; (2) most off on one drawn tick 2; (3) out of order 0; (4)(5) largest drawn step 48.56 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Donnie's pot at 62750 (stamp first seen 62751): pieces 36, written to go alone 0 [hand], action pull in the pot.1; the world's first tick off 62752..62857, drawn 62753..62857; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 48.39 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Sal's pot at 67983 (stamp first seen 67984): pieces 20, written to go alone 20 [alone], action pull in the pot.0; the world's first tick off 67985..68042, drawn 67988..68042; (1) late or early 0; (2) most off on one drawn tick 2; (3) out of order 0; (4)(5) largest drawn step 48.66 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Sal's pot at 73248 (stamp first seen 73249): pieces 19, written to go alone 19 [alone], action pull in the pot.0; the world's first tick off 73250..73304, drawn 73253..73304; (1) late or early 0; (2) most off on one drawn tick 2; (3) out of order 0; (4)(5) largest drawn step 48.41 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Sal's pot at 79895 (stamp first seen 79896): pieces 20, written to go alone 20 [alone], action pull in the pot.0; the world's first tick off 79897..79954, drawn 79900..79954; (1) late or early 0; (2) most off on one drawn tick 2; (3) out of order 0; (4)(5) largest drawn step 48.63 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Sal's pot at 85759 (stamp first seen 85760): pieces 16, written to go alone 16 [alone], action pull in the pot.0; the world's first tick off 85761..85806, drawn 85764..85806; (1) late or early 0; (2) most off on one drawn tick 2; (3) out of order 0; (4)(5) largest drawn step 48.73 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Donnie's pot at 89932 (stamp first seen 89933): pieces 21, written to go alone 0 [hand], action pull in the pot.2; the world's first tick off 89934..89994, drawn 89934..89994; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 41.65 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Sal's pot at 94698 (stamp first seen 94699): pieces 10, written to go alone 10 [alone], action pull in the pot.0; the world's first tick off 94700..94727, drawn 94703..94727; (1) late or early 0; (2) most off on one drawn tick 2; (3) out of order 0; (4)(5) largest drawn step 48.36 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Donnie's pot at 99002 (stamp first seen 99003): pieces 11, written to go alone 0 [hand], action pull in the pot.0; the world's first tick off 99004..99034, drawn 99005..99034; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 48.34 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Sal's pot at 104125 (stamp first seen 104126): pieces 19, written to go alone 0 [hand], action pull in the pot.0; the world's first tick off 104127..104181, drawn 104153..104173; (1) late or early 19; (2) most off on one drawn tick 10; (3) out of order 6; (4)(5) largest drawn step 47.69 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Sal's pot at 108358 (stamp first seen 108359): pieces 10, written to go alone 10 [alone], action pull in the pot.0; the world's first tick off 108360..108387, drawn 108363..108387; (1) late or early 0; (2) most off on one drawn tick 2; (3) out of order 0; (4)(5) largest drawn step 48.59 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Donnie's pot at 112414 (stamp first seen 112415): pieces 13, written to go alone 0 [hand], action pull in the pot.1; the world's first tick off 112416..112452, drawn 112417..112452; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 48.16 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Sal's pot at 118871 (stamp first seen 118872): pieces 16, written to go alone 0 [hand], action pull in the pot.1; the world's first tick off 118873..118918, drawn 118909..118909; (1) late or early 14; (2) most off on one drawn tick 16; (3) out of order 0; (4)(5) largest drawn step 47.12 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 1987 Donnie's pot at 121438 (stamp first seen 121439): pieces 5, written to go alone 0 [hand], action pull in the pot.2; the world's first tick off 121440..121452, drawn 121441..121452; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 47.56 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT TOTAL seed 1987 [alone] pots of 2 pieces or more: 9, pieces 162; (1) off before the world's tick or more than 4 ticks after: 0; (2) the most off on one drawn tick: 2; (3) pairs out of the world's order: 0; (4)(5) the largest drawn step 48.73 mm, steps over 50 mm: 0 on 0 pieces
+ZZPOT TOTAL seed 1987 [hand] pots of 2 pieces or more: 14, pieces 226; (1) off before the world's tick or more than 4 ticks after: 58; (2) the most off on one drawn tick: 16; (3) pairs out of the world's order: 10; (4)(5) the largest drawn step 48.56 mm, steps over 50 mm: 0 on 0 pieces
+ZZPOT TOTAL seed 1987 [mixed] pots of 2 pieces or more: 0, pieces 0; (1) off before the world's tick or more than 4 ticks after: 0; (2) the most off on one drawn tick: 0; (3) pairs out of the world's order: 0; (4)(5) the largest drawn step 0.00 mm, steps over 50 mm: 0 on 0 pieces
+
+ROAD A, seed 2, the commands whole:
+HEAD 34cd2458c015fe6b85148fad5c8ae075420e8179 changes 0 (the probe tests/zz_potcast.test.ts untracked beside)
+PROBE /home/user/probes/zz_potcast.test.ts sha256 e324b850450fe478a23552925e5b864f07089dad187da61d0250456c015f7a4b
+COMMAND ZZ_SEED=2 ZZ_OUT=/home/user/prints/b5487.2.potcast.trial.34cd2458.s2.ticks.txt ZZ_SUM=/home/user/prints/b5487.2.potcast.trial.34cd2458.s2.sum.txt NO_COLOR=1 npx vitest run --project unit tests/zz_potcast.test.ts   (by /tmp/probe.sh zz_potcast /home/user/prints/b5487.2.potcast.trial.34cd2458.s2.raw.txt ZZ_SEED=2 ZZ_OUT=/home/user/prints/b5487.2.potcast.trial.34cd2458.s2.ticks.txt ZZ_SUM=/home/user/prints/b5487.2.potcast.trial.34cd2458.s2.sum.txt)
+START 5:00:07 PM free 4717 MB
+      Tests  1 passed (1)
+   Duration  225.36s (transform 2.08s, setup 0ms, import 2.45s, tests 222.69s, environment 0ms)
+EXIT 0
+END 5:03:53 PM
+after: changes 0, zz 0
+PROBE DONE
+
+ZZPOT seed 2: the list the list read (THE LIST READ (762 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.); ticks stepped 71632, last tick 71632, over true; WAIT 4 ticks; STEPS.goFirstStepM 50.00 mm; pushes read to their end 12, still open at the night's end 0 ()
+ZZPOT PUSH seed 2 Sal's pot at 8548 (stamp first seen 8549): pieces 4, written to go alone 0 [hand], action pull in the pot.1; the world's first tick off 8550..8559, drawn 8585..8585; (1) late or early 4; (2) most off on one drawn tick 4; (3) out of order 0; (4)(5) largest drawn step 45.13 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 2 Sal's pot at 15661 (stamp first seen 15662): pieces 34, written to go alone 34 [alone], action pull in the pot.0; the world's first tick off 15663..15762, drawn 15666..15762; (1) late or early 0; (2) most off on one drawn tick 2; (3) out of order 0; (4)(5) largest drawn step 48.65 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 2 Donnie's pot at 22566 (stamp first seen 22567): pieces 14, written to go alone 0 [hand], action pull in the pot.2; the world's first tick off 22568..22607, drawn 22569..22607; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 48.37 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 2 Sal's pot at 28649 (stamp first seen 28650): pieces 11, written to go alone 0 [hand], action pull in the pot.2; the world's first tick off 28651..28681, drawn 28677..28693; (1) late or early 10; (2) most off on one drawn tick 6; (3) out of order 3; (4)(5) largest drawn step 47.67 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 2 Vince's pot at 33544 (stamp first seen 33545): pieces 20, written to go alone 0 [hand], action pull in the pot.1; the world's first tick off 33546..33603, drawn 33546..33603; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 40.23 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 2 Vince's pot at 39358 (stamp first seen 39359): pieces 17, written to go alone 0 [hand], action pull in the pot.2; the world's first tick off 39360..39408, drawn 39361..39408; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 48.41 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 2 Sal's pot at 43760 (stamp first seen 43761): pieces 14, written to go alone 0 [hand], action pull in the pot.1; the world's first tick off 43762..43801, drawn 43797..43797; (1) late or early 13; (2) most off on one drawn tick 14; (3) out of order 0; (4)(5) largest drawn step 46.23 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 2 Donnie's pot at 48457 (stamp first seen 48458): pieces 15, written to go alone 0 [hand], action pull in the pot.0; the world's first tick off 48459..48501, drawn 48461..48501; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 48.59 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 2 Vince's pot at 52359 (stamp first seen 52360): pieces 11, written to go alone 0 [hand], action pull in the pot.0; the world's first tick off 52361..52391, drawn 52361..52391; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 48.10 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 2 Sal's pot at 57741 (stamp first seen 57742): pieces 22, written to go alone 0 [hand], action pull in the pot.0; the world's first tick off 57743..57806, drawn 57769..57789; (1) late or early 20; (2) most off on one drawn tick 11; (3) out of order 8; (4)(5) largest drawn step 47.79 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 2 Donnie's pot at 62147 (stamp first seen 62148): pieces 12, written to go alone 0 [hand], action pull in the pot.1; the world's first tick off 62149..62182, drawn 62149..62182; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 48.37 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT PUSH seed 2 Donnie's pot at 69952 (stamp first seen 69953): pieces 26, written to go alone 0 [hand], action pull in the pot.2; the world's first tick off 69954..70029, drawn 69954..70029; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 38.56 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT TOTAL seed 2 [alone] pots of 2 pieces or more: 1, pieces 34; (1) off before the world's tick or more than 4 ticks after: 0; (2) the most off on one drawn tick: 2; (3) pairs out of the world's order: 0; (4)(5) the largest drawn step 48.65 mm, steps over 50 mm: 0 on 0 pieces
+ZZPOT TOTAL seed 2 [hand] pots of 2 pieces or more: 11, pieces 166; (1) off before the world's tick or more than 4 ticks after: 47; (2) the most off on one drawn tick: 14; (3) pairs out of the world's order: 11; (4)(5) the largest drawn step 48.59 mm, steps over 50 mm: 0 on 0 pieces
+ZZPOT TOTAL seed 2 [mixed] pots of 2 pieces or more: 0, pieces 0; (1) off before the world's tick or more than 4 ticks after: 0; (2) the most off on one drawn tick: 0; (3) pairs out of the world's order: 0; (4)(5) the largest drawn step 0.00 mm, steps over 50 mm: 0 on 0 pieces
+
+HOW TO READ ROAD A's CLASSES: [alone] = every piece carries mvAlone (the pot the game pushes to You, stamped as Sal's).
+[hand] = no piece carries mvAlone. Of these, Donnie's and Vince's own pots are drawn going alone all the same (their
+givers have no steps for a pot: the first table's word, and the drawn ticks beside the world's above say the same);
+Sal's own pots ride his hand (the rows with late pieces and pairs out of order above are all Sal's own): the trial's
+bars are not about them (his bar 7 is, and I did not read bar 7).
+The seed 1987 run was made with the probe's first print (sha256 0f7511e4...; it printed no piece line for a [hand]
+push); the seed 2 run with the second (sha256 e324b850...; two lines of printing differ, nothing that is counted).
+
+THE TWO PUSHES OF THE BARS, by road A, on the trial 34cd2458:
+  seed 2, Sal's pot at mvFirst 15661 (stamp first seen 15662), 34 pieces, to You:
+    bar 1: 0 pieces off before the world's tick or more than 4 ticks after (the world's 15663..15762, drawn 15666..15762)
+    bar 2: the most off on one drawn tick: 2      bar 3: 0 pairs out of order
+    bar 4, first half: largest drawn step 48.65 mm against the line's 48.65 mm (the line's is STATED by the words file)
+    the table's 50 mm: 0 steps over
+  seed 1987, Donnie's pot at mvFirst 62750 (stamp first seen 62751), 36 pieces, his own:
+    bar 1: 0 (the world's 62752..62857, drawn 62753..62857)   bar 2: the most on one drawn tick: 1   bar 3: 0
+    bar 4, first half: largest drawn step 48.39 mm against the line's 48.09 mm: OVER BY 0.30 mm
+    the table's 50 mm: 0 steps over
+
+THE CAUSE OF THE 0.30 mm (road B), the commands whole:
+TRIAL:
+HEAD 34cd2458c015fe6b85148fad5c8ae075420e8179 changes 0 (the probe tests/zz_potcause.test.ts untracked beside)
+PROBE /home/user/probes/zz_potcause.test.ts sha256 f16f34dc7c764fe38f1a4d22c0d66403baa1d0e83a0ed0f5ef7b196a452f467d
+COMMAND ZZ_SEED=1987 ZZ_FIRST=62750 ZZ_OUT=/home/user/prints/b5487.2.potcause.trial.34cd2458.s1987.ticks.txt NO_COLOR=1 npx vitest run --project unit tests/zz_potcause.test.ts   (by /tmp/probe.sh zz_potcause /home/user/prints/b5487.2.potcause.trial.34cd2458.s1987.raw.txt ZZ_SEED=1987 ZZ_FIRST=62750 ZZ_OUT=/home/user/prints/b5487.2.potcause.trial.34cd2458.s1987.ticks.txt)
+START 4:58:48 PM free 4725 MB
+      Tests  1 passed (1)
+   Duration  16.36s (transform 1.80s, setup 0ms, import 2.28s, tests 13.91s, environment 0ms)
+EXIT 0
+END 4:59:05 PM
+after: changes 0, zz 0
+PROBE DONE
+LINE:
+HEAD aef3b0181bdb6a344c1a5db37426865d429a6946 changes 0 (the probe tests/zz_potcause.test.ts untracked beside)
+PROBE /home/user/probes/zz_potcause.test.ts sha256 f16f34dc7c764fe38f1a4d22c0d66403baa1d0e83a0ed0f5ef7b196a452f467d
+COMMAND ZZ_SEED=1987 ZZ_FIRST=62750 ZZ_OUT=/home/user/prints/b5487.2.potcause.line.aef3b018.s1987.ticks.txt NO_COLOR=1 npx vitest run --project unit tests/zz_potcause.test.ts   (by /tmp/probe.sh zz_potcause /home/user/prints/b5487.2.potcause.line.aef3b018.s1987.raw.txt ZZ_SEED=1987 ZZ_FIRST=62750 ZZ_OUT=/home/user/prints/b5487.2.potcause.line.aef3b018.s1987.ticks.txt)
+START 4:59:24 PM free 4732 MB
+      Tests  1 passed (1)
+   Duration  15.98s (transform 1.65s, setup 0ms, import 2.08s, tests 13.70s, environment 0ms)
+EXIT 0
+END 4:59:41 PM
+after: changes 0, zz 0
+PROBE DONE
+
+ZZCAUSE seed 1987, the push stamped mvFirst 62750: the list the list read; pieces 36; STEPS.goFirstStepM 50.00 mm; last tick read 63350; the largest drawn step 48.39 mm
+ZZCAUSE seed 1987, the push stamped mvFirst 62750: the list the list read; pieces 36; STEPS.goFirstStepM 50.00 mm; last tick read 63350; the largest drawn step 48.09 mm
+
+WHICH PIECE, WHICH TICK:
+  the trial's largest drawn step of the push: 48.39 mm, stack.Vince.5 (piece 22 of 36 in the world's order of going),
+  on tick 62818: the FIRST step of its drawn way (the world's own place of it first moves on 62818 too).
+  the line's largest of the push: 48.09 mm, stack.Donnie.4 (piece 35), on tick 62753, the one tick all 36 left on.
+  On the line stack.Vince.5's first step was 48.05 mm (on 62753).
+WHAT STANDS IN ITS WAY:
+  A piece that goes alone goes from where it lay to its landing place in N = ceil(2 x way / 50 mm) ticks, slowing evenly;
+  its first step is its longest: 2 x way / N x (1 - 1/(2N)). That is under 50 mm for every way, and how far under depends
+  on the way's length alone.
+  The landing place is read on the tick the piece goes. On the line all 36 went on tick 62753, when Donnie's heaps at
+  his seat stood low: every landing place was read at a height of 815.00 or 821.00 mm. On the trial piece 22 goes 65 ticks
+  later, when the 22 pieces before it are on their way or landed, and its landing place is read at 845.00 mm: the same
+  place on the felt (386.79, 73.90 mm), 30.00 mm higher. Its way is 472.09 mm where it was 468.84 mm (+3.25 mm); N is 19
+  on both; 2 x 472.09 / 19 x (1 - 1/38) = 48.39 mm, 2 x 468.84 / 19 x (1 - 1/38) = 48.05 mm.
+  So the 0.30 mm is the trial's largest (piece 22, 48.39) against the line's largest (piece 35, 48.09): two pieces,
+  not one piece that grew by 0.30. Nothing is drawn wrong on that tick: the piece is drawn where its way has it, the
+  step is its way's own first, 1.61 mm under the table's 50 mm.
+  The bar as it is worded ("not over the line's on the same push") is a bar on the line's own chance: it can be met
+  only if no piece's way, read later against a higher heap, falls nearer under a whole count of ticks than the
+  line's nearest did. Of the 36 pieces 19 have a longer first step on the trial than on the line (by 0.05 to 1.93 mm),
+  6 a shorter (by 0.06 to 1.00 mm) and 11 the same; the ways are 0.40 to 22.84 mm longer on 25 pieces, the same on 11.
+  What would meet the words: UNKNOWN to me without a build, and I build none. Named, not proposed: a first step held to the
+  line's 48.09 mm would be a new number of the table's pace; the lead may as well reword the bar to the table's own
+  50 mm, which the first table's row already reads. That choice is the lead's and the first table's, not mine.
+BAR 5 on this push (road B, the trial): for all 36 pieces the tick the drawing goes back to the world's own place is the
+  tick the world rests it, and that tick's drawn step is 0.00 mm.
+
+PER PIECE (road B), seed 1987, the push at mvFirst 62750. far = from where it lay to the landing place read on its first
+drawn tick; first = its largest drawn step (its first on every piece) @ its tick.
+ nth id               | LINE: world off, drawn off, landing (x,y,z mm), far mm, first mm@tick | TRIAL: the same | far +, first +
+  0 stack.Vince.9    | 62752 62753 (388.82,815.00,67.85) 487.36 47.52@62753 | 62752 62753 (388.82,815.00,67.85) 487.36 47.52@62753 | +0.00 +0.00
+  1 stack.Donnie.11  | 62755 62753 (390.13,815.00,72.71) 317.37 46.95@62753 | 62755 62755 (390.13,815.00,72.71) 317.37 46.95@62755 | +0.00 +0.00
+  2 stack.Donnie.12  | 62758 62753 (340.95,821.00,5.79) 371.87 47.93@62753 | 62758 62758 (340.95,821.00,5.79) 371.87 47.93@62758 | +0.00 +0.00
+  3 stack.Sal.16     | 62761 62753 (345.21,821.00,10.10) 437.41 47.25@62753 | 62761 62761 (345.21,821.00,10.10) 437.41 47.25@62761 | +0.00 +0.00
+  4 stack.Sal.1      | 62764 62753 (346.22,821.00,10.64) 361.81 46.63@62753 | 62764 62764 (346.22,821.00,10.64) 361.81 46.63@62764 | +0.00 +0.00
+  5 stack.Sal.17     | 62767 62753 (388.81,815.00,69.10) 325.03 44.78@62753 | 62767 62767 (388.81,815.00,69.10) 325.03 44.78@62767 | +0.00 +0.00
+  6 stack.Vince.13   | 62770 62753 (341.34,821.00,5.85) 404.08 46.14@62753 | 62770 62770 (341.34,821.00,5.85) 404.08 46.14@62770 | +0.00 +0.00
+  7 stack.You.3      | 62773 62753 (344.43,821.00,6.53) 312.03 46.16@62753 | 62773 62773 (344.43,821.00,6.53) 312.03 46.16@62773 | +0.00 +0.00
+  8 stack.Donnie.9   | 62776 62753 (339.03,821.00,10.58) 433.05 46.78@62753 | 62776 62776 (339.03,821.00,10.58) 433.05 46.78@62776 | +0.00 +0.00
+  9 stack.Sal.0      | 62779 62753 (389.52,815.00,73.64) 361.77 46.63@62753 | 62779 62779 (389.52,815.00,73.64) 361.77 46.63@62779 | +0.00 +0.00
+ 10 stack.Sal.15     | 62782 62753 (387.31,815.00,73.07) 401.72 45.87@62753 | 62782 62782 (387.31,821.00,73.07) 402.12 45.92@62782 | +0.40 +0.05
+ 11 stack.Sal.18     | 62785 62753 (344.06,821.00,7.35) 413.30 47.19@62753 | 62785 62785 (344.06,821.00,7.35) 413.30 47.19@62785 | +0.00 +0.00
+ 12 stack.Vince.1    | 62788 62753 (342.77,821.00,6.66) 417.38 47.66@62753 | 62788 62788 (342.77,827.00,6.66) 417.85 47.71@62788 | +0.47 +0.05
+ 13 stack.Vince.10   | 62791 62753 (384.01,815.00,66.93) 302.81 44.79@62753 | 62791 62791 (384.01,827.00,66.93) 304.00 44.97@62791 | +1.19 +0.18
+ 14 stack.Donnie.5   | 62794 62753 (390.18,815.00,73.42) 337.88 46.54@62753 | 62794 62794 (390.18,827.00,73.42) 339.16 46.72@62794 | +1.28 +0.18
+ 15 stack.Sal.19     | 62797 62753 (384.15,815.00,67.57) 301.12 44.54@62753 | 62797 62797 (384.15,833.00,67.57) 303.44 44.89@62797 | +2.32 +0.35
+ 16 stack.Vince.0    | 62800 62753 (385.86,815.00,72.64) 303.80 44.94@62753 | 62800 62800 (385.86,833.00,72.64) 306.10 45.28@62800 | +2.30 +0.34
+ 17 stack.Vince.2    | 62803 62753 (384.66,815.00,67.67) 392.34 47.51@62753 | 62803 62803 (384.66,833.00,67.67) 394.13 47.73@62803 | +1.79 +0.22
+ 18 stack.Vince.3    | 62806 62753 (345.61,821.00,5.96) 411.94 47.04@62753 | 62806 62806 (345.61,857.00,5.96) 416.63 47.57@62806 | +4.69 +0.53
+ 19 stack.You.11     | 62809 62753 (386.33,815.00,71.22) 476.70 46.48@62753 | 62809 62809 (386.33,839.00,71.22) 478.81 46.68@62809 | +2.11 +0.20
+ 20 stack.Donnie.6   | 62812 62753 (345.23,821.00,8.10) 394.01 47.71@62753 | 62812 62812 (345.23,857.00,8.10) 399.46 48.37@62812 | +5.45 +0.66
+ 21 stack.Donnie.7   | 62815 62753 (390.10,815.00,68.05) 315.57 46.68@62753 | 62815 62815 (390.10,845.00,68.05) 320.38 47.39@62815 | +4.81 +0.71
+ 22 stack.Vince.5    | 62818 62753 (386.79,815.00,73.90) 468.84 48.05@62753 | 62818 62818 (386.79,845.00,73.90) 472.09 48.39@62818 | +3.25 +0.34
+ 23 stack.Sal.3      | 62821 62753 (389.83,815.00,68.70) 451.31 46.26@62753 | 62821 62821 (389.83,851.00,68.70) 456.07 46.74@62821 | +4.76 +0.48
+ 24 stack.Vince.11   | 62824 62753 (339.07,821.00,8.82) 279.28 44.61@62753 | 62824 62824 (339.07,869.00,8.82) 291.39 46.54@62824 | +12.11 +1.93
+ 25 stack.Vince.12   | 62827 62753 (385.31,815.00,68.39) 389.01 47.11@62753 | 62827 62827 (385.31,863.00,68.39) 397.07 48.08@62827 | +8.06 +0.97
+ 26 stack.You.7      | 62830 62753 (341.35,821.00,7.72) 379.81 45.99@62753 | 62830 62830 (341.35,869.00,7.72) 388.80 47.08@62830 | +8.99 +1.09
+ 27 stack.Vince.8    | 62833 62753 (342.55,821.00,7.08) 359.83 46.38@62753 | 62833 62833 (342.55,869.00,7.08) 370.09 47.70@62833 | +10.26 +1.32
+ 28 stack.You.10     | 62836 62753 (340.43,821.00,9.33) 378.01 45.77@62753 | 62836 62836 (340.43,875.00,9.33) 389.41 47.16@62836 | +11.40 +1.39
+ 29 stack.You.2      | 62839 62753 (389.36,815.00,73.50) 350.18 45.13@62753 | 62839 62839 (389.36,881.00,73.50) 365.13 47.06@62839 | +14.95 +1.93
+ 30 stack.Sal.8      | 62842 62753 (343.41,821.00,5.51) 314.62 46.54@62753 | 62842 62842 (343.41,881.00,5.51) 331.34 45.64@62842 | +16.72 -0.90
+ 31 stack.You.4      | 62845 62753 (391.40,815.00,68.61) 436.71 47.18@62753 | 62845 62845 (391.40,887.00,68.61) 451.30 46.26@62845 | +14.59 -0.92
+ 32 stack.Sal.2      | 62848 62753 (345.60,821.00,9.36) 348.31 47.98@62753 | 62848 62848 (345.60,881.00,9.36) 364.47 46.98@62848 | +16.16 -1.00
+ 33 stack.Donnie.39  | 62851 62753 (389.14,815.00,66.26) 385.91 46.73@62753 | 62851 62851 (389.14,899.00,66.26) 408.75 46.67@62851 | +22.84 -0.06
+ 34 stack.You.14     | 62854 62753 (339.91,821.00,8.95) 362.42 46.71@62753 | 62854 62854 (339.91,887.00,8.95) 381.06 46.14@62854 | +18.64 -0.57
+ 35 stack.Donnie.4   | 62857 62753 (340.20,821.00,6.16) 349.08 48.09@62753 | 62857 62857 (340.20,887.00,6.16) 369.47 47.62@62857 | +20.39 -0.47
+first step longer on the trial: 19; shorter: 6; the same: 11
+
+THE LARGEST STEP LINES WHOLE (road B):
+TRIAL ZZCAUSE nth 22 stack.Vince.5: lay (-70.42,779.00,-23.44); world off 62818, drawn off 62818, world at rest 62847, drawn back at the world's place 62847 (that tick's step 0.00 mm); at its first drawn tick: to (386.79,845.00,73.90) cutAt 62817 far 472.09; its first 6 drawn steps mm 48.39 45.77 43.43 40.61 37.99 36.00; LARGEST stack.Vince.5 nth 22: 48.39 mm on tick 62818: drawn (-70.42,779.00,-23.44) -> (-23.56,785.76,-13.46); the world's (-70.42,779.00,-23.44) -> (-40.51,805.69,-17.07); world's step 40.58 mm; drawn by its move; path yes; move: from (-70.42,779.00,-23.44) to (386.79,845.00,73.90) cutAt 62817 alone true far 472.09 mm; mvKnown 62752
+TRIAL ZZCAUSE nth 35 stack.Donnie.4: lay (0.00,743.00,0.00); world off 62857, drawn off 62857, world at rest 62886, drawn back at the world's place 62886 (that tick's step 0.00 mm); at its first drawn tick: to (340.20,887.00,6.16) cutAt 62856 far 369.47; its first 6 drawn steps mm 47.62 44.34 41.94 38.01 34.71 33.14; LARGEST stack.Donnie.4 nth 35: 47.62 mm on tick 62857: drawn (0.00,743.00,0.00) -> (43.85,761.56,0.79); the world's (0.00,743.00,0.00) -> (20.79,771.35,0.38); world's step 35.16 mm; drawn by its move; path yes; move: from (0.00,743.00,0.00) to (340.20,887.00,6.16) cutAt 62856 alone true far 369.47 mm; mvKnown 62752
+LINE  ZZCAUSE nth 22 stack.Vince.5: lay (-70.42,779.00,-23.44); world off 62818, drawn off 62753, world at rest 62847, drawn back at the world's place 62847 (that tick's step 0.00 mm); at its first drawn tick: to (386.79,815.00,73.90) cutAt 62752 far 468.84; its first 6 drawn steps mm 48.05 45.46 42.86 40.26 37.66 35.07; LARGEST stack.Vince.5 nth 22: 48.05 mm on tick 62753: drawn (-70.42,779.00,-23.44) -> (-23.56,782.69,-13.46); the world's (-70.42,779.00,-23.44) -> (-70.42,779.00,-23.44); world's step 0.00 mm; drawn by its move; path yes; move: from (-70.42,779.00,-23.44) to (386.79,815.00,73.90) cutAt 62752 alone true far 468.84 mm; mvKnown 62752
+LINE  ZZCAUSE nth 35 stack.Donnie.4: lay (0.00,743.00,0.00); world off 62857, drawn off 62753, world at rest 62886, drawn back at the world's place 62886 (that tick's step 0.00 mm); at its first drawn tick: to (340.20,821.00,6.16) cutAt 62752 far 349.08; its first 6 drawn steps mm 48.09 44.53 40.96 37.40 33.84 30.28; LARGEST stack.Donnie.4 nth 35: 48.09 mm on tick 62753: drawn (0.00,743.00,0.00) -> (46.86,753.74,0.85); the world's (0.00,743.00,0.00) -> (0.00,743.00,0.00); world's step 0.00 mm; drawn by its move; path yes; move: from (0.00,743.00,0.00) to (340.20,821.00,6.16) cutAt 62752 alone true far 349.08 mm; mvKnown 62752
+
+LOCAL, NOT PUSHED (they go up on a word): the tick-by-tick files /home/user/prints/b5487.2.potcast.trial.34cd2458.s1987.ticks.txt,
+...s2.ticks.txt, b5487.2.potcause.trial.34cd2458.s1987.ticks.txt, b5487.2.potcause.line.aef3b018.s1987.ticks.txt.
+Headset: UNKNOWN.

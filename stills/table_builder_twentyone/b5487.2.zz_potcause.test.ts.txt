@@ -1,0 +1,68 @@
+// ZZ probe, never committed (taken out again): the lead's B5487 (2), the cause of the 0.30 mm. The world alone, no
+// man built; a giver with no steps at the three seats (a pot whose giver has no steps for it is drawn going
+// alone, as Donnie's own pot is with his man built); the drawn place by drawnOnMove, else the world's own.
+// ZZ_SEED, ZZ_FIRST (the push's mvFirst), ZZ_OUT (every piece on every tick).
+import { writeFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import type { Thing, Vec3 } from "../src/core/world";
+import type { ManName } from "../src/game/events";
+import { startNight } from "../src/capture/worldtake";
+import { STEPS, forgetNoSteps, registerHandSteps } from "../src/scenes/table/handsteps";
+import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
+
+const SEED = Number(process.env.ZZ_SEED ?? 1987);
+const FIRST = Number(process.env.ZZ_FIRST ?? 62750);
+const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+const mm = (p: readonly number[] | null | undefined) => (p ? p.map((x) => (x * 1000).toFixed(2)).join(",") : "none");
+interface P { t: Thing; nth: number; lay: Vec3; wOff: number; dOff: number; wRest: number; dBack: number; was: Vec3; wasW: Vec3; step: number; line: string; backStep: number; steps: number[]; to0: string }
+describe("zz potcause", () => {
+  it("prints", async () => {
+    const read = await readTheList();
+    const off: (() => void)[] = [];
+    for (const man of ["Sal", "Vince", "Donnie"] as ManName[]) off.push(registerHandSteps(man, () => null));
+    const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    const pieces = new Map<string, P>();
+    const rows: string[] = [];
+    let wasAll = new Map<string, Vec3>();
+    for (let i = 0; i < FIRST + 600 && !world.game.over; i++) {
+      n.engine.step(1);
+      const tick = world.tick;
+      const list = world.things.list as Thing[];
+      if (tick < FIRST - 3) continue;
+      for (const t of list) {
+        if (t.data && t.data.mvKind === "pot" && Number(t.data.mvFirst) === FIRST && !pieces.has(t.id)) {
+          const lay = (wasAll.get(t.id) ?? [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)]) as Vec3;
+          pieces.set(t.id, { t, nth: Number(t.data.mvNth), lay, wOff: -1, dOff: -1, wRest: -1, dBack: -1, was: lay, wasW: lay, step: 0, line: "", backStep: -1, steps: [], to0: "" });
+        }
+      }
+      for (const p of pieces.values()) {
+        const t = p.t;
+        const still = t.data.mvKind === "pot" && Number(t.data.mvFirst) === FIRST;
+        const d = still ? drawnOnMove(world, t, tick) : null;
+        const on = still ? stepsOnMove(list, t) : null;
+        const at: Vec3 = d ? [d.p[0], d.p[1], d.p[2]] : [t.p[0], t.p[1], t.p[2]];
+        const w: Vec3 = [t.p[0], t.p[1], t.p[2]];
+        if (p.wOff < 0 && far(w, p.lay) > 1e-6) p.wOff = tick;
+        if (p.dOff < 0 && far(at, p.lay) > 1e-6) { p.dOff = tick; p.to0 = on ? `to (${mm(on.move.to)}) cutAt ${String(on.move.cutAt)} far ${(far(on.move.from, on.move.to) * 1000).toFixed(2)}` : "no move"; }
+        if (p.wOff >= 0 && p.wRest < 0 && !t.data.path) p.wRest = tick;
+        const step = far(at, p.was);
+        if (p.dOff >= 0 && p.dBack < 0 && !d) { p.dBack = tick; p.backStep = step; }
+        const line = `${t.id} nth ${p.nth}: ${(step * 1000).toFixed(2)} mm on tick ${tick}: drawn (${mm(p.was)}) -> (${mm(at)}); the world's (${mm(p.wasW)}) -> (${mm(w)}); world's step ${(far(w, p.wasW) * 1000).toFixed(2)} mm; drawn by ${d ? "its move" : "the world's place"}; path ${t.data.path ? "yes" : "no"}; move: ${on ? `from (${mm(on.move.from)}) to (${mm(on.move.to)}) cutAt ${String(on.move.cutAt)} alone ${on.alone === true} far ${(far(on.move.from, on.move.to) * 1000).toFixed(2)} mm` : "none"}; mvKnown ${String(t.data.mvKnown)}`;
+        if (step > p.step) { p.step = step; p.line = line; }
+        if (p.dOff >= 0 && p.steps.length < 40) p.steps.push(step);
+        rows.push(`${tick}\t${t.id}\t${p.nth}\t${mm(w)}\t${mm(at)}\t${(step * 1000).toFixed(3)}\t${d ? "move" : "world"}\t${t.data.path ? "path" : "rest"}\t${on ? mm(on.move.to) : "-"}\t${on ? String(on.move.cutAt) : "-"}`);
+        p.was = at;
+        p.wasW = w;
+      }
+    }
+    for (const f of off) f();
+    forgetNoSteps();
+    const all = [...pieces.values()].sort((a, b) => a.nth - b.nth);
+    console.log(`ZZCAUSE seed ${SEED}, the push stamped mvFirst ${FIRST}: the list ${read.timed}; pieces ${all.length}; STEPS.goFirstStepM ${(STEPS.goFirstStepM * 1000).toFixed(2)} mm; last tick read ${world.tick}; the largest drawn step ${(Math.max(...all.map((p) => p.step)) * 1000).toFixed(2)} mm`);
+    for (const p of all) console.log(`ZZCAUSE nth ${p.nth} ${p.t.id}: lay (${mm(p.lay)}); world off ${p.wOff}, drawn off ${p.dOff}, world at rest ${p.wRest}, drawn back at the world's place ${p.dBack} (that tick's step ${(p.backStep * 1000).toFixed(2)} mm); at its first drawn tick: ${p.to0}; its first 6 drawn steps mm ${p.steps.slice(0, 6).map((s) => (s * 1000).toFixed(2)).join(" ")}; LARGEST ${p.line}`);
+    if (process.env.ZZ_OUT) writeFileSync(process.env.ZZ_OUT, rows.join("\n") + "\n");
+    expect(true).toBe(true);
+  }, 3_000_000);
+});

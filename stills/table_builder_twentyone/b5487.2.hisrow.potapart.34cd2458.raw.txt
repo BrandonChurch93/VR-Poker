@@ -1,0 +1,26 @@
+HEAD 34cd2458c015fe6b85148fad5c8ae075420e8179; changes 0; zz_ files 0
+free memory before: 7192 MB available
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.potapart.test.ts
+START 4:50:31 PM MT
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.potapart.test.ts > a pot that goes by no hand is drawn leaving piece by piece, as the world sends it (B5402, 3) > night.first, seed 2, 70000 ticks, a giver with no steps at the three seats: every pot of 2 pieces or more: (1) each piece's first drawn tick off its place is the world's own or up to 4 ticks after it; (2) no more than 2 pieces leave on one drawn tick; (3) none before a piece the world sends before it; (4) and (5) no drawn step over 50 mm, the way's end among them
+POTAPART seed 2: pots of 2 pieces or more, read to their end: 12, pieces 200; pieces drawn off their place before the world's own tick or more than 4 ticks after it: 0; the most pieces off their place on one drawn tick: 2; pairs out of the world's order: 0; the largest drawn step 48.65 mm, steps over 50 mm: 0
+
+stdout | tests/table.potapart.test.ts > a pot that goes by no hand is drawn leaving piece by piece, as the world sends it (B5402, 3) > night.first, seed 1987, 70000 ticks, a giver with no steps at the three seats: every pot of 2 pieces or more: (1) each piece's first drawn tick off its place is the world's own or up to 4 ticks after it; (2) no more than 2 pieces leave on one drawn tick; (3) none before a piece the world sends before it; (4) and (5) no drawn step over 50 mm, the way's end among them
+POTAPART seed 1987: pots of 2 pieces or more, read to their end: 13, pieces 247; pieces drawn off their place before the world's own tick or more than 4 ticks after it: 0; the most pieces off their place on one drawn tick: 2; pairs out of the world's order: 0; the largest drawn step 48.66 mm, steps over 50 mm: 0
+
+ ✓ |unit| tests/table.potapart.test.ts (2 tests) 29692ms
+     ✓ night.first, seed 2, 70000 ticks, a giver with no steps at the three seats: every pot of 2 pieces or more: (1) each piece's first drawn tick off its place is the world's own or up to 4 ticks after it; (2) no more than 2 pieces leave on one drawn tick; (3) none before a piece the world sends before it; (4) and (5) no drawn step over 50 mm, the way's end among them  14581ms
+     ✓ night.first, seed 1987, 70000 ticks, a giver with no steps at the three seats: every pot of 2 pieces or more: (1) each piece's first drawn tick off its place is the world's own or up to 4 ticks after it; (2) no more than 2 pieces leave on one drawn tick; (3) none before a piece the world sends before it; (4) and (5) no drawn step over 50 mm, the way's end among them  15109ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  23:50:32
+   Duration  32.19s (transform 1.83s, setup 0ms, import 2.32s, tests 29.69s, environment 0ms)
+
+VITEST EXIT 0
+END 4:51:04 PM MT
+after: changes 0
+ONETEST DONE
