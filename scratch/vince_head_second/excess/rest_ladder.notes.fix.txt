@@ -1,0 +1,8 @@
+rest_ladder.notes.fix.txt -- said before any tool or draw of the ladder (clock read 11:47:31 AM MT): in rest_ladder.notes.txt, under "C the lips' line", I worded
+R1 and R2 from memory and not as the tool has them. As lips_line_rest.py's own head says, unchanged since c94f893c:
+  the line's row = the row of y 363..369 whose mean luma over the 11 middle columns (x 637..647) is least;
+  R1 = the middle value over the 11 middle columns of 1 - line / lips beside, bar no less than 0.51;
+  R2 = on the line's row, the greatest that a px of the 11 middle columns reads over the middle value of those 11 px, in levels, bar no more than 20.
+And under B: a dark run is, by lips_gap_mm.py's own head, the longest unbroken run of px of luma under 50 in a close column; its last line a tier counts the
+close columns that have both a dark run and a turn. The tool's region and its row for film (366) stand in its text and are not changed for any step.
+The control L0 and the checks L1, L2 are as written; no number of them is changed by this.
