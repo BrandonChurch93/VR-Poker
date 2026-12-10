@@ -1,0 +1,78 @@
+pre104.py: the nearest-point sum gave the made-up numbers' own answers
+pre104.py: VT102f 20dd89b6b85da7e3, 8458108 B
+pre104.py: row 24253: part mouth_interior; at rest [+52.55, -132.25, +9.48] mm (+x his left, +y up, +z forward); held by 6 lining triangles
+   the shapes that hold a step for the row (name: step mm, its length; weight at the laugh; weight at the widest speech):
+      jawForward: [+0.451, -1.198, +12.942], 13.005; 0; 0
+      jawLeft: [+12.573, +0.613, +0.426], 12.596; 0; 0
+      jawRight: [-11.774, +0.042, +1.861], 11.920; 0; 0
+      jawOpen: [+0.192, -36.052, -26.966], 45.022; 0.36; 0.749
+      mouthClose: [+0.534, +14.627, +6.042], 15.835; 0; 0
+      mouthFunnel: [-2.369, +0.224, +4.206], 4.833; 0; 0
+      mouthPucker: [-2.836, +1.484, +5.307], 6.198; 0; 0
+      mouthLeft: [+3.628, +1.084, -1.571], 4.100; 0; 0
+      mouthRight: [-5.586, -0.171, +3.406], 6.545; 0; 0
+      mouthSmileLeft: [+4.210, +4.966, -4.474], 7.900; 1; 0
+      mouthSmileRight: [+0.281, +0.332, -0.297], 0.527; 1; 0
+      mouthFrownLeft: [+0.907, -1.228, -0.131], 1.533; 0; 0
+      mouthFrownRight: [+0.081, -0.108, -0.011], 0.135; 0; 0
+      mouthDimpleLeft: [+1.721, +1.928, -2.613], 3.675; 0; 0
+      mouthDimpleRight: [+0.114, +0.167, -0.248], 0.320; 0; 0
+      mouthStretchLeft: [+3.482, -0.136, -1.961], 3.998; 0.45; 0
+      mouthStretchRight: [+0.275, +0.007, -0.162], 0.320; 0.45; 0
+      mouthRollLower: [+0.483, -1.153, -2.750], 3.021; 0; 0
+      mouthRollUpper: [+0.907, +0.102, +0.485], 1.034; 0; 0
+      mouthShrugLower: [+0.668, +2.491, +1.786], 3.137; 0; 0
+      mouthPressLeft: [-0.050, +1.129, +0.411], 1.203; 0; 0
+      mouthPressRight: [-0.004, +0.099, +0.036], 0.106; 0; 0
+      mouthLowerDownLeft: [+0.330, -2.706, -0.216], 2.735; 0.2; 0
+      mouthLowerDownRight: [+0.029, -0.158, -0.019], 0.162; 0.2; 0
+      mouthUpperUpLeft: [+0.085, +0.817, +0.159], 0.837; 0.14; 0
+      mouthUpperUpRight: [+0.008, +0.079, +0.017], 0.081; 0.14; 0
+      cheekPuff: [-1.279, +0.739, +6.902], 7.058; 0; 0
+      cheekSquintLeft: [+0.218, +0.124, -0.259], 0.361; 0.5; 0
+      noseSneerLeft: [-0.205, +1.434, +0.373], 1.496; 0.11; 0
+      noseSneerRight: [-0.018, +0.126, +0.034], 0.131; 0.11; 0
+      tongueOut: [+0.552, -3.444, -1.573], 3.826; 0; 0
+      viseme_PP: [+0.334, +2.980, +1.248], 3.248; 0; 0
+      viseme_FF: [+0.424, -0.814, -2.183], 2.368; 0; 0
+      viseme_TH: [+0.892, -13.286, -9.321], 16.254; 0; 0
+      viseme_DD: [+0.178, -6.191, -4.522], 7.668; 0; 0
+      viseme_kk: [+0.705, -9.537, -7.334], 12.051; 0; 0
+      viseme_CH: [-1.839, -4.397, +0.052], 4.767; 0; 0
+      viseme_SS: [+2.766, -1.419, -3.587], 4.747; 0; 0
+      viseme_nn: [+0.107, -4.327, -3.157], 5.358; 0; 0
+      viseme_RR: [-1.733, -4.797, -0.626], 5.139; 0; 0
+      viseme_aa: [+0.261, -23.977, -17.092], 29.447; 0; 1
+      viseme_E: [+2.598, -10.677, -10.402], 15.131; 0; 0
+      viseme_I: [+3.345, -3.725, -6.348], 8.085; 0; 0
+      viseme_O: [-2.311, -13.953, -6.560], 15.590; 0; 0
+      viseme_U: [-3.355, -3.716, +2.492], 5.593; 0; 0
+      vince_toothpickBite: [+0.951, +1.358, -1.507], 2.240; 0; 0
+   shapes that hold the row: 46 of 68; with a weight at the laugh 12; of them with weight 0 at the widest speech 11
+pre104.py: the shape by the rule: mouthSmileLeft (weight 1 at the laugh, 0 at the widest speech; its step on the row 7.900 mm; the row is entry 7795 of its thin list; the 12 bytes at byte 4681404 of the file; the accessor's least [-0.02743365243077278, -0.0042500002309679985, -0.026871133595705032], greatest [0.01742674969136715, 0.025803493335843086, 0.0061530484817922115])
+pre104.py: the side's check at the laugh: 100.000 in 100 (99.9 or more): MET
+pre104.py: the measure's check: triangle 43156 at the laugh with 861 points gives 157 outside, the farthest 1.31 mm (157, 1.31 mm): MET
+   the 138 THROUGH cells' places (tri102.npz): 138; set on today's triangle within 0.0000 mm; their share of row 24253: 0.179 to 0.544; against the showing skin now: outside by 0.00 to 1.28 mm, 138 outside
+   the way (the room's frame, unit): [-0.9183, +0.1681, +0.3584]; against the triangle's own face it stands at 21.0 degrees from its normal
+   the amount tried (mm): the 138 cells' places: outside, the one nearest to coming out (mm; under 0 is inside); the 861 points: outside, the farthest (mm)
+      0.5: 112, +1.11; 128, 1.15
+      1.0: 86, +0.95; 102, 0.99
+      1.5: 70, +0.81; 78, 0.84
+      2.0: 49, +0.67; 57, 0.69
+      2.5: 28, +0.53; 40, 0.54
+      3.0: 20, +0.40; 25, 0.40
+      3.5: 7, +0.26; 14, 0.26
+      4.0: 3, +0.12; 8, 0.14
+      4.5: 0, -0.02; 2, 0.14
+      5.0: 0, -0.15; 2, 0.14   <- the least that puts every cell 0.10 mm or more inside
+      5.5: 0, -0.29; 2, 0.14
+      6.0: 0, -0.43; 2, 0.14
+      6.5: 0, -0.56; 2, 0.14
+      7.0: 0, -0.70; 2, 0.14
+      7.5: 0, -0.84; 2, 0.14
+      8.0: 0, -0.98; 2, 0.14
+pre104.py: the amount by the rule: 5.0 mm at the laugh; in the head's own frame the row's move is [-4.367, +0.879, -2.272] mm (5.000 mm); mouthSmileLeft's step for the row: [+4.210, +4.966, -4.474] -> [-0.156, +5.845, -6.745] mm; within the accessor's least..greatest: yes
+   beside (answers, no bar): the 6 lining triangles that hold row 24253, points of 45 outside the showing skin by more than 0.05 mm within 10 mm, now -> with the move (the farthest mm):
+      42703: 0 (0.00) -> 0 (0.00) | 42705: 0 (0.00) -> 0 (0.00) | 42706: 0 (0.00) -> 0 (0.00) | 43155: 16 (1.91) -> 10 (1.91) | 43156: 8 (1.16) -> 1 (0.14) | 43157: 0 (0.00) -> 0 (0.00)
+   beside: the row's least distance to a row of the teeth, gums or tongue at the laugh: 19.78 mm now, 15.41 mm with the move
+pre104.py: wrote /dev/shm/mi/b5815/pre104.json; nothing is built by this tool

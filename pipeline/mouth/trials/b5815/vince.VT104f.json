@@ -1,0 +1,28 @@
+{
+ "what": "the recipe of the ONE scratch trial VT104f (B5815): a copy of VT102f with ONE shape's step for ONE lining row written anew; the numbers are pre104.out's, by the rule of WORDS_t104.md; built by move104.py; a scratch label, not a name in any game",
+ "base": "film /dev/shm/mi/vt102/VT102f/vince-head.film.glb",
+ "baseSha256": "20dd89b6b85da7e3990392445940320868886a87f20d7dc11e2a7e753ac7c512",
+ "out": "/dev/shm/mi/vt104/VT104f/vince-head.film.glb",
+ "row": 24253,
+ "shape": "mouthSmileLeft",
+ "shapeIndex": 23,
+ "entry": 7795,
+ "byte": 4681404,
+ "weightAtTheLaugh": 1.0,
+ "wayRoom": [
+  -0.9183282930841741,
+  0.16808231102306137,
+  0.35835943247283747
+ ],
+ "amountMm": 5.0,
+ "stepWas": [
+  0.004210290499031544,
+  0.00496646948158741,
+  -0.004473501350730658
+ ],
+ "stepNew": [
+  -0.00015629232802893966,
+  0.005845262203365564,
+  -0.006745217368006706
+ ]
+}
