@@ -22,7 +22,8 @@ _PART 1 or 2, which the two draws drop now); 2 head files made again (2 new sha2
 the draws in 31 lines (9 tools and scripts, 6 records and notes). src: 0 lines of code name either draw (2 lines in
 src/faces/CONTRACT.md); src/scenes/donnie/built/wear.ts names the material, which stays.
 
-ROWS THAT WOULD READ OTHERWISE (13 test files name the draws in 62 lines on bcbbbe7c):
+ROWS THAT WOULD READ OTHERWISE (12 test files name his two draws in 50 lines on bcbbbe7c, git grep -c; 3 more files name
+Vince's in 18 lines. The copy at 20ade264 said 13 files and 62 lines, a count not taken from the grep):
   1. 56 rows in 6 files of mine (scene.donnie.mouth-inside 16, -reach 8, -rim 10, -rows 8, -speech 10, -tongue-width 4;
      counts from the gate of 4:33 AM): each finds the upper teeth by the draw's name or by the head's _PART; with one
      draw under another name both miss and the row throws. They read again once they read the mark on the one draw.
