@@ -1,0 +1,42 @@
+not_met_table.partD.print.txt -- added to not_met_table.print.txt (scratch e88d2289): THE LINES OF ITS PART D ON FILM 4bcaaff2 (85a2bb58).
+Written 8:59:13 AM MT, Dec 10, 2026, by /root/vince_head_second. Runs on files, each alone, nothing beside; no make placed, no draw, no bar
+made, moved or reworded. The head files made in /tmp for line 16 are deleted.
+
+LINE 13 (the hold's own bar, pick_hold.json: the stick within 1.0 mm of the upper row at every pose). MEASURED 8:47 to 8:56 AM:
+  python3 -B pipeline/heads/vince/tripo/pick_hold.py public/assets/men /tmp/vh/partd/pick_hold.85a2bb58.json 85a2bb58 0   (545 s, exit 1)
+  the record's own blobs: film 4bcaaff2541e780a61e9c549424e8c0e0a355568, rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+  NOT MET in 247 readings (film 122, rough 125); poses read 78 a tier; poses NOT MET film 75, rough 78;
+  poses with the stick within 1.0 mm of the upper row: film 4 of 78 (laughAtJaw050 x0.25, mouthRollLower, viseme_FF, viseme_I),
+  rough 1 of 78 (mouthRollLower); at rest film 3.92 mm, rough 7.74 mm from the upper row.
+  The same counts as the list has for the pair before (247; film 4, rough 1). NOT MET by name on 85a2bb58, both tiers.
+  The tool's last lines:
+film {'posesRead': 78, 'ofThemWithTheMouthClosed': 48, 'posesNotMet': 75, 'farthestFromTheUpperRow': (39.25, 'shape jawOpen'), 'farthestFromTheLowerRowWithTheMouthClosed': (72.18, 'shapes jawOpen and mouthClose'), 'theSticksGreatestMoveFromItsRestPlace': (50.1, 'shape jawOpen'), 'shapesTheFileGivesARide': 62}
+rough {'posesRead': 78, 'ofThemWithTheMouthClosed': 48, 'posesNotMet': 78, 'farthestFromTheUpperRow': (42.44, 'shape jawOpen'), 'farthestFromTheLowerRowWithTheMouthClosed': (72.2, 'shapes jawOpen and mouthClose'), 'theSticksGreatestMoveFromItsRestPlace': (52.54, 'shape jawOpen'), 'shapesTheFileGivesARide': 63}
+pick_hold: NOT MET in 247
+
+LINE 16 (bar P2 of pair_before_shade.bars.txt: lip_shade.py gives the film file back). MEASURED 8:58 AM:
+  python3 -B pair_before_shade.py public/assets/men <a folder in /tmp>; then the tree's own
+  python3 -B pipeline/heads/vince/tripo/lip_shade.py <that folder> <another folder in /tmp> <record>
+== pair_before_shade.py on the placed pair
+film | skin behind the lips 946 | set back {'(13, 4, 4) to (157, 52, 44)': 393, '(20, 20, 20) to (255, 255, 255)': 29} | bytes that differ 1266 | of them outside COLOR_0's stretch 0 | sizes 9989532 9989532
+rough | skin behind the lips 144 | set back {'(13, 4, 4) to (157, 52, 44)': 45, '(20, 20, 20) to (255, 255, 255)': 0} | bytes that differ 135 | of them outside COLOR_0's stretch 0 | sizes 3539896 3539896
+exit 0
+== the tree's lip_shade.py on it
+{"lipShade": {"factor": 0.08, "keepLowerMiddleWithinM": 0.026, "goesWithTheJawUnderM": -0.004, "keepsWhatGoesWithTheJawUnderM": {"rough": -0.025}}, "film": {"skinBehindTheLips": 946, "keptAtTheLowerMiddle": 196, "theLinesOwnPointsKept": 327, "pointsWhoseColourChanged": 423, "pointsWhoseColourChangedOutsideTheSkinBehind": 0, "bytesBeforeAndAfter": [9989532, 9989532], "gitBlobBeforeAndAfter": ["9b8b19238d5bad327b1920ec5b55e4261f2008e7", "3c899a785ea6a6de0f948844622ebd1828b257e5"], "sha256After": "9ffbbf00308af53977cbfe17311ec34f93a4394db70b5ddd99543671aeb15a7c"}, "rough": {"skinBehindTheLips": 144, "keptAtTheLowerMiddle": 51, "theLinesOwnPointsKept": 48, "pointsWhoseColourChanged": 45, "pointsWhoseColourChangedOutsideTheSkinBehind": 0, "bytesBeforeAndAfter": [3539896, 3539896], "gitBlobBeforeAndAfter": ["e2ebf99daaec0897f791a81181607c9c57cbf986", "b8de1b3f95d5de4ba7b3567688b892013957f8fc"], "sha256After": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"}}
+exit 0
+== blobs: made after | placed
+film 3c899a785ea6a6de0f948844622ebd1828b257e5 | 4bcaaff2541e780a61e9c549424e8c0e0a355568 | bytes that differ 3
+rough b8de1b3f95d5de4ba7b3567688b892013957f8fc | b8de1b3f95d5de4ba7b3567688b892013957f8fc | bytes that differ 0
+  the 3 bytes that differ on film (cmp -l, 1-based place, octal: made | placed): 1008985 15 235; 1008986 4 64; 1008987 4 54
+  = one point's colour, (13,4,4) made against (157,52,44) placed: the tool as it stands shades one point more (423) than the
+  placed film holds shaded (422). The same count and kind as the list has for the film before (one point, film's 5830; which
+  point it is today is not read here). NOT MET on film by name on 85a2bb58; rough equal.
+  The bar's own words name the blobs "at b79ccfcb"; read against 85a2bb58's own blobs here, said so, the bar not reworded.
+
+LINES 11 AND 12 on film 4bcaaff2: UNKNOWN. upper_lip_red_row.py and lips_line_rest.py read the page's lit still at rest from
+  seat1 by proofb29.mjs (preset hand.before-draw); I hold no such still of 4bcaaff2 (my stills of the placed film are the page's
+  cells of another recipe). ONE draw of the film would read them; not made without the lead's word. Rough: its file is unchanged.
+LINE 14 on film 4bcaaff2: UNKNOWN. It was read by a copy of the head's test with every shape at 0 (REST0); that form of the copy
+  is in none of my folders and on none of my branches (the pushed zz_stick_sum.diff.txt is an earlier form without it). It would
+  have to be written again before it could read. Rough: its file is unchanged.
+LINE 17: the light's builder's by the file's own words; not read by me.
