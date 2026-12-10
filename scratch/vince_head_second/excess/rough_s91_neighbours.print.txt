@@ -1,0 +1,283 @@
+rough_s91_neighbours.print.txt: the print of rough_s91_neighbours.py, the neighbours of S92 with 1777 out (one out, one back, one lighter; 224 sets) by pictures I and A on line_set_search2.py's model, rough; no make, no draw, nothing placed, named or laid; it rules nothing and has no bar. No line of the tool's output is cut.
+run: started 4:04:30 PM MT, done-file reads: exit 0 4:04:52 PM MT, Dec 10; under ulimit -v 3000000; stderr 0 B; lines of output 279
+IN SHORT: the tool's own closing lines stand whole at the end of its output below (from '===== IN SHORT'); nothing is picked or cut here.
+===== THE TOOL'S OUTPUT, WHOLE
+rough_s91_neighbours.py: line_set_search2.py's model run as it stands (44 lines of its print held back); the placed rough file public/assets/men/vince-head.rough.glb, blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B
+the poses in order: C P20 P10 P00 B25 B00 bare | 224 sets beside S91 itself | each line: the set | by I: spare; U4's greatest; green gone red | by A: the same | least spare and top at P10 and P00
+   S91 itself | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 0 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 154 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 732 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 837 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 838 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 839 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 840 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 841 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 845 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 846 (UPPER) | by I: spare 0 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 850 (UPPER) | by I: spare -1 1 1 3 2 3 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 1, top 9
+   OUT 981 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1459 (UPPER) | by I: spare 0 1 2 4 2 3 7; greatest 10 10 9 9 10 9 9; none | by A: spare 1 2 3 4 3 4 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1686 (LOWER, the line's own) | by I: spare -1 2 2 3 4 4 6; greatest 10 10 9 9 9 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1691 (UPPER) | by I: spare 8 7 4 5 7 6 8; greatest 5 5 2 3 6 6 3; none | by A: spare 1 1 2 3 1 2 8; greatest 10 10 9 9 9 9 10; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare R2; bare U4 | least spare 2, top 9
+   OUT 1692 (UPPER) | by I: spare -1 2 2 4 3 4 6; greatest 10 10 9 9 10 9 9; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare R2 | by A: spare 0 1 2 4 2 3 9; greatest 10 10 9 9 10 9 9; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare R2 | least spare 2, top 9
+   OUT 1694 (UPPER, the line's own) | by I: spare 0 3 3 4 4 3 8; greatest 10 10 9 9 10 10 3; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; B00 U4 | by A: spare 1 2 3 4 3 3 10; greatest 10 10 9 9 10 10 3; P10 R2; P00 R2; B00 R2; B00 U4; bare R2 | least spare 3, top 9
+   OUT 1720 (LOWER, the line's own) | by I: spare -1 2 0 0 2 3 0; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 0 1 2 3 6; greatest 10 10 9 9 10 9 9; none | least spare 0, top 9
+   OUT 1727 (UPPER) | by I: spare -6 -1 -1 0 -1 1 4; greatest 10 10 9 9 10 9 9; P10 U4 | by A: spare -3 -2 -1 0 -1 1 7; greatest 10 10 9 9 10 9 9; P10 U4 | least spare -1, top 9
+   OUT 1736 (UPPER) | by I: spare -2 1 1 2 2 2 5; greatest 11 10 9 9 10 9 9; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2 | by A: spare -1 0 2 2 2 2 9; greatest 10 10 9 9 10 9 9; B00 R2 | least spare 1, top 9
+   OUT 1740 (UPPER, the line's own) | by I: spare 4 10 6 4 8 8 6; greatest 8 8 3 4 6 6 3; none | by A: spare 0 1 2 2 2 4 8; greatest 10 11 9 9 10 9 4; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare R2 | least spare 2, top 9
+   OUT 1741 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 4; greatest 11 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 7; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1742 (UPPER) | by I: spare 4 6 6 4 5 7 6; greatest 8 8 7 8 6 6 9; P10 R2; P00 R2; B00 R2; bare R2 | by A: spare 0 1 2 2 2 3 9; greatest 9 9 9 9 10 9 9; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare R2 | least spare 2, top 9
+   OUT 1743 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1753 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1756 (UPPER) | by I: spare 0 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 1 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1760 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1764 (UPPER, the line's own) | by I: spare 0 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1770 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 5; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1779 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1780 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 5; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1796 (LOWER, the line's own) | by I: spare -1 0 -2 -2 2 1 0; greatest 11 10 9 9 10 9 9; P10 U4; P00 U4; bare R2 | by A: spare 0 -1 -1 -1 1 0 4; greatest 10 10 9 9 10 9 9; P10 U4; P00 U4 | least spare -2, top 9
+   OUT 1804 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1806 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1807 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1808 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1810 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1811 (LOWER, the line's own) | by I: spare -1 1 1 2 3 3 4; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 8; greatest 10 10 9 9 10 9 9; none | least spare 1, top 9
+   OUT 1812 (UPPER) | by I: spare -1 2 2 3 3 3 5; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1814 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1818 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1821 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1825 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1826 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1827 (UPPER) | by I: spare -2 -1 0 0 0 1 3; greatest 10 10 9 9 10 9 9; none | by A: spare -1 -1 0 1 1 1 6; greatest 10 10 9 9 10 9 9; none | least spare 0, top 9
+   OUT 1830 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 8; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1833 (UPPER) | by I: spare 0 2 3 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1837 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1838 (UPPER) | by I: spare 5 4 1 2 6 4 6; greatest 4 8 7 8 6 6 3; none | by A: spare -2 1 0 2 1 2 5; greatest 10 8 8 9 8 8 4; C R2; B00 R2 | least spare 0, top 9
+   OUT 1841 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1842 (UPPER) | by I: spare 0 3 3 5 4 4 9; greatest 10 10 9 9 10 9 9; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2 | by A: spare 0 1 3 4 3 3 10; greatest 10 10 9 9 10 9 9; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2 | least spare 3, top 9
+   OUT 1845 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1852 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1860 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1866 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 8; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1867 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1874 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 8; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1886 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 1888 (LOWER, the line's own) | by I: spare -2 -1 -1 -1 0 1 3; greatest 10 10 9 9 10 9 9; P10 U4; P00 U4 | by A: spare -1 -1 0 1 2 1 3; greatest 10 10 9 9 10 9 9; none | least spare -1, top 9
+   OUT 1889 (UPPER) | by I: spare -4 -3 -1 1 2 2 8; greatest 10 10 7 8 6 6 9; C R2; P20 R2; P10 U4; bare R2 | by A: spare -4 -3 -2 0 -2 0 9; greatest 10 10 9 9 10 9 9; C R2; P20 R2; P10 R2; P10 U4; P00 R2; B25 R2; B00 R2; bare R2 | least spare -2, top 9
+   OUT 6864 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 6865 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 6866 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 6867 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 6868 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 6869 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 6872 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7331 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7332 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7333 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7334 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7338 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7343 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 5; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7344 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 5; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7345 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7346 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7347 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7348 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7349 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7350 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7351 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7353 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7356 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7357 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7358 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 7; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 10; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7359 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7360 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7361 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7362 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7363 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   OUT 7364 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1688 (LOWER) | by I: spare 1 3 5 4 5 6 8; greatest 10 8 9 9 9 9 2; none | by A: spare 1 1 2 3 2 3 10; greatest 10 10 9 9 9 9 9; none | least spare 2, top 9
+   back DARK 1689 (LOWER) | by I: spare -1 2 2 2 3 3 6; greatest 10 10 9 9 9 9 9; none | by A: spare 0 1 2 2 2 3 8; greatest 10 10 9 9 9 9 9; none | least spare 2, top 9
+   back DARK 1698 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 10 10 9 9; P00 U4 | least spare 2, top 10
+   back DARK 1703 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1748 (LOWER) | by I: spare -6 0 -1 1 0 1 5; greatest 10 10 9 9 10 9 9; P10 U4 | by A: spare -2 1 2 3 0 2 9; greatest 10 10 9 9 10 9 9; none | least spare -1, top 9
+   back DARK 1749 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 2 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1750 (LOWER) | by I: spare 0 2 2 3 3 4 7; greatest 10 10 9 9 10 9 9; none | by A: spare 1 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1755 (LOWER) | by I: spare 0 3 2 3 4 5 6; greatest 10 10 9 9 10 9 9; none | by A: spare 1 2 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1757 (LOWER) | by I: spare 0 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 1 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1761 (LOWER) | by I: spare -2 -1 -1 3 1 2 5; greatest 10 10 9 9 10 9 9; P10 U4 | by A: spare 0 0 -1 3 1 3 9; greatest 10 10 9 9 10 9 9; P10 U4 | least spare -1, top 9
+   back DARK 1766 (LOWER) | by I: spare 2 3 2 4 4 5 7; greatest 10 10 9 9 10 9 9; none | by A: spare 1 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1767 (LOWER) | by I: spare -1 1 2 2 2 4 4; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 2 2 3 8; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1771 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1776 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1777 (LOWER, the line's own) | by I: spare -1 2 2 2 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 10 10 9 9; P00 U4 | least spare 2, top 10
+   back DARK 1781 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1782 (LOWER) | by I: spare 0 1 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 1 0 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1783 (LOWER) | by I: spare -3 0 -1 3 2 4 6; greatest 10 10 9 9 10 9 9; P10 U4 | by A: spare -1 -2 0 3 1 3 9; greatest 10 10 9 9 10 9 9; none | least spare -1, top 9
+   back DARK 1784 (LOWER) | by I: spare -1 1 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 0 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1788 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1793 (LOWER) | by I: spare 0 2 2 3 4 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 3 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1805 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1835 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1840 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1846 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1847 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1848 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1853 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1856 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1857 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1862 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 10; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1863 (LOWER) | by I: spare -1 1 1 1 1 3 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 1 2 0 2 9; greatest 10 10 9 9 10 9 9; none | least spare 1, top 9
+   back DARK 1868 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1870 (LOWER) | by I: spare -1 2 2 2 3 4 7; greatest 10 10 9 9 10 9 9; none | by A: spare 0 2 2 2 2 3 10; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1871 (LOWER) | by I: spare -1 2 2 3 3 3 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 2 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1875 (LOWER) | by I: spare -1 2 2 3 2 4 7; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1876 (LOWER) | by I: spare -1 2 2 2 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1877 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1885 (LOWER) | by I: spare -2 2 1 0 1 3 6; greatest 10 10 9 9 10 9 9; none | by A: spare -1 1 2 1 1 3 9; greatest 10 10 9 9 10 9 9; none | least spare 0, top 9
+   back DARK 1887 (LOWER) | by I: spare -1 2 2 2 2 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 2 1 3 8; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 1924 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   back DARK 6876 (LOWER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 0 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 154 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 732 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 837 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 838 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 839 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 840 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 841 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 845 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 846 (UPPER) | by I: spare 0 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 850 (UPPER) | by I: spare -1 1 1 3 2 3 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 1, top 9
+   LIGHT 0.5 981 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1459 (UPPER) | by I: spare 0 1 2 3 2 3 7; greatest 10 10 9 9 10 9 9; none | by A: spare 1 2 3 4 3 4 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1686 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1691 (UPPER) | by I: spare 0 2 2 3 2 3 5; greatest 10 10 9 9 9 9 10; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare R2; bare U4 | by A: spare 1 2 2 3 3 3 9; greatest 10 10 9 9 9 9 10; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare U4 | least spare 2, top 9
+   LIGHT 0.5 1692 (UPPER) | by I: spare -1 2 2 4 3 4 6; greatest 10 10 9 9 10 9 9; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2 | by A: spare 0 1 2 4 2 3 9; greatest 10 10 9 9 10 9 9; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2 | least spare 2, top 9
+   LIGHT 0.5 1694 (UPPER, the line's own) | by I: spare 0 3 3 4 4 3 6; greatest 10 10 9 9 10 10 10; P00 R2; B00 U4; bare R2; bare U4 | by A: spare 0 1 2 4 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1720 (LOWER, the line's own) | by I: spare -1 2 0 1 2 3 2; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 1 1 2 3 8; greatest 10 10 9 9 10 9 9; none | least spare 0, top 9
+   LIGHT 0.5 1727 (UPPER) | by I: spare -5 -1 -1 0 0 1 4; greatest 10 10 9 9 10 9 9; P10 U4 | by A: spare -1 -1 0 1 0 1 7; greatest 10 10 9 9 10 9 9; none | least spare -1, top 9
+   LIGHT 0.5 1736 (UPPER) | by I: spare -2 1 1 2 2 2 5; greatest 11 10 9 9 10 9 9; none | by A: spare 0 1 2 2 2 2 9; greatest 10 10 9 9 10 9 9; none | least spare 1, top 9
+   LIGHT 0.5 1740 (UPPER, the line's own) | by I: spare -1 2 2 4 3 5 6; greatest 11 11 9 3 9 9 3; C R2; P20 R2; P10 R2; B25 R2; B00 R2 | by A: spare 0 1 2 2 1 4 7; greatest 10 11 9 9 10 9 10; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare R2; bare U4 | least spare 2, top 9
+   LIGHT 0.5 1741 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 4; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 8; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1742 (UPPER) | by I: spare 4 6 2 2 6 7 6; greatest 8 8 9 9 6 6 9; P10 R2; P00 R2; bare R2 | by A: spare 0 1 2 3 2 3 9; greatest 9 9 9 9 10 9 9; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare R2 | least spare 2, top 9
+   LIGHT 0.5 1743 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1753 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1756 (UPPER) | by I: spare 0 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 1 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1760 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1764 (UPPER, the line's own) | by I: spare 0 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1770 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 5; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1779 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1780 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1796 (LOWER, the line's own) | by I: spare -1 0 -2 -2 2 1 0; greatest 11 10 9 9 10 9 9; P10 U4; P00 U4 | by A: spare 0 -1 -1 -1 1 0 5; greatest 10 10 9 9 10 9 9; P10 U4; P00 U4 | least spare -2, top 9
+   LIGHT 0.5 1804 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1806 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1807 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1808 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1810 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1811 (LOWER, the line's own) | by I: spare -1 1 2 3 3 3 4; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 8; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1812 (UPPER) | by I: spare -1 2 2 3 3 4 5; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1814 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1818 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1821 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1825 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1826 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1827 (UPPER) | by I: spare -2 -1 0 0 1 1 3; greatest 10 10 9 9 10 9 9; none | by A: spare -1 -1 0 2 2 2 6; greatest 10 10 9 9 10 9 9; none | least spare 0, top 9
+   LIGHT 0.5 1830 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 8; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1833 (UPPER) | by I: spare 0 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1837 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 5; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1838 (UPPER) | by I: spare -2 1 2 2 6 5 7; greatest 10 10 7 8 6 6 3; P20 R2 | by A: spare -2 -1 0 1 0 0 5; greatest 10 10 9 9 10 9 9; bare R2 | least spare 0, top 9
+   LIGHT 0.5 1841 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1842 (UPPER) | by I: spare 0 2 2 3 3 4 9; greatest 10 10 9 9 10 9 9; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2 | by A: spare 0 1 2 3 2 3 10; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1845 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1852 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1860 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1866 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1867 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 10; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1874 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1886 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 1888 (LOWER, the line's own) | by I: spare -2 0 1 0 1 1 3; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 1 1 2 1 4; greatest 10 10 9 9 10 9 9; none | least spare 0, top 9
+   LIGHT 0.5 1889 (UPPER) | by I: spare -4 -3 -2 0 -2 -1 8; greatest 10 10 9 9 10 9 9; C R2; P20 R2; P10 R2; P10 U4; P00 R2; B25 R2; B00 R2; B00 U4; bare R2 | by A: spare -4 -2 0 1 0 1 9; greatest 10 10 9 9 10 9 9; none | least spare -2, top 9
+   LIGHT 0.5 6864 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 6865 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 6866 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 6867 (UPPER) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 6868 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 6869 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 6872 (neither) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7331 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7332 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7333 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7334 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7338 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7343 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 5; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7344 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 5; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7345 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7346 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7347 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7348 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7349 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7350 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7351 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7353 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7356 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7357 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7358 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7359 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7360 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7361 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7362 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7363 (UPPER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+   LIGHT 0.5 7364 (LOWER, the line's own) | by I: spare -1 2 2 3 3 4 6; greatest 10 10 9 9 10 9 9; none | by A: spare 0 1 2 3 2 3 9; greatest 10 10 9 9 10 9 9; none | least spare 2, top 9
+===== IN SHORT
+   S91 itself: green gone red by I: none; by A: none; least spare 2, top 9
+   OUT       : 91 sets; keep every green row by I: 82; by I and A both: 79; of those least spare by count: 0: 2, 1: 2, 2: 75; top by count: 9: 79
+      green gone red, A B00 R2: 9: 1691 1692 1694 1736 1740 1742 1838 1842 1889
+      green gone red, A B00 U4: 1: 1694
+      green gone red, A B25 R2: 6: 1691 1692 1740 1742 1842 1889
+      green gone red, A C R2: 7: 1691 1692 1740 1742 1838 1842 1889
+      green gone red, A P00 R2: 7: 1691 1692 1694 1740 1742 1842 1889
+      green gone red, A P00 U4: 1: 1796
+      green gone red, A P10 R2: 7: 1691 1692 1694 1740 1742 1842 1889
+      green gone red, A P10 U4: 3: 1727 1796 1889
+      green gone red, A P20 R2: 6: 1691 1692 1740 1742 1842 1889
+      green gone red, A bare R2: 6: 1691 1692 1694 1740 1742 1889
+      green gone red, A bare U4: 1: 1691
+      green gone red, I B00 R2: 5: 1692 1694 1736 1742 1842
+      green gone red, I B00 U4: 1: 1694
+      green gone red, I B25 R2: 4: 1692 1694 1736 1842
+      green gone red, I C R2: 5: 1692 1694 1736 1842 1889
+      green gone red, I P00 R2: 5: 1692 1694 1736 1742 1842
+      green gone red, I P00 U4: 2: 1796 1888
+      green gone red, I P10 R2: 5: 1692 1694 1736 1742 1842
+      green gone red, I P10 U4: 4: 1727 1796 1888 1889
+      green gone red, I P20 R2: 5: 1692 1694 1736 1842 1889
+      green gone red, I bare R2: 4: 1692 1742 1796 1889
+   back DARK : 42 sets; keep every green row by I: 39; by I and A both: 37; of those least spare by count: 0: 1, 1: 1, 2: 35; top by count: 9: 37
+      green gone red, A P00 U4: 2: 1698 1777
+      green gone red, A P10 U4: 1: 1761
+      green gone red, I P10 U4: 3: 1748 1761 1783
+   LIGHT 0.5 : 91 sets; keep every green row by I: 81; by I and A both: 81; of those least spare by count: 0: 3, 1: 2, 2: 76; top by count: 9: 81
+      green gone red, A B00 R2: 4: 1691 1692 1740 1742
+      green gone red, A B25 R2: 4: 1691 1692 1740 1742
+      green gone red, A C R2: 4: 1691 1692 1740 1742
+      green gone red, A P00 R2: 4: 1691 1692 1740 1742
+      green gone red, A P00 U4: 1: 1796
+      green gone red, A P10 R2: 4: 1691 1692 1740 1742
+      green gone red, A P10 U4: 1: 1796
+      green gone red, A P20 R2: 4: 1691 1692 1740 1742
+      green gone red, A bare R2: 3: 1740 1742 1838
+      green gone red, A bare U4: 2: 1691 1740
+      green gone red, I B00 R2: 5: 1691 1692 1740 1842 1889
+      green gone red, I B00 U4: 2: 1694 1889
+      green gone red, I B25 R2: 5: 1691 1692 1740 1842 1889
+      green gone red, I C R2: 5: 1691 1692 1740 1842 1889
+      green gone red, I P00 R2: 6: 1691 1692 1694 1742 1842 1889
+      green gone red, I P00 U4: 1: 1796
+      green gone red, I P10 R2: 6: 1691 1692 1740 1742 1842 1889
+      green gone red, I P10 U4: 3: 1727 1796 1889
+      green gone red, I P20 R2: 6: 1691 1692 1740 1838 1842 1889
+      green gone red, I bare R2: 4: 1691 1694 1742 1889
+      green gone red, I bare U4: 2: 1691 1694
+   LISTED: sets that keep every green row by both I and A and have a least spare over 2 or a top under 9: 0
+ended after 21 s; peak memory 505 MB
