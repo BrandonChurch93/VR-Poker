@@ -71,3 +71,19 @@ the other faces.
 One job at a time; before each the clock and the four numbers of (r). fit97.sh ((c0), the ONE fit, the carry); then run97.sh: the read by
 files, bar4s.py twice, then on each tree in the scratch clone /dev/shm/c79 the 47 rows and the lit film draws (close: the widest speech, the
 laugh's peak; from the seat: the widest speech, the laugh's peak), then the read on both trees. If the browser is lost I stop and mail.
+
+## Added 8:42 PM MT, after the fit and BEFORE any read of a bar: the carry stopped; my slip; one control added, no bar moved
+
+MEASURED: fit97.sh's (c0) MET; the ONE fit ran (205 s; the fit's own file sha256 2f4eb2cc..., 8,458,108 B). Then `carry_piece.py` STOPPED, nothing
+written: "COLOR_0 differs on 61 rows of the piece". That tool carries places alone and stops on any colour change by its own words; I named it
+for this trial without reading its stops. The slip is mine. No made file exists yet; no still is drawn; no bar is read.
+MEASURED by files, the fit VT97f against the fit VT96f (195951c9): POSITION, NORMAL, uv, _PART differ on 0 rows; COLOR_0 on 61 rows, all of the
+tongue (part 3), green alone. The film tongue has 122 rows and its colours are stored in 8 bits: its green stands at 1 to 43 of 255, so x 0.96
+arrives as ONE STEP of 255 down on the 61 rows whose green is 13 of 255 or more (ratios 0.9375 to 0.977 a row) and as nothing on the other 61.
+The sums took x 0.96 on every px; they did not know the 8 bits. The forecast of (T1) stands as it was written; it is not rewritten.
+What is done, the cheapest to undo (everything stays in /dev/shm; no second fit; carry_piece.py is not changed):
+- A trial's tool `carry_colour.py` (this folder): the out file is the first file with COLOR_0 on the piece's rows taken from the second; it STOPS
+  unless the second file's piece is the first's but for colour. The made file = VT96f fa3640d3 with the piece's colours of the fit VT97f.
+- (c1) ADDED, written before the tool is run: the colours of the fit VT96f 195951c9 carried into fa3640d3 give fa3640d3 byte for byte. If not,
+  no made file and no read.
+- Every bar above stands as written. (g1) reads the made file against fa3640d3 as written.

@@ -1,0 +1,8 @@
+tool blob 0ed946dbd1f8321f93657c066aa29e439105365f
+(c0) MET: the base's piece carried into the base gives 30fd4eebb1491fc18bc04990ed8f9e101d3b8a6027cc5cdbdea63fc09ca3d75e, the base byte for byte
+8:37:10 PM before VT97f (the ONE film fit): root 828 MB, /dev/shm 2837 MB, load 0.12, memory 5638 MB
+film sha256 2f4eb2cc075274b4d3c53deababca72d996ac4680c24194aa45c8d23a9fd4711 blob 72f75237 8458108 B
+the fit: 205 s
+STOPPED, nothing written: COLOR_0 differs on 61 rows of the piece
+NO MADE FILE: the carry stopped
+8:40:35 PM after: root 828 MB, /dev/shm 2828 MB
