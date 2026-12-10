@@ -5647,3 +5647,11 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - PR91 placed (copy in whole_game_join_tools/n27_prio.keep91): on 5cbfe834, tsc, the three, `--project unit tests/men.sipaim.test.ts tests/scene.men.holds.test.ts` (the two files that name the moved made files, by `git grep -l` over tests, src, tools: 5 files hit, 2 of them tests).
 - Mails: (1725) to the lead; low to the faces' owner and the holds' builder.
 - Nothing pushed to the unread line. Tip 8fe04290, unread top Z114 1713e7ab.
+
+### 10:13 PM MT, Dec 9 — back reader's PART 2 of Z114; third reader's line; a count said plainly
+
+- Back reader, 10:08 PM (STATED by him as MEASURED): on Z114 1713e7ab, tests/men. tests/scene.vince. tests/scene.donnie. tests/scene.men. (unit and nights, one command), 94 files (90 unit, 4 nights), 718 rows, 679 passed, 3 failed (pacestep Vince sip.1, sip.2; scene.donnie.mouth-inside film 0.58), 31 expected, 5 skipped, 2,961.87 s. Nothing red off the list. tests/table. began 10:07 PM.
+- His point (b), answered at 10:09 PM. MEASURED from /tmp/n20_B_l_t68_men_u.json (my run on 1713e7ab, `npx vitest run --project unit tests/men. tests/scene.vince. tests/scene.donnie. tests/scene.men.`, 94 files): the four nights files men.headturn (2), men.cuts (5), men.rowswhole (3), men.lookstand (3) are inside the 94, read under the project named unit. vite.config.ts lines 283 to 291 and 328: a file argument that names a night file, without `--project nights`, leaves the night files in the unit project. So every "men's unit set, 94 files" line of mine is 90 unit files and those 4. Said plainly: my lines did not say so.
+- My 1 skipped row there: tests/scene.vince.loading.test.ts "when BUILT_FILES_ON_MAIN is false…". His 5 skipped: his to read.
+- Third reader, 10:00 PM (STATED): browser whole on b581e6db, 27 of 83 files ended, 137 rows, 9 failed, all on the list; end about 11:08 PM.
+- Chain at 10:12 PM: men's unit set on fd65c337 running (began about 9:57 PM). Disk free 1,520 MB.
