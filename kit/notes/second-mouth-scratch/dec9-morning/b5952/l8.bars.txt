@@ -1,0 +1,24 @@
+l8.bars.txt, the second mouth's builder, written 12:13 PM MT, Dec 10, before the first draw of B5952 (3). Disk 3323 MB, memory 7131 MB free.
+
+THE TRIAL (B5952 (3)): two draws of Donnie's film head in scratch over the joined tip 3d532969e4cbbdee711ac2e2ff9962a75e84be64.
+  Draw 1: my two film knobs alone (lowerRowUpAtJawOpenMmByTier film 11.0; upperShiftMmByTier film [0, -2.25, 0]) laid into the tip's own fit, over the tip's head 657a61c8.
+  Draw 2: the same fit over the head's file ecafd11e.
+  ONE thing changes between the tip and draw 1: the two knobs. ONE thing changes between draw 1 and draw 2: the head's file under the fit.
+  Rough is not drawn again: the knobs name film alone.
+
+THE TOOL: the tip's fit_mouth.py does not know these two knobs (MEASURED: rg on the tip's file finds neither name). I lay into a copy of the tip's tool the knobs' own lines from bcbbbe7c's tool and nothing else of that tool.
+  Row for the tool, before any draw with a knob: the copy with the tip's own fit writes the tip's film file byte for byte (sha256 db9ba1f1) and the tip's rough file (6d6ee6fb). If it does not, I stop and mail.
+
+BARS, as the lead gave them (B5952 (3)), written before the first draw, none moved after:
+  (a) tests/scene.donnie.mouth-inside, film: the lower row at or under 0.58 of the upper (the file's own bar).
+  (b) tests/scene.donnie.mouth-inside: no row red but the old rough row.
+  (c) no other mouth row turned red against the tip as it lies.
+
+THE FILES READ for (c), unit project, each alone, first on the tip as it lies, then on each draw:
+  scene.donnie.mouth-inside, scene.donnie.mouth-reach, scene.donnie.mouth-rim, scene.donnie.mouth-rows, scene.donnie.mouth-tongue-width, scene.donnie.mouth-neck, scene.donnie.mouth-tone, mouth.bake,
+  faces.donnie-laugh-mouth, faces.donnie-chin (the faces' owner's, read alone, not changed).
+  Records of bytes, named now so that none is found after: scene.men.holds (lips.measured.json, the men's builder's), ui.portraits and join.portraits (portraits.json). A made-again head file may turn their rows red whatever it holds; I read them and report them apart, red as red.
+  Not read in this trial and said so: pipeline.mouth.bytes (its Donnie rows compare a build to a record I do not write here; 174 s a run), men.headdrawn (long), every browser file. My page and far-dots files are not on the tip.
+
+WHAT IS LAID for a reading, in my run tree alone, never committed: the made-again film file, its two reports, the fit and the tool's copy. The run tree goes back to rest after each reading.
+No bar, pin or limit moves. No test is changed. The made-again files are committed nowhere (B5485). Named to no one, placed nowhere.
