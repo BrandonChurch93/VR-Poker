@@ -2300,3 +2300,31 @@ STATED: from the front the same file reads 0 cells of ours before his over 3 mm;
 rule's hold from the front does not hold these px. b4's place under his right brow is where b3 turned triangle 700 (points
 7746, 7747, 7748 at -42.7, 25.8, 21.4). A third brow trial would need the rule's hold read along the seat's axis as well; it
 is not worded further and not built without the lead's word. b4 is not mended.
+
+## 3:36 AM MT, Dec 10: arithmetic from the seat for a brow move (B5770 (3)); NO build
+
+Tool `brow_move_arithmetic_from_the_seat.py` (committed 2b0939bdd before its proof), job 1038, proof
+`brow_move_arithmetic_from_the_seat_standing_film.json` (from 2b0939bdd, 0 files differing). In memory alone; no head file
+written. Standing raw film ecafd11e; the two seats are the records of the seat reader (26.3 and 13.3).
+
+MEASURED (the tool's print; left, right = his left, his right):
+- The tool's standing and H lines give again the numbers of the seat reader on the standing film and on b4's file (seat 26.3,
+  his nearer over 1 (over 3): standing 1,031 (322), 672 (187); H 726 (251), 546 (110); ours nearer over 3 mm, H: 0, 1 at 26.3
+  and 5, 3 at 13.3).
+- Rule K (H, then the moved triangles that make our front in a px where ours stands nearer by over 3 mm have their corners'
+  moves multiplied by three quarters, round by round): 2 rounds; 17 points' moves made smaller than H's; 152 points moved,
+  0 outside the boxes, greatest 3.241 mm; turned over 0 in all seven states.
+  - seat, ours nearer over 3 mm: 26.3: 0, 0; 13.3: 0, 0. Ours nearer over 1 mm: 26.3: 109, 33; 13.3: 457, 152 (standing
+    35, 19 and 144, 95).
+  - seat, his nearer over 1 (over 3): 26.3: 749 (251), 549 (111); 13.3: 2,951 (978), 2,130 (418).
+  - front cells: his before ours over 1 mm 943, 776; over 3 mm 359, 70 (H 357, 70; standing 533, 190); ours before his over
+    3 mm 0, 0.
+
+STATED:
+- This is a count, not a build: the moves are in float64 and a file written in float32 can differ by a px; rule K is led by
+  the same two seats it is read at, so its 0 is a forecast for those two seats and no other. Another seat: UNKNOWN.
+- Not counted here: px over 8 of a lit still; the cast shadow on the collar; the by-part reads of the other parts.
+
+A third brow trial in words (b6 = rule K), NOT built: the lead's word for ONE build was spent on b4 (B5770 (3)). Its bars would
+be b4's seven as written at 3:05 AM, unchanged, bar 6's seat line among them (ours nearer over 3 mm not more than standing:
+0, 0 at 26.3 and at 13.3). No bar is moved. No build before the lead's word.

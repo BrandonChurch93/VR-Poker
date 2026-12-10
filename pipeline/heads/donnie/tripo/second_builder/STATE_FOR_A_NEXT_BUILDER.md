@@ -830,3 +830,6 @@ State at 12:29 PM MT, Dec 9:
     in another draw. UNKNOWN what they are for and who laid them.
   - Next queue number 1037. Scratch of this stretch: /dev/shm/g/b4, /dev/shm/rr3/b4; the standing stills of /dev/shm/rr3/b3
     and /dev/shm/rr3/b3t are b4's "before" (keep while b4's px proof is spoken of).
+- 3:36 AM MT, Dec 10: job 1038, `brow_move_arithmetic_from_the_seat.py`: rule K (H with 17 points' moves made smaller) counts 0 px
+  where ours stands nearer than his by over 3 mm at both seats, 0 turned. A count in memory; b6 (rule K) in words, NOT built;
+  it waits on the lead's word, as b5 does. Next queue number 1039.
