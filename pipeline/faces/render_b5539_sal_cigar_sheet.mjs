@@ -68,9 +68,10 @@ async function renderOne(label, distDir, tier) {
           return { mount, mid, cigar };
         };
 
-        const captureAndMeasure = async (eye, tgt, fov, measureGap) => {
+        const captureAndMeasure = async (frameIdx, eye, tgt, fov, measureGap) => {
           v.setCamera(eye, tgt, fov);
-          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          await v.frame(frameIdx);
+          root.updateMatrixWorld(true);
           const raw = await v.png();
           const dataUrl = typeof raw === "string" ? raw : raw.dataUrl;
 
@@ -151,65 +152,42 @@ async function renderOne(label, distDir, tier) {
           const { mid } = getHeadRig();
           const closeTgt = [mid[0] + 0.015, mid[1] - 0.035, mid[2]];
           const seatTgt = [mid[0] + 0.01, mid[1] - 0.025, mid[2]];
-          results.rest_close = await captureAndMeasure(seatEye, closeTgt, 13.3, false);
-          results.rest_seat = await captureAndMeasure(seatEye, seatTgt, 24.0, false);
+          results.rest_close = await captureAndMeasure(0, seatEye, closeTgt, 13.3, false);
+          results.rest_seat = await captureAndMeasure(0, seatEye, seatTgt, 24.0, false);
         }
 
-        // 2. SMILE (frame 0 with Sal smile shapes applied on head skin, laughWeight=0)
-        await v.frame(0);
-        {
-          const { mount, mid } = getHeadRig();
-          mount.traverse((o) => {
-            if (o.isMesh && o.morphTargetDictionary && o.morphTargetInfluences) {
-              const d = o.morphTargetDictionary;
-              const inf = o.morphTargetInfluences;
-              if (d.mouthSmileLeft !== undefined) inf[d.mouthSmileLeft] = 0.7;
-              if (d.mouthSmileRight !== undefined) inf[d.mouthSmileRight] = 0.7;
-              if (d.cheekSquintLeft !== undefined) inf[d.cheekSquintLeft] = 0.45;
-              if (d.cheekSquintRight !== undefined) inf[d.cheekSquintRight] = 0.45;
-            }
-          });
-          const closeTgt = [mid[0] + 0.015, mid[1] - 0.035, mid[2]];
-          const seatTgt = [mid[0] + 0.01, mid[1] - 0.025, mid[2]];
-          results.smile_close = await captureAndMeasure(seatEye, closeTgt, 13.3, true);
-          results.smile_seat = await captureAndMeasure(seatEye, seatTgt, 24.0, false);
-        }
-
-        // 3. LAUGH PEAK (F1.03 frame 124)
+        // 2. LAUGH PEAK (F1.03 frame 124)
         await v.frame(124);
         {
           const { mid } = getHeadRig();
           const closeTgt = [mid[0], mid[1] - 0.04, mid[2]];
           const seatTgt = [mid[0] + 0.01, mid[1] - 0.025, mid[2]];
-          results.laugh_close = await captureAndMeasure(seatEye, closeTgt, 13.3, true);
-          results.laugh_seat = await captureAndMeasure(seatEye, seatTgt, 24.0, false);
+          results.laugh_close = await captureAndMeasure(124, seatEye, closeTgt, 13.3, true);
+          results.laugh_seat = await captureAndMeasure(124, seatEye, seatTgt, 24.0, false);
         }
 
-        // 4. SPOKEN FRAME (F1.01 widest jawOpen frame)
+        // 3. SMILE (F1.03 post-laugh closed-lip smile tail at frame 180)
+        await v.frame(180);
+        {
+          const { mid } = getHeadRig();
+          const closeTgt = [mid[0] + 0.015, mid[1] - 0.035, mid[2]];
+          const seatTgt = [mid[0] + 0.01, mid[1] - 0.025, mid[2]];
+          results.smile_close = await captureAndMeasure(180, seatEye, closeTgt, 13.3, true);
+          results.smile_seat = await captureAndMeasure(180, seatEye, seatTgt, 24.0, false);
+        }
+
+        // 4. SPOKEN FRAME (F1.01 widest jawOpen at frame 67)
         const takeSpoken = await v.makeTake({ preset: "night.first", seed: 1988, captions: false, line: "F1.01" });
         await v.loadTake(takeSpoken.text);
-        let bestFrame = 40;
-        let bestJaw = -1;
-        for (let f = 10; f <= 160; f += 4) {
-          await v.frame(f);
-          const { mount } = getHeadRig();
-          let jaw = 0;
-          mount.traverse((o) => {
-            if (o.isMesh && o.morphTargetDictionary && o.morphTargetInfluences) {
-              const idx = o.morphTargetDictionary.jawOpen;
-              if (idx !== undefined) jaw = Math.max(jaw, o.morphTargetInfluences[idx] ?? 0);
-            }
-          });
-          if (jaw > bestJaw) { bestJaw = jaw; bestFrame = f; }
-        }
+        const bestFrame = 67;
         await v.frame(bestFrame);
         {
           const { mid } = getHeadRig();
           const closeTgt = [mid[0] + 0.015, mid[1] - 0.035, mid[2]];
           const seatTgt = [mid[0] + 0.01, mid[1] - 0.025, mid[2]];
-          results.spoken_close = await captureAndMeasure(seatEye, closeTgt, 13.3, true);
-          results.spoken_seat = await captureAndMeasure(seatEye, seatTgt, 24.0, false);
-          results.spoken_meta = { frame: bestFrame, jawOpen: Number(bestJaw.toFixed(3)) };
+          results.spoken_close = await captureAndMeasure(bestFrame, seatEye, closeTgt, 13.3, true);
+          results.spoken_seat = await captureAndMeasure(bestFrame, seatEye, seatTgt, 24.0, false);
+          results.spoken_meta = { frame: bestFrame };
         }
 
         return results;
