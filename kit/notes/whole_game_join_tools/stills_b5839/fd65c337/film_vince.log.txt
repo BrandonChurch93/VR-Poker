@@ -1,0 +1,6 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+/tmp/stills_b5839/fd65c337/vince_3x_rest_film.png  139.6 s
+mount used [-0.8515373853513941,1.3313984631002245,-0.000549306198167236]; mount read after the still [-0.8515373853513941,1.3313984631002245,-0.000549306198167236]
+boxes: head [990,21,1887,1072]

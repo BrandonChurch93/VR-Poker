@@ -1,0 +1,41 @@
+A fd65c337/vince_3x_rest_film.png sha256 4d30896d41eb
+B ec9a27e2/vince_3x_rest_film.png sha256 1fd7dd7d351a
+px that differ 215723 of 4161600; greatest channel step 186
+box they fill: x 1154..1889, y 458..1048 (735 by 590 px, 433650 px; 49.7 % of the box differs)
+  px with a channel step of 1 or more: 215723
+  px with a channel step of 2 or more: 112259
+  px with a channel step of 4 or more: 67096
+  px with a channel step of 8 or more: 38352
+  px with a channel step of 16 or more: 17504
+  px with a channel step of 32 or more: 7557
+  px with a channel step of 64 or more: 3996
+the head's drawn points (all shapes under the head mount, 4 shapes; posed True): box x 990..1888, y 21..1073 (898 by 1052 px): 215722 of the 215723 px lie inside (100.0 %), 1 outside
+  mouth (every point the shapes move at all): box x 1165..1800, y 461..1065 (635 by 604 px): 213572 of the 215723 px inside (99.0 %), 2151 outside
+  mouth (points moved a tenth of the shape's greatest step or more): box x 1261..1800, y 580..1051 (539 by 471 px): 180236 of the 215723 px inside (83.5 %), 35487 outside
+    shapes found: 4; points moved at all 23155
+  toothpick (every point the shapes move at all): box x 1314..1800, y 472..1065 (486 by 593 px): 185543 of the 215723 px inside (86.0 %), 30180 outside
+  toothpick (points moved a tenth of the shape's greatest step or more): box x 1448..1800, y 602..1051 (352 by 449 px): 123772 of the 215723 px inside (57.4 %), 91951 outside
+    shapes found: 1; points moved at all 6593
+  eyesDown (every point the shapes move at all): box x 1327..1772, y 290..902 (445 by 612 px): 124699 of the 215723 px inside (57.8 %), 91024 outside
+  eyesDown (points moved a tenth of the shape's greatest step or more): box x 1381..1758, y 405..601 (377 by 196 px): 21278 of the 215723 px inside (9.9 %), 194445 outside
+    shapes found: 2; points moved at all 6267
+  shape head: 28273 points, 68 face shapes, box x 990..1800, y 21..1073: 213620 px inside
+  shape eyeball_L: 417 points, 0 face shapes, box x 1611..1748, y 462..616: 14605 px inside
+  shape eyeball_R: 417 points, 0 face shapes, box x 1407..1560, y 439..602: 6421 px inside
+  shape toothpick: 60 points, 0 face shapes, box x 1710..1888, y 806..888: 6368 px inside
+the px by eighths of their own box (rows top to bottom, columns left to right):
+     142   1913    419     45     77   3821   1044      0
+     679   4067   3223   4203   3116   5394   3880      0
+    1811   3195   2803   4039   4586   6112   5900     76
+    2071   3790   3328   2600   6214   6586   5595    127
+    2140   4186   3101   5606   6564   6384   3622      0
+    1211   4363   4545   4952   6120   6798   4106   2131
+     124   4495   6141   6422   6488   6772   2874      0
+      32   1524   4502   5544   6257   6304   1559      0
+more counts (the mouth's box here: the points the four mouth shapes move a tenth of their greatest step or more, x 1261..1800, y 580..1051):
+  px with a channel step of 1 or more: inside the mouth's box 180236, outside 35487
+  px with a channel step of 8 or more: inside the mouth's box 35816, outside 2536
+  px with a channel step of 32 or more: inside the mouth's box 5700, outside 1857
+  px above the mouth's box (y under 580): 22646; of them with a step of 8 or more: 468
+  px left of the mouth's box (x under 1261) at its rows: 10738; right of it (x 1800 and over): 2103; under it (y 1051 and over): 0
+  px inside the two eyeballs' boxes: 21371; of them with a step of 8 or more: 715
