@@ -1,0 +1,5 @@
+   open edges of the skin in the box: 126 points in 11 chains; the longest chain is taken as the lip loop: 88 points, at rest x -37.3 to 38.4, y -91.8 to -88.5, z 15.3 to 32.4 mm (the fit's report: 81 points, box -36.5 -92.1 16.6 to 37.4 -87.7 32.4)
+base.film.glb, laugh {"mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "cheekSquintLeft": 0.75, "cheekSquintRight": 0.75, "mouthLowerDownLeft": 1.0, "mouthLowerDownRight": 1.0, "jawOpen": 0.5, "browOuterUpLeft": 0.4, "browOuterUpRight": 0.4, "browInnerUp": 0.4}
+   open edges of the skin in the box 89; their points 88; the upper teeth's draw: 804 points, shapes ['mouthSmileLeft', 'mouthSmileRight']
+   at rest: the loop x -37.26 to 38.41 mm (width 75.68); the upper row x -33.65 to 33.29 (width 66.94, 0.885 of the loop's); room at his right end 3.61 mm (0.048), at his left end 5.13 mm (0.068)
+   at the laugh's peak: the loop x -50.12 to 50.68 mm (width 100.80); the upper row x -40.04 to 39.61 (width 79.66, 0.790 of the loop's); room at his right end 10.08 mm (0.100), at his left end 11.07 mm (0.110)
