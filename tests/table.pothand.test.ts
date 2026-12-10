@@ -211,4 +211,70 @@ describe("a piece of the pot in the player's hand goes back where it was (B5542,
     expect(piece.data.spot, "(c) on the winner's pile").toBe("pile");
     expect(piece.owner, "(c) the winner's").toBe("Sal");
   });
+
+  // The lead's B5604 (2), Dec 9: the row above does not guard carry's check that this side holds the thing
+  // (queries.ts, carry: "t.heldBy !== side"); with the check out it stays green, because on every tick of the
+  // piece's way the way's own step writes its place after the hand's. This row reads the ticks after the way:
+  // the piece at rest on the winner's pile, the hand still naming it and standing where it stood.
+  it("the table's own step, no night: at rest on the winner's pile after its hold was ended, with the hand still naming it on every tick, the piece stays where it came to rest for 240 ticks, no hand's and not where the hand is", () => {
+    const clock = clockNumbers();
+    const world = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    system.init(world, ctx);
+    const things = world.things;
+    let tick = 0;
+    const step = (events: GameEvent[] = []) => {
+      world.tick = tick;
+      world.game.happenings = events;
+      system.step(world, stillInputs(tick, config), tick, ctx);
+      tick++;
+    };
+    step();
+    step();
+    for (const seat of ["Vince", "Donnie"] as const) pushToPot(things, seat, 3, tick, clock, { seat, kind: "call" });
+    for (let i = 0; i < 2000; i++) {
+      step();
+      const pot = potOf(things);
+      if (pot.length >= POT_MIN && pot.every((t) => t.where === "table" && t.data.path !== true && t.asleep)) break;
+    }
+    const pot = potOf(things);
+    expect(pot.length, "six pieces lie in the heap").toBeGreaterThanOrEqual(POT_MIN);
+    const piece = pot.slice().sort((a, b) => b.p[2] - a.p[2] || (a.id < b.id ? -1 : 1))[0]!;
+    const grip: Vec3 = [0, piece.p[1] + 0.15, 0.25];
+    const o = HAND.gripOffset;
+    world.hands.right.wrist = { p: [grip[0] - o[0], grip[1] - o[1], grip[2] - o[2]], q: [0, 0, 0, 1] };
+    world.hands.right.holds = piece.id;
+    step();
+    expect(piece.heldBy, "the hand took it").toBe("right");
+    for (let i = 0; i < KEEP; i++) step();
+    const heldAt: Vec3 = [piece.p[0], piece.p[1], piece.p[2]];
+    step([{ kind: "pot_pushed", tick, hand: 1, to: ["Sal"] } as GameEvent]);
+    let rest = -1;
+    for (let i = 0; i < 2000 && rest < 0; i++) {
+      step();
+      if (piece.where === "table" && piece.asleep && piece.data.path !== true) rest = tick - 1;
+    }
+    expect(rest, "it came to rest").toBeGreaterThan(0);
+    const restAt: Vec3 = [piece.p[0], piece.p[1], piece.p[2]];
+    const moved: string[] = [];
+    const inHand: string[] = [];
+    const atHand: string[] = [];
+    let farthest = 0;
+    for (let i = 0; i < 240; i++) {
+      step();
+      const at = tick - 1;
+      const d = far(piece.p, restAt);
+      farthest = Math.max(farthest, d);
+      if (d > 0.001 && moved.length < 5) moved.push(`tick ${at}: ${(d * 1000).toFixed(2)} mm from where it came to rest`);
+      if (piece.heldBy !== null && inHand.length < 5) inHand.push(`tick ${at}: held by ${String(piece.heldBy)}`);
+      if (far(piece.p, heldAt) < 0.001 && atHand.length < 5) atHand.push(`tick ${at}: where the hand is`);
+    }
+    console.log(`POTHAND at rest, named still: came to rest on tick ${rest} at (${restAt.map((v) => (v * 1000).toFixed(1)).join(", ")}) mm, ${(far(restAt, heldAt) * 1000).toFixed(1)} mm from where the hand had it; on the 240 ticks after, the farthest from there ${(farthest * 1000).toFixed(3)} mm; moved ${JSON.stringify(moved)}, in a hand ${JSON.stringify(inHand)}, where the hand is ${JSON.stringify(atHand)}; the hand names ${String(world.hands.right.holds)}; spot ${String(piece.data.spot)}, owner ${String(piece.owner)}`);
+    expect(world.hands.right.holds, "the hand names the piece to the end").toBe(piece.id);
+    expect.soft(moved, "it stays within 1 mm of where it came to rest").toEqual([]);
+    expect.soft(inHand, "in no hand").toEqual([]);
+    expect.soft(atHand, "never where the hand is").toEqual([]);
+    expect(piece.data.spot, "on the winner's pile").toBe("pile");
+    expect(piece.owner, "the winner's").toBe("Sal");
+  });
 });
