@@ -1,4 +1,4 @@
-bandfilm.out, the second mouth's builder, Dec 10, read at 1:07 to 1:09 PM MT. Line 3 by files at rest: the film band. No draw, no build. Disk 3,265 MB before it.
+bandfilm.out, the second mouth's builder, Dec 10, read at 1:07 to 1:08 PM MT (the run began 1:07:32 PM and its push read 1:08:20 PM by the clock; commit 7cd049a3 wrote 1:09 here, a time I had not read; put right at 1:08 PM MT by the clock). Line 3 by files at rest: the film band. No draw, no build. Disk 3,265 MB before it.
 MEASURED: python3 -B t2_band.py /tmp/t2d/gl /tmp/l9/tool/built/piece.film.npz base.film.1b847a62=<glb> tip.film.db9ba1f1=<glb> (the tool as it lies in this commit: the copies are taken by rows, the last L part-5 rows; piece 85ce9740, make_piece.py of bcbbbe7c as it lies).
 MEASURED beside (python3 json read): the base's fit names edgeBack for film (turns 0.495 to 0.52, 2.0 mm); the tip's fit names none; neither names zigsShut or crackUnderMm.
 A sliver is a shape by this tool's rule (height under 0.08 of a longest edge over 10 mm), not a fault by itself: a band triangle on two copies 2 mm apart that runs 28 mm back is one by its build.
