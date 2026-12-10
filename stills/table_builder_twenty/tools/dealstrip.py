@@ -12,7 +12,7 @@ CARD = (0.0635, 0.089)
 TICKS = list(range(4324, 4365))
 def seen(tree):
     s = {}
-    for line in open(f"{D}/see.draw.{tree}.{TIER}.strip.log"):
+    for line in (l for f in sorted(glob.glob(f"{D}/see.draw.{tree}.{TIER}.*.log")) for l in open(f)):
         m = re.match(r"SEEN (\S+): tick (\d+): card\.50 in the mesh \"([^\"]+)\".*matrix (.*)$", line)
         if m: s[int(m.group(2))] = [float(v) for v in m.group(4).split()]
     return s
