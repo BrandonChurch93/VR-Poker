@@ -1,0 +1,4 @@
+rough: RING by the line root-to-ember-mean (the words as pushed): 5 points, mean [155.86, 1118.42, -513.12], 17.00 mm from the 33-point ring's mean; that line stands 18.30 deg off the cigar's own long line
+rough: RING by the line from the middle of all the cigar's points to the ember mean: 33 points, mean [147.43, 1113.86, -499.08], 0.000 mm from the 33-point ring's mean; that line stands 0.42 deg off the cigar's own long line
+film: RING by the line root-to-ember-mean (the words as pushed): 5 points, mean [155.86, 1118.42, -513.12], 17.00 mm from the 33-point ring's mean; that line stands 18.28 deg off the cigar's own long line
+film: RING by the line from the middle of all the cigar's points to the ember mean: 33 points, mean [147.43, 1113.86, -499.08], 0.000 mm from the 33-point ring's mean; that line stands 0.23 deg off the cigar's own long line
