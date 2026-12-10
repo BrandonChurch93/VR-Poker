@@ -101,6 +101,8 @@ describe("the print's picture: what the drawer stands on, from the world alone",
     expect(quarters, told).toBeGreaterThan(0);
     expect(w.shop.prints, told).toHaveLength(config.shop.printsKept);
     expect(pairedMost, told).toBe(config.shop.printsKept);
+    // Bar P17.2: every kept row's D is its T + shop.printOutTicks + the ticks of shop.printDevelopSeconds.
+    expect(w.shop.prints.map((p) => p.developedAt - p.tick), told).toEqual(Array(config.shop.printsKept).fill(config.shop.printOutTicks + Math.round(config.shop.printDevelopSeconds * HZ)));
     // Every shot's thing came into world.things the same number of ticks after its snap (the number the pairing
     // stands on), and into the room config shop.printOutTicks after that (the camera lies at rest all night).
     // Until Dec 9, 2026 this line read "each the same number of ticks after its snap" of the thing in the room:
@@ -112,20 +114,27 @@ describe("the print's picture: what the drawer stands on, from the world alone",
     expect(faults, told).toEqual([]);
   }, 60_000);
 
-  it("the picture comes up by ticks: (tick - T) / (D - T), held to 0..1", () => {
-    const row = { tick: 600, developedAt: 600 + Math.round(config.shop.printDevelopSeconds * HZ) };
-    const span = row.developedAt - row.tick;
-    const got = [row.tick - 5, row.tick, row.tick + 2, row.tick + span / 4, row.tick + span / 2, row.tick + (3 * span) / 4, row.developedAt, row.developedAt + 600].map((t) => developShare(t, row));
-    console.log(`PRINT the share at T - 5, T, T + 2, a quarter, a half, three quarters, D, D + 600 (D - T = ${span} ticks): ${got.map((x) => x.toFixed(4)).join(" ")}`);
+  it("the picture comes up by ticks from the paper's out: (tick - (T + printOutTicks)) / (D - (T + printOutTicks)), held to 0..1; with no printOutTicks, (tick - T) / (D - T)", () => {
+    // Bar P17.2 (the words file (c), ruled in the lead's B5656 (1), Dec 9, 2026): D is T + shop.printOutTicks +
+    // the ticks of shop.printDevelopSeconds, and the share runs from T + printOutTicks. Until then this row read
+    // "(tick - T) / (D - T)" with D = T + the ticks of printDevelopSeconds.
+    const OUT = config.shop.printOutTicks;
+    const DEVELOP = Math.round(config.shop.printDevelopSeconds * HZ);
+    const row = { tick: 600, developedAt: 600 + OUT + DEVELOP };
+    const from = row.tick + OUT;
+    const span = row.developedAt - from;
+    const at = [row.tick - 5, row.tick, row.tick + 2, from - 1, from, from + 2, from + span / 4, from + span / 2, from + (3 * span) / 4, row.developedAt, row.developedAt + 600];
+    const got = at.map((t) => developShare(t, row));
+    console.log(`PRINT the share at T - 5, T, T + 2, the tick before the paper is out, that tick, 2 after, a quarter, a half, three quarters, D, D + 600 (printOutTicks ${OUT}, D - T = ${row.developedAt - row.tick} ticks): ${got.map((x) => x.toFixed(4)).join(" ")}`);
+    expect(OUT).toBe(60);
     expect(span).toBe(240);
-    expect(got[0]).toBe(0);
-    expect(got[1]).toBe(0);
-    expect(got[2]).toBeCloseTo(2 / span, 12);
-    expect(got[3]).toBeCloseTo(0.25, 12);
-    expect(got[4]).toBeCloseTo(0.5, 12);
-    expect(got[5]).toBeCloseTo(0.75, 12);
-    expect(got[6]).toBe(1);
-    expect(got[7]).toBe(1);
+    expect(got.slice(0, 5)).toEqual([0, 0, 0, 0, 0]);
+    expect(got[5]).toBeCloseTo(2 / span, 12);
+    expect(got[6]).toBeCloseTo(0.25, 12);
+    expect(got[7]).toBeCloseTo(0.5, 12);
+    expect(got[8]).toBeCloseTo(0.75, 12);
+    expect(got[9]).toBe(1);
+    expect(got[10]).toBe(1);
     // Never falls, tick by tick.
     let last = -1, fell = 0;
     for (let t = row.tick - 3; t <= row.developedAt + 3; t++) { const s = developShare(t, row); if (s < last) fell++; last = s; }
@@ -134,6 +143,10 @@ describe("the print's picture: what the drawer stands on, from the world alone",
     expect(developShare(700, { tick: Number.NaN, developedAt: 840 })).toBe(0);
     expect(developShare(Number.NaN, row)).toBe(0);
     expect(developShare(700, { tick: 840, developedAt: 840 })).toBe(0);
+    // With no printOutTicks in the config the print is made on T and the share runs from T, as it did.
+    const noOut = { ...config, shop: { ...config.shop, printOutTicks: 0 } };
+    const plain = { tick: 600, developedAt: 600 + DEVELOP };
+    expect([600, 602, 660, 720, 840, 900].map((t) => (developShare as (tick: number, row: typeof plain, c?: typeof noOut) => number)(t, plain, noOut))).toEqual([0, 2 / DEVELOP, 0.25, 0.5, 1, 1]);
   });
 
   it("never a picture of another tick: in time means the row's first tick in the world up to the bar's ticks after the snap", () => {

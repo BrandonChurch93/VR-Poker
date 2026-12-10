@@ -136,7 +136,8 @@ describe("what the things leave, in world.shop", () => {
     shop.useItem({ item: "camera", kind: "snap", centerMan: "Sal" });
     shop.syncWorld(w);
     expect(w.shop.flashTick).toBe(100);
-    expect(w.shop.prints).toEqual([{ id: w.shop.prints[0].id, tick: 100, developedAt: 100 + ticks(config.shop.printDevelopSeconds), subject: "Sal" }]);
+    // D is T + shop.printOutTicks + the ticks of shop.printDevelopSeconds (bar P17.2, the lead's B5656 (1), Dec 9, 2026; it was T + the ticks of printDevelopSeconds).
+    expect(w.shop.prints).toEqual([{ id: w.shop.prints[0].id, tick: 100, developedAt: 100 + config.shop.printOutTicks + ticks(config.shop.printDevelopSeconds), subject: "Sal" }]);
     const recharge = ticks(config.shop.cameraRechargeSeconds);
     for (let i = 0; i < config.shop.printsKept + 2; i++) {
       shop.advanceTicks(recharge);
