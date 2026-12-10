@@ -2092,3 +2092,23 @@ All MEASURED.
 **What it does not tell.** What a first row does that a later one does not (the first run of the game's code
 in a fresh worker is a guess of mine, not read). The one red read of 31,285 in the group: not reached, cause
 UNKNOWN. No bar in ms is drawn from this machine. No time limit is touched.
+
+## 39. The joiner's tip and the frame's count: what can be read and what was (4:25 PM MT)
+
+Section 33 left open "whether the tip by itself moves any of the three numbers" of
+tests/shop.overframe.browser.test.ts. As worded it cannot be read: the joiner's tip 3d532969 holds neither that
+file (MEASURED, `git cat-file -e 3d532969:tests/shop.overframe.browser.test.ts` fails) nor the print's picture
+it reads (src/shop/printpicture3d.ts is not on it; `git diff --stat 3d532969 9a228d22 -- src`). What can be
+read is whether joining the tip moves the count, and that is read two ways:
+
+- Section 33, MEASURED: on the merge fcab55c7 the file's three red rows read 101 against 100, 12 against 10 and
+  13 against 10, the numbers of 9a228d22's own src.
+- Here, MEASURED (scratch tool /tmp/fg/lv/heavy38.mjs, rough tier, night.later, seed 1987, the eleven-press
+  night of section 34 with one still, tick 1482; 9a228d22 at 4:00 PM MT, run d1; the merge fcab55c7 at 4:23 PM
+  MT, run m1; the disk print read before each, 6,105 and 6,104 MB): the page's count is 97 and 184,414
+  triangles on both, the lens's part 3 draws and 14,694 triangles in a room of 4 on both, and of the 28 rows
+  of `vrPoker.measure.draws()` (27 parts and the whole scene: 87 shapes, 96 draws, 184,412 triangles) not one
+  differs in shapes, materials, draws or triangles.
+
+So on this night's frame the joiner's side moves no part's count. One frame of one night on the rough tier; the
+film tier and the headset are not read. No file changed; no row, bar, pin or limit touched; nothing named.
