@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """read104.py (b5815/BARS_t104.md at a088d173): the lays for the bars of the ONE scratch trial VT104f, beside the carried VT102f 20dd89b6. bar4s.py's
 own head and draw, 13.3 degrees, 16 cells a px, the aim (-0.859, 1.23, 0), the box x 300..980, y 130..719; the eye's place alone changes. Twelve
-eyes (E0, C, and from each: R20, L20, U15, D15, IN30), two poses, two files: 48 lays. Then (LN1) printed (tri102.py's measure, 861 points).
+eyes (E0, C, and from each: R20, L20, U15, D15, IN30), two poses, two files: 48 lays. Then (LN1) printed (tri102.py's measure, 861 points; the side by lin102.py's own check;
+on VT102f it must give 157 and 1.31 mm again or the line is not claimed).
 No draw, no build, no file changed; ONE run. Keeps /dev/shm/mi/b5815/read104.npz for a picture.   python3 read104.py <VT104f glb>"""
 import sys, math, hashlib, numpy as np
 from scipy.spatial import cKDTree
@@ -62,7 +63,11 @@ B40 = np.array([(i, jj, 40 - i - jj) for i in range(41) for jj in range(41 - i)]
 F0 = AIM - E0; F0 /= np.linalg.norm(F0)
 for nm, _ in FILES:
     Pm, T, kind = heads[nm]; a, b, c = Pm[T[:, 0]], Pm[T[:, 1]], Pm[T[:, 2]]; nrm = np.cross(b - a, c - a); ctr = (a + b + c) / 3; sk = (kind == 0) | (kind == 1)
-    front = (nrm * (E0 * 1000.0 - a)).sum(1) > 0; sgn = 1.0 if front[sk].mean() >= 0.5 else -1.0; nout = sgn * nrm / np.maximum(np.linalg.norm(nrm, axis=1), 1e-12)[:, None]
+    v0 = Pm / 1000.0 - E0; Z0 = v0 @ F0; R0 = np.cross(F0, UP); R0 /= np.linalg.norm(R0); U0 = np.cross(R0, F0); tt = math.tan(math.radians(13.3) / 2); X = (v0 @ R0 / Z0 / (tt * 1280 / 720) + 1) / 2 * 1280 * S; Y = (1 - v0 @ U0 / Z0 / tt) / 2 * 720 * S
+    ta, tb, tc = T[:, 0], T[:, 1], T[:, 2]; den = (Y[tb] - Y[tc]) * (X[ta] - X[tc]) + (X[tc] - X[tb]) * (Y[ta] - Y[tc]); use = sk & (np.abs(den) >= 1e-12) & (Z0[T] > 0).all(1)
+    agree = float((((nrm * (E0 * 1000.0 - a)).sum(1) > 0)[use] == (den < 0)[use]).mean()); sgn = 1.0
+    if agree < 0.5: sgn = -1.0; agree = 1 - agree
+    nout = sgn * nrm / np.maximum(np.linalg.norm(nrm, axis=1), 1e-12)[:, None]; print(f"   {nm}: the side's check at the laugh: {agree * 100:.3f} in 100 (99.9 or more): {'MET' if agree >= 0.999 else 'NOT MET: the line below is not claimed'}")
     rows = [int(x) for x in T[TRI]]; pts = B40 @ Pm[rows]; cd = np.where(kind == 0)[0]; d, _ = cKDTree(pts).query(ctr[cd], distance_upper_bound=60.0); idx = cd[np.isfinite(d)]; Dm, J, Q = nearest(pts, a[idx], b[idx], c[idx]); sd = Dm * np.sign(((pts - Q) * nout[idx[J]]).sum(1))
     print(f"read104.py: (LN1), printed, not a bar of this trial: {nm}, the lining triangle joining rows {rows} at the laugh: {int((sd > 0).sum())} of 861 points outside the showing skin, the farthest {max(sd.max(), 0):.2f} mm; sides " + ", ".join(f"{np.linalg.norm(Pm[rows[i]] - Pm[rows[(i + 1) % 3]]):.1f}" for i in range(3)) + f" mm: {'0 of 861' if not (sd > 0).any() else 'NOT MET'}")
 print("read104.py: by the lay alone; no still, no draw in a browser, no unit test; VT104f is a scratch file, not placed, not named, offered to no one")
