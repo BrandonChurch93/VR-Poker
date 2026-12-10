@@ -1,0 +1,90 @@
+THE SUMS OF B5531 (1), NOTHING BUILT, Dec 9, 2026
+The holds' builder. No code, no test line, no pin. Sums on lists read from two commits: the base
+fc23c30843ef760924d986ce9301de1c05a9bcfe and the scratch build 5e9d57b06e9615f9d480698b7e4f3d286ab5ca45 (ONE read back).
+
+(a) THE ASKS A SUM AT d READS BACK (asks.py), against K7 (no sum's asks on a night's average over twice the row's pin:
+Vince 9.30 and 9.92, Donnie 11.60 and 11.64).
+What was read: a scratch copy of tests/men.headcost that also lists every sum (man, tick, action, its start, the look's
+start, the whole asks), laid on each commit clean by a run script and taken away after; 22 s each; the copy's rows read
+4 passed | 2 expected fail (6) on the base and 2 failed | 2 passed | 2 expected fail (6) on the build, as the test
+itself does. A count on the commits plus one probe file, said so.
+How it is reckoned: for a sum i, base_i its asks on the base and e_i what the build's one read back asked more. With d
+reads back it is taken to ask base_i + e_i * r_i(d), r_i(d) the count of the action's drawn steps from d back to one
+back that exist and are not before the look's own change (the build's own condition). Straight: each read back is taken
+to ask what the build's one read asked. NOT MEASURED on a build.
+ASKS seed 2 Vince | 1014 sums (2028 of 2028 lines the same sum on both) | the base 4.65 a sum, the build 5.32 | what the one read back asked, by sums: 0 asks in 672; 2 asks in 342 | reckoned a sum at d = 1, 2, 3, 4, 6, 8: 5.32 5.90 6.40 6.80 7.40 7.88 | at the most in one sum: 12 14 16 18 22 24
+      the sums with a read back, by the action's drawn step (17 = 17 or later): 2:36 3:30 4:35 5:31 6:15 7:12 8:9 9:10 10:16 11:11 12:16 13:15 14:15 15:19 16:10 17:62
+ASKS seed 2 Donnie | 1014 sums (2028 of 2028 lines the same sum on both) | the base 5.80 a sum, the build 6.90 | what the one read back asked, by sums: 0 asks in 468; 2 asks in 534; 4 asks in 12 | reckoned a sum at d = 1, 2, 3, 4, 6, 8: 6.90 7.83 8.60 9.21 10.09 10.78 | at the most in one sum: 24 28 32 32 32 32
+      the sums with a read back, by the action's drawn step (17 = 17 or later): 2:55 3:47 4:51 5:49 6:34 7:28 8:27 9:31 10:17 11:21 12:25 13:16 14:13 15:13 17:119
+ASKS seed 1987 Vince | 969 sums (1938 of 1938 lines the same sum on both) | the base 4.96 a sum, the build 5.71 | what the one read back asked, by sums: 0 asks in 608; 2 asks in 359; 4 asks in 2 | reckoned a sum at d = 1, 2, 3, 4, 6, 8: 5.71 6.34 6.85 7.25 7.79 8.18 | at the most in one sum: 16 20 24 28 36 44
+      the sums with a read back, by the action's drawn step (17 = 17 or later): 2:40 3:37 4:36 5:38 6:25 7:13 8:12 9:6 10:4 11:18 12:18 13:5 14:7 15:11 16:12 17:79
+ASKS seed 1987 Donnie | 969 sums (1938 of 1938 lines the same sum on both) | the base 5.82 a sum, the build 7.00 | what the one read back asked, by sums: 0 asks in 413; 2 asks in 539; 4 asks in 17 | reckoned a sum at d = 1, 2, 3, 4, 6, 8: 7.00 8.00 8.79 9.41 10.25 10.82 | at the most in one sum: 24 28 32 32 32 32
+      the sums with a read back, by the action's drawn step (17 = 17 or later): 2:51 3:50 4:48 5:43 6:32 7:33 8:30 9:22 10:17 11:15 12:21 13:23 14:20 15:20 16:19 17:112
+Read: Vince at d = 4: 6.80 (seed 2) and 7.25 (seed 1987) a sum, under K7's 9.30 and 9.92; 18 and 28 at the most in one
+sum. Donnie at d = 8: 10.78 and 10.82 a sum, under K7's 11.60 and 11.64 by 0.82; 32 at the most in one sum. One d of 8
+for both men: Vince 7.88 and 8.18. One read back asks the whole face twice (4 times in a few sums). The lead's straight
+reckoning (14.6 for Donnie) took 8 reads on every sum that has one; the list has the sums at the action's drawn steps
+2 to 8, which have fewer steps behind them. What the reckoning leaves out: a read back that asks more or less than the
+build's one read; the sums at the action's drawn step 17 or later (62, 119, 79 and 112 of them), where the pace is 1.5
+degrees a step and a build could leave the reads out.
+The us a sum the rows print (no bar; the counting in it; one run each): the base Vince 368 and 298, Donnie 416 and 322;
+the build Vince 376 and 345, Donnie 456 and 396.
+A note, STATED from the code, not measured: src/faces/face.ts has turnAt (the turn alone, "for pace reads"); nothing
+outside src/faces calls it, and the rows of tests/men.headcost count it apart from the whole face (0 times on both
+commits). A read back made by it would not be a whole ask. Whether it may be used is the faces' owner's and the lead's.
+
+(b) THE SECOND ROAD: THE PACE LAID ON THE CLIP'S OWN STEPS ONCE, AS A TABLE BY CLIP AND STEP (table.py).
+The table is made from the starts "from his rest" of the base's arrays (the one look tests/men.pacestep reads): for each
+clip and each of its drawn steps, how far the paced turn stands off the turn today's tree draws. On every start the
+drawn turn is today's plus the table's entry of that clip step; no read back on a tick. Counted as the rows count.
+TABLE | entries not 0 (over 0.000001 degree), by man: Vince 10 of 432, the greatest 0.7087 degree; Donnie 51 of 384, the greatest 0.3761 degree
+TABLE Vince rest | counted 122 | over the pace: today 9, with the table 0 | gone: 9 both free, part A | left: none | new 0 | starts with a step over: today 5 of 9, with the table 0 | the table moves the turn by 0.7087 degree at the most | today's steps not in the hook's list: 0
+TABLE Vince sip.1 | counted 549 | over the pace: today 79, with the table 69 | gone: 19 both free, part A | left: 16 before HELD, now free; 1 before free, now HELD; 9 both free, part A; 34 both free, part B | new 9 | starts with a step over: today 24 of 36, with the table 23 | the table moves the turn by 0.7087 degree at the most | today's steps not in the hook's list: 0
+TABLE Vince sip.2 | counted 550 | over the pace: today 78, with the table 73 | gone: 14 both free, part A | left: 16 before HELD, now free; 1 before free, now HELD; 8 both free, part A; 39 both free, part B | new 9 | starts with a step over: today 23 of 36, with the table 27 | the table moves the turn by 0.7087 degree at the most | today's steps not in the hook's list: 0
+TABLE Donnie rest | counted 151 | over the pace: today 17, with the table 0 | gone: 8 before free, now HELD; 9 both free, part A | left: none | new 0 | starts with a step over: today 8 of 8, with the table 0 | the table moves the turn by 0.3761 degree at the most | today's steps not in the hook's list: 0
+TABLE Donnie sip.1 | counted 606 | over the pace: today 68, with the table 26 | gone: 17 before free, now HELD; 30 both free, part A | left: 15 before free, now HELD; 6 both free, part A | new 5 | starts with a step over: today 32 of 32, with the table 21 | the table moves the turn by 0.3761 degree at the most | today's steps not in the hook's list: 0
+TABLE Donnie sip.2 | counted 609 | over the pace: today 65, with the table 26 | gone: 17 before free, now HELD; 27 both free, part A | left: 15 before free, now HELD; 6 both free, part A | new 5 | starts with a step over: today 32 of 32, with the table 23 | the table moves the turn by 0.3761 degree at the most | today's steps not in the hook's list: 0
+TABLE Donnie sip.3 | counted 606 | over the pace: today 68, with the table 26 | gone: 17 before free, now HELD; 30 both free, part A | left: 15 before free, now HELD; 6 both free, part A | new 5 | starts with a step over: today 32 of 32, with the table 21 | the table moves the turn by 0.3761 degree at the most | today's steps not in the hook's list: 0
+TABLE ALL | starts 185 | with a step over the pace: today 156, with the table 115
+Read: the from-rest rows read 0, by the table's making (it is made from them). Of the 185 starts, 156 have a step over
+the pace today and 115 with the table (41 fewer; all 13 from-rest starts with one are at 0; in Vince's sip.2 row more
+starts have one, 27 against 23). The cut rows: Vince 69 and
+73 (today 79 and 78), Donnie 26, 26, 26 (today 68, 65, 68). Part B's 34 and 39 read 34 and 39: the table does not
+touch them. New steps over the pace: Vince 9 a row, Donnie 5 a row (after a cut the turn before the action is another,
+and the table's entry is laid on a turn the band holds elsewhere). Its asks: none more than the base, by the road's
+own words (no read on a tick); STATED, nothing built.
+What the sum cannot say, and one read by files of it (looks.py, the base's traces of seeds 1987 and 2, rough, steps):
+LOOKS Vince | clips call.1, push-a-bet.1, push-a-bet.3, raise.1, clip step 7 to 8 | played 38 times on the two nights | the turn before the step from 0.00 to 2.30 degrees | the step moves the drawn turn by 0.0000 to 1.4781 degree; over 0.25 in 8, 0 (under 0.0001) in 20
+      by the step's size, to 0.1 degree: 0.0:20 0.1:7 0.2:3 0.3:2 0.6:1 0.7:2 1.0:1 1.2:1 1.5:1
+LOOKS Donnie | clips call.1, push-a-bet.1, raise.1, raise.2, clip step 2 to 3 | played 43 times on the two nights | the turn before the step from -0.82 to 4.96 degrees | the step moves the drawn turn by 0.0000 to 0.4197 degree; over 0.25 in 2, 0 (under 0.0001) in 31
+      by the step's size, to 0.1 degree: 0.0:32 0.1:2 0.2:7 0.4:2
+On the nights the same clip step moves the drawn turn by 0 in 20 of Vince's 38 and by up to 1.4781 degree; the test's
+one look gives 0.6014 there. So a table of degrees by clip and step, made from one look, is not the step's size under
+another look. What moves the turn on each of those 38 and 43 (the clip's step, a look that changed, the band) is not
+split here. A table made where the clips are read has no look in it: it could hold what the clip does to the seat by
+step, and the step's size would still be the reader's own law on that seat.
+
+PART B'S LINE, ONE READ BY FILES (partb.py, the base's arrays; src/scenes/men/drawn.ts read at 5e9d57b0).
+PARTB Vince sip.1 cut after step 8 (call.1) | the walk's last step sip.1@1, its unpaced turn off his rest's by -1.1029 | the clip's steps 1 to 5 off the from-rest ones: -0.8822 -0.6603 -0.4391 -0.2193 0.0000 | (1 - mix) of that, mix 1/5, 2/5, 3/5, 4/5, 1: -0.8823 -0.6617 -0.4412 -0.2206 -0.0000
+PARTB Vince sip.1 cut after step 20 (call.1) | the walk's last step sip.1@1, its unpaced turn off his rest's by -1.1029 | the clip's steps 1 to 5 off the from-rest ones: -0.8822 -0.6603 -0.4391 -0.2193 0.0000 | (1 - mix) of that, mix 1/5, 2/5, 3/5, 4/5, 1: -0.8823 -0.6617 -0.4412 -0.2206 -0.0000
+PARTB Vince sip.1 cut after step 32 (call.1) | the walk's last step sip.1@50, its unpaced turn off his rest's by 0.0000 | the clip's steps 1 to 5 off the from-rest ones: 0.0000 0.0000 0.0000 0.0000 0.0000 | (1 - mix) of that, mix 1/5, 2/5, 3/5, 4/5, 1: 0.0000 0.0000 0.0000 0.0000 0.0000
+PARTB Vince sip.1 cut after step 44 (call.1) | the walk's last step sip.1@50, its unpaced turn off his rest's by 0.0000 | the clip's steps 1 to 5 off the from-rest ones: 0.0000 0.0000 0.0000 0.0000 0.0000 | (1 - mix) of that, mix 1/5, 2/5, 3/5, 4/5, 1: 0.0000 0.0000 0.0000 0.0000 0.0000
+PARTB Vince sip.2 cut after step 8 (call.1) | the walk's last step sip.2@1, its unpaced turn off his rest's by -1.1029 | the clip's steps 1 to 5 off the from-rest ones: -0.8822 -0.6603 -0.4391 -0.2193 0.0000 | (1 - mix) of that, mix 1/5, 2/5, 3/5, 4/5, 1: -0.8823 -0.6617 -0.4412 -0.2206 -0.0000
+PARTB Vince sip.2 cut after step 20 (call.1) | the walk's last step sip.2@1, its unpaced turn off his rest's by -1.1029 | the clip's steps 1 to 5 off the from-rest ones: -0.8822 -0.6603 -0.4391 -0.2193 0.0000 | (1 - mix) of that, mix 1/5, 2/5, 3/5, 4/5, 1: -0.8823 -0.6617 -0.4412 -0.2206 -0.0000
+PARTB Vince sip.2 cut after step 32 (call.1) | the walk's last step sip.2@50, its unpaced turn off his rest's by 0.7820 | the clip's steps 1 to 5 off the from-rest ones: 0.6258 0.6102 0.5947 0.4386 0.2827 | (1 - mix) of that, mix 1/5, 2/5, 3/5, 4/5, 1: 0.6256 0.4692 0.3128 0.1564 0.0000
+PARTB Vince sip.2 cut after step 44 (call.1) | the walk's last step sip.2@50, its unpaced turn off his rest's by 0.7820 | the clip's steps 1 to 5 off the from-rest ones: 0.6258 0.6102 0.5947 0.4386 0.2827 | (1 - mix) of that, mix 1/5, 2/5, 3/5, 4/5, 1: 0.6256 0.4692 0.3128 0.1564 0.0000
+PARTB by clip, the starts whose walk ends on the sip's step 1 (cut after its steps 8 and 20) | starts, and the worst distance from (1 - mix) of the walk's last turn on the clip's first 8 steps: call.1 4, 0.0020; call.2 4, 0.0020; call.3 4, 0.0016; push-a-bet.1 4, 0.0020; push-a-bet.2 4, 0.0020; push-a-bet.3 4, 0.0020; raise.1 4, 0.0020; raise.2 4, 0.0020; raise.3 4, 0.5018
+PARTB sip.1, the walk ends on the sip's step 1 | 18 starts | the clip's first 6 steps stand off the from-rest ones by 0.8822 degree at the most; off (1 - mix) of the walk's last turn by 0.5018 at the worst
+PARTB sip.1, the walk ends on the sip's step 50 | 18 starts | the clip's first 6 steps stand off the from-rest ones by 0.0000 degree at the most; off (1 - mix) of the walk's last turn by 0.0000 at the worst
+PARTB sip.2, the walk ends on the sip's step 1 | 18 starts | the clip's first 6 steps stand off the from-rest ones by 0.8822 degree at the most; off (1 - mix) of the walk's last turn by 0.5018 at the worst
+PARTB sip.2, the walk ends on the sip's step 50 | 18 starts | the clip's first 6 steps stand off the from-rest ones by 1.1278 degree at the most; off (1 - mix) of the walk's last turn by 0.7503 at the worst
+Read: for the starts cut after the sip's steps 8 and 20 the walk home ends on the sip's step 1, where the unpaced turn
+stands 1.1029 degrees off his rest's. On the clip's first four drawn steps the unpaced turn stands off the from-rest
+one by (1 - mix) of that, mix 1/5, 2/5, 3/5, 4/5, within 0.0020 degree, for eight of his nine clips. That mix is the
+going-over's in src/scenes/men/drawn.ts: BLEND_STEPS = 4 (line 13) and mix (e + 1) / (BLEND_STEPS + 1) (line 540).
+So part B at the clip's steps 3, 4 and 5 (34 of sip.1's 34, 34 of sip.2's 39) is the going-over from the sip's step 1
+into the clip, a fifth of 1.1029 degrees (0.2206) a step, on top of the clip's own step. MEASURED to that fit; the line
+STATED from the code. Whether what rides on the mix is the pose or the sip's taking-off (lookOffAt falls by the same
+mix) is not split. NOT in it: raise.3 (its going-over is longer; it has no part B step at 3 or 4), and sip.2's 5 steps
+at the clip's step 7 after its steps 32 and 44 (the walk ends on sip.2's step 50, 0.7820 off his rest's; the fit fails
+by up to 0.7503): those 5 stay UNKNOWN by name.
