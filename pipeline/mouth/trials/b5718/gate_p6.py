@@ -7,7 +7,10 @@ The carried film VT101f 80d6a64d is read; in memory the rest place of the 8 gums
 The gate HOLDS at an amount when (i) reads 0 px and 0 px and every count of (ii) reads 0 px. The amount of the trial is the least that holds.
 Beside, no rule: rows at a moved row's rest place that are not moved (a seam would open there); px whose lay changes, and where.
 ONE MEND before any number was read: the first run stopped at line 14 (NameError: M; gate_p6.first.out): mouth_read is imported inside bar4s.py's own
-namespace, not here. The one line added: the import below. Nothing else changed."""
+namespace, not here. The one line added: the import below. Nothing else changed.
+A SECOND MEND, of the same kind, before any number of the gate was read: the second run printed the file facts and stopped in the lay (IndexError;
+gate_p6.second.out): pale2.py's lay reads the depths Z by name from this file's names, and they still held the rough file's. The one change: Z is
+handed to it beside T. No count, no rule, no amount changed."""
 import sys, os, io, math, re, contextlib, numpy as np
 from scipy import ndimage as ndi
 HERE = os.path.dirname(os.path.abspath(__file__)); P2 = f"{HERE}/../b5700"; src = open(f"{P2}/pale2.py").read().replace('os.path.dirname(os.path.abspath(__file__))', repr(P2)); exec(src[:src.index("STILLS = (")])
@@ -28,7 +31,7 @@ def pose(p, step, full=False):
     return buf.getvalue()
 def p6(p, step):
     n = pose(p, step); T, kind, Z, v, r, u = n["T"], n["kind"], n["Z"], n["v"], n["r"], n["u"]; t = math.tan(math.radians(13.3 / 2)); X = (v @ r / Z / (t * 1280 / 720) + 1) / 2 * 1280; Y = (1 - v @ u / Z / t) / 2 * 720
-    globals()["T"] = T; x0, y0, x1, y1 = 300, 330, 980, 719; tid, zf = lay(X, Y, x0, y0, x1 - x0 + 1, y1 - y0 + 1, CE); K = np.where(tid >= 0, kind[np.where(tid >= 0, tid, 0)], -1); low = (K == 3).any(0); lab, ng = ndi.label(low, structure=E8); sz = np.bincount(lab.ravel())[1:]
+    globals()["T"] = T; globals()["Z"] = Z; x0, y0, x1, y1 = 300, 330, 980, 719; tid, zf = lay(X, Y, x0, y0, x1 - x0 + 1, y1 - y0 + 1, CE); K = np.where(tid >= 0, kind[np.where(tid >= 0, tid, 0)], -1); low = (K == 3).any(0); lab, ng = ndi.label(low, structure=E8); sz = np.bincount(lab.ravel())[1:]
     main = 1 + int(sz.argmax()) if ng else 0; stray = low & (lab != main); return int(stray.sum()), int(low.sum()), ng, tid, K, stray
 base = {p: p6(p, 0.0) for p in ("wide", "laugh")}
 print(f"   the file as it stands (no move): (P6) by the lay: the widest speech {base['wide'][0]} px apart from the row ({base['wide'][1]} px in {base['wide'][2]} groups); the laugh's peak {base['laugh'][0]} px")

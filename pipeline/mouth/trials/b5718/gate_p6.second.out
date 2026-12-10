@@ -1,0 +1,13 @@
+gate_p6.py (b5711/BARS_p6.md (Q0); B5718 (2)): film VT101f 80d6a64d read; the 8 rows moved in memory only; no file written
+   the 8 rows: [23933, 23934, 23939, 23940, 24071, 24072, 24077, 24078]; part numbers [4] (gums 4); rest places mm: [-40.26, -119.26, -14.89]; [-21.71, -119.87, -14.89]; [-39.69, -120.68, -4.26]; [-21.29, -121.29, -7.10]; [+37.69, -124.35, -4.26]; [+19.29, -124.97, -7.10]; [+38.26, -122.94, -14.89]; [+19.71, -123.55, -14.89]
+   their stored normals: [-0.101, +0.515, +0.851]; [+0.114, +0.527, +0.842]; [-0.091, +0.571, +0.816]; [+0.095, +0.540, +0.836]; [+0.103, +0.591, +0.800]; [-0.088, +0.652, +0.753]; [+0.097, +0.532, +0.841]; [-0.125, +0.506, +0.854]
+   beside: other rows at the same rest place as a moved row (within 0.0001 mm), row by row: [0, 0, 0, 0, 0, 0, 0, 0]; triangles that hold a moved row: 32, by the part of their first row: {4: 32}; POSITION is componentType 5126, least [-0.1369914561510086, -0.195180281996727, -0.24311472475528717], greatest [0.13694725930690765, 0.18546615540981293, 0.09474112093448639]
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5718/gate_p6.py", line 33, in <module>
+    base = {p: p6(p, 0.0) for p in ("wide", "laugh")}
+               ~~^^^^^^^^
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5718/gate_p6.py", line 31, in p6
+    globals()["T"] = T; x0, y0, x1, y1 = 300, 330, 980, 719; tid, zf = lay(X, Y, x0, y0, x1 - x0 + 1, y1 - y0 + 1, CE); K = np.where(tid >= 0, kind[np.where(tid >= 0, tid, 0)], -1); low = (K == 3).any(0); lab, ng = ndi.label(low, structure=E8); sz = np.bincount(lab.ravel())[1:]
+                                                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 26, in lay
+IndexError: index 9053 is out of bounds for axis 0 with size 6240
