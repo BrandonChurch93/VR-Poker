@@ -1,0 +1,28 @@
+Mail 212, mouth_builder_second, clock read 8:55:08 PM MT Dec 9. Memory free 7155 MB, disk free 3156 MB. B5614 read. Reads alone: no build, no draw since rr1. Mails 210 and 211 (sent low at 8:49 and 8:51 PM) hold the same reads longer; this mail stands alone.
+
+1. Rough row 2 (slits), tree bcbbbe7cec31, red at 8:26 PM: 10 columns under 0.8 of the row's median (143+2 199+1 230+1 241+3 247+3), bar 0.
+- Cause: COLOUR (MEASURED, read of /tmp/s104/mouth/make_piece.py line 171 and piece.rough.npz). A rough front tooth has 5 points a ring; its two side points take the tooth's colour times 0.52, "the gap between two crowns, drawn in colour". 47 of the upper row's 154 points hold a colour under 0.8 of the median.
+- Where (reckoned from the piece, not drawn): x 199 the gap of the two centrals; x 230 lateral and canine at his left; x 241 to 243 and 247 to 249 the two gaps behind his left canine; x 143 to 144 behind his right canine. 6 of the 10 columns stand in the picture's right end.
+- The 0.52 is a number in make_piece.py, no knob, the same for every man who takes the piece. I know no ruling that closes row 2.
+- MEASURED on rr1: slits 10 to 8 when the centrals' gap became shape.
+
+2. The red rough rows in the order I would take them, worst first (numbers MEASURED on bcbbbe7cec31 at 8:26 PM, causes by my reads so far)
+- Row 7, row's light 186.9 against 140 to 155: COLOUR. The paint alone stands at 196.3, above the bar before any light. Bar 186.9 not moved (B5224); teethTopShade and the knee closed. Not open to me.
+- Row 1, dark over the tooth tops 137 px in 69 columns against 0: neither of the piece. By the page's parts print 130 px are skin, 7 upper teeth; the skin's paint alone 142.8, as lit 57.6: the lip's shade on skin. Closed to my trials (B5058).
+- Rows 11, 8, 5, the ends (taper 0.821 | 0.771 against 0.443 | 0.697; outer 8 in 100 0.737 | 0.881 against 0.39 | 0.64; end bands' height 0.82 | 0.918 against 0.61 | 0.76): SHAPE, the row does not thin toward its ends. The ends are closed (B5393). Whether the lip or the row is the cause: UNKNOWN.
+- Rows 4 and 9, level run 38 px against 14 and low points 3 against 6 to 8: SHAPE, one cause: each rough incisor's biting edge is 3 points on one y, the laterals stand as stairs with no notch. Open; my first.
+- Row 2, slits 10 columns against 0: COLOUR (item 1). Open; my second. 1 of its 10 columns falls to shape with rows 4 and 9.
+- Row 10, 1 point of 4 columns at x 234 to 237: SHAPE, his left canine's tip (corners 0.9 mm over its middle). Open; third.
+- Row 14, hold pit 18 px close, 2 px from the seat: the hollow seen in the corner's box. Colour road closed (B5609). A shape road: UNKNOWN.
+
+3. A next trial on rows 4 and 9, in words, not built (name rr2)
+- One thing: the front middle point of the 4 upper incisors' biting edges (points 88, 11, 103, 26) lower by 0.5 mm; corners left. A scratch copy of the rough piece through --piece, tool unchanged.
+- Why not rr1's kind: corners up took the middle's height from 19.4 to 18.3 px and sent rows 5, 8, 11 farther and row 3 red. Middles down adds height in the middle.
+- Bars: (1) row 4 level run 14 px or less. (2) no rough page row passing on bcbbbe7cec31 (3, 6, 12, 13, 15) turns red. (3) rows 5, 8, 11 no farther from their bars than base (0.82 | 0.918; 0.737 | 0.881; 0.821 | 0.771). (4) row 10: points of 4 columns or fewer not over 1, steps of 3 px or more 0. (5) mouth-inside 1 failed | 15 passed, row A's 16 not more. (6) film bytes 1b847a62. (7) two readers after, changed-sides pair and a row twice; nothing named.
+- Forecast: level run 12 px (9 to 14); low points 6 (5 to 7), so row 9 may pass; row 3's light UNKNOWN (base 0.008 under its bar at the right). In the piece the lower row's top stands at y 1.64 mm at z -3.34 and behind; the centrals' two points stand at z -1.05 and -1.23, in front of it; the laterals' two at z -4.26: whether a lateral's point meets the lower row at rest is UNKNOWN until built.
+- Rows red first: row 4 and row 9 on bcbbbe7cec31 at 8:26 PM. Bars go in a words-only commit before the draw if you say yes. None built before your answer.
+
+NOT MET, worst first: film hold pits 38 | 27; rough hold pit 18 close, 2 from the seat; the fit carried, not named; mouth-inside film 0.63 against 0.58 on b581e6db; 7 loop edges 6.45 mm; rough row A 16 columns; film rows red 1, 5, 7, 8, 9, 12, 13, 15; rough rows red 1, 2, 4, 5, 7, 8, 9, 10, 11, 14; holds' lips row; lump, saw-teeth, right end slits, 3 hollow px at rest.
+
+Next, while no word: the same order read for the red film rows (1, 5, 7, 8, 9, 12, 13, 15), shape or colour, no build. Next mail by 9:25 PM MT.
+Files: tools branch b7bb585dbe03 (mails 209 to 211, rr1's logs, seat_pit.py). Nothing attached.
