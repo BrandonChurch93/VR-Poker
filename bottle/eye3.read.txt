@@ -1,0 +1,41 @@
+THE EYE ORDER OF DONNIE'S LEFT FINGERS AND THE BOTTLE ON HIS FOLD (seed 2, stamp 27,693), BASE BESIDE THE FOLD'S THIRD TRIAL. MEASURED Dec 10, 2:02 AM MT.
+Probe of Dec 9 unchanged (zz_bottle.test.ts with B_EYE=27695; the strip's camera (0,1.2,0.9), fov 70, 1920x1080). Each run alone:
+h19z eye (Dec 10) exit 0 28 s (alone, ended 02:02:12)
+h19k eye (Dec 10) exit 0 29 s (alone, ended 02:02:41)
+tick | finger vertices | with the bottle on their line of sight | BEHIND its surface | BEFORE it | behind the first wall by, mm | their box on the page
+== BASE 1713e7ab ==
+27695 | 527 | 1 | 1 | 0 | 187.5 to 187.5 | x 1356.7 to 1356.7, y 744.6 to 744.6 page px
+27696 | 527 | 1 | 1 | 0 | 187.5 to 187.5 | x 1356.7 to 1356.7, y 744.6 to 744.6 page px
+27697 | 527 | 1 | 1 | 0 | 187.5 to 187.5 | x 1356.7 to 1356.7, y 744.6 to 744.6 page px
+27698 | 527 | 1 | 1 | 0 | 187.5 to 187.5 | x 1356.7 to 1356.7, y 744.6 to 744.6 page px
+27699 | 527 | 1 | 1 | 0 | 187.5 to 187.5 | x 1356.7 to 1356.7, y 744.6 to 744.6 page px
+27700 | 527 | 74 | 74 | 0 | 160.7 to 239.0 | x 1340.9 to 1358.8, y 721.3 to 776.2 page px
+27701 | 527 | 74 | 74 | 0 | 160.7 to 239.0 | x 1340.9 to 1358.8, y 721.3 to 776.2 page px
+27702 | 527 | 74 | 74 | 0 | 160.7 to 239.0 | x 1340.9 to 1358.8, y 721.3 to 776.2 page px
+27703 | 527 | 74 | 74 | 0 | 160.7 to 239.0 | x 1340.9 to 1358.8, y 721.3 to 776.2 page px
+27704 | 527 | 306 | 306 | 0 | 121.8 to 269.5 | x 1301.6 to 1356.7, y 716.1 to 795.7 page px
+27705 | 527 | 306 | 306 | 0 | 121.8 to 269.5 | x 1301.6 to 1356.7, y 716.1 to 795.7 page px
+27706 | 527 | 306 | 306 | 0 | 121.8 to 269.5 | x 1301.6 to 1356.7, y 716.1 to 795.7 page px
+27707 | 527 | 306 | 306 | 0 | 121.8 to 269.5 | x 1301.6 to 1356.7, y 716.1 to 795.7 page px
+27708 | 527 | 488 | 488 | 0 | 132.3 to 289.9 | x 1250.6 to 1352.5, y 720.2 to 796.8 page px
+27709 | 527 | 488 | 488 | 0 | 132.3 to 289.9 | x 1250.6 to 1352.5, y 720.2 to 796.8 page px
+27710 | 527 | 488 | 488 | 0 | 132.3 to 289.9 | x 1250.6 to 1352.5, y 720.2 to 796.8 page px
+BASE 1713e7ab: ticks 16; vertices BEFORE the bottle, summed over the ticks: 0
+== THIRD TRIAL, local merge 3c971c1d ==
+27695 | 527 | 1 | 1 | 0 | 187.5 to 187.5 | x 1356.7 to 1356.7, y 744.6 to 744.6 page px
+27696 | 527 | 244 | 244 | 0 | 126.3 to 270.3 | x 1320.9 to 1358.9, y 704.1 to 781.8 page px
+27697 | 527 | 244 | 244 | 0 | 126.3 to 270.3 | x 1320.9 to 1358.9, y 704.1 to 781.8 page px
+27698 | 527 | 244 | 244 | 0 | 126.3 to 270.3 | x 1320.9 to 1358.9, y 704.1 to 781.8 page px
+27699 | 527 | 244 | 244 | 0 | 126.3 to 270.3 | x 1320.9 to 1358.9, y 704.1 to 781.8 page px
+27700 | 527 | 254 | 254 | 0 | 125.7 to 269.0 | x 1317.7 to 1356.4, y 707.7 to 787.7 page px
+27701 | 527 | 254 | 254 | 0 | 125.7 to 269.0 | x 1317.7 to 1356.4, y 707.7 to 787.7 page px
+27702 | 527 | 254 | 254 | 0 | 125.7 to 269.0 | x 1317.7 to 1356.4, y 707.7 to 787.7 page px
+27703 | 527 | 254 | 254 | 0 | 125.7 to 269.0 | x 1317.7 to 1356.4, y 707.7 to 787.7 page px
+27704 | 527 | 380 | 380 | 0 | 107.7 to 279.6 | x 1290.7 to 1359.1, y 712.7 to 791.1 page px
+27705 | 527 | 380 | 380 | 0 | 107.7 to 279.6 | x 1290.7 to 1359.1, y 712.7 to 791.1 page px
+27706 | 527 | 380 | 380 | 0 | 107.7 to 279.6 | x 1290.7 to 1359.1, y 712.7 to 791.1 page px
+27707 | 527 | 380 | 380 | 0 | 107.7 to 279.6 | x 1290.7 to 1359.1, y 712.7 to 791.1 page px
+27708 | 527 | 488 | 488 | 0 | 132.3 to 289.9 | x 1250.6 to 1352.5, y 720.2 to 796.8 page px
+27709 | 527 | 488 | 488 | 0 | 132.3 to 289.9 | x 1250.6 to 1352.5, y 720.2 to 796.8 page px
+27710 | 527 | 488 | 488 | 0 | 132.3 to 289.9 | x 1250.6 to 1352.5, y 720.2 to 796.8 page px
+THIRD TRIAL, local merge 3c971c1d: ticks 16; vertices BEFORE the bottle, summed over the ticks: 0

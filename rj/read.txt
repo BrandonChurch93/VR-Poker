@@ -1,0 +1,11 @@
+tests/men.reachjoins.test.ts (blob 0b3c9aa42790cddf3eb3a1b43d4c3f0ad5397821, the holds' builder's file, not changed) READ ALONE on 1713e7ab4d53fb29803702c0f482b4a38b4666b4, scratch h19z. MEASURED.
+reachjoins on h19z 1713e7ab exit 0 27 s (alone, ended 02:03:37)
+
+MEASURED Donnie seed 1987, ticks 51880 to 51960: 81 ticks, a reach on (a share told) on 53; his right wrist (hand_R) apart between the joins by more than 0.0010 mm on 0 ticks, most 0.0000 mm at tick -1; his right hold apart on 0 ticks
+MEASURED Vince seed 3, ticks 52300 to 52380: 81 ticks, a reach on (a share told) on 53; his right wrist (hand_R) apart between the joins by more than 0.0010 mm on 0 ticks, most 0.0000 mm at tick -1; his right hold apart on 0 ticks
+ ✓  unit  tests/men.reachjoins.test.ts (2 tests) 23811ms
+     ✓ Donnie, seed 1987, ticks 51880 to 51960: his right wrist stands at the same place on the two joins, and a reach is on  12472ms
+     ✓ Vince, seed 3, ticks 52300 to 52380: his right wrist stands at the same place on the two joins, and a reach is on  11288ms
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Duration  26.80s (transform 2.20s, setup 0ms, import 2.82s, tests 23.81s, environment 0ms)
