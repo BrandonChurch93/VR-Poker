@@ -286,3 +286,16 @@ State at 12:29 PM MT, Dec 9:
   0981c the rough's eye stills and the nose step
   (trial_n1_eyes_stills_rough_and_the_nose_in_a_private_copy.sh),
   0982 chain 7 lids.
+- 6:52 PM, Dec 9. Chain 7 far eye of n1: six stills exit 0 by
+  6:34 PM; far_eye_dark.py exit 1 on both drawers ("no record
+  beside" the named file's still). MY MISS, a lesson: the named
+  file's six stills (/dev/shm/rr3/fe) must be laid into the
+  view's scratch (/dev/shm/x/rr3.K/fe) BEFORE chain 7's far eye,
+  as the chain's own words say. Mend queued (0981bb,
+  trial_n1_far_eye_read_again_in_a_private_copy.sh, READ_ONLY=1).
+- B5548 (the lead, 6:51 PM): my three answers on B5546 sent
+  again at 6:52 PM, two lines each. Nothing of B5546 is built
+  before his word. The queue goes on in its order: 0981b base
+  line (runs since 6:34 PM; chain 8's 15 stills exit 0 by 6:51
+  PM), 0981bb far eye again, 0981c the rough's eye stills and the
+  nose step, 0982 chain 7 lids.

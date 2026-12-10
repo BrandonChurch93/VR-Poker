@@ -1066,6 +1066,49 @@ less, 5 in 100 or fewer off by over 20 deg). Red on both.
   normals the same) was mine and is what holds the shaded normal.
 
 
+### B5546 (the lead, 6:12 PM MT, Dec 9): the shape normals, no build
+
+The lead: "your bar L2 holds a normal that does not follow the
+surface. That stands as a find; L2 is not reworded after the
+read." He rules one trial or closes it; nothing is built before.
+
+- (1) MEASURED by files: no shape carries a NORMAL (film 0 of 67,
+  rough 0 of 57; n1 the same). BY MY SUM (e99e2e6e8; a row = a
+  skin point one shape alone turns by over 5 deg; 14 B a row):
+  film 9,909,776 B, room under the bar 90,224 B; the laugh's 10
+  shapes 13,088 rows, 183,232 B; the blink's 853 rows, 11,942 B;
+  all 67 shapes 84,392 rows, 1,181,488 B; the 7 points alone 31
+  rows, 434 B (n1: 32, 448 B). Rough 3,550,244 B: laugh 5,134
+  rows, 71,876 B; blink 3,948 B; all 390,488 B. GLTFLoader.js
+  line 2373: where one shape of a draw carries a NORMAL and
+  another does not, the rest normal is laid as that one's delta;
+  so every shape of the draw must carry one.
+- (2) BY SUM (tool 5dab6f912, proof b6daf71fa), the laugh's hold,
+  the lights of a still's record at tick 1260, linear, the light
+  alone (no paint, normal picture, gloss, shadow, tone curve):
+
+| point | today, both films | turned, standing | turned, n1 |
+|---|---|---|---|
+| 3068 | 0.0914 | 0.1542 | 0.2565 |
+| 2996 | 0.0735 | 0.1573 | 0.2263 |
+| 2918 | 0.0669 | 0.1582 | 0.1956 |
+| 2995 | 0.1558 | 0.2382 | 0.2879 |
+| 2852 | 0.1713 | 0.2593 | 0.2992 |
+| 3149 | 0.0904 | 0.1631 | 0.1933 |
+| 3215 | 0.0417 | 0.2069 | 0.2098 |
+
+  A skin facing Donnie's top spot there sums 5.0684. Only the two
+  sky-and-ground lights fall on the seven, today and turned.
+  STATED, not read: the lamp aims straight down (its pivot is not
+  in the record); the points stand 63.8 deg off that axis, the
+  cone is 38.
+- (3) STATED, a forecast: rows it could bear on: the normals' row
+  at the laugh's peak (B2266 (5)); "lower lip is redder than the
+  skin under it (B2338 (8)), film, at the laugh's peak"; "lower
+  lip's left corner at the hold (B3843 (1), B3857 (1))"; the
+  lump's place (B5377, B5413; no row).
+
+
 ## The saw-teeth of row 4: the second mouth's forecast (3:49 PM MT)
 
 STATED by the second mouth (his mail 189, forecast.py, by sum,
