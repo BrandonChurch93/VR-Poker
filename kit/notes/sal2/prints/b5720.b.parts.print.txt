@@ -1,0 +1,65 @@
+B5720 (2)(b): tests/scene.sal.idle-sipcut and tests/scene.sal.idle-start, each alone, unit project, rough: base, the scratch copy of e5bc003e with one switch line (kit/notes/sal2/scratch/b5720.man.toggle.diff.txt, never pushed as a build) read with neither part, with (L) alone and with (R) alone, and the build.
+(L): the standing glass's guard takes the cut sip's own share of the mix. (R): each mix under the newest keeps its own reading at its half, on both wrists.
+
+base 47016648d (five.sh base)
+  idle-sipcut: 64 s 6 rows 2 passed 4 failed 0 skipped 0 todo
+  idle-start: 193 s 7 rows 7 passed 0 failed 0 skipped 0 todo
+
+scratch, neither part (the null)
+  idle-sipcut: 62 s 6 rows 2 passed 4 failed 0 skipped 0 todo
+    hand_R: 2 over: "pull in the pot" variant 2, the idle 3 steps, sip variant 0 cut on its step 3, hand_R 78.8 mm (the plain cut's own 8.8 mm) in the idle's step 1; "pull in the pot" variant 2, the idle 3 steps, sip variant 2 cut on its step 3, hand_R 75.7 mm (the plain cut's own 8.9 mm) in the idle's step 1
+    hand_L: 19 over: "shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 3, hand_L 102.9 mm (the plain cut's own 0.8 mm) in the idle's step 5; "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3, hand_L 86.6 mm (the plain cut's own 0.7 mm) in the idle's step 0; "shuffle" variant 1, the idle 5 steps, sip variant 0 cut on its step 3, hand_L 85.5 mm (the plain cut's own 0.8 mm) in the idle's step 0; "shuffle" variant 1, the idle 5 steps, sip variant 1 cut on its step 3, hand_L 82.2 mm (the plain cut's own 0.1 mm) in the idle's step 0; "shuffle" variant 1, the idle 6 steps, sip variant 1 cut on its step 2, hand_L 81.9 mm (the plain cut's own 0.0 mm) in the idle's step 0; "shuffle" variant 1, the idle 6 steps, sip variant 0 cut on its step 1, hand_L 80.9 mm (the plain cut's own 0.1 mm) in the idle's step 0
+    hold R: 2 over: "pull in the pot" variant 2, the idle 3 steps, sip variant 0 cut on its step 3, hold R 76.8 mm (the plain cut's own 9.8 mm) in the idle's step 1; "pull in the pot" variant 2, the idle 3 steps, sip variant 2 cut on its step 3, hold R 73.6 mm (the plain cut's own 9.7 mm) in the idle's step 1
+    hold L: 19 over: "shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 3, hold L 104.5 mm (the plain cut's own 0.8 mm) in the idle's step 5; "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3, hold L 86.8 mm (the plain cut's own 0.8 mm) in the idle's step 0; "shuffle" variant 1, the idle 5 steps, sip variant 0 cut on its step 3, hold L 85.6 mm (the plain cut's own 0.9 mm) in the idle's step 0; "shuffle" variant 1, the idle 6 steps, sip variant 1 cut on its step 2, hold L 82.9 mm (the plain cut's own 0.0 mm) in the idle's step 0; "shuffle" variant 1, the idle 6 steps, sip variant 0 cut on its step 1, hold L 81.4 mm (the plain cut's own 0.1 mm) in the idle's step 0; "shuffle" variant 1, the idle 6 steps, sip variant 2 cut on its step 1, hold L 81.4 mm (the plain cut's own 0.1 mm) in the idle's step 0
+  idle-start: 186 s 7 rows 7 passed 0 failed 0 skipped 0 todo
+
+scratch, part (L) alone
+  idle-sipcut: 60 s 6 rows 3 passed 3 failed 0 skipped 0 todo
+    hand_R: 2 over: "pull in the pot" variant 2, the idle 3 steps, sip variant 0 cut on its step 3, hand_R 78.8 mm (the plain cut's own 8.8 mm) in the idle's step 1; "pull in the pot" variant 2, the idle 3 steps, sip variant 2 cut on its step 3, hand_R 75.7 mm (the plain cut's own 8.9 mm) in the idle's step 1
+    hand_L: 1 over: "shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 1, hand_L 61.1 mm (the plain cut's own 0.4 mm) in the idle's step 6
+    hold R: 2 over: "pull in the pot" variant 2, the idle 3 steps, sip variant 0 cut on its step 3, hold R 76.8 mm (the plain cut's own 9.8 mm) in the idle's step 1; "pull in the pot" variant 2, the idle 3 steps, sip variant 2 cut on its step 3, hold R 73.6 mm (the plain cut's own 9.7 mm) in the idle's step 1
+  idle-start: 186 s 7 rows 7 passed 0 failed 0 skipped 0 todo
+
+scratch, part (R) alone
+  idle-sipcut: 76 s 6 rows 4 passed 2 failed 0 skipped 0 todo
+    hand_L: 4 over: "shuffle" variant 1, the idle 5 steps, sip variant 0 cut on its step 1, hand_L 82.9 mm (the plain cut's own 0.0 mm) in the idle's step 1; "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 1, hand_L 82.9 mm (the plain cut's own 0.0 mm) in the idle's step 1; "shuffle" variant 1, the idle 4 steps, sip variant 0 cut on its step 1, hand_L 60.1 mm (the plain cut's own 0.0 mm) in the idle's step 1; "shuffle" variant 1, the idle 4 steps, sip variant 2 cut on its step 1, hand_L 60.1 mm (the plain cut's own 0.0 mm) in the idle's step 1
+    hold L: 4 over: "shuffle" variant 1, the idle 5 steps, sip variant 0 cut on its step 1, hold L 85.4 mm (the plain cut's own 0.0 mm) in the idle's step 1; "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 1, hold L 85.4 mm (the plain cut's own 0.0 mm) in the idle's step 1; "shuffle" variant 1, the idle 4 steps, sip variant 0 cut on its step 1, hold L 60.7 mm (the plain cut's own 0.0 mm) in the idle's step 1; "shuffle" variant 1, the idle 4 steps, sip variant 2 cut on its step 1, hold L 60.7 mm (the plain cut's own 0.0 mm) in the idle's step 1
+  idle-start: 194 s 7 rows 6 passed 1 failed 0 skipped 0 todo
+    hand_L: 2 over: "shuffle" variant 1, the idle 1 steps, "offer the keys hand" variant 0, hand_L 67.0 mm (the action's own 0.3 mm) in its step 6; "shuffle" variant 1, the idle 1 steps, "wave it back" variant 0, hand_L 67.0 mm (the action's own 0.3 mm) in its step 6
+
+build e5bc003e, (L) and (R) (five.sh build)
+  idle-sipcut: 74 s 6 rows 4 passed 2 failed 0 skipped 0 todo
+    hand_L: 1 over: "shuffle" variant 1, the idle 5 steps, sip variant 1 cut on its step 2, hand_L 61.1 mm (the plain cut's own 0.2 mm) in the idle's step 2
+    hold L: 1 over: "shuffle" variant 1, the idle 5 steps, sip variant 1 cut on its step 2, hold L 65.2 mm (the plain cut's own 0.3 mm) in the idle's step 2
+  idle-start: 196 s 7 rows 6 passed 1 failed 0 skipped 0 todo
+    hand_L: 2 over: "shuffle" variant 1, the idle 1 steps, "offer the keys hand" variant 0, hand_L 67.0 mm (the action's own 0.3 mm) in its step 6; "shuffle" variant 1, the idle 1 steps, "wave it back" variant 0, hand_L 67.0 mm (the action's own 0.3 mm) in its step 6
+
+Row 1 of idle-sipcut, cuts over of 4,620 by part (hand_R, hand_L, hold R, hold L): base 2, 19, 2, 19; null 2, 19, 2, 19; (L) alone 2, 1, 2, 0; (R) alone 0, 4, 0, 4; build 0, 1, 0, 1.
+Row 1 of idle-start, his left wrist, starts over: base 0; null 0; (L) alone 0; (R) alone 2; build 2 (the same two starts, 67.0 mm in step 6).
+
+States as written by the runs:
+--- five.base.state
+START base 47016648d340fbd4333409e8fef1294207bc02a2 man.ts 9d3e7fd3f1e2 12:18:21 AM
+idle-sipcut EXIT 1 64 s 6 rows 2 passed 4 failed 0 skipped 0 todo
+idle-start EXIT 0 193 s 7 rows 7 passed 0 failed 0 skipped 0 todo
+walkhome-cutters EXIT 0 174 s 34 rows 34 passed 0 failed 0 skipped 0 todo
+plainchange EXIT 0 4 s 4 rows 4 passed 0 failed 0 skipped 0 todo
+handsteps EXIT 0 77 s 10 rows 10 passed 0 failed 0 skipped 0 todo
+DONE 0 12:26:53 AM
+--- parts.state
+START e5bc003e83bb014ade68a795ac827529c45a32a4 man.ts 32fbcc6a69b6 12:51:33 AM
+NONE idle-sipcut EXIT 1 62 s 6 rows 2 passed 4 failed 0 skipped 0 todo
+L idle-sipcut EXIT 1 60 s 6 rows 3 passed 3 failed 0 skipped 0 todo
+L idle-start EXIT 0 186 s 7 rows 7 passed 0 failed 0 skipped 0 todo
+R idle-sipcut EXIT 1 76 s 6 rows 4 passed 2 failed 0 skipped 0 todo
+R idle-start EXIT 1 194 s 7 rows 6 passed 1 failed 0 skipped 0 todo
+NONE idle-start EXIT 0 186 s 7 rows 7 passed 0 failed 0 skipped 0 todo
+DONE 1 1:04:19 AM
+--- five.build.state
+START build e5bc003e83bb014ade68a795ac827529c45a32a4 man.ts 45ca8ff4c57f 12:36:50 AM
+idle-sipcut EXIT 1 74 s 6 rows 4 passed 2 failed 0 skipped 0 todo
+idle-start EXIT 1 196 s 7 rows 6 passed 1 failed 0 skipped 0 todo
+walkhome-cutters EXIT 0 172 s 34 rows 34 passed 0 failed 0 skipped 0 todo
+plainchange EXIT 0 4 s 4 rows 4 passed 0 failed 0 skipped 0 todo
+handsteps EXIT 0 75 s 10 rows 10 passed 0 failed 0 skipped 0 todo
+DONE 0 12:45:31 AM
