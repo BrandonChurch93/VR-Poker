@@ -957,3 +957,58 @@ heavy night (section 16).
 NOT MET or UNKNOWN from this section, by name: which rule sent the flare's thing away between ticks 700 and
 1000 (the cap or the take-off; not read); why the flare lay on the floor (the table's landing; not read); the
 count of haze sheets is a division, not read from the file; no row holds any of this; no headset number.
+
+## 19. A night read that the sum of section 17 named: six prints, a flare burning, an order of three in flight and a snap (written 8:06 AM MT)
+
+A read, no build, no row, no bar moved. Scratch tools /tmp/fg/lv/heavy40.mjs and heavy41.mjs (not in the tree)
+on scratch 46008707, rough, 320×180, a headless browser, not a headset. The night: seed 1987, night.later, the
+camera on the table; camera bought on tick 30; lighter, firecrackers, bottle_rocket, flare every 180 ticks from
+tick 40; snaps at 600, 1000, 1200, 1400, 1600, 1800, 2000, 2200; the flare struck at 1970; three darts bought at
+tick 2000. MEASURED, `HEAVY_TEST=1 HEAVY_GAP=180 HEAVY_ORDER=lighter,firecrackers,bottle_rocket,flare
+HEAVY_DARTS=2000 HEAVY_AT=2196,2262,2 node /tmp/fg/lv/heavy40.mjs`, exit 0 in 144 s (heavy40b.log); the same
+with HEAVY_AT=2010,2310,10, exit 0 in 146 s (heavy40a.log); and heavy41.mjs with HEAVY_AT=2200,2224,2, exit 0 in
+127 s (heavy41b.log), whose hooks lie on every shape, also one made during the frame. Six prints kept; the
+flare's row 1970 to 3170; the darts "away" to tick 2204, "air" on ticks 2206 to 2232, on the floor from 2234.
+The page's count is the eye's draw and the grade's quad.
+
+| ticks | the shop | the page | the lens's part | together |
+| --- | --- | --- | --- | --- |
+| 2196 to 2200 | 11 | 95, 94, 94 | none | 95, 94, 94 |
+| 2202, the snap's first frame | 13 | 96 | 4 | 100 |
+| 2204 | 12 | 95 | 4 | 99 |
+| 2206, the darts' first frame in the room | 15 | 98 | 3 | 101 |
+| 2208 to 2216 | 15 | 98 | 2 each | 100 each |
+| 2218 | 15 | 98 | 1 | 99 |
+| 2220 | 15 | 98 | 6, told OVER by the drawer, room 2 | 104 |
+| 2222 to 2232 | 16 | 99 | none | 99 |
+| 2234 to 2250 | 13 | 97 | none | 97 |
+| 2252 to 2258 | 13 | 95 | none | 95 |
+| 2260, 2262 | 11 | 93 | none | 93 |
+
+- The 16: the card 1, six fields 6, the paper 1, the still shape 1, the flare's pieces 1 and glare 1 in the
+  eye's pass; three darts 3, the paper 1 and the shadow shape 1 in the shadow pass. The 15 is the same with five
+  fields.
+- **Tick 2206 by two tools.** heavy40.mjs lays its hooks before the frame and read 12 there while the page rose
+  by 3; heavy41.mjs hooks every shape and reads 15, with the three darts in the shadow pass. On every other
+  tick both read (2200 to 2224) the two tools agree: 11, 13, 12, 15, 16. So the darts' shapes are made on the
+  frame they first show, and the drawer laid 3 against a room of 3 on that frame before those 3 draws came:
+  101 (the cause STATED from the two reads; the drawer's file not read for it).
+- **Other than the sum of section 17.** That sum had the three darts drawn in the eye's pass too (19). Here the
+  order came by the floor, and no dart was drawn in the eye's pass on any frame read; each was drawn in the
+  lamp's shadow pass. By my reading they are out of the eye's view and in the lamp's (STATED; not read). The
+  night with six prints, a flare and darts over the felt in the eye's view is still NOT READ; whether an order
+  of three can find the felt with six prints lying is UNKNOWN.
+- The snap took 10 frames, ticks 2202 to 2220. The frame of 104 is the last of them, the drawer's own OVER.
+- The shop is over its share of 10 on every frame read: 11 at rest, 12 to 16 on the 29 frames from tick 2202
+  to tick 2258.
+
+**The form of section 17 on this night, by SUM** (no build): (A) six fields as one draw, (C) the shop's moving
+shadows as one shape. Ticks 2222 to 2232: 16 less 5 less 3 = 8. Ticks 2206 to 2220: 15 less 4 less 3 = 8. Tick
+2202: 13 less 5 = 8. Tick 2204: 12 less 4 = 8. At rest 6. Together: tick 2206, 101 less 7 = 94; tick 2220, 104
+less 7 = 97. The sum does not say what the drawer would lay with the larger room, and with (C) the frame a
+served order first shows would still add 1 draw (the one shape, if no moving shadow was there before) after
+the room was told.
+
+NOT MET or UNKNOWN from this section, by name: the whole count at 104 (tick 2220) and 101 (tick 2206); the
+shop at 16 and 15; a snap of 10 frames; no row holds any of it (NOT WRITTEN: B5883 (4) gave one row, spent);
+why no dart is drawn in the eye's pass by the floor; the night with darts over the felt; no headset number.
