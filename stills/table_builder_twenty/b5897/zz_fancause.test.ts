@@ -6,6 +6,7 @@
 // the drawn place before and after, the world's place before and after, the card's data before and after, the
 // hold's place and turn before and after, and the step cut in two by sum: what the hold alone would have carried the
 // card (the card kept still in the hold's own frame) and what is left (the card's move in the hold's frame).
+// ZZ_ASK: "card.10@31056,card.39@31056": a card and a tick printed as a found step whatever its size (not counted).
 // ZZ_LAST: the last tick read. ZZ_NEAR: ticks either side of a found step on which that card's every step is printed.
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -123,6 +124,7 @@ describe("zz fan cause", () => {
     const cards = scene.cards;
     const LAST = Number(process.env.ZZ_LAST ?? 400000);
     const NEAR = Number(process.env.ZZ_NEAR ?? 4);
+    const ASK = (process.env.ZZ_ASK ?? "").split(",").filter((x) => x.length > 0);
     const SEEDN = Number(process.env.ZZ_SEED ?? SEED);
     try {
       const n = startNight({ preset: "night.first", seed: SEEDN, mode: "capture", autoplay: true });
@@ -176,6 +178,7 @@ describe("zz fan cause", () => {
             const d = Math.hypot(row.at[0] - was.at[0], row.at[1] - was.at[1], row.at[2] - was.at[2]);
             const hp = new THREE.Vector3().setFromMatrixPosition(row.hold), hw = new THREE.Vector3().setFromMatrixPosition(was.hold);
             if (d > STEP_MOST_M && hp.distanceTo(hw) <= STEP_MOST_M) { found.push({ id: rows[r]!, tick: world.tick }); counts[man] += 1; }
+            else if (ASK.includes(`${rows[r]!}@${world.tick}`)) found.push({ id: rows[r]!, tick: world.tick });
           }
         }
         before = now;
