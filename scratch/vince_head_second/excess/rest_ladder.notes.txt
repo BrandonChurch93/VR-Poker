@@ -1,0 +1,44 @@
+rest_ladder.notes.txt -- the lead's B5946 (2), (3): a LADDER of the rest's weights at rest, a READ by print. Written by /root/vince_head_second before any
+tool of it exists and before the first draw. Clock read 11:46:15 AM MT, Dec 10, 2026. Nothing is placed, named or laid; no bar, pin or row of mine is moved;
+the toothpick's rows stay parked; no word is said on how a step reads to the eye.
+
+WHERE: my export of the joined tip bfa3d3fa (/tmp/vh/tip, no .git, on no branch), as it stands. The page takes Vince's weights between lines from the
+export's pipeline/heads/vince/presets.json, faces.rest (src/faces/rest.ts, face.ts read it; MEASURED by file read). For each step THAT COPY in the export
+is written again with the step's numbers and put back as it was after the step; its blob is printed before the ladder and after it and must be the same.
+No file of src is changed, in the export or on any branch; the faces' owner's file on every branch is untouched. This is how I read the lead's words
+"by copies of the page's pose file in your export"; if another file was meant, the steps below still say exactly what was done.
+The page asks at its start whether the 14 approved pictures of config/showcase.json stand on disk: COPIES of them go into the export from my game
+tree's own checked-out folder for the ladder and are deleted when it ends (rule (a)); none is opened for writing, none is pushed.
+
+THE STEPS (other weights as the join has them: mouthFrownLeft 0.25, mouthFrownRight 0.3, the eyes' as they are; "press" = mouthPressLeft AND mouthPressRight):
+  C    control  press 0.3, bite 0.5   = the join's rest; it IS the rows "press 0.3" and "bite 0.5" and is not drawn a second time for them
+  P20           press 0.2, bite 0.5
+  P10           press 0.1, bite 0.5
+  P00           press 0,   bite 0.5
+  B25           press 0.3, bite 0.25   (bite = vince_toothpickBite)
+  B00           press 0.3, bite 0
+Each step, each tier (rough b8de1b3f as the tip stands; film = the placed 4bcaaff2 given to the page by --head, the file 3d532969 holds): ONE draw
+(rest, my tick 1,260 and my two views, 1280 x 720, preset hand.before-draw: join_rest_draw.sh as pushed) and ONE read of the page's own pose
+(join_rest_page.sh as pushed), one after another, nothing beside; memory, root and /dev/shm printed before each; under 1,600 MB on root I stop and mail.
+
+THE CONTROL, written before its number (the lead: "the join's rest printed twice, the same numbers"):
+  L0  MET when step C's four stills differ by 0 px from the stills I hold of the join's rest (rough D1, film D4), seat and close, AND the three numbers
+      below print the same for C as they printed today on D1 and D4 (columns with none 25 and 25; columns with a dark run 0 and 0; the lips' line
+      film R1 0.434, R2 12, rough R1 0.467, R2 18, row y 365). NOT MET: the ladder stops and I mail.
+  L1  each step's own check: the draw's weights.jsonl must show, as laid on the head, the step's press and bite and the join's other weights. A step
+      where it does not is said NOT READ and its numbers are not put in the table.
+  L2  after the ladder: the export's presets.json has the blob it had before; the clone and the game tree are as they were (git status, HEAD).
+
+WHAT EACH NUMBER MEANS (no bar is made for any; lines 11 and 12 keep their own bars and words, read here as they are written):
+  A  "columns with no upper lip, of 28" (columns_mm.py): in the seat still, the 28 columns x 624..651; for each, lips_rest_outline.py's count of px
+     of the upper lip's red over the lips' line in that column; A = how many columns have 0. With it: how many of those lie within 23 mm of the middle.
+     Today: join's rest 25 (film), 25 (rough); bare rest 12, 18. The tool is run as a sed copy in which only the stills' names and the line's row
+     (the row lips_rest_outline.py itself finds in that still) are set.
+  B  "columns with a dark run, of 85" (lips_gap_mm.py, last line of each tier): in the close still, the 85 columns of the tool's own region
+     (x 557..641; rows 459..495 film, 453..489 rough, fixed in its text for the bare rest); a dark run = px of luma under 50 one over another in the
+     column; B = columns that have a dark run and a turn of the lower lip. Today: join's rest 0, 0; bare rest 85, 57. Where B is not 0 the run's
+     length in mm at seat x 640..644 is given beside it.
+  C  "the lips' line" (lips_line_rest.py, line 12 as written): the row y of the darkest line between the lips in the seat still; R1 = the line's luma
+     over the lips' beside it (11 middle columns); R2 = the tool's count for the line's unevenness with the x where it is greatest; MET / NOT MET
+     as the tool prints against line 12's bars, unchanged. Today: join's rest film 0.434, 12; rough 0.467, 18; bare film 0.583, 56; rough 0.484, 13.
+The tools that read A and B take the page's pose of THAT step (the step's own page read), not the join's.
