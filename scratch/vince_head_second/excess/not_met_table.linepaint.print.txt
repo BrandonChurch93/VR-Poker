@@ -1,0 +1,35 @@
+not_met_table.linepaint.print.txt -- Vince's head: AN ADDENDUM to my NOT MET table (not_met_table.print.txt and not_met_table.partD.print.txt, whose
+lines stand as written and are not reworded here): G. THE UNPLACED MAKES OF THE TRIAL "LINE PAINT", by name (the lead's B5972 (2)). Written 2:36 PM MT,
+Dec 10. Every number is MEASURED by me in the print named beside it; the closings are STATED by the lead in the mail named. None of these makes is
+placed, named or laid; agent/head-vince stays at 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7 (ls-remote). No line is cut. No word is said on how a still reads to the eye.
+
+G1  THE FIRST MAKE (agent/head-vince-line-paint at a2b752f34165979f16958dac20f57ccc0f2ae9a1): CLOSED NOT MET by name by the lead's B5964 (2), on (e), four
+    rows green on 85a2bb58 gone red: R2 at the join's rest on film 67.3 (was 12.3) and on rough 64.7 (was 18.2), bar no more than 20; R2 at the bare
+    rest on rough 55 (was 13); U2 at the bare rest on film 0.0 (was 2.0; bar 2.0 to 4.0). [line_paint.print.txt]
+
+G2  THE SECOND MAKE (agent/head-vince-line-paint-2 at 490bc758eb3aaf074703b3f0439434d3e6a7848b):
+    a. rough: R2 at the join's rest 39.3 at x 645, bar no more than 20; with the placed pair 18.2, MET: a green row gone red. NOT MET by name.
+       [line_paint_2.print.txt]
+    b. FILM, written here by the lead's B5972 (2): its film file (blob e239f1b5120d41eda9d856ca44f64b7e909f2710), drawn at the bare rest as the third make's
+       film file, turned a green film row red: U4 at the bare rest, the lower lip's middle over the 28 columns 1.0 and greatest 9 with the placed
+       pair (MET) -> middle 2.0 and greatest 8 with the make (NOT MET; bar: middle 1.0 and greatest no more than 9). NOT MET by name.
+       THE SECOND MAKE'S FILM FILE IS CLOSED (STATED: the lead, B5972 (2)) AND IS CARRIED INTO NO FURTHER MAKE.
+       [line_paint_3.step2.print.txt; film_u4_bare_columns.print.txt: 14 of the 28 columns rose, x 624..632 and x 633, 645, 647, 648, 650]
+    c. the same file, (d): px that differ outside the mouth box at the laugh's peak, seat 28 and close 721, and at the drawer's smile, seat 9 and
+       close 281; bar 0. NOT MET by name. [line_paint_3.step2.print.txt]
+
+G3  THE THIRD MAKE (agent/head-vince-line-paint-3 at 3a1c9a0175a5f910db737c12b7171e595228da0b): CLOSED NOT MET by name by the lead's B5972 (1), by the
+    closing rule's third arm, on two lines: film's U4 at the bare rest (G2 b: the film file is the second make's); and (d), the px outside the mouth
+    box at the laugh on both tiers and at film's smile (rough seat 46 and close 1,683; film laugh seat 28 and close 721; film smile seat 9 and close
+    281). Rough's rows red with the placed pair that stayed red with it: U1 at the join's rest 7 and at the bare rest 5 (bar no more than 4); U4 at
+    the join's rest 2.5 and 5. [line_paint_3.step1.print.txt, line_paint_3.step2.print.txt]
+
+G4  THE FOURTH MAKE (agent/head-vince-line-paint-4 at 6fc7c8a4074c99a21d0e9f6264cbffbdb9892d88 as read now; rough alone, film is the placed file): NOT
+    CLOSED and NOT RULED at this writing. NOT MET by name on rough: U1 at the join's rest 5 (bar no more than 4; 25 with the placed pair); U4 at the
+    join's rest middle 3.0, greatest 5 (1.0 and 10 with the placed pair, red there by its greatest); and, at two of the five ladder steps, U4 green
+    with the placed pair's held still and red with the make: step P10 1.0, 9 -> 2.0, 6; step P00 1.0, 9 -> 1.5, 6 (asked of the lead in Report 247:
+    whether a ladder step's U4 is a row of the closing rule). Also NOT MET at steps: U1 at P20 5, P10 6, B00 5; U4 at P20 3.0, 5 and B25 2.0, 6
+    (red with the placed pair too). Px outside the mouth box: 0 on all twenty stills. [line_paint_4.step1 to step3 and steps5 prints]
+
+A READ THAT RULES NOTHING, for a later film make (B5972 (7)) [film_u4_feed.print.txt]: of the second make's 197 painted film points, 74 feed the px
+under the line's row in the 14 columns of G2 b; without them and without the 34 of the px outside the box (7 are in both), 96 are left.
