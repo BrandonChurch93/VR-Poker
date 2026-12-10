@@ -33,9 +33,23 @@ export const WRIST_LIMITS = {
   clearSteps: 8,
 } as const;
 
+/** The side the guard swung the forearms to: 1 the excess's own way, -1 the other way, 0 neither. */
+export type WristWay = 1 | -1 | 0;
+
+/**
+ * B5748 (2): where no try reaches the clearance, a side handed in is kept unless the other side's best is
+ * better by more than this (m). Worded from the count on 3216b9ca: of 101 such steps with a side on the step
+ * before, the other side's best was the better on 10, by 0.00 to 2.42 mm, and by more on none.
+ */
+export const WRIST_KEEP_MARGIN_M = 0.003;
+
 export interface WristGuard {
-  /** Applies the anatomical wrist clamp and (when needed) forearm hand-clearance transfer. */
-  apply(): void;
+  /**
+   * Applies the anatomical wrist clamp and (when needed) forearm hand-clearance transfer, and says the side
+   * it swung the forearms to. `keep` is a side taken before (by the caller's own read in the same draw:
+   * the guard keeps nothing): it is looked at only where no try reaches the clearance.
+   */
+  apply(keep?: WristWay): WristWay;
 }
 
 const collectHandBones = (hand: THREE.Object3D): THREE.Object3D[] => {
@@ -51,7 +65,7 @@ export const makeWristGuard = (root: THREE.Object3D): WristGuard => {
   const handR = root.getObjectByName("hand_R");
   const forearmL = root.getObjectByName("forearm_L");
   const handL = root.getObjectByName("hand_L");
-  if (!forearmR || !handR || !forearmL || !handL) return { apply: () => {} };
+  if (!forearmR || !handR || !forearmL || !handL) return { apply: () => 0 };
 
   const bonesR = collectHandBones(handR);
   const bonesL = collectHandBones(handL);
@@ -171,14 +185,14 @@ export const makeWristGuard = (root: THREE.Object3D): WristGuard => {
     return minHandDistSq();
   };
 
-  const apply = (): void => {
+  const apply = (keep: WristWay = 0): WristWay => {
     const clampedR = clampWrist(handR, true, qExR);
     const clampedL = clampWrist(handL, false, qExL);
-    if (!clampedR && !clampedL) return;
+    if (!clampedR && !clampedL) return 0;
 
     root.updateMatrixWorld(true);
     const d0 = minHandDistSq();
-    if (d0 >= clearSq) return;
+    if (d0 >= clearSq) return 0;
 
     qBaseForeR.copy(forearmR.quaternion);
     qBaseForeL.copy(forearmL.quaternion);
@@ -197,7 +211,7 @@ export const makeWristGuard = (root: THREE.Object3D): WristGuard => {
         bestPosDistSq = d;
         bestPosAlpha = alpha;
       }
-      if (d >= clearSq) return;
+      if (d >= clearSq) return 1;
     }
     let bestNegDistSq = d0;
     let bestNegAlpha = 0;
@@ -208,18 +222,32 @@ export const makeWristGuard = (root: THREE.Object3D): WristGuard => {
         bestNegDistSq = d;
         bestNegAlpha = alpha;
       }
-      if (d >= clearSq) return;
+      if (d >= clearSq) return -1;
+    }
+    // B5748 (2): no try reached the clearance. The side handed in is kept, at its own best share, unless the
+    // other side's best is better by more than the margin (the side changed between two steps next to one
+    // another on a 0.8 mm difference between the two bests: 64.9 mm of his left wrist in the step after a cut).
+    if (keep === 1 && bestPosAlpha > 0 && Math.sqrt(bestNegDistSq) - Math.sqrt(bestPosDistSq) <= WRIST_KEEP_MARGIN_M) {
+      applyForearmTransfer(clampedR, clampedL, bestPosAlpha, false);
+      return 1;
+    }
+    if (keep === -1 && bestNegAlpha > 0 && Math.sqrt(bestPosDistSq) - Math.sqrt(bestNegDistSq) <= WRIST_KEEP_MARGIN_M) {
+      applyForearmTransfer(clampedR, clampedL, bestNegAlpha, true);
+      return -1;
     }
     if (bestPosDistSq >= bestNegDistSq && bestPosAlpha > 0) {
       applyForearmTransfer(clampedR, clampedL, bestPosAlpha, false);
+      return 1;
     } else if (bestNegAlpha > 0) {
       applyForearmTransfer(clampedR, clampedL, bestNegAlpha, true);
+      return -1;
     } else {
       forearmR.quaternion.copy(qBaseForeR);
       forearmL.quaternion.copy(qBaseForeL);
       // Both forearms put back as they came: their subtrees alone, as in a try.
       forearmR.updateMatrixWorld(true);
       forearmL.updateMatrixWorld(true);
+      return 0;
     }
   };
 

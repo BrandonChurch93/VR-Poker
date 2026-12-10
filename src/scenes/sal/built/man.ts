@@ -32,7 +32,7 @@ import { moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopWithWay, type Mon
 import { makeHeadFit } from "./headfit";
 import { askCheck, posedCheck } from "./posedcheck";
 import { plainName } from "./wear";
-import { makeWristGuard } from "./wrist";
+import { makeWristGuard, type WristWay } from "./wrist";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { cardOnWay, onHoldsWay, shouldersYawAt, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
@@ -479,6 +479,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
    */
   const glassCarry = new THREE.Vector3();
   const glassFrom = new THREE.Vector3();
+  /**
+   * B5748 (2): the side the wrist guard took in the read of the mix one step back, handed to the guard's calls
+   * beside the standing glass's guard. Set to none at the start of each draw and read in the same draw: kept
+   * by no draw.
+   */
+  let glassWayBack: WristWay = 0;
   /**
    * What the lift over his money raised his right wrist on the steps before, of which a share is kept by the
    * ease of a cut sip's walk home (`GLASS_CARRY`). Set to nothing in each draw and read in the same draw.
@@ -1423,6 +1429,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     /** The newest pose's steps into its mix and the mix's length (the chain's first link), -1 with no plain chain. */
     let mixTopElapsed = -1;
     glassCarry.set(0, 0, 0);
+    glassWayBack = 0;
     let mixTopSteps = TRANSITION_BLEND_STEPS;
     // B5516 (2): a start eased only because the look went further down the list (B5498 (1)) lays its share by
     // the walks' ramp (`homeShare01`), whose greatest step is 0.133 of the gap where the mix's own is 0.158:
@@ -1924,7 +1931,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           const justBack = cutReachJust(back);
           const wideBack = cutReachWide();
           if (sipRig.clearStandingGlass(safeWorld, shareBack, justBack, wideBack)) {
-            wristGuard.apply();
+            const wayBack = wristGuard.apply();
+            if (back === 1) glassWayBack = wayBack;
             sipRig.clearStandingGlass(safeWorld, shareBack, justBack, wideBack);
             liftBlendClearance("L");
             root.updateMatrixWorld(true);
@@ -2528,7 +2536,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         leftHand!.getWorldPosition(glassFrom);
       }
       if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn)) {
-        wristGuard.apply();
+        wristGuard.apply(glassWayBack);
         sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn);
         liftBlendClearance("L");
       }
@@ -2538,7 +2546,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           reachWrist(reachArms[0]!, _v.copy(glassFrom).add(glassCarry));
           liftBlendClearance("L");
           if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn)) {
-            wristGuard.apply();
+            wristGuard.apply(glassWayBack);
             sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn);
             liftBlendClearance("L");
           }
