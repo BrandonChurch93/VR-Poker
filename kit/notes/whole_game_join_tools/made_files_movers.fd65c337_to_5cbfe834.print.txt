@@ -1,0 +1,68 @@
+Made files moved by the link fd65c337e2540c236067758b9b71bb2d751e04e8 (faces' 66f0d01859b0300083367d7dddb650cebe168d15), leaf by leaf.
+Before: fd65c337. After: the join's own 5cbfe8340b71b30a25866e28c427f198f3d63a50. Made by the join's made-files command; read by a python walk of every leaf.
+
+src/scenes/men/holds.measured.json: 14 leaves differ of 489
+  Vince/film/vince.action.sip.1/rimThroughLipsMostMm: -6.1 -> -5.6
+  Vince/film/vince.action.sip.1/rimToLipsLeastMm: 0.2 -> 0.5
+  Vince/film/vince.action.sip.1/rimToLipsSignedMm: 0.2 -> 0.5
+  Vince/film/vince.action.sip.2/rimThroughLipsMostMm: -6.1 -> -5.6
+  Vince/film/vince.action.sip.2/rimToLipsLeastMm: 0.2 -> 0.5
+  Vince/film/vince.action.sip.2/rimToLipsSignedMm: 0.2 -> 0.5
+  Vince/rough/vince.action.sip.1/rimThroughLipsMostMm: -4.3 -> -4.6
+  Vince/rough/vince.action.sip.1/rimThroughLipsStep: 28 -> 23
+  Vince/rough/vince.action.sip.1/rimToLipsLeastMm: 0.1 -> 1
+  Vince/rough/vince.action.sip.1/rimToLipsSignedMm: 0.1 -> 1
+  Vince/rough/vince.action.sip.2/rimThroughLipsMostMm: -4.3 -> -4.6
+  Vince/rough/vince.action.sip.2/rimThroughLipsStep: 28 -> 23
+  Vince/rough/vince.action.sip.2/rimToLipsLeastMm: 0.1 -> 1
+  Vince/rough/vince.action.sip.2/rimToLipsSignedMm: 0.1 -> 1
+
+src/scenes/men/lips.measured.json: 48 leaves differ of 243
+  Vince/film/lipsAtHomeM/0: -0.0011 -> -0.0008
+  Vince/film/lipsAtHomeM/2: 1.1513 -> 1.152
+  Vince/film/lipsFromEyesM/0: -0.0012 -> -0.0009
+  Vince/film/lipsFromEyesM/2: -0.1247 -> -0.124
+  Vince/film/lipsInHeadMm/0: -1.2 -> -1
+  Vince/film/lipsInHeadMm/1: -109.8 -> -109.1
+  Vince/film/lipsInHeadMm/2: 175.9 -> 175.6
+  Vince/film/sips/vince.action.sip.1/lipsM/0: -0.0126 -> -0.0124
+  Vince/film/sips/vince.action.sip.1/lipsM/1: -0.2113 -> -0.211
+  Vince/film/sips/vince.action.sip.1/lipsM/2: 1.2278 -> 1.2285
+  Vince/film/sips/vince.action.sip.1/moveM/0: 0.0003 -> 0.0005
+  Vince/film/sips/vince.action.sip.1/moveM/1: 0 -> 0.0003
+  Vince/film/sips/vince.action.sip.1/moveM/2: -0.0002 -> 0.0005
+  Vince/film/sips/vince.action.sip.1/rimLowestToLipsMm: 0.3 -> 0.7
+  Vince/film/sips/vince.action.sip.1/rimNearestToLipsMm: 0.3 -> 0.6
+  Vince/film/sips/vince.action.sip.2/lipsM/0: -0.0126 -> -0.0124
+  Vince/film/sips/vince.action.sip.2/lipsM/1: -0.2113 -> -0.211
+  Vince/film/sips/vince.action.sip.2/lipsM/2: 1.2278 -> 1.2285
+  Vince/film/sips/vince.action.sip.2/moveM/0: 0.0003 -> 0.0005
+  Vince/film/sips/vince.action.sip.2/moveM/1: 0 -> 0.0003
+  Vince/film/sips/vince.action.sip.2/moveM/2: -0.0002 -> 0.0005
+  Vince/film/sips/vince.action.sip.2/rimLowestToLipsMm: 0.3 -> 0.7
+  Vince/film/sips/vince.action.sip.2/rimNearestToLipsMm: 0.3 -> 0.6
+  Vince/rough/lipsAtHomeM/0: -0.0009 -> -0.0006
+  Vince/rough/lipsAtHomeM/1: -0.1877 -> -0.1884
+  Vince/rough/lipsAtHomeM/2: 1.1511 -> 1.1516
+  Vince/rough/lipsFromEyesM/0: -0.001 -> -0.0007
+  Vince/rough/lipsFromEyesM/1: -0.0167 -> -0.0174
+  Vince/rough/lipsFromEyesM/2: -0.1249 -> -0.1244
+  Vince/rough/lipsInHeadMm/0: -1 -> -0.7
+  Vince/rough/lipsInHeadMm/1: -110.6 -> -109.8
+  Vince/rough/lipsInHeadMm/2: 174.6 -> 175.1
+  Vince/rough/sips/vince.action.sip.1/lipsM/0: -0.0123 -> -0.0121
+  Vince/rough/sips/vince.action.sip.1/lipsM/1: -0.21 -> -0.2105
+  Vince/rough/sips/vince.action.sip.1/lipsM/2: 1.227 -> 1.2278
+  Vince/rough/sips/vince.action.sip.1/moveM/0: -0.0004 -> -0.0002
+  Vince/rough/sips/vince.action.sip.1/moveM/1: 0.0001 -> -0.0004
+  Vince/rough/sips/vince.action.sip.1/moveM/2: 0.0001 -> 0.0009
+  Vince/rough/sips/vince.action.sip.1/rimLowestToLipsMm: 0.4 -> 1
+  Vince/rough/sips/vince.action.sip.1/rimNearestToLipsMm: 0.3 -> 1
+  Vince/rough/sips/vince.action.sip.2/lipsM/0: -0.0123 -> -0.0121
+  Vince/rough/sips/vince.action.sip.2/lipsM/1: -0.21 -> -0.2105
+  Vince/rough/sips/vince.action.sip.2/lipsM/2: 1.227 -> 1.2278
+  Vince/rough/sips/vince.action.sip.2/moveM/0: -0.0004 -> -0.0002
+  Vince/rough/sips/vince.action.sip.2/moveM/1: 0.0001 -> -0.0004
+  Vince/rough/sips/vince.action.sip.2/moveM/2: 0.0001 -> 0.0009
+  Vince/rough/sips/vince.action.sip.2/rimLowestToLipsMm: 0.4 -> 1
+  Vince/rough/sips/vince.action.sip.2/rimNearestToLipsMm: 0.3 -> 1
