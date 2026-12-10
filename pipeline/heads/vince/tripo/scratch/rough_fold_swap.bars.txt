@@ -1,0 +1,76 @@
+rough_fold_swap.bars.txt  --  A DRAFT FOR THE LEAD TO READ. NOT IN FORCE. No trial exists, no make, no draw, nothing placed.
+Written by /root/vince_head_second, Dec 9, 2026, 8:05:15 PM MT (clock read), on agent/head-vince-rough-fold-bars over b79ccfcb.
+The lead opens it or shuts it; until his word no tool is run in its trial mode. No bar here is reworded after a number is
+read against it.
+
+WHAT THE ITEM IS
+  Row A of the lead's B4193 (2), tests/faces.head.vince.test.ts: "at the laugh's still, no two triangles of the skin within
+  10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself". On a head built by
+  fit_head.py the row stands on rough as an expected failure (it.fails). NOT MET by name on rough; film reads 0.
+
+SAID BEFORE ANY BAR
+  The tool exists already and is not mine: pipeline/heads/vince/tripo/scratch/fold_pair.py, the first builder's, on
+  agent/head-vince. It has a print mode that writes nothing and a trial mode that writes a pair. Rule (e) asks bars before
+  any tool; here the tool is older than this file. Only its print mode has been run by me.
+  The numbers below were read BEFORE this file, as that tool's SUMS on the placed pair (film blob ce2108cb, 9,989,532 B;
+  rough blob b8de1b3f, 3,539,896 B), print at scratch/vince_head_second-tools,
+  scratch/vince_head_second/fold_read/fold_pair.b79ccfcb.placed.print.txt, 8:02:15 PM MT. They are a sum's numbers, not a
+  make's and not a draw's.
+
+WHAT IS MEASURED ALREADY (read before this file)
+  rough, the band: 26 points, 32 sides two triangles share. Over 90 degrees: 0 at rest, 1 at the laugh: 167.0 degrees
+  between triangles 4022 [1689, 1776, 1767] and 4023 [1689, 1767, 1870]; 6.3 at rest. Triangle 4022 is 1.72 mm2 at rest;
+  point 1776 lies 0.47 mm off the side 1689 to 1767; jawOpen at 1 takes it 3.56 mm further down than that side.
+  With jawOpen taken out of the laugh: 29.9. jawOpen alone: 105.3 at 0.15, 145.2 at 0.50, 144.1 at 1.00.
+  The swap by the sum: the laugh's band 0 over 90, 0 over 60, greatest 44.9 (triangles 1609 and 4110); the two new
+  triangles 8.21 and 6.84 mm2 at rest, facing within 1.7 and 0.8 degrees of the old 4023 at rest; jawOpen alone at 1: 83.7.
+  (The old two's areas at rest sum to 15.06 mm2, the new two's to 15.05, by the print's rounded numbers: F3's 0.05 mm2
+  and 2.0 degrees are written with these in sight.)
+  NOT mended by the swap, by the same sum, each shape alone at 1: the band still passes 90 with mouthClose 131.0,
+  viseme_PP 107.5, viseme_FF 91.1 and vince_toothpickBite 94.3. Row A reads the laugh's still only.
+  Row B on rough today (lower_edge_normals.py, 8:03:20 PM MT): stored normals over 20 degrees off the laugh's own surface
+  at 2 of 26 points, greatest 55.6.
+
+THE CHANGE PROPOSED (one, and nothing else)
+  In the rough head file alone, in the head mesh's list of triangles (accessor 18, 37,938 numbers of 2 bytes): triangles
+  4022 and 4023 become [1776, 1767, 1870] and [1776, 1870, 1689]: the same four points, the side 1689 to 1767 given up
+  for the side 1776 to 1870. Six numbers, 12 bytes at most.
+  Nothing else: no point, no place, no shape row, no normal, no tangent, no colour, no texel, no UV, no node, no extras.
+  Film's file is not touched: film stays 9,989,532 B against 10,000,000 B, spare 10,468 B; no byte is added.
+  The tool's other mends ("jaw", "side", "both") are not proposed: "jaw" leaves the fold by the sum (137.8); "side" moves a
+  point 1.42 mm at the laugh. There is no second form.
+
+BARS (each MET or NOT MET; "today" is the placed pair)
+  F1  THE ROW, rough, by the test's own code at the laugh's still: 0 sides over 90 degrees. The row stands as it.fails:
+      when its number is met the gate prints that row red as a failure expected and not had. That red is this bar MET,
+      said by name; the row's word is changed only on the lead's word and by the test's owner.
+  F2  THE FILE: against the placed rough file the trial's file has the same count of bytes (3,539,896) and differs in no
+      byte outside the 12 bytes of triangles 4022 and 4023 in the triangles' list. Film: byte for byte the placed file.
+  F3  THE SAME SKIN AT REST: the two new triangles hold the same four points; the sum of their areas at rest is within
+      0.05 mm2 of the old two's sum, and each faces within 2.0 degrees of the old 4023 at rest.
+  F4  NO OTHER FOLD MADE: with each of the 68 shapes alone at 1, and at the laugh's still, the band's count of sides over
+      90 degrees is no greater than today's for that shape. (Not summed for all 68 before this file.)
+  F5  ROW B IS NOT PAID FOR IT, rough: stored normals over 20 degrees off the laugh's own surface at no more than today's
+      2 points, and the greatest no greater than today's 55.6. (Not summed with the swap before this file.)
+  F6  THE TESTS: npx tsc --noEmit exit 0; tests/faces.head.vince whole: no row green today turns red; the red rows are
+      today's by name and row A on rough beside them as F1 says. The gate (gate5.sh, alone): today's red rows by name and
+      none new but that one. The joiner's three, each alone with its time (B446).
+  F7  THE LOOK FROM THE SEAT, rough, seat1 at 1280 x 720 (B5066), ONE draw at rest and ONE at the laugh (C6.21), one at a
+      time, against the placed pair's stills: no px differs by more than 8 levels outside the box of the four points' px
+      on that still grown by 2 px on every side. The count and the greatest inside the box are printed, with no bar.
+  F8  THE BLIND SHEET, through /root/sheet_clerk: one PNG at drawn size, the cells placed by lot, one row the same cell
+      twice, nothing on it naming a cell; the key to the lead alone. The readers' answers go to the lead as they come.
+  F9  WHAT IS NOT CLAIMED: the four shapes above that fold the band alone at 1, row B on both tiers, and every other item
+      NOT MET by name today stay as they are; the trial may not claim one and may not move one unsaid.
+  F10 NOTHING IS PLACED OR NAMED before the gate, the sheet, the mails to /root/faces_owner_nine and
+      /root/mouth_inside_builder, and the lead's word.
+
+UNKNOWN TODAY
+  Whether any file of the first mouth's fit or of the pins names a triangle of rough by its number (the pins' files name
+  points; I have not read the fit's). Whether a reader sees the pair of triangles at all from the seat (about 2.1 mm a px
+  there). What the first builder's own trial of this tool came to: not in the commits my clone holds.
+
+THE ORDER, if opened
+  these bars in force (a commit of words) -> the print on the placed pair by the tool's print mode (a commit) -> the ONE
+  make in /tmp, on the trial's own branch -> F2 to F5 by the files -> ONE draw at a time (F7) -> the gate (F6) -> the sheet
+  (F8) -> the mails of rule (i) -> the lead's ruling. Nothing is placed before that.
