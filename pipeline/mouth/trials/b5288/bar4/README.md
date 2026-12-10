@@ -38,3 +38,16 @@ hollowsWallKeptInTheHeadByItsTriangles), a change of the piece's shape in a fit.
 
 A slip, said: bar4.py's first print carried the old find's px numbers into this draw as if the stills were one camera; they are not (seat6 aims at the
 mouth). The line was taken out before any number of it was reported, and the print kept is the second run's.
+
+## The same read on the files left NOT DONE (bar4r.py, bar4r.out), 5:17 PM MT. By files alone; no lit still read
+
+| file | the control (px that differ from the shares in hand) | THROUGH at the close view | PAST BACK | THROUGH at the seat's size |
+| --- | --- | --- | --- | --- |
+| film, the carried file e681627e (run again) | 0 of 6,666 | 1.7 px in area on 7 px, 1 half or more (the same lump) | 0 | 0.06 px in area on 2 px |
+| film, the made file of the tongue trial 30fd4eeb | 0 of 6,666 | 1.7 px in area on 7 px, 1 half or more (the same lump, the same rows) | 0 | 0.06 px in area on 2 px |
+| film, the placed file (sha256 e46e8164, blob ce2108cb) | 0 of 6,666 | 0 | 0 | 0 |
+| rough, the carried file ad91a0d7 | 0 of 6,666 | 0 | 0 | 0 |
+| rough, the placed file (sha256 cf2fda54, blob b8de1b3f) | 0 of 6,666 | 0 | 0 | 0 |
+
+All MEASURED. So at the widest speech the 7 px are the fit's own on film alone: the placed film file and both rough files read 0, and the made file
+reads as the carried one (the STATED line of point 5 above is now MEASURED). The laugh is still NOT DONE by this read.
