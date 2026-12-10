@@ -678,3 +678,13 @@ State at 12:29 PM MT, Dec 9:
   build; the lead rules. Rows 2, 3: no build before the light's
   part is put to the light. The four rough lids rows: NOT MET
   by name.
+
+- 1:00 AM MT, Dec 10: B5719 (12:49 AM): (1) and (2) are read and
+  in NOT_MET.md (the join over the notch is in Brandon's file;
+  the stepped edges stay at twice the px). Next by B5719 (3):
+  read the copy's dip of the upper lip's lower edge in px, mail
+  the number, then the ONE trial as words with its forecast
+  against the pin's 0.5 mm; then on scratch unless the lead says
+  no. (4) more tooth: nothing until an answer comes through the
+  lead. Stills on scratch: /dev/shm/g/notch, /dev/shm/g/px2.
+  Next queue number 1009.

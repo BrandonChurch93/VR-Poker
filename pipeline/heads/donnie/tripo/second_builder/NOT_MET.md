@@ -1367,3 +1367,36 @@ the 21 columns round the notch (x 655 to 675):
 
 So the join is in his file, not made by this build. By B970 the
 shape and paint at rest are his file's: no trial of mine.
+
+## The stepped edges: the still as drawn against twice the px, halved (1:00 AM MT, Dec 10)
+
+B5719 (2). The standing fitted film (c2ba657f) over the second
+mouth's tree, the laugh's peak, gl, the seat, 26.3, drawn at
+1600 x 900 and at 3200 x 1800 and halved by the mean of 2 x 2 px
+(draws at 3a541493c, reader 3ba59ae08, proof at cfc8e4467). The
+1600 x 900 still differs from sheet m502's own still in 0 px.
+MEASURED:
+
+- the mustache's lower edge (x 720 to 890, y 505 to 525; 3,400
+  px): 578 px differ by over 8, 28 by over 24 (greatest 40); of
+  the 578, 295 lie at or beside an edge px and 283 away from
+  every edge px (inside the mustache's paint);
+- the upper lip's lower edge over the teeth (x 725 to 885, y 525
+  to 538; 2,080 px): 48 px differ by over 8, 1 by over 24
+  (greatest 44); 47 of the 48 at or beside an edge px;
+- the greatest Lum step down a column, the median over the
+  columns: the mustache's edge 99.17 as drawn and 107.68 twice
+  halved; the lip's edge 43.99 and 45.26. The step does not fall
+  when the still is drawn at twice the px and halved.
+
+So by these counts the hard step at the two edges is not made
+by the drawer's one draw a px: it stays at twice the px. It is
+the film's own (its paint and shape at the edges) or the
+light's; which of those is UNKNOWN. The page's capture asks its
+drawer for no smoothing (src/capture/api.ts line 168, antialias
+false; MEASURED by reading the line); whether it draws more than
+one sample a px by other means is UNKNOWN.
+
+B5726 (the lead, 12:59 AM) corrects a number quoted above in
+the four finds: the tooth showing is 0.466 to 0.544 against the
+copy's 0.342 to 0.365 (not 0.551 and 0.370).

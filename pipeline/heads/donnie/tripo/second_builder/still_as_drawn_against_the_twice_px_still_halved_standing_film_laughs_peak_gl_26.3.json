@@ -1,0 +1,208 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/still_as_drawn_against_the_twice_px_still_halved.py",
+ "says": "B5719 (2): the standing fitted film (c2ba657f) over the second mouth's tree (c72fe573a) at the laugh's peak, gl, the seat, 26.3 handed to setCamera, drawn by ring_still.mjs at 1600 x 900 and at 3200 x 1800 (stills_by_jobs_at_a_px_size.sh at 3a541493c; the same state and seed); the box is sheet m502's cell at 26.3; the 1600 x 900 still differs from the sheet's own still in 0 px (read inline by the second builder); no bar",
+ "checkout": {
+  "commit": "cfc8e44672137c861bf36f57561a48580673d32c",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "rule": {
+  "halving": "the mean of 2 x 2 px of the twice-px still, each channel alone, on the 8 bit numbers, rounded",
+  "edgeLumStep": 24.0,
+  "lum": "0.2126 R + 0.7152 G + 0.0722 B",
+  "differing": "the greatest channel difference of a px"
+ },
+ "asDrawn": {
+  "file": "w7S.film.laugh.1600x900.png",
+  "sha256": "8f68470fd89c6388002b16be27ec4685720454d2882b4e2f55c0adf59bc4ec4c",
+  "px": [
+   1600,
+   900
+  ],
+  "checkout": {
+   "commit": "c72fe573a525dcc419539e0a7041cc4f34f98bbe",
+   "parents": [
+    "f0e620d0a0555d933f4b035a2eb6a5676988c6f2"
+   ],
+   "filesThatDifferFromTheCommit": 0
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "headSha256InItsRecord": "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f",
+  "tool": "pipeline/heads/donnie/tripo/ring_still.mjs",
+  "drawerAsked": "gl",
+  "face": {
+   "name": "laughPeakA62f",
+   "shapes": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "shapesSetOnHowManyMeshes": {
+    "jawOpen": 2,
+    "mouthSmileLeft": 2,
+    "mouthSmileRight": 2,
+    "mouthLowerDownLeft": 2,
+    "mouthLowerDownRight": 2,
+    "mouthUpperUpLeft": 1,
+    "mouthUpperUpRight": 1,
+    "browInnerUp": 1,
+    "browOuterUpLeft": 1,
+    "browOuterUpRight": 1,
+    "cheekSquintLeft": 1,
+    "cheekSquintRight": 1
+   },
+   "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+  }
+ },
+ "twice": {
+  "file": "w7S.film.laugh.3200x1800.png",
+  "sha256": "b5fe33913b8ed444a91314ab7836e2b5ba8ec84b30354f9c345213859ed26853",
+  "px": [
+   3200,
+   1800
+  ],
+  "checkout": {
+   "commit": "c72fe573a525dcc419539e0a7041cc4f34f98bbe",
+   "parents": [
+    "f0e620d0a0555d933f4b035a2eb6a5676988c6f2"
+   ],
+   "filesThatDifferFromTheCommit": 0
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "headSha256InItsRecord": "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f",
+  "tool": "pipeline/heads/donnie/tripo/ring_still.mjs",
+  "drawerAsked": "gl",
+  "face": {
+   "name": "laughPeakA62f",
+   "shapes": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "shapesSetOnHowManyMeshes": {
+    "jawOpen": 2,
+    "mouthSmileLeft": 2,
+    "mouthSmileRight": 2,
+    "mouthLowerDownLeft": 2,
+    "mouthLowerDownRight": 2,
+    "mouthUpperUpLeft": 1,
+    "mouthUpperUpRight": 1,
+    "browInnerUp": 1,
+    "browOuterUpLeft": 1,
+    "browOuterUpRight": 1,
+    "cheekSquintLeft": 1,
+    "cheekSquintRight": 1
+   },
+   "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+  }
+ },
+ "box": {
+  "name": "box",
+  "box": [
+   650,
+   440,
+   950,
+   680
+  ],
+  "px": 72000,
+  "pxDifferingOver0": 45817,
+  "pxDifferingOver8": 2313,
+  "pxDifferingOver24": 398,
+  "greatestDifference": 111.0,
+  "edgePxOfTheStillAsDrawn": 5510,
+  "pxAtOrBesideAnEdgePx": 10593,
+  "ofThePxDifferingOver8AtOrBesideAnEdgePx": 1604,
+  "ofThePxDifferingOver8AwayFromEveryEdgePx": 709,
+  "medianOverTheColumnsOfTheGreatestLumStepDownAColumn": {
+   "asDrawn": 115.09,
+   "twiceHalved": 117.34
+  }
+ },
+ "bands": [
+  {
+   "name": "the mustache's lower edge",
+   "box": [
+    720,
+    505,
+    890,
+    525
+   ],
+   "px": 3400,
+   "pxDifferingOver0": 2967,
+   "pxDifferingOver8": 578,
+   "pxDifferingOver24": 28,
+   "greatestDifference": 40.0,
+   "edgePxOfTheStillAsDrawn": 640,
+   "pxAtOrBesideAnEdgePx": 1110,
+   "ofThePxDifferingOver8AtOrBesideAnEdgePx": 295,
+   "ofThePxDifferingOver8AwayFromEveryEdgePx": 283,
+   "medianOverTheColumnsOfTheGreatestLumStepDownAColumn": {
+    "asDrawn": 99.17,
+    "twiceHalved": 107.68
+   }
+  },
+  {
+   "name": "the upper lip's lower edge over the teeth",
+   "box": [
+    725,
+    525,
+    885,
+    538
+   ],
+   "px": 2080,
+   "pxDifferingOver0": 1572,
+   "pxDifferingOver8": 48,
+   "pxDifferingOver24": 1,
+   "greatestDifference": 44.0,
+   "edgePxOfTheStillAsDrawn": 516,
+   "pxAtOrBesideAnEdgePx": 1035,
+   "ofThePxDifferingOver8AtOrBesideAnEdgePx": 47,
+   "ofThePxDifferingOver8AwayFromEveryEdgePx": 1,
+   "medianOverTheColumnsOfTheGreatestLumStepDownAColumn": {
+    "asDrawn": 43.99,
+    "twiceHalved": 45.26
+   }
+  }
+ ]
+}
