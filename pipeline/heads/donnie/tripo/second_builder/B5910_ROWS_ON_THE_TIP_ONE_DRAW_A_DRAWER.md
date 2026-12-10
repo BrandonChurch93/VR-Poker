@@ -124,3 +124,40 @@ eye's speck on rough stays UNKNOWN by measure.
 With every differing px taken as ball (lid_page_rows.py) the far eye
 reads, gl: rough 144 px, 1.5, 0.5, crossed 5; film 140 px, 1.0, 1.0,
 crossed 4. The near eye reads crossed 0 on both.
+
+## The cards look and the blink on film, swiftshader (MEASURED, job 1098)
+
+| row | tip ss | own | on the tip |
+|---|---|---|---|
+| cards look, far eye, two px inside the ends, film | 9 columns, 1.5, 3.5, crossed 4 | 9 columns, 1.0, 0.5, 0 | NOT MET (as on gl) |
+| the same with the lamp's 57 px left out | 1.5, 1.5, crossed 0 | | edges still over 1.3 |
+| cards look, ball seen away from the opening, film | 0 | 0 | MET |
+| blink, ball px showing, film | 0, 0 | 0, 0 | MET |
+| cards look, far eye, rough, lamp reader | leaves out 0 px: 1.0, 3.0, crossed 6 | | as by the mark |
+
+The own record of the held look, the cards look and the blink
+(lid_edge_on_the_page_26_3.json, heads 0ede6f9a and ecafd11e) does
+not write its drawer; STATED from my notes: swiftshader.
+
+## (3) again, with both drawers: NOT MET on the tip and not on my own tree, worst first
+
+1. shapes.test, 22 rows (job 1091). Cause: neither box nor head; the
+   chin records pin the faces' file A6.79.json as d61e1f9c, the
+   joined line holds abb95309.
+2. Cards look, far eye, two px inside the ends, film: 1.5, 3.5,
+   crossed 4 on gl and on ss (own 1.0, 0.5, 0). Cause: neither. The
+   box holds the eye, the bytes are the same; a bright speck lies on
+   the ball on the tip. With the lamp's 57 px left out: 1.5, 1.5,
+   crossed 0 on both drawers.
+3. The same row on rough: gl 1.0, 3.0, crossed 5; ss 1.0, 3.0,
+   crossed 6 (own 1.0, 0.5, 0). Box holds. Speck seen; the lamp
+   reader leaves out 0 px: its part is UNKNOWN by measure.
+4. Blink, rough, ball px showing: ss 2 and 1 (own 1 and 0); gl 0
+   and 0. One drawer alone. Cause: neither named; UNKNOWN.
+5. Lid edge, held look, rough, near eye's upper edge: ss 2.0 at
+   column 711 (own 1.0); gl 1.0. One drawer alone. Cause: UNKNOWN;
+   the reader finds the eye itself.
+6. head.test, 1 row: teeth_upper's cast word on the tip's own film.
+
+No row's box has moved off its part at the tip's turn. No read names
+a cause in the head file itself: the one build stays unspent.

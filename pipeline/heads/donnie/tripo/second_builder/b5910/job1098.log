@@ -34,3 +34,8 @@ PART laughf.ss done 9:41:45 AM
 cards.rough.ss exit 0 9:42:37 AM
 blink.rough.ss exit 0 9:43:29 AM
 pagerows rough ss exit 0 9:43:39 AM
+cards.film.ss exit 0 9:49:47 AM
+blink.film.ss exit 0 9:55:50 AM
+pagerows film ss exit 0 9:56:00 AM
+PART cards.ss done 9:56:00 AM
+trees: j3 0 main-tracked 0 files differing; free 2815 MB; parts held.ss laughr.ss ear.ss laughf.ss cards.ss done 9:56:00 AM
