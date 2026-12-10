@@ -1,0 +1,6 @@
+stamp "PR110 begins: ea76e03e: build, then tests/page.b3198-portraits.test.ts alone in the browser project (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step ea76e03e5e66dcc887ca2289add74dfab0f0b201 l_t80_z130m_co none
+B110=$(date +%s); npm run build > /tmp/n20_B_build_ea76e03e.log 2>&1; stamp "build on ea76e03e exit $? ($(( $(date +%s) - B110 )) s; free $(df -m / | tail -1 | awk '{print $4}') MB; stamp $(tr -d '\n' < dist.stamp.json | cut -c1-140); status lines $(git status --short | wc -l))"
+sleep 10
+step ea76e03e5e66dcc887ca2289add74dfab0f0b201 l_t80_z130m_portraits browser tests/page.b3198-portraits.test.ts
+stamp "PR110 ends (free $(df -m / | tail -1 | awk '{print $4}') MB; status: $(git status --short | tr '\n' ';' | cut -c1-120))"
