@@ -1,0 +1,11 @@
+file 3142148 B, sha256 ad91a0d7e99d875f7379938c4981c598e092433d44a2c48cfe1772d5a2ce6e7e
+mesh 3 'head' primitives 1
+rows 6240 triangles 10302 POSITION kind 5126 normalized False attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0', 'TEXCOORD_1', '_PART']
+node 'head' translation None rotation None scale None matrix None
+triangle 9874 rows [5973, 5972, 5970]
+row 5973 POSITION as stored x +0.027196 y -0.119445 z -0.011097  _PART [2.0]
+row 5972 POSITION as stored x +0.025895 y -0.119543 z -0.001970  _PART [2.0]
+row 5970 POSITION as stored x +0.037234 y -0.119443 z -0.009693  _PART [2.0]
+the triangle's middle as stored x +0.030108 y -0.119477 z -0.007587
+its three sides as stored ['0.009219', '0.013719', '0.010135']
+_PART values and row spans: [(0, 0, 5656, 4135), (1, 5691, 5844, 154), (2, 5897, 6050, 154), (3, 6103, 6164, 62), (4, 5845, 6102, 104), (5, 6165, 6239, 75), (6, 1937, 5690, 1496), (7, 27, 5184, 60)]
