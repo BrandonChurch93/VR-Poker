@@ -1,0 +1,22 @@
+old b48f5f03 against base 1b847a62, the draw head, point for point (same count True, rest places the same at every point: False, parts the same: True)
+shapes whose steps differ between the two files: 18 of 67
+  jawOpen: 713 points, most 7.575 mm; of them skin 213, piece 500
+  mouthSmileLeft: 25 points, most 1.433 mm; of them skin 0, piece 25
+  mouthSmileRight: 4 points, most 1.010 mm; of them skin 0, piece 4
+  mouthLowerDownLeft: 164 points, most 6.783 mm; of them skin 94, piece 70
+  mouthLowerDownRight: 201 points, most 6.640 mm; of them skin 98, piece 103
+  viseme_PP: 412 points, most 0.041 mm; of them skin 0, piece 412
+  viseme_TH: 416 points, most 0.202 mm; of them skin 0, piece 416
+  viseme_DD: 412 points, most 0.088 mm; of them skin 0, piece 412
+  viseme_kk: 416 points, most 0.136 mm; of them skin 0, piece 416
+  viseme_CH: 412 points, most 0.083 mm; of them skin 0, piece 412
+  viseme_SS: 411 points, most 0.027 mm; of them skin 0, piece 411
+  viseme_nn: 412 points, most 0.061 mm; of them skin 0, piece 412
+  viseme_RR: 412 points, most 0.086 mm; of them skin 0, piece 412
+  viseme_aa: 703 points, most 16.885 mm; of them skin 213, piece 490
+  viseme_E: 417 points, most 0.162 mm; of them skin 0, piece 417
+  viseme_I: 416 points, most 0.067 mm; of them skin 0, piece 416
+  viseme_O: 414 points, most 0.667 mm; of them skin 0, piece 414
+  viseme_U: 412 points, most 0.087 mm; of them skin 0, piece 412
+jawOpen, skin points whose step differs: 213; base steps them farther UP than old at 145 (most +6.142 mm a whole jawOpen), farther DOWN at 66 (most -1.778 mm)
+  the points stepped farther up stand at rest y -102.8 to -89.6 mm; the points stepped farther down at y -91.4 to -83.4 mm; x -45.8 to 43.7 mm

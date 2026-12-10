@@ -1,0 +1,5 @@
+rest places, old b48f5f03 against base 1b847a62: 168 of 12499 points differ, most 2.813 mm; skin 0, piece parts {3: 0, 4: 162, 5: 6}
+skin points in the lips box (|x| < 30 mm): 237; of them the jawOpen step differs at 14
+  rest y -100 to -92 mm: 2 points; base less old, the step in y a whole jawOpen: least +0.936, median +1.052, most +1.168 mm; old step y median -27.815, base step y median -26.763 mm
+  rest y -92 to -88 mm: 11 points; base less old, the step in y a whole jawOpen: least -0.953, median +0.000, most +3.526 mm; old step y median -28.576, base step y median -25.393 mm
+  rest y -88 to -84 mm: 1 points; base less old, the step in y a whole jawOpen: least -0.111, median -0.111, most -0.111 mm; old step y median -9.497, base step y median -9.608 mm

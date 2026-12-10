@@ -1,0 +1,9 @@
+in: 15756 points in the draw head, 67 shapes, skin points in the box 1596; parts in the file [0]
+old: 12499 points in the draw head, 67 shapes, skin points in the box 420; parts in the file [0, 3, 4, 5]
+base: 12499 points in the draw head, 67 shapes, skin points in the box 420; parts in the file [0, 3, 4, 5]
+  base against old, jawOpen 0.0: of 420 skin points of base in the box, the nearest skin point of old stands 0.000 mm off at 420, over 0.05 mm at 0, over 0.5 mm at 0; median 0.000, most 0.000 mm
+  base against old, jawOpen 0.1: of 420 skin points of base in the box, the nearest skin point of old stands 0.000 mm off at 250, over 0.05 mm at 163, over 0.5 mm at 21; median 0.000, most 0.736 mm
+  base against old, jawOpen 0.2: of 420 skin points of base in the box, the nearest skin point of old stands 0.000 mm off at 250, over 0.05 mm at 167, over 0.5 mm at 61; median 0.000, most 1.472 mm
+  base against in, jawOpen 0.0: of 420 skin points of base in the box, the nearest skin point of in stands 0.000 mm off at 221, over 0.05 mm at 179, over 0.5 mm at 104; median 0.000, most 1.000 mm
+  base against in, jawOpen 0.1: of 420 skin points of base in the box, the nearest skin point of in stands 0.000 mm off at 222, over 0.05 mm at 177, over 0.5 mm at 91; median 0.000, most 0.800 mm
+  base against in, jawOpen 0.2: of 420 skin points of base in the box, the nearest skin point of in stands 0.000 mm off at 223, over 0.05 mm at 172, over 0.5 mm at 61; median 0.000, most 0.600 mm
