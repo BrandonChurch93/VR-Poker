@@ -1,0 +1,34 @@
+mn1: THE BARS, worded before any build (B5736, the lead, 1:15 AM MT Dec 10). Words only: no tool of the mouth is changed by this commit, nothing is built.
+
+THE TRIAL (the lead's words): on FILM ALONE the 14 points of the upper row near the midline (53, 54, 55, 64, 65, 66, 67, 450, 460, 461, 462, 463, 472, 473 of
+the piece, mn1_points.out on f23d5a4e) rise to the line: 2.05 mm head file (1.17 piece) over the biting edge at the midline, falling straight to 0 at
+2.0 mm head file (1.6 piece) from it. Knob upperRow.midNotchMm in Donnie's fit under film alone; absent, both files byte for byte as today. The rough piece
+is not touched. One thing changed: the depth of the notch between the two front upper teeth, on film.
+
+THE BARS. Stills of 1600 x 900 by ring_still (bcbbbe7c's page, the head file laid by --head), read by mn1_bars.py (this commit) on the sheet's cuts.
+ (i)   film, laugh's peak, close: the notch 3 to 4 px deep and 9 columns wide at most.
+ (ii)  film, laugh's peak, close: tooth showing on the notch column 18 px or under. The notch column is the one mail 226 read: the opening's middle
+       column, the middle of 3 (x 193 to 195 today). The same at the notch's own column is printed beside with no bar.
+ (iii) film, laugh's peak, close: at the two front teeth's middles (k -0.08, -0.04, +0.04, +0.08) tooth showing within 1 px of today's (21, 21, 21, 20).
+ (iv)  film, laugh's peak, close: dark band over the row 0 px in the 7 columns k -0.12 to +0.12, and 0 px of the cut differ from today's still by more
+       than 8 of 255 outside the notch's box (so the lower teeth move 0 px).
+ (v)   film row 10 of tests/world.donnie.mouthpage (no step of 3 px or more, no low point of 4 columns or fewer) still passes, the page run once with
+       DONNIE_MOUTHPAGE_FILM naming mn1's file on bcbbbe7c.
+ (vi)  film, the spoken frame A6.79 frame 171, close: no column of the row shows under 3 px of tooth. As read: no column of the upper teeth piece that
+       shows 3 px or more on today's still shows under 3 px on mn1's. (Today's still holds 1 column under 3 px, x 144, the row's end; said to the lead.)
+ (vii) the rough file from the changed tool with the knob named: sha256 695d329a..., 3,489,212 B, byte-same. With the knob absent the changed tool
+       writes film 1b847a62... (7,732,964 B) and rough 695d329a...
+ (viii) every row red today stays as it is and none is new: the film page's rows pass and fail one by one as on today's run (bcbbbe7c with 1b847a62:
+       8 failed, 8 passed of the film rows; /tmp/s95/page_read.film.log), and tests/scene.donnie.mouth-inside with mn1's film laid reads 1 failed, 15
+       passed, the same row failing.
+No bar of a row is moved; no timeout is lengthened; no expected-fail mark is added.
+
+ROWS FIRST, seen red before the build (mn1_bars.base.out, this commit; the base named twice; bcbbbe7c, film 1b847a62, stills of s104):
+ (i)  MISSED on the base: depth 2 px, width 5 columns (x 190 to 194), least low y 113 at x 192, level y 115.
+ (ii) MISSED on the base: 20 px = 0.120 W on x 193 to 195 (20 px at the notch's own column, x 191 to 193).
+ (iii), (iv), (vi) hold on the base against itself, as they must; (vi): least show over the middle fifth 6 px.
+FORECAST, said before the build: (i) depth 4, width 9; (ii) 18 or 19 px on x 193 to 195 (the notch stands 2 columns off the opening's middle), 17 to 18
+at the notch's own column; (vi) the middle column falls from 6 px to 2 or 3 px: this bar may miss.
+
+DRAWS: the three stills once each (laugh close, laugh from the seat at 70 degrees, spoken close), read first; the page's film run and mouth-inside
+only if the stills' bars hold. On a missed bar: the numbers by mail, and stop. mn1 stays on scratch, not carried, not named, either way.

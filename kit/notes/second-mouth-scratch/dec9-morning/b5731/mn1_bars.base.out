@@ -1,0 +1,9 @@
+base laugh close: W 167, mid x 194, upper teeth x 128-258, 2259 px; level y 115; the notch's least low y 113 at x 192; (i) depth 2 px, width 5 columns (x 190 to 194): MISSED
+base laugh close: (ii) tooth showing on the notch column (x 193 to 195): 20 px = 0.120 W: MISSED; beside, no bar, at the notch's own column (x 191 to 193): 20 px
+trial laugh close: W 167, mid x 194, upper teeth x 128-258, 2259 px; level y 115; the notch's least low y 113 at x 192; (i) depth 2 px, width 5 columns (x 190 to 194): MISSED
+trial laugh close: (ii) tooth showing on the notch column (x 193 to 195): 20 px = 0.120 W: MISSED; beside, no bar, at the notch's own column (x 191 to 193): 20 px
+(iii) tooth showing at k -0.08, -0.04, +0.04, +0.08: base [21, 21, 21, 20], trial [21, 21, 21, 20]: HOLDS
+(iv) dark band over the row at k -0.12 .. +0.12: base [0, 0, 0, 0, 0, 0, 0], trial [0, 0, 0, 0, 0, 0, 0]; px differing by more than 8: 0; outside the notch's box x 187-197 y 107-118: 0: HOLDS
+(vi) spoken close: base W 117, upper teeth x 144-243, 550 px, columns under 3 px: 1 ([144]); trial upper teeth x 144-243, 550 px, columns under 3 px: 1 ([144]); columns of 3 px or more on the base that show under 3 px on the trial: 0 []: HOLDS; least show over mid - 0.10 W .. mid + 0.10 W: base 6 px, trial 6 px; px differing by more than 8: 0
+laugh from the seat at 70 degrees, no bar: px differing by more than 8: 0; differing at all: 0
+BARS read here: (i) MISSED, (ii) MISSED, (iii) HOLDS, (iv) HOLDS, (vi) HOLDS
