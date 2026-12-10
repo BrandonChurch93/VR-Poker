@@ -1,0 +1,27 @@
+START 7:25:45 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b5564probe2.test.ts > probe
+seed 1 Sal (night over at tick 95916): starts 729, with a span 728, same-key rewrites 1; A lists unlike 0; B span unlike 1 first tick 1 idle since 0: the game's span undefined, by the slice of the tick before 16 (that slice: idle since 0 until 16); B lists unlike 1 first tick 1
+seed 1 Vince (night over at tick 95916): starts 335, with a span 334, same-key rewrites 1; A lists unlike 1 first tick 960; B span unlike 1 first tick 1 idle since 0: the game's span undefined, by the slice of the tick before 16 (that slice: idle since 0 until 16); B lists unlike 1 first tick 1
+seed 1 Donnie (night over at tick 95916): starts 579, with a span 578, same-key rewrites 1; A lists unlike 2 first tick 3456; B span unlike 1 first tick 1 idle since 0: the game's span undefined, by the slice of the tick before 16 (that slice: idle since 0 until 16); B lists unlike 1 first tick 1
+seed 2 Sal (night over at tick 67059): starts 512, with a span 511, same-key rewrites 1; A lists unlike 0; B span unlike 1 first tick 1 idle since 0: the game's span undefined, by the slice of the tick before 16 (that slice: idle since 0 until 16); B lists unlike 1 first tick 1
+seed 2 Vince (night over at tick 67059): starts 236, with a span 235, same-key rewrites 1; A lists unlike 1 first tick 960; B span unlike 1 first tick 1 idle since 0: the game's span undefined, by the slice of the tick before 16 (that slice: idle since 0 until 16); B lists unlike 1 first tick 1
+seed 2 Donnie (night over at tick 67059): starts 384, with a span 383, same-key rewrites 1; A lists unlike 1 first tick 3460; B span unlike 1 first tick 1 idle since 0: the game's span undefined, by the slice of the tick before 16 (that slice: idle since 0 until 16); B lists unlike 1 first tick 1
+seed 3 Sal (night over at tick 96413): starts 770, with a span 769, same-key rewrites 1; A lists unlike 0; B span unlike 1 first tick 1 idle since 0: the game's span undefined, by the slice of the tick before 16 (that slice: idle since 0 until 16); B lists unlike 1 first tick 1
+seed 3 Vince (night over at tick 96413): starts 377, with a span 376, same-key rewrites 1; A lists unlike 1 first tick 960; B span unlike 1 first tick 1 idle since 0: the game's span undefined, by the slice of the tick before 16 (that slice: idle since 0 until 16); B lists unlike 1 first tick 1
+seed 3 Donnie (night over at tick 96413): starts 604, with a span 603, same-key rewrites 1; A lists unlike 3 first tick 3456; B span unlike 1 first tick 1 idle since 0: the game's span undefined, by the slice of the tick before 16 (that slice: idle since 0 until 16); B lists unlike 1 first tick 1
+seed 1987 Sal (night over at tick 113921): starts 907, with a span 906, same-key rewrites 1; A lists unlike 0; B span unlike 1 first tick 1 idle since 0: the game's span undefined, by the slice of the tick before 16 (that slice: idle since 0 until 16); B lists unlike 1 first tick 1
+seed 1987 Vince (night over at tick 113921): starts 396, with a span 395, same-key rewrites 1; A lists unlike 1 first tick 960; B span unlike 1 first tick 1 idle since 0: the game's span undefined, by the slice of the tick before 16 (that slice: idle since 0 until 16); B lists unlike 1 first tick 1
+seed 1987 Donnie (night over at tick 113921): starts 718, with a span 717, same-key rewrites 1; A lists unlike 1 first tick 3460; B span unlike 1 first tick 1 idle since 0: the game's span undefined, by the slice of the tick before 16 (that slice: idle since 0 until 16); B lists unlike 1 first tick 1
+
+ ✓ |unit| tests/zz_b5564probe2.test.ts (1 test) 84833ms
+   ✓ probe  84831ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  02:25:46
+   Duration  87.57s (transform 2.01s, setup 0ms, import 2.55s, tests 84.83s, environment 0ms)
+
+END 0 7:27:14 PM

@@ -1,0 +1,51 @@
+START 7:35:21 PM on 688796ad79b8c74138c05afa92ebc8723840c632
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/scene.vince.actions.test.ts (4 tests | 2 skipped) 7ms
+stderr | tests/scene.vince.loading.test.ts > loading the built Vince > forwards stage.tier (film and rough) cleanly to loader and falls back to stand-in on 404
+a built file of Vince's was not found or did not join: 404 vince-body.film.glb
+
+stderr | tests/scene.vince.loading.test.ts > loading the built Vince > forwards stage.tier (film and rough) cleanly to loader and falls back to stand-in on 404
+a built file of Vince's was not found or did not join: 404 vince-body.rough.glb
+
+ ✓ |unit| tests/scene.vince.loading.test.ts (5 tests | 1 skipped) 10ms
+stderr | tests/scene.vince.body.test.ts > vince built body: shipped flag and safe fallback loading > falls back cleanly to stand-in without throwing when files are not shipped or fail to load
+a built file of Vince's was not found or did not join: Failed to parse URL from /assets/men/vince-body.film.glb
+
+stderr | tests/scene.vince.body.test.ts > vince built body: shipped flag and safe fallback loading > falls back cleanly to stand-in without throwing when files are not shipped or fail to load
+a built file of Vince's was not found or did not join: 404 vince-body.film.glb
+
+ ✓ |unit| tests/world.vince.mouth-switch.test.ts (4 tests) 12ms
+ ✓ |unit| tests/scene.vince.body.test.ts (10 tests | 2 skipped) 651ms
+     ✓ falls back cleanly to stand-in without throwing when files are not shipped or fail to load  621ms
+ ✓ |unit| tests/world.vince.sockets.test.ts (3 tests) 5ms
+stdout | tests/scene.vince.body-wholestep.test.ts > Vince's body between its whole steps, his face drawn smooth (B2864) > night.first seed 2: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the reach's (his right hold) and the talk's
+BODY WHOLESTEP Vince seed 2, his left hold: 71492 ticks read, 53619 off-step; over 0.01 mm and not told apart on 0 of them (over 5 mm 0, 1 to 5 mm 0); the largest move of all 0.84 mm at tick 66854, "idle" since 66580, line none
+BODY WHOLESTEP Vince seed 2, his right hold: 71492 ticks read, 53619 off-step; over 0.01 mm and not told apart on 0 of them (over 5 mm 0, 1 to 5 mm 0); the largest move of all 0.82 mm at tick 66854, "idle" since 66580, line none
+BODY WHOLESTEP Vince seed 2, his reach's share changes on 237 whole-step ticks and on 0 off-step ticks; his right hold over 0.01 mm on the off-step ticks it changes on (the reach's rows'): 0
+BODY WHOLESTEP Vince seed 2, his holds on the off-step ticks they stand with the talk of the tick before (the talk rows'): 3: left 0.3723 mm, right 0.3628 mm at tick 8534, "idle" since 8496, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: started, speaking, said | left 0.4625 mm, right 0.4506 mm at tick 15785, "idle" since 15784, line none, 1 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.8365 mm, right 0.8150 mm at tick 66854, "idle" since 66580, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking
+
+stdout | tests/scene.vince.body-wholestep.test.ts > Vince's body between its whole steps, his face drawn smooth (B2864) > night.first seed 1987: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the reach's (his right hold) and the talk's
+BODY WHOLESTEP Vince seed 1987, his left hold: 122309 ticks read, 91732 off-step; over 0.01 mm and not told apart on 0 of them (over 5 mm 0, 1 to 5 mm 0); the largest move of all 0.70 mm at tick 83067, "idle" since 82604, line none
+BODY WHOLESTEP Vince seed 1987, his right hold: 122309 ticks read, 91732 off-step; over 0.01 mm and not told apart on 0 of them (over 5 mm 0, 1 to 5 mm 0); the largest move of all 0.68 mm at tick 83067, "idle" since 82604, line none
+BODY WHOLESTEP Vince seed 1987, his reach's share changes on 462 whole-step ticks and on 0 off-step ticks; his right hold over 0.01 mm on the off-step ticks it changes on (the reach's rows'): 0
+BODY WHOLESTEP Vince seed 1987, his holds on the off-step ticks they stand with the talk of the tick before (the talk rows'): 5: left 0.0165 mm, right 0.0161 mm at tick 14678, "idle" since 13364, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.1229 mm, right 0.1197 mm at tick 15922, "idle" since 15380, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.6985 mm, right 0.6805 mm at tick 83067, "idle" since 82604, line none, 3 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.0714 mm, right 0.0696 mm at tick 101130, "idle" since 100912, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.6902 mm, right 0.6725 mm at tick 108154, "idle" since 108044, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking
+
+stdout | tests/scene.vince.body-wholestep.test.ts > Vince's body between its whole steps, his face drawn smooth (B2864) > night.first seed 3: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the reach's (his right hold) and the talk's
+BODY WHOLESTEP Vince seed 3, his left hold: 101814 ticks read, 76361 off-step; over 0.01 mm and not told apart on 0 of them (over 5 mm 0, 1 to 5 mm 0); the largest move of all 0.96 mm at tick 99815, "idle" since 99304, line none
+BODY WHOLESTEP Vince seed 3, his right hold: 101814 ticks read, 76361 off-step; over 0.01 mm and not told apart on 0 of them (over 5 mm 0, 1 to 5 mm 0); the largest move of all 0.93 mm at tick 99815, "idle" since 99304, line none
+BODY WHOLESTEP Vince seed 3, his reach's share changes on 439 whole-step ticks and on 0 off-step ticks; his right hold over 0.01 mm on the off-step ticks it changes on (the reach's rows'): 0
+BODY WHOLESTEP Vince seed 3, his holds on the off-step ticks they stand with the talk of the tick before (the talk rows'): 9: left 0.1499 mm, right 0.1460 mm at tick 4151, "idle" since 3628, line none, 3 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.9061 mm, right 0.8828 mm at tick 21154, "idle" since 20596, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.3999 mm, right 0.3896 mm at tick 21827, "idle" since 21448, line none, 3 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: started, speaking, said | left 0.0498 mm, right 0.0485 mm at tick 40682, "idle" since 39872, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.1849 mm, right 0.1801 mm at tick 47473, "idle" since 47468, line none, 1 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.3571 mm, right 0.3479 mm at tick 64622, "idle" since 64420, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.1433 mm, right 0.1396 mm at tick 91487, "idle" since 91308, line none, 3 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.1105 mm, right 0.1077 mm at tick 97026, "idle" since 96020, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.9577 mm, right 0.9331 mm at tick 99815, "idle" since 99304, line none, 3 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking
+
+ ✓ |unit| tests/scene.vince.body-wholestep.test.ts (9 tests) 248898ms
+     ✓ night.first seed 2: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the reach's (his right hold) and the talk's  60553ms
+     ✓ night.first seed 1987: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the reach's (his right hold) and the talk's  103096ms
+     ✓ night.first seed 3: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the reach's (his right hold) and the talk's  85235ms
+
+ Test Files  6 passed (6)
+      Tests  27 passed | 3 expected fail | 5 skipped (35)
+   Start at  02:35:23
+   Duration  251.72s (transform 3.82s, setup 0ms, import 4.89s, tests 249.58s, environment 1ms)
+
+END 0 7:39:34 PM

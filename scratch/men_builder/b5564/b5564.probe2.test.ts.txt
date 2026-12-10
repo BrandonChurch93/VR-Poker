@@ -1,0 +1,50 @@
+// PROBE ONLY (B5564), never committed: no man is drawn. Three nights; at every new `before` of a man:
+// (A) the row's writing as it stands (key = action variant since; the entry taken whole from the game's `before`);
+// (B) the entry's span from the pace mend's rule, fed with the slice as it stood after the tick BEFORE the start.
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config, clockNumbers } from "../src/core/config";
+import { BEFORES_MOST, BEFORES_STEPS } from "../src/scenes/sal/puppet/system";
+import { SAL } from "../src/scenes/sal/character";
+import { VINCE } from "../src/scenes/vince/character";
+import { DONNIE } from "../src/scenes/donnie/character";
+type B = { since: number; action: string; variant: number; line: string | null; lineSince: number; span?: number };
+const same = (x: B[], y: B[]) => x.length === y.length && x.every((e, i) => e.action === y[i]!.action && e.variant === y[i]!.variant && e.since === y[i]!.since && e.line === y[i]!.line && e.lineSince === y[i]!.lineSince && e.span === y[i]!.span);
+it("probe", () => {
+  const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
+  const MEN = [{ name: "Sal", keep: SAL.beforesKeepSteps ?? BEFORES_STEPS }, { name: "Vince", keep: VINCE.beforesKeepSteps ?? BEFORES_STEPS }, { name: "Donnie", keep: DONNIE.beforesKeepSteps ?? BEFORES_STEPS }];
+  const noMost = (starts: readonly B[], T: number, keep: number): B[] => { const list: B[] = []; let above = T; for (const s of starts) { list.push(s); if (above - s.since >= keep * k) break; above = s.since; } return list; };
+  const out: string[] = [];
+  for (const seed of [1, 2, 3, 1987]) {
+    const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = night.engine.world;
+    const st = MEN.map((m) => { const s = (world.men as any)[m.name]; return { keyA: "", listA: [] as B[], badA: 0, firstA: "", obj: null as unknown, listB: [] as B[], badB: 0, firstB: "", spanBad: 0, firstSpan: "", sameKeyRewrites: 0, starts: 0, withSpan: 0, prevSince: s.actionSince as number, prevUntil: s.actionUntil as number, prevAction: s.action as string }; });
+    while (!world.game.over) {
+      night.engine.step(1);
+      MEN.forEach((m, i) => {
+        const s = (world.men as any)[m.name]; const h = st[i]!; const b = s.before as B | null;
+        if (b) {
+          const T = s.actionSince as number;
+          const key = `${b.action} ${b.variant} ${b.since}`;
+          if (key !== h.keyA) {
+            h.keyA = key; h.listA = noMost([b, ...h.listA], T, m.keep);
+            if (!same(s.befores, h.listA.slice(0, BEFORES_MOST))) { h.badA++; if (!h.firstA) h.firstA = `tick ${world.tick}`; }
+          } else if (b !== h.obj) h.sameKeyRewrites++;
+          if (b !== h.obj) {
+            h.obj = b; h.starts++; if (b.span !== undefined) h.withSpan++;
+            const given = h.prevUntil - h.prevSince;
+            const span = Number.isFinite(given) && given > 0 ? given : undefined;
+            const fed = h.prevSince === b.since && h.prevAction === b.action;
+            if (!fed || span !== b.span) { h.spanBad++; if (!h.firstSpan) h.firstSpan = `tick ${world.tick} ${b.action} since ${b.since}: the game's span ${b.span}, by the slice of the tick before ${span} (that slice: ${h.prevAction} since ${h.prevSince} until ${h.prevUntil})`; }
+            const own: B = { action: b.action, variant: b.variant, since: b.since, line: b.line, lineSince: b.lineSince, ...(span !== undefined ? { span } : {}) };
+            h.listB = noMost([own, ...h.listB], T, m.keep);
+            if (!same(s.befores, h.listB.slice(0, BEFORES_MOST))) { h.badB++; if (!h.firstB) h.firstB = `tick ${world.tick}`; }
+          }
+        }
+        h.prevSince = s.actionSince; h.prevUntil = s.actionUntil; h.prevAction = s.action;
+      });
+    }
+    MEN.forEach((m, i) => { const h = st[i]!; out.push(`seed ${seed} ${m.name} (night over at tick ${world.tick}): starts ${h.starts}, with a span ${h.withSpan}, same-key rewrites ${h.sameKeyRewrites}; A lists unlike ${h.badA}${h.firstA ? ` first ${h.firstA}` : ""}; B span unlike ${h.spanBad}${h.firstSpan ? ` first ${h.firstSpan}` : ""}; B lists unlike ${h.badB}${h.firstB ? ` first ${h.firstB}` : ""}`); });
+    console.log(out[out.length - 3] + "\n" + out[out.length - 2] + "\n" + out[out.length - 1]);
+  }
+}, 3_600_000);

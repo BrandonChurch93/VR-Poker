@@ -1,0 +1,59 @@
+START 7:27:47 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/scene.sal.b707-sip-look.test.ts (16 tests | 1 failed | 15 skipped) 4516ms
+     ↓ eases look out over grab-6..grab, holds nil on grab..back, eases in over back..back+6, and keeps eyes on target
+     ↓ seed 1987 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+     ↓ seed 1987 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+     ↓ seed 1987 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+     ↓ seed 1987 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+     ↓ seed 1987 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+     ↓ seed 2 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+     ↓ seed 2 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+     ↓ seed 2 ticks 45000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+     ↓ seed 3 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+     ↓ seed 3 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+     ↓ seed 3 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+     ↓ seed 3 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+     ↓ seed 3 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+     × no start the most (16) lets go moves a built man: three nights, each man drawn with the game's list and with no most, wrists, holds and head the same to 0.1 mm on every puppet step (rough) 3082ms
+     ↓ the rule keeps 16 starts that fall inside each other's mix, and keeps the newest 16 where a 17th would have to be kept
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > no start the most (16) lets go moves a built man: three nights, each man drawn with the game's list and with no most, wrists, holds and head the same to 0.1 mm on every puppet step (rough)
+AssertionError: seed 1987 Vince tick 1068: the game's list is the newest 16 of the list with no most: expected [ { action: 'nod', …(5) }, …(1) ] to deeply equal [ { action: 'nod', …(5) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -10,8 +10,9 @@
+    {
+      "action": "idle",
+      "line": null,
+      "lineSince": 0,
+      "since": 0,
++     "span": 16,
+      "variant": 0,
+    },
+  ]
+
+ ❯ tests/scene.sal.b707-sip-look.test.ts:459:150
+    457|               sh.long = long;
+    458|               // The row's own writing against the game's: the game's …
+    459|               expect(s.befores, `seed ${seed} ${m.name} tick ${world.t…
+       |                                                                                                                                                      ^
+    460|               // The long list: the same, until the most first bites; …
+    461|               if (sh.list.length > BEFORES_MOST) sh.bitten = true;
+ ❯ tests/scene.sal.b707-sip-look.test.ts:444:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 skipped (16)
+   Start at  02:27:49
+   Duration  7.68s (transform 2.42s, setup 0ms, import 2.90s, tests 4.52s, environment 0ms)
+
+END 1 7:27:56 PM

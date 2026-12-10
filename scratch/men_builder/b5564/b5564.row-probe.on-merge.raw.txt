@@ -1,0 +1,26 @@
+START 7:29:26 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b5564row.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > no start the most (16) lets go moves a built man: three nights, each man drawn with the game's list and with no most, wrists, holds and head the same to 0.1 mm on every puppet step (rough)
+PROBE seed 1987 Sal before this row's first step: tick 0, since 0 until 16, before {"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}
+PROBE seed 1987 Vince before this row's first step: tick 0, since 0 until 16, before {"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}
+PROBE seed 1987 Donnie before this row's first step: tick 0, since 0 until 16, before {"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}
+PROBE seed 2 Sal before this row's first step: tick 0, since 0 until 16, before {"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}
+PROBE seed 2 Vince before this row's first step: tick 0, since 0 until 16, before {"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}
+PROBE seed 2 Donnie before this row's first step: tick 0, since 0 until 16, before {"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}
+PROBE seed 3 Sal before this row's first step: tick 0, since 0 until 16, before {"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}
+PROBE seed 3 Vince before this row's first step: tick 0, since 0 until 16, before {"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}
+PROBE seed 3 Donnie before this row's first step: tick 0, since 0 until 16, before {"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}
+PROBE span by the rule against the game's, entries unlike: 0; starts read 5011
+MEASURED befores, the three nights, every man drawn twice on every puppet step (rough; 221715 draws of two, the lists differing on 266); the most 16: seed 1987 Sal: longest 4, with no most 4, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 1987 Vince: longest 9, with no most 9, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 1987 Donnie: longest 13, with no most 13, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 2 Sal: longest 3, with no most 3, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 2 Vince: longest 11, with no most 11, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 2 Donnie: longest 13, with no most 13, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 3 Sal: longest 3, with no most 3, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 3 Vince: longest 9, with no most 9, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 3 Donnie: longest 16, with no most 19 (that length first at tick 52460), the two lists differ on 266 puppet steps, the farthest apart 0.000 mm
+
+ ✓ |unit| tests/zz_b5564row.test.ts (16 tests | 15 skipped) 328323ms
+     ✓ no start the most (16) lets go moves a built man: three nights, each man drawn with the game's list and with no most, wrists, holds and head the same to 0.1 mm on every puppet step (rough)  326881ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 15 skipped (16)
+   Start at  02:29:28
+   Duration  331.15s (transform 2.15s, setup 0ms, import 2.61s, tests 328.32s, environment 0ms)
+
+END 0 7:34:59 PM

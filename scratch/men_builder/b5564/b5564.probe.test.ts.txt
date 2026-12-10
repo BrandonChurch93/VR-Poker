@@ -1,0 +1,19 @@
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+it("probe: Vince's before, seed 1987, to tick 1100", () => {
+  const night = startNight({ preset: "night.first", seed: 1987, mode: "capture", autoplay: true });
+  const world = night.engine.world;
+  let last = "";
+  let lastObj: unknown = null;
+  const out: string[] = [];
+  for (let t = 0; t < 1100; t++) {
+    night.engine.step(1);
+    const s = (world.men as any).Vince;
+    const j = JSON.stringify(s.before);
+    if (j !== last || s.before !== lastObj) {
+      out.push(`tick ${world.tick} action ${s.action} since ${s.actionSince} until ${s.actionUntil} before ${j} sameObj ${s.before === lastObj} befores ${JSON.stringify(s.befores)}`);
+      last = j; lastObj = s.before;
+    }
+  }
+  console.log(out.join("\n"));
+});
