@@ -1,0 +1,84 @@
+THE NARROWER KEY OF THE TALK AGAINST THE WHOLE SPEAKING LIST, COUNTED (the lead's B5927 (3))
+Written 10:31 AM MT, Dec 10, by the men's glass holds' builder, beside pacekeep.cost.txt (not rewritten). No build, no key widened.
+
+WHAT THIS IS. A count on the build fa4ce337721544f8a532bbea38eb49cc4b8ff6fe plus one probe file (probes/zz.keepkeys.test.ts.txt:
+zz.keepcost with three keys counted beside each other), not a proof. Nothing is changed in what the keep answers. The six nights
+of the equal rows (night.first seeds 3, 2, 1987, 1, 4, 5), every 4th tick, each man drawn and his sum asked with the keep on and
+again with it off. tsc exit 0; 1 passed of 1; 944 s; free 2,094 MB before and after, 2,039 in the run; load before 0.20 0.61 0.78.
+A CROSSED answer is one taken from the keep on an asking whose key of the talk is another than the one it was kept under: the
+answer that would be asked fresh if that key were held.
+
+THE THREE KEYS:
+  key 0: the whole speaking list (pacekeep.cost.txt's).
+  key 1: of every entry in the list its speaker, start tick, end tick and cut tick.
+  key 2: of the OTHER men's entries alone the same four; the man's own entry never.
+  The key of B5913 (1) (the other men's four, and the man's own where the laugh's shake can apply) holds more than key 2 and
+  no more than key 1: its numbers lie between theirs. It is not counted by itself (where the laugh's shake can apply is the
+  faces' to say; STATED by read of src/faces/face.ts lines 41-62 and live.ts lines 1110, 1144, 1171 on the build: the man's own
+  entry is read where his own sound is a laugh or his line starts wordless).
+
+MEASURED, the six nights together:
+  the draws, key 0: 313,914 askings; 1,424,444 steps from the keep, 185,750 fresh on the build (11.5 in 100); crossed 222,632 in 29,874 askings;
+      fresh would be 408,382 (2.20 times; 25.4 in 100 of the steps); askings whose kept numbers differ from the fresh 498, of them with NO crossed answer 0.
+  the draws, key 1: 313,914 askings; 1,424,444 steps from the keep, 185,750 fresh on the build (11.5 in 100); crossed 222,632 in 29,874 askings;
+      fresh would be 408,382 (2.20 times; 25.4 in 100 of the steps); askings whose kept numbers differ from the fresh 498, of them with NO crossed answer 0.
+  the draws, key 2: 313,914 askings; 1,424,444 steps from the keep, 185,750 fresh on the build (11.5 in 100); crossed 208,120 in 28,468 askings;
+      fresh would be 393,870 (2.12 times; 24.5 in 100 of the steps); askings whose kept numbers differ from the fresh 498, of them with NO crossed answer 0.
+  the sums, key 0: 313,914 askings; 1,424,448 steps from the keep, 185,744 fresh on the build (11.5 in 100); crossed 222,672 in 29,884 askings;
+      fresh would be 408,416 (2.20 times; 25.4 in 100 of the steps); askings whose kept numbers differ from the fresh 493, of them with NO crossed answer 0.
+  the sums, key 1: 313,914 askings; 1,424,448 steps from the keep, 185,744 fresh on the build (11.5 in 100); crossed 222,672 in 29,884 askings;
+      fresh would be 408,416 (2.20 times; 25.4 in 100 of the steps); askings whose kept numbers differ from the fresh 493, of them with NO crossed answer 0.
+  the sums, key 2: 313,914 askings; 1,424,448 steps from the keep, 185,744 fresh on the build (11.5 in 100); crossed 208,160 in 28,478 askings;
+      fresh would be 393,904 (2.12 times; 24.5 in 100 of the steps); askings whose kept numbers differ from the fresh 493, of them with NO crossed answer 0.
+  Key 1 counts the same as key 0 in every line of the probe (72 lines, 24 a key).
+
+MEASURED, a man a night, the draws (fresh would be, times the build's; the askings that differ):
+  seed 3 Vince: key 0 and 1 2.18 times, key 2 2.13 times; 9 askings differ, with no crossed answer 0 (key 0), 0 (key 2).
+  seed 3 Donnie: key 0 and 1 2.18 times, key 2 2.04 times; 59 askings differ, with no crossed answer 0 (key 0), 0 (key 2).
+  seed 2 Vince: key 0 and 1 2.26 times, key 2 2.22 times; 23 askings differ, with no crossed answer 0 (key 0), 0 (key 2).
+  seed 2 Donnie: key 0 and 1 2.13 times, key 2 2.02 times; 46 askings differ, with no crossed answer 0 (key 0), 0 (key 2).
+  seed 1987 Vince: key 0 and 1 2.34 times, key 2 2.30 times; 10 askings differ, with no crossed answer 0 (key 0), 0 (key 2).
+  seed 1987 Donnie: key 0 and 1 2.25 times, key 2 2.16 times; 47 askings differ, with no crossed answer 0 (key 0), 0 (key 2).
+  seed 1 Vince: key 0 and 1 2.17 times, key 2 2.13 times; 2 askings differ, with no crossed answer 0 (key 0), 0 (key 2).
+  seed 1 Donnie: key 0 and 1 2.05 times, key 2 1.97 times; 102 askings differ, with no crossed answer 0 (key 0), 0 (key 2).
+  seed 4 Vince: key 0 and 1 2.28 times, key 2 2.25 times; 80 askings differ, with no crossed answer 0 (key 0), 0 (key 2).
+  seed 4 Donnie: key 0 and 1 2.20 times, key 2 2.10 times; 74 askings differ, with no crossed answer 0 (key 0), 0 (key 2).
+  seed 5 Vince: key 0 and 1 2.25 times, key 2 2.24 times; 14 askings differ, with no crossed answer 0 (key 0), 0 (key 2).
+  seed 5 Donnie: key 0 and 1 2.16 times, key 2 2.07 times; 32 askings differ, with no crossed answer 0 (key 0), 0 (key 2).
+
+MEASURED, how often each key changes in a night (every tick read; whole list / four of every entry / the other men's alone):
+  seed 3 to tick 101,814: for Vince 1,030 / 1,030 / 869, for Donnie 1,030 / 1,030 / 794.
+  seed 2 to tick 71,492: for Vince 748 / 748 / 634, for Donnie 748 / 748 / 574.
+  seed 1987 to tick 122,309: for Vince 1,254 / 1,254 / 1,080, for Donnie 1,254 / 1,254 / 975.
+  seed 1 to tick 101,286: for Vince 1,015 / 1,015 / 862, for Donnie 1,015 / 1,015 / 796.
+  seed 4 to tick 133,336: for Vince 1,385 / 1,385 / 1,195, for Donnie 1,385 / 1,385 / 1,078.
+  seed 5 to tick 97,596: for Vince 1,042 / 1,042 / 882, for Donnie 1,042 / 1,042 / 816.
+
+THE 9 PAIRS AGAINST THE KEYS (by the lists printed in pairsinput.out.txt and pairsinput6.out.txt; on the trial, which has no keep):
+  key 0 and key 1 are other between the two steps on 8 of the 9 (not on Donnie seed 3 tick 58,968, where the talk is the same
+  on both steps); key 2 is other on 6 of the 9 (the six where another man's line ended) and the same on the 3 where his own
+  line left his slice. On those 3 his slice's lineId is other (pairsseat.read.txt), and the build's own key holds it (sip.ts
+  on fa4ce337, line 597): STATED, the keeper is emptied there by the key as built. So, STATED: key 2 with the build's own key is
+  other on all 9; key 0 or 1 with the build's own key likewise.
+
+FOR EACH KEY:
+  THE EQUAL ROWS. MEASURED: under each of the three keys every asking whose kept numbers differ from the fresh took at least
+  one crossed answer (0 of 991 with none: 498 draws, 493 sums). STATED from that and from the 87 of 87 steps of
+  pacekeep.moved.txt, moved11 and moved19 (the talk's speaking alone brings the fresh number): the rows would read 0 with key 0
+  or key 1. For key 2 the count does not say less and does not say more: every differing asking would ask at least one step
+  fresh; whether every stale answer in it is a crossed one under key 2 is NOT READ, so MET is not said for key 2 nor for the
+  key of B5913 (1) between. None of this is a row run on a build: no key was built.
+  THE TWO SUM ROWS OF THE WALK FILE. On the build 6.45 and 5.15 of the bar (MEASURED before, pacekeep.miss.txt); every asking
+  over the bar is one in which the keeper was emptied, and the two most are wholly fresh already (24 and 17 steps fresh, 0 from
+  the keep). STATED by sum: a key that holds more asks fresh on more askings and on none fewer, so under key 0, 1, 2 and the
+  key between, each row's sum is not below 6.45 and 5.15 of the bar: NOT MET by sum under every one of them. The sums in
+  which a crossed answer was taken: 29,884 of 313,914 under key 0 and 1, 28,478 under key 2 (six nights).
+  THE SHARE OF STEPS READ FRESH (the draws): the build 11.5 in 100; key 0 and key 1 25.4; key 2 24.5; the key of B5913 (1)
+  between the last two. The narrower key saves 14,512 of 222,632 crossed answers (6.5 in 100 of them).
+
+HOW THE COUNT ERRS (as pacekeep.cost.txt): it counts on the build as it answers today. A key held on the step would refuse a
+crossed answer once and keep the fresh one, so a list that stays would not be counted again: over-counted in the main. Where a
+list returns to an earlier one the build's answer kept between is counted as not crossed: under-counted there.
+
+NOT READ: the key of B5913 (1) by itself; whether the equal rows read 0 under key 2; each sum row's exact sum under a key
+(only that it is not below today's); whether the game's own asking of the sum goes through the same keeper. No mend is named.

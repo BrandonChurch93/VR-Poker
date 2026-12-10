@@ -1,0 +1,149 @@
+// zz.keepkeys: zz.keepcost with THREE keys of the talk counted beside each other (the lead's B5927 (3)): the whole list, the four of
+// every entry, the other men's entries alone. The narrower key of B5913 (1) lies between the last two.
+// SCRATCH PROBE (the lead's B5908 (4)): BY READ, NO BUILD, NO KEY WIDENED. What it would cost the keep to hold the
+// talk's speaking list on each kept step (as it holds the look), counted on the build as it stands: the rows' own read
+// (night.first seeds 3, 2, 1987, 1, 4, 5 in one process, rough, every 4th tick each man drawn with the keep on and again
+// with it off, his head's sum both ways). Nothing is changed in what the keep answers: `paceKeepUnder` and
+// `paceKeptSame` of src/scenes/men/sip.ts and the faces' `turnAt` are wrapped to COUNT. Each answer, when it is kept,
+// is tagged with `talk.speaking` of the world the faces were asked under just before (JSON). An answer taken from the
+// keep on a drawing whose world's `talk.speaking` is another is a CROSSED answer: the one that would be asked fresh
+// if the speaking were held on the step. Counted for the probe's own drawings and sums with the keep on (the game's
+// own askings inside a step are not told apart). And: of the drawings (and sums) whose kept numbers differ from the
+// fresh ones, how many took NO crossed answer (those would still differ). A count on the commit plus one probe file,
+// not a proof.
+import { describe, expect, it, vi } from "vitest";
+
+const H = vi.hoisted(() => {
+  const P = { ctx: false, drawSig: ["", "", ""], askSig: ["", "", ""], hits: 0, crossed: [0, 0, 0], fresh: 0, tags: new WeakMap<object, string[]>(), patched: new WeakSet<object>() };
+  // The three keys of the talk, for one man: [0] the whole speaking list; [1] every entry's speaker, start, end and cut tick;
+  // [2] the OTHER men's entries alone, the same four of each.
+  const sigs = (speaking: unknown, man: string): string[] => {
+    const list = (Array.isArray(speaking) ? speaking : []) as { speaker: string; startTick: number; endTick: number; cutTick: number | null }[];
+    const four = (l: (typeof list)[number]): unknown[] => [l.speaker, l.startTick, l.endTick, l.cutTick];
+    return [JSON.stringify(speaking ?? null), JSON.stringify(list.map(four)), JSON.stringify(list.filter((l) => l.speaker !== man).map(four))];
+  };
+  return { P, sigs };
+});
+vi.mock("../src/faces/face", async (importOriginal) => {
+  const m = (await importOriginal()) as Record<string, unknown>;
+  const orig = m.turnAt as (i: unknown) => unknown;
+  return {
+    ...m,
+    turnAt: (input: { man: string; world: { talk?: { speaking?: unknown } } }): unknown => {
+      H.P.askSig = H.sigs(input.world.talk?.speaking, input.man);
+      return orig(input);
+    },
+  };
+});
+vi.mock("../src/scenes/men/sip", async (importOriginal) => {
+  const m = (await importOriginal()) as Record<string, unknown>;
+  const under = m.paceKeepUnder as (keeper: object, key: string, by?: unknown) => Map<number, object> | null;
+  const same = m.paceKeptSame as (was: object | undefined, before: number, band: number, sip: boolean, look: string) => boolean;
+  return {
+    ...m,
+    paceKeepUnder: (keeper: object, key: string, by: unknown = null): Map<number, object> | null => {
+      const steps = under(keeper, key, by);
+      if (steps && !H.P.patched.has(steps)) {
+        H.P.patched.add(steps);
+        const set = steps.set.bind(steps);
+        steps.set = (tick: number, kept: object): Map<number, object> => {
+          H.P.tags.set(kept, H.P.askSig);
+          return set(tick, kept);
+        };
+      }
+      return steps;
+    },
+    paceKeptSame: (was: object | undefined, before: number, band: number, sip: boolean, look: string): boolean => {
+      const ok = same(was, before, band, sip, look);
+      if (H.P.ctx) {
+        if (ok) {
+          H.P.hits++;
+          if ((was as { turn: number | null }).turn !== null) {
+            const tag = H.P.tags.get(was!);
+            for (let i = 0; i < 3; i++) if (!tag || tag[i] !== H.P.drawSig[i]) H.P.crossed[i]!++;
+          }
+        } else H.P.fresh++;
+      }
+      return ok;
+    },
+  };
+});
+
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headDrawnAt as sumDonnie } from "../src/scenes/donnie/built/headdrawn";
+import * as sip from "../src/scenes/men/sip";
+import { headDrawnAt as sumVince } from "../src/scenes/vince/built/headdrawn";
+import { readTheList } from "../src/sound/testing/listread";
+import { seatMen } from "./men.reach.helpers";
+
+const MEN = ["Vince", "Donnie"] as const;
+const SEEDS = [3, 2, 1987, 1, 4, 5] as const;
+const KEEP = (sip as unknown as { PACE_KEEP: { on: boolean; tap: unknown[] | null; kept: number; fresh: number; empty(): void } }).PACE_KEEP;
+const same = (a: unknown, b: unknown): boolean => {
+  if (typeof a === "number" || typeof b === "number") return Object.is(a, b);
+  if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return a === b;
+  for (const key of new Set([...Object.keys(a as object), ...Object.keys(b as object)])) if (!same((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key])) return false;
+  return true;
+};
+interface Count { asks: number; hits: number; crossed: number[]; fresh: number; askingsWithCrossed: number[]; differ: number; differNoCrossed: number[]; firstNoCrossed: string[] }
+const count = (): Count => ({ asks: 0, hits: 0, crossed: [0, 0, 0], fresh: 0, askingsWithCrossed: [0, 0, 0], differ: 0, differNoCrossed: [0, 0, 0], firstNoCrossed: ["", "", ""] });
+const KEYS = ["the whole speaking list", "every entry's speaker, start, end and cut tick", "the other men's entries alone (speaker, start, end, cut tick)"] as const;
+
+describe("probe: what holding the talk's speaking on each kept step would cost, counted (the lead's B5908 (4))", () => {
+  it("counts the crossed answers on the six nights", async () => {
+    await readTheList();
+    const seated = await seatMen("rough");
+    for (const seed of SEEDS) {
+      seated.enter();
+      KEEP.empty();
+      const k0 = KEEP.kept, f0 = KEEP.fresh;
+      const night = startNight({ preset: "night.first" as never, seed, mode: "capture", autoplay: true });
+      const out: Record<string, Count> = { "Vince draw": count(), "Vince sum": count(), "Donnie draw": count(), "Donnie sum": count() };
+      let ticks = 0;
+      const changes: Record<string, number[]> = { Vince: [0, 0, 0], Donnie: [0, 0, 0] };
+      const lastSig: Record<string, string[]> = { Vince: ["", "", ""], Donnie: ["", "", ""] };
+      while (!(night.engine.world as World).game.over) {
+        night.engine.step(1);
+        const w = night.engine.world as World;
+        ticks = w.tick;
+        const speaking = (w as unknown as { talk?: { speaking?: unknown } }).talk?.speaking;
+        const sigOf: Record<string, string[]> = { Vince: H.sigs(speaking, "Vince"), Donnie: H.sigs(speaking, "Donnie") };
+        for (const who of MEN) for (let i = 0; i < 3; i++) if (sigOf[who]![i] !== lastSig[who]![i]) { changes[who]![i]!++; lastSig[who]![i] = sigOf[who]![i]!; }
+        if (w.tick % 4 !== 0) continue;
+        for (const who of MEN) {
+          const sig = sigOf[who]!;
+          const two = <T>(name: string, f: () => T, numbers: (x: T) => unknown): void => {
+            const c = out[`${who} ${name}`]!;
+            H.P.drawSig = sig; H.P.hits = 0; H.P.crossed = [0, 0, 0]; H.P.fresh = 0;
+            KEEP.on = true;
+            const tapOn: unknown[] = [];
+            KEEP.tap = tapOn;
+            H.P.ctx = true;
+            const a = f();
+            H.P.ctx = false;
+            KEEP.on = false;
+            const tapOff: unknown[] = [];
+            KEEP.tap = tapOff;
+            const b = f();
+            KEEP.tap = null;
+            KEEP.on = true;
+            c.asks++; c.hits += H.P.hits; c.fresh += H.P.fresh;
+            for (let i = 0; i < 3; i++) { c.crossed[i]! += H.P.crossed[i]!; if (H.P.crossed[i]! > 0) c.askingsWithCrossed[i]!++; }
+            if (!same({ n: numbers(a), tap: tapOn }, { n: numbers(b), tap: tapOff })) {
+              c.differ++;
+              for (let i = 0; i < 3; i++) if (H.P.crossed[i] === 0) { c.differNoCrossed[i]!++; if (!c.firstNoCrossed[i]) c.firstNoCrossed[i] = `tick ${w.tick}, ${H.P.hits} answers from the keep, ${H.P.fresh} fresh`; }
+            }
+          };
+          two("draw", () => (seated.men[who] as unknown as { drawAt(w: World, t: number): { face: { shoulders: { yaw: number }; head: { yaw: number } } } }).drawAt(w, w.tick), (x) => [x.face.shoulders.yaw, x.face.head.yaw]);
+          two("sum", () => (who === "Donnie" ? sumDonnie : sumVince)(w, w.tick, config), (x) => x);
+        }
+      }
+      seated.leave();
+      console.log(`KEEPKEYS night.first seed ${seed} to tick ${ticks}: the key changed, for Vince ${changes.Vince!.join(" / ")} times, for Donnie ${changes.Donnie!.join(" / ")} times (whole list / four of every entry / the other men's alone)`);
+      for (const [name, c] of Object.entries(out)) for (let i = 0; i < 3; i++) console.log(`KEEPKEYS seed ${seed} ${name} KEY ${i} (${KEYS[i]}): ${c.asks} askings with the keep on; steps answered from the keep ${c.hits}, asked fresh ${c.fresh}; CROSSED answers (kept under another such key) ${c.crossed[i]} in ${c.askingsWithCrossed[i]} askings: fresh would go from ${c.fresh} to ${c.fresh + c.crossed[i]!} of ${c.hits + c.fresh} steps; askings whose kept numbers differ from the fresh ones ${c.differ}, of them with NO crossed answer ${c.differNoCrossed[i]}${c.firstNoCrossed[i] ? ` (the first: ${c.firstNoCrossed[i]})` : ""}`);
+    }
+    expect(SEEDS.length).toBe(6);
+  }, 1_800_000);
+});
