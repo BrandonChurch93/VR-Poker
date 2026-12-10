@@ -1,0 +1,16 @@
+MEN, THE FOLDING HAND, FORM A2: CLOSED BY THE LEAD'S B5847 (2)   (written 6:35 AM MT, Dec 10)
+
+Form A2 is CODE 25131b6e (src/scenes/men/foldhand.ts: hold 3 steps, back over 4, step's most 52.0 mm) on the
+branch scratch/generated_men_builder-fold-trial4. The lead's word: "A2 is not taken as it stands. It stays named
+to no one and merged nowhere, and it is closed in your notes with those two reds by name."
+
+THE TWO REDS, BY NAME (both MEASURED on the local merge of 1713e7ab with 636d383f, three nights, seeds 3, 2, 1987;
+read notes kit/notes/men_fold_hand_trial4_read.txt, blob 68b6ba95):
+ RED 1, THE CARD'S ROW ON DONNIE: on the A2 build a card's face cuts 32, 25 and 31 triangles of his folding hand
+        at T1+12 on three of his seven folds; on the base 1713e7ab it cuts 0 on all seven.
+ RED 2, VINCE AT THE FIRST STEP: on the A2 build a card's face cuts his left hand on 16 of his 23 folds at T1;
+        on the base it cuts on 7 of 23.
+
+WHAT STANDS AFTER IT: the branch and its commits stay as they are, named to no one, merged nowhere; nothing of
+A2 is carried. The base's own 7 of 23 on Vince is carried NOT MET by name in tests/men.foldcardvince.test.ts
+(blob ec7b7d4c) on scratch/generated_men_builder-foldcard-vince-row.
