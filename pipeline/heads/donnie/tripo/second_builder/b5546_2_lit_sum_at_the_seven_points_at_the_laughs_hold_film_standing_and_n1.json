@@ -1,0 +1,765 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lit_sum_at_points_shaded_normal_against_turned.py",
+ "says": "B5546 (2): a sum, no still, no build. The standing film ecafd11e and trial n1 (not placed, not named beyond the lead). The lights and the head's place are those of a still of n1's chain 5 at tick 1260 from the seat; the same tick and state as every still of ring_still.mjs. A sum is not a px's Lum. It judges nothing.",
+ "checkout": {
+  "commit": "5dab6f912cf195601e349e21e6637d62970693f9",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "face": "the laugh's hold as the lead carried it (the shapes of trial_n1_read_L3_lip_foot_by_points.json)",
+ "shapes": {
+  "mouthSmileLeft": 0.75,
+  "mouthSmileRight": 0.75,
+  "cheekSquintLeft": 0.5,
+  "cheekSquintRight": 0.5,
+  "mouthLowerDownLeft": 0.4,
+  "mouthLowerDownRight": 0.4,
+  "jawOpen": 0.6,
+  "mouthUpperUpLeft": 0.22,
+  "mouthUpperUpRight": 0.22
+ },
+ "record": {
+  "file": "/dev/shm/x/rr.n1/e/n26.film.laugh.png.record.json",
+  "sha256": "cd3960d9e3d86c378bd2da18577c927001867de83082947f902714f5b575408e",
+  "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+  "pngSha256": "fcc4f736e0f5e7de04612b693e53cabc8f1c5fcd0293fb928ca63b29367e411a"
+ },
+ "lookJsonSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+ "headInTheRoom": [
+  [
+   0.51006,
+   0.0036,
+   -0.86013,
+   0.78907
+  ],
+  [
+   0.0,
+   0.99999,
+   0.00418,
+   1.29164
+  ],
+  [
+   0.86014,
+   -0.00213,
+   0.51005,
+   0.04213
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "lampsRestM": [
+  0.0,
+  1.61,
+  0.0
+ ],
+ "lights": [
+  {
+   "name": "world.light.man-top-sal",
+   "kind": "SpotLight",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    2.51,
+    -0.76
+   ],
+   "castsShadow": true,
+   "aimM": [
+    0.0,
+    1.03,
+    -0.88
+   ],
+   "angleDeg": 16,
+   "softness": 0.35,
+   "decay": 0,
+   "reachM": 0
+  },
+  {
+   "name": "world.light.man-fill-sal",
+   "kind": "SpotLight",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1.27,
+    0.25
+   ],
+   "castsShadow": false,
+   "aimM": [
+    0.0,
+    0.95,
+    -0.82
+   ],
+   "angleDeg": 14.0,
+   "softness": 0.45,
+   "decay": 0,
+   "reachM": 0
+  },
+  {
+   "name": "world.light.man-top-vince",
+   "kind": "SpotLight",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.76,
+    2.51,
+    0
+   ],
+   "castsShadow": true,
+   "aimM": [
+    -0.88,
+    1.03,
+    0.0
+   ],
+   "angleDeg": 16,
+   "softness": 0.35,
+   "decay": 0,
+   "reachM": 0
+  },
+  {
+   "name": "world.light.man-fill-vince",
+   "kind": "SpotLight",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.25,
+    1.27,
+    0
+   ],
+   "castsShadow": false,
+   "aimM": [
+    -0.82,
+    0.95,
+    0.0
+   ],
+   "angleDeg": 14.0,
+   "softness": 0.45,
+   "decay": 0,
+   "reachM": 0
+  },
+  {
+   "name": "world.light.man-top-donnie",
+   "kind": "SpotLight",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.76,
+    2.51,
+    0
+   ],
+   "castsShadow": true,
+   "aimM": [
+    0.88,
+    1.03,
+    0.0
+   ],
+   "angleDeg": 16,
+   "softness": 0.35,
+   "decay": 0,
+   "reachM": 0
+  },
+  {
+   "name": "world.light.man-fill-donnie",
+   "kind": "SpotLight",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.25,
+    1.27,
+    0
+   ],
+   "castsShadow": false,
+   "aimM": [
+    0.82,
+    0.95,
+    0.0
+   ],
+   "angleDeg": 14.0,
+   "softness": 0.45,
+   "decay": 0,
+   "reachM": 0
+  },
+  {
+   "name": "world.light.lamp",
+   "kind": "SpotLight",
+   "strength": 4.1074,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.007,
+    1.61,
+    -0.027
+   ],
+   "castsShadow": true,
+   "aimM": [
+    -0.007,
+    0.61,
+    -0.027
+   ],
+   "aimStated": "straight down; the pivot is not in the record",
+   "angleDeg": 38,
+   "softness": 0.22,
+   "decay": 2,
+   "reachM": 7
+  },
+  {
+   "name": "world.light.neon",
+   "kind": "PointLight",
+   "strength": 11.94,
+   "colour": "#ff3d8c",
+   "placeM": [
+    1.27,
+    1.83,
+    -2.77
+   ],
+   "castsShadow": false,
+   "decay": 2,
+   "reachM": 6
+  },
+  {
+   "name": "world.light.fill",
+   "kind": "HemisphereLight",
+   "strength": 1.5,
+   "colour": "#6a5a4a",
+   "placeM": [
+    0,
+    1,
+    0
+   ],
+   "castsShadow": false,
+   "ground": "#120c08",
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "world.light.lamp-bounce",
+   "kind": "HemisphereLight",
+   "strength": 1.176,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1,
+    0
+   ],
+   "castsShadow": false,
+   "ground": "#000000",
+   "up": [
+    0,
+    1,
+    0
+   ]
+  }
+ ],
+ "notInTheSum": "the paint, the normal picture, the gloss, every shadow, the smoke, the tone curve, the grade, the lens",
+ "heads": {
+  "standing": {
+   "file": "donnie-head.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "shapesOfTheFaceThatCarryANormal": 0,
+   "points": [
+    {
+     "point": 3068,
+     "atRestMm": [
+      30.81,
+      -89.33,
+      22.95
+     ],
+     "inTheRoomM": [
+      0.7996,
+      1.2099,
+      0.0822
+     ],
+     "offDeg": 16.77,
+     "litSum_today": 0.0914,
+     "byLight_today": {
+      "fill": 0.0181,
+      "lamp-bounce": 0.0733
+     },
+     "litSum_turned": 0.1542,
+     "byLight_turned": {
+      "fill": 0.0269,
+      "lamp-bounce": 0.1273
+     },
+     "litSumOfASkinThatFacesDonniesTopSpotThere_noShadow": 5.0684,
+     "turnedOverToday": 1.687,
+     "degOffTheSpotsAxis": {
+      "man-top-sal": 45.2,
+      "man-fill-sal": 77.5,
+      "man-top-vince": 54.9,
+      "man-fill-vince": 155.7,
+      "man-top-donnie": 4.6,
+      "man-fill-donnie": 14.1,
+      "lamp": 63.8
+     }
+    },
+    {
+     "point": 2996,
+     "atRestMm": [
+      33.1,
+      -89.88,
+      20.86
+     ],
+     "inTheRoomM": [
+      0.8038,
+      1.2087,
+      0.082
+     ],
+     "offDeg": 21.36,
+     "litSum_today": 0.0735,
+     "byLight_today": {
+      "fill": 0.0156,
+      "lamp-bounce": 0.0579
+     },
+     "litSum_turned": 0.1573,
+     "byLight_turned": {
+      "fill": 0.0273,
+      "lamp-bounce": 0.1299
+     },
+     "litSumOfASkinThatFacesDonniesTopSpotThere_noShadow": 5.0684,
+     "turnedOverToday": 2.14,
+     "degOffTheSpotsAxis": {
+      "man-top-sal": 45.3,
+      "man-fill-sal": 77.5,
+      "man-top-vince": 54.9,
+      "man-fill-vince": 155.6,
+      "man-top-donnie": 4.5,
+      "man-fill-donnie": 14.0,
+      "lamp": 63.9
+     }
+    },
+    {
+     "point": 2918,
+     "atRestMm": [
+      34.44,
+      -90.26,
+      19.5
+     ],
+     "inTheRoomM": [
+      0.8069,
+      1.2078,
+      0.0817
+     ],
+     "offDeg": 23.06,
+     "litSum_today": 0.0669,
+     "byLight_today": {
+      "fill": 0.0147,
+      "lamp-bounce": 0.0522
+     },
+     "litSum_turned": 0.1582,
+     "byLight_turned": {
+      "fill": 0.0275,
+      "lamp-bounce": 0.1307
+     },
+     "litSumOfASkinThatFacesDonniesTopSpotThere_noShadow": 5.0684,
+     "turnedOverToday": 2.365,
+     "degOffTheSpotsAxis": {
+      "man-top-sal": 45.3,
+      "man-fill-sal": 77.5,
+      "man-top-vince": 54.9,
+      "man-fill-vince": 155.6,
+      "man-top-donnie": 4.4,
+      "man-fill-donnie": 14.0,
+      "lamp": 63.9
+     }
+    },
+    {
+     "point": 2995,
+     "atRestMm": [
+      31.35,
+      -88.83,
+      23.44
+     ],
+     "inTheRoomM": [
+      0.7993,
+      1.2104,
+      0.0828
+     ],
+     "offDeg": 17.27,
+     "litSum_today": 0.1558,
+     "byLight_today": {
+      "fill": 0.0271,
+      "lamp-bounce": 0.1286
+     },
+     "litSum_turned": 0.2382,
+     "byLight_turned": {
+      "fill": 0.0387,
+      "lamp-bounce": 0.1995
+     },
+     "litSumOfASkinThatFacesDonniesTopSpotThere_noShadow": 5.0684,
+     "turnedOverToday": 1.529,
+     "degOffTheSpotsAxis": {
+      "man-top-sal": 45.2,
+      "man-fill-sal": 77.5,
+      "man-top-vince": 54.9,
+      "man-fill-vince": 155.7,
+      "man-top-donnie": 4.7,
+      "man-fill-donnie": 14.1,
+      "lamp": 63.8
+     }
+    },
+    {
+     "point": 2852,
+     "atRestMm": [
+      33.81,
+      -89.35,
+      21.21
+     ],
+     "inTheRoomM": [
+      0.8041,
+      1.2092,
+      0.0824
+     ],
+     "offDeg": 19.84,
+     "litSum_today": 0.1713,
+     "byLight_today": {
+      "fill": 0.0293,
+      "lamp-bounce": 0.142
+     },
+     "litSum_turned": 0.2593,
+     "byLight_turned": {
+      "fill": 0.0417,
+      "lamp-bounce": 0.2176
+     },
+     "litSumOfASkinThatFacesDonniesTopSpotThere_noShadow": 5.0684,
+     "turnedOverToday": 1.514,
+     "degOffTheSpotsAxis": {
+      "man-top-sal": 45.3,
+      "man-fill-sal": 77.5,
+      "man-top-vince": 54.9,
+      "man-fill-vince": 155.7,
+      "man-top-donnie": 4.5,
+      "man-fill-donnie": 14.1,
+      "lamp": 63.9
+     }
+    },
+    {
+     "point": 3149,
+     "atRestMm": [
+      28.42,
+      -89.0,
+      24.62
+     ],
+     "inTheRoomM": [
+      0.7961,
+      1.2101,
+      0.0816
+     ],
+     "offDeg": 16.64,
+     "litSum_today": 0.0904,
+     "byLight_today": {
+      "fill": 0.018,
+      "lamp-bounce": 0.0724
+     },
+     "litSum_turned": 0.1631,
+     "byLight_turned": {
+      "fill": 0.0282,
+      "lamp-bounce": 0.1349
+     },
+     "litSumOfASkinThatFacesDonniesTopSpotThere_noShadow": 5.0684,
+     "turnedOverToday": 1.804,
+     "degOffTheSpotsAxis": {
+      "man-top-sal": 45.2,
+      "man-fill-sal": 77.4,
+      "man-top-vince": 54.8,
+      "man-fill-vince": 155.7,
+      "man-top-donnie": 4.7,
+      "man-fill-donnie": 14.1,
+      "lamp": 63.7
+     }
+    },
+    {
+     "point": 3215,
+     "atRestMm": [
+      27.79,
+      -89.32,
+      24.11
+     ],
+     "inTheRoomM": [
+      0.7959,
+      1.2097,
+      0.081
+     ],
+     "offDeg": 35.89,
+     "litSum_today": 0.0417,
+     "byLight_today": {
+      "fill": 0.0111,
+      "lamp-bounce": 0.0306
+     },
+     "litSum_turned": 0.2069,
+     "byLight_turned": {
+      "fill": 0.0343,
+      "lamp-bounce": 0.1726
+     },
+     "litSumOfASkinThatFacesDonniesTopSpotThere_noShadow": 5.0684,
+     "turnedOverToday": 4.962,
+     "degOffTheSpotsAxis": {
+      "man-top-sal": 45.1,
+      "man-fill-sal": 77.3,
+      "man-top-vince": 54.8,
+      "man-fill-vince": 155.6,
+      "man-top-donnie": 4.7,
+      "man-fill-donnie": 14.1,
+      "lamp": 63.7
+     }
+    }
+   ]
+  },
+  "n1": {
+   "file": "/dev/shm/x/fold.n1/donnie-head.film.glb",
+   "sha256": "e04784551acd94fabd5dc4a3d4241173c620529e9b4fbfbcb661884d0dc87cef",
+   "shapesOfTheFaceThatCarryANormal": 0,
+   "points": [
+    {
+     "point": 3068,
+     "atRestMm": [
+      30.81,
+      -89.33,
+      22.95
+     ],
+     "inTheRoomM": [
+      0.7996,
+      1.2094,
+      0.0822
+     ],
+     "offDeg": 29.38,
+     "litSum_today": 0.0914,
+     "byLight_today": {
+      "fill": 0.0181,
+      "lamp-bounce": 0.0733
+     },
+     "litSum_turned": 0.2565,
+     "byLight_turned": {
+      "fill": 0.0413,
+      "lamp-bounce": 0.2153
+     },
+     "litSumOfASkinThatFacesDonniesTopSpotThere_noShadow": 5.0684,
+     "turnedOverToday": 2.806,
+     "degOffTheSpotsAxis": {
+      "man-top-sal": 45.2,
+      "man-fill-sal": 77.4,
+      "man-top-vince": 54.8,
+      "man-fill-vince": 155.6,
+      "man-top-donnie": 4.6,
+      "man-fill-donnie": 14.1,
+      "lamp": 63.8
+     }
+    },
+    {
+     "point": 2996,
+     "atRestMm": [
+      33.1,
+      -89.88,
+      20.86
+     ],
+     "inTheRoomM": [
+      0.8038,
+      1.2084,
+      0.082
+     ],
+     "offDeg": 31.96,
+     "litSum_today": 0.0735,
+     "byLight_today": {
+      "fill": 0.0156,
+      "lamp-bounce": 0.0579
+     },
+     "litSum_turned": 0.2263,
+     "byLight_turned": {
+      "fill": 0.037,
+      "lamp-bounce": 0.1892
+     },
+     "litSumOfASkinThatFacesDonniesTopSpotThere_noShadow": 5.0684,
+     "turnedOverToday": 3.079,
+     "degOffTheSpotsAxis": {
+      "man-top-sal": 45.3,
+      "man-fill-sal": 77.5,
+      "man-top-vince": 54.9,
+      "man-fill-vince": 155.6,
+      "man-top-donnie": 4.5,
+      "man-fill-donnie": 14.0,
+      "lamp": 63.9
+     }
+    },
+    {
+     "point": 2918,
+     "atRestMm": [
+      34.44,
+      -90.26,
+      19.5
+     ],
+     "inTheRoomM": [
+      0.8069,
+      1.2078,
+      0.0817
+     ],
+     "offDeg": 29.17,
+     "litSum_today": 0.0669,
+     "byLight_today": {
+      "fill": 0.0147,
+      "lamp-bounce": 0.0522
+     },
+     "litSum_turned": 0.1956,
+     "byLight_turned": {
+      "fill": 0.0327,
+      "lamp-bounce": 0.1629
+     },
+     "litSumOfASkinThatFacesDonniesTopSpotThere_noShadow": 5.0684,
+     "turnedOverToday": 2.924,
+     "degOffTheSpotsAxis": {
+      "man-top-sal": 45.3,
+      "man-fill-sal": 77.5,
+      "man-top-vince": 54.9,
+      "man-fill-vince": 155.6,
+      "man-top-donnie": 4.4,
+      "man-fill-donnie": 14.0,
+      "lamp": 63.9
+     }
+    },
+    {
+     "point": 2995,
+     "atRestMm": [
+      31.35,
+      -88.83,
+      23.44
+     ],
+     "inTheRoomM": [
+      0.7993,
+      1.2104,
+      0.0828
+     ],
+     "offDeg": 22.47,
+     "litSum_today": 0.1558,
+     "byLight_today": {
+      "fill": 0.0271,
+      "lamp-bounce": 0.1286
+     },
+     "litSum_turned": 0.2879,
+     "byLight_turned": {
+      "fill": 0.0457,
+      "lamp-bounce": 0.2422
+     },
+     "litSumOfASkinThatFacesDonniesTopSpotThere_noShadow": 5.0684,
+     "turnedOverToday": 1.848,
+     "degOffTheSpotsAxis": {
+      "man-top-sal": 45.2,
+      "man-fill-sal": 77.5,
+      "man-top-vince": 54.9,
+      "man-fill-vince": 155.7,
+      "man-top-donnie": 4.7,
+      "man-fill-donnie": 14.1,
+      "lamp": 63.8
+     }
+    },
+    {
+     "point": 2852,
+     "atRestMm": [
+      33.81,
+      -89.35,
+      21.21
+     ],
+     "inTheRoomM": [
+      0.8041,
+      1.2092,
+      0.0824
+     ],
+     "offDeg": 24.52,
+     "litSum_today": 0.1713,
+     "byLight_today": {
+      "fill": 0.0293,
+      "lamp-bounce": 0.142
+     },
+     "litSum_turned": 0.2992,
+     "byLight_turned": {
+      "fill": 0.0473,
+      "lamp-bounce": 0.2519
+     },
+     "litSumOfASkinThatFacesDonniesTopSpotThere_noShadow": 5.0684,
+     "turnedOverToday": 1.747,
+     "degOffTheSpotsAxis": {
+      "man-top-sal": 45.3,
+      "man-fill-sal": 77.5,
+      "man-top-vince": 54.9,
+      "man-fill-vince": 155.7,
+      "man-top-donnie": 4.5,
+      "man-fill-donnie": 14.1,
+      "lamp": 63.9
+     }
+    },
+    {
+     "point": 3149,
+     "atRestMm": [
+      28.42,
+      -89.0,
+      24.62
+     ],
+     "inTheRoomM": [
+      0.7961,
+      1.2101,
+      0.0816
+     ],
+     "offDeg": 19.77,
+     "litSum_today": 0.0904,
+     "byLight_today": {
+      "fill": 0.018,
+      "lamp-bounce": 0.0724
+     },
+     "litSum_turned": 0.1933,
+     "byLight_turned": {
+      "fill": 0.0324,
+      "lamp-bounce": 0.1609
+     },
+     "litSumOfASkinThatFacesDonniesTopSpotThere_noShadow": 5.0684,
+     "turnedOverToday": 2.138,
+     "degOffTheSpotsAxis": {
+      "man-top-sal": 45.2,
+      "man-fill-sal": 77.4,
+      "man-top-vince": 54.8,
+      "man-fill-vince": 155.7,
+      "man-top-donnie": 4.7,
+      "man-fill-donnie": 14.1,
+      "lamp": 63.7
+     }
+    },
+    {
+     "point": 3215,
+     "atRestMm": [
+      27.79,
+      -89.32,
+      24.11
+     ],
+     "inTheRoomM": [
+      0.7959,
+      1.2097,
+      0.081
+     ],
+     "offDeg": 35.79,
+     "litSum_today": 0.0417,
+     "byLight_today": {
+      "fill": 0.0111,
+      "lamp-bounce": 0.0306
+     },
+     "litSum_turned": 0.2098,
+     "byLight_turned": {
+      "fill": 0.0347,
+      "lamp-bounce": 0.175
+     },
+     "litSumOfASkinThatFacesDonniesTopSpotThere_noShadow": 5.0684,
+     "turnedOverToday": 5.031,
+     "degOffTheSpotsAxis": {
+      "man-top-sal": 45.1,
+      "man-fill-sal": 77.3,
+      "man-top-vince": 54.8,
+      "man-fill-vince": 155.6,
+      "man-top-donnie": 4.7,
+      "man-fill-donnie": 14.1,
+      "lamp": 63.7
+     }
+    }
+   ]
+  }
+ }
+}
