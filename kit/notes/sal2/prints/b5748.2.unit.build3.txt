@@ -1,0 +1,21 @@
+START ff16c96a485b0334fda4c5d30cebbd7f64983f07 status 0 2:03:11 AM
+TSC 0 2:03:16 AM
+UNIT EXIT 1 2:19:41 AM
+DONE 0
+ff16c96a, tests/scene.sal.* and tests/world.sal.*, unit project, once: files 188 | rows 432 passed 429 failed 3 skipped 0 todo 0
+files with a red row: 2 of 85
+  tests/scene.sal.lip-rim.test.ts | 6 rows 5 passed 1 failed 
+     RED: film: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8ca5442 had 334 of 767 within 3 mm) | AssertionError: expected 3.19 to be less than or equal to 3
+  tests/scene.sal.rough-lid-dots-and-crease.test.ts | 3 rows 1 passed 2 failed 
+     RED: B2474 (3)(a): rough outer upper-lid albedo has 0 dark dot dips (> 6 lum below 5x5 median) and smooth normals (p95 <= 30) | AssertionError: rough R outer upper lid dark dot px (dip > 6 lum): expected 1 to be +0 // Object.is equality
+     RED: B2474 (3)(b): rough upper-lid meeting rim carries a dark lash-line crease (p10 <= 98 lum, contrast >= 28 lum, min >= 45 lum) | AssertionError: rough R rim p10 lum: expected 129.6586 to be less than or equal to 98
+
+THE TWO FILES THAT CAME RED, each alone, on 3216b9ca:
+START 3216b9caff04cf223a4c9e265459910c71291333 status 0 2:20:06 AM
+lip-rim EXIT 1 2:20:08 AM 6 rows 5 passed 1 failed
+   RED: film: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8ca5442 had 334 of 767 with | AssertionError: expected 3.19 to be less than or equal to 3
+rough-lid-dots-and-crease EXIT 1 2:20:10 AM 3 rows 1 passed 2 failed
+   RED: B2474 (3)(a): rough outer upper-lid albedo has 0 dark dot dips (> 6 lum below 5x5 median) and smooth normals (p95 <= 30) | AssertionError: rough R outer upper lid dark dot px (dip > 6 lum): expected 1 to be +0 // Object.is equality
+   RED: B2474 (3)(b): rough upper-lid meeting rim carries a dark lash-line crease (p10 <= 98 lum, contrast >= 28 lum, min >= 45  | AssertionError: rough R rim p10 lum: expected 129.6586 to be less than or equal to 98
+BACK ff16c96a485b0334fda4c5d30cebbd7f64983f07 status 0 2:20:10 AM
+DONE
