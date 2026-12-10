@@ -5767,3 +5767,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Third reader (STATED), 12:36 AM: 16 of 83 files ended on ec9a27e2; 9 failed rows, all named; tests/page.b4797-uploads 2 of 2 this time; tests/shop.flarewall.browser 10 of 10.
 - Mail (1734) to the lead at 12:44 AM: local lays, the one conflict by name.
 - Clock reads: 12:48:50, 12:53:20, 12:57:49, 1:01:39, 1:02 AM.
+
+### 1:20 AM MT, Dec 10 — heartbeat: the men's unit set still running on b894c25a
+
+- The men's unit set on b894c25a began 00:44:14 and runs (36 minutes so far); the chain (pid 26565) is alive. The three on c8063a7a (MEASURED, ended 00:48:09): tests/table.dealjoin 5 of 5, 89.07 s; tests/shop.economy-stress 12 of 12, 97.78 s; tests/hands.playthrough 6 of 6, 80.19 s; exit 0 each.
+- Third reader (STATED), 1:04 AM: 25 of 83 files ended on ec9a27e2; 9 failed rows, all named; tests/faces.vince-pick-teeth-slit.browser 4 of 4. Back reader (STATED), 1:12 AM: his men's set on Z123 running since 12:43:48 AM.
+- Clock reads: 1:06:27, 1:10:57, 1:15:26, 1:19:55, 1:20 AM.
