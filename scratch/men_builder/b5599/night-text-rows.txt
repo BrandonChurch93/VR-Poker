@@ -50,7 +50,7 @@ B. ROWS THAT COMPARE TWO WRITINGS OF A TEXT THAT HOLDS A MAN'S SLICE (the key is
 C. ROWS THAT WRITE OR READ A WORLD TAKE (worldTakeText, parseWorldTake, makeWorldTake; the men's slice is one of the take's eight). Files; lines in hits.take.txt:
   tests/engine.reviewhand.test.ts (4 lines)
   tests/engine.test.ts (6 lines)
-  tests/faces.downward-head-cap.test.ts (1 lines)
+  tests/faces.downward-head-cap.test.ts (1 lines)  BROWSER FILE by vite.config.ts BROWSER_TESTS (line 121), though its name does not say so: not run; UNKNOWN by name (B5625 (2))
   tests/faces.eye-own-forward.test.ts (1 lines)
   tests/faces.seat-head-turn.test.ts (3 lines)
   tests/hands.ease.test.ts (1 lines)
