@@ -292,3 +292,39 @@ kit/notes/shop/NOT-MET.md. Three forms; the lead rules which stands. No headset 
   frame has ended; at most one snap's draw in 180 ticks. The snap's frame on rough is carried NOT MET: 126 draws
   and 284,956 triangles against 100 and 200,000; headset ms UNKNOWN.
 - The drawer (src/shop/printpicture3d.ts) is NOT BUILT on any branch at 3:45 PM MT.
+
+## The lens's view: what stands outside it is left out of the lens's draw (the lead's B5574 (5), 8:06 PM MT, Dec 9, 2026)
+
+Written before any line of it. The lead's words: "One built step is allowed on it, on scratch, bars first: the
+lens's draw leaves out what stands outside its view by sphere or box (your 29 shapes, 31 draws, 67,062
+triangles); the proof is the lens's picture the same px for px before and after. ... the row stays NOT MET by
+name; what a headset pays for that one frame is UNKNOWN and is said so. Shapes hidden behind others are not left
+out by a list." It follows the leaving out of the holding hand (B5561 (6)) and is built on a scratch branch.
+
+No bar here is a new number: each is 0, the lens's own six planes, or a count read from the draw.
+
+- LV1. THE PICTURE IS THE SAME. The print's target with the step is the row's own draw of the whole room through
+  the row's own lens (every shown shape drawn, none left out), 0 px of 262,144 differing, on both tiers: P1's own
+  row as it stands, and P12's with the lamp out. The row's own draw leaves nothing out, so the row is the proof
+  "before and after" in one page. (In a night with the camera in a hand the row's own draw leaves out that hand's
+  root alone, as the drawer does by B5561 (6).)
+- LV2. ONLY WHAT IS OUTSIDE. A shape is left out only when it lies wholly beyond one of the six planes of the
+  lens's view, read two ways: its sphere beyond a plane by more than its radius, or all eight corners of its box
+  beyond one plane. The sphere and the box are the shape's own as three.js makes them: a plain shape's from its
+  geometry; a skinned shape's in the pose it is drawn in (three's own walk, its former sphere and box put back);
+  an instanced shape's once per instance drawn (left out when every instance is outside). A shape with shapes
+  under it in the tree is not left out (hiding it would hide them). No list of names, and no shape left out
+  because another stands before it: a shape inside the view behind another is drawn.
+- LV3. PUT BACK. Every shape left out is shown again when the lens's draw has ended, as it was before it; a shape
+  that was not shown before is not shown after; the draw's ending by a throw puts them back too.
+- LV4. ON THE SNAP'S FRAME ALONE. The reading is made once, in the lens's draw; on every other frame nothing of
+  it runs (P14's rule of the one draw). From the draw after the snap's frame the renderer's textures, geometries
+  and programs rise by no more than before the step (P8's own row).
+- LV5. WHAT IT COSTS AND SAVES, READ AND SAID, NO BAR. The lens's draws and triangles before and after by the
+  picture's own row (the snap's frame's count); the time the reading takes in the page on this machine, printed
+  as that and as nothing else. What a headset pays for that one frame is UNKNOWN. The snap's frame against
+  budgets.rough (100 draws, 200,000 triangles) stays NOT MET by name unless the row reads it met.
+
+Rows first, seen failing: LV2 and LV3 in a unit file with a renderer that stands in (shapes laid inside, outside
+by the sphere, inside by the sphere and outside by the box, behind another, under another); LV1, LV4 and LV5 are
+the picture's own page rows, run whole on both tiers on a scratch merge of both halves.
