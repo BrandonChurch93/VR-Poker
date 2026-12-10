@@ -51,3 +51,31 @@ mouth). The line was taken out before any number of it was reported, and the pri
 
 All MEASURED. So at the widest speech the 7 px are the fit's own on film alone: the placed film file and both rough files read 0, and the made file
 reads as the carried one (the STATED line of point 5 above is now MEASURED). The laugh is still NOT DONE by this read.
+
+## The laugh's peak on the five files, and one name mended (bar4s.py, bar4s.out), 5:29 PM MT. By files alone; no lit still read
+
+A slip, said: bar4r.py counted as "a part of the mouth's inside" every nearest cell that was not all-skin, so also hair, brow, and the SEAM (a
+triangle that holds a skin row and a row of a mouth's part, where the placed files join the lips' skin to their piece: 148 such triangles in the
+placed film file, 64 in the placed rough file, 0 in the carried and the made files). Run at the laugh, that name put 11.9 px of the placed film
+file's seam under THROUGH. It was caught before any number of the laugh was reported. bar4s.py mends the name alone: the mouth's inside = a triangle
+with no skin row whose first row is of the five parts; the seam is printed on a line of its own and is not counted as through (it is the join); hair
+and brow are left out. The lay, the camera, the depths and the control are bar4r.py's. All ten runs were made again with it; each control reads 0 px
+that differ from the shares in hand (6,666 px at the widest speech, 5,856 at the laugh).
+
+| file | THROUGH at the widest speech (close view) | THROUGH at the laugh's peak (close view) | at the seat's size, the laugh | PAST BACK, both |
+| --- | --- | --- | --- | --- |
+| film, the carried file e681627e | 1.7 px in area on 7 px, 1 half or more (as before the mend) | 0 | 0 | 0 |
+| film, the made file 30fd4eeb | 1.7 px in area on 7 px, 1 half or more (as before the mend) | 0 | 0 | 0 |
+| film, the placed file (sha256 e46e8164) | 0 | 0 (its seam stands nearest before showing skin on 11.9 px in area over 46 px: the join, not counted) | 0 | 0 |
+| rough, the carried file ad91a0d7 | 0 | **7.2 px in area on 16 px, 5 half or more** | 0.20 px in area on 3 px, 0 half or more | 0 |
+| rough, the placed file (sha256 cf2fda54) | 0 | 0 | 0 | 0 |
+
+All MEASURED. The widest speech's five lines are the same numbers as before the mend. New at the laugh: on the carried rough file the lining stands
+through the showing skin in one lump, still px x 756..757, y 369..379 of the close view, 0.02 to 3.58 mm before the skin (middle 1.20), 3 rows
+among 6165..6214, rest x +41.7..+51.1, y -127.2..-105.9, z +7.6..+24.8 mm (his left cheek, lower than film's triangle at the widest speech). No lit
+still of rough from the close view is in hand, so nothing of it was seen. It is not the place of "rough's 7 px" (those are seat px x 640..642,
+y 392..395 at the widest speech; this lump lies near seat px x 659, y 361..363 at the laugh, by the two views' ratio).
+
+So bar 4 by this read: the carried and the made film file NOT MET at the widest speech (7 px, 1 half or more) and nothing through at the laugh; the
+carried rough file nothing through at the widest speech and NOT MET at the laugh (16 px, 5 half or more); both placed files nothing through in both.
+No mend is proposed or tried; nothing was built.
