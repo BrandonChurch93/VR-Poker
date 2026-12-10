@@ -1,0 +1,31 @@
+own_peak_fold_eased.print.txt -- B5898 (5)(b), written 8:21:05 AM MT, Dec 10, 2026, by /root/vince_head_second. own_peak_fold_eased.py (pushed before its first run) run once on each tier in the head's tree at 85a2bb58 (the placed pair): rough 15 s, film 48 s, both exit 0, nothing on stderr. SUMS BY FILES ALONE: no make, no draw, no file of the tree written, NO BAR; nothing here is a reading of a look. The forms are written in the tool's head.
+
+================ FILM
+film (public/assets/men/vince-head.film.glb)
+  28273 points, 25885 places; skin triangles 27395; fold points 313 at 202 places
+  as placed, the page's own peak: fold  27 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm
+  this tool's own count over 0.5 mm: 27 (to lay beside the row's)
+  form     | rounds | the row at 405, line 10 and the toothpick at the page's own peak | points that move (not fold points) | greatest drop | GREATEST STEP
+  dent     | 1 | fold   0 of 134 over, highest  0.50 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm |   18 (  0) | 0.86 mm | 0.54 mm
+  all 1    | 6 | fold   1 of 134 over, highest  0.51 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.46 mm |   60 ( 12) | 1.45 mm | 0.57 mm
+  all 2    | 6 | fold   0 of 134 over, highest  0.49 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.40 mm |  115 ( 34) | 1.95 mm | 0.53 mm
+  fold 1   | 1 | fold   0 of 134 over, highest  0.45 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm |   44 (  0) | 0.86 mm | 0.38 mm
+  fold 2   | 1 | fold   0 of 134 over, highest  0.45 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm |   71 (  0) | 0.86 mm | 0.28 mm
+  all 2 f  | 6 | fold   1 of 134 over, highest  0.51 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.141 AT OR UNDER | toothpick -2.39 mm |  119 ( 34) | 1.95 mm | 0.53 mm
+  fold 2 f | 1 | fold   0 of 134 over, highest  0.45 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm |   71 (  0) | 0.86 mm | 0.28 mm
+  OF THE FORMS THAT HOLD THE FOLD (0 over by the row's own code), THE LEAST GREATEST STEP: fold 2, 0.28 mm
+
+================ ROUGH
+rough (public/assets/men/vince-head.rough.glb)
+  7439 points, 6598 places; skin triangles 6795; fold points 48 at 36 places
+  as placed, the page's own peak: fold   3 of  27 over, highest  1.93 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.109 0.138 AT OR UNDER | toothpick -2.78 mm
+  this tool's own count over 0.5 mm: 3 (to lay beside the row's)
+  form     | rounds | the row at 405, line 10 and the toothpick at the page's own peak | points that move (not fold points) | greatest drop | GREATEST STEP
+  dent     | 1 | fold   0 of  27 over, highest  0.45 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.109 0.138 AT OR UNDER | toothpick -2.83 mm |    2 (  0) | 1.48 mm | 1.39 mm
+  all 1    | 1 | fold   0 of  27 over, highest  0.45 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.109 0.138 AT OR UNDER | toothpick -2.63 mm |   10 (  1) | 1.48 mm | 0.74 mm
+  all 2    | 2 | fold   0 of  27 over, highest  0.48 mm | line 10 front 0.081 0.109 IN BAND     | seat 0.113 0.144 AT OR UNDER | toothpick -2.26 mm |   33 ( 10) | 2.47 mm | 0.82 mm
+  fold 1   | 1 | fold   0 of  27 over, highest  0.45 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.109 0.138 AT OR UNDER | toothpick -2.74 mm |    9 (  0) | 1.48 mm | 0.87 mm
+  fold 2   | 1 | fold   0 of  27 over, highest  0.45 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.109 0.138 AT OR UNDER | toothpick -2.63 mm |   16 (  0) | 1.48 mm | 0.66 mm
+  all 2 f  | 2 | fold   0 of  27 over, highest  0.43 mm | line 10 front 0.081 0.109 IN BAND     | seat 0.113 0.144 AT OR UNDER | toothpick -2.26 mm |   33 ( 10) | 2.47 mm | 0.82 mm
+  fold 2 f | 1 | fold   0 of  27 over, highest  0.45 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.109 0.138 AT OR UNDER | toothpick -2.63 mm |   16 (  0) | 1.48 mm | 0.66 mm
+  OF THE FORMS THAT HOLD THE FOLD (0 over by the row's own code), THE LEAST GREATEST STEP: fold 2, 0.66 mm
