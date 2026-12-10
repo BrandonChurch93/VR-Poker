@@ -1,0 +1,51 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index 9d3e7fd3f..3e9dbc847 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -1879,6 +1879,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       // by the rest (it lifted the wrist 19.6 mm on the step after the cut, against a push that was not made).
+       const bellLeft = bell * (1 - cutReachShare());
+       root.updateMatrixWorld(true);
++      const __g = globalThis as unknown as { __probe?: unknown[] }; const __p0 = reachArms.map((arm) => (arm.hand ? arm.hand.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3())); // SCRATCH READ B5708 (2)
+       for (const arm of reachArms) {
+         if (!arm.hand || arm.shed.lengthSq() < 1e-8) continue;
+         reachWrist(arm, arm.hand.getWorldPosition(arm.at).addScaledVector(arm.shed, arm === reachArms[0] ? bellLeft : bell));
+@@ -1889,6 +1890,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         root.updateMatrixWorld(true);
+         rightArm.hand!.getWorldPosition(moneyFrom);
+       }
++      root.updateMatrixWorld(true); const __p1 = reachArms.map((arm) => (arm.hand ? arm.hand.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3())); // SCRATCH READ B5708 (2)
+       liftBlendClearance(undefined, salStacksTopY, blendRestW, stackShareAt(false));
+       if (moneyCarried) {
+         root.updateMatrixWorld(true);
+@@ -1897,6 +1899,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+           liftBlendClearance("R", salStacksTopY, blendRestW, stackShareAt(false));
+         }
+       }
++      if (__g.__probe) { root.updateMatrixWorld(true); const __p2 = reachArms.map((arm) => (arm.hand ? arm.hand.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3())); __g.__probe.push({ w0, bell, bellLeft, restGiven: blendRestW, restAtHalf: idleNow ? 0.5 : restRightNow, stackShare: stackShareAt(false), topOverFeltMm: (salStacksTopY - feltY) * 1000, shedLmm: reachArms[0]!.shed.length() * 1000, shedRmm: reachArms[1]!.shed.length() * 1000, bellMoveLmm: __p1[0]!.distanceTo(__p0[0]!) * 1000, bellMoveRmm: __p1[1]!.distanceTo(__p0[1]!) * 1000, liftMoveLmm: __p2[0]!.distanceTo(__p1[0]!) * 1000, liftMoveRmm: __p2[1]!.distanceTo(__p1[1]!) * 1000, moneyCarryMm: moneyCarry.length() * 1000, glassCarryMm: glassCarry.length() * 1000 }); } // SCRATCH READ B5708 (2)
+     } else {
+       pose(now.name, now.step);
+       if (salStacksTopY > 0) {
+@@ -2409,6 +2412,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       const sipMixed = !!sipRowNow && !!blendBase && blendChain.length > 0 && !cutSipEase && !carryingCutSip && s.cut !== true && s.before?.action === "idle" && o.sipGuardByShare !== false;
+       const towardGrip: boolean | number = sipRowNow ? (sipMixed ? blendChain[0]!.weight : true) : cutReachShare();
+       const justCut = !sipRowNow && cutReachJust();
++      { const g = globalThis as unknown as { __probe?: unknown[] }; if (g.__probe) g.__probe.push({ towardGrip: typeof towardGrip === "number" ? towardGrip : towardGrip ? 1 : 0, justCut, sipMixed }); } // SCRATCH READ B5708 (2)
+       // What is kept of the guard's work on the steps before (see the mix above): never less than that.
+       const leftHand = reachArms[0]!.hand;
+       const carried = glassCarry.lengthSq() >= 1e-8 && !!leftHand;
+@@ -2458,11 +2462,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+               .filter((m) => m.share > 0)
+               .sort((x, y) => y.share - x.share);
+       if (way.length === 0 || clearBones.length === 0) {
++        const __gr = globalThis as unknown as { __probe?: unknown[] }; root.updateMatrixWorld(true); const __r0 = reachArms[1]!.hand ? reachArms[1]!.hand!.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(); let __did = false; // SCRATCH READ B5708 (2)
+         if (sipRig.clearRightStandingProps(safeWorld)) {
++          __did = true; // SCRATCH READ B5708 (2)
+           wristGuard.apply();
+           sipRig.clearRightStandingProps(safeWorld);
+           liftBlendClearance("R");
+         }
++        if (__gr.__probe) { root.updateMatrixWorld(true); __gr.__probe.push({ rightClear: __did, rightClearMoveRmm: reachArms[1]!.hand ? reachArms[1]!.hand!.getWorldPosition(new THREE.Vector3()).distanceTo(__r0) * 1000 : 0 }); } // SCRATCH READ B5708 (2)
+       } else {
+         // The clear's answer is a whole one (it swivels his elbow, or lifts his hand by steps of 6 and 8 mm, until
+         // no point is in a box), so a thing on a way is not half read by a smaller box. Its answer is two numbers,

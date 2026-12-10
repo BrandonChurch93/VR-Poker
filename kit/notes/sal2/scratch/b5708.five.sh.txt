@@ -1,0 +1,12 @@
+#!/bin/bash
+# five.sh <tag>: the five files of BARS.b5708, each alone, unit project, on the tree as it stands
+cd /home/user/workspace/vr; D=/tmp/k/b5708
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+echo "START $1 $(git rev-parse HEAD) man.ts $(git hash-object src/scenes/sal/built/man.ts | cut -c1-12) $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/five.$1.state
+for f in idle-sipcut idle-start walkhome-cutters plainchange handsteps; do
+  s=$(date +%s)
+  npx vitest run tests/scene.sal.$f.test.ts --project unit --reporter=default --reporter=json --outputFile.json=$D/five.$1.$f.json > $D/five.$1.$f.log 2>&1
+  echo "$f EXIT $? $(( $(date +%s) - s )) s $(python3 -c "
+import json;d=json.load(open('$D/five.$1.$f.json'));print(d['numTotalTests'],'rows',d['numPassedTests'],'passed',d['numFailedTests'],'failed',d['numPendingTests'],'skipped',d.get('numTodoTests',0),'todo')")" >> $D/five.$1.state
+done
+echo "DONE $(git status --short | wc -l) $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/five.$1.state
