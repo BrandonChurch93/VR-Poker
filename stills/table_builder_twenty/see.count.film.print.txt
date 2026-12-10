@@ -1,0 +1,18 @@
+SEE film deal tick 4346: picture 2720x1530; the card drawn at (-106.8, 756.1, 222.8) mm; the drawn card's outline 5843 px; px that show the card: in the whole picture 6634, inside the card's outline 4835, outside it 1799
+SEE film deal tick 4346, the roll: its outline 11326 px; the card's outline inside it 103 px; px that show the card inside it 10: inside the card's outline too 10, outside the card's outline 0; px of the card's outline inside it that do not show the card 93
+SEE film deal tick 4346, the ashtray: its outline 19794 px; the card's outline inside it 4260 px; px that show the card inside it 4179: inside the card's outline too 3410, outside the card's outline 769; px of the card's outline inside it that do not show the card 850
+SEE film deal: the crop of the strip: px x 988 to 1312, y 735 to 1049 of the picture
+SEE film deal tick 4350: picture 2720x1530; the card drawn at (-123.0, 749.8, 299.9) mm; the drawn card's outline 7694 px; px that show the card: in the whole picture 5528, inside the card's outline 5377, outside it 151
+SEE film deal tick 4350, the roll: its outline 11326 px; the card's outline inside it 1843 px; px that show the card inside it 169: inside the card's outline too 169, outside the card's outline 0; px of the card's outline inside it that do not show the card 1674
+SEE film deal tick 4350, the ashtray: its outline 19794 px; the card's outline inside it 349 px; px that show the card inside it 294: inside the card's outline too 279, outside the card's outline 15; px of the card's outline inside it that do not show the card 70
+SEE STRIP see.deal.film.strip.jpg: 654x314, 62142 bytes
+SEE STRIP see.deal.film.strip.3x.jpg: 1950x942, 341366 bytes
+SEE film gather tick 5195: picture 2720x1530; the card drawn at (-109.5, 740.1, 325.6) mm; the drawn card's outline 8483 px; px that show the card: in the whole picture 4924, inside the card's outline 4816, outside it 108
+SEE film gather tick 5195, the roll: its outline 11326 px; the card's outline inside it 137 px; px that show the card inside it 42: inside the card's outline too 42, outside the card's outline 0; px of the card's outline inside it that do not show the card 95
+SEE film gather tick 5195, the ashtray: its outline 19794 px; the card's outline inside it 0 px; px that show the card inside it 0: inside the card's outline too 0, outside the card's outline 0; px of the card's outline inside it that do not show the card 0
+SEE film gather: the crop of the strip: px x 988 to 1312, y 735 to 1049 of the picture
+SEE film gather tick 5199: picture 2720x1530; the card drawn at (-80.8, 740.1, 256.9) mm; the drawn card's outline 6628 px; px that show the card: in the whole picture 2696, inside the card's outline 2632, outside it 64
+SEE film gather tick 5199, the roll: its outline 11326 px; the card's outline inside it 0 px; px that show the card inside it 0: inside the card's outline too 0, outside the card's outline 0; px of the card's outline inside it that do not show the card 0
+SEE film gather tick 5199, the ashtray: its outline 19794 px; the card's outline inside it 421 px; px that show the card inside it 442: inside the card's outline too 412, outside the card's outline 30; px of the card's outline inside it that do not show the card 9
+SEE STRIP see.gather.film.strip.jpg: 654x314, 61228 bytes
+SEE STRIP see.gather.film.strip.3x.jpg: 1950x942, 329052 bytes

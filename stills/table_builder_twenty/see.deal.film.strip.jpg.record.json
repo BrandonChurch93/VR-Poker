@@ -1,0 +1,32 @@
+{
+ "commitFull": "49025ee7dfbe6363850f18bf2ceff40e0844f628",
+ "changes": "0",
+ "what": "strip of crops of seat stills, left to right by tick",
+ "tier": "film",
+ "set": "deal",
+ "ticks": [
+  4346,
+  4350
+ ],
+ "crop": [
+  988,
+  735,
+  1312,
+  1049
+ ],
+ "times": 1,
+ "stills": [
+  {
+   "tick": 4346,
+   "still": "see.roll.tick4346.a.49025ee7.film.png",
+   "sha256": "2115882b03487b593f1cb08e43891e38334f929cf231942d277ccf00466fa401"
+  },
+  {
+   "tick": 4350,
+   "still": "see.roll.tick4350.a.49025ee7.film.png",
+   "sha256": "4668127e5482590efe891d6e9da916c0aacd70851197dec4eb1c645d46596570"
+  }
+ ],
+ "tool": "see_count2.py",
+ "headset": "UNKNOWN"
+}

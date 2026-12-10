@@ -1,0 +1,20 @@
+HEAD 49025ee7dfbe6363850f18bf2ceff40e0844f628 changes: 0
+START 12:00:58 AM load 1.87 2.75 2.07 2/93 31673 free 7508 MB available
+SEEN see.roll.tick4346.a.49025ee7.film.png: tick 4346: card.50 in the mesh "every card", drawn at (-106.8, 756.1, 222.8) mm, matrix -0.294040 0.000000 0.955793 0.000000 -0.000000 -1.000000 0.000000 0.000000 0.955793 0.000000 0.294040 0.000000 -0.106752 0.756095 0.222814 1.000000
+DRAWN see.roll.tick4346.a.49025ee7.film.png: take see.roll.tick4346.a.49025ee7.take.json (sha256 d16bdaf8cbf572a6, start tick 4346), 6686674 bytes, sha256 2115882b03487b593f1cb08e43891e38334f929cf231942d277ccf00466fa401, drawn in 193.54 s; renders 16, rows 60; the row card.50: not among the rows
+SEEN see.roll.tick4346.b.49025ee7.film.png: tick 4346: card.50 in no mesh's rows
+DRAWN see.roll.tick4346.b.49025ee7.film.png: take see.roll.tick4346.b.49025ee7.take.json (sha256 a4122dae0872f3cb, start tick 4346), 6682598 bytes, sha256 f87d12cbb43cb63a097fdb6407f2986b62c9d8503abd48dbeca06d72d0f731ac, drawn in 176.41 s; renders 32, rows 60; the row card.50: not among the rows
+SEEN see.roll.tick4350.a.49025ee7.film.png: tick 4350: card.50 in the mesh "every card", drawn at (-123.0, 749.8, 299.9) mm, matrix -0.718126 0.000000 0.695913 0.000000 -0.000000 -1.000000 0.000000 0.000000 0.695913 0.000000 0.718126 0.000000 -0.123048 0.749796 0.299924 1.000000
+DRAWN see.roll.tick4350.a.49025ee7.film.png: take see.roll.tick4350.a.49025ee7.take.json (sha256 76bf7d644802d0e2, start tick 4350), 6685543 bytes, sha256 4668127e5482590efe891d6e9da916c0aacd70851197dec4eb1c645d46596570, drawn in 174.70 s; renders 48, rows 60; the row card.50: not among the rows
+SEEN see.roll.tick4350.b.49025ee7.film.png: tick 4350: card.50 in no mesh's rows
+DRAWN see.roll.tick4350.b.49025ee7.film.png: take see.roll.tick4350.b.49025ee7.take.json (sha256 deb31f2f33041531, start tick 4350), 6678841 bytes, sha256 45555bbe480eecae8635b73821a8e462dcfea7102346a6073ad8f624efd7c25d, drawn in 175.76 s; renders 64, rows 60; the row card.50: not among the rows
+SEEN see.ashtray.tick5195.a.49025ee7.film.png: tick 5195: card.50 in the mesh "every card", drawn at (-109.5, 740.1, 325.6) mm, matrix -0.998035 0.000000 0.062653 0.000000 -0.000000 -1.000000 0.000000 0.000000 0.062653 0.000000 0.998035 0.000000 -0.109493 0.740150 0.325611 1.000000
+DRAWN see.ashtray.tick5195.a.49025ee7.film.png: take see.ashtray.tick5195.a.49025ee7.take.json (sha256 059b19fd529d1b89, start tick 5195), 6625187 bytes, sha256 431df31ece1a7858b4433fb4ab01042246993ca9f165697a3a4c4d99453de4cd, drawn in 178.51 s; renders 80, rows 60; the row card.50: not among the rows
+SEEN see.ashtray.tick5195.b.49025ee7.film.png: tick 5195: card.50 in no mesh's rows
+DRAWN see.ashtray.tick5195.b.49025ee7.film.png: take see.ashtray.tick5195.b.49025ee7.take.json (sha256 d650e70a15912f02, start tick 5195), 6619378 bytes, sha256 d1687f4a40d9d8e3c4c4965902732a90816e0c3ee9cad33a2f7a3c2857d63568, drawn in 175.65 s; renders 96, rows 60; the row card.50: not among the rows
+SEEN see.ashtray.tick5199.a.49025ee7.film.png: tick 5199: card.50 in the mesh "every card", drawn at (-80.8, 740.1, 256.9) mm, matrix -0.994027 0.000000 0.109133 0.000000 -0.000000 -1.000000 0.000000 0.000000 0.109133 0.000000 0.994027 0.000000 -0.080836 0.740150 0.256856 1.000000
+DRAWN see.ashtray.tick5199.a.49025ee7.film.png: take see.ashtray.tick5199.a.49025ee7.take.json (sha256 6c0803718010a464, start tick 5199), 6625298 bytes, sha256 e2f77505bff3ac13d5ee33b9107475d54f570f19704bf7140cae27799124f543, drawn in 175.29 s; renders 112, rows 60; the row card.50: not among the rows
+SEEN see.ashtray.tick5199.b.49025ee7.film.png: tick 5199: card.50 in no mesh's rows
+DRAWN see.ashtray.tick5199.b.49025ee7.film.png: take see.ashtray.tick5199.b.49025ee7.take.json (sha256 e821aeaf86520ef0, start tick 5199), 6622758 bytes, sha256 d69e98dbc701dfa93ce2fa84c4df135e9a5fe91b846a8490c3b9f397177f060f, drawn in 175.33 s; renders 128, rows 60; the row card.50: not among the rows
+END 12:24:53 AM load 3.84 3.95 3.59 1/100 3814
+DONE

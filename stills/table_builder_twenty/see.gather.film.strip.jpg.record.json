@@ -1,0 +1,32 @@
+{
+ "commitFull": "49025ee7dfbe6363850f18bf2ceff40e0844f628",
+ "changes": "0",
+ "what": "strip of crops of seat stills, left to right by tick",
+ "tier": "film",
+ "set": "gather",
+ "ticks": [
+  5195,
+  5199
+ ],
+ "crop": [
+  988,
+  735,
+  1312,
+  1049
+ ],
+ "times": 1,
+ "stills": [
+  {
+   "tick": 5195,
+   "still": "see.ashtray.tick5195.a.49025ee7.film.png",
+   "sha256": "431df31ece1a7858b4433fb4ab01042246993ca9f165697a3a4c4d99453de4cd"
+  },
+  {
+   "tick": 5199,
+   "still": "see.ashtray.tick5199.a.49025ee7.film.png",
+   "sha256": "e2f77505bff3ac13d5ee33b9107475d54f570f19704bf7140cae27799124f543"
+  }
+ ],
+ "tool": "see_count2.py",
+ "headset": "UNKNOWN"
+}
