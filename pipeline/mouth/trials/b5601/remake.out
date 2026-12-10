@@ -1,0 +1,14 @@
+tool A (rough): fit_mouth.py blob a831966e9bd621bb1243645cf34163e880b40a02 (VT95r's: a831966e); tool B (film): 0ed946dbd1f8321f93657c066aa29e439105365f (VT96f's: 0ed946db); files 41
+the pair, film: sha256 2eae7bc5e0e87b2d2583b1bfb6c2e23c6a8a2aa1beb647f61b9dad0bd1621af6, 9989532 B
+the pair, rough: sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f, 3539896 B
+film's base: sha256 30fd4eebb1491fc18bc04990ed8f9e101d3b8a6027cc5cdbdea63fc09ca3d75e, 8458108 B
+8:58:10 PM before the rough remake (VT95r): root 827 MB, /dev/shm 2788 MB, load 0.80, memory 5591 MB
+rough sha256 27ea664055b077dc6fd47f2cb89b43271f774f7a633f777f565ff87f50c67c29 blob 7aa4588c 3142148 B
+the rough fit: 8 s
+VT95r remade: 27ea664055b077dc6fd47f2cb89b43271f774f7a633f777f565ff87f50c67c29; the trial in hand: 27ea664055b077dc6fd47f2cb89b43271f774f7a633f777f565ff87f50c67c29: THE SAME BYTES
+8:58:18 PM before the film remake (VT96f): root 827 MB, /dev/shm 2785 MB, load 0.82, memory 5599 MB
+film sha256 195951c999a3b84b87e199b3b16e5d4de5164f4474cd841cca72460d2629f286 blob 74b82801 8458108 B
+the film fit: 194 s
+{"rows": 24524, "pieceRows": 2369, "pieceRowsChanged": {"POSITION": 0, "NORMAL": 0, "shapes": {"viseme_aa": 1}, "rowsWithAnyChange": 1}, "out": {"sha256": "fa3640d35ffad6bad69c1ea1cb46a6c132ae84a49a195e52fffa5bc3693fc727", "bytes": 8458108}
+VT96f remade: fa3640d35ffad6bad69c1ea1cb46a6c132ae84a49a195e52fffa5bc3693fc727; the trial in hand: fa3640d35ffad6bad69c1ea1cb46a6c132ae84a49a195e52fffa5bc3693fc727: THE SAME BYTES
+9:01:33 PM after: root 827 MB, /dev/shm 2768 MB
