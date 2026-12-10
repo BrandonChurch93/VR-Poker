@@ -1,0 +1,27 @@
+BAR A6 READ ON THE TRIAL: A SLICE WITHOUT THE FIELD DRAWS AS THE COMMIT BEFORE (after the lead's B5705 (4)). Written 2026-12-10 00:30 MT. Headset: UNKNOWN by name.
+The commit before, named by the men's builder at 12:15 AM MT: a9355b3107abac13adad5fc16895dbd60992ad91, the trial's parent. The trial: 9e098956bdee5bcdac8c26c4fdcfb128607a9099.
+The probe (probes/zz.a6.test.ts.txt) is tests/men.lookskept.test.ts of the trial with three changes: `looksLong` is deleted from every man's slice on every tick
+before the men are drawn; the drawn whole steps are written to scratch; the rows' expectations of B1, C2 and C3 are taken out (with no list they are the parent's
+red rows). The two nights, rough, seeds 1987 and 2, the list of shipped lines read first, by steps as the page draws them. Its timeouts are the file's own.
+A count on the commit plus one probe file, not a proof. tsc 0; 5 passed (5), 475 s; free 2,137 MB before, 2,081 in the run, 2,136 after; load 0.16 0.19 0.33
+at its start, 0.92 0.90 0.66 after.
+Read against the steps the same file wrote on the commit before (the rows' own run there, 5 failed (5), 456 s), line for line (probes/a6read.py.txt). A line holds
+the tick, the action, its first tick, the look's first tick, the clip's step, the shoulders' turn to nine places, the calls of lookPaced and the pace's numbers.
+
+Vince seed 1987 | lines on the commit before 30578, on the trial with the field taken off 30578 | lines that differ 0, of them in the drawn step (its first six fields) 0
+Donnie seed 1987 | lines on the commit before 30578, on the trial with the field taken off 30578 | lines that differ 0, of them in the drawn step (its first six fields) 0
+Vince seed 2 | lines on the commit before 17873, on the trial with the field taken off 17873 | lines that differ 0, of them in the drawn step (its first six fields) 0
+Donnie seed 2 | lines on the commit before 17873, on the trial with the field taken off 17873 | lines that differ 0, of them in the drawn step (its first six fields) 0
+ALL | lines read 96902 | lines that differ 0 | of them in the drawn step 0
+
+MEASURED:
+ - Lines that differ: 0 of 96,902 (the bar's forecast: 0).
+ - The field was there and was taken off 6,000 times on the two nights (it comes back at each look's start).
+ - 30,116 paced steps asked for a kept look and all 30,116 found none (6,242, 6,338, 7,053, 4,919, 5,564 by part): the read went the old way each time.
+ - The parts' seconds: 90.6, 99.6, 109.8, 78.4, 86.6 (the commit before: 90.9, 95.1, 104.7, 76.2, 84.1; the trial with the field: 112.6, 120.9, 133.7, 95.0, 106.0).
+A6 BY NUMBER: its first sentence MET on these two nights. Its second sentence ("a take without it needs no new version and draws as today"): NOT READ; no take
+was drawn. The film tier and other seeds: UNKNOWN.
+A3: its first part MET by git (src/core/world.ts between the two commits: 20 lines added, none taken out; the type Before is the same text). Its second part (the
+two rows of the men's builder's list D): NOT READ.
+A7: not read by me. STATED by the men's builder (his mail of 12:24 AM MT, MEASURED by him): the four nights with the list read, every man's looksLong left out of
+the hash, the trial against a9355b31: the same on all four seeds (ends 101,286; 71,492; 101,814; 122,309).

@@ -1,0 +1,16 @@
+import gzip
+tot=0; dif=0; difdrawn=0
+for seed in (1987,2):
+    for who in ('Vince','Donnie'):
+        a=gzip.open(f'/tmp/scratch/p27/steps/rowsred/rough.{seed}.{who}.steps.gz','rt').read().split('\n')
+        b=gzip.open(f'/tmp/scratch/p33/steps/rough.{seed}.{who}.steps.gz','rt').read().split('\n')
+        n=max(len(a),len(b)); d=0; dd=0; first=''
+        for i in range(n):
+            x=a[i] if i<len(a) else None; y=b[i] if i<len(b) else None
+            if x!=y:
+                d+=1
+                if x is None or y is None or x.split('|')[:6]!=y.split('|')[:6]: dd+=1
+                if not first: first=(x or '')[:60]+' / '+(y or '')[:60]
+        tot+=n; dif+=d; difdrawn+=dd
+        print('%s seed %d | lines on the commit before %d, on the trial with the field taken off %d | lines that differ %d, of them in the drawn step (its first six fields) %d%s' % (who, seed, len(a)-1, len(b)-1, d, dd, (' | the first: '+first) if first else ''))
+print('ALL | lines read %d | lines that differ %d | of them in the drawn step %d' % (tot-4, dif, difdrawn))
