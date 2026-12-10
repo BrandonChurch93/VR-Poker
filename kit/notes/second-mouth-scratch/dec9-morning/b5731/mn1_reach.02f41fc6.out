@@ -1,0 +1,5 @@
+points raised 18 (ruled: 14); not of the 14: [52, 72, 451, 474]; of the 14 not raised: []
+(a) beyond the reach (1.60 piece mm = 2.00 mm head file): [(474, -4.03, -5.04, 0.385), (72, 4.07, 5.09, 0.385)] (point, x piece mm, x head-file mm, rise head-file mm): MISSED
+(b) the 14 alone: MISSED
+(c) greatest rise 1.3 mm head file at point 461 (x -0.08 piece mm) against 1.14: MISSED
+exit 1
