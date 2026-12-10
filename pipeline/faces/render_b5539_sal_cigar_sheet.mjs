@@ -169,20 +169,20 @@ async function renderOne(label, distDir, tier) {
           results.laugh_seat = await captureAndMeasure(124, seatEye, seatTgt, 24.0, false);
         }
 
-        // 3. SMILE (F1.03 post-laugh closed-lip smile tail at frame 180)
-        await v.frame(180);
+        // 3. SMILE (F1.03 frame 10, matching tests/faces.sal-smile-teeth-band.test.ts)
+        await v.frame(10);
         {
           const { mid } = getHeadRig();
           const closeTgt = [mid[0] + 0.015, mid[1] - 0.035, mid[2]];
           const seatTgt = [mid[0] + 0.01, mid[1] - 0.025, mid[2]];
-          results.smile_close = await captureAndMeasure(180, seatEye, closeTgt, 13.3, true);
-          results.smile_seat = await captureAndMeasure(180, seatEye, seatTgt, 24.0, false);
+          results.smile_close = await captureAndMeasure(10, seatEye, closeTgt, 13.3, true);
+          results.smile_seat = await captureAndMeasure(10, seatEye, seatTgt, 24.0, false);
         }
 
-        // 4. SPOKEN FRAME (F1.01 widest jawOpen at frame 67)
-        const takeSpoken = await v.makeTake({ preset: "night.first", seed: 1988, captions: false, line: "F1.01" });
+        // 4. SPOKEN FRAME (D2.10 on night.later seed 1987, spoken word frame 110)
+        const takeSpoken = await v.makeTake({ preset: "night.later", seed: 1987, captions: false, line: "D2.10" });
         await v.loadTake(takeSpoken.text);
-        const bestFrame = 67;
+        const bestFrame = 110;
         await v.frame(bestFrame);
         {
           const { mid } = getHeadRig();
@@ -190,7 +190,7 @@ async function renderOne(label, distDir, tier) {
           const seatTgt = [mid[0] + 0.01, mid[1] - 0.025, mid[2]];
           results.spoken_close = await captureAndMeasure(bestFrame, seatEye, closeTgt, 13.3, true);
           results.spoken_seat = await captureAndMeasure(bestFrame, seatEye, seatTgt, 24.0, false);
-          results.spoken_meta = { frame: bestFrame };
+          results.spoken_meta = { line: "D2.10", frame: bestFrame };
         }
 
         return results;
