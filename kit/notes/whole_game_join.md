@@ -6107,3 +6107,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - PR114 (`n27_prio.keep114`) began 9:04:31 AM on 3d532969: the nights' list (`awk '/NIGHT_TESTS *=/,/\];/' vite.config.ts`, 30 files) in five parts: tests/faces. tests/hands. tests/join. (9 files), tests/shop. tests/table. tests/world. (7), tests/ui.placer-budget alone (1), tests/men. (4), tests/scene. (9). In parts, not a whole in one run (B2119). Disk 1,266 MB before.
 - Mailed as (1761).
 - Clock reads: 9:03:46, 9:04:34 AM.
+
+### 9:23 AM MT, Dec 10: heartbeat; the nights' parts on 3d532969 run
+- PR114's first part (tests/faces. tests/hands. tests/join., nights, 9 files) runs since 9:04:31 AM (MEASURED from its log at 9:23:20 AM): tests/join.oneglass.film.9.test.ts 1 passed, 477 s; tests/join.oneglass.rough.9.test.ts 1 passed, 446 s; 7 files to go in this part. At about 8 minutes a oneglass file my reckoning of "about 10:00 AM" in (1761) was short: the five parts end nearer 11:00 AM (a reckoning). Disk 1,251 MB.
+- Nothing named to me since B5885. The unread line's top 3d532969 and the tip bfa3d3fa are unmoved (the third reader's ls-remote of 9:03 AM, STATED).
+- Clock reads: 9:09:40, 9:14:11, 9:18:44, 9:18:49, 9:23:20, 9:23:24 AM.
