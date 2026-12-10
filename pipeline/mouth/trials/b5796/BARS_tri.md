@@ -11,3 +11,6 @@ are answered in numbers, with my forecast beside them (WORDS_tri.md).
 - (L2) The check of the SIDE: for the skin's triangles, "the face looks to the eye" by the triangle's own turn in space and "drawn as a front"
   by the lay agree on 99.9 in 100 or more of the skin's triangles before the eye E0. If NOT MET the sides are not judged (the distances are
   printed without a side).
+
+Added 4:12 AM MT, before the tool is written (WORDS_tri.md's added part): (L1) is the check of file B (the joiner's top's, e46e8164). File A (main's,
+51a5f218) has no older print to check against: its read is printed and named WITHOUT A CHECK OF ITS OWN. No bar is put on either.

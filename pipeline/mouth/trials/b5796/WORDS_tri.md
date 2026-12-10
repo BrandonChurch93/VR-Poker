@@ -32,3 +32,15 @@ nearest point of a surface is unsure within a fraction of a mm where the nearest
 
 Forecast (STATED, before the tool): the triangle runs from the lips' corner back into the cheek and its front end stands OUTSIDE the showing skin
 by a few mm (line102.out read 0.01 to 7.41 mm before the skin along the eye's line); the placed file has no THROUGH px there from L20.
+
+## Added 4:12 AM MT, after GitHub's one listing and before the tool is written: there are TWO files my records call "placed"
+MEASURED by the one call (`gh api repos/BrandonChurch93/VR-Poker/git/trees/main:public/assets/men`; main's tip by ls-remote 4870e697):
+main holds public/assets/men/vince-head.film.glb as blob **fde4464d**, 9,782,440 B. That is NOT ce2108cb. By my own records:
+- **file A, main's**: blob fde4464d, sha256 51a5f218f7f630fc, "the pair of Merge 20: my older piece" (b4829/README.md:3-5, where main at
+  be9a0b866 held the same blob). The blob lies in my root clone's own store; I wrote it out to shared memory by its name
+  (/dev/shm/mi/b5796/main.film.glb; sha256 read: 51a5f218f7f630fc, 9,782,440 B). Nothing fetched.
+- **file B, the joiner's unread top d3a519d4's**: blob ce2108cb, sha256 e46e8164da9b7d0c, 9,989,532 B, "whose mouth parts are the head's own"
+  (b5266/README.md:9); my records from b5266 on call THIS one "the placed film file". d3a519d4 is a join, not main (b5244/README.md:1).
+Which of the two the lead means by "the placed film file" I do not know; I read BOTH in the one run, each under its own name, and say so. The
+slip is mine: my later records wrote "placed" for file B without saying it was the joiner's top's and not main's.
+File A has no record of bar4s.py's lay in my files, so its read has no check of its own; it is laid with the page's same pose file and no shares.
