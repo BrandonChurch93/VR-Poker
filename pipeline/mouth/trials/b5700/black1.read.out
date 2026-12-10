@@ -1,0 +1,202 @@
+black1.py (b5700/WORDS_1.md): rough, the laugh's peak, seat 1's eye; the base tree b581e6db; no bar
+0. VT95r against the carried rough: rows 6240 and 6240; triangles the same: True; rest places the same: True; posed places the same: False; parts the same: True
+==== lmB_r35: VT95r, 35 degrees, 1280 x 720; the box x 542..696, y 337..407; the mouth's field 2861 px; under luminance 12: 4; of [0, 0, 0]: 3
+   dark px (682, 359) [28, 2, 3] (7.6); skin behind the lips 12, lining 52; triangles 9074 (skin behind , 1), 9077 (skin behind , 11), 10214 (lining, 52)
+   dark px (641, 391) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9794 (lower teeth, 7), 9803 (lower teeth, 5), 9804 (lower teeth, 7), 9805 (lower teeth, 23), 10117 (tongue, 22)
+   dark px (637, 392) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9796 (lower teeth, 5), 9803 (lower teeth, 7), 9804 (lower teeth, 19), 9805 (lower teeth, 11), 10093 (tongue, 10), 10116 (tongue, 12)
+   dark px (610, 393) [0, 0, 0] (0.0); lower teeth 36, tongue 28; triangles 9909 (lower teeth, 4), 9918 (lower teeth, 6), 9919 (lower teeth, 10), 9920 (lower teeth, 16), 10097 (tongue, 28)
+   the place of (641, 391) of the first still: its middle falls in px (641, 391) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9794 (lower teeth, 7), 9803 (lower teeth, 5), 9804 (lower teeth, 7), 9805 (lower teeth, 23), 10117 (tongue, 22)
+      the darkest px within 1 px of it: (641, 391) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9794 (lower teeth, 7), 9803 (lower teeth, 5), 9804 (lower teeth, 7), 9805 (lower teeth, 23), 10117 (tongue, 22): THERE
+   the place of (637, 392) of the first still: its middle falls in px (637, 392) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9796 (lower teeth, 5), 9803 (lower teeth, 7), 9804 (lower teeth, 19), 9805 (lower teeth, 11), 10093 (tongue, 10), 10116 (tongue, 12)
+      the darkest px within 1 px of it: (637, 392) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9796 (lower teeth, 5), 9803 (lower teeth, 7), 9804 (lower teeth, 19), 9805 (lower teeth, 11), 10093 (tongue, 10), 10116 (tongue, 12): THERE
+   the place of (682, 359) of the first still: its middle falls in px (682, 359) [28, 2, 3] (7.6); skin behind the lips 12, lining 52; triangles 9074 (skin behind , 1), 9077 (skin behind , 11), 10214 (lining, 52)
+      the darkest px within 1 px of it: (682, 359) [28, 2, 3] (7.6); skin behind the lips 12, lining 52; triangles 9074 (skin behind , 1), 9077 (skin behind , 11), 10214 (lining, 52): THERE
+==== k1_r35b: VT95r, 35 degrees, 1280 x 720; the box x 542..696, y 337..407; the mouth's field 2861 px; under luminance 12: 4; of [0, 0, 0]: 3
+   dark px (682, 359) [28, 2, 3] (7.6); skin behind the lips 12, lining 52; triangles 9074 (skin behind , 1), 9077 (skin behind , 11), 10214 (lining, 52)
+   dark px (641, 391) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9794 (lower teeth, 7), 9803 (lower teeth, 5), 9804 (lower teeth, 7), 9805 (lower teeth, 23), 10117 (tongue, 22)
+   dark px (637, 392) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9796 (lower teeth, 5), 9803 (lower teeth, 7), 9804 (lower teeth, 19), 9805 (lower teeth, 11), 10093 (tongue, 10), 10116 (tongue, 12)
+   dark px (610, 393) [0, 0, 0] (0.0); lower teeth 36, tongue 28; triangles 9909 (lower teeth, 4), 9918 (lower teeth, 6), 9919 (lower teeth, 10), 9920 (lower teeth, 16), 10097 (tongue, 28)
+   the place of (641, 391) of the first still: its middle falls in px (641, 391) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9794 (lower teeth, 7), 9803 (lower teeth, 5), 9804 (lower teeth, 7), 9805 (lower teeth, 23), 10117 (tongue, 22)
+      the darkest px within 1 px of it: (641, 391) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9794 (lower teeth, 7), 9803 (lower teeth, 5), 9804 (lower teeth, 7), 9805 (lower teeth, 23), 10117 (tongue, 22): THERE
+   the place of (637, 392) of the first still: its middle falls in px (637, 392) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9796 (lower teeth, 5), 9803 (lower teeth, 7), 9804 (lower teeth, 19), 9805 (lower teeth, 11), 10093 (tongue, 10), 10116 (tongue, 12)
+      the darkest px within 1 px of it: (637, 392) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9796 (lower teeth, 5), 9803 (lower teeth, 7), 9804 (lower teeth, 19), 9805 (lower teeth, 11), 10093 (tongue, 10), 10116 (tongue, 12): THERE
+   the place of (682, 359) of the first still: its middle falls in px (682, 359) [28, 2, 3] (7.6); skin behind the lips 12, lining 52; triangles 9074 (skin behind , 1), 9077 (skin behind , 11), 10214 (lining, 52)
+      the darkest px within 1 px of it: (682, 359) [28, 2, 3] (7.6); skin behind the lips 12, lining 52; triangles 9074 (skin behind , 1), 9077 (skin behind , 11), 10214 (lining, 52): THERE
+==== k1_c35: the carried rough, 35 degrees, 1280 x 720; the box x 542..696, y 337..407; the mouth's field 2866 px; under luminance 12: 4; of [0, 0, 0]: 3
+   dark px (682, 359) [28, 2, 3] (7.6); skin behind the lips 12, lining 52; triangles 9074 (skin behind , 1), 9077 (skin behind , 11), 10214 (lining, 52)
+   dark px (641, 391) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9794 (lower teeth, 7), 9803 (lower teeth, 5), 9804 (lower teeth, 7), 9805 (lower teeth, 23), 10117 (tongue, 22)
+   dark px (637, 392) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9796 (lower teeth, 5), 9803 (lower teeth, 7), 9804 (lower teeth, 19), 9805 (lower teeth, 11), 10093 (tongue, 10), 10116 (tongue, 12)
+   dark px (610, 393) [0, 0, 0] (0.0); lower teeth 36, tongue 28; triangles 9909 (lower teeth, 4), 9918 (lower teeth, 6), 9919 (lower teeth, 10), 9920 (lower teeth, 16), 10097 (tongue, 28)
+   the place of (641, 391) of the first still: its middle falls in px (641, 391) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9794 (lower teeth, 7), 9803 (lower teeth, 5), 9804 (lower teeth, 7), 9805 (lower teeth, 23), 10117 (tongue, 22)
+      the darkest px within 1 px of it: (641, 391) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9794 (lower teeth, 7), 9803 (lower teeth, 5), 9804 (lower teeth, 7), 9805 (lower teeth, 23), 10117 (tongue, 22): THERE
+   the place of (637, 392) of the first still: its middle falls in px (637, 392) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9796 (lower teeth, 5), 9803 (lower teeth, 7), 9804 (lower teeth, 19), 9805 (lower teeth, 11), 10093 (tongue, 10), 10116 (tongue, 12)
+      the darkest px within 1 px of it: (637, 392) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9796 (lower teeth, 5), 9803 (lower teeth, 7), 9804 (lower teeth, 19), 9805 (lower teeth, 11), 10093 (tongue, 10), 10116 (tongue, 12): THERE
+   the place of (682, 359) of the first still: its middle falls in px (682, 359) [28, 2, 3] (7.6); skin behind the lips 12, lining 52; triangles 9074 (skin behind , 1), 9077 (skin behind , 11), 10214 (lining, 52)
+      the darkest px within 1 px of it: (682, 359) [28, 2, 3] (7.6); skin behind the lips 12, lining 52; triangles 9074 (skin behind , 1), 9077 (skin behind , 11), 10214 (lining, 52): THERE
+==== k1_r30: VT95r, 30 degrees, 1280 x 720; the box x 525..706, y 333..415; the mouth's field 3916 px; under luminance 12: 3; of [0, 0, 0]: 3
+   dark px (544, 364) [0, 0, 0] (0.0); skin behind the lips 18, lining 46; triangles 3979 (skin behind , 6), 8627 (skin behind , 11), 9067 (skin behind , 1), 10226 (lining, 46)
+   dark px (615, 401) [0, 0, 0] (0.0); lower teeth 32, tongue 32; triangles 9885 (lower teeth, 1), 9886 (lower teeth, 3), 9888 (lower teeth, 4), 9895 (lower teeth, 5), 9896 (lower teeth, 11), 9897 (lower teeth, 8), 10097 (tongue, 32)
+   dark px (616, 401) [0, 0, 0] (0.0); lower teeth 32, tongue 32; triangles 9895 (lower teeth, 8), 9896 (lower teeth, 11), 9897 (lower teeth, 13), 10097 (tongue, 32)
+   the place of (641, 391) of the first still: its middle falls in px (641, 397) [214, 187, 171] (191.6); lower teeth 63, tongue 1; triangles 9794 (lower teeth, 25), 9803 (lower teeth, 7), 9804 (lower teeth, 9), 9805 (lower teeth, 22), 10117 (tongue, 1)
+      the darkest px within 2 px of it: (643, 395) [69, 29, 20] (36.9); tongue 23, lining 41; triangles 10114 (tongue, 3), 10115 (tongue, 2), 10117 (tongue, 18), 10255 (lining, 41): NOT THERE
+   the place of (637, 392) of the first still: its middle falls in px (637, 398) [219, 191, 176] (195.9); lower teeth 63, tongue 1; triangles 9796 (lower teeth, 24), 9803 (lower teeth, 8), 9804 (lower teeth, 21), 9805 (lower teeth, 10), 10093 (tongue, 1)
+      the darkest px within 2 px of it: (639, 396) [97, 58, 42] (65.1); tongue 64; triangles 10116 (tongue, 43), 10117 (tongue, 21): NOT THERE
+   the place of (682, 359) of the first still: its middle falls in px (690, 359) [162, 76, 56] (92.8); skin behind the lips 41, lining 23; triangles 9074 (skin behind , 1), 9077 (skin behind , 40), 10214 (lining, 23)
+      the darkest px within 2 px of it: (688, 361) [83, 18, 13] (31.5); lining 64; triangles 10214 (lining, 64): NOT THERE
+==== k1_r40: VT95r, 40 degrees, 1280 x 720; the box x 555..689, y 340..401; the mouth's field 2169 px; under luminance 12: 4; of [0, 0, 0]: 4
+   dark px (571, 366) [0, 0, 0] (0.0); skin behind the lips 17, lining 47; triangles 8627 (skin behind , 7), 9067 (skin behind , 10), 10226 (lining, 47)
+   dark px (640, 387) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9794 (lower teeth, 9), 9803 (lower teeth, 5), 9804 (lower teeth, 9), 9805 (lower teeth, 19), 10116 (tongue, 4), 10117 (tongue, 18)
+   dark px (622, 390) [0, 0, 0] (0.0); lower teeth 29, tongue 35; triangles 9885 (lower teeth, 1), 9886 (lower teeth, 7), 9895 (lower teeth, 5), 9896 (lower teeth, 8), 9897 (lower teeth, 8), 10097 (tongue, 35)
+   dark px (623, 390) [0, 0, 0] (0.0); lower teeth 24, tongue 40; triangles 9886 (lower teeth, 8), 9896 (lower teeth, 8), 9897 (lower teeth, 8), 10097 (tongue, 40)
+   the place of (641, 391) of the first still: its middle falls in px (641, 387) [214, 186, 170] (190.8); lower teeth 55, tongue 9; triangles 9794 (lower teeth, 27), 9803 (lower teeth, 5), 9804 (lower teeth, 5), 9805 (lower teeth, 18), 10117 (tongue, 9)
+      the darkest px within 1 px of it: (640, 387) [0, 0, 0] (0.0); lower teeth 42, tongue 22; triangles 9794 (lower teeth, 9), 9803 (lower teeth, 5), 9804 (lower teeth, 9), 9805 (lower teeth, 19), 10116 (tongue, 4), 10117 (tongue, 18): THERE
+   the place of (637, 392) of the first still: its middle falls in px (637, 388) [217, 190, 175] (194.7); lower teeth 56, tongue 8; triangles 9796 (lower teeth, 27), 9803 (lower teeth, 3), 9804 (lower teeth, 19), 9805 (lower teeth, 7), 10093 (tongue, 8)
+      the darkest px within 1 px of it: (638, 387) [135, 79, 59] (89.5); lower teeth 8, tongue 56; triangles 9805 (lower teeth, 8), 10116 (tongue, 56): NOT THERE
+   the place of (682, 359) of the first still: its middle falls in px (676, 359) [86, 19, 14] (32.9); lining 64; triangles 10214 (lining, 64)
+      the darkest px within 1 px of it: (675, 360) [83, 18, 13] (31.5); lining 64; triangles 10214 (lining, 64): NOT THERE
+==== k1_r35x2: VT95r, 35 degrees, 2560 x 1440; the box x 1084..1393, y 674..815; the mouth's field 11106 px; under luminance 12: 1; of [0, 0, 0]: 0
+   dark px (1118, 729) [0, 2, 3] (1.6); skin behind the lips 13, lining 51; triangles 8627 (skin behind , 13), 10226 (lining, 51)
+   the place of (641, 391) of the first still: its middle falls in px (1283, 783) [213, 186, 170] (190.6); lower teeth 64; triangles 9794 (lower teeth, 22), 9803 (lower teeth, 8), 9804 (lower teeth, 14), 9805 (lower teeth, 20)
+      the darkest px within 2 px of it: (1285, 781) [67, 42, 31] (46.5); tongue 64; triangles 10114 (tongue, 6), 10117 (tongue, 58): NOT THERE
+   the place of (637, 392) of the first still: its middle falls in px (1275, 785) [214, 187, 171] (191.6); lower teeth 64; triangles 9796 (lower teeth, 19), 9803 (lower teeth, 11), 9804 (lower teeth, 34)
+      the darkest px within 2 px of it: (1277, 783) [128, 74, 55] (84.1); tongue 64; triangles 10116 (tongue, 64): NOT THERE
+   the place of (682, 359) of the first still: its middle falls in px (1365, 719) [106, 41, 30] (54.0); skin behind the lips 33, lining 31; triangles 8657 (skin behind , 1), 9077 (skin behind , 32), 10214 (lining, 31)
+      the darkest px within 2 px of it: (1365, 718) [64, 15, 11] (25.1); skin behind the lips 18, lining 46; triangles 9074 (skin behind , 5), 9077 (skin behind , 13), 10214 (lining, 46): NOT THERE
+==== lmB_r70: VT95r, 70 degrees, 1280 x 720; the box x 596..665, y 350..381; the mouth's field 628 px; under luminance 12: 1; of [0, 0, 0]: 1
+   dark px (603, 361) [0, 0, 0] (0.0); showing skin 17, skin behind the lips 31, lining 16; triangles 1527 (skin behind , 11), 1528 (showing skin, 17), 1542 (skin behind , 1), 1543 (skin behind , 5), 3979 (skin behind , 8), 8627 (skin behind , 5), 9067 (skin behind , 1), 10226 (lining, 16)
+   the place of (641, 391) of the first still: its middle falls in px (640, 374) [217, 189, 174] (193.9); lower teeth 53, tongue 11; triangles 9793 (lower teeth, 6), 9794 (lower teeth, 32), 9803 (lower teeth, 2), 9804 (lower teeth, 4), 9805 (lower teeth, 9), 10116 (tongue, 1), 10117 (tongue, 10)
+      the darkest px within 1 px of it: (641, 373) [68, 19, 13] (29.0); tongue 14, lining 50; triangles 10114 (tongue, 1), 10115 (tongue, 1), 10117 (tongue, 12), 10255 (lining, 50): NOT THERE
+   the place of (637, 392) of the first still: its middle falls in px (638, 374) [174, 134, 113] (141.0); lower teeth 22, tongue 42; triangles 9796 (lower teeth, 6), 9803 (lower teeth, 2), 9804 (lower teeth, 11), 9805 (lower teeth, 3), 10092 (tongue, 5), 10093 (tongue, 9), 10095 (tongue, 5), 10116 (tongue, 20), 10119 (tongue, 3)
+      the darkest px within 1 px of it: (639, 373) [85, 53, 38] (58.7); tongue 64; triangles 10116 (tongue, 24), 10117 (tongue, 40): NOT THERE
+   the place of (682, 359) of the first still: its middle falls in px (659, 359) [113, 60, 47] (70.3); showing skin 31, skin behind the lips 24, lining 9; triangles 1588 (skin behind , 11), 4059 (skin behind , 1), 4069 (skin behind , 2), 4118 (showing skin, 30), 4119 (showing skin, 1), 9074 (skin behind , 2), 9077 (skin behind , 8), 10214 (lining, 9)
+      the darkest px within 1 px of it: (658, 360) [83, 18, 13] (31.5); skin behind the lips 2, lining 62; triangles 8657 (skin behind , 2), 10214 (lining, 62): NOT THERE
+==== lmB_r13: VT95r, 13.3 degrees, 1280 x 720; the box x 375..791, y 299..487; the mouth's field 20124 px; under luminance 12: 0; of [0, 0, 0]: 0
+   the place of (641, 391) of the first still: its middle falls in px (644, 445) [208, 180, 164] (184.8); lower teeth 64; triangles 9803 (lower teeth, 4), 9804 (lower teeth, 17), 9805 (lower teeth, 43)
+      the darkest px within 3 px of it: (646, 442) [65, 42, 30] (46.0); tongue 64; triangles 10117 (tongue, 64): NOT THERE
+   the place of (637, 392) of the first still: its middle falls in px (633, 447) [182, 144, 124] (150.6); lower teeth 36, tongue 28; triangles 9804 (lower teeth, 9), 9805 (lower teeth, 27), 10093 (tongue, 12), 10116 (tongue, 16)
+      the darkest px within 3 px of it: (636, 444) [117, 68, 50] (77.1); tongue 64; triangles 10116 (tongue, 64): NOT THERE
+   the place of (682, 359) of the first still: its middle falls in px (754, 358) [86, 19, 14] (32.9); lining 64; triangles 10214 (lining, 64)
+      the darkest px within 3 px of it: (755, 358) [71, 18, 13] (28.9); skin behind the lips 15, lining 49; triangles 9077 (skin behind , 15), 10214 (lining, 49): NOT THERE
+==== THE FILE (VT95r 27ea6640): the triangles under a px of [0, 0, 0] in any still, and under (682, 359) of the first still
+   triangle 1527 (skin behind the lips); under a black px in: lmB_r70; rows [1711, 1710, 1709]; area in the posed head 34.302 sq mm; in the layouts 9.213e-06 and 0.000e+00; the greatest angle between its normals 51.3 degrees; the least length of the normal laid across it 0.901
+      row 1711: part 0; stored [255, 255, 255]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 1710: part 0; stored [255, 255, 255]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 1709: part 0; stored [255, 255, 255]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+   triangle 1528 (showing skin); under a black px in: lmB_r70; rows [1711, 1712, 1710]; area in the posed head 12.865 sq mm; in the layouts 1.086e-06 and 0.000e+00; the greatest angle between its normals 51.3 degrees; the least length of the normal laid across it 0.901
+      row 1711: part 0; stored [255, 255, 255]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 1712: part 0; stored [255, 255, 255]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 1710: part 0; stored [255, 255, 255]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+   triangle 1542 (skin behind the lips); under a black px in: lmB_r70; rows [1723, 1718, 1734]; area in the posed head 0.486 sq mm; in the layouts 1.306e-06 and 0.000e+00; the greatest angle between its normals 140.2 degrees; the least length of the normal laid across it 0.340
+      row 1723: part 0; stored [255, 255, 255]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 1718: part 0; stored [255, 255, 255]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 1734: part 0; stored [255, 255, 255]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+   triangle 1543 (skin behind the lips); under a black px in: lmB_r70; rows [1734, 1718, 1730]; area in the posed head 3.531 sq mm; in the layouts 8.982e-07 and 0.000e+00; the greatest angle between its normals 45.3 degrees; the least length of the normal laid across it 0.923
+      row 1734: part 0; stored [255, 255, 255]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 1718: part 0; stored [255, 255, 255]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 1730: part 0; stored [255, 255, 255]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+   triangle 3979 (skin behind the lips); under a black px in: k1_r30, lmB_r70; rows [1712, 1723, 1710]; area in the posed head 2.334 sq mm; in the layouts 5.695e-07 and 0.000e+00; the greatest angle between its normals 51.9 degrees; the least length of the normal laid across it 0.899
+      row 1712: part 0; stored [255, 255, 255]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 1723: part 0; stored [255, 255, 255]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 1710: part 0; stored [255, 255, 255]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+   triangle 8627 (skin behind the lips); under a black px in: k1_r30, k1_r40, lmB_r70; rows [1733, 5594, 1753]; area in the posed head 1.701 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 99.4 degrees; the least length of the normal laid across it 0.647
+      row 1733: part 0; stored [13, 4, 4]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 5594: part 0; stored [157, 52, 44]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 1753: part 0; stored [157, 52, 44]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+   triangle 9067 (skin behind the lips); under a black px in: k1_r30, k1_r40, lmB_r70; rows [1753, 5594, 5593]; area in the posed head 3.737 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 79.5 degrees; the least length of the normal laid across it 0.769
+      row 1753: part 0; stored [157, 52, 44]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 5594: part 0; stored [157, 52, 44]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 5593: part 0; stored [157, 52, 44]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+   triangle 9074 (skin behind the lips); under a black px in: lmB_r35 (682, 359); rows [5604, 1820, 5607]; area in the posed head 3.245 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 56.3 degrees; the least length of the normal laid across it 0.882
+      row 5604: part 0; stored [157, 52, 44]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 1820: part 0; stored [13, 4, 4]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 5607: part 0; stored [157, 52, 44]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+   triangle 9077 (skin behind the lips); under a black px in: lmB_r35 (682, 359); rows [1822, 5608, 5607]; area in the posed head 2.895 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 142.2 degrees; the least length of the normal laid across it 0.318
+      row 1822: part 0; stored [13, 4, 4]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 5608: part 0; stored [157, 52, 44]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 5607: part 0; stored [157, 52, 44]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+   triangle 9794 (lower teeth); under a black px in: k1_c35, k1_r35b, k1_r40, lmB_r35; rows [5922, 5923, 5917]; area in the posed head 9.747 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 22.9 degrees; the least length of the normal laid across it 0.980
+      row 5922: part 2; stored [110, 115, 125]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 5923: part 2; stored [214, 223, 243]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 5917: part 2; stored [110, 115, 126]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+   triangle 9796 (lower teeth); under a black px in: k1_c35, k1_r35b, lmB_r35; rows [5923, 5924, 5918]; area in the posed head 9.789 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 13.3 degrees; the least length of the normal laid across it 0.993
+      row 5923: part 2; stored [214, 223, 243]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 5924: part 2; stored [111, 116, 127]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 5918: part 2; stored [214, 224, 243]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+   triangle 9803 (lower teeth); under a black px in: k1_c35, k1_r35b, k1_r40, lmB_r35; rows [5924, 5923, 5922]; area in the posed head 3.008 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 15.1 degrees; the least length of the normal laid across it 0.991
+      row 5924: part 2; stored [111, 116, 127]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 5923: part 2; stored [214, 223, 243]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 5922: part 2; stored [110, 115, 125]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+   triangle 9804 (lower teeth); under a black px in: k1_c35, k1_r35b, k1_r40, lmB_r35; rows [5925, 5924, 5922]; area in the posed head 9.698 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 23.3 degrees; the least length of the normal laid across it 0.979
+      row 5925: part 2; stored [87, 91, 99]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 5924: part 2; stored [111, 116, 127]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 5922: part 2; stored [110, 115, 125]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+   triangle 9805 (lower teeth); under a black px in: k1_c35, k1_r35b, k1_r40, lmB_r35; rows [5926, 5925, 5922]; area in the posed head 7.796 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 23.3 degrees; the least length of the normal laid across it 0.979
+      row 5926: part 2; stored [85, 89, 97]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 5925: part 2; stored [87, 91, 99]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 5922: part 2; stored [110, 115, 125]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+   triangle 9885 (lower teeth); under a black px in: k1_r30, k1_r40; rows [5985, 5980, 5979]; area in the posed head 9.117 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 19.5 degrees; the least length of the normal laid across it 0.985
+      row 5985: part 2; stored [214, 224, 243]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 5980: part 2; stored [214, 224, 243]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 5979: part 2; stored [111, 116, 126]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+   triangle 9886 (lower teeth); under a black px in: k1_r30, k1_r40; rows [5984, 5985, 5979]; area in the posed head 8.215 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 19.1 degrees; the least length of the normal laid across it 0.984
+      row 5984: part 2; stored [111, 116, 126]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 5985: part 2; stored [214, 224, 243]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 5979: part 2; stored [111, 116, 126]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+   triangle 9888 (lower teeth); under a black px in: k1_r30; rows [5985, 5986, 5980]; area in the posed head 8.121 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 12.1 degrees; the least length of the normal laid across it 0.994
+      row 5985: part 2; stored [214, 224, 243]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 5986: part 2; stored [111, 116, 126]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 5980: part 2; stored [214, 224, 243]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+   triangle 9895 (lower teeth); under a black px in: k1_r30, k1_r40; rows [5986, 5985, 5984]; area in the posed head 2.598 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 16.0 degrees; the least length of the normal laid across it 0.990
+      row 5986: part 2; stored [111, 116, 126]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 5985: part 2; stored [214, 224, 243]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 5984: part 2; stored [111, 116, 126]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+   triangle 9896 (lower teeth); under a black px in: k1_r30, k1_r40; rows [5987, 5986, 5984]; area in the posed head 8.037 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 18.0 degrees; the least length of the normal laid across it 0.987
+      row 5987: part 2; stored [87, 91, 98]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 5986: part 2; stored [111, 116, 126]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 5984: part 2; stored [111, 116, 126]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+   triangle 9897 (lower teeth); under a black px in: k1_r30, k1_r40; rows [5988, 5987, 5984]; area in the posed head 6.430 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 18.0 degrees; the least length of the normal laid across it 0.988
+      row 5988: part 2; stored [87, 91, 99]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 5987: part 2; stored [87, 91, 98]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 5984: part 2; stored [111, 116, 126]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+   triangle 9909 (lower teeth); under a black px in: k1_c35, k1_r35b, lmB_r35; rows [5999, 6000, 5994]; area in the posed head 9.767 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 19.3 degrees; the least length of the normal laid across it 0.984
+      row 5999: part 2; stored [115, 121, 131]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 6000: part 2; stored [222, 232, 252]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 5994: part 2; stored [115, 121, 131]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+   triangle 9918 (lower teeth); under a black px in: k1_c35, k1_r35b, lmB_r35; rows [6001, 6000, 5999]; area in the posed head 2.879 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 18.0 degrees; the least length of the normal laid across it 0.988
+      row 6001: part 2; stored [114, 120, 130]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 6000: part 2; stored [222, 232, 252]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 5999: part 2; stored [115, 121, 131]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+   triangle 9919 (lower teeth); under a black px in: k1_c35, k1_r35b, lmB_r35; rows [6002, 6001, 5999]; area in the posed head 9.356 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 16.5 degrees; the least length of the normal laid across it 0.989
+      row 6002: part 2; stored [89, 93, 101]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 6001: part 2; stored [114, 120, 130]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 5999: part 2; stored [115, 121, 131]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+   triangle 9920 (lower teeth); under a black px in: k1_c35, k1_r35b, lmB_r35; rows [6003, 6002, 5999]; area in the posed head 7.423 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 13.6 degrees; the least length of the normal laid across it 0.993
+      row 6003: part 2; stored [90, 94, 102]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 6002: part 2; stored [89, 93, 101]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 5999: part 2; stored [115, 121, 131]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+   triangle 10093 (tongue); under a black px in: k1_c35, k1_r35b, lmB_r35; rows [6128, 6129, 6116]; area in the posed head 87.606 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 9.9 degrees; the least length of the normal laid across it 0.996
+      row 6128: part 3; stored [24, 12, 11]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 6129: part 3; stored [37, 18, 17]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 6116: part 3; stored [57, 28, 27]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+   triangle 10097 (tongue); under a black px in: k1_c35, k1_r30, k1_r35b, k1_r40, lmB_r35; rows [6130, 6131, 6118]; area in the posed head 142.844 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 3.3 degrees; the least length of the normal laid across it 1.000
+      row 6130: part 3; stored [42, 21, 20]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 6131: part 3; stored [37, 18, 17]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 6118: part 3; stored [103, 51, 49]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+   triangle 10116 (tongue); under a black px in: k1_c35, k1_r35b, k1_r40, lmB_r35; rows [6141, 6129, 6128]; area in the posed head 71.407 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 10.8 degrees; the least length of the normal laid across it 0.995
+      row 6141: part 3; stored [3, 2, 1]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 6129: part 3; stored [37, 18, 17]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent -0.0000
+      row 6128: part 3; stored [24, 12, 11]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+   triangle 10117 (tongue); under a black px in: k1_c35, k1_r35b, k1_r40, lmB_r35; rows [6140, 6141, 6128]; area in the posed head 77.209 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 10.8 degrees; the least length of the normal laid across it 0.996
+      row 6140: part 3; stored [2, 1, 1]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 6141: part 3; stored [3, 2, 1]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 6128: part 3; stored [24, 12, 11]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+   triangle 10214 (lining); under a black px in: lmB_r35 (682, 359); rows [6179, 6180, 6194]; area in the posed head 498.881 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 0.0 degrees; the least length of the normal laid across it 1.000
+      row 6179: part 5; stored [41, 10, 9]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 6180: part 5; stored [41, 10, 9]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 6194: part 5; stored [18, 4, 4]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+   triangle 10226 (lining); under a black px in: k1_r30, k1_r40, lmB_r70; rows [6185, 6186, 6200]; area in the posed head 584.563 sq mm; in the layouts 0.000e+00 and 0.000e+00; the greatest angle between its normals 0.0 degrees; the least length of the normal laid across it 1.000
+      row 6185: part 5; stored [41, 10, 9]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 6186: part 5; stored [41, 10, 9]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+      row 6200: part 5; stored [24, 6, 5]; NORMAL length 1.0000; TANGENT length 1.0000, fourth number 1; normal times tangent 0.0000
+   over the whole head (6240 rows): NORMAL or TANGENT not of length 0.9..1.1 or not a number: 0 rows; normal and tangent within 8 degrees of one line: 0 rows; fourth numbers of the tangents: [1.0]
+   triangles of the mouth's parts (1064): of no area in the first layout (under 1e-12) 992, in the second 1064; with the greatest angle between normals over 150 degrees: 22
