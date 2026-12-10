@@ -1,0 +1,94 @@
+rows_by_laugh_face.print.txt -- Vince's head: which rows of tests/faces.head.vince.test.ts (blob 6a8fed3cd4e821f85358f39bba0658ef9abe1a68, agent/head-vince 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7) read which laugh. A read by words (rg, awk, sed), no run of the test, no make, no draw, NO BAR. Written 7:26:09 AM MT, Dec 10, 2026, by /root/vince_head_second.
+
+== the three faces
+(a) LAUGH_AT_JAW_050, the test's lines 45 to 57:
+/** The laugh's peak as the heads' merge 219d1e6a holds it in src/faces/live.ts, with jawOpen at 0.50 (lead's B1633 (3)). */
+const LAUGH_AT_JAW_050: Record<string, number> = {
+  jawOpen: 0.5,
+  mouthSmileLeft: 1.0,
+  mouthSmileRight: 1.0,
+  mouthLowerDownLeft: 0.5,
+  mouthLowerDownRight: 0.5,
+  mouthUpperUpLeft: 0.16,
+  mouthUpperUpRight: 0.16,
+  cheekSquintLeft: 0.5,
+  cheekSquintRight: 0.5,
+  noseSneerLeft: 0.11,
+  noseSneerRight: 0.11,
+(b) FACES_OWN_LAUGH: src/faces/live.ts LAUGH_MIX_BY_MAN.Vince, hold and pulse summed (the test's line 288); the head's test of 85a2bb58 in the game tree printed for it:
+11:faces: Vince's film head, the toothpick's four cells are read at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), the laugh's cell on the faces' own laugh (jawOpen 0.36)
+71:faces: Vince's rough head, the toothpick's four cells are read at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), the laugh's cell on the faces' own laugh (jawOpen 0.36)
+(c) the laugh's still, pipeline/heads/vince/tripo/scratch/dark_line.onf4a01da7.json, its mouth, jaw, cheek and nose shapes:
+    {'jawOpen': 0.36, 'mouthSmileLeft': 1, 'mouthSmileRight': 1, 'mouthStretchLeft': 0.45, 'mouthStretchRight': 0.45, 'mouthLowerDownLeft': 0.2, 'mouthLowerDownRight': 0.2, 'mouthUpperUpLeft': 0.14, 'mouthUpperUpRight': 0.14, 'cheekSquintLeft': 0.5, 'cheekSquintRight': 0.5, 'noseSneerLeft': 0.11, 'noseSneerRight': 0.11}
+(d) the page's own laugh at its peak as read back from the page in the trial's draw 3 (film, C6.21 at tick 60), the same shapes:
+    {'jawOpen': 0.36, 'mouthSmileLeft': 1, 'mouthSmileRight': 1, 'mouthStretchLeft': 0.45, 'mouthStretchRight': 0.45, 'mouthLowerDownLeft': 0.2, 'mouthLowerDownRight': 0.2, 'mouthUpperUpLeft': 0.14, 'mouthUpperUpRight': 0.14, 'cheekSquintLeft': 0.5, 'cheekSquintRight': 0.5, 'noseSneerLeft': 0.11, 'noseSneerRight': 0.11}
+    (c) and (d) equal in these shapes: True
+
+== every line of the test that names a face, with THE LAST ROW OPENED BEFORE IT (awk; a line of a helper shows the row before the helper, not a row it lies in: so lines 513 and 525 are the toothpick's four cells' table, line 756 is the helper openingNearHisLeftCorner that the rows at 865 and 873 call, lines 1155 and 1169 are the helper underTheLowerLine that the rows at 1274 and 1284 call; lines 46 and 288 are the two faces' own lines)
+line 46: const LAUGH_AT_JAW_050: Record<string, number> = {
+      last row opened before: 
+line 288: const FACES_OWN_LAUGH: Record<string, number> | null = (() => {
+      last row opened before: 
+line 425: const Q = posed(prim, LAUGH_AT_JAW_050);
+      last row opened before: 405:     it.skipIf(!there)("in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle", () => {
+line 513: // The laugh's cell is read on the faces' own laugh (FACES_OWN_LAUGH), the other three on F2's faces as the pr
+      last row opened before: 405:     it.skipIf(!there)("in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle", () => {
+line 525: laugh: { face: FACES_OWN_LAUGH, thick: 10 / 185, outside: 56.4 / 185, slopeDeg: 30.2 },
+      last row opened before: 405:     it.skipIf(!there)("in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle", () => {
+line 543: console.log(`faces: Vince's ${tier} head, the toothpick's four cells are read ${poseSaid}, the laugh's cell on
+      last row opened before: 540:     it.skipIf(!there)("the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them", () => {
+line 588: const stick = stickOf(seat.glb, LAUGH_AT_JAW_050, FACES_OWN_POSE);
+      last row opened before: 585:     it.skipIf(!there)("in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it", () => {
+line 589: const near = nearestTo(stick.along, posed(seat.prim, LAUGH_AT_JAW_050), seat.kinds.lowerJaw!);
+      last row opened before: 585:     it.skipIf(!there)("in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it", () => {
+line 597: // The rise: the faces' own laugh (FACES_OWN_LAUGH), each weight times k / 10, the stick where the page lays i
+      last row opened before: 596:     it.skipIf(!there)("at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))", () => {
+line 608: if (!eye || !FACES_OWN_LAUGH) console.log(`faces: Vince's ${tier} head, the laugh's rise by tenths: ${!eye ? N
+      last row opened before: 596:     it.skipIf(!there)("at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))", () => {
+line 610: expect(FACES_OWN_LAUGH, NO_OWN_LAUGH).not.toBeNull();
+      last row opened before: 596:     it.skipIf(!there)("at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))", () => {
+line 611: if (!eye || !FACES_OWN_LAUGH) return;
+      last row opened before: 596:     it.skipIf(!there)("at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))", () => {
+line 640: const face = Object.fromEntries(Object.entries(FACES_OWN_LAUGH).map(([n, w]) => [n, (w * k) / 10]));
+      last row opened before: 596:     it.skipIf(!there)("at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))", () => {
+line 661: console.log(`faces: Vince's ${tier} head, the faces' own laugh's rise by tenths (jawOpen ${(FACES_OWN_LAUGH.ja
+      last row opened before: 596:     it.skipIf(!there)("at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))", () => {
+line 671: // The rise: the faces' own laugh (FACES_OWN_LAUGH), each weight times k / 10, the stick where the page lays i
+      last row opened before: 665:     it.skipIf(!there)("at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))", () => {
+line 679: if (!eye || !FACES_OWN_LAUGH) console.log(`faces: Vince's ${tier} head, the toothpick's inner end by tenths of
+      last row opened before: 665:     it.skipIf(!there)("at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))", () => {
+line 681: expect(FACES_OWN_LAUGH, NO_OWN_LAUGH).not.toBeNull();
+      last row opened before: 665:     it.skipIf(!there)("at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))", () => {
+line 682: if (!eye || !FACES_OWN_LAUGH) return;
+      last row opened before: 665:     it.skipIf(!there)("at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))", () => {
+line 690: const face = Object.fromEntries(Object.entries(FACES_OWN_LAUGH).map(([n, w]) => [n, (w * k) / 10]));
+      last row opened before: 665:     it.skipIf(!there)("at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))", () => {
+line 715: console.log(`faces: Vince's ${tier} head, the toothpick (${mm(length)} mm long, its inner end's radius ${mm(in
+      last row opened before: 665:     it.skipIf(!there)("at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))", () => {
+line 756: const P = posed(prim, LAUGH_AT_JAW_050);
+      last row opened before: 719:     it.skipIf(!there)("in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin", () => {
+line 866: const opening = openingNearHisLeftCorner("front");
+      last row opened before: 865:     frontRow("at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2))", () => {
+line 874: const opening = openingNearHisLeftCorner("seat");
+      last row opened before: 873:     it.skipIf(!there)("at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2))", () => {
+line 1155: // page laid at the laugh's still (pipeline/heads/vince/tripo/scratch/dark_line.onf4a01da7.json). The lower li
+      last row opened before: 1018:     it.skipIf(!there)("every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))", () => {
+line 1169: const still = JSON.parse(readFileSync("pipeline/heads/vince/tripo/scratch/dark_line.onf4a01da7.json", "utf8"))
+      last row opened before: 1018:     it.skipIf(!there)("every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))", () => {
+line 1275: const read = underTheLowerLine();
+      last row opened before: 1274:     foldRow("at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)", () => {
+line 1285: const read = underTheLowerLine();
+      last row opened before: 1284:     normalRow("at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)", () => {
+
+== line 10's picture on face (d) against face (a), the placed pair (from excess/line10_rim_more.print.txt, A 0.0 rows; the port EQUAL to the row's own print on face (a))
+film: face (a):   the placed file by this tool: wide 121.8 mm; his left corner [0.105, 0.143]; his right corner [0.099, 0.112]
+film: face (d):         0.0 | 132.6 | 0.074, 0.095 | 0.071, 0.075 | 2.0 mm at 0.006
+rough: face (a):   the placed file by this tool: wide 119.8 mm; his left corner [0.112, 0.152]; his right corner [0.105, 0.15]
+rough: face (d):         0.0 | 130.6 | 0.081, 0.106 | 0.077, 0.106 | 0.4 mm at 0.005
+The trial's make of line 8 (film blob ea366b66, rough blob 055316af) differs from the placed pair in NORMAL and TANGENT rows alone (N5), so every number above is the same on it.
+
+== BY WORDS, from the lines above
+ face (a), jawOpen 0.50 with mouthLowerDown 0.5 and no mouthStretch: the row at 405 (skin behind the lower lip), the row at 585 (the toothpick lies on the lower lip), and, through openingNearHisLeftCorner, the rows at 865 (line 10, from the front) and 873 (from the seat). The words of 865 and 873 say 'at the laugh's peak'.
+ face (b), the faces' own laugh (jawOpen 0.36): the toothpick's four cells' laugh cell (540), the rise by tenths (596, 665).
+ face (c), the laugh's still (equal to (d), the page's own peak, in the mouth, jaw, cheek and nose shapes): rows A and B of line 8 (1274, 1284).
+ The seat's row of line 10 on face (d): UNKNOWN (this tool's picture is the front's alone).
