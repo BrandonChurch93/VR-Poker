@@ -5537,3 +5537,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED (IN86) on Z113 b581e6db7d37679ff6d6a1959c96f95dabb93501: `--project unit tests/ui.portraits.built.test.ts tests/scene.sal.headsteps.test.ts`, 2 files: 5 of 5, 7.21 s; npm run build exit 0 (dist 278 MB, 3,915 files); `--project browser tests/page.b3198-portraits.test.ts`, 1 file: 3 of 3, 74.15 s. The chain is idle from 6:50 PM.
 - STATED by the back reader: END Z110 60c2bb43 (the two files 6 rows, 2 failed, both 0.12979093067458766 against 0.13, by design); END Z111 342a35bf (the two files 6 of 6); END Z112 02fe0f47 (6 of 6); Z113 part 1: tests/faces. whole (unit and nights) 61 files, 280 rows, 258 passed, 11 failed (faces.head.vince), 11 expected, 99.56 s; he reads tests/scene.sal. whole and a named set next. Nothing red off the list.
 - Waiting on namings: the hands' chain for a lay; the men's follow's fourth form; the key span (all five terms); the first mouth's refit; Donnie's newer head (the lead's word and the gate). The third reader's browser whole on 8fe04290 ends about 8:08 PM (STATED); the tip moves to 8fe04290 then if it holds.
+
+### 7:20 PM MT, Dec 9 (clock read 7:20:16 PM): heartbeat
+- MEASURED by ls-remote: agent/whole-game-upper = 4e2fcf66 (Z100); agent/whole-game-upper-unread-2 = b581e6db (Z113). Nothing named to me since 6:02 PM; the chain is idle; nothing running on my machine.
+- STATED by the third reader (7:03 PM): browser whole on 8fe04290, 29 of 82 files, 10 failed rows, all on the list.
