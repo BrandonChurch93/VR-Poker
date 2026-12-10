@@ -1,0 +1,8 @@
+B5862, the next read named in mail 249: on the joined tip bfa3d3fa, by files, the lines in my 5 test files that find his teeth by a draw's name; none rewritten, none run.
+(git show bfa3d3fa:tests/<file> | grep -n; kinds: A = the upper teeth by 'mesh.name === "teeth_upper"' or the head's _part; B = a part's number from a draw's name ('named = ...' or 'own = ... ? 1 : ... 2'); C = the lower row taken by the draw's name; D = words in a comment or an error text)
+  scene.donnie.mouth-inside: lines naming a draw 7 = A 1 + B 1 + C 1 + D 4; lines reading _part on the draw named head alone: 2; blob 254370fb, the same blob as bcbbbe7c's: no
+  scene.donnie.mouth-reach: lines naming a draw 4 = A 1 + B 1 + C 0 + D 2; lines reading _part on the draw named head alone: 2; blob 1fb9c481, the same blob as bcbbbe7c's: yes
+  scene.donnie.mouth-rim: lines naming a draw 4 = A 1 + B 1 + C 0 + D 2; lines reading _part on the draw named head alone: 2; blob 1c74e659, the same blob as bcbbbe7c's: no
+  scene.donnie.mouth-rows: lines naming a draw 7 = A 1 + B 2 + C 0 + D 4; lines reading _part on the draw named head alone: 3; blob 333bc8d7, the same blob as bcbbbe7c's: no
+  scene.donnie.mouth-tongue-width: lines naming a draw 4 = A 1 + B 1 + C 0 + D 2; lines reading _part on the draw named head alone: 2; blob 3d718eb6, the same blob as bcbbbe7c's: yes
+  lines of code that would have to read the mark on the one draw, 5 files: 12
