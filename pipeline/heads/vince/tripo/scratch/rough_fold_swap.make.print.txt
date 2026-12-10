@@ -1,0 +1,27 @@
+rough fold swap, the ONE make and its reads. MEASURED Dec 9, 2026 MT by /root/vince_head_second; header written 8:13:16 PM MT. Nothing placed, nothing named; the made rough lies in /tmp and on scratch only.
+Bars: rough_fold_swap.bars.txt in force at b81c4a9d. Tool at f163d62a, sums' print at de28812d.
+
+THE MAKE (8:10:54 PM): python3 -B pipeline/heads/vince/tripo/scratch/rough_fold_swap.py public/assets/men pipeline/heads/vince/tripo/scratch/dark_line.onf4a01da7.json <out folder>, exit 0
+F2: rough 3539896 -> 3539896 bytes; bytes that differ 9, the first at 561776 and the last at 561787; the 12 bytes of triangles 4022 and 4023 stand at 561776 to 561787; outside them 0; sha256 after f2c957eda330e8297239130d37202e7a6e20164847e0d2d5be460ab2335879d1
+F2: film 9989532 bytes, sha256 before e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9, in the out folder e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9: the same
+the made file read back: triangles 4022 [1776, 1767, 1870] and 4023 [1776, 1870, 1689]; places that differ 0; shapes whose rows differ 0; triangles that differ 2
+made rough: git blob 08b19ebd161f181232426689871c787ab7d7d723, 3539896 B; cmp -l against the placed rough: 9 bytes differ
+film in the out folder: git blob ce2108cbbc380eef25c1ad16bf692e433231bf95, 9989532 B
+
+ROW A BY THE TEST'S OWN CODE: npx vitest run tests/faces.head.vince.test.ts, whole, alone, on the game tree at a47f466e; the tree put back after (status the two untracked drawer files, rough blob b8de1b3f).
+placed pair (8:12:07 to 8:12:53 PM, 46 s, exit 1): Tests  11 failed | 31 passed | 5 expected fail (47)
+faces: Vince's rough head, the skin within 10 mm under the lower lip's line: 26 points, 32 sides two of its triangles share; sides over 20 degrees: 11 at rest, 12 at the laugh; over 60 degrees: 0 at rest, 1 at the laugh; over 90 degrees: 0 at rest, 1 at the laugh; the greatest at the laugh 167.0 degrees, between triangles 4022 and 4023
+faces: Vince's rough head, the skin within 10 mm under the lower lip's line: 26 points; stored normal against the laugh's own surface: median 9.9 degrees, over 10 degrees at 12 points, over 20 at 2, greatest 55.6
+made rough laid (8:11:04 to 8:11:50 PM, 46 s, exit 1): Tests  12 failed | 31 passed | 4 expected fail (47)
+faces: Vince's rough head, the skin within 10 mm under the lower lip's line: 26 points, 32 sides two of its triangles share; sides over 20 degrees: 11 at rest, 11 at the laugh; over 60 degrees: 0 at rest, 0 at the laugh; over 90 degrees: 0 at rest, 0 at the laugh; the greatest at the laugh 44.9 degrees, between triangles 1609 and 4110
+faces: Vince's rough head, the skin within 10 mm under the lower lip's line: 26 points; stored normal against the laugh's own surface: median 9.9 degrees, over 10 degrees at 12 points, over 20 at 2, greatest 55.6
+the 47 rows' marks, placed against made: one row differs, rough's row A: an expected fail on the placed pair, and with the made rough the test's own line 'Error: Expect test to fail' (the row is it.fails; its red is the bar's MET by name).
+film's two lines the same in both runs:
+faces: Vince's film head, the skin within 10 mm under the lower lip's line: 81 points, 84 sides two of its triangles share; sides over 20 degrees: 13 at rest, 18 at the laugh; over 60 degrees: 0 at rest, 0 at the laugh; over 90 degrees: 0 at rest, 0 at the laugh; the greatest at the laugh 48.0 degrees, between triangles 17381 and 17384
+faces: Vince's film head, the skin within 10 mm under the lower lip's line: 81 points; stored normal against the laugh's own surface: median 16.7 degrees, over 10 degrees at 60 points, over 20 at 25, greatest 66.4
+
+F1 MET: 0 sides over 90 degrees at the laugh on rough by the test's code; the greatest 44.9 against 167.0 of now.
+F2 MET: 3,539,896 B both; 9 bytes differ, all inside the 12; film byte for byte.
+F6's second line (faces.head.vince: no green row red) MET: the one row that changed is row A. tsc, gate5 and the joiner's three are not run yet.
+F9, not claimed and still over 90 alone at 1 with the swap: mouthClose 131.0, viseme_PP 107.5, viseme_FF 91.1, vince_toothpickBite 94.3. Row B: the test reads 2 over 20, greatest 55.6 on rough both runs (median 9.9 by the test; my sum printed 9.8: the two medians differ by 0.1, cause UNKNOWN, not sought); film 25 over 20, greatest 66.4: NOT MET by name, both tiers.
+F7, F8 not read: no draw yet.
