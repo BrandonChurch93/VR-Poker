@@ -88,9 +88,11 @@ it by 0.6 to 1.5 mm at most, toward H3 and away from H5. I measure no difference
   that row keeps 10 mm or more of room (STATED from the two numbers; not run on a build).
 - tests/hands.fan-hold.test.ts holds "the thumb's pad is 0 to 0.5 mm in the face of the top card ... no card passes
   through the palm or the thumb's root". The test passes and does not print how deep the pad lies today: the room
-  inside 0.5 mm is UNKNOWN. A build that changes the thumb's breadth ACROSS alone (`THUMB_RX`) and leaves its
-  thickness toward the card (`THUMB_RZ`) leaves the pad's lowest points where they are (STATED from the build's
-  source, not run); one that also thickens it moves the pad toward the face by half the change, 0.3 to 0.75 mm, which
-  is more than that row's whole 0.5 mm.
-- So if a thumb's build is ever ruled, its bar (TH1) should also say: across alone, the thickness byte for byte the
-  same in the source's numbers. My view stays that no build is asked while H3 and H5 disagree.
+  inside 0.5 mm is UNKNOWN. A build that broadens the thumb across alone and leaves its thickness toward the card
+  leaves the pad's lowest points where they are (STATED, mine, from the shape of a round pad; not run); one that also
+  thickens it by 0.6 to 1.5 mm moves the pad toward the face by half of that, 0.3 to 0.75 mm, against that row's
+  whole room of 0.5 mm. Which of the source's two rows of radii (`THUMB_RX`, `THUMB_RZ`, build_hands.py lines 203 and
+  204) is across and which is toward the card I have not read through the lofting tool: UNKNOWN by name.
+- So if a thumb's build is ever ruled, its bar (TH1) should also say: across alone, and the thickness that
+  tests/hands.size.test.ts reads today (19.20, 19.79, 17.86, 19.44 mm: left rough, left film, right rough, right
+  film) the same to 0.05 mm on each file. My view stays that no build is asked while H3 and H5 disagree.
