@@ -12,7 +12,8 @@
 //   - on his first whole step after the stamp the left wrist stands further, flat, the way the fold's first card
 //     goes (from the wrist toward that card's landing place), by the most, up to `goM`, for which the wrist's
 //     step onto that step is at most `stepMostM`; the hand keeps its turn in the room;
-//   - on the `backSteps` steps after, it comes back by even shares; from then on the pose is the clip's alone.
+//   - it stands so on `holdSteps` whole steps in all (the fourth trial; the third's was 1), and on the `backSteps`
+//     steps after them it comes back by even shares; from then on the pose is the clip's alone.
 // The step onto the go's step is not in a pose: it is made from two poses of his CLIP's own steps (`poseClipAt`: the
 // step his clip has on the go's step's tick, and on the whole step before it, his slice rewound where that tick lies
 // before his action's start, as the table's `holdLThen` rewinds it). Where it cannot be made the go is 0.
@@ -34,10 +35,12 @@ import { solveArm, type ThingsOf } from "./reach";
 export const FOLD_HAND = {
   /** The most the wrist goes with the cards on its first step after the stamp, metres, flat (the first trial's). */
   goM: 0.04,
-  /** In how many steps after that one it comes back. */
-  backSteps: 3,
-  /** THE ONE NUMBER: the go is cut so that the wrist's step onto the go's step is at most this, metres (the bar N1 is 55 mm). */
-  stepMostM: 0.05,
+  /** THE FOURTH TRIAL (the lead's B5827 (2), Dec 10, 2026; kit/notes/men_fold_hand_bars4.txt, form A2): on how many whole steps from the go's step on the whole go stands. Was 1. */
+  holdSteps: 3,
+  /** In how many steps after the last held one it comes back. Was 3. */
+  backSteps: 4,
+  /** THE ONE NUMBER: the go is cut so that the wrist's step onto the go's step is at most this, metres (the bar N1 is 55 mm). Was 0.05. */
+  stepMostM: 0.052,
 } as const;
 
 /** The share of the go laid on `tick` for a fold stamped on `stamp`; `k` ticks a step. 0 on the stamp's tick and before it. */
@@ -45,7 +48,8 @@ export const foldHandShare = (tick: number, stamp: number, k: number): number =>
   if (!Number.isFinite(tick) || !Number.isFinite(stamp) || !(k >= 1)) return 0;
   const n = Math.floor(tick / k) - Math.floor(stamp / k);
   if (n <= 0) return 0;
-  return Math.max(0, 1 - (n - 1) / FOLD_HAND.backSteps);
+  if (n <= FOLD_HAND.holdSteps) return 1;
+  return Math.max(0, 1 - (n - FOLD_HAND.holdSteps) / FOLD_HAND.backSteps);
 };
 
 /** His fold as the table's stamps have it on `tick`: the stamp's tick and the flat landing place of the fold's first card. Null: none whose stamp is before `tick`. */
