@@ -1,0 +1,46 @@
+tree a47f466e2f4d11cdef65c575f29c4b79b0c02634; status before: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs 
+blobs laid: 71d6282dded41b0ccf26db0ba5f09bda260fe2ab b176a7e38d6cb9e9e82e9615d2b02026b0433773 
+== npx tsc --noEmit, start 6:21:06 PM
+tsc exit 0 in 5 s, end 6:21:11 PM
+== tests/table.dealjoin.test.ts alone, start 6:21:11 PM
+     ✓ the same night twice gives the same deal, tick for tick  1094ms
+     ✓ with no puppet at the dealer's seat (a stand-in man with no body) the cards are dealt on the tick the table is told, from the deck, as before  460ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  01:21:22
+   Duration  76.08s (transform 1.90s, setup 0ms, import 2.41s, tests 73.44s, environment 0ms)
+
+tests/table.dealjoin.test.ts exit 0 in 87 s, end 6:22:38 PM
+== tests/shop.economy-stress.test.ts alone, start 6:22:38 PM
+     ✓ the second of the two runs, night 2 of 3: the same night as the first run's, deeply equal  8932ms
+     ✓ achieves bit-exact determinism across two independent 3-night, 21+ hand runs of the same event stream  9229ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  01:22:39
+   Duration  89.33s (transform 1.86s, setup 0ms, import 2.35s, tests 86.81s, environment 0ms)
+
+tests/shop.economy-stress.test.ts exit 0 in 90 s, end 6:24:08 PM
+== tests/hands.playthrough.test.ts alone, start 6:24:08 PM
+     ✓ handles clean nightOver via watch.leave hold (KeyL) and resets cleanly on a new night  345ms
+     ✓ produces bit-exact identical poses, game events, moves, presses, and final table state across two independent 3-hand mouseHands playthroughs  33044ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  01:24:09
+   Duration  69.68s (transform 1.89s, setup 0ms, import 2.39s, tests 67.11s, environment 0ms)
+
+tests/hands.playthrough.test.ts exit 0 in 71 s, end 6:25:19 PM
+== tests/faces.head.vince.test.ts alone (laid as the gate lays it), start 6:25:19 PM
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 38 passed | 5 expected fail (47)
+   Start at  01:25:20
+   Duration  43.81s (transform 1.06s, setup 0ms, import 1.39s, tests 42.21s, environment 0ms)
+
+tests/faces.head.vince.test.ts exit 1 in 45 s, end 6:26:04 PM
+status after: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs 
+DONE
