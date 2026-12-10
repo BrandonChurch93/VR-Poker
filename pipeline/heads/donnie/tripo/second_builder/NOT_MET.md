@@ -3259,3 +3259,21 @@ three cells there (49, 30, 83 px) and on two here (48, 55 px). This is a count i
 
 UNKNOWN: which of the 36 moved points bring the px of ours nearer from the mirrored seat; whether any other rule meets all
 five bars; whether a reader sees any of this at 1x (B3311).
+
+## 1:15 PM MT, Dec 10: the rough hairline: a READ of which moved places bring the mirrored seat's px, and ONE forecast (rule QH2), worded BEFORE the count; NO build
+
+THE READ (in memory; the rough alone; no head file written): rule QH is counted again as at 1:12 PM. From each seat and each
+mirrored seat, each px in the hairline box where ours stands nearer than his by over 3 mm after the move and not before
+(came), or before and not after (went), is given to the moved places that are corners of the head triangle in front in that
+px (after the move for a px that came, before it for a px that went; a px may be given to up to 3 places). A place's gain is
+came less went, summed over the two mirrored seats (the two red cells of bar 5).
+
+THE FORECAST, rule QH2, in words: rule QH; then the moves of the places with a gain over 0 are set to 0, once; then the holds
+of QH are run again (a triangle that turns over or stands newly against its points' normals held). Nothing else would move.
+One pass: if a bar reads red after it, no further place is taken out in this count.
+
+THE BARS: the five of 4:12 AM, word for word, not moved. If a bar reads red in the forecast: I write which and by how much
+and word no further rule on this count. If all five read met: I mail the forecast; a build is the lead's to rule (B5863 (1):
+no build before a ruling). A forecast by counts is not a measurement of a head file.
+STATED beforehand: with places taken out, some of his 29 seen points over 3 mm may stay over 3 mm (bar 1); UNKNOWN before
+the count. A check of the tool on itself: its cells for rule QH must read as job 1138's (530 against 482; 1,976 against 1,921).
