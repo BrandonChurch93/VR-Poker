@@ -1,0 +1,23 @@
+finds12.py: three rules on the scratch trials VT96f (film) and VT95r (rough), close 13.3 degrees, still px x 300..980, y 330..719 (BARS_f12.md)
+==== THE WIDEST SPEECH (the bars)
+-- film: px by half or more: lower teeth 2467, tongue 9530, lining 19858
+(P3) film, the base tree b581e6db: all-lining px 19490 (middle luminance 30.5), not judged 0; pale px 193 in 14 groups; the greatest group 164 px at x 737..752, y 429..452; the greatest px over its surround 3.33 times: NOT MET (under 30)
+(P3) film, the light's tree 2b6474c1: all-lining px 19490 (middle luminance 30.5), not judged 0; pale px 192 in 13 groups; the greatest group 164 px at x 737..752, y 429..452; the greatest px over its surround 3.33 times: NOT MET (under 30)
+(P6) film, by the lay (luminance on the base tree): px with a cell of the lower teeth 2612 in 5 groups; the row 2574 px; px in other groups 38 (14.6 px in area); [15 px, 6.00 in area, x 581..586, y 559..562, luminance 77..130]; [12 px, 5.81 in area, x 714..723, y 571..572, luminance 112..192]; [9 px, 2.56 in area, x 721..726, y 566..567, luminance 77..201]; [2 px, 0.25 in area, x 584..585, y 564..564, luminance 89..115]: NOT MET (0)
+(P7) film, by the lay (luminance on the base tree): px tongue by half or more 9530; px in runs of 1 to 3 lining px between two tongue px 8 in 1 groups; [8 px, x 650..651, y 502..506, luminance 43..51]: NOT MET (0)
+-- rough: px by half or more: lower teeth 3162, tongue 8269, lining 19899
+(P3) rough, the base tree b581e6db: all-lining px 19545 (middle luminance 29.7), not judged 0; pale px 0 in 0 groups; the greatest group 0 px; the greatest px over its surround 1.19 times: MET (under 30)
+(P3) rough, the light's tree 2b6474c1: all-lining px 19545 (middle luminance 29.7), not judged 0; pale px 0 in 0 groups; the greatest group 0 px; the greatest px over its surround 1.19 times: MET (under 30)
+(P6) rough, by the lay (luminance on the base tree): px with a cell of the lower teeth 3340 in 3 groups; the row 3189 px; px in other groups 151 (116.9 px in area); [93 px, 76.62 in area, x 722..737, y 544..552, luminance 79..173]; [58 px, 40.31 in area, x 572..581, y 543..554, luminance 35..149]: NOT MET (0)
+(P7) rough, by the lay (luminance on the base tree): px tongue by half or more 8269; px in runs of 1 to 3 lining px between two tongue px 0 in 0 groups: MET (0)
+==== THE LAUGH'S PEAK (beside, no bar)
+-- film: px by half or more: lower teeth 1428, tongue 2674, lining 7010
+(P3) film, the base tree b581e6db: all-lining px 6556 (middle luminance 27.2), not judged 0; pale px 494 in 32 groups; the greatest group 262 px at x 668..695, y 425..443; the greatest px over its surround 6.77 times
+(P3) film, the light's tree 2b6474c1: all-lining px 6556 (middle luminance 27.2), not judged 0; pale px 487 in 32 groups; the greatest group 262 px at x 668..695, y 425..443; the greatest px over its surround 6.77 times
+(P6) film, by the lay (luminance on the base tree): px with a cell of the lower teeth 1520 in 1 groups; the row 1520 px; px in other groups 0 (0.0 px in area)
+(P7) film, by the lay (luminance on the base tree): px tongue by half or more 2674; px in runs of 1 to 3 lining px between two tongue px 5 in 4 groups; [1 px, x 586..586, y 432..432, luminance 39..39]; [1 px, x 574..574, y 433..433, luminance 39..39]; [2 px, x 562..563, y 434..434, luminance 39..40]; [1 px, x 551..551, y 435..435, luminance 39..39]
+-- rough: px by half or more: lower teeth 1638, tongue 2207, lining 7620
+(P3) rough, the base tree b581e6db: all-lining px 7214 (middle luminance 26.9), not judged 0; pale px 200 in 1 groups; the greatest group 200 px at x 664..688, y 431..446; the greatest px over its surround 8.19 times
+(P3) rough, the light's tree 2b6474c1: all-lining px 7214 (middle luminance 26.9), not judged 0; pale px 200 in 1 groups; the greatest group 200 px at x 664..688, y 431..446; the greatest px over its surround 8.19 times
+(P6) rough, by the lay (luminance on the base tree): px with a cell of the lower teeth 1763 in 2 groups; the row 1738 px; px in other groups 25 (13.8 px in area); [25 px, 13.75 in area, x 662..670, y 451..455, luminance 53..176]
+(P7) rough, by the lay (luminance on the base tree): px tongue by half or more 2207; px in runs of 1 to 3 lining px between two tongue px 3 in 3 groups; [1 px, x 583..583, y 431..431, luminance 36..36]; [1 px, x 571..571, y 432..432, luminance 36..36]; [1 px, x 560..560, y 433..433, luminance 35..35]
