@@ -1414,6 +1414,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let mixTopElapsed = -1;
     glassCarry.set(0, 0, 0);
     let mixTopSteps = TRANSITION_BLEND_STEPS;
+    // B5516 (2): a start eased only because the look went further down the list (B5498 (1)) lays its share by
+    // the walks' ramp (`homeShare01`), whose greatest step is 0.133 of the gap where the mix's own is 0.158:
+    // "lean back" variant 2, the idle 1 step, a sip cut on its step 1 drew his right hold 63.7 and 63.2 mm in
+    // the idle's steps 4 and 5 by the mix's own ramp. Every other start keeps the mix's own ramp.
+    let lowEased = false;
+    let mixTopLow = false;
     let blendBase: Now | null = null;
     let blendBaseAction: string | null = null;
     let cigarGlide: { hand: "L" | "R"; mat: THREE.Matrix4; weight: number } | null = null;
@@ -1451,21 +1457,41 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
               // steps old when "puff his cigar" starts: the drawn pose was still the shuffle's, 210.0 mm from
               // here, tests/scene.sal.idle-start). Then this start is eased as any other, and the chain goes
               // on down.
-              const prevCigar = cigar[prev.name];
-              const belowSteps =
-                prev.as === "PLAYS" && prevCigar && clips.get(prev.name)?.steps === prevCigar.steps
-                  ? Math.min(TRANSITION_BLEND_STEPS, Math.max(1, prevCigar.out - 1))
-                  : TRANSITION_BLEND_STEPS;
-              const belowElapsed = Math.floor((curStart - k - history[hi]!.since) / k);
-              const below = history[hi + 1];
-              if (!below || !(belowElapsed >= 0 && belowElapsed < belowSteps) || (named && history[hi]!.since <= homingCutAt)) break;
-              if (posesMatch(beforeNowAt(below, history[hi]!.since - k), { name: prev.name, step: 0, as: prev.as })) break;
+              // B5498 (1): the one before may itself have begun in the pose of the one before IT, while that one
+              // was still easing (an idle 5 steps old, a sip begun in its pose and cut on its step 1 by the
+              // idle: the drawn pose was still half the deal's, 185.06 mm from here at his right hold, seed
+              // 1987 tick 106,988; tests/scene.sal.idle-sipcut). The stop holds only where the entry below had
+              // ended its own mix at that start; else the same two questions are asked one entry further down.
+              let eased = false;
+              let lowPose = prev;
+              for (let lo = hi; lo < history.length; lo++) {
+                const lowCigar = cigar[lowPose.name];
+                const lowSteps =
+                  lowPose.as === "PLAYS" && lowCigar && clips.get(lowPose.name)?.steps === lowCigar.steps
+                    ? Math.min(TRANSITION_BLEND_STEPS, Math.max(1, lowCigar.out - 1))
+                    : TRANSITION_BLEND_STEPS;
+                // The start of the entry above `lo`: this link's own for the first, the list's for the ones below.
+                const aboveStart = lo === hi ? curStart : history[lo - 1]!.since;
+                const lowElapsed = Math.floor((aboveStart - k - history[lo]!.since) / k);
+                const below = history[lo + 1];
+                if (!below || !(lowElapsed >= 0 && lowElapsed < lowSteps) || (named && history[lo]!.since <= homingCutAt)) break;
+                const belowPose = beforeNowAt(below, history[lo]!.since - k);
+                if (!posesMatch(belowPose, { name: lowPose.name, step: 0, as: lowPose.as })) {
+                  eased = true;
+                  lowEased = lo > hi;
+                  break;
+                }
+                lowPose = belowPose;
+              }
+              if (!eased) break;
             }
-            const weight = smoothstep01((elapsed + 1) / (blendSteps + 1));
+            const weight = (lowEased ? homeShare01 : smoothstep01)((elapsed + 1) / (blendSteps + 1));
             if (hi === 0) {
+              mixTopLow = lowEased;
               mixTopElapsed = elapsed;
               mixTopSteps = blendSteps;
             }
+            lowEased = false;
             carryWeight *= 1 - weight;
             blendChain.push({ pose: curNow, weight });
             blendBase = prev;
@@ -1765,7 +1791,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const leftArm = reachArms[0]!;
       if (mixTopElapsed >= 1 && leftArm.hand && cutReachShare() > 0) {
         for (let back = 1; back <= GLASS_CARRY.length && back <= mixTopElapsed; back++) {
-          const wBack = smoothstep01((mixTopElapsed - back + 1) / (mixTopSteps + 1));
+          const wBack = (mixTopLow ? homeShare01 : smoothstep01)((mixTopElapsed - back + 1) / (mixTopSteps + 1));
           const top = blendChain[0]!;
           const topPose = top.pose;
           if (topPose.as === "PLAYS") top.pose = { name: topPose.name, step: Math.max(0, topPose.step - back), as: topPose.as };
