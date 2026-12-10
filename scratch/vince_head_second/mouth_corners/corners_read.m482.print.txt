@@ -1,0 +1,95 @@
+corners_read.m482.print.txt: the same tool (corners_read.py, scratch 86ba7198, unchanged) on the cells of the faces' owner's sheet m482
+(sheets/b5533_vince_rest_sheet.png at his commit 64cdfbabba8bd1a25396677b769e2e3f4abb214d, read as ONE file, 2000 x 4272 px; cells of 640 x 640 px cut at x 20, 680, 1340 and y 132 + 696 (row - 1);
+columns: copy, A, B). Clock read 9:11:54 PM MT, Dec 9, 2026. No build, no draw. Which of A and B is the base and which the trial I do not hold (his key).
+Rows 2, 4, 5, 6 are the close cells (STATED by him: 42 degrees); rows 1 and 3 show the head from the side and are not read: the tool reads a line seen from the front.
+sheet: 6524725 bytes, sha256 d3b2fab86d460a30
+
+== row 2 cell A, box x 195..440, y 498..530 ==
+box given by hand: x 195..440, y 498..530
+W 246, near 7, beside 15, the box's middle column 317
+the line: columns 213..433 (221 columns, 220 between the two ends); depth least 0.153, middle value 0.441
+rows: left end 512.96 (columns 213..215), middle 526.27 (columns 322..324), right end 508.93 (columns 431..433)
+HEIGHTS above the middle, over the 220 columns: left end +0.0605, right end +0.0788
+
+== row 2 cell B, box x 195..440, y 498..530 ==
+box given by hand: x 195..440, y 498..530
+W 246, near 7, beside 15, the box's middle column 317
+the line: columns 214..430 (217 columns, 216 between the two ends); depth least 0.157, middle value 0.541
+rows: left end 509.98 (columns 214..216), middle 523.93 (columns 321..323), right end 510.01 (columns 428..430)
+HEIGHTS above the middle, over the 216 columns: left end +0.0646, right end +0.0644
+
+== row 4 cell A, box x 195..440, y 498..530 ==
+box given by hand: x 195..440, y 498..530
+W 246, near 7, beside 15, the box's middle column 317
+the line: columns 214..430 (217 columns, 216 between the two ends); depth least 0.157, middle value 0.541
+rows: left end 509.98 (columns 214..216), middle 523.93 (columns 321..323), right end 510.01 (columns 428..430)
+HEIGHTS above the middle, over the 216 columns: left end +0.0646, right end +0.0644
+
+== row 4 cell B, box x 195..440, y 498..530 ==
+box given by hand: x 195..440, y 498..530
+W 246, near 7, beside 15, the box's middle column 317
+the line: columns 213..433 (221 columns, 220 between the two ends); depth least 0.153, middle value 0.441
+rows: left end 512.96 (columns 213..215), middle 526.27 (columns 322..324), right end 508.93 (columns 431..433)
+HEIGHTS above the middle, over the 220 columns: left end +0.0605, right end +0.0788
+
+== row 5 cell A, box x 195..440, y 498..530 ==
+box given by hand: x 195..440, y 498..530
+W 246, near 7, beside 15, the box's middle column 317
+the line: columns 207..437 (231 columns, 230 between the two ends); depth least 0.152, middle value 0.502
+rows: left end 511.26 (columns 207..209), middle 522.66 (columns 321..323), right end 505.03 (columns 435..437)
+HEIGHTS above the middle, over the 230 columns: left end +0.0496, right end +0.0767
+
+== row 5 cell B, box x 195..440, y 498..530 ==
+box given by hand: x 195..440, y 498..530
+W 246, near 7, beside 15, the box's middle column 317
+the line: columns 207..437 (231 columns, 230 between the two ends); depth least 0.152, middle value 0.502
+rows: left end 511.26 (columns 207..209), middle 522.66 (columns 321..323), right end 505.03 (columns 435..437)
+HEIGHTS above the middle, over the 230 columns: left end +0.0496, right end +0.0767
+
+== row 6 cell A, box x 195..440, y 498..530 ==
+box given by hand: x 195..440, y 498..530
+W 246, near 7, beside 15, the box's middle column 317
+the line: columns 207..437 (231 columns, 230 between the two ends); depth least 0.152, middle value 0.502
+rows: left end 511.26 (columns 207..209), middle 522.66 (columns 321..323), right end 505.03 (columns 435..437)
+HEIGHTS above the middle, over the 230 columns: left end +0.0496, right end +0.0767
+
+== row 6 cell B, box x 195..440, y 498..530 ==
+box given by hand: x 195..440, y 498..530
+W 246, near 7, beside 15, the box's middle column 317
+the line: columns 208..434 (227 columns, 226 between the two ends); depth least 0.156, middle value 0.613
+rows: left end 508.32 (columns 208..210), middle 522.39 (columns 320..322), right end 505.46 (columns 432..434)
+HEIGHTS above the middle, over the 226 columns: left end +0.0622, right end +0.0749
+
+== row 2, the sheet's copy cell, box x 240..345, y 396..412 ==
+box given by hand: x 240..345, y 396..412
+W 106, near 3, beside 6, the box's middle column 292
+the line: columns 262..345 (84 columns, 83 between the two ends); the right end stands on the box's edge; depth least 0.186, middle value 0.710
+rows: left end 406.91 (columns 262..264), middle 404.54 (columns 302..304), right end 403.35 (columns 343..345)
+HEIGHTS above the middle, over the 83 columns: left end -0.0286, right end +0.0144
+
+== row 2 cells again with my first box x 200..425, y 498..528 (the right end stood on that box's edge) ==
+the line: columns 213..425 (213 columns, 212 between the two ends); the right end stands on the box's edge; depth least 0.177, middle value 0.449
+rows: left end 512.91 (columns 213..215), middle 526.33 (columns 318..320), right end 507.63 (columns 423..425)
+HEIGHTS above the middle, over the 212 columns: left end +0.0633, right end +0.0882
+the line: columns 214..425 (212 columns, 211 between the two ends); the right end stands on the box's edge; depth least 0.161, middle value 0.553
+rows: left end 509.91 (columns 214..216), middle 523.05 (columns 318..320), right end 509.23 (columns 423..425)
+HEIGHTS above the middle, over the 211 columns: left end +0.0623, right end +0.0655
+
+== row 2, the sheet's copy cell again, box x 235..365, y 394..412 ==
+box given by hand: x 235..365, y 394..412
+W 131, near 4, beside 8, the box's middle column 300
+the line: columns 262..365 (104 columns, 103 between the two ends); the right end stands on the box's edge; depth least 0.218, middle value 0.720
+rows: left end 406.56 (columns 262..264), middle 405.88 (columns 312..314), right end 403.07 (columns 363..365)
+HEIGHTS above the middle, over the 103 columns: left end -0.0066, right end +0.0272
+
+== WHAT THESE READS GIVE (sums of the lines above) ==
+The sheet's copy cell: in both boxes the line found runs on to the box's right edge (along the stick), so its right end is NOT a read of the
+  corner there; the copy's own reads stand in corners_read.print.txt (cut 1: -0.0032, +0.0064; cut 2: +0.0075, +0.0050).
+The close cells (rows 2, 4, 5, 6; A and B): the tool reads the two ends +0.0496 to +0.0788 above the line's middle, over 216 to 230 columns:
+  the distinct reads are (+0.0605, +0.0788), (+0.0646, +0.0644), (+0.0496, +0.0767), (+0.0622, +0.0749). Rows 2 and 4 hold the same two
+  cells with their sides changed; row 5's two cells and row 6's cell A read the same to the last figure.
+  The readers' 0.053 to 0.089 (STATED by the faces' owner): 7 of the 8 distinct ends lie inside it; one lies 0.0034 under it.
+So ON THE READERS' OWN CELLS THE TOOL READS THE READERS' NUMBER. On my stills of the placed pair from seat1 at 1280 x 720 the same tool reads
+  +0.0118, +0.0053 (film) and +0.0009, +0.0016 (rough). What differs between the two is the view, not the read: m482's close cell is drawn
+  with a 42 degree camera near the face (STATED), seat1 is the seat's camera at 1280 x 720 (B5066). Which cell of m482 is the placed pair is the
+  faces' owner's key; the least end read on any of them is +0.0496.
