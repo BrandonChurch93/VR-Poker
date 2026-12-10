@@ -1,0 +1,14 @@
+stamp "PR91 begins: the join's own made files 5cbfe8340b71b30a25866e28c427f198f3d63a50 over fd65c337: tsc, the three, tests/men.sipaim and tests/scene.men.holds (the two that name the moved files), unit"
+rm -f /tmp/three_bis.done; echo 5cbfe8340b71b30a25866e28c427f198f3d63a50 > /tmp/T3.sha; ( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step 5cbfe8340b71b30a25866e28c427f198f3d63a50 l_t72_mf_two_u unit tests/men.sipaim.test.ts tests/scene.men.holds.test.ts
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+cp /tmp/three_bis.log /tmp/three_bis.in91.log; stamp "three on 5cbfe8340b71b30a25866e28c427f198f3d63a50: $(grep -E 'Test Files|Tests |Duration' /tmp/three_bis.log | tr -s ' ' | tr '\n' ';' | cut -c1-600)"
+stamp "PR91 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+stamp "PR92a begins: the faces' cigar ease at its new tip 768131a5 laid over 5cbfe834 as 1871251eb4d5f43cdac390be0a377bfb3dee444e: tsc, the three, the link's own files and tests/faces. unit, then the record (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+rm -f /tmp/three_bis.done; echo 1871251eb4d5f43cdac390be0a377bfb3dee444e > /tmp/T3.sha; ( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step 1871251eb4d5f43cdac390be0a377bfb3dee444e l_t72_ce_own_u unit tests/faces.sal-cigar-b5539-ease.test.ts tests/faces.sal-cigar-mouth-hold.test.ts tests/faces.config.test.ts
+step 1871251eb4d5f43cdac390be0a377bfb3dee444e l_t72_ce_faces_u unit tests/faces.
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+cp /tmp/three_bis.log /tmp/three_bis.in92a.log; stamp "three on 1871251eb4d5f43cdac390be0a377bfb3dee444e: $(grep -E 'Test Files|Tests |Duration' /tmp/three_bis.log | tr -s ' ' | tr '\n' ';' | cut -c1-600)"
+echo 1871251eb4d5f43cdac390be0a377bfb3dee444e > /tmp/TL.sha; rm -f /tmp/t_recordL.done; sh /tmp/rec_L.sh; cp /tmp/rec_new30.json /tmp/rec_new30.ce.json; stamp "record on 1871251eb4d5f43cdac390be0a377bfb3dee444e: $(cat /tmp/t_recordL.done)"
+stamp "PR92a ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
