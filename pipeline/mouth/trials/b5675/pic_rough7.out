@@ -1,0 +1,8 @@
+pic_rough7.py: (i) px (654, 362) at the laugh's peak from the seat on the stills in hand (the px, then the greatest luminance of its 8 neighbours):
+   rough VT95r, base tree b581e6db (lmB_r70): [138, 73, 58], luminance 85.7; neighbours' greatest 49.2
+   rough VT95r, the light's tree 2b6474c1 (lmA_r70): [125, 72, 59], luminance 82.3; neighbours' greatest 49.2
+   film VT96f, base tree (lmB_f70): [94, 41, 28], luminance 51.3; neighbours' greatest 125.0
+   film VT96f, the light's tree (lmA_f70): [94, 41, 28], luminance 51.3; neighbours' greatest 125.0
+   film VT99f, base tree (v99B_f70): [78, 18, 12], luminance 30.3; neighbours' greatest 123.0
+(ii) the rough close still, all-lining px in x 700..760, y 350..400: 1445, luminance middle 26.3, greatest 32.9; of them 1.5 times the middle or more: 0; the block of px (654, 362) at close is x 724..729, y 372..377
+the picture /dev/shm/mi/vt99/b5675_rough7.png: 836 x 752 px, 96684 B; top: the rough seat still's box at 10 times (nearest), bare and with the 7 px boxed; bottom: the rough and the film close stills' box x 640..829, y 350..519 at 2 times (nearest), the 7 px's places boxed on the rough one
