@@ -81,3 +81,35 @@ skin meshes; and if the light's grade is changed later the nail's picture has to
 
 Not bars, NOT MET by name until a tool reads it: on the copies a pressed line runs round each nail, darker than the
 skin; ours has the picture's shaded rim alone.
+
+## The ONE build, read against the bars (23:55 MT; MEASURED from clean commits, 0 changed)
+
+Before: the stills at ad2d9f1ee8b7127a2991735405909344eecc3fc0. After: the stills at the trial's commit
+f1ba15a34e472226b7ea2b40cd3ebe48bd0e1a5a (scratch only, named to no one). The nail's picture's median went from
+222,183,167 to 175,149,144.
+
+| tier, thumb | nail before | nail after | skin below | (N2) light, before to after | (N3) saturation less, before to after | (N4) hue, nail / skin, after |
+|---|---|---|---|---|---|---|
+| rough, right | 245,199,171 | 223,173,146 | 201,137,106 | 2.02 to 1.52 | 0.17 to 0.13 | 21 / 20 |
+| rough, left | 244,197,169 | 222,172,144 | 199,135,104 | 2.04 to 1.54 | 0.17 to 0.13 | 22 / 20 |
+| film, right | 245,198,170 | 222,172,145 | 201,137,106 | 2.00 to 1.50 | 0.17 to 0.13 | 21 / 20 |
+| film, left | 244,196,168 | 221,170,143 | 199,136,106 | 2.00 to 1.50 | 0.16 to 0.11 | 21 / 19 |
+
+- (N2) NOT MET: 1.50 to 1.54 against 1.17 to 1.41. My forecast of 1.22 was wrong by 0.28 to 0.32: the picture's light
+  fell to 0.63 and the page's to 0.75, so the page answers the picture's light by about the power 0.6, not 1.
+- (N3) NOT MET: 0.11 to 0.13 less against 0.00 to 0.09.
+- (N4) MET: 1 to 2 degrees.
+- (N5) MET: by swap_sheets.py 54 of 55, 34 of 35, 27 of 28 and 20 of 21 byte ranges as they lay; read again by parts,
+  the nail's picture alone differs on film and the sheet's colour alone on rough, there in 16,384 texels, x 1104 to
+  1231, y 96 to 223, the nails' place.
+- (N6) NOT MET as written: rough 642 px differ by more than 8, 10 of them beyond 20 px of a thumb's nail; film 664
+  and 2. The far px lie at the index finger's outline on each hand, 61 to 63 px from the thumb's nail, at mirrored
+  places: by its place another nail's edge (not proven by a read of the mesh). The bar's words "the only nails on
+  show" were wrong by those px. No px differs anywhere else.
+- (N7) tsc 0 lines. The hands' group and world.hand.skin.test.ts were NOT run: the bars are not met, so nothing is
+  laid.
+- (N8) nothing else moved.
+- Said only: the still at 301ceb7a against the still at ad2d9f1e at frame 400: 0 px differ on both tiers.
+
+The trial stays on scratch, not named, not laid. Forecast by the page's own answer, not built: the nail's picture at
+0.77 of the trial's light would read near 1.29. A second build is not made without the lead's word.
