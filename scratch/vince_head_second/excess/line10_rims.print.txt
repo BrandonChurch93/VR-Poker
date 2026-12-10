@@ -1,0 +1,75 @@
+line10_rims.print.txt -- Vince's head: which points make the top and the bottom of the laugh's opening in line 10's two columns on the placed film and rough, and the mm of y each of the test's own weights carries at each. A read by files alone: no make, no draw, no bar. Written 6:31:49 AM MT, Dec 10, 2026, by /root/vince_head_second. Run in the head's tree at agent/head-vince 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7; tool excess/line10_rims.py (blob ea8bd2a17289766b1003a3fcd5eb14c6395ad737), pushed before its first run, run once a tier, exit 0.
+
+film (public/assets/men/vince-head.film.glb)
+  THE PORT AGAINST THE ROW'S OWN PRINT (wide, at 0.04, at 0.076): the row (121.8, 0.105, 0.143), this tool (121.8, 0.105, 0.143): EQUAL
+  at 0.040 of the width (column x 54.2 mm): 64 cells = 0.105 (12.8 mm), top y -92.4 mm, bottom y -105.0 mm
+     THE UPPER RIM, the cell over the top (cell y -92.2 mm): triangle 16872, skin, points [6072, 6078, 6071], named behind the lips [False, False, False]
+         6072: y at rest  -108.3 mm, in the laugh   -92.0 mm (x  55.1); y carried, mm: mouthSmileLeft +20.5, jawOpen -6.8, mouthUpperUpLeft +1.5, noseSneerLeft +1.2, mouthLowerDownLeft -0.5; all others +0.4
+         6078: y at rest  -106.4 mm, in the laugh   -91.9 mm (x  52.1); y carried, mm: mouthSmileLeft +17.4, jawOpen -6.0, mouthUpperUpLeft +1.7, noseSneerLeft +1.4, mouthLowerDownLeft -0.4; all others +0.4
+         6071: y at rest  -108.3 mm, in the laugh   -93.2 mm (x  52.0); y carried, mm: mouthSmileLeft +17.9, jawOpen -5.9, mouthUpperUpLeft +1.6, noseSneerLeft +1.3, mouthLowerDownLeft -0.4; all others +0.6
+     the opening's top cell (cell y -92.4 mm): triangle 16896, skin, points [6075, 6084, 6100], named behind the lips [True, False, False]
+         6075: y at rest  -108.2 mm, in the laugh   -91.8 mm (x  54.3); y carried, mm: mouthSmileLeft +20.3, jawOpen -6.4, mouthUpperUpLeft +1.5, noseSneerLeft +1.2, mouthLowerDownLeft -0.5; all others +0.4
+         6084: y at rest  -108.0 mm, in the laugh   -93.0 mm (x  53.6); y carried, mm: mouthSmileLeft +19.4, jawOpen -6.8, mouthUpperUpLeft +1.3, noseSneerLeft +1.1, mouthLowerDownLeft -0.6; all others +0.5
+         6100: y at rest  -109.3 mm, in the laugh   -93.0 mm (x  55.4); y carried, mm: mouthSmileLeft +22.0, jawOpen -7.6, mouthUpperUpLeft +1.2, noseSneerLeft +1.1, mouthLowerDownLeft -0.7; all others +0.4
+     the opening's bottom cell (cell y -105.0 mm): triangle 17000, skin, points [6209, 6398, 6397], named behind the lips [True, False, False]
+         6209: y at rest  -107.8 mm, in the laugh  -103.8 mm (x  54.6); y carried, mm: mouthSmileLeft +20.9, jawOpen -15.0, mouthLowerDownLeft -3.5, noseSneerLeft +0.7, mouthUpperUpLeft +0.7; all others +0.2
+         6398: y at rest  -107.8 mm, in the laugh  -104.3 mm (x  53.5); y carried, mm: mouthSmileLeft +19.9, jawOpen -16.0, mouthLowerDownLeft -1.9, noseSneerLeft +0.7, mouthUpperUpLeft +0.6; all others +0.2
+         6397: y at rest  -108.7 mm, in the laugh  -105.3 mm (x  54.4); y carried, mm: mouthSmileLeft +20.1, jawOpen -16.3, mouthLowerDownLeft -1.8, noseSneerLeft +0.7, mouthUpperUpLeft +0.6; all others +0.2
+     THE LOWER RIM, the cell under the bottom (cell y -105.2 mm): triangle 17056, skin, points [6261, 6397, 6398], named behind the lips [False, False, False]
+         6261: y at rest  -109.3 mm, in the laugh  -108.9 mm (x  52.4); y carried, mm: mouthSmileLeft +18.6, jawOpen -17.4, mouthLowerDownLeft -2.1, noseSneerLeft +0.6, mouthUpperUpLeft +0.5; all others +0.2
+         6397: y at rest  -108.7 mm, in the laugh  -105.3 mm (x  54.4); y carried, mm: mouthSmileLeft +20.1, jawOpen -16.3, mouthLowerDownLeft -1.8, noseSneerLeft +0.7, mouthUpperUpLeft +0.6; all others +0.2
+         6398: y at rest  -107.8 mm, in the laugh  -104.3 mm (x  53.5); y carried, mm: mouthSmileLeft +19.9, jawOpen -16.0, mouthLowerDownLeft -1.9, noseSneerLeft +0.7, mouthUpperUpLeft +0.6; all others +0.2
+  at 0.076 of the width (column x 49.8 mm): 87 cells = 0.143 (17.4 mm), top y -92.6 mm, bottom y -109.8 mm
+     THE UPPER RIM, the cell over the top (cell y -92.4 mm): triangle 16892, skin, points [6089, 6095, 6082], named behind the lips [False, False, False]
+         6089: y at rest  -105.8 mm, in the laugh   -92.2 mm (x  53.1); y carried, mm: mouthSmileLeft +16.3, jawOpen -6.0, mouthUpperUpLeft +1.8, noseSneerLeft +1.4, cheekSquintLeft +0.4; all others -0.4
+         6095: y at rest  -105.2 mm, in the laugh   -91.8 mm (x  49.4); y carried, mm: mouthSmileLeft +14.9, jawOpen -5.2, mouthUpperUpLeft +1.9, noseSneerLeft +1.5, cheekSquintLeft +0.4; all others -0.1
+         6082: y at rest  -106.1 mm, in the laugh   -92.7 mm (x  48.3); y carried, mm: mouthSmileLeft +15.0, jawOpen -5.2, mouthUpperUpLeft +1.8, noseSneerLeft +1.4, cheekSquintLeft +0.4; all others +0.1
+     the opening's top cell (cell y -92.6 mm): triangle 16880, skin, points [6078, 6073, 6071], named behind the lips [False, True, False]
+         6078: y at rest  -106.4 mm, in the laugh   -91.9 mm (x  52.1); y carried, mm: mouthSmileLeft +17.4, jawOpen -6.0, mouthUpperUpLeft +1.7, noseSneerLeft +1.4, mouthLowerDownLeft -0.4; all others +0.4
+         6073: y at rest  -107.4 mm, in the laugh   -92.5 mm (x  48.0); y carried, mm: mouthSmileLeft +14.9, jawOpen -4.3, mouthUpperUpLeft +2.0, noseSneerLeft +1.3, mouthSmileRight +0.5; all others +0.4
+         6071: y at rest  -108.3 mm, in the laugh   -93.2 mm (x  52.0); y carried, mm: mouthSmileLeft +17.9, jawOpen -5.9, mouthUpperUpLeft +1.6, noseSneerLeft +1.3, mouthLowerDownLeft -0.4; all others +0.6
+     the opening's bottom cell (cell y -109.8 mm): triangle 17077, skin, points [26535, 26536, 6281], named behind the lips [True, False, False]
+        26535: y at rest  -107.6 mm, in the laugh  -109.5 mm (x  49.8); y carried, mm: mouthSmileLeft +17.8, jawOpen -16.9, mouthLowerDownLeft -4.1, noseSneerLeft +0.6, mouthUpperUpLeft +0.5; all others +0.2
+        26536: y at rest  -108.6 mm, in the laugh  -112.2 mm (x  48.1); y carried, mm: jawOpen -18.5, mouthSmileLeft +15.9, mouthLowerDownLeft -2.3, noseSneerLeft +0.5, mouthUpperUpLeft +0.4; all others +0.3
+         6281: y at rest  -108.2 mm, in the laugh  -108.0 mm (x  51.2); y carried, mm: mouthSmileLeft +18.2, jawOpen -17.2, mouthLowerDownLeft -2.1, noseSneerLeft +0.6, mouthUpperUpLeft +0.5; all others +0.1
+     THE LOWER RIM, the cell under the bottom (cell y -110.0 mm): triangle 17058, skin, points [6281, 26536, 6282], named behind the lips [False, False, False]
+         6281: y at rest  -108.2 mm, in the laugh  -108.0 mm (x  51.2); y carried, mm: mouthSmileLeft +18.2, jawOpen -17.2, mouthLowerDownLeft -2.1, noseSneerLeft +0.6, mouthUpperUpLeft +0.5; all others +0.1
+        26536: y at rest  -108.6 mm, in the laugh  -112.2 mm (x  48.1); y carried, mm: jawOpen -18.5, mouthSmileLeft +15.9, mouthLowerDownLeft -2.3, noseSneerLeft +0.5, mouthUpperUpLeft +0.4; all others +0.3
+         6282: y at rest  -109.9 mm, in the laugh  -113.4 mm (x  49.4); y carried, mm: jawOpen -18.6, mouthSmileLeft +16.4, mouthLowerDownLeft -2.3, noseSneerLeft +0.5, mouthUpperUpLeft +0.4; all others +0.2
+
+rough (public/assets/men/vince-head.rough.glb)
+  THE PORT AGAINST THE ROW'S OWN PRINT (wide, at 0.04, at 0.076): the row (119.8, 0.112, 0.152), this tool (119.8, 0.112, 0.152): EQUAL
+  at 0.040 of the width (column x 53.9 mm): 67 cells = 0.112 (13.4 mm), top y -90.1 mm, bottom y -103.3 mm
+     THE UPPER RIM, the cell over the top (cell y -89.9 mm): triangle 1586, skin, points [1808, 837, 1807], named behind the lips [False, False, False]
+         1808: y at rest  -107.2 mm, in the laugh   -88.8 mm (x  59.2); y carried, mm: mouthSmileLeft +24.2, jawOpen -8.3, mouthUpperUpLeft +1.4, noseSneerLeft +1.3, mouthLowerDownLeft -0.6; all others +0.5
+          837: y at rest  -102.0 mm, in the laugh   -87.8 mm (x  54.1); y carried, mm: mouthSmileLeft +16.2, jawOpen -5.8, mouthUpperUpLeft +1.9, noseSneerLeft +1.6, cheekSquintLeft +0.6; all others -0.3
+         1807: y at rest  -103.9 mm, in the laugh   -90.7 mm (x  50.1); y carried, mm: mouthSmileLeft +14.6, jawOpen -5.2, mouthUpperUpLeft +2.0, noseSneerLeft +1.6, cheekSquintLeft +0.4; all others -0.2
+     the opening's top cell (cell y -90.1 mm): triangle 4059, skin, points [6866, 1805, 6865], named behind the lips [True, False, False]
+         6866: y at rest  -109.2 mm, in the laugh   -91.0 mm (x  47.8); y carried, mm: mouthSmileLeft +15.4, jawOpen -3.2, mouthUpperUpLeft +2.0, mouthLowerDownLeft +1.3, noseSneerLeft +1.2; all others +1.5
+         1805: y at rest  -109.2 mm, in the laugh   -93.0 mm (x  54.5); y carried, mm: mouthSmileLeft +21.7, jawOpen -7.6, mouthUpperUpLeft +1.3, noseSneerLeft +1.1, mouthLowerDownLeft -0.7; all others +0.4
+         6865: y at rest  -107.2 mm, in the laugh   -88.8 mm (x  59.2); y carried, mm: mouthSmileLeft +24.2, jawOpen -8.3, mouthUpperUpLeft +1.4, noseSneerLeft +1.3, mouthLowerDownLeft -0.6; all others +0.5
+     the opening's bottom cell (cell y -103.3 mm): triangle 1622, skin, points [1825, 1840, 1810], named behind the lips [True, False, False]
+         1825: y at rest  -107.7 mm, in the laugh  -102.4 mm (x  54.2); y carried, mm: mouthSmileLeft +20.4, jawOpen -13.8, mouthLowerDownLeft -3.1, noseSneerLeft +0.7, mouthUpperUpLeft +0.7; all others +0.3
+         1840: y at rest  -108.5 mm, in the laugh  -105.9 mm (x  52.5); y carried, mm: mouthSmileLeft +19.4, jawOpen -16.3, mouthLowerDownLeft -1.9, noseSneerLeft +0.7, mouthUpperUpLeft +0.6; all others +0.2
+         1810: y at rest  -109.1 mm, in the laugh   -98.3 mm (x  56.9); y carried, mm: mouthSmileLeft +22.5, jawOpen -12.5, mouthLowerDownLeft -1.3, noseSneerLeft +0.9, mouthUpperUpLeft +0.9; all others +0.3
+     THE LOWER RIM, the cell under the bottom (cell y -103.5 mm): triangle 4147, skin, points [1810, 1840, 1826], named behind the lips [False, False, False]
+         1810: y at rest  -109.1 mm, in the laugh   -98.3 mm (x  56.9); y carried, mm: mouthSmileLeft +22.5, jawOpen -12.5, mouthLowerDownLeft -1.3, noseSneerLeft +0.9, mouthUpperUpLeft +0.9; all others +0.3
+         1840: y at rest  -108.5 mm, in the laugh  -105.9 mm (x  52.5); y carried, mm: mouthSmileLeft +19.4, jawOpen -16.3, mouthLowerDownLeft -1.9, noseSneerLeft +0.7, mouthUpperUpLeft +0.6; all others +0.2
+         1826: y at rest  -111.6 mm, in the laugh  -108.3 mm (x  53.9); y carried, mm: mouthSmileLeft +20.3, jawOpen -16.6, mouthLowerDownLeft -1.8, noseSneerLeft +0.7, mouthUpperUpLeft +0.6; all others +0.2
+  at 0.076 of the width (column x 49.5 mm): 91 cells = 0.152 (18.2 mm), top y -91.1 mm, bottom y -109.1 mm
+     THE UPPER RIM, the cell over the top (cell y -90.9 mm): triangle 4061, skin, points [1812, 1807, 839], named behind the lips [False, False, False]
+         1812: y at rest  -103.2 mm, in the laugh   -93.6 mm (x  40.7); y carried, mm: mouthSmileLeft +8.5, jawOpen -3.8, mouthUpperUpLeft +2.0, noseSneerLeft +1.5, mouthSmileRight +0.8; all others +0.5
+         1807: y at rest  -103.9 mm, in the laugh   -90.7 mm (x  50.1); y carried, mm: mouthSmileLeft +14.6, jawOpen -5.2, mouthUpperUpLeft +2.0, noseSneerLeft +1.6, cheekSquintLeft +0.4; all others -0.2
+          839: y at rest  -101.1 mm, in the laugh   -89.8 mm (x  50.4); y carried, mm: mouthSmileLeft +12.5, jawOpen -5.1, mouthUpperUpLeft +2.1, noseSneerLeft +1.6, cheekSquintLeft +0.5; all others -0.3
+     the opening's top cell (cell y -91.1 mm): triangle 4059, skin, points [6866, 1805, 6865], named behind the lips [True, False, False]
+         6866: y at rest  -109.2 mm, in the laugh   -91.0 mm (x  47.8); y carried, mm: mouthSmileLeft +15.4, jawOpen -3.2, mouthUpperUpLeft +2.0, mouthLowerDownLeft +1.3, noseSneerLeft +1.2; all others +1.5
+         1805: y at rest  -109.2 mm, in the laugh   -93.0 mm (x  54.5); y carried, mm: mouthSmileLeft +21.7, jawOpen -7.6, mouthUpperUpLeft +1.3, noseSneerLeft +1.1, mouthLowerDownLeft -0.7; all others +0.4
+         6865: y at rest  -107.2 mm, in the laugh   -88.8 mm (x  59.2); y carried, mm: mouthSmileLeft +24.2, jawOpen -8.3, mouthUpperUpLeft +1.4, noseSneerLeft +1.3, mouthLowerDownLeft -0.6; all others +0.5
+     the opening's bottom cell (cell y -109.1 mm): triangle 4076, skin, points [1825, 1845, 1840], named behind the lips [True, True, False]
+         1825: y at rest  -107.7 mm, in the laugh  -102.4 mm (x  54.2); y carried, mm: mouthSmileLeft +20.4, jawOpen -13.8, mouthLowerDownLeft -3.1, noseSneerLeft +0.7, mouthUpperUpLeft +0.7; all others +0.3
+         1845: y at rest  -106.7 mm, in the laugh  -110.7 mm (x  48.2); y carried, mm: jawOpen -17.1, mouthSmileLeft +16.5, mouthLowerDownLeft -3.9, mouthLowerDownRight -1.1, noseSneerLeft +0.6; all others +1.0
+         1840: y at rest  -108.5 mm, in the laugh  -105.9 mm (x  52.5); y carried, mm: mouthSmileLeft +19.4, jawOpen -16.3, mouthLowerDownLeft -1.9, noseSneerLeft +0.7, mouthUpperUpLeft +0.6; all others +0.2
+     THE LOWER RIM, the cell under the bottom (cell y -109.3 mm): triangle 4082, skin, points [1840, 1841, 1835], named behind the lips [False, False, False]
+         1840: y at rest  -108.5 mm, in the laugh  -105.9 mm (x  52.5); y carried, mm: mouthSmileLeft +19.4, jawOpen -16.3, mouthLowerDownLeft -1.9, noseSneerLeft +0.7, mouthUpperUpLeft +0.6; all others +0.2
+         1841: y at rest  -107.9 mm, in the laugh  -113.2 mm (x  45.9); y carried, mm: jawOpen -18.8, mouthSmileLeft +14.5, mouthLowerDownLeft -2.4, mouthSmileRight +0.5, noseSneerLeft +0.5; all others +0.4
+         1835: y at rest  -112.1 mm, in the laugh  -115.3 mm (x  49.3); y carried, mm: jawOpen -18.7, mouthSmileLeft +16.8, mouthLowerDownLeft -2.3, noseSneerLeft +0.5, mouthUpperUpLeft +0.4; all others +0.1
