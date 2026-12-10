@@ -1,0 +1,57 @@
+line3_px.print.txt -- line 3 of the list as A COUNT OF PX IN STILLS I HOLD (lead's B5901 (5)(a)); added to not_met_table.print.txt.
+Written 9:01:21 AM MT, Dec 10, 2026, by /root/vince_head_second. Tool line3_px.py pushed before its run (scratch 8e7b4554). NO BAR; no
+look is claimed; no make, no draw. The stills are the page's cells at the seat, 1280 x 720, of the placed pair (film: drawB of
+4:32 AM; rough: draw1_rough_placed), tick 1260: "rest" is the page's idle face there, not the test's preset rest.
+python3 -B line3_px.py <still> <box>, the whole output of the runs (the first run with one box for all; then, said in the output,
+the box narrowed after the first run's read, where the largest pale group was not the stick):
+drawB/vince_film_seat_rest.png | sha256 9a35bcdb143496be | box x 610..700 y 350..410
+   px of luma 180 and more in the box: 36 in 2 groups; the largest 34 px, box x 654..673 y 366..378; outside it 2 px
+   its farthest px: (654, 366) and (673, 378); length 23.5 px; slope 32.3 degrees under the level
+   exit 0
+drawB/vince_film_seat_laugh.png | sha256 ce61ae4d761d511a | box x 610..700 y 350..410
+   px of luma 180 and more in the box: 179 in 3 groups; the largest 150 px, box x 611..651 y 363..370; outside it 29 px
+   its farthest px: (611, 364) and (651, 363); length 41.0 px; slope -1.4 degrees under the level
+   exit 0
+drawB/vince_film_seat_smile.png | sha256 911b8677e6eb6a49 | box x 610..700 y 350..410
+   px of luma 180 and more in the box: 36 in 3 groups; the largest 32 px, box x 643..662 y 362..373; outside it 4 px
+   its farthest px: (643, 362) and (662, 373); length 23.0 px; slope 30.1 degrees under the level
+   exit 0
+draw1_rough_placed/vince_rough_seat_rest.png | sha256 a6873d5f7f2c1a40 | box x 610..700 y 350..410
+   px of luma 180 and more in the box: 228 in 9 groups; the largest 122 px, box x 653..674 y 393..403; outside it 106 px
+   its farthest px: (653, 401) and (674, 399); length 22.1 px; slope -5.4 degrees under the level
+   exit 0
+draw1_rough_placed/vince_rough_seat_laugh.png | sha256 424652ffafe0da76 | box x 610..700 y 350..410
+   px of luma 180 and more in the box: 231 in 8 groups; the largest 80 px, box x 652..663 y 392..403; outside it 151 px
+   its farthest px: (653, 402) and (661, 393); length 13.0 px; slope -48.4 degrees under the level
+   exit 0
+== second run, the box narrowed after the first run's read (no bar): film laugh x 652..700 (right of the teeth); rough y 350..390 (over the pale thing at y 392..403)
+drawB/vince_film_seat_laugh.png | sha256 ce61ae4d761d511a | box x 652..700 y 350..410
+   px of luma 180 and more in the box: 26 in 1 groups; the largest 26 px, box x 652..667 y 374..383; outside it 0 px
+   its farthest px: (652, 374) and (667, 383); length 18.5 px; slope 31.0 degrees under the level
+   exit 0
+draw1_rough_placed/vince_rough_seat_rest.png | sha256 a6873d5f7f2c1a40 | box x 610..700 y 350..390
+   px of luma 180 and more in the box: 33 in 1 groups; the largest 33 px, box x 652..672 y 366..378; outside it 0 px
+   its farthest px: (652, 366) and (672, 378); length 24.3 px; slope 31.0 degrees under the level
+   exit 0
+draw1_rough_placed/vince_rough_seat_laugh.png | sha256 424652ffafe0da76 | box x 610..700 y 350..390
+   px of luma 180 and more in the box: 148 in 5 groups; the largest 77 px, box x 610..638 y 363..369; outside it 71 px
+   its farthest px: (610, 363) and (638, 368); length 29.4 px; slope 10.1 degrees under the level
+   exit 0
+draw1_rough_placed/vince_rough_seat_laugh.png | sha256 424652ffafe0da76 | box x 652..700 y 350..390
+   px of luma 180 and more in the box: 25 in 2 groups; the largest 24 px, box x 652..667 y 375..385; outside it 1 px
+   its farthest px: (652, 375) and (667, 385); length 19.0 px; slope 33.7 degrees under the level
+   exit 0
+
+READ OF IT (no bar):
+ COUNTED, the stick's lit body outside the lips at the page's rest: film 23.5 px at 32.3 degrees (34 px); rough 24.3 px at 31.0
+   degrees (33 px). At the smile (film): 23.0 px at 30.1 degrees.
+ NOT COUNTED at the laugh: with one box the largest pale group is the upper teeth (film) or a pale thing under the chin (rough); with
+   the box begun at x 652 the group begins at the box's own edge (film 18.5 px, rough 19.0 px), so its inner end is the box's and
+   not the lips': a least length, no count of the length outside the lips.
+ Against F2's share at rest (0.415 of the mouth's width; bar within 0.06): the mouth's width in the film's seat rest still is
+   "about 48 px" as STATED by reader y1 (sheet m515, row 3, the cell at its own px); 0.415 of 48 px = 19.9 px, the counted 23.5 px
+   stands 3.6 px over it = 0.49 of 48 px against the test's 0.478. For rough no reader states the width; by the test's own two
+   widths (91.98 against 96.50 mm) it would be 45.8 px, F2's share 19.0 px, the counted 24.3 px 5.3 px over it. Weak: one width
+   by a reader's eye, the other by a sum; the page's idle face is not the preset's rest.
+ So line 3 SHOWS FROM THE SEAT at rest as a count: the stick about 3.6 px (film) and about 5 px (rough) longer outside the lips
+   than F2's share of the mouth's width. The toothpick rows are parked (B5851 (3)); way two names no part of the stick.
