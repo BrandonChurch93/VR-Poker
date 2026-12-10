@@ -1,0 +1,43 @@
+B5751: ONE SCRATCH MERGE, worded; its bars and a forecast. Words only: nothing is merged, nothing is built by this commit.
+
+WHAT STANDS TODAY (MEASURED Dec 10, 1:43 to 1:49 AM MT: git ls-tree, git hash-object, git diff --name-status, one compare call to GitHub):
+ - 010bfedb68fc = 708fd2123fe4 + 2 files of the head's builder (pipeline/heads/donnie/NOT_TO_LAY.md, pipeline/heads/donnie/tripo/line_above_the_tooth_tops_on_the_join.json).
+   Its head files are the ones with no mouth: film blob fca90539 = sha256 ecafd11e, 9,909,776 B; rough blob 33455638 = sha256 0ede6f9a, 3,550,244 B.
+ - My tree: agent/mouth-second-pair-fs1. c72fe573a525 holds the pair fs1 (film c2ba657f, rough 695d329a). Its tip d7e813f84216, one commit on, holds fs1e (film 1b847a62,
+   7,732,964 B; rough 695d329a, 3,489,212 B). The two differ in fit/donnie.json, built/bytes.json, built/donnie.film.json alone. Merge base with 010bfedb: e9c312cb5aa4 (Dec 8).
+ - bcbbbe7cec31 = 708fd2123fe4 + 29 files: my 12 newer files of pipeline/mouth, the 3 records made again, 11 test files, vite.config.ts, and the two fitted files
+   (1b847a62, 695d329a). It is one commit over 010bfedb's own parent. Every sheet and read of mine since Dec 9 stands on it.
+ - A whole merge of d7e813f84216 into 010bfedb would lay 3,448 files the line does not hold (pipeline/look 1,801, pipeline/heads 1,001, kit/notes 646), none needed
+   by the fit. I do not word that merge.
+
+THE MERGE, ONE: on a new branch scratch/mouth_builder_second-over-010bfedb, begun at 010bfedb68fc: git merge --no-ff bcbbbe7cec31 (two parents, both one commit over
+708fd2123fe4). The two sides touch no file in common (29 paths against 2). Named to no one, never offered, not carried.
+
+BARS:
+ M1. No conflict. The merge's tree is bcbbbe7c's tree with 010bfedb's 2 files: git diff --name-only bcbbbe7c <merge> prints those 2 alone; git diff --name-only 010bfedb <merge>
+     prints bcbbbe7c's 29 alone.
+ M2. Built on the merge with its own tool (pipeline/mouth of the merge, no scratch copy), over 010bfedb's own head files (ecafd11e, 0ede6f9a):
+     with the pair's fit (blob b1bc8502 of c72fe573): film c2ba657f, rough 695d329a, byte-same;
+     with the fit the merge holds (blob 0e59bdb1): film 1b847a62 (7,732,964 B), rough 695d329a (3,489,212 B), byte-same with the two files the merge holds.
+ M3. tests/pipeline.mouth.bytes and tests/pipeline.donnie.room on the merge: Donnie's rows pass; Sal's and Vince's rows read as on 010bfedb, row by row
+     (my glbio.py is read by the line's bake.py and fit_mouth_first.py too).
+ M4. The mouth's rows on the merge read as on bcbbbe7c, row by row: tests/scene.donnie.mouth-inside 1 failed | 15 passed; film page rows 8 failed | 8 passed (red 1, 5, 7,
+     8, 9, 12, 13, 15); rough page rows 10 failed | 5 passed (red 1, 2, 4, 5, 7, 8, 9, 10, 11, 14).
+ M5. Every row green on 010bfedb in the whole gate (the unit project; no browser test file, no men:holds) is green on the merge; no row is new red but the mouth's
+     own rows of M4, which 010bfedb does not hold.
+ No bar of a row is moved; no timeout is lengthened; no expected-fail mark is added.
+
+ROW FIRST, red today: 010bfedb holds the head files with no mouth (blobs fca90539, 33455638), not the fitted ones (blobs 2ece119d, caf9f9f2), and none of my 12 files.
+
+FORECAST:
+ M1 holds: the paths are apart.
+ M2 holds. 1b847a62 and 695d329a came twice today from a copy of this tool with one scratch knob more, absent (1:21 and 1:34 AM MT, over the same head files).
+    c2ba657f came from the tool of c72fe573 on Dec 9, 7:31 AM (report 164); that tool's fit_mouth.py, glbio.py and teeth_nodes.py are the blobs the merge would hold.
+    The --from word does not enter the bytes: 1b847a62 came with --from 47ee8bdd on Dec 9 and with --from 708fd212 today.
+ M3: Donnie's rows hold. Sal's rows: UNKNOWN on 010bfedb; on an earlier scratch join they read red and stood on the joiner's list as the first mouth's (mail 191).
+ M4 holds: the same tree but for 2 files no test names (git grep on tests: 0 hits).
+ M5: UNKNOWN. I have run no gate on 010bfedb. Disk is 3,055 MB free against the gate's floor of 3,000.
+COST: the merge seconds; four builds about 4 minutes; M3 about 3 minutes; M4 about 13 minutes; the whole gate twice is the long part.
+
+ONE QUESTION: B5751 names the pair as c2ba657f. The fit carried since Dec 9, 7:31 AM is fs1e, film 1b847a62 (c72fe573's fit with upperRow.edgeByTier.film). Which of the
+two is to stand on his tip? M2 is worded for both.

@@ -1,0 +1,34 @@
+THE 25 FILES of pipeline/mouth that differ between the head's tip 010bfedb68fc and my tree d7e813f84216 (agent/mouth-second-pair-fs1; the same 25 against c72fe573a525),
+by side against GitHub's merge base e9c312cb5aa4 (Dec 8). Blob ids (first 8). MEASURED: git ls-tree -r <commit> pipeline/mouth on the four trees, Dec 10, 1:46 AM MT.
+The last column: what bcbbbe7cec31 (708fd2123fe4 + my files laid, the read tree of every sheet since Dec 9) holds.
+
+MINE NEWER (12):
+  README.md                      base 7405a71f his 7405a71f mine d8312402 | bcbbbe7c holds mine | not needed: words
+  built/donnie.film.nodes.json   base 2635c718 his 2635c718 mine 93b06e28 | bcbbbe7c holds mine | RECORD: written by teeth_nodes.py
+  fit/donnie.json                base d0827549 his d0827549 mine 0e59bdb1 | bcbbbe7c holds mine | BYTES: the fit's numbers (fs1e; the pair fs1 is blob b1bc8502 of c72fe573)
+  fit_mouth.py                   base 64c97480 his 64c97480 mine 0c67b618 | bcbbbe7c holds mine | BYTES: the fit itself
+  glbio.py                       base 9b64de6e his 9b64de6e mine 1c37e37c | bcbbbe7c holds mine | BYTES: read by fit_mouth.py and teeth_nodes.py
+  join_variants.py               base -        his -        mine fedfc3a9 | bcbbbe7c holds mine | ROWS: tests/world.donnie.fardots
+  maskhead.py                    base -        his -        mine 290b810b | bcbbbe7c holds mine | ROWS: tests/world.donnie.fardots (and join_variants.py)
+  piece_before_skin.py           base -        his -        mine d717c7ed | bcbbbe7c holds mine | ROWS: tests/world.donnie.fardots
+  shape_normals_row.py           base -        his -        mine e6fbe0d0 | bcbbbe7c holds mine | ROWS: tests/pipeline.mouth.shapenormals
+  teeth_nodes.py                 base 1aba1499 his 1aba1499 mine 211dd2ae | bcbbbe7c holds mine | BYTES: the last step of the build
+  teethlip.py                    base -        his -        mine 64d35d88 | bcbbbe7c holds mine | ROWS: tests/world.donnie.mouthpage
+  wedge_count.py                 base -        his -        mine 9a7616a7 | bcbbbe7c holds mine | not needed: no test and no tool names it
+
+THE LINE NEWER (10):
+  bake.py                        base 89d431db his b51cab06 mine 89d431db | bcbbbe7c holds the line's | not needed by Donnie's fit: stays the line's
+  built/sal.film.json            base 1cd2109f his 210d9294 mine 1cd2109f | bcbbbe7c holds the line's | not needed by Donnie's fit: stays the line's
+  built/sal.laughstrip.json      base -        his 176a482f mine -        | bcbbbe7c holds the line's | not needed by Donnie's fit: stays the line's
+  built/sal.rough.json           base 17d476e8 his 6d0d4f9c mine 17d476e8 | bcbbbe7c holds the line's | not needed by Donnie's fit: stays the line's
+  bytes_record.py                base -        his 57afef6e mine -        | bcbbbe7c holds the line's | not needed by Donnie's fit: stays the line's
+  fit/sal.json                   base fcc7ae5e his 8cbb1bf5 mine fcc7ae5e | bcbbbe7c holds the line's | not needed by Donnie's fit: stays the line's
+  fit_mouth_first.py             base f06e8bb6 his 35ff9ff0 mine f06e8bb6 | bcbbbe7c holds the line's | not needed by Donnie's fit: stays the line's
+  laugh_strip.py                 base -        his 7baa1445 mine -        | bcbbbe7c holds the line's | not needed by Donnie's fit: stays the line's
+  lowstrip.py                    base -        his 7eeac12b mine -        | bcbbbe7c holds the line's | not needed by Donnie's fit: stays the line's
+  lowtops.py                     base -        his c802ecdb mine -        | bcbbbe7c holds the line's | not needed by Donnie's fit: stays the line's
+
+BOTH CHANGED (3):
+  built/bytes.json               base 9b497143 his a5f14d5a mine ce521728 | bcbbbe7c holds made again 67b50087 | RECORD: made again by the build, from neither side
+  built/donnie.film.json         base 603e109d his 51ed97c2 mine 2aebc048 | bcbbbe7c holds made again a8c30ea3 | RECORD: made again by the build, from neither side
+  built/donnie.rough.json        base 43ff469d his b65ffa08 mine ef4806b7 | bcbbbe7c holds made again 4ffceaf9 | RECORD: made again by the build, from neither side
