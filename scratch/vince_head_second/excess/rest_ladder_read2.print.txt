@@ -1,0 +1,124 @@
+rest_ladder_read2.print.txt -- line 11 (upper_lip_red_row.py) and the pale band (rough_pale_band.py) on the six ladder steps' held stills, no draw; tool rest_ladder_read2.sh pushed before its run. Written 12:21:34 PM MT, Dec 10. No word on how a step reads to the eye. The pale band has no bar.
+
+BEFORE 12:19:09 PM: mem avail 7113 MB; root free 1940M; shm free 3896M
+===== step C
+== LINE 11: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.5, greatest 9 against 1.0 and no more than 9 NOT MET
+upper_lip_red_row rough row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 10 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U2; film U3; film U4; rough U1; rough U2; rough U3; rough U4
+exit 1
+== the pale band: rough_pale_band.py
+rerun_step: /tmp/vh/band/rough_pale_band.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_C_film, /tmp/vh/joinrest/L_C_rough
+== rough | region close x 575..624 y 459..478 (1000 px) | triangles of the file whose box touches the region: 254 of 13462
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 22 of 1000 | the winners' depth, median 1.0627 of the file's unit | Pw read, eye read
+   PALE   172 px | winners {'S': 123, 'B': 49} | the still's mean (193,141,123) q 11.4 | the winner's unlit mean (212,128,118) q 18.3
+   BRIGHT 267 px | winners {'S': 130, 'B': 137} | the still's mean (178,121,104) q 14.1 | the winner's unlit mean (204,119,110) q 19.6
+== film | region close x 575..624 y 465..484 (1000 px) | triangles of the file whose box touches the region: 626 of 52072
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 63 of 1000 | the winners' depth, median 1.0624 of the file's unit | Pw read, eye read
+   PALE   259 px | winners {'B': 22, 'S': 237} | the still's mean (184,131,114) q 12.4 | the winner's unlit mean (217,130,120) q 18.6
+   BRIGHT 289 px | winners {'S': 161, 'B': 128} | the still's mean (171,115,99) q 14.5 | the winner's unlit mean (208,121,112) q 19.7
+rerun_step: names given the step's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png']
+rerun_step: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0 in 22 s
+===== step P20
+== LINE 11: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.5, greatest 10 against 1.0 and no more than 9 NOT MET
+upper_lip_red_row rough row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 10 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U2; film U3; film U4; rough U1; rough U2; rough U3; rough U4
+exit 1
+== the pale band: rough_pale_band.py
+rerun_step: /tmp/vh/band/rough_pale_band.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_P20_film, /tmp/vh/joinrest/L_P20_rough
+== rough | region close x 575..624 y 459..478 (1000 px) | triangles of the file whose box touches the region: 251 of 13462
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 30 of 1000 | the winners' depth, median 1.0630 of the file's unit | Pw read, eye read
+   PALE   142 px | winners {'S': 70, 'B': 72} | the still's mean (197,143,125) q 11.6 | the winner's unlit mean (208,123,113) q 19.1
+   BRIGHT 255 px | winners {'S': 118, 'B': 137} | the still's mean (177,121,103) q 14.0 | the winner's unlit mean (204,120,110) q 19.4
+== film | region close x 575..624 y 465..484 (1000 px) | triangles of the file whose box touches the region: 618 of 52072
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 62 of 1000 | the winners' depth, median 1.0628 of the file's unit | Pw read, eye read
+   PALE   223 px | winners {'B': 23, 'S': 200} | the still's mean (184,131,114) q 12.4 | the winner's unlit mean (216,130,120) q 18.5
+   BRIGHT 283 px | winners {'S': 148, 'B': 135} | the still's mean (172,115,99) q 14.8 | the winner's unlit mean (207,120,111) q 19.9
+rerun_step: names given the step's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png']
+rerun_step: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0 in 22 s
+===== step P10
+== LINE 11: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 24 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+NOT MET: film U1; film U2; film U3; rough U1; rough U2; rough U3
+exit 1
+== the pale band: rough_pale_band.py
+rerun_step: /tmp/vh/band/rough_pale_band.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_P10_film, /tmp/vh/joinrest/L_P10_rough
+== rough | region close x 575..624 y 459..478 (1000 px) | triangles of the file whose box touches the region: 251 of 13462
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 29 of 1000 | the winners' depth, median 1.0631 of the file's unit | Pw read, eye read
+   PALE   132 px | winners {'S': 41, 'B': 91} | the still's mean (200,146,127) q 11.4 | the winner's unlit mean (205,120,111) q 19.5
+   BRIGHT 216 px | winners {'S': 86, 'B': 130} | the still's mean (179,122,104) q 14.1 | the winner's unlit mean (202,118,108) q 19.6
+== film | region close x 575..624 y 465..484 (1000 px) | triangles of the file whose box touches the region: 613 of 52072
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 51 of 1000 | the winners' depth, median 1.0631 of the file's unit | Pw read, eye read
+   PALE   180 px | winners {'B': 21, 'S': 159} | the still's mean (185,132,114) q 12.3 | the winner's unlit mean (216,129,120) q 18.7
+   BRIGHT 278 px | winners {'B': 136, 'S': 142} | the still's mean (173,116,99) q 14.7 | the winner's unlit mean (207,120,110) q 19.9
+rerun_step: names given the step's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png']
+rerun_step: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0 in 21 s
+===== step P00
+== LINE 11: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 24 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 24 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+NOT MET: film U1; film U2; film U3; rough U1; rough U2; rough U3
+exit 1
+== the pale band: rough_pale_band.py
+rerun_step: /tmp/vh/band/rough_pale_band.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_P00_film, /tmp/vh/joinrest/L_P00_rough
+== rough | region close x 575..624 y 459..478 (1000 px) | triangles of the file whose box touches the region: 251 of 13462
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 21 of 1000 | the winners' depth, median 1.0632 of the file's unit | Pw read, eye read
+   PALE   108 px | winners {'S': 12, 'B': 96} | the still's mean (206,150,132) q 11.5 | the winner's unlit mean (200,115,105) q 20.2
+   BRIGHT 184 px | winners {'S': 65, 'B': 119} | the still's mean (177,121,103) q 14.0 | the winner's unlit mean (201,118,108) q 19.4
+== film | region close x 575..624 y 465..484 (1000 px) | triangles of the file whose box touches the region: 611 of 52072
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 58 of 1000 | the winners' depth, median 1.0635 of the file's unit | Pw read, eye read
+   PALE   145 px | winners {'B': 21, 'S': 124} | the still's mean (185,132,114) q 12.3 | the winner's unlit mean (215,129,119) q 18.6
+   BRIGHT 288 px | winners {'B': 152, 'S': 136} | the still's mean (171,114,98) q 14.9 | the winner's unlit mean (205,118,109) q 20.1
+rerun_step: names given the step's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png']
+rerun_step: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0 in 21 s
+===== step B25
+== LINE 11: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 10 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U2; film U3; rough U1; rough U2; rough U3; rough U4
+exit 1
+== the pale band: rough_pale_band.py
+rerun_step: /tmp/vh/band/rough_pale_band.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_B25_film, /tmp/vh/joinrest/L_B25_rough
+== rough | region close x 575..624 y 459..478 (1000 px) | triangles of the file whose box touches the region: 250 of 13462
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 37 of 1000 | the winners' depth, median 1.0626 of the file's unit | Pw read, eye read
+   PALE   169 px | winners {'S': 56, 'B': 113} | the still's mean (200,146,128) q 11.4 | the winner's unlit mean (206,122,112) q 19.1
+   BRIGHT 249 px | winners {'S': 106, 'B': 143} | the still's mean (179,123,105) q 13.8 | the winner's unlit mean (203,119,109) q 19.5
+== film | region close x 575..624 y 465..484 (1000 px) | triangles of the file whose box touches the region: 619 of 52072
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 53 of 1000 | the winners' depth, median 1.0624 of the file's unit | Pw read, eye read
+   PALE   201 px | winners {'B': 38, 'S': 163} | the still's mean (185,132,114) q 12.3 | the winner's unlit mean (215,129,119) q 18.6
+   BRIGHT 318 px | winners {'S': 154, 'B': 164} | the still's mean (172,115,99) q 14.8 | the winner's unlit mean (207,120,110) q 19.9
+rerun_step: names given the step's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png']
+rerun_step: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0 in 21 s
+===== step B00
+== LINE 11: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 24 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+NOT MET: film U1; film U2; film U3; rough U1; rough U2; rough U3
+exit 1
+== the pale band: rough_pale_band.py
+rerun_step: /tmp/vh/band/rough_pale_band.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_B00_film, /tmp/vh/joinrest/L_B00_rough
+== rough | region close x 575..624 y 459..478 (1000 px) | triangles of the file whose box touches the region: 248 of 13462
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 21 of 1000 | the winners' depth, median 1.0626 of the file's unit | Pw read, eye read
+   PALE   152 px | winners {'S': 25, 'B': 127} | the still's mean (204,150,132) q 11.1 | the winner's unlit mean (203,119,110) q 19.4
+   BRIGHT 206 px | winners {'S': 67, 'B': 139} | the still's mean (180,122,104) q 14.3 | the winner's unlit mean (201,117,107) q 19.8
+== film | region close x 575..624 y 465..484 (1000 px) | triangles of the file whose box touches the region: 616 of 52072
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 53 of 1000 | the winners' depth, median 1.0623 of the file's unit | Pw read, eye read
+   PALE   151 px | winners {'B': 55, 'S': 96} | the still's mean (184,131,114) q 12.4 | the winner's unlit mean (212,127,117) q 18.6
+   BRIGHT 326 px | winners {'B': 195, 'S': 131} | the still's mean (172,115,99) q 14.8 | the winner's unlit mean (205,118,109) q 20.1
+rerun_step: names given the step's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png']
+rerun_step: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0 in 21 s
+AFTER 12:21:21 PM: mem avail 7091 MB; root free 1940M; shm free 3896M
