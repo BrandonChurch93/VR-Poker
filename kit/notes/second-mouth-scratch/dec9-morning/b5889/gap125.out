@@ -1,0 +1,5 @@
+NOT A READING: see the tool's first line.
+fitted base.film.glb, the head's own donnie-head.film.glb, pose mouthSmileLeft=0.467,mouthSmileRight=0.467,cheekSquintLeft=0.408,cheekSquintRight=0.408
+   the lip's edge: 89 points in one chain (every point with two neighbours: False); paired to the head's own file at rest: 0 at under 0.001 mm, the farthest 1.000 mm
+   the fitted file: his left corner at x 36.10 mm; the gap in mm at x 27 28 29 30 31 32 33 34 35 36: -1.84 -1.80 -1.76 -1.79 -1.93 -2.06 -1.32 -0.22 0.00 0.00
+   the head's own file: his left corner at x 35.53 mm; the gap in mm at x 26 27 28 29 30 31 32 33 34 35: -3.01 -3.20 -3.34 -3.36 -3.38 -3.69 -4.06 -2.06 -0.18 0.00
