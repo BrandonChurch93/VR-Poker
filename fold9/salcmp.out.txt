@@ -1,0 +1,15 @@
+build: Test Files  1 passed (1); Tests  3 passed (3)
+base : Test Files  1 passed (1); Tests  3 passed (3)
+NIGHT: build 3 lines, base 3; only in build 0, only in base 0
+STAMP: build 5063 lines, base 5063; only in build 50, only in base 50
+   by side, seat, kind: [(('base', 'Donnie', 'fold'), 15), (('base', 'Vince', 'fold'), 35), (('build', 'Donnie', 'fold'), 15), (('build', 'Vince', 'fold'), 35)]
+GO: build 3315 lines, base 3315; only in build 650, only in base 650
+   by side, seat, kind: [(('base', 'Donnie', ''), 195), (('base', 'Vince', ''), 455), (('build', 'Donnie', ''), 195), (('build', 'Vince', ''), 455)]
+build: Sal fold stamp lines 105, folds 21, by (road, alone): [(('hand', 'no'), 105)]
+build: Sal GO lines 1365
+base: Sal fold stamp lines 105, folds 21, by (road, alone): [(('hand', 'no'), 105)]
+base: Sal GO lines 1365
+  e.g. build only: STAMP 3 Donnie fold card first 32584 known 32584 since 32584 alone no nth 3 of 5 read 32585 road alone
+  e.g. build only: STAMP 3 Donnie fold card first 32584 known 32584 since 32584 alone no nth 1 of 5 read 32585 road alone
+  e.g. base only: STAMP 3 Donnie fold card first 32584 known 32584 since 32584 alone no nth 3 of 5 read 32585 road world
+  e.g. base only: STAMP 3 Donnie fold card first 32584 known 32584 since 32584 alone no nth 1 of 5 read 32585 road world
