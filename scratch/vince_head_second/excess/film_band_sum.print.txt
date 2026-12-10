@@ -1,0 +1,101 @@
+film_band_sum.print.txt -- Vince's head: A SUM FOR FILM's band of 96 points (the lead's B5975 (8)). No make, no draw, no head file written; it rules
+nothing; nothing placed, named or laid. Written 3:09:44 PM MT, Dec 10. Tool: film_band_sum.py, pushed before its run; run from the clone under the cap,
+3:07:57 to 3:08:54 PM MT, exit 0, stderr 0 bytes, 57 s, peak memory 1,953 MB. Every number is MEASURED by that run. A sum is not a draw. No line is
+cut. No word is said on how a still reads to the eye.
+
+IN SHORT
+ 1. THE BAND: the second make's 197 painted film points less F (74) and less the 34 (7 in both): 96 points (UPPER 48, LOWER 45, neither 3; the line's
+    own 27). The placed film file is 85a2bb58's (9,989,532 B); the second make's film differs from it at the 197 points alone, each round(placed x 0.08).
+ 2. CHECK: the drawer's named points against this raster at both rests: 0.01 px, for the placed pair's draw and for the second make's.
+ 3. THE THREE PICTURES (I between both drawn stills | A from the placed still | B from the second make's still), beside the two DRAWN ends:
+      THE JOIN'S REST (C)       R1      R2      U1   U2    U3           U4 (middle and greatest)
+       placed film, drawn       0.434   12.3    25   0.0   11 and 0.0   1.5 and 9
+       the 197, drawn           0.871    5.6    15   0.0   10 and 0.0   8.0 and 9
+       the band, I              0.852   98.6    23   0.0   11 and 0.0   7.0 and 10
+       the band, A              0.713   83.3    23   0.0   11 and 0.0   6.5 and 10
+       the band, B              0.852   56.0    23   0.0   11 and 0.0   8.0 and 10
+      THE BARE REST
+       placed film, drawn       0.583   56.2    12   2.0    7 and 0.0   1.0 and 9
+       the 197, drawn           0.910    7.5    12   2.0    8 and 0.0   2.0 and 8
+       the band, I              0.769   40.7    16   0.0    8 and 0.0   1.0 and 9
+       the band, A              0.677   27.2    16   0.0    8 and 0.0   1.0 and 8
+       the band, B              0.844   12.6    16   0.0    8 and 0.0   2.5 and 9
+    In all three pictures: at C R2 reads over 20 (NOT MET) where the placed film reads 12.3 (green with the placed pair), and U4's middle 6.5 to 8.0
+    where the placed film reads 1.5; at the bare rest U2 reads 0.0 where the placed film reads 2.0 (green with the placed pair) and U1 16 where it
+    reads 12. At the bare rest U4 reads 1.0 in I and A and 2.5 in B (the pictures part); R2 reads 40.7, 27.2 and 12.6 (the pictures part).
+ 4. THE CHECKS OF THE SUM (each end summed from the other): the placed still summed to the 197 reads at C R1 0.748, R2 1.9, U4 7.0 and 9 (drawn 0.871,
+    5.6, 8.0 and 9); the second make's still summed to no paint reads at C R1 0.472, R2 14.3, U4 8.0 and 10 (drawn 0.434, 12.3, 1.5 and 9). No third
+    film make was drawn, so picture I has no trial on film.
+ 5. THE LAUGH (raster's count, CHECK 0.00 px in both views): the band 0 px outside the mouth box from the seat and 0 from close; the 197 less the 34
+    0 and 0; the 197 less F 31 and 606; the 197 itself 32 and 743 (its drawn count was 28 and 721).
+ 6. THE SMILE: UNKNOWN. Film could not be laid in the drawer's smile: the named points stand 5.09 and 12.05 px off from the seat and 30.61 and 72.46
+    px off from close under the laugh's and the rest's head place. The 197's drawn count at the smile was seat 9, close 281 (line_box_look.print.txt).
+ 7. The band's rows are the same, to the number, as those of the 197 less F: the 34 feed no px of these rows at either rest.
+ 8. A MARK THAT IS MY TOOL'S ALONE: the placed film's own R1 at the bare rest prints 0.583 and is marked NOT MET against the bar 0.583, because the
+    tool compares the number before rounding. So the words "(red with the placed pair)" beside R1 at the bare rest come from that and are no row of
+    record; the bars file has film's 0.583 as today's own.
+ 9. The tree's own readers on the 6 written pictures of the band read the same numbers as this tool's lines: YES.
+
+===== the tool's lines as printed (band.out)
+film_band_sum.py: the placed film file pipeline/heads/vince/tripo/built/vince-head.film.glb, blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, 9989532 B; the second make's film file /tmp/vh/linepaint2/pair/vince-head.film.glb, blob e239f1b5120d41eda9d856ca44f64b7e909f2710; the 197 by line_paint2.py's record; F 74, the 34 34, in both 7; the band 96
+CHECK C: the drawer's named points against this raster: the placed pair's draw 0.01 px, the second make's draw 0.01 px (read)
+the two files' COLOR_0: points that differ 197, of them among the 197: 197; of the 197 that differ: 197; of the 197 whose second colour is round(placed x 0.08): 197
+   THE BAND: 96 points; UPPER 48, LOWER 45, neither 3; the line's own 27
+   the 197 less the 34: 163 points; UPPER 81, LOWER 79, neither 3; the line's own 58
+   the 197 less F: 123 points; UPPER 56, LOWER 58, neither 9; the line's own 30
+   the 197: 197 points; UPPER 91, LOWER 97, neither 9; the line's own 61
+CHECK bare: the drawer's named points against this raster: the placed pair's draw 0.01 px, the second make's draw 0.01 px (read)
+the model: px of the box fed by one of the 197, by pose: C 186, bare 254; peak memory so far 585 MB
+===== THE STILLS AS DRAWN, by this tool's own lines of the two recipes
+   C    the placed pair's film:        row y 365 | R1 0.434 NOT MET (bar 0.51) | R2 12.3 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 and 0.0 NOT MET | U4 1.5 and 9 NOT MET
+   C    the second make's film (197): row y 366 | R1 0.871 MET (bar 0.51) | R2 5.6 MET | U1 15 NOT MET | U2 0.0 NOT MET | U3 10 and 0.0 NOT MET | U4 8.0 and 9 NOT MET
+   bare the placed pair's film:        row y 366 | R1 0.583 NOT MET (bar 0.583) | R2 56.2 NOT MET | U1 12 NOT MET | U2 2.0 MET | U3 7 and 0.0 NOT MET | U4 1.0 and 9 MET
+   bare the second make's film (197): row y 365 | R1 0.910 MET (bar 0.583) | R2 7.5 MET | U1 12 NOT MET | U2 2.0 MET | U3 8 and 0.0 NOT MET | U4 2.0 and 8 NOT MET
+===== CHECKS OF THE SUM (no gate): each end summed from the other end's still
+   C    the placed still summed to the 197 (A):            row y 366 | R1 0.748 MET (bar 0.51) | R2 1.9 MET | U1 15 NOT MET | U2 0.0 NOT MET | U3 10 and 0.0 NOT MET | U4 7.0 and 9 NOT MET
+   C    the second make's still summed to no paint (B):    row y 366 | R1 0.472 NOT MET (bar 0.51) | R2 14.3 MET | U1 24 NOT MET | U2 0.0 NOT MET | U3 11 and 0.0 NOT MET | U4 8.0 and 10 NOT MET
+   bare the placed still summed to the 197 (A):            row y 365 | R1 0.777 MET (bar 0.583) | R2 8.8 MET | U1 13 NOT MET | U2 2.0 MET | U3 8 and 0.0 NOT MET | U4 2.5 and 9 NOT MET
+   bare the second make's still summed to no paint (B):    row y 365 | R1 0.779 MET (bar 0.583) | R2 6.4 MET | U1 18 NOT MET | U2 0.0 NOT MET | U3 10 and 0.0 NOT MET | U4 2.5 and 9 NOT MET
+===== THE BAND OF 96: 96 points painted as the second make painted them, the other 101 of the 197 as the placed file has them
+   by number: 5522 5527 5536 5537 5607 5710 5737 5760 5780 5782 5797 5880 5883 5884 5886 5887 5938 5939 5940 5941 5942 5981 5982 5983 6009 6010 6011 6026 6027 6040 6041 6089 6090 6095 6105 6106 6110 6112 6115 6127 6128 6130 6134 6136 6157 6158 6163 6164 6182 6210 6237 6261 6281 6282 6287 6297 6302 6309 6310 6327 6328 6341 6343 6344 6352 6354 6355 6363 6365 6372 6396 6397 6398 6446 6469 6470 6471 26425 26427 26536 26556 26557 27755 27787 27797 27815 27826 27827 27828 27831 27835 27839 27840 27843 27904 27907
+   C    I: row y 366 | R1 0.852 MET (red with the placed pair) (bar 0.51) | R2 98.6 NOT MET (green with the placed pair) | U1 23 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 7.0 and 10 NOT MET (red with the placed pair)
+   C    A: row y 366 | R1 0.713 MET (red with the placed pair) (bar 0.51) | R2 83.3 NOT MET (green with the placed pair) | U1 23 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 6.5 and 10 NOT MET (red with the placed pair)
+   C    B: row y 366 | R1 0.852 MET (red with the placed pair) (bar 0.51) | R2 56.0 NOT MET (green with the placed pair) | U1 23 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 8.0 and 10 NOT MET (red with the placed pair)
+   C    the lower lip's px high by column x 624..651, picture I: 1 1 6 7 7 1 1 1 1 1 8 8 7 9 9 8 8 8 9 8 9 9 10 9 1 1 1 1 | A: 1 1 6 1 7 1 1 1 1 1 1 8 7 9 9 8 8 8 9 8 10 9 10 9 1 1 1 1 | B: 4 5 6 6 6 8 8 8 8 8 8 8 7 9 9 8 8 8 9 8 9 2 2 9 2 10 1 9
+   bare I: row y 365 | R1 0.769 MET (red with the placed pair) (bar 0.583) | R2 40.7 NOT MET (red with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+   bare A: row y 365 | R1 0.677 MET (red with the placed pair) (bar 0.583) | R2 27.2 NOT MET (red with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 8 MET (green with the placed pair)
+   bare B: row y 365 | R1 0.844 MET (red with the placed pair) (bar 0.583) | R2 12.6 MET (red with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 2.5 and 9 NOT MET (green with the placed pair)
+   bare the lower lip's px high by column x 624..651, picture I: 1 1 2 1 1 1 1 1 1 1 2 9 2 8 2 2 2 3 3 2 2 1 1 1 1 1 1 1 | A: 1 1 1 1 1 1 1 1 1 1 1 2 2 8 8 7 2 3 3 2 2 1 1 1 1 1 1 1 | B: 5 5 6 6 7 8 8 8 9 2 2 2 2 8 2 2 2 3 3 2 3 2 2 2 2 2 2 3
+===== the 197 less the 34 (163): 163 points painted as the second make painted them, the other 34 of the 197 as the placed file has them
+   C    I: row y 366 | R1 0.871 MET (red with the placed pair) (bar 0.51) | R2 5.6 MET (green with the placed pair) | U1 14 NOT MET (red with the placed pair) | U2 1.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 8.0 and 9 NOT MET (red with the placed pair)
+   C    A: row y 366 | R1 0.748 MET (red with the placed pair) (bar 0.51) | R2 1.9 MET (green with the placed pair) | U1 15 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 7.0 and 9 NOT MET (red with the placed pair)
+   C    B: row y 366 | R1 0.871 MET (red with the placed pair) (bar 0.51) | R2 5.6 MET (green with the placed pair) | U1 15 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 8.0 and 9 NOT MET (red with the placed pair)
+   bare I: row y 365 | R1 0.910 MET (red with the placed pair) (bar 0.583) | R2 7.5 MET (red with the placed pair) | U1 11 NOT MET (red with the placed pair) | U2 2.0 MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 2.0 and 8 NOT MET (green with the placed pair)
+   bare A: row y 365 | R1 0.777 MET (red with the placed pair) (bar 0.583) | R2 8.8 MET (red with the placed pair) | U1 13 NOT MET (red with the placed pair) | U2 2.0 MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 2.0 and 9 NOT MET (green with the placed pair)
+   bare B: row y 365 | R1 0.910 MET (red with the placed pair) (bar 0.583) | R2 7.5 MET (red with the placed pair) | U1 12 NOT MET (red with the placed pair) | U2 2.0 MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 2.0 and 8 NOT MET (green with the placed pair)
+===== the 197 less F (123): 123 points painted as the second make painted them, the other 74 of the 197 as the placed file has them
+   C    I: row y 366 | R1 0.852 MET (red with the placed pair) (bar 0.51) | R2 98.6 NOT MET (green with the placed pair) | U1 23 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 7.0 and 10 NOT MET (red with the placed pair)
+   C    A: row y 366 | R1 0.713 MET (red with the placed pair) (bar 0.51) | R2 83.3 NOT MET (green with the placed pair) | U1 23 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 6.5 and 10 NOT MET (red with the placed pair)
+   C    B: row y 366 | R1 0.852 MET (red with the placed pair) (bar 0.51) | R2 56.0 NOT MET (green with the placed pair) | U1 23 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 8.0 and 10 NOT MET (red with the placed pair)
+   bare I: row y 365 | R1 0.769 MET (red with the placed pair) (bar 0.583) | R2 40.7 NOT MET (red with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+   bare A: row y 365 | R1 0.677 MET (red with the placed pair) (bar 0.583) | R2 27.2 NOT MET (red with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 8 MET (green with the placed pair)
+   bare B: row y 365 | R1 0.844 MET (red with the placed pair) (bar 0.583) | R2 12.6 MET (red with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 2.5 and 9 NOT MET (green with the placed pair)
+   the tree's own readers on the 6 written pictures of the band read the same numbers: YES
+===== THE LAUGH AND THE SMILE: px outside the mouth box that show a triangle with a corner of the set (the placed film file in the page's pose)
+   laugh seat under the head's place of laugh.film.json: CHECK the drawer's 5 named points (the placed pair's draw): 0.00 px (read)
+      laugh seat, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 1 px, right 20, top 5, bottom 15
+      laugh seat, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 0 px, right 20, top 5, bottom 15
+      laugh seat, the 197 less F (123): px outside the mouth box: 31; the nearest such px inside stands from the box's left -5 px, right 20, top 5, bottom 15
+      laugh seat, the 197: px outside the mouth box: 32; the nearest such px inside stands from the box's left -5 px, right 20, top 5, bottom 15
+   laugh close under the head's place of laugh.film.json: CHECK the drawer's 5 named points (the placed pair's draw): 0.00 px (read)
+      laugh close, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 1 px, right 109, top 35, bottom 90
+      laugh close, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 0 px, right 109, top 35, bottom 90
+      laugh close, the 197 less F (123): px outside the mouth box: 606; the nearest such px inside stands from the box's left -32 px, right 109, top 35, bottom 90
+      laugh close, the 197: px outside the mouth box: 743; the nearest such px inside stands from the box's left -32 px, right 109, top 35, bottom 90
+   smile seat under the head's place of laugh.film.json: CHECK the drawer's 5 named points (the placed pair's draw): 5.09 px (over 1.0 px: NOT READ)
+   smile seat under the head's place of restb.film.json: CHECK the drawer's 5 named points (the placed pair's draw): 12.05 px (over 1.0 px: NOT READ)
+   smile seat: UNKNOWN by this sum (no head place within 1.0 px of the draw's print)
+   smile close under the head's place of laugh.film.json: CHECK the drawer's 5 named points (the placed pair's draw): 30.61 px (over 1.0 px: NOT READ)
+   smile close under the head's place of restb.film.json: CHECK the drawer's 5 named points (the placed pair's draw): 72.46 px (over 1.0 px: NOT READ)
+   smile close: UNKNOWN by this sum (no head place within 1.0 px of the draw's print)
+ended after 57 s; peak memory 1953 MB
