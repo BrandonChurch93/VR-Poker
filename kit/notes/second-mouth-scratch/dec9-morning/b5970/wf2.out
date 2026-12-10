@@ -1,0 +1,48 @@
+B5970 (4): PRINT of trial wf2 (commit 024271711aa2211501f50495376b006fb73ecfb4, scratch/mouth_builder_second-trial-wf2). Clock 2:55:39 PM MT, Dec 10; disk 3158 MB, memory 7139 MB.
+Bars: b5970/wf2.bars.txt (tools branch f4a30937, pushed before the draw). Files: film 5e6e4b4b, rough 235c0bdc. Base bcbbbe7c: film 1b847a62, rough 695d329a.
+RED FIRST. FILM PART CLOSED BY NAME:
+  (c) NOT MET by the files before the draw: HOLES 6 lines of 1,684,272 in 2 poses (viseme_TH 5, viseme_kk 1), eye turned -75, tilt 0 (wf2.holes.out). Open edges in all: the base's (15,134 both).
+  (a) NOT MET at tick 100 on my own number: near class 0, 55, 70, 0 px; my bars 55 and 68; the base's 0, 71, 78, 0 (wf2.far.film.out).
+FILM, the other bars, MEASURED:
+  (b) dots 0, 0, 0, 0; slit 0, 0, 0, 22 px; clause (b) 9, 0, 2, 31 px: the base's. Met. Rows 5 failed | 6 passed | 1 expected fail | 8 skipped, the base's, row for row.
+  (d) changed by the trial: pipeline/mouth/fit/donnie.json; made again from it: the film file and the rough file alone. Met.
+  (e) 0 px outside the mouth's box on five stills; inside 80, 12, 113, 17, 33 (hold 26.3, hold 70, laugh 26.3, laugh 70, spoken 26.3); the base drawn twice: 0 px. Met.
+  (f) rows green to red: 2, both the bytes rows named apart beforehand (donnie rough record 695d329a, new 235c0bdc; donnie film record 1b847a62, new 5e6e4b4b). No pin rewritten. Every other unit row: 0 turned. Met.
+ROUGH TIER drawn again (file 235c0bdc, wr1's byte for byte), MEASURED:
+  (a) near class 0, 1, 0, 0 px (base 0, 15, 7, 0). Met. (b) dots 6, 1, 4, 2 (the base's). Met. (c) wr1's read of the same file: 0 holes in 60 poses by 55 eyes. Met.
+  (d) by my reading (rough file byte for byte wr1's): met; as B5965 wrote it (film byte for byte) it cannot be met in this run. The lead's to rule.
+  (e) 0 px outside the box on five stills; inside 12, 2, 18, 4, 13; the base drawn twice: 0 px. Met. (f) as above.
+  rows 5 failed | 3 passed | 12 skipped (wr1's count).
+Runs: far dots film 714 s, far dots rough 94 s, no stall. Disk fell to 3,018 MB while the film draw ran (3,197 before and after).
+Logs kept: /tmp/l13/far_wf2.film.log, far_wf2.rough.log, wf2_chain.prog, draw.film.log, draw.rough.log, /tmp/t2d/rows.wf2, /tmp/t2d/rows.wr1base, /tmp/l13/str (22 stills, in no commit).
+--- unit rows ---
+pipeline.mouth.bytes: base 2 passed, 2 failed of 4; trial 0 passed, 4 failed of 4; green on the base and red on the trial: 2; red on the base and green on the trial: 0
+   TURNED RED:  pair byte for byte as pipeline/mouth/built/bytes.json holds it donnie rough: built again from the head pair of 708fd212, the sha256 is the record's and the landed file's :: AssertionError: what the tool writes for donnie rough: expected '235c0bdc9b7c7675bc1c066f39466c398475c…' to be '695d329a66214251ee7bea1022577c12644bd…' // Object.is equality
+   TURNED RED: s pair byte for byte as pipeline/mouth/built/bytes.json holds it donnie film: built again from the head pair of 708fd212, the sha256 is the record's and the landed file's :: AssertionError: what the tool writes for donnie film: expected '5e6e4b4b829d97ca34ab042e8ff6b357ef35e…' to be '1b847a62d9b9b9ce50b893218debac781aaa7…' // Object.is equality
+scene.donnie.mouth-inside: base 15 passed, 1 failed of 16; trial 15 passed, 1 failed of 16; green on the base and red on the trial: 0; red on the base and green on the trial: 0
+scene.donnie.mouth-tone: base 4 passed, 0 failed of 4; trial 4 passed, 0 failed of 4; green on the base and red on the trial: 0; red on the base and green on the trial: 0
+bar (f): rows green on the base and red on the trial, in all: 2
+--- stills ---
+wf2 against base, hold_seat26.3: px that differ 80; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 46
+twb against base, hold_seat26.3: px that differ 0; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 0
+wf2 against base, hold_seat70: px that differ 12; outside the box [660, 341, 980, 559]: 0; greatest step in a channel 21
+wf2 against base, laugh_seat26.3: px that differ 113; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 47
+wf2 against base, laugh_seat70: px that differ 17; outside the box [660, 341, 980, 559]: 0; greatest step in a channel 24
+wf2 against base, spoken_seat26.3: px that differ 33; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 42
+wf2 against base, hold_seat26.3: px that differ 12; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 40
+twb against base, hold_seat26.3: px that differ 0; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 0
+wf2 against base, hold_seat70: px that differ 2; outside the box [660, 341, 980, 559]: 0; greatest step in a channel 31
+wf2 against base, laugh_seat26.3: px that differ 18; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 91
+wf2 against base, laugh_seat70: px that differ 4; outside the box [660, 341, 980, 559]: 0; greatest step in a channel 20
+wf2 against base, spoken_seat26.3: px that differ 13; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 29
+--- chain ---
+before the far dots film draw, trial 5e6e4b4b 2:29:00 PM memory 7140 disk 3197
+fardots film: CAP ended after 714 s; wtJ 4afd7ee6e stray 0 2:40:54 PM  2:40:54 PM memory 7134 disk 3197
+before the far dots rough draw, trial 235c0bdc 2:40:54 PM memory 7133 disk 3197
+fardots rough: CAP ended after 94 s; wtJ 4afd7ee6e stray 0 2:42:28 PM  2:42:28 PM memory 7132 disk 3197
+before the unit rows 2:42:28 PM memory 7131 disk 3197
+rows: ALL wtJ 4afd7ee6e stray 0 2:45:31 PM 2:45:31 PM memory 7122 disk 3197
+before the film stills 2:45:31 PM memory 7120 disk 3197
+film stills: ALL stills 11 stray 0 4afd7ee6e 2:52:23 PM 2:52:23 PM memory 7127 disk 3178
+before the rough stills 2:52:23 PM memory 7127 disk 3178
+rough stills: ALL stills 22 stray 0 4afd7ee6e 2:54:57 PM 2:54:57 PM memory 7136 disk 3158
