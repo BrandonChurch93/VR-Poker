@@ -202,3 +202,11 @@ measured again for this page.
   lights. Its holder: NOT FOUND. A new open row, red by name; no bar is written for it.
 - The pictures by file: the lip stands 1.39 to 1.42 over the body by medians and 1.13 by linear means on both
   tiers; the drawn rim reads 1.14 to 1.23.
+
+
+## Added 14:57 MT (no row above is taken away)
+
+- The tiers' gap in the rim, where it lies (HEM_TIERS_GAP_READ.md, the added section): the film tier's two stitch
+  rows read 6.3 to 8.6 and 3.3 to 5.8 brighter at their most than the rough tier's and lie inside the band the bar's
+  tool takes the cuff from; with the rows left out the gap is 0.039 to 0.064 against 0.056 to 0.080. The rest (the
+  cloth between the rows 0.9 to 1.8 brighter on film) has no holder found. A read; no bar is written, no row moves.

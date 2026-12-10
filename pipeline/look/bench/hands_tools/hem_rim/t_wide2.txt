@@ -1,0 +1,6 @@
+rough | cuff as the tool takes it 48.9, 48.0, 48.7, 48.4 | cloth between the rows 48.1, 47.0, 47.2, 46.6 | the rows 50.6, 49.2, 49.7, 50.6 | first row at its most 56.1, 55.5, 55.9, 55.9 | second row at its most 52.1, 53.3, 53.8, 54.1
+   rim over cuff 1.215, 1.233, 1.224, 1.215 | rim over the cloth between the rows 1.235, 1.261, 1.263, 1.261
+film | cuff as the tool takes it 51.6, 49.5, 50.6, 50.9 | cloth between the rows 49.0, 48.1, 49.0, 48.3 | the rows 56.4, 54.4, 54.2, 55.9 | first row at its most 64.7, 63.9, 62.2, 63.6 | second row at its most 57.9, 57.8, 57.1, 58.0
+   rim over cuff 1.135, 1.177, 1.162, 1.152 | rim over the cloth between the rows 1.196, 1.211, 1.199, 1.214
+rough less film, rim over cuff: 0.080, 0.056, 0.062, 0.063 | rim over the cloth between the rows: 0.039, 0.049, 0.064, 0.047
+film less rough: cuff +2.7, +1.5, +1.9, +2.5 | cloth between the rows +0.9, +1.1, +1.8, +1.6 | first row at its most +8.6, +8.4, +6.3, +7.7 | second row at its most +5.8, +4.5, +3.3, +3.9

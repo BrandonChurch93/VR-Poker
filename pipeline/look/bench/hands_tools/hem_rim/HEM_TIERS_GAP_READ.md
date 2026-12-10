@@ -83,3 +83,46 @@ Both tiers read their pictures with anisotropy 1 and trilinear smaller copies as
   is not in the pictures, the texels, the picture's filtering, the sheen, the shine or the men's lights.
 - A trial that must hold both tiers with one picture form therefore has no known lever for the gap. What is left to
   offer is what (HT)'s road A already says: a lip per tier; or the unread parts above read first.
+
+## Added 14:56 MT: where across the cuff the film tier is brighter (`wide.py`, `t_wide.txt`; `wide2.py`, `t_wide2.txt`)
+
+Both pages as they stand at frame 833, drawn again for this (nulls 0 px, exit 0, tree 0 changed). The median profile
+across the hem, the four lines averaged, in bands of 0.02 W; luma of 255; minus is in from the edge, plus is out past it.
+
+| band, W | px from the edge | rough | film | film less rough | what lies there |
+|---|---|---|---|---|---|
+| -0.20 to -0.18 | -45 to -41 | 47.1 | 50.2 | +3.0 | cloth |
+| -0.18 to -0.16 | -40 to -37 | 50.3 | 53.4 | +3.1 | the second stitch row |
+| -0.16 to -0.14 | -36 to -32 | 49.2 | 54.6 | +5.3 | the second stitch row |
+| -0.14 to -0.12 | -31 to -28 | 46.3 | 48.0 | +1.7 | cloth between the rows |
+| -0.12 to -0.10 | -27 to -23 | 47.6 | 49.1 | +1.5 | cloth between the rows |
+| -0.10 to -0.08 | -22 to -19 | 52.1 | 58.3 | +6.2 | the first stitch row |
+| -0.08 to -0.06 | -18 to -14 | 49.1 | 49.6 | +0.6 | cloth |
+| -0.06 to -0.04 | -13 to -10 | 57.2 | 56.2 | -1.0 | the lip |
+| -0.04 to -0.02 | -9 to -5 | 54.9 | 55.8 | +0.9 | the lip |
+| -0.02 to 0 | -4 to -1 | 40.4 | 42.2 | +1.9 | the lip's fall |
+| 0 to +0.02 | 0 to +4 | 24.7 | 24.2 | -0.5 | the shade |
+| +0.02 to +0.04 | +5 to +8 | 40.3 | 39.2 | -1.1 | the shade's rise |
+| +0.04 to +0.20 | +9 to +44 | 48.1 to 51.0 | 48.1 to 50.7 | -1.5 to +0.5 | the sleeve |
+
+The bar's tool takes the cuff as the median from 0.06 to 0.18 W in; both stitch rows lie inside that band on ours.
+Line by line (MEASURED):
+
+| | rough | film | film less rough |
+|---|---|---|---|
+| the cuff as the tool takes it | 48.9, 48.0, 48.7, 48.4 | 51.6, 49.5, 50.6, 50.9 | +2.7, +1.5, +1.9, +2.5 |
+| the cloth between the rows alone | 48.1, 47.0, 47.2, 46.6 | 49.0, 48.1, 49.0, 48.3 | +0.9, +1.1, +1.8, +1.6 |
+| the first row at its most | 56.1, 55.5, 55.9, 55.9 | 64.7, 63.9, 62.2, 63.6 | +8.6, +8.4, +6.3, +7.7 |
+| the second row at its most | 52.1, 53.3, 53.8, 54.1 | 57.9, 57.8, 57.1, 58.0 | +5.8, +4.5, +3.3, +3.9 |
+| rim over cuff (the bar's own number) | 1.215, 1.233, 1.224, 1.215 | 1.135, 1.177, 1.162, 1.152 | gap 0.080, 0.056, 0.062, 0.063 |
+| rim over the cloth between the rows (beside; not a bar) | 1.235, 1.261, 1.263, 1.261 | 1.196, 1.211, 1.199, 1.214 | gap 0.039, 0.049, 0.064, 0.047 |
+
+- One holder is found, in part: the stitch rows. The film tier's rows read 6.3 to 8.6 (first) and 3.3 to 5.8 (second)
+  brighter at their most than the rough tier's, and they lie in the band the cuff is taken from. With the rows left
+  out the gap is 0.041, 0.007, -0.002 and 0.016 smaller on the four lines: the rows hold up to half of it on one line
+  and none on another. This agrees with the thread read of 12:46 (thread over cloth 1.44 to 1.55 on film, 1.39 to 1.43
+  on rough; THREAD_COLOUR #916a63 film, #836260 rough).
+- What is left, 0.039 to 0.064, is the cloth between the rows 0.9 to 1.8 brighter on film with the lip 1.0 dimmer to
+  0.9 brighter. Its holder: NOT FOUND, as in red line 1.
+- The rim over the cloth between the rows is printed beside the bar's number only to part the gap. It is not a bar,
+  it is not read on the copies, and no row moves by it.
