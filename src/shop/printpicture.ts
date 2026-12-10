@@ -21,8 +21,11 @@ export const PRINT_PICTURE = {
   /** The lens's angle, both ways, degrees, and its near plane from the front of the lens glass, metres (bar P5). */
   lensDegrees: 45,
   nearM: 0.05,
-  /** The middle of the front of the lens glass in the camera thing's own space, metres (MEASURED on the film tier's model). */
-  lensAt: [0, 0.01411, 0.02695] as Vec3,
+  /**
+   * The middle of the front of the lens glass in the camera thing's own space, metres: config.shop.cameraLensM,
+   * written there once (the lead's B5521 (2) 5); tests/shop.slotpaper.test.ts, S3, casts the drawn model against it.
+   */
+  lensAt: config.shop.cameraLensM as [number, number, number] as Vec3,
   /** The latest a print's row may first be met by a drawn sample, in ticks after the snap's tick, in a capture (bar P2). */
   captureLateTicks: 2,
   /** A print's thing is first in the room this many ticks after the snap's tick (MEASURED 12:35 PM MT, Dec 9; the row of 8 shots holds it). */

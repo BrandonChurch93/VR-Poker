@@ -125,7 +125,8 @@ describe("a bought thing on the rough tier: one shape, one material, the film ti
       shapes.film += fm.length;
       perItem[item] = { rough: (perItem[item]?.rough ?? 0) + r.length, film: (perItem[item]?.film ?? 0) + fm.length };
     }
-    // The count by name, so that a count that moves is seen to move: 67 shapes on the film tier, 22 on the rough.
+    // The count by name, so that a count that moves is seen to move: 66 shapes on the film tier (67 until the
+    // camera's paper left the room's model, Dec 9, 2026), 22 on the rough.
     expect(perItem).toEqual({
       lighter: { rough: 1, film: 5 },
       whiskey_bottle: { rough: 1, film: 4 },
@@ -136,7 +137,8 @@ describe("a bought thing on the rough tier: one shape, one material, the film ti
       darts: { rough: 3, film: 6 },
       ball: { rough: 1, film: 1 },
       quarters: { rough: 1, film: 2 },
-      camera: { rough: 1, film: 7 },
+      // 7 until the camera in the room lost its paper's two shapes and gained the slot's mouth (B5491 (3), B5515).
+      camera: { rough: 1, film: 6 },
       boombox: { rough: 1, film: 5 },
       hairspray: { rough: 1, film: 4 },
       flare: { rough: 1, film: 3 },
@@ -146,7 +148,7 @@ describe("a bought thing on the rough tier: one shape, one material, the film ti
       clippers: { rough: 1, film: 3 },
       tonic: { rough: 1, film: 4 },
     });
-    expect(shapes).toEqual({ rough: 22, film: 67 });
+    expect(shapes).toEqual({ rough: 22, film: 66 });
     console.log(`MEASURED shapes of the eighteen buys (21 things): film ${shapes.film}, rough ${shapes.rough}`);
     rough.shop.dispose();
     film.shop.dispose();
@@ -199,8 +201,10 @@ describe("a bought thing on the rough tier: one shape, one material, the film ti
     // (shop_pass41), until the bowl of peanuts was cut from 2,284 to 804 (the lead's B813). On the rough tier 7,294:
     // the firecrackers 992 to 704, the boombox 960 to 716, the ball 816 to 720 (the lead's B851, 2), 628 fewer.
     expect(cutSeen.sort()).toEqual(Object.keys(ROUGH_CUT).sort());
-    expect(filmTriangles).toBe(7922);
-    expect(triangles).toBe(7294);
+    // 12 fewer on each tier since Dec 9, 2026 (7,922 and 7,294 before): the camera in the room has no paper in its
+    // slot (two boxes, 24 triangles) and has the slot's mouth (one box, 12): the lead's B5491 (3), B5515.
+    expect(filmTriangles).toBe(7910);
+    expect(triangles).toBe(7282);
     console.log(`MEASURED the eighteen buys, rough against film: ${triangles} triangles on the rough tier, ${filmTriangles} on the film tier; every kind but ${cutSeen.join(", ")} carries the same colour, roughness and metalness triangle for triangle; the boxes differ by ${(worst * 1000).toExponential(2)} mm at most`);
     rough.shop.dispose();
     film.shop.dispose();

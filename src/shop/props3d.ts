@@ -573,8 +573,20 @@ const buildDarts = (): THREE.Group => {
   return mergeByMaterial(g);
 };
 
-/** Instant camera (retro 80s dark charcoal body, lens, flash, rainbow stripe, protruding print). Base at y = 0. */
-const buildCamera = (): THREE.Group => {
+/**
+ * The front of the paper that stands out of the camera's slot in the card's picture, in the model's own units: the
+ * farthest point of the model along +z. The model of the thing in the room has no paper (src/shop/slotpaper.ts);
+ * src/shop/draw3d.ts still counts this point in the thing's box while the table's kind box counts the paper.
+ */
+export const CAMERA_PAPER_FRONT: readonly [number, number, number] = [0, 0.006, 0.058];
+
+/**
+ * Instant camera (retro 80s dark charcoal body, lens, flash, rainbow stripe, protruding print). Base at y = 0.
+ * `asThing`: the camera as a thing in the room. No paper stands in or out of its slot (the lead's B5491 (3), B5515:
+ * the paper is drawn by src/shop/slotpaper3d.ts only while a print is on its way); the slot's dark mouth is on the
+ * body's front face, wider than the print that leaves by it (B5482 (2)).
+ */
+const buildCamera = (asThing = false): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.camera";
   const body = mat(0x282422, 0.66, 0.08);
@@ -587,8 +599,6 @@ const buildCamera = (): THREE.Group => {
     roughness: 0.7,
     metalness: 0,
   });
-  const printPaper = mat(0xb4a994, 0.80, 0);
-  const printPhoto = mat(0x3a4d3f, 0.55, 0);
 
   // Lower base + upper housing
   addMesh(g, new THREE.BoxGeometry(0.078, 0.022, 0.058), body, [0, 0.011, 0]);
@@ -602,9 +612,14 @@ const buildCamera = (): THREE.Group => {
   addMesh(g, withVertexColor(new THREE.BoxGeometry(0.004, 0.018, 0.003), 0xc42d24), stripeMat, [-0.004, 0.013, 0.029]);
   addMesh(g, withVertexColor(new THREE.BoxGeometry(0.004, 0.018, 0.003), 0xd89f2c), stripeMat, [0, 0.013, 0.029]);
   addMesh(g, withVertexColor(new THREE.BoxGeometry(0.004, 0.018, 0.003), 0x2a8676), stripeMat, [0.004, 0.013, 0.029]);
-  // Protruding instant photo
-  addMesh(g, new THREE.BoxGeometry(0.05714, 0.002, 0.036), printPaper, [0, 0.006, 0.040]);
-  addMesh(g, new THREE.BoxGeometry(0.038, 0.0024, 0.026), printPhoto, [0, 0.0065, 0.039]);
+  if (asThing) {
+    // The slot's mouth: 90.1 mm by 3.1 mm as drawn, its middle the slot's, 0.5 mm proud of the front face.
+    addMesh(g, new THREE.BoxGeometry(0.0585, 0.002, 0.0006), mat(0x0c0c0d, 0.9, 0), [0, 0.006, 0.029]);
+    return mergeByMaterial(g);
+  }
+  // Protruding instant photo (its two materials are made only here: the thing in the room has neither).
+  addMesh(g, new THREE.BoxGeometry(0.05714, 0.002, 0.036), mat(0xb4a994, 0.80, 0), [0, 0.006, 0.040]);
+  addMesh(g, new THREE.BoxGeometry(0.038, 0.0024, 0.026), mat(0x3a4d3f, 0.55, 0), [0, 0.0065, 0.039]);
   return mergeByMaterial(g);
 };
 
@@ -978,7 +993,7 @@ export const buildShopThingMesh = (id: ShopItemId, rough = false): THREE.Group =
   // The rough tier's own models of the three heaviest kinds (the lead's B851, 2): 720 triangles or fewer each. The
   // film tier's thing and the card's picture are the models as they were.
   const cut = !rough ? null : id === "ball" ? buildBall(true) : id === "boombox" ? buildBoombox(true) : id === "firecrackers" ? buildFirecrackers(true) : null;
-  const g = cut ?? (id === "quarters" ? buildQuarters(false) : id === "lighter" ? buildLighter(true) : id === "peanuts" ? buildPeanuts(true) : id === "extinguisher" ? buildExtinguisher(true) : buildShopPropMesh(id));
+  const g = cut ?? (id === "quarters" ? buildQuarters(false) : id === "lighter" ? buildLighter(true) : id === "peanuts" ? buildPeanuts(true) : id === "extinguisher" ? buildExtinguisher(true) : id === "camera" ? buildCamera(true) : buildShopPropMesh(id));
   const turn = THING_TURN[id];
   if (turn) {
     const m = new THREE.Matrix4().makeRotationY(turn);

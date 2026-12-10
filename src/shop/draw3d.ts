@@ -24,10 +24,11 @@ import {
 } from "./menu";
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
 import { KINDS } from "../scenes/table/kinds";
-import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
+import { CAMERA_PAPER_FRONT, buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
 import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, makeStillSheet, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, stillPartOf, type Casters, type OneShadowShape, type OneStillShape, type ShadowShape, type StillShape, type StillSheet } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
 import { buildPrintPictures } from "./printpicture3d";
+import { buildSlotPaper } from "./slotpaper3d";
 import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
 import { layDart } from "./dartlay";
 import { plateFromWorld, plateText, type ShopPlate } from "./plate";
@@ -2367,6 +2368,11 @@ export const buildShopScene = (
     model.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(model);
     if (box.isEmpty()) return null;
+    // The camera (the lead's B5491 (3), B5515 (3)): the model in the room no longer carries the paper that stood
+    // out of its slot, and the table's kind box (134 mm along z) still counts it. Until that box is shortened to
+    // the body, the model's box is taken as it was with the paper, so the model's scale, the slot's middle and
+    // the lens stand where they stood (tests/shop.slotpaper.test.ts, S3).
+    if (t.kind === "camera") box.expandByPoint(new THREE.Vector3(CAMERA_PAPER_FRONT[0], CAMERA_PAPER_FRONT[1], CAMERA_PAPER_FRONT[2]));
     const want = row.size;
     // The lighter (B535, 1): the table's kind stands now (0.0684 x 0.0694 x 0.013 m, src/scenes/table/kinds.ts)
     // and the model comes laid on its back with its lid toward -z. While the kind's box is taller than it is
@@ -2573,6 +2579,8 @@ export const buildShopScene = (
   const flareFx = buildFlareFx(group, TABLE.feltY, cfg);
   // The prints' pictures: the lens's draw of a snap's frame and the field on each kept print's face (world.shop.prints).
   const printPictures = buildPrintPictures(group, cfg);
+  // The paper coming out of the camera's slot while a print is on its way (world.shop.prints; src/shop/slotpaper.ts).
+  const slotPaper = buildSlotPaper(group, stage.tier === "rough" ? ROUGH_THINGS_CAST_SHADOW : true, cfg);
 
   return {
     group,
@@ -2623,6 +2631,7 @@ export const buildShopScene = (
       syncThings(world, showBenchProps);
       flareFx.draw(showBenchProps ? ({ ...world, shop: { ...world.shop, flare: null } } as World) : world, _frame);
       printPictures.draw(world, _frame);
+      slotPaper.draw(world);
 
       const hc = benchOverride?.cardPose
         ? null
@@ -2771,6 +2780,7 @@ export const buildShopScene = (
       lastServe = null;
       flareFx.dispose();
       printPictures.dispose();
+      slotPaper.dispose();
       roughTable.dispose();
       disposeObject3D(group);
       // tex is already disposed via cardFaceMat.map inside disposeObject3D(group);

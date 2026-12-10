@@ -67,9 +67,13 @@ const plain = (m: THREE.Mesh): boolean => (m.material as THREE.MeshStandardMater
  * to read for the thing's other parts, `flatTexelOf`): so, as on the page, a thing with a label is ONE joined shape
  * that carries its picture.
  */
-/** The one shape's corners and triangles with all 21 things in it (the sheet there). */
-const CORNERS_WITH_SHEET = 8513;
-const TRIANGLES_WITH_SHEET = 7254;
+/**
+ * The one shape's corners and triangles with all 21 things in it (the sheet there). They were 8,513 and 7,254 until
+ * the camera in the room lost the paper that stood in its slot (two boxes, 48 corners and 24 triangles) and gained
+ * the slot's mouth (one box, 24 and 12): the lead's B5491 (3), B5515, Dec 9, 2026 (tests/shop.slotpaper.test.ts).
+ */
+const CORNERS_WITH_SHEET = 8489;
+const TRIANGLES_WITH_SHEET = 7242;
 const withPaintedLabels = <T,>(run: () => T): T => {
   const before = Object.getOwnPropertyDescriptor(globalThis, "document");
   const pen = new Proxy({} as Record<string, unknown>, {
