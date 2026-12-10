@@ -974,3 +974,7 @@ State at 12:29 PM MT, Dec 9:
 - 6:33 AM MT, Dec 10: B5849 (4): ROUGH_EARS_ONE_BUILD_WORDS_BARS_FORECAST.md written from the records (bars of 875ce0bc1, count of job
   1054; nothing counted anew): rule R meets bar 1 (0 and 0 over 3 mm) and is RED on bars 2 (5 turned over at rest), 3 (3.063 mm
   against 1.50), 4 (ours nearer over 3 mm 337 against 123 at his left at 26.3) and 5. Nothing built; the ONE build unspent.
+- 6:35 AM MT, Dec 10: with (3) and (4) of B5849 sent, a count of my own choosing, NO build, no bar moved: rule RH for the rough ears
+  (R, with each move kept to 1.50 mm and a triangle that turns over or comes newly against its normals in any state held by three
+  quarters a pass), in a new reader ear_move_arithmetic_held_on_a_tier.py (a copy; the sent reader is not changed), against the
+  bars of 875ce0bc1 as they stand. It holds nothing from the seat; the seat's px are read and said. Job 1084; not read yet.
