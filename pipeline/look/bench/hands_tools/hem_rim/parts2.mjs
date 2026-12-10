@@ -1,4 +1,5 @@
-// parts2.mjs TIER FRAME OUTDIR name=PICTURES_DIR[+turn] ...   (a read, B5780 (2): a page fed from /tmp; no bar is called MET on it)
+// parts2.mjs TIER FRAME OUTDIR name=PICTURES_DIR[+turn|+leanK] ...   (+leanK: the three rings keep K of their normals' part along the arm; +turn is K 0)
+//   (a read, B5780 (2): a page fed from /tmp; no bar is called MET on it)
 // As parts.mjs: the frame as it stands; then for each name the cuff's colour picture fed from PICTURES_DIR ("-" keeps the page's own) and, with
 // "+turn", the hem's three rings' normals with nothing along the arm, on the page alone; last the frame with all put back.
 import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
@@ -20,12 +21,12 @@ try {
     for (const o of cuffs) { const m = o.material; const g = o.geometry; const was = o.userData.__was;
       const image = pic ?? was.image; if (m.map.image !== image) { m.map.image = image; m.map.needsUpdate = true; }
       const n = g.getAttribute("normal"); const uv = g.getAttribute("uv"); const part = g.getAttribute("_part"); n.array.set(was.normal); let k = 0;
-      if (want.turn) for (let i = 0; i < n.count; i++) { const v = uv.getY(i); if (v < lo || v > hi || (part && Math.round(part.getX(i)) !== 1)) continue; const x = n.getX(i), y = n.getY(i), l = Math.hypot(x, y) || 1; n.setXYZ(i, x / l, y / l, 0); k++; }
+      if (want.turn) for (let i = 0; i < n.count; i++) { const v = uv.getY(i); if (v < lo || v > hi || (part && Math.round(part.getX(i)) !== 1)) continue; const x = n.getX(i), y = n.getY(i), z = n.getZ(i) * (want.lean ?? 0), l = Math.hypot(x, y, z) || 1; n.setXYZ(i, x / l, y / l, z / l); k++; }
       n.needsUpdate = true; said[o.name] = { pic: image.width + "x" + image.height + (pic ? " fed" : ""), turned: k }; }
     return said; }, { want, tier })));
   await still("as_it_stands");
-  for (const p of picks) { const [name, spec] = p.split("="); const turn = spec.endsWith("+turn"); const dir = spec.replace("+turn", "");
-    await set({ turn, pic: dir === "-" ? null : "data:image/png;base64," + readFileSync(join(dir, file)).toString("base64") }); await still(name); }
+  for (const p of picks) { const [name, spec] = p.split("="); const lm = spec.match(/\+lean([0-9.]+)$/); const turn = spec.endsWith("+turn") || !!lm; const dir = spec.replace(/\+(turn|lean[0-9.]+)$/, "");
+    await set({ turn, lean: lm ? Number(lm[1]) : 0, pic: dir === "-" ? null : "data:image/png;base64," + readFileSync(join(dir, file)).toString("base64") }); await still(name); }
   await set({}); await still("after_all_back");
 } catch (e) { console.error(String(e && e.stack ? e.stack : e).slice(0, 900)); code = 1; } finally { await close(); }
 process.exit(code);

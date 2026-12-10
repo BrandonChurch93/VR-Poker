@@ -1,0 +1,4 @@
+as_it_stands | rim rough less film 0.074 to 0.089 | last3 rough less film 0.050 to 0.070 | shade rough less film -0.034 to -0.029
+k0.5_06_22_15_15 | rim rough less film 0.029 to 0.044 | last3 rough less film 0.029 to 0.066 | shade rough less film -0.041 to -0.036
+k0.5_06_18_12_12 | rim rough less film 0.012 to 0.038 | last3 rough less film 0.047 to 0.098 | shade rough less film -0.039 to -0.031
+k0.25_06_18_12_12 | rim rough less film 0.032 to 0.041 | last3 rough less film 0.025 to 0.108 | shade rough less film -0.047 to -0.040

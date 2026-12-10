@@ -1,0 +1,48 @@
+
+rim, bar 1.279 to 1.403
+
+| form | frame 833 (four lines) | frame 400 (three lines) | frame 1500 (three lines) | least to most over the three |
+|---|---|---|---|---|
+| as it stands | 1.215 to 1.233 (under by 0.064) | 1.232 to 1.244 (under by 0.047) | 1.224 to 1.250 (under by 0.055) | 1.215 to 1.250 |
+| lean kept 0.5; lip 06, 28, 18, 18 | 1.396 to 1.426 (over by 0.023) | 1.481 to 1.497 (over by 0.094) | 1.496 to 1.510 (over by 0.107) | 1.396 to 1.510 |
+| lean kept 0.5; lip 06, 22, 15, 15 | 1.317 to 1.343 | 1.363 to 1.366 | 1.367 to 1.383 | 1.317 to 1.383 |
+| lean kept 0.5; lip 06, 18, 12, 12 | 1.251 to 1.282 (under by 0.028) | 1.279 to 1.287 | 1.292 to 1.301 | 1.251 to 1.301 |
+| lean kept 0.25; lip 06, 28, 18, 18 | 1.468 to 1.487 (over by 0.084) | 1.542 to 1.557 (over by 0.154) | 1.548 to 1.561 (over by 0.158) | 1.468 to 1.561 |
+| lean kept 0.25; lip 06, 22, 15, 15 | 1.366 to 1.398 | 1.426 to 1.431 (over by 0.028) | 1.431 to 1.437 (over by 0.034) | 1.366 to 1.437 |
+| lean kept 0.25; lip 06, 18, 12, 12 | 1.302 to 1.328 | 1.335 to 1.344 | 1.338 to 1.353 | 1.302 to 1.353 |
+
+width, bar 0.026 to 0.034
+
+| form | frame 833 (four lines) | frame 400 (three lines) | frame 1500 (three lines) | least to most over the three |
+|---|---|---|---|---|
+| as it stands | 0.029 to 0.031 | 0.027 to 0.029 | 0.029 to 0.031 | 0.027 to 0.031 |
+| lean kept 0.5; lip 06, 28, 18, 18 | 0.029 to 0.033 | 0.024 to 0.027 (under by 0.002) | 0.027 to 0.027 | 0.024 to 0.033 |
+| lean kept 0.5; lip 06, 22, 15, 15 | 0.031 to 0.033 | 0.029 to 0.029 | 0.027 to 0.029 | 0.027 to 0.033 |
+| lean kept 0.5; lip 06, 18, 12, 12 | 0.031 to 0.033 | 0.027 to 0.029 | 0.029 to 0.029 | 0.027 to 0.033 |
+| lean kept 0.25; lip 06, 28, 18, 18 | 0.029 to 0.031 | 0.027 to 0.027 | 0.027 to 0.027 | 0.027 to 0.031 |
+| lean kept 0.25; lip 06, 22, 15, 15 | 0.031 to 0.033 | 0.027 to 0.027 | 0.027 to 0.029 | 0.027 to 0.033 |
+| lean kept 0.25; lip 06, 18, 12, 12 | 0.031 to 0.033 | 0.029 to 0.031 | 0.027 to 0.029 | 0.027 to 0.033 |
+
+last3, bar 0.936 to 1.168
+
+| form | frame 833 (four lines) | frame 400 (three lines) | frame 1500 (three lines) | least to most over the three |
+|---|---|---|---|---|
+| as it stands | 0.753 to 0.790 (under by 0.183) | 0.777 to 0.790 (under by 0.159) | 0.781 to 0.807 (under by 0.155) | 0.753 to 0.807 |
+| lean kept 0.5; lip 06, 28, 18, 18 | 1.204 to 1.292 (over by 0.124) | 1.249 to 1.271 (over by 0.103) | 1.255 to 1.278 (over by 0.110) | 1.204 to 1.292 |
+| lean kept 0.5; lip 06, 22, 15, 15 | 1.169 to 1.233 (over by 0.065) | 1.187 to 1.199 (over by 0.031) | 1.176 to 1.200 (over by 0.032) | 1.169 to 1.233 |
+| lean kept 0.5; lip 06, 18, 12, 12 | 1.101 to 1.125 | 1.105 to 1.131 | 1.126 to 1.131 | 1.101 to 1.131 |
+| lean kept 0.25; lip 06, 28, 18, 18 | 1.283 to 1.357 (over by 0.189) | 1.316 to 1.340 (over by 0.172) | 1.313 to 1.331 (over by 0.163) | 1.283 to 1.357 |
+| lean kept 0.25; lip 06, 22, 15, 15 | 1.223 to 1.275 (over by 0.107) | 1.235 to 1.266 (over by 0.098) | 1.242 to 1.257 (over by 0.089) | 1.223 to 1.275 |
+| lean kept 0.25; lip 06, 18, 12, 12 | 1.153 to 1.204 (over by 0.036) | 1.174 to 1.186 (over by 0.018) | 1.176 to 1.190 (over by 0.022) | 1.153 to 1.204 |
+
+shade, bar 0.360 to 0.574
+
+| form | frame 833 (four lines) | frame 400 (three lines) | frame 1500 (three lines) | least to most over the three |
+|---|---|---|---|---|
+| as it stands | 0.385 to 0.410 | 0.292 to 0.296 (under by 0.068) | 0.304 to 0.314 (under by 0.056) | 0.292 to 0.410 |
+| lean kept 0.5; lip 06, 28, 18, 18 | 0.484 to 0.515 | 0.344 to 0.352 (under by 0.016) | 0.347 to 0.364 (under by 0.013) | 0.344 to 0.515 |
+| lean kept 0.5; lip 06, 22, 15, 15 | 0.486 to 0.510 | 0.337 to 0.347 (under by 0.023) | 0.348 to 0.359 (under by 0.012) | 0.337 to 0.510 |
+| lean kept 0.5; lip 06, 18, 12, 12 | 0.477 to 0.505 | 0.332 to 0.342 (under by 0.028) | 0.344 to 0.353 (under by 0.016) | 0.332 to 0.505 |
+| lean kept 0.25; lip 06, 28, 18, 18 | 0.495 to 0.517 | 0.361 to 0.368 | 0.364 to 0.383 | 0.361 to 0.517 |
+| lean kept 0.25; lip 06, 22, 15, 15 | 0.485 to 0.532 | 0.357 to 0.371 (under by 0.003) | 0.362 to 0.381 | 0.357 to 0.532 |
+| lean kept 0.25; lip 06, 18, 12, 12 | 0.492 to 0.511 | 0.344 to 0.360 (under by 0.016) | 0.355 to 0.372 (under by 0.005) | 0.344 to 0.511 |

@@ -173,3 +173,16 @@ measured again for this page.
   not read; by this read it is inside its bars at frame 400. Frames 833 and 1500: UNKNOWN.
 - The twin rows' place counted in W from the hem's seen edge: ours 0.091 to 0.113 and 0.158 to 0.191 W in, the
   copies' eleven 0.050 to 0.069 and 0.116 to 0.145. A new row, red by name; no bar is written for it yet.
+
+
+## Added 13:29 MT (no row above is taken away)
+
+- The hem with the lean of its three rings lessened and lighter lips, read on pages fed from /tmp
+  (HEM_LEAN_READ.md in hem_rim/): on rough at frames 833, 400 and 1500 no form read holds rim, width, last 3 px
+  and shade inside together; the last 3 px want 0.75 or more of the lean kept, the shade at frames 400 and 1500
+  wants 0.25 or less. On film at frame 833 the rim is under by 0.017 to 0.066 on the three forms drawn; at
+  frame 400 two of them lie inside rim, width, last 3 px and shade, with the shade's width under by 0.001 on one
+  line. The tiers still stand apart on one form. A read; no row moves by it, no bar is called MET on it.
+- The shade under the hem at frames 400 and 1500 on ad2d9f1e as it stands: 0.292 to 0.314 on rough,
+  0.322 to 0.327 on film at 400, under 0.360. Frame 833 alone is barred by (H4n); the other two frames are read
+  beside and wait on the lead's ruling of (HT2).
