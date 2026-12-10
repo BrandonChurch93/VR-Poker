@@ -1,0 +1,36 @@
+The second drawn-card scratch build, bars E1 to E4 (dealdrawn2.bar.words.txt), read 5:35:24 AM MT. Rough, no browser. Headset: UNKNOWN.
+
+== 6370e558 ==
+DEALREACH seed 3, ticks 1 to 12000, the three men built, rough: card-ticks on a man's move, and of them with a point in a standing thing's body: Donnie's discard 44 (4); Sal's deal 5746 (0); Sal's discard 207 (0); Sal's fold 443 (4); Sal's gather 1218 (25); Vince's discard 81 (2); by thing: Donnie's discard in stack.Sal.12 1; Donnie's discard in stack.Vince.13 1; Donnie's discard in stack.Vince.14 2; Sal's fold in roll.Sal.0 1; Sal's fold in stack.Vince.9 3; Sal's gather in glass.Sal 5; Sal's gather in roll.Sal.0 20; Sal's gather in stack.Sal.10 1; Sal's gather in stack.Sal.8 7; Sal's gather in stack.Sal.9 4; Vince's discard in glass.Vince 2; the largest step of a going card 59.96 mm (card.10 to tick 11029, Sal's fold)
+DEALREACH seed 2, ticks 1 to 12000, the three men built, rough: card-ticks on a man's move, and of them with a point in a standing thing's body: Donnie's discard 11 (0); Sal's deal 5212 (0); Sal's discard 104 (0); Sal's gather 1324 (24); Vince's discard 29 (4); by thing: Sal's gather in ashtray 2; Sal's gather in glass.Sal 2; Sal's gather in roll.Sal.0 20; Sal's gather in stack.Sal.10 1; Sal's gather in stack.Sal.8 7; Sal's gather in stack.Sal.9 4; Vince's discard in glass.Vince 4; the largest step of a going card 59.56 mm (card.38 to tick 8729, Sal's gather)
+DEALREACH seed 5, ticks 1 to 12000, the three men built, rough: card-ticks on a man's move, and of them with a point in a standing thing's body: Donnie's discard 35 (0); Sal's deal 4596 (0); Sal's discard 35 (0); Sal's gather 1270 (3); Vince's fold 134 (12); by thing: Sal's gather in ashtray 2; Sal's gather in glass.Sal 1; Vince's fold in glass.Vince 12; the largest step of a going card 53.09 mm (card.49 to tick 10329, Sal's gather)
+DEALREACH seed 8, ticks 1 to 12000, the three men built, rough: card-ticks on a man's move, and of them with a point in a standing thing's body: Donnie's discard 36 (0); Sal's deal 2448 (0); Sal's fold 216 (0); Sal's gather 1383 (23); by thing: Sal's gather in ashtray 2; Sal's gather in glass.Sal 1; Sal's gather in roll.Sal.0 20; Sal's gather in stack.Sal.10 2; Sal's gather in stack.Sal.8 6; Sal's gather in stack.Sal.9 4; the largest step of a going card 59.96 mm (card.50 to tick 11589, Sal's gather)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: E2: Sal's gather, card-ticks with a point in a standing thing: expected 25 to be less than or equal to 14
+AssertionError: E2: Sal's gather, card-ticks with a point in a standing thing: expected 24 to be less than or equal to 11
+AssertionError: E2: Sal's gather, card-ticks with a point in a standing thing: expected 3 to be less than or equal to 1
+AssertionError: E2: Sal's gather, card-ticks with a point in a standing thing: expected 23 to be less than or equal to 10
+ Test Files  1 failed (1)
+      Tests  4 failed | 16 passed (20)
+
+== ec701386 ==
+DEALREACH seed 3, ticks 1 to 12000, the three men built, rough: card-ticks on a man's move, and of them with a point in a standing thing's body: Donnie's discard 44 (4); Sal's deal 5746 (0); Sal's discard 207 (0); Sal's fold 443 (1); Sal's gather 1218 (14); Vince's discard 81 (2); by thing: Donnie's discard in stack.Sal.12 1; Donnie's discard in stack.Vince.13 1; Donnie's discard in stack.Vince.14 2; Sal's fold in roll.Sal.0 1; Sal's gather in glass.Sal 5; Sal's gather in roll.Sal.0 9; Vince's discard in glass.Vince 2; the largest step of a going card 49.94 mm (card.2 to tick 10037, Donnie's discard)
+DEALREACH seed 2, ticks 1 to 12000, the three men built, rough: card-ticks on a man's move, and of them with a point in a standing thing's body: Donnie's discard 11 (0); Sal's deal 5212 (0); Sal's discard 104 (0); Sal's gather 1324 (11); Vince's discard 29 (4); by thing: Sal's gather in glass.Sal 2; Sal's gather in roll.Sal.0 9; Vince's discard in glass.Vince 4; the largest step of a going card 49.96 mm (card.8 to tick 5965, Donnie's discard)
+DEALREACH seed 5, ticks 1 to 12000, the three men built, rough: card-ticks on a man's move, and of them with a point in a standing thing's body: Donnie's discard 35 (0); Sal's deal 4596 (0); Sal's discard 35 (0); Sal's gather 1270 (1); Vince's fold 134 (12); by thing: Sal's gather in glass.Sal 1; Vince's fold in glass.Vince 12; the largest step of a going card 49.59 mm (card.7 to tick 5217, Vince's fold)
+DEALREACH seed 8, ticks 1 to 12000, the three men built, rough: card-ticks on a man's move, and of them with a point in a standing thing's body: Donnie's discard 36 (0); Sal's deal 2448 (0); Sal's fold 216 (0); Sal's gather 1383 (10); by thing: Sal's gather in glass.Sal 1; Sal's gather in roll.Sal.0 9; the largest step of a going card 49.19 mm (card.34 to tick 4657, Sal's deal)
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+
+== 61985a33 ==
+DEALREACH seed 3, ticks 1 to 12000, the three men built, rough: card-ticks on a man's move, and of them with a point in a standing thing's body: Donnie's discard 44 (4); Sal's deal 5746 (0); Sal's discard 207 (0); Sal's fold 443 (1); Sal's gather 1218 (14); Vince's discard 81 (2); by thing: Donnie's discard in stack.Sal.12 1; Donnie's discard in stack.Vince.13 1; Donnie's discard in stack.Vince.14 2; Sal's fold in roll.Sal.0 1; Sal's gather in glass.Sal 5; Sal's gather in roll.Sal.0 9; Vince's discard in glass.Vince 2; the largest step of a going card 49.94 mm (card.2 to tick 10037, Donnie's discard)
+DEALREACH seed 2, ticks 1 to 12000, the three men built, rough: card-ticks on a man's move, and of them with a point in a standing thing's body: Donnie's discard 11 (0); Sal's deal 5212 (0); Sal's discard 104 (0); Sal's gather 1324 (11); Vince's discard 29 (4); by thing: Sal's gather in glass.Sal 2; Sal's gather in roll.Sal.0 9; Vince's discard in glass.Vince 4; the largest step of a going card 49.96 mm (card.8 to tick 5965, Donnie's discard)
+DEALREACH seed 5, ticks 1 to 12000, the three men built, rough: card-ticks on a man's move, and of them with a point in a standing thing's body: Donnie's discard 35 (0); Sal's deal 4596 (0); Sal's discard 35 (0); Sal's gather 1270 (1); Vince's fold 134 (12); by thing: Sal's gather in glass.Sal 1; Vince's fold in glass.Vince 12; the largest step of a going card 49.59 mm (card.7 to tick 5217, Vince's fold)
+DEALREACH seed 8, ticks 1 to 12000, the three men built, rough: card-ticks on a man's move, and of them with a point in a standing thing's body: Donnie's discard 36 (0); Sal's deal 2448 (0); Sal's fold 216 (0); Sal's gather 1383 (10); by thing: Sal's gather in glass.Sal 1; Sal's gather in roll.Sal.0 9; the largest step of a going card 49.19 mm (card.34 to tick 4657, Sal's deal)
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+
+== 61985a33: tests/table.dealdrawn.test.ts (D2) and tests/table.overway.test.ts ==
+MEASURED (e): a pile of 20 stacks, top 860.0 mm; the card's height on ticks 1 to 4: 816.06 812.21 808.47 804.83 mm, the reader's 816.06 812.21 808.47 804.83 mm; ticks on which the card is lifted and still under the pile's top: 0
+DEALDRAWN seed 3, ticks 1 to 5300, the three men built, rough: card-ticks riding or going on a man's move 2286; with a point in a standing thing's body 0; things gone through 0
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
