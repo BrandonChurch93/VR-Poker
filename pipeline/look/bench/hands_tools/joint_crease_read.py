@@ -73,3 +73,36 @@ for t in ("film", "rough"):
     for nm, box in (("the left hand at rest", (950, 880, 1350, 1160)), ("the right hand at rest", (1400, 880, 1800, 1160))):
         Y, _ = Yrgb(f"/tmp/wp/nail/before_{t}_400.png", box); Yb, _ = Yrgb("/tmp/wp/nail/before_film_400.png", box); sh, _ = Yrgb("/tmp/wp/grain/s_probe/shade_film_400.png", box)
         read(f"ours, {t}, frame 400, {nm}", Y, sh < 0.985 * Yb, 220, box, f"lines_{t}_{nm.split()[1]}.png")
+# the occlusion picture along the thumb's palm side, by the file: film and rough. A read, never committed.
+import sys, io, json, struct, numpy as np
+sys.dont_write_bytecode = True
+sys.path.insert(0, "/home/user/workspace/VR-Poker/pipeline/blender/hands")
+from swap_sheets import read, view_bytes
+from PIL import Image
+CT = {5126: ("f", 4), 5123: ("H", 2), 5125: ("I", 4), 5121: ("B", 1)}; NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
+t = -1.0; base = np.array([t * 0.026, -0.012, -0.014]); d = np.array([t * 0.60, -0.18, -0.78]); d /= np.linalg.norm(d); up = np.array([0.0, 1.0, 0.0]); e1 = np.cross(d, up); e1 /= np.linalg.norm(e1); e2 = np.cross(d, e1)
+for tier in ("film", "rough"):
+    path = f"/tmp/wp/nail/old/right-hand.{tier}.glb"; j, b = read(path); raw = open(path, "rb").read(); n = struct.unpack("<I", raw[12:16])[0]; bin0 = 20 + n + 8
+    def acc(i):
+        a = j["accessors"][i]; v = j["bufferViews"][a["bufferView"]]; ty, sz = CT[a["componentType"]]; c = NC[a["type"]]; o = bin0 + v.get("byteOffset", 0) + a.get("byteOffset", 0); st = v.get("byteStride", sz * c)
+        out = np.array([struct.unpack_from("<" + ty * c, raw, o + k * st) for k in range(a["count"])], float)
+        if a.get("normalized"): out /= {5123: 65535.0, 5121: 255.0}[a["componentType"]]
+        return out
+    for m in j["meshes"]:
+        for pr in m["primitives"]:
+            mat = j["materials"][pr["material"]]; occ = mat.get("occlusionTexture")
+            if "clay" not in m["name"] and "clay" not in mat["name"] and tier == "film": continue
+            if occ is None: continue
+            im = j["images"][j["textures"][occ["index"]]["source"]]; tc = occ.get("texCoord", 0)
+            if "skin_shade" not in im["name"] and im["name"] != "clay_shade": continue
+            P = acc(pr["attributes"]["POSITION"]); UV = acc(pr["attributes"][f"TEXCOORD_{tc}"]); pic = np.asarray(Image.open(io.BytesIO(view_bytes(j, b, im["bufferView"]))).convert("L")).astype(float); H, W = pic.shape
+            tr = (occ.get("extensions") or {}).get("KHR_texture_transform")
+            print(f"{tier}: mesh {m['name']}, material {mat['name']}, picture {im['name']} {W} by {H}, texCoord {tc}, transform {tr}, attributes {sorted(pr['attributes'])}, points {len(P)}")
+            rel = P - base; s = rel @ d; a = rel @ e1; c = rel @ e2; sel = (np.abs(a) < 0.004) & (c > 0.002) & (np.hypot(a, c) < 0.02) & (s > 0.036) & (s < 0.082)
+            u = UV[sel, 0]; v = UV[sel, 1]
+            if tr: u = u * tr["scale"][0] + tr["offset"][0]; v = v * tr["scale"][1] + tr["offset"][1]
+            x = np.clip((u % 1.0) * W, 0, W - 1).astype(int); y = np.clip((v % 1.0) * H, 0, H - 1).astype(int); val = pic[y, x]; out = []
+            for s0 in np.arange(0.038, 0.082, 0.004):
+                mm_ = (s[sel] >= s0) & (s[sel] < s0 + 0.004)
+                if mm_.sum(): out.append(f"{1000 * s0:.0f} mm: {np.median(val[mm_]):.0f} (least {val[mm_].min():.0f}, {int(mm_.sum())} points)")
+            print("   the picture's value along the thumb's palm side, from the first joint: " + "; ".join(out)); print(f"   the picture's place of these points: x {x.min()} to {x.max()}, y {y.min()} to {y.max()}")

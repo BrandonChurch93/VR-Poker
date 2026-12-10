@@ -65,3 +65,22 @@ palm's lines); the same road as the palm's trial 25fa613e, which stays on scratc
   the group as they stand, no new failure, no limit touched. No hold touched; the rest pose not moved.
 - (JC6) If the rough's picture cannot hold (JC1) at its texel of 0.911 mm, that is said with the number and no bar
   moves.
+
+## Added 03:54 MT: where the film's dip at the thumb's joint comes from (MEASURED in the standing right files)
+
+The occlusion picture read at the skin's own points along the thumb's palm side (within 4 mm of its middle line,
+36 to 82 mm from its first joint; the joint lies at 54 mm), by each file's own picture places:
+
+| | points | the picture's value there, by stretches of 4 mm |
+|---|---|---|
+| film, `clay_shade` (the skin's mesh 70,858 points) | 686 | the middle 255 in every stretch; the least 222 and 223 at 50 and 54 mm, 205 at 38 mm, 255 in the rest |
+| rough, `right_skin_shade` (the hand's mesh 6,505 points) | 27 | 255 at every point |
+
+- The film's occlusion picture is blank at the thumb's joint (255, a few points at 222). So the film's dip of 15 in
+  100 on the page is not a drawn line: it is the film mesh's own shape at the joint under the page's light
+  (`build_hands.py`, the thumb's loft: "a clear waist at its IP joint"). The rough mesh, a 10th of the points, holds
+  no such shape, and its picture is blank there too: hence no dip.
+- Both pictures are free at that place: a line drawn there darkens nothing that is drawn now. The rough's texel is
+  0.911 mm; the copy's dip is 0.044 of the hand's width long, some 4 mm on our hand: 4 texels.
+- For (JC1): the bar is a drawn line in the occlusion picture on both tiers; the film mesh's shape stays as it is
+  and is not the line.
