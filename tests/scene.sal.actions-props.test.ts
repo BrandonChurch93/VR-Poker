@@ -290,8 +290,12 @@ describe("Call 254: Sal prop-interaction audit (puff, tap-ash, look-at-his-cards
             minEye = Math.min(minEye, Math.hypot(x - eyeL.x, y - eyeL.y, z - eyeL.z), Math.hypot(x - eyeR.x, y - eyeR.y, z - eyeR.z));
             minNose = Math.min(minNose, Math.hypot(x - noseV.x, y - noseV.y, z - noseV.z));
           }
-          // Pass 19 head eyes/cigarTip: idle.2@47 eye smoke clearance is 0.135 m.
-          expect(minEye, `${tier} idle.2@${s} eye smoke clearance`).toBeGreaterThan(0.13);
+          // Where the number comes from: the clearance as built at idle.2@47 (the one step on which the cigar,
+          // in his right hand on its way back to his mouth, brings the thread's foot nearest his eye), less 5 mm.
+          // Pass 19 head eyes/cigarTip: built 0.135 m, the bar 0.13 (d09423c04, Dec 4, 2026; 0.14 before it).
+          // The lead's B5500 (1), Dec 9, 2026, a bar moved by the lead after a read: built with the cigar's
+          // +3.0 degree lift (the faces' b0c5eb43) 0.12979 m, the bar 0.1248. Without the lift it reads 0.13336 m.
+          expect(minEye, `${tier} idle.2@${s} eye smoke clearance`).toBeGreaterThan(0.1248);
           expect(minNose, `${tier} idle.2@${s} nose smoke clearance`).toBeGreaterThan(0.08);
 
           // Cigar & right-hand clearance from felt, rail, and whiskey glass
