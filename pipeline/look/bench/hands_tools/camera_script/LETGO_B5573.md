@@ -129,3 +129,37 @@ thing. A night in which the table takes no thing from a whole hold carries nothi
 - On the merge's tree, by the probe (not committed): the scripted hand that goes on naming the pot's piece does not
   take it again, and the piece rests where the table's way ends.
 - No bar above is moved, no test's limit is lengthened, no test is weakened. One build in src/hands only.
+
+## The results of the one build (B5622 (1)), 21:32 MT
+
+All MEASURED by hands_unit_twentyfive unless said. Red rows 74a936e114575f299f6954aa102428f60ea65d19, the build
+eaeab0b1872d301c09ddfb897612a79691652091 (src/hands/state.ts one optional field, src/hands/system.ts three lines at
+the let-go). No render, no paid call.
+
+- Red first, on 74a936e1 (the line as it stood): tests/hands.letgo-taken.test.ts 1 failed, 6 passed. (T5) red: the
+  scripted hand that goes on naming held the keys again on 60 of 60 ticks, first on N + 2, the keys' where "hand" at
+  the end. (T6) and (T7) green before the build.
+- On eaeab0b1: the file 7 of 7. (T1) to (T4) 4 of 4. (T5) 0 of 60 ticks holding again, the keys held by no hand,
+  where "table". (T2) a mouse's hand, button down, and (T3) a hand that names nothing: 0 of 60, the keys where
+  "table". tsc --noEmit exit 0.
+- The four nights' line_ticks, sha256 before and after the same: 1987 64050c8b085e9941…a404a9; 2 c56bbec8…20ebdf;
+  5 f748019c…d7e7e4; 9 6375cf4a…636215.
+- The probe of the hands' slice and the things on every tick of the four nights (not committed): the four sha256
+  the same before and after, no line differs.
+- The hands' whole group on eaeab0b1: 88 files, 2 failed, 86 passed; 540 tests, 5 failed, 534 passed, 1 expected
+  fail. Before the red rows and the build (the line as it stood, this file's four rows): 537 tests, 5 failed, 531
+  passed, 1 expected fail. The red rows are the same five by name before and after: hands.sleeve-folds 1;
+  hands.camera-tips (C18), (C19), (C20), (C21). No new red row.
+- On the merge's tree 26270a00f84d54372151a1a0d45a9496c222733e (eaeab0b1 with the first table's
+  15e565a9140bccfab68502ddbda9cfa6609daf5b, a tree only, pushed to no name):
+  - tests/table.pothand.test.ts 3 of 3.
+  - The first table's five nights read his five sha256: seed 1 c32f1753…1eff3b76; 2 df6a96a1…b886bb5c;
+    3 90ee34bc…9b006ce9; 5 4008aac5…add1c8c1b9; 1987 6c970046…e7df88e1 (his sha256 are STATED by him; that mine
+    read the same is MEASURED).
+  - The probe (not committed), a script that goes on naming the pot's piece: the table ends the hold on N = 15,662;
+    in the 240 ticks after N the hands' slice names the piece on 0 and a hand holds it on 0; the table tells "landed
+    on felt" on tick 15,693; at N + 240 its where is "table" at (-273.2, 761.0, 344.3) mm. Before the build on the
+    same merge: held again 239 of 240 ticks, never landed.
+- UNKNOWN: a tracked hand (no row is driven by tracked joints, B5363); a controller's own source on a headset (the
+  row (T3) gives the system fingers only, as that source does). Headset: UNKNOWN.
+- Not named and not laid: it stays on this scratch until the pot's piece trial is ruled.
