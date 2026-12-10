@@ -1,0 +1,25 @@
+B5949 (3): Sal's fan's mend laid anew over the joined tip. Print of table_builder_twenty, Dec 10, 2026.
+
+The commit: b263872d0a4915f5b54684204e799cccf50903e7, branch agent/blender-table-trial-salfantip, one parent,
+3d532969e4cbbdee711ac2e2ff9962a75e84be64 (the tip of agent/whole-game-upper). One file: src/scenes/table/cards.ts
++9 -2 (salFanUp: the fan's way stands on the tick Sal starts to lay his fan down). Made by the same command as
+14e2a12e11ce229c3465ab51cd7fcd5ec74c1a85 (over bfa3d3fa); git diff 14e2a12e b263872d -- src/scenes/table tests
+is empty (MEASURED). No test line is changed and no bar moves.
+
+MEASURED on b263872d, a clean checkout, status 0 before and after each run, one run at a time:
+1. tsc --noEmit: exit 0.
+2. The table's group (npx vitest run --project unit --project nights tests/table.): 85 of 85 files pass;
+   1,046 rows pass and 1 expected fail, of 1,047; 0 red. 12:15:23 PM to 12:26:55 PM MT.
+3. Its own rows, read in that run:
+   tests/table.loosesteps (1 row): seed 2, over 60 mm by the table 0, its largest step 58.6 mm at tick 16,096,
+   stack.Vince.5; with a man's hold that itself went over 60 mm 0.
+   tests/table.fansteps (6 rows): seed 2, over 60 mm by the table 0, the largest 55.8 mm at tick 57,091, card.8.
+   Both rows are red on bfa3d3fa (MEASURED by me, 2 steps over 60 mm, 60.5 mm) and STATED red on 3d532969 by the
+   joiner (his mail of 11:20 AM MT); the group was not run by me on 3d532969.
+4. The 16 seeds (zz_late, the reader of tests/table.handsteps with its made-up giver, hand.whole, seeds 1 to 16):
+   the same 29 lines as on 3d532969 and on bfa3d3fa (diff empty). The four moves over 60 mm read no higher:
+   seed 10 card.21 62.2 mm; seed 11 card.19 62.2 mm; seed 15 card.33 64.1 mm and card.1 61.4 mm. The other 13
+   seeds 0 over. This commit does not mend those four (B5949 (1), (2)).
+
+Not read: the browser files; the whole group on 3d532969 by me; the headset. Headset: UNKNOWN.
+Logs beside this print: tsc.b263872d.log, group.b263872d.log, late.b263872d.log, late.3d532969.log.
