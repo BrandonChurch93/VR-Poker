@@ -3721,3 +3721,12 @@ The record holds the 36 moved points with their places as the file would hold th
 So QH4 reads met on all five bars by count, in float64 and on float32 places. A count is not a file: the gates on a
 written file and a reader at 1x are UNKNOWN. Nothing built; no bar named or moved; the ONE build stays unspent; the
 hairline stays NOT MET by name on 0ede6f9a.
+
+## 4:58 PM MT, Dec 10: a writer for a scratch copy, pushed and NOT run with --out; a dry read of it (no file written)
+
+So that a ruling, if one comes, can be carried out at once: `hairline_places_of_a_record_into_a_scratch_copy_of_the_rough.py`
+puts the 36 places of a forecast's float32 record (qh4/hairline_qh4_float32.json) into the head draw's POSITION rows of a
+copy of the rough under /dev/shm/ or /tmp/, and nothing else; it stops, writing nothing, if the accessor's min or max would
+change, if a byte outside the named rows would differ, or if --in is not the file the record was counted on. With --out it
+is run ONLY on the lead's word: it is the ONE build. Without --out it writes no head file and says what a write would
+change; that dry read I run now (a read of two files; no file written; no build).
