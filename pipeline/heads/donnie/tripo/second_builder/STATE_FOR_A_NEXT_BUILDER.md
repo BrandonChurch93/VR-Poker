@@ -747,3 +747,13 @@ State at 12:29 PM MT, Dec 9:
   (tested on scratch; no proof JSON yet; it goes through the queue
   as job 1017). Then ONE trial as words with bars; no build before
   the lead's word. Next queue number 1018.
+
+- 1:56 AM MT, Dec 10: the sheet for 3e1e7bad7 is out as m507 (clerk,
+  1:56 AM; branch sheets/donnie_head_second, commit e461eb2e8; two
+  readers by lot among the free). Key /dev/shm/k/st.sheet.KEY.json
+  and record /dev/shm/k/st.sheet.record.json stay unpushed while
+  the answers are out; the key went to the lead by words 1:54 AM.
+  The by-part read against Brandon's file is in NOT_MET.md (last
+  section) with ONE trial as words, k1 (rough, his right ear, 18
+  points), NOT built: no build before the lead's word on its bars.
+  Next queue number 1019.

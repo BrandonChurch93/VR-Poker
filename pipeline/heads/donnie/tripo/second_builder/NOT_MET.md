@@ -1652,3 +1652,120 @@ the readers' answers (UNKNOWN). STATED by the step's message: skin
 drawn inside the opening at the widest speech 262 px before, 45
 after. NOT_MET.md line 405 has this step as the mover of the far
 film row at tick 40 (10 px), which is closed (B5195).
+
+## The heads against Brandon's file by part (B5750, 1:56 AM MT, Dec 10)
+
+A read alone; no build, no head file changed. MEASURED by
+head_against_brandons_file_by_part.py at commit fdcea624a, 0 files
+differing; JSON beside it
+(head_against_brandons_file_by_part_standing_film_and_rough.json).
+Standing raw film ecafd11e and rough 0ede6f9a against Brandon's
+file in the head's frame (1,575,595 points; median spacing of his
+points 0.288 mm, so a distance cannot read under about half that).
+The number is each skin point's distance to the NEAREST POINT of
+his file; points seen from the front (ears: from their side); the
+mouth's lining left out (film 2,598 triangles, rough 194). The
+parts are boxes of my own (the tool's head). px = mm / 0.5863 (the
+seat at 26.3, the mouth's middle; for the ears a nominal number:
+the seat does not see an ear face on).
+
+film, at rest (points read; median, 95th, greatest mm; greatest px;
+points over 1 mm, over 3 mm):
+  ears         904;  0.22,  0.51,  3.04 mm;  5.19 px;  14,   1
+  earHisRight  434;  0.23,  0.50,  3.04 mm;  5.19 px;   6,   1
+  earHisLeft   470;  0.21,  0.52,  2.67 mm;  4.56 px;   8,   0
+  lids        1223;  0.02,  0.59,  1.75 mm;  2.98 px;  16,   0
+  hairline    1079;  0.16,  0.35,  1.66 mm;  2.84 px;   1,   0
+  nose         933;  0.16,  0.39,  0.83 mm;  1.41 px;   0,   0
+  brows        344;  0.03,  0.18,  0.61 mm;  1.04 px;   0,   0
+  lips         482;  0.02,  0.03,  0.09 mm;  0.16 px;   0,   0
+  chin         285;  0.02,  0.03,  0.08 mm;  0.14 px;   0,   0
+
+film, at the laugh's peak (points read; median, 95th, greatest mm; greatest px;
+points over 1 mm, over 3 mm):
+  chin         285;  9.95, 17.39, 19.50 mm; 33.26 px; 272, 242
+  lips         482;  6.74, 12.53, 16.66 mm; 28.41 px; 458, 403
+  nose         933;  1.14,  3.71,  7.03 mm; 12.00 px; 510, 127
+  brows        344;  1.78,  4.19,  5.90 mm; 10.07 px; 254,  73
+  lids        1223;  0.91,  4.14,  5.47 mm;  9.34 px; 587, 159
+  ears         904;  0.42,  0.88,  3.65 mm;  6.22 px;  32,   3
+  earHisRight  434;  0.41,  0.91,  3.65 mm;  6.22 px;  15,   2
+  earHisLeft   470;  0.42,  0.83,  3.09 mm;  5.26 px;  17,   1
+  hairline    1079;  0.16,  0.35,  1.66 mm;  2.84 px;   1,   0
+
+rough, at rest (points read; median, 95th, greatest mm; greatest px;
+points over 1 mm, over 3 mm):
+  ears         512;  0.23,  0.90,  4.16 mm;  7.10 px;  25,  14
+  earHisRight  263;  0.22,  2.47,  4.16 mm;  7.10 px;  18,  13
+  earHisLeft   249;  0.24,  0.62,  3.52 mm;  6.01 px;   7,   1
+  hairline     168;  0.41,  1.23,  1.75 mm;  2.99 px;  18,   0
+  lids         365;  0.03,  0.67,  1.08 mm;  1.85 px;   5,   0
+  brows         74;  0.05,  0.48,  0.89 mm;  1.52 px;   0,   0
+  lips         295;  0.10,  0.59,  0.85 mm;  1.45 px;   0,   0
+  nose         395;  0.17,  0.36,  0.65 mm;  1.12 px;   0,   0
+  chin          95;  0.02,  0.04,  0.11 mm;  0.19 px;   0,   0
+
+rough, at the laugh's peak (points read; median, 95th, greatest mm; greatest px;
+points over 1 mm, over 3 mm):
+  chin          95; 11.10, 19.46, 20.35 mm; 34.70 px;  94,  89
+  lips         295;  7.55, 13.16, 15.87 mm; 27.07 px; 294, 286
+  nose         395;  1.42,  4.31,  5.68 mm;  9.68 px; 227,  70
+  ears         512;  0.40,  1.45,  5.06 mm;  8.64 px;  39,  16
+  earHisRight  263;  0.42,  3.61,  5.06 mm;  8.64 px;  28,  14
+  brows         74;  1.96,  4.32,  4.75 mm;  8.10 px;  55,  25
+  lids         365;  0.92,  3.34,  4.50 mm;  7.67 px; 170,  27
+  earHisLeft   249;  0.40,  0.94,  4.17 mm;  7.11 px;  11,   2
+  hairline     168;  0.46,  1.22,  1.75 mm;  2.99 px;  20,   0
+
+What the numbers say and do not say:
+- AT REST the largest part in both files is the ears: rough, his
+  right ear, 18 points over 1 mm, 13 over 3 mm, greatest 4.16 mm
+  (7.10 px nominal) at rest place (-102.9, -26.3, -94.6) mm; rough,
+  his left ear, 7 over 1 mm, greatest 3.52 mm; film, his right
+  3.04 mm (6 points over 1 mm), his left 2.67 mm (8 points). Then
+  lids (film 1.75 mm, 16 points over 1 mm; rough 1.08 mm, 5), the
+  hairline (film 1.66 mm, 1 point; rough 1.75 mm, 18 points), nose,
+  brows; lips and chin stand under 0.1 mm in film (rough lips 0.85).
+- AT THE LAUGH his file has no shapes and stays at rest, so the
+  number is how far the face carries a part off his resting file
+  (chin 19.50 mm film, 20.35 mm rough; lips 16.66 and 15.87 mm). It
+  is not a difference from Brandon's file: he gave no laugh.
+- The ears move in the laugh: film's ear points over 1 mm go from
+  14 to 32, rough's from 25 to 39.
+- UNKNOWN: why the ear points stand off his file (the cut to fewer
+  points, or a step's doing); whether the film's 16 lids points over
+  1 mm are rows a landed step moved; how far our TRIANGLES stand off
+  his surface between our points (this read goes one way, from our
+  points to his; his points to our surface is not read); how many px
+  any of it is from the seat (not drawn).
+- STATED, not measured: in the seat's still at 26.3 one ear shows,
+  at the picture's right; by the frame (x to his left) that is his
+  left ear.
+
+### ONE scratch trial as words: k1 (NOT built; it waits on the lead)
+
+k1: rough alone, his right ear alone: the 18 seen points that stand
+over 1 mm from Brandon's file at rest are set onto the nearest point
+of his file. Nothing else: no other point, no shape, no normal, no
+paint, no index. One cause: the ear's rest shape, toward Brandon's
+file (B970); not toward film.
+
+BARS, written before any build:
+1. By this reader, rough at rest: earHisRight points over 1 mm 0
+   (from 18), greatest <= 1.00 mm (from 4.16).
+2. Every other part's numbers at rest equal the standing rough's;
+   points moved outside the ear's box: 0.
+3. No triangle turned over and none of area 0 (counted against the
+   standing rough's triangles).
+4. Rough stays 11,891 triangles, 6,677 points, <= 4 draws (bars
+   14,000 and 8,000); indices, UV, normals, shapes byte-same; the
+   file's bytes are said.
+5. The rows on both drawers by the every-red-value readers: no
+   value red that is not red on the standing head.
+6. B3311: px over 8 between the standing and the trial stills at
+   rest from the seat (26.3 and 70, both drawers) in the ear's box:
+   if 0 everywhere, k1 is not a step and ends there, said so.
+FORECAST (not a measurement): nominal 7.10 px at 26.3 face on; the
+seat sees his right ear edge on or not at all, so the count of
+bar 6 may be 0. UNKNOWN until drawn.
+Not in k1: his left ear, film's ears, the lids, the hairline.
