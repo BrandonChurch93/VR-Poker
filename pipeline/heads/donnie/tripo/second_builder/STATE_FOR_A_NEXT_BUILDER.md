@@ -873,3 +873,6 @@ State at 12:29 PM MT, Dec 9:
 - 4:41 AM MT, Dec 10: the area-0 triangles from the seat with shapes driven (tool 365c2dbcf; job 1057): film 0 px at the
   front in eight states at 26.3 and 13.3; rough 0 but 2 px at 13.3 at his left eye with both blinks at 0.5. Not mended.
   Next queue number 1058.
+- 4:47 AM MT, Dec 10: area-0 triangles at every shape alone at 1 and 0.5 (tool 56fab3609; job 1059): film 0 px at the
+  front in 76 states; rough px at the front in 10 of 80 states, at most 3 px at 26.3 and 28 px at 13.3 (eyeLookOutRight
+  at 1, his right eye). Not mended. Next queue number 1060.

@@ -2791,3 +2791,40 @@ least on the film at rest (1.32 and 1.24 mm) and not on the rough at rest (earli
 UNKNOWN: other shapes (the eye looks, eyeSquint, eyeWide) and other blink weights than 0.5 and 1; whether a drawn picture
 of the rough at a half blink shows those 2 px (this is a count of places, not a draw; the rough set is drawn at tier
 "rough" alone); what the triangles were laid for. A found thing, not mended. No bar. No head file changed.
+
+## 4:47 AM MT, Dec 10: the triangles of area 0 at rest, from the seat at EVERY shape alone, at 1 and at 0.5 (by files; no mend)
+
+Read by `triangles_of_area_0_at_rest_from_the_seat_at_every_shape.py` (pushed first, 56fab3609; job 1059 from that commit, 0
+files differing by its records). Proofs: `triangles_of_area_0_at_rest_from_the_seat_at_every_shape_standing_film.json` and
+`..._standing_rough.json`. Places laid in memory; no picture drawn; no head file written or changed. The tool lays only
+triangles with a corner in a box about the eyes, so it can read more px at the front than a read with every triangle
+laid, never fewer; at rest and at both blinks at 0.5 it gave the px of the earlier reader.
+
+MEASURED by the tool's JSON (his left eye, his right eye; the seat at 26.3; at 13.3):
+- Film ecafd11e (1,259 triangles of area 0 at rest): 76 states read (rest, both blinks at 0.5, and 37 shapes alone at 1
+  and at 0.5; 30 shapes move none of their points): 0 px at the front in every state, at both angles, at both eyes. One
+  state has px within 0.25 mm behind the front; the least way behind the front over all states 0.10 mm.
+- Rough 0ede6f9a (673): 80 states read (39 shapes; 18 move none of their points). Px at the front in 10 states:
+
+| state | 26.3: left, right | 13.3: left, right |
+|---|---|---|
+| both blinks at 0.5 | 0, 0 | 2, 0 |
+| eyeBlinkLeft at 0.5 | 0, 0 | 2, 0 |
+| eyeLookDownLeft at 1 | 0, 0 | 1, 0 |
+| eyeLookInLeft at 1 | 0, 0 | 1, 0 |
+| eyeLookOutLeft at 1 | 1, 0 | 9, 0 |
+| eyeLookOutLeft at 0.5 | 0, 0 | 1, 0 |
+| eyeLookDownRight at 1 | 0, 1 | 0, 5 |
+| eyeLookDownRight at 0.5 | 0, 0 | 0, 1 |
+| eyeLookOutRight at 1 | 0, 3 | 0, 28 |
+| eyeLookOutRight at 0.5 | 0, 1 | 0, 8 |
+
+  In the other 70 states: 0 px at the front; 53 of them have px within 0.25 mm behind the front (by the reader's count
+  of states).
+
+So by files: on the film none of these triangles makes a px of the seat's picture at any shape read; on the rough they
+make at most 3 px at 26.3 and 28 px at 13.3 (eyeLookOutRight at 1, his right eye).
+
+UNKNOWN: shapes driven together (but both blinks at 0.5 and the eight states of the earlier read); other weights; whether
+a drawn picture shows those px (a count of places, not a draw); whether the page drives the eye-look shapes of the head
+draw on the rough tier at all; what the triangles were laid for. A found thing, not mended. No bar. No head file changed.
