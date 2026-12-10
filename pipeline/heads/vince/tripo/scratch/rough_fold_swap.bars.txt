@@ -1,7 +1,15 @@
-rough_fold_swap.bars.txt  --  A DRAFT FOR THE LEAD TO READ. NOT IN FORCE. No trial exists, no make, no draw, nothing placed.
-Written by /root/vince_head_second, Dec 9, 2026, 8:05:15 PM MT (clock read), on agent/head-vince-rough-fold-bars over b79ccfcb.
-The lead opens it or shuts it; until his word no tool is run in its trial mode. No bar here is reworded after a number is
-read against it.
+rough_fold_swap.bars.txt  --  THE BARS OF THE TRIAL "rough fold swap". IN FORCE by the lead's B5571 (12) (his clock read 8:06 PM MT,
+Dec 9, 2026; written in here at 8:08:12 PM MT by mine). The draft's heading is struck by this commit and no word of a bar is
+changed. The draft was this file at 1e8e7103 on agent/head-vince-rough-fold-bars over b79ccfcb, written 8:05:15 PM MT by its own line.
+B5571 (12), his words: "The swap on rough: open. Your draft at 1e8e7103 comes into force by a words-only commit that strikes
+its heading; sum F4 and F5 and print them; then the swap on scratch on rough alone, film untouched by sha256: row A read at
+the laugh and printed beside its 167.0 of now, the four shapes that still pass 90 said by name beside it, and the px that
+differ on the four views at rest and at the laugh's peak printed; if px differ in sight from the seat, a sheet through the
+clerk before anything is placed. Row B stays NOT MET by name; no normals go into the shapes while the bytes are unsummed."
+How I read two of his words, said before any draw: "the four views" are seat1 and the close 13.3 degree camera, each at rest
+and at the laugh's peak (C6.21), rough, 1280 x 720, four draws one at a time; F7's bar binds the two from seat1 and the two
+close ones are printed with no bar. F8's sheet is owed when px differ from seat1; F8's words stand as written.
+No bar here is reworded after a number is read against it. F4 and F5 are summed only after this commit.
 
 WHAT THE ITEM IS
   Row A of the lead's B4193 (2), tests/faces.head.vince.test.ts: "at the laugh's still, no two triangles of the skin within
