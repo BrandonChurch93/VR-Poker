@@ -417,11 +417,19 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       if (input.holds === null || (input.holds === undefined && isOpen({ pinch: inPinch, curl: inCurl })) || (typeof input.holds === "string" && input.holds !== st.holds)) letGo = true;
       else if (!existing || !finiteBounded3(existing.p) || !Number.isFinite(existing.radius) || !Number.isFinite(existing.halfHeight)) letGo = true;
       // THE TABLE ALONE SAYS WHERE A THING IS (the lead's B5573 (1)): a hold that was whole, whose thing the table has since taken from the hand, ends.
-      else if (st.gripBlend >= 1 && existing.where !== "hand") letGo = true;
+      else if (st.gripBlend >= 1 && existing.where !== "hand") {
+        letGo = true;
+        // NO HOLD BACK TO THAT NAME (the lead's B5622 (1)) until the source has named null or another thing once: a
+        // source that goes on naming the thing took it again on the next tick, out of the air where the table had it
+        // on its way (MEASURED: tests/hands.letgo-taken.test.ts, (T5); the pot's piece held on 239 of 240 ticks).
+        // (a source that names nothing on this tick is not read by the rule: nothing is kept for it)
+        if (typeof input.holds === "string") m.ended = st.holds;
+      }
     }
+    if (m.ended !== undefined && (input.holds === null || (typeof input.holds === "string" && input.holds !== m.ended))) delete m.ended;
     if (letGo) releaseHold(st, m, tick);
     if (st.holds === null && !letGo) {
-      const wants = typeof input.holds === "string" ? input.holds : input.holds === undefined && closed && !striking && m.closedAt >= 0 && tick - m.closedAt <= ticksOf(T.closeWindowSeconds, ctx) ? "" : null;
+      const wants = typeof input.holds === "string" ? (input.holds === m.ended ? null : input.holds) : input.holds === undefined && closed && !striking && m.closedAt >= 0 && tick - m.closedAt <= ticksOf(T.closeWindowSeconds, ctx) ? "" : null;
       if (wants !== null) {
         const clay: Pose = { p: finiteBounded3(st.wrist?.p) ? st.wrist.p : nextReal.p, q: qSafe(st.wrist?.q ?? nextReal.q) };
         const pinchAt = toRoom(clay, gp);

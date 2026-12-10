@@ -50,6 +50,12 @@ export interface HandMore {
   sentTo?: { id: string; at: [number, number]; tick: number };
   /** The fingers' curls at the tick the stroke in reverse gave the hold: they close from these as the thing comes (the lead's B1366, 4). */
   curlFrom?: FiveFingers;
+  /**
+   * THE NAME WHOSE HOLD THE TABLE ENDED (the lead's B5622 (1)): the id of the thing this hand held whole when the table
+   * took it from the hand (system.ts, the let-go of B5573). While it is here an input that names that same thing is
+   * given no hold; it is dropped on the first tick the input names null or another thing. Absent on every other tick.
+   */
+  ended?: string;
   /** The tick the fingers last closed (a pinch or a fist began), -1 before any. */
   closedAt: number;
   /** 0 empty or settled into the grip; 1 the first stage of a flat thing (fingertips slide it up off the felt); 2 closing into the grip. */
