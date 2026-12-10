@@ -463,3 +463,27 @@ the four holding tips, the places and the reach read as before.
   19.2 mm against 12.6; places by the measured sleeve 0 of 61 on the four starts, 1 on the third-ranked.
 
 Prints: /tmp/wp/wrap/idx/sweep.txt, idx/bis.txt, idx/at_TAG.txt, kskin_XTAG.txt.
+
+## The two holds whose closing is NOT MET, against the sinking finger's curl (a read, 22:19 MT Dec 9; no hold built)
+
+MEASURED by me, by the sum and then on the drawn skin of both tiers; only the one finger's curl on show is changed.
+
+- The first-ranked hold: the finger that sinks at the closing is the index (its curl on show 0.973; it passes through
+  the camera from curl 0.341, deepest 5.3 mm at 0.535). A lesser curl does not mend it. From curl 0.10 to 0.34 the
+  tip's middle reads 22.3 to 7.4 mm off, but it stands outside the top's outline at every one of them. At 0.18 on
+  the drawn skin: the five close together clear (least 0.7 mm), the tip is outside the outline by 13.2 mm to the side
+  and 16.4 mm to the front, and at the press 489 points of the index's last joint lie inside the camera, deepest 3.8
+  mm (film; 42 points, 3.6 mm rough); the press's way deepest 5.3 mm. So the lesser curl moves the 5.3 mm from the
+  closing to the press. NOT MET stays; it asks another place of the hand, not a curl.
+- The second-ranked hold: the finger that sinks is the little finger (its curl on show 1.000; it passes through the
+  camera from curl 0.300, deepest 8.6 mm at 0.600). With its curl on show 0.18 or 0.22, by the sum its tip's middle
+  reads 13.1 or 10.6 mm off (within 9.5 to 15.6 from curl about 0.145 to 0.24). On the drawn skin at 0.18 and at
+  0.22, film and rough: 0 points inside on show and at the press; the little finger closes clear from 0 (4.9 and 2.6
+  mm off at the end, film); the five close together clear (least 1.9 mm film, 2.0 rough); the press's way clear
+  (nearest 0.7 mm). The closing's 8.6 mm is gone at that curl.
+- Still NOT MET on the second-ranked hold at that curl: the palm 16.8 mm against 12.6; the reach (0.683 m at the
+  least against 0.56); the index on show 21.9 mm off (against 15.6 if that bound rules it). Printed with it, no bar:
+  the middle and ring tips' middles stand before the housing's front by 6.7 and 4.2 mm, outside the barrel's circle
+  by 19.5 and 22.1 mm and outside the flash window by 14.8 and 31.5 mm (9.8 asked).
+
+Prints: /tmp/wp/wrap/idx/sweep_KJ.txt, kskin_YJ18.txt, kskin_YJ22.txt, kskin_YK18.txt.
