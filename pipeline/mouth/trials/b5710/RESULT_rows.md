@@ -27,3 +27,9 @@ memory. NOT placed, NOT named, not offered. It stands as my film in VT99f's plac
 
 NOT MET that the carried file keeps, by name: (T2s) (2 px); (P6) on film (38 px). UNKNOWN on it: lamp out; the light's tree A; the right pair under the
 toothpick (21 px, not painted, not judged). No bar moved.
+
+## Carried (12:25 AM MT, the clock's print)
+agent/mouth-inside-carried at 2485635df58cf6433b6a723fc341a1ac7aa96b9a (parent 3f4e868c), committed from the scratch clone /dev/shm/c79 and pushed at
+once: carried/mouth1/VT101f/ holds vince-head.film.glb (8,458,108 B; the blob read back from the commit: sha256 80d6a64d...3767e, the file's own),
+the three recipes (vince.VT99f.json, vince.VT100f.json, vince.VT101f.json), VT96f's record (vince.VT96f.film.carry.json) and CARRY.md. Six files, no
+other path touched. Not placed, not named, not offered. Root stood at 819 MB before and after; nothing of it was written on root.
