@@ -52,7 +52,7 @@ export interface MenSkinGradeSpec {
 }
 
 /** B1576 (6) / B1615 (2) / B1801 (4): lamp-scaled warm indirect fill on Sal's brow-to-lid skin band (0.24 + 0.12 = 0.36). */
-export const SAL_BROW_BAND_STRENGTH = 0.36;
+export const SAL_BROW_BAND_STRENGTH = 0.06;
 
 /** B1724 (1)-(2) / B2765 (2) / B2802: lamp-scaled indirect fill on Vince's brow-to-lid socket band (0.42x of 0.25 = 0.105, both tiers), cool-neutral tinted so socket G/R stays near V1/F2 rather than orange-red. */
 export const VINCE_BROW_BAND_STRENGTH = 0.105;
