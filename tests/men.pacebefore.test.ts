@@ -277,6 +277,18 @@ const LAID = { sipVariant: 2, leanVariant: 1, sipSince: 4_000, cutAfterStep: 10,
  * A step is read as the pins read it: the turn on a drawn step's first tick against the turn on the tick before.
  * "The sip's own step over the same two steps" for the walk's step from clip step a to clip step a - 1 is the step
  * the sip going up made onto its step a.
+ *
+ * THE SEEN-FAILING ROWS ASK ONE STEP LATER (a trial by the lead's B5978 (3)(b), Dec 10, 2026; red by name until the
+ * lead rules on its print). The sip's grab stands on step 9 now (it stood on 12 when the cut was laid on step 10), so
+ * the cut's tick draws step 10 -> 9, both above the walked steps below the grab, and the turn steps 0.000 there with
+ * the mend of B2527 (2) in or out: the two rows that asked the cut's tick failed ("expected 0 to be greater than
+ * 0.250001") though the mend's taking-out still breaks bar (i). MEASURED on bc9d55e3, the mend out, rough and film:
+ * 7 of the 10 walked steps over bar (i); the first walked step below the grab (step 9 -> 8) 2.248 degrees against the
+ * sip's own 1.200 plus the band 0.250; with the mend in 1.200. THE ASK NOW: with the mend out, the first walked step
+ * below the grab (`firstBelow` of the reader, found from the row's grab; no step is typed) steps more than the sip's
+ * own step plus the band of a first step. A read with no walked step below the grab fails by name. The same step
+ * with the mend in is printed beside it and holds no bar here (bar (i) of the two rows before holds it). No other
+ * row's ask, title or print is changed; the laid cut itself is not moved.
  */
 type Who = "Vince" | "Donnie";
 /**
@@ -353,6 +365,12 @@ interface WalkRead {
   /** The largest of each, with where. */
   mostOver: number;
   mostOff: number;
+  /**
+   * The first walked step below the grab, found from the sip's row (its grab) and not from a typed step: the step of
+   * the turn onto it, the sip's own step over the same two steps of the clip, and where. Null where no step below the
+   * grab was walked. Read by the seen-failing rows alone (B5978 (3)(b)); no print of this reader says it.
+   */
+  firstBelow: { onto: number; own: number; at: string } | null;
   /** Every drawn step from the cut to PAST_THE_JOIN steps past the join. */
   said: string;
 }
@@ -378,6 +396,7 @@ const walkOf = (ticks: readonly TickDrawn[], sipName: string, cutTick: number, g
   const past = after.slice(n + 1, n + 1 + PAST_THE_JOIN);
   const overOwn: string[] = [], offUp: string[] = [], lines: string[] = [];
   let mostOver = 0, mostOff = 0, from = cutStep, cutOwnStep = NaN;
+  let firstBelow: WalkRead["firstBelow"] = null;
   for (const w of walk) {
     const own = w.step === from - 1 ? (upOnto.get(from) ?? NaN) : NaN, up = upYaw.get(w.step) ?? NaN;
     if (w.tick === cutTick) cutOwnStep = own;
@@ -385,6 +404,7 @@ const walkOf = (ticks: readonly TickDrawn[], sipName: string, cutTick: number, g
     const at = `tick ${w.tick} ${short(w.name)} step ${from} -> ${w.step}: the turn ${w.yaw.toFixed(3)} (going up ${up.toFixed(3)}), a step of ${w.onto.toFixed(3)} (the sip's own ${own.toFixed(3)})`;
     lines.push(at);
     if (below) {
+      firstBelow ??= { onto: w.onto, own, at };
       if (!(w.onto <= own + PACE_DEG + 1e-6)) overOwn.push(at);
       if (!(Math.abs(w.yaw - up) <= PACE_DEG + 1e-6)) offUp.push(at);
       if (Number.isFinite(own)) mostOver = Math.max(mostOver, w.onto - own);
@@ -407,12 +427,13 @@ const walkOf = (ticks: readonly TickDrawn[], sipName: string, cutTick: number, g
     offUp,
     mostOver,
     mostOff,
+    firstBelow,
     said: `the sip going up, step: turn (the step onto it), degrees: ${ups}. On the tick before the cut the turn ${before?.yaw.toFixed(3)}. From the cut, each drawn step: ${lines.join(" | ")}`,
   };
 };
 
 /** The laid cut drawn from the sip's first tick to PAST_THE_JOIN drawn steps past the join. */
-const readLaid = async (tier: "rough" | "film", mendOut: boolean, who: Who = "Vince"): Promise<WalkRead> => {
+const readLaid = async (tier: "rough" | "film", mendOut: boolean, who: Who = "Vince", printed = true): Promise<WalkRead> => {
   const L = who === "Vince" ? LAID : LAID_D, low = who.toLowerCase();
   const { man, hand } = await joinMan(who, tier);
   const world = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true }).engine.world as World;
@@ -449,7 +470,7 @@ const readLaid = async (tier: "rough" | "film", mendOut: boolean, who: Who = "Vi
   expect(r.cut, "the laid cut as drawn").toBe(`${sipName} step ${L.cutAfterStep} -> ${sipName} step ${L.cutAfterStep - 1}`);
   expect(r.walk.map((w) => w.step), "the walk-out's steps as drawn").toEqual(way);
   expect(r.join ? `${r.join.name} step ${r.join.step}` : "no join drawn", "the join as drawn").toBe(`${leanName} step 0`);
-  console.log(`MEASURED a lean back laid by hand over ${who}'s sip on step ${L.cutAfterStep} (its grab on step ${row.grab}), no night played, public/assets/men/${low}-body.${tier}.glb and ${low}-head.${tier}.glb, ${mendOut ? "THE MEND OF B2527 (2) TAKEN OUT IN MEMORY" : "the code as it is"}: on the cut's tick ${cutTick} (${r.cut}) the look's turn of his shoulders steps ${r.cutYawStep.toFixed(4)} degrees (the sip's own step over the same two steps ${r.cutOwnStep.toFixed(4)}, the band of a first step ${PACE_DEG.toFixed(4)}; the old bar 0.2500 alone); hand_R ${r.cutHandMm.toFixed(1)} mm${tier === "rough" ? ` (the bar ${L.wristMm})` : " (no bar on the film files)"}. Walked steps over the sip's own step plus the band ${r.overOwn.length} of ${r.walk.length} (the most over the sip's own ${r.mostOver.toFixed(3)}); walked steps standing more than the band off the sip going up ${r.offUp.length} (the most ${r.mostOff.toFixed(3)}). ${r.said}`);
+  if (printed) console.log(`MEASURED a lean back laid by hand over ${who}'s sip on step ${L.cutAfterStep} (its grab on step ${row.grab}), no night played, public/assets/men/${low}-body.${tier}.glb and ${low}-head.${tier}.glb, ${mendOut ? "THE MEND OF B2527 (2) TAKEN OUT IN MEMORY" : "the code as it is"}: on the cut's tick ${cutTick} (${r.cut}) the look's turn of his shoulders steps ${r.cutYawStep.toFixed(4)} degrees (the sip's own step over the same two steps ${r.cutOwnStep.toFixed(4)}, the band of a first step ${PACE_DEG.toFixed(4)}; the old bar 0.2500 alone); hand_R ${r.cutHandMm.toFixed(1)} mm${tier === "rough" ? ` (the bar ${L.wristMm})` : " (no bar on the film files)"}. Walked steps over the sip's own step plus the band ${r.overOwn.length} of ${r.walk.length} (the most over the sip's own ${r.mostOver.toFixed(3)}); walked steps standing more than the band off the sip going up ${r.offUp.length} (the most ${r.mostOff.toFixed(3)}). ${r.said}`);
   return r;
 };
 
@@ -520,14 +541,15 @@ describe("a walk-out before the grab retraces the sip's own turn: a lean back la
   it("film files: on every drawn step of the walk-out his shoulders step no more than the sip's own step over the same two steps plus the band of a first step, and each walked step stands within that band of the sip going up", async () => {
     bars(await readLaid("film", false));
   }, 120_000);
-  it("rough files: the row is seen failing on the shoulders' bar on the cut's tick with the mend of B2527 (2) taken out in memory (hand_R is no longer seen failing with it out)", async () => {
-    const r = await readLaid("rough", true);
-    expect(r.cutYawStep, "the shoulders' step on the cut's tick with the mend out, degrees: over the sip's own step plus the band").toBeGreaterThan(r.cutOwnStep + PACE_DEG + 1e-6);
-  }, 120_000);
-  it("film files: the row is seen failing on the shoulders' bar on the cut's tick with the mend of B2527 (2) taken out in memory", async () => {
-    const r = await readLaid("film", true);
-    expect(r.cutYawStep, "the shoulders' step on the cut's tick with the mend out, degrees: over the sip's own step plus the band").toBeGreaterThan(r.cutOwnStep + PACE_DEG + 1e-6);
-  }, 120_000);
+  const seenFailing = async (tier: "rough" | "film"): Promise<void> => {
+    const out = await readLaid(tier, true), f = out.firstBelow;
+    const within = (await readLaid(tier, false, "Vince", false)).firstBelow;
+    console.log(`SEEN FAILING ${tier}, a lean back laid by hand over Vince's sip on step ${LAID.cutAfterStep}: the first walked step below the grab, THE MEND OF B2527 (2) TAKEN OUT IN MEMORY: ${f ? `${f.at}; the bound, the sip's own step plus the band of a first step, ${(f.own + PACE_DEG).toFixed(3)}` : "NONE WALKED"}. The same step with the code as it is (no bar here): ${within ? `${within.at}; the bound ${(within.own + PACE_DEG).toFixed(3)}` : "NONE WALKED"}. On the cut's tick with the mend out (the ask till B5978 (3)(b)): ${out.cutYawStep.toFixed(4)} against ${(out.cutOwnStep + PACE_DEG).toFixed(4)}.`);
+    if (!f) throw new Error("no walked step below the grab was drawn: the row reads nothing");
+    expect(f.onto, "the shoulders' step on the first walked step below the grab with the mend out, degrees: over the sip's own step plus the band").toBeGreaterThan(f.own + PACE_DEG + 1e-6);
+  };
+  it("rough files: the row is seen failing on the shoulders' bar on the first walked step below the grab with the mend of B2527 (2) taken out in memory (hand_R is no longer seen failing with it out)", async () => { await seenFailing("rough"); }, 120_000);
+  it("film files: the row is seen failing on the shoulders' bar on the first walked step below the grab with the mend of B2527 (2) taken out in memory", async () => { await seenFailing("film"); }, 120_000);
 });
 
 describe("a walk-out before the grab retraces the sip's own turn: a lean back laid by hand over Donnie's sip on step 5 (B2978 (1): both men)", () => {
