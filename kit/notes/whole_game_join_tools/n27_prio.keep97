@@ -1,0 +1,5 @@
+stamp "PR97 begins: the unread top bfa3d3fa81434d2aed95b7bc658c187efdcc04c9: tests/scene. unit (90 files by name, no night file named), tests/men. unit (73 files by name), then nights tests/scene. tests/men. (13 files, one at a time) (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t75_top_scene_u unit $(cat /tmp/list_scene_u.txt)
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t75_top_men_u unit $(cat /tmp/list_men_u.txt)
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t75_top_scenemen_n nights tests/scene. tests/men.
+stamp "PR97 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
