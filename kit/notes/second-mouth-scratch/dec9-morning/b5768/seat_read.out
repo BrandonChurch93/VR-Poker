@@ -1,0 +1,44 @@
+laugh_seat26.3: px differing by more than Lum 8: 136 of 1440000; the picture's right group 79 px (x 908 to 919, y 532 to 543; lighter 79, darker 0; greatest change 48.8, least 8.1, signed); the left group 57 px (x 756 to 767, y 538 to 547; lighter 57, darker 0; greatest change 38.3, least 8.3, signed)
+laugh_seat26.3: px differing by more than Lum 4: 149 of 1440000; the picture's right group 86 px (x 908 to 919, y 532 to 544; lighter 86, darker 0; greatest change 48.8, least 4.4, signed); the left group 63 px (x 756 to 767, y 537 to 548; lighter 63, darker 0; greatest change 38.3, least 4.5, signed)
+laugh_seat70: px differing by more than Lum 8: 19 of 1440000; the picture's right group 11 px (x 836 to 839, y 478 to 480; lighter 11, darker 0; greatest change 30.4, least 10.9, signed); the left group 8 px (x 785 to 788, y 479 to 482; lighter 8, darker 0; greatest change 31.4, least 8.9, signed)
+laugh_seat70: px differing by more than Lum 4: 20 of 1440000; the picture's right group 12 px (x 836 to 839, y 477 to 480; lighter 12, darker 0; greatest change 30.4, least 7.4, signed); the left group 8 px (x 785 to 788, y 479 to 482; lighter 8, darker 0; greatest change 31.4, least 8.9, signed)
+hold_seat26.3: px differing by more than Lum 8: 99 of 1440000; the picture's right group 56 px (x 905 to 912, y 539 to 548; lighter 56, darker 0; greatest change 48.0, least 8.5, signed); the left group 43 px (x 762 to 770, y 544 to 551; lighter 43, darker 0; greatest change 41.5, least 8.1, signed)
+hold_seat26.3: px differing by more than Lum 4: 112 of 1440000; the picture's right group 60 px (x 905 to 913, y 539 to 548; lighter 60, darker 0; greatest change 48.0, least 4.4, signed); the left group 52 px (x 761 to 770, y 544 to 552; lighter 52, darker 0; greatest change 41.5, least 4.4, signed)
+hold_seat70: px differing by more than Lum 8: 13 of 1440000; the picture's right group 7 px (x 835 to 837, y 480 to 482; lighter 7, darker 0; greatest change 35.3, least 16.3, signed); the left group 6 px (x 787 to 789, y 481 to 483; lighter 6, darker 0; greatest change 28.2, least 10.9, signed)
+hold_seat70: px differing by more than Lum 4: 14 of 1440000; the picture's right group 7 px (x 835 to 837, y 480 to 482; lighter 7, darker 0; greatest change 35.3, least 16.3, signed); the left group 7 px (x 787 to 789, y 481 to 483; lighter 7, darker 0; greatest change 28.2, least 4.6, signed)
+   hold at 70 degrees, right: whole px x 835 to 838, y 480 to 482: under Lum 40 base 7 of 12 (least 21.1), ps1 1 of 12 (least 27.4)
+   base:
+[[ 50  53  65  71  76  65  35   9]
+ [ 24  24  39  49  57  63  77  34]
+ [ 24  24  24  23  31  62  86  53]
+ [ 25  24  24  21  36  79  99  79]
+ [ 25  25  25  46  85  99 109  96]
+ [ 25  25  67 146 140 107 112 115]
+ [ 25  25 132 158 157 112 115 120]]
+   ps1:
+[[ 50  53  65  71  76  65  35   9]
+ [ 24  24  40  51  57  63  77  34]
+ [ 24  24  48  56  48  62  86  53]
+ [ 25  24  48  56  57  79  99  79]
+ [ 25  25  27  62  85  99 109  96]
+ [ 25  25  67 146 140 107 112 115]
+ [ 25  25 132 158 157 112 115 120]]
+   hold at 70 degrees, left: whole px x 786 to 789, y 481 to 483: under Lum 40 base 6 of 12 (least 18.6), ps1 3 of 12 (least 31.7)
+   base:
+[[ 75  91  92  98  84  71  61 115]
+ [ 97  98  79  54  26  26  41 137]
+ [119 119  98  19  25  26  34 145]
+ [135 143 152 118  25  27  27 137]
+ [148 153 163 166 134  27  27  38]
+ [156 161 167 171 168  96  27  27]
+ [158 163 169 172 168 166 105  28]]
+   ps1:
+[[ 75  91  92  98  84  71  61 115]
+ [ 97  98  79  54  26  26  40 137]
+ [119 119  98  32  40  37  34 145]
+ [135 143 152 122  53  51  27 137]
+ [148 153 163 166 139  55  30  38]
+ [156 161 167 171 168  97  27  27]
+ [158 163 169 172 168 166 105  28]]
+spoken_seat26.3: px differing by more than Lum 8: 0
+spoken_seat26.3: px differing by more than Lum 4: 0
