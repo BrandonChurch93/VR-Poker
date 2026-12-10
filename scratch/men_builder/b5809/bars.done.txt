@@ -1,0 +1,17 @@
+men.emptyhold END 4:39:08 AM:       Tests  2 failed | 71 passed (73)
+yawpos rough EXIT 0 4:39:25 AM
+yawpos film EXIT 0 4:39:41 AM
+men.sip END 4:40:15 AM:       Tests  2 failed | 3 passed (5)
+men.wriststeps END 4:40:18 AM:       Tests  6 passed (6)
+men.sipway END 4:40:21 AM:       Tests  4 passed (4)
+men.sipfan END 4:40:24 AM:       Tests  4 passed (4)
+men.farwrists END 4:40:25 AM:       Tests  4 passed (4)
+men.cutclock END 4:41:44 AM:       Tests  1 failed | 8 passed (9)
+men.sip row-read END 4:46:24 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 4 passed (5)
+men.sip row-read (final file) END 4:52:11 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 4 passed (5)
+yawpos b6d9ada6 rough EXIT 0 4:52:51 AM
+yawpos b6d9ada6 film EXIT 0 4:53:08 AM
+men.sip d132284d row-read END 4:57:19 AM:       Tests  5 passed (5)
+sipcuts tool START 4:57:32 AM

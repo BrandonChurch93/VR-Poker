@@ -1,0 +1,6 @@
+record keys ['i', 'ch', 'Y', 'yaw', 'u', 'C', 'drawn'] {'i': 'int', 'ch': 'list', 'Y': 'float', 'yaw': 'float', 'u': ['R', 'L', 'H'], 'C': 'list', 'drawn': 'str'}
+rough b6d9ada6 (the same list, the body before the form) against the build: 21348 records; 0 with another drawn yaw, the most 0.000000 deg
+film b6d9ada6 (the same list, the body before the form) against the build: 21348 records; 0 with another drawn yaw, the most 0.000000 deg
+rough farthest, mm: right wrist 0.000000, left wrist 0.000000, the hold's point 17.999 (look -3.0 sip.1 C36 record 1); records with the hold's point moved over 0.01 mm: 2322
+film farthest, mm: right wrist 0.000000, left wrist 0.000000, the hold's point 17.999 (look -3.0 sip.1 C36 record 1); records with the hold's point moved over 0.01 mm: 2322
+rough, bb21df51 (six sixths) against b6d9ada6 (the list), the SAME body: records with another drawn yaw 4630, the most 3.01 deg; farthest with the turn taken off by the model, mm: right wrist 0.610, left wrist 0.610, the hold's point 0.600
