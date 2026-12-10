@@ -958,3 +958,12 @@ State at 12:29 PM MT, Dec 9:
   part. Nothing built; no bar moved; the ONE build unspent.
 - 6:20 AM MT, Dec 10: job 1082 written (not yet read): one young look from the seat's eye at the game's size, the standing rough drawn in
   the old page tree j2 and in the new j3 (bfa3d3fa), and the joined line's own rough 6d6ee6fb in j3; px that differ. Scratch; no build.
+- 6:26 AM MT, Dec 10: job 1082 read (56 s; scratch stills /dev/shm/rr3/j3): FOUND, not mended: my still tool does not hold its state in
+  the new page tree j3 (bfa3d3fa). MEASURED: with the same rough 0ede6f9a, same look, fov 70, gl, j2 against j3: 106,822 px differ,
+  3,600 of 3,600 in the px box 615,340 to 675,400; the j3 record holds no eye shapes and no eyeballs' turn (the tool's hook finds
+  no donnie_head_mount: its one string in src/world/lights.ts stands 8 times at bfa3d3fa, 6 at 2e3f4fe7, and the first is another
+  place). STATED by my look: in j3 his head faces the seat more than in j2. In j3 the standing rough against the joined line's own
+  rough 6d6ee6fb: 98 px differ (16 over 8, greatest 211), all in px 634,384 to 661,391 (by my look: his mouth). Until a new still
+  tool holds the state in j3, my page reads stay in j2 and say so. Cause of the head's other turn: UNKNOWN.
+- 6:26 AM MT, Dec 10: B5849 arrived 6:21 AM: (3) N's table on all seven bars in memory, no build; (4) then the rough ears the same.
+  New reader rule_n_other_bars_in_memory.py and job 1083, committed before they run; numbers not read yet.
