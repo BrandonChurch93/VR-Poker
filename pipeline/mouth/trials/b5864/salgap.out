@@ -1,0 +1,21 @@
+==== film
+   car.film.glb: 5,378,748 B, sha256 120129b4, git blob 6fe1e593; head shape 'head': 26,221 points, 49,288 triangles, 70 shapes; the piece's points 2,366 (rows 23855..26220)
+   tip.sal-head.film.glb: 5,451,236 B, sha256 a461f884, git blob b0697561; head shape 'head': 26,221 points, 49,288 triangles, 70 shapes; the piece's points 2,366 (rows 23855..26220)
+   differing head rows 204 (rows 543..9948): the nearest piece row at rest 36.32 to 46.52 mm, middle 42.94; under 0.001 mm 0, under 1 mm 0, under 2 mm 0, under 5 mm 0, under 10 mm 0
+   mouthSmileLeft: differing head rows 98; the head's step there: carried 6.926 mm greatest, the tip's 7.080; nearest piece row at rest 36.32 to 46.33 mm
+      none of them has a piece row on it at rest
+      the greatest: head row 3770 (0.158 mm between the files): its step carried [0.42, 6.09, 1.22], the tip's [0.42, 6.24, 1.22] mm; nearest piece row 25917 at 42.90 mm, whose step is [1.66, 3.71, -0.39] mm in both files: True
+   mouthSmileRight: differing head rows 106; the head's step there: carried 6.643 mm greatest, the tip's 7.170; nearest piece row at rest 36.86 to 46.52 mm
+      none of them has a piece row on it at rest
+      the greatest: head row 1516 (0.569 mm between the files): its step carried [-0.33, 5.09, 1.53], the tip's [-0.33, 5.65, 1.53] mm; nearest piece row 25926 at 42.94 mm, whose step is [-2.62, 3.99, -0.71] mm in both files: True
+==== rough
+   car.rough.glb: 3,354,136 B, sha256 d0c8a901, git blob 523eaa32; head shape 'head.001': 6,525 points, 11,709 triangles, 70 shapes; the piece's points 583 (rows 5942..6524)
+   tip.sal-head.rough.glb: 3,397,200 B, sha256 b59581fc, git blob f7e0655d; head shape 'head.001': 6,525 points, 11,709 triangles, 70 shapes; the piece's points 583 (rows 5942..6524)
+   differing head rows 43 (rows 0..3401): the nearest piece row at rest 0.00 to 11.14 mm, middle 4.79; under 0.001 mm 2, under 1 mm 2, under 2 mm 5, under 5 mm 22, under 10 mm 39
+   jawOpen: differing head rows 37; the head's step there: carried 11.115 mm greatest, the tip's 4.653; nearest piece row at rest 1.90 to 11.14 mm
+      none of them has a piece row on it at rest
+      the greatest: head row 85 (13.377 mm between the files): its step carried [0.0, -10.8, -1.98], the tip's [0.0, 2.57, -2.24] mm; nearest piece row 6471 at 6.59 mm, whose step is [0.0, 4.91, -2.27] mm in both files: True
+   sal_laughUpperLip: differing head rows 19; the head's step there: carried 0.000 mm greatest, the tip's 3.032; nearest piece row at rest 0.00 to 6.59 mm
+      of them with a piece row on them at rest 2 (piece rows [6479, 6481]): apart at weight 1: carried 0.000 to 0.000 mm, the tip's 2.876 to 2.877 mm; pairs over 0.001 mm apart: carried 0, the tip's 2
+      the greatest: head row 0 (3.032 mm between the files): its step carried [0.0, 0.0, 0.0], the tip's [0.0, 2.99, 0.5] mm; nearest piece row 6479 at 1.90 mm, whose step is [0.0, 0.0, 0.0] mm in both files: True
+salgap.py: a read alone; nothing built, fitted, drawn or changed
