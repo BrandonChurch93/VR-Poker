@@ -1035,6 +1035,37 @@ unread). Red with a reading that pass on the standing pair: 20:
 (23 pass on the standing pair): the eyes' and lids' rows; chains
 5, 6, 7 on film are queued and run.
 
+### n1 reads under the standing film on one row (5:51 PM MT, Dec 9)
+
+MEASURED by files (a9d4c9e90; proof
+trial_n1_shaded_normals_off_by_point_at_the_laughs_peak_film_against_the_standing_film.json;
+the row's own reading shape_normals_at_the_laugh_and_the_blink.json
+in the clone's folder and in n1's copy). Row: "Donnie's skin is
+shaded by the moved surface's normal under a face (B2266 (5)),
+film: in the lips' band at the laugh's peak" (bar: mean 5 deg or
+less, 5 in 100 or fewer off by over 20 deg). Red on both.
+
+| | standing ecafd11e | n1 e0478455 |
+|---|---|---|
+| skin points the face moves in the band | 799 | 799 |
+| mean off, deg | 27.62 | 27.7 |
+| off by over 20 deg | 451 | 451 |
+| off by over 30 deg | 239 | 243 |
+
+- The place under the face differs at 4 points; the shaded normal
+  differs at 0 points; the off differs by 0.05 deg or more at 7
+  points, all in the band, +62.84 deg in sum: 3068 (+16.97), 2996
+  (+15.94), 2918 (+12.47), 2995 (+6.30), 2852 (+5.86), 3149
+  (+4.97), 3215 (+0.32).
+- On each of the seven the off is the surface's turn to within
+  0.5 deg on both heads: the shaded normal there is the rest's.
+- The blink's row and the rough's two rows: the same on both.
+- By B4920 a trial that reads under the standing head on a row
+  does not place. Told to the lead by name at 5:49 PM. No bar is
+  written and nothing is built before his word. n1's bar L2 (the
+  normals the same) was mine and is what holds the shaded normal.
+
+
 ## The saw-teeth of row 4: the second mouth's forecast (3:49 PM MT)
 
 STATED by the second mouth (his mail 189, forecast.py, by sum,
