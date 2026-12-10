@@ -3416,7 +3416,7 @@ The tool's check on itself: its standing cells and its cells before the first pa
 
 THE PASSES, MEASURED by the tool's print: 6 passes run; the places whose moves were multiplied by 0.75 were 16, 11, 9, 6, 4
 and 4 of the 33 moved places; the mirrored 26.3 cell of ours nearer over 3 mm read 530, 511, 500, 492, 484, 483 before the
-passes 1 to 6 and 482 after the sixth; the mirrored 13.3 cell read 1,976 and 1,935 before passes 1 and 2 and stood under
+passes 1 to 6 and 482 after the sixth; the mirrored 13.3 cell read 1,976 and 1,935 before passes 1 and 2 and stood not over
 standing from pass 3 on. No point's move fell under a tenth of rule QH's (0 of 36); mean move 0.769 mm (QH's 1.056 mm).
 
 | bar | the forecast QH3 | reads |
@@ -3439,3 +3439,28 @@ page's rows on both drawers) read on such a file; UNKNOWN whether a reader sees 
 By the words pushed before the count and by B5863 (1), B5878 (3), B5893 (4): the count is mailed to the lead; rule QH3 is
 worded above; NOTHING is built without the lead's word; the ONE build stays unspent; no bar is moved. The rough hairline
 stays NOT MET by name on 0ede6f9a (29 of his seen points over 3 mm, greatest 3.44 mm).
+
+## 3:12 PM MT, Dec 10: the film ears: ONE more forecast by counts (rule RHF3), words pushed BEFORE the count; NO build, no film byte changes
+
+Why: the hairline's forecast QH3 read met on all five bars by count at 3:10 PM with holds from the seats by passes. Rule RHF
+on the film ears (1:25 PM) read red on bars 4 and 5 alone, by 7 px and 1 px, and held nothing from the seat. This is the same
+kind of forecast, a count alone (B5863 (1)). It builds nothing; a build on the film would change a film byte, which B5784
+forbids for the ONE build as it stands; whether one is made is the lead's to rule.
+
+THE FORECAST, rule RHF3, in words (in memory alone; the film ecafd11e alone; no head file written): rule RHF as at 1:22 PM
+(cap 1.00 mm). Then passes, at most 16: the four seat reads (26.3 and 13.3, each again mirrored) are counted with the moves as
+they stand. The sixteen cells of bars 4 and 5 are, in each read and at each ear, the px of ours nearer over 3 mm and the px of
+his nearer over 3 mm. If no cell stands over its standing count the passes end. Else, for each cell over standing, each px in
+the cell now and not at standing (came) and each px in it at standing and not now (went) is given to the moved places that are
+corners of the head triangle in front in that px; a place's gain is came less went over the cells that stand over standing in
+that pass; the moves of the places with a gain over 0 are multiplied by 0.75; the holds of RHF are run again; the next pass
+begins. The passes also end when no moved place has a gain over 0. Nothing else would move: no shape, no normal, no paint, no
+index, no other draw.
+
+THE BARS: the five of 4:20 AM for the film ears, word for word, not moved (as written at 1:22 PM above).
+Not read by a count (they need a file): the film's bars on points, bytes and draws; the rows.
+If a bar reads red: I write which and by how much; no further rule of this kind is worded; nothing is built. If every bar
+reads met: I mail the count; nothing is built without the lead's word.
+STATED beforehand: whether RHF3 meets all five is UNKNOWN before the count. A check of the tool on itself: its standing
+cells and its cells before the first pass must read as job 1140's for rule RHF (seat 13.3, his left, his nearer over 3 mm:
+283 against 276; mirrored 13.3, his right: 430 against 429).
