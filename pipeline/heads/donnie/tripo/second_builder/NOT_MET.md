@@ -2101,7 +2101,7 @@ cannot carry the film's triangles there; and where b3 did carry them, the triang
 x and y; that is a new trial with bars of its own, and is not worded here without the lead's word.
 Room under the bars, MEASURED before: 956 points (29,044 of 30,000), 90,224 B (9,909,776 of 10,000,000) by my sum.
 
-### b4: words and bars for a second brow trial, before any build (3:06 AM MT, Dec 10; B5770 (3))
+### b4: words and bars for a second brow trial, before any build (3:05 AM MT, Dec 10; B5770 (3))
 
 MEASURED (job 1031; `brow_move_arithmetic_on_the_points.py`, d1912ec2d; proof
 `brow_move_arithmetic_on_the_points_standing_film.json`, 0 files differing; arithmetic in memory on the standing raw film
@@ -2147,3 +2147,8 @@ Bars, written before the build, none to be moved:
 
 STATED: by the arithmetic bars 1 to 4 can be met (rule H's row above); bars 5 and 6 are UNKNOWN before a build. So ONE
 scratch build follows, `/dev/shm/t/b4.film.glb`, by a new tool file committed before it runs.
+
+FOUND while the b4 tool was tried on scratch (3:08 AM MT, Dec 10; MEASURED on scratch, the build's record will carry it): the
+standing raw film's draw "head" holds triangles of area under 0.000001 mm2 that no brow move touches: 1,259 at rest (1,199,
+1,031, 960, 1,076, 1,062 at the five brow shapes; 81 at the laugh's peak). UNKNOWN which part they lie in (not read). A found
+thing, on this list by name, not mended. The b4 rule looks only at triangles with a moved corner; that gives rule H's moves.
