@@ -12,13 +12,15 @@
 # r    : NO draw: the readers of record on the step's seat rest still (lips_line_rest.py, upper_lip_red_row.py; film's still the placed pair's held
 #        still, carried) and lp_px.py (px that differ outside and inside the mouth box against the held stills of the placed pair). For S: lp_px.py alone.
 # end  : deletes the copies and the link; prints the count of copies of approved pictures outside the game's tree.
+#        The count: files and links under /tmp, /dev/shm and /home/user/workspace whose path holds references/approved/ or whose name begins 'VR Poker - R',
+#        less the game tree, the clone's own references/approved and the clone's own references/drafts (38 files the repo itself tracks, found by the first count).
 T=/tmp/vh/tip; LP=/tmp/vh/linepaint5; L=/tmp/vh/ladder; P=$T/pipeline/heads/vince/presets.json; CL=/home/user/workspace/VR-Poker; W=/dev/shm/vh_w; AP=/dev/shm/vh_appr5; HEADF=$LP/pair/vince-head.rough.glb; export PYTHONDONTWRITEBYTECODE=1
 CAMS='close=0,1.25,0.898,-0.827,1.26,0,13.3;seat=0,1.25,0.898,-0.859,1.23,0,70'
 py () { ( ulimit -v 3000000; python3 -B "$@" ); }
 free_line () { echo "$1 $(TZ=America/Boise date '+%-I:%M:%S %p'): mem avail $(free -m | awk 'NR==2{print $7}') MB; root free $(df -BM / | awk 'NR==2{print $4}'); shm free $(df -BM /dev/shm | awk 'NR==2{print $4}')"; }
 busy () { if pgrep -f 'chrome|vitest|vite |tsc|gate5|tar -xz' >/dev/null; then echo "REFUSED: another run stands"; exit 9; fi; }
 floor () { rf=$(df -BM / | awk 'NR==2{print $4}' | tr -d M); [ "$rf" -ge 1600 ] || { echo "STOP: root free $rf MB is under 1,600"; exit 8; }; }
-count () { find /tmp /dev/shm /home/user/workspace \( -path /tmp/vh/game -o -path $CL/references/approved \) -prune -o \( -path '*references/approved/*' -o -name 'VR Poker - R*' \) \( -type f -o -type l \) -print 2>/dev/null | wc -l; }
+count () { find /tmp /dev/shm /home/user/workspace \( -path /tmp/vh/game -o -path $CL/references/approved -o -path $CL/references/drafts \) -prune -o \( -path '*references/approved/*' -o -name 'VR Poker - R*' \) \( -type f -o -type l \) -print 2>/dev/null | wc -l; }
 after () { rm -rf "$W" /tmp/vh/w /tmp/playwright* /tmp/.org.chromium* 2>/dev/null
   echo "game tree: HEAD $(git -C /tmp/vh/game rev-parse HEAD); status [$(git -C /tmp/vh/game status --short | tr '\n' ';')] | clone status [$(git -C $CL status --short | tr '\n' ';')] | the export's head files: film $(git hash-object --no-filters $T/public/assets/men/vince-head.film.glb) rough $(git hash-object --no-filters $T/public/assets/men/vince-head.rough.glb)"; }
 case "$1" in
