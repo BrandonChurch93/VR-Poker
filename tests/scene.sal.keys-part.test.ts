@@ -33,6 +33,26 @@
 // at the touch stays at or under STEPS.touchMostM, 30 mm from where the keys lie (on 6d94b5d7: 28.4 mm on seed 3,
 // 8.0 mm on seed 7). (e) stands as the red test (5813c33d) and is not loosened. A rise of either number is said
 // as a rise beside the result, also where it stays under its bar.
+// THE MONEY (the lead's B5664 (1), Dec 9, 2026, 10:25 PM MT: "The little finger inside his money ...: a fault, yours to
+// mend, as a trial on the keys trial's branch ... bars in a words-only commit, your numbers: no bone of the hand under
+// the top of his pile at any age of the part, and by the drawn skin no point of the hand inside the pile's faces on
+// film and rough; the rows green before stay green; the test seen red on the base before the build"). THESE WORDS ARE
+// PUSHED BEFORE THE ROW AND BEFORE THE BUILD. The bars, on nights 3 and 7, film and rough, on every tick of the part
+// (the action's first tick to 12 ticks after its last, ages 0 to 84):
+//   (f) THE BONES: his money is every thing of kind "stack" or "roll" the world holds as Sal's on the table. For each
+//       of the 16 bones of his right hand (hand_R and the three of each finger and of the thumb): of the pieces whose
+//       box, seen from above, holds the bone's place, the highest top; the bone stands at or over it. The count of
+//       bone-ticks under such a top is 0.
+//   (g) THE DRAWN SKIN: the hand's points are the points of his skinned meshes that hang by more than half their
+//       weight on those 16 bones, placed as drawn (morphs and bones). A point is inside a piece when it stands more
+//       than 0.1 mm (room for the sum) inside all six faces of that piece's box. The count of point-ticks inside is 0.
+// THE BASE, MEASURED on 5eede4bd before these words (scratch read, the same sums): (f) 31 bone-ticks on seed 7 (ages 51
+// to 65, the least 49.1 mm under, little_3_R at age 58) and 35 on seed 3 (ages 50 to 65, the least 55.1 mm under),
+// film and rough the same; (g) with no room: film 1,756 point-ticks on seed 7 and 1,890 on seed 3, rough 600 and 640
+// (ages 46 to 66; and one point 0.4 mm inside at age 5 on seed 7, film and rough, which (g) counts too).
+// WHAT THE MEND MAY NOT MOVE: (a) to (e) stay MET by the expects below as they stand; no limit of this file is changed
+// by the mend or with it; the hold's height (KEYS_HOLD_OVER_M) is not changed (B5544). A rise of the hold's largest
+// step or of the hold's distance at the touch is said as a rise beside the result, also where it stays under its bar.
 // Printed, no bar: the lowest right-hand bone over the felt; how far the hold is from where it rested, at the end.
 import * as THREE from "three";
 import { afterEach, describe, expect, it } from "vitest";
