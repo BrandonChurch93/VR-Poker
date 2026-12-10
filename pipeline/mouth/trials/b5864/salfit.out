@@ -1,0 +1,46 @@
+==== film
+   the mouth's box (the record's lipLoop.boxMm): x -39.6..39.3, y -89.5..-73.1, z 30.2..54.3 mm; the tip's record names the fitted-to head sha256 d8ca9014 of 7396dda57
+   in.film.glb: 9,426,848 B, sha256 d8ca9014, git blob f78a8a06; head shape 'head': 37,534 points, 51,778 triangles, 69 shapes; no piece of mine
+   car.film.glb: 5,378,748 B, sha256 120129b4, git blob 6fe1e593; head shape 'head': 26,221 points, 49,288 triangles, 70 shapes; the piece's points 2,366 (rows 23855..26220)
+   tip.sal-head.film.glb: 5,451,236 B, sha256 a461f884, git blob b0697561; head shape 'head': 26,221 points, 49,288 triangles, 70 shapes; the piece's points 2,366 (rows 23855..26220)
+   carried against the tip's: the same counts of points, triangles and piece points: yes; the triangles' rows the same: True; shape names the same: True
+   the head's rows (not the piece's): 23,855; in the box 814; in the box widened by 10 mm 1,168
+      differ by over 0.001 mm (rest or any shape): whole 204; in the box 0; in the box widened by 10 mm 0; at rest alone: whole 0, in the box 0
+      greatest at rest 0.000 mm (row 0, x -0.6, y -70.8, z 53.5; in the box: False); greatest in a shape 0.569 mm (mouthSmileRight, row 1516, x -41.4, y -8.8, z 28.4; in the box: False)
+      shapes with a differing row: 2 of 70: mouthSmileRight 106 rows (0 in the box), 0.569 mm; mouthSmileLeft 98 rows (0 in the box), 0.158 mm
+   the piece's rows: 2,366; in the box 336; in the box widened by 10 mm 1,047
+      differ by over 0.001 mm (rest or any shape): whole 0; in the box 0; in the box widened by 10 mm 0; at rest alone: whole 0, in the box 0
+   which of my rows read them: triangles of the piece sewn to the head 0; the head's rows they hold 0; of those differing 0
+   COLOR_0: rows differing by over 0.0001: head 0 (in the box 0), piece 0; greatest 0.0000
+   NORMAL: rows differing by over 0.0001: head 0 (in the box 0), piece 0; greatest 0.0000
+   TEXCOORD_0: rows differing by over 0.0001: head 0 (in the box 0), piece 0; greatest 0.0000
+   _PART: rows differing by over 0.0001: head 0 (in the box 0), piece 0; greatest 0.0000
+   other shapes of the file whose numbers differ: ['head']; only in one: []; json keys whose text differs: ['bufferViews', 'buffers']; mouthInside the same: True; head shape's extras keys differing: []
+   against the head it was fitted to (d8ca9014), carried: head rows in the box 814; standing over 0.001 mm from every point of it 333, greatest 1.000 mm
+   against the head it was fitted to (d8ca9014), the tip's: head rows in the box 814; standing over 0.001 mm from every point of it 333, greatest 1.000 mm
+==== rough
+   the mouth's box (the record's lipLoop.boxMm): x -39.0..40.0, y -90.5..-73.9, z 30.7..54.3 mm; the tip's record names the fitted-to head sha256 c48cb2a3 of 7396dda57
+   in.rough.glb: 3,890,096 B, sha256 c48cb2a3, git blob 11c9be6f; head shape 'head.001': 6,975 points, 12,366 triangles, 69 shapes; no piece of mine
+   car.rough.glb: 3,354,136 B, sha256 d0c8a901, git blob 523eaa32; head shape 'head.001': 6,525 points, 11,709 triangles, 70 shapes; the piece's points 583 (rows 5942..6524)
+   tip.sal-head.rough.glb: 3,397,200 B, sha256 b59581fc, git blob f7e0655d; head shape 'head.001': 6,525 points, 11,709 triangles, 70 shapes; the piece's points 583 (rows 5942..6524)
+   carried against the tip's: the same counts of points, triangles and piece points: yes; the triangles' rows the same: True; shape names the same: True
+   the head's rows (not the piece's): 5,942; in the box 528; in the box widened by 10 mm 814
+      differ by over 0.001 mm (rest or any shape): whole 43; in the box 4; in the box widened by 10 mm 43; at rest alone: whole 0, in the box 0
+      greatest at rest 0.000 mm (row 0, x -2.0, y -72.7, z 54.1; in the box: False); greatest in a shape 13.377 mm (jawOpen, row 85, x -21.4, y -71.2, z 48.1; in the box: False)
+      in the box alone: greatest at rest 0.000 mm, greatest in a shape 2.877 mm (sal_laughUpperLip)
+      shapes with a differing row: 2 of 70: jawOpen 37 rows (0 in the box), 13.377 mm; sal_laughUpperLip 19 rows (4 in the box), 3.032 mm
+   the piece's rows: 583; in the box 121; in the box widened by 10 mm 236
+      differ by over 0.001 mm (rest or any shape): whole 206; in the box 35; in the box widened by 10 mm 91; at rest alone: whole 0, in the box 0
+      greatest at rest 0.000 mm (row 5942, x 12.7, y -59.1, z 37.5; in the box: False); greatest in a shape 0.628 mm (sal_laughLowerRow, row 6163, x 16.0, y -100.2, z 31.2; in the box: False)
+      in the box alone: greatest at rest 0.000 mm, greatest in a shape 0.628 mm (sal_laughLowerRow)
+      shapes with a differing row: 1 of 70: sal_laughLowerRow 206 rows (35 in the box), 0.628 mm
+   which of my rows read them: triangles of the piece sewn to the head 0; the head's rows they hold 0; of those differing 0
+   the other differing head rows in the box (4): the nearest piece row at rest 0.00 to 2.59 mm, middle 0.85; under 1 mm 2, under 2 mm 3, under 5 mm 4; nearest of all: piece row 6479 to head row 3378
+   COLOR_0: rows differing by over 0.0001: head 0 (in the box 0), piece 0; greatest 0.0000
+   NORMAL: rows differing by over 0.0001: head 0 (in the box 0), piece 0; greatest 0.0000
+   TEXCOORD_0: rows differing by over 0.0001: head 0 (in the box 0), piece 0; greatest 0.0000
+   _PART: rows differing by over 0.0001: head 0 (in the box 0), piece 0; greatest 0.0000
+   other shapes of the file whose numbers differ: ['head.001']; only in one: []; json keys whose text differs: ['accessors', 'bufferViews', 'buffers']; mouthInside the same: True; head shape's extras keys differing: []
+   against the head it was fitted to (c48cb2a3), carried: head rows in the box 528; standing over 0.001 mm from every point of it 172, greatest 1.000 mm
+   against the head it was fitted to (c48cb2a3), the tip's: head rows in the box 528; standing over 0.001 mm from every point of it 172, greatest 1.000 mm
+salfit.py: a read alone; nothing built, fitted, drawn or changed
