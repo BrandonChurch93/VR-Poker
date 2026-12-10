@@ -90,3 +90,23 @@ the one print above, by the same action and the same size); browser files; the h
 The logs: stills/table_builder_twenty, commit 86487ed925a55e59f99b6b814b99b53dfdbd3a44, folder
 stills/table_builder_twenty/b5949/: loose.fef89216.s1.log to .s16.log (no .s2), tools/zz_loose.test.ts,
 tools/loose.sh.
+
+## The bars for a mend, on paper before any build (no build before the lead rules which way)
+
+1. A row in a file of its own, tests/table.fandown.test.ts, not skipped and not marked: the night of
+   seed 16 with the men's own givers, played to tick 14,800, every thing as drawn: 0 steps over 60 mm by
+   the table. It is pushed before the build and shown red on the tree the build lies over (today: 5 steps
+   on tick 14,772, the largest 61.0 mm).
+2. The whole night of seeds 4, 6, 10 and 16 by the probe: 0 steps over 60 mm by the table (today 2, 3, 3
+   and 7).
+3. The whole night of the other twelve seeds from 1 to 16: 0 steps over 60 mm, and the largest step of
+   each night no higher than today (the table above; the highest 59.7 mm on seed 3).
+4. The 16 seeds with the made-up giver: 0 moves over 60 mm; the print no higher on any line.
+5. The table's group otherwise as it reads on the tree the build lies over; tsc 0; `new WeakMap` in
+   src/scenes/table 4.
+6. No test line is changed, no limit is lengthened, the 60 mm stays. If a row that reads the 12 ticks of
+   the way goes red by the build: numbers only, and no further build.
+
+By sums for the first way (the way down begins one tick later): on the laying tick the card goes with
+the hand, 46.0 mm; then 24.3 mm a tick; on the hand's next step 8/12 of 45.8 mm with 24.3 mm, 54.8 mm at
+the most; then 4/12 of 45.7 mm with 24.3 mm, 39.5 mm at the most. The way down takes 13 ticks, not 12.
