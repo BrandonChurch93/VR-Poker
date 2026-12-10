@@ -426,3 +426,40 @@ middle; the measured sleeve, 10 mm asked; reach at or under 0.56 m). Columns eve
   past the felt's edge (517 mm). So as the table stands the camera has no place within reach for these two starts
   either. With the glass left out the places from x 175 to 400 near z 275 to 330 are not read by him: UNKNOWN, and
   his to read if the lead asks it.
+
+## The index on show against its curl (a read, 22:13 MT Dec 9; no hold built, nothing named)
+
+MEASURED by me, by the sum on the shop's scratch tree (03a3a855), then on the drawn skin of both tiers. Only the
+index's curl on show is changed; the hand's place, turn and the four other curls are each start's own, so the palm,
+the four holding tips, the places and the reach read as before.
+
+- Seed 41 starts 2 and 4, curl 0.30 to 0.70 in steps of 0.04: the tip's middle over the camera's skin falls from 20.9
+  to 8.1 mm (start 2) and from 24.9 to 6.4 mm (start 4). It reads 9.5 to 15.6 mm from curl 0.423 to about 0.62
+  (start 2) and from 0.447 to about 0.58 (start 4). The tip's move at the press, in all, falls with the curl: 25.6
+  and 23.3 mm at the least curl, 8.6 mm at 0.62 (start 2), 10.4 mm at 0.58 (start 4); (C7) asks 8 mm.
+- The least curl (to 0.002) at which the index on show reads 15.6 mm or less, each start that closes clear:
+
+  | start | curl, the start's | curl at 15.6 mm | move toward the top, mm | move in all, mm | tip at the press, mm |
+  |---|---|---|---|---|---|
+  | seed 21 start 4 | 0.281 | 0.327 | 7.4 | 34.3 | 8.2 |
+  | seed 41 start 2 | 0.371 | 0.423 | 6.8 | 25.6 | 8.8 |
+  | seed 41 start 4 | 0.432 | 0.447 | 8.4 | 23.3 | 7.3 |
+  | seed 32 start 4 | 0.317 | 0.445 | 8.8 | 23.5 | 6.8 |
+  | third-ranked | 0.377 | 0.420 | 8.1 | 21.4 | 7.5 |
+
+- On the drawn skin at that curl, film and rough, all five: 0 points inside the camera on show and at the press; the
+  index closes clear from 0 (its last joint's skin 9.3 to 9.5 mm off on show, 0.6 to 2.5 mm off at the press); the
+  five close together clear (least 0.1 mm, seed 41 start 2, as before); the press's way clear; the open hand's way in
+  clear.
+- The sum's own ask of 9 mm toward the top (SOLVE_B5543.md's words) is missed by 0.2 to 2.2 mm on all five. It is the
+  sum's term and no row; (C7)'s 8 mm in all is held by the sum on all five (21.4 mm at the least). (C7) on a draw:
+  UNKNOWN, no hold is built.
+- Two bounds meet here. SOLVE_B5543.md's words have the index at rest 15.5 mm or more off the skin; my reports hold
+  the index on show to 15.6 mm at most. Together they leave 0.1 mm. The row (C19) as written in
+  tests/hands.camera-tips.test.ts binds the four tips that hold and frees the index ("The index PRESSES: it is free of
+  this row"); the 15.6 mm on the index on show is the holding tips' number carried in my reports. Which of the two
+  bounds rules the index on show is the lead's to say.
+- Unchanged by this: the reach NOT MET on every start (least 0.663 m against 0.56); the palm on the third-ranked hold
+  19.2 mm against 12.6; places by the measured sleeve 0 of 61 on the four starts, 1 on the third-ranked.
+
+Prints: /tmp/wp/wrap/idx/sweep.txt, idx/bis.txt, idx/at_TAG.txt, kskin_XTAG.txt.
