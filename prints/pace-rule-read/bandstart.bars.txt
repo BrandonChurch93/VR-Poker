@@ -1,0 +1,100 @@
+THE BAND'S START AT A LOOK'S CHANGE: THE LEAD'S READING, MINE, THE SMALLEST MEND I SEE, ITS FORECAST AND ITS BARS
+(the lead's B5603 (3), Dec 9, 2026; written 8:43 PM MT by a clock read; words only, before any build; men_glass_holds_builder)
+
+Code read: 16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950 (the TEST commit) and da87694ef7d5b457f66983f2e004dc8608cf6fb0 (the read-back
+build, named to no one). The three rows: tests/men.pacestep.test.ts on b3b2c01baa416900fa6aa0c587d1c75c812fb6a3 (da87694e plus the
+nights' rows), red there one whole step each. STATED = read in the code; MEASURED = a number I read from a run or its files.
+
+1. THE LEAD'S READING (B5603 (3)): "on a look's first tick the band is laid about the turn as it was drawn on the tick before, not
+   about the look's from-point." MY READING OF THE CODE: that is what the pace's own header asks (src/scenes/men/drawn.ts line 58:
+   "where it stood on the step before the action's first"), and it is what would mend the three steps. But it CANNOT BE WRITTEN IN
+   THE MEN'S FILES with the slice as it is, and I build nothing that claims it. The ground, by file and line (STATED):
+   a. The drawer keeps nothing from one drawing to the next; all it has of his look on a tick is his slice of that tick
+      (src/core/world.ts lines 364 to 397: lookPoint, lookFromPoint, lookFromEyes, lookFromShoulders, lookFromStand, lookSince,
+      lookUntil, lookVariant).
+   b. On the tick a look begins the engine writes every one of those anew (src/scenes/sal/puppet/system.ts lines 361 to 375). The
+      look before is gone from the slice: its point, its three from-points, its first tick. `Before` (world.ts lines 248 to 252)
+      keeps the action before, its line and their ticks, and nothing of a look.
+   c. The one number left of the look before is lookFromShoulders: where the OLD look's shoulders aimed ON the tick of the change
+      (src/faces/live.ts lines 515 to 532, lookFromNow, called "BEFORE it writes the new look"). That is the old look's OWN turn at
+      the change. It is not the turn that was drawn on the step before: the old look was never drawn on the tick of the change, and
+      the drawn turn of the step before is the old look's own turn of THAT step, held to the pace. Both are functions of the fields
+      of (b) that were overwritten.
+   d. Read back before lookSince with today's slice, the faces answer the from-point again (live.ts lines 504 to 511: each part's
+      share is eased from tick - lookSince; that the ease of a share under 0 is 0 I did not read: UNKNOWN). So the read-back of
+      da87694e cannot walk past a look's first tick either; that is why its three rows are red there.
+   So on the three steps (the numbers MEASURED from the steps' files of 16fbd8cb, degrees; a count, not a proof):
+      P1 Vince, seed 1987, idle.0, action and look both begun on tick 29660. Step before: the old look's own 1.1842, drawn 1.1842
+         (not held). From-point 2.0083. The old look's own turn went 0.8241 in the one step that was never drawn under it.
+      P2 Donnie, seed 1987, play with his chain.0 since 62232, look begun 62244. Step before: own 3.1199, drawn 0.7500 (held about
+         0.0000, the band 0.75). From-point 4.1598; the new look's own on its first tick 4.8470.
+      P3 Donnie, seed 2, laugh.2 since 48068, look begun 48072. Step before: own 3.3327, drawn 4.4775 (held about 4.7275, the
+         band 0.25). From-point 1.5662; the new look's own on its first tick 1.4416.
+   In none of the three does the slice of the look's first tick hold the drawn turn of the step before (1.1842, 0.7500, 4.4775),
+   nor the turn the action was paced from (P2 0.0000, P3 4.7275), nor anything they could be reckoned from.
+
+2. WHAT I DO NOT OFFER, AND WHY (STATED):
+   a. The drawer remembers the turn it drew last. A still drawn alone at a tick would then differ from the running page at that
+      tick, and src/scenes/men/headsum.ts could not sum the body's read (B4700 (4)). Not offered.
+   b. The engine asks the built man what he drew. The world would then hang on a drawer and its tier. Not offered.
+   c. Any other form in the men's files alone. Whatever it draws on the look's first tick is a function of the new slice, and what
+      was drawn the step before is a function of fields the new slice does not hold; no such form can keep the step between them
+      to the band's widening but by chance (where the old look stood still and nothing was held). I name none as a mend.
+
+3. THE SMALLEST MEND I SEE. It is OUTSIDE your fourth bar (it writes in src/core and in Sal's puppet), so I do not build it
+   without your word and the owners'.
+   a. THE SLICE KEEPS THE LOOK BEFORE. src/core/world.ts: one new field of a man's slice, the looks before this one, newest
+      first, each whole as the faces read a look (lookPoint, lookFromPoint, lookFromEyes, lookFromShoulders, lookSince,
+      lookVariant, and the tick it ended), kept as beforesLong is kept (world.ts lines 344 to 357: for as long as a pace that was
+      on can still be read, 43 puppet steps). src/scenes/sal/puppet/system.ts at lines 361 to 375 (and 568 to 574): before the new
+      look is written, the old one is put at the head of that list. Nothing in src/faces: the men's code lays the old look's fields
+      over a copy of the slice and asks the faces' reader as it does now (as it already lays an action before over the slice:
+      src/scenes/donnie/built/man.ts line 404, stPrev). How many looks deep it must go inside 43 steps: UNKNOWN, not counted.
+   b. IN THE MEN'S FILES (src/scenes/donnie/built/man.ts lines 433 to 436, src/scenes/vince/built/man.ts lines 483 to 486 on
+      16fbd8cb; da87694e 436 to 439 and 486 to 489; the same read in src/scenes/men/headsum.ts in the same commit, B4700 (4)):
+      where the look began on or after the action's first tick and the slice names the look that was on at the tick before the
+      action's first, "before" is read at that tick under THAT look, by the lines that read it today when the look began before
+      the action; and a step read back before lookSince (da87694e) is read under the look that was on then. So "before" no longer
+      changes when the look does, and the band goes on counting from the action's first step. A slice without the list draws as
+      today. src/scenes/men/reach.ts line 142 (lookTickBefore) is not changed: the reach's own start is another read (B1586 (1)).
+
+4. FORECAST for the three rows under 3 (reckoned by hand from the numbers of 1; not run):
+      P1 tick 29660: before 1.1842, the band 0.25, the look's own 2.0071 -> drawn 1.4342; the step moves 0.2500.
+      P2 tick 62244: before 0.0000; the step before drawn 0.7500 on the base and 0.5000 on da87694e; the look's own 4.8470 ->
+         the step moves 0.2500 (drawn 1.0000 on the base's pace; 0.7500 on the read-back's if it goes on a quarter a step).
+      P3 tick 48072: before 4.7275, the band 0.50, the look's own 1.4416 -> drawn 4.2275; the step moves 0.2500.
+   Each lies ON the bar, so "0.25 or under" hangs on the row's PACE_WITHIN_DEGREES. The steps after each (the turn catching up
+   with a look that stands 0.6 to 3.8 degrees off) are NOT forecast: UNKNOWN until read.
+
+5. BARS for 3, said before any build; none is a bar moved:
+   B1 the three rows of the nights (as they are in b3b2c01b, unmarked) at 0.25 or under, seen red first on b3b2c01b.
+   B2 the 185 starts no worse than they read on da87694e: every row of tests/men.pacestep green there stays green; the turn's
+      most beside the base stays 0.8453 degree (Vince) and 0.5733 (Donnie) or under.
+   B3 no row of the men's group changes state but those three (the group whole, once, the disk printed before it).
+   B4 YOUR BAR "nothing written in src/faces, src/core or Sal's puppet": NOT MET by this mend by its nature, by name: one field in
+      src/core/world.ts and its writing in src/scenes/sal/puppet/system.ts. Nothing in src/faces.
+   B5 the world's other fields do not move: on the two nights (seeds 1987 and 2) every field of every slice but the new one is
+      the same on every tick as on the commit before (the owners' rows of the engine stay as they are).
+   B6 a slice of the old kind (no list) draws the same to the last bit as the commit before; and on the nights every whole step
+      whose look began before its action and that reads back no step under another look draws the same; the lines that differ
+      are counted and printed.
+   B7 a still drawn alone at a tick is the running page's at that tick (nothing kept in the drawer); the rows that hold it stay
+      green by B3.
+   B8 the cost per drawing printed beside the base's (0.506 and 0.541 ms) and da87694e's (0.634 and 0.865); no bar.
+
+6. HOW MANY SUCH STEPS THE NIGHTS HAVE (a count from the steps' files already read on the two commits, whole steps, rough; a step
+   is counted where the look began on that step; "the pace on" = the file gives the step a band; "over" = the drawn turn moved
+   from the step before by more than the band widened on that step, 0.25 while the band is 2.0 or under, else 1.5, by 0.001):
+   16fbd8cb 1987 Vince: steps 30578, look changes 1092, with the pace on 462 (on the action's first tick 241, inside it 221), over the widening 13, most 1.2182 at 51936 ante.1
+   16fbd8cb 1987 Donnie: steps 30578, look changes 1269, with the pace on 797 (on the action's first tick 372, inside it 425), over the widening 17, most 4.0970 at 62244 play with his chain.0
+   16fbd8cb 2 Vince: steps 17873, look changes 639, with the pace on 254 (on the action's first tick 127, inside it 127), over the widening 6, most 1.7177 at 54448 idle.0
+   16fbd8cb 2 Donnie: steps 17873, look changes 721, with the pace on 428 (on the action's first tick 191, inside it 237), over the widening 9, most 3.6866 at 65184 play with his chain.0
+   da87694e 1987 Vince: steps 30578, look changes 1092, with the pace on 462 (on the action's first tick 241, inside it 221), over the widening 14, most 1.2182 at 51936 ante.1
+   da87694e 1987 Donnie: steps 30578, look changes 1269, with the pace on 797 (on the action's first tick 372, inside it 425), over the widening 21, most 4.3470 at 62244 play with his chain.0
+   da87694e 2 Vince: steps 17873, look changes 639, with the pace on 254 (on the action's first tick 127, inside it 127), over the widening 7, most 1.7340 at 29304 idle.0
+   da87694e 2 Donnie: steps 17873, look changes 721, with the pace on 428 (on the action's first tick 191, inside it 237), over the widening 16, most 4.4083 at 65184 play with his chain.0
+   The most by this count on seed 2 is not P3 (Donnie, tick 65184, play with his chain.0); I did not look for it and read no more
+   of it.
+
+7. WHAT I DO NEXT, not waiting: no build for (3), since the only mend I see needs lines I may not write. I go on with B5603 (4):
+   the pot's probe, the disk printed before it, then the full walk's bars.
