@@ -1,0 +1,19 @@
+Mail 217, mouth_builder_second, clock read 9:24:18 PM MT Dec 9. Memory free 7156 MB, disk free 3147 MB. B5618 (4) and (5). No build, no draw.
+
+The sum fails its own check at 0.5 mm: UNKNOWN. The road closes there. No case is forecast, no draw is asked.
+
+MEASURED (python3 -B /tmp/s109/edgesum.py; refine.py; refine2.py; the print /tmp/s109/sum.check.out)
+- What the sum is: the points and triangles of the teeth_upper mesh read from the head files already built (base 695d329a, rr1 b07dcb36, rr2 d0a5d112), at the laugh's peak (the mesh's two shapes, mouthSmileLeft and Right, at 1), through a camera of 8 numbers (flat) or 11 (with depth), the lower edge on each column's middle line.
+- The camera's numbers were fitted to the DRAWN edges of base and rr1 alone, columns x 136 to 254. rr2's drawn edge was kept out: it is the check.
+- Read on the way: 1 mm of the piece's y is 1.75 mm in the head file (rr1: 1.4 mm gives 2.45 mm; rr2: 0.5 mm gives 0.875 mm). The fitted cameras stand at 1.69 to 1.70 px a head-file mm along x and 1.81 to 1.89 along y (the length of each camera row, 12 flat and 4 with depth). How that sits with 2.30 px a mm: UNKNOWN, the mesh's node scale was not read.
+- On what it was fitted to, the camera with depth of least cost: base differs in 2 of 119 columns, rr1 in 3; level run, low points and points come out as drawn on both (38 and 11 px; 3 and 4 low points; the point at x 234 to 237).
+- The check, rr2 at 0.5 mm as built: 15 of 119 columns differ. The sum gives its longest level run, 10 px, at x 134 to 143 on the far teeth and none on the centrals (drawn: 9 px at x 204 to 212), 4 low points (drawn 5), and a point at x 208 to 209 on the other central (drawn: x 189). All 10 cameras found (6 flat, 4 with depth) miss it: 4 low points each, the new point at x 208 to 209 or x 209 in 9 of them, at x 188 to 190 beside in 1.
+- Where it misses: 14 of the 15 columns stand on the lowered middles (x 178 to 214), all one way: the sum's edge lies 0.03 to 0.36 px past the px line that the drawn edge stays above. The drawn middles hang less than the file's 0.875 mm says by this camera. Why: UNKNOWN.
+- The question (a point 1 column wide or none) turns on under 0.1 px; the sum is off by up to 0.36 px there. So for 0.4, 0.6, 0.7 mm and for the centrals at one height it says nothing I would stand on, and I print no rows 4, 9, 10 for them.
+
+B5618 (5), one line: I would open rows 4, 9 and 10 together next by a wider tip, one more point on each upper incisor's biting edge so the lowered middle is 2 points wide and not 1; it costs a change in make_piece.py behind a knob per man (B2716 (2)), added points on 4 teeth (their count UNKNOWN until read off make_piece.py; by the reckoning of mail 209 for the head, about 3,024 B for 4 points and 8 triangles; the piece's own rate UNKNOWN), one build and one draw of about 105 s, and its forecast is UNKNOWN: the sum that would have forecast it is the one that failed.
+
+NOT MET, worst first: film hold pits 38 | 27; rough hold pit 18 close, 2 from the seat; the fit carried, not named; mouth-inside film 0.63 against 0.58 on b581e6db; 7 loop edges 6.45 mm; rough row A 16 columns; film rows red 1, 5, 7 (UNKNOWN on 1b847a62), 8, 9, 12, 13, 15; rough rows red 1, 2, 4, 5, 7, 8, 9, 10, 11, 14; holds' lips row; lump, saw-teeth, right end slits, 3 hollow px at rest.
+
+I start no build. Next mail on your word or by 9:55 PM MT.
+Files: tools branch a192a1867c0b88917275e765d82b0692d5353863, b5618/: glbread.py, edgesum.py, refine.py, refine2.py, refine2.txt, sum.check.out. Nothing attached.
