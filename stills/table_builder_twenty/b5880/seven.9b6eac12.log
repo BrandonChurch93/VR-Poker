@@ -1,0 +1,1043 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.throwman.test.ts > a heavy thing thrown at a man (B2817, 6) > a thing that meets a man's post and the table's side in one piece of its way is said hit on the man: an extinguisher thrown level from before the chest at 9 m/s, and a boombox at 6 m/s, each write a hit row on Vince
+MEASURED thrown level from before the chest (0.15, 1, 0.75) toward Vince's seat:
+  extinguisher, 2.5 kg, let go at 9.00 m/s: hit on Vince 8.98 m/s at +6; landed on floor 4.01 m/s at +24; left_table on floor 0.00 m/s at +26; hit on Vince: 8.98 m/s, its middle at (-0.62, 0.94, 0.18); nearest to his seat's axis 0.289 m (his post and its own radius: 0.285 m); at rest floor (-0.64, 0.19, 0.19)
+  boombox, 3.5 kg, let go at 6.00 m/s: landed on rail 1.39 m/s at +8; hit on table 4.78 m/s at +9; hit on Vince 4.78 m/s at +9; landed on crate 2.46 m/s at +23; hit on Vince: 4.78 m/s, its middle at (-0.65, 0.90, 0.22); nearest to his seat's axis 0.307 m (his post and its own radius: 0.302 m); at rest table (-0.55, 0.60, 0.81)
+
+stdout | tests/table.throwman.test.ts > a heavy thing thrown at a man (B2817, 6) > by parts: thrown from before the chest along the line to his head at 6, 9 and 14 m/s both reach his post with a hit row on Vince of the throw's own speed to within a tenth; thrown level at 2 m/s both come down before they are there and write none
+MEASURED a boombox and an extinguisher thrown at Vince (his seat (-0.859, 0), his post 0.22 m; "his head" (-0.86, 1.20, 0.00)):
+boombox: 3.5 kg, 0.45 x 0.298 x 0.164 m; to the things a round thing of radius 0.082 m and half height 0.149 m; held with its middle at 1.00 m its underside is 99 mm over the rail's top
+  level, 2.00 m/s: landed on rail 1.39 m/s at +8; landed on felt 0.49 m/s at +22; hit on Vince: none; nearest to his seat's axis 0.686 m; at rest table (-0.31, 0.89, 0.41)
+  at his head, 5.97 m/s: hit on Vince 5.91 m/s at +9; landed on rail 1.67 m/s at +15; hit on Vince: 5.91 m/s at height 1.02 m; nearest to his seat's axis 0.306 m; at rest table (-0.37, 0.90, 0.36)
+  at his head, 8.97 m/s: hit on Vince 8.87 m/s at +6; landed on rail 1.94 m/s at +20; hit on side table 1.22 m/s at +54; landed on floor 3.84 m/s at +57; hit on Vince: 8.87 m/s at height 1.09 m; nearest to his seat's axis 0.320 m; at rest floor (0.36, 0.15, 1.02)
+  at his head, 13.97 m/s: hit on Vince 13.81 m/s at +4; hit on side table 3.42 m/s at +29; landed on floor 4.59 m/s at +41; left_table on floor 2.72 m/s at +43; hit on Vince: 13.81 m/s at height 1.13 m; nearest to his seat's axis 0.336 m; at rest floor (1.78, 0.15, 2.01)
+extinguisher: 2.5 kg, 0.13 x 0.38 x 0.13 m; to the things a round thing of radius 0.065 m and half height 0.190 m; held with its middle at 1.00 m its underside is 58 mm over the rail's top
+  level, 2.00 m/s: hit on table 2.00 m/s at +6; hit on crate 1.69 m/s at +18; landed on floor 4.01 m/s at +24; left_table on floor 0.36 m/s at +26; hit on Vince: none; nearest to his seat's axis 0.855 m; at rest floor (-0.30, 0.19, 0.72)
+  at his head, 5.97 m/s: hit on Vince 5.91 m/s at +9; landed on rail 1.43 m/s at +14; hit on Vince: 5.91 m/s at height 1.01 m; nearest to his seat's axis 0.285 m; at rest table (-0.42, 0.94, 0.32)
+  at his head, 8.97 m/s: hit on Vince 8.87 m/s at +6; landed on felt 1.77 m/s at +19; hit on rail 2.21 m/s at +19; hit on rail 1.58 m/s at +22; hit on Vince: 8.87 m/s at height 1.09 m; nearest to his seat's axis 0.299 m; at rest table (0.07, 0.93, 0.51)
+  at his head, 13.97 m/s: hit on Vince 13.81 m/s at +4; landed on side table 2.46 m/s at +28; hit on side table 2.74 m/s at +30; landed on floor 3.80 m/s at +52; hit on Vince: 13.81 m/s at height 1.13 m; nearest to his seat's axis 0.328 m; at rest floor (1.80, 0.19, 2.03)
+
+stdout | tests/table.throwman.test.ts > a man's head is a ball (B2921 (2), B2925) > upright (his head over his seat's axis at 1.346 m): an extinguisher and a boombox thrown level at the ball's middle at 9 m/s are stopped with a hit row on Vince at the ball's radius and their own, within 10 mm, on the thrower's side
+MEASURED thrown at Vince's head upright (-0.859, 1.346, 0.000), a ball of 0.2142 m:
+  extinguisher: hit on Vince 8.98 m/s with its middle at (-0.630, 1.284, 0.170), 285 mm flat from the ball's middle on the thrower's side (the ball's radius and its own: 279 mm)
+  boombox: hit on Vince 8.98 m/s with its middle at (-0.617, 1.284, 0.180), 302 mm flat from the ball's middle on the thrower's side (the ball's radius and its own: 296 mm)
+
+stdout | tests/table.throwman.test.ts > a man's head is a ball (B2921 (2), B2925) > leaning (his head 0.296 m before his seat's axis at 1.283 m): the same two are stopped at the ball's radius and their own, within 10 mm, on the thrower's side: NOT MET (B2925)
+MEASURED thrown at Vince's head leaning (-0.563, 1.283, 0.000), a ball of 0.2142 m; NOT MET (B2925), his solid is the post alone:
+  extinguisher: hit on Vince 8.98 m/s with its middle at (-0.575, 1.209, -0.024), 27 mm flat from the ball's middle PAST the ball's middle (the ball's radius and its own: 279 mm)
+  boombox: hit on Vince 8.98 m/s with its middle at (-0.557, 1.214, 0.004), 7 mm flat from the ball's middle on the thrower's side (the ball's radius and its own: 296 mm)
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > upright (over his seat's axis at 1.346 m): a boombox, a camera and a roll of quarters thrown level at the head's middle at 9 m/s from over the chest are stopped with a hit row on Vince at the head's skin, within 10 mm, on the thrower's side
+MEASURED thrown at Vince's drawn head upright (middle (-0.859, 1.346, 0.000), half sizes 0.137, 0.1892, 0.1687 m), from over the chest:
+  boombox (radius 0.082, half height 0.149 m): hit on Vince 8.98 m/s with its middle at (-0.668, 1.337, 0.142), 238 mm from the head's middle seen from above on the thrower's side, 238 mm from his seat's axis; its gap to the head's skin -0.3 mm (the head from 1.157 to 1.535 m high)
+  camera (radius 0.060, half height 0.048 m): hit on Vince 8.98 m/s with its middle at (-0.686, 1.334, 0.129), 216 mm from the head's middle seen from above on the thrower's side, 216 mm from his seat's axis; its gap to the head's skin -0.2 mm (the head from 1.157 to 1.535 m high)
+  quarters (radius 0.012, half height 0.012 m): hit on Vince 8.98 m/s with its middle at (-0.725, 1.327, 0.100), 167 mm from the head's middle seen from above on the thrower's side, 167 mm from his seat's axis; its gap to the head's skin 0.0 mm (the head from 1.157 to 1.535 m high)
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > upright, at a temple (thrown along his ear-to-ear line from 0.9 m to his side): the same three are stopped at the head's skin, within 10 mm: his post is 83 mm and a ball of the hands' stand-in 77 mm wider than his head there
+MEASURED thrown at Vince's drawn head upright (middle (-0.859, 1.346, 0.000), half sizes 0.137, 0.1892, 0.1687 m), at a temple, from 0.9 m to his side:
+  boombox (radius 0.082, half height 0.149 m): hit on Vince 8.99 m/s with its middle at (-0.859, 1.374, 0.219), 219 mm from the head's middle seen from above on the thrower's side, 219 mm from his seat's axis; its gap to the head's skin 0.0 mm (the head from 1.157 to 1.535 m high)
+  camera (radius 0.060, half height 0.048 m): hit on Vince 8.99 m/s with its middle at (-0.859, 1.372, 0.197), 197 mm from the head's middle seen from above on the thrower's side, 197 mm from his seat's axis; its gap to the head's skin 0.0 mm (the head from 1.157 to 1.535 m high)
+  quarters (radius 0.012, half height 0.012 m): hit on Vince 8.98 m/s with its middle at (-0.859, 1.369, 0.149), 149 mm from the head's middle seen from above on the thrower's side, 149 mm from his seat's axis; its gap to the head's skin 0.0 mm (the head from 1.157 to 1.535 m high)
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > leaning (0.296 m before his seat's axis at 1.283 m, bowed 25 degrees): an extinguisher, a boombox and a roll of quarters thrown at the head's middle from over the chest, and from 0.9 m to his side, are stopped at the head's skin, within 10 mm
+MEASURED thrown at Vince's drawn head leaning (middle (-0.563, 1.283, 0.000), half sizes 0.137, 0.1892, 0.1687 m), from over the chest:
+  extinguisher (radius 0.065, half height 0.190 m): hit on Vince 8.98 m/s with its middle at (-0.414, 1.298, 0.157), 217 mm from the head's middle seen from above on the thrower's side, 472 mm from his seat's axis; its gap to the head's skin -0.3 mm (the head from 1.097 to 1.469 m high)
+  boombox (radius 0.082, half height 0.149 m): hit on Vince 8.98 m/s with its middle at (-0.402, 1.300, 0.170), 234 mm from the head's middle seen from above on the thrower's side, 488 mm from his seat's axis; its gap to the head's skin -0.4 mm (the head from 1.097 to 1.469 m high)
+  quarters (radius 0.012, half height 0.012 m): hit on Vince 8.98 m/s with its middle at (-0.451, 1.292, 0.118), 163 mm from the head's middle seen from above on the thrower's side, 425 mm from his seat's axis; its gap to the head's skin -0.1 mm (the head from 1.097 to 1.469 m high)
+MEASURED thrown at Vince's drawn head leaning (middle (-0.563, 1.283, 0.000), half sizes 0.137, 0.1892, 0.1687 m), at a temple, from 0.9 m to his side:
+  extinguisher (radius 0.065, half height 0.190 m): hit on Vince 8.99 m/s with its middle at (-0.563, 1.309, 0.202), 202 mm from the head's middle seen from above on the thrower's side, 358 mm from his seat's axis; its gap to the head's skin 0.0 mm (the head from 1.097 to 1.469 m high)
+  boombox (radius 0.082, half height 0.149 m): hit on Vince 8.99 m/s with its middle at (-0.563, 1.311, 0.219), 219 mm from the head's middle seen from above on the thrower's side, 368 mm from his seat's axis; its gap to the head's skin 0.0 mm (the head from 1.097 to 1.469 m high)
+  quarters (radius 0.012, half height 0.012 m): hit on Vince 8.98 m/s with its middle at (-0.563, 1.306, 0.149), 149 mm from the head's middle seen from above on the thrower's side, 331 mm from his seat's axis; its gap to the head's skin 0.0 mm (the head from 1.097 to 1.469 m high)
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > the post under his head stays: an extinguisher thrown at the upright head's middle reaches under the head's underside and is stopped at his post and its own radius, within 10 mm, as before
+MEASURED thrown at Vince's drawn head upright, a thing taller than the head: extinguisher (radius 0.065, half height 0.190 m): hit on Vince 8.98 m/s with its middle at (-0.630, 1.284, 0.170), 285 mm from the head's middle seen from above on the thrower's side, 285 mm from his seat's axis; its gap to the head's skin 63.5 mm (the head from 1.157 to 1.535 m high)
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > a thing that comes down on him, upright: an extinguisher, a boombox, a camera and a roll of quarters let fall from 2.0 m over 117 places about his seat are never moved sideways more than 50 mm in a tick while over the table's height, are said hit on Vince when their line comes down on him and not when it passes clear, do not sink through his shoulders and come to rest outside his post
+MEASURED let fall from 2.0 m over a grid of 0.07 m about Vince's seat, his drawn head upright (middle (-0.859, 1.346, 0.000)):
+  extinguisher: 117 falls from 2.0 m; 45 come down on him, said hit on Vince 45 (the least speed 2.29 m/s; the most hit rows on him in one fall 2); 60 pass clear of him, said hit on Vince 0; the largest sideways step in a tick with its underside over 1.0 m 21.0 mm (let fall over (-0.93, -0.14), at height 1.636 m, tick +16), lower (no bar here) 20.9 mm (let fall over (-0.93, -0.14), at height 1.100 m, tick +28); the largest step up in a tick 48.0 mm (let fall over (-0.72, -0.07), at height 0.978 m, tick +38); the deepest his head's skin stands in it at a tick's end 0.0 mm; the deepest under his head's underside while over his post 0.0 mm; at rest within his post 0
+  boombox: 117 falls from 2.0 m; 61 come down on him, said hit on Vince 61 (the least speed 2.45 m/s; the most hit rows on him in one fall 2); 56 pass clear of him, said hit on Vince 0; the largest sideways step in a tick with its underside over 1.0 m 21.7 mm (let fall over (-1.07, 0.00), at height 1.572 m, tick +17), lower (no bar here) 22.5 mm (let fall over (-0.65, 0.00), at height 0.929 m, tick +35); the largest step up in a tick 48.0 mm (let fall over (-0.72, -0.07), at height 0.937 m, tick +39); the deepest his head's skin stands in it at a tick's end 0.0 mm; the deepest under his head's underside while over his post 0.0 mm; at rest within his post 0
+  camera: 117 falls from 2.0 m; 45 come down on him, said hit on Vince 45 (the least speed 2.86 m/s; the most hit rows on him in one fall 2); 68 pass clear of him, said hit on Vince 0; the largest sideways step in a tick with its underside over 1.0 m 25.0 mm (let fall over (-0.72, -0.07), at height 1.503 m, tick +19), lower (no bar here) 24.9 mm (let fall over (-1.00, -0.07), at height 0.984 m, tick +31); the largest step up in a tick 43.6 mm (let fall over (-0.72, -0.07), at height 0.836 m, tick +36); the deepest his head's skin stands in it at a tick's end 0.0 mm (let fall over (-0.93, 0.07), at height 1.557 m, tick +19); the deepest under his head's underside while over his post 0.0 mm; at rest within his post 0
+  quarters: 117 falls from 2.0 m; 37 come down on him, said hit on Vince 37 (the least speed 2.94 m/s; the most hit rows on him in one fall 2); 80 pass clear of him, said hit on Vince 0; the largest sideways step in a tick with its underside over 1.0 m 25.8 mm (let fall over (-0.93, -0.07), at height 1.482 m, tick +19), lower (no bar here) 25.6 mm (let fall over (-0.93, -0.07), at height 0.904 m, tick +32); the largest step up in a tick 8.3 mm (let fall over (-1.14, -0.28), at height 0.020 m, tick +38); the deepest his head's skin stands in it at a tick's end 0.0 mm; the deepest under his head's underside while over his post 0.0 mm; at rest within his post 0
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > a thing that comes down on him, leaning and bowed: the same
+MEASURED let fall from 2.0 m over a grid of 0.07 m about Vince's seat, his drawn head leaning (middle (-0.563, 1.283, 0.000)):
+  extinguisher: 117 falls from 2.0 m; 63 come down on him, said hit on Vince 63 (the least speed 2.62 m/s; the most hit rows on him in one fall 2); 45 pass clear of him, said hit on Vince 0; the largest sideways step in a tick with its underside over 1.0 m 23.1 mm (let fall over (-0.72, -0.07), at height 1.580 m, tick +17), lower (no bar here) 23.0 mm (let fall over (-0.72, -0.07), at height 1.158 m, tick +40); the largest step up in a tick 2.3 mm (let fall over (-0.30, 0.07), at height 0.972 m, tick +35); the deepest his head's skin stands in it at a tick's end 0.1 mm (let fall over (-0.79, -0.07), at height 1.287 m, tick +24); the deepest under his head's underside while over his post 0.0 mm (let fall over (-1.14, 0.00), tick +22); at rest within his post 0
+  boombox: 117 falls from 2.0 m; 78 come down on him, said hit on Vince 78 (the least speed 2.78 m/s; the most hit rows on him in one fall 2); 35 pass clear of him, said hit on Vince 0; the largest sideways step in a tick with its underside over 1.0 m 24.3 mm (let fall over (-0.37, -0.07), at height 1.531 m, tick +18), lower (no bar here) 24.2 mm (let fall over (-0.37, -0.07), at height 1.083 m, tick +28); the largest step up in a tick 36.0 mm (let fall over (-0.37, 0.21), at height 0.931 m, tick +50); the deepest his head's skin stands in it at a tick's end 0.0 mm; the deepest under his head's underside while over his post 0.0 mm (let fall over (-1.14, -0.07), tick +23); at rest within his post 0
+  camera: 117 falls from 2.0 m; 63 come down on him, said hit on Vince 63 (the least speed 3.11 m/s; the most hit rows on him in one fall 2); 51 pass clear of him, said hit on Vince 0; the largest sideways step in a tick with its underside over 1.0 m 27.1 mm (let fall over (-0.72, -0.07), at height 1.418 m, tick +20), lower (no bar here) 26.9 mm (let fall over (-0.72, -0.07), at height 1.002 m, tick +41); the largest step up in a tick 8.3 mm (let fall over (-1.14, -0.28), at height 0.059 m, tick +38); the deepest his head's skin stands in it at a tick's end 0.0 mm; the deepest under his head's underside while over his post 0.0 mm (let fall over (-1.07, -0.14), tick +24); at rest within his post 0
+  quarters: 117 falls from 2.0 m; 48 come down on him, said hit on Vince 48 (the least speed 3.19 m/s; the most hit rows on him in one fall 2); 67 pass clear of him, said hit on Vince 0; the largest sideways step in a tick with its underside over 1.0 m 27.9 mm (let fall over (-0.65, -0.07), at height 1.375 m, tick +21), lower (no bar here) 27.8 mm (let fall over (-0.65, -0.07), at height 0.895 m, tick +31); the largest step up in a tick 8.3 mm (let fall over (-1.14, -0.28), at height 0.020 m, tick +38); the deepest his head's skin stands in it at a tick's end 0.0 mm; the deepest under his head's underside while over his post 0.0 mm (let fall over (-1.07, -0.07), tick +25); at rest within his post 0
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > a thing that comes down on him, upright: never moved sideways more than 50 mm in a tick at any height (the bar as it stood, B3006 (2))
+MEASURED the largest sideways step in a tick at any height, let fall from 2.0 m, his drawn head upright; the bar 50 mm (the bar as it stood, B3006 (2)): extinguisher 21.0 mm (over 1.0 m 21.0 mm, lower 20.9 mm); boombox 22.5 mm (over 1.0 m 21.7 mm, lower 22.5 mm); camera 25.0 mm (over 1.0 m 25.0 mm, lower 24.9 mm); quarters 25.8 mm (over 1.0 m 25.8 mm, lower 25.6 mm)
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > a thing that comes down on him, leaning and bowed: never moved sideways more than 50 mm in a tick at any height (the bar as it stood, B3006 (2))
+MEASURED the largest sideways step in a tick at any height, let fall from 2.0 m, his drawn head leaning; the bar 50 mm (the bar as it stood, B3006 (2)): extinguisher 23.1 mm (over 1.0 m 23.1 mm, lower 23.0 mm); boombox 24.3 mm (over 1.0 m 24.3 mm, lower 24.2 mm); camera 27.1 mm (over 1.0 m 27.1 mm, lower 26.9 mm); quarters 27.9 mm (over 1.0 m 27.9 mm, lower 27.8 mm)
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > held into his head's middle, leaning and upright: a camera and a roll of quarters are kept at the head's skin, within 10 mm
+MEASURED held in the right hand and carried from over the felt, to the middle of Vince's drawn head leaning:
+  camera (radius 0.060, half height 0.048 m): the hand at (-0.563, 1.283, 0.000), the thing at (-0.563, 1.283, 0.197), 197.3 mm from the hand (197.3 mm seen from above); its middle outside his head, the head's skin 0.3 mm from it; 355.7 mm from his seat's axis; its largest step in a tick on the way 39.9 mm
+  quarters (radius 0.012, half height 0.012 m): the hand at (-0.563, 1.283, 0.000), the thing at (-0.563, 1.283, 0.149), 149.4 mm from the hand (149.4 mm seen from above); its middle outside his head, the head's skin 0.2 mm from it; 331.6 mm from his seat's axis; its largest step in a tick on the way 39.8 mm
+MEASURED held in the right hand and carried from over the felt, to the middle of Vince's drawn head upright:
+  camera (radius 0.060, half height 0.048 m): the hand at (-0.859, 1.346, 0.000), the thing at (-0.859, 1.346, 0.197), 197.3 mm from the hand (197.3 mm seen from above); its middle outside his head, the head's skin 0.3 mm from it; 197.3 mm from his seat's axis; its largest step in a tick on the way 39.8 mm
+  quarters (radius 0.012, half height 0.012 m): the hand at (-0.859, 1.346, 0.000), the thing at (-0.859, 1.346, 0.149), 149.4 mm from the hand (149.4 mm seen from above); its middle outside his head, the head's skin 0.3 mm from it; 149.4 mm from his seat's axis; its largest step in a tick on the way 39.8 mm
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > held over his upright head at 1.9 m, and beside his temple 20 mm clear of the skin: the thing stays in the hand, within 1 mm
+MEASURED held in the right hand and carried from over the felt, to 1.9 m over Vince's seat's axis, his drawn head upright:
+  camera (radius 0.060, half height 0.048 m): the hand at (-0.859, 1.900, 0.000), the thing at (-0.859, 1.900, 0.000), 0.0 mm from the hand (0.0 mm seen from above); its middle outside his head, the head's skin 317.3 mm from it; 0.0 mm from his seat's axis; its largest step in a tick on the way 19.7 mm
+  quarters (radius 0.012, half height 0.012 m): the hand at (-0.859, 1.900, 0.000), the thing at (-0.859, 1.900, 0.000), 0.0 mm from the hand (0.0 mm seen from above); its middle outside his head, the head's skin 352.6 mm from it; 0.0 mm from his seat's axis; its largest step in a tick on the way 19.7 mm
+MEASURED held in the right hand and carried from over the felt, to beside his temple, 20 mm clear of the skin, his drawn head upright:
+  camera (radius 0.060, half height 0.048 m): the hand at (-0.859, 1.346, 0.217), the thing at (-0.859, 1.346, 0.217), 0.0 mm from the hand (0.0 mm seen from above); its middle outside his head, the head's skin 20.0 mm from it; 217.0 mm from his seat's axis; its largest step in a tick on the way 19.5 mm
+  quarters (radius 0.012, half height 0.012 m): the hand at (-0.859, 1.346, 0.192), the thing at (-0.859, 1.346, 0.192), 0.0 mm from the hand (0.0 mm seen from above); its middle outside his head, the head's skin 42.8 mm from it; 192.0 mm from his seat's axis; its largest step in a tick on the way 19.5 mm
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > pressed 30 mm down into his upright crown from above: the thing lies on his head, not put out to his side
+MEASURED held in the right hand and carried from over the felt, down to 30 mm into the crown of Vince's drawn head, upright:
+  camera (radius 0.060, half height 0.048 m): the hand at (-0.859, 1.553, 0.000), the thing at (-0.859, 1.583, 0.000), 30.3 mm from the hand (0.0 mm seen from above); its middle outside his head, the head's skin 0.3 mm from it; 0.0 mm from his seat's axis; its largest step in a tick on the way 93.1 mm
+  quarters (radius 0.012, half height 0.012 m): the hand at (-0.859, 1.517, 0.000), the thing at (-0.859, 1.548, 0.000), 30.3 mm from the hand (0.0 mm seen from above); its middle outside his head, the head's skin 0.3 mm from it; 0.0 mm from his seat's axis; its largest step in a tick on the way 56.7 mm
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > under his shoulders the post stays to a held thing: carried to 0.1 m from his seat's axis at 0.9 m it is kept at his post and its own radius, within 1 mm
+MEASURED held in the right hand and carried from over the felt, to 0.1 m from Vince's seat's axis at 0.9 m, his drawn head upright:
+  camera (radius 0.060, half height 0.048 m): the hand at (-0.759, 0.900, 0.000), the thing at (-0.579, 0.900, 0.000), 180.0 mm from the hand (180.0 mm seen from above); its middle outside his head, the head's skin 270.9 mm from it; 280.0 mm from his seat's axis; its largest step in a tick on the way 19.8 mm
+  quarters (radius 0.012, half height 0.012 m): the hand at (-0.759, 0.900, 0.000), the thing at (-0.627, 0.900, 0.000), 132.1 mm from the hand (132.1 mm seen from above); its middle outside his head, the head's skin 301.5 mm from it; 232.1 mm from his seat's axis; its largest step in a tick on the way 19.8 mm
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > carried through the middle of his drawn head and out at the far side, 20 mm a tick: a camera and a roll of quarters never go more than 50 mm in a tick, and are in the hand again at the far side, within 1 mm
+MEASURED held in the right hand and carried from over the felt through the middle of Vince's drawn head, 0.35 m on past it, 20 mm a tick, then 10 ticks at rest:
+  upright, camera: the largest step in a tick 40.8 mm; at the far side (-1.186, 1.369, -0.124) 0.0 mm from the hand, 124.8 mm clear of the head's skin
+  upright, quarters: the largest step in a tick 41.4 mm; at the far side (-1.186, 1.369, -0.124) 0.0 mm from the hand, 172.8 mm clear of the head's skin
+  leaning, camera: the largest step in a tick 41.1 mm; at the far side (-0.851, 1.270, -0.198) 0.0 mm from the hand, 129.3 mm clear of the head's skin
+  leaning, quarters: the largest step in a tick 41.9 mm; at the far side (-0.851, 1.270, -0.198) 0.0 mm from the hand, 177.2 mm clear of the head's skin
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > carried through the middle of his drawn head at 20, 40, 80 and 160 mm a tick, 0.35 m and 1.0 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of his head on no more than 8 ticks, and in the hand at the end
+MEASURED a camera held in the right hand and carried from over the felt through the middle of Vince's drawn head and on past it, then 60 ticks at rest (a tick is 16.67 ms):
+  upright, 20 mm a tick, 0.35 m past: largest step 41.0 mm; from the hand at the most 263.0 mm; behind on 18 ticks; away from a hand clear of his head on 7 ticks, 180.3 mm at the most; at the end 0.0 mm from the hand
+  leaning, 20 mm a tick, 0.35 m past: largest step 41.1 mm; from the hand at the most 263.1 mm; behind on 18 ticks; away from a hand clear of his head on 7 ticks, 185.5 mm at the most; at the end 0.0 mm from the hand
+  upright, 40 mm a tick, 0.35 m past: largest step 78.9 mm; from the hand at the most 307.1 mm; behind on 11 ticks; away from a hand clear of his head on 6 ticks, 235.7 mm at the most; at the end 0.0 mm from the hand
+  leaning, 40 mm a tick, 0.35 m past: largest step 82.1 mm; from the hand at the most 277.8 mm; behind on 10 ticks; away from a hand clear of his head on 5 ticks, 223.2 mm at the most; at the end 0.0 mm from the hand
+  upright, 80 mm a tick, 0.35 m past: largest step 156.6 mm; from the hand at the most 294.9 mm; behind on 7 ticks; away from a hand clear of his head on 4 ticks, 192.0 mm at the most; at the end 0.0 mm from the hand
+  leaning, 80 mm a tick, 0.35 m past: largest step 158.2 mm; from the hand at the most 312.8 mm; behind on 7 ticks; away from a hand clear of his head on 4 ticks, 194.7 mm at the most; at the end 0.0 mm from the hand
+  upright, 160 mm a tick, 0.35 m past: largest step 292.2 mm; from the hand at the most 283.6 mm; behind on 6 ticks; away from a hand clear of his head on 4 ticks, 125.5 mm at the most; at the end 0.0 mm from the hand
+  leaning, 160 mm a tick, 0.35 m past: largest step 294.9 mm; from the hand at the most 279.1 mm; behind on 6 ticks; away from a hand clear of his head on 4 ticks, 131.6 mm at the most; at the end 0.0 mm from the hand
+  upright, 20 mm a tick, 1.00 m past: largest step 41.0 mm; from the hand at the most 260.4 mm; behind on 18 ticks; away from a hand clear of his head on 7 ticks, 178.5 mm at the most; at the end 0.0 mm from the hand
+  leaning, 20 mm a tick, 1.00 m past: largest step 41.1 mm; from the hand at the most 262.4 mm; behind on 18 ticks; away from a hand clear of his head on 7 ticks, 185.0 mm at the most; at the end 0.0 mm from the hand
+  upright, 40 mm a tick, 1.00 m past: largest step 81.9 mm; from the hand at the most 260.9 mm; behind on 10 ticks; away from a hand clear of his head on 4 ticks, 153.0 mm at the most; at the end 0.0 mm from the hand
+  leaning, 40 mm a tick, 1.00 m past: largest step 80.8 mm; from the hand at the most 272.2 mm; behind on 10 ticks; away from a hand clear of his head on 5 ticks, 223.1 mm at the most; at the end 0.0 mm from the hand
+  upright, 80 mm a tick, 1.00 m past: largest step 161.0 mm; from the hand at the most 313.3 mm; behind on 6 ticks; away from a hand clear of his head on 4 ticks, 287.1 mm at the most; at the end 0.0 mm from the hand
+  leaning, 80 mm a tick, 1.00 m past: largest step 151.7 mm; from the hand at the most 296.4 mm; behind on 6 ticks; away from a hand clear of his head on 3 ticks, 194.6 mm at the most; at the end 0.0 mm from the hand
+  upright, 160 mm a tick, 1.00 m past: largest step 309.9 mm; from the hand at the most 296.7 mm; behind on 3 ticks; away from a hand clear of his head on 2 ticks, 296.7 mm at the most; at the end 0.0 mm from the hand
+  leaning, 160 mm a tick, 1.00 m past: largest step 288.3 mm; from the hand at the most 351.3 mm; behind on 4 ticks; away from a hand clear of his head on 3 ticks, 351.3 mm at the most; at the end 0.0 mm from the hand
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > carried through his post under his shoulders, through his seat's axis at 0.9 m and 1.0 m, at 20, 40, 80 and 160 mm a tick, 0.35 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of him on no more than 8 ticks, and in the hand at the end where the hand's place is clear
+MEASURED a camera held in the right hand and carried from over the felt through Vince's post under his shoulders (his drawn head upright) and 0.35 m on past it, then 60 ticks at rest:
+  through his seat's axis at 0.9 m, 20 mm a tick: largest step 47.0 mm; from the hand at the most 344.8 mm; behind on 19 ticks; away from a hand clear of him on 3 ticks, 98.7 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  through his seat's axis at 0.9 m, 40 mm a tick: largest step 90.6 mm; from the hand at the most 337.7 mm; behind on 11 ticks; away from a hand clear of him on 2 ticks, 51.7 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  through his seat's axis at 0.9 m, 80 mm a tick: largest step 179.1 mm; from the hand at the most 359.1 mm; behind on 8 ticks; away from a hand clear of him on 4 ticks, 128.5 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  through his seat's axis at 0.9 m, 160 mm a tick: largest step 322.3 mm; from the hand at the most 362.6 mm; behind on 7 ticks; away from a hand clear of him on 5 ticks, 172.7 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  through his seat's axis at 1.0 m, 20 mm a tick: largest step 46.6 mm; from the hand at the most 347.0 mm; behind on 19 ticks; away from a hand clear of him on 4 ticks, 143.5 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  through his seat's axis at 1.0 m, 40 mm a tick: largest step 92.6 mm; from the hand at the most 360.0 mm; behind on 11 ticks; away from a hand clear of him on 4 ticks, 190.1 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  through his seat's axis at 1.0 m, 80 mm a tick: largest step 182.8 mm; from the hand at the most 357.5 mm; behind on 7 ticks; away from a hand clear of him on 3 ticks, 114.9 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  through his seat's axis at 1.0 m, 160 mm a tick: largest step 346.7 mm; from the hand at the most 344.5 mm; behind on 5 ticks; away from a hand clear of him on 3 ticks, 114.9 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of him on no more than 8 ticks, and in the hand at the end where the hand's place is clear
+MEASURED a camera held in the right hand and carried from over the felt down through Vince's shoulders' line inside his post and 0.35 m on past his seat's axis, then 60 ticks at rest:
+  upright, through his seat's axis at 1.1 m, 20 mm a tick: largest step 46.3 mm; from the hand at the most 352.5 mm; behind on 20 ticks, on 15 of them the hand itself in his post or his head; away from a hand clear of him on 5 ticks, 148.0 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  upright, through his seat's axis at 1.1 m, 40 mm a tick: largest step 89.2 mm; from the hand at the most 345.2 mm; behind on 11 ticks, on 8 of them the hand itself in his post or his head; away from a hand clear of him on 3 ticks, 126.9 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  upright, through his seat's axis at 1.1 m, 80 mm a tick: largest step 176.2 mm; from the hand at the most 368.2 mm; behind on 8 ticks, on 4 of them the hand itself in his post or his head; away from a hand clear of him on 4 ticks, 144.5 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  upright, through his seat's axis at 1.1 m, 160 mm a tick: largest step 335.0 mm; from the hand at the most 357.8 mm; behind on 6 ticks, on 2 of them the hand itself in his post or his head; away from a hand clear of him on 4 ticks, 144.5 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  leaning, through his seat's axis at 1.1 m, 20 mm a tick: largest step 46.9 mm; from the hand at the most 338.7 mm; behind on 22 ticks, on 19 of them the hand itself in his post or his head; away from a hand clear of him on 3 ticks, 98.5 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  leaning, through his seat's axis at 1.1 m, 40 mm a tick: largest step 89.2 mm; from the hand at the most 327.8 mm; behind on 14 ticks, on 12 of them the hand itself in his post or his head; away from a hand clear of him on 2 ticks, 71.8 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  leaning, through his seat's axis at 1.1 m, 80 mm a tick: largest step 176.2 mm; from the hand at the most 354.7 mm; behind on 10 ticks, on 7 of them the hand itself in his post or his head; away from a hand clear of him on 3 ticks, 92.7 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  leaning, through his seat's axis at 1.1 m, 160 mm a tick: largest step 335.0 mm; from the hand at the most 286.6 mm; behind on 3 ticks, on 3 of them the hand itself in his post or his head; away from a hand clear of him on 0 ticks, 0.0 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  leaning, through his seat's axis at 1.0 m, 20 mm a tick: largest step 46.6 mm; from the hand at the most 347.0 mm; behind on 19 ticks, on 15 of them the hand itself in his post or his head; away from a hand clear of him on 4 ticks, 143.5 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  leaning, through his seat's axis at 1.0 m, 40 mm a tick: largest step 92.6 mm; from the hand at the most 360.0 mm; behind on 11 ticks, on 7 of them the hand itself in his post or his head; away from a hand clear of him on 4 ticks, 190.1 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  leaning, through his seat's axis at 1.0 m, 80 mm a tick: largest step 182.8 mm; from the hand at the most 357.5 mm; behind on 7 ticks, on 4 of them the hand itself in his post or his head; away from a hand clear of him on 3 ticks, 114.9 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+  leaning, through his seat's axis at 1.0 m, 160 mm a tick: largest step 346.7 mm; from the hand at the most 344.5 mm; behind on 5 ticks, on 2 of them the hand itself in his post or his head; away from a hand clear of him on 3 ticks, 114.9 mm at the most; at the end 0.0 mm from the hand, the hand's place clear true
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > the camera's whole box, its width and depth as well as its height: lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m past, no place of the box is in his head and none in his post under his shoulders on any tick
+MEASURED the camera's whole box (0.12 x 0.095 x 0.134 m, 7 x 5 x 7 places through it), held in the right hand and carried from over the felt down through Vince's shoulders' line inside his post and 0.35 m on past his seat's axis, then 60 ticks at rest:
+  upright, through his seat's axis at 1.1 m, 20 mm a tick: 115 ticks; a place of the box in his head on 0 ticks, the nearest 1.379 of the way from his head's middle to its skin; in his post under his shoulders on 32 ticks, 29.9 mm inside it at the most
+  upright, through his seat's axis at 1.1 m, 40 mm a tick: 88 ticks; a place of the box in his head on 0 ticks, the nearest 1.387 of the way from his head's middle to its skin; in his post under his shoulders on 17 ticks, 29.9 mm inside it at the most
+  upright, through his seat's axis at 1.1 m, 80 mm a tick: 74 ticks; a place of the box in his head on 0 ticks, the nearest 1.387 of the way from his head's middle to its skin; in his post under his shoulders on 9 ticks, 28.8 mm inside it at the most
+  upright, through his seat's axis at 1.1 m, 160 mm a tick: 67 ticks; a place of the box in his head on 0 ticks, the nearest 1.387 of the way from his head's middle to its skin; in his post under his shoulders on 5 ticks, 23.6 mm inside it at the most
+  leaning, through his seat's axis at 1.1 m, 20 mm a tick: 115 ticks; a place of the box in his head on 26 ticks, the nearest 0.818 of the way from his head's middle to its skin; in his post under his shoulders on 20 ticks, 29.9 mm inside it at the most
+  leaning, through his seat's axis at 1.1 m, 40 mm a tick: 88 ticks; a place of the box in his head on 13 ticks, the nearest 0.816 of the way from his head's middle to its skin; in his post under his shoulders on 11 ticks, 29.9 mm inside it at the most
+  leaning, through his seat's axis at 1.1 m, 80 mm a tick: 74 ticks; a place of the box in his head on 7 ticks, the nearest 0.833 of the way from his head's middle to its skin; in his post under his shoulders on 6 ticks, 29.0 mm inside it at the most
+  leaning, through his seat's axis at 1.1 m, 160 mm a tick: 67 ticks; a place of the box in his head on 3 ticks, the nearest 0.838 of the way from his head's middle to its skin; in his post under his shoulders on 1 ticks, 16.1 mm inside it at the most
+  leaning, through his seat's axis at 1.0 m, 20 mm a tick: 116 ticks; a place of the box in his head on 20 ticks, the nearest 0.820 of the way from his head's middle to its skin; in his post under his shoulders on 33 ticks, 29.9 mm inside it at the most
+  leaning, through his seat's axis at 1.0 m, 40 mm a tick: 88 ticks; a place of the box in his head on 10 ticks, the nearest 0.820 of the way from his head's middle to its skin; in his post under his shoulders on 18 ticks, 29.7 mm inside it at the most
+  leaning, through his seat's axis at 1.0 m, 80 mm a tick: 74 ticks; a place of the box in his head on 5 ticks, the nearest 0.842 of the way from his head's middle to its skin; in his post under his shoulders on 10 ticks, 29.0 mm inside it at the most
+  leaning, through his seat's axis at 1.0 m, 160 mm a tick: 67 ticks; a place of the box in his head on 2 ticks, the nearest 0.842 of the way from his head's middle to its skin; in his post under his shoulders on 6 ticks, 29.0 mm inside it at the most
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > the fan held over his upright head at 1.9 m: each of its five cards stays where it sits by the hand, within 1 mm
+MEASURED the fan in the right hand carried from over the felt to 1.9 m over Vince's seat's axis, his drawn head upright: parted from the middle card by 0.0, 0.0, 0.0, 0.0, 0.0 mm; 5 cards, the hand at (-0.859, 1.900, 0.000): from where each sat by the hand 0.0, 0.0, 0.0, 0.0, 0.0 mm; middles in his head 0; from his seat's axis 46, 24, 1, 24, 46 mm
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > the fan held into his leaning head's middle: no card's middle is in his head; under his shoulders at 0.9 m the post stays to each card
+MEASURED the fan in the right hand carried from over the felt to the middle of Vince's drawn head, leaning: parted from the middle card by 0.0, 0.0, 0.0, 0.0, 0.0 mm; 5 cards, the hand at (-0.563, 1.283, 0.000): from where each sat by the hand 241.2, 241.2, 241.2, 241.2, 241.2 mm; middles in his head 0; from his seat's axis 115, 124, 137, 153, 169 mm
+MEASURED the fan in the right hand carried from over the felt to 0.1 m from Vince's seat's axis at 0.9 m, his drawn head upright: parted from the middle card by 0.0, 0.0, 0.0, 0.0, 0.0 mm; 5 cards, the hand at (-0.759, 0.900, 0.000): from where each sat by the hand 210.5, 210.5, 210.5, 210.5, 210.5 mm; middles in his head 0; from his seat's axis 264, 286, 310, 335, 356 mm
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > the fan put out of a man stays one fan: held into his leaning head's middle, into his upright head's middle, and into his post at 0.9 m, no card parts from the middle card by more than 5 mm
+MEASURED the fan in the right hand carried from over the felt:
+  to the middle of his drawn head, leaning: parted from the middle card by 0.0, 0.0, 0.0, 0.0, 0.0 mm; 5 cards, the hand at (-0.563, 1.283, 0.000): from where each sat by the hand 241.2, 241.2, 241.2, 241.2, 241.2 mm; middles in his head 0; from his seat's axis 115, 124, 137, 153, 169 mm
+  to the middle of his drawn head, upright: parted from the middle card by 0.0, 0.0, 0.0, 0.0, 0.0 mm; 5 cards, the hand at (-0.859, 1.346, 0.000): from where each sat by the hand 255.0, 255.0, 255.0, 255.0, 255.0 mm; middles in his head 0; from his seat's axis 300, 279, 255, 231, 210 mm
+  to 0.1 m from his seat's axis at 0.9 m, his drawn head upright: parted from the middle card by 0.0, 0.0, 0.0, 0.0, 0.0 mm; 5 cards, the hand at (-0.759, 0.900, 0.000): from where each sat by the hand 210.5, 210.5, 210.5, 210.5, 210.5 mm; middles in his head 0; from his seat's axis 264, 286, 310, 335, 356 mm
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > the fan carried through the middle of his drawn head and on past it goes round his head, not to its far side in one tick: at 20, 40, 80 and 160 mm a tick, upright and leaning, 0.35 m and 1.0 m past, no step of the middle card over 50 mm or 2.5 times the hand's; no card's middle in his head; the fan stays one fan; at the hand at the end
+MEASURED the fan held in the right hand and carried from over the felt through the middle of Vince's drawn head and on past it, then 60 ticks at rest (a tick is 16.67 ms):
+  upright, 20 mm a tick, 0.35 m past: the middle card's largest step 43.4 mm; from where it sits by the hand at the most 267.5 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 6 ticks; at the end 0.0 mm from the hand
+  leaning, 20 mm a tick, 0.35 m past: the middle card's largest step 43.6 mm; from where it sits by the hand at the most 233.5 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 4 ticks; at the end 0.0 mm from the hand
+  upright, 40 mm a tick, 0.35 m past: the middle card's largest step 86.0 mm; from where it sits by the hand at the most 379.7 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 8 ticks; at the end 0.0 mm from the hand
+  leaning, 40 mm a tick, 0.35 m past: the middle card's largest step 88.6 mm; from where it sits by the hand at the most 235.3 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 2 ticks; at the end 0.0 mm from the hand
+  upright, 80 mm a tick, 0.35 m past: the middle card's largest step 170.6 mm; from where it sits by the hand at the most 215.6 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 1 ticks; at the end 0.0 mm from the hand
+  leaning, 80 mm a tick, 0.35 m past: the middle card's largest step 177.8 mm; from where it sits by the hand at the most 319.0 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 3 ticks; at the end 0.0 mm from the hand
+  upright, 160 mm a tick, 0.35 m past: the middle card's largest step 277.7 mm; from where it sits by the hand at the most 336.9 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 5 ticks; at the end 0.0 mm from the hand
+  leaning, 160 mm a tick, 0.35 m past: the middle card's largest step 283.8 mm; from where it sits by the hand at the most 321.8 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 5 ticks; at the end 0.0 mm from the hand
+  upright, 20 mm a tick, 1.00 m past: the middle card's largest step 43.4 mm; from where it sits by the hand at the most 232.3 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 3 ticks; at the end 0.0 mm from the hand
+  leaning, 20 mm a tick, 1.00 m past: the middle card's largest step 43.6 mm; from where it sits by the hand at the most 233.3 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 4 ticks; at the end 0.0 mm from the hand
+  upright, 40 mm a tick, 1.00 m past: the middle card's largest step 87.9 mm; from where it sits by the hand at the most 200.1 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 0.0 mm from the hand
+  leaning, 40 mm a tick, 1.00 m past: the middle card's largest step 86.7 mm; from where it sits by the hand at the most 373.6 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 7 ticks; at the end 0.0 mm from the hand
+  upright, 80 mm a tick, 1.00 m past: the middle card's largest step 177.4 mm; from where it sits by the hand at the most 378.5 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 4 ticks; at the end 0.0 mm from the hand
+  leaning, 80 mm a tick, 1.00 m past: the middle card's largest step 169.8 mm; from where it sits by the hand at the most 306.1 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 3 ticks; at the end 0.0 mm from the hand
+  upright, 160 mm a tick, 1.00 m past: the middle card's largest step 277.7 mm; from where it sits by the hand at the most 257.1 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 0.0 mm from the hand
+  leaning, 160 mm a tick, 1.00 m past: the middle card's largest step 292.1 mm; from where it sits by the hand at the most 244.2 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 1 ticks; at the end 0.0 mm from the hand
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > the fan carried through his post under his shoulders and on past it goes round his post, not to its far side in one tick: through his seat's axis at 0.9 m and 1.0 m, at 20, 40, 80 and 160 mm a tick, 0.35 m past, no step of the middle card over 50 mm or 2.5 times the hand's; the fan stays one fan; at the hand at the end where the hand's place is clear
+MEASURED the fan held in the right hand and carried from over the felt through Vince's post under his shoulders (his drawn head upright) and 0.35 m on past it, then 60 ticks at rest:
+  through his seat's axis at 0.9 m, 20 mm a tick: the middle card's largest step 48.3 mm; from where it sits by the hand at the most 279.5 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 3.6 mm from the hand, the hand's place clear false
+  through his seat's axis at 0.9 m, 40 mm a tick: the middle card's largest step 93.8 mm; from where it sits by the hand at the most 282.4 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 3.6 mm from the hand, the hand's place clear false
+  through his seat's axis at 0.9 m, 80 mm a tick: the middle card's largest step 188.2 mm; from where it sits by the hand at the most 295.1 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 3.6 mm from the hand, the hand's place clear false
+  through his seat's axis at 0.9 m, 160 mm a tick: the middle card's largest step 347.2 mm; from where it sits by the hand at the most 282.5 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 3.6 mm from the hand, the hand's place clear false
+  through his seat's axis at 1.0 m, 20 mm a tick: the middle card's largest step 47.9 mm; from where it sits by the hand at the most 281.7 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 0.0 mm from the hand, the hand's place clear true
+  through his seat's axis at 1.0 m, 40 mm a tick: the middle card's largest step 95.9 mm; from where it sits by the hand at the most 282.2 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 0.0 mm from the hand, the hand's place clear true
+  through his seat's axis at 1.0 m, 80 mm a tick: the middle card's largest step 192.7 mm; from where it sits by the hand at the most 293.8 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 0.0 mm from the hand, the hand's place clear true
+  through his seat's axis at 1.0 m, 160 mm a tick: the middle card's largest step 345.3 mm; from where it sits by the hand at the most 390.7 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 5 ticks; at the end 0.0 mm from the hand, the hand's place clear true
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > the fan lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m past: no step of the middle card over 50 mm or 2.5 times the hand's; no card's middle in his head; the fan stays one fan; never over 0.4 m from where it sits by the hand; at the hand at the end where the hand's place is clear
+MEASURED the fan held in the right hand and carried from over the felt down through Vince's shoulders' line inside his post and 0.35 m on past his seat's axis, then 60 ticks at rest:
+  upright, through his seat's axis at 1.1 m, 20 mm a tick: the middle card's largest step 47.6 mm; from where it sits by the hand at the most 282.6 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 0.0 mm from the hand, the hand's place clear true
+  upright, through his seat's axis at 1.1 m, 40 mm a tick: the middle card's largest step 92.9 mm; from where it sits by the hand at the most 291.0 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 0.0 mm from the hand, the hand's place clear true
+  upright, through his seat's axis at 1.1 m, 80 mm a tick: the middle card's largest step 184.9 mm; from where it sits by the hand at the most 345.2 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 3 ticks; at the end 0.0 mm from the hand, the hand's place clear true
+  upright, through his seat's axis at 1.1 m, 160 mm a tick: the middle card's largest step 309.3 mm; from where it sits by the hand at the most 258.2 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 0.0 mm from the hand, the hand's place clear true
+  leaning, through his seat's axis at 1.1 m, 20 mm a tick: the middle card's largest step 41.2 mm; from where it sits by the hand at the most 126.0 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 0.0 mm from the hand, the hand's place clear true
+  leaning, through his seat's axis at 1.1 m, 40 mm a tick: the middle card's largest step 85.6 mm; from where it sits by the hand at the most 119.7 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 0.0 mm from the hand, the hand's place clear true
+  leaning, through his seat's axis at 1.1 m, 80 mm a tick: the middle card's largest step 177.5 mm; from where it sits by the hand at the most 108.1 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 0.0 mm from the hand, the hand's place clear true
+  leaning, through his seat's axis at 1.1 m, 160 mm a tick: the middle card's largest step 270.8 mm; from where it sits by the hand at the most 116.4 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 0.0 mm from the hand, the hand's place clear true
+  leaning, through his seat's axis at 1.0 m, 20 mm a tick: the middle card's largest step 47.9 mm; from where it sits by the hand at the most 281.7 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 0.0 mm from the hand, the hand's place clear true
+  leaning, through his seat's axis at 1.0 m, 40 mm a tick: the middle card's largest step 96.3 mm; from where it sits by the hand at the most 284.9 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 0.0 mm from the hand, the hand's place clear true
+  leaning, through his seat's axis at 1.0 m, 80 mm a tick: the middle card's largest step 192.5 mm; from where it sits by the hand at the most 292.5 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 0.0 mm from the hand, the hand's place clear true
+  leaning, through his seat's axis at 1.0 m, 160 mm a tick: the middle card's largest step 352.2 mm; from where it sits by the hand at the most 317.7 mm; a card's middle in his head on 0 ticks; parted from the middle card by 0.0 mm at the most; away from a hand clear of him on 0 ticks; at the end 0.0 mm from the hand, the hand's place clear true
+
+ ❯ |unit| tests/table.serve.places.test.ts (56 tests | 9 failed) 26581ms
+     ✓ has a list for every order of the menu and for nothing else, none longer than config.table.serve.placesTriedMost 8ms
+     ✓ lighter: the list in the file is the list its maker makes now  17522ms
+     ✓ whiskey_bottle: the list in the file is the list its maker makes now  446ms
+     ✓ glass: the list in the file is the list its maker makes now  446ms
+     ✓ beer: the list in the file is the list its maker makes now  515ms
+     ✓ dice: the list in the file is the list its maker makes now  1575ms
+     ✓ peanuts: the list in the file is the list its maker makes now 202ms
+     ✓ darts: the list in the file is the list its maker makes now  691ms
+     ✓ ball: the list in the file is the list its maker makes now  466ms
+     ✓ quarters: the list in the file is the list its maker makes now  442ms
+     ✓ camera: the list in the file is the list its maker makes now  303ms
+     ✓ boombox: the list in the file is the list its maker makes now 126ms
+     ✓ hairspray: the list in the file is the list its maker makes now  519ms
+     ✓ flare: the list in the file is the list its maker makes now  599ms
+     ✓ firecrackers: the list in the file is the list its maker makes now 300ms
+     ✓ bottle_rocket: the list in the file is the list its maker makes now  418ms
+     ✓ extinguisher: the list in the file is the list its maker makes now 222ms
+     ✓ clippers: the list in the file is the list its maker makes now  414ms
+     ✓ tonic: the list in the file is the list its maker makes now  987ms
+     ✓ the file is written as the maker writes it 2ms
+     ✓ flare: on T's table the first place leaves each order named beside it in LEAVES a felt place by the search, and no place of its list with more room on T's table does 62ms
+     ✓ bottle_rocket: on T's table the first place leaves each order named beside it in LEAVES a felt place by the search, and no place of its list with more room on T's table does 28ms
+     × lighter: on T's table the first place is the place the whole search finds 30ms
+     ✓ whiskey_bottle: on T's table the first place is the place the whole search finds 6ms
+     × glass: on T's table the first place is the place the whole search finds 6ms
+     × beer: on T's table the first place is the place the whole search finds 8ms
+     × dice: on T's table the first place is the place the whole search finds 31ms
+     ✓ peanuts: on T's table the first place is the place the whole search finds 5ms
+     × darts: on T's table the first place is the place the whole search finds 11ms
+     × ball: on T's table the first place is the place the whole search finds 8ms
+     × quarters: on T's table the first place is the place the whole search finds 9ms
+     ✓ camera: on T's table the first place is the place the whole search finds 13ms
+     ✓ boombox: on T's table the first place is the place the whole search finds 6ms
+     × hairspray: on T's table the first place is the place the whole search finds 8ms
+     ✓ firecrackers: on T's table the first place is the place the whole search finds 6ms
+     ✓ extinguisher: on T's table the first place is the place the whole search finds 5ms
+     ✓ clippers: on T's table the first place is the place the whole search finds 8ms
+     × tonic: on T's table the first place is the place the whole search finds 13ms
+     ✓ lighter: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 5ms
+     ✓ whiskey_bottle: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 5ms
+     ✓ glass: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 8ms
+     ✓ beer: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 9ms
+     ✓ dice: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 6ms
+     ✓ peanuts: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 3ms
+     ✓ darts: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 6ms
+     ✓ ball: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 10ms
+     ✓ quarters: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 16ms
+     ✓ camera: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 1ms
+     ✓ boombox: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 0ms
+     ✓ hairspray: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 8ms
+     ✓ flare: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 3ms
+     ✓ firecrackers: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 1ms
+     ✓ bottle_rocket: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 2ms
+     ✓ extinguisher: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 4ms
+     ✓ clippers: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 5ms
+     ✓ tonic: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 7ms
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (world.men.Vince.headDrawn, nothing said by hand): the fan carried through the middle of Vince's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick
+MEASURED a night of the page's own systems (hand.before-draw, seed 1987), the fan carried by a script of inputs through the middle of Vince's head as the world says it:
+  20 mm a tick, 0.35 m past: his head said true; the fan in the hand true, 5 cards; 190 ticks; the middle card's largest step 49.6 mm (tick 115 of the script); a card's middle in his head on 0 ticks, the nearest 1.296 of the way from his head's middle to its skin; his head's middle moved 35.0 mm at the most from where the carry was aimed
+  40 mm a tick, 0.35 m past: his head said true; the fan in the hand true, 5 cards; 165 ticks; the middle card's largest step 96.7 mm (tick 100 of the script); a card's middle in his head on 0 ticks, the nearest 1.296 of the way from his head's middle to its skin; his head's middle moved 29.7 mm at the most from where the carry was aimed
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick
+MEASURED a night of the page's own systems (hand.before-draw, seed 1987), the fan carried by a script of inputs through the middle of Donnie's head as the world says it:
+  20 mm a tick, 0.35 m past: his head said true; the fan in the hand true, 5 cards; 193 ticks; the middle card's largest step 67.6 mm (tick 116 of the script); a card's middle in his head on 0 ticks, the nearest 1.315 of the way from his head's middle to its skin
+  40 mm a tick, 0.35 m past: his head said true; the fan in the hand true, 5 cards; 167 ticks; the middle card's largest step 99.4 mm (tick 103 of the script); a card's middle in his head on 0 ticks, the nearest 1.311 of the way from his head's middle to its skin
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (nothing said by hand): the fan carried through Vince's post under his shoulders, through his seat's axis at 0.9 and 1.0 m, at 20 and 40 mm a tick and 0.35 m past, goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick
+MEASURED a night of the page's own systems (hand.before-draw, seed 1987), the fan carried by a script of inputs through Vince's post under his shoulders:
+  through his seat's axis at 0.9 m, 20 mm a tick, 0.35 m past: his head said true; the fan in the hand true, 5 cards; 199 ticks; the middle card's largest step 58.7 mm (tick 138 of the script); a card's middle in his head on 0 ticks; his head moved 35.0 mm at the most
+  through his seat's axis at 0.9 m, 40 mm a tick, 0.35 m past: his head said true; the fan in the hand true, 5 cards; 170 ticks; the middle card's largest step 66.1 mm (tick 110 of the script); a card's middle in his head on 0 ticks; his head moved 30.9 mm at the most
+  through his seat's axis at 1.0 m, 20 mm a tick, 0.35 m past: his head said true; the fan in the hand true, 5 cards; 196 ticks; the middle card's largest step 103.1 mm (tick 128 of the script); a card's middle in his head on 0 ticks; his head moved 35.0 mm at the most
+  through his seat's axis at 1.0 m, 40 mm a tick, 0.35 m past: his head said true; the fan in the hand true, 5 cards; 168 ticks; the middle card's largest step 117.9 mm (tick 110 of the script); a card's middle in his head on 0 ticks; his head moved 29.7 mm at the most
+
+stdout | tests/table.mousepress.test.ts > a mouse press on a stack of the player's pile moves no other thing before the hand holds it (B4055) > night.later, seed 1987, each of the player's fifteen stacks pressed in turn and the button kept down: before a hand holds a stack of that pile no thing but the stack it takes lies more than 1 mm from where the night with no press has it (that stack no more than 10 mm), and a hand holds one within 300 ticks; from the hold to 300 ticks after the button no thing outside a hand lies more than 1 mm off in the table's plane and none lies on its side
+MEASURED a mouse press on each of the player's stacks, night.later seed 1987, the page's own input:
+  stack.You.0 (7 over it): stack.You.0 in the left hand 16 ticks after the button; before that the stack it took lay 6.4 mm at most from its place and another thing lay 113.6 mm at most from its place in the night with no press (stack.You.10, tick 15 from the button); after the hold, to 300 ticks after the button, a thing no hand holds lay 164.6 mm at most from it in the table's plane (stack.You.8, tick 24) and 0 lay on their sides; 300 ticks after the button the farthest lies 164.6 mm from it, flat (stack.You.8)
+  stack.You.1 (6 over it): stack.You.1 in the left hand 16 ticks after the button; before that the stack it took lay 0.0 mm at most from its place and another thing lay 108.7 mm at most from its place in the night with no press (stack.You.13, tick 15 from the button); after the hold, to 300 ticks after the button, a thing no hand holds lay 109.7 mm at most from it in the table's plane (stack.You.13, tick 17) and 0 lay on their sides; 300 ticks after the button the farthest lies 109.7 mm from it, flat (stack.You.13)
+  stack.You.2 (6 over it): stack.You.2 in the left hand 16 ticks after the button; before that the stack it took lay 6.4 mm at most from its place and another thing lay 109.3 mm at most from its place in the night with no press (stack.You.10, tick 15 from the button); after the hold, to 300 ticks after the button, a thing no hand holds lay 167.3 mm at most from it in the table's plane (stack.You.10, tick 25) and 0 lay on their sides; 300 ticks after the button the farthest lies 167.3 mm from it, flat (stack.You.10)
+  stack.You.3 (5 over it): stack.You.3 in the left hand 16 ticks after the button; before that the stack it took lay 0.0 mm at most from its place and another thing lay 74.6 mm at most from its place in the night with no press (stack.You.13, tick 15 from the button); after the hold, to 300 ticks after the button, a thing no hand holds lay 74.0 mm at most from it in the table's plane (stack.You.13, tick 17) and 0 lay on their sides; 300 ticks after the button the farthest lies 74.0 mm from it, flat (stack.You.13)
+  stack.You.4 (5 over it): stack.You.4 in the left hand 16 ticks after the button; before that the stack it took lay 6.3 mm at most from its place and another thing lay 113.9 mm at most from its place in the night with no press (stack.You.10, tick 15 from the button); after the hold, to 300 ticks after the button, a thing no hand holds lay 169.9 mm at most from it in the table's plane (stack.You.10, tick 24) and 0 lay on their sides; 300 ticks after the button the farthest lies 169.9 mm from it, flat (stack.You.10)
+  stack.You.5 (4 over it): stack.You.5 in the left hand 16 ticks after the button; before that the stack it took lay 0.0 mm at most from its place and another thing lay 71.7 mm at most from its place in the night with no press (stack.You.13, tick 15 from the button); after the hold, to 300 ticks after the button, a thing no hand holds lay 70.9 mm at most from it in the table's plane (stack.You.13, tick 17) and 0 lay on their sides; 300 ticks after the button the farthest lies 70.9 mm from it, flat (stack.You.13)
+  stack.You.6 (4 over it): stack.You.6 in the left hand 16 ticks after the button; before that the stack it took lay 6.3 mm at most from its place and another thing lay 112.5 mm at most from its place in the night with no press (stack.You.14, tick 15 from the button); after the hold, to 300 ticks after the button, a thing no hand holds lay 169.7 mm at most from it in the table's plane (stack.You.12, tick 25) and 0 lay on their sides; 300 ticks after the button the farthest lies 169.7 mm from it, flat (stack.You.12)
+  stack.You.7 (3 over it): stack.You.7 in the left hand 16 ticks after the button; before that the stack it took lay 0.0 mm at most from its place and another thing lay 71.0 mm at most from its place in the night with no press (stack.You.13, tick 15 from the button); after the hold, to 300 ticks after the button, a thing no hand holds lay 70.9 mm at most from it in the table's plane (stack.You.13, tick 17) and 0 lay on their sides; 300 ticks after the button the farthest lies 70.9 mm from it, flat (stack.You.13)
+  stack.You.8 (3 over it): stack.You.8 in the left hand 16 ticks after the button; before that the stack it took lay 6.3 mm at most from its place and another thing lay 113.2 mm at most from its place in the night with no press (stack.You.14, tick 15 from the button); after the hold, to 300 ticks after the button, a thing no hand holds lay 163.8 mm at most from it in the table's plane (stack.You.14, tick 23) and 0 lay on their sides; 300 ticks after the button the farthest lies 163.8 mm from it, flat (stack.You.14)
+  stack.You.9 (2 over it): stack.You.9 in the left hand 16 ticks after the button; before that the stack it took lay 0.0 mm at most from its place and another thing lay 8.2 mm at most from its place in the night with no press (stack.You.13, tick 11 from the button); after the hold, to 300 ticks after the button, a thing no hand holds lay 8.2 mm at most from it in the table's plane (stack.You.13, tick 17) and 0 lay on their sides; 300 ticks after the button the farthest lies 8.2 mm from it, flat (stack.You.13)
+  stack.You.10 (2 over it): stack.You.10 in the left hand 16 ticks after the button; before that the stack it took lay 6.3 mm at most from its place and another thing lay 51.9 mm at most from its place in the night with no press (stack.You.14, tick 15 from the button); after the hold, to 300 ticks after the button, a thing no hand holds lay 55.2 mm at most from it in the table's plane (stack.You.14, tick 18) and 0 lay on their sides; 300 ticks after the button the farthest lies 55.2 mm from it, flat (stack.You.14)
+  stack.You.11 (1 over it): stack.You.11 in the left hand 16 ticks after the button; before that the stack it took lay 0.0 mm at most from its place and another thing lay 7.0 mm at most from its place in the night with no press (stack.You.13, tick 11 from the button); after the hold, to 300 ticks after the button, a thing no hand holds lay 7.0 mm at most from it in the table's plane (stack.You.13, tick 17) and 0 lay on their sides; 300 ticks after the button the farthest lies 7.0 mm from it, flat (stack.You.13)
+  stack.You.12 (1 over it): stack.You.12 in the left hand 16 ticks after the button; before that the stack it took lay 6.3 mm at most from its place and another thing lay 54.6 mm at most from its place in the night with no press (stack.You.14, tick 15 from the button); after the hold, to 300 ticks after the button, a thing no hand holds lay 58.0 mm at most from it in the table's plane (stack.You.14, tick 18) and 0 lay on their sides; 300 ticks after the button the farthest lies 58.0 mm from it, flat (stack.You.14)
+  stack.You.13 (0 over it): stack.You.13 in the left hand 16 ticks after the button; before that the stack it took lay 0.0 mm at most from its place and another thing lay 0.0 mm at most from its place in the night with no press; after the hold, to 300 ticks after the button, a thing no hand holds lay 0.0 mm at most from it in the table's plane and 0 lay on their sides; 300 ticks after the button the farthest lies 0.0 mm from it, flat
+  stack.You.14 (0 over it): stack.You.14 in the left hand 16 ticks after the button; before that the stack it took lay 6.3 mm at most from its place and another thing lay 0.0 mm at most from its place in the night with no press; after the hold, to 300 ticks after the button, a thing no hand holds lay 0.0 mm at most from it in the table's plane and 0 lay on their sides; 300 ticks after the button the farthest lies 0.0 mm from it, flat
+
+ ❯ |unit| tests/table.mousepress.test.ts (1 test | 1 failed) 9617ms
+     × night.later, seed 1987, each of the player's fifteen stacks pressed in turn and the button kept down: before a hand holds a stack of that pile no thing but the stack it takes lies more than 1 mm from where the night with no press has it (that stack no more than 10 mm), and a hand holds one within 300 ticks; from the hold to 300 ticks after the button no thing outside a hand lies more than 1 mm off in the table's plane and none lies on its side 9614ms
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > a print, no bar: the same carry in a night at 80 and 160 mm a tick through Vince's head, and at 20, 40, 80 and 160 mm a tick through Donnie's, each as the world says it
+MEASURED, no bar: a night of the page's own systems (hand.before-draw, seed 1987), the fan carried by a script of inputs through the middle of a man's head as the world says it:
+  Vince, 80 mm a tick, 0.35 m past: 153 ticks, 5 cards; the middle card's largest step 138.0 mm (tick 89 of the script; the row's bar for Vince at this speed would be 200 mm); a card's middle in his head on 0 ticks, the nearest 1.295 of the way from his head's middle to its skin; his head's middle moved 29.7 mm at the most from where the carry was aimed
+  Vince, 160 mm a tick, 0.35 m past: 147 ticks, 5 cards; the middle card's largest step 261.8 mm (tick 86 of the script; the row's bar for Vince at this speed would be 400 mm); a card's middle in his head on 0 ticks, the nearest 1.294 of the way from his head's middle to its skin; his head's middle moved 29.7 mm at the most from where the carry was aimed
+  Donnie, 20 mm a tick, 0.35 m past: 193 ticks, 5 cards; the middle card's largest step 67.6 mm (tick 116 of the script; the row's bar for Vince at this speed would be 50 mm); a card's middle in his head on 0 ticks, the nearest 1.315 of the way from his head's middle to its skin; his head's middle moved 40.2 mm at the most from where the carry was aimed
+  Donnie, 40 mm a tick, 0.35 m past: 167 ticks, 5 cards; the middle card's largest step 99.4 mm (tick 103 of the script; the row's bar for Vince at this speed would be 100 mm); a card's middle in his head on 0 ticks, the nearest 1.311 of the way from his head's middle to its skin; his head's middle moved 33.5 mm at the most from where the carry was aimed
+  Donnie, 80 mm a tick, 0.35 m past: 154 ticks, 5 cards; the middle card's largest step 102.6 mm (tick 95 of the script; the row's bar for Vince at this speed would be 200 mm); a card's middle in his head on 0 ticks, the nearest 1.309 of the way from his head's middle to its skin; his head's middle moved 33.5 mm at the most from where the carry was aimed
+  Donnie, 160 mm a tick, 0.35 m past: 147 ticks, 5 cards; the middle card's largest step 151.0 mm (tick 84 of the script; the row's bar for Vince at this speed would be 400 mm); a card's middle in his head on 0 ticks, the nearest 1.307 of the way from his head's middle to its skin; his head's middle moved 33.5 mm at the most from where the carry was aimed
+
+stdout | tests/table.serve.pairs.test.ts > two buys on T's table: the second finds a felt place with the first on its first place (B4150 (3)) > of the ordered pairs of the orders that have a felt place alone, none leaves the second without a felt place by the search
+  PAIRS LEFT OUT on T's table: 67 of 289 ordered pairs of 17 orders
+  after the whiskey_bottle at (0.22, 0.13) turned 0: 8 find no felt place [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  after the glass at (0.26, 0.12) turned 0: 5 find no felt place [whiskey_bottle, peanuts, camera, firecrackers, extinguisher]
+  after the peanuts at (0.22, 0.13) turned 0: 8 find no felt place [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  after the darts at (0.25, 0.15) turned 165: 5 find no felt place [peanuts, camera, firecrackers, extinguisher, clippers]
+  after the camera at (0.21, 0.13) turned 0: 8 find no felt place [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  after the flare at (0.25, 0.16) turned 90: 4 find no felt place [peanuts, camera, firecrackers, extinguisher]
+  after the firecrackers at (0.21, 0.15) turned 0: 8 find no felt place [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  after the bottle_rocket at (0.18, 0.15) turned 90: 5 find no felt place [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  after the extinguisher at (0.22, 0.13) turned 0: 8 find no felt place [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  after the clippers at (0.22, 0.16) turned 0: 8 find no felt place [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+
+stdout | tests/table.serve.pairs.test.ts > the first place of an order has room on T's table (B4272, B4302 (3)) > every order's first place has 8 mm of room on T's table by the search's own measure, or no place of its list has
+  ROOM OF THE FIRST PLACES on T's table, floor 8 mm: 0 of 17 under it
+  lighter: first place (-0.17, 0.04) turned 90: 36.24 mm of room on T's table; the most of its 19 places 46.65 mm
+  whiskey_bottle: first place (0.22, 0.13) turned 0: 32.42 mm of room on T's table; the most of its 10 places 32.42 mm
+  glass: first place (0.26, 0.12) turned 0: 14.59 mm of room on T's table; the most of its 15 places 39.55 mm
+  beer: first place (-0.18, 0.07) turned 0: 16.31 mm of room on T's table; the most of its 20 places 48.73 mm
+  dice: first place (-0.17, 0.05) turned 90: 34.94 mm of room on T's table; the most of its 20 places 36.96 mm
+  peanuts: first place (0.22, 0.13) turned 0: 14.06 mm of room on T's table; the most of its 6 places 14.06 mm
+  darts: first place (0.25, 0.15) turned 165: 15.52 mm of room on T's table; the most of its 16 places 29.31 mm
+  ball: first place (-0.18, 0.07) turned 0: 16.31 mm of room on T's table; the most of its 19 places 38.86 mm
+  quarters: first place (-0.18, 0.07) turned 0: 11.31 mm of room on T's table; the most of its 18 places 27.96 mm
+  camera: first place (0.21, 0.13) turned 0: 7.37 mm of room on T's table; the most of its 4 places 7.37 mm
+  hairspray: first place (-0.18, 0.07) turned 0: 18.81 mm of room on T's table; the most of its 19 places 51.28 mm
+  flare: first place (0.25, 0.16) turned 90: 9.51 mm of room on T's table; the most of its 12 places 20.47 mm
+  firecrackers: first place (0.21, 0.15) turned 0: 22.28 mm of room on T's table; the most of its 6 places 22.28 mm
+  bottle_rocket: first place (0.18, 0.15) turned 90: 9.36 mm of room on T's table; the most of its 8 places 12.01 mm
+  extinguisher: first place (0.22, 0.13) turned 0: 13.05 mm of room on T's table; the most of its 8 places 13.05 mm
+  clippers: first place (0.22, 0.16) turned 0: 24.31 mm of room on T's table; the most of its 12 places 24.31 mm
+  tonic: first place (-0.17, 0.06) turned 90: 16.99 mm of room on T's table; the most of its 18 places 44.68 mm
+
+ ❯ |unit| tests/table.serve.pairs.test.ts (2 tests | 1 failed) 3439ms
+     × of the ordered pairs of the orders that have a felt place alone, none leaves the second without a felt place by the search 3349ms
+     ✓ every order's first place has 8 mm of room on T's table by the search's own measure, or no place of its list has 87ms
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick: the script's hand jumps while the fan is behind, 3 and 8 ticks past Vince's seat's axis at 1.0 m and at 1.346 m, to his far side and back over the felt: from the jump on, no step of the middle card is more than 2.5 times the drawn hand's own step in that tick or 50 mm, whichever is larger
+MEASURED a night of the page's own systems (hand.before-draw, seed 1987), the fan carried by a script of inputs through Vince's seat's axis at 20 mm a tick, the script's hand jumping while the fan is behind:
+  through his seat's axis at 1.000 m, the script's hand 3 ticks past it jumps 433 mm to his far side: the fan in the hand true, 5 cards; the middle card 170 mm from the drawn hand on the tick before and 74 mm at the end; from the jump on its largest step 119.3 mm, the drawn hand's 51.9 mm; at the worst 2.39 times the drawn hand's own step in that tick or 20 mm (+4); over the bar on 0 ticks
+  through his seat's axis at 1.000 m, the script's hand 3 ticks past it jumps 797 mm to over the felt: the fan in the hand true, 5 cards; the middle card 170 mm from the drawn hand on the tick before and 74 mm at the end; from the jump on its largest step 50.2 mm, the drawn hand's 50.0 mm; at the worst 2.30 times the drawn hand's own step in that tick or 20 mm (+0); over the bar on 0 ticks
+  through his seat's axis at 1.000 m, the script's hand 8 ticks past it jumps 346 mm to his far side: the fan in the hand true, 5 cards; the middle card 166 mm from the drawn hand on the tick before and 74 mm at the end; from the jump on its largest step 119.4 mm, the drawn hand's 50.0 mm; at the worst 2.39 times the drawn hand's own step in that tick or 20 mm (+1); over the bar on 0 ticks
+  through his seat's axis at 1.000 m, the script's hand 8 ticks past it jumps 897 mm to over the felt: the fan in the hand true, 5 cards; the middle card 166 mm from the drawn hand on the tick before and 74 mm at the end; from the jump on its largest step 119.3 mm, the drawn hand's 50.8 mm; at the worst 2.39 times the drawn hand's own step in that tick or 20 mm (+5); over the bar on 0 ticks
+  through his seat's axis at 1.346 m, the script's hand 3 ticks past it jumps 430 mm to his far side: the fan in the hand true, 5 cards; the middle card 235 mm from the drawn hand on the tick before and 74 mm at the end; from the jump on its largest step 108.0 mm, the drawn hand's 50.0 mm; at the worst 2.16 times the drawn hand's own step in that tick or 20 mm (+2); over the bar on 0 ticks
+  through his seat's axis at 1.346 m, the script's hand 3 ticks past it jumps 737 mm to over the felt: the fan in the hand true, 5 cards; the middle card 235 mm from the drawn hand on the tick before and 74 mm at the end; from the jump on its largest step 107.8 mm, the drawn hand's 50.2 mm; at the worst 2.16 times the drawn hand's own step in that tick or 20 mm (+5); over the bar on 0 ticks
+  through his seat's axis at 1.346 m, the script's hand 8 ticks past it jumps 332 mm to his far side: the fan in the hand true, 5 cards; the middle card 150 mm from the drawn hand on the tick before and 74 mm at the end; from the jump on its largest step 368.5 mm, the drawn hand's 332.5 mm; at the worst 2.10 times the drawn hand's own step in that tick or 20 mm (+0); over the bar on 0 ticks
+  through his seat's axis at 1.346 m, the script's hand 8 ticks past it jumps 837 mm to over the felt: the fan in the hand true, 5 cards; the middle card 150 mm from the drawn hand on the tick before and 74 mm at the end; from the jump on its largest step 823.3 mm, the drawn hand's 837.1 mm; at the worst 2.10 times the drawn hand's own step in that tick or 20 mm (+0); over the bar on 0 ticks
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > a hand that jitters at his seat's axis: a camera carried straight to Vince's seat's axis at 1.0 m and then, for 120 ticks, the hand at a new place each tick anywhere within 5 mm of the axis: from the tick the hand is in him the camera turns round his axis less than one whole round in all
+MEASURED the table alone, a camera in the right hand taken at 20 mm a tick straight to Vince's seat's axis at 1.0 m, his head upright, then the hand at a new place each tick for 120 ticks within 5 mm of the axis, then still 200 ticks; read from the tick the hand is in him. Headset: UNKNOWN.
+  anywhere within 5 mm (the row's bar: less than one whole round): 0.03 whole rounds, 166 mm, behind on 321 ticks, at the end 473.1 mm from its place
+  hopping 5 mm to one side and the other across the hand's way (printed, no bar): 0.03 whole rounds, 166 mm, behind on 321 ticks, at the end 362.2 mm from its place
+  hopping 5 mm on and back along the hand's way (printed, no bar): 0.03 whole rounds, 166 mm, behind on 321 ticks, at the end 45.9 mm from its place
+
+stdout | tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > dice with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn
+MEASURED, dice: least gap between two of the order over 79 ticks of the way 8.00 mm; at rest 8.00 mm (no hand on it: the table draws none)
+
+stdout | tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > darts with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn
+MEASURED, darts: least gap between two of the order over 79 ticks of the way 8.00 mm; at rest 8.00 mm (no hand on it: the table draws none)
+
+stdout | tests/table.serve.promises.test.ts > promise 2 where only the hands' boxes hold it (ruling B380, 5) > a felt with room left only under a resting hand: the search does not land a die there, and sends it by the floor
+MEASURED, a felt taken everywhere but under the right hand at rest (the most room there, hands left out: 25.5 mm at 0.11,0.34): the die lands on the floor
+
+ ❯ |unit| tests/table.serve.promises.test.ts (140 tests | 1 failed) 1550ms
+     ✓ has things on the felt to keep clear of 2ms
+     ✓ lighter: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 6ms
+     ✓ whiskey_bottle: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 5ms
+     ✓ glass: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ beer: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 7ms
+     ✓ dice: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 6ms
+     ✓ peanuts: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 10ms
+     ✓ darts: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 8ms
+     ✓ ball: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+     ✓ quarters: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+     ✓ camera: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ boombox: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 11ms
+     ✓ hairspray: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+     ✓ flare: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 6ms
+     ✓ firecrackers: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 5ms
+     ✓ bottle_rocket: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ extinguisher: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ clippers: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+     ✓ tonic: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ lighter: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ whiskey_bottle: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ glass: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ beer: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ dice: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ peanuts: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ darts: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ ball: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 10ms
+     ✓ quarters: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ camera: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ boombox: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ hairspray: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ flare: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ firecrackers: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ bottle_rocket: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ extinguisher: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ clippers: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ tonic: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ lighter: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ whiskey_bottle: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ glass: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ beer: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ dice: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ peanuts: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+     ✓ darts: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ ball: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ quarters: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ camera: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ boombox: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 0ms
+     ✓ hairspray: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ flare: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ firecrackers: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ bottle_rocket: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ extinguisher: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 3ms
+     ✓ clippers: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ tonic: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ has things on the felt to keep clear of 0ms
+     ✓ lighter: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ whiskey_bottle: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ glass: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ beer: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ dice: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+     ✓ peanuts: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ darts: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 5ms
+     ✓ ball: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ quarters: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ camera: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ boombox: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 0ms
+     ✓ hairspray: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ flare: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ firecrackers: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ bottle_rocket: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ extinguisher: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+     ✓ clippers: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 7ms
+     ✓ tonic: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+     ✓ lighter: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ whiskey_bottle: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ glass: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ beer: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 13ms
+     ✓ dice: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ peanuts: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ darts: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ ball: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ quarters: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ camera: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ boombox: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ hairspray: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ flare: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+     ✓ firecrackers: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ bottle_rocket: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ extinguisher: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ clippers: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ tonic: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+     ✓ lighter: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ whiskey_bottle: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ glass: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ beer: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ dice: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ peanuts: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ darts: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ ball: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ quarters: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ camera: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ boombox: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 0ms
+     ✓ hairspray: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ flare: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ firecrackers: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ bottle_rocket: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ extinguisher: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ clippers: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ tonic: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+     ✓ is the reach Sal's scene measured on his seated skeleton (ruling B368) 0ms
+     ✓ his right hand carries what lands on the player's left: with every place on the player's right taken, each order of the menu lands on the left, from his right side 111ms
+     × a place whose come-down his palm does not reach is not taken: with a shorter arm the search lands a thing nearer him or sends it by the floor 61ms
+     ✓ lighter: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 80ms
+     ✓ whiskey_bottle: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 55ms
+     ✓ glass: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 58ms
+     ✓ beer: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 56ms
+     ✓ dice: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 73ms
+     ✓ peanuts: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 52ms
+     ✓ darts: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 108ms
+     ✓ ball: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 54ms
+     ✓ quarters: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 54ms
+     ✓ camera: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 36ms
+     ✓ boombox: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 3ms
+     ✓ hairspray: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 91ms
+     ✓ flare: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 50ms
+     ✓ firecrackers: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 36ms
+     ✓ bottle_rocket: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 38ms
+     ✓ extinguisher: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 54ms
+     ✓ clippers: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 39ms
+     ✓ tonic: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 41ms
+     ✓ the orders of several things are the dice and the darts, and they are set down more than 5 mm apart 0ms
+     ✓ dice with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 31ms
+     ✓ dice with 1 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 22ms
+     ✓ dice with 2 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 21ms
+     ✓ dice with 3 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 18ms
+     ✓ darts with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 21ms
+     ✓ darts with 1 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 21ms
+     ✓ darts with 2 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 18ms
+     ✓ a felt with room left only under a resting hand: the search does not land a die there, and sends it by the floor 27ms
+stdout | tests/table.pilesthrough.test.ts > the stacks of a man's two piles do not lie in one another (B4425 (2)) > at the night's start no two stacks that share height have outlines in one another
+  STACKS IN ONE ANOTHER at the night's start: 27 pairs of 60 stacks; by seat {"Donnie":7,"You":7,"Vince":7,"Sal":6}; the deepest 39.33 mm
+  stack.Donnie.0 (pile 0) and stack.Donnie.1 (pile 1): outlines 31.98 mm in one another, 6.00 mm of height shared
+  stack.Donnie.2 (pile 0) and stack.Donnie.3 (pile 1): outlines 38.31 mm in one another, 6.00 mm of height shared
+  stack.Donnie.4 (pile 0) and stack.Donnie.5 (pile 1): outlines 36.53 mm in one another, 6.00 mm of height shared
+  stack.Donnie.6 (pile 0) and stack.Donnie.7 (pile 1): outlines 34.76 mm in one another, 6.00 mm of height shared
+  stack.Donnie.8 (pile 0) and stack.Donnie.9 (pile 1): outlines 31.90 mm in one another, 6.00 mm of height shared
+  stack.Donnie.10 (pile 0) and stack.Donnie.11 (pile 1): outlines 33.26 mm in one another, 6.00 mm of height shared
+  stack.Donnie.12 (pile 0) and stack.Donnie.13 (pile 1): outlines 28.38 mm in one another, 6.00 mm of height shared
+  stack.You.0 (pile 0) and stack.You.1 (pile 1): outlines 20.38 mm in one another, 6.00 mm of height shared
+  stack.You.2 (pile 0) and stack.You.3 (pile 1): outlines 31.02 mm in one another, 6.00 mm of height shared
+  stack.You.4 (pile 0) and stack.You.5 (pile 1): outlines 19.37 mm in one another, 6.00 mm of height shared
+  stack.You.6 (pile 0) and stack.You.7 (pile 1): outlines 23.53 mm in one another, 6.00 mm of height shared
+  stack.You.8 (pile 0) and stack.You.9 (pile 1): outlines 22.67 mm in one another, 6.00 mm of height shared
+  stack.You.10 (pile 0) and stack.You.11 (pile 1): outlines 21.96 mm in one another, 6.00 mm of height shared
+  stack.You.12 (pile 0) and stack.You.13 (pile 1): outlines 12.78 mm in one another, 6.00 mm of height shared
+  stack.Vince.0 (pile 0) and stack.Vince.1 (pile 1): outlines 32.94 mm in one another, 6.00 mm of height shared
+  stack.Vince.2 (pile 0) and stack.Vince.3 (pile 1): outlines 39.33 mm in one another, 6.00 mm of height shared
+  stack.Vince.4 (pile 0) and stack.Vince.5 (pile 1): outlines 37.52 mm in one another, 6.00 mm of height shared
+  stack.Vince.6 (pile 0) and stack.Vince.7 (pile 1): outlines 35.75 mm in one another, 6.00 mm of height shared
+  stack.Vince.8 (pile 0) and stack.Vince.9 (pile 1): outlines 32.90 mm in one another, 6.00 mm of height shared
+  stack.Vince.10 (pile 0) and stack.Vince.11 (pile 1): outlines 34.24 mm in one another, 6.00 mm of height shared
+  stack.Vince.12 (pile 0) and stack.Vince.13 (pile 1): outlines 29.39 mm in one another, 6.00 mm of height shared
+  stack.Sal.0 (pile 0) and stack.Sal.1 (pile 1): outlines 4.83 mm in one another, 6.00 mm of height shared
+  stack.Sal.2 (pile 0) and stack.Sal.3 (pile 1): outlines 14.83 mm in one another, 6.00 mm of height shared
+  stack.Sal.4 (pile 0) and stack.Sal.5 (pile 1): outlines 3.48 mm in one another, 6.00 mm of height shared
+  stack.Sal.6 (pile 0) and stack.Sal.7 (pile 1): outlines 7.74 mm in one another, 6.00 mm of height shared
+  stack.Sal.8 (pile 0) and stack.Sal.9 (pile 1): outlines 6.83 mm in one another, 6.00 mm of height shared
+  stack.Sal.10 (pile 0) and stack.Sal.11 (pile 1): outlines 6.18 mm in one another, 6.00 mm of height shared
+
+ ❯ |unit| tests/table.pilesthrough.test.ts (1 test | 1 failed) 443ms
+     × at the night's start no two stacks that share height have outlines in one another 441ms
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > the keys let go beside his leaning head go home on a way that does not pass through his head: at 12 places round it and 3 heights, no tick with their middle in his head and none with his skin inside their outline
+MEASURED the keys let go with no speed at 36 places round Vince's leaning head (0.32 m from its middle), 33 went on a way; the most ticks with the middle in his head 0, with his skin in the outline 0; the places that met him or did not end at home:
+  from (-0.286, 1.150, -0.160) [330 degrees, 1.15 m]: 0 ticks on a way, 0 with the middle in his head, 0 with his skin in the outline, the deepest 2.17 of the way from his head's middle to its skin; ends 375 mm from home
+  from (-0.286, 1.300, -0.160) [330 degrees, 1.3 m]: 0 ticks on a way, 0 with the middle in his head, 0 with his skin in the outline, the deepest 1.99 of the way from his head's middle to its skin; ends 375 mm from home
+  from (-0.286, 1.450, -0.160) [330 degrees, 1.45 m]: 0 ticks on a way, 0 with the middle in his head, 0 with his skin in the outline, the deepest 1.99 of the way from his head's middle to its skin; ends 375 mm from home
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > a thing let go that lies by Sal's edge of the felt where it may not stay, with a bought whiskey bottle or an extinguisher standing a quarter of the way to its home, goes home by the rest step on a way that does not pass through Sal's head as a night has it at its lowest: the keys from 36 places, the house card, the ranking card and your glass from 27, no tick with its middle in his head and none with his skin inside its outline
+MEASURED the rest step's ways against Sal's head as a night has it at its lowest (its middle (-0.003, 1.149, -0.605), half (0.164, 0.243, 0.182)):
+  keys, whiskey_bottle between: 36 places, 20 went on a way of the rest step, highest top 1.080 m, the longest it lay before its way began 10 ticks, 0 not at home after; 0 places met his head, the most ticks with the middle in it 0, with his skin in the outline 0
+  house_card, whiskey_bottle between: 27 places, 27 went on a way of the rest step, highest top 1.031 m, the longest it lay before its way began 79 ticks, 0 not at home after; 0 places met his head, the most ticks with the middle in it 0, with his skin in the outline 0
+  ranking_card, whiskey_bottle between: 27 places, 27 went on a way of the rest step, highest top 1.046 m, the longest it lay before its way began 72 ticks, 0 not at home after; 0 places met his head, the most ticks with the middle in it 0, with his skin in the outline 0
+  your glass, whiskey_bottle between: 27 places, 19 went on a way of the rest step, highest top 1.115 m, the longest it lay before its way began 21 ticks, 0 not at home after; 0 places met his head, the most ticks with the middle in it 0, with his skin in the outline 0
+  keys, extinguisher between: 36 places, 20 went on a way of the rest step, highest top 1.180 m, the longest it lay before its way began 17 ticks, 0 not at home after; 0 places met his head, the most ticks with the middle in it 0, with his skin in the outline 0
+  house_card, extinguisher between: 27 places, 27 went on a way of the rest step, highest top 1.390 m, the longest it lay before its way began 83 ticks, 0 not at home after; 0 places met his head, the most ticks with the middle in it 0, with his skin in the outline 0
+  ranking_card, extinguisher between: 27 places, 27 went on a way of the rest step, highest top 1.389 m, the longest it lay before its way began 74 ticks, 0 not at home after; 0 places met his head, the most ticks with the middle in it 0, with his skin in the outline 0
+  your glass, extinguisher between: 27 places, 19 went on a way of the rest step, highest top 1.215 m, the longest it lay before its way began 33 ticks, 0 not at home after; 0 places met his head, the most ticks with the middle in it 0, with his skin in the outline 0
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > (c1) your glass let go behind and over each man's leaning head: no tick with its middle in a head and none with a head's skin inside its outline
+MEASURED your glass's way down, against the three men's leaning heads (their middles at Sal (-0.000, 1.283, -0.563), Vince (-0.563, 1.283, 0.000), Donnie (0.563, 1.283, -0.000)), on each of the 240 ticks after the let-go:
+  Sal: let go 0.25 m behind his head's middle, at 1.30 m: held at (-0.000, 1.300, -0.813), 0.0 mm from where the hand was; 44 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.23 of the way from a head's middle to its skin; it ends at (0.060, 0.782, -0.350)
+  Sal: let go 0.30 m behind his head's middle and 0.15 m to its right, at 1.30 m: held at (-0.150, 1.300, -0.863), 0.0 mm from where the hand was; 48 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.28 of the way from a head's middle to its skin; it ends at (-0.140, 0.782, -0.430)
+  Sal: let go over his head's top, at 1.55 m: held at (-0.000, 1.550, -0.563), 0.0 mm from where the hand was; 30 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.24 of the way from a head's middle to its skin; it ends at (0.060, 0.782, -0.350)
+  Vince: let go 0.25 m behind his head's middle, at 1.30 m: held at (-0.813, 1.300, 0.000), 0.0 mm from where the hand was; 46 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.30 of the way from a head's middle to its skin; it ends at (-0.260, 0.782, 0.090)
+  Vince: let go 0.30 m behind his head's middle and 0.15 m to its right, at 1.30 m: held at (-0.863, 1.300, 0.150), 0.0 mm from where the hand was; 54 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.33 of the way from a head's middle to its skin; it ends at (-0.260, 0.782, 0.090)
+  Vince: let go over his head's top, at 1.55 m: held at (-0.563, 1.550, 0.000), 0.0 mm from where the hand was; 32 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.44 of the way from a head's middle to its skin; it ends at (-0.260, 0.782, 0.090)
+  Donnie: let go 0.25 m behind his head's middle, at 1.30 m: held at (0.813, 1.300, -0.000), 0.0 mm from where the hand was; 46 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.29 of the way from a head's middle to its skin; it ends at (0.250, 0.782, 0.040)
+  Donnie: let go 0.30 m behind his head's middle and 0.15 m to its right, at 1.30 m: held at (0.863, 1.300, -0.150), 0.0 mm from where the hand was; 56 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.29 of the way from a head's middle to its skin; it ends at (0.250, 0.782, 0.040)
+  Donnie: let go over his head's top, at 1.55 m: held at (0.563, 1.550, -0.000), 0.0 mm from where the hand was; 32 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.44 of the way from a head's middle to its skin; it ends at (0.250, 0.782, 0.040)
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > (c2) the keys sent from under each man's leaning head's bulge: no tick with their middle in a head and none with a head's skin inside their outline
+MEASURED the sent keys' way, against the three men's leaning heads (their middles at Sal (-0.000, 1.283, -0.563), Vince (-0.563, 1.283, 0.000), Donnie (0.563, 1.283, -0.000)), on each of the 240 ticks after the let-go:
+  Sal: held under his head's bulge (50 mm behind its middle, 100 mm to its right, at 1.10 m), sent to the felt's middle: held at (-0.100, 1.100, -0.613), 0.0 mm from where the hand was; 29 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.23 of the way from a head's middle to its skin; it ends at (-0.100, 0.744, 0.000)
+  Sal: held under his head's bulge (50 mm behind its middle, 100 mm to its left, at 1.10 m), sent to the felt's middle: held at (0.100, 1.100, -0.613), 0.0 mm from where the hand was; 30 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.25 of the way from a head's middle to its skin; it ends at (-0.100, 0.744, 0.000)
+  Sal: held under his head's bulge (100 mm to its right, at 1.10 m), sent across his front: held at (-0.100, 1.100, -0.563), 0.0 mm from where the hand was; 19 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.16 of the way from a head's middle to its skin; it ends at (0.120, 0.744, -0.390)
+  Vince: held under his head's bulge (50 mm behind its middle, 100 mm to its right, at 1.10 m), sent to the felt's middle: held at (-0.613, 1.100, 0.100), 0.0 mm from where the hand was; 28 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.23 of the way from a head's middle to its skin; it ends at (-0.007, 0.744, 0.058)
+  Vince: held under his head's bulge (50 mm behind its middle, 100 mm to its left, at 1.10 m), sent to the felt's middle: held at (-0.613, 1.100, -0.100), 0.0 mm from where the hand was; 29 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.21 of the way from a head's middle to its skin; it ends at (-0.007, 0.744, 0.058)
+  Vince: held under his head's bulge (100 mm to its right, at 1.10 m), sent across his front: held at (-0.563, 1.100, 0.100), 0.0 mm from where the hand was; 22 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.18 of the way from a head's middle to its skin; it ends at (-0.428, 0.744, -0.194)
+  Donnie: held under his head's bulge (50 mm behind its middle, 100 mm to its right, at 1.10 m), sent to the felt's middle: held at (0.612, 1.100, -0.100), 1.3 mm from where the hand was; 29 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.23 of the way from a head's middle to its skin; it ends at (-0.000, 0.744, -0.100)
+  Donnie: held under his head's bulge (50 mm behind its middle, 100 mm to its left, at 1.10 m), sent to the felt's middle: held at (0.612, 1.100, 0.100), 1.3 mm from where the hand was; 30 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.25 of the way from a head's middle to its skin; it ends at (-0.000, 0.744, -0.100)
+  Donnie: held under his head's bulge (100 mm to its right, at 1.10 m), sent across his front: held at (0.563, 1.100, -0.100), 0.0 mm from where the hand was; 21 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.18 of the way from a head's middle to its skin; it ends at (0.429, 0.744, 0.189)
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > (c3) the keys sent to a place on the felt under each man's leaning head: no tick with their middle in a head and none with a head's skin inside their outline
+MEASURED the sent keys' leg down onto a place under a head, against the three men's leaning heads (their middles at Sal (-0.000, 1.283, -0.563), Vince (-0.563, 1.283, 0.000), Donnie (0.563, 1.283, -0.000)), on each of the 240 ticks after the let-go:
+  Sal: held 0.30 m ahead of his head's middle, at 1.30 m, sent to the felt 113 mm ahead of his head's middle: held at (-0.000, 1.300, -0.263), 0.0 mm from where the hand was; 20 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.29 of the way from a head's middle to its skin; it ends at (0.070, 0.744, -0.360)
+  Sal: held over his head's top, at 1.55 m, sent to the felt 113 mm ahead of his head's middle: held at (-0.000, 1.550, -0.563), 0.0 mm from where the hand was; 30 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.29 of the way from a head's middle to its skin; it ends at (0.070, 0.744, -0.360)
+  Sal: held 0.20 m to his head's right, at 1.10 m, sent to the felt 113 mm ahead of his head's middle: held at (-0.200, 1.100, -0.563), 0.0 mm from where the hand was; 20 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.29 of the way from a head's middle to its skin; it ends at (0.070, 0.744, -0.360)
+  Vince: held 0.30 m ahead of his head's middle, at 1.30 m, sent to the felt 113 mm ahead of his head's middle: held at (-0.263, 1.300, 0.000), 0.0 mm from where the hand was; 23 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.31 of the way from a head's middle to its skin; it ends at (-0.440, 0.744, 0.160)
+  Vince: held over his head's top, at 1.55 m, sent to the felt 113 mm ahead of his head's middle: held at (-0.563, 1.550, 0.000), 0.0 mm from where the hand was; 30 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.37 of the way from a head's middle to its skin; it ends at (-0.440, 0.744, 0.160)
+  Vince: held 0.20 m to his head's right, at 1.10 m, sent to the felt 113 mm ahead of his head's middle: held at (-0.563, 1.100, 0.200), 0.0 mm from where the hand was; 14 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.70 of the way from a head's middle to its skin; it ends at (-0.440, 0.744, 0.160)
+  Donnie: held 0.30 m ahead of his head's middle, at 1.30 m, sent to the felt 113 mm ahead of his head's middle: held at (0.263, 1.300, -0.000), 0.0 mm from where the hand was; 20 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.65 of the way from a head's middle to its skin; it ends at (0.312, 0.744, -0.114)
+  Donnie: held over his head's top, at 1.55 m, sent to the felt 113 mm ahead of his head's middle: held at (0.563, 1.550, -0.000), 0.0 mm from where the hand was; 32 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.44 of the way from a head's middle to its skin; it ends at (0.312, 0.744, -0.114)
+  Donnie: held 0.20 m to his head's right, at 1.10 m, sent to the felt 113 mm ahead of his head's middle: held at (0.563, 1.100, -0.200), 0.0 mm from where the hand was; 18 ticks on a way, 0 with its middle in a head, 0 with a head's skin in its outline, the deepest 1.69 of the way from a head's middle to its skin; it ends at (0.312, 0.744, -0.114)
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > a held thing is put out of a head past its skin: your glass and the keys held at 576 places about Vince's leaning head, at none is a head's skin inside the held thing's outline
+MEASURED held 20 ticks at 576 places about Vince's leaning head (the three men's heads said leaning):
+  your glass: moved from the hand at 256 places; a head's skin inside its outline at 0, the deepest 0.00 mm
+    
+  the keys: moved from the hand at 242 places; a head's skin inside their outline at 0, the deepest 0.00 mm
+    
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks
+MEASURED night.first seed 2 at tick 200, the men's drawn heads as the world says them: Sal: middle (0.064, 1.167, -0.652), half sizes 0.1643, 0.2429, 0.1821; Vince: middle (-0.818, 1.324, 0.000), half sizes 0.13697, 0.19032, 0.15642; Donnie: middle (0.872, 1.264, -0.007), half sizes 0.12824, 0.1984, 0.14209
+
+ ❯ |unit| tests/table.throwman.test.ts (40 tests | 4 failed) 51087ms
+     ✓ a thing that meets a man's post and the table's side in one piece of its way is said hit on the man: an extinguisher thrown level from before the chest at 9 m/s, and a boombox at 6 m/s, each write a hit row on Vince  526ms
+     ✓ by parts: thrown from before the chest along the line to his head at 6, 9 and 14 m/s both reach his post with a hit row on Vince of the throw's own speed to within a tenth; thrown level at 2 m/s both come down before they are there and write none  307ms
+     ✓ upright (his head over his seat's axis at 1.346 m): an extinguisher and a boombox thrown level at the ball's middle at 9 m/s are stopped with a hit row on Vince at the ball's radius and their own, within 10 mm, on the thrower's side 56ms
+     ✓ leaning (his head 0.296 m before his seat's axis at 1.283 m): the same two are stopped at the ball's radius and their own, within 10 mm, on the thrower's side: NOT MET (B2925) 95ms
+     ✓ upright (over his seat's axis at 1.346 m): a boombox, a camera and a roll of quarters thrown level at the head's middle at 9 m/s from over the chest are stopped with a hit row on Vince at the head's skin, within 10 mm, on the thrower's side  309ms
+     ✓ upright, at a temple (thrown along his ear-to-ear line from 0.9 m to his side): the same three are stopped at the head's skin, within 10 mm: his post is 83 mm and a ball of the hands' stand-in 77 mm wider than his head there 195ms
+     ✓ leaning (0.296 m before his seat's axis at 1.283 m, bowed 25 degrees): an extinguisher, a boombox and a roll of quarters thrown at the head's middle from over the chest, and from 0.9 m to his side, are stopped at the head's skin, within 10 mm  472ms
+     ✓ the post under his head stays: an extinguisher thrown at the upright head's middle reaches under the head's underside and is stopped at his post and its own radius, within 10 mm, as before 71ms
+     ✓ a thing that comes down on him, upright: an extinguisher, a boombox, a camera and a roll of quarters let fall from 2.0 m over 117 places about his seat are never moved sideways more than 50 mm in a tick while over the table's height, are said hit on Vince when their line comes down on him and not when it passes clear, do not sink through his shoulders and come to rest outside his post  9604ms
+     ✓ a thing that comes down on him, leaning and bowed: the same  9654ms
+     ✓ a thing that comes down on him, upright: never moved sideways more than 50 mm in a tick at any height (the bar as it stood, B3006 (2)) 1ms
+     ✓ a thing that comes down on him, leaning and bowed: never moved sideways more than 50 mm in a tick at any height (the bar as it stood, B3006 (2)) 1ms
+     ✓ held into his head's middle, leaning and upright: a camera and a roll of quarters are kept at the head's skin, within 10 mm 185ms
+     ✓ held over his upright head at 1.9 m, and beside his temple 20 mm clear of the skin: the thing stays in the hand, within 1 mm 216ms
+     ✓ pressed 30 mm down into his upright crown from above: the thing lies on his head, not put out to his side 135ms
+     ✓ under his shoulders the post stays to a held thing: carried to 0.1 m from his seat's axis at 0.9 m it is kept at his post and its own radius, within 1 mm 96ms
+     ✓ carried through the middle of his drawn head and out at the far side, 20 mm a tick: a camera and a roll of quarters never go more than 50 mm in a tick, and are in the hand again at the far side, within 1 mm 184ms
+     ✓ carried through the middle of his drawn head at 20, 40, 80 and 160 mm a tick, 0.35 m and 1.0 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of his head on no more than 8 ticks, and in the hand at the end 199ms
+     ✓ carried through his post under his shoulders, through his seat's axis at 0.9 m and 1.0 m, at 20, 40, 80 and 160 mm a tick, 0.35 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of him on no more than 8 ticks, and in the hand at the end where the hand's place is clear 91ms
+     × lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of him on no more than 8 ticks, and in the hand at the end where the hand's place is clear 124ms
+     × the camera's whole box, its width and depth as well as its height: lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m past, no place of the box is in his head and none in his post under his shoulders on any tick 128ms
+     ✓ the fan held over his upright head at 1.9 m: each of its five cards stays where it sits by the hand, within 1 mm 33ms
+     ✓ the fan held into his leaning head's middle: no card's middle is in his head; under his shoulders at 0.9 m the post stays to each card 34ms
+     ✓ the fan put out of a man stays one fan: held into his leaning head's middle, into his upright head's middle, and into his post at 0.9 m, no card parts from the middle card by more than 5 mm 47ms
+     ✓ the fan carried through the middle of his drawn head and on past it goes round his head, not to its far side in one tick: at 20, 40, 80 and 160 mm a tick, upright and leaning, 0.35 m and 1.0 m past, no step of the middle card over 50 mm or 2.5 times the hand's; no card's middle in his head; the fan stays one fan; at the hand at the end  328ms
+     ✓ the fan carried through his post under his shoulders and on past it goes round his post, not to its far side in one tick: through his seat's axis at 0.9 m and 1.0 m, at 20, 40, 80 and 160 mm a tick, 0.35 m past, no step of the middle card over 50 mm or 2.5 times the hand's; the fan stays one fan; at the hand at the end where the hand's place is clear 135ms
+     ✓ the fan lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m past: no step of the middle card over 50 mm or 2.5 times the hand's; no card's middle in his head; the fan stays one fan; never over 0.4 m from where it sits by the hand; at the hand at the end where the hand's place is clear 202ms
+     ✓ on the night's own tick, with his head as the world says it (world.men.Vince.headDrawn, nothing said by hand): the fan carried through the middle of Vince's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick  3461ms
+     × on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick 1829ms
+     × on the night's own tick, with his head as the world says it (nothing said by hand): the fan carried through Vince's post under his shoulders, through his seat's axis at 0.9 and 1.0 m, at 20 and 40 mm a tick and 0.35 m past, goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick 3139ms
+     ✓ a print, no bar: the same carry in a night at 80 and 160 mm a tick through Vince's head, and at 20, 40, 80 and 160 mm a tick through Donnie's, each as the world says it  4016ms
+     ✓ on the night's own tick: the script's hand jumps while the fan is behind, 3 and 8 ticks past Vince's seat's axis at 1.0 m and at 1.346 m, to his far side and back over the felt: from the jump on, no step of the middle card is more than 2.5 times the drawn hand's own step in that tick or 50 mm, whichever is larger  5981ms
+     ✓ a hand that jitters at his seat's axis: a camera carried straight to Vince's seat's axis at 1.0 m and then, for 120 ticks, the hand at a new place each tick anywhere within 5 mm of the axis: from the tick the hand is in him the camera turns round his axis less than one whole round in all 64ms
+     ✓ the keys let go beside his leaning head go home on a way that does not pass through his head: at 12 places round it and 3 heights, no tick with their middle in his head and none with his skin inside their outline  1566ms
+     ✓ a thing let go that lies by Sal's edge of the felt where it may not stay, with a bought whiskey bottle or an extinguisher standing a quarter of the way to its home, goes home by the rest step on a way that does not pass through Sal's head as a night has it at its lowest: the keys from 36 places, the house card, the ranking card and your glass from 27, no tick with its middle in his head and none with his skin inside its outline  2949ms
+     ✓ (c1) your glass let go behind and over each man's leaning head: no tick with its middle in a head and none with a head's skin inside its outline 179ms
+     ✓ (c2) the keys sent from under each man's leaning head's bulge: no tick with their middle in a head and none with a head's skin inside their outline 132ms
+     ✓ (c3) the keys sent to a place on the felt under each man's leaning head: no tick with their middle in a head and none with a head's skin inside their outline 134ms
+     ✓ a held thing is put out of a head past its skin: your glass and the keys held at 576 places about Vince's leaning head, at none is a head's skin inside the held thing's outline  4164ms
+     ✓ the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks 38ms
+stdout | tests/table.rocketflare.test.ts > the rocket bought after the flare gets a felt place where the rocket bought alone gets one (B4071 (2)) > ten of the shop's nights (seed 1 of his nine presets, and hand.showdown seed 5), the flare bought on tick 20 and the rocket on tick 40: at tick 1200 the rocket lies on the felt on every night where the rocket bought alone does; the reverse order printed
+MEASURED the rocket and the flare, 10 nights of the shop's ninety:
+  night.first seed 1:
+    the rocket alone: made on tick 393; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 662, the flare lies on the felt at (0.250, 0.160); its 8 places [clear; under bought.1; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the flare after the rocket: made on tick 662, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [clear; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the felt at (0.250, 0.759, 0.160)
+  night.later seed 1:
+    the rocket alone: made on tick 192; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 402, the flare lies on the felt at (0.250, 0.160); its 8 places [clear; under bought.1; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the flare after the rocket: made on tick 402, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [clear; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the felt at (0.250, 0.759, 0.160)
+  hand.ante seed 1:
+    the rocket alone: made on tick 192; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 505, the flare lies on the felt at (0.250, 0.160); its 8 places [clear; under bought.1; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the flare after the rocket: made on tick 505, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [clear; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the felt at (0.250, 0.759, 0.160)
+  hand.deal seed 1:
+    the rocket alone: made on tick 441; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 671, the flare lies on the felt at (0.250, 0.160); its 8 places [clear; under bought.1; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the flare after the rocket: made on tick 671, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [clear; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the felt at (0.250, 0.759, 0.160)
+  hand.before-draw seed 1:
+    the rocket alone: made on tick 192; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 402, the flare lies on the felt at (0.250, 0.160); its 8 places [clear; under bought.1; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the flare after the rocket: made on tick 402, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [clear; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the felt at (0.250, 0.759, 0.160)
+  hand.draw seed 1:
+    the rocket alone: made on tick 236; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 466, the flare lies on the felt at (0.200, 0.160); its 8 places [under bought.1; under bought.1; under bought.1; under bought.1; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the flare after the rocket: made on tick 466, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [blocked, nearest whiskey_bottle 12.1 mm; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.352, 0.019, 0.860)
+  hand.after-draw seed 1:
+    the rocket alone: made on tick 192; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 402, the flare lies on the felt at (0.250, 0.160); its 8 places [clear; under bought.1; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the flare after the rocket: made on tick 402, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [clear; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the felt at (0.250, 0.759, 0.160)
+  hand.pot seed 1:
+    the rocket alone: made on tick 192; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 402, the flare lies on the felt at (0.200, 0.160); its 8 places [under bought.1; under bought.1; under bought.1; under bought.1; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the flare after the rocket: made on tick 402, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [blocked, nearest whiskey_bottle 12.1 mm; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.352, 0.019, 0.860)
+  hand.showdown seed 1:
+    the rocket alone: made on tick 236; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.180, 0.760, 0.150)
+    the rocket after the flare: made on tick 466, the flare lies on the felt at (0.200, 0.160); its 8 places [under bought.1; under bought.1; under bought.1; under bought.1; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the flare after the rocket: made on tick 466, the bottle_rocket lies on the felt at (0.180, 0.150); its 12 places [blocked, nearest whiskey_bottle 12.1 mm; under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.352, 0.019, 0.860)
+  hand.showdown seed 5:
+    the rocket alone: made on tick 236; its 8 places [blocked, nearest stack.Donnie.6 1.6 mm; under stack.Donnie.6; under stack.Donnie.6; under stack.Donnie.6; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the rocket after the flare: made on tick 466, the flare lies on the floor at (0.352, 0.860); its 8 places [blocked, nearest stack.Donnie.6 1.6 mm; under stack.Donnie.6; under stack.Donnie.6; under stack.Donnie.6; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.280, 0.020, 0.870)
+    the flare after the rocket: made on tick 466, the bottle_rocket lies on the floor at (0.352, 0.860); its 12 places [blocked, nearest whiskey_bottle 12.1 mm; blocked, nearest stack.Sal.8 23.8 mm; blocked, nearest stack.Donnie.6 11.4 mm; blocked, nearest stack.Donnie.6 1.8 mm; under stack.Donnie.6; blocked, nearest dice.1 9.7 mm; under stack.Vince.0; under whiskey_bottle; blocked, nearest stack.Donnie.0 21.0 mm; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.280, 0.019, 0.870)
+  ON THE FELT at tick 1200: the rocket alone 9 of 10; the rocket after the flare 6 of 10; the flare after the rocket 6 of 10 (printed, not asked)
+
+ ❯ |unit| tests/table.rocketflare.test.ts (1 test | 1 failed) 56042ms
+     × ten of the shop's nights (seed 1 of his nine presets, and hand.showdown seed 5), the flare bought on tick 20 and the rocket on tick 40: at tick 1200 the rocket lies on the felt on every night where the rocket bought alone does; the reverse order printed 56040ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.mousepress.test.ts > a mouse press on a stack of the player's pile moves no other thing before the hand holds it (B4055) > night.later, seed 1987, each of the player's fifteen stacks pressed in turn and the button kept down: before a hand holds a stack of that pile no thing but the stack it takes lies more than 1 mm from where the night with no press has it (that stack no more than 10 mm), and a hand holds one within 300 ticks; from the hold to 300 ticks after the button no thing outside a hand lies more than 1 mm off in the table's plane and none lies on its side
+AssertionError: stack.You.0: before the hold, the farthest another thing (stack.You.10) lay from its place in the night with no press, metres: expected 0.11358192366459338 to be less than or equal to 0.001
+ ❯ tests/table.mousepress.test.ts:154:165
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  |unit| tests/table.pilesthrough.test.ts > the stacks of a man's two piles do not lie in one another (B4425 (2)) > at the night's start no two stacks that share height have outlines in one another
+AssertionError: pairs of stacks that share height with outlines in one another (the deepest 39.33 mm): stack.Donnie.0 (pile 0) and stack.Donnie.1 (pile 1): outlines 31.98 mm in one another, 6.00 mm of height shared; stack.Donnie.2 (pile 0) and stack.Donnie.3 (pile 1): outlines 38.31 mm in one another, 6.00 mm of height shared; stack.Donnie.4 (pile 0) and stack.Donnie.5 (pile 1): outlines 36.53 mm in one another, 6.00 mm of height shared; stack.Donnie.6 (pile 0) and stack.Donnie.7 (pile 1): outlines 34.76 mm in one another, 6.00 mm of height shared: expected 27 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 27
+
+ ❯ tests/table.pilesthrough.test.ts:63:175
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  |unit| tests/table.rocketflare.test.ts > the rocket bought after the flare gets a felt place where the rocket bought alone gets one (B4071 (2)) > ten of the shop's nights (seed 1 of his nine presets, and hand.showdown seed 5), the flare bought on tick 20 and the rocket on tick 40: at tick 1200 the rocket lies on the felt on every night where the rocket bought alone does; the reverse order printed
+AssertionError: hand.draw seed 1: where the rocket bought after the flare lies at tick 1200 (alone: the felt): expected 'floor' to be 'felt' // Object.is equality
+
+Expected: "felt"
+Received: "floor"
+
+ ❯ tests/table.rocketflare.test.ts:75:161
+     73|     );
+     74|     expect(count("alone"), "the nights where the rocket bought alone l…
+     75|     for (const r of read) if (r.alone === "felt") expect(r.after, `${r…
+       |                                                                                                                                                                 ^
+     76|   }, 240000);
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  |unit| tests/table.serve.pairs.test.ts > two buys on T's table: the second finds a felt place with the first on its first place (B4150 (3)) > of the ordered pairs of the orders that have a felt place alone, none leaves the second without a felt place by the search
+AssertionError: ordered pairs whose second finds no felt place: expected 67 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 67
+
+ ❯ tests/table.serve.pairs.test.ts:40:68
+     38|     console.log(`  PAIRS LEFT OUT on T's table: ${left} of ${pairs} or…
+     39|     expect(pairs).toBe(items.length * items.length);
+     40|     expect(left, "ordered pairs whose second finds no felt place").toB…
+       |                                                                    ^
+     41|   });
+     42| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > lighter: on T's table the first place is the place the whole search finds
+AssertionError: expected [ -0.17, 0.04 ] to deeply equal [ 0.23, 0.12 ]
+
+- Expected
++ Received
+
+  [
+-   0.23,
+-   0.12,
++   -0.17,
++   0.04,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > glass: on T's table the first place is the place the whole search finds
+AssertionError: expected [ 0.26, 0.12 ] to deeply equal [ 0.22, 0.13 ]
+
+- Expected
++ Received
+
+  [
+-   0.22,
+-   0.13,
++   0.26,
++   0.12,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > beer: on T's table the first place is the place the whole search finds
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > hairspray: on T's table the first place is the place the whole search finds
+AssertionError: expected [ -0.18, 0.07 ] to deeply equal [ 0.22, 0.13 ]
+
+- Expected
++ Received
+
+  [
+-   0.22,
+-   0.13,
++   -0.18,
++   0.07,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > dice: on T's table the first place is the place the whole search finds
+AssertionError: expected [ -0.17, 0.05 ] to deeply equal [ 0.18, 0.09 ]
+
+- Expected
++ Received
+
+  [
+-   0.18,
+-   0.09,
++   -0.17,
++   0.05,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > darts: on T's table the first place is the place the whole search finds
+AssertionError: expected [ 0.25, 0.15 ] to deeply equal [ 0.22, 0.15 ]
+
+- Expected
++ Received
+
+  [
+-   0.22,
++   0.25,
+    0.15,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > ball: on T's table the first place is the place the whole search finds
+AssertionError: expected [ -0.18, 0.07 ] to deeply equal [ 0.24, 0.12 ]
+
+- Expected
++ Received
+
+  [
+-   0.24,
+-   0.12,
++   -0.18,
++   0.07,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > quarters: on T's table the first place is the place the whole search finds
+AssertionError: expected [ -0.18, 0.07 ] to deeply equal [ 0.25, 0.12 ]
+
+- Expected
++ Received
+
+  [
+-   0.25,
+-   0.12,
++   -0.18,
++   0.07,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > tonic: on T's table the first place is the place the whole search finds
+AssertionError: expected [ -0.17, 0.06 ] to deeply equal [ 0.22, 0.14 ]
+
+- Expected
++ Received
+
+  [
+-   0.22,
+-   0.14,
++   -0.17,
++   0.06,
+  ]
+
+ ❯ tests/table.serve.places.test.ts:86:48
+     84|       return;
+     85|     }
+     86|     expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.a…
+       |                                                ^
+     87|     expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+     88|     const choice = orderChoice(onT, item)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+
+ FAIL  |unit| tests/table.serve.promises.test.ts > Sal's reach > a place whose come-down his palm does not reach is not taken: with a shorter arm the search lands a thing nearer him or sends it by the floor
+AssertionError: expected [ 0.22, 0.13 ] to deeply equal [ 0.26, 0.12 ]
+
+- Expected
++ Received
+
+  [
+-   0.26,
+-   0.12,
++   0.22,
++   0.13,
+  ]
+
+ ❯ tests/table.serve.promises.test.ts:206:53
+    204|     const now = landingFor(world.things.list, kind, serveCarry(kind));
+    205|     expect(now.on).toBe("felt");
+    206|     expect(now.at.map((v) => Number(v.toFixed(4)))).toEqual(servePlace…
+       |                                                     ^
+    207|     const reach = SAL_REACH as { palmM: number };
+    208|     const kept = reach.palmM;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/18]⎯
+
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of him on no more than 8 ticks, and in the hand at the end where the hand's place is clear
+AssertionError: leaning, through his seat's axis at 1.1 m, 20 mm a tick: ticks behind: expected 22 to be less than or equal to 20
+ ❯ tests/table.throwman.test.ts:718:49
+    716|       expect(g.most, `${said}: its largest step in a tick`).toBeLessTh…
+    717|       expect(g.offMost, `${said}: from the hand at the most`).toBeLess…
+    718|       expect(g.behind, `${said}: ticks behind`).toBeLessThanOrEqual(20…
+       |                                                 ^
+    719|       expect(g.clearTicks, `${said}: ticks away from a hand that is cl…
+    720|       if (g.endClear) expect(g.off, `${said}: from the hand at the end…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/18]⎯
+
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > the camera's whole box, its width and depth as well as its height: lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m past, no place of the box is in his head and none in his post under his shoulders on any tick
+AssertionError: upright, through his seat's axis at 1.1 m, 20 mm a tick: ticks with a place of the box in his post under his shoulders: expected 32 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 32
+
+ ❯ tests/table.throwman.test.ts:742:101
+    740|     for (const { said, g } of got) {
+    741|       expect(g.boxInHead, `${said}: ticks with a place of the box in h…
+    742|       expect(g.boxInPost, `${said}: ticks with a place of the box in h…
+       |                                                                                                     ^
+    743|     }
+    744|   }, 60000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/18]⎯
+
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick
+AssertionError: 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.06756079615767711 to be less than or equal to 0.05
+ ❯ tests/table.throwman.test.ts:1092:75
+    1090|       expect(g.n, `${said}: cards in the fan`).toBe(5);
+    1091|       expect(g.inHead, `${said}: ticks with a card's middle in his hea…
+    1092|       expect(g.most, `${said}: the middle card's largest step in a tic…
+       |                                                                           ^
+    1093|     }
+    1094|   }, 120000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/18]⎯
+
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (nothing said by hand): the fan carried through Vince's post under his shoulders, through his seat's axis at 0.9 and 1.0 m, at 20 and 40 mm a tick and 0.35 m past, goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick
+AssertionError: through his seat's axis at 0.9 m, 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.058683066044622 to be less than or equal to 0.05
+ ❯ tests/table.throwman.test.ts:1117:75
+    1115|       expect(g.n, `${said}: cards in the fan`).toBe(5);
+    1116|       expect(g.inHead, `${said}: ticks with a card's middle in his hea…
+    1117|       expect(g.most, `${said}: the middle card's largest step in a tic…
+       |                                                                           ^
+    1118|     }
+    1119|   }, 240000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/18]⎯
+
+
+ Test Files  7 failed (7)
+      Tests  18 failed | 222 passed | 1 expected fail (241)
+   Start at  18:09:44
+   Duration  58.70s (transform 4.40s, setup 0ms, import 8.29s, tests 148.76s, environment 1ms)
+
+EXIT 1

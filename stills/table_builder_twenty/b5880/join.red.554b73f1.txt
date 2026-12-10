@@ -1,0 +1,18 @@
+ FAIL  |unit| tests/table.mousepress.test.ts > a mouse press on a stack of the player's pile moves no other thing before the hand holds it (B4055) > night.later, seed 1987, each of the player's fifteen stacks pressed in turn and t
+ FAIL  |unit| tests/table.pilesthrough.test.ts > the stacks of a man's two piles do not lie in one another (B4425 (2)) > at the night's start no two stacks that share height have outlines in one another
+ FAIL  |unit| tests/table.rocketflare.test.ts > the rocket bought after the flare gets a felt place where the rocket bought alone gets one (B4071 (2)) > ten of the shop's nights (seed 1 of his nine presets, and hand.showdown seed 
+ FAIL  |unit| tests/table.serve.pairs.test.ts > two buys on T's table: the second finds a felt place with the first on its first place (B4150 (3)) > of the ordered pairs of the orders that have a felt place alone, none leaves the 
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > ball: on T's table the first place is the place the whole search finds
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > beer: on T's table the first place is the place the whole search finds
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > darts: on T's table the first place is the place the whole search finds
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > dice: on T's table the first place is the place the whole search finds
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > glass: on T's table the first place is the place the whole search finds
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > hairspray: on T's table the first place is the place the whole search finds
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > lighter: on T's table the first place is the place the whole search finds
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > quarters: on T's table the first place is the place the whole search finds
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > tonic: on T's table the first place is the place the whole search finds
+ FAIL  |unit| tests/table.serve.promises.test.ts > Sal's reach > a place whose come-down his palm does not reach is not taken: with a shorter arm the search lands a thing nearer him or sends it by the floor
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (nothing said by hand): the fan carried through Vince's post under his sh
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried throu
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > the camera's whole box, its width and depth as well as its height: lowered through his shoulders' line inside his post, through his s
