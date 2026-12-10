@@ -132,3 +132,25 @@ beside with the faulty rule on the same four seeds, whole; both on seeds 12 and 
 7:40 PM. The four ordered runs stand (the line is not changed); every start of theirs under 8.0 is read again by
 the rule above. The search beside is run again from its first seed with the rule above in the cost; its faulty
 outputs are kept apart (named lax) and rule nothing.
+
+## Added 8:24 PM MT, after the search's end: what the second solve gave (the lead's B5597 (1), (4))
+
+All of it MEASURED by the sum of the probe (proxies: the box, capsules for the bones, the measured sleeve), nothing
+drawn, nothing built, nothing named.
+
+- The search as ordered: 9 starts under 8.0, each 0 of 61 places by the sleeve with 10 mm asked to the side and in height.
+- The search beside: 4 starts under 8.0. Three hold a place by the sleeve: 13 of 61, 4 of 61 and 1 of 61.
+- The first of the three (seed 43, start 3; cost 0.00), the hold the next steps are read on:
+  - by the sleeve 13 of 61 places, by the line 13 of 61, by the table's size 3 of 61;
+  - on the camera as drawn on the shop's scratch 03a3a855bbdb8f954cfe930bf87fddf058aa655a (the body's middle), the
+    camera in the right hand's own frame: place (-0.5, -99.5, -97.9) mm, turn (x, y, z, w) 0.3949, -0.8140, -0.1249,
+    0.4072; the wrist in the camera's own axes (lens +z, up +y) from the body's middle: (-19.1, 116.5, -74.5) mm; the
+    fingers' line (the hand's -z) in those axes (-0.56, -0.53, 0.64); the palm's way (the hand's -y) (0.74, -0.66, 0.12);
+  - curls at rest on show: thumb 0.488, index 0.973, middle 0.227, ring 0.286, little 0.400; at the press: thumb 0.481,
+    index 0.732, the three as at rest; the thumb's turn round the back 0.102;
+  - the probe's own line for it: x -15.7661 -101.8714 -110.6172 0.1395 -0.2730 -0.5570 0.4882 0.9730 0.2266 0.2860
+    0.4002 0.1020, base 0.55952 -0.61465 -0.04749 0.55398 (on the 93.95 mm box; on the drawn body the first three read
+    -0.5159 -99.5035 -97.8597).
+- NOT MET on it by name: the index on show 29.4 mm against 15.6 mm; the reach 0.689 to 0.740 m against 0.56 m.
+- UNKNOWN on it by name: the palm (proxy 12.2 mm), the one curl that closes the three fingers, a tracked hand, a
+  finger in the lens's view, and the sum's other limits that name the housing's ends by number.
