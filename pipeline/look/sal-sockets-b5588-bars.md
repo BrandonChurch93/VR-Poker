@@ -31,3 +31,14 @@ Measured on base (`gradeOn, s36` vs cheek `43.68 deg` rough / `43.81 deg` film; 
 ## Single-Cause Scratch Trial Bar
 - Active bar flipped from `it.fails` to `it` (bar unchanged `3.0..9.0`) in `tests/world.sal.sockets.test.ts` for `film` left socket lift.
 - Seen RED first on base (`b581e6db7`), then tested on scratch with the single `sbWarm` luma-gate knob.
+- Trial 1 (`d54ff32bb`, `(0.02, 0.08)`): `film` lift `(+4.15, +4.50)`, `sd(L)` `(15.26, 17.82)`; `rough` lift `(+4.35, +4.55)`, `sd(L)` `(12.02, 11.99)` — MISS by name on `rough sockR sd(L)` (`11.989 < 12.0`).
+
+## B5607 Middle-Gate Trial Bars (`(0.04, 0.11)`, `SAL_BROW_BAND_STRENGTH = 0.36`)
+- Forecast: `film sockL` lift ~ `+3.35`, `rough sockR sd(L)` ~ `13.4`.
+- Bars (all must pass; if any misses, stop with no third gate):
+  1. All four lifts inside `3.0..9.0` (`rough L/R`, `film L/R`).
+  2. All four `sd(L) >= 12.0` (`rough L/R`, `film L/R`).
+  3. No row of `tests/world.sal.sockets.test.ts` that passes on `be325f7e` goes red.
+  4. The four hue rows stay `it.fails` and untouched.
+  5. `0 px` differ outside Sal's brow-to-lid band on his cheek, on Vince, and on Donnie, both tiers.
+  6. `npx tsc --noEmit` exits 0.
