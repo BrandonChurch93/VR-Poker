@@ -1,0 +1,54 @@
+gate_p6.py (b5711/BARS_p6.md (Q0); B5718 (2)): film VT101f 80d6a64d read; the 8 rows moved in memory only; no file written
+   the 8 rows: [23933, 23934, 23939, 23940, 24071, 24072, 24077, 24078]; part numbers [4] (gums 4); rest places mm: [-40.26, -119.26, -14.89]; [-21.71, -119.87, -14.89]; [-39.69, -120.68, -4.26]; [-21.29, -121.29, -7.10]; [+37.69, -124.35, -4.26]; [+19.29, -124.97, -7.10]; [+38.26, -122.94, -14.89]; [+19.71, -123.55, -14.89]
+   their stored normals: [-0.101, +0.515, +0.851]; [+0.114, +0.527, +0.842]; [-0.091, +0.571, +0.816]; [+0.095, +0.540, +0.836]; [+0.103, +0.591, +0.800]; [-0.088, +0.652, +0.753]; [+0.097, +0.532, +0.841]; [-0.125, +0.506, +0.854]
+   beside: other rows at the same rest place as a moved row (within 0.0001 mm), row by row: [0, 0, 0, 0, 0, 0, 0, 0]; triangles that hold a moved row: 32, by the part of their first row: {4: 32}; POSITION is componentType 5126, least [-0.1369914561510086, -0.195180281996727, -0.24311472475528717], greatest [0.13694725930690765, 0.18546615540981293, 0.09474112093448639]
+   the file as it stands (no move): (P6) by the lay: the widest speech 38 px apart from the row (2612 px in 5 groups); the laugh's peak 0 px
+==== 0.25 mm along each row's own normal
+   (i) the widest speech, close: (P6) by the lay 3 px apart from the row (2577 px with a cell of the lower teeth in 2 groups); where: 3 px at x 720..722, y 572..572
+       beside: px with a cell whose nearest triangle changed 180, whose part changed 61, in 8 lumps: 103 px at x 701..729, y 558..572; 53 px at x 581..602, y 559..567; 18 px at x 577..585, y 551..555; 2 px at x 587..588, y 566..566; 1 px at x 604..604, y 569..569; 1 px at x 606..606, y 571..571; cells by part, before -> after: lower teeth -> gums 215; tongue -> gums 141
+   (ii) the widest speech: THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (ii) the widest speech: PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (ii) the widest speech: at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+   (i) the laugh's peak, close: (P6) by the lay 0 px apart from the row (1520 px with a cell of the lower teeth in 1 groups)
+       beside: px with a cell whose nearest triangle changed 0, whose part changed 0, in 0 lumps: ; cells by part, before -> after: 
+   (ii) the laugh's peak: THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (ii) the laugh's peak: PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (ii) the laugh's peak: at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+   THE GATE at 0.25 mm: DOES NOT HOLD
+==== 0.50 mm along each row's own normal
+   (i) the widest speech, close: (P6) by the lay 2 px apart from the row (2576 px with a cell of the lower teeth in 2 groups); where: 2 px at x 721..722, y 572..572
+       beside: px with a cell whose nearest triangle changed 225, whose part changed 72, in 4 lumps: 128 px at x 699..729, y 558..573; 71 px at x 581..608, y 559..572; 21 px at x 577..585, y 551..555; 5 px at x 585..589, y 566..566; cells by part, before -> after: lower teeth -> gums 230; tongue -> gums 248
+   (ii) the widest speech: THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (ii) the widest speech: PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (ii) the widest speech: at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+   (i) the laugh's peak, close: (P6) by the lay 0 px apart from the row (1520 px with a cell of the lower teeth in 1 groups)
+       beside: px with a cell whose nearest triangle changed 0, whose part changed 0, in 0 lumps: ; cells by part, before -> after: 
+   (ii) the laugh's peak: THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (ii) the laugh's peak: PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (ii) the laugh's peak: at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+   THE GATE at 0.50 mm: DOES NOT HOLD
+==== 0.75 mm along each row's own normal
+   (i) the widest speech, close: (P6) by the lay 0 px apart from the row (2574 px with a cell of the lower teeth in 1 groups)
+       beside: px with a cell whose nearest triangle changed 283, whose part changed 117, in 2 lumps: 143 px at x 699..729, y 558..573; 140 px at x 577..608, y 551..572; cells by part, before -> after: lower teeth -> gums 234; tongue -> gums 668
+   (ii) the widest speech: THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (ii) the widest speech: PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (ii) the widest speech: at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+   (i) the laugh's peak, close: (P6) by the lay 0 px apart from the row (1520 px with a cell of the lower teeth in 1 groups)
+       beside: px with a cell whose nearest triangle changed 0, whose part changed 0, in 0 lumps: ; cells by part, before -> after: 
+   (ii) the laugh's peak: THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (ii) the laugh's peak: PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (ii) the laugh's peak: at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+   THE GATE at 0.75 mm: HOLDS
+==== 1.00 mm along each row's own normal
+   (i) the widest speech, close: (P6) by the lay 0 px apart from the row (2574 px with a cell of the lower teeth in 1 groups)
+       beside: px with a cell whose nearest triangle changed 337, whose part changed 149, in 2 lumps: 177 px at x 577..608, y 551..572; 160 px at x 698..729, y 558..574; cells by part, before -> after: lower teeth -> gums 234; tongue -> gums 1053
+   (ii) the widest speech: THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (ii) the widest speech: PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (ii) the widest speech: at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+   (i) the laugh's peak, close: (P6) by the lay 0 px apart from the row (1520 px with a cell of the lower teeth in 1 groups)
+       beside: px with a cell whose nearest triangle changed 0, whose part changed 0, in 0 lumps: ; cells by part, before -> after: 
+   (ii) the laugh's peak: THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (ii) the laugh's peak: PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   (ii) the laugh's peak: at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+   THE GATE at 1.00 mm: HOLDS
+gate_p6.py: the least amount at which the gate holds: 0.75 mm
