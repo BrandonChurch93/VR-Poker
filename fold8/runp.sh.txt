@@ -1,0 +1,9 @@
+#!/bin/bash
+# runp.sh <scratch> <label>
+O=/tmp/gen/wr/fold8; export GIT_NO_LAZY_FETCH=1
+cd /tmp/gen/$1; cp $O/zz_n10p.test.ts tests/zz_n10p.test.ts
+for sd in 2 3 1987; do s=$(date +%s)
+  SEED=$sd OUT=$O/pos.$2.s$sd.txt npx vitest run --project unit tests/zz_n10p.test.ts > $O/pos.$2.s$sd.log 2>&1; e=$?
+  echo "pos $2 ($1) seed $sd exit $e $(( $(date +%s)-s )) s (two lanes, ended $(TZ=America/Boise date +%T))" >> $O/times
+done
+rm -f tests/zz_n10p.test.ts; touch $O/runp.$2.done

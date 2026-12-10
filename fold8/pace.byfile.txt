@@ -1,0 +1,36 @@
+Vince cutting sip.1: 79 steps over in his list TODAY; not in his list BEFORE: 15
+  by the clip that cuts the sip: push-a-bet.1 12, push-a-bet.3 12, call.1 12, raise.1 12, raise.3 7, push-a-bet.2 6, call.2 6, call.3 6, raise.2 6
+  by the sip's step it is cut after: after step 8: 34, after step 20: 34, after step 32: 9, after step 44: 2
+  by the cutter's own drawn step: step 2: 14, step 3: 16, step 4: 16, step 5: 2, step 7: 13, step 8: 15, step 9: 3
+  how far over (degrees a drawn step): 0.5-up: 3, 0.25-0.5: 10, 0.1-0.25: 21, 0.05-0.1: 17, 0.01-0.05: 19, 0-0.01: 9
+  worst first, the ten largest:
+    over 0.5830 (moved 0.8330, pace 0.25): push-a-bet.3 sip.1 cut after step 8, clip step 8, before free, now free
+    over 0.5830 (moved 0.8330, pace 0.25): push-a-bet.3 sip.1 cut after step 20, clip step 8, before free, now free
+    over 0.5795 (moved 0.8295, pace 0.25): push-a-bet.3 sip.1 cut after step 32, clip step 8, before free, now free
+    over 0.4496 (moved 0.6996, pace 0.25): raise.3 sip.1 cut after step 44, clip step 7, before free, now free
+    over 0.3514 (moved 0.6014, pace 0.25): push-a-bet.1 sip.1 cut after step 8, clip step 8, before free, now free
+    over 0.3514 (moved 0.6014, pace 0.25): push-a-bet.1 sip.1 cut after step 20, clip step 8, before free, now free
+    over 0.3514 (moved 0.6014, pace 0.25): call.1 sip.1 cut after step 8, clip step 8, before free, now free
+    over 0.3514 (moved 0.6014, pace 0.25): call.1 sip.1 cut after step 20, clip step 8, before free, now free
+    over 0.3514 (moved 0.6014, pace 0.25): raise.1 sip.1 cut after step 8, clip step 8, before free, now free
+    over 0.3514 (moved 0.6014, pace 0.25): raise.1 sip.1 cut after step 20, clip step 8, before free, now free
+  the steps not in BEFORE, worst first: raise.3 cut after step 44 clip step 8 over 0.0604; push-a-bet.1 cut after step 8 clip step 2 over 0.0311; push-a-bet.1 cut after step 20 clip step 2 over 0.0311; push-a-bet.2 cut after step 8 clip step 2 over 0.0311; push-a-bet.2 cut after step 20 clip step 2 over 0.0311; push-a-bet.3 cut after step 8 clip step 2 over 0.0311; push-a-bet.3 cut after step 20 clip step 2 over 0.0311; call.1 cut after step 8 clip step 2 over 0.0311; call.1 cut after step 20 clip step 2 over 0.0311; call.2 cut after step 8 clip step 2 over 0.0311; call.2 cut after step 20 clip step 2 over 0.0311; raise.1 cut after step 8 clip step 2 over 0.0311; raise.1 cut after step 20 clip step 2 over 0.0311; raise.2 cut after step 8 clip step 2 over 0.0311; raise.2 cut after step 20 clip step 2 over 0.0311
+  sum of overs 10.198 degrees; over 1.5 degrees moved: 3
+Vince cutting sip.2: 78 steps over in his list TODAY; not in his list BEFORE: 15
+  by the clip that cuts the sip: push-a-bet.1 12, push-a-bet.3 12, call.1 12, raise.1 12, push-a-bet.2 6, call.2 6, call.3 6, raise.2 6, raise.3 6
+  by the sip's step it is cut after: after step 8: 34, after step 20: 34, after step 32: 8, after step 44: 2
+  by the cutter's own drawn step: step 2: 14, step 3: 16, step 4: 16, step 5: 2, step 7: 13, step 8: 15, step 9: 2
+  how far over (degrees a drawn step): 0.5-up: 3, 0.25-0.5: 10, 0.1-0.25: 24, 0.05-0.1: 17, 0.01-0.05: 18, 0-0.01: 6
+  worst first, the ten largest:
+    over 0.5830 (moved 0.8330, pace 0.25): push-a-bet.3 sip.2 cut after step 8, clip step 8, before free, now free
+    over 0.5830 (moved 0.8330, pace 0.25): push-a-bet.3 sip.2 cut after step 20, clip step 8, before free, now free
+    over 0.5765 (moved 0.8265, pace 0.25): push-a-bet.3 sip.2 cut after step 32, clip step 8, before free, now free
+    over 0.3514 (moved 0.6014, pace 0.25): push-a-bet.1 sip.2 cut after step 8, clip step 8, before free, now free
+    over 0.3514 (moved 0.6014, pace 0.25): push-a-bet.1 sip.2 cut after step 20, clip step 8, before free, now free
+    over 0.3514 (moved 0.6014, pace 0.25): call.1 sip.2 cut after step 8, clip step 8, before free, now free
+    over 0.3514 (moved 0.6014, pace 0.25): call.1 sip.2 cut after step 20, clip step 8, before free, now free
+    over 0.3514 (moved 0.6014, pace 0.25): raise.1 sip.2 cut after step 8, clip step 8, before free, now free
+    over 0.3514 (moved 0.6014, pace 0.25): raise.1 sip.2 cut after step 20, clip step 8, before free, now free
+    over 0.3478 (moved 0.5978, pace 0.25): push-a-bet.1 sip.2 cut after step 32, clip step 8, before free, now free
+  the steps not in BEFORE, worst first: raise.3 cut after step 44 clip step 8 over 0.0604; push-a-bet.1 cut after step 8 clip step 2 over 0.0311; push-a-bet.1 cut after step 20 clip step 2 over 0.0311; push-a-bet.2 cut after step 8 clip step 2 over 0.0311; push-a-bet.2 cut after step 20 clip step 2 over 0.0311; push-a-bet.3 cut after step 8 clip step 2 over 0.0311; push-a-bet.3 cut after step 20 clip step 2 over 0.0311; call.1 cut after step 8 clip step 2 over 0.0311; call.1 cut after step 20 clip step 2 over 0.0311; call.2 cut after step 8 clip step 2 over 0.0311; call.2 cut after step 20 clip step 2 over 0.0311; raise.1 cut after step 8 clip step 2 over 0.0311; raise.1 cut after step 20 clip step 2 over 0.0311; raise.2 cut after step 8 clip step 2 over 0.0311; raise.2 cut after step 20 clip step 2 over 0.0311
+  sum of overs 10.476 degrees; over 1.5 degrees moved: 2

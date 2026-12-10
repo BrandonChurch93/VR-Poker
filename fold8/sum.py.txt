@@ -1,0 +1,136 @@
+# The fold's hand carried further: arithmetic on the drawn left wrist's places (probe zz_n10p, read only) - no build.
+# usage: sum.py <dir with pos.base.s*.txt and pos.trial.s*.txt> <out.txt>
+import sys, glob, math, re
+D, OUT = sys.argv[1], sys.argv[2]
+def load(kind):
+    folds = []
+    for p in sorted(glob.glob(f"{D}/pos.{kind}.s*.txt")):
+        seed = int(re.search(r"\.s(\d+)\.txt", p).group(1)); cur = None
+        for l in open(p):
+            if l.startswith("F "):
+                a, act, to = [x.strip() for x in l[2:].split("|")]
+                man, stamp, t1 = a.split()
+                cur = dict(seed=seed, man=man, stamp=int(stamp), t1=int(t1), act=act.split(" since")[0], first=(act.split()[0].startswith("fold")), to=tuple(map(float, to.split())), L={}, R={})
+                folds.append(cur)
+            elif l.startswith("P "):
+                v = l.split(); t = int(v[1]); f = list(map(float, v[2:]))
+                cur["L"][(t - cur["t1"]) // 4 + 1] = f[:3]; cur["R"][(t - cur["t1"]) // 4 + 1] = f[3:]
+    return folds
+base = load("base"); trial = load("trial")
+key = lambda f: (f["seed"], f["man"], f["stamp"])
+T = {key(f): f for f in trial}
+dist = lambda a, b: math.dist(a, b)
+def go_cut(frm, at, ux, uz, most, step_most):
+    dx, dy, dz = at[0] - frm[0], at[1] - frm[1], at[2] - frm[2]
+    along = dx * ux + dz * uz
+    under = along * along - (dx * dx + dy * dy + dz * dz) + step_most * step_most
+    if not (under >= 0) or not (most > 0): return 0.0
+    return max(0.0, min(most, -along + math.sqrt(under)))
+def share(n, h, m):
+    if n <= 0: return 0.0
+    if n <= h: return 1.0
+    return max(0.0, 1 - (n - h) / m)
+def laid(f, h, m, step_most, go_most=0.04):
+    P = f["L"]; to = f["to"]
+    def u(p):
+        dx, dz = to[0] - p[0], to[1] - p[2]; far = math.hypot(dx, dz); return dx / far, dz / far, far
+    ux, uz, far = u(P[1])
+    G = go_cut(P[0], P[1], ux, uz, min(go_most, far), step_most)
+    Q = {0: P[0]}
+    for n in range(1, 9):
+        ux, uz, far = u(P[n]); g = min(G * share(n, h, m), far)
+        Q[n] = [P[n][0] + ux * g, P[n][1], P[n][2] + uz * g]
+    return G, Q
+steps = lambda Q: [dist(Q[n], Q[n - 1]) * 1000 for n in range(1, 9)]
+out = []
+ok = [f for f in base if all(n in f["L"] for n in range(0, 9))]
+out.append(f"folds read on base: {len(base)} (Vince {sum(f['man']=='Vince' for f in base)}, Donnie {sum(f['man']=='Donnie' for f in base)}); with all nine places T1-4 .. T1+28: {len(ok)}")
+# 1. the arithmetic against the trial as drawn
+worst = 0; wn = None; gsay = []
+for f in ok:
+    t = T.get(key(f))
+    if not t: out.append(f"NO TRIAL FOLD for {key(f)}"); continue
+    G, Q = laid(f, 1, 3, 0.05)
+    for n in range(0, 9):
+        d = dist(Q[n], t["L"][n]) * 1000
+        if d > worst: worst, wn = d, (key(f), n)
+    for n in range(0, 9):
+        dr = dist(f["R"][n], t["R"][n]) * 1000
+        f.setdefault("Rapart", []).append(dr)
+out.append(f"1. THE ARITHMETIC AGAINST THE TRIAL AS DRAWN (shares 1, 2/3, 1/3, 0; cut 50.0; go at most 40.0): the left wrist's place by this sum against the trial's drawn place on the nine whole steps of each fold: apart at the most {worst:.3f} mm ({wn})")
+out.append(f"   the RIGHT wrist, trial against base, the same nine steps of each fold: apart at the most {max(max(f['Rapart']) for f in ok):.4f} mm")
+# base steps
+def table(name, fn):
+    rows = []
+    for f in ok:
+        G, Q = fn(f); rows.append((f, G, steps(Q), Q))
+    n = len(rows) * 8
+    over = sum(s > 55.0 for r in rows for s in r[2])
+    over14 = sum(s > 55.0 for r in rows for s in r[2][:4]); over58 = sum(s > 55.0 for r in rows for s in r[2][4:])
+    big = max((s, i, r[0]["man"], r[0]["seed"], r[0]["stamp"]) for r in rows for i, s in enumerate(r[2]))
+    def mx(man): return max(s for r in rows if r[0]["man"] == man for s in r[2])
+    def rng(v): return f"{min(v):.2f} to {max(v):.2f}" if v else "none"
+    fVc = [r[2][0] for r in rows if r[0]["first"] and r[0]["man"] == "Vince"]; fDc = [r[2][0] for r in rows if r[0]["first"] and r[0]["man"] == "Donnie"]
+    fI = [r[2][0] for r in rows if not r[0]["first"]]
+    gVc = [r[1] * 1000 for r in rows if r[0]["first"] and r[0]["man"] == "Vince"]; gDc = [r[1] * 1000 for r in rows if r[0]["first"] and r[0]["man"] == "Donnie"]
+    gI = [r[1] * 1000 for r in rows if not r[0]["first"]]
+    # the wrist's flat way to the cards' landing, least over the eight steps
+    def far(r): return min(math.hypot(r[0]["to"][0] - r[3][k][0], r[0]["to"][1] - r[3][k][2]) * 1000 for k in range(1, 9))
+    fv = [far(r) for r in rows if r[0]["man"] == "Vince"]; fd = [far(r) for r in rows if r[0]["man"] == "Donnie"]
+    return rows, (f"{name}: over 55.0 mm {over} of {n} (onto T1..T1+12 {over14}; later {over58}); largest {big[0]:.2f} (onto T1+{big[1]*4}, {big[2]} seed {big[3]} stamp {big[4]}); Vince's largest {mx('Vince'):.2f}, Donnie's {mx('Donnie'):.2f}; "
+        f"first step: Vince on the fold's clip {rng(fVc)} (go {rng(gVc)}), Donnie on the fold's clip {rng(fDc)} (go {rng(gDc)}), stamped in another act {rng(fI)} (go {rng(gI)}); wrist flat to the landing at the least: Vince {min(fv):.1f}, Donnie {min(fd):.1f}")
+rowsB, s = table("BASE as drawn (no hand laid)", lambda f: (0.0, f["L"]))
+out.append("2. THE STEPS, eight whole steps a fold (onto T1 .. T1+28), by this sum"); out.append("   " + s)
+rowsT, s = table("THE TRIAL'S FORM (hold 1, back over 3, cut 50.0)", lambda f: laid(f, 1, 3, 0.05)); out.append("   " + s)
+out.append("3. THE FORM CARRIED: 'hold h, back over m' = the whole go stands through the h-th whole step after the stamp, then comes off by even shares over the next m; the cut is the length the first step is cut to; go at most 40.0 mm")
+res = []
+for h in (1, 2, 3, 4):
+    for m in (3, 4, 5, 6, 7):
+        if h + m > 8: continue
+        for cut in (0.050, 0.052, 0.054, 0.0549):
+            rows, s = table(f"hold {h}, back over {m}, cut {cut*1000:.1f}", lambda f: laid(f, h, m, cut))
+            if (h, m) == (1, 6) and cut == 0.050: carried = rows
+            if len(sys.argv) > 3 and (h, m, round(cut * 1000, 1)) == tuple(float(x) if i == 2 else int(x) for i, x in enumerate(sys.argv[3].split(","))): chosen, chosen_name = rows, f"hold {h}, back over {m}, cut {cut*1000:.1f}"
+            over = sum(x > 55.0 for r in rows for x in r[2]); big = max(x for r in rows for x in r[2])
+            res.append((over, big, h, m, cut, s))
+for over, big, h, m, cut, s in sorted(res, key=lambda r: (r[2], r[3], r[4])): out.append("   " + s)
+out.append("4. THE FORMS WITH 0 STEPS OVER 55.0 mm, least largest step first:")
+z = sorted([r for r in res if r[0] == 0], key=lambda r: r[1])
+for over, big, h, m, cut, s in z[:10]: out.append("   " + s)
+if not z: out.append("   none of the forms above")
+out.append("5. 'THE SAME FORM CARRIED TO THE THREE LATER WHOLE STEPS' (hold 1, back over 6, cut 50.0), fold by fold: man seed stamp | act at the stamp | go | the eight steps onto T1 .. T1+28 by the sum (base's in brackets)")
+B = {key(r[0]): r for r in rowsB}
+for r in carried:
+    f = r[0]; b = B[key(f)]
+    out.append(f"   {f['man']} {f['seed']} {f['stamp']} | {f['act']} | {r[1]*1000:.2f} | " + " ".join(f"{x:.2f}({y:.2f})" for x, y in zip(r[2], b[2])))
+if len(sys.argv) > 3:
+    out.append(f"6. THE FORM OF THE BARS ({chosen_name}), fold by fold, as 5; then the go standing on each of the eight steps (mm toward the landing)")
+    hh, mm_ = int(sys.argv[3].split(",")[0]), int(sys.argv[3].split(",")[1])
+    for r in chosen:
+        f = r[0]; b = B[key(f)]
+        out.append(f"   {f['man']} {f['seed']} {f['stamp']} | {f['act']} | {r[1]*1000:.2f} | " + " ".join(f"{x:.2f}({y:.2f})" for x, y in zip(r[2], b[2])) + " | " + " ".join(f"{r[1]*1000*share(n, hh, mm_):.1f}" for n in range(1, 9)))
+    worst = sorted(((x, r[0]) for r in chosen for x in r[2]), key=lambda t: -t[0])[:3]
+    out.append("   the three largest steps of this form: " + "; ".join(f"{x:.2f} ({f['man']} seed {f['seed']} stamp {f['stamp']})" for x, f in worst))
+    for man in ("Vince", "Donnie"):
+        v = [x for r in chosen if r[0]["man"] == man for x in r[2]]; vb = [x for r in rowsB if r[0]["man"] == man for x in r[2]]
+        out.append(f"   {man}: steps over 50.0 mm: this form {sum(x > 50.0 for x in v)} of {len(v)}, base {sum(x > 50.0 for x in vb)}; over 52.5: {sum(x > 52.5 for x in v)}, base {sum(x > 52.5 for x in vb)}; over 55.0: {sum(x > 55.0 for x in v)}, base {sum(x > 55.0 for x in vb)}")
+out.append("7. A SECOND FORM, BY SUM ALONE, NOT THE BARS' FORM: the back keyed to the fold's CLIP: the whole go stands until the whole step before the clip's first step over 50.0 mm (read here from the base's own steps: n = L), then comes off by thirds on steps L, L+1, L+2; a fold with no step over 50.0 keeps the trial's shares")
+def laid_keyed(f, step_most):
+    bs = steps(f["L"]); Ls = [i + 1 for i, x in enumerate(bs) if x > 50.0 and i >= 1]
+    P = f["L"]; to = f["to"]
+    def u(p):
+        dx, dz = to[0] - p[0], to[1] - p[2]; far = math.hypot(dx, dz); return dx / far, dz / far, far
+    ux, uz, far = u(P[1]); G = go_cut(P[0], P[1], ux, uz, min(0.04, far), step_most)
+    L = Ls[0] if Ls else 2
+    sh = lambda n: 1.0 if n < L else max(0.0, 1 - (n - L + 1) / 3)
+    Q = {0: P[0]}
+    for n in range(1, 9):
+        ux, uz, far = u(P[n]); g = min(G * sh(n), far); Q[n] = [P[n][0] + ux * g, P[n][1], P[n][2] + uz * g]
+    return G, Q
+for cut in (0.050, 0.052):
+    rows, s = table(f"keyed to the clip, back over 3, cut {cut*1000:.1f}", lambda f: laid_keyed(f, cut)); out.append("   " + s)
+    for man in ("Vince", "Donnie"):
+        v = [x for r in rows if r[0]["man"] == man for x in r[2]]
+        out.append(f"      {man}: steps over 50.0 mm {sum(x > 50.0 for x in v)} of {len(v)}; over 52.5: {sum(x > 52.5 for x in v)}; over 55.0: {sum(x > 55.0 for x in v)}")
+open(OUT, "w").write("\n".join(out) + "\n")
+print(len(out), "lines")

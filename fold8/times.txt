@@ -1,0 +1,6 @@
+pos base (h19z) seed 2 exit 0 212 s (two lanes, ended 04:51:26)
+pos trial (h19k) seed 2 exit 0 217 s (two lanes, ended 04:51:31)
+pos base (h19z) seed 3 exit 0 296 s (two lanes, ended 04:56:22)
+pos trial (h19k) seed 3 exit 0 306 s (two lanes, ended 04:56:37)
+pos base (h19z) seed 1987 exit 0 374 s (two lanes, ended 05:02:36)
+pos trial (h19k) seed 1987 exit 0 382 s (two lanes, ended 05:02:59)
