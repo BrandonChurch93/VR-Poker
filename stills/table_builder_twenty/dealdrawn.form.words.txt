@@ -1,0 +1,37 @@
+THE DRAWN CARD'S WAY OVER A STANDING THING: THE LEAD'S LINE, THE REACH, THE FORM AND ITS FORECAST
+table_builder_twenty, Dec 10, 2026, 2:36 AM MT. Beside dealdrawn.bar.words.txt (ea64396b), whose bars D2 to D7 are not edited.
+Written before any build.
+
+THE LEAD'S LINE (B5764 (2), 2:32 AM MT), added to the bars as he worded it:
+  "the steep end at the roll is a change of how the deal is seen, so the build shows it: a strip from the seat
+  of the first card to the player, every tick from the let go to the landing, before above and after below,
+  on both tiers." And: "if the roll cannot be met inside the 60 mm rule, stop there, keep the ashtray's part,
+  and mail the reckoning; the roll's place and the first card's place are not yours to move."
+
+THE REACH (MEASURED, dealnine.49025ee7.print.txt: seed 3, ticks 1 to 5,300, the three men built, rough)
+  Cards drawn riding or going on a man's move: 2,286 card-ticks; with a point in a standing thing 58.
+  All 58 are going, none riding; all are Sal's deal. 30 ways of a card through a thing:
+    the ashtray 13 card-ticks (2 cards), the player's roll 7 (1), Sal's roll 16 (5), Sal's glass 5 (3),
+    six of Sal's own stacks 25 (deepest 6.0 mm under a top).
+  Sal's glass: on the first ticks after his hand lets go, 38.7 to 51.4 mm under its top.
+
+THE FORM (in the reader of what is drawn alone; the world, the hand's steps and the ticks are not touched)
+  A card that goes on from a man's hand is drawn today on a straight line in space from where it was let go
+  to its landing place. Its place along the table and its turn on every tick stay as today. Its height becomes
+  a string pulled tight from the let go to the landing over what stands under it: on every tick of the way
+  where one of its nine points is over a standing thing's outline, its underside is at that thing's top or
+  higher; between such ticks the height goes evenly with the way along the table, never under today's.
+  A way with nothing under it is the straight line it is today.
+  A standing thing here is what D2 says: on the table, in no hand, no card, on no path, drawn where the
+  world has it. Read from the world on the tick drawn; nothing is kept between two drawings.
+  The 60 mm rule holds by the form: if going over the things under a way would make any step of it longer
+  than 60 mm, the tallest of them is not gone over, and so on until no step is.
+
+FORECAST (reckoned, not run)
+  The ashtray and the player's roll: MET, as the 2:31 AM mail reckons (the height at 793.5 mm or over to tick
+  4,354, then 53.4 mm down over ten ticks and 61.6 mm of table, the first of them about 10 mm down).
+  Sal's roll and his six stacks: MET (UNKNOWN until run).
+  Sal's glass: NOT MET. The first step of a way is 48.8 mm along; 38.7 mm or more up with it is 62.3 mm or
+  more, over 60 mm, if the tick is the way's first (UNKNOWN until run). The form leaves the glass out; those
+  cards are drawn as today there. D2 would then stay red for Sal's glass alone, by numbers.
+  D6: the count of ways drawn otherwise is 30 or fewer cards' ways; every other way to 0.01 mm as today.

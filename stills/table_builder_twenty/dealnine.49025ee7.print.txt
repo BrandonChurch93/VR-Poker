@@ -1,0 +1,59 @@
+THE NINE POINTS OF EVERY CARD AS DRAWN, THE THREE MEN BUILT (a reading probe, no row, no build)
+table_builder_twenty, Dec 10, 2026, 2:36 AM MT. Tree 49025ee7dfbe6363850f18bf2ceff40e0844f628, clean but for the probe. tools/zz_dealnine.test.ts. 19.7 s beside nothing else (Headset: UNKNOWN).
+
+DEALNINE seed 3, ticks 1 to 5300, the three men built, rough: drawn card-ticks by class {"man":2286,"world path":360,"other":272954}; with a point in a standing thing's body {"man":58,"world path":90,"other":41}; rows 24
+  man | ashtray (ashtray, owner You): 13 card-ticks, 2 cards, ticks 4341 to 4366, deepest 20.20 mm under its top (card.50 on tick 4350, goes, stamp Sal)
+  man | glass.Sal (glass, owner Sal): 5 card-ticks, 3 cards, ticks 4325 to 4398, deepest 51.36 mm under its top (card.26 on tick 4326, goes, stamp Sal)
+  man | roll.Sal.0 (roll, owner Sal): 16 card-ticks, 5 cards, ticks 4334 to 4410, deepest 26.41 mm under its top (card.11 on tick 4373, goes, stamp Sal)
+  man | roll.You.0 (roll, owner You): 7 card-ticks, 1 cards, ticks 4348 to 4354, deepest 48.93 mm under its top (card.50 on tick 4354, goes, stamp Sal)
+  man | stack.Sal.11 (stack, owner Sal): 5 card-ticks, 4 cards, ticks 4358 to 4410, deepest 5.91 mm under its top (card.5 on tick 4410, goes, stamp Sal)
+  man | stack.Sal.13 (stack, owner Sal): 2 card-ticks, 2 cards, ticks 4357 to 4389, deepest 4.37 mm under its top (card.2 on tick 4389, goes, stamp Sal)
+  man | stack.Sal.3 (stack, owner Sal): 1 card-ticks, 1 cards, ticks 4415 to 4415, deepest 1.66 mm under its top (card.5 on tick 4415, goes, stamp Sal)
+  man | stack.Sal.5 (stack, owner Sal): 5 card-ticks, 3 cards, ticks 4376 to 4414, deepest 4.54 mm under its top (card.5 on tick 4414, goes, stamp Sal)
+  man | stack.Sal.7 (stack, owner Sal): 5 card-ticks, 4 cards, ticks 4339 to 4412, deepest 5.89 mm under its top (card.2 on tick 4393, goes, stamp Sal)
+  man | stack.Sal.9 (stack, owner Sal): 7 card-ticks, 5 cards, ticks 4337 to 4411, deepest 6.02 mm under its top (card.21 on tick 4338, goes, stamp Sal)
+  other | glass.Vince (glass, owner Vince): 30 card-ticks, 5 cards, ticks 5191 to 5196, deepest 61.21 mm under its top (card.5 on tick 5192, stamp Sal)
+  other | stack.Donnie.10 (stack, owner Donnie): 3 card-ticks, 3 cards, ticks 4642 to 4642, deepest 5.10 mm under its top (card.15 on tick 4642, stamp Sal)
+  other | stack.Donnie.11 (stack, owner Donnie): 2 card-ticks, 2 cards, ticks 4642 to 4642, deepest 3.84 mm under its top (card.13 on tick 4642, stamp Sal)
+  other | stack.Donnie.12 (stack, owner Donnie): 2 card-ticks, 1 cards, ticks 4643 to 4644, deepest 2.00 mm under its top (card.26 on tick 4643, stamp Sal)
+  other | stack.Donnie.13 (stack, owner Donnie): 2 card-ticks, 1 cards, ticks 4643 to 4644, deepest 2.00 mm under its top (card.26 on tick 4643, stamp Sal)
+  other | stack.Donnie.4 (stack, owner Donnie): 4 card-ticks, 4 cards, ticks 4641 to 4641, deepest 3.39 mm under its top (card.44 on tick 4641, stamp Sal)
+  other | stack.Donnie.8 (stack, owner Donnie): 2 card-ticks, 2 cards, ticks 4642 to 4642, deepest 3.28 mm under its top (card.26 on tick 4642, stamp Sal)
+  world path | ashtray (ashtray, owner You): 6 card-ticks, 1 cards, ticks 5198 to 5203, deepest 29.85 mm under its top (card.50 on tick 5198, stamp undefined)
+  world path | dice.0 (die, owner You): 4 card-ticks, 2 cards, ticks 5210 to 5216, deepest 15.85 mm under its top (card.3 on tick 5210, stamp undefined)
+  world path | dice.1 (die, owner You): 2 card-ticks, 2 cards, ticks 5218 to 5219, deepest 15.85 mm under its top (card.31 on tick 5218, stamp undefined)
+  world path | house_card (house_card, owner You): 47 card-ticks, 4 cards, ticks 5194 to 5215, deepest 0.85 mm under its top (card.50 on tick 5194, stamp undefined)
+  world path | ranking_card (ranking_card, owner You): 48 card-ticks, 4 cards, ticks 5199 to 5219, deepest 0.65 mm under its top (card.50 on tick 5199, stamp undefined)
+  world path | roll.You.0 (roll, owner You): 3 card-ticks, 1 cards, ticks 5193 to 5195, deepest 53.85 mm under its top (card.50 on tick 5193, stamp undefined)
+  world path | stack.Donnie.14 (stack, owner null): 22 card-ticks, 2 cards, ticks 5209 to 5224, deepest 5.85 mm under its top (card.50 on tick 5209, stamp undefined)
+DEALNINE the ways on a man's move (30):
+  card.26 through glass.Sal, stamp Sal, kind deal: ticks 4325 to 4326, 2 ticks with a point inside, deepest 51.36 mm under its top
+  card.21 through roll.Sal.0, stamp Sal, kind deal: ticks 4334 to 4336, 3 ticks with a point inside, deepest 22.72 mm under its top
+  card.21 through stack.Sal.9, stamp Sal, kind deal: ticks 4337 to 4338, 2 ticks with a point inside, deepest 6.02 mm under its top
+  card.21 through stack.Sal.7, stamp Sal, kind deal: ticks 4339 to 4339, 1 ticks with a point inside, deepest 3.30 mm under its top
+  card.50 through ashtray, stamp Sal, kind deal: ticks 4341 to 4350, 10 ticks with a point inside, deepest 20.20 mm under its top
+  card.44 through glass.Sal, stamp Sal, kind deal: ticks 4342 to 4343, 2 ticks with a point inside, deepest 49.20 mm under its top
+  card.50 through roll.You.0, stamp Sal, kind deal: ticks 4348 to 4354, 7 ticks with a point inside, deepest 48.93 mm under its top
+  card.22 through roll.Sal.0, stamp Sal, kind deal: ticks 4355 to 4356, 2 ticks with a point inside, deepest 8.80 mm under its top
+  card.22 through stack.Sal.13, stamp Sal, kind deal: ticks 4357 to 4357, 1 ticks with a point inside, deepest 2.57 mm under its top
+  card.22 through stack.Sal.11, stamp Sal, kind deal: ticks 4358 to 4358, 1 ticks with a point inside, deepest 1.94 mm under its top
+  card.22 through stack.Sal.9, stamp Sal, kind deal: ticks 4359 to 4360, 2 ticks with a point inside, deepest 5.49 mm under its top
+  card.42 through ashtray, stamp Sal, kind deal: ticks 4364 to 4366, 3 ticks with a point inside, deepest 7.26 mm under its top
+  card.11 through roll.Sal.0, stamp Sal, kind deal: ticks 4371 to 4373, 3 ticks with a point inside, deepest 26.41 mm under its top
+  card.11 through stack.Sal.11, stamp Sal, kind deal: ticks 4372 to 4372, 1 ticks with a point inside, deepest 4.35 mm under its top
+  card.11 through stack.Sal.9, stamp Sal, kind deal: ticks 4373 to 4373, 1 ticks with a point inside, deepest 2.41 mm under its top
+  card.11 through stack.Sal.7, stamp Sal, kind deal: ticks 4375 to 4375, 1 ticks with a point inside, deepest 3.69 mm under its top
+  card.11 through stack.Sal.5, stamp Sal, kind deal: ticks 4376 to 4377, 2 ticks with a point inside, deepest 3.85 mm under its top
+  card.2 through roll.Sal.0, stamp Sal, kind deal: ticks 4387 to 4390, 3 ticks with a point inside, deepest 21.92 mm under its top
+  card.2 through stack.Sal.13, stamp Sal, kind deal: ticks 4389 to 4389, 1 ticks with a point inside, deepest 4.37 mm under its top
+  card.2 through stack.Sal.11, stamp Sal, kind deal: ticks 4390 to 4390, 1 ticks with a point inside, deepest 3.92 mm under its top
+  card.2 through stack.Sal.9, stamp Sal, kind deal: ticks 4391 to 4391, 1 ticks with a point inside, deepest 3.02 mm under its top
+  card.2 through stack.Sal.7, stamp Sal, kind deal: ticks 4392 to 4393, 2 ticks with a point inside, deepest 5.89 mm under its top
+  card.2 through stack.Sal.5, stamp Sal, kind deal: ticks 4394 to 4394, 1 ticks with a point inside, deepest 3.66 mm under its top
+  card.46 through glass.Sal, stamp Sal, kind deal: ticks 4398 to 4398, 1 ticks with a point inside, deepest 38.65 mm under its top
+  card.5 through roll.Sal.0, stamp Sal, kind deal: ticks 4406 to 4410, 5 ticks with a point inside, deepest 23.91 mm under its top
+  card.5 through stack.Sal.11, stamp Sal, kind deal: ticks 4409 to 4410, 2 ticks with a point inside, deepest 5.91 mm under its top
+  card.5 through stack.Sal.9, stamp Sal, kind deal: ticks 4411 to 4411, 1 ticks with a point inside, deepest 4.69 mm under its top
+  card.5 through stack.Sal.7, stamp Sal, kind deal: ticks 4412 to 4412, 1 ticks with a point inside, deepest 3.06 mm under its top
+  card.5 through stack.Sal.5, stamp Sal, kind deal: ticks 4413 to 4414, 2 ticks with a point inside, deepest 4.54 mm under its top
+  card.5 through stack.Sal.3, stamp Sal, kind deal: ticks 4415 to 4415, 1 ticks with a point inside, deepest 1.66 mm under its top
