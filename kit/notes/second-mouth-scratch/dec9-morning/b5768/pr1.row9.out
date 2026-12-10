@@ -1,0 +1,19 @@
+R9 on the base's own still (rough 695d329a on bcbbbe7c; still bfcfbb06):
+pictureRight: corner point px 909.9,531.1; box x 904 to 913, y 530 to 535
+   (i) px outside the box newly under Lum 25: 0  GREEN
+   (ii) the wall on the base: 1007 px, Lum least 19.5, median 27.0, most 38.6; level 27.0, margin 19.1, ceiling 46.1; wall px over the ceiling on this still: 0  GREEN
+pictureLeft: corner point px 759.0,547.0; box x 756 to 765, y 546 to 551
+   (i) px outside the box newly under Lum 25: 0  GREEN
+   (ii) the wall on the base: 1199 px, Lum least 18.3, median 28.2, most 39.9; level 28.2, margin 21.6, ceiling 49.9; wall px over the ceiling on this still: 0  GREEN
+R9: GREEN
+exit 0
+
+R9 on the closed build pr1 (commit 5a28752a; rough 258d258c; still 01f464dd):
+pictureRight: corner point px 909.9,531.1; box x 904 to 913, y 530 to 535
+   (i) px outside the box newly under Lum 25: 0  GREEN
+   (ii) the wall on the base: 1007 px, Lum least 19.5, median 27.0, most 38.6; level 27.0, margin 19.1, ceiling 46.1; wall px over the ceiling on this still: 0  GREEN
+pictureLeft: corner point px 759.0,547.0; box x 756 to 765, y 546 to 551
+   (i) px outside the box newly under Lum 25: 5 (765,545 18.8, base 31.5; 766,547 24.2, base 31.5; 766,551 13.3, base 31.6; 769,554 21.8, base 30.4; 770,554 0.6, base 31.4)  RED
+   (ii) the wall on the base: 1199 px, Lum least 18.3, median 28.2, most 39.9; level 28.2, margin 21.6, ceiling 49.9; wall px over the ceiling on this still: 21 (Lum 58.7 to 127.2; in the box 19, outside 2)  RED
+R9: RED
+exit 1

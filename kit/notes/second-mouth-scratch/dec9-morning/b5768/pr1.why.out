@@ -1,0 +1,49 @@
+points: base 6785, trial 7044 (new 259); triangles: base 11840, trial 12358
+old points: place differs at 0, normal differs at 0, colour differs at 0
+points holding the lifted colour: 55 (old []); their normals: all one? True; the normal [0.0, 0.4472, 0.8944]
+window x 734 to 793, y 522 to 571 (3000 px): a triangle on both 3000; on one alone 0
+(A) FACING. the px triangle's own face normal, trial against base, at the 3000 px: largest angle 0.0007 degrees; px over 0.01 degrees: 0
+    triangles with a new or a lifted point: 524; of them facing the eye 516, away 8, edge-on (under 1e-12) 0
+(B) NORMALS AT THE CUTS, px that take no weight of a lifted point (2975 px): the px normal, trial against base, largest angle 0.0000 degrees; over 0.5 degrees: 0 px
+    Lum change at those px: largest rise 17.3, largest fall -30.7; px changed by more than Lum 8: 8; px newly under Lum 25: 5
+(C) NORMALS AT THE LIFTED POINTS (25 px take some weight of a lifted point). The one written normal against what the wall held there:
+    angle between the written normal and the base wall's normal at the lifted points' px (55 of them in the window): least 0.0, median 0.0, most 101.8 degrees
+    the written normal against the direction to the eye at the corner: 23.4 degrees; the base wall's normal there: least 23.5, most 23.7 degrees over the px with some weight
+    length of the px normal before it is made unit, px with some weight: least 1.000, median 1.000; under 0.5: 0 px; under 0.2: 0 px
+(D) COLOUR. linear Lum x1000 of the px colour as the files hold it: px where the trial is under the base by more than 0.5: 0 of 3000; at px with some weight: least rise 1.4, most 80.6
+PX TABLE: every px of the window that differs by more than Lum 8 or is newly under Lum 25 (* = newly under 25)
+   x,y | base Lum, trial Lum | trial triangle (points; L = lifted, n = new) | weight of lifted points | colour x1000 base, trial | normal: length before unit; angle to the base px normal; angle to the eye base, trial
+   762,548 | 57.5, 49.2 | 12064 (6989n 6990n 6983n) | 0.00 | 14.8, 14.8 | 1.000; 0.0; 23.5, 23.5
+   763,551 | 119.5, 105.2 | 5768 (6437 742 563) | 0.00 | 1000.0, 1000.0 | 0.834; 0.0; 121.8, 121.8
+   767,544 | 31.3, 41.3 | 11816 (6865n 6866n 6814n) | 0.00 | 14.3, 14.3 | 1.000; 0.0; 23.7, 23.7
+   767,552 | 31.6, 48.9 | 12215 (6967n 6970n 6836n) | 0.00 | 13.8, 13.8 | 1.000; 0.0; 23.5, 23.5
+  *765,545 | 31.5, 18.8 | 11816 (6865n 6866n 6814n) | 0.00 | 14.5, 14.5 | 1.000; 0.0; 23.6, 23.6
+  *766,547 | 31.5, 24.2 | 11855 (6868n 6889n 6819n) | 0.00 | 14.3, 14.3 | 1.000; 0.0; 23.6, 23.6
+  *766,551 | 31.6, 13.3 | 12026 (6968n 6971n 6969n) | 0.00 | 14.0, 14.0 | 1.000; 0.0; 23.5, 23.5
+  *769,554 | 30.4, 21.8 | 12205 (7028n 7033n 6836n) | 0.00 | 13.5, 13.5 | 1.000; 0.0; 23.4, 23.4
+  *770,554 | 31.4, 0.6 | 12212 (6952n 6958n 6836n) | 0.00 | 13.3, 13.3 | 1.000; 0.0; 23.4, 23.4
+   768,553 | 31.4, 42.3 | 12217 (6972n 6973L 6836n) | 0.02 | 13.7, 15.1 | 1.000; 0.0; 23.5, 23.5
+   766,546 | 31.5, 46.6 | 11818 (6867L 6868n 6814n) | 0.29 | 14.3, 37.9 | 1.000; 0.0; 23.6, 23.6
+   766,552 | 31.6, 58.7 | 12203 (6823L 7022n 6836n) | 0.38 | 14.0, 44.9 | 1.000; 0.0; 23.5, 23.5
+   766,545 | 31.5, 67.0 | 11817 (6866n 6867L 6814n) | 0.42 | 14.4, 48.0 | 1.000; 0.0; 23.7, 23.7
+   763,547 | 31.8, 89.3 | 11923 (6920L 6921L 6913L) | 1.00 | 14.7, 94.8 | 1.000; 0.0; 23.6, 23.6
+   764,551 | 31.8, 61.8 | 12150 (7020L 7021L 6993L) | 1.00 | 14.4, 94.8 | 1.000; 0.0; 23.5, 23.5
+   762,547 | 31.7, 97.7 | 12048 (6919L 6982L 6926L) | 1.00 | 14.9, 94.8 | 1.000; 0.0; 23.6, 23.6
+   763,546 | 31.8, 96.5 | 11894 (6906L 6907L 6903L) | 1.00 | 14.8, 94.8 | 1.000; 0.0; 23.6, 23.6
+   764,549 | 31.7, 89.3 | 11955 (6933L 6938L 6934L) | 1.00 | 14.5, 94.8 | 1.000; 0.0; 23.5, 23.5
+   765,546 | 31.5, 102.9 | 11852 (6887L 6888L 6867L) | 1.00 | 14.5, 94.8 | 1.000; 0.0; 23.6, 23.6
+   762,546 | 31.7, 90.5 | 11907 (6910L 6912L 6909L) | 1.00 | 14.9, 94.8 | 1.000; 0.0; 23.6, 23.6
+   763,548 | 31.7, 93.5 | 11944 (6926L 6932L 6927L) | 1.00 | 14.7, 94.8 | 1.000; 0.0; 23.6, 23.6
+   763,549 | 31.7, 84.2 | 12053 (6984L 6985L 6937L) | 1.00 | 14.6, 94.8 | 1.000; 0.0; 23.5, 23.5
+   763,550 | 31.7, 88.3 | 12081 (6997L 6998L 6992L) | 1.00 | 14.6, 94.8 | 1.000; 0.0; 23.5, 23.5
+   764,546 | 31.7, 89.5 | 11878 (6899L 6900L 6894L) | 1.00 | 14.6, 94.8 | 1.000; 0.0; 23.6, 23.6
+   764,547 | 31.7, 89.3 | 11912 (6914L 6915L 6904L) | 1.00 | 14.6, 94.8 | 1.000; 0.0; 23.6, 23.6
+   764,550 | 31.6, 96.5 | 12056 (6941L 6986L 6944L) | 1.00 | 14.4, 94.8 | 1.000; 0.0; 23.5, 23.5
+   765,547 | 31.5, 90.5 | 11916 (6916L 6917L 6895L) | 1.00 | 14.4, 94.8 | 1.000; 0.0; 23.6, 23.6
+   765,548 | 31.6, 94.5 | 11941 (6923L 6930L 6924L) | 1.00 | 14.4, 94.8 | 1.000; 0.0; 23.6, 23.6
+   765,549 | 31.6, 89.3 | 11951 (6935L 6936L 6930L) | 1.00 | 14.3, 94.8 | 1.000; 0.0; 23.5, 23.5
+   765,550 | 31.5, 85.4 | 11963 (6942L 6943L 6939L) | 1.00 | 14.3, 94.8 | 1.000; 0.0; 23.5, 23.5
+   765,551 | 31.6, 127.2 | 12032 (6945L 6823L 6973L) | 1.00 | 14.2, 94.8 | 1.000; 0.0; 23.5, 23.5
+   764,548 | 31.7, 89.3 | 11938 (6928L 6929L 6922L) | 1.00 | 14.5, 94.8 | 1.000; 0.0; 23.6, 23.6
+over the 31 px that differ by more than Lum 8: Lum change against the weight of lifted points r = 0.92; against the angle of the trial px normal to the eye r = -0.29; against the px normal's turn from the base's r = 0.08
+BASE WALL (hollow px by geometry in the window, 887 px): Lum least 18.3, 5th 27.9, median 30.4, 95th 208.8, 99th 218.7, most 221.8

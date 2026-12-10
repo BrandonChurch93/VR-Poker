@@ -1,0 +1,40 @@
+window x 751 to 776, y 535 to 560; 4 x 4 points a px
+base file: px whose reckoned colour differs from its own middle read by more than 1 (x1000): 55 of 676 (the base holds this running-on too, where triangles' colours differ)
+PX: every px that differs by more than Lum 8 or is newly under Lum 25 (*)
+   x,y | drawn Lum base, trial | reckoned colour x1000: base, trial | lifted weight read at the middle over the px's points: least, most | share of points whose triangle does not hold the middle | share of points with a colour cut at 0
+  *770,554 | 31.4, 0.6 | 13.3, 12.5 | -1.91, 0.00 | 0.75 | 0.06
+  *766,551 | 31.6, 13.3 | 14.0, 8.9 | -0.48, 0.00 | 0.88 | 0.38
+  *765,545 | 31.5, 18.8 | 14.5, 9.6 | -0.46, 0.00 | 0.50 | 0.44
+  *769,554 | 30.4, 21.8 | 13.5, 17.6 | -0.46, 1.15 | 1.00 | 0.12
+  *766,547 | 31.5, 24.2 | 14.3, 9.9 | -0.83, 0.00 | 0.81 | 0.31
+   767,544 | 31.3, 41.3 | 14.3, 19.6 | -0.01, 0.56 | 0.81 | 0.00
+   768,553 | 31.4, 42.3 | 13.7, 28.1 | 0.00, 1.62 | 0.88 | 0.00
+   766,546 | 31.5, 46.6 | 14.3, 36.9 | 0.00, 1.42 | 0.38 | 0.00
+   767,552 | 31.6, 48.9 | 13.8, 35.8 | -1.11, 3.70 | 0.94 | 0.12
+   762,548 | 57.5, 49.2 | 261.1, 256.2 | -0.51, 0.00 | 0.81 | 0.19
+   766,552 | 31.6, 58.7 | 14.0, 53.3 | 0.00, 1.95 | 0.88 | 0.00
+   764,551 | 31.8, 61.8 | 14.4, 52.3 | -0.52, 1.37 | 0.94 | 0.19
+   766,545 | 31.5, 67.0 | 14.4, 51.9 | 0.00, 0.96 | 0.31 | 0.00
+   763,549 | 31.7, 84.2 | 14.6, 90.9 | -0.76, 1.39 | 0.81 | 0.06
+   765,550 | 31.5, 85.4 | 14.3, 92.3 | -0.71, 1.47 | 0.88 | 0.06
+   763,550 | 31.7, 88.3 | 137.7, 207.1 | 0.00, 1.07 | 0.81 | 0.00
+   763,547 | 31.8, 89.3 | 14.7, 94.8 | 1.00, 1.00 | 0.81 | 0.00
+   764,547 | 31.7, 89.3 | 14.6, 94.8 | 1.00, 1.00 | 0.81 | 0.00
+   764,548 | 31.7, 89.3 | 14.5, 94.8 | 1.00, 1.00 | 0.88 | 0.00
+   764,549 | 31.7, 89.3 | 14.5, 94.8 | 1.00, 1.00 | 0.81 | 0.00
+   765,549 | 31.6, 89.3 | 14.3, 99.9 | 0.97, 1.85 | 0.81 | 0.00
+   764,546 | 31.7, 89.5 | 14.6, 88.4 | 0.22, 1.05 | 0.81 | 0.00
+   762,546 | 31.7, 90.5 | 14.9, 96.0 | 0.58, 1.58 | 0.81 | 0.00
+   765,547 | 31.5, 90.5 | 14.4, 95.9 | 0.97, 1.17 | 0.81 | 0.00
+   763,548 | 31.7, 93.5 | 14.7, 98.7 | 0.90, 1.49 | 0.81 | 0.00
+   765,548 | 31.6, 94.5 | 14.4, 99.6 | 1.00, 1.47 | 0.81 | 0.00
+   763,546 | 31.8, 96.5 | 14.8, 102.2 | 1.00, 1.74 | 0.88 | 0.00
+   764,550 | 31.6, 96.5 | 14.4, 97.9 | 1.00, 1.61 | 0.81 | 0.00
+   762,547 | 31.7, 97.7 | 14.9, 105.1 | 1.00, 1.83 | 0.88 | 0.00
+   765,546 | 31.5, 102.9 | 14.5, 107.1 | 0.85, 1.53 | 0.81 | 0.00
+   763,551 | 119.5, 105.2 | 753.6, 756.8 | -1.56, 1.00 | 0.56 | 0.12
+   765,551 | 31.6, 127.2 | 14.2, 118.9 | -0.25, 2.49 | 0.81 | 0.06
+over the 30 such px on the wall (base Lum under 40): drawn trial Lum against the reckoned trial colour: r = 0.86, by rank 0.91
+the 5 px newly under Lum 25: reckoned colour under the base's at 4; a lifted weight under 0 at the middle at 5; a colour cut at 0 at 5
+the 25 px lighter by more than Lum 8: reckoned colour over the base's at 25; over the lifted colour itself (94.8) at 11 (most 207.1); a lifted weight over 1 at 19
+the other 644 px of the window: reckoned colour differs from the base's by more than 1 at 9 (drawn: 0 of them differ by more than Lum 8); largest reckoned rise 16.5, fall -3.4

@@ -1,0 +1,37 @@
+pr1: why px beside the lifted points fall. A read by files, no build, no draw, by the lead's B5813 (3). One cause at a time.
+Files: base.rough.glb 695d329a, pr1.rough.glb 258d258c; the hold's close stills bfcfbb06 and 01f464dd; the still's own record for the pose.
+Tools: pr1_why.py (pr1.why.out), pr1_why2.py (pr1.why2.g4.out, pr1.why2.g8.out).
+
+(A) The new triangles' facing: NOT the cause. MEASURED.
+    At all 3,000 px of a window of 60 x 50 px about the corner the px's triangle has the base's face normal (largest angle 0.0007 degrees);
+    a triangle on both files at 3,000, on one alone at 0. Of the 524 triangles with a new or a lifted point 516 face the eye, 8 face away, 0 edge-on.
+    Old points: place, normal and colour differ at 0.
+(B) The normals at the cuts: NOT the cause. MEASURED.
+    At the 2,975 px that take no weight of a lifted point (read at the px middle) the px normal is the base's: largest angle 0.0000 degrees.
+    All 5 px newly under Lum 25 are among these 2,975.
+(C) The normal written on the 55 lifted points: NOT the cause at the px that changed. MEASURED.
+    One normal on all 55 (0, 0.4472, 0.8944); at every one of the 31 px that differ by more than Lum 8 the px normal is the base's (0.0 degrees).
+    (At some lifted points the wall held another normal, up to 101.8 degrees off; none of those shows in a changed px.)
+(D) The colour laid on the 55 points, read at the px middle: NOT the cause of the falls. MEASURED.
+    The trial's px colour is under the base's at 0 of 3,000 px. At the 5 dark px it is the base's (13.3 to 14.5 x1000, equal).
+    It IS the cause of the light spot: 94.8 x1000 where the wall holds 14.2 to 14.9 (6.5 times), and rough draws that at Lum 84 to 103
+    where film drew ps1's same colour at 49 to 61.
+So by the files, read at px middles, nothing differs at the 5 dark px. The cause lies in how the tier draws.
+(E) The rough tier's draw: MEASURED as far as files reach; the cause itself STATED by me, not shown by a draw.
+    MEASURED by file (src/capture/api.ts 322-323, src/core/sampler.ts 216): rough draws ONE sample into a many-sample target
+    (msaaSamples = tiers.rough.samples); film draws its samples as whole jittered draws with msaaSamples 0. No 'centroid' anywhere in src.
+    In a many-sample target a triangle that covers some sample points of a px but not its middle is shaded with its colour read at the middle,
+    outside the triangle. pr1's triangles at the lifted points are under 1.5 px each, so most are read outside themselves: the colour runs on
+    under the unlifted corners' colour on one side (to 0) and over the lifted colour on the other.
+    MEASURED reckoning (4 x 4 points a px; the true sample points UNKNOWN):
+    - the 5 px newly under Lum 25: a lifted weight under 0 at the middle at 5 of 5 (least -0.46 to -1.91); a colour cut at 0 at 5 of 5;
+      the reckoned colour under the base's at 4 of 5 (3 of 5 with 8 x 8 points).
+    - the 25 px lighter by more than Lum 8: reckoned over the base's at 25 of 25; a lifted weight over 1 at 19; over the lifted colour itself at 11.
+      That is the Lum 127.2 at the hold and 158.8 at 70 degrees: lighter than the colour written.
+    - over the 30 changed px on the wall, drawn Lum against the reckoned colour: r = 0.86, by rank 0.91 (8 x 8 points: 0.80, 0.92).
+    - the other 644 px of the window: the reckoning differs from the base's by more than 1 at 9; drawn, 0 of them differ by more than Lum 8.
+    Why film's ps1 did not fall (largest fall 0.7): film reads every sample at a px middle inside its triangle. MEASURED by file; not drawn.
+    UNKNOWN: the true sample points; whether a negative colour is cut at 0 or carried under 0 into the mean (either way darker);
+    the 1 px of 5 (770,554, drawn Lum 0.6) that the 4 x 4 reckoning puts only 0.8 under the base.
+What follows, STATED by me, for the lead to weigh, no build asked: on rough a colour step between neighbouring points of triangles smaller than
+a px will always draw such a rim. A lift on rough would need no small triangles at a colour step (the step spread over a px or more), or no step.

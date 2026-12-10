@@ -1,0 +1,9 @@
+BESIDE, no bar: the same read on film, ps1 (commit 71a17972; film 73a473d8) against the base's film still (1b847a62):
+pictureRight: corner point px 912.1,540.5; box x 906 to 915, y 540 to 545
+   (i) px outside the box newly under Lum 25: 2 (900,549 24.5, base 25.2; 901,549 24.5, base 25.2)  RED
+   (ii) the wall on the base: 960 px, Lum least 7.5, median 25.7, most 39.3; level 25.7, margin 31.8, ceiling 57.6; wall px over the ceiling on this still: 1 (Lum 57.7 to 57.7; in the box 0, outside 1)  RED
+pictureLeft: corner point px 762.1,545.9; box x 759 to 768, y 545 to 550
+   (i) px outside the box newly under Lum 25: 0  GREEN
+   (ii) the wall on the base: 989 px, Lum least 12.9, median 27.9, most 39.5; level 27.9, margin 26.5, ceiling 54.4; wall px over the ceiling on this still: 24 (Lum 54.7 to 61.1; in the box 22, outside 2)  RED
+R9: RED
+exit 1

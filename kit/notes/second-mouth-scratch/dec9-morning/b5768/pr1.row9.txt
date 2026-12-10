@@ -1,0 +1,27 @@
+R9: the ONE added row for any further trial on the rough hold pit, by the lead's B5813 (2). Written 4:48 AM MT, Dec 10, before any further build.
+No bar already pushed is moved: R1 to R8 of pr1.words.txt (3dc899c8) stand as they are. R9 stands beside them.
+
+Why: pr1 (5a28752a) met R1 to R8 by their words and traded the pit's dark px for a spot lighter than the wall with px newly dark at its rim.
+R1 counts dark px in the page's box alone; R2 counts how many px differ, not which way or how far. R9 is the row that trade fails.
+
+R9, read on the hold's close still of the trial beside the base's (rough 695d329a on bcbbbe7c, still bfcfbb06), tool pr1_row9.py:
+Reach: px within 60 px of either corner point of the lip loop (farther off R3 holds every px at 0).
+(i)  px in reach and outside the page's boxes that are under Lum 25 on the trial's still and not under Lum 25 on the base's: 0.
+(ii) the wall = px in reach that are the hollow by geometry on the base's file and under Lum 40 on the base's still (40 is the page row's own level).
+     level = the wall px' median Lum on the base's still; margin = the wall px' own spread on the base's still, most less least;
+     ceiling = level + margin. Wall px that draw over the ceiling on the trial's still: 0.
+     MEASURED on the base: picture's left 1,199 wall px, Lum 18.3 to 39.9, median 28.2: margin 21.6, ceiling 49.9.
+                           picture's right 1,007 wall px, Lum 19.5 to 38.6, median 27.0: margin 19.1, ceiling 46.1.
+The margin and the 25 are set now, from the base, before any further build; they are not moved after one.
+
+MEASURED (pr1.row9.out; python3 pr1_row9.py <record> base.rough.glb <base still> <still>):
+ on the base's own still: (i) 0 | 0, (ii) 0 | 0: GREEN. (Green on the base by its make: the base is its own measure. Said so, not hidden.)
+ on the closed build pr1 (5a28752a, still 01f464dd): (i) picture's left 5 px (0.6, 13.3, 18.8, 21.8, 24.2 against 30.4 to 31.6): RED.
+                                                    (ii) picture's left 21 wall px over 49.9 (Lum 58.7 to 127.2; 19 in the box, 2 outside): RED.
+                                                    picture's right 0 and 0.
+BESIDE, no bar (ps1.row9like.out): the same read on film, ps1 (71a17972) against the base's film still:
+ (ii) picture's left 24 wall px over 54.4 (Lum 54.7 to 61.1), picture's right 1 px over 57.6: the trade stands on film too.
+ (i) picture's right 2 px at 24.5 against 25.2. Film's wall draws at 24 to 27, on the 25 line itself, so (i) as worded catches a fall of 0.7 there.
+ R9 is worded for rough. A film row of its kind needs its own line for (i), set from film's base. Not set by me.
+
+What R9 does not hold: the peak and the 70 degree frames (pr1 differed there too: pr1.beside.out). UNKNOWN whether a reader sees what R9 lets through.
