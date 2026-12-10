@@ -1,0 +1,71 @@
+THE LOOKS' LINK: ITS BARS AS WORDS, BEFORE ANY LINE IN SRC (the lead's B5673 (4)). Men's glass and holds builder, 11:02 PM MT, Dec 9, 2026. Headset: UNKNOWN by name.
+Words only. Nothing is built, nothing is named, no bar here is a bar moved. The link is not opened by this (B5673 (3)); who writes in src/core and in Sal's puppet is
+ruled with these bars, not before (B5673 (5)). STATED = read in code or said by someone; MEASURED = a number I read from a run or its files; FORECAST = a sum, not a run.
+Read for it: keptlook.read.txt (the two sums), the third sum below (probes/kept3.py.txt, probes/depth2.py.txt), bandstart.bars.txt (my 3.a and 3.b), the men's builder's
+parts of 10:31 PM. The code of f2b398c5 is not in my clone: its line numbers below are the men's builder's, STATED, not read by me.
+
+WHAT THE LINK IS, in two sentences. A man's slice keeps, beside the look that is on, the looks that were on before it, newest first, each whole as the faces read a look.
+The men's drawing reads with it in two places and nowhere else: a step read back before the look's own change is read under the look that was on then, and the turn
+"before" of an action is read under the look that was on at the step before the action's first, so that it no longer changes when the look does.
+
+A. THE TERMS, each a bar (the lead's words of B5673 (4), on the men's builder's (c) 5):
+ A1 A type alone in src/core: the field's type and nothing else there; no function, no default that writes.
+ A2 One writer, exported, called from both places a look is written (the puppet's lines 374 to 387 and 583 to 589) and a line among the mends at 611 to 619 for a
+    number that is not finite. Read by a search over src printed in the commit: no other line writes the field.
+ A3 A field of its own on the slice, not a key on the before entries: the type Before is the same text as on the commit before; the two rows of the men's builder's
+    list D green and unedited.
+ A4 It hangs on the seed and the tick alone: never on the tier, on a drawer, or on whether places are written. Read by the rows that compare two writings
+    (tests/table.tier-and-engine, tests/scene.sal.slice-keys, tests/scene.sal.joined) green and unedited, and by one print: the field's text on a night that is drawn
+    against the same night that nobody draws, the same on every tick.
+ A5 Every number finite, null for none, no undefined: tests/men.test line 281 (a slice parsed and written again is the same text) green; one print of the count of
+    entries read on the nights and of those not finite, 0.
+ A6 A slice without the field draws as today to the last bit: the nights' drawn steps with the field taken off every slice are the same lines as on the commit before,
+    the count of lines that differ printed, 0. A take without it needs no new version and draws as today.
+ A7 On four nights every field but the new one is the same on every tick as on the commit before. Which four: the four the key was read on; their names are the men's
+    builder's (UNKNOWN to me; my own two are seeds 1987 and 2).
+ A8 The men's builder's lists A to D are run again on the tree that carries it, by their owner's own run; the takes' text grows, by how much printed.
+
+B. HOW DEEP, MEASURED on my steps files of 68c9eb25 (rough, seeds 1987 and 2; every paced step, 44,420): looks other than the one on, among the steps a walk of 34 back
+   reads inside the action: none on 32,183 steps, 1 on 9,970, 2 on 2,090, 3 on 177; with the last drawn step before the action's first, where "before" is read: none on
+   14,240, 1 on 23,035, 2 on 6,004, 3 on 1,076, 4 on 65. The most is 4. (keptlook.read.txt counts the first of these on the 43,144 steps its check gives again.)
+ B1 The bar: on the nights no paced step asks for a look the list no longer holds; the count of such asks printed, 0. Whether the list is kept by a count of looks or by
+    ticks (as beforesLong is, for as long as a pace that was on can still be read) is for the ruling; by count it is 4 at the least on these two nights, and other
+    seeds and the film tier are UNKNOWN, so my leaning is by ticks.
+
+C. THE NUMBERS THE READING BUILD MUST MEET (the men's read, a later commit than the field; rough, seeds 1987 and 2 unless said):
+ C1 The nights' three rows of tests/men.pacestep as they stand on 5382089a, unmarked and red today (0.8229, 4.3470, 3.0359), at 0.25 or under. FORECAST by the third sum:
+    0.2500, 0.2500, 0.2500, each ON the bar, and the three steps after each 0.2500 (Donnie's laugh.2 of tick 48068 then steps 1.5000 at tick 48100, its ninth step, whose widening is 1.50).
+ C2 The look's starts with the pace on (1,941): steps over the widening no more than the base's 45 and none over that is not over on the base. FORECAST by the third sum: 0.
+ C3 The 11 on step 0 of idle-at-the-table.1 (Donnie seed 1987 ticks 31000, 43168, 77732, 86496; Vince seed 2 tick 29304; Donnie seed 2 ticks 5564, 34296, 40064,
+    49156, 53076, 68320), each 1.50 or under. FORECAST: the look kept alone 9 of 11; with the turn before read under the kept look, 11 of 11.
+ C4 The 185 starts of tests/men.pacestep at 0 on every row as on 68c9eb25; no row higher than on 5e9d57b0; the faces' owner's 15 added cases at 0. NOT FORECAST: the
+    sums read the nights only.
+ C5 On no read step of the 185 starts the drawn turn further than 1.00 degree from the base's (today's most 0.8453 Vince, 0.5733 Donnie). NOT FORECAST.
+ C6 A hand keeps to its thing within 8.0 mm at rough and at film (K5 as worded in B5603 (1); the slide along the top printed beside it, no bar). The pot's reach is not
+    this link's: it stays as written and NOT MET by number.
+ C7 A still drawn alone at a tick is the running page's at that tick: nothing is kept in a drawer.
+ C8 src/scenes/men/headsum.ts changes only together with the body's read it sums, in the same commit (B4700 (4)).
+ C9 The cost per whole-step drawing printed beside the base's (0.506 and 0.541 ms) and the full walk's (0.844 and 1.104 ms); no bar yet.
+ C10 tsc 0; no test line edited, no pin moved, no timeout lengthened; tests/men.headcost and tests/men.sipcuts do not die of their time; the three whole-night files
+    each alone with the free MB before and after; the men's group whole only on the lead's word.
+
+D. THE THIRD SUM (FORECAST; a sum on my steps files, not a drawing; probes/kept3.py.txt): the look kept, and the turn before taken as the kept look would give it: where
+   the look on the action's first paced step began before the action, that step's recorded before; where it began on or after the action's first tick, the yaw drawn on
+   the last drawn step before the action's first (931 of the 1,772 actions with a paced step).
+THIRD SUM over 1941 look's starts with the pace on: over the widening on the base 45, on the full walk 58, by the third sum 0 (over there and not on the full walk: 0) | actions with a paced step 1772, of them 931 whose before was taken from the step before's drawn yaw
+EVERY PACED STEP (44416), not only a look's start, moved more than its widening from the drawn step before: base 968, full walk 138, third sum 81
+   the third sum's steps still over, by kind: a sip's step, inside the action, the step before paced, same as drawn on the full walk: 69; no sip, first step of the action, the step before paced, same as drawn on the full walk: 10; no sip, first step of the action, the step before paced, other than drawn: 1; no sip, first step of the action, the step before not paced, same as drawn on the full walk: 1
+  the nights' row Vince seed 1987 tick 29660 (idle.0): moved from the drawn step before: base 0.8229, full walk 0.8229, third sum 0.2500 | the three steps after by the third sum: 0.2500, 0.2500, 0.2500
+  the nights' row Donnie seed 1987 tick 62244 (play with his chain.0): moved from the drawn step before: base 4.0970, full walk 4.3470, third sum 0.2500 | the three steps after by the third sum: 0.2500, 0.2500, 0.2500
+  the nights' row Donnie seed 2 tick 48072 (laugh.2): moved from the drawn step before: base 3.0359, full walk 3.0359, third sum 0.2500 | the three steps after by the third sum: 0.2500, 0.2500, 0.2500
+  the nights' row Donnie seed 2 tick 48088 (laugh.2): moved from the drawn step before: base 0.2651, full walk 0.2500, third sum 0.2500 | the three steps after by the third sum: 0.2500, 0.2500, 1.5000
+
+   The same check as the first two sums stands under it: the python gives the drawing again on 43,144 of 44,420 paced steps; the rest are left as drawn.
+
+E. WHOSE LINES (STATED): src/core/world.ts and src/scenes/sal/puppet/system.ts are neither mine nor the men's builder's. The read in the men's drawing passes through
+   src/scenes/vince/built/man.ts and src/scenes/donnie/built/man.ts, where nothing is written by me (B5189), and through src/scenes/men/headsum.ts and
+   src/scenes/men/sip.ts, which are mine. So the link has at least three hands in it; I write none of it before the ruling.
+
+F. UNKNOWN, by name: the film tier; any seed but 1987 and 2; the 1,276 paced steps the python does not give again; whether a real field gives what the sums give (the
+   sums take each old step as it was drawn, a field hands the faces the old look and asks again); how much each take's text grows; the cost; what the men's builder's
+   lists read on a tree that carries it.

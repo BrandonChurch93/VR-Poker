@@ -27,7 +27,9 @@ The link: the merge 19c93e1203d5b21fd9ea2b83de9c4e0044b2939c (parents 6a1c325aac
      variant B, line 711 alone:        the merge's course, line for line
    The two rows themselves on variant D, ALL of the merge but line 711 for a newly counted row: tests/table.loosesteps 1 of 1 passed (208 s), over 60 mm 0, largest
    58.6 mm at tick 16096, stack.Vince.5; tests/table.fansteps 6 of 6 passed (292 s), over 60 mm 0, largest 55.7 mm at tick 26361, card.17: the parent's numbers again.
-   The two rows on variant B (line 711 alone): running as this is written; its numbers come in the next commit of this file. Until then UNKNOWN.
+   The two rows on variant B (line 711 alone): tests/table.loosesteps 1 failed of 1 (207 s), over 60 mm 2 (2 card, Sal doing
+   "deal the draw"), largest 60.5 mm at tick 31056, card.39; tests/table.fansteps 1 failed, 5 passed of 6 (299 s), over 60 mm 2 (Sal 2), largest 60.5 mm at tick 31056,
+   card.39: the merge's numbers again. So with line 711 the rows are red and without it green, the rest of the hunk either way.
 
 4. SO: THE LINE THAT TURNS BOTH ROWS RED is line 711 of src/scenes/sal/puppet/system.ts on 19c93e12, "lm.lastLaughRow = saidRow;", where the row is one the merge newly
    counts. It is read at line 756 of the same file ("choices = offLockout.length >= 2 && lm.lastLaughRow ? offLockout.filter((id) => id !== lm.lastLaughRow) : offLockout"),

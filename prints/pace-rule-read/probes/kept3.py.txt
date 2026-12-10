@@ -1,0 +1,42 @@
+# B5673 (3), a third sum beside kept.py's two: the look kept, and the turn before taken as the kept look would give it: where the look on the action's
+# first paced step began before the action, the recorded before of that step; where it began on or after the action's first tick, the yaw DRAWN on the
+# last drawn step before the action's first (the step the pace's header names). A sum on files, not a drawing.
+import collections
+src = open('/tmp/scratch/p25/kept.py').read().split("tot = collections.Counter()")[0]; exec(src)
+tot = collections.Counter(); left = []; watch = []; kinds = collections.Counter()
+for seed in (1987, 2):
+    for who in ('Vince', 'Donnie'):
+        R = rows_of('fw', seed, who); B = rows_of('base', seed, who); kept = []; first = {}; firstrow = {}
+        for i, r in enumerate(R):
+            if r['A'] not in firstrow: firstrow[r['A']] = i
+            if 'own' not in r: kept.append(r['yaw']); continue
+            w = walk(R, i, True); rt = r.get('turns', [])
+            good = w is not None and len(w[1]) == len(rt) and abs(w[0] - r['to']) < 2e-9 and all(abs(a - b) < 2e-9 for a, b in zip(w[1], rt)) and abs(r['yaw'] - r['to']) < 2e-9
+            if not good: kept.append(r['yaw']); continue
+            if r['A'] not in first:
+                j = firstrow[r['A']]
+                first[r['A']] = r['before'] if (r['L'] < r['A'] or j == 0) else kept[j - 1]; tot['actions whose before is the step before\'s drawn yaw'] += not (r['L'] < r['A'] or j == 0); tot['actions'] += 1
+            kept.append(walk(R, i, False, first[r['A']])[0])
+        for i in range(1, len(R)):
+            a, b = R[i - 1], R[i]
+            if b['L'] != b['t'] or a['L'] == b['L'] or 'band' not in b: continue
+            wide = 0.25 if b['band'] * DEG <= 2.0 + 1e-6 else 1.5
+            d0 = abs(B[i]['yaw'] - B[i - 1]['yaw']) * DEG; d1 = abs(b['yaw'] - a['yaw']) * DEG; d3 = abs(kept[i] - kept[i - 1]) * DEG
+            o0, o1, o3 = d0 > wide + 1e-3, d1 > wide + 1e-3, d3 > wide + 1e-3
+            tot['starts'] += 1; tot['base'] += o0; tot['fw'] += o1; tot['k3'] += o3; tot['new'] += o3 and not o1
+            if o3: left.append('  %s seed %d tick %6d | %-24s | %-30s | widening %.2f | moved: base %.4f, full walk %.4f, third sum %.4f' % (who, seed, b['t'], b['act'], b['clip'].split('.action.')[-1], wide, d0, d1, d3))
+        for t in {('Vince', 1987): [29660], ('Donnie', 1987): [62244], ('Donnie', 2): [48072, 48088]}.get((who, seed), []):
+            i = next(i for i, r in enumerate(R) if r['t'] == t)
+            watch.append('  the nights\' row %s seed %d tick %d (%s): moved from the drawn step before: base %.4f, full walk %.4f, third sum %.4f | the three steps after by the third sum: %s' % (who, seed, t, R[i]['act'], abs(B[i]['yaw'] - B[i - 1]['yaw']) * DEG, abs(R[i]['yaw'] - R[i - 1]['yaw']) * DEG, abs(kept[i] - kept[i - 1]) * DEG, ', '.join('%.4f' % (abs(kept[i + k] - kept[i + k - 1]) * DEG) for k in (1, 2, 3))))
+        # every paced step, not only a look's start: the steps over their widening
+        for i in range(1, len(R)):
+            b = R[i]
+            if 'band' not in b: continue
+            wide = 0.25 if b['band'] * DEG <= 2.0 + 1e-6 else 1.5
+            tot['paced'] += 1; tot['paced over, base'] += abs(B[i]['yaw'] - B[i - 1]['yaw']) * DEG > wide + 1e-3; tot['paced over, fw'] += abs(b['yaw'] - R[i - 1]['yaw']) * DEG > wide + 1e-3; tot['paced over, k3'] += abs(kept[i] - kept[i - 1]) * DEG > wide + 1e-3
+            if abs(kept[i] - kept[i - 1]) * DEG > wide + 1e-3: kinds[('a sip\'s step' if b['sip'] else 'no sip', 'first step of the action' if b['t'] == b['A'] else 'inside the action', 'the step before paced' if 'band' in R[i - 1] else 'the step before not paced', 'same as drawn on the full walk' if abs(kept[i] - b['yaw']) < 2e-9 and abs(kept[i - 1] - R[i - 1]['yaw']) < 2e-9 else 'other than drawn')] += 1
+print('THIRD SUM over %d look\'s starts with the pace on: over the widening on the base %d, on the full walk %d, by the third sum %d (over there and not on the full walk: %d) | actions with a paced step %d, of them %d whose before was taken from the step before\'s drawn yaw' % (tot['starts'], tot['base'], tot['fw'], tot['k3'], tot['new'], tot['actions'], tot["actions whose before is the step before's drawn yaw"]))
+print('EVERY PACED STEP (%d), not only a look\'s start, moved more than its widening from the drawn step before: base %d, full walk %d, third sum %d' % (tot['paced'], tot['paced over, base'], tot['paced over, fw'], tot['paced over, k3']))
+print('   the third sum\'s steps still over, by kind: ' + '; '.join('%s: %d' % (', '.join(k), v) for k, v in kinds.most_common()))
+print('\n'.join(watch))
+print('\n'.join(left))

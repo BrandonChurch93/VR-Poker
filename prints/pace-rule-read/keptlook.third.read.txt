@@ -1,0 +1,8 @@
+THIRD SUM over 1941 look's starts with the pace on: over the widening on the base 45, on the full walk 58, by the third sum 0 (over there and not on the full walk: 0) | actions with a paced step 1772, of them 931 whose before was taken from the step before's drawn yaw
+EVERY PACED STEP (44416), not only a look's start, moved more than its widening from the drawn step before: base 968, full walk 138, third sum 81
+   the third sum's steps still over, by kind: a sip's step, inside the action, the step before paced, same as drawn on the full walk: 69; no sip, first step of the action, the step before paced, same as drawn on the full walk: 10; no sip, first step of the action, the step before paced, other than drawn: 1; no sip, first step of the action, the step before not paced, same as drawn on the full walk: 1
+  the nights' row Vince seed 1987 tick 29660 (idle.0): moved from the drawn step before: base 0.8229, full walk 0.8229, third sum 0.2500 | the three steps after by the third sum: 0.2500, 0.2500, 0.2500
+  the nights' row Donnie seed 1987 tick 62244 (play with his chain.0): moved from the drawn step before: base 4.0970, full walk 4.3470, third sum 0.2500 | the three steps after by the third sum: 0.2500, 0.2500, 0.2500
+  the nights' row Donnie seed 2 tick 48072 (laugh.2): moved from the drawn step before: base 3.0359, full walk 3.0359, third sum 0.2500 | the three steps after by the third sum: 0.2500, 0.2500, 0.2500
+  the nights' row Donnie seed 2 tick 48088 (laugh.2): moved from the drawn step before: base 0.2651, full walk 0.2500, third sum 0.2500 | the three steps after by the third sum: 0.2500, 0.2500, 1.5000
+

@@ -1,0 +1,25 @@
+# B5673 (3), read 1 once more with the turn before: for each paced step of the full walk's steps files, the looks other than the one on now among
+# (a) the steps a walk of 34 back reads inside the action and (b) those and the last drawn step before the action's first (where "before" is read).
+import gzip, collections, math
+DEG = 180 / math.pi
+def rows_of(seed, who):
+    out = []
+    for l in gzip.open(f'/tmp/scratch/p21/fw/rough.{seed}.{who}.steps.gz', 'rt'):
+        p = l.rstrip('\n').split('|'); out.append((int(p[0]), int(p[2]), int(p[3]), bool(p[7])))
+    return out
+A = collections.Counter(); Bc = collections.Counter(); per = {}
+for seed in (1987, 2):
+    for who in ('Vince', 'Donnie'):
+        R = rows_of(seed, who); a = collections.Counter(); b = collections.Counter(); first = {}
+        for i, (t, act, L, paced) in enumerate(R):
+            if act not in first: first[act] = i
+            if not paced: continue
+            looks = set(); k = 1
+            while k <= 34 and i - k >= first[act]:
+                looks.add(R[i - k][2]); k += 1
+            looks.discard(L); a[len(looks)] += 1
+            if first[act] > 0: looks.add(R[first[act] - 1][2]); looks.discard(L)
+            b[len(looks)] += 1
+        per[(who, seed)] = (a, b); A.update(a); Bc.update(b)
+        print('%s seed %d | inside the action: %s | with the step before the action\'s first: %s' % (who, seed, ', '.join('%d deep %d' % x for x in sorted(a.items())), ', '.join('%d deep %d' % x for x in sorted(b.items()))))
+print('ALL FOUR | inside the action: %s | with the step before the action\'s first: %s' % (', '.join('%d deep %d' % x for x in sorted(A.items())), ', '.join('%d deep %d' % x for x in sorted(Bc.items()))))

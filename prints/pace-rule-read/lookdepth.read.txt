@@ -1,0 +1,5 @@
+Vince seed 1987 | inside the action: 0 deep 7733, 1 deep 2168, 2 deep 348, 3 deep 31 | with the step before the action's first: 0 deep 2802, 1 deep 5746, 2 deep 1493, 3 deep 215, 4 deep 24
+Donnie seed 1987 | inside the action: 0 deep 13239, 1 deep 4259, 2 deep 883, 3 deep 74 | with the step before the action's first: 0 deep 6268, 1 deep 9395, 2 deep 2345, 3 deep 427, 4 deep 20
+Vince seed 2 | inside the action: 0 deep 4072, 1 deep 1307, 2 deep 220, 3 deep 15 | with the step before the action's first: 0 deep 1592, 1 deep 3149, 2 deep 738, 3 deep 125, 4 deep 10
+Donnie seed 2 | inside the action: 0 deep 7139, 1 deep 2236, 2 deep 639, 3 deep 57 | with the step before the action's first: 0 deep 3578, 1 deep 4745, 2 deep 1428, 3 deep 309, 4 deep 11
+ALL FOUR | inside the action: 0 deep 32183, 1 deep 9970, 2 deep 2090, 3 deep 177 | with the step before the action's first: 0 deep 14240, 1 deep 23035, 2 deep 6004, 3 deep 1076, 4 deep 65
