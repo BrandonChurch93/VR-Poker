@@ -46,7 +46,7 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
 9. THE STEP m507 (3e1e7bad7 stands on my branch; closed NOT MET by name, B5763). THE DIP q1: bars written, NOT built (B5733 (2)).
 10. FOUND THINGS, NOT MENDED: the hard step at the edges (B5740); the triangles of area 0 at rest and the points with a normal
     of length 0 (rough 248 of 6,677; film 466 of 15,756) (B5822 (1), B5834 (2)); the cause at the drawer is UNKNOWN.
-    FOUND AND NOT DRAWN IN PLAY (B5843 (2), 6:08 AM, Dec 10): at the largest look-out weight play gives (0.9, both nights), alone,
+    FOUND AND NOT DRAWN IN PLAY (B5843 (2), 6:06 AM, Dec 10): at the largest look-out weight play gives (0.9, both nights), alone,
     with a blink and with the laugh's peak on top, the rough from the seat's eye at fov 70, 1280 by 720 differs in 0 px with and
     without all 673 triangles of area 0 (MEASURED on scratch stills). At 13.3 degrees: 0 to 4 px. Read no further.
 11. The older rows of the mouth and the suite (NOT_MET.md, "Rows that stay red by name": 362 rows, 172 red at the last reread of

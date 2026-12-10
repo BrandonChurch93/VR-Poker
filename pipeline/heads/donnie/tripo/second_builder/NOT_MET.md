@@ -3166,3 +3166,38 @@ the read with blink 0.5 gave 2 px, greatest 42, at 536, 384 and 537, 384. Two re
 STATED (B5843 (2)): from the seat's eye at the game's size every pair reads 0 px: at look-out 0.9 alone, with a blink, and with the
 laugh's peak. The thing RESTS AS FOUND AND NOT DRAWN IN PLAY, named so on `NOT_MET_ONE_PAGE.md`; I read it no further. The cause at
 the drawer stays UNKNOWN. No normal changed; the ONE build not spent on it.
+
+## 6:10 AM MT, Dec 10: the five draws of the head's group on rough, by the list; which two could be one, by sums (B5843 (3)); NO build
+
+The joiner's find (STATED by the lead, MEASURED by the joiner): on rough the head's group draws 5 against a share of 4. NOT MET by
+name as a found fault, not closed. Read here by the list of the joined line's own file, fetched as one named commit:
+`public/assets/men/donnie-head.rough.glb` at bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 (branch agent/whole-game-upper), sha256
+6d6ee6fb, 3,489,212 B. Its last commit on that line (34b2992a2) says: rough 0ede6f9a through that line's own mouth build.
+MEASURED by the list (a scratch read of the file's JSON; no tool of record, no file written):
+| draw | points | triangles | shapes | material | its node |
+|---|---|---|---|---|---|
+| eyeball_L | 110 | 216 | 0 | donnie_clay_eye | its own place 42.79, 1.57, -19.08 mm; the page turns it |
+| eyeball_R | 110 | 216 | 0 | donnie_clay_eye | its own place -44.09, 0.09, -19.32 mm; the page turns it |
+| head | 6,785 | 11,840 | 57 | donnie_clay_face | no move |
+| teeth_upper | 154 | 230 | 2 (mouthSmileLeft, mouthSmileRight) | donnie_clay_teeth | no move |
+| teeth_lower | 154 | 230 | 16 (jawOpen, mouthLowerDown both, 13 visemes) | donnie_clay_teeth | no move |
+By my sum: 7,313 points and 12,732 triangles (bars 8,000 and 14,000); 5 draws (bar 4). My standing rough 0ede6f9a, before the mouth
+build, holds 4 draws: eyeball_L, eyeball_R, head (6,677; 11,891), mouth (868; 1,628; donnie_clay_mouth). So the fifth draw comes
+with the mouth build: one draw `mouth` went out, two draws of teeth came in.
+
+WHICH TWO COULD BE ONE, by the list and by sums:
+- teeth_upper with teeth_lower. By the list: one material (donnie_clay_teeth), one parent (donnie_head), no move of either node,
+  the same point attributes (COLOR_0, NORMAL, POSITION, TEXCOORD_0, _FLOW, _FLOWG), shapes that move places alone, and no shape's
+  name in both (2 and 16, 18 together). By sums: in one draw of 308 points and 460 triangles with the 18 shapes, each point keeps
+  its own moves and gets a move of 0 for the other draw's shapes; a point's place is its rest place and the sum of weight times
+  move, and the added terms are 0; the page lays every shape by name on every mesh that carries it (`src/faces/head.ts` lines 202
+  to 206 at bfa3d3fa). So every point stands where it stands today in every face: 0 px moving from the seat, by sums. Not drawn.
+- NOT the two eyeballs: one material and no shapes, but the page turns each ball by its own node (`src/faces/head.ts`, applyFace,
+  the loop over the two eyes); one draw would need a skin of two joints and a page that turns joints. Not my files.
+- NOT teeth into head by the list alone: the two materials hold the same three pictures and numbers in the file, but their names
+  differ, the head carries `_PART` and the teeth do not, and it would change the head draw's list. UNKNOWN whether the page's
+  hooks tell the two names apart; not read to the end.
+WHAT IT RISKS (STATED): the teeth are of the mouth's build, not of the head before the mouth (a standing ruling: I build nothing in the
+mouth); two tests read the meshes by name (`tests/faces.donnie-chin.test.ts` line 43, `tests/faces.donnie-laugh-mouth.test.ts`
+lines 33 and 34): a draw of another name reads red there, and no test is weakened. UNKNOWN: whether the drawer gives the same px
+with 18 shapes on one draw (a sum is not a still). No build; nothing named to the joiner by me.

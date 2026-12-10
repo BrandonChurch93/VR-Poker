@@ -938,3 +938,8 @@ State at 12:29 PM MT, Dec 9:
   head's group on rough by name, which two could be one (list and sums, no build); (4) rough brows: words, bars, forecast by sums,
   pushed before any build, the ONE build only on the lead's word; (5) the joined line's tip is bfa3d3fa: take it at a clean stop.
   Mail due 6:40 AM, disk first. Next queue number 1081.
+- 6:11 AM MT, Dec 10: B5843 (3) read by the list (NOT_MET.md, last part): the joined line's rough 6d6ee6fb at bfa3d3fa holds 5 draws
+  (eyeball_L, eyeball_R, head, teeth_upper, teeth_lower); teeth_upper with teeth_lower could be one by sums (the mouth's build, not
+  mine; two tests read them by name). B5843 (4): ROUGH_BROWS_ONE_BUILD_WORDS_BARS_FORECAST.md pushed: rule M, b5's seven bars, the
+  forecast red on bar 3 by 94 and 7; nothing built. B5843 (5): bfa3d3fa fetched as one named commit (agent/whole-game-upper); its
+  pair is rough 6d6ee6fb, film db9ba1f1; no page tree made of it yet. A time of mine on the one page (6:08) set right to 6:06.
