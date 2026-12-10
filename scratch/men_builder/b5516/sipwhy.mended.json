@@ -1,0 +1,1690 @@
+[
+ {
+  "label": "\"shuffle\" variant 1, the idle 6 steps, sip variant 1 cut on its step 1",
+  "rows": [
+   {
+    "step": -2,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.658 || shuffle.2@56",
+    "mm": {},
+    "deg": {},
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": -1,
+    "now": "sip.2@0",
+    "mix": "sip.2@0 w0.022 | idle-at-the-table.1@0h w0.658 || shuffle.2@56",
+    "mm": {
+     "hand_L": 14.6,
+     "hand_R": 2.1,
+     "hold L": 15,
+     "hold R": 2.7
+    },
+    "deg": {
+     "hand_L": 12.7,
+     "hand_R": 0.6,
+     "hold L": 12.7,
+     "hold R": 0.6
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 0,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.022 | sip.2@0 w0.022 | idle-at-the-table.1@0h w0.658 || shuffle.2@56",
+    "mm": {
+     "hand_L": 80.6,
+     "hand_R": 2.2,
+     "hold L": 81.1,
+     "hold R": 2.5
+    },
+    "deg": {
+     "hand_L": 7.3,
+     "hand_R": 0.5,
+     "hold L": 7.3,
+     "hold R": 0.5
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 1,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.090 | sip.2@0 w0.022 | idle-at-the-table.1@0h w0.658 || shuffle.2@56",
+    "mm": {
+     "hand_L": 4.2,
+     "hand_R": 7.8,
+     "hold L": 5.3,
+     "hold R": 8.8
+    },
+    "deg": {
+     "hand_L": 1.3,
+     "hand_R": 1.7,
+     "hold L": 1.3,
+     "hold R": 1.7
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 2,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.200 | sip.2@0 w0.022 | idle-at-the-table.1@0h w0.658 || shuffle.2@56",
+    "mm": {
+     "hand_L": 13,
+     "hand_R": 12.7,
+     "hold L": 15.1,
+     "hold R": 14.2
+    },
+    "deg": {
+     "hand_L": 2.3,
+     "hand_R": 2.6,
+     "hold L": 2.3,
+     "hold R": 2.6
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 3,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.342 | sip.2@0 w0.022 | idle-at-the-table.1@0h w0.658 || shuffle.2@56",
+    "mm": {
+     "hand_L": 15.2,
+     "hand_R": 14.7,
+     "hold L": 17.2,
+     "hold R": 17
+    },
+    "deg": {
+     "hand_L": 5.5,
+     "hand_R": 3.6,
+     "hold L": 5.5,
+     "hold R": 3.6
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 4,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.500 | sip.2@0 w0.022 | idle-at-the-table.1@0h w0.658 || shuffle.2@56",
+    "mm": {
+     "hand_L": 16.6,
+     "hand_R": 19.5,
+     "hold L": 23.8,
+     "hold R": 21.2
+    },
+    "deg": {
+     "hand_L": 6.2,
+     "hand_R": 3.7,
+     "hold L": 6.2,
+     "hold R": 3.7
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 5,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.658 | sip.2@0 w0.022 | idle-at-the-table.1@0h w0.658 || shuffle.2@56",
+    "mm": {
+     "hand_L": 15.8,
+     "hand_R": 27,
+     "hold L": 16.7,
+     "hold R": 29.2
+    },
+    "deg": {
+     "hand_L": 2.2,
+     "hand_R": 3.8,
+     "hold L": 2.2,
+     "hold R": 3.8
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 6,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.800 | sip.2@0 w0.022 | idle-at-the-table.1@0h w0.658 || shuffle.2@56",
+    "mm": {
+     "hand_L": 13.1,
+     "hand_R": 19.3,
+     "hold L": 13,
+     "hold R": 21.4
+    },
+    "deg": {
+     "hand_L": 2.6,
+     "hand_R": 3.4,
+     "hold L": 2.6,
+     "hold R": 3.4
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 7,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.910 | sip.2@0 w0.022 | idle-at-the-table.1@0h w0.658 || shuffle.2@56",
+    "mm": {
+     "hand_L": 14.7,
+     "hand_R": 13.5,
+     "hold L": 14.4,
+     "hold R": 15.9
+    },
+    "deg": {
+     "hand_L": 4.3,
+     "hand_R": 2.9,
+     "hold L": 4.3,
+     "hold R": 2.9
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 8,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.978 | sip.2@0 w0.022 | idle-at-the-table.1@0h w0.658 || shuffle.2@56",
+    "mm": {
+     "hand_L": 11.1,
+     "hand_R": 7.8,
+     "hold L": 12.2,
+     "hold R": 9.9
+    },
+    "deg": {
+     "hand_L": 3.5,
+     "hand_R": 2,
+     "hold L": 3.5,
+     "hold R": 2
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 9,
+    "now": "idle-at-the-table.1@0h",
+    "mix": null,
+    "mm": {
+     "hand_L": 3.8,
+     "hand_R": 2.6,
+     "hold L": 4.2,
+     "hold R": 3.4
+    },
+    "deg": {
+     "hand_L": 1.2,
+     "hand_R": 0.7,
+     "hold L": 1.2,
+     "hold R": 0.7
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   }
+  ]
+ },
+ {
+  "label": "\"shuffle\" variant 1, the idle 5 steps, sip variant 0 cut on its step 3",
+  "rows": [
+   {
+    "step": -2,
+    "now": "sip.1@1",
+    "mix": "sip.1@1 w0.090 | idle-at-the-table.1@0h w0.500 || shuffle.2@56",
+    "mm": {},
+    "deg": {},
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": -1,
+    "now": "sip.1@2",
+    "mix": "sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.2@56",
+    "mm": {
+     "hand_L": 24.4,
+     "hand_R": 10.6,
+     "hold L": 21,
+     "hold R": 12.1
+    },
+    "deg": {
+     "hand_L": 6.6,
+     "hand_R": 3,
+     "hold L": 6.6,
+     "hold R": 3
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 0,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.022 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.2@56",
+    "mm": {
+     "hand_L": 85.5,
+     "hand_R": 9.5,
+     "hold L": 85.6,
+     "hold R": 10.3
+    },
+    "deg": {
+     "hand_L": 0.3,
+     "hand_R": 0.9,
+     "hold L": 0.3,
+     "hold R": 0.9
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 1,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.090 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.2@56",
+    "mm": {
+     "hand_L": 6,
+     "hand_R": 8.6,
+     "hold L": 6.5,
+     "hold R": 9.7
+    },
+    "deg": {
+     "hand_L": 1.1,
+     "hand_R": 2.1,
+     "hold L": 1.1,
+     "hold R": 2.1
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 2,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.200 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.2@56",
+    "mm": {
+     "hand_L": 10.3,
+     "hand_R": 14,
+     "hold L": 12.8,
+     "hold R": 15.8
+    },
+    "deg": {
+     "hand_L": 2.3,
+     "hand_R": 3.5,
+     "hold L": 2.3,
+     "hold R": 3.5
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 3,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.342 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.2@56",
+    "mm": {
+     "hand_L": 15.2,
+     "hand_R": 18.3,
+     "hold L": 16.5,
+     "hold R": 21
+    },
+    "deg": {
+     "hand_L": 3.9,
+     "hand_R": 4.7,
+     "hold L": 3.9,
+     "hold R": 4.7
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 4,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.500 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.2@56",
+    "mm": {
+     "hand_L": 17.7,
+     "hand_R": 25.6,
+     "hold L": 26.9,
+     "hold R": 27.4
+    },
+    "deg": {
+     "hand_L": 8.1,
+     "hand_R": 4.8,
+     "hold L": 8.1,
+     "hold R": 4.8
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 5,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.658 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.2@56",
+    "mm": {
+     "hand_L": 20.4,
+     "hand_R": 32.8,
+     "hold L": 23.7,
+     "hold R": 35.1
+    },
+    "deg": {
+     "hand_L": 2.8,
+     "hand_R": 4.8,
+     "hold L": 2.8,
+     "hold R": 4.8
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 6,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.800 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.2@56",
+    "mm": {
+     "hand_L": 17.5,
+     "hand_R": 24.7,
+     "hold L": 17.7,
+     "hold R": 27.2
+    },
+    "deg": {
+     "hand_L": 2.9,
+     "hand_R": 4.6,
+     "hold L": 2.9,
+     "hold R": 4.6
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 7,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.910 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.2@56",
+    "mm": {
+     "hand_L": 18.4,
+     "hand_R": 17.9,
+     "hold L": 18.7,
+     "hold R": 20.9
+    },
+    "deg": {
+     "hand_L": 4.3,
+     "hand_R": 3.9,
+     "hold L": 4.3,
+     "hold R": 3.9
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 8,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.978 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.2@56",
+    "mm": {
+     "hand_L": 12.2,
+     "hand_R": 10.4,
+     "hold L": 13.1,
+     "hold R": 13
+    },
+    "deg": {
+     "hand_L": 3.3,
+     "hand_R": 2.6,
+     "hold L": 3.3,
+     "hold R": 2.6
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 9,
+    "now": "idle-at-the-table.1@0h",
+    "mix": null,
+    "mm": {
+     "hand_L": 4.2,
+     "hand_R": 3.5,
+     "hold L": 4.6,
+     "hold R": 4.5
+    },
+    "deg": {
+     "hand_L": 1.1,
+     "hand_R": 0.9,
+     "hold L": 1.1,
+     "hold R": 0.9
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   }
+  ]
+ },
+ {
+  "label": "\"shuffle\" variant 1, the idle 4 steps, sip variant 0 cut on its step 3",
+  "rows": [
+   {
+    "step": -2,
+    "now": "sip.1@1",
+    "mix": "sip.1@1 w0.090 | idle-at-the-table.1@0h w0.342 || shuffle.2@56",
+    "mm": {},
+    "deg": {},
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": -1,
+    "now": "sip.1@2",
+    "mix": "sip.1@2 w0.200 | idle-at-the-table.1@0h w0.342 || shuffle.2@56",
+    "mm": {
+     "hand_L": 21.1,
+     "hand_R": 11.2,
+     "hold L": 19,
+     "hold R": 10.9
+    },
+    "deg": {
+     "hand_L": 7,
+     "hand_R": 4,
+     "hold L": 6.9,
+     "hold R": 4
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 0,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.022 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.342 || shuffle.2@56",
+    "mm": {
+     "hand_L": 53.2,
+     "hand_R": 19.1,
+     "hold L": 53.4,
+     "hold R": 21.3
+    },
+    "deg": {
+     "hand_L": 0.4,
+     "hand_R": 2,
+     "hold L": 0.4,
+     "hold R": 2
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 1,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.090 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.342 || shuffle.2@56",
+    "mm": {
+     "hand_L": 11.1,
+     "hand_R": 9.2,
+     "hold L": 11.1,
+     "hold R": 11.5
+    },
+    "deg": {
+     "hand_L": 1.5,
+     "hand_R": 3,
+     "hold L": 1.5,
+     "hold R": 3
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 2,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.200 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.342 || shuffle.2@56",
+    "mm": {
+     "hand_L": 12.7,
+     "hand_R": 15.4,
+     "hold L": 13.8,
+     "hold R": 17.9
+    },
+    "deg": {
+     "hand_L": 3.3,
+     "hand_R": 4.6,
+     "hold L": 3.3,
+     "hold R": 4.6
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 3,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.342 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.342 || shuffle.2@56",
+    "mm": {
+     "hand_L": 16,
+     "hand_R": 23.2,
+     "hold L": 20.1,
+     "hold R": 25.1
+    },
+    "deg": {
+     "hand_L": 5,
+     "hand_R": 5.5,
+     "hold L": 5,
+     "hold R": 5.5
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 4,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.500 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.342 || shuffle.2@56",
+    "mm": {
+     "hand_L": 23.1,
+     "hand_R": 32.7,
+     "hold L": 28.1,
+     "hold R": 34.4
+    },
+    "deg": {
+     "hand_L": 7,
+     "hand_R": 5.9,
+     "hold L": 7,
+     "hold R": 5.9
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 5,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.658 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.342 || shuffle.2@56",
+    "mm": {
+     "hand_L": 28.9,
+     "hand_R": 37,
+     "hold L": 38.5,
+     "hold R": 39.4
+    },
+    "deg": {
+     "hand_L": 7.7,
+     "hand_R": 6.1,
+     "hold L": 7.7,
+     "hold R": 6.1
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 6,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.800 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.342 || shuffle.2@56",
+    "mm": {
+     "hand_L": 29.3,
+     "hand_R": 30.6,
+     "hold L": 27.6,
+     "hold R": 33.7
+    },
+    "deg": {
+     "hand_L": 4.5,
+     "hand_R": 5.8,
+     "hold L": 4.5,
+     "hold R": 5.8
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 7,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.910 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.342 || shuffle.2@56",
+    "mm": {
+     "hand_L": 25.9,
+     "hand_R": 23.2,
+     "hold L": 26.1,
+     "hold R": 26.9
+    },
+    "deg": {
+     "hand_L": 5.7,
+     "hand_R": 4.9,
+     "hold L": 5.7,
+     "hold R": 4.9
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 8,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.978 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.342 || shuffle.2@56",
+    "mm": {
+     "hand_L": 19.8,
+     "hand_R": 13.9,
+     "hold L": 22,
+     "hold R": 17
+    },
+    "deg": {
+     "hand_L": 5,
+     "hand_R": 3.3,
+     "hold L": 5,
+     "hold R": 3.3
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 9,
+    "now": "idle-at-the-table.1@0h",
+    "mix": null,
+    "mm": {
+     "hand_L": 6.5,
+     "hand_R": 4.7,
+     "hold L": 7.1,
+     "hold R": 5.8
+    },
+    "deg": {
+     "hand_L": 1.6,
+     "hand_R": 1.1,
+     "hold L": 1.6,
+     "hold R": 1.1
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   }
+  ]
+ },
+ {
+  "label": "\"shuffle\" variant 0, the idle 5 steps, sip variant 0 cut on its step 3",
+  "rows": [
+   {
+    "step": -2,
+    "now": "sip.1@1",
+    "mix": "sip.1@1 w0.090 | idle-at-the-table.1@0h w0.500 || shuffle.1@56",
+    "mm": {},
+    "deg": {},
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": -1,
+    "now": "sip.1@2",
+    "mix": "sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.1@56",
+    "mm": {
+     "hand_L": 18.8,
+     "hand_R": 6.6,
+     "hold L": 17.7,
+     "hold R": 9.2
+    },
+    "deg": {
+     "hand_L": 4.3,
+     "hand_R": 4,
+     "hold L": 4.3,
+     "hold R": 4
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 0,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.022 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.1@56",
+    "mm": {
+     "hand_L": 7,
+     "hand_R": 10.2,
+     "hold L": 7.4,
+     "hold R": 11.7
+    },
+    "deg": {
+     "hand_L": 1.4,
+     "hand_R": 1.2,
+     "hold L": 1.4,
+     "hold R": 1.2
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 1,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.090 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.1@56",
+    "mm": {
+     "hand_L": 10.1,
+     "hand_R": 8.7,
+     "hold L": 10.7,
+     "hold R": 8.8
+    },
+    "deg": {
+     "hand_L": 4.4,
+     "hand_R": 0.9,
+     "hold L": 4.4,
+     "hold R": 0.9
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 2,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.200 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.1@56",
+    "mm": {
+     "hand_L": 19.6,
+     "hand_R": 12.7,
+     "hold L": 16.9,
+     "hold R": 13
+    },
+    "deg": {
+     "hand_L": 7.2,
+     "hand_R": 1.4,
+     "hold L": 7.2,
+     "hold R": 1.4
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 3,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.342 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.1@56",
+    "mm": {
+     "hand_L": 22.6,
+     "hand_R": 15.3,
+     "hold L": 19.9,
+     "hold R": 15.5
+    },
+    "deg": {
+     "hand_L": 8.7,
+     "hand_R": 1.7,
+     "hold L": 8.7,
+     "hold R": 1.7
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 4,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.500 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.1@56",
+    "mm": {
+     "hand_L": 23.1,
+     "hand_R": 18.4,
+     "hold L": 20.7,
+     "hold R": 19.6
+    },
+    "deg": {
+     "hand_L": 9.4,
+     "hand_R": 2.3,
+     "hold L": 9.4,
+     "hold R": 2.3
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 5,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.658 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.1@56",
+    "mm": {
+     "hand_L": 19.4,
+     "hand_R": 23.1,
+     "hold L": 20.3,
+     "hold R": 23.4
+    },
+    "deg": {
+     "hand_L": 9,
+     "hand_R": 1.8,
+     "hold L": 9,
+     "hold R": 1.8
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 6,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.800 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.1@56",
+    "mm": {
+     "hand_L": 18.6,
+     "hand_R": 23.4,
+     "hold L": 20.9,
+     "hold R": 24
+    },
+    "deg": {
+     "hand_L": 7.9,
+     "hand_R": 1.9,
+     "hold L": 7.9,
+     "hold R": 1.9
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 7,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.910 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.1@56",
+    "mm": {
+     "hand_L": 15.3,
+     "hand_R": 14.3,
+     "hold L": 17.6,
+     "hold R": 14.7
+    },
+    "deg": {
+     "hand_L": 6,
+     "hand_R": 1.4,
+     "hold L": 6,
+     "hold R": 1.4
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 8,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.978 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.500 || shuffle.1@56",
+    "mm": {
+     "hand_L": 9.9,
+     "hand_R": 7.8,
+     "hold L": 11.4,
+     "hold R": 8.5
+    },
+    "deg": {
+     "hand_L": 3.6,
+     "hand_R": 1,
+     "hold L": 3.6,
+     "hold R": 1
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 9,
+    "now": "idle-at-the-table.1@0h",
+    "mix": null,
+    "mm": {
+     "hand_L": 3.3,
+     "hand_R": 2.3,
+     "hold L": 3.8,
+     "hold R": 2.5
+    },
+    "deg": {
+     "hand_L": 1.2,
+     "hand_R": 0.4,
+     "hold L": 1.2,
+     "hold R": 0.4
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   }
+  ]
+ },
+ {
+  "label": "\"shuffle\" variant 1, the idle 1 steps, sip variant 1 cut on its step 3",
+  "rows": [
+   {
+    "step": -2,
+    "now": "sip.2@1",
+    "mix": "sip.2@1 w0.090 | idle-at-the-table.1@0h w0.022 || shuffle.2@56",
+    "mm": {},
+    "deg": {},
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": -1,
+    "now": "sip.2@2",
+    "mix": "sip.2@2 w0.200 | idle-at-the-table.1@0h w0.022 || shuffle.2@56",
+    "mm": {
+     "hand_L": 22.3,
+     "hand_R": 24.7,
+     "hold L": 17.6,
+     "hold R": 25.5
+    },
+    "deg": {
+     "hand_L": 6.9,
+     "hand_R": 4.1,
+     "hold L": 6.9,
+     "hold R": 4.1
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 0,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.022 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.022 || shuffle.2@56",
+    "mm": {
+     "hand_L": 33.6,
+     "hand_R": 17.1,
+     "hold L": 34.2,
+     "hold R": 18.6
+    },
+    "deg": {
+     "hand_L": 0.6,
+     "hand_R": 1.8,
+     "hold L": 0.6,
+     "hold R": 1.8
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 1,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.090 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.022 || shuffle.2@56",
+    "mm": {
+     "hand_L": 10.7,
+     "hand_R": 8.1,
+     "hold L": 10.6,
+     "hold R": 7.5
+    },
+    "deg": {
+     "hand_L": 2,
+     "hand_R": 3.7,
+     "hold L": 2,
+     "hold R": 3.7
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 2,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.200 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.022 || shuffle.2@56",
+    "mm": {
+     "hand_L": 19.9,
+     "hand_R": 16.5,
+     "hold L": 20.2,
+     "hold R": 15
+    },
+    "deg": {
+     "hand_L": 4.1,
+     "hand_R": 5.8,
+     "hold L": 4.1,
+     "hold R": 5.8
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 3,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.342 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.022 || shuffle.2@56",
+    "mm": {
+     "hand_L": 28.3,
+     "hand_R": 28,
+     "hold L": 25.9,
+     "hold R": 26.5
+    },
+    "deg": {
+     "hand_L": 7.7,
+     "hand_R": 7.3,
+     "hold L": 7.7,
+     "hold R": 7.3
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 4,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.500 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.022 || shuffle.2@56",
+    "mm": {
+     "hand_L": 62.6,
+     "hand_R": 40.6,
+     "hold L": 59.8,
+     "hold R": 40.4
+    },
+    "deg": {
+     "hand_L": 9,
+     "hand_R": 8.1,
+     "hold L": 9,
+     "hold R": 8.1
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 5,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.658 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.022 || shuffle.2@56",
+    "mm": {
+     "hand_L": 102.9,
+     "hand_R": 41.6,
+     "hold L": 104.5,
+     "hold R": 43.8
+    },
+    "deg": {
+     "hand_L": 9.7,
+     "hand_R": 8.7,
+     "hold L": 9.7,
+     "hold R": 8.7
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 6,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.800 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.022 || shuffle.2@56",
+    "mm": {
+     "hand_L": 44.6,
+     "hand_R": 39.6,
+     "hold L": 48.3,
+     "hold R": 43.6
+    },
+    "deg": {
+     "hand_L": 5.9,
+     "hand_R": 8.1,
+     "hold L": 5.9,
+     "hold R": 8.1
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 7,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.910 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.022 || shuffle.2@56",
+    "mm": {
+     "hand_L": 41.5,
+     "hand_R": 32.5,
+     "hold L": 40.9,
+     "hold R": 37
+    },
+    "deg": {
+     "hand_L": 5.1,
+     "hand_R": 6.6,
+     "hold L": 5.1,
+     "hold R": 6.6
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 8,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.978 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.022 || shuffle.2@56",
+    "mm": {
+     "hand_L": 30,
+     "hand_R": 20.7,
+     "hold L": 30.5,
+     "hold R": 24.3
+    },
+    "deg": {
+     "hand_L": 4.6,
+     "hand_R": 4.3,
+     "hold L": 4.6,
+     "hold R": 4.3
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 9,
+    "now": "idle-at-the-table.1@0h",
+    "mix": null,
+    "mm": {
+     "hand_L": 11.2,
+     "hand_R": 7,
+     "hold L": 12,
+     "hold R": 8.4
+    },
+    "deg": {
+     "hand_L": 2.2,
+     "hand_R": 1.5,
+     "hold L": 2.2,
+     "hold R": 1.5
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   }
+  ]
+ },
+ {
+  "label": "\"pull in the pot\" variant 2, the idle 3 steps, sip variant 0 cut on its step 3",
+  "rows": [
+   {
+    "step": -2,
+    "now": "sip.1@1",
+    "mix": "sip.1@1 w0.090 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {},
+    "deg": {},
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": -1,
+    "now": "sip.1@2",
+    "mix": "sip.1@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 19.6,
+     "hand_R": 11.5,
+     "hold L": 19.7,
+     "hold R": 15
+    },
+    "deg": {
+     "hand_L": 8,
+     "hand_R": 3.5,
+     "hold L": 8,
+     "hold R": 3.5
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 0,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.022 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 13.5,
+     "hand_R": 60.1,
+     "hold L": 11.7,
+     "hold R": 57.6
+    },
+    "deg": {
+     "hand_L": 2,
+     "hand_R": 2.9,
+     "hold L": 2,
+     "hold R": 2.9
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 1,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.090 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 23.6,
+     "hand_R": 78.8,
+     "hold L": 28.1,
+     "hold R": 76.8
+    },
+    "deg": {
+     "hand_L": 5.9,
+     "hand_R": 1.9,
+     "hold L": 5.9,
+     "hold R": 1.9
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 2,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.200 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 12.5,
+     "hand_R": 10.3,
+     "hold L": 14.2,
+     "hold R": 11.7
+    },
+    "deg": {
+     "hand_L": 11.2,
+     "hand_R": 2.8,
+     "hold L": 11.2,
+     "hold R": 2.8
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 3,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.342 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 27.5,
+     "hand_R": 13.6,
+     "hold L": 23.9,
+     "hold R": 14
+    },
+    "deg": {
+     "hand_L": 13.2,
+     "hand_R": 3.1,
+     "hold L": 13.2,
+     "hold R": 3.1
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 4,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.500 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 36.3,
+     "hand_R": 17.7,
+     "hold L": 30.5,
+     "hold R": 17.1
+    },
+    "deg": {
+     "hand_L": 14.1,
+     "hand_R": 2.9,
+     "hold L": 14.1,
+     "hold R": 2.9
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 5,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.658 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 25.3,
+     "hand_R": 18.5,
+     "hold L": 24.3,
+     "hold R": 18.2
+    },
+    "deg": {
+     "hand_L": 13.4,
+     "hand_R": 3.1,
+     "hold L": 13.4,
+     "hold R": 3.1
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 6,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.800 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 26.1,
+     "hand_R": 16.3,
+     "hold L": 25.9,
+     "hold R": 17.6
+    },
+    "deg": {
+     "hand_L": 11.8,
+     "hand_R": 3.5,
+     "hold L": 11.8,
+     "hold R": 3.5
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 7,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.910 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 23.1,
+     "hand_R": 12.6,
+     "hold L": 23.7,
+     "hold R": 14.2
+    },
+    "deg": {
+     "hand_L": 9,
+     "hand_R": 2.9,
+     "hold L": 9,
+     "hold R": 2.9
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 8,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.978 | sip.1@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 15.6,
+     "hand_R": 7.7,
+     "hold L": 16.3,
+     "hold R": 9
+    },
+    "deg": {
+     "hand_L": 5.5,
+     "hand_R": 1.9,
+     "hold L": 5.5,
+     "hold R": 1.9
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 9,
+    "now": "idle-at-the-table.1@0h",
+    "mix": null,
+    "mm": {
+     "hand_L": 5.4,
+     "hand_R": 2.2,
+     "hold L": 5.6,
+     "hold R": 2.6
+    },
+    "deg": {
+     "hand_L": 1.8,
+     "hand_R": 0.6,
+     "hold L": 1.8,
+     "hold R": 0.6
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   }
+  ]
+ },
+ {
+  "label": "\"pull in the pot\" variant 2, the idle 3 steps, sip variant 1 cut on its step 3",
+  "rows": [
+   {
+    "step": -2,
+    "now": "sip.2@1",
+    "mix": "sip.2@1 w0.090 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {},
+    "deg": {},
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": -1,
+    "now": "sip.2@2",
+    "mix": "sip.2@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 21.5,
+     "hand_R": 8.4,
+     "hold L": 21.4,
+     "hold R": 8.1
+    },
+    "deg": {
+     "hand_L": 8.1,
+     "hand_R": 2.6,
+     "hold L": 8.1,
+     "hold R": 2.6
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 0,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.022 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 16.5,
+     "hand_R": 12.6,
+     "hold L": 17.7,
+     "hold R": 14.2
+    },
+    "deg": {
+     "hand_L": 2.4,
+     "hand_R": 1.4,
+     "hold L": 2.4,
+     "hold R": 1.4
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 1,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.090 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 6.9,
+     "hand_R": 5.8,
+     "hold L": 4.7,
+     "hold R": 7.1
+    },
+    "deg": {
+     "hand_L": 5.7,
+     "hand_R": 1.8,
+     "hold L": 5.7,
+     "hold R": 1.8
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 2,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.200 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 12.9,
+     "hand_R": 9.4,
+     "hold L": 17.3,
+     "hold R": 10.7
+    },
+    "deg": {
+     "hand_L": 11.3,
+     "hand_R": 2.8,
+     "hold L": 11.3,
+     "hold R": 2.8
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 3,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.342 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 27.3,
+     "hand_R": 12.5,
+     "hold L": 23.5,
+     "hold R": 12.9
+    },
+    "deg": {
+     "hand_L": 13.2,
+     "hand_R": 3.2,
+     "hold L": 13.2,
+     "hold R": 3.2
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 4,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.500 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 36.6,
+     "hand_R": 16.1,
+     "hold L": 30.6,
+     "hold R": 15.5
+    },
+    "deg": {
+     "hand_L": 14.2,
+     "hand_R": 3.2,
+     "hold L": 14.2,
+     "hold R": 3.2
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 5,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.658 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 24.4,
+     "hand_R": 16.3,
+     "hold L": 22.7,
+     "hold R": 16.4
+    },
+    "deg": {
+     "hand_L": 13.3,
+     "hand_R": 3.5,
+     "hold L": 13.3,
+     "hold R": 3.5
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 6,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.800 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 25.5,
+     "hand_R": 15.2,
+     "hold L": 25.7,
+     "hold R": 17
+    },
+    "deg": {
+     "hand_L": 11.7,
+     "hand_R": 3.6,
+     "hold L": 11.7,
+     "hold R": 3.6
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 7,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.910 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 22.7,
+     "hand_R": 12,
+     "hold L": 23.5,
+     "hold R": 13.9
+    },
+    "deg": {
+     "hand_L": 8.9,
+     "hand_R": 2.9,
+     "hold L": 8.9,
+     "hold R": 2.9
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 8,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.978 | sip.2@2 w0.200 | idle-at-the-table.1@0h w0.200 || pull-in-the-pot.3@26",
+    "mm": {
+     "hand_L": 15.4,
+     "hand_R": 7.4,
+     "hold L": 16.1,
+     "hold R": 8.9
+    },
+    "deg": {
+     "hand_L": 5.5,
+     "hand_R": 1.9,
+     "hold L": 5.5,
+     "hold R": 1.9
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 9,
+    "now": "idle-at-the-table.1@0h",
+    "mix": null,
+    "mm": {
+     "hand_L": 5.3,
+     "hand_R": 2.1,
+     "hold L": 5.6,
+     "hold R": 2.5
+    },
+    "deg": {
+     "hand_L": 1.8,
+     "hand_R": 0.6,
+     "hold L": 1.8,
+     "hold R": 0.6
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   }
+  ]
+ },
+ {
+  "label": "\"lean back\" variant 2, the idle 1 steps, sip variant 0 cut on its step 1",
+  "rows": [
+   {
+    "step": -2,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.022 || lean-back.3@21",
+    "mm": {},
+    "deg": {},
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": -1,
+    "now": "sip.1@0",
+    "mix": "sip.1@0 w0.022 | idle-at-the-table.1@0h w0.022 || lean-back.3@21",
+    "mm": {
+     "hand_L": 4,
+     "hand_R": 7.9,
+     "hold L": 3.9,
+     "hold R": 8.6
+    },
+    "deg": {
+     "hand_L": 0.3,
+     "hand_R": 1.6,
+     "hold L": 0.3,
+     "hold R": 1.6
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 0,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.022 | sip.1@0 w0.022 | idle-at-the-table.1@0h w0.022 || lean-back.3@21",
+    "mm": {
+     "hand_L": 4,
+     "hand_R": 7.8,
+     "hold L": 3.9,
+     "hold R": 8.6
+    },
+    "deg": {
+     "hand_L": 0.3,
+     "hand_R": 1.6,
+     "hold L": 0.3,
+     "hold R": 1.6
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 1,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.090 | sip.1@0 w0.022 | idle-at-the-table.1@0h w0.022 || lean-back.3@21",
+    "mm": {
+     "hand_L": 11.7,
+     "hand_R": 23.3,
+     "hold L": 11.6,
+     "hold R": 26
+    },
+    "deg": {
+     "hand_L": 0.8,
+     "hand_R": 5,
+     "hold L": 0.8,
+     "hold R": 5
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 2,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.200 | sip.1@0 w0.022 | idle-at-the-table.1@0h w0.022 || lean-back.3@21",
+    "mm": {
+     "hand_L": 19.1,
+     "hand_R": 37.4,
+     "hold L": 18.9,
+     "hold R": 42.9
+    },
+    "deg": {
+     "hand_L": 1.1,
+     "hand_R": 8.6,
+     "hold L": 1.1,
+     "hold R": 8.6
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 3,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.342 | sip.1@0 w0.022 | idle-at-the-table.1@0h w0.022 || lean-back.3@21",
+    "mm": {
+     "hand_L": 24.9,
+     "hand_R": 47.9,
+     "hold L": 24.8,
+     "hold R": 56.3
+    },
+    "deg": {
+     "hand_L": 0.9,
+     "hand_R": 12.3,
+     "hold L": 0.9,
+     "hold R": 12.3
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 4,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.500 | sip.1@0 w0.022 | idle-at-the-table.1@0h w0.022 || lean-back.3@21",
+    "mm": {
+     "hand_L": 28.1,
+     "hand_R": 53.1,
+     "hold L": 28.1,
+     "hold R": 63.7
+    },
+    "deg": {
+     "hand_L": 0.4,
+     "hand_R": 15.4,
+     "hold L": 0.4,
+     "hold R": 15.4
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 5,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.658 | sip.1@0 w0.022 | idle-at-the-table.1@0h w0.022 || lean-back.3@21",
+    "mm": {
+     "hand_L": 28.2,
+     "hand_R": 52.3,
+     "hold L": 28.3,
+     "hold R": 63.2
+    },
+    "deg": {
+     "hand_L": 0.5,
+     "hand_R": 17,
+     "hold L": 0.5,
+     "hold R": 17
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 6,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.800 | sip.1@0 w0.022 | idle-at-the-table.1@0h w0.022 || lean-back.3@21",
+    "mm": {
+     "hand_L": 25.2,
+     "hand_R": 23,
+     "hold L": 25.3,
+     "hold R": 31.6
+    },
+    "deg": {
+     "hand_L": 1,
+     "hand_R": 16.1,
+     "hold L": 1,
+     "hold R": 16.1
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 7,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.910 | sip.1@0 w0.022 | idle-at-the-table.1@0h w0.022 || lean-back.3@21",
+    "mm": {
+     "hand_L": 19.4,
+     "hand_R": 14.4,
+     "hold L": 19.5,
+     "hold R": 21.2
+    },
+    "deg": {
+     "hand_L": 1.2,
+     "hand_R": 13.3,
+     "hold L": 1.2,
+     "hold R": 13.3
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 8,
+    "now": "idle-at-the-table.1@0h",
+    "mix": "idle-at-the-table.1@0h w0.978 | sip.1@0 w0.022 | idle-at-the-table.1@0h w0.022 || lean-back.3@21",
+    "mm": {
+     "hand_L": 12,
+     "hand_R": 10.6,
+     "hold L": 12.1,
+     "hold R": 14.7
+    },
+    "deg": {
+     "hand_L": 0.9,
+     "hand_R": 8.5,
+     "hold L": 0.9,
+     "hold R": 8.5
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   },
+   {
+    "step": 9,
+    "now": "idle-at-the-table.1@0h",
+    "mix": null,
+    "mm": {
+     "hand_L": 4.2,
+     "hand_R": 4.4,
+     "hold L": 4.2,
+     "hold R": 5.8
+    },
+    "deg": {
+     "hand_L": 0.3,
+     "hand_R": 2.8,
+     "hold L": 0.3,
+     "hold R": 2.8
+    },
+    "order": "action,faceAt,applyFace,applyBody,shoulders,breath"
+   }
+  ]
+ }
+]

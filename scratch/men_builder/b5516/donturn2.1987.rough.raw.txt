@@ -1,0 +1,14 @@
+
+ RUN  v4.1.12 /home/user/workspace/wt3
+
+stdout | tests/zz_donturn.test.ts > probe: the step of a man's hold on the tick he begins an action > rough, seed 1987
+MENTURN seed 1987 rough: to tick 56640, 65 rows, 0 log rows
+
+ ✓ |unit| tests/zz_donturn.test.ts (1 test) 22933ms
+     ✓ rough, seed 1987  22932ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:34:15
+   Duration  27.11s (transform 3.18s, setup 0ms, import 3.90s, tests 22.93s, environment 0ms)
+

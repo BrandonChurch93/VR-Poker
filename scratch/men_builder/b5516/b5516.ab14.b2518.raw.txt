@@ -1,0 +1,40 @@
+
+ RUN  v4.1.12 /home/user/workspace/wt3
+
+stdout | tests/scene.sal.b2518-brow-fold-nostril.test.ts > B2518 (5) / B2506 (4): Sal brow lower edge, saw-tooth fold, and nostril facets on both tiers > smooths the torn lower edge of both brows (albedo step <= 3 px, diff sd <= 0.75, normal spikes >45 == 0)
+MEASURED B2518(5) film brow lower edge: R(sd=0.492, maxStep=2) L(sd=6.098, maxStep=53) nrm_p95=22.84 spikes(>45)=0
+
+stdout | tests/scene.sal.b2518-brow-fold-nostril.test.ts > B2518 (5) / B2506 (4): Sal brow lower edge, saw-tooth fold, and nostril facets on both tiers > smooths the saw-tooth fold normal ridges (nrm_p95 <= 35, spikes >45 == 0) on both tiers
+MEASURED B2518(5) film fold: nrm_p95=18.18 spikes(>45)=0
+MEASURED B2518(5) rough fold: nrm_p95=5.16 spikes(>45)=0
+
+stdout | tests/scene.sal.b2518-brow-fold-nostril.test.ts > B2518 (5) / B2506 (4): Sal brow lower edge, saw-tooth fold, and nostril facets on both tiers > smooths the fan-shaped normal facets by the nostril (nrm_p95 <= 30, spikes >45 == 0) on both tiers
+MEASURED B2518(5) film nostril: nrm_p95=12.73 spikes(>45)=0
+MEASURED B2518(5) rough nostril: nrm_p95=3 spikes(>45)=0
+
+ ❯ |unit| tests/scene.sal.b2518-brow-fold-nostril.test.ts (3 tests | 1 failed) 476ms
+     × smooths the torn lower edge of both brows (albedo step <= 3 px, diff sd <= 0.75, normal spikes >45 == 0) 467ms
+     ✓ smooths the saw-tooth fold normal ridges (nrm_p95 <= 35, spikes >45 == 0) on both tiers 6ms
+     ✓ smooths the fan-shaped normal facets by the nostril (nrm_p95 <= 30, spikes >45 == 0) on both tiers 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/scene.sal.b2518-brow-fold-nostril.test.ts > B2518 (5) / B2506 (4): Sal brow lower edge, saw-tooth fold, and nostril facets on both tiers > smooths the torn lower edge of both brows (albedo step <= 3 px, diff sd <= 0.75, normal spikes >45 == 0)
+AssertionError: film browL_sd: expected 6.098 to be less than or equal to 0.75
+ ❯ tests/scene.sal.b2518-brow-fold-nostril.test.ts:116:46
+    114|       expect(s[t].browR_sd, `${t} browR_sd`).toBeLessThanOrEqual(0.75);
+    115|       expect(s[t].browR_maxStep, `${t} browR_maxStep`).toBeLessThanOrE…
+    116|       expect(s[t].browL_sd, `${t} browL_sd`).toBeLessThanOrEqual(0.75);
+       |                                              ^
+    117|       expect(s[t].browL_maxStep, `${t} browL_maxStep`).toBeLessThanOrE…
+    118|       expect(s[t].browLow_p95, `${t} browLow_p95`).toBeLessThanOrEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  00:30:52
+   Duration  758ms (transform 34ms, setup 0ms, import 44ms, tests 476ms, environment 0ms)
+
+EXIT 1

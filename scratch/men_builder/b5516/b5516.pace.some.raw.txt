@@ -1,0 +1,67 @@
+HEAD 4e0a34e1f5002edf93c34bef3c7b21118dc5e27c
+tests/faces.adjacent-closure-lips-gap.test.ts(3,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.closure-lips-gap.test.ts(2,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.diphthong-lips-gap.test.ts(2,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.lead-lips-gap.test.ts(7,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.lips-gap-rest-sort.test.ts(7,35): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.narrow-vowel-glide-lips-gap.test.ts(7,67): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.narrow-vowel-glide-lips-gap.test.ts(26,68): error TS7053: Element implicitly has an 'any' type because expression of type 'Speaker' can't be used to index type '{ Sal: any; Vince: any; Donnie: any; }'.
+tests/faces.narrow-vowel-glide-lips-gap.test.ts(46,68): error TS7053: Element implicitly has an 'any' type because expression of type 'Speaker' can't be used to index type '{ Sal: any; Vince: any; Donnie: any; }'.
+tests/hands.fan-hold.test.ts(12,99): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-hold.test.ts(153,69): error TS7006: Parameter 'c' implicitly has an 'any' type.
+tests/hands.fan-hold.test.ts(155,45): error TS7006: Parameter 'c' implicitly has an 'any' type.
+tests/hands.fan-spots.test.ts(17,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-thumb.test.ts(25,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-thumb.test.ts(43,60): error TS7006: Parameter '_' implicitly has an 'any' type.
+tests/hands.fan-thumb.test.ts(43,63): error TS7006: Parameter 'k' implicitly has an 'any' type.
+tests/hands.house-card.test.ts(22,8): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.house-card.test.ts(27,8): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.size.test.ts(13,37): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.size.test.ts(32,46): error TS7006: Parameter 'x' implicitly has an 'any' type.
+tests/hands.size.test.ts(43,23): error TS7006: Parameter 'i' implicitly has an 'any' type.
+tests/hands.size.test.ts(43,26): error TS7006: Parameter 'k' implicitly has an 'any' type.
+TSC EXIT 1
+
+ RUN  v4.1.12 /home/user/workspace/wt2
+
+stdout | tests/scene.sal.befores-keep.test.ts > befores keeps a start for as long as the man's character asks (B2709 (1)) > a second start at every gap: the cut sip stays in befores under the man's count and goes at it; Sal names no count and his goes at 9
+MEASURED befores after a second start, the gap from 1 puppet step up: Vince (asks 57): 60 walks, the cut sip kept at every gap to 56 puppet steps, gone from 57; Donnie (asks 46): 49 walks, the cut sip kept at every gap to 45 puppet steps, gone from 46; Sal (names no count): 12 walks, the cut sip kept at every gap to 8 puppet steps, gone from 9; 0 gaps of 121 not as the count says
+
+stdout | tests/scene.sal.befores-keep.test.ts > befores keeps a start for as long as the man's character asks (B2709 (1)) > a start on every gap of 1 to 6 puppet steps after the cut, the man asking 57: no step throws and befores is never over 16
+MEASURED befores under a start on every gap, Vince's character asking 57 (the most 16): gap 1: longest list 16, the cut sip gone at start 15 after the idle, 21 puppet steps after the cut; gap 2: longest list 16, the cut sip gone at start 15 after the idle, 36 puppet steps after the cut; gap 3: longest list 16, the cut sip gone at start 15 after the idle, 51 puppet steps after the cut; gap 4: longest list 16, the cut sip gone at start 15 after the idle, 66 puppet steps after the cut; gap 5: longest list 16, the cut sip gone at start 15 after the idle, 81 puppet steps after the cut; gap 6: longest list 16, the cut sip gone at start 15 after the idle, 96 puppet steps after the cut
+
+ ✓ |unit| tests/scene.sal.befores-keep.test.ts (2 tests) 519ms
+     ✓ a second start at every gap: the cut sip stays in befores under the man's count and goes at it; Sal names no count and his goes at 9  465ms
+stdout | tests/scene.sal.befores-knocks.test.ts > Sal's befores under a player's knocking (B2622 (1)) > 1000 ticks of the player's knocks out of turn: no step throws, befores is never over 16, and no wrist steps over 60 mm on a drawn step where an oldest start went
+MEASURED befores under 1000 ticks of the player's knocks (seed 1902): no step threw; 51 starts of Sal's; the longest list 16 of 16; an oldest start went at 34 starts (the first at tick 332); on those drawn steps the largest wrist step R 0.8 mm (tick 600), L 0.8 mm (tick 600), against 60 mm; the farthest a wrist is drawn from the list with no most R 0.00 mm, L 0.00 mm
+
+ ✓ |unit| tests/scene.sal.befores-knocks.test.ts (1 test) 20384ms
+     ✓ 1000 ticks of the player's knocks out of turn: no step throws, befores is never over 16, and no wrist steps over 60 mm on a drawn step where an oldest start went  20382ms
+stdout | tests/scene.sal.slice-keys.test.ts > Sal's slice with and without his places written > has the same keys in the same order, and the same text, at each of 20 readings of a night (seed 3, 12,000 ticks)
+MEASURED Sal's slice, seed 3, 12,000 ticks, 20 readings: 19 with the key homing; the order of the keys differs with and without his places in 0; the text differs in 0
+
+ ✓ |unit| tests/scene.sal.slice-keys.test.ts (1 test) 6532ms
+     ✓ has the same keys in the same order, and the same text, at each of 20 readings of a night (seed 3, 12,000 ticks)  6529ms
+stdout | tests/scene.sal.idle-start.test.ts > Report 64: a start out of an idle under 9 steps old, the glass standing on the felt > row 1, his right wrist: where one of the four actions that are not a sip starts in the idle's pose out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the action's own
+MEASURED a start out of an idle under 9 steps old: 0 of 2200 starts with a wrist step over 60 mm that is more than 60 mm over the action's own (0 steps, 0 of them on the tick of the start; the right wrist in 0 starts, the left in 0); the worst: none
+
+ ✓ |unit| tests/scene.sal.transitions.test.ts (5 tests) 53345ms
+     ✓ blends realistic poker hand sequences and mid-clip interrupts cleanly with zero NaN, bounded bone/cigar jumps, zero felt/rail penetrations, and clean return to home rest  16040ms
+     ✓ keeps cigar cleanly seated, smoke origin continuous (<= 0.1 mm), and eye/nose smoke clearance safe during concurrent speech/laughing morphs and active gaze  8638ms
+     ✓ disposes every Sal and smoke GPU resource (geometries, materials, owned textures) cleanly on teardown with zero leaks  7509ms
+     ✓ keeps Sal's card fan flat on the felt during single and double interrupts out of flat-cards actions so cards never enter his face clearance envelope  4042ms
+     ✓ audits mid-sip whiskey glass interrupt continuity via tableSystem.draw(): glass snaps cleanly to coaster with zero floating, zero tilt, and safe hand/face clearance  17112ms
+stdout | tests/scene.sal.idle-start.test.ts > B2798 (1), B2824: the nights of seeds 2, 1987 and 3 drawn with the mend's term off and on > row 3: in the nights of seeds 2, 1987, 3 a wrist moves over 60 mm in no more drawn steps with the mend's term than without it
+MEASURED the nights of seeds 2, 1987, 3, 49 sips. WITHOUT the mend's term: 4710 drawn steps with a wrist over 60 mm (seed 2: 1095 of 17873 drawn steps; seed 1987: 1983 of 30578 drawn steps; seed 3: 1632 of 25454 drawn steps), 5 sips with such a step from the start to step 9: seed 2 tick 26412, hand_L 68.5 mm in its step 4; seed 1987 tick 20840, hand_R 62.6 mm in its step 9; seed 1987 tick 65524, hand_R 61.5 mm in its step 9; seed 1987 tick 92252, hand_L 67.5 mm in its step 4; seed 3 tick 35196, hand_L 79.6 mm in its step 6. WITH it: 4710 drawn steps with a wrist over 60 mm (seed 2: 1095 of 17873 drawn steps; seed 1987: 1983 of 30578 drawn steps; seed 3: 1632 of 25454 drawn steps), 5 sips with such a step from the start to step 9: seed 2 tick 26412, hand_L 68.5 mm in its step 4; seed 1987 tick 20840, hand_R 62.6 mm in its step 9; seed 1987 tick 65524, hand_R 61.5 mm in its step 9; seed 1987 tick 92252, hand_L 67.5 mm in its step 4; seed 3 tick 35196, hand_L 79.6 mm in its step 6
+
+ ✓ |unit| tests/scene.sal.idle-start.test.ts (7 tests) 272981ms
+     ✓ row 1, his right wrist: where one of the four actions that are not a sip starts in the idle's pose out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the action's own  41806ms
+     ✓ row 3: in the nights of seeds 2, 1987, 3 a wrist moves over 60 mm in no more drawn steps with the mend's term than without it  228372ms
+
+ Test Files  5 passed (5)
+      Tests  16 passed (16)
+   Start at  00:25:36
+   Duration  282.24s (transform 14.61s, setup 0ms, import 20.73s, tests 353.76s, environment 0ms)
+
+EXIT 0
+END 05:30:18 PM

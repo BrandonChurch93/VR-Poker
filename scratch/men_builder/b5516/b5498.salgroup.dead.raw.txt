@@ -1,0 +1,178 @@
+HEAD 20df2b6bd71d3addbd357f16fd82fd5e4a9f1d44
+START 5:09:26 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 1 (film). every bought kind (both hands): grip <= 10 mm, elbow <= 174 deg, elbow rate <= 400 deg/s
+MEASURED serve all 18 kinds (film, 17 felt + 1 floor): worstGrip=0.000 mm (<=10), worstElbow=162.68 deg (dice(L)@98, <=174), worstRate=370.2 deg/s (dice at slideOffset=61, <=400)
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 1 (rough). every bought kind (both hands): grip <= 10 mm, elbow <= 174 deg, elbow rate <= 400 deg/s
+MEASURED serve all 18 kinds (rough, 17 felt + 1 floor): worstGrip=0.000 mm (<=10), worstElbow=162.68 deg (dice(L)@98, <=174), worstRate=391.6 deg/s (dice at slideOffset=62, <=400)
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 2. nothing of his passes through the rail, the felt, his glass, his cards, or the cigar across all 3 phases
+MEASURED serve clearance (241 ticks across 3 phases): worstGlassCenterDist=91.7 mm (>36 mm), worstCigarDist=183.5 mm (>100 mm)
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 3. forward trunk lean stays within the 25 degree serve limit plus <= 1 deg idle breath
+MEASURED serve lean angle: rest=4.22 deg, maxDelta=25.00 deg (25.0 deg cap + <=1.0 deg idle breath)
+
+ ✓ |unit| tests/scene.sal.transitions.test.ts (5 tests) 20178ms
+     ✓ blends realistic poker hand sequences and mid-clip interrupts cleanly with zero NaN, bounded bone/cigar jumps, zero felt/rail penetrations, and clean return to home rest  8187ms
+     ✓ keeps cigar cleanly seated, smoke origin continuous (<= 0.1 mm), and eye/nose smoke clearance safe during concurrent speech/laughing morphs and active gaze  2760ms
+     ✓ disposes every Sal and smoke GPU resource (geometries, materials, owned textures) cleanly on teardown with zero leaks  1669ms
+     ✓ keeps Sal's card fan flat on the felt during single and double interrupts out of flat-cards actions so cards never enter his face clearance envelope  1001ms
+     ✓ audits mid-sip whiskey glass interrupt continuity via tableSystem.draw(): glass snaps cleanly to coaster with zero floating, zero tilt, and safe hand/face clearance  6557ms
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 4. a take cut in each phase gives the exact same pose as the live night
+MEASURED take cut in taking_payment (tick 16): max bone diff = 0.0000 mm
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 4. a take cut in each phase gives the exact same pose as the live night
+MEASURED take cut in reaching_under (tick 105): max bone diff = 0.0000 mm
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 4. a take cut in each phase gives the exact same pose as the live night
+MEASURED take cut in sliding (tick 204): max bone diff = 0.0000 mm
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 7. through the whole serve, exactly 1 copy of the bought thing is drawn (shop's model at world.things pose) across all 18 kinds and both tiers (B408 #2)
+MEASURED B408 #2 single-copy serve: 18 kinds x 2 tiers, 2936 visible frames checked, 1 copy on every frame, worst pose err = 0.0000 mm
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 8. fingers close on the served thing by kind (wrap / pinch / flat) with <= 1 mm skinned-vertex penetration across all 18 kinds, both hands, and both tiers (B408 #3)
+MEASURED B408 #3 finger grip (72 cases = 18 kinds x 2 hands x 2 tiers; wrap=12, pinch=5, flat=1): film worst=0.65 mm (lighter(R)@82), rough worst=0.65 mm (quarters(R)@51) [limit <= 1.00 mm]
+
+ ✓ |unit| tests/scene.sal.sip-glass.test.ts (5 tests) 19291ms
+     ✓ tracks pickup/hold/return with 0.00 mm jump, sane tilt, and zero face/cigar/table-rim clipping on film and rough  5134ms
+     ✓ renders glass.Sal and its liquid in holds.L during sip.1..3 and back at table rest on return and idle  4054ms
+     ✓ B1288 (3) & (4): sip hand hides neither eye from the seat at fills 0.80/0.50/0.35/0.20, and idle/non-sip left hand has 0 points > 2 mm inside standing glass  2238ms
+     ✓ B1328 (2) & B1344 (3) [film]: left arm clears standing glass and right arm clears roll/stack (0 steps > 2 mm across all 143 clips), keeping grab marks  4696ms
+     ✓ B1328 (2) & B1344 (3) [rough]: left arm clears standing glass and right arm clears roll/stack (0 steps > 2 mm across all 143 clips), keeping grab marks  3162ms
+stdout | tests/scene.sal.pbr-and-budget.test.ts > Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive & Film/Rough Budget Audit > enforces PBR bounds and vertex-color integrity across BuiltSal (raw & worn), stand-in buildMan(), and Smoke on film and rough
+MEASURED Call 262 PBR bounds (film): builtMeshes=17 uniqueMats=15 wearNeither=0 standInChecked=true smokeMeshes=2
+
+stdout | tests/scene.sal.pbr-and-budget.test.ts > Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive & Film/Rough Budget Audit > enforces PBR bounds and vertex-color integrity across BuiltSal (raw & worn), stand-in buildMan(), and Smoke on film and rough
+MEASURED Call 262 PBR bounds (rough): builtMeshes=7 uniqueMats=6 wearNeither=0 standInChecked=true smokeMeshes=2
+
+stdout | tests/scene.sal.pbr-and-budget.test.ts > Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive & Film/Rough Budget Audit > enforces texture colorSpace discipline (sRGB for color maps, NoColorSpace for linear data maps & procedural layers) on film and rough
+MEASURED Call 262 colorSpace: filmLayerPx=1024 roughLayerPx=512 syntheticColorMaps=1 syntheticLinearMaps=5
+
+stdout | tests/scene.sal.pbr-and-budget.test.ts > Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive & Film/Rough Budget Audit > enforces ?lamp=0 emissive discipline: only clay_ember glows, puffs flare/restore cleanly, and smoke zeroes uLamp/uNeon when dark
+MEASURED Call 262 lamp=0 emissive (film): emberRest=#ffffff@2.4 nonEmissiveMeshes=16 smokeLampOff=0
+
+stdout | tests/scene.sal.pbr-and-budget.test.ts > Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive & Film/Rough Budget Audit > enforces ?lamp=0 emissive discipline: only clay_ember glows, puffs flare/restore cleanly, and smoke zeroes uLamp/uNeon when dark
+MEASURED Call 262 lamp=0 emissive (rough): emberRest=#ffffff@2.4 nonEmissiveMeshes=6 smokeLampOff=0
+
+stdout | tests/scene.sal.pbr-and-budget.test.ts > Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive & Film/Rough Budget Audit > verifies film vs rough tier budget compliance, wearWorld count preservation, and structural parity
+MEASURED Call 262 budget: film(tris=97413 verts=60945 headVerts=26221/45000 draws=17) rough(tris=19026 verts=18374 headVerts=6525/8000 draws=7) smoke(tris=512 draws=2) standIn(tris=928 draws=23)
+
+ ✓ |unit| tests/scene.sal.pbr-and-budget.test.ts (4 tests) 4622ms
+     ✓ enforces PBR bounds and vertex-color integrity across BuiltSal (raw & worn), stand-in buildMan(), and Smoke on film and rough  2683ms
+     ✓ enforces texture colorSpace discipline (sRGB for color maps, NoColorSpace for linear data maps & procedural layers) on film and rough  672ms
+     ✓ enforces ?lamp=0 emissive discipline: only clay_ember glows, puffs flare/restore cleanly, and smoke zeroes uLamp/uNeon when dark  662ms
+     ✓ verifies film vs rough tier budget compliance, wearWorld count preservation, and structural parity  602ms
+ ✓ |unit| tests/scene.sal.serve.test.ts (10 tests) 49171ms
+     ✓ 1 (film). every bought kind (both hands): grip <= 10 mm, elbow <= 174 deg, elbow rate <= 400 deg/s  8919ms
+     ✓ 1 (rough). every bought kind (both hands): grip <= 10 mm, elbow <= 174 deg, elbow rate <= 400 deg/s  7463ms
+     ✓ 2. nothing of his passes through the rail, the felt, his glass, his cards, or the cigar across all 3 phases  1391ms
+     ✓ 3. forward trunk lean stays within the 25 degree serve limit plus <= 1 deg idle breath  670ms
+     ✓ 4. a take cut in each phase gives the exact same pose as the live night  2179ms
+     ✓ 5. serve can be broken into by a game action like his other actions  396ms
+     ✓ 7. through the whole serve, exactly 1 copy of the bought thing is drawn (shop's model at world.things pose) across all 18 kinds and both tiers (B408 #2)  4857ms
+     ✓ 8. fingers close on the served thing by kind (wrap / pinch / flat) with <= 1 mm skinned-vertex penetration across all 18 kinds, both hands, and both tiers (B408 #3)  3129ms
+     ✓ 9. B474 #4 real hold: thumb + >=2 fingers (>=1 for 5 small kinds) within 1.0 mm of surface, <=1.0 mm in, >120 deg apart, vessels side-held with rim free, firecrackers pinched thumb-above/fingers-below on every carry & set-down frame  20154ms
+stdout | tests/scene.sal.audio-and-perf.test.ts > Call 265: Sal 1,000-Tick Zero-GPU-Allocation, Mesh-Count Constancy & Spatial Audio Placement Audit > runs 1,000 consecutive ticks of active Sal gameplay (speaking, laughing, puffing, dealing, chip push, sip, smoke, lamp toggles) with zero GPU allocations and constant mesh/child counts at checkpoints 0, 250, 500, 750, 999 on film and rough
+MEASURED Call 265 1000-tick steady-state (film): ticks=1000 checkpoints=0,250,500,750,999 newGeo=0 newMat=0 newTex=0 salMeshes=17 salNodes=78 smokeMeshes=2 tableMeshes=94 maxSmokeLag=0.0001mm
+
+stdout | tests/scene.sal.audio-and-perf.test.ts > Call 265: Sal 1,000-Tick Zero-GPU-Allocation, Mesh-Count Constancy & Spatial Audio Placement Audit > runs 1,000 consecutive ticks of active Sal gameplay (speaking, laughing, puffing, dealing, chip push, sip, smoke, lamp toggles) with zero GPU allocations and constant mesh/child counts at checkpoints 0, 250, 500, 750, 999 on film and rough
+MEASURED Call 265 1000-tick steady-state (rough): ticks=1000 checkpoints=0,250,500,750,999 newGeo=0 newMat=0 newTex=0 salMeshes=7 salNodes=66 smokeMeshes=2 tableMeshes=94 maxSmokeLag=0.0001mm
+
+stdout | tests/scene.sal.audio-and-perf.test.ts > Call 265: Sal 1,000-Tick Zero-GPU-Allocation, Mesh-Count Constancy & Spatial Audio Placement Audit > verifies every Sal spatial audio anchor and emitted sound placement (mouth, cigar, glass, chips, hand) stays finite, within room bounds, and aligned with Sal's live world pose across speaking, laughing, puffing, drinking, and dealing on film and rough
+MEASURED Call 265 spatial audio (film): events=6 maxMouthDrift=211.3mm maxCigarToMouth=171.5mm maxCigarToHandR=64.9mm minGlassToMouth=64.3mm maxGlassToHandL=135.6mm maxSmokeLag=0.0001mm
+
+stdout | tests/scene.sal.audio-and-perf.test.ts > Call 265: Sal 1,000-Tick Zero-GPU-Allocation, Mesh-Count Constancy & Spatial Audio Placement Audit > verifies every Sal spatial audio anchor and emitted sound placement (mouth, cigar, glass, chips, hand) stays finite, within room bounds, and aligned with Sal's live world pose across speaking, laughing, puffing, drinking, and dealing on film and rough
+MEASURED Call 265 spatial audio (rough): events=6 maxMouthDrift=211.3mm maxCigarToMouth=171.5mm maxCigarToHandR=64.9mm minGlassToMouth=63.0mm maxGlassToHandL=135.6mm maxSmokeLag=0.0001mm
+
+ ✓ |unit| tests/scene.sal.audio-and-perf.test.ts (2 tests) 13750ms
+     ✓ runs 1,000 consecutive ticks of active Sal gameplay (speaking, laughing, puffing, dealing, chip push, sip, smoke, lamp toggles) with zero GPU allocations and constant mesh/child counts at checkpoints 0, 250, 500, 750, 999 on film and rough  11584ms
+     ✓ verifies every Sal spatial audio anchor and emitted sound placement (mouth, cigar, glass, chips, hand) stays finite, within room bounds, and aligned with Sal's live world pose across speaking, laughing, puffing, drinking, and dealing on film and rough  2162ms
+ ✓ |unit| tests/scene.sal.smoke-stress.test.ts (4 tests) 13593ms
+     ✓ tracks cigar ember smoke anchor with zero detachment, zero NaN, and zero orphaned ashtray smoke across smoke, ash, sip, fold, laugh, and mid-action interrupts on film and rough  2349ms
+     ✓ verifies ?lamp=0 dark-room smoke lighting (zero lamp/emissive glow) and cigar ember behavior on film and rough  1234ms
+     ✓ achieves bit-exact two-run determinism with zero NaN and bounded smoke-anchor error across a 20-hand multi-interrupt night on film and rough  8854ms
+     ✓ cleanly disposes all Sal drawer and Smoke GPU geometries, materials, and owned textures with zero leaks on film and rough  1151ms
+stdout | tests/scene.sal.lifecycle.test.ts > Call 260: Sal Scene GPU Disposal, 1,000-Tick Zero-GPU-Allocation & Repeated Lifecycle Audit > runs 1,000 consecutive ticks across speech, gaze, blinks, actions, interrupts, and smoke with strictly zero GPU allocations on film and rough
+MEASURED Call 260 1000-tick stability (film): ticks=1000 newGeo=0 newMat=0 newTex=0 maxSmokeLag=0.0001mm
+
+stdout | tests/scene.sal.lifecycle.test.ts > Call 260: Sal Scene GPU Disposal, 1,000-Tick Zero-GPU-Allocation & Repeated Lifecycle Audit > runs 1,000 consecutive ticks across speech, gaze, blinks, actions, interrupts, and smoke with strictly zero GPU allocations on film and rough
+MEASURED Call 260 1000-tick stability (rough): ticks=1000 newGeo=0 newMat=0 newTex=0 maxSmokeLag=0.0001mm
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): world.men.Sal.headDrawn stands where his head is drawn (night.later, seed 1987, ticks 1 to 400) > rough, the face in steps: the slice within 30 mm of the drawn head's middle on every tick; its largest move in one tick no more than the drawn head's plus 5 mm
+B2923 (3) rough, the face in steps: headDrawnAt asked in steps from the drawn head's middle over ticks 1..400: mean 1.1 mm, most 7.0 mm at tick 320, over 30 mm on 0 ticks; largest move in one tick 51.1 mm (tick 320), the drawn head's 51.7 mm (tick 320); its turn from the drawn head's at the most 0.32 deg (tick 320; within 4.71)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): world.men.Sal.headDrawn stands where his head is drawn (night.later, seed 1987, ticks 1 to 400) > rough, the face smooth: the slice within 30 mm of the drawn head's middle on every tick; its largest move in one tick no more than the drawn head's plus 5 mm
+B2923 (3) rough, the face smooth: world.men.Sal.headDrawn from the drawn head's middle over ticks 1..400: mean 1.1 mm, most 7.1 mm at tick 323, over 30 mm on 0 ticks; largest move in one tick 41.7 mm (tick 320), the drawn head's 42.2 mm (tick 320); its turn from the drawn head's at the most 0.33 deg (tick 323; within 4.71)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): world.men.Sal.headDrawn stands where his head is drawn (night.later, seed 1987, ticks 1 to 400) > rough: the old slice, world.men.Sal.head, is left as it is: the stand-in's head, a mean 185.7 mm from the drawn head, 328.2 mm at the most, moving 388.4 mm in one tick
+B2940 (1) rough: world.men.Sal.head (the old slice) from the drawn head's middle over ticks 1..400: mean 185.7 mm, most 328.9 mm at tick 324, over 30 mm on 400 ticks; largest move in one tick 388.4 mm (tick 296), the drawn head's 51.5 mm (tick 320)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): world.men.Sal.headDrawn stands where his head is drawn (night.later, seed 1987, ticks 1 to 400) > film, the face in steps: the slice within 30 mm of the drawn head's middle on every tick; its largest move in one tick no more than the drawn head's plus 5 mm
+B2923 (3) film, the face in steps: headDrawnAt asked in steps from the drawn head's middle over ticks 1..400: mean 0.4 mm, most 7.1 mm at tick 320, over 30 mm on 0 ticks; largest move in one tick 51.1 mm (tick 320), the drawn head's 51.7 mm (tick 320); its turn from the drawn head's at the most 0.32 deg (tick 320; within 4.71)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): world.men.Sal.headDrawn stands where his head is drawn (night.later, seed 1987, ticks 1 to 400) > film, the face smooth: the slice within 30 mm of the drawn head's middle on every tick; its largest move in one tick no more than the drawn head's plus 5 mm
+B2923 (3) film, the face smooth: world.men.Sal.headDrawn from the drawn head's middle over ticks 1..400: mean 0.4 mm, most 7.2 mm at tick 323, over 30 mm on 0 ticks; largest move in one tick 41.7 mm (tick 320), the drawn head's 42.2 mm (tick 320); its turn from the drawn head's at the most 0.33 deg (tick 323; within 4.71)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): world.men.Sal.headDrawn stands where his head is drawn (night.later, seed 1987, ticks 1 to 400) > film: the old slice, world.men.Sal.head, is left as it is: the stand-in's head, a mean 185.7 mm from the drawn head, 328.2 mm at the most, moving 388.4 mm in one tick
+B2940 (1) film: world.men.Sal.head (the old slice) from the drawn head's middle over ticks 1..400: mean 185.7 mm, most 328.9 mm at tick 324, over 30 mm on 400 ticks; largest move in one tick 388.4 mm (tick 296), the drawn head's 51.5 mm (tick 320)
+
+ ✓ |unit| tests/scene.sal.lifecycle.test.ts (4 tests) 15438ms
+     ✓ disposes every BufferGeometry, Material, ShaderMaterial, and owned Texture cleanly and idempotently on double-dispose (film & rough)  2227ms
+     ✓ disposes stand-in buildMan resources idempotently, cleans orphaned textures in wearWorld, and disposes prior drawer on makeManSystem rebuild  672ms
+     ✓ runs 1,000 consecutive ticks across speech, gaze, blinks, actions, interrupts, and smoke with strictly zero GPU allocations on film and rough  3146ms
+     ✓ resets deterministically across repeated mount -> animate -> mid-clip interrupt -> night-reset -> dispose cycles with film <-> rough switching  9385ms
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): the plan headDrawn is summed from is the plan the built man is drawn with > night.later, seed 1987, ticks 1 to 3000 (rough): plan.ts from the made tables gives drawAt's mix on every tick, and the slice holds its two bounds
+B2923 (3) rough, night.later seed 1987: the plan differs on 0 of 3001 ticks (348 ticks drawn from a mix, 0 on a cut sip's walk home); world.men.Sal.headDrawn from the drawn head's middle over ticks 1..3000: mean 1.0 mm, most 7.1 mm at tick 323, over 30 mm on 0 ticks; largest move in one tick 56.3 mm (tick 2268), the drawn head's 56.3 mm (tick 2268)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): the plan headDrawn is summed from is the plan the built man is drawn with > night.first, seed 7, ticks 1 to 3000 (rough): plan.ts from the made tables gives drawAt's mix on every tick, and the slice holds its two bounds
+B2923 (3) rough, night.first seed 7: the plan differs on 0 of 3001 ticks (240 ticks drawn from a mix, 0 on a cut sip's walk home); world.men.Sal.headDrawn from the drawn head's middle over ticks 1..3000: mean 0.9 mm, most 4.2 mm at tick 1887, over 30 mm on 0 ticks; largest move in one tick 50.0 mm (tick 1808), the drawn head's 50.0 mm (tick 1808)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): the plan headDrawn is summed from is the plan the built man is drawn with > night.later, seed 31, ticks 1 to 3000 (rough): plan.ts from the made tables gives drawAt's mix on every tick, and the slice holds its two bounds
+B2923 (3) rough, night.later seed 31: the plan differs on 0 of 3001 ticks (204 ticks drawn from a mix, 0 on a cut sip's walk home); world.men.Sal.headDrawn from the drawn head's middle over ticks 1..3000: mean 0.9 mm, most 1.3 mm at tick 228, over 30 mm on 0 ticks; largest move in one tick 14.2 mm (tick 2924), the drawn head's 14.2 mm (tick 2924)
+
+stdout | tests/scene.sal.actions-props.test.ts > Call 254: Sal prop-interaction audit (puff, tap-ash, look-at-his-cards, push-a-bet) > enforces >= 3 cm surface-to-surface air between Sal's card fan and his glass at every tick of every played clip
+MEASURED card-to-glass surface air (film, 65 played clips, 2921 steps): smallestAir=96.75 mm >= 30 mm at film sal.act.H1.04.1@18 (lean back#0, laysDown=false, card#4)
+
+stdout | tests/scene.sal.actions-props.test.ts > Call 254: Sal prop-interaction audit (puff, tap-ash, look-at-his-cards, push-a-bet) > enforces >= 3 cm surface-to-surface air between Sal's card fan and his glass at every tick of every played clip
+MEASURED card-to-glass surface air (rough, 65 played clips, 2921 steps): smallestAir=96.75 mm >= 30 mm at rough sal.act.H1.04.1@18 (lean back#0, laysDown=false, card#4)
+
+ ✓ |unit| tests/scene.sal.actions-props.test.ts (5 tests) 15242ms
+     ✓ verifies puff variants (idle.1, .4, .5, act.E8.06) keep 0.00 mm handoff, <= 0.0001 mm smoke lag, and eye/nose/card clearance  2683ms
+     ✓ verifies tap-ash (sal.action.idle-at-the-table.2) cigar handoff, ashtray reach, smoke lag, and prop clearances  1676ms
+     ✓ verifies look-at-his-cards.1..3 (lifted fan vs flat-table) and push-a-bet.1..3 clearances and return to rest  2578ms
+     ✓ renders Sal's cards lifted during look-at-his-cards.1, flat on felt during look-at-his-cards.2, and back in hand at rest via tableSystem.draw()  4102ms
+     ✓ enforces >= 3 cm surface-to-surface air between Sal's card fan and his glass at every tick of every played clip  4196ms
+stdout | tests/scene.sal.vr-and-resilience.test.ts > Call 261: 360-Degree VR Skinned-Mesh Frustum-Culling & NaN/Infinity Input Resilience Audit > passes 360-degree VR frustum-culling audit across 72 yaw/pitch headings and rest + 6 extreme poses on film and rough
+MEASURED Call 261 VR frustum audit (film): headings=504 skinned=10 morph=1 rigid=6 visibleRigidChecks=3024 falseCulls=0
+
+stdout | tests/scene.sal.vr-and-resilience.test.ts > Call 261: 360-Degree VR Skinned-Mesh Frustum-Culling & NaN/Infinity Input Resilience Audit > passes 360-degree VR frustum-culling audit across 72 yaw/pitch headings and rest + 6 extreme poses on film and rough
+MEASURED Call 261 VR frustum audit (rough): headings=504 skinned=2 morph=1 rigid=4 visibleRigidChecks=2016 falseCulls=0
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): the plan headDrawn is summed from is the plan the built man is drawn with > night.first, seed 1987, ticks 1 to 3000 (rough): plan.ts from the made tables gives drawAt's mix on every tick, and the slice holds its two bounds
+B2923 (3) rough, night.first seed 1987: the plan differs on 0 of 3001 ticks (196 ticks drawn from a mix, 52 on a cut sip's walk home); world.men.Sal.headDrawn from the drawn head's middle over ticks 1..3000: mean 0.9 mm, most 4.5 mm at tick 1352, over 30 mm on 0 ticks; largest move in one tick 32.8 mm (tick 1264), the drawn head's 32.7 mm (tick 1264)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): the plan headDrawn is summed from is the plan the built man is drawn with > a take's world: headDrawnAt the same asked twice, and the read laid on it is that sum
+MEASURED night.later seed 1987, ticks 0..400: ticks the sum differs asked twice 0; ticks the read laid on a take's world is not that sum 0; ticks the row's bytes hold the read 0
+
+stdout | tests/scene.sal.vr-and-resilience.test.ts > Call 261: 360-Degree VR Skinned-Mesh Frustum-Culling & NaN/Infinity Input Resilience Audit > resists NaN, Infinity, -Infinity, out-of-range gaze/visemes/mood/tick/action on BuiltSal & Smoke and recovers cleanly on next valid tick
+MEASURED Call 261 NaN/Inf resilience (film): maxBoneRecoveryDiff=0.00e+0 cigarTipDiff=0.00e+0
+
+stdout | tests/scene.sal.vr-and-resilience.test.ts > Call 261: 360-Degree VR Skinned-Mesh Frustum-Culling & NaN/Infinity Input Resilience Audit > resists NaN, Infinity, -Infinity, out-of-range gaze/visemes/mood/tick/action on BuiltSal & Smoke and recovers cleanly on next valid tick
+MEASURED Call 261 NaN/Inf resilience (rough): maxBoneRecoveryDiff=0.00e+0 cigarTipDiff=0.00e+0
+
+ ✓ |unit| tests/scene.sal.vr-and-resilience.test.ts (3 tests) 5857ms
+     ✓ passes 360-degree VR frustum-culling audit across 72 yaw/pitch headings and rest + 6 extreme poses on film and rough  1757ms
+     ✓ resists NaN, Infinity, -Infinity, out-of-range gaze/visemes/mood/tick/action on BuiltSal & Smoke and recovers cleanly on next valid tick  2074ms
+     ✓ resists bad ticks, non-finite player gaze/hands, and corrupt actions in makeManSystem and self-heals on valid ticks (film & rough)  2022ms
+stdout | tests/scene.sal.head-slice.test.ts > B2972 (2): world.men.Sal.headDrawn.next is his head as it is drawn on the tick after > rough, night.later seed 2, ticks 1 to 3000: next of the tick before within 15 mm of the drawn head (20 mm where a new action starts), p within 15 mm on its own tick
+B2972 (2) rough, night.later seed 2, ticks 1..3000: a new action starts on 13 ticks; next unwritten on 0 ticks; next of the tick before against the head drawn on the tick, the 2987 other ticks: mean 0.9 mm, most 3.7 mm (tick 1904), over 15 mm on 0; the 13 ticks a new action starts: most 4.4 mm (tick 1976), over 20 mm on 0; next's turn from the drawn head's at the most 0.49 deg (tick 1976); p on its own tick: mean 0.9 mm, most 3.7 mm (tick 1904), over 15 mm on 0; for the record, p of the tick before against the head drawn on the tick: mean 1.6 mm, most 34.0 mm (tick 1904), over 15 mm on 11
+B2948 rough, night.later seed 2, ticks 1..3000: the largest move of p in one tick 33.70 mm (tick 1904); the drawn head's own 34.20 mm (tick 1904)
+
+stdout | tests/scene.sal.body-wholestep.test.ts > Sal's body between its whole steps, his face drawn smooth (B2864) > night.first seed 2: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the money's (his right hold) and the talk's (his left)
+BODY WHOLESTEP seed 2, his left hold: 71492 ticks read, 53619 off-step; over 0.01 mm and not told apart on 0 of them (over 5 mm 0, 1 to 5 mm 0); the largest move of all 0.00 mm at 
+BODY WHOLESTEP seed 2, his right hold: 71492 ticks read, 53619 off-step; over 0.01 mm and not told apart on 0 of them (over 5 mm 0, 1 to 5 mm 0); the largest move of all 1.40 mm at tick 68098, "call" since 68088, line none
+BODY WHOLESTEP seed 2, his right hold on the ticks the money's top in his stacks' place changes, the move along up within the change and 0.1 mm (the lift is a clearance curve, not one to one with the top; the sideways part has no bar): 0
+BODY WHOLESTEP seed 2, his right hold on the ticks the clear's set of his standing things changes with the top unchanged (the money rows'): 134: tick 8555, "pull in the pot" since 8548, line none: the move 0.12 mm, along up 0.12 mm, sideways 0.03 mm, the top's change 0.13 mm; what the clear reads: standing unchanged, 3 on a way (3 the tick before) | tick 8557, "pull in the pot" since 8548, line none: the move 0.11 mm, along up 0.11 mm, sideways 0.03 mm, the top's change 0.13 mm; what the clear reads: standing unchanged, 4 on a way (3 the tick before) | tick 8558, "pull in the pot" since 8548, line none: the move 0.11 mm, along up 0.11 mm, sideways 0.03 mm, the top's change 0.13 mm; what the clear reads: standing unchanged, 4 on a way (4 the tick before) | tick 8559, "pull in the pot" since 8548, line none: the move 0.11 mm, along up 0.11 mm, sideways 0.03 mm, the top's change 0.13 mm; what the clear reads: standing unchanged, 4 on a way (4 the tick before) | tick 8561, "pull in the pot" since 8548, line none: the move 0.12 mm, along up 0.12 mm, sideways 0.02 mm, the top's change 0.13 mm; what the clear reads: standing unchanged, 4 on a way (4 the tick before) | tick 8562, "pull in the pot" since 8548, line none: the move 0.12 mm, along up 0.12 mm, sideways 0.02 mm, the top's change 0.13 mm; what the clear reads: standing unchanged, 4 on a way (4 the tick before) | tick 8563, "pull in the pot" since 8548, line none: the move 0.12 mm, along up 0.12 mm, sideways 0.02 mm, the top's change 0.13 mm; what the clear reads: standing unchanged, 4 on a way (4 the tick before) | tick 8565, "pull in the pot" since 8548, line none: the move 0.13 mm, along up 0.13 mm, sideways 0.02 mm, the top's change 0.13 mm; what the clear reads: standing unchanged, 4 on a way (4 the tick before) | tick 8566, "pull in the pot" since 8548, line none: the move 0.13 mm, along up 0.13 mm, sideways 0.02 mm, the top's change 0.13 mm; what the clear reads: standing unchanged, 4 on a way (4 the tick before) | tick 8567, "pull in the pot" since 8548, line none: the move 0.13 mm, along up 0.13 mm, sideways 0.02 mm, the top's change 0.13 mm; what the clear reads: standing unchanged, 4 on a way (4 the tick before) | tick 8569, "pull in the pot" since 8548, line none: the move 0.12 mm, along up 0.12 mm, sideways 0.02 mm, the top's change 0.13 mm; what the clear reads: standing unchanged, 4 on a way (4 the 

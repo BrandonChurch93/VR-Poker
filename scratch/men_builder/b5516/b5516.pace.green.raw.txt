@@ -1,0 +1,24 @@
+
+ RUN  v4.1.12 /home/user/workspace/wt2
+
+stdout | tests/scene.sal.ended-pace.test.ts > B5516 (3): an ended action is read back at the pace it was drawn at (the top up of 24 ticks) > row 1: drawn on its last step the top up of 24 ticks stands at step 21
+MEASURED the top up of 24 ticks, the step at each drawn step: 0, 4, 8, 13, 17, 21
+
+stdout | tests/scene.sal.ended-pace.test.ts > B5516 (3): an ended action is read back at the pace it was drawn at (the top up of 24 ticks) > row 2 (plan.ts): at the start after it the mix names the top up at step 21
+MEASURED plan.ts, the ended top up of 24 ticks read back at the start after it: "call": step 21; "ante": step 21
+
+stdout | tests/scene.sal.ended-pace.test.ts > B5516 (3): an ended action is read back at the pace it was drawn at (the top up of 24 ticks) > row 3 (man.ts, the rough body): the same, from what the drawer says it mixed
+MEASURED man.ts (rough), the ended top up of 24 ticks: "call": drawn sal.action.top-up-his-money.1 step 21, read back step 21; "ante": drawn sal.action.top-up-his-money.1 step 21, read back step 21
+
+stdout | tests/scene.sal.ended-pace.test.ts > B5516 (3): an ended action is read back at the pace it was drawn at (the top up of 24 ticks) > row 5 (the puppet): the entry of the action before holds the ticks that action was given
+MEASURED the puppet, a top up and a call asked on one step: "idle" since 0 given 16; "top up" since 68 given 24; "call" since 92 given 24; "idle" since 116 given 16
+
+ ✓ |unit| tests/scene.sal.ended-pace.test.ts (5 tests) 1689ms
+     ✓ row 3 (man.ts, the rough body): the same, from what the drawer says it mixed  894ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  00:24:48
+   Duration  4.86s (transform 2.33s, setup 0ms, import 2.90s, tests 1.69s, environment 0ms)
+
+EXIT 0
