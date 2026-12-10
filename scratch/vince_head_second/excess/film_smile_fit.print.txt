@@ -1,0 +1,133 @@
+film_smile_fit.print.txt -- Vince's head, FILM: the px outside the mouth box at the drawer's SMILE, BY SUM, the head's place fitted to the draw's own
+print of five named points. No make, no draw, no page run, no head file written; it rules nothing and was asked by no one (done while the lead
+rules); nothing placed, named or laid. Written 3:26:33 PM MT, Dec 10. Tool: film_smile_fit.py, pushed before its run; its bars stand in its own head
+text, written before any number. Run 3:23:41 to 3:25:56 PM MT from the clone under the cap, exit 0, stderr 0 bytes, 135 s, peak memory 1,493 MB.
+Every number is MEASURED by that run. The raster holds the head and its two balls, not the toothpick. A sum is not a draw. No line is cut.
+
+IN SHORT
+ 0. The tool's own sum, tried where the head's place is printed: the five points stand within 0.004 px (seat and close) at the laugh and within
+    0.006 and 0.005 px at the bare rest. Bar (0.05 px): inside.
+ 1. FIT A (one number, on the path from the rest's place to the laugh's, fitted to the seat alone) DOES NOT HOLD: 5.00 px from the seat, 30.05 px from
+    close. The smile's place is not on that path.
+ 2. FIT B (six numbers, fitted to both views) HOLDS by the 1.0 px: 0.01 px from the seat, 0.00 px from close. It is fitted to the points it is checked
+    on, and the print holds two of the six numbers firmly and four weakly (6.474 6.465 0.151 0.142 0.078 0.008). The turns: about each of the
+    head's own three axes, both ways, a turn of 4 degrees keeps the five points within 1.0 px (0.58 to 0.67 px from close): the print does not hold
+    the head's turn to within 4 degrees. So 7 places hold (fit B and six turned places).
+ 3. THE SMILE'S ROWS over those 7 places (px outside the mouth box):
+      THE BAND OF 96:            seat 0 at all 7, close 0 at all 7: READ 0 and 0. Nearest inside over the 7: seat 3 px from the left edge, 4 from the
+                                 top; close 15 from the left, 26 from the top.
+      FB (110):                  seat 0 at all 7, close 0 at all 7: READ 0 and 0. Nearest inside over the 7: seat 3 from the left, 4 from the top; close
+                                 15 from the left, 26 from the top.
+      the 197 less the 34 (163): seat 0 at all 7, close 0 at all 7: READ 0 and 0. Nearest inside: seat 2 from the left; close 11 from the left.
+      the 197:                   seat 10 at the fit, 1 to 17 over the 7; close 281 at the fit, 52 to 470 over the 7: UNKNOWN between those.
+    (The "nearest inside" numbers are the least of the tool's own lines below over the 7 places, read off by a count of those lines.)
+ 4. What this is and is not: a count under a head place that the draw's print allows, not under the page's own place, which no print holds. The
+    counts of 0 stand at every allowed place tried; the 197's count does not stand still and stays UNKNOWN.
+
+===== film_smile_fit.py's lines as printed (smile.out)
+film_smile_fit.py: film_band_sum.py's model run as it stands (19 lines of its print held back); the placed film file public/assets/men/vince-head.film.glb, blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, 9989532 B
+===== (0) THE TOOL'S OWN SUM TRIED where the head's place is printed (bar: each of the five points within 0.05 px in both views)
+   laugh under its printed place: the five points' greatest distance from the draw's print: seat 0.004 px, close 0.004 px (inside)
+   rest under its printed place: the five points' greatest distance from the draw's print: seat 0.006 px, close 0.005 px (inside)
+the smile's shapes as the draw printed them (15): eyeBlinkLeft 0.0587 eyeLookDownLeft 0.0982 eyeLookInLeft 0.1381 eyeSquintLeft 0.1500 eyeBlinkRight 0.0587 eyeLookDownRight 0.0982 eyeLookInRight 0.0295 eyeSquintRight 0.1500 mouthSmileLeft 0.4875 mouthSmileRight 0.4875 browInnerUp 0.0600 browOuterUpLeft 0.0750 browOuterUpRight 0.0750 cheekSquintLeft 0.3150 cheekSquintRight 0.3150
+the five named points by number: 5798 5810 5886 5887 5888; the draw's print, seat: (627.02, 364.56) (628.56, 363.90) (627.03, 364.75) (627.04, 364.71) (627.06, 364.71); close: (503.44, 462.43) (512.67, 458.49) (503.48, 463.61) (503.54, 463.37) (503.64, 463.39)
+   the smile's shapes under the laugh's printed place: seat 5.09 px, close 30.61 px; under the rest's: seat 12.05 px, close 72.46 px
+   the laugh's place is turned 3.79 degrees from the rest's and shifted 28.4 mm
+===== (1) FIT A: one number, the part of the path from the rest's place to the laugh's place; fitted to the SEAT's five points alone
+   the part fitted: 1.1004 (0 is the rest's place, 1 the laugh's); by the tool's sum the five points stand within: seat 5.00 px, close 30.05 px
+===== (2) FIT B: six numbers (a turn about the five points' middle and a shift), begun at fit A; fitted to both views together
+   fit B is turned 3.71 degrees and shifted 10.43 mm from fit A; by the tool's sum the five points stand within: seat 0.01 px, close 0.00 px
+   how firmly the print holds the six numbers (px of the 20 printed numbers per 0.01 of a turn in radians or per mm of shift, the six in order, greatest first): 6.474 6.465 0.151 0.142 0.078 0.008
+   fit A: turned 4.17 degrees from the rest's place and 0.38 from the laugh's; its own place in the room (m) -0.80163 1.32240 0.09311
+   fit B: turned 2.56 degrees from the rest's place and 3.42 from the laugh's; its own place in the room (m) -0.80768 1.32904 0.08849
+===== THE FITS BY THE RASTER (the check that rules whether a fit holds) and the px outside the mouth box under each
+   fit A: by the raster's own sum the five points stand within: seat 5.00 px, close 30.05 px (over 1.0 px: DOES NOT HOLD)
+      smile seat, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 4 px, right 24, top 9, bottom 24
+      smile seat, FB (110): px outside the mouth box: 0; the nearest such px inside stands from the box's left 4 px, right 24, top 9, bottom 26
+      smile seat, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 4 px, right 24, top 9, bottom 24
+      smile seat, the 197: px outside the mouth box: 4; the nearest such px inside stands from the box's left -1 px, right 24, top 9, bottom 24
+      smile close, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 25 px, right 134, top 59, bottom 142
+      smile close, FB (110): px outside the mouth box: 0; the nearest such px inside stands from the box's left 25 px, right 134, top 59, bottom 156
+      smile close, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 22 px, right 134, top 59, bottom 142
+      smile close, the 197: px outside the mouth box: 152; the nearest such px inside stands from the box's left -9 px, right 134, top 59, bottom 142
+   fit B: by the raster's own sum the five points stand within: seat 0.01 px, close 0.00 px (HOLDS)
+      smile seat, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 3 px, right 25, top 6, bottom 28
+      smile seat, FB (110): px outside the mouth box: 0; the nearest such px inside stands from the box's left 3 px, right 25, top 6, bottom 31
+      smile seat, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 3 px, right 25, top 6, bottom 28
+      smile seat, the 197: px outside the mouth box: 10; the nearest such px inside stands from the box's left -2 px, right 25, top 6, bottom 28
+      smile close, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 19 px, right 138, top 38, bottom 171
+      smile close, FB (110): px outside the mouth box: 0; the nearest such px inside stands from the box's left 19 px, right 138, top 38, bottom 185
+      smile close, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 16 px, right 138, top 38, bottom 171
+      smile close, the 197: px outside the mouth box: 281; the nearest such px inside stands from the box's left -13 px, right 138, top 38, bottom 171
+===== (2, the turns) from fit B, which holds: the head turned about the five points' middle, about each of the head's own axes, both ways
+   about the head's own x (ear to ear) by +4 degrees: by the tool's sum the five points stand within: seat 0.12 px, close 0.67 px (inside 1.0 px)
+   turned +4 degrees about the head's own x (ear to ear): by the raster's own sum the five points stand within: seat 0.12 px, close 0.67 px (HOLDS)
+      smile seat, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 3 px, right 25, top 5, bottom 28
+      smile seat, FB (110): px outside the mouth box: 0; the nearest such px inside stands from the box's left 3 px, right 25, top 5, bottom 30
+      smile seat, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 3 px, right 25, top 5, bottom 28
+      smile seat, the 197: px outside the mouth box: 8; the nearest such px inside stands from the box's left -2 px, right 25, top 5, bottom 28
+      smile close, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 19 px, right 138, top 31, bottom 170
+      smile close, FB (110): px outside the mouth box: 0; the nearest such px inside stands from the box's left 19 px, right 138, top 31, bottom 184
+      smile close, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 16 px, right 138, top 31, bottom 170
+      smile close, the 197: px outside the mouth box: 280; the nearest such px inside stands from the box's left -14 px, right 138, top 31, bottom 170
+   about the head's own x (ear to ear) by -4 degrees: by the tool's sum the five points stand within: seat 0.11 px, close 0.67 px (inside 1.0 px)
+   turned -4 degrees about the head's own x (ear to ear): by the raster's own sum the five points stand within: seat 0.11 px, close 0.67 px (HOLDS)
+      smile seat, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 3 px, right 25, top 7, bottom 29
+      smile seat, FB (110): px outside the mouth box: 0; the nearest such px inside stands from the box's left 3 px, right 25, top 7, bottom 31
+      smile seat, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 3 px, right 25, top 7, bottom 29
+      smile seat, the 197: px outside the mouth box: 10; the nearest such px inside stands from the box's left -2 px, right 25, top 7, bottom 29
+      smile close, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 19 px, right 138, top 45, bottom 172
+      smile close, FB (110): px outside the mouth box: 0; the nearest such px inside stands from the box's left 19 px, right 138, top 45, bottom 186
+      smile close, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 16 px, right 138, top 45, bottom 172
+      smile close, the 197: px outside the mouth box: 283; the nearest such px inside stands from the box's left -13 px, right 138, top 45, bottom 172
+   about the head's own y (up) by +4 degrees: by the tool's sum the five points stand within: seat 0.11 px, close 0.66 px (inside 1.0 px)
+   turned +4 degrees about the head's own y (up): by the raster's own sum the five points stand within: seat 0.11 px, close 0.66 px (HOLDS)
+      smile seat, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 3 px, right 26, top 6, bottom 28
+      smile seat, FB (110): px outside the mouth box: 0; the nearest such px inside stands from the box's left 3 px, right 26, top 6, bottom 31
+      smile seat, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 2 px, right 26, top 6, bottom 28
+      smile seat, the 197: px outside the mouth box: 17; the nearest such px inside stands from the box's left -3 px, right 26, top 6, bottom 28
+      smile close, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 15 px, right 148, top 38, bottom 171
+      smile close, FB (110): px outside the mouth box: 0; the nearest such px inside stands from the box's left 15 px, right 148, top 38, bottom 185
+      smile close, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 11 px, right 148, top 38, bottom 171
+      smile close, the 197: px outside the mouth box: 470; the nearest such px inside stands from the box's left -22 px, right 148, top 38, bottom 171
+   about the head's own y (up) by -4 degrees: by the tool's sum the five points stand within: seat 0.11 px, close 0.67 px (inside 1.0 px)
+   turned -4 degrees about the head's own y (up): by the raster's own sum the five points stand within: seat 0.11 px, close 0.67 px (HOLDS)
+      smile seat, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 4 px, right 23, top 6, bottom 28
+      smile seat, FB (110): px outside the mouth box: 0; the nearest such px inside stands from the box's left 4 px, right 23, top 6, bottom 31
+      smile seat, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 4 px, right 23, top 6, bottom 28
+      smile seat, the 197: px outside the mouth box: 1; the nearest such px inside stands from the box's left -1 px, right 23, top 6, bottom 28
+      smile close, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 24 px, right 129, top 38, bottom 171
+      smile close, FB (110): px outside the mouth box: 0; the nearest such px inside stands from the box's left 24 px, right 129, top 38, bottom 185
+      smile close, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 21 px, right 129, top 38, bottom 171
+      smile close, the 197: px outside the mouth box: 52; the nearest such px inside stands from the box's left -4 px, right 129, top 38, bottom 171
+   about the head's own z (forward) by +4 degrees: by the tool's sum the five points stand within: seat 0.10 px, close 0.58 px (inside 1.0 px)
+   turned +4 degrees about the head's own z (forward): by the raster's own sum the five points stand within: seat 0.10 px, close 0.58 px (HOLDS)
+      smile seat, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 3 px, right 25, top 4, bottom 29
+      smile seat, FB (110): px outside the mouth box: 0; the nearest such px inside stands from the box's left 3 px, right 25, top 4, bottom 31
+      smile seat, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 3 px, right 25, top 4, bottom 29
+      smile seat, the 197: px outside the mouth box: 8; the nearest such px inside stands from the box's left -2 px, right 25, top 4, bottom 29
+      smile close, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 18 px, right 142, top 26, bottom 173
+      smile close, FB (110): px outside the mouth box: 0; the nearest such px inside stands from the box's left 18 px, right 142, top 26, bottom 186
+      smile close, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 16 px, right 142, top 26, bottom 173
+      smile close, the 197: px outside the mouth box: 314; the nearest such px inside stands from the box's left -15 px, right 142, top 26, bottom 173
+   about the head's own z (forward) by -4 degrees: by the tool's sum the five points stand within: seat 0.10 px, close 0.58 px (inside 1.0 px)
+   turned -4 degrees about the head's own z (forward): by the raster's own sum the five points stand within: seat 0.10 px, close 0.58 px (HOLDS)
+      smile seat, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 4 px, right 24, top 8, bottom 28
+      smile seat, FB (110): px outside the mouth box: 0; the nearest such px inside stands from the box's left 4 px, right 24, top 8, bottom 30
+      smile seat, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 3 px, right 24, top 8, bottom 28
+      smile seat, the 197: px outside the mouth box: 7; the nearest such px inside stands from the box's left -2 px, right 24, top 7, bottom 28
+      smile close, THE BAND OF 96: px outside the mouth box: 0; the nearest such px inside stands from the box's left 21 px, right 135, top 50, bottom 170
+      smile close, FB (110): px outside the mouth box: 0; the nearest such px inside stands from the box's left 21 px, right 135, top 50, bottom 183
+      smile close, the 197 less the 34 (163): px outside the mouth box: 0; the nearest such px inside stands from the box's left 16 px, right 135, top 50, bottom 170
+      smile close, the 197: px outside the mouth box: 233; the nearest such px inside stands from the box's left -12 px, right 135, top 42, bottom 170
+===== (3) THE SMILE'S ROWS: the count at fit B and the least and greatest over the 7 places that hold (the fit and 6 turned places)
+   smile seat, THE BAND OF 96: at the fit 0 px outside; over the places that hold: least 0, greatest 0: READ 0
+   smile seat, FB (110): at the fit 0 px outside; over the places that hold: least 0, greatest 0: READ 0
+   smile seat, the 197 less the 34 (163): at the fit 0 px outside; over the places that hold: least 0, greatest 0: READ 0
+   smile seat, the 197: at the fit 10 px outside; over the places that hold: least 1, greatest 17: UNKNOWN between 1 and 17
+   smile close, THE BAND OF 96: at the fit 0 px outside; over the places that hold: least 0, greatest 0: READ 0
+   smile close, FB (110): at the fit 0 px outside; over the places that hold: least 0, greatest 0: READ 0
+   smile close, the 197 less the 34 (163): at the fit 0 px outside; over the places that hold: least 0, greatest 0: READ 0
+   smile close, the 197: at the fit 281 px outside; over the places that hold: least 52, greatest 470: UNKNOWN between 52 and 470
+fit A does NOT hold; fit B holds, fitted to the points it is checked on; the turned places that hold: +4 deg about the head's own x (ear to ear); -4 deg about the head's own x (ear to ear); +4 deg about the head's own y (up); -4 deg about the head's own y (up); +4 deg about the head's own z (forward); -4 deg about the head's own z (forward)
+ended after 135 s; peak memory 1493 MB
