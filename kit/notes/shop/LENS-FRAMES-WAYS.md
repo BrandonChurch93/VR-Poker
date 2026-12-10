@@ -2112,3 +2112,25 @@ read is whether joining the tip moves the count, and that is read two ways:
 
 So on this night's frame the joiner's side moves no part's count. One frame of one night on the rough tier; the
 film tier and the headset are not read. No file changed; no row, bar, pin or limit touched; nothing named.
+
+## 40. What the card's OWNED counts after the cap sends an order away: read from the files (4:33 PM MT)
+
+Section 37 left open whether the state's `shop.bought` is meant to keep an order that has gone. Read from the
+files of 9a228d22, no run, all STATED:
+
+- src/core/world.ts words `shop.bought` as "The things bought this night, in order". src/shop/engine.ts writes
+  it from the night's list of buys, and nothing takes a row out of it when the cap names an order to go, when a
+  thing is used up, or when it leaves the room.
+- src/shop/draw3d.ts counts the card's OWNED badge from that list (one for each row of an item; "OWNED", or
+  "OWNED x2" and up), and its own comment says the badge shows "when item was already bought tonight".
+- kit/13-SHOP.md has no word on the badge. It says "A bought thing that leaves the room's reach is gone. Buy it
+  again is what that category is for."
+- The standing rows hold the badge's look and its place (tests/shop.card-layout.test.ts,
+  tests/shop.flow3d.test.ts, tests/shop.props3d.audit.test.ts). I found none that holds what it counts.
+
+So by the files the game does what its own words say: the badge counts the night's buys. On the glass's night
+of section 37 the flare's page would then read OWNED after the cap has sent the flare away, and so would a
+launched rocket's or a burnt-out flare's. That page was not opened in any run here: not MEASURED, and no
+picture was made. Whether the word OWNED should count the night's buys or what stands in the room is not
+written anywhere I read; it is the lead's to rule. My default: it stays as it is, no row is written, nothing
+is mended.
