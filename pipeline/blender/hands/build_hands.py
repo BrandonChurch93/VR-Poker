@@ -1793,8 +1793,16 @@ def build_clay_hand_mesh(side, joints, level, rough_ratio=None):
 # ---------------------------------------------------------------------------
 # Build Sculpted Fingernails (seated snugly in recessed nail beds, with UVs)
 # ---------------------------------------------------------------------------
-def build_fingernails(side, joints, level):
+def build_fingernails(side, joints, level, clay_obj=None):
     bm = bmesh.new()
+    # The clay, to find where it lies over the thumb's plate (see add_nail).
+    clay_tree = None
+    if clay_obj is not None:
+        from mathutils.bvhtree import BVHTree
+        clay_bm = bmesh.new()
+        clay_bm.from_mesh(clay_obj.data)
+        clay_bm.transform(clay_obj.matrix_world)
+        clay_tree = BVHTree.FromBMesh(clay_bm)
     uv_layer = bm.loops.layers.uv.new("UVMap")
     seg_u = 10 if level == "film" else 6
     seg_v = 8 if level == "film" else 5
@@ -1813,30 +1821,59 @@ def build_fingernails(side, joints, level):
         thick = 0.00085
         start_c = p_d + axis * (length * 0.28)
 
+        def plate_pt(u_norm, v):
+            # Rounded natural cuticle at v=0 and rounded tip at v=1
+            w_scale = math.sin(min(1.0, (0.14 + v * 0.86)) * math.pi * 0.88) * 0.90 + 0.14
+            if v > 0.70:
+                w_scale *= math.sqrt(max(0.04, 1.0 - ((v - 0.70) / 0.30) ** 2))
+            u = u_norm * 2.0 - 1.0  # [-1..1]
+            ang = u * 0.66 * w_scale
+            # Follow the recessed dorsal nail bed cleanly with clearance so rough LOD never pokes through
+            r_surf = rz_d * (0.945 - 0.09 * max(0.0, v - 0.62))
+            dome = math.sin(min(1.0, v * 1.1) * math.pi * 0.9) * math.cos(u * math.pi * 0.45) * 0.00048
+            return (
+                start_c
+                + axis * (v * nail_len)
+                + right * (math.sin(ang) * nail_w * 0.68)
+                + up * (math.cos(ang) * r_surf - 0.00025 + dome)
+            )
+
+        # The thumb's plate lay under the clay for 0.20 to 0.59 of its length from the root (MEASURED Dec 10, 2026),
+        # so the nail's outline on show was the clay's cut and the picture's root and lower sides were never seen.
+        # For each column across the plate the least v on show is found by a ray along the plate's mean normal
+        # against the clay, and the column's rows run from just under there (NAIL_TUCK) to the tip: the plate keeps
+        # its points, their order and its surface, and ends where the clay begins. The four fingers' plates are not
+        # under the clay and are left as they were.
+        NAIL_TUCK = 0.015
+        col_from = [0.0] * (seg_u + 1)
+        if clay_tree is not None and bone_name == "thumb-phalanx-distal":
+            mean_n = np.zeros(3)
+            for a_u in (0.2, 0.35, 0.5, 0.65, 0.8):
+                for a_v in (0.3, 0.45, 0.6, 0.75):
+                    nn = np.cross(plate_pt(a_u + 0.02, a_v) - plate_pt(a_u - 0.02, a_v), plate_pt(a_u, a_v + 0.02) - plate_pt(a_u, a_v - 0.02))
+                    mean_n += unit(nn) * (1.0 if float(nn @ up) > 0.0 else -1.0)
+            mean_n = unit(mean_n)
+            for iu in range(seg_u + 1):
+                first = 0.9
+                for k in range(0, 181):
+                    vv = k * 0.005
+                    hit = clay_tree.ray_cast(Vector(plate_pt(iu / float(seg_u), vv) + up * thick + mean_n * 2e-5), Vector(mean_n), 0.02)
+                    if hit[0] is None:
+                        first = vv
+                        break
+                col_from[iu] = max(0.0, first - NAIL_TUCK)
+            print(f"[nails] {side} thumb's plate: rows start at v {[round(c, 3) for c in col_from]}")
+
         grid_top = []
         grid_bot = []
         v_indices = []
         for iv in range(seg_v + 1):
             v = iv / float(seg_v)
-            # Rounded natural cuticle at v=0 and rounded tip at v=1
-            w_scale = math.sin(min(1.0, (0.14 + v * 0.86)) * math.pi * 0.88) * 0.90 + 0.14
-            if v > 0.70:
-                w_scale *= math.sqrt(max(0.04, 1.0 - ((v - 0.70) / 0.30) ** 2))
             row_t = []
             row_b = []
             for iu in range(seg_u + 1):
                 u_norm = iu / float(seg_u)
-                u = u_norm * 2.0 - 1.0  # [-1..1]
-                ang = u * 0.66 * w_scale
-                # Follow the recessed dorsal nail bed cleanly with clearance so rough LOD never pokes through
-                r_surf = rz_d * (0.945 - 0.09 * max(0.0, v - 0.62))
-                dome = math.sin(min(1.0, v * 1.1) * math.pi * 0.9) * math.cos(u * math.pi * 0.45) * 0.00048
-                pt_base = (
-                    start_c
-                    + axis * (v * nail_len)
-                    + right * (math.sin(ang) * nail_w * 0.68)
-                    + up * (math.cos(ang) * r_surf - 0.00025 + dome)
-                )
+                pt_base = plate_pt(u_norm, col_from[iu] + v * (1.0 - col_from[iu]))
                 vt = bm.verts.new(Vector(pt_base + up * thick))
                 vb = bm.verts.new(Vector(pt_base - up * (thick * 0.45)))
                 row_t.append((vt, u_norm, v))
@@ -2647,7 +2684,7 @@ def build_and_export_hand(side, level, tex_paths):
     clay_obj.data.materials.append(mats["clay"])
     assign_clay_weights(clay_obj, side, joints)
 
-    nails_obj = build_fingernails(side, joints, level)
+    nails_obj = build_fingernails(side, joints, level, clay_obj)
     nails_obj.data.materials.append(mats["nail"])
 
     cuff_obj, btn_obj = build_denim_cuff(side, level)
