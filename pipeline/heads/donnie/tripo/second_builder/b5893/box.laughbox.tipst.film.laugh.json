@@ -1,0 +1,180 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/flat_parts_px_in_a_box_by_bit_planes.py",
+ "still": "/dev/shm/rr3/t6/tipstf.film.laugh.whole.png",
+ "stillSha256": "40b7fe93d8bd560298ef523e9e0c6db159e094abac192f07d00d2aeaa8fd0dd6",
+ "planes": 7,
+ "checkout": {
+  "commit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+  "parents": [
+   "c8063a7a5fe19f862666ad942f0b52f6fddb541a",
+   "a9bedd2b715db1334b20bc09f810c0a89e84951c"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "head": {
+  "file": "/dev/shm/t/w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "timesAsked": 1
+ },
+ "state": "tick 1260, nobody speaking, Donnie laugh since 1084 until 1560, no line, temper 0, no tells, look on [0,1.25,0.898] from [0,1.25,0.898] (the three from-points) since 1080; still of view eyes",
+ "face": "laughpeak",
+ "box": [
+  700,
+  515,
+  885,
+  615
+ ],
+ "pxInTheBox": 18786,
+ "pxOfNoDraw": 0,
+ "pxAtAnEdgeNotSure": 248,
+ "darkUnder": 40.0,
+ "darkPxInTheBox": 4990,
+ "darkPxAtAnEdgeNotSure": 79,
+ "darkPxOfNoDraw": 0,
+ "partsInTheScene": 124,
+ "wholeStillPlanes": {
+  "lightestBlackUnder96": 60.0,
+  "darkestWhiteOver160": 167.0,
+  "pxBetween": 37405
+ },
+ "rows": [
+  {
+   "px": 13883,
+   "darkPx": 2752,
+   "litMeanRgb": [
+    176.1,
+    109.7,
+    83.7
+   ],
+   "boxOfItsPx": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "part": {
+    "number": 85,
+    "name": "head",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_face",
+    "points": 15756
+   }
+  },
+  {
+   "px": 2176,
+   "darkPx": 2073,
+   "litMeanRgb": [
+    8.8,
+    2.9,
+    1.9
+   ],
+   "boxOfItsPx": [
+    793,
+    554,
+    871,
+    599
+   ],
+   "part": {
+    "number": 86,
+    "name": "gums",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_mouth",
+    "points": 658
+   }
+  },
+  {
+   "px": 1508,
+   "darkPx": 19,
+   "litMeanRgb": [
+    146.0,
+    102.0,
+    65.9
+   ],
+   "boxOfItsPx": [
+    772,
+    536,
+    885,
+    555
+   ],
+   "part": {
+    "number": 88,
+    "name": "teeth_upper",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_teeth",
+    "points": 760
+   }
+  },
+  {
+   "px": 872,
+   "darkPx": 21,
+   "litMeanRgb": [
+    178.9,
+    132.9,
+    98.2
+   ],
+   "boxOfItsPx": [
+    781,
+    554,
+    876,
+    600
+   ],
+   "part": {
+    "number": 87,
+    "name": "teeth_lower",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_teeth",
+    "points": 460
+   }
+  },
+  {
+   "px": 92,
+   "darkPx": 39,
+   "litMeanRgb": [
+    97.6,
+    61.1,
+    39.4
+   ],
+   "boxOfItsPx": [
+    772,
+    535,
+    885,
+    555
+   ],
+   "part": {
+    "number": 93,
+    "name": "room.crates",
+    "kind": "Mesh",
+    "under": "room.crates < the game < Scene",
+    "material": "room.stand-in.baked",
+    "points": 265104
+   }
+  },
+  {
+   "px": 7,
+   "darkPx": 7,
+   "litMeanRgb": [
+    13.0,
+    5.7,
+    2.0
+   ],
+   "boxOfItsPx": [
+    822,
+    554,
+    844,
+    555
+   ],
+   "part": {
+    "number": 94,
+    "name": "room.shelf",
+    "kind": "Mesh",
+    "under": "room.shelf < the game < Scene",
+    "material": "room.stand-in.baked",
+    "points": 12045
+   }
+  }
+ ]
+}

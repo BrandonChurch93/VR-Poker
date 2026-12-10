@@ -94,7 +94,36 @@ Boxes of mine with fixed corners:
    a tongue. Standing pair, on my turn AND on the tip's turn (tipst):
    dimmer teeth before a black inside. So this difference is the
    file's (the second mouth's), not the turn's. Laugh box px above;
-   tipst px by parts in the next section when job 1092 has ended.
+   tipst px by parts in the next section.
+
+## The standing pair on the tip's turn, by parts (MEASURED, job 1092)
+
+Job 1092 exit 0, 196 s. tipst = the standing pair (0ede6f9a,
+ecafd11e) on the tip's tree at the tip's turn, bit planes.
+
+Laugh box 700,515,885,615, laugh:
+
+| pair and turn | head | mouth or gums | teeth_upper | teeth_lower |
+|---|---|---|---|---|
+| rough, tip's pair, tip's turn | 16,076 | | 2,019 | 389 |
+| rough, standing, tip's turn | 13,356 | 5,147 | | |
+| rough, standing, my turn | 13,746 | 4,776 | | |
+| film, tip's pair, tip's turn | 15,447 | | 2,321 | 838 |
+| film, standing, tip's turn | 13,883 | 2,176 | 1,508 | 872 |
+| film, standing, my turn | 14,273 | | 1,468 | 690 |
+
+Read of it: with the file held (standing), the turn moves film
+teeth_upper 1,468 to 1,508 and teeth_lower 690 to 872. With the turn
+held (tip's), the file moves film teeth_upper 1,508 to 2,321 and
+teeth_lower 872 to 838. The gums px of the film rows without a
+figure were not read out here: UNKNOWN in this table.
+
+Jaw box 700,555,880,720, speech, standing pair on the tip's turn:
+rough head 25,156, body 3,416, mouth 930; film head 25,080,
+jacket_body 678, jacket_rib 1,107, tee 1,549, gums 982, teeth_lower
+59, teeth_upper 14. The body and cloth px equal the tip's own pair's
+(3,416; 678, 1,107, 1,549): in this box the cloth's px follow the
+turn, not the head file.
 
 ## Not done, by ruling
 

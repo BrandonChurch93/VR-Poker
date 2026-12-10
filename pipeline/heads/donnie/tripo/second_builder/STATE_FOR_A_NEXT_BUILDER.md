@@ -991,3 +991,4 @@ State at 12:29 PM MT, Dec 9:
 - 7:40 AM Dec 10: B5878 read: rows through the close place, the turn's commits, collar parts; file B5878_ROWS_...md; job 1089 done; next queue number 1090; no build, no head file changed.
 - 7:48 AM Dec 10: job 1090: world.eye.knee 6 of 6 and world.donnie.sockets 3 of 3 passed on the tip bfa3d3fa; next queue number 1091.
 - 8:07 AM Dec 10: B5893 came (8:06): a read, no build: the head from the seat on the tip at the page's turn, four faces, both tiers, whole head and close, beside the own tree's turn; own unit files once on both trees; low mails to the owners of the close place's rows. Scratch t1-t3 cleared.
+- 8:41 AM Dec 10: B5893 read done: jobs 1091 (exit 0, 1603 s) and 1092 (exit 0, 196 s); six sheets and the list in b5893/ and B5893_THE_HEAD_FROM_THE_SEAT_AT_THE_TIPS_TURN.md; no build, no head file changed; the ONE build unspent; next queue number 1093.
