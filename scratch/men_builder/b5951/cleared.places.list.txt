@@ -1,0 +1,18 @@
+233ea174c40d3cced3bcad32d832c64259e4d41c6b8738ce38b4dd3fa8f8ec76  out/work/men/b5809/yawpos.b6d9ada6.film.txt
+7570fa7bc862a64d8df87244b865be8164beddf620c9b7f9598387cd0002ba2d  out/work/men/b5809/yawpos.b6d9ada6.rough.txt
+18b83ad8de27a33fc3b534735940a6beb8782778000d5bfa26646e84efea0c55  out/work/men/b5809/yawpos.film.txt
+31157092d2e7aba960dbfc87315365405de1deabfa35e726ff9eb7b2c21283ff  out/work/men/b5809/yawpos.rough.txt
+18b83ad8de27a33fc3b534735940a6beb8782778000d5bfa26646e84efea0c55  out/work/men/b5875/yawpos.lean.film.txt
+31157092d2e7aba960dbfc87315365405de1deabfa35e726ff9eb7b2c21283ff  out/work/men/b5875/yawpos.lean.rough.txt
+0337bbac9e83f8a55c74605b51d8173eb6a300db80033431a9e49331b5f4c6e1  out/work/men/b5762/yawpos.film.txt
+cbfd3dc672181b8f51eef4851c713b2fd63c0161630044c9313aad096dd6ad42  out/work/men/b5762/yawpos.rough.txt
+a425282abf3fb8b29fed575a560fbf6f9ced479bf1f751528259ebc6894de4cc  out/work/men/b5749/hand.base.json
+-rw-r--r-- 1 user user 5343401 Dec 10 08:53 out/work/men/b5749/hand.base.json
+-rw-r--r-- 1 user user 3317818 Dec 10 09:54 out/work/men/b5762/yawpos.film.txt
+-rw-r--r-- 1 user user 3317818 Dec 10 09:51 out/work/men/b5762/yawpos.rough.txt
+-rw-r--r-- 1 user user 3317610 Dec 10 11:53 out/work/men/b5809/yawpos.b6d9ada6.film.txt
+-rw-r--r-- 1 user user 3317610 Dec 10 11:52 out/work/men/b5809/yawpos.b6d9ada6.rough.txt
+-rw-r--r-- 1 user user 3317723 Dec 10 11:39 out/work/men/b5809/yawpos.film.txt
+-rw-r--r-- 1 user user 3317723 Dec 10 11:39 out/work/men/b5809/yawpos.rough.txt
+-rw-r--r-- 1 user user 3317723 Dec 10 14:34 out/work/men/b5875/yawpos.lean.film.txt
+-rw-r--r-- 1 user user 3317723 Dec 10 14:33 out/work/men/b5875/yawpos.lean.rough.txt

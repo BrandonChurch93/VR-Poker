@@ -1,0 +1,25 @@
+BAKE START 12:52:09 PM
+RECORD seated.film: 26084 tris, 9 meshes, 1.33s -> out/work/men/b5951/build/record.seated.film.json
+RECORD seated.rough: 8912 tris, 9 meshes, 1.07s -> out/work/men/b5951/build/record.seated.rough.json
+out/work/men/b5951/build/vince-body.film.glb: PASS | 1.845 MB | 26084 tris | 9 draws | 49 lumps (inward=0, open_edges=0) | anims=33 (bad=0) | headMount=True | standinHead=True
+out/work/men/b5951/build/vince-body.rough.glb: PASS | 1.195 MB | 8912 tris | 9 draws | 47 lumps (inward=0, open_edges=0) | anims=33 (bad=0) | headMount=True | standinHead=True
+vince_jacket: 3508 triangles, 2870 corners, casts none, material vince_leather_jacket
+    vince_jacket          3508 ->  3508 (asked 3508; error 0)
+vince_body: 4956 triangles, 4668 corners, casts by its shadow set of 1500 triangles, material vince_painted (painted)
+    vince_body            1592 ->  1592 (asked 1592; error 0)
+    vince_turtleneck      1540 ->  1540 (asked 1540; error 0)
+    vince_trousers         752 ->   752 (asked 752; error 0)
+    vince_belt             160 ->   160 (asked 160; error 0)
+    vince_buckle            80 ->    80 (asked 80; error 0)
+    vince_buttons          192 ->   192 (asked 192; error 0)
+    vince_shoes            640 ->   640 (asked 640; error 0)
+    shadow of vince_body  1592 ->   900 (asked 900; error 0.00106)
+    shadow of vince_jacket  3508 ->   600 (asked 600; error 0.01262)
+body: 2 draws in the main pass, 1 in the shadow pass; 8464 triangles in the main pass, 1500 in the shadow pass, 9964 with both counted, against 10000: under
+out/work/men/b5951/build/vince-body.rough.glb: 1351104 bytes, sha256 291b37be0c23bfd872e1fe47c7fe83328dc2eb4ee31038ed30d1c0eaa36d49fb; 33 animations, 50 joints, 57 nodes
+{"first": "77fef50f5625b8bd42cbbff92c5ffa150933330110c8aeb5bf6f245ffd9a3838", "second": "77fef50f5625b8bd42cbbff92c5ffa150933330110c8aeb5bf6f245ffd9a3838", "match": true}
+sip_aim.record.json: {"rough": {"sip_lift": {"hand": "R", "level": "rough", "tiltDeg": 30.0, "spinDeg": 10.0, "glassMiddleM": [0.0556, -0.3135, 1.0146], "at": [-0.0356, -0.29736, 1.03207], "dir": [0.46419, -0.72595, 0.50747], "palm": [0.87643, 0.29363, -0.38164]}, "sip_mouth": {"hand": "R", "level": "rough", "tiltDeg": 53.3, "spinDeg": 19.1, "lipsM": [-0.0121, -0.2105, 1.2278], "glassMiddleM": [-0.0121, -0.26788, 1.23
+-rw-r--r-- 1 user user 1.9M Dec 10 19:52 out/work/men/b5951/build/vince-body.film.glb
+-rw-r--r-- 1 user user 1.3M Dec 10 19:52 out/work/men/b5951/build/vince-body.rough.glb
+-rw-r--r-- 1 user user 1.2M Dec 10 19:52 out/work/men/b5951/build/vince-body.rough.parts.glb
+EXIT 0 12:52:17 PM

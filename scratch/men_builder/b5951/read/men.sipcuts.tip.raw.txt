@@ -1,0 +1,131 @@
+TREE 7d696ab7 with what git status shows:  rough b58801683672, film b026b3946d8e, men.sipcuts bc18f724544c
+START 12:35:50 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by another action: how late the action is (the drawer walked) > Vince: the way home's steps and no other are drawn before the hand is the cutter's clip's (the whole man on them, then the clip from its own first step; or the holding arm alone on them, the rest of him the clip at the clock's step, B2761)
+MEASURED Vince: 1848 cuts of a sip by an action of the game or a reaction, 1804 with a way home; 0 not as the row has it; the clip first drawn at the most 18 drawn steps after the cut (sip.1 cut after step 18 by push-a-bet.1).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by another action: how late the action is (the drawer walked) > Donnie: the way home's steps and no other are drawn before the hand is the cutter's clip's (the whole man on them, then the clip from its own first step; or the holding arm alone on them, the rest of him the clip at the clock's step, B2761)
+MEASURED Donnie: 3675 cuts of a sip by an action of the game or a reaction, 3570 with a way home; 0 not as the row has it; the clip first drawn at the most 15 drawn steps after the cut (sip.1 cut after step 15 by push-a-bet.1).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by another action: the cutter's clip is drawn to its last step > Vince: after a cut by an action of the game or a reaction its clip is drawn to its last step
+MEASURED Vince: 1848 cuts of a sip by an action of the game or a reaction, 1804 with a way home; the cutter's clip not drawn to its last step in 0, never drawn in 0; the most steps of a clip never drawn 0 (); of 756 cuts by a clip that pushes money the hand is never drawn at the money in 0 (a count only: the touch's own step not among the steps drawn in 0). The first: none
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by another action: the cutter's clip is drawn to its last step > Donnie: after a cut by an action of the game or a reaction its clip is drawn to its last step
+MEASURED Donnie: 3675 cuts of a sip by an action of the game or a reaction, 3570 with a way home; the cutter's clip not drawn to its last step in 0, never drawn in 0; the most steps of a clip never drawn 0 (); of 945 cuts by a clip that pushes money the hand is never drawn at the money in 0 (a count only: the touch's own step not among the steps drawn in 0). The first: none
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by another action: a clip that pushes is drawn at the money from its touch to its let go > Vince: after a cut by a clip that pushes, the hand is drawn at the money on a step from its touch to its let go
+MEASURED Vince: 756 cuts of a sip by a clip that pushes; the hand never drawn at the money in 0 (none); the touch's own step not among the steps drawn in 0
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by another action: a clip that pushes is drawn at the money from its touch to its let go > Donnie: after a cut by a clip that pushes, the hand is drawn at the money on a step from its touch to its let go
+MEASURED Donnie: 945 cuts of a sip by a clip that pushes; the hand never drawn at the money in 0 (none); the touch's own step not among the steps drawn in 0
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by an action and that action cut by another (the man as the page draws him, rough) > Vince, sip.1 cut by "call" then "laugh": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it
+MEASURED Vince, sip.1 cut by "call" then "laugh", befores keeps 9: 14.8 s, 1416 second starts read, 10.5 ms a start; with a wrist step over 60 mm 0 (the longest 0.0 mm: ), the longest under the kept steps 0.0 mm (), by drawn steps after the first cut none; the glass on its place again with no hand at it 0 (from 0.0 mm off it: ).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by an action and that action cut by another (the man as the page draws him, rough) > Vince, sip.2 cut by "call" then "laugh": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it
+MEASURED Vince, sip.2 cut by "call" then "laugh", befores keeps 9: 14.0 s, 1416 second starts read, 9.9 ms a start; with a wrist step over 60 mm 0 (the longest 0.0 mm: ), the longest under the kept steps 0.0 mm (), by drawn steps after the first cut none; the glass on its place again with no hand at it 0 (from 0.0 mm off it: ).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by an action and that action cut by another (the man as the page draws him, rough) > Vince, sip.1 cut by "call" then "raise": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it
+MEASURED Vince, sip.1 cut by "call" then "raise", befores keeps 9: 14.2 s, 1416 second starts read, 10.1 ms a start; with a wrist step over 60 mm 0 (the longest 0.0 mm: ), the longest under the kept steps 0.0 mm (), by drawn steps after the first cut none; the glass on its place again with no hand at it 0 (from 0.0 mm off it: ).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by an action and that action cut by another (the man as the page draws him, rough) > Vince, sip.2 cut by "call" then "raise": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it
+MEASURED Vince, sip.2 cut by "call" then "raise", befores keeps 9: 14.1 s, 1416 second starts read, 10.0 ms a start; with a wrist step over 60 mm 0 (the longest 0.0 mm: ), the longest under the kept steps 0.0 mm (), by drawn steps after the first cut none; the glass on its place again with no hand at it 0 (from 0.0 mm off it: ).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by an action and that action cut by another (the man as the page draws him, rough) > Vince, sip.1 cut by "call" then "look at his cards": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it
+MEASURED Vince, sip.1 cut by "call" then "look at his cards", befores keeps 9: 14.1 s, 1416 second starts read, 9.9 ms a start; with a wrist step over 60 mm 0 (the longest 0.0 mm: ), the longest under the kept steps 0.0 mm (), by drawn steps after the first cut none; the glass on its place again with no hand at it 0 (from 0.0 mm off it: ).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by an action and that action cut by another (the man as the page draws him, rough) > Vince, sip.2 cut by "call" then "look at his cards": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it
+MEASURED Vince, sip.2 cut by "call" then "look at his cards", befores keeps 9: 14.4 s, 1416 second starts read, 10.1 ms a start; with a wrist step over 60 mm 0 (the longest 0.0 mm: ), the longest under the kept steps 0.0 mm (), by drawn steps after the first cut none; the glass on its place again with no hand at it 0 (from 0.0 mm off it: ).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by an action and that action cut by another (the man as the page draws him, rough) > Donnie, sip.1 cut by "call" then "laugh": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it
+MEASURED Donnie, sip.1 cut by "call" then "laugh", befores keeps 9: 12.8 s, 1082 second starts read, 11.9 ms a start; with a wrist step over 60 mm 0 (the longest 0.0 mm: ), the longest under the kept steps 0.0 mm (), by drawn steps after the first cut none; the glass on its place again with no hand at it 0 (from 0.0 mm off it: ).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by an action and that action cut by another (the man as the page draws him, rough) > Donnie, sip.2 cut by "call" then "laugh": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it
+MEASURED Donnie, sip.2 cut by "call" then "laugh", befores keeps 9: 11.6 s, 1002 second starts read, 11.6 ms a start; with a wrist step over 60 mm 0 (the longest 0.0 mm: ), the longest under the kept steps 0.0 mm (), by drawn steps after the first cut none; the glass on its place again with no hand at it 0 (from 0.0 mm off it: ).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by an action and that action cut by another (the man as the page draws him, rough) > Donnie, sip.3 cut by "call" then "laugh": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it
+MEASURED Donnie, sip.3 cut by "call" then "laugh", befores keeps 9: 13.3 s, 1158 second starts read, 11.4 ms a start; with a wrist step over 60 mm 0 (the longest 0.0 mm: ), the longest under the kept steps 0.0 mm (), by drawn steps after the first cut none; the glass on its place again with no hand at it 0 (from 0.0 mm off it: ).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by an action and that action cut by another (the man as the page draws him, rough) > Donnie, sip.1 cut by "call" then "raise": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it
+MEASURED Donnie, sip.1 cut by "call" then "raise", befores keeps 9: 12.6 s, 1082 second starts read, 11.7 ms a start; with a wrist step over 60 mm 0 (the longest 0.0 mm: ), the longest under the kept steps 0.0 mm (), by drawn steps after the first cut none; the glass on its place again with no hand at it 0 (from 0.0 mm off it: ).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by an action and that action cut by another (the man as the page draws him, rough) > Donnie, sip.2 cut by "call" then "raise": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it
+MEASURED Donnie, sip.2 cut by "call" then "raise", befores keeps 9: 11.5 s, 1002 second starts read, 11.5 ms a start; with a wrist step over 60 mm 0 (the longest 0.0 mm: ), the longest under the kept steps 0.0 mm (), by drawn steps after the first cut none; the glass on its place again with no hand at it 0 (from 0.0 mm off it: ).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by an action and that action cut by another (the man as the page draws him, rough) > Donnie, sip.3 cut by "call" then "raise": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it
+MEASURED Donnie, sip.3 cut by "call" then "raise", befores keeps 9: 13.1 s, 1158 second starts read, 11.3 ms a start; with a wrist step over 60 mm 0 (the longest 0.0 mm: ), the longest under the kept steps 0.0 mm (), by drawn steps after the first cut none; the glass on its place again with no hand at it 0 (from 0.0 mm off it: ).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by an action and that action cut by another (the man as the page draws him, rough) > Donnie, sip.1 cut by "call" then "look at his cards": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it
+MEASURED Donnie, sip.1 cut by "call" then "look at his cards", befores keeps 9: 12.4 s, 1082 second starts read, 11.5 ms a start; with a wrist step over 60 mm 0 (the longest 0.0 mm: ), the longest under the kept steps 0.0 mm (), by drawn steps after the first cut none; the glass on its place again with no hand at it 0 (from 0.0 mm off it: ).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by an action and that action cut by another (the man as the page draws him, rough) > Donnie, sip.2 cut by "call" then "look at his cards": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it
+MEASURED Donnie, sip.2 cut by "call" then "look at his cards", befores keeps 9: 11.8 s, 1002 second starts read, 11.8 ms a start; with a wrist step over 60 mm 0 (the longest 0.0 mm: ), the longest under the kept steps 0.0 mm (), by drawn steps after the first cut none; the glass on its place again with no hand at it 0 (from 0.0 mm off it: ).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by an action and that action cut by another (the man as the page draws him, rough) > Donnie, sip.3 cut by "call" then "look at his cards": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it
+MEASURED Donnie, sip.3 cut by "call" then "look at his cards", befores keeps 9: 13.3 s, 1158 second starts read, 11.5 ms a start; with a wrist step over 60 mm 0 (the longest 0.0 mm: ), the longest under the kept steps 0.0 mm (), by drawn steps after the first cut none; the glass on its place again with no hand at it 0 (from 0.0 mm off it: ).
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by another action: the money is never drawn moved before the pushing hand is drawn at it (B2778) > Vince: the money is never drawn moved on a step where the pushing hand is not yet drawn at it
+MEASURED Vince: of 756 cuts of a sip by a clip that pushes, the money is moved before the pushing hand is drawn at it in 0; the most drawn steps between 0; the clip named at the most 18 drawn steps late; the first: none
+
+stdout | tests/men.sipcuts.test.ts > a sip cut by another action: the money is never drawn moved before the pushing hand is drawn at it (B2778) > Donnie: the money is never drawn moved on a step where the pushing hand is not yet drawn at it
+MEASURED Donnie: of 945 cuts of a sip by a clip that pushes, the money is moved before the pushing hand is drawn at it in 0; the most drawn steps between 0; the clip named at the most 15 drawn steps late; the first: none
+
+ ❯ |unit| tests/men.sipcuts.test.ts (42 tests | 1 failed) 240128ms
+     ✓ the record is of the tree's own body files, both men on both tiers, 2 mm and 24 drawn steps 65ms
+     ✓ Vince, rough: no cut by an action of the game or a reaction leaves a point of his hand more than 2 mm inside the glass 1ms
+     ✓ Vince, film: no cut by an action of the game or a reaction leaves a point of his hand more than 2 mm inside the glass 0ms
+     ✓ Donnie, rough: no cut by an action of the game or a reaction leaves a point of his hand more than 2 mm inside the glass 0ms
+     ✓ Donnie, film: no cut by an action of the game or a reaction leaves a point of his hand more than 2 mm inside the glass 0ms
+     ✓ Vince: the way home's steps and no other are drawn before the hand is the cutter's clip's (the whole man on them, then the clip from its own first step; or the holding arm alone on them, the rest of him the clip at the clock's step, B2761)  1120ms
+     × NOT MET (B2906), 22 drawn steps: Vince: the cutter's clip is first drawn at most 18 drawn steps after the cut (B2623 (1)(b)) 408ms
+     ✓ Vince: the row is seen failing on a way one step longer than the sip's file gives  438ms
+     ✓ Vince: the row is seen failing on a clip joined one drawn step after the walk's end  438ms
+     ✓ Donnie: the way home's steps and no other are drawn before the hand is the cutter's clip's (the whole man on them, then the clip from its own first step; or the holding arm alone on them, the rest of him the clip at the clock's step, B2761)  1384ms
+     ✓ Donnie: the cutter's clip is first drawn at most 18 drawn steps after the cut (B2623 (1)(b))  776ms
+     ✓ Donnie: the row is seen failing on a way one step longer than the sip's file gives  771ms
+     ✓ Donnie: the row is seen failing on a clip joined one drawn step after the walk's end  944ms
+     ✓ Vince: after a cut by an action of the game or a reaction its clip is drawn to its last step  2372ms
+     ✓ Vince: the row is seen failing on a clip ended one step early  1791ms
+     ✓ Donnie: after a cut by an action of the game or a reaction its clip is drawn to its last step  4263ms
+     ✓ Donnie: the row is seen failing on a clip ended one step early  3989ms
+     ✓ Vince: after a cut by a clip that pushes, the hand is drawn at the money on a step from its touch to its let go  1861ms
+     ✓ Vince: the row is seen failing on a clip not drawn from its touch to its let go  1833ms
+     ✓ Donnie: after a cut by a clip that pushes, the hand is drawn at the money on a step from its touch to its let go  3928ms
+     ✓ Donnie: the row is seen failing on a clip not drawn from its touch to its let go  3831ms
+     ✓ Vince, sip.1 cut by "call" then "laugh": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it  14823ms
+     ✓ Vince, sip.2 cut by "call" then "laugh": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it  13964ms
+     ✓ Vince, sip.1 cut by "call" then "raise": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it  14246ms
+     ✓ Vince, sip.2 cut by "call" then "raise": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it  14143ms
+     ✓ Vince, sip.1 cut by "call" then "look at his cards": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it  14059ms
+     ✓ Vince, sip.2 cut by "call" then "look at his cards": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it  14352ms
+     ✓ Donnie, sip.1 cut by "call" then "laugh": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it  12847ms
+     ✓ Donnie, sip.2 cut by "call" then "laugh": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it  11593ms
+     ✓ Donnie, sip.3 cut by "call" then "laugh": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it  13252ms
+     ✓ Donnie, sip.1 cut by "call" then "raise": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it  12614ms
+     ✓ Donnie, sip.2 cut by "call" then "raise": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it  11504ms
+     ✓ Donnie, sip.3 cut by "call" then "raise": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it  13098ms
+     ✓ Donnie, sip.1 cut by "call" then "look at his cards": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it  12442ms
+     ✓ Donnie, sip.2 cut by "call" then "look at his cards": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it  11787ms
+     ✓ Donnie, sip.3 cut by "call" then "look at his cards": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over 60 mm or leaves the glass on its place with no hand at it  13290ms
+     ✓ the NOT MET counts of a man's sips sum to the row's (none left with the second start's mend; 204 and 30 with the walk-out mend; 52, 256, 52 and 31 before it, when it was one row a man and second cutter), and every one names a sip of his 1ms
+     ✓ every NOT MET number in a title above is the number its row measured, and a row with no NOT MET line measured 0 over 60 mm (read after the 15 rows, which must all have run) 1ms
+     ✓ Vince: the money is never drawn moved on a step where the pushing hand is not yet drawn at it  1864ms
+     ✓ Vince: that row is seen failing on a clip drawn one step behind its own on the touch  1761ms
+     ✓ Donnie: the money is never drawn moved on a step where the pushing hand is not yet drawn at it  4247ms
+     ✓ Donnie: that row is seen failing on a clip drawn one step behind its own on the touch  4016ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.sipcuts.test.ts > a sip cut by another action: how late the action is (the drawer walked) > NOT MET (B2906), 22 drawn steps: Vince: the cutter's clip is first drawn at most 18 drawn steps after the cut (B2623 (1)(b))
+Error: Expect test to fail
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 41 passed (42)
+   Start at  19:35:51
+   Duration  243.35s (transform 2.33s, setup 0ms, import 2.99s, tests 240.13s, environment 0ms)
+
+EXIT 1 END 12:39:54 PM

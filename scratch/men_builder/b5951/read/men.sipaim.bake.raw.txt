@@ -1,0 +1,37 @@
+TREE 7d696ab7 with what git status shows:  M pipeline/blender/vince/sip_aim.record.json; M public/assets/men/vince-body.film.glb; M public/assets/men/vince-body.rough.glb; M src/scenes/men/holds.measured.json; M src/scenes/men/lips.measured.json; M src/scenes/men/sipyaw.rows.json; M src/scenes/vince/built/arms.json; M src/scenes/vince/built/glass.json; M src/scenes/vince/built/head.json;?? pipeline/blender/vince/__pycache__/; rough 291b37be0c23, film 77fef50f5625, men.sipaim cb00d718e498
+START 12:55:06 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.sipaim.test.ts > Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2)) > the build's standing glass is the game's, 0.5 mm or nearer
+MEASURED: the game's glass.Donnie in his build frame [-0.1422, -0.4572, 0.7825], the build's [-0.1422, -0.4572, 0.7825]: 0.03 mm apart; the kind's radius 0.039, half height 0.0425
+
+stdout | tests/men.sipaim.test.ts > Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2)) > Donnie, rough: the rim's lowest point comes within 6 mm of the lips' point of the holds' file, at a tilt of 60 degrees or under
+MEASURED Donnie rough donnie.action.sip.1 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 5b46f7735d8c, of the head e794dacc52a3; step 16), tilt there 53.3 degrees, the most over the held steps 53.3; 0.5 mm from the lips' point of this tree's lips.measured.json (head 6d6ee6fb1cdd)
+MEASURED Donnie rough donnie.action.sip.2 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 5b46f7735d8c, of the head e794dacc52a3; step 15), tilt there 53.3 degrees, the most over the held steps 53.3; 0.5 mm from the lips' point of this tree's lips.measured.json (head 6d6ee6fb1cdd)
+MEASURED Donnie rough donnie.action.sip.3 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 5b46f7735d8c, of the head e794dacc52a3; step 18), tilt there 53.3 degrees, the most over the held steps 53.3; 0.5 mm from the lips' point of this tree's lips.measured.json (head 6d6ee6fb1cdd)
+
+stdout | tests/men.sipaim.test.ts > Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2)) > Donnie, film: the rim's lowest point comes within 6 mm of the lips' point of the holds' file, at a tilt of 60 degrees or under
+MEASURED Donnie film donnie.action.sip.1 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 5b46f7735d8c, of the head 717511d4505e; step 16), tilt there 53.3 degrees, the most over the held steps 53.3; 1.6 mm from the lips' point of this tree's lips.measured.json (head db9ba1f1825a)
+MEASURED Donnie film donnie.action.sip.2 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 5b46f7735d8c, of the head 717511d4505e; step 15), tilt there 53.3 degrees, the most over the held steps 53.3; 1.6 mm from the lips' point of this tree's lips.measured.json (head db9ba1f1825a)
+MEASURED Donnie film donnie.action.sip.3 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 5b46f7735d8c, of the head 717511d4505e; step 17), tilt there 53.3 degrees, the most over the held steps 53.3; 1.6 mm from the lips' point of this tree's lips.measured.json (head db9ba1f1825a)
+
+stdout | tests/men.sipaim.test.ts > Vince's sip is aimed at the lips' point at build (B1344 (2), B1356 (4)) > the build's standing glass is the game's, 0.5 mm or nearer
+MEASURED: the game's glass.Vince in his build frame [0.1112, -0.4688, 0.7825], the build's [0.1112, -0.4688, 0.7825]: 0.02 mm apart; the kind's radius 0.039, half height 0.0425
+
+stdout | tests/men.sipaim.test.ts > Vince's sip is aimed at the lips' point at build (B1344 (2), B1356 (4)) > Vince, rough: the rim's lowest point comes within 6 mm of the lips' point of the holds' file, at a tilt of 60 degrees or under
+MEASURED Vince rough vince.action.sip.1 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 f9945aba180a, of the head cf2fda54cd23; step 19), tilt there 53.3 degrees, the most over the held steps 53.3; 0.0 mm from the lips' point of this tree's lips.measured.json (head 6d6ee6fb1cdd)
+MEASURED Vince rough vince.action.sip.2 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 f9945aba180a, of the head cf2fda54cd23; step 19), tilt there 53.3 degrees, the most over the held steps 53.3; 0.0 mm from the lips' point of this tree's lips.measured.json (head 6d6ee6fb1cdd)
+
+stdout | tests/men.sipaim.test.ts > Vince's sip is aimed at the lips' point at build (B1344 (2), B1356 (4)) > Vince, film: the rim's lowest point comes within 6 mm of the lips' point of the holds' file, at a tilt of 60 degrees or under
+MEASURED Vince film vince.action.sip.1 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 f9945aba180a, of the head 29570caa9cfa; step 19), tilt there 53.3 degrees, the most over the held steps 53.3; 0.0 mm from the lips' point of this tree's lips.measured.json (head db9ba1f1825a)
+MEASURED Vince film vince.action.sip.2 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 f9945aba180a, of the head 29570caa9cfa; step 19), tilt there 53.3 degrees, the most over the held steps 53.3; 0.0 mm from the lips' point of this tree's lips.measured.json (head db9ba1f1825a)
+
+ ✓ |unit| tests/men.sipaim.test.ts (8 tests) 315ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  19:55:07
+   Duration  1.65s (transform 865ms, setup 0ms, import 1.12s, tests 315ms, environment 0ms)
+
+EXIT 0 END 12:55:09 PM

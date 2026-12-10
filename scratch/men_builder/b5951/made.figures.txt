@@ -1,0 +1,186 @@
+git status after the bake and the made files, 12:55:06 PM:
+ M pipeline/blender/vince/sip_aim.record.json
+ M public/assets/men/vince-body.film.glb
+ M public/assets/men/vince-body.rough.glb
+ M src/scenes/men/holds.measured.json
+ M src/scenes/men/lips.measured.json
+ M src/scenes/men/sipyaw.rows.json
+ M src/scenes/vince/built/arms.json
+ M src/scenes/vince/built/glass.json
+ M src/scenes/vince/built/head.json
+?? pipeline/blender/vince/__pycache__/
+
+== holds.measured.json: leaves before 457, after 457; differing 22
+  /files/vince-body.rough.glb: before "b58801683672517e0048d764337dc015bbf553e32d3b22a9bc1ff3cc9b50b10a" | after "291b37be0c23bfd872e1fe47c7fe83328dc2eb4ee31038ed30d1c0eaa36d49fb"
+  /files/vince-body.film.glb: before "b026b3946d8e27f3be815572b6d6c6781c44fdd8387597c37a65309cc24da38b" | after "77fef50f5625b8bd42cbbff92c5ffa150933330110c8aeb5bf6f245ffd9a3838"
+  /Vince/rough/vince.action.sip.1/handDeepestWhere/step: before 15 | after 11
+  /Vince/rough/vince.action.sip.1/rimToLipsLeastMm: before 1 | after 0
+  /Vince/rough/vince.action.sip.1/rimThroughLipsMostMm: before -4.6 | after -6.3
+  /Vince/rough/vince.action.sip.1/rimToLipsSignedMm: before 1 | after 0
+  /Vince/rough/vince.action.sip.1/liftMostMm: before 450.3 | after 451.2
+  /Vince/rough/vince.action.sip.2/handDeepestWhere/step: before 15 | after 11
+  /Vince/rough/vince.action.sip.2/rimToLipsLeastMm: before 1 | after 0
+  /Vince/rough/vince.action.sip.2/rimThroughLipsMostMm: before -4.6 | after -6.3
+  /Vince/rough/vince.action.sip.2/rimToLipsSignedMm: before 1 | after 0
+  /Vince/rough/vince.action.sip.2/liftMostMm: before 450.3 | after 451.2
+  /Vince/film/vince.action.sip.1/handDeepestWhere/step: before 19 | after 15
+  /Vince/film/vince.action.sip.1/rimToLipsLeastMm: before 0.5 | after 0.1
+  /Vince/film/vince.action.sip.1/rimThroughLipsMostMm: before -5.6 | after -5.3
+  /Vince/film/vince.action.sip.1/rimToLipsSignedMm: before 0.5 | after 0.1
+  /Vince/film/vince.action.sip.1/liftMostMm: before 451.4 | after 451.9
+  /Vince/film/vince.action.sip.2/handDeepestWhere/step: before 19 | after 15
+  /Vince/film/vince.action.sip.2/rimToLipsLeastMm: before 0.5 | after 0.1
+  /Vince/film/vince.action.sip.2/rimThroughLipsMostMm: before -5.6 | after -5.3
+  /Vince/film/vince.action.sip.2/rimToLipsSignedMm: before 0.5 | after 0.1
+  /Vince/film/vince.action.sip.2/liftMostMm: before 451.4 | after 451.9
+== holds.measured.json: the rim to the lips, all of Vince's sips, before | after
+  /Vince/rough/vince.action.sip.1/grab: 9 | 9
+  /Vince/rough/vince.action.sip.1/back: 34 | 34
+  /Vince/rough/vince.action.sip.1/steps: 43 | 43
+  /Vince/rough/vince.action.sip.1/backFromGrabMm: 0 | 0
+  /Vince/rough/vince.action.sip.1/backFromGrabDeg: 0 | 0
+  /Vince/rough/vince.action.sip.1/handDeepestWhere/step: 15 | 11
+  /Vince/rough/vince.action.sip.1/heldStepsInBar: 24 | 24
+  /Vince/rough/vince.action.sip.1/heldStepsInBarByPoints: 24 | 24
+  /Vince/rough/vince.action.sip.1/heldSteps: 24 | 24
+  /Vince/rough/vince.action.sip.1/rimToLipsLeastMm: 1 | 0
+  /Vince/rough/vince.action.sip.1/rimToLipsStep: 19 | 19
+  /Vince/rough/vince.action.sip.2/grab: 9 | 9
+  /Vince/rough/vince.action.sip.2/back: 34 | 34
+  /Vince/rough/vince.action.sip.2/steps: 43 | 43
+  /Vince/rough/vince.action.sip.2/backFromGrabMm: 0 | 0
+  /Vince/rough/vince.action.sip.2/backFromGrabDeg: 0 | 0
+  /Vince/rough/vince.action.sip.2/handDeepestWhere/step: 15 | 11
+  /Vince/rough/vince.action.sip.2/heldStepsInBar: 24 | 24
+  /Vince/rough/vince.action.sip.2/heldStepsInBarByPoints: 24 | 24
+  /Vince/rough/vince.action.sip.2/heldSteps: 24 | 24
+  /Vince/rough/vince.action.sip.2/rimToLipsLeastMm: 1 | 0
+  /Vince/rough/vince.action.sip.2/rimToLipsStep: 19 | 19
+  /Vince/film/vince.action.sip.1/grab: 9 | 9
+  /Vince/film/vince.action.sip.1/back: 34 | 34
+  /Vince/film/vince.action.sip.1/steps: 43 | 43
+  /Vince/film/vince.action.sip.1/backFromGrabMm: 0 | 0
+  /Vince/film/vince.action.sip.1/backFromGrabDeg: 0 | 0
+  /Vince/film/vince.action.sip.1/handDeepestWhere/step: 19 | 15
+  /Vince/film/vince.action.sip.1/heldStepsInBar: 24 | 24
+  /Vince/film/vince.action.sip.1/heldStepsInBarByPoints: 24 | 24
+  /Vince/film/vince.action.sip.1/heldSteps: 24 | 24
+  /Vince/film/vince.action.sip.1/rimToLipsLeastMm: 0.5 | 0.1
+  /Vince/film/vince.action.sip.1/rimToLipsStep: 19 | 19
+  /Vince/film/vince.action.sip.2/grab: 9 | 9
+  /Vince/film/vince.action.sip.2/back: 34 | 34
+  /Vince/film/vince.action.sip.2/steps: 43 | 43
+  /Vince/film/vince.action.sip.2/backFromGrabMm: 0 | 0
+  /Vince/film/vince.action.sip.2/backFromGrabDeg: 0 | 0
+  /Vince/film/vince.action.sip.2/handDeepestWhere/step: 19 | 15
+  /Vince/film/vince.action.sip.2/heldStepsInBar: 24 | 24
+  /Vince/film/vince.action.sip.2/heldStepsInBarByPoints: 24 | 24
+  /Vince/film/vince.action.sip.2/heldSteps: 24 | 24
+  /Vince/film/vince.action.sip.2/rimToLipsLeastMm: 0.5 | 0.1
+  /Vince/film/vince.action.sip.2/rimToLipsStep: 19 | 19
+== lips.measured.json: leaves before 131, after 131; differing 20
+  /Vince/rough/sips/vince.action.sip.1/rimLowestToLipsMm: before 1 | after 0.2
+  /Vince/rough/sips/vince.action.sip.1/rimNearestToLipsMm: before 1 | after 0.2
+  /Vince/rough/sips/vince.action.sip.1/rimLowestM: before [-0.0119, -0.2101, 1.2269] | after [-0.0123, -0.2105, 1.2278]
+  /Vince/rough/sips/vince.action.sip.1/holdM: before [-0.0397, -0.2771, 1.2846] | after [-0.0401, -0.2775, 1.2855]
+  /Vince/rough/sips/vince.action.sip.1/moveM: before [-0.0002, -0.0004, 0.0009] | after [0.0002, 0, 0]
+  /Vince/rough/sips/vince.action.sip.2/rimLowestToLipsMm: before 1 | after 0.2
+  /Vince/rough/sips/vince.action.sip.2/rimNearestToLipsMm: before 1 | after 0.2
+  /Vince/rough/sips/vince.action.sip.2/rimLowestM: before [-0.0119, -0.2101, 1.2269] | after [-0.0123, -0.2105, 1.2278]
+  /Vince/rough/sips/vince.action.sip.2/holdM: before [-0.0397, -0.2771, 1.2846] | after [-0.0401, -0.2775, 1.2855]
+  /Vince/rough/sips/vince.action.sip.2/moveM: before [-0.0002, -0.0004, 0.0009] | after [0.0002, 0, 0]
+  /Vince/film/sips/vince.action.sip.1/rimLowestToLipsMm: before 0.7 | after 0.2
+  /Vince/film/sips/vince.action.sip.1/rimNearestToLipsMm: before 0.6 | after 0.2
+  /Vince/film/sips/vince.action.sip.1/rimLowestM: before [-0.0129, -0.2113, 1.228] | after [-0.0126, -0.211, 1.2285]
+  /Vince/film/sips/vince.action.sip.1/holdM: before [-0.0407, -0.2783, 1.2857] | after [-0.0404, -0.278, 1.2862]
+  /Vince/film/sips/vince.action.sip.1/moveM: before [0.0005, 0.0003, 0.0005] | after [0.0002, 0, 0]
+  /Vince/film/sips/vince.action.sip.2/rimLowestToLipsMm: before 0.7 | after 0.2
+  /Vince/film/sips/vince.action.sip.2/rimNearestToLipsMm: before 0.6 | after 0.2
+  /Vince/film/sips/vince.action.sip.2/rimLowestM: before [-0.0129, -0.2113, 1.228] | after [-0.0126, -0.211, 1.2285]
+  /Vince/film/sips/vince.action.sip.2/holdM: before [-0.0407, -0.2783, 1.2857] | after [-0.0404, -0.278, 1.2862]
+  /Vince/film/sips/vince.action.sip.2/moveM: before [0.0005, 0.0003, 0.0005] | after [0.0002, 0, 0]
+== lips.measured.json: the rim to the lips, all of Vince's sips, before | after
+  /Vince/rough/lipsInHeadMm: [-0.7, -109.8, 175.1] | [-0.7, -109.8, 175.1]
+  /Vince/rough/sips/vince.action.sip.1/step: 19 | 19
+  /Vince/rough/sips/vince.action.sip.1/rimLowestToLipsMm: 1 | 0.2
+  /Vince/rough/sips/vince.action.sip.1/rimNearestToLipsMm: 1 | 0.2
+  /Vince/rough/sips/vince.action.sip.1/tiltDeg: 53.3 | 53.3
+  /Vince/rough/sips/vince.action.sip.1/lipsM: [-0.0121, -0.2105, 1.2278] | [-0.0121, -0.2105, 1.2278]
+  /Vince/rough/sips/vince.action.sip.1/rimLowestM: [-0.0119, -0.2101, 1.2269] | [-0.0123, -0.2105, 1.2278]
+  /Vince/rough/sips/vince.action.sip.2/step: 19 | 19
+  /Vince/rough/sips/vince.action.sip.2/rimLowestToLipsMm: 1 | 0.2
+  /Vince/rough/sips/vince.action.sip.2/rimNearestToLipsMm: 1 | 0.2
+  /Vince/rough/sips/vince.action.sip.2/tiltDeg: 53.3 | 53.3
+  /Vince/rough/sips/vince.action.sip.2/lipsM: [-0.0121, -0.2105, 1.2278] | [-0.0121, -0.2105, 1.2278]
+  /Vince/rough/sips/vince.action.sip.2/rimLowestM: [-0.0119, -0.2101, 1.2269] | [-0.0123, -0.2105, 1.2278]
+  /Vince/film/lipsInHeadMm: [-1, -109.1, 175.6] | [-1, -109.1, 175.6]
+  /Vince/film/sips/vince.action.sip.1/step: 19 | 19
+  /Vince/film/sips/vince.action.sip.1/rimLowestToLipsMm: 0.7 | 0.2
+  /Vince/film/sips/vince.action.sip.1/rimNearestToLipsMm: 0.6 | 0.2
+  /Vince/film/sips/vince.action.sip.1/tiltDeg: 53.3 | 53.3
+  /Vince/film/sips/vince.action.sip.1/lipsM: [-0.0124, -0.211, 1.2285] | [-0.0124, -0.211, 1.2285]
+  /Vince/film/sips/vince.action.sip.1/rimLowestM: [-0.0129, -0.2113, 1.228] | [-0.0126, -0.211, 1.2285]
+  /Vince/film/sips/vince.action.sip.2/step: 19 | 19
+  /Vince/film/sips/vince.action.sip.2/rimLowestToLipsMm: 0.7 | 0.2
+  /Vince/film/sips/vince.action.sip.2/rimNearestToLipsMm: 0.6 | 0.2
+  /Vince/film/sips/vince.action.sip.2/tiltDeg: 53.3 | 53.3
+  /Vince/film/sips/vince.action.sip.2/lipsM: [-0.0124, -0.211, 1.2285] | [-0.0124, -0.211, 1.2285]
+  /Vince/film/sips/vince.action.sip.2/rimLowestM: [-0.0129, -0.2113, 1.228] | [-0.0126, -0.211, 1.2285]
+== head.json: leaves before 347, after 347; differing 2
+  /from/body.film: before "public/assets/men/vince-body.film.glb blob ddd32ea7ad47e37028c23de6f79fb20af828be02" | after "public/assets/men/vince-body.film.glb blob 84567f17c910bfb7bf81aef05d623128663d05b3"
+  /from/body.rough: before "public/assets/men/vince-body.rough.glb blob ba5a47ff7adf971a58b8ee831f395b7d776bca3e" | after "public/assets/men/vince-body.rough.glb blob 87ed79791670a7d2636d393aa748376178b57810"
+== glass.json: leaves before 10, after 10; differing 2
+  /body/rough: before "b58801683672517e0048d764337dc015bbf553e32d3b22a9bc1ff3cc9b50b10a" | after "291b37be0c23bfd872e1fe47c7fe83328dc2eb4ee31038ed30d1c0eaa36d49fb"
+  /body/film: before "b026b3946d8e27f3be815572b6d6c6781c44fdd8387597c37a65309cc24da38b" | after "77fef50f5625b8bd42cbbff92c5ffa150933330110c8aeb5bf6f245ffd9a3838"
+== sipyaw.rows.json: leaves before 2003, after 2003; differing 32
+  /bodies/vince-body.rough.glb: before "b58801683672517e0048d764337dc015bbf553e32d3b22a9bc1ff3cc9b50b10a" | after "291b37be0c23bfd872e1fe47c7fe83328dc2eb4ee31038ed30d1c0eaa36d49fb"
+  /bodies/vince-body.film.glb: before "b026b3946d8e27f3be815572b6d6c6781c44fdd8387597c37a65309cc24da38b" | after "77fef50f5625b8bd42cbbff92c5ffa150933330110c8aeb5bf6f245ffd9a3838"
+  /rows/0/R/between/longestMm: before 51.2 | after 51.4
+  /rows/1/R/between/longestMm: before 51.2 | after 51.4
+  /rows/2/R/between/longestMm: before 51.2 | after 51.4
+  /rows/3/R/between/longestMm: before 51.2 | after 51.4
+  /rows/4/R/between/longestMm: before 51.2 | after 51.4
+  /rows/5/R/between/longestMm: before 51.2 | after 51.4
+  /rows/6/R/between/longestMm: before 51.2 | after 51.4
+  /rows/7/R/between/longestMm: before 51.2 | after 51.4
+  /rows/8/R/between/longestMm: before 51.2 | after 51.4
+  /rows/9/R/between/longestMm: before 51.2 | after 51.4
+  /rows/10/R/between/longestMm: before 51.2 | after 51.4
+  /rows/11/R/between/longestMm: before 51.2 | after 51.4
+  /rows/12/R/between/longestMm: before 51.2 | after 51.4
+  /rows/13/R/between/longestMm: before 51.2 | after 51.4
+  /rows/14/R/between/longestMm: before 51.2 | after 51.4
+  /rows/30/R/between/longestMm: before 51.4 | after 51.5
+  /rows/31/R/between/longestMm: before 51.4 | after 51.5
+  /rows/32/R/between/longestMm: before 51.4 | after 51.5
+  /rows/33/R/between/longestMm: before 51.4 | after 51.5
+  /rows/34/R/between/longestMm: before 51.4 | after 51.5
+  /rows/35/R/between/longestMm: before 51.4 | after 51.5
+  /rows/36/R/between/longestMm: before 51.4 | after 51.5
+  /rows/37/R/between/longestMm: before 51.4 | after 51.5
+  /rows/38/R/between/longestMm: before 51.4 | after 51.5
+  /rows/39/R/between/longestMm: before 51.4 | after 51.5
+  /rows/40/R/between/longestMm: before 51.4 | after 51.5
+  /rows/41/R/between/longestMm: before 51.4 | after 51.5
+  /rows/42/R/between/longestMm: before 51.4 | after 51.5
+  /rows/43/R/between/longestMm: before 51.4 | after 51.5
+  /rows/44/R/between/longestMm: before 51.4 | after 51.5
+== sip_aim.record.json: leaves before 44, after 44; differing 13
+  /lipsFile/path: before "out/work/men/b5749/lips.measured.351a1bbc.json" | after "out/work/men/b5951/lips.measured.7d696ab7.json"
+  /lipsFile/sha256: before "f10c991e6d98d30f9c4d6f33d8c321aaefde8280c490b1b3dad58a2379d587ab" | after "f9945aba180aacbde4e9d164abcd80e55c5dac0fa46c10fe7c69b8b07d5ab9e4"
+  /lipsFile/from: before "the holds' builder's mail of 2:19 AM MT, Dec 6, 2026 (lips.measured.351a1bbc.json, sha256 f10c991e6d98d30f9c4d6f33d8c321aaefde8280c490b1b3dad58a2379d587ab): made by his reader on his scratch 351a1bbc = heads' merge 16 27e6db8a + his reader 249a274b + a3449807; not copied into this tree (B1310 (2))" | after "made by `npm run men:holds` on my scratch merge 7d696ab7021082f014c7fc798739e0d952866d8f (77035a24 merged onto the joined tip 3d532969; the lead's B5951 (2), (3)), sha256 f9945aba180aacbde4e9d164abcd80e55c5dac0fa46c10fe7c69b8b07d5ab9e4; a copy outside the tree, the tree's own file is made again after the bake"
+  /levels/rough/bodySha256: before "b58801683672517e0048d764337dc015bbf553e32d3b22a9bc1ff3cc9b50b10a" | after "291b37be0c23bfd872e1fe47c7fe83328dc2eb4ee31038ed30d1c0eaa36d49fb"
+  /levels/rough/headOfTheLipsFile: before "5fc72afcf2c9a8f1af476bacd5d7a3158b020ef0d2c088194f3379a7eff602fe" | after "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"
+  /levels/rough/poses/sip_mouth/lipsM: before [-0.0117, -0.2101, 1.2269] | after [-0.0121, -0.2105, 1.2278]
+  /levels/rough/poses/sip_mouth/glassMiddleM: before [-0.0117, -0.26748, 1.23277] | after [-0.0121, -0.26788, 1.23367]
+  /levels/rough/poses/sip_mouth/at: before [-0.10258, -0.25441, 1.25405] | after [-0.10298, -0.25481, 1.25495]
+  /levels/film/bodySha256: before "b026b3946d8e27f3be815572b6d6c6781c44fdd8387597c37a65309cc24da38b" | after "77fef50f5625b8bd42cbbff92c5ffa150933330110c8aeb5bf6f245ffd9a3838"
+  /levels/film/headOfTheLipsFile: before "f4392514a6faa4a4068e628984e603f3d9d1a8aeebfccddc9340c5980a3b011f" | after "29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843"
+  /levels/film/poses/sip_mouth/lipsM: before [-0.0127, -0.2113, 1.228] | after [-0.0124, -0.211, 1.2285]
+  /levels/film/poses/sip_mouth/glassMiddleM: before [-0.0127, -0.26868, 1.23387] | after [-0.0124, -0.26838, 1.23437]
+  /levels/film/poses/sip_mouth/at: before [-0.10358, -0.25561, 1.25515] | after [-0.10328, -0.25531, 1.25565]
+
+b026b3946d8e27f3be815572b6d6c6781c44fdd8387597c37a65309cc24da38b  out/work/men/b5951/before/vince-body.film.glb
+b58801683672517e0048d764337dc015bbf553e32d3b22a9bc1ff3cc9b50b10a  out/work/men/b5951/before/vince-body.rough.glb
+77fef50f5625b8bd42cbbff92c5ffa150933330110c8aeb5bf6f245ffd9a3838  out/work/men/b5951/after/vince-body.film.glb
+291b37be0c23bfd872e1fe47c7fe83328dc2eb4ee31038ed30d1c0eaa36d49fb  out/work/men/b5951/after/vince-body.rough.glb

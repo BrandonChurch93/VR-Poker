@@ -1,0 +1,95 @@
+ON 7d696ab7 tag tip 12:16:21 PM, disk 1825 MB
+tip tsc EXIT 0 12:16:41 PM on 7d696ab7, 0 bytes
+DISK before men.lookbound: 1825 MB 12:16:41 PM
+tip men.lookbound END 12:16:51 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 7 passed (8)
+DISK before men.followhand: 1825 MB 12:16:52 PM
+tip men.followhand END 12:17:00 PM:  Tests 5 passed (5)
+DISK before men.headcost: 1825 MB 12:17:00 PM
+tip men.headcost END 12:17:23 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 2 failed | 2 passed | 2 expected fail (6)
+DISK before men.pacestep: 1825 MB 12:17:23 PM
+tip men.pacestep END 12:17:39 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 4 failed | 10 passed | 7 expected fail (21)
+DISK before men.facereads: 1825 MB 12:17:39 PM
+tip men.facereads END 12:18:19 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 2 failed | 3 passed | 5 expected fail (10)
+DISK before men.moneyfar: 1825 MB 12:18:19 PM
+tip men.moneyfar END 12:19:33 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 2 failed | 29 passed | 2 expected fail (33)
+DISK before men.cutclock: 1825 MB 12:19:33 PM
+tip men.cutclock END 12:20:53 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 8 passed (9)
+DISK before men.siprelease: 1825 MB 12:20:54 PM
+tip men.siprelease END 12:24:09 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 9 passed (10)
+DISK before men.sip: 1825 MB 12:24:09 PM
+tip men.sip END 12:28:11 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 4 passed (5)
+DISK before men.emptyhold: 1825 MB 12:28:11 PM
+tip men.emptyhold END 12:32:13 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 2 failed | 71 passed (73)
+DISK before men.headturn: 1855 MB 12:32:13 PM
+tip men.headturn END 12:35:50 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 1 passed (2)
+DISK before men.sipcuts: 1855 MB 12:35:50 PM
+tip men.sipcuts END 12:39:54 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 41 passed (42)
+DISK before men.pacebefore: 1855 MB 12:39:54 PM
+tip men.pacebefore END 12:44:33 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 2 failed | 19 passed (21)
+DISK before men.joinread: 1855 MB 12:44:33 PM
+tip men.joinread END 12:52:05 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 2 passed (3)
+DISK before men.headdrawn: 1855 MB 12:52:05 PM
+the run of (2) stopped before men.headdrawn by the builder 12:52:09 PM: it is read once, after the bake
+BAKE START 12:52:09 PM on 7d696ab7, disk 1850 MB, the lips' file sha256 f9945aba180aacbde4e9d164abcd80e55c5dac0fa46c10fe7c69b8b07d5ab9e4
+EXIT 0 12:52:17 PM
+DISK before clipsteps: 1846 MB 12:52:17 PM
+bake: clipsteps EXIT 0 12:52:20 PM
+DISK before holds: 1846 MB 12:52:20 PM
+bake: holds EXIT 0 12:52:31 PM
+DISK before headtable: 1846 MB 12:52:31 PM
+bake: headtable EXIT 0 12:52:33 PM
+DISK before sipyaw: 1846 MB 12:52:33 PM
+bake: sipyaw EXIT 0 12:54:52 PM
+DISK before holds.check: 1845 MB 12:54:52 PM
+bake: holds.check EXIT 0 12:55:03 PM
+DISK before headtable.check: 1845 MB 12:55:03 PM
+bake: headtable.check EXIT 0 12:55:05 PM
+ON 7d696ab7 tag bake 12:55:06 PM, disk 1841 MB
+DISK before men.sipaim: 1841 MB 12:55:06 PM
+bake men.sipaim END 12:55:09 PM:  Tests 8 passed (8)
+DISK before men.lipsplace: 1841 MB 12:55:09 PM
+bake men.lipsplace END 12:55:12 PM:  Tests 6 passed (6)
+DISK before scene.men.holds: 1841 MB 12:55:12 PM
+bake scene.men.holds END 12:55:22 PM:  Tests 15 passed (15)
+DISK before men.lean: 1841 MB 12:55:22 PM
+bake men.lean END 12:55:25 PM:  Tests 5 passed (5)
+DISK before men.lookbound: 1841 MB 12:55:25 PM
+bake men.lookbound END 12:55:32 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 7 passed (8)
+DISK before men.followhand: 1841 MB 12:55:32 PM
+bake men.followhand END 12:55:39 PM:  Tests 5 passed (5)
+DISK before men.pacestep: 1841 MB 12:55:39 PM
+bake men.pacestep END 12:55:51 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 4 failed | 10 passed | 7 expected fail (21)
+DISK before men.headcost: 1841 MB 12:55:51 PM
+bake men.headcost END 12:56:12 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 2 failed | 2 passed | 2 expected fail (6)
+ENDED tag bake 12:56:12 PM, disk 1841 MB
+PACE START 12:57:30 PM from scratch/men_builder-b5951-joined 4b8abc8926eeb651d064da2315ce95ce9e82c9b3, disk 1840 MB
+on 7ca88c0a 12:57:36 PM, disk 2006 MB
+DISK before pacestep both_in: 2006 MB 12:57:36 PM
+pace both_in END 12:57:51 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 2 failed | 12 passed | 7 expected fail (21)
+DISK before pacestep 2bad8517_out: 2006 MB 12:57:52 PM
+pace 2bad8517_out END 12:58:06 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 8 failed | 6 passed | 7 expected fail (21)
+DISK before pacestep both_out: 2006 MB 12:58:06 PM
+pace both_out END 12:58:18 PM: ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 10 failed | 4 passed | 7 expected fail (21)
+the tree put back 12:58:18 PM: git status prints 0 lines
+back on scratch/men_builder-b5951-joined 4b8abc89 12:58:30 PM: git status prints 0 lines, disk 1840 MB
+ON 4b8abc89 tag bake2 12:58:37 PM, disk 1840 MB
+DISK before men.headdrawn: 1840 MB 12:58:37 PM
