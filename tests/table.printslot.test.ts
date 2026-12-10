@@ -16,6 +16,7 @@ import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3 } from "../src
 import { REST_CLEAR_M, TABLE, footprintOf, gapBetween, kindOf, makeThing, system, thingById } from "../src/scenes/table";
 import { landingQ } from "../src/scenes/table/landing";
 import { qTurn, qUnit } from "../src/scenes/table/kinds";
+import { startNight } from "../src/capture/worldtake";
 
 const clock = clockNumbers();
 const SLOT: Vec3 = [Number(config.shop.cameraSlotM[0]), Number(config.shop.cameraSlotM[1]), Number(config.shop.cameraSlotM[2])];
@@ -367,5 +368,70 @@ describe("the print on H out of a camera that is not at rest on the table", () =
 
   it("no second print is named before the first is out: config.shop.cameraRechargeSeconds in ticks is more than config.shop.printOutTicks", () => {
     expect(Number(config.shop.cameraRechargeSeconds) * clock.tickHz).toBeGreaterThan(OUT_TICKS);
+  });
+});
+
+// THE PRINT'S WAY IN A PLAYED NIGHT (the lead's B5686 (2), Dec 9, 2026; bar P11 of
+// stills/table_builder_twenty/b5655.print.bars.words.txt, written before this row). MEASURED by tool before the
+// row on c6fa7092: the camera lies at (210, 140) mm with its slot toward +x; the way the build sends the print
+// is flat on the felt, 334.1 mm, and its outline goes over the whiskey bottle on 65 ticks, the camera on 105 and
+// 14 of Donnie's stacks. The bar: on no tick of the way is the print's outline, seen from above, over a thing
+// whose top stands higher than the print's underside.
+describe("the print's way in a played night", () => {
+  const SNAP = `shop.use:${JSON.stringify({ item: "camera", kind: "snap", centerMan: null })}`;
+  /** A step, a gap or a height under this is none. */
+  const EPS_M = 0.000001;
+  it("night.later, a camera bought on tick 30, a snap on tick 600: on no tick from the first the print moves off where the paper stood to the tick it lies at rest is its outline, seen from above, over a thing on the table whose top stands higher than its underside", () => {
+    const play = startNight({ preset: "night.later", script: [{ tick: 30, presses: ["shop.buy:camera"] }, { tick: 600, presses: [SNAP] }] });
+    const w = play.engine.world;
+    const half = (t: Thing) => kindOf(t.kind).size[1] / 2;
+    let print: Thing | undefined;
+    let camera: Thing | undefined;
+    let first = -1, moved = -1, rest = -1, clearOfCamera = false, length = 0;
+    let was: Vec3 | null = null;
+    const over = new Map<string, { ticks: number; most: number }>();
+    const onH: string[] = [];
+    const read = (into: (id: string, by: number) => void, countCamera: boolean) => {
+      const under = print!.p[1] - half(print!);
+      const own = footprintOf(print!);
+      for (const g of w.things.list) {
+        if (!g || g === print || g.where !== "table" || g.heldBy !== null) continue;
+        if (g === camera && !countCamera) continue;
+        const by = g.p[1] + half(g) - under;
+        if (by <= EPS_M) continue;
+        if (gapBetween(own, footprintOf(g)) > EPS_M) continue;
+        into(g.id, by);
+      }
+    };
+    for (let i = 0; i < 1600 && rest < 0; i++) {
+      play.engine.step(1);
+      if (!print) print = w.things.list.find((t) => t && t.kind === "print" && typeof t.data?.made === "string");
+      if (!print || print.where === "away") continue;
+      if (first < 0) {
+        first = w.tick;
+        camera = thingById(w.things, String(print.data.from));
+        was = [print.p[0], print.p[1], print.p[2]];
+        read((id, by) => onH.push(`${id} ${(by * 1000).toFixed(1)} mm`), false);
+        continue;
+      }
+      const step = Math.hypot(print.p[0] - was![0], print.p[1] - was![1], print.p[2] - was![2]);
+      was = [print.p[0], print.p[1], print.p[2]];
+      if (moved < 0 && step > EPS_M) moved = w.tick;
+      if (moved < 0) continue;
+      length += step;
+      if (!clearOfCamera && camera && gapBetween(footprintOf(print), footprintOf(camera)) > EPS_M) clearOfCamera = true;
+      read((id, by) => {
+        const e = over.get(id) ?? { ticks: 0, most: 0 };
+        over.set(id, { ticks: e.ticks + 1, most: Math.max(e.most, by) });
+      }, clearOfCamera);
+      if (print.where === "table" && print.heldBy === null && print.data.path !== true && step <= EPS_M) rest = w.tick;
+    }
+    const ticksOver = [...over.values()].reduce((n, e) => Math.max(n, e.ticks), 0);
+    console.log(`PRINTWAY night.later, snap 600: the print in the room first on tick ${first}; it moves first on ${moved} and lies at rest on ${rest}; the way ${(length * 1000).toFixed(1)} mm; things on the table its outline was over with a top higher than its underside: ${over.size}${over.size ? ` (${[...over.entries()].map(([id, e]) => `${id} on ${e.ticks} ticks, ${(e.most * 1000).toFixed(1)} mm at the most`).join("; ")})` : ""}. Printed, no bar: on tick ${first} itself, the paper standing where it stood, it is over ${onH.length ? onH.join("; ") : "nothing"} (the camera's place's, B5686 (1))`);
+    expect(first, "the print came into the room").toBeGreaterThan(600);
+    expect(moved, "the print moved off where the paper stood").toBeGreaterThan(first);
+    expect(rest, "the print came to rest").toBeGreaterThan(moved);
+    expect([...over.keys()], "things the print's outline was over on its way, their tops higher than its underside").toEqual([]);
+    expect(ticksOver).toBe(0);
   });
 });
