@@ -1,0 +1,13 @@
+stamp "PR88 begins (cuts into IN87 at a seam): Z114 1713e7ab4d53fb29803702c0f482b4a38b4666b4, the men's follow's fourth form df55e7ef laid on Z113; tsc, the three, men's and table's reads, made files (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+rm -f /tmp/three_bis.done; echo 1713e7ab4d53fb29803702c0f482b4a38b4666b4 > /tmp/T3.sha; ( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step 1713e7ab4d53fb29803702c0f482b4a38b4666b4 l_t68_men_u unit tests/men. tests/scene.vince. tests/scene.donnie. tests/scene.men.
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+cp /tmp/three_bis.log /tmp/three_bis.in88.log; stamp "three on 1713e7ab4d53fb29803702c0f482b4a38b4666b4: $(grep -E 'Test Files|Tests |Duration' /tmp/three_bis.log | tr -s ' ' | tr '\n' ';' | cut -c1-600)"
+step 1713e7ab4d53fb29803702c0f482b4a38b4666b4 l_t68_table_u unit tests/table.
+step 1713e7ab4d53fb29803702c0f482b4a38b4666b4 l_t68_mt_n nights tests/men. tests/table.
+echo 1713e7ab4d53fb29803702c0f482b4a38b4666b4 > /tmp/RH.sha; sh /tmp/made_h.sh; stamp "made_h on 1713e7ab4d53fb29803702c0f482b4a38b4666b4: $(cat /tmp/made_h.done) status lines $(wc -l < /tmp/made_h.status2)"
+sleep 10
+step 1713e7ab4d53fb29803702c0f482b4a38b4666b4 l_t68_wholehand_b browser tests/table.wholehand.browser.test.ts
+sleep 10
+step 1713e7ab4d53fb29803702c0f482b4a38b4666b4 l_t68_far_b browser tests/table.far.browser.test.ts
+stamp "PR88 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
