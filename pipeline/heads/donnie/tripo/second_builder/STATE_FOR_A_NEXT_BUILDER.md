@@ -464,3 +464,18 @@ State at 12:29 PM MT, Dec 9:
 - tests/world.donnie.eyewhite (B5572 (5)) reads the placed file;
   not run on u1. Chain 5's eye stills against the standing
   gate's say whether a px at the eyes moves.
+
+## State at 9:04 PM MT, Dec 9 (u1 through part 3c; chain 8 runs)
+
+- u1's rows after part 3c (00bff26a1): 143 red by value, 94
+  unread, 125 pass; against s1 by name 0 rows red by value on u1
+  that pass on s1. The two near rows print as on s1 (0.0577;
+  1.297): u1 moves neither.
+- Chain 8 (the fitted pair) runs since 8:45 PM; then 4, 9, the
+  sheet's stills (0992b), the eyes' parts 5, 5r, 6, 6n, 7f, 7l.
+- The sheet as planned (not laid yet): film rows at the laugh's
+  peak (26.3 gl 1 to 1; 26.3 ss; 26.3 gl 3 by 3 at the mouth's
+  middle; 13.3 gl) and at the carried hold (26.3; 13.3); two rough
+  rows whose two cells are one file (null rows); one film row
+  shown again in the same order; one film pair shown again with
+  its sides changed; a copy of F3 at the left of each row.
