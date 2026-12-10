@@ -1109,6 +1109,55 @@ read." He rules one trial or closes it; nothing is built before.
   lump's place (B5377, B5413; no row).
 
 
+## B5557 (3), row 1: the upper lip's height beside the middle in the laugh; bars written 7:29 PM MT, Dec 9, before any build
+
+The row (B2312 (6), film, read on the file by lip_profile.py): at the
+laugh's peak (jaw 0.60, upper 0.25) the upper lip's painted band stands
+0.874, 0.857, 0.831 and 1.094 of its rest height on the cuts x +6, -6,
++15 and -15 mm; the bar is 0.90 on each (the first builder's own
+number, not ruled by the lead). Red on s1 and on the standing folder.
+
+MEASURED by files (1d8e35ed9, standing film ecafd11e), the peak with one
+shape pair left out: less the smile pair 1.031, 1.098, 1.110, 1.202;
+less jawOpen 0.889, 0.902, 0.919, 1.228; less upperUp 0.908, 0.897,
+0.863, 1.155; less squint 0.892, 0.880, 0.841, 1.114; less lowerDown
+0.692, 0.684, 0.544, 0.714. So the smile pair takes the most.
+MEASURED on scratch (the same cuts, pieces and paint rule): at rest the
+band runs from its top (y -80.8 mm) over the lip's ridge (y -84.65,
+foremost) into the lip's underside (y -88.6, 5 mm further back). At
+the peak the underside lies level (y -80.1 to -80.4) over the ridge
+(y -81.3), so the band's height is top to ridge: 6.81, 6.62, 6.10 mm
+against 7.79, 7.73, 7.34 at rest.
+What the bar asks, by my sum: 0.20, 0.34 and 0.51 mm more height at x
++6, -6 and +15. At the seat (190.2 px over 111.75 mm, 1.70 px a mm)
+that is 0.34, 0.58 and 0.87 px. A forecast, not a measurement: by
+B3311 a difference no reader sees at 1x is not a step, and this is
+under 1 px. The lead knows it by mail before the build.
+
+ONE trial, u1, on scratch, film alone, named to no one but the lead:
+the lever is the smile pair alone. In mouthSmileLeft and in
+mouthSmileRight the upper lip's ridge and underside are moved down by
+the same small part (lip_lift.py with a mm under 0, full at the ridge,
+none at the band's top), so that at the peak the ridge stands lower
+and the band taller. The number is set before the read and not tuned
+after it more than once.
+
+Bars, all to be met before a sheet:
+- U1: the row itself: 0.90 or more on each of the four cuts.
+- U2: the file: no more than 30,000 points, 10,000,000 B, 7 draws;
+  rest points, normals, triangles, paint and every shape but
+  mouthSmileLeft and mouthSmileRight keep their bytes; no eyeball
+  point moved; rough not touched.
+- U3: the other rows read on the file alone do not turn red: the
+  mustache stays seen in the laugh, the lower lip keeps its thickness.
+- U4: B4920: no row of the 362 reads under s1 by value.
+- U5: no bar, a count for the lead's ruling on B3311: the px that
+  differ at the seat between the standing film and u1 at the laugh's
+  peak, on gl and on ss, and the largest Lum difference.
+- U6: a sheet by lot only when U1 to U4 are met, one row drawn again
+  px for px with its sides changed (B5193); the key to the lead alone.
+What it cannot say: whether the lip looks any other way.
+
 ## The saw-teeth of row 4: the second mouth's forecast (3:49 PM MT)
 
 STATED by the second mouth (his mail 189, forecast.py, by sum,
