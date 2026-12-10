@@ -1,0 +1,18 @@
+not_met_why2.print.txt -- the print of not_met_why2.py (scratch 70bbe109, pushed before its run; 29 s, exit 0; ended 10:33:38 AM MT). A reading: no make, no draw, no bar moved.
+== film | row y 366 | the line's 11 px: unlit linear luma L 0.1835 (as sRGB of 255: 118.7)
+     BEHIND n  571 share 0.811 | mean unlit linear luma m 0.1565 | mean texel's luma 0.8096 | mean point colour's luma 0.3469 (R G B 0.447 0.321 0.312)
+     SKIN   n  133 share 0.189 | mean unlit linear luma m 0.2991 | mean texel's luma 0.2991 | mean point colour's luma 1.0000 (R G B 1.000 1.000 1.000)
+== film | row y 366 | the 22 px beside: unlit linear luma L 0.3148 (as sRGB of 255: 152.2)
+     BEHIND n  234 share 0.166 | mean unlit linear luma m 0.2438 | mean texel's luma 0.3866 | mean point colour's luma 0.8572 (R G B 0.923 0.840 0.834)
+     SKIN   n 1174 share 0.834 | mean unlit linear luma m 0.3290 | mean texel's luma 0.3290 | mean point colour's luma 1.0000 (R G B 1.000 1.000 1.000)
+== rough | row y 365 | the line's 11 px: unlit linear luma L 0.2512 (as sRGB of 255: 137.3)
+     BEHIND n  656 share 0.932 | mean unlit linear luma m 0.2479 | mean texel's luma 0.3233 | mean point colour's luma 0.9245 (R G B 0.943 0.920 0.918)
+     SKIN   n   48 share 0.068 | mean unlit linear luma m 0.2954 | mean texel's luma 0.2954 | mean point colour's luma 1.0000 (R G B 1.000 1.000 1.000)
+== rough | row y 365 | the 22 px beside: unlit linear luma L 0.3053 (as sRGB of 255: 150.1)
+     BEHIND n  296 share 0.210 | mean unlit linear luma m 0.2435 | mean texel's luma 0.2831 | mean point colour's luma 0.9604 (R G B 0.977 0.956 0.955)
+     SKIN   n 1112 share 0.790 | mean unlit linear luma m 0.3217 | mean texel's luma 0.3217 | mean point colour's luma 1.0000 (R G B 1.000 1.000 1.000)
+== THE LINE'S PX, rough less film: dL +0.0677 = PAINT PART +0.0849 (125 in 100) + COVER PART -0.0172 (-25 in 100); check -0.000000 | THE WORD: paint
+     paint part by kind: BEHIND +0.0852; SKIN -0.0003 | cover part by kind: BEHIND +0.0189; SKIN -0.0361
+== the px beside (no word), rough less film: dL -0.0095 = PAINT PART -0.0058 (61 in 100) + COVER PART -0.0038 (39 in 100); check +0.000000
+     paint part by kind: BEHIND -0.0001; SKIN -0.0057 | cover part by kind: BEHIND +0.0107; SKIN -0.0145
+--- beside it, by grep in the clone at 85a2bb58: tests/faces.head.vince.test.ts names a texture, an image or a png on lines 1352, 1416, 1421, 1422, 1587 alone; the rows of the table's lines 1 to 5 and 10 begin on lines 665, 719, 540, 585, 596, 865; before line 1352 the file holds 0 such lines.
