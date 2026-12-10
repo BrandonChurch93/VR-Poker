@@ -26,6 +26,13 @@
 // THE NIGHTS (B5544 (2): "ONE more night ... the same row on a second night where Sal takes the keys, found by
 // the happenings alone, the seed named before the read"): NIGHTS below. The hold's height (keys.ts,
 // KEYS_HOLD_OVER_M) was set after seed 3's read and is not changed for the second night.
+// THE ONE WRIST MEND (the lead's B5551 (1): "the guard holds after keysHandOver has levelled the hand"; this line is
+// pushed BEFORE the mend's commit). WHAT THE MEND MAY NOT MOVE, on nights 3 and 7, film and rough: (a), (b), (c), (d)
+// stay MET by the expects below as they stand (no limit of this file is changed by the mend or with it); the hold's
+// largest step stays at or under STEPS.stepMostM, 60 mm (on 6d94b5d7: 31.6 mm on seed 3, 19.9 mm on seed 7); the hold
+// at the touch stays at or under STEPS.touchMostM, 30 mm from where the keys lie (on 6d94b5d7: 28.4 mm on seed 3,
+// 8.0 mm on seed 7). (e) stands as the red test (5813c33d) and is not loosened. A rise of either number is said
+// as a rise beside the result, also where it stays under its bar.
 // Printed, no bar: the lowest right-hand bone over the felt; how far the hold is from where it rested, at the end.
 import * as THREE from "three";
 import { afterEach, describe, expect, it } from "vitest";
