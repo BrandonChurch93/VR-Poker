@@ -1,0 +1,163 @@
+# The lens's frames: ways to 5 or fewer, in words and sums
+
+Written by the shop's builder for the lead's B5816 (2), Dec 10, 2026. Words and sums only. Nothing here is
+built. Bar 4 (no more than 5 frames with the drawer's shapes after a snap) stays as worded and NOT MET by
+name; this note moves no bar. Every number is from this machine's count of draws and triangles (the bar's
+own count, B5713 (1)); no ms and no headset number is in it. No look is claimed anywhere in it.
+
+Each claim is MEASURED (with its tool), STATED (my reading of a file) or UNKNOWN.
+
+## 1. The heaviest snap read
+
+The night (MEASURED, rough as built, 46008707, /tmp/fg/lv/heavy14.mjs, mail 270): night.later, seed 1987;
+camera, darts, lighter, firecrackers, bottle rocket, flare bought every 180 ticks from tick 40; snaps at 600,
+1000, 1200, 1400, 1600, 1800, 2000, 2200; the flare struck at 1970 (world.shop.flare not null from 1971), the
+string lit at 2176 and the rocket launched at 2192 (world.shop.bangTick 2176, then 2192); 6 prints lying on
+the last two snaps. Frames with a part, snap by snap: 5, 6, 6, 6, 6, 6, 7, 7.
+
+Snap 8 (tick 2202):
+
+| what | draws | triangles | how read |
+|---|---|---|---|
+| the lens's whole list, 27 shapes | 28 | 96,130 | MEASURED, one scratch line in printpicture3d.ts, taken out again (mail 271) |
+| the eye's own frame without the lens | 96 | 182,790 | MEASURED, the page's count by part (heavy12.mjs) |
+| the room on frames 1 to 7 | 4, 3, 4, 4, 6, 6, 6 | 17,032; 17,208; 17,210; 17,004; 17,002; 17,002; 17,002 | MEASURED, the part's own telling |
+| what 5 frames hold (frames 1 to 5 summed) | 21 | 85,456 | a sum of the row above |
+| the list is over 5 frames' room by | 7 | 10,674 | a sum |
+
+Both bind on snap 8. On snaps 2 to 6 the room is 7 to 12 draws a frame and only the triangles bind.
+
+The lens's list on snap 8, largest first (each 1 draw unless said): Donnie's head 11,840; Sal's head 11,709;
+the player's left hand 10,120; the right hand 9,644; Donnie's body 6,964; the walls 6,714; Vince's body 4,956;
+the crates 4,368; the kegs 3,864; Vince's jacket 3,508; the stacks 3,360; Sal's body 2,646; the floor 2,570;
+the table 2,440; the shop's still things 1,884; the rail 1,536; Donnie's sleeves 1,444; Sal's jacket 1,415;
+the felt 1,216; the chairs 624; the prints 72; the watch dial 18. The shapes that go together in the last
+share: the whiskey bottles 1,536; the liquid 1,440; the carried liquid 152 in 2 draws; the flare's pieces 88;
+the flare's glare 2: together 6 draws, 3,218 triangles.
+
+The eye's own frame on snap 8, by part, draws / triangles: the two hands 5 / 29,092; the table 28 / 31,398
+and its caster 1 / 12,586; Sal 8 / 19,026; Vince 7 / 23,542; Donnie 8 / 22,538; the room's parts 24 / 40,178;
+the shop's scene 13 / 4,002; the words 2 / 428. The shop's own share of the 96 draws is 13.
+
+A LIMIT ON EVERY HEAVY NIGHT I HAVE READ: the camera lay on the table when it snapped (the script presses
+the snap; no hand holds the thing). The rule that leaves the holding hand out of the lens's draw (B5561 (6))
+then leaves out nothing, and both hands are in the list: 19,782 triangles and 3 draws of the 28. What a snap
+from a held camera sums to is UNKNOWN: one hand leaves the sum, and the lens stands elsewhere.
+
+## 2. The ways, cheapest to undo first
+
+Each way is said with what it changes, its sum on snap 8 against 5 frames' room (21 draws, 85,456
+triangles), and what it would cost from the seat. A sum that fits is not a lay that fits: the parts are whole
+shapes, and whether they pack into 5 frames is UNKNOWN until built and read. I forecast no frame count.
+
+### Way 0. Read a heavy night with the camera held (a read; nothing to undo)
+
+- What it changes: nothing in the tree. A scratch night in which a hand holds the camera at each snap.
+- What it would tell: whether a played snap is as heavy as the scripted ones. By subtraction only, one hand
+  out leaves about 86,000 triangles and 26 or 27 draws, still over 5 frames' room; but the view moves too.
+- Cost from the seat: none.
+- UNKNOWN: whether a scripted night can put the camera in a hand without the hands' builder. I have not read
+  the hands' presses for it.
+
+### Way 1. Both of the player's hands are left out of the lens's draw, whoever holds the camera
+
+- What it changes: one condition in src/shop/printpicture3d.ts (the root hands.built.<side> of both sides
+  hidden for the lens's draw, not only the holder's).
+- Sum on snap 8: 24 shapes, 25 draws, 76,348 triangles. Triangles fit 5 frames with 9,108 to spare. Draws do
+  not: 25 against 21.
+- Sum on snap 7 (26 draws, 96,286 triangles; room 6, 5, 6, 6, 6 draws): 23 draws against 29, 76,504
+  triangles against 85,262. Fits by sum.
+- Snaps 1 to 6: the list was read by shape on snap 1 only (23 draws, 94,304 triangles, both hands in it;
+  5 frames' room there is 60 draws and 96,548 triangles, and it took 5 frames as built). By their parts' sums
+  snaps 2 to 6 are 24 draws and 95,792 to 96,248 triangles, against 5 frames' room of 39 to 59 draws and
+  85,458 to 90,058 triangles. Less the hands (19,782) they fit by sum, if both hands are in those lists as
+  they are on snaps 1, 7 and 8; on snaps 2 to 6 that is not read.
+- Cost from the seat: the player's free hand is never in a print's picture, though it be held before the
+  lens. It changes a thing the lead ruled (B5561 (6): the other hand, its sleeve and every other thing before
+  the lens are drawn). From a held camera it gains only the one hand not already out.
+- To undo: the one condition.
+
+### Way 2. The last share made smaller by one draw
+
+- What it changes: the carried liquid, seen through from both sides, costs 2 draws in the lens; drawn in one
+  pass there it costs 1. The material is the table's: the shop would set a flag on it for the lens's draw and
+  put it back after, as it now hides and shows the hands' root. No file of the table's changes.
+- Sum on snap 8: 27 draws, 96,130 triangles. It reaches bar 4 on no snap by itself.
+- What it is for: the over frame (section 3). The last share goes from 6 draws to 5.
+- Cost from the seat: in a print's picture the far side of the liquid in a carried glass is not drawn. How
+  that reads in a field of 58.5 mm is UNKNOWN; it would need a px row against the one-draw picture.
+- To undo: the one flag.
+
+### Way 3. The lying prints' fields drawn as one shape
+
+- What it changes: each lying print's field is one draw of the shop's in the eye's own frame (STATED from
+  printpicture3d.ts: one flat shape of two triangles a print), 6 draws with 6 prints lying. One target
+  holding the six pictures side by side and one shape of 12 triangles would make them 1 draw.
+- Sum on snap 8: the eye's frame 96 draws to 91, the room 4, 3, 4, 4, 6 to 9, 8, 9, 9, 11 draws; 5 frames
+  then hold 46 draws against the list's 28. Triangles do not change: still over by 10,674.
+- With way 1: 25 draws and 76,348 triangles against 46 and 85,456. Both fit by sum on snap 8.
+- Cost from the seat: none meant; each picture keeps its px.
+- Cost in the tree: the targets, the keeping and the fields are made anew; the bars that count targets and
+  programs (P-rows of PRINT-PICTURE-BARS.md) would need the lead's word on their wording. The largest change
+  here that is the shop's alone.
+- To undo: a revert of several files.
+
+### Way 4. Lighter heads for the lens
+
+- What it changes: Donnie's and Sal's heads are 23,549 of the list's 96,130 triangles. A head of half the
+  triangles, drawn in the lens only, takes 11,775 off: 84,355 against 85,456, 1,101 to spare.
+- Cost from the seat: the faces in a print's picture are coarser.
+- Not the shop's: there is no lighter head in the tree (STATED: a search of src for a lower detail found
+  none). It is a made file of the men's builder. The sum is too near the room to trust a lay of whole shapes.
+- To undo: the file and the switch.
+
+### Ways I name and do not offer
+
+- Leaving room pieces out of the lens (the crates and the kegs, 8,232 triangles, 2 draws): the picture lacks
+  things that stand in the room. It does not reach the room by itself (87,898 against 85,456).
+- A lighter eye's frame on the frames of the spread: seen from the seat as a change on 5 to 7 frames.
+- Any change of the count or of the bar: not mine to offer; the bar is not moved.
+
+### What the sums say together
+
+- Triangles: only way 1 (both hands, 19,782) or way 4 (the heads, by a new file) brings the list under 5
+  frames' room. Nothing else of the shop's does.
+- Draws on the last snaps: only a larger room does (way 3), since the list after way 1 is still 25 draws
+  against 21.
+- So by sums, way 1 alone could bring snaps 1 to 7 of the heaviest night to 5 frames and leaves snap 8 over
+  by draws; way 1 with way 3 fits every snap read, by sums.
+- The cheapest thing of all is way 0, which builds nothing and may change every sum above.
+
+## 3. The frame that went over
+
+The night of mail 266 (flare burning, 6 prints lying, no gags), snap 8, MEASURED in /tmp/fg/lv/heavy10.log:
+
+| tick | part | room |
+|---|---|---|
+| 2202 | 5 draws, 17,510 | 5 draws, 17,894 |
+| 2204 | 3 draws, 17,613 | 4 draws, 18,122 |
+| 2206 | 2 draws, 17,084 | 5 draws, 18,124 |
+| 2208 | 3 draws, 17,810 | 5 draws, 18,124 |
+| 2210 | 5 draws, 16,228 | 5 draws, 18,124 |
+| 2212 | 4 draws, 6,515 | 5 draws, 17,608 |
+| 2214 | 5 shapes, 6 draws, 3,178, told as over | 4 draws, 17,604 |
+
+- The part that went over is the last share: the shapes that are seen through or carry an order of their own,
+  kept together so that three.js orders them among themselves as in one draw (STATED from printpicture3d.ts,
+  lines 15 to 19). It was the only part on that frame. Its shapes by name on that night are not read; on the
+  night of section 1 the share of the same 6 draws is the whiskey bottles, the liquid, the carried liquid
+  (2 draws), the flare's pieces and the flare's glare.
+- Which part would wait one frame: that share, and nothing else is left to wait.
+- Waiting alone does not mend it, by the rows above: no frame of that snap had a room of more than 5 draws,
+  and the share is 6. The room of the frames after 2214 is UNKNOWN (no part was drawn there, so no room was
+  told).
+- What could: way 2 makes the share 5 draws, which fits the room of 5 that five of the seven frames had; on a
+  frame with a room of 4 it would wait for the next. Or the share is drawn in two parts in three.js's own
+  order (4 draws, then 2). Either costs bar 4 one frame more on that snap whenever it waits, and the second
+  risks the order of seen-through shapes across parts: it would need a px row against the one-draw picture.
+
+## 4. What is not in this note
+
+- No lay was run for any way. Every "fits" is a sum.
+- No px, no still, no film number for any way.
+- No headset number.
