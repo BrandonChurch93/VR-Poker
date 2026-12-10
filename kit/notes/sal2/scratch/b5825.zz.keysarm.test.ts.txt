@@ -1,0 +1,144 @@
+// SCRATCH B5825 (2), (3): THE SUM ON THE ARM for the second form (FORM2.b5818.md) and the least shift of the keys' landing place.
+// No file of the tree is changed: ./keys is wrapped here (vi.mock) so the man's own drawing runs with the form's three numbers
+// (the heading's turn, the flat bow of the way, the hold's flat place beside the keys at the let go), or with the landing place shifted.
+import * as THREE from "three";
+import { afterEach, expect, it, vi } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Thing, Vec3, World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { WRIST_LIMITS } from "../src/scenes/sal/built/wrist";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps } from "../src/scenes/table/handsteps";
+import { kindOf } from "../src/scenes/table/kinds";
+import { TABLE } from "../src/scenes/table/layout";
+import { readTheList } from "../src/sound/testing/listread";
+
+interface Knobs { t: number; b: number; o: number; sx: number; sz: number; table: boolean; oa?: number; ob?: number }
+const G = globalThis as unknown as { __K: Knobs; __KP: { age: number; target: Vec3 } | null };
+G.__K = { t: 0, b: 0, o: 0, sx: 0, sz: 0, table: false };
+G.__KP = null;
+vi.mock("../src/scenes/sal/built/keys", async (importOriginal) => {
+  const m = await importOriginal<typeof import("../src/scenes/sal/built/keys")>();
+  const g = globalThis as unknown as { __K: Knobs; __KP: { age: number; target: Vec3 } | null };
+  const smooth = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+  // The flat way the bow and the place beside the keys go: square to the carry seen from above, toward +x.
+  const side = (from: Vec3, to: Vec3): [number, number] => { const dx = to[0] - from[0], dz = to[2] - from[2], l = Math.hypot(dx, dz); if (!(l > 1e-6)) return [1, 0]; let px = -dz / l, pz = dx / l; if (px < 0) { px = -px; pz = -pz; } return [px, pz]; };
+  // The bow: on the carry (ages 29 to 58) and on the way home (58 to 84), as the rise is (the sine of the eased way).
+  const bowAt = (age: number): number => (age <= 29 || age >= 84 ? 0 : age <= 58 ? Math.sin(Math.PI * smooth((age - 29) / 29)) : Math.sin(Math.PI * smooth((age - 58) / 26)));
+  // The hold beside the keys: in from age 44 to 54, whole till 62, out by 72.
+  const offAt = (age: number, oa = 44, ob = 54): number => (age <= oa || age >= 72 ? 0 : age < ob ? smooth((age - oa) / (ob - oa)) : age <= 62 ? 1 : smooth((72 - age) / 10));
+  // The heading's turn: 0 till the touch (29), whole from 44 to 66, out by 84.
+  const turnAt = (age: number): number => (age <= 29 || age >= 84 ? 0 : age < 44 ? smooth((age - 29) / 15) : age <= 66 ? 1 : smooth((84 - age) / 18));
+  return {
+    ...m,
+    keysHoldAt: (from: Vec3, to: Vec3, rest: Vec3, age: number): Vec3 => {
+      const p = m.keysHoldAt(from, to, rest, age);
+      const k = g.__K;
+      if (!k.table || !k.b || age > 58) return p;
+      const [px, pz] = side(from, to), s = (k.b / 1000) * bowAt(age);
+      return [p[0] + px * s, p[1], p[2] + pz * s];
+    },
+    keysPlanAt: (move: { since: number; from: Vec3; to: Vec3 | null }, tick: number, a: never, b: never, c: never) => {
+      const k = g.__K;
+      const mv = move.to && (k.sx || k.sz) ? { ...move, to: [move.to[0] + k.sx / 1000, move.to[1], move.to[2] + k.sz / 1000] as Vec3 } : move;
+      const plan = m.keysPlanAt(mv, tick, a, b, c);
+      if (!plan) { g.__KP = null; return plan; }
+      const age = tick - move.since;
+      const [px, pz] = side(mv.from, mv.to ?? mv.from), s = (k.b * bowAt(age) + k.o * offAt(age, k.oa, k.ob)) / 1000;
+      const target: Vec3 = [plan.target[0] + px * s, plan.target[1], plan.target[2] + pz * s];
+      g.__KP = { age, target };
+      return { ...plan, target };
+    },
+    keysHandOver: (u: never, f: never, h: never, c: never, hold: never, wx: number, wy: number, wz: number, headX: number, headZ: number, weight: number, guard?: () => void) => {
+      const k = g.__K, age = g.__KP ? g.__KP.age : -1;
+      const r = ((k.t * Math.PI) / 180) * turnAt(age), cs = Math.cos(r), sn = Math.sin(r);
+      return m.keysHandOver(u, f, h, c, hold, wx, wy, wz, headX * cs + headZ * sn, -headX * sn + headZ * cs, weight, guard);
+    },
+  };
+});
+
+const off: (() => void)[] = [];
+afterEach(() => { while (off.length) off.pop()!(); forgetNoSteps(); });
+const mm = (x: number) => (x * 1000).toFixed(1);
+const nums = (s: string | undefined, d: string) => (s ?? d).split(",").map(Number);
+const SEEDS = nums(process.env.KM_SEEDS, "7,3");
+const TIERS = (process.env.KM_TIERS ?? "rough").split(",") as ("film" | "rough")[];
+const MODE = process.env.KM_MODE ?? "arm";
+const COMBOS: Knobs[] = [{ t: 0, b: 0, o: 0, sx: 0, sz: 0, table: false }];
+if (MODE === "arm") { for (const t of nums(process.env.KT, "0,40,50,55,60,65,70,80")) for (const b of nums(process.env.KB, "0,24,32,40")) for (const o of nums(process.env.KO, "0,8,12,16")) for (const w of (process.env.KOW ?? "44-54").split(",")) if (t || b || o) COMBOS.push({ t, b, o, sx: 0, sz: 0, table: false, oa: Number(w.split("-")[0]), ob: Number(w.split("-")[1]) }); }
+else if (MODE === "land") { for (const dir of nums(process.env.KDIR, "0,30,60,90,120,150,180,210,240,270,300,330")) for (const s of nums(process.env.KS, "10,20,30,40,50,60,70,80,90,100")) COMBOS.push({ t: 0, b: 0, o: 0, sx: Math.sin((dir * Math.PI) / 180) * s, sz: Math.cos((dir * Math.PI) / 180) * s, table: false }); }
+if (MODE === "mix") { COMBOS.length = 0; COMBOS.push({ t: 0, b: 0, o: 0, sx: 0, sz: 0, table: false }); for (const tri of (process.env.KMIX ?? "45:48:16").split(",")) for (const dir of nums(process.env.KDIR, "90")) for (const sh of nums(process.env.KS, "10,20,30,40")) { const [t, b, o] = tri.split(":").map(Number); COMBOS.push({ t: t!, b: b!, o: o!, sx: Math.sin((dir * Math.PI) / 180) * sh, sz: Math.cos((dir * Math.PI) / 180) * sh, table: false }); } }
+const FULL = process.env.KM_FULL === "1"; // one combo, given to the table too from the night's first tick
+const SKIN_ROOM_M = 0.0001, EPS_M = 0.000001, ROOM_DEG = 0.01;
+interface Acc { f: number; g: number; fAges: Set<number>; least: number; flex: number; rad: number; uln: number; wOver: number; miss: number; missAt: number; elbowLow: number; elbowUnder: number; elbowStep: number; elbowStepAt: number; holdStep: number; holdStepAt: number; fore: number; foreLeast: number; heads58: number; elbow58: string; wasE: THREE.Vector3 | null; wasH: THREE.Vector3 | null; keysGap: number; keysGapAt: number }
+for (const seed of SEEDS) for (const tier of TIERS) it(`${MODE} ${tier} seed ${seed}`, async () => {
+  await readTheList();
+  const man = await joinFromDisk(tier);
+  seatSal(man, config);
+  off.push(registerSalHandSteps(man, config));
+  if (FULL) { expect(COMBOS.length).toBe(2); G.__K = { ...COMBOS[1]!, table: true }; }
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  while (!(world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === "keys_lost")) night.engine.step(1);
+  const bones = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|little/.test(o.name));
+  expect(bones.length).toBe(16);
+  const names = new Set(bones.map((b) => b.name));
+  const handR = man.root.getObjectByName("hand_R")!, cup = man.root.getObjectByName("middle_1_R")!, foreR = man.root.getObjectByName("forearm_R")!;
+  const skins: { mesh: THREE.SkinnedMesh; idx: number[] }[] = [];
+  man.root.traverse((o) => { const m = o as THREE.SkinnedMesh; if (!m.isSkinnedMesh) return; const si = m.geometry.getAttribute("skinIndex"), sw = m.geometry.getAttribute("skinWeight"); if (!si || !sw) return; const idx: number[] = [];
+    for (let i = 0; i < si.count; i++) { let w = 0; for (let k = 0; k < 4; k++) { const b = m.skeleton.bones[si.getComponent(i, k)]; if (b && names.has(b.name)) w += sw.getComponent(i, k); } if (w > 0.5) idx.push(i); }
+    if (idx.length) skins.push({ mesh: m, idx }); });
+  const acc: Acc[] = COMBOS.map(() => ({ f: 0, g: 0, fAges: new Set(), least: Infinity, flex: 0, rad: 0, uln: 0, wOver: 0, miss: 0, missAt: -1, elbowLow: Infinity, elbowUnder: 0, elbowStep: 0, elbowStepAt: -1, holdStep: 0, holdStepAt: -1, fore: 0, foreLeast: Infinity, heads58: NaN, elbow58: "", wasE: null, wasH: null, keysGap: 0, keysGapAt: -1 }));
+  const v = new THREE.Vector3(), loc = new THREE.Vector3(), e3 = new THREE.Vector3(), w3 = new THREE.Vector3(), h3 = new THREE.Vector3(), c3 = new THREE.Vector3();
+  const eul = new THREE.Euler(0, 0, 0, "YXZ");
+  let since = -1, draws = 0;
+  const which = FULL ? [1] : COMBOS.map((_, i) => i);
+  for (let i = 0; i < 400; i++) {
+    const sal = world.men.Sal!; if (since < 0 && sal.action === "take the keys") since = sal.actionSince;
+    const age = since < 0 ? -1 : world.tick - since;
+    if (since >= 0 && age <= 84) {
+      const boxes = (world.things.list as Thing[]).filter((t) => t && (t.kind === "stack" || t.kind === "roll") && t.owner === "Sal" && t.where === "table").map((t) => ({ size: kindOf(t.kind).size, p: new THREE.Vector3(t.p[0], t.p[1], t.p[2]), qi: new THREE.Quaternion(t.q[0], t.q[1], t.q[2], t.q[3]).invert() }));
+      const keys = (world.things.list as Thing[]).find((t) => t && t.kind === "keys")!;
+      if (process.env.KM_PLACE === "2" && (age === 58 || age === 84)) { const kx = keys.p[0] + 0.054, kz = keys.p[2]; const near = (world.things.list as Thing[]).filter((t) => t && t.kind !== "keys" && t.where === "table").map((t) => ({ t, d: Math.hypot(t.p[0] - kx, t.p[2] - kz), d0: Math.hypot(t.p[0] - keys.p[0], t.p[2] - keys.p[2]) })).sort((x, y) => x.d - y.d).slice(0, 8); console.log(`KA near seed ${seed} age ${age}: keys (${mm(keys.p[0])}, ${mm(keys.p[2])}) size ${kindOf("keys").size.map((x: number) => mm(x)).join("x")}; shifted (${mm(kx)}, ${mm(kz)}) ${mm(Math.hypot(kx, kz))} from the centre; nearest on the table: ${near.map((n) => `${n.t.kind} ${n.t.owner ?? ""} ${mm(n.d)} (now ${mm(n.d0)}) size ${kindOf(n.t.kind).size.map((x: number) => mm(x)).join("x")}`).join("; ")}; kinds on the table: ${[...new Set((world.things.list as Thing[]).filter((t) => t && t.where === "table").map((t) => t.kind))].join(",")}`); }
+      if (process.env.KM_PLACE === "1" && (age === 30 || age === 58)) console.log(`KA place seed ${seed} age ${age}: keys (${mm(keys.p[0])}, ${mm(keys.p[1])}, ${mm(keys.p[2])}) where ${keys.where}; table radius ${mm(TABLE.radius)} feltY ${mm(TABLE.feltY)}; his money: ${(world.things.list as Thing[]).filter((t) => t && (t.kind === "stack" || t.kind === "roll") && t.owner === "Sal" && t.where === "table").map((t) => `${t.id ?? t.kind} (${mm(t.p[0])}, ${mm(t.p[1])}, ${mm(t.p[2])}) size ${kindOf(t.kind).size.map((x: number) => mm(x)).join("x")}`).join("; ")}`);
+      const topAt = (p: THREE.Vector3): number => { let top = -Infinity; for (const bx of boxes) { loc.copy(p).sub(bx.p).applyQuaternion(bx.qi); if (Math.abs(loc.x) <= bx.size[0]! / 2 && Math.abs(loc.z) <= bx.size[2]! / 2) top = Math.max(top, bx.p.y + bx.size[1]! / 2); } return top; };
+      for (const ci of which) {
+        // Ages before the touch are the same for every combo but the shifted landing: read once (combo 0) unless the landing is shifted.
+        if (!FULL && ci > 0 && age <= 29 && MODE === "arm") continue;
+        if (!FULL) G.__K = COMBOS[ci]!;
+        man.drawAt(world, world.tick); man.root.updateMatrixWorld(true); draws++;
+        const A = acc[ci]!;
+        let under = 0;
+        for (const b of bones) { b.getWorldPosition(v); const top = topAt(v); if (top === -Infinity) continue; const hh = v.y - top; if (hh < A.least) A.least = hh; if (hh < 0) under++; }
+        if (under) { A.f += under; A.fAges.add(age); }
+        for (const s of skins) for (const ix of s.idx) { s.mesh.getVertexPosition(ix, v).applyMatrix4(s.mesh.matrixWorld); for (const bx of boxes) { loc.copy(v).sub(bx.p).applyQuaternion(bx.qi); if (Math.min(bx.size[0]! / 2 - Math.abs(loc.x), bx.size[1]! / 2 - Math.abs(loc.y), bx.size[2]! / 2 - Math.abs(loc.z)) > SKIN_ROOM_M) { A.g++; A.fAges.add(age); break; } } }
+        eul.setFromQuaternion(handR.quaternion, "YXZ");
+        const flex = (Math.abs(eul.x) * 180) / Math.PI, rad = (Math.max(0, -eul.z) * 180) / Math.PI, uln = (Math.max(0, eul.z) * 180) / Math.PI;
+        A.flex = Math.max(A.flex, flex); A.rad = Math.max(A.rad, rad); A.uln = Math.max(A.uln, uln);
+        if (flex > WRIST_LIMITS.flexMaxDeg + ROOM_DEG || rad > WRIST_LIMITS.radialMaxDeg + ROOM_DEG || uln > WRIST_LIMITS.ulnarMaxDeg + ROOM_DEG) A.wOver++;
+        foreR.getWorldPosition(e3); handR.getWorldPosition(w3); man.body.holds.R.getWorldPosition(h3); cup.getWorldPosition(c3);
+        if (G.__KP && age >= 10 && age <= 74) { const t = G.__KP.target, miss = Math.hypot(h3.x - t[0], h3.y - t[1], h3.z - t[2]); if (miss > A.miss) { A.miss = miss; A.missAt = age; } }
+        if (A.wasE && age >= 1) { const s = e3.distanceTo(A.wasE); if (s > A.elbowStep) { A.elbowStep = s; A.elbowStepAt = age; } }
+        if (A.wasH && age >= 1) { const s = h3.distanceTo(A.wasH); if (s > A.holdStep) { A.holdStep = s; A.holdStepAt = age; } }
+        A.wasE = e3.clone(); A.wasH = h3.clone();
+        const up = e3.y - TABLE.feltY;
+        if (Math.hypot(e3.x, e3.z) < TABLE.radius) { if (up < A.elbowLow) A.elbowLow = up; if (up < -EPS_M) A.elbowUnder++; }
+        for (const fr of [0, 0.25, 0.5, 0.75, 1]) { v.copy(e3).lerp(w3, fr); const top = topAt(v); if (top === -Infinity) continue; const hh = v.y - top; if (hh < A.foreLeast) A.foreLeast = hh; if (hh < 0) A.fore++; }
+        if (age === 58) { A.heads58 = (Math.atan2(c3.x - w3.x, c3.z - w3.z) * 180) / Math.PI; A.elbow58 = `(${mm(e3.x)}, ${mm(e3.z)}) ${mm(up)} over the felt`; }
+        if (FULL && age >= 29 && age <= 58) { const gap = Math.hypot(h3.x - keys.p[0], h3.y - keys.p[1], h3.z - keys.p[2]); if (gap > A.keysGap) { A.keysGap = gap; A.keysGapAt = age; } }
+      }
+      if (!FULL && MODE === "arm" && age <= 29) { // ages 0 to 29: every set reads what set 0 reads (turn, bow and place are 0 till the touch)
+        const B = acc[0]!;
+        if (age === 29) for (let ci = 1; ci < COMBOS.length; ci++) { const A = acc[ci]!; A.f = B.f; A.g = B.g; A.fAges = new Set(B.fAges); A.least = B.least; A.flex = B.flex; A.rad = B.rad; A.uln = B.uln; A.wOver = B.wOver; A.miss = B.miss; A.missAt = B.missAt; A.elbowLow = B.elbowLow; A.elbowUnder = B.elbowUnder; A.elbowStep = B.elbowStep; A.elbowStepAt = B.elbowStepAt; A.holdStep = B.holdStep; A.holdStepAt = B.holdStepAt; A.fore = B.fore; A.foreLeast = B.foreLeast; A.wasE = B.wasE!.clone(); A.wasH = B.wasH!.clone(); }
+      }
+    }
+    if (since >= 0 && age >= 84) break;
+    if (!FULL) G.__K = COMBOS[0]!;
+    night.engine.step(1);
+  }
+  const line = (k: Knobs, A: Acc) => `${MODE === "mix" ? `mix turn ${k.t} bow ${k.b} beside ${k.o} shift (${k.sx.toFixed(0)}, ${k.sz.toFixed(0)})` : MODE === "land" ? `shift (${k.sx.toFixed(0)}, ${k.sz.toFixed(0)})` : `turn ${k.t} bow ${k.b} beside ${k.o} in ${k.oa ?? 44}-${k.ob ?? 54}`}: (f) ${A.f} (g) ${A.g} ticks ${A.fAges.size}${A.fAges.size && A.fAges.size <= 8 ? ` [${[...A.fAges].join(",")}]` : ""} least bone ${A.least === Infinity ? "-" : mm(A.least)}; wrist ${A.flex.toFixed(1)}/${A.rad.toFixed(1)}/${A.uln.toFixed(1)} over ${A.wOver}; hold's miss ${mm(A.miss)} at ${A.missAt}; heads ${A.heads58.toFixed(1)} at 58; elbow at 58 ${A.elbow58}, lowest ${A.elbowLow === Infinity ? "-" : mm(A.elbowLow)}, under ${A.elbowUnder}, step ${mm(A.elbowStep)} at ${A.elbowStepAt}; hold's step ${mm(A.holdStep)} at ${A.holdStepAt}; forearm under ${A.fore} least ${A.foreLeast === Infinity ? "-" : mm(A.foreLeast)}${FULL ? `; hold to the world's keys at the most ${mm(A.keysGap)} at ${A.keysGapAt}` : ""}`;
+  console.log(`KA ${MODE} ${tier} seed ${seed}: action from ${since}; ${draws} drawings; ${COMBOS.length} sets (ages 0 to 29 of the arm's sets are read on set 0 alone and carried to every set)`);
+  for (const ci of which.length === 1 ? which : COMBOS.map((_, i) => i)) console.log(`KA ${MODE} ${tier} seed ${seed} SET ${ci} ${line(COMBOS[ci]!, acc[ci]!)}`);
+}, 1_500_000);
