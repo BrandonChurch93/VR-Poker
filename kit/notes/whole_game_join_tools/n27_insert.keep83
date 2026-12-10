@@ -1,0 +1,19 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN83 begins: Z109 590df9d0 (Sal's scene's befores row 14326588 over 0a86b76c): tsc; the three in the side tree; its file alone in the nights (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+cp /tmp/three_bis.log /tmp/three_bis.in81.log; rm -f /tmp/three_bis.done; echo 590df9d0ace8cbca5087ed9b4c2d475ec0d61d6b > /tmp/T3.sha
+( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step 590df9d0ace8cbca5087ed9b4c2d475ec0d61d6b l_t63_befores nights tests/scene.sal.b707-sip-look.test.ts
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+stamp "IN83: the three: $(cat /tmp/three_bis.done)"
+cp /tmp/three_bis.log /tmp/three_bis.in83.log
+stamp "IN83 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+stamp "IN82 begins: the hands' chain c695e5e9 on ONE scratch merge ca2d235b over 8fe04290, NOT A LAY: tsc; the three in the side tree; tests/hands. unit, then nights; tests/table.handsteps (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+rm -f /tmp/three_bis.done; echo ca2d235b2d3ffff28641aa2b9f38e107c8697a4a > /tmp/T3.sha
+( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step ca2d235b2d3ffff28641aa2b9f38e107c8697a4a l_t62_hands_u unit tests/hands. tests/table.handsteps.test.ts
+step ca2d235b2d3ffff28641aa2b9f38e107c8697a4a l_t62_hands_n nights tests/hands.
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+stamp "IN82: the three: $(cat /tmp/three_bis.done)"
+cp /tmp/three_bis.log /tmp/three_bis.in82.log
+stamp "IN82 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
