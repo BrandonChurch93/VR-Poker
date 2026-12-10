@@ -52,6 +52,8 @@ import { hold } from "../src/scenes/table/queries";
 const DEALER = config.game.dealer as ManName;
 /** The keys' own way from their home to the middle, ticks (MEASURED on seeds 3 and 5: 42). */
 const WAY_TICKS = 42;
+/** The nights with won keys the new row beside K2 is read on (the lead's B5542 (2)): seed 5, read before the row's words; then the night found by the happenings alone. */
+const WON_SEEDS = [5, 8];
 const EPS_M = 0.000001;
 /** B5503: the staked keys lie this far nearer the dealer than the pot's middle; and how far off that point they may lie. */
 const NEARER_DEALER_M = 0.07;
@@ -130,6 +132,46 @@ describe("the staked keys after the hand (B5466, B5470)", () => {
     expect(largest, "(K7) no step over STEPS.stepMostM").toBeLessThanOrEqual(STEPS.stepMostM + EPS_M);
     if (steps > 1) expect(last, "(K7) the last step into rest is not the largest").toBeLessThan(largest);
   }, 120000);
+
+  // THE NEW ROW BESIDE K2 (the lead's B5542 (2), Dec 9, 2026): "on a night the keys are won, the keys come to
+  // rest within the ticks of the stake's own way that night." K2's first words (42 ticks) stand above as they
+  // were and stay NOT MET by name on seed 5 (46 against 42). Seed 5's 46 against 46 here is a read made BEFORE
+  // these words were written. The row counts as met when ONE more night with won keys holds it; that night is
+  // found by the game's happenings alone (tool zz_keysnights: nothing of the keys' place, way or rest is read)
+  // and its seed is named to the lead before the read; it is the second of WON_SEEDS once it is found.
+  // Counted as K2 counts: the keys' ticks from the tick after keys_won is shown to their first tick at rest; the
+  // stake's own way from its first tick on a way to its first tick at rest. The night is left once the keys rest.
+  it.each(WON_SEEDS)("WON, night.first, seed %i, the world alone: the keys come to rest within the ticks of the stake's own way that night", async (seed) => {
+    await readTheList();
+    const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    let staked = -1, won = -1, onWay = -1, rest = -1, stakeOnWay = -1, stakeRest = -1;
+    let was: Vec3 | null = null;
+    for (let i = 0; i < 400_000 && !world.game.over && rest < 0; i++) {
+      n.engine.step(1);
+      const k = keysOf(world.things.list as Thing[]);
+      if (staked < 0 && shown(world, "keys_staked")) staked = world.tick;
+      if (staked >= 0 && won < 0) {
+        if (stakeOnWay < 0 && k.data.path === true) stakeOnWay = world.tick;
+        if (stakeOnWay >= 0 && stakeRest < 0 && atRest(k)) stakeRest = world.tick;
+      }
+      if (won < 0 && shown(world, "keys_won")) { won = world.tick; was = [k.p[0], k.p[1], k.p[2]]; continue; }
+      if (won >= 0 && was) {
+        const step = far(k.p, was);
+        if (onWay < 0 && (k.data.path === true || step > EPS_M)) onWay = world.tick;
+        if (onWay >= 0 && rest < 0 && atRest(k)) rest = world.tick;
+        was = [k.p[0], k.p[1], k.p[2]];
+      }
+    }
+    const stakeWay = stakeRest - stakeOnWay;
+    console.log(`KEYSEND WON seed ${seed}, THE NEW ROW${seed === 5 ? " (a read made before the words)" : ""}: keys_staked shown ${staked}; the stake's own way on a way from ${stakeOnWay}, at rest ${stakeRest}: ${stakeWay} ticks; keys_won shown ${won}; the keys on a way from ${onWay}, at rest ${rest}: ${rest - (won + 1)} ticks after the tick after keys_won, against ${stakeWay}`);
+    expect(staked, "the keys were staked").toBeGreaterThan(0);
+    expect(stakeOnWay, "the stake's own way began").toBeGreaterThan(0);
+    expect(stakeRest, "the stake's own way came to rest").toBeGreaterThan(stakeOnWay);
+    expect(won, "keys_won was shown").toBeGreaterThan(staked);
+    expect(rest, "the keys came to rest after keys_won").toBeGreaterThan(won);
+    expect(rest - (won + 1), "at rest within the ticks of the stake's own way that night").toBeLessThanOrEqual(stakeWay);
+  });
 
   it("WON with the keys in the player's hand, night.first, seed 5: (K9) taken up from the middle 100 ticks after the stake and held, on keys_won they are sent nowhere and are his", async () => {
     await readTheList();
