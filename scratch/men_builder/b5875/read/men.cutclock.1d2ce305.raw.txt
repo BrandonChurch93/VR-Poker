@@ -1,0 +1,64 @@
+TREE 1d2ce305 with what git status shows:  rough b58801683672, film b026b3946d8e, actions.json 947df714ba77, men.cutclock 6492ca182bff
+START 7:34:23 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.cutclock.test.ts > (b) a sip cut by another action: the cutter's drawn last step comes no later than the way home's own length after the action's last puppet step, 18 drawn steps at the most (B2820 (2)(b)) > NOT MET (B2906), 22 drawn steps: Vince, every step of his sips cut by every clip of his, his rest begun at the clock's end
+MEASURED Vince: 2100 cuts of a sip (2050 with a way home); the largest lateness of the cutter's last step 18 drawn steps (sip.1 cut after its step 18 by push-a-bet.1 (22 steps, the way home 18)); cuts by lateness in drawn steps: 0: 50, 1: 100, 2: 100, 3: 100, 4: 100, 5: 100, 6: 100, 7: 100, 8: 100, 9: 100, 10: 100, 11: 100, 12: 100, 13: 100, 14: 100, 15: 100, 16: 100, 17: 100, 18: 350; the last step not drawn in 0; later than the way home's own length or than 18 in 0
+
+stdout | tests/men.cutclock.test.ts > (b) a sip cut by another action: the cutter's drawn last step comes no later than the way home's own length after the action's last puppet step, 18 drawn steps at the most (B2820 (2)(b)) > Donnie, every step of his sips cut by every clip of his, his rest begun at the clock's end
+MEASURED Donnie: 3990 cuts of a sip (3876 with a way home); the largest lateness of the cutter's last step 15 drawn steps (sip.1 cut after its step 15 by push-a-bet.1 (23 steps, the way home 15)); cuts by lateness in drawn steps: 0: 114, 1: 228, 2: 228, 3: 228, 4: 228, 5: 228, 6: 228, 7: 228, 8: 228, 9: 228, 10: 228, 11: 228, 12: 228, 13: 228, 14: 380, 15: 532; the last step not drawn in 0; later than the way home's own length or than 18 in 0
+
+stdout | tests/men.cutclock.test.ts > (c), (d) the three nights with the list read, the world alone: the lateness is 0 again after his rest and does not add up over a second cut; a cutter that speaks (B2820 (2)(c), (d)); the cut points on a sip's step 1 (B2848 (4)) > the night of seed 2: every start of Vince's and Donnie's with a clip
+MEASURED seed 2, list read (THE LIST READ (772 items, from public/audio/manifest.json on), last tick 71492: Vince 114 starts with a clip, 0 cutting a sip (0 on its step 0, 0 on its step 1), 0 drawn late, the largest lateness 0 drawn steps; 110 starts after his rest was drawn, 0 of them late; 0 starts that cut a late clip before its last step was drawn, the largest lateness of such a start 0; no step of the clip drawn in 0 | Donnie 213 starts with a clip, 0 cutting a sip (0 on its step 0, 0 on its step 1), 0 drawn late, the largest lateness 0 drawn steps; 186 starts after his rest was drawn, 0 of them late; 0 starts that cut a late clip before its last step was drawn, the largest lateness of such a start 0; no step of the clip drawn in 0
+PRINTED, NO BAR (B2820 (2)(d)) seed 2: cutters drawn late with a line of his own while the action's clock runs: 0, the hand 0 drawn steps behind the word at the most. The word's tick is the engine's (world.men, lineSince), which this file reads and does not write.
+PRINTED, NO BAR (B2848 (4)) seed 2: cut points on a sip's step 1: 0
+
+stdout | tests/men.cutclock.test.ts > (c), (d) the three nights with the list read, the world alone: the lateness is 0 again after his rest and does not add up over a second cut; a cutter that speaks (B2820 (2)(c), (d)); the cut points on a sip's step 1 (B2848 (4)) > the night of seed 1987: every start of Vince's and Donnie's with a clip
+MEASURED seed 1987, list read (THE LIST READ (772 items, from public/audio/manifest.json on), last tick 122309: Vince 201 starts with a clip, 0 cutting a sip (0 on its step 0, 0 on its step 1), 0 drawn late, the largest lateness 0 drawn steps; 191 starts after his rest was drawn, 0 of them late; 0 starts that cut a late clip before its last step was drawn, the largest lateness of such a start 0; no step of the clip drawn in 0 | Donnie 387 starts with a clip, 1 cutting a sip (0 on its step 0, 0 on its step 1), 1 drawn late, the largest lateness 3 drawn steps (Donnie, seed 1987 tick 56572, "lean back" lean-back.1 (29 steps) cutting sip.2 on its step 30, the way home 3); 343 starts after his rest was drawn, 0 of them late; 0 starts that cut a late clip before its last step was drawn, the largest lateness of such a start 0; no step of the clip drawn in 0
+PRINTED, NO BAR (B2820 (2)(d)) seed 1987: cutters drawn late with a line of his own while the action's clock runs: 0, the hand 0 drawn steps behind the word at the most. The word's tick is the engine's (world.men, lineSince), which this file reads and does not write.
+PRINTED, NO BAR (B2848 (4)) seed 1987: cut points on a sip's step 1: 0
+
+stdout | tests/men.cutclock.test.ts > (c), (d) the three nights with the list read, the world alone: the lateness is 0 again after his rest and does not add up over a second cut; a cutter that speaks (B2820 (2)(c), (d)); the cut points on a sip's step 1 (B2848 (4)) > the night of seed 3: every start of Vince's and Donnie's with a clip
+MEASURED seed 3, list read (THE LIST READ (772 items, from public/audio/manifest.json on), last tick 101814: Vince 176 starts with a clip, 0 cutting a sip (0 on its step 0, 0 on its step 1), 0 drawn late, the largest lateness 0 drawn steps; 167 starts after his rest was drawn, 0 of them late; 0 starts that cut a late clip before its last step was drawn, the largest lateness of such a start 0; no step of the clip drawn in 0 | Donnie 331 starts with a clip, 2 cutting a sip (0 on its step 0, 0 on its step 1), 4 drawn late, the largest lateness 13 drawn steps (Donnie, seed 3 tick 11436, "laugh" laugh.3 (25 steps) cutting sip.3 on its step 24, the way home 13); 278 starts after his rest was drawn, 0 of them late; 3 starts that cut a late clip before its last step was drawn, the largest lateness of such a start 13 (Donnie, seed 3 tick 11644, "laugh" laugh.3 (25 steps), begun before the clip of the start before it was drawn to its last step (that one 13 drawn steps late)); no step of the clip drawn in 0
+PRINTED, NO BAR (B2820 (2)(d)) seed 3: cutters drawn late with a line of his own while the action's clock runs: 2, the hand 13 drawn steps behind the word at the most. The word's tick is the engine's (world.men, lineSince), which this file reads and does not write.
+  SPEAKS Donnie, seed 3 tick 11436, "laugh" laugh.3 (25 steps) cutting sip.3 on its step 24, the way home 13: the hand 13 drawn steps behind the word (line F1.35 begun on tick 11423, -13 ticks from the action's tick)
+  SPEAKS Donnie, seed 3 tick 16480, "laugh" laugh.1 (27 steps) cutting sip.3 on its step 35, the way home 2: the hand 2 drawn steps behind the word (line F1.31 begun on tick 16467, -13 ticks from the action's tick)
+PRINTED, NO BAR (B2848 (4)) seed 3: cut points on a sip's step 1: 0
+
+stdout | tests/men.cutclock.test.ts > a sip cut on its step 1: what the two wrists read on the tick of the cut (B2848 (4); PRINTED, no bar) > 'Vince', rough file: each sip cut after its steps 0, 1 and 2 by every clip of his, the two wrists' steps on the cut's tick and on the drawn step after
+MEASURED Vince rough (public/assets/men/vince-body.rough.glb), PRINTED, NO BAR (B2848 (4)):
+  cut after the sip's step 0 (50 cuts, the way home 0): on the cut's tick hand_L 9.6 mm at the most (sip.2 by show-his-cards.1), hand_R 39.3 mm (sip.2 by raise.2); on the drawn step after it hand_L 57.9 mm (by show-his-cards.1, whose own step 0 to 1 is 47.8 mm), hand_R 83.1 mm (by raise.2, its own 83.4 mm); the sip's own step there, uncut: hand_L 47.0 mm, hand_R 52.2 mm
+  cut after the sip's step 1 (50 cuts, the way home 1): on the cut's tick hand_L 47.0 mm at the most (sip.2 by idle-at-the-table.3), hand_R 52.2 mm (sip.2 by idle-at-the-table.3); on the drawn step after it hand_L 9.6 mm (by show-his-cards.1, whose own step 0 to 1 is 47.8 mm), hand_R 39.3 mm (by raise.2, its own 83.4 mm); the sip's own step there, uncut: hand_L 47.0 mm, hand_R 52.2 mm
+  cut after the sip's step 2 (50 cuts, the way home 2): on the cut's tick hand_L 47.0 mm at the most (sip.2 by idle-at-the-table.3), hand_R 52.2 mm (sip.2 by idle-at-the-table.3); on the drawn step after it hand_L 47.0 mm (by idle-at-the-table.3, whose own step 0 to 1 is 0.0 mm), hand_R 52.2 mm (by idle-at-the-table.3, its own 37.9 mm); the sip's own step there, uncut: hand_L 47.0 mm, hand_R 52.2 mm
+
+stdout | tests/men.cutclock.test.ts > a sip cut on its step 1: what the two wrists read on the tick of the cut (B2848 (4); PRINTED, no bar) > 'Donnie', rough file: each sip cut after its steps 0, 1 and 2 by every clip of his, the two wrists' steps on the cut's tick and on the drawn step after
+MEASURED Donnie rough (public/assets/men/donnie-body.rough.glb), PRINTED, NO BAR (B2848 (4)):
+  cut after the sip's step 0 (114 cuts, the way home 0): on the cut's tick hand_L 0.0 mm at the most (sip.3 by idle-at-the-table.3), hand_R 0.0 mm (sip.3 by idle-at-the-table.3); on the drawn step after it hand_L 16.4 mm (by look-at-his-cards.2, whose own step 0 to 1 is 16.4 mm), hand_R 47.2 mm (by pull-in-the-pot.3, its own 47.2 mm); the sip's own step there, uncut: hand_L 1.0 mm, hand_R 46.9 mm
+  cut after the sip's step 1 (114 cuts, the way home 1): on the cut's tick hand_L 1.0 mm at the most (sip.3 by idle-at-the-table.3), hand_R 46.9 mm (sip.3 by idle-at-the-table.3); on the drawn step after it hand_L 0.0 mm (by idle-at-the-table.3, whose own step 0 to 1 is 0.0 mm), hand_R 0.0 mm (by idle-at-the-table.3, its own 9.9 mm); the sip's own step there, uncut: hand_L 1.0 mm, hand_R 46.9 mm
+  cut after the sip's step 2 (114 cuts, the way home 2): on the cut's tick hand_L 1.0 mm at the most (sip.3 by idle-at-the-table.3), hand_R 46.9 mm (sip.3 by idle-at-the-table.3); on the drawn step after it hand_L 1.0 mm (by idle-at-the-table.3, whose own step 0 to 1 is 0.0 mm), hand_R 46.9 mm (by idle-at-the-table.3, its own 9.9 mm); the sip's own step there, uncut: hand_L 3.0 mm, hand_R 47.9 mm
+
+ ❯ |unit| tests/men.cutclock.test.ts (9 tests | 1 failed) 76429ms
+     × NOT MET (B2906), 22 drawn steps: Vince, every step of his sips cut by every clip of his, his rest begun at the clock's end 1403ms
+     ✓ Donnie, every step of his sips cut by every clip of his, his rest begun at the clock's end  1145ms
+     ✓ 'Vince': the row is seen failing on a drawer one drawn step later after the way home  419ms
+     ✓ 'Donnie': the row is seen failing on a drawer one drawn step later after the way home  578ms
+     ✓ the night of seed 2: every start of Vince's and Donnie's with a clip  17739ms
+     ✓ the night of seed 1987: every start of Vince's and Donnie's with a clip  30520ms
+     ✓ the night of seed 3: every start of Vince's and Donnie's with a clip  23822ms
+     ✓ 'Vince', rough file: each sip cut after its steps 0, 1 and 2 by every clip of his, the two wrists' steps on the cut's tick and on the drawn step after  460ms
+     ✓ 'Donnie', rough file: each sip cut after its steps 0, 1 and 2 by every clip of his, the two wrists' steps on the cut's tick and on the drawn step after  338ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.cutclock.test.ts > (b) a sip cut by another action: the cutter's drawn last step comes no later than the way home's own length after the action's last puppet step, 18 drawn steps at the most (B2820 (2)(b)) > NOT MET (B2906), 22 drawn steps: Vince, every step of his sips cut by every clip of his, his rest begun at the clock's end
+Error: Expect test to fail
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  14:34:24
+   Duration  79.73s (transform 2.51s, setup 0ms, import 3.12s, tests 76.43s, environment 0ms)
+
+EXIT 1 END 7:35:43 AM

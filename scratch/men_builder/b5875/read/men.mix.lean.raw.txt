@@ -1,0 +1,16 @@
+TREE af06724b with what git status shows:  rough b58801683672, film b026b3946d8e, actions.json 3f143775488b, men.mix 542549072155
+START 7:43:52 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.mix.test.ts > the going-over lays the gap of the change on the new clip's steps > from a pose 200 mm off: the wrist's step is the clip's own and a fifth of the gap, on every step
+MEASURED a going-over from 200 mm off into a clip of 50 mm a step: the wrist's steps 40.0, 64.0, 64.0, 64.0, 64.0 mm
+
+ ✓ |unit| tests/men.mix.test.ts (4 tests) 10ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  14:43:53
+   Duration  384ms (transform 112ms, setup 0ms, import 170ms, tests 10ms, environment 0ms)
+
+EXIT 0 END 7:43:54 AM

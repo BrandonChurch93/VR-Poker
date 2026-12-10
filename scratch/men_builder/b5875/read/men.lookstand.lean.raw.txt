@@ -1,0 +1,8 @@
+TREE af06724b with what git status shows:  rough b58801683672, film b026b3946d8e, actions.json 3f143775488b, men.lookstand b083d0fae142
+START 8:02:40 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 2: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+MEASURED seed 2: last tick 67059; 2082 new looks, 301 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 27 (by the old rule 27); the largest such first step 1.0996 rad (Sal at tick 51464, 16 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+

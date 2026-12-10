@@ -1,0 +1,33 @@
+TREE af06724b with what git status shows:  rough b58801683672, film b026b3946d8e, actions.json 3f143775488b, men.fold 01d01ce6884a
+START 7:44:03 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.fold.test.ts > at a fold the fan leaves the hand (B792) > Vince, rough: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row
+MEASURED Vince rough fold variant 0 (vince.action.fold.1, 17 steps): said down from step 9; the fan's hold is 156.5 mm from his row's middle card there, 152.4 mm at its nearest (step 6)
+MEASURED Vince rough fold variant 1 (vince.action.fold.2, 29 steps): said down from step 15; the fan's hold is 156.5 mm from his row's middle card there, 152.4 mm at its nearest (step 16)
+MEASURED Vince rough fold variant 2 (vince.action.fold.1, 17 steps): said down from step 9; the fan's hold is 156.5 mm from his row's middle card there, 152.4 mm at its nearest (step 6)
+
+stdout | tests/men.fold.test.ts > at a fold the fan leaves the hand (B792) > Vince, film: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row
+MEASURED Vince film fold variant 0 (vince.action.fold.1, 17 steps): said down from step 9; the fan's hold is 156.5 mm from his row's middle card there, 152.4 mm at its nearest (step 6)
+MEASURED Vince film fold variant 1 (vince.action.fold.2, 29 steps): said down from step 15; the fan's hold is 156.5 mm from his row's middle card there, 152.4 mm at its nearest (step 16)
+MEASURED Vince film fold variant 2 (vince.action.fold.1, 17 steps): said down from step 9; the fan's hold is 156.5 mm from his row's middle card there, 152.4 mm at its nearest (step 6)
+
+stdout | tests/men.fold.test.ts > at a fold the fan leaves the hand (B792) > Donnie, rough: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row
+MEASURED Donnie rough fold variant 0 (donnie.action.fold.1, 21 steps): said down from step 6; the fan's hold is 146.0 mm from his row's middle card there, 140.9 mm at its nearest (step 7)
+MEASURED Donnie rough fold variant 1 (donnie.action.fold.2, 23 steps): said down from step 6; the fan's hold is 146.0 mm from his row's middle card there, 140.9 mm at its nearest (step 7)
+MEASURED Donnie rough fold variant 2 (donnie.action.fold.3, 23 steps): said down from step 6; the fan's hold is 146.0 mm from his row's middle card there, 140.9 mm at its nearest (step 7)
+
+stdout | tests/men.fold.test.ts > at a fold the fan leaves the hand (B792) > Donnie, film: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row
+MEASURED Donnie film fold variant 0 (donnie.action.fold.1, 21 steps): said down from step 6; the fan's hold is 146.0 mm from his row's middle card there, 140.9 mm at its nearest (step 7)
+MEASURED Donnie film fold variant 1 (donnie.action.fold.2, 23 steps): said down from step 6; the fan's hold is 146.0 mm from his row's middle card there, 140.9 mm at its nearest (step 7)
+MEASURED Donnie film fold variant 2 (donnie.action.fold.3, 23 steps): said down from step 6; the fan's hold is 146.0 mm from his row's middle card there, 140.9 mm at its nearest (step 7)
+
+ ✓ |unit| tests/men.fold.test.ts (4 tests) 385ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  14:44:04
+   Duration  1.77s (transform 920ms, setup 0ms, import 1.18s, tests 385ms, environment 0ms)
+
+EXIT 0 END 7:44:05 AM

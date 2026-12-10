@@ -1,0 +1,83 @@
+TREE af06724b with what git status shows:  rough b58801683672, film b026b3946d8e, actions.json 3f143775488b, men.lookbound 83323eb574a3
+START 7:45:09 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.lookbound.test.ts > a look's point behind a man, by the rule alone > 90 degrees round or less the point is the same; past it the point stands at 90 degrees on its side, at its distance and height
+MEASURED the rule alone: 2157 points round the three men, 0 off
+
+stdout | tests/men.lookbound.test.ts > the puppet's hand-over > the player's head carried round behind each man from his left: the look's point never stands more than 90 degrees round, and stays over his left shoulder until the head comes out in front
+MEASURED the hand-over (the player's head's degrees round: the look's point's): Sal 60: 60.0, 85: 85.0, 95: 90.0, 130: 90.0, 175: 90.0, -175: 90.0, -130: 90.0, -95: 90.0, -85: -85.0, -60: -60.0; Vince 60: 60.0, 85: 85.0, 95: 90.0, 130: 90.0, 175: 90.0, -175: 90.0, -130: 90.0, -95: 90.0, -85: -85.0, -60: -60.0; Donnie 60: 60.0, 85: 85.0, 95: 90.0, 130: 90.0, 175: 90.0, -175: 90.0, -130: 90.0, -95: 90.0, -85: -85.0, -60: -60.0; 0 off
+
+stdout | tests/men.lookbound.test.ts > the row of the holds' builder's reader: a look at a point behind him, his sips drawn whole > Vince rough: the yaw never crosses to the other side, and no drawn step is over 3 degrees, the sip's own taking-off of the look's turn with the others
+MEASURED Vince rough, the look's shoulders' yaw, degrees: the reader's -96 (174 round his front): at rest 2.0, over his sips 0.0 to 2.2, the largest step outside the sip's taking-off 0.12 (sip.1 step 42); the reader's -105 (165 round his front): at rest 2.0, over his sips 0.0 to 2.2, the largest step outside the sip's taking-off 0.12 (sip.1 step 42); the reader's -135 (135 round his front): at rest 2.0, over his sips 0.0 to 2.2, the largest step outside the sip's taking-off 0.12 (sip.1 step 42); the reader's -165 (105 round his front): at rest 2.0, over his sips 0.0 to 2.2, the largest step outside the sip's taking-off 0.12 (sip.1 step 42); the reader's 180 (90 round his front): at rest 2.0, over his sips 0.0 to 2.2, the largest step outside the sip's taking-off 0.12 (sip.1 step 42); the reader's 165 (75 round his front): at rest 2.2, over his sips 0.0 to 2.2, the largest step outside the sip's taking-off 0.31 (sip.2 step 42); the reader's 135 (45 round his front): at rest 1.6, over his sips 0.0 to 1.6, the largest step outside the sip's taking-off 0.51 (sip.2 step 42); the reader's 105 (15 round his front): at rest 0.0, over his sips 0.0 to 0.0, the largest step outside the sip's taking-off 0.00. Crossings to the other side 0; steps over the bar of 3 on any step 0; the largest outside the sip's taking-off 0.51 (the reader's 135, sip.2 step 42), the largest inside it 0.50 (the reader's -135, sip.1 step 4)
+
+stdout | tests/men.lookbound.test.ts > the row of the holds' builder's reader: a look at a point behind him, his sips drawn whole > Vince film: the yaw never crosses to the other side, and no drawn step is over 3 degrees, the sip's own taking-off of the look's turn with the others
+MEASURED Vince film, the look's shoulders' yaw, degrees: the reader's -96 (174 round his front): at rest 2.0, over his sips 0.0 to 2.2, the largest step outside the sip's taking-off 0.12 (sip.1 step 42); the reader's -105 (165 round his front): at rest 2.0, over his sips 0.0 to 2.2, the largest step outside the sip's taking-off 0.12 (sip.1 step 42); the reader's -135 (135 round his front): at rest 2.0, over his sips 0.0 to 2.2, the largest step outside the sip's taking-off 0.12 (sip.1 step 42); the reader's -165 (105 round his front): at rest 2.0, over his sips 0.0 to 2.2, the largest step outside the sip's taking-off 0.12 (sip.1 step 42); the reader's 180 (90 round his front): at rest 2.0, over his sips 0.0 to 2.2, the largest step outside the sip's taking-off 0.12 (sip.1 step 42); the reader's 165 (75 round his front): at rest 2.2, over his sips 0.0 to 2.2, the largest step outside the sip's taking-off 0.31 (sip.2 step 42); the reader's 135 (45 round his front): at rest 1.6, over his sips 0.0 to 1.6, the largest step outside the sip's taking-off 0.51 (sip.2 step 42); the reader's 105 (15 round his front): at rest 0.0, over his sips 0.0 to 0.0, the largest step outside the sip's taking-off 0.00. Crossings to the other side 0; steps over the bar of 3 on any step 0; the largest outside the sip's taking-off 0.51 (the reader's 135, sip.2 step 42), the largest inside it 0.50 (the reader's -135, sip.1 step 4)
+
+stdout | tests/men.lookbound.test.ts > the row of the holds' builder's reader: a look at a point behind him, his sips drawn whole > Donnie rough: the yaw never crosses to the other side, and no drawn step is over 3 degrees, the sip's own taking-off of the look's turn with the others
+MEASURED Donnie rough, the look's shoulders' yaw, degrees: the reader's -96 (-6 round his front): at rest 0.0, over his sips 0.0 to 0.0, the largest step outside the sip's taking-off 0.00; the reader's -105 (-15 round his front): at rest 0.0, over his sips 0.0 to 0.0, the largest step outside the sip's taking-off 0.00; the reader's -135 (-45 round his front): at rest -1.0, over his sips -1.0 to 0.0, the largest step outside the sip's taking-off 0.00 (sip.1 step 0); the reader's -165 (-75 round his front): at rest -1.6, over his sips -1.6 to 0.0, the largest step outside the sip's taking-off 0.00 (sip.1 step 0); the reader's 180 (-90 round his front): at rest -1.7, over his sips -1.7 to 0.0, the largest step outside the sip's taking-off 0.00 (sip.1 step 0); the reader's 165 (-105 round his front): at rest -1.7, over his sips -1.7 to 0.0, the largest step outside the sip's taking-off 0.00 (sip.1 step 0); the reader's 135 (-135 round his front): at rest -1.7, over his sips -1.7 to 0.0, the largest step outside the sip's taking-off 0.00 (sip.1 step 0); the reader's 105 (-165 round his front): at rest -1.7, over his sips -1.7 to 0.0, the largest step outside the sip's taking-off 0.00 (sip.1 step 0). Crossings to the other side 0; steps over the bar of 3 on any step 0; the largest outside the sip's taking-off 0.00 (the reader's 180, sip.1 step 0), the largest inside it 0.75 (the reader's 165, sip.2 step 29)
+
+stdout | tests/men.lookbound.test.ts > the row of the holds' builder's reader: a look at a point behind him, his sips drawn whole > Donnie film: the yaw never crosses to the other side, and no drawn step is over 3 degrees, the sip's own taking-off of the look's turn with the others
+MEASURED Donnie film, the look's shoulders' yaw, degrees: the reader's -96 (-6 round his front): at rest 0.0, over his sips 0.0 to 0.0, the largest step outside the sip's taking-off 0.00; the reader's -105 (-15 round his front): at rest 0.0, over his sips 0.0 to 0.0, the largest step outside the sip's taking-off 0.00; the reader's -135 (-45 round his front): at rest -1.0, over his sips -1.0 to 0.0, the largest step outside the sip's taking-off 0.00 (sip.1 step 0); the reader's -165 (-75 round his front): at rest -1.6, over his sips -1.6 to 0.0, the largest step outside the sip's taking-off 0.00 (sip.1 step 0); the reader's 180 (-90 round his front): at rest -1.7, over his sips -1.7 to 0.0, the largest step outside the sip's taking-off 0.00 (sip.1 step 0); the reader's 165 (-105 round his front): at rest -1.7, over his sips -1.7 to 0.0, the largest step outside the sip's taking-off 0.00 (sip.1 step 0); the reader's 135 (-135 round his front): at rest -1.7, over his sips -1.7 to 0.0, the largest step outside the sip's taking-off 0.00 (sip.1 step 0); the reader's 105 (-165 round his front): at rest -1.7, over his sips -1.7 to 0.0, the largest step outside the sip's taking-off 0.00 (sip.1 step 0). Crossings to the other side 0; steps over the bar of 3 on any step 0; the largest outside the sip's taking-off 0.00 (the reader's 180, sip.1 step 0), the largest inside it 0.75 (the reader's 165, sip.2 step 29)
+
+ ❯ |unit| tests/men.lookbound.test.ts (8 tests | 1 failed) 2915ms
+     ✓ 90 degrees round or less the point is the same; past it the point stands at 90 degrees on its side, at its distance and height 51ms
+     ✓ the side it came to: past 90 degrees the point stays on the side of the look he holds at the bound, and takes its own side after a look in front 1ms
+     ✓ the player's head carried round behind each man from his left: the look's point never stands more than 90 degrees round, and stays over his left shoulder until the head comes out in front  470ms
+     ✓ Vince rough: the yaw never crosses to the other side, and no drawn step is over 3 degrees, the sip's own taking-off of the look's turn with the others  566ms
+     ✓ Vince film: the yaw never crosses to the other side, and no drawn step is over 3 degrees, the sip's own taking-off of the look's turn with the others  470ms
+     ✓ Donnie rough: the yaw never crosses to the other side, and no drawn step is over 3 degrees, the sip's own taking-off of the look's turn with the others  656ms
+     ✓ Donnie film: the yaw never crosses to the other side, and no drawn step is over 3 degrees, the sip's own taking-off of the look's turn with the others  689ms
+     × Vince: 8 drawn steps ending 2 before the grab; Donnie: no value of his own, the common share 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.lookbound.test.ts > each man's own ease on the plus side, pinned (the lead's B1786 (2)) > Vince: 8 drawn steps ending 2 before the grab; Donnie: no value of his own, the common share
+AssertionError: expected { steps: 9, before: +0, …(1) } to deeply equal { steps: 9, before: +0, …(1) }
+
+- Expected
++ Received
+
+  {
+    "before": 0,
+    "rise": [
+-     0.03,
+-     0.04,
+-     0.04,
+-     0.14833333333333334,
+-     0.14833333333333334,
+-     0.14833333333333334,
+-     0.14833333333333334,
+-     0.14833333333333334,
+-     0.14833333333333334,
++     0.0631,
++     0.0638,
++     0.0642,
++     0.0642,
++     0.146,
++     0.15,
++     0.1487,
++     0.15,
++     0.15,
+    ],
+    "steps": 9,
+  }
+
+ ❯ tests/men.lookbound.test.ts:246:34
+    244|     expect(moving((x) => sipSharePlusAt(row, x, SIP_EASE_PLUS.Vince)))…
+    245|     // His own ease on the minus side (the lead's B2120 (3)): 9 drawn …
+    246|     expect(SIP_EASE_MINUS.Vince).toEqual({ steps: 9, before: 0, rise: …
+       |                                  ^
+    247|     expect(SIP_EASE_MINUS.Donnie).toBeUndefined();
+    248|     expect(moving((x) => sipSharePlusAt(row, x, SIP_EASE_MINUS.Vince))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  14:45:10
+   Duration  5.99s (transform 2.20s, setup 0ms, import 2.78s, tests 2.91s, environment 0ms)
+
+EXIT 1 END 7:45:16 AM

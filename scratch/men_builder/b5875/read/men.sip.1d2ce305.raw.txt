@@ -1,0 +1,73 @@
+TREE 1d2ce305 with what git status shows:  rough b58801683672, film b026b3946d8e, actions.json 947df714ba77, men.sip 740a54ed66e9
+START 7:35:43 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.sip.test.ts
+LISTREAD THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/men.sip.test.ts > Vince's and Donnie's sips over whole nights of seeds 2, 1987 and 3 (B706, B722) > from the grab to the step the glass is back the head is the clip's; the hold is the clip's at every pick-up and set-down; a cut takes the glass home in the hand; the breath is eased off and comes back with no jump
+MEASURED seed 2 Vince: 168 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.000 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 0.4 mm from the clip's (tick 28296 vince.action.sip.1@14, the rim 244.6 mm from them; reported), the rim nearest the lips as drawn 51.3 mm; 7 pick-ups and 7 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 1 cuts with the glass in the hand, the longest way home 5 drawn steps, the glass's largest step in one 0.0 mm (the fastest step of a whole sip 52.7 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 2.33 mm, through the eases 1.78 mm (tick 38884 vince.action.sip.1@3); B5809 (2), the two parts apart through the eases: the rise's own 0.980 mm (tick 60528 vince.action.sip.1@6; bar 1.5), the breath act's 2.000 mm (tick 38884 vince.action.sip.1@3, the share 0.0741 then 0.0000; bar 2.00 less the share, over it by 0.000); the chest's whole step on any drawn step 2.330 mm (tick 33376 vince.action.idle-at-the-table.1@0; bar 2.4)
+MEASURED seed 2 Donnie: 426 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.002 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 5.5 mm from the clip's (tick 20056 donnie.action.sip.2@12, the rim 139.3 mm from them; reported), the rim nearest the lips as drawn 35.4 mm; 19 pick-ups and 19 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 0 cuts with the glass in the hand, the longest way home 0 drawn steps, the glass's largest step in one 0.0 mm (the fastest step of a whole sip 58.7 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 2.90 mm, through the eases 1.66 mm (tick 27952 donnie.action.sip.2@3); B5809 (2), the two parts apart through the eases: the rise's own 1.662 mm (tick 27952 donnie.action.sip.2@3; bar 3), the breath act's 0.000 mm (; bar 2.00 less the share, over it by 0.000); the chest's whole step on any drawn step 2.902 mm (tick 68708 donnie.action.idle-at-the-table.1@0)
+MEASURED seed 1987 Vince: 240 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.000 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 1.3 mm from the clip's (tick 89332 vince.action.sip.2@17, the rim 118.5 mm from them; reported), the rim nearest the lips as drawn 51.4 mm; 10 pick-ups and 10 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 0 cuts with the glass in the hand, the longest way home 0 drawn steps, the glass's largest step in one 0.0 mm (the fastest step of a whole sip 52.7 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 2.29 mm, through the eases 0.99 mm (tick 71096 vince.action.sip.2@6); B5809 (2), the two parts apart through the eases: the rise's own 0.989 mm (tick 71096 vince.action.sip.2@6; bar 1.5), the breath act's 0.000 mm (; bar 2.00 less the share, over it by 0.000); the chest's whole step on any drawn step 2.288 mm (tick 19700 vince.action.idle-at-the-table.1@0; bar 2.4)
+MEASURED seed 1987 Donnie: 586 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.002 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 1.1 mm from the clip's (tick 94660 donnie.action.sip.2@10, the rim 242.3 mm from them; reported), the rim nearest the lips as drawn 35.4 mm; 26 pick-ups and 26 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 1 cuts with the glass in the hand, the longest way home 3 drawn steps, the glass's largest step in one 0.0 mm (the fastest step of a whole sip 58.7 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 2.99 mm, through the eases 1.43 mm (tick 83884 donnie.action.sip.2@3); B5809 (2), the two parts apart through the eases: the rise's own 1.431 mm (tick 83884 donnie.action.sip.2@3; bar 3), the breath act's 0.000 mm (; bar 2.00 less the share, over it by 0.000); the chest's whole step on any drawn step 2.989 mm (tick 57816 donnie.action.idle-at-the-table.1@0)
+MEASURED seed 3 Vince: 96 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.000 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 0.1 mm from the clip's (tick 59520 vince.action.sip.2@20, the rim 51.4 mm from them; reported), the rim nearest the lips as drawn 51.4 mm; 4 pick-ups and 4 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 0 cuts with the glass in the hand, the longest way home 0 drawn steps, the glass's largest step in one 0.0 mm (the fastest step of a whole sip 52.7 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 1.93 mm, through the eases 0.98 mm (tick 38628 vince.action.sip.1@6); B5809 (2), the two parts apart through the eases: the rise's own 0.981 mm (tick 38628 vince.action.sip.1@6; bar 1.5), the breath act's 0.000 mm (; bar 2.00 less the share, over it by 0.000); the chest's whole step on any drawn step 1.928 mm (tick 101172 vince.action.idle-at-the-table.1@0; bar 2.4)
+MEASURED seed 3 Donnie: 616 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.002 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 5.6 mm from the clip's (tick 5016 donnie.action.sip.3@21, the rim 39.9 mm from them; reported), the rim nearest the lips as drawn 35.4 mm; 27 pick-ups and 27 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 2 cuts with the glass in the hand, the longest way home 15 drawn steps, the glass's largest step in one 58.7 mm (the fastest step of a whole sip 58.7 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 3.01 mm, through the eases 1.50 mm (tick 11476 donnie.action.sip.3@35); B5809 (2), the two parts apart through the eases: the rise's own 1.503 mm (tick 11476 donnie.action.sip.3@35; bar 3), the breath act's 0.000 mm (; bar 2.00 less the share, over it by 0.000); the chest's whole step on any drawn step 3.007 mm (tick 97072 donnie.action.show-his-cards.1@8)
+
+ ❯ |unit| tests/men.sip.test.ts (5 tests | 1 failed) 232763ms
+     ✓ the glass goes home by the clip's own steps, one a drawn step, and the hand walks on out past the glass's place (B2623 (1)) 11ms
+     × Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side 10ms
+     ✓ the share is nil 6 steps before the grab, whole from the grab to the step the glass is back, nil 6 steps after, and never jumps 1ms
+     ✓ a drawn step is 4 ticks 0ms
+     ✓ from the grab to the step the glass is back the head is the clip's; the hold is the clip's at every pick-up and set-down; a cut takes the glass home in the hand; the breath is eased off and comes back with no jump  232687ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.sip.test.ts > the way home of a cut sip and the share taken off (src/scenes/men/sip.ts) > Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side
+AssertionError: expected { steps: 9, before: +0, …(1) } to deeply equal { steps: 9, before: +0, …(1) }
+
+- Expected
++ Received
+
+  {
+    "before": 0,
+    "rise": [
+-     0.03,
+-     0.04,
+-     0.04,
+-     0.14833333333333334,
+-     0.14833333333333334,
+-     0.14833333333333334,
+-     0.14833333333333334,
+-     0.14833333333333334,
+-     0.14833333333333334,
++     0.0631,
++     0.0638,
++     0.0642,
++     0.0642,
++     0.146,
++     0.15,
++     0.1487,
++     0.15,
++     0.15,
+    ],
+    "steps": 9,
+  }
+
+ ❯ tests/men.sip.test.ts:192:18
+    190|     const ease = SIP_EASE_MINUS.Vince!;
+    191|     const rise = [0.03, 0.04, 0.04, 0.89 / 6, 0.89 / 6, 0.89 / 6, 0.89…
+    192|     expect(ease).toEqual({ steps: 9, before: 0, rise });
+       |                  ^
+    193|     expect(rise.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12);
+    194|     expect(SIP_EASE_MINUS.Donnie).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  14:35:44
+   Duration  235.99s (transform 2.38s, setup 0ms, import 3.01s, tests 232.76s, environment 0ms)
+
+EXIT 1 END 7:39:40 AM
