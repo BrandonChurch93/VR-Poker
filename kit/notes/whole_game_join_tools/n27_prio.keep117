@@ -1,0 +1,9 @@
+stamp "PR117 begins: B5941 (2): the four found faults again on 3d532969e4cbbdee711ac2e2ff9962a75e84be64 (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t83_co_3d532969 none
+stamp "before F1-F3 drawlines rough: free $(df -m / | tail -1 | awk '{print $4}') MB"
+T0=$(date +%s); VRPOKER_AGENT=whole_game_joiner node pipeline/look/bench/whole_game_join1/drawlines.mjs --tier rough > /tmp/b5941_dl_rough.log 2>&1; stamp "B5941 drawlines rough exit $? ($(( $(date +%s) - T0 )) s; free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+sleep 10
+stamp "before F4 Vince 3x rest film: free $(df -m / | tail -1 | awk '{print $4}') MB"
+mkdir -p /tmp/stills_b5839/3d532969
+T0=$(date +%s); VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5839/stills.mjs --man vince --tier film --out /tmp/stills_b5839/3d532969 > /tmp/stills_b5839/film_3d532969_vince.log 2>&1; stamp "B5941 stills film vince on 3d532969 exit $? ($(( $(date +%s) - T0 )) s; free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+stamp "PR117 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
