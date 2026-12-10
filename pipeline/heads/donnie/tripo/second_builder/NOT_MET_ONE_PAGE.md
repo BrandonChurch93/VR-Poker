@@ -14,6 +14,9 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    A build would be: rule M on the rough's brow points (each moved toward his file's front, less where the seat shows ours nearer).
    It risks: a file red on its own bar before it is drawn; a brow triangle's side is 8.8 mm, so one point carries many cells and
    the two bars pull against each other on the same points; float32 and the page's fit can differ from the count by a px.
+   Counted since (6:38 AM MT, jobs 1081 and 1083; ROUGH_BROWS_ONE_BUILD_WORDS_BARS_FORECAST.md): rule N (as M, one corner made
+   smaller in place of three) gives 802 and 455: red by 12 and 7; 0 px on the seat line; bars 1, 2, 4, 5 read met by count; the
+   px over 8 and the rows are UNKNOWN without a file. Not built.
 2. FILM BROWS. MEASURED: 709 of his points over 3 mm; front cells 533 and 190; seat 26.3, 322 and 187 px (4:11 AM). b3 and b4
    are closed red. By the count rules K, L, M give 359, 358, 358 cells against b4's bar of 357 (red by 2, 1, 1); rule S (along
    the seat's sight) gives 347 and 97 against 357 and 70 (red on his right by 27) and 1 px and 3 and 7 px on the seat line.
@@ -27,6 +30,9 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    A build would be: rule R with each move held to 1.50 mm and the 5 turned triangles' points left out.
    It risks: by the count the seat reads farther at his left, the side the seat sees; the ear trial k1 stays taken back (B5763);
    a turned triangle shows its back.
+   Counted since (6:38 AM MT, job 1084; ROUGH_EARS_ONE_BUILD_WORDS_BARS_FORECAST.md): rule RH (R, each move held to 1.50 mm, a
+   turning triangle held) gives 0 turned over and a greatest move of 1.5 mm, but 53 of his points stay over 3 mm at his left
+   (greatest 3.13 mm) and the seat at 26.3 reads ours nearer over 3 mm in 216 px against 123 at his left. Not built.
 
 ## The others, by name
 

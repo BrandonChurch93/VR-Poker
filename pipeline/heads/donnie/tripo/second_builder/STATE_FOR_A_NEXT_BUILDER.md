@@ -981,3 +981,6 @@ State at 12:29 PM MT, Dec 9:
 - 6:38 AM MT, Dec 10: job 1084 read (132 s): rule RH on the rough ears: bars 2 and 3 met (0 turned over in 34 states; greatest move
   1.5 mm); bar 1 RED at his left (53 points over 3 mm, greatest 3.13 mm; right 0); bars 4 and 5 RED (seat 26.3 ours nearer over
   3 mm at his left 216 against 123; mirrored at his right 314 against 142). In the ears file's last part. Nothing built.
+- 6:38 AM MT, Dec 10: the one page (NOT_MET_ONE_PAGE.md) carries rule N (brows) and rule RH (ears) under items 1 and 3. On my list, not
+  begun: a still tool that holds a state in the page tree of bfa3d3fa (the look's pace there is other; my tool pokes the state).
+  Waiting on no one: the ONE build is the lead's to rule; I build nothing; next queue number 1085.
