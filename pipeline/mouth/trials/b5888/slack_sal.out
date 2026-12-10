@@ -1,0 +1,8 @@
+json text 39,343 B + padding 1 B; spaces after ':' or ',' in the text: 3; the same json written again without them would be 39,343 B (not proposed; said for the size alone)
+bin chunk 3,357,828 B; bytes read by no view 109 (first at 206718, last at 3176199; of them not zero 0)
+views 176; read by no accessor and no image: [168, 169, 170, 171]
+views that begin after view 174's start: [(175, 3351876, 5952)]
+shape lists in the file: 70; sparse 70; sparse rows named in all 104,935; of them with a value of exactly 0 in every part: 1
+   head.001 / viseme_sil / POSITION: sparse, index type 5123, base view no; rows named 1; exactly 0: 1
+   head.001 / sal_laughUpperLip / POSITION: sparse, index type 5123, base view no; rows named 496; exactly 0: 0
+slack_sal.py: a read alone; nothing built or changed
