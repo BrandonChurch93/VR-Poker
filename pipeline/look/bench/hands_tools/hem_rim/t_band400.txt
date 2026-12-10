@@ -1,0 +1,9 @@
+# the sleeves at frame 400 as it stands (F1 way, F3 rms, F2 along, F4 narrow; band = B1), by fold_way_b.py, two outlines of the body each; rough o6_400, film of3
+o6_400, right, the body by colour: 3.3, 10.3, 0.25, 0.28; band 3.8; W 219
+o6_400, right, the outline by hand: 6.2, 12.2, 0.12, 0.42; band 7.8; W 227
+o6_400, left, the body by colour: 4.5, 10.4, 0.21, 0.28; band 7.5; W 228
+o6_400, left, the outline by hand: 11.0, 8.5, 0.31, 0.31; band 5.1; W 173
+of3, right, the body by colour: 3.3, 10.7, 0.25, 0.26; band 7.0; W 220
+of3, right, the outline by hand: 2.0, 13.4, 0.10, 0.41; band 8.6; W 227
+of3, left, the body by colour: 2.2, 10.6, 0.23, 0.27; band 7.2; W 228
+of3, left, the outline by hand: 4.5, 8.7, 0.28, 0.26; band 5.0; W 173

@@ -137,3 +137,12 @@ measured again for this page.
   last 3 px 0.936 to 1.244, the shade 0.257 to 0.592. No bar is moved.
 - The hand in the player's roll and glass in a mail of the first table's builder is the world's starting hand,
   not the hands' rest (REST_PLACE_READ.md in rest_place/). The rest is not moved.
+
+
+## Added 11:09 MT (no row above is taken away)
+
+- The hem at three frames and two tiers (HEM_RIM_PAGE_READ.md, its third section): no one lip by v reads the rim
+  inside on the right cuff on both tiers at frames 400, 833 and 1500; the tiers read 0.03 to 0.08 apart on one form.
+  (H1n), (H3n) stay NOT MET by name. No build.
+- The band's rows at frame 400 as it stands, beside the bars: the band 3.8 to 8.6 against 2.3 on both sleeves and
+  both tiers by two outlines; F1 2.0 to 11.0 against 51.9 to 63.8. B1 and F1 to F4 stay NOT MET by name.

@@ -1,0 +1,6 @@
+as_it_stands, left cuff | rim 1.141, 1.137, 1.137; width 0.031, 0.031, 0.033; last3 0.712, 0.709, 0.711; shade 0.365, 0.354, 0.350; sw 0.024, 0.024, 0.027; teeth 0.140, 0.142, 0.142 | outside: rim, last3, shade
+as_it_stands, right cuff | rim 1.158, 1.154, 1.155; width 0.024, 0.024, 0.027; last3 0.712, 0.707, 0.740; shade 0.327, 0.325, 0.322; sw 0.027, 0.027, 0.024; teeth 0.150, 0.155, 0.156 | outside: rim, width, last3, shade
+u_08_30_18_18, left cuff | rim 1.321, 1.320, 1.324; width 0.024, 0.022, 0.022; last3 1.019, 0.998, 1.007; shade 0.383, 0.383, 0.385; sw 0.020, 0.018, 0.020; teeth 0.099, 0.099, 0.102 | outside: width, sw
+u_08_30_18_18, right cuff | rim 1.398, 1.380, 1.393; width 0.024, 0.022, 0.024; last3 1.091, 1.039, 1.040; shade 0.347, 0.343, 0.347; sw 0.020, 0.018, 0.018; teeth 0.093, 0.086, 0.087 | outside: width, shade, sw
+u_06_28_18_18, left cuff | rim 1.278, 1.289, 1.290; width 0.024, 0.022, 0.022; last3 1.001, 1.045, 1.046; shade 0.387, 0.370, 0.375; sw 0.020, 0.020, 0.020; teeth 0.103, 0.103, 0.105 | outside: rim, width
+u_06_28_18_18, right cuff | rim 1.358, 1.356, 1.356; width 0.022, 0.024, 0.022; last3 1.083, 1.036, 1.031; shade 0.348, 0.347, 0.343; sw 0.020, 0.018, 0.018; teeth 0.098, 0.090, 0.091 | outside: width, shade, sw

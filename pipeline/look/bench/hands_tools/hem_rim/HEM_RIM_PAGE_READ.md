@@ -207,3 +207,55 @@ right cuff has (t_copies.txt, copies2.py).
   0.869 film as it stands, 0.891 and 0.960 to 0.970 with a lip. The views are not alike (H5's left is seen along
   the forearm at W 290; ours is a small cuff seen end on at W 111), and no frame of the take shows our left cuff
   as H5 shows its own ((LC1)). At frame 400, where our left cuff is seen at W 225, its shade reads 0.301 to 0.309.
+
+## Added 11:09 MT: frame 1500 on rough, frame 400 on film, and the sleeves at frame 400 (nothing above is taken away)
+
+All MEASURED by me; pages fed from /tmp; a read (B5780 (2)); beside the bars (their words name frame 833 and the
+right cuff). Three lines a cuff; W by hand: 225, and 125 for the small left cuff of frame 1500. Null and the still
+after all is put back: 0 px each time (t6_1500.txt, tf3_400.txt, fN.py, hf3.sh).
+
+| frame, tier | still | cuff | rim | width | last 3 px | shade |
+|---|---|---|---|---|---|---|
+| 1500, rough | as it stands | right | 1.224, 1.250, 1.246 | 0.029 to 0.031 | 0.794, 0.781, 0.807 | 0.304, 0.312, 0.314 |
+| 1500, rough | u_08_30_18_18 | right | 1.441, 1.433, 1.432 | 0.024 to 0.027 | 1.182, 1.170, 1.165 | 0.333, 0.322, 0.326 |
+| 1500, rough | u_06_28_18_18 | right | 1.399, 1.393, 1.398 | 0.022 to 0.027 | 1.167, 1.154, 1.167 | 0.332, 0.325, 0.322 |
+| 1500, rough | as it stands | left (W 125) | 1.009, 1.004, 0.997 | 0.000 to 0.004 | 0.889, 0.954, 0.897 | 0.646, 0.662, 0.686 |
+| 1500, rough | u_08_30_18_18 | left (W 125) | 0.991, 0.990, 0.991 | 0 | 0.924, 0.919, 0.915 | 0.757, 0.770, 0.812 |
+| 1500, rough | u_06_28_18_18 | left (W 125) | 0.990, 0.986, 0.992 | 0 | 0.919, 0.908, 0.902 | 0.760, 0.781, 0.826 |
+| 400, film | as it stands | left | 1.141, 1.137, 1.137 | 0.031 to 0.033 | 0.712, 0.709, 0.711 | 0.365, 0.354, 0.350 |
+| 400, film | as it stands | right | 1.158, 1.154, 1.155 | 0.024 to 0.027 | 0.712, 0.707, 0.740 | 0.327, 0.325, 0.322 |
+| 400, film | u_08_30_18_18 | left | 1.321, 1.320, 1.324 | 0.022 to 0.024 | 1.019, 0.998, 1.007 | 0.383, 0.383, 0.385 |
+| 400, film | u_08_30_18_18 | right | 1.398, 1.380, 1.393 | 0.022 to 0.024 | 1.091, 1.039, 1.040 | 0.347, 0.343, 0.347 |
+| 400, film | u_06_28_18_18 | left | 1.278, 1.289, 1.290 | 0.022 to 0.024 | 1.001, 1.045, 1.046 | 0.387, 0.370, 0.375 |
+| 400, film | u_06_28_18_18 | right | 1.358, 1.356, 1.356 | 0.022 to 0.024 | 1.083, 1.036, 1.031 | 0.348, 0.347, 0.343 |
+
+Red first:
+- No one form by v reads the rim inside on the right cuff on both tiers at all three frames. u_08_30_18_18: over
+  on rough at frames 400 and 1500 (1.422 to 1.441). u_06_28_18_18: inside on rough at the three frames (1.302 to
+  1.400; at frame 1500 within 0.010 of the bar's end, less than the line's own swing of 0.042) and on film at
+  frame 400 on the right (1.356 to 1.358), 1 of 3 lines under on the left by 0.001; on film at frame 833 it was
+  not read. The tiers read 0.03 to 0.08 apart on the same form, as the Dec 9 trial's two values say they would.
+- The small left cuff of frame 1500 (W 125) reads as that of frame 833 does: no rim (0.986 to 1.009) and the dark
+  line under the hem thinner with a lip (0.646 to 0.686 as it stands, 0.757 to 0.826 with one).
+- As it stands the right cuff's shade reads under 0.360 at frames 400 and 1500 on rough (0.292 to 0.314) and at
+  frame 400 on film (0.322 to 0.327). A lip lifts it by 0.02 to 0.03 and on the
+  right cuff it stays under; the left cuff on film at frame 400 comes inside with one (0.370 to 0.387).
+- The rim's width reads under 0.026 with every lip at frames 400 and 1500 (0.022 to 0.027, 5 to 6 px at W 225); W
+  is by hand, and at W 205 the same px read 0.024 to 0.029.
+
+### The sleeves at frame 400 as it stands (the band's rows, beside the bars; t_band400.txt)
+
+By the bars' own tool (fold_way_b.py), the body taken two ways (by the cloth's colour past the hem's line; by an
+outline by hand). The four numbers are F1, F3, F2, F4 as the tool prints them, then the band.
+
+| tier | sleeve | the body by colour | the outline by hand |
+|---|---|---|---|
+| rough | right | 3.3, 10.3, 0.25, 0.28; band 3.8 | 6.2, 12.2, 0.12, 0.42; band 7.8 |
+| rough | left | 4.5, 10.4, 0.21, 0.28; band 7.5 | 11.0, 8.5, 0.31, 0.31; band 5.1 |
+| film | right | 3.3, 10.7, 0.25, 0.26; band 7.0 | 2.0, 13.4, 0.10, 0.41; band 8.6 |
+| film | left | 2.2, 10.6, 0.23, 0.27; band 7.2 | 4.5, 8.7, 0.28, 0.26; band 5.0 |
+
+- The band reads over 2.3 on both sleeves, both tiers, by either outline (3.8 to 8.6). F1 (2.0 to 11.0 against
+  51.9 to 63.8) and F2 (0.10 to 0.31 against 0.54 to 0.68) read far outside by either outline.
+- The read swings with the outline (the right band 3.8 against 7.8 on rough): F3, F4 and the band's own size at
+  this frame are not held to a place. My outlines by hand are rough; the left one's W reads 173 against 228.
