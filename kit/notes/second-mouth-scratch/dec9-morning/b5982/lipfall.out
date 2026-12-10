@@ -1,0 +1,16 @@
+base.film.1b847a62: shapes laid 12 of 12; lower lip skin points 538, on the middle (x 0.2 +- 10.6 mm, facing the front) 39; the lip's top y -118.11; COLOR_0 0.011 to 1.000
+   band (2 to 9 px under the top): 7 points, paint lum 131.4, normal y +0.24 z +0.91
+   box  (3 to 20 px under the top): 11 points, paint lum 136.3, normal y +0.26 z +0.91
+   PAINT: band over box 0.964. The page as lit: 1.064. The copy: 1.18. So of the page's fall the light carries 1.103 (the page over the paint).
+   by steps of 4 px under the top (points, paint lum, normal y): 0-4: 8, 128.2, +0.10; 4-8: 1, 135.5, +0.51; 8-12: 3, 137.2, +0.38; 12-16: 3, 141.3, +0.28; 16-20: 1, 144.0, -0.27; 20-24: 6, 148.1, -0.43
+   BY FACES: 869 faces, 36 places each; the lip's top y -118.09; band 96.2 mm2, paint lum 132.3, normal y +0.28; box 250.7 mm2, paint lum 138.3, normal y +0.26
+   BY FACES, PAINT: band over box 0.957; the page over the paint 1.112
+   BY FACES, steps of 4 px under the top (mm2, paint lum, normal y): 0-4: 38.3, 128.6, +0.14; 4-8: 51.7, 132.7, +0.27; 8-12: 67.7, 138.0, +0.54; 12-16: 58.2, 141.1, +0.23; 16-20: 58.4, 143.0, -0.04; 20-24: 74.4, 148.1, -0.49
+head.film.ecafd11e: shapes laid 12 of 12; lower lip skin points 1781, on the middle (x 0.2 +- 10.6 mm, facing the front) 43; the lip's top y -117.91; COLOR_0 0.009 to 1.000
+   band (2 to 9 px under the top): 7 points, paint lum 131.4, normal y +0.18 z +0.86
+   box  (3 to 20 px under the top): 11 points, paint lum 136.3, normal y +0.25 z +0.91
+   PAINT: band over box 0.964. The page as lit: 1.064. The copy: 1.18. So of the page's fall the light carries 1.103 (the page over the paint).
+   by steps of 4 px under the top (points, paint lum, normal y): 0-4: 8, 128.2, +0.13; 4-8: 0, nan, +nan; 8-12: 4, 136.8, +0.40; 12-16: 3, 141.3, +0.28; 16-20: 1, 144.0, -0.27; 20-24: 5, 147.5, -0.35
+   BY FACES: 2486 faces, 36 places each; the lip's top y -117.41; band 89.9 mm2, paint lum 131.0, normal y +0.21; box 247.5 mm2, paint lum 137.3, normal y +0.28
+   BY FACES, PAINT: band over box 0.954; the page over the paint 1.115
+   BY FACES, steps of 4 px under the top (mm2, paint lum, normal y): 0-4: 31.2, 128.3, +0.20; 4-8: 52.6, 131.2, +0.24; 8-12: 62.0, 136.8, +0.48; 12-16: 64.0, 140.3, +0.38; 16-20: 55.3, 142.5, +0.00; 20-24: 70.6, 146.4, -0.39
