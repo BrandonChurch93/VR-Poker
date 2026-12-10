@@ -1,0 +1,219 @@
+// SCRATCH PROBE, never committed (the lead's B5576 (3) and (4), Dec 9, 2026). MODE=hands: on the nights of seeds 1987 and 2,
+// rough, the men by steps, at the whole steps listed in /tmp/scratch/p23/hits.json (where the reckoned full walk stands over the
+// 8.0 mm line): the man drawn as the commit draws him, then drawn again with the shoulders' turn of the drawing's last call of
+// `lookPaced` set to the walk's number (the head taking what is left, as `lookPaced` does), and the hands read on both.
+// MODE=cost: every whole-step drawing of the first COST_TICKS ticks of seed 2, timed, with the calls of `lookPaced` in it.
+import { vi } from "vitest";
+const g = vi.hoisted(() => ({ calls: 0, alter: -1, walk: 0, altered: 0 }));
+vi.mock("../src/scenes/men/sip", async (original) => {
+  const real = await original<typeof import("../src/scenes/men/sip")>();
+  const lookPaced = (...a: Parameters<typeof real.lookPaced>): ReturnType<typeof real.lookPaced> => {
+    const r = (real.lookPaced as (...x: unknown[]) => ReturnType<typeof real.lookPaced>)(...a);
+    const i = g.calls++;
+    if (i !== g.alter) return r;
+    g.altered++;
+    const face = a[0];
+    return { ...face, head: { ...face.head, yaw: face.head.yaw + face.shoulders.yaw - g.walk }, shoulders: { yaw: g.walk } };
+  };
+  return { ...real, lookPaced };
+});
+import { readFileSync, writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { beforeAll, describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, reachDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { fanDownAt, holdsGlassAt } from "../src/scenes/men/holds";
+import { registerReach } from "../src/scenes/men/reach";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { TABLE } from "../src/scenes/table/layout";
+import { isMoney, moneySpotOf } from "../src/scenes/table/money";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man";
+import { readTheList } from "../src/sound/testing/listread";
+
+const LABEL = process.env.TRACE_LABEL ?? "";
+const MODE = process.env.PROBE_MODE ?? "hands";
+const COST_TICKS = 24000;
+const K = 4;
+type Who = "Vince" | "Donnie";
+interface Shown { now: { name: string; step: number; as: string }; face: { head: { yaw: number }; shoulders: { yaw: number } } }
+interface Man { drawAt(world: World, tick: number): Shown; root: THREE.Object3D; body: { holds: { L: THREE.Object3D; R: THREE.Object3D } }; clips: ReadonlyMap<string, { steps: number }> }
+interface Hit { tick: number; action: string; since: number; now: string; base: number; walk: number; calls: number }
+const boneOf = (man: Man, name: string): THREE.Object3D => {
+  let found: THREE.Object3D | null = null;
+  man.root.traverse((o) => { if ((o as THREE.Bone).isBone && o.name === name) found = o; });
+  if (!found) throw new Error(`no bone ${name}`);
+  return found;
+};
+const mm = (v: THREE.Vector3): number[] => [v.x, v.y, v.z].map((x) => Math.round(x * 1e6) / 1e3);
+const stage = async (seed: number) => {
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const held = new Map<string, unknown>();
+  const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+  const offs: (() => void)[] = [];
+  const piles: Record<string, unknown> = {};
+  const make = async (who: Who): Promise<Man> => {
+    const f = who.toLowerCase();
+    const b = await parseGlb(repoPath("public", "assets", "men", `${f}-body.rough.glb`));
+    const h = await parseGlb(repoPath("public", "assets", "men", `${f}-head.rough.glb`));
+    const o = { config, body: b.scene, animations: b.animations, tier: "rough", head: headOf(who, "rough", h.scene), lines, stepped: true } as never;
+    const m = who === "Donnie" ? joinDonnie(o) : joinVince(o);
+    if (who === "Donnie") seatDonnie(m as never, config); else seatVince(m as never, config);
+    const r = who === "Donnie" ? reachDonnie(m as never, config) : reachVince(m as never, config);
+    if (!r) throw new Error(`${who}: no reach`);
+    offs.push(registerReach(r));
+    piles[who] = r.piles;
+    return m as unknown as Man;
+  };
+  return { night, w: night.engine.world as World, make, offs, piles };
+};
+
+const hands = async (seed: number): Promise<void> => {
+  const all = JSON.parse(readFileSync("/tmp/scratch/p23/hits.json", "utf8")) as Record<string, Hit[]>;
+  const s = await stage(seed);
+  const out: string[] = [];
+  try {
+    const men: { who: Who; man: Man; L: THREE.Object3D; R: THREE.Object3D; chest: THREE.Object3D; hits: Map<number, Hit> }[] = [];
+    for (const who of ["Vince", "Donnie"] as const) {
+      const man = await s.make(who);
+      men.push({ who, man, L: boneOf(man, "hand_L"), R: boneOf(man, "hand_R"), chest: boneOf(man, "chest"), hits: new Map((all[`rough.${seed}.${who}.steps`] ?? []).map((h) => [h.tick, h])) });
+    }
+    out.push(JSON.stringify({ seed, piles: s.piles, feltY: TABLE.feltY, feltRadius: TABLE.feltRadius, radius: TABLE.radius, railRise: TABLE.railRise }));
+    const ticks = [...new Set(men.flatMap((m) => [...m.hits.keys()]))].sort((a, b) => a - b);
+    const v = new THREE.Vector3();
+    const read = (m: (typeof men)[number], shown: Shown) => {
+      m.man.root.updateMatrixWorld(true);
+      const o: Record<string, unknown> = { yaw: shown.face.shoulders.yaw, headYaw: shown.face.head.yaw, now: `${shown.now.name}@${shown.now.step}` };
+      for (const [k, b] of [["L", m.L], ["R", m.R]] as const) {
+        const p = b.getWorldPosition(new THREE.Vector3());
+        o[k] = mm(p);
+        o[`${k}chest`] = mm(m.chest.worldToLocal(p.clone()));
+        o[`${k}hold`] = mm(m.man.body.holds[k].getWorldPosition(v));
+      }
+      o.chest = mm(m.chest.getWorldPosition(v));
+      o.fanDown = fanDownAt(m.who, shown.now, m.man.clips);
+      o.glass = holdsGlassAt(m.who, shown.now, m.man.clips.get(shown.now.name)?.steps);
+      return o;
+    };
+    let done = 0, notWalk = 0, notSame = 0;
+    for (const t of ticks) {
+      while (s.w.tick < t && !s.w.game.over) s.night.engine.step(Math.min(400, t - s.w.tick));
+      if (s.w.tick !== t) { out.push(JSON.stringify({ seed, tick: t, lost: s.w.tick })); continue; }
+      for (const m of men) {
+        const h = m.hits.get(t);
+        if (!h) continue;
+        const st = s.w.men[m.who];
+        g.calls = 0; g.alter = -1; g.altered = 0;
+        const base = read(m, m.man.drawAt(s.w, t));
+        const calls = g.calls;
+        g.calls = 0; g.alter = calls - 1; g.walk = h.walk; g.altered = 0;
+        const walk = read(m, m.man.drawAt(s.w, t));
+        const callsWalk = g.calls, altered = g.altered;
+        g.calls = 0; g.alter = -1;
+        const again = read(m, m.man.drawAt(s.w, t));
+        const isWalk = altered === 1 && Math.abs((walk.yaw as number) - h.walk) < 1e-9;
+        const same = JSON.stringify(again) === JSON.stringify(base);
+        if (!isWalk) notWalk++;
+        if (!same) notSame++;
+        done++;
+        out.push(JSON.stringify({ seed, who: m.who, tick: t, action: `${st.action}.${st.variant}`, since: st.actionSince, lookSince: st.lookSince, hitBase: h.base, hitWalk: h.walk, calls, callsWalk, altered, isWalk, same, baseAsTrace: Math.abs((base.yaw as number) - h.base) < 1e-9, base, walk }));
+      }
+    }
+    writeFileSync(`/tmp/scratch/p23/${LABEL}.hands.${seed}.jsonl`, out.join("\n") + "\n");
+    console.log(`HANDS ${LABEL} | rough seed ${seed} | ${done} steps read | the walk not drawn as asked on ${notWalk} | the base drawn again not the same on ${notSame}`);
+  } finally {
+    for (const off of s.offs) off();
+  }
+};
+
+const cost = async (seed: number): Promise<void> => {
+  const s = await stage(seed);
+  try {
+    const lines: string[] = [];
+    for (const who of ["Vince", "Donnie"] as const) {
+      const man = await s.make(who);
+      const sNight = await stage(seed);
+      try {
+        // every whole-step drawing, timed alone (performance.now around drawAt), by the calls of lookPaced in it and the step of the action it is
+        const by = new Map<string, { n: number; ms: number }>();
+        const w = sNight.w;
+        for (let i = 0; i < 20; i++) man.drawAt(w, w.tick);
+        while (w.tick < COST_TICKS && !w.game.over) {
+          sNight.night.engine.step(1);
+          const st = w.men[who];
+          if ((w.tick - st.actionSince) % K !== 0) continue;
+          g.calls = 0; g.alter = -1;
+          const t0 = performance.now();
+          man.drawAt(w, w.tick);
+          const ms = performance.now() - t0;
+          const step = Math.floor((w.tick - st.actionSince) / K) + 1;
+          const key = `${st.action === "sip" ? "sip" : "not sip"}|calls ${String(g.calls).padStart(2, "0")}|${step <= 34 ? "steps 1-34" : "steps 35 on"}`;
+          const e = by.get(key) ?? { n: 0, ms: 0 };
+          e.n++; e.ms += ms; by.set(key, e);
+        }
+        let n = 0, ms = 0;
+        for (const e of by.values()) { n += e.n; ms += e.ms; }
+        lines.push(`COST ${LABEL} | ${who} seed ${seed} ticks to ${COST_TICKS} | ${n} whole-step drawings, ${(ms / n).toFixed(3)} ms a drawing`);
+        for (const k of [...by.keys()].sort()) { const e = by.get(k)!; lines.push(`COST ${LABEL} | ${who} | ${k} | ${e.n} drawings | ${(e.ms / e.n).toFixed(3)} ms a drawing | ${e.ms.toFixed(0)} ms in all`); }
+      } finally { for (const off of sNight.offs) off(); }
+    }
+    writeFileSync(`/tmp/scratch/p23/${LABEL}.cost.txt`, lines.join("\n") + "\n");
+    console.log(lines.join("\n"));
+  } finally {
+    for (const off of s.offs) off();
+  }
+};
+
+// B5603 (2): the mm from each of Vince's hands to the pot's things on step 11 of pull-in-the-pot.1, base and walk.
+const POT_TICKS: Record<number, number> = { 1987: 20004, 2: 33676 };
+const pot = async (seed: number): Promise<void> => {
+  const all = JSON.parse(readFileSync("/tmp/scratch/p23/hits.json", "utf8")) as Record<string, Hit[]>;
+  const s = await stage(seed);
+  const out: string[] = [];
+  try {
+    const vince = await s.make("Vince");
+    await s.make("Donnie");
+    const L = boneOf(vince, "hand_L"), R = boneOf(vince, "hand_R");
+    const T = POT_TICKS[seed]!;
+    const h = (all[`rough.${seed}.Vince.steps`] ?? []).find((x) => x.tick === T);
+    if (!h) throw new Error(`no hit at ${T}`);
+    const since = h.since;
+    const v = new THREE.Vector3();
+    const things = () => s.w.things.list.filter((t) => isMoney(t) && (moneySpotOf(t) === "pot" || (t.data.mvKind === "pot" && t.data.mvSeat === "Vince"))).map((t) => {
+      const on = drawnOnMove(s.w, t, s.w.tick);
+      return { id: t.id, kind: t.kind, spot: t.data.spot, mvKind: t.data.mvKind ?? null, mvSeat: t.data.mvSeat ?? null, where: t.where, world: mm(v.set(t.p[0], t.p[1], t.p[2])), drawn: mm(v.set(...((on ? on.p : t.p) as [number, number, number]))), part: on ? (on as { part?: string }).part ?? "on move" : "world" };
+    });
+    const hands = (shown: Shown) => { vince.root.updateMatrixWorld(true); return { yaw: shown.face.shoulders.yaw, now: `${shown.now.name}@${shown.now.step}`, L: mm(L.getWorldPosition(v)), R: mm(R.getWorldPosition(v)), Lhold: mm(vince.body.holds.L.getWorldPosition(v)), Rhold: mm(vince.body.holds.R.getWorldPosition(v)) }; };
+    for (let t = since; t <= T + 40; t += K) {
+      while (s.w.tick < t && !s.w.game.over) s.night.engine.step(Math.min(400, t - s.w.tick));
+      if (s.w.tick !== t) { out.push(JSON.stringify({ seed, tick: t, lost: s.w.tick })); continue; }
+      const st = s.w.men.Vince;
+      g.calls = 0; g.alter = -1; g.altered = 0;
+      const base = hands(vince.drawAt(s.w, t));
+      const row: Record<string, unknown> = { seed, tick: t, action: `${st.action}.${st.variant}`, since: st.actionSince, things: things(), base };
+      if (t === T) {
+        const calls = g.calls;
+        g.calls = 0; g.alter = calls - 1; g.walk = h.walk; g.altered = 0;
+        const walk = hands(vince.drawAt(s.w, t));
+        row.walk = walk; row.isWalk = g.altered === 1 && Math.abs(walk.yaw - h.walk) < 1e-9;
+        g.calls = 0; g.alter = -1;
+        row.same = JSON.stringify(hands(vince.drawAt(s.w, t))) === JSON.stringify(base);
+      }
+      out.push(JSON.stringify(row));
+    }
+    writeFileSync(`/tmp/scratch/p23/${LABEL}.pot.${seed}.jsonl`, out.join("\n") + "\n");
+    console.log(`POT ${LABEL} | rough seed ${seed} | ${out.length} whole steps read from tick ${since} | the step asked ${T}`);
+  } finally {
+    for (const off of s.offs) off();
+  }
+};
+
+describe("B5576 (3), (4): the hands on the walk; the drawing's cost", () => {
+  beforeAll(async () => { expect(LABEL.length).toBeGreaterThan(0); const said = await readTheList(); console.log(`LISTREAD ${said.said}`); });
+  if (MODE === "hands") for (const seed of [1987, 2]) it(`hands, rough seed ${seed}`, async () => { await hands(seed); }, 900_000);
+  if (MODE === "pot") for (const seed of [1987, 2]) it(`pot, rough seed ${seed}`, async () => { await pot(seed); }, 900_000);
+  if (MODE === "cost") it("cost, rough seed 2", async () => { await cost(2); }, 900_000);
+});

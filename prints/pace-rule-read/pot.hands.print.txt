@@ -1,0 +1,77 @@
+THE POT: THE MM FROM EACH OF VINCE'S HANDS TO THE POT'S THINGS ON STEP 11 OF PULL-IN-THE-POT.1, BASE AND WALK
+(the lead's B5603 (2), Dec 9, 2026; written 8:46 PM MT by a clock read; men_glass_holds_builder)
+
+WHAT THIS IS: a count on 16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950 plus one probe file (tests/zz.walkhands.test.ts, laid on the
+clean commit in a worktree of its own and taken off again; sha256 28098c5054713edb3e4cba87017478c3b2246bb010a7ecbcda960bbd1f7e96a1), NOT A PROOF.
+The run: tsc exit 0, 2 passed (2), 24 s; free disk 2,160 MB before, 2,105 MB with the run's tree out, 2,160 MB after.
+The night of each seed (night.first, the made-up player playing), rough, the men by steps with their reaches registered. "Base" is
+the commit's own drawing; "walk" is the same drawing with the look's turn of his shoulders set to the reckoned full walk's turn of
+that step (the same way as prints/pace-rule-read/hands.walk.print.txt); the base drawn again after it is the same on both ticks.
+THE POT'S THINGS: every stack or roll of world.things whose move is stamped kind "pot" for the seat Vince, or whose spot is "pot".
+Its place is where the table draws it on that tick: drawnOnMove (src/scenes/table/onmove.ts line 119) where it answers, else the
+world's own place (src/scenes/table/draw.ts line 1960). The mm are from the wrist (bone hand_L, hand_R) to the thing's place, in
+the room; "flat" is the same without the height.
+
+K5 FOR THE POT, the lead's words: "each hand no farther from the pot's things on the walk than on the base."
+  LEFT HAND: MET on both ticks by this count (nearer to every thing on the walk).
+  RIGHT HAND: NOT MET on both ticks: farther from every one of the pot's things on the walk. From the nearest thing: 78.052 mm on
+  the base, 85.053 mm on the walk (seed 1987, 7.001 mm farther); 73.805 and 81.308 (seed 2, 7.503 mm farther). The most over all
+  the things: 8.199 mm and 8.112 mm farther.
+ALSO READ: on both ticks every thing of the pot is drawn where the world has it (the table asks and Vince's scene gives no steps
+for the kind "pot"; 0.000 mm between the drawn place and the world's), and its spot is already "pile". Step 11 is the step of the
+clip on which the right wrist is nearest a thing (the list below, base only).
+
+seed 1987: 22 whole steps read; lost 0
+  tick 19960 step 0 vince.action.pull-in-the-pot.1@0 things 33 | L nearest 488.4 (stack.You.3 world) | R nearest 582.8 (stack.You.14 world)
+  tick 19964 step 1 vince.action.pull-in-the-pot.1@1 things 33 | L nearest 472.3 (stack.You.3 world) | R nearest 544.5 (stack.You.14 world)
+  tick 19968 step 2 vince.action.pull-in-the-pot.1@2 things 33 | L nearest 433.2 (stack.Vince.2 world) | R nearest 495.2 (stack.Vince.2 world)
+  tick 19972 step 3 vince.action.pull-in-the-pot.1@3 things 33 | L nearest 343.3 (stack.Vince.2 world) | R nearest 346.5 (stack.Vince.2 world)
+  tick 19976 step 4 vince.action.pull-in-the-pot.1@4 things 33 | L nearest 299.3 (stack.Vince.2 world) | R nearest 238.0 (stack.Vince.2 world)
+  tick 19980 step 5 vince.action.pull-in-the-pot.1@5 things 33 | L nearest 277.9 (stack.Donnie.7 world) | R nearest 199.2 (stack.Vince.2 world)
+  tick 19984 step 6 vince.action.pull-in-the-pot.1@6 things 33 | L nearest 274.1 (stack.Donnie.7 world) | R nearest 165.8 (stack.Vince.3 world)
+  tick 19988 step 7 vince.action.pull-in-the-pot.1@7 things 33 | L nearest 283.3 (stack.You.14 world) | R nearest 135.8 (stack.Vince.3 world)
+  tick 19992 step 8 vince.action.pull-in-the-pot.1@8 things 33 | L nearest 303.5 (stack.You.14 world) | R nearest 122.5 (stack.Vince.3 world)
+  tick 19996 step 9 vince.action.pull-in-the-pot.1@9 things 33 | L nearest 306.4 (stack.You.3 world) | R nearest 110.8 (stack.Vince.3 world)
+  tick 20000 step 10 vince.action.pull-in-the-pot.1@10 things 33 | L nearest 311.7 (stack.You.3 world) | R nearest 94.5 (stack.You.11 world)
+  THE STEP ASKED tick 20004 pull in the pot.2 since 19960 step 11 drawn vince.action.pull-in-the-pot.1@11 | things of the pot 33 | walk drawn as asked True | base again the same True | turn base -0.3982 walk -1.4089
+    things by how the table draws them: {'world': 33}; spots ['pile']; mvKind ['pot']; mvSeat ['Vince']
+    drawn place against the world's place, the most over the things: 0.000 mm
+    wrist L: nearest thing base 336.858 mm (stack.You.3, flat 335.604) walk 328.108 mm (stack.You.3, flat 326.820) | mean to all base 435.152 walk 426.099 | farther on the walk from 0 of 33 things, by -7.629 mm at the most | wrist base to walk 9.887 mm
+    wrist R: nearest thing base 78.052 mm (stack.You.11, flat 64.504) walk 85.053 mm (stack.You.11, flat 72.820) | mean to all base 299.991 walk 306.310 | farther on the walk from 33 of 33 things, by 8.199 mm at the most | wrist base to walk 8.397 mm
+  tick 20008 step 12 vince.action.pull-in-the-pot.1@12 things 33 | L nearest 346.2 (stack.Vince.8 world) | R nearest 99.0 (stack.You.2 world)
+  tick 20012 step 13 vince.action.pull-in-the-pot.1@13 things 33 | L nearest 353.0 (stack.Vince.8 world) | R nearest 138.7 (stack.Donnie.6 world)
+  tick 20016 step 14 vince.action.pull-in-the-pot.1@14 things 33 | L nearest 362.6 (stack.Vince.8 world) | R nearest 170.7 (stack.Vince.5 world)
+  tick 20020 step 15 vince.action.pull-in-the-pot.1@15 things 33 | L nearest 367.0 (stack.You.3 world) | R nearest 182.6 (stack.You.14 world)
+  tick 20024 step 16 vince.action.pull-in-the-pot.1@16 things 33 | L nearest 367.0 (stack.You.3 world) | R nearest 182.4 (stack.You.3 world)
+  tick 20028 step 17 vince.action.pull-in-the-pot.1@17 things 33 | L nearest 367.0 (stack.You.3 world) | R nearest 181.3 (stack.Vince.4 world)
+  tick 20032 step 18 vince.action.pull-in-the-pot.1@18 things 33 | L nearest 367.0 (stack.You.3 world) | R nearest 180.5 (stack.Vince.4 world)
+  tick 20036 step 19 vince.action.pull-in-the-pot.1@19 things 33 | L nearest 340.0 (stack.You.12 world) | R nearest 202.8 (stack.Vince.4 world)
+  tick 20040 step 20 vince.action.pull-in-the-pot.1@20 things 33 | L nearest 315.6 (stack.You.12 world) | R nearest 225.5 (stack.You.5 world)
+  tick 20044 step 21 vince.action.pull-in-the-pot.1@21 things 33 | L nearest 300.4 (stack.You.12 world) | R nearest 248.9 (stack.You.5 world)
+seed 2: 22 whole steps read; lost 0
+  tick 33632 step 0 vince.action.pull-in-the-pot.1@0 things 20 | L nearest 501.6 (stack.You.8 world) | R nearest 595.3 (stack.You.8 world)
+  tick 33636 step 1 vince.action.pull-in-the-pot.1@1 things 20 | L nearest 444.1 (stack.You.8 world) | R nearest 508.4 (stack.You.8 world)
+  tick 33640 step 2 vince.action.pull-in-the-pot.1@2 things 20 | L nearest 390.7 (stack.You.8 world) | R nearest 406.6 (stack.You.8 world)
+  tick 33644 step 3 vince.action.pull-in-the-pot.1@3 things 20 | L nearest 369.4 (stack.You.8 world) | R nearest 306.3 (stack.You.8 world)
+  tick 33648 step 4 vince.action.pull-in-the-pot.1@4 things 20 | L nearest 300.1 (stack.Donnie.3 world) | R nearest 227.9 (stack.You.8 world)
+  tick 33652 step 5 vince.action.pull-in-the-pot.1@5 things 20 | L nearest 278.5 (stack.Donnie.3 world) | R nearest 176.5 (stack.You.8 world)
+  tick 33656 step 6 vince.action.pull-in-the-pot.1@6 things 20 | L nearest 273.4 (stack.Donnie.3 world) | R nearest 140.1 (stack.You.8 world)
+  tick 33660 step 7 vince.action.pull-in-the-pot.1@7 things 20 | L nearest 279.6 (stack.Donnie.11 world) | R nearest 124.0 (stack.You.8 world)
+  tick 33664 step 8 vince.action.pull-in-the-pot.1@8 things 20 | L nearest 291.4 (stack.Donnie.11 world) | R nearest 119.8 (stack.You.8 world)
+  tick 33668 step 9 vince.action.pull-in-the-pot.1@9 things 20 | L nearest 307.7 (stack.Donnie.11 world) | R nearest 110.0 (stack.Vince.16 world)
+  tick 33672 step 10 vince.action.pull-in-the-pot.1@10 things 20 | L nearest 302.8 (stack.Vince.17 world) | R nearest 91.3 (stack.Vince.18 world)
+  THE STEP ASKED tick 33676 pull in the pot.2 since 33632 step 11 drawn vince.action.pull-in-the-pot.1@11 | things of the pot 20 | walk drawn as asked True | base again the same True | turn base -0.3982 walk -1.4089
+    things by how the table draws them: {'world': 20}; spots ['pile']; mvKind ['pot']; mvSeat ['Vince']
+    drawn place against the world's place, the most over the things: 0.000 mm
+    wrist L: nearest thing base 331.421 mm (stack.Vince.17, flat 328.552) walk 322.698 mm (stack.Vince.17, flat 319.751) | mean to all base 409.943 walk 401.117 | farther on the walk from 0 of 20 things, by -7.612 mm at the most | wrist base to walk 9.887 mm
+    wrist R: nearest thing base 73.805 mm (stack.Vince.18, flat 65.288) walk 81.308 mm (stack.Vince.18, flat 73.663) | mean to all base 221.814 walk 228.502 | farther on the walk from 20 of 20 things, by 8.112 mm at the most | wrist base to walk 8.397 mm
+  tick 33680 step 12 vince.action.pull-in-the-pot.1@12 things 20 | L nearest 343.2 (stack.Vince.17 world) | R nearest 94.9 (stack.Vince.18 world)
+  tick 33684 step 13 vince.action.pull-in-the-pot.1@13 things 20 | L nearest 353.0 (stack.Vince.17 world) | R nearest 135.2 (stack.Vince.18 world)
+  tick 33688 step 14 vince.action.pull-in-the-pot.1@14 things 20 | L nearest 362.5 (stack.Vince.17 world) | R nearest 169.0 (stack.Vince.18 world)
+  tick 33692 step 15 vince.action.pull-in-the-pot.1@15 things 20 | L nearest 366.1 (stack.Vince.17 world) | R nearest 182.9 (stack.Vince.18 world)
+  tick 33696 step 16 vince.action.pull-in-the-pot.1@16 things 20 | L nearest 365.7 (stack.Donnie.10 world) | R nearest 182.9 (stack.Vince.18 world)
+  tick 33700 step 17 vince.action.pull-in-the-pot.1@17 things 20 | L nearest 365.4 (stack.Vince.0 world) | R nearest 182.9 (stack.Vince.18 world)
+  tick 33704 step 18 vince.action.pull-in-the-pot.1@18 things 20 | L nearest 365.0 (stack.Vince.0 world) | R nearest 182.2 (stack.Vince.5 world)
+  tick 33708 step 19 vince.action.pull-in-the-pot.1@19 things 20 | L nearest 339.4 (stack.Vince.0 world) | R nearest 204.3 (stack.Vince.0 world)
+  tick 33712 step 20 vince.action.pull-in-the-pot.1@20 things 20 | L nearest 319.6 (stack.Vince.0 world) | R nearest 227.1 (stack.Vince.0 world)
+  tick 33716 step 21 vince.action.pull-in-the-pot.1@21 things 20 | L nearest 305.4 (stack.Sal.11 world) | R nearest 250.4 (stack.Vince.0 world)
