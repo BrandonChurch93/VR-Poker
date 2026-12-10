@@ -1,0 +1,78 @@
+wr1.out, the second mouth's builder, Dec 10, by B5965 (4): the trial wr1's bars, read. Rough alone.
+clock at this print: 1:54:52 PM MT; disk 3226 MB, memory 7155 MB
+trial commit 143982d4 (scratch/mouth_builder_second-trial-wr1, the fit alone); trial rough 235c0bdc; bars pushed before the draw in 9eac9794 (b5965/wr1.bars.txt)
+the chain's own clock lines:
+disk 3248 memory 7147 1:44:37 PM
+rows ended: ALL wtJ 4afd7ee6e stray 0 1:50:10 PM 1:50:12 PM memory 7151 disk 3246
+before the far dots draw, trial 235c0bdc 1:50:12 PM memory 7151 disk 3246
+fardots: CAP ended after 88 s; wtJ 4afd7ee6e stray 0 1:51:40 PM  1:51:40 PM memory 7137 disk 3246
+before the stills 1:51:40 PM memory 7137 disk 3246
+stills: ALL stills 11 stray 0 4afd7ee6e 1:54:23 PM 1:54:23 PM memory 7132 disk 3226
+
+RED: (f) NOT MET, 1 row. The trial is CLOSED BY NAME on bar (f).
+(a) MET: near class at ticks 40, 71, 100, 125 = 0, 1, 0, 0 px (the 1 px is triangle 11811's at 445,362); base 0, 15, 7, 0
+(b) MET: dots 6, 1, 4, 2, the same places as the base's; base 6, 1, 4, 2. Clause (b) 0, 4, 1, 2 and the slit 0 at every tick on both.
+(c) MET: 0 holes in 60 poses by 55 eyes; open edges the same sums; loop copies 0.0000 mm off (wr1.read.out)
+(d) MET: the trial's film 1b847a62, cmp the same as the base's
+(e) MET: 0 px outside the box on each of the five stills; twb against base 0 px
+(f) NOT MET: pipeline.mouth.bytes donnie rough, green on bcbbbe7c, red with the trial laid in (the record built/bytes.json holds 695d329a; no pin moved)
+the far-dots file's rows: base Tests  6 failed | 2 passed | 12 skipped (20); trial Tests  5 failed | 3 passed | 12 skipped (20); the row that turned green: the near class at tick 100
+logs kept: /tmp/l11/far_wr1.rough.log, /tmp/t2d/rows.wr1base/, /tmp/t2d/rows.wr1/, /tmp/l11/str/ (22 files), /tmp/l11/drawr.log
+
+== python3 -B /tmp/l10/farlog.py far_wr1.rough.log
+rough tick 40: dots 6 at 503,400 504,404 505,409 506,413 507,418 508,422
+rough tick 71: dots 1 at 448,358
+rough tick 100: dots 4 at 618,424 502,454 511,455 520,456
+rough tick 125: dots 2 at 690,365 617,419
+rough 235c0bdc, tick 40: before the skin's front 0 px, near class 0 px; px named in the line 0
+rough 235c0bdc, tick 71: before the skin's front 1 px, near class 1 px; px named in the line 1
+   triangle 11811 (a sliver of the band by t2_band.py): 1 px, x 445 to 445, y 362 to 362, the skin 1.15 to 1.15 mm behind
+rough 235c0bdc, tick 100: before the skin's front 0 px, near class 0 px; px named in the line 0
+rough 235c0bdc, tick 125: before the skin's front 0 px, near class 0 px; px named in the line 0
+
+== python3 -B wr1_rowcmp.py
+pipeline.mouth.bytes: base 2 passed, 2 failed of 4; trial 1 passed, 3 failed of 4; green on the base and red on the trial: 1; red on the base and green on the trial: 0
+   TURNED RED:  pair byte for byte as pipeline/mouth/built/bytes.json holds it donnie rough: built again from the head pair of 708fd212, the sha256 is the record's and the landed file's :: AssertionError: what the tool writes for donnie rough: expected '235c0bdc9b7c7675bc1c066f39466c398475c…' to be '695d329a66214251ee7bea1022577c12644bd…' // Object.is equality
+scene.donnie.mouth-inside: base 15 passed, 1 failed of 16; trial 15 passed, 1 failed of 16; green on the base and red on the trial: 0; red on the base and green on the trial: 0
+scene.donnie.mouth-tone: base 4 passed, 0 failed of 4; trial 4 passed, 0 failed of 4; green on the base and red on the trial: 0; red on the base and green on the trial: 0
+bar (f): rows green on the base and red on the trial, in all: 1
+
+== t2_rows.sh's own lines, base then trial
+/tmp/t2d/rows.wr1base.out:start wr1base tree bcbbbe7cec31e2bd19432646fd0917d77837c39b stray 0 memory 7145 disk 3110 1:44:42 PM
+/tmp/t2d/rows.wr1base.out:  pipeline.mouth.bytes: passed 2, failed 2, skipped 0, of 4; file errors 0; exit 1; 154 s
+/tmp/t2d/rows.wr1base.out:  scene.donnie.mouth-inside: passed 15, failed 1, skipped 0, of 16; file errors 0; exit 1; 5 s
+/tmp/t2d/rows.wr1base.out:  scene.donnie.mouth-tone: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 5 s
+/tmp/t2d/rows.wr1base.out:end stray 0 memory 7135 disk 3107 1:47:26 PM
+/tmp/t2d/rows.wr1.out:start wr1 tree bcbbbe7cec31e2bd19432646fd0917d77837c39b stray 2 memory 7130 disk 3107 1:47:26 PM
+/tmp/t2d/rows.wr1.out:  pipeline.mouth.bytes: passed 1, failed 3, skipped 0, of 4; file errors 0; exit 1; 153 s
+/tmp/t2d/rows.wr1.out:  scene.donnie.mouth-inside: passed 15, failed 1, skipped 0, of 16; file errors 0; exit 1; 5 s
+/tmp/t2d/rows.wr1.out:  scene.donnie.mouth-tone: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 4 s
+/tmp/t2d/rows.wr1.out:end stray 2 memory 7146 disk 3107 1:50:08 PM
+laid:  M pipeline/mouth/fit/donnie.json  M public/assets/men/donnie-head.rough.glb  rough 235c0bdc
+ALL wtJ 4afd7ee6e stray 0 1:50:10 PM
+
+== python3 -B wr1_pxdiff.py /tmp/l11/str
+wr1 against base, hold_seat26.3: px that differ 12; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 40
+twb against base, hold_seat26.3: px that differ 0; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 0
+wr1 against base, hold_seat70: px that differ 2; outside the box [660, 341, 980, 559]: 0; greatest step in a channel 31
+wr1 against base, laugh_seat26.3: px that differ 18; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 91
+wr1 against base, laugh_seat70: px that differ 4; outside the box [660, 341, 980, 559]: 0; greatest step in a channel 20
+wr1 against base, spoken_seat26.3: px that differ 13; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 29
+where the px that differ lie:
+hold_seat26.3: the 12 px that differ lie at x 760 to 766, y 540 to 555
+hold_seat70: the 2 px that differ lie at x 786 to 787, y 483 to 483
+laugh_seat26.3: the 18 px that differ lie at x 754 to 763, y 532 to 554
+laugh_seat70: the 4 px that differ lie at x 785 to 786, y 478 to 483
+spoken_seat26.3: the 13 px that differ lie at x 766 to 772, y 573 to 581
+the stills' sha256 (not committed):
+bfcfbb06cee45d3c  base_rough_hold_seat26.3.png
+28a9b9689ceb7ad3  base_rough_hold_seat70.png
+58c00ed311d967c9  base_rough_laugh_seat26.3.png
+e04c60e82f2a136d  base_rough_laugh_seat70.png
+b3a7b4df9eab13bf  base_rough_spoken_seat26.3.png
+bfcfbb06cee45d3c  twb_rough_hold_seat26.3.png
+cc149934d9055681  wr1_rough_hold_seat26.3.png
+12543c6a4a21ba1b  wr1_rough_hold_seat70.png
+57767ae3e313087b  wr1_rough_laugh_seat26.3.png
+81fcc12d8a9e06ea  wr1_rough_laugh_seat70.png
+c73dd66e77bc6123  wr1_rough_spoken_seat26.3.png
