@@ -984,3 +984,7 @@ State at 12:29 PM MT, Dec 9:
 - 6:38 AM MT, Dec 10: the one page (NOT_MET_ONE_PAGE.md) carries rule N (brows) and rule RH (ears) under items 1 and 3. On my list, not
   begun: a still tool that holds a state in the page tree of bfa3d3fa (the look's pace there is other; my tool pokes the state).
   Waiting on no one: the ONE build is the lead's to rule; I build nothing; next queue number 1085.
+- 6:59 AM MT, Dec 10 (B5863): the still tool for the joined tip is ring_still_that_names_the_root_on_any_tip.mjs (root named at
+  every place); with --flat use ring_still_root_named_flat_by_bit_planes.mjs and flat_parts_px_in_a_box_by_bit_planes.py. The
+  older tool and flat_parts_px_in_a_box.py name nothing on the tip. Results: B5863_STILL_TOOL_ON_THE_TIP_AND_THE_COLLAR.md.
+  Stills in /dev/shm/rr3/t2 and t3. Next queue number 1088.
