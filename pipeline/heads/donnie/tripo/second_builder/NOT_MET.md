@@ -3643,3 +3643,22 @@ cell has 27 of room against 41 px).
 What it does not say: the same counter on the float32 places read 482 (job 1153), so the counter on a written file is
 forecast at 482; a drawer or the page's fit is not in this count. UNKNOWN without a file.
 Nothing built; no rule worded; no bar named or moved; the ONE build stays unspent; the hairline stays NOT MET by name.
+
+## 4:13 PM MT, Dec 10: the rough hairline: forecast QH4, words pushed BEFORE the count; a count in memory alone, NO build
+
+Why: by job 1155 the forecast QH3 meets its five bars with one cell that has no room (482 against 482) and 7 px within
+0.01 mm outside that cell's line. QH3 meets all five bars by count, so a further rule may be worded (B5863 (1), read as for
+the ears); no build before a ruling.
+THE RULE QH4, in words: rule QH3 as counted (QH, then its passes). Then FURTHER PASSES, at most 8: the four seat reads are
+counted with the moves as they stand; a cell's ROOM is its standing count less its count now; its px BESIDE THE LINE are the
+px now that stand outside its 3 mm line by less than 0.01 mm. A cell is TIGHT if its room is less than its px beside the
+line. If no cell is tight the passes end. Else each px of a tight cell that came (+1), that went (-1) or that stands beside
+the line (+1) is given to the moved places that are corners of the head triangle in front; the moves of the places with a
+gain over 0 are multiplied by 0.75; the holds of QH run again.
+"Room over the px within 0.01 mm" is the rule's own stop, as its 0.75 is. It is NO BAR: the bars are the five of 4:12 AM,
+as they stand, none moved, none reworded.
+STATED beforehand: the further passes make moves smaller, so bar 1 (his seen points over 3 mm 0; over 2 mm not more than
+1,231; the greatest not over 3.00 mm) is the bar most likely to read red; QH2, which took 16 places out, read red there.
+If a bar reads red: I write which and by how much, build nothing, word no further rule of this kind; QH3 stands as the
+forecast that meets by count, with its one cell without room. If every bar reads met: I mail the count beside QH3's; a
+build is the lead's to rule. Tool `hairline_held_move_held_from_the_seats_by_passes_until_each_cell_has_room.py`; job 1156.
