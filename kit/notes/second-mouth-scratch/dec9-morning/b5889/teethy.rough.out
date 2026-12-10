@@ -1,0 +1,6 @@
+base.rough.glb teeth_upper: points 154; bands of x (mm): -40..-30 -30..-15 -15..-5 -5..+5 +5..+15 +15..+30 +30..+40
+   lowest y at rest: -87.30 -89.15 -90.79 -90.79 -90.65 -89.10 -87.44
+   highest y at rest: -71.55 -68.90 -74.54 -76.07 -74.16 -68.57 -71.63
+   shape mouthSmileLeft at 1.00: step dy mean +0.000, least +0.000, most +0.000 mm; dz mean +0.000
+   shape mouthSmileRight at 1.00: step dy mean +0.000, least +0.000, most +0.000 mm; dz mean +0.000
+   lowest y in the peak: -87.73 -89.15 -90.79 -90.79 -90.65 -89.10 -87.44
