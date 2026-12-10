@@ -12,7 +12,7 @@ import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
-import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, pileTurnOf, potPlace, stacksWorth } from "./money";
+import { dollarsWorth, isMoney, isPastLineOf, isPots, moneyOf, moneySpotOf, notePotTaken, pileTurnOf, potPlace, potTakenFrom, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
 import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
 import { hyp2, hyp3 } from "./hyp";
@@ -225,6 +225,12 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
     if (spotOf(t) === "fan") pinchOut(things, id);
     else if (spotOf(t) === "row" || spotOf(t) === "flying") t.data.spot = "loose";
     else if (spotOf(t) === "deck" || spotOf(t) === "discards") { t.data.spot = "loose"; t.data.seat = ""; }
+  }
+  // A piece of the pot (the lead's B5542 (4)): the place it is taken from is kept, to go back to, and the
+  // taking is told once, on this tick: `id` the piece, `on` "pot". Passed from hand to hand it is not told again.
+  if (isPots(t)) {
+    if (t.heldBy === null) things.happened.push({ what: "grabbed", id: t.id, at: [t.p[0], t.p[1], t.p[2]], speed: 0, on: "pot" });
+    notePotTaken(t, yawOf(t.q));
   }
   t.heldBy = side;
   t.where = "hand";
@@ -576,6 +582,19 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
  */
 export const LET_GO_TAKES_PLACE = true;
 /**
+ * A PIECE OF THE POT LET GO GOES BACK (the lead's B5542 (4), Dec 9, 2026: "On his let go the piece goes back to
+ * the heap place it was taken from on the table's way ... and it never rests outside the ring as the pot's").
+ * Whatever speed the hand gave it and whatever place the hand named: the way is letgo.ts's sendTo, to the place
+ * written when it was taken (money.ts, notePotTaken), turned as it lay. False for anything else.
+ */
+const potGoesBack = (things: ThingsSlice, t: Thing, heads?: HeadsSaid): boolean => {
+  if (!isPots(t)) return false;
+  const from = potTakenFrom(t);
+  if (!from) return false;
+  return sendTo(things, t, from.at, qLying(from.yaw), heads);
+};
+
+/**
  * A hand lets the thing `id` go and names the place `at` it sends it to (B1908, 2). The place taken is the
  * one this file's own call answers for `at` (letGoPlace: freePlaceNear with no margin, the men's piles taken
  * for a lying thing): `at` itself where the thing may lie there, else the free place nearest it. The thing goes there on a computed way (letgo.ts, sendTo) and
@@ -587,6 +606,7 @@ export const releaseTo = (things: ThingsSlice, id: string, at: readonly [number,
   if (id === FAN_ID || !Array.isArray(at) || !Number.isFinite(at[0]) || !Number.isFinite(at[1])) return false;
   const t = thingById(things, id);
   if (!t || t.heldBy === null) return false;
+  if (potGoesBack(things, t, heads)) return true;
   const place = letGoPlace(things, id, [at[0], at[1]]);
   if (!place) return false;
   const faceUp = t.kind !== "card" || qTurn(t.q, [0, 1, 0])[1] > 0.6;
@@ -630,6 +650,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
   }
   const t = thingById(things, id);
   if (!t || t.heldBy === null) return;
+  if (potGoesBack(things, t, heads)) return;
   if (layRankingHome(things, t, sv)) return;
   // The roll, the keys, the two cards of words and the player's own glass (the lead's B1295, 3): letgo.ts.
   if (letGo(things, t, sv, sw, homeOf(things, t), undefined, heads)) return;

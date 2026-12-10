@@ -201,7 +201,12 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
     return places.some((at) => hyp2(x - at[0], z - at[1]) <= HEAP_AT_M);
   };
   for (const g of things.list) {
-    if (!g || g === t || g.kind === "card" || g.heldBy !== null) continue;
+    if (!g || g === t || g.kind === "card") continue;
+    // A piece of the pot in the player's hand, or on its way back from it, holds the heap place it was taken
+    // from (potTakenFrom): no later piece is laid there.
+    const taken = potTakenFrom(g);
+    if (taken && (g.heldBy !== null || g.where !== "table")) heapAt.push(taken.at);
+    if (g.heldBy !== null) continue;
     // The ranking card and the house card lie flat and low: no place is taken where the piece would lie nearer
     // than REST_CLEAR_M to one of them (see `free`).
     if (isLow(g.kind)) {
@@ -309,8 +314,87 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   // above; only the order of going is by height. With a hand's steps that do not come earlier for a later
   // piece, no stack then stands drawn in the air over a gap (the lead's B844, 2).
   const byHeight = sends.map((s, i) => ({ s, i })).sort((a, b) => b.s.t.p[1] - a.s.t.p[1] || a.i - b.i);
-  byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
+  // A piece the player's hand still holds (the lead's B5542 (4)): the table ends the hold on this tick, tells it
+  // in one row, and the piece's way begins on the tick after (stepPotOwed), with the stamp and the wait it
+  // would have had. It is the seat's from this tick, as every piece that goes.
+  const owed: { t: Thing; k: number }[] = [];
+  byHeight.forEach(({ s }, k) => {
+    forgetPotTaken(s.t);
+    if (s.t.heldBy === null) return void startPath(s.t, s.to, s.q, tick, clock, { delayTicks: k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) });
+    const t = s.t;
+    t.heldBy = null;
+    t.where = "air";
+    t.v = [0, 0, 0];
+    t.w = [0, 0, 0];
+    t.asleep = true;
+    t.data.path = false;
+    t.data.potOwedTick = (Number.isFinite(tick) ? tick : 0) + 1;
+    t.data.potOwedX = s.to[0];
+    t.data.potOwedZ = s.to[1];
+    t.data.potOwedQx = s.q[0];
+    t.data.potOwedQy = s.q[1];
+    t.data.potOwedQz = s.q[2];
+    t.data.potOwedQw = s.q[3];
+    t.data.potOwedWait = Math.max(0, k * 3 - 1);
+    if (by) {
+      t.data.potOwedSeat = by.seat;
+      t.data.potOwedKind = by.kind;
+      t.data.potOwedNth = k;
+    }
+    things.happened.push({ what: "came_back", id: t.id, at: [t.p[0], t.p[1], t.p[2]], speed: 0, on: "pot" });
+    owed.push({ t, k });
+  });
   if (by) for (const t of went) t.data.mvOf = went.length;
   if (by) stampTop(went);
+  if (by) for (const { t } of owed) t.data.potOwedOf = went.length;
   return stacks - left;
+};
+
+const POT_TAKEN_KEYS = ["potFromX", "potFromZ", "potFromYaw"] as const;
+const POT_OWED_KEYS = ["potOwedTick", "potOwedX", "potOwedZ", "potOwedQx", "potOwedQy", "potOwedQz", "potOwedQw", "potOwedWait", "potOwedSeat", "potOwedKind", "potOwedNth", "potOwedOf"] as const;
+/** Is it a piece of the pot: money that is no seat's, in the heap or on its way there? */
+export const isPots = (t: Readonly<Thing> | undefined | null): boolean => !!t && isMoney(t as Thing) && moneySpotOf(t as Thing) === "pot";
+/**
+ * A PIECE OF THE POT IN THE PLAYER'S HAND GOES BACK WHERE IT WAS (the lead's B5542 (4), Dec 9, 2026; the
+ * script's B9). The heap place a piece of the pot was taken from by a hand, written on the tick it is taken
+ * (queries.ts, hold): where it lay, or where its way to the heap was to end. Null for a piece no hand took.
+ */
+export const potTakenFrom = (t: Readonly<Thing>): { at: Flat; yaw: number } | null => {
+  const x = t.data.potFromX, z = t.data.potFromZ, yaw = t.data.potFromYaw;
+  if (typeof x !== "number" || typeof z !== "number" || !Number.isFinite(x) || !Number.isFinite(z)) return null;
+  return { at: [x, z], yaw: typeof yaw === "number" && Number.isFinite(yaw) ? yaw : 0 };
+};
+/** Writes the place a piece of the pot is taken from; a piece passed from hand to hand keeps its first. */
+export const notePotTaken = (t: Thing, yaw: number): void => {
+  if (potTakenFrom(t) && t.heldBy !== null) return;
+  const onWay = t.data.path === true && Number.isFinite(Number(t.data.toX)) && Number.isFinite(Number(t.data.toZ));
+  t.data.potFromX = onWay ? Number(t.data.toX) : t.p[0];
+  t.data.potFromZ = onWay ? Number(t.data.toZ) : t.p[2];
+  t.data.potFromYaw = yaw;
+};
+const forgetPotTaken = (t: Thing): void => {
+  for (const key of POT_TAKEN_KEYS) if (key in t.data) delete t.data[key];
+};
+/** The way of a piece whose hold the table ended on the pot's push begins: on the tick after (potTo). */
+export const stepPotOwed = (things: ThingsSlice, tick: number, clock: ClockNumbers): void => {
+  for (const t of things.list) {
+    if (!t || typeof t.data?.potOwedTick !== "number" || tick < t.data.potOwedTick) continue;
+    const d = t.data;
+    const to: [number, number] = [Number(d.potOwedX), Number(d.potOwedZ)];
+    const q: Quat = [Number(d.potOwedQx), Number(d.potOwedQy), Number(d.potOwedQz), Number(d.potOwedQw)];
+    const by: MoveBy | null = typeof d.potOwedSeat === "string" ? { seat: d.potOwedSeat as MoveBy["seat"], kind: d.potOwedKind as MoveBy["kind"], nth: Number(d.potOwedNth), of: Number(d.potOwedOf ?? 1) } : null;
+    const wait = Number(d.potOwedWait ?? 0);
+    for (const key of POT_OWED_KEYS) if (key in d) delete d[key];
+    t.asleep = false;
+    startPath(t, to, q, tick, clock, { delayTicks: wait, ...(by ? { by } : {}) });
+    // Its stamp's top: the top of the pieces that went with it, if any still carries the move's stamp; else its own.
+    if (by) {
+      const mate = things.list.find((g) => g && g !== t && g.data?.mvSeat === by.seat && g.data?.mvKind === by.kind && typeof g.data?.mvTx === "number");
+      if (mate) {
+        d.mvTx = mate.data.mvTx!;
+        d.mvTy = mate.data.mvTy!;
+        d.mvTz = mate.data.mvTz!;
+      } else stampTop([t]);
+    }
+  }
 };
