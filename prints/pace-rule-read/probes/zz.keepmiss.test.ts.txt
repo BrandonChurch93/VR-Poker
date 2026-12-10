@@ -1,0 +1,104 @@
+// SCRATCH PROBE (the lead's B5891; after the build's read of tests/men.walk): why an asking of the sum of his head
+// still walks over the bar on the build. The read is tests/men.walk's own (night.first seed 3 to tick 53,360, every
+// 4th tick, rough: two draws, then the sum asked once). `paceKeepUnder` and `paceKeptSame` of src/scenes/men/sip.ts
+// are wrapped; while the sum is asked each call notes whether the keeper was emptied (and which things of the key
+// differed) and why a step was asked fresh. A count on the commit plus one probe file, not a proof. Nothing of src/
+// is changed.
+import { describe, expect, it, vi } from "vitest";
+
+const H = vi.hoisted(() => {
+  const P = { on: false, who: "", tick: 0, n: new Map<string, number>(), first: new Map<string, string>(), ask: { drop: 0, fresh: 0, kept: 0 } };
+  const add = (key: string, text: string): void => {
+    const k = `${P.who} ${key}`;
+    P.n.set(k, (P.n.get(k) ?? 0) + 1);
+    if (!P.first.has(k)) P.first.set(k, `tick ${P.tick}: ${text}`);
+  };
+  return { P, add };
+});
+vi.mock("../src/scenes/men/sip", async (importOriginal) => {
+  const m = (await importOriginal()) as Record<string, unknown>;
+  const under = m.paceKeepUnder as (keeper: { key: string; by: unknown; steps: Map<number, unknown> }, key: string, by?: unknown) => unknown;
+  const same = m.paceKeptSame as (was: { turn: number | null; before: number; band: number; sip: boolean; look: string } | undefined, before: number, band: number, sip: boolean, look: string) => boolean;
+  return {
+    ...m,
+    paceKeepUnder: (keeper: { key: string; by: unknown; steps: Map<number, unknown> }, key: string, by: unknown = null): unknown => {
+      if (H.P.on && (keeper.key !== key || keeper.by !== by)) {
+        H.P.ask.drop++;
+        if (keeper.by !== by) H.add("emptied: the object `by` is another", `${keeper.steps.size} steps held`);
+        if (keeper.key !== key) {
+          let a: unknown[] = [], b: unknown[] = [];
+          try { a = JSON.parse(keeper.key || "[]") as unknown[]; b = JSON.parse(key) as unknown[]; } catch { /* the first key is empty */ }
+          const names = ["seed", "kind", "action", "variant", "actionSince", "actionUntil", "from", "cut", "cutOf", "before", "befores", "homing", "lineId", "lineSince", "lineUntil", "lastLineId", "faceLineId", "faceLineSince", "faceLineUntil", "lookUntil", "lookVariant", "lookFromStand"];
+          const diff = names.filter((_, i) => JSON.stringify(a[i]) !== JSON.stringify(b[i]));
+          H.add(`emptied with ${keeper.steps.size > 0 ? "steps held" : "none held"}: the key differs in [${a.length === 0 ? "all (no key before)" : diff.join(", ")}]`, `${keeper.steps.size} steps held; ${diff.slice(0, 3).map((d) => `${d} ${JSON.stringify(a[names.indexOf(d)])?.slice(0, 90)} -> ${JSON.stringify(b[names.indexOf(d)])?.slice(0, 90)}`).join("; ")}`);
+        }
+      }
+      return under(keeper, key, by);
+    },
+    paceKeptSame: (was: { turn: number | null; before: number; band: number; sip: boolean; look: string } | undefined, before: number, band: number, sip: boolean, look: string): boolean => {
+      const ok = same(was, before, band, sip, look);
+      if (H.P.on) {
+        if (ok) H.P.ask.kept++;
+        else {
+          H.P.ask.fresh++;
+          if (!was) H.add("fresh: no answer held for the step", "");
+          else {
+            const why = [!Object.is(was.before, before) ? "the turn before" : "", !Object.is(was.band, band) ? "the band" : "", was.sip !== sip ? "sip" : "", was.look !== look ? "the look" : ""].filter((x) => x).join(" + ");
+            H.add(`fresh: held, but read under another [${why}]`, `before ${was.before} -> ${before}; band ${was.band} -> ${band}; look ${was.look.slice(0, 120)} -> ${look.slice(0, 120)}`);
+          }
+        }
+      }
+      return ok;
+    },
+  };
+});
+
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headDrawnAt as sumDonnie } from "../src/scenes/donnie/built/headdrawn";
+import { WALKED } from "../src/scenes/men/drawn";
+import { headDrawnAt as sumVince } from "../src/scenes/vince/built/headdrawn";
+import { readTheList } from "../src/sound/testing/listread";
+import { seatMen } from "./men.reach.helpers";
+
+const MEN = ["Vince", "Donnie"] as const;
+describe("probe: why the sum of his head is asked fresh on the build (night.first seed 3 to tick 53,360)", () => {
+  it("counts", async () => {
+    await readTheList();
+    const seated = await seatMen("rough");
+    seated.enter();
+    const night = startNight({ preset: "night.first" as never, seed: 3, mode: "capture", autoplay: true });
+    const asks: Record<string, { n: number; withDrop: number; over: number; overWithDrop: number; fresh: number; kept: number; worst: string; most: number }> = {};
+    for (const who of MEN) asks[who] = { n: 0, withDrop: 0, over: 0, overWithDrop: 0, fresh: 0, kept: 0, worst: "", most: 0 };
+    for (let n = 0; n < 53360 && !(night.engine.world as World).game.over; n++) {
+      night.engine.step(1);
+      const w = night.engine.world as World;
+      if (w.tick % 4 !== 0) continue;
+      for (const who of MEN) {
+        const length = (w.men as unknown as Record<string, { befores?: unknown[] }>)[who]!.befores?.length ?? 0;
+        seated.men[who].drawAt(w, w.tick);
+        seated.men[who].drawAt(w, w.tick);
+        H.P.who = who; H.P.tick = w.tick; H.P.ask = { drop: 0, fresh: 0, kept: 0 };
+        WALKED.starts = 0;
+        H.P.on = true;
+        (who === "Donnie" ? sumDonnie : sumVince)(w, w.tick, config);
+        H.P.on = false;
+        const a = asks[who]!;
+        const over = WALKED.starts > 10 * Math.max(1, length);
+        a.n++; a.fresh += H.P.ask.fresh; a.kept += H.P.ask.kept;
+        if (H.P.ask.drop > 0) a.withDrop++;
+        if (over) { a.over++; if (H.P.ask.drop > 0) a.overWithDrop++; }
+        if (WALKED.starts > a.most) { a.most = WALKED.starts; a.worst = `${WALKED.starts} walks with ${length} in the list, tick ${w.tick}: the keeper emptied ${H.P.ask.drop} times in this asking, ${H.P.ask.fresh} steps asked fresh, ${H.P.ask.kept} answered from the keep`; }
+      }
+    }
+    seated.leave();
+    for (const who of MEN) {
+      const a = asks[who]!;
+      console.log(`KEEPMISS ${who}: ${a.n} askings of the sum; in ${a.withDrop} the keeper was emptied; ${a.over} askings over the bar of 10 walks a start, ${a.overWithDrop} of them with the keeper emptied in the asking; steps asked fresh ${a.fresh}, answered from the keep ${a.kept}; the most: ${a.worst}`);
+    }
+    const rows = [...H.P.n.entries()].sort((x, y) => y[1] - x[1]);
+    for (const [k, n] of rows.slice(0, 40)) console.log(`KEEPMISS WHY ${n} times: ${k}; the first: ${H.P.first.get(k)}`);
+    expect(asks.Vince!.n).toBeGreaterThan(1000);
+  }, 600_000);
+});

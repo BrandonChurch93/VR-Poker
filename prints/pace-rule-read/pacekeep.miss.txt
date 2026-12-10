@@ -1,0 +1,41 @@
+WHY THE SUM OF HIS HEAD STILL WALKS OVER THE BAR ON THE BUILD: WHICH ASKING EMPTIES THE KEEPER
+Written 9:31 AM MT, Dec 10, by the men's glass holds' builder, beside B5913 (4)'s say-so. Nothing built, no mend named.
+
+WHAT THIS IS. A count on the build fa4ce337721544f8a532bbea38eb49cc4b8ff6fe plus one probe file
+(probes/zz.keepmiss.test.ts.txt), not a proof. The read is tests/men.walk's own (night.first seed 3 to tick 53,360,
+every 4th tick, rough: two draws, then the sum asked once); paceKeepUnder and paceKeptSame of sip.ts are wrapped to
+count, nothing of src/ changed. tsc exit 0; 1 passed of 1; 68 s; free 2,099 MB before and after, 2,044 in the run;
+load before 0.98 1.14 1.03.
+
+MEASURED:
+  Vince: 13,340 askings of the sum; the keeper emptied in 347 of them; over the bar of 10 walks a start 120 askings, 120 of
+    them with the keeper emptied in that asking; steps asked fresh 5,544, from the keep 42,277. The most: 129 walks with
+    2 in his list, tick 28,744: the keeper emptied 1 time in that asking, 24 steps asked fresh, 0 from the keep.
+  Donnie: 13,340 askings of the sum; the keeper emptied in 630 of them; over the bar of 10 walks a start 188 askings, 188 of
+    them with the keeper emptied in that asking; steps asked fresh 9,673, from the keep 72,294. The most: 310 walks with
+    14 in his list, tick 51,956: the keeper emptied 1 time in that asking, 17 steps asked fresh, 0 from the keep.
+  EVERY asking of the sum over the bar is one in which the keeper was emptied: 120 of 120 and 188 of 188.
+
+WHAT DIFFERED IN THE KEY WHEN THE KEEPER WAS EMPTIED (MEASURED, the 40 most frequent lines of the probe, by sum; the
+lines past the 40th are not in the sum):
+  Vince: 5,543 times fresh: no answer held
+  Vince: 122 times emptied, key differs in more than one of them
+  Vince: 112 times emptied, key differs in the look only
+  Vince: 45 times emptied, key differs in the line only
+  Vince: 26 times emptied, key differs in the action only
+  Donnie: 9,670 times fresh: no answer held
+  Donnie: 204 times emptied, key differs in more than one of them
+  Donnie: 203 times emptied, key differs in the look only
+  Donnie: 99 times emptied, key differs in the action only
+  Donnie: 79 times emptied, key differs in the line only
+  (look = lookUntil, lookVariant, lookFromStand; line = lineId, lineSince, lineUntil, lastLineId, faceLine...; action =
+  action, variant, actionSince, actionUntil, from, before, befores.)
+
+READ. On this build the keeper of the sum is emptied whenever the key differs from the one its steps were kept under,
+and every asking over the bar is such an asking (on the two most, 24 and 17 steps fresh and 0 from the keep). The things of
+the key that differed are of the man's own slice (his look, his action, his line), as the key was built.
+STATED from this: a key that also holds the talk empties the keeper on more askings, not fewer (talk.speaking
+changes 748 to 1,385 times a night, pacekeep.cost.txt). The two sum rows of the
+walk file (6.45 and 5.15 of the bar on this build) cannot be met by widening the key.
+NOT READ: whether the game's own asking of the sum on the same tick goes through the same keeper, and under which key;
+how long the walk is on each of the askings over the bar beyond the two most. No mend is named.
