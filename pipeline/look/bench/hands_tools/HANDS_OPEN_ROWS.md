@@ -125,3 +125,15 @@ measured again for this page.
   waits on the lead's word.
 - The band on the film page and the creases' bytes in the film's normal picture are in the same file: the creases
   are over the film's byte bar at every depth read (1,104,463 B at a quarter depth against 1,100,000).
+
+
+## Added 10:55 MT (no row above is taken away)
+
+- The hem, read further (HEM_RIM_PAGE_READ.md, its section added today): the form that read inside on both tiers at
+  frame 833 does not carry to frame 400 (the right cuff's rim 1.422 to 1.440 against 1.403). As it stands the shade
+  under the hem reads 0.292 to 0.309 at frame 400 against 0.360, on both cuffs. (H1n) and (H3n) stay NOT MET by
+  name; what (H4n) reads at frame 400 is beside the bars' own words (frame 833, the right cuff) and moves no row.
+- The copies' other seven cuffs, read by the bars' own tools: over all eleven the rim spans 1.267 to 1.403, the
+  last 3 px 0.936 to 1.244, the shade 0.257 to 0.592. No bar is moved.
+- The hand in the player's roll and glass in a mail of the first table's builder is the world's starting hand,
+  not the hands' rest (REST_PLACE_READ.md in rest_place/). The rest is not moved.

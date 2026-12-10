@@ -148,3 +148,62 @@ of H5 reads on the same sums is UNKNOWN: not read.
 hem_switches.patch, mk_src.py, hemtab.py, hemtest.py, where.py, rowsdiff.py, rows2.py, h1.sh to h5.sh, hf.sh,
 hf2.sh, t1.txt to t5.txt, tf.txt, tf2.txt, s5.txt; for the film page: page_draw_film.mjs, film.sh, tilt.py,
 tabf.txt, lean_build_f.patch. No picture is in this folder.
+
+## Added 10:54 MT: another frame, and the copies' other cuffs (nothing above is taken away)
+
+All MEASURED by me; pages fed from /tmp and /tmp copies; a read (B5780 (2)); no bar is called MET and none is moved.
+
+### Red first: the fit does not carry to frame 400
+
+Frame 400 of the same take (both hands at rest), rough, both cuffs, three lines each (the middle of where two stills
+differ, and 4 px above and below), W 225 by hand. The bars' own words name frame 833 and the right cuff, so this is
+beside the bars, not on them (t6_400.txt, f400.py, h6.sh). Null and the still after all is put back: 0 px.
+
+| still | cuff | rim | width | last 3 px | shade | outside |
+|---|---|---|---|---|---|---|
+| as it stands | left | 1.206, 1.211, 1.177 | 0.029 to 0.031 | 0.758, 0.757, 0.730 | 0.301, 0.308, 0.309 | rim, last 3 px, shade |
+| as it stands | right | 1.232, 1.232, 1.244 | 0.027 to 0.029 | 0.777, 0.777, 0.790 | 0.293, 0.296, 0.292 | rim, last 3 px, shade |
+| u_08_30_18_18 | left | 1.397, 1.381, 1.381 | 0.022 to 0.024 | 1.065, 1.087, 1.061 | 0.335, 0.327, 0.341 | width, shade |
+| u_08_30_18_18 | right | 1.422, 1.425, 1.440 | 0.024 to 0.029 | 1.172, 1.161, 1.174 | 0.309, 0.321, 0.312 | rim (over), width, last 3 px (over on 2 of 3), shade |
+| u_06_28_18_18 | left | 1.362, 1.338, 1.352 | 0.022 to 0.024 | 1.059, 1.072, 1.052 | 0.333, 0.330, 0.336 | width, shade |
+| u_06_28_18_18 | right | 1.385, 1.394, 1.400 | 0.024 to 0.027 | 1.164, 1.164, 1.165 | 0.314, 0.317, 0.314 | width (1 of 3), shade |
+
+- The one form that read inside on both tiers at frame 833 (u_08_30_18_18) reads the right cuff's rim over the
+  bar at frame 400 (1.422 to 1.440 against 1.403) and its last 3 px over on 2 of 3 lines. It was a fit to one
+  frame. u_06_28_18_18 keeps rim and last 3 px inside on the right cuff's lines at frame 833 and on both cuffs' lines at
+  frame 400, on rough; on film it was not read at either frame.
+- As it stands the shade under the hem reads 0.292 to 0.309 at frame 400, under the bar's 0.360, on both cuffs:
+  the row that "has to HOLD" holds at frame 833 and not at this frame, before any form. With a lip it reads 0.309
+  to 0.341, nearer the bar and still under it.
+- The width over W hangs on W, which is by hand here: 0.022 at W 225 is 5 px.
+- Frame 1500 was drawn (as it stands, the two forms, null 0 px; 2,676 px differ by a step over 8, greatest 52) and
+  is not read: the lines along its hems are not set.
+
+### The copies' other cuffs (the bars' page says they are not read)
+
+By the bars' own tools (find.py for the line, hem_bars.py for the read), on the /tmp copies. The control: the
+three cuffs of H3 and H4 that the bars read, from hem_places.txt itself, read again to the last place (rim 1.354,
+1.403, 1.307; last 3 px 1.083, 1.164, 1.168; shade 0.403, 0.414, 0.574). W for the six below is held at 316 px
+(the bars' page has 313 to 319); H5's left cuff has its line by hand (10 points) and W 290 by hand, as H5's
+right cuff has (t_copies.txt, copies2.py).
+
+| cuff | rim | width | last 3 px | shade | its width | teeth |
+|---|---|---|---|---|---|---|
+| H3 first | 1.340 | 0.025 | 1.141 | 0.379 | 0.021 | 0.186 |
+| H3 fourth | 1.365 | 0.024 | 1.107 | 0.399 | 0.022 | 0.213 |
+| H3 fifth | 1.328 | 0.025 | 1.129 | 0.405 | 0.021 | 0.189 |
+| H4 second | 1.393 | 0.030 | 1.214 | 0.526 | 0.021 | 0.165 |
+| H4 fourth | 1.390 | 0.027 | 1.179 | 0.508 | 0.021 | 0.147 |
+| H4 fifth | 1.365 | 0.027 | 1.244 | 0.592 | 0.022 | 0.166 |
+| H5 left (W 290) | 1.267 | 0.028 | 1.001 | 0.257 | 0.028 | 0.196 |
+
+- H5's left cuff with the line 5 px to either side: rim 1.243, 1.258; last 3 px 1.003, 0.997; shade 0.256,
+  0.253. With W 260 and 320: rim 1.315, 1.243; last 3 px 1.040, 0.983; shade 0.256, 0.258.
+- Over the eleven cuffs of the three copies the five numbers span: rim 1.267 to 1.403; width 0.024 to 0.034; last
+  3 px 0.936 to 1.244; shade 0.257 to 0.592; teeth 0.147 to 0.273. The bars stand on four of them. Seven of the
+  eleven read outside one bar or another (H3 first, fourth and fifth on width; H4 second, fourth and fifth on last
+  3 px, the fifth on shade too; H5 left on rim and shade). I ask no bar moved; I say what the copies read.
+- H5's left cuff has the deepest dark line under the hem of the eleven (0.257). Ours at frame 833: 0.751 rough,
+  0.869 film as it stands, 0.891 and 0.960 to 0.970 with a lip. The views are not alike (H5's left is seen along
+  the forearm at W 290; ours is a small cuff seen end on at W 111), and no frame of the take shows our left cuff
+  as H5 shows its own ((LC1)). At frame 400, where our left cuff is seen at W 225, its shade reads 0.301 to 0.309.
