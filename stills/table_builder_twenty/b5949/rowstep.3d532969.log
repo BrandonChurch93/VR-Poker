@@ -1,0 +1,55 @@
+HEAD 3d532969e4cbbdee711ac2e2ff9962a75e84be64; the probe is tests/table.rowstep.test.ts of 4f040de2 as tests/zz_rowstep.test.ts; other changes: 0
+START 1:20:55 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+ ❯ |unit| tests/zz_rowstep.test.ts (5 tests | 5 failed) 3943ms
+     × is five places 24 mm apart about (0, 418) mm, not turned 10ms
+     × seed 2: the five dealt cards rest in the row, none through another, none on or through a standing thing 1642ms
+     × seed 3: the five dealt cards rest in the row, none through another, none on or through a standing thing 896ms
+     × seed 5: the five dealt cards rest in the row, none through another, none on or through a standing thing 675ms
+     × seed 8: the five dealt cards rest in the row, none through another, none on or through a standing thing 718ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_rowstep.test.ts > the player's row, 24 mm from card to card (B5880 (2)) > is five places 24 mm apart about (0, 418) mm, not turned
+AssertionError: expected [ 0.074, +0 ] to deeply equal [ 0.024, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0.024,
++   0.074,
+    0,
+  ]
+
+ ❯ tests/zz_rowstep.test.ts:35:27
+     33|   it("is five places 24 mm apart about (0, 418) mm, not turned", () =>…
+     34|     expect(ROWS.You.at).toEqual([0, 0.418]);
+     35|     expect(ROWS.You.step).toEqual([STEP_M, 0]);
+       |                           ^
+     36|     expect(ROWS.You.yaw).toBe(0);
+     37|     for (let slot = 0; slot < 5; slot++) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |unit| tests/zz_rowstep.test.ts > the player's row, 24 mm from card to card (B5880 (2)) > seed 2: the five dealt cards rest in the row, none through another, none on or through a standing thing
+ FAIL  |unit| tests/zz_rowstep.test.ts > the player's row, 24 mm from card to card (B5880 (2)) > seed 3: the five dealt cards rest in the row, none through another, none on or through a standing thing
+ FAIL  |unit| tests/zz_rowstep.test.ts > the player's row, 24 mm from card to card (B5880 (2)) > seed 5: the five dealt cards rest in the row, none through another, none on or through a standing thing
+ FAIL  |unit| tests/zz_rowstep.test.ts > the player's row, 24 mm from card to card (B5880 (2)) > seed 8: the five dealt cards rest in the row, none through another, none on or through a standing thing
+AssertionError: expected 0.3595 to be close to 0.1595, received difference is 0.19999999999999998, but expected 5e-10
+ ❯ tests/zz_rowstep.test.ts:63:26
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  20:20:56
+   Duration  6.43s (transform 1.78s, setup 0ms, import 2.27s, tests 3.94s, environment 0ms)
+
+EXIT 1
+END 1:21:05 PM status 0
+Headset: UNKNOWN
