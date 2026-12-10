@@ -105,4 +105,27 @@ for lab, fov, k, what in STILLS:
         for nm, (yy, xx) in (("the showing skin at (652, 360)", (360, 652)), ("the px (656, 364), skin behind the lips 12 cells and lining", (364, 656))):
             c_ = lin(im[yy, xx]); d_ = c_ - lin(sur); print(f"      {nm} {rgb(im[yy, xx])}: green over red {c_[1] / c_[0]:.3f}, blue over red {c_[2] / c_[0]:.3f}; less the lining: {d_[1] / d_[0]:.3f}, {d_[2] / d_[0]:.3f}")
 print("==== step 3, the four stills of (1) and (2) together (lmB_r70, lmB_r35, k1_r30, k1_r40): " + ", ".join(f"{q} {n}" for q, n in tot.items()))
+# ADDED after the first run (ONE addition, pushed before the rerun; the first print is kept as pale2.first.out and every line above prints as before): the first
+# run found the px whole on triangle 10215 with its middle on it, so no stored colour is carried there. The head's material lays a texture over the stored
+# colour; "flat" in my tools is the stored colour alone. This reads where triangle 10215 and the triangles round it lie in the texture's two layouts, and the
+# texture's own colour there, to say whether the texture can make one px of that triangle pale.
+import struct, json, io
+print("==== 5. ADDED: the texture under triangle 10215 (the file VT95r; no still read)")
+fb = open(VT, "rb").read(); nj_ = struct.unpack("<I", fb[12:16])[0]; J = json.loads(fb[20:20 + nj_]); BIN = fb[20 + nj_ + 8:]; g_ = ns["g"]; acc = g_["acc"]
+nd = [n for n in J["nodes"] if n.get("name") == "head"][0]; pr = J["meshes"][nd["mesh"]]["primitives"][0]; at = pr["attributes"]; U0 = acc(at["TEXCOORD_0"]).astype(float); U1 = acc(at["TEXCOORD_1"]).astype(float); mat = J["materials"][pr["material"]]
+def ar2(U, t): p_, q_, r_ = U[T[t]]; return abs((q_[0] - p_[0]) * (r_[1] - p_[1]) - (r_[0] - p_[0]) * (q_[1] - p_[1])) / 2
+def image(ti):
+    im_ = J["images"][J["textures"][ti]["source"]]; bv = J["bufferViews"][im_["bufferView"]]; raw = BIN[bv.get("byteOffset", 0):bv.get("byteOffset", 0) + bv["byteLength"]]
+    try: return im_.get("mimeType"), np.asarray(Image.open(io.BytesIO(raw)).convert("RGB")).astype(float)
+    except Exception as e: return f"{im_.get('mimeType')} (not opened: {type(e).__name__})", None
+print(f"   the material: {json.dumps(mat)[:400]}")
+lin_t = np.where(kind == 6)[0]; a0 = np.array([ar2(U0, t) for t in lin_t]); a1 = np.array([ar2(U1, t) for t in lin_t]); print(f"   lining triangles {len(lin_t)}: with area in the first layout (over 1e-12) {int((a0 > 1e-12).sum())}, in the second {int((a1 > 1e-12).sum())}; places of the first layout that the lining's rows use: {len(np.unique(np.round(U0[np.unique(T[lin_t])], 6), axis=0))}, of the second: {len(np.unique(np.round(U1[np.unique(T[lin_t])], 6), axis=0))}")
+for nm, key, U in (("the colour texture", mat["pbrMetallicRoughness"].get("baseColorTexture"), U0), ("the normal texture", mat.get("normalTexture"), U0), ("the roughness texture", mat["pbrMetallicRoughness"].get("metallicRoughnessTexture"), U1)):
+    if key is None: print(f"   {nm}: none"); continue
+    U = U1 if key.get("texCoord", 0) == 1 else U0; mime, tx = image(key["index"]); uv = U[T[10215]]
+    s_ = f"   {nm} (layout {key.get('texCoord', 0) + 1}, {mime}" + (f", {tx.shape[1]} x {tx.shape[0]}" if tx is not None else "") + f"): triangle 10215's three rows lie at " + ", ".join(f"({a_:.5f}, {b_:.5f})" for a_, b_ in uv) + f"; area {ar2(U, 10215):.3e}"
+    if tx is not None:
+        h_, w_ = tx.shape[:2]; cols = [tx[min(int(b_ % 1 * h_), h_ - 1), min(int(a_ % 1 * w_), w_ - 1)] for a_, b_ in uv]; x_, y_ = min(int(uv[0][0] % 1 * w_), w_ - 1), min(int(uv[0][1] % 1 * h_), h_ - 1); blk = tx[max(y_ - 4, 0):y_ + 5, max(x_ - 4, 0):x_ + 5].reshape(-1, 3)
+        s_ += "; the texture there " + ", ".join(rgb(c_) for c_ in cols) + f"; the 9 x 9 texels round the first: least {rgb(blk.min(0))}, greatest {rgb(blk.max(0))}"
+    print(s_)
 print("pale2.py: done")
