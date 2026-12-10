@@ -1,0 +1,37 @@
+M1, read 2:04:57 AM on the merge 5647fb2842db1a2daf1a834cb3edab5a588c26a6 (parents 010bfedb68fc9e6fb0690e6cd57d84b8f469d16e and bcbbbe7cec31e2bd19432646fd0917d77837c39b; merge exit 0, no conflict)
+git diff --name-only bcbbbe7c <merge>:
+pipeline/heads/donnie/NOT_TO_LAY.md
+pipeline/heads/donnie/tripo/line_above_the_tooth_tops_on_the_join.json
+git diff --name-only 010bfedb <merge>: 29 paths
+pipeline/mouth/README.md
+pipeline/mouth/built/bytes.json
+pipeline/mouth/built/donnie.film.json
+pipeline/mouth/built/donnie.film.nodes.json
+pipeline/mouth/built/donnie.rough.json
+pipeline/mouth/fit/donnie.json
+pipeline/mouth/fit_mouth.py
+pipeline/mouth/glbio.py
+pipeline/mouth/join_variants.py
+pipeline/mouth/maskhead.py
+pipeline/mouth/piece_before_skin.py
+pipeline/mouth/shape_normals_row.py
+pipeline/mouth/teeth_nodes.py
+pipeline/mouth/teethlip.py
+pipeline/mouth/wedge_count.py
+public/assets/men/donnie-head.film.glb
+public/assets/men/donnie-head.rough.glb
+tests/pipeline.donnie.room.test.ts
+tests/pipeline.mouth.bytes.test.ts
+tests/pipeline.mouth.shapenormals.test.ts
+tests/scene.donnie.mouth-inside.test.ts
+tests/scene.donnie.mouth-rim.test.ts
+tests/scene.donnie.mouth-rows.test.ts
+tests/scene.donnie.mouth-speech.test.ts
+tests/scene.sal.mouth-corner.test.ts
+tests/world.donnie.fardots.test.ts
+tests/world.donnie.mouthpage.test.ts
+tests/world.donnie.pageport.test.ts
+vite.config.ts
+git diff --name-only 708fd212 bcbbbe7c, set against the line above: 0 lines differ
+references/approved between either parent and the merge: 0 and 0 paths
+the merge's files: film 1b847a62 7732964 B, rough 695d329a 3489212 B; fit blob 0e59bdb1
