@@ -1,0 +1,23 @@
+finds12s.py: BARS_f12s.md's three rules from seat 1 at 70 degrees, the scratch trials VT96f (film) and VT95r (rough)
+==== THE WIDEST SPEECH (the bars)
+-- film: the box x 595..695, y 345..410; px in area: lower teeth 68.1, tongue 263.8, lining 549.3
+(P3s) film, the base tree b581e6db: all-lining px 493 (middle luminance 29.7), not judged 0; pale px 2 at x 657..657, y 372..373; the greatest px over its surround 1.82 times: NOT MET (0 pale px)
+(P3s) film, the light's tree 2b6474c1: all-lining px 493 (middle luminance 29.7), not judged 0; pale px 2 at x 657..657, y 372..373; the greatest px over its surround 1.82 times: NOT MET (0 pale px)
+(P6s) film, by the lay (luminance on the base tree): lower teeth 68.1 px in area in 4 groups of cells; apart from the row: 0.39 px in area on 5 px of the still, 0 of them by half or more; the greatest share in one px 0.14; at x 630..654, y 393..395, luminance of those px 107..183: MET (no px by half)
+(P7s) film, by the lay (luminance on the base tree): tongue 263.8 px in area; lining cells in runs of 1 to 4 between two tongue cells: 0.14 px in area on 2 px of the still, 0 of them by half or more; the greatest share in one px 0.09; at x 641..641, y 383..384, luminance of those px 44..54: MET (no px by half)
+-- rough: the box x 595..695, y 345..410; px in area: lower teeth 87.6, tongue 228.7, lining 550.2
+(P3s) rough, the base tree b581e6db: all-lining px 494 (middle luminance 29.5), not judged 0; pale px 0; the greatest px over its surround 1.20 times: MET (0 pale px)
+(P3s) rough, the light's tree 2b6474c1: all-lining px 494 (middle luminance 29.5), not judged 0; pale px 0; the greatest px over its surround 1.20 times: MET (0 pale px)
+(P6s) rough, by the lay (luminance on the base tree): lower teeth 87.6 px in area in 3 groups of cells; apart from the row: 3.42 px in area on 13 px of the still, 3 of them by half or more; the greatest share in one px 0.83; at x 628..656, y 390..392, luminance of those px 71..169: NOT MET (no px by half)
+(P7s) rough, by the lay (luminance on the base tree): tongue 228.7 px in area; lining cells in runs of 1 to 4 between two tongue cells: 0.00 px in area on 0 px of the still, 0 of them by half or more; the greatest share in one px 0.00: MET (no px by half)
+==== THE LAUGH'S PEAK (beside, no bar)
+-- film: the box x 585..680, y 340..400; px in area: lower teeth 39.0, tongue 73.5, lining 193.5
+(P3s) film, the base tree b581e6db: all-lining px 119 (middle luminance 27.0), not judged 0; pale px 14 at x 606..655, y 362..372; the greatest px over its surround 4.91 times
+(P3s) film, the light's tree 2b6474c1: all-lining px 119 (middle luminance 27.0), not judged 0; pale px 14 at x 606..655, y 362..372; the greatest px over its surround 4.91 times
+(P6s) film, by the lay (luminance on the base tree): lower teeth 39.0 px in area in 1 groups of cells; apart from the row: 0.00 px in area on 0 px of the still, 0 of them by half or more; the greatest share in one px 0.00
+(P7s) film, by the lay (luminance on the base tree): tongue 73.5 px in area; lining cells in runs of 1 to 4 between two tongue cells: 0.00 px in area on 0 px of the still, 0 of them by half or more; the greatest share in one px 0.00
+-- rough: the box x 585..680, y 340..400; px in area: lower teeth 45.0, tongue 60.8, lining 210.6
+(P3s) rough, the base tree b581e6db: all-lining px 141 (middle luminance 26.7), not judged 0; pale px 7 at x 644..654, y 362..373; the greatest px over its surround 7.38 times
+(P3s) rough, the light's tree 2b6474c1: all-lining px 141 (middle luminance 26.7), not judged 0; pale px 7 at x 644..654, y 362..373; the greatest px over its surround 7.38 times
+(P6s) rough, by the lay (luminance on the base tree): lower teeth 45.0 px in area in 2 groups of cells; apart from the row: 0.44 px in area on 3 px of the still, 0 of them by half or more; the greatest share in one px 0.30; at x 643..645, y 375..375, luminance of those px 63..166
+(P7s) rough, by the lay (luminance on the base tree): tongue 60.8 px in area; lining cells in runs of 1 to 4 between two tongue cells: 0.00 px in area on 0 px of the still, 0 of them by half or more; the greatest share in one px 0.00
