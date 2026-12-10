@@ -1,0 +1,123 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/reports_beside_their_committed_ones_leaf_by_leaf.py",
+ "old": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/b5910",
+ "new": "/dev/shm/g/b10",
+ "rows": [
+  {
+   "report": "pale_rim.ss.json",
+   "leaves": 143,
+   "leavesThatDiffer": 4,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [
+    {
+     "path": "drawers/ss/file/grey/pagesCommit",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    },
+    {
+     "path": "drawers/ss/file/lit/pagesCommit",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    },
+    {
+     "path": "drawers/ss/his/grey/pagesCommit",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    },
+    {
+     "path": "drawers/ss/his/lit/pagesCommit",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout/commit",
+     "old": "193138884e4fb1c577b0ac08926d2441757014b2",
+     "new": "7a2def4c287fa14ba08bc8967ced9054ab582ef8"
+    }
+   ]
+  },
+  {
+   "report": "wedge.ss.json",
+   "leaves": 114,
+   "leavesThatDiffer": 2,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [
+    {
+     "path": "drawers/ss/head/pagesCommit",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    },
+    {
+     "path": "drawers/ss/his/pagesCommit",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout/commit",
+     "old": "193138884e4fb1c577b0ac08926d2441757014b2",
+     "new": "7a2def4c287fa14ba08bc8967ced9054ab582ef8"
+    }
+   ]
+  },
+  {
+   "report": "laugh.rough.26.ss.lid_edge.json",
+   "leaves": 149,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  },
+  {
+   "report": "laugh.rough.26.ss.lid_edge_lamp_left_out.json",
+   "leaves": 148,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  },
+  {
+   "report": "laugh.rough.13.ss.lid_edge.json",
+   "leaves": 138,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  },
+  {
+   "report": "laugh.rough.13.ss.lid_edge_lamp_left_out.json",
+   "leaves": 144,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  }
+ ]
+}

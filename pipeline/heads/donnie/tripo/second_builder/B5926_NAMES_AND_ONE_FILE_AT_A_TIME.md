@@ -568,3 +568,10 @@ picture's left.
     same. Reports: b5926/new_tip_3d532969/parts_gl/. A read; no head file changed, no page file mended, nothing committed
     to the tip, no bar moved. With points 44 to 51 the rows of b5910 on gl are read whole on 3d532969 but the NAMED film
     file's far eye row (fe.rule.named), not drawn here.
+
+53. (2:40 PM MT, Dec 10; job 1148; MEASURED) On swiftshader, on the scratch tree of the tip at 3d532969, the standing pair: the
+    pale rim, the wedge and dash (rough at rest, his file beside) and the rough laugh's lids (26.3 and 13.3), drawn anew and
+    set leaf by leaf beside their committed reports of bfa3d3fa (b5910/): 6 reports of 6; the only leaves that differ are
+    the page's commit words (pale_rim.ss.json 4 pagesCommit and 1; wedge.ss.json 2 pagesCommit and 1; the four laugh
+    reports 1 each); every other leaf is the same. Reports: b5926/new_tip_3d532969/parts_ss/. A read; no head file changed,
+    no page file mended, nothing committed to the tip, no bar moved.
