@@ -1,0 +1,35 @@
+lips_line_parts.notes.txt -- the lead's B5955 (4), written before the tool is run. No draw, no page; held stills and held page poses alone.
+
+WHAT IS READ. lips_line_rest.py (as pushed, unchanged) sets ONE number against 0.51: R1 = the middle value, over the 11 middle columns x 637..647,
+of sh(x) = 1 - ln(x) / lp(x). Its terms, by its own lines:
+  L        Rec. 709 luma of the still's 8 bit px                  (tool line: L = 0.2126 R + 0.7152 G + 0.0722 B)
+  row      the row of y 363..369 whose mean L over x 637..647 is least   (tool line: row = ys[argmin(L[y, mid].mean())])
+  y1(x)    in column x the row of least L within 2 rows of row (upper at a tie)   (tool line: y1 = c[argmin(L[y, x] for y in c)])
+  ln(x)    L[y1, x], the line's px                                 (tool line: ln.append(L[y1, x]))
+  up(x)    L[y1 - 2, x];  low(x) = L[y1 + 2, x]                    (tool line: lp.append((L[y1 - 2, x] + L[y1 + 2, x]) / 2))
+  lp(x)    (up + low) / 2, "the lips beside"
+  sh(x)    1 - ln / lp                                             (tool line: sh = 1 - ln / lp)
+  share    median of sh over x 637..647                            (tool line: share = float(np.median(sh[13:24])))
+With 11 columns the median IS one column's own sh; that column is named "the middle column" and its own terms are the summary's.
+
+STATES (three), TIERS (two): BARE = the bare rest (film still /tmp/vh/lower4/drawB, rough still /tmp/vh/normals/draw1_rough_placed, poses
+/tmp/vh/pw/restb.<tier>.json); C = the ladder's control (join's rest, press 0.3, bite 0.5; /tmp/vh/joinrest/L_C_<tier>); P00 = press 0, bite 0.5
+(/tmp/vh/joinrest/L_P00_<tier>). Film head 4bcaaff2, rough head b8de1b3f (the clone's files).
+
+TABLE 1, one line a state and tier (the columns, fixed here before the run):
+  state | tier | row y | the 7 row means y 363..369 | middle column x | y1 | ln | up | low | lp | sh = share | bar 0.51 | short by (0.51 - share)
+  | ln that would meet at this lp (0.49 * lp) | ln over it by (levels) | lp that would meet at this ln (ln / 0.49) | lp short of it by (levels)
+  | against film BARE (the one reading that is MET): ln by, up by, low by (levels)
+TABLE 2, one line a column x 637..647 for each state and tier:
+  x | y1 | ln | up | low | lp | sh | ln over 0.49 * lp by | what the px shows by the raster: up px, line px, low px, each as kind:cells of 64
+The kinds are shade_sum.py's NAMES (place_views.py's raster, 8 x 8 cells a px, nearest wins, made from the head file and the state's own page
+pose); the raster draws NO stick, body, room or light, so a px may in the page be behind the stick. Also printed: over the 11 columns the medians of
+ln, up, low, lp (no bar), and how many of the 11 columns have sh no less than 0.51.
+
+CONTROL (must hold or the table is not read): this tool's share for each state and tier equals, to 3 places, the share lips_line_rest.py itself
+prints on the same two stills (the tool is run beside as it is; its records go to /tmp/vh/parts, not into the tree).
+
+MEANINGS. "short by" = 0.51 - share. "ln over by" = how many luma levels the line's px is brighter than the value that meets the bar with the lips
+beside as they are. "lp short by" = how many levels the lips beside are darker than the value that meets the bar with the line as it is. The two
+are the same shortfall said in each term's own levels; which term MOVED is read from the last three columns (against film BARE).
+No bar is made, moved or reworded. No line of the print is cut. Nothing is built on it. No word on how a state reads to the eye.
