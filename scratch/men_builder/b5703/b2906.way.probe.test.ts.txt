@@ -1,0 +1,96 @@
+// PROBE ONLY (the men's builder's NOT MET name B2906), never committed: Vince's (and Donnie's) way home of a cut sip,
+// on the clip's own poses (`pose`, rough, no look, no reach, no cutter mixed in): how far each wrist goes a clip
+// step, and the fewest drawn steps a way can take with no wrist step over 60 mm when clip steps may be strode over
+// (A) anywhere on the way, (B) only where the glass stands again and the hand is empty.
+import * as THREE from "three";
+import { it } from "vitest";
+import { config } from "../src/core/config";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import * as donnie from "../src/scenes/donnie/built/played";
+import { wayHomeOf, type SipRow } from "../src/scenes/men/sip";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { joinVince, seatVince } from "../src/scenes/vince/built/man";
+import * as vince from "../src/scenes/vince/built/played";
+import { readTheList } from "../src/sound/testing/listread";
+
+type Played = typeof vince;
+const BAR = 60;
+const MEN = [
+  { who: "Vince", low: "vince", played: vince as Played, join: (b: { scene: THREE.Object3D; animations: THREE.AnimationClip[] }, head: unknown, lines: unknown) => { const m = joinVince({ config, body: b.scene, animations: b.animations, tier: "rough", head, lines } as never); seatVince(m, config); return m as unknown; } },
+  { who: "Donnie", low: "donnie", played: donnie as unknown as Played, join: (b: { scene: THREE.Object3D; animations: THREE.AnimationClip[] }, head: unknown, lines: unknown) => { const m = joinDonnie({ config, body: b.scene, animations: b.animations, head, lines } as never); seatDonnie(m, config); return m as unknown; } },
+] as const;
+interface Built { pose(name: string, step: number): void; root: THREE.Object3D }
+const short = (name: string): string => name.split(".").slice(-2).join(".");
+
+it("the ways home on the clip's own poses", async () => {
+  await readTheList();
+  for (const who of MEN) {
+    const P = who.played;
+    const held = new Map<string, unknown>();
+    const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+    const b = await parseGlb(repoPath("public", "assets", "men", `${who.low}-body.rough.glb`));
+    const h = await parseGlb(repoPath("public", "assets", "men", `${who.low}-head.rough.glb`));
+    const man = who.join(b as never, headOf(who.who as never, "rough", h.scene), lines) as Built;
+    const parts = ["hand_L", "hand_R"].map((n) => man.root.getObjectByName(n)!);
+    const hold = man.root.getObjectByName(`${who.low}_hold_R`) ?? parts[1]!;
+    const sips: { variant: number; name: string }[] = [];
+    for (let v = 0; v < 8; v++) { const name = P.playedFor("sip", v, P.CLIP_NAMES).name; if (name && !sips.some((s) => s.name === name)) sips.push({ variant: v, name }); }
+    for (const sip of sips) {
+      const row = (P.SIPS as Record<string, SipRow>)[sip.name]!;
+      const at: THREE.Vector3[][] = [];
+      for (let s = 0; s < row.steps; s++) { man.pose(sip.name, s); man.root.updateMatrixWorld(true); at.push([...parts, hold].map((o) => o.getWorldPosition(new THREE.Vector3()))); }
+      const chord = (i: number, j: number): number => Math.max(at[i]![0]!.distanceTo(at[j]![0]!), at[i]![1]!.distanceTo(at[j]![1]!)) * 1000;
+      const own: string[] = [];
+      for (let s = 1; s < row.steps; s++) own.push(`${s}: L ${(at[s]![0]!.distanceTo(at[s - 1]![0]!) * 1000).toFixed(1)} R ${(at[s]![1]!.distanceTo(at[s - 1]![1]!) * 1000).toFixed(1)} hold ${(at[s]![2]!.distanceTo(at[s - 1]![2]!) * 1000).toFixed(1)}`);
+      console.log(`ROW ${who.who} ${short(sip.name)} (variant ${sip.variant}): steps ${row.steps}, grab ${row.grab}, top ${row.top}, lowers ${row.lowers}, back ${row.back}`);
+      console.log(`OWN ${who.who} ${short(sip.name)}: each wrist's and the hold's move into each clip step, mm: ${own.join(" | ")}`);
+      // fewest drawn steps from path[0] to path[L] with no wrist chord over BAR; a stride from index j to i (i > j + 1) only where allowed(j, i)
+      const fewest = (path: number[], allowed: (a: number, b: number) => boolean): { n: number; most: number; stops: number[] } | null => {
+        const L = path.length - 1;
+        const f: number[] = [0], from: number[] = [-1];
+        for (let i = 1; i <= L; i++) {
+          f[i] = Infinity; from[i] = -1;
+          for (let j = i - 1; j >= 0; j--) {
+            if (j < i - 1 && !allowed(path[j]!, path[i]!)) continue;
+            if (j < i - 1 && chord(path[j]!, path[i]!) > BAR) continue;
+            if (f[j]! + 1 < f[i]!) { f[i] = f[j]! + 1; from[i] = j; }
+          }
+        }
+        if (!Number.isFinite(f[L]!)) return null;
+        const stops: number[] = []; let most = 0;
+        for (let i = L; i > 0; i = from[i]!) { stops.unshift(path[i]!); most = Math.max(most, chord(path[from[i]!]!, path[i]!)); }
+        return { n: f[L]!, most, stops };
+      };
+      const byLen: Record<number, number> = {};
+      let longest = 0, longestAt = "", ownMost = 0, ownMostAt = "", aMost = 0, aAt = "", bMost = 0, bAt = "", over18 = 0, aOver18 = 0, bOver18 = 0, walks = 0, cMost = 0, cAt = "", cOver18 = 0;
+      const lines2: string[] = [];
+      for (let c = 0; c < row.steps - 1; c++) {
+        const way = wayHomeOf(row, c);
+        if (!way || way.length === 0) continue;
+        walks++;
+        byLen[way.length] = (byLen[way.length] ?? 0) + 1;
+        const path = [c, ...way];
+        let m = 0; for (let i = 1; i < path.length; i++) { const d = chord(path[i - 1]!, path[i]!); if (d > m) m = d; if (d > ownMost) { ownMost = d; ownMostAt = `after step ${c}, clip steps ${path[i - 1]} to ${path[i]}`; } }
+        if (way.length > longest) { longest = way.length; longestAt = `after step ${c}`; }
+        if (way.length > 18) over18++;
+        const A = fewest(path, () => true)!;
+        // (B): the glass stands again from `back` on (after the top) or at and before `grab` (on the way up, going back down)
+        const B = fewest(path, (a, b2) => (c >= row.top ? a >= row.back && b2 >= row.back : a <= row.grab && b2 <= row.grab))!;
+        if (A.n > aMost) { aMost = A.n; aAt = `after step ${c}: ${A.n} drawn steps, the longest wrist step ${A.most.toFixed(1)} mm, stops ${A.stops.join(" ")}`; }
+        if (B.n > bMost) { bMost = B.n; bAt = `after step ${c}: ${B.n} drawn steps, the longest wrist step ${B.most.toFixed(1)} mm, stops ${B.stops.join(" ")}`; }
+        // (C): strides anywhere but never over the clip's step on which the glass is set down again (`back`) or taken up (`grab`): that step is a stop
+        const C = fewest(path, (a, b2) => !((a < row.back && b2 > row.back) || (a > row.back && b2 < row.back) || (a < row.grab && b2 > row.grab) || (a > row.grab && b2 < row.grab)))!;
+        if (C.n > cMost) { cMost = C.n; cAt = `after step ${c}: ${C.n} drawn steps, the longest wrist step ${C.most.toFixed(1)} mm, stops ${C.stops.join(" ")}`; }
+        if (C.n > 18) cOver18++;
+        if (A.n > 18) aOver18++;
+        if (B.n > 18) bOver18++;
+        lines2.push(`${c}: way ${way.length} (${way[0]} to ${way[way.length - 1]}), its longest wrist step ${m.toFixed(1)}; A ${A.n} (${A.most.toFixed(1)}); B ${B.n} (${B.most.toFixed(1)})`);
+      }
+      console.log(`WAYS ${who.who} ${short(sip.name)}: ${walks} cut points with a way home; ways by length ${Object.entries(byLen).map(([l, n]) => `${l}: ${n}`).join(", ")}; the longest ${longest} (${longestAt}); over 18: ${over18}; the clip's own longest wrist step on any way ${ownMost.toFixed(1)} mm (${ownMostAt})`);
+      console.log(`FEWEST ${who.who} ${short(sip.name)}, no wrist step over ${BAR} mm beyond the clip's own: (A) strides anywhere: the most ${aMost} [${aAt}], cut points still over 18: ${aOver18}; (B) strides only with the glass standing: the most ${bMost} [${bAt}], cut points still over 18: ${bOver18}`);
+      console.log(`FEWESTC ${who.who} ${short(sip.name)}: (C) strides anywhere but the steps of the glass's setting down (${row.back}) and taking up (${row.grab}) are stops: the most ${cMost} [${cAt}], cut points still over 18: ${cOver18}`);
+      console.log(`EACH ${who.who} ${short(sip.name)}: ${lines2.join(" | ")}`);
+    }
+  }
+}, 600_000);

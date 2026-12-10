@@ -1,0 +1,13 @@
+#!/bin/bash
+# B5703 THREE and FOUR: tests/men.pacestep alone on the trial 9e098956 (detached), then the B2906 probe on the merge line's tip.
+cd /home/user/workspace/VR-Poker || exit 1
+H=out/work/men/holds
+git checkout -q --detach 9e098956bdee5bcdac8c26c4fdcfb128607a9099 || { echo "NO CHECKOUT" > $H/b5703.done.txt; exit 1; }
+L=$H/b5703.pacestep.9e098956.raw.txt
+(echo "HEAD $(git rev-parse HEAD)"; echo "BEFORE: $(free -m | sed -n 2p | awk '{print $7}') MB memory available, $(df -m / | tail -1 | awk '{print $4}') MB root free"; echo "TSC START $(TZ=America/Boise date '+%-I:%M:%S %p')"; npx tsc --noEmit -p .; echo "TSC EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')"; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; NO_COLOR=1 npx vitest run --project unit tests/men.pacestep.test.ts; echo "END $? $(TZ=America/Boise date '+%-I:%M:%S %p')") > $L 2>&1
+git checkout -q scratch/men_builder-b5552-merge
+cp out/work/men/b2906.way.probe.test.ts tests/zz_b2906way.test.ts
+L=$H/b2906.way.c999a1d6.raw.txt
+(echo "HEAD $(git rev-parse HEAD)"; echo "BEFORE: $(free -m | sed -n 2p | awk '{print $7}') MB memory available, $(df -m / | tail -1 | awk '{print $4}') MB root free"; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; NO_COLOR=1 npx vitest run --project unit tests/zz_b2906way.test.ts; echo "END $? $(TZ=America/Boise date '+%-I:%M:%S %p')") > $L 2>&1
+rm -f tests/zz_b2906way.test.ts
+echo "ALL DONE $(TZ=America/Boise date '+%-I:%M:%S %p') on $(git rev-parse HEAD) $(git symbolic-ref --short HEAD)" > $H/b5703.done.txt

@@ -1,0 +1,13 @@
+#!/bin/bash
+# B5693: the B5570 four nights again, with the list of shipped lines read first; each tree alone, one after the other.
+cd /home/user/workspace/VR-Poker || exit 1
+H=out/work/men/holds
+for c in 688796ad79b8c74138c05afa92ebc8723840c632 c999a1d6401ee5ef13dd1ec9f42d5b4d0ad87b55; do
+  git checkout -q --detach $c || { echo "NO CHECKOUT $c" >> $H/b5693.nights.list.done.txt; exit 1; }
+  cp out/work/men/b5693.nights.list.probe.test.ts tests/zz_b5693nights.test.ts
+  L=$H/b5693.nights.list.${c:0:8}.raw.txt
+  (echo "HEAD $(git rev-parse HEAD)"; echo "BEFORE: $(free -m | sed -n 2p | awk '{print $7}') MB memory available, $(df -m / | tail -1 | awk '{print $4}') MB root free"; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; NO_COLOR=1 npx vitest run --project unit tests/zz_b5693nights.test.ts; echo "END $? $(TZ=America/Boise date '+%-I:%M:%S %p')"; echo "AFTER: $(free -m | sed -n 2p | awk '{print $7}') MB memory available, $(df -m / | tail -1 | awk '{print $4}') MB root free") > $L 2>&1
+  rm -f tests/zz_b5693nights.test.ts
+done
+git checkout -q scratch/men_builder-b5552-merge
+echo "ALL DONE $(TZ=America/Boise date '+%-I:%M:%S %p') on $(git rev-parse HEAD)" > $H/b5693.nights.list.done.txt
