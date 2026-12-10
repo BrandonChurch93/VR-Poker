@@ -1,0 +1,26 @@
+DRAFT, NOT IN FORCE: THE MOUTH'S CORNERS AT REST. Bars written by /root/vince_head_second, clock read 8:15:52 PM MT, Dec 9, 2026,
+before any tool, print, trial, make or draw for this item exists. It comes into force only by the lead's word, by a words-only
+commit that strikes this heading. No number of mine has been read against any line below.
+
+WHAT IS ASKED (lead's B5571 (10), STATED by the faces' owner through the lead, not read by me): at rest the mouth's corners stand
+above the lip line's middle by 0.053 to 0.089 of the mouth's width; the copy is level. NOT MET by the readers.
+
+HOW IT IS READ (fixed here, before the tool):
+  the view: seat1 at 1280 x 720 (B5066) and the front, each tier, in two rest states (the presets' rest face; the page's rest with
+  every shape 0), and the copy's rest face on a copy in /tmp that is deleted after.
+  the lip line: the dark line between the shut lips; its two ends are the corners; its middle is its point in the column midway
+  between the two ends. A corner's height = (the middle's row less the corner's row) over the px between the two corners; above is +.
+  the tool reads the copy and the placed pair first and prints both (tool and print two commits) before any trial exists.
+
+BARS
+C0  the read holds: the same still read twice gives the same number, and the placed pair's two corners read by the tool fall inside
+    or within 0.015 of the faces' owner's 0.053 to 0.089. If not, the read is not his read: I stop and mail the lead; no trial.
+C1  each corner, each tier, both rest states, from seat1: within 0.015 of the mouth's width of the copy's own height by the same tool.
+    The 0.015 is my allowance with no measured basis and is said so wherever this bar is quoted.
+C2  the mouth's width over the eyes' distance stands no farther from the copy's 1.788 than the placed pair's (1.93 to 2.20, STATED).
+C3  no row that is green on the placed pair is red on the make: tsc exit 0, tests/faces.head.vince whole, gate5 alone, the joiner's three
+    each alone; the toothpick's rows and the holds' two lines read again on the make.
+C4  the film file: 9,989,532 B against 10,000,000 B, spare 10,468 B; the make adds no byte to film.
+C5  a blind sheet through the clerk (one PNG, cells by lot, one null row), when px differ from the seat.
+C6  nothing placed or named before the gate, the sheet, the mails of rule (i) and the lead's word.
+NOT CLAIMED by this item: the width itself, the brows' tilt, the lips' line pale where shut, the laugh's opening height over width.
