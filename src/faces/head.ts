@@ -47,6 +47,9 @@ export interface Head {
     home: THREE.Object3D;
     restTurn: THREE.Quaternion;
     restSize: THREE.Vector3;
+    /** Unlifted hand-carry rest place and turn when OWN_POSE carries `mouthHoldOnly: true` (B5520 (2)). */
+    handRest?: [number, number, number];
+    handRestTurn?: THREE.Quaternion;
     /** null: in the mouth, riding the lip. "L" or "R": in that hand (`moveOwnThing` in body.ts); `applyFace` then leaves it alone. */
     heldBy: "L" | "R" | null;
   } | null;
@@ -82,8 +85,14 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
   const eyeOwn = eyeOwnDegreesOf(man, set);
   // The own thing, by the name of its node. Its ride comes from the file (`extras.rideM` of that node) or not at all.
   const thing = OWN_THING[man] ? root.getObjectByName(OWN_THING[man]!) ?? null : null;
+  let handRest: [number, number, number] | undefined;
+  let handRestTurn: THREE.Quaternion | undefined;
   if (thing && OWN_POSE[man] && ((thing as THREE.Mesh).isMesh || thing.children.length > 0)) {
     const pose = OWN_POSE[man]!;
+    if (pose.mouthHoldOnly) {
+      handRest = [thing.position.x, thing.position.y, thing.position.z];
+      handRestTurn = thing.quaternion.clone();
+    }
     thing.position.set(
       thing.position.x + pose.offsetM[0],
       thing.position.y + pose.offsetM[1],
@@ -148,7 +157,7 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
     eyeRest,
     numbers: eyeOwn ? { ...(own ?? HEAD_NUMBERS_STATED), eyeOwnDegrees: eyeOwn } : own ?? HEAD_NUMBERS_STATED,
     numbersFrom: own ? "file" : "stated",
-    own: thing ? { node: thing, rest: [thing.position.x, thing.position.y, thing.position.z], rideM: rideMOf(thing.userData), home: thing.parent ?? root, restTurn: thing.quaternion.clone(), restSize: thing.scale.clone(), heldBy: null } : null,
+    own: thing ? { node: thing, rest: [thing.position.x, thing.position.y, thing.position.z], rideM: rideMOf(thing.userData), home: thing.parent ?? root, restTurn: thing.quaternion.clone(), restSize: thing.scale.clone(), ...(handRest && handRestTurn ? { handRest, handRestTurn } : {}), heldBy: null } : null,
   };
 };
 

@@ -228,6 +228,12 @@ export const rideWeight = (step: number, row: Readonly<CigarStepsRow> | undefine
   const t = Math.max(0, 1 - Math.min(step - row.out, row.back - 1 - step) / RIDE_IN_HAND.easeSteps);
   return t * t * (3 - 2 * t);
 };
+/** 0 to 1: how much of a mouth-hold-only cigar lift remains during a hand span (B5520 (2): 2-step ease at out..out+1 and back-2..back-1). */
+export const mouthLiftWeight = (step: number, row: Readonly<CigarStepsRow> | undefined): number => {
+  if (!row || !Number.isFinite(step) || step < row.out || step >= row.back) return 1;
+  const d = Math.min(step - row.out, row.back - 1 - step);
+  return d === 0 ? 1 : d === 1 ? 0.5 : 0;
+};
 
 export interface JoinOptions {
   config: ShowcaseConfig;
@@ -1048,6 +1054,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const _ihQ1 = new THREE.Quaternion();
   const _ihS1 = new THREE.Vector3();
   const _ihMat = new THREE.Matrix4();
+  const _mlP = new THREE.Vector3();
+  const _mlQ = new THREE.Quaternion();
+  const _mlRest = new THREE.Matrix4();
+  const _mlCur = new THREE.Matrix4();
+  const _mlDelta = new THREE.Matrix4();
+  const _mlOut = new THREE.Matrix4();
   const cigarInHand = (name: string, step?: number): THREE.Matrix4 => {
     const scaleNow = `${body.mount.scale.x} ${body.mount.scale.y} ${body.mount.scale.z}`;
     if (scaleNow !== inHandAt) {
@@ -1391,6 +1403,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // How much of the lips' ride the cigar keeps in his hand on this frame (RIDE_IN_HAND), and the hand's
     // place for it: both from the performance's step alone.
     const riding = own && want !== "head" && now.as === "PLAYS" ? rideWeight(now.step, cigar[now.name]) : 0;
+    const liftW = own && want !== "head" && now.as === "PLAYS" ? mouthLiftWeight(now.step, cigar[now.name]) : 1;
     // (worked out here, before the action's pose is written: the first call for a performance poses the bones)
     const inHandNow = own && want !== "head" && now.as === "PLAYS" && cigar[now.name] ? cigarInHand(now.name, now.step) : null;
     const handHome = riding > 0 && inHandNow ? _h.copy(inHandNow).multiply(_n.compose(_p0.set(own!.rest[0], own!.rest[1], own!.rest[2]), own!.restTurn, own!.restSize).invert()) : null;
@@ -2220,13 +2233,30 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     order.push("applyFace");
     // In his hand near the take and the return: the rest place plus this frame's ride, by the weight.
+    // B5520 (2): ease out any mouth-hold-only cigar lift over 2 steps inside the hand span (liftW: 1 -> 0.5 -> 0 -> 0.5 -> 1).
+    let handTarget: THREE.Matrix4 | null = null;
     if (handHome && own && own.rideM && own.heldBy !== null) {
       const at = rideOf(own.rest, own.rideM, face.shapes);
       _p0.set(own.rest[0] + (at[0] - own.rest[0]) * riding, own.rest[1] + (at[1] - own.rest[1]) * riding, own.rest[2] + (at[2] - own.rest[2]) * riding);
-      handHome.multiply(_n.compose(_p0, own.restTurn, own.restSize)).decompose(own.node.position, own.node.quaternion, own.node.scale);
+      handTarget = _mlOut.copy(handHome).multiply(_n.compose(_p0, own.restTurn, own.restSize));
     } else if (inHandNow && own && own.heldBy !== null) {
       // In his hand away from them: where the take puts it, by the two files alone.
-      inHandNow.decompose(own.node.position, own.node.quaternion, own.node.scale);
+      handTarget = _mlOut.copy(inHandNow);
+    }
+    if (handTarget && own && own.heldBy !== null) {
+      if (liftW < 1 && own.handRest && own.handRestTurn) {
+        _mlRest.compose(_mlP.set(own.rest[0], own.rest[1], own.rest[2]), own.restTurn, own.restSize);
+        _mlP.set(
+          own.handRest[0] + (own.rest[0] - own.handRest[0]) * liftW,
+          own.handRest[1] + (own.rest[1] - own.handRest[1]) * liftW,
+          own.handRest[2] + (own.rest[2] - own.handRest[2]) * liftW,
+        );
+        _mlQ.copy(own.handRestTurn).slerp(own.restTurn, liftW);
+        _mlCur.compose(_mlP, _mlQ, own.restSize);
+        _mlDelta.copy(_mlRest).invert().multiply(_mlCur);
+        handTarget.multiply(_mlDelta);
+      }
+      handTarget.decompose(own.node.position, own.node.quaternion, own.node.scale);
     }
     applyBody(body, face);
     order.push("applyBody");
