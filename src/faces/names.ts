@@ -30,6 +30,10 @@ export const OWN_POSE: Readonly<
       /** Extra mouth-hold Z lift (rad) around `pivotLocalM` eased out by laugh weight and before hand take (B5539 (4)). */
       readonly mouthExtraTurnZRad?: number;
       readonly pivotLocalM?: readonly [number, number, number];
+      /** B5683 (4) Road 1: mouth-hold inward seating offset (metres, scaled by mouthExtraWeight). */
+      readonly seatOffsetM?: readonly [number, number, number];
+      /** B5683 (4) Road 1: extra mouth-hold jawOpen downward ride (metres at jawOpen=1, scaled by clip weight). */
+      readonly extraJawYM?: number;
       readonly taperInner?: {
         readonly axis: readonly [number, number, number];
         readonly tipScale: number;
@@ -47,6 +51,8 @@ export const OWN_POSE: Readonly<
     mouthHoldOnly: true,
     mouthExtraTurnZRad: (10.5 * Math.PI) / 180,
     pivotLocalM: [-0.012004, -0.001939, 0.006899],
+    seatOffsetM: [-0.0025, 0, -0.0050],
+    extraJawYM: -0.0050,
   },
   Vince: {
     offsetM: [-0.007636, -0.000299, -0.004902],

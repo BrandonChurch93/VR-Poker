@@ -54,6 +54,8 @@ export interface Head {
     baseTurnZRad?: number;
     mouthExtraTurnZRad?: number;
     pivotLocalM?: readonly [number, number, number];
+    seatOffsetM?: readonly [number, number, number];
+    extraJawYM?: number;
     mouthExtraClipWeight?: number;
     /** null: in the mouth, riding the lip. "L" or "R": in that hand (`moveOwnThing` in body.ts); `applyFace` then leaves it alone. */
     heldBy: "L" | "R" | null;
@@ -176,6 +178,8 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
                 baseTurnZRad: OWN_POSE[man]!.turnZRad,
                 mouthExtraTurnZRad: OWN_POSE[man]!.mouthExtraTurnZRad,
                 pivotLocalM: OWN_POSE[man]!.pivotLocalM,
+                ...(OWN_POSE[man]!.seatOffsetM ? { seatOffsetM: OWN_POSE[man]!.seatOffsetM } : {}),
+                ...(OWN_POSE[man]!.extraJawYM ? { extraJawYM: OWN_POSE[man]!.extraJawYM } : {}),
                 mouthExtraClipWeight: 1,
               }
             : {}),
@@ -213,13 +217,21 @@ export const applyFace = (head: Head, face: Face): void => {
     if (head.own.mouthExtraTurnZRad && head.own.pivotLocalM && head.own.handRest && head.own.handRestTurn) {
       const lw = Math.max(0, Math.min(1, face.laughWeight ?? 0));
       const cw = Math.max(0, Math.min(1, head.own.mouthExtraClipWeight ?? 1));
-      const theta = (head.own.baseTurnZRad ?? 0) + head.own.mouthExtraTurnZRad * (1 - lw) * cw;
+      const extraW = (1 - lw) * cw;
+      const theta = (head.own.baseTurnZRad ?? 0) + head.own.mouthExtraTurnZRad * extraW;
       const [px, py] = head.own.pivotLocalM;
       const c = Math.cos(theta);
       const s = Math.sin(theta);
       const dx = px - (px * c - py * s);
       const dy = py - (px * s + py * c);
-      basePos = [head.own.handRest[0] + dx, head.own.handRest[1] + dy, head.own.handRest[2]];
+      const so = head.own.seatOffsetM;
+      const jw = face.shapes.jawOpen ?? 0;
+      const jy = (head.own.extraJawYM ?? 0) * jw * cw;
+      basePos = [
+        head.own.handRest[0] + dx + (so ? so[0] * extraW : 0),
+        head.own.handRest[1] + dy + (so ? so[1] * extraW : 0) + jy,
+        head.own.handRest[2] + (so ? so[2] * extraW : 0),
+      ];
       ownZQuat.setFromAxisAngle(Z_AXIS, theta);
       head.own.node.quaternion.copy(head.own.handRestTurn).multiply(ownZQuat);
       if (!head.own.rideM) head.own.node.position.set(basePos[0], basePos[1], basePos[2]);
