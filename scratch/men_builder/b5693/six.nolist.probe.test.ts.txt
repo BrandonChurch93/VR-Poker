@@ -1,0 +1,20 @@
+// PROBE ONLY (B5693 (6)), never committed: are the plays the looks' bars name by tick there on this tree's nights?
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+const NAMED: Record<number, [string, number][]> = {
+  1987: [["Vince", 29660], ["Donnie", 62232], ["Donnie", 62244], ["Donnie", 31000], ["Donnie", 43168], ["Donnie", 77732], ["Donnie", 86496]],
+  2: [["Donnie", 48068], ["Donnie", 48072], ["Donnie", 48088], ["Donnie", 48100], ["Vince", 29304], ["Donnie", 5564], ["Donnie", 34296], ["Donnie", 40064], ["Donnie", 49156], ["Donnie", 53076], ["Donnie", 68320], ["Donnie", 21488], ["Donnie", 21496], ["Donnie", 21504], ["Sal", 30968], ["Sal", 31056]],
+};
+it("the named plays", () => {
+  for (const seed of [2, 1987]) {
+    const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = night.engine.world as unknown as { tick: number; game: { over: boolean }; men: Record<string, { action: string; variant: number; actionSince: number; lookSince: number; lookAt: string | null; lineId: string | null }> };
+    const want = new Map<number, string[]>();
+    for (const [who, t] of NAMED[seed]!) want.set(t, [...(want.get(t) ?? []), who]);
+    while (!world.game.over) {
+      night.engine.step(1);
+      for (const who of want.get(world.tick) ?? []) { const m = world.men[who]!; console.log(`SEED ${seed} tick ${world.tick} ${who}: ${m.action}.${m.variant} since ${m.actionSince}, look at ${m.lookAt} since ${m.lookSince}, line ${m.lineId}`); }
+    }
+    console.log(`SEED ${seed}: the night is over at tick ${world.tick}`);
+  }
+}, 3_600_000);

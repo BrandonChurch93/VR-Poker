@@ -1,0 +1,128 @@
+HEAD b581e6db7d37679ff6d6a1959c96f95dabb93501
+BEFORE: 7243 MB memory available, 3593 MB root free
+START 11:28:24 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.lip-rim.test.ts > B1705 (3)(a): Sal lower lip jawOpen continuity (no square step; F1 laughing lip curve bar <= 3.0 mm per edge) > film: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8ca5442 had 334 of 767 within 3 mm)
+MEASURED B1705 (3)(a) film: {
+  edgeCount: 1466,
+  maxPartMm: 3.19,
+  over3mm: 2,
+  llAllCount: 1264,
+  llStuck3mmCount: 481
+}
+
+stdout | tests/scene.sal.lip-rim.test.ts > B1705 (3)(a): Sal lower lip jawOpen continuity (no square step; F1 laughing lip curve bar <= 3.0 mm per edge) > rough: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8ca5442 had 294 of 756 within 3 mm)
+MEASURED B1705 (3)(a) rough: {
+  edgeCount: 402,
+  maxPartMm: 2.75,
+  over3mm: 0,
+  llAllCount: 751,
+  llStuck3mmCount: 297
+}
+
+stdout | tests/scene.sal.lip-rim.test.ts > B1705 (3)(b): Sal upper lip inner strip welded to rim (0 px mouth dark seen between strip and rim at rest, smile, laugh peak) > film: 0 px of mouth dark between upper-lip inner strip and rim at rest, smile, and laugh peak
+MEASURED B1705 (3)(b) film: {
+  faceUlCount: 847,
+  stripVertCount: 0,
+  maxRestGapMm: 0,
+  maxSmileGapMm: 0,
+  maxLaughGapMm: 0,
+  darkGapPxRest: 0,
+  darkGapPxSmile: 0,
+  darkGapPxLaugh: 0
+}
+
+stdout | tests/scene.sal.lip-rim.test.ts > B1705 (3)(b): Sal upper lip inner strip welded to rim (0 px mouth dark seen between strip and rim at rest, smile, laugh peak) > rough: 0 px of mouth dark between upper-lip inner strip and rim at rest, smile, and laugh peak
+MEASURED B1705 (3)(b) rough: {
+  faceUlCount: 565,
+  stripVertCount: 0,
+  maxRestGapMm: 0,
+  maxSmileGapMm: 0,
+  maxLaughGapMm: 0,
+  darkGapPxRest: 0,
+  darkGapPxSmile: 0,
+  darkGapPxLaugh: 0
+}
+
+stdout | tests/scene.sal.lip-rim.test.ts > B1705 (3)(c): Sal mouth corner flaps bound to lip (no island of lip skin stands apart at jawOpen 1) > film: 0 lip-skin islands stand apart (> 1.5 mm) from lip at jawOpen 1
+MEASURED B1705 (3)(c) film: { islandCount: 0, standingApartCount: 0, maxJaw1SepMm: 0 }
+
+stdout | tests/scene.sal.lip-rim.test.ts > B1705 (3)(c): Sal mouth corner flaps bound to lip (no island of lip skin stands apart at jawOpen 1) > rough: 0 lip-skin islands stand apart (> 1.5 mm) from lip at jawOpen 1
+MEASURED B1705 (3)(c) rough: { islandCount: 0, standingApartCount: 0, maxJaw1SepMm: 0 }
+
+ ❯ |unit| tests/scene.sal.lip-rim.test.ts (6 tests | 1 failed) 277ms
+     × film: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8ca5442 had 334 of 767 within 3 mm) 62ms
+     ✓ rough: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8ca5442 had 294 of 756 within 3 mm) 11ms
+     ✓ film: 0 px of mouth dark between upper-lip inner strip and rim at rest, smile, and laugh peak 116ms
+     ✓ rough: 0 px of mouth dark between upper-lip inner strip and rim at rest, smile, and laugh peak 42ms
+     ✓ film: 0 lip-skin islands stand apart (> 1.5 mm) from lip at jawOpen 1 38ms
+     ✓ rough: 0 lip-skin islands stand apart (> 1.5 mm) from lip at jawOpen 1 7ms
+stdout | tests/scene.sal.rough-lid-dots-and-crease.test.ts > B2474 (3)(a)-(c): Sal rough outer upper-lid dots, lid-meet crease, and seat-distance openings > B2474 (3)(a): rough outer upper-lid albedo has 0 dark dot dips (> 6 lum below 5x5 median) and smooth normals (p95 <= 30)
+MEASURED B2474 (3)(a) rough outer upper lid: R(dip>6=1, maxDip=45.7, minLum=83.8, med=130.9, normP95=3.2) L(dip>6=5, maxDip=45.5, minLum=82.7, med=130.9, normP95=3.2)
+
+stdout | tests/scene.sal.rough-lid-dots-and-crease.test.ts > B2474 (3)(a)-(c): Sal rough outer upper-lid dots, lid-meet crease, and seat-distance openings > B2474 (3)(b): rough upper-lid meeting rim carries a dark lash-line crease (p10 <= 98 lum, contrast >= 28 lum, min >= 45 lum)
+MEASURED B2474 (3)(b) upper-lid meeting rim: film L(p10=75.9, med=124.6, contrast=48.8) R(p10=87.7, med=125.4, contrast=37.7) | rough L(min=87.3, p10=87.3, med=130.9, contrast=43.5) R(min=129.7, p10=129.7, med=130.8, contrast=1.1)
+
+stdout | tests/scene.sal.rough-lid-dots-and-crease.test.ts > B2474 (3)(a)-(c): Sal rough outer upper-lid dots, lid-meet crease, and seat-distance openings > B2474 (3)(c): seat-distance (1x = 70 deg) eye opening decreases monotonically across w = 0.25, 0.50, 0.75, 1.00 on both tiers
+MEASURED B2474 (3)(c) film 1x seat openings: w=0.00(L=3px/9.74mm, R=3.18px/10.32mm) w=0.25(L=2.21px/7.18mm, R=2.37px/7.71mm) w=0.50(L=1.43px/4.63mm, R=1.53px/4.98mm) w=0.75(L=0.64px/2.07mm, R=0.69px/2.25mm) w=1.00(L=0px/0mm, R=0px/0mm)
+MEASURED B2474 (3)(c) rough 1x seat openings: w=0.00(L=2.98px/9.69mm, R=2.62px/8.52mm) w=0.25(L=2.23px/7.23mm, R=1.93px/6.27mm) w=0.50(L=1.46px/4.75mm, R=1.24px/4.02mm) w=0.75(L=0.7px/2.27mm, R=0.54px/1.77mm) w=1.00(L=0px/0mm, R=0px/0mm)
+
+ ❯ |unit| tests/scene.sal.rough-lid-dots-and-crease.test.ts (3 tests | 2 failed) 21ms
+     × B2474 (3)(a): rough outer upper-lid albedo has 0 dark dot dips (> 6 lum below 5x5 median) and smooth normals (p95 <= 30) 17ms
+     × B2474 (3)(b): rough upper-lid meeting rim carries a dark lash-line crease (p10 <= 98 lum, contrast >= 28 lum, min >= 45 lum) 1ms
+     ✓ B2474 (3)(c): seat-distance (1x = 70 deg) eye opening decreases monotonically across w = 0.25, 0.50, 0.75, 1.00 on both tiers 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/scene.sal.lip-rim.test.ts > B1705 (3)(a): Sal lower lip jawOpen continuity (no square step; F1 laughing lip curve bar <= 3.0 mm per edge) > film: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8ca5442 had 334 of 767 within 3 mm)
+AssertionError: expected 3.19 to be less than or equal to 3
+ ❯ tests/scene.sal.lip-rim.test.ts:117:25
+    115|     const m = measureLowerLipJawStep(path.resolve("public/assets/men/s…
+    116|     console.log("MEASURED B1705 (3)(a) film:", m);
+    117|     expect(m.maxPartMm).toBeLessThanOrEqual(MAX_EDGE_PART_MM);
+       |                         ^
+    118|     expect(m.over3mm).toBe(0);
+    119|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/scene.sal.rough-lid-dots-and-crease.test.ts > B2474 (3)(a)-(c): Sal rough outer upper-lid dots, lid-meet crease, and seat-distance openings > B2474 (3)(a): rough outer upper-lid albedo has 0 dark dot dips (> 6 lum below 5x5 median) and smooth normals (p95 <= 30)
+AssertionError: rough R outer upper lid dark dot px (dip > 6 lum): expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/scene.sal.rough-lid-dots-and-crease.test.ts:192:75
+    190|       `L(dip>6=${L.dipGt6}, maxDip=${L.maxDip.toFixed(1)}, minLum=${L.…
+    191|     );
+    192|     expect(R.dipGt6, "rough R outer upper lid dark dot px (dip > 6 lum…
+       |                                                                           ^
+    193|     expect(L.dipGt6, "rough L outer upper lid dark dot px (dip > 6 lum…
+    194|     expect(R.normP95, "rough R outer upper lid normal p95 dev").toBeLe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| tests/scene.sal.rough-lid-dots-and-crease.test.ts > B2474 (3)(a)-(c): Sal rough outer upper-lid dots, lid-meet crease, and seat-distance openings > B2474 (3)(b): rough upper-lid meeting rim carries a dark lash-line crease (p10 <= 98 lum, contrast >= 28 lum, min >= 45 lum)
+AssertionError: rough R rim p10 lum: expected 129.6586 to be less than or equal to 98
+ ❯ tests/scene.sal.rough-lid-dots-and-crease.test.ts:207:47
+    205|     );
+    206|     expect(r.L.rimP10, "rough L rim p10 lum").toBeLessThanOrEqual(98);
+    207|     expect(r.R.rimP10, "rough R rim p10 lum").toBeLessThanOrEqual(98);
+       |                                               ^
+    208|     expect(r.L.contrast, "rough L lid-meet crease contrast").toBeGreat…
+    209|     expect(r.R.contrast, "rough R lid-meet crease contrast").toBeGreat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 6 passed (9)
+   Start at  06:28:25
+   Duration  901ms (transform 95ms, setup 0ms, import 736ms, tests 298ms, environment 0ms)
+
+END 1 11:28:26 PM

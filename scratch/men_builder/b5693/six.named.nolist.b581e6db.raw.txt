@@ -1,0 +1,41 @@
+HEAD b581e6db7d37679ff6d6a1959c96f95dabb93501
+BEFORE: 7224 MB memory available, 3593 MB root free
+START 11:34:17 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b5693six.test.ts > the named plays
+SEED 2 tick 5564 Donnie: idle.0 since 4964, look at cards since 5448, line null
+SEED 2 tick 21488 Donnie: sip.2 since 21460, look at Sal since 21460, line null
+SEED 2 tick 21496 Donnie: sip.2 since 21460, look at Sal since 21460, line null
+SEED 2 tick 21504 Donnie: sip.2 since 21460, look at Sal since 21460, line null
+SEED 2 tick 29304 Vince: idle.0 since 29032, look at glass since 29284, line null
+SEED 2 tick 30968 Sal: idle.0 since 30924, look at Vince since 30924, line null
+SEED 2 tick 31056 Sal: idle.0 since 30924, look at Vince since 30924, line null
+SEED 2 tick 34296 Donnie: idle.0 since 33856, look at cards since 34248, line null
+SEED 2 tick 40064 Donnie: idle.0 since 39972, look at pot since 40024, line null
+SEED 2 tick 48068 Donnie: idle.0 since 48044, look at cards since 48052, line null
+SEED 2 tick 48072 Donnie: idle.0 since 48044, look at cards since 48052, line null
+SEED 2 tick 48088 Donnie: idle.0 since 48044, look at cards since 48052, line null
+SEED 2 tick 48100 Donnie: idle.0 since 48044, look at cards since 48052, line null
+SEED 2 tick 49156 Donnie: idle.0 since 49116, look at You since 49116, line null
+SEED 2 tick 53076 Donnie: idle.0 since 52912, look at Sal since 53020, line null
+SEED 2: the night is over at tick 67059
+SEED 1987 tick 29660 Vince: idle.0 since 29456, look at Sal since 29560, line null
+SEED 1987 tick 31000 Donnie: idle.0 since 30952, look at Sal since 30952, line null
+SEED 1987 tick 43168 Donnie: idle.0 since 42636, look at cards since 43092, line null
+SEED 1987 tick 62232 Donnie: show his cards.1 since 62216, look at cards since 62156, line A9.11
+SEED 1987 tick 62244 Donnie: show his cards.1 since 62216, look at cards since 62156, line A9.11
+SEED 1987 tick 77732 Donnie: idle.0 since 77376, look at cards since 77540, line null
+SEED 1987 tick 86496 Donnie: idle.0 since 86420, look at Sal since 86340, line null
+SEED 1987: the night is over at tick 113921
+
+ ✓ |unit| tests/zz_b5693six.test.ts (1 test) 41333ms
+   ✓ the named plays  41332ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  06:34:18
+   Duration  43.92s (transform 1.87s, setup 0ms, import 2.39s, tests 41.33s, environment 0ms)
+
+END 0 11:35:02 PM
