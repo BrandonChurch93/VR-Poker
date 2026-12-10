@@ -41,3 +41,12 @@ print(f"5. the block's 6 px: mean {rgb(blk.mean(0))}, luminance {a.L[B].min():.1
 print("6. the same place in the 70-degree still lmB_r70, px (654, 362) and the px about it:")
 G = np.asarray(Image.open(f"{LIT}/lmB_r70/vince_rough_cam_laugh.png").convert("RGB")).astype(float)
 for sy in range(361, 364): print("   y " + str(sy) + ": " + " | ".join(f"x {sx}: {rgb(G[sy, sx])} ({G[sy, sx] @ WL:.1f})" for sx in range(653, 656)))
+# ADDED after the first run (px7.first.out), one addition, pushed before the rerun; nothing above is changed. Why: the picture of this still (pic_px7.py) shows three
+# near-black px in the mouth, two of them [0, 0, 0] at the lower teeth; the 70-degree still's same field holds none. This prints what the lay holds under them.
+print("7. ADDED: px of the box with luminance under 12 in the still: colour, cells of 64 by part, the triangles under it and their stored colours; then the px about it")
+dy, dx = np.where(a.L < 12)
+for y, x in zip(dy, dx):
+    tr, cnt = np.unique(a.tid[y * S8:y * S8 + S8, x * S8:x * S8 + S8], return_counts=True)
+    print(f"   ({x + bx[0]}, {y + bx[1]}): {rgb(a.F[y, x])} ({a.L[y, x]:.1f}); flat {rgb(FL[y, x])}; " + ", ".join(f"{KN[k]} {int(a.sh[y, x, k])}" for k in range(8) if a.sh[y, x, k]) + "; " + "; ".join((f"triangle {t} ({KN[a.kind[t]]}, {n_} cells, rows {a.T[t].tolist()}, stored {' '.join(rgb(a.C[i]) for i in a.T[t])})" if t >= 0 else f"no triangle {n_} cells") for t, n_ in zip(tr, cnt)))
+    for yy in range(max(y - 1, 0), min(y + 2, a.L.shape[0])): print("      y " + str(yy + bx[1]) + ": " + " | ".join(f"x {xx + bx[0]}: {rgb(a.F[yy, xx])} " + ",".join(f"{KN[k][:11]} {int(a.sh[yy, xx, k])}" for k in range(8) if a.sh[yy, xx, k]) for xx in range(max(x - 1, 0), min(x + 2, a.L.shape[1]))))
+print(f"   px of the box with luminance under 12: {len(dy)}; cells of the box under no triangle: {int((a.tid < 0).sum())}")
