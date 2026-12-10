@@ -1,0 +1,55 @@
+THE TRIAL'S COST COUNTED BY KIND OF READ, AND THE WORLD'S COPY (the lead's B5705 (a)). Written 2026-12-10 00:17 MT. Headset: UNKNOWN by name.
+One probe, rough, seed 2 with the list of shipped lines read first, the first 24,000 ticks, every whole-step drawing of Vince and of Donnie (6,000 each), on the
+trial 9e098956bdee5bcdac8c26c4fdcfb128607a9099 with one probe file laid (probes/zz.costsplit.test.ts.txt): a count on the commit plus one probe file, not a proof.
+tsc 0; 1 passed (1), 52 s; free 2,139 MB before, 2,083 in the run, 2,137 after; load 0.02 0.14 0.38 at its start. One timing each: the milliseconds are one run's.
+How a read is told: the probe stands in front of lookAsOf, worldUnderLook and lookPaced (src/scenes/men/sip.ts) and changes none. A read under a kept look is
+THE TURN BEFORE where the last ask of lookAsOf was for the tick before the action's first (the trial's paceBeforeOf: Vince's man.ts 495 to 509, Donnie's 445 to
+459), and THE WALK BEFORE THE LOOK'S CHANGE where it was for a tick of the action itself (the walk back: Vince's 629 to 645, Donnie's 579 to 594). No read under
+a kept look came with no ask before it (the probe throws on one; none thrown).
+
+THE PROBE'S OWN LINES:
+SPLIT split | Vince seed 2 ticks to 24000 | 6000 whole-step drawings, 6609 ms in all, 1.102 ms a drawing | calls of lookPaced 52994
+SPLIT split | Vince | THE TURN BEFORE | lookAsOf asked 7098, gave an older look 7098, gave none 0; of the asks 5301 were the walk's own ask before its read | worldUnderLook with a kept look 4380 | calls of lookPaced under it 1794
+SPLIT split | Vince | THE WALK BEFORE THE LOOK'S CHANGE | lookAsOf asked 5301, gave an older look 5301, gave none 0 | worldUnderLook with a kept look 10602 | calls of lookPaced under it 10602
+SPLIT split | Vince | THE WORLD'S COPY | worldUnderLook 65060 calls, 14982 with a kept look | timed in the night: with a look 269.61 ms in all, with none 10.50 ms in all (each call inside one pair of the clock; the pair alone 114 ns) | timed alone on 2000 of the night's own copies, 200 rounds: 14498 ns a copy, 13 ns a call with no look
+SPLIT split | Donnie seed 2 ticks to 24000 | 6000 whole-step drawings, 9009 ms in all, 1.501 ms a drawing | calls of lookPaced 90052
+SPLIT split | Donnie | THE TURN BEFORE | lookAsOf asked 13257, gave an older look 13257, gave none 0; of the asks 10508 were the walk's own ask before its read | worldUnderLook with a kept look 7764 | calls of lookPaced under it 3518
+SPLIT split | Donnie | THE WALK BEFORE THE LOOK'S CHANGE | lookAsOf asked 10508, gave an older look 10508, gave none 0 | worldUnderLook with a kept look 21016 | calls of lookPaced under it 21016
+SPLIT split | Donnie | THE WORLD'S COPY | worldUnderLook 102170 calls, 28780 with a kept look | timed in the night: with a look 493.31 ms in all, with none 10.04 ms in all (each call inside one pair of the clock; the pair alone 99 ns) | timed alone on 2000 of the night's own copies, 200 rounds: 13929 ns a copy, 2 ns a call with no look
+
+READ FROM ITS ROWS (probes/splitread.py.txt; least squares over the drawings, so the microseconds a call are a fit, not a clock's read):
+Vince | 6000 drawings, 6609 ms in all | the copy with a look, timed in the night: 269.6 ms in all, 4.1 % of the drawings' time, 0.0449 ms a drawing
+Vince | copies under a kept look: the turn before 4380, the walk before the look's change 10602 | by least squares over the drawings: 21.2 microseconds a copy for the turn before (92.8 ms in all), 17.4 for the walk (184.8 ms in all)
+Vince | steps 1 to 34, 1734 drawings, 5000 ms in all | calls of lookPaced: under the look that is on 40598, under a kept look for the turn before 1794, for the walk before the look's change 10602
+Vince | by least squares over those drawings: 1.208 ms a drawing with no call, and a call costs 43.5 microseconds under the look that is on, 116.1 for the turn before, 87.9 for the walk before the look's change | so in all 1765 ms, 208 ms, 932 ms
+Vince | drawings with a walk read under a kept look 411, with a turn before under a kept look 1293 (copies there 4380, calls of lookPaced there 1794)
+Donnie | 6000 drawings, 9009 ms in all | the copy with a look, timed in the night: 493.3 ms in all, 5.5 % of the drawings' time, 0.0822 ms a drawing
+Donnie | copies under a kept look: the turn before 7764, the walk before the look's change 21016 | by least squares over the drawings: 19.9 microseconds a copy for the turn before (154.2 ms in all), 16.1 for the walk (337.7 ms in all)
+Donnie | steps 1 to 34, 3019 drawings, 7906 ms in all | calls of lookPaced: under the look that is on 65518, under a kept look for the turn before 3518, for the walk before the look's change 21016
+Donnie | by least squares over those drawings: 0.967 ms a drawing with no call, and a call costs 45.0 microseconds under the look that is on, 112.0 for the turn before, 78.1 for the walk before the look's change | so in all 2950 ms, 394 ms, 1642 ms
+Donnie | drawings with a walk read under a kept look 879, with a turn before under a kept look 2123 (copies there 7764, calls of lookPaced there 3518)
+
+WHAT IS COUNTED, MEASURED:
+ 1. HOW MANY. Calls of lookPaced under a kept look: Vince 12,396 = 1,794 for the turn before + 10,602 for the walk before the look's change; Donnie 24,534 =
+    3,518 + 21,016. Asks of lookAsOf that gave an older look and were followed by a read: the walk 5,301 (Vince) and 10,508 (Donnie), two copies of the world and
+    two calls of lookPaced to each; the turn before 1,797 and 2,749 asks (7,098 - 5,301; 13,257 - 10,508, the rest being the walk's own ask before its read),
+    4,380 and 7,764 copies, 1,794 and 3,518 calls of lookPaced. lookAsOf gave none: 0 times.
+ 2. THE RISE IN CALLS OVER THE FULL WALK IS THE WALK'S READS BEFORE THE LOOK'S CHANGE, TO THE CALL. Calls of lookPaced on the same 6,000 drawings: full walk
+    42,392 (Vince) and 69,036 (Donnie), trial 52,994 and 90,052 (lookskept.trial.c9.txt); the differences are 10,602 and 21,016, the walk's count above. The
+    turn before adds no call of lookPaced: it is read where it was read, under another look.
+ 3. THE WORLD'S COPY (worldUnderLook, src/scenes/men/sip.ts lines 526 to 531). Calls 65,060 (Vince) and 102,170 (Donnie); with a kept look, where a copy is made,
+    14,982 and 28,780; with none the world itself is handed back (10.5 and 10.0 ms in all, the clock's own pair included).
+    A copy, timed in the night: 269.6 ms over 14,982 = 18.0 microseconds (Vince); 493.3 ms over 28,780 = 17.1 (Donnie), the clock's pair of 0.1 in each.
+    A copy, timed alone on 2,000 of the night's own copies, 200 rounds: 14.5 microseconds (Vince), 13.9 (Donnie).
+    For each read: the walk before the look's change makes two copies a read (about 35 microseconds a read in the night); the turn before made 4,380 copies over
+    1,797 asks (Vince) and 7,764 over 2,749 (Donnie), 2.4 and 2.8 copies an ask.
+    Of the drawings' whole time in this run: 4.1 % (Vince, 0.045 ms a drawing) and 5.5 % (Donnie, 0.082 ms a drawing).
+ 4. AGAINST THE RISE. The trial's rise over the full walk, from lookskept.trial.c9.txt (other runs, one timing each): 0.844 to 1.005 ms a drawing (Vince, 0.161
+    more) and 1.104 to 1.389 (Donnie, 0.285 more). The copy's 0.045 and 0.082 ms a drawing are 28 % and 29 % of those rises. This run itself, with the clock's
+    pairs in it, drew at 1.102 and 1.501 ms a drawing, so a share across runs is rough.
+ 5. THE REST, BY THE FIT. A call of lookPaced with all that is drawn for it costs about 43.5 (Vince) and 45.0 (Donnie) microseconds under the look that is on,
+    87.9 and 78.1 in the walk before the look's change, 116.1 and 112.0 for the turn before under a kept look. The walk's 10,602 and 21,016 calls are then 932
+    and 1,642 ms of this run, the turn before's 1,794 and 3,518 calls 208 and 394 ms. The copy (17 to 18 microseconds a call in the walk) is under half of
+    what a walk's call costs over a call under the look that is on (44 and 33 microseconds more); where the other part is spent is NOT COUNTED.
+NOT COUNTED: which of the copy's two statements (his slice laid over, sip.ts line 529; the world and its men laid over, line 530) takes the 14 microseconds;
+why a call under a kept look costs more than its copy more; the film tier; any seed but 2; ticks past 24,000. No cause is named for either, and no mend.

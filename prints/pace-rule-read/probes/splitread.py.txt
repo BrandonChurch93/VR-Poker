@@ -1,0 +1,20 @@
+import json, numpy as np
+R=[json.loads(l) for l in open('/tmp/scratch/p31/split.rows.jsonl')]
+for who in ('Vince','Donnie'):
+    D=[r for r in R if r['who']==who]
+    ms=sum(r['ms'] for r in D); cp=sum(r['copyMs'] for r in D)
+    print('%s | %d drawings, %.0f ms in all | the copy with a look, timed in the night: %.1f ms in all, %.1f %% of the drawings\' time, %.4f ms a drawing' % (who, len(D), ms, cp, 100*cp/ms, cp/len(D)))
+    uB=sum(r['underB'] for r in D); uW=sum(r['underW'] for r in D)
+    # the copy's time by kind: least squares of a drawing's copy time on its copies of each kind (no constant)
+    A=np.array([[r['underB'], r['underW']] for r in D], float); y=np.array([r['copyMs'] for r in D])
+    c,res,rk,sv=np.linalg.lstsq(A,y,rcond=None)
+    print('%s | copies under a kept look: the turn before %d, the walk before the look\'s change %d | by least squares over the drawings: %.1f microseconds a copy for the turn before (%.1f ms in all), %.1f for the walk (%.1f ms in all)' % (who, uB, uW, c[0]*1e3, c[0]*uB, c[1]*1e3, c[1]*uW))
+    # the drawing's time by its calls of lookPaced of each kind
+    E=[r for r in D if r['step']<=34]
+    A=np.array([[1, r['calls']-r['callsB']-r['callsW'], r['callsB'], r['callsW']] for r in E], float); y=np.array([r['ms'] for r in E])
+    c,res,rk,sv=np.linalg.lstsq(A,y,rcond=None)
+    cB=sum(r['callsB'] for r in E); cW=sum(r['callsW'] for r in E); cN=sum(r['calls'] for r in E)-cB-cW
+    print('%s | steps 1 to 34, %d drawings, %.0f ms in all | calls of lookPaced: under the look that is on %d, under a kept look for the turn before %d, for the walk before the look\'s change %d' % (who, len(E), y.sum(), cN, cB, cW))
+    print('%s | by least squares over those drawings: %.3f ms a drawing with no call, and a call costs %.1f microseconds under the look that is on, %.1f for the turn before, %.1f for the walk before the look\'s change | so in all %.0f ms, %.0f ms, %.0f ms' % (who, c[0], c[1]*1e3, c[2]*1e3, c[3]*1e3, c[1]*cN, c[2]*cB, c[3]*cW))
+    nW=sum(1 for r in E if r['callsW']>0); nB=sum(1 for r in E if r['callsB']>0 or r['underB']>0)
+    print('%s | drawings with a walk read under a kept look %d, with a turn before under a kept look %d (copies there %d, calls of lookPaced there %d)' % (who, nW, nB, uB, cB))
