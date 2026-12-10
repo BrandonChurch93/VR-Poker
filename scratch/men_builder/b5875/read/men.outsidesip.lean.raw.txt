@@ -1,0 +1,22 @@
+TREE af06724b with what git status shows:  rough b58801683672, film b026b3946d8e, actions.json 3f143775488b, men.outsidesip 694f32411906
+START 8:04:16 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.outsidesip.test.ts
+LISTREAD THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/men.outsidesip.test.ts > Donnie's built head outside a sip, whole nights of seeds 2, 1987 and 3, the list read first (B5189) > outside a sip Donnie's head's drawn step stays under 0.24 rad
+MEASURED seed 2 Donnie: 17872 drawn steps, 17196 of them outside a sip; the largest head step outside a sip 0.2304 rad at tick 62848 (idle.0, donnie.action.idle-at-the-table.1 step 0 (HOLD)); 0 at or over the bar 0.24
+MEASURED seed 1987 Donnie: 30576 drawn steps, 29643 of them outside a sip; the largest head step outside a sip 0.2331 rad at tick 49652 (idle.0, donnie.action.idle-at-the-table.1 step 0 (HOLD)); 0 at or over the bar 0.24
+MEASURED seed 3 Donnie: 25452 drawn steps, 24470 of them outside a sip; the largest head step outside a sip 0.2377 rad at tick 20188 (idle.0, donnie.action.idle-at-the-table.1 step 0 (HOLD)); 0 at or over the bar 0.24
+
+ ✓ |unit| tests/men.outsidesip.test.ts (2 tests) 119563ms
+     ✓ outside a sip Donnie's head's drawn step stays under 0.24 rad  119513ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:04:17
+   Duration  122.66s (transform 2.27s, setup 0ms, import 2.90s, tests 119.56s, environment 0ms)
+
+EXIT 0 END 8:06:20 AM

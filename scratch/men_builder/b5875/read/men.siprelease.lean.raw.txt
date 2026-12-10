@@ -1,0 +1,106 @@
+TREE af06724b with what git status shows:  rough b58801683672, film b026b3946d8e, actions.json 3f143775488b, men.siprelease 02199356fc58
+START 8:17:09 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.siprelease.test.ts
+LISTREAD THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/men.siprelease.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Donnie's own release: a tenth each on a sip's last two fast steps, a list of its own for the sip that ends a step sooner; no fall over the common share's largest; nothing from the grab to `back` is changed
+MEASURED the largest part of the look's turn given back in one drawn step in Donnie's sips: the common share 0.296, his own 0.280
+
+stdout | tests/men.siprelease.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Vince's head and Donnie's turn under 0.24 rad in every drawn step on which a sip's share comes off (Donnie's bar: the lead's B2284 (3))
+MEASURED seed 2 Vince: 58 drawn steps on which a sip gives the look back; 0 not under 0.24 rad; largest: seed 2 Vince tick 16332 (vince.action.sip.1 step 37): the head's step 0.2137 rad; the share taken off 0.639 to 0.447
+MEASURED seed 2 Donnie: 106 drawn steps on which a sip gives the look back; 0 not under 0.24 rad; largest: seed 2 Donnie tick 12404 (donnie.action.sip.2 step 29): the head's step 0.1858 rad; the share taken off 1.000 to 0.740
+MEASURED seed 1987 Vince: 80 drawn steps on which a sip gives the look back; 0 not under 0.24 rad; largest: seed 1987 Vince tick 54308 (vince.action.sip.1 step 37): the head's step 0.2091 rad; the share taken off 0.639 to 0.447
+MEASURED the named tick: no sip gives the look back at tick 111320 of seed 1987 in this night
+MEASURED seed 1987 Donnie: 148 drawn steps on which a sip gives the look back; 0 not under 0.24 rad; largest: seed 1987 Donnie tick 13728 (donnie.action.sip.2 step 29): the head's step 0.1858 rad; the share taken off 1.000 to 0.740
+MEASURED seed 3 Vince: 32 drawn steps on which a sip gives the look back; 0 not under 0.24 rad; largest: seed 3 Vince tick 34812 (vince.action.sip.2 step 37): the head's step 0.2105 rad; the share taken off 0.639 to 0.447
+MEASURED seed 3 Donnie: 157 drawn steps on which a sip gives the look back; 0 not under 0.24 rad; largest: seed 3 Donnie tick 14428 (donnie.action.sip.2 step 29): the head's step 0.1858 rad; the share taken off 1.000 to 0.740
+
+stdout | tests/men.siprelease.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > the share's part of Donnie's head's step (the look's own turn and the clip's own turn of the mount both out of it) is at most 0.20 rad on every drawn step on which a sip's share comes off, the walk home after a cut too, over the three nights; a whole step over 0.20 rad is named with its tick and does not fail here (the lead's B3804 (2), B3856 (2), B3878)
+MEASURED seed 2 Donnie: 106 drawn steps on which a sip gives the look back; the share's part over 0.20 rad on 0; the whole step over it on 0; the largest share's part: seed 2 Donnie tick 12404 (donnie.action.sip.2 step 29): the head's step 0.1858 rad; the share taken off 1.000 to 0.740; the head's share 1.000 to 0.800; the share's part 0.1706 rad
+MEASURED seed 1987 Donnie: 148 drawn steps on which a sip gives the look back; the share's part over 0.20 rad on 0; the whole step over it on 0; the largest share's part: seed 1987 Donnie tick 13728 (donnie.action.sip.2 step 29): the head's step 0.1858 rad; the share taken off 1.000 to 0.740; the head's share 1.000 to 0.800; the share's part 0.1706 rad
+MEASURED seed 3 Donnie: 157 drawn steps on which a sip gives the look back; the share's part over 0.20 rad on 0; the whole step over it on 0; the largest share's part: seed 3 Donnie tick 14428 (donnie.action.sip.2 step 29): the head's step 0.1858 rad; the share taken off 1.000 to 0.740; the head's share 1.000 to 0.800; the share's part 0.1706 rad
+MEASURED Donnie over the three nights, in a sip's release and its walk home: the largest share's part 0.1706 rad against 0.20; the largest whole step 0.1858 rad
+MEASURED the reader's own check: the mount drawn with the drawn face handed in stands at most 0.000386 rad from the mount as drawn
+
+stdout | tests/men.siprelease.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > the share's part of Donnie's head's step is at most 0.20 rad on every drawn step on which a sip's share goes on (the rise before the grab), over the three nights; on a step that ends at a full share the look's own turn is read with it; a whole step over 0.20 rad is named with its tick and does not fail here (the lead's B4332 (1))
+MEASURED seed 2 Donnie: 95 drawn steps on which a sip's share goes on (19 of them end at a full share); the share's part over 0.20 rad on 0; the whole step over it on 0; the largest share's part: seed 2 Donnie tick 58336 (donnie.action.sip.1 step 4): the head's step 0.1777 rad; the share taken off 0.500 to 0.780; the head's share 0.600 to 0.800; the share's part 0.1717 rad
+MEASURED seed 1987 Donnie: 132 drawn steps on which a sip's share goes on (26 of them end at a full share); the share's part over 0.20 rad on 0; the whole step over it on 0; the largest share's part: seed 1987 Donnie tick 94636 (donnie.action.sip.2 step 4): the head's step 0.1895 rad; the share taken off 0.500 to 0.780; the head's share 0.600 to 0.800; the share's part 0.1847 rad
+MEASURED seed 3 Donnie: 138 drawn steps on which a sip's share goes on (27 of them end at a full share); the share's part over 0.20 rad on 0; the whole step over it on 0; the largest share's part: seed 3 Donnie tick 14328 (donnie.action.sip.2 step 4): the head's step 0.1819 rad; the share taken off 0.500 to 0.780; the head's share 0.600 to 0.800; the share's part 0.1725 rad
+MEASURED Donnie over the three nights, in a sip's rise: 365 drawn steps; the share's part over 0.20 rad on 0, the largest 0.1847 rad; the largest whole step 0.1927 rad; the whole step over 0.20 rad on 0 (NOT MET, each named above, not failed)
+MEASURED the reader's own check in the rise: the mount drawn with the drawn face handed in stands at most 0.000302 rad from the mount as drawn
+
+stdout | tests/men.siprelease.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Donnie's head's whole step is at most 0.20 rad on every drawn step of a rise whose sip began inside a look's ease: the look changed on or before the sip's first tick and the head's aim (the faces' lookFromNow) was still on its way at it (the lead's B4922 (3)), over the three nights
+MEASURED seed 2 Donnie: 55 of the 95 drawn steps of a rise are of a sip begun inside a look's ease; the whole step over 0.20 rad on 0 of them, the largest 0.1200 rad; over it on 0 steps of the other rises (NOT MET there, named by the row above, not failed)
+MEASURED seed 1987 Donnie: 77 of the 132 drawn steps of a rise are of a sip begun inside a look's ease; the whole step over 0.20 rad on 0 of them, the largest 0.1927 rad; over it on 0 steps of the other rises (NOT MET there, named by the row above, not failed)
+MEASURED seed 3 Donnie: 78 of the 138 drawn steps of a rise are of a sip begun inside a look's ease; the whole step over 0.20 rad on 0 of them, the largest 0.1735 rad; over it on 0 steps of the other rises (NOT MET there, named by the row above, not failed)
+MEASURED Donnie over the three nights, the rises of sips begun inside a look's ease: 210 drawn steps; the whole step over 0.20 rad on 0, the largest 0.1927 rad; over it on 0 steps of the other rises
+
+stdout | tests/men.siprelease.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > the head's sum (world.men.<man>.headDrawn's q) stands at most 0.0001 rad from the head root as drawn (Donnie's as the page's join draws it, the face smooth) on every drawn step on which a sip's share comes off, Vince's and Donnie's, and on every drawn step on which Donnie's goes on (the rise), over the three nights (the lead's B4078 (1), (3), B4380 (1))
+MEASURED seed 2 Vince: the sum against the head root as drawn on the 58 drawn steps on which a sip gives the look back: over 0.0001 rad on 0, no sum on 0; farthest: seed 2 Vince tick 28400 (vince.action.sip.1 step 40): the sum 0.000026 rad from the head root as drawn; the share taken off 0.214 to 0.150
+MEASURED seed 2 Vince, no bar: on the 37 other drawn steps a sip's share is partly on, farthest: seed 2 Vince tick 28264 (vince.action.sip.1 step 6): the sum 0.000020 rad from the head root as drawn; the share taken off 0.259 to 0.500; on the 17777 drawn steps left, farthest: seed 2 Vince tick 32268 (vince.action.raise.2 step 22): the sum 0.054273 rad from the head root as drawn; the share taken off 0.000 to 0.000
+MEASURED seed 2 Donnie: the sum against the head root as drawn on the 106 drawn steps on which a sip gives the look back: over 0.0001 rad on 0, no sum on 0; farthest: seed 2 Donnie tick 70036 (donnie.action.sip.2 step 33): the sum 0.000030 rad from the head root as the page's join draws it; the share taken off 0.100 to 0.000
+MEASURED seed 2 Donnie, no bar: on the 0 other drawn steps a sip's share is partly on, farthest: none; on the 17671 drawn steps left, farthest: seed 2 Donnie tick 47448 (donnie.action.call.3 step 10): the sum 0.054839 rad from the head root as drawn; the share taken off 0.000 to 0.000
+MEASURED seed 2 Donnie, no bar: on the same 106 steps the sum stands at most 0.000030 rad from the head root of the join in steps (tick 70036 (donnie.action.sip.2 step 33))
+MEASURED seed 2 Donnie: the sum against the head root as drawn on the 95 drawn steps on which a sip's share goes on: over 0.0001 rad on 0, no sum on 0; farthest: seed 2 Donnie tick 58336 (donnie.action.sip.1 step 4): the sum 0.000022 rad from the head root as the page's join draws it; the share taken off 0.500 to 0.780
+MEASURED seed 2 Donnie, no bar: on the same 95 steps the sum stands at most 0.000022 rad from the head root of the join in steps (tick 58336 (donnie.action.sip.1 step 4))
+MEASURED seed 1987 Vince: the sum against the head root as drawn on the 80 drawn steps on which a sip gives the look back: over 0.0001 rad on 0, no sum on 0; farthest: seed 1987 Vince tick 25076 (vince.action.sip.1 step 40): the sum 0.000026 rad from the head root as drawn; the share taken off 0.214 to 0.150
+MEASURED seed 1987 Vince, no bar: on the 50 other drawn steps a sip's share is partly on, farthest: seed 1987 Vince tick 24940 (vince.action.sip.1 step 6): the sum 0.000020 rad from the head root as drawn; the share taken off 0.259 to 0.500; on the 30446 drawn steps left, farthest: seed 1987 Vince tick 63168 (vince.action.push-a-bet.1 step 16): the sum 0.054273 rad from the head root as drawn; the share taken off 0.000 to 0.000
+MEASURED seed 1987 Donnie: the sum against the head root as drawn on the 148 drawn steps on which a sip gives the look back: over 0.0001 rad on 0, no sum on 0; farthest: seed 1987 Donnie tick 86452 (donnie.action.sip.1 step 35): the sum 0.000032 rad from the head root as the page's join draws it; the share taken off 0.100 to 0.000
+MEASURED seed 1987 Donnie, no bar: on the 0 other drawn steps a sip's share is partly on, farthest: none; on the 30296 drawn steps left, farthest: seed 1987 Donnie tick 38932 (donnie.action.call.1 step 10): the sum 0.070081 rad from the head root as drawn; the share taken off 0.000 to 0.000
+MEASURED seed 1987 Donnie, no bar: on the same 148 steps the sum stands at most 0.000032 rad from the head root of the join in steps (tick 86452 (donnie.action.sip.1 step 35))
+MEASURED seed 1987 Donnie: the sum against the head root as drawn on the 132 drawn steps on which a sip's share goes on: over 0.0001 rad on 0, no sum on 0; farthest: seed 1987 Donnie tick 6064 (donnie.action.sip.3 step 1): the sum 0.000023 rad from the head root as the page's join draws it; the share taken off 0.000 to 0.100
+MEASURED seed 1987 Donnie, no bar: on the same 132 steps the sum stands at most 0.000023 rad from the head root of the join in steps (tick 6064 (donnie.action.sip.3 step 1))
+MEASURED seed 3 Vince: the sum against the head root as drawn on the 32 drawn steps on which a sip gives the look back: over 0.0001 rad on 0, no sum on 0; farthest: seed 3 Vince tick 38764 (vince.action.sip.1 step 40): the sum 0.000026 rad from the head root as drawn; the share taken off 0.214 to 0.150
+MEASURED seed 3 Vince, no bar: on the 20 other drawn steps a sip's share is partly on, farthest: seed 3 Vince tick 38628 (vince.action.sip.1 step 6): the sum 0.000020 rad from the head root as drawn; the share taken off 0.259 to 0.500; on the 25400 drawn steps left, farthest: seed 3 Vince tick 77696 (vince.action.raise.1 step 16): the sum 0.061479 rad from the head root as drawn; the share taken off 0.000 to 0.000
+MEASURED seed 3 Donnie: the sum against the head root as drawn on the 157 drawn steps on which a sip gives the look back: over 0.0001 rad on 0, no sum on 0; farthest: seed 3 Donnie tick 92136 (donnie.action.sip.3 step 37): the sum 0.000031 rad from the head root as the page's join draws it; the share taken off 0.100 to 0.000
+MEASURED seed 3 Donnie, no bar: on the 0 other drawn steps a sip's share is partly on, farthest: none; on the 25157 drawn steps left, farthest: seed 3 Donnie tick 85972 (donnie.action.raise.1 step 11): the sum 0.105003 rad from the head root as drawn; the share taken off 0.000 to 0.000
+MEASURED seed 3 Donnie, no bar: on the same 157 steps the sum stands at most 0.000031 rad from the head root of the join in steps (tick 92136 (donnie.action.sip.3 step 37))
+MEASURED seed 3 Donnie: the sum against the head root as drawn on the 138 drawn steps on which a sip's share goes on: over 0.0001 rad on 0, no sum on 0; farthest: seed 3 Donnie tick 13564 (donnie.action.sip.1 step 4): the sum 0.000022 rad from the head root as the page's join draws it; the share taken off 0.500 to 0.780
+MEASURED seed 3 Donnie, no bar: on the same 138 steps the sum stands at most 0.000022 rad from the head root of the join in steps (tick 13564 (donnie.action.sip.1 step 4))
+
+stdout | tests/men.siprelease.test.ts > the wrists' steps after `back` at every turn of the look (src/scenes/men/sipyaw.rows.json) > no step of a wrist of Vince's or Donnie's is over 60 mm after `back` or at rest after a sip, on either tier, at any turn of the look
+MEASURED Donnie's right wrist after `back` at the farthest turn of the look in the file, the longest step: rough: 57.3 mm; film: 57.3 mm
+
+ ❯ |unit| tests/men.siprelease.test.ts (10 tests | 1 failed) 187054ms
+     ✓ a drawn step is 4 ticks 2ms
+     × Vince's own release is the six drawn steps after `back`, each giving back the same sixth; nothing up to `back` is changed 12ms
+     ✓ Donnie's own release: a tenth each on a sip's last two fast steps, a list of its own for the sip that ends a step sooner; no fall over the common share's largest; nothing from the grab to `back` is changed 5ms
+     ✓ Donnie's head and neck give the look back by a list of their own, five equal fifths after `back`, and take it off by five equal fifths before the grab; his shoulders' shares are not changed by either; Vince has none (B3804 (2), B4332 (1)) 13ms
+     ✓ Vince's head and Donnie's turn under 0.24 rad in every drawn step on which a sip's share comes off (Donnie's bar: the lead's B2284 (3))  186972ms
+     ✓ the share's part of Donnie's head's step (the look's own turn and the clip's own turn of the mount both out of it) is at most 0.20 rad on every drawn step on which a sip's share comes off, the walk home after a cut too, over the three nights; a whole step over 0.20 rad is named with its tick and does not fail here (the lead's B3804 (2), B3856 (2), B3878) 2ms
+     ✓ the share's part of Donnie's head's step is at most 0.20 rad on every drawn step on which a sip's share goes on (the rise before the grab), over the three nights; on a step that ends at a full share the look's own turn is read with it; a whole step over 0.20 rad is named with its tick and does not fail here (the lead's B4332 (1)) 1ms
+     ✓ Donnie's head's whole step is at most 0.20 rad on every drawn step of a rise whose sip began inside a look's ease: the look changed on or before the sip's first tick and the head's aim (the faces' lookFromNow) was still on its way at it (the lead's B4922 (3)), over the three nights 0ms
+     ✓ the head's sum (world.men.<man>.headDrawn's q) stands at most 0.0001 rad from the head root as drawn (Donnie's as the page's join draws it, the face smooth) on every drawn step on which a sip's share comes off, Vince's and Donnie's, and on every drawn step on which Donnie's goes on (the rise), over the three nights (the lead's B4078 (1), (3), B4380 (1)) 1ms
+     ✓ no step of a wrist of Vince's or Donnie's is over 60 mm after `back` or at rest after a sip, on either tier, at any turn of the look 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.siprelease.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Vince's own release is the six drawn steps after `back`, each giving back the same sixth; nothing up to `back` is changed
+AssertionError: expected 8 to be 6 // Object.is equality
+
+- Expected
++ Received
+
+- 6
++ 8
+
+ ❯ tests/men.siprelease.test.ts:444:29
+    442|     const row: SipRow = { grab: 12, back: 39, steps: 60, top: 25, lowe…
+    443|     const own = SIP_RELEASE.Vince!;
+    444|     expect(own.fall.length).toBe(SIP_EASE_STEPS);
+       |                             ^
+    445|     expect(own.fall.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12);
+    446|     for (let s = 0; s <= row.back; s++) expect(sipShareAt(row, s, own)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  15:17:10
+   Duration  190.04s (transform 2.21s, setup 0ms, import 2.80s, tests 187.05s, environment 0ms)
+
+EXIT 1 END 8:20:20 AM

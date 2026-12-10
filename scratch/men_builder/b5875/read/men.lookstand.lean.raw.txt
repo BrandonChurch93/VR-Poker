@@ -6,3 +6,20 @@ START 8:02:40 AM
 stdout | tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 2: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
 MEASURED seed 2: last tick 67059; 2082 new looks, 301 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 27 (by the old rule 27); the largest such first step 1.0996 rad (Sal at tick 51464, 16 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
 
+stdout | tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+MEASURED seed 3: last tick 96413; 2958 new looks, 443 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 37 (by the old rule 37); the largest such first step 1.2477 rad (Vince at tick 58224, 4 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+stdout | tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+MEASURED seed 1987: last tick 113921; 3580 new looks, 543 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 37 (by the old rule 37); the largest such first step 1.3762 rad (Sal at tick 94004, 4 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+ ✓ |unit| tests/men.lookstand.test.ts (3 tests) 91942ms
+     ✓ seed 2: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives  21802ms
+     ✓ seed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives  31702ms
+     ✓ seed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives  38435ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:02:41
+   Duration  94.76s (transform 2.13s, setup 0ms, import 2.63s, tests 91.94s, environment 0ms)
+
+EXIT 0 END 8:04:16 AM

@@ -77,3 +77,29 @@ lean men.linewait END 7:59:51 AM:  Tests 2 passed (2)
 lean men.cutclock END 8:01:07 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
  Tests 1 failed | 8 passed (9)
 lean men.laughcount END 8:02:40 AM:  Tests 25 passed (25)
+lean men.lookstand END 8:04:16 AM:  Tests 3 passed (3)
+lean men.outsidesip END 8:06:20 AM:  Tests 2 passed (2)
+lean men.laughbuild END 8:08:38 AM:  Tests 30 passed (30)
+lean men.rowswhole END 8:11:16 AM:  Tests 3 passed (3)
+lean men.cuts END 8:14:11 AM:  Tests 5 passed (5)
+lean men END 8:17:09 AM:  Tests 27 passed (27)
+lean men.siprelease END 8:20:20 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 9 passed (10)
+lean men.sip END 8:24:19 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 4 passed (5)
+lean men.emptyhold END 8:28:18 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 2 failed | 71 passed (73)
+lean men.headturn END 8:31:48 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 1 passed (2)
+lean men.sipcuts END 8:35:43 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 41 passed (42)
+lean men.pacebefore END 8:40:20 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 2 failed | 19 passed (21)
+lean men.salholdstands END 8:45:44 AM:  Tests 3 passed (3)
+lean men.reach END 8:51:14 AM:  Tests 10 passed (10)
+lean men.salglassbetween END 8:57:52 AM:  Tests 3 passed (3)
+lean men.wrists60 END 9:04:24 AM:  Tests 6 passed (6)
+lean men.joinread END 9:11:35 AM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 2 passed (3)
+lean men.moneyhand END 9:19:44 AM:  Tests 15 passed (15)
+lean men.headdrawn END 9:35:04 AM:  Tests 11 passed | 3 expected fail (14)
