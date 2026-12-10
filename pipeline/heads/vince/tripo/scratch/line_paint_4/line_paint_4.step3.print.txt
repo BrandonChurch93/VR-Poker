@@ -1,0 +1,56 @@
+line_paint_4.step3.print.txt -- Vince's head, trial "line paint 4", the FOURTH make (the lead's B5972): DRAWS 3a and 3b, the drawer's smile on rough,
+two page runs one after the other by lp_smile4.sh (under_lip_normals_draw.sh with rough's faces set to smile alone; pushed before its first run):
+3a the PLACED rough file (blob b8de1b3f95d5de4ba7b3567688b892013957f8fc), 2:26:09 to 2:26:34 PM MT, exit 0, 25 s; 3b the MADE rough file (blob
+72ec5f2a50d20a0d3d8f2fba19f21cdfcdbe1188), 2:26:42 to 2:27:07 PM MT, exit 0, 24 s; Dec 10. No still of the placed rough at the smile was held
+before 3a. Every number is MEASURED. Nothing is placed, named or laid. No line is cut. No word is said on how a still reads to the eye.
+
+THE LEAD'S CLOSING RULE at these draws (B5972 (6)): px that differ outside the mouth box, the made file's stills against the placed file's:
+   seat 0 (inside 619 of 3,525; the px that differ span x 609..658, y 353..371; the box x 606..680, y 350..396);
+   close 0 (inside 20,772 of 122,516; the px that differ span x 395..694, y 392..506; the box x 380..815, y 375..655).   (d) at the smile on rough: MET.
+   No row of R1, R2, U1 to U4 is read at the smile (their bars are at rest).   NOT CLOSED by these draws.
+   The shapes laid on the head, by the two runs' weights.jsonl read side by side: the same in both runs and both views (tick 1260; mouthSmileLeft
+   0.4875, mouthSmileRight 0.4875, cheekSquint 0.315 and 0.315, eyeSquint 0.15 and 0.15; the stick's place mm 17.08, -102.09, 46.3); the two files
+   differ in the stills' paths alone.
+
+WHERE THE FOURTH MAKE STANDS after rough's four draws (1, 2, 3a, 3b): no drawn px outside the mouth box on any of its ten stills against the placed
+pair's; no row green on 85a2bb58 gone red; R1 and R2 on rough inside their bars at both rests. Rows NOT MET, red with the placed pair, CARRIED BY
+NAME: rough U1 at the join's rest (5; bar no more than 4); rough U4 at the join's rest (3.0 and 5; bar 1.0 and no more than 9); film's rows are the
+placed pair's (join's rest: R1 0.434, U1 25, U2 0.0, U3 11 and 0.0, U4 1.5 and 9; bare rest: R2 56.2, U1 12, U3 7 and 0.0).
+WHAT I GO ON WITH (B5972 (6)): the five steps on rough and the tests, as the third make's bars have them.
+
+===== draw 3a's lines as printed (step_S_placed.out)
+tier rough; faces smile; C6.07 at tick 14
+BEFORE 2:26:09 PM: mem avail 7102 MB; root free 1720M; shm free 3896M; head b8de1b3f95d5de4ba7b3567688b892013957f8fc
+exit 0 in 25 s
+/tmp/vh/linepaint4/S_rough_placed/vince_rough_close_smile.png
+/tmp/vh/linepaint4/S_rough_placed/vince_rough_seat_smile.png
+966728 vince_rough_close_smile.png
+1297543 vince_rough_seat_smile.png
+1571 weights.jsonl
+?? pipeline/mouth/page_weights.mjs
+?? pipeline/mouth/proofb29.mjs
+AFTER 2:26:34 PM: mem avail 7096 MB; root free 1718M
+
+===== draw 3b's lines as printed (step_S.out)
+tier rough; faces smile; C6.07 at tick 14
+BEFORE 2:26:42 PM: mem avail 7090 MB; root free 1719M; shm free 3896M; head 72ec5f2a50d20a0d3d8f2fba19f21cdfcdbe1188
+exit 0 in 24 s
+/tmp/vh/linepaint4/S_rough/vince_rough_close_smile.png
+/tmp/vh/linepaint4/S_rough/vince_rough_seat_smile.png
+967743 vince_rough_close_smile.png
+1297816 vince_rough_seat_smile.png
+1557 weights.jsonl
+?? pipeline/mouth/page_weights.mjs
+?? pipeline/mouth/proofb29.mjs
+AFTER 2:27:07 PM: mem avail 7105 MB; root free 1716M
+
+===== lp_px.py's lines as printed (outside_S.txt)
+   (d) rough vince_rough_close_smile.png: px that differ OUTSIDE the mouth box x 380..815, y 375..655: 0 (bar 0: MET); inside it: 20772 of 122516; the greatest difference 200 levels; the px that differ span x 395..694, y 392..506
+   (d) rough vince_rough_seat_smile.png: px that differ OUTSIDE the mouth box x 606..680, y 350..396: 0 (bar 0: MET); inside it: 619 of 3525; the greatest difference 177 levels; the px that differ span x 609..658, y 353..371
+lp_px rough: stills with px outside the mouth box, or not read: 0
+
+===== the stills' sha256
+b8c44fb73d5cb5304d1cfeeba80055489f934807bbdec5c3eddeb36eea2d84c7  S_rough/vince_rough_close_smile.png
+0942afbbea841200a3f03c723566f3a84ae0b555fb668380887b80a48b769a13  S_rough/vince_rough_seat_smile.png
+0a9c6b8b28d0e727890c30b695e98e09958e432a69e39d4d2270ef14617aff74  S_rough_placed/vince_rough_close_smile.png
+eb73c7bd749d4b8f1c55dfe0bf48e6c59881fdf66752a14a56b99fd004bfcf2e  S_rough_placed/vince_rough_seat_smile.png
