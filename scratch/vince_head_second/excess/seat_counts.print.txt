@@ -1,0 +1,306 @@
+seat_counts.print.txt -- the lead's B5912 (5), (4) and (6): COUNTS FROM THE SEAT in stills I hold; line 14 by words and sum; ONE proposal.
+Written 9:20:35 AM MT, Dec 10, 2026, by /root/vince_head_second. No draw, no make, nothing placed; NO BAR made, moved or reworded; no look
+is claimed. Tool seat_counts.py pushed at 44c09901 BEFORE its run (9:16:10 AM); its boxes and levels were written before the run from
+one enlarged look at four stills, and are mine, not a bar. Its whole output is below the read. Stills: the page's seat cells,
+1280 x 720, placed film 4bcaaff2 (drawB; its rest cell is byte for byte the lit still of lines 11 and 12) and placed rough b8de1b3f
+(draw1_rough_placed). MEASURED from the draws' own weights.jsonl: the rest cells hold no shape but the eyes' (eyeBlink 0.0418,
+eyeLookDown 0.07, eyeLookIn 0.1365 and 0.0344), so "rest" in these stills is THE PAGE'S REST, every mouth shape at 0; the laugh
+cells are the faces' own laugh (22 shapes, jawOpen 0.36).
+
+(5) EACH LINE, WORST FIRST BY PX (no bar)
+ 14  the toothpick at the page's rest. COUNT: the stick's lit body outside the lips: film 34 px, 23.5 px long at 32.3 degrees; rough
+     33 px, 24.3 px long at 31.0 degrees. Against F2's share 0.415: film 0.49 of a mouth "about 48 px" wide (STATED by reader y1):
+     3.6 px over; rough 0.53 of 45.8 px (a sum of the test's two widths): 5.3 px over. THIS IS THE SAME COUNT I mailed as line 3 in
+     Report 188, not a new one: the stills' rest is the page's rest, which is line 14's face. Line 3's own rest cell is read at the
+     faces' own rest face, and of that face I hold no still. It stands beside the old copy's numbers (film 0.498 on ce2108cb, rough
+     0.537). Weak: one width by a reader's eye, the other by a sum; luma 180 counts the lit body alone. A toothpick row, parked.
+ 13  the stick against the upper row. COUNT at the laugh: the stick's lit body stands 6.4 px (film, from (650,373) to (646,368)) and
+     7.0 px (rough, from (647,373) to (647,366)) from the upper teeth's lit px, and begins 8 px (film, x 650) and 11 px (rough, x 647)
+     inside the opening's box (film x 604..658, rough x 603..658). On film 3 px at (645..646, 371..372) and 1 px at (648,372) stand
+     bright between the two; which thing they are is UNKNOWN. At rest NOT SEEN: the mouth is closed (opening 0 px on film).
+     Weak: the faces' own laugh (jawOpen 0.36) is none of the tool's 78 poses; px between two lit groups are not the tool's mm.
+     A toothpick row, parked.
+ 19  the eye's ray and the painted disc. COUNT at rest, film: the disc's middle stands 1.9 px (his right eye) and 1.4 px (his left)
+     off the opening's middle, each toward the nose, in openings 19 and 18 px wide; rough 1.1 and 1.0 px (his left's away from the nose)
+     in openings read 10 and 11 px wide. Weak: the eyes look in at rest by the page's own shapes, so part of it is the look itself; the opening's middle is
+     by my WHITE level, which on rough reads little of the white (see the note). The row is the faces' owner's.
+ 20  the two eyes' disc shares. COUNT at rest, film: 0.438 and 0.463, apart 0.025 (32 of 73 px and 37 of 80 px); rough 0.769 and
+     0.857 (40 of 52, 48 of 56), apart 0.088, but rough's WHITE is read on 12 and 8 px alone. Weak: the row's own picture is tick 64
+     looking at You in the owner's close view (film 0.114 apart); I hold no still of that tick.
+ 22  the laugh's brows. NOT COUNTED: the read is spoiled. In the laugh the box takes in the shut eye's dark line, and "his left brow"
+     takes in a dark thing at the box's right edge (x 675..684). The log gives no number to stand it beside.
+ 23  the laugh's chin drop and teeth rows gap. COUNT of what a still holds: the opening at the laugh 274 px (film) and 280 px
+     (rough), 8 px at its tallest column on both; upper teeth lit px 150 (film) and 114 (rough); no lower row reads at luma 180, so
+     the gap between the rows is NOT COUNTED; the chin is not counted. The log gives no number to stand it beside.
+ 21, 24, 25  the eye opening's shape and the lower lid's squeeze at the laugh. NOT COUNTED: in the seat's laugh stills no WHITE px
+     is read in either eye on either tier; what the tool prints as "his left eye" there is the dark thing at the box's edge, not
+     an eye. SUM: 1.20 against 1.15 of an opening 6 px tall at rest is 0.3 px; the squeeze's 0.370 against 0.382 is under 0.1 px.
+ 16  one point's colour (film's 5830). 0 px. MEASURED today on 4bcaaff2: the point holds (157,52,44), its 6 neighbours but one
+     (13,4,4); its 6 triangles are 5.93 mm2 = 1.28 px if they faced the eye, and face downward (-0.02, -0.99, 0.11). MEASURED
+     before, 8:58 PM Dec 9, on the film of then (seam/point_shows.out.txt): of its 6 triangles 0 show at rest and 0 at the laugh.
+     NOT SEEN from the seat.
+  5  the stick's middle line through an upper tooth at 0.2 and 0.3 of the laugh's rise. NO STILL HOLDS IT (mine are rest, the
+     laugh's peak, the smile and the spoken tick 14). Left.
+ NOTES, not lines of the table, no bar: (i) on the lips' line at rest px stand 30 levels and more of luma over the px round them:
+     film 14 px in one run (x 623..632, y 366..367) and 1 px at (652,366); rough 34 px in the box, 19 of the first 24 printed on
+     y 364..367. Those are the rows line 12 reads (the lips' line at rest); its own numbers are in lines_11_12.print.txt. (ii) at rest rough's eyes read 12 and 8 px
+     of WHITE where film's read 41 and 43, by one level of mine; the cause is UNKNOWN and no row of mine reads it.
+
+(4) LINE 14 BY WORDS AND SUM (nothing written)
+ What it takes: a copy of tests/faces.head.vince.test.ts (1,774 lines; the same blob 6a8fed3c on the game tree a47f466e and on
+ 85a2bb58) with 2 lines changed: in the four cells' row "const face = f2.face" and in the closed faces' row "const face =
+ FACES[name]!" each give {} for the name "rest" when REST0 is set. The 29-line STICK part of the old copy is not needed (it ran with
+ STICK='{}'). A wrapper of about 10 lines: lay the placed film over the game tree's public/assets/men (it holds ce2108cb), run
+ NO_COLOR=1 REST0=1 npx vitest run <the copy> -t toothpick alone, put the tree back by git checkout, delete the copy.
+ Files: the copy untracked in /tmp/vh/game/tests and deleted after; the 2-line diff, the wrapper and the print on scratch alone;
+ no tracked file of any branch but scratch. Minutes: about 4 to write and push, the run 4 s by the old log's own time (rest0.placed
+ .log, "exit 1 in 4 s"), about 3 for the print: about 8 in all. Nothing beside it; no draw.
+ What it turns from UNKNOWN to a number, film 4bcaaff2 alone: the rest cell at every shape 0 (thickness, length outside the lips,
+ slope; old 0.066, 0.498, 30.3 degrees against F2's 0.064, 0.415, 32.0) and the closed faces' rest (the upper lip's showing skin
+ from the middle line, old 3.48 mm against the radius 3.00; past the lips). Rough's are numbers already: its file and the test
+ are the same blobs as at the old run (0.537; 5.00 mm). The count above (0.49 of the mouth) says the film's share has not moved
+ far from 0.498; that is a count in a still, not the test's number.
+
+(6) ONE LINE: LINE 11, the upper lip's red at rest. A PROPOSAL, no build.
+ By count it shows most of the lines that are no toothpick row: by the committed reader, of the 28 columns free of the stick the
+ upper lip's red is read on 16 on film (35 px) and on 10 on rough (24 px), where the copy of F2 reads all 28 at a middle of 3 px
+ (28 times 3 = about 84 px, a sum): about 49 px short on film and about 60 px on rough. Beside it: line 8 film 66 px differ against its make but two
+ readers blind named no side from the seat; line 9 rough 13 px; line 12 one px 56 levels over at x 642 on film, and on rough
+ the line's darkness 0.484 against 0.51; lines 19 and 20 under 2 px.
+ It is NOT a new line: three forms are spent on it and B5803 holds a fourth to the lead's word. Means (a) by COLOR_0 NOT MET; the
+ second form MET U1 to U8 by number and was closed on the readers' finds on sheet m467 (a pink peak at the laugh, a salmon spot
+ at rest, a rim, straight edges on rough); the third form's sum read U1 9 and U3 4 on film at the depths 40, 50 and 56 I read back today, and no make was spent.
+ The form I would build: means (b) of upper_lip_red_rest.bars.txt, the red painted in the skin's colour picture (texels) between
+ the lips' line and the upper lip's upper border, with the third form's fall-off sideways; no point's COLOR_0, no place, no
+ shape, no triangle changed. Why this and not COLOR_0 again: the three forms failed on the points' grain (9 middle points on
+ film, 40 points on rough carry the whole field); texels are finer than the points.
+ Its bars, all written already, none reworded: U1 to U10 (U8's second part: film's bytes said against the spare BEFORE the make,
+ the file not over 10,000,000 B) and V1 to V8 of upper_lip_red_3.bars.txt; then the readers, blind, at the seat and at the close
+ view both, since the second form passed its numbers and failed the readers.
+ Its risk to rows that read green: (1) the film file's bytes: the picture is a jpeg of 365,762 B inside a file with 10,468 B to
+ spare; what a repaint costs is UNKNOWN and would be read first by a sum on the picture alone in shared memory, no head file
+ written; if it is over the spare the form is dead before a make. (2) U5: film's R1 fell from 0.583 to 0.564 under means (a).
+ (3) U4, the lower lip's middle (1.5 under means (a)). (4) U7, the open mouth's eight counts. (5) every record that names the
+ pair's blobs (lips.measured.json, pick_hold.json, the pins) would be owed anew. (6) the readers' finds may come back in paint.
+ If the lead does not open a fourth form: no other line that is no toothpick row counts over 13 px from the seat, and I would
+ build nothing.
+
+THE TOOL'S WHOLE OUTPUT (python3 -B seat_counts.py on the seven seat stills, exit 0), then the three distances read after it
+== drawB/vince_film_seat_rest.png | sha256 9a35bcdb143496be
+ MOUTH: px of luma 180 and more: 34 in 1 groups: 34 px x 654..673 y 366..378
+   OPENING: 0 px
+   SPECKS: 23 px: (659,345)+35 (688,349)+30 (626,366)+48 (627,366)+51 (628,366)+49 (629,366)+44 (652,366)+44 (623,367)+31 (624,367)+36 (625,367)+43 (626,367)+40 (627,367)+37 (628,367)+35 (629,367)+35 (630,367)+38 (631,367)+39 (632,367)+34 (613,393)+41 (667,393)+32 (671,393)+53 (672,393)+33 (672,394)+54 (673,395)+31
+ his right eye: the opening 73 px (DISC 32, WHITE 41; DISC's share 0.438) x 606..624 y 313..320; greatest height in a column 6 px at x 614; 19 px wide; other groups 7 px
+   DISC's middle x 616.9 against the opening's middle x 615.0: 1.9 px off; its height in its own tallest column 6 px
+   y 313 ...............DDDD................
+   y 314 ............DDDDDDW................
+   y 315 ..........WDDDDDDDW..WW............
+   y 316 ........WWW.DDDDDDD.WWW............
+   y 317 .......WWWWW.DDDDD.WWW.............
+   y 318 ....WWWWWWWWW.DDD..................
+   y 319 .....WWWWWWWWW.....................
+   y 320 .........W.WWW.....................
+ his left eye: the opening 80 px (DISC 37, WHITE 43; DISC's share 0.463) x 658..675 y 313..319; greatest height in a column 6 px at x 663; 18 px wide; other groups 0 px
+   DISC's middle x 665.1 against the opening's middle x 666.5: -1.4 px off; its height in its own tallest column 5 px
+   y 313 .............DDDDDDD.D...............
+   y 314 .............DDDDDD.WD...............
+   y 315 ...........WW.DDDDDDDD.WWW...........
+   y 316 ..........WWWWDDDDDDDD.WWWW..........
+   y 317 ...........WWW.DDDDDD.WWWWWW.........
+   y 318 .............WWW.....WWWWWWW.........
+   y 319 ................WWWWWWWWWW...........
+ his right brow: 247 px of luma under 45 in 36 columns; the middle value of their lowest y 299.5
+ his left brow: 322 px of luma under 45 in 41 columns; the middle value of their lowest y 296.0
+== drawB/vince_film_seat_laugh.png | sha256 ce61ae4d761d511a
+ MOUTH: px of luma 180 and more: 179 in 3 groups: 150 px x 611..651 y 363..370; 28 px x 650..667 y 373..383; 1 px x 648..648 y 372..372
+   the two largest stand 6.4 px apart at their nearest
+   OPENING: 274 px in 1 groups; the largest 274 px x 604..658 y 360..377, its greatest height in a column 8 px
+   SPECKS: 13 px: (675,348)+33 (609,363)+34 (609,364)+61 (645,371)+119 (646,371)+114 (646,372)+73 (617,375)+33 (619,376)+30 (620,376)+35 (660,392)+46 (661,392)+47 (602,393)+44 (661,393)+43
+ his right eye: the opening 19 px (DISC 19, WHITE 0; DISC's share 1.000) x 611..618 y 306..311; greatest height in a column 3 px at x 614; 8 px wide; other groups 16 px
+   DISC's middle x 615.2 against the opening's middle x 614.5: 0.7 px off; its height in its own tallest column 3 px
+   y 306 .........DDDDD.....................
+   y 307 ...........DDDD....................
+   y 308 ............DDDD...................
+   y 309 ..............DDD..................
+   y 310 ...............DD..................
+   y 311 ................D..................
+ his left eye: the opening 141 px (DISC 141, WHITE 0; DISC's share 1.000) x 675..684 y 306..326; greatest height in a column 21 px at x 681; 10 px wide; other groups 23 px
+   DISC's middle x 680.4 against the opening's middle x 679.5: 0.9 px off; its height in its own tallest column 21 px
+   y 306 .............................DDDDDDDD
+   y 307 .............................DDDDDDDD
+   y 308 ............................DDDDDDDDD
+   y 309 ............................DDDDDDDDD
+   y 310 ............................DDDDDDDDD
+   y 311 ............................DDDDDDDDD
+   y 312 ............................DD.DDDDDD
+   y 313 ...........................DDD..DDDDD
+   y 314 ...........................DDD...DDDD
+   y 315 ...........................DDD...DDDD
+   y 316 ...........................DDD...DDDD
+   y 317 ...........................DDD...DDDD
+   y 318 ............................DD...DDDD
+   y 319 ............................DD...DDDD
+   y 320 ............................DD...DDDD
+   y 321 ............................DD...DDDD
+   y 322 ............................D....DDDD
+   y 323 .................................DDDD
+   y 324 .................................DDDD
+   y 325 .................................DDDD
+   y 326 .................................DDDD
+ his right brow: 198 px of luma under 45 in 26 columns; the middle value of their lowest y 305.0
+ his left brow: 617 px of luma under 45 in 49 columns; the middle value of their lowest y 303.0
+== drawB/vince_film_seat_smile.png | sha256 911b8677e6eb6a49
+ MOUTH: px of luma 180 and more: 34 in 2 groups: 32 px x 643..662 y 362..373; 2 px x 649..650 y 395..395
+   the two largest stand 25.1 px apart at their nearest
+   OPENING: 0 px
+   SPECKS: 19 px: (634,351)+30 (612,362)+33 (611,363)+41 (612,363)+39 (613,363)+42 (614,363)+41 (615,363)+43 (616,363)+43 (630,363)+46 (616,364)+35 (617,364)+48 (618,364)+46 (619,364)+35 (627,364)+42 (628,364)+38 (620,365)+32 (660,392)+82 (661,393)+50 (603,394)+33
+ his right eye: the opening 22 px (DISC 21, WHITE 1; DISC's share 0.955) x 602..607 y 314..318; greatest height in a column 5 px at x 602; 6 px wide; other groups 13 px
+   DISC's middle x 604.0 against the opening's middle x 604.5: -0.5 px off; its height in its own tallest column 5 px
+   y 314 DDDDDD.............................
+   y 315 DDDD.W.............................
+   y 316 DDDDD..............................
+   y 317 DDDDD..............................
+   y 318 D..................................
+ his left eye: the opening 156 px (DISC 156, WHITE 0; DISC's share 1.000) x 674..684 y 306..326; greatest height in a column 21 px at x 681; 11 px wide; other groups 47 px
+   DISC's middle x 679.9 against the opening's middle x 679.0: 0.9 px off; its height in its own tallest column 21 px
+   y 306 ...........................DDDDDDDDDD
+   y 307 ...........................DDDDDDDDDD
+   y 308 ...........................DDDDDDDDDD
+   y 309 ...........................DDDDDDDDDD
+   y 310 ...........................DDDDDDDDDD
+   y 311 ...........................DDDDDDDDDD
+   y 312 ..........................DDDDDDDDDDD
+   y 313 ..........................DDD..DDDDDD
+   y 314 ..........................DDD...DDDDD
+   y 315 ..........................DDD...DDDDD
+   y 316 ..........................DDD...DDDDD
+   y 317 ..........................DDD....DDDD
+   y 318 ...........................DD....DDDD
+   y 319 ...........................DD....DDDD
+   y 320 ...........................DD....DDDD
+   y 321 ...........................DD....DDDD
+   y 322 ............................D....DDDD
+   y 323 .................................DDDD
+   y 324 .................................DDDD
+   y 325 .................................DDDD
+   y 326 .................................DDDD
+ his right brow: 186 px of luma under 45 in 26 columns; the middle value of their lowest y 303.0
+ his left brow: 616 px of luma under 45 in 49 columns; the middle value of their lowest y 300.0
+== drawB/vince_film_seat_speak_t14.png | sha256 3859dce6161a13b6
+ MOUTH: px of luma 180 and more: 45 in 5 groups: 30 px x 655..673 y 372..384; 6 px x 636..641 y 366..366; 6 px x 644..649 y 366..366; 2 px x 651..652 y 366..366; 1 px x 634..634 y 366..366
+   the two largest stand 15.2 px apart at their nearest
+   OPENING: 198 px in 1 groups; the largest 198 px x 624..661 y 366..374, its greatest height in a column 8 px
+   SPECKS: 21 px: (659,345)+30 (660,345)+36 (654,366)+110 (655,366)+75 (631,367)+34 (622,370)+31 (650,370)+93 (651,370)+108 (651,371)+82 (652,371)+101 (653,371)+83 (631,373)+32 (653,374)+31 (652,375)+30 (653,375)+33 (612,392)+31 (613,392)+48 (671,392)+42 (609,393)+31 (672,393)+72 (673,394)+32
+ his right eye: the opening 54 px (DISC 30, WHITE 24; DISC's share 0.556) x 606..620 y 312..318; greatest height in a column 5 px at x 612; 15 px wide; other groups 10 px
+   DISC's middle x 616.8 against the opening's middle x 613.0: 3.8 px off; its height in its own tallest column 5 px
+   y 312 ................DDD................
+   y 313 ............DDDDDD.................
+   y 314 ..........WDDDDDDDW................
+   y 315 .........WW.DDDDDDD................
+   y 316 ........WWWW.DDDDD.................
+   y 317 ....WWWWWWWWW.DD...................
+   y 318 ......WWWWWWW......................
+ his left eye: the opening 66 px (DISC 35, WHITE 31; DISC's share 0.530) x 659..675 y 312..317; greatest height in a column 6 px at x 664; 17 px wide; other groups 0 px
+   DISC's middle x 665.1 against the opening's middle x 667.0: -1.9 px off; its height in its own tallest column 5 px
+   y 312 .............DDDDDDD.D...............
+   y 313 .............DDDDDD.WD...............
+   y 314 ...........WW.DDDDDD.D.WW............
+   y 315 ...........WWWDDDDDDDD.WWWW..........
+   y 316 .............W..DDDDD.WWWWWW.........
+   y 317 ...............WWW.WWWWWWWWW.........
+ his right brow: 256 px of luma under 45 in 36 columns; the middle value of their lowest y 301.5
+ his left brow: 321 px of luma under 45 in 41 columns; the middle value of their lowest y 295.0
+== draw1_rough_placed/vince_rough_seat_rest.png | sha256 a6873d5f7f2c1a40
+ MOUTH: px of luma 180 and more: 62 in 3 groups: 33 px x 652..672 y 366..378; 15 px x 665..672 y 393..395; 14 px x 609..615 y 393..395
+   the two largest stand 15.5 px apart at their nearest
+   OPENING: 7 px in 1 groups; the largest 7 px x 600..606 y 379..379, its greatest height in a column 1 px
+   SPECKS: 34 px: (624,346)+32 (659,346)+41 (660,346)+33 (651,349)+35 (634,350)+44 (642,364)+32 (648,365)+46 (625,366)+37 (626,366)+50 (627,366)+45 (628,366)+53 (629,366)+55 (630,366)+54 (631,366)+48 (643,366)+46 (620,367)+64 (621,367)+54 (622,367)+43 (624,367)+41 (625,367)+54 (626,367)+58 (627,367)+49 (628,367)+44 (629,367)+39
+ his right eye: the opening 52 px (DISC 40, WHITE 12; DISC's share 0.769) x 611..620 y 313..319; greatest height in a column 6 px at x 615; 10 px wide; other groups 31 px
+   DISC's middle x 616.6 against the opening's middle x 615.5: 1.1 px off; its height in its own tallest column 6 px
+   y 313 .............DDDDDD................
+   y 314 ...........DDDDDDD.................
+   y 315 ...........DDDDDDDW................
+   y 316 .........WWDDDDDDDD................
+   y 317 .........WW.DDDDDDD................
+   y 318 .........WWW.DDDDD.................
+   y 319 .........WWWW......................
+ his left eye: the opening 56 px (DISC 48, WHITE 8; DISC's share 0.857) x 659..669 y 312..319; greatest height in a column 7 px at x 665; 11 px wide; other groups 4 px
+   DISC's middle x 665.0 against the opening's middle x 664.0: 1.0 px off; its height in its own tallest column 7 px
+   y 312 ..............DDDDD..................
+   y 313 .............DDDDDDDDD...............
+   y 314 .............DDDDDDDWD...............
+   y 315 ............WDDDDDDDDD...............
+   y 316 ...........WW.DDDDDDDD...............
+   y 317 ............WW.DDDDDD................
+   y 318 ..............W..DDD.................
+   y 319 ...................W.................
+ his right brow: 283 px of luma under 45 in 36 columns; the middle value of their lowest y 303.0
+ his left brow: 351 px of luma under 45 in 42 columns; the middle value of their lowest y 302.0
+== draw1_rough_placed/vince_rough_seat_laugh.png | sha256 424652ffafe0da76
+ MOUTH: px of luma 180 and more: 175 in 7 groups: 77 px x 610..638 y 363..369; 37 px x 640..651 y 362..368; 32 px x 647..667 y 373..385; 20 px x 656..662 y 392..395; 7 px x 600..603 y 393..395; 1 px x 658..658 y 362..362
+   the two largest stand 2.0 px apart at their nearest
+   OPENING: 280 px in 1 groups; the largest 280 px x 603..658 y 359..377, its greatest height in a column 8 px
+   SPECKS: 39 px: (656,346)+33 (675,348)+39 (662,354)+31 (662,355)+36 (663,356)+34 (657,358)+30 (619,359)+33 (660,359)+30 (654,362)+69 (602,363)+30 (604,363)+63 (608,363)+62 (602,364)+41 (608,364)+100 (606,367)+45 (607,367)+40 (607,368)+56 (608,368)+82 (645,368)+34 (608,369)+52 (609,369)+43 (609,370)+45 (610,370)+43 (611,370)+45
+ his right eye: the opening 28 px (DISC 28, WHITE 0; DISC's share 1.000) x 611..619 y 306..314; greatest height in a column 6 px at x 618; 9 px wide; other groups 31 px
+   DISC's middle x 616.3 against the opening's middle x 615.0: 1.3 px off; its height in its own tallest column 6 px
+   y 306 .........DDDDDD....................
+   y 307 ...........DDDDD...................
+   y 308 .............DDDD..................
+   y 309 ..............DDD..................
+   y 310 ...............DDD.................
+   y 311 ................DD.................
+   y 312 ................DD.................
+   y 313 ................DD.................
+   y 314 .................D.................
+ his left eye: the opening 139 px (DISC 139, WHITE 0; DISC's share 1.000) x 675..684 y 306..326; greatest height in a column 21 px at x 682; 10 px wide; other groups 20 px
+   DISC's middle x 680.4 against the opening's middle x 679.5: 0.9 px off; its height in its own tallest column 21 px
+   y 306 ...........................DDDDDDDDDD
+   y 307 ...........................DDDDDDDDDD
+   y 308 ...........................DDDDDDDDDD
+   y 309 ...........................DDDDDDDDDD
+   y 310 ...........................DDDDDDDDDD
+   y 311 ...........................DDDDDDDDDD
+   y 312 ...........................DDD.DDDDDD
+   y 313 ...........................DDD..DDDDD
+   y 314 ............................DD...DDDD
+   y 315 ............................DD...DDDD
+   y 316 ............................DD...DDDD
+   y 317 ............................D....DDDD
+   y 318 ............................D....DDDD
+   y 319 ............................DD...DDDD
+   y 320 ............................D....DDDD
+   y 321 .................................DDDD
+   y 322 .................................DDDD
+   y 323 .................................DDDD
+   y 324 .................................DDDD
+   y 325 ..................................DDD
+   y 326 .................................DDDD
+ his right brow: 208 px of luma under 45 in 26 columns; the middle value of their lowest y 305.0
+ his left brow: 634 px of luma under 45 in 49 columns; the middle value of their lowest y 304.0
+== draw1_rough_placed/vince_rough_seat_speak_t14.png | sha256 4b37502c07307371
+ MOUTH: px of luma 180 and more: 69 in 4 groups: 36 px x 651..672 y 371..384; 18 px x 665..673 y 393..395; 14 px x 611..617 y 392..395; 1 px x 608..608 y 395..395
+   the two largest stand 9.2 px apart at their nearest
+   OPENING: 218 px in 2 groups; the largest 211 px x 622..660 y 366..373, its greatest height in a column 8 px
+   SPECKS: 50 px: (660,345)+31 (624,346)+35 (624,347)+30 (651,349)+32 (634,350)+37 (642,363)+30 (640,365)+70 (641,365)+55 (645,365)+69 (639,366)+60 (640,366)+101 (641,366)+87 (642,366)+31 (643,366)+57 (644,366)+84 (645,366)+88 (646,366)+87 (647,366)+37 (648,366)+39 (643,367)+46 (624,369)+68 (621,370)+49 (620,371)+37 (621,371)+41
+ his right eye: the opening 56 px (DISC 47, WHITE 9; DISC's share 0.839) x 611..627 y 312..318; greatest height in a column 6 px at x 615; 17 px wide; other groups 16 px
+   DISC's middle x 617.7 against the opening's middle x 619.0: -1.3 px off; its height in its own tallest column 6 px
+   y 312 .............DDDDDD.DDD............
+   y 313 ..........DDDDDDDD.D...DDD.........
+   y 314 ...........DDDDDDDW.....D..........
+   y 315 .........WWDDDDDDDD................
+   y 316 .........WW.DDDDDDD................
+   y 317 .........WWW.DDD...................
+   y 318 ...........W.......................
+ his left eye: the opening 42 px (DISC 40, WHITE 2; DISC's share 0.952) x 660..670 y 311..316; greatest height in a column 5 px at x 663; 11 px wide; other groups 4 px
+   DISC's middle x 665.3 against the opening's middle x 665.0: 0.3 px off; its height in its own tallest column 5 px
+   y 311 ...............DD....................
+   y 312 ..............DDDDDDDDD..............
+   y 313 .............DDDDDDDWD...............
+   y 314 .............DDDDDDDDD...............
+   y 315 ............W.DDDDDDDD...............
+   y 316 .................DDDD................
+ his right brow: 276 px of luma under 45 in 36 columns; the middle value of their lowest y 302.0
+ his left brow: 356 px of luma under 45 in 42 columns; the middle value of their lowest y 301.0
+vince_film_seat_laugh.png group of 28 px (the stick) to group of 150 px: 6.4 px, from (650,373) to (646,368)
+vince_rough_seat_laugh.png group of 32 px (the stick) to group of 37 px: 7.0 px, from (647,373) to (647,366)
+vince_rough_seat_laugh.png group of 32 px (the stick) to group of 77 px: 10.3 px, from (647,373) to (638,368)
