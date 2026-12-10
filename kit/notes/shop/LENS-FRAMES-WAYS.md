@@ -1215,3 +1215,62 @@ of the row's own night with the camera on the table (x 274..290, y 191..220; the
 darts or their shadows are seen on 16 of the 16 frames and on both of the row's ticks; which of the two the px are
 is UNKNOWN, as before. The second still of a tick is a frame drawn again; that it is the same px as the first with
 nothing hidden was not read by these two tools.
+
+## 23. The lead's B5940: the two old rows of tests/shop.oneshadow.test.ts, word for word, and what each holds (written before any new read on the build)
+
+Written from the file as it stands on 1e8988f6 (the build 7284e227 does not change it). Both rows are unit rows:
+they build the shop's drawer on a bare stage with 21 bought things at rest, with the one shadow shape asked for as
+"shape", and no renderer draws anything. STATED: this is my reading of the rows' own lines.
+
+**Old row 1, its words:** "a thing in a hand, awake, on a path or in the air casts by itself and is not in the shape".
+What it does: four things, one for each case (held by the right hand; awake; on a path; in the air). For each, the
+thing is changed and the drawer draws once; then it is put back and the drawer draws once more. What it holds:
+1. while the thing does not rest, the at-rest shadow shape holds 20 things and fewer triangles than with all 21
+   (the thing is not in the shape);
+2. while it does not rest, at least one of the thing's own shapes has the flag `castShadow` set: this is the row's
+   way of saying the thing throws its shadow by itself;
+3. the thing's own shapes are as many as before (nothing of it is made anew or taken away);
+4. put back and drawn, the shape holds 21 things and all its triangles again, and none of the thing's own shapes
+   has the flag set: this is the row's way of saying the thing does not throw its shadow twice.
+Lines 2 and 4 read a flag. The flag is how the base makes the shadow; it is not the shadow. What they are there to
+hold is that the thing throws its shadow, and once. Lines 1 and 3 hold something other than that: which things the
+at-rest shape holds, and that the thing's shapes are not remade.
+
+**Old row 2, its words:** "a thing that is somewhere else than at the last draw casts by itself for that draw, and
+is in the shape again, at its new place, once it stays". What it does: one thing is set 3 m further in x with no
+other change, the drawer draws twice. What it holds:
+1. on the first draw after the move the at-rest shape holds 20 things, and one of the thing's own shapes has the
+   flag set (it throws its shadow by itself for that draw);
+2. on the second draw the shape holds 21 things and none of the thing's own shapes has the flag set (once);
+3. the shape's box then reaches more than 2 m further in x than before (the thing is in the shape at its new place);
+4. the shape has been made 3 times in all (once at first, once when the thing left, once when it came back).
+The flag is read in 1 and 2. Lines 3 and 4, and the counts of 20 and 21, hold something other than the shadow
+thrown once: the at-rest shape's own making.
+
+**On the build** both rows stop at their first read of the flag ("held: expected false to be true"; "expected
+false to be true"): a moving thing's own shapes do not have the flag, its casters are in the moving shadow shape.
+
+**The two new rows, their bars in words** (to be written beside the old two in the same file; the old two are not
+removed, reworded, skipped or marked):
+- New row 1: "a thing in a hand, awake, on a path or in the air is drawn by the lamp's shadow pass, every triangle
+  that casts, once; and is not in the at-rest shape". It keeps lines 1 and 3 of old row 1 as they are, and reads
+  lines 2 and 4 from the pass: while the thing does not rest, and again when it is put back, every triangle of the
+  thing that casts is drawn by the pass as many times as in a drawer with the one shadow shape off (there each thing
+  is drawn by its own shapes, once), no fewer and no more.
+- New row 2: "a thing that is somewhere else than at the last draw is drawn by the lamp's shadow pass once on that
+  draw, at its new place, and once on the next, when it is in the shape again". It keeps the counts of 20 and 21,
+  the box and the making of 3 of old row 2, and reads the two flag lines from the pass in the same way.
+
+**How the pass is read.** The rows are unit rows and no page is open, so there is no card to draw on. The pass is
+three's own: the file node_modules/three/src/renderers/webgl/WebGLShadowMap.js is run as it is (its walk of the
+scene, its tests of `visible`, layers, `castShadow` and the lamp's view, its calls of onBeforeShadow and
+onAfterShadow, its choice of the depth material), with a recorder where the card's draw would be
+(`renderBufferDirect`). The recorder notes, for each draw the pass makes, the triangles of the shape at their
+places in the room, as three's draw would cut them by the draw range, and whether the depth material draws one side
+or both. The lamp is the row's own, straight over the table and wide enough to hold a thing 3 m off. STATED: this
+is three's shadow pass with no card behind it; it is not a picture and not the page. A thing "drawn once" means:
+each of its casting triangles is drawn with as many sides as the drawer with the shape off draws it.
+
+**Controls ruled (B5940 (3)), red first:** (a) the new rows pass on 1e8988f6; (b) on the build with one moving
+thing left out of the moving shape they fail and name the thing; (c) on the build with one thing drawn by its own
+flag and by the moving shape they fail. If (b) or (c) passes the rows cannot tell, and I say so and stop.
