@@ -1,0 +1,58 @@
+
+ RUN  v4.1.12 /home/user/wt2
+
+stdout | tests/table.printslot.test.ts > the print leaves the camera by its slot > a camera turned 0 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle
+MEASURED, a camera turned 0 degrees at (200.00, 100.00) mm: the print is in the room 0 tick(s) after its naming; from the slot's middle, seen from above, its middle is -42.31 mm out along the slot's way and 118.50 mm to the side; 36.29 mm over the slot's middle
+
+stdout | tests/table.printslot.test.ts > the print leaves the camera by its slot > a camera turned 90 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle
+MEASURED, a camera turned 90 degrees at (200.00, 100.00) mm: the print is in the room 0 tick(s) after its naming; from the slot's middle, seen from above, its middle is -42.31 mm out along the slot's way and -118.50 mm to the side; 36.29 mm over the slot's middle
+
+stdout | tests/table.printslot.test.ts > the print leaves the camera by its slot > a camera turned 180 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle
+MEASURED, a camera turned 180 degrees at (200.00, 100.00) mm: the print is in the room 0 tick(s) after its naming; from the slot's middle, seen from above, its middle is -42.31 mm out along the slot's way and -118.50 mm to the side; 36.29 mm over the slot's middle
+
+stdout | tests/table.printslot.test.ts > the print leaves the camera by its slot > a camera turned 270 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle
+MEASURED, a camera turned 270 degrees at (200.00, 100.00) mm: the print is in the room 0 tick(s) after its naming; from the slot's middle, seen from above, its middle is -42.31 mm out along the slot's way and 118.50 mm to the side; 36.29 mm over the slot's middle
+
+ ❯ |unit| tests/table.printslot.test.ts (5 tests | 4 failed) 288ms
+     ✓ config.shop.cameraSlotM is three numbers of metres with a flat way, and config.shop.printOutTicks is a whole number of ticks, at least 1 2ms
+     × a camera turned 0 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle 259ms
+     × a camera turned 90 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle 10ms
+     × a camera turned 180 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle 9ms
+     × a camera turned 270 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.printslot.test.ts > the print leaves the camera by its slot > a camera turned 0 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle
+AssertionError: expected -0.042309999999999987 to be greater than 0
+ ❯ tests/table.printslot.test.ts:75:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/table.printslot.test.ts > the print leaves the camera by its slot > a camera turned 90 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle
+AssertionError: expected -0.04231000000000002 to be greater than 0
+ ❯ tests/table.printslot.test.ts:75:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/table.printslot.test.ts > the print leaves the camera by its slot > a camera turned 180 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle
+AssertionError: expected -0.04231 to be greater than 0
+ ❯ tests/table.printslot.test.ts:75:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |unit| tests/table.printslot.test.ts > the print leaves the camera by its slot > a camera turned 270 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle
+AssertionError: expected -0.04231000000000001 to be greater than 0
+ ❯ tests/table.printslot.test.ts:75:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  03:38:31
+   Duration  1.15s (transform 557ms, setup 0ms, import 688ms, tests 288ms, environment 0ms)
+
