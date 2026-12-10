@@ -669,3 +669,12 @@ State at 12:29 PM MT, Dec 9:
   B). Read by the key and mailed to the lead 12:35 AM. The
   reading by key lies on scratch, /dev/shm/k/, and is not pushed
   while the second answer is out. The second answer is awaited.
+
+- 12:41 AM MT, Dec 10: B5717 (12:36 AM): u1 CLOSED, not placed; no
+  second trial of row 1. Both answers of m502 are here (rq3,
+  x2); read by the key on scratch (/dev/shm/k/). The four lines
+  the lead asked for (the notch, the stepped edges, the straight
+  lip's edge, more tooth) are in NOT_MET.md; words only, no
+  build; the lead rules. Rows 2, 3: no build before the light's
+  part is put to the light. The four rough lids rows: NOT MET
+  by name.

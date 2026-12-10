@@ -1301,3 +1301,51 @@ differing), by the readers of 6370906ca and 23592a7d7. MEASURED:
   1.065, inside the bar. By B5258 film is the odd one and rough
   is not moved toward film; the ONE trial is spent (e1). No
   build.
+
+## Sheet m502 as tallied, and four finds of its readers (12:41 AM MT, Dec 10)
+
+B5717 (the lead, 12:36 AM): u1 is closed, not placed; no second
+trial of row 1. STATED by both readers (rq3, x2): at the cells'
+own px the pairs are not told apart but in the row drawn 3 by 3;
+enlarged, the bare upper lip is 1 px taller on the trial at 26.3
+and 2 px at 13.3.
+
+What both readers saw unasked, the cells against the copy; the
+lead asks whose each is, whether a row here reads it, and what
+ONE trial would be. Words only; nothing is built.
+
+1. The mustache's halves joined over the notch (the copy: a
+   narrow slit of skin). Whose: the head file's paint and shape
+   at rest, which are Brandon's file's (B970). Row today: none
+   (the mustache's rows read its ends, tips, height over the
+   middle half and colour). Whether the join is in Brandon's
+   own file or made by this build is UNKNOWN. ONE trial: no
+   build; a still of Brandon's file itself at rest beside the
+   standing film, the skin px counted on the notch's columns.
+2. Hard stepped edges (the copy's are soft). Whose: UNKNOWN
+   between the drawer of the page (the faces' or the light's)
+   and the film's paint (the texels at the mustache's and the
+   lip's edge, the head's). Row today: none at the mustache or
+   the lip; the lids' rows read steps at the lids alone
+   (lid_edge.py). ONE trial: no head file; one still of the
+   standing film drawn at twice the px and halved, beside the
+   still as drawn, to tell the drawer's steps from the file's.
+3. The upper lip's lower edge nearly straight (the copy's dips
+   in the middle). Whose: the head's, the laugh's shape rows of
+   the upper lip's lower loop. Row today: none reads the dip
+   against the edge beside it; B4096 (1) reads the edge at the
+   middle against the corners' line (bar 0.01 W), B4151 (2)
+   pins the lip's foot within 0.5 mm. ONE trial: the laugh's
+   shape rows alone, the loop's points near the middle lowered
+   by the copy's dip (its px UNKNOWN, read first). It pulls
+   against the pin: u1's 0.55 to 0.60 mm was red there.
+4. More tooth (0.466 to 0.551 U against the copy's 0.342 to
+   0.370, STATED by the lead). Whose: the upper teeth's lower
+   edge is the second mouth's; the lip's lift in the laugh's
+   mix is the faces' (mouthUpperUp); the lip's lower edge is
+   the head's. Row today: none against the copy (B4288 (4)
+   reads the hold against the peak). The lip's height over U
+   also stands over the copy's in every cell (STATED by x2:
+   0.572 to 0.686 against 0.542 to 0.555), so a lower lip's
+   edge takes tooth and adds lip. ONE trial: the second
+   mouth's, the upper teeth's lower edge raised; no head file.
