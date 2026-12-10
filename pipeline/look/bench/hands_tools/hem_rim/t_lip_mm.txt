@@ -1,0 +1,176 @@
+rough, rows read by their median: picture 1280 x 768, the cuff in columns 736 to 1248; the edge ring (the foot of the step out) at v 0.8485, row 651.6
+   ring v 0.8432 row  647.6 at  +3.17 mm (along the arm 56.3 to 56.5 mm); across 86.3 mm
+   ring v 0.8485 row  651.6 at  -0.00 mm (along the arm 52.1 to 54.8 mm); across 86.3 mm
+   ring v 0.8512 row  653.7 at  -1.75 mm (along the arm 51.4 to 54.1 mm); across 89.5 mm
+   ring v 0.8538 row  655.7 at  -3.86 mm (along the arm 49.3 to 52.1 mm); across 90.7 mm
+   ring v 0.8552 row  656.8 at  -5.55 mm (along the arm 48.5 to 49.0 mm); across 89.9 mm
+   ring v 0.8741 row  671.3 at -13.06 mm (along the arm 40.7 to 41.5 mm); across 89.9 mm
+   body (6 to 18 mm in) luma 66.7; rows a mm on the lip (edge ring to 3 rings in): 0.93
+   row | mm | luma | over body
+    644 |  +4.86 |  63.2 | 0.948
+    645 |  +4.31 |  62.5 | 0.938
+    646 |  +3.76 |  62.5 | 0.938
+    647 |  +3.21 |  62.4 | 0.936
+    648 |  +2.45 |  60.3 | 0.904
+    649 |  +1.67 |  54.4 | 0.817
+    650 |  +0.89 |  43.5 | 0.653
+    651 |  +0.12 |  33.6 | 0.504
+    652 |  -0.72 |  63.9 | 0.958
+    653 |  -1.57 |  74.6 | 1.120
+    654 |  -2.57 |  83.5 | 1.253
+    655 |  -3.63 |  89.7 | 1.346
+    656 |  -5.09 |  87.9 | 1.318
+    657 |  -5.92 |  81.3 | 1.220
+    658 |  -6.44 |  76.0 | 1.141
+    659 |  -6.95 |  73.0 | 1.096
+    660 |  -7.47 |  71.3 | 1.070
+    661 |  -7.99 |  69.4 | 1.041
+    662 |  -8.50 |  66.7 | 1.000
+   rough: the lip over 1.10 of the body from -6.44 mm to -1.57 mm (6 rows, 4.87 mm); its most 1.346 at -3.63 mm (row 655); over half its rise (1.173) from -5.92 to -2.57 mm (4 rows)
+
+film, rows read by their median: picture 1024 x 1024, the cuff in columns 0 to 1024; the edge ring (the foot of the step out) at v 0.8040, row 823.3
+   ring v 0.7675 row  785.9 at +10.89 mm (along the arm 64.1 to 64.1 mm); across 90.4 mm
+   ring v 0.7960 row  815.1 at  +3.17 mm (along the arm 56.3 to 56.5 mm); across 86.8 mm
+   ring v 0.8040 row  823.3 at  -0.00 mm (along the arm 52.1 to 55.0 mm); across 86.8 mm
+   ring v 0.8080 row  827.4 at  -1.75 mm (along the arm 51.4 to 54.3 mm); across 90.0 mm
+   ring v 0.8120 row  831.5 at  -3.85 mm (along the arm 49.4 to 52.3 mm); across 91.2 mm
+   ring v 0.8140 row  833.5 at  -5.57 mm (along the arm 48.5 to 49.0 mm); across 90.4 mm
+   ring v 0.8282 row  848.1 at  -9.32 mm (along the arm 44.6 to 45.2 mm); across 90.4 mm
+   ring v 0.8423 row  862.5 at -13.07 mm (along the arm 40.7 to 41.5 mm); across 90.3 mm
+   body (6 to 18 mm in) luma 63.8; rows a mm on the lip (edge ring to 3 rings in): 1.84
+   row | mm | luma | over body
+    808 |  +4.92 |  61.3 | 0.961
+    809 |  +4.65 |  61.3 | 0.961
+    810 |  +4.39 |  61.3 | 0.961
+    811 |  +4.12 |  61.3 | 0.961
+    812 |  +3.86 |  61.4 | 0.962
+    813 |  +3.59 |  61.3 | 0.961
+    814 |  +3.33 |  61.1 | 0.959
+    815 |  +3.02 |  60.3 | 0.945
+    816 |  +2.63 |  59.3 | 0.929
+    817 |  +2.24 |  57.2 | 0.897
+    818 |  +1.86 |  53.4 | 0.837
+    819 |  +1.47 |  48.6 | 0.761
+    820 |  +1.08 |  43.4 | 0.681
+    821 |  +0.69 |  37.6 | 0.589
+    822 |  +0.31 |  33.6 | 0.526
+    823 |  -0.09 |  41.3 | 0.647
+    824 |  -0.52 |  62.9 | 0.985
+    825 |  -0.94 |  70.6 | 1.106
+    826 |  -1.37 |  74.4 | 1.166
+    827 |  -1.81 |  78.6 | 1.232
+    828 |  -2.32 |  82.7 | 1.297
+    829 |  -2.83 |  86.9 | 1.363
+    830 |  -3.34 |  88.9 | 1.394
+    831 |  -3.86 |  89.7 | 1.407
+    832 |  -4.70 |  87.8 | 1.376
+    833 |  -5.54 |  84.5 | 1.325
+    834 |  -5.81 |  81.3 | 1.275
+    835 |  -6.07 |  78.2 | 1.225
+    836 |  -6.33 |  75.9 | 1.191
+    837 |  -6.59 |  73.9 | 1.159
+    838 |  -6.85 |  72.9 | 1.144
+    839 |  -7.10 |  71.9 | 1.127
+    840 |  -7.36 |  71.1 | 1.114
+    841 |  -7.62 |  69.5 | 1.090
+    842 |  -7.88 |  68.4 | 1.073
+    843 |  -8.14 |  66.7 | 1.045
+    844 |  -8.39 |  65.7 | 1.029
+    845 |  -8.65 |  63.8 | 1.000
+    846 |  -8.91 |  67.3 | 1.054
+   film: the lip over 1.10 of the body from -7.36 mm to -0.94 mm (16 rows, 6.42 mm); its most 1.407 at -3.86 mm (row 831); over half its rise (1.203) from -6.07 to -1.81 mm (9 rows)
+
+by the median: film less rough: the lip's inner end -0.93 mm, its outer end +0.62 mm, its most +0.060 at -0.23 mm; mean over the lip rows 1.244 film, 1.233 rough; body 63.8 film, 66.7 rough; the step out across 3.2 mm film, 3.2 mm rough
+mm from the edge ring | -9.0 | -8.5 | -8.0 | -7.5 | -7.0 | -6.5 | -6.0 | -5.5 | -5.0 | -4.5 | -4.0 | -3.5 | -3.0 | -2.5 | -2.0 | -1.5 | -1.0 | -0.5 | +0.0 | +0.5 | +1.0 | +1.5 | +2.0
+rough, over its body, by the median | 1.003 | 1.000 | 1.040 | 1.068 | 1.093 | 1.135 | 1.207 | 1.270 | 1.320 | 1.330 | 1.339 | 1.335 | 1.291 | 1.243 | 1.177 | 1.107 | 1.012 | 0.838 | 0.566 | 0.577 | 0.675 | 0.780 | 0.853
+film, over its body, by the median | 1.215 | 1.017 | 1.060 | 1.101 | 1.134 | 1.170 | 1.239 | 1.327 | 1.358 | 1.383 | 1.401 | 1.398 | 1.373 | 1.320 | 1.256 | 1.185 | 1.114 | 0.974 | 0.620 | 0.557 | 0.661 | 0.767 | 0.860
+film less rough | +0.213 | +0.017 | +0.020 | +0.033 | +0.040 | +0.035 | +0.032 | +0.057 | +0.038 | +0.054 | +0.062 | +0.063 | +0.083 | +0.077 | +0.079 | +0.078 | +0.103 | +0.135 | +0.054 | -0.020 | -0.014 | -0.013 | +0.006
+
+rough, rows read by their linear mean: picture 1280 x 768, the cuff in columns 736 to 1248; the edge ring (the foot of the step out) at v 0.8485, row 651.6
+   ring v 0.8432 row  647.6 at  +3.17 mm (along the arm 56.3 to 56.5 mm); across 86.3 mm
+   ring v 0.8485 row  651.6 at  -0.00 mm (along the arm 52.1 to 54.8 mm); across 86.3 mm
+   ring v 0.8512 row  653.7 at  -1.75 mm (along the arm 51.4 to 54.1 mm); across 89.5 mm
+   ring v 0.8538 row  655.7 at  -3.86 mm (along the arm 49.3 to 52.1 mm); across 90.7 mm
+   ring v 0.8552 row  656.8 at  -5.55 mm (along the arm 48.5 to 49.0 mm); across 89.9 mm
+   ring v 0.8741 row  671.3 at -13.06 mm (along the arm 40.7 to 41.5 mm); across 89.9 mm
+   body (6 to 18 mm in) luma 95.2; rows a mm on the lip (edge ring to 3 rings in): 0.93
+   row | mm | luma | over body
+    644 |  +4.86 |  95.2 | 1.000
+    645 |  +4.31 |  93.6 | 0.984
+    646 |  +3.76 |  94.5 | 0.993
+    647 |  +3.21 |  92.4 | 0.971
+    648 |  +2.45 |  88.6 | 0.931
+    649 |  +1.67 |  79.1 | 0.831
+    650 |  +0.89 |  59.9 | 0.629
+    651 |  +0.12 |  42.3 | 0.444
+    652 |  -0.72 |  87.1 | 0.916
+    653 |  -1.57 |  97.6 | 1.026
+    654 |  -2.57 | 101.5 | 1.067
+    655 |  -3.63 | 105.5 | 1.108
+    656 |  -5.09 | 104.6 | 1.099
+    657 |  -5.92 |  97.9 | 1.029
+    658 |  -6.44 |  96.9 | 1.018
+    659 |  -6.95 |  94.8 | 0.996
+    660 |  -7.47 |  95.4 | 1.002
+    661 |  -7.99 |  94.6 | 0.994
+    662 |  -8.50 |  90.7 | 0.953
+   rough: the lip over 1.04 of the body from -5.09 mm to -2.57 mm (3 rows, 2.52 mm); its most 1.108 at -3.63 mm (row 655); over half its rise (1.054) from -5.09 to -2.57 mm (3 rows)
+
+film, rows read by their linear mean: picture 1024 x 1024, the cuff in columns 0 to 1024; the edge ring (the foot of the step out) at v 0.8040, row 823.3
+   ring v 0.7675 row  785.9 at +10.89 mm (along the arm 64.1 to 64.1 mm); across 90.4 mm
+   ring v 0.7960 row  815.1 at  +3.17 mm (along the arm 56.3 to 56.5 mm); across 86.8 mm
+   ring v 0.8040 row  823.3 at  -0.00 mm (along the arm 52.1 to 55.0 mm); across 86.8 mm
+   ring v 0.8080 row  827.4 at  -1.75 mm (along the arm 51.4 to 54.3 mm); across 90.0 mm
+   ring v 0.8120 row  831.5 at  -3.85 mm (along the arm 49.4 to 52.3 mm); across 91.2 mm
+   ring v 0.8140 row  833.5 at  -5.57 mm (along the arm 48.5 to 49.0 mm); across 90.4 mm
+   ring v 0.8282 row  848.1 at  -9.32 mm (along the arm 44.6 to 45.2 mm); across 90.4 mm
+   ring v 0.8423 row  862.5 at -13.07 mm (along the arm 40.7 to 41.5 mm); across 90.3 mm
+   body (6 to 18 mm in) luma 96.3; rows a mm on the lip (edge ring to 3 rings in): 1.84
+   row | mm | luma | over body
+    808 |  +4.92 |  94.1 | 0.978
+    809 |  +4.65 |  93.0 | 0.966
+    810 |  +4.39 |  92.4 | 0.960
+    811 |  +4.12 |  94.2 | 0.978
+    812 |  +3.86 |  93.8 | 0.974
+    813 |  +3.59 |  92.7 | 0.963
+    814 |  +3.33 |  92.1 | 0.956
+    815 |  +3.02 |  90.0 | 0.934
+    816 |  +2.63 |  87.7 | 0.911
+    817 |  +2.24 |  83.6 | 0.868
+    818 |  +1.86 |  78.4 | 0.814
+    819 |  +1.47 |  70.9 | 0.736
+    820 |  +1.08 |  59.4 | 0.617
+    821 |  +0.69 |  49.0 | 0.509
+    822 |  +0.31 |  41.9 | 0.436
+    823 |  -0.09 |  54.7 | 0.568
+    824 |  -0.52 |  86.7 | 0.900
+    825 |  -0.94 |  95.7 | 0.993
+    826 |  -1.37 |  97.1 | 1.008
+    827 |  -1.81 |  97.7 | 1.015
+    828 |  -2.32 | 100.7 | 1.046
+    829 |  -2.83 | 104.2 | 1.082
+    830 |  -3.34 | 105.0 | 1.090
+    831 |  -3.86 | 105.5 | 1.095
+    832 |  -4.70 | 104.3 | 1.083
+    833 |  -5.54 | 101.3 | 1.052
+    834 |  -5.81 |  97.7 | 1.015
+    835 |  -6.07 |  97.2 | 1.010
+    836 |  -6.33 |  96.3 | 1.000
+    837 |  -6.59 |  95.1 | 0.988
+    838 |  -6.85 |  94.1 | 0.977
+    839 |  -7.10 |  94.3 | 0.979
+    840 |  -7.36 |  94.7 | 0.984
+    841 |  -7.62 |  93.2 | 0.968
+    842 |  -7.88 |  93.7 | 0.973
+    843 |  -8.14 |  93.5 | 0.971
+    844 |  -8.39 |  90.0 | 0.935
+    845 |  -8.65 |  88.0 | 0.914
+    846 |  -8.91 |  89.6 | 0.931
+   film: the lip over 1.04 of the body from -5.54 mm to -2.32 mm (6 rows, 3.22 mm); its most 1.095 at -3.86 mm (row 831); over half its rise (1.048) from -5.54 to -2.83 mm (5 rows)
+
+by the linear mean: film less rough: the lip's inner end -0.44 mm, its outer end +0.25 mm, its most -0.013 at -0.23 mm; mean over the lip rows 1.075 film, 1.091 rough; body 96.3 film, 95.2 rough; the step out across 3.2 mm film, 3.2 mm rough
+mm from the edge ring | -9.0 | -8.5 | -8.0 | -7.5 | -7.0 | -6.5 | -6.0 | -5.5 | -5.0 | -4.5 | -4.0 | -3.5 | -3.0 | -2.5 | -2.0 | -1.5 | -1.0 | -0.5 | +0.0 | +0.5 | +1.0 | +1.5 | +2.0
+rough, over its body, by the linear mean | 0.946 | 0.953 | 0.993 | 1.002 | 0.996 | 1.015 | 1.027 | 1.064 | 1.099 | 1.103 | 1.106 | 1.103 | 1.084 | 1.064 | 1.043 | 1.017 | 0.952 | 0.791 | 0.509 | 0.536 | 0.657 | 0.786 | 0.873
+film, over its body, by the linear mean | 0.979 | 0.926 | 0.972 | 0.975 | 0.978 | 0.992 | 1.011 | 1.053 | 1.071 | 1.086 | 1.093 | 1.092 | 1.085 | 1.059 | 1.027 | 1.010 | 0.995 | 0.888 | 0.539 | 0.472 | 0.594 | 0.742 | 0.834
+film less rough | +0.033 | -0.027 | -0.020 | -0.026 | -0.018 | -0.023 | -0.016 | -0.011 | -0.028 | -0.017 | -0.013 | -0.012 | +0.001 | -0.005 | -0.017 | -0.007 | +0.043 | +0.097 | +0.029 | -0.064 | -0.063 | -0.044 | -0.039
+

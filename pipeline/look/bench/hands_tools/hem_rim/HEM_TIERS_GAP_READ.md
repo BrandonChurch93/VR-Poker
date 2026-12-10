@@ -386,3 +386,57 @@ UNKNOWN: why the film's lip lies 1 to 1.7 px nearer the edge and narrower with n
 each tier's mesh, the pictures' sizes 512 and 1024, or the mesh's own edge); what a tracked hand does; any frame
 but 833. STATED by me: the next read is by file, the lip's place and width in mm on each tier's mesh.
 A read; no bar is written, no row moves, nothing is built.
+
+## Added 16:50 MT: by file, the lip's place and width in mm on each tier's mesh (`glb_pics.py`, `explore_mesh.py`, `t_explore_mesh.txt`; `lip_mm.py`, `t_lip_mm.txt`; `lip_sum.py`, `t_lip_sum.txt`)
+
+No draw. The colour pictures are the ones held in `public/models/hands/right-hand.rough.glb` (1280 x 768, the
+cuff in columns 736 to 1248) and `right-hand.film.glb` (1024 x 1024), copied out to /tmp and not pushed. Each
+picture row is placed on the mesh through the mesh's own map (the page's corners, `dump_TIER.json`); mm are
+measured ring to ring in 3D along the cuff's surface from the edge ring (the foot of the cuff's step out from the
+sleeve, by the seam); minus is in the cuff, as in the px tables.
+
+MEASURED, the mesh:
+
+- The rings by the seen edge lie at the same mm on both tiers: 0.00, -1.75, -3.86 (rough) and -3.85 (film), -5.55
+  and -5.57, then -13.06 and -13.07 mm; the film has one ring more between (-9.32 mm). The step out across is
+  3.2 mm on both (86.3 to 89.5 mm rough, 86.8 to 90.0 mm film); the film's cuff is 0.4 to 0.5 mm wider across at
+  each of these rings.
+- The picture has 0.93 rows a mm on the lip on rough and 1.84 on film.
+
+MEASURED, the lip by file, each row read by its linear mean turned back to luma (what a page's filter does), over
+the body (the rows 6 to 18 mm in, thread rows left in):
+
+| mm from the edge ring | -8.0 | -7.0 | -6.0 | -5.5 | -5.0 | -4.5 | -4.0 | -3.5 | -3.0 | -2.5 | -2.0 | -1.5 | -1.0 | -0.5 | 0.0 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| rough | 0.993 | 0.996 | 1.027 | 1.064 | 1.099 | 1.103 | 1.106 | 1.103 | 1.084 | 1.064 | 1.043 | 1.017 | 0.952 | 0.791 | 0.509 |
+| film | 0.972 | 0.978 | 1.011 | 1.053 | 1.071 | 1.086 | 1.093 | 1.092 | 1.085 | 1.059 | 1.027 | 1.010 | 0.995 | 0.888 | 0.539 |
+| film less rough | -0.020 | -0.018 | -0.016 | -0.011 | -0.028 | -0.017 | -0.013 | -0.012 | +0.001 | -0.005 | -0.017 | -0.007 | +0.043 | +0.097 | +0.029 |
+
+- The lip's most: 1.108 at -3.63 mm on rough, 1.095 at -3.86 mm on film (the same ring, the crown of the step).
+- Film less rough, means by band: -0.021 over -8.0 to -6.0 mm (the cloth beside the lip, no lip there); -0.017
+  over -5.5 to -4.0 mm; -0.008 over -3.5 to -1.5 mm; +0.070 over -1.0 to -0.5 mm.
+- So by file, against the cloth just beside it, the film's lip stands within 0.004 of the rough's at its crown
+  (-0.017 less -0.021). The film reads 0.02 under the rough against its own body band because its body band is
+  lifted 0.02 more (the cloth beside the lip reads 0.986 of the body on film, 1.007 on rough).
+- The film's lip keeps its height nearer the edge on its outer side: its outer end (1.04 of the body) lies
+  0.25 mm nearer by linear means and 0.62 mm nearer by medians (1.10); 0.995 at -1.0 mm against 0.952, 0.888 at
+  -0.5 mm against 0.791.
+- By medians the two pictures read the other way (film over rough by 0.02 to 0.14 at every station from -8.5 to
+  0.0 mm; the most 1.407
+  on film and 1.346 on rough; body 63.8 and 66.7). The medians are printed; the page does not filter by medians.
+
+Beside the screen (the 16:43 section, no lamp):
+
+- On the screen the lip's most stands at -8 px (rough) and -7 px (film); by file at -3.63 and -3.86 mm. STATED by
+  me from those two: about 0.47 mm a px across the hem at these lines. It is an estimate, not a measured scale.
+- On the screen with no lamp the film reads 0.034 under the rough over -12 to -8 px, and over it by 0.014 to
+  0.048 over -5 to -1 px. By file the film reads 0.017 under over -5.5 to -4.0 mm and 0.043 to 0.097 over at
+  -1.0 to -0.5 mm. The signs agree at both ends. Of the screen's 0.034, 0.017 to 0.021 stands in the files (in the
+  body band's lift, not in the lip); the rest, near 0.015, is not placed by this read.
+- STATED caution: the file's body is a linear mean over rows 6 to 18 mm in; the bar tool's cuff is a median of px
+  0.06 to 0.18 W in. A median takes less of a thread row than a mean does, so the 0.02 may be the upper end.
+- This agrees with the 15:08 section: the film's cuff number stood 1.031 to 1.052 of the cloth alone, the rough's
+  1.010 to 1.041.
+
+UNKNOWN: the scale in mm a px (no camera in the dump); what the screen's median takes of the body's lift; the
+0.015 left; any frame but 833; what a tracked hand does. A read; no bar is written, no row moves, nothing built.

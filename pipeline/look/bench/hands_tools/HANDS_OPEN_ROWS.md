@@ -248,3 +248,12 @@ measured again for this page.
   has its most 1 px nearer and is 1.2 px narrower over 1.10 of the cuff; the lamps' fall toward the edge (from
   near -11 px, the same on both tiers down to -9 px) puts the lit rim at -9 to -10 px on both. Why the film's lip
   lies nearer the edge is UNKNOWN (next read, by file). A read; no bar is written, no row moves.
+
+## Added 16:50 MT (no row above is taken away)
+
+- NOT MET, the tiers' gap in the rim, read by file (no draw): the mesh's rings by the seen edge lie at the same
+  mm on both tiers; by linear means the lip's most is 1.108 of the body at -3.63 mm on rough and 1.095 at
+  -3.86 mm on film; against the cloth just beside it the two lips agree within 0.004; the film's body band (6 to
+  18 mm in, thread rows left in) is lifted 0.02 more than the rough's, and the film's lip keeps its height 0.25 to
+  0.6 mm nearer the edge on its outer side. Of the screen's 0.034 with no lamp, 0.017 to 0.021 stands in the
+  files, in the body band and not in the lip. A read; no bar is written, no row moves.

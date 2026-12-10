@@ -1,0 +1,8 @@
+median: film less rough over -8.0 to -6.0 mm: mean +0.032 (from +0.020 to +0.041); rough 1.109, film 1.141 (means)
+median: film less rough over -5.5 to -4.0 mm: mean +0.052 (from +0.038 to +0.062); rough 1.315, film 1.367 (means)
+median: film less rough over -3.5 to -1.5 mm: mean +0.076 (from +0.063 to +0.082); rough 1.231, film 1.306 (means)
+median: film less rough over -1.0 to -0.5 mm: mean +0.119 (from +0.102 to +0.136); rough 0.925, film 1.044 (means)
+linear mean: film less rough over -8.0 to -6.0 mm: mean -0.021 (from -0.027 to -0.016); rough 1.007, film 0.986 (means)
+linear mean: film less rough over -5.5 to -4.0 mm: mean -0.017 (from -0.028 to -0.011); rough 1.093, film 1.076 (means)
+linear mean: film less rough over -3.5 to -1.5 mm: mean -0.008 (from -0.016 to +0.001); rough 1.062, film 1.055 (means)
+linear mean: film less rough over -1.0 to -0.5 mm: mean +0.070 (from +0.043 to +0.097); rough 0.871, film 0.942 (means)
