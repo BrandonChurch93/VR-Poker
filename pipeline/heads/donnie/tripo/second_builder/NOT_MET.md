@@ -2447,3 +2447,24 @@ The rough ears, where his points over 3 mm lie (MEASURED 3:31 AM, job 1036, proo
 - The rough holds 431 and 443 points, 792 and 806 triangles in the ears' boxes (median first side 5.77 and 5.99 mm).
 STATED: every place stands under 1 mm past the 3 mm line (greatest 3.83). No words with bars yet: a count in memory comes
 first (a new tool file), as for the brows. No build.
+
+## 3:59 AM MT, Dec 10: the triangles of area 0, the count BY FILE (B5792 (2), (4)); a read, NO mend
+
+Job 1047, the same reader (f78cb7f16), proofs `film_triangles_of_area_0_by_files_repo_rough.json` and
+`film_triangles_of_area_0_by_files_fitted_film.json` (from 722790d55, 0 files differing).
+
+MEASURED, triangles of area under 0.000001 mm2 at rest, by file:
+| file | sha256 | head draw's triangles | of area 0 | other draws |
+|---|---|---|---|---|
+| `public/assets/men/donnie-head.film.glb` on this branch (= `/dev/shm/t/w7.film.glb`) | ecafd11e | 26,531 | 1,259 | 0 |
+| `public/assets/men/donnie-head.rough.glb` on this branch | 0ede6f9a | 11,891 | 673 | 0 |
+| the film fitted over the mouth's tree fs1, scratch `/dev/shm/f/w7.fs1.n.film.glb` | c2ba657f | 22,333 | 1,259 | 0 |
+- The file I counted them in at 3:07 AM (b4's build) and read at 3:52 AM is the first row: the film head file of the repo.
+- The rough's 673: all in the lids' box (326 at his left eye, 347 at his right); 355 with three corners at one place, 283 with
+  two, 35 in one line; some open at 39 of 57 shapes (cheekSquintLeft 307, cheekSquintRight 304, eyeBlinkLeft 143). Brandon's
+  file holds no triangle of area 0 there; ours' middles lie 1.63 to 9.59 mm from his nearest point (median 5.04). From the
+  seat at rest: 0 stand at the front at 26.3 (1.20 to 9.84 mm behind) and at 13.3 (0.48 to 9.46 mm behind).
+- The fitted film: the same 1,259 in the lids' box; from the seat at rest 0 at the front at both angles.
+STATED: both head files of the repo hold them. Whether the join's files are these bytes: UNKNOWN to me (not read; I name
+nothing to the joiner). Not mended.
+A scratch look, no proof: the film file of the scratch page tree /tmp/w/j2 (c79d6710) holds 1,259 too.

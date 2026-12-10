@@ -1,0 +1,445 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/film_triangles_of_area_0_by_files.py",
+ "says": "B5792 (2), (4): --in is the repo's ROUGH head file public/assets/men/donnie-head.rough.glb at this commit; the count by file; a read, no mend",
+ "checkout": {
+  "commit": "722790d556c0f06fbd2178c60fab788a3dbd11a8",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "rule": "area 0 = under 0.000001 mm2 at rest; a triangle of area 0 in the room has area 0 in every picture and fills no px of its own; at the front = a corner no farther than 0.25 mm behind the nearest place of the file in its px",
+ "in": {
+  "path": "/home/user/workspace/VR-Poker/public/assets/men/donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "headDraw": {
+  "triangles": 11891,
+  "points": 6677,
+  "ofArea0AtRest": 673,
+  "kinds": {
+   "threeCornersAtOnePlace": 355,
+   "twoCornersAtOnePlace": 283,
+   "threePlacesInOneLine": 35,
+   "withTwoRowsTheSame": 0,
+   "rowsTheyUse": 416,
+   "ofThoseRowsUsedByNoTriangleWithAnArea": 244,
+   "placesTheyUse": 92
+  },
+  "byPart": {
+   "lids": 673
+  },
+  "inTheLidsBoxByEye": {
+   "eyeball_L": {
+    "eyesPlaceMm": [
+     42.79,
+     1.57,
+     -19.08
+    ],
+    "triangles": 326,
+    "aboveTheEyesMiddle": 39,
+    "belowOrAtIt": 287,
+    "boxOfTheirMiddlesMm": [
+     [
+      28.28,
+      -7.45,
+      -10.34
+     ],
+     [
+      61.22,
+      6.63,
+      -0.26
+     ]
+    ],
+    "fromTheEyesPlaceMm": {
+     "least": 13.01,
+     "median": 19.92,
+     "greatest": 21.85
+    }
+   },
+   "eyeball_R": {
+    "eyesPlaceMm": [
+     -44.09,
+     0.09,
+     -19.32
+    ],
+    "triangles": 347,
+    "aboveTheEyesMiddle": 51,
+    "belowOrAtIt": 296,
+    "boxOfTheirMiddlesMm": [
+     [
+      -62.38,
+      -7.3,
+      -9.73
+     ],
+     [
+      -30.09,
+      6.51,
+      -0.54
+     ]
+    ],
+    "fromTheEyesPlaceMm": {
+     "least": 13.01,
+     "median": 19.77,
+     "greatest": 22.12
+    }
+   }
+  },
+  "boxOfTheirMiddlesMm": [
+   [
+    -62.38,
+    -7.45,
+    -10.34
+   ],
+   [
+    61.22,
+    6.63,
+    -0.26
+   ]
+  ]
+ },
+ "otherDrawsOfArea0": {
+  "eyeball_L": 0,
+  "eyeball_R": 0,
+  "mouth": 0
+ },
+ "shapesOfTheHeadDrawWithAMove": 57,
+ "shapesAtWhichAnyOfThemOpen": {
+  "cheekSquintLeft": {
+   "ofTheRestsArea0ThatOpen": 307,
+   "greatestAreaAmongThemMm2": 23.9732,
+   "area0InTheWholeDrawAtThisShape": 366
+  },
+  "cheekSquintRight": {
+   "ofTheRestsArea0ThatOpen": 304,
+   "greatestAreaAmongThemMm2": 38.5835,
+   "area0InTheWholeDrawAtThisShape": 369
+  },
+  "browInnerUp": {
+   "ofTheRestsArea0ThatOpen": 270,
+   "greatestAreaAmongThemMm2": 1.1035,
+   "area0InTheWholeDrawAtThisShape": 403
+  },
+  "viseme_I": {
+   "ofTheRestsArea0ThatOpen": 224,
+   "greatestAreaAmongThemMm2": 0.6444,
+   "area0InTheWholeDrawAtThisShape": 449
+  },
+  "viseme_E": {
+   "ofTheRestsArea0ThatOpen": 183,
+   "greatestAreaAmongThemMm2": 0.2852,
+   "area0InTheWholeDrawAtThisShape": 490
+  },
+  "mouthSmileLeft": {
+   "ofTheRestsArea0ThatOpen": 168,
+   "greatestAreaAmongThemMm2": 1.464,
+   "area0InTheWholeDrawAtThisShape": 505
+  },
+  "mouthSmileRight": {
+   "ofTheRestsArea0ThatOpen": 162,
+   "greatestAreaAmongThemMm2": 4.5456,
+   "area0InTheWholeDrawAtThisShape": 511
+  },
+  "viseme_SS": {
+   "ofTheRestsArea0ThatOpen": 152,
+   "greatestAreaAmongThemMm2": 0.4863,
+   "area0InTheWholeDrawAtThisShape": 521
+  },
+  "eyeBlinkLeft": {
+   "ofTheRestsArea0ThatOpen": 143,
+   "greatestAreaAmongThemMm2": 46.4735,
+   "area0InTheWholeDrawAtThisShape": 530
+  },
+  "browOuterUpLeft": {
+   "ofTheRestsArea0ThatOpen": 131,
+   "greatestAreaAmongThemMm2": 14.3433,
+   "area0InTheWholeDrawAtThisShape": 542
+  },
+  "jawOpen": {
+   "ofTheRestsArea0ThatOpen": 130,
+   "greatestAreaAmongThemMm2": 0.6876,
+   "area0InTheWholeDrawAtThisShape": 543
+  },
+  "eyeLookInLeft": {
+   "ofTheRestsArea0ThatOpen": 124,
+   "greatestAreaAmongThemMm2": 18.5202,
+   "area0InTheWholeDrawAtThisShape": 549
+  },
+  "eyeLookUpLeft": {
+   "ofTheRestsArea0ThatOpen": 121,
+   "greatestAreaAmongThemMm2": 24.7482,
+   "area0InTheWholeDrawAtThisShape": 552
+  },
+  "eyeWideLeft": {
+   "ofTheRestsArea0ThatOpen": 121,
+   "greatestAreaAmongThemMm2": 22.734,
+   "area0InTheWholeDrawAtThisShape": 552
+  },
+  "eyeLookOutLeft": {
+   "ofTheRestsArea0ThatOpen": 120,
+   "greatestAreaAmongThemMm2": 7.8209,
+   "area0InTheWholeDrawAtThisShape": 553
+  },
+  "eyeBlinkRight": {
+   "ofTheRestsArea0ThatOpen": 118,
+   "greatestAreaAmongThemMm2": 29.6992,
+   "area0InTheWholeDrawAtThisShape": 555
+  },
+  "browOuterUpRight": {
+   "ofTheRestsArea0ThatOpen": 118,
+   "greatestAreaAmongThemMm2": 16.794,
+   "area0InTheWholeDrawAtThisShape": 555
+  },
+  "eyeLookUpRight": {
+   "ofTheRestsArea0ThatOpen": 115,
+   "greatestAreaAmongThemMm2": 28.0715,
+   "area0InTheWholeDrawAtThisShape": 558
+  },
+  "eyeSquintLeft": {
+   "ofTheRestsArea0ThatOpen": 114,
+   "greatestAreaAmongThemMm2": 4.2749,
+   "area0InTheWholeDrawAtThisShape": 559
+  },
+  "viseme_aa": {
+   "ofTheRestsArea0ThatOpen": 112,
+   "greatestAreaAmongThemMm2": 0.5325,
+   "area0InTheWholeDrawAtThisShape": 561
+  },
+  "eyeLookInRight": {
+   "ofTheRestsArea0ThatOpen": 111,
+   "greatestAreaAmongThemMm2": 21.0549,
+   "area0InTheWholeDrawAtThisShape": 562
+  },
+  "eyeWideRight": {
+   "ofTheRestsArea0ThatOpen": 107,
+   "greatestAreaAmongThemMm2": 26.2255,
+   "area0InTheWholeDrawAtThisShape": 566
+  },
+  "eyeLookOutRight": {
+   "ofTheRestsArea0ThatOpen": 103,
+   "greatestAreaAmongThemMm2": 11.185,
+   "area0InTheWholeDrawAtThisShape": 570
+  },
+  "eyeSquintRight": {
+   "ofTheRestsArea0ThatOpen": 100,
+   "greatestAreaAmongThemMm2": 15.868,
+   "area0InTheWholeDrawAtThisShape": 573
+  },
+  "noseSneerLeft": {
+   "ofTheRestsArea0ThatOpen": 74,
+   "greatestAreaAmongThemMm2": 1.9883,
+   "area0InTheWholeDrawAtThisShape": 599
+  },
+  "browDownLeft": {
+   "ofTheRestsArea0ThatOpen": 64,
+   "greatestAreaAmongThemMm2": 3.7553,
+   "area0InTheWholeDrawAtThisShape": 609
+  },
+  "noseSneerRight": {
+   "ofTheRestsArea0ThatOpen": 55,
+   "greatestAreaAmongThemMm2": 4.6614,
+   "area0InTheWholeDrawAtThisShape": 618
+  },
+  "viseme_O": {
+   "ofTheRestsArea0ThatOpen": 54,
+   "greatestAreaAmongThemMm2": 0.0602,
+   "area0InTheWholeDrawAtThisShape": 619
+  },
+  "browDownRight": {
+   "ofTheRestsArea0ThatOpen": 51,
+   "greatestAreaAmongThemMm2": 1.4676,
+   "area0InTheWholeDrawAtThisShape": 622
+  },
+  "mouthUpperUpLeft": {
+   "ofTheRestsArea0ThatOpen": 42,
+   "greatestAreaAmongThemMm2": 0.7064,
+   "area0InTheWholeDrawAtThisShape": 631
+  },
+  "mouthUpperUpRight": {
+   "ofTheRestsArea0ThatOpen": 37,
+   "greatestAreaAmongThemMm2": 0.882,
+   "area0InTheWholeDrawAtThisShape": 636
+  },
+  "viseme_TH": {
+   "ofTheRestsArea0ThatOpen": 25,
+   "greatestAreaAmongThemMm2": 0.2857,
+   "area0InTheWholeDrawAtThisShape": 648
+  },
+  "viseme_FF": {
+   "ofTheRestsArea0ThatOpen": 22,
+   "greatestAreaAmongThemMm2": 0.0654,
+   "area0InTheWholeDrawAtThisShape": 651
+  },
+  "eyeLookDownRight": {
+   "ofTheRestsArea0ThatOpen": 21,
+   "greatestAreaAmongThemMm2": 2.8559,
+   "area0InTheWholeDrawAtThisShape": 652
+  },
+  "eyeLookDownLeft": {
+   "ofTheRestsArea0ThatOpen": 14,
+   "greatestAreaAmongThemMm2": 0.6987,
+   "area0InTheWholeDrawAtThisShape": 659
+  },
+  "mouthPressRight": {
+   "ofTheRestsArea0ThatOpen": 11,
+   "greatestAreaAmongThemMm2": 0.2368,
+   "area0InTheWholeDrawAtThisShape": 662
+  },
+  "mouthPressLeft": {
+   "ofTheRestsArea0ThatOpen": 8,
+   "greatestAreaAmongThemMm2": 0.0313,
+   "area0InTheWholeDrawAtThisShape": 665
+  },
+  "viseme_DD": {
+   "ofTheRestsArea0ThatOpen": 7,
+   "greatestAreaAmongThemMm2": 0.0487,
+   "area0InTheWholeDrawAtThisShape": 666
+  },
+  "viseme_PP": {
+   "ofTheRestsArea0ThatOpen": 6,
+   "greatestAreaAmongThemMm2": 0.0047,
+   "area0InTheWholeDrawAtThisShape": 667
+  }
+ },
+ "area0InTheWholeDrawByShape": {
+  "eyeBlinkLeft": 530,
+  "eyeLookDownLeft": 659,
+  "eyeLookInLeft": 549,
+  "eyeLookOutLeft": 553,
+  "eyeLookUpLeft": 552,
+  "eyeSquintLeft": 559,
+  "eyeWideLeft": 552,
+  "eyeBlinkRight": 555,
+  "eyeLookDownRight": 652,
+  "eyeLookInRight": 562,
+  "eyeLookOutRight": 570,
+  "eyeLookUpRight": 558,
+  "eyeSquintRight": 573,
+  "eyeWideRight": 566,
+  "jawOpen": 543,
+  "mouthFunnel": 673,
+  "mouthPucker": 673,
+  "mouthLeft": 673,
+  "mouthSmileLeft": 505,
+  "mouthSmileRight": 511,
+  "mouthFrownLeft": 673,
+  "mouthFrownRight": 673,
+  "mouthStretchLeft": 673,
+  "mouthStretchRight": 673,
+  "mouthRollLower": 673,
+  "mouthRollUpper": 673,
+  "mouthShrugLower": 673,
+  "mouthShrugUpper": 673,
+  "mouthPressLeft": 665,
+  "mouthPressRight": 662,
+  "mouthLowerDownLeft": 673,
+  "mouthLowerDownRight": 673,
+  "mouthUpperUpLeft": 631,
+  "mouthUpperUpRight": 636,
+  "browDownLeft": 609,
+  "browDownRight": 622,
+  "browInnerUp": 403,
+  "browOuterUpLeft": 542,
+  "browOuterUpRight": 555,
+  "cheekSquintLeft": 366,
+  "cheekSquintRight": 369,
+  "noseSneerLeft": 599,
+  "noseSneerRight": 618,
+  "viseme_PP": 667,
+  "viseme_FF": 651,
+  "viseme_TH": 648,
+  "viseme_DD": 666,
+  "viseme_kk": 673,
+  "viseme_CH": 673,
+  "viseme_SS": 521,
+  "viseme_nn": 673,
+  "viseme_RR": 673,
+  "viseme_aa": 561,
+  "viseme_E": 490,
+  "viseme_I": 449,
+  "viseme_O": 619,
+  "viseme_U": 673
+ },
+ "brandonsFileInTheHeadsFrame": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+  "triangles": 3088604,
+  "points": 1575595,
+  "ofAreaUnder0000001Mm2": 0,
+  "ofThoseInTheBoxOfOursGrownBy2Mm": 0,
+  "hisTrianglesOfAnyAreaInThatBox": 5247,
+  "leastAreaOfHisInThatBoxMm2": 0.005530410424291196,
+  "oursWithAnArea0OfHisWithinHalfAMm": 0,
+  "fromOursToHisNearestPointMm": {
+   "least": 1.63,
+   "median": 5.04,
+   "greatest": 9.59,
+   "within1Mm": 0,
+   "over3Mm": 662
+  }
+ },
+ "brandonsFileAsItCame": null,
+ "earlierFilmFiles": {
+  "repoFilm": {
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "headDrawTriangles": 26531,
+   "headDrawPoints": 15756,
+   "ofArea0AtRest": 1259
+  },
+  "repoRough": {
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "headDrawTriangles": 11891,
+   "headDrawPoints": 6677,
+   "ofArea0AtRest": 673
+  },
+  "fittedFilmOnScratch": {
+   "sha256": "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f",
+   "headDrawTriangles": 22333,
+   "headDrawPoints": 12499,
+   "ofArea0AtRest": 1259
+  }
+ },
+ "fromTheSeat": {
+  "o2S.film.open.png.record.json at 26.3": {
+   "record": {
+    "file": "o2S.film.open.png.record.json",
+    "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+   },
+   "inThePicture": 673,
+   "standAtTheFront": 0,
+   "pxTheyStandInAtTheFront": 0,
+   "byPartAtTheFront": {},
+   "behindTheFront": 673,
+   "behindByMm": {
+    "least": 1.2,
+    "median": 5.33,
+    "greatest": 9.84
+   },
+   "theDrawThatStandsBeforeThoseBehind": {
+    "eyeball_L": 107,
+    "eyeball_R": 32,
+    "head": 534
+   },
+   "boxOfThePxAtTheFront": null
+  },
+  "o2S.film.open.13.png.record.json at 13.3": {
+   "record": {
+    "file": "o2S.film.open.13.png.record.json",
+    "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+   },
+   "inThePicture": 673,
+   "standAtTheFront": 0,
+   "pxTheyStandInAtTheFront": 0,
+   "byPartAtTheFront": {},
+   "behindTheFront": 673,
+   "behindByMm": {
+    "least": 0.48,
+    "median": 5.33,
+    "greatest": 9.46
+   },
+   "theDrawThatStandsBeforeThoseBehind": {
+    "eyeball_L": 110,
+    "eyeball_R": 72,
+    "head": 491
+   },
+   "boxOfThePxAtTheFront": null
+  }
+ }
+}

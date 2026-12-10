@@ -843,3 +843,9 @@ State at 12:29 PM MT, Dec 9:
   lids' box (622 his left eye, 637 his right), behind the front (0 at the front from the seat at rest at 26.3 and 13.3);
   Brandon's file holds none; the film file holds 1,259 at every commit since 86a2d7839. Not mended. The earlier film files
   were read from /dev/shm/sh/hist (by git show; cleared after the read). Next queue number 1046.
+- 3:59 AM MT, Dec 10: B5792 (3:54 AM): the ONE build stays unspent; brows NOT MET by name. Job 1047: area 0 by file: repo film
+  ecafd11e 1,259; repo rough 0ede6f9a 673; fitted film c2ba657f 1,259; all in the lids' box, none at the front from the seat at
+  rest. Next (B5792 (3)): words pushed first (the bars as they stand on both tiers and one bar more on a view the move is not
+  led by), then a count in memory of a move along the seat's sight, rough and film. A scratch test of an ear tool
+  (/dev/shm/sh/ear_move_arithmetic_on_the_rough.py, NOT committed) read 5 triangles turned at rest: put aside. Next queue
+  number 1048.
