@@ -1,0 +1,10 @@
+p6depth.py (b5711/WORDS_b.md): film VT101f 80d6a64d, close 13.3 degrees; 16 cells a px; no bar
+==== wide: px with a cell of the lower teeth 2612 in 5 groups; the row 2574 px; px apart from the row 38
+   the left box x 577..590, y 555..568: px apart from the row 17; their cells of the lower teeth 100 (6.2 px in area); the teeth's triangles there [42091, 42092, 42094]
+      gums: behind 100 of the 100 cells; how far behind along the ray: least 0.00, middle 0.06, greatest 0.17 mm; cells within 0.5 mm 100, within 1 mm 100, within 2 mm 100; its triangles there 2, their rows 4: [23933, 23934, 23939, 23940]; of those rows, rows of a gums triangle seen in the still's box 4
+      skin behind the lips: behind none of those cells
+   the right box x 710..730, y 562..576: px apart from the row 21; their cells of the lower teeth 134 (8.4 px in area); the teeth's triangles there [41346, 41365, 41366, 41367, 41368, 41369, 41370]
+      gums: behind 134 of the 134 cells; how far behind along the ray: least 0.00, middle 0.09, greatest 0.50 mm; cells within 0.5 mm 133, within 1 mm 134, within 2 mm 134; its triangles there 2, their rows 4: [24071, 24072, 24077, 24078]; of those rows, rows of a gums triangle seen in the still's box 4
+      skin behind the lips: behind none of those cells
+==== laugh: px with a cell of the lower teeth 1520 in 1 groups; the row 1520 px; px apart from the row 0
+p6depth.py: done
