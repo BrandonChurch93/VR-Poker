@@ -1,0 +1,60 @@
+far.rough.out, the second mouth's builder, Dec 10, by B5965 (3): my far-dots file, unchanged, on the joined tip's rough head file, beside the base's kept log. A read; it holds no bar.
+clock at this print: 1:24:24 PM MT; disk 3261 MB, memory 7151 MB
+before the draw: wtJ 4afd7ee6e stray 0; disk 3261 memory 7139 1:21:43 PM
+the draw: ENVV=X=1 bash /tmp/don/cap.sh bcbbbe7c /tmp/l11/far_tip.rough.log tests/world.donnie.fardots -t rough, the run tree at bcbbbe7c with the tip's rough head file 6d6ee6fb laid in alone (public/assets/men/donnie-head.rough.glb); test file sha256 582ce216 = bcbbbe7c's own
+its end: CAP ended after 93 s; wtJ 4afd7ee6e stray 0 1:23:16 PM; Tests  6 failed | 2 passed | 12 skipped (20); the base's kept log: Tests  6 failed | 2 passed | 12 skipped (20)
+logs kept: /tmp/l11/far_tip.rough.log (tip), /tmp/s113/far_base.rough.log (base)
+
+== python3 -B farlog.py <log>
+== /tmp/s113/far_base.rough.log
+rough tick 40: dots 6 at 503,400 504,404 505,409 506,413 507,418 508,422
+rough tick 71: dots 1 at 448,358
+rough tick 100: dots 4 at 618,424 502,454 511,455 520,456
+rough tick 125: dots 2 at 690,365 617,419
+rough 695d329a, tick 40: before the skin's front 0 px, near class 0 px; px named in the line 0
+rough 695d329a, tick 71: before the skin's front 15 px, near class 15 px; px named in the line 15
+   triangle 11811 (a sliver of the band by t2_band.py): 1 px, x 445 to 445, y 362 to 362, the skin 1.15 to 1.15 mm behind
+   triangle 11816 (not among the seven slivers): 3 px, x 453 to 454, y 372 to 374, the skin 3.82 to 4.62 mm behind
+   triangle 11817 (a sliver of the band by t2_band.py): 11 px, x 454 to 457, y 372 to 375, the skin 3.25 to 4.58 mm behind
+rough 695d329a, tick 100: before the skin's front 7 px, near class 7 px; px named in the line 7
+   triangle 11816 (not among the seven slivers): 3 px, x 451 to 453, y 368 to 370, the skin 3.50 to 4.00 mm behind
+   triangle 11817 (a sliver of the band by t2_band.py): 4 px, x 452 to 453, y 367 to 369, the skin 2.57 to 3.52 mm behind
+rough 695d329a, tick 125: before the skin's front 0 px, near class 0 px; px named in the line 0
+== /tmp/l11/far_tip.rough.log
+rough tick 40: dots 6 at 503,400 504,404 505,409 506,413 507,418 508,422
+rough tick 71: dots 4 at 448,358 538,465 539,465 614,465
+rough tick 100: dots 25 at 618,424 534,462 566,462 567,462 568,462 569,462 570,462 571,462 572,462 573,462 574,462 575,462 576,462 577,462 578,462 579,462 580,462 581,462 582,462 583,462 584,462 596,462 597,462 598,462 615,462
+rough tick 125: dots 2 at 690,365 617,419
+rough 6d6ee6fb, tick 40: before the skin's front 0 px, near class 0 px; px named in the line 0
+rough 6d6ee6fb, tick 71: before the skin's front 15 px, near class 15 px; px named in the line 15
+   triangle 11811 (a sliver of the band by t2_band.py): 1 px, x 445 to 445, y 362 to 362, the skin 1.15 to 1.15 mm behind
+   triangle 11816 (not among the seven slivers): 3 px, x 453 to 454, y 372 to 374, the skin 3.82 to 4.62 mm behind
+   triangle 11817 (a sliver of the band by t2_band.py): 11 px, x 454 to 457, y 372 to 375, the skin 3.25 to 4.58 mm behind
+rough 6d6ee6fb, tick 100: before the skin's front 7 px, near class 7 px; px named in the line 7
+   triangle 11816 (not among the seven slivers): 3 px, x 451 to 453, y 368 to 370, the skin 3.50 to 4.00 mm behind
+   triangle 11817 (a sliver of the band by t2_band.py): 4 px, x 452 to 453, y 367 to 369, the skin 2.57 to 3.52 mm behind
+rough 6d6ee6fb, tick 125: before the skin's front 0 px, near class 0 px; px named in the line 0
+
+== the [fardots] lines, the samples as shipped, up to the dots' count
+695d329a; tick 40, line E3.04, the samples as shipped (the page asked GL for 4): the piece shows at 1655 px in pieces of 1649, 1, 1, 1, 1, 1, 1; the opening 2493 px, of it by teeth colours 0 px in 0 pieces and by clause (b), within 1 px of the lips' line, 0 px in 0 pieces and by clause (c), the slit, 0 px in 0 pieces; dots 6
+695d329a; tick 125, line E3.04, the samples as shipped (the page asked GL for 4): the piece shows at 304 px in pieces of 299, 2, 1, 1, 1; the opening 745 px, of it by teeth colours 0 px in 0 pieces and by clause (b), within 1 px of the lips' line, 2 px in 1 pieces and by clause (c), the slit, 0 px in 0 pieces; dots 2
+695d329a; tick 71, line E3.04, the samples as shipped (the page asked GL for 4): the piece shows at 6580 px in pieces of 6575, 1, 1, 1, 1, 1; the opening 7601 px, of it by teeth colours 0 px in 0 pieces and by clause (b), within 1 px of the lips' line, 4 px in 4 pieces and by clause (c), the slit, 0 px in 0 pieces; dots 1
+695d329a; tick 100, line E3.04, the samples as shipped (the page asked GL for 4): the piece shows at 7455 px in pieces of 7450, 1, 1, 1, 1, 1; the opening 8486 px, of it by teeth colours 0 px in 0 pieces and by clause (b), within 1 px of the lips' line, 1 px in 1 pieces and by clause (c), the slit, 0 px in 0 pieces; dots 4
+6d6ee6fb; tick 40, line E3.04, the samples as shipped (the page asked GL for 4): the piece shows at 1655 px in pieces of 1649, 1, 1, 1, 1, 1, 1; the opening 2493 px, of it by teeth colours 0 px in 0 pieces and by clause (b), within 1 px of the lips' line, 0 px in 0 pieces and by clause (c), the slit, 0 px in 0 pieces; dots 6
+6d6ee6fb; tick 125, line E3.04, the samples as shipped (the page asked GL for 4): the piece shows at 304 px in pieces of 299, 2, 1, 1, 1; the opening 745 px, of it by teeth colours 0 px in 0 pieces and by clause (b), within 1 px of the lips' line, 2 px in 1 pieces and by clause (c), the slit, 0 px in 0 pieces; dots 2
+6d6ee6fb; tick 71, line E3.04, the samples as shipped (the page asked GL for 4): the piece shows at 6583 px in pieces of 6575, 2, 1, 1, 1, 1, 1, 1; the opening 7601 px, of it by teeth colours 0 px in 0 pieces and by clause (b), within 1 px of the lips' line, 4 px in 4 pieces and by clause (c), the slit, 0 px in 0 pieces; dots 4
+6d6ee6fb; tick 100, line E3.04, the samples as shipped (the page asked GL for 4): the piece shows at 7476 px in pieces of 7450, 19, 3, 1, 1, 1, 1; the opening 8486 px, of it by teeth colours 0 px in 0 pieces and by clause (b), within 1 px of the lips' line, 1 px in 1 pieces and by clause (c), the slit, 0 px in 0 pieces; dots 25
+
+== the tip's new dots with their colours (with the piece against without)
+tick 100 dots 25: 618,424 (220,176,201 against 208,191,191); 534,462 (220,202,202 against 208,191,191); 566,462 (220,202,202 against 208,191,191); 567,462 (220,202,202 against 208,191,191); 568,462 (220,202,202 against 208,191,191); 569,462 (220,202,202 against 208,191,191); 570,462 (220,202,202 against 208,191,191); 571,462 (220,202,202 against 208,191,191); 572,462 (220,202,202 against 208,191,191); 573,462 (220,202,202 against 208,191,191); 574,462 (220,202,202 against 208,191,191); 575,462 (220,202,202 against 208,191,191); 576,462 (220,202,202 against 208,191,191); 577,462 (220,202,202 against 208,191,191); 578,462 (220,202,202 against 208,191,191); 579,462 (220,202,202 against 208,191,191); 580,462 (220,202,202 against 208,191,191); 581,462 (220,202,202 against 208,191,191); 582,462 (220,202,202 against 208,191,191); 583,462 (220,202,202 against 208,191,191); 584,462 (220,202,202 against 208,191,191); 596,462 (220,202,202 against 208,191,191); 597,462 (220,202,202 against 208,191,191); 598,462 (220,202,202 against 208,191,191); 615,462 (220,202,202 against 208,191,191); by the first rule alone (the largest piece only) 26
+tick 71 dots 4: 448,358 (220,202,202 against 208,191,191); 538,465 (220,202,202 against 208,191,191); 539,465 (220,202,202 against 208,191,191); 614,465 (220,202,202 against 208,191,191); by the first rule alone (the largest piece only) 8
+
+== python3 -B farlog_class.py on the tip's rough (tool /tmp/l8/tool, the tip's)
+triangle 11811: band; px tick 71: 1; copies [34, 33] at turns [0.486, 0.492]; ring points ['row 6713 ring 1 turn 0.429']; longest edge 18.89 mm, height 0.974 mm at rest; x [-35.3, -35.6, -36.4]
+triangle 11816: band; px tick 71: 3 tick 100: 3; copies [30, 29] at turns [0.512, 0.53]; ring points ['row 6714 ring 1 turn 0.500']; longest edge 6.71 mm, height 0.933 mm at rest; x [-34.6, -31.8, -35.8]
+triangle 11817: band; px tick 71: 11 tick 100: 4; copies [29, 28] at turns [0.53, 0.548]; ring points ['row 6714 ring 1 turn 0.500']; longest edge 10.15 mm, height 0.662 mm at rest; x [-31.8, -29.0, -35.8]
+in all: band, tick 71: 15 px; band, tick 100: 7 px
+
+== wallsIn in the two fits
+base bcbbbe7c wallsIn {"rough": [{"rings": [1], "turnFrom": 0.7, "turnTo": 0.8, "mm": 2.5}]}
+tip 3d532969 wallsIn null
