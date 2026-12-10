@@ -1,0 +1,629 @@
+rest_ladder.print.txt -- the ladder of the rest's weights asked in B5946 (2), by Vince's head's second builder. Written 12:17:44 PM MT, Dec 10.
+Tools: rest_ladder.sh, rerun_step.py (pushed before the first draw); notes: rest_ladder.notes.txt, rest_ladder.notes.fix.txt (pushed before the first draw).
+Each step: a copy of the export's pipeline/heads/vince/presets.json with mouthPressLeft/Right and vince_toothpickBite set, drawn rough then film, read, the copy put back. No file of src on any branch changed.
+A = columns of x 624..651 in the seat with 0 px of upper lip over the line, of 28 (in brackets: of them within 23 mm). B = close columns with both a dark run and a turn, of 85 (in brackets: turn within 1.0 px). Line: R1 bar no less than 0.51, R2 bar no more than 20; row y 365 on every step, both tiers.
+No word is said here on how a step reads to the eye.
+
+TABLE (each number copied from the step's lines below)
+step | press | bite | A film | A rough | B film | B rough | film R1, R2 | rough R1, R2
+C   | 0.3 | 0.5  | 25 (16) | 25 (16) | 0       | 0      | 0.434 NOT MET, 12 at x 643 MET | 0.467 NOT MET, 18 at x 641 MET
+P20 | 0.2 | 0.5  | 25 (16) | 25 (16) | 0       | 0      | 0.443 NOT MET, 10 at x 643 MET | 0.458 NOT MET, 17 at x 641 MET
+P10 | 0.1 | 0.5  | 24 (16) | 25 (17) | 10 (8)  | 0      | 0.445 NOT MET, 6 at x 643 MET  | 0.445 NOT MET, 15 at x 641 MET
+P00 | 0   | 0.5  | 24 (16) | 24 (17) | 23 (19) | 10 (9) | 0.447 NOT MET, 4 at x 643 MET  | 0.462 NOT MET, 14 at x 641 MET
+B25 | 0.3 | 0.25 | 25 (16) | 25 (16) | 0       | 0      | 0.443 NOT MET, 10 at x 643 MET | 0.450 NOT MET, 17 at x 641 MET
+B00 | 0.3 | 0    | 24 (15) | 25 (16) | 5 (1)   | 0      | 0.446 NOT MET, 6 at x 643 MET  | 0.468 NOT MET, 16 at x 641 MET
+Rows 'press 0.3' and 'bite 0.5' of the ladder are step C.
+
+THE TABLE'S LINES AS THE TOOLS PRINTED THEM (by grep over the step files)
+--- C
+STEP C (press 0.3, bite 0.5) BEFORE 11:47:56 AM: mem avail 7100 MB; root free 1893M; shm free 3896M
+   L1 step C rough: the weights laid are the step's: YES
+   L1 step C film: the weights laid are the step's: YES
+STEP C AFTER 11:51:50 AM: mem avail 7098 MB; root free 1888M; shm free 3896M
+lips_line_rest film row y 365 | R1 share 0.434 against no less than 0.51 NOT MET | free of the stick 0.418 (no bar) | R2 12 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.467 against no less than 0.51 NOT MET | free of the stick 0.463 (no bar) | R2 18 at x 641 against no more than 20 MET
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+--- P20
+STEP P20 (press 0.2, bite 0.5) BEFORE 11:52:54 AM: mem avail 7110 MB; root free 1888M; shm free 3896M
+   L1 step P20 rough: the weights laid are the step's: YES
+   L1 step P20 film: the weights laid are the step's: YES
+STEP P20 AFTER 11:56:42 AM: mem avail 7091 MB; root free 1884M; shm free 3896M
+lips_line_rest film row y 365 | R1 share 0.443 against no less than 0.51 NOT MET | free of the stick 0.437 (no bar) | R2 10 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.458 against no less than 0.51 NOT MET | free of the stick 0.469 (no bar) | R2 17 at x 641 against no more than 20 MET
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+--- P10
+STEP P10 (press 0.1, bite 0.5) BEFORE 11:57:39 AM: mem avail 7096 MB; root free 1884M; shm free 3896M
+   L1 step P10 rough: the weights laid are the step's: YES
+   L1 step P10 film: the weights laid are the step's: YES
+STEP P10 AFTER 12:01:33 PM: mem avail 7087 MB; root free 1879M; shm free 3896M
+lips_line_rest film row y 365 | R1 share 0.445 against no less than 0.51 NOT MET | free of the stick 0.449 (no bar) | R2 6 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.445 against no less than 0.51 NOT MET | free of the stick 0.477 (no bar) | R2 15 at x 641 against no more than 20 MET
+   columns with no upper lip read today: 24 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 3 (x [629, 630, 631]) | within 23 mm: 16 (x [632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 3
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 3 (x [629, 630, 631]) | within 23 mm: 17 (x [632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 3
+   close columns with both a dark run and a turn: 10 of 85; of them the turn within 1.0 px of the row after the run's end: 8
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+--- P00
+STEP P00 (press 0, bite 0.5) BEFORE 12:02:30 PM: mem avail 7101 MB; root free 1879M; shm free 3896M
+   L1 step P00 rough: the weights laid are the step's: YES
+   L1 step P00 film: the weights laid are the step's: YES
+STEP P00 AFTER 12:06:20 PM: mem avail 7097 MB; root free 1875M; shm free 3896M
+lips_line_rest film row y 365 | R1 share 0.447 against no less than 0.51 NOT MET | free of the stick 0.451 (no bar) | R2 4 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.462 against no less than 0.51 NOT MET | free of the stick 0.484 (no bar) | R2 14 at x 641 against no more than 20 MET
+   columns with no upper lip read today: 24 | of them beyond 31 mm: 4 (x [624, 625, 626, 627]) | between 23 and 31 mm: 4 (x [628, 629, 630, 631]) | within 23 mm: 16 (x [632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647]) | columns of the 28 beyond 31 mm in all: 4, between 23 and 31 mm: 4
+   columns with no upper lip read today: 24 | of them beyond 31 mm: 3 (x [625, 626, 627]) | between 23 and 31 mm: 4 (x [628, 629, 630, 631]) | within 23 mm: 17 (x [632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 4, between 23 and 31 mm: 4
+   close columns with both a dark run and a turn: 23 of 85; of them the turn within 1.0 px of the row after the run's end: 19
+   close columns with both a dark run and a turn: 10 of 85; of them the turn within 1.0 px of the row after the run's end: 9
+--- B25
+STEP B25 (press 0.3, bite 0.25) BEFORE 12:07:14 PM: mem avail 7096 MB; root free 1875M; shm free 3896M
+   L1 step B25 rough: the weights laid are the step's: YES
+   L1 step B25 film: the weights laid are the step's: YES
+STEP B25 AFTER 12:11:08 PM: mem avail 7100 MB; root free 1871M; shm free 3896M
+lips_line_rest film row y 365 | R1 share 0.443 against no less than 0.51 NOT MET | free of the stick 0.429 (no bar) | R2 10 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.450 against no less than 0.51 NOT MET | free of the stick 0.461 (no bar) | R2 17 at x 641 against no more than 20 MET
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+--- B00
+STEP B00 (press 0.3, bite 0) BEFORE 12:12:07 PM: mem avail 7099 MB; root free 1871M; shm free 3896M
+   L1 step B00 rough: the weights laid are the step's: YES
+   L1 step B00 film: the weights laid are the step's: YES
+STEP B00 AFTER 12:15:59 PM: mem avail 7100 MB; root free 1866M; shm free 3896M
+lips_line_rest film row y 365 | R1 share 0.446 against no less than 0.51 NOT MET | free of the stick 0.431 (no bar) | R2 6 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.468 against no less than 0.51 NOT MET | free of the stick 0.470 (no bar) | R2 16 at x 641 against no more than 20 MET
+   columns with no upper lip read today: 24 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 15 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+   close columns with both a dark run and a turn: 5 of 85; of them the turn within 1.0 px of the row after the run's end: 1
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+
+=================== step_C.out
+BEGIN 11:47:56 AM: mem avail 7110 MB; root free 1966M; shm free 3896M
+the export's presets.json: blob 743de1d9656cd1f633bac61201ce3d2aa567c49f; kept beside: 743de1d9656cd1f633bac61201ce3d2aa567c49f
+copies of approved pictures in the export (deleted at end): 14 for 14 keys
+STEP C (press 0.3, bite 0.5) BEFORE 11:47:56 AM: mem avail 7100 MB; root free 1893M; shm free 3896M
+   the export's copy now says faces.rest = {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.5}
+BEFORE 11:47:56 AM: mem avail 7098 MB; root free 1893M; shm free 3896M
+draw L_C_rough: tier rough | head given b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B (/tmp/vh/tip/public/assets/men/vince-head.rough.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 25 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/L_C_rough/vince_rough_close_rest.png
+/tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png
+   vince_rough_close_rest.png 981869 B sha256 1a11fbe763cdf5f7bd5f20e915e0bffa4417318eab77bac10cd16e461a4afc5b
+   vince_rough_seat_rest.png 1296585 B sha256 eccc71cf5d305415115694f23c095c4817e0eab0beb7d06738bc38ad7d6fd5a2
+   laid on the head at vince_rough_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [13.99, -103.44, 48.4]
+   laid on the head at vince_rough_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [13.99, -103.44, 48.4]
+   X4 seat: px that differ 0 of 921600; the greatest difference 0 levels
+   X4 close: px that differ 0 of 921600; the greatest difference 0 levels
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+AFTER 11:48:22 AM: mem avail 7086 MB; root free 1890M; shm free 3896M
+BEFORE 11:48:22 AM: mem avail 7084 MB; root free 1890M; shm free 3896M
+page read rough: head given b8de1b3f95d5de4ba7b3567688b892013957f8fc | reader e50985f034a4accab4860a3424f041310db499ef
+exit 0 in 25 s
+fatal: not a git repository (or any of the parent directories): .git
+   the join's read: points 7439, state {"tick": 1260, "seed": 1987, "lineId": null, "action": "idle", "actionSince": 0, "mouth": [-0.6678, 1.2521, 0.0044], "head": [-0.8573, 1.3425, 0.0052]}
+   shapes not 0: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5}
+   against the bare rest's read: the head's place in the room, greatest difference of the 16 numbers 0.000000; the stick's 0.001817; the eyeballs' 0.000000, 0.000000; state the same: True
+AFTER 11:48:47 AM: mem avail 7098 MB; root free 1890M; shm free 3896M | clone status []
+   L1 step C rough: the weights laid are the step's: YES
+BEFORE 11:48:47 AM: mem avail 7099 MB; root free 1890M; shm free 3896M
+draw L_C_film: tier film | head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 B (/home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 109 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/L_C_film/vince_film_close_rest.png
+/tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png
+   vince_film_close_rest.png 1026970 B sha256 8dfda98f085f1e3072be2a068427786e92203ba31e40e1e368d4c920e844f57b
+   vince_film_seat_rest.png 1246685 B sha256 ad6abb69943d5bd237df30e0c6b1f9e7bcdf0066106eaf09dcb98d7484a8fadd
+   laid on the head at vince_film_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [14.68, -102.57, 47.01]
+   laid on the head at vince_film_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [14.68, -102.57, 47.01]
+   X4 seat: px that differ 0 of 921600; the greatest difference 0 levels
+   X4 close: px that differ 0 of 921600; the greatest difference 0 levels
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+AFTER 11:50:37 AM: mem avail 7092 MB; root free 1888M; shm free 3896M
+BEFORE 11:50:37 AM: mem avail 7088 MB; root free 1888M; shm free 3896M
+page read film: head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 | reader e50985f034a4accab4860a3424f041310db499ef
+exit 0 in 72 s
+fatal: not a git repository (or any of the parent directories): .git
+   the join's read: points 28273, state {"tick": 1260, "seed": 1987, "lineId": null, "action": "idle", "actionSince": 0, "mouth": [-0.6678, 1.2521, 0.0044], "head": [-0.8573, 1.3425, 0.0052]}
+   shapes not 0: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5}
+   against the bare rest's read: the head's place in the room, greatest difference of the 16 numbers 0.000000; the stick's 0.002140; the eyeballs' 0.000000, 0.000000; state the same: True
+AFTER 11:51:50 AM: mem avail 7104 MB; root free 1888M; shm free 3896M | clone status []
+   L1 step C film: the weights laid are the step's: YES
+   presets.json put back: blob 743de1d9656cd1f633bac61201ce3d2aa567c49f (kept 743de1d9656cd1f633bac61201ce3d2aa567c49f)
+STEP C AFTER 11:51:50 AM: mem avail 7098 MB; root free 1888M; shm free 3896M
+===== READ of step C 11:51:50 AM | page's pose of the step: film shapes {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5} | rough {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5}
+== C the lips' line: lips_line_rest.py
+lips_line_rest film row y 365 | R1 share 0.434 against no less than 0.51 NOT MET | free of the stick 0.418 (no bar) | R2 12 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.467 against no less than 0.51 NOT MET | free of the stick 0.463 (no bar) | R2 18 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+== A columns_mm.py (sed copy; the line's row by lips_rest_outline.py: film 365, rough 365; lines of the copy that differ from the tool: 1)
+rerun_step: /tmp/vh/ladder/var/C/columns_mm.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_C_film, /tmp/vh/joinrest/L_C_rough
+== film | still /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png | the line's row y 365 | cells to a px 64
+   column x      :   624   625   626   627   628   629   630   631   632   633   634   635   636   637   638   639   640   641   642   643   644   645   646   647   648   649   650   651
+   upper lip px  :     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     2     2     2
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+== rough | still /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png | the line's row y 365 | cells to a px 64
+   column x      :   624   625   626   627   628   629   630   631   632   633   634   635   636   637   638   639   640   641   642   643   644   645   646   647   648   649   650   651
+   upper lip px  :     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     2     2     2
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+rerun_step: names given the step's file: /tmp/vh/pw/restb.film.json x1; /tmp/vh/pw/restb.rough.json x1; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/lower4/drawB/vince_film_close_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png', '/tmp/vh/game/src/world/lights.ts']
+rerun_step: other files opened: /tmp/vh/lit/film/vince_film_cam_rest.png x1; /tmp/vh/lit/rough/vince_rough_cam_rest.png x1; /tmp/vh/pw/laugh.film.json x1; /tmp/vh/pw/laugh.rough.json x1; /tmp/vh/sr/lit/vince_film_cam_laugh.png x1; /tmp/vh/sr/lit/vince_rough_cam_laugh.png x1; /tmp/vh/ulr2/rest/film/vince_film_cam_rest.png x1; /tmp/vh/ulr2/rest/rough/vince_rough_cam_rest.png x1; /tmp/vh/ulr2/upper_lip_red_form2.json x1
+exit 0
+== B lips_gap_mm.py (unchanged)
+rerun_step: /tmp/vh/band/lips_gap_mm.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_C_film, /tmp/vh/joinrest/L_C_rough
+== film | close region x 557..641 y 459..495 | triangles whose box touches it: 1245 of 52072 | samples a column: 296
+   x 640 | 6 (0) |  nan px,  nan mm | - | 471.52 | - | 0.91 | +0.08 | 167 of 288 = 0.58
+   x 641 | 7 (0) |  nan px,  nan mm | - | 473.28 | - | 0.29 | +0.11 | 219 of 336 = 0.65
+   x 642 | 6 (0) |  nan px,  nan mm | - | 472.98 | - | 0.39 | +0.09 | 202 of 288 = 0.70
+   x 643 | 6 (0) |  nan px,  nan mm | - | 473.27 | - | 0.28 | +0.06 | 188 of 288 = 0.65
+   x 644 | 6 (0) |  nan px,  nan mm | - | 474.06 | - | 0.00 | +0.01 | 150 of 288 = 0.52
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+== rough | close region x 557..641 y 453..489 | triangles whose box touches it: 467 of 13462 | samples a column: 296
+   x 640 | 6 (0) |  nan px,  nan mm | - | 473.38 | - | 0.49 | -0.01 | 0 of 288 = 0.00
+   x 641 | 7 (0) |  nan px,  nan mm | - | 472.03 | - | 0.98 | +0.02 | 0 of 336 = 0.00
+   x 642 | 6 (0) |  nan px,  nan mm | - | 471.00 | - | 1.35 | +0.03 | 10 of 288 = 0.03
+   x 643 | 6 (0) |  nan px,  nan mm | - | 471.94 | - | 1.02 | +0.03 | 1 of 288 = 0.00
+   x 644 | 6 (0) |  nan px,  nan mm | - | 473.69 | - | 0.40 | +0.04 | 0 of 288 = 0.00
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+rerun_step: names given the step's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png']
+rerun_step: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0
+===== READ of step C ended 11:52:41 AM
+CHAIN exit 0
+=================== step_P20.out
+STEP P20 (press 0.2, bite 0.5) BEFORE 11:52:54 AM: mem avail 7110 MB; root free 1888M; shm free 3896M
+   the export's copy now says faces.rest = {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.2, "mouthPressRight": 0.2, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.5}
+BEFORE 11:52:54 AM: mem avail 7103 MB; root free 1888M; shm free 3896M
+draw L_P20_rough: tier rough | head given b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B (/tmp/vh/tip/public/assets/men/vince-head.rough.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 24 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/L_P20_rough/vince_rough_close_rest.png
+/tmp/vh/joinrest/L_P20_rough/vince_rough_seat_rest.png
+   vince_rough_close_rest.png 982170 B sha256 6670afe92c6fc78d1549b0775d4962845ead640a4d5b3b7db17c138146e02435
+   vince_rough_seat_rest.png 1296664 B sha256 1d139d3cc57708fe7599129619ab0c4cb3fe815b658e995eb65338d2e0cb6de6
+   laid on the head at vince_rough_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.2, "mouthPressRight": 0.2, "vince_toothpickBite": 0.5} | the stick's place mm [14.01, -103.73, 48.28]
+   laid on the head at vince_rough_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.2, "mouthPressRight": 0.2, "vince_toothpickBite": 0.5} | the stick's place mm [14.01, -103.73, 48.28]
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+AFTER 11:53:19 AM: mem avail 7097 MB; root free 1886M; shm free 3896M
+BEFORE 11:53:19 AM: mem avail 7093 MB; root free 1886M; shm free 3896M
+page read rough: head given b8de1b3f95d5de4ba7b3567688b892013957f8fc | reader e50985f034a4accab4860a3424f041310db499ef
+exit 0 in 21 s
+fatal: not a git repository (or any of the parent directories): .git
+   the join's read: points 7439, state {"tick": 1260, "seed": 1987, "lineId": null, "action": "idle", "actionSince": 0, "mouth": [-0.6678, 1.2521, 0.0044], "head": [-0.8573, 1.3425, 0.0052]}
+   shapes not 0: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.2, "mouthPressRight": 0.2, "vince_toothpickBite": 0.5}
+   against the bare rest's read: the head's place in the room, greatest difference of the 16 numbers 0.000000; the stick's 0.001534; the eyeballs' 0.000000, 0.000000; state the same: True
+AFTER 11:53:40 AM: mem avail 7110 MB; root free 1886M; shm free 3896M | clone status []
+   L1 step P20 rough: the weights laid are the step's: YES
+BEFORE 11:53:41 AM: mem avail 7097 MB; root free 1886M; shm free 3896M
+draw L_P20_film: tier film | head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 B (/home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 107 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/L_P20_film/vince_film_close_rest.png
+/tmp/vh/joinrest/L_P20_film/vince_film_seat_rest.png
+   vince_film_close_rest.png 1025954 B sha256 6300b13527ed49e25e1e7dbbf5e8f8cf024a68e4f1a0d1520ad143df1613a1a4
+   vince_film_seat_rest.png 1246295 B sha256 c3a19208ed1cad51aeb164a99c5105e4182538b5a02f5c54dd5528113979e5da
+   laid on the head at vince_film_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.2, "mouthPressRight": 0.2, "vince_toothpickBite": 0.5} | the stick's place mm [14.7, -102.91, 46.9]
+   laid on the head at vince_film_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.2, "mouthPressRight": 0.2, "vince_toothpickBite": 0.5} | the stick's place mm [14.7, -102.91, 46.9]
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+AFTER 11:55:29 AM: mem avail 7100 MB; root free 1884M; shm free 3896M
+BEFORE 11:55:29 AM: mem avail 7096 MB; root free 1884M; shm free 3896M
+page read film: head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 | reader e50985f034a4accab4860a3424f041310db499ef
+exit 0 in 73 s
+fatal: not a git repository (or any of the parent directories): .git
+   the join's read: points 28273, state {"tick": 1260, "seed": 1987, "lineId": null, "action": "idle", "actionSince": 0, "mouth": [-0.6678, 1.2521, 0.0044], "head": [-0.8573, 1.3425, 0.0052]}
+   shapes not 0: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.2, "mouthPressRight": 0.2, "vince_toothpickBite": 0.5}
+   against the bare rest's read: the head's place in the room, greatest difference of the 16 numbers 0.000000; the stick's 0.001807; the eyeballs' 0.000000, 0.000000; state the same: True
+AFTER 11:56:42 AM: mem avail 7105 MB; root free 1884M; shm free 3896M | clone status []
+   L1 step P20 film: the weights laid are the step's: YES
+   presets.json put back: blob 743de1d9656cd1f633bac61201ce3d2aa567c49f (kept 743de1d9656cd1f633bac61201ce3d2aa567c49f)
+STEP P20 AFTER 11:56:42 AM: mem avail 7091 MB; root free 1884M; shm free 3896M
+===== READ of step P20 11:56:42 AM | page's pose of the step: film shapes {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.2, "mouthPressRight": 0.2, "vince_toothpickBite": 0.5} | rough {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.2, "mouthPressRight": 0.2, "vince_toothpickBite": 0.5}
+== C the lips' line: lips_line_rest.py
+lips_line_rest film row y 365 | R1 share 0.443 against no less than 0.51 NOT MET | free of the stick 0.437 (no bar) | R2 10 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.458 against no less than 0.51 NOT MET | free of the stick 0.469 (no bar) | R2 17 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+== A columns_mm.py (sed copy; the line's row by lips_rest_outline.py: film 365, rough 365; lines of the copy that differ from the tool: 1)
+rerun_step: /tmp/vh/ladder/var/P20/columns_mm.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_P20_film, /tmp/vh/joinrest/L_P20_rough
+== film | still /tmp/vh/joinrest/L_P20_film/vince_film_seat_rest.png | the line's row y 365 | cells to a px 64
+   column x      :   624   625   626   627   628   629   630   631   632   633   634   635   636   637   638   639   640   641   642   643   644   645   646   647   648   649   650   651
+   upper lip px  :     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     2     2     2
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+== rough | still /tmp/vh/joinrest/L_P20_rough/vince_rough_seat_rest.png | the line's row y 365 | cells to a px 64
+   column x      :   624   625   626   627   628   629   630   631   632   633   634   635   636   637   638   639   640   641   642   643   644   645   646   647   648   649   650   651
+   upper lip px  :     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     2     2     2
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+rerun_step: names given the step's file: /tmp/vh/pw/restb.film.json x1; /tmp/vh/pw/restb.rough.json x1; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/lower4/drawB/vince_film_close_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png', '/tmp/vh/game/src/world/lights.ts']
+rerun_step: other files opened: /tmp/vh/lit/film/vince_film_cam_rest.png x1; /tmp/vh/lit/rough/vince_rough_cam_rest.png x1; /tmp/vh/pw/laugh.film.json x1; /tmp/vh/pw/laugh.rough.json x1; /tmp/vh/sr/lit/vince_film_cam_laugh.png x1; /tmp/vh/sr/lit/vince_rough_cam_laugh.png x1; /tmp/vh/ulr2/rest/film/vince_film_cam_rest.png x1; /tmp/vh/ulr2/rest/rough/vince_rough_cam_rest.png x1; /tmp/vh/ulr2/upper_lip_red_form2.json x1
+exit 0
+== B lips_gap_mm.py (unchanged)
+rerun_step: /tmp/vh/band/lips_gap_mm.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_P20_film, /tmp/vh/joinrest/L_P20_rough
+== film | close region x 557..641 y 459..495 | triangles whose box touches it: 1239 of 52072 | samples a column: 296
+   x 640 | 6 (0) |  nan px,  nan mm | - | 473.83 | - | 0.30 | +0.03 | 161 of 288 = 0.56
+   x 641 | 7 (0) |  nan px,  nan mm | - | 473.12 | - | 0.56 | +0.08 | 228 of 336 = 0.68
+   x 642 | 6 (0) |  nan px,  nan mm | - | 472.88 | - | 0.65 | +0.12 | 207 of 288 = 0.72
+   x 643 | 6 (0) |  nan px,  nan mm | - | 473.23 | - | 0.52 | +0.11 | 190 of 288 = 0.66
+   x 644 | 6 (0) |  nan px,  nan mm | - | 474.08 | - | 0.21 | +0.05 | 149 of 288 = 0.52
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+== rough | close region x 557..641 y 453..489 | triangles whose box touches it: 465 of 13462 | samples a column: 296
+   x 640 | 6 (0) |  nan px,  nan mm | - | 474.19 | - | 0.39 | -0.37 | 0 of 288 = 0.00
+   x 641 | 7 (0) |  nan px,  nan mm | - | 472.47 | - | 1.00 | -0.01 | 0 of 336 = 0.00
+   x 642 | 6 (0) |  nan px,  nan mm | - | 471.25 | - | 1.44 | +0.04 | 3 of 288 = 0.01
+   x 643 | 6 (0) |  nan px,  nan mm | - | 472.08 | - | 1.15 | +0.03 | 0 of 288 = 0.00
+   x 644 | 6 (0) |  nan px,  nan mm | - | 473.77 | - | 0.55 | +0.04 | 0 of 288 = 0.00
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+rerun_step: names given the step's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png']
+rerun_step: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0
+===== READ of step P20 ended 11:57:33 AM
+CHAIN exit 0
+=================== step_P10.out
+STEP P10 (press 0.1, bite 0.5) BEFORE 11:57:39 AM: mem avail 7096 MB; root free 1884M; shm free 3896M
+   the export's copy now says faces.rest = {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.1, "mouthPressRight": 0.1, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.5}
+BEFORE 11:57:39 AM: mem avail 7102 MB; root free 1884M; shm free 3896M
+draw L_P10_rough: tier rough | head given b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B (/tmp/vh/tip/public/assets/men/vince-head.rough.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 24 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/L_P10_rough/vince_rough_close_rest.png
+/tmp/vh/joinrest/L_P10_rough/vince_rough_seat_rest.png
+   vince_rough_close_rest.png 982798 B sha256 c2ac11cadea4f866117fa48fc71197b2d54d9d295024d82e29b2b1e1c10be34c
+   vince_rough_seat_rest.png 1296726 B sha256 dabd05b1b4d959434cf2ee2280697dc1c6630c61d1a6a709c30b21d8b72aae4b
+   laid on the head at vince_rough_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.1, "mouthPressRight": 0.1, "vince_toothpickBite": 0.5} | the stick's place mm [14.03, -104.01, 48.16]
+   laid on the head at vince_rough_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.1, "mouthPressRight": 0.1, "vince_toothpickBite": 0.5} | the stick's place mm [14.03, -104.01, 48.16]
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+AFTER 11:58:04 AM: mem avail 7087 MB; root free 1882M; shm free 3896M
+BEFORE 11:58:04 AM: mem avail 7082 MB; root free 1882M; shm free 3896M
+page read rough: head given b8de1b3f95d5de4ba7b3567688b892013957f8fc | reader e50985f034a4accab4860a3424f041310db499ef
+exit 0 in 22 s
+fatal: not a git repository (or any of the parent directories): .git
+   the join's read: points 7439, state {"tick": 1260, "seed": 1987, "lineId": null, "action": "idle", "actionSince": 0, "mouth": [-0.6678, 1.2521, 0.0044], "head": [-0.8573, 1.3425, 0.0052]}
+   shapes not 0: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.1, "mouthPressRight": 0.1, "vince_toothpickBite": 0.5}
+   against the bare rest's read: the head's place in the room, greatest difference of the 16 numbers 0.000000; the stick's 0.001271; the eyeballs' 0.000000, 0.000000; state the same: True
+AFTER 11:58:26 AM: mem avail 7101 MB; root free 1882M; shm free 3896M | clone status []
+   L1 step P10 rough: the weights laid are the step's: YES
+BEFORE 11:58:26 AM: mem avail 7091 MB; root free 1882M; shm free 3896M
+draw L_P10_film: tier film | head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 B (/home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 112 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/L_P10_film/vince_film_close_rest.png
+/tmp/vh/joinrest/L_P10_film/vince_film_seat_rest.png
+   vince_film_close_rest.png 1026401 B sha256 43acf7d146a69ba8b4ce9e027803016cea567cb5a77e2a5842aa6d8029814b46
+   vince_film_seat_rest.png 1246430 B sha256 e4acc9cf85af90e2f9d0b327b7d388a9b20fec8680874177dbde7b5d5b7a2edd
+   laid on the head at vince_film_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.1, "mouthPressRight": 0.1, "vince_toothpickBite": 0.5} | the stick's place mm [14.71, -103.24, 46.78]
+   laid on the head at vince_film_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.1, "mouthPressRight": 0.1, "vince_toothpickBite": 0.5} | the stick's place mm [14.71, -103.24, 46.78]
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+AFTER 12:00:20 PM: mem avail 7093 MB; root free 1879M; shm free 3896M
+BEFORE 12:00:20 PM: mem avail 7090 MB; root free 1879M; shm free 3896M
+page read film: head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 | reader e50985f034a4accab4860a3424f041310db499ef
+exit 0 in 73 s
+fatal: not a git repository (or any of the parent directories): .git
+   the join's read: points 28273, state {"tick": 1260, "seed": 1987, "lineId": null, "action": "idle", "actionSince": 0, "mouth": [-0.6678, 1.2521, 0.0044], "head": [-0.8573, 1.3425, 0.0052]}
+   shapes not 0: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.1, "mouthPressRight": 0.1, "vince_toothpickBite": 0.5}
+   against the bare rest's read: the head's place in the room, greatest difference of the 16 numbers 0.000000; the stick's 0.001473; the eyeballs' 0.000000, 0.000000; state the same: True
+AFTER 12:01:33 PM: mem avail 7104 MB; root free 1879M; shm free 3896M | clone status []
+   L1 step P10 film: the weights laid are the step's: YES
+   presets.json put back: blob 743de1d9656cd1f633bac61201ce3d2aa567c49f (kept 743de1d9656cd1f633bac61201ce3d2aa567c49f)
+STEP P10 AFTER 12:01:33 PM: mem avail 7087 MB; root free 1879M; shm free 3896M
+===== READ of step P10 12:01:33 PM | page's pose of the step: film shapes {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.1, "mouthPressRight": 0.1, "vince_toothpickBite": 0.5} | rough {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.1, "mouthPressRight": 0.1, "vince_toothpickBite": 0.5}
+== C the lips' line: lips_line_rest.py
+lips_line_rest film row y 365 | R1 share 0.445 against no less than 0.51 NOT MET | free of the stick 0.449 (no bar) | R2 6 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.445 against no less than 0.51 NOT MET | free of the stick 0.477 (no bar) | R2 15 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+== A columns_mm.py (sed copy; the line's row by lips_rest_outline.py: film 365, rough 365; lines of the copy that differ from the tool: 1)
+rerun_step: /tmp/vh/ladder/var/P10/columns_mm.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_P10_film, /tmp/vh/joinrest/L_P10_rough
+== film | still /tmp/vh/joinrest/L_P10_film/vince_film_seat_rest.png | the line's row y 365 | cells to a px 64
+   column x      :   624   625   626   627   628   629   630   631   632   633   634   635   636   637   638   639   640   641   642   643   644   645   646   647   648   649   650   651
+   upper lip px  :     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     2     2     2     2
+   columns with no upper lip read today: 24 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 3 (x [629, 630, 631]) | within 23 mm: 16 (x [632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 3
+== rough | still /tmp/vh/joinrest/L_P10_rough/vince_rough_seat_rest.png | the line's row y 365 | cells to a px 64
+   column x      :   624   625   626   627   628   629   630   631   632   633   634   635   636   637   638   639   640   641   642   643   644   645   646   647   648   649   650   651
+   upper lip px  :     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     2     2     2
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 3 (x [629, 630, 631]) | within 23 mm: 17 (x [632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 3
+rerun_step: names given the step's file: /tmp/vh/pw/restb.film.json x1; /tmp/vh/pw/restb.rough.json x1; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/lower4/drawB/vince_film_close_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png', '/tmp/vh/game/src/world/lights.ts']
+rerun_step: other files opened: /tmp/vh/lit/film/vince_film_cam_rest.png x1; /tmp/vh/lit/rough/vince_rough_cam_rest.png x1; /tmp/vh/pw/laugh.film.json x1; /tmp/vh/pw/laugh.rough.json x1; /tmp/vh/sr/lit/vince_film_cam_laugh.png x1; /tmp/vh/sr/lit/vince_rough_cam_laugh.png x1; /tmp/vh/ulr2/rest/film/vince_film_cam_rest.png x1; /tmp/vh/ulr2/rest/rough/vince_rough_cam_rest.png x1; /tmp/vh/ulr2/upper_lip_red_form2.json x1
+exit 0
+== B lips_gap_mm.py (unchanged)
+rerun_step: /tmp/vh/band/lips_gap_mm.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_P10_film, /tmp/vh/joinrest/L_P10_rough
+== film | close region x 557..641 y 459..495 | triangles whose box touches it: 1232 of 52072 | samples a column: 296
+   x 640 | 6 (0) |  nan px,  nan mm | - | 474.10 | - | 0.51 | +0.02 | 148 of 288 = 0.51
+   x 641 | 7 (0) |  nan px,  nan mm | - | 472.96 | - | 0.92 | +0.09 | 237 of 336 = 0.71
+   x 642 | 6 (0) |  nan px,  nan mm | - | 472.58 | - | 1.05 | +0.44 | 221 of 288 = 0.77
+   x 643 | 6 (0) |  nan px,  nan mm | - | 472.94 | - | 0.92 | +0.47 | 204 of 288 = 0.71
+   x 644 | 6 (0) |  nan px,  nan mm | - | 474.06 | - | 0.52 | +0.04 | 150 of 288 = 0.52
+   close columns with both a dark run and a turn: 10 of 85; of them the turn within 1.0 px of the row after the run's end: 8
+== rough | close region x 557..641 y 453..489 | triangles whose box touches it: 464 of 13462 | samples a column: 296
+   x 640 | 6 (0) |  nan px,  nan mm | - | 475.15 | - | 0.26 | -0.92 | 0 of 288 = 0.00
+   x 641 | 7 (0) |  nan px,  nan mm | - | 473.21 | - | 0.94 | -0.32 | 0 of 336 = 0.00
+   x 642 | 6 (0) |  nan px,  nan mm | - | 471.58 | - | 1.51 | +0.04 | 0 of 288 = 0.00
+   x 643 | 6 (0) |  nan px,  nan mm | - | 472.19 | - | 1.30 | +0.05 | 0 of 288 = 0.00
+   x 644 | 6 (0) |  nan px,  nan mm | - | 474.00 | - | 0.66 | +0.01 | 0 of 288 = 0.00
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+rerun_step: names given the step's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png']
+rerun_step: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0
+===== READ of step P10 ended 12:02:24 PM
+CHAIN exit 0
+=================== step_P00.out
+STEP P00 (press 0, bite 0.5) BEFORE 12:02:30 PM: mem avail 7101 MB; root free 1879M; shm free 3896M
+   the export's copy now says faces.rest = {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.0, "mouthPressRight": 0.0, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.5}
+BEFORE 12:02:30 PM: mem avail 7095 MB; root free 1879M; shm free 3896M
+draw L_P00_rough: tier rough | head given b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B (/tmp/vh/tip/public/assets/men/vince-head.rough.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 23 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/L_P00_rough/vince_rough_close_rest.png
+/tmp/vh/joinrest/L_P00_rough/vince_rough_seat_rest.png
+   vince_rough_close_rest.png 982835 B sha256 ce08e585accfa174ca16a1a6a73ae0496a8cdc4b396944e6ea4641dfecc26f28
+   vince_rough_seat_rest.png 1296497 B sha256 faa965261e93df155d79c5c032a334db0baa644b00bba5d17734dcdd3ba75105
+   laid on the head at vince_rough_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [14.06, -104.3, 48.04]
+   laid on the head at vince_rough_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [14.06, -104.3, 48.04]
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+AFTER 12:02:54 PM: mem avail 7086 MB; root free 1877M; shm free 3896M
+BEFORE 12:02:54 PM: mem avail 7082 MB; root free 1877M; shm free 3896M
+page read rough: head given b8de1b3f95d5de4ba7b3567688b892013957f8fc | reader e50985f034a4accab4860a3424f041310db499ef
+exit 0 in 20 s
+fatal: not a git repository (or any of the parent directories): .git
+   the join's read: points 7439, state {"tick": 1260, "seed": 1987, "lineId": null, "action": "idle", "actionSince": 0, "mouth": [-0.6678, 1.2521, 0.0044], "head": [-0.8573, 1.3425, 0.0052]}
+   shapes not 0: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "vince_toothpickBite": 0.5}
+   against the bare rest's read: the head's place in the room, greatest difference of the 16 numbers 0.000000; the stick's 0.001372; the eyeballs' 0.000000, 0.000000; state the same: True
+AFTER 12:03:14 PM: mem avail 7101 MB; root free 1877M; shm free 3896M | clone status []
+   L1 step P00 rough: the weights laid are the step's: YES
+BEFORE 12:03:15 PM: mem avail 7090 MB; root free 1877M; shm free 3896M
+draw L_P00_film: tier film | head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 B (/home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 111 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/L_P00_film/vince_film_close_rest.png
+/tmp/vh/joinrest/L_P00_film/vince_film_seat_rest.png
+   vince_film_close_rest.png 1026067 B sha256 497a7137bed1ba3739b9c2f2ccdcff8199abd9e756176d60d79ff1fa419f877f
+   vince_film_seat_rest.png 1246443 B sha256 364ed3a63037116915cbcdea346c29a3cbf742f432446fb47bfe8425c45a9417
+   laid on the head at vince_film_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [14.72, -103.58, 46.66]
+   laid on the head at vince_film_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "vince_toothpickBite": 0.5} | the stick's place mm [14.72, -103.58, 46.66]
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+AFTER 12:05:06 PM: mem avail 7092 MB; root free 1875M; shm free 3896M
+BEFORE 12:05:06 PM: mem avail 7086 MB; root free 1875M; shm free 3896M
+page read film: head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 | reader e50985f034a4accab4860a3424f041310db499ef
+exit 0 in 74 s
+fatal: not a git repository (or any of the parent directories): .git
+   the join's read: points 28273, state {"tick": 1260, "seed": 1987, "lineId": null, "action": "idle", "actionSince": 0, "mouth": [-0.6678, 1.2521, 0.0044], "head": [-0.8573, 1.3425, 0.0052]}
+   shapes not 0: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "vince_toothpickBite": 0.5}
+   against the bare rest's read: the head's place in the room, greatest difference of the 16 numbers 0.000000; the stick's 0.001538; the eyeballs' 0.000000, 0.000000; state the same: True
+AFTER 12:06:20 PM: mem avail 7116 MB; root free 1875M; shm free 3896M | clone status []
+   L1 step P00 film: the weights laid are the step's: YES
+   presets.json put back: blob 743de1d9656cd1f633bac61201ce3d2aa567c49f (kept 743de1d9656cd1f633bac61201ce3d2aa567c49f)
+STEP P00 AFTER 12:06:20 PM: mem avail 7097 MB; root free 1875M; shm free 3896M
+===== READ of step P00 12:06:20 PM | page's pose of the step: film shapes {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "vince_toothpickBite": 0.5} | rough {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "vince_toothpickBite": 0.5}
+== C the lips' line: lips_line_rest.py
+lips_line_rest film row y 365 | R1 share 0.447 against no less than 0.51 NOT MET | free of the stick 0.451 (no bar) | R2 4 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.462 against no less than 0.51 NOT MET | free of the stick 0.484 (no bar) | R2 14 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+== A columns_mm.py (sed copy; the line's row by lips_rest_outline.py: film 365, rough 365; lines of the copy that differ from the tool: 1)
+rerun_step: /tmp/vh/ladder/var/P00/columns_mm.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_P00_film, /tmp/vh/joinrest/L_P00_rough
+== film | still /tmp/vh/joinrest/L_P00_film/vince_film_seat_rest.png | the line's row y 365 | cells to a px 64
+   column x      :   624   625   626   627   628   629   630   631   632   633   634   635   636   637   638   639   640   641   642   643   644   645   646   647   648   649   650   651
+   upper lip px  :     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     2     2     2     2
+   columns with no upper lip read today: 24 | of them beyond 31 mm: 4 (x [624, 625, 626, 627]) | between 23 and 31 mm: 4 (x [628, 629, 630, 631]) | within 23 mm: 16 (x [632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647]) | columns of the 28 beyond 31 mm in all: 4, between 23 and 31 mm: 4
+== rough | still /tmp/vh/joinrest/L_P00_rough/vince_rough_seat_rest.png | the line's row y 365 | cells to a px 64
+   column x      :   624   625   626   627   628   629   630   631   632   633   634   635   636   637   638   639   640   641   642   643   644   645   646   647   648   649   650   651
+   upper lip px  :     2     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     2     2     2
+   columns with no upper lip read today: 24 | of them beyond 31 mm: 3 (x [625, 626, 627]) | between 23 and 31 mm: 4 (x [628, 629, 630, 631]) | within 23 mm: 17 (x [632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 4, between 23 and 31 mm: 4
+rerun_step: names given the step's file: /tmp/vh/pw/restb.film.json x1; /tmp/vh/pw/restb.rough.json x1; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/lower4/drawB/vince_film_close_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png', '/tmp/vh/game/src/world/lights.ts']
+rerun_step: other files opened: /tmp/vh/lit/film/vince_film_cam_rest.png x1; /tmp/vh/lit/rough/vince_rough_cam_rest.png x1; /tmp/vh/pw/laugh.film.json x1; /tmp/vh/pw/laugh.rough.json x1; /tmp/vh/sr/lit/vince_film_cam_laugh.png x1; /tmp/vh/sr/lit/vince_rough_cam_laugh.png x1; /tmp/vh/ulr2/rest/film/vince_film_cam_rest.png x1; /tmp/vh/ulr2/rest/rough/vince_rough_cam_rest.png x1; /tmp/vh/ulr2/upper_lip_red_form2.json x1
+exit 0
+== B lips_gap_mm.py (unchanged)
+rerun_step: /tmp/vh/band/lips_gap_mm.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_P00_film, /tmp/vh/joinrest/L_P00_rough
+== film | close region x 557..641 y 459..495 | triangles whose box touches it: 1224 of 52072 | samples a column: 296
+   x 640 | 6 (1) |  1.0 px, 0.34 mm | 474.0, 474.0 | 474.56 | +0.31 | 0.80 | -0.29 | 126 of 288 = 0.44
+   x 641 | 7 (0) |  nan px,  nan mm | - | 472.88 | - | 1.38 | +0.41 | 241 of 336 = 0.72
+   x 642 | 6 (0) |  nan px,  nan mm | - | 472.23 | - | 1.61 | +0.88 | 238 of 288 = 0.83
+   x 643 | 6 (0) |  nan px,  nan mm | - | 472.58 | - | 1.48 | +0.99 | 221 of 288 = 0.77
+   x 644 | 6 (0) |  nan px,  nan mm | - | 473.83 | - | 1.05 | +0.36 | 161 of 288 = 0.56
+   close columns with both a dark run and a turn: 23 of 85; of them the turn within 1.0 px of the row after the run's end: 19
+== rough | close region x 557..641 y 453..489 | triangles whose box touches it: 463 of 13462 | samples a column: 296
+   x 640 | 6 (0) |  nan px,  nan mm | - | 476.06 | - | 0.23 | -1.50 | 0 of 288 = 0.00
+   x 641 | 7 (2) |  1.0 px, 0.34 mm | 472.5, 472.5 | 474.15 | +0.19 | 0.90 | -1.54 | 0 of 336 = 0.00
+   x 642 | 6 (4) |  1.0 px, 0.34 mm | 471.2, 471.2 | 469.42 | -3.91 | 2.57 | -1.56 | 0 of 288 = 0.00
+   x 643 | 6 (1) |  1.0 px, 0.34 mm | 471.0, 471.0 | 472.67 | +0.19 | 1.42 | -1.70 | 0 of 288 = 0.00
+   x 644 | 6 (0) |  nan px,  nan mm | - | 474.69 | - | 0.70 | -1.05 | 0 of 288 = 0.00
+   close columns with both a dark run and a turn: 10 of 85; of them the turn within 1.0 px of the row after the run's end: 9
+rerun_step: names given the step's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png']
+rerun_step: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0
+===== READ of step P00 ended 12:07:10 PM
+CHAIN exit 0
+=================== step_B25.out
+STEP B25 (press 0.3, bite 0.25) BEFORE 12:07:14 PM: mem avail 7096 MB; root free 1875M; shm free 3896M
+   the export's copy now says faces.rest = {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.25}
+BEFORE 12:07:14 PM: mem avail 7088 MB; root free 1875M; shm free 3896M
+draw L_B25_rough: tier rough | head given b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B (/tmp/vh/tip/public/assets/men/vince-head.rough.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 24 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/L_B25_rough/vince_rough_close_rest.png
+/tmp/vh/joinrest/L_B25_rough/vince_rough_seat_rest.png
+   vince_rough_close_rest.png 982770 B sha256 5ac8eb763f1a695c583dbdf34f9fd2ded1194de6dafb0cebc8737766c7ee8b9e
+   vince_rough_seat_rest.png 1296595 B sha256 1f406c2b79719813d20dccaadee776af47080fac6149454936d9501fbc7632aa
+   laid on the head at vince_rough_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.25} | the stick's place mm [13.84, -104.17, 49.07]
+   laid on the head at vince_rough_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.25} | the stick's place mm [13.84, -104.17, 49.07]
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+AFTER 12:07:38 PM: mem avail 7090 MB; root free 1873M; shm free 3896M
+BEFORE 12:07:38 PM: mem avail 7088 MB; root free 1873M; shm free 3896M
+page read rough: head given b8de1b3f95d5de4ba7b3567688b892013957f8fc | reader e50985f034a4accab4860a3424f041310db499ef
+exit 0 in 22 s
+fatal: not a git repository (or any of the parent directories): .git
+   the join's read: points 7439, state {"tick": 1260, "seed": 1987, "lineId": null, "action": "idle", "actionSince": 0, "mouth": [-0.6678, 1.2521, 0.0044], "head": [-0.8573, 1.3425, 0.0052]}
+   shapes not 0: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.25}
+   against the bare rest's read: the head's place in the room, greatest difference of the 16 numbers 0.000000; the stick's 0.001084; the eyeballs' 0.000000, 0.000000; state the same: True
+AFTER 12:08:00 PM: mem avail 7071 MB; root free 1873M; shm free 3896M | clone status []
+   L1 step B25 rough: the weights laid are the step's: YES
+BEFORE 12:08:00 PM: mem avail 7081 MB; root free 1873M; shm free 3896M
+draw L_B25_film: tier film | head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 B (/home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 112 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/L_B25_film/vince_film_close_rest.png
+/tmp/vh/joinrest/L_B25_film/vince_film_seat_rest.png
+   vince_film_close_rest.png 1027584 B sha256 816ba9e8a28ce971734f238c76b090f424a0bd2eb356ea9d3be1fe1939120559
+   vince_film_seat_rest.png 1246643 B sha256 939bdfcdfec627e95cc795e03392bb73c02f36d786958ddca2acf228bae95468
+   laid on the head at vince_film_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.25} | the stick's place mm [14.39, -103.38, 47.66]
+   laid on the head at vince_film_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.25} | the stick's place mm [14.39, -103.38, 47.66]
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+AFTER 12:09:52 PM: mem avail 7098 MB; root free 1871M; shm free 3896M
+BEFORE 12:09:52 PM: mem avail 7092 MB; root free 1871M; shm free 3896M
+page read film: head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 | reader e50985f034a4accab4860a3424f041310db499ef
+exit 0 in 74 s
+fatal: not a git repository (or any of the parent directories): .git
+   the join's read: points 28273, state {"tick": 1260, "seed": 1987, "lineId": null, "action": "idle", "actionSince": 0, "mouth": [-0.6678, 1.2521, 0.0044], "head": [-0.8573, 1.3425, 0.0052]}
+   shapes not 0: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.25}
+   against the bare rest's read: the head's place in the room, greatest difference of the 16 numbers 0.000000; the stick's 0.001328; the eyeballs' 0.000000, 0.000000; state the same: True
+AFTER 12:11:08 PM: mem avail 7107 MB; root free 1871M; shm free 3896M | clone status []
+   L1 step B25 film: the weights laid are the step's: YES
+   presets.json put back: blob 743de1d9656cd1f633bac61201ce3d2aa567c49f (kept 743de1d9656cd1f633bac61201ce3d2aa567c49f)
+STEP B25 AFTER 12:11:08 PM: mem avail 7100 MB; root free 1871M; shm free 3896M
+===== READ of step B25 12:11:08 PM | page's pose of the step: film shapes {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.25} | rough {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.25}
+== C the lips' line: lips_line_rest.py
+lips_line_rest film row y 365 | R1 share 0.443 against no less than 0.51 NOT MET | free of the stick 0.429 (no bar) | R2 10 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.450 against no less than 0.51 NOT MET | free of the stick 0.461 (no bar) | R2 17 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+== A columns_mm.py (sed copy; the line's row by lips_rest_outline.py: film 365, rough 365; lines of the copy that differ from the tool: 1)
+rerun_step: /tmp/vh/ladder/var/B25/columns_mm.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_B25_film, /tmp/vh/joinrest/L_B25_rough
+== film | still /tmp/vh/joinrest/L_B25_film/vince_film_seat_rest.png | the line's row y 365 | cells to a px 64
+   column x      :   624   625   626   627   628   629   630   631   632   633   634   635   636   637   638   639   640   641   642   643   644   645   646   647   648   649   650   651
+   upper lip px  :     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     2     2     2
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+== rough | still /tmp/vh/joinrest/L_B25_rough/vince_rough_seat_rest.png | the line's row y 365 | cells to a px 64
+   column x      :   624   625   626   627   628   629   630   631   632   633   634   635   636   637   638   639   640   641   642   643   644   645   646   647   648   649   650   651
+   upper lip px  :     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     2     2     2
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+rerun_step: names given the step's file: /tmp/vh/pw/restb.film.json x1; /tmp/vh/pw/restb.rough.json x1; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/lower4/drawB/vince_film_close_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png', '/tmp/vh/game/src/world/lights.ts']
+rerun_step: other files opened: /tmp/vh/lit/film/vince_film_cam_rest.png x1; /tmp/vh/lit/rough/vince_rough_cam_rest.png x1; /tmp/vh/pw/laugh.film.json x1; /tmp/vh/pw/laugh.rough.json x1; /tmp/vh/sr/lit/vince_film_cam_laugh.png x1; /tmp/vh/sr/lit/vince_rough_cam_laugh.png x1; /tmp/vh/ulr2/rest/film/vince_film_cam_rest.png x1; /tmp/vh/ulr2/rest/rough/vince_rough_cam_rest.png x1; /tmp/vh/ulr2/upper_lip_red_form2.json x1
+exit 0
+== B lips_gap_mm.py (unchanged)
+rerun_step: /tmp/vh/band/lips_gap_mm.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_B25_film, /tmp/vh/joinrest/L_B25_rough
+== film | close region x 557..641 y 459..495 | triangles whose box touches it: 1242 of 52072 | samples a column: 296
+   x 640 | 6 (0) |  nan px,  nan mm | - | 471.04 | - | 1.39 | +0.11 | 188 of 288 = 0.65
+   x 641 | 7 (0) |  nan px,  nan mm | - | 472.60 | - | 0.85 | +0.06 | 257 of 336 = 0.76
+   x 642 | 6 (0) |  nan px,  nan mm | - | 472.19 | - | 0.99 | +0.03 | 240 of 288 = 0.83
+   x 643 | 6 (0) |  nan px,  nan mm | - | 472.38 | - | 0.91 | +0.06 | 231 of 288 = 0.80
+   x 644 | 6 (0) |  nan px,  nan mm | - | 473.15 | - | 0.64 | +0.07 | 194 of 288 = 0.67
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+== rough | close region x 557..641 y 453..489 | triangles whose box touches it: 468 of 13462 | samples a column: 296
+   x 640 | 6 (0) |  nan px,  nan mm | - | 474.02 | - | 0.45 | -1.08 | 0 of 288 = 0.00
+   x 641 | 7 (0) |  nan px,  nan mm | - | 472.10 | - | 1.13 | -0.51 | 0 of 336 = 0.00
+   x 642 | 6 (0) |  nan px,  nan mm | - | 470.23 | - | 1.78 | -0.02 | 46 of 288 = 0.16
+   x 643 | 6 (0) |  nan px,  nan mm | - | 471.06 | - | 1.49 | +0.03 | 17 of 288 = 0.06
+   x 644 | 6 (0) |  nan px,  nan mm | - | 473.06 | - | 0.79 | +0.01 | 0 of 288 = 0.00
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+rerun_step: names given the step's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png']
+rerun_step: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0
+===== READ of step B25 ended 12:11:57 PM
+CHAIN exit 0
+=================== step_B00.out
+STEP B00 (press 0.3, bite 0) BEFORE 12:12:07 PM: mem avail 7099 MB; root free 1871M; shm free 3896M
+   the export's copy now says faces.rest = {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.0}
+BEFORE 12:12:07 PM: mem avail 7093 MB; root free 1871M; shm free 3896M
+draw L_B00_rough: tier rough | head given b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B (/tmp/vh/tip/public/assets/men/vince-head.rough.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 24 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/L_B00_rough/vince_rough_close_rest.png
+/tmp/vh/joinrest/L_B00_rough/vince_rough_seat_rest.png
+   vince_rough_close_rest.png 983435 B sha256 47506dffbed7413c89f8e25ca1ec64111f54e169a432ee2ddf98d692ee876aaa
+   vince_rough_seat_rest.png 1296750 B sha256 a8aa13a88f9527eaa0b92fbd95e53f7244803db66d4c2a40f9a11ccf9e0732aa
+   laid on the head at vince_rough_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3} | the stick's place mm [13.69, -104.9, 49.75]
+   laid on the head at vince_rough_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3} | the stick's place mm [13.69, -104.9, 49.75]
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+AFTER 12:12:32 PM: mem avail 7078 MB; root free 1868M; shm free 3896M
+BEFORE 12:12:32 PM: mem avail 7077 MB; root free 1868M; shm free 3896M
+page read rough: head given b8de1b3f95d5de4ba7b3567688b892013957f8fc | reader e50985f034a4accab4860a3424f041310db499ef
+exit 0 in 21 s
+fatal: not a git repository (or any of the parent directories): .git
+   the join's read: points 7439, state {"tick": 1260, "seed": 1987, "lineId": null, "action": "idle", "actionSince": 0, "mouth": [-0.6678, 1.2521, 0.0044], "head": [-0.8573, 1.3425, 0.0052]}
+   shapes not 0: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3}
+   against the bare rest's read: the head's place in the room, greatest difference of the 16 numbers 0.000000; the stick's 0.000513; the eyeballs' 0.000000, 0.000000; state the same: True
+AFTER 12:12:54 PM: mem avail 7107 MB; root free 1868M; shm free 3896M | clone status []
+   L1 step B00 rough: the weights laid are the step's: YES
+BEFORE 12:12:54 PM: mem avail 7094 MB; root free 1868M; shm free 3896M
+draw L_B00_film: tier film | head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 B (/home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 110 s
+fatal: not a git repository (or any of the parent directories): .git
+/tmp/vh/joinrest/L_B00_film/vince_film_close_rest.png
+/tmp/vh/joinrest/L_B00_film/vince_film_seat_rest.png
+   vince_film_close_rest.png 1027879 B sha256 17d18ec24583b00ed4ab8029308448ba9ee7f1f10b68927206f9cc5f4c271293
+   vince_film_seat_rest.png 1246595 B sha256 bd140db8a702245d90c1eab441a89be3a939ca0635001383f5547dd9bd2c45f8
+   laid on the head at vince_film_close_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3} | the stick's place mm [14.1, -104.19, 48.3]
+   laid on the head at vince_film_seat_rest.png: tick 1260, idle, line None | shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3} | the stick's place mm [14.1, -104.19, 48.3]
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status [] | the export's head files: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+AFTER 12:14:45 PM: mem avail 7095 MB; root free 1866M; shm free 3896M
+BEFORE 12:14:45 PM: mem avail 7090 MB; root free 1866M; shm free 3896M
+page read film: head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 | reader e50985f034a4accab4860a3424f041310db499ef
+exit 0 in 73 s
+fatal: not a git repository (or any of the parent directories): .git
+   the join's read: points 28273, state {"tick": 1260, "seed": 1987, "lineId": null, "action": "idle", "actionSince": 0, "mouth": [-0.6678, 1.2521, 0.0044], "head": [-0.8573, 1.3425, 0.0052]}
+   shapes not 0: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3}
+   against the bare rest's read: the head's place in the room, greatest difference of the 16 numbers 0.000000; the stick's 0.000524; the eyeballs' 0.000000, 0.000000; state the same: True
+AFTER 12:15:58 PM: mem avail 7110 MB; root free 1866M; shm free 3896M | clone status []
+   L1 step B00 film: the weights laid are the step's: YES
+   presets.json put back: blob 743de1d9656cd1f633bac61201ce3d2aa567c49f (kept 743de1d9656cd1f633bac61201ce3d2aa567c49f)
+STEP B00 AFTER 12:15:59 PM: mem avail 7100 MB; root free 1866M; shm free 3896M
+===== READ of step B00 12:15:59 PM | page's pose of the step: film shapes {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3} | rough {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3}
+== C the lips' line: lips_line_rest.py
+lips_line_rest film row y 365 | R1 share 0.446 against no less than 0.51 NOT MET | free of the stick 0.431 (no bar) | R2 6 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.468 against no less than 0.51 NOT MET | free of the stick 0.470 (no bar) | R2 16 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+== A columns_mm.py (sed copy; the line's row by lips_rest_outline.py: film 365, rough 365; lines of the copy that differ from the tool: 1)
+rerun_step: /tmp/vh/ladder/var/B00/columns_mm.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_B00_film, /tmp/vh/joinrest/L_B00_rough
+== film | still /tmp/vh/joinrest/L_B00_film/vince_film_seat_rest.png | the line's row y 365 | cells to a px 64
+   column x      :   624   625   626   627   628   629   630   631   632   633   634   635   636   637   638   639   640   641   642   643   644   645   646   647   648   649   650   651
+   upper lip px  :     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     2     2     2     2
+   columns with no upper lip read today: 24 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 15 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+== rough | still /tmp/vh/joinrest/L_B00_rough/vince_rough_seat_rest.png | the line's row y 365 | cells to a px 64
+   column x      :   624   625   626   627   628   629   630   631   632   633   634   635   636   637   638   639   640   641   642   643   644   645   646   647   648   649   650   651
+   upper lip px  :     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     2     2     2
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+rerun_step: names given the step's file: /tmp/vh/pw/restb.film.json x1; /tmp/vh/pw/restb.rough.json x1; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/lower4/drawB/vince_film_close_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png', '/tmp/vh/game/src/world/lights.ts']
+rerun_step: other files opened: /tmp/vh/lit/film/vince_film_cam_rest.png x1; /tmp/vh/lit/rough/vince_rough_cam_rest.png x1; /tmp/vh/pw/laugh.film.json x1; /tmp/vh/pw/laugh.rough.json x1; /tmp/vh/sr/lit/vince_film_cam_laugh.png x1; /tmp/vh/sr/lit/vince_rough_cam_laugh.png x1; /tmp/vh/ulr2/rest/film/vince_film_cam_rest.png x1; /tmp/vh/ulr2/rest/rough/vince_rough_cam_rest.png x1; /tmp/vh/ulr2/upper_lip_red_form2.json x1
+exit 0
+== B lips_gap_mm.py (unchanged)
+rerun_step: /tmp/vh/band/lips_gap_mm.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_B00_film, /tmp/vh/joinrest/L_B00_rough
+== film | close region x 557..641 y 459..495 | triangles whose box touches it: 1256 of 52072 | samples a column: 296
+   x 640 | 6 (0) |  nan px,  nan mm | - | 473.15 | - | 1.04 | -0.50 | 194 of 288 = 0.67
+   x 641 | 7 (0) |  nan px,  nan mm | - | 471.96 | - | 1.47 | -0.02 | 293 of 336 = 0.87
+   x 642 | 6 (0) |  nan px,  nan mm | - | 471.31 | - | 1.69 | +0.03 | 279 of 288 = 0.97
+   x 643 | 6 (0) |  nan px,  nan mm | - | 471.62 | - | 1.57 | +0.02 | 224 of 288 = 0.78
+   x 644 | 6 (0) |  nan px,  nan mm | - | 473.40 | - | 0.96 | -0.02 | 119 of 288 = 0.41
+   close columns with both a dark run and a turn: 5 of 85; of them the turn within 1.0 px of the row after the run's end: 1
+== rough | close region x 557..641 y 453..489 | triangles whose box touches it: 470 of 13462 | samples a column: 296
+   x 640 | 6 (0) |  nan px,  nan mm | - | 474.79 | - | 0.52 | -2.27 | 0 of 288 = 0.00
+   x 641 | 7 (0) |  nan px,  nan mm | - | 472.97 | - | 1.16 | -1.79 | 0 of 336 = 0.00
+   x 642 | 6 (0) |  nan px,  nan mm | - | 470.90 | - | 1.89 | -1.13 | 20 of 288 = 0.07
+   x 643 | 6 (0) |  nan px,  nan mm | - | 471.38 | - | 1.72 | -0.85 | 9 of 288 = 0.03
+   x 644 | 6 (0) |  nan px,  nan mm | - | 473.62 | - | 0.92 | -1.20 | 0 of 288 = 0.00
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+rerun_step: names given the step's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png']
+rerun_step: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0
+===== READ of step B00 ended 12:16:50 PM
+CHAIN exit 0
+=================== end.out
+L2: the export's presets.json blob 743de1d9656cd1f633bac61201ce3d2aa567c49f, kept 743de1d9656cd1f633bac61201ce3d2aa567c49f | copies of approved pictures left outside the game tree: 0
+    clone: HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7, status [] | game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634, status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;]
+END 12:17:00 PM: mem avail 7091 MB; root free 1940M; shm free 3896M
