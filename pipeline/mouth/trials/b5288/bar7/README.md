@@ -21,7 +21,10 @@ So 10 of the 11 are the toothpick's rows (5 on each tier) and 1 is film's row on
 - The toothpick's 10: the stick is one of the three that B4328 (4) leaves with Vince's head's builder ("You mend none of the three; your traces go to
   him"). This file is the trace; nothing is mended here. Both the carried and the made film file hold the mouth's parts where they were (0 failure
   lines differ), so the tongue trial moves none of these rows.
-- Film's row on the light parts: 38 cells of a tooth, the gums or the tongue show between the lips with no weight at all from the proofs' eye; with his
-  resting face 0 from both eyes. Which part, where, and whether the lips' rest shape or the teeth's place makes them is UNKNOWN: this read does not say.
+- Film's row on the light parts, by the test's own printed lines in the same log (bar7.out's last lines): the 38 cells are all the upper teeth (lower
+  teeth 0, gums 0, tongue 0), in 33 columns from 11.46 to 13.31 mm across (1.85 mm), the tallest 0.10 mm (two cells of 0.05 mm), with no weight at all,
+  from the proofs' eye alone; from the front 0; in his resting face 0 from both eyes; rough 0 in all four. So it is a sliver of an upper tooth 0.10 mm
+  high under the upper lip's rim at his left, in the file's shape with every weight at 0. Whether the page ever lays that shape (a face with no weight)
+  is UNKNOWN to me; whether the upper lip's rim there or the tooth's place makes the 0.10 mm is UNKNOWN: this read does not say.
 
 Bar 7 stays NOT MET by name: 11 rows red with either file. No test is skipped, lengthened or marked.

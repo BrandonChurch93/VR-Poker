@@ -28,3 +28,7 @@ for i, (names, body) in enumerate(A, 1):
     for l in body[:70]: print("   | " + l[:230])
     if len(body) > 70: print(f"   | ... {len(body) - 70} more lines")
     print()
+# Added in the same read (the same log): the test's own printed lines for the row on the mouth's light parts, which name the part, the columns and the height.
+print("The test's own lines for the row on the mouth's light parts (the carried film file's log; the made file's log holds the same eight lines: %s):" % ([l for l in open("/dev/shm/mi/vt94/gate/jf94.was.log", errors="replace") if "round the lips' rim" in l] == [l for l in open("/dev/shm/mi/vt94/gate/jf94.made.log", errors="replace") if "round the lips' rim" in l]))
+for l in open("/dev/shm/mi/vt94/gate/jf94.was.log", errors="replace"):
+    if "round the lips' rim" in l: print("   | " + re.sub(r"\x1b\[[0-9;]*m", "", l.strip()))
