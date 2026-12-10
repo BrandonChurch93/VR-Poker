@@ -2554,3 +2554,40 @@ red; I stop here on this move. The ONE build stays unspent. No bar is moved. The
 
 UNKNOWN: where in the brows the px of ours nearer over 3 mm lie (not read); how the move would read in a drawn picture (no
 file was made); whether any other rule of a move meets all the bars.
+
+## 4:12 AM MT, Dec 10: the rough hairline: words and bars pushed BEFORE any count; a count in memory alone, NO build
+
+Why this item: the brows stand stopped (the counts above; the ONE build unspent, the lead's to rule). The rough ears were
+put aside (a scratch test of a tool not committed read triangles turned over at rest: no number of it stands). The next of
+my own list in the head's files alone (B5770 (3); B5784 (5)) is the rough hairline.
+
+MEASURED before (`his_points_to_a_heads_triangles_laid_close_standing_film_and_rough.json`, rough 0ede6f9a): of Brandon's
+file's 92,432 seen points in the hairline box (|x| <= 100, 70 <= y <= 130, z >= -60 mm) 29 stand over 3 mm from the
+rough's triangles laid close, in 7 places (11 at 78.7, 72.3, -27.9; 6 at -11.3, 90.8, 7.7; 5 at -3.0, 120.0, 8.0; 3 at
+-82.1, 74.5, -31.9; 2 at 6.9, 89.6, 7.7; 1 at -15.5, 86.3, 10.0; one more place of 1 point by my count from 29); the
+greatest 3.44 mm; over 2 mm 1,231. The film reads 0 over 3 mm there (greatest 2.57): the film is not in this count.
+
+THE MOVE, in words (rule Q; in memory alone; the rough alone):
+- Rounds, at most 30, until no seen point of his in the hairline box stands over 3.00 mm from the rough's triangles.
+- In a round each of his seen points over 2.5 mm pulls the three corners of the triangle that holds its nearest place
+  toward itself, by that place's weights on the corners. A corner of the head draw inside the box moves by half of the
+  weighted mean of its pulls. A corner outside the box, or of another draw, does not move.
+- Points that share a place move alike (the mean of their moves).
+- Nothing else would move: no shape, no normal, no paint, no index, no other draw, no film byte.
+
+THE BARS, named before the count:
+1. His seen points over 3 mm in the hairline box: 0 (standing 29); over 2 mm: not more than the standing 1,231; the greatest
+   not over 3.00 mm.
+2. Triangles with a moved corner: turned over 0, newly against the mean of their points' normals 0, of area under
+   0.000001 mm2 0, at rest, at the laugh's peak and at every shape of the head draw that moves a moved point (at 1); places
+   split 0.
+3. Points moved outside the box 0; the greatest move of a point not over 1.50 mm.
+4. From the seat at 26.3 and at 13.3 (the records of the seat stills), in the px whose nearest place of his lies in the
+   hairline box: px where ours stands nearer than his by over 3 mm not more than standing; px where his stands nearer than
+   ours by over 3 mm not more than standing.
+5. The same two counts from the seat mirrored through the head's middle plane (x to -x), at both angles: not more than
+   standing.
+If a bar reads red in the count: I write which and by how much, build nothing, and go to the next item. If every bar reads
+met: I mail the count; a build is the lead's to rule (no head file is named or laid without his word). STATED beforehand
+(B3311): a greatest move of 1.50 mm is about 2.5 px at 26.3 from the seat; whether a reader sees it at 1x is UNKNOWN, and
+a difference no reader sees at 1x is not a step.
