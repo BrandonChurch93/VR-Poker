@@ -1,0 +1,30 @@
+F9, a row of R9's kind for the FILM tier alone (B5853 (4)). Words and bars pushed before the read named at the foot.
+Written 6:35 AM MT, Dec 10, 2026, by the second mouth. No build and no draw follows from this file.
+
+WHY A PLACE FOR IT. The film page's red rows on the base (1, 5, 7, 8, 9, 12, 13; log page_ps1.film.log) all stand in
+the peak frame and read his upper teeth; none reads the hold frame. The hold frame holds 2 film rows (no px under
+Lum 40 of the piece in the corner boxes; the line above the tops of his upper teeth); both read green on the base AND
+on the closed film build ps1 (71a17972), whose cell both readers named for a flat patch in 10 of 10 (s113, m510).
+So the film page holds no row that turns on what the readers named. That is the place.
+
+FRAME. The hold, close from the seat's eye, film tier, 1600 x 900 at 26.3 degrees, the frame of the page's hold rows.
+REACH. The px within 60 px of either corner point of the lip loop. BOXES. The page's two corner boxes (10 x 6 px).
+WALL (per side). The px in reach that the BASE's head file reads as the hollow by geometry and that draw under Lum 40
+on the BASE's film still. Lum = 0.2126 R + 0.7152 G + 0.0722 B.
+
+F9 (ii), the same rule as R9 (ii), its numbers film's own:
+  ceiling = the wall's median Lum on the base's still + (its most less its least on the base's still), per side.
+  MEASURED 4:50 AM on the base's film still (film 1b847a62): picture-left 989 px, 12.9 to 39.5, median 27.9,
+  ceiling 54.4; picture-right 960 px, 7.5 to 39.3, median 25.7, ceiling 57.6.
+  BAR: 0 wall px over its side's ceiling on the trial's still.
+F9 (i), film's own line in place of R9's Lum 25 (the film wall's median, 25.7 and 27.9, lies ON the 25 line: 2 px
+  at 24.5 against 25.2 turned R9 (i) at 4:50 AM, a change of 0.7 Lum):
+  floor = the wall's least Lum on the base's still, per side (picture-left 12.9, picture-right 7.5).
+  BAR: 0 px in reach, outside the boxes, under its side's floor on the trial's still and not under it on the base's.
+
+WHAT IS NOT BLIND. (ii)'s counts on ps1 under this rule were seen at 4:50 AM (24 px and 1 px; ps1.row9like.out,
+commit fba0158d) before these words. (i)'s floor has been read on no still before this push.
+WHAT (i) COSTS. The floor on film (7.5, 12.9) lies far under rough's 25: a pit lighter than the base wall's darkest
+px passes it. It is the base's own least and no number of mine.
+THE READ THAT FOLLOWS THIS PUSH, by files, no draw: film_row9.py on the base's film still against itself (must read
+green) and on ps1's film still of 4:10 AM against the base's (closed build; no trial is opened by it).
