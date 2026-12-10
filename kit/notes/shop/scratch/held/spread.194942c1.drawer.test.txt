@@ -1,0 +1,18 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+MEASURED [rough, 59.8 s] night.later seed 1987, the test's night, the snap on tick 600; budgets 100 draws and 200000 triangles; notes: none
+MEASURED [rough] the one-frame draw: 23 draws and 94304 triangles, 27 shapes shown; drawn again 0 px of 262144 differ; shapes that draw: 23, by sum 23 draws and 94304 triangles; see-through 2; solid with no depth written, no depth test or an offset 0 (none)
+MEASURED [rough] SPREAD_DRAWER: only the drawer's own shapes are drawn; a draw of every shape is 44 draws and 117102 triangles and differs from the one-frame draw of the drawer's shapes by 0 px
+MEASURED [rough] kept on the snap's frame: 446 things' places, 9 skinned shapes, 6 shapes with weights, 27 instanced shapes, 10 lights, 1 shadow maps
+MEASURED [rough] C, every part on the snap's frame: 5 parts (5 shapes 5 draws 20370; 4 shapes 4 draws 20491; 2 shapes 2 draws 19764; 5 shapes 5 draws 20056; 7 shapes 7 draws 13623); 0 px of 262144 differ from the one-frame draw, the most a channel is apart 0
+FRAME [rough] tick 602: the eye 87 draws and 179482 triangles; the part 5 shapes, 5 draws and 20370 triangles; together 92 and 199852; left after 18 | head 11840, donnie_body 6964, tablerail 1536, left_watch_dial 18, every print 12
+FRAME [rough] tick 604: the eye 87 draws and 179482 triangles; the part 4 shapes, 4 draws and 20491 triangles; together 91 and 199973; left after 14 | head 11709, room.walls 6714, donnie_sleeves 1444, tablechairs 624
+FRAME [rough] tick 606: the eye 87 draws and 179482 triangles; the part 2 shapes, 2 draws and 19764 triangles; together 89 and 199246; left after 12 | left_hand 10120, right_hand 9644
+FRAME [rough] tick 608: the eye 87 draws and 179482 triangles; the part 5 shapes, 5 draws and 20056 triangles; together 92 and 199538; left after 7 | vince_body 4956, room.crates 4368, room.kegs 3864, vince_jacket 3508, every stack 3360
+FRAME [rough] tick 610: the eye 87 draws and 179482 triangles; the part 7 shapes, 7 draws and 13623 triangles; together 94 and 193105; left after 0 | sal_body 2646, room.floor 2570, tabletable 2440, sal_jacket 1415, tablefelt 1216, every whiskey_bottle 1536*, every liquid 1800*
+MEASURED [rough] whole after 5 frames (ticks 602 to 610); the largest frame 94 draws and 199973 triangles
+MEASURED [rough] px of 262144 that differ from the one-frame draw of the snap's tick: A (kept world, kept maps) 0 px (over 4 levels apart 0, over 16 0, over 64 0; the most 0); B (kept world, later maps) 27266 px (over 4 levels apart 26691, over 16 25033, over 64 7173; the most 120); D (nothing kept) 31458 px (over 4 levels apart 26743, over 16 25055, over 64 7173; the most 120)
+MEASURED [rough] E, ONE whole draw of the kept world on the frame after the snap's (tick 604): with that frame's map 7613 px (over 4 levels apart 6626, over 16 5952, over 64 546; the most 113); with the kept map 0 px (over 4 levels apart 0, over 16 0, over 64 0; the most 0)
+MEASURED [rough] BAR 5: each still with its part drawn after it against the same still on a second page with no parts: tick 602 0 px of 57600; tick 604 0 px of 57600; tick 606 0 px of 57600; tick 608 0 px of 57600; tick 610 0 px of 57600
+DONE

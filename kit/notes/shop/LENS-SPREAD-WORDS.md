@@ -201,3 +201,27 @@ Not read by the tool: bar 5 (the eye's picture untouched in the frames that hold
 the packing with the outside shapes left out. The tool's eye count on the test's night is 87 draws and 179,482
 triangles a frame where the page file reads 88 and 179,484 on the snap's frame; the cause of that 1 draw and 2
 triangles is not read, and with them the frame at 199,998 would stand at 200,000.
+
+## MEASURED AFTER, SECOND (10:11 PM MT, Dec 9, 2026, clock read): the drawer's own shapes, and bar 5
+
+The same tool with SPREAD_DRAWER=1 draws only the shapes the drawer's own lens's draw holds on the snap's frame
+(what its leaving-out leaves in), read from the scene at the end of the drawer's own draw; and every still drawn
+with its part after it is laid against the same still of a second page on which nothing is drawn in parts.
+On the unpushed scratch merge 194942c1, about 60 s a night.
+
+| Night | The one-frame draw | Frames | Largest frame | World and map of T kept | Later maps | Bar 5, each still against the second page's |
+| --- | --- | --- | --- | --- | --- | --- |
+| the test's night, snap on 600 | 23 draws, 94,304 triangles | 5 (ticks 602 to 610) | 94 draws, 199,973 triangles | 0 px | 27,266 px | 0 px of 57,600 at each of the 5 stills |
+| the held night, snap on 622 | 18 draws, 74,318 triangles | 3 (ticks 624 to 628) | 84 draws, 199,785 triangles | 0 px | 9,792 px | 0 px of 57,600 at each of the 3 stills |
+
+With every shape drawn (the first read run again with bar 5): 0 px of 57,600 at each of the 7 stills of the test's
+night. Prints: spread.194942c1.drawer.test.txt, spread.194942c1.drawer.held.txt.
+
+So the count of frames of (b)'s worst table, 5, is met by the tool filling each part from the frame's own room
+(the 23rd shape is the snap's own print of P15). The 3 frames of (b)'s first table stay a sum: no build leaves
+the 8 outside shapes out.
+
+The room the tool takes is budgets.rough less the eye's draw of the scene. The page file counts 1 draw and 2
+triangles more in a still than the eye's draw of the scene (88 and 179,484 against 87 and 179,482). STATED, not
+read: something the still draws besides the scene. The build's room must be what is left after everything the
+frame draws, not the scene alone; the largest frames above would then stand at 95 and 199,975, and 85 and 199,787.

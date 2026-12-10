@@ -16,6 +16,10 @@
 //   A  a part a frame, the kept world, the kept shadow maps          (the lead's road, the map of tick T)
 //   B  a part a frame, the kept world, the shadow maps of that frame (the map of later ticks)
 //   D  a part a frame, nothing kept                                  (mixed ticks; the road the lead closed)
+// SPREAD_DRAWER=1: only the shapes the drawer's own lens's draw holds on the snap's frame are drawn (what its
+//   leaving-out leaves in), read from the scene at the end of the drawer's own draw.
+// BAR 5 (the eye's picture untouched): every still drawn here, with its part drawn after it, is laid against the
+//   same still of a second page on which nothing is drawn in parts.
 // Usage: node /tmp/fg/lv/spread.mjs [rough]
 import { readFileSync } from "node:fs";
 import { openPage } from "/home/user/workspace/VR-Poker/tools/lib/page.mjs";
@@ -34,8 +38,9 @@ const B = cfg.budgets[tier] ?? cfg.budgets.rough;
 const t0 = Date.now();
 const { page, close } = await openPage({ ...SIZE, tier, seed: cfg.seed, query: { preset: PRESET } });
 try {
-  const r = await page.evaluate(async ({ script, ticks, first, lensAt, seed, preset, bars }) => {
-    const w = window, v = w.vrPoker, out = { notes: [], frames: [], shapes: [] };
+  const r = await page.evaluate(async ({ script, ticks, first, lensAt, seed, preset, bars, drawerOnly }) => {
+    const w = window, v = w.vrPoker, out = { notes: [], frames: [], shapes: [], stills: [] };
+    let drawerShown = null, passive = false;
     const made = await v.makeTake({ preset, seed, script, ticks });
     await v.loadTake(made.text);
     let scene = w.vrPokerWorld.lights.group;
@@ -72,8 +77,10 @@ try {
         if (!drawable(o) || s.fields.includes(o)) return;
         for (let p = o; p; p = p.parent) if (!p.visible) return;
         if (!o.layers.test(lens.layers)) return;
+        if (drawerOnly && drawerShown && !drawerShown.has(o)) return;
         s.cands.push(o);
       });
+      if (drawerOnly && !drawerShown) out.notes.push("the drawer's own lens's draw was not seen: every shape is drawn");
       s.masks = s.cands.map((o) => o.layers.mask);
       return s;
     };
@@ -157,10 +164,12 @@ try {
           S = start(r, sc, eye, bound, eyeCount);
           if (!S) return;
           const s = S;
-          const whole = lensDraw(r, sc, s, s.tg.whole, null, true);
+          const candSet = drawerOnly ? new Set(s.cands) : null;
+          const whole = lensDraw(r, sc, s, s.tg.whole, candSet, true);
           s.px0 = read(r, s.tg.whole);
-          lensDraw(r, sc, s, s.tg.tmp, null, true);
+          lensDraw(r, sc, s, s.tg.tmp, candSet, true);
           out.whole = { calls: whole.calls, triangles: whole.triangles, again: differ(s.px0, read(r, s.tg.tmp)).n, shapes: s.cands.length };
+          if (drawerOnly) { const full = lensDraw(r, sc, s, s.tg.tmp, null, true); out.full = { calls: full.calls, triangles: full.triangles, px: differ(s.px0, read(r, s.tg.tmp)).n }; }
           // Each shape alone: its own draws and triangles.
           s.left = [];
           for (const o of s.cands) {
@@ -254,27 +263,58 @@ try {
       const lensDrawOfTheDrawer = String(bound?.texture?.name ?? "").startsWith("shop.print.picture.");
       // The eye's own count, read before the drawer's hook draws anything of its own.
       const eyeCount = { calls: r.info.render.calls, triangles: r.info.render.triangles };
+      if (lensDrawOfTheDrawer && !busy && !drawerShown) {
+        // The drawer's own draw has just ended and what it left out is still hidden: what is shown now is what it drew.
+        drawerShown = new Set();
+        sc.traverse((o) => { if (!drawable(o)) return; for (let p = o; p; p = p.parent) if (!p.visible) return; drawerShown.add(o); });
+      }
       const ret = wasAfter.apply(this, a);
-      if (busy || lensDrawOfTheDrawer || sc.overrideMaterial || !bound || handled === still) return ret;
+      if (passive || busy || lensDrawOfTheDrawer || sc.overrideMaterial || !bound || handled === still) return ret;
       handled = still; busy = true;
       try { step(r, sc, eye, bound, eyeCount); } finally { busy = false; }
       return ret;
     };
     try {
+      if (drawerOnly) {
+        // The snap's frame is drawn once first with nothing done here, so that the drawer's own lens's draw is seen whole; the parts start at its second draw.
+        passive = true; still = -2;
+        await v.still("eyes", first);
+        passive = false;
+      }
       for (let f = first; f < first + 16; f++) {
         still = f;
-        await v.still("eyes", f);
+        out.stills.push([f, await v.still("eyes", f)]);
         if (!S || S.done) break;
       }
     } finally { scene.onAfterRender = wasAfter; }
     out.done = Boolean(S && S.done);
     out.tool = w.vrPokerShop && typeof w.vrPokerShop.printPictures === "function" ? w.vrPokerShop.printPictures() : null;
     return out;
-  }, { script, ticks: take ? Math.max(take.ticks, T + 60) : T + 200, first: (T + 2) / PER, lensAt: cfg.shop.cameraLensM, seed: cfg.seed, preset: PRESET, bars: B });
+  }, { script, ticks: take ? Math.max(take.ticks, T + 60) : T + 200, first: (T + 2) / PER, lensAt: cfg.shop.cameraLensM, seed: cfg.seed, preset: PRESET, bars: B, drawerOnly: process.env.SPREAD_DRAWER === "1" });
+  // BAR 5: the same stills on a second page with nothing drawn in parts.
+  await close();
+  const second = await openPage({ ...SIZE, tier, seed: cfg.seed, query: { preset: PRESET } });
+  try {
+    r.bar5 = await second.page.evaluate(async ({ script, ticks, stills, seed, preset }) => {
+      const v = window.vrPoker;
+      const made = await v.makeTake({ preset, seed, script, ticks });
+      await v.loadTake(made.text);
+      const px = async (url) => { const img = new Image(); img.src = url; await img.decode(); const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; };
+      const rows = [];
+      for (const [f, url] of stills) {
+        const a = await px(url), b = await px(await v.still("eyes", f));
+        let n = 0;
+        if (a.length !== b.length) n = -1; else for (let i = 0; i < a.length; i += 4) if (a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2]) n++;
+        rows.push([f, n, a.length / 4]);
+      }
+      return rows;
+    }, { script, ticks: take ? Math.max(take.ticks, T + 60) : T + 200, stills: r.stills, seed: cfg.seed, preset: PRESET });
+  } finally { await second.close(); }
   const log = (s) => console.log(s);
   log(`MEASURED [${tier}, ${((Date.now() - t0) / 1000).toFixed(1)} s] ${PRESET} seed ${cfg.seed}, ${take ? `the held night (${process.env.SPREAD_TAKE}; the right hand holds ${take.thing})` : "the test's night"}, the snap on tick ${T}; budgets ${B.drawCalls} draws and ${B.triangles} triangles; notes: ${r.notes.length ? r.notes.join(" | ") : "none"}`);
   if (r.whole) {
     log(`MEASURED [${tier}] the one-frame draw: ${r.whole.calls} draws and ${r.whole.triangles} triangles, ${r.whole.shapes} shapes shown; drawn again ${r.whole.again} px of 262144 differ; shapes that draw: ${r.shapes.length}, by sum ${r.sum[0]} draws and ${r.sum[1]} triangles; see-through ${r.shapes.filter((p) => p.see).length}; solid with no depth written, no depth test or an offset ${r.shapes.filter((p) => !p.see && p.odd).length} (${r.shapes.filter((p) => !p.see && p.odd).map((p) => p.name.split(" < ")[0]).join(", ") || "none"})`);
+    if (r.full) log(`MEASURED [${tier}] SPREAD_DRAWER: only the drawer's own shapes are drawn; a draw of every shape is ${r.full.calls} draws and ${r.full.triangles} triangles and differs from the one-frame draw of the drawer's shapes by ${r.full.px} px`);
     log(`MEASURED [${tier}] kept on the snap's frame: ${r.kept.things} things' places, ${r.kept.skinned} skinned shapes, ${r.kept.morph} shapes with weights, ${r.kept.inst} instanced shapes, ${r.kept.lights} lights, ${r.kept.maps} shadow maps`);
     log(`MEASURED [${tier}] C, every part on the snap's frame: ${r.cParts.length} parts (${r.cParts.map((p) => `${p[0]} shapes ${p[1]} draws ${p[2]}`).join("; ")}); ${r.C.n} px of 262144 differ from the one-frame draw, the most a channel is apart ${r.C.most}`);
     for (const f of r.frames) log(`FRAME [${tier}] tick ${f.tick}: the eye ${f.eye[0]} draws and ${f.eye[1]} triangles; the part ${f.shapes} shapes, ${f.part[0]} draws and ${f.part[1]} triangles; together ${f.sum[0]} and ${f.sum[1]}${f.sum[0] > B.drawCalls || f.sum[1] > B.triangles ? " OVER" : ""}; left after ${f.leftAfter} | ${f.names.join(", ")}`);
@@ -285,6 +325,7 @@ try {
       log(`MEASURED [${tier}] px of 262144 that differ from the one-frame draw of the snap's tick: A (kept world, kept maps) ${H(r.A)}; B (kept world, later maps) ${H(r.B)}; D (nothing kept) ${H(r.D)}`);
       if (r.E) log(`MEASURED [${tier}] E, ONE whole draw of the kept world on the frame after the snap's (tick ${r.E.tick}): with that frame's map ${H(r.E.later)}; with the kept map ${H(r.E.kept)}`);
     } else log(`NOT WHOLE [${tier}] after ${r.frames.length} frames`);
+    if (r.bar5) log(`MEASURED [${tier}] BAR 5: each still with its part drawn after it against the same still on a second page with no parts: ${r.bar5.map(([f, n, of]) => `tick ${f * PER} ${n} px of ${of}`).join("; ")}`);
   }
-} finally { await close(); }
+} finally { await close().catch(() => undefined); }
 console.log("DONE");
