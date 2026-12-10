@@ -1,0 +1,13 @@
+lips_line_places.notes.txt -- said in Report 224: by files, no draw, no page, no build: WHICH PLACES of the head file stand on the line's px.
+Written before the tool is run. States BARE and C, both tiers; the line's px of the 11 columns x 637..647 as lips_line_rest.py takes them;
+shade_sum.py's raster of the head file and the state's own pose (8 x 8 cells a px, 704 cells a state and tier; no stick, body, room or light).
+For each cell: the triangle it shows, and of that triangle's three corners the one nearest the cell (greatest barycentric share) = "the place".
+PRINTED, one block a state and tier:
+  cells of 704 that show the head | distinct places | distinct triangles
+  cells by the place's class (shade_sum.py's CN, lip_shade.py's sets): shaded; the line's own (not at the lower middle); kept at the lower middle
+     (not the line's own); both; skin behind, none of these; skin before the lips  -- for each: cells, distinct places, the places' COLOR_0 (mean of
+     the three bytes, least..greatest), and the places' rest height dy in mm against the middle rest height of the head's "line's own" places
+     within 12 mm of the middle (+ = over the line, - = under), least, middle, greatest
+  cells by over / under that height (dy >= 0 / dy < 0)
+MEANINGS: "shaded" = COLOR_0's first byte no more than 20 (lip_shade.py's shade is laid there); every other class carries its own paint.
+No bar is made, moved or reworded. No line is cut. Nothing is built on it. No word on how a state reads to the eye.
