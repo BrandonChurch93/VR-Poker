@@ -53,6 +53,22 @@
 // WHAT THE MEND MAY NOT MOVE: (a) to (e) stay MET by the expects below as they stand; no limit of this file is changed
 // by the mend or with it; the hold's height (KEYS_HOLD_OVER_M) is not changed (B5544). A rise of the hold's largest
 // step or of the hold's distance at the touch is said as a rise beside the result, also where it stays under its bar.
+// THE ELBOW (the lead's B5688 (1), Dec 9, 2026, 11:05 PM MT: "no standing row reads the elbow joint's move a tick or the
+// elbow against the felt. Write both as bars in words, pushed first, then one red row each on the tree at 8970c069 ...
+// No mend, no new pose."). THESE WORDS ARE PUSHED BEFORE THE ROWS. On nights 3 and 7, film and rough, the joint his
+// right forearm turns about (the bone `forearm_R`), placed in the room as drawn:
+//   (h) THE ELBOW'S STEP: on every tick of the part after its first (ages 1 to 84) the joint stands no further from
+//       where it stood the tick before than 60 mm (the wrist rows' own most in a drawn step: WRIST_MOST_MM 60 in
+//       tests/scene.sal.idle-start, plainchange, walkhome, walkhome-cutters and befores-knocks; the hold's own
+//       STEPS.stepMostM is the same 60 mm; no other number is shown for the elbow).
+//   (i) THE ELBOW AND THE FELT: on every tick of the part (ages 0 to 84) the joint is not under the felt's top
+//       (TABLE.feltY) while it stands inside the table's outer edge seen from above (nearer the table's middle than
+//       TABLE.radius). The count of such ticks is 0. The joint is the bone's place, not the sleeve: cloth or flesh
+//       about the joint is not read by this bar.
+// THE BASE, MEASURED before these words (scratch reads, seed 7): (h) 210.3 mm at age 3 on 6d94b5d7 and 210.0 mm at
+// age 3 on 5eede4bd, film and rough the same; on 5eede4bd also 76.8 mm at age 9, 96.9 mm at age 47 and 115.7 mm at
+// age 82. (i) 4 ticks on 5eede4bd, rough, the lowest 61.8 mm under. Seed 3, and (i) on film, were NOT read before
+// these words. No mend and no new pose come with these rows; no limit of this file is changed.
 // Printed, no bar: the lowest right-hand bone over the felt; how far the hold is from where it rested, at the end.
 import * as THREE from "three";
 import { afterEach, describe, expect, it } from "vitest";
