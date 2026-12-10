@@ -1,0 +1,147 @@
+DRAWN tick 4290: world (-27.0, 755.1, -367.0) where table way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4291: world (-27.0, 755.1, -367.0) where table way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4292: world (-27.0, 755.1, -367.0) where table way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4293: world (-27.0, 755.1, -367.0) where table way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4294: world (-27.0, 755.1, -367.0) where table way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4295: world (37.3, 908.5, -246.4) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4296: world (29.0, 918.4, -216.5) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4297: world (20.6, 926.4, -186.7) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4298: world (12.3, 932.5, -156.8) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4299: world (4.0, 936.6, -127.0) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4300: world (-4.3, 938.8, -97.1) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4301: world (-12.7, 939.1, -67.3) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4302: world (-21.0, 937.4, -37.4) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4303: world (-29.3, 933.9, -7.6) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4304: world (-37.6, 928.3, 22.3) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4305: world (-46.0, 920.9, 52.1) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4306: world (-54.3, 911.5, 82.0) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4307: world (-62.6, 900.2, 111.8) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4308: world (-70.9, 887.0, 141.6) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4309: world (-79.3, 871.8, 171.5) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4310: world (-87.6, 854.7, 201.3) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4311: world (-95.9, 835.6, 231.2) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4312: world (-104.2, 814.7, 261.0) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4313: world (-112.5, 791.8, 290.9) where air way true stamp Sal; drawn where the world has it; roll.You.0 2.25 mm under its top
+DRAWN tick 4314: world (-120.9, 766.9, 320.7) where air way true stamp Sal; drawn where the world has it; roll.You.0 27.08 mm under its top
+DRAWN tick 4315: world (-129.2, 740.1, 350.6) where air way true stamp Sal; drawn where the world has it; roll.You.0 53.85 mm under its top
+DRAWN tick 4316: world (-131.3, 740.1, 358.3) where air way true stamp Sal; drawn where the world has it; roll.You.0 53.85 mm under its top
+DRAWN tick 4317: world (-133.4, 740.1, 365.5) where air way true stamp Sal; drawn where the world has it; roll.You.0 53.85 mm under its top
+DRAWN tick 4318: world (-135.2, 740.1, 372.3) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4319: world (-137.0, 740.1, 378.6) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4320: world (-138.6, 740.1, 384.4) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4321: world (-140.1, 740.1, 389.8) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4322: world (-141.5, 740.1, 394.7) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4323: world (-142.7, 740.1, 399.1) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4324: world (-143.8, 740.1, 403.1) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4325: world (-144.8, 740.1, 406.6) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4326: world (-145.7, 740.1, 409.6) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4327: world (-146.4, 740.1, 412.2) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4328: world (-147.0, 740.1, 414.3) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4329: world (-147.4, 740.1, 415.9) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4330: world (-147.7, 740.1, 417.1) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4331: world (-147.9, 740.1, 417.8) where air way true stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4332: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4333: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4334: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4335: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4336: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4337: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4338: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4339: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4340: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4341: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4342: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4343: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4344: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 4345: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 5185: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 5186: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 5187: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 5188: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 5189: world (-148.0, 740.1, 418.0) where table way false stamp Sal; drawn where the world has it; in no body
+DRAWN tick 5190: world (-148.0, 740.1, 418.0) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5191: world (-140.1, 740.1, 398.9) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5192: world (-132.2, 740.1, 380.2) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5193: world (-124.5, 740.1, 361.7) where air way true stamp undefined; drawn where the world has it; roll.You.0 53.85 mm under its top
+DRAWN tick 5194: world (-117.0, 740.1, 343.5) where air way true stamp undefined; drawn where the world has it; roll.You.0 53.85 mm under its top
+DRAWN tick 5195: world (-109.5, 740.1, 325.6) where air way true stamp undefined; drawn where the world has it; roll.You.0 53.85 mm under its top
+DRAWN tick 5196: world (-102.1, 740.1, 308.0) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5197: world (-94.9, 740.1, 290.7) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5198: world (-87.8, 740.1, 273.6) where air way true stamp undefined; drawn where the world has it; ashtray 29.85 mm under its top
+DRAWN tick 5199: world (-80.8, 740.1, 256.9) where air way true stamp undefined; drawn where the world has it; ashtray 29.85 mm under its top
+DRAWN tick 5200: world (-74.0, 740.1, 240.4) where air way true stamp undefined; drawn where the world has it; ashtray 29.85 mm under its top
+DRAWN tick 5201: world (-67.2, 740.1, 224.2) where air way true stamp undefined; drawn where the world has it; ashtray 29.85 mm under its top
+DRAWN tick 5202: world (-60.6, 740.1, 208.3) where air way true stamp undefined; drawn where the world has it; ashtray 29.85 mm under its top
+DRAWN tick 5203: world (-54.1, 740.1, 192.7) where air way true stamp undefined; drawn where the world has it; ashtray 29.85 mm under its top
+DRAWN tick 5204: world (-47.7, 740.1, 177.4) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5205: world (-41.4, 740.1, 162.3) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5206: world (-35.3, 740.1, 147.6) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5207: world (-29.3, 740.1, 133.1) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5208: world (-23.3, 740.1, 118.9) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5209: world (-17.6, 740.1, 105.0) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5210: world (-11.9, 740.1, 91.4) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5211: world (-6.3, 740.1, 78.1) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5212: world (-0.9, 740.1, 65.1) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5213: world (4.4, 740.1, 52.3) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5214: world (9.6, 740.1, 39.8) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5215: world (14.7, 740.1, 27.7) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5216: world (19.6, 740.1, 15.8) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5217: world (24.5, 740.1, 4.2) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5218: world (29.2, 740.1, -7.1) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5219: world (33.8, 740.1, -18.2) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5220: world (38.3, 740.1, -28.9) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5221: world (42.6, 740.1, -39.4) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5222: world (46.9, 740.1, -49.5) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5223: world (51.0, 740.1, -59.4) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5224: world (55.0, 740.1, -69.0) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5225: world (58.9, 740.1, -78.3) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5226: world (62.6, 740.1, -87.3) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5227: world (66.3, 740.1, -96.1) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5228: world (69.8, 740.1, -104.5) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5229: world (73.2, 740.1, -112.7) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5230: world (76.5, 740.1, -120.6) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5231: world (79.6, 740.1, -128.2) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5232: world (82.7, 740.1, -135.5) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5233: world (85.6, 740.1, -142.5) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5234: world (88.4, 740.1, -149.2) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5235: world (91.1, 740.1, -155.7) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5236: world (93.7, 740.1, -161.8) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5237: world (96.1, 740.1, -167.7) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5238: world (98.4, 740.1, -173.3) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5239: world (100.7, 740.1, -178.6) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5240: world (102.7, 740.1, -183.6) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5241: world (104.7, 740.1, -188.3) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5242: world (106.6, 740.1, -192.8) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5243: world (108.3, 740.1, -196.9) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5244: world (109.9, 740.1, -200.8) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5245: world (111.4, 740.1, -204.4) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5246: world (112.8, 740.1, -207.7) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5247: world (114.0, 740.1, -210.7) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5248: world (115.2, 740.1, -213.4) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5249: world (116.2, 740.1, -215.8) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5250: world (117.1, 740.1, -218.0) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5251: world (117.9, 740.1, -219.8) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5252: world (118.5, 740.1, -221.4) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5253: world (119.0, 740.1, -222.7) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5254: world (119.5, 740.1, -223.7) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5255: world (119.8, 740.1, -224.4) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5256: world (119.9, 740.1, -224.9) where air way true stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5257: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5258: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5259: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5260: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5261: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5262: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5263: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5264: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5265: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5266: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5267: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5268: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5269: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5270: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5271: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5272: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5273: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5274: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body
+DRAWN tick 5275: world (120.0, 740.1, -225.0) where table way false stamp undefined; drawn where the world has it; in no body

@@ -1,0 +1,348 @@
+ZZS LINES TIMED: THE LIST READ (762 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.
+ZZS ROW roll tick 4311 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.09590136834417562 0.835626493114953 0.23118765446553058 q -0.5633200580636222 -3.4493405300155804e-17 -0.8262387743159947 -5.059253351487576e-17
+ZZS ROW roll tick 4311 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4311, /home/user/see/see.roll.tick4311.a.49025ee7.take.json, 65253 bytes, sha256 3f47292077e90bb9849ec6733c7df2309428ec5a279ac645be20c16f5b52196f
+ZZS TAKE roll b: tick 4311, /home/user/see/see.roll.tick4311.b.49025ee7.take.json, 65291 bytes, sha256 7ddd668fc1415cfd288df155ec399712211b171672cf1e022cf783c5a9188aed
+ZZS ROW roll tick 4312 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.10422497824677418 0.8146548621795215 0.26103398708115 q -0.43388373911755823 -2.6567716615620147e-17 -0.900968867902419 -5.51684320104056e-17
+ZZS ROW roll tick 4312 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4312, /home/user/see/see.roll.tick4312.a.49025ee7.take.json, 65138 bytes, sha256 750633d5179c659dc861f5657a0e8551edf6338b64f16e2932ecd7e84e417505
+ZZS TAKE roll b: tick 4312, /home/user/see/see.roll.tick4312.b.49025ee7.take.json, 65176 bytes, sha256 c2b7d7c1a2da055eb87e37025818729cf270d6fd68ef8572cdbefce765bc124c
+ZZS ROW roll tick 4313 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.11254858814937277 0.7917515696818855 0.29088031969676953 q -0.29475517441090415 -1.804854904372168e-17 -0.9555728057861408 -5.851195889791263e-17
+ZZS ROW roll tick 4313 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4313, /home/user/see/see.roll.tick4313.a.49025ee7.take.json, 65144 bytes, sha256 428e4c69bfa3324718849b5e7811aa92d3ba1765a5265426a0d3d27679db6367
+ZZS TAKE roll b: tick 4313, /home/user/see/see.roll.tick4313.b.49025ee7.take.json, 65182 bytes, sha256 92123489b02ef4f9eee7177a7b188247512ef700741780f242a6492faea0762a
+ZZS ROW roll tick 4314 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.1208721980519713 0.766916615622045 0.32072665231238884 q -0.14904226617617472 -9.12620671051601e-18 -0.9888308262251285 -6.054842531174181e-17
+ZZS ROW roll tick 4314 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4314, /home/user/see/see.roll.tick4314.a.49025ee7.take.json, 65139 bytes, sha256 6587ae92e18d5b88ecb12a63453229e989489370bf9140f756095d262a7982aa
+ZZS TAKE roll b: tick 4314, /home/user/see/see.roll.tick4314.b.49025ee7.take.json, 65177 bytes, sha256 31c826cf8e960c60268e520455b3cf8b56ec8da1cdd9fa08ece72be3fcfcee7e
+ZZS ROW roll tick 4315 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.1291958079545699 0.74015 0.35057298492800837 q -1.2246467991473532e-16 -7.498798913309288e-33 -1 -6.123233995736766e-17
+ZZS ROW roll tick 4315 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4315, /home/user/see/see.roll.tick4315.a.49025ee7.take.json, 65116 bytes, sha256 c45b50961fa93cb38dc033e989d13b28f78782ae8945762365c273733af9c878
+ZZS TAKE roll b: tick 4315, /home/user/see/see.roll.tick4315.b.49025ee7.take.json, 65154 bytes, sha256 f06c9c2269ab0ffe6f5fed74a793f3e38416e3ddfb2f040047bf3ea74f563b8a
+ZZS TAKE roll c: tick 4315, /home/user/see/see.roll.tick4315.c.49025ee7.take.json, 65165 bytes, sha256 d641e984fc77aedf3114d6a43b2470d7765aada709eddeea9b0c252309afd4d3
+ZZS ROW roll tick 4316 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.13134299943380584 0.74015 0.3582722634656406 q -1.2246467991473532e-16 -7.498798913309288e-33 -1 -6.123233995736766e-17
+ZZS ROW roll tick 4316 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4316, /home/user/see/see.roll.tick4316.a.49025ee7.take.json, 65120 bytes, sha256 412f516394d9ab87498fa181fe4fee3af03356d93195e13b88e67ab28d51315f
+ZZS TAKE roll b: tick 4316, /home/user/see/see.roll.tick4316.b.49025ee7.take.json, 65158 bytes, sha256 27cf120d1b71811fac9ffe4fac307c72d35870c8a1b61bdf3b4f77be73029018
+ZZS ROW roll tick 4317 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.13336005809611842 0.74015 0.3655049190615982 q -1.2246467991473532e-16 -7.498798913309288e-33 -1 -6.123233995736766e-17
+ZZS ROW roll tick 4317 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4317, /home/user/see/see.roll.tick4317.a.49025ee7.take.json, 65119 bytes, sha256 4e9080344c3b0c74e1d386dcb91a53f8f0259d3ad0f05aa18a6549d68ce3c905
+ZZS TAKE roll b: tick 4317, /home/user/see/see.roll.tick4317.b.49025ee7.take.json, 65157 bytes, sha256 4e34b4ecaa69f27e6fc9138641cd7bec77323352c5a9761edfb5d2e0503c9e99
+ZZS ROW roll tick 4318 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.1352469839415076 0.74015 0.3722709517158811 q -1.2246467991473532e-16 -7.498798913309288e-33 -1 -6.123233995736766e-17
+ZZS ROW roll tick 4318 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4318, /home/user/see/see.roll.tick4318.a.49025ee7.take.json, 65118 bytes, sha256 a27ea7a601d8e6d438578bdc73bd6aa3892b245fd5dcfef50936539e402a18bf
+ZZS TAKE roll b: tick 4318, /home/user/see/see.roll.tick4318.b.49025ee7.take.json, 65156 bytes, sha256 6d9337be5220c3656f88052045eb86ad7a58085c4e1d6fc38b6b557ed13475c2
+ZZS ROW roll tick 4319 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.1370037769699734 0.74015 0.3785703614284893 q -1.2246467991473532e-16 -7.498798913309288e-33 -1 -6.123233995736766e-17
+ZZS ROW roll tick 4319 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4319, /home/user/see/see.roll.tick4319.a.49025ee7.take.json, 65119 bytes, sha256 a3f29285ef583cb024f5b736f2daefb48f71439d516e082f4a53050aab89a9e4
+ZZS TAKE roll b: tick 4319, /home/user/see/see.roll.tick4319.b.49025ee7.take.json, 65157 bytes, sha256 5aa51d98a29ae756c3dea789267a7eb3e8099c0840c2ff534f8794cd3e680b21
+ZZS ROW roll tick 4320 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.1386304371815158 0.74015 0.38440314819942284 q -1.2246467991473532e-16 -7.498798913309288e-33 -1 -6.123233995736766e-17
+ZZS ROW roll tick 4320 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4320, /home/user/see/see.roll.tick4320.a.49025ee7.take.json, 65184 bytes, sha256 78934b62f85d5a19a4d72e3a01e33cce1d0915a5a5708fec06a7262ebf82a31b
+ZZS TAKE roll b: tick 4320, /home/user/see/see.roll.tick4320.b.49025ee7.take.json, 65222 bytes, sha256 0645841cfb6f721ce80fa19ed5dbb75c747d0e52159ad196e1e2d2fdbe698692
+ZZS ROW ashtray tick 5194 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.11695522388059701 0.74015 0.3435157050568055 q 0.025269397595007244 1.5473043440553724e-18 0.9996806777892556 6.121278711120342e-17
+ZZS ROW ashtray tick 5194 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5194, /home/user/see/see.ashtray.tick5194.a.49025ee7.take.json, 65039 bytes, sha256 f8c40c66844debbad5984c1c071b0b9bcdc30e1433266c589d1b017f1873990a
+ZZS TAKE ashtray b: tick 5194, /home/user/see/see.ashtray.tick5194.b.49025ee7.take.json, 65077 bytes, sha256 f8208f266e671aa88dadb8fc1829bfdd3baacec11929330f3a9c1654ae3dfe51
+ZZS ROW ashtray tick 5195 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.10949253731343284 0.74015 0.32561082646469147 q 0.03134197512262425 1.919142475643888e-18 0.9995087196195003 6.120225771009452e-17
+ZZS ROW ashtray tick 5195 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5195, /home/user/see/see.ashtray.tick5195.a.49025ee7.take.json, 65124 bytes, sha256 059b19fd529d1b891857a3952b2d34b22fba5911997bf5abda1aaae53a19d736
+ZZS TAKE ashtray b: tick 5195, /home/user/see/see.ashtray.tick5195.b.49025ee7.take.json, 65162 bytes, sha256 d650e70a15912f022a86d59de25bfe5a118f45897831deb3613594d883e0d75b
+ZZS ROW ashtray tick 5196 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.10214925373134326 0.74015 0.30799242593005116 q 0.03731626348946562 2.284962131925666e-18 0.9993035056874287 6.118969198084192e-17
+ZZS ROW ashtray tick 5196 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5196, /home/user/see/see.ashtray.tick5196.a.49025ee7.take.json, 65125 bytes, sha256 c6a6953a8201294ccc78497a33aab484e260fd5636c46ab70b0482bb789d3111
+ZZS TAKE ashtray b: tick 5196, /home/user/see/see.ashtray.tick5196.b.49025ee7.take.json, 65163 bytes, sha256 88a7dba5d23573868783cd38b31c44c23d88ee3612449aaeb7faa835a74b7773
+ZZS ROW ashtray tick 5197 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.09492537313432836 0.74015 0.29066050345288486 q 0.043192108964122754 2.6447538995668315e-18 0.9990667854168866 6.117519704476129e-17
+ZZS ROW ashtray tick 5197 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5197, /home/user/see/see.ashtray.tick5197.a.49025ee7.take.json, 65125 bytes, sha256 95ff0756c0e6191cf20fd57956deec86f7d39342cc593d33493b6906360bd059
+ZZS TAKE ashtray b: tick 5197, /home/user/see/see.ashtray.tick5197.b.49025ee7.take.json, 65163 bytes, sha256 4ea5b0c265d1b445340907fe724abe66e6d979c8961d47225de0aa449faea02c
+ZZS ROW ashtray tick 5198 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.08782089552238803 0.74015 0.27361505903319217 q 0.04896937729428204 2.9985095579840786e-18 0.9988002803801219 6.115887831774976e-17
+ZZS ROW ashtray tick 5198 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5198, /home/user/see/see.ashtray.tick5198.a.49025ee7.take.json, 65123 bytes, sha256 9a07999639a8413e3c7f112283e4afbb164431f47ea9a5b62ae6270f65297167
+ZZS TAKE ashtray b: tick 5198, /home/user/see/see.ashtray.tick5198.b.49025ee7.take.json, 65161 bytes, sha256 5826c6ace565e5f9f828479ed49a7fa45198507aee540a4e2045e88ceb5dd2a1
+ZZS TAKE ashtray c: tick 5198, /home/user/see/see.ashtray.tick5198.c.49025ee7.take.json, 65169 bytes, sha256 0de3f48f0bc60a0d33ae5e8e4238600ed611662ce85e5dda1a8f165bef8ee4d6
+ZZS ROW ashtray tick 5199 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.0808358208955224 0.74015 0.25685609267097353 q 0.054647952873111964 3.3462220283005988e-18 0.9985056841334345 6.114083950022244e-17
+ZZS ROW ashtray tick 5199 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5199, /home/user/see/see.ashtray.tick5199.a.49025ee7.take.json, 65220 bytes, sha256 6c0803718010a464100f653762c619c274809350129171123f9785a0643c5cd4
+ZZS TAKE ashtray b: tick 5199, /home/user/see/see.ashtray.tick5199.b.49025ee7.take.json, 65258 bytes, sha256 e821aeaf86520ef050075e423a4fdf6b84b143af6df35cd73dbef07a1ba31338
+ZZS ROW ashtray tick 5200 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.07397014925373133 0.74015 0.24038360436622855 q 0.060227737918347866 3.68788532307952e-18 0.9981846620667134 6.112118256789915e-17
+ZZS ROW ashtray tick 5200 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5200, /home/user/see/see.ashtray.tick5200.a.49025ee7.take.json, 65202 bytes, sha256 325a7b898255f04c646d48f75dc91d81690cbad98b507e4da71b0518f07187dd
+ZZS TAKE ashtray b: tick 5200, /home/user/see/see.ashtray.tick5200.b.49025ee7.take.json, 65240 bytes, sha256 7c9bb57cacb0f9e75e3742ec8d62fd63ece6ca2fe460b30264d6263a5bbf72e8
+ZZS ROW ashtray tick 5201 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.0672238805970149 0.74015 0.22419759411895737 q 0.0657086516642393 4.023494496844953e-18 0.9978388512663092 6.110000776340787e-17
+ZZS ROW ashtray tick 5201 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5201, /home/user/see/see.ashtray.tick5201.a.49025ee7.take.json, 65213 bytes, sha256 bf750ac202c9ad04d24d6a6a73c9a88af137e6954ad1265eb02c2afc1f17e556
+ZZS TAKE ashtray b: tick 5201, /home/user/see/see.ashtray.tick5201.b.49025ee7.take.json, 65251 bytes, sha256 ea43bfaed5b6c8f52a39ba87bab0fbe03f527aa7377c7813de02c991d378ce2a
+ZZS ROW ashtray tick 5202 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.060597014925373144 0.74015 0.2082980619291602 q 0.07109062956651555 4.353045597400173e-18 0.997469860390697 6.107741358867121e-17
+ZZS ROW ashtray tick 5202 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5202, /home/user/see/see.ashtray.tick5202.a.49025ee7.take.json, 65108 bytes, sha256 ad7ca1d4d936544fadb0a0a0e8b06680b8117fbcaf0b34346824ff81d9743ff8
+ZZS TAKE ashtray b: tick 5202, /home/user/see/see.ashtray.tick5202.b.49025ee7.take.json, 65146 bytes, sha256 7946ec3fbbdcf90c9a50b402c63a1cad5367ed15ef6c95ea2b1357f367273ec6
+ZZS ROW ashtray tick 5203 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.05408955223880596 0.74015 0.1926850077968367 q 0.07637362252051129 4.676535617951618e-18 0.997079269558391 6.105349679804323e-17
+ZZS ROW ashtray tick 5203 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5203, /home/user/see/see.ashtray.tick5203.a.49025ee7.take.json, 65189 bytes, sha256 e81844031f67d41d79b9e169ea03f5d098ac282a35dee66ec92030987d26ba84
+ZZS TAKE ashtray b: tick 5203, /home/user/see/see.ashtray.tick5203.b.49025ee7.take.json, 65227 bytes, sha256 f761c9c36d67ace2d5542402cb9b18fbe23033978e64f00b89ae85edf68e0555
+ZZS head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117); captions on true
+      Tests  1 passed (1)
+ZZS LINES TIMED: THE LIST READ (762 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.
+ZZS ROW roll tick 4342 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS ROW roll tick 4342 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4342, /home/user/see/see.roll.tick4342.a.49025ee7.take.json, 65114 bytes, sha256 77a6f5f9193316eaaf956afa18f943cad36e6005880e60783aa928e5e469ecba
+ZZS TAKE roll b: tick 4342, /home/user/see/see.roll.tick4342.b.49025ee7.take.json, 65150 bytes, sha256 2870807d81ebb665fba4dc4691fff32b0bb2afa9ca5eb2cd4df233cd7dd8361c
+ZZS ROW roll tick 4344 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS ROW roll tick 4344 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4344, /home/user/see/see.roll.tick4344.a.49025ee7.take.json, 65114 bytes, sha256 a1649268c7703f2aa345f9c3639edf07fb928361363e8b7e4da3942e824e7ce0
+ZZS TAKE roll b: tick 4344, /home/user/see/see.roll.tick4344.b.49025ee7.take.json, 65150 bytes, sha256 01f9563ac2b51e5bc0564f6b128c8dc269f831044897588f5699eb27a196a1bf
+ZZS ROW roll tick 4346 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS ROW roll tick 4346 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4346, /home/user/see/see.roll.tick4346.a.49025ee7.take.json, 65207 bytes, sha256 d16bdaf8cbf572a663169e694b866d60825a68af0ba320f44f468ef980115d8f
+ZZS TAKE roll b: tick 4346, /home/user/see/see.roll.tick4346.b.49025ee7.take.json, 65243 bytes, sha256 a4122dae0872f3cb0509210368c7a76e4c97fa2c4a057ee7e73e33a2ce49a899
+ZZS ROW roll tick 4348 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS ROW roll tick 4348 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4348, /home/user/see/see.roll.tick4348.a.49025ee7.take.json, 65205 bytes, sha256 04661f16e2be460a89ab9772e2f512201cf2be3c8f076f62be331183d8582e53
+ZZS TAKE roll b: tick 4348, /home/user/see/see.roll.tick4348.b.49025ee7.take.json, 65241 bytes, sha256 6ef0096ef6a936ea3fb4705f7e190e2c203c7c7ab70410821c1da61874fd6bf5
+ZZS ROW roll tick 4350 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS ROW roll tick 4350 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4350, /home/user/see/see.roll.tick4350.a.49025ee7.take.json, 65192 bytes, sha256 76bf7d644802d0e293c770fb52235d5d62b22ac9e7433d4cde45bfb853b530bc
+ZZS TAKE roll b: tick 4350, /home/user/see/see.roll.tick4350.b.49025ee7.take.json, 65228 bytes, sha256 deb31f2f330415313774ed31d2bd0c487236744f43d35693582f192ddfb46587
+ZZS ROW roll tick 4352 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS ROW roll tick 4352 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4352, /home/user/see/see.roll.tick4352.a.49025ee7.take.json, 65196 bytes, sha256 fecc0bcc36a0cc9bc59e1b630c31b1f2b048b5938378b763624abdc526d16709
+ZZS TAKE roll b: tick 4352, /home/user/see/see.roll.tick4352.b.49025ee7.take.json, 65232 bytes, sha256 e1d06ec13fc194cf5ec42855b48d7c2cb52089f1980796ffddb2255be2b84796
+ZZS ROW roll tick 4354 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS ROW roll tick 4354 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4354, /home/user/see/see.roll.tick4354.a.49025ee7.take.json, 65199 bytes, sha256 c96545afd8de228a57f671f26a71e6b00a04e7426248028773447e2b83604153
+ZZS TAKE roll b: tick 4354, /home/user/see/see.roll.tick4354.b.49025ee7.take.json, 65235 bytes, sha256 f4b6d479352a483dc9f85c9ad707705337cec76a76407904babbcc6208369f39
+ZZS ROW ashtray tick 5195 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.10949253731343284 0.74015 0.32561082646469147 q 0.03134197512262425 1.919142475643888e-18 0.9995087196195003 6.120225771009452e-17
+ZZS ROW ashtray tick 5195 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5195, /home/user/see/see.ashtray.tick5195.a.49025ee7.take.json, 65124 bytes, sha256 059b19fd529d1b891857a3952b2d34b22fba5911997bf5abda1aaae53a19d736
+ZZS TAKE ashtray b: tick 5195, /home/user/see/see.ashtray.tick5195.b.49025ee7.take.json, 65162 bytes, sha256 d650e70a15912f022a86d59de25bfe5a118f45897831deb3613594d883e0d75b
+ZZS ROW ashtray tick 5196 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.10214925373134326 0.74015 0.30799242593005116 q 0.03731626348946562 2.284962131925666e-18 0.9993035056874287 6.118969198084192e-17
+ZZS ROW ashtray tick 5196 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5196, /home/user/see/see.ashtray.tick5196.a.49025ee7.take.json, 65125 bytes, sha256 c6a6953a8201294ccc78497a33aab484e260fd5636c46ab70b0482bb789d3111
+ZZS TAKE ashtray b: tick 5196, /home/user/see/see.ashtray.tick5196.b.49025ee7.take.json, 65163 bytes, sha256 88a7dba5d23573868783cd38b31c44c23d88ee3612449aaeb7faa835a74b7773
+ZZS ROW ashtray tick 5197 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.09492537313432836 0.74015 0.29066050345288486 q 0.043192108964122754 2.6447538995668315e-18 0.9990667854168866 6.117519704476129e-17
+ZZS ROW ashtray tick 5197 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5197, /home/user/see/see.ashtray.tick5197.a.49025ee7.take.json, 65125 bytes, sha256 95ff0756c0e6191cf20fd57956deec86f7d39342cc593d33493b6906360bd059
+ZZS TAKE ashtray b: tick 5197, /home/user/see/see.ashtray.tick5197.b.49025ee7.take.json, 65163 bytes, sha256 4ea5b0c265d1b445340907fe724abe66e6d979c8961d47225de0aa449faea02c
+ZZS ROW ashtray tick 5198 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.08782089552238803 0.74015 0.27361505903319217 q 0.04896937729428204 2.9985095579840786e-18 0.9988002803801219 6.115887831774976e-17
+ZZS ROW ashtray tick 5198 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5198, /home/user/see/see.ashtray.tick5198.a.49025ee7.take.json, 65123 bytes, sha256 9a07999639a8413e3c7f112283e4afbb164431f47ea9a5b62ae6270f65297167
+ZZS TAKE ashtray b: tick 5198, /home/user/see/see.ashtray.tick5198.b.49025ee7.take.json, 65161 bytes, sha256 5826c6ace565e5f9f828479ed49a7fa45198507aee540a4e2045e88ceb5dd2a1
+ZZS ROW ashtray tick 5199 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.0808358208955224 0.74015 0.25685609267097353 q 0.054647952873111964 3.3462220283005988e-18 0.9985056841334345 6.114083950022244e-17
+ZZS ROW ashtray tick 5199 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5199, /home/user/see/see.ashtray.tick5199.a.49025ee7.take.json, 65220 bytes, sha256 6c0803718010a464100f653762c619c274809350129171123f9785a0643c5cd4
+ZZS TAKE ashtray b: tick 5199, /home/user/see/see.ashtray.tick5199.b.49025ee7.take.json, 65258 bytes, sha256 e821aeaf86520ef050075e423a4fdf6b84b143af6df35cd73dbef07a1ba31338
+ZZS ROW ashtray tick 5200 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.07397014925373133 0.74015 0.24038360436622855 q 0.060227737918347866 3.68788532307952e-18 0.9981846620667134 6.112118256789915e-17
+ZZS ROW ashtray tick 5200 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5200, /home/user/see/see.ashtray.tick5200.a.49025ee7.take.json, 65202 bytes, sha256 325a7b898255f04c646d48f75dc91d81690cbad98b507e4da71b0518f07187dd
+ZZS TAKE ashtray b: tick 5200, /home/user/see/see.ashtray.tick5200.b.49025ee7.take.json, 65240 bytes, sha256 7c9bb57cacb0f9e75e3742ec8d62fd63ece6ca2fe460b30264d6263a5bbf72e8
+ZZS ROW ashtray tick 5201 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.0672238805970149 0.74015 0.22419759411895737 q 0.0657086516642393 4.023494496844953e-18 0.9978388512663092 6.110000776340787e-17
+ZZS ROW ashtray tick 5201 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5201, /home/user/see/see.ashtray.tick5201.a.49025ee7.take.json, 65213 bytes, sha256 bf750ac202c9ad04d24d6a6a73c9a88af137e6954ad1265eb02c2afc1f17e556
+ZZS TAKE ashtray b: tick 5201, /home/user/see/see.ashtray.tick5201.b.49025ee7.take.json, 65251 bytes, sha256 ea43bfaed5b6c8f52a39ba87bab0fbe03f527aa7377c7813de02c991d378ce2a
+ZZS ROW ashtray tick 5202 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.060597014925373144 0.74015 0.2082980619291602 q 0.07109062956651555 4.353045597400173e-18 0.997469860390697 6.107741358867121e-17
+ZZS ROW ashtray tick 5202 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5202, /home/user/see/see.ashtray.tick5202.a.49025ee7.take.json, 65108 bytes, sha256 ad7ca1d4d936544fadb0a0a0e8b06680b8117fbcaf0b34346824ff81d9743ff8
+ZZS TAKE ashtray b: tick 5202, /home/user/see/see.ashtray.tick5202.b.49025ee7.take.json, 65146 bytes, sha256 7946ec3fbbdcf90c9a50b402c63a1cad5367ed15ef6c95ea2b1357f367273ec6
+ZZS head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117); captions on true
+      Tests  1 passed (1)
+ZZS LINES TIMED: THE LIST READ (762 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.
+ZZS ROW roll tick 4350 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS ROW roll tick 4350 THING roll.You.0 kind roll size 0.066 0.054 0.054 where table way false p -0.172 0.767 0.292 q 0 0 0 1
+ZZS TAKE roll a: tick 4350, /home/user/see/see.roll.tick4350.a.49025ee7.take.json, 65192 bytes, sha256 76bf7d644802d0e293c770fb52235d5d62b22ac9e7433d4cde45bfb853b530bc
+ZZS TAKE roll b: tick 4350, /home/user/see/see.roll.tick4350.b.49025ee7.take.json, 65228 bytes, sha256 deb31f2f330415313774ed31d2bd0c487236744f43d35693582f192ddfb46587
+ZZS TAKE roll c: tick 4350, /home/user/see/see.roll.tick4350.c.49025ee7.take.json, 65239 bytes, sha256 21dc5714746ef448de6817866546297873b8e232855f81870635c06d8f6365a4
+ZZS ROW ashtray tick 5198 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.08782089552238803 0.74015 0.27361505903319217 q 0.04896937729428204 2.9985095579840786e-18 0.9988002803801219 6.115887831774976e-17
+ZZS ROW ashtray tick 5198 THING ashtray kind ashtray size 0.138 0.03 0.138 where table way false p -0.152 0.755 0.182 q 0 0 0 1
+ZZS TAKE ashtray a: tick 5198, /home/user/see/see.ashtray.tick5198.a.49025ee7.take.json, 65123 bytes, sha256 9a07999639a8413e3c7f112283e4afbb164431f47ea9a5b62ae6270f65297167
+ZZS TAKE ashtray b: tick 5198, /home/user/see/see.ashtray.tick5198.b.49025ee7.take.json, 65161 bytes, sha256 5826c6ace565e5f9f828479ed49a7fa45198507aee540a4e2045e88ceb5dd2a1
+ZZS TAKE ashtray c: tick 5198, /home/user/see/see.ashtray.tick5198.c.49025ee7.take.json, 65169 bytes, sha256 0de3f48f0bc60a0d33ae5e8e4238600ed611662ce85e5dda1a8f165bef8ee4d6
+ZZS head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117); captions on true
+      Tests  1 passed (1)
+ZZS LINES TIMED: THE LIST READ (762 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.
+ZZS ROW scan tick 4296 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.02895278019480287 0.9184015696818855 -0.2165073347687611 q -0.29475517441090415 -1.804854904372168e-17 0.9555728057861408 5.851195889791263e-17
+ZZS TAKE scan a: tick 4296, /home/user/see/scan/see.scan.tick4296.a.49025ee7.take.json, 65100 bytes, sha256 93b41f3513616ec3b082002a9251ec89279e8a052182df0e68f5a0df94414768
+ZZS ROW scan tick 4298 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.012305560389605737 0.9324764931149531 -0.1568146695375222 q -0.563320058063622 -3.449340530015579e-17 0.8262387743159949 5.059253351487577e-17
+ZZS TAKE scan a: tick 4298, /home/user/see/scan/see.scan.tick4298.a.49025ee7.take.json, 65098 bytes, sha256 283de62a2916b551b9368271e38477ff44fd5928709e3ad97820bc139987983e
+ZZS ROW scan tick 4300 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.004341659415591392 0.9388247702992025 -0.09712200430628334 q -0.7818314824680298 -4.787337112385514e-17 0.6234898018587336 3.817773950736578e-17
+ZZS TAKE scan a: tick 4300, /home/user/see/scan/see.scan.tick4300.a.49025ee7.take.json, 65098 bytes, sha256 66b18926f71f897f573340fbf8c7791116215ed834612776632f528e61f9e925
+ZZS ROW scan tick 4302 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.02098887922078853 0.9374464012346341 -0.03742933907504445 q -0.9308737486442041 -5.699957783437112e-17 0.3653410243663952 2.2370685804376052e-17
+ZZS TAKE scan a: tick 4302, /home/user/see/scan/see.scan.tick4302.a.49025ee7.take.json, 65099 bytes, sha256 8f3954dbdb28884530610e2fac2a8e96b6cc7c5cbafd68c6e0aad04a2f5ce748
+ZZS ROW scan tick 4304 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.03763609902598565 0.9283413859212475 0.02226332615619442 q -0.9972037971811801 -6.106112191577593e-17 0.07473009358642439 4.575898495529839e-18
+ZZS TAKE scan a: tick 4304, /home/user/see/scan/see.scan.tick4304.a.49025ee7.take.json, 65099 bytes, sha256 bf1071e19032fef9d68eb7af47da86fc99d2f4d0354ea9e03e42b2d87c66b187
+ZZS ROW scan tick 4306 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.054283318831182786 0.911509724359043 0.08195599138743331 q -0.9749279121818236 -5.969711735264411e-17 -0.22252093395631434 -1.3625477475643996e-17
+ZZS TAKE scan a: tick 4306, /home/user/see/scan/see.scan.tick4306.a.49025ee7.take.json, 65100 bytes, sha256 488c4707eb401dac10b23c85d0ef566c188aeb615e53c0926407e8806209996c
+ZZS ROW scan tick 4308 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.07093053863637992 0.8869514165480206 0.1416486566186722 q -0.8660254037844387 -5.3028761936245346e-17 -0.4999999999999998 -3.061616997868382e-17
+ZZS TAKE scan a: tick 4308, /home/user/see/scan/see.scan.tick4308.a.49025ee7.take.json, 65193 bytes, sha256 99da5eb63724f0a12a5fc62258f3fe251ace3bccf9ac6ce042cf56a68c638631
+ZZS ROW scan tick 4310 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.08757775844157706 0.85466646248818 0.2013413218499111 q -0.6801727377709197 -4.164856830892244e-17 -0.733051871829826 -4.488648142226861e-17
+ZZS TAKE scan a: tick 4310, /home/user/see/scan/see.scan.tick4310.a.49025ee7.take.json, 65189 bytes, sha256 a826106bd6b1ec77c9d2e7a856c1b52569e4ab9aa98c938b4ca042efbe018a88
+ZZS ROW scan tick 4312 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.10422497824677418 0.8146548621795215 0.26103398708115 q -0.43388373911755823 -2.6567716615620147e-17 -0.900968867902419 -5.51684320104056e-17
+ZZS TAKE scan a: tick 4312, /home/user/see/scan/see.scan.tick4312.a.49025ee7.take.json, 65138 bytes, sha256 750633d5179c659dc861f5657a0e8551edf6338b64f16e2932ecd7e84e417505
+ZZS ROW scan tick 4314 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.1208721980519713 0.766916615622045 0.32072665231238884 q -0.14904226617617472 -9.12620671051601e-18 -0.9888308262251285 -6.054842531174181e-17
+ZZS TAKE scan a: tick 4314, /home/user/see/scan/see.scan.tick4314.a.49025ee7.take.json, 65139 bytes, sha256 6587ae92e18d5b88ecb12a63453229e989489370bf9140f756095d262a7982aa
+ZZS ROW scan tick 4316 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.13134299943380584 0.74015 0.3582722634656406 q -1.2246467991473532e-16 -7.498798913309288e-33 -1 -6.123233995736766e-17
+ZZS TAKE scan a: tick 4316, /home/user/see/scan/see.scan.tick4316.a.49025ee7.take.json, 65120 bytes, sha256 412f516394d9ab87498fa181fe4fee3af03356d93195e13b88e67ab28d51315f
+ZZS ROW scan tick 4318 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.1352469839415076 0.74015 0.3722709517158811 q -1.2246467991473532e-16 -7.498798913309288e-33 -1 -6.123233995736766e-17
+ZZS TAKE scan a: tick 4318, /home/user/see/scan/see.scan.tick4318.a.49025ee7.take.json, 65118 bytes, sha256 a27ea7a601d8e6d438578bdc73bd6aa3892b245fd5dcfef50936539e402a18bf
+ZZS ROW scan tick 4320 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.1386304371815158 0.74015 0.38440314819942284 q -1.2246467991473532e-16 -7.498798913309288e-33 -1 -6.123233995736766e-17
+ZZS TAKE scan a: tick 4320, /home/user/see/scan/see.scan.tick4320.a.49025ee7.take.json, 65184 bytes, sha256 78934b62f85d5a19a4d72e3a01e33cce1d0915a5a5708fec06a7262ebf82a31b
+ZZS ROW scan tick 4322 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.1414933591538304 0.74015 0.39466885291626586 q -1.2246467991473532e-16 -7.498798913309288e-33 -1 -6.123233995736766e-17
+ZZS TAKE scan a: tick 4322, /home/user/see/scan/see.scan.tick4322.a.49025ee7.take.json, 65200 bytes, sha256 213531a8c9c0f355d73e9c3696f719fa1701ea77e411268d4e72e1b43e272e0c
+ZZS ROW scan tick 4324 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.14383574985845146 0.74015 0.40306806586641014 q -1.2246467991473532e-16 -7.498798913309288e-33 -1 -6.123233995736766e-17
+ZZS TAKE scan a: tick 4324, /home/user/see/scan/see.scan.tick4324.a.49025ee7.take.json, 65203 bytes, sha256 2c04e703586064befe4039764669a4e0cfabd6cc034985d6e71c9e59cbe01e3a
+ZZS ROW scan tick 4326 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.14565760929537894 0.74015 0.4096007870498557 q -1.2246467991473532e-16 -7.498798913309288e-33 -1 -6.123233995736766e-17
+ZZS TAKE scan a: tick 4326, /home/user/see/scan/see.scan.tick4326.a.49025ee7.take.json, 65201 bytes, sha256 d4590a18909f7ff96ef6d5b5fadf92cfb6bb688df8ae68cc5e01fa8d83d1265a
+ZZS ROW scan tick 4328 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.14695893746461286 0.74015 0.4142670164666025 q -1.2246467991473532e-16 -7.498798913309288e-33 -1 -6.123233995736766e-17
+ZZS TAKE scan a: tick 4328, /home/user/see/scan/see.scan.tick4328.a.49025ee7.take.json, 65200 bytes, sha256 d706e79b5acbeb7f53ac5bf0e99a787a90d671a0595cec66e99097e34efe8f69
+ZZS ROW scan tick 4330 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.1477397343661532 0.74015 0.4170667541166506 q -1.2246467991473532e-16 -7.498798913309288e-33 -1 -6.123233995736766e-17
+ZZS TAKE scan a: tick 4330, /home/user/see/scan/see.scan.tick4330.a.49025ee7.take.json, 65200 bytes, sha256 bee47fc38bef7a9b27eb3df5afe71f7d92e7b04dde18d8e43086b660548ff756
+ZZS ROW scan tick 4332 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4332, /home/user/see/scan/see.scan.tick4332.a.49025ee7.take.json, 65177 bytes, sha256 0b8b0fa2e7f0a3bd47a8a1d28c38a8b8c32ce88bdc63f7c91db0a98d05b03bc6
+ZZS ROW scan tick 4334 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4334, /home/user/see/scan/see.scan.tick4334.a.49025ee7.take.json, 65199 bytes, sha256 2b357b100c1749dccf5c0f5114acdc5b51fc7dccfd31aa06ea079eac87ca80e5
+ZZS ROW scan tick 4336 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4336, /home/user/see/scan/see.scan.tick4336.a.49025ee7.take.json, 65142 bytes, sha256 0ab14501bbf9df30e34eeb92207d68ff6fa1d3843e527b00ad207df27c976061
+ZZS ROW scan tick 4338 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4338, /home/user/see/scan/see.scan.tick4338.a.49025ee7.take.json, 65116 bytes, sha256 ba2ce51165bbbf1db0d6cefd4bbc65cc3131fe404b257bf5c61a9b0b701bcff5
+ZZS ROW scan tick 4340 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4340, /home/user/see/scan/see.scan.tick4340.a.49025ee7.take.json, 65119 bytes, sha256 e1a3cb1936d3d75be0ce706040baeb06ce5b24ccf1eabe27f30c5bcf366f891e
+ZZS ROW scan tick 4342 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4342, /home/user/see/scan/see.scan.tick4342.a.49025ee7.take.json, 65114 bytes, sha256 77a6f5f9193316eaaf956afa18f943cad36e6005880e60783aa928e5e469ecba
+ZZS ROW scan tick 4344 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4344, /home/user/see/scan/see.scan.tick4344.a.49025ee7.take.json, 65114 bytes, sha256 a1649268c7703f2aa345f9c3639edf07fb928361363e8b7e4da3942e824e7ce0
+ZZS ROW scan tick 4346 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4346, /home/user/see/scan/see.scan.tick4346.a.49025ee7.take.json, 65207 bytes, sha256 d16bdaf8cbf572a663169e694b866d60825a68af0ba320f44f468ef980115d8f
+ZZS ROW scan tick 4348 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4348, /home/user/see/scan/see.scan.tick4348.a.49025ee7.take.json, 65205 bytes, sha256 04661f16e2be460a89ab9772e2f512201cf2be3c8f076f62be331183d8582e53
+ZZS ROW scan tick 4350 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4350, /home/user/see/scan/see.scan.tick4350.a.49025ee7.take.json, 65192 bytes, sha256 76bf7d644802d0e293c770fb52235d5d62b22ac9e7433d4cde45bfb853b530bc
+ZZS ROW scan tick 4352 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4352, /home/user/see/scan/see.scan.tick4352.a.49025ee7.take.json, 65196 bytes, sha256 fecc0bcc36a0cc9bc59e1b630c31b1f2b048b5938378b763624abdc526d16709
+ZZS ROW scan tick 4354 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4354, /home/user/see/scan/see.scan.tick4354.a.49025ee7.take.json, 65199 bytes, sha256 c96545afd8de228a57f671f26a71e6b00a04e7426248028773447e2b83604153
+ZZS ROW scan tick 4356 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4356, /home/user/see/scan/see.scan.tick4356.a.49025ee7.take.json, 65198 bytes, sha256 16a71a042a45e69e23fcff2d04af05c135c3ebf38a16eb1ebbe5e5bd3d774784
+ZZS ROW scan tick 4358 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4358, /home/user/see/scan/see.scan.tick4358.a.49025ee7.take.json, 65286 bytes, sha256 fe639052346fe903cdfa7211b380a20617cd8a0ad7e798d7cc7b27ddb6da9b8a
+ZZS ROW scan tick 4360 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4360, /home/user/see/scan/see.scan.tick4360.a.49025ee7.take.json, 65285 bytes, sha256 628ecbba14ef05af886b0f5a9192fe4b7369b4dce2e217aa543b1e1c72afea6e
+ZZS ROW scan tick 4362 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4362, /home/user/see/scan/see.scan.tick4362.a.49025ee7.take.json, 65386 bytes, sha256 446d20fb4b1ca03fbf8382329c6e60e10b1c8563a75e0ea3c2ddfe867ce343c4
+ZZS ROW scan tick 4364 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4364, /home/user/see/scan/see.scan.tick4364.a.49025ee7.take.json, 65272 bytes, sha256 60df09b88f00707ec3146fc7bfcf439ca564a8dcf9e1ec558afa0ae4fcbb8e28
+ZZS ROW scan tick 4366 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4366, /home/user/see/scan/see.scan.tick4366.a.49025ee7.take.json, 65252 bytes, sha256 61d9a2d1a0acebf5668941b2bd42756464c9bdf733398128584a03440ecb5459
+ZZS ROW scan tick 4368 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4368, /home/user/see/scan/see.scan.tick4368.a.49025ee7.take.json, 65257 bytes, sha256 8b0ff1cf5b97bd5d9a954d990dc6846ae1266bd691b0dfce15e4060075e749d5
+ZZS ROW scan tick 4370 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4370, /home/user/see/scan/see.scan.tick4370.a.49025ee7.take.json, 65255 bytes, sha256 fc49749120b1a8b5267dbafa3fd6017319e540313b3547ee6279be8355d9e94d
+ZZS ROW scan tick 4372 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4372, /home/user/see/scan/see.scan.tick4372.a.49025ee7.take.json, 65350 bytes, sha256 4e302507232c7abf7aaeda9debf587032bde7bb54df04b2f0a1205f89e45e68d
+ZZS ROW scan tick 4374 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4374, /home/user/see/scan/see.scan.tick4374.a.49025ee7.take.json, 65352 bytes, sha256 8b4958ab083c79f752b6fa3f699b535e25163852ef15200d059b6ac321d59c2a
+ZZS ROW scan tick 4376 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4376, /home/user/see/scan/see.scan.tick4376.a.49025ee7.take.json, 65346 bytes, sha256 aad847ed34cd716ac6df1840cc0131b78a2700367d2ab869c62315418cb3eb47
+ZZS ROW scan tick 4378 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4378, /home/user/see/scan/see.scan.tick4378.a.49025ee7.take.json, 65344 bytes, sha256 902acd970745837c8109e6245939d2fdc266b522ad7ed4233f77e35bc599915a
+ZZS ROW scan tick 4380 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 4380, /home/user/see/scan/see.scan.tick4380.a.49025ee7.take.json, 65346 bytes, sha256 bdee2fa74bf9e2aaf70f9a9c5a793ae36a1047b2fadf0c21399447b41361c62a
+ZZS ROW scan tick 5186 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 5186, /home/user/see/scan/see.scan.tick5186.a.49025ee7.take.json, 65893 bytes, sha256 6e663359023ddfbe7f5d8ce1de72504e3a61fb1e747b7c95c7be7292daef8e0a
+ZZS ROW scan tick 5189 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p -0.148 0.74015 0.418 q 0 0 1 6.123233995736766e-17
+ZZS TAKE scan a: tick 5189, /home/user/see/scan/see.scan.tick5189.a.49025ee7.take.json, 66435 bytes, sha256 1938a151e4e865b46053fe71505a91f2e50e95448331799afbd6cba3e7f3fc91
+ZZS ROW scan tick 5192 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.13223880597014925 0.74015 0.38018489641345515 q 0.012830092467660086 7.856165836642245e-19 0.9999176909762479 6.122729998324371e-17
+ZZS TAKE scan a: tick 5192, /home/user/see/scan/see.scan.tick5192.a.49025ee7.take.json, 65041 bytes, sha256 c1fdff9f3d5deaad3205004d1896527ade9b633cf0ecbb63a4e841e7bf1567a4
+ZZS ROW scan tick 5195 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.10949253731343284 0.74015 0.32561082646469147 q 0.03134197512262425 1.919142475643888e-18 0.9995087196195003 6.120225771009452e-17
+ZZS TAKE scan a: tick 5195, /home/user/see/scan/see.scan.tick5195.a.49025ee7.take.json, 65124 bytes, sha256 059b19fd529d1b891857a3952b2d34b22fba5911997bf5abda1aaae53a19d736
+ZZS ROW scan tick 5198 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.08782089552238803 0.74015 0.27361505903319217 q 0.04896937729428204 2.9985095579840786e-18 0.9988002803801219 6.115887831774976e-17
+ZZS TAKE scan a: tick 5198, /home/user/see/scan/see.scan.tick5198.a.49025ee7.take.json, 65123 bytes, sha256 9a07999639a8413e3c7f112283e4afbb164431f47ea9a5b62ae6270f65297167
+ZZS ROW scan tick 5201 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.0672238805970149 0.74015 0.22419759411895737 q 0.0657086516642393 4.023494496844953e-18 0.9978388512663092 6.110000776340787e-17
+ZZS TAKE scan a: tick 5201, /home/user/see/scan/see.scan.tick5201.a.49025ee7.take.json, 65213 bytes, sha256 bf750ac202c9ad04d24d6a6a73c9a88af137e6954ad1265eb02c2afc1f17e556
+ZZS ROW scan tick 5204 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.04770149253731344 0.74015 0.1773584317219871 q 0.08155759609258345 4.99396245004675e-18 0.9966686302475859 6.102835239216415e-17
+ZZS TAKE scan a: tick 5204, /home/user/see/scan/see.scan.tick5204.a.49025ee7.take.json, 65190 bytes, sha256 33f5a43eca32ad2d47e2803460fa987d63adb096a77823a2dbf677d7f47e0003
+ZZS ROW scan tick 5207 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.029253731343283546 0.74015 0.13309757184228105 q 0.09651526048232512 5.909855240927624e-18 0.9953315048234075 6.094647707362522e-17
+ZZS TAKE scan a: tick 5207, /home/user/see/scan/see.scan.tick5207.a.49025ee7.take.json, 65273 bytes, sha256 a85836cf81c3aa631bf4bbda206de9781ed4ff7623fc54d9f0beb410ccb485ff
+ZZS ROW scan tick 5210 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p -0.01188059701492536 0.74015 0.09141501447983957 q 0.11058176331751995 6.7711801245435505e-18 0.9938670301512109 6.085680386263832e-17
+ZZS TAKE scan a: tick 5210, /home/user/see/scan/see.scan.tick5210.a.49025ee7.take.json, 65268 bytes, sha256 9839c0ffc86df2fcc56e3ad059ed42998f0c4a565e8141df938fcc6f43435814
+ZZS ROW scan tick 5213 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.004417910447761186 0.74015 0.05231075963466253 q 0.12375811811800103 7.577999161085501e-18 0.9923124146154229 6.076161111564795e-17
+ZZS TAKE scan a: tick 5213, /home/user/see/scan/see.scan.tick5213.a.49025ee7.take.json, 65269 bytes, sha256 8e3f6cf43310e6e2b953f5accaade8eebc79a7cd2ce033bcd3c94c1ab0f7a3d5
+ZZS ROW scan tick 5216 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.019641791044776147 0.74015 0.015784807306749804 q 0.13604606999117516 8.330419207563473e-18 0.9907025117763436 6.06630329977071e-17
+ZZS TAKE scan a: tick 5216, /home/user/see/scan/see.scan.tick5216.a.49025ee7.take.json, 65267 bytes, sha256 7e57b2de2732b564b0a4ab93870b277a546f9e048d1896c28536c5c713804a33
+ZZS ROW scan tick 5219 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.03379104477611941 0.74015 -0.01816284250389838 q 0.1474479424071668 9.028582535490005e-18 0.9890698176973619 6.056305931881652e-17
+ZZS TAKE scan a: tick 5219, /home/user/see/scan/see.scan.tick5219.a.49025ee7.take.json, 65266 bytes, sha256 bffc496e54651e054c916083f540f95fc6df771e4603408b90e2682f8cc4a5e6
+ZZS ROW scan tick 5222 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.04686567164179106 0.74015 -0.0495321897972823 q 0.1579664942772821 9.67265807946011e-18 0.9874444727101092 6.046353564200905e-17
+ZZS TAKE scan a: tick 5222, /home/user/see/scan/see.scan.tick5222.a.49025ee7.take.json, 65265 bytes, sha256 3d39ba68bd8c888adc6cbb500f00bcff4d8e72e322d489a4c9791cff5e1b81a4
+ZZS ROW scan tick 5225 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.058865671641791045 0.74015 -0.07832323457340162 q 0.16760478737685275 1.0262833319141771e-17 0.9858542667394405 6.036616360941084e-17
+ZZS TAKE scan a: tick 5225, /home/user/see/scan/see.scan.tick5225.a.49025ee7.take.json, 65274 bytes, sha256 e15d7a1824a6585f902a517c44e02c996f466203d18bbf00e6fc4317d191d122
+ZZS ROW scan tick 5228 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.06979104477611942 0.74015 -0.10453597683225663 q 0.17636606412153166 1.079930679523253e-17 0.9843246473731518 6.027250143636888e-17
+ZZS TAKE scan a: tick 5228, /home/user/see/scan/see.scan.tick5228.a.49025ee7.take.json, 65276 bytes, sha256 378d4aa18200536f720bd980d0997cdce44e64fad697c5cad06aa018eab2c567
+ZZS ROW scan tick 5231 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.07964179104477614 0.74015 -0.12817041657384726 q 0.18425363568055236 1.128228125837255e-17 0.9828787299247543 6.01839645276183e-17
+ZZS TAKE scan a: tick 5231, /home/user/see/scan/see.scan.tick5231.a.49025ee7.take.json, 65276 bytes, sha256 d7e6610cbb9f1ee2a5fc0968cae6a3b68e9b19f893b6ad575df3c80fe9e6d9cc
+ZZS ROW scan tick 5234 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.0884179104477612 0.74015 -0.14922655379817334 q 0.19127078039084328 1.1711957448803128e-17 0.9815373088011875 6.010182617335407e-17
+ZZS TAKE scan a: tick 5234, /home/user/see/scan/see.scan.tick5234.a.49025ee7.take.json, 65272 bytes, sha256 762a5058a4f6354158f923e63138dbabf66483aff2b5d511967d0effc50377bb
+ZZS ROW scan tick 5237 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.09611940298507465 0.74015 -0.167704388505235 q 0.1974206524217034 1.2088528503691061e-17 0.9803188695508156 6.00272182869579e-17
+ZZS TAKE scan a: tick 5237, /home/user/see/scan/see.scan.tick5237.a.49025ee7.take.json, 65271 bytes, sha256 b98ddb55f267d34814c029ee20af0d6b9e723f93e90d124be076b8485c0419de
+ZZS ROW scan tick 5240 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.10274626865671646 0.74015 -0.18360392069503234 q 0.20270620063049544 1.2412174988472871e-17 0.9792396010302837 5.99611321500034e-17
+ZZS TAKE scan a: tick 5240, /home/user/see/scan/see.scan.tick5240.a.49025ee7.take.json, 65269 bytes, sha256 9b105c94f59b570a34c8a0baefccccb0e19ad840e1b7cabb0b2e17a116e0538a
+ZZS ROW scan tick 5243 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.10829850746268657 0.74015 -0.19692515036756514 q 0.207130097544998 1.2683060548278042e-17 0.9783134071916829 5.990441913401178e-17
+ZZS TAKE scan a: tick 5243, /home/user/see/scan/see.scan.tick5243.a.49025ee7.take.json, 65272 bytes, sha256 72be032a24f574838d61ce63d8bd1a434cbe86f3e054cbc3aeed2d9d543d4b76
+ZZS ROW scan tick 5246 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.11277611940298513 0.74015 -0.20766807752283362 q 0.21069467840718242 1.2901328175436845e-17 0.977551918053918 5.985779137225431e-17
+ZZS TAKE scan a: tick 5246, /home/user/see/scan/see.scan.tick5246.a.49025ee7.take.json, 65268 bytes, sha256 0428580ac5bc1cc4e4be22e87eb5c19907d594a73cb5f4de7ad38277552cab11
+ZZS ROW scan tick 5249 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.11617910447761196 0.74015 -0.21583270216083766 q 0.2134018902157424 1.3067097089235191e-17 0.9769644994841666 5.982182235869403e-17
+ZZS TAKE scan a: tick 5249, /home/user/see/scan/see.scan.tick5249.a.49025ee7.take.json, 65268 bytes, sha256 90eaecca8932df3fe1bfa2cb5e003112f01628ac6abdacfc8b759951a3f38730
+ZZS ROW scan tick 5252 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.11850746268656717 0.74015 -0.22141902428157717 q 0.21525325071022613 1.3180460224417059e-17 0.9765582614768463 5.979694745492619e-17
+ZZS TAKE scan a: tick 5252, /home/user/see/scan/see.scan.tick5252.a.49025ee7.take.json, 65246 bytes, sha256 426f6d284121f60255e0de3e05b304a33002353a2c67bfee63f075a4c10aeb2a
+ZZS ROW scan tick 5255 CARD card.50 kind card size 0.0635 0.0003 0.089 where air way true p 0.11976119402985078 0.74015 -0.22442704388505236 q 0.21624981724759926 1.3241482325423626e-17 0.9763380646786132 5.978346428971925e-17
+ZZS TAKE scan a: tick 5255, /home/user/see/scan/see.scan.tick5255.a.49025ee7.take.json, 65247 bytes, sha256 ff5ad34080a1b02306c2f5bae08ac1e441bfe7f4372494964e2719fbc3d0d43c
+ZZS ROW scan tick 5258 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5258, /home/user/see/scan/see.scan.tick5258.a.49025ee7.take.json, 65237 bytes, sha256 e8f0d74f513009022866ef428b0724d692668a0cfbb4d95ec215cbfe3698607a
+ZZS ROW scan tick 5261 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5261, /home/user/see/scan/see.scan.tick5261.a.49025ee7.take.json, 65301 bytes, sha256 b9e97cea7e2061e5efdf2310767990798be3e05180e63bb5dd4b43ad95a46883
+ZZS ROW scan tick 5264 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5264, /home/user/see/scan/see.scan.tick5264.a.49025ee7.take.json, 65276 bytes, sha256 60c4d8ad491b98fe740cb2ec37670b751de030e97116f7236c8c1a8ca65fc35b
+ZZS ROW scan tick 5267 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5267, /home/user/see/scan/see.scan.tick5267.a.49025ee7.take.json, 65185 bytes, sha256 0cec6bc1e4d681cedcede373802f54b6a9f00d5e8074fc2158f9f6baf261a0dd
+ZZS ROW scan tick 5270 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5270, /home/user/see/scan/see.scan.tick5270.a.49025ee7.take.json, 65157 bytes, sha256 3cacda09797f19886d1a91a5e285c60fc297ada3c57c2b7dd69a388c7e79a7a9
+ZZS ROW scan tick 5273 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5273, /home/user/see/scan/see.scan.tick5273.a.49025ee7.take.json, 65157 bytes, sha256 be019b1b163f30ee1eb7afb843d4e8cbe23c808f6a67ba7883cd020e9294b0f0
+ZZS ROW scan tick 5276 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5276, /home/user/see/scan/see.scan.tick5276.a.49025ee7.take.json, 65090 bytes, sha256 b9278eca0e3e581df6f179d7859cb8013b769879443f0e972137f4f22fa1fe4f
+ZZS ROW scan tick 5279 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5279, /home/user/see/scan/see.scan.tick5279.a.49025ee7.take.json, 65090 bytes, sha256 252183ac46ca6e1c3f60e0fac83b8a8e4edfcf18c1d595d0f45fdb097ff7ab34
+ZZS ROW scan tick 5282 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5282, /home/user/see/scan/see.scan.tick5282.a.49025ee7.take.json, 65092 bytes, sha256 1b3d79ea76b7722be8c1205b1a3e5bf0c95c9420679ca525e055bcfc3cb86e49
+ZZS ROW scan tick 5285 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5285, /home/user/see/scan/see.scan.tick5285.a.49025ee7.take.json, 65092 bytes, sha256 2285f49f321b69d58a692ef724482fff102940b834d384c6c10099e9b04b4bc8
+ZZS ROW scan tick 5288 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5288, /home/user/see/scan/see.scan.tick5288.a.49025ee7.take.json, 65091 bytes, sha256 3f657ba57b7a8d2f3ee5b5b4f21b4156e235b94f8e2f73d5c901f77fa69ac6ad
+ZZS ROW scan tick 5291 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5291, /home/user/see/scan/see.scan.tick5291.a.49025ee7.take.json, 65091 bytes, sha256 15d7c5f310e1553fdae68c9572ba51447febb8a338d858248fcc07a78d439e3d
+ZZS ROW scan tick 5294 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5294, /home/user/see/scan/see.scan.tick5294.a.49025ee7.take.json, 65092 bytes, sha256 dc5c94410b33713f4961b499dc38eb8a8e51f57ef82706600a25c3308e1c16a2
+ZZS ROW scan tick 5297 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5297, /home/user/see/scan/see.scan.tick5297.a.49025ee7.take.json, 65091 bytes, sha256 fd12708bf4d3cbee6b05b53e323351f59b012dbb98f175eb0623ebe3cf2c19f5
+ZZS ROW scan tick 5300 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5300, /home/user/see/scan/see.scan.tick5300.a.49025ee7.take.json, 65092 bytes, sha256 ce79fda05c3c088c6ca2c874201a6aab243bdea071c27def79aa12995461e623
+ZZS ROW scan tick 5303 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5303, /home/user/see/scan/see.scan.tick5303.a.49025ee7.take.json, 65091 bytes, sha256 1b1231ab985e2319256b2e01caa540a838ce301475f7195a71b138f25cd8de54
+ZZS ROW scan tick 5306 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5306, /home/user/see/scan/see.scan.tick5306.a.49025ee7.take.json, 65092 bytes, sha256 d6cb48d9ba5474caebf61eac45adf58a4f5e29a124436dbf20c57d591275230e
+ZZS ROW scan tick 5309 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5309, /home/user/see/scan/see.scan.tick5309.a.49025ee7.take.json, 65089 bytes, sha256 5c4a64e9146fef6257c514f87830478e2afca168d5fe650e69d40f46d761bd17
+ZZS ROW scan tick 5312 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5312, /home/user/see/scan/see.scan.tick5312.a.49025ee7.take.json, 65092 bytes, sha256 862b1da50199b8c46d37be999cf3e6e569044a9b3e3c72cd9138223896a59090
+ZZS ROW scan tick 5315 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5315, /home/user/see/scan/see.scan.tick5315.a.49025ee7.take.json, 65091 bytes, sha256 041b906b8f2f47ebbd762f001d007f7761e1e6256112b16c39f4549fa787a0a1
+ZZS ROW scan tick 5318 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5318, /home/user/see/scan/see.scan.tick5318.a.49025ee7.take.json, 65097 bytes, sha256 76471cc33e7e21776a6256d474107a26ec1b0623cc6b99caac512d5f49162683
+ZZS ROW scan tick 5321 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5321, /home/user/see/scan/see.scan.tick5321.a.49025ee7.take.json, 64772 bytes, sha256 6dd8c0b110d5b1289577c26ca3e05d4c7111bc50a339bae259c0c7bc0e2de38e
+ZZS ROW scan tick 5324 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5324, /home/user/see/scan/see.scan.tick5324.a.49025ee7.take.json, 65075 bytes, sha256 276be13d3f8ce4eed816cbe2a2624d4ac8af582d18830b2aaa2507d8302998b5
+ZZS ROW scan tick 5327 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5327, /home/user/see/scan/see.scan.tick5327.a.49025ee7.take.json, 65076 bytes, sha256 561cc08e6df634a82f94efb42862090a36f38434c4db472b8e8f946cb5fb3560
+ZZS ROW scan tick 5330 CARD card.50 kind card size 0.0635 0.0003 0.089 where table way false p 0.12 0.74015 -0.225 q 0.21643961393810293 1.3253104020899331e-17 0.9762960071199335 5.978088900698841e-17
+ZZS TAKE scan a: tick 5330, /home/user/see/scan/see.scan.tick5330.a.49025ee7.take.json, 65076 bytes, sha256 025ac5ab2337621a1418f33993aff2fed41e272dd909e1c8a64a57e15da5b591
+ZZS head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117); captions on true
+      Tests  1 passed (1)

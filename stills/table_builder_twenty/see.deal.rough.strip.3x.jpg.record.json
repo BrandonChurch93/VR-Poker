@@ -1,0 +1,62 @@
+{
+ "commitFull": "49025ee7dfbe6363850f18bf2ceff40e0844f628",
+ "changes": "0",
+ "what": "strip of crops of seat stills, left to right by tick",
+ "tier": "rough",
+ "set": "deal",
+ "ticks": [
+  4342,
+  4344,
+  4346,
+  4348,
+  4350,
+  4352,
+  4354
+ ],
+ "crop": [
+  989,
+  735,
+  1313,
+  1049
+ ],
+ "times": 3,
+ "stills": [
+  {
+   "tick": 4342,
+   "still": "see.roll.tick4342.a.49025ee7.rough.png",
+   "sha256": "69547202da9c0c6209e351acd888570e75b9840c124e8d599c16d0de494ee7ab"
+  },
+  {
+   "tick": 4344,
+   "still": "see.roll.tick4344.a.49025ee7.rough.png",
+   "sha256": "1fd827519a2e83f9813be727c7df509da3e62f61d4a755e647fa5fefa6e8fa5e"
+  },
+  {
+   "tick": 4346,
+   "still": "see.roll.tick4346.a.49025ee7.rough.png",
+   "sha256": "44d7cb47f580606ede5aa04aa4c83399592ac7eb2d2ae01993d28b6cccdd2f0d"
+  },
+  {
+   "tick": 4348,
+   "still": "see.roll.tick4348.a.49025ee7.rough.png",
+   "sha256": "6f5459dd85735fe09193c3720c4f1a47bf8001929bd6c0647e76215882655b4b"
+  },
+  {
+   "tick": 4350,
+   "still": "see.roll.tick4350.a.49025ee7.rough.png",
+   "sha256": "fe5c55c30d43b58a3395119128ec317b3c0c5d2954234a35c861faaf2ab1c5c8"
+  },
+  {
+   "tick": 4352,
+   "still": "see.roll.tick4352.a.49025ee7.rough.png",
+   "sha256": "d72d20cb5bf0a174a81199905e06da937b2a7d036c44e5b56f3572f87a2f0ef5"
+  },
+  {
+   "tick": 4354,
+   "still": "see.roll.tick4354.a.49025ee7.rough.png",
+   "sha256": "17214003bf9ee2600c4a9793f5b797749320e8977069e9679baaec071b7afa93"
+  }
+ ],
+ "tool": "see_count2.py",
+ "headset": "UNKNOWN"
+}
