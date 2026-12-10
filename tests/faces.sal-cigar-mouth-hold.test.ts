@@ -105,12 +105,17 @@ describe("B5520 (2): Sal cigar +3.0 deg lift on mouth hold alone (2-step hand ea
         }
         expect(noseIdx).toBeGreaterThanOrEqual(0);
 
-        // Bar (d): at rest mouth-held pose, own.node local quaternion equals exact b0c5eb430 (+3.0 deg) restTurn (0 px diff).
+        // Bar (d) (updated per B5653 (1)): own.restTurn stays exact b0c5eb430 (+3.0 deg), while at rest
+        // mouth-held pose own.node local quaternion holds the carried B5539 / B5611 (3) +13.5 deg pose
+        // (own.restTurn + +10.5 deg about Z, < 1e-7 rad; seen RED on base 865287750 by 0.18326 rad = 10.5 deg).
         const own = man.head.own!;
         expect(own.heldBy).toBeNull();
-        expect(own.node.quaternion.angleTo(own.restTurn)).toBeLessThan(1e-7);
         const restEuler = new THREE.Euler().setFromQuaternion(own.restTurn, "XYZ");
         expect((restEuler.z * 180) / Math.PI).toBeCloseTo(3.0, 4);
+        const expectedRestQuat = own.restTurn
+          .clone()
+          .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), (10.5 * Math.PI) / 180));
+        expect(own.node.quaternion.angleTo(expectedRestQuat)).toBeLessThan(1e-7);
 
         const holdInv = new THREE.Matrix4();
         const relMat = new THREE.Matrix4();

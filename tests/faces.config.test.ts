@@ -144,7 +144,7 @@ const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 // B5653 (1) bar (words first, before re-pin): carrying Sal cigar ease (4b39bf513 / B5539 / B5611 (3))
 // adds +2,048 bytes across 32,400 faces -> re-pin BEFORE to { faces: 32400, bytes: 62961524,
 // sha256: "82338a7e643c19c77fefcbfd3936a6166312a61d40634a3887b85f07ad15ea76" } (old pin 62959476 kept in record).
-const BEFORE = { faces: 32400, bytes: 62959476, sha256: "12795e6d3cf4e6d6c5caf537e45125b54189b4ae4f17333bc14bb2229add02e2" };
+const BEFORE = { faces: 32400, bytes: 62961524, sha256: "82338a7e643c19c77fefcbfd3936a6166312a61d40634a3887b85f07ad15ea76" };
 
 describe("the live layer's numbers come from config.faces.live", () => {
   it("the same seed and input give the same faces as before the move, tick for tick, byte for byte", () => {
