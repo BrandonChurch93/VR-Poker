@@ -1,0 +1,54 @@
+THE TWO SEED 2 TABLE ROWS, TRACED FROM THE FIRST RED LINK (the lead's B5657 (2)). Men's glass and holds builder, 10:59 PM MT, Dec 9, 2026. Headset: UNKNOWN by name.
+A read; no build, no mend, nothing named, no fetch. The rows: tests/table.loosesteps and tests/table.fansteps, rough, seed 2, steps over 60 mm against 0.
+The link: the merge 19c93e1203d5b21fd9ea2b83de9c4e0044b2939c (parents 6a1c325aac7383367eca2a1f6578bf258951621d and a093d0069ec78c2b2ecb90e3d77fdfc85cdf9237).
+03a3a855 and 1a697d61 are not in my clone and were not read; the trace is made without them.
+
+1. THE LINK ITSELF, MEASURED on clean trees (tsc 0 on each):
+   on the first parent 6a1c325a: tests/table.loosesteps 1 of 1 passed (211 s), over 60 mm 0, largest 58.6 mm at tick 16096, stack.Vince.5, Vince doing "ante";
+                                 tests/table.fansteps 6 of 6 passed (300 s), over 60 mm 0, largest 55.7 mm at tick 26361, card.17, Sal doing "idle".
+   on the merge 19c93e12:        tests/table.loosesteps 1 failed of 1 (210 s): over 60 mm 2 (2 card, Sal doing "deal the draw"), largest 60.5 mm at tick 31056, card.39;
+                                 tests/table.fansteps 1 failed, 5 passed of 6 (299 s): over 60 mm 2 (Sal 2, Vince 0, Donnie 0), largest 60.5 mm at tick 31056, card.39,
+                                 Sal doing "deal the draw"; none with a man's hold, a man's glass or the player's hands.
+   The lead's datum of B5680 (the men's builder on fabce558: 2 steps, Sal's deal the draw, 60.5 mm at tick 31,056, card.39) is the same reading as the merge's here.
+
+2. WHAT THE MERGE CHANGES AGAINST ITS FIRST PARENT (STATED, git diff): one code file, src/scenes/sal/puppet/system.ts (26 lines added, 3 taken out), from the commit
+   ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 "men CODE: a laugh said in a moment is his last row and counts (B4826 (3), B4842 (2))"; the other five files are tests.
+   The hunk: a new reader laughPoolRowOf (lines 80 to 96) and, in makeManSystem, lines 707 to 713: a line of his said in a moment whose sound is one of his laugh rows is
+   now counted under the pool's row of that sound (saidRow), where before only a line the pool held by its own id was. For such a row four things are now done:
+   line 709 seenScriptedStarts.add, line 710 lm.laughsThisNight++, line 711 lm.lastLaughRow = saidRow, line 712 lm.lastLaughRowAt.set(saidRow, ...).
+
+3. WHICH LINE, MEASURED by laid variants of that one file on 19c93e12 (each a count on the commit plus one laid file, not a proof; the variants as run are beside this
+   under probes/): for a row the merge newly counts, only the statement named is done; a row counted before the merge is done whole.
+   The night's course of seed 2 to tick 31200 (every man's action, variant, first tick and line on every tick, no drawing; 16 s each; probes/zz.course.test.ts.txt):
+     the merge whole:                  NOT the parent's course (first other line at tick 21488)
+     variant 0, none of 710 to 712:    the parent's course, line for line
+     variant A, line 710 alone:        the parent's course
+     variant C, line 712 alone:        the parent's course
+     variant B, line 711 alone:        the merge's course, line for line
+   The two rows themselves on variant D, ALL of the merge but line 711 for a newly counted row: tests/table.loosesteps 1 of 1 passed (208 s), over 60 mm 0, largest
+   58.6 mm at tick 16096, stack.Vince.5; tests/table.fansteps 6 of 6 passed (292 s), over 60 mm 0, largest 55.7 mm at tick 26361, card.17: the parent's numbers again.
+   The two rows on variant B (line 711 alone): running as this is written; its numbers come in the next commit of this file. Until then UNKNOWN.
+
+4. SO: THE LINE THAT TURNS BOTH ROWS RED is line 711 of src/scenes/sal/puppet/system.ts on 19c93e12, "lm.lastLaughRow = saidRow;", where the row is one the merge newly
+   counts. It is read at line 756 of the same file ("choices = offLockout.length >= 2 && lm.lastLaughRow ? offLockout.filter((id) => id !== lm.lastLaughRow) : offLockout"),
+   where a man's next laugh of his own is picked from the rows that are not his last.
+   HOW IT REACHES TICK 31056, MEASURED (variant P, the merge plus one console.log; the course files):
+   - newly counted rows before tick 31200, two: Donnie at tick 4311, line D1.r02 of the moment D1.m02, counted as F1.31 (his last row before: none); Sal at tick 9595,
+     line D1.r03 of the moment D1.m04, counted as F1.02 (his last row before: none).
+   - the first tick on which the two courses differ is 21488: Donnie's line is F1.32 on the parent and F1.33 on the merge; his laugh.2 then begins at tick 21496 on the
+     parent and at 21504 on the merge. STATED by reading line 756: with F1.31 his last row, F1.31 is taken out of the rows the pick draws from, so the same draw lands on
+     another row.
+   - from there every later line of the course differs (the two course files differ from their line 480 to their ends, 222 and 221 lines). Sal's "deal the draw" begins at tick 30968 on the parent and at
+     tick 31056 on the merge (Donnie's "ask for cards" beside it is variant 0 on the parent and variant 1 on the merge).
+   - the row's largest step, 60.5 mm of card.39, stands on tick 31056: the first tick of that "deal the draw" on the merge's course.
+
+5. WHOSE FILE. src/scenes/sal/puppet/system.ts: by the message of ab14c7dc itself (STATED) "laid by the men's builder by the lead's B4842 (2); the file's owner is Sal's
+   second, who is mailed the hunk." Not mine. The two rows' files (tests/table.loosesteps.test.ts, tests/table.fansteps.test.ts) and the drawing of a card on its way
+   (src/scenes/table/) are the table unit's (/root/table_builder_twenty).
+
+6. WHAT IS NOT SAID HERE, on purpose (B1290 (4)):
+   - Line 711 changes WHICH NIGHT is played on seed 2; it draws no card. Why Sal's card.39 steps 60.5 mm on the first tick of the deal on this course and no card steps
+     over 60 mm in the deal on the parent's course is UNKNOWN: the drawing of the deal was not read, and no cause is named in it.
+   - Whether the 60.5 mm is in the table's drawing of the card or in Sal's hand under it: UNKNOWN (the rows say "by the table", with the hold's own step over 60 mm 0).
+   - Whether another seed's course holds the same step with or without line 711: UNKNOWN; no seed hunt (B5189).
+   - The film tier: not read.

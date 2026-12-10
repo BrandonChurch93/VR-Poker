@@ -1,0 +1,1013 @@
+// THE SYSTEM OF ONE STAND-IN MAN (slot "men" of src/core/CONTRACT.md). It writes world.men.<his name> and
+// nothing else. It never guesses what the game does: an action of the game starts because a happening of
+// world.game.happenings said so. The game's own pace and the talk's mayMove are the truth of the timing
+// (src/game/night.ts); the men do not gate the game, their actions fit inside the time the game gives.
+//
+// His state changes only on a puppet step (clock.puppetStepHz): what happens between two steps waits in
+// his inbox for the next one. So his pose, a function of that state, the seed and the tick (pose.ts),
+// changes only there too: a stepped puppet, never a still one.
+import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, type Stage, type System, type Vec3, type World } from "../../../core/world";
+import type { ManName, SeatName } from "../../../game/events";
+import { lookFromNow } from "../../../faces/live";
+import { wordTimesOf } from "../../../talk/captions";
+import { LINE } from "../../../talk/data";
+import { hasLineFile, sayLine as sayToTalk } from "../../../talk/system";
+import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
+import { heldLookPoint } from "../../men/lookbound";
+import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
+import { cardsOf, handOf } from "../../table/cards";
+import { serveWayOf } from "../../table/bought";
+import { serveAfterOf, servedThingOf } from "../built/serve";
+import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf } from "./actions";
+import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
+import { HOMING_STEPS, type Character } from "./character";
+import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
+import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
+import { seatedHead } from "./rest";
+import { respond, type Response } from "./respond";
+import { tidy3 } from "./vec";
+
+/** Reactive laugh rows a man may speak (one line per row so removing a row is a one-line change; B595). A row without a file on the join is never chosen. */
+export const REACTIVE_LAUGH_ROWS: Readonly<Record<ManName, readonly string[]>> = {
+  Sal: [
+    "F1.01", // shipped via B2.r01 (the first of its cues with a file, in LINE's order: B2.r01, D1.r01, D2.r02; B2788)
+    "F1.02", // shipped via D1.r03
+    "F1.03",
+    "F1.04",
+    "F1.05",
+  ],
+  Vince: [
+    "F1.17", // shipped via D2.r04; a breath, not a laugh (the sound's owner's measure of the take, B4057: one level pulse, 0 voiced frames of 61; the lead's B4063, Dec 8, 2026): no row of the table of beats
+  ],
+  Donnie: [
+    "F1.31",
+    "F1.32",
+    "F1.33",
+    "F1.34",
+    "F1.35",
+  ],
+};
+
+const CUES_FOR_LAUGH_SOUND = (() => {
+  const out = new Map<string, string[]>();
+  for (const [id, row] of LINE) {
+    const soundId = (row as { sound_id?: string }).sound_id;
+    if (!soundId || row.kind !== "cue") continue;
+    const key = `${row.speaker}:${soundId}`;
+    const list = out.get(key) ?? [];
+    list.push(id);
+    out.set(key, list);
+  }
+  return out;
+})();
+
+/** Laugh rows for `man` that have a shipped voice file on this join vs those only planned. */
+export const laughRowsFor = (world: World, man: ManName): { shipped: string[]; plannedOnly: string[] } => {
+  const shipped: string[] = [];
+  const plannedOnly: string[] = [];
+  for (const f1 of REACTIVE_LAUGH_ROWS[man]) {
+    if (hasLineFile(world, f1)) {
+      shipped.push(f1);
+      continue;
+    }
+    const cue = CUES_FOR_LAUGH_SOUND.get(`${man}:${f1}`)?.find((id) => hasLineFile(world, id));
+    if (cue) shipped.push(cue);
+    else plannedOnly.push(f1);
+  }
+  return { shipped, plannedOnly };
+};
+
+/**
+ * The row of `man`'s pool that a line of his sounds (the lead's B4826 (3), Dec 9, 2026: "a row said aloud is a row
+ * said ... whatever said it"): the line itself where the pool holds it; else, for a cue of his whose sound is one of
+ * his reactive laugh rows, the pool's row of that sound (the row's own file where it ships, else the cue that stands
+ * for it). Null where the line is no laugh of his pool. Before this a cue said in a moment was counted only where
+ * the pool held the cue's own id: D1.r03 (F1.02), D2.r02 (F1.01) and D1.r02 (F1.31) never were, and B2.r01 no longer
+ * once F1.01 shipped by its own file (the sound's 1a4e0646).
+ */
+export const laughPoolRowOf = (world: World, man: ManName, lineId: string): string | null => {
+  const pool = laughRowsFor(world, man).shipped;
+  if (pool.includes(lineId)) return lineId;
+  const row = LINE.get(lineId) as { sound_id?: string; kind?: string; speaker?: string } | undefined;
+  const soundId = row?.sound_id;
+  if (!row || row.kind !== "cue" || row.speaker !== man || !soundId || !REACTIVE_LAUGH_ROWS[man].includes(soundId)) return null;
+  if (pool.includes(soundId)) return soundId;
+  return CUES_FOR_LAUGH_SOUND.get(`${man}:${soundId}`)?.find((id) => pool.includes(id)) ?? null;
+};
+
+/** STAND-IN numbers of the men's own: how far the player's head or a hand goes in one puppet step before a man sees it move (metres), and how long that keeps his eyes (seconds). */
+const PLAYER_MOVES_M = 0.02;
+const PLAYER_HOLDS_EYES_SECONDS = 1.5;
+
+/** How long after an action's end his hands and trunk are still on their way back to rest, seconds: his places are written that long into his idling. */
+const PLACES_SETTLE_SECONDS = PLAIN_MOVE * 3;
+/**
+ * The most a place written on his slice is from where it is while he only idles, metres (checked by tests/men.test.ts):
+ * his hands are exact, his head sways with his weight, his mouth goes round with his head as he turns it to look.
+ */
+export const IDLE_PLACES_WITHIN_M = { head: 0.1, mouth: 0.35, hand: 1e-6 } as const;
+
+/**
+ * STAND-IN number: the longest a man waits for his dealt cards to land before he looks at them anyway,
+ * seconds (a card of his was knocked away on its way). The dealer's deal is 4.8 s and a card's way under 1 s.
+ */
+const CARDS_WAIT_AT_MOST_SECONDS = 8;
+/**
+ * The actions a man picked himself that a line of his own cuts (the lead's rulings B231 and of Dec 2, 2026,
+ * 2:27 PM MT; the manager's aim: "he is not to speak with the glass or his hand at his mouth"): the sip, the
+ * puff that takes his hand to his mouth, and the peanut. The puff he takes with the cigar in his teeth and no
+ * hand (its variant 1) runs on: kit/14-FACES.md, section 3, Sal's row, "He talks around it".
+ */
+const CUT_BY_HIS_OWN_LINE: ReadonlySet<string> = new Set(["sip", "puff his cigar", "eat a peanut"]);
+/** The variants of those actions that bring no hand to his mouth, and so are left alone. */
+const NO_HAND_AT_HIS_MOUTH: Readonly<Record<string, readonly number[]>> = { "puff his cigar": [1] };
+export const cutByHisOwnLine = (action: string, variant: number): boolean => CUT_BY_HIS_OWN_LINE.has(action) && !(NO_HAND_AT_HIS_MOUTH[action] ?? []).includes(variant);
+
+/**
+ * Whether a man has his cards: every card the game says he holds lies at rest in front of him (ruling
+ * B159). A night with no table at all (the men's own night, no card is a thing) says yes at once, as before.
+ */
+export const hasHisCards = (world: Readonly<World>, me: ManName): boolean => {
+  const cards = cardsOf(world.things);
+  if (cards.length === 0) return true;
+  const wanted = world.game.view?.seats[me].cards.length ?? 5;
+  const mine = handOf(world.things, me);
+  return wanted > 0 && mine.length >= wanted && mine.every((t) => !t.data.path);
+};
+
+const isFiniteV3 = (p: readonly number[] | null | undefined): p is Vec3 =>
+  !!p && p.length >= 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+const hasAction = (name: string): boolean => Object.prototype.hasOwnProperty.call(ACTIONS, name);
+const ticksOf = (seconds: number, ctx: Ctx): number => {
+  if (!Number.isFinite(seconds) || seconds <= 0) return 1;
+  return Math.max(1, Math.min(1e9, Math.round(seconds * ctx.clock.tickHz)));
+};
+const isMan = (s: string): s is ManName => (MEN as readonly string[]).includes(s);
+
+/** The point a look target names, room space. The player's head is read from the world when the look begins and held. */
+export const lookPointOf = (target: string | null, ch: Character, s: ManState, world: Readonly<World>, ctx: Pick<Ctx, "config">): Vec3 => {
+  const raw = rawLookPointOf(target, ch, s, world, ctx);
+  // A point more than 90 degrees round from his front at rest is held at his bound (src/scenes/men/lookbound.ts).
+  if (!isFiniteV3(raw) || !isMan(ch.name)) return raw;
+  return tidy3(heldLookPoint(raw, seatedHead(ch.name, ctx.config), frameOf(ch.name, ctx.config).f, s.lookPoint));
+};
+const rawLookPointOf = (target: string | null, ch: Character, s: ManState, world: Readonly<World>, ctx: Pick<Ctx, "config">): Vec3 => {
+  const c = ctx.config;
+  const fr = frameOf(ch.name, c);
+  const sz = sizesOf(ch, c);
+  const tr = trunkAtRest(ch, c);
+  if (target === null) return aheadOf(ch, c);
+  if (target === "You") {
+    const p = world.hands.head.p;
+    // A head that was never placed (a night with no player's body, as on paper) or has non-finite coordinates sits at the player's seat at eye height.
+    return !isFiniteV3(p) || (p[0] === 0 && p[1] === 0 && p[2] === 0)
+      ? tidy3([frameOf("You", c).seat[0], c.seat.eyeHeightM, frameOf("You", c).seat[2]])
+      : tidy3([p[0], p[1], p[2]]);
+  }
+  if (isMan(target)) return tidy3(seatedHead(target, c));
+  if (target === "serve_thing") {
+    const thing = servedThingOf(world.things.list, world.shop?.serve ?? null);
+    const way = thing ? serveWayOf(world.things.list, thing) : null;
+    if (way && !way.byFloor) return tidy3(way.down);
+    return aheadOf(ch, c);
+  }
+  if (target === "cards") return tidy3(pointOf(s.cards === "held" ? "fan" : "cards", ch, fr, sz, tr));
+  return tidy3(pointOf(target, ch, fr, sz, tr));
+};
+
+/**
+ * For a test only: false plays every cut as it was before the lead's ruling B237 (nothing carried, no eased
+ * first move), so that one test can step the same night both ways and hold that the game does not move.
+ */
+export const cutsForTest = { eased: true };
+
+/** The idle's draw is a whole number below this: the smallest number every count of rows from 1 to 16 divides, so `idlePick % rows` is even for each. */
+export const IDLE_PICKS = 720720;
+/**
+ * How many puppet steps back `befores` reaches: the stand-in's longest eased move at a cut
+ * (`CUT_MOVE_MOST_SECONDS`, three plain moves: 0.6 s, 9 puppet steps at 15 a second).
+ */
+export const BEFORES_STEPS = 9;
+/**
+ * How many puppet steps back `beforesLong` reaches: the steps the built men's pace of the look's turn of the
+ * shoulders lasts after a change of action (src/scenes/men/drawn.ts: `shouldersBandAt` is SHOULDERS_BAND_MOST_RAD
+ * from step 34, and from there nothing is paced), and BEFORES_STEPS more, so that the list holds, for the action
+ * before this one, every start `befores` held when that action began (what he was still going over from on the
+ * step before it). tests/men.pacebefore.test.ts holds the numbers together.
+ */
+export const BEFORES_LONG_STEPS = 34 + BEFORES_STEPS;
+
+/**
+ * The most starts `befores` holds. Where a 17th would have to be kept the rule below keeps the newest 16 and
+ * the oldest goes (the lead's B2622 (1), Dec 7, 2026). It threw there till then (his B2476 (3)), and a player
+ * reached it: he knocks out of turn again and again, Sal starts "wave it back" each time inside the last
+ * start's 9 steps, and the game's own step threw on his input (tests/hands.audio-and-haptics, the 1,000 ticks
+ * of knocks). tests/scene.sal.befores-knocks walks that knocking; tests/scene.sal.b707-sip-look reads the
+ * longest list of the nights, which stays under the most.
+ */
+export const BEFORES_MOST = 16;
+/**
+ * `befores` after a start at tick `T`: `starts` is the start that has just ended and the list as it stood,
+ * newest first. A start is kept for as long as the start over it began before its own mix was whole: the
+ * list goes down until a start that had run BEFORES_STEPS puppet steps or more when the next one began (for
+ * the newest: by `T`), which is kept, and there the chain ends.
+ *
+ * It was "every start under BEFORES_STEPS before `T`, and the one before those". That let a start go while
+ * the drawer still mixed it in: a sip that cut a deal, cut at its step 3 by "call the ante" (6 steps), and
+ * the idle after that began 9 steps after the sip's start, so the deal left the list with a share of the
+ * mix still its own, and Sal's left wrist went 106.9 mm on the idle's first step
+ * (tests/scene.sal.walkhome-cutters, the eighth cutter). Every list the old rule wrote is the head of the
+ * list this one writes; this one is longer only where three starts fall inside each other's 9 steps.
+ *
+ * `keepSteps` is the man's own count where his character names one (`beforesKeepSteps`, the lead's B2709 (1),
+ * Dec 7, 2026): a built man whose drawer walks a cut action home over more than 9 steps and reads it from
+ * this list. Left out it is BEFORES_STEPS, and the list is the one written before. The most stays 16 for
+ * every count (tests/scene.sal.befores-keep).
+ */
+export const beforesAfterStart = <B extends { since: number }>(starts: readonly B[], T: number, k: number, keepSteps: number = BEFORES_STEPS): B[] => {
+  const list: B[] = [];
+  let above = T;
+  for (const b of starts) {
+    // The newest 16 are kept; the oldest goes. Nothing here may throw: this runs in the game's own step.
+    if (list.length >= BEFORES_MOST) break;
+    list.push(b);
+    if (above - b.since >= keepSteps * k) break;
+    above = b.since;
+  }
+  return list;
+};
+
+/** The idle's pick after `before`, from the number drawn: moved on by one until its step from `before` is divided by none of 2, 3, 5, 7, 11, 13. */
+export const idlePickAfter = (before: number, drawn: number): number => {
+  let pick = drawn;
+  while ([2, 3, 5, 7, 11, 13].some((p) => (pick - before) % p === 0)) pick = (pick + 1) % IDLE_PICKS;
+  return pick;
+};
+
+/**
+ * A CUT SIP, NAMED UNTIL ITS WALK HOME IS OVER (the lead's rulings B2105 and B2108, Dec 6, 2026). `befores`
+ * drops a start once a later one is BEFORES_STEPS old, so a sip that was cut with the glass at his mouth was
+ * gone from the state before his hands were home, and a drawer that keeps no memory had nothing to walk home
+ * from (Sal's right wrist: 375.6 mm in one drawn step, tests/scene.sal.walkhome). `homing` is the cut sip as
+ * `cutOf` names it, and `cutAt`, the tick of the start that cut it.
+ */
+export interface Homing {
+  action: string;
+  variant: number;
+  since: number;
+  line: string | null;
+  lineSince: number;
+  cutAt: number;
+}
+export { HOMING_STEPS };
+/**
+ * The field after a start (a function of the field before it and of the start alone): a start that cuts one
+ * of `actions` writes it, with its own tick; any other start keeps it while it is less than `steps` puppet
+ * steps after that cut, and the first start `steps` or more after it takes it away. So a second sip cut
+ * while the first walk home still runs takes the field (he has one glass and one cigar, and they are where
+ * the second sip had them), and its time is counted from the second cut.
+ */
+export const homingAfterStart = (
+  standing: Readonly<Homing> | null,
+  start: Readonly<{ tick: number; cut: boolean; cutOf: Readonly<Omit<Homing, "cutAt">> | null }>,
+  k: number,
+  actions: readonly string[],
+  steps: number,
+): Homing | null => {
+  if (start.cut && start.cutOf && actions.includes(start.cutOf.action)) {
+    return { action: start.cutOf.action, variant: start.cutOf.variant, since: start.cutOf.since, line: start.cutOf.line, lineSince: start.cutOf.lineSince, cutAt: start.tick };
+  }
+  if (standing && start.tick - standing.cutAt < steps * k) return { ...standing };
+  return null;
+};
+
+export interface ManSystemOptions {
+  /**
+   * False: his places (head, mouth, hands) are not written on his slice, which is the dear part of his step
+   * (the pose). For a night nobody draws and no caption is laid in; everything else of his state is the same.
+   */
+  places?: boolean;
+  /**
+   * Draws the man in place of the stand-in's shapes (draw.ts). Left out: the stand-in, exactly as before.
+   * The system still writes world.men.<man>; the drawer only draws from it (src/scenes/sal/built).
+   */
+  drawer?: (
+    ch: Character,
+    stage: Stage,
+    ctx: Ctx,
+  ) =>
+    | { draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void }
+    | Promise<{ draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void }>;
+  /** For a test: the timer of the limit a given drawer has to come within (limit.ts, ruling B208), in place of the wall's clock. */
+  filesTimer?: Timer;
+  /** For a test: the stand-in's builder, in place of draw.ts. */
+  standIn?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void };
+  /**
+   * WHAT IS DRAWN DECIDES THE LENGTH (the lead's ruling B520 (2), Dec 5, 2026). Given by a man whose body file
+   * has a performance for each action: the puppet steps of the performance that is drawn for the action that
+   * has just been written on his slice (`action`, `variant`, `actionSince` and the line as it stands), read
+   * from the file's own table; null where nothing is drawn for it. The action then lasts as long as that
+   * performance (`actionUntil`). What the GAME waits for does not move: `busyUntil` stays on the engine's
+   * seconds, and an order of the game, a reaction and a queued action begin on the ticks they began on before
+   * (`orderedUntil`), so no tick of the night changes (config.game.orderedRowsWhole's note: Vince's and
+   * Donnie's rows gate nothing without the manager's word). Left out (Sal): nothing here runs.
+   */
+  clipSteps?: (s: Readonly<ManState>, k: number) => number | null;
+  /**
+   * Given with `clipSteps`: whether a business he picked himself may begin on puppet step T (the same ruling:
+   * "Business begins only if it can end before his next action that is already known"). False: it is not
+   * begun and he waits for his next one.
+   */
+  businessMayBegin?: (action: string, s: Readonly<ManState>, T: number, world: Readonly<World>, ctx: Ctx) => boolean;
+}
+
+export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): System => {
+  const writesPlaces = options.places ?? true;
+  const me = ch.name;
+  /** His built rows gate the game while config.game.orderedRowsWhole is true (src/core/world.ts, ROWS_WHOLE_MEN). */
+  const gatesByRows = ROWS_WHOLE_MEN.includes(me);
+  /**
+   * The tick the action he is doing ends for the GAME's orders. With `clipSteps` an action of the game is drawn
+   * to the end of its performance, and `busyUntil` keeps the engine's end (a look at his cards that waits moves
+   * `busyUntil` one step on only after that end has passed). Without it: `actionUntil`, as before.
+   */
+  const orderedUntil = (s: Readonly<ManState>): number =>
+    options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
+
+  const look = (s: ManState, target: string | null, T: number, holdTicks: number, world: World, ctx: Ctx, k: number): void => {
+    const safeHold = Number.isFinite(holdTicks) ? Math.max(0, Math.min(1e9, holdTicks)) : 0;
+    const ahead = aheadOf(ch, ctx.config);
+    const rawPoint = lookPointOf(target, ch, s, world, ctx);
+    const point: Vec3 = isFiniteV3(rawPoint) ? rawPoint : ahead;
+    const same = isFiniteV3(s.lookPoint) && s.lookAt === target && point[0] === s.lookPoint[0] && point[1] === s.lookPoint[1] && point[2] === s.lookPoint[2];
+    s.lookUntil = Number.isFinite(s.lookUntil) ? Math.max(s.lookUntil, T + safeHold) : T + safeHold;
+    if (same) return;
+    // Where the DRAWN eyes, head and shoulders aim on this tick (the faces' own eases), read before the new
+    // look is written: each part of the new look starts from where it is, so a look begun inside the look
+    // before throws nothing (the lead, Dec 2, 2026, 2:30 PM MT). The stand-in's own head starts there too.
+    const from = lookFromNow(world, me, T, ctx.config);
+    // The stand-in's own head, read before the new look is written too (the lead's ruling of Dec 2, 2026,
+    // 6:06 PM MT). The stand-in's head arrives in 3 to 6 puppet steps and the faces' head in 0.6 s, so the
+    // faces' from-point is not where the stand-in's head is: begun from it, the drawn head went back toward
+    // the look before in one step (MEASURED, CONTRACT.md section L). The stand-in goes on from where it is.
+    const rawStand = tidy3(headPointNow(s, T, k));
+    const stand: Vec3 = isFiniteV3(rawStand) ? rawStand : ahead;
+    // The three from-points are written WHOLE, not rounded to a tenth of a millimetre as the poses are (asked
+    // by the faces' fifth owner through the lead, Dec 2, 2026, 4:35 PM MT). A rounded from-point moved the part
+    // by up to 0.087 mm on the tick a look begins, on top of the look's own step, and the faces' test of the
+    // largest turn in one tick has less room than that (tests/faces.look.night.test.ts). `lookFromNow` is plus,
+    // minus, times and one division on doubles, so the numbers are the same on every machine. `lookPoint`
+    // stays as it was.
+    s.lookFromEyes = isFiniteV3(from.eyes) ? [from.eyes[0], from.eyes[1], from.eyes[2]] : [ahead[0], ahead[1], ahead[2]];
+    s.lookFromPoint = isFiniteV3(from.head) ? [from.head[0], from.head[1], from.head[2]] : [ahead[0], ahead[1], ahead[2]];
+    s.lookFromShoulders = isFiniteV3(from.shoulders) ? [from.shoulders[0], from.shoulders[1], from.shoulders[2]] : [ahead[0], ahead[1], ahead[2]];
+    s.lookFromStand = stand;
+    s.lookPoint = point;
+    s.lookAt = target;
+    if (target === "You") ch.flags.look("player");
+    else if (target !== null && isMan(target)) ch.flags.look("man");
+    s.lookSince = T;
+    s.lookUntil = T + safeHold;
+    // Three ways of turning to look, never the same twice running.
+    const stream = ctx.random.stream(`${ch.unit}.look`);
+    let v = stream.int(LOOK_VARIANTS);
+    if (v === s.lookVariant) v = (v + 1) % LOOK_VARIANTS;
+    s.lookVariant = v;
+  };
+
+  // THE BODY'S LAUGH BY THE ROW'S BEATS (src/scenes/men/laughs.ts; the lead's B1560 (4), B1566 (3)). A laugh row
+  // he asks of the talk on this step is kept here for the one start that follows it: where the row's beats
+  // are in the table, the asking does not begin the body's laugh, its first beat does (the step below).
+  let askedRow: string | null = null;
+  const sayLine = (world: World, lineId: string): boolean => {
+    const said = sayToTalk(world, lineId);
+    askedRow = said ? lineId : null;
+    return said;
+  };
+
+  /** True only while the block "THE BODY'S LAUGH BY THE ROW'S BEATS" begins a run of the laugh (read in `start`). */
+  let byBeats = false;
+  const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
+    // The row he asked of the talk on this very step, for the laugh that begins with it (the record below).
+    const askedNow = rawName === "laugh" ? askedRow : null;
+    if (rawName === "laugh") {
+      // No laugh begins before the beats of the row it belongs to: the row he asked for on this step, else the row he is saying.
+      const row = askedRow ?? s.lineId;
+      const sinceRow = askedRow !== null ? 0 : T - s.lineSince;
+      askedRow = null;
+      if (row !== null && laughWaits(row, sinceRow)) return;
+    }
+    const name = hasAction(rawName) ? rawName : "idle";
+    const def = safeActionOf(name);
+    // Every action starts from where his hands and trunk are now.
+    const before = toldAt(s, T, ch, ctx.config);
+    // A cut: this action is started over one that had not run out (by the game, by a reaction, by a line of his).
+    // A start over an action that began on this very tick: that one was never drawn, so what this start says of
+    // the cut is what that start said (as `before` stays the one before it, below). MEASURED on the join's tree
+    // with the laugh by beats, silent lengths, seed 1987 tick 13648: Sal's laugh of 13608 is ended with its row,
+    // his rest begins, and a puff he picks on the same step wrote `cut` false over the cut of the laugh.
+    const sameTick = s.before !== null && s.actionSince === T;
+    const cut = sameTick ? s.cut : cutsForTest.eased && s.action !== "idle" && T < s.actionUntil;
+    // What a hand held at a cut, and where, goes with him into this action and travels to its own place over
+    // its first move (the lead's ruling B237): no thing he holds jumps. A thing still on its way from a cut
+    // before goes on from where it is. His fan at rest in his left hand is not carried: it stays in that hand.
+    const carried: ManState["carried"] = [];
+    const keepsFan = before.holdL === "cards" && s.cards === "held";
+    if (before.carried.length > 0 || (cut && (before.holdR !== null || (before.holdL !== null && !keepsFan)))) {
+      const pose = poseOf(s, T, world.seed, ch, ctx.config);
+      for (const c of pose.carried) carried.push({ what: c.what, hand: c.hand, from: tidy3(c.at) });
+      // A thing the cut action's keys put into his hand on this very puppet step was never drawn there: it is
+      // not carried and stays where it was (Sal's cigar in his teeth, seed 3 tick 76952: 603 mm else).
+      const stepBefore = T - k >= s.actionSince ? toldAt(s, T - k, ch, ctx.config) : null;
+      const seenR = stepBefore !== null && stepBefore.holdR === pose.holdsR;
+      const seenL = stepBefore !== null && stepBefore.holdL === pose.holdsL;
+      const prevPose = cut && (seenR || seenL) ? poseOf(s, T - k, world.seed, ch, ctx.config) : null;
+      if (cut && pose.holdsR !== null && seenR) carried.push({ what: pose.holdsR, hand: "R", from: tidy3(prevPose!.handR) });
+      if (cut && pose.holdsL !== null && !keepsFan && seenL) carried.push({ what: pose.holdsL, hand: "L", from: tidy3(prevPose!.handL) });
+    }
+    s.from = fromOf(before);
+    s.carried = carried;
+    // The action that was cut, for a drawer that plays whole performances (the built man): it finds the pose he
+    // was in from this and `actionSince`, and keeps no history of its own (B237).
+    s.cutOf = sameTick ? s.cutOf : cut ? { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart } : null;
+    s.cut = cut;
+    // The cut sip, named until its walk home is over (B2108): written only for a man whose character asks for
+    // it (`homing` of src/scenes/sal/puppet/character.ts), and only once a sip of his has been cut, so every
+    // other slice reads as it did.
+    if (ch.homing) {
+      const named = s as ManState & { homing?: Homing | null };
+      const next = homingAfterStart(named.homing ?? null, { tick: T, cut, cutOf: s.cutOf }, k, ch.homing.actions, ch.homing.steps);
+      if (next !== null || named.homing !== undefined) {
+        const first = named.homing === undefined;
+        named.homing = next;
+        // The key has one place in his slice, before his places, whether they are written or not (a night
+        // nobody draws does not write them, and its text must be the text of the night that does,
+        // tests/scene.sal.slice-keys): on its first writing his places are set anew after it, as they are.
+        if (first) {
+          for (const key of ["head", "mouth", "handL", "handR"] as const) {
+            const at = s[key];
+            if (at === undefined) continue;
+            delete s[key];
+            s[key] = at;
+          }
+        }
+      }
+    }
+    // What he was doing before, at every start, an idle's too, cut or not (asked by the scene's third owner,
+    // Dec 2, 2026, 2:19 PM MT): a drawer whose row is longer than the action eases out of it from this.
+    // An action that began on this very tick was never drawn (an idle that a pick of his follows on the same
+    // puppet step): `before` then stays the one before it.
+    if (s.before === null || s.actionSince !== T) {
+      s.before = { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart };
+      // The starts before this one, newest first (asked by the scene's third owner, Dec 2, 2026, 2:45 PM MT):
+      // each start for as long as the start over it began before its own mix was whole (`beforesAfterStart`
+      // above). A drawer that eases out of a row finds the rows it was still easing out of in it.
+      s.befores = beforesAfterStart([s.before, ...s.befores], T, k, ch.beforesKeepSteps);
+      // The same list kept BEFORES_LONG_STEPS back (the lead's B2549 (3), Dec 7, 2026): `befores` is its head.
+      const long = [];
+      for (const b of [s.before, ...s.beforesLong]) {
+        long.push(b);
+        // Never shorter than `befores` (the lead's B2650 (2), B2651 (1)): it goes on for as long as `befores` goes.
+        if (long.length >= s.befores.length && T - b.since >= BEFORES_LONG_STEPS * k) break;
+      }
+      s.beforesLong = long;
+    }
+    // The line as it stands on this action's first tick (the line's copy is made before any start on a step).
+    // A laugh begun with a row he asked for on this step (the game's own laugh): that row, which the talk lays
+    // from the tick before this one and his line's copy takes at his next step; without it the record held the
+    // row BEFORE it (MEASURED Dec 8, 2026, seed 1987, Vince's laugh of tick 19,696 with D2.r04: A9.32).
+    s.lineAtStart = askedNow ?? s.lineId ?? s.lastLineId ?? null;
+    s.lineSinceAtStart = askedNow !== null ? T - 1 : s.lineSince;
+    let v = 0;
+    if (def.variants > 1) {
+      // A run of the laugh begun by the row's beats (below) draws from a stream nothing else reads (B1920 (2)), as
+      // his rest's own draw does (B237 (3)): the game never asked for that run, and no other draw of the night
+      // moves by it. MEASURED on 2fbdb30f, seed 3: with those runs drawing from `.variant`, Sal's seven sips
+      // after tick 45,000 took variants 3, 3, 2, 3, 2, 2, 3 where the night without them takes 1, 1, 2, 1, 3, 1, 2.
+      v = ctx.random.stream(byBeats ? `${ch.unit}.laughbeats` : `${ch.unit}.variant`).int(def.variants);
+      if (v === s.lastVariant[name]) v = (v + 1) % def.variants;
+    }
+    // B752: a push the run squeezed (`ticks` given) is drawn as a variant whose release can be drawn in those
+    // ticks. Only where the engine's ticks are the length of what is drawn: a man with `clipSteps` draws his
+    // performance at its own length and is left his pick.
+    if (ticks !== undefined && !options.clipSteps) v = pushVariantFor(name, v, Math.max(k, Math.floor(ticks / k) * k));
+    if (name !== "idle") s.lastVariant[name] = v;
+    // The action is a stand-in for a part (CONTRACT.md, F): his own folder flags it, the id written out.
+    ch.flags.action(name, v);
+    // His idle's own draw (B237 (3)): a number from a stream nothing else reads, so no other draw of the night
+    // moves. A drawer that has idle performances of its own (the built man's rows whose `shows` is empty) plays
+    // row `idlePick % rows` from `actionSince`. The number is moved on until its step from the one before is
+    // divided by none of 2, 3, 5, 7, 11 and 13: then `% rows` never gives the same row twice running, for any
+    // count of rows from 2 to 16. The stand-in does not read it: his idle is his rest.
+    if (name === "idle") s.idlePick = idlePickAfter(s.idlePick, ctx.random.stream(`${ch.unit}.idle`).int(IDLE_PICKS));
+    s.action = name;
+    s.variant = v;
+    s.args = args;
+    s.actionSince = T;
+    // An action ends on a puppet step.
+    // The caller says whose action it is and which variant was picked (the lead, B191): an action he picks on
+    // his own then takes the seconds of the performance drawn for it (the scene's seconds.json), where he has one.
+    const engineTicks = Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args, { unit: ch.unit, variant: v }), ctx)) / k) * k);
+    const variantSeconds = def.seconds(args, { unit: ch.unit, variant: v });
+    const baseSeconds = def.seconds(args);
+    const squeezed = ticks !== undefined && ticks < ticksOf(baseSeconds, ctx);
+    const holdTicks = !squeezed && variantSeconds > baseSeconds ? Math.max(engineTicks, Math.floor(ticksOf(variantSeconds, ctx) / k) * k) : engineTicks;
+    s.actionUntil = T + holdTicks;
+    let busyTicks = engineTicks;
+    if (ctx.config.game.orderedRowsWhole === true) {
+      // THE ROWS WHOLE (the lead's ruling of Dec 2, 2026, 3:38 PM MT, his item 116; the manager's M78): an
+      // action the game orders of a man who has a built row lasts the row's own length where that is longer
+      // (the scene's seconds.json, through `rowSeconds`: by place and count where the table has it, else the
+      // variant's); where the built row is shorter, the engine's
+      // seconds stand. No row is shortened or sped up. `engineUntil` is written only with the key true.
+      s.engineUntil = T + engineTicks;
+      const draw = name === "deal the draw" || name === "dealer draws" ? (() => { const pc = placeAndCount(args, me); return drawRoundOf(world.game.view, pc.place, pc.count); })() : undefined;
+      const built = def.kind === "game" && gatesByRows ? rowSeconds(ch.unit, name, v, args, me, draw) : null;
+      if (built !== null) {
+        const builtTicks = Math.max(engineTicks, Math.max(k, Math.floor(ticksOf(built, ctx) / k) * k));
+        busyTicks = builtTicks;
+        s.actionUntil = T + Math.max(holdTicks, builtTicks);
+      }
+    }
+    s.busyUntil = def.kind === "game" ? T + busyTicks : null;
+    if (options.clipSteps && name !== "idle") {
+      // B520 (2): the action lasts as long as the performance drawn for it. `busyUntil` (above) is not moved.
+      const steps = options.clipSteps(s, k);
+      if (steps !== null && Number.isFinite(steps) && steps >= 1) s.actionUntil = T + Math.floor(steps) * k;
+    }
+    if (def.look) {
+      const target = def.look === "arg0" ? String(args.find((a) => typeof a === "string") ?? "pot") : def.look;
+      look(s, target === me ? "cards" : target, T, s.actionUntil - T, world, ctx, k);
+    }
+  };
+
+  /** The places other folders read as plain data: where his head, mouth and hands are from this puppet step to the next. */
+  const places = (s: ManState, T: number, world: World, ctx: Ctx): void => {
+    const pose = poseOf(s, T, world.seed, ch, ctx.config);
+    s.head = tidy3(pose.head);
+    s.mouth = tidy3(pose.mouth);
+    s.handL = tidy3(pose.handL);
+    s.handR = tidy3(pose.handR);
+  };
+
+  const MAX_REACTIVE_LAUGHS_PER_NIGHT = 4;
+  type LaughMemory = { lastLaughRow: string | null; pendingLaugh: boolean; laughsThisNight: number; lastLaughRowAt: Map<string, number>; seenScriptedStarts: Set<number> };
+  const laughMem = new WeakMap<World, LaughMemory>();
+  const laughOf = (world: World): LaughMemory => {
+    let m = laughMem.get(world);
+    if (!m) {
+      m = { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map(), seenScriptedStarts: new Set() };
+      laughMem.set(world, m);
+    }
+    return m;
+  };
+  const init = (world: World, ctx: Ctx): void => {
+    laughMem.set(world, { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map(), seenScriptedStarts: new Set() });
+    const s = world.men[me];
+    const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
+    s.lookPoint = lookPointOf("You", ch, s, world, ctx);
+    s.lookFromPoint = aheadOf(ch, ctx.config);
+    s.lookFromEyes = aheadOf(ch, ctx.config);
+    s.lookFromStand = aheadOf(ch, ctx.config);
+    s.lookFromShoulders = aheadOf(ch, ctx.config);
+    s.lookAt = "You";
+    s.lookUntil = ticksOf(1.5, ctx);
+    start(s, "idle", [], 0, world, ctx, k);
+    const wait = ctx.random.stream(`${ch.unit}.business`);
+    s.nextBusinessAt = ticksOf(wait.range(ch.businessSeconds[0] * 0.3, ch.businessSeconds[1] * 0.6), ctx);
+    if (writesPlaces) places(s, 0, world, ctx);
+  };
+
+  const step = (world: World, _inputs: Inputs, tick: number, ctx: Ctx): void => {
+    if (!Number.isFinite(tick) || tick < 0 || tick > 1e12) return;
+    const s = world.men[me];
+    const view = world.game.view;
+    const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
+    const T = tick + 1;
+
+    // Self-heal externally corrupted action or non-finite state fields so the next valid tick recovers cleanly.
+    if (!hasAction(s.action)) {
+      s.action = "idle";
+      s.actionSince = T;
+      s.actionUntil = T;
+    }
+    if (!Number.isFinite(s.actionSince)) s.actionSince = 0;
+    if (!Number.isFinite(s.actionUntil)) s.actionUntil = s.actionSince;
+    if (!Number.isFinite(s.lookSince)) s.lookSince = 0;
+    if (!Number.isFinite(s.lookUntil)) s.lookUntil = T;
+    if (!Number.isFinite(s.nextBusinessAt)) s.nextBusinessAt = T + ticksOf(ch.businessSeconds[0], ctx);
+    const ahead = aheadOf(ch, ctx.config);
+    if (!isFiniteV3(s.lookPoint)) s.lookPoint = [ahead[0], ahead[1], ahead[2]];
+    if (!isFiniteV3(s.lookFromPoint)) s.lookFromPoint = [ahead[0], ahead[1], ahead[2]];
+    if (s.lookFromEyes !== null && !isFiniteV3(s.lookFromEyes)) s.lookFromEyes = null;
+    if (s.lookFromStand !== null && !isFiniteV3(s.lookFromStand)) s.lookFromStand = null;
+    if (s.lookFromShoulders !== null && !isFiniteV3(s.lookFromShoulders)) s.lookFromShoulders = null;
+
+    // What happened this tick waits in his inbox for the next puppet step.
+    if (world.game.happenings.length > 0) {
+      const inHand = view ? view.order.filter((seat) => view.seats[seat].inHand) : [];
+      const seatsIn: readonly SeatName[] = inHand.length > 0 ? inHand : (ctx.config.game.order as SeatName[]);
+      for (const e of world.game.happenings) {
+        if (e.kind === "hand_started") laughOf(world).pendingLaugh = false;
+        for (const r of respond(e, me, { seatsIn }, ctx.config)) s.inbox.push(r);
+      }
+    }
+    // A thing hit him this tick (the things step before the men; kit/13: "The man flinches at once").
+    // The face player blinks on this tick. His pose does not read it, so it is written on the tick itself.
+    for (const h of world.things.happened) if (h.what === "hit" && h.on === me) s.startledAt = tick;
+    // His temper from the shop (the shop steps after the men; CONTRACT.md:18 — each man's scene owns world.men.<man>).
+    if (world.shop.temper) s.temper = world.shop.temper[me];
+    // Who began to speak when (src/scenes/men/saidto.ts): read on every tick, kept outside the world.
+    noteTalk(world);
+    // The line he is saying, from the talk as it stood a tick ago (the talk steps after the men).
+    const mine = world.talk.speaking.find((l) => l.speaker === me && l.cutTick === null && l.endTick > T);
+    // HIS FACE TAKES A ROW UP ON THE TICK HIS STEP FIRST READS IT (the lead's B2279 (2), Dec 7, 2026), not on his
+    // next puppet step: MEASURED on 5609903a, three nights of the page (seeds 2, 1987, 3, the list read), 1,606
+    // plays: his state named a play 2, 3, 4 or 5 ticks after its start tick (378, 397, 398 and 433 plays), so
+    // his face rested through the first 1 to 4 ticks the play stood in the world's talk. Only the take-up leaves
+    // the gate, and only for his face (`faceLineId`, read by src/scenes/men/facerow.ts): `lineId`, the row's
+    // end, his action, his look and everything else of his body keep the puppet step below (tests/men.linewait;
+    // MEASURED with `lineId` itself taken up here: tests/scene.sal.joined read a change of pose between two
+    // puppet steps at tick 13,747, and three rows of tests/men.rowlook read 2 ticks of the look before the row).
+    if (mine) {
+      s.faceLineId = mine.lineId;
+      s.faceLineSince = mine.startTick;
+      s.faceLineUntil = mine.endTick;
+    }
+    if (T % k !== 0) return;
+
+    // ---- a puppet step ----
+    const wasSaying = s.lineId;
+    if (mine) {
+      s.lineId = mine.lineId;
+      s.lineSince = mine.startTick;
+      s.lineUntil = mine.endTick;
+      // Kept after the line ends or is cut: the face player eases out of it and breathes deeper after a laugh.
+      s.lastLineId = mine.lineId;
+    } else {
+      s.lineId = null;
+      s.faceLineId = null;
+    }
+
+    // The happenings, in the order they came. The last action of the game among them is the one he does.
+    const inbox: Response[] = s.inbox;
+    s.inbox = [];
+    const musts: Response[] = [];
+    let may: Response | null = null;
+    let lookTo: string | null | undefined;
+    let cards: string | null = null;
+    for (const r of inbox) {
+      // An action that waits for his cards (ruling B159) is kept, with what it does to his cards, until they have landed.
+      if (r.action && r.when === "cards") {
+        s.awaits = [...s.awaits, { action: r.action, args: r.args ?? [], ...(r.cards ? { cards: r.cards } : {}), since: T }];
+        continue;
+      }
+      // His cards are gone (a new hand, the hand's end, his fold): nothing waits for them any more.
+      if (r.cards === "none" && s.awaits.length > 0) s.awaits = [];
+      if (r.tellOn && !s.tells.includes(r.tellOn)) {
+        s.tells = [...s.tells, r.tellOn];
+        // The tick the word was put on (CONTRACT.md section M). A word already showing keeps its tick.
+        s.tellSince = { ...s.tellSince, [r.tellOn]: T };
+        if (r.tellOn in s.tellUntil) s.tellUntil = Object.fromEntries(Object.entries(s.tellUntil).filter(([word]) => word !== r.tellOn));
+        ch.flags.tell();
+      }
+      if (r.tellOff) {
+        const off = r.tellOff;
+        s.tells = s.tells.filter((t) => t !== off);
+        if (off in s.tellSince) {
+          s.tellUntil = { ...s.tellUntil, [off]: { since: s.tellSince[off], until: T } };
+          s.tellSince = Object.fromEntries(Object.entries(s.tellSince).filter(([word]) => word !== off));
+        }
+      }
+      if (r.cards) cards = r.cards;
+      if (r.action) {
+        if (r.must) musts.push(r);
+        else if (!may) may = r;
+      } else if (r.look !== undefined) lookTo = r.look;
+    }
+    // His cards have landed and no action of the game of his is going (the dealer's deal): what waited for
+    // them is his to do now, as an action of the game.
+    const midGame = musts.length > 0 || s.queue.length > 0 || (T < orderedUntil(s) && safeActionOf(s.action).kind === "game");
+    if (s.awaits.length > 0 && !midGame && (hasHisCards(world, me) || T - s.awaits[0].since >= ticksOf(CARDS_WAIT_AT_MOST_SECONDS, ctx))) {
+      for (const a of s.awaits) {
+        musts.push({ action: a.action, args: a.args, must: true });
+        if (a.cards) cards = a.cards;
+      }
+      s.awaits = [];
+    }
+    // The act that goes with the line he begins to say, when the game asks nothing of him on this step.
+    const act = s.lineId !== null && s.lineId !== wasSaying ? ch.flags.acts[s.lineId] : undefined;
+    if (act && !may) may = { action: act.action };
+    const free = s.queue.length === 0 && (s.action === "idle" || T >= orderedUntil(s) || safeActionOf(s.action).kind !== "game");
+    const lm = laughOf(world);
+    // A laugh of his said in a moment counts among his laughs of the night and is the row he said last, under the
+    // pool's own id of its sound (B4826 (3); `laughPoolRowOf`), so the pick below never says that sound next. What
+    // the player had loaded at the row's start (`notLoaded`) is not read (the lead's B4842 (3)): the count is the
+    // same on every machine.
+    const saidRow = mine && mine.momentId !== null && !lm.seenScriptedStarts.has(mine.startTick) ? laughPoolRowOf(world, me, mine.lineId) : null;
+    // SCRATCH VARIANT D (all but line 711) (B5657 (2), a trace, not a mend): for a row the pool did not hold by the line's own id (the rows this
+    // merge newly counts) only the marked statements are done; a row counted before the merge is done whole, as before.
+    const wasCounted = !!mine && saidRow === mine.lineId;
+    if (mine && saidRow) {
+      lm.seenScriptedStarts.add(mine.startTick);
+      if (wasCounted || true) lm.laughsThisNight++;
+      if (wasCounted || false) lm.lastLaughRow = saidRow;
+      if (wasCounted || true) lm.lastLaughRowAt.set(saidRow, mine.startTick);
+    }
+    if (musts.length > 0 && may?.action === "laugh") lm.pendingLaugh = true;
+    if (musts.length === 0 && free && !may && lm.pendingLaugh) {
+      lm.pendingLaugh = false;
+      if (lm.laughsThisNight < MAX_REACTIVE_LAUGHS_PER_NIGHT) may = { action: "laugh" };
+    }
+    if (musts.length > 0) {
+      // An action of the game cuts what he is doing. Two of them on one step (he tops up, then he calls) are done one after the other.
+      const seconds = musts.map((r) => safeActionOf(r.action as string).seconds(r.args ?? []));
+      const totalSeconds = seconds.reduce((a, b) => a + b, 0);
+      const squeeze = totalSeconds > 0 ? runMostSeconds(seconds) / totalSeconds : 1;
+      const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * squeeze, ctx) }));
+      // THE ROWS WHOLE: inside the built row of an action the game ordered, a new order does not cut it. It
+      // waits in his queue behind what waits there already, and starts when the row is whole. None is dropped.
+      // And an order that waits there is never thrown away by a later one: what waited goes first.
+      const keeps = ctx.config.game.orderedRowsWhole === true && gatesByRows;
+      const curDraw = s.action === "deal the draw" || s.action === "dealer draws" ? (() => { const pc = placeAndCount(s.args, me); return drawRoundOf(world.game.view, pc.place, pc.count); })() : undefined;
+      const inRow = keeps && T < s.actionUntil && safeActionOf(s.action).kind === "game" && rowSeconds(ch.unit, s.action, s.variant, s.args, me, curDraw) !== null;
+      if (inRow) {
+        s.queue = [...s.queue, ...run];
+      } else {
+        const all = keeps ? [...s.queue, ...run] : run;
+        s.queue = all.slice(1);
+        start(s, all[0].action, all[0].args, T, world, ctx, k, all[0].ticks);
+      }
+      if (cards) s.cards = cards;
+    } else if (T >= orderedUntil(s) && s.queue.length > 0) {
+      const next = s.queue[0];
+      s.queue = s.queue.slice(1);
+      start(s, next.action, next.args, T, world, ctx, k, next.ticks);
+      if (cards) s.cards = cards;
+    } else if (free && may?.action) {
+      const fromAct = Boolean(act && may.action === act.action);
+      if (may.action === "laugh" && !fromAct) {
+        const lockout = ticksOf(ctx.config.talk.betweenCausesSeconds, ctx);
+        const lineBusy =
+          world.talk.speaking.some((l) => l.cutTick === null && l.endTick > T) ||
+          world.talk.coming.some((l) => l.speaker === me && l.cutTick === null && l.startTick <= T + lockout);
+        const pool = laughRowsFor(world, me).shipped;
+        const offLockout = pool.filter((id) => {
+          const prev = lm.lastLaughRowAt.get(id);
+          return prev === undefined || T - prev >= lockout;
+        });
+        const choices = offLockout.length >= 2 && lm.lastLaughRow ? offLockout.filter((id) => id !== lm.lastLaughRow) : offLockout;
+        const rowId =
+          lm.laughsThisNight < MAX_REACTIVE_LAUGHS_PER_NIGHT && !lineBusy && choices.length > 0
+            ? choices[ctx.random.stream(`${ch.unit}.laugh`).int(choices.length)]
+            : null;
+        if (rowId && sayLine(world, rowId)) {
+          lm.lastLaughRow = rowId;
+          lm.lastLaughRowAt.set(rowId, T);
+          lm.laughsThisNight++;
+          start(s, "laugh", may.args ?? [], T, world, ctx, k);
+        } else {
+          start(s, "lean back", ["pleased"], T, world, ctx, k);
+        }
+      } else {
+        start(s, may.action, may.args ?? [], T, world, ctx, k);
+        if (fromAct && act) act.flag();
+      }
+      if (cards) s.cards = cards;
+      if (may.look) look(s, may.look, T, s.actionUntil - T, world, ctx, k);
+    } else if (cards && cards !== s.cards) {
+      // His cards came or went with no action of his own: his hands find their new rest.
+      if (T >= s.actionUntil) start(s, "idle", [], T, world, ctx, k);
+      s.cards = cards;
+    }
+    // Sal's shop serve (B368): keyed on `world.shop.serve`. Game actions (`musts`) always take precedence
+    // and can cut `"serve"` at any tick; when Sal is free and a serve is active, he runs `"serve"` until
+    // `world.shop.serve` clears.
+    if (me === "Sal") {
+      const shopServe = world.shop?.serve ?? null;
+      if (shopServe) {
+        if (s.action === "serve") {
+          if (s.actionUntil <= T) s.actionUntil = T + k;
+          if (s.args[0] !== shopServe.uid || s.args[1] !== shopServe.phase) {
+            s.args = [shopServe.uid, shopServe.phase];
+          }
+          // B385 2(d) & B388 #5: during the last third of the slide up to set-down (`downTick`),
+          // Sal's eyes go to the served thing's place on the felt, then return to the player as his hand lets go.
+          if (shopServe.phase === "sliding") {
+            const thing = servedThingOf(world.things.list, shopServe);
+            const way = thing ? serveWayOf(world.things.list, thing) : null;
+            if (way && !way.byFloor) {
+              const lastThirdStart = way.fromTick + Math.floor((way.downTick - way.fromTick) * (2 / 3));
+              if (T >= lastThirdStart && T <= way.downTick) {
+                look(s, "serve_thing", T, k * 4, world, ctx, k);
+              } else if (T > way.downTick && s.lookAt === "serve_thing") {
+                look(s, "You", T, ticksOf(1.2, ctx), world, ctx, k);
+              }
+            }
+          }
+        } else if (musts.length === 0 && free) {
+          start(s, "serve", [shopServe.uid, shopServe.phase], T, world, ctx, k);
+        }
+      } else if (s.action === "serve") {
+        // B3114: the shop ends its serve on the tick the thing comes to rest, and his hand and his trunk are then
+        // still out over the felt (MEASURED, night.later seed 1987, clippers: his rest began 59 ticks before the
+        // serve's plan had him home, and the drawn crown stepped 272.1 mm in one tick). He stays in "serve" until
+        // the plan, made again from the thing's kept numbers, has him home (../built/serve.ts `serveAfterOf`).
+        // An action of the game cuts it as before.
+        if (serveAfterOf(world.things.list, T) === null) start(s, "idle", [], T, world, ctx, k);
+        else if (s.actionUntil <= T) s.actionUntil = T + k;
+      }
+    }
+    // A man does not speak with the glass or his hand at his mouth (the lead's ruling B231, a trial, and his
+    // word of Dec 2, 2026, 2:27 PM MT). On the puppet step a line of his own starts while a sip, a puff with
+    // the hand or a peanut he picked himself still runs, it is cut as an action of the game cuts it (above):
+    // what comes in its place, here his rest, starts from where his hands are now. A puff with the cigar in
+    // his teeth and the deck are left alone (kit/14-FACES.md, section 3, Sal's row: "He talks around it").
+    if (s.lineId !== null && s.lineId !== wasSaying && cutByHisOwnLine(s.action, s.variant) && s.actionSince < T && T < s.actionUntil) start(s, "idle", [], T, world, ctx, k);
+    // THE BODY'S LAUGH BY THE ROW'S BEATS (src/scenes/men/laughs.ts): while a row of the table sounds and no
+    // action of the game holds him (and Sal serves nothing), his laugh begins by its first beat, runs of the
+    // clip follow one another while a beat is still to come, and it is over by its last beat; where the row
+    // ends or is cut under a laugh, the laugh ends with it.
+    {
+      const span = laughSpanOf(s.lineId);
+      const laughing = s.action === "laugh" && T < s.actionUntil;
+      // (While a look at his cards waits for them he is busy for the game, below: no action of his own begins
+      // under that wait. On the join's tree a laugh kept for later is asked for there, MEASURED seed 2 tick 4068,
+      // Donnie, D1.r02; the laugh is then laid over his rest, src/scenes/men/laughover.ts.)
+      const held = musts.length > 0 || s.queue.length > 0 || s.awaits.length > 0 || s.action === "serve" || (safeActionOf(s.action).kind === "game" && T < s.actionUntil);
+      if (span !== null && !held) {
+        const step = laughStepOf(span, T - s.lineSince, laughing);
+        if (step === "start") {
+          byBeats = true;
+          try {
+            start(s, "laugh", [], T, world, ctx, k);
+          } finally {
+            byBeats = false;
+          }
+        }
+        else if (step === "stop") start(s, "idle", [], T, world, ctx, k);
+      } else if (s.lineId === null && wasSaying !== null && laughing && laughSpanOf(wasSaying) !== null) {
+        start(s, "idle", [], T, world, ctx, k);
+      }
+    }
+    if (T >= s.actionUntil && s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
+    // While a look at his cards waits for them he is busy for the game: no step of his comes before it.
+    if (s.awaits.length > 0 && (s.busyUntil === null || s.busyUntil < T + k)) s.busyUntil = T + k;
+
+    // ---- the player moves: his head or a hand is somewhere else than a step ago ----
+    const handsFinite = isFiniteV3(world.hands.head.p) && isFiniteV3(world.hands.left.wrist.p) && isFiniteV3(world.hands.right.wrist.p);
+    if (handsFinite) {
+      const body = [world.hands.head.p, world.hands.left.wrist.p, world.hands.right.wrist.p].flatMap((p) => tidy3([p[0], p[1], p[2]]));
+      if (s.playerAt.length === body.length) {
+        for (let i = 0; i < body.length; i += 3) if (Math.hypot(body[i] - s.playerAt[i], body[i + 1] - s.playerAt[i + 1], body[i + 2] - s.playerAt[i + 2]) > PLAYER_MOVES_M) s.playerMovedAt = T;
+      }
+      s.playerAt = body;
+    }
+    // Eyes that are on the player follow him.
+    if (s.playerMovedAt === T && s.lookAt === "You") look(s, "You", T, 0, world, ctx, k);
+    const playerMoved = s.playerMovedAt !== null && T - s.playerMovedAt <= ticksOf(PLAYER_HOLDS_EYES_SECONDS, ctx);
+
+    // ---- where he looks ----
+    const acting = T < s.actionUntil && s.action !== "idle";
+    const lookStream = ctx.random.stream(`${ch.unit}.look`);
+    const second = ctx.clock.tickHz;
+    // ONE LOOK WHILE A MAN'S OWN ROW SOUNDS (the lead's B1694 (4), Dec 6, 2026: the men's e099d8e3 and the
+    // heads' 07542430 written as one).
+    //   WHOM: the men's `saidToOf` (src/scenes/men/saidto.ts; B1512 (3), B1520 (2), B1524 (2), (3)), one answer
+    //     for the three men: the seat, a man, or the table (he looks from one to another, `tableLookOf`).
+    //     Null (a row said to himself, a row not in the script): the puppet's old rule below.
+    //   WHEN: the heads' span (B1580 (5)): from the head's lead (10 ticks at least) before the row's first
+    //     letter to its last letter. So the look begins before the row does, while it is still coming, and a
+    //     row said to the table counts its round from the span's first tick. A row with no letters' times
+    //     (the sounds and the cues, a line without them) has the row's own ticks for its span.
+    //   OUTSIDE THE SPAN, while the row sounds (a laugh before the first letter's lead, the ticks after the
+    //     last letter): the men's rule as it was: the one it is said to to the row's last tick, the table's
+    //     round counted from the row's first tick until the span begins.
+    //   UNDER AN ACTION: one of his own that has a look keeps it; under one that takes the hands and not the
+    //     head he glances at that one and goes back (`glanceOf`).
+    const ownLineLead = Math.max(10, ticksOf(ctx.config.faces.live.headDelaySeconds + ctx.config.faces.live.headSeconds, ctx));
+    /** The span of a row begun on `startTick`: the tick the look begins on and the row's last letter's tick. */
+    const spanOf = (lineId: string, startTick: number, endTick: number): { from: number; last: number } => {
+      const row = LINE.get(lineId);
+      const wt = row && row.kind === "line" ? wordTimesOf(lineId) : null;
+      if (wt && wt.length > 0) return { from: startTick + Math.round(wt[0].start * second) - ownLineLead, last: startTick + Math.round(wt[wt.length - 1].end * second) };
+      return { from: startTick, last: endTick };
+    };
+    const saidTo = s.lineId !== null ? saidToOf(world, me, s.lineId, s.lineSince) : null;
+    // The next row of his that is coming, where none of his sounds: its span may have begun.
+    const coming = s.lineId === null && !acting ? world.talk.coming.find((l) => l.speaker === me && l.cutTick === null) : undefined;
+    const comingSpan = coming ? spanOf(coming.lineId, coming.startTick, coming.endTick) : null;
+    const comingTo = coming && comingSpan && T >= comingSpan.from && T <= comingSpan.last ? saidToOf(world, me, coming.lineId, coming.startTick) : null;
+    if (saidTo !== null) {
+      const own = safeActionOf(s.action).look;
+      if (acting && HANDS_ACTIONS.includes(s.action)) {
+        const glance = saidTo === "table" ? null : glanceOf(T - s.lineSince, s.lineUntil - T, s.lookAt === saidTo, T - s.lookSince, s.lookSince > s.lineSince && s.lookSince > s.actionSince);
+        if (glance === "glance") look(s, saidTo, T, GLANCE_TICKS, world, ctx, k);
+        else if (glance === "back" && own) {
+          const target = own === "arg0" ? String(s.args.find((a) => typeof a === "string") ?? "pot") : own;
+          look(s, target === me ? "cards" : target, T, s.actionUntil - T, world, ctx, k);
+        }
+      } else if (!(acting && own)) {
+        const span = spanOf(s.lineId!, s.lineSince, s.lineUntil);
+        // The table's round: from the span's first tick once the span has begun, from the row's first tick before it.
+        const since = T >= span.from ? span.from : s.lineSince;
+        const one = saidTo === "table" ? tableLookOf(world, me, s.lineSince, T - since, s.lineUntil - since) : saidTo;
+        // The look at his own line is never shorter than a look that nothing else asks for (the faces' owner's line,
+        // carried into this hunk by the lead's B1775 (3)): 1.2 s by his tempo, or to the row's end where that is later.
+        if (s.lookAt !== one) look(s, one, T, Math.max(ticksOf(1.2 * ch.tempo, ctx), s.lineUntil - T), world, ctx, k);
+        else if (s.lookUntil < s.lineUntil) s.lookUntil = s.lineUntil;
+      }
+    } else if (coming && comingSpan && comingTo !== null) {
+      // The row has not begun and its span has: the look goes where the row's first tick will have it.
+      const one = comingTo === "table" ? tableLookOf(world, me, coming.startTick, T - comingSpan.from, coming.endTick - comingSpan.from) : comingTo;
+      if (s.lookAt !== one) look(s, one, T, Math.max(k, coming.endTick - T), world, ctx, k);
+      else if (s.lookUntil < coming.endTick) s.lookUntil = coming.endTick;
+    } else if (lookTo !== undefined && !(acting && safeActionOf(s.action).look)) {
+      look(s, lookTo === me ? "cards" : lookTo, T, ticksOf(1.2 * ch.tempo, ctx), world, ctx, k);
+    } else if (s.lineId !== null && s.lineId !== wasSaying && !acting) {
+      // A row the men's rule leaves alone: one said to himself (C11.05, G5.13: the script's own `to`; his cards), a row not in the script.
+      const to = (LINE.get(s.lineId) as unknown as { to?: string } | undefined)?.to;
+      const target = to === "you" ? "You" : to && isMan(to) && to !== me ? to : to === "himself" ? "cards" : null;
+      if (target) look(s, target, T, s.lineUntil - T, world, ctx, k);
+    } else if (T >= s.lookUntil && !acting) {
+      // Nothing asks for his eyes: the speaker, the player when his hands are at work, his cards on his turn, the pot, another man.
+      const speaker = world.talk.speaking.find((l) => l.speaker !== me && l.cutTick === null && l.endTick > T);
+      // (Not hands.reading: a move the reader is in the middle of reading is not replayed by a script of moves.)
+      const playerBusy = playerMoved || world.hands.left.holds !== null || world.hands.right.holds !== null || view?.turn === "You";
+      // A man who speaks to the player: the others look at him, or at the player to see how he takes it.
+      const toPlayer = speaker ? (LINE.get(speaker.lineId) as unknown as { to?: string } | undefined)?.to === "you" : false;
+      const roll = lookStream.next();
+      let target: string;
+      if (view?.turn === me) target = roll < 0.7 ? "cards" : "pot";
+      else if (speaker && roll < 0.75) target = toPlayer && roll < 0.3 ? "You" : speaker.speaker;
+      else if (playerBusy && roll < ch.watchesPlayer) target = "You";
+      else {
+        const others = MEN.filter((m) => m !== me);
+        const wander = [s.cards === "held" ? "cards" : "table", "pot", "You", others[0], others[1], "glass"];
+        target = lookStream.pick(wander);
+        if (target === s.lookAt) target = wander[(wander.indexOf(target) + 1) % wander.length];
+      }
+      look(s, target, T, ticksOf(lookStream.range(1.2, 3.2) * ch.tempo, ctx), world, ctx, k);
+      void second;
+    }
+
+    // ---- his idle business, when nothing of the game is his to do ----
+    if (s.action === "idle" && T >= s.nextBusinessAt) {
+      const stream = ctx.random.stream(`${ch.unit}.business`);
+      const hisTurn = view?.turn === me;
+      const dealing = view !== null && view !== undefined && (view.stage === "deal" || view.stage === "pot") && ctx.config.game.dealer === me;
+      if (!hisTurn && !dealing && s.lineId === null) {
+        const weights = ch.business.map((b) => b.weight * (b.tell && s.tells.includes(b.tell) ? (b.times ?? 1) : 1));
+        let roll = stream.next() * weights.reduce((a, b) => a + b, 0);
+        let pick = ch.business[0];
+        for (let i = 0; i < ch.business.length; i++) {
+          pick = ch.business[i];
+          roll -= weights[i];
+          if (roll < 0) break;
+        }
+        if (pick && (!options.businessMayBegin || options.businessMayBegin(pick.action, s, T, world, ctx))) start(s, pick.action, [], T, world, ctx, k);
+      }
+      const quick = s.tells.includes("sal_puffs_faster") && me === "Sal" ? 0.4 : 1;
+      s.nextBusinessAt = Math.max(T, s.actionUntil) + ticksOf(stream.range(ch.businessSeconds[0], ch.businessSeconds[1]) * quick, ctx);
+    }
+    // His places are written while he acts and while he settles after; a man who only idles keeps the ones
+    // of his settled pose (his idle life moves them no more than IDLE_PLACES_WITHIN_M), so a night nobody draws is cheap to step.
+    if (writesPlaces && (s.action !== "idle" || T - s.actionSince <= ticksOf(PLACES_SETTLE_SECONDS, ctx) || s.head === undefined)) places(s, T, world, ctx);
+  };
+
+  // The shapes are made and posed in draw.ts, which alone imports three.js; it is loaded only in a browser.
+  let drawer: { draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void } | null = null;
+  const build = async (stage: Stage, ctx: Ctx): Promise<void> => {
+    drawer?.dispose?.();
+    drawer = null;
+    if (options.drawer) {
+      // Ruling B208, 3a: the men's built files of one page have one limit (limit.ts). A drawer that has not
+      // come when it ends is left: the stand-in is drawn, the reason is kept, and whatever that drawer adds
+      // to the stage afterwards is not let in.
+      const limit = limitOf(stage, options.filesTimer);
+      const gate = { open: true };
+      const root = new Proxy(stage.root, {
+        get(to, key) {
+          if (key === "add") return (...things: Parameters<Stage["root"]["add"]>) => (gate.open ? to.add(...things) : to);
+          const value: unknown = Reflect.get(to, key);
+          return typeof value === "function" ? (value as (...a: unknown[]) => unknown).bind(to) : value;
+        },
+      });
+      const pending = Promise.resolve(options.drawer(ch, { ...stage, root }, ctx));
+      const given = await within(pending, limit);
+      if (given) {
+        drawer = given.value;
+        noteDrawn(me, { drawn: "given", why: "" });
+        return;
+      }
+      gate.open = false;
+      void pending.then((late) => late.dispose?.()).catch(() => {});
+      noteDrawn(me, { drawn: "stand-in", why: lateWhy(limit.seconds) });
+    } else noteDrawn(me, { drawn: "stand-in", why: "no built man is given for him" });
+    const buildMan = options.standIn ?? (await import("./draw")).buildMan;
+    drawer = buildMan(ch, stage, ctx);
+  };
+  const draw = (world: Readonly<World>, frame: FrameInfo): void => drawer?.draw(world, frame);
+
+  return { name: ch.unit, slot: "men", init, step, build, draw };
+};

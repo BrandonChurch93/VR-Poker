@@ -1,0 +1,700 @@
+1 | Sal:idle.0@0/null | Vince:idle.0@0/null | Donnie:idle.0@0/null
+4 | Sal:idle.0@0/null | Vince:idle.0@0/null | Donnie:idle.0@0/E1.01
+240 | Sal:idle.0@0/null | Vince:idle.0@0/null | Donnie:idle.0@0/null
+256 | Sal:idle.0@0/E1.02 | Vince:idle.0@0/null | Donnie:idle.0@0/null
+316 | Sal:idle.0@0/null | Vince:idle.0@0/null | Donnie:idle.0@0/null
+364 | Sal:idle.0@0/null | Vince:idle.0@0/null | Donnie:idle.0@0/E1.03
+536 | Sal:idle.0@0/null | Vince:idle.0@0/null | Donnie:idle.0@0/null
+548 | Sal:idle.0@0/E1.04 | Vince:idle.0@0/null | Donnie:idle.0@0/null
+896 | Sal:idle.0@0/null | Vince:idle.0@0/null | Donnie:idle.0@0/null
+912 | Sal:idle.0@0/E1.05 | Vince:idle.0@0/null | Donnie:idle.0@0/null
+964 | Sal:idle.0@0/null | Vince:idle.0@0/null | Donnie:idle.0@0/null
+1012 | Sal:idle.0@0/null | Vince:nod.0@1012/E1.06 | Donnie:idle.0@0/null
+1056 | Sal:idle.0@0/null | Vince:nod.0@1012/null | Donnie:idle.0@0/null
+1068 | Sal:puff his cigar.0@1068/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+1072 | Sal:idle.0@1072/E1.07 | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+1216 | Sal:idle.0@1072/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+1232 | Sal:idle.0@1072/null | Vince:idle.0@1068/null | Donnie:idle.0@0/E1.08
+1376 | Sal:idle.0@1072/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+1424 | Sal:idle.0@1072/E1.09 | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+1532 | Sal:idle.0@1072/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+1544 | Sal:idle.0@1072/null | Vince:idle.0@1068/null | Donnie:idle.0@0/E1.10
+1648 | Sal:idle.0@1072/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+1696 | Sal:idle.0@1072/null | Vince:idle.0@1068/E1.11 | Donnie:idle.0@0/null
+1752 | Sal:idle.0@1072/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+1780 | Sal:lean back.1@1780/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+1868 | Sal:idle.0@1868/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+1876 | Sal:idle.0@1868/null | Vince:idle.0@1068/null | Donnie:idle.0@0/E1.12
+1988 | Sal:idle.0@1868/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+2004 | Sal:idle.0@1868/E1.13 | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+2080 | Sal:call the ante.0@2080/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+2104 | Sal:idle.0@2104/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+2124 | Sal:idle.0@2104/E1.14 | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+2388 | Sal:idle.0@2104/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+2400 | Sal:idle.0@2104/null | Vince:idle.0@1068/E1.19 | Donnie:idle.0@0/null
+2512 | Sal:idle.0@2104/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+2524 | Sal:idle.0@2104/null | Vince:idle.0@1068/null | Donnie:idle.0@0/E1.20
+2552 | Sal:lean back.2@2552/null | Vince:idle.0@1068/null | Donnie:idle.0@0/E1.20
+2640 | Sal:idle.0@2640/null | Vince:idle.0@1068/null | Donnie:idle.0@0/E1.20
+2660 | Sal:idle.0@2640/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+2676 | Sal:idle.0@2640/E1.21 | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+2796 | Sal:idle.0@2640/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+2844 | Sal:idle.0@2640/E1.22 | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+3096 | Sal:idle.0@2640/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+3144 | Sal:idle.0@2640/E1.23 | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+3220 | Sal:idle.0@2640/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+3224 | Sal:idle.0@2640/E2.01 | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+3508 | Sal:idle.0@2640/null | Vince:idle.0@1068/null | Donnie:idle.0@0/null
+3512 | Sal:idle.0@2640/null | Vince:idle.0@1068/null | Donnie:ante.2@3512/null
+3524 | Sal:idle.0@2640/null | Vince:idle.0@1068/null | Donnie:ante.2@3512/D4.05
+3540 | Sal:idle.0@2640/null | Vince:ante.2@3540/null | Donnie:ante.2@3512/D4.05
+3572 | Sal:ante.1@3572/null | Vince:ante.2@3540/null | Donnie:ante.2@3512/D4.05
+3608 | Sal:ante.1@3572/null | Vince:ante.2@3540/null | Donnie:idle.0@3608/D4.05
+3624 | Sal:lean back.0@3624/null | Vince:ante.2@3540/null | Donnie:idle.0@3608/D4.05
+3664 | Sal:lean back.0@3624/null | Vince:idle.0@3664/null | Donnie:idle.0@3608/null
+3712 | Sal:idle.0@3712/null | Vince:idle.0@3664/D4.03 | Donnie:idle.0@3608/null
+3796 | Sal:idle.0@3712/null | Vince:idle.0@3664/null | Donnie:idle.0@3608/null
+3836 | Sal:shuffle.0@3836/null | Vince:idle.0@3664/null | Donnie:idle.0@3608/null
+3840 | Sal:shuffle.0@3836/D1.05 | Vince:idle.0@3664/null | Donnie:idle.0@3608/null
+3940 | Sal:shuffle.0@3836/D1.05 | Vince:idle.0@3664/null | Donnie:fix his hair.2@3940/null
+4024 | Sal:shuffle.0@3836/D1.05 | Vince:idle.0@3664/null | Donnie:idle.0@4024/null
+4064 | Sal:idle.0@4064/D1.05 | Vince:idle.0@3664/null | Donnie:idle.0@4024/null
+4072 | Sal:idle.0@4064/null | Vince:idle.0@3664/null | Donnie:idle.0@4024/null
+4088 | Sal:idle.0@4064/null | Vince:idle.0@3664/D1.06 | Donnie:idle.0@4024/null
+4104 | Sal:sip.1@4104/null | Vince:idle.0@3664/D1.06 | Donnie:idle.0@4024/null
+4144 | Sal:sip.1@4104/null | Vince:idle.0@3664/null | Donnie:idle.0@4024/null
+4160 | Sal:idle.0@4160/D1.07 | Vince:idle.0@3664/null | Donnie:idle.0@4024/null
+4296 | Sal:idle.0@4160/null | Vince:idle.0@3664/null | Donnie:idle.0@4024/null
+4312 | Sal:deal.1@4312/null | Vince:idle.0@3664/null | Donnie:idle.0@4024/D1.r02
+4360 | Sal:deal.1@4312/null | Vince:idle.0@3664/null | Donnie:idle.0@4024/null
+4576 | Sal:deal.1@4312/null | Vince:idle.0@3664/null | Donnie:look at his cards.1@4576/null
+4600 | Sal:idle.0@4600/null | Vince:look at his cards.1@4600/null | Donnie:look at his cards.1@4576/null
+4612 | Sal:look at his cards.1@4612/null | Vince:look at his cards.1@4600/null | Donnie:look at his cards.1@4576/null
+4664 | Sal:look at his cards.1@4612/null | Vince:look at his cards.1@4600/null | Donnie:idle.0@4664/null
+4680 | Sal:look at his cards.1@4612/null | Vince:idle.0@4680/null | Donnie:idle.0@4664/null
+4692 | Sal:idle.0@4692/null | Vince:idle.0@4680/null | Donnie:idle.0@4664/null
+4824 | Sal:idle.0@4692/null | Vince:idle.0@4680/null | Donnie:knock.1@4824/null
+4836 | Sal:idle.0@4692/null | Vince:idle.0@4680/null | Donnie:knock.1@4824/A6.11
+4888 | Sal:sip.2@4888/null | Vince:idle.0@4680/null | Donnie:knock.1@4824/A6.11
+4908 | Sal:sip.2@4888/null | Vince:idle.0@4680/null | Donnie:idle.0@4908/A6.11
+5012 | Sal:sip.2@4888/null | Vince:lean in.0@5012/null | Donnie:idle.0@4908/A6.11
+5024 | Sal:idle.0@5024/E2.02 | Vince:lean in.0@5012/null | Donnie:idle.0@4908/null
+5092 | Sal:idle.0@5024/E2.02 | Vince:idle.0@5092/null | Donnie:idle.0@4908/null
+5324 | Sal:idle.0@5024/B1.01 | Vince:idle.0@5092/null | Donnie:idle.0@4908/null
+5400 | Sal:idle.0@5024/null | Vince:idle.0@5092/null | Donnie:idle.0@4908/null
+5404 | Sal:idle.0@5024/null | Vince:knock.1@5404/null | Donnie:idle.0@4908/null
+5432 | Sal:idle.0@5024/null | Vince:knock.1@5404/null | Donnie:eat a peanut.0@5432/null
+5448 | Sal:idle.0@5024/null | Vince:knock.1@5404/A6.05 | Donnie:eat a peanut.0@5432/null
+5468 | Sal:idle.0@5024/null | Vince:idle.0@5468/A6.05 | Donnie:eat a peanut.0@5432/null
+5496 | Sal:idle.0@5024/null | Vince:idle.0@5468/null | Donnie:eat a peanut.0@5432/null
+5500 | Sal:idle.0@5024/null | Vince:idle.0@5468/null | Donnie:idle.0@5500/null
+5540 | Sal:idle.0@5024/null | Vince:idle.0@5468/B7.01 | Donnie:idle.0@5500/null
+5564 | Sal:knock.0@5564/null | Vince:idle.0@5468/B7.01 | Donnie:idle.0@5500/null
+5604 | Sal:idle.0@5604/null | Vince:idle.0@5468/B7.01 | Donnie:idle.0@5500/null
+5628 | Sal:idle.0@5604/A6.04 | Vince:idle.0@5468/null | Donnie:idle.0@5500/null
+5772 | Sal:idle.0@5604/null | Vince:idle.0@5468/null | Donnie:idle.0@5500/null
+5784 | Sal:idle.0@5604/A5.01 | Vince:idle.0@5468/null | Donnie:idle.0@5500/null
+5872 | Sal:idle.0@5604/null | Vince:idle.0@5468/null | Donnie:idle.0@5500/null
+5964 | Sal:deal the draw.0@5964/null | Vince:idle.0@5468/null | Donnie:ask for cards.1@5964/null
+5976 | Sal:deal the draw.0@5964/null | Vince:idle.0@5468/null | Donnie:ask for cards.1@5964/A5.13
+6016 | Sal:deal the draw.0@5964/null | Vince:idle.0@5468/null | Donnie:ask for cards.1@5964/null
+6044 | Sal:idle.0@6044/null | Vince:idle.0@5468/null | Donnie:ask for cards.1@5964/null
+6064 | Sal:idle.0@6044/null | Vince:idle.0@5468/null | Donnie:fix his hair.0@6064/null
+6068 | Sal:idle.0@6044/E2.04 | Vince:idle.0@5468/null | Donnie:fix his hair.0@6064/null
+6148 | Sal:idle.0@6044/E2.04 | Vince:idle.0@5468/null | Donnie:idle.0@6148/null
+6208 | Sal:deal the draw.0@6208/E2.04 | Vince:idle.0@5468/null | Donnie:idle.0@6148/null
+6288 | Sal:idle.0@6288/E2.04 | Vince:idle.0@5468/null | Donnie:idle.0@6148/null
+6376 | Sal:idle.0@6288/A5.28 | Vince:idle.0@5468/null | Donnie:idle.0@6148/null
+6456 | Sal:idle.0@6288/null | Vince:idle.0@5468/null | Donnie:idle.0@6148/null
+6460 | Sal:deal the draw.0@6460/null | Vince:ask for cards.0@6460/null | Donnie:idle.0@6148/null
+6492 | Sal:deal the draw.0@6460/null | Vince:ask for cards.0@6460/null | Donnie:sip.2@6492/null
+6504 | Sal:deal the draw.0@6460/null | Vince:ask for cards.0@6460/A5.07 | Donnie:sip.2@6492/null
+6540 | Sal:idle.0@6540/null | Vince:ask for cards.0@6460/A5.07 | Donnie:sip.2@6492/null
+6552 | Sal:idle.0@6540/null | Vince:ask for cards.0@6460/null | Donnie:sip.2@6492/null
+6556 | Sal:idle.0@6540/null | Vince:idle.0@6556/null | Donnie:sip.2@6492/null
+6596 | Sal:dealer draws.0@6596/null | Vince:idle.0@6556/null | Donnie:sip.2@6492/null
+6608 | Sal:dealer draws.0@6596/A5.22 | Vince:idle.0@6556/null | Donnie:sip.2@6492/null
+6644 | Sal:dealer draws.0@6596/A5.22 | Vince:idle.0@6556/null | Donnie:idle.0@6644/null
+6676 | Sal:idle.0@6676/A5.22 | Vince:idle.0@6556/null | Donnie:idle.0@6644/null
+6708 | Sal:idle.0@6676/null | Vince:idle.0@6556/null | Donnie:idle.0@6644/null
+6752 | Sal:idle.0@6676/E2.05 | Vince:idle.0@6556/null | Donnie:idle.0@6644/null
+7068 | Sal:idle.0@6676/null | Vince:idle.0@6556/null | Donnie:knock.2@7068/null
+7080 | Sal:idle.0@6676/null | Vince:idle.0@6556/null | Donnie:knock.2@7068/A6.08
+7120 | Sal:idle.0@6676/null | Vince:idle.0@6556/null | Donnie:knock.2@7068/null
+7128 | Sal:idle.0@6676/null | Vince:idle.0@6556/null | Donnie:idle.0@7128/null
+7172 | Sal:idle.0@6676/A3.01 | Vince:idle.0@6556/null | Donnie:idle.0@7128/null
+7236 | Sal:idle.0@6676/A3.01 | Vince:idle.0@6556/null | Donnie:eat a peanut.0@7236/null
+7304 | Sal:idle.0@6676/A3.01 | Vince:idle.0@6556/null | Donnie:idle.0@7304/null
+7320 | Sal:idle.0@6676/null | Vince:idle.0@6556/null | Donnie:idle.0@7304/null
+7456 | Sal:idle.0@6676/B1.03 | Vince:idle.0@6556/null | Donnie:idle.0@7304/null
+7548 | Sal:idle.0@6676/B1.03 | Vince:idle.0@6556/null | Donnie:play with his chain.0@7548/null
+7564 | Sal:idle.0@6676/null | Vince:idle.0@6556/null | Donnie:play with his chain.0@7548/null
+7576 | Sal:idle.0@6676/null | Vince:knock.2@7576/null | Donnie:play with his chain.0@7548/null
+7624 | Sal:idle.0@6676/null | Vince:knock.2@7576/A6.07 | Donnie:idle.0@7624/null
+7660 | Sal:idle.0@6676/null | Vince:idle.0@7660/A6.07 | Donnie:idle.0@7624/null
+7712 | Sal:knock.2@7712/null | Vince:idle.0@7660/null | Donnie:idle.0@7624/null
+7724 | Sal:knock.2@7712/A6.01 | Vince:idle.0@7660/null | Donnie:idle.0@7624/null
+7752 | Sal:idle.0@7752/A6.01 | Vince:idle.0@7660/null | Donnie:idle.0@7624/null
+7772 | Sal:idle.0@7752/null | Vince:idle.0@7660/null | Donnie:idle.0@7624/null
+7804 | Sal:call for the cards.0@7804/null | Vince:idle.0@7660/null | Donnie:idle.0@7624/null
+7816 | Sal:call for the cards.0@7804/A7.01 | Vince:idle.0@7660/null | Donnie:idle.0@7624/null
+7856 | Sal:idle.0@7856/A7.01 | Vince:idle.0@7660/null | Donnie:idle.0@7624/null
+7868 | Sal:idle.0@7856/null | Vince:idle.0@7660/null | Donnie:idle.0@7624/null
+7900 | Sal:puff his cigar.2@7900/null | Vince:idle.0@7660/null | Donnie:idle.0@7624/null
+7924 | Sal:read a hand.0@7924/null | Vince:idle.0@7660/null | Donnie:show his cards.0@7924/null
+7936 | Sal:read a hand.0@7924/null | Vince:idle.0@7660/null | Donnie:show his cards.0@7924/A9.05
+7972 | Sal:read a hand.0@7924/null | Vince:shoot his cuffs.0@7972/null | Donnie:show his cards.0@7924/A9.05
+7976 | Sal:idle.0@7976/null | Vince:shoot his cuffs.0@7972/null | Donnie:show his cards.0@7924/A9.05
+8008 | Sal:idle.0@7976/null | Vince:idle.0@8008/null | Donnie:show his cards.0@7924/A9.05
+8024 | Sal:idle.0@7976/null | Vince:idle.0@8008/null | Donnie:idle.0@8024/A9.05
+8052 | Sal:read a hand.0@8052/null | Vince:idle.0@8008/null | Donnie:idle.0@8024/A9.05
+8096 | Sal:read a hand.0@8052/null | Vince:idle.0@8008/null | Donnie:idle.0@8024/null
+8100 | Sal:read a hand.0@8052/A8.01 | Vince:idle.0@8008/null | Donnie:idle.0@8024/null
+8104 | Sal:idle.0@8104/A8.01 | Vince:idle.0@8008/null | Donnie:idle.0@8024/null
+8188 | Sal:read a hand.0@8188/null | Vince:show his cards.0@8188/null | Donnie:idle.0@8024/null
+8236 | Sal:read a hand.0@8188/null | Vince:show his cards.0@8188/A9.03 | Donnie:idle.0@8024/null
+8240 | Sal:idle.0@8240/null | Vince:show his cards.0@8188/A9.03 | Donnie:idle.0@8024/null
+8268 | Sal:idle.0@8240/null | Vince:idle.0@8268/A9.03 | Donnie:play with his chain.0@8268/null
+8284 | Sal:idle.0@8240/null | Vince:idle.0@8268/null | Donnie:play with his chain.0@8268/null
+8308 | Sal:show his cards.0@8308/null | Vince:idle.0@8268/null | Donnie:play with his chain.0@8268/null
+8324 | Sal:show his cards.0@8308/A9.07 | Vince:idle.0@8268/null | Donnie:play with his chain.0@8268/null
+8344 | Sal:show his cards.0@8308/A9.07 | Vince:idle.0@8268/null | Donnie:idle.0@8344/null
+8372 | Sal:show his cards.0@8308/null | Vince:idle.0@8268/null | Donnie:idle.0@8344/null
+8380 | Sal:idle.0@8380/null | Vince:idle.0@8268/null | Donnie:idle.0@8344/null
+8400 | Sal:push the pot.0@8400/null | Vince:lean back.2@8400/null | Donnie:lean back.2@8400/null
+8416 | Sal:push the pot.0@8400/A10.01 | Vince:lean back.2@8400/null | Donnie:lean back.2@8400/null
+8496 | Sal:push the pot.0@8400/A10.01 | Vince:idle.0@8496/null | Donnie:lean back.2@8400/null
+8524 | Sal:push the pot.0@8400/A10.01 | Vince:idle.0@8496/null | Donnie:fix his hair.1@8524/null
+8536 | Sal:lean back.2@8536/null | Vince:idle.0@8496/null | Donnie:fix his hair.1@8524/B3.01
+8548 | Sal:pull in the pot.1@8548/null | Vince:idle.0@8496/null | Donnie:fix his hair.1@8524/B3.01
+8608 | Sal:pull in the pot.1@8548/null | Vince:idle.0@8496/null | Donnie:idle.0@8608/B3.01
+8628 | Sal:pull in the pot.1@8548/null | Vince:idle.0@8496/null | Donnie:idle.0@8608/null
+8656 | Sal:idle.0@8656/null | Vince:idle.0@8496/null | Donnie:idle.0@8608/null
+8668 | Sal:gather the cards.0@8668/null | Vince:idle.0@8668/null | Donnie:idle.0@8668/null
+8776 | Sal:idle.0@8776/null | Vince:idle.0@8668/null | Donnie:idle.0@8668/null
+8788 | Sal:call the ante.0@8788/null | Vince:idle.0@8668/null | Donnie:idle.0@8668/null
+8792 | Sal:call the ante.0@8788/A1.01 | Vince:idle.0@8668/null | Donnie:idle.0@8668/null
+8812 | Sal:idle.0@8812/A1.01 | Vince:idle.0@8668/null | Donnie:idle.0@8668/null
+8848 | Sal:idle.0@8812/null | Vince:idle.0@8668/null | Donnie:ante.0@8848/null
+8880 | Sal:idle.0@8812/null | Vince:ante.1@8880/null | Donnie:ante.0@8848/null
+8908 | Sal:ante.0@8908/null | Vince:ante.1@8880/null | Donnie:ante.0@8848/null
+8940 | Sal:ante.0@8908/null | Vince:ante.1@8880/null | Donnie:idle.0@8940/null
+8956 | Sal:ante.0@8908/null | Vince:ante.1@8880/null | Donnie:eat a peanut.0@8956/null
+8960 | Sal:idle.0@8960/null | Vince:ante.1@8880/null | Donnie:eat a peanut.0@8956/null
+8984 | Sal:idle.0@8960/null | Vince:idle.0@8984/null | Donnie:eat a peanut.0@8956/null
+8996 | Sal:idle.0@8960/null | Vince:shoot his cuffs.0@8996/null | Donnie:eat a peanut.0@8956/null
+9016 | Sal:puff his cigar.0@9016/null | Vince:shoot his cuffs.0@8996/null | Donnie:eat a peanut.0@8956/null
+9024 | Sal:puff his cigar.0@9016/null | Vince:shoot his cuffs.0@8996/null | Donnie:idle.0@9024/null
+9032 | Sal:puff his cigar.0@9016/null | Vince:idle.0@9032/null | Donnie:idle.0@9024/null
+9192 | Sal:idle.0@9192/null | Vince:idle.0@9032/null | Donnie:idle.0@9024/null
+9212 | Sal:shuffle.1@9212/null | Vince:idle.0@9032/null | Donnie:idle.0@9024/null
+9216 | Sal:shuffle.1@9212/null | Vince:idle.0@9032/null | Donnie:idle.0@9024/D1.11
+9404 | Sal:shuffle.1@9212/null | Vince:idle.0@9032/null | Donnie:idle.0@9024/null
+9440 | Sal:idle.0@9440/null | Vince:idle.0@9032/null | Donnie:idle.0@9024/null
+9452 | Sal:idle.0@9440/null | Vince:idle.0@9032/D1.12 | Donnie:idle.0@9024/null
+9584 | Sal:idle.0@9440/null | Vince:idle.0@9032/null | Donnie:idle.0@9024/null
+9596 | Sal:idle.0@9440/D1.r03 | Vince:idle.0@9032/null | Donnie:idle.0@9024/null
+9600 | Sal:laugh.2@9600/D1.r03 | Vince:idle.0@9032/null | Donnie:idle.0@9024/null
+9668 | Sal:idle.0@9668/D1.r03 | Vince:idle.0@9032/null | Donnie:idle.0@9024/null
+9724 | Sal:idle.0@9668/D1.r03 | Vince:idle.0@9032/null | Donnie:idle.0@9024/D1.13
+9732 | Sal:puff his cigar.1@9732/null | Vince:idle.0@9032/null | Donnie:idle.0@9024/D1.13
+9852 | Sal:puff his cigar.1@9732/null | Vince:idle.0@9032/null | Donnie:idle.0@9024/null
+9868 | Sal:puff his cigar.1@9732/D1.14 | Vince:idle.0@9032/null | Donnie:idle.0@9024/null
+9948 | Sal:idle.0@9948/D1.14 | Vince:idle.0@9032/null | Donnie:idle.0@9024/null
+10060 | Sal:idle.0@9948/null | Vince:idle.0@9032/null | Donnie:idle.0@9024/null
+10064 | Sal:deal.0@10064/null | Vince:idle.0@9032/null | Donnie:idle.0@9024/null
+10328 | Sal:deal.0@10064/null | Vince:idle.0@9032/null | Donnie:look at his cards.2@10328/null
+10352 | Sal:square the deck.0@10352/null | Vince:look at his cards.2@10352/null | Donnie:look at his cards.2@10328/null
+10364 | Sal:look at his cards.2@10364/null | Vince:look at his cards.2@10352/null | Donnie:look at his cards.2@10328/null
+10428 | Sal:look at his cards.2@10364/null | Vince:look at his cards.2@10352/null | Donnie:idle.0@10428/null
+10432 | Sal:look at his cards.2@10364/null | Vince:idle.0@10432/null | Donnie:idle.0@10428/null
+10444 | Sal:idle.0@10444/null | Vince:idle.0@10432/null | Donnie:idle.0@10428/null
+10516 | Sal:idle.0@10444/null | Vince:idle.0@10432/null | Donnie:knock.1@10516/null
+10528 | Sal:idle.0@10444/null | Vince:idle.0@10432/null | Donnie:knock.1@10516/A6.08
+10568 | Sal:idle.0@10444/null | Vince:idle.0@10432/null | Donnie:knock.1@10516/null
+10600 | Sal:idle.0@10444/null | Vince:idle.0@10432/null | Donnie:idle.0@10600/null
+10616 | Sal:idle.0@10444/null | Vince:idle.0@10432/null | Donnie:sip.0@10616/null
+10620 | Sal:idle.0@10444/A3.02 | Vince:idle.0@10432/null | Donnie:sip.0@10616/null
+10700 | Sal:idle.0@10444/null | Vince:idle.0@10432/null | Donnie:sip.0@10616/null
+10708 | Sal:idle.0@10444/B1.01 | Vince:idle.0@10432/null | Donnie:sip.0@10616/null
+10760 | Sal:idle.0@10444/B1.01 | Vince:idle.0@10432/null | Donnie:idle.0@10760/null
+10784 | Sal:idle.0@10444/null | Vince:idle.0@10432/null | Donnie:idle.0@10760/null
+10828 | Sal:idle.0@10444/null | Vince:push a bet.0@10828/null | Donnie:idle.0@10760/null
+10876 | Sal:idle.0@10444/null | Vince:push a bet.0@10828/A6.22 | Donnie:idle.0@10760/null
+10916 | Sal:idle.0@10444/null | Vince:idle.0@10916/A6.22 | Donnie:idle.0@10760/null
+10960 | Sal:idle.0@10444/null | Vince:idle.0@10916/null | Donnie:idle.0@10760/null
+11024 | Sal:raise.1@11024/null | Vince:idle.0@10916/null | Donnie:idle.0@10760/null
+11036 | Sal:raise.1@11024/A6.48 | Vince:idle.0@10916/null | Donnie:idle.0@10760/null
+11080 | Sal:idle.0@11080/A6.48 | Vince:idle.0@10916/null | Donnie:idle.0@10760/null
+11168 | Sal:idle.0@11080/null | Vince:idle.0@10916/null | Donnie:idle.0@10760/null
+11184 | Sal:idle.0@11080/null | Vince:idle.0@10916/null | Donnie:call.0@11184/null
+11196 | Sal:idle.0@11080/null | Vince:idle.0@10916/null | Donnie:call.0@11184/A6.39
+11240 | Sal:idle.0@11080/null | Vince:idle.0@10916/null | Donnie:call.0@11184/null
+11268 | Sal:idle.0@11080/null | Vince:idle.0@10916/null | Donnie:idle.0@11268/null
+11288 | Sal:idle.0@11080/A3.10 | Vince:idle.0@10916/null | Donnie:idle.0@11268/null
+11320 | Sal:idle.0@11080/A3.10 | Vince:idle.0@10916/null | Donnie:fix his hair.0@11320/null
+11340 | Sal:idle.0@11080/null | Vince:idle.0@10916/null | Donnie:fix his hair.0@11320/null
+11404 | Sal:idle.0@11080/null | Vince:idle.0@10916/null | Donnie:idle.0@11404/null
+11432 | Sal:puff his cigar.2@11432/null | Vince:idle.0@10916/null | Donnie:idle.0@11404/null
+11520 | Sal:wave it back.0@11520/null | Vince:idle.0@10916/null | Donnie:idle.0@11404/null
+11552 | Sal:wave it back.0@11520/null | Vince:shoot his cuffs.0@11552/null | Donnie:idle.0@11404/null
+11568 | Sal:idle.0@11568/null | Vince:shoot his cuffs.0@11552/null | Donnie:idle.0@11404/null
+11588 | Sal:idle.0@11568/null | Vince:idle.0@11588/null | Donnie:idle.0@11404/null
+11596 | Sal:idle.0@11568/null | Vince:idle.0@11588/null | Donnie:play with his chain.0@11596/null
+11672 | Sal:idle.0@11568/null | Vince:idle.0@11588/null | Donnie:idle.0@11672/null
+11724 | Sal:idle.0@11568/B1.09 | Vince:idle.0@11588/null | Donnie:idle.0@11672/null
+11860 | Sal:idle.0@11568/null | Vince:idle.0@11588/null | Donnie:idle.0@11672/null
+11888 | Sal:idle.0@11568/null | Vince:call.1@11888/null | Donnie:idle.0@11672/null
+11964 | Sal:idle.0@11568/null | Vince:call.1@11888/null | Donnie:eat a peanut.0@11964/null
+11980 | Sal:sip.0@11980/null | Vince:call.1@11888/null | Donnie:eat a peanut.0@11964/null
+11992 | Sal:idle.0@11992/A5.01 | Vince:idle.0@11992/null | Donnie:eat a peanut.0@11964/null
+12032 | Sal:idle.0@11992/A5.01 | Vince:idle.0@11992/null | Donnie:idle.0@12032/null
+12080 | Sal:idle.0@11992/null | Vince:idle.0@11992/null | Donnie:idle.0@12032/null
+12140 | Sal:deal the draw.0@12140/null | Vince:idle.0@11992/null | Donnie:ask for cards.2@12140/null
+12152 | Sal:deal the draw.0@12140/null | Vince:idle.0@11992/null | Donnie:ask for cards.2@12140/A5.15
+12196 | Sal:deal the draw.0@12140/null | Vince:idle.0@11992/null | Donnie:ask for cards.2@12140/null
+12220 | Sal:idle.0@12220/null | Vince:idle.0@11992/null | Donnie:ask for cards.2@12140/null
+12224 | Sal:idle.0@12220/null | Vince:idle.0@11992/null | Donnie:idle.0@12224/null
+12240 | Sal:idle.0@12220/A5.05 | Vince:idle.0@11992/null | Donnie:idle.0@12224/null
+12288 | Sal:idle.0@12220/A5.05 | Vince:idle.0@11992/null | Donnie:sip.1@12288/null
+12328 | Sal:idle.0@12220/null | Vince:idle.0@11992/null | Donnie:sip.1@12288/null
+12424 | Sal:idle.0@12220/null | Vince:idle.0@11992/null | Donnie:idle.0@12424/null
+12440 | Sal:square the deck.0@12440/null | Vince:idle.0@11992/null | Donnie:idle.0@12424/null
+12560 | Sal:deal the draw.0@12560/null | Vince:idle.0@11992/null | Donnie:idle.0@12424/null
+12572 | Sal:deal the draw.0@12560/A5.28 | Vince:idle.0@11992/null | Donnie:idle.0@12424/null
+12640 | Sal:idle.0@12640/A5.28 | Vince:idle.0@11992/null | Donnie:idle.0@12424/null
+12652 | Sal:idle.0@12640/null | Vince:idle.0@11992/null | Donnie:idle.0@12424/null
+12684 | Sal:idle.0@12640/null | Vince:idle.0@11992/null | Donnie:eat a peanut.0@12684/null
+12716 | Sal:deal the draw.0@12716/null | Vince:ask for cards.2@12716/null | Donnie:eat a peanut.0@12684/null
+12752 | Sal:deal the draw.0@12716/null | Vince:ask for cards.2@12716/null | Donnie:idle.0@12752/null
+12764 | Sal:deal the draw.0@12716/null | Vince:ask for cards.2@12716/A5.09 | Donnie:idle.0@12752/null
+12796 | Sal:idle.0@12796/null | Vince:ask for cards.2@12716/A5.09 | Donnie:idle.0@12752/null
+12812 | Sal:idle.0@12796/null | Vince:shoot his cuffs.0@12812/null | Donnie:idle.0@12752/null
+12848 | Sal:idle.0@12796/null | Vince:idle.0@12848/null | Donnie:idle.0@12752/null
+12860 | Sal:dealer draws.0@12860/null | Vince:idle.0@12848/null | Donnie:idle.0@12752/null
+12872 | Sal:dealer draws.0@12860/A5.20 | Vince:idle.0@12848/null | Donnie:idle.0@12752/null
+12940 | Sal:idle.0@12940/A5.20 | Vince:idle.0@12848/null | Donnie:idle.0@12752/null
+12960 | Sal:puff his cigar.0@12960/null | Vince:idle.0@12848/null | Donnie:idle.0@12752/null
+13008 | Sal:idle.0@13008/A5.33 | Vince:idle.0@12848/null | Donnie:idle.0@12752/null
+13100 | Sal:idle.0@13008/null | Vince:idle.0@12848/null | Donnie:idle.0@12752/null
+13104 | Sal:idle.0@13008/null | Vince:idle.0@12848/null | Donnie:push a bet.0@13104/null
+13116 | Sal:idle.0@13008/null | Vince:idle.0@12848/null | Donnie:push a bet.0@13104/A6.23
+13160 | Sal:idle.0@13008/null | Vince:idle.0@12848/null | Donnie:push a bet.0@13104/null
+13196 | Sal:idle.0@13008/null | Vince:idle.0@12848/null | Donnie:sip.0@13196/null
+13204 | Sal:idle.0@13008/A3.10 | Vince:idle.0@12848/null | Donnie:sip.0@13196/null
+13260 | Sal:idle.0@13008/null | Vince:idle.0@12848/null | Donnie:sip.0@13196/null
+13316 | Sal:idle.0@13008/B1.07 | Vince:idle.0@12848/null | Donnie:sip.0@13196/null
+13340 | Sal:idle.0@13008/B1.07 | Vince:idle.0@12848/null | Donnie:idle.0@13340/null
+13384 | Sal:idle.0@13008/null | Vince:idle.0@12848/null | Donnie:idle.0@13340/null
+13504 | Sal:idle.0@13008/null | Vince:call.2@13504/null | Donnie:idle.0@13340/null
+13600 | Sal:idle.0@13008/null | Vince:smooth his jacket.0@13600/null | Donnie:idle.0@13340/null
+13636 | Sal:idle.0@13008/null | Vince:idle.0@13636/null | Donnie:idle.0@13340/null
+13652 | Sal:raise.2@13652/null | Vince:idle.0@13636/null | Donnie:idle.0@13340/null
+13664 | Sal:raise.2@13652/A6.45 | Vince:idle.0@13636/null | Donnie:idle.0@13340/null
+13708 | Sal:idle.0@13708/A6.45 | Vince:idle.0@13636/null | Donnie:idle.0@13340/null
+13724 | Sal:idle.0@13708/null | Vince:idle.0@13636/null | Donnie:idle.0@13340/null
+13796 | Sal:idle.0@13708/null | Vince:idle.0@13636/null | Donnie:raise.2@13796/null
+13808 | Sal:idle.0@13708/null | Vince:idle.0@13636/null | Donnie:raise.2@13796/A6.54
+13848 | Sal:puff his cigar.1@13848/null | Vince:idle.0@13636/null | Donnie:raise.2@13796/A6.54
+13884 | Sal:puff his cigar.1@13848/null | Vince:idle.0@13636/null | Donnie:idle.0@13884/A6.54
+13888 | Sal:puff his cigar.1@13848/null | Vince:idle.0@13636/null | Donnie:idle.0@13884/null
+13900 | Sal:puff his cigar.1@13848/A3.16 | Vince:idle.0@13636/null | Donnie:idle.0@13884/null
+14004 | Sal:puff his cigar.1@13848/null | Vince:idle.0@13636/null | Donnie:idle.0@13884/null
+14064 | Sal:idle.0@14064/null | Vince:idle.0@13636/null | Donnie:idle.0@13884/null
+14084 | Sal:idle.0@14064/B1.09 | Vince:idle.0@13636/null | Donnie:idle.0@13884/null
+14176 | Sal:idle.0@14064/B1.09 | Vince:idle.0@13636/null | Donnie:fix his hair.1@14176/null
+14220 | Sal:idle.0@14064/null | Vince:idle.0@13636/null | Donnie:fix his hair.1@14176/null
+14260 | Sal:idle.0@14064/null | Vince:idle.0@13636/null | Donnie:idle.0@14260/null
+14276 | Sal:idle.0@14064/null | Vince:call.0@14276/null | Donnie:idle.0@14260/null
+14324 | Sal:idle.0@14064/null | Vince:call.0@14276/A6.34 | Donnie:idle.0@14260/null
+14364 | Sal:idle.0@14064/null | Vince:idle.0@14364/A6.34 | Donnie:idle.0@14260/null
+14372 | Sal:idle.0@14064/null | Vince:idle.0@14364/null | Donnie:idle.0@14260/null
+14412 | Sal:fold.2@14412/null | Vince:idle.0@14364/null | Donnie:idle.0@14260/null
+14424 | Sal:fold.2@14412/A6.66 | Vince:idle.0@14364/null | Donnie:idle.0@14260/null
+14460 | Sal:idle.0@14460/A6.66 | Vince:idle.0@14364/null | Donnie:idle.0@14260/null
+14588 | Sal:call for the cards.0@14588/null | Vince:idle.0@14364/null | Donnie:idle.0@14260/null
+14600 | Sal:call for the cards.0@14588/A7.05 | Vince:idle.0@14364/null | Donnie:idle.0@14260/null
+14640 | Sal:idle.0@14640/A7.05 | Vince:idle.0@14364/null | Donnie:idle.0@14260/null
+14728 | Sal:read a hand.0@14728/null | Vince:idle.0@14364/null | Donnie:show his cards.1@14728/null
+14772 | Sal:read a hand.0@14728/null | Vince:idle.0@14364/null | Donnie:show his cards.1@14728/A11.11
+14780 | Sal:idle.0@14780/null | Vince:idle.0@14364/null | Donnie:show his cards.1@14728/A11.11
+14808 | Sal:idle.0@14780/null | Vince:smooth his jacket.0@14808/null | Donnie:show his cards.1@14728/A11.11
+14820 | Sal:idle.0@14780/null | Vince:smooth his jacket.0@14808/null | Donnie:idle.0@14820/A11.11
+14840 | Sal:read a hand.0@14840/null | Vince:smooth his jacket.0@14808/null | Donnie:idle.0@14820/A11.11
+14844 | Sal:read a hand.0@14840/null | Vince:idle.0@14844/null | Donnie:idle.0@14820/A11.11
+14892 | Sal:idle.0@14892/null | Vince:idle.0@14844/null | Donnie:idle.0@14820/A11.11
+14952 | Sal:idle.0@14892/A8.03 | Vince:idle.0@14844/null | Donnie:idle.0@14820/null
+15020 | Sal:idle.0@14892/null | Vince:idle.0@14844/null | Donnie:idle.0@14820/null
+15024 | Sal:read a hand.0@15024/null | Vince:show his cards.1@15024/null | Donnie:idle.0@14820/null
+15068 | Sal:read a hand.0@15024/null | Vince:show his cards.1@15024/A9.09 | Donnie:idle.0@14820/null
+15076 | Sal:idle.0@15076/null | Vince:show his cards.1@15024/A9.09 | Donnie:idle.0@14820/null
+15104 | Sal:idle.0@15076/null | Vince:idle.0@15104/A9.09 | Donnie:idle.0@14820/null
+15108 | Sal:idle.0@15076/null | Vince:idle.0@15104/null | Donnie:idle.0@14820/null
+15112 | Sal:push the pot.0@15112/null | Vince:lean back.1@15112/null | Donnie:lean back.0@15112/null
+15160 | Sal:push the pot.0@15112/A7.11 | Vince:lean back.1@15112/null | Donnie:lean back.0@15112/null
+15208 | Sal:push the pot.0@15112/A7.11 | Vince:idle.0@15208/null | Donnie:lean back.0@15112/null
+15228 | Sal:push the pot.0@15112/A7.11 | Vince:idle.0@15208/null | Donnie:fix his hair.0@15228/null
+15248 | Sal:idle.0@15248/A7.11 | Vince:idle.0@15208/null | Donnie:fix his hair.0@15228/null
+15308 | Sal:idle.0@15248/null | Vince:idle.0@15208/null | Donnie:fix his hair.0@15228/null
+15312 | Sal:idle.0@15248/null | Vince:idle.0@15208/null | Donnie:idle.0@15312/A10.41
+15500 | Sal:idle.0@15248/null | Vince:idle.0@15208/null | Donnie:idle.0@15312/null
+15504 | Sal:idle.0@15248/B2.01 | Vince:idle.0@15208/null | Donnie:idle.0@15312/null
+15564 | Sal:idle.0@15248/B2.01 | Vince:idle.0@15208/null | Donnie:fix his hair.1@15564/null
+15648 | Sal:idle.0@15248/B2.01 | Vince:idle.0@15208/null | Donnie:idle.0@15648/null
+15656 | Sal:idle.0@15248/B2.01 | Vince:idle.0@15208/null | Donnie:idle.0@15648/B2.02
+15660 | Sal:idle.0@15248/null | Vince:idle.0@15208/null | Donnie:idle.0@15648/B2.02
+15784 | Sal:gather the cards.0@15784/null | Vince:idle.0@15784/null | Donnie:idle.0@15784/null
+15832 | Sal:gather the cards.0@15784/null | Vince:idle.0@15784/B2.03 | Donnie:idle.0@15784/null
+15892 | Sal:idle.0@15892/null | Vince:idle.0@15784/B2.03 | Donnie:idle.0@15784/null
+15904 | Sal:call the ante.0@15904/null | Vince:idle.0@15784/B2.03 | Donnie:idle.0@15784/null
+15928 | Sal:idle.0@15928/null | Vince:idle.0@15784/B2.03 | Donnie:idle.0@15784/null
+15944 | Sal:idle.0@15928/null | Vince:idle.0@15784/null | Donnie:idle.0@15784/null
+15948 | Sal:idle.0@15928/A1.02 | Vince:idle.0@15784/null | Donnie:idle.0@15784/null
+16028 | Sal:sip.1@16028/null | Vince:idle.0@15784/null | Donnie:ante.1@16028/null
+16060 | Sal:sip.1@16028/null | Vince:ante.2@16060/null | Donnie:ante.1@16028/null
+16088 | Sal:ante.1@16088/null | Vince:ante.2@16060/null | Donnie:ante.1@16028/null
+16112 | Sal:ante.1@16088/null | Vince:ante.2@16060/null | Donnie:idle.0@16112/null
+16140 | Sal:idle.0@16140/null | Vince:ante.2@16060/null | Donnie:idle.0@16112/null
+16184 | Sal:idle.0@16140/null | Vince:sip.2@16184/null | Donnie:idle.0@16112/null
+16264 | Sal:idle.0@16140/null | Vince:sip.2@16184/null | Donnie:play with his chain.0@16264/null
+16340 | Sal:idle.0@16140/null | Vince:sip.2@16184/null | Donnie:idle.0@16340/null
+16344 | Sal:shuffle.2@16344/null | Vince:sip.2@16184/null | Donnie:idle.0@16340/null
+16348 | Sal:shuffle.2@16344/null | Vince:sip.2@16184/null | Donnie:idle.0@16340/D1.15
+16388 | Sal:shuffle.2@16344/null | Vince:idle.0@16388/null | Donnie:idle.0@16340/D1.15
+16536 | Sal:shuffle.2@16344/null | Vince:idle.0@16388/null | Donnie:idle.0@16340/null
+16548 | Sal:shuffle.2@16344/null | Vince:idle.0@16388/D1.16 | Donnie:idle.0@16340/null
+16572 | Sal:idle.0@16572/null | Vince:idle.0@16388/D1.16 | Donnie:idle.0@16340/null
+16608 | Sal:idle.0@16572/null | Vince:idle.0@16388/null | Donnie:idle.0@16340/null
+16620 | Sal:idle.0@16572/null | Vince:idle.0@16388/null | Donnie:idle.0@16340/D1.17
+16708 | Sal:idle.0@16572/null | Vince:idle.0@16388/null | Donnie:idle.0@16340/null
+16752 | Sal:deal.2@16752/null | Vince:idle.0@16388/D1.18 | Donnie:idle.0@16340/null
+16920 | Sal:deal.2@16752/null | Vince:idle.0@16388/null | Donnie:idle.0@16340/null
+17016 | Sal:deal.2@16752/null | Vince:idle.0@16388/null | Donnie:look at his cards.0@17016/null
+17040 | Sal:puff his cigar.2@17040/null | Vince:look at his cards.0@17040/null | Donnie:look at his cards.0@17016/null
+17052 | Sal:look at his cards.1@17052/null | Vince:look at his cards.0@17040/null | Donnie:look at his cards.0@17016/null
+17116 | Sal:look at his cards.1@17052/null | Vince:look at his cards.0@17040/null | Donnie:idle.0@17116/null
+17120 | Sal:look at his cards.1@17052/null | Vince:idle.0@17120/null | Donnie:idle.0@17116/null
+17132 | Sal:idle.0@17132/null | Vince:idle.0@17120/null | Donnie:idle.0@17116/null
+17316 | Sal:idle.0@17132/null | Vince:idle.0@17120/null | Donnie:push a bet.1@17316/null
+17328 | Sal:idle.0@17132/null | Vince:idle.0@17120/null | Donnie:push a bet.1@17316/A6.27
+17400 | Sal:idle.0@17132/null | Vince:idle.0@17120/null | Donnie:idle.0@17400/A6.27
+17472 | Sal:idle.0@17132/E2.03 | Vince:idle.0@17120/null | Donnie:idle.0@17400/null
+17568 | Sal:idle.0@17132/E2.03 | Vince:idle.0@17120/null | Donnie:drum the rail.0@17568/null
+17636 | Sal:idle.0@17132/E2.03 | Vince:idle.0@17120/null | Donnie:idle.0@17636/null
+17840 | Sal:idle.0@17132/null | Vince:idle.0@17120/null | Donnie:idle.0@17636/null
+17844 | Sal:idle.0@17132/B1.07 | Vince:idle.0@17120/null | Donnie:idle.0@17636/null
+17912 | Sal:idle.0@17132/null | Vince:idle.0@17120/null | Donnie:idle.0@17636/null
+17916 | Sal:take a fold.0@17916/null | Vince:fold.2@17916/null | Donnie:idle.0@17636/null
+17960 | Sal:take a fold.0@17916/null | Vince:fold.2@17916/A6.70 | Donnie:idle.0@17636/null
+17968 | Sal:idle.0@17968/null | Vince:fold.2@17916/A6.70 | Donnie:idle.0@17636/null
+17984 | Sal:idle.0@17968/null | Vince:idle.0@17984/A6.70 | Donnie:idle.0@17636/null
+18016 | Sal:idle.0@17968/null | Vince:idle.0@17984/null | Donnie:idle.0@17636/null
+18052 | Sal:raise.1@18052/null | Vince:idle.0@17984/null | Donnie:idle.0@17636/null
+18064 | Sal:raise.1@18052/A6.45 | Vince:idle.0@17984/null | Donnie:idle.0@17636/null
+18108 | Sal:idle.0@18108/A6.45 | Vince:idle.0@17984/null | Donnie:idle.0@17636/null
+18124 | Sal:idle.0@18108/null | Vince:idle.0@17984/null | Donnie:idle.0@17636/null
+18156 | Sal:idle.0@18108/null | Vince:idle.0@17984/null | Donnie:call.2@18156/null
+18168 | Sal:idle.0@18108/null | Vince:idle.0@17984/null | Donnie:call.2@18156/A6.43
+18204 | Sal:puff his cigar.1@18204/null | Vince:idle.0@17984/null | Donnie:call.2@18156/A6.43
+18248 | Sal:puff his cigar.1@18204/null | Vince:idle.0@17984/null | Donnie:idle.0@18248/A6.43
+18300 | Sal:puff his cigar.1@18204/A3.07 | Vince:idle.0@17984/null | Donnie:idle.0@18248/null
+18360 | Sal:puff his cigar.1@18204/null | Vince:idle.0@17984/null | Donnie:idle.0@18248/null
+18400 | Sal:puff his cigar.1@18204/null | Vince:idle.0@17984/null | Donnie:drum the rail.0@18400/null
+18420 | Sal:idle.0@18420/null | Vince:idle.0@17984/null | Donnie:drum the rail.0@18400/null
+18460 | Sal:idle.0@18420/B1.07 | Vince:idle.0@17984/null | Donnie:drum the rail.0@18400/null
+18468 | Sal:idle.0@18420/B1.07 | Vince:idle.0@17984/null | Donnie:idle.0@18468/null
+18532 | Sal:idle.0@18420/null | Vince:idle.0@17984/null | Donnie:idle.0@18468/null
+18552 | Sal:idle.0@18420/A5.01 | Vince:idle.0@17984/null | Donnie:idle.0@18468/null
+18640 | Sal:idle.0@18420/null | Vince:idle.0@17984/null | Donnie:idle.0@18468/null
+18716 | Sal:deal the draw.0@18716/null | Vince:idle.0@17984/null | Donnie:ask for cards.1@18716/null
+18732 | Sal:deal the draw.0@18716/null | Vince:idle.0@17984/null | Donnie:ask for cards.1@18716/A5.16
+18796 | Sal:puff his cigar.2@18796/null | Vince:idle.0@17984/null | Donnie:ask for cards.1@18716/A5.16
+18816 | Sal:puff his cigar.2@18796/null | Vince:idle.0@17984/null | Donnie:idle.0@18816/A5.16
+18860 | Sal:puff his cigar.2@18796/null | Vince:sip.0@18860/null | Donnie:idle.0@18816/A5.16
+18940 | Sal:puff his cigar.2@18796/null | Vince:sip.0@18860/null | Donnie:idle.0@18816/null
+18944 | Sal:idle.0@18944/A5.05 | Vince:sip.0@18860/null | Donnie:idle.0@18816/null
+19028 | Sal:idle.0@18944/null | Vince:sip.0@18860/null | Donnie:idle.0@18816/null
+19064 | Sal:idle.0@18944/null | Vince:idle.0@19064/null | Donnie:idle.0@18816/null
+19068 | Sal:idle.0@18944/null | Vince:idle.0@19064/null | Donnie:fix his hair.2@19068/null
+19152 | Sal:idle.0@18944/null | Vince:idle.0@19064/null | Donnie:idle.0@19152/null
+19200 | Sal:puff his cigar.0@19200/null | Vince:idle.0@19064/null | Donnie:idle.0@19152/null
+19340 | Sal:puff his cigar.0@19200/null | Vince:idle.0@19064/null | Donnie:drum the rail.0@19340/null
+19376 | Sal:idle.0@19376/null | Vince:idle.0@19064/null | Donnie:drum the rail.0@19340/null
+19408 | Sal:idle.0@19376/null | Vince:idle.0@19064/null | Donnie:idle.0@19408/null
+19436 | Sal:nudge.0@19436/null | Vince:idle.0@19064/null | Donnie:idle.0@19408/null
+19484 | Sal:idle.0@19484/null | Vince:idle.0@19064/null | Donnie:idle.0@19408/null
+19548 | Sal:puff his cigar.1@19548/null | Vince:idle.0@19064/null | Donnie:idle.0@19408/null
+19588 | Sal:puff his cigar.1@19548/null | Vince:idle.0@19064/null | Donnie:lean back.1@19588/null
+19688 | Sal:puff his cigar.1@19548/null | Vince:idle.0@19064/null | Donnie:idle.0@19688/null
+19764 | Sal:idle.0@19764/null | Vince:idle.0@19064/null | Donnie:idle.0@19688/null
+19928 | Sal:puff his cigar.0@19928/null | Vince:idle.0@19064/null | Donnie:idle.0@19688/null
+19960 | Sal:puff his cigar.0@19928/null | Vince:sip.2@19960/null | Donnie:idle.0@19688/null
+20008 | Sal:puff his cigar.0@19928/null | Vince:sip.2@19960/null | Donnie:sip.1@20008/null
+20104 | Sal:idle.0@20104/null | Vince:sip.2@19960/null | Donnie:sip.1@20008/null
+20144 | Sal:idle.0@20104/null | Vince:sip.2@19960/null | Donnie:idle.0@20144/null
+20164 | Sal:idle.0@20104/null | Vince:idle.0@20164/null | Donnie:idle.0@20144/null
+20216 | Sal:nudge.0@20216/null | Vince:idle.0@20164/null | Donnie:idle.0@20144/null
+20232 | Sal:nudge.0@20216/null | Vince:idle.0@20164/D5.08 | Donnie:idle.0@20144/null
+20264 | Sal:idle.0@20264/null | Vince:idle.0@20164/D5.08 | Donnie:idle.0@20144/null
+20272 | Sal:deal the draw.0@20272/null | Vince:idle.0@20164/D5.08 | Donnie:idle.0@20144/null
+20320 | Sal:deal the draw.0@20272/null | Vince:idle.0@20164/null | Donnie:idle.0@20144/null
+20352 | Sal:idle.0@20352/null | Vince:idle.0@20164/null | Donnie:idle.0@20144/null
+20380 | Sal:idle.0@20352/A5.28 | Vince:idle.0@20164/null | Donnie:idle.0@20144/null
+20460 | Sal:dealer draws.0@20460/null | Vince:idle.0@20164/null | Donnie:idle.0@20144/null
+20472 | Sal:dealer draws.0@20460/A5.20 | Vince:idle.0@20164/null | Donnie:play with his chain.0@20472/null
+20540 | Sal:idle.0@20540/A5.20 | Vince:idle.0@20164/null | Donnie:play with his chain.0@20472/null
+20548 | Sal:idle.0@20540/A5.20 | Vince:idle.0@20164/null | Donnie:idle.0@20548/null
+20560 | Sal:idle.0@20540/null | Vince:idle.0@20164/null | Donnie:idle.0@20548/null
+20572 | Sal:puff his cigar.2@20572/null | Vince:idle.0@20164/null | Donnie:idle.0@20548/null
+20608 | Sal:idle.0@20608/A5.33 | Vince:idle.0@20164/null | Donnie:idle.0@20548/null
+20700 | Sal:idle.0@20608/null | Vince:idle.0@20164/null | Donnie:idle.0@20548/null
+20704 | Sal:idle.0@20608/null | Vince:idle.0@20164/null | Donnie:push a bet.0@20704/null
+20716 | Sal:idle.0@20608/null | Vince:idle.0@20164/null | Donnie:push a bet.0@20704/A6.23
+20760 | Sal:idle.0@20608/null | Vince:idle.0@20164/null | Donnie:push a bet.0@20704/null
+20796 | Sal:idle.0@20608/null | Vince:idle.0@20164/null | Donnie:idle.0@20796/null
+20804 | Sal:idle.0@20608/A3.10 | Vince:idle.0@20164/null | Donnie:idle.0@20796/null
+20860 | Sal:idle.0@20608/null | Vince:idle.0@20164/null | Donnie:idle.0@20796/null
+20884 | Sal:puff his cigar.0@20884/null | Vince:idle.0@20164/null | Donnie:idle.0@20796/null
+20924 | Sal:puff his cigar.0@20884/null | Vince:smooth his jacket.0@20924/null | Donnie:idle.0@20796/null
+20960 | Sal:puff his cigar.0@20884/null | Vince:idle.0@20960/null | Donnie:idle.0@20796/null
+20964 | Sal:idle.0@20964/B1.09 | Vince:idle.0@20960/null | Donnie:idle.0@20796/null
+21100 | Sal:fold.1@21100/null | Vince:idle.0@20960/null | Donnie:idle.0@20796/null
+21112 | Sal:fold.1@21100/A6.64 | Vince:idle.0@20960/null | Donnie:idle.0@20796/null
+21140 | Sal:fold.1@21100/A6.64 | Vince:idle.0@20960/null | Donnie:fix his hair.0@21140/null
+21148 | Sal:idle.0@21148/A6.64 | Vince:idle.0@20960/null | Donnie:fix his hair.0@21140/null
+21184 | Sal:idle.0@21148/null | Vince:idle.0@20960/null | Donnie:fix his hair.0@21140/null
+21188 | Sal:call for the cards.0@21188/null | Vince:idle.0@20960/null | Donnie:fix his hair.0@21140/null
+21204 | Sal:call for the cards.0@21188/A7.01 | Vince:idle.0@20960/null | Donnie:fix his hair.0@21140/null
+21224 | Sal:call for the cards.0@21188/A7.01 | Vince:idle.0@20960/null | Donnie:idle.0@21224/null
+21240 | Sal:idle.0@21240/A7.01 | Vince:idle.0@20960/null | Donnie:idle.0@21224/null
+21256 | Sal:idle.0@21240/null | Vince:idle.0@20960/null | Donnie:idle.0@21224/null
+21284 | Sal:puff his cigar.1@21284/null | Vince:idle.0@20960/null | Donnie:idle.0@21224/null
+21308 | Sal:read a hand.0@21308/null | Vince:idle.0@20960/null | Donnie:show his cards.2@21308/null
+21324 | Sal:read a hand.0@21308/null | Vince:idle.0@20960/null | Donnie:show his cards.2@21308/A9.17
+21360 | Sal:idle.0@21360/null | Vince:idle.0@20960/null | Donnie:show his cards.2@21308/A9.17
+21380 | Sal:read a hand.0@21380/null | Vince:idle.0@20960/null | Donnie:show his cards.2@21308/A9.17
+21408 | Sal:read a hand.0@21380/null | Vince:idle.0@20960/null | Donnie:idle.0@21408/A9.17
+21412 | Sal:read a hand.0@21380/A8.03 | Vince:idle.0@20960/null | Donnie:idle.0@21408/null
+21432 | Sal:idle.0@21432/A8.03 | Vince:idle.0@20960/null | Donnie:idle.0@21408/null
+21484 | Sal:push the pot.0@21484/null | Vince:idle.0@20960/null | Donnie:idle.0@21408/null
+21488 | Sal:push the pot.0@21484/null | Vince:idle.0@20960/null | Donnie:idle.0@21408/F1.33
+21504 | Sal:push the pot.0@21484/null | Vince:idle.0@20960/null | Donnie:laugh.2@21504/F1.33
+21604 | Sal:push the pot.0@21484/null | Vince:idle.0@20960/null | Donnie:laugh.0@21604/F1.33
+21620 | Sal:idle.0@21620/null | Vince:idle.0@20960/null | Donnie:laugh.0@21604/F1.33
+21712 | Sal:idle.0@21620/null | Vince:idle.0@20960/null | Donnie:laugh.2@21712/F1.33
+21812 | Sal:idle.0@21620/null | Vince:idle.0@20960/null | Donnie:laugh.0@21812/F1.33
+21920 | Sal:idle.0@21620/null | Vince:idle.0@20960/null | Donnie:laugh.1@21920/F1.33
+21940 | Sal:idle.0@21620/null | Vince:idle.0@20960/null | Donnie:idle.0@21940/F1.33
+21960 | Sal:idle.0@21620/null | Vince:idle.0@20960/null | Donnie:idle.0@21940/null
+21964 | Sal:idle.0@21620/A7.06 | Vince:idle.0@20960/null | Donnie:idle.0@21940/null
+22024 | Sal:idle.0@21620/null | Vince:idle.0@20960/null | Donnie:idle.0@21940/A10.22
+22208 | Sal:idle.0@21620/null | Vince:idle.0@20960/null | Donnie:idle.0@21940/null
+22220 | Sal:idle.0@21620/null | Vince:idle.0@20960/A10.22a | Donnie:idle.0@21940/null
+22284 | Sal:idle.0@21620/A10.34 | Vince:idle.0@20960/null | Donnie:idle.0@21940/null
+22328 | Sal:idle.0@21620/B3.05 | Vince:idle.0@20960/null | Donnie:idle.0@21940/null
+22652 | Sal:idle.0@21620/null | Vince:idle.0@20960/null | Donnie:idle.0@21940/null
+22656 | Sal:idle.0@21620/null | Vince:idle.0@20960/null | Donnie:pull in the pot.2@22656/null
+22700 | Sal:idle.0@21620/null | Vince:idle.0@20960/B3.07 | Donnie:pull in the pot.2@22656/null
+22756 | Sal:idle.0@21620/null | Vince:idle.0@20960/B3.07 | Donnie:idle.0@22756/null
+22776 | Sal:gather the cards.0@22776/null | Vince:idle.0@20960/B3.07 | Donnie:idle.0@22776/null
+22832 | Sal:gather the cards.0@22776/null | Vince:idle.0@20960/null | Donnie:idle.0@22776/null
+22884 | Sal:sip.2@22884/null | Vince:idle.0@20960/null | Donnie:idle.0@22776/null
+22896 | Sal:call the ante.0@22896/A1.06 | Vince:idle.0@20960/null | Donnie:idle.0@22776/null
+22920 | Sal:idle.0@22920/A1.06 | Vince:idle.0@20960/null | Donnie:idle.0@22776/null
+23088 | Sal:idle.0@22920/null | Vince:idle.0@20960/null | Donnie:ante.0@23088/null
+23120 | Sal:idle.0@22920/null | Vince:ante.0@23120/null | Donnie:ante.0@23088/null
+23148 | Sal:ante.0@23148/null | Vince:ante.0@23120/null | Donnie:ante.0@23088/null
+23180 | Sal:ante.0@23148/null | Vince:ante.0@23120/null | Donnie:fix his hair.2@23180/null
+23200 | Sal:idle.0@23200/null | Vince:ante.0@23120/null | Donnie:fix his hair.2@23180/null
+23208 | Sal:idle.0@23200/null | Vince:idle.0@23208/null | Donnie:fix his hair.2@23180/null
+23264 | Sal:idle.0@23200/null | Vince:idle.0@23208/null | Donnie:idle.0@23264/null
+23448 | Sal:idle.0@23200/A1.10 | Vince:idle.0@23208/null | Donnie:idle.0@23264/null
+23508 | Sal:nudge.0@23508/A1.10 | Vince:idle.0@23208/null | Donnie:fix his hair.1@23508/null
+23516 | Sal:nudge.0@23508/A1.10 | Vince:lean back.2@23516/null | Donnie:fix his hair.1@23508/null
+23556 | Sal:idle.0@23556/A1.10 | Vince:lean back.2@23516/null | Donnie:fix his hair.1@23508/null
+23588 | Sal:idle.0@23556/null | Vince:lean back.2@23516/null | Donnie:fix his hair.1@23508/null
+23592 | Sal:idle.0@23556/null | Vince:lean back.2@23516/null | Donnie:idle.0@23592/null
+23612 | Sal:idle.0@23556/null | Vince:idle.0@23612/null | Donnie:idle.0@23592/null
+23624 | Sal:puff his cigar.0@23624/null | Vince:idle.0@23612/null | Donnie:idle.0@23592/null
+23800 | Sal:idle.0@23800/null | Vince:idle.0@23612/null | Donnie:idle.0@23592/null
+23896 | Sal:shuffle.1@23896/A2.01 | Vince:idle.0@23612/null | Donnie:idle.0@23592/null
+23932 | Sal:shuffle.1@23896/A2.01 | Vince:idle.0@23612/null | Donnie:lean back.0@23932/null
+24036 | Sal:shuffle.1@23896/null | Vince:idle.0@23612/null | Donnie:lean back.0@23932/null
+24048 | Sal:shuffle.1@23896/null | Vince:idle.0@23612/null | Donnie:idle.0@24048/null
+24124 | Sal:idle.0@24124/null | Vince:idle.0@23612/null | Donnie:idle.0@24048/null
+24136 | Sal:deal.0@24136/null | Vince:idle.0@23612/null | Donnie:idle.0@24048/null
+24400 | Sal:deal.0@24136/null | Vince:idle.0@23612/null | Donnie:look at his cards.2@24400/null
+24424 | Sal:lean back.0@24424/null | Vince:look at his cards.1@24424/null | Donnie:look at his cards.2@24400/null
+24436 | Sal:look at his cards.2@24436/null | Vince:look at his cards.1@24424/null | Donnie:look at his cards.2@24400/null
+24500 | Sal:look at his cards.2@24436/null | Vince:look at his cards.1@24424/null | Donnie:idle.0@24500/null
+24504 | Sal:look at his cards.2@24436/null | Vince:idle.0@24504/null | Donnie:idle.0@24500/null
+24516 | Sal:idle.0@24516/null | Vince:idle.0@24504/null | Donnie:idle.0@24500/null
+24712 | Sal:idle.0@24516/null | Vince:idle.0@24504/null | Donnie:knock.0@24712/null
+24724 | Sal:idle.0@24516/null | Vince:idle.0@24504/null | Donnie:knock.0@24712/A6.08
+24760 | Sal:idle.0@24516/null | Vince:idle.0@24504/null | Donnie:knock.0@24712/null
+24792 | Sal:idle.0@24516/null | Vince:idle.0@24504/null | Donnie:idle.0@24792/null
+24800 | Sal:idle.0@24516/null | Vince:idle.0@24504/null | Donnie:eat a peanut.0@24800/null
+24812 | Sal:idle.0@24516/A3.02 | Vince:idle.0@24504/null | Donnie:eat a peanut.0@24800/null
+24868 | Sal:idle.0@24516/A3.02 | Vince:idle.0@24504/null | Donnie:idle.0@24868/null
+24896 | Sal:idle.0@24516/null | Vince:idle.0@24504/null | Donnie:idle.0@24868/null
+24904 | Sal:idle.0@24516/null | Vince:idle.0@24504/null | Donnie:idle.0@24868/D2.109
+24916 | Sal:square the deck.0@24916/null | Vince:idle.0@24504/null | Donnie:idle.0@24868/D2.109
+24944 | Sal:wave it back.0@24944/null | Vince:idle.0@24504/null | Donnie:idle.0@24868/D2.109
+24992 | Sal:idle.0@24992/null | Vince:idle.0@24504/null | Donnie:idle.0@24868/D2.109
+25052 | Sal:idle.0@24992/null | Vince:idle.0@24504/null | Donnie:idle.0@24868/null
+25056 | Sal:idle.0@24992/B1.01 | Vince:idle.0@24504/null | Donnie:idle.0@24868/null
+25132 | Sal:wave it back.0@25132/null | Vince:knock.0@25132/null | Donnie:idle.0@24868/null
+25180 | Sal:idle.0@25180/null | Vince:knock.0@25132/A6.05 | Donnie:idle.0@24868/null
+25216 | Sal:idle.0@25180/null | Vince:idle.0@25216/A6.05 | Donnie:idle.0@24868/null
+25224 | Sal:idle.0@25180/null | Vince:idle.0@25216/null | Donnie:idle.0@24868/null
+25268 | Sal:idle.0@25180/B10.01 | Vince:idle.0@25216/null | Donnie:idle.0@24868/null
+25356 | Sal:push a bet.0@25356/null | Vince:idle.0@25216/null | Donnie:idle.0@24868/null
+25360 | Sal:push a bet.0@25356/null | Vince:idle.0@25216/D3.07 | Donnie:idle.0@24868/null
+25408 | Sal:idle.0@25408/null | Vince:idle.0@25216/D3.07 | Donnie:idle.0@24868/null
+25420 | Sal:idle.0@25408/null | Vince:idle.0@25216/null | Donnie:idle.0@24868/null
+25448 | Sal:idle.0@25408/A6.12 | Vince:idle.0@25216/null | Donnie:idle.0@24868/null
+25492 | Sal:idle.0@25408/null | Vince:idle.0@25216/null | Donnie:idle.0@24868/null
+25500 | Sal:idle.0@25408/null | Vince:idle.0@25216/null | Donnie:call.0@25500/null
+25540 | Sal:idle.0@25408/null | Vince:idle.0@25216/null | Donnie:call.0@25500/A6.39
+25580 | Sal:idle.0@25408/null | Vince:idle.0@25216/null | Donnie:call.0@25500/null
+25584 | Sal:idle.0@25408/null | Vince:idle.0@25216/null | Donnie:sip.0@25584/null
+25628 | Sal:idle.0@25408/A3.07 | Vince:idle.0@25216/null | Donnie:sip.0@25584/null
+25684 | Sal:idle.0@25408/null | Vince:idle.0@25216/null | Donnie:sip.0@25584/null
+25728 | Sal:idle.0@25408/null | Vince:idle.0@25216/null | Donnie:idle.0@25728/null
+25748 | Sal:idle.0@25408/B1.07 | Vince:idle.0@25216/null | Donnie:idle.0@25728/null
+25816 | Sal:take a fold.0@25816/null | Vince:fold.0@25816/null | Donnie:idle.0@25728/null
+25864 | Sal:take a fold.0@25816/null | Vince:fold.0@25816/A6.73 | Donnie:idle.0@25728/null
+25868 | Sal:idle.0@25868/null | Vince:fold.0@25816/A6.73 | Donnie:idle.0@25728/null
+25884 | Sal:idle.0@25868/null | Vince:idle.0@25884/A6.73 | Donnie:idle.0@25728/null
+25936 | Sal:idle.0@25868/null | Vince:idle.0@25884/null | Donnie:idle.0@25728/null
+25952 | Sal:idle.0@25868/A5.01 | Vince:idle.0@25884/null | Donnie:idle.0@25728/null
+26040 | Sal:idle.0@25868/null | Vince:idle.0@25884/null | Donnie:idle.0@25728/null
+26044 | Sal:idle.0@25868/null | Vince:idle.0@25884/D2.110 | Donnie:idle.0@25728/null
+26084 | Sal:idle.0@25868/null | Vince:idle.0@25884/null | Donnie:idle.0@25728/null
+26096 | Sal:idle.0@25868/null | Vince:idle.0@25884/null | Donnie:idle.0@25728/D2.111
+26240 | Sal:idle.0@25868/null | Vince:idle.0@25884/null | Donnie:idle.0@25728/null
+26244 | Sal:idle.0@25868/A4.03 | Vince:idle.0@25884/null | Donnie:idle.0@25728/null
+26332 | Sal:deal the draw.0@26332/null | Vince:idle.0@25884/null | Donnie:ask for cards.2@26332/null
+26344 | Sal:deal the draw.0@26332/null | Vince:idle.0@25884/null | Donnie:ask for cards.2@26332/A5.14
+26376 | Sal:deal the draw.0@26332/null | Vince:idle.0@25884/null | Donnie:ask for cards.2@26332/null
+26412 | Sal:sip.0@26412/null | Vince:idle.0@25884/null | Donnie:ask for cards.2@26332/null
+26416 | Sal:sip.0@26412/null | Vince:idle.0@25884/null | Donnie:idle.0@26416/null
+26432 | Sal:sip.0@26412/null | Vince:idle.0@25884/null | Donnie:drum the rail.0@26432/null
+26436 | Sal:idle.0@26436/A5.05 | Vince:idle.0@25884/null | Donnie:drum the rail.0@26432/null
+26500 | Sal:deal the draw.0@26500/A5.05 | Vince:idle.0@25884/null | Donnie:idle.0@26500/null
+26520 | Sal:deal the draw.0@26500/null | Vince:idle.0@25884/null | Donnie:idle.0@26500/null
+26524 | Sal:deal the draw.0@26500/A5.28 | Vince:idle.0@25884/null | Donnie:idle.0@26500/null
+26580 | Sal:idle.0@26580/A5.28 | Vince:idle.0@25884/null | Donnie:idle.0@26500/null
+26604 | Sal:idle.0@26580/null | Vince:idle.0@25884/null | Donnie:idle.0@26500/null
+26616 | Sal:idle.0@26580/null | Vince:idle.0@25884/D2.112 | Donnie:idle.0@26500/null
+26700 | Sal:dealer draws.0@26700/null | Vince:idle.0@25884/D2.112 | Donnie:idle.0@26500/null
+26768 | Sal:dealer draws.0@26700/A5.22 | Vince:idle.0@25884/null | Donnie:idle.0@26500/null
+26780 | Sal:idle.0@26780/A5.22 | Vince:idle.0@25884/null | Donnie:idle.0@26500/null
+26864 | Sal:idle.0@26780/null | Vince:idle.0@25884/null | Donnie:idle.0@26500/null
+26868 | Sal:idle.0@26780/null | Vince:shoot his cuffs.0@26868/null | Donnie:idle.0@26500/null
+26904 | Sal:idle.0@26780/null | Vince:idle.0@26904/null | Donnie:idle.0@26500/null
+26912 | Sal:idle.0@26780/A5.33 | Vince:idle.0@26904/null | Donnie:idle.0@26500/null
+27004 | Sal:idle.0@26780/null | Vince:idle.0@26904/null | Donnie:idle.0@26500/null
+27008 | Sal:idle.0@26780/null | Vince:idle.0@26904/null | Donnie:idle.0@26500/D2.113
+27176 | Sal:idle.0@26780/null | Vince:idle.0@26904/null | Donnie:knock.1@27176/null
+27188 | Sal:idle.0@26780/null | Vince:idle.0@26904/null | Donnie:knock.1@27176/A6.08
+27192 | Sal:puff his cigar.2@27192/null | Vince:idle.0@26904/null | Donnie:knock.1@27176/A6.08
+27228 | Sal:puff his cigar.2@27192/null | Vince:idle.0@26904/null | Donnie:knock.1@27176/null
+27260 | Sal:puff his cigar.2@27192/null | Vince:idle.0@26904/null | Donnie:idle.0@27260/null
+27280 | Sal:idle.0@27280/A3.01 | Vince:idle.0@26904/null | Donnie:idle.0@27260/null
+27428 | Sal:idle.0@27280/null | Vince:idle.0@26904/null | Donnie:idle.0@27260/null
+27432 | Sal:idle.0@27280/B1.04 | Vince:idle.0@26904/null | Donnie:idle.0@27260/null
+27512 | Sal:call.1@27512/null | Vince:idle.0@26904/null | Donnie:idle.0@27260/null
+27524 | Sal:call.1@27512/A6.29 | Vince:idle.0@26904/null | Donnie:idle.0@27260/null
+27560 | Sal:call.1@27512/null | Vince:idle.0@26904/null | Donnie:idle.0@27260/null
+27564 | Sal:idle.0@27564/null | Vince:idle.0@26904/null | Donnie:idle.0@27260/null
+27616 | Sal:idle.0@27564/D2.114 | Vince:idle.0@26904/null | Donnie:idle.0@27260/null
+27696 | Sal:take a fold.0@27696/D2.114 | Vince:idle.0@26904/null | Donnie:fold.1@27696/null
+27748 | Sal:idle.0@27748/D2.114 | Vince:idle.0@26904/null | Donnie:fold.1@27696/null
+27764 | Sal:idle.0@27748/null | Vince:idle.0@26904/null | Donnie:fold.1@27696/null
+27768 | Sal:idle.0@27748/null | Vince:idle.0@26904/null | Donnie:fold.1@27696/A6.76
+27788 | Sal:idle.0@27748/null | Vince:idle.0@26904/null | Donnie:idle.0@27788/A6.76
+27888 | Sal:sip.2@27888/null | Vince:idle.0@26904/null | Donnie:idle.0@27788/A6.76
+27916 | Sal:sip.2@27888/null | Vince:idle.0@26904/null | Donnie:idle.0@27788/null
+27920 | Sal:call for the cards.0@27920/null | Vince:idle.0@26904/null | Donnie:idle.0@27788/null
+27932 | Sal:call for the cards.0@27920/A7.05 | Vince:idle.0@26904/null | Donnie:idle.0@27788/null
+27940 | Sal:call for the cards.0@27920/A7.05 | Vince:idle.0@26904/null | Donnie:sip.1@27940/null
+27972 | Sal:idle.0@27972/A7.05 | Vince:idle.0@26904/null | Donnie:sip.1@27940/null
+27988 | Sal:read a hand.0@27988/A7.05 | Vince:idle.0@26904/null | Donnie:sip.1@27940/null
+28040 | Sal:idle.0@28040/A7.05 | Vince:idle.0@26904/null | Donnie:sip.1@27940/null
+28056 | Sal:idle.0@28040/null | Vince:idle.0@26904/null | Donnie:sip.1@27940/null
+28060 | Sal:idle.0@28040/A8.01 | Vince:idle.0@26904/null | Donnie:sip.1@27940/null
+28076 | Sal:idle.0@28040/A8.01 | Vince:idle.0@26904/null | Donnie:idle.0@28076/null
+28148 | Sal:idle.0@28040/null | Vince:idle.0@26904/null | Donnie:idle.0@28076/null
+28152 | Sal:idle.0@28040/B13.05 | Vince:idle.0@26904/null | Donnie:idle.0@28076/null
+28176 | Sal:idle.0@28040/B13.05 | Vince:smooth his jacket.0@28176/null | Donnie:idle.0@28076/null
+28212 | Sal:idle.0@28040/B13.05 | Vince:idle.0@28212/null | Donnie:idle.0@28076/null
+28316 | Sal:idle.0@28040/B13.05 | Vince:idle.0@28212/null | Donnie:play with his chain.0@28316/null
+28392 | Sal:idle.0@28040/B13.05 | Vince:idle.0@28212/null | Donnie:idle.0@28392/null
+28400 | Sal:show his cards.2@28400/null | Vince:idle.0@28212/null | Donnie:idle.0@28392/null
+28412 | Sal:show his cards.2@28400/A9.07 | Vince:idle.0@28212/null | Donnie:idle.0@28392/null
+28460 | Sal:show his cards.2@28400/null | Vince:idle.0@28212/null | Donnie:idle.0@28392/null
+28472 | Sal:puff his cigar.0@28472/null | Vince:idle.0@28212/null | Donnie:idle.0@28392/null
+28492 | Sal:push the pot.0@28492/null | Vince:idle.0@28212/null | Donnie:idle.0@28392/null
+28504 | Sal:push the pot.0@28492/A10.13 | Vince:idle.0@28212/null | Donnie:idle.0@28392/null
+28628 | Sal:lean back.1@28628/A10.13 | Vince:idle.0@28212/null | Donnie:idle.0@28392/null
+28680 | Sal:lean back.1@28628/A10.13 | Vince:idle.0@28212/null | Donnie:play with his chain.0@28680/null
+28716 | Sal:idle.0@28716/A10.13 | Vince:idle.0@28212/null | Donnie:play with his chain.0@28680/null
+28736 | Sal:pull in the pot.0@28736/null | Vince:idle.0@28212/null | Donnie:play with his chain.0@28680/null
+28740 | Sal:pull in the pot.0@28736/null | Vince:idle.0@28212/null | Donnie:play with his chain.0@28680/B13.06
+28756 | Sal:pull in the pot.0@28736/null | Vince:idle.0@28212/null | Donnie:idle.0@28756/B13.06
+28844 | Sal:idle.0@28844/null | Vince:idle.0@28212/null | Donnie:idle.0@28756/B13.06
+28856 | Sal:gather the cards.0@28856/null | Vince:idle.0@28212/null | Donnie:idle.0@28756/B13.06
+28912 | Sal:gather the cards.0@28856/null | Vince:idle.0@28212/null | Donnie:idle.0@28756/null
+28964 | Sal:idle.0@28964/null | Vince:idle.0@28212/null | Donnie:idle.0@28756/null
+28976 | Sal:call the ante.0@28976/null | Vince:idle.0@28212/null | Donnie:idle.0@28756/null
+28980 | Sal:call the ante.0@28976/A1.01 | Vince:idle.0@28212/null | Donnie:idle.0@28756/null
+29000 | Sal:idle.0@29000/A1.01 | Vince:idle.0@28212/null | Donnie:idle.0@28756/null
+29036 | Sal:idle.0@29000/null | Vince:idle.0@28212/null | Donnie:ante.1@29036/null
+29068 | Sal:idle.0@29000/null | Vince:ante.2@29068/null | Donnie:ante.1@29036/null
+29096 | Sal:ante.1@29096/null | Vince:ante.2@29068/null | Donnie:ante.1@29036/null
+29120 | Sal:ante.1@29096/null | Vince:ante.2@29068/null | Donnie:idle.0@29120/null
+29148 | Sal:idle.0@29148/null | Vince:ante.2@29068/null | Donnie:idle.0@29120/null
+29192 | Sal:idle.0@29148/null | Vince:idle.0@29192/null | Donnie:idle.0@29120/null
+29232 | Sal:idle.0@29148/null | Vince:idle.0@29192/null | Donnie:play with his chain.0@29232/null
+29304 | Sal:shuffle.2@29304/E4.04 | Vince:idle.0@29192/null | Donnie:play with his chain.0@29232/null
+29308 | Sal:shuffle.2@29304/E4.04 | Vince:idle.0@29192/null | Donnie:idle.0@29308/null
+29468 | Sal:shuffle.2@29304/null | Vince:idle.0@29192/null | Donnie:idle.0@29308/null
+29516 | Sal:shuffle.2@29304/null | Vince:idle.0@29192/E4.05 | Donnie:idle.0@29308/null
+29532 | Sal:puff his cigar.1@29532/null | Vince:idle.0@29192/E4.05 | Donnie:idle.0@29308/null
+29588 | Sal:puff his cigar.1@29532/null | Vince:idle.0@29192/null | Donnie:idle.0@29308/null
+29604 | Sal:deal.1@29604/null | Vince:idle.0@29192/null | Donnie:idle.0@29308/E4.06
+29716 | Sal:deal.1@29604/null | Vince:idle.0@29192/null | Donnie:idle.0@29308/null
+29868 | Sal:deal.1@29604/null | Vince:idle.0@29192/null | Donnie:look at his cards.1@29868/null
+29892 | Sal:idle.0@29892/null | Vince:look at his cards.0@29892/null | Donnie:look at his cards.1@29868/null
+29904 | Sal:look at his cards.0@29904/null | Vince:look at his cards.0@29892/null | Donnie:look at his cards.1@29868/null
+29956 | Sal:look at his cards.0@29904/null | Vince:look at his cards.0@29892/null | Donnie:idle.0@29956/null
+29972 | Sal:look at his cards.0@29904/null | Vince:idle.0@29972/null | Donnie:idle.0@29956/null
+29984 | Sal:idle.0@29984/null | Vince:idle.0@29972/null | Donnie:idle.0@29956/null
+30092 | Sal:idle.0@29984/null | Vince:shoot his cuffs.0@30092/null | Donnie:idle.0@29956/null
+30128 | Sal:puff his cigar.0@30128/null | Vince:idle.0@30128/null | Donnie:push a bet.1@30128/null
+30140 | Sal:puff his cigar.0@30128/null | Vince:idle.0@30128/null | Donnie:push a bet.1@30128/A6.23
+30188 | Sal:puff his cigar.0@30128/null | Vince:idle.0@30128/null | Donnie:push a bet.1@30128/null
+30212 | Sal:puff his cigar.0@30128/null | Vince:idle.0@30128/null | Donnie:idle.0@30212/null
+30232 | Sal:idle.0@30232/A3.07 | Vince:idle.0@30128/null | Donnie:sip.2@30232/null
+30288 | Sal:idle.0@30232/null | Vince:idle.0@30128/null | Donnie:sip.2@30232/null
+30384 | Sal:idle.0@30232/null | Vince:idle.0@30128/null | Donnie:idle.0@30384/null
+30448 | Sal:idle.0@30232/B1.09 | Vince:idle.0@30128/null | Donnie:idle.0@30384/null
+30584 | Sal:idle.0@30232/null | Vince:call.2@30584/null | Donnie:idle.0@30384/null
+30656 | Sal:call.2@30656/null | Vince:call.2@30584/null | Donnie:idle.0@30384/null
+30668 | Sal:call.2@30656/A6.33 | Vince:call.2@30584/null | Donnie:idle.0@30384/null
+30672 | Sal:call.2@30656/A6.33 | Vince:call.2@30584/null | Donnie:play with his chain.0@30672/null
+30680 | Sal:call.2@30656/A6.33 | Vince:idle.0@30680/null | Donnie:play with his chain.0@30672/null
+30708 | Sal:idle.0@30708/A6.33 | Vince:idle.0@30680/null | Donnie:play with his chain.0@30672/null
+30748 | Sal:idle.0@30708/A6.33 | Vince:idle.0@30680/null | Donnie:idle.0@30748/null
+30888 | Sal:idle.0@30708/null | Vince:idle.0@30680/null | Donnie:idle.0@30748/null
+30904 | Sal:idle.0@30708/A5.01 | Vince:idle.0@30680/null | Donnie:idle.0@30748/null
+30992 | Sal:idle.0@30708/null | Vince:idle.0@30680/null | Donnie:idle.0@30748/null
+31056 | Sal:deal the draw.0@31056/null | Vince:idle.0@30680/null | Donnie:ask for cards.1@31056/null
+31068 | Sal:deal the draw.0@31056/null | Vince:idle.0@30680/null | Donnie:ask for cards.1@31056/A5.15
+31112 | Sal:deal the draw.0@31056/null | Vince:idle.0@30680/null | Donnie:ask for cards.1@31056/null
+31136 | Sal:idle.0@31136/null | Vince:idle.0@30680/null | Donnie:ask for cards.1@31056/null
+31140 | Sal:puff his cigar.2@31140/null | Vince:idle.0@30680/null | Donnie:ask for cards.1@31056/null
+31156 | Sal:puff his cigar.2@31140/null | Vince:idle.0@30680/null | Donnie:idle.0@31156/null
+31160 | Sal:idle.0@31160/A5.05 | Vince:idle.0@30680/null | Donnie:idle.0@31156/null
+31172 | Sal:idle.0@31160/A5.05 | Vince:smooth his jacket.0@31172/null | Donnie:idle.0@31156/null

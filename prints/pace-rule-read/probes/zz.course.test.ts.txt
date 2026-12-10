@@ -1,0 +1,27 @@
+// SCRATCH PROBE (B5657 (2), a trace, not a test of the game): the course of night.first on a seed, the men's actions and lines
+// tick by tick as the game itself writes them (no drawing), a line for every tick on which any man's row changes.
+import { writeFileSync } from "node:fs";
+import { beforeAll, describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
+
+const LABEL = process.env.TRACE_LABEL ?? "";
+const SEED = Number(process.env.PROBE_SEED ?? 2);
+const UNTIL = Number(process.env.PROBE_UNTIL ?? 31200);
+
+describe("B5657 (2): the night's course", () => {
+  beforeAll(async () => { expect(LABEL.length).toBeGreaterThan(0); const said = await readTheList(); console.log(`LISTREAD ${said.said}`); });
+  it(`course, rough seed ${SEED}`, () => {
+    const night = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const w = night.engine.world as unknown as { tick: number; game: { over: boolean }; men: Record<string, Record<string, unknown>> };
+    const out: string[] = [];
+    let was = "";
+    while (w.tick < UNTIL && !w.game.over) {
+      night.engine.step(1);
+      const now = ["Sal", "Vince", "Donnie"].map((m) => { const s = w.men[m] ?? {}; return `${m}:${String(s.action)}.${String(s.variant)}@${String(s.actionSince)}/${String(s.lineId)}`; }).join(" | ");
+      if (now !== was) { out.push(`${w.tick} | ${now}`); was = now; }
+    }
+    writeFileSync(`/tmp/scratch/p24/course.${LABEL}.${SEED}.txt`, out.join("\n") + "\n");
+    console.log(`COURSE ${LABEL} | seed ${SEED} | to tick ${w.tick} | ${out.length} lines`);
+  }, 900_000);
+});
