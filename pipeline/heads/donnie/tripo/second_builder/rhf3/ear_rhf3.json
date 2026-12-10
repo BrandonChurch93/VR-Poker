@@ -1,0 +1,659 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/ear_held_move_held_from_the_seats_by_passes_on_a_tier.py",
+ "says": "the film ears: ONE forecast by counts, rule RHF3; a count in memory, no head file written, no film byte changes",
+ "capMm": 1.0,
+ "heldBeforeThePasses": {
+  "pointsShortenedToTheCap": 24,
+  "passes": 10,
+  "movesSetTo0": 0
+ },
+ "heldInAll": {
+  "pointsShortenedToTheCap": 24,
+  "passes": 10,
+  "movesSetTo0": 0
+ },
+ "roundsOfTheRuleByEar": {
+  "earHisLeft": 1,
+  "earHisRight": 1
+ },
+ "checkout": {
+  "commit": "279166021feb504fa08f578e7cb04679f3f834a5",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "hisSeenPointsStanding": {
+  "earHisLeft": {
+   "hisSeenPoints": 35983,
+   "medianMm": 0.11,
+   "p95Mm": 0.53,
+   "greatestMm": 3.41,
+   "over1mm": 557,
+   "over2mm": 120,
+   "over3mm": 12
+  },
+  "earHisRight": {
+   "hisSeenPoints": 35654,
+   "medianMm": 0.11,
+   "p95Mm": 0.59,
+   "greatestMm": 3.32,
+   "over1mm": 676,
+   "over2mm": 66,
+   "over3mm": 8
+  }
+ },
+ "hisSeenPointsAfterTheRuleBeforeThePasses": {
+  "earHisLeft": {
+   "hisSeenPoints": 35983,
+   "medianMm": 0.11,
+   "p95Mm": 0.56,
+   "greatestMm": 2.41,
+   "over1mm": 515,
+   "over2mm": 14,
+   "over3mm": 0
+  },
+  "earHisRight": {
+   "hisSeenPoints": 35654,
+   "medianMm": 0.11,
+   "p95Mm": 0.61,
+   "greatestMm": 2.32,
+   "over1mm": 726,
+   "over2mm": 9,
+   "over3mm": 0
+  }
+ },
+ "theRuleBeforeThePassesMovesAndTriangles": {
+  "pointsMoved": 24,
+  "byEar": {
+   "earHisLeft": 16,
+   "earHisRight": 8
+  },
+  "placesMoved": 24,
+  "outsideTheEarsBoxes": 0,
+  "greatestMoveMm": 1.0,
+  "greatestMoveMmUnrounded": 1.0,
+  "movesOverTheCap": 0,
+  "meanMoveMm": 0.844,
+  "trianglesWithAMovedCorner": 87,
+  "statesRead": 33,
+  "placesSplit": 0,
+  "turnedOver": 0,
+  "newlyAgainstTheirPointsNormals": 0,
+  "ofArea0": 0,
+  "ofArea0Standing": 0
+ },
+ "passesAtMost": 16,
+ "passes": [
+  {
+   "passNo": 1,
+   "cellsOverStanding": [
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3",
+     "ear": "earHisLeft",
+     "cell": "hisNearerOver3mm",
+     "now": 283,
+     "standing": 276
+    },
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+     "ear": "earHisRight",
+     "cell": "hisNearerOver3mm",
+     "now": 430,
+     "standing": 429
+    }
+   ],
+   "placesMoved": 24,
+   "placesWithGainOver0": 1,
+   "pxWithNoMovedCornerInFront": 7
+  },
+  {
+   "passNo": 2,
+   "cellsOverStanding": [
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3",
+     "ear": "earHisLeft",
+     "cell": "hisNearerOver3mm",
+     "now": 283,
+     "standing": 276
+    },
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+     "ear": "earHisRight",
+     "cell": "hisNearerOver3mm",
+     "now": 430,
+     "standing": 429
+    }
+   ],
+   "placesMoved": 24,
+   "placesWithGainOver0": 1,
+   "pxWithNoMovedCornerInFront": 7
+  },
+  {
+   "passNo": 3,
+   "cellsOverStanding": [
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3",
+     "ear": "earHisLeft",
+     "cell": "hisNearerOver3mm",
+     "now": 283,
+     "standing": 276
+    },
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+     "ear": "earHisRight",
+     "cell": "hisNearerOver3mm",
+     "now": 430,
+     "standing": 429
+    }
+   ],
+   "placesMoved": 24,
+   "placesWithGainOver0": 1,
+   "pxWithNoMovedCornerInFront": 7
+  },
+  {
+   "passNo": 4,
+   "cellsOverStanding": [
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3",
+     "ear": "earHisLeft",
+     "cell": "hisNearerOver3mm",
+     "now": 283,
+     "standing": 276
+    },
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+     "ear": "earHisRight",
+     "cell": "hisNearerOver3mm",
+     "now": 430,
+     "standing": 429
+    }
+   ],
+   "placesMoved": 24,
+   "placesWithGainOver0": 1,
+   "pxWithNoMovedCornerInFront": 7
+  },
+  {
+   "passNo": 5,
+   "cellsOverStanding": [
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3",
+     "ear": "earHisLeft",
+     "cell": "hisNearerOver3mm",
+     "now": 283,
+     "standing": 276
+    },
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+     "ear": "earHisRight",
+     "cell": "hisNearerOver3mm",
+     "now": 430,
+     "standing": 429
+    }
+   ],
+   "placesMoved": 24,
+   "placesWithGainOver0": 1,
+   "pxWithNoMovedCornerInFront": 7
+  },
+  {
+   "passNo": 6,
+   "cellsOverStanding": [
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3",
+     "ear": "earHisLeft",
+     "cell": "hisNearerOver3mm",
+     "now": 283,
+     "standing": 276
+    },
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+     "ear": "earHisRight",
+     "cell": "hisNearerOver3mm",
+     "now": 430,
+     "standing": 429
+    }
+   ],
+   "placesMoved": 24,
+   "placesWithGainOver0": 1,
+   "pxWithNoMovedCornerInFront": 7
+  },
+  {
+   "passNo": 7,
+   "cellsOverStanding": [
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3",
+     "ear": "earHisLeft",
+     "cell": "hisNearerOver3mm",
+     "now": 283,
+     "standing": 276
+    },
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+     "ear": "earHisRight",
+     "cell": "hisNearerOver3mm",
+     "now": 430,
+     "standing": 429
+    }
+   ],
+   "placesMoved": 24,
+   "placesWithGainOver0": 1,
+   "pxWithNoMovedCornerInFront": 7
+  },
+  {
+   "passNo": 8,
+   "cellsOverStanding": [
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3",
+     "ear": "earHisLeft",
+     "cell": "hisNearerOver3mm",
+     "now": 283,
+     "standing": 276
+    },
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+     "ear": "earHisRight",
+     "cell": "hisNearerOver3mm",
+     "now": 430,
+     "standing": 429
+    }
+   ],
+   "placesMoved": 24,
+   "placesWithGainOver0": 1,
+   "pxWithNoMovedCornerInFront": 7
+  },
+  {
+   "passNo": 9,
+   "cellsOverStanding": [
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3",
+     "ear": "earHisLeft",
+     "cell": "hisNearerOver3mm",
+     "now": 283,
+     "standing": 276
+    },
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+     "ear": "earHisRight",
+     "cell": "hisNearerOver3mm",
+     "now": 430,
+     "standing": 429
+    }
+   ],
+   "placesMoved": 24,
+   "placesWithGainOver0": 1,
+   "pxWithNoMovedCornerInFront": 7
+  },
+  {
+   "passNo": 10,
+   "cellsOverStanding": [
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3",
+     "ear": "earHisLeft",
+     "cell": "hisNearerOver3mm",
+     "now": 283,
+     "standing": 276
+    },
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+     "ear": "earHisRight",
+     "cell": "hisNearerOver3mm",
+     "now": 430,
+     "standing": 429
+    }
+   ],
+   "placesMoved": 24,
+   "placesWithGainOver0": 1,
+   "pxWithNoMovedCornerInFront": 7
+  },
+  {
+   "passNo": 11,
+   "cellsOverStanding": [
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3",
+     "ear": "earHisLeft",
+     "cell": "hisNearerOver3mm",
+     "now": 283,
+     "standing": 276
+    },
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+     "ear": "earHisRight",
+     "cell": "hisNearerOver3mm",
+     "now": 430,
+     "standing": 429
+    }
+   ],
+   "placesMoved": 24,
+   "placesWithGainOver0": 1,
+   "pxWithNoMovedCornerInFront": 7
+  },
+  {
+   "passNo": 12,
+   "cellsOverStanding": [
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3",
+     "ear": "earHisLeft",
+     "cell": "hisNearerOver3mm",
+     "now": 283,
+     "standing": 276
+    },
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+     "ear": "earHisRight",
+     "cell": "hisNearerOver3mm",
+     "now": 430,
+     "standing": 429
+    }
+   ],
+   "placesMoved": 24,
+   "placesWithGainOver0": 1,
+   "pxWithNoMovedCornerInFront": 7
+  },
+  {
+   "passNo": 13,
+   "cellsOverStanding": [
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3",
+     "ear": "earHisLeft",
+     "cell": "hisNearerOver3mm",
+     "now": 283,
+     "standing": 276
+    },
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+     "ear": "earHisRight",
+     "cell": "hisNearerOver3mm",
+     "now": 430,
+     "standing": 429
+    }
+   ],
+   "placesMoved": 24,
+   "placesWithGainOver0": 1,
+   "pxWithNoMovedCornerInFront": 7
+  },
+  {
+   "passNo": 14,
+   "cellsOverStanding": [
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3",
+     "ear": "earHisLeft",
+     "cell": "hisNearerOver3mm",
+     "now": 283,
+     "standing": 276
+    },
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+     "ear": "earHisRight",
+     "cell": "hisNearerOver3mm",
+     "now": 430,
+     "standing": 429
+    }
+   ],
+   "placesMoved": 24,
+   "placesWithGainOver0": 1,
+   "pxWithNoMovedCornerInFront": 7
+  },
+  {
+   "passNo": 15,
+   "cellsOverStanding": [
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3",
+     "ear": "earHisLeft",
+     "cell": "hisNearerOver3mm",
+     "now": 283,
+     "standing": 276
+    },
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+     "ear": "earHisRight",
+     "cell": "hisNearerOver3mm",
+     "now": 430,
+     "standing": 429
+    }
+   ],
+   "placesMoved": 24,
+   "placesWithGainOver0": 1,
+   "pxWithNoMovedCornerInFront": 7
+  },
+  {
+   "passNo": 16,
+   "cellsOverStanding": [
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3",
+     "ear": "earHisLeft",
+     "cell": "hisNearerOver3mm",
+     "now": 283,
+     "standing": 276
+    },
+    {
+     "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+     "ear": "earHisRight",
+     "cell": "hisNearerOver3mm",
+     "now": 430,
+     "standing": 429
+    }
+   ],
+   "placesMoved": 24,
+   "placesWithGainOver0": 1,
+   "pxWithNoMovedCornerInFront": 7
+  }
+ ],
+ "cellsOverStandingAtTheEnd": [
+  {
+   "seat": "o2S.film.open.13.png.record.json at 13.3",
+   "ear": "earHisLeft",
+   "cell": "hisNearerOver3mm",
+   "now": 283,
+   "standing": 276
+  },
+  {
+   "seat": "o2S.film.open.13.png.record.json at 13.3 MIRRORED",
+   "ear": "earHisRight",
+   "cell": "hisNearerOver3mm",
+   "now": 430,
+   "standing": 429
+  }
+ ],
+ "forecast": {
+  "hisSeenPointsToOurTriangles": {
+   "earHisLeft": {
+    "hisSeenPoints": 35983,
+    "medianMm": 0.11,
+    "p95Mm": 0.56,
+    "greatestMm": 2.41,
+    "over1mm": 515,
+    "over2mm": 14,
+    "over3mm": 0
+   },
+   "earHisRight": {
+    "hisSeenPoints": 35654,
+    "medianMm": 0.11,
+    "p95Mm": 0.61,
+    "greatestMm": 2.32,
+    "over1mm": 729,
+    "over2mm": 9,
+    "over3mm": 0
+   }
+  },
+  "movesAndTriangles": {
+   "pointsMoved": 24,
+   "byEar": {
+    "earHisLeft": 16,
+    "earHisRight": 8
+   },
+   "placesMoved": 24,
+   "outsideTheEarsBoxes": 0,
+   "greatestMoveMm": 1.0,
+   "greatestMoveMmUnrounded": 1.0,
+   "movesOverTheCap": 0,
+   "meanMoveMm": 0.82,
+   "trianglesWithAMovedCorner": 87,
+   "statesRead": 33,
+   "placesSplit": 0,
+   "turnedOver": 0,
+   "newlyAgainstTheirPointsNormals": 0,
+   "ofArea0": 0,
+   "ofArea0Standing": 0
+  },
+  "moves": {
+   "pointsMovedByTheRuleBeforeThePasses": 24,
+   "pointsMoved": 24,
+   "meanMoveMm": 0.82,
+   "meanMoveBeforeThePassesMm": 0.844,
+   "pointsWhoseMoveIsUnderATenthOfTheRules": 1
+  },
+  "fromTheSeatPxInTheEarsBoxes": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "before": {
+     "earHisLeft": {
+      "pxHisCovers": 7905,
+      "hisNearerOver1mm": 227,
+      "hisNearerOver3mm": 68,
+      "oursNearerOver1mm": 226,
+      "oursNearerOver3mm": 110
+     },
+     "earHisRight": {
+      "pxHisCovers": 126,
+      "hisNearerOver1mm": 15,
+      "hisNearerOver3mm": 2,
+      "oursNearerOver1mm": 0,
+      "oursNearerOver3mm": 0
+     }
+    },
+    "afterTheForecast": {
+     "earHisLeft": {
+      "pxHisCovers": 7905,
+      "hisNearerOver1mm": 262,
+      "hisNearerOver3mm": 68,
+      "oursNearerOver1mm": 201,
+      "oursNearerOver3mm": 94
+     },
+     "earHisRight": {
+      "pxHisCovers": 126,
+      "hisNearerOver1mm": 15,
+      "hisNearerOver3mm": 2,
+      "oursNearerOver1mm": 0,
+      "oursNearerOver3mm": 0
+     }
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "before": {
+     "earHisLeft": {
+      "pxHisCovers": 31781,
+      "hisNearerOver1mm": 1006,
+      "hisNearerOver3mm": 276,
+      "oursNearerOver1mm": 954,
+      "oursNearerOver3mm": 461
+     },
+     "earHisRight": {
+      "pxHisCovers": 529,
+      "hisNearerOver1mm": 65,
+      "hisNearerOver3mm": 12,
+      "oursNearerOver1mm": 5,
+      "oursNearerOver3mm": 2
+     }
+    },
+    "afterTheForecast": {
+     "earHisLeft": {
+      "pxHisCovers": 31781,
+      "hisNearerOver1mm": 1148,
+      "hisNearerOver3mm": 283,
+      "oursNearerOver1mm": 840,
+      "oursNearerOver3mm": 398
+     },
+     "earHisRight": {
+      "pxHisCovers": 529,
+      "hisNearerOver1mm": 65,
+      "hisNearerOver3mm": 12,
+      "oursNearerOver1mm": 5,
+      "oursNearerOver3mm": 2
+     }
+    }
+   },
+   "o2S.film.open.png.record.json at 26.3 MIRRORED": {
+    "before": {
+     "earHisLeft": {
+      "pxHisCovers": 60,
+      "hisNearerOver1mm": 14,
+      "hisNearerOver3mm": 1,
+      "oursNearerOver1mm": 2,
+      "oursNearerOver3mm": 1
+     },
+     "earHisRight": {
+      "pxHisCovers": 7766,
+      "hisNearerOver1mm": 281,
+      "hisNearerOver3mm": 104,
+      "oursNearerOver1mm": 216,
+      "oursNearerOver3mm": 80
+     }
+    },
+    "afterTheForecast": {
+     "earHisLeft": {
+      "pxHisCovers": 60,
+      "hisNearerOver1mm": 14,
+      "hisNearerOver3mm": 1,
+      "oursNearerOver1mm": 2,
+      "oursNearerOver3mm": 1
+     },
+     "earHisRight": {
+      "pxHisCovers": 7766,
+      "hisNearerOver1mm": 281,
+      "hisNearerOver3mm": 104,
+      "oursNearerOver1mm": 216,
+      "oursNearerOver3mm": 80
+     }
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3 MIRRORED": {
+    "before": {
+     "earHisLeft": {
+      "pxHisCovers": 248,
+      "hisNearerOver1mm": 67,
+      "hisNearerOver3mm": 10,
+      "oursNearerOver1mm": 17,
+      "oursNearerOver3mm": 4
+     },
+     "earHisRight": {
+      "pxHisCovers": 31227,
+      "hisNearerOver1mm": 1142,
+      "hisNearerOver3mm": 429,
+      "oursNearerOver1mm": 942,
+      "oursNearerOver3mm": 320
+     }
+    },
+    "afterTheForecast": {
+     "earHisLeft": {
+      "pxHisCovers": 248,
+      "hisNearerOver1mm": 67,
+      "hisNearerOver3mm": 10,
+      "oursNearerOver1mm": 17,
+      "oursNearerOver3mm": 4
+     },
+     "earHisRight": {
+      "pxHisCovers": 31227,
+      "hisNearerOver1mm": 1142,
+      "hisNearerOver3mm": 430,
+      "oursNearerOver1mm": 943,
+      "oursNearerOver3mm": 320
+     }
+    }
+   }
+  }
+ }
+}

@@ -3464,3 +3464,36 @@ reads met: I mail the count; nothing is built without the lead's word.
 STATED beforehand: whether RHF3 meets all five is UNKNOWN before the count. A check of the tool on itself: its standing
 cells and its cells before the first pass must read as job 1140's for rule RHF (seat 13.3, his left, his nearer over 3 mm:
 283 against 276; mirrored 13.3, his right: 430 against 429).
+
+## 3:26 PM MT, Dec 10: the film ears: the forecast RHF3 COUNTED (job 1152, 785 s): red on bars 4 and 5 as RHF; NO build, no film byte changed
+
+Report: second_builder/rhf3/ear_rhf3.json and .log (tool at 279166021, 0 tracked files differing; film ecafd11e read, not
+written; his file 0e612e02, not in git). A count in memory in float64, not a measurement of a head file.
+
+The tool's check on itself: its standing cells and its cells before the first pass read as job 1140's for rule RHF (seat
+13.3, his left, his nearer over 3 mm: 283 against 276; mirrored 13.3, his right: 430 against 429).
+
+THE PASSES, MEASURED by the tool's print: 16 passes run, the most the words allow. In each pass the same two cells stood over
+standing (283 against 276; 430 against 429); 1 of the 24 moved places had a gain over 0 and its move was multiplied by 0.75;
+7 px had no moved corner in the head triangle in front. After the 16th pass the two cells read as before the first.
+
+| bar | the forecast RHF3 (his left, his right) | reads |
+|---|---|---|
+| 1 his seen points over 3 mm | 0, 0 (standing 12, 8) | met |
+| 1 over 2 mm; greatest | 14, 9 (standing 120, 66); 2.41, 2.32 mm | met |
+| 2 turned over; newly against normals; of area 0; places split | 0; 0; 0; 0 (87 triangles, 33 states read) | met |
+| 3 points moved outside the boxes; greatest move | 0 (16 and 8 points moved); 1.0 mm, moves over the cap 0 | met |
+| 4 seat 26.3: ours nearer; his nearer over 3 mm | 94, 0 (standing 110, 0); 68, 2 (standing 68, 2) | met |
+| 4 seat 13.3: ours nearer over 3 mm | 398, 2 (standing 461, 2) | met |
+| 4 seat 13.3: his nearer over 3 mm | 283, 12 (standing 276, 12) | RED at his left by 7 px |
+| 5 seat mirrored 26.3: ours nearer; his nearer over 3 mm | 1, 80 (standing 1, 80); 1, 104 (standing 1, 104) | met |
+| 5 seat mirrored 13.3: ours nearer over 3 mm | 4, 320 (standing 4, 320) | met |
+| 5 seat mirrored 13.3: his nearer over 3 mm | 10, 430 (standing 10, 429) | RED at his right by 1 px |
+
+The differences are by my own subtraction of the tool's numbers. Mean move 0.82 mm (RHF's 0.844 mm); 1 point's move stands
+under a tenth of RHF's.
+By the words pushed before the count: bars 4 and 5 read red, so no further rule of this kind is worded and nothing is built.
+The film ears stay NOT MET by name on ecafd11e (12 and 8 of his seen points over 3 mm, greatest 3.41 mm), not mended. No bar
+is moved; no film byte changed. What the passes say (by the print): the 7 px at his left ear lie where the head triangle in
+front has no moved corner, so holds on the moved places from the seat do not reach them; the 1 px at his right ear stood at
+430 through all 16 passes while one place's move was multiplied by 0.75 sixteen times. UNKNOWN: which move brings those px.
