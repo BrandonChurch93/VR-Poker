@@ -1,0 +1,13 @@
+way2_bytes.print.txt -- what way two (fold 2, carried in mouthStretchLeft and Right) would cost in bytes of the head files; written 9:04:39 AM MT, Dec 10, 2026, by /root/vince_head_second. Tool way2_bytes.py pushed before its run (scratch 40df8170); run once a tier on the placed pair of 85a2bb58, each alone, exit 0, nothing on stderr. A SUM BY FILES: no make, no file written, NO BAR. The words after the head file are way2_forecast.py's own, as in way2_forecast.print.txt.
+
+rough: public/assets/men/vince-head.rough.glb, 3539896 B; the form moves 21 points of 7439
+   mouthStretchLeft POSITION: sparse, names 1471 points, index width 2 B; of the form's points it names 21 already, would gain 0 -> 0 B
+   mouthStretchRight POSITION: sparse, names 1480 points, index width 2 B; of the form's points it names 21 already, would gain 0 -> 0 B
+   bytes the two shapes would gain, before any padding: 0
+
+film: public/assets/men/vince-head.film.glb, 9989532 B; the form moves 98 points of 28273
+   mouthStretchLeft POSITION: sparse, names 6091 points, index width 2 B; of the form's points it names 98 already, would gain 0 -> 0 B
+   mouthStretchRight POSITION: sparse, names 6348 points, index width 2 B; of the form's points it names 98 already, would gain 0 -> 0 B
+   bytes the two shapes would gain, before any padding: 0
+
+READ OF IT (no bar): on both tiers the two shapes name every point the form moves already; written in place the form would add 0 B (film 9,989,532 B, spare 10,468 B, unchanged by this sum). The cost named UNKNOWN in Report 184 (film's spare) reads 0 B by sum. Nothing is built: by the pushed sums of way2_forecast.print.txt neither condition of the lead's B5901 (6) reads.
