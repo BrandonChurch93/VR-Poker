@@ -216,7 +216,8 @@ export interface SipRelease {
   headRise?: readonly number[];
 }
 export const SIP_RELEASE: Readonly<Partial<Record<"Vince" | "Donnie", SipRelease>>> = {
-  Vince: { fall: Array.from({ length: SIP_EASE_STEPS }, () => 1 / SIP_EASE_STEPS) },
+  // B5762 (3)'s list for the clip of bb21df51 (the note above VINCE_MINUS_RISE says what it is for, its bars and its cost).
+  Vince: { fall: [0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748] },
   // DONNIE'S RISE. MEASURED with the common ease (src/scenes/men/sipyaw.rows.json on agent/whole-game-inhand
   // 5b720bc2, the same on both tiers): his right wrist 13, 41 and 41 steps over 60 mm at the shoulders' yaw at rest
   // 12.1, 15.9 and 20.0 degrees (to 73.0 mm), all before the grab. By parts at 20.0 degrees, sip.2 whole, the
@@ -425,8 +426,17 @@ export const SIP_EASE_PLUS: Readonly<Partial<Record<"Vince" | "Donnie", SipEaseP
  * the four nights. And three rows pin the lists of today by value and will read RED on the build as pins of the
  * list that is changed, not rewritten there: tests/men.lookbound (the minus rise and its steps 4 to 12),
  * tests/men.sip (the same rise), tests/men.siprelease (Vince's six sixths).
+ *
+ * THE ONE BUILD OF IT (the commit after the words' e21adde7; MEASURED on it Dec 10, 2026, 3:04 to 3:49 AM MT; no
+ * third build). MET: (a) 0 steps over 60 mm at all 13 looks on both tiers, the longest right 59.9 mm, left 56.9;
+ * (c) the hand 0 in the wall and 0 in the hollow at every look and in 0 of 5,376 and 1,008 cuts; B1 18 steps; B2 0
+ * of 338; B4 138 of 468 cuts at yaw 0 and 0 of 468 at -20; the six second-start rows 0 of 1,416 each. NOT MET:
+ * B3, 792 of 3,696 cuts (21.43%) against 748 of 4,532 (16.50%), the longest 63.7 mm, the count as on bb21df51;
+ * tests/men.sip's chest step through the eases 1.78 mm against 1.5 (seed 2, tick 38,884, sip.1 step 3). Red as
+ * pins: tests/men.pacestep's four (27 of 551 twice; the two start lists), tests/men.headturn (seed 1987, 0.2241
+ * against the pinned 0.2597), and the three pins of the lists named above. So the clip is NOT offered.
  */
-const VINCE_MINUS_RISE: readonly number[] = [0.03, 0.04, 0.04, ...Array.from({ length: 6 }, () => 0.89 / 6)];
+const VINCE_MINUS_RISE: readonly number[] = [0.0631, 0.0638, 0.0642, 0.0642, 0.146, 0.15, 0.1487, 0.15, 0.15];
 export const SIP_EASE_MINUS: Readonly<Partial<Record<"Vince" | "Donnie", SipEasePlus>>> = { Vince: { steps: VINCE_MINUS_RISE.length, before: 0, rise: VINCE_MINUS_RISE } };
 
 /** The shoulders' yaw of the look, radians, from which the plus side's share is taken whole (3 degrees); at 0 and under, none of it. */
