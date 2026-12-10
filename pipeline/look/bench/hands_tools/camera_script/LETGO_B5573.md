@@ -81,3 +81,51 @@ Commits on scratch/hands_unit_twentyfive-letgo: the bars 11a6436033790b310cfeec9
   N + 2 the hand that still names the piece takes it again out of the air where it let it go: held on 239 of 240
   ticks, never landed. NOT MET by name: "a thing in the air" is ended for one tick only when a script goes on
   naming. No second line is built: the choice is the lead's.
+
+# No hold back to a name whose hold the table ended (the lead's B5622 (1), the second choice). WORDS ONLY, written 21:18 MT, Dec 9, before the row and before the build.
+
+Scratch only. Not named and not laid: it stays on this scratch until the pot's piece trial is ruled.
+
+## What stands with the one line (MEASURED, above)
+
+A hold that was whole, whose thing the table has taken from the hand, reads null on the next tick, N + 1. A source
+that goes on naming the thing is given it again on N + 2 out of the air: on the merge's tree the piece is held on 239
+of the 240 ticks after N and never lands; on the hands' own bench (the keys, tests/hands.letgo-taken.test.ts, (T1))
+the hand holds the keys again on 60 of the 60 ticks after N + 1, first on N + 2.
+
+## The rule (B5622 (1))
+
+The hands' system gives no hold back to a name whose hold the table ended until the source has named null or another
+thing once. In words of the code: when the one line of B5573 ends a hold, the hands' own memory keeps that thing's
+name; while it is kept, an input that names that same thing is given no hold; the name is dropped on the first tick
+the input names null or names another thing. A source that names nothing (a controller's fingers, a tracked hand's
+joints) is not read by this rule at all: its hold is given and ended as before.
+
+What it touches, said by name (B5378 (4)): a script that goes on naming, and any other source that names the thing on
+the ticks after the table took it. A mouse's hand names its thing while the button is down; MEASURED on the bench
+before this build it does not take the keys again (0 of 60), and the bar below holds it there. A controller's and a
+tracked hand's inputs name nothing: untouched. What a tracked hand does stays UNKNOWN (B5363): no row is driven by
+tracked joints.
+
+What it keeps in the world's state: one name in the hands' own memory of that hand (beside the stroke's and the
+slide's own), there only from the tick the table's taking ended the hold to the tick the source names null or another
+thing. A night in which the table takes no thing from a whole hold carries nothing new.
+
+## The bars, as words, before the row
+
+- (T5), red first on the line as it stands: a scripted hand that goes on naming keys the table has moved from its
+  whole hold. The hands' slice reads null on N + 1; on the 60 ticks after N + 1 the hand holds the keys on 0 of 60;
+  at the end of them the keys are held by no hand and their where is "table" (the piece has landed).
+- (T6) once the source has named null on one tick after the table took the thing, the same name is given its hold
+  again as it was before this build (the rule ends; it is no ban). What this row reads before the build is printed in
+  the results.
+- (T7) the same with another thing named on one tick in the place of null.
+- Bars that may not move (B5622 (1)): this file's rows (T1) to (T4), 4 of 4; the first table's
+  tests/table.pothand.test.ts 3 of 3 on the merge's tree; the four nights' line_ticks (seeds 1987, 2, 5, 9) and the
+  probe of the hands' slice and the things on every tick, the same by sha256 before and after; the first table's five
+  nights reading his five sha256 on the merge's tree; the hands' whole group with no new red row (red before by
+  name: hands.sleeve-folds 1, hands.camera-tips (C18) to (C21)); a mouse's hand and a hand that names nothing, 0 of
+  60 ticks holding the keys again.
+- On the merge's tree, by the probe (not committed): the scripted hand that goes on naming the pot's piece does not
+  take it again, and the piece rests where the table's way ends.
+- No bar above is moved, no test's limit is lengthened, no test is weakened. One build in src/hands only.
