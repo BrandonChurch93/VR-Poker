@@ -16,6 +16,7 @@ import { config, look } from "../src/core/config";
 import { emptyWorld } from "../src/core/world";
 import { faceAt } from "../src/faces/face";
 import { applyFace } from "../src/faces/head";
+import { rideOf } from "../src/faces/names";
 import { builtCigarTip, builtSal, builtState } from "../src/scenes/sal/built";
 import cigarSteps from "../src/scenes/sal/built/cigar.json";
 import { cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
@@ -231,10 +232,11 @@ describe("B5539 (4): Sal cigar +13.5 deg at rest eased to +3.0 deg on laugh and 
             // Measure mouth pose at step=out vs hand pose at step=out
             man.drawAt(world, cRow.out * 4, { play: { name: clipName, step: cRow.out }, face: restFace });
             const handTipAtOut = builtCigarTip()!;
-            // Temporarily evaluate mouth-at-out (+3.0 deg restTurn) on the same head pose:
+            // Temporarily evaluate mouth-at-out (+3.0 deg restTurn + restFace rideM) on the same head pose:
             own.home.updateWorldMatrix(true, false);
+            const atOutPos = own.rideM ? rideOf(own.rest, own.rideM, restFace.shapes) : own.rest;
             const mMat = new THREE.Matrix4().compose(
-              new THREE.Vector3(own.rest[0], own.rest[1], own.rest[2]),
+              new THREE.Vector3(atOutPos[0], atOutPos[1], atOutPos[2]),
               own.restTurn,
               own.restSize,
             );
