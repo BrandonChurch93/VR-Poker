@@ -918,3 +918,7 @@ State at 12:29 PM MT, Dec 9:
   45 named triangles differ in 0 px at both angles (gl). Scratch copies in /dev/shm/sh/a0 (less20, less42, less45), stills
   in /dev/shm/rr3/a0; none in git. Next queue number 1075.
 - 5:29 AM MT, Dec 10: the page's own seat state on ss (job 1075): 0 px differ at both angles. Next queue number 1076.
+- 5:54 AM MT, Dec 10: B5834 came (5:45 AM): no normal changed, the ONE build not spent; two reads, no build. One: the largest
+  weight each look-out shape takes in play on two nights (seeds 1987 and 2), by look_out_weights_in_play.probe.ts (tsx, in /tmp/w/j2),
+  then px with and without the triangles from the seat's own eye at the game's size (config: seatFovDegrees 70, preview 1280 by 720).
+  Two: one page of the rows NOT MET by name, three largest misses first. Mail due 6:10 AM. Next queue number 1076.
