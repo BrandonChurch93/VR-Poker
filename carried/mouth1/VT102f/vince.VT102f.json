@@ -1,0 +1,10 @@
+{
+  "name": "VT102f",
+  "what": "B5718 (2): one film trial on scratch, one change (b5711/BARS_p6.md): the rest place (POSITION) of 8 gums rows moved outward along each row's own stored normal (made unit length) by one amount, fixed by gate (Q0) (b5718/RESULT_gate.md): 0.75 mm",
+  "base": "VT101f /dev/shm/mi/vt101/VT101f/vince-head.film.glb",
+  "baseSha256": "80d6a64de552d63a90596689a92128d4572f10631faaa67802e9c8c9cdf3767e",
+  "rows": [23933, 23934, 23939, 23940, 24071, 24072, 24077, 24078],
+  "amountMm": 0.75,
+  "bars": "../b5711/BARS_p6.md",
+  "out": "/dev/shm/mi/vt102/VT102f/vince-head.film.glb"
+}
