@@ -1,0 +1,78 @@
+== rough
+before home {'tip': [155.807, 1132.308, -544.687], 'root': [14.493, 1125.014, -545.681], 'ring': [147.432, 1113.863, -499.076], 'ringPoints': 33, 'emberMean': [146.149, 1114.157, -500.023], 'tipToRingMm': 49.907, 'tipOutsideEmberBoxMm': 31.519, 'tipFromEmberFarEndAlongLineMm': 23.761}
+before sweep {'clips': 143, 'steps': 5190, 'notFinite': 0, 'tipToLiveRingMostMm': 49.9073, 'at': 'sal.action.sip.3@28 (33 points)', 'leastMm': 49.9073, 'leastAt': 'sal.action.idle-at-the-table.2@10'}
+after home {'tip': [147.432, 1113.863, -499.076], 'root': [14.493, 1125.014, -545.681], 'ring': [147.432, 1113.863, -499.076], 'ringPoints': 33, 'emberMean': [146.149, 1114.157, -500.023], 'tipToRingMm': 0, 'tipOutsideEmberBoxMm': 0, 'tipFromEmberFarEndAlongLineMm': 0.301}
+after sweep {'clips': 143, 'steps': 5190, 'notFinite': 0, 'tipToLiveRingMostMm': 0, 'at': 'sal.action.idle-at-the-table.4@8 (33 points)', 'leastMm': 0, 'leastAt': 'sal.action.call.3@30'}
+sal.action.idle-at-the-table.2 steps 71 laysDown False fit before {'L': 0.009, 'R': 6.815} after {'L': 0.009, 'R': 9.948}
+    hand_L most step before 0.001 after 0.001; most moved 0.000 mm
+    hand_R most step before 252.515 after 252.515; most moved 21.501 mm
+    hold L most step before 0.000 after 0.000; most moved 0.000 mm
+    hold R most step before 294.219 after 294.219; most moved 25.137 mm
+    most growth of a step: 4.458 mm ('hold R', 9, 9.694, 14.152)
+    before nearest step to ashtray {'step': 20, 'tipX': -155.417, 'tipToAshtray': 310.155, 'tipXOffAshtray': 5.417, 'ringToAshtray': 343.158, 'ringXOffAshtray': 22.46}
+    before nearest by ring {'step': 20, 'tipX': -155.417, 'tipToAshtray': 310.155, 'tipXOffAshtray': 5.417, 'ringToAshtray': 343.158, 'ringXOffAshtray': 22.46}
+    after nearest step to ashtray {'step': 20, 'tipX': -154.559, 'tipToAshtray': 337.75, 'tipXOffAshtray': 4.559, 'ringToAshtray': 337.75, 'ringXOffAshtray': 4.559}
+    after nearest by ring {'step': 20, 'tipX': -154.559, 'tipToAshtray': 337.75, 'tipXOffAshtray': 4.559, 'ringToAshtray': 337.75, 'ringXOffAshtray': 4.559}
+sal.action.look-at-his-cards.1 steps 53 laysDown False fit before {'L': 18.017, 'R': 0.011} after {'L': 20.054, 'R': 0.011}
+    hand_L most step before 37.765 after 41.075; most moved 12.453 mm
+    hand_R most step before 5.216 after 5.216; most moved 0.000 mm
+    hold L most step before 42.046 after 45.732; most moved 14.141 mm
+    hold R most step before 5.490 after 5.490; most moved 0.000 mm
+    most growth of a step: 3.692 mm ('hold L', 4, 32.681, 36.372)
+    before least card-tip (steps 2..n-3) 113.511 at 12 ; least card-ring 68.322 at 12
+    after least card-tip (steps 2..n-3) 76.146 at 12 ; least card-ring 76.146 at 12
+sal.action.look-at-his-cards.2 steps 40 laysDown True fit before {'L': 0.018, 'R': 0.023} after {'L': 0.018, 'R': 0.023}
+    hand_L most step before 29.184 after 29.184; most moved 0.000 mm
+    hand_R most step before 35.319 after 35.319; most moved 0.000 mm
+    hold L most step before 31.391 after 31.391; most moved 0.000 mm
+    hold R most step before 35.729 after 35.729; most moved 0.000 mm
+    most growth of a step: 0.000 mm None
+    before least card-tip (steps 2..n-3) 215.218 at 11 ; least card-ring 167.374 at 11
+    after least card-tip (steps 2..n-3) 167.374 at 11 ; least card-ring 167.374 at 11
+sal.action.look-at-his-cards.3 steps 53 laysDown False fit before {'L': 18.487, 'R': 0.013} after {'L': 20.054, 'R': 0.013}
+    hand_L most step before 40.997 after 40.896; most moved 9.563 mm
+    hand_R most step before 6.491 after 6.491; most moved 0.000 mm
+    hold L most step before 41.955 after 41.844; most moved 10.824 mm
+    hold R most step before 7.037 after 7.037; most moved 0.000 mm
+    most growth of a step: 2.839 mm ('hold L', 48, 33.532, 36.372)
+    before least card-tip (steps 2..n-3) 113.534 at 33 ; least card-ring 67.774 at 33
+    after least card-tip (steps 2..n-3) 73.639 at 33 ; least card-ring 73.639 at 33
+== film
+before home {'tip': [155.807, 1132.308, -544.687], 'root': [14.493, 1125.014, -545.681], 'ring': [147.432, 1113.863, -499.076], 'ringPoints': 33, 'emberMean': [146.149, 1114.157, -500.023], 'tipToRingMm': 49.907, 'tipOutsideEmberBoxMm': 31.519, 'tipFromEmberFarEndAlongLineMm': 23.747}
+before sweep {'clips': 143, 'steps': 5190, 'notFinite': 0, 'tipToLiveRingMostMm': 49.9073, 'at': 'sal.action.sip.3@28 (33 points)', 'leastMm': 49.9073, 'leastAt': 'sal.action.idle-at-the-table.2@10'}
+after home {'tip': [147.432, 1113.863, -499.076], 'root': [14.493, 1125.014, -545.681], 'ring': [147.432, 1113.863, -499.076], 'ringPoints': 33, 'emberMean': [146.149, 1114.157, -500.023], 'tipToRingMm': 0, 'tipOutsideEmberBoxMm': 0, 'tipFromEmberFarEndAlongLineMm': 0.301}
+after sweep {'clips': 143, 'steps': 5190, 'notFinite': 0, 'tipToLiveRingMostMm': 0, 'at': 'sal.action.idle-at-the-table.4@8 (33 points)', 'leastMm': 0, 'leastAt': 'sal.action.call.3@30'}
+sal.action.idle-at-the-table.2 steps 71 laysDown False fit before {'L': 0.009, 'R': 6.815} after {'L': 0.009, 'R': 9.948}
+    hand_L most step before 0.001 after 0.001; most moved 0.000 mm
+    hand_R most step before 252.515 after 252.515; most moved 21.501 mm
+    hold L most step before 0.000 after 0.000; most moved 0.000 mm
+    hold R most step before 294.219 after 294.219; most moved 25.137 mm
+    most growth of a step: 4.458 mm ('hold R', 9, 9.694, 14.152)
+    before nearest step to ashtray {'step': 20, 'tipX': -155.417, 'tipToAshtray': 310.155, 'tipXOffAshtray': 5.417, 'ringToAshtray': 343.158, 'ringXOffAshtray': 22.46}
+    before nearest by ring {'step': 20, 'tipX': -155.417, 'tipToAshtray': 310.155, 'tipXOffAshtray': 5.417, 'ringToAshtray': 343.158, 'ringXOffAshtray': 22.46}
+    after nearest step to ashtray {'step': 20, 'tipX': -154.559, 'tipToAshtray': 337.75, 'tipXOffAshtray': 4.559, 'ringToAshtray': 337.75, 'ringXOffAshtray': 4.559}
+    after nearest by ring {'step': 20, 'tipX': -154.559, 'tipToAshtray': 337.75, 'tipXOffAshtray': 4.559, 'ringToAshtray': 337.75, 'ringXOffAshtray': 4.559}
+sal.action.look-at-his-cards.1 steps 53 laysDown False fit before {'L': 18.017, 'R': 0.011} after {'L': 20.054, 'R': 0.011}
+    hand_L most step before 37.765 after 41.075; most moved 12.453 mm
+    hand_R most step before 5.216 after 5.216; most moved 0.000 mm
+    hold L most step before 42.046 after 45.732; most moved 14.141 mm
+    hold R most step before 5.490 after 5.490; most moved 0.000 mm
+    most growth of a step: 3.692 mm ('hold L', 4, 32.681, 36.372)
+    before least card-tip (steps 2..n-3) 113.511 at 12 ; least card-ring 68.322 at 12
+    after least card-tip (steps 2..n-3) 76.146 at 12 ; least card-ring 76.146 at 12
+sal.action.look-at-his-cards.2 steps 40 laysDown True fit before {'L': 0.018, 'R': 0.023} after {'L': 0.018, 'R': 0.023}
+    hand_L most step before 29.184 after 29.184; most moved 0.000 mm
+    hand_R most step before 35.319 after 35.319; most moved 0.000 mm
+    hold L most step before 31.391 after 31.391; most moved 0.000 mm
+    hold R most step before 35.729 after 35.729; most moved 0.000 mm
+    most growth of a step: 0.000 mm None
+    before least card-tip (steps 2..n-3) 215.218 at 11 ; least card-ring 167.374 at 11
+    after least card-tip (steps 2..n-3) 167.374 at 11 ; least card-ring 167.374 at 11
+sal.action.look-at-his-cards.3 steps 53 laysDown False fit before {'L': 18.487, 'R': 0.013} after {'L': 20.054, 'R': 0.013}
+    hand_L most step before 40.997 after 40.896; most moved 9.563 mm
+    hand_R most step before 6.491 after 6.491; most moved 0.000 mm
+    hold L most step before 41.955 after 41.844; most moved 10.824 mm
+    hold R most step before 7.037 after 7.037; most moved 0.000 mm
+    most growth of a step: 2.839 mm ('hold L', 48, 33.532, 36.372)
+    before least card-tip (steps 2..n-3) 113.534 at 33 ; least card-ring 67.774 at 33
+    after least card-tip (steps 2..n-3) 73.639 at 33 ; least card-ring 73.639 at 33

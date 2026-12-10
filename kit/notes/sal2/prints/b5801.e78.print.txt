@@ -1,0 +1,24 @@
+== rough cuts 4620 4620 same labels True
+   COUNT 0 of 4620 cuts over the bar (0 steps): hand_R in 0, hand_L in 0, hold R in 0, hold L in 0; the largest over its own: none
+   not after "look at his cards": 0 of 4368 cuts with a place more than 0.001 mm apart; most 0.0000 mm on an axis ()
+   after "look at his cards": 168 of 252 cuts with a place more than 0.001 mm apart; most 11.6356 mm on an axis ("look at his cards" variant 0, the idle 1 steps, sip variant 0 cut on its step 1)
+   ff16c96a hand_R: largest step 55.83 mm at cut+5 of "raise" variant 0, the idle 1 steps, sip variant 1 cut on its step 1
+   ff16c96a hand_L: largest step 57.71 mm at cut+7 of "fold" variant 1, the idle 1 steps, sip variant 0 cut on its step 1
+   ff16c96a hold R: largest step 63.66 mm at cut+4 of "lean back" variant 2, the idle 1 steps, sip variant 1 cut on its step 1
+   ff16c96a hold L: largest step 59.26 mm at cut+3 of "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 2
+   build hand_R: largest step 55.83 mm at cut+5 of "raise" variant 0, the idle 1 steps, sip variant 1 cut on its step 1
+   build hand_L: largest step 57.71 mm at cut+7 of "fold" variant 1, the idle 1 steps, sip variant 0 cut on its step 1
+   build hold R: largest step 63.66 mm at cut+4 of "lean back" variant 2, the idle 1 steps, sip variant 1 cut on its step 1
+   build hold L: largest step 59.26 mm at cut+3 of "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 2
+== film cuts 4620 4620 same labels True
+   COUNT 0 of 4620 cuts over the bar (0 steps): hand_R in 0, hand_L in 0, hold R in 0, hold L in 0; the largest over its own: none
+   not after "look at his cards": 0 of 4368 cuts with a place more than 0.001 mm apart; most 0.0000 mm on an axis ()
+   after "look at his cards": 168 of 252 cuts with a place more than 0.001 mm apart; most 11.6356 mm on an axis ("look at his cards" variant 0, the idle 1 steps, sip variant 0 cut on its step 1)
+   ff16c96a hand_R: largest step 55.83 mm at cut+5 of "raise" variant 0, the idle 1 steps, sip variant 1 cut on its step 1
+   ff16c96a hand_L: largest step 57.72 mm at cut+7 of "fold" variant 1, the idle 1 steps, sip variant 0 cut on its step 1
+   ff16c96a hold R: largest step 63.66 mm at cut+4 of "lean back" variant 2, the idle 1 steps, sip variant 1 cut on its step 1
+   ff16c96a hold L: largest step 61.82 mm at cut+1 of "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3
+   build hand_R: largest step 55.83 mm at cut+5 of "raise" variant 0, the idle 1 steps, sip variant 1 cut on its step 1
+   build hand_L: largest step 57.72 mm at cut+7 of "fold" variant 1, the idle 1 steps, sip variant 0 cut on its step 1
+   build hold R: largest step 63.66 mm at cut+4 of "lean back" variant 2, the idle 1 steps, sip variant 1 cut on its step 1
+   build hold L: largest step 61.82 mm at cut+1 of "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3

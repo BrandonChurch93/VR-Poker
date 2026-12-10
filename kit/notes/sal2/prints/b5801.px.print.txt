@@ -1,0 +1,6 @@
+1280x960 (the strip): foot at px (714.5, 390.8), 1434 mm ahead, 0.478 px a mm; ring at px (712.6, 401.0), 1393 mm ahead, 0.492 px a mm; foot minus ring: +1.9 px across (right +), -10.2 px down (down +), 10.4 px; the thread 8 mm wide at its foot is 3.8 px; the cigar 153.2 mm long would be up to 75 px
+2720x1530 (formats.seatStill): foot at px (1478.7, 622.8), 1434 mm ahead, 0.762 px a mm; ring at px (1475.7, 639.0), 1393 mm ahead, 0.785 px a mm; foot minus ring: +3.0 px across (right +), -16.3 px down (down +), 16.5 px; the thread 8 mm wide at its foot is 6.1 px; the cigar 153.2 mm long would be up to 120 px
+1920x1080: foot at px (1043.8, 439.6), 1434 mm ahead, 0.538 px a mm; ring at px (1041.7, 451.1), 1393 mm ahead, 0.554 px a mm; foot minus ring: +2.1 px across (right +), -11.5 px down (down +), 11.7 px; the thread 8 mm wide at its foot is 4.3 px; the cigar 153.2 mm long would be up to 85 px
+foot minus ring in the room, mm: 8.37 right, 18.45 up, 45.61 toward Sal (away from the seat); 49.91 mm in all; along the line of sight 45.02 mm, across it 21.53 mm
+a check of the sum: places.json mount falls at px (639.4, 324.2) at 1280x960; the strip of 3:40 AM logged the mount at about (639, 321)
+seen from the seat: the foot stands 0.89 degrees from the ring (21.53 mm across the line of sight at 1409 mm); this does not change with the picture's size
