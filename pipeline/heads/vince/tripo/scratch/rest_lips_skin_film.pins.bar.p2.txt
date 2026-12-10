@@ -1,0 +1,13 @@
+rest_lips_skin_film.pins.bar.p2.txt -- Vince's head, FILM: P2 AS THE LEAD RULED IT (B5788), in the place of the P2 of
+rest_lips_skin_film.pins.bar.txt (which only foresaw the line and asked). Written by /root/vince_head_second, clock read 3:49:28 AM MT,
+Dec 10, 2026, BEFORE the pin tools are run on the make. Words alone. P1 stays as it is worded in rest_lips_skin_film.pins.bar.txt.
+
+STATED by the lead (B5788): the blob line is the record naming the file it was written over; it is no point's row and it must move
+when the film moves; it is counted as P2, a bar of its own, not as another row under P1.
+
+  P2: in the new points record the film's blob line equals the git blob of the made film as read by git hash-object on that file;
+      the standing record's film blob line equals the git blob of the placed film read the same way; and the rough's blob line is
+      equal in both records.
+  P1 is then read with that one line (the film's "blob") said by name: every other line and row as P1 words it.
+  If P1 and P2 are both MET, R5 is read again as it is worded, and the print says it was read on the re-written records.
+  If any other line differs: stop, no R5, mail which.
