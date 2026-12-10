@@ -1,0 +1,14 @@
+read102.py close: THE TRIAL: film VT102f 20dd89b6; the base VT101f 80d6a64d
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5718/read102.py", line 67, in <module>
+    F99 = f"{TR}/b5648/film"; src = open(f"{F99}/read99.py").read().replace('os.path.dirname(os.path.abspath(__file__))', repr(F99)); keep = sys.argv; exec(src[src.index("import sys, os, numpy"):src.index("mode = sys.argv[1]")]); keep()
+                                                                                                                                                                                                                                      ~~~~^^
+TypeError: 'list' object is not callable
+---- exit 1 of: close
+read102.py laugh: THE TRIAL: film VT102f 20dd89b6; the base VT101f 80d6a64d
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5718/read102.py", line 75, in <module>
+    F100 = f"{TR}/b5675/f100"; src = open(f"{F100}/read100.py").read().replace('os.path.dirname(os.path.abspath(__file__))', repr(F100)); sys.argv = ["read100.py", "after"]; exec(src[src.index("import sys, os, json, numpy"):src.index("a0 = lay_of(BASE")]); keep()
+                                                                                                                                                                                                                                                                 ~~~~^^
+TypeError: 'list' object is not callable
+---- exit 1 of: laugh
