@@ -1,0 +1,89 @@
+line_paint_5.bars.txt -- Vince's head, trial "line paint 5", the FIFTH and LAST make of the line's paint (the lead's B5985, 4:24 PM MT, Dec 10, 2026, on
+his B5975 and B5979 and on my Reports 268 and 269). Written 4:28:27 PM MT by /root/vince_head_second BEFORE any tool of this make exists. Branch
+agent/head-vince-line-paint-5, from agent/head-vince 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7. ONE make, on ROUGH ALONE. Nothing is placed, named or
+laid; no word goes to the faces' owner or the joiner; the made pair lies under /tmp alone.
+
+THE LEAD'S RULING (B5985, his words):
+"(1) YES. One fifth make of the line's paint, on rough alone, film the file of 85a2bb58 byte for byte. It is the last make of paint: no sixth
+follows, whatever it reads."
+"(2) The set is K4 (the fourth make's 133 dark with 1689, 1875, 1782 and 1748 out and 1863 light 0.5), not K4 with 1885 out."
+"(3) The bars: your draft of Report 267 with K4 written in, in the words of B5975 (6), pushed before the make exists: the rows as they stand, none
+moved; no row green on 85a2bb58 red at the bare rest or at any of the six steps, U4 at P10 and P00 among them; R1 no less than 0.51 at the join's
+rest and 0.484 at the bare rest; R2 no more than 20; 0 px outside the mouth box on every still, the laugh and the smile with them. That last is
+STATED for K4 today; the stills make it MEASURED or close the make."
+"(4) The order: yours. P10 and P00 first, then the join's rest, the bare rest, the laugh, the smile, P20, B25, B00. You close on the first row that
+leaves its bar and draw no still after it."
+"(5) The copies: yes. The 14 copies under /dev/shm for the draws and nowhere else; the helper's one path pushed before its run; the copies gone at
+the run's end and the count of copies outside the game's tree printed as 0; the approved check (status prints nothing, 15 OK) before each commit.
+Under 1,600 MB on root you end the run and mail."
+"(6) The closing words of your (v): taken as you wrote them for the NOT MET table, if a row leaves its bar. The stills drawn until then stand as a
+measure of the pictures' miss and no more."
+"(7) If every row is inside on all the stills: the tests you named, then one mail with the prints and the stills' paths. Nothing is placed, named
+or laid, and nothing is said to the faces' owner or the joiner; I rule then on a sheet for the blind readers before any placing."
+"(8) The recipe: no change is asked and none is made; U4 stands as written."
+THE CLOSING WORDS (my Report 268 (v), taken by B5985 (6)), written into the NOT MET table if a row leaves its bar: "The line's paint on rough
+(lip_shade.py's dark on the fourth make's 133 points or any part of them) is CLOSED NOT MET by name on [the row and pose that left its bar]. No sixth
+make of paint follows. Rough R1 at the join's rest (0.467 against 0.51, line 9) stays NOT MET by name and is carried; it is not to be lifted by
+vertex paint."
+
+WHAT THE MAKE IS (B5975 (6), his words): "Then make it on a new branch off 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7, the film file of 85a2bb58
+byte for byte, said by sha256 in the print, and draw rough one draw at a time: the join's rest, the bare rest, the laugh, the smile, then the six
+steps. It is NOT MET by name and closed by you, with no word from me, on the first row that leaves its bar. The tests follow only if every row is
+inside. Nothing is placed, named or laid until I rule."
+Film's file of 85a2bb58 by sha256, as line_paint_4.bars.txt has it from the clone: 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 (9,989,532 B, 0 B added, spare 10,468 B).
+ROUGH: the placed rough file (blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3,539,896 B) with THE SET's points painted lip_shade.py's dark
+(COLOR_0's three colours times tripo.json's fit.lipShade.factor, rounded as lip_shade.py rounds), no point moved, no triangle added, nothing else
+changed. THE SET, named by the lead (B5985 (2)): "K4" = the fourth make's 133 painted points (line_paint4.py's record, "painted"), of which 1689,
+1875, 1782 and 1748 are left OUT (the placed file's colour, untouched), 1863 is LIGHT 0.5 (COLOR_0's three colours times 0.5, rounded as
+lip_shade.py rounds), and the other 128 are DARK (times tripo.json's fit.lipShade.factor). 129 points' colours change against the placed file.
+By sum (rough_climb_rows.print.txt, rough_k4_neighbours.print.txt, scratch) K4 keeps every row that is green with the placed pair by pictures
+A, B and I; spare on U4 at P10 and P00: by B 8 and 10, by I 10 and 10, by A 0 and 2.
+
+THE LETTER OF THE BARS (B5975 (6), his words): "push the bars before the make exists, and this time the letter bars the rows at the two rests, the
+laugh, the smile and the six ladder steps: no row green on 85a2bb58 goes red at any of them; rows red on 85a2bb58 that stay red are carried by name
+and do not close it; R1 and R2 as in (5); 0 px outside the mouth box on every still."
+And of (5): "(b) R1 no less than 0.51 at the join's rest and no less than 0.484 at the bare rest; (c) R2 no more than 20 at both rests".
+
+THE BARS, each MET or NOT MET by its number, the rows' own bars as they stand in their readers and moved by no one:
+ (1) R1 (lips_line_rest.py, unchanged) on rough's seat rest still: no less than 0.51 at the join's rest (step C); no less than 0.484 at the bare rest.
+ (2) R2 (the same tool) on the same two stills: no more than 20.
+ (3) the rows U1, U2, U3, U4 (upper_lip_red_row.py, unchanged; U1 no more than 4; U2 2.0 to 4.0; U3 no more than 2 and middle no less than 1.0; U4
+     middle 1.0 and greatest no more than 9) and R2 (no more than 20), read on rough's seat rest still at the bare rest and at each of the six
+     steps C, P20, P10, P00, B25, B00: NO ROW GREEN WITH THE PLACED PAIR GOES RED AT ANY OF THEM. The placed pair's own rows, MEASURED on its held
+     stills (line_set_search2.py's print, scratch):
+       C    placed: row y 365 | R1 0.467 NOT MET (bar 0.51) | R2 18.2 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 and 0.0 NOT MET | U4 1.0 and 10 NOT MET
+       P20  placed: row y 365 | R1 0.458 (no bar here) | R2 17.1 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 and 0.0 NOT MET | U4 1.0 and 10 NOT MET
+       P10  placed: row y 365 | R1 0.445 (no bar here) | R2 15.2 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 and 0.0 NOT MET | U4 1.0 and 9 MET
+       P00  placed: row y 365 | R1 0.462 (no bar here) | R2 14.1 MET | U1 24 NOT MET | U2 0.0 NOT MET | U3 11 and 0.0 NOT MET | U4 1.0 and 9 MET
+       B25  placed: row y 365 | R1 0.450 (no bar here) | R2 17.1 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 and 0.0 NOT MET | U4 1.0 and 10 NOT MET
+       B00  placed: row y 365 | R1 0.468 (no bar here) | R2 16.2 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 and 0.0 NOT MET | U4 1.0 and 9 MET
+       bare placed: row y 365 | R1 0.484 MET (bar 0.484) | R2 12.9 MET | U1 18 NOT MET | U2 0.0 NOT MET | U3 9 and 0.0 NOT MET | U4 1.0 and 9 MET
+     So green with the placed pair, to be kept: R2 at all seven; U4 at P10, P00, B00 and the bare rest; R1 at the bare rest (0.484 against 0.484).
+     Red with the placed pair, carried by name if they stay red, closing nothing: U1, U2, U3 at all seven; U4 at C, P20 and B25. R1 at C (0.467 with
+     the placed pair, red) is NOT carried: bar (1) asks 0.51 of the make there.
+ (4) on EVERY still of the make (the join's rest, the bare rest, the laugh's peak, the smile, the six steps; seat and close where both are drawn)
+     against the held still of the placed pair in the same state by the same drawer: 0 px that differ (any channel, any amount) OUTSIDE THE MOUTH
+     BOX. The box as line_paint_4.bars.txt (d) has it, not moved: seat x 606..680, y 350..396; close x 380..815, y 375..655 (px of 1280 x 720, both
+     ends counted). Printed with it: the px that differ inside the box.
+ (5) at the laugh and at the smile no row of R1, R2, U1 to U4 has a bar (their readers' bars are at rest); what is barred there is (4), by the
+     lead's B5985 (3): "0 px outside the mouth box on every still, the laugh and the smile with them".
+ (6) by my own byte check of the made rough file against the placed: points moved 0, triangles added 0, shape targets differing 0 of 68, the words at
+     the file's head the same bytes, the file's length the same; bytes that differ lie in the rows of COLOR_0 of the head's draw alone, in the
+     painted points' rows alone, and in none of their fourth numbers. Film: the made film file's sha256 equals the placed file's.
+ (7) the tests (the head's test, all 47 rows, alone; the three faces' tests -t Vince, each alone) follow ONLY if every row of (1) to (4) is inside,
+     against the logs of 85a2bb58's own files: no row's mark differs. No test timeout is lengthened.
+
+THE ORDER (B5985 (4)), one draw at a time, rough alone, each named with its purpose before it is made, memory and disk printed before each: P10;
+P00; the join's rest (C); the bare rest; the laugh; the smile; P20; B25; B00. After each still its rows are read before the next draw. CLOSED BY
+ME, with no word from the lead, as NOT MET by name on the FIRST row that leaves its bar; no still is drawn after it; print and mail.
+The 14 copies of approved pictures lie under /dev/shm for the draws and nowhere else (B5985 (5)) and are gone at the run's end.
+
+WHAT MY SUMS SAY BEFORE ANY MAKE, so that it is written before a number is read from a draw (all MEASURED by sum, none by draw):
+   the placed pair itself stands at P10 at U4 1.0 and 9 with 2 columns to spare over the 15 that hold the middle, and at P00 at 1.0 and 9 with 4;
+   K4 by B: spare 2 7 8 10 7 10 11 (C P20 P10 P00 B25 B00 bare), U4 1.0 at all seven, greatest 4 5 4 5 6 5 5; by I: 8 10 10 10 13 11 10; by A:
+   -2 0 0 2 5 7 7 (U4 3.5 and 8 at C, red with the placed pair too); R1 at C 0.863 by B, 0.698 by A, 0.898 by I; at bare 0.910, 0.739, 0.922;
+   R2 no more than 6.1 by any of the three;
+   picture I against a draw, on the three stills where both exist (rough_i_trial_columns.print.txt): off by up to 2 columns and 1 px of greatest.
+   Picture B's miss against a draw on a set near its base has not been measured. So whether K4 holds U4 at P10 and P00 by a draw is UNKNOWN
+   before the draw.
+Nothing is placed, named or laid; no word goes to the faces' owner or the joiner; the made pair lies under /tmp alone.
