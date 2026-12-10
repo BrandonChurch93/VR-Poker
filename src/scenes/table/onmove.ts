@@ -124,6 +124,14 @@ export const saysDrawnWayFar = (says: (t: Readonly<Thing>) => number | null): ((
   };
 };
 
+/**
+ * In the wait for his action a card gives up no more than this of its way as it is drawn, a tick, in metres:
+ * twice the world's own 20 mm. MEASURED Dec 10, 2026, seed 10 with the men's own givers: on the tick a man's
+ * action changes, the place the drawer gives for his hand as it was when the card left it moves (16.7 mm,
+ * card.15, tick 44,720), and a wait of 50 mm as drawn stepped 65.2 mm there.
+ */
+const WAIT_DRAWN_STEP_M = 0.04;
+
 /** What `drawnOnMove` says: the place and the turn, what the thing is doing, and whether it is drawn at all. */
 export interface DrawnOnMove extends Pose {
   part: MovePart;
@@ -151,20 +159,23 @@ export const drawnOnMove = (world: Readonly<World>, t: Thing, tick: number): Dra
   // its end, whatever part of the move it is in.
   //
   // WHILE IT WAITS FOR HIS ACTION (B5949 (2)) the touch is not known, and the ticks of the wait are ticks the
-  // even share does not have: the card gives up `STEPS.goFirstStepM` of its way a tick then, and never less
-  // than the world's share. What the wait gave up is read off the stamp alone (`gaveUp`), so a move whose
+  // even share does not have: the card gives up more of its way a tick then (`paceOf`), and never less than
+  // the world's share. What the wait gave up is read off the stamp alone (`waited`), so a move whose
   // action is written on its first tick is drawn as it was, to the last bit. A move that goes alone after a
   // wait keeps the world's share, smaller by what the wait gave up, so it does not step back up.
   // MEASURED on the joined tip 3d532969, made-up giver: cards written 3 ticks after the first with 5 left to
   // the touch stepped 62.2 mm (seeds 10 and 11), 2 after with 10 left 64.1 and 61.4 mm (seed 15).
   let way = whole;
   const of = whole > 0 ? Number(t.data.fanUp) / whole : 1;
-  // How long the whole way is as it is drawn: the drawer says (`saysDrawnWayFar`: it draws the card from the
-  // built man's hand, which is not where the world's hand is), else the world's own way. So the 50 mm is of
-  // the way as drawn, and a card drawn from a built hand steps no further in the wait.
-  const farOf = (): number => {
+  // What the wait gives up a tick, as a share of the way: no more than `STEPS.goFirstStepM` of the world's
+  // way, and no more than `WAIT_DRAWN_STEP_M` of the way as it is drawn, where a drawer says how long that is
+  // (`saysDrawnWayFar`: it draws the card from the built man's hand, which is not where the world's hand is).
+  const paceOf = (): number => {
+    const worldFar = hyp3(ride[0], ride[1], ride[2]) / whole;
+    if (!(worldFar > 0)) return 0;
     const said = drawnWayFar ? drawnWayFar(t) : null;
-    return typeof said === "number" && Number.isFinite(said) && said > 0 ? said : hyp3(ride[0], ride[1], ride[2]) / whole;
+    const drawn = typeof said === "number" && Number.isFinite(said) && said > 0 ? WAIT_DRAWN_STEP_M / said : Infinity;
+    return Math.min(STEPS.goFirstStepM / worldFar, drawn);
   };
   // The wait is counted from the move's first tick, or from the tick the card left the hand if that is later.
   const first = Math.max(Number(t.data.mvFirst), Number.isFinite(Number(t.data.fanAt)) ? Number(t.data.fanAt) : -Infinity);
@@ -172,10 +183,8 @@ export const drawnOnMove = (world: Readonly<World>, t: Thing, tick: number): Dra
   const waited = (at: number): number => {
     const world = Math.min(1, whole + Math.max(0, tick - at) / Math.max(1, of));
     if (!(at > first)) return world;
-    const far = farOf();
-    if (!(far > 0)) return world;
     const atFirst = Math.min(1, whole + Math.max(0, tick - first) / Math.max(1, of));
-    return Math.min(world, Math.max(0, atFirst - ((at - first) * STEPS.goFirstStepM) / far));
+    return Math.min(world, Math.max(0, atFirst - (at - first) * paceOf()));
   };
   if (t.heldBy === null && waitingForHisAction(t)) way = Math.min(whole, waited(tick));
   const on = t.heldBy === null && !waitingForHisAction(t) ? stepsOnMove(world.things.list, t) : null;
