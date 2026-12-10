@@ -1,0 +1,12 @@
+one.film.glb against two.film.glb
+   the one draw: 1608 points, marked 1: 804, marked 2: 804, any other mark: 0; the two draws: upper 804 points, lower 804
+   triangles 2904; all three corners of one mark: 2904 (mark 1: 1452, mark 2: 1452); the two draws: upper 1452, lower 1452
+   rest points, the marked part against the draw of the two, largest difference: upper 0.000000 mm, lower 0.000000 mm
+   shapes: the one draw 21, the upper draw 2, the lower draw 19; steps of the shapes each draw holds, the marked part against it, largest difference: upper 0.000000 mm, lower 0.000000 mm
+   on the points marked 1, the largest step of a shape the upper draw does not hold: 0.000000 mm; on the points marked 2, of a shape the lower draw does not hold: 0.000000 mm
+one.rough.glb against two.rough.glb
+   the one draw: 308 points, marked 1: 154, marked 2: 154, any other mark: 0; the two draws: upper 154 points, lower 154
+   triangles 460; all three corners of one mark: 460 (mark 1: 230, mark 2: 230); the two draws: upper 230, lower 230
+   rest points, the marked part against the draw of the two, largest difference: upper 0.000000 mm, lower 0.000000 mm
+   shapes: the one draw 18, the upper draw 2, the lower draw 16; steps of the shapes each draw holds, the marked part against it, largest difference: upper 0.000000 mm, lower 0.000000 mm
+   on the points marked 1, the largest step of a shape the upper draw does not hold: 0.000000 mm; on the points marked 2, of a shape the lower draw does not hold: 0.000000 mm

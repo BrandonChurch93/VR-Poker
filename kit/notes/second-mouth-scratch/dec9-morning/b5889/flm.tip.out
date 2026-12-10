@@ -1,0 +1,5 @@
+MEASURED B2266 (2) Donnie laugh peak (cell 640x480 @ 13.3 deg, 1677.7 px/m): upperLipToTeethGap=0 px (bar <= 5)
+MEASURED B2266 (2) Donnie laugh peak (cell 640x480 @ 13.3 deg): philtrumSpan=33.5/44.3 px (75.5%), mustacheMid=9.1 px (bar >= 8.0)
+MEASURED B2266 (2) Donnie laugh peak (cell 640x480 @ 13.3 deg): lowerTeethVis=477 px, cols=70, maxCol=10 px (bar >= 200 px, maxCol >= 6 px)
+ Test Files  1 passed (1)
+      Tests  3 passed (3)

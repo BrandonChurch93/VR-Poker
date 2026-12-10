@@ -1,0 +1,57 @@
+WORDS FOR THE OWNER OF tests/faces.donnie-laugh-mouth.test.ts
+From the second mouth's builder, by the lead's B5929 (3)(a). Clock read 10:34 AM MT, Dec 10, 2026.
+The file is yours. I change nothing in it. This is a read and a proposal; you rule.
+
+WHAT HAPPENS TODAY
+On the joined tip bfa3d3fa (Donnie's film head db9ba1f1, two draws teeth_upper and teeth_lower) your file reads 3 passed of 3. MEASURED.
+On my scratch trial 8261cbba (film head a10a015d, both rows in ONE draw named teeth) it gives no row:
+  TypeError: Cannot read properties of undefined (reading 'base'), tests/faces.sheet-reader.ts line 233, from your line 43. MEASURED.
+Why: your lines 33 and 34 take the rows by the draws' names, meshes.get("teeth_upper") and meshes.get("teeth_lower").
+The one draw has neither name, so lines 43, 44, 46 and 47 have nothing to bend or to draw.
+The trial is on scratch, placed nowhere, named to no one, and NOT MET by name on your file. Nothing rides on your answer today.
+
+THE MARK
+The one draw carries a number on every point, the attribute _PART: 1 on the upper row, 2 on the lower row.
+It is written by pipeline/mouth/teeth_nodes.py --one. It is the mark my paint tool reads under B5905 (2).
+Your reader already hands it over: readHeadGlb gives each draw a field "part" (tests/faces.sheet-reader.ts lines 175 to 193). No change to the reader is needed.
+
+HOW THE ROWS COULD BE FOUND, about 20 lines in place of your lines 33 and 34, and two words in lines 46 and 47
+1. If the head holds a draw of that name, take it as today. A head with two draws goes your own way, line for line.
+2. If not, take the draw named teeth, and keep the triangles whose three corners all carry the row's mark (1 or 2).
+3. Bend the whole draw as line 43 and 44 do, and draw only the kept triangles in lines 46 and 47.
+4. If a triangle has corners of two marks, or the mark finds no triangle, throw and say so; do not read on.
+The three rows, their numbers and their limits (5 px, 8 px, 200 px and 6 px) are not touched.
+The lines as written out: b5889/flm.onedraw.copy.test.ts on my tools branch, between the two lines "THE COPY'S CHANGE".
+diff of your file against the copy: 39 lines differ (5 of yours gone or changed, 34 new), the import and a note at the top among them.
+
+DOES THE MARK CARRY IT. On Donnie's two files as built today: yes. MEASURED, python3 -B t2_onemark.py, print b5889/onemark.out
+film: the one draw 1,608 points, 804 marked 1 and 804 marked 2, none with another mark. The two draws: 804 and 804.
+film: 2,904 triangles, all 2,904 with three corners of one mark, 1,452 and 1,452. The two draws: 1,452 and 1,452.
+rough: 308 points, 154 and 154; 460 triangles, all of one mark, 230 and 230. The two draws: 230 and 230.
+Rest points, the marked part against the draw of the two: 0.000000 mm on both rows, both tiers.
+Steps of every shape each of the two draws holds, the marked part against it: 0.000000 mm, both rows, both tiers.
+Line 43 bends the one draw with all 21 shapes where it bent the upper draw with its own 2. That changes nothing here:
+on the points marked 1 the largest step of a shape the upper draw does not hold is 0.000000 mm, and the same on the points marked 2 for the lower.
+
+THE COPY'S ROWS. One run, as the lead allowed: a copy in my b5889 folder, never under tests/, never laid.
+On 8261cbba, film head a10a015d, one draw (npx vitest run --config b5889/vitest.copy.config.mts): 3 passed of 3. MEASURED.
+  the upper row: the draw teeth, its 1452 triangles of 2904 marked _PART 1; the lower row: its 1452 of 2904 marked _PART 2.
+  upperLipToTeethGap=0 px (bar <= 5)
+  philtrumSpan=33.5/44.3 px (75.5%), mustacheMid=9.1 px (bar >= 8.0)
+  lowerTeethVis=477 px, cols=70, maxCol=10 px (bar >= 200 px, maxCol >= 6 px)
+Your file as it stands, on bfa3d3fa, film head db9ba1f1, two draws (npx vitest run tests/faces.donnie-laugh-mouth.test.ts --project unit): 3 passed of 3. MEASURED.
+  The same three MEASURED lines, to the last printed digit: diff of the two prints, 0 lines.
+
+WHERE THE MARK DOES NOT CARRY IT, said plainly
+a. The copy was not run on a head with two draws. By its lines that way is yours unchanged; by a run it is UNKNOWN.
+b. The mark is a number on points, not a name. A head whose one draw came from another tool, without _PART, or with other numbers for the rows, is not found. The copy then throws; it does not guess.
+c. If a later build joined the two rows by a triangle (a corner of each mark), the copy throws. Today there is none.
+d. Your file reads the film head alone. The rough head's mark was read by files only (above), not by your rows.
+e. Sal's and Vince's heads were not read. Whether their files hold a draw named teeth or the mark is UNKNOWN to me.
+f. This says nothing of how the one draw looks. It is a count of the same triangles under another name.
+
+WHAT I ASK
+Nothing but your ruling on your own file. If you say no, the trial stays NOT MET by name on it and the teeth stay two draws.
+
+FILES, on scratch/mouth_builder_second-tools, under b5889/
+flm.words.txt (this), flm.onedraw.copy.test.ts, vitest.copy.config.mts, flm.copy.td2.out, flm.tip.out, flm.rows.out, t2_onemark.py, onemark.out
