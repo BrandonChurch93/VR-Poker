@@ -1,0 +1,28 @@
+start rough tree bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 memory 7091 disk 3304 6:50:17 AM
+tree bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 own pair film db9ba1f1 rough 6d6ee6fb differs:  6:50:21 AM
+{"out":"/tmp/t1d/tipR/two_rough_rest_close.png","errors":0,"served":1,"passes":1}
+two_rough_rest_close exit 0 sha 1270e93b 6:50:34 AM
+{"out":"/tmp/t1d/tipR/two_rough_rest_seat.png","errors":0,"served":1,"passes":1}
+two_rough_rest_seat exit 0 sha d98b49cf 6:50:50 AM
+{"out":"/tmp/t1d/tipR/two_rough_peak_close.png","errors":0,"served":1,"passes":1}
+two_rough_peak_close exit 0 sha 5c99ee7b 6:51:04 AM
+{"out":"/tmp/t1d/tipR/two_rough_peak_seat.png","errors":0,"served":1,"passes":1}
+two_rough_peak_seat exit 0 sha c2f7f3ec 6:51:23 AM
+{"out":"/tmp/t1d/tipR/two_rough_speech_close.png","errors":0,"served":1,"passes":1}
+two_rough_speech_close exit 0 sha 0a9a2889 6:51:41 AM
+{"out":"/tmp/t1d/tipR/two_rough_speech_seat.png","errors":0,"served":1,"passes":1}
+two_rough_speech_seat exit 0 sha a2c89d28 6:51:57 AM
+{"out":"/tmp/t1d/tipR/one_rough_rest_close.png","errors":0,"served":1,"passes":1}
+one_rough_rest_close exit 0 sha 1270e93b 6:52:12 AM
+{"out":"/tmp/t1d/tipR/one_rough_rest_seat.png","errors":0,"served":1,"passes":1}
+one_rough_rest_seat exit 0 sha d98b49cf 6:52:25 AM
+{"out":"/tmp/t1d/tipR/one_rough_peak_close.png","errors":0,"served":1,"passes":1}
+one_rough_peak_close exit 0 sha 5c99ee7b 6:52:36 AM
+{"out":"/tmp/t1d/tipR/one_rough_peak_seat.png","errors":0,"served":1,"passes":1}
+one_rough_peak_seat exit 0 sha c2f7f3ec 6:52:48 AM
+{"out":"/tmp/t1d/tipR/one_rough_speech_close.png","errors":0,"served":1,"passes":1}
+one_rough_speech_close exit 0 sha 0a9a2889 6:52:59 AM
+{"out":"/tmp/t1d/tipR/one_rough_speech_seat.png","errors":0,"served":1,"passes":1}
+one_rough_speech_seat exit 0 sha a2c89d28 6:53:10 AM
+{"out":"/tmp/t1d/tipR/twoagain_rough_peak_close.png","errors":0,"served":1,"passes":1}
+twoagain_rough_peak_close exit 0 sha 5c99ee7b 6:53:21 AM

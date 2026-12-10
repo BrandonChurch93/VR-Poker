@@ -1,0 +1,32 @@
+== sal-head.film.glb a461f884 5451236 B; materials 6: clay_cigar.001, clay_band.001, clay_ember.001, clay_ash.001, clay_eye.001, clay_head
+  draws (nodes with a mesh): 4
+  cigar[0]: parent head; node moves translation; primitives 4; points 288; triangles 478; shapes 0; material clay_cigar.001; attributes COLOR_0,NORMAL,POSITION,TEXCOORD_0; extras 
+  cigar[1]: parent head; node moves translation; primitives 4; points 192; triangles 320; shapes 0; material clay_band.001; attributes COLOR_0,NORMAL,POSITION,TEXCOORD_0; extras 
+  cigar[2]: parent head; node moves translation; primitives 4; points 129; triangles 224; shapes 0; material clay_ember.001; attributes COLOR_0,NORMAL,POSITION,TEXCOORD_0; extras 
+  cigar[3]: parent head; node moves translation; primitives 4; points 132; triangles 192; shapes 0; material clay_ash.001; attributes COLOR_0,NORMAL,POSITION,TEXCOORD_0; extras 
+  eyeball_L: parent head; node moves translation; primitives 1; points 456; triangles 768; shapes 0; material clay_eye.001; attributes COLOR_0,COLOR_1,NORMAL,POSITION,TEXCOORD_0; extras 
+  eyeball_R: parent head; node moves translation; primitives 1; points 456; triangles 768; shapes 0; material clay_eye.001; attributes COLOR_0,COLOR_1,NORMAL,POSITION,TEXCOORD_0; extras 
+  head: parent none; node moves 0; primitives 1; points 26221; triangles 49288; shapes 70; material clay_head; attributes COLOR_0,NORMAL,POSITION,TEXCOORD_0,_PART; extras mouthInside,targetNames
+     _PART marks in this draw: points {0: 23855, 1: 804, 2: 804, 3: 122, 4: 324, 5: 312}; triangles all of one mark {0: 45057, 1: 1452, 2: 1452, 3: 240, 4: 536, 5: 551}; triangles of mixed marks 0
+== sal-head.rough.glb b59581fc 3397200 B; materials 4: clay_cigar_atlas, clay_eye_atlas, clay_head.002, clay_ember
+  draws (nodes with a mesh): 5
+  cigar: parent head; node moves translation; primitives 1; points 506; triangles 520; shapes 0; material clay_cigar_atlas; attributes COLOR_0,NORMAL,POSITION,TEXCOORD_0; extras 
+  eyeball_L: parent head; node moves translation; primitives 1; points 302; triangles 428; shapes 0; material clay_eye_atlas; attributes COLOR_0,NORMAL,POSITION,TEXCOORD_0; extras 
+  eyeball_R: parent head; node moves translation; primitives 1; points 302; triangles 428; shapes 0; material clay_eye_atlas; attributes COLOR_0,NORMAL,POSITION,TEXCOORD_0; extras 
+  head: parent none; node moves 0; primitives 1; points 6525; triangles 11709; shapes 70; material clay_head.002; attributes COLOR_0,NORMAL,POSITION,TEXCOORD_0,_PART; extras mouthInside,targetNames
+     _PART marks in this draw: points {0: 5942, 1: 154, 2: 154, 3: 62, 4: 104, 5: 109}; triangles all of one mark {0: 10834, 1: 230, 2: 230, 3: 118, 4: 149, 5: 148}; triangles of mixed marks 0
+  cigar_3: parent cigar; node moves 0; primitives 1; points 129; triangles 224; shapes 0; material clay_ember; attributes COLOR_0,NORMAL,POSITION,TEXCOORD_0; extras 
+== vince-head.film.glb e46e8164 9989532 B; materials 3: clay_head, clay_eye, clay_toothpick
+  draws (nodes with a mesh): 4
+  eyeball_L: parent head; node moves rotation,translation; primitives 1; points 417; triangles 736; shapes 0; material clay_eye; attributes NORMAL,POSITION,TEXCOORD_0; extras castShadow
+  eyeball_R: parent head; node moves rotation,translation; primitives 1; points 417; triangles 736; shapes 0; material clay_eye; attributes NORMAL,POSITION,TEXCOORD_0; extras castShadow
+  toothpick: parent head; node moves translation; primitives 1; points 60; triangles 116; shapes 0; material clay_toothpick; attributes NORMAL,POSITION; extras castShadow
+  head: parent vince_head; node moves 0; primitives 1; points 28273; triangles 50600; shapes 68; material clay_head; attributes COLOR_0,NORMAL,POSITION,TEXCOORD_0,_PART; extras targetNames
+     _PART marks in this draw: points {0: 16050, 1: 1263, 2: 1263, 3: 230, 4: 1117, 5: 2105, 6: 6039, 7: 206}; triangles all of one mark {0: 27395, 1: 2462, 2: 2462, 3: 333, 4: 1995, 5: 4016, 6: 10779, 7: 273}; triangles of mixed marks 885
+== vince-head.rough.glb cf2fda54 3539896 B; materials 3: clay_head, clay_eye, clay_toothpick
+  draws (nodes with a mesh): 4
+  eyeball_L: parent head; node moves rotation,translation; primitives 1; points 241; triangles 408; shapes 0; material clay_eye; attributes NORMAL,POSITION,TEXCOORD_0; extras castShadow
+  eyeball_R: parent head; node moves rotation,translation; primitives 1; points 241; triangles 408; shapes 0; material clay_eye; attributes NORMAL,POSITION,TEXCOORD_0; extras castShadow
+  toothpick: parent head; node moves translation; primitives 1; points 60; triangles 116; shapes 0; material clay_toothpick; attributes NORMAL,POSITION; extras castShadow
+  head: parent vince_head; node moves 0; primitives 1; points 7439; triangles 12646; shapes 68; material clay_head; attributes COLOR_0,NORMAL,POSITION,TANGENT,TEXCOORD_0,TEXCOORD_1,_PART; extras targetNames
+     _PART marks in this draw: points {0: 4203, 1: 441, 2: 441, 3: 57, 4: 322, 5: 419, 6: 1496, 7: 60}; triangles all of one mark {0: 6795, 1: 818, 2: 818, 3: 62, 4: 525, 5: 804, 6: 2314, 7: 59}; triangles of mixed marks 451

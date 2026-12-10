@@ -1,0 +1,18 @@
+(a) px that differ at all, the one-draw pair against the pair as it stands:
+  rough rest_close: 0 px  GREEN
+  rough rest_seat: 0 px  GREEN
+  rough peak_close: 0 px  GREEN
+  rough peak_seat: 0 px  GREEN
+  rough speech_close: 0 px  GREEN
+  rough speech_seat: 0 px  GREEN
+  check, rough peak close, the pair as it stands drawn twice: 0 px
+  film rest_close: NOT DRAWN
+  film rest_seat: NOT DRAWN
+  film peak_close: NOT DRAWN
+  film peak_seat: NOT DRAWN
+  film speech_close: NOT DRAWN
+  film speech_seat: NOT DRAWN
+(b) draws under donnie_head_mount in a pass, by the renderer:
+  two rough, 6 stills (peak_close, peak_seat, rest_close, rest_seat, speech_close, speech_seat): 1 passes held a draw of his; pass 1: 5 draws, of his head file 5 (eyeball_L, eyeball_R, head, teeth_upper, teeth_lower) | under the mount: eyeball_L, eyeball_R, head, teeth_upper, teeth_lower | page errors 0
+  one rough, 6 stills (peak_close, peak_seat, rest_close, rest_seat, speech_close, speech_seat): 1 passes held a draw of his; pass 1: 4 draws, of his head file 4 (eyeball_L, eyeball_R, head, teeth) | under the mount: eyeball_L, eyeball_R, head, teeth | page errors 0
+bar (a): RED in 6 frames
