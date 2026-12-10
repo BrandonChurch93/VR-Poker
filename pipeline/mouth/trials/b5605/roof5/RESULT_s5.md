@@ -1,6 +1,6 @@
 # sum5.py's check against BARS_s5.md as pushed at 974db519: NOT MET. Written 9:08 PM MT, Dec 9 (clock read first)
 
-One run, 9:08 PM MT, after the bars and the tool were pushed (974db5192327da1723ad586b4069d5fe6f6bcd9f). No fit, no draw. All MEASURED; `sum5.out`.
+One run, 9:07:31 PM MT by the print's own file time, after the bars and the tool were pushed (974db5192327da1723ad586b4069d5fe6f6bcd9f, committed 9:07:27 PM; this line first said 9:08, written without a read: set right). No fit, no draw. All MEASURED; `sum5.out`.
 
 | bar | result | the number |
 |---|---|---|
