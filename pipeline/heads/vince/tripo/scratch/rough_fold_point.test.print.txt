@@ -1,0 +1,36 @@
+rough fold point: the head's test and tsc on the make (A4, A5 and A6 by the test's own rows, A8). MEASURED Dec 9, 2026 MT by /root/vince_head_second; header written 10:49:44 PM MT. Nothing placed, nothing named, no sheet. The whole gate and the joiner's three are NOT run in this make: they wait for the lead's word to place (B5681 (2)). The ONE draw (A9) is not made yet.
+Bars e4f8138d; tool aff00253; the make's print bfd59b33; THE MADE ROUGH blob 6410a0f179d121341d0d91da88d71e960d0220d5 (3,540,620 B). The game tree /tmp/vh/game at a47f466e; tests/faces.head.vince.test.ts blob 6a8fed3c.
+
+THE HEAD'S TEST (10:47:52 PM to 10:48:36 PM), alone, nothing beside it: the made rough copied over public/assets/men/vince-head.rough.glb in the game tree (git status --short there: that one file M and the two untracked files of before, no other; pipeline/heads/vince/shape_pins.json and shape_pins.points.json not in it, so not written anew); NO_COLOR=1 npx vitest run tests/faces.head.vince.test.ts --reporter=verbose, exit 1, real 0m42.961s; then git checkout -q -- public tests pipeline (git status after: the two untracked files alone).
+ Test Files  1 failed (1)
+      Tests  12 failed | 31 passed | 4 expected fail (47)
+   Duration  41.92s (transform 972ms, setup 0ms, import 1.28s, tests 40.43s, environment 0ms)
+   the placed pair's (fd964a78's file): 11 failed | 31 passed | 5 expected fail (47); way (a)'s (its third make): 12 failed | 31 passed | 4 expected fail (47).
+   47 rows, their names in one order in all three logs. Rows whose mark differs from the PLACED's: 1, row 29 of 47, rough, row A (B4193 (2)): the it.fails row, its sum now 0 over 90, so the row reads red with "Expect test to fail": the bar MET by name (B5646 (3)); its mark is changed only at placing by the lead's word. Rows whose mark differs from WAY (a)'s: 0.
+
+The test's own lines, rough, copied from the log:
+faces: Vince's rough head against the pair of 0db74d3a: the mend names no shape; shapes that move a point otherwise and are not named: none
+faces: Vince's rough head holds 1 points past the pair before's 7439; of them not a copy of a pinned point in place and in every shape's move: 0
+faces: Vince's rough head against the rest places of shape_pins.points.json (written from the pair of 0db74d3a): 7439 pinned points; standing over 0.01 mm from their place there: 0; the farthest 0.0000 mm
+faces: Vince's rough head, the skin within 10 mm under the lower lip's line: 27 points, 32 sides two of its triangles share; sides over 20 degrees: 11 at rest, 11 at the laugh; over 60 degrees: 0 at rest, 0 at the laugh; over 90 degrees: 0 at rest, 0 at the laugh; the greatest at the laugh 44.9 degrees, between triangles 1609 and 4110
+faces: Vince's rough head, the skin within 10 mm under the lower lip's line: 27 points; stored normal against the laugh's own surface: median 9.9 degrees, over 10 degrees at 13 points, over 20 at 2, greatest 55.6
+ × |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A) 42ms
+   → Expect test to fail
+faces: Vince's rough head, 549 copies of skin points (one place, one normal at rest); shapes in which a copy parts from its point by over 0.01 mm at weight 1: {}
+faces: Vince's rough head (built by fit_head.py): 7440 points with a tangent; furthest from unit length 4.58e-8, furthest from square to the normal 7.20e-8, of the other hand 0
+   (way (a)'s log beside: "26 points ... over 20 at 1, greatest 55.6"; the placed's: 26 points, over 20 at 2, greatest 55.6, the row A sum 167.0.) The copies of skin points with one place and one normal: 549 as on the placed rough; point 7439 has 1776's place and another normal, so it is not counted there.
+
+The rows the bars name:
+   row 12 of 47: ✓ |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a)) 156ms
+   row 28 of 47: ✓ |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a)) 47ms
+   row 29 of 47: × |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A) 42ms
+   row 30 of 47: ✓ |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial) 58ms
+   row 41 of 47: ✓ |unit| tests/faces.head.vince.test.ts > Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast > a rough head built by fit_head.py carries a unit tangent at every point, square to its normal, hand +1 23ms
+
+TSC (10:49:07 PM to 10:49:12 PM): npx tsc --noEmit in the game tree, exit 0, real 0m4.735s, nothing printed.
+
+THE BARS BY NAME:
+A4 MET: the pins' row (B1855 (4)(a)) green on rough (row 28) and on film (row 12); the test's line: 1 point past the pair before's 7439, of them not a copy of a pinned point in place and in every shape's move: 0; 7439 pinned points, 0 over 0.01 mm from their place; no pin file written anew. (My Report 115 said a pin would turn; by this run none turns.)
+A5 MET by name: the test's own sum 0 over 90 at the laugh, greatest 44.9, band 27 points, 32 sides; the it.fails row red.
+A6 MET: the test's own line: 27 points, over 20 at 2, greatest 55.6; the row (it.fails, row 30) stays an expected fail as on the placed pair. Row B itself stays NOT MET (line 8 of the named list: rough 2 points over 20, 1698 at 55.6 and 1776 at 37.1).
+A8 MET: no row green on the placed pair turns red but row A on rough; 12 failed | 31 passed | 4 expected fail as way (a); the unit-tangent row green (7440 points, furthest from unit length 4.58e-8, from square 7.20e-8, other hand 0); tsc exit 0. The whole gate and the joiner's three: NOT RUN, by B5681 (2).
