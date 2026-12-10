@@ -1,0 +1,29 @@
+pale_laugh.py (WORDS_pale.md): rule (P3)'s greatest group; stored colours in 255ths; no bar
+==== film, today (VT96f fa3640d3), the laugh's peak, close: pale px 494 in 32 groups; the greatest group 262 px at x 668..695, y 425..443
+   1. cells of the group by part: lining 4192 (of 4192)
+   2. triangles under the group: 5; rows they hold: 6
+      triangle 43048 (lining): 2944 cells (184.0 px) of its 15643 seen; rows [24448, 24401, 24449]; stored [31, 8, 7], [24, 6, 5], [29, 7, 6]; at rest (middle) 25.9, -113.9, -41.1 mm; facing the eye 0.93; its face points (room: x, y up, z) +0.90, -0.04, +0.44
+      triangle 43000 (lining): 818 cells (51.1 px) of its 5533 seen; rows [24400, 24401, 24448]; stored [38, 9, 7], [24, 6, 5], [31, 8, 7]; at rest (middle) 44.2, -115.3, -44.1 mm; facing the eye 0.99; its face points (room: x, y up, z) +0.74, -0.05, +0.67
+      triangle 43047 (lining): 364 cells (22.8 px) of its 7854 seen; rows [24447, 24448, 24449]; stored [38, 10, 8], [31, 8, 7], [29, 7, 6]; at rest (middle) 25.5, -117.3, -40.9 mm; facing the eye 0.93; its face points (room: x, y up, z) +0.90, -0.04, +0.44
+      triangle 42998 (lining): 37 cells (2.3 px) of its 62 seen; rows [24399, 24448, 24447]; stored [38, 11, 9], [31, 8, 7], [38, 10, 8]; at rest (middle) 43.4, -120.6, -43.8 mm; facing the eye 1.00; its face points (room: x, y up, z) +0.74, -0.00, +0.68
+      triangle 42997 (lining): 29 cells (1.8 px) of its 40 seen; rows [24399, 24400, 24448]; stored [38, 11, 9], [38, 9, 7], [31, 8, 7]; at rest (middle) 48.6, -119.9, -43.8 mm; facing the eye 0.99; its face points (room: x, y up, z) +0.73, -0.01, +0.68
+      row 24399: stored [38, 11, 9]; at rest 52.7, -124.5, -43.5 mm; held by 6 triangles: {'lining': 6}
+      row 24400: stored [38, 9, 7]; at rest 53.8, -118.9, -43.9 mm; held by 6 triangles: {'lining': 6}
+      row 24401: stored [24, 6, 5]; at rest 39.5, -110.8, -44.3 mm; held by 5 triangles: {'lining': 5}
+      row 24447: stored [38, 10, 8]; at rest 38.2, -121.0, -43.8 mm; held by 5 triangles: {'lining': 5}
+      row 24448: stored [31, 8, 7]; at rest 39.2, -116.3, -44.2 mm; held by 5 triangles: {'lining': 5}
+      row 24449: stored [29, 7, 6]; at rest -1.0, -114.5, -34.8 mm; held by 48 triangles: {'lining': 48}
+   3. the group: (lit) the still's mean [171, 126, 94], luminance 50.8..195.8, middle 146.8; (flat) the stored colours' mean [30, 8, 7], luminance middle 12.2; (the light's share) linear light over flat colour, middle a channel: 4.38, 8.76, 5.10
+   3. the surround (all-lining px within 20 px, not pale: 1432 px): (lit) the still's mean [79, 18, 12], luminance 22.7..51.7, middle 29.3; (flat) the stored colours' mean [30, 8, 6], luminance middle 11.9; (the light's share) linear light over flat colour, middle a channel: 0.64, 0.19, 0.14
+      group over surround: lit luminance 5.01 times (in linear light 15.31); flat luminance 1.02 times; the light's share 26.56 times
+      the faces' mean direction in the room (x, y up, z), by cells: the group +0.86, -0.04, +0.49; the surround +0.85, -0.04, +0.51; facing the eye, by cells: the group 0.95, the surround 0.95
+   beside, the light's tree 2b6474c1 (lmA_f13): pale px 487 in 32 groups; the greatest 262 px at x 668..695, y 425..443; of today's group's 262 px, pale there 262; the group's mean [171, 126, 94]
+   beside, the trial VT99f on the base tree (v99B_f13), by today's lay: pale px 452 in 35 groups; the greatest 261 px at x 668..695, y 425..443; of today's group's 262 px, pale there 261; the group's mean [171, 126, 94]
+   the lamp out: no still with the lamp out is in hand; none drawn: UNKNOWN by this read
+==== film, today (VT96f fa3640d3), the widest speech (the control: known paint), close: pale px 193 in 14 groups; the greatest group 164 px at x 737..752, y 429..452
+   1. cells of the group by part: lining 2624 (of 2624)
+   2. triangles under the group: 6; rows they hold: 10
+   3. the group: (lit) the still's mean [98, 38, 26], luminance 40.6..55.1, middle 49.1; (flat) the stored colours' mean [38, 15, 13], luminance middle 19.5; (the light's share) linear light over flat colour, middle a channel: 0.82, 0.33, 0.20
+   3. the surround (all-lining px within 20 px, not pale: 1686 px): (lit) the still's mean [73, 16, 10], luminance 22.3..44.3, middle 27.7; (flat) the stored colours' mean [25, 6, 5], luminance middle 10.3; (the light's share) linear light over flat colour, middle a channel: 0.67, 0.21, 0.14
+      group over surround: lit luminance 1.77 times (in linear light 2.21); flat luminance 1.90 times; the light's share 1.40 times
+      the faces' mean direction in the room (x, y up, z), by cells: the group +0.04, -0.48, +0.60; the surround +0.88, -0.02, +0.48; facing the eye, by cells: the group 0.46, the surround 0.94
