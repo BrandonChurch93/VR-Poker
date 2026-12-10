@@ -1,0 +1,153 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_camroom.test.ts > camroom
+CAMROOM the table as set: things whose height meets the hand at the wrist's place (y 0.803 +- 0.025): glass.You (238.0, 328.0) top 85.0 reach 84.0; whiskey_bottle (328.0, 199.0) top 280.0 reach 91.0; lighter (408.0, 264.0) top 69.4 reach 51.5; glass.Sal (219.0, -380.0) top 85.0 reach 84.0; glass.Vince (-390.0, -112.0) top 85.0 reach 84.0; glass.Donnie (398.0, -143.0) top 85.0 reach 84.0; cigar_box (717.0, 697.0) top 50.0 reach 116.0; peanut_bowl (816.0, 896.0) top 50.0 reach 109.0; stack.Donnie.12 (339.4, 3.5) top 42.0 reach 76.5; stack.Donnie.13 (387.9, 72.2) top 42.0 reach 76.5; stack.Donnie.14 (339.4, 7.2) top 48.0 reach 76.5; roll.Donnie.0 (462.0, -12.0) top 54.0 reach 72.0; stack.You.12 (-323.6, 294.5) top 42.0 reach 76.5; stack.You.13 (-270.1, 346.2) top 42.0 reach 76.5; stack.You.14 (-323.6, 298.2) top 48.0 reach 76.5; roll.You.0 (-172.0, 292.0) top 54.0 reach 72.0; stack.Vince.12 (-398.6, 22.5) top 42.0 reach 76.5; stack.Vince.13 (-350.1, 90.2) top 42.0 reach 76.5; stack.Vince.14 (-398.6, 26.2) top 48.0 reach 76.5; roll.Vince.0 (-275.0, 8.0) top 54.0 reach 72.0; stack.Sal.12 (-279.6, -326.5) top 42.0 reach 76.5; stack.Sal.13 (-230.1, -257.8) top 42.0 reach 76.5; stack.Sal.14 (-279.6, -322.8) top 48.0 reach 76.5; roll.Sal.0 (-155.0, -340.0) top 54.0 reach 72.0
+CAMROOM things whose height meets the hand coming over (y 0.9 to 0.923): whiskey_bottle (328.0, 199.0) top 280.0
+CAMROOM the list's four places, the list's turn and the half turn of it:
+  listed (210.0, 140.0) turn 90: the camera's place by the list's rules YES, room 22.7; lens toward the seat -0.27 (-1 = its back to him); wrist (175.3, 271.0); wrist's point to the table's push reach 0.7 (glass.You); hand coming over 77.8 (whiskey_bottle); forearm -35.1 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 91.4, to a standing thing 0.0 (whiskey_bottle)
+  half turned (210.0, 140.0) turn 270: the camera's place by the list's rules YES, room 22.7; lens toward the seat 0.27 (-1 = its back to him); wrist (244.7, 9.0); wrist's point to the table's push reach 18.3 (stack.Donnie.14); hand coming over 28.8 (whiskey_bottle); forearm -70.3 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by -34.6, to a standing thing 0.0 (dice.0)
+  listed (-320.0, 160.0) turn 165: the camera's place by the list's rules NO, room 0.0; lens toward the seat -0.78 (-1 = its back to him); wrist (-202.4, 227.4); wrist's point to the table's push reach -0.6 (roll.You.0); hand coming over 275.2 (whiskey_bottle); forearm -62.7 (roll.You.0); the print: inside the reach line true, nearest corner outside the betting ring by 88.4, to a standing thing 0.0 (roll.Vince.0)
+  half turned (-320.0, 160.0) turn 345: the camera's place by the list's rules NO, room 0.0; lens toward the seat 0.78 (-1 = its back to him); wrist (-437.6, 92.6); wrist's point to the table's push reach 0.6 (stack.Vince.14); hand coming over 278.9 (whiskey_bottle); forearm -12.6 (roll.You.0); the print: inside the reach line true, nearest corner outside the betting ring by 182.7, to a standing thing 0.0 (keys)
+  listed (330.0, 170.0) turn 30: the camera's place by the list's rules NO, room 0.0; lens toward the seat 0.58 (-1 = its back to him); wrist (199.2, 205.5); wrist's point to the table's push reach 37.9 (whiskey_bottle); hand coming over 37.9 (whiskey_bottle); forearm -66.6 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 209.4, to a standing thing 0.0 (whiskey_bottle)
+  half turned (330.0, 170.0) turn 210: the camera's place by the list's rules NO, room 0.0; lens toward the seat -0.58 (-1 = its back to him); wrist (460.8, 134.5); wrist's point to the table's push reach 19.4 (stack.Donnie.13); hand coming over -30.2 (whiskey_bottle); forearm -29.8 (lighter); the print: inside the reach line true, nearest corner outside the betting ring by 80.9, to a standing thing 0.0 (whiskey_bottle)
+  listed (180.0, 150.0) turn 60: the camera's place by the list's rules NO, room 0.0; lens toward the seat 0.28 (-1 = its back to him); wrist (84.5, 246.1); wrist's point to the table's push reach 90.0 (glass.You); hand coming over 157.0 (whiskey_bottle); forearm 34.3 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 93.2, to a standing thing 0.0 (whiskey_bottle)
+  half turned (180.0, 150.0) turn 240: the camera's place by the list's rules NO, room 0.0; lens toward the seat -0.28 (-1 = its back to him); wrist (275.5, 53.9); wrist's point to the table's push reach 2.7 (stack.Donnie.14); hand coming over -0.1 (whiskey_bottle); forearm -49.0 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by -58.3, to a standing thing 0.0 (dice.0)
+  listed (-180.0, 140.0) turn 105: the camera's place by the list's rules NO, room 0.0; lens toward the seat -0.03 (-1 = its back to him); wrist (-179.6, 275.5); wrist's point to the table's push reach -53.9 (roll.You.0); hand coming over 278.2 (whiskey_bottle); forearm -69.3 (roll.You.0); the print: inside the reach line true, nearest corner outside the betting ring by -67.7, to a standing thing 0.0 (ashtray)
+  half turned (-180.0, 140.0) turn 285: the camera's place by the list's rules NO, room 0.0; lens toward the seat 0.03 (-1 = its back to him); wrist (-180.4, 4.5); wrist's point to the table's push reach 22.6 (roll.Vince.0); hand coming over 238.1 (whiskey_bottle); forearm -65.2 (ashtray); the print: inside the reach line true, nearest corner outside the betting ring by 76.7, to a standing thing 0.0 (ashtray)
+  listed (-400.0, 50.0) turn 15: the camera's place by the list's rules NO, room 0.0; lens toward the seat 0.98 (-1 = its back to him); wrist (-535.5, 50.4); wrist's point to the table's push reach 62.6 (stack.Vince.14); hand coming over 279.9 (whiskey_bottle); forearm 14.4 (roll.You.0); the print: inside the reach line true, nearest corner outside the betting ring by 196.8, to a standing thing 0.0 (keys)
+  half turned (-400.0, 50.0) turn 195: the camera's place by the list's rules NO, room 0.0; lens toward the seat -0.98 (-1 = its back to him); wrist (-264.5, 49.6); wrist's point to the table's push reach -29.1 (roll.Vince.0); hand coming over 260.8 (whiskey_bottle); forearm -95.3 (ashtray); the print: inside the reach line false, nearest corner outside the betting ring by 203.7, to a standing thing 0.0 (glass.Vince)
+  listed (420.0, 90.0) turn 120: the camera's place by the list's rules NO, room 0.0; lens toward the seat -0.84 (-1 = its back to him); wrist (455.5, 220.8); wrist's point to the table's push reach 12.7 (lighter); hand coming over 12.5 (whiskey_bottle); forearm -16.0 (lighter); the print: inside the reach line false, nearest corner outside the betting ring by 259.3, to a standing thing 0.0 (roll.Donnie.0)
+  half turned (420.0, 90.0) turn 300: the camera's place by the list's rules NO, room 0.0; lens toward the seat 0.84 (-1 = its back to him); wrist (384.5, -40.8); wrist's point to the table's push reach -13.3 (stack.Donnie.12); hand coming over -47.0 (whiskey_bottle); forearm -64.0 (whiskey_bottle); the print: inside the reach line true, nearest corner outside the betting ring by 148.9, to a standing thing 0.0 (whiskey_bottle)
+CAMROOM the first place with a further turn (the right end toward the player by 45, 60, 90 degrees; and away from him):
+  (210.0, 130.0) turn 135: the camera's place by the list's rules YES, room 11.2; lens toward the seat -0.87 (-1 = its back to him); wrist (278.1, 247.1); wrist's point to the table's push reach -21.7 (whiskey_bottle); hand coming over -21.7 (whiskey_bottle); forearm -44.3 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 51.7, to a standing thing 41.3 (whiskey_bottle)
+  (210.0, 130.0) turn 120: the camera's place by the list's rules YES, room 5.0; lens toward the seat -0.71 (-1 = its back to him); wrist (245.5, 260.8); wrist's point to the table's push reach -16.4 (glass.You); hand coming over 12.1 (whiskey_bottle); forearm -73.7 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 62.5, to a standing thing 28.3 (whiskey_bottle)
+  (210.0, 130.0) turn 90: the camera's place by the list's rules YES, room 19.3; lens toward the seat -0.26 (-1 = its back to him); wrist (175.3, 261.0); wrist's point to the table's push reach 7.7 (glass.You); hand coming over 73.8 (whiskey_bottle); forearm -37.1 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 87.7, to a standing thing 0.0 (whiskey_bottle)
+  (210.0, 130.0) turn 225: the camera's place by the list's rules NO, room 0.0; lens toward the seat -0.50 (-1 = its back to him); wrist (327.1, 61.9); wrist's point to the table's push reach -20.4 (stack.Donnie.14); hand coming over -38.3 (whiskey_bottle); forearm -91.0 (whiskey_bottle); the print: inside the reach line true, nearest corner outside the betting ring by -48.2, to a standing thing 11.8 (dice.1)
+  (210.0, 130.0) turn 240: the camera's place by the list's rules NO, room 0.0; lens toward the seat -0.25 (-1 = its back to him); wrist (305.5, 33.9); wrist's point to the table's push reach -33.3 (stack.Donnie.14); hand coming over -16.5 (whiskey_bottle); forearm -73.5 (whiskey_bottle); the print: inside the reach line true, nearest corner outside the betting ring by -36.9, to a standing thing 0.0 (dice.1)
+  (210.0, 130.0) turn 270: the camera's place by the list's rules YES, room 19.3; lens toward the seat 0.26 (-1 = its back to him); wrist (244.7, -1.0); wrist's point to the table's push reach 18.4 (stack.Donnie.12); hand coming over 30.1 (whiskey_bottle); forearm -70.2 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by -42.1, to a standing thing 0.0 (dice.0)
+CAMROOM turn 0: places the camera's by the list's rules 62; of them with the wrist, the way over and the forearm all clear 18
+  the clearest: (205.0, 145.0) turn 0: the camera's place by the list's rules YES, room 2.9; lens toward the seat 0.96 (-1 = its back to him); wrist (74.0, 110.3); wrist's point to the table's push reach 178.0 (whiskey_bottle); hand coming over 145.7 (whiskey_bottle); forearm 8.6 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 72.2, to a standing thing 13.9 (glass.You)
+  the roomiest clear one: (215.0, 140.0) turn 0: the camera's place by the list's rules YES, room 8.8; lens toward the seat 0.96 (-1 = its back to him); wrist (84.0, 105.4); wrist's point to the table's push reach 170.4 (whiskey_bottle); hand coming over 138.3 (whiskey_bottle); forearm 0.8 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 75.8, to a standing thing 18.9 (glass.You)
+CAMROOM turn 15: places the camera's by the list's rules 48; of them with the wrist, the way over and the forearm all clear 38
+  the clearest: (210.0, 160.0) turn 15: the camera's place by the list's rules YES, room 3.8; lens toward the seat 0.86 (-1 = its back to him); wrist (74.5, 160.4); wrist's point to the table's push reach 150.1 (glass.You); hand coming over 151.5 (whiskey_bottle); forearm 19.7 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 99.3, to a standing thing 0.8 (glass.You)
+  the roomiest clear one: (215.0, 125.0) turn 15: the camera's place by the list's rules YES, room 15.6; lens toward the seat 0.86 (-1 = its back to him); wrist (79.5, 125.4); wrist's point to the table's push reach 168.2 (whiskey_bottle); hand coming over 143.5 (whiskey_bottle); forearm 8.1 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 78.2, to a standing thing 0.0 (whiskey_bottle)
+CAMROOM turn 30: places the camera's by the list's rules 31; of them with the wrist, the way over and the forearm all clear 31
+  the clearest: (205.0, 130.0) turn 30: the camera's place by the list's rules YES, room 2.3; lens toward the seat 0.71 (-1 = its back to him); wrist (74.2, 165.5); wrist's point to the table's push reach 146.7 (glass.You); hand coming over 152.4 (whiskey_bottle); forearm 21.1 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 87.1, to a standing thing 0.0 (whiskey_bottle)
+  the roomiest clear one: (220.0, 135.0) turn 30: the camera's place by the list's rules YES, room 12.8; lens toward the seat 0.69 (-1 = its back to him); wrist (89.2, 170.5); wrist's point to the table's push reach 132.7 (glass.You); hand coming over 141.2 (whiskey_bottle); forearm 11.5 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 101.4, to a standing thing 0.0 (whiskey_bottle)
+CAMROOM turn 45: places the camera's by the list's rules 25; of them with the wrist, the way over and the forearm all clear 25
+  the clearest: (220.0, 170.0) turn 45: the camera's place by the list's rules YES, room 3.4; lens toward the seat 0.47 (-1 = its back to him); wrist (102.9, 238.1); wrist's point to the table's push reach 78.3 (glass.You); hand coming over 137.5 (whiskey_bottle); forearm 17.8 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 138.2, to a standing thing 0.0 (whiskey_bottle)
+  the roomiest clear one: (225.0, 140.0) turn 45: the camera's place by the list's rules YES, room 9.5; lens toward the seat 0.48 (-1 = its back to him); wrist (107.9, 208.1); wrist's point to the table's push reach 92.9 (glass.You); hand coming over 128.9 (whiskey_bottle); forearm 6.5 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 120.9, to a standing thing 0.0 (whiskey_bottle)
+CAMROOM turn 60: places the camera's by the list's rules 46; of them with the wrist, the way over and the forearm all clear 20
+  the clearest: (215.0, 170.0) turn 60: the camera's place by the list's rules YES, room 3.4; lens toward the seat 0.23 (-1 = its back to him); wrist (119.5, 266.1); wrist's point to the table's push reach 49.7 (glass.You); hand coming over 128.0 (whiskey_bottle); forearm 11.5 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 133.5, to a standing thing 0.0 (whiskey_bottle)
+  the roomiest clear one: (225.0, 160.0) turn 60: the camera's place by the list's rules YES, room 13.1; lens toward the seat 0.23 (-1 = its back to him); wrist (129.5, 256.1); wrist's point to the table's push reach 46.2 (glass.You); hand coming over 115.6 (whiskey_bottle); forearm 0.7 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 137.7, to a standing thing 0.0 (whiskey_bottle)
+CAMROOM turn 75: places the camera's by the list's rules 78; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (205.0, 155.0) turn 75: the camera's place by the list's rules YES, room 4.0; lens toward the seat -0.01 (-1 = its back to him); wrist (137.6, 272.6); wrist's point to the table's push reach 30.7 (glass.You); hand coming over 113.1 (whiskey_bottle); forearm -2.1 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 105.7, to a standing thing 0.0 (whiskey_bottle)
+CAMROOM turn 90: places the camera's by the list's rules 98; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (190.0, 160.0) turn 90: the camera's place by the list's rules YES, room 4.1; lens toward the seat -0.25 (-1 = its back to him); wrist (155.3, 291.0); wrist's point to the table's push reach 6.6 (glass.You); hand coming over 104.6 (whiskey_bottle); forearm -13.2 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 81.9, to a standing thing 0.0 (whiskey_bottle)
+CAMROOM turn 105: places the camera's by the list's rules 66; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (185.0, 130.0) turn 105: the camera's place by the list's rules YES, room 2.2; lens toward the seat -0.48 (-1 = its back to him); wrist (185.4, 265.5); wrist's point to the table's push reach -2.3 (glass.You); hand coming over 66.3 (whiskey_bottle); forearm -45.0 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 51.6, to a standing thing 13.2 (whiskey_bottle)
+CAMROOM turn 120: places the camera's by the list's rules 35; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (230.0, 130.0) turn 120: the camera's place by the list's rules YES, room 3.0; lens toward the seat -0.73 (-1 = its back to him); wrist (265.5, 260.8); wrist's point to the table's push reach -11.4 (glass.You); hand coming over -3.1 (whiskey_bottle); forearm -55.6 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 81.2, to a standing thing 18.3 (whiskey_bottle)
+CAMROOM turn 135: places the camera's by the list's rules 38; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (230.0, 140.0) turn 135: the camera's place by the list's rules YES, room 4.1; lens toward the seat -0.88 (-1 = its back to him); wrist (298.1, 257.1); wrist's point to the table's push reach -25.6 (whiskey_bottle); hand coming over -25.6 (whiskey_bottle); forearm -26.3 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 74.0, to a standing thing 20.1 (whiskey_bottle)
+CAMROOM turn 150: places the camera's by the list's rules 48; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (220.0, 160.0) turn 150: the camera's place by the list's rules YES, room 3.7; lens toward the seat -0.97 (-1 = its back to him); wrist (316.1, 255.5); wrist's point to the table's push reach -33.3 (whiskey_bottle); hand coming over -33.3 (whiskey_bottle); forearm -33.3 (whiskey_bottle); the print: inside the reach line true, nearest corner outside the betting ring by 66.6, to a standing thing 23.0 (whiskey_bottle)
+CAMROOM turn 165: places the camera's by the list's rules 49; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (230.0, 145.0) turn 165: the camera's place by the list's rules YES, room 2.1; lens toward the seat -1.00 (-1 = its back to him); wrist (347.6, 212.4); wrist's point to the table's push reach -67.3 (whiskey_bottle); hand coming over -67.3 (whiskey_bottle); forearm -67.3 (whiskey_bottle); the print: inside the reach line true, nearest corner outside the betting ring by 61.1, to a standing thing 35.0 (whiskey_bottle)
+CAMROOM turn 180: places the camera's by the list's rules 62; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (215.0, 105.0) turn 180: the camera's place by the list's rules YES, room 9.7; lens toward the seat -0.97 (-1 = its back to him); wrist (346.0, 139.7); wrist's point to the table's push reach -29.0 (whiskey_bottle); hand coming over -78.6 (whiskey_bottle); forearm -78.6 (whiskey_bottle); the print: inside the reach line true, nearest corner outside the betting ring by 12.7, to a standing thing 62.8 (dice.1)
+CAMROOM turn 195: places the camera's by the list's rules 48; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (220.0, 115.0) turn 195: the camera's place by the list's rules YES, room 5.7; lens toward the seat -0.86 (-1 = its back to him); wrist (355.5, 114.6); wrist's point to the table's push reach -23.2 (stack.Donnie.13); hand coming over -75.7 (whiskey_bottle); forearm -72.3 (whiskey_bottle); the print: inside the reach line true, nearest corner outside the betting ring by -16.0, to a standing thing 46.8 (dice.1)
+CAMROOM turn 210: places the camera's by the list's rules 31; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (230.0, 125.0) turn 210: the camera's place by the list's rules YES, room 5.0; lens toward the seat -0.69 (-1 = its back to him); wrist (360.8, 89.5); wrist's point to the table's push reach -44.4 (stack.Donnie.13); hand coming over -70.2 (whiskey_bottle); forearm -70.1 (whiskey_bottle); the print: inside the reach line true, nearest corner outside the betting ring by -28.0, to a standing thing 42.5 (dice.1)
+CAMROOM turn 225: places the camera's by the list's rules 25; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (230.0, 160.0) turn 225: the camera's place by the list's rules YES, room 5.3; lens toward the seat -0.46 (-1 = its back to him); wrist (347.1, 91.9); wrist's point to the table's push reach -31.3 (stack.Donnie.13); hand coming over -61.6 (whiskey_bottle); forearm -81.7 (whiskey_bottle); the print: inside the reach line true, nearest corner outside the betting ring by -13.4, to a standing thing 4.8 (dice.1)
+CAMROOM turn 240: places the camera's by the list's rules 46; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (215.0, 170.0) turn 240: the camera's place by the list's rules YES, room 3.4; lens toward the seat -0.23 (-1 = its back to him); wrist (310.5, 73.9); wrist's point to the table's push reach -3.8 (stack.Donnie.14); hand coming over -30.0 (whiskey_bottle); forearm -76.6 (whiskey_bottle); the print: inside the reach line true, nearest corner outside the betting ring by -18.0, to a standing thing 0.0 (dice.0)
+CAMROOM turn 255: places the camera's by the list's rules 78; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (210.0, 160.0) turn 255: the camera's place by the list's rules YES, room 8.5; lens toward the seat 0.02 (-1 = its back to him); wrist (277.4, 42.4); wrist's point to the table's push reach -5.1 (stack.Donnie.14); hand coming over 0.9 (whiskey_bottle); forearm -50.1 (whiskey_bottle); the print: inside the reach line true, nearest corner outside the betting ring by -32.0, to a standing thing 0.0 (dice.0)
+CAMROOM turn 270: places the camera's by the list's rules 98; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (240.0, 115.0) turn 270: the camera's place by the list's rules YES, room 3.4; lens toward the seat 0.29 (-1 = its back to him); wrist (274.6, -16.0); wrist's point to the table's push reach -8.9 (stack.Donnie.12); hand coming over 13.1 (whiskey_bottle); forearm -51.2 (whiskey_bottle); the print: inside the reach line true, nearest corner outside the betting ring by -28.5, to a standing thing 0.0 (dice.1)
+CAMROOM turn 285: places the camera's by the list's rules 66; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (230.0, 125.0) turn 285: the camera's place by the list's rules YES, room 2.0; lens toward the seat 0.52 (-1 = its back to him); wrist (229.6, -10.5); wrist's point to the table's push reach 34.2 (stack.Donnie.12); hand coming over 40.9 (whiskey_bottle); forearm -80.0 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by -10.9, to a standing thing 0.0 (dice.1)
+CAMROOM turn 300: places the camera's by the list's rules 35; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (195.0, 140.0) turn 300: the camera's place by the list's rules YES, room 4.0; lens toward the seat 0.70 (-1 = its back to him); wrist (159.5, 9.2); wrist's point to the table's push reach 103.4 (stack.Donnie.14); hand coming over 84.6 (whiskey_bottle); forearm -65.4 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 17.4, to a standing thing 0.0 (dice.0)
+CAMROOM turn 315: places the camera's by the list's rules 38; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (200.0, 130.0) turn 315: the camera's place by the list's rules YES, room 4.1; lens toward the seat 0.86 (-1 = its back to him); wrist (131.9, 12.9); wrist's point to the table's push reach 131.1 (stack.Donnie.14); hand coming over 102.1 (whiskey_bottle); forearm -47.2 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 31.3, to a standing thing 0.0 (dice.1)
+CAMROOM turn 330: places the camera's by the list's rules 48; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (195.0, 115.0) turn 330: the camera's place by the list's rules YES, room 2.1; lens toward the seat 0.96 (-1 = its back to him); wrist (98.9, 19.5); wrist's point to the table's push reach 164.4 (stack.Donnie.14); hand coming over 122.7 (whiskey_bottle); forearm -25.3 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 24.0, to a standing thing 0.0 (dice.1)
+CAMROOM turn 345: places the camera's by the list's rules 49; of them with the wrist, the way over and the forearm all clear 0
+  the clearest: (190.0, 100.0) turn 345: the camera's place by the list's rules YES, room 2.9; lens toward the seat 1.00 (-1 = its back to him); wrist (72.4, 32.6); wrist's point to the table's push reach 191.7 (stack.Donnie.14); hand coming over 139.3 (whiskey_bottle); forearm -6.4 (glass.You); the print: inside the reach line true, nearest corner outside the betting ring by 19.5, to a standing thing 0.0 (dice.1)
+CAMROOM the places at the half turn (x, z in mm; room; the wrist's place; the wrist's point to the nearest push reach and whose):
+  (205.0, 100.0) room 4.6, wrist (336.0, 134.7) -26.2 whiskey_bottle
+  (205.0, 105.0) room 3.7, wrist (336.0, 139.7) -31.1 whiskey_bottle
+  (205.0, 110.0) room 3.6, wrist (336.0, 144.7) -36.1 whiskey_bottle
+  (205.0, 115.0) room 3.5, wrist (336.0, 149.7) -41.0 whiskey_bottle
+  (205.0, 120.0) room 3.4, wrist (336.0, 154.7) -45.9 whiskey_bottle
+  (205.0, 125.0) room 3.3, wrist (336.0, 159.7) -50.8 whiskey_bottle
+  (205.0, 130.0) room 3.2, wrist (336.0, 164.7) -55.7 whiskey_bottle
+  (205.0, 135.0) room 3.1, wrist (336.0, 169.7) -60.6 whiskey_bottle
+  (205.0, 140.0) room 3.0, wrist (336.0, 174.7) -65.4 whiskey_bottle
+  (205.0, 145.0) room 2.9, wrist (336.0, 179.7) -70.1 whiskey_bottle
+  (210.0, 100.0) room 4.6, wrist (341.0, 134.7) -25.4 whiskey_bottle
+  (210.0, 105.0) room 8.7, wrist (341.0, 139.7) -30.2 whiskey_bottle
+  (210.0, 110.0) room 8.6, wrist (341.0, 144.7) -35.1 whiskey_bottle
+  (210.0, 115.0) room 8.4, wrist (341.0, 149.7) -40.0 whiskey_bottle
+  (210.0, 120.0) room 8.3, wrist (341.0, 154.7) -44.8 whiskey_bottle
+  (210.0, 125.0) room 8.2, wrist (341.0, 159.7) -49.6 whiskey_bottle
+  (210.0, 130.0) room 8.0, wrist (341.0, 164.7) -54.3 whiskey_bottle
+  (210.0, 135.0) room 7.9, wrist (341.0, 169.7) -58.9 whiskey_bottle
+  (210.0, 140.0) room 7.7, wrist (341.0, 174.7) -63.4 whiskey_bottle
+  (210.0, 145.0) room 7.6, wrist (341.0, 179.7) -67.7 whiskey_bottle
+  (210.0, 150.0) room 7.5, wrist (341.0, 184.7) -71.6 whiskey_bottle
+  (215.0, 100.0) room 4.7, wrist (346.0, 134.7) -24.2 whiskey_bottle
+  (215.0, 105.0) room 9.7, wrist (346.0, 139.7) -29.0 whiskey_bottle
+  (215.0, 110.0) room 13.6, wrist (346.0, 144.7) -33.7 whiskey_bottle
+  (215.0, 115.0) room 13.4, wrist (346.0, 149.7) -38.5 whiskey_bottle
+  (215.0, 120.0) room 13.2, wrist (346.0, 154.7) -43.1 whiskey_bottle
+  (215.0, 125.0) room 13.0, wrist (346.0, 159.7) -47.7 whiskey_bottle
+  (215.0, 130.0) room 11.6, wrist (346.0, 164.7) -52.2 whiskey_bottle
+  (215.0, 135.0) room 9.8, wrist (346.0, 169.7) -56.6 whiskey_bottle
+  (215.0, 140.0) room 8.8, wrist (346.0, 174.7) -60.7 whiskey_bottle
+  (215.0, 145.0) room 7.8, wrist (346.0, 179.7) -64.6 whiskey_bottle
+  (215.0, 150.0) room 6.8, wrist (346.0, 184.7) -68.0 whiskey_bottle
+  (220.0, 100.0) room 4.7, wrist (351.0, 134.7) -22.7 whiskey_bottle
+  (220.0, 105.0) room 9.7, wrist (351.0, 139.7) -27.3 whiskey_bottle
+  (220.0, 110.0) room 14.7, wrist (351.0, 144.7) -32.0 whiskey_bottle
+  (220.0, 115.0) room 15.8, wrist (351.0, 149.7) -36.6 whiskey_bottle
+  (220.0, 120.0) room 13.0, wrist (351.0, 154.7) -41.0 whiskey_bottle
+  (220.0, 125.0) room 10.2, wrist (351.0, 159.7) -45.4 whiskey_bottle
+  (220.0, 130.0) room 7.4, wrist (351.0, 164.7) -49.7 whiskey_bottle
+  (220.0, 135.0) room 4.9, wrist (351.0, 169.7) -53.7 whiskey_bottle
+  (220.0, 140.0) room 3.9, wrist (351.0, 174.7) -57.5 whiskey_bottle
+  (220.0, 145.0) room 2.9, wrist (351.0, 179.7) -60.9 whiskey_bottle
+  (225.0, 100.0) room 4.7, wrist (356.0, 134.7) -20.8 whiskey_bottle
+  (225.0, 105.0) room 9.7, wrist (356.0, 139.7) -25.4 whiskey_bottle
+  (225.0, 110.0) room 14.7, wrist (356.0, 144.7) -29.9 whiskey_bottle
+  (225.0, 115.0) room 11.6, wrist (356.0, 149.7) -34.3 whiskey_bottle
+  (225.0, 120.0) room 8.8, wrist (356.0, 154.7) -38.6 whiskey_bottle
+  (225.0, 125.0) room 6.1, wrist (356.0, 159.7) -42.7 whiskey_bottle
+  (225.0, 130.0) room 3.3, wrist (356.0, 164.7) -46.7 whiskey_bottle
+  (230.0, 100.0) room 4.7, wrist (361.0, 134.7) -18.7 whiskey_bottle
+  (230.0, 105.0) room 9.7, wrist (361.0, 139.7) -23.1 whiskey_bottle
+  (230.0, 110.0) room 12.0, wrist (361.0, 144.7) -27.4 whiskey_bottle
+  (230.0, 115.0) room 7.9, wrist (361.0, 149.7) -31.6 whiskey_bottle
+  (230.0, 120.0) room 4.7, wrist (361.0, 154.7) -35.7 whiskey_bottle
+  (235.0, 100.0) room 4.8, wrist (366.0, 134.7) -16.3 whiskey_bottle
+  (235.0, 105.0) room 9.8, wrist (366.0, 139.7) -20.5 whiskey_bottle
+  (235.0, 110.0) room 9.2, wrist (366.0, 144.7) -24.7 whiskey_bottle
+  (235.0, 115.0) room 5.1, wrist (366.0, 149.7) -28.7 whiskey_bottle
+  (240.0, 100.0) room 4.8, wrist (371.0, 134.7) -13.6 whiskey_bottle
+  (240.0, 105.0) room 5.7, wrist (371.0, 139.7) -17.7 whiskey_bottle
+  (240.0, 110.0) room 5.7, wrist (371.0, 144.7) -21.7 whiskey_bottle
+  (240.0, 115.0) room 2.3, wrist (371.0, 149.7) -25.5 whiskey_bottle
+
+ ✓ |unit| tests/zz_camroom.test.ts (1 test) 123210ms
+   ✓ camroom  123208ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:20:16
+   Duration  124.12s (transform 604ms, setup 0ms, import 734ms, tests 123.21s, environment 0ms)
+

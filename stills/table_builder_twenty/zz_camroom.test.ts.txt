@@ -19,7 +19,9 @@ import {
 import { halfOf, radiusOf } from "../src/scenes/table/things";
 
 const PUSH = 0.045, BAND = 0.025;
-const WRIST: [number, number] = [-0.131, -0.057];
+// ZZ_WZ: the wrist behind the box's middle, metres (his -0.057 is from the 134 mm box's middle; the body's
+// middle lies 22.35 mm behind that one, so from the 89.3 mm box's middle the same wrist is at -0.03465).
+const WRIST: [number, number] = [-0.131, Number(process.env.ZZ_WZ ?? -0.057)];
 const WRIST_Y = 0.803, OVER_Y0 = 0.9, OVER_Y1 = 0.923;
 const REST: Flat = [0.14, 0.52];
 const ELBOW: Flat = [0.3, 0.95];
@@ -89,13 +91,15 @@ it("camroom", { timeout: 600_000 }, () => {
   console.log("CAMROOM the first place with a further turn (the right end toward the player by 45, 60, 90 degrees; and away from him):");
   for (const deg of [135, 120, 90, 225, 240, 270]) console.log(`  ${say([0.21, 0.13], deg)}`);
   const STEP = Number(process.env.ZZ_STEP ?? 100);
-  for (const deg of [180, 165, 150, 135, 120, 105, 90, 195, 210, 225, 240, 270]) {
+  const listed: string[] = [];
+  for (const deg of process.env.ZZ_ALL === "1" ? Array.from({ length: 24 }, (_, k) => k * 15) : [180, 165, 150, 135, 120, 105, 90, 195, 210, 225, 240, 270]) {
     let n = 0, clear = 0, best: { at: Flat; least: number } | null = null, bestRoom: { at: Flat; room: number } | null = null;
     for (let xi = -0.45 * STEP; xi <= 0.45 * STEP; xi++) for (let zi = -0.1 * STEP; zi <= 0.45 * STEP; zi++) {
       const at: Flat = [xi / STEP, zi / STEP];
       const r = read(at, (deg * Math.PI) / 180);
       if (!r.ok) continue;
       n++;
+      if (deg === 180 && process.env.ZZ_LIST === "1") listed.push(`(${mm(at[0])}, ${mm(at[1])}) room ${mm(r.room)}, wrist (${mm(r.wrist[0])}, ${mm(r.wrist[1])}) ${mm(r.gw)} ${r.gwWho}`);
       const least = Math.min(r.gw, r.go, r.gf);
       if (least >= 0) { clear++; if (!bestRoom || r.room > bestRoom.room) bestRoom = { at, room: r.room }; }
       if (!best || least > best.least) best = { at, least };
@@ -104,4 +108,5 @@ it("camroom", { timeout: 600_000 }, () => {
     if (best) console.log(`  the clearest: ${say(best.at, deg)}`);
     if (bestRoom) console.log(`  the roomiest clear one: ${say(bestRoom.at, deg)}`);
   }
+  if (listed.length) console.log(`CAMROOM the places at the half turn (x, z in mm; room; the wrist's place; the wrist's point to the nearest push reach and whose):\n  ${listed.join("\n  ")}`);
 });
