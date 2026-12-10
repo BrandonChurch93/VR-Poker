@@ -1,0 +1,421 @@
+{
+ "tool": "readings_leaves_that_differ_between_two_folders.py",
+ "says": "Trial n1's copy against the base line's copy (the standing pair over fs1, chains 8 and 9 read again): the readings' value leaves that differ. Read at 6:58 PM MT, Dec 9, while n1's rough eye stills were being drawn (no reading is written by that step). It judges nothing.",
+ "checkout": {
+  "commit": "04aa0672a26fd734630bf54ef9daa9f9c45bbe42",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "a": {
+  "s1": "/dev/shm/x/fold.s1"
+ },
+ "b": {
+  "n1": "/dev/shm/x/fold.n1"
+ },
+ "jsonFilesInBoth": 961,
+ "sameBytes": 904,
+ "differingInNamedLeavesAlone": 49,
+ "notReadableAsJson": [],
+ "withValueLeavesThatDiffer": 8,
+ "files": [
+  {
+   "file": "box_px_what_film_laugh_gl.json",
+   "leaves": 436,
+   "leavesThatDiffer": 58,
+   "valueLeavesThatDiffer": 56,
+   "ofThemNumbersInBoth": 43,
+   "greatestAbsChange": 145,
+   "first": [
+    {
+     "leaf": "/darkPxByKind/the head's own lining",
+     "s1": 2081,
+     "n1": 2063,
+     "bLessA": -18
+    },
+    {
+     "leaf": "/darkPxByKind/the skin",
+     "s1": 1318,
+     "n1": 1336,
+     "bLessA": 18
+    },
+    {
+     "leaf": "/kinds/the head's own lining/dark",
+     "s1": 2081,
+     "n1": 2063,
+     "bLessA": -18
+    },
+    {
+     "leaf": "/kinds/the head's own lining/lumOfLitOrMore",
+     "s1": 469,
+     "n1": 463,
+     "bLessA": -6
+    },
+    {
+     "leaf": "/kinds/the head's own lining/lumUnderNearBlack",
+     "s1": 1956,
+     "n1": 1952,
+     "bLessA": -4
+    },
+    {
+     "leaf": "/kinds/the head's own lining/meanColour/0",
+     "s1": 46.3,
+     "n1": 45.9,
+     "bLessA": -0.4
+    },
+    {
+     "leaf": "/kinds/the head's own lining/meanColour/1",
+     "s1": 26.1,
+     "n1": 26.0,
+     "bLessA": -0.1
+    },
+    {
+     "leaf": "/kinds/the head's own lining/meanColour/2",
+     "s1": 21.0,
+     "n1": 20.9,
+     "bLessA": -0.1
+    },
+    {
+     "leaf": "/kinds/the head's own lining/meanDrawnLumOverThePaints",
+     "s1": 0.227,
+     "n1": 0.226,
+     "bLessA": -0.001
+    },
+    {
+     "leaf": "/kinds/the head's own lining/px",
+     "s1": 2489,
+     "n1": 2471,
+     "bLessA": -18
+    },
+    {
+     "leaf": "/kinds/the skin/dark",
+     "s1": 1318,
+     "n1": 1336,
+     "bLessA": 18
+    },
+    {
+     "leaf": "/kinds/the skin/lumUnderNearBlack",
+     "s1": 825,
+     "n1": 824,
+     "bLessA": -1
+    }
+   ]
+  },
+  {
+   "file": "box_px_what_film_laugh_ss.json",
+   "leaves": 436,
+   "leavesThatDiffer": 59,
+   "valueLeavesThatDiffer": 57,
+   "ofThemNumbersInBoth": 44,
+   "greatestAbsChange": 145,
+   "first": [
+    {
+     "leaf": "/darkPxByKind/the head's own lining",
+     "s1": 2081,
+     "n1": 2063,
+     "bLessA": -18
+    },
+    {
+     "leaf": "/darkPxByKind/the skin",
+     "s1": 1317,
+     "n1": 1335,
+     "bLessA": 18
+    },
+    {
+     "leaf": "/kinds/the head's own lining/dark",
+     "s1": 2081,
+     "n1": 2063,
+     "bLessA": -18
+    },
+    {
+     "leaf": "/kinds/the head's own lining/lumOfLitOrMore",
+     "s1": 470,
+     "n1": 464,
+     "bLessA": -6
+    },
+    {
+     "leaf": "/kinds/the head's own lining/lumUnderNearBlack",
+     "s1": 1956,
+     "n1": 1953,
+     "bLessA": -3
+    },
+    {
+     "leaf": "/kinds/the head's own lining/meanColour/0",
+     "s1": 46.3,
+     "n1": 45.9,
+     "bLessA": -0.4
+    },
+    {
+     "leaf": "/kinds/the head's own lining/meanColour/2",
+     "s1": 20.9,
+     "n1": 20.8,
+     "bLessA": -0.1
+    },
+    {
+     "leaf": "/kinds/the head's own lining/meanDrawnLumOverThePaints",
+     "s1": 0.226,
+     "n1": 0.225,
+     "bLessA": -0.001
+    },
+    {
+     "leaf": "/kinds/the head's own lining/px",
+     "s1": 2489,
+     "n1": 2471,
+     "bLessA": -18
+    },
+    {
+     "leaf": "/kinds/the skin/dark",
+     "s1": 1317,
+     "n1": 1335,
+     "bLessA": 18
+    },
+    {
+     "leaf": "/kinds/the skin/litOrMoreOnRowsThatOwnTexels",
+     "s1": 10565,
+     "n1": 10566,
+     "bLessA": 1
+    },
+    {
+     "leaf": "/kinds/the skin/lumOfLitOrMore",
+     "s1": 10565,
+     "n1": 10566,
+     "bLessA": 1
+    }
+   ]
+  },
+  {
+   "file": "corner_pit_at_the_hold_fitted.json",
+   "leaves": 1160,
+   "leavesThatDiffer": 28,
+   "valueLeavesThatDiffer": 12,
+   "ofThemNumbersInBoth": 10,
+   "greatestAbsChange": 2.0,
+   "first": [
+    {
+     "leaf": "/stills/film_hold_gl/reading/pictureRight/darkPxByKind/the mouth's piece 4",
+     "s1": 3,
+     "n1": 2,
+     "bLessA": -1
+    },
+    {
+     "leaf": "/stills/film_hold_gl/reading/pictureRight/darkPxByKind/the mouth's piece 5",
+     "s1": 5,
+     "n1": 6,
+     "bLessA": 1
+    },
+    {
+     "leaf": "/stills/film_hold_gl/reading/pictureRight/pxByKind/the mouth's piece 4",
+     "s1": 4,
+     "n1": 3,
+     "bLessA": -1
+    },
+    {
+     "leaf": "/stills/film_hold_gl/reading/pictureRight/pxByKind/the mouth's piece 5",
+     "s1": 8,
+     "n1": 9,
+     "bLessA": 1
+    },
+    {
+     "leaf": "/stills/film_hold_gl/reading/pictureRight/theDarkPx/5/kind",
+     "s1": "the mouth's piece 4",
+     "n1": "the mouth's piece 5"
+    },
+    {
+     "leaf": "/stills/film_hold_gl/reading/pictureRight/theDarkPx/5/lum",
+     "s1": 20.1,
+     "n1": 21.1,
+     "bLessA": 1.0
+    },
+    {
+     "leaf": "/stills/film_hold_ss/reading/pictureRight/darkPxByKind/the mouth's piece 4",
+     "s1": 3,
+     "n1": 2,
+     "bLessA": -1
+    },
+    {
+     "leaf": "/stills/film_hold_ss/reading/pictureRight/darkPxByKind/the mouth's piece 5",
+     "s1": 5,
+     "n1": 6,
+     "bLessA": 1
+    },
+    {
+     "leaf": "/stills/film_hold_ss/reading/pictureRight/pxByKind/the mouth's piece 4",
+     "s1": 4,
+     "n1": 3,
+     "bLessA": -1
+    },
+    {
+     "leaf": "/stills/film_hold_ss/reading/pictureRight/pxByKind/the mouth's piece 5",
+     "s1": 8,
+     "n1": 9,
+     "bLessA": 1
+    },
+    {
+     "leaf": "/stills/film_hold_ss/reading/pictureRight/theDarkPx/5/kind",
+     "s1": "the mouth's piece 4",
+     "n1": "the mouth's piece 5"
+    },
+    {
+     "leaf": "/stills/film_hold_ss/reading/pictureRight/theDarkPx/5/lum",
+     "s1": 20.1,
+     "n1": 22.1,
+     "bLessA": 2.0
+    }
+   ]
+  },
+  {
+   "file": "eye_aim_at_the_held_look_row.json",
+   "leaves": 3,
+   "leavesThatDiffer": 1,
+   "valueLeavesThatDiffer": 1,
+   "ofThemNumbersInBoth": 0,
+   "greatestAbsChange": null,
+   "first": [
+    {
+     "leaf": "/film",
+     "s1": "eye_aim_at_the_held_look_26_3_llvmpipe_named_film_sha256_ecafd11e_on_3ee7ed37.json",
+     "n1": "eye_aim_at_the_held_look_26_3_llvmpipe_named_film_sha256_e0478455_on_3ee7ed37.json"
+    }
+   ]
+  },
+  {
+   "file": "eye_aim_on_the_page.json",
+   "leaves": 193,
+   "leavesThatDiffer": 2,
+   "valueLeavesThatDiffer": 1,
+   "ofThemNumbersInBoth": 0,
+   "greatestAbsChange": null,
+   "first": [
+    {
+     "leaf": "/readAgain",
+     "s1": "read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files). That page holds the faces' 62d49426a, which took the aim patch of 75eaf0d8 off (B2295); the reading before this one (rough sha256 70f50376, film sha256 657a61c8, on 75eaf0d8 with the patch) stood at 0.99 and 1.06 degrees. B2711 (1): read again on rough sha256 fa1c1f2c (the corner rows back, commit 86a104da) handed to ring_still.mjs by --head on the same scratch checkout b08c7556 (the joiner's 2e3f4fe7 with this branch's two head files of 6b59d664); the reading before this one, of rough sha256 205d9630 on that page, stood at 5.59 and 4.84 degrees. B3437 (2): read again on rough sha256 0ede6f9a handed to ring_still.mjs by --head on the same scratch checkout b08c7556 (the joiner's 2e3f4fe7 with this branch's two head files of 6b59d664); this file's balls hold no point under 0.006, so the pupil's points are taken as in rough sha256 22389dbb (eye_aim.py --pupil-as-in, the same 110 points a ball). B3437 (2): read again on film sha256 c79d6710 handed to ring_still.mjs by --head on the same scratch checkout b08c7556 (the joiner's 2e3f4fe7 with this branch's two head files of 6b59d664). B3914: film read again on sha256 96e49972 (page tree 3ee7ed37, stills drawn from ced8e6516); the rough entry is as it stood. B3990: film read again on sha256 33b25fd1 (page tree 3ee7ed37, stills drawn by ring_still.mjs as of d852ec324); the rough entry is as it stood. B3990: the row's named reading of film 33b25fd1 is written from that same report. Film read again on ecafd11e (the landed w7) from the gl stills of 5:48 to 5:50 PM MT Dec 8 on the page tree 3ee7ed37. Film read again on ecafd11e (the landed w7) with the gl still at 26.3 of 5:48 PM MT Dec 8 on the page tree 3ee7ed37.",
+     "n1": "read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files). That page holds the faces' 62d49426a, which took the aim patch of 75eaf0d8 off (B2295); the reading before this one (rough sha256 70f50376, film sha256 657a61c8, on 75eaf0d8 with the patch) stood at 0.99 and 1.06 degrees. B2711 (1): read again on rough sha256 fa1c1f2c (the corner rows back, commit 86a104da) handed to ring_still.mjs by --head on the same scratch checkout b08c7556 (the joiner's 2e3f4fe7 with this branch's two head files of 6b59d664); the reading before this one, of rough sha256 205d9630 on that page, stood at 5.59 and 4.84 degrees. B3437 (2): read again on rough sha256 0ede6f9a handed to ring_still.mjs by --head on the same scratch checkout b08c7556 (the joiner's 2e3f4fe7 with this branch's two head files of 6b59d664); this file's balls hold no point under 0.006, so the pupil's points are taken as in rough sha256 22389dbb (eye_aim.py --pupil-as-in, the same 110 points a ball). B3437 (2): read again on film sha256 c79d6710 handed to ring_still.mjs by --head on the same scratch checkout b08c7556 (the joiner's 2e3f4fe7 with this branch's two head files of 6b59d664). B3914: film read again on sha256 96e49972 (page tree 3ee7ed37, stills drawn from ced8e6516); the rough entry is as it stood. B3990: film read again on sha256 33b25fd1 (page tree 3ee7ed37, stills drawn by ring_still.mjs as of d852ec324); the rough entry is as it stood. B3990: the row's named reading of film 33b25fd1 is written from that same report. Film read again on ecafd11e (the landed w7) from the gl stills of 5:48 to 5:50 PM MT Dec 8 on the page tree 3ee7ed37. Film read again on ecafd11e (the landed w7) with the gl still at 26.3 of 5:48 PM MT Dec 8 on the page tree 3ee7ed37. read again on a trial pair in a private copy of the folder, landed by no one"
+    }
+   ]
+  },
+  {
+   "file": "eye_opening_on_the_file.json",
+   "leaves": 1312,
+   "leavesThatDiffer": 59,
+   "valueLeavesThatDiffer": 57,
+   "ofThemNumbersInBoth": 0,
+   "greatestAbsChange": null,
+   "first": [
+    {
+     "leaf": "/heads/film_sha256_e0478455/eyeball_L_against_eyeball_R/area",
+     "s1": "(none)",
+     "n1": 1.024
+    },
+    {
+     "leaf": "/heads/film_sha256_e0478455/eyeball_L_against_eyeball_R/high",
+     "s1": "(none)",
+     "n1": 1.007
+    },
+    {
+     "leaf": "/heads/film_sha256_e0478455/eyeball_L_against_eyeball_R/highAtThePupilsMiddleColumn",
+     "s1": "(none)",
+     "n1": 1.007
+    },
+    {
+     "leaf": "/heads/film_sha256_e0478455/eyeball_L_against_eyeball_R/white",
+     "s1": "(none)",
+     "n1": 1.056
+    },
+    {
+     "leaf": "/heads/film_sha256_e0478455/eyeball_L_against_eyeball_R/wide",
+     "s1": "(none)",
+     "n1": 1.019
+    },
+    {
+     "leaf": "/heads/film_sha256_e0478455/eyes/eyeball_L/againstHis/area",
+     "s1": "(none)",
+     "n1": 0.974
+    },
+    {
+     "leaf": "/heads/film_sha256_e0478455/eyes/eyeball_L/againstHis/high",
+     "s1": "(none)",
+     "n1": 0.98
+    },
+    {
+     "leaf": "/heads/film_sha256_e0478455/eyes/eyeball_L/againstHis/wide",
+     "s1": "(none)",
+     "n1": 0.964
+    },
+    {
+     "leaf": "/heads/film_sha256_e0478455/eyes/eyeball_L/areaMm2",
+     "s1": "(none)",
+     "n1": 311.83
+    },
+    {
+     "leaf": "/heads/film_sha256_e0478455/eyes/eyeball_L/ballsMiddleMm/0",
+     "s1": "(none)",
+     "n1": 42.79
+    },
+    {
+     "leaf": "/heads/film_sha256_e0478455/eyes/eyeball_L/ballsMiddleMm/1",
+     "s1": "(none)",
+     "n1": 1.57
+    },
+    {
+     "leaf": "/heads/film_sha256_e0478455/eyes/eyeball_L/ballsMiddleMm/2",
+     "s1": "(none)",
+     "n1": -19.08
+    }
+   ]
+  },
+  {
+   "file": "second_builder/corner_pit_at_the_carried_hold_fitted.json",
+   "leaves": 1424,
+   "leavesThatDiffer": 17,
+   "valueLeavesThatDiffer": 1,
+   "ofThemNumbersInBoth": 1,
+   "greatestAbsChange": 0.8999999999999986,
+   "first": [
+    {
+     "leaf": "/stills/film_hold_gl/reading/pictureLeft/theDarkPx/7/lum",
+     "s1": 22.1,
+     "n1": 23.0,
+     "bLessA": 0.9
+    }
+   ]
+  },
+  {
+   "file": "shape_normals_at_the_laugh_and_the_blink.json",
+   "leaves": 188,
+   "leavesThatDiffer": 6,
+   "valueLeavesThatDiffer": 5,
+   "ofThemNumbersInBoth": 5,
+   "greatestAbsChange": 7.300000000000182,
+   "first": [
+    {
+     "leaf": "/tiers/film/faces/laughPeak/allOfTheHead/mm2OfTrianglesWhoseMeanOffIsOver10Deg",
+     "s1": 40054.9,
+     "n1": 40062.1,
+     "bLessA": 7.2
+    },
+    {
+     "leaf": "/tiers/film/faces/laughPeak/allOfTheHead/offOver30Deg",
+     "s1": 1160,
+     "n1": 1164,
+     "bLessA": 4
+    },
+    {
+     "leaf": "/tiers/film/faces/laughPeak/inTheBox/meanOffDeg",
+     "s1": 27.62,
+     "n1": 27.7,
+     "bLessA": 0.08
+    },
+    {
+     "leaf": "/tiers/film/faces/laughPeak/inTheBox/mm2OfTrianglesWhoseMeanOffIsOver10Deg",
+     "s1": 5433.9,
+     "n1": 5441.2,
+     "bLessA": 7.3
+    },
+    {
+     "leaf": "/tiers/film/faces/laughPeak/inTheBox/offOver30Deg",
+     "s1": 239,
+     "n1": 243,
+     "bLessA": 4
+    }
+   ]
+  }
+ ]
+}
