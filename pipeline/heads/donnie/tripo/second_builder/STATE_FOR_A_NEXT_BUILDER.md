@@ -334,3 +334,20 @@ State at 12:29 PM MT, Dec 9:
   json's row, the lids' two (chain 7 lids, job 0982, started
   7:04 PM), and the three rough rows unread on the standing
   folder and on s1 too (point 1457; nc1's two).
+- 7:06 PM, Dec 9. Two light reads by files while chain 7's lids run:
+  (a) n1's rows after the nose step against s1 by name (print
+  alone, /dev/shm/g/n1s/byname.after6n.json): 189 red by value
+  on both, the same names; 3 rows differ in state (the film
+  json's row, the lids' two); words differ in the same 5.
+  (b) the chin's four ty8 rows read "expected 25 to be +0" on n1:
+  that is the json's own checkout line (25 files differ, the
+  copy lying at the folder's path), not the chin. The values in
+  n1's copy's json are the standing folder's: gl depth 91 px of
+  W 146 = 0.623, fold 0.353; ss 92 px = 0.63, fold 0.362; copy
+  0.512, 0.56. So the chin's four are red by value on both
+  films, by the same values.
+  (c) unread_rows_by_the_chain_that_reads_them.py runs from the
+  repo's root (its ladder's paths start there). A scratch try
+  after the nose step: unread 6 = chain 7 lids film 2 + no step
+  of the ladder 4 (the film json's row; three rough rows unread
+  on the standing folder too).
