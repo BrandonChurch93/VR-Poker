@@ -1,0 +1,45 @@
+B5604 (2): the row that guards carry's check (tests/table.pothand.test.ts, its fourth row), TEST d7fc65e456bc7fc2cb885fcba783af96c2e19d27 on 15e565a9
+
+== RED, once, on an uncommitted copy of the trial with the check taken out (the diff, then the run)
+diff --git a/src/scenes/table/queries.ts b/src/scenes/table/queries.ts
+index e99fe1344..c10a6742d 100644
+--- a/src/scenes/table/queries.ts
++++ b/src/scenes/table/queries.ts
+@@ -274,7 +274,7 @@ export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pos
+   const safeGrip: Pose = { p: grip.p, q: qUnit(grip.q) };
+   if (id === FAN_ID) return void poseFan(things, "You", safeGrip, side, heads);
+   const t = thingById(things, id);
+-  if (!t || t.heldBy !== side) return;
++  if (!t) return;
+   // A single card is held as a fan of one: its face to the holder. Everything else turns with the hand.
+   const pose = isCard(t) ? fanCardPose(safeGrip, 0, 1) : safeGrip;
+   // A tall thing held leaning is as wide as it is tall for this: nothing held is ever in a solid.
+14:POTHAND at rest, named still: came to rest on tick 114 at (-228.0, 791.0, -263.5) mm, 571.0 mm from where the hand had it; on the 240 ticks after, the farthest from there 570.976 mm; moved ["tick 115: 570.98 mm from where it came to rest","tick 116: 570.62 mm from where it came to rest","tick 117: 570.17 mm from where it came to rest","tick 118: 569.74 mm from where it came to rest","tick 119: 569.33 mm from where it came to rest"], in a hand [], where the hand is ["tick 115: where the hand is"]; the hand names stack.Donnie.14; spot pile, owner Sal
+17:     ✓ night.first, seed 2, the world alone: taken, it is told once as grabbed on the pot; let go 40 ticks later, standing still, it goes back to the heap place it was taken from, no step over 50 mm, never at rest outside the ring; the seats' dollars are the game's at the hand's end  3786ms
+18:     ✓ night.first, seed 2, the world alone: kept until the pot is pushed, the table ends the hold on one tick and tells it in one row, and the piece's way begins on the tick after; no piece of the pot is on a way while a hand holds it; the seats' dollars are the game's at the hand's end  2874ms
+19:     ✓ the table's own step, no night: a hand that still names the piece on every tick after the table ended its hold at the pot's push takes nothing: in no hand on any tick after, no row grabbed told of it, never where the hand is, and at rest on the winner's pile as his 31ms
+20:     × the table's own step, no night: at rest on the winner's pile after its hold was ended, with the hand still naming it on every tick, the piece stays where it came to rest for 240 ticks, no hand's and not where the hand is 88ms
+22:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+25:AssertionError: it stays within 1 mm of where it came to rest: expected [ …(5) ] to deeply equal []
+45:AssertionError: never where the hand is: expected [ 'tick 115: where the hand is' ] to deeply equal []
+67:      Tests  1 failed | 3 passed (4)
+
+== GREEN on the trial as it is
+14:POTHAND at rest, named still: came to rest on tick 114 at (-228.0, 791.0, -263.5) mm, 571.0 mm from where the hand had it; on the 240 ticks after, the farthest from there 0.000 mm; moved [], in a hand [], where the hand is []; the hand names stack.Donnie.14; spot pile, owner Sal
+16: ✓ |unit| tests/table.pothand.test.ts (4 tests) 6833ms
+17:     ✓ night.first, seed 2, the world alone: taken, it is told once as grabbed on the pot; let go 40 ticks later, standing still, it goes back to the heap place it was taken from, no step over 50 mm, never at rest outside the ring; the seats' dollars are the game's at the hand's end  3859ms
+18:     ✓ night.first, seed 2, the world alone: kept until the pot is pushed, the table ends the hold on one tick and tells it in one row, and the piece's way begins on the tick after; no piece of the pot is on a way while a hand holds it; the seats' dollars are the game's at the hand's end  2932ms
+21:      Tests  4 passed (4)
+
+== the group on d7fc65e4 (run alone)
+570:     × on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick 1629ms
+3200: Test Files  1 failed | 83 passed (84)
+3201:      Tests  1 failed | 1043 passed | 1 expected fail (1045)
+3203:   Duration  671.62s (transform 9.63s, setup 0ms, import 53.80s, tests 1907.96s, environment 8ms)
+3205:EXIT 1
+
+== the joiner's three on d7fc65e4 (run alone)
+69: Test Files  3 passed (3)
+70:      Tests  23 passed (23)
+72:   Duration  89.41s (transform 4.54s, setup 0ms, import 6.38s, tests 230.30s, environment 0ms)
+74:EXIT 0
