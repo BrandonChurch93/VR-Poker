@@ -7,7 +7,7 @@
 // rows of tests/shop.printpicture.browser.test.ts hold it). The numbers are the bars' own, each said there with where it
 // comes from.
 import { config, type ShowcaseConfig } from "../core/config";
-import type { Quat, ShopPrint, Thing, Vec3, World } from "../core/world";
+import type { HandSide, Quat, ShopPrint, Thing, Vec3, World } from "../core/world";
 
 export const PRINT_PICTURE = {
   /** The target's side in px, on both tiers (bar P3). */
@@ -88,6 +88,24 @@ export const snapInTime = (sampleTick: number, snapTick: number, live: boolean, 
   const late = sampleTick - snapTick;
   // The row is first in the world the tick after the snap's; a sample of the snap's own tick has not met it.
   return Number.isFinite(late) && late >= 1 && late <= (live ? c.clock.maxCatchUpTicks : PRINT_PICTURE.captureLateTicks);
+};
+
+/**
+ * The root the hands name for each built hand (src/hands/built.ts, `hands.built.<side>`: the hand, its cuff and its
+ * sleeve): the name the lens's draw leaves the holding hand out by. tests/shop.lenshand.test.ts, L4, holds it
+ * against the hands' own line.
+ */
+export const HAND_ROOT: Readonly<Record<HandSide, string>> = { left: "hands.built.left", right: "hands.built.right" };
+
+/**
+ * The hand that holds the camera (the lead's B5561 (6): "the hand that holds the camera is left out of the lens's
+ * draw by its own name, not by a sphere or a box"): the side the camera's thing names, when that hand holds that
+ * thing; null with the camera in no hand, or when the two do not agree.
+ */
+export const holdingHand = (world: Readonly<{ hands?: Partial<Record<HandSide, { holds?: string | null } | undefined>> }>, camera: Readonly<Pick<Thing, "id" | "heldBy">>): HandSide | null => {
+  const side = camera.heldBy;
+  if (side !== "left" && side !== "right") return null;
+  return world.hands?.[side]?.holds === camera.id ? side : null;
 };
 
 /** The lens of a camera thing in the room: where the draw is made from, and its turn (the draw looks down its own -z). */

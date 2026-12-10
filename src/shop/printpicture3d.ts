@@ -17,13 +17,23 @@
 // frame is made, so the field is the plain colour in that frame however often the frame is drawn (m there would
 // be 1 or 2 of 240 in a capture, up to 4 of 240 in live play); the field's program is made in that frame and not
 // in a later one (bar P8). The print's own field is left out of its own lens's draw: its target is drawn into.
+// THE HAND THAT HOLDS THE CAMERA IS LEFT OUT OF THE LENS'S DRAW BY ITS OWN NAME (the lead's B5561 (6)): the root
+// the hands name `hands.built.<side>` (the hand, its cuff and its sleeve) of the side that holds the camera's
+// thing on the tick the draw is asked for is not shown while the lens's draw is made, and is shown again as it was
+// when the draw has ended. Nothing is left out by a sphere or a box: the other hand, its sleeve and every other
+// thing before the lens are drawn. The shadows are the eye's frame's own (they are not drawn again), so the
+// holding hand's shadow, where it falls in the lens's view, is in the picture. With the camera in no hand nothing
+// is left out.
+// WHAT STANDS OUTSIDE THE LENS'S VIEW IS LEFT OUT OF THE LENS'S DRAW (the lead's B5574 (5); src/shop/lensview3d.ts):
+// by its sphere or its box against the lens's six planes, read once in that draw, and shown again after it.
 // A row with no picture: first met late (bar P2), or met in time with no camera thing in the room, or its frame
 // was never drawn by a scene this drawer stands in. Each is named in `late` and stays plain.
 import * as THREE from "three";
 import { config, type ShowcaseConfig } from "../core/config";
-import type { FrameInfo, Thing, World } from "../core/world";
+import type { FrameInfo, HandSide, Thing, World } from "../core/world";
 import { KINDS } from "../scenes/table/kinds";
-import { PRINT_PICTURE, PictureSlots, developShare, lensOf, snapInTime, thingOfPrint } from "./printpicture";
+import { leaveOutOfView, showAgain } from "./lensview3d";
+import { HAND_ROOT, PRINT_PICTURE, PictureSlots, developShare, holdingHand, lensOf, snapInTime, thingOfPrint } from "./printpicture";
 
 export interface PrintPicturesLast {
   /** The targets alive. */
@@ -32,6 +42,8 @@ export interface PrintPicturesLast {
   lensDraws: number;
   lensTicks: number[];
   lensCost: { calls: number; triangles: number } | null;
+  /** The shapes left out of the last lens's draw for standing outside its view, and the time that reading took here, ms. */
+  lensView: { leftOut: number; ms: number } | null;
   /** What the drawer has made since it was put up. */
   made: { targets: number; textures: number; materials: number; shapes: number };
   /** The kept rows left plain because they were first met late (bar P2). */
@@ -104,9 +116,14 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
   const lensTicks: number[] = [];
   let pending: Known | null = null;
   let pendingTick = 0;
+  /** The hand that holds the camera on the tick the lens's draw is asked for, or null: left out of that draw. */
+  let pendingHand: HandSide | null = null;
   let busy = false;
   let lastRenderer: THREE.WebGLRenderer | null = null;
   let lensCost: { calls: number; triangles: number } | null = null;
+  let lensView: { leftOut: number; ms: number } | null = null;
+  /** The shapes hidden for the lens's draw in hand; empty at every other time. */
+  const outOfView: THREE.Object3D[] = [];
   // What stood at the frame last drawn, one record a kept row, used again each frame.
   const lastPrints: { row: string; thing: string | null; known: Known | null; share: number }[] = [];
   let lastCount = 0;
@@ -141,8 +158,11 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
     const keep = { target: r.getRenderTarget(), face: r.getActiveCubeFace(), level: r.getActiveMipmapLevel(), xr: r.xr.enabled, shadows: r.shadowMap.autoUpdate, reset: r.info.autoReset, calls: count.calls, triangles: count.triangles, points: count.points, lines: count.lines };
     const field = fields[job.slot];
     const shown = field.visible;
+    const hand = pendingHand ? (scene.getObjectByName(HAND_ROOT[pendingHand]) ?? null) : null;
+    const handShown = hand ? hand.visible : false;
     try {
       field.visible = false;
+      if (hand) hand.visible = false;
       const far = (eye as THREE.PerspectiveCamera).far;
       if (Number.isFinite(far) && far > PRINT_PICTURE.nearM) lensCamera.far = far;
       lensCamera.layers.mask = eye.layers.mask;
@@ -150,6 +170,9 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
       r.xr.enabled = false;
       r.shadowMap.autoUpdate = false;
       r.info.autoReset = false;
+      const from = performance.now();
+      const leftOut = leaveOutOfView(scene, lensCamera, outOfView);
+      lensView = { leftOut, ms: performance.now() - from };
       r.setRenderTarget(targetOf(job.slot));
       r.clear();
       r.render(scene, lensCamera);
@@ -158,6 +181,8 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
       lensTicks.push(pendingTick);
     } finally {
       field.visible = shown;
+      showAgain(outOfView);
+      if (hand) hand.visible = handShown;
       r.xr.enabled = keep.xr;
       r.shadowMap.autoUpdate = keep.shadows;
       r.setRenderTarget(keep.target, keep.face, keep.level);
@@ -256,6 +281,7 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
             lensCamera.quaternion.set(at.q[0], at.q[1], at.q[2], at.q[3]);
             pending = e;
             pendingTick = world.tick;
+            pendingHand = lens ? holdingHand(world, lens) : null;
             // The same frame drawn again before the lens's draw is made (a still asked twice) keeps the one hook.
             if (scene) hook(scene);
           }
@@ -294,6 +320,7 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
         lensDraws: lensTicks.length,
         lensTicks: [...lensTicks],
         lensCost: lensCost ? { ...lensCost } : null,
+        lensView: lensView ? { ...lensView } : null,
         made: { ...made },
         late: known.filter((e) => e.late).map((e) => e.id),
         prints: lastPrints.slice(0, lastCount).map((p) => ({ row: p.row, thing: p.thing, picture: p.known !== null && p.known.pictured, share: p.share })),
