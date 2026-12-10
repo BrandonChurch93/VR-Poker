@@ -82,6 +82,7 @@ describe("B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the k
       let wristMost = 0, wristAt = -1;
       const wristE = new THREE.Euler(0, 0, 0, "YXZ");
       let flexMost = 0, flexAt = -1, radialMost = 0, radialAt = -1, ulnarMost = 0, ulnarAt = -1, wristOver = 0;
+      let wristRest = "";
       let flatGap = 0, flatGapAt = -1, cupGap = 0, cupGapAt = -1, overAtTouch = NaN;
       const handBones = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|little/.test(o.name));
       const hold = new THREE.Vector3();
@@ -150,6 +151,10 @@ describe("B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the k
           }
           if (landed < 0 && tick > letGo && far(drawn, to) <= EPS_M) landed = tick;
         }
+        if (since < 0) {
+          wristE.setFromQuaternion(handR.quaternion, "YXZ");
+          wristRest = `bent or stretched ${((Math.abs(wristE.x) * 180) / Math.PI).toFixed(1)} deg, toward the thumb ${((Math.max(0, -wristE.z) * 180) / Math.PI).toFixed(1)}, toward the little finger ${((Math.max(0, wristE.z) * 180) / Math.PI).toFixed(1)}`;
+        }
         if (since >= 0 && tick <= until + 12) {
           foreR.getWorldPosition(e3); handR.getWorldPosition(w3); cup.getWorldPosition(c3);
           const bend = (w3.clone().sub(e3).angleTo(c3.clone().sub(w3)) * 180) / Math.PI;
@@ -178,7 +183,7 @@ describe("B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the k
           `at the touch his hold ${(touchGap * 1000).toFixed(1)} mm from where they lie, at the let go ${(letGoGap * 1000).toFixed(1)} mm from their place; riding ${rides} of ${touch >= 0 ? letGo - touch + 1 : 0} ticks; drawn landed at tick ${landed}; ` +
           `PRINTED, no bar: seen from above his hold is at the most ${(flatGap * 1000).toFixed(1)} mm from the moving keys (tick ${flatGapAt}), ${(overAtTouch * 1000).toFixed(1)} mm over them at the touch; the serve rig's finger-cup (middle_1_R) at the most ${(cupGap * 1000).toFixed(1)} mm from them (tick ${cupGapAt}); ` +
           `the hand's length stands at the most ${wristMost.toFixed(1)} deg off the forearm's (tick ${wristAt}); ` +
-          `(e) the wrist as his guard reads it: bent or stretched at the most ${flexMost.toFixed(1)} deg (tick ${flexAt}; the guard's ${WRIST_LIMITS.flexMaxDeg}), toward the thumb ${radialMost.toFixed(1)} deg (tick ${radialAt}; ${WRIST_LIMITS.radialMaxDeg}), toward the little finger ${ulnarMost.toFixed(1)} deg (tick ${ulnarAt}; ${WRIST_LIMITS.ulnarMaxDeg}), ticks outside any of the three ${wristOver}; ` +
+          `(e) the wrist as his guard reads it: bent or stretched at the most ${flexMost.toFixed(1)} deg (tick ${flexAt}; the guard's ${WRIST_LIMITS.flexMaxDeg}), toward the thumb ${radialMost.toFixed(1)} deg (tick ${radialAt}; ${WRIST_LIMITS.radialMaxDeg}), toward the little finger ${ulnarMost.toFixed(1)} deg (tick ${ulnarAt}; ${WRIST_LIMITS.ulnarMaxDeg}), ticks outside any of the three ${wristOver}; PRINTED, no bar: on the last tick before the action, by the same read, ${wristRest}; ` +
           `his hold's largest step ${(stepMost * 1000).toFixed(1)} mm at tick ${stepAt}; the lowest right-hand bone ${lowName} ${((low - TABLE.feltY) * 1000).toFixed(1)} mm over the felt at tick ${lowAt}; ` +
           `at tick ${world.tick} his hold ${(endGap * 1000).toFixed(1)} mm from where it was at keys_lost; the keys then at ${mm(end.p)}, owner ${String(end.owner)}`,
       );
