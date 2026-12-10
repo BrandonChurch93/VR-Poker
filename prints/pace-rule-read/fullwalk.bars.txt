@@ -1,0 +1,50 @@
+THE FULL WALK ON SCRATCH: WHAT IS BUILT, ITS BARS AND ITS FORECASTS, BEFORE THE BUILD
+(the lead's B5576 (3) and B5603 (1), (2), (4), Dec 9, 2026; written 8:49 PM MT by a clock read; words only; men_glass_holds_builder)
+
+WHAT IS BUILT. The read-back build da87694ef7d5b457f66983f2e004dc8608cf6fb0 reads back 4 drawn steps for Vince and 8 for Donnie
+(src/scenes/men/sip.ts line 451, PACE_BACK_STEPS). The full walk reads back to the action's first drawn step: that one line becomes
+34 for both men (the pace lasts 34 steps; the loops of src/scenes/vince/built/man.ts line 610, src/scenes/donnie/built/man.ts line
+560 and src/scenes/men/headsum.ts line 519 stop at the action's first step by themselves), and the words of the comment at line 478
+say so. Nothing else is written: no line of a man.ts or of headsum.ts differs from da87694e's. It is a build of its own on the TEST
+line: parent 5382089a1d038231452ab5ad2ac4678a4f3f797d (16fbd8cb plus the nights' rows), the four src files of da87694e with that
+one line. On scratch/men_glass_holds_builder-fullwalk, named to no one.
+WHAT IT DOES NOT DO, said before: the walk still stops at a look's own change and at the edge of a sip (the two breaks of those
+loops), because the slice keeps nothing of the look before (prints/pace-rule-read/bandstart.bars.txt). So the three nights' rows
+are FORECAST RED on it, each at its look's change, as on da87694e. They stay in the file unmarked (B5596 (2)).
+
+THE BARS (the read-back's K1 to K9, prints/pace-rule-read/pacerule.readback.bars.txt, with K5 as the lead worded it; none moved):
+W1 (K1). tests/men.pacestep reads 0 steps over the pace on every row of the 185 starts (0 of 122, 549, 550; 151, 606, 609, 606).
+    FORECAST: met, as on da87694e. The three nights' rows: forecast red at ticks 29660, 62244 and 48072; printed, NOT MET by name.
+W2 (K2). No row higher than on 5e9d57b0 and no kind of it higher.
+W3 (K3). The 15 added cases of the faces' owner's print at 0.
+W4 (K4). On no read step of the 185 starts the drawn turn further than 1.00 degree from the base's. FORECAST by the reckoning of
+    the note (paceback.note.print.txt, item 5): the most 0.8453 degree (Vince) and 0.5733 (Donnie), the read-back's own numbers.
+W5 (K5, the lead's B5603 (1)). On the walk a hand keeps to the thing it touches within 8.0 mm: a held thing by wrist to hold, the
+    table's top by the wrist's height, his body in the chest's frame, his money by the reach. READ ON THE BUILD ITSELF: the nights
+    of seeds 1987 and 2, rough, by steps; on every whole step where the build's turn of the shoulders stands further from the
+    base's than 8.0 mm of a wrist at the most mm a degree (0.7955 degree Vince, 0.9111 Donnie), each hand by the action's own
+    data, the build's own drawing beside the base's own drawing of the same tick. The steps so read are counted and printed.
+    PRINTED BESIDE IT EACH TIME, NO BAR: the slide along the table's top (the reckoned walk: up to 20.206 mm Donnie, 10.593 Vince).
+    W5-POT (B5603 (2)): on every whole step of Vince's and Donnie's "pull in the pot" on those nights, each hand no farther from
+    the pot's things on the build than on the base. FORECAST: NOT MET for Vince's right hand at step 11 of pull-in-the-pot.1 (7.001
+    and 7.503 mm farther at the nearest thing by the count on the reckoned walk); a miss is printed in mm and stays on my list by
+    name. The hero tier is NOT READ for W5: UNKNOWN by name.
+W6 (K6). The nights' steps against the base's: the count of lines that differ. A count, no bar.
+W7 (THE COST, B5603 (4): "printed per drawing beside the base's ... carries no bar yet"). The ms a whole-step drawing on the night
+    of seed 2, first 24,000 ticks, each man alone, beside the base's 0.506 (Vince) and 0.541 (Donnie) and the read-back's 0.634
+    and 0.865; and apart, on an action's steps 1 to 34 and from step 35 on. FORECAST: a rise over the read-back's on steps 1 to 34
+    (up to 33 steps read back in one drawing where the read-back build reads 4 and 8); how much: UNKNOWN. tests/men.headcost and
+    tests/men.sipcuts are read on the build and printed beside the read-back's (K7's count: whole asks and turn asks together a
+    sum, against twice the pin: FORECAST NOT MET; said by name with its numbers if so). The two count rows of tests/men.headcost
+    stay as they are; no pin moves.
+W8 (K8). tsc 0; tests/men.headturn 2 of 2; tests/faces.eye-disc-drawn 10 passed, 4 expected fail; tests/scene.men.holds 15 of
+    15; tests/men.joinread 3 of 3; tests/men.startcost as on the base; the three whole-night files each alone, the free MB read
+    before and after each. The men's group whole is NOT run on this build (B5510 (2); B5603 (6) gives it once, after (3)).
+W9 (K9). No test line edited, no pin moved, no timeout lengthened, nothing named to anyone before the lead's word.
+W10. No test dies of its time. FORECAST: a risk on tests/men.sipcuts and tests/men.headcost, whose drawings all lie inside the
+    34 steps (sipcuts ran 259 s on the base and 366 s on the read-back). A row that dies of its time stops the reads and is mailed
+    with its numbers; nothing is lengthened.
+
+THE ORDER OF THE READS, one run at a time, the free disk printed before each: tsc and tests/men.pacestep; the cost's probe; the
+nights' steps and the hands (W5, W5-POT, W6); the small files of W8; tests/men.headcost; tests/men.sipcuts; the three whole-night
+files. A probe file laid on the clean commit makes its read a count, not a proof, and it is said so wherever quoted.
