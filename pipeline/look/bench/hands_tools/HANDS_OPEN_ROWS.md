@@ -85,3 +85,15 @@ measured again for this page.
 
 - How any dent of these sums reads against H5 by eye: nothing was drawn for them.
 - Whether the two rows are opposed on every mesh.
+
+## Added 08:53 MT (no row above is taken away)
+
+- The sleeves' trial is CLOSED by name (the lead's B5900 (6)). Its one build, 6fdd2cb3 on
+  scratch/hands_unit_twentyfive-ribdent (dents along the rib at 2.79 mm, the other cut, twice the rings, the
+  shadow's cuff at 7 rings on rough), read the ribs' row 0, 0, 0, 0 and the fold row 3, 3, 4, 4 with the share at
+  29,894, and is NOT MET on its shadow bar: at the far reach 2,100 px differ by a step over 8 of 255 from the same
+  build with the shadow's cuff at 14 rings, where the bar is 0 (SLEEVE_RIBDENT_BUILD_READ.md).
+- So on what stands (ad2d9f1e): the fold row stays NOT MET by name at 0, 0, 0, 0; the ribs' row stays as it reads
+  there, 0 (30.7), 0 (33.1), 0 (28.1), 0 (28.1).
+- The next open row in this page's own order is B1, the sleeve's band, by reads first.
+
