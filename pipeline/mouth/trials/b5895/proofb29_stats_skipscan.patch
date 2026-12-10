@@ -1,0 +1,63 @@
+--- /dev/shm/mi/b5895/proofb29.before.mjs	2026-12-10 15:17:59.390151597 +0000
++++ /dev/shm/c79/pipeline/mouth/proofb29.mjs	2026-12-10 15:22:41.594151597 +0000
+@@ -126,7 +126,18 @@
+       const body = readFileSync(resolve(BODY));
+       await page.route(`**/${MAN.toLowerCase()}-body.${tier === "rough" ? "rough" : "film"}.glb*`, (route) => route.fulfill({ status: 200, contentType: "model/gltf-binary", body }));
+     }
+-    await page.reload({ waitUntil: "domcontentloaded" });
++    if (argv.includes("--skipscan")) await page.addInitScript(() => {
++      const P = globalThis.WebGL2RenderingContext && globalThis.WebGL2RenderingContext.prototype; if (!P) return;
++      for (const f of ["drawElements", "drawArrays", "drawElementsInstanced", "drawArraysInstanced", "drawRangeElements"]) {
++        const o = P[f];
++        P[f] = function (...a) {
++          const k = (globalThis.__dc = (globalThis.__dc ?? 0) + 1) - 1;
++          if (globalThis.__rec) globalThis.__rec.push([f, a[0], f.startsWith("drawArrays") ? a[2] : f === "drawRangeElements" ? a[3] : a[1]]);
++          if (globalThis.__skip === k) return undefined;
++          return o.apply(this, a);
++        };
++      }
++    });
+     await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), null, { timeout: 600000 });
+     await page.evaluate(() => window.vrPoker.ready);
+     if (NOCHAIN && !noChainPlaces) throw new Error("--noChain changed no place of the built site: the chain is still drawn");
+@@ -140,7 +151,8 @@
+         console.log(`noChain: view ${view}: the chain is ${hide ? "hidden (a face view of the bench)" : "drawn, as the game draws it"}; ${held} part(s) held`);
+       }
+       for (const expr of FACES) for (const T of expr === "laugh" || expr === "smile" ? TICKS : [null]) {
+-        const url = await page.evaluate(({ man, lineId, cam, expr, look, T }) => {
++        const shoot = (skip) => page.evaluate(({ man, lineId, cam, expr, look, T, skip }) => {
++          globalThis.__dc = 0; globalThis.__skip = skip; globalThis.__rec = [];  // B5895 (5): see the script set before the page loads
+           const w = window.vrPoker.state();
+           const baseTick = 1200;
+           w.tick = baseTick + (T ?? 60);
+@@ -160,7 +172,9 @@
+           m.lookSince = baseTick - 120;
+           window.vrPoker.setCamera(cam.from, cam.aim, cam.fov);
+           return window.vrPoker.still("eyes");
+-        }, { man: MAN, lineId: MEN.lineId, cam, expr, look: SEAT_EYE, T });
++        }, { man: MAN, lineId: MEN.lineId, cam, expr, look: SEAT_EYE, T, skip });
++        const url = await shoot(-1);
++        const rec0 = await page.evaluate(() => globalThis.__rec ?? []);
+         const file = `${OUT}/${MAN.toLowerCase()}_${tier}_${view}_${SERVE ? AS : expr}${T === null ? "" : `_t${T}`}.png`;
+         writeFileSync(file, pngOf(url));
+         if (T !== null) {
+@@ -170,6 +184,19 @@
+           if (readBackTick !== T) throw new Error(`${file}: read-back tick ${readBackTick} differs from asked tick ${T}`);
+         }
+         console.log(file);
++        if (argv.includes("--skipscan")) {  // B5895 (5): the still again with each WebGL draw call left out in turn, then whole again
++          console.log(`scan ${JSON.stringify(rec0)}`);
++          if (!rec0.length) throw new Error("--skipscan: the script counted 0 draw calls in the still (the page may draw in a worker): stop");
++          for (let k = 0; k < rec0.length; k += 1) writeFileSync(`${OUT}/skip_${String(k).padStart(3, "0")}.png`, pngOf(await shoot(k)));
++          writeFileSync(`${OUT}/again.png`, pngOf(await shoot(-1)));
++          console.log(`skipscan: ${rec0.length} stills with one call left out, and the whole again`);
++        }
++        if (argv.includes("--stats")) {  // B5895 (4) (c): the page's own count for the frame just drawn, then its count by part
++          const st = await page.evaluate(() => window.vrPoker.stats());
++          console.log(`stats ${JSON.stringify(st)}`);
++          const dr = await page.evaluate(() => { try { return window.vrPoker.measure.draws(); } catch (e) { return { error: String(e) }; } });
++          console.log(`draws ${JSON.stringify(dr)}`);
++        }
+       }
+     }
+   } finally {
