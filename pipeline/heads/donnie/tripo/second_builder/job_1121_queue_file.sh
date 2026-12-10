@@ -1,0 +1,3 @@
+#!/bin/bash
+# job 1121 queue file (second builder; B5926 (2), a read): rough, swiftshader, the held look and the blink with all of src and config as on the tip but src/world/lights.ts and config/look.json kept as mine. Do the two rough ss reds of the tip (blink 2, 1; held near eye 2.0) stay. The held look by the row's own tool first.
+DR=ss TIER=rough CARDS=/dev/shm/rr3/t10/tip_but_my_lights_and_look/cards.rough.ss TRIALS="tip_but_my_lights_and_look=src,config!src/world/lights.ts,config/look.json" JOBLOG=job1121 bash /home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/job_1121_held_look_and_blink_the_tips_page_with_my_files_kept.sh
