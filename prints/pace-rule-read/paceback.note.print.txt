@@ -58,3 +58,21 @@ call is not the turn drawn. The build's own read: prints/pace-rule-read/paceback
        an action's first 8 steps). That is the look's pace, which is not mine (B3886 (3), B4293), and the faces' owner's.
    (d) A rule that reads ahead (the walk leaving early for a turn it knows is coming): not reckoned; whether the look's
        turn of a later tick can be known on an earlier one is UNKNOWN.
+
+5. ADDED 7:40 PM MT (clock read): THE SAME TWO RECKONINGS ON THE 185 STARTS of tests/men.pacestep (the base's arrays of the
+   scratch probe, the action's own clip's drawn steps), which item 3 left UNKNOWN:
+   STARTSWALK Vince | 81 starts, 2988 drawn steps of the action's own clip | over their pace on the base 166 | the full
+     walk from the base's turn: over 1.00 degree on 0, over 0.7955 (8.0 mm at the most mm a degree) on 1 steps in 1 starts,
+     the most 0.8453 | the walk kept within 0.7955: 1 steps over their pace
+   STARTSWALK Donnie | 104 starts, 4128 drawn steps of the action's own clip | over their pace on the base 218 | the full
+     walk from the base's turn: over 1.00 degree on 0, over 0.9111 (8.0 mm at the most mm a degree) on 0 steps in 0 starts,
+     the most 0.5733 | the walk kept within 0.9111: 0 steps over their pace
+   Two checks of this reckoning against measured numbers: the steps over their pace on the base come to 166 and 218, the
+   sums of the rows' own counts on fc23c308 (9 + 79 + 78 and 17 + 68 + 65 + 68); and the full walk's most, 0.8453 and
+   0.5733 degree, are the build's own K4 numbers.
+   SO ON THE 185 STARTS the two bars all but meet (1 step of Vince's over, 0 of Donnie's), and ON THE NIGHTS they do not
+   (item 3: 34, 31, 19, 7). The plays that part them are not among the test's starts: the nights' worst are idle with
+   the look changed on the action's own tick (Vince, tick 29688), "play with his chain" (Donnie, tick 62244) and
+   "laugh" (Donnie, tick 48088). Whether the test's starts were meant to stand for those: UNKNOWN, the lead's to say.
+   Not the same count on both sides: the nights' reckoning takes every whole step of an action from its first tick, the
+   starts' only the drawn steps of the action's own clip.
