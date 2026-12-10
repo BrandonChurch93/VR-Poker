@@ -1,0 +1,44 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_loosep.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 10, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+ZZP card.15 tick 44716: step 17.7 mm; drawn (227.8, 903.2, -486.4); world (-29.2, 1002.7, -470.0); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (-11.6, 948.7, -301.5) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.15 tick 44717: step 0.0 mm; drawn (227.8, 903.2, -486.4); world (-29.2, 1002.7, -470.0); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (-11.6, 948.7, -301.5) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.15 tick 44718: step 40.0 mm; drawn (198.6, 887.5, -464.1); world (-31.7, 988.2, -458.1); onmove stands way 0.9032 p (-33.5, 977.4, -449.2); steps null; stamp Sal discard first 44717 known undefined since undefined action undefined alone undefined cut undefined ride 19.0; fan 17/18 at 44717 seat Sal fanD (44.8, 261.4, -215.0) from (-74.0, 741.3, -255.0) mvF (-74.0, 741.3, -255.0); path yes; man idle since 44664
+ZZP card.15 tick 44719: step 40.0 mm; drawn (169.4, 871.9, -441.7); world (-34.2, 973.7, -446.1); onmove stands way 0.8065 p (-37.9, 952.2, -428.4); steps null; stamp Sal discard first 44717 known undefined since undefined action undefined alone undefined cut undefined ride 19.0; fan 16/18 at 44717 seat Sal fanD (44.8, 261.4, -215.0) from (-74.0, 741.3, -255.0) mvF (-74.0, 741.3, -255.0); path yes; man idle since 44664
+ZZP card.15 tick 44720: step 55.3 mm; drawn (126.3, 854.5, -411.6); world (-36.7, 959.2, -434.2); onmove stands way 0.6988 p (-42.7, 924.0, -405.2); steps null; stamp Sal discard first 44717 known undefined since undefined action undefined alone undefined cut undefined ride 19.0; fan 15/18 at 44717 seat Sal fanD (44.8, 261.4, -215.0) from (-74.0, 741.3, -255.0) mvF (-74.0, 741.3, -255.0); path yes; man dealer draws since 44720
+ZZP card.15 tick 44721: step 13.9 mm; drawn (116.3, 848.9, -403.8); world (-39.2, 944.7, -422.2); onmove stands way 0.6638 p (-44.3, 914.9, -397.7); steps touch 44740 letGo 44764 alone false cutAt null; stamp Sal discard first 44717 known 44720 since 44720 action dealer draws alone undefined cut null ride 19.0; fan 14/18 at 44717 seat Sal fanD (44.8, 261.4, -215.0) from (-74.0, 741.3, -255.0) mvF (-74.0, 741.3, -255.0); path yes; man dealer draws since 44720
+ZZP card.15 tick 44722: step 13.9 mm; drawn (106.3, 843.2, -396.0); world (-41.6, 930.1, -410.3); onmove stands way 0.6289 p (-45.8, 905.7, -390.2); steps touch 44740 letGo 44764 alone false cutAt null; stamp Sal discard first 44717 known 44720 since 44720 action dealer draws alone undefined cut null ride 19.0; fan 13/18 at 44717 seat Sal fanD (44.8, 261.4, -215.0) from (-74.0, 741.3, -255.0) mvF (-74.0, 741.3, -255.0); path yes; man dealer draws since 44720
+ZZP card.15 tick 44723: step 13.9 mm; drawn (96.3, 837.6, -388.1); world (-44.1, 915.6, -398.3); onmove stands way 0.5940 p (-47.4, 896.6, -382.7); steps touch 44740 letGo 44764 alone false cutAt null; stamp Sal discard first 44717 known 44720 since 44720 action dealer draws alone undefined cut null ride 19.0; fan 12/18 at 44717 seat Sal fanD (44.8, 261.4, -215.0) from (-74.0, 741.3, -255.0) mvF (-74.0, 741.3, -255.0); path yes; man dealer draws since 44720
+ZZP card.15 tick 44724: step 13.9 mm; drawn (86.3, 831.9, -380.3); world (-46.6, 901.1, -386.4); onmove stands way 0.5590 p (-49.0, 887.5, -375.2); steps touch 44740 letGo 44764 alone false cutAt null; stamp Sal discard first 44717 known 44720 since 44720 action dealer draws alone undefined cut null ride 19.0; fan 11/18 at 44717 seat Sal fanD (44.8, 261.4, -215.0) from (-74.0, 741.3, -255.0) mvF (-74.0, 741.3, -255.0); path yes; man dealer draws since 44720
+
+ ❯ |unit| tests/zz_loosep.test.ts (1 test | 1 failed) 143479ms
+     × rough, the whole night of seed 10, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer 143477ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_loosep.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 10, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+AssertionError: the night was played to its end: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/zz_loosep.test.ts:239:66
+    237|         holdWas = holdNow;
+    238|       }
+    239|       expect(world.game.over, "the night was played to its end").toBe(…
+       |                                                                  ^
+    240|       const named = [...byWhat.entries()].sort((a, b) => b[1] - a[1]).…
+    241|       console.log(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  20:57:43
+   Duration  146.31s (transform 2.25s, setup 0ms, import 2.66s, tests 143.48s, environment 0ms)
+

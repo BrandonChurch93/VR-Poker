@@ -1,0 +1,119 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 2: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 2, made-up giver): 41 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Vince fold card":5,"Sal call stack":1,"Donnie call stack":1,"Donnie discard card":1,"Sal discard card":3}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 50.0 mm: card.10, Sal discard, tick 6795, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 5: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 5, made-up giver): 45 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Donnie bet stack":3,"Vince fold card":5,"Sal raise stack":2,"Donnie call stack":1,"Donnie discard card":3,"Sal discard card":1}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 50.0 mm: card.1, Sal discard, tick 7151, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 9: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 9, made-up giver): 49 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":30,"Donnie discard card":1,"Vince discard card":3,"Sal discard card":3,"Vince call stack":2,"Sal call stack":2,"Donnie fold card":5}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 48.1 mm: card.36, Sal deal, tick 6987, goes); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > with no giver the things move as before: every move is counted by seat and kind, and the drawing is the world's
+Hand steps, MEASURED (hand.whole, seed 2, no giver): drawn elsewhere than the world has it 0; no steps {"Donnie ante":1,"Vince ante":1,"Sal ante":1,"Sal deal":299,"Vince fold":11,"Sal call":1,"Donnie call":1,"Donnie discard":1,"Sal discard":6}.
+
+stdout | tests/table.handsteps.test.ts > every thing of one move carries the place of the highest of them (HandMove.top) > hand.whole, seed 2: every stamped stack's move has a top that is the place some stack of that move left, none lower than its own
+The window, MEASURED (hand.whole, seed 2): the preset's 6840 ticks and 300 more, to tick 9005; the pot first read on a hand's move at tick 8713.
+Top of a move, MEASURED (hand.whole, seed 2, made-up giver): 12 stamped moves of stacks, each with the place of the highest of its move; 6 of them are not the highest themselves.
+
+stdout | tests/table.handsteps.test.ts > a card that goes alone with a way from a man's hand still on it (HandMove.ride) > night.first, seed 2, givers with no answer at the three seats: no card as drawn but a dealt one steps over 60 mm in a tick; some go alone with a way from the hand on them
+A card alone with a way from the hand, MEASURED (night.first, seed 2, 14,000 ticks, givers with no answer at the three seats, dealt cards left out): steps of a card as drawn over 60 mm 0; the longest 50.0 mm, card.35 at tick 6200, Vince discard; 9 cards went alone with a way from a hand on them, their longest step 42.0 mm
+
+stdout | tests/table.handsteps.test.ts > a man's push is stamped on the tick the game says it > night.first, seed 2, 14,000 ticks: every push by Vince or Donnie with stacks of its own has its stacks stamped at the end of the game's own tick, and the stamp's first tick is the tick after, as before
+A man's push stamped on the game's own tick, MEASURED (night.first, seed 2, 14,000 ticks): pushes by Vince or Donnie with stacks of their own 11; stamped at the end of the tick the game said them 11
+
+ ✓ |unit| tests/table.handsteps.test.ts (16 tests) 43900ms
+     ✓ seed 2: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  10091ms
+     ✓ seed 5: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  8163ms
+     ✓ seed 9: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  6378ms
+     ✓ with no giver the things move as before: every move is counted by seat and kind, and the drawing is the world's  6333ms
+     ✓ hand.whole, seed 2: every stamped stack's move has a top that is the place some stack of that move left, none lower than its own  6714ms
+     ✓ night.first, seed 2, givers with no answer at the three seats: no card as drawn but a dealt one steps over 60 mm in a tick; some go alone with a way from the hand on them  3627ms
+     ✓ night.first, seed 2, 14,000 ticks: every push by Vince or Donnie with stacks of its own has its stacks stamped at the end of the game's own tick, and the stamp's first tick is the tick after, as before  2569ms
+stdout | tests/table.handsteps.moreseeds.test.ts > hand.whole with a made-up giver for the three men, the seeds 10, 11 and 15: every move of chips or cards by a man's hand, as drawn (B5949, 1) > seed 10: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 10, made-up giver): 49 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":32,"Donnie bet stack":3,"Vince call stack":1,"Sal call stack":1,"Donnie discard card":3,"Vince discard card":3,"Sal discard card":3}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 50.0 mm: card.21, Donnie discard, tick 5876, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.moreseeds.test.ts > hand.whole with a made-up giver for the three men, the seeds 10, 11 and 15: every move of chips or cards by a man's hand, as drawn (B5949, 1) > seed 11: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 11, made-up giver): 90 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Donnie bet stack":3,"Vince call stack":8,"Sal raise stack":6,"Donnie call stack":1,"Donnie discard card":3,"Vince discard card":3,"Sal discard card":1,"Donnie raise stack":4,"Sal call stack":2,"Sal pot stack":29}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 50.0 mm: card.19, Donnie discard, tick 6508, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.moreseeds.test.ts > hand.whole with a made-up giver for the three men, the seeds 10, 11 and 15: every move of chips or cards by a man's hand, as drawn (B5949, 1) > seed 15: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 15, made-up giver): 84 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Sal bet stack":1,"Donnie call stack":1,"Vince fold card":5,"Donnie discard card":3,"Sal discard card":1,"Donnie bet stack":2,"Sal fold card":5,"Donnie pot stack":9,"Sal gather card":27}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 59.1 mm: card.33, Sal gather, tick 8699, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+ ✓ |unit| tests/table.handsteps.moreseeds.test.ts (3 tests) 19687ms
+     ✓ seed 10: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  9185ms
+     ✓ seed 11: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  4609ms
+     ✓ seed 15: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  5892ms
+stdout | tests/table.hyp.test.ts > the table's own Math.hypot (hyp.ts; B2100, 3) > hyp2, hyp3 and hyp4 give Math.hypot's number to the last bit: every two, three and four of 17 odd numbers, and 1,000,000 drawn fours of the table's sizes and of any size
+MEASURED hyp2, hyp3, hyp4 against Math.hypot: 3,088,723 numbers read, 0 not the same to the last bit
+
+stdout | tests/table.hyp.test.ts > the table's own Math.hypot (hyp.ts; B2100, 3) > hyp2 gives no less than the greater of its two sizes, and less two reaches it is no less either: every two of the odd numbers, and 1,000,000 drawn pairs
+MEASURED hyp2 against the greater of its two sizes, plain and less two reaches: 994,908 pairs read, 0 under it
+
+stdout | tests/table.hyp.test.ts > the table's own Math.hypot (hyp.ts; B2100, 3) > no file of the table calls Math.hypot (each call makes a row of numbers)
+MEASURED Math.hypot in src/scenes/table: 0 calls in 0 of 25 files
+
+ ✓ |unit| tests/table.hyp.test.ts (3 tests) 2223ms
+     ✓ hyp2, hyp3 and hyp4 give Math.hypot's number to the last bit: every two, three and four of 17 odd numbers, and 1,000,000 drawn fours of the table's sizes and of any size  2030ms
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way
+MEASURED rough, seed 2, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 622900 steps of the men's cards in fan and row, 10091 of them drawn on a way: over 60 mm by the table 2 (Sal 2, Vince 0, Donnie 0), the largest 60.5 mm at tick 31056, card.39, Sal doing "deal the draw"; with the hold's own step over 60 mm 0 (Sal 0, Vince 0, Donnie 0); the largest of all 60.5 mm at tick 31056, card.39, Sal doing "deal the draw"; by action: Sal: deal the draw 2; standing cards over 0.15 m from the hold 0; the least face angle of a card not face up 92.0 degrees at tick 50488, card.43, Vince doing "call"
+
+stdout | tests/table.loosesteps.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+MEASURED rough, seed 2, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 10567248 steps of drawn things (89933 on a path, 2429 of those a card with some of its way from a hand left): over 60 mm by the table 2 (2 card, Sal doing "deal the draw"), its largest step 60.5 mm at tick 31056, card.39, Sal doing "deal the draw"; with a man's hold that itself went over 60 mm 0; in the player's hands 0
+MEASURED the same night, the ten largest steps over 60 mm of a thing that went with a man's hold: none
+MEASURED the same night, a man's glass drawn in his hand: steps over 60 mm 0
+
+ ❯ |unit| tests/table.loosesteps.test.ts (1 test | 1 failed) 217817ms
+     × rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer 217814ms
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the drawer keeps nothing: cards in the middle of a way are drawn at the same places at a tick whether every tick before it was drawn or none
+MEASURED rough, seed 2, tick 4702 (Donnie has a card in the middle of a way): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 4731 (Sal has a card in the middle of a way): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 5011 (Vince has a card in the middle of a way): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > a card that has left a hand takes none of the hand's later steps, and is drawn at the same place whether every tick before was drawn or none
+MEASURED rough, seed 2, the first 20000 ticks drawn at every tick: 25 cards that left a fan on a path (Donnie, Sal, Vince), 309 ticks of them read: the drawn hand's offset changed 0.000 mm in a tick at the most (card.8 at tick 5977, out of Donnie's fan since tick 5963); the man's left hold itself went 78.8 mm in a tick at the most meanwhile (Sal's left hold at tick 12868, card.4 out of his fan since tick 12859)
+MEASURED rough, seed 2, tick 5972 (card.8, out of the fan of Donnie): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 6604 (card.10, out of the fan of Sal): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 17920 (card.1, out of the fan of Vince): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn: a man's cards turned face up where they lie in his row turn 30 degrees a tick at the most, over 6 ticks or more, each over its place with its lower edge on the felt
+MEASURED rough, seed 5, the list read: at tick 52364 5 cards of Donnie's (card.22, card.31, card.34, card.42, card.45) are turned face up where they lay in his row; drawn at every tick from tick 52363 to 52378: the most a card turned in one tick 25.7 degrees (card.22 at tick 52365); each turned on 7 to 7 ticks; its middle off its slot's place on the felt 0.00 mm at the most; its lowest corner -0.00 mm from the felt at the lowest; its middle 31.1 mm over the felt at the highest; from the turn's second tick on, the back and not the face to the player's eyes at 0 card-ticks, the face's side 66.7 degrees off the line to the eyes at the most
+
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn is to the seat: from its second tick the face, not the back, of every card of Vince's and Donnie's rows is to the player's eyes; Sal's from the fourth
+MEASURED, the show's turn in closed form, every slot of the row: the faces are to the player's eyes from the turn's tick Sal 4, Vince 1, Donnie 1 on (of 7)
+
+ ❯ |unit| tests/table.fansteps.test.ts (6 tests | 1 failed) 300470ms
+     × rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way 209842ms
+     ✓ the drawer keeps nothing: cards in the middle of a way are drawn at the same places at a tick whether every tick before it was drawn or none  11171ms
+     ✓ a card that has left a hand takes none of the hand's later steps, and is drawn at the same place whether every tick before was drawn or none  56208ms
+     ✓ the show's turn: a man's cards turned face up where they lie in his row turn 30 degrees a tick at the most, over 6 ticks or more, each over its place with its lower edge on the felt  23239ms
+     ✓ the show's turn in closed form: from face down to face up about the card's long side in equal steps, the lower edge on the felt 4ms
+     ✓ the show's turn is to the seat: from its second tick the face, not the back, of every card of Vince's and Donnie's rows is to the player's eyes; Sal's from the fourth 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way
+AssertionError: the table's steps over 60 mm: expected 2 to be less than or equal to 0
+ ❯ tests/table.fansteps.test.ts:433:53
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/table.loosesteps.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+AssertionError: the table's steps over 60 mm: 2 card, Sal doing "deal the draw": expected 2 to be less than or equal to 0
+ ❯ tests/table.loosesteps.test.ts:234:74
+    232|       expect(riding, "cards rode from a hand onto a path in this night…
+    233|       expect(largest, `the table's largest step, at ${largestAt}`).toB…
+    234|       expect(table, `the table's steps over 60 mm: ${named.join("; ")}…
+       |                                                                          ^
+    235|       expect(glasses, "the steps over 60 mm of a man's glass in his ha…
+    236|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  2 failed | 27 passed (29)
+   Start at  21:00:56
+   Duration  303.68s (transform 6.67s, setup 0ms, import 9.09s, tests 584.10s, environment 0ms)
+
