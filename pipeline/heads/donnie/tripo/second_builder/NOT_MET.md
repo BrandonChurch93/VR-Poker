@@ -2067,3 +2067,12 @@ THE TWO TRIANGLES TURNED OVER AT REST (bar 3), MEASURED by a read of my own on t
   0.312 to 0.237 mm2.
 - Of the 151 triangles holding a moved point, against their points' normals (dot under 0): 1 before, 3 after.
 STATED: both lie on the brow's under side, where the front points went forward and the back point stayed.
+
+### b3: why the collar's px change (2:55 AM MT, Dec 10; a read, no build)
+
+MEASURED (job 1029; `trial_b3_px_over_8_with_no_light_casting_a_shadow.json`, 0 files differing): the same two fitted files at
+rest from the seat (gl, 26.3) with every light held at casting no shadow (`ring_still_lights_changed.mjs --no-shadows`, 10
+lights changed): px over 8 outside the brows' box 0 (from 223); inside 714 (as with shadows).
+STATED: so the collar's px are a cast shadow: the moved brow points change what the head throws on the collar at his left. The
+shadow is the lights' (look.json names a 512 px shadow map on each man's top light for the film; not mine, not touched).
+UNKNOWN: which light's shadow it is (not read apart).

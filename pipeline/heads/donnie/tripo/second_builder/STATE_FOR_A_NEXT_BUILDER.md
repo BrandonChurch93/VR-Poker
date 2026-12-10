@@ -809,3 +809,5 @@ State at 12:29 PM MT, Dec 9:
 - 2:53 AM MT, Dec 10: b3's bar 6 read (jobs 1027, 1028): px over 8 inside the brows' box 714 (gl) and 724 (ss) at 26.3, 3,367 and
   3,375 at 13.3; outside it 223 and 212 (on the collar at his left; why UNKNOWN); one file drawn twice 0. b3 stays RED on bars
   1 and 3; bar 5 not read; not mended, not built again, laid nowhere. Stills /dev/shm/rr3/b3 (scratch). Next queue number 1029.
+- 2:55 AM MT, Dec 10: job 1029: with no light casting a shadow the px outside the brows' box are 0 (from 223): the collar's px of
+  b3 are a cast shadow. A read; no build. Next queue number 1030.

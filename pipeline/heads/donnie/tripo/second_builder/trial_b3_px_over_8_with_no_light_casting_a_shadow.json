@@ -1,0 +1,54 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/stills_px_differing_outside_a_box.py",
+ "toolSha256": "6f802ccb27f8c2f8121680cb8e67dd102fdf8445f0f5e9246faa2fc0731abba9",
+ "how": "THE BAR (B4605 (4), the lead's, written here before any still of the trial is read): outside the corner's box --bar (0) px\ndiffering by more than --over (8) at rest, at the page's closed smile and at the laugh, on both tiers.\nA px's difference: the greatest of the differences of its red, green and blue (0 to 255). The box is x0,y0 to x1,y1, both\nedges inside. PER PAIR: both stills' sha256 and, where a .record.json lies beside a still, the head file's sha256 and the face's\nname from it; the px differing by more than --over outside the box and inside it; the greatest difference outside; the px\noutside differing by more than 16 and 32; the box that holds the differing px outside; and the 6 cells of 40 px by 40 px\noutside the box that hold the most of them. numpy and PIL.",
+ "says": "B5763: the standing fitted film and b3 fitted at rest from the seat (gl, 26.3) with every light held at casting no shadow: px over 8 inside the brows' box and outside it",
+ "pairs": [
+  {
+   "pair": "gl26noshadow",
+   "a": {
+    "file": "w7.rest.noshadow.png",
+    "sha256": "9c20328b86c603968c250b30c4799bd937942873d9d88f93ec6f6bfff29b2754",
+    "head": "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f",
+    "face": "rest, the look held on the place given",
+    "tier": "film",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "b": {
+    "file": "b3.rest.noshadow.png",
+    "sha256": "b69955cb338b8027746518f2b18ef11650043cc64052ba95c8409dc1e4e5560c",
+    "head": "ba86528d8e34a5482ea77f1671d3c0137205742b02739f5ce0b5d9608cdf96e4",
+    "face": "rest, the look held on the place given",
+    "tier": "film",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    680,
+    330,
+    925,
+    385
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 0,
+   "pxDifferingInsideTheBox": 714,
+   "greatestDifferenceOutside": 0,
+   "greatestDifferenceInside": 152,
+   "outsideOver16": 0,
+   "outsideOver32": 0,
+   "boxOfThePxDifferingOutside": null,
+   "cellsOf40pxWithTheMost": [],
+   "bar": 0,
+   "withinTheBar": true
+  }
+ ],
+ "checkout": {
+  "commit": "3d84832fd64bac942fd854a8849dd7d071b39933",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
