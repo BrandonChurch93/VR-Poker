@@ -1,0 +1,140 @@
+START 1:18:24 AM
+635d4ad6 Join (upper line): Vince's head's 8d789e90 (agent/head-vince; pair o with the rough's toot :: over the bar 252 :: in the going-over 458 of 3006 steps over, the longest 84.6 mm against 83.0 mm from rest (sip.2 cut after step  :: in the clip itself 13 of 9474 steps over, the longest 62.2 mm :: 1:18:41 AM
+df7551c8 heartbeat: film 9,990,576 B (trial pairs, outside git); trial r's rows drawing from 6333b9 :: over the bar NONE ::  ::  :: 1:18:45 AM
+a13b084d film 9,981,512 B: the hairline rows' two openings of the page at rest each take their own  :: over the bar NONE ::  ::  :: 1:18:46 AM
+0a5b3d86 film 9,990,576 B (trial pairs, outside git): the teeth row's steps over the whole 0 to 1,  :: over the bar NONE ::  ::  :: 1:18:47 AM
+13902d5b film 9,983,084 B: a reading of his file's painted disc beside the two tiers' balls :: over the bar NONE ::  ::  :: 1:18:49 AM
+364db808 Heartbeat: the men's ask in scratch: the table shows the tick's own happenings (trial), hi :: over the bar NONE ::  ::  :: 1:19:14 AM
+07c61287 film 9,986,364 B: reading, the straight step across the disc, NOT MET in 10 of 12 stretche :: over the bar NONE ::  ::  :: 1:19:17 AM
+486cb82f kit: Status 306 (stamp 1:30 AM MT, Dec 8) :: over the bar NONE ::  ::  :: 1:19:36 AM
+fec1b0e6 film 9,990,032 B: the streaks' count from the seat, read from 87c51507 with zero +changes :: over the bar NONE ::  ::  :: 1:19:40 AM
+dac97fd2 Sal: a row for a take-off's hold drawn alone against in a run (B3753 (3), red) :: over the bar NONE ::  ::  :: 1:20:01 AM
+a53da6b5 Join's own (upper line): the film record made again by node tools/record-film-lab.mjs (the :: over the bar 252 :: in the going-over 458 of 3006 steps over, the longest 84.6 mm against 83.0 mm from rest (sip.2 cut after step  :: in the clip itself 13 of 9474 steps over, the longest 62.2 mm :: 1:20:27 AM
+6138ab57 Join (upper line): the faces' 408b49f9 (agent/faces-b3670-vince-upper; two commits over fb :: over the bar NONE ::  ::  :: 1:20:28 AM
+4bf875e2 The row red first: the same man's next line cuts no sample over -45 dB off a held line's e :: over the bar NONE ::  ::  :: 1:20:30 AM
+ec6aefb2 kit: Status 317 (stamp 5:19 AM MT, Dec 8) :: over the bar NONE ::  ::  :: 1:20:32 AM
+9146c43c Scratch of B3771: the prints, the edits and the proof that were on this machine alone (B35 :: over the bar NONE ::  ::  :: 1:20:36 AM
+a2bac376 fix(shop): B3586 (1) a take named longer than its gag: the loops stopped on the gag's last :: over the bar NONE ::  ::  :: 1:20:39 AM
+1f55b606 The room for decoded lines is not raised: each night's most decoded lines stay inside 96 M :: over the bar NONE ::  ::  :: 1:20:42 AM
+07803fcd sound: HANDOVER for the loops' row green on the shop's a038994d and named, the shop's loop :: over the bar NONE ::  ::  :: 1:20:43 AM
+113a7c84 Merge remote-tracking branch 'origin/main' into agent/pipeline-sound :: over the bar NONE ::  ::  :: 1:20:44 AM
+f7dd411f men.reach: the first tick's counts pinned at 0 and the two marks struck, over the table's  :: over the bar NONE ::  ::  :: 1:20:47 AM
+13608f18 Join (upper line): Sal's second's 989a77a9 (agent/sal2-headsum; two commits over f4a01da7; :: over the bar 252 :: in the going-over 458 of 3006 steps over, the longest 84.6 mm against 83.0 mm from rest (sip.2 cut after step  :: in the clip itself 13 of 9474 steps over, the longest 62.2 mm :: 1:21:03 AM
+bfc7b3cd Join (upper line): the sound's 8ea1818d (agent/pipeline-sound; over b2d30d88, 67c41053 and :: over the bar NONE ::  ::  :: 1:21:04 AM
+c851a5e6 The ledger's check reads a folder among the kept files by the files in it :: over the bar NONE ::  ::  :: 1:21:07 AM
+1b492fdb fix(shop): B3517 (5) clip.buzz is asked for once, at the switch-on, with loop and one key :: over the bar NONE ::  ::  :: 1:21:10 AM
+989a77a9 Sal's wrapper: a keeping of the head sum for the tick of the man's state, left out by defa :: over the bar NONE ::  ::  :: 1:21:11 AM
+ec77ab23 table: a man's push is shown on the game's own tick :: over the bar NONE ::  ::  :: 1:21:12 AM
+771fc005 Merge remote-tracking branch 'origin/main' into agent/pipeline-sound :: over the bar NONE ::  ::  :: 1:21:14 AM
+8a535989 Merge the men's b7923ddb (agent/men-headdrawn-on-sal2: the drawn head's place within 15 mm :: over the bar NONE ::  ::  :: 1:21:17 AM
+abec264d Join (upper line): the light's 1d16b3b7 (agent/light-eye-boxes; one commit over d7cd6d03,  :: over the bar NONE ::  ::  :: 1:21:19 AM
+09647bb9 fix(shop): B3537 (3) clip.cut is one looped voice under a key, stopped when the clippers l :: over the bar NONE ::  ::  :: 1:21:20 AM
+b84061ea Join (upper line): the light's 6c136c6f (agent/b3565-eye-knee-lost-context-guard; two comm :: over the bar NONE ::  ::  :: 1:21:22 AM
+b05abf51 table: a row, red: a held thing carried through his post under his shoulders :: over the bar NONE ::  ::  :: 1:21:23 AM
+8ec812a2 Sound: rocket.launch ships as a cut of its third take (the lead's B3654 B, B3683) :: over the bar NONE ::  ::  :: 1:21:25 AM
+3c8be75d kit: Status 321 (stamp 6:44 AM MT, Dec 8) :: over the bar NONE ::  ::  :: 1:21:27 AM
+2784beae Sound: the tools and prints of the cut, the perf rows under rule (B) and the held lines (B :: over the bar NONE ::  ::  :: 1:21:29 AM
+d0faca09 chore(shop): B3599 the notes, trial patches and scratch tools that stood on one machine al :: over the bar NONE ::  ::  :: 1:21:31 AM
+df9695a6 Join (upper line): the light's e71aad6a (agent/light-donnie-sockets-own-cheek-v2; one comm :: over the bar NONE ::  ::  :: 1:21:33 AM
+3bcc97f1 Merge remote-tracking branch 'origin/main' into agent/pipeline-sound :: over the bar NONE ::  ::  :: 1:21:35 AM
+c6a0b0f1 Sound: the tools and prints of B3702 and the third seed of the held lines (B3599) :: over the bar NONE ::  ::  :: 1:21:36 AM
+9047f483 feat(shop): B3633 set.shop.takeEndsAt(lastTick): the take can tell the shop its last tick :: over the bar NONE ::  ::  :: 1:21:39 AM
+08aaff34 Join (upper line): the men's 7ca88c0a (agent/men-pacestep-on-upper; one commit over 8bca93 :: over the bar NONE ::  ::  :: 1:21:40 AM
+7d14eb00 table: the builder's scratch tools, scripts and probes, kept on the branch (B3599) :: over the bar NONE ::  ::  :: 1:21:42 AM
+19bec3c0 THE TRIAL of B3745 (2): a held line starts at its own first sample :: over the bar NONE ::  ::  :: 1:21:44 AM
+2ebcff3d chore(sound): PLAYED.md made again by its command after B3633 :: over the bar NONE ::  ::  :: 1:21:46 AM
+a99dd041 Join (upper line): Sal's second's b29d3963 (agent/sal2-arm-first-ticks; one commit over 22 :: over the bar NONE ::  ::  :: 1:21:48 AM
+417c56ef table: the two box trials' diffs and numbers, as notes under tools/table-scratch (nothing  :: over the bar NONE ::  ::  :: 1:21:49 AM
+b883de0a kit: Status 301 (stamp 11:55 PM MT, Dec 7) :: over the bar NONE ::  ::  :: 1:21:51 AM
+dcea1885 shop: each move of the card's scripted eyes begins slow and ends slow (B3725 (3)) :: over the bar NONE ::  ::  :: 1:21:54 AM
+2279e46a Sal's cap file made again for the join's rough head (npm run sal:cap) :: over the bar NONE ::  ::  :: 1:21:56 AM
+26753f76 Join (upper line): the light's 5a33567c (the lead's B3591 (2), named by its owner 5:16 AM  :: over the bar NONE ::  ::  :: 1:21:57 AM
+67c41053 sound, TRIAL not ruled: an unkeyed sound held for its file is not played past lateSeconds  :: over the bar NONE ::  ::  :: 1:21:59 AM
+8eeec0ec Heartbeat: FAN.pivotM 0.0543 read in the scratch (1002 passed, 1 expected, 12 failed of 10 :: over the bar NONE ::  ::  :: 1:22:01 AM
+ea280c48 Heartbeat: the men's ask, both ways read on his row in scratch; the table group under the  :: over the bar NONE ::  ::  :: 1:22:02 AM
+cbe5d6c2 tools: the scratch probes and prints of the feet's spread and the side trials :: over the bar NONE ::  ::  :: 1:22:03 AM
+f534e8f7 Join's own (upper line): the film record made again by node tools/record-film-lab.mjs (the :: over the bar NONE ::  ::  :: 1:22:05 AM
+db1f9880 tools: the scratch probes and prints of the jitter's trial (the lead's B3705 (3)) :: over the bar NONE ::  ::  :: 1:22:06 AM
+e8062b90 kit: Status 305 (stamp 1:12 AM MT, Dec 8) :: over the bar NONE ::  ::  :: 1:22:08 AM
+d10dfe4e table scratch: the rest step's ways for the cards and your glass, and a second trial (text :: over the bar NONE ::  ::  :: 1:22:11 AM
+f41798e7 A row for each tier: the box of Donnie's hair under y -0.040 read from the head files agai :: over the bar NONE ::  ::  :: 1:22:13 AM
+238317d1 table scratch: one place named wrongly in d10dfe4e's message, set right (no file changed) :: over the bar NONE ::  ::  :: 1:22:14 AM
+97bd3ab0 Heartbeat: heartbeat: narrower way 1 read on the whole tree of d8652c45 in scratch; nothin :: over the bar NONE ::  ::  :: 1:22:15 AM
+ce4c5d11 table tests only: the rest step's ways against Sal's head, a row red first (B3724 (2) (a)) :: over the bar NONE ::  ::  :: 1:22:16 AM
+c9849dfa src/sound/PLAYED.md made again by npm run sound:played :: over the bar NONE ::  ::  :: 1:22:17 AM
+2a79240b table: the rest step's way from under a head is searched from a place aside, the lifts spr :: over the bar NONE ::  ::  :: 1:22:18 AM
+fcd55c84 fix(shop): B3537 (3) flare.burn is one looped voice under a key, stopped when the flare is :: over the bar NONE ::  ::  :: 1:22:19 AM
+9e72339c Join (upper line): the shop's 2ebcff3d (agent/shop-wire-next21; ten commits over a038994d, :: over the bar NONE ::  ::  :: 1:22:20 AM
+b6916cdd kit: Status 316 (stamp 5:01 AM MT, Dec 8) :: over the bar NONE ::  ::  :: 1:22:22 AM
+9a767bfe One sound, no hole does not count a sliver (the lead's B3641 (1), setting (B)) :: over the bar NONE ::  ::  :: 1:22:24 AM
+6ab736ee kit: Status 318 (stamp 5:40 AM MT, Dec 8) :: over the bar NONE ::  ::  :: 1:22:25 AM
+3cc7221b Scratch (B3599): the reads and tools of B3641 (1), of the joiner's 1302 and of B3654 that  :: over the bar NONE ::  ::  :: 1:22:27 AM
+7171e27e kit: Status 320 (stamp 6:23 AM MT, Dec 8) :: over the bar NONE ::  ::  :: 1:22:29 AM
+ab929dd2 Rows, red first: the third take of rocket.launch ships as a cut (the lead's B3654 B, B3683 :: over the bar NONE ::  ::  :: 1:22:30 AM
+f5ca78b3 Heartbeat: heartbeat: 1c03c4dd read: the three long files alone 23 of 23; the group alone  :: over the bar NONE ::  ::  :: 1:22:33 AM
+bcd866e9 Join (upper line): the table's 1c03c4dd and the men's b17daecd as ONE link (agent/men-head :: over the bar NONE ::  ::  :: 1:22:35 AM
+002817e0 Merge the table's agent/blender-table 1c03c4dd into the men's line 324543a5 (the lead's B3 :: over the bar NONE ::  ::  :: 1:22:36 AM
+8f1fa9b8 Merge remote-tracking branch 'origin/main' into agent/pipeline-sound :: over the bar NONE ::  ::  :: 1:22:38 AM
+cab0f471 table: a held thing taken under his shoulders inside his post goes over them to his post's :: over the bar NONE ::  ::  :: 1:22:41 AM
+bb25dd57 Sound: the head silence of the held lines, the notice the talk gives, the rise of the cut' :: over the bar NONE ::  ::  :: 1:22:44 AM
+496922e7 The player: a stop row's least fade, and a loop's least rise, are TUNING.stopFadeSeconds ( :: over the bar NONE ::  ::  :: 1:22:45 AM
+bfb3730d The row red first: a held line of a night loses no sample over -45 dB (B3745 (2)) :: over the bar NONE ::  ::  :: 1:22:46 AM
+2b2573c6 Scratch of the sound's ninth owner: the scripts, tools and notes that were on one machine  :: over the bar NONE ::  ::  :: 1:22:47 AM
+d96bcdaa Row (B3352, B3376), RED: the walk home of Sal's sip cut at its steps 1 to 8 under the 11 c :: over the bar NONE ::  ::  :: 1:22:50 AM
+b4aab190 Merge remote-tracking branch 'origin/main' into agent/pipeline-sound :: over the bar NONE ::  ::  :: 1:22:52 AM
+7ca88c0a men.pacestep: Donnie's four counts re-pinned, old beside new, and n0 pinned start by start :: over the bar NONE ::  ::  :: 1:22:54 AM
+048d0770 shop: the card's scripted hands begin where the world has the wrists (B3642 (2)) :: over the bar NONE ::  ::  :: 1:22:56 AM
+ffcb11e3 B3573 (2): a later folder's page no longer gets the older bucket's files: row (c) passes,  :: over the bar NONE ::  ::  :: 1:22:57 AM
+e6dd2932 Join (upper line): Sal's wrist's 408d5800 (agent/sal-wrist-lay; two commits over 6557eab4, :: over the bar 252 :: in the going-over 458 of 3006 steps over, the longest 84.6 mm against 83.0 mm from rest (sip.2 cut after step  :: in the clip itself 13 of 9474 steps over, the longest 62.2 mm :: 1:23:14 AM
+50318b6e Rows, red first: a decode that never comes back does not hold the button's share (the lead :: over the bar NONE ::  ::  :: 1:23:16 AM
+4dd22054 kit: Status 313 (stamp 4:05 AM MT, Dec 8) :: over the bar NONE ::  ::  :: 1:23:17 AM
+8ea1818d Merge remote-tracking branch 'origin/main' into agent/pipeline-sound :: over the bar NONE ::  ::  :: 1:23:19 AM
+2f5ad2a6 fix(shop): B3537 (3) spray.stream is one looped voice under a key, stopped on the first ti :: over the bar NONE ::  ::  :: 1:23:22 AM
+edcfa24a Join (upper line): the wrist's 6557eab4 (agent/sal-body-wholestep-on-inhand; one commit ov :: over the bar NONE ::  ::  :: 1:23:24 AM
+918ee4f9 Heartbeat: heartbeat: the post's row is red on dd0cbe31; its mend is read in scratch (step :: over the bar NONE ::  ::  :: 1:23:25 AM
+2048d189 Join (upper line): the shop's 048d0770 (agent/shop-wire-next21; one commit over 2ebcff3d,  :: over the bar NONE ::  ::  :: 1:23:27 AM
+a038994d chore(sound): PLAYED.md made again by its command after the shop's loops (B3537 (3), B3553 :: over the bar NONE ::  ::  :: 1:23:28 AM
+663fb393 Sound: the hand-over on the cut of rocket.launch, rule (B), the held lines; the find at 0. :: over the bar NONE ::  ::  :: 1:23:30 AM
+ce28fa15 table: a held thing goes round his post under his shoulders, not to its far side in one ti :: over the bar NONE ::  ::  :: 1:23:33 AM
+e878d02f Join (upper line): the engine's owner's 40d47773 (agent/engine-take-seam; one commit over  :: over the bar NONE ::  ::  :: 1:23:34 AM
+1c03c4dd table: the fan goes round his post under his shoulders and holds the side it took :: over the bar NONE ::  ::  :: 1:23:35 AM
+c43fd3b4 Merge the men's b7923ddb (agent/men-headdrawn-on-sal2, named as counted by the men's build :: over the bar NONE ::  ::  :: 1:23:36 AM
+437c9151 kit: Status 322 (stamp 7:03 AM MT, Dec 8) :: over the bar NONE ::  ::  :: 1:23:38 AM
+3732e3f5 sound: a row for the loops' rows of a night's log, red until the shop's mend (B3520 (2)) :: over the bar NONE ::  ::  :: 1:23:40 AM
+66a08d71 Rows, red first: a stop row's least fade and a loop's least rise are TUNING.stopFadeSecond :: over the bar NONE ::  ::  :: 1:23:42 AM
+e71aad6a B3655 (2) / joiner 1312: compare each Donnie socket hue against its own side's cheek (over :: over the bar NONE ::  ::  :: 1:23:44 AM
+fab04de4 men.headdrawn: Donnie's line F1.33, the sum against the drawn head's point, red first as e :: over the bar NONE ::  ::  :: 1:23:46 AM
+3b4851e5 Sal: the glass's guard keeps the grip's weight on the step a reaching sip is cut and the t :: over the bar NONE ::  ::  :: 1:23:47 AM
+72608c07 men.headdrawn: the move row's numbers in its own title, to the thousandth, as read with th :: over the bar NONE ::  ::  :: 1:23:48 AM
+f0750ca1 B3579 (1), way (i): the worker asks for its own script once when it is first in charge: ro :: over the bar NONE ::  ::  :: 1:23:50 AM
+b17daecd men.reachlook: the hold of B3228 (1) read on a made tick, over the table's ec77ab23 (B3576 :: over the bar NONE ::  ::  :: 1:23:51 AM
+401f64a5 Join (upper line): the sound's 19bec3c0 (agent/pipeline-sound; five commits over 8f1fa9b8, :: over the bar 252 :: in the going-over 458 of 3006 steps over, the longest 84.6 mm against 83.0 mm from rest (sip.2 cut after step  :: in the clip itself 13 of 9474 steps over, the longest 62.2 mm :: 1:24:07 AM
+51754164 Rows, red first: the third buy of rocket.launch on the lead's word (B3601 (2), B3616 (3)): :: over the bar NONE ::  ::  :: 1:24:09 AM
+327a9005 table: the mark struck on "the night's own world says each man's drawn head" (B3410) :: over the bar NONE ::  ::  :: 1:24:12 AM
+85ae9104 The road of a third buy on the lead's word (B3601 (2), B3616 (3)): buy --id rocket.launch  :: over the bar NONE ::  ::  :: 1:24:15 AM
+fcccbe7c Join (upper line): the sound's 67c41053 over b2d30d88 (named 4:48 AM for the upper line, b :: over the bar NONE ::  ::  :: 1:24:17 AM
+5fd3115a Every caller of renderMix hands the player's least fade (the lead's B3621 (2)): the room's :: over the bar NONE ::  ::  :: 1:24:20 AM
+e8867c38 kit: Status 308 (stamp 2:09 AM MT, Dec 8) :: over the bar NONE ::  ::  :: 1:24:21 AM
+479f95d0 Join (upper line): the page's f0750ca1 (agent/page-brand; three links over 10cd408b: 43ec2 :: over the bar NONE ::  ::  :: 1:24:24 AM
+532c2b7e test(shop): B3517 (4) Donnie's two bare-hand rows say in their names that the hands' witne :: over the bar NONE ::  ::  :: 1:24:26 AM
+787562f0 sound: the third take of rocket.launch is held and ships nothing (B3628) :: over the bar NONE ::  ::  :: 1:24:28 AM
+433677ea kit: Status 310 (stamp 2:54 AM MT, Dec 8) :: over the bar NONE ::  ::  :: 1:24:30 AM
+baf06d16 sound: the hold's numbers as the check reads them (39.5 dB under the peak, 0.5 dB over the :: over the bar NONE ::  ::  :: 1:24:31 AM
+69a3aa3b fix(shop): B3517 (5) ext.blast and tape.hiss carry loop while they run :: over the bar NONE ::  ::  :: 1:24:34 AM
+d3c95913 The gate counts a held third take with the held: rocket.launch 3 takes, 231 credits :: over the bar NONE ::  ::  :: 1:24:37 AM
+893c3a5e kit: Status 312 (stamp 3:40 AM MT, Dec 8) :: over the bar NONE ::  ::  :: 1:24:38 AM
+54565f51 Scratch of the sound's ninth owner since 2b2573c6: the set's script and logs of B3616, the :: over the bar NONE ::  ::  :: 1:24:40 AM
+9e10ceeb fix(shop): B3517 (6) the blade reaches a box of Donnie's head measured straight, not on ea :: over the bar NONE ::  ::  :: 1:24:43 AM
+6ac1b333 Rows, red first: one sound, no hole does not count a sliver (the lead's B3641 (1), setting :: over the bar NONE ::  ::  :: 1:24:45 AM
+a6d548b0 Heartbeat: heartbeat: 8a535989 read (three long files alone, group 77 files 990 passed 1 e :: over the bar NONE ::  ::  :: 1:24:48 AM
+7b76068b A line counts toward the button's share when its file is fetched; its decode goes on behin :: over the bar NONE ::  ::  :: 1:24:51 AM
+dd0cbe31 table: a row, red: the fan carried through his post under his shoulders :: over the bar NONE ::  ::  :: 1:24:54 AM
+438550d6 Row red: the ledger's check reads the folder of untrimmed cuts as a kept file and exits 2 :: over the bar NONE ::  ::  :: 1:24:56 AM
+38f2d207 sound: HANDOVER for the lead's B3552 and the trial's count: no loop outlives its night, th :: over the bar NONE ::  ::  :: 1:24:58 AM
+cd16a43d sound, TRIAL not ruled: rows for the late start of an unkeyed sound, red (B3520 (4)) :: over the bar NONE ::  ::  :: 1:24:59 AM
+6e2f864f kit: Status 319 (stamp 5:56 AM MT, Dec 8) :: over the bar NONE ::  ::  :: 1:25:00 AM
+89de7208 faces: red-first row for B3653 (1) / B3670 (2) Vince upper laugh opening (0.28 -> 0.36) :: over the bar NONE ::  ::  :: 1:25:03 AM
+02900217 fix(shop): B3593 (2) a stop row of the shop carries the sound's own stop fade :: over the bar NONE ::  ::  :: 1:25:05 AM
+29bfead9 Notes: the 13 MB a running test file takes in /tmp, and 12 leftover folders removed (B3496 :: over the bar 252 :: in the going-over 458 of 3006 steps over, the longest 84.6 mm against 83.0 mm from rest (sip.2 cut after step  :: in the clip itself 13 of 9474 steps over, the longest 62.2 mm :: 1:25:20 AM
+0b29ce4b tests/men.moneyfar: the header's count for Vince at yaw 0 is what the mended row prints (3 :: over the bar 252 :: in the going-over 458 of 3006 steps over, the longest 84.6 mm against 83.0 mm from rest (sip.2 cut after step  :: in the clip itself 13 of 9474 steps over, the longest 62.2 mm :: 1:25:59 AM
+df22fc43 Notes: the 13 MB a running test file takes in /tmp, and 12 leftover folders removed (B3496 :: over the bar 369 :: in the going-over 583 of 3006 steps over, the longest 91.1 mm against 83.0 mm from rest (sip.2 cut after step  :: in the clip itself 12 of 9474 steps over, the longest 67.4 mm :: 1:27:05 AM
