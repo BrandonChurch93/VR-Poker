@@ -23,6 +23,7 @@ import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
+import { keysHandOver, keysMoveOf, keysPlanAt } from "./keys";
 import { makeServeRig, serveLeanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear } from "./sip";
@@ -435,6 +436,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const serveRig = makeServeRig(root, body);
   const takeOffTracker = makeTakeOffTracker();
   const restHoldV = new THREE.Vector3();
+  // B5479 (5), scratch: the bones the keys' part turns (./keys.ts `keysHandOver`).
+  const keysUpperR = root.getObjectByName("upper_arm_R") ?? null;
+  const keysForeR = root.getObjectByName("forearm_R") ?? null;
+  const keysHandR = root.getObjectByName("hand_R") ?? null;
+  const keysCupR = root.getObjectByName("middle_1_R") ?? null;
+  const _kClipHold = new THREE.Vector3();
+  const _kSh = new THREE.Vector3();
   root.updateMatrixWorld(true);
   // How the bone `head` stands at rest, seen from the man's own axes: his look "before any look is added" is read against it.
   root.getWorldQuaternion(_man);
@@ -1766,6 +1774,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // before `faceAt` so his head/eyes track from the leaned torso.
     let servePlan: ServePlan | null = null;
     let isTakeOffPlan = false;
+    // B5479 (5), a scratch build: his right hand at the keys he takes (./keys.ts).
+    let isKeysPlan = false;
     if (!play) {
       const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
       // B3114: the lean comes in from the start of his "serve", goes out under an action that cuts it, and goes on
@@ -1798,6 +1808,18 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         }
         // A take-off's lean is its own; else the lean of a serve another action has cut, on its way out.
         leanRad = servePlan ? servePlan.leanRad : served ? served.leanRad : 0;
+      }
+      if (!servePlan) {
+        const keysMove = keysMoveOf(worldThings, s, safeTick);
+        if (keysMove) {
+          body.holds.R.getWorldPosition(restHoldV);
+          const keysPlan = keysPlanAt(keysMove, safeTick, serveRig.measureRestShoulders(), [restHoldV.x, restHoldV.y, restHoldV.z], serveRig.palmReachM);
+          if (keysPlan) {
+            servePlan = keysPlan;
+            isKeysPlan = true;
+            leanRad = Math.max(leanRad, keysPlan.leanRad);
+          }
+        }
       }
       if (leanRad > 0) serveRig.applyLean(leanRad);
     }
@@ -2130,7 +2152,27 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       applyFace(head, stepFace);
     }
     if (servePlan) {
-      serveRig.applyArm(servePlan, () => wristGuard.apply());
+      if (isKeysPlan && keysUpperR && keysForeR && keysHandR && keysHandR.parent && keysUpperR.parent && keysForeR.parent && keysCupR) {
+        // The keys' part (B5479 (5), scratch). The arm's rig puts the knuckle `middle_1_R` on the plan's place and
+        // leaves the hand turned as the forearm carries it, so the fingers hang under the knuckle and the body's
+        // own hold `sal_hold_R` stands a palm's length short. The plan's place is the place of the HOLD (the same
+        // the table is given, ./handsteps.ts): after the rig, the hand is turned level with its palm to the felt
+        // and the arm's two bones are turned so the hold stands on the place (./keys.ts `keysHandOver`).
+        // Nothing is kept from one drawing to the next.
+        root.updateMatrixWorld(true);
+        body.holds.R.getWorldPosition(_kClipHold);
+        keysUpperR.getWorldPosition(_kSh);
+        const kw = Math.max(0, Math.min(1, servePlan.armWeight));
+        const wx = _kClipHold.x + (servePlan.target[0] - _kClipHold.x) * kw;
+        const wy = _kClipHold.y + (servePlan.target[1] - _kClipHold.y) * kw;
+        const wz = _kClipHold.z + (servePlan.target[2] - _kClipHold.z) * kw;
+        serveRig.applyArm(servePlan, () => wristGuard.apply());
+        root.updateMatrixWorld(true);
+        keysHandOver(keysUpperR, keysForeR, keysHandR, keysCupR, body.holds.R, wx, wy, wz, wx - _kSh.x, wz - _kSh.z, kw);
+        root.updateMatrixWorld(true);
+      } else {
+        serveRig.applyArm(servePlan, () => wristGuard.apply());
+      }
       // Keep the resting non-serving hand above the felt/rail as the spine leans forward,
       // and keep the serving hand above the felt/rail whenever it is not reaching under or carrying.
       const offSide = servePlan.side === "L" ? "R" : "L";

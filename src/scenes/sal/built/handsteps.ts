@@ -11,6 +11,7 @@ import type { Vec3 } from "../../../core/world";
 import { registerHandSteps, type HandMove, type HandSteps, type StepsGiver } from "../../table/handsteps";
 import type { BuiltSal } from "./man";
 import { HOME_PERFORMANCE, playedFor } from "./played";
+import { KEYS_TICKS, keysHoldAt } from "./keys";
 import recordData from "./record.seated.film.json";
 
 type HandSide = "L" | "R";
@@ -184,6 +185,13 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
 
   return (move: Readonly<HandMove>): HandSteps | null => {
     if (move.seat !== "Sal") return null;
+
+    // 0. THE KEYS ("take the keys", B5479 (5), a scratch build): no clip; the part is ./keys.ts, the same way the drawer steers his right arm on.
+    if (move.kind === "keys") {
+      const touch = Math.max(move.first, move.actionSince + KEYS_TICKS.touch);
+      const letGo = Math.max(touch, move.actionSince + KEYS_TICKS.letGo);
+      return { touch, letGo, holdAt: (tick: number) => keysHoldAt(move.from, move.to, move.from, tick - move.actionSince) };
+    }
 
     // Resolve the clip that Sal's body actually plays for `move.action` / `move.variant`.
     const played = playedFor(move.action, move.variant, clipNames);

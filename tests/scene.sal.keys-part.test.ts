@@ -61,7 +61,13 @@ describe("B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the k
       }
       expect(lost, "keys_lost was shown").toBeGreaterThan(0);
       const lay: Vec3 = [keysOf().p[0], keysOf().p[1], keysOf().p[2]];
-      const handBones = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|pinky/.test(o.name));
+      const cup = man.root.getObjectByName("middle_1_R")!;
+      const foreR = man.root.getObjectByName("forearm_R")!;
+      const handR = man.root.getObjectByName("hand_R")!;
+      const e3 = new THREE.Vector3(), w3 = new THREE.Vector3(), c3 = new THREE.Vector3();
+      let wristMost = 0, wristAt = -1;
+      let flatGap = 0, flatGapAt = -1, cupGap = 0, cupGapAt = -1, overAtTouch = NaN;
+      const handBones = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|little/.test(o.name));
       const hold = new THREE.Vector3();
       const v = new THREE.Vector3();
       let since = -1, until = -1, grab = -1, release = -1, first = -1, touch = -1, letGo = -1, alone = false, asked = false;
@@ -108,6 +114,11 @@ describe("B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the k
         if (far(drawn, wasDrawn) > EPS_M) {
           moved++;
           if (gap > moveGap) { moveGap = gap; moveGapAt = tick; }
+          const flat = Math.hypot(h[0] - drawn[0], h[2] - drawn[2]);
+          if (flat > flatGap) { flatGap = flat; flatGapAt = tick; }
+          cup.getWorldPosition(v);
+          const cg = far([v.x, v.y, v.z], drawn);
+          if (cg > cupGap) { cupGap = cg; cupGapAt = tick; }
           if (gap > STEPS.touchMostM + EPS_M) {
             movedFar++;
             if (noHand.length < 6) noHand.push(`tick ${tick}: the keys at ${mm(drawn)}, his hold ${(gap * 1000).toFixed(1)} mm from them`);
@@ -115,13 +126,18 @@ describe("B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the k
         }
         if (touch >= 0 && touch < Number.MAX_SAFE_INTEGER) {
           if (tick < touch && far(drawn, lay) > EPS_M) early.push(`tick ${tick}: ${(far(drawn, lay) * 1000).toFixed(2)} mm off their place, ${touch - tick} ticks before the touch`);
-          if (tick === touch) touchGap = far(h, lay);
+          if (tick === touch) { touchGap = far(h, lay); overAtTouch = h[1] - lay[1]; }
           if (tick === letGo) letGoGap = far(h, to);
           if (tick >= touch && tick <= letGo) {
             if (d?.part === "rides") rides++;
             else notRiding.push(`tick ${tick}: ${d ? d.part : "drawn as the world has it"}`);
           }
           if (landed < 0 && tick > letGo && far(drawn, to) <= EPS_M) landed = tick;
+        }
+        if (since >= 0 && tick <= until + 12) {
+          foreR.getWorldPosition(e3); handR.getWorldPosition(w3); cup.getWorldPosition(c3);
+          const bend = (w3.clone().sub(e3).angleTo(c3.clone().sub(w3)) * 180) / Math.PI;
+          if (bend > wristMost) { wristMost = bend; wristAt = tick; }
         }
         for (const o of handBones) {
           const y = o.getWorldPosition(v).y;
@@ -138,6 +154,8 @@ describe("B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the k
           `the giver's touch ${touch < 0 ? "none" : touch}, let go ${letGo < 0 ? "none" : letGo}${alone ? " (a move that goes ALONE)" : ""}, to ${mm(to)}; ` +
           `ticks the drawn keys moved ${moved}, of them with his hold over ${(STEPS.touchMostM * 1000).toFixed(0)} mm from them ${movedFar}, the furthest ${(moveGap * 1000).toFixed(1)} mm at tick ${moveGapAt}; ` +
           `at the touch his hold ${(touchGap * 1000).toFixed(1)} mm from where they lie, at the let go ${(letGoGap * 1000).toFixed(1)} mm from their place; riding ${rides} of ${touch >= 0 ? letGo - touch + 1 : 0} ticks; drawn landed at tick ${landed}; ` +
+          `PRINTED, no bar: seen from above his hold is at the most ${(flatGap * 1000).toFixed(1)} mm from the moving keys (tick ${flatGapAt}), ${(overAtTouch * 1000).toFixed(1)} mm over them at the touch; the serve rig's finger-cup (middle_1_R) at the most ${(cupGap * 1000).toFixed(1)} mm from them (tick ${cupGapAt}); ` +
+          `the hand's length stands at the most ${wristMost.toFixed(1)} deg off the forearm's (tick ${wristAt}); ` +
           `his hold's largest step ${(stepMost * 1000).toFixed(1)} mm at tick ${stepAt}; the lowest right-hand bone ${lowName} ${((low - TABLE.feltY) * 1000).toFixed(1)} mm over the felt at tick ${lowAt}; ` +
           `at tick ${world.tick} his hold ${(endGap * 1000).toFixed(1)} mm from where it was at keys_lost; the keys then at ${mm(end.p)}, owner ${String(end.owner)}`,
       );
