@@ -310,3 +310,25 @@ The tip's `src` and `config` in my scratch page, my two light files kept, and on
 29. Next way (job 1131): the tip's own line (447 commits by git rev-list --first-parent --count 2e3f4fe7..bfa3d3fa) is
     halved; at each middle commit its whole `src` and `config` go into my scratch page with my two light files kept, one
     film gl draw, the lower edge read. The halving assumes one place of change on the line.
+
+## Added after job 1129 (MEASURED): `src/faces/live.ts` as it stood at a named commit, rough, swiftshader
+
+The tip's `src` and `config` in my scratch page, my two light files kept, and `src/faces/live.ts` put in as it stood at
+a named commit of the tip's line. One draw each. Held cells with the lamp left out.
+
+| live.ts as at | blink | held, eye at the picture's left | held, the other eye | lamp px |
+|---|---|---|---|---|
+| my page | 1, 0 | 397, 1.0, 1.0, 0 | 492, 0.5, 1.0, 0 | 110 |
+| 4867c1f2a (the parent of c1c16b694) | 1, 0 | 397, 1.0, 1.0, 0 | 492, 0.5, 1.0, 0 | 110 |
+| c1c16b694 | 2, 1 | 412, 1.0, 2.0 at column 581, 0 | 465, 0.5, 1.0, 0 | 89 |
+| the tip | 2, 1 | 415, 1.0, 1.0, 0 | 458, 1.0, 1.0, 0 | 84 |
+
+30. The blink's 2, 1 comes in with live.ts as at **c1c16b694** (Dec 08 05:58, "B3271 (2)(a): make headShare 0.80 /
+    eyeComfortYaw 10 per-man (Donnie only)"; it also changes config/showcase.json, tests/faces.config.test.ts and
+    tests/faces.head-share-you.test.ts). Its lines in live.ts: hunk at 422 (`HEAD_SHARE_BY_MAN`, Donnie headShare 0.8,
+    eyeComfortYawDeg 10; the tip's lines 430 and 431) and hunk at 604 (`lookAtTick` takes the man's share; the tip's
+    line 618). Patch: `b5926/live_at_a_commit/c1c16b694_live_ts_lines.patch`. Whose: the faces' (STATED from the folder
+    and the commit's words; not mine).
+31. With live.ts as at c1c16b694 the held look's upper edge on the eye at the picture's left reads 2.0 at column 581
+    (bar: under 1.3; lamp left out). With the tip's live.ts it reads 1.0 there. One draw each.
+32. This read lays whole versions of the file; the commit's lines were not laid alone on my page's live.ts.

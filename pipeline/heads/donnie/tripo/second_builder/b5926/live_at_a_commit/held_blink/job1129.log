@@ -1,0 +1,20 @@
+start 12:00:48 PM free 2806 MB; drawer ss; tier rough; page 3ee7ed37, 0 files differing; trials: lv_4867c1f2a=src,config!src/world/lights.ts,config/look.json,src/faces/live.ts@4867c1f2a
+lv_4867c1f2a: in the page as on the tip: src config; kept as mine: src/world/lights.ts config/look.json src/faces/live.ts@4867c1f2a; 147 files differing; of the kept, differing from my page: 1 12:00:49 PM
+lv_4867c1f2a n.held.rough.26.ss exit 0 12:01:08 PM
+lv_4867c1f2a wb.held.rough.26.ss exit 0 12:01:28 PM
+lv_4867c1f2a blink.rough.ss exit 0 12:02:25 PM
+lv_4867c1f2a held.rough.26.ss lid_edge exit 0 12:02:30 PM
+lv_4867c1f2a held.rough.26.ss lid_edge_lamp_left_out exit 0 12:02:34 PM
+lv_4867c1f2a pagerows (blink) exit 0 12:02:39 PM
+lv_4867c1f2a: put back; 0 files differing 12:02:39 PM
+trees: j2 0 main-tracked 0 files differing; free 2805 MB; done 12:02:39 PM
+start 12:03:47 PM free 2805 MB; drawer ss; tier rough; page 3ee7ed37, 0 files differing; trials: lv_c1c16b694=src,config!src/world/lights.ts,config/look.json,src/faces/live.ts@c1c16b694
+lv_c1c16b694: in the page as on the tip: src config; kept as mine: src/world/lights.ts config/look.json src/faces/live.ts@c1c16b694; 147 files differing; of the kept, differing from my page: 1 12:03:48 PM
+lv_c1c16b694 n.held.rough.26.ss exit 0 12:04:09 PM
+lv_c1c16b694 wb.held.rough.26.ss exit 0 12:04:30 PM
+lv_c1c16b694 blink.rough.ss exit 0 12:05:30 PM
+lv_c1c16b694 held.rough.26.ss lid_edge exit 0 12:05:34 PM
+lv_c1c16b694 held.rough.26.ss lid_edge_lamp_left_out exit 0 12:05:38 PM
+lv_c1c16b694 pagerows (blink) exit 0 12:05:43 PM
+lv_c1c16b694: put back; 0 files differing 12:05:44 PM
+trees: j2 0 main-tracked 0 files differing; free 2805 MB; done 12:05:44 PM
