@@ -1090,7 +1090,7 @@ export const addsAt = (
   line?: LaughLineContext,
   laughSound?: LaughSound | null,
   wordlessStart?: WordlessStart | null,
-): { adds: Record<string, number>; headYaw: number; headPitch: number; laughSoundActive: boolean } => {
+): { adds: Record<string, number>; headYaw: number; headPitch: number; laughSoundActive: boolean; laughWeight: number } => {
   const adds: Record<string, number> = {};
   const L = liveOf(c);
   const m = world.men[man];
@@ -1105,6 +1105,7 @@ export const addsAt = (
   let headYaw = listen.headYaw;
   let headPitch = 0;
   let laughSoundActive = false;
+  let laughWeight = 0;
   const tailTicks = Math.ceil(LAUGH_TAIL_EASE_SECONDS * c.clock.tickHz);
   const soundLaughRow = laughSound
     ? world.talk.speaking.find(
@@ -1138,6 +1139,7 @@ export const addsAt = (
     headPitch += ls.shake * 3.5 * RAD;
     headYaw += ls.shake * 1.5 * RAD;
     laughSoundActive = true;
+    laughWeight = Math.max(laughWeight, clamp(ls.hold, 0, 1));
   }
   if (!laughSoundActive) {
     // B856 (6): spoken line with a wordless laugh start (`timing.wordlessStart` in manifest.json).
@@ -1159,6 +1161,7 @@ export const addsAt = (
           headPitch += wl.shake * 3.0 * RAD;
           headYaw += wl.shake * 1.2 * RAD;
           laughSoundActive = true;
+          laughWeight = Math.max(laughWeight, clamp(wl.hold, 0, 1));
         }
       }
     }
@@ -1198,6 +1201,7 @@ export const addsAt = (
             }
             add(adds, holdMix, env * byMan.hold);
             add(adds, pulseMix, env * pulse);
+            laughWeight = Math.max(laughWeight, clamp(env, 0, 1));
           }
         }
       } else {
@@ -1217,5 +1221,5 @@ export const addsAt = (
     const brow = clamp(body.brow ?? 0, -1, 1);
     add(adds, brow >= 0 ? L.browUpMix : L.browDownMix, Math.abs(brow));
   }
-  return { adds, headYaw, headPitch, laughSoundActive };
+  return { adds, headYaw, headPitch, laughSoundActive, laughWeight };
 };

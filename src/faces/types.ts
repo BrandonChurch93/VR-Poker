@@ -178,4 +178,6 @@ export interface Face {
   line: { id: string | null; state: LineState; frame: number; closed: boolean; silent: boolean; mood: string | null };
   /** Who has the mouth and the lids at this tick (kit/14, section 6, last point). */
   layers: { mouth: "line" | "live"; lids: "live" | "line-look"; ease: number };
+  /** 0 to 1: active laugh weight alone (sound laugh hold, wordless laugh hold, or speaking-row laugh envelope; 0 at rest/smile/speech). */
+  laughWeight?: number;
 }

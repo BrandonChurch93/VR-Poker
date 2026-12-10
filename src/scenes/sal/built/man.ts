@@ -234,6 +234,17 @@ export const mouthLiftWeight = (step: number, row: Readonly<CigarStepsRow> | und
   const d = Math.min(step - row.out, row.back - 1 - step);
   return d === 0 ? 1 : d === 1 ? 0.5 : 0;
 };
+/** 0 to 1: how much of the extra mouth-hold cigar lift above +3.0 deg remains before take / after return (B5539 (4) / B5569 (7): linear ramp inside mouth hold landing at out-1 over min(6, out-1) steps so s0 === rest and s(out-1)->s(out) is 0.00 mm). */
+export const mouthExtraWeight = (step: number, row: Readonly<CigarStepsRow> | undefined): number => {
+  if (!row || !Number.isFinite(step)) return 1;
+  if (step >= row.out && step < row.back) return 0;
+  if (step < row.out) {
+    const land = row.out - 1;
+    const span = Math.min(6, Math.max(1, land));
+    return Math.min(1, Math.max(0, (land - step) / span));
+  }
+  return Math.min(1, Math.max(0, (step - row.back) / 6));
+};
 
 export interface JoinOptions {
   config: ShowcaseConfig;
@@ -2225,10 +2236,15 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       };
     }
     // 3 and 4.
+    if (own && own.mouthExtraTurnZRad) {
+      own.mouthExtraClipWeight = now.as === "PLAYS" ? mouthExtraWeight(now.step, cigar[now.name]) : 1;
+    }
     applyFace(head, face);
     if (own && own.heldBy === null) {
-      if (!own.rideM) own.node.position.set(own.rest[0], own.rest[1], own.rest[2]);
-      own.node.quaternion.copy(own.restTurn);
+      if (!own.mouthExtraTurnZRad) {
+        if (!own.rideM) own.node.position.set(own.rest[0], own.rest[1], own.rest[2]);
+        own.node.quaternion.copy(own.restTurn);
+      }
       own.node.scale.copy(own.restSize);
     }
     order.push("applyFace");
