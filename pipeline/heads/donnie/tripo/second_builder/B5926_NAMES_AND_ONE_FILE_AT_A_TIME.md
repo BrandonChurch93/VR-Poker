@@ -549,3 +549,10 @@ picture's left.
     on 3d532969, in the page's files, not in the head's. Not mended; no bar moved.
     NOT read on 3d532969: the laugh's and the speech's rows; the film's held look and blink on gl. STATED from point 44: no
     file of Donnie's they read differs between the two commits.
+
+51. (2:26 PM MT, Dec 10; job 1146; MEASURED) The laugh's lid rows on gl, rough and film, 26.3 and 13.3, the standing pair, drawn
+    anew on the scratch tree of the tip at 3d532969 by the parts script of jobs 1096 and 1097: 8 reports of 8 read as their
+    committed ones of bfa3d3fa (b5910/): each named still and each marked still has the same sha256, the eyes' cells are the
+    same and every other field but the checkout is the same. Reports: b5926/new_tip_3d532969/laugh_gl/. A read; no head file
+    changed, no page file mended, nothing committed to the tip, no bar moved. NOT read on 3d532969: the speech's rows; the
+    film held look and blink on gl; the corner's black and the ear's rows.

@@ -1,0 +1,85 @@
+{
+ "says": "the laugh lid rows on gl: reports drawn on the scratch tree of the tip at 3d532969 beside the committed reports drawn on bfa3d3fa (second_builder/b5910)",
+ "rows": [
+  {
+   "report": "laugh.rough.26.gl.lid_edge.json",
+   "checkoutNew": "3d532969e4cbbdee711ac2e2ff9962a75e84be64",
+   "checkoutOld": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "headSame": true,
+   "namedStillSame": true,
+   "markedStillSame": true,
+   "eyesSame": true,
+   "everyOtherFieldSame": true
+  },
+  {
+   "report": "laugh.rough.26.gl.lid_edge_lamp_left_out.json",
+   "checkoutNew": "3d532969e4cbbdee711ac2e2ff9962a75e84be64",
+   "checkoutOld": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "headSame": true,
+   "namedStillSame": true,
+   "markedStillSame": true,
+   "eyesSame": true,
+   "everyOtherFieldSame": true
+  },
+  {
+   "report": "laugh.rough.13.gl.lid_edge.json",
+   "checkoutNew": "3d532969e4cbbdee711ac2e2ff9962a75e84be64",
+   "checkoutOld": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "headSame": true,
+   "namedStillSame": true,
+   "markedStillSame": true,
+   "eyesSame": true,
+   "everyOtherFieldSame": true
+  },
+  {
+   "report": "laugh.rough.13.gl.lid_edge_lamp_left_out.json",
+   "checkoutNew": "3d532969e4cbbdee711ac2e2ff9962a75e84be64",
+   "checkoutOld": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "headSame": true,
+   "namedStillSame": true,
+   "markedStillSame": true,
+   "eyesSame": true,
+   "everyOtherFieldSame": true
+  },
+  {
+   "report": "laugh.film.26.gl.lid_edge.json",
+   "checkoutNew": "3d532969e4cbbdee711ac2e2ff9962a75e84be64",
+   "checkoutOld": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "headSame": true,
+   "namedStillSame": true,
+   "markedStillSame": true,
+   "eyesSame": true,
+   "everyOtherFieldSame": true
+  },
+  {
+   "report": "laugh.film.26.gl.lid_edge_lamp_left_out.json",
+   "checkoutNew": "3d532969e4cbbdee711ac2e2ff9962a75e84be64",
+   "checkoutOld": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "headSame": true,
+   "namedStillSame": true,
+   "markedStillSame": true,
+   "eyesSame": true,
+   "everyOtherFieldSame": true
+  },
+  {
+   "report": "laugh.film.13.gl.lid_edge.json",
+   "checkoutNew": "3d532969e4cbbdee711ac2e2ff9962a75e84be64",
+   "checkoutOld": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "headSame": true,
+   "namedStillSame": true,
+   "markedStillSame": true,
+   "eyesSame": true,
+   "everyOtherFieldSame": true
+  },
+  {
+   "report": "laugh.film.13.gl.lid_edge_lamp_left_out.json",
+   "checkoutNew": "3d532969e4cbbdee711ac2e2ff9962a75e84be64",
+   "checkoutOld": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "headSame": true,
+   "namedStillSame": true,
+   "markedStillSame": true,
+   "eyesSame": true,
+   "everyOtherFieldSame": true
+  }
+ ]
+}
