@@ -1,0 +1,57 @@
+THE DRAWN CARD'S WAY THROUGH A STANDING THING: THE BARS AS WORDS, BEFORE ANY BUILD
+table_builder_twenty, Dec 10, 2026, 2:27 AM MT. No build. Not ruled by the lead; his to strike or change.
+A sibling of D1 (dealway.bar.words.txt, 832a1d05), which reads the world's place. This reads what is drawn.
+
+WHAT WAS READ (see.count.rough.print.txt, 15fb658c; MEASURED on 49025ee7, night.first, seed 3, the men built)
+  On a page with the men's bodies a dealt card is not drawn where the world has it. It is drawn by the reader
+  of a hand's steps (src/scenes/table/handsteps.ts, placeOnMove): in Sal's hand until he lets go, then on a
+  straight line from his hand to its landing place, slowing (goAt: every coordinate by the same share, the
+  height too). The first card to the player's first place, landing at (-148, 418) mm, height 740.1 mm:
+    tick   drawn at (mm)             over its landing height   from the ashtray's axis   from the roll's middle (x, z)
+    4,342  (-86.4, 764.0, 126.4)     23.9 mm                   86.0 mm                   85.6, -165.6
+    4,344  (-97.1, 759.8, 177.0)     19.7 mm                   55.1 mm                   74.9, -115.0
+    4,346  (-106.8, 756.1, 222.8)    16.0 mm                   60.9 mm                   65.2, -69.2
+    4,348  (-115.4, 752.7, 263.8)    12.6 mm                   89.6 mm                   56.6, -28.2
+    4,350  (-123.0, 749.8, 299.9)     9.7 mm                   121.4 mm                  49.0, 7.9
+    4,352  (-129.7, 747.2, 331.3)     7.1 mm                   151.0 mm                  42.3, 39.3
+    4,354  (-135.3, 745.1, 357.8)     5.0 mm                   176.6 mm                  36.7, 65.8
+  By files: the ashtray stands at (-152, 182) mm, 69 mm in radius, 30 mm high; roll.You.0 at (-172, 292) mm,
+  66 mm along x, 54 mm along z, 54 mm high; a card is 63.5 by 89 mm. So on ticks 4,344 and 4,346 the card's
+  own middle is inside the ashtray's outline and 10 to 14 mm under its top, and on ticks 4,348 to 4,354 the card's
+  middle is 23.6 to 3.7 mm from the roll's end in x, less than a card's half width of 31.75 mm, and 41 to 49 mm
+  under its top.
+  In the picture the card's outline lies in the ashtray's on ticks 4,342 to 4,350 (1,520, 3,452, 4,247, 2,595
+  and 355 px) and in the roll's on ticks 4,346 to 4,354 (99, 801, 1,819, 1,728 and 451 px).
+  The second reckoning of the three reckoned columns: python, from the print's places and the files' places.
+
+THE BARS
+D2  night.first, seed 3, the three men built, every tick drawn, ticks 1 to 5,300. On no tick is a point of a
+    card that is drawn on a man's move (riding in his hand or going on from it) inside the outline, seen from
+    above, of a thing that stands on the table in no hand, is no card and is on no way itself, while the point
+    is over that thing's underside and more than 0.5 mm under its top. The nine points of D1, at the drawn
+    place and the drawn turn. Read against every such thing, of every kind and owner.
+D3  Every such way of those ticks ends on the tick it ends on today and at the place and turn it ends at
+    today, to 0.01 mm and 0.01 degrees. The landing's sound is on the tick it is on today.
+D4  No drawn step over 60 mm, the height's part counted: tests/table.loosesteps unedited and green; touchtick,
+    touchlate, handsteps and turnshort green.
+D5  The world is not touched: seed 3's and seed 2's whole nights, one line for every event and every end of a
+    way, the same bytes before and after; twonights green.
+D6  A way that goes over no standing thing is drawn as today on every tick, to 0.01 mm. The count of ways
+    drawn otherwise is printed with the thing each one went through before.
+D7  The 14 files of the fan's read, passed and failed per file, the same before and after but for the new row.
+
+WHAT THE ROWS WOULD NOT READ: a card's edge between the nine points; the world's own place (D1); seeds other
+than 3 for D2; a thing the player has moved into the way; the film; the headset: UNKNOWN.
+
+FORECAST, for a way that lifts over what stands under it (the six lines of my 12:27 AM mail)
+  The ashtray: can be met. It is 30 mm high and 236 mm short of the landing place.
+  The roll: can be met only with a steep end. The roll's far edge is 27 mm past its middle and a card's
+  hindmost point 44.5 to 54.6 mm behind its own (its turn then is UNKNOWN), so the card's middle is 71.5 to
+  81.6 mm past the roll's middle, 44.4 to 54.5 mm short of landing, before a point of it may come under the
+  roll's top. It then falls 54 mm over those 44.4 to 54.5 mm: 45 to 51 degrees, a way of 70 to 77 mm, which
+  D4's 60 mm holds to two ticks or more.
+  The other ways out are not mine to choose: the roll's standing place or the first card place's, which are
+  bars of the lay-out; or a card that lands short and slides. None is built or proposed here.
+  D3, D5, D6, D7: no change forecast, since the reader draws and writes nothing in the world.
+
+IF A BAR IS NOT MET: numbers only, in the mail; the bars stay as written here; the trial stays on scratch.
