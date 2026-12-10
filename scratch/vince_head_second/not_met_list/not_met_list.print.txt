@@ -41,6 +41,29 @@ II. EXPECTED FAILURES OF THE HEAD'S TEST (5 on the placed pair)
 10. The laugh's opening from the front near his left corner against F2's (lead's B1804 (2)), BOTH tiers, bar within 0.02: film 0.105
     at 0.04 of the width (F2 0.065) and 0.143 at 0.076 (F2 0.112); rough 0.112 and 0.152. [fd964a78; row 865]
 
+II-b. ADDED IN THE SECOND WRITING (10:41:23 PM MT; lines 1 to 18 are not renumbered): EXPECTED FAILURES IN THE FACES' OWNER'S TEST FILES
+THAT NAME VINCE'S HEAD. The rows' names are READ OF CODE in the gate's tree a47f466e; by the gate none of them is red on the placed
+pair (a row marked it.fails that met its bar would print red). The numbers are the placed pair's gate log's own lines, copied into
+gate_placed.vince_lines.txt [10a9192c, on scratch/vince_head_second-tools]. By the rule of the order they belong in II.
+19. The eye's ray from the ball's middle through the painted disc misses the look's point (B2575 (3)), BOTH tiers, bar within 2
+    degrees: film at rest L 15.03, R 16.98, at tick 64 L 14.66, R 15.54; rough at rest L 14.34, R 19.13, at tick 64 L 14.34, R 17.35.
+    [10a9192c; tests/faces.eye-disc-drawn.test.ts row 622]
+20. The two eyes' disc shares at tick 64 looking at You (B3107), BOTH tiers, bar within 0.050: film 0.567 and 0.453, apart 0.114;
+    rough 0.561 and 0.446, apart 0.115. (The test's own note splits it between the head and src/faces/live.ts: STATED in the file.)
+    [10a9192c; tests/faces.eye-disc-drawn.test.ts row 666]
+21. The eye opening's shape in the laugh, Vince (bar: greatest height no more than 1.15 of the pupil's column): the log prints
+    maxH/pupil film L 1.08, R 1.20; rough L 1.18, R 1.20 (line "B1252 Vince film laugh" and "rough laugh").
+    [10a9192c; tests/faces.laugh-shapes.test.ts rows 193-194]
+22. Vince's laugh brows into F2's band [-0.0935, -0.0535] IOD on both tiers (B1392 (4), B1527 (4); the row's own words: "owed by
+    Vince's head builder"). The placed pair's numbers: UNKNOWN, the log prints none. [tests/faces.laugh-shapes.test.ts row 239]
+23. Vince's laugh peak chin drop and teeth rows gap inside their bands on both tiers (B1493 (4), B1550 (3)). Numbers: UNKNOWN,
+    the log prints none for this row. [tests/faces.laugh-shapes.test.ts row 114]
+24. Vince against F2's lower-lid squeeze (B1231 (1): ratio 0.382 to 0.582, lower no less than 0.39, upper no more than 0.20). The log
+    prints rat film L 0.444, R 0.370; rough L 0.407, R 0.370; which part of the row fails is not read by me. UNKNOWN.
+    [10a9192c; tests/faces.laugh-shapes.test.ts row 81]
+25. Vince (C6.21): peak lid opening in [0.382, 0.582], brow direction, lower lid and cheek lift. The log prints pic rat film L 0.444,
+    R 0.370; rough L 0.407, R 0.407; which part fails is not read by me. UNKNOWN. [10a9192c; tests/faces.laugh-squeeze.test.ts rows 343-344]
+
 III. BARS OF COMMITTED PRINTS, NO TEST ROW
 11. upper_lip_red_row.py at rest: film U1 12 columns with none against no more than 4, U3 7 with none and middle 0.0 against no more
     than 2 and no less than 1.0; rough U1 18, U2 middle 0.0 against 2.0 to 4.0, U3 9 and 0.0. [246ee094 upper_lip_red_row.print1.txt on
@@ -100,7 +123,9 @@ V. TRIALS THAT STAND UNPLACED (each line is the subject of its branch's last com
     agent/head-vince-pins-placed and agent/head-vince-rest-lips-close hold no commit that agent/head-vince b79ccfcb does not hold (0 ahead).
 
 WHAT THIS LIST DOES NOT HOLD, said by name
-  - The gate's other expected failures (19 in all on the gate; 5 are the head's own, lines 8 to 10): not read by name here. UNKNOWN.
+  - CORRECTED in the second writing: the placed pair's gate counts 20 expected failures (way (a)'s gate 19, row A turned), not 19 as
+    the first writing said. 5 are the head's own (lines 8 to 10); 9 or more are lines 19 to 25 below (two tiers each in 19 and 20);
+    the rest name the men's bodies, the shop and Sal and are not read by name here. UNKNOWN.
   - The two rows of Sal's among the gate's 14 red (faces.downward-head-cap, faces.sal-laugh-eye-arch): not this head's.
   - Items 13 and 20 to 23 of Report 104: no name is written from memory; none of the five is drawn (B5630 (4)).
   - A look: no line above says how anything looks.
