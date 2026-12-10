@@ -1,0 +1,35 @@
+THE PACED FIRST STEPS LEFT WITHOUT A KIND, AND THE STEPS OVER THE WIDENING BY THE DRAWN POSE: A READ OF THE STEP LINES, NO RUN, NO BUILD.
+Men's glass and holds builder, 1:53 AM MT, Dec 10, 2026. Headset: UNKNOWN by name. Beside first12.which.words.txt, shortwalk.read.txt and
+shortwalk.sister.txt, which stay as they are. From the trial's own step lines of five nights (seeds 2, 1987, 1, 3, 4; the trial
+9e098956bdee5bcdac8c26c4fdcfb128607a9099; 265,122 whole-step lines), by probes/firstrest.py.txt and probes/beforesteady.py.txt: counts, not
+proofs. No cause is named in code for any of them; what is said is what the lines hold.
+
+1. THE 26 (the step before paced; the turn before neither its drawn turn nor its turn without the walk):
+   14  after a laugh: off the drawn turn by 0.0030 to 0.0082 degrees. None over the widening.
+    7  the step before drawn on a sip's pose: off 0.0684 to 7.0603 degrees, the middle 0.3015. None over the widening. The two furthest: Donnie
+       seed 4 tick 123872 (7.0603) and Donnie seed 1 tick 22900 (6.7114): the sip's drawn turn was 0.0000 and the turn before stands near the
+       turn handed on there (0.1232 against 0.1404 rad; 0.1171 against 0.1349 rad).
+    3  after idle (0.0000 to 0.0176), 1 after shoot his cuffs (0.0698), 1 after eat a peanut (under 0.0001). None over.
+2. THE 59 (the step before not paced; the turn before not its drawn turn):
+   52  the step before drawn on a sip's pose: off 0.0125 to 0.2036 degrees, the middle 0.0129. 1 over the widening: Vince seed 4 tick 70504 idle.0.
+    7  after idle: off up to 0.1012 degrees. 1 over the widening: Vince seed 2 tick 8188 show his cards.0.
+3. EVERY PACED STEP OVER ITS WIDENING ON THE FIVE NIGHTS, 219 (81 on seeds 2 and 1987, 63 on seeds 1 and 3, 75 on seed 4), sorted by the DRAWN
+   POSE and not by the action's name alone:
+   182  inside a sip (the action is a sip).
+    26  an action's first step that is not a look's start.
+     4  a look's start (each of the 4 is also its action's first step).
+     5  a cut sip's own steps home: the action is another, the drawn pose is still the sip's. Donnie seed 4 ticks 123876 to 123888 (1.9657,
+        1.8572, 1.2788, 0.3029 over 0.25) and Vince seed 3 tick 74480 (0.2760 over 0.25). My reader in shortwalk.read.txt and
+        shortwalk.sister.txt sorted by the action's name and put these 5 under "other"; they are a sip's steps, which the walk's words in
+        the man.ts leave to the sip's own pace. Said here; those prints stay.
+     2  other: Vince seed 3 tick 47476 (0.2801 over 0.25) and Donnie seed 4 tick 84740 (0.3071 over 0.25), both idle.0. On both, MEASURED: the
+        turn before is not the same on that step as on the step before it in the same action (it moved 0.0301 and 0.0571 degrees).
+4. THE TURN BEFORE NOT STEADY INSIDE ONE ACTION: of 120,268 pairs of paced steps one after the other in one action, the turn before differs
+   between the two on 57 (in 56 actions). The later step is over its widening on 2 of them (the 2 above).
+   21  the look changed between the two. 10 of them in the night's first action, begun on tick 0: Vince tick 92, 4.5072 degrees, and Donnie
+       tick 116, 0.4676 degrees, on each of the five nights; the step itself moved 0.0000. 11 in a later action: by under 0.0001 to 1.0000
+       degrees (the furthest Donnie seed 4 tick 32968, idle.0 step 15: 1.0000; that step moved 1.5000, its widening).
+    8  the look the same, a sip's pose on one of the two: 0.0771 to 6.7114 degrees.
+   28  the look the same, the same clip, no sip's pose: under 0.0001 to 0.1241 degrees, the middle 0.0254.
+   The trial was made so that the turn before no longer changes when the look does. On these five nights it still does on 21 pairs. Whether
+   the 11 in a later action lack a kept look or are read another way: NOT READ.

@@ -1,0 +1,29 @@
+# A COUNT from the trial's steps files (no run): where the turn before differs between two paced steps one after the other in one action.
+import gzip,math,collections
+DEG=180/math.pi
+SETS=[('/tmp/scratch/p27/steps/trial',(2,1987)),('/tmp/scratch/p37/steps13/s13trial',(1,3)),('/tmp/scratch/p37/stepsis/sis4trial',(4,))]
+rows=[]; n=0
+for D,seeds in SETS:
+    for seed in seeds:
+        for who in ('Vince','Donnie'):
+            R=[l.rstrip('\n').split('|') for l in gzip.open(f'{D}/rough.{seed}.{who}.steps.gz','rt') if l.strip()]
+            for i in range(1,len(R)):
+                a,b=R[i-1],R[i]
+                if a[2]!=b[2] or not a[7] or not b[7]: continue
+                n+=1; d=abs(float(a[7].split()[1])-float(b[7].split()[1]))*DEG
+                if d>1e-6:
+                    band=float(b[7].split()[2]); wide=0.25 if band*DEG<=2.0+1e-6 else 1.5
+                    mv=abs(float(b[5])-float(a[5]))*DEG
+                    step=(int(b[0])-int(b[2]))//4
+                    pa=a[4].split('.action.')[-1]; pb=b[4].split('.action.')[-1]
+                    rows.append((d,who,seed,int(b[0]),b[1],step,a[3]!=b[3],pa,pb,mv,wide))
+C=collections.Counter()
+for r in rows:
+    k=('the look changed between the two' if r[6] else 'the look the same')+' | '+('the drawn pose changed clip' if r[7].split('@')[0]!=r[8].split('@')[0] else 'the same clip')+' | '+('a sip\'s pose' if r[8].startswith('sip.') or r[7].startswith('sip.') else 'no sip\'s pose')
+    C[k]+=1
+print(f'pairs {n}; the turn before differs on {len(rows)}')
+for k,v in sorted(C.items()): 
+    ds=sorted(r[0] for r in rows if (('the look changed between the two' if r[6] else 'the look the same')+' | '+('the drawn pose changed clip' if r[7].split('@')[0]!=r[8].split('@')[0] else 'the same clip')+' | '+('a sip\'s pose' if r[8].startswith('sip.') or r[7].startswith('sip.') else 'no sip\'s pose'))==k)
+    print(f'{v:3d}  {k}: by {ds[0]:.4f} to {ds[-1]:.4f} deg, the middle {ds[len(ds)//2]:.4f}')
+st=collections.Counter(r[5] for r in rows); print('by the step of the action the later one is:', sorted(st.items()))
+open('/tmp/scratch/p37/beforesteady.rows.txt','w').write('\n'.join(f'{r[1]} seed {r[2]} tick {r[3]} {r[4]} step {r[5]}: the turn before moved {r[0]:.4f} deg; look changed {r[6]}; drawn on {r[7]} then {r[8]}; the step moved {r[9]:.4f} over {r[10]:.2f}' for r in sorted(rows,reverse=True))+'\n')
