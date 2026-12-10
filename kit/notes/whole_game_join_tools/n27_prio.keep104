@@ -1,0 +1,7 @@
+stamp "PR104 begins: B5835 (2): the per-unit table on bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 before the lay: drawlines rough, drawlines film, glmem --all (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+T0=$(date +%s); VRPOKER_AGENT=whole_game_joiner node pipeline/look/bench/whole_game_join1/drawlines.mjs --tier rough > /tmp/s4_dl_rough.log 2>&1; stamp "S4 drawlines rough exit $? ($(( $(date +%s) - T0 )) s; free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+sleep 10
+T0=$(date +%s); VRPOKER_AGENT=whole_game_joiner node pipeline/look/bench/whole_game_join1/glmem.mjs --all --out out/work/glmem.all.json > /tmp/s4_glmem.log 2>&1; stamp "S4 glmem --all exit $? ($(( $(date +%s) - T0 )) s; free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+sleep 10
+T0=$(date +%s); VRPOKER_AGENT=whole_game_joiner node pipeline/look/bench/whole_game_join1/drawlines.mjs --tier film > /tmp/s4_dl_film.log 2>&1; stamp "S4 drawlines film exit $? ($(( $(date +%s) - T0 )) s; free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+stamp "PR104 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"

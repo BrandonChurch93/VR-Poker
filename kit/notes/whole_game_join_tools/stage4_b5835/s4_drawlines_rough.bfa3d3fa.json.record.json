@@ -1,0 +1,34 @@
+{
+  "made": "Dec 10, 2026, 5:49 AM MT",
+  "agent": "whole_game_joiner",
+  "commit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "whole-game join: the draws of one frame from the seat, line by line",
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "view": "room.v1",
+  "preset": "hand.before-draw",
+  "frame": 33,
+  "helpPressedAtTick1": false,
+  "ui": {
+    "captionsUp": 0,
+    "captions": [],
+    "helpOpen": false
+  },
+  "samples": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}

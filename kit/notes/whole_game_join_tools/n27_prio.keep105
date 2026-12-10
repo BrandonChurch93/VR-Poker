@@ -1,0 +1,5 @@
+stamp "PR105 begins: drawlines rough on the tip 1713e7ab4d53fb29803702c0f482b4a38b4666b4, to lay beside bfa3d3fa's (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step 1713e7ab4d53fb29803702c0f482b4a38b4666b4 l_t77_dl_co1713 none
+T0=$(date +%s); VRPOKER_AGENT=whole_game_joiner node pipeline/look/bench/whole_game_join1/drawlines.mjs --tier rough > /tmp/s4_dl_rough_1713.log 2>&1; stamp "S4 drawlines rough on 1713e7ab exit $? ($(( $(date +%s) - T0 )) s; free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t77_dl_cobfa none
+stamp "PR105 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"

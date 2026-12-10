@@ -1,0 +1,16 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Error: drawlines: a still was drawn with 16 samples; it counts one
+    at raw (eval at evaluate (:370:30), <anonymous>:59:35)
+    at eval (eval at evaluate (:370:30), <anonymous>:62:5)
+    at async <anonymous>:381:23
+    at /home/user/workspace/VR-Poker/pipeline/look/bench/whole_game_join1/drawlines.mjs:50:26 {
+  log: []
+}
+
+Node.js v20.20.2
