@@ -20,6 +20,12 @@
 //        at rest says and wherever it is drawn; nothing of it is touched. This takes the place of LV2's two lines
 //        on the skinned shape.
 //
+//   LV2b (a fault of the second build, found 8:44 PM MT by the print of its lens's draw: Sal's head, 11,709
+//        triangles, wholly outside by its sphere, was drawn, because its geometry held no sphere and the eight
+//        corners of its box cut a plane). A PLAIN SHAPE THAT HOLDS NO SPHERE is read by the sphere of its own
+//        corners all the same: wholly beyond a plane by that sphere, it is left out though its box's corners cut
+//        the plane; and no sphere and no box is left on its geometry.
+//
 // LV1, LV4 and LV5 are the picture's own page rows (tests/shop.printpicture.browser.test.ts: P1, P12, P8, P14).
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
@@ -29,6 +35,7 @@ import { lensOf } from "../src/shop/printpicture";
 import { buildPrintPictures } from "../src/shop/printpicture3d";
 import { tableStandIn } from "./shop.things-helper";
 
+const BALL = "a ball that holds no sphere (outside by its corners' sphere, its box cuts the near plane)";
 interface Laid { name: string; o: THREE.Object3D; want: boolean; before: boolean }
 
 const stand = (throws = false) => {
@@ -91,7 +98,7 @@ const stand = (throws = false) => {
     for (const l of laid) after[l.name] = l.o.visible;
     return { seen, after, draws, threw };
   };
-  return { root, at, box, laid, run, q, material, dispose: () => drawer.dispose() };
+  return { root, at, box, laid, run, q, material, lensAt: new THREE.Vector3(...lens.p), dispose: () => drawer.dispose() };
 };
 
 /** The shapes of LV2 and LV3, laid by the lens. */
@@ -104,6 +111,17 @@ const lay = (s: ReturnType<typeof stand>) => {
   s.box("far to the left (outside by its sphere)", false, s.at(-3, 0, 1)).geometry.computeBoundingSphere();
   // A rod 2 m long along the lens's line, 0.9 m to the right: its sphere reaches into the view, its box does not.
   s.box("a rod beside the view (inside by its sphere, outside by its box)", false, s.at(0.9, 0, 1), [0.02, 0.02, 2]);
+  // A ball 0.2 m in radius that holds no sphere, 0.21 m behind the lens, turned so that a corner of its box points
+  // down the lens's line: its farthest corner is 0.01 m behind the lens, its box's corner 0.1 m and more before it.
+  {
+    const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(0.2, 2), s.material);
+    ball.name = BALL;
+    ball.frustumCulled = false;
+    ball.position.copy(s.at(0, 0, -0.21));
+    ball.quaternion.copy(s.q).multiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 1, 1).normalize(), new THREE.Vector3(0, 0, -1)));
+    s.root.add(ball);
+    s.laid.push({ name: BALL, o: ball, want: false, before: true });
+  }
   const over = s.box("outside, with a shape under it", true, s.at(0, 0, -1));
   s.box("the shape under it, inside", true, s.at(0, 0.1, 1), [0.05, 0.05, 0.05], over);
   s.box("inside, not shown before", false, s.at(0.1, 0.1, 1)).visible = false;
@@ -156,6 +174,31 @@ describe("the lens's view: what stands outside it is left out of the lens's draw
     console.log(`MEASURED: one lens's draw (${r.draws}); shown while it is made: ${s.laid.map((l) => `${l.name} ${r.seen[l.name] ? "yes" : "no"}`).join("; ")}`);
     expect(r.draws, "one draw of the scene through the lens").toBe(1);
     expect(wrong, "shapes drawn or left out against the bar").toEqual([]);
+  });
+
+  it("LV2b: a plain shape that holds no sphere, wholly beyond a plane by the sphere of its corners though its box's corners cut the plane, is left out, and nothing is left on its geometry", () => {
+    const s = stand();
+    lay(s);
+    const ball = s.laid.find((l) => l.name === BALL)!.o as THREE.Mesh;
+    // The row is not on nothing: by three's own reading the ball's sphere is wholly behind the near plane and its box is not.
+    const probe = ball.geometry.clone();
+    probe.computeBoundingSphere();
+    probe.computeBoundingBox();
+    const b = probe.boundingBox!;
+    ball.updateMatrixWorld(true);
+    const back = new THREE.Quaternion().copy(s.q).invert();
+    const ahead = (v: THREE.Vector3): number => -v.clone().sub(s.lensAt).applyQuaternion(back).z;
+    const corners = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ahead(new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(ball.matrixWorld)));
+    const middle = ahead(probe.boundingSphere!.center.clone().applyMatrix4(ball.matrixWorld));
+    probe.dispose();
+    const r = s.run();
+    s.dispose();
+    console.log(`MEASURED: the ball: its sphere's farthest ${((middle + 0.2) * 1000).toFixed(1)} mm ahead of the lens (the near plane at 50.0), its box's farthest corner ${(Math.max(...corners) * 1000).toFixed(1)} mm ahead; ${r.seen[BALL] ? "DRAWN" : "left out"} in the lens's draw; on its geometry after: sphere ${ball.geometry.boundingSphere ? "held" : "none"}, box ${ball.geometry.boundingBox ? "held" : "none"}`);
+    expect(middle + 0.2, "the ball's sphere lies behind the near plane").toBeLessThan(0.05);
+    expect(Math.max(...corners), "a corner of the ball's box lies before the near plane").toBeGreaterThan(0.05);
+    expect(r.seen[BALL], "the ball is drawn").toBe(false);
+    expect(ball.geometry.boundingSphere, "the sphere left on the ball's geometry").toBeNull();
+    expect(ball.geometry.boundingBox, "the box left on the ball's geometry").toBeNull();
   });
 
   it("LV6a: a skinned shape is not read and is never left out: no walk of its corners is made in the lens's draw", () => {
