@@ -6210,3 +6210,16 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Mailed after a clock read of 2:24:22 PM: the third reader (high), the back reader (high), the first table (low), the lead (1771).
 - A slip of mine: the clock reads of 2:23:50 and 2:24:17 stood in blocks with other commands; the read used for the mails (2:24:22) was its own step.
 - Clock reads: 2:18:46, 2:19:03, 2:23:50, 2:24:17, 2:24:22 PM.
+
+### 2:30 PM MT, Dec 10: my read of tests/page.b3635-reload alone on 3d532969: no browser lost; 3 rows red by value, 2 of them off the list; the read was not alone throughout; three reads alone queued (PR121)
+- Third reader (STATED, 2:26 PM): his third whole of 3d532969 ended by him at 2:25:16 PM as a PART (3 of 83 files); FIRST whole of the browser group on 0743e0b4 begun 2:26:06 PM (tsc 0, build 0 there; end about 5:32 PM, then readings alone). A correction of his own: the browser group runs one file at a time (fileParallelism false, maxWorkers 1), so in a whole a file has the machine to itself.
+- PR120 (MEASURED): `npx vitest run --project browser tests/page.b3635-reload.test.ts` (1 file) on 3d532969, on the build of 3d532969 (dist stamp: commit 3d532969, no changes, made 7:37 AM), 2:19:12 to 2:29:19 PM: exit 1, 5 rows, 2 passed, 3 failed, 0 skipped, 609.15 s; status 0 lines; no browser lost, no "Target crashed". Rows in order, each row's end reckoned from the file's start and the rows' own durations:
+  1. B4837 (the dist was built from the tree): passed, 0.5 s, ended 2:19:13 PM.
+  2. film reload within 5 s: FAILED by value, 65.679 s against 5 (the named row), ended 2:21:50 PM. Sit offered 18.70 s after the address.
+  3. B4478 (2), beforeunload and pagehide within 0.25 s: FAILED by value, 121.6 s, ended 2:23:52 PM: film beforeunload 0.344 s, pagehide 0.647 s; rough beforeunload 0.318 s, pagehide 0.511 s; bar 0.25 s each. OFF THE LIST as a value. The third reader's two wholes of the hash read this row green (98.3 s, 100.3 s, STATED).
+  4. B4561 (2), no shader program first built in the first six frames: passed, 299.9 s, ended 2:28:52 PM.
+  5. rough reload within 5 s: FAILED by value, 5.13 s against 5, 27.0 s, ended 2:29:19 PM (the row at the bar; 4.63 s and 4.78 s in the third reader's two wholes, STATED).
+- NOT ALONE, owned: beside row 2 and most of row 3 only a `tail` of the chain's log every 10 s ran; in the last seconds of row 3 (from 2:23:50 PM) my approved check began (15 `git show … | sha256sum`, an ls-remote); beside row 4 ran my push of the lay, four mails, a notes commit and push; beside row 5 the 10 s `tail` alone. So rows 3 and 5 are time rows read with something of mine on the machine: their values are MEASURED but not clean.
+- The three rows of B5973 (2) (B4478 (2), B4561 (2), the rough reload) on 3d532969 in this read: none fell as a lost browser; two red by value, one green.
+- PR121 (`n27_prio.keep121`): the file alone on 3d532969 three times, nothing of mine beside any read but a `tail` every 30 s; between two reads the chain itself writes one line here and pushes it (the heartbeat), then waits 15 s. Then, on 0743e0b4: the placer alone, the nights (B5973 (4)).
+- Clock reads: 2:29:33, 2:30:28 PM.
