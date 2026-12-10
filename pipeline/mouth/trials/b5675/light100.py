@@ -30,3 +30,18 @@ for k in np.argsort(-sz) + 1:
     print(f"      px to the nearest px that is not all lining: least {dd.min():.1f}, middle {np.median(dd):.1f}, greatest {dd.max():.1f}; that px's greatest part other than lining: " + ", ".join(nk) + f"; of the group's px within 2 px of it {int((dd <= 2).sum())}")
     cause = "THE SHAPE (the faces point another way)" if ang >= 20 else ("THE STILL'S BLUR OF A PART BESIDE (likelier; not shown)" if np.median(dd) <= 2 else "UNKNOWN by these cuts"); print(f"      by the cuts of WORDS_c2.md (angle 20 degrees or more; else middle distance 2 px or under): {cause}")
 print("the lamp's place is not read here: 'facing the lamp' is not printed")
+# ADDED after the first run (light100.first.out), one addition, pushed before the rerun; nothing above is changed. Why: (i) the first print's depth line says "mm" on
+# a number that is in metres (1.2 and 1.2): a wrong label, owned; the depth is printed here in mm. (ii) "the still's blur of a part beside" was called by nearness
+# alone; here each such group's colour is read as the surround's lining mixed with the nearest part's own colour: if the three channels give one share, a mix fits.
+print("==== ADDED: depth in mm, and each LIGHT group of 3 px or more as a mix of its surround and the part beside")
+own = {k: np.median(a.F[a.sh[:, :, k] == 16], 0) for k in range(7) if (a.sh[:, :, k] == 16).sum() >= 30}; print("   the parts' own px, middle colour: " + "; ".join(f"{KN[k]} {rgb(q)}" for k, q in own.items()))
+for k in np.argsort(-sz) + 1:
+    m = lab == k
+    if m.sum() < 3: continue
+    sur = ndi.binary_dilation(m, structure=E8, iterations=20) & linm & ~mark; base = np.median(a.F[sur], 0); p = a.F[m].mean(0); ny, nx = iy[m], ix[m]; nk = int(np.bincount(a.sh[ny, nx][:, :6].argmax(1), minlength=8).argmax()); edge = a.F[ny, nx].mean(0)
+    s = f"   {int(m.sum())} px at {where(m)}: mean {rgb(p)}, the surround's middle {rgb(base)}; the nearest not-all-lining px (mostly {KN[nk]}) read {rgb(edge)}"
+    for nm, q in ((f"{KN[nk]}'s own colour", own.get(nk)), ("those nearest px' colour", edge)):
+        if q is None: continue
+        fr = (p - base) / np.where(np.abs(q - base) < 1, np.nan, q - base); s += f"; as a mix with {nm}: shares " + ", ".join(f"{x:.2f}" for x in fr) + f" (spread {np.nanmax(fr) - np.nanmin(fr):.2f})"
+    if zc is not None: s += f"; depth from the eye: the group {np.median(zc[m]) * 1000:.1f} mm, the surround {np.median(zc[sur]) * 1000:.1f} mm"
+    print(s)
