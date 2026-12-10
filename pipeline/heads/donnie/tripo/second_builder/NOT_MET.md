@@ -3497,3 +3497,25 @@ The film ears stay NOT MET by name on ecafd11e (12 and 8 of his seen points over
 is moved; no film byte changed. What the passes say (by the print): the 7 px at his left ear lie where the head triangle in
 front has no moved corner, so holds on the moved places from the seat do not reach them; the 1 px at his right ear stood at
 430 through all 16 passes while one place's move was multiplied by 0.75 sixteen times. UNKNOWN: which move brings those px.
+
+## 3:29 PM MT, Dec 10: two more counts, words pushed BEFORE they run; NO build: QH3 with places as a float32 file holds them; RH3 on the rough ears
+
+ONE (job 1153), the rough hairline: at 3:10 PM it stood UNKNOWN whether a file written in float32 reads as the float64 count
+on the cell that stands as standing (482 against 482). The count, in words: rule QH3 is counted again as at 3:10 PM (the same
+code, copied); then each moved point's place is rounded as a glb holds it (the place less the head node's translation, in
+metres, as a float32) and all five bars of 4:12 AM, not moved, are read on the rounded places. A point QH3 does not move
+keeps its place bit for bit. Still a count in memory: no head file is written. A check of the tool on itself: its float64
+forecast must read as job 1151's (6 passes; 529, 1,095; 2,129, 3,192; mirrored 482, 1,199; 1,894, 3,365).
+If a bar reads red on the rounded places: I write which and by how much; the forecast QH3 is then said red as a file would
+hold it, and nothing is built. If every bar reads met: I mail it; nothing is built without the lead's word.
+
+TWO (job 1154), the rough ears: rule RH (6:38 AM, job 1084; ROUGH_EARS_ONE_BUILD_WORDS_BARS_FORECAST.md) read red on bars
+1, 4 and 5 and held nothing from the seat. The forecast RH3, in words (in memory alone; the rough 0ede6f9a alone): rule RH
+with its cap of 1.50 mm (counted by ear_held_move_held_from_the_seats_by_passes_on_a_tier.py --cap 1.50, whose rule before
+the passes is RH's but that a shortened move still over the cap by the float's last place is multiplied by (1 - 1e-12));
+then the passes of holds from the seats as worded at 3:12 PM for RHF3, at most 16. The bars: the five of 4:26 AM for the
+rough ears, word for word, not moved. STATED beforehand, by arithmetic and not by a count: the passes only shorten moves,
+and RH before any pass leaves 53 of his seen points over 3 mm at his left ear, so I do not expect bar 1 to be met; whether
+bars 4 and 5 are met is UNKNOWN. A check of the tool on itself: its cells before the first pass must read as job 1084's
+(seat 26.3, ours nearer over 3 mm: 216 and 4; mirrored 26.3: 17 and 314).
+If a bar reads red: I write which and by how much; no further rule of this kind is worded; nothing is built (B5863 (1)).
