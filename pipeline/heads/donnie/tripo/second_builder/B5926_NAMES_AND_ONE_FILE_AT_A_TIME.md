@@ -366,3 +366,30 @@ film gl draw each; standing pair. Far eye: ball px; columns, lower, upper, cross
     Vince's man.ts was not parted from Donnie's by a draw. Why half a px of the lower edge moves: UNKNOWN.
 35. The far eye's ball px (137 or 138), upper edge (1.0) and crossed (0) stay inside the bar at every place with my
     light kept.
+
+## Added after job 1132 (MEASURED): the tip's whole page with `src/faces/live.ts` alone kept as mine, rough, swiftshader
+
+All of the tip's `src` and `config` (its light too), `src/faces/live.ts` put back as mine: 148 files differing; loads.
+
+| page | blink | held, eye at the picture's left | held, the other eye | lamp px | cards, far eye |
+|---|---|---|---|---|---|
+| tip | 2, 1 | 451, 1.0, 1.0, 0 | 480, 1.0, 2.0 at column 711 | 33 | (B5910 file) |
+| tip, my live.ts | 1, 0 | 435, 1.0, 1.0, 0 | 523, 0.5, 1.0, 0 | 47 | 128; 10, 1.0, 3.0, 6 |
+| my page, b247e7113 laid alone | 1, 0 | 435, 1.0, 1.0, 0 | 523, 0.5, 1.0, 0 | 47 | 126; 10, 1.0, 3.0, 6 |
+| tip, my light kept | 2, 1 | 415, 1.0, 1.0, 0 | 458, 1.0, 1.0, 0 | 84 | 144; 10, 1.0, 0.5, 0 |
+
+36. With live.ts alone as mine the tip's page reads the blink 1, 0 and the held look's upper edges 1.0 and 1.0: both of
+    the tip's rough reds on swiftshader alone go. The held look's 2.0 at column 711 shows only with the tip's light and
+    the tip's live.ts together (each alone reads 1.0 and 1.0).
+37. The cards look stays red with live.ts as mine (upper edge 3.0, crossed 6): that red is the light's two files' (15).
+
+## The tip's reds on Donnie's eyes and where each comes in (MEASURED by the reads above; one draw each)
+
+| red on the tip bfa3d3fa | comes in with | file and lines | whose (STATED) |
+|---|---|---|---|
+| cards look, far eye: upper edge 3.0 and 3.5, crossed 5 and 4, ball px 127 and 119 (rough, film; gl and ss) | b247e7113 | config/look.json tip lines 84 to 88 with src/world/lights.ts tip lines 508 to 512 (the half vector's cap) | the light's |
+| cards look, film far eye: lower edge 1.5 | c409b3247 (join of f9610166e) | src/scenes/donnie/built/man.ts, hunk at 392 (Vince's man.ts not parted) | the wrist's |
+| rough ss blink: ball px showing 2, 1 | c1c16b694 | src/faces/live.ts tip lines 430, 431, 618 | the faces' |
+| rough ss held look: upper edge 2.0 at column 711 | the tip's light and the tip's live.ts together | as the two rows above | the light's and the faces' |
+
+None of these four lies in the head's files. No bar is moved; nothing is mended by me; they stay NOT MET by name.
