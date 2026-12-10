@@ -1,0 +1,76 @@
+rough fold point: the ONE draw of the make and its px read (A9). MEASURED Dec 9, 2026 MT by /root/vince_head_second; header written 10:51:39 PM MT. Nothing placed, nothing named, no sheet. No look is claimed here: counts of px alone.
+Bars e4f8138d (A9). The make's print bfd59b33; the test's print f17a2d27. THE MADE ROUGH blob 6410a0f179d121341d0d91da88d71e960d0220d5. The px tool: rough_fold_normal_px.py as way (a)'s px print used it (31b427a1), unchanged; its lines name the made triangles [1776, 1767, 1870] and [1776, 1870, 1689]: on this make their corner is point 7439, which stands at 1776's place in every still, so the px are the same set.
+
+THE DRAW, named with its purpose in Report 129 (10:49:54 PM) before it was made: bash drawS.sh rough <the made rough> <out folder>, alone, nothing beside it; scratch emptied before it (/dev/shm empty).
+BEFORE 10:50:15 PM: mem avail 7193 MB; root free 2611M; shm free 3979M; head 6410a0f1
+exit 0 in 33 s
+/tmp/vh/foldpoint/draw/make_rough/vince_rough_close_rest.png
+/tmp/vh/foldpoint/draw/make_rough/vince_rough_close_laugh.png
+/tmp/vh/foldpoint/draw/make_rough/vince_rough_close_speak_t14.png
+/tmp/vh/foldpoint/draw/make_rough/vince_rough_seat_rest.png
+/tmp/vh/foldpoint/draw/make_rough/vince_rough_seat_laugh.png
+/tmp/vh/foldpoint/draw/make_rough/vince_rough_seat_speak_t14.png
+251 ticks.jsonl
+968747 vince_rough_close_laugh.png
+983378 vince_rough_close_rest.png
+977466 vince_rough_close_speak_t14.png
+1297977 vince_rough_seat_laugh.png
+1296830 vince_rough_seat_rest.png
+1295748 vince_rough_seat_speak_t14.png
+2949 weights.jsonl
+?? pipeline/mouth/page_weights.mjs
+?? pipeline/mouth/proofb29.mjs
+AFTER 10:50:48 PM: mem avail 7176 MB; root free 2604M
+The six stills' sha256:
+f82bbfed84cd5f464554e6ee003116d01de417233601e63885b26c02825380b0  vince_rough_close_laugh.png
+6288ceaba46bcb13ff79a480d484491acf7890badd91a77d7565944545a8aa5f  vince_rough_close_rest.png
+9fc1889dd4b68b5ae0aaefb844cf7724417e6f15f14f15ba12241b7edfed17c0  vince_rough_close_speak_t14.png
+28f462b17539666a046401abde0d4f19d77d95837f0a2c92cfd9792c27d441b0  vince_rough_seat_laugh.png
+336d21e8cb0b828d893af227f01cab2fb97937f12435420045a86721f24dbe82  vince_rough_seat_rest.png
+21efd41519ce5dc24afcbb6d92244466c2b4d5d0c776ac4a7818dacb934f06b5  vince_rough_seat_speak_t14.png
+The placed rough's six stills: the ones of way (a)'s px print (10cadb9a), in hand, not drawn again; their sha256 stand in the rows below.
+
+THE PX READ: python3 -B rough_fold_normal_px.py <placed rough's six stills> <the make's six stills> <rough_fold_swap.px.print.txt>, exit 0:
+close_rest   placed sha256 9be7448f29bd6dcf3de10373252c806e7877f4205f96459f295c6dbb94d14e35 | made 6288ceaba46bcb13ff79a480d484491acf7890badd91a77d7565944545a8aa5f
+   px that differ 116 (x 579..600 y 480..493), greatest 10 levels; in the four triangles' px 101; beside them 15 (above the line 1689 - 1776 - 1767 and elsewhere)
+   the fold's own px with their ring, a row of their own, no bar: 0 px (0 in both placed triangles); they differ at 0; made less placed there: greatest paler +0.0, greatest darker +0.0
+   W5, the count beside the make: px paler than the placed's by more than 3.0 Lum, the fold's own set apart: 16 (x 581..593 y 481..482); the greatest +8.8; of them in the two made triangles 16, beside them 0
+   W6, the count beside the make: px darker than the placed's by more than 3.0 Lum, the fold's own set apart: 12 (x 580..592 y 480..481); the greatest -9.1; of them in the two made triangles 2, beside them 10
+      made [1776, 1767, 1870]: 62 px; they differ at 53; mean Lum made less placed +1.6; paler by over 3 at 13, over 8 at 1; darker by over 3 at 0, over 8 at 0
+      made [1776, 1870, 1689]: 62 px; they differ at 48; mean Lum made less placed +0.4; paler by over 3 at 3, over 8 at 0; darker by over 3 at 2, over 8 at 0
+      beside the four triangles: 15 px; they differ at 15; mean Lum made less placed -4.2; paler by over 3 at 0, over 8 at 0; darker by over 3 at 10, over 8 at 1
+close_laugh   placed sha256 8a6d8bdfb7ec2c68763eb1101416905dfa5a38a58bc346b96487b030021b81cc | made f82bbfed84cd5f464554e6ee003116d01de417233601e63885b26c02825380b0
+   px that differ 305 (x 509..545 y 544..565), greatest 46 levels; in the four triangles' px 291; beside them 14 (above the line 1689 - 1776 - 1767 and elsewhere)
+   the fold's own px with their ring, a row of their own, no bar: 95 px (33 in both placed triangles); they differ at 74; made less placed there: greatest paler +44.4, greatest darker -5.8
+   W5, the count beside the make: px paler than the placed's by more than 3.0 Lum, the fold's own set apart: 0 (none); the greatest +1.2; of them in the two made triangles 0, beside them 0
+   W6, the count beside the make: px darker than the placed's by more than 3.0 Lum, the fold's own set apart: 5 (x 524..528 y 547..548); the greatest -3.8; of them in the two made triangles 5, beside them 0
+      made [1776, 1767, 1870]: 124 px; they differ at 94; mean Lum made less placed -0.7; paler by over 3 at 0, over 8 at 0; darker by over 3 at 1, over 8 at 0
+      made [1776, 1870, 1689]: 202 px; they differ at 133; mean Lum made less placed -0.2; paler by over 3 at 0, over 8 at 0; darker by over 3 at 4, over 8 at 0
+      beside the four triangles: 4 px; they differ at 4; mean Lum made less placed -0.1; paler by over 3 at 0, over 8 at 0; darker by over 3 at 0, over 8 at 0
+close_speak_t14   placed sha256 4ba3f9e24e446e8be1f963ea7b1d4c1af8cec5b347dcddf5121fe0f61d6b7565 | made 9fc1889dd4b68b5ae0aaefb844cf7724417e6f15f14f15ba12241b7edfed17c0
+   px that differ 156 (x 580..601 y 519..533), greatest 66 levels; in the four triangles' px 143; beside them 13 (above the line 1689 - 1776 - 1767 and elsewhere)
+   the fold's own px with their ring, a row of their own, no bar: 81 px (31 in both placed triangles); they differ at 64; made less placed there: greatest paler +43.7, greatest darker -63.4
+   W5, the count beside the make: px paler than the placed's by more than 3.0 Lum, the fold's own set apart: 2 (x 580..598 y 522..531); the greatest +21.1; of them in the two made triangles 1, beside them 1
+   W6, the count beside the make: px darker than the placed's by more than 3.0 Lum, the fold's own set apart: 14 (x 580..593 y 523..526); the greatest -9.4; of them in the two made triangles 14, beside them 0
+      made [1776, 1767, 1870]: 35 px; they differ at 27; mean Lum made less placed -1.5; paler by over 3 at 0, over 8 at 0; darker by over 3 at 9, over 8 at 1
+      made [1776, 1870, 1689]: 79 px; they differ at 62; mean Lum made less placed -0.2; paler by over 3 at 1, over 8 at 0; darker by over 3 at 5, over 8 at 0
+      beside the four triangles: 3 px; they differ at 3; mean Lum made less placed +7.1; paler by over 3 at 1, over 8 at 1; darker by over 3 at 0, over 8 at 0
+seat_rest   placed sha256 a6873d5f7f2c1a4056108926f2161d38517b54ce84990538332750459a0f60e6 | made 336d21e8cb0b828d893af227f01cab2fb97937f12435420045a86721f24dbe82
+   px that differ 6 (x 639..642 y 367..368), greatest 10 levels; in the four triangles' px 2; beside them 4 (above the line 1689 - 1776 - 1767 and elsewhere)
+   W7: the box x 637..645 y 365..371; outside it: 0 px differ, 0 by more than 8 levels, greatest 0 (bar: none by more than 8); inside it, no bar: 6 differ, 1 by more than 8, greatest 10; Lum made less placed over the still: greatest paler +1.0, greatest darker -9.7
+seat_laugh   placed sha256 424652ffafe0da76e91e82adbf4d4b76df2d42dd7e938adfe212950728c8d112 | made 28f462b17539666a046401abde0d4f19d77d95837f0a2c92cfd9792c27d441b0
+   px that differ 13 (x 629..633 y 378..381), greatest 9 levels; in the four triangles' px 11; beside them 2 (above the line 1689 - 1776 - 1767 and elsewhere)
+   W7: the box x 625..636 y 376..383; outside it: 0 px differ, 0 by more than 8 levels, greatest 0 (bar: none by more than 8); inside it, no bar: 13 differ, 1 by more than 8, greatest 9; Lum made less placed over the still: greatest paler +4.0, greatest darker -8.7
+seat_speak_t14   placed sha256 4b37502c07307371f55e0d0a4fb21887c2adb3222aa7a4748528f5a1fb44694c | made 21efd41519ce5dc24afcbb6d92244466c2b4d5d0c776ac4a7818dacb934f06b5
+   px that differ 5 (x 640..643 y 374..375), greatest 23 levels; in the four triangles' px 4; beside them 1 (above the line 1689 - 1776 - 1767 and elsewhere)
+   W7: the box x 637..645 y 372..378; outside it: 0 px differ, 0 by more than 8 levels, greatest 0 (bar: none by more than 8); inside it, no bar: 5 differ, 3 by more than 8, greatest 23; Lum made less placed over the still: greatest paler +22.4, greatest darker -21.0
+
+WAY (a)'S COUNTS BESIDE (its px print 10cadb9a): W5 paler by over 3.0 Lum: 0 / 9 / 9; W6 darker by over 3.0 Lum: 101 (74 in the made triangles, 27 beside) / 183 / 55; the seat: 0 px outside the boxes.
+THIS MAKE: W5 paler: 16 / 0 / 2 (rest, laugh, spoken); W6 darker: 12 (2 in the made triangles, 10 beside) / 5 / 14; the seat: 0 px differ outside the boxes at each of the three stills (inside: 6 differ, greatest 10 levels; 13, greatest 9; 5, greatest 23).
+
+THE BAR A9 BY NAME:
+A9 (a) MET: from the seat, outside way (a)'s boxes 0 px differ at rest, at the laugh and at the spoken (bar: none by more than 8 levels).
+A9 (b) MET: close, px darker than the placed's by more than 3.0 Lum, the fold's own set apart: 12 at rest (bar under 101), 5 at the laugh (bar under 183), 14 at the spoken (bar under 55).
+A9 (c) NOT MET: close at rest, of those px the ones beside the four triangles: 10 (bar: no more than 6; way (a) 27). They lie at x 580..592, y 480..481, greatest darker -9.1 Lum; the row "beside the four triangles" reads 15 px that differ, mean -4.2, darker by over 3 at 10, by over 8 at 1.
+   Beside it, counts with no bar: at rest 16 px paler by over 3.0 Lum in the two made triangles at x 581..593, y 481..482, greatest +8.8 (way (a): 0 paler at rest). WHY the 10 lie beside the triangles is UNKNOWN: not read by any sum here.
+A10, A11: nothing claimed for a look; nothing placed; film not touched (9,989,532 B, spare 10,468 B).
