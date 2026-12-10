@@ -67,7 +67,7 @@ for name, n0, n1, m0, m1 in rows:
 print("   all others: 0 -> 0. Shapes whose count is greater with the swap: %s" % (worse or "none"))
 print("   the greatest angle is greater with the swap by over 1.0 degree in: %s" % ([(n, round(m0, 1), round(m1, 1)) for n, n0, n1, m0, m1 in rows if m1 > m0 + 1.0] or "none"))
 b0 = rowB(P, T, tri, inb, grp, N); b1 = rowB(P, T, tri2, inb, grp, N)
-print("F5: row B on rough, %d points: stored normals over 20 degrees off the laugh's own surface: today %d (greatest %.1f, median %.1f), with the swap %d (greatest %.1f, median %.1f); bar: no more than 2 and no greater than 55.6" % (b0[3], b0[0], b0[1], b0[2], b1[0], b1[1], b1[2]))
+print("F5: row B on rough, %d points: stored normals over 20 degrees off the laugh's own surface: today %d (greatest %.1f, unrounded %.4f; median %.1f), with the swap %d (greatest %.1f, unrounded %.4f; median %.1f); bar: no more than 2 and no greater than 55.6" % (b0[3], b0[0], b0[1], b0[1], b0[2], b1[0], b1[1], b1[1], b1[2]))
 if out is None: print("no file written."); raise SystemExit(0)
 os.makedirs(out, exist_ok=True); raw = bytearray(open(src, "rb").read()); jl = struct.unpack_from("<I", raw, 12)[0]; G = json.loads(raw[20:20 + jl]); bin0 = 20 + jl + 8
 head = [n for n in G["nodes"] if n.get("name") == "head"][0]; pr = G["meshes"][head["mesh"]]["primitives"][0]; ac = G["accessors"][pr["indices"]]; bv = G["bufferViews"][ac["bufferView"]]
