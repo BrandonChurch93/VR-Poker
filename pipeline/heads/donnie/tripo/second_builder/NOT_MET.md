@@ -2693,3 +2693,30 @@ By the words pushed before the count: bars 2, 3 and 4 read red, so nothing is bu
 by name (12 and 8 of his seen points over 3 mm, greatest 3.41 mm), not mended. No bar is moved. No film byte changed.
 
 UNKNOWN: which triangle turns over and where; whether any other rule meets all five bars.
+
+## 4:26 AM MT, Dec 10: the rough ears: words and bars pushed before the count of record; a count in memory alone, NO build
+
+SAID FIRST: at 3:57 AM a scratch test of this rule on the rough, by a tool that was not committed, was seen by me before
+these bars were written (it read triangles turned over at rest; no number of it stands as a record). So these bars are not
+named blind of that test. They are the film ears' bars of 4:20 AM in form, with the rough hairline's bar of 1.50 mm on the
+greatest move; I name none to fit that test.
+
+MEASURED before (`his_points_to_a_heads_triangles_laid_close_ears_standing_film_and_rough.json`, rough 0ede6f9a): his
+left ear 339 of his seen points over 3 mm from the rough's triangles laid close; his right ear 320; greatest 3.83 mm.
+
+THE MOVE, in words: rule R of 4:20 AM, on the rough alone (per ear, rounds, at most 30, until no seen point of his stands
+over 3.00 mm; each of his seen points over 2.5 mm pulls the corners of the triangle that holds its nearest place, by the
+weights; a corner of the head draw inside the ear's box moves by half of the weighted mean of its pulls; places move
+alike; nothing else moves).
+
+THE BARS:
+1. His seen points over 3 mm: 0 and 0 (standing 339 and 320); over 2 mm not more than standing (read in the same run); the
+   greatest not over 3.00 mm at each ear.
+2. Triangles with a moved corner: turned over 0, newly against the mean of their points' normals 0, of area under
+   0.000001 mm2 0, at rest, at the laugh's peak and at every shape of the head draw that moves a moved point; places split 0.
+3. Points moved outside the ears' boxes 0; the greatest move of a point not over 1.50 mm.
+4. From the seat at 26.3 and at 13.3, in the px whose nearest place of his lies in each ear's box: ours nearer over 3 mm
+   not more than standing; his nearer over 3 mm not more than standing; each ear.
+5. The same from the seat mirrored, at both angles: not more than standing.
+If a bar reads red: I write which and by how much and build nothing. If every bar reads met: I mail the count; a build is
+the lead's to rule.
