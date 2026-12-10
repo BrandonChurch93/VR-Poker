@@ -185,3 +185,21 @@ above that said "rough as own" stood beside my one-drawer record).
 The lamp reader finds a highlight on the tip's film draw (57 px)
 and none on my tree's film draw. The eye's box at the cards look is
 the same on both pages within 1 px.
+
+## Whose the speck is: a read of names and of two stills (no build)
+
+- Seen (b5910/cards_film_gl_tip_page_heads_x7.png, job 1093's stills
+  of the cards look on the tip's page, film, gl; above the standing
+  film ecafd11e, below the tip's own film db9ba1f1): the bright speck
+  lies on each ball with both films alike. On my tree's page it is
+  not seen (cards_film_gl_eyes_own_over_tip_x7.png, upper half).
+- STATED from names (git diff --stat of the two pages, src/ alone):
+  147 files differ between 2e3f4fe7 and bfa3d3fa. Of them the
+  light's file src/world/lights.ts differs by 551 added lines and
+  names Donnie's head (a lower-lid shade at the laugh, a forehead
+  knee, a line added to the direct specular); the men's files differ
+  too (27 under src/scenes/donnie and src/scenes/men).
+- Which of those files draws the speck: UNKNOWN. It would take a
+  page with one file changed, which is not mine to make. The speck
+  is the page's, not the head file's: it stands on both films there
+  and on neither tier's bytes here.
