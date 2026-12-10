@@ -1,0 +1,25 @@
+own_peak_rows.bars.txt -- Vince's head: TWO SCRATCH ROWS of the lead's B5881 (5)(a), words and bars. Written by /root/vince_head_second,
+clock read 7:39:47 AM MT, Dec 10, 2026, before the rows exist in any file and before any run of them. Branch agent/head-vince-own-peak-rows
+(from agent/head-vince 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7); named to no one; nothing placed; NO MEND follows from it.
+
+WHAT: tests/faces.head.vince.test.ts gets two rows more, each a copy line for line of a row that reads the face LAUGH_AT_JAW_050
+(jawOpen 0.50), with one thing changed: the face is the faces' own laugh at its peak (FACES_OWN_LAUGH: src/faces/live.ts
+LAUGH_MIX_BY_MAN.Vince, hold and pulse summed, as the file's other rows take it; no number of it stands in the test).
+ Row P1, the copy of the row at the test's line 405 ("in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over
+   0.5 mm over the lip's rim within 36 mm of the middle").
+ Row P2, the copy of the row at the test's line 585 ("in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within
+   0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it").
+The two rows they copy are not touched; no other line of the file is touched.
+
+THE BARS are the bars of the rows they copy, not a number moved:
+ P1: over 20 points read, and 0 points of the lower lip's fold over 0.5 mm over the rim.
+ P2: the toothpick no more than 0.5 mm clear of the lower jaw's skin and no more than 0.3 mm in it.
+ P3: the rows are RUN ONCE on the placed pair of 85a2bb58 in the game tree (a47f466e) and their marks and prints are written to a
+     print. They are expected RED (by my reads by files of 7:29 AM: P1 film 27 points and rough 3; P2 film -2.50 mm and rough
+     -2.78 mm by a measure that is not the row's own). A row that reads green is said as green; it is not made red.
+ P4: every other row of the file reads as on 85a2bb58, red or green, by name (the rows' lines compared; that run read 10 failed,
+     32 passed, 5 expected fail of 47).
+ P5: the faces' own laugh the rows read is printed by the rows shape by shape, and laid beside what the page read back at C6.21
+     tick 60 in the trial's draws (jawOpen 0.36, mouthSmile 1, mouthStretch 0.45, mouthLowerDown 0.2, mouthUpperUp 0.14,
+     cheekSquint 0.5, noseSneer 0.11): equal or not, said.
+NOT RUN, said now: tsc and the three tests of B446 (the commit is named to no one), the gate, any draw.
