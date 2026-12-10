@@ -195,7 +195,7 @@ the same on both pages within 1 px.
   not seen (cards_film_gl_eyes_own_over_tip_x7.png, upper half).
 - STATED from names (git diff --stat of the two pages, src/ alone):
   147 files differ between 2e3f4fe7 and bfa3d3fa. Of them the
-  light's file src/world/lights.ts differs by 551 added lines and
+  light's file src/world/lights.ts differs by 551 lines and
   names Donnie's head (a lower-lid shade at the laugh, a forehead
   knee, a line added to the direct specular); the men's files differ
   too (27 under src/scenes/donnie and src/scenes/men).
