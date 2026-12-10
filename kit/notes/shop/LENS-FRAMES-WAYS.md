@@ -2107,7 +2107,7 @@ read is whether joining the tip moves the count, and that is read two ways:
   night of section 34 with one still, tick 1482; 9a228d22 at 4:00 PM MT, run d1; the merge fcab55c7 at 4:23 PM
   MT, run m1; the disk print read before each, 6,105 and 6,104 MB): the page's count is 97 and 184,414
   triangles on both, the lens's part 3 draws and 14,694 triangles in a room of 4 on both, and of the 28 rows
-  of `vrPoker.measure.draws()` (27 parts and the whole scene: 87 shapes, 96 draws, 184,412 triangles) not one
+  of `vrPoker.measure.draws()` (27 rows by part and mark, and the whole scene: 87 shapes, 96 draws, 184,412 triangles) not one
   differs in shapes, materials, draws or triangles.
 
 So on this night's frame the joiner's side moves no part's count. One frame of one night on the rough tier; the
