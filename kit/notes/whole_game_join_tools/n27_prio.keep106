@@ -1,0 +1,5 @@
+stamp "PR106 begins: B5839 (3) the stills' script tried on rough on bfa3d3fa (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5839/stills.mjs --man vince --tier rough --out /tmp/stills_b5839/try > /tmp/stills_b5839/try_vince.log 2>&1; stamp "try vince rough exit $? (status lines $(git status --short | wc -l))"
+sleep 10
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5839/stills.mjs --man sal --tier rough --out /tmp/stills_b5839/try > /tmp/stills_b5839/try_sal.log 2>&1; stamp "try sal rough exit $? (status lines $(git status --short | wc -l))"
+stamp "PR106 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"

@@ -1,0 +1,24 @@
+stamp "PR107 begins: B5839 (3) scratch stills on film by link (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step ec9a27e2ba1d8164518e97f553549f33794ae3fd l_t78_co_ec9a27e2_vince none
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5839/stills.mjs --man vince --tier film --out /tmp/stills_b5839/ec9a27e2 > /tmp/stills_b5839/film_ec9a27e2_vince.log 2>&1; stamp "stills film vince on ec9a27e2 exit $? (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+sleep 10
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t78_co_fd65c337_vince none
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5839/stills.mjs --man vince --tier film --out /tmp/stills_b5839/fd65c337 > /tmp/stills_b5839/film_fd65c337_vince.log 2>&1; stamp "stills film vince on fd65c337 exit $? (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+sleep 10
+step 5cbfe8340b71b30a25866e28c427f198f3d63a50 l_t78_co_5cbfe834_sal none
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5839/stills.mjs --man sal --tier film --out /tmp/stills_b5839/5cbfe834 > /tmp/stills_b5839/film_5cbfe834_sal.log 2>&1; stamp "stills film sal on 5cbfe834 exit $? (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+sleep 10
+step 1871251eb4d5f43cdac390be0a377bfb3dee444e l_t78_co_1871251e_sal none
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5839/stills.mjs --man sal --tier film --out /tmp/stills_b5839/1871251e > /tmp/stills_b5839/film_1871251e_sal.log 2>&1; stamp "stills film sal on 1871251e exit $? (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+sleep 10
+step 42fc04de28e9242044752a8e31c06bcc0a72ccfc l_t78_co_42fc04de_sal none
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5839/stills.mjs --man sal --tier film --out /tmp/stills_b5839/42fc04de > /tmp/stills_b5839/film_42fc04de_sal.log 2>&1; stamp "stills film sal on 42fc04de exit $? (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+sleep 10
+step 0ba05737b437261a5a538001508db10100b2c64e l_t78_co_0ba05737_sal none
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5839/stills.mjs --man sal --tier film --out /tmp/stills_b5839/0ba05737 > /tmp/stills_b5839/film_0ba05737_sal.log 2>&1; stamp "stills film sal on 0ba05737 exit $? (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+sleep 10
+step 464a6b6a28883a8e6e8a3c6b37da3349841e1dd8 l_t78_co_464a6b6a_sal none
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5839/stills.mjs --man sal --tier film --out /tmp/stills_b5839/464a6b6a > /tmp/stills_b5839/film_464a6b6a_sal.log 2>&1; stamp "stills film sal on 464a6b6a exit $? (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+sleep 10
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t78_co_back none
+stamp "PR107 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
