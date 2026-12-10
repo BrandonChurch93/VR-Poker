@@ -9,6 +9,8 @@ cuff edge — rigged to the exact 25-joint WebXR skeleton in `src/hands/skeleton
 Usage:
   .tools/blender/blender --background --factory-startup --python pipeline/blender/hands/build_hands.py -- \
       --level=film --side=both --out=public/models/hands
+  --clayFrom=public/models/hands  finds where the clay lies over the thumb's nail plate against the hand files that
+      stand in that folder (the intake's clay) and not against the clay just built; see add_nail.
 """
 import bpy
 import bmesh
@@ -105,6 +107,13 @@ def srgb_to_linear(c):
 def linear_to_srgb(c):
     c = np.clip(np.asarray(c, dtype=np.float64), 0.0, 1.0)
     return np.where(c <= 0.0031308, c * 12.92, 1.055 * (c ** (1.0 / 2.4)) - 0.055)
+
+
+# The skin's grade on the page as src/world/lights.ts states it (PLAYER_HAND_SKIN_GRADE), for the nail's picture alone,
+# and the share of that graded light the plate keeps (NAIL_BARS.md: through the grade alone the plate stood 1.50 to
+# 1.54 times the skin on the page where the approved pictures have 1.17 to 1.41).
+NAIL_SKIN_GRADE = {"desat": 0.18, "scale": (0.62, 0.63, 0.68)}
+NAIL_PLATE_LIGHT = 0.77
 
 
 def hex_to_linear_rgb(h):
@@ -566,9 +575,17 @@ def generate_textures(level):
     # UV: v=0 at cuticle base, v=1 at nail tip; u=0..1 across width
     v_n = 1.0 - nyy
     u_n = nxx
-    nail_mid = hex_to_linear_rgb("#dfb8a8")   # warm sculpted clay nail (gently lighter than clay skin)
-    nail_cut = hex_to_linear_rgb("#a67160")   # clear warm cuticle recess
-    nail_tip = hex_to_linear_rgb("#ead0c3")   # subtle warm pale nail tip edge
+    # The page grades the skin's meshes and not the nails' (src/world/lights.ts, PLAYER_HAND_SKIN_GRADE: a mix of
+    # 0.18 toward grey, then times 0.62, 0.63, 0.68), so a nail drawn from its own colours stood 2.00 to 2.04 times
+    # the skin beside it on the page. The nail's three colours are passed through that grade here and then keep
+    # NAIL_PLATE_LIGHT of it. If the light's grade changes, these numbers follow it.
+    def nail_graded(h):
+        c = np.asarray(hex_to_linear_rgb(h), dtype=np.float64)
+        y = float(c @ np.array([0.2126, 0.7152, 0.0722]))
+        return (c * (1.0 - NAIL_SKIN_GRADE["desat"]) + y * NAIL_SKIN_GRADE["desat"]) * np.asarray(NAIL_SKIN_GRADE["scale"]) * NAIL_PLATE_LIGHT
+    nail_mid = nail_graded("#dfb8a8")   # warm sculpted clay nail (gently lighter than clay skin)
+    nail_cut = nail_graded("#a67160")   # clear warm cuticle recess
+    nail_tip = nail_graded("#ead0c3")   # subtle warm pale nail tip edge
     # Cuticle darkening at v < 0.22 and side edges (u near 0 or 1)
     edge_d = np.exp(-((u_n - 0.5) / 0.46) ** 6)
     cut_mask = np.clip((0.22 - v_n) / 0.22, 0.0, 1.0) ** 1.5
@@ -577,6 +594,21 @@ def generate_textures(level):
     nail_lin = nail_mid[None, None, :] * (1.0 - tip_mask[..., None]) + nail_tip[None, None, :] * tip_mask[..., None]
     ao_mix = np.clip(0.62 * cut_mask + 0.34 * side_ao, 0.0, 0.75)[..., None]
     nail_lin = nail_lin * (1.0 - ao_mix) + nail_cut[None, None, :] * ao_mix
+    # The pressed line round the nail (the approved H4 and H5 have a dark line round the nail's root and its two
+    # sides, a tenth to a seventh of the nail's width wide, and the tip open): the cuticle's hue at NAIL_LINE_LIGHT of
+    # the light of the plate's own colour before any grade (#dfb8a8), NAIL_LINE_WIDTH of the plate's width along each
+    # side and the root, the side lines fading out between NAIL_LINE_FADE's two shares of the length.
+    NAIL_LINE_LIGHT, NAIL_LINE_WIDTH, NAIL_LINE_SOFT, NAIL_LINE_FADE = 0.26, 0.12, 0.03, (0.45, 0.65)
+    lum = np.array([0.2126, 0.7152, 0.0722])
+    line_hue = hex_to_linear_rgb("#a67160")
+    line_col = line_hue * (NAIL_LINE_LIGHT * float(hex_to_linear_rgb("#dfb8a8") @ lum) / float(line_hue @ lum))
+    def _step(a, b, x):
+        t = np.clip((x - a) / (b - a), 0.0, 1.0)
+        return t * t * (3.0 - 2.0 * t)
+    side_line = 1.0 - _step(NAIL_LINE_WIDTH - NAIL_LINE_SOFT, NAIL_LINE_WIDTH, np.minimum(u_n, 1.0 - u_n))
+    root_line = 1.0 - _step(NAIL_LINE_WIDTH - NAIL_LINE_SOFT, NAIL_LINE_WIDTH, v_n)
+    line_mask = np.maximum(side_line * (1.0 - _step(NAIL_LINE_FADE[0], NAIL_LINE_FADE[1], v_n)), root_line)[..., None]
+    nail_lin = nail_lin * (1.0 - line_mask) + line_col[None, None, :] * line_mask
     paths["nail_color"] = os.path.join(TEX_DIR, "nail_color.png")
     save_png(np.clip(linear_to_srgb(nail_lin) * 255.0, 0, 255).astype(np.uint8), paths["nail_color"])
 
@@ -1780,8 +1812,57 @@ def build_clay_hand_mesh(side, joints, level, rough_ratio=None):
 # ---------------------------------------------------------------------------
 # Build Sculpted Fingernails (seated snugly in recessed nail beds, with UVs)
 # ---------------------------------------------------------------------------
-def build_fingernails(side, joints, level):
+def standing_clay(path):
+    """The clay's points (in the builder's own axes) and triangles of a hand file that stands: the film tier's
+    `<side>_hand_clay_mesh`, or in the rough tier's `<side>_hand_mesh` the triangles whose points' `_PART` says 0.
+    The files in public/models/hands hold the intake's clay (pipeline/hands_intake), which a fresh build does not."""
+    import json as _json
+    import struct as _struct
+    d = open(path, "rb").read()
+    n = _struct.unpack("<I", d[12:16])[0]
+    j = _json.loads(d[20:20 + n])
+    o = 20 + n
+    b = d[o + 8:o + 8 + _struct.unpack("<I", d[o:o + 4])[0]]
+    kinds = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
+    per = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+
+    def arr(i):
+        a = j["accessors"][i]
+        v = j["bufferViews"][a["bufferView"]]
+        start = v.get("byteOffset", 0) + a.get("byteOffset", 0)
+        return np.frombuffer(b, kinds[a["componentType"]], a["count"] * per[a["type"]], start).reshape(a["count"], per[a["type"]])
+
+    for m in j["meshes"]:
+        prim = m["primitives"][0]
+        if m["name"].endswith("_hand_clay_mesh"):
+            pos, tris = arr(prim["attributes"]["POSITION"]), arr(prim["indices"]).reshape(-1, 3)
+            break
+        if m["name"].endswith("_hand_mesh"):
+            pos, tris = arr(prim["attributes"]["POSITION"]), arr(prim["indices"]).reshape(-1, 3)
+            part = np.round(arr(prim["attributes"]["_PART"])[:, 0])
+            tris = tris[(part[tris] == 0).all(axis=1)]
+            break
+    else:
+        raise SystemExit(f"{path}: no clay found")
+    pos = pos.astype(np.float64)
+    return np.stack([pos[:, 0], -pos[:, 2], pos[:, 1]], axis=1), tris  # the file's y is up; the builder's z is
+
+
+def build_fingernails(side, joints, level, clay_obj=None):
     bm = bmesh.new()
+    # The clay, to find where it lies over the thumb's plate (see add_nail).
+    clay_tree = None
+    if OPT.get("clayFrom"):
+        from mathutils.bvhtree import BVHTree
+        pts, tris = standing_clay(os.path.join(OPT["clayFrom"], f"{side}-hand.{level}.glb"))
+        clay_tree = BVHTree.FromPolygons([Vector(p) for p in pts], [tuple(int(i) for i in t) for t in tris])
+        print(f"[nails] {side} {level}: the clay is the standing file's, {len(tris)} triangles")
+    elif clay_obj is not None:
+        from mathutils.bvhtree import BVHTree
+        clay_bm = bmesh.new()
+        clay_bm.from_mesh(clay_obj.data)
+        clay_bm.transform(clay_obj.matrix_world)
+        clay_tree = BVHTree.FromBMesh(clay_bm)
     uv_layer = bm.loops.layers.uv.new("UVMap")
     seg_u = 10 if level == "film" else 6
     seg_v = 8 if level == "film" else 5
@@ -1800,30 +1881,76 @@ def build_fingernails(side, joints, level):
         thick = 0.00085
         start_c = p_d + axis * (length * 0.28)
 
+        def plate_pt(u_norm, v):
+            # Rounded natural cuticle at v=0 and rounded tip at v=1
+            w_scale = math.sin(min(1.0, (0.14 + v * 0.86)) * math.pi * 0.88) * 0.90 + 0.14
+            if v > 0.70:
+                w_scale *= math.sqrt(max(0.04, 1.0 - ((v - 0.70) / 0.30) ** 2))
+            u = u_norm * 2.0 - 1.0  # [-1..1]
+            ang = u * 0.66 * w_scale
+            # Follow the recessed dorsal nail bed cleanly with clearance so rough LOD never pokes through
+            r_surf = rz_d * (0.945 - 0.09 * max(0.0, v - 0.62))
+            dome = math.sin(min(1.0, v * 1.1) * math.pi * 0.9) * math.cos(u * math.pi * 0.45) * 0.00048
+            return (
+                start_c
+                + axis * (v * nail_len)
+                + right * (math.sin(ang) * nail_w * 0.68)
+                + up * (math.cos(ang) * r_surf - 0.00025 + dome)
+            )
+
+        # The thumb's plate lay under the clay for 0.20 to 0.59 of its length from the root (MEASURED Dec 10, 2026),
+        # so the nail's outline on show was the clay's cut and the picture's root and lower sides were never seen.
+        # For each column across the plate the least v on show is found by rays along the plate's mean normal
+        # against the clay (the standing file's with --clayFrom, else the clay just built), over the column and half
+        # the way to each neighbour, and the column's rows run from just under there (NAIL_TUCK) to the tip. Every
+        # new point lies on the old plate's own column (a straight run between two of its old points), so the plate
+        # keeps its points, their order and its faces' ground, and ends where the clay begins. The four fingers'
+        # plates are not under the clay and are left as they were, point for point.
+        NAIL_TUCK = 0.008
+        seated = clay_tree is not None and bone_name == "thumb-phalanx-distal"
+        col_from = [0.0] * (seg_u + 1)
+        if seated:
+            base = [[plate_pt(iu / float(seg_u), iv / float(seg_v)) for iv in range(seg_v + 1)] for iu in range(seg_u + 1)]
+
+            def on_col(iu, v):
+                x = min(max(v, 0.0), 1.0) * seg_v
+                i0 = min(int(x), seg_v - 1)
+                t_ = x - i0
+                return base[iu][i0] * (1.0 - t_) + base[iu][i0 + 1] * t_
+
+            mean_n = np.zeros(3)
+            for iu in range(seg_u):
+                for iv in range(seg_v):
+                    nn = np.cross(base[iu + 1][iv] - base[iu][iv], base[iu][iv + 1] - base[iu][iv])
+                    mean_n += nn * (1.0 if float(nn @ up) > 0.0 else -1.0)
+            mean_n = unit(mean_n)
+
+            def first_shown(u_s):
+                c0 = min(int(u_s), seg_u - 1)
+                tu = u_s - c0
+                for k in range(0, 181):
+                    vv = k * 0.005
+                    pt = on_col(c0, vv) * (1.0 - tu) + on_col(c0 + 1, vv) * tu + up * thick + mean_n * 2e-5
+                    if clay_tree.ray_cast(Vector(pt), Vector(mean_n), 0.02)[0] is None:
+                        return vv
+                return 0.9
+
+            own = [first_shown(float(iu)) for iu in range(seg_u + 1)]
+            for iu in range(seg_u + 1):
+                near = max(first_shown(min(max(iu + d, 0.0), float(seg_u))) for d in (-0.5, -0.25, 0.0, 0.25, 0.5))
+                col_from[iu] = max(0.0, near - NAIL_TUCK)
+            print(f"[nails] {side} thumb's plate: the clay's cut at each column {[round(c, 3) for c in own]}; rows start at v {[round(c, 3) for c in col_from]}")
+
         grid_top = []
         grid_bot = []
         v_indices = []
         for iv in range(seg_v + 1):
             v = iv / float(seg_v)
-            # Rounded natural cuticle at v=0 and rounded tip at v=1
-            w_scale = math.sin(min(1.0, (0.14 + v * 0.86)) * math.pi * 0.88) * 0.90 + 0.14
-            if v > 0.70:
-                w_scale *= math.sqrt(max(0.04, 1.0 - ((v - 0.70) / 0.30) ** 2))
             row_t = []
             row_b = []
             for iu in range(seg_u + 1):
                 u_norm = iu / float(seg_u)
-                u = u_norm * 2.0 - 1.0  # [-1..1]
-                ang = u * 0.66 * w_scale
-                # Follow the recessed dorsal nail bed cleanly with clearance so rough LOD never pokes through
-                r_surf = rz_d * (0.945 - 0.09 * max(0.0, v - 0.62))
-                dome = math.sin(min(1.0, v * 1.1) * math.pi * 0.9) * math.cos(u * math.pi * 0.45) * 0.00048
-                pt_base = (
-                    start_c
-                    + axis * (v * nail_len)
-                    + right * (math.sin(ang) * nail_w * 0.68)
-                    + up * (math.cos(ang) * r_surf - 0.00025 + dome)
-                )
+                pt_base = on_col(iu, col_from[iu] + v * (1.0 - col_from[iu])) if seated else plate_pt(u_norm, v)
                 vt = bm.verts.new(Vector(pt_base + up * thick))
                 vb = bm.verts.new(Vector(pt_base - up * (thick * 0.45)))
                 row_t.append((vt, u_norm, v))
@@ -2634,7 +2761,7 @@ def build_and_export_hand(side, level, tex_paths):
     clay_obj.data.materials.append(mats["clay"])
     assign_clay_weights(clay_obj, side, joints)
 
-    nails_obj = build_fingernails(side, joints, level)
+    nails_obj = build_fingernails(side, joints, level, clay_obj)
     nails_obj.data.materials.append(mats["nail"])
 
     cuff_obj, btn_obj = build_denim_cuff(side, level)

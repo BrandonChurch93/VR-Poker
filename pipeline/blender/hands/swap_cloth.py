@@ -20,6 +20,10 @@ whole; the rough tier's points whose `_PART` says 3): the button sits on the clo
 It is not touched by the intake's two steps either, and the same refusals hold for it. Where this text says "the
 cloth" below, read "the parts carried". The default is the cloth alone.
 
+`--parts nails` carries the nails' plates alone (the film tier's `<side>_hand_nails_mesh`, whole; the rough tier's
+points whose `_PART` says 2). MEASURED Dec 10, 2026: the nails' mesh in the standing film files is byte for byte a
+fresh build's; the intake's two steps do not touch it. The same refusals hold.
+
 The tool refuses to write when
   - the two fresh builds differ in anything but the cloth's points, normals and triangles (the change is not only
     the cloth's: it needs the intake's steps again, not this tool);
@@ -39,8 +43,8 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from swap_sheets import read, view_bytes, write  # noqa: E402
 
-PART_NUMBER = {"cloth": 1, "button": 3}
-FILM_MESH = {"cloth": "{side}_denim_cuff_mesh", "button": "{side}_cuff_button_mesh"}
+PART_NUMBER = {"cloth": 1, "button": 3, "nails": 2}
+FILM_MESH = {"cloth": "{side}_denim_cuff_mesh", "button": "{side}_cuff_button_mesh", "nails": "{side}_hand_nails_mesh"}
 CARRIED = ["cloth"]
 COMPONENT = {5120: ("i1", 1), 5121: ("u1", 1), 5122: ("<i2", 2), 5123: ("<u2", 2), 5125: ("<u4", 4), 5126: ("<f4", 4)}
 PER = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
@@ -96,8 +100,8 @@ def main():
         opt[a[k].lstrip("-")] = a[k + 1]
     if "parts" in opt:
         CARRIED[:] = opt["parts"].split(",")
-        if "cloth" not in CARRIED or any(p not in PART_NUMBER for p in CARRIED):
-            raise SystemExit("--parts is cloth or cloth,button")
+        if CARRIED != ["nails"] and ("cloth" not in CARRIED or "nails" in CARRIED or any(p not in PART_NUMBER for p in CARRIED)):
+            raise SystemExit("--parts is cloth, or cloth,button, or nails")
     for file in sorted(os.listdir(opt["into"])):
         if not file.endswith(".glb"):
             continue
@@ -146,6 +150,9 @@ def main():
             cs, co, cn = cloth_points(s, whole), cloth_points(o, whole), cloth_points(n, whole)
             if len(cs) != len(co) or len(co) != len(cn):
                 raise SystemExit(f"{file}: {name}: the cloth has {len(cs)} points standing, {len(co)} old, {len(cn)} new")
+            if len(cs) == 0:
+                said.append(f"{name}: holds no point of {'+'.join(CARRIED)}, as it lay")
+                continue
             # (the parts carried lie in the same order in all three: a point's rank among them says which point it is)
             if not whole:
                 parts = [np.round(m["attrs"]["_PART"][c, 0]) for m, c in ((s, cs), (o, co), (n, cn))]
