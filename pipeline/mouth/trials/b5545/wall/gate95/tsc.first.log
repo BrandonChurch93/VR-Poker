@@ -1,0 +1,13 @@
+tests/hands.fan-hold.test.ts(12,99): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-hold.test.ts(153,69): error TS7006: Parameter 'c' implicitly has an 'any' type.
+tests/hands.fan-hold.test.ts(155,45): error TS7006: Parameter 'c' implicitly has an 'any' type.
+tests/hands.fan-spots.test.ts(17,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-thumb.test.ts(25,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-thumb.test.ts(43,60): error TS7006: Parameter '_' implicitly has an 'any' type.
+tests/hands.fan-thumb.test.ts(43,63): error TS7006: Parameter 'k' implicitly has an 'any' type.
+tests/hands.house-card.test.ts(22,8): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.house-card.test.ts(27,8): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.size.test.ts(13,37): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.size.test.ts(32,46): error TS7006: Parameter 'x' implicitly has an 'any' type.
+tests/hands.size.test.ts(43,23): error TS7006: Parameter 'i' implicitly has an 'any' type.
+tests/hands.size.test.ts(43,26): error TS7006: Parameter 'k' implicitly has an 'any' type.

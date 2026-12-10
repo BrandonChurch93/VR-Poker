@@ -1,0 +1,17 @@
+the laugh's peak | made: the opening 272 px; under 35: 157 (0.5772); under 70: 189 (0.6949); middle luma 29.5354
+the laugh's peak | placed: the opening 336 px; under 35: 87 (0.2589); under 70: 278 (0.8274); middle luma 41.4488
+the laugh's peak | was: the opening 272 px; under 35: 157 (0.5772); under 70: 189 (0.6949); middle luma 29.5354
+  (W1c) the laugh's peak: ad91a0d7 drawn again reads 157, 189, 29.5; Report 251's print (157, 189, 29.5): the same
+  (W1) the laugh's peak, share under 35: placed 0.2589; the carried file 0.5772: NOT MET; VT95r 0.5772: NOT MET
+  (W1) the laugh's peak, share under 70: placed 0.8274; the carried file 0.6949: MET; VT95r 0.6949: MET
+  (W1) the laugh's peak, middle luma: placed 41.4488; the carried file 29.5354: NOT MET; VT95r 29.5354: NOT MET
+  beside, no bar: px of the whole still on which VT95r's draw differs from the carried file's at all: 5 (5 in the mask's box, 0 outside it); x 659..659, y 361..366; greatest 24 levels
+the widest speech | made: the opening 802 px; under 35: 388 (0.4838); under 70: 586 (0.7307); middle luma 35.9199
+the widest speech | placed: the opening 887 px; under 35: 115 (0.1297); under 70: 648 (0.7306); middle luma 42.6614
+the widest speech | was: the opening 802 px; under 35: 388 (0.4838); under 70: 586 (0.7307); middle luma 35.9199
+  (W1c) the widest speech: ad91a0d7 drawn again reads 388, 586, 35.9; Report 251's print (388, 586, 35.9): the same
+  (W1) the widest speech, share under 35: placed 0.1297; the carried file 0.4838: NOT MET; VT95r 0.4838: NOT MET
+  (W1) the widest speech, share under 70: placed 0.7306; the carried file 0.7307: NOT MET; VT95r 0.7307: NOT MET
+  (W1) the widest speech, middle luma: placed 42.6614; the carried file 35.9199: NOT MET; VT95r 35.9199: NOT MET
+  beside, no bar: px of the whole still on which VT95r's draw differs from the carried file's at all: 0 (0 in the mask's box, 0 outside it)
+lines read: 6; red on VT95r and green on the carried file: 0
