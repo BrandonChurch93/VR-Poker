@@ -16,6 +16,16 @@
 //   (c) on every tick the drawn keys moved, his drawn right hold is no further from them than STEPS.touchMostM
 //       (30 mm); and at the touch it is no further than that from where they lie;
 //   (d) his drawn right hold steps no more than STEPS.stepMostM (60 mm) in a tick, the way in and the way home too.
+//   (e) THE WRIST (the lead's B5544 (3): "50.3 degrees is printed with no bar. Write the bar you would hold it to,
+//       from your own guard's number, into the row"; written before the second night is read): on every tick of
+//       the part (the action's first tick to 12 ticks after its last) the bone `hand_R` stands inside the limits
+//       his scene's own wrist guard clamps to (src/scenes/sal/built/wrist.ts, WRIST_LIMITS, read as the guard
+//       reads them: the bone's own turn in the order YXZ): bent or stretched no more than flexMaxDeg (45), toward
+//       the thumb no more than radialMaxDeg (15), toward the little finger no more than ulnarMaxDeg (32.5), each
+//       with 0.01 deg of room for the sum.
+// THE NIGHTS (B5544 (2): "ONE more night ... the same row on a second night where Sal takes the keys, found by
+// the happenings alone, the seed named before the read"): NIGHTS below. The hold's height (keys.ts,
+// KEYS_HOLD_OVER_M) was set after seed 3's read and is not changed for the second night.
 // Printed, no bar: the lowest right-hand bone over the felt; how far the hold is from where it rested, at the end.
 import * as THREE from "three";
 import { afterEach, describe, expect, it } from "vitest";
@@ -24,6 +34,7 @@ import { config, clockNumbers } from "../src/core/config";
 import type { Thing, Vec3, World } from "../src/core/world";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { seatSal } from "../src/scenes/sal/built/man";
+import { WRIST_LIMITS } from "../src/scenes/sal/built/wrist";
 import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
 import { marksOf } from "../src/scenes/sal/puppet/api";
 import { STEPS, forgetNoSteps } from "../src/scenes/table/handsteps";
@@ -32,6 +43,9 @@ import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { readTheList } from "../src/sound/testing/listread";
 
 const ACTION = "take the keys";
+/** The nights read (night.first by seed): 3, the first table's own; 7, the second by B5544 (2): the lowest seed other than 3 that shows keys_lost (seeds 1 to 12 read by the happenings alone; 11 and 12 show it too), named to the lead at 6:29 PM MT before any read of this row on it. */
+const NIGHTS: readonly number[] = [3, 7];
+const WRIST_ROOM_DEG = 0.01;
 const EPS_M = 0.000001;
 const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 const mm = (p: readonly number[]) => `(${p.map((x) => (x * 1000).toFixed(1)).join(", ")})`;
@@ -44,14 +58,14 @@ afterEach(() => {
 });
 
 describe("B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the keys he takes", () => {
-  for (const tier of ["film", "rough"] as const) {
-    it.skipIf(!builtOnDisk(tier))(`${tier}: night.first, seed 3: no tick shows the keys moving with no hand at them`, async () => {
+  for (const seed of NIGHTS) for (const tier of ["film", "rough"] as const) {
+    it.skipIf(!builtOnDisk(tier))(`${tier}: night.first, seed ${seed}: no tick shows the keys moving with no hand at them`, async () => {
       await readTheList();
       const tickHz = clockNumbers(config).tickHz;
       const man = await joinFromDisk(tier);
       seatSal(man, config);
       takeAway.push(registerSalHandSteps(man, config));
-      const night = startNight({ preset: "night.first", seed: 3, mode: "capture", autoplay: true });
+      const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
       const world = night.engine.world as World;
       const keysOf = (): Thing => (world.things.list as Thing[]).find((t) => t && t.kind === "keys")!;
       let lost = -1;
@@ -66,6 +80,8 @@ describe("B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the k
       const handR = man.root.getObjectByName("hand_R")!;
       const e3 = new THREE.Vector3(), w3 = new THREE.Vector3(), c3 = new THREE.Vector3();
       let wristMost = 0, wristAt = -1;
+      const wristE = new THREE.Euler(0, 0, 0, "YXZ");
+      let flexMost = 0, flexAt = -1, radialMost = 0, radialAt = -1, ulnarMost = 0, ulnarAt = -1, wristOver = 0;
       let flatGap = 0, flatGapAt = -1, cupGap = 0, cupGapAt = -1, overAtTouch = NaN;
       const handBones = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|little/.test(o.name));
       const hold = new THREE.Vector3();
@@ -138,6 +154,12 @@ describe("B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the k
           foreR.getWorldPosition(e3); handR.getWorldPosition(w3); cup.getWorldPosition(c3);
           const bend = (w3.clone().sub(e3).angleTo(c3.clone().sub(w3)) * 180) / Math.PI;
           if (bend > wristMost) { wristMost = bend; wristAt = tick; }
+          wristE.setFromQuaternion(handR.quaternion, "YXZ");
+          const flex = (Math.abs(wristE.x) * 180) / Math.PI, radial = (Math.max(0, -wristE.z) * 180) / Math.PI, ulnar = (Math.max(0, wristE.z) * 180) / Math.PI;
+          if (flex > flexMost) { flexMost = flex; flexAt = tick; }
+          if (radial > radialMost) { radialMost = radial; radialAt = tick; }
+          if (ulnar > ulnarMost) { ulnarMost = ulnar; ulnarAt = tick; }
+          if (flex > WRIST_LIMITS.flexMaxDeg + WRIST_ROOM_DEG || radial > WRIST_LIMITS.radialMaxDeg + WRIST_ROOM_DEG || ulnar > WRIST_LIMITS.ulnarMaxDeg + WRIST_ROOM_DEG) wristOver++;
         }
         for (const o of handBones) {
           const y = o.getWorldPosition(v).y;
@@ -150,12 +172,13 @@ describe("B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the k
       }
       const end = keysOf();
       console.log(
-        `KEYS' PART ${tier}, seed 3: keys_lost shown ${lost}, the keys lying at ${mm(lay)}; "take the keys" ${since} to ${until}, the grab mark ${grab}, the release mark ${release}; the move's first tick ${first}; ` +
+        `KEYS' PART ${tier}, seed ${seed}: keys_lost shown ${lost}, the keys lying at ${mm(lay)}; "take the keys" ${since} to ${until}, the grab mark ${grab}, the release mark ${release}; the move's first tick ${first}; ` +
           `the giver's touch ${touch < 0 ? "none" : touch}, let go ${letGo < 0 ? "none" : letGo}${alone ? " (a move that goes ALONE)" : ""}, to ${mm(to)}; ` +
           `ticks the drawn keys moved ${moved}, of them with his hold over ${(STEPS.touchMostM * 1000).toFixed(0)} mm from them ${movedFar}, the furthest ${(moveGap * 1000).toFixed(1)} mm at tick ${moveGapAt}; ` +
           `at the touch his hold ${(touchGap * 1000).toFixed(1)} mm from where they lie, at the let go ${(letGoGap * 1000).toFixed(1)} mm from their place; riding ${rides} of ${touch >= 0 ? letGo - touch + 1 : 0} ticks; drawn landed at tick ${landed}; ` +
           `PRINTED, no bar: seen from above his hold is at the most ${(flatGap * 1000).toFixed(1)} mm from the moving keys (tick ${flatGapAt}), ${(overAtTouch * 1000).toFixed(1)} mm over them at the touch; the serve rig's finger-cup (middle_1_R) at the most ${(cupGap * 1000).toFixed(1)} mm from them (tick ${cupGapAt}); ` +
           `the hand's length stands at the most ${wristMost.toFixed(1)} deg off the forearm's (tick ${wristAt}); ` +
+          `(e) the wrist as his guard reads it: bent or stretched at the most ${flexMost.toFixed(1)} deg (tick ${flexAt}; the guard's ${WRIST_LIMITS.flexMaxDeg}), toward the thumb ${radialMost.toFixed(1)} deg (tick ${radialAt}; ${WRIST_LIMITS.radialMaxDeg}), toward the little finger ${ulnarMost.toFixed(1)} deg (tick ${ulnarAt}; ${WRIST_LIMITS.ulnarMaxDeg}), ticks outside any of the three ${wristOver}; ` +
           `his hold's largest step ${(stepMost * 1000).toFixed(1)} mm at tick ${stepAt}; the lowest right-hand bone ${lowName} ${((low - TABLE.feltY) * 1000).toFixed(1)} mm over the felt at tick ${lowAt}; ` +
           `at tick ${world.tick} his hold ${(endGap * 1000).toFixed(1)} mm from where it was at keys_lost; the keys then at ${mm(end.p)}, owner ${String(end.owner)}`,
       );
@@ -173,6 +196,9 @@ describe("B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the k
       expect(movedFar, "(c) the count of such ticks").toBe(0);
       expect(touchGap, "(c) at the touch his hold is at the keys").toBeLessThanOrEqual(STEPS.touchMostM + EPS_M);
       expect(stepMost, "(d) his hold's largest step in a tick").toBeLessThanOrEqual(STEPS.stepMostM + EPS_M);
+      expect(flexMost, "(e) the wrist bent or stretched no more than the guard's most").toBeLessThanOrEqual(WRIST_LIMITS.flexMaxDeg + WRIST_ROOM_DEG);
+      expect(radialMost, "(e) the wrist toward the thumb no more than the guard's most").toBeLessThanOrEqual(WRIST_LIMITS.radialMaxDeg + WRIST_ROOM_DEG);
+      expect(ulnarMost, "(e) the wrist toward the little finger no more than the guard's most").toBeLessThanOrEqual(WRIST_LIMITS.ulnarMaxDeg + WRIST_ROOM_DEG);
     }, 300_000);
   }
 });
