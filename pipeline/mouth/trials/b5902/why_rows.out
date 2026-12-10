@@ -1,0 +1,27 @@
+why_rows.py: VT102f 20dd89b6b85da7e3; root 800 MB, shared memory 2639 MB
+why_rows.py: the check: triangle 43156 at the laugh, 861 points: 157 outside, the farthest 1.31 mm (band42.out: 157, 1.31): MET
+why_rows.py: the form's rule on the record's 42 rows at the laugh: moved 21 (band42.out: 21): MET; left 2.0 mm inside or more 21; left over 10 mm from the skin 0
+why_rows.py: the band's 37 triangles have 39 rows; in the record 39; not in the record []; rows of the record on no band triangle 3; band rows that are also rows of a skin triangle 0
+   the band's rows by their part in the form: moved 18; left, 2.0 mm inside or more 21; left, over 10 mm from the skin 0; not in the record 0
+==== VT102f at the laugh: the band's 39 rows by the measure: least -5.80, middle -2.08, greatest +0.86 mm; outside 3, inside under 2.0 mm 15, inside 2.0 mm or more 21
+   the 1665 points: outside by the measure 708; showing skin beyond and none before, from E0 749, from C 748; outside and so seen from E0 708; inside 2.0 mm or more and so seen from E0 11
+   triangles with 0 of 3 rows inside: 0 triangles, 0 points: outside 0, so seen from E0 0, from C 0
+   triangles with 1 of 3 rows inside: 1 triangles, 45 points: outside 35, so seen from E0 35, from C 35
+   triangles with 2 of 3 rows inside: 8 triangles, 360 points: outside 167, so seen from E0 170, from C 169
+   triangles with 3 of 3 rows inside: 28 triangles, 1260 points: outside 506, so seen from E0 544, from C 544
+   points outside on a triangle whose three rows are all inside: 506, the farthest 3.47 mm; on an edge 209, in the middle 297; by triangle [(43120, 3), (43126, 17), (43127, 23), (43128, 23), (43129, 26), (43130, 22), (43131, 22), (43132, 18), (43133, 22), (43134, 18), (43135, 21), (43136, 12), (43137, 12), (43138, 17), (43139, 9), (43140, 18), (43141, 12), (43142, 12), (43143, 19), (43144, 13), (43145, 14), (43146, 15), (43147, 22), (43148, 18), (43149, 22), (43150, 25), (43151, 25), (43152, 26)]; those triangles' rows by the measure: 43120: -1.61, -2.00, -5.80; 43126: -1.19, -1.52, -1.91; 43127: -1.19, -2.85, -1.52; 43128: -2.85, -0.85, -1.52; 43129: -2.85, -3.25, -0.85; 43130: -3.25, -5.27, -0.85; 43131: -5.27, -1.95, -0.85; 43132: -5.27, -5.50, -1.95; 43133: -5.50, -2.59, -1.95; 43134: -5.50, -3.28, -2.59
+==== the form at the laugh: the band's 39 rows by the measure: least -5.80, middle -2.08, greatest -1.50 mm; outside 0, inside under 2.0 mm 3, inside 2.0 mm or more 36
+   the 1665 points: outside by the measure 595; showing skin beyond and none before, from E0 618, from C 616; outside and so seen from E0 595; inside 2.0 mm or more and so seen from E0 7
+   triangles with 0 of 3 rows inside: 0 triangles, 0 points: outside 0, so seen from E0 0, from C 0
+   triangles with 1 of 3 rows inside: 0 triangles, 0 points: outside 0, so seen from E0 0, from C 0
+   triangles with 2 of 3 rows inside: 0 triangles, 0 points: outside 0, so seen from E0 0, from C 0
+   triangles with 3 of 3 rows inside: 37 triangles, 1665 points: outside 595, so seen from E0 618, from C 616
+   points outside on a triangle whose three rows are all inside: 595, the farthest 3.07 mm; on an edge 244, in the middle 351; by triangle [(43120, 1), (43121, 12), (43122, 8), (43123, 18), (43124, 12), (43125, 18), (43126, 14), (43127, 22), (43128, 19), (43129, 25), (43130, 20), (43131, 18), (43132, 18), (43133, 22), (43134, 18), (43135, 21), (43136, 12), (43137, 12), (43138, 18), (43139, 12), (43140, 18), (43141, 12), (43142, 12), (43143, 19), (43144, 13), (43145, 14), (43146, 15), (43147, 16), (43148, 17), (43149, 21), (43150, 25), (43151, 25), (43152, 22), (43153, 22), (43154, 17), (43155, 7)]; those triangles' rows by the measure: 43120: -2.00, -2.00, -5.80; 43121: -2.00, -2.00, -2.00; 43122: -2.00, -2.08, -2.00; 43123: -2.00, -2.00, -2.08; 43124: -2.00, -2.00, -2.08; 43125: -2.00, -2.00, -2.00; 43126: -2.00, -2.00, -2.00; 43127: -2.00, -2.85, -2.00; 43128: -2.85, -2.00, -2.00; 43129: -2.85, -3.25, -2.00
+   the form's triangles with three moved rows: 4 triangles, 180 points: outside 71, so seen from E0 72, from C 72; their other rows: []
+   the form's triangles with two moved rows: 12 triangles, 540 points: outside 184, so seen from E0 199, from C 198; their other rows: ['left, 2.0 mm inside or more']
+   the form's triangles with one moved row: 18 triangles, 810 points: outside 289, so seen from E0 293, from C 293; their other rows: ['left, 2.0 mm inside or more']
+   the form's triangles with no moved row: 3 triangles, 135 points: outside 51, so seen from E0 54, from C 53; their other rows: ['left, 2.0 mm inside or more']
+   the form's triangles that hold a row 'left, 2.0 mm inside or more': 33 triangles, 1485 points: outside 524, so seen from E0 546
+   the form's triangles that hold a row 'left, over 10 mm from the skin': 0 triangles, 0 points: outside 0, so seen from E0 0
+   the form's triangles that hold a row 'not in the record': 0 triangles, 0 points: outside 0, so seen from E0 0
+why_rows.py: a read alone; one file of numbers in shared memory (rows.npz); nothing built, placed or changed
