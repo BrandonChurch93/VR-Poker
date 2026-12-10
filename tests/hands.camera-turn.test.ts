@@ -42,7 +42,7 @@
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import type { HandSide, Quat, Vec3 } from "../src/core/world";
+import type { HandSide, Pose, Quat, Vec3 } from "../src/core/world";
 import { CAMERA_WRAP } from "../src/hands/grips";
 import { cross, dist, dot, norm, qAxis, qConj, qMul, rot, scale, smooth, sub } from "../src/hands/math";
 import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
@@ -169,6 +169,88 @@ const take = (seed: number, side: HandSide, withField: boolean, after: (stood: V
   return holds;
 };
 const show = (side: HandSide) => (): ScriptStep[] => [{ do: "show", hand: side, seconds: 2 }];
+
+/**
+ * (R9) AN UNSCRIPTED SOURCE'S EMPTY RIGHT HAND AT THE WRAP'S PLACE (the lead's B5524): "A tracked hand, a
+ * controller's and a mouse's empty hand are never changed by a camera's nearness." A source that is no script
+ * brings the open right hand over the place the wrap has the wrist in (30 mm clear of the camera's top), straight
+ * down into it, rests there and rises, naming no hold and closing nothing: once with the bought camera standing
+ * there, once on the same night with no camera bought, the wrist asked the same on every tick. The hand's fingers as
+ * the system gives them (the pinch, the five curls, the thumb's way round, the grip's blend, what is held) are read
+ * on every tick of both.
+ */
+const COME = { overM: 0.097, overTicks: 40, downTicks: 16, restTicks: 20, upTicks: 16 };
+interface Fingers {
+  pinch: number;
+  curl: number[];
+  around: number;
+  blend: number;
+  holds: string | null;
+}
+const unscripted = (seed: number, given: { seat: Pose; waited: number } | null): { seat: Pose; waited: number; ticks: Fingers[]; moved: number } => {
+  const run = startNight({ preset: "night.later", seed });
+  const world = run.engine.world;
+  const hands = scriptedHands(config, tablePort, run.engine.ctx.random, []);
+  let n = 0;
+  let path: { from: Pose; seat: Pose; at: number } | null = null;
+  run.setSource({
+    name: "controllers",
+    at(tick, w) {
+      const inputs = hands.at(tick, w);
+      if (given === null && n === 30) inputs.presses.push("shop.buy:camera");
+      n++;
+      if (path === null) return inputs;
+      const i = n - path.at;
+      const over: Vec3 = [path.seat.p[0], path.seat.p[1] + COME.overM, path.seat.p[2]];
+      const mix = (a: Vec3, b: Vec3, k: number): Vec3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+      const down = COME.overTicks + COME.downTicks;
+      const up = down + COME.restTicks;
+      const p = i <= COME.overTicks ? mix(path.from.p, over, smooth(i / COME.overTicks)) : i <= down ? mix(over, path.seat.p, smooth((i - COME.overTicks) / COME.downTicks)) : i <= up ? path.seat.p : mix(path.seat.p, over, smooth(Math.min(1, (i - up) / COME.upTicks)));
+      // the turn is the seat's from half way over, so the hand comes down as the wrap has it
+      const k = smooth(Math.min(1, i / (COME.overTicks / 2)));
+      const q = unit([path.from.q[0] + (path.seat.q[0] * sign - path.from.q[0]) * k, path.from.q[1] + (path.seat.q[1] * sign - path.from.q[1]) * k, path.from.q[2] + (path.seat.q[2] * sign - path.from.q[2]) * k, path.from.q[3] + (path.seat.q[3] * sign - path.from.q[3]) * k]);
+      return { ...inputs, hands: { ...inputs.hands, right: { tracked: true, wrist: { p, q }, pinch: 0, curl: [0, 0, 0, 0, 0], joints: null } } };
+    },
+  });
+  let sign = 1;
+  let seat: Pose;
+  let waited: number;
+  let stood: Vec3 | null = null;
+  let thing: string | null = null;
+  if (given === null) {
+    const before = new Set(world.things.list.map((t) => t.id));
+    waited = 0;
+    for (let i = 0; i < 2400 && thing === null; i++) {
+      run.engine.step(1);
+      waited++;
+      const made = world.things.list.find((t) => !before.has(t.id) && t.id.startsWith("bought"));
+      if (made && made.asleep) thing = made.id;
+    }
+    expect(thing).not.toBeNull();
+    run.engine.step(120);
+    waited += 120;
+    const c = world.things.list.find((t) => t.id === thing)!;
+    stood = [...c.p] as Vec3;
+    const q = qMul(c.q as Quat, qConj(CAMERA_WRAP.q));
+    seat = { p: sub(c.p as Vec3, rot(q, CAMERA_WRAP.p)), q };
+  } else {
+    seat = given.seat;
+    waited = given.waited;
+    run.engine.step(waited);
+    expect(world.things.list.some((t) => t.id.startsWith("bought"))).toBe(false);
+  }
+  const from = { p: [...world.hands.right.wrist.p] as Vec3, q: [...world.hands.right.wrist.q] as Quat };
+  sign = from.q[0] * seat.q[0] + from.q[1] * seat.q[1] + from.q[2] * seat.q[2] + from.q[3] * seat.q[3] < 0 ? -1 : 1;
+  path = { from, seat, at: n };
+  const ticks: Fingers[] = [];
+  for (let i = 0; i < COME.overTicks + COME.downTicks + COME.restTicks + COME.upTicks; i++) {
+    run.engine.step(1);
+    const h = world.hands.right;
+    ticks.push({ pinch: h.pinch, curl: [...h.curl], around: world.hands.more?.right?.around ?? 0, blend: h.gripBlend, holds: h.holds });
+  }
+  const now = thing === null ? null : world.things.list.find((t) => t.id === thing)!;
+  return { seat, waited, ticks, moved: now && stood ? dist(now.p as Vec3, stood) * 1000 : 0 };
+};
 /** Of one hold: how far the lens lies from the wrap's (the right hand) or from the hand's +x across the up (the left) once the grip is whole, the up's greatest move, the turn from the first held tick to the last, the greatest step of a tick and the greatest step back. */
 const read = (hold: Hold, side: HandSide = "right") => {
   const first = hold.ticks[0]!;
@@ -258,6 +340,39 @@ describe("a camera whose hold a script names: the right hand wraps it and nothin
       expect(off).toBeLessThanOrEqual(STEP_SLACK_DEG);
     });
   }
+
+  it(`an unscripted source's empty right hand on seeds ${SEEDS.join(", ")}: (R9) at the wrap's place it reads the same fingers with the camera there and without it`, { timeout: 60_000 }, () => {
+    const rows: string[] = [];
+    let worst = 0;
+    for (const seed of SEEDS) {
+      const withIt = unscripted(seed, null);
+      const without = unscripted(seed, { seat: withIt.seat, waited: withIt.waited });
+      expect(without.ticks).toHaveLength(withIt.ticks.length);
+      let pinch = 0;
+      let curl = 0;
+      let around = 0;
+      let blend = 0;
+      let held = 0;
+      let first = -1;
+      for (let i = 0; i < withIt.ticks.length; i++) {
+        const a = withIt.ticks[i]!;
+        const b = without.ticks[i]!;
+        pinch = Math.max(pinch, Math.abs(a.pinch - b.pinch));
+        for (let f = 0; f < 5; f++) curl = Math.max(curl, Math.abs(a.curl[f]! - b.curl[f]!));
+        if (first < 0 && Math.abs(a.around - b.around) > 1e-9) first = i + 1;
+        around = Math.max(around, Math.abs(a.around - b.around));
+        blend = Math.max(blend, Math.abs(a.blend - b.blend));
+        if (a.holds !== null || b.holds !== null) held++;
+      }
+      worst = Math.max(worst, pinch, curl, around, blend, held);
+      rows.push(
+        `seed ${seed}: ${withIt.ticks.length} ticks; with the camera against without it, at the most: the pinch ${pinch.toFixed(4)}, a curl ${curl.toFixed(4)}, the thumb's way round ${around.toFixed(4)}${first < 0 ? "" : ` (first on tick ${first} of the way)`}, the grip's blend ${blend.toFixed(4)}; ticks on which either holds a thing ${held}; ` +
+          `the thumb's way round at the most ${Math.max(...withIt.ticks.map((t) => t.around)).toFixed(4)} with the camera, ${Math.max(...without.ticks.map((t) => t.around)).toFixed(4)} without; the camera moved ${withIt.moved.toFixed(1)} mm`,
+      );
+    }
+    console.log(`(R9) an unscripted source's empty right hand brought to the wrap's place, the same asked wrist with the camera there and with none bought:\n  ${rows.join("\n  ")}`);
+    expect(worst, rows.join("\n")).toBeLessThanOrEqual(1e-9);
+  });
 
   it(`the right hand on seeds ${SEEDS.join(", ")}: (R7) no tick turns the camera in the hand further than the stack's fastest turn in a hand`, { timeout: 60_000 }, () => {
     const rows: string[] = [];
