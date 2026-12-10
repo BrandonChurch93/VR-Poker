@@ -1,0 +1,5 @@
+Donnie rough: chin skin paint 0.3966 -> drawn 0.8943 (grade's share 1), picture lum 232.5; upper teeth front (drawn by teeth_upper) paint 0.7574 -> drawn 0.7574 (grade's share 0, inside the box 0.624), picture lum 225.6; upper teeth over skin 0.970 (bar 0.96)
+Donnie rough: chin skin paint 0.3966 -> drawn 0.8943 (grade's share 1), picture lum 232.5; lower teeth front (drawn by teeth_lower) paint 0.8471 -> drawn 0.8471 (grade's share 0, inside the box 0.856), picture lum 237; lower teeth over skin 1.019 (bar 0.96)
+Donnie film: chin skin paint 0.396 -> drawn 0.8929 (grade's share 1), picture lum 232.5; upper teeth front (drawn by teeth_upper) paint 0.8084 -> drawn 0.8084 (grade's share 0, inside the box 0.403), picture lum 232.2; upper teeth over skin 0.999 (bar 0.96)
+Donnie film: chin skin paint 0.396 -> drawn 0.8929 (grade's share 1), picture lum 232.5; lower teeth front (drawn by teeth_lower) paint 0.9072 -> drawn 0.9072 (grade's share 0, inside the box 0.706), picture lum 244.3; lower teeth over skin 1.051 (bar 0.96)
+      Tests  4 passed (4)
