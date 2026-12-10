@@ -1,0 +1,12 @@
+lit122.py (WORDS_lit122.md): the lay's tongue cells 152188 on 9685 px; the mask (T1) reads with 9527 px; rows of the tongue with a cell 63
+==== the base tree b581e6db: the grade backward then forward gives VT96f's still back within 0 of 255 on the mask's px; VT96f's still reads line 1 1.6364 on 6662 px
+the stills: VT97f line 1 1.6355 on 7951 px, mean lit green over VT96f's x 0.9865; as recorded (1.6355, 0.9865, 7951): yes
+the sum at the real bytes of x 0.96: line 1 1.6389 on 7935 px, mean lit green x 0.9797, the number's middle 0.4768, line 2 0.4590
+(L1) |1.6389 - 1.6355| = 0.0034 (0.004 or less): MET; (L2) |0.9797 - 0.9865| = 0.0068 (0.003 or less): NOT MET; (L3) |7935 - 7951| = 16 (239 or less): MET
+beside, no bar: on the mask's px the sum's still against VT97f's: green off by 0: 3827, by 1: 5001, by 2 or more: 699 (greatest 4); VT96f's own still against VT97f's: by 0: 2114, by 1: 3070, by 2 or more: 4343; red off by 1 or more between the two stills: 5393 px, blue: 1418 px (the sum moves neither)
+==== the light's tree 2b6474c1: the grade backward then forward gives VT96f's still back within 0 of 255 on the mask's px; VT96f's still reads line 1 1.6161 on 8408 px
+the stills: VT97f line 1 1.6306 on 8970 px, mean lit green over VT96f's x 0.9850; as recorded (1.6306, 0.985, 8970): yes
+the sum at the real bytes of x 0.96: line 1 1.6348 on 9117 px, mean lit green x 0.9799, the number's middle 0.4719, line 2 0.4696
+(L1) |1.6348 - 1.6306| = 0.0042 (0.004 or less): NOT MET; (L2) |0.9799 - 0.9850| = 0.0051 (0.003 or less): NOT MET; (L3) |9117 - 8970| = 147 (269 or less): MET
+beside, no bar: on the mask's px the sum's still against VT97f's: green off by 0: 4903, by 1: 4406, by 2 or more: 218 (greatest 4); VT96f's own still against VT97f's: by 0: 2085, by 1: 2278, by 2 or more: 5164; red off by 1 or more between the two stills: 1068 px, blue: 817 px (the sum moves neither)
+THE CHECK: NOT MET. The table is not printed; the lit half stays UNKNOWN; stopped.
