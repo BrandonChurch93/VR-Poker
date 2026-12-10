@@ -3,8 +3,11 @@ import * as THREE from "three";
 import type { Head } from "../../../faces/head";
 
 /**
- * The cigar's far end, in the cigar's own axes: of the two ends of its longest side, the one farther from
- * the middle of the head's skin. Read once, with the cigar in the mouth at rest. Null when the head has no own thing.
+ * The cigar's far end, in the cigar's own axes: the middle of the ember's outer ring, the points of the mesh whose
+ * material's name begins `clay_ember` that lie within 0.5 mm of that mesh's far end along the line from the middle of
+ * all the cigar's points to the ember points' mean. A head whose own thing has no such mesh keeps the old end: of the
+ * two ends of the box's longest side, the one farther from the middle of the head's skin. Read once, with the cigar in
+ * the mouth at rest. Null when the head has no own thing.
  */
 export const cigarTipOf = (head: Head): THREE.Vector3 | null => cigarEndsOf(head)?.tip ?? null;
 
@@ -42,7 +45,53 @@ const cigarEndsOf = (head: Head): { tip: THREE.Vector3; root: THREE.Vector3 } | 
     skin.localToWorld(middle);
   } else head.root.getWorldPosition(middle);
   const far = (v: THREE.Vector3): number => v.clone().applyMatrix4(own.node.matrixWorld).distanceTo(middle);
-  return far(a) >= far(b) ? { tip: a, root: b } : { tip: b, root: a };
+  const ends = far(a) >= far(b) ? { tip: a, root: b } : { tip: b, root: a };
+  const ring = emberRingOf(own.node);
+  return ring ? { tip: ring.applyMatrix4(back), root: ends.root } : ends;
+};
+
+/** How deep the ember's outer ring is taken from the ember's far end, in metres of the room. */
+const EMBER_RING_DEPTH = 0.0005;
+
+/** The middle of the ember's outer ring in the room, or null when the thing has no mesh of ember. */
+const emberRingOf = (node: THREE.Object3D): THREE.Vector3 | null => {
+  const all = new THREE.Vector3();
+  const mean = new THREE.Vector3();
+  const ember: THREE.Vector3[] = [];
+  let count = 0;
+  node.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    const isEmber = mats.some((m) => m.name.startsWith("clay_ember"));
+    const at = mesh.geometry.attributes.position!;
+    for (let i = 0; i < at.count; i++) {
+      const p = new THREE.Vector3().fromBufferAttribute(at, i).applyMatrix4(mesh.matrixWorld);
+      all.add(p);
+      count++;
+      if (isEmber) {
+        ember.push(p);
+        mean.add(p);
+      }
+    }
+  });
+  if (ember.length === 0) return null;
+  all.divideScalar(count);
+  mean.divideScalar(ember.length);
+  const line = mean.clone().sub(all);
+  if (line.lengthSq() === 0) return null;
+  line.normalize();
+  const along = ember.map((p) => p.clone().sub(all).dot(line));
+  const end = Math.max(...along);
+  const ring = new THREE.Vector3();
+  let n = 0;
+  ember.forEach((p, i) => {
+    if (along[i]! > end - EMBER_RING_DEPTH) {
+      ring.add(p);
+      n++;
+    }
+  });
+  return ring.divideScalar(n);
 };
 
 const _tip = new THREE.Vector3();
