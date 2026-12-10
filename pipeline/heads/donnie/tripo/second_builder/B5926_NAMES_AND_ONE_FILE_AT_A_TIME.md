@@ -1,0 +1,96 @@
+# B5926 (2): the page files that differ and touch the eyeball or its light; one file's difference alone at a time
+
+Second builder of Donnie's head. A read; no head file built or changed; no page file mended; nothing committed to the tip.
+My page: 3ee7ed37 (scratch tree /tmp/w/j2; its join parent 2e3f4fe7). The tip's page: bfa3d3fa (scratch tree /tmp/w/j3).
+Head pair in every draw: the standing pair (rough 0ede6f9a, film ecafd11e) and its marked counting copy. Drawer gl. One draw each.
+
+## Names (MEASURED by git: diff 3ee7ed37..bfa3d3fa; commits of 2e3f4fe7..bfa3d3fa)
+
+149 files differ under src/ and config/. 13 of them (tests and tools left out) hold one of the words eyeball, sclera,
+catchlight, iris on the tip; lids.ts is listed as well. Lines are added/removed. "Whose" is STATED from the commit's words
+and the folder, not measured.
+
+| file | lines +/- | what, where | commits on the tip's line | whose (STATED) |
+|---|---|---|---|---|
+| config/look.json | 5/5 | tip lines 84-88: the catchlight mirror term on the built eyeballs (eyeball_L, eyeball_R): roughness 0.14 to 0.052, strength 4.3 to 22, salBias [0.14, 0.11] to [0.18, -0.17], sal [0.10, -0.17] to [0.18, -0.17], note | b247e7113 (Dec 07 19:38, B2737 (1), "tight-spark eye catchlight") alone | the light's |
+| src/world/lights.ts | 515/36 | tip line 260 EYE_SPEC_KNEE 3.0 to 3.60 (b247e7113); line 94 DONNIE_LOWER_LID_LAUGH_SHADE (078f4657a, B3164 (1)); line 114 DONNIE_FOREHEAD_KNEE (22e679555, B4326 (1)); Donnie laugh-hold soft knee (258d2a919, B4517 (1)); line 1077 holdTopMaps (bef8c2020, d06a6d3d8, B2425 (2)); line 1096 built eyeballs tagged at lamp=0; line 1151 directSpecular term; Vince and Sal sclera fills | 32 commits; those that name eye, sclera, catchlight or lid: b247e7113, d781c66c5, 9b6779a98, 9d923f0c3, 3ddfc329e, 078f4657a, 36b7d5dad, 3a90b6bdf, e1c80d778, 7f6b4f3ce, 66920e158, 5ab2e67b3, 74b399665 | the light's (world) |
+| src/world/materials.ts | 26/4 | shop flare; pre-baked pictures of material layers | 34fcb8340 (B4894 (4)(b)), d7bdc50f4 | the light's (world) |
+| src/faces/lids.ts | 6/1 | bare >=5 px iris guard; non-stacking blink tail | eb0d4b5d0 (Dec 07 20:00, B2766 (2), (3)) | the faces' owner's |
+| src/faces/head.ts | 114/7 | | 9d1505de7, 865287750, b0c5eb430, cbe000f15, 5a335239b, aaf4c8772 (first six) | the faces' owner's |
+| src/faces/live.ts | 161/61 | | 9d1505de7, a7d83cd5a, 1c900686b, 2235cea24, b5fe4a0ed, f880f0de0 (first six) | the faces' owner's |
+| src/faces/names.ts | 81/2 | | 9d1505de7, 865287750, b0c5eb430, 37266a646, cbe000f15, 5a335239b (first six) | the faces' owner's |
+| src/faces/types.ts | 2/0 | | 9d1505de7 | the faces' owner's |
+| config/showcase.json | 11/4 | headShare 0.80, eyeComfortYaw 10 for Donnie (c1c16b694 B3271 (2)(a), b0fb0ddf4 B3190 (2)); syllables; Sal extras | b33512c98, 3a4578b18, c1c16b694, b0fb0ddf4, eec824de7, 438d59f57 | faces' and men's rows |
+| src/scenes/donnie/built/man.ts | 288/18 | | 47a1a4a66, 8f93f9a10, 709d0ee60, b5dfa325f (B4922 (3)), d46192fa2, 32de6e970 (first six) | the men's |
+| src/scenes/donnie/built/head.json | 1812/0 | a made table (headtable.tool.ts) | 7b9bc8c5c, bcd866e9f, ec777dc5e, 5f59fc856, 4ad13974d, 242aa7f23 | the men's; made again by the join |
+| src/scenes/vince/built/man.ts, head.json; src/scenes/sal/built/places.json | 298/28; 2010/0; 8/8 | other men's files; they name the words, not Donnie's eye | 47a1a4a66 and others | the men's, the faces' |
+
+## One file's difference in my page alone (MEASURED; jobs 1100, 1101, 1103; read by job 1102's copies of the readers)
+
+The rows' own readers refuse a still drawn with changed files (their guard), so the trial stills are read by the copies in
+readers_for_a_trial_page/ (guard replaced by keeping what differed in the report; the reading itself is not changed).
+Check of the copies: my own page's stills of job 1099 read by them give the cells the rows' readers gave.
+The rough tier of a trial that holds the tip's lights.ts is drawn by my copy of the tool (the row's own tool exits 1 there:
+the scene's root is not named); the trial "nothing_r" is that copy on my page with nothing changed.
+
+Cells: ball px; columns, lower, upper, crossed (far eye, then near eye); ball px away from the opening; lamp's highlight px.
+
+| in my page as on the tip | tier | far eye | near eye | away | lamp px | job |
+|---|---|---|---|---|---|---|
+| nothing (my page, the rows' tool) | rough | 144; 10, 1.0, 0.5, 0 | 270; 25, 1.0, 0.5, 0 | 0 | 0 | 1099 |
+| nothing (my page, the rows' tool) | film | 138; 9, 1.0, 0.5, 0 | 261; 26, 1.0, 0.5, 0 | 0 | 0 | 1099 |
+| nothing (my copy of the tool) | rough | 144; 10, 1.0, 0.5, 0 | 270; 25, 1.0, 0.5, 0 | 0 | 0 | 1101 |
+| config/look.json alone | rough | 144; 10, 1.0, 0.5, 0 | 270; 25, 1.0, 0.5, 0 | 0 | 0 | 1100 |
+| config/look.json alone | film | 139; 9, 1.0, 1.5, 0 | 262; 26, 1.0, 0.5, 0 | 0 | 0 | 1100 |
+| src/world/lights.ts alone (the whole file) | rough | 98; 7, 1.0, 0.5, 4 | 178; 18, 1.0, 4.0, 5 | 4 | 117 | 1101 |
+| src/world/lights.ts alone (the whole file) | film | 92; 8, 1.0, 4.5, 3 | 169; 20, 1.0, 5.5, 4 | 3 | 124 | 1100 |
+| lights.ts and look.json | rough | 126; 10, 1.0, 3.0, 6 | 227; 25, 1.0, 5.0, 11 | 1 | 34 | 1101 |
+| lights.ts and look.json | film | 120; 10, 1.0, 3.5, 5 | 218; 26, 1.0, 4.5, 5 | 0 | 0 | 1100 |
+| those two and src/faces/lids.ts | rough | 126; 10, 1.0, 3.0, 6 | 227; 25, 1.0, 5.0, 11 | 1 | 34 | 1103 |
+| those two and src/faces/lids.ts | film | 120; 10, 1.0, 3.5, 5 | 218; 26, 1.0, 4.5, 5 | 0 | 0 | 1103 |
+| those two and config/showcase.json | rough | 126; 10, 1.0, 3.0, 6 | 227; 25, 1.0, 5.0, 11 | 1 | 34 | 1104 |
+| those two and src/world/materials.ts | both | the page does not load (30 s wait in the tool) | | | | 1103 |
+| those two and the folder src/faces | rough | the page does not load | | | | 1104 |
+| those two and src/scenes/donnie, src/scenes/men | rough | the page does not load | | | | 1104 |
+| look.json, src/world, src/core | rough | the page does not load | | | | 1104 |
+| those two, src/scenes/donnie, src/scenes/men, src/core | rough | the page does not load | | | | 1107 |
+| those two, src/scenes, src/core | rough | the tool exits 1 (updateMatrixWorld of undefined) | | | | 1107 |
+| look.json, src/world, src/core, src/scenes/donnie, src/scenes/men | rough | the page does not load | | | | 1107 |
+| look.json, showcase.json, src/faces, src/world, src/core (scenes left out) | rough | the page does not load | | | | 1106 |
+| look.json, showcase.json, src/faces, src/scenes, src/world (core left out) | rough | the page does not load | | | | 1106 |
+| look.json, showcase.json, src/scenes, src/world, src/core (faces left out) | rough | 128; 10, 1.0, 3.0, 5 | 229; 26, 1.0, 4.0, 6 | 2 | 0 | 1106 |
+| look.json, showcase.json, src/faces, src/scenes, src/world, src/core | rough | 127; 10, 1.0, 3.0, 5 | 231; 26, 1.0, 4.0, 6 | 2 | 0 | 1105 |
+| look.json, showcase.json, src/faces, src/scenes, src/world, src/core | film | 119; 9, 1.5, 3.5, 4 | 218; 26, 1.0, 4.0, 9 | 0 | 57 | 1106 |
+| all of src and config | rough | 127; 10, 1.0, 3.0, 5 | 231; 26, 1.0, 4.0, 6 | 2 | 0 | 1105 |
+| ONE commit laid alone by git apply: b247e7113 (its part under src and config: look.json, lights.ts; 89 patch lines) | rough | 126; 10, 1.0, 3.0, 6 | 227; 25, 1.0, 5.0, 11 | 1 | 34 | 1108 |
+| ONE commit laid alone by git apply: b247e7113 | film | 119; 9, 1.0, 3.5, 5 | 218; 26, 1.0, 4.5, 5 | 0 | 0 | 1108 |
+| the tip's page bfa3d3fa (B5910, job 1096) | rough | 127; 10, 1.0, 3.0, 5 | 231; 26, 1.0, 4.0, 6 | 2 | 0 | 1096 |
+| the tip's page bfa3d3fa (B5910, job 1096) | film | 119; 9, 1.5, 3.5, 4 | 218; 26, 1.0, 4.0, 9 | 0 | 57 | 1096 |
+
+## What the cells say (MEASURED unless marked)
+
+1. No single FILE of the tip put in my page alone brings the tip's cells. look.json alone leaves rough as it was and moves
+   the film far eye's upper edge from 0.5 to 1.5. The whole lights.ts alone gives other cells than the tip's (far eye
+   ball px 98 and 92; lamp px 117 and 124).
+2. ONE COMMIT of the tip's line laid on my page alone brings the upper edge and the crossed columns of the tip:
+   b247e7113 (Dec 07 19:38, "B2737 (1): carry tight-spark eye catchlight (g62 4/4, g63 12/12) and neutral Sal sclera fill
+   (w64 4/4) on next21"). Its part under src and config is two files:
+   config/look.json, hunk at line 81 (roughness 0.14 to 0.052, strength 4.3 to 22, salBias, sal, note);
+   src/world/lights.ts, hunks at lines 194 (EYE_SPEC_KNEE 3.0 to 3.60), 210 (Sal's sclera fills and target), 345
+   (injectEyePointShader: the half vector capped at 0.42 off the forward), 426 and 439 (tagBuiltEyes: the target's key).
+   With it: rough far eye 126; 10, 1.0, 3.0, 6 (my page 144; 10, 1.0, 0.5, 0); film 119; 9, 1.0, 3.5, 5 (my page 138;
+   9, 1.0, 0.5, 0). The same rough cells as with the tip's whole lights.ts and look.json.
+3. The tip's cells px for px on both tiers come with look.json, showcase.json and the four folders src/faces, src/scenes,
+   src/world, src/core in my page together. With faces left out the edge cells are the tip's and the ball px read 128
+   and 229 against 127 and 231. With scenes or core left out, or with fewer scenes folders, the page does not load, so
+   the last px (near eye's upper 5.0 to 4.0, crossed 11 to 6, lamp px 34 to 0 on rough; lamp px 0 to 57 on film) are not
+   laid to one file by this read.
+4. Whose (STATED from the commit's words and the folder, not measured): b247e7113 is the light's.
+5. UNKNOWN: whether the lights.ts lines of b247e7113 without its look.json lines bring the cells (not drawn). UNKNOWN:
+   the ss drawer (not drawn here; the B5910 read on the tip gave ss rough 1.0, 3.0, 6 and film 1.5, 3.5, 4).
+6. Each trial was put back; the scratch tree read 0 files differing after each. No page file mended; nothing committed
+   to the tip; no head file changed; the one build stays unspent; no bar, box, pin or limit moved.
+
+Files: b5926/ (job logs 1100 to 1108, the copies' reports NAME.pagerows.gl.json and NAME.cards.TIER.lamp_left_out.json,
+cells_after_job_1108.txt, commit_b247e7113.patch). Tools: job_1100, job_1101, job_1104, job_1108 scripts and their queue
+files; job_1102_read_the_trial_pages_stills.sh; readers_for_a_trial_page/; cards_cells_of_the_trial_pages.py.

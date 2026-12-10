@@ -1,0 +1,10 @@
+start 10:41:38 AM free 2812 MB; page 3ee7ed37, 0 files differing; trials: commit_b247e7113=b247e7113
+commit_b247e7113: the part of b247e7113 under src and config laid on the page (2 files, 89 patch lines); 2 files differing 10:41:38 AM
+commit_b247e7113/cards.rough.gl exit 0 10:42:08 AM
+commit_b247e7113 pagerows rough exit 1 10:42:14 AM
+commit_b247e7113 lamp reader rough exit 1 10:42:14 AM
+commit_b247e7113/cards.film.gl exit 0 10:44:02 AM
+commit_b247e7113 pagerows film exit 1 10:44:07 AM
+commit_b247e7113 lamp reader film exit 1 10:44:07 AM
+commit_b247e7113: put back; 0 files differing 10:44:07 AM
+trees: j2 0 main-tracked 0 files differing; free 2812 MB; done 10:44:08 AM
