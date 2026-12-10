@@ -1,0 +1,42 @@
+rough fold normal, way (a): the gate (W8) on the made rough (blob 990d34b5) with the placed film (ce2108cb). MEASURED Dec 9, 2026 MT by /root/vince_head_second; header written 10:18:02 PM MT. Nothing placed, nothing named. Nothing ran beside it.
+Bars: rough_fold_normal_3.bars.txt at bb9313d9. Make's print b4e7ca9d.
+gate5.sh foldnormal3, game tree a47f466e, 9:52:04 PM to 10:09:53 PM: tsc 0 in 5 s;vitest 1 in 1064 s;tree back;
+ Test Files  4 failed | 71 passed (75)
+      Tests  15 failed | 319 passed | 19 expected fail | 5 skipped (358)
+red rows: 15. Against the first make's gate (gate5 foldswap, 15 red): the same list line for line (diff read). Against the placed pair's gate (gate5 pins_placed, base 704ab234, 14 red): rows red there and not here 0; rows red here and not there 1:
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)
+(row A is it.fails: its red with the made rough is W1's MET by B5646 (3); its mark is not changed in this make.)
+
+the red rows by name:
+ FAIL  |browser| tests/faces.downward-head-cap.test.ts > B1771 (3) / B1811 (4): downward head pitch cap (30.0 deg whole pitch) > B1815 (3): eases Sal downward head pitch cap to <= -2.0 deg at laugh peak jawOpen 0.55 (and lifts look with head)
+ FAIL  |browser| tests/faces.sal-laugh-eye-arch.test.ts > B2554: Sal laugh-peak eye opening arch share, lower-lid sag/width, and bright core (640x480 @ 13.3 deg) > film > arch share >= 0.65 and lower-lid sag/width <= 0.05 on both eyes
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+ FAIL  |unit| tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: lips.measured.json is what is read from his head and body files now
+
+B446, each alone, the made rough laid, tree put back after:
+blobs laid: ce2108cbbc380eef25c1ad16bf692e433231bf95 990d34b54e9d126dccf61398621379dd069e7c22 
+tsc exit 0 in 4 s, end 10:09:58 PM
+      Tests  5 passed (5)
+tests/table.dealjoin.test.ts exit 0 in 78 s, end 10:11:16 PM
+      Tests  12 passed (12)
+tests/shop.economy-stress.test.ts exit 0 in 87 s, end 10:12:43 PM
+      Tests  6 passed (6)
+tests/hands.playthrough.test.ts exit 0 in 70 s, end 10:13:53 PM
+      Tests  12 failed | 31 passed | 4 expected fail (47)
+tests/faces.head.vince.test.ts exit 1 in 43 s, end 10:14:36 PM
+status after: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs 
+
+A gate not read, said: the gate of way (b)'s make (gate5 foldnormal2, rough blob 826e8a3f) was started 9:39:25 PM and stopped by me at 9:48:52 PM on the lead's B5647; tsc 0 in 5 s; the tests not ended; no row of it is read; the tree was put back.
+
+W8 MET: tsc exit 0; faces.head.vince whole no row green on the placed pair red (the band's own it.fails row beside today's, as W1 says); the gate red in today's 14 rows by name and that row beside them, none new; the joiner's three pass each alone (78 s, 87 s, 70 s).
