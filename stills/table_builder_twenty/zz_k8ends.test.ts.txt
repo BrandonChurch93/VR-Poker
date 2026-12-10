@@ -1,0 +1,65 @@
+// A reading tool of table_builder_twenty's, no bar (the lead's B5542 (3)): (a) at every hand's end of ZZ_SEED's
+// night, each seat's pieces of money and their dollars on the table, the pot's, and the game's own dollars; (b)
+// for the cards named in ZZ_CARDS between ZZ_FROM and ZZ_TO: every change of where the card is, and on each such
+// tick what lies under its middle (the highest thing whose outline holds the card's middle and whose top is not
+// over the card) with that thing's top. Written to ZZ_OUT; two trees' files are read side by side.
+import { writeFileSync } from "node:fs";
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { Thing } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+import { dollarsWorth, isMoney, moneyOf, potOf } from "../src/scenes/table/money";
+import { footprintOf } from "../src/scenes/table/landing";
+import { halfOf } from "../src/scenes/table/things";
+
+const SEATS = ["You", "Sal", "Vince", "Donnie"] as const;
+const inside = (poly: readonly (readonly [number, number])[], x: number, z: number): boolean => {
+  let odd = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i]!, b = poly[j]!;
+    if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) odd = !odd;
+  }
+  return odd;
+};
+it("k8ends", { timeout: 900_000 }, async () => {
+  await readTheList();
+  const seed = Number(process.env.ZZ_SEED ?? 5);
+  const cards = String(process.env.ZZ_CARDS ?? "").split(",").filter(Boolean).map((n) => `card.${n}`);
+  const from = Number(process.env.ZZ_FROM ?? 0), to = Number(process.env.ZZ_TO ?? 0);
+  const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = n.engine.world;
+  const things = world.things;
+  const out: string[] = [];
+  const was = new Map<string, string>();
+  let hands = 0;
+  for (let i = 0; i < 400000 && !world.game.over; i++) {
+    n.engine.step(1);
+    const tick = world.tick;
+    for (const h of world.game.happenings as { kind: string; hand?: number; dollarsAfter?: Record<string, number> }[]) {
+      if (h.kind !== "hand_ended") continue;
+      hands++;
+      const seats = SEATS.map((s) => { const m = moneyOf(things, s); return `${s} ${m.length} pieces ${m.reduce((sum, t) => sum + dollarsWorth(t), 0)} dollars (the game's ${h.dollarsAfter?.[s]})`; }).join("; ");
+      const pot = potOf(things);
+      const held = (things.list as Thing[]).filter((t) => t && isMoney(t) && t.heldBy !== null).length;
+      out.push(`END hand ${h.hand}: ${seats}; the pot ${pot.length} pieces ${pot.reduce((sum, t) => sum + dollarsWorth(t), 0)} dollars; money in a hand ${held}`);
+    }
+    if (tick < from || tick > to) continue;
+    for (const id of cards) {
+      const c = (things.list as Thing[]).find((t) => t && t.id === id);
+      if (!c) continue;
+      const state = `${c.where} ${String(c.heldBy)} ${String(c.owner)} ${String(c.data?.spot)} path ${c.data?.path === true} asleep ${c.asleep}`;
+      if (was.get(id) === state) continue;
+      was.set(id, state);
+      let under: Thing | null = null, top = -Infinity, over = 0;
+      for (const t of things.list as Thing[]) {
+        if (!t || t === c || t.where !== "table" || !inside(footprintOf(t), c.p[0], c.p[2])) continue;
+        over++;
+        const tt = t.p[1] + halfOf(t);
+        if (tt <= c.p[1] + 0.001 && tt > top) { top = tt; under = t; }
+      }
+      out.push(`CARD tick ${tick} ${id}: ${state}; at (${(c.p[0] * 1000).toFixed(1)}, ${(c.p[1] * 1000).toFixed(2)}, ${(c.p[2] * 1000).toFixed(1)}); things on the table whose outline holds its middle ${over}; the highest under it ${under ? `${under.id} (${String(under.owner)}, ${String(under.data?.spot)} ${String(under.data?.pile)}), top ${(top * 1000).toFixed(2)}` : "none (the felt)"}`);
+    }
+  }
+  writeFileSync(String(process.env.ZZ_OUT ?? "/tmp/k8ends.txt"), out.join("\n") + "\n");
+  console.log(`K8ENDS seed ${seed}: last tick ${world.tick}, hands ended ${hands}, lines ${out.length}`);
+});
