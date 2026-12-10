@@ -458,7 +458,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // An action that began on this very tick was never drawn (an idle that a pick of his follows on the same
     // puppet step): `before` then stays the one before it.
     if (s.before === null || s.actionSince !== T) {
-      s.before = { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart };
+      // B5516 (3), on scratch: SAL'S SCENE'S SECOND BUILDER'S LINE. The ticks this action was given, beside its
+      // start: an ended squeezed action (a top up of 24 ticks in a run of two) is read back at the pace it was
+      // drawn at, and not at the game's whole window (tests/scene.sal.ended-pace).
+      const given = s.actionUntil - s.actionSince;
+      s.before = { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart, ...(Number.isFinite(given) && given > 0 ? { span: given } : {}) };
       // The starts before this one, newest first (asked by the scene's third owner, Dec 2, 2026, 2:45 PM MT):
       // each start for as long as the start over it began before its own mix was whole (`beforesAfterStart`
       // above). A drawer that eases out of a row finds the rows it was still easing out of in it.

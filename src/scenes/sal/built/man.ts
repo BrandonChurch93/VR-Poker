@@ -958,7 +958,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     return endStep;
   };
 
-  const beforeNowAt = (b: { action: string; variant: number; since: number; line: string | null; lineSince: number }, atTick: number): Now => {
+  const beforeNowAt = (b: { action: string; variant: number; since: number; line: string | null; lineSince: number; span?: number }, atTick: number): Now => {
     if (b.action === "idle" || !Number.isFinite(atTick) || !Number.isFinite(b.since)) return { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
     const prevName =
       actFor({ action: b.action, actionSince: b.since, lineId: b.line, lineSince: b.lineSince, lastLineId: b.line }, k, names) ??
@@ -970,7 +970,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // was drawn, from the ticks it ran (it ended a step after `atTick`, where the next one began). One that
     // was cut before its end had the game's whole window to run in (handsteps.ts: 0.9 s less 2 ticks), and
     // the state keeps no end for it: that window is taken.
-    const kEff = stepTicksOf(prevName, Math.max(atTick + k - b.since, Math.round(0.9 * clock.tickHz) - 2), k);
+    // B5516 (3): an entry that holds the ticks its action was given (`span`, written by the puppet at the start
+    // after it) is read at the pace it was drawn at, cut or ended: an ended top up of 24 ticks stood at its
+    // step 21 and was read back at step 9 by the rule above (tests/scene.sal.ended-pace). An entry without it
+    // (a slice made by hand, an old take) is read by the rule above.
+    const given = b.span !== undefined && Number.isFinite(b.span) && b.span > 0 ? b.span : Math.max(atTick + k - b.since, Math.round(0.9 * clock.tickHz) - 2);
+    const kEff = stepTicksOf(prevName, given, k);
     const rawStep = Math.floor((Math.floor((atTick - b.since) / k) * k) / kEff);
     const step = Number.isFinite(rawStep) ? Math.max(0, Math.min(maxStep, rawStep)) : 0;
     return { name: prevName, step, as: "PLAYS" };
@@ -1451,15 +1456,32 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
               // steps old when "puff his cigar" starts: the drawn pose was still the shuffle's, 210.0 mm from
               // here, tests/scene.sal.idle-start). Then this start is eased as any other, and the chain goes
               // on down.
-              const prevCigar = cigar[prev.name];
-              const belowSteps =
-                prev.as === "PLAYS" && prevCigar && clips.get(prev.name)?.steps === prevCigar.steps
-                  ? Math.min(TRANSITION_BLEND_STEPS, Math.max(1, prevCigar.out - 1))
-                  : TRANSITION_BLEND_STEPS;
-              const belowElapsed = Math.floor((curStart - k - history[hi]!.since) / k);
-              const below = history[hi + 1];
-              if (!below || !(belowElapsed >= 0 && belowElapsed < belowSteps) || (named && history[hi]!.since <= homingCutAt)) break;
-              if (posesMatch(beforeNowAt(below, history[hi]!.since - k), { name: prev.name, step: 0, as: prev.as })) break;
+              // B5498 (1): the one before may itself have begun in the pose of the one before IT, while that one
+              // was still easing (an idle 5 steps old, a sip begun in its pose and cut on its step 1 by the
+              // idle: the drawn pose was still half the deal's, 185.06 mm from here at his right hold, seed
+              // 1987 tick 106,988; tests/scene.sal.idle-sipcut). The stop holds only where the entry below had
+              // ended its own mix at that start; else the same two questions are asked one entry further down.
+              let eased = false;
+              let lowPose = prev;
+              for (let lo = hi; lo < history.length; lo++) {
+                const lowCigar = cigar[lowPose.name];
+                const lowSteps =
+                  lowPose.as === "PLAYS" && lowCigar && clips.get(lowPose.name)?.steps === lowCigar.steps
+                    ? Math.min(TRANSITION_BLEND_STEPS, Math.max(1, lowCigar.out - 1))
+                    : TRANSITION_BLEND_STEPS;
+                // The start of the entry above `lo`: this link's own for the first, the list's for the ones below.
+                const aboveStart = lo === hi ? curStart : history[lo - 1]!.since;
+                const lowElapsed = Math.floor((aboveStart - k - history[lo]!.since) / k);
+                const below = history[lo + 1];
+                if (!below || !(lowElapsed >= 0 && lowElapsed < lowSteps) || (named && history[lo]!.since <= homingCutAt)) break;
+                const belowPose = beforeNowAt(below, history[lo]!.since - k);
+                if (!posesMatch(belowPose, { name: lowPose.name, step: 0, as: lowPose.as })) {
+                  eased = true;
+                  break;
+                }
+                lowPose = belowPose;
+              }
+              if (!eased) break;
             }
             const weight = smoothstep01((elapsed + 1) / (blendSteps + 1));
             if (hi === 0) {
