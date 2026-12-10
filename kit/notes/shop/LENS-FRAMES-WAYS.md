@@ -1333,3 +1333,26 @@ rest other than the one named; any picture; any headset number.
 **Where it stands:** the trial stays closed NOT MET by name (B5896 (3e)); 7284e227 stays on scratch, named to no
 one; the old two rows stand as they read, not removed, reworded, skipped or marked; what becomes of them is the
 lead's to rule. The first-drawing row stays NOT MET at 13 against 10. No bar, pin or limit moved.
+
+## 25. The draw with no name that section 24 left UNKNOWN (11:38 AM MT)
+
+Read by throwaway prints in the test file on 70ea7dcb (the base with the rows), nothing committed, the file and
+the source taken back by `git checkout` after each run. MEASURED, `npx vitest run --project unit
+tests/shop.oneshadow.test.ts`, free disk 6,153 MB before each:
+
+- The base as it stands, 21 things at rest. The pass under test: 1 draw, 7322 triangles, all from
+  `shop.things.shadow`. The room where every thing casts by its own shapes: 22 draws, 7282 triangles; one of the
+  22 is a shape with no name under `shop.prop.glass`, 40 triangles, its material with no name. STATED: 7322 is
+  7282 and 40, the two-sided shape held twice in the one shape, as the file's row for the 21 resting things counts
+  it.
+- The base with the flag forced true always (section 24's second extra control), at rest: 2 draws, 7362
+  triangles: 40 from that shape with no name under `shop.prop.glass`, both sides drawn, and 7322 from
+  `shop.things.shadow`. So the draw with no name is the glass's own two-sided shape, which stays seen at rest
+  where the other things' own shapes do not.
+- The reader pointed at the glass in that state reads: "bought.3 (glass): 664 triangles cast; 624 drawn as often,
+  0 not drawn, 40 drawn more often, 0 drawn less often". So the reader can tell a shadow thrown twice at rest; rows
+  A and B do not point it at the glass (their things are bought.1, bought.4, bought.6 and bought.7.3), which is why
+  they passed under that control. That stays a limit of the rows as written: the things at rest other than the one
+  named are not read.
+
+No row is added or changed by this section. A row that reads every thing at rest through the pass is NOT WRITTEN.
