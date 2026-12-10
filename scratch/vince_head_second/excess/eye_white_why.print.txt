@@ -1,0 +1,56 @@
+F1 the page's file /tmp/vh/game/src/world/lights.ts | git blob f4ad45012514b5089d3cd818536fe4f0fd9da054 | the game tree at a47f466e2f4d11cdef65c575f29c4b79b0c02634
+   VINCE_EYE_SCLERA_FILL = [0.28, 0.29, 0.3] (line 267)
+   VINCE_EYE_SCLERA_FILL_ROUGH = [0.331, 0.29, 0.32] (line 269)
+   rough's triple less film's: [0.0510 0.0000 0.0200] | rough's over film's: [1.1821 1.0000 1.0667]
+   line 455: `    reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3( ${scleraFill[0].toFixed(4)}, ${scleraFill[1].toFixed(4)}, ${scleraFill[2].toFixed(4)} ) * uEyeLamp * wSclera * wSpecHold;`,
+   line 585: ? tier === "rough"
+   line 586: ? VINCE_EYE_SCLERA_FILL_ROUGH
+   line 587: : VINCE_EYE_SCLERA_FILL
+   line 618: ? VINCE_EYE_LID_SHADE
+   line 624: ? VINCE_EYE_SCLERA_CAP
+   line 1033: const lampShadowPx = frame.tier === "rough" ? 1024 : g.lamp.shadowMapPx;
+   line 1327: const vinceRoughLidCreaseOn = vinceMouthOn && frame.tier === "rough";
+   line 1470: ? `\n  {\n    float ulAx = abs(vHeadRestPos.x);\n    float ulCorner = smoothstep(0.024, 0.038, ulAx);\n    float ulX = smoothstep(0.068, 0.042, ulAx);\n    float ulYLo = mix(-0.092, -0.105, ulCorner);\n    floa
+   line 1507: if (frame.tier === "rough" && now.neon > 0) {
+   line 1580: const isRoughTier = frame.tier === "rough";
+F2 film | his_eyes 768 x 384 px, 24525 B | eyeball_L 417 points, 736 triangles; eyeball_R 417 points, 736 triangles | eye material clay_eye: {"extensions": {"KHR_materials_clearcoat": {"clearcoatFactor": 1, "clearcoatRoughnessFactor": 0.0949999988079071}}, "pbrMetallicRoughness": {"baseColorTexture": {"index": 3}, "metallicFactor": 0, "roughnessFactor": 0.05000000074505806}}
+   D1 film, the seat's rest still /tmp/vh/lower4/drawB/vince_film_seat_rest.png, note 2's 12 px:
+      his right eye's white x 607..612 y 317..318: cells 768: ball WHITE 768, ball other 0, skin 0, other head 0, nothing 0 | UNLIT ball WHITE [250.0 231.0 230.0] q 2.7, all ball [250.0 231.0 230.0] q 2.7, all cells [250.0 231.0 230.0] q 2.7 | LIT mean RGB [193.8 162.7 156.2], q middle 6.3, R - G 31.2, linear [0.5394 0.3657 0.3346]
+      his left eye's white x 668..673 y 317..318: cells 768: ball WHITE 647, ball other 121, skin 0, other head 0, nothing 0 | UNLIT ball WHITE [243.0 222.0 222.0] q 3.1, all ball [226.0 206.0 206.0] q 3.1, all cells [226.0 206.0 206.0] q 3.1 | LIT mean RGB [182.2 150.2 142.9], q middle 6.5, R - G 32.0, linear [0.5037 0.3308 0.2988]
+   D3 film, controls in the same still:
+      skin under his right eye x 607..612 y 330..331: cells 768: ball WHITE 0, ball other 0, skin 768, other head 0, nothing 0 | UNLIT ball WHITE [0.0 0.0 0.0] q 0.0, all ball [0.0 0.0 0.0] q 0.0, all cells [232.0 144.0 130.0] q 17.4 | LIT mean RGB [182.4 133.5 113.9], q middle 11.0, R - G 48.9, linear [0.4705 0.2371 0.1685]
+      skin under his left eye x 668..673 y 330..331: cells 768: ball WHITE 0, ball other 0, skin 768, other head 0, nothing 0 | UNLIT ball WHITE [0.0 0.0 0.0] q 0.0, all ball [0.0 0.0 0.0] q 0.0, all cells [242.0 156.0 141.0] q 16.0 | LIT mean RGB [209.2 167.2 148.0], q middle 8.0, R - G 42.0, linear [0.6388 0.3873 0.2962]
+      the stick's lit body: 34 px x 654..673 y 366..378 | LIT mean RGB [233.9 192.4 162.5], q middle 7.0, R - G 41.5, linear [0.8237 0.5323 0.3676]
+   film seat, PURE WHITE px by the raster (still /tmp/vh/lower4/drawB/vince_film_seat_rest.png):
+      his right eye: the ball's points in px x 605..632 y 304..331; ball cells 98.8 px in area; PURE WHITE px 29 (x 607..624 y 315..319) | UNLIT [248.0 231.0 231.0] q 2.4 | LIT mean RGB [185.1 154.8 148.8], q middle 6.3, R - G 30.3, linear [0.4912 0.3313 0.3042] | register: 1.00 of them lit luma 100 or more
+      his left eye: the ball's points in px x 651..678 y 304..330; ball cells 100.5 px in area; PURE WHITE px 29 (x 657..676 y 314..318) | UNLIT [246.0 228.0 227.0] q 2.6 | LIT mean RGB [179.7 149.0 142.2], q middle 6.4, R - G 30.7, linear [0.4642 0.3084 0.2795] | register: 0.97 of them lit luma 100 or more
+   film close, PURE WHITE px by the raster (still /tmp/vh/lower4/drawB/vince_film_close_rest.png):
+      his right eye: the ball's points in px x 374..530 y 102..257; ball cells 3562.1 px in area; PURE WHITE px 1836 (x 377..498 y 158..197) | UNLIT [247.0 230.0 231.0] q 2.4 | LIT mean RGB [180.6 150.9 145.1], q middle 6.3, R - G 29.6, linear [0.4721 0.3196 0.2943] | register: 0.97 of them lit luma 100 or more
+      his left eye: the ball's points in px x 653..806 y 100..255; ball cells 3598.2 px in area; PURE WHITE px 1660 (x 678..804 y 154..192) | UNLIT [246.0 229.0 229.0] q 2.4 | LIT mean RGB [176.4 146.5 139.8], q middle 6.3, R - G 29.9, linear [0.4517 0.3022 0.2742] | register: 0.93 of them lit luma 100 or more
+F2 rough | his_eyes 512 x 256 px, 13465 B | eyeball_L 241 points, 408 triangles; eyeball_R 241 points, 408 triangles | eye material clay_eye: {"extensions": {"KHR_materials_clearcoat": {"clearcoatFactor": 1, "clearcoatRoughnessFactor": 0.0949999988079071}}, "pbrMetallicRoughness": {"baseColorTexture": {"index": 3}, "metallicFactor": 0, "roughnessFactor": 0.05000000074505806}}
+   D1 rough, the seat's rest still /tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png, note 2's 12 px:
+      his right eye's white x 607..612 y 317..318: cells 768: ball WHITE 768, ball other 0, skin 0, other head 0, nothing 0 | UNLIT ball WHITE [250.0 231.0 230.0] q 2.7, all ball [250.0 231.0 230.0] q 2.7, all cells [250.0 231.0 230.0] q 2.7 | LIT mean RGB [200.9 163.5 159.6], q middle 7.4, R - G 37.4, linear [0.5844 0.3697 0.3506]
+      his left eye's white x 668..673 y 317..318: cells 768: ball WHITE 645, ball other 123, skin 0, other head 0, nothing 0 | UNLIT ball WHITE [244.0 222.0 222.0] q 3.2, all ball [226.0 206.0 206.0] q 3.1, all cells [226.0 206.0 206.0] q 3.1 | LIT mean RGB [179.4 142.8 139.8], q middle 7.6, R - G 36.7, linear [0.5000 0.3042 0.2914]
+   D3 rough, controls in the same still:
+      skin under his right eye x 607..612 y 330..331: cells 768: ball WHITE 0, ball other 0, skin 768, other head 0, nothing 0 | UNLIT ball WHITE [0.0 0.0 0.0] q 0.0, all ball [0.0 0.0 0.0] q 0.0, all cells [231.0 143.0 130.0] q 17.5 | LIT mean RGB [204.8 157.2 137.8], q middle 9.4, R - G 47.6, linear [0.6096 0.3386 0.2534]
+      skin under his left eye x 668..673 y 330..331: cells 768: ball WHITE 0, ball other 0, skin 768, other head 0, nothing 0 | UNLIT ball WHITE [0.0 0.0 0.0] q 0.0, all ball [0.0 0.0 0.0] q 0.0, all cells [242.0 156.0 141.0] q 16.0 | LIT mean RGB [212.0 170.5 151.6], q middle 7.8, R - G 41.5, linear [0.6586 0.4047 0.3123]
+      the stick's lit body: 33 px x 652..672 y 366..378 | LIT mean RGB [236.5 195.4 166.0], q middle 6.8, R - G 41.1, linear [0.8435 0.5496 0.3836]
+   rough seat, PURE WHITE px by the raster (still /tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png):
+      his right eye: the ball's points in px x 605..632 y 304..331; ball cells 101.5 px in area; PURE WHITE px 33 (x 606..624 y 315..320) | UNLIT [248.0 230.0 230.0] q 2.5 | LIT mean RGB [191.6 154.9 151.5], q middle 7.4, R - G 36.7, linear [0.5289 0.3310 0.3158] | register: 1.00 of them lit luma 100 or more
+      his left eye: the ball's points in px x 651..678 y 304..330; ball cells 98.3 px in area; PURE WHITE px 28 (x 657..676 y 314..318) | UNLIT [246.0 228.0 228.0] q 2.6 | LIT mean RGB [187.5 150.3 146.2], q middle 7.5, R - G 37.2, linear [0.5082 0.3129 0.2954] | register: 1.00 of them lit luma 100 or more
+   rough close, PURE WHITE px by the raster (still /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png):
+      his right eye: the ball's points in px x 374..530 y 102..257; ball cells 3653.9 px in area; PURE WHITE px 1904 (x 376..497 y 159..200) | UNLIT [246.0 230.0 231.0] q 2.3 | LIT mean RGB [188.4 152.2 149.0], q middle 7.4, R - G 36.2, linear [0.5153 0.3236 0.3097] | register: 0.99 of them lit luma 100 or more
+      his left eye: the ball's points in px x 653..806 y 100..255; ball cells 3523.0 px in area; PURE WHITE px 1605 (x 680..803 y 155..193) | UNLIT [246.0 229.0 229.0] q 2.4 | LIT mean RGB [184.9 148.7 144.4], q middle 7.4, R - G 36.2, linear [0.4972 0.3097 0.2920] | register: 0.96 of them lit luma 100 or more
+THE SAME PX ON BOTH TIERS (pure white on both), rough over film by channel in linear light; the triples' own: R 1.182, G 1.000, B 1.067
+   seat, his right eye: 29 px | UNLIT film [248.0 231.0 231.0] q 2.4, rough [248.0 231.0 231.0] q 2.4 | LIT film [185.1 154.8 148.8] q 6.3 R-G 30.3, rough [192.9 156.1 152.7] q 7.4 R-G 36.8 | linear rough over film: R 1.093, G 1.016, B 1.056 | linear rough less film [0.0455 0.0054 0.0170]
+   seat, his left eye: 28 px | UNLIT film [246.0 228.0 228.0] q 2.6, rough [246.0 228.0 228.0] q 2.6 | LIT film [180.5 149.9 143.1] q 6.4 R-G 30.6, rough [187.5 150.3 146.2] q 7.5 R-G 37.2 | linear rough over film: R 1.084, G 1.003, B 1.044 | linear rough less film [0.0396 0.0009 0.0124] | of them lit luma 100 or more on both: 27 px: film q 6.4, rough q 7.5, rough over film R 1.082, G 1.002, B 1.043
+   close, his right eye: 1784 px | UNLIT film [247.0 230.0 231.0] q 2.4, rough [247.0 230.0 231.0] q 2.4 | LIT film [181.7 152.1 146.3] q 6.2 R-G 29.7, rough [189.0 152.9 149.7] q 7.4 R-G 36.1 | linear rough over film: R 1.086, G 1.009, B 1.047 | linear rough less film [0.0411 0.0028 0.0141] | of them lit luma 100 or more on both: 1746 px: film q 6.2, rough q 7.4, rough over film R 1.085, G 1.007, B 1.046
+   close, his left eye: 1574 px | UNLIT film [246.0 229.0 229.0] q 2.4, rough [246.0 229.0 229.0] q 2.4 | LIT film [177.8 147.9 141.2] q 6.3 R-G 29.9, rough [185.0 148.8 144.6] q 7.4 R-G 36.2 | linear rough over film: R 1.086, G 1.009, B 1.047 | linear rough less film [0.0394 0.0028 0.0132] | of them lit luma 100 or more on both: 1472 px: film q 6.3, rough q 7.4, rough over film R 1.081, G 1.006, B 1.044
+   seat, note 2's 12 px, his right eye: linear rough over film: R 1.083, G 1.011, B 1.048
+   seat, note 2's 12 px, his left eye: linear rough over film: R 0.993, G 0.920, B 0.975
+a sum on the print's own numbers, close view, his right eye: the stills' rough less film B over R 0.343 | the file's triples' difference B over R 0.392, times the paint's B over R in linear light 0.859 = 0.337 | G's part of R's in the stills 0.068 (the file's: 0)
+a sum on the print's own numbers, close view, his left eye: the stills' rough less film B over R 0.335 | the file's triples' difference B over R 0.392, times the paint's B over R in linear light 0.850 = 0.333 | G's part of R's in the stills 0.071 (the file's: 0)
+
+real	0m24.710s
+user	0m23.566s
+sys	0m1.666s
