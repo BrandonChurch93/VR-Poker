@@ -183,4 +183,62 @@ describe("the shop's share of the frame's draws on the same night, the camera on
     expect(c.shapes.length, "shapes of the shop are seen").toBeGreaterThan(0);
     expect(c.shop, `tick ${T + PER}: the shop's draws`).toBeLessThanOrEqual(share);
   });
+
+  // THE SAME SHARE ON THE FRAME'S FIRST DRAWING (the lead's B5883 (1) and (4): "The share counts every draw of the
+  // frame's first drawing"). The row above counts on the frame drawn again, as the standing file does, and reads 1
+  // under: the first print's field is drawn once on the frame the snap's row is first met (its program's making,
+  // src/shop/printpicture3d.ts) and not when that frame is drawn again (MEASURED Dec 10, scratch,
+  // /tmp/fg/lv/heavy35a.log: 97, 96, 96). Here the frame before is drawn, which forgets the row, and then the
+  // snap's frame, which meets it first again: once with every shape seen, once with every shape under a "shop."
+  // name not seen (shown or not at that time), and once more seen, which must read as the first.
+  // NO MEND IS MADE HERE. The row is written to be seen failing.
+  it(`the snap's first frame (tick ${T + PER}) on its first drawing: the shop draws no more than its share of ${share}`, async () => {
+    expect(page, "the page of the row before").not.toBeNull();
+    const c = await page!.evaluate(
+      async ({ before, snap }: { before: number; snap: number }) => {
+        /* eslint-disable @typescript-eslint/no-explicit-any */
+        const w = window as any;
+        const v = w.vrPoker;
+        let scene = w.vrPokerWorld.lights.group;
+        while (scene.parent) scene = scene.parent;
+        const game = scene.getObjectByName("the game");
+        const shop: { o: any; mask: number }[] = [];
+        const walk = (o: any, inShop: boolean): void => {
+          const here = inShop || String(o.name ?? "").startsWith("shop.");
+          if (here && (o.isMesh || o.isPoints || o.isLine || o.isSprite)) shop.push({ o, mask: o.layers.mask });
+          for (const child of o.children) walk(child, here);
+        };
+        walk(game, false);
+        /** How many parts of a lens's draw the drawer has told of so far. */
+        const partsLaid = (): number => ((w.vrPokerShop.printPictures().parts ?? []) as any[]).length;
+        const first = async (seen: boolean): Promise<{ calls: number; tick: number; rows: number; parts: number }> => {
+          await v.still("eyes", before);
+          const rowsBefore = Number((v.state()?.shop?.prints ?? []).length);
+          const partsBefore = partsLaid();
+          for (const x of shop) x.o.layers.mask = seen ? x.mask : 0;
+          await v.still("eyes", snap);
+          for (const x of shop) x.o.layers.mask = x.mask;
+          const tick = Number(v.state().tick);
+          return { calls: Number(v.stats().calls), tick, rows: rowsBefore, parts: partsLaid() - partsBefore };
+        };
+        const all = await first(true);
+        const without = await first(false);
+        const again = await first(true);
+        return { all, without, again, shapes: shop.length };
+        /* eslint-enable @typescript-eslint/no-explicit-any */
+      },
+      { before: frameOf(T), snap: frameOf(T + PER) },
+    );
+    console.log(
+      `MEASURED rough, tick ${c.all.tick}, the camera on the table, the frame's first drawing: the renderer counts ${c.all.calls} draws, ${c.without.calls} without the shop's shapes (${c.shapes} shapes under a "shop." name), ` +
+        `${c.again.calls} drawn first once more; the shop ${c.all.calls - c.without.calls} against its share of ${share}.`,
+    );
+    // Not on nothing.
+    expect([c.all.tick, c.without.tick, c.again.tick], "each count is of the snap's first frame").toEqual([T + PER, T + PER, T + PER]);
+    expect([c.all.rows, c.without.rows, c.again.rows], "the frame before holds no print's row: the snap's row is met first each time").toEqual([0, 0, 0]);
+    expect([c.all.parts, c.without.parts, c.again.parts], "one part of the lens's draw is laid on each first drawing").toEqual([1, 1, 1]);
+    expect(c.shapes, "shapes of the shop are there").toBeGreaterThan(0);
+    expect(c.again.calls, "the frame met first once more reads as the first time").toBe(c.all.calls);
+    expect(c.all.calls - c.without.calls, `tick ${T + PER}, first drawing: the shop's draws`).toBeLessThanOrEqual(share);
+  });
 });
