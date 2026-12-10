@@ -1,0 +1,7 @@
+#!/bin/bash
+# job 1125 queue file (second builder; B5926 (2), a read): rough, swiftshader. As job 1123, one file of src/faces kept as mine at a time: face.ts alone, then live.ts alone: which brings the blink back to 1, 0. A page that does not load is said so.
+DR=ss TIERS=rough TRIALS="f_face=src,config!src/world/lights.ts,config/look.json,src/faces/face.ts" JOBLOG=job1125 bash /home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/job_1119_the_tips_page_with_my_files_kept.sh
+[ -f /dev/shm/rr3/t10/f_face/cards.rough.ss/wb.rough.rest.png ] && DR=ss TIER=rough CARDS=/dev/shm/rr3/t10/f_face/cards.rough.ss TRIALS="f_face=src,config!src/world/lights.ts,config/look.json,src/faces/face.ts" JOBLOG=job1125 bash /home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/job_1121_held_look_and_blink_the_tips_page_with_my_files_kept.sh
+DR=ss TIERS=rough TRIALS="f_live=src,config!src/world/lights.ts,config/look.json,src/faces/live.ts" JOBLOG=job1125 bash /home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/job_1119_the_tips_page_with_my_files_kept.sh
+[ -f /dev/shm/rr3/t10/f_live/cards.rough.ss/wb.rough.rest.png ] && DR=ss TIER=rough CARDS=/dev/shm/rr3/t10/f_live/cards.rough.ss TRIALS="f_live=src,config!src/world/lights.ts,config/look.json,src/faces/live.ts" JOBLOG=job1125 bash /home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/job_1121_held_look_and_blink_the_tips_page_with_my_files_kept.sh
+true

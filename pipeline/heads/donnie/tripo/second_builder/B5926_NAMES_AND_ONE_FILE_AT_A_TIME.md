@@ -224,3 +224,41 @@ Rough, swiftshader, the held look (ball px, lower step, upper step, crossed; lam
     files and the tip's other files stand together. One draw each; a forecast of the cause is not made.
 19. Nothing here is a mend. No page file is changed on any branch; the scratch page was put back (0 files differing).
     Reports: `b5926/kept/`.
+
+## Added after job 1122 (MEASURED): the tip's page with my light and my `src/faces` kept
+
+All of `src` and `config` as on the tip, then `src/world/lights.ts`, `config/look.json` and the folder `src/faces`
+(10 files differ there: face.ts, head.ts, index.ts, laugh-sound.ts, lids.ts, live.ts, names.ts, rest.ts, store.ts,
+types.ts) put back as mine: 137 files differing; the page loads. One draw each.
+
+| read | my page | tip's page, my light kept | tip's page, my light and faces kept | tip |
+|---|---|---|---|---|
+| rough ss blink, ball px showing | 1, 0 | 2, 1 | 1, 0 | 2, 1 |
+| rough ss held, eye at the picture's left | 397, 1.0, 1.0, 0 | 415, 1.0, 1.0, 0 | 397, 1.0, 1.0, 0 | 451, 1.0, 1.0, 0 |
+| rough ss held, the other eye | 492, 0.5, 1.0, 0 | 458, 1.0, 1.0, 0 | 492, 0.5, 1.0, 0 | 480, 1.0, 2.0 |
+| rough ss held, lamp px left out | 110 | 84 | 110 | 33 |
+| rough ss cards, far eye | 144; 10, 1.0, 0.5, 0 | 144; 10, 1.0, 0.5, 0 | 145; 10, 1.0, 0.5, 0 | (B5910 file) |
+| film gl cards, far eye | 138; 9, 1.0, 0.5, 0 | 138; 9, 1.5, 1.0, 0 | 137; 9, 1.5, 1.0, 0 | 119; 9, 1.5, 3.5, 4 |
+
+20. With `src/faces` kept as mine the blink reads 1, 0 and the held look reads my page's cells px for px (397 and 492;
+    lamp px 110). So the blink's red on the tip comes with the tip's `src/faces`. Which of its 10 files: job 1123.
+21. The film's lower edge stays 1.5 with `src/faces` kept as mine: it does not come with `src/faces` nor with the two
+    light files. Which of the other 137 files: job 1124 (by folders; a page that does not load is said so).
+
+## Added after job 1123 (MEASURED): `src/faces` by parts, rough, swiftshader
+
+The tip's `src` and `config` in my scratch page, my two light files kept, and a part of `src/faces` kept as mine. One
+draw each. Held cells with the lamp left out.
+
+| kept as mine besides the light | page | blink | held, eye at the picture's left | held, the other eye | lamp px |
+|---|---|---|---|---|---|
+| nothing more | loads | 2, 1 | 415, 1.0, 1.0, 0 | 458, 1.0, 1.0, 0 | 84 |
+| lids.ts, rest.ts | does not load (waitForFunction 30000 ms) | not read | not read | not read | |
+| head.ts | loads | 2, 1 | 415, 1.0, 1.0, 0 | 458, 1.0, 1.0, 0 | 84 |
+| face.ts, live.ts | loads | 1, 0 | 397, 1.0, 1.0, 0 | 492, 0.5, 1.0, 0 | 110 |
+| all of src/faces | loads | 1, 0 | 397, 1.0, 1.0, 0 | 492, 0.5, 1.0, 0 | 110 |
+
+22. With `src/faces/face.ts` and `src/faces/live.ts` kept as mine the blink reads 1, 0 and the held look reads my page's
+    cells; with `head.ts` kept as mine nothing moves. So the tip's blink red comes with the tip's face.ts or live.ts or
+    the two together. One at a time: job 1125.
+23. `lids.ts` and `rest.ts` kept as mine: the page does not load, so that part is not read.
