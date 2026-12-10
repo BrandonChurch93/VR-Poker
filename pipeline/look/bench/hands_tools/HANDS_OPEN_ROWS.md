@@ -146,3 +146,18 @@ measured again for this page.
   (H1n), (H3n) stay NOT MET by name. No build.
 - The band's rows at frame 400 as it stands, beside the bars: the band 3.8 to 8.6 against 2.3 on both sleeves and
   both tiers by two outlines; F1 2.0 to 11.0 against 51.9 to 63.8. B1 and F1 to F4 stay NOT MET by name.
+
+
+## Added 12:33 MT (no row above is taken away)
+
+- Ruling B5943 (1): the one-lip hem form is closed NOT MET by name. It stays on scratch, named to no one. No bar,
+  pin or limit moves. (H1n), (H3n) stay NOT MET by name on ad2d9f1e.
+- The hem's dark edge by parts (HEM_CAUSE_READ.md in hem_rim/; reads, no build): of the dark last 3 px at frame
+  833 on the right cuff, the lamp's shadow holds 0 in 100 on both tiers; the hem's normals turned from the lamp 77
+  in 100 on rough and 81 on film; the shade under the hem 50 and 32; the sheen 10 on film (none on rough); the
+  occlusion picture 0. With all off and the plain cloth rough reads 1.001 and film 0.966: what holds film's 0.034
+  is UNKNOWN.
+- The copies' eleven cuffs beside the hem's bars (the same file, (5)): seven of the eleven lie outside one bar or
+  another, by 0.001 to 0.103. No bar is moved; the lead rules.
+- Reads on rough with the hem's normals turned and lighter lips at frames 400, 833 and 1500 (the same file): no
+  form read is inside all four bars at the three frames. A read; no row moves by it.

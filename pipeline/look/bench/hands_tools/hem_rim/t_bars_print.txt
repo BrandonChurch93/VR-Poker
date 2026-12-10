@@ -1,0 +1,20 @@
+cuff | W | (H1n) rim 1.279 to 1.403 | (H2n) width over W 0.026 to 0.034 | (H3n) last 3 px 0.936 to 1.168 | (H4n) shade 0.36 to 0.574 | (H4n) shade's width over W 0.019 to 0.029 | (H5n) teeth 0.0 to 0.273 | outside
+H3 third cuff (cards) [the bars were written from this one] | 319 | 1.354 | 0.027 | 1.083 | 0.403 | 0.022 | 0.197 | none
+H3 second cuff (ring) [the bars were written from this one] | 316 | 1.403 | 0.027 | 1.164 | 0.414 | 0.021 | 0.190 | none
+H4 third cuff (lighter) [the bars were written from this one] | 313 | 1.307 | 0.026 | 1.168 | 0.574 | 0.019 | 0.179 | none
+H5 right cuff [the bars were written from this one] | 290 | 1.279 | 0.034 | 0.936 | 0.360 | 0.029 | 0.273 | none
+H3 first cuff | 316 | 1.340 | 0.025 (-0.001) | 1.141 | 0.379 | 0.021 | 0.186 | (H2n) width over W by -0.001
+H3 fourth cuff | 316 | 1.365 | 0.024 (-0.002) | 1.107 | 0.399 | 0.022 | 0.213 | (H2n) width over W by -0.002
+H3 fifth cuff | 316 | 1.328 | 0.025 (-0.001) | 1.129 | 0.405 | 0.021 | 0.189 | (H2n) width over W by -0.001
+H4 second cuff | 316 | 1.393 | 0.030 | 1.214 (+0.046) | 0.526 | 0.021 | 0.165 | (H3n) last 3 px by +0.046
+H4 fourth cuff | 316 | 1.390 | 0.027 | 1.179 (+0.011) | 0.508 | 0.021 | 0.147 | (H3n) last 3 px by +0.011
+H4 fifth cuff | 316 | 1.365 | 0.027 | 1.244 (+0.076) | 0.592 (+0.018) | 0.022 | 0.166 | (H3n) last 3 px by +0.076; (H4n) shade by +0.018
+H5 left cuff (line and W by hand) | 290 | 1.267 (-0.012) | 0.028 | 1.001 | 0.257 (-0.103) | 0.028 | 0.196 | (H1n) rim by -0.012; (H4n) shade by -0.103
+
+Each bar beside the eleven:
+(H1n) rim 1.279 to 1.403: the eleven read 1.267 to 1.403; 10 inside, 1 under (by up to 0.012), 0 over (by up to 0.000)
+(H2n) width over W 0.026 to 0.034: the eleven read 0.024 to 0.034; 8 inside, 3 under (by up to 0.002), 0 over (by up to 0.000)
+(H3n) last 3 px 0.936 to 1.168: the eleven read 0.936 to 1.244; 8 inside, 0 under (by up to 0.000), 3 over (by up to 0.076)
+(H4n) shade 0.36 to 0.574: the eleven read 0.257 to 0.592; 9 inside, 1 under (by up to 0.103), 1 over (by up to 0.018)
+(H4n) shade's width over W 0.019 to 0.029: the eleven read 0.019 to 0.029; 11 inside, 0 under (by up to 0.000), 0 over (by up to 0.000)
+(H5n) teeth 0.0 to 0.273: the eleven read 0.147 to 0.273; 11 inside, 0 under (by up to 0.000), 0 over (by up to 0.000)

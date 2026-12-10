@@ -1,0 +1,48 @@
+
+rim, bar 1.279 to 1.403
+
+| form | frame 833 (four lines) | frame 400 (three lines) | frame 1500 (three lines) | least to most over the three |
+|---|---|---|---|---|
+| as it stands | 1.215 to 1.233 (under by 0.064) | 1.232 to 1.244 (under by 0.047) | 1.224 to 1.250 (under by 0.055) | 1.215 to 1.250 |
+| lip 06, 28, 18, 18; no turn | 1.302 to 1.333 | 1.385 to 1.400 | 1.393 to 1.399 | 1.302 to 1.400 |
+| lip 06, 28, 18, 18; turn | 1.535 to 1.542 (over by 0.139) | 1.599 to 1.612 (over by 0.209) | 1.603 to 1.617 (over by 0.214) | 1.535 to 1.617 |
+| lip 04, 14, 10, 10; turn | 1.265 to 1.277 (under by 0.014) | 1.302 to 1.309 | 1.294 to 1.301 | 1.265 to 1.309 |
+| lip 06, 18, 12, 12; turn | 1.346 to 1.370 | 1.383 to 1.401 | 1.388 to 1.392 | 1.346 to 1.401 |
+| lip 04, 20, 14, 08; turn | 1.374 to 1.403 | 1.424 to 1.439 (over by 0.036) | 1.440 to 1.441 (over by 0.038) | 1.374 to 1.441 |
+| lip 08, 24, 16, 12; turn | 1.465 to 1.487 (over by 0.084) | 1.520 to 1.525 (over by 0.122) | 1.525 to 1.543 (over by 0.140) | 1.465 to 1.543 |
+
+width, bar 0.026 to 0.034
+
+| form | frame 833 (four lines) | frame 400 (three lines) | frame 1500 (three lines) | least to most over the three |
+|---|---|---|---|---|
+| as it stands | 0.029 to 0.031 | 0.027 to 0.029 | 0.029 to 0.031 | 0.027 to 0.031 |
+| lip 06, 28, 18, 18; no turn | 0.029 to 0.031 | 0.024 to 0.027 (under by 0.002) | 0.022 to 0.027 (under by 0.004) | 0.022 to 0.031 |
+| lip 06, 28, 18, 18; turn | 0.029 to 0.031 | 0.027 to 0.027 | 0.027 to 0.027 | 0.027 to 0.031 |
+| lip 04, 14, 10, 10; turn | 0.029 to 0.033 | 0.027 to 0.027 | 0.027 to 0.029 | 0.027 to 0.033 |
+| lip 06, 18, 12, 12; turn | 0.031 to 0.033 | 0.027 to 0.029 | 0.027 to 0.029 | 0.027 to 0.033 |
+| lip 04, 20, 14, 08; turn | 0.029 to 0.031 | 0.024 to 0.027 (under by 0.002) | 0.024 to 0.024 (under by 0.002) | 0.024 to 0.031 |
+| lip 08, 24, 16, 12; turn | 0.031 to 0.033 | 0.027 to 0.027 | 0.027 to 0.027 | 0.027 to 0.033 |
+
+last3, bar 0.936 to 1.168
+
+| form | frame 833 (four lines) | frame 400 (three lines) | frame 1500 (three lines) | least to most over the three |
+|---|---|---|---|---|
+| as it stands | 0.753 to 0.790 (under by 0.183) | 0.777 to 0.790 (under by 0.159) | 0.781 to 0.807 (under by 0.155) | 0.753 to 0.807 |
+| lip 06, 28, 18, 18; no turn | 1.092 to 1.155 | 1.164 to 1.165 | 1.154 to 1.167 | 1.092 to 1.167 |
+| lip 06, 28, 18, 18; turn | 1.356 to 1.432 (over by 0.264) | 1.354 to 1.394 (over by 0.226) | 1.372 to 1.381 (over by 0.213) | 1.354 to 1.432 |
+| lip 04, 14, 10, 10; turn | 1.137 to 1.187 (over by 0.019) | 1.157 to 1.188 (over by 0.020) | 1.171 to 1.181 (over by 0.013) | 1.137 to 1.188 |
+| lip 06, 18, 12, 12; turn | 1.191 to 1.254 (over by 0.086) | 1.220 to 1.243 (over by 0.075) | 1.221 to 1.241 (over by 0.073) | 1.191 to 1.254 |
+| lip 04, 20, 14, 08; turn | 1.257 to 1.275 (over by 0.107) | 1.236 to 1.259 (over by 0.091) | 1.251 to 1.278 (over by 0.110) | 1.236 to 1.278 |
+| lip 08, 24, 16, 12; turn | 1.275 to 1.338 (over by 0.170) | 1.294 to 1.333 (over by 0.165) | 1.321 to 1.333 (over by 0.165) | 1.275 to 1.338 |
+
+shade, bar 0.360 to 0.574
+
+| form | frame 833 (four lines) | frame 400 (three lines) | frame 1500 (three lines) | least to most over the three |
+|---|---|---|---|---|
+| as it stands | 0.385 to 0.410 | 0.292 to 0.296 (under by 0.068) | 0.304 to 0.314 (under by 0.056) | 0.292 to 0.410 |
+| lip 06, 28, 18, 18; no turn | 0.458 to 0.477 | 0.314 to 0.317 (under by 0.046) | 0.322 to 0.332 (under by 0.038) | 0.314 to 0.477 |
+| lip 06, 28, 18, 18; turn | 0.504 to 0.530 | 0.371 to 0.384 | 0.374 to 0.394 | 0.371 to 0.530 |
+| lip 04, 14, 10, 10; turn | 0.504 to 0.519 | 0.361 to 0.371 | 0.373 to 0.376 | 0.361 to 0.519 |
+| lip 06, 18, 12, 12; turn | 0.498 to 0.523 | 0.367 to 0.373 | 0.364 to 0.380 | 0.364 to 0.523 |
+| lip 04, 20, 14, 08; turn | 0.484 to 0.520 | 0.355 to 0.371 (under by 0.005) | 0.368 to 0.370 | 0.355 to 0.520 |
+| lip 08, 24, 16, 12; turn | 0.501 to 0.523 | 0.361 to 0.376 | 0.367 to 0.381 | 0.361 to 0.523 |
