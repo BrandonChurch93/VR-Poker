@@ -1,0 +1,7 @@
+K8ROW seed 3, line 0f22bc1a against trial ba2ed3ab; keys_staked shown 98720
+(1) MET: happenings line 1404, sha256 10c15f02730c43e308bfb13c4b84af6219582d3242cc099666260fa8f311a84d; trial 1404, sha256 10c15f02730c43e308bfb13c4b84af6219582d3242cc099666260fa8f311a84d; ticks 102170 and 102170. Printed, no bar: told things line 2618, sha256 601befaac592dbfa; trial 2619, sha256 86732b7ed1f6fe5a (NOT the same)
+(2) MET: things whose row differs on a tick before 98720: 0; the first tick any row differs: 98722
+(3) MET: things in the logs 197; things whose rows differ 16: {'keys': 1, 'stack': 15}; of another kind than keys, money and cards: 0 []
+(4) MET: hands ended line 18, trial 18; the END lines the same to the byte; seats whose dollars on the table are not the game's own: 0; ends with money in the pot or in a hand: 0
+(5a) MET: cards whose rows differ 0; card-ticks that differ 0; of those with the money under the card's middle the same on both trees 0
+(5b) MET: runs of such ticks 0; runs that do not begin over money that differs 0; card-ticks with the place seen from above or the turn not the same 0
