@@ -457,6 +457,65 @@ for (const tier of ["film", "rough"] as const) {
       expect(over).toBe(0);
     });
 
+    it.skipIf(!there)("SCRATCH P1: at the faces' own laugh at its peak no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle", () => {
+      // SCRATCH ROW (lead's B5881 (5)(a)): the row above, line for line, read on the faces' own laugh at its peak in place of
+      // the face with jawOpen at 0.50; its bar is the bar of the row above, no number moved. No mend follows from it.
+      expect(FACES_OWN_LAUGH, NO_OWN_LAUGH).not.toBeNull();
+      if (!FACES_OWN_LAUGH) return;
+      const bytes = readFileSync(file);
+      const jsonLength = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
+      const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { asset: { generator?: string } };
+      if (!(json.asset.generator ?? "").endsWith("fit_head.py")) return;
+      const head = readGlb(new Uint8Array(bytes)).parts.get("head")!;
+      const prim = head.primitives[0]!;
+      const named = head.extras.skinBehindTheLips as number[] | undefined;
+      expect(named, "the file names its skin behind the lips (extras.skinBehindTheLips)").toBeDefined();
+      const n = prim.positions.length / 3;
+      const behind = new Uint8Array(n);
+      for (const i of named!) behind[i] = 1;
+      const jaw = prim.shapes.get("jawOpen")!;
+      const step = (i: number) => Math.hypot(jaw[3 * i]!, jaw[3 * i + 1]!, jaw[3 * i + 2]!);
+      let most = 0;
+      for (let i = 0; i < n; i++) most = Math.max(most, step(i));
+      const skin = (i: number) => prim.partOfPoint![i] === (head.extras.partNumbers as Numbers).skin;
+      const lower = (i: number) => skin(i) && step(i) >= 0.5 * most;
+      const fold = (i: number) => lower(i) && behind[i] === 1;
+      const shows = (i: number) => lower(i) && behind[i] === 0;
+      const Q = posed(prim, FACES_OWN_LAUGH);
+      const rim: [number, number][] = [];
+      for (let t = 0; t < prim.indices.length; t += 3) {
+        const c = [prim.indices[t]!, prim.indices[t + 1]!, prim.indices[t + 2]!];
+        if (!c.some(fold)) continue;
+        for (let e = 0; e < 3; e++) if (shows(c[e]!) && shows(c[(e + 1) % 3]!)) rim.push([c[e]!, c[(e + 1) % 3]!]);
+      }
+      let points = 0;
+      let over = 0;
+      let highest = -Infinity;
+      for (let i = 0; i < n; i++) {
+        if (!fold(i) || Math.abs(Q[3 * i]!) >= 0.036) continue;
+        points++;
+        const x = Q[3 * i]!;
+        let y = -Infinity;
+        for (const [a, b] of rim) {
+          const xa = Q[3 * a]!;
+          const xb = Q[3 * b]!;
+          if (x < Math.min(xa, xb) - 5e-5 || x > Math.max(xa, xb) + 5e-5) continue;
+          const u = Math.abs(xb - xa) < 1e-12 ? 0 : Math.min(1, Math.max(0, (x - xa) / (xb - xa)));
+          y = Math.max(y, Q[3 * a + 1]! + u * (Q[3 * b + 1]! - Q[3 * a + 1]!));
+        }
+        if (y === -Infinity) continue;
+        const stands = Q[3 * i + 1]! - y;
+        highest = Math.max(highest, stands);
+        if (stands > 0.0005) over++;
+      }
+      console.log(
+        `faces: Vince's ${tier} head, the faces' own laugh at its peak (${Object.entries(FACES_OWN_LAUGH).map(([k, w]) => `${k} ${w}`).join(", ")}): ${points} points of the lower lip's fold within 36 mm of the middle, ${rim.length} rim edges; ` +
+          `${over} stand over 0.5 mm over the rim, the highest ${(highest * 1000).toFixed(2)} mm`,
+      );
+      expect(points).toBeGreaterThan(20);
+      expect(over).toBe(0);
+    });
+
     // The toothpick's seat (lead's B1653 (2)(d), B1678 (3), B1683 (2)): "on the lip inside a band and not in it; its inner end
     // behind the upper row's lower edge". Read with the stick where the page lays a man's own thing by the file's own ride
     // (rideOf: rest + the sum of weight x extras.rideM, a move only). The skin of the lower jaw is the skin jawOpen moves by
@@ -589,6 +648,21 @@ for (const tier of ["film", "rough"] as const) {
       const near = nearestTo(stick.along, posed(seat.prim, LAUGH_AT_JAW_050), seat.kinds.lowerJaw!);
       const clear = near.m - stick.radius;
       console.log(`faces: Vince's ${tier} head, the laugh with jawOpen 0.50: the toothpick (${mm(stick.length)} mm long, radius ${mm(stick.radius)} mm) ${poseSaid} stands ${mm(clear)} mm clear of the lower jaw's skin at ${(near.at * 0.5).toFixed(1)} mm along from its inner end`);
+      expect(clear).toBeLessThanOrEqual(0.0005);
+      expect(clear).toBeGreaterThanOrEqual(-0.0003);
+    });
+
+    it.skipIf(!there)("SCRATCH P2: at the faces' own laugh at its peak the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it", () => {
+      // SCRATCH ROW (lead's B5881 (5)(a)): the row above, line for line, read on the faces' own laugh at its peak in place of
+      // the face with jawOpen at 0.50; its bar is the bar of the row above, no number moved. No mend follows from it.
+      expect(FACES_OWN_LAUGH, NO_OWN_LAUGH).not.toBeNull();
+      if (!FACES_OWN_LAUGH) return;
+      const seat = seatOfTheStick();
+      if (!seat) return;
+      const stick = stickOf(seat.glb, FACES_OWN_LAUGH, FACES_OWN_POSE);
+      const near = nearestTo(stick.along, posed(seat.prim, FACES_OWN_LAUGH), seat.kinds.lowerJaw!);
+      const clear = near.m - stick.radius;
+      console.log(`faces: Vince's ${tier} head, the faces' own laugh at its peak (${Object.entries(FACES_OWN_LAUGH).map(([k, w]) => `${k} ${w}`).join(", ")}): the toothpick (${mm(stick.length)} mm long, radius ${mm(stick.radius)} mm) ${poseSaid} stands ${mm(clear)} mm clear of the lower jaw's skin at ${(near.at * 0.5).toFixed(1)} mm along from its inner end`);
       expect(clear).toBeLessThanOrEqual(0.0005);
       expect(clear).toBeGreaterThanOrEqual(-0.0003);
     });
