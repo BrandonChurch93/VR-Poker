@@ -18,3 +18,8 @@
 - Seen by me on the sheet at two thirds size (LANCZOS; a look for the sheet's make, not for the faces): two rows, the heads A and B, the row numbers,
   the foot's six lines; no word of a kind.
 - Nothing is carried, placed, named or offered by this sheet. VT102f stays scratch until the lead's tally and word.
+
+## Added 1:18 AM MT: SHEET 18 WENT TO NO ONE
+The lead's B5739 (1:17 AM) orders the new build's sheet with one same-picture row, which sheet 18 lacks. Sheet 18 was not mailed to the clerk and will
+not be; no reader has seen it; its key stays in /dev/shm alone. Its commit ab37688f stays on sheets/mouth1 (nothing rewritten). The line above "To the
+clerk ..." tells what was meant, not what was done. The sheet that goes out is sheet 19 (WORDS_sheet19.md).
