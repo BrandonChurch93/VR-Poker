@@ -1,0 +1,145 @@
+{
+ "says": "Sheet m507 (the film before the step 3e1e7bad7, e5d84f06, against the film after it, e4ee031d, at the widest speech shape and at the jaw full open, by an even lot; row 7 the same picture twice, row 8 row 1 with its sides changed; B5750): what the two blind readers wrote, read by my key. Their words are STATED by them; the hashes are MEASURED by me. No verdict here: the closing is the lead's word (B5763, 2:32 AM MT, Dec 10).",
+ "sheetSha256": "112a3b1974c0604f6ed4d4937e45d071281737c9bf318fd1232d0c38c3995e4b",
+ "sheetCommitOnSheetsBranch": "e461eb2e843ea90d40756a45fd89efb0e629c5eb",
+ "keyByMe": {
+  "row 1": {
+   "A": "e5d84f06",
+   "B": "e4ee031d"
+  },
+  "row 2": {
+   "A": "e4ee031d",
+   "B": "e5d84f06"
+  },
+  "row 3": {
+   "A": "e4ee031d",
+   "B": "e5d84f06"
+  },
+  "row 4": {
+   "A": "e5d84f06",
+   "B": "e4ee031d"
+  },
+  "row 5": {
+   "A": "e4ee031d",
+   "B": "e5d84f06"
+  },
+  "row 6": {
+   "A": "e4ee031d",
+   "B": "e5d84f06"
+  },
+  "row 7": {
+   "A": "e5d84f06",
+   "B": "e5d84f06"
+  },
+  "row 8": {
+   "A": "e4ee031d",
+   "B": "e5d84f06"
+  }
+ },
+ "readers": {
+  "y2": {
+   "answerSha256": "bafad646ba26322cc8a21096011c670708e4779dfe72b1a5041b3e3da05137f0",
+   "bytes": 183650,
+   "theCellWithTheCornerWedgesOfDeeperDarkByMyKey": {
+    "row 1": "e5d84f06",
+    "row 2": "e5d84f06",
+    "row 3": "e5d84f06",
+    "row 4": "e5d84f06",
+    "row 5": "e5d84f06",
+    "row 6": "e5d84f06",
+    "row 8": "e5d84f06"
+   },
+   "pxOfTheWedgesHisCountE5d84f06ThenE4ee031d": {
+    "row 1": [
+     400,
+     7
+    ],
+    "row 2": [
+     144,
+     3
+    ],
+    "row 3": [
+     193,
+     7
+    ],
+    "row 4": [
+     1607,
+     39
+    ],
+    "row 5": [
+     583,
+     13
+    ],
+    "row 6": [
+     403,
+     8
+    ],
+    "row 8": [
+     400,
+     7
+    ]
+   },
+   "row7": "0 px differ",
+   "row8": "found as row 1 turned",
+   "seenAt1x": {
+    "yes": [
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "no": [
+     1,
+     2
+    ]
+   },
+   "lowerTeeth": "no difference seen"
+  },
+  "x1": {
+   "answerSha256": "213e56ca2e32063fa57cc6c96af8e7e1ade6f457920303c4bca0cd14f8b1a1b9",
+   "bytes": 250179,
+   "theCellWithTheCornerPocketsHisLetter": {
+    "row 1": "A",
+    "row 2": "B",
+    "row 3": "B",
+    "row 4": "A",
+    "row 5": "B",
+    "row 6": "B",
+    "row 8": "B"
+   },
+   "theCellWithTheCornerPocketsByMyKey": {
+    "row 1": "e5d84f06",
+    "row 2": "e5d84f06",
+    "row 3": "e5d84f06",
+    "row 4": "e5d84f06",
+    "row 5": "e5d84f06",
+    "row 6": "e5d84f06",
+    "row 8": "e5d84f06"
+   },
+   "row7": "0 px differ",
+   "row8": "row 1 with the sides changed, px for px",
+   "seenAt1x": {
+    "borneOut": [
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "cannotTell": [
+     1
+    ],
+    "theOtherCellNamed": [
+     2
+    ],
+    "aDifferenceNamedWhereNoneIs": [
+     7
+    ]
+   },
+   "lowerTeeth": "in no row does one cell show more lower teeth by count",
+   "teethOverWidthAgainstTheCopyAtLeft": "cells 0.750 to 0.813, the copy 0.444 (rows 1, 2, 6, 7, 8) or 0.508 (rows 4, 5); a measure he trusts least"
+  }
+ },
+ "theLeadsWord": "B5763: the step 3e1e7bad7 stands on the branch, read on a sheet; not seen at 1x at 26.3 plain by either reader; both cells stand far off the copy at the left alike, which stays NOT MET by name."
+}

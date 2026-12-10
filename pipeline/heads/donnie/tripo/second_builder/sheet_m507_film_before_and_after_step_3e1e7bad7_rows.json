@@ -1,0 +1,174 @@
+[
+ {
+  "says": "film, the widest speech shape (viseme_aa 1, jawOpen 0.749), setCamera 26.3, the camera at the seat, 1 to 1",
+  "box": [
+   650,
+   440,
+   950,
+   680
+  ],
+  "times": 1,
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "before": "/dev/shm/rr3/st/o1S.film.wide.png",
+   "after": "/dev/shm/rr3/st/o2S.film.wide.png"
+  }
+ },
+ {
+  "says": "film, the jaw full open (jawOpen 1), setCamera 26.3, the camera at the seat, 1 to 1",
+  "box": [
+   650,
+   440,
+   950,
+   680
+  ],
+  "times": 1,
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "before": "/dev/shm/rr3/st/o1S.film.open.png",
+   "after": "/dev/shm/rr3/st/o2S.film.open.png"
+  }
+ },
+ {
+  "says": "film, the widest speech shape (viseme_aa 1, jawOpen 0.749), setCamera 26.3, the camera at the seat, every px 3 by 3",
+  "box": [
+   748,
+   551,
+   848,
+   631
+  ],
+  "times": 3,
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1748,
+    511,
+    1848,
+    591
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "before": "/dev/shm/rr3/st/o1S.film.wide.png",
+   "after": "/dev/shm/rr3/st/o2S.film.wide.png"
+  }
+ },
+ {
+  "says": "film, the widest speech shape (viseme_aa 1, jawOpen 0.749), setCamera 13.3, the camera at the seat, 1 to 1",
+  "box": [
+   645,
+   590,
+   945,
+   830
+  ],
+  "times": 1,
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1722,
+    480,
+    1872,
+    600
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "before": "/dev/shm/rr3/st/o1S.film.wide.13.png",
+   "after": "/dev/shm/rr3/st/o2S.film.wide.13.png"
+  }
+ },
+ {
+  "says": "film, the jaw full open (jawOpen 1), setCamera 13.3, the camera at the seat, 1 to 1",
+  "box": [
+   645,
+   590,
+   945,
+   830
+  ],
+  "times": 1,
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1722,
+    480,
+    1872,
+    600
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "before": "/dev/shm/rr3/st/o1S.film.open.13.png",
+   "after": "/dev/shm/rr3/st/o2S.film.open.13.png"
+  }
+ },
+ {
+  "says": "film, the widest speech shape (viseme_aa 1, jawOpen 0.749), setCamera 26.3, the camera at the seat, the handed drawer, 1 to 1",
+  "box": [
+   650,
+   440,
+   950,
+   680
+  ],
+  "times": 1,
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "before": "/dev/shm/rr3/st/o1S.film.wide.ss.png",
+   "after": "/dev/shm/rr3/st/o2S.film.wide.ss.png"
+  }
+ },
+ {
+  "says": "film, the jaw full open (jawOpen 1), setCamera 26.3, the camera at the seat, 1 to 1",
+  "box": [
+   650,
+   440,
+   950,
+   680
+  ],
+  "times": 1,
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "null": true,
+  "cells": {
+   "before": "/dev/shm/rr3/st/o1S.film.open.png",
+   "beforeAgain": "/dev/shm/rr3/st/o1S.film.open.png"
+  }
+ },
+ {
+  "turnedOf": 0
+ }
+]

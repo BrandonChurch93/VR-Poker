@@ -797,3 +797,8 @@ State at 12:29 PM MT, Dec 9:
   the lead's word. b3 not built. Next queue number 1025.
 - 2:32 AM MT, Dec 10: job 1025, where the px over 3 mm stand (NOT_MET.md, "Where"). Film: outer end of his left brow 279 px joined,
   hairline's lock at x -24.5 171 px, outer end of his right brow 100 px. No build. Next queue number 1026.
+- 2:33 AM MT, Dec 10: B5763 (2:32 AM): m507 closed by the lead: the step 3e1e7bad7 stands on the branch
+  agent/head-donnie-second-pair-on-line-4e2fcf66-NOT-TO-LAY, read on a sheet; two lines beside it: not seen at 1x at 26.3 plain by
+  either reader; both cells far off the copy at the left alike (NOT MET by name). Key, record, rows and the readers' answers by my
+  key pushed here (sheet_m507_*). Tip 010bfedb: the third thing closed; two stand open (the fitted pair, the others' records; not
+  mine). The lead's word for ONE scratch build of b3 (film alone, the bars of 2:16 AM, px from the seat before and after).

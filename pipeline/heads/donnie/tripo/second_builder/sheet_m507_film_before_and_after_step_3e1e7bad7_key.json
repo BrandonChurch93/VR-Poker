@@ -1,0 +1,209 @@
+{
+ "sheet": "SHEET.png",
+ "sheetSha256": "112a3b1974c0604f6ed4d4937e45d071281737c9bf318fd1232d0c38c3995e4b",
+ "theLotWasDrawnTimes": 1,
+ "tallyOfTheRowsThatAreNotNullKindByPlace": {
+  "before": {
+   "place 1": 2,
+   "place 2": 4
+  },
+  "after": {
+   "place 2": 2,
+   "place 1": 4
+  }
+ },
+ "rows": [
+  {
+   "row": 1,
+   "says": "film, the widest speech shape (viseme_aa 1, jawOpen 0.749), setCamera 26.3, the camera at the seat, 1 to 1",
+   "null": false,
+   "again": false,
+   "turned": false,
+   "ofRowInTheSheet": null,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "before",
+     "still": "o1S.film.wide.png",
+     "stillSha256": "22f8036cd4bd01052285ccb7d150919ab030009553c69152061fe474ca8e9c30",
+     "headSha256": "f2e51f1bca2fbd62b6720dc907142bcb8f33b30e1472776a72b00983a19ad61c"
+    },
+    {
+     "cell": 2,
+     "kind": "after",
+     "still": "o2S.film.wide.png",
+     "stillSha256": "5181444f0331728d48c3f26deacce8d8d1f0f5cdfc54300244ee362dcd291ba0",
+     "headSha256": "7573dafe3c6c7d56f43e92cd1d70a42cf30075ea47f75512fa93f54fa3ccdada"
+    }
+   ]
+  },
+  {
+   "row": 2,
+   "says": "film, the jaw full open (jawOpen 1), setCamera 26.3, the camera at the seat, 1 to 1",
+   "null": false,
+   "again": false,
+   "turned": false,
+   "ofRowInTheSheet": null,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "after",
+     "still": "o2S.film.open.png",
+     "stillSha256": "325045ab30ad35b72f48dc629270f6a129fedfa530e37d55b62572d3288a434e",
+     "headSha256": "7573dafe3c6c7d56f43e92cd1d70a42cf30075ea47f75512fa93f54fa3ccdada"
+    },
+    {
+     "cell": 2,
+     "kind": "before",
+     "still": "o1S.film.open.png",
+     "stillSha256": "ee27bec27ce5478307d40ca0dd7a3a1fa4f0a48b73e2e52047f349a0e5d6c839",
+     "headSha256": "f2e51f1bca2fbd62b6720dc907142bcb8f33b30e1472776a72b00983a19ad61c"
+    }
+   ]
+  },
+  {
+   "row": 3,
+   "says": "film, the widest speech shape (viseme_aa 1, jawOpen 0.749), setCamera 26.3, the camera at the seat, every px 3 by 3",
+   "null": false,
+   "again": false,
+   "turned": false,
+   "ofRowInTheSheet": null,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "after",
+     "still": "o2S.film.wide.png",
+     "stillSha256": "5181444f0331728d48c3f26deacce8d8d1f0f5cdfc54300244ee362dcd291ba0",
+     "headSha256": "7573dafe3c6c7d56f43e92cd1d70a42cf30075ea47f75512fa93f54fa3ccdada"
+    },
+    {
+     "cell": 2,
+     "kind": "before",
+     "still": "o1S.film.wide.png",
+     "stillSha256": "22f8036cd4bd01052285ccb7d150919ab030009553c69152061fe474ca8e9c30",
+     "headSha256": "f2e51f1bca2fbd62b6720dc907142bcb8f33b30e1472776a72b00983a19ad61c"
+    }
+   ]
+  },
+  {
+   "row": 4,
+   "says": "film, the widest speech shape (viseme_aa 1, jawOpen 0.749), setCamera 13.3, the camera at the seat, 1 to 1",
+   "null": false,
+   "again": false,
+   "turned": false,
+   "ofRowInTheSheet": null,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "before",
+     "still": "o1S.film.wide.13.png",
+     "stillSha256": "6a1cde10d831aa10d5dd7505b478189c9ae1915cd498842591c203e4d1642dcb",
+     "headSha256": "f2e51f1bca2fbd62b6720dc907142bcb8f33b30e1472776a72b00983a19ad61c"
+    },
+    {
+     "cell": 2,
+     "kind": "after",
+     "still": "o2S.film.wide.13.png",
+     "stillSha256": "93743639bf9bc33ce65b6a976569633e37770c30672e9a15d3366eec9cb85430",
+     "headSha256": "7573dafe3c6c7d56f43e92cd1d70a42cf30075ea47f75512fa93f54fa3ccdada"
+    }
+   ]
+  },
+  {
+   "row": 5,
+   "says": "film, the jaw full open (jawOpen 1), setCamera 13.3, the camera at the seat, 1 to 1",
+   "null": false,
+   "again": false,
+   "turned": false,
+   "ofRowInTheSheet": null,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "after",
+     "still": "o2S.film.open.13.png",
+     "stillSha256": "b9a17440acf932ea2431e694655b5621c42d6c66399b77dddb1714fe52052f43",
+     "headSha256": "7573dafe3c6c7d56f43e92cd1d70a42cf30075ea47f75512fa93f54fa3ccdada"
+    },
+    {
+     "cell": 2,
+     "kind": "before",
+     "still": "o1S.film.open.13.png",
+     "stillSha256": "14a42b70bad1e0b1be0718b4372c9844a8fe47f423b3a299d9a0eff5e554efb4",
+     "headSha256": "f2e51f1bca2fbd62b6720dc907142bcb8f33b30e1472776a72b00983a19ad61c"
+    }
+   ]
+  },
+  {
+   "row": 6,
+   "says": "film, the widest speech shape (viseme_aa 1, jawOpen 0.749), setCamera 26.3, the camera at the seat, the handed drawer, 1 to 1",
+   "null": false,
+   "again": false,
+   "turned": false,
+   "ofRowInTheSheet": null,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "after",
+     "still": "o2S.film.wide.ss.png",
+     "stillSha256": "56b9fd263bb46c3f80a3590daad794e3eb1617876ea7fe8916d72e4df15ea19f",
+     "headSha256": "7573dafe3c6c7d56f43e92cd1d70a42cf30075ea47f75512fa93f54fa3ccdada"
+    },
+    {
+     "cell": 2,
+     "kind": "before",
+     "still": "o1S.film.wide.ss.png",
+     "stillSha256": "30b4d6c759a7f38cc9ca6ad160c897cb22506fa6aac8fec007f05190a4bfa789",
+     "headSha256": "f2e51f1bca2fbd62b6720dc907142bcb8f33b30e1472776a72b00983a19ad61c"
+    }
+   ]
+  },
+  {
+   "row": 7,
+   "says": "film, the jaw full open (jawOpen 1), setCamera 26.3, the camera at the seat, 1 to 1",
+   "null": true,
+   "again": false,
+   "turned": false,
+   "ofRowInTheSheet": null,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "before",
+     "still": "o1S.film.open.png",
+     "stillSha256": "ee27bec27ce5478307d40ca0dd7a3a1fa4f0a48b73e2e52047f349a0e5d6c839",
+     "headSha256": "f2e51f1bca2fbd62b6720dc907142bcb8f33b30e1472776a72b00983a19ad61c"
+    },
+    {
+     "cell": 2,
+     "kind": "beforeAgain",
+     "still": "o1S.film.open.png",
+     "stillSha256": "ee27bec27ce5478307d40ca0dd7a3a1fa4f0a48b73e2e52047f349a0e5d6c839",
+     "headSha256": "f2e51f1bca2fbd62b6720dc907142bcb8f33b30e1472776a72b00983a19ad61c"
+    }
+   ]
+  },
+  {
+   "row": 8,
+   "says": "film, the widest speech shape (viseme_aa 1, jawOpen 0.749), setCamera 26.3, the camera at the seat, 1 to 1",
+   "null": false,
+   "again": false,
+   "turned": true,
+   "ofRowInTheSheet": 1,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "after",
+     "still": "o2S.film.wide.png",
+     "stillSha256": "5181444f0331728d48c3f26deacce8d8d1f0f5cdfc54300244ee362dcd291ba0",
+     "headSha256": "7573dafe3c6c7d56f43e92cd1d70a42cf30075ea47f75512fa93f54fa3ccdada"
+    },
+    {
+     "cell": 2,
+     "kind": "before",
+     "still": "o1S.film.wide.png",
+     "stillSha256": "22f8036cd4bd01052285ccb7d150919ab030009553c69152061fe474ca8e9c30",
+     "headSha256": "f2e51f1bca2fbd62b6720dc907142bcb8f33b30e1472776a72b00983a19ad61c"
+    }
+   ]
+  }
+ ]
+}

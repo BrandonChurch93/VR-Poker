@@ -1990,3 +1990,9 @@ STATED: the film's largest joined place in a face part is the outer end of his l
 x -24.5 (171 px), then the outer end of his right brow (100 px). The film lips' 44 px lie on the mouth's line at y -89 (the seat
 sees in between the lips where his file is one closed skin); that is the mouth's, where I build nothing. The rough is not moved
 toward the film (B5258); its places are read and not mended.
+
+## m507 (B5763): NOT MET by name, beside the step 3e1e7bad7
+
+- STATED by reader x1 (a measure he trusts least): lower teeth over the opening's width 0.750 to 0.813 in both cells against 0.444
+  or 0.508 in the copy at the left; both cells alike. NOT MET, not mended (the mouth's; I build nothing in the mouth).
+- MEASURED by both readers: the step's difference is not seen at 1x at 26.3 plain (rows 1 and 2) by either.
