@@ -1,0 +1,90 @@
+line_paint_2.bars.txt -- Vince's head, trial "line paint 2", the SECOND make (the lead's B5964 (3), 1:22 PM MT, Dec 10, 2026, on his B5959). Written by
+/root/vince_head_second BEFORE any tool of this make exists. Branch agent/head-vince-line-paint-2, from agent/head-vince 85a2bb58 (film blob 4bcaaff2,
+9,989,532 B, spare 10,468 B; rough blob b8de1b3f). ONE make. Nothing is placed, named or laid; no word goes to the faces' owner or the joiner; the made
+pair lies under /tmp alone. The first make (branch agent/head-vince-line-paint) is closed NOT MET by name on (e), four rows (B5964 (2)); its fault was
+its rule 2. This file is that make's bars file with ONE rule changed, rule 2, as the lead ruled: "one rule changed, no more"; rules 3 to 6 and every
+bar stand as they stood. What else differs from the first file is said under WHAT DIFFERS at the foot, and is the lead's own word in B5964.
+
+THE AIM (the lead's words, B5959 (3)): "the shade's paint in your own head files follows the pose. The line between the lips must read dark where the
+lips meet at the join's rest, which is the game's rest ... Paint alone: the places of the upper and the lower lip that lie on the line's px at the
+join's rest (press 0.3, bite 0.5), from the seat and from the close view, take lip_shade.py's dark, feathered as the standing paint is, on film and on
+rough. No point is moved, no triangle added, every shape target byte for byte, and no weight of the faces' owner is touched or asked for."
+
+THE RULE OF THE MAKE (the tool line_paint2.py will do this and nothing else; each tier's placed file by itself):
+ 1 The pose: the join's rest as the page laid it on step C of the ladder (held: /tmp/vh/joinrest/L_C_<tier>/restb.<tier>.json; shapes mouthFrownLeft 0.25,
+   mouthFrownRight 0.3, mouthPressLeft and Right 0.3, vince_toothpickBite 0.5; the page's own place of the head). The raster and camera sum are
+   shade_sum.py's own lines as pushed (8 x 8 cells a px, the nearest surface wins, the head and the eyeballs alone). Two views, 1280 x 720: the seat
+   0,1.25,0.898,-0.859,1.23,0,70 and the close view 0,1.25,0.898,-0.827,1.26,0,13.3.
+ 2 (CHANGED, B5964 (3).) Upper and lower are told by the file at rest, which no shape moves, as in my read line_meet_look.py (its print on scratch,
+   015a98c8): the rim = lip_shade.py's line's own points of the skin as they stand in the file at rest; the rim's two ends = its least and its
+   greatest x; between the ends, bins of x of equal width, as many as (the ends' distance / 3 mm) rounded up; the slit's middle of a bin = half way
+   between the rim's greatest and least y in that bin, set at the bin's middle x; a bin with under 2 rim points has none of its own; the middle at any
+   x = the straight line between the nearest bins' middles that have one (beyond the outermost such bin, that bin's own). A point of the skin between
+   the ends is an UPPER place if it stands above the slit's middle at its x, else a LOWER place; a point of the skin outside the ends is NEITHER.
+   A cell's place = the nearest corner of the triangle it shows. The weakness named in Report 233 (rough: 8 of its 28 bins hold under 2 rim points)
+   is taken as named by the lead and is not mended in this make.
+ 3 The columns of a view = the px columns from the least to the greatest x of the line's own points (lip_shade.py's "line") as they stand in that view.
+   The rows searched = from 3 px (seat) or 18 px (close) above the least y of the line's own points to as many under the greatest.
+ 4 In each of a px column's 8 cell columns: the meeting = the topmost cell, in the rows searched, that shows a LOWER place, and the lowest cell above it
+   that shows an UPPER place. THE LINE'S PX of the px column = the ONE px row that holds the most of those cells over its 8 cell columns (a tie: the
+   upper row). A px column with no meeting has no line's px.
+ 5 THE PLACES PAINTED = the place of every cell of every line's px, of either view, that shows the head's skin; with each, every copy of it across a
+   seam (the same spot, the skin's part). A place that stands shaded today (its three colours at 20 or under) is left as it is. A place that
+   lip_shade.py keeps today (the line's own points; the lower middle; rough's wall) and that lies on a line's px IS painted: the aim names the line's
+   px, and this is said here so that it is ruled on knowingly (the lead's B2956 (4) and B3009 (1) said the line's own points keep their colour).
+ 6 The paint = lip_shade.py's: COLOR_0's three colours times tripo.json's fit.lipShade.factor (0.08), rounded as lip_shade.py rounds; the fourth
+   number is not touched. "Feathered as the standing paint is", as I read lip_shade.py's lines: a place takes the factor whole or not at all, and the
+   fall-off from a painted place to an unpainted one is the triangle's own blend; no graded number is written. The make does the same.
+ 7 Nothing else in the file changes: no byte outside the rows of COLOR_0 of the head's draw. The film file stays 9,989,532 B: 0 B added (spare 10,468 B).
+
+THE BARS (the lead's B5959 (4), his words kept; each is MET or NOT MET by its number):
+ (a) the lips' line's number R1 by lips_line_rest.py, unchanged, on the seat's rest still at the join's rest (the export, its presets as kept: press
+     0.3, bite 0.5): no less than 0.51 on film and no less than 0.51 on rough. The standing bar, not moved. (Today: film 0.434, rough 0.467.)
+ (b) R1 by the same tool on the seat's rest still at the bare rest: film no lower than 0.583, rough no lower than 0.484 (today's numbers).
+ (c) the six steps C, P20, P10, P00, B25, B00 drawn again with the made pair and their R1 printed beside Report 227's (film 0.434, 0.443, 0.445, 0.447,
+     0.443, 0.446; rough 0.467, 0.458, 0.445, 0.462, 0.450, 0.468). No bar on them.
+ (d) on every still of the make, both tiers, against the held still of the placed pair in the same state by the same drawer: 0 px that differ (any
+     channel, any amount) OUTSIDE THE MOUTH BOX. The mouth box, stated here before any draw: from the seat x 606..680, y 350..396; in the close view
+     x 380..815, y 375..655 (px of 1280 x 720, both ends counted). They are the line's own points' own extent at the two rests on both tiers by
+     mouth_box.py (seat x 620.8..664.4, y 364.7..369.1; close x 465.7..728.1, y 463.4..489.9), grown by 15 px left and right, 14 up and 27 down at the
+     seat, and by 86 left and right, 88 up and 165 down in the close view (the jaw's and the head's travel in the laugh and in speech lie downward).
+     One box a view for every state; it is not moved after a draw. Printed with it: the px that differ inside the box.
+ (e) read before (85a2bb58: my held reads and logs) and after (the make), and no row green on 85a2bb58 turns red:
+     e1 upper_lip_red_row.py, unchanged (line 11: U1, U2, U3, U4 with their bars as written), on the seat's rest stills at the bare rest and at the
+        join's rest, both tiers;
+     e2 lips_line_rest.py's second number R2 with its bar as written, on the same four stills;
+     e3 the head's test, tests/faces.head.vince.test.ts, all 47 rows, alone, on the made pair (copied over the game tree's two head files for the run
+        alone and checked out after it, as in my makes before), against the log of 85a2bb58's own files (10 failed | 32 passed | 5 expected fail):
+        no row's mark differs;
+     e4 the three faces' tests -t Vince, each alone, on the made pair in the same way, against the log of 85a2bb58's own files: no row's mark differs;
+     e5 at the laugh's peak and at the widest speech shape (C6.07, tick 14), close and seat: the px that differ from the placed pair's stills, inside
+        and outside the mouth box (d); and lip_shade_row.py's two counts taken between the placed pair and the made pair: the line's own points whose
+        colour differs, and the px of the seat's laugh still that differ outside that row's three boxes. The lead's B5964 (5): "for this trial its count
+        is printed before and after on both tiers as a number and holds no make back". By my read the first count will be 61 on film and 32 on rough.
+     Any other reader of mine that holds a bar on these stills and that I meet while reading is run and printed too; none is left out knowingly.
+ (f) by my own byte check of the made files against the placed: points moved 0 (POSITION's bytes the same), triangles added 0 (the triangles' list the
+     same bytes, the counts the same), shape targets differing 0 of 68 (every target's bytes the same), the words at the file's head the same bytes,
+     each file's length the same; bytes that differ lie in the rows of COLOR_0 of the head's draw alone, in the painted places' rows alone, and in none
+     of their fourth numbers.
+
+THE RED I EXPECT, said before the make (B5964 (4)): by my sum (line_meet_look.py; a SUM, which read the first make's paint weaker than the page drew
+it) rough R2 at the join's rest: 26.0 against no more than 20, so (e) NOT MET on that row. By the same sum: film at the join's rest R1 0.748 and R2
+1.4; rough R1 0.709. Points the rule paints by the read: film 197, rough 75. Nothing else is foreseen by number; every other row is UNKNOWN until drawn.
+
+THE LEAD'S B5959 (6): if on a tier R1 at the join's rest reads under 0.51 with the made pair, I say so with the number reached.
+ORDER (rules (e), (f) of the brief; B5964 (4)): this file committed and pushed -> the tool, a commit -> the make by the files and its byte check (f),
+with the places painted counted by tier, view and kind: its print, a commit, BEFORE any draw (no sum is run by the tool: the sum was the gate, run and
+pushed before this file) -> the draws, ONE at a time, rough before film, BOTH tiers at each step even where one reads NOT MET, each named here with
+its purpose, nothing beside a draw, scratch emptied and free memory and disk (root, /dev/shm) printed before each; root under 1,600 MB: stop and
+mail. The steps in order: (1) J-C rough, J-C film: the join's rest in the export /tmp/vh/tip by join_rest_draw.sh's own command, the made head given;
+bars (a), (d), (e1), (e2). (2) B rough, B film: the bare rest, the laugh's peak, the widest speech (film: and the smile), by the drawers of the held
+stills (under_lip_normals_draw.sh rough; drawG.sh); bars (b), (d), (e1), (e2), (e5). AFTER THE FIRST STEP AT WHICH A BAR IS NOT MET: stop, print and
+mail. If every bar of the two rests is MET: (3) J-P20, J-P10, J-P00, J-B25, J-B00, rough then film each (the export's presets.json set to the step and
+put back), bar (c)'s print and (d); then (e3), (e4), each test alone; without waiting on the lead. For the export's draws the 14 copies of approved
+pictures lie in /tmp/vh/tip/references/approved/ (they lie there since the first make's draws; under /tmp) and are deleted at the end. The held
+stills, the first make's stills and the steps' folders are not written over: this make's stills go to /tmp/vh/linepaint2/.
+No bar is reworded after its number is read. No timeout is lengthened. No word is said on how a still reads to the eye.
+
+WHAT DIFFERS from line_paint.bars.txt (952200d8), all of it: the head lines; rule 2; the tool's name; under e5 the lead's word on lip_shade_row.py's
+count in place of my question; THE RED I EXPECT (new); ORDER (the lead's B5964 (4) in place of "only if (a) is MET twice"; no sum in the tool; the
+folder). Rules 1, 3, 4, 5, 6, 7 and bars (a), (b), (c), (d), (e1) to (e4), (f) are the first file's lines, byte for byte.
