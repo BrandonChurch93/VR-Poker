@@ -1,0 +1,55 @@
+# Donnie's head: the rows that stand NOT MET by name, on one page (B5834 (3) Two)
+
+Written 5:54 AM MT, Dec 10, by the second builder. Nothing is built by this page; no bar is moved. Every number is copied from
+NOT_MET.md (the section's time is given); none is read anew here. Standing files: rough 0ede6f9a, film ecafd11e.
+"Miss" in the first three: his seen points that lie over 3 mm from ours, laid close (MEASURED, 3:31 AM section).
+Differences "red by" are by my own subtraction of the tools' numbers. A count is not a file.
+
+## The three largest misses
+
+1. ROUGH BROWS. MEASURED: 3,913 of his points over 3 mm; front cells, his before ours over 3 mm, 1,277 and 696 (his left, his
+   right); seat 26.3, his nearer over 3 mm, 986 and 603 px (3:48 AM). The bar: cells not more than 790 and 448, and 0 px of ours
+   nearer over 3 mm on the seat line. By the count rule M gives 884 and 455: red by 94 and 7; rule H gives 790 and 448 but 8 px
+   at 26.3 and 4 and 25 px at 13.3 on the seat line.
+   A build would be: rule M on the rough's brow points (each moved toward his file's front, less where the seat shows ours nearer).
+   It risks: a file red on its own bar before it is drawn; a brow triangle's side is 8.8 mm, so one point carries many cells and
+   the two bars pull against each other on the same points; float32 and the page's fit can differ from the count by a px.
+2. FILM BROWS. MEASURED: 709 of his points over 3 mm; front cells 533 and 190; seat 26.3, 322 and 187 px (4:11 AM). b3 and b4
+   are closed red. By the count rules K, L, M give 359, 358, 358 cells against b4's bar of 357 (red by 2, 1, 1); rule S (along
+   the seat's sight) gives 347 and 97 against 357 and 70 (red on his right by 27) and 1 px and 3 and 7 px on the seat line.
+   A build would be: rule L or M on the film's brow points.
+   It risks: film bytes change (B5784: "No film byte changes"); a file red by 1 cell on a bar already written; a third brow
+   trial after two closed red.
+3. ROUGH EARS. MEASURED: 339 and 320 of his points over 3 mm (659 by my sum), greatest 3.83 mm (4:29 AM). By the count rule R is
+   red on four bars: 5 triangles turned over at rest; 4 newly against their points' normals; greatest move 3.063 mm against
+   1.50 mm; seat 26.3, ours nearer over 3 mm, 337 against the standing 123 at his left (red by 214 px), and 1,425 and 45 against
+   529 and 41 at 13.3.
+   A build would be: rule R with each move held to 1.50 mm and the 5 turned triangles' points left out.
+   It risks: by the count the seat reads farther at his left, the side the seat sees; the ear trial k1 stays taken back (B5763);
+   a turned triangle shows its back.
+
+## The others, by name
+
+4. ROUGH HAIRLINE. 29 of his points over 3 mm, greatest 3.44 mm. Rule Q by the count: red on four bars (5 newly against normals
+   at rest; greatest move 1.556 against 1.50 mm; seat 13.3, his nearer, 3,589 against 3,366; the mirrored seat by 49, 30 and
+   83 px) (4:19 AM). A build: rule Q with the one long move held. Risk: the seat's px read farther at 13.3.
+5. FILM EARS. 12 and 8 of his points over 3 mm, greatest 3.41 mm. Rule R by the count: 1 turned over, 2 newly against normals,
+   greatest move 1.502 against 1.00 mm, seat red at his left by 1 and 12 px (4:25 AM). A build: rule R on 24 points. Risk: film
+   bytes change; a turned triangle.
+6. THE FOUR ROUGH LIDS ROWS (B2892 (2), B2902 (1)). The eye at the picture's left shows on rough 1.163, 1.180, 1.155, 1.147 of
+   film's ball px; the bar is 0.9 to 1.1. B5258: film moves toward the copy, rough is not moved toward film; the ONE trial is
+   spent (e1). A build: the film's lower lid toward the copy. Risk: film bytes; the rows' other eye (1.016 to 1.065, inside).
+7. ROW 1, the upper lip's height beside the middle in the laugh: 0.874, 0.857, 0.831 against 0.9. u1 CLOSED, not placed; no
+   second trial of row 1 (B5709, B5717). ROWS 2 and 3: nothing built until the light's part is put to the light (B5717 (6)).
+8. THE SAW-TEETH OF ROW 4 (B5443 (3)). STATED by the second mouth's forecast: moves of the lower loop of at most 1.09 and
+   1.24 mm in the rest shape and viseme_aa. Risk: the rest shape is Brandon's file's (B970); up to 2 px of doubt in the forecast.
+9. THE STEP m507 (3e1e7bad7 stands on my branch; closed NOT MET by name, B5763). THE DIP q1: bars written, NOT built (B5733 (2)).
+10. FOUND THINGS, NOT MENDED: the hard step at the edges (B5740); the triangles of area 0 at rest and the points with a normal
+    of length 0 (rough 248 of 6,677; film 466 of 15,756) (B5822 (1), B5834 (2)); the cause at the drawer is UNKNOWN.
+11. The older rows of the mouth and the suite (NOT_MET.md, "Rows that stay red by name": 362 rows, 172 red at the last reread of
+    8:31 PM, Dec 8; the slit's end; the lower lip; the picture-left corner; the far film row at tick 40, t40a closed) stand as
+    written there; their numbers are not copied here.
+
+## What stands by the lead's word
+
+The ONE scratch build (B5784 (3)) is unspent. No normal is changed. No film byte changes. Nothing is named or laid.
