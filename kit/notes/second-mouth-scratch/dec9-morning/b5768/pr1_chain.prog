@@ -1,0 +1,5 @@
+start 258d258c 4:21:46 AM memory 7159 disk 3397
+stills: ALL stills 5 stray 0 4afd7ee6e 4:23:27 AM 4:23:27 AM memory 7133 disk 3388
+page: CAP ended after 112 s; wtJ 4afd7ee6e stray 0 4:25:19 AM 4:25:19 AM memory 7145 disk 3388
+fardots: CAP ended after 109 s; wtJ 4afd7ee6e stray 0 4:27:08 AM 4:27:08 AM memory 7132 disk 3388
+gate: DONE wtJ 4afd7ee6e stray 0 4:32:52 AM 4:32:52 AM memory 7147 disk 3388

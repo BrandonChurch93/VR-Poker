@@ -1,0 +1,12 @@
+start memory 7159 disk 3397 4:21:46 AM
+tree bcbbbe7cec31e2bd19432646fd0917d77837c39b film 1b847a62 differs:  4:22:03 AM
+{"out":"/tmp/s113/str/pr1_rough_laugh_seat26.3.png","errors":0,"served":1}
+pr1 rough laugh_seat26.3 exit 0 4:22:19 AM
+{"out":"/tmp/s113/str/pr1_rough_laugh_seat70.png","errors":0,"served":1}
+pr1 rough laugh_seat70 exit 0 4:22:36 AM
+{"out":"/tmp/s113/str/pr1_rough_hold_seat26.3.png","errors":0,"served":1}
+pr1 rough hold_seat26.3 exit 0 4:22:52 AM
+{"out":"/tmp/s113/str/pr1_rough_hold_seat70.png","errors":0,"served":1}
+pr1 rough hold_seat70 exit 0 4:23:08 AM
+{"out":"/tmp/s113/str/pr1_rough_spoken_seat26.3.png","errors":0,"served":1}
+pr1 rough spoken_seat26.3 exit 0 4:23:23 AM

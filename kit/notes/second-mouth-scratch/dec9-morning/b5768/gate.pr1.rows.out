@@ -1,0 +1,20 @@
+A files 74 rows 381 {'passed': 368, 'failed': 13}
+B files 74 rows 381 {'passed': 368, 'failed': 13}
+rows in A alone: 0 ; rows in B alone: 0
+passed on A and not passed on B: 0
+not passed on A and passed on B: 0
+failed on both: 13
+   faces.head.vince.test.ts | Vince's film head, as shipped (public/assets/men/vince-head.film.glb) the toothpick beside F2's in each of its four cells: its thickness and its lengt
+   faces.head.vince.test.ts | Vince's film head, as shipped (public/assets/men/vince-head.film.glb) in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.
+   faces.head.vince.test.ts | Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passe
+   faces.head.vince.test.ts | Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at every tenth of the laugh's rise the toothpick's inner end is hidden from the 
+   faces.head.vince.test.ts | Vince's film head, as shipped (public/assets/men/vince-head.film.glb) in his closed faces the toothpick comes out between the lips: both lips' showing
+   faces.head.vince.test.ts | Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at rest none of the mouth's light parts shows between the lips: 0 cells of a too
+   faces.head.vince.test.ts | Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) the toothpick beside F2's in each of its four cells: its thickness and its len
+   faces.head.vince.test.ts | Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 
+   faces.head.vince.test.ts | Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line pas
+   faces.head.vince.test.ts | Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at every tenth of the laugh's rise the toothpick's inner end is hidden from th
+   faces.head.vince.test.ts | Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) in his closed faces the toothpick comes out between the lips: both lips' showi
+   scene.donnie.mouth-inside.test.ts | what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) rough
+   scene.men.holds.test.ts | each man's glass.json and the measures stand on his body files as they are Donnie: lips.measured.json is what is read from his head and body files now
+B's rows that A lacks, by file:

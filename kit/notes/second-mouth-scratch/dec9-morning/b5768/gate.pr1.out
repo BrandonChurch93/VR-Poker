@@ -1,0 +1,129 @@
+start memory 7162 disk 3249 4:27:24 AM
+tree 5647fb2842db1a2daf1a834cb3edab5a588c26a6 + donnie film 1b847a62d9b9b9ce rough 258d258c983de4f8
+ M public/assets/men/donnie-head.rough.glb
+4:27:24 AM
+tsc exit 0
+4:27:30 AM
+    581|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL   unit  tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+AssertionError: expected -0.002463274823649165 to be greater than or equal to -0.0003
+ ❯ tests/faces.head.vince.test.ts:593:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL   unit  tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+AssertionError: expected { …(11) } to deeply equal { …(11) }
+
+- Expected
++ Received
+
+@@ -7,11 +7,11 @@
+      "lowerTeeth": 0,
+      "upperTeeth": 0,
+    },
+    "0.2": {
+      "lowerTeeth": 0,
+-     "upperTeeth": 0,
++     "upperTeeth": 2,
+    },
+    "0.3": {
+      "lowerTeeth": 0,
+      "upperTeeth": 0,
+    },
+
+ ❯ tests/faces.head.vince.test.ts:662:23
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL   unit  tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+
+- Expected
++ Received
+
+  {
+    "0.0": 0,
+    "0.1": 0,
+    "0.2": 0,
+-   "0.3": 0,
+-   "0.4": 0,
+-   "0.5": 0,
+-   "0.6": 0,
+-   "0.7": 0,
+-   "0.8": 0,
+-   "0.9": 0,
+-   "1.0": 0,
++   "0.3": 5,
++   "0.4": 9,
++   "0.5": 13,
++   "0.6": 13,
++   "0.7": 13,
++   "0.8": 13,
++   "0.9": 13,
++   "1.0": 13,
+  }
+
+ ❯ tests/faces.head.vince.test.ts:716:20
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL   unit  tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > rough: inside his upper row at his laugh's peak from the seat (the 4 columns at each end left out), no column is lit under 0.25 of the row's median by his three lamps, reckoned on the normals the file gives its points (B3067 (5), B3108 (ii): the slits between his teeth)
+AssertionError: columns lit under 0.25 of the row's median: 338+3 351+3 363+4 371+4 378+2: expected 16 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 16
+
+ ❯ tests/scene.donnie.mouth-inside.test.ts:421:118
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL   unit  tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: lips.measured.json is what is read from his head and body files now
+AssertionError: Donnie rough: expected { …(6) } to deeply equal { …(6) }
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    "eyesM": [
+      -0.0006,
+      -0.1116,
+      1.2486,
+    ],
+-   "head": "258d258c983de4f8dc45348cc96c59b2468cad2b7a47b4782233ad61b3af1e5f",
++   "head": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "lipsAtHomeM": [
+      -0.0006,
+      -0.1273,
+      1.1408,
+    ],
+
+ ❯ tests/scene.men.holds.test.ts:59:51
+     57|       for (const set of SETS) {
+     58|         const now = await measureLips(who, set, rows);
+     59|         expect(onDisk[who][set], `${who} ${set}`).toEqual(JSON.parse(J…
+       |                                                   ^
+     60|         expect(now.head, `${who} ${set}: the head's sha256`).toBe(JSON…
+     61|         for (const [name, a] of Object.entries(now.sips)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+
+ Test Files  3 failed | 71 passed (74)
+      Tests  13 failed | 354 passed | 14 expected fail (381)
+   Start at  11:27:32
+   Duration  313.63s (transform 6.04s, setup 0ms, import 23.11s, tests 678.68s, environment 7ms)
+
+JSON report written to /tmp/don/gate_donnie.json
+vitest exit 1
+4:32:46 AM
+end disk 3249
