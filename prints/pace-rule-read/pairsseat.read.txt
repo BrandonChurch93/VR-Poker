@@ -1,0 +1,49 @@
+WHAT MAKES THE SEAT OTHER ON THE 3 PAIRS WHOSE FIRST DIFFERING ASKING THE SEAT ALONE BRINGS
+Written 10:15 AM MT, Dec 10, by the men's glass holds' builder, after pairsinput6.read.txt (its NOT READ; the lead's B5927 (2)).
+Read only. Nothing built, no mend named.
+
+STATED, by file read on the trial 9e098956bdee5bcdac8c26c4fdcfb128607a9099, src/scenes/donnie/built/man.ts:
+  lines 309-323: the seat handed to the faces is the middle of his built head's two eyes in the room, and the mount's frame.
+  line 335: each asking takes the line's files of his slice AS IT IS ON THE TICK DRAWN (options.lines.get(w.men.Donnie.lineId)),
+    whatever step's tick is asked for.
+  lines 352-377: where he has a built head the step is read TWICE. The first answer, paced, is laid on the neck, the head and
+    the chest; the eyes' place and the frame are taken again from the bones so turned; the bones are put back; the faces are
+    asked a second time from that seat. So the second asking's seat holds the whole of the first answer as it was laid on the
+    bones (head's and neck's pitch and roll too), not the two numbers the probes compare.
+  lines 577-591: a step read back is posed by performanceAt and the reach's drawnOf for its own tick, from his slice of now.
+
+WHAT THE COUNT IS. A count on the trial plus one probe file (probes/zz.pairsseat.test.ts.txt), not a proof. tsc exit 0;
+2 passed of 2 (one test a night, seeds 2 and 3); 202 s; free 2,094 MB before and after, 2,040 in the run; load before
+0.02 0.46 0.76. The same watch as zz.pairsinput; his slice and the world are held on the step before; performanceAt, enteredOf
+and the reach's drawnOf are asked for the step's tick with the earlier and the later slice.
+
+MEASURED, the 3 pairs (Donnie; seed 2 tick 8,628; seed 3 ticks 33,576 and 58,968), 9 askings laid out:
+  1. All 9 askings that differ are the SECOND asking of their step (the one made from the seat taken after the first answer
+     is laid on the bones). The first asking of the same step does not differ in the turn nor in the head's yaw.
+  2. What is posed is the same on both draws, 9 of 9: performanceAt for the step's tick the same, the reach's drawnOf the same;
+     what came in (enteredOf) the same on all 3.
+  3. The seat differs in the eyes' place, hardly in the frame:
+       seed 2 tick 8,628: his slice's lineId B3.01 on the step before, null on the pair's tick; lastLineId and lineAtStart B3.01 on both.
+         asking 6 (faceAt, the step's tick 8,607): the eyes 4.879557 mm apart, forward 0.000409 degrees, up 0.000017 degrees; the turn 5.624202 then 5.620176.
+         asking 12 (turnAt, the step's tick 8,616): the eyes 0.000727 mm apart, forward 0.000000 degrees, up 0.000000 degrees; the turn 5.637573 then 5.637563.
+         asking 14 (turnAt, the step's tick 8,612): the eyes 0.365488 mm apart, forward 0.000000 degrees, up 0.000000 degrees; the turn 5.636619 then 5.636913.
+       seed 3 tick 33,576: his slice's lineId B2.02 on the step before, null on the pair's tick; lastLineId and lineAtStart B2.02 on both.
+         asking 4 (faceAt, the step's tick 33,451): the eyes 8.410818 mm apart, forward 0.001829 degrees, up 0.000078 degrees; the turn -0.465718 then -0.467629.
+         asking 14 (turnAt, the step's tick 33,556): the eyes 1.231029 mm apart, forward 0.000000 degrees, up 0.000000 degrees; the turn 5.636771 then 5.637787.
+         asking 16 (turnAt, the step's tick 33,552): the eyes 1.390417 mm apart, forward 0.000160 degrees, up 0.000007 degrees; the turn 5.638939 then 5.637787.
+       seed 3 tick 58,968: his slice's lineId D3.27 on the step before, null on the pair's tick; lastLineId and lineAtStart D3.27 on both.
+         asking 2 (faceAt, the step's tick 58,935): the eyes 6.577116 mm apart, forward 0.000517 degrees, up 0.000022 degrees; the turn 5.643279 then 5.637787.
+         asking 8 (turnAt, the step's tick 58,956): the eyes 1.231029 mm apart, forward 0.000000 degrees, up 0.000000 degrees; the turn 5.636771 then 5.637787.
+         asking 10 (turnAt, the step's tick 58,952): the eyes 1.390417 mm apart, forward 0.000160 degrees, up 0.000007 degrees; the turn 5.638939 then 5.637787.
+  4. On all 3 his own line stood in his slice on the step before and not on the pair's tick (lineId to null).
+
+SO, as far as read: on these 3 the second asking's seat moves by 0.0007 to 8.41 mm in the eyes' place while the pose, the
+first asking's turn and its head's yaw are the same; his own line left his slice between the two draws. By the file (line 335)
+the first asking of a step back is then made with other line's files, and its answer is laid on the bones before the seat is
+taken. WHICH number of the first answer moves the eyes is NOT READ: the probes held two numbers of each answer (the turn, the
+head's yaw), not the pitch, the roll or the neck's share. No cause is named beyond this; no mend proposed. The file is the
+men's builder's and the line's files are the faces'; nothing was written in either.
+
+STATED (src/scenes/men/sip.ts on the build fa4ce337721544f8a532bbea38eb49cc4b8ff6fe, line 597): the keep's key of that build
+holds his slice's lineId, lineSince, lineUntil, lastLineId, faceLineId and its ticks, so the keeper is emptied where his own
+line leaves his slice: an answer kept before these 3 pairs' change is not used after it on the build.
