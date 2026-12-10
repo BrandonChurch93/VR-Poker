@@ -1,0 +1,45 @@
+eyes102.py: the count gave the made-up numbers' own answers (none; one group 0; a px joined by its corner 0; a second group of 2 px 2; the two joined 0)
+eyes102.py: VT101f 80d6a64d
+eyes102.py: VT102f 20dd89b6
+   the eyes (m): E0 (+0.000, +1.250, +0.898), 1.243 from the aim; R20 (+0.145, +1.250, +0.760), 1.259 from the aim; L20 (-0.145, +1.250, +1.036), 1.259 from the aim; U15 (+0.000, +1.400, +0.898), 1.254 from the aim; D15 (+0.000, +1.100, +0.898), 1.249 from the aim; IN30 (-0.207, +1.245, +0.681), 0.943 from the aim
+   the widest speech, E0, VT101f: THROUGH 0 px, PAST BACK 0 px, (P6) 38 px apart from the row (of 2612 px with a cell of the lower teeth); the mouth's inside nearest on 34016 px, x 553..757, y 401..609
+   the widest speech, E0, VT102f: THROUGH 0 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 2574 px with a cell of the lower teeth); the mouth's inside nearest on 34016 px, x 553..757, y 401..609
+      beside: px with a cell whose part differs between the two files: 117, x 581..726, y 554..572
+   the widest speech, R20, VT101f: THROUGH 0 px, PAST BACK 0 px, (P6) 365 px apart from the row (of 2898 px with a cell of the lower teeth); the mouth's inside nearest on 32594 px, x 500..703, y 400..606
+   the widest speech, R20, VT102f: THROUGH 0 px, PAST BACK 0 px, (P6) 174 px apart from the row (of 2707 px with a cell of the lower teeth); the mouth's inside nearest on 32594 px, x 500..703, y 400..606
+      beside: px with a cell whose part differs between the two files: 257, x 525..567, y 550..562
+   the widest speech, L20, VT101f: THROUGH 0 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 2732 px with a cell of the lower teeth); the mouth's inside nearest on 31816 px, x 607..806, y 400..605
+   the widest speech, L20, VT102f: THROUGH 0 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 2606 px with a cell of the lower teeth); the mouth's inside nearest on 31816 px, x 607..806, y 400..605
+      beside: px with a cell whose part differs between the two files: 177, x 737..776, y 554..568
+   the widest speech, U15, VT101f: THROUGH 0 px, PAST BACK 0 px, (P6) 342 px apart from the row (of 3519 px with a cell of the lower teeth); the mouth's inside nearest on 29789 px, x 554..755, y 461..646
+   the widest speech, U15, VT102f: THROUGH 0 px, PAST BACK 0 px, (P6) 150 px apart from the row (of 3327 px with a cell of the lower teeth); the mouth's inside nearest on 29789 px, x 554..755, y 461..646
+      beside: px with a cell whose part differs between the two files: 284, x 572..735, y 574..592
+   the widest speech, D15, VT101f: THROUGH 0 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 1978 px with a cell of the lower teeth); the mouth's inside nearest on 36295 px, x 553..757, y 338..564
+   the widest speech, D15, VT102f: THROUGH 0 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 1978 px with a cell of the lower teeth); the mouth's inside nearest on 36295 px, x 553..757, y 338..564
+      beside: px with a cell whose part differs between the two files: 30, x 707..716, y 532..538
+   the widest speech, IN30, VT101f: THROUGH 0 px, PAST BACK 0 px, (P6) 169 px apart from the row (of 5154 px with a cell of the lower teeth); the mouth's inside nearest on 63487 px, x 521..800, y 418..702
+   the widest speech, IN30, VT102f: THROUGH 0 px, PAST BACK 0 px, (P6) 36 px apart from the row (of 5021 px with a cell of the lower teeth); the mouth's inside nearest on 63487 px, x 521..800, y 418..702
+      beside: px with a cell whose part differs between the two files: 268, x 556..762, y 621..647
+   the laugh's peak, E0, VT101f: THROUGH 0 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 1520 px with a cell of the lower teeth); the mouth's inside nearest on 18013 px, x 422..754, y 355..470
+   the laugh's peak, E0, VT102f: THROUGH 0 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 1520 px with a cell of the lower teeth); the mouth's inside nearest on 18013 px, x 422..754, y 355..470
+      beside: px with a cell whose part differs between the two files: 0
+   the laugh's peak, R20, VT101f: THROUGH 0 px, PAST BACK 1 px, (P6) 0 px apart from the row (of 1497 px with a cell of the lower teeth); the mouth's inside nearest on 17527 px, x 389..715, y 354..468
+   the laugh's peak, R20, VT102f: THROUGH 0 px, PAST BACK 1 px, (P6) 34 px apart from the row (of 1481 px with a cell of the lower teeth); the mouth's inside nearest on 17527 px, x 389..715, y 354..468
+      beside: px with a cell whose part differs between the two files: 33, x 474..490, y 459..463
+   the laugh's peak, L20, VT101f: THROUGH 31 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 1441 px with a cell of the lower teeth); the mouth's inside nearest on 16779 px, x 469..787, y 361..469
+   the laugh's peak, L20, VT102f: THROUGH 31 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 1441 px with a cell of the lower teeth); the mouth's inside nearest on 16779 px, x 469..787, y 361..469
+      beside: px with a cell whose part differs between the two files: 10, x 716..722, y 457..460
+   the laugh's peak, U15, VT101f: THROUGH 0 px, PAST BACK 0 px, (P6) 339 px apart from the row (of 2608 px with a cell of the lower teeth); the mouth's inside nearest on 15768 px, x 427..752, y 390..518
+   the laugh's peak, U15, VT102f: THROUGH 0 px, PAST BACK 0 px, (P6) 283 px apart from the row (of 2552 px with a cell of the lower teeth); the mouth's inside nearest on 15768 px, x 427..752, y 390..518
+      beside: px with a cell whose part differs between the two files: 120, x 498..667, y 479..494
+   the laugh's peak, D15, VT101f: THROUGH 0 px, PAST BACK 1 px, (P6) 406 px apart from the row (of 930 px with a cell of the lower teeth); the mouth's inside nearest on 18596 px, x 420..753, y 330..419; CUT BY THE BOX
+   the laugh's peak, D15, VT102f: THROUGH 0 px, PAST BACK 1 px, (P6) 406 px apart from the row (of 930 px with a cell of the lower teeth); the mouth's inside nearest on 18596 px, x 420..753, y 330..419; CUT BY THE BOX
+      beside: px with a cell whose part differs between the two files: 0
+   the laugh's peak, IN30, VT101f: THROUGH 0 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 2898 px with a cell of the lower teeth); the mouth's inside nearest on 33495 px, x 345..795, y 354..513
+   the laugh's peak, IN30, VT102f: THROUGH 0 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 2898 px with a cell of the lower teeth); the mouth's inside nearest on 33495 px, x 345..795, y 354..513
+      beside: px with a cell whose part differs between the two files: 4, x 481..482, y 490..493
+eyes102.py: (V0) the tool's check from E0 ((P6) 38 and 0 at the widest speech, 0 and 0 at the laugh; THROUGH and PAST BACK 0 eight times): MET
+eyes102.py: (V1) THROUGH and PAST BACK on VT102f no more than on VT101f, 20 pairs: MET; pairs where VT102f reads more: []
+eyes102.py: (V2) (P6) on VT102f no more than on VT101f, 10 pairs: NOT MET; pairs where VT102f reads more: [('laugh', 'R20')]
+eyes102.py: (V3) no read cut by the box, 24 reads: NOT MET; cut: [('laugh', 'D15', 'VT101f'), ('laugh', 'D15', 'VT102f')]
+eyes102.py: by the lay alone; no still from these eyes exists; VT102f stays as the lead ruled it whatever is read here
