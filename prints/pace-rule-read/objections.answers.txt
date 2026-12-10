@@ -1,0 +1,53 @@
+THE MEN'S BUILDER'S OBJECTIONS OF 11:54 PM MT, ANSWERED BY LINE (the lead's B5702 ONE). Men's glass and holds builder, 11:59 PM MT, Dec 9, 2026.
+MET = the thing objected to is held, by the print or by the trial 9e098956bdee5bcdac8c26c4fdcfb128607a9099, and where is said. NOT MET = it is not held; the
+objection stands. UNKNOWN = I cannot read it. No bar is reworded here: the bars stay as written before the run, and each NOT MET is an open line against them.
+c999a1d6, f2b398c5, b581e6db, fabce558 and 91266e05 are not objects in my clone (git cat-file on each: not a valid object name) and nothing is fetched; what
+stands on them is STATED by the men's builder, not read by me. Line numbers "on the trial" are 9e098956's.
+
+prints/pace-rule-read/lookskept.bars.txt
+ 1. Line 13 (A2), the puppet's line numbers 373 to 382 and 387, 583 to 589, 611 to 619: UNKNOWN. They are that tree's; mine in A2 were his, STATED.
+    On the trial the writer keepLooks (line 213) is called at lines 400 (a look's start), 615 (the first step) and 646 (among the mends).
+ 2. A2 (i), the tool's words "s.lookPoint = point;": NOT MET in the bars: A2 does not say it. MET on the trial: the words stand on one line of the
+    puppet, line 405; src/scenes/sal/built/played.tool.ts line 139 is not changed.
+ 3. A2 (ii), the lines that lengthen lookUntil of the look that is on and start none: NOT MET in the bars: A2 does not say it. MET on the trial: the writer
+    is not called at lines 382, 957 and 963; the call at line 400 stands after the return for a look that is the same.
+ 4. A2 (iii), looks written by hand outside the puppet: NOT MET. The lines are there on the trial as he numbers them (src/scenes/sal/built/bench.page.ts 114 to
+    116 and 171 to 173; src/faces/viewer.ts 123 to 125) and none calls the writer. The trial's commit prints no search. Whether they draw as today: UNKNOWN
+    (A6 was not read by the trial).
+ 5. Lines 15, 22, 24 (A3, A6, A7), "the commit before" has no name: NOT MET. The bars name no hash. It is the tree the key is laid on; its hash is UNKNOWN to me.
+    The trial was laid on 68c9eb2579cad25a0bdb457c40decaada7a10ea2 through a9355b3107abac13adad5fc16895dbd60992ad91, a tree without the key, so A3, A6
+    and A7 were not read by it.
+ 6. Lines 24 to 25 (A7), his four nights taken as they stand: NOT MET. The four are seeds 1, 2, 3 and 1987, read without the list of shipped lines
+    (STATED by him). A7 as written takes them; it is to be read with the list read first. Not read by the trial.
+ 7. Line 36 (C1) with line 49 (C10):
+    the three plays there on c999a1d6 with the list read: UNKNOWN to me, STATED by him.
+    the three rows not on the merge line (tests/men.pacestep 301 lines there, 7 rows marked, 2 red by name): UNKNOWN to me, STATED by him.
+    "no test line edited" true only against 5382089a's file: NOT MET in the bars: C10 does not say against which file. MEASURED: tests/men.pacestep is
+    455 lines on 5382089a1d038231452ab5ad2ac4678a4f3f797d and the same file on the trial (git diff: 0 lines). C1 and C4 were read on that file and on no other.
+ 8. Lines 38 and 55 (C2), the base's list of 45: NOT MET. The 45 were counted on my steps files of 16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950, not on the laid
+    tree. Whether the 45 move there: UNKNOWN. On the trial the count over is 0 of 1,941, which is under any list; that was drawn on the trial's tree alone.
+ 9. Lines 39 to 40 (C3): no objection made. On the trial: 11 of 11 there, each 1.5000.
+10. Lines 31 to 33 (B1): no objection made. On the trial the list is kept by ticks, 86 steps (LOOKS_LONG_STEPS = 2 * BEFORES_LONG_STEPS, line 204).
+11. Lines 65 to 67 (E), the lines in his folders the read passes through (Vince 453 to 456, 523, 470, 531, 563; Donnie 404, 468, 418, 473, 514): UNKNOWN by
+    his numbers. What the trial lays in his two files, by its own hunks (old line, new line and count):
+      src/scenes/vince/built/man.ts:  -23 +23; +324,2; -360 +362; -446 +448; +495,15; -612 +629,3; -621 +640,6
+      src/scenes/donnie/built/man.ts: -21 +21; +293,2; -330 +332; -395 +397; +445,15; -562 +579,3; -570 +589,6
+    The reads with the present lookSince that the trial leaves as they are: Vince 475, 551, 583; Donnie 423, 493, 534.
+12. E, src/scenes/men/latestep.ts 112 to 113 not in the list: NOT MET. E does not name the file and the trial does not touch it: on the trial lines 111 to 113
+    cut befores and beforesLong and leave the kept looks whole. What that draws: UNKNOWN; no row reads it.
+
+prints/pace-rule-read/tablerows.trace.txt
+13. Line 12, the datum given as his on fabce558: NOT MET. It came to me in the lead's B5680 under his name; he does not stand behind it, so whose it is is
+    UNKNOWN. My own reading on the merge 19c93e12 (lines 9 to 11) does not hang on it.
+14. Lines 14 to 18 and 34 to 35: no objection to the numbers on 19c93e12. The same lines at 722 to 728 and 771 on c999a1d6: UNKNOWN to me, STATED by him.
+15. Lines 28 to 32 and the heading of 34:
+    tests/men.laughcount on variant D: MET now. 1 failed, 24 passed (25), 91 s, tsc 0 (a count on the commit plus one laid file, not a proof); the red row is
+    "seed 6, Donnie: ... no picked laugh has the sound of the laugh he said last" (tick 38263, F1.31). Printed in lookskept.trial.c9.txt at
+    9e1fda87386dc695c68d094384280f05b3a9e551.
+    the heading to say "the line that changes the night": NOT MET in the print as pushed; it is not rewritten without the lead's word.
+16. Lines 40 to 45, the course is the tip's too with the list read: UNKNOWN to me on c999a1d6, STATED by him. MEASURED on my side: the course probe
+    (probes/zz.course.test.ts.txt) reads the list (readTheList, its lines 6 and 13), as do tests/men.lookskept (line 81), tests/men.pacestep (lines 49,
+    86, 346) and the probes of C5 and C9; the trial's nights end at ticks 122,309 (seed 1987) and 71,492 (seed 2), his ends with the list.
+
+BY ITEM: NOT MET 2, 3, 4, 5, 6, 7 (its third part), 8, 12, 13, 15 (the heading). MET 15 (tests/men.laughcount on variant D); on the trial alone 2 and 3.
+UNKNOWN 1, 7 (its first two parts), 11, 14, 16. No objection made 9, 10.
