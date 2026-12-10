@@ -1,0 +1,86 @@
+// strip.mjs: SCRATCH B5760 (b): the seat's own view (the page's still "eyes") of ONE cut, every drawn step from the step
+// before the cut to the ninth after it, on the tree as it stands. The cut is tests/scene.sal.idle-sipcut's own:
+// after "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3 by the idle (the greatest step on 3216b9ca:
+// hold L 78.5 mm, hand_L 64.9 mm at cut+1). His state is laid on the night's world in the browser alone, as the row lays it
+// on its own world; no file on disk is changed. Also read: his two wrists' places on each step (mm between steps) and
+// where they fall on the picture.
+//   node strip.mjs <out dir> <tier>
+import fs from "node:fs";
+import path from "node:path";
+import { spawn } from "node:child_process";
+import { launch } from "/home/user/workspace/vr/tools/lib/browser.mjs";
+const ROOT = "/home/user/workspace/vr";
+const out = process.argv[2];
+const tier = process.argv[3] ?? "film";
+const port = 4199;
+const vite = spawn("./node_modules/.bin/vite", ["--port", String(port), "--strictPort", "--host", "127.0.0.1"], { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], detached: true });
+const stop = () => { try { process.kill(-vite.pid); } catch { /* gone */ } };
+process.on("exit", stop);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const base = `http://127.0.0.1:${port}/`;
+let up = false;
+for (let i = 0; i < 240 && !up; i++) { try { up = (await fetch(base)).ok; } catch { /* not yet */ } if (!up) await wait(250); }
+if (!up) { console.error("vite did not come up"); process.exit(1); }
+const W = +(process.env.W ?? 1280), H = +(process.env.H ?? 960);
+const CASE = { ended: "shuffle", endedVariant: 1, endedSteps: 57, idleSteps: 5, sip: 2, sipSteps: 3 };
+fs.mkdirSync(out, { recursive: true });
+const save = (name, url) => fs.writeFileSync(path.join(out, name), Buffer.from(url.split(",")[1], "base64"));
+const { browser, page } = await launch({ width: W, height: H });
+let patched = 0;
+await page.route("**/src/capture/api.ts*", async (route) => {
+  const got = await route.fetch();
+  let text = await got.text();
+  const a = "gameScene = now.scene;";
+  if (text.includes(a)) { text = text.replace(a, a + " window.__gs = now.scene; window.__THREE = THREE; window.__nightOf = () => night;"); patched++; }
+  await route.fulfill({ response: got, body: text });
+});
+const t0 = Date.now();
+await page.goto(`${base}?mode=capture&tier=${tier}&w=${W}&h=${H}&seed=1987&preset=night.later&captions=0`);
+await page.waitForFunction(() => window.vrPoker, null, { timeout: 300000 });
+await page.evaluate(async () => { await window.vrPoker.ready; });
+console.log(`${tier} ready ${((Date.now() - t0) / 1000).toFixed(1)} s; patched api.ts ${patched}`);
+const got = await page.evaluate(async ({ W, H, CASE }) => {
+  const v = window.vrPoker, T = window.__THREE, s = window.__gs;
+  const cfg = await import("/src/core/config.ts");
+  const k = cfg.clockNumbers(cfg.config).tickHz / cfg.config.clock.puppetStepHz;
+  const lines = [], shots = [], rows = [];
+  v.still("eyes");
+  const w = window.__nightOf().engine.world;
+  let mount = null; s.scene.traverse((o) => { if (o.name === "sal_head_mount") mount = o; });
+  let root = mount; while (root && !(root.getObjectByName("hand_L") && root.getObjectByName("hand_R"))) root = root.parent;
+  if (!root) return { lines: ["Sal's wrists were not found"], shots, rows };
+  const parts = { hand_L: root.getObjectByName("hand_L"), hand_R: root.getObjectByName("hand_R"), head: mount };
+  const m0 = w.men.Sal;
+  lines.push(`the night's world before his state is laid: tick ${w.tick}; Sal action ${JSON.stringify(m0.action)} variant ${m0.variant} since ${m0.actionSince}; k ${k} ticks a puppet step`);
+  const since = 2000, idleAt = since + CASE.endedSteps * k, sipAt = idleAt + CASE.idleSteps * k, cutAt = sipAt + CASE.sipSteps * k;
+  const endedB = { action: CASE.ended, variant: CASE.endedVariant, since, line: null, lineSince: -1 };
+  const idleB = { action: "idle", variant: 0, since: idleAt, line: null, lineSince: -1 };
+  const sipB = { action: "sip", variant: CASE.sip, since: sipAt, line: null, lineSince: -1 };
+  const p = new T.Vector3(); const prev = {};
+  for (let tick = cutAt - k; tick <= cutAt + 9 * k; tick += k) {
+    w.tick = tick;
+    const m = w.men.Sal;
+    if (tick < cutAt) Object.assign(m, { action: "sip", variant: CASE.sip, actionSince: sipAt, actionUntil: sipAt + 4000, cut: false, cutOf: null, before: idleB, befores: [idleB, endedB], homing: null });
+    else Object.assign(m, { action: "idle", variant: 0, actionSince: cutAt, actionUntil: cutAt + 4000, cut: true, cutOf: sipB, before: sipB, befores: [sipB, idleB, endedB], homing: { ...sipB, cutAt } });
+    shots.push(v.still("eyes"));
+    const r = { step: (tick - cutAt) / k, tick, calls: v.info ? undefined : undefined, at: {}, px: {}, mm: {} };
+    for (const n of Object.keys(parts)) {
+      parts[n].getWorldPosition(p);
+      r.at[n] = [p.x, p.y, p.z];
+      if (prev[n]) r.mm[n] = Math.hypot(p.x - prev[n][0], p.y - prev[n][1], p.z - prev[n][2]) * 1000;
+      prev[n] = [p.x, p.y, p.z];
+      p.project(s.camera);
+      r.px[n] = [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H];
+    }
+    rows.push(r);
+  }
+  return { lines, shots, rows, k, cutAt };
+}, { W, H, CASE });
+for (const l of got.lines) console.log(l);
+got.shots.forEach((u, i) => save(`c${String(i).padStart(2, "0")}.png`, u));
+fs.writeFileSync(path.join(out, "rows.json"), JSON.stringify({ tier, W, H, k: got.k, cutAt: got.cutAt, rows: got.rows }));
+for (const r of got.rows) console.log(`step ${r.step} tick ${r.tick} | hand_L ${r.mm.hand_L === undefined ? "-" : r.mm.hand_L.toFixed(2)} mm, hand_R ${r.mm.hand_R === undefined ? "-" : r.mm.hand_R.toFixed(2)} mm | px hand_L ${r.px.hand_L.map((x) => x.toFixed(0)).join(",")} hand_R ${r.px.hand_R.map((x) => x.toFixed(0)).join(",")} head ${r.px.head.map((x) => x.toFixed(0)).join(",")}`);
+console.log(`${got.shots.length} stills; ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+await browser.close();
+stop();
+process.exit(0);

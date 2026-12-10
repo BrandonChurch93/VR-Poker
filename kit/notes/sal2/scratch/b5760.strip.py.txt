@@ -1,0 +1,41 @@
+# strip.py: B5760 (b): ONE strip. For each tier: the 11 drawn steps of the cut from the seat, 3216b9ca above, ff16c96a below,
+# every cell the same crop of the seat's own view (around his two wrists and his head over all steps of both), nothing else done to a pixel
+# but the crop and one scale for all cells.
+import json,sys
+from PIL import Image, ImageDraw, ImageFont
+D='/tmp/k/b5760'; B='3216b9ca'; A='ff16c96a'
+tiers=[t for t in ('rough','film') if __import__('os').path.exists(f'{D}/{B}.{t}/rows.json')]
+R={(c,t):json.load(open(f'{D}/{c}.{t}/rows.json')) for c in (B,A) for t in tiers}
+xs=[];ys=[]
+for r in R.values():
+    for s in r['rows']:
+        for n in ('hand_L','hand_R','head'):
+            xs.append(s['px'][n][0]); ys.append(s['px'][n][1])
+W=R[(B,tiers[0])]['W']; H=R[(B,tiers[0])]['H']
+MX=float(sys.argv[1]) if len(sys.argv)>1 else 110; MT=float(sys.argv[2]) if len(sys.argv)>2 else 90; MB=float(sys.argv[3]) if len(sys.argv)>3 else 110
+x0=max(0,int(min(xs)-MX)); x1=min(W,int(max(xs)+MX)); y0=max(0,int(min(ys)-MT)); y1=min(H,int(max(ys)+MB))
+cw,ch=x1-x0,y1-y0
+S=float(sys.argv[4]) if len(sys.argv)>4 else min(1.0,400/cw)
+cw2,ch2=round(cw*S),round(ch*S)
+try: f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',15); fb=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',17)
+except Exception: f=fb=ImageFont.load_default()
+n=11; LM=10; G=4; TOP=30; CAP=22; HEAD=34
+rowh=ch2+CAP
+Wd=LM*2+n*cw2+(n-1)*G; Hd=TOP+len(tiers)*(HEAD+2*(22+rowh)+14)+8
+im=Image.new('RGB',(Wd,Hd),(24,24,24)); d=ImageDraw.Draw(im)
+d.text((LM,6),'B5760 (b): after "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3 by the idle. The seat\'s own view, every drawn step from cut-1 to cut+9; crop x %d-%d, y %d-%d of %dx%d, scale %.2f'%(x0,x1,y0,y1,W,H,S),font=f,fill=(230,230,230))
+y=TOP
+for t in tiers:
+    d.text((LM,y+6),f'TIER {t}',font=fb,fill=(255,255,255)); y+=HEAD
+    for c,word in ((B,'BEFORE: 3216b9ca'),(A,'AFTER: ff16c96a')):
+        d.text((LM,y+2),word,font=fb,fill=(255,220,150)); y+=22
+        for i,s in enumerate(R[(c,t)]['rows']):
+            cell=Image.open(f'{D}/{c}.{t}/c{i:02d}.png').convert('RGB').crop((x0,y0,x1,y1))
+            if S!=1.0: cell=cell.resize((cw2,ch2),Image.LANCZOS)
+            x=LM+i*(cw2+G); im.paste(cell,(x,y))
+            st=int(s['step']); mm=s['mm'].get('hand_L')
+            d.text((x+2,y+ch2+3),('cut%+d'%st)+('' if mm is None else '  left wrist %.1f mm'%mm),font=f,fill=(230,230,230))
+        y+=rowh
+    y+=14
+im.save(f'{D}/b5760.strip.png'); im.save(f'{D}/b5760.strip.jpg',quality=92)
+print('strip',im.size,'cell',cw2,ch2,'crop',x0,y0,x1,y1,'scale',S,'tiers',tiers)

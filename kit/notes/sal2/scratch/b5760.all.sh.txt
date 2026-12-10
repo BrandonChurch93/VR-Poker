@@ -1,0 +1,17 @@
+#!/bin/bash
+# all.sh: B5760 (b): the cut's steps from the seat on 3216b9ca (before) and ff16c96a (after), rough then film; one page at a time, 10 s between
+cd /home/user/workspace/vr; D=/tmp/k/b5760
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+: > $D/state
+for c in 3216b9caff04cf223a4c9e265459910c71291333 ff16c96a485b0334fda4c5d30cebbd7f64983f07; do
+  git checkout -q --detach $c || { echo "CHECKOUT FAILED $c" >> $D/state; exit 1; }
+  for t in ${TIERS:-rough film}; do
+    echo "START ${c:0:8} $t HEAD $(git rev-parse --short HEAD) status $(git status --short | wc -l) $(now)" >> $D/state
+    timeout 1500 node $D/strip.mjs $D/${c:0:8}.$t $t > $D/${c:0:8}.$t.log 2>&1
+    echo "EXIT $? ${c:0:8} $t $(now)" >> $D/state
+    sleep 10
+  done
+done
+git checkout -q agent/sal2-wrist-trial; echo "BACK $(git rev-parse HEAD) status $(git status --short | wc -l) $(now)" >> $D/state
+echo ALLDONE >> $D/state

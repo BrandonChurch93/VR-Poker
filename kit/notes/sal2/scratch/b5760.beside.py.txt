@@ -1,0 +1,20 @@
+# beside.py: the page's read of his wrists' steps beside the row's own (the unit probe on the row's world), per drawn step
+import json,os
+L='"shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3'
+row={}
+for c,t in (('3216b9ca','base'),('ff16c96a','build3')):
+    for r in json.load(open(f'/tmp/k/b5748/pos.{t}.json')):
+        if r['label']==L: row[c]={int(s['step']):s['mm'] for s in r['steps']}
+print('B5760 (b): '+L+'. mm moved since the step before: the row\'s own read (unit probe, the row\'s world) | the page (the night\'s world, his state laid as the row lays it)')
+for c in ('3216b9ca','ff16c96a'):
+    for t in ('rough','film'):
+        p=f'/tmp/k/b5760/{c}.{t}/rows.json'
+        if not os.path.exists(p): print(c,t,'not drawn'); continue
+        R=json.load(open(p)); worst=0
+        print(f'{c} {t}:')
+        for s in R['rows']:
+            st=int(s['step'])
+            if 'hand_L' not in s['mm']: continue
+            a=row[c][st]; dl=s['mm']['hand_L']-a['hand_L']; dr=s['mm']['hand_R']-a['hand_R']; worst=max(worst,abs(dl),abs(dr))
+            print('  cut%+d | left wrist row %.2f page %.2f | right wrist row %.2f page %.2f'%(st,a['hand_L'],s['mm']['hand_L'],a['hand_R'],s['mm']['hand_R']))
+        print('  the page against the row, the most apart on a step: %.2f mm'%worst)
