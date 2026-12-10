@@ -597,3 +597,79 @@ NOT MET or UNKNOWN from this section, by name: the shop's share of 10 at ticks 1
 (13 and 16 held; 13 on the table at tick 1458, and 10, at the share, on the frame before); the table's share of 20 (25, the table's); which shapes the snap's 3
 are; why the darts are apart; the shadow pass's 5 a sum; all of it on a made-up pose or a made-up order of
 buys, no player's night read; no headset number.
+
+## 14. The shop's share as a row, the darts in flight, and two counts one apart (written 7:14 AM MT)
+
+Words and reads. No build, no mend, no bar moved. Scratch 46008707 for the reads; the row is on
+scratch/shop_wire_builder-overframe, 139f9875. Rough, 320 by 180, the workspace's headless browser, NOT a
+headset. The night is section 12's with the camera left on the table: no made-up pose; the order of buys is
+made up. Logs: of4.txt (the row), heavy34a.log, heavy35a.log.
+
+**The row** (MEASURED, `npx vitest run --project browser tests/shop.overframe.browser.test.ts` on 139f9875: exit
+1 in 47 s, 2 failed | 3 passed (5)). Three rows more in the over-frame file. The count is the one
+tests/shop.flaredraws.browser.test.ts makes: the renderer's count of the frame less its count with every shape
+under a "shop." name not seen. The bar is config budgets.rough.shares.shop.draws, 10, read from the file.
+
+| tick | the renderer | without the shop's shapes | the shop | the share | the row |
+| --- | --- | --- | --- | --- | --- |
+| 1456, the frame before the snap's | 92 | 82 | 10 | 10 | green, 14,809 ms |
+| 1458, the snap's first frame | 96 | 84 | 12 | 10 | RED, 3,723 ms |
+
+The earlier red row of the file (tick 1458, the camera held, together 101) is unchanged and red: 14,025 ms.
+
+**A correction to section 13.** Section 13 says the shop's scene reads 13 on the table at tick 1458 and lays
+the camera's 2 draws "counted under the table" to the shop as 15. The row's count reads 12, and the camera
+lying on the table stands under no "shop." name, so by the standing count its 2 are the table's. Section 13's
+13 is the page's own measure and stands as that; the 15 and the 18 are struck.
+
+**Why the two counts are one apart** (MEASURED, heavy35a.log: the same frame drawn three times over, a hook on
+every shape in the eye's pass, the shadow pass and the lens's draw):
+
+| tick 1458 | the page's count | eye's hooks | shadow's hooks | lens's hooks |
+| --- | --- | --- | --- | --- |
+| drawn the first time | 97 | 82 | 14 | 3 |
+| drawn again | 96 | 81 | 14 | 0 |
+| drawn a third time | 96 | 81 | 14 | 0 |
+
+The one draw fewer is the first print's field (shop.print.field.0): drawn in the eye's pass the first time the
+frame is drawn, not drawn when the same frame is drawn again; and no part of the lens's draw is laid on the
+frame drawn again. The row's count, as the standing file's, is taken on frames drawn again (its first drawing
+is the still before the count). So the row's 12 is one under the frame's first drawing, which is 13 by SUM of
+the hooks below and 13 by the page's measure. Why the field is not drawn the second time is not read: UNKNOWN.
+At tick 1456 the page's count is 91 three times over in the scratch read and 92 in the row; that 1 is not read:
+UNKNOWN.
+
+**The shop's 13 at tick 1458 by hook, both passes** (MEASURED, heavy34a.log, the frame's first drawing):
+
+- the eye's pass, 9 hooks: the house's card 1; the first print's field 1; the paper in the slot 1; the dart 3;
+  the things' shadow shape 1 (by its file it draws nothing there: STATED); the things that lie still 1; the
+  flare's pieces 1. So 8 draws by sum.
+- the lamp's shadow pass, 5 hooks: the dart 3; the paper in the slot 1; the things' shadow shape 1.
+- 8 + 5 = 13. Section 13's "5 by sum" for the shadow pass with the camera held is now read by hook on the
+  table's night; the held night's is still a sum.
+
+**Why each dart is a draw of its own** (MEASURED, heavy34a.log, the world's own state at each tick):
+
+- No dart is in the world at ticks 1000, 1300, 1420 and 1440. They are bought on tick 760.
+- At ticks 1450, 1456 and 1458 three darts are in the world: not asleep, in no hand, on a path, where "air".
+  The order is coming to the table. At ticks 1600, 1800 and 2000 they are asleep on the table.
+- The shop's rule as written (src/shop/draw3d.ts, `restsNow`; src/shop/ROUGH-THINGS.md) puts a thing in the one
+  still shape and the one shadow shape only when it is asleep, in no hand, on no path, on the table or the
+  floor, and where it was at the last draw. A dart on its path is none of these, so it is drawn by itself in
+  both passes: 3 darts, 6 draws. That is the rule working as written, not a fault in it: STATED.
+- From section 12's scan (heavy31b.log) the shop's scene reads 10 from tick 1444 to tick 1522 and 4 at tick
+  1420: the flight is in that stretch, about 78 ticks.
+
+**What the over is made of, by sum** (STATED from the reads above): the shop at rest on this night 4 (the
+house's card, the flare's pieces, the still shape, the shadow shape); an order of three in flight 6; the
+snap's first frame 3 (the print's field 1, the paper in the slot 2). 4 + 6 + 3 = 13 against 10. With no order
+in flight the same snap's frame would be 7 by this sum; with an order of one thing in flight 9. So the share
+is passed when a snap falls inside the flight of an order of three (or of two: 11 by sum). How often a
+player's night does that is not read: UNKNOWN. How long the paper and the field stay drawn is not read here:
+UNKNOWN.
+
+NOT MET or UNKNOWN from this section, by name: the shop's share at tick 1458 (red row, 12 by the row, 13 by
+the frame's first drawing; no mend); the share with the camera held (13 and 16 by the page's measure, not read
+by the row's count); why the first print's field is not drawn on a frame drawn again; the 1 at tick 1456
+between the row and the scratch read; how often a snap falls in an order's flight; no player's night; no
+headset number.
