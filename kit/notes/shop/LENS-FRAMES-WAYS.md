@@ -1012,3 +1012,62 @@ the room was told.
 NOT MET or UNKNOWN from this section, by name: the whole count at 104 (tick 2220) and 101 (tick 2206); the
 shop at 16 and 15; a snap of 10 frames; no row holds any of it (NOT WRITTEN: B5883 (4) gave one row, spent);
 why no dart is drawn in the eye's pass by the floor; the night with darts over the felt; no headset number.
+
+## 20. The lead's B5896: the one scratch build, its bars and my forecast of each number, written before the build (8:19 AM MT)
+
+The lead's ruling B5896 (2): "the form you summed, six fields as one draw with the shop's moving shadows as one
+shape, ONE commit over 1e8988f6, pushed with no force, named to no one, laid nowhere." This section is written
+before a line of the build is. No bar is mine; each is the lead's, in the lead's words where quoted.
+
+**The base, read first** (MEASURED on 1e8988f6, the scratch tool /tmp/fg/lv/heavy41.mjs, hooks on every shape,
+rough, 320×180, a headless browser, not a headset; the shop's draws are the tool's hooks):
+
+- The night of 8:00 AM (section 19), `HEAVY_TEST=1 HEAVY_GAP=180 HEAVY_ORDER=lighter,firecrackers,bottle_rocket,flare
+  HEAVY_DARTS=2000 HEAVY_AT=2196,2262,2 node /tmp/fg/lv/heavy41.mjs`, exit 0 in 139 s (heavy41d.log): the shop
+  11 at ticks 2196 to 2200, 13 at 2202, 12 at 2204, 15 at 2206 to 2220, 16 at 2222 to 2232, 13 at 2234 to 2258,
+  11 at 2260 and 2262; together 101 at tick 2206 and 104 at tick 2220, 100 at 2202 and 2208 to 2216. The same
+  as on scratch 46008707 at every tick but the page's count at tick 2198 (95 here, 94 there).
+- The night with the darts over the felt (only the camera and the flare bought before them), the same command
+  with HEAVY_ORDER=flare, exit 0 in 141 s (heavy41e.log) on 1e8988f6 and exit 0 in 143 s (heavy41c.log) on
+  46008707: six prints, the flare burning, the darts "air" on ticks 2196 to 2232 and drawn in the eye's pass
+  and the shadow pass. The shop 17 at ticks 2196 to 2200 (the page 102, no snap), 19 at tick 2202 (the page
+  104, the lens's part 1 told OVER, together 105), 18 at ticks 2204 to 2232 (together 104 each), 12 at ticks
+  2234 to 2244 (together 99, 99, 99, 100, 99 and 104 at tick 2244), 13 at 2246 to 2258, 11 at 2260 and 2262.
+  The snap took 22 frames. The two trees read the same but the page at tick 2258 (97 here, 96 there).
+
+**What the build is to be** (STATED, before it is written):
+
+- (A) src/shop/printpicture3d.ts: the six fields become one shape of up to six squares and one material. Each
+  square carries its print's place, its share and which of the six pictures it reads; the six targets stay as
+  they are (no sheet, no copy: the one material reads six pictures). A square whose picture is not whole is not
+  in the shape. The program-making draw of bar P8 is made on the first snap's frame alone, when no square is
+  whole. While the lens draws into a target the material does not read that target.
+- (C) src/shop/draw3d.ts and src/shop/roughthing.ts, rough tier: a second shadow-only shape, made as the one
+  for the things at rest is made, holding every thing of the shop that is not at rest and can stand in such a
+  shape, and the paper out of the slot; made anew on each frame that holds one. Their own shapes are taken out
+  of the lamp's shadow pass.
+
+**The bars and my forecast.**
+
+| bar (the lead's B5896 (3)) | the base reads | my forecast for the build |
+| --- | --- | --- |
+| (a) "The row file reads 6 passed of 6: the new row at most 10, the earlier rows at most 100 and at most 10." | 3 failed, 3 passed: 13; 101; 12 | 6 passed: the new row 10; the row on the frame drawn again 9; the held frame at 100 or under (97 by sum if the held camera's shadow can stand in the shape, 98 if not; more if the drawer lays a larger part into the larger room, never over 100 by its own rule) |
+| (b) the night of 8:00 AM with the same hooks: every frame from tick 2202 to 2258 at most 100 together, the shop at most 10, and at most 10 at rest; "your sum says 97, 8 and 6" | 104 and 101; 16; 11 | the shop 6 at rest and 8 on every frame from tick 2202 to 2258; together 100 or under on every frame; the snap in fewer than 10 frames. I do not forecast the together number of each frame: the drawer lays its parts anew into the larger room |
+| (c) "0 px with a step over 8 of 255" at three ticks, the frame before and after, the seat, rough and film | by itself 0 | 0 px over 8 on both tiers at ticks 2196 (at rest), 2210 (inside the snap) and 2262 (after it). Where a px could differ: the edge of a field (its corners are placed by a sum made here and not by the card) and, on rough, the edge of a moving thing's shadow. If the drawer lays the lens's parts otherwise at tick 2210, the print being made is plain on both, so that should not show |
+| (d) "tsc exit 0 and the units with no row red that is not red on 1e8988f6" | exit 0; 75 passed, 3 expected fail of 78 | the same |
+| (e) "The shop's own test files, each alone, with no row red that is not red on 1e8988f6" | not yet read file by file | NOT MET, by my forecast, on rows whose words are the opposite of the form: tests/shop.oneshadow.test.ts has rows that say a thing that moves "casts by itself for that draw" and read its own shapes' flag; under the form its own shapes do not cast. I name each such row when it is read. I do not empty those shapes' draw behind a flag left true to keep the rows green: the hooks of bar (b) would then count draws that are not made. Rows that count what the drawer of the pictures has made (six materials become one) may be red too: UNKNOWN until read |
+
+**The night of B5896 (5)** (the darts over the felt), my forecast for the build: the shop 10 at ticks 2196 to
+2200, 11 at ticks 2202 to 2232 (1 over its share: the three darts are three draws in the eye's pass, which the
+form does not join), 8 at ticks 2234 to 2258, 6 at rest; together 100 or under on every frame.
+
+**What I do not forecast, by name:** the count of frames a snap takes on the build; any time in ms; any number
+on a headset; whether the one material's six pictures fit the headset's card (it reads six pictures and the
+lamp's shadow in one draw).
+
+**Two things told before the build, each STATED.** (1) The tool heavy41 does not count the shadow pass's draw
+of a shape that has a hook of its own (the one shadow shape has one, and the moving one will), and it counts a
+hook in the eye's pass for such a shape though nothing is drawn there. The bars are read with the same hooks,
+as ruled; a copy of the tool, heavy43, prints beside them the count with both faults taken out, on the build
+and, for the night of B5896 (5), on the base. (2) src/shop/roughthing.ts is not changed by the build as now
+planned: the second shape is made by the same maker and named in src/shop/draw3d.ts.
