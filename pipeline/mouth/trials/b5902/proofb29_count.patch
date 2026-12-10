@@ -1,0 +1,45 @@
+--- /dev/shm/mi/b5902.before.mjs	2026-12-10 15:37:17.822151597 +0000
++++ /dev/shm/mi/b5902.count.mjs	2026-12-10 15:37:17.838151597 +0000
+@@ -126,7 +126,18 @@
+       const body = readFileSync(resolve(BODY));
+       await page.route(`**/${MAN.toLowerCase()}-body.${tier === "rough" ? "rough" : "film"}.glb*`, (route) => route.fulfill({ status: 200, contentType: "model/gltf-binary", body }));
+     }
+-    await page.reload({ waitUntil: "domcontentloaded" });
++    if (argv.includes("--count")) await page.addInitScript(() => {
++      const P = globalThis.WebGL2RenderingContext && globalThis.WebGL2RenderingContext.prototype; if (!P) return;
++      for (const f of ["drawElements", "drawArrays", "drawElementsInstanced", "drawArraysInstanced", "drawRangeElements"]) {
++        const o = P[f];
++        P[f] = function (...a) {
++          const k = (globalThis.__dc = (globalThis.__dc ?? 0) + 1) - 1;
++          if (globalThis.__rec) globalThis.__rec.push([f, a[0], f.startsWith("drawArrays") ? a[2] : f === "drawRangeElements" ? a[3] : a[1]]);
++          if (globalThis.__skip === k) return undefined;
++          return o.apply(this, a);
++        };
++      }
++    });
+     await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), null, { timeout: 600000 });
+     await page.evaluate(() => window.vrPoker.ready);
+     if (NOCHAIN && !noChainPlaces) throw new Error("--noChain changed no place of the built site: the chain is still drawn");
+@@ -140,7 +151,9 @@
+         console.log(`noChain: view ${view}: the chain is ${hide ? "hidden (a face view of the bench)" : "drawn, as the game draws it"}; ${held} part(s) held`);
+       }
+       for (const expr of FACES) for (const T of expr === "laugh" || expr === "smile" ? TICKS : [null]) {
+-        const url = await page.evaluate(({ man, lineId, cam, expr, look, T }) => {
++        const seenBefore = await page.evaluate(() => globalThis.__dc ?? null);  // B5902 (2): calls the script saw before the still (null: no script in this page)
++        const shoot = (skip) => page.evaluate(({ man, lineId, cam, expr, look, T, skip }) => {
++          globalThis.__dc = 0; globalThis.__skip = skip; globalThis.__rec = [];
+           const w = window.vrPoker.state();
+           const baseTick = 1200;
+           w.tick = baseTick + (T ?? 60);
+@@ -160,7 +173,10 @@
+           m.lookSince = baseTick - 120;
+           window.vrPoker.setCamera(cam.from, cam.aim, cam.fov);
+           return window.vrPoker.still("eyes");
+-        }, { man: MAN, lineId: MEN.lineId, cam, expr, look: SEAT_EYE, T });
++        }, { man: MAN, lineId: MEN.lineId, cam, expr, look: SEAT_EYE, T, skip });
++        const url = await shoot(-1);
++        const seen = await page.evaluate(() => ({ dc: globalThis.__dc ?? null, rec: (globalThis.__rec ?? []).length, has: typeof WebGL2RenderingContext, patched: typeof WebGL2RenderingContext === "function" ? !String(WebGL2RenderingContext.prototype.drawElements).includes("[native code]") : null }));
++        console.log(`count: --count ${argv.includes("--count")}; calls the script saw before the still: ${seenBefore}; during the still: ${JSON.stringify(seen)}; the page's own stats: ${JSON.stringify(await page.evaluate(() => { const s = window.vrPoker.stats(); return { calls: s.calls, triangles: s.triangles, samples: s.samples }; }))}`);
+         const file = `${OUT}/${MAN.toLowerCase()}_${tier}_${view}_${SERVE ? AS : expr}${T === null ? "" : `_t${T}`}.png`;
+         writeFileSync(file, pngOf(url));
+         if (T !== null) {
