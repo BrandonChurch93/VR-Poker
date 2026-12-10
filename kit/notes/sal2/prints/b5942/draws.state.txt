@@ -1,0 +1,12 @@
+START disk 1733 11:32:37 AM
+base: tree 45814ad0 11:32:37 AM
+base_rough_1 disk before 1733 EXIT 0 disk 1731 MB 11:33:14 AM
+base_rough_2 disk before 1731 EXIT 0 disk 1729 MB 11:33:58 AM
+base_film_1 disk before 1729 EXIT 0 disk 1727 MB 11:36:04 AM
+build: tree 675acb13 11:36:16 AM
+build_rough_1 disk before 1727 EXIT 0 disk 1725 MB 11:36:49 AM
+build_rough_2 disk before 1725 EXIT 0 disk 1723 MB 11:37:32 AM
+build_rough_3 disk before 1723 EXIT 0 disk 1722 MB 11:38:15 AM
+build_rough_4 disk before 1722 EXIT 0 disk 1720 MB 11:38:58 AM
+build_film_1 disk before 1720 EXIT 0 disk 1718 MB 11:41:03 AM
+ALL DONE tree ff16c96a status 0 disk 1718 11:41:15 AM
