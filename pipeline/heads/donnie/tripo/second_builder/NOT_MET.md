@@ -2828,3 +2828,33 @@ make at most 3 px at 26.3 and 28 px at 13.3 (eyeLookOutRight at 1, his right eye
 UNKNOWN: shapes driven together (but both blinks at 0.5 and the eight states of the earlier read); other weights; whether
 a drawn picture shows those px (a count of places, not a draw); whether the page drives the eye-look shapes of the head
 draw on the rough tier at all; what the triangles were laid for. A found thing, not mended. No bar. No head file changed.
+
+## 4:53 AM MT, Dec 10: the 10 rough states held with EVERY triangle laid: the same px (by files; no mend)
+
+Read by `triangles_of_area_0_at_rest_from_the_seat_at_named_states.py` (pushed first, d0f46b42b; job 1061 from that commit,
+0 files differing by its record). Proof: `triangles_of_area_0_at_rest_from_the_seat_at_named_states_standing_rough.json`
+(rough 0ede6f9a). Every triangle of every draw laid; no picture drawn; no head file written or changed.
+
+MEASURED by the tool's JSON: in each of the 10 states the px at the front are the same as the near-box reader gave (left,
+right at 26.3; at 13.3), with their box in the 1600 x 900 picture at 13.3 (x0, y0, x1, y1):
+
+| state | of the 673, open to 0.01 mm2 or more; summed mm2 | px at the front 26.3; 13.3 | box at 13.3 |
+|---|---|---|---|
+| both blinks at 0.5 | 239; 263.62 | 0, 0; 2, 0 | 895, 353, 896, 353 |
+| eyeBlinkLeft at 0.5 | 129; 155.75 | 0, 0; 2, 0 | 895, 353, 896, 353 |
+| eyeLookDownLeft at 1 | 13; 2.32 | 0, 0; 1, 0 | 896, 353, 896, 353 |
+| eyeLookInLeft at 1 | 110; 73.29 | 0, 0; 1, 0 | 896, 353, 896, 353 |
+| eyeLookOutLeft at 1 | 108; 64.08 | 1, 0; 9, 0 | 1005, 348, 1008, 352 |
+| eyeLookOutLeft at 0.5 | 102; 32.66 | 0, 0; 1, 0 | 1005, 350, 1005, 350 |
+| eyeLookDownRight at 1 | 16; 7.86 | 0, 1; 0, 5 | 619, 363, 620, 366 |
+| eyeLookDownRight at 0.5 | 14; 3.62 | 0, 0; 0, 1 | 620, 363, 620, 363 |
+| eyeLookOutRight at 1 | 98; 81.85 | 0, 3; 0, 28 | 613, 347, 618, 358 |
+| eyeLookOutRight at 0.5 | 94; 41.74 | 0, 1; 0, 8 | 615, 350, 618, 357 |
+
+By files at my checkout (83b97477e; not my file, not changed): `src/faces/live.ts` line 476, `eyeShapes`, sets
+eyeLookOut, eyeLookIn, eyeLookDown and eyeLookUp of each side from the eye's turn over a limit ("the lids follow the eye
+through them"). So the page does drive these shapes. UNKNOWN: whether the join's file is the same; what weights a hand
+of play reaches.
+
+UNKNOWN still: what stands next behind those px and how far (the next read); whether a drawn picture of the rough shows
+them; shapes driven together other than the blinks. A found thing, not mended. No bar. No head file changed.

@@ -1,0 +1,715 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/triangles_of_area_0_at_rest_from_the_seat_at_named_states.py",
+ "says": "the standing rough head of the repo; the 10 states in which the near-box reader read px at the front; every triangle laid; a read by files alone, no mend",
+ "checkout": {
+  "commit": "d0f46b42bdc832ea93b27cd988bc94864f4a9fe0",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "headDrawTriangles": 11891,
+ "ofArea0AtRest": 673,
+ "atHisLeftEye": 326,
+ "atHisRightEye": 347,
+ "statesLeftOut": [],
+ "states": {
+  "rest": {
+   "ofThemWithAnAreaOf0p01mm2OrMore": 0,
+   "theirSummedAreaMm2": 0.0,
+   "greatestAreaMm2": 0.0,
+   "ofThoseTurnedTowardTheFirstSeat": 0,
+   "seats": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 381,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.59,
+       "median": 7.52,
+       "greatest": 13.58
+      },
+      "boxOfThePxAtTheFront": null
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 379,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 1.02,
+       "median": 8.5,
+       "greatest": 14.4
+      },
+      "boxOfThePxAtTheFront": null
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 855,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.56,
+       "median": 7.62,
+       "greatest": 13.49
+      },
+      "boxOfThePxAtTheFront": null
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 819,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 1,
+      "behindTheFrontMm": {
+       "least": 0.24,
+       "median": 8.35,
+       "greatest": 14.41
+      },
+      "boxOfThePxAtTheFront": null
+     }
+    }
+   }
+  },
+  "eyeBlinkLeft at 0.5 and eyeBlinkRight at 0.5": {
+   "ofThemWithAnAreaOf0p01mm2OrMore": 239,
+   "theirSummedAreaMm2": 263.62,
+   "greatestAreaMm2": 22.309,
+   "ofThoseTurnedTowardTheFirstSeat": 123,
+   "seats": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 544,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.62,
+       "median": 8.53,
+       "greatest": 14.92
+      },
+      "boxOfThePxAtTheFront": null
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 478,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 1.36,
+       "median": 9.49,
+       "greatest": 14.4
+      },
+      "boxOfThePxAtTheFront": null
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 1629,
+      "pxAtTheFront": 2,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.0,
+       "median": 8.48,
+       "greatest": 14.95
+      },
+      "boxOfThePxAtTheFront": [
+       895,
+       353,
+       896,
+       353
+      ]
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 1342,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 3,
+      "behindTheFrontMm": {
+       "least": 0.01,
+       "median": 9.54,
+       "greatest": 14.41
+      },
+      "boxOfThePxAtTheFront": null
+     }
+    }
+   }
+  },
+  "eyeBlinkLeft at 0.5": {
+   "ofThemWithAnAreaOf0p01mm2OrMore": 129,
+   "theirSummedAreaMm2": 155.75,
+   "greatestAreaMm2": 22.309,
+   "ofThoseTurnedTowardTheFirstSeat": 59,
+   "seats": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 544,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.62,
+       "median": 8.53,
+       "greatest": 14.92
+      },
+      "boxOfThePxAtTheFront": null
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 379,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 1.02,
+       "median": 8.5,
+       "greatest": 14.4
+      },
+      "boxOfThePxAtTheFront": null
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 1629,
+      "pxAtTheFront": 2,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.0,
+       "median": 8.48,
+       "greatest": 14.95
+      },
+      "boxOfThePxAtTheFront": [
+       895,
+       353,
+       896,
+       353
+      ]
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 819,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 1,
+      "behindTheFrontMm": {
+       "least": 0.24,
+       "median": 8.35,
+       "greatest": 14.41
+      },
+      "boxOfThePxAtTheFront": null
+     }
+    }
+   }
+  },
+  "eyeLookDownLeft at 1": {
+   "ofThemWithAnAreaOf0p01mm2OrMore": 13,
+   "theirSummedAreaMm2": 2.32,
+   "greatestAreaMm2": 0.699,
+   "ofThoseTurnedTowardTheFirstSeat": 6,
+   "seats": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 390,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 1.36,
+       "median": 9.43,
+       "greatest": 17.11
+      },
+      "boxOfThePxAtTheFront": null
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 379,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 1.02,
+       "median": 8.5,
+       "greatest": 14.4
+      },
+      "boxOfThePxAtTheFront": null
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 912,
+      "pxAtTheFront": 1,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.0,
+       "median": 9.42,
+       "greatest": 17.0
+      },
+      "boxOfThePxAtTheFront": [
+       896,
+       353,
+       896,
+       353
+      ]
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 819,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 1,
+      "behindTheFrontMm": {
+       "least": 0.24,
+       "median": 8.35,
+       "greatest": 14.41
+      },
+      "boxOfThePxAtTheFront": null
+     }
+    }
+   }
+  },
+  "eyeLookInLeft at 1": {
+   "ofThemWithAnAreaOf0p01mm2OrMore": 110,
+   "theirSummedAreaMm2": 73.29,
+   "greatestAreaMm2": 18.52,
+   "ofThoseTurnedTowardTheFirstSeat": 47,
+   "seats": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 447,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.96,
+       "median": 7.18,
+       "greatest": 13.58
+      },
+      "boxOfThePxAtTheFront": null
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 379,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 1.02,
+       "median": 8.5,
+       "greatest": 14.4
+      },
+      "boxOfThePxAtTheFront": null
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 1109,
+      "pxAtTheFront": 1,
+      "pxWithin0p25mmBehindTheFront": 1,
+      "behindTheFrontMm": {
+       "least": 0.0,
+       "median": 6.94,
+       "greatest": 13.49
+      },
+      "boxOfThePxAtTheFront": [
+       896,
+       353,
+       896,
+       353
+      ]
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 819,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 1,
+      "behindTheFrontMm": {
+       "least": 0.24,
+       "median": 8.35,
+       "greatest": 14.41
+      },
+      "boxOfThePxAtTheFront": null
+     }
+    }
+   }
+  },
+  "eyeLookOutLeft at 1": {
+   "ofThemWithAnAreaOf0p01mm2OrMore": 108,
+   "theirSummedAreaMm2": 64.08,
+   "greatestAreaMm2": 7.821,
+   "ofThoseTurnedTowardTheFirstSeat": 69,
+   "seats": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 486,
+      "pxAtTheFront": 1,
+      "pxWithin0p25mmBehindTheFront": 3,
+      "behindTheFrontMm": {
+       "least": 0.0,
+       "median": 7.13,
+       "greatest": 13.58
+      },
+      "boxOfThePxAtTheFront": [
+       903,
+       400,
+       903,
+       400
+      ]
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 379,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 1.02,
+       "median": 8.5,
+       "greatest": 14.4
+      },
+      "boxOfThePxAtTheFront": null
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 1215,
+      "pxAtTheFront": 9,
+      "pxWithin0p25mmBehindTheFront": 12,
+      "behindTheFrontMm": {
+       "least": 0.0,
+       "median": 6.76,
+       "greatest": 13.49
+      },
+      "boxOfThePxAtTheFront": [
+       1005,
+       348,
+       1008,
+       352
+      ]
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 819,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 1,
+      "behindTheFrontMm": {
+       "least": 0.24,
+       "median": 8.35,
+       "greatest": 14.41
+      },
+      "boxOfThePxAtTheFront": null
+     }
+    }
+   }
+  },
+  "eyeLookOutLeft at 0.5": {
+   "ofThemWithAnAreaOf0p01mm2OrMore": 102,
+   "theirSummedAreaMm2": 32.66,
+   "greatestAreaMm2": 4.828,
+   "ofThoseTurnedTowardTheFirstSeat": 67,
+   "seats": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 422,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 1,
+      "behindTheFrontMm": {
+       "least": 0.17,
+       "median": 7.26,
+       "greatest": 13.58
+      },
+      "boxOfThePxAtTheFront": null
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 379,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 1.02,
+       "median": 8.5,
+       "greatest": 14.4
+      },
+      "boxOfThePxAtTheFront": null
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 1054,
+      "pxAtTheFront": 1,
+      "pxWithin0p25mmBehindTheFront": 3,
+      "behindTheFrontMm": {
+       "least": 0.0,
+       "median": 7.1,
+       "greatest": 13.49
+      },
+      "boxOfThePxAtTheFront": [
+       1005,
+       350,
+       1005,
+       350
+      ]
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 819,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 1,
+      "behindTheFrontMm": {
+       "least": 0.24,
+       "median": 8.35,
+       "greatest": 14.41
+      },
+      "boxOfThePxAtTheFront": null
+     }
+    }
+   }
+  },
+  "eyeLookDownRight at 1": {
+   "ofThemWithAnAreaOf0p01mm2OrMore": 16,
+   "theirSummedAreaMm2": 7.86,
+   "greatestAreaMm2": 2.856,
+   "ofThoseTurnedTowardTheFirstSeat": 7,
+   "seats": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 381,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.59,
+       "median": 7.52,
+       "greatest": 13.58
+      },
+      "boxOfThePxAtTheFront": null
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 404,
+      "pxAtTheFront": 1,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.0,
+       "median": 11.21,
+       "greatest": 18.99
+      },
+      "boxOfThePxAtTheFront": [
+       709,
+       407,
+       709,
+       407
+      ]
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 855,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.56,
+       "median": 7.62,
+       "greatest": 13.49
+      },
+      "boxOfThePxAtTheFront": null
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 900,
+      "pxAtTheFront": 5,
+      "pxWithin0p25mmBehindTheFront": 2,
+      "behindTheFrontMm": {
+       "least": 0.0,
+       "median": 11.23,
+       "greatest": 18.73
+      },
+      "boxOfThePxAtTheFront": [
+       619,
+       363,
+       620,
+       366
+      ]
+     }
+    }
+   }
+  },
+  "eyeLookDownRight at 0.5": {
+   "ofThemWithAnAreaOf0p01mm2OrMore": 14,
+   "theirSummedAreaMm2": 3.62,
+   "greatestAreaMm2": 1.303,
+   "ofThoseTurnedTowardTheFirstSeat": 6,
+   "seats": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 381,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.59,
+       "median": 7.52,
+       "greatest": 13.58
+      },
+      "boxOfThePxAtTheFront": null
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 395,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 1.22,
+       "median": 9.5,
+       "greatest": 14.46
+      },
+      "boxOfThePxAtTheFront": null
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 855,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.56,
+       "median": 7.62,
+       "greatest": 13.49
+      },
+      "boxOfThePxAtTheFront": null
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 842,
+      "pxAtTheFront": 1,
+      "pxWithin0p25mmBehindTheFront": 2,
+      "behindTheFrontMm": {
+       "least": 0.0,
+       "median": 9.54,
+       "greatest": 14.5
+      },
+      "boxOfThePxAtTheFront": [
+       620,
+       363,
+       620,
+       363
+      ]
+     }
+    }
+   }
+  },
+  "eyeLookOutRight at 1": {
+   "ofThemWithAnAreaOf0p01mm2OrMore": 98,
+   "theirSummedAreaMm2": 81.85,
+   "greatestAreaMm2": 11.185,
+   "ofThoseTurnedTowardTheFirstSeat": 55,
+   "seats": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 381,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.59,
+       "median": 7.52,
+       "greatest": 13.58
+      },
+      "boxOfThePxAtTheFront": null
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 448,
+      "pxAtTheFront": 3,
+      "pxWithin0p25mmBehindTheFront": 1,
+      "behindTheFrontMm": {
+       "least": 0.0,
+       "median": 8.47,
+       "greatest": 14.4
+      },
+      "boxOfThePxAtTheFront": [
+       707,
+       400,
+       708,
+       402
+      ]
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 855,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.56,
+       "median": 7.62,
+       "greatest": 13.49
+      },
+      "boxOfThePxAtTheFront": null
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 1078,
+      "pxAtTheFront": 28,
+      "pxWithin0p25mmBehindTheFront": 11,
+      "behindTheFrontMm": {
+       "least": 0.0,
+       "median": 8.28,
+       "greatest": 14.41
+      },
+      "boxOfThePxAtTheFront": [
+       613,
+       347,
+       618,
+       358
+      ]
+     }
+    }
+   }
+  },
+  "eyeLookOutRight at 0.5": {
+   "ofThemWithAnAreaOf0p01mm2OrMore": 94,
+   "theirSummedAreaMm2": 41.74,
+   "greatestAreaMm2": 6.212,
+   "ofThoseTurnedTowardTheFirstSeat": 54,
+   "seats": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 381,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.59,
+       "median": 7.52,
+       "greatest": 13.58
+      },
+      "boxOfThePxAtTheFront": null
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 413,
+      "pxAtTheFront": 1,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.0,
+       "median": 8.34,
+       "greatest": 14.4
+      },
+      "boxOfThePxAtTheFront": [
+       708,
+       401,
+       708,
+       401
+      ]
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "eyeHisLeft": {
+      "pxTheyFallIn": 855,
+      "pxAtTheFront": 0,
+      "pxWithin0p25mmBehindTheFront": 0,
+      "behindTheFrontMm": {
+       "least": 0.56,
+       "median": 7.62,
+       "greatest": 13.49
+      },
+      "boxOfThePxAtTheFront": null
+     },
+     "eyeHisRight": {
+      "pxTheyFallIn": 952,
+      "pxAtTheFront": 8,
+      "pxWithin0p25mmBehindTheFront": 4,
+      "behindTheFrontMm": {
+       "least": 0.0,
+       "median": 8.22,
+       "greatest": 14.41
+      },
+      "boxOfThePxAtTheFront": [
+       615,
+       350,
+       618,
+       357
+      ]
+     }
+    }
+   }
+  }
+ }
+}

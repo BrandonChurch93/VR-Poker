@@ -876,3 +876,6 @@ State at 12:29 PM MT, Dec 9:
 - 4:47 AM MT, Dec 10: area-0 triangles at every shape alone at 1 and 0.5 (tool 56fab3609; job 1059): film 0 px at the
   front in 76 states; rough px at the front in 10 of 80 states, at most 3 px at 26.3 and 28 px at 13.3 (eyeLookOutRight
   at 1, his right eye). Not mended. Next queue number 1060.
+- 4:53 AM MT, Dec 10: the 10 rough states held with every triangle laid (tool d0f46b42b; job 1061): the same px as the
+  near-box reader (most: eyeLookOutRight at 1, 3 px at 26.3 and 28 px at 13.3, box 613, 347, 618, 358). Not mended. Next:
+  by files, what stands next behind those px and how far. Next queue number 1062.
