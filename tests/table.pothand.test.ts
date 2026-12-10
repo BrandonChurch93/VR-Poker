@@ -17,12 +17,19 @@
 //   P5. the table's dollars of every seat are the game's own at the hand's end.
 // P4 (the nights of seeds 1, 2, 1987, 3 and 5 the same as before), P6 (the tick's cost) and P7 (the group) are
 // read by tools and the group, not here. No browser, nothing rendered, no man built.
+// The lead's B5560 (3)(c), Dec 9: "a script that still names the piece on the ticks after the ending takes
+// nothing". Read in the third row by the table's own step with no night and no hands unit: world.hands.right
+// names the piece on every tick, before the push and after it, with the wrist where it was.
 import { describe, expect, it } from "vitest";
-import type { Thing, Vec3 } from "../src/core/world";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3 } from "../src/core/world";
+import type { GameEvent } from "../src/game/events";
 import { startNight } from "../src/capture/worldtake";
+import { HAND, system } from "../src/scenes/table";
 import { STEPS } from "../src/scenes/table/handsteps";
 import { LINE } from "../src/scenes/table/layout";
-import { dollarsWorth, moneyOf, potOf } from "../src/scenes/table/money";
+import { dollarsWorth, moneyOf, potOf, pushToPot } from "../src/scenes/table/money";
 import { carry, hold, release } from "../src/scenes/table/queries";
 
 const SEATS = ["You", "Sal", "Vince", "Donnie"] as const;
@@ -138,5 +145,70 @@ describe("a piece of the pot in the player's hand goes back where it was (B5542,
     expect(piece.data.spot, "the piece went with the pot to the winner's pile").toBe("pile");
     expect(end, "the hand ended").not.toBe(null);
     expect(dollars(things), "P5: the table's dollars of every seat are the game's at the hand's end").toEqual(end);
+  });
+
+  it("the table's own step, no night: a hand that still names the piece on every tick after the table ended its hold at the pot's push takes nothing: in no hand on any tick after, no row grabbed told of it, never where the hand is, and at rest on the winner's pile as his", () => {
+    const clock = clockNumbers();
+    const world = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    system.init(world, ctx);
+    const things = world.things;
+    let tick = 0;
+    const step = (events: GameEvent[] = []) => {
+      world.tick = tick;
+      world.game.happenings = events;
+      system.step(world, stillInputs(tick, config), tick, ctx);
+      tick++;
+    };
+    step();
+    step();
+    // Three stacks from each of the two men who are not the winner; played until all six lie in the heap.
+    for (const seat of ["Vince", "Donnie"] as const) pushToPot(things, seat, 3, tick, clock, { seat, kind: "call" });
+    for (let i = 0; i < 2000; i++) {
+      step();
+      const pot = potOf(things);
+      if (pot.length >= POT_MIN && pot.every((t) => t.where === "table" && t.data.path !== true && t.asleep)) break;
+    }
+    const pot = potOf(things);
+    expect(pot.length, "six pieces lie in the heap").toBeGreaterThanOrEqual(POT_MIN);
+    const piece = pot.slice().sort((a, b) => b.p[2] - a.p[2] || (a.id < b.id ? -1 : 1))[0]!;
+    // The hand stands with it 150 mm over where it lay, at (0, 250) mm, and names it on every tick from here on.
+    const grip: Vec3 = [0, piece.p[1] + 0.15, 0.25];
+    const o = HAND.gripOffset;
+    world.hands.right.wrist = { p: [grip[0] - o[0], grip[1] - o[1], grip[2] - o[2]], q: [0, 0, 0, 1] };
+    world.hands.right.holds = piece.id;
+    step();
+    const took = piece.heldBy;
+    const toldAtTake = things.happened.filter((h) => h.id === piece.id).map((h) => `${h.what} on ${h.on}`);
+    for (let i = 0; i < KEEP; i++) step();
+    const heldAt: Vec3 = [piece.p[0], piece.p[1], piece.p[2]];
+    const pushedOn = tick;
+    step([{ kind: "pot_pushed", tick, hand: 1, to: ["Sal"] } as GameEvent]);
+    const endRows = things.happened.filter((h) => h.id === piece.id).map((h) => `${h.what} on ${h.on}`);
+    const heldAtPush = piece.heldBy;
+    const inHand: string[] = [];
+    const grabbed: string[] = [];
+    const atHand: string[] = [];
+    let rest = -1;
+    for (let i = 0; i < 2000 && rest < 0; i++) {
+      step();
+      const at = tick - 1;
+      if (piece.heldBy !== null && inHand.length < 5) inHand.push(`tick ${at}: held by ${String(piece.heldBy)}`);
+      for (const h of things.happened) if (h.id === piece.id && h.what === "grabbed" && grabbed.length < 5) grabbed.push(`tick ${at}: grabbed on ${h.on}`);
+      if (i > 2 && far(piece.p, heldAt) < BACK_M && atHand.length < 5) atHand.push(`tick ${at}: where the hand is`);
+      if (piece.where === "table" && piece.asleep && piece.data.path !== true) rest = at;
+    }
+    console.log(`POTHAND named still: taken ${String(took)}, told ${JSON.stringify(toldAtTake)}; pot_pushed on tick ${pushedOn}: held by ${String(heldAtPush)} after that tick, rows ${JSON.stringify(endRows)}; the hand names ${String(world.hands.right.holds)} to the end; in a hand after ${JSON.stringify(inHand)}, grabbed after ${JSON.stringify(grabbed)}, at the hand after ${JSON.stringify(atHand)}; at rest on tick ${rest} at (${(piece.p[0] * 1000).toFixed(1)}, ${(piece.p[2] * 1000).toFixed(1)}) mm, ${(far(piece.p, heldAt) * 1000).toFixed(1)} mm from the hand, spot ${String(piece.data.spot)}, owner ${String(piece.owner)}`);
+    expect(took, "the hand took it").toBe("right");
+    expect.soft(toldAtTake, "P1: one row on the tick it is taken").toEqual(["grabbed on pot"]);
+    expect(world.hands.right.holds, "the hand names the piece to the end").toBe(piece.id);
+    expect.soft(heldAtPush, "P3: the table ended the hold on the tick of the push").toBe(null);
+    expect.soft(endRows, "P3: the end of the hold is told in one row").toEqual(["came_back on pot"]);
+    expect.soft(inHand, "(c) in no hand on any tick after the ending").toEqual([]);
+    expect.soft(grabbed, "(c) no row grabbed told of it after the ending").toEqual([]);
+    expect.soft(atHand, "(c) never where the hand is after the ending").toEqual([]);
+    expect(rest, "(c) it came to rest").toBeGreaterThan(0);
+    expect(piece.data.spot, "(c) on the winner's pile").toBe("pile");
+    expect(piece.owner, "(c) the winner's").toBe("Sal");
   });
 });
