@@ -1,0 +1,6 @@
+start 12:29:35 PM free 2804 MB; drawer ss; tiers rough; page 3ee7ed37, 0 files differing; trials: c1c16b694_live_lines=/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/b5926/live_at_a_commit/c1c16b694_live_ts_lines.patch
+c1c16b694_live_lines: the patch laid alone on my page; 1 files differing:  M src/faces/live.ts  12:29:35 PM
+c1c16b694_live_lines/cards.rough.ss exit 0 12:30:33 PM
+c1c16b694_live_lines rough: pagerows exit 0, lamp reader exit 0 12:30:41 PM
+c1c16b694_live_lines: put back; 0 files differing 12:30:42 PM
+trees: j2 0 main-tracked 1 files differing; free 2804 MB; done 12:30:42 PM

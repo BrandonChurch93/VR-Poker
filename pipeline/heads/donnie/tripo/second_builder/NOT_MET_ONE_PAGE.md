@@ -69,6 +69,18 @@ The cards look's cause, MEASURED on gl by one commit laid alone on my page (B592
 (B2737 (1), the eye's catchlight; config/look.json and src/world/lights.ts). With it alone the far eye reads on rough 126;
 10, 1.0, 3.0, 6 and on film 119; 9, 1.0, 3.5, 5 (my page 144; 10, 1.0, 0.5, 0 and 138; 9, 1.0, 0.5, 0; the tip 127; 10, 1.0,
 3.0, 5 and 119; 9, 1.5, 3.5, 4). STATED from the commit's words: the light's. Not mended by me; the lead carries the name.
+The other three, MEASURED after that (same md, jobs 1119 to 1132; one draw each; the tip's files in my scratch page):
+- the film's far-eye lower edge 1.5 (bar under 1.3; my page 1.0) comes in on the tip's line at c409b3247, the join of
+  f9610166e: src/scenes/donnie/built/man.ts, one hunk at line 392 (with Vince's man.ts of the same join put back the
+  edge stays 1.5; with Donnie's put back it reads 1.0).
+  STATED from the join's words: the wrist's.
+- the rough blink on ss (ball px showing 2, 1; my page 1, 0) comes in with src/faces/live.ts as at c1c16b694
+  (B3271 (2)(a), Donnie headShare 0.80 and eyeComfortYaw 10; tip lines 430, 431, 618) in the tip's page. Its lines
+  laid alone on my page read 1, 1: the first eye's second px shows only with the tip's other files too (UNKNOWN which).
+  STATED: the faces'.
+- the rough held look on ss (upper edge 2.0 at column 711) shows only with the tip's light and the tip's live.ts
+  together; with either as mine it reads 1.0 and 1.0.
+None of the four lies in the head's files. Not mended by me; no bar moved; they stay NOT MET by name on the tip.
 
 ## What stands by the lead's word
 

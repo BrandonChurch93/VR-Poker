@@ -393,3 +393,37 @@ All of the tip's `src` and `config` (its light too), `src/faces/live.ts` put bac
 | rough ss held look: upper edge 2.0 at column 711 | the tip's light and the tip's live.ts together | as the two rows above | the light's and the faces' |
 
 None of these four lies in the head's files. No bar is moved; nothing is mended by me; they stay NOT MET by name.
+
+## Added after job 1135 (MEASURED): the two commits' lines by themselves
+
+**(a) The live.ts lines of c1c16b694 laid ALONE on my page** (git apply; 1 file differing; no file of the tip), rough,
+swiftshader, one draw. Held cells with the lamp left out.
+
+| page | blink | held, eye at the picture's left | held, the other eye | lamp px | cards, far eye |
+|---|---|---|---|---|---|
+| my page | 1, 0 | 397, 1.0, 1.0, 0 | 492, 0.5, 1.0, 0 | 110 | 144; 10, 1.0, 0.5, 0 |
+| my page, c1c16b694's live.ts lines alone | 1, 1 | 412, 1.0, 2.0 at column 581, 0 | 465, 0.5, 1.0, 0 | 89 | 146; 10, 1.0, 0.5, 0 |
+| tip's page, my light, live.ts as at c1c16b694 | 2, 1 | 412, 1.0, 2.0 at column 581, 0 | 465, 0.5, 1.0, 0 | 89 | |
+| tip | 2, 1 | 451, 1.0, 1.0, 0 | 480, 1.0, 2.0 at column 711 | 33 | |
+
+38. With those lines alone on my page the blink reads 1, 1: one px more than my page (1, 0) on the second eye, one px
+    less than the tip (2, 1) on the first. So the commit's lines bring the second eye's px by themselves; the first
+    eye's second px shows only with them and the tip's other files together (which file: UNKNOWN). This sharpens
+    point 30, which was read in the tip's page.
+39. With those lines alone the held look reads 412 and 465 with the upper edge 2.0 at column 581 (bar under 1.3): the
+    same cells as with live.ts as at c1c16b694 in the tip's page. So the held look's ball px and that step come with
+    the commit's lines by themselves.
+
+**(b) The tip's line at place 349 (c409b3247), my light kept, one of its two changed files put back as at place 350
+(be27df5d1)**, film, gl, one draw each. The hunk does not apply to my own page's man.ts (git apply --check: line 392),
+so it was parted on the tip's line instead.
+
+| page | film cards, far eye | lower edge |
+|---|---|---|
+| place 350 (be27df5d1) | 138; 9, 1.0, 0.5, 0 | 1.0 |
+| place 349 (c409b3247) | 137; 9, 1.5, 1.0, 0 | 1.5 |
+| place 349, Vince's man.ts as at 350 | 137; 9, 1.5, 1.0, 0 | 1.5 |
+| place 349, Donnie's man.ts as at 350 | 138; 9, 1.0, 0.5, 0 | 1.0 |
+
+40. The film's lower edge 1.5 comes with the one hunk of `src/scenes/donnie/built/man.ts` (line 392, `joinDonnie`) and
+    not with Vince's man.ts. Point 34's open part (Vince's file not parted) is closed by this draw.

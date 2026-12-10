@@ -1,0 +1,12 @@
+start 12:32:34 PM free 2804 MB; drawer gl; tiers film; page 3ee7ed37, 0 files differing; trials: p349_vince_man_as_at_350=src,config!src/world/lights.ts,config/look.json,src/scenes/vince/built/man.ts@be27df5d1
+p349_vince_man_as_at_350: in the page as at c409b3247: src config; kept as mine: src/world/lights.ts config/look.json src/scenes/vince/built/man.ts@be27df5d1; 80 files differing; of the kept, differing from my page: 1 12:32:34 PM
+p349_vince_man_as_at_350/cards.film.gl exit 0 12:34:20 PM
+p349_vince_man_as_at_350 film: pagerows exit 0, lamp reader exit 0 12:34:29 PM
+p349_vince_man_as_at_350: put back; 0 files differing 12:34:29 PM
+trees: j2 0 main-tracked 1 files differing; free 2804 MB; done 12:34:30 PM
+start 12:34:30 PM free 2804 MB; drawer gl; tiers film; page 3ee7ed37, 0 files differing; trials: p349_donnie_man_as_at_350=src,config!src/world/lights.ts,config/look.json,src/scenes/donnie/built/man.ts@be27df5d1
+p349_donnie_man_as_at_350: in the page as at c409b3247: src config; kept as mine: src/world/lights.ts config/look.json src/scenes/donnie/built/man.ts@be27df5d1; 80 files differing; of the kept, differing from my page: 1 12:34:31 PM
+p349_donnie_man_as_at_350/cards.film.gl exit 0 12:36:16 PM
+p349_donnie_man_as_at_350 film: pagerows exit 0, lamp reader exit 0 12:36:25 PM
+p349_donnie_man_as_at_350: put back; 0 files differing 12:36:25 PM
+trees: j2 0 main-tracked 1 files differing; free 2804 MB; done 12:36:25 PM

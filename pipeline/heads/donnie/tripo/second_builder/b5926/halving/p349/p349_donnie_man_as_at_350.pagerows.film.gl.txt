@@ -1,0 +1,1 @@
+{"tier": "film", "head": "ecafd11e", "held": null, "cards": [[1.0, 0.0, 0], [1.0, 0.0, 0], {"specks": 0}], "blink": null}
