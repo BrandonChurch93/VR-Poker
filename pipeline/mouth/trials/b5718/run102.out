@@ -1,0 +1,135 @@
+(Q8) before: VT101f 80d6a64de552d63a90596689a92128d4572f10631faaa67802e9c8c9cdf3767e; the rough VT95r 27ea6640; the carried rough ad91a0d7; agent/mouth-inside-carried on origin as last fetched: 930da37f
+12:58:21 AM before the build: root 818 MB, /dev/shm 2710 MB, load 0.34, memory 5508 MB
+move102.py: the base /dev/shm/mi/vt101/VT101f/vince-head.film.glb: sha256 80d6a64de552d63a90596689a92128d4572f10631faaa67802e9c8c9cdf3767e, 8458108 B; POSITION 32-bit floats, 3 a row, at byte 1810340; 24524 rows; the amount 0.75 mm; the rows' part numbers [4] (gums 4)
+   row 23933: [-40.258, -119.264, -14.890] -> [-40.334, -118.878, -14.252] mm; the step 0.7500 mm along [-0.101, +0.515, +0.851]
+   row 23934: [-21.711, -119.871, -14.894] -> [-21.625, -119.476, -14.262] mm; the step 0.7500 mm along [+0.114, +0.527, +0.842]
+   row 23939: [-39.685, -120.681, -4.264] -> [-39.753, -120.252, -3.653] mm; the step 0.7500 mm along [-0.091, +0.571, +0.816]
+   row 23940: [-21.290, -121.288, -7.098] -> [-21.219, -120.883, -6.471] mm; the step 0.7500 mm along [+0.095, +0.540, +0.836]
+   row 24071: [+37.685, -124.352, -4.264] -> [+37.763, -123.909, -3.665] mm; the step 0.7500 mm along [+0.103, +0.591, +0.800]
+   row 24072: [+19.290, -124.967, -7.098] -> [+19.224, -124.478, -6.534] mm; the step 0.7500 mm along [-0.088, +0.652, +0.753]
+   row 24077: [+38.258, -122.944, -14.890] -> [+38.331, -122.545, -14.259] mm; the step 0.7500 mm along [+0.097, +0.532, +0.841]
+   row 24078: [+19.711, -123.551, -14.894] -> [+19.618, -123.172, -14.254] mm; the step 0.7500 mm along [-0.125, +0.506, +0.854]
+the out file /dev/shm/mi/vt102/VT102f/vince-head.film.glb: sha256 20dd89b6b85da7e3990392445940320868886a87f20d7dc11e2a7e753ac7c512, 8458108 B
+(Q2) the same length: yes; bytes that differ 68 (96 at most), all POSITION bytes of the 8 rows: yes; outside the bytes named 0: MET
+12:58:21 AM before (Q1): root 818 MB, /dev/shm 2702 MB, load 0.63, memory 5502 MB
+read102.py lay: THE TRIAL: film VT102f 20dd89b6; the base VT101f 80d6a64d
+   (Q1) the widest speech, close: px with a cell of the lower teeth 2574 in 1 groups; the row 2574 px; px apart from the row 0 (0 asked)
+   (Q1) the laugh's peak, close: px with a cell of the lower teeth 1520 in 1 groups; the row 1520 px; px apart from the row 0 (0 asked)
+read102.py lay: (Q1) the rule (P6) on film by the lay: 0 px at the widest speech (38 on the base), 0 px at the laugh's peak: MET
+12:58:23 AM before (Q6): root 818 MB, /dev/shm 2702 MB, load 0.63, memory 5508 MB
+read102.py bar4 /dev/shm/mi/vt102/bar4.out: THE TRIAL: film VT102f 20dd89b6; the base VT101f 80d6a64d
+   ==== THE WIDEST SPEECH; film, VT102f: sha256 20dd89b6, 24524 rows, 43171 triangles
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+   ==== THE LAUGH'S PEAK; film, VT102f: sha256 20dd89b6, 24524 rows, 43171 triangles
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+read102.py bar4: (Q6) bar 4 on the built file: lines read 6 of 6, px counts [0, 0, 0, 0, 0, 0, 0, 0] (all 0 asked): MET
+the base tree: HEAD b581e6db7d37679ff6d6a1959c96f95dabb93501; status: ?? pipeline/mouth/proofb29.mjs 
+12:58:29 AM before (Q7) the four files with VT102f: root 818 MB, /dev/shm 2701 MB, load 0.66, memory 5490 MB
+heads in place: film 20dd89b6, rough 27ea6640
+own.after: exit 1, 164 s
+1:01:13 AM before (Q7) the 47 rows with VT102f: root 818 MB, /dev/shm 2703 MB, load 1.05, memory 5501 MB
+rows.B: exit 1, 44 s
+heads put back; status: ?? pipeline/mouth/proofb29.mjs 
+(Q7) first part, the 47 rows with film VT102f and rough VT95r on the base tree: rows 47, passed 36, failed 11; B5577's read: rows 47, passed 36; rows that passed then and do not now 0; rows that failed then and pass now 0; names not matched 0: MET
+   faces.b3670-vince-opening.test.ts: today (VT96f, VT95r) ('passed', 1); the trial (VT102f, VT95r) ('passed', 1)
+   mouth.bake.test.ts: today (VT96f, VT95r) ('passed', 1); the trial (VT102f, VT95r) ('passed', 1)
+   pipeline.mouth.bytes.test.ts: today (VT96f, VT95r) ('failed', 4); the trial (VT102f, VT95r) ('failed', 4)
+   world.vince.mouth-switch.test.ts: today (VT96f, VT95r) ('passed', 4); the trial (VT102f, VT95r) ('passed', 4)
+(Q7) second part, the mouth's own four files: today rows 10, passed 8, failed 2; the trial rows 10, passed 8, failed 2; rows green today and not green with the trial 0; files that report 4 of 4: MET
+1:01:58 AM before the draw v102B_f13 wide 13.3: root 818 MB, /dev/shm 2701 MB, load 1.02, memory 5498 MB
+v102B_f13 film wide: 61 s; /dev/shm/mi/lit/v102B_f13/vince_film_cam_aaWidest.png 
+v102B_f13 aaWidest: 964956 B, sha256 924973283a6d3449
+read102.py q3 wide 13.3: THE TRIAL: film VT102f 20dd89b6; the base VT101f 80d6a64d
+   the base's still /dev/shm/mi/lit/v101B_f13/vince_film_cam_aaWidest.png: sha256 78d25aa0d150fb8e; the trial's /dev/shm/mi/lit/v102B_f13/vince_film_cam_aaWidest.png: sha256 924973283a6d3449
+   gums triangles that hold one of the 8 rows: 32; their box on this still x 537..766, y 541..585; cells of them nearest by the trial's lay 8444 (527.8 px in area) on 618 px; px within 3 px of such a cell 1387
+   px of the 1280 x 720 still that differ at all 304; by over 2 of 255 in any byte 161 (x 579..726, y 554..573; greatest 60); of those within 3 px of such a cell 161 (x 579..726, y 554..573; greatest 60); ELSEWHERE 0
+read102.py q3: (Q3) wide, 13.3 degrees: px that differ by over 2 elsewhere 0 (0 asked); inside 161: MET
+read102.py g1: THE TRIAL: film VT102f 20dd89b6; the base VT101f 80d6a64d
+lowrow100.py (WORDS_c3.md): film VT99f 8d1974f4, its wide close still v99B_f13; the lower teeth: triangles 1452, rows 804; rows of them whose stored colour differs from today's VT96f: 0
+1. px with a cell of the lower teeth 2612 in 5 groups; the main row 2574 px, its triangles seen 202, their rows 146, stored colour middle [161, 168, 183]; px apart from the row 38
+   the parts' own px, middle colour lit / flat: showing skin [160, 119, 101] / [255, 255, 255]; skin behind the lips [160, 82, 63] / [255, 255, 255]; upper teeth [216, 188, 173] / [139, 145, 158]; lower teeth [222, 195, 181] / [169, 176, 192]; gums [168, 65, 48] / [38, 9, 9]; tongue [177, 112, 96] / [63, 33, 37]; lining [79, 18, 12] / [28, 7, 6]
+fore101.py: film VT99f, the widest speech close; the left patch 17 px, its core 5 px, the ring 110 px; the 5 rows are held by 16 triangles {'lower teeth': 16}; stored now: [23, 24, 26]; [27, 28, 31]; [24, 25, 27]; [27, 28, 31]; [31, 32, 35]; gums' rows seen in the ring 7, their stored middle [41, 11, 10]
+   THE BASE: film VT101f 80d6a64d, its still, the patch, core and ring of VT101f's lay: the patch 17 px, its core 5 px, the ring 110 px (judged); the core's mean [165, 63, 46], the ring's mean [167, 86, 70]
+      (a) the core's middle luminance 84.0 against the ring's 66.6..138.8: inside; (b) the core's middle red over green 2.625 against the ring's 1.411..2.917: inside; (c) core px outside the ring's least..greatest 0 of 5 (0 at most): inside
+   THE TRIAL: film VT102f 20dd89b6, its draw, the SAME px: the patch 17 px, its core 5 px, the ring 110 px (judged); the core's mean [162, 61, 45], the ring's mean [169, 87, 71]
+      (a) the core's middle luminance 81.7 against the ring's 70.2..138.8: inside; (b) the core's middle red over green 2.661 against the ring's 1.411..2.879: inside; (c) core px outside the ring's least..greatest 0 of 5 (0 at most): inside
+   beside: the 5 core px on the trial's draw: [158, 60, 44]; [160, 59, 43]; [165, 62, 46]; [164, 62, 46]; [164, 61, 45]; the 17 patch px's mean [169, 70, 53] (the base's [169, 70, 53])
+read102.py g1: (Q4) (G1) on VT101f's own 17 px, 5 core px and ring: the base holds, the trial holds: MET
+read102.py close: THE TRIAL: film VT102f 20dd89b6; the base VT101f 80d6a64d
+-- THE BASE: film VT101f 80d6a64d, the lay of that file, its still v101B_f13
+   (T1) (P3): all-lining px 19489 (middle luminance 30.5), not judged 0; pale px 26 in 12 groups; the greatest group 7 px at x 634..640, y 414..414; the greatest px over its surround 3.33 times: the greatest group 7 px (under 30 asked): MET
+   (T2) the nick's box x 650..651, y 502..506: cells of the lining 0 of 160 (0.0 px in area); (P7): px tongue by half or more 9535; px in runs of 1 to 3 lining px between two tongue px 0 in 0 groups: MET
+   (T2s) the 8 px of today's (P7) run on this still: luminance 44.2..53.1 (mean 47.7) against the all-tongue px within 3 px of the box (55 px) 44.7..59.9: px outside 2
+-- THE TRIAL: film VT102f 20dd89b6, the lay of that file, its still v102B_f13
+   (T1) (P3): all-lining px 19489 (middle luminance 30.5), not judged 0; pale px 26 in 12 groups; the greatest group 7 px at x 634..640, y 414..414; the greatest px over its surround 3.33 times: the greatest group 7 px (under 30 asked): MET
+   (T2) the nick's box x 650..651, y 502..506: cells of the lining 0 of 160 (0.0 px in area); (P7): px tongue by half or more 9535; px in runs of 1 to 3 lining px between two tongue px 0 in 0 groups: MET
+   (T2s) the 8 px of today's (P7) run on this still: luminance 44.2..53.1 (mean 47.7) against the all-tongue px within 3 px of the box (55 px) 44.7..59.9: px outside 2
+   the two: (T1) the greatest pale group: the base 7 px, the trial 7 px (7 or fewer asked); (T2) the base MET, the trial MET; (P7) px the base 0, the trial 0 (0 asked); (T2s) px outside: the base 2, the trial 2 (no more than 2 asked; it stays NOT MET by name at 2); cells whose nearest kind differs between the two lays 0; px of the box that differ between the two stills 304
+read102.py close: (Q5) the widest speech close: (T1) 7 px, (T2) MET, (P7) 0 px, (T2s) 2 px outside, none worse than the base's 7, MET, 0, 2: MET
+1:03:10 AM before the draw v102B_f13 laugh 13.3: root 818 MB, /dev/shm 2700 MB, load 2.62, memory 5508 MB
+v102B_f13 film laugh: 61 s; /dev/shm/mi/lit/v102B_f13/vince_film_cam_laugh.png 
+v102B_f13 laugh: 1002118 B, sha256 d2587e878cf87204
+read102.py q3 laugh 13.3: THE TRIAL: film VT102f 20dd89b6; the base VT101f 80d6a64d
+   the base's still /dev/shm/mi/lit/v101B_f13/vince_film_cam_laugh.png: sha256 d2587e878cf87204; the trial's /dev/shm/mi/lit/v102B_f13/vince_film_cam_laugh.png: sha256 d2587e878cf87204
+   gums triangles that hold one of the 8 rows: 32; their box on this still x 474..706, y 452..482; cells of them nearest by the trial's lay 13 (0.8 px in area) on 2 px; px within 3 px of such a cell 56
+   px of the 1280 x 720 still that differ at all 0; by over 2 of 255 in any byte 0; of those within 3 px of such a cell 0; ELSEWHERE 0
+read102.py q3: (Q3) laugh, 13.3 degrees: px that differ by over 2 elsewhere 0 (0 asked); inside 0: MET
+read102.py laugh: THE TRIAL: film VT102f 20dd89b6; the base VT101f 80d6a64d
+-- THE BASE: film VT101f 80d6a64d, the lay of that file, its still v101B_f13
+   (P3): pale px 338; the greatest group 261 px, mean [171, 126, 94]: the stick (within 30 of [171, 126, 94]); its run 510 px and the px beside are left out
+   (L1) pale px left 77 in 34 groups; the greatest 17 px at x 697..713, y 417..433 (under 30 asked): MET
+   (L2) dark px 0 (0 asked): MET
+-- THE TRIAL: film VT102f 20dd89b6, the lay of that file, its draw v102B_f13
+   (P3): pale px 338; the greatest group 261 px, mean [171, 126, 94]: the stick (within 30 of [171, 126, 94]); its run 510 px and the px beside are left out
+   (L1) pale px left 77 in 34 groups; the greatest 17 px at x 697..713, y 417..433 (under 30 asked): MET
+   (L2) dark px 0 (0 asked): MET
+   the two: pale px left (the stick's left out): the base 77, the trial 77; on the trial alone 0; cells whose nearest part differs between the two lays 0; px that differ between the two stills 0
+read102.py laugh: (Q5) the laugh's peak close: (L1) the greatest pale group under 30 px: the base MET, the trial MET; (L2) dark px 0: the base MET, the trial MET: MET
+1:04:16 AM before the draw v102B_f70 wide 70: root 818 MB, /dev/shm 2699 MB, load 3.40, memory 5528 MB
+v102B_f70 film wide: 76 s; /dev/shm/mi/lit/v102B_f70/vince_film_cam_aaWidest.png 
+v102B_f70 aaWidest: 1246323 B, sha256 9013ad94e6021a7f
+read102.py q3 wide 70: THE TRIAL: film VT102f 20dd89b6; the base VT101f 80d6a64d
+   the base's still /dev/shm/mi/lit/v101B_f70/vince_film_cam_aaWidest.png: sha256 b8ba3b02df9ba0e8; the trial's /dev/shm/mi/lit/v102B_f70/vince_film_cam_aaWidest.png: sha256 9013ad94e6021a7f
+   gums triangles that hold one of the 8 rows: 32; their box on this still x 619..665, y 386..401; cells of them nearest by the trial's lay 227 (14.2 px in area) on 28 px; px within 3 px of such a cell 226
+   px of the 1280 x 720 still that differ at all 13; by over 2 of 255 in any byte 5 (x 630..652, y 392..393; greatest 11); of those within 3 px of such a cell 5 (x 630..652, y 392..393; greatest 11); ELSEWHERE 0
+read102.py q3: (Q3) wide, 70 degrees: px that differ by over 2 elsewhere 0 (0 asked); inside 5: MET
+read102.py seat wide: THE TRIAL: film VT102f 20dd89b6; the base VT101f 80d6a64d
+   THE BASE: film VT101f 80d6a64d, v101B_f70: all-lining px 493, not judged 0; pale px 0: STICK 0, PAINT 0, LIGHT 0
+   THE TRIAL: film VT102f 20dd89b6, v102B_f70: all-lining px 493, not judged 0; pale px 0: STICK 0, PAINT 0, LIGHT 0
+   the two: pale px the base 0, the trial 0; pale on both 0; on the trial alone 0; on the base alone 0; cells whose nearest part differs between the two lays 98; px of the box that differ between the two stills 13
+read102.py seat: (Q5) (P3s) on film from the seat, the widest speech: 0: the trial 0 ({'STICK': 0, 'PAINT': 0, 'LIGHT': 0}), on the trial alone 0; the base 0: MET
+1:05:35 AM before the draw v102B_f70 laugh 70: root 818 MB, /dev/shm 2698 MB, load 3.91, memory 5519 MB
+v102B_f70 film laugh: 75 s; /dev/shm/mi/lit/v102B_f70/vince_film_cam_laugh.png 
+v102B_f70 laugh: 1249148 B, sha256 f4dd49c7a57a39cd
+read102.py q3 laugh 70: THE TRIAL: film VT102f 20dd89b6; the base VT101f 80d6a64d
+   the base's still /dev/shm/mi/lit/v101B_f70/vince_film_cam_laugh.png: sha256 f4dd49c7a57a39cd; the trial's /dev/shm/mi/lit/v102B_f70/vince_film_cam_laugh.png: sha256 f4dd49c7a57a39cd
+   gums triangles that hold one of the 8 rows: 32; their box on this still x 609..655, y 372..384; cells of them nearest by the trial's lay 1 (0.1 px in area) on 1 px; px within 3 px of such a cell 49
+   px of the 1280 x 720 still that differ at all 0; by over 2 of 255 in any byte 0; of those within 3 px of such a cell 0; ELSEWHERE 0
+read102.py q3: (Q3) laugh, 70 degrees: px that differ by over 2 elsewhere 0 (0 asked); inside 0: MET
+read102.py seat laugh: THE TRIAL: film VT102f 20dd89b6; the base VT101f 80d6a64d
+   the stick (seat100.py's own, from today's close still): run 515 px, 137 px of the box
+   THE BASE: film VT101f 80d6a64d, v101B_f70: all-lining px 119, not judged 0; pale px 7 at x 644..647, y 371..372: STICK 7, PAINT 0, LIGHT 0
+      (644, 371): 1.52 times (luminance 50.5 against 33.1); lit [91, 41, 25]; flat [28, 7, 6], 0.94 times its surround's: STICK
+      (645, 371): 4.88 times (luminance 161.6 against 33.1); lit [203, 154, 115]; flat [28, 7, 6], 0.94 times its surround's: STICK
+      (646, 371): 4.75 times (luminance 157.3 against 33.1); lit [201, 149, 111]; flat [28, 7, 6], 0.95 times its surround's: STICK
+      (647, 371): 3.90 times (luminance 123.8 against 31.7); lit [172, 114, 79]; flat [28, 7, 6], 0.98 times its surround's: STICK
+      (645, 372): 1.59 times (luminance 52.6 against 33.1); lit [87, 45, 27]; flat [30, 8, 7], 1.00 times its surround's: STICK
+      (646, 372): 3.61 times (luminance 119.6 against 33.1); lit [160, 112, 76]; flat [30, 8, 7], 1.00 times its surround's: STICK
+      (647, 372): 4.91 times (luminance 162.6 against 33.1); lit [204, 155, 116]; flat [30, 8, 7], 1.04 times its surround's: STICK
+   THE TRIAL: film VT102f 20dd89b6, v102B_f70: all-lining px 119, not judged 0; pale px 7 at x 644..647, y 371..372: STICK 7, PAINT 0, LIGHT 0
+      (644, 371): 1.52 times (luminance 50.5 against 33.1); lit [91, 41, 25]; flat [28, 7, 6], 0.94 times its surround's: STICK
+      (645, 371): 4.88 times (luminance 161.6 against 33.1); lit [203, 154, 115]; flat [28, 7, 6], 0.94 times its surround's: STICK
+      (646, 371): 4.75 times (luminance 157.3 against 33.1); lit [201, 149, 111]; flat [28, 7, 6], 0.95 times its surround's: STICK
+      (647, 371): 3.90 times (luminance 123.8 against 31.7); lit [172, 114, 79]; flat [28, 7, 6], 0.98 times its surround's: STICK
+      (645, 372): 1.59 times (luminance 52.6 against 33.1); lit [87, 45, 27]; flat [30, 8, 7], 1.00 times its surround's: STICK
+      (646, 372): 3.61 times (luminance 119.6 against 33.1); lit [160, 112, 76]; flat [30, 8, 7], 1.00 times its surround's: STICK
+      (647, 372): 4.91 times (luminance 162.6 against 33.1); lit [204, 155, 116]; flat [30, 8, 7], 1.04 times its surround's: STICK
+   the two: pale px the base 7, the trial 7; pale on both 7; on the trial alone 0; on the base alone 0; cells whose nearest part differs between the two lays 0; px of the box that differ between the two stills 0
+read102.py seat: (Q5) (P3s) on film from the seat, the laugh: 7 or fewer and 0 on the trial alone: the trial 7 ({'STICK': 7, 'PAINT': 0, 'LIGHT': 0}), on the trial alone 0; the base 7: MET
+the scratch clone is at d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b; status: ?? pipeline/mouth/proofb29.mjs 
+(Q8) after: VT101f 80d6a64de552d63a90596689a92128d4572f10631faaa67802e9c8c9cdf3767e; the rough VT95r 27ea6640; the carried rough ad91a0d7; agent/mouth-inside-carried on origin as last fetched: 930da37f
+1:06:56 AM the end (done): root 818 MB, /dev/shm 2697 MB
