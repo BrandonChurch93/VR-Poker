@@ -1,0 +1,36 @@
+wt1.out, the second mouth's builder, Dec 10, read at 3:51 PM MT. Trial wt1, every bar of b5976/wt1.bars.txt (c686a1af, pushed before the build). Disk 3158 MB, memory 7151 MB. No command open; run tree 4afd7ee6e, stray 0.
+Commit 56ac3ceb216b18f53116d86447673ef2f4e654ea on scratch/mouth_builder_second-trial-wt1: the fit's one entry alone, teethLightAfterLift = {"film": {"1": 0.935}}, over bcbbbe7c. Film f616c3b4 (7,732,964 B), rough 695d329a.
+The chain (bash wt1_chain.sh), one draw at a time, no stall:
+   before the film page draw, trial f616c3b4 3:18:41 PM memory 7145 disk 3145
+   page film: CAP ended after 619 s; wtJ 4afd7ee6e stray 0 3:29:00 PM  3:29:00 PM memory 7148 disk 3143
+   before the far dots film draw 3:29:00 PM memory 7145 disk 3143
+   fardots film: CAP ended after 717 s; wtJ 4afd7ee6e stray 0 3:40:57 PM  3:40:57 PM memory 7131 disk 3178
+   before the unit rows 3:40:57 PM memory 7130 disk 3178
+   rows: ALL wtJ 4afd7ee6e stray 0 3:44:01 PM 3:44:01 PM memory 7147 disk 3177
+   before the film stills 3:44:01 PM memory 7147 disk 3177
+   film stills: ALL stills 11 stray 0 4afd7ee6e 3:50:24 PM 3:50:24 PM memory 7126 disk 3158
+One thing of the run: the disk read 2,964 and 2,955 MB in the middle of the far dots draw; every start stood over 3,000 (above).
+
+(a) MET. MEASURED (python3 -B wt1_pagecmp.py; print wt1.page.out): row 7 green; the teeth 166.1 over 2,379 px, the band 160.7: 1.034 against 0.986, by 0.048 (bar 0.05). My own number 160.0 to 166.5: 166.1. The reckoning before the build said 164.9.
+(b) MET. MEASURED (t2_rows.sh wt1): tests/scene.donnie.mouth-tone 4 passed of 4 with the trial laid. By files (python3 -B t2_tone.py on the trial's film): the upper row's front 225.4 over the chin's 232.5: 0.969. The head's draw and the lower row's draw hold the base's values in every attribute (python3 read of both films), and the rough file is the base's byte for byte.
+    The test's own print of the four numbers was not taken in this run (the json report holds states alone).
+(c) MET as worded. 7 failed | 9 passed | 15 skipped against the base's 8 | 8 | 15; row 7 alone changes state. Row 1: 32 px in 14 columns (base 33 in 15). Row 15: 38 | 27, the base's.
+    Numbers of rows that stay red moved: row 12 end tenths 0.68 and 0.645 (base 0.673, 0.668); row 13 dark at the corners 0.074 and 0.093, the row 0.833 (base 0.076, 0.096, 0.828).
+(d) MET. MEASURED (python3 -B wt1_farcmp.py; print wt1.far.out): 5 failed | 6 passed | 1 expected fail | 8 skipped, the base's; 0 rows differ in state; 17 of 17 lines of numbers word for word the base's.
+(e) MET. The commit changes pipeline/mouth/fit/donnie.json alone (git diff-tree: M that one path). The rough file from the trial's fit: 695d329a, 3,489,212 B, the base's.
+(f) MET. MEASURED (python3 -B wt1_pxdiff.py /tmp/l16/str film; base and trial drawn in one run, the base's hold still drawn twice):
+   wt1 against base, hold_seat26.3: px that differ 2272; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 6
+   twb against base, hold_seat26.3: px that differ 0; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 0
+   wt1 against base, hold_seat70: px that differ 275; outside the box [660, 341, 980, 559]: 0; greatest step in a channel 6
+   wt1 against base, laugh_seat26.3: px that differ 2455; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 6
+   wt1 against base, laugh_seat70: px that differ 290; outside the box [660, 341, 980, 559]: 0; greatest step in a channel 6
+   wt1 against base, spoken_seat26.3: px that differ 311; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 5
+(g) MET by B5970 (1). MEASURED (python3 -B wt1_rowcmp.py):
+   pipeline.mouth.bytes: base 2 passed, 2 failed of 4; trial 1 passed, 3 failed of 4; green on the base and red on the trial: 1; red on the base and green on the trial: 0
+      TURNED RED: s pair byte for byte as pipeline/mouth/built/bytes.json holds it donnie film: built again from the head pair of 708fd212, the sha256 is the record's and the landed file's :: AssertionError: what the tool writes for donnie film: expected 'f616c3b4a5d62a7417709dcd5fdbf06151ba2…' to be '1b847a62d9b9b9ce50b893218debac781aaa7…' // Object.is equality
+   scene.donnie.mouth-inside: base 15 passed, 1 failed of 16; trial 15 passed, 1 failed of 16; green on the base and red on the trial: 0; red on the base and green on the trial: 0
+   scene.donnie.mouth-tone: base 4 passed, 0 failed of 4; trial 4 passed, 0 failed of 4; green on the base and red on the trial: 0; red on the base and green on the trial: 0
+   bar (g): rows green on the base and red on the trial, in all: 1
+    Counted apart, the one row that pins the bytes of the film file: pipeline.mouth.bytes donnie film; its record holds 1b847a62, the trial's file is f616c3b4. No pin is rewritten.
+
+The trial is not closed and not named; nothing is offered; no sheet is cut. The 11 stills lie in /tmp/l16/str, in no commit. No reader has read it.
