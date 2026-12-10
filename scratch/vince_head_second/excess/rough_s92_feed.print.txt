@@ -1,0 +1,142 @@
+rough_s92_feed.print.txt: the print of rough_s92_feed.py, which of S92's dark points feed the px that decide a column of U4, by the model's weights on rough; no make, no draw, nothing placed, named or laid; it rules nothing and has no bar. No line of the tool's output is cut.
+run: started 3:59:48 PM MT, done-file reads: exit 0 4:00:00 PM MT, Dec 10; under ulimit -v 3000000; stderr 0 B; lines of output 118
+IN SHORT (each MEASURED by this run; these lines are the tool's own, picked by grep and sed, cut nowhere but at the words ' | by column x:', after which the tool's whole line stands below):
+  - the share with S92 at the px two below the line's row, in the columns of height 1, pose by pose in the order C, P20, P10, P00, B25, B00, bare:
+      two below    : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 5, under 0.9: 5, under 0.5: 0; the least 0.609, the middle 1.000
+      two below    : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 4, under 0.9: 3, under 0.5: 1; the least 0.484, the middle 1.000
+      two below    : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 5, under 0.9: 0, under 0.5: 0; the least 0.965, the middle 1.000
+      two below    : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 9, under 0.9: 1, under 0.5: 0; the least 0.896, the middle 1.000
+      two below    : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 6, under 0.9: 4, under 0.5: 0; the least 0.512, the middle 1.000
+      two below    : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 13, under 0.9: 5, under 0.5: 1; the least 0.419, the middle 0.982
+      two below    : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 14, under 0.9: 5, under 0.5: 0; the least 0.615, the middle 0.993
+  - the same at the px three below:
+      three below  : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 0, under 0.9: 0, under 0.5: 0; the least 1.000, the middle 1.000
+      three below  : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 1, under 0.9: 0, under 0.5: 0; the least 0.999, the middle 1.000
+      three below  : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 0, under 0.9: 0, under 0.5: 0; the least 1.000, the middle 1.000
+      three below  : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 0, under 0.9: 0, under 0.5: 0; the least 1.000, the middle 1.000
+      three below  : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 1, under 0.9: 0, under 0.5: 0; the least 0.994, the middle 1.000
+      three below  : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 1, under 0.9: 0, under 0.5: 0; the least 0.988, the middle 1.000
+      three below  : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 0, under 0.9: 0, under 0.5: 0; the least 1.000, the middle 1.000
+  - THE POINTS OF (2) AT P10, P00, B00 AND THE BARE REST TOGETHER: 12; by number: 1686 1756 1764 1770 1777 1852 1866 1867 1874 7331 7347 7362
+  - of them the line's own: 11; by side: UPPER 5, LOWER 7, neither 0
+  - the rows of S92 less those points stand whole at the end of the tool's output.
+  - ended after 11 s; peak memory 504 MB
+===== THE TOOL'S OUTPUT, WHOLE
+rough_s92_feed.py: line_set_search2.py's model run as it stands (44 lines of its print held back); the placed rough file public/assets/men/vince-head.rough.glb, blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B
+===== C (U4 with the placed pair's held still: red; its row y 365; columns of height 1: 15, of 2 or more: 13, of 0: 0)
+   (1) the share with S92 at the px of the 15 columns of height 1:
+       the line's px: px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 15, under 0.9: 14, under 0.5: 10; the least 0.078, the middle 0.086 | by column x: 625:0.89 626:0.77 628:0.90 629:0.72 630:0.52 631:0.33 632:0.15 633:0.09 634:0.08 635:0.08 646:0.08 647:0.08 649:0.08 650:0.08 651:0.08
+       two below    : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 5, under 0.9: 5, under 0.5: 0; the least 0.609, the middle 1.000 | by column x: 625:1.00 626:1.00 628:0.83 629:0.71 630:0.61 631:0.65 632:0.74 633:1.00 634:1.00 635:1.00 646:1.00 647:1.00 649:1.00 650:1.00 651:1.00
+       three below  : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 0, under 0.9: 0, under 0.5: 0; the least 1.000, the middle 1.000 | by column x: 625:1.00 626:1.00 628:1.00 629:1.00 630:1.00 631:1.00 632:1.00 633:1.00 634:1.00 635:1.00 646:1.00 647:1.00 649:1.00 650:1.00 651:1.00
+       four below   : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 0, under 0.9: 0, under 0.5: 0; the least 1.000, the middle 1.000 | by column x: 625:1.00 626:1.00 628:1.00 629:1.00 630:1.00 631:1.00 632:1.00 633:1.00 634:1.00 635:1.00 646:1.00 647:1.00 649:1.00 650:1.00 651:1.00
+   (2) the dark points of S92 that feed the px two below the line's row in a column of height 1: 2
+       1756 UPPER: columns x 628 629 630 631 632; greatest weight 42
+       1764 UPPER (the line's own): columns x 630 631 632; greatest weight 3
+   (3) the dark points of S92 that feed the px three below: 0
+===== P20 (U4 with the placed pair's held still: red; its row y 365; columns of height 1: 16, of 2 or more: 12, of 0: 0)
+   (1) the share with S92 at the px of the 16 columns of height 1:
+       the line's px: px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 16, under 0.9: 16, under 0.5: 10; the least 0.078, the middle 0.080 | by column x: 625:0.88 626:0.77 627:0.70 628:0.89 629:0.70 630:0.51 631:0.18 632:0.08 633:0.08 634:0.08 635:0.08 646:0.08 647:0.08 649:0.08 650:0.08 651:0.08
+       two below    : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 4, under 0.9: 3, under 0.5: 1; the least 0.484, the middle 1.000 | by column x: 625:1.00 626:1.00 627:1.00 628:0.74 629:0.58 630:0.48 631:0.99 632:1.00 633:1.00 634:1.00 635:1.00 646:1.00 647:1.00 649:1.00 650:1.00 651:1.00
+       three below  : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 1, under 0.9: 0, under 0.5: 0; the least 0.999, the middle 1.000 | by column x: 625:1.00 626:1.00 627:1.00 628:1.00 629:1.00 630:1.00 631:1.00 632:1.00 633:1.00 634:1.00 635:1.00 646:1.00 647:1.00 649:1.00 650:1.00 651:1.00
+       four below   : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 0, under 0.9: 0, under 0.5: 0; the least 1.000, the middle 1.000 | by column x: 625:1.00 626:1.00 627:1.00 628:1.00 629:1.00 630:1.00 631:1.00 632:1.00 633:1.00 634:1.00 635:1.00 646:1.00 647:1.00 649:1.00 650:1.00 651:1.00
+   (2) the dark points of S92 that feed the px two below the line's row in a column of height 1: 2
+       1756 UPPER: columns x 628 629 630 631 632; greatest weight 50
+       1764 UPPER (the line's own): columns x 628 629 630; greatest weight 6
+   (3) the dark points of S92 that feed the px three below: 1
+       1756 UPPER: columns x 630; greatest weight 0
+===== P10 (U4 with the placed pair's held still: green; its row y 365; columns of height 1: 17, of 2 or more: 11, of 0: 0)
+   (1) the share with S92 at the px of the 17 columns of height 1:
+       the line's px: px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 17, under 0.9: 16, under 0.5: 11; the least 0.078, the middle 0.081 | by column x: 624:0.99 625:0.88 626:0.77 627:0.70 628:0.66 629:0.55 630:0.36 631:0.17 632:0.08 633:0.08 634:0.08 635:0.08 646:0.08 647:0.08 649:0.08 650:0.08 651:0.08
+       two below    : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 5, under 0.9: 0, under 0.5: 0; the least 0.965, the middle 1.000 | by column x: 624:1.00 625:1.00 626:1.00 627:1.00 628:1.00 629:1.00 630:0.98 631:0.97 632:0.98 633:0.99 634:1.00 635:1.00 646:1.00 647:1.00 649:1.00 650:1.00 651:1.00
+       three below  : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 0, under 0.9: 0, under 0.5: 0; the least 1.000, the middle 1.000 | by column x: 624:1.00 625:1.00 626:1.00 627:1.00 628:1.00 629:1.00 630:1.00 631:1.00 632:1.00 633:1.00 634:1.00 635:1.00 646:1.00 647:1.00 649:1.00 650:1.00 651:1.00
+       four below   : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 0, under 0.9: 0, under 0.5: 0; the least 1.000, the middle 1.000 | by column x: 624:1.00 625:1.00 626:1.00 627:1.00 628:1.00 629:1.00 630:1.00 631:1.00 632:1.00 633:1.00 634:1.00 635:1.00 646:1.00 647:1.00 649:1.00 650:1.00 651:1.00
+   (2) the dark points of S92 that feed the px two below the line's row in a column of height 1: 1
+       1756 UPPER: columns x 629 630 631 632 633 634; greatest weight 4
+   (3) the dark points of S92 that feed the px three below: 0
+===== P00 (U4 with the placed pair's held still: green; its row y 365; columns of height 1: 19, of 2 or more: 9, of 0: 0)
+   (1) the share with S92 at the px of the 19 columns of height 1:
+       the line's px: px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 19, under 0.9: 19, under 0.5: 14; the least 0.078, the middle 0.080 | by column x: 625:0.87 626:0.77 627:0.70 628:0.66 629:0.54 630:0.35 631:0.16 632:0.08 633:0.08 634:0.08 635:0.08 636:0.08 639:0.11 640:0.08 646:0.08 647:0.08 649:0.08 650:0.08 651:0.08
+       two below    : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 9, under 0.9: 1, under 0.5: 0; the least 0.896, the middle 1.000 | by column x: 625:1.00 626:1.00 627:1.00 628:1.00 629:0.98 630:0.92 631:0.91 632:0.94 633:0.96 634:0.99 635:1.00 636:1.00 639:1.00 640:0.90 646:1.00 647:0.99 649:1.00 650:1.00 651:1.00
+       three below  : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 0, under 0.9: 0, under 0.5: 0; the least 1.000, the middle 1.000 | by column x: 625:1.00 626:1.00 627:1.00 628:1.00 629:1.00 630:1.00 631:1.00 632:1.00 633:1.00 634:1.00 635:1.00 636:1.00 639:1.00 640:1.00 646:1.00 647:1.00 649:1.00 650:1.00 651:1.00
+       four below   : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 0, under 0.9: 0, under 0.5: 0; the least 1.000, the middle 1.000 | by column x: 625:1.00 626:1.00 627:1.00 628:1.00 629:1.00 630:1.00 631:1.00 632:1.00 633:1.00 634:1.00 635:1.00 636:1.00 639:1.00 640:1.00 646:1.00 647:1.00 649:1.00 650:1.00 651:1.00
+   (2) the dark points of S92 that feed the px two below the line's row in a column of height 1: 8
+       1686 LOWER (the line's own): columns x 640; greatest weight 0
+       1756 UPPER: columns x 629 630 631 632 633 634; greatest weight 9
+       1770 UPPER (the line's own): columns x 640; greatest weight 4
+       1777 LOWER (the line's own): columns x 640; greatest weight 6
+       1852 UPPER (the line's own): columns x 651; greatest weight 0
+       1866 LOWER (the line's own): columns x 647; greatest weight 1
+       7331 LOWER (the line's own): columns x 640; greatest weight 0
+       7347 LOWER (the line's own): columns x 640; greatest weight 2
+   (3) the dark points of S92 that feed the px three below: 0
+===== B25 (U4 with the placed pair's held still: red; its row y 365; columns of height 1: 16, of 2 or more: 12, of 0: 0)
+   (1) the share with S92 at the px of the 16 columns of height 1:
+       the line's px: px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 16, under 0.9: 15, under 0.5: 11; the least 0.078, the middle 0.078 | by column x: 625:0.89 626:0.77 628:0.91 629:0.72 630:0.52 631:0.34 632:0.09 633:0.08 634:0.08 635:0.08 641:0.08 646:0.08 647:0.08 649:0.08 650:0.08 651:0.08
+       two below    : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 6, under 0.9: 4, under 0.5: 0; the least 0.512, the middle 1.000 | by column x: 625:1.00 626:1.00 628:0.78 629:0.63 630:0.51 631:0.56 632:1.00 633:1.00 634:1.00 635:1.00 641:0.96 646:1.00 647:1.00 649:1.00 650:1.00 651:1.00
+       three below  : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 1, under 0.9: 0, under 0.5: 0; the least 0.994, the middle 1.000 | by column x: 625:1.00 626:1.00 628:1.00 629:1.00 630:1.00 631:0.99 632:1.00 633:1.00 634:1.00 635:1.00 641:1.00 646:1.00 647:1.00 649:1.00 650:1.00 651:1.00
+       four below   : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 0, under 0.9: 0, under 0.5: 0; the least 1.000, the middle 1.000 | by column x: 625:1.00 626:1.00 628:1.00 629:1.00 630:1.00 631:1.00 632:1.00 633:1.00 634:1.00 635:1.00 641:1.00 646:1.00 647:1.00 649:1.00 650:1.00 651:1.00
+   (2) the dark points of S92 that feed the px two below the line's row in a column of height 1: 3
+       1756 UPPER: columns x 628 629 630 631 632; greatest weight 50
+       1764 UPPER (the line's own): columns x 629 630 631; greatest weight 5
+       1777 LOWER (the line's own): columns x 641; greatest weight 4
+   (3) the dark points of S92 that feed the px three below: 1
+       1756 UPPER: columns x 630 631; greatest weight 1
+===== B00 (U4 with the placed pair's held still: green; its row y 365; columns of height 1: 18, of 2 or more: 10, of 0: 0)
+   (1) the share with S92 at the px of the 18 columns of height 1:
+       the line's px: px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 18, under 0.9: 16, under 0.5: 12; the least 0.078, the middle 0.078 | by column x: 625:0.89 626:0.77 627:0.97 628:0.91 629:0.72 630:0.53 631:0.20 632:0.08 633:0.08 634:0.08 635:0.08 636:0.08 644:0.08 646:0.08 647:0.08 649:0.08 650:0.08 651:0.08
+       two below    : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 13, under 0.9: 5, under 0.5: 1; the least 0.419, the middle 0.982 | by column x: 625:1.00 626:1.00 627:0.85 628:0.74 629:0.55 630:0.42 631:0.97 632:0.98 633:0.99 634:1.00 635:1.00 636:1.00 644:0.83 646:0.94 647:0.98 649:1.00 650:1.00 651:0.98
+       three below  : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 1, under 0.9: 0, under 0.5: 0; the least 0.988, the middle 1.000 | by column x: 625:1.00 626:1.00 627:1.00 628:1.00 629:1.00 630:0.99 631:1.00 632:1.00 633:1.00 634:1.00 635:1.00 636:1.00 644:1.00 646:1.00 647:1.00 649:1.00 650:1.00 651:1.00
+       four below   : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 0, under 0.9: 0, under 0.5: 0; the least 1.000, the middle 1.000 | by column x: 625:1.00 626:1.00 627:1.00 628:1.00 629:1.00 630:1.00 631:1.00 632:1.00 633:1.00 634:1.00 635:1.00 636:1.00 644:1.00 646:1.00 647:1.00 649:1.00 650:1.00 651:1.00
+   (2) the dark points of S92 that feed the px two below the line's row in a column of height 1: 6
+       1686 LOWER (the line's own): columns x 644; greatest weight 0
+       1756 UPPER: columns x 627 628 629 630 631 632 633 634 635; greatest weight 56
+       1764 UPPER (the line's own): columns x 628 629 630; greatest weight 7
+       1852 UPPER (the line's own): columns x 650 651; greatest weight 2
+       1866 LOWER (the line's own): columns x 644 646 647; greatest weight 13
+       1867 LOWER (the line's own): columns x 644; greatest weight 5
+   (3) the dark points of S92 that feed the px three below: 1
+       1756 UPPER: columns x 630; greatest weight 1
+===== bare (U4 with the placed pair's held still: green; its row y 365; columns of height 1: 23, of 2 or more: 5, of 0: 0)
+   (1) the share with S92 at the px of the 23 columns of height 1:
+       the line's px: px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 22, under 0.9: 21, under 0.5: 19; the least 0.078, the middle 0.079 | by column x: 624:1.00 625:0.93 626:0.76 628:0.84 629:0.47 630:0.32 631:0.14 632:0.08 633:0.08 634:0.08 635:0.08 636:0.08 638:0.08 639:0.08 640:0.13 642:0.09 644:0.08 646:0.08 647:0.08 648:0.09 649:0.08 650:0.08 651:0.08
+       two below    : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 14, under 0.9: 5, under 0.5: 0; the least 0.615, the middle 0.993 | by column x: 624:1.00 625:1.00 626:1.00 628:0.68 629:0.99 630:0.93 631:0.88 632:0.90 633:0.92 634:0.96 635:1.00 636:0.99 638:1.00 639:1.00 640:1.00 642:0.78 644:0.62 646:1.00 647:1.00 648:1.00 649:0.94 650:0.96 651:0.92
+       three below  : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 0, under 0.9: 0, under 0.5: 0; the least 1.000, the middle 1.000 | by column x: 624:1.00 625:1.00 626:1.00 628:1.00 629:1.00 630:1.00 631:1.00 632:1.00 633:1.00 634:1.00 635:1.00 636:1.00 638:1.00 639:1.00 640:1.00 642:1.00 644:1.00 646:1.00 647:1.00 648:1.00 649:1.00 650:1.00 651:1.00
+       four below   : px the model does not hold (no point of the 168 feeds them): 0; share under 1.000: 0, under 0.9: 0, under 0.5: 0; the least 1.000, the middle 1.000 | by column x: 624:1.00 625:1.00 626:1.00 628:1.00 629:1.00 630:1.00 631:1.00 632:1.00 633:1.00 634:1.00 635:1.00 636:1.00 638:1.00 639:1.00 640:1.00 642:1.00 644:1.00 646:1.00 647:1.00 648:1.00 649:1.00 650:1.00 651:1.00
+   (2) the dark points of S92 that feed the px two below the line's row in a column of height 1: 11
+       1686 LOWER (the line's own): columns x 642 644; greatest weight 7
+       1756 UPPER: columns x 628 629 630 631 632 633 634 635; greatest weight 33
+       1764 UPPER (the line's own): columns x 628; greatest weight 1
+       1770 UPPER (the line's own): columns x 636; greatest weight 1
+       1777 LOWER (the line's own): columns x 642; greatest weight 18
+       1852 UPPER (the line's own): columns x 649 650 651; greatest weight 9
+       1866 LOWER (the line's own): columns x 644 649 650; greatest weight 15
+       1867 LOWER (the line's own): columns x 644; greatest weight 21
+       1874 UPPER (the line's own): columns x 649 650; greatest weight 4
+       7331 LOWER (the line's own): columns x 644; greatest weight 0
+       7362 LOWER (the line's own): columns x 644; greatest weight 1
+   (3) the dark points of S92 that feed the px three below: 0
+===== THE POINTS OF (2) AT P10, P00, B00 AND THE BARE REST TOGETHER: 12; by number: 1686 1756 1764 1770 1777 1852 1866 1867 1874 7331 7347 7362
+   of them the line's own: 11; by side: UPPER 5, LOWER 7, neither 0
+===== THE ROWS OF S92 LESS THOSE 12 POINTS (DARK 80, OUT of the 133: 53) by pictures I, A and B (rows that must stay green with the placed pair are marked by the fmt line)
+   C    I: row y 365 | R1 0.949 MET (bar 0.51) | R2 3.1 MET (green with the placed pair) | U1 10 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair) | columns of 1 or less 15, to spare 0 (S92 itself: U4 1.5 and 10, to spare -1; R1 0.949; R2 2.4)
+   C    A: row y 365 | R1 0.823 MET (bar 0.51) | R2 6.1 MET (green with the placed pair) | U1 21 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair) | columns of 1 or less 15, to spare 0 (S92 itself: U4 1.0 and 10, to spare 0; R1 0.823; R2 6.1)
+   C    B: row y 365 | R1 0.927 MET (bar 0.51) | R2 2.4 MET (green with the placed pair) | U1 8 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 4.0 and 7 NOT MET (red with the placed pair) | columns of 1 or less 4, to spare -11 (S92 itself: U4 4.0 and 7, to spare -12; R1 0.927; R2 2.4)
+   P20  I: row y 365 | R1 0.948 (no bar here) | R2 1.6 MET (green with the placed pair) | U1 8 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair) | columns of 1 or less 17, to spare 2 (S92 itself: U4 1.0 and 10, to spare 2; R1 0.948; R2 1.6)
+   P20  A: row y 365 | R1 0.826 (no bar here) | R2 5.9 MET (green with the placed pair) | U1 19 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair) | columns of 1 or less 16, to spare 1 (S92 itself: U4 1.0 and 10, to spare 1; R1 0.824; R2 5.9)
+   P20  B: row y 365 | R1 0.927 (no bar here) | R2 1.6 MET (green with the placed pair) | U1 7 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 3.5 and 7 NOT MET (red with the placed pair) | columns of 1 or less 8, to spare -7 (S92 itself: U4 3.5 and 7, to spare -7; R1 0.927; R2 1.6)
+   P10  I: row y 365 | R1 0.951 (no bar here) | R2 1.4 MET (green with the placed pair) | U1 8 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair) | columns of 1 or less 17, to spare 2 (S92 itself: U4 1.0 and 9, to spare 2; R1 0.950; R2 1.4)
+   P10  A: row y 365 | R1 0.834 (no bar here) | R2 5.1 MET (green with the placed pair) | U1 17 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair) | columns of 1 or less 17, to spare 2 (S92 itself: U4 1.0 and 9, to spare 2; R1 0.830; R2 5.1)
+   P10  B: row y 365 | R1 0.931 (no bar here) | R2 1.4 MET (green with the placed pair) | U1 8 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 4.5 and 7 NOT MET (green with the placed pair) | columns of 1 or less 9, to spare -6 (S92 itself: U4 5.0 and 7, to spare -7; R1 0.931; R2 1.4)
+   P00  I: row y 365 | R1 0.951 (no bar here) | R2 1.4 MET (green with the placed pair) | U1 5 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair) | columns of 1 or less 18, to spare 3 (S92 itself: U4 1.0 and 9, to spare 2; R1 0.948; R2 1.4)
+   P00  A: row y 365 | R1 0.834 (no bar here) | R2 5.1 MET (green with the placed pair) | U1 15 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair) | columns of 1 or less 18, to spare 3 (S92 itself: U4 1.0 and 10, to spare 3; R1 0.827; R2 5.1)
+   P00  B: row y 365 | R1 0.931 (no bar here) | R2 1.4 MET (green with the placed pair) | U1 5 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 4.5 and 7 NOT MET (green with the placed pair) | columns of 1 or less 12, to spare -3 (S92 itself: U4 5.0 and 7, to spare -5; R1 0.928; R2 1.4)
+   B25  I: row y 365 | R1 0.947 (no bar here) | R2 21.3 NOT MET (green with the placed pair) | U1 10 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 1 and 2.0 MET (red with the placed pair) | U4 1.0 and 9 MET (red with the placed pair) | columns of 1 or less 19, to spare 4 (S92 itself: U4 1.0 and 10, to spare 3; R1 0.946; R2 3.8)
+   B25  A: row y 365 | R1 0.819 (no bar here) | R2 15.3 MET (green with the placed pair) | U1 19 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair) | columns of 1 or less 16, to spare 1 (S92 itself: U4 1.0 and 10, to spare 2; R1 0.819; R2 5.1)
+   B25  B: row y 365 | R1 0.922 (no bar here) | R2 5.3 MET (green with the placed pair) | U1 8 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 5.0 and 7 NOT MET (red with the placed pair) | columns of 1 or less 5, to spare -10 (S92 itself: U4 5.0 and 7, to spare -11; R1 0.925; R2 1.6)
+   B00  I: row y 365 | R1 0.952 (no bar here) | R2 8.3 MET (green with the placed pair) | U1 8 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair) | columns of 1 or less 19, to spare 4 (S92 itself: U4 1.0 and 9, to spare 4; R1 0.950; R2 1.4)
+   B00  A: row y 365 | R1 0.811 (no bar here) | R2 7.5 MET (green with the placed pair) | U1 17 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair) | columns of 1 or less 18, to spare 3 (S92 itself: U4 1.0 and 9, to spare 3; R1 0.827; R2 5.4)
+   B00  B: row y 365 | R1 0.922 (no bar here) | R2 1.9 MET (green with the placed pair) | U1 7 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 4.0 and 7 NOT MET (green with the placed pair) | columns of 1 or less 11, to spare -4 (S92 itself: U4 4.0 and 7, to spare -5; R1 0.932; R2 1.4)
+   bare I: row y 365 | R1 0.961 MET (bar 0.484) | R2 1.0 MET (green with the placed pair) | U1 5 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair) | columns of 1 or less 20, to spare 5 (S92 itself: U4 1.0 and 9, to spare 6; R1 0.957; R2 1.0)
+   bare A: row y 365 | R1 0.849 MET (bar 0.484) | R2 4.2 MET (green with the placed pair) | U1 10 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 4 and 2.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair) | columns of 1 or less 23, to spare 8 (S92 itself: U4 1.0 and 9, to spare 9; R1 0.841; R2 4.2)
+   bare B: row y 365 | R1 0.950 MET (bar 0.484) | R2 1.0 MET (green with the placed pair) | U1 5 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.5 and 8 NOT MET (green with the placed pair) | columns of 1 or less 14, to spare -1 (S92 itself: U4 1.5 and 8, to spare -1; R1 0.947; R2 1.0)
+ended after 11 s; peak memory 504 MB
