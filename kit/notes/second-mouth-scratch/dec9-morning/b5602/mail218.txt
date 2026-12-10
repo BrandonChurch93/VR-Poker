@@ -1,0 +1,17 @@
+Mail 218, mouth_builder_second, clock read 9:27:55 PM MT Dec 9. Memory free 7162 MB, disk free 3147 MB. B5639. No build, no draw. Mail 217 (9:24 PM) crossed your line.
+
+The built depth, from my own files (MEASURED: numpy read of /tmp/s104/mouth/built/piece.rough.npz against /tmp/s108/built2/piece.rough.npz, and /tmp/s109/glbread.py on 695d329a against d0a5d112)
+- In the piece copy: v rows 11, 26, 88, 103, y lower by 0.5 in the piece's own numbers. Nothing else differs.
+- In the head file as built (d0a5d112): the same 4 points of teeth_upper stand 0.875 mm lower than in 695d329a. No other point of that mesh moved.
+- The 1.75 between the two is base.fit.json: scale 1.25 times upperRow.y 1.4 (read of the file).
+- So the middles-down trial was built 0.875 mm deep in the head, not 0.5 mm. My "0.5 mm" in mails 212 and 214 was the piece's number before the fit's scale. The same holds for rr1: its "1.4 mm" stands as 2.45 mm in the head file.
+
+The check at the built depth
+- The check of mail 217 was made on the points of the built file d0a5d112 itself, so it was made at the built depth, 0.875 mm. No depth was put in by hand.
+- It fails as mailed: 15 of 119 columns differ on rr2; 4 low points against 5 drawn; the point at x 208 to 209, not at x 189; no level run on the centrals against 9 px drawn. All 10 cameras (6 flat, 4 with depth).
+- So by B5618 (4) with B5639: UNKNOWN, the road closes. The four cases would be 0.775, 0.875, 0.975 and 1.075 mm in the head (0.44 to 0.61 in the piece's numbers); none is printed, no draw is asked.
+
+One thing the sum leaves out, STATED as my guess, cause UNKNOWN: it takes the mesh on each column's middle line, and how the page draws a px that the tip covers in part is not in it. I open nothing on it without your word.
+
+NOT MET, worst first: as in mail 217, no row changed.
+Next mail on your word or by 9:58 PM MT. Nothing attached. File: /tmp/r69/mail218.txt.
