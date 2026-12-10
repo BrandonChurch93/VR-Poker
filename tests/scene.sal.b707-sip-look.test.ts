@@ -10,8 +10,14 @@ import { startNight } from "../src/capture/worldtake";
 import { config, clockNumbers } from "../src/core/config";
 import glassSteps from "../src/scenes/sal/built/glass.json";
 import { seatSal, SIP_LOOK_EASE_STEPS, sipLookWeight, type BuiltSal } from "../src/scenes/sal/built/man";
-import { BEFORES_MOST, BEFORES_STEPS, beforesAfterStart } from "../src/scenes/sal/puppet/system";
-import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { BEFORES_LONG_STEPS, BEFORES_MOST, BEFORES_STEPS, beforesAfterStart } from "../src/scenes/sal/puppet/system";
+import { builtOnDisk, joinFromDisk, lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { joinVince, seatVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { headOf } from "../src/faces/head";
 import { placeOf, TABLE } from "../src/scenes/table/layout";
 import { kindOf } from "../src/scenes/table/kinds";
 import { system as tableSystem } from "../src/scenes/table";
@@ -134,8 +140,6 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
   let sharedClipMan: BuiltSal | null = null;
   let tableReady = false;
   const seedRuns = new Map<number, SeedRunState>();
-  /** The longest list of `befores` on any man's slice, by night: read on every puppet step the rows below walk. */
-  const longestBefores = new Map<number, { most: number; man: string; tick: number; over: boolean }>();
 
   beforeAll(async () => {
     if (!there) return;
@@ -236,13 +240,6 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
           while (!world.game.over && (part.endTick === null || world.tick < part.endTick)) {
             run.night.engine.step(k);
             run.stepCount++;
-            const longest = longestBefores.get(seed) ?? { most: 0, man: "", tick: -1, over: false };
-            for (const [name, slice] of Object.entries(world.men)) {
-              const n = (slice as { befores?: readonly unknown[] }).befores?.length ?? 0;
-              if (n > longest.most) Object.assign(longest, { most: n, man: name, tick: world.tick });
-            }
-            longest.over = world.game.over;
-            longestBefores.set(seed, longest);
             const sal = world.men.Sal;
             const isSipAction = sal.action === "sip";
             if (isSipAction) run.postSipTail = 90;
@@ -373,22 +370,127 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
   }
 
   // The lead's B2476 (3), Dec 7, 2026: `befores` holds 16 starts at the most (`BEFORES_MOST`). By his B2622 (1)
-  // the rule no longer throws where a 17th would have to be kept (a player's knocking reached it, and the
-  // game's own step must not throw): it keeps the newest 16 and the oldest goes
-  // (tests/scene.sal.befores-knocks). This row reads how long the list ever is on the nights the
-  // rows above walk to their end (seeds 1987, 2 and 3, every man's slice on every puppet step): under 16.
-  built("the longest list of befores in the three nights is under the most it may hold (16)", () => {
-    const said: string[] = [];
-    for (const { seed } of SEED_PARTS) {
-      const longest = longestBefores.get(seed);
-      expect(longest, `seed ${seed}: the rows above walked the night`).toBeDefined();
-      expect(longest!.over, `seed ${seed}: walked to its end`).toBe(true);
-      expect(longest!.most, `seed ${seed}: a list was read`).toBeGreaterThan(0);
-      expect(longest!.most, `seed ${seed}: the longest list, ${longest!.man} at tick ${longest!.tick}`).toBeLessThan(BEFORES_MOST);
-      said.push(`seed ${seed} ${longest!.most} starts (${longest!.man}, first at tick ${longest!.tick})`);
-    }
-    console.log(`MEASURED befores, the longest list in the three nights, every man, every puppet step: ${said.join("; ")}; the most it may hold ${BEFORES_MOST}`);
-  });
+  // the rule no longer throws where a 17th would have to be kept: it keeps the newest 16 and the oldest goes
+  // (tests/scene.sal.befores-knocks). This row read how long the list ever is on the three nights: under 16.
+  // The lead's B5479 (1), Dec 9, 2026: the bar becomes the thing itself. Donnie's own count (46 puppet steps,
+  // src/scenes/donnie/character.ts) fills his list with starts of his business that carry nothing (seed 3: 16
+  // at tick 52120, 19 with no most), so the length is not what an eye could see. What an eye could see is a
+  // bone moved by a start that the most let go. So: the three nights are played again here; on every tick
+  // each man's list is written a second time by the same rule with NO most (the row checks its own writing
+  // against the game's wherever the game's list is not full); on every puppet step each built man (rough) is
+  // drawn twice, by two men of his own, one handed the world as it stands and one handed his slice with the
+  // lists of no most: both wrists, both holds and the head the same to 0.1 mm. The longest lists are
+  // printed, not barred.
+  built(
+    "no start the most (16) lets go moves a built man: three nights, each man drawn with the game's list and with no most, wrists, holds and head the same to 0.1 mm on every puppet step (rough)",
+    async () => {
+      type Before = { since: number; action: string; variant: number };
+      type Slice = { action: string; actionSince: number; before: Before | null; befores: Before[]; beforesLong: Before[] };
+      interface Drawer { root: THREE.Object3D; bones: readonly THREE.Object3D[]; body: { holds: { L: THREE.Object3D; R: THREE.Object3D } }; drawAt(world: unknown, tick: number): unknown }
+      const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
+      const held = new Map<string, unknown>();
+      const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+      const makeSal = async (): Promise<Drawer> => { const m = await joinFromDisk("rough"); seatSal(m, config); return m as unknown as Drawer; };
+      const makeVince = async (): Promise<Drawer> => {
+        const b = await parseGlb(repoPath("public", "assets", "men", "vince-body.rough.glb"));
+        const h = await parseGlb(repoPath("public", "assets", "men", "vince-head.rough.glb"));
+        const m = joinVince({ config, body: b.scene, animations: b.animations, tier: "rough", head: headOf("Vince", "rough", h.scene), lines } as never);
+        seatVince(m, config);
+        return m as unknown as Drawer;
+      };
+      const makeDonnie = async (): Promise<Drawer> => {
+        const b = await parseGlb(repoPath("public", "assets", "men", "donnie-body.rough.glb"));
+        const h = await parseGlb(repoPath("public", "assets", "men", "donnie-head.rough.glb"));
+        const m = joinDonnie({ config, body: b.scene, animations: b.animations, head: headOf("Donnie", "rough", h.scene), lines } as never);
+        seatDonnie(m, config);
+        return m as unknown as Drawer;
+      };
+      const MEN = [
+        { name: "Sal", keep: SAL.beforesKeepSteps ?? BEFORES_STEPS, own: await makeSal(), bare: await makeSal() },
+        { name: "Vince", keep: VINCE.beforesKeepSteps ?? BEFORES_STEPS, own: await makeVince(), bare: await makeVince() },
+        { name: "Donnie", keep: DONNIE.beforesKeepSteps ?? BEFORES_STEPS, own: await makeDonnie(), bare: await makeDonnie() },
+      ] as const;
+      const POINTS = ["hand_R", "hand_L", "head", "hold R", "hold L"] as const;
+      const pointsOf = (m: Drawer): THREE.Object3D[] => {
+        const bone = (n: string): THREE.Object3D => { const o = m.bones.find((x) => x.name === n); if (!o) throw new Error(`no bone named ${n}`); return o; };
+        return [bone("hand_R"), bone("hand_L"), bone("head"), m.body.holds.R, m.body.holds.L];
+      };
+      const at = MEN.map((m) => ({ own: pointsOf(m.own), bare: pointsOf(m.bare) }));
+      const a = new THREE.Vector3();
+      const b = new THREE.Vector3();
+      // `beforesAfterStart` (src/scenes/sal/puppet/system.ts) with its one line of the most left out.
+      const noMost = (starts: readonly Before[], T: number, keepSteps: number): Before[] => {
+        const list: Before[] = [];
+        let above = T;
+        for (const s of starts) {
+          list.push(s);
+          if (above - s.since >= keepSteps * k) break;
+          above = s.since;
+        }
+        return list;
+      };
+      const said: string[] = [];
+      let worstMm = 0;
+      let worstAt = "";
+      let stepsDiffer = 0;
+      let stepsDrawn = 0;
+      for (const { seed } of SEED_PARTS) {
+        const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+        const world = night.engine.world;
+        const bare = MEN.map(() => ({ list: [] as Before[], long: [] as Before[], key: "", bitten: false, mostOwn: 0, mostBare: 0, tickBare: -1, differ: 0, mm: 0, mmAt: "" }));
+        while (!world.game.over) {
+          for (let n = 0; n < k && !world.game.over; n++) {
+            night.engine.step(1);
+            MEN.forEach((m, i) => {
+              const s = world.men[m.name] as unknown as Slice;
+              const sh = bare[i]!;
+              const key = s.before ? `${s.before.action} ${s.before.variant} ${s.before.since}` : "";
+              if (key === sh.key || !s.before) return;
+              sh.key = key;
+              const T = s.actionSince;
+              sh.list = noMost([s.before, ...sh.list], T, m.keep);
+              const long: Before[] = [];
+              for (const x of [s.before, ...sh.long]) {
+                long.push(x);
+                if (long.length >= sh.list.length && T - x.since >= BEFORES_LONG_STEPS * k) break;
+              }
+              sh.long = long;
+              // The row's own writing against the game's: the game's list is this one's newest BEFORES_MOST.
+              expect(s.befores, `seed ${seed} ${m.name} tick ${world.tick}: the game's list is the newest ${BEFORES_MOST} of the list with no most`).toEqual(sh.list.slice(0, BEFORES_MOST));
+              // The long list: the same, until the most first bites; from there the game's is the head of this one.
+              if (sh.list.length > BEFORES_MOST) sh.bitten = true;
+              expect(s.beforesLong, `seed ${seed} ${m.name} tick ${world.tick}: the long list`).toEqual(sh.bitten ? sh.long.slice(0, s.beforesLong.length) : sh.long);
+              if (s.befores.length > sh.mostOwn) sh.mostOwn = s.befores.length;
+              if (sh.list.length > sh.mostBare) { sh.mostBare = sh.list.length; sh.tickBare = world.tick; }
+            });
+          }
+          MEN.forEach((m, i) => {
+            const s = world.men[m.name] as unknown as Slice;
+            const sh = bare[i]!;
+            const differs = sh.list.length !== s.befores.length || sh.long.length !== s.beforesLong.length;
+            if (differs) { sh.differ++; stepsDiffer++; }
+            m.own.drawAt(world, world.tick);
+            m.own.root.updateMatrixWorld(true);
+            m.bare.drawAt(differs ? { ...world, men: { ...world.men, [m.name]: { ...s, befores: sh.list, beforesLong: sh.long } } } : world, world.tick);
+            m.bare.root.updateMatrixWorld(true);
+            stepsDrawn++;
+            for (let p = 0; p < POINTS.length; p++) {
+              const mm = at[i]!.own[p]!.getWorldPosition(a).distanceTo(at[i]!.bare[p]!.getWorldPosition(b)) * 1000;
+              if (mm > sh.mm) { sh.mm = mm; sh.mmAt = `${POINTS[p]} at tick ${world.tick}`; }
+            }
+          });
+        }
+        MEN.forEach((m, i) => {
+          const sh = bare[i]!;
+          said.push(`seed ${seed} ${m.name}: longest ${sh.mostOwn}, with no most ${sh.mostBare}${sh.mostBare > BEFORES_MOST ? ` (that length first at tick ${sh.tickBare})` : ""}, the two lists differ on ${sh.differ} puppet steps, the farthest apart ${sh.mm.toFixed(3)} mm${sh.mm > 0 ? ` (${sh.mmAt})` : ""}`);
+          if (sh.mm > worstMm) { worstMm = sh.mm; worstAt = `seed ${seed} ${m.name} ${sh.mmAt}`; }
+        });
+      }
+      console.log(`MEASURED befores, the three nights, every man drawn twice on every puppet step (rough; ${stepsDrawn} draws of two, the lists differing on ${stepsDiffer}); the most ${BEFORES_MOST}: ${said.join("; ")}`);
+      expect(worstMm, `the farthest a wrist, a hold or the head is drawn from where it is drawn with no most (${worstAt})`).toBeLessThanOrEqual(0.1);
+    },
+    900_000,
+  );
 
   // B2622 (1): starts one puppet step apart, each begun inside the mix of the one before: 16 are kept, and
   // where a 17th would have to be kept the rule keeps the newest 16 (it threw there till B2622).
