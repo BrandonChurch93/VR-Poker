@@ -1,0 +1,77 @@
+// A reading tool of table_builder_twenty's, no bar (the lead's B5484 (3)): a stack of the pot in the player's
+// hand, on the code as it is. The world alone, the made-up player playing, no man built. ZZ_SEED's night is
+// played twice. On the first tick the pot holds ZZ_MIN pieces or more, all at rest, printed: what the hands'
+// port answers near the pot's piece nearest the seat, what the table's grabbable answers, what the table's
+// hold answers. Night A: the hand keeps it (a grip 150 mm up, 250 mm toward the seat) and the night goes on.
+// Night B: after ZZ_KEEP ticks the hand lets it go there, standing still. For each: every change of the piece's
+// state, every row told of it, the pot's happenings, and at the hand's end the game's dollars of each seat
+// beside the dollars of the money that is each seat's on the table.
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
+import { tablePort } from "../src/hands/table-port";
+import { carry, grabbable, hold, release } from "../src/scenes/table/queries";
+import { dollarsWorth, isMoney, moneyOf, potOf } from "../src/scenes/table/money";
+import type { Thing } from "../src/core/world";
+
+const SEATS = ["You", "Sal", "Vince", "Donnie"] as const;
+it("potgrab", { timeout: 900_000 }, async () => {
+  await readTheList();
+  const seed = Number(process.env.ZZ_SEED ?? 2), min = Number(process.env.ZZ_MIN ?? 6), keep = Number(process.env.ZZ_KEEP ?? 40);
+  for (const mode of ["A keeps it", "B lets it go"]) {
+    const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    const things = world.things;
+    const out: string[] = [];
+    let at = -1, id = "", was = "", ended = 0, endTick = -1;
+    const grip = { p: [0, 0, 0] as [number, number, number], q: [0, 0, 0, 1] as [number, number, number, number] };
+    const byId = () => (things.list as Thing[]).find((t) => t && t.id === id)!;
+    const say = (k: Thing) => `where ${k.where}, held by ${String(k.heldBy)}, path ${k.data?.path === true}, asleep ${k.asleep}, owner ${String(k.owner)}, spot ${String(k.data?.spot)}, pile ${String(k.data?.pile)}, at (${k.p.map((x) => (x * 1000).toFixed(1)).join(", ")})`;
+    const money = () => SEATS.map((s) => `${s} ${moneyOf(things, s).reduce((sum, t) => sum + dollarsWorth(t), 0)}`).join(", ") + `, the pot ${potOf(things).reduce((sum, t) => sum + dollarsWorth(t), 0)}, in a hand ${(things.list as Thing[]).filter((t) => t && isMoney(t) && t.heldBy !== null).reduce((sum, t) => sum + dollarsWorth(t), 0)}`;
+    for (let i = 0; i < 400000 && !world.game.over; i++) {
+      n.engine.step(1);
+      const tick = world.tick;
+      if (at < 0) {
+        const pot = potOf(things);
+        if (pot.length < min || pot.some((t) => t.where !== "table" || t.data.path === true || !t.asleep)) continue;
+        if ((things.list as Thing[]).some((t) => t && t.kind === "keys" && t.data?.spot === "pot")) continue;
+        at = tick;
+        const k = pot.slice().sort((a, b) => b.p[2] - a.p[2] || (a.id < b.id ? -1 : 1))[0]!;
+        id = k.id;
+        out.push(`  tick ${tick}: the pot holds ${pot.length} pieces at rest; the nearest to the seat ${id}: ${say(k)}`);
+        out.push(`  tick ${tick}: the table's money, dollars: ${money()}`);
+        const point: [number, number, number] = [k.p[0], k.p[1] + 0.01, k.p[2]];
+        const near = tablePort.near(world, point, 0.2, "right");
+        const mine = near.find((s) => s.id === id);
+        out.push(`  tick ${tick}: the hands' port near (reach 0.2 m, right): ${near.length} things, pieces of the pot among them ${near.filter((s) => pot.some((t) => t.id === s.id)).length}, this piece ${mine ? "YES" : "NO"}${mine ? `, owner on the shape ${String((mine as { owner?: unknown }).owner)}` : ""}`);
+        out.push(`  tick ${tick}: the table's grabbable at 10 mm over it: ${grabbable(things, point).slice(0, 4).map((x) => `${x.id} ${(x.distance * 1000).toFixed(1)} mm grip ${x.grip}`).join("; ")}`);
+        grip.p = [0, k.p[1] + 0.15, 0.25];
+        const ok = hold(things, id, "right", grip);
+        out.push(`  tick ${tick}: the table's hold(${id}, right) answers ${ok}; AFTER: ${say(k)}; the pot now ${potOf(things).length} pieces`);
+        out.push(`  tick ${tick}: the table's money, dollars: ${money()}`);
+        was = say(k).replace(/, at .*/, "");
+        continue;
+      }
+      const k = byId();
+      if (k && k.heldBy === "right" && k.where === "hand") {
+        if (mode.startsWith("B") && tick === at + keep) {
+          release(things, id, [0, 0, 0]);
+          out.push(`  tick ${tick}: LET GO standing still: ${say(k)}`);
+        } else carry(things, id, "right", grip);
+      }
+      for (const h of world.game.happenings as { kind: string }[]) if (["pot_ended", "pot_pushed", "hand_ended", "move_refused"].includes(h.kind) && ended < 2) out.push(`  tick ${tick}: HAPPENING ${JSON.stringify(h).slice(0, 330)}`);
+      for (const h of world.game.happenings as { kind: string }[]) if (h.kind === "hand_ended") { ended++; if (ended === 1) endTick = tick; }
+      for (const h of things.happened as { what: string; id?: string }[]) if (h.id === id) out.push(`  tick ${tick}: TOLD ${JSON.stringify(h).slice(0, 200)}`);
+      if (k) {
+        const state = say(k).replace(/, at .*/, "");
+        if (state !== was) { out.push(`  tick ${tick}: ${say(k)}`); was = state; }
+      }
+      if (endTick >= 0 && tick === endTick + 300) {
+        out.push(`  tick ${tick} (300 after the hand's end): ${k ? say(k) : "the piece is gone"}`);
+        out.push(`  tick ${tick}: the table's money, dollars: ${money()}`);
+      }
+      if (ended >= 2 && tick > endTick + 300) break;
+    }
+    console.log(`POTGRAB seed ${seed}, night ${mode}: taken on tick ${at}\n${out.slice(0, 60).join("\n")}`);
+  }
+});

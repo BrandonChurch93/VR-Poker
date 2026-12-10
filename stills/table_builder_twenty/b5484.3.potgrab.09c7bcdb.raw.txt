@@ -1,0 +1,68 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_potgrab.test.ts > potgrab
+POTGRAB seed 2, night A keeps it: taken on tick 11057
+  tick 11057: the pot holds 7 pieces at rest; the nearest to the seat stack.You.12: where table, held by null, path false, asleep true, owner null, spot pot, pile -1, at (10.7, 749.0, 29.3)
+  tick 11057: the table's money, dollars: You 180, Sal 200, Vince 170, Donnie 180, the pot 70, in a hand 0
+  tick 11057: the hands' port near (reach 0.2 m, right): 12 things, pieces of the pot among them 7, this piece YES, owner on the shape null
+  tick 11057: the table's grabbable at 10 mm over it: stack.Vince.12 0.8 mm grip banded stack; stack.You.12 7.0 mm grip banded stack; stack.Vince.13 9.6 mm grip banded stack; stack.Sal.14 11.0 mm grip banded stack
+  tick 11057: the table's hold(stack.You.12, right) answers true; AFTER: where hand, held by right, path false, asleep false, owner null, spot pot, pile -1, at (0.0, 899.0, 250.0); the pot now 7 pieces
+  tick 11057: the table's money, dollars: You 180, Sal 200, Vince 170, Donnie 180, the pot 70, in a hand 10
+  tick 11519: HAPPENING {"kind":"move_refused","tried":"knock","reason":"knock_facing_a_bet","words":"a knock is a check, and there is a bet to answer: it is still his turn","tick":11518,"hand":2}
+  tick 15111: HAPPENING {"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":34,"potDollars":340,"shares":{"You":34},"oddStacksLeft":0,"putInStacks":{"Donnie":9,"You":9,"Vince":9,"Sal":7},"lostAtTheEnd":["Donnie","Vince"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"pair","winnerStr
+  tick 15661: HAPPENING {"kind":"pot_pushed","to":["You"],"tick":15660,"hand":2}
+  tick 15662: where air, held by null, path true, asleep false, owner You, spot pile, pile 1, at (0.0, 899.0, 250.0)
+  tick 15692: TOLD {"what":"landed","id":"stack.You.12","at":[-0.2732041653823108,0.761,0.3442663587313145],"speed":0,"on":"felt"}
+  tick 15692: where table, held by null, path false, asleep true, owner You, spot pile, pile 1, at (-273.2, 761.0, 344.3)
+  tick 15781: HAPPENING {"kind":"hand_ended","dollarsAfter":{"Donnie":100,"You":440,"Vince":100,"Sal":160},"tick":15780,"hand":2}
+  tick 16081 (300 after the hand's end): where table, held by null, path false, asleep true, owner You, spot pile, pile 1, at (-273.2, 761.0, 344.3)
+  tick 16081: the table's money, dollars: You 440, Sal 160, Vince 90, Donnie 90, the pot 20, in a hand 0
+  tick 21482: HAPPENING {"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["Donnie"],"potStacks":14,"potDollars":140,"shares":{"Donnie":14},"oddStacksLeft":0,"putInStacks":{"Donnie":5,"You":5,"Vince":1,"Sal":3},"lostAtTheEnd":["You"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStre
+  tick 22566: HAPPENING {"kind":"pot_pushed","to":["Donnie"],"tick":22565,"hand":3}
+  tick 22686: HAPPENING {"kind":"hand_ended","dollarsAfter":{"Donnie":190,"You":390,"Vince":90,"Sal":130},"tick":22685,"hand":3}
+POTGRAB seed 2, night B lets it go: taken on tick 11057
+  tick 11057: the pot holds 7 pieces at rest; the nearest to the seat stack.You.12: where table, held by null, path false, asleep true, owner null, spot pot, pile -1, at (10.7, 749.0, 29.3)
+  tick 11057: the table's money, dollars: You 180, Sal 200, Vince 170, Donnie 180, the pot 70, in a hand 0
+  tick 11057: the hands' port near (reach 0.2 m, right): 12 things, pieces of the pot among them 7, this piece YES, owner on the shape null
+  tick 11057: the table's grabbable at 10 mm over it: stack.Vince.12 0.8 mm grip banded stack; stack.You.12 7.0 mm grip banded stack; stack.Vince.13 9.6 mm grip banded stack; stack.Sal.14 11.0 mm grip banded stack
+  tick 11057: the table's hold(stack.You.12, right) answers true; AFTER: where hand, held by right, path false, asleep false, owner null, spot pot, pile -1, at (0.0, 899.0, 250.0); the pot now 7 pieces
+  tick 11057: the table's money, dollars: You 180, Sal 200, Vince 170, Donnie 180, the pot 70, in a hand 10
+  tick 11097: LET GO standing still: where air, held by null, path false, asleep false, owner null, spot pot, pile -1, at (0.0, 899.0, 250.0)
+  tick 11097: where air, held by null, path false, asleep false, owner null, spot pot, pile -1, at (0.0, 899.0, 250.0)
+  tick 11109: TOLD {"what":"landed","id":"stack.You.12","at":[0,0.743,0.25],"speed":1.60687171956776,"on":"felt"}
+  tick 11109: where table, held by null, path false, asleep false, owner null, spot pot, pile -1, at (0.0, 744.0, 252.5)
+  tick 11141: where table, held by null, path false, asleep true, owner null, spot pot, pile -1, at (0.0, 743.3, 383.0)
+  tick 11519: HAPPENING {"kind":"move_refused","tried":"knock","reason":"knock_facing_a_bet","words":"a knock is a check, and there is a bet to answer: it is still his turn","tick":11518,"hand":2}
+  tick 12558: where table, held by null, path false, asleep false, owner null, spot pot, pile -1, at (0.0, 743.3, 383.0)
+  tick 12564: where table, held by null, path false, asleep true, owner null, spot pot, pile -1, at (0.0, 743.0, 383.0)
+  tick 12629: where table, held by null, path false, asleep false, owner null, spot pot, pile -1, at (0.0, 743.0, 383.0)
+  tick 12635: where table, held by null, path false, asleep true, owner null, spot pot, pile -1, at (0.0, 743.3, 383.0)
+  tick 15111: HAPPENING {"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":34,"potDollars":340,"shares":{"You":34},"oddStacksLeft":0,"putInStacks":{"Donnie":9,"You":9,"Vince":9,"Sal":7},"lostAtTheEnd":["Donnie","Vince"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"pair","winnerStr
+  tick 15661: HAPPENING {"kind":"pot_pushed","to":["You"],"tick":15660,"hand":2}
+  tick 15662: where table, held by null, path true, asleep false, owner You, spot pile, pile 1, at (0.0, 743.3, 383.0)
+  tick 15759: where air, held by null, path true, asleep false, owner You, spot pile, pile 1, at (-15.7, 764.8, 380.8)
+  tick 15781: HAPPENING {"kind":"hand_ended","dollarsAfter":{"Donnie":100,"You":440,"Vince":100,"Sal":160},"tick":15780,"hand":2}
+  tick 15788: TOLD {"what":"landed","id":"stack.You.12","at":[-0.2732041653823108,0.8450000000000001,0.3442663587313145],"speed":0,"on":"felt"}
+  tick 15788: where table, held by null, path false, asleep true, owner You, spot pile, pile 1, at (-273.2, 845.0, 344.3)
+  tick 16081 (300 after the hand's end): where table, held by null, path false, asleep true, owner You, spot pile, pile 1, at (-273.2, 845.0, 344.3)
+  tick 16081: the table's money, dollars: You 440, Sal 160, Vince 90, Donnie 90, the pot 20, in a hand 0
+  tick 20949: where table, held by null, path true, asleep false, owner null, spot pot, pile -1, at (-273.2, 845.0, 344.3)
+  tick 20953: where air, held by null, path true, asleep false, owner null, spot pot, pile -1, at (-259.9, 858.6, 324.4)
+  tick 20982: TOLD {"what":"landed","id":"stack.You.12","at":[-0.061436082299668265,0.779,0.027597242464934557],"speed":0,"on":"felt"}
+  tick 20982: where table, held by null, path false, asleep true, owner null, spot pot, pile -1, at (-61.4, 779.0, 27.6)
+  tick 21482: HAPPENING {"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["Donnie"],"potStacks":14,"potDollars":140,"shares":{"Donnie":14},"oddStacksLeft":0,"putInStacks":{"Donnie":5,"You":5,"Vince":1,"Sal":3},"lostAtTheEnd":["You"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStre
+  tick 22566: HAPPENING {"kind":"pot_pushed","to":["Donnie"],"tick":22565,"hand":3}
+  tick 22567: where air, held by null, path true, asleep false, owner Donnie, spot pile, pile 1, at (-61.4, 779.0, 27.6)
+  tick 22597: TOLD {"what":"landed","id":"stack.You.12","at":[0.3888285143785179,0.743,0.07241225724667312],"speed":0,"on":"felt"}
+  tick 22597: where table, held by null, path false, asleep true, owner Donnie, spot pile, pile 1, at (388.8, 743.0, 72.4)
+  tick 22686: HAPPENING {"kind":"hand_ended","dollarsAfter":{"Donnie":190,"You":390,"Vince":90,"Sal":130},"tick":22685,"hand":3}
+
+ ✓ |unit| tests/zz_potgrab.test.ts (1 test) 9736ms
+   ✓ potgrab  9734ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:04:17
+   Duration  12.00s (transform 1.58s, setup 0ms, import 2.08s, tests 9.74s, environment 0ms)
+
