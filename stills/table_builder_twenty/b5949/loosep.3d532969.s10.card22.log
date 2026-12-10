@@ -1,0 +1,63 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_loosep.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 10, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+ZZP card.22 tick 99345: step 0.0 mm; drawn (495.7, 883.9, 149.5); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99346: step 0.0 mm; drawn (495.7, 883.9, 149.5); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99347: step 0.0 mm; drawn (495.7, 883.9, 149.5); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99348: step 0.5 mm; drawn (495.8, 883.5, 149.4); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99349: step 0.0 mm; drawn (495.8, 883.5, 149.4); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99350: step 0.0 mm; drawn (495.8, 883.5, 149.4); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99351: step 0.0 mm; drawn (495.8, 883.5, 149.4); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99352: step 0.5 mm; drawn (495.8, 883.0, 149.1); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99353: step 0.0 mm; drawn (495.8, 883.0, 149.1); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99354: step 0.0 mm; drawn (495.8, 883.0, 149.1); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99355: step 0.0 mm; drawn (495.8, 883.0, 149.1); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99356: step 45.3 mm; drawn (454.2, 867.8, 158.1); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99357: step 0.0 mm; drawn (454.2, 867.8, 158.1); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99358: step 0.0 mm; drawn (454.2, 867.8, 158.1); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99359: step 0.0 mm; drawn (454.2, 867.8, 158.1); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99360: step 61.1 mm; drawn (399.2, 842.8, 149.0); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99361: step 24.3 mm; drawn (386.1, 833.4, 130.8); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99362: step 24.3 mm; drawn (373.0, 824.1, 112.6); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99363: step 24.3 mm; drawn (359.9, 814.8, 94.4); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99364: step 44.0 mm; drawn (322.2, 795.9, 81.8); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99365: step 22.7 mm; drawn (312.6, 787.9, 62.8); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99366: step 22.7 mm; drawn (303.0, 780.0, 43.8); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99367: step 22.7 mm; drawn (293.4, 772.0, 24.9); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99368: step 28.8 mm; drawn (273.1, 759.7, 8.4); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99369: step 21.7 mm; drawn (267.1, 753.2, -11.4); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99370: step 21.7 mm; drawn (261.0, 746.7, -31.2); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99371: step 21.7 mm; drawn (255.0, 740.1, -51.0); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+ZZP card.22 tick 99372: step 0.0 mm; drawn (255.0, 740.1, -51.0); world (461.0, 999.0, -29.2); onmove null; steps null; stamp undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined; fan undefined/undefined at undefined seat undefined fanD (NaN, NaN, NaN) from (147.8, 821.6, -305.6) mvF (NaN, NaN, NaN); path no; man 
+
+ ❯ |unit| tests/zz_loosep.test.ts (1 test | 1 failed) 314352ms
+     × rough, the whole night of seed 10, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer 314350ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_loosep.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 10, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+AssertionError: the night was played to its end: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/zz_loosep.test.ts:239:66
+    237|         holdWas = holdNow;
+    238|       }
+    239|       expect(world.game.over, "the night was played to its end").toBe(…
+       |                                                                  ^
+    240|       const named = [...byWhat.entries()].sort((a, b) => b[1] - a[1]).…
+    241|       console.log(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  21:44:33
+   Duration  317.29s (transform 2.31s, setup 0ms, import 2.76s, tests 314.35s, environment 0ms)
+
