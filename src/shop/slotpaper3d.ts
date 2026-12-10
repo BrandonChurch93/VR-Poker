@@ -36,6 +36,16 @@ export const buildSlotPaper = (parent: THREE.Object3D, castShadow: boolean, cfg:
   mesh.visible = false;
   mesh.castShadow = castShadow;
   mesh.receiveShadow = true;
+  // The paper's own depth material for the lamp's shadow pass. Every caster that has none is drawn there with ONE
+  // depth material that three.js shares among them, and that material asks for a program anew only when a caster
+  // differs from the one drawn before it (instanced or not, and the like); what it then asks for hangs on that
+  // caster's side and corners too. So a shape that comes into the shadow pass and leaves it again changes what the
+  // casters after it ask for: on the rough tier a program was made on the tick the paper left (tick 660 of a snap
+  // on 600: programs 70 to 71, depth, not instanced, no normals, both sides; tests/shop.printpicture.rows.ts, P8,
+  // red, Dec 9, 2026). With a depth material of its own the paper is not in that run of casters.
+  const depth = new THREE.MeshDepthMaterial();
+  depth.name = `${SLOT_PAPER_NAME}.depth`;
+  mesh.customDepthMaterial = depth;
   parent.add(mesh);
   const at = cameraSlotAt(cfg);
   const ticks = printOutTicks(cfg);
@@ -68,6 +78,7 @@ export const buildSlotPaper = (parent: THREE.Object3D, castShadow: boolean, cfg:
     },
     dispose(): void {
       material.dispose();
+      depth.dispose();
       shape.dispose();
       mesh.removeFromParent();
     },
