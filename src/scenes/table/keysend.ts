@@ -5,6 +5,14 @@
 // ticks to the night's end; lost (seed 3) they lay there for the 653 ticks to the night's end while the
 // dealer's "take the keys" ran its 72 ticks beside them.
 //
+// THE STAKE'S PLACE (the lead's B5503: "lost keys lie 70 mm nearer the dealer than the pot's middle"): by his
+// scene's sum the dealer's palm is 65.6 mm short of the pot's middle and reaches a place 70 mm nearer him. The
+// keys cannot know at the stake that they will be lost, and MEASURED on seeds 3 and 5 that place is free at the
+// stake (the pot has no piece yet; the nearest thing is 133.5 mm from the keys there) and is not free at
+// keys_lost (three of the pot's 15 pieces lie in it). So the stake itself lays them there (`keysStaked`): the
+// free place the table's own search gives nearest the point STAKE_NEARER_DEALER_M from the middle toward the
+// dealer's seat, in the turn the pot's first place has, by the same slide as before.
+//
 // WON (B5470 (1)(ii): "42 ticks alone, the stake's way run back to their home, owner You from keys_won; no
 // men's action is made for it"): the keys are the player's on the tick keys_won is shown. Lying where the stake
 // laid them they slide home by the stake's own kind of way (cards.ts, startPath, a slide on the felt), to
@@ -30,9 +38,12 @@ import { marksOf } from "../sal/puppet/api";
 import { startPath } from "./cards";
 import { hyp2 } from "./hyp";
 import { qLying, yawOf } from "./kinds";
-import { REST_CLEAR_M, placeOf } from "./layout";
+import { REST_CLEAR_M, SEATS, placeOf } from "./layout";
+import { freePotPlace, potOf } from "./money";
 import { freePlaceNear } from "./queries";
 
+/** The staked keys lie this far nearer the dealer than the pot's middle, in metres (the lead's B5503). */
+export const STAKE_NEARER_DEALER_M = 0.07;
 /** A way begun on the table's tick T has the world's place first off where it lay when the world's tick reads T + this. */
 const LEAVES_AFTER_TICKS = 2;
 /** Lying off the place the stake laid them at by more than this, a hand has had them. In metres: half their own breadth. */
@@ -46,6 +57,21 @@ const keysIn = (things: ThingsSlice): Thing | undefined => {
 /** The staked keys lying where the stake's way laid them: on the table, in no hand, on no way. */
 const liesAsStaked = (t: Readonly<Thing>): boolean =>
   t.data.spot === "pot" && t.where === "table" && t.heldBy === null && t.data.path !== true && t.data.letGo !== true && hyp2(t.p[0] - Number(t.data.toX), t.p[2] - Number(t.data.toZ)) <= AS_STAKED_M;
+
+/** keys_staked is shown: the keys are the pot's and slide to their place 70 mm nearer the dealer than its middle. */
+export const keysStaked = (things: ThingsSlice, t: Thing, dealer: ManName, tick: number, clock: ClockNumbers): void => {
+  const seat = SEATS[dealer].at;
+  const far = hyp2(seat[0], seat[1]);
+  const want: [number, number] = far > 0 ? [(seat[0] / far) * STAKE_NEARER_DEALER_M, (seat[1] / far) * STAKE_NEARER_DEALER_M] : [0, 0];
+  // The turn the pot's own place gave them before; the place is not taken from it.
+  const yaw = freePotPlace(things, t, potOf(things).length).yaw;
+  t.data.spot = "pot";
+  t.data.pile = -1;
+  // Nobody's while the place is found: the search reads a lying thing against every man's piles but its owner's.
+  t.owner = null;
+  const to = freePlaceNear(things, t.id, want, REST_CLEAR_M) ?? want;
+  startPath(t, to, qLying(yaw), tick, clock, { slideOnly: true });
+};
 
 /** keys_won is shown: the keys are the player's again, and go home if they lie where the stake laid them. */
 export const keysWon = (things: ThingsSlice, tick: number, clock: ClockNumbers): void => {

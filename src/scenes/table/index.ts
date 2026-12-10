@@ -31,7 +31,7 @@ import { stepTakenOff } from "./takeoff";
 import { stepPeanuts } from "./peanut";
 import { soundMoneyLanded } from "./moneydrop";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
-import { keysLost, keysWon, stepKeysTaken } from "./keysend";
+import { keysLost, keysStaked, keysWon, stepKeysTaken } from "./keysend";
 
 export * from "./layout";
 export * from "./kinds";
@@ -174,7 +174,8 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     }
     case "keys_staked": {
       const keys = things.list.find((t) => t.kind === "keys");
-      if (keys && keys.heldBy === null && !pastTheLine(things, "You").keys) toPot(things, keys, tick, clock);
+      // 70 mm nearer the dealer than the pot's middle, where his palm reaches (keysend.ts; the lead's B5503).
+      if (keys && keys.heldBy === null && !pastTheLine(things, "You").keys) keysStaked(things, keys, config.game.dealer as ManName, tick, clock);
       break;
     }
     case "keys_won":
