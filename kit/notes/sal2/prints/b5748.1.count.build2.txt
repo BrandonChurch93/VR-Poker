@@ -1,0 +1,36 @@
+cuts 4620; steps drawn 50820
+calls with a wrist clamped, by site: {'L1695': 26040, 'L1672': 11406, 'last1': 451, 'back1': 306, 'back2': 306, 'back3': 306, 'last2': 9, 'L1808': 20}
+ends by site: {'L1672:+': 921, 'L1672:best+': 921, 'L1672:far': 9564, 'L1695:+': 10080, 'L1695:best+': 1680, 'L1695:far': 14280, 'L1808:far': 20, 'back1:+': 77, 'back1:-': 4, 'back1:best+': 162, 'back1:best-': 14, 'back1:far': 46, 'back1:put back': 3, 'back2:+': 77, 'back2:-': 4, 'back2:best+': 162, 'back2:best-': 14, 'back2:far': 46, 'back2:put back': 3, 'back3:+': 77, 'back3:-': 4, 'back3:best+': 162, 'back3:best-': 14, 'back3:far': 46, 'back3:put back': 3, 'last1:+': 88, 'last1:best+': 152, 'last1:best-': 27, 'last1:far': 183, 'last1:put back': 1, 'last2:+': 1, 'last2:best+': 2, 'last2:best-': 1, 'last2:far': 5}
+
+SITE last1: cuts with a step after the cut where a wrist is clamped and the hands stand inside 76 mm: 94 of 4620; of those the side differs between two steps next to one another on 10 (on 10 where the later step reached the clearance on no try); same side but another share on 36 more; cuts over the bar among the inside 2, among the differing 2
+ side changes on a step where no try reached 76 mm: 10 steps; the two bests apart (mm): 0.00, 0.59, 0.64, 0.80, 0.88, 0.93, 1.24, 1.29, 1.52, 2.42
+   0.00 mm | "shuffle" variant 1, the idle 2 steps, sip variant 2 cut on its step 5 | cut+2 | before best+@1 -> put back@0 | + best 49.60, - best 49.60 | hand_L 26.1 hold L 31.5 
+   0.59 mm | "shuffle" variant 1, the idle 4 steps, sip variant 0 cut on its step 4 | cut+2 | before best+@1 -> best-@1 | + best 72.99, - best 73.58 | hand_L 30.0 hold L 33.3 
+   0.64 mm | "shuffle" variant 1, the idle 2 steps, sip variant 0 cut on its step 4 | cut+3 | before best+@1 -> best-@0.875 | + best 53.99, - best 54.63 | hand_L 32.2 hold L 40.4 
+   0.80 mm | "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3 | cut+1 | before best+@1 -> best-@0.5 | + best 74.69, - best 75.50 | hand_L 64.9 hold L 78.5 OVER
+   0.88 mm | "shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 4 | cut+1 | before best+@1 -> best-@0.625 | + best 66.47, - best 67.35 | hand_L 59.3 hold L 73.9 OVER
+   0.93 mm | "shuffle" variant 1, the idle 3 steps, sip variant 1 cut on its step 4 | cut+2 | before best+@1 -> best-@0.5 | + best 53.23, - best 54.16 | hand_L 27.9 hold L 37.6 
+   1.24 mm | "shuffle" variant 1, the idle 2 steps, sip variant 2 cut on its step 4 | cut+3 | before best+@1 -> best-@0.875 | + best 51.14, - best 52.38 | hand_L 32.4 hold L 40.5 
+   1.29 mm | "shuffle" variant 1, the idle 4 steps, sip variant 0 cut on its step 3 | cut+2 | before best+@1 -> best-@0.5 | + best 48.17, - best 49.46 | hand_L 25.6 hold L 35.8 
+   1.52 mm | "shuffle" variant 1, the idle 4 steps, sip variant 2 cut on its step 3 | cut+2 | before best+@1 -> best-@0.5 | + best 45.95, - best 47.47 | hand_L 25.8 hold L 36.0 
+   2.42 mm | "shuffle" variant 1, the idle 2 steps, sip variant 1 cut on its step 5 | cut+2 | before best+@1 -> best-@0.5 | + best 62.15, - best 64.57 | hand_L 27.4 hold L 32.1 
+ side changes where the later step reached 76 mm on a try: 0
+
+SITE last2: cuts with a step after the cut where a wrist is clamped and the hands stand inside 76 mm: 4 of 4620; of those the side differs between two steps next to one another on 0 (on 0 where the later step reached the clearance on no try); same side but another share on 0 more; cuts over the bar among the inside 0, among the differing 0
+ side changes on a step where no try reached 76 mm: 0 steps; the two bests apart (mm): 
+ side changes where the later step reached 76 mm on a try: 0
+
+SITE final: cuts with a step after the cut where a wrist is clamped and the hands stand inside 76 mm: 94 of 4620; of those the side differs between two steps next to one another on 11 (on 11 where the later step reached the clearance on no try); same side but another share on 35 more; cuts over the bar among the inside 2, among the differing 2
+ side changes on a step where no try reached 76 mm: 11 steps; the two bests apart (mm): 0.00, 0.59, 0.64, 0.80, 0.88, 0.93, 1.24, 1.29, 1.38, 1.52, 2.42
+   0.00 mm | "shuffle" variant 1, the idle 2 steps, sip variant 2 cut on its step 5 | cut+2 | before best+@1 -> put back@0 | + best 49.60, - best 49.60 | hand_L 26.1 hold L 31.5 
+   0.59 mm | "shuffle" variant 1, the idle 4 steps, sip variant 0 cut on its step 4 | cut+2 | before best+@1 -> best-@1 | + best 72.99, - best 73.58 | hand_L 30.0 hold L 33.3 
+   0.64 mm | "shuffle" variant 1, the idle 2 steps, sip variant 0 cut on its step 4 | cut+3 | before best+@1 -> best-@0.875 | + best 53.99, - best 54.63 | hand_L 32.2 hold L 40.4 
+   0.80 mm | "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3 | cut+1 | before best+@1 -> best-@0.5 | + best 74.69, - best 75.50 | hand_L 64.9 hold L 78.5 OVER
+   0.88 mm | "shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 4 | cut+1 | before best+@1 -> best-@0.625 | + best 66.47, - best 67.35 | hand_L 59.3 hold L 73.9 OVER
+   0.93 mm | "shuffle" variant 1, the idle 3 steps, sip variant 1 cut on its step 4 | cut+2 | before best+@1 -> best-@0.5 | + best 53.23, - best 54.16 | hand_L 27.9 hold L 37.6 
+   1.24 mm | "shuffle" variant 1, the idle 2 steps, sip variant 2 cut on its step 4 | cut+3 | before best+@1 -> best-@0.875 | + best 51.14, - best 52.38 | hand_L 32.4 hold L 40.5 
+   1.29 mm | "shuffle" variant 1, the idle 4 steps, sip variant 0 cut on its step 3 | cut+2 | before best+@1 -> best-@0.5 | + best 48.17, - best 49.46 | hand_L 25.6 hold L 35.8 
+   1.38 mm | "shuffle" variant 1, the idle 5 steps, sip variant 1 cut on its step 1 | cut+2 | before best+@1 -> best-@0.25 | + best 67.85, - best 69.23 | hand_L 28.0 hold L 37.9 
+   1.52 mm | "shuffle" variant 1, the idle 4 steps, sip variant 2 cut on its step 3 | cut+2 | before best+@1 -> best-@0.5 | + best 45.95, - best 47.47 | hand_L 25.8 hold L 36.0 
+   2.42 mm | "shuffle" variant 1, the idle 2 steps, sip variant 1 cut on its step 5 | cut+2 | before best+@1 -> best-@0.5 | + best 62.15, - best 64.57 | hand_L 27.4 hold L 32.1 
+ side changes where the later step reached 76 mm on a try: 0

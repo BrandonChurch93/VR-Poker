@@ -1,0 +1,47 @@
+cuts 4620; steps drawn 50820
+calls with a wrist clamped, by site: {'L1667': 26040, 'L1644': 11406, 'last1': 392, 'back1': 263, 'back2': 263, 'back3': 263, 'last2': 7, 'L1780': 20}
+ends by site: {'L1644:+': 921, 'L1644:best+': 921, 'L1644:far': 9564, 'L1667:+': 10080, 'L1667:best+': 1680, 'L1667:far': 14280, 'L1780:far': 20, 'back1:+': 75, 'back1:-': 3, 'back1:best+': 132, 'back1:best-': 24, 'back1:far': 29, 'back2:+': 75, 'back2:-': 3, 'back2:best+': 132, 'back2:best-': 24, 'back2:far': 29, 'back3:+': 75, 'back3:-': 3, 'back3:best+': 132, 'back3:best-': 24, 'back3:far': 29, 'last1:+': 86, 'last1:-': 7, 'last1:best+': 115, 'last1:best-': 21, 'last1:far': 162, 'last1:put back': 1, 'last2:+': 6, 'last2:best+': 1}
+
+SITE last1: cuts with a step after the cut where a wrist is clamped and the hands stand inside 76 mm: 83 of 4620; of those the side differs between two steps next to one another on 7 (on 6 where the later step reached the clearance on no try); same side but another share on 30 more; cuts over the bar among the inside 1, among the differing 0
+ side changes on a step where no try reached 76 mm: 6 steps; the two bests apart (mm): 0.00, 0.45, 2.78, 17.05, 17.06, 17.15
+   0.00 mm | "shuffle" variant 1, the idle 2 steps, sip variant 2 cut on its step 5 | cut+2 | before best+@1 -> put back@0 | + best 49.30, - best 49.30 | hand_L 26.3 hold L 32.0 
+   0.45 mm | "shuffle" variant 1, the idle 3 steps, sip variant 1 cut on its step 5 | cut+1 | before best+@1 -> best-@0.625 | + best 62.74, - best 63.19 | hand_L 38.7 hold L 45.4 
+   2.78 mm | "shuffle" variant 1, the idle 2 steps, sip variant 1 cut on its step 5 | cut+2 | before best+@1 -> best-@0.625 | + best 62.55, - best 65.34 | hand_L 28.8 hold L 32.5 
+   17.05 mm | "shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 2 | cut+0 | before best+@1 -> best-@1 | + best 45.89, - best 62.94 | hand_L 39.1 hold L 41.3 
+   17.06 mm | "shuffle" variant 1, the idle 4 steps, sip variant 0 cut on its step 2 | cut+0 | before best+@1 -> best-@1 | + best 47.74, - best 64.80 | hand_L 39.9 hold L 42.3 
+   17.15 mm | "shuffle" variant 1, the idle 4 steps, sip variant 2 cut on its step 2 | cut+0 | before best+@1 -> best-@1 | + best 47.29, - best 64.43 | hand_L 39.8 hold L 42.1 
+ side changes where the later step reached 76 mm on a try: 1
+   "pull in the pot" variant 2, the idle 1 steps, sip variant 1 cut on its step 1 | cut+0 | best+@1 -> -@0.5 | hand_L 14.3 hold L 19.2
+
+SITE last2: cuts with a step after the cut where a wrist is clamped and the hands stand inside 76 mm: 7 of 4620; of those the side differs between two steps next to one another on 0 (on 0 where the later step reached the clearance on no try); same side but another share on 0 more; cuts over the bar among the inside 0, among the differing 0
+ side changes on a step where no try reached 76 mm: 0 steps; the two bests apart (mm): 
+ side changes where the later step reached 76 mm on a try: 0
+
+SITE final: cuts with a step after the cut where a wrist is clamped and the hands stand inside 76 mm: 83 of 4620; of those the side differs between two steps next to one another on 7 (on 6 where the later step reached the clearance on no try); same side but another share on 30 more; cuts over the bar among the inside 1, among the differing 0
+ side changes on a step where no try reached 76 mm: 6 steps; the two bests apart (mm): 0.00, 0.45, 2.78, 17.05, 17.06, 17.15
+   0.00 mm | "shuffle" variant 1, the idle 2 steps, sip variant 2 cut on its step 5 | cut+2 | before best+@1 -> put back@0 | + best 49.30, - best 49.30 | hand_L 26.3 hold L 32.0 
+   0.45 mm | "shuffle" variant 1, the idle 3 steps, sip variant 1 cut on its step 5 | cut+1 | before best+@1 -> best-@0.625 | + best 62.74, - best 63.19 | hand_L 38.7 hold L 45.4 
+   2.78 mm | "shuffle" variant 1, the idle 2 steps, sip variant 1 cut on its step 5 | cut+2 | before best+@1 -> best-@0.625 | + best 62.55, - best 65.34 | hand_L 28.8 hold L 32.5 
+   17.05 mm | "shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 2 | cut+0 | before best+@1 -> best-@1 | + best 45.89, - best 62.94 | hand_L 39.1 hold L 41.3 
+   17.06 mm | "shuffle" variant 1, the idle 4 steps, sip variant 0 cut on its step 2 | cut+0 | before best+@1 -> best-@1 | + best 47.74, - best 64.80 | hand_L 39.9 hold L 42.3 
+   17.15 mm | "shuffle" variant 1, the idle 4 steps, sip variant 2 cut on its step 2 | cut+0 | before best+@1 -> best-@1 | + best 47.29, - best 64.43 | hand_L 39.8 hold L 42.1 
+ side changes where the later step reached 76 mm on a try: 1
+   "pull in the pot" variant 2, the idle 1 steps, sip variant 1 cut on its step 1 | cut+0 | best+@1 -> -@0.5 | hand_L 14.3 hold L 19.2
+
+THE FIRST BUILD'S ONE CUT OVER, every step (entries with no wrist clamped are not kept):
+"shuffle" variant 1, the idle 5 steps, sip variant 1 cut on its step 2
+ step -1 calls 11 {} 
+     last1 best+ share 1 d0 38.9 + best 69.88 - best 42.33 clamped R False L True
+ step 0 calls 13 {'hand_R': 3.22, 'hand_L': 5.5, 'hold R': 4.12, 'hold L': 6.3} 
+     last1 best+ share 1 d0 43.8 + best 65.91 - best 46.34 clamped R False L True
+ step 1 calls 14 {'hand_R': 8.54, 'hand_L': 21.93, 'hold R': 10.9, 'hold L': 25.16} 
+     back1 + share 0.875 d0 45.0 + best None - best None clamped R False L True
+ step 2 calls 16 {'hand_R': 13.43, 'hand_L': 61.06, 'hold R': 16.15, 'hold L': 65.19} OVER
+     back1 + share 0.875 d0 42.6 + best None - best None clamped R False L True
+ step 3 calls 17 {'hand_R': 19.74, 'hand_L': 44.14, 'hold R': 21.68, 'hold L': 45.97} 
+ step 4 calls 16 {'hand_R': 28.41, 'hand_L': 49.71, 'hold R': 30.02, 'hold L': 48.97} 
+ step 5 calls 15 {'hand_R': 36.49, 'hand_L': 45.32, 'hold R': 39.14, 'hold L': 43.47} 
+ step 6 calls 15 {'hand_R': 28, 'hand_L': 29.13, 'hold R': 30.68, 'hold L': 28.15} 
+ step 7 calls 15 {'hand_R': 18.47, 'hand_L': 25.07, 'hold R': 21.63, 'hold L': 25.84} 
+ step 8 calls 15 {'hand_R': 10.83, 'hand_L': 16.82, 'hold R': 13.56, 'hold L': 18.43} 
+ step 9 calls 3 {'hand_R': 3.62, 'hand_L': 5.71, 'hold R': 4.65, 'hold L': 6.45} 

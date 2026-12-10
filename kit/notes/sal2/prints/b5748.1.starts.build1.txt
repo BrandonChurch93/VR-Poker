@@ -1,0 +1,30 @@
+starts 1760; with a step of the new action where a wrist is clamped and the hands stand inside 76 mm at the call between the glass guard's runs: 16; of those the side differs between two steps next to one another on 0; over the bar 2
+ side changes on a step where no try reached 76 mm: 0 ; the two bests apart (mm): 
+"shuffle" variant 1, the idle 1 steps, "offer the keys hand" variant 0
+  step -1 calls 8 {} 
+      last1 far share None d0 89.4 + best None @ None - best None @ None clamped R False L True
+  step 0 calls 10 {'hand_R': 3.29, 'hand_L': 11.27} 
+  step 1 calls 10 {'hand_R': 11.93, 'hand_L': 12.43} 
+  step 2 calls 9 {'hand_R': 22.46, 'hand_L': 20.34} 
+  step 3 calls 10 {'hand_R': 35.45, 'hand_L': 27.43} 
+  step 4 calls 9 {'hand_R': 48.86, 'hand_L': 39.1} 
+  step 5 calls 10 {'hand_R': 43.31, 'hand_L': 57.01} 
+      last1 far share None  + best None @ None - best None @ None clamped R False L True
+  step 6 calls 9 {'hand_R': 45.89, 'hand_L': 66.98} OVER
+  step 7 calls 9 {'hand_R': 40.41, 'hand_L': 48.09} 
+  step 8 calls 9 {'hand_R': 27.16, 'hand_L': 31.94} 
+  step 9 calls 3 {'hand_R': 9.43, 'hand_L': 10.64} 
+"shuffle" variant 1, the idle 1 steps, "wave it back" variant 0
+  step -1 calls 8 {} 
+      last1 far share None d0 89.4 + best None @ None - best None @ None clamped R False L True
+  step 0 calls 10 {'hand_R': 3.29, 'hand_L': 11.27} 
+  step 1 calls 10 {'hand_R': 11.93, 'hand_L': 12.43} 
+  step 2 calls 9 {'hand_R': 22.46, 'hand_L': 20.34} 
+  step 3 calls 10 {'hand_R': 35.45, 'hand_L': 27.43} 
+  step 4 calls 9 {'hand_R': 48.86, 'hand_L': 39.1} 
+  step 5 calls 10 {'hand_R': 43.31, 'hand_L': 57.01} 
+      last1 far share None  + best None @ None - best None @ None clamped R False L True
+  step 6 calls 9 {'hand_R': 45.89, 'hand_L': 66.98} OVER
+  step 7 calls 9 {'hand_R': 40.41, 'hand_L': 48.09} 
+  step 8 calls 9 {'hand_R': 27.16, 'hand_L': 31.94} 
+  step 9 calls 3 {'hand_R': 9.43, 'hand_L': 10.64} 

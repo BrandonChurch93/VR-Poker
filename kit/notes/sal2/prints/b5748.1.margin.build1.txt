@@ -1,0 +1,22 @@
+steps after the cut where the call between the glass guard's runs reached 76 mm on no try: 83
+ of those with no side on the step before (before -> now): {('no call', 'best+'): 9, ('far', 'best+'): 2}
+ with a side on the step before: 72
+  the other side's best minus the before side's best in (-1000000000.0, -5] mm: 42 steps, of them the side changed on 0
+  the other side's best minus the before side's best in (-5, -2.42] mm: 9 steps, of them the side changed on 0
+  the other side's best minus the before side's best in (-2.42, 0] mm: 16 steps, of them the side changed on 1
+  the other side's best minus the before side's best in (0, 0.0001] mm: 1 steps, of them the side changed on 1
+  the other side's best minus the before side's best in (0.0001, 1] mm: 1 steps, of them the side changed on 1
+  the other side's best minus the before side's best in (1, 2.42001] mm: 0 steps, of them the side changed on 0
+  the other side's best minus the before side's best in (2.42001, 3] mm: 1 steps, of them the side changed on 1
+  the other side's best minus the before side's best in (3, 5] mm: 0 steps, of them the side changed on 0
+  the other side's best minus the before side's best in (5, 10] mm: 0 steps, of them the side changed on 0
+  the other side's best minus the before side's best in (10, 1000000000.0] mm: 3 steps, of them the side changed on 3
+ largest gains of the other side where the side did NOT change (should be none above 0): []
+ gains above 2.42 mm: [(2.78, True, '"shuffle" variant 1, the idle 2 steps, sip variant 1 cut on its step 5', 2), (17.05, True, '"shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 2', 0), (17.06, True, '"shuffle" variant 1, the idle 4 steps, sip variant 0 cut on its step 2', 0), (17.15, True, '"shuffle" variant 1, the idle 4 steps, sip variant 2 cut on its step 2', 0)]
+side on the step before (real, last1) against the side in the read one step back (back1), on steps where the last call measured inside 76 mm:
+  real before +, read back +: 63 steps
+  real before +, read back no read: 56 steps
+  real before no call, read back no read: 15 steps
+  real before None, read back None: 10 steps
+  real before -, read back no read: 4 steps
+  real before None, read back no read: 1 steps
