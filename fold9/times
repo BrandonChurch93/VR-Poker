@@ -95,3 +95,7 @@ free MB 3028 before stampwhy seeds 3,2
 free MB 3028 before stampwhy seeds 1987
 stampwhy Vince TIP (h19z, bfa3d3fa) seeds 1987 exit 1 103 s (two lanes, ended 07:00:30)
 stampwhy Vince TIP (h19z, bfa3d3fa) seeds 3,2 exit 0 136 s (two lanes, ended 07:01:03)
+free MB 3027 before stampall seeds 1987
+free MB 3027 before stampall seeds 3,2
+stampall TIP (h19z, bfa3d3fa) seeds 1987 exit 0 37 s (two lanes, ended 07:07:05)
+stampall TIP (h19z, bfa3d3fa) seeds 3,2 exit 0 44 s (two lanes, ended 07:07:12)
