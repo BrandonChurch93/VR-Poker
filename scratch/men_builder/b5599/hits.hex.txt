@@ -1,0 +1,19 @@
+./faces.strand-tile.test.ts:14:    expect(sha).toBe("a464595aeb453ff59a23be72437853fbe224f114d8c298d02f2a2d8d8ce57b55");
+./ui.lettering.test.ts:70:    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"1ec0cd82c1d5002b5feed7d6e23fed4bbb5dda7cc4260f3d6137aa26a7aa6339"`);
+./sound.headcut.test.ts:71:    expect(c.sha256).toBe("a0135b9f955ebc5be3219629450598ef58951b626c0f6b0c43f8742fadba3bef");
+./sound.thirdhold.test.ts:63:    expect(c.sha256).toBe("8d718036776d0eb15ad1d2d1cb6c46acf87e55ffae55f5beee81dc4341645c0a");
+./livesound.room.test.ts:174:      expect(sha(real)).toBe("54e0175979452061bc8a9bb3697f09770b54d7a0a4c239aedac4d28014859b4a");
+./livesound.room.test.ts:175:      expect(sha(roomEars(seconds, 44100, below))).toBe("9826661192e1e9543b1b2fc1c4e019acc40f46493b427563338790c40807f21a");
+./head.sal-b4186-speech-corner.test.ts:11: * Commit 8988bf209ff1ade74d45a9a0a41d8da4b3f612e0 (m228 Row 5 lower-lip right-corner
+./page.test.ts:474:    const same = checkLobbyStillCommit("e188c066f1e78e5c983b2e9f7b2afa5820ce1ea9", {
+./page.test.ts:475:      commit: "e188c066f1e78e5c983b2e9f7b2afa5820ce1ea9",
+./page.test.ts:480:    const shortMatch = checkLobbyStillCommit("e188c066f1e78e5c983b2e9f7b2afa5820ce1ea9", { commit: "e188c066f" });
+./page.test.ts:482:    const diff = checkLobbyStillCommit("e188c066f1e78e5c983b2e9f7b2afa5820ce1ea9", {
+./page.test.ts:483:      commit: "0000000000000000000000000000000000000000",
+./page.b2821.test.ts:161:    expect(checkLobbyStillCommit(lobby.pageCommit, { ...lobby.meta, commit: "0000000000000000000000000000000000000000" }).ok).toBe(false);
+./page.b2821.test.ts:226:      const commitB = "b286800000000000000000000000000000000001";
+./game.night.test.ts:132:      1987: { happenings: 1074, chars: 182114, sha256: "d8ca45265a541951468bf7b9d42c7da33bdf35bf1f69dd822f9aa744f70f93ae" },
+./game.night.test.ts:133:      2: { happenings: 611, chars: 104127, sha256: "bc08559271c7e418c19e0ee3c5e76935dd0a59900806f30d066ea7ef1e848b92" },
+./game.night.test.ts:134:      3: { happenings: 860, chars: 142276, sha256: "901263130b4bcddc5037481a097223b436ae76bc02c01b20fbdc26f4ed93ce36" },
+./faces.config.test.ts:143:// Previous pin (B3309): { faces: 32400, bytes: 62721388, sha256: "8098374f0fceddef08388f6822acdade870817c8c85847b8e1e1bdde7bec83c4" }.
+./faces.config.test.ts:144:const BEFORE = { faces: 32400, bytes: 62959476, sha256: "12795e6d3cf4e6d6c5caf537e45125b54189b4ae4f17333bc14bb2229add02e2" };

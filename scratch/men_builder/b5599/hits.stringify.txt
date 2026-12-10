@@ -1,0 +1,174 @@
+./sound.buypath.test.ts:59:  writeFileSync(answer, JSON.stringify({ ...take.answer, audio_base64: wav.subarray(at).toString("base64") }));
+./table.twonights.test.ts:172:          console.log(`MEASURED ${tier}, ${name}: stacks made at a man's hand for a push of his ${n.fromHand} ${JSON.stringify(n.byAction)}; stack-ticks drawn standing over ${FOOT_MOST_M * 1000} mm up ${n.inAir}; the highest foot of a standing stack over what is under it ${n.highestMm.toFixed(2)} mm${n.highestIs ? ` (${n.highestIs})` : ""}.`);
+./world.vince.eyewhite.test.ts:355:          await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) });
+./page.settier.test.ts:82:          `MEASURED setTier(${x}) on a page opened at ${other(x)} (hand.ante, seed 2, 320 by 180, view room.v1, software drawing): still sha256 ${after!.still.slice(0, 16)} = the page opened at ${x} (${openedAtX!.still.slice(0, 16)}); before setTier ${before!.still.slice(0, 16)} (${before!.still === after!.still ? "the same bytes as after" : "other bytes than after"}); back at ${other(x)} ${back!.still.slice(0, 16)}; info().assets ${after!.assets}, info().men ${JSON.stringify(after!.men)}; shapes held on the card: opened at ${x} ${openedAtX!.geometries}, opened at ${other(x)} ${before!.geometries}, after setTier(${x}) ${after!.geometries}, back ${back!.geometries}`,
+./table.audio-and-events.test.ts:342:    expect(() => JSON.stringify(res.world.things)).not.toThrow();
+./shop.nomoney.pins.tool.ts:186:      const taken = differs("93", "seed 93", holds ? "the night's orders" : "an order leaves unserved, the guard takes one off, or the night is not over: the row's case is lost", JSON.stringify(was), `${JSON.stringify(fresh)}; unserved: ${got.map(shown).join(" | ") || "none"}`, []);
+./shop.nomoney.pins.tool.ts:233:      differs("made", "the made night of seed 18", "the lighter does not leave as the row has it, or G1.02 does not begin once after it", JSON.stringify(pins.made), got.map((g) => `${shown(g)}; buy.short before ${g.shortsBefore}; lines of G1.m02 in 1,200 ticks [${g.earLines.join(",")}]`).join(" | ") || "none", []);
+./engine.keysnight.test.ts:31:      expect(JSON.stringify(events)).toBe(JSON.stringify(paper.slice(0, events.length)));
+./world.eye.knee.test.ts:39:    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) });
+./shop.engine-integration.test.ts:348:      shopSliceJson: JSON.stringify(engine.world.shop),
+./shop.engine-integration.test.ts:357:      soundLogJson: JSON.stringify(engine.world.sound.events),
+./ui.system.test.ts:56:    const before = JSON.stringify({ ...world, ui: null });
+./ui.system.test.ts:58:    const after = JSON.stringify({ ...world, ui: null, tick: 0, hands: { ...world.hands, presses: [] } });
+./ui.system.test.ts:282:      return JSON.stringify(world.ui);
+./scene.men.holds.test.ts:42:        expect(onDisk[who][set], `${who} ${set}`).toEqual(JSON.parse(JSON.stringify(now)));
+./scene.men.holds.test.ts:45:            `MEASURED ${who} ${set} ${name}: grab ${m.grab}, back ${m.back} of ${m.steps}; hold to the glass's axis at grab ${m.holdToGlassAxisAtGrabMm} mm; pads at grab ${JSON.stringify(m.padsAtGrabMm)}; nearest pad over ${m.heldSteps} held steps ${m.nearestPadLeastMm} to ${m.nearestPadMostMm} mm, hand's deepest ${m.handDeepestMm} mm, in the bar at ${m.heldStepsInBar}; rim to lips ${m.rimToLipsLeastMm} mm at step ${m.rimToLipsStep}, tilt there ${m.tiltAtLipsDeg} deg, most ${m.tiltMostDeg}; carried from rest at grab ${m.carriedFromRestAtGrabMm} mm, at back ${m.carriedFromRestAtBackMm} mm`,
+./scene.men.holds.test.ts:59:        expect(onDisk[who][set], `${who} ${set}`).toEqual(JSON.parse(JSON.stringify(now)));
+./scene.men.holds.test.ts:67:            `MEASURED ${who} ${set} ${name} (head ${now.head.slice(0, 12)}): lips' step ${a.step}; the rim's lowest point ${a.rimLowestToLipsMm} mm from the lips' point, its nearest ${a.rimNearestToLipsMm} mm; tilt ${a.tiltDeg} degrees; nearest pad ${a.nearestPadMm} mm, the hand's deepest ${a.handDeepestMm} mm; build frame, m: lips ${JSON.stringify(a.lipsM)}, rim's lowest ${JSON.stringify(a.rimLowestM)}, move ${JSON.stringify(a.moveM)}`,
+./livesound.peanut.test.ts:58:      expect(JSON.stringify(a.world.sound.events)).toBe(JSON.stringify(b.world.sound.events));
+./livesound.peanut.test.ts:128:      return JSON.stringify(world.sound.events);
+./game.sim.test.ts:175:      if (got !== want) t.problems.push(`night ${night}, tick ${game.tick}, hand ${v.handNumber}: the player tried ${JSON.stringify(input)}; the rules say "${want}", the game said "${got}"`);
+./game.sim.test.ts:176:      if (counted !== !want.startsWith("refused")) t.problems.push(`night ${night}, tick ${game.tick}: the game's answer to ${JSON.stringify(input)} was ${counted}, against "${want}"`);
+./game.sim.test.ts:239:        `${t.allIns} all ins, ${t.keysHands} keys hands, ${t.redeals} keys hands dealt again, ${t.splits} split pots, ${t.topUps} top-ups; nights ended ${JSON.stringify(t.ends)}`,
+./room.runtime.test.ts:257:    room: JSON.stringify(world.room),
+./livesound.log.test.ts:154:    const again = { ...world, sound: { events: JSON.parse(JSON.stringify(world.sound.events)) } };
+./table.sim.test.ts:170:    expect(JSON.stringify(again.world.things)).toBe(JSON.stringify(first.world.things));
+./table.sim.test.ts:174:    expect(JSON.stringify(other.world.things)).not.toBe(JSON.stringify(short.world.things));
+./table.sim.test.ts:182:    expect(JSON.stringify(quick.world.things)).toBe(JSON.stringify(whole.world.things));
+./table.sim.test.ts:216:    const before = JSON.stringify(world.things.list);
+./table.sim.test.ts:219:    expect(JSON.stringify(world.things.list)).toBe(before);
+./faces.downward-head-cap.test.ts:190:        console.log("MEASURED B1771 (3) page night.first seed 1988:", JSON.stringify(res));
+./scene.sal.head-slice.test.ts:429:        if (JSON.stringify(world.men.Sal).includes("headDrawn")) listed++;
+./scene.sal.body-wholestep.test.ts:567:          const parts = (["started", "speaking", "coming", "said"] as const).filter((key) => JSON.stringify(world.talk[key]) !== JSON.stringify(talkWas[key]));
+./shop.flareglow.browser.test.ts:206:    const stands = `film still, tick ${TICK}: the drawer's light ${film.burn.light}, the world's flare row since ${film.burn.since} until ${film.burn.until}; the tip in the world ${JSON.stringify(film.tip)}, its point through the still's camera ${JSON.stringify(film.point)} of ${film.w}x${film.h}`;
+./hands.bet.test.ts:58:        said.push(`tick ${world.tick} read ${JSON.stringify(m)}`);
+./hands.bet.test.ts:306:    const pending = JSON.stringify(b.world.game.pending);
+./tools.checks.test.ts:262:    writeFileSync(file, JSON.stringify({ rows: [row("x", { state: "done" })] }));
+./shop.fuzz.test.ts:873:    const finalWorldShopJson = JSON.stringify(world.shop);
+./table.steady-alloc.test.ts:547:  fs.writeFileSync(entry, `export { startNight } from ${JSON.stringify(path.join(root, "src/capture/worldtake.ts"))};\nexport { warmCallsAgain } from ${JSON.stringify(path.join(root, "src/scenes/table/warm.ts"))};\n`);
+./table.steady-alloc.test.ts:1179:      fs.writeFileSync(entry, `export { startNight } from ${JSON.stringify(path.join(root, "src/capture/worldtake.ts"))};\nexport { warmCallsAgain } from ${JSON.stringify(path.join(root, "src/scenes/table/warm.ts"))};\n`);
+./men.test.ts:281:            if (JSON.stringify(JSON.parse(JSON.stringify(world.men[man]))) !== JSON.stringify(world.men[man])) r.jsonSafe = false;
+./men.test.ts:296:  hash.update(JSON.stringify(played.world.men));
+./men.test.ts:763:      return { events: night().events.map((e) => `${e.tick} ${e.kind}`), over: night().over, men: JSON.stringify(engine.world.men) };
+./men.test.ts:780:      playMenNight({ seed: 3, maxTicks: 12000, places, each: (w) => void (w.tick % 600 === 0 && out.push(JSON.stringify(MEN.map((m) => ({ ...w.men[m], head: 0, mouth: 0, handL: 0, handR: 0 }))))) });
+./page.soundlist.test.ts:82:    console.log(`a bad row (${row}): the note reads ${JSON.stringify(got.note)}; the page's state "${got.page}", its sentence ${JSON.stringify(got.say)}`);
+./table.bought.spread.test.ts:344:    console.log(`MEASURED, a played night's serves: ${JSON.stringify(seen)}`);
+./hands.mouse-reach.test.ts:501:              `${say}: rest ${rest.map((v) => v.toFixed(4)).join(" ")} (past both hands' reach: ${past}), back in the ${back} hand ${after} ticks after the press, laid ${(Math.hypot(home[0] - lay[0], home[2] - lay[2]) * 1000).toFixed(1)} mm from where it was taken, farthest wrist ${b.farthest().toFixed(4)}, lean ${b.leanMost().toFixed(4)}, pending ${JSON.stringify(b.world.game.pending)}`,
+./scene.sal.headsum-once.test.ts:171:          .update(JSON.stringify(world()))
+./scene.sal.engine-integration.test.ts:534:    const finalPuppetState = JSON.stringify(engine.world.men.Sal);
+./hands.audio-and-haptics.test.ts:524:    return JSON.stringify({ trace, sounds: engine.world.sound.events });
+./world.sal.sockets.test.ts:30:    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) });
+./scene.sal.joined.test.ts:75:      const before = sample ? JSON.stringify(world) : "";
+./scene.sal.joined.test.ts:77:      if (sample && JSON.stringify(world) !== before) night.worldFaults.push(`tick ${world.tick}: the world was written while he was drawn`);
+./scene.sal.serve.test.ts:398:      const takeWorld = JSON.parse(JSON.stringify(world)) as World;
+./men.sipcut.test.ts:80:      `MEASURED night seed 3, 20,000 ticks: own lines that started while his own-picked sip, puff with the hand or peanut ran ${counts.sipsWithALine} (${JSON.stringify(byAction)}; Sal ${who.Sal}, Vince ${who.Vince}, Donnie ${who.Donnie}), all ${counts.cut} cut by the puppet step that saw the line; ticks with one of them under his own line after that step ${counts.sipWhileHeSpeaks}; ticks with a glass, a cigar or a peanut in his hand ${counts.glassHeldWhileHeSpeaks}; ticks with another own-picked action under his own line ${counts.otherOwnUnderALine}, of them the puff with no hand ${counts.puffNoHandUnderALine}`,
+./table.made.test.ts:186:    console.log(`MEASURED in night.later: the shop named ${JSON.stringify(row)} on tick ${madeTick}; ${quarters.length} quarter(s) in world.things after, ${quarters.filter((t) => t.where !== "away").length} in view; the roll is ${thingById(w.things, row!.from)?.where}`);
+./shop.still.test.ts:83:    const before = JSON.stringify(card.world.shop);
+./shop.still.test.ts:84:    const things = JSON.stringify(card.world.things);
+./shop.still.test.ts:89:    expect(JSON.stringify(card.world.shop)).toBe(before);
+./shop.still.test.ts:90:    expect(JSON.stringify(card.world.things)).toBe(things);
+./hands.knock-or-take.test.ts:842:          expect([r.movesAt, r.tappedAt, r.otherTappedAt], `${side} ${spot[0]}, ${spot[2]}, ${JSON.stringify(game)}: no move and nothing raised`).toEqual([[], [], []]);
+./hands.knock-or-take.test.ts:886:          expect([not.movesAt, not.tappedAt], `${side} ${card}, ${JSON.stringify(game)}: a touch while no check is legal raises nothing`).toEqual([[], []]);
+./table.keptoutlines.test.ts:149:          const answer = JSON.stringify(freePlaceNear(night.engine.world.things, IDS[calls % IDS.length]!, CALLED_AT[calls % CALLED_AT.length]!));
+./scene.sal.collar.browser.test.ts:770:          page.evaluate(() => JSON.stringify((window as unknown as { vrPoker: { state: () => { men: { Sal: Record<string, unknown> } } } }).vrPoker.state().men.Sal));
+./men.clips.test.ts:125:    console.log(`MEASURED night seed 2, 20,000 ticks: ${JSON.stringify(counts)}; changes whose clip is drawn late, read on the tick it joins: ${JSON.stringify(late)}`);
+./men.clips.test.ts:162:    console.log(`MEASURED night seed 2, 40,000 ticks: ${JSON.stringify(counts)}`);
+./scene.men.heads.test.ts:290:    expect(said["Vince film"]!.carriesTheWord, `Vince film: ${JSON.stringify(said["Vince film"])}`).toBe(true);
+./scene.men.heads.test.ts:291:    expect(said["Vince rough"]!.carriesTheWord, `Vince rough: ${JSON.stringify(said["Vince rough"])}`).toBe(true);
+./scene.men.heads.test.ts:292:    console.log(`Vince's heads: film ${JSON.stringify(said["Vince film"])}, rough ${JSON.stringify(said["Vince rough"])}`);
+./world.vince.mouth-inside.browser.test.ts:223:      console.log(`MEASURED ${tier}:`, JSON.stringify(m));
+./shop.flarewall.browser.test.ts:310:    const stands = `${tier} still, tick ${TICK}: the drawer's light ${d.burn.light}, the world's flare row since ${d.burn.since} until ${d.burn.until}; the tip's point ${JSON.stringify(d.point)} of ${d.w}x${d.h}`;
+./men.rest.test.ts:39:      if (s.lookSince === world.tick - 1) looks.push(`${world.tick - 1} ${man} at ${at} ${JSON.stringify(s.lookPoint)}`);
+./men.rest.test.ts:88:    console.log(`MEASURED a made-up night, seed 2, 20000 ticks: ${n.counts.looksAtAMan} man-ticks of a look at a man (${n.counts.looksAtSal} at Sal), ${n.counts.wrongLooks} not at his point; ${n.lines.length} lines, ${wrongLines} not at the speaker's mouth; mouths ${JSON.stringify(mouths)}`);
+./hands.mouse-fanrow.test.ts:234:      `the fan let go over (0, 0.06): ${lying.length} of his cards lie in no hand, ${lying.filter((k) => k.pastLine).length} past his line, their middle (${mid.map((n) => n.toFixed(3)).join(", ")}); in his row ${cardsAt(world.things, "row", "You").length}; pending ${JSON.stringify(world.game.pending)}`,
+./table.tier-and-engine.test.ts:493:          handEndSnapshotsA.push(JSON.stringify(world));
+./table.tier-and-engine.test.ts:651:      expect(JSON.stringify(runB.engine.world)).toBe(handEndSnapshotsA[i]);
+./table.tier-and-engine.test.ts:654:    expect(JSON.stringify(runB.engine.world)).toBe(JSON.stringify(runA.engine.world));
+./hands.mouse-table.test.ts:263:    } else p.failed.push(`${world.tick}: no way by mouse and keys is written here for ${JSON.stringify(input)}`);
+./hands.mouse-table.test.ts:283:    p.plans.push(`${world.tick}: ${game.pending.what} -> ${JSON.stringify(made.input)}`);
+./hands.playthrough.test.ts:172:      out.poses.push(JSON.stringify([t, world.hands.left.wrist, world.hands.right.wrist, world.hands.left.holds, world.hands.right.holds]));
+./hands.playthrough.test.ts:447:      out.failed.push(`${world.tick}: unhandled input ${JSON.stringify(input)}`);
+./world.hand.skin.seat.test.ts:285:          `[B2089 ${tier}] right_hand=${JSON.stringify(rh)} left_hand=${JSON.stringify(m.left_hand)} cuffs=${JSON.stringify(cuffs)} | H5 right_hand=${JSON.stringify(h5.right_hand)} H5 right_cuff=${JSON.stringify(h5.right_cuff)}`,
+./hands.fuzz.test.ts:503:          snapshots.push(JSON.stringify({ hands: engine.world.hands, things: engine.world.things.list }));
+./sound.noword.test.ts:194:      expect(linesOf(faults), `${take}, sent as ${JSON.stringify(text)}: ${faults.join(" | ")}`).toEqual(lines);
+./men.headdrawn.test.ts:429:      const before = JSON.stringify(w.men[who]);
+./men.headdrawn.test.ts:435:      expect(JSON.stringify(w.men[who]), `${who}: the bytes of his row after the read`).toBe(before);
+./scene.donnie.mouth-neck.test.ts:92:  (world.men as unknown as Record<string, unknown>).Donnie = JSON.parse(JSON.stringify(DONNIE_AT_THE_STILL));
+./hands.table.test.ts:62:    p.poses.push(JSON.stringify([world.hands.left.wrist, world.hands.right.wrist]));
+./world.hand.fan-skin.browser.test.ts:232:      console.log(`MEASURED ${tier}:`, JSON.stringify(m));
+./room.test.ts:72:    expect(JSON.parse(JSON.stringify(n.world.room))).toEqual(n.world.room);
+./room.test.ts:438:    const states: string[] = [JSON.stringify(n.world.room)];
+./room.test.ts:441:      states.push(JSON.stringify(n.world.room));
+./room.test.ts:443:    return { states, events: JSON.stringify(n.world.sound.events) };
+./talk.siren.test.ts:150:        const g = JSON.stringify(world.game);
+./talk.siren.test.ts:151:        both = createHash("sha256").update(both).update(g).update(JSON.stringify(world.talk)).digest("hex");
+./sound.laugh.test.ts:332:    expect(written.rows.slice(from, to).map((r: { name: string; shape: unknown; syllables: unknown }) => [r.name, r.shape, r.syllables])).toEqual(rows.map((r) => [r.name, JSON.parse(JSON.stringify(r.shape)), JSON.parse(JSON.stringify((r as unknown as { syllables: unknown }).syllables))]));
+./sim.test.ts:60:    expect(() => parseTake(JSON.stringify({ ...cut, format: "something-else" }))).toThrow(/Not a take/);
+./table.touchlate.test.ts:232:        worlds.push(JSON.stringify([(world.things.list as Thing[]).filter((t) => t.kind === "stack" || t.kind === "chip"), world.game]));
+./game.night.test.ts:39:      expect(JSON.stringify(second.night.events)).toBe(JSON.stringify(first.night.events));
+./game.night.test.ts:45:    const texts = [1, 2, 3, 4, 5, 6, 7, 8].map((seed) => JSON.stringify(runNight({ seed }).events.filter((e) => e.kind !== "night_started")));
+./game.night.test.ts:51:    expect(JSON.stringify(runNight().events)).toBe(JSON.stringify(runNight({ seed: config.seed }).events));
+./game.night.test.ts:160:      const text = JSON.stringify(stripped);
+./game.night.test.ts:265:    expect(JSON.stringify(told)).toBe(JSON.stringify(withoutTheReaders(night.events)));
+./game.night.test.ts:266:    expect(JSON.stringify(told)).toBe(JSON.stringify(withoutTheReaders(nightOf(3).events)));
+./game.night.test.ts:382:    expect(JSON.stringify(hooked.events)).toBe(JSON.stringify(bare.events));
+./game.night.test.ts:405:    expect(JSON.stringify(night.events.filter((e) => e.kind !== "line_said"))).toBe(JSON.stringify(runNight({ seed: 7 }).events));
+./sound.restloop.test.ts:49:    writeFileSync(join(dry, answers[id]), JSON.stringify({ ...take.answer, audio_base64: wav.subarray(at).toString("base64") }));
+./sound.restloop.test.ts:286:    writeFileSync(join(dry, `answers/${id}.json`), JSON.stringify({ ...take.answer, audio_base64: wav.subarray(wav.indexOf(Buffer.from("data")) + 8).toString("base64") }));
+./page.b2821.test.ts:305:        `B2868 (3a) upgrade: ${upgradeHits.length} requests (${upgradeFailed.length} failed), pageCommit=${after.pageCommit.slice(0, 12)}, stillCommit=${(after.meta?.commit ?? "").slice(0, 12)}, caches=${JSON.stringify(after.cacheKeys)}`,
+./men.lookstand.test.ts:94:          if (read.wrong.length < 5) read.wrong.push(`${man} at tick ${s.lookSince}: lookFromStand ${JSON.stringify(stand)}, headPointNow of the slice before ${JSON.stringify(old)}`);
+./hands.player.test.ts:52:    p.poses.push(JSON.stringify([world.hands.left.wrist, world.hands.right.wrist]));
+./world.donnie.eyewhite.test.ts:79:            await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) });
+./world.donnie.mouthbox.test.ts:48:      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) });
+./shop.syncworld-alloc.test.ts:91:      return `${JSON.stringify(s.imported.name)}: ${s.local.name}`;
+./shop.syncworld-alloc.test.ts:93:    ms.overwrite(stmt.start, stmt.end, `const { ${takes.join(", ")} } = globalThis.__shopSyncReal[${JSON.stringify(from)}];`);
+./shop.syncworld-alloc.test.ts:166:  for (const p of PARTS) out[p] = JSON.stringify(shop[p]);
+./shop.syncworld-alloc.test.ts:247:    const oldSaid = JSON.stringify(old);
+./shop.syncworld-alloc.test.ts:258:    expect(JSON.stringify(old), "the parts taken before the changes").toBe(oldSaid);
+./shop.syncworld-alloc.test.ts:343:      Object.assign(world.shop, JSON.parse(JSON.stringify(asItStood(e))));
+./shop.syncworld-alloc.test.ts:344:      const before = JSON.stringify(said(asItStood(e)));
+./shop.syncworld-alloc.test.ts:347:      if (!what.startsWith("flare") && !what.startsWith("blast")) expect(JSON.stringify(said(asItStood(e))), `${what}: the change shows in the writing as it stood`).not.toBe(before);
+./livesound.heldlines.test.ts:118:          expect(total, `${said}: ${lose.length} of ${r.held.length} held lines lose samples over -45 dB; the first: ${JSON.stringify(lose.slice(0, 3))}`).toBe(0);
+./livesound.heldlines.test.ts:129:          expect(later.length, `seed ${seed}, decode x${r.factor}: ${later.length} later lines of a row are held; the first: ${JSON.stringify(later.slice(0, 3))}`).toBe(0);
+./livesound.heldlines.test.ts:145:          expect(total, `${said}: ${cut.length} held lines lose samples over -45 dB at their end to the same man's next line: ${JSON.stringify(cut.slice(0, 3))}`).toBe(0);
+./scene.sal.head-cost.test.ts:201:        const a = JSON.stringify(plain.world);
+./scene.sal.head-cost.test.ts:202:        const b = JSON.stringify(probed.world);
+./world.donnie.laugh-lip-r255.browser.test.ts:76:        body: JSON.stringify(PEAK_SOUND),
+./men.reach.test.ts:101:  lines.push(`no steps, by the table's count: ${JSON.stringify(nights.map((n) => n.noSteps))}`);
+./sound.pieces.test.ts:105:    for (const ask of [{ take: 1 }, { take: 1, remake: true }, { take: 2 }]) expect(guard(plan, { kind: "sound", id: s.id, ...ask }, before10).ok, JSON.stringify(ask)).toBe(false);
+./shop.heldback.test.ts:650:        `${t.givings} nights ended with a giving back (${JSON.stringify(t.backBy)}), ${t.stacksBack} stacks given back in all; nights ended ${JSON.stringify(t.ends)}; problems ${t.problems.length}`,
+./table.dealjoin.test.ts:213:      return JSON.stringify([d, cardsOf(world.things).map((t) => [t.id, t.p, t.q, spotOf(t), t.data.seat, t.data.slot])]);
+./sound.notebuy.test.ts:287:    const stateOf = (ledger: Row[]) => JSON.stringify(makePlan({ ...data, ledger }).rows.flatMap((r: { units: { id: string; take: number; state: string }[] }) => r.units.map((u) => [u.id, u.take, u.state])));
+./men.pacebefore.test.ts:613:      if (JSON.stringify(s.beforesLong.slice(0, s.befores.length)) !== JSON.stringify(s.befores)) { l.notHead++; if (!l.first) l.first = `${l.name} at tick ${tick}: befores is not the head of beforesLong`; }
+./table.takeoff.test.ts:247:    const before = JSON.stringify(n.world.things.list);
+./table.takeoff.test.ts:252:    expect(JSON.stringify(n.world.things.list)).toBe(before);
+./table.port.test.ts:106:      return JSON.stringify(b.world.things.list);
+./tools.media.test.ts:700:    writeFileSync(file, JSON.stringify(take([{ tick: 6, id: "chip.felt", at: [-0.3, 0.75, 0.1] }, { tick: 30, id: "no.file.yet" }, { tick: 40, action: "stop", id: "x", key: "nothing" }])));
+./tools.media.test.ts:784:      writeFileSync(join(clips, name, "clip.state.json"), JSON.stringify(state));
+./scene.vince.body-wholestep.test.ts:156:          const parts = (["started", "speaking", "coming", "said"] as const).filter((key) => JSON.stringify(world.talk[key]) !== JSON.stringify(talkWas[key]));
+./shop.nomoney-settle.test.ts:92:        console.log(`MEASURED ${answer.name}, ${how}: in the queue after the settling ${inQueueAfterSettling}, on the answer's tick ${JSON.stringify(got.inQueue)} (paid); buy.short raised ${got.buyShort}; named in the list ${JSON.stringify(got.named)} (the answer's tick ${leftOn}); world.shop.short on that tick ${JSON.stringify(got.worldList)}; the engine's plate ${got.engine.first} for ${got.engine.ticks} ticks then ${got.engine.then || "no other"}; the world's ${got.world.first} for ${got.world.ticks} ticks then ${got.world.then || "no other"}; apart on ${got.apart} ticks`);
+./world.vince.mouthbox.test.ts:69:      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) });
+./table.bought.test.ts:299:      return JSON.stringify(n.world.things.list.filter((t) => t.data?.bought));
+./livesound.dealhand.test.ts:24:      for (const h of night.engine.world.things.happened as unknown as DealtRow[]) if ((h.what as string) === "dealt") cards.push(JSON.parse(JSON.stringify(h)));
+./join.shaderconsole.test.ts:174:        console.log(`MEASURED held cards, ${tier}: ${HELD.take} frame ${HELD.frame}${"tick" in out ? ` (tick ${out.tick})` : ""} in ${Date.now() - began} ms with the page's start, ${consoleLines.length} console lines, ${r.faults.length} shader faults${r.named.length ? `; the compiler's lines: ${r.named.join(" | ")}` : ""}; ${JSON.stringify(out)}`);
+./shop.drawnhead-asks.test.ts:202:    const told = `the wrist ${(dist(wrist, standIn) * 1000).toFixed(0)} mm from world.men.Sal.head and 20 mm over the drawn crown; p and q asked for ${c.asked.times} times; heard ${JSON.stringify(got)}`;
+./engine.test.ts:103:      if (first.engine.world.hands.moves.length) rows.push({ tick, presses: first.engine.world.hands.moves.map((m) => `move:${JSON.stringify(m)}`) });
+./table.touchtick.test.ts:221:      if (keepWorlds) worlds.push(JSON.stringify([n % 10 === 9 || n === ticks - 1 ? world.things.list : (world.things.list as Thing[]).filter((t) => t.kind === "stack" || t.kind === "chip"), world.game]));
+./table.touchtick.test.ts:288:        `MEASURED hand.whole, seed ${seed}, the made-up giver and a made-up namer: ${r.moves} moves of stacks, ${r.namedMoves} of them with a tick named (by ticks after the giver's touch: ${JSON.stringify(r.byLate)}); ${r.stoodTicks} stack-ticks at or before a named tick, the stack away from where it lay on ${r.leftEarly}${r.leftEarlyIs ? ` (the first: ${r.leftEarlyIs})` : ""}; the first step away is at most ${r.latestFirstStep} ticks after the named tick; steps over 60 mm within a move ${r.over60} (the longest ${r.longestMm.toFixed(1)} mm: ${r.longestIs}); the namer was asked ${JSON.stringify(late.askedOf)}${worldsLine}.`,
+./room.engine-integration.test.ts:488:        n1Room: JSON.stringify(n1.engine.world.room),
+./room.engine-integration.test.ts:489:        n1Sound: JSON.stringify(n1.engine.world.sound.events),
+./room.engine-integration.test.ts:491:        n2Room: JSON.stringify(n2.engine.world.room),
+./room.engine-integration.test.ts:492:        n2Sound: JSON.stringify(n2.engine.world.sound.events),
+./hands.skip.test.ts:20:    hands.push(JSON.stringify(world.hands));
+./hands.skip.test.ts:21:    things.push(JSON.stringify(world.things.list.map((thing) => [thing.id, thing.p, thing.heldBy])));
+./world.sal.bodymask.helpers.ts:184:    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) });
+./livesound.engine.test.ts:27:    expect(JSON.stringify(night(1987, "capture").step(TICKS).sound.events)).toBe(JSON.stringify(mine));
+./livesound.engine.test.ts:28:    expect(JSON.stringify(night(1987, "live").step(TICKS).sound.events)).toBe(JSON.stringify(mine));
+./livesound.engine.test.ts:29:    expect(JSON.stringify(night(7, "capture").step(TICKS).sound.events)).not.toBe(JSON.stringify(mine));
+./livesound.engine.test.ts:35:    expect(JSON.stringify(groups.world.sound.events)).toBe(JSON.stringify(mine));
+./livesound.engine.test.ts:83:    expect(JSON.stringify(engine.world.sound.events)).toBe(JSON.stringify(mine));
+./livesound.engine.test.ts:86:    expect(JSON.stringify({ ...engine.world, sound: null })).toBe(JSON.stringify({ ...silent.world, sound: null }));
+./world.donnie.sockets.test.ts:61:    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) });
+./scene.donnie.body-wholestep.test.ts:155:          const parts = (["started", "speaking", "coming", "said"] as const).filter((key) => JSON.stringify(world.talk[key]) !== JSON.stringify(talkWas[key]));
+./shop.takeoff-table.test.ts:506:    console.log(`MEASURED (5) the keys lost, the table's own mayTakeOff: ${k.seen.join("; ")}; the hands ${took.join("; ")}; his moves ${moves.join("; ")}; the take-off: ${k.shop.takeOffLog.map((l) => `${l.tick} ${l.did} ${l.thing}`).join("; ")}; named by the floor: ${k.goneLog.join(", ")}; held: ${JSON.stringify(k.held.filter((h) => h.tick >= 1600))}; handed over: ${k.w.shop.bought.map((x) => `${x.uid} ${x.item}`).join(", ")}; bought things in the room at the end: ${rows(k.w).filter((t) => t.data?.bought && t.where !== "away").map((t) => `${t.id} ${t.where}`).join(", ")}`);
+./faces.own-line-look.test.ts:44:    console.log("MEASURED B1580 (5) D2.10 night.later seed 1987:", JSON.stringify(measured));
+./hands.mouse-reach-two.test.ts:555:        const line = `${say}: rest ${rest.map((v) => v.toFixed(4)).join(" ")}, from the shoulders ${past.map((v) => v.toFixed(4)).join(" and ")} m; at rest ${stroke} ticks after the button is up; ${back === null ? "in no hand" : `in the ${back} hand ${after} ticks after the press`}; the table ${slides ? (asked ? `asked, its slide ${asked.arrives ? "arrives" : "ends short"} at (${asked.ends[0].toFixed(3)}, ${asked.ends[1].toFixed(3)})` : "not asked") : "has no slide"}; lies ${now.map((v) => v.toFixed(4)).join(" ")}; largest wrist step to the hold ${out.mm.toFixed(2)} mm, in the 4 ticks after ${came.mm.toFixed(2)} mm, in the 16 after those ${later.mm.toFixed(2)} mm; farthest wrist ${b.farthest().toFixed(4)} m; still one of his cards ${still1}; pending ${JSON.stringify(b.world.game.pending)}; the wrists nearest ${nearest.toFixed(4)} m from the press on; ${sinceRest} ticks from its rest to the hold or the wait's end, still his then ${still0}`;
+./hands.house-card.test.ts:133:            states.set(`${x} ${JSON.stringify(state)}`, state);
+./hands.mouse.test.ts:131:    d.poses.push(JSON.stringify([world.hands.left.wrist, world.hands.right.wrist, world.hands.left.curl, world.hands.right.curl, world.hands.head]));
+./hands.mouse.test.ts:367:    const head0 = JSON.stringify(d.world.hands.head.q);
+./hands.mouse.test.ts:371:    const turned = JSON.stringify(d.world.hands.head.q);
+./table.handsteps.test.ts:244:    console.log(`Hand steps, MEASURED (hand.whole, seed 2, no giver): drawn elsewhere than the world has it ${drawnElsewhere}; no steps ${JSON.stringify(Object.fromEntries(noSteps))}.`);
+./shop.disposal.test.ts:541:    const serialized = JSON.stringify(world);
+./shop.nomoney-nights.ts:173:      if (JSON.stringify(shop.plate(row.item)) !== JSON.stringify(plateFromWorld(w.shop, row.item))) row.apart += 1;
+./scene.sal.slice-keys.test.ts:24:      out.push({ keys: Object.keys(slice), text: JSON.stringify(slice), homing: "homing" in slice });

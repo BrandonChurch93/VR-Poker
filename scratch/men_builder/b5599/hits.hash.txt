@@ -1,0 +1,236 @@
+./page.b3531-worker.test.ts:59:const sha = (b: Buffer | Uint8Array) => createHash("sha256").update(b).digest("hex");
+./page.b3531-worker.test.ts:65:  sha256: string;
+./page.b3531-worker.test.ts:107:        hits.push({ path: urlPath, status: 404, sha256: "" });
+./page.b3531-worker.test.ts:112:      hits.push({ path: urlPath, status: 200, sha256: sha(body) });
+./page.b3531-worker.test.ts:207:        [...new Uint8Array(await crypto.subtle.digest("SHA-256", buf))].map((x) => x.toString(16).padStart(2, "0")).join("");
+./faces.strand-tile.test.ts:13:    const sha = createHash("sha256").update(raw).digest("hex");
+./shop.type.test.ts:184:    const sha = (file: string): string => createHash("sha256").update(readFileSync(resolve(TYPE_DIR, file))).digest("hex");
+./shop.type.test.ts:192:      expect(readme.includes(sha(file)), `${file}: its sha256 in the README`).toBe(true);
+./sound.tailsounds.test.ts:79:    // files' sha256 and this check stands aside; make the report again with `--write` and a new MEASURED_AT.
+./ui.lettering.test.ts:18:const sha = (bytes: Uint8ClampedArray) => createHash("sha256").update(bytes).digest("hex");
+./page.b5071-heldframe.test.ts:21://   sha256): frames taken while the context was lost and back again before the end pass it.
+./page.b5071-heldframe.test.ts:71://     rough 640x360: 30 frames, 30 different pictures, 80 draw calls each; the sha256 of every frame the same
+./scene.men.holds.test.ts:4://      (the rows, the hand, the files' sha256), and src/scenes/men/holds.measured.json is what it measures on
+./scene.men.holds.test.ts:22:    it(`${who}: glass.json is what his two body files give (rows, hand, sha256)`, async () => {
+./scene.men.holds.test.ts:60:        expect(now.head, `${who} ${set}: the head's sha256`).toBe(JSON.parse(readFileSync(MEASURED_FILE, "utf8")).files[`${who.toLowerCase()}-head.${set}.glb`]);
+./sound.words.test.ts:142:  it("the hearing is kept by the file's sha256, the model and the language, with the model's name and the language beside it, and its words are the row's", () => {
+./tools.talkreview.test.ts:478:    files: { opus: { file: `audio/trials/laugh/${key}/opus/voice/C6.21.ogg`, seconds: key === "short" ? 0.5 : 5.25, lufs: -18.5, peakDb: -1.5, sha256: "b".repeat(16), sha256Whole: sha("b") } },
+./tools.talkreview.test.ts:490:  it("reads the file, its sha256, its seconds and its listed numbers from the cut's record, never from the list", () => {
+./tools.talkreview.test.ts:492:    expect(swap).toMatchObject({ key: "short", nn: 11, id: "C6.21", record: "audio/trials/laugh/short/record.json", file: "audio/trials/laugh/short/opus/voice/C6.21.ogg", sha256: sha("b"), seconds: 0.5, lufs: -18.5, peakDb: -1.5, cutSeconds: 0.5, marksPass: true, missed: [] });
+./tools.talkreview.test.ts:512:    expect(bad({ files: { opus: { ...rec("short").files.opus, sha256Whole: "b".repeat(16) } } })).toThrow(/`files.opus.sha256Whole` is not a sha256/);
+./tools.talkreview.test.ts:595:    files: { opus: { file: "audio/trials/laugh9/b-take3-whole/opus/voice/C6.21.ogg", seconds: 4.13, lufs: -17.4, peakDb: -1.1, sha256Whole: sha("c") } },
+./tools.talkreview.test.ts:622:    expect(swap).toMatchObject({ key: "given", nn: 14, says: "call 3's take whole", id: "C6.21", record: file, file: "audio/trials/laugh9/b-take3-whole/opus/voice/C6.21.ogg", sha256: sha("c"), seconds: 4.13, cutSeconds: 4.13, marksPass: false });
+./scene.sal.concurrency.test.ts:192:  const hash = createHash("sha256").update(`${tier}:${seed}`);
+./scene.sal.concurrency.test.ts:372:    digest: hash.digest("hex"),
+./scene.sal.concurrency.test.ts:384:        expect(run1.digest, `${tier} two-run sha256 determinism`).toBe(run2.digest);
+./sound.buypath.test.ts:8:// audio/records/words-heard.json (same sha256, same model), so the tool is not needed on the machine that tests.
+./sound.buypath.test.ts:25:const sha = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+./page.settier.test.ts:22:const sha = (b: Buffer) => createHash("sha256").update(b).digest("hex");
+./page.settier.test.ts:82:          `MEASURED setTier(${x}) on a page opened at ${other(x)} (hand.ante, seed 2, 320 by 180, view room.v1, software drawing): still sha256 ${after!.still.slice(0, 16)} = the page opened at ${x} (${openedAtX!.still.slice(0, 16)}); before setTier ${before!.still.slice(0, 16)} (${before!.still === after!.still ? "the same bytes as after" : "other bytes than after"}); back at ${other(x)} ${back!.still.slice(0, 16)}; info().assets ${after!.assets}, info().men ${JSON.stringify(after!.men)}; shapes held on the card: opened at ${x} ${openedAtX!.geometries}, opened at ${other(x)} ${before!.geometries}, after setTier(${x}) ${after!.geometries}, back ${back!.geometries}`,
+./sound.recheck.test.ts:23:const sha = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+./sound.onesound.test.ts:64:      const sha = (f: string) => createHash("sha256").update(readFileSync(f)).digest("hex").slice(0, 16);
+./sound.onesound.test.ts:65:      expect(sha(`audio/voice/cuts/${id}.wav`)).toBe(cut.oneSound.sha256);
+./sound.onesound.test.ts:66:      expect(sha(cut.oneSound.keptFile)).toBe(cut.oneSound.sha256);
+./page.firstframe.test.ts:94:const sha256 = (data: string) => crypto.createHash("sha256").update(data).digest("hex");
+./page.firstframe.test.ts:234:      console.log(`B2523 still ${tier} MEASURED: with=${sha256(withTrial)} without=${sha256(withoutTrial)} bytes=${withTrial.length}`);
+./page.firstframe.test.ts:235:      expect(sha256(withTrial)).toBe(sha256(withoutTrial));
+./hands.sheets.test.ts:13:/** The pictures inside a GLB: name, bytes' sha256, and the size the PNG's own header gives. */
+./hands.sheets.test.ts:23:    out.set(im.name ?? "", { sha: createHash("sha256").update(bytes).digest("hex"), bytes: bytes.length, width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) });
+./tools.page.test.ts:18:const sha = (b: Buffer) => createHash("sha256").update(b).digest("hex");
+./tools.page.test.ts:64:    return { frames, ...after, site: opened.site.sha256 as string, dir: opened.site.dir as string };
+./tools.page.test.ts:129:        expect(opened.site.sha256).toMatch(/^[0-9a-f]{64}$/);
+./sound.roads.test.ts:33:const sha = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+./sound.headcut.test.ts:71:    expect(c.sha256).toBe("a0135b9f955ebc5be3219629450598ef58951b626c0f6b0c43f8742fadba3bef");
+./sound.headcut.test.ts:72:    expect(createHash("sha256").update(readFileSync(TAKE)).digest("hex")).toBe(c.sha256);
+./sound.headcut.test.ts:153:    expect(e.headCut?.takeSha256).toBe(HEAD_CUT[ID].sha256);
+./sound.headcut.test.ts:220:    expect([on.headCut?.takeSha256, on.headCut?.from, on.headCut?.riseSeconds, on.headCut?.removedSeconds, on.headCut?.cutSeconds, on.headCut?.padSeconds, on.headCut?.seconds]).toEqual([HEAD_CUT[ID].sha256, 0.215, 0.002, 0.215, 0.265, 0.215, 0.48]);
+./tools.gate.test.ts:102:      { name: "a take made twice on two fresh loads", pass: true, detail: "5400 ticks, sha256 5337 and 5337" },
+./tools.gate.test.ts:112:    expect(r.detail).toContain("sha256 5337 and 5337");
+./tools.checks.test.ts:24:const sha256 = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+./tools.checks.test.ts:114:    const before = sha256(approved);
+./tools.checks.test.ts:120:    expect(rec).toMatchObject({ what: "measure.patches", view: "room.v1", passLine: null, sameShape: true, trend: { word: "first" }, frame: { sha256: sha256(frame) }, picture: { sha256: before } });
+./tools.checks.test.ts:128:    expect(sha256(approved)).toBe(before);
+./tools.checks.test.ts:146:  const NOTHING = createHash("sha256").digest("hex");
+./tools.checks.test.ts:156:    const want = createHash("sha256").update("a.bin\n").update("A").update("b.bin\n").update("B").digest("hex");
+./tools.checks.test.ts:186:    expect(faults.join("\n")).toMatch(/twice[\s\S]*not a key[\s\S]*not one of[\s\S]*last history entry[\s\S]*not a sha256[\s\S]*last history entry/);
+./tools.checks.test.ts:301:    const before = sha256(approved);
+./tools.checks.test.ts:330:      expect(sha256(approved)).toBe(before);
+./tools.checks.test.ts:332:      const hashes = files.map((f) => sha256(join(packDir, f)));
+./tools.checks.test.ts:334:      expect(readdirSync(packDir).sort().map((f) => sha256(join(packDir, f)))).toEqual(hashes);
+./sheet.test.ts:17:const sha256 = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+./sheet.test.ts:92:    expect(sha256(outB)).toBe(sha256(outA));
+./sheet.test.ts:100:    expect(record.inputs.map((i: { sha256: string }) => i.sha256)).toEqual(inputs.map(sha256));
+./sheet.test.ts:107:    expect(record.output).toEqual({ path: outA, ...sizeOf(outA), bytes: statSync(outA).size, sha256: sha256(outA) });
+./sheet.test.ts:177:    const before = { sha: sha256(original), stat: statSync(original) };
+./sheet.test.ts:187:      expect(record.inputs[0].sha256).toBe(before.sha);
+./sheet.test.ts:188:      expect(sha256(copy)).toBe(before.sha);
+./sheet.test.ts:189:      expect(sha256(original)).toBe(before.sha);
+./men.test.ts:117:  const hash = createHash("sha256");
+./men.test.ts:297:  r.digest = hash.digest("hex");
+./world.sal.bodymask.helpers.ts:21:  sha256: Record<string, string>;
+./page.b4797-uploads.test.ts:108://   The seat stills, 2720x1530, the same px before and after on both tiers: film sha256 2faf2d241d2b...
+./men.sipaim.test.ts:21://          the lips' file it read, that file's sha256 and where the copy came from, and each body file's sha256,
+./men.sipaim.test.ts:73:interface Record_ { lipsFile: { path: string; sha256: string; from: string }; levels: Record<Tier, { bodySha256: string; headOfTheLipsFile: string; poses: Record<string, { lipsM: Aim; tiltDeg: number }> }> }
+./men.sipaim.test.ts:157:        console.log(`MEASURED ${who} ${tier} ${name} (the file's own steps): the rim's lowest point at its nearest ${least.toFixed(1)} mm from ${record && level ? `the lips' point the build's record names (lips' file sha256 ${record.lipsFile.sha256.slice(0, 12)}, of the head ${level.headOfTheLipsFile.slice(0, 12)}` : "the lips' point of this tree's lips.measured.json (NO RECORD of the build"}; step ${stepThere}), tilt there ${tiltThere.toFixed(1)} degrees, the most over the held steps ${mostTilt.toFixed(1)}; ${file ? `${leastOfFile.toFixed(1)} mm from the lips' point of this tree's lips.measured.json (head ${file.Donnie[tier].head.slice(0, 12)})` : "this tree has no lips.measured.json"}`);
+./men.sipaim.test.ts:163:      expect(createHash("sha256").update(readFileSync(repoPath("public", "assets", "men", `${MEN[who].folder}-body.${tier}.glb`))).digest("hex"), "the record is of this body file").toBe(level!.bodySha256);
+./blender.sal.test.ts:435:  // (the build's own wall time, 270.5 and 254.7). The scene pins the record's sha256, so the key is out of the file;
+./blender.sal.test.ts:436:  // the build prints its time and keeps it nowhere. `make_body.sh` writes both builds' record sha256 into same.json.
+./blender.sal.test.ts:437:  it.skipIf(!existsSync(RECORD))("neither record has the top-level key `seconds`; same.json, when it names the records, names one sha256", () => {
+./sound.thirdhold.test.ts:63:    expect(c.sha256).toBe("8d718036776d0eb15ad1d2d1cb6c46acf87e55ffae55f5beee81dc4341645c0a");
+./sound.thirdhold.test.ts:122:    expect(e.thirdCut?.takeSha256).toBe(THIRD_CUT[ID].sha256);
+./scene.sal.joined.test.ts:33:  /** sha256 of every bone's numbers, one for each tick drawn. */
+./scene.sal.joined.test.ts:36:  /** sha256 over all of them. */
+./scene.sal.joined.test.ts:69:  const all = createHash("sha256");
+./scene.sal.joined.test.ts:80:      night.frames.push(createHash("sha256").update(bytes).digest("hex"));
+./scene.sal.joined.test.ts:87:  night.sha = all.digest("hex");
+./scene.sal.joined.test.ts:156:  built("the same seed and the same ticks give the same bone numbers: one sha256 over every bone of every tick, twice", () => {
+./scene.sal.joined.test.ts:157:    console.log(`MEASURED sha256 over ${a.man.bones.length} bones x 7 numbers x ${a.frames.length} ticks, seed ${config.seed}: ${a.sha} and ${b.sha}`);
+./scene.sal.collar.test.ts:13:  from: { file: string; sha256: string };
+./scene.sal.collar.test.ts:205:    const onDisk = createHash("sha256").update(readFileSync(ROUGH_PATH)).digest("hex");
+./scene.sal.collar.test.ts:206:    console.log(`MEASURED B2026 rough.cloth.json: from ${cloth.from.file} sha256=${cloth.from.sha256.slice(0, 12)}; on the disk sha256=${onDisk.slice(0, 12)}`);
+./scene.sal.collar.test.ts:210:    ).toBe(cloth.from.sha256);
+./scene.sal.headsum-once.test.ts:170:        bytes: createHash("sha256")
+./scene.sal.headsum-once.test.ts:172:          .digest("hex"),
+./scene.sal.headsum-once.test.ts:209:      const print = `${told(seed, today, "as the game's lines stand (no keeping)")}. The kept night: ${kept.first.size} sums, ${other} other than today's first sum of that tick, ${missing} of a tick today's night did not sum; the world's bytes after tick ${kept.ticks} ${kept.bytes === today.bytes ? "the same" : "OTHER"} (sha256 ${kept.bytes.slice(0, 12)} / ${today.bytes.slice(0, 12)})`;
+./join.portraits.test.ts:3:// `public/assets/ui/portraits.json`, for each man, the sha256 of the film head file his portrait was drawn
+./join.portraits.test.ts:6://   - a man whose film head is under `public/assets/men/` has in his row the sha256 of exactly that file;
+./join.portraits.test.ts:9://     this test fails until his name leaves the list, and from then his portrait's sha256 is held like Sal's.
+./join.portraits.test.ts:19:const sha256Of = (file: string): string => createHash("sha256").update(readFileSync(file)).digest("hex");
+./join.portraits.test.ts:21:interface Row { file: string; sha256: string; commit?: string; renderedAt?: string }
+./join.portraits.test.ts:31:    else if (have !== null && row.sha256 !== have) out.push(`${man}: portraits.json says ${row.sha256.slice(0, 12)}, ${headFile(man)} is ${have.slice(0, 12)}`);
+./join.portraits.test.ts:36:const shaOnTheJoin = (man: string): string | null => (existsSync(headFile(man)) ? sha256Of(headFile(man)) : null);
+./join.portraits.test.ts:39:  it("every man has a row with a sha256 of 64 hex letters, and his portrait's picture is there", () => {
+./join.portraits.test.ts:42:      expect(rows[man].sha256, man).toMatch(/^[0-9a-f]{64}$/);
+./join.portraits.test.ts:47:  it("a portrait's sha256 is that of the film head file under public/assets/men/", () => {
+./join.portraits.test.ts:56:    const other = { ...rows, sal: { ...rows.sal, sha256: "0".repeat(64) } };
+./join.portraits.test.ts:57:    expect(portraitsNotOfTheJoinsHeads(other, shaOnTheJoin)).toEqual([`sal: portraits.json says 000000000000, ${headFile("sal")} is ${sha256Of(headFile("sal")).slice(0, 12)}`]);
+./scene.sal.engine-integration.test.ts:501:        const digest = createHash("sha256")
+./scene.sal.engine-integration.test.ts:515:          .digest("hex");
+./livesound.room.test.ts:29:const sha = (ears: RoomEars) => createHash("sha256").update(Buffer.from(ears.left.buffer, ears.left.byteOffset, ears.left.byteLength)).update(Buffer.from(ears.right.buffer, ears.right.byteOffset, ears.right.byteLength)).digest("hex");
+./page.test.ts:477:      sha256: "abc",
+./page.test.ts:485:      sha256: "abc",
+./men.collarband.test.ts:13://   2. FROM THE SIDE, against a copy of P3 (2400 by 1792, sha256 c88eacf0...2074772; the head 342 px high; the jacket's
+./head.sal-b4038-laugh-lower-row.test.ts:14:// of the pair that stands (sha256 of each file) and holds the record's numbers against the bars.
+./head.sal-b4038-laugh-lower-row.test.ts:28:type Tier = { sha256: string; weights: Record<string, number>; views: Record<"level" | "seat", View> };
+./head.sal-b4038-laugh-lower-row.test.ts:40:    it(`${tier}: the record speaks of the pair that stands (sha256 of sal-head.${tier}.glb)`, () => {
+./head.sal-b4038-laugh-lower-row.test.ts:41:      const sha = createHash("sha256").update(readFileSync(resolve(HEAD_DIR, `sal-head.${tier}.glb`))).digest("hex");
+./head.sal-b4038-laugh-lower-row.test.ts:42:      expect(record.tiers[tier].sha256).toBe(sha);
+./men.sipcuts.test.ts:53:      const now = createHash("sha256").update(readFileSync(new URL(`../public/assets/men/${name}`, import.meta.url))).digest("hex");
+./sound.rest.test.ts:701:    expect(now.table.sources["script/lines.json"]).toBe(createHash("sha256").update(before).digest("hex"));
+./page.opaquesort.test.ts:23:const sha = (b: Buffer) => createHash("sha256").update(b).digest("hex");
+./world.sal.bodymask.test.ts:37:const sha256File = (relPath: string): string =>
+./world.sal.bodymask.test.ts:38:  createHash("sha256").update(readFileSync(resolve(process.cwd(), relPath))).digest("hex");
+./world.sal.bodymask.test.ts:85:      const actual = sha256File(relPath);
+./world.sal.bodymask.test.ts:86:      const recorded = rec.sha256?.[relPath];
+./world.sal.bodymask.test.ts:89:        `Film Lab record sha256 mismatch for ${relPath} (recorded=${recorded ?? "missing"}, tree=${actual}); run: ${RECORD_SCRIPT}`,
+./ui.portraits.test.ts:8:const sha256Of = (file: string): string => createHash("sha256").update(readFileSync(file)).digest("hex");
+./ui.portraits.test.ts:84:  sha256: string;
+./ui.portraits.test.ts:88:  sha256: string;
+./ui.portraits.test.ts:93:  it("lists every source file drawn from (head and body) with matching sha256 in portraits.json", () => {
+./ui.portraits.test.ts:107:        expect(s.sha256, s.file).toBe(sha256Of(s.file));
+./engine.reviewhand.test.ts:106:    const hashOf = (take: WorldTake) => createHash("sha256").update(worldTakeText(take)).digest("hex");
+./engine.reviewhand.test.ts:128:    console.log(`review.hand: the take twice, sha256 ${first} both times (Node, lines at their silent lengths).`);
+./sound.gate.test.ts:19:const sha = (f: string) => createHash("sha256").update(readFileSync(f)).digest("hex");
+./faces.head.vince.test.ts:1017:    // point (showing and hidden) as a sha256, and the names of the shapes the mend names. Asked of a head built by fit_head.py.
+./faces.head.vince.test.ts:1029:      // mesh with extras.mouthInside; the points left are renumbered, so a sha256 over the points in their order can be asked
+./faces.head.vince.test.ts:1032:      // sha256 of its moves in every shape the mend does not name, and that tool wrote it only after each of those shapes
+./faces.head.vince.test.ts:1033:      // read shape_pins.json's sha256 on that pair. A point of the fitted file is held when a pinned point stands within
+./faces.head.vince.test.ts:1043:        expect(pp.shapePinsSha256, "shape_pins.points.json is written from the shape_pins.json of this tree").toBe(createHash("sha256").update(readFileSync("pipeline/heads/vince/tripo/shape_pins.json")).digest("hex"));
+./faces.head.vince.test.ts:1071:          return createHash("sha256").update(new Uint8Array(one.buffer)).digest("hex").slice(0, 16);
+./faces.head.vince.test.ts:1106:        const sum = createHash("sha256").update(new Uint8Array(now.buffer, now.byteOffset, Math.min(now.byteLength, 12 * pins[tier].points))).digest("hex");
+./world.hand.skin.seat.test.ts:34:  sha256: Record<string, string>;
+./world.hand.skin.seat.test.ts:40:const sha256File = (relPath: string): string =>
+./world.hand.skin.seat.test.ts:41:  createHash("sha256").update(readFileSync(resolve(process.cwd(), relPath))).digest("hex");
+./world.hand.skin.seat.test.ts:264:      const actual = sha256File(relPath);
+./world.hand.skin.seat.test.ts:265:      const recorded = rec.sha256?.[relPath];
+./world.hand.skin.seat.test.ts:268:        `Film hand-skin record sha256 mismatch for ${relPath} (recorded=${recorded ?? "missing"}, tree=${actual}); run: ${RECORD_SCRIPT}`,
+./sound.wordcuts.test.ts:18:const sha16 = (p: string) => createHash("sha256").update(readFileSync(join(root, p))).digest("hex").slice(0, 16);
+./sound.wordcuts.test.ts:118:  it("names seven pieces of three rows, by take, stretch and the take's sha256", () => {
+./sound.wordcuts.test.ts:278:      const want = createHash("sha256").update(wordCutWav(m.chans, 48000, wavHeader) as Buffer).digest("hex").slice(0, 16);
+./sound.thirdbuy.test.ts:27:const sha = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+./hands.sentto.test.ts:40:      const h = createHash("sha256");
+./hands.sentto.test.ts:50:        `[sentto] (a) seed ${SEED}, hand.whole, ${TICKS} ticks: world hash ${h.digest("hex")} (sha256 over the hands' slice of every tick, then the whole world at the end); ticks whose hands carry a sentTo or a count: ${carried}`,
+./faces.blind-sheet-tool.test.ts:2:// Two tiers of one sheet must differ in pixels, and every cell's record must carry the sha256
+./faces.blind-sheet-tool.test.ts:13:describe("B1846 (2): blind-sheet tool tier-difference and head-sha256 guards", () => {
+./faces.blind-sheet-tool.test.ts:14:  it("records the real sha256 and byte length of Sal's rough and film head files and they differ", () => {
+./faces.blind-sheet-tool.test.ts:40:    expect(rec.pngSha256).toBe(createHash("sha256").update(png).digest("hex"));
+./talk.siren.test.ts:31:/** The standing readings: the chained sha256 of world.game and world.talk of a night with no siren (tests/men.cuts.test.ts prints them). */
+./talk.siren.test.ts:52: * The chained sha256 of world.game ALONE of the same nights (the lead's mail B3923 (1), Dec 8, 2026: "so a moved
+./talk.siren.test.ts:128:  test("a night in which no siren is due is the night as it stands: the chained sha256 of world.game and world.talk of seeds 2, 3 and 1987", { timeout: LONG }, () => {
+./talk.siren.test.ts:135:      console.log(`MEASURED no siren due, seed ${seed}: last tick ${n.lastTick}, chained sha256 ${n.chain.slice(0, 16)}…, the standing reading; D1.m15's lines said 0 times`);
+./talk.siren.test.ts:139:  test("the game alone: the chained sha256 of world.game of the same three nights, apart from the talk (B3923 (1))", { timeout: LONG }, () => {
+./talk.siren.test.ts:146:      let both = createHash("sha256").update(String(seed)).digest("hex");
+./talk.siren.test.ts:151:        both = createHash("sha256").update(both).update(g).update(JSON.stringify(world.talk)).digest("hex");
+./talk.siren.test.ts:152:        game = createHash("sha256").update(game).update(g).digest("hex");
+./talk.siren.test.ts:158:      console.log(`MEASURED no siren due, seed ${seed}: chained sha256 of world.game alone ${game.slice(0, 16)}…`);
+./talk.siren.test.ts:169:        console.log(`MEASURED the room has no street in this tree, seed ${seed}: last tick ${n.lastTick}, chained sha256 ${n.chain.slice(0, 16)}…, the standing reading, no siren`);
+./talk.siren.test.ts:176:      console.log(`MEASURED the street on, seed ${seed}: last tick ${STANDING[seed].lastTick} -> ${n.lastTick}, chained sha256 ${STANDING[seed].chain}… -> ${n.chain.slice(0, 16)}…, ${n.lines.length} lines`);
+./faces.config.test.ts:139:const sha = (text: string) => createHash("sha256").update(text).digest("hex");
+./faces.config.test.ts:143:// Previous pin (B3309): { faces: 32400, bytes: 62721388, sha256: "8098374f0fceddef08388f6822acdade870817c8c85847b8e1e1bdde7bec83c4" }.
+./faces.config.test.ts:144:const BEFORE = { faces: 32400, bytes: 62959476, sha256: "12795e6d3cf4e6d6c5caf537e45125b54189b4ae4f17333bc14bb2229add02e2" };
+./faces.config.test.ts:153:      console.log(`FACES_LIVE_DUMP ${faces.length} faces, ${text.length} bytes, sha256 ${sha(text)}`);
+./faces.config.test.ts:155:    expect({ faces: faces.length, bytes: text.length, sha256: sha(text) }).toEqual(BEFORE);
+./sound.laugh.test.ts:274:      const r = JSON.parse(readFileSync(rec, "utf8")) as { cut: { sha256: string }; model: { byTheHistoryItem: boolean }; what: string };
+./sound.laugh.test.ts:277:      expect(createHash("sha256").update(readFileSync(join(root, "audio/voice/cuts/C6.21.wav"))).digest("hex")).not.toBe(r.cut.sha256);
+./tools.files.test.ts:26:const sha256 = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+./tools.files.test.ts:65:    const before = sha256(approved);
+./tools.files.test.ts:70:    expect(sha256(input.readFrom)).toBe(before);
+./tools.files.test.ts:71:    expect(sha256(approved)).toBe(before);
+./tools.files.test.ts:259:    expect(rec).toMatchObject({ what: "crop", scale: 1, box: { name: "mid", x: 200, y: 100, width: 240, height: 160 }, source: { sha256: sha256(frame), width: 640, height: 360 } });
+./tools.files.test.ts:260:    expect(rec.output.sha256).toBe(sha256(file));
+./tools.files.test.ts:268:    const before = sha256(approved);
+./tools.files.test.ts:276:    expect(sha256(approved)).toBe(before);
+./tools.files.test.ts:291:    const before = sha256(approved);
+./tools.files.test.ts:297:    expect(rec).toMatchObject({ what: "compare", view: "room.v1", sameSizeOnTheSheet: true, frame: { width: 640, height: 360, sha256: sha256(frame) }, picture: { path: approved, width: 600, height: 448, fitted: true, sha256: before } });
+./tools.files.test.ts:305:    expect(sha256(approved)).toBe(before);
+./tools.files.test.ts:364:    expect(sha256(first.target)).toBe(sha256(a));
+./tools.files.test.ts:366:    expect(rec).toMatchObject({ what: "keep", to: "deliver", key: "roomStill", sha256: sha256(a), resolution: "320x180", sourceRecord: { what: "still", commit: "abc1234", tier: "film" } });
+./tools.files.test.ts:374:    expect(sha256(first.target)).toBe(sha256(a));
+./sound.music.test.ts:17:const sha = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+./sound.music.test.ts:56:    for (const p of pieces) expect([p.id, sha(join(root, config.music.sourceDir, p.file))]).toEqual([p.id, p.sha256]);
+./sound.music.test.ts:57:    for (const e of list.record.music) expect(e.sourceSha256).toBe(pieces.find((p: { id: string }) => p.id === e.id).sha256);
+./sound.music.test.ts:113:    const piece = { ...musicPieces(config)[0], sha256: "0".repeat(64) };
+./faces.shapes-left-out.test.ts:43:  sha256: "2d973be45836056c",
+./faces.shapes-left-out.test.ts:160:      const sha = createHash("sha256").update(readFileSync(path)).digest("hex");
+./faces.shapes-left-out.test.ts:161:      if (file === KNOWN_FAULT.file && sha.startsWith(KNOWN_FAULT.sha256)) {
+./scene.sal.collar-cap.test.ts:29:// sha256 to src/scenes/sal/built/rough.cap.json. The second row holds that file to the tree: it is red when
+./scene.sal.collar-cap.test.ts:35:import { CAP_FILE, CAP_RAYS_MOST, capOfGlb, capReader, leastDepth, putCapInGlb, sha256Of, type CapMade, type CapRead, type CapStep } from "../src/scenes/sal/built/cap";
+./scene.sal.collar-cap.test.ts:70:    const headSha = sha256Of(readFileSync(paths.head));
+./scene.sal.collar-cap.test.ts:76:      `B2909 (1) rough: made depth ${made.depthMm} mm for the head ${made.head.sha256.slice(0, 12)} (blob ${made.head.blob.slice(0, 8)}); the tree's head ${headSha.slice(0, 12)}; the body's cap lies ${inFile} mm down; rays at the made depth at ticks ${made.bar.ticks.join(", ")}: ${made.steps.find((s) => s.mm === made.depthMm)?.rays.join(", ")}; deepest allowed ${made.bar.deepestMm} mm`,
+./scene.sal.collar-cap.test.ts:78:    expect(made.head.sha256, "the rough head the depth was found for is the tree's (after a new head: npm run sal:cap)").toBe(headSha);
+./scene.sal.collar-cap.test.ts:79:    expect(made.body.sha256CapAsItStood, "the rough body the depth was found for is the tree's, the cap's depth aside (npm run sal:cap)").toBe(sha256Of(stood));
+./game.night.test.ts:97:      nights: { file: string; seed: number; hands: number; happenings: number; playerDollars: number; refereeProblems: number; sameTwice: boolean; sha256: string }[];
+./game.night.test.ts:105:      expect(createHash("sha256").update(text).digest("hex")).toBe(kept.sha256);
+./game.night.test.ts:130:    // runNight({ seed }) with no hook, JSON.stringify of the list of happenings, its count, length and sha256.
+./game.night.test.ts:131:    const at5139c1b: Record<number, { happenings: number; chars: number; sha256: string }> = {
+./game.night.test.ts:132:      1987: { happenings: 1074, chars: 182114, sha256: "d8ca45265a541951468bf7b9d42c7da33bdf35bf1f69dd822f9aa744f70f93ae" },
+./game.night.test.ts:133:      2: { happenings: 611, chars: 104127, sha256: "bc08559271c7e418c19e0ee3c5e76935dd0a59900806f30d066ea7ef1e848b92" },
+./game.night.test.ts:134:      3: { happenings: 860, chars: 142276, sha256: "901263130b4bcddc5037481a097223b436ae76bc02c01b20fbdc26f4ed93ce36" },
+./game.night.test.ts:140:      // sha256s below are the old ones, unchanged.
+./game.night.test.ts:161:      expect({ happenings: stripped.length, chars: text.length, sha256: createHash("sha256").update(text).digest("hex") }, `seed ${seed}`).toEqual(at5139c1b[seed]);
+./sound.notebuy.test.ts:19:const sha = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+./sound.restloop.test.ts:21:const sha = (f: string) => (existsSync(f) ? createHash("sha256").update(readFileSync(f)).digest("hex") : "none");
+./tools.media.test.ts:28:const sha256 = (data: Buffer | string) => createHash("sha256").update(data).digest("hex");
+./tools.media.test.ts:116:    expect(sha256(wavBytes(a.left, a.right))).toBe(sha256(wavBytes(b.left, b.right)));
+./tools.media.test.ts:635:    expect(sha256(wavBytes(again.left, again.right))).toBe(sha256(wavBytes(m.left, m.right)));
+./tools.media.test.ts:714:    expect(rec.output.sha256).toBe(sha256(readFileSync(out)));
+./tools.media.test.ts:719:    expect(sha256(readFileSync(join(dir, "b.wav")))).toBe(rec.output.sha256);
+./tools.media.test.ts:804:    const expected = createHash("sha256").update("assets/a.js\n").update("a").update("assets/b.js\n").update("b").update("index.html\n").update("<p>hello</p>").digest("hex");
+./tools.media.test.ts:805:    expect(siteHash(site)).toEqual({ sha256: expected, files: 3, bytes: 14 });
+./tools.media.test.ts:807:    expect(siteHash(site).sha256).not.toBe(expected);
+./tools.media.test.ts:819:    expect(begun.site.sha256).toBe(siteHash(join(clips, name, "site")).sha256);
+./tools.media.test.ts:837:    expect(rec.site.sha256).toBe(begun.site.sha256); // drawn from the built copy the clip began with
+./tools.media.test.ts:838:    expect(rec.output.sha256).toBe(sha256(readFileSync(out)));
+./tools.media.test.ts:839:    expect(rec.code && rec.configSha256 && rec.machine && rec.browser && rec.take.sha256).toBeTruthy();
+./sound.headtrim.test.ts:18:const sha = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+./pipeline.mouth.bytes.test.ts:7:// folder of the machine's own, and the sha256 of what is written is held to pipeline/mouth/built/bytes.json.
+./pipeline.mouth.bytes.test.ts:39:const sha = (b: Buffer): string => createHash("sha256").update(b).digest("hex");
+./pipeline.mouth.bytes.test.ts:47:      it(`${man} ${tier}: built again from the head pair of ${rec.from.slice(0, 8)}, the sha256 is the record's${rec.landed ? " and the landed file's" : ""}`, (ctx) => {
+./men.cuts.test.ts:63:  let chain = createHash("sha256").update(String(seed)).digest("hex");
+./men.cuts.test.ts:68:    chain = createHash("sha256").update(chain).update(JSON.stringify(w.game)).update(JSON.stringify(w.talk)).digest("hex");
+./men.cuts.test.ts:254:      console.log(`MEASURED seed ${seed}: last tick ${after.lastTick}; the chained sha256 of world.game and world.talk over every tick ${after.game.slice(0, 16)}… both ways`);
+./men.rowswhole.test.ts:21:/** The standing readings: the chained sha256 of world.game and world.talk (tests/men.cuts.test.ts prints them). */
+./men.rowswhole.test.ts:97:  const out: Read = { lastTick: 0, hands: 0, handSeconds: [], chain: createHash("sha256").update(String(seed)).digest("hex"), rows: [], waited: [], dropped: [], gate: { rows: {}, bySeat: {} }, engineUntilSeen: 0 };
+./men.rowswhole.test.ts:103:    out.chain = createHash("sha256").update(out.chain).update(JSON.stringify(w.game)).update(JSON.stringify(w.talk)).digest("hex");
+./men.rowswhole.test.ts:166:      expect(n.chain.slice(0, 16), `seed ${seed}, the chained sha256 of world.game and world.talk`).toBe(STANDING[seed].chain);
+./men.rowswhole.test.ts:169:      console.log(`MEASURED key false, seed ${seed}: last tick ${n.lastTick}, chained sha256 ${n.chain.slice(0, 16)}…, the standing reading; ${n.hands} hands, ${r1(mean(n.handSeconds))} s a hand between starts (mean); steps held at the gate 0`);

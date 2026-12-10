@@ -1,0 +1,3 @@
+./ui.lettering.test.ts:64:    expect([card.pixels.width, card.pixels.height]).toMatchInlineSnapshot(`
+./ui.lettering.test.ts:70:    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"1ec0cd82c1d5002b5feed7d6e23fed4bbb5dda7cc4260f3d6137aa26a7aa6339"`);
+./core.test.ts:24:    expect(got).toMatchInlineSnapshot(`

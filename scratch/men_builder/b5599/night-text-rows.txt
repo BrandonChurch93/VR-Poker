@@ -1,0 +1,83 @@
+B5599 (2)(b), the men's scenes' builder: THE PINS AND ROWS THAT COMPARE A NIGHT'S WRITTEN TEXT, read on f2b398c5916ff5d9764697de7266f2c4c2a666c9.
+Written 8:35 PM MT, Dec 9, 2026. Why it is asked: the key `span` is a new key on a man's `before` entry (world.men.<man>.before, .befores, .beforesLong),
+so it enters every text that writes a man's slice, the whole world, or a world take.
+
+HOW IT WAS MADE (so its holes are known). MEASURED by search over tests/*.ts, not by running the rows:
+  rg "JSON.stringify(" narrowed to lines naming world, men, take, slice, night or state: 174 lines (hits.stringify.txt)
+  rg "worldTakeText(|parseWorldTake(|makeWorldTake(": 47 lines in 27 files (hits.take.txt)
+  rg "createHash(|.digest(|sha256": 236 lines (hits.hash.txt);  rg of 40 to 64 hex digits: 19 lines (hits.hex.txt);  16 hex digits in quotes: read by eye
+  rg "toMatchSnapshot|toMatchInlineSnapshot|toMatchFileSnapshot": 3 lines (hits.snap.txt)
+  Each line below was read by eye for WHAT text it compares. NOT READ: a row that compares a text built by a helper under another name
+  (a helper in src/**/testing or tests/*.helpers.ts that stringifies inside itself), toEqual of whole slices as objects (only the two found are listed in D),
+  browser pages that read the page's state as text beyond the one found. Those are UNKNOWN, not "none".
+
+A. LITERAL PINS (a hash, a length or a count written in the test). None of them holds a man's slice, by reading:
+  tests/game.night.test.ts:105        the kept nights' files, sha256 of each file's text (the game's happenings; no world slice)
+  tests/game.night.test.ts:132-134,161  seeds 1987, 2, 3: happenings count, chars, sha256 of JSON of the happenings (runNight; no world slice)
+  tests/men.rowswhole.test.ts:59-61,166 seeds 2, 1987, 3: the chained sha256 of world.game and world.talk over every tick, first 16 digits, and the last tick
+  tests/talk.siren.test.ts:47-49        the same three chains (world.game and world.talk), standing readings
+  tests/talk.siren.test.ts:67           world.game alone, three chains
+  tests/talk.siren.test.ts:91-93        the same with the street on (chain, last tick, lines, sirens)
+  The last ticks pinned there (67,059; 113,921; 96,413) are the last ticks my hash probe printed on 688796ad and on f2b398c5 (MEASURED, B5570).
+  Not a night's text, listed so nobody looks twice: faces.strand-tile:14, ui.lettering:70, sound.headcut:71, sound.thirdhold:63, livesound.room:174-175,
+  faces.config:144, sound.headtrim:40, sound.wordcuts:121-127,294, faces.shapes-left-out:43 (pixels, sound files, head files).
+
+B. ROWS THAT COMPARE TWO WRITINGS OF A TEXT THAT HOLDS A MAN'S SLICE (the key is in both sides or in neither; none pins it):
+  tests/men.test.ts:296-297,595-596     sha256 over the night with JSON of world.men at its end; the same seed twice the same, the seeds all unlike
+  tests/men.test.ts:281                 JSON of world.men[man] parsed and written again is the same text (json safe)
+  tests/men.test.ts:763,775             JSON of engine.world.men, the night played two ways
+  tests/men.test.ts:780                 JSON of the men every 600 ticks, two ways
+  tests/men.headdrawn.test.ts:429-435   the bytes of a man's row before and after a read
+  tests/men.pacebefore.test.ts:613      JSON of beforesLong's head against JSON of befores (both the game's)
+  tests/scene.sal.slice-keys.test.ts:24 Sal's slice: its keys and its text, a night nobody draws against a night that is drawn
+  tests/scene.sal.engine-integration.test.ts:501-515,534  a digest of the night and JSON of world.men.Sal at its end
+  tests/scene.sal.headsum-once.test.ts:170-172  sha256 over JSON of the whole world
+  tests/scene.sal.joined.test.ts:75-77  the whole world's JSON before and after a draw (a draw writes nothing)
+  tests/scene.sal.head-cost.test.ts:201-202  the whole world's JSON, plain against probed
+  tests/scene.sal.head-slice.test.ts:429  JSON of world.men.Sal searched for a word
+  tests/scene.sal.serve.test.ts:398     the whole world copied through JSON for a take
+  tests/table.tier-and-engine.test.ts:493,651,654  the whole world's JSON, run A against run B, at every hand's end and at the end
+  tests/livesound.engine.test.ts:86     the whole world without sound, the engine against the silent one
+  tests/ui.system.test.ts:56-58         the whole world without ui, before and after
+  tests/shop.disposal.test.ts:541       the whole world written as JSON
+  tests/hands.sentto.test.ts:46-48      sha256 over the hands' slice of every tick and the whole world at the end (PRINTED, not barred)
+  tests/scene.sal.collar.browser.test.ts:770  the page's state, men.Sal as JSON (browser file; not run by me)
+
+C. ROWS THAT WRITE OR READ A WORLD TAKE (worldTakeText, parseWorldTake, makeWorldTake; the men's slice is one of the take's eight). Files; lines in hits.take.txt:
+  tests/engine.reviewhand.test.ts (4 lines)
+  tests/engine.test.ts (6 lines)
+  tests/faces.downward-head-cap.test.ts (1 lines)
+  tests/faces.eye-own-forward.test.ts (1 lines)
+  tests/faces.seat-head-turn.test.ts (3 lines)
+  tests/hands.ease.test.ts (1 lines)
+  tests/scene.sal.b2617-laugh-eye-opening.browser.test.ts (1 lines)
+  tests/scene.sal.b2701-iris-lower-arc.browser.test.ts (1 lines)
+  tests/scene.sal.b2712-laugh-pupil-hidden.browser.test.ts (1 lines)
+  tests/scene.sal.cigar-drawn.test.ts (1 lines)
+  tests/scene.sal.collar-fold-dark.browser.test.ts (1 lines)
+  tests/scene.sal.collar.browser.test.ts (1 lines)
+  tests/scene.sal.head-cost.test.ts (1 lines)
+  tests/scene.sal.head-slice.test.ts (6 lines)
+  tests/scene.sal.laugh-look.test.ts (2 lines)
+  tests/scene.sal.mouth-drawn.test.ts (1 lines)
+  tests/shop.cardhands.test.ts (4 lines)
+  tests/shop.gags.test.ts (2 lines)
+  tests/shop.loops.test.ts (1 lines)
+  tests/shop.serve.test.ts (1 lines)
+  tests/shop.take.test.ts (1 lines)
+  tests/table.stackband.test.ts (2 lines)
+  tests/talk.mouth-drawn.test.ts (2 lines)
+  tests/ui.caption-hands.test.ts (1 lines)
+  tests/ui.trial-e.test.ts (1 lines)
+  Kept takes on disk that name the format, outside src: pipeline/sound/scratch/look/mend/b4566/join.night.first.s2.take.json and own.night.first.s2.take.json;
+  neither holds the word "befores" (MEASURED by search), so neither holds an entry the key could stand on.
+
+D. ROWS THAT COMPARE BEFORE ENTRIES AS OBJECTS (toEqual), where a key more or less shows:
+  tests/scene.sal.b707-sip-look.test.ts  "no start the most (16) lets go moves a built man": the row mended by f2b398c5; green on f2b398c5 (MEASURED 8:22 PM)
+  tests/scene.sal.walkhome.test.ts:429  a list after a start, against itself, with an entry written in the test (action, variant, since, line, lineSince; no span)
+  Sal's group passed these on 688796ad but for the first (MEASURED 7:15 PM).
+
+WHAT IS RUN AND WHAT IS NOT, on a tree that carries the key:
+  RUN, MEASURED: every tests/scene.sal.* and tests/world.sal.* unit file on 688796ad (so B's scene.sal rows and D); Vince's and Donnie's groups there.
+  NOT RUN by me on any tree that carries the key: tests/men*.test.ts, tests/table.tier-and-engine, tests/livesound.engine, tests/ui.system, tests/shop.disposal,
+  tests/hands.sentto, tests/talk.siren, tests/game.night, every file of C outside Sal's group, every browser file. UNKNOWN there, by name.

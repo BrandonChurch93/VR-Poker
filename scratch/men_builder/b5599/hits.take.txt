@@ -1,0 +1,47 @@
+./shop.cardhands.test.ts:173:    const take = makeWorldTake({ preset: presetOfCardPlay("in-hand"), ticks: 9 * HZ });
+./shop.cardhands.test.ts:392:    const take = makeWorldTake({ preset: presetOfCardPlay(name), ticks: FIRST_TICKS });
+./shop.cardhands.test.ts:420:    const take = makeWorldTake(ticks === undefined ? { preset: presetOfCardPlay(name) } : { preset: presetOfCardPlay(name), ticks });
+./shop.cardhands.test.ts:468:    const take = makeWorldTake({ preset: presetOfCardPlay(name) });
+./scene.sal.laugh-look.test.ts:71:  const take = makeWorldTake({ preset: "night.first", seed, line, captions: false });
+./scene.sal.laugh-look.test.ts:115:      const take = makeWorldTake({ preset: "night.first", seed, line: "F1.03", captions: false });
+./faces.seat-head-turn.test.ts:222:      const take = makeWorldTake({ preset: "night.first", seed: 1988, line, captions: false });
+./faces.seat-head-turn.test.ts:279:    const take = makeWorldTake({ preset: "night.first", seed: 1988, line: "F1.33", captions: false });
+./faces.seat-head-turn.test.ts:347:      const take = makeWorldTake({ preset: "night.first", seed: 1988, line, captions: false });
+./hands.ease.test.ts:53:    const take = makeWorldTake({ preset: "hand.whole", seed: SEED, ticks: TICKS });
+./table.stackband.test.ts:236:  const take = makeWorldTake({ preset, seed, ticks: Math.max(tick, 1) } as never);
+./table.stackband.test.ts:273:    const take = makeWorldTake({ preset: "night.later", seed: 1, ticks: 1 } as never);
+./scene.sal.mouth-drawn.test.ts:91:          const night = makeWorldTake({
+./faces.downward-head-cap.test.ts:116:    const take = makeWorldTake({ preset: "night.first", seed: 1988, config });
+./scene.sal.head-slice.test.ts:209:          const take = makeWorldTake({
+./scene.sal.head-slice.test.ts:274:        const take = makeWorldTake({
+./scene.sal.head-slice.test.ts:352:          const take = makeWorldTake({
+./scene.sal.head-slice.test.ts:410:      const take = makeWorldTake({
+./scene.sal.head-slice.test.ts:471:            const take = makeWorldTake({
+./scene.sal.head-slice.test.ts:623:            const take = makeWorldTake({
+./talk.mouth-drawn.test.ts:246:    const take = makeWorldTake({ preset: "review.hand", seed: 27 });
+./talk.mouth-drawn.test.ts:258:    const take = makeWorldTake({
+./shop.take.test.ts:19:    const take = makeWorldTake({
+./engine.test.ts:188:    const a = worldTakeText(makeWorldTake({ preset: "hand.whole", seed: 1987, ticks: 3000 }));
+./engine.test.ts:189:    const b = worldTakeText(makeWorldTake({ preset: "hand.whole", seed: 1987, ticks: 3000 }));
+./engine.test.ts:191:    expect(worldTakeText(parseWorldTake(a))).toBe(a);
+./engine.test.ts:192:    expect(worldTakeText(makeWorldTake({ preset: "hand.whole", seed: 1988, ticks: 3000 }))).not.toBe(a);
+./engine.test.ts:196:    const take = makeWorldTake({ preset: "hand.whole", seed: 1987, ticks: 3000 });
+./engine.test.ts:211:    const take = makeWorldTake({ preset: "hand.whole", seed: 1987, ticks: 3000 });
+./scene.sal.b2712-laugh-pupil-hidden.browser.test.ts:63:    takeText = worldTakeText(makeWorldTake({ preset: 'night.first', seed: 1988, line: 'F1.03', captions: false }));
+./ui.caption-hands.test.ts:41:    const take = makeWorldTake({ preset: "hand.whole", seed: 1987 });
+./scene.sal.collar-fold-dark.browser.test.ts:50:    takeText = worldTakeText(makeWorldTake({ preset: "night.first", seed: 1988, line: "F1.03", captions: false }));
+./shop.loops.test.ts:403:    const take = makeWorldTake({ preset: presetOfGag(name), ticks });
+./scene.sal.collar.browser.test.ts:111:  const take = makeWorldTake({ preset: "night.later", seed: 1987, line: "D2.10", captions: false });
+./scene.sal.b2701-iris-lower-arc.browser.test.ts:103:    takeText = worldTakeText(makeWorldTake({ preset: 'hand.before-draw', seed: 1987, captions: false, ticks: 1320 }));
+./engine.reviewhand.test.ts:106:    const hashOf = (take: WorldTake) => createHash("sha256").update(worldTakeText(take)).digest("hex");
+./engine.reviewhand.test.ts:107:    let take: WorldTake | null = makeWorldTake({ preset: "review.hand" });
+./engine.reviewhand.test.ts:123:    take = makeWorldTake({ preset: "review.hand", seed: 1987 });
+./engine.reviewhand.test.ts:139:    expect("review" in makeWorldTake({ preset: "hand.ante", ticks: 60 })).toBe(false);
+./scene.sal.cigar-drawn.test.ts:82:          const night = makeWorldTake({
+./faces.eye-own-forward.test.ts:88:  const take = makeWorldTake({ seed: 1988 });
+./ui.trial-e.test.ts:108:  const take = makeWorldTake({ preset: "hand.whole", seed });
+./scene.sal.b2617-laugh-eye-opening.browser.test.ts:185:    takeText = worldTakeText(makeWorldTake({ preset: 'night.first', seed: 1988, line: 'F1.03', captions: false }));
+./scene.sal.head-cost.test.ts:222:      const take = makeWorldTake({
+./shop.serve.test.ts:86:    const take = parseWorldTake(worldTakeText(makeWorldTake({ preset: "night.later", script, ticks: TICKS })));
+./shop.gags.test.ts:100:    const take = makeWorldTake({ preset: "night.later", seed: config.seed, ticks: 420, gag: "buy.flare" });
+./shop.gags.test.ts:103:    const plain = makeWorldTake({ preset: "shop.flare", seed: config.seed, ticks: 420 });
