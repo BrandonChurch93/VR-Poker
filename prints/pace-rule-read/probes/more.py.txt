@@ -1,0 +1,68 @@
+# Why the build reads 209 / 239 more steps before the look's change than my sum said (seed 2 to tick 24,000). From files, no run.
+# Per line: S = the sum's count (surebuild.py's FORM A: max(0, kept - m)); B = the build's order made again from the trial's
+# lines (a step before the change is READ FIRST, then asked; asked only before the change and only while far > 1);
+# R = what the build's own lines hold (turns read at ticks before the look's start).
+import gzip, math, collections
+DEG=180/math.pi
+def nf(a,to,most): return a+(most if to>a else -most) if abs(to-a)>most else to
+def clamp(own,bef,band): return bef+max(-band,min(band,own-bef)) if abs(own-bef)>band else own
+def paceof(band): return (0.25 if band*DEG<=2.0+1e-6 else 1.5)/DEG
+TD='/tmp/scratch/p27/steps/trial'; BD='/tmp/scratch/p38/steps/sure2form'
+for who in ('Vince','Donnie'):
+    R=[l.rstrip('\n').split('|') for l in gzip.open(f'{TD}/rough.2.{who}.steps.gz','rt') if l.strip()]
+    Q=[l.rstrip('\n').split('|') for l in gzip.open(f'{BD}/rough.2.{who}.steps.gz','rt') if l.strip()]
+    assert len(R)==len(Q)
+    T=collections.Counter(); kinds=collections.Counter()
+    for i,b in enumerate(R):
+        q=Q[i]; assert q[0]==b[0]
+        tick=int(b[0]); look=int(b[3])
+        if tick>=24000 or not b[7] or not b[8]: continue
+        own,bef,band,to=[float(x) for x in b[7].split()]
+        turns=[float(x) for x in b[9].split()] if len(b)>9 and b[9] else []
+        qt=q[9].split() if len(q)>9 and q[9] else []
+        L=len(turns); bands=[]; ok=True
+        for k in range(L,0,-1):
+            a=R[i-k] if i-k>=0 else None
+            if a is None or int(a[0])!=tick-4*k or not a[7]: ok=False; break
+            bands.append(float(a[7].split()[2]))
+        m=sum(1 for k in range(1,L+1) if tick-4*k>=look)
+        real=sum(1 for j in range(1,len(qt)+1) if tick-4*j<look)
+        T['lines']+=1; T['trial: reads before the change']+=L-m; T['R the build\'s lines: reads before the change']+=real
+        if not ok:
+            T['S the sum']+=L-m; T['B the build\'s order from the trial\'s lines']+=L-m; kinds['walk not made again from the lines (both walk whole)']+=real-(L-m); continue
+        tgt=clamp(own,bef,band)
+        def end(at,c):
+            for t,bd in zip(turns[c:],bands[c:]): at=nf(at,t,paceof(bd))
+            return nf(at,tgt,pace)
+        frm,pace=[float(x) for x in b[8].split()]
+        trial=end(turns[0],0) if L else to
+        again=abs(trial-to)<=5e-10
+        prem=all(abs(turns[k]-bef)<=bands[k]+5e-9 for k in range(L)) and all(bands[k]<=bands[k+1]+1e-12 for k in range(L-1))
+        def met(c):
+            lo=bef-bands[c-1]; hi=bef+bands[c-1]
+            for t,bd in zip(turns[c:],bands[c:]):
+                lo=nf(lo,t,paceof(bd)); hi=nf(hi,t,paceof(bd))
+                if lo==hi: return True
+            return False
+        cs=0
+        if prem and again:
+            for c in range(L,0,-1):
+                if met(c): cs=c; break
+        S=max(0,(L-cs)-m)
+        # the build's order: reads n = m+1 .. L; after each read, if the furthest read is not step 1 (c >= 1 means an older line is there), ask
+        n=m; 
+        while n<L:
+            n+=1; c=L-n
+            if c>=1 and met(c): break
+        B=n-m if L>m else 0
+        T['S the sum']+=S; T['B the build\'s order from the trial\'s lines']+=B
+        if B!=S:
+            if not (prem and again): k='the sum walked the line whole (its turn not made again, or its span not sure); the build asks and stops'
+            elif L-cs<=m: k='the sum\'s stop falls on or after the look\'s change: the sum counted 0 before it, the build reads 1 and then asks'
+            else: k='other'
+            kinds[k]+=B-S; kinds[k+' | lines']+=1
+        if real!=B: T['lines where R is not B']+=1; T['  R - B over them']+=real-B
+    print(who,'seed 2 to tick 24,000')
+    for k,v in T.items(): print('   %-50s %d'%(k,v))
+    print('   B - S =',T['B the build\'s order from the trial\'s lines']-T['S the sum'],'made of:')
+    for k,v in sorted(kinds.items()): print('      %6d  %s'%(v,k))

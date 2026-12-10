@@ -1,0 +1,27 @@
+WHY THE BUILD READS MORE STEPS BEFORE THE LOOK'S CHANGE THAN MY SUM SAID (written 3:45 AM MT, Dec 10, the clock read)
+From files alone, no run: the trial's lines (9e098956) and the build's lines (23878801), seed 2 to tick 24,000.
+A count from two step files, not a proof. Probe: probes/more.py.txt; its output: surestop.more.out.txt.
+
+                                                        Vince    Donnie
+  lines with a walk                                     1,635    2,853
+  trial: reads before the look's change                 5,301   10,508
+  my sum (surebuild.py), said before the build          1,012    2,304
+  the build's own lines, MEASURED                       1,221    2,543
+  more than the sum                                       209      239
+
+WHAT THE 209 AND 239 ARE MADE OF, MEASURED line by line:
+  +216 (Vince), +429 (Donnie): lines where the sum's stop falls on or after the look's change. The sum counted 0 reads
+       before the change there. The build, as written (STATED from its loop), reads the first step before the change
+       and only then asks walkSure; so it makes 1 read on each such line.
+    -1 (Vince, 1 line), -180 (Donnie, 24 lines): lines the sum walked whole (its turn not made again within its
+       tolerance, or its span not sure); the build asks there and stops earlier.
+    -6 (Vince, 6 lines), -10 (Donnie, 12 lines): lines where the build's own lines hold one read fewer (once one more)
+       than its order made again from the trial's nine-decimal lines. Why: UNKNOWN, not read.
+  216 - 1 - 6 = 209.   429 - 180 - 10 = 239.
+
+WHAT THIS SAYS ABOUT U6, in numbers only (nothing built, no mend named):
+  U6's bars are 1,792 and 4,124 calls, two calls a read, so 896 and 2,062 reads.
+  The build: 1,221 and 2,543 reads. Without the one read on the lines above: 1,005 and 2,114 reads, a sum, not timed and
+  not drawn; that is still over 896 and 2,062.
+  The 896 and 2,062 came from sure.py, whose test let the two runs meet on the step drawn; the build's test lets them
+  meet only on a step read (said in surestop.build.txt before the read).

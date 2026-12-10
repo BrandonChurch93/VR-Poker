@@ -1,0 +1,26 @@
+Vince seed 2 to tick 24,000
+   lines                                              1635
+   trial: reads before the change                     5301
+   R the build's lines: reads before the change       1221
+   S the sum                                          1012
+   B the build's order from the trial's lines         1227
+   lines where R is not B                             6
+     R - B over them                                  -6
+   B - S = 215 made of:
+          -1  the sum walked the line whole (its turn not made again, or its span not sure); the build asks and stops
+           1  the sum walked the line whole (its turn not made again, or its span not sure); the build asks and stops | lines
+         216  the sum's stop falls on or after the look's change: the sum counted 0 before it, the build reads 1 and then asks
+         216  the sum's stop falls on or after the look's change: the sum counted 0 before it, the build reads 1 and then asks | lines
+Donnie seed 2 to tick 24,000
+   lines                                              2853
+   trial: reads before the change                     10508
+   R the build's lines: reads before the change       2543
+   S the sum                                          2304
+   B the build's order from the trial's lines         2553
+   lines where R is not B                             12
+     R - B over them                                  -10
+   B - S = 249 made of:
+        -180  the sum walked the line whole (its turn not made again, or its span not sure); the build asks and stops
+          24  the sum walked the line whole (its turn not made again, or its span not sure); the build asks and stops | lines
+         429  the sum's stop falls on or after the look's change: the sum counted 0 before it, the build reads 1 and then asks
+         429  the sum's stop falls on or after the look's change: the sum counted 0 before it, the build reads 1 and then asks | lines
