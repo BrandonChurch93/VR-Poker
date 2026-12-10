@@ -1,0 +1,46 @@
+seat102.py: the count gave the made-up numbers' own answers (none; one group 0; a px joined by its corner 0; a second group of 2 px 2; the two joined 0)
+seat102.py: VT101f 80d6a64de552d63a (film)
+seat102.py: VT102f 20dd89b6b85da7e3 (film)
+seat102.py: rough ad91a0d7e99d875f (rough)
+   the eyes (m): E0 (+0.000, +1.250, +0.898), 1.243 from the aim; C (+0.000, +1.200, +0.900), 1.245 from the aim; C stands 50.0 mm from E0
+   the widest speech, VT101f, E0: THROUGH 0 px, PAST BACK 0 px, (P6) 38 px apart from the row (of 2612 px with a cell of the lower teeth); the mouth's inside nearest on 34016 px, x 553..757, y 401..609; at the seat's size (box x 595..695, y 345..410) THROUGH on 0 px (0.00 px in area)
+   the widest speech, VT101f, C: THROUGH 0 px, PAST BACK 0 px, (P6) 5 px apart from the row (of 2388 px with a cell of the lower teeth); the mouth's inside nearest on 34919 px, x 553..757, y 380..595; at the seat's size (box x 595..695, y 345..410) THROUGH on 0 px (0.00 px in area)
+   the widest speech, VT102f, E0: THROUGH 0 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 2574 px with a cell of the lower teeth); the mouth's inside nearest on 34016 px, x 553..757, y 401..609; at the seat's size (box x 595..695, y 345..410) THROUGH on 0 px (0.00 px in area)
+   the widest speech, VT102f, C: THROUGH 0 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 2383 px with a cell of the lower teeth); the mouth's inside nearest on 34919 px, x 553..757, y 380..595; at the seat's size (box x 595..695, y 345..410) THROUGH on 0 px (0.00 px in area)
+   the widest speech, rough, E0: THROUGH 0 px, PAST BACK 0 px, (P6) 151 px apart from the row (of 3340 px with a cell of the lower teeth); the mouth's inside nearest on 33690 px, x 553..755, y 394..606; at the seat's size (box x 595..695, y 345..410) THROUGH on 0 px (0.00 px in area)
+   the widest speech, rough, C: THROUGH 0 px, PAST BACK 0 px, (P6) 72 px apart from the row (of 2984 px with a cell of the lower teeth); the mouth's inside nearest on 34641 px, x 553..755, y 373..591; at the seat's size (box x 595..695, y 345..410) THROUGH on 0 px (0.00 px in area)
+   the laugh's peak, VT101f, E0: THROUGH 0 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 1520 px with a cell of the lower teeth); the mouth's inside nearest on 18013 px, x 422..754, y 355..470; at the seat's size (box x 585..680, y 340..400) THROUGH on 0 px (0.00 px in area)
+   the laugh's peak, VT101f, C: THROUGH 0 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 1317 px with a cell of the lower teeth); the mouth's inside nearest on 18344 px, x 422..755, y 344..453; at the seat's size (box x 585..680, y 340..400) THROUGH on 0 px (0.00 px in area)
+   the laugh's peak, VT102f, E0: THROUGH 0 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 1520 px with a cell of the lower teeth); the mouth's inside nearest on 18013 px, x 422..754, y 355..470; at the seat's size (box x 585..680, y 340..400) THROUGH on 0 px (0.00 px in area)
+   the laugh's peak, VT102f, C: THROUGH 0 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 1317 px with a cell of the lower teeth); the mouth's inside nearest on 18344 px, x 422..755, y 344..453; at the seat's size (box x 585..680, y 340..400) THROUGH on 0 px (0.00 px in area)
+   the laugh's peak, rough, E0: THROUGH 16 px, PAST BACK 0 px, (P6) 25 px apart from the row (of 1763 px with a cell of the lower teeth); the mouth's inside nearest on 18475 px, x 419..757, y 356..469; at the seat's size (box x 585..680, y 340..400) THROUGH on 3 px (0.20 px in area)
+   the laugh's peak, rough, C: THROUGH 19 px, PAST BACK 0 px, (P6) 0 px apart from the row (of 1514 px with a cell of the lower teeth); the mouth's inside nearest on 18734 px, x 419..757, y 345..452; at the seat's size (box x 585..680, y 340..400) THROUGH on 2 px (0.20 px in area)
+seat102.py: (C0) from E0 the record again (film THROUGH and PAST BACK 0 eight times; (P6) 38 and 0 at the widest speech, 0 and 0 at the laugh; the rough at the laugh THROUGH 16 px close and 3 px at the seat's size, 0 at the widest speech): MET
+seat102.py: the rough's lower row from E0 by this count: the widest speech 151 px (the record's 151: the same, the row is read); the laugh 25 px (the record's 25: the same, the row is read)
+seat102.py: ROW BY ROW (the count is 0 or above 0; no bar is worded again)
+   film VT101f, the widest speech, bar 4, THROUGH: from E0 0 px; from C 0 px: the same number, the same side
+   film VT101f, the widest speech, bar 4, PAST BACK: from E0 0 px; from C 0 px: the same number, the same side
+   film VT101f, the widest speech, (P6), px of the lower teeth apart from the row: from E0 38 px; from C 5 px: the same side, the number shrinks
+   film VT101f, the widest speech, THROUGH at the seat's size: from E0 0 px; from C 0 px: the same number, the same side
+   film VT101f, the laugh's peak, bar 4, THROUGH: from E0 0 px; from C 0 px: the same number, the same side
+   film VT101f, the laugh's peak, bar 4, PAST BACK: from E0 0 px; from C 0 px: the same number, the same side
+   film VT101f, the laugh's peak, (P6), px of the lower teeth apart from the row: from E0 0 px; from C 0 px: the same number, the same side
+   film VT101f, the laugh's peak, THROUGH at the seat's size: from E0 0 px; from C 0 px: the same number, the same side
+   film VT102f, the widest speech, bar 4, THROUGH: from E0 0 px; from C 0 px: the same number, the same side
+   film VT102f, the widest speech, bar 4, PAST BACK: from E0 0 px; from C 0 px: the same number, the same side
+   film VT102f, the widest speech, (P6), px of the lower teeth apart from the row: from E0 0 px; from C 0 px: the same number, the same side
+   film VT102f, the widest speech, THROUGH at the seat's size: from E0 0 px; from C 0 px: the same number, the same side
+   film VT102f, the laugh's peak, bar 4, THROUGH: from E0 0 px; from C 0 px: the same number, the same side
+   film VT102f, the laugh's peak, bar 4, PAST BACK: from E0 0 px; from C 0 px: the same number, the same side
+   film VT102f, the laugh's peak, (P6), px of the lower teeth apart from the row: from E0 0 px; from C 0 px: the same number, the same side
+   film VT102f, the laugh's peak, THROUGH at the seat's size: from E0 0 px; from C 0 px: the same number, the same side
+   the carried rough ad91a0d7, the widest speech, bar 4, THROUGH: from E0 0 px; from C 0 px: the same number, the same side
+   the carried rough ad91a0d7, the widest speech, bar 4, PAST BACK: from E0 0 px; from C 0 px: the same number, the same side
+   the carried rough ad91a0d7, the widest speech, THROUGH at the seat's size: from E0 0 px; from C 0 px: the same number, the same side
+   the carried rough ad91a0d7, the laugh's peak, bar 4, THROUGH: from E0 16 px; from C 19 px: the same side, the number grows
+   the carried rough ad91a0d7, the laugh's peak, bar 4, PAST BACK: from E0 0 px; from C 0 px: the same number, the same side
+   the carried rough ad91a0d7, the laugh's peak, THROUGH at the seat's size: from E0 3 px; from C 2 px: the same side, the number shrinks
+   the carried rough ad91a0d7, the widest speech, the lower row's px apart from the row: from E0 151 px; from C 72 px: the same side, the number shrinks
+   the carried rough ad91a0d7, the laugh's peak, the lower row's px apart from the row: from E0 25 px; from C 0 px: CHANGES SIDE
+seat102.py: of 24 rows: 1 change side; 19 read the same number; 4 keep their side with another number; 0 no read; 0 not read by this tool
+seat102.py: by the lay alone; no still from C exists; no bar is moved and no row is struck by this read
