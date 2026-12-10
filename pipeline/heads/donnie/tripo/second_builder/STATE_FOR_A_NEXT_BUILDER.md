@@ -722,3 +722,11 @@ State at 12:29 PM MT, Dec 9:
   pipeline/mouth by git archive); outputs /dev/shm/f/w7.pl1.*.
   u1's stills rr.u1, rr3.u1, fold.u1 are cleared (not the sheet,
   not the key).
+
+- 1:33 AM MT, Dec 10: trial p1 read (NOT_MET.md, last part): the
+  tip's own mouth tool writes film 2da45963 and rough 6d6ee6fb
+  over the pair, not c2ba657f and 695d329a. The first open thing
+  stays open: it needs the second mouth's tool on the line. Next:
+  the third open thing as a read alone (what the commits and the
+  handover say of readers for 675c7a583, 3e1e7bad7, 6027d941a);
+  no build. Next queue number 1016.

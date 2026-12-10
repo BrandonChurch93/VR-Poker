@@ -1577,3 +1577,38 @@ fit's own file and its numbers for Donnie differ between the two
 trees. If they differ, the fitted pair over the tip needs the
 second mouth's tool on the line first: the mouth's and the lead's,
 not a head file's.
+
+### Trial p1 as read (1:33 AM MT, Dec 10; queue job 1015, 59 s; scratch)
+
+Nothing laid, nothing named but to the lead. Files on scratch:
+/dev/shm/f/w7.pl1.n.film.glb, w7.pl1.n.rough.glb, their fit and
+nodes reports beside them; the tool's folder /dev/shm/pl1.
+
+- P1 MET (MEASURED): archive exit 0, the fit script exit 0, both
+  tiers.
+- P3 MET (MEASURED): pipeline/mouth e24745497ce6 before and after.
+- P4 (MEASURED, said by sha256):
+  film 2da45963, 7,733,064 B: NOT c2ba657f (7,732,964 B). The two
+  fit reports: 626 lines in all, 16 differ, 35 stand in the second
+  mouth's alone, 56 in the tip's alone
+  (fit_reports_lines_that_differ.py; e.g. roomMade.rest.points 22
+  against 35, farthestMm 2.85 against 3.85).
+  rough 6d6ee6fb, 3,489,212 B: NOT 695d329a (2,959 bytes differ,
+  the same length). It IS the rough that lies on the line at
+  4e2fcf66 (git show of that file: 6d6ee6fb; the film there is
+  db9ba1f1).
+- P2: by my own count in the files (not the bars' reader): film
+  25,517 points, 7,733,064 B; rough 12,732 triangles, 7,313
+  points. Mesh draws in the file 6 (film) and 5 (rough), the same
+  as in c2ba657f and 695d329a by the same count. UNKNOWN: the
+  draws as the bars' own rows count them (not read).
+
+The forecast held on P4. What follows:
+- The tip's own tool does not write the second mouth's pair. On
+  the rough it writes again the line's 6d6ee6fb, whose join record
+  read 72 and 73 of 167 columns (695d329a: 23 and 23).
+- So the fitted pair c2ba657f and 695d329a comes over the tip
+  only with the second mouth's tool (25 files of pipeline/mouth)
+  on the line. That is the mouth's and the lead's, not a head
+  file's. The first thing stays OPEN; no head file changes it.
+- The film 2da45963 is named in no record and is laid nowhere.
