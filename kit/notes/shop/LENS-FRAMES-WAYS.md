@@ -2134,3 +2134,65 @@ launched rocket's or a burnt-out flare's. That page was not opened in any run he
 picture was made. Whether the word OWNED should count the night's buys or what stands in the room is not
 written anywhere I read; it is the lead's to rule. My default: it stays as it is, no row is written, nothing
 is mended.
+
+## 41. The shop's own read of the card, src/shop/AGAINST-KIT13.md, against the files of 9a228d22: its head and sections 3 and 4 (4:39 PM MT)
+
+**What this is.** A read from the files of 9a228d22, no run, no page opened, no picture, 4:37 to 4:39 PM MT. All
+STATED from the lines named, but the two counts, which are MEASURED by the commands beside them. I went to
+kit/13-SHOP.md to list the card's sentences that no row holds and found that the shop has such a list already:
+src/shop/AGAINST-KIT13.md, 159 lines, "Read line by line on Dec 4, 2026, on the branch `agent/shop-unit`". When
+it was last changed is UNKNOWN from this machine: the one commit `git log` shows for it under 9a228d22 is
+c30863e42 of Dec 6, which shows no parent here (this clone is shallow, MEASURED by `git rev-parse
+--is-shallow-repository`: true), so that is where the clone's history starts and not the file's last change.
+The newest date written in the file itself is Dec 5. It is a dated read and says its date. Its words below no longer say what the files hold.
+
+**Its head, "What is missing or wrong, worst first".**
+- Item 1 says no bought thing is in the room on that branch and the table's reader of `world.shop` is elsewhere.
+  At 9a228d22 src/scenes/table/bought.ts is there ("the table makes, carries over and takes away every thing the
+  shop sells", B357) and reads `world.shop.serve`.
+- Item 3 says "one line outside the shop reads the shop's state for a man". At 9a228d22 16 files outside
+  src/shop and src/core hold a read of the shop's state (MEASURED: `git grep -n -E
+  "world\.shop\b|\.shop\.(serve|marks|hair|flare|temper|vinceDodging|bought|orders|gone|full)" 9a228d22 -- src
+  ':!src/shop' ':!src/core' | cut -d: -f2 | sort -u | wc -l` printed 16), among them src/scenes/sal/built/
+  serve.ts, takeoff.ts, headdrawn.ts and man.ts, src/scenes/room, src/faces/live.ts and src/sound/system.ts.
+  What each of them draws of it: not read here.
+- Item 4 says the serve's acts are not drawn. src/scenes/sal/built/serve.ts words itself as Sal's arm and lean
+  "driven directly from `world.shop.serve`" through the three phases (B368).
+
+**Section 3, the menu.**
+- "MEASURED: thing `house_card` at x 0.055, z 0.29": src/scenes/table/layout.ts line 349 has it at
+  [0.005, 0.286]. The size, 0.19 by 0.125 m, is as the row says (src/scenes/table/kinds.ts line 53).
+- "Grip `house card` in `hands.coreGrips`: Not built; the generic pinch is used": src/hands/grips.ts line 494
+  has "THE HOUSE CARD'S OWN GRIP (the lead's B1347, 4 ...)", thumb on the face and four fingers on the back,
+  inside the grip named pinch (`GripName` is still "pinch" | "fist", line 11). Whether that is the core grip the
+  card asks for is the hands'.
+- "no other text": the row says MEASURED and names no word. The card now carries OWNED and SHORT (draw3d.ts,
+  the lead's B980 (2a) and B1820 (4b) in its comments) and the plate's ORDERED, TABLE'S FULL and BUY
+  (tests/shop.card-layout.test.ts line 1383). Those came by the lead's rulings; the row does not say so.
+- The tiles' pictures "drawn in code as small drawings, not made from the models": still so (`drawItemIcon`,
+  draw3d.ts line 631). The row stands.
+- The list, the taps, the ring, the two sounds: nothing found that differs.
+
+**Section 4, buying.**
+- "The acts: not drawn (item 4)": see item 4 above.
+- "Running out by spending ... STATED by tests/shop.economy-stress.test.ts; the game's rule is the game
+  unit's": src/game/game.ts lines 1170 to 1175 offer the keys at the ante or call `playerIsAllIn("spending")`,
+  and tests/shop.wiring.test.ts line 598 spends the pile out to see one of the two.
+- "'Out of view' is a flag nothing sets from the player's eyes: UNKNOWN in play": src/shop/buying.ts has
+  `headSees` (line 686) and `readLooseFromWorld` (line 703), and tests/shop.serve.test.ts line 177 words a row
+  on it ("reads the things' places from world.things and the head from world.hands.head").
+- The stacks, the pot's money, the gate on the deal and on level 1, the turn: nothing found that differs. Each
+  has a row by a grep of its words (tests/shop.cardhands.test.ts line 64; tests/shop.menu.test.ts line 94;
+  tests/shop.buying.test.ts lines 86 and 118); none was run for this read. What is not sold: the 18 ids of
+  `shop.items` in config/showcase.json at 9a228d22 hold no money, no cards and no keys (MEASURED by printing
+  the ids).
+
+**What I did not find.** A sentence of sections 3 and 4 of the card that the game goes against. The one place
+where the card's words and the game differ is "There is no other text on it", and that is by the lead's own
+rulings.
+
+**Not taken.** src/shop/AGAINST-KIT13.md is not changed: it is a file under src/shop, and by the lead's B5980 (3)
+no src changes. My default: the differences stand here, and the file is made current in one
+commit of its own on a build branch when the lead says which. Sections 5 to 9 of that file are not read yet;
+its table of the eighteen things ("no dart flies or sticks", "no ball moves", "no flash, no print") is the next
+read.
