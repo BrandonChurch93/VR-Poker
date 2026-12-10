@@ -54,6 +54,13 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    1,894 (1,921), 3,365 (3,488). One cell stands AS standing. Counted again 3:40 PM (job 1153) with the 36 moved points'
    places rounded as a float32 file holds them: every number the same. A count, not a file: the gates on a written file and
    a reader at 1x are UNKNOWN. Mailed to the lead; NOTHING BUILT without his word; the ONE build stays unspent.
+   A read of QH3 (4:10 PM, job 1155): its cell without room (482 against 482) holds 12 px that came and 12 that went; 7 px
+   stand within 0.01 mm outside its 3 mm line. Forecast QH4 (QH3, then further passes, at most 8, on the places in front of
+   a cell whose room is less than its px within 0.01 mm outside the line; the rule's own stop, no bar), counted 4:33 PM
+   (job 1156) and on float32 places 4:56 PM (job 1157; every number the same): ALL FIVE BARS READ MET BY COUNT, every cell
+   under standing: over 3 mm 0, over 2 mm 817, greatest 2.81 mm; greatest move 1.489 mm; seat 529; 1,095; 2,132; 3,187;
+   mirrored 477; 1,214; 1,886; 3,362; the tightest cell has 5 px of room. The whole on one page:
+   ROUGH_HAIRLINE_ONE_BUILD_WORDS_BARS_FORECAST.md. NOTHING BUILT; which, if either, is built is the lead's to rule.
 5. FILM EARS. 12 and 8 of his points over 3 mm, greatest 3.41 mm. Rule R by the count: 1 turned over, 2 newly against normals,
    greatest move 1.502 against 1.00 mm, seat red at his left by 1 and 12 px (4:25 AM). A build: rule R on 24 points. Risk: film
    bytes change; a turned triangle.
