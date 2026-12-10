@@ -1,0 +1,3 @@
+#!/bin/bash
+# job 1103 queue file (second builder; B5926 (2)): both tiers, on top of the tip's lights file and look.json (which together bring the far eye near the tip's numbers but not px for px, job 1100/1101): one more page file alone at a time, materials.ts, then the faces' lids.ts.
+TRIALS="lights_look_materials=src/world/lights.ts,config/look.json,src/world/materials.ts lights_look_lids=src/world/lights.ts,config/look.json,src/faces/lids.ts" JOBLOG=job1103 bash /home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/job_1101_one_page_files_difference_alone_rough_by_my_copy.sh
