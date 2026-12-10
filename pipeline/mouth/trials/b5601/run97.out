@@ -1,0 +1,93 @@
+the made file: sha256 316cc977a46d2d2be83bd7edb464c53bdb8cdb73bf6fd9beece6fc62985b3d50, blob 7aee88e65881925fb6ec2f4811fe55b5d1b013d0, 8458108 B; (T3) the rough trial before: sha256 27ea664055b077dc6fd47f2cb89b43271f774f7a633f777f565ff87f50c67c29
+(k1) MET: the recipes differ in the keys ['tongueTint', 'trial']; film's tongueTint was [1.094, 2.389, 2.709], is [1.094, 2.29344, 2.709] (green x 0.96000); rough's was [0.818, 1.717, 1.639], is [0.818, 1.717, 1.639]
+     the fit's report, tongueTint: {"tint": [1.094, 2.29344, 2.709], "points": 122, "greatestAfter": 0.3288}
+(g1) rows 24524 (was 24524), triangles 43171, the index list the same: True; POSITION at rest differs on 0 rows; shapes' steps that differ: []; attributes, rows that differ: COLOR_0 61; NORMAL 0; POSITION 0; TEXCOORD_0 0; _PART 0
+     COLOR_0: 61 rows differ; of them of the tongue (part 3): 61, of another part: 0; the tongue's rows in all: 122; channels that differ (R, G, B, A): [False, True, False, False]; rows whose green is higher: 0; the green's ratio made over was: least 0.00000, middle 0.95238, greatest 0.97674; stored as 5121
+(g1) MET
+the bytes: VT96f 8458108, made 8458108; bytes that differ: 61
+==== THE WIDEST SPEECH; film, the made file VT97f carried: sha256 316cc977, 24524 rows, 43171 triangles
+   triangles: the mouth's inside (no skin row) 4234; the seam (a skin row and a row of a mouth's part) 0, of which bar4r.py named 0 by their first row as a part of the inside and 0 as other; hair, brow and the rest 11542
+   the control, the seat's 70 degrees, box x 595..695, y 345..410: px that differ from the shares in hand by a cell or more: 2 of 6666; greatest difference 3 cells of 64
+   close view (13.3 degrees), still px x 300..980, y 330..719: a part of the mouth's inside nearest on 33694.8 px in area: upper teeth 1076.8; lower teeth 2455.5; gums 833.1; tongue 9511.8; lining 19817.7; the seam nearest on 0.0 px in area
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM nearest, with showing skin behind it within 15 mm (not counted as through: it is the join): 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM seen past a fold's back: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+==== THE LAUGH'S PEAK; film, the made file VT97f carried: sha256 316cc977, 24524 rows, 43171 triangles
+   triangles: the mouth's inside (no skin row) 4234; the seam (a skin row and a row of a mouth's part) 0, of which bar4r.py named 0 by their first row as a part of the inside and 0 as other; hair, brow and the rest 11542
+   the control, the seat's 70 degrees, box x 585..680, y 340..400: px that differ from the shares in hand by a cell or more: 0 of 5856; greatest difference 0 cells of 64
+   close view (13.3 degrees), still px x 300..980, y 330..719: a part of the mouth's inside nearest on 17641.8 px in area: upper teeth 6623.3; lower teeth 1406.6; gums 0.8; tongue 2647.4; lining 6963.6; the seam nearest on 0.0 px in area
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM nearest, with showing skin behind it within 15 mm (not counted as through: it is the join): 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM seen past a fold's back: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+tree B: HEAD b581e6db7d37679ff6d6a1959c96f95dabb93501; status: ?? pipeline/mouth/proofb29.mjs ; lights.ts blob 100e9233f640
+8:42:56 PM before the 47 rows on tree B: root 828 MB, /dev/shm 2820 MB, load 0.19, memory 5627 MB
+heads in place: film 316cc977a46d, rough 27ea664055b0
+47 rows on tree B: exit 1, 44 s
+heads put back; status: ?? pipeline/mouth/proofb29.mjs 
+8:43:40 PM before the draw v97B_f13 wide: root 828 MB, /dev/shm 2820 MB, load 0.80, memory 5622 MB
+v97B_f13 film wide: 62 s; /dev/shm/mi/lit/v97B_f13/vince_film_cam_aaWidest.png 
+8:44:42 PM before the draw v97B_f13 laugh: root 828 MB, /dev/shm 2819 MB, load 2.40, memory 5629 MB
+v97B_f13 film laugh: 62 s; /dev/shm/mi/lit/v97B_f13/vince_film_cam_laugh.png 
+8:45:44 PM before the draw v97B_f70 wide: root 828 MB, /dev/shm 2818 MB, load 2.99, memory 5629 MB
+v97B_f70 film wide: 77 s; /dev/shm/mi/lit/v97B_f70/vince_film_cam_aaWidest.png 
+8:47:01 PM before the draw v97B_f70 laugh: root 828 MB, /dev/shm 2817 MB, load 3.45, memory 5641 MB
+v97B_f70 film laugh: 75 s; /dev/shm/mi/lit/v97B_f70/vince_film_cam_laugh.png 
+tree A: HEAD 2b6474c11cfc53ce2e3f5279d6e6e00a64aed829; status: ?? pipeline/mouth/proofb29.mjs ; lights.ts blob 45e311b515b9
+8:48:17 PM before the 47 rows on tree A: root 828 MB, /dev/shm 2816 MB, load 3.47, memory 5598 MB
+heads in place: film 316cc977a46d, rough 27ea664055b0
+47 rows on tree A: exit 1, 43 s
+heads put back; status: ?? pipeline/mouth/proofb29.mjs 
+8:49:00 PM before the draw v97A_f13 wide: root 828 MB, /dev/shm 2816 MB, load 2.45, memory 5618 MB
+v97A_f13 film wide: 63 s; /dev/shm/mi/lit/v97A_f13/vince_film_cam_aaWidest.png 
+8:50:03 PM before the draw v97A_f13 laugh: root 828 MB, /dev/shm 2815 MB, load 2.84, memory 5615 MB
+v97A_f13 film laugh: 63 s; /dev/shm/mi/lit/v97A_f13/vince_film_cam_laugh.png 
+8:51:06 PM before the draw v97A_f70 wide: root 828 MB, /dev/shm 2814 MB, load 3.26, memory 5610 MB
+v97A_f70 film wide: 74 s; /dev/shm/mi/lit/v97A_f70/vince_film_cam_aaWidest.png 
+8:52:20 PM before the draw v97A_f70 laugh: root 828 MB, /dev/shm 2813 MB, load 3.56, memory 5605 MB
+v97A_f70 film laugh: 73 s; /dev/shm/mi/lit/v97A_f70/vince_film_cam_laugh.png 
+the scratch clone is back at d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b; status: ?? pipeline/mouth/proofb29.mjs 
+(T3) the rough trial after: sha256 27ea664055b077dc6fd47f2cb89b43271f774f7a633f777f565ff87f50c67c29; rough files built by this trial: 0
+the tongue by part on the made file's lay: 9527 px; px where it differs from VT96f's mask (tintsum2.py's): 0
+(T1) the base tree b581e6db, VT96f: line 1 on 6662 px, the middle of R over G 1.6364 (floor 1.637), the number's middle 0.4935 (0.462 to 0.694), line 2 by part 0.4590 (ceiling 0.55); the tongue's px under 1.55: 2857; the whole part's middle of R over G 1.5798; the tongue's mean R, G, B [155.7, 98.9, 84.6]: NOT MET
+(T1) the base tree b581e6db, the made file: line 1 on 7951 px, the middle of R over G 1.6355 (floor 1.637), the number's middle 0.4788 (0.462 to 0.694), line 2 by part 0.4624 (ceiling 0.55); the tongue's px under 1.55: 1568; the whole part's middle of R over G 1.6154; the tongue's mean R, G, B [156.6, 97.5, 84.5]: NOT MET
+(T1) the light's tree 2b6474c1, VT96f: line 1 on 8408 px, the middle of R over G 1.6161 (floor 1.637), the number's middle 0.4773 (0.462 to 0.694), line 2 by part 0.4696 (ceiling 0.55); the tongue's px under 1.55: 1111; the whole part's middle of R over G 1.5982; the tongue's mean R, G, B [159.8, 99.8, 84.3]: NOT MET
+(T1) the light's tree 2b6474c1, the made file: line 1 on 8970 px, the middle of R over G 1.6306 (floor 1.637), the number's middle 0.4743 (0.462 to 0.694), line 2 by part 0.4696 (ceiling 0.55); the tongue's px under 1.55: 549; the whole part's middle of R over G 1.6228; the tongue's mean R, G, B [159.9, 98.3, 84.2]: NOT MET
+(T1) NOT MET (both trees)
+(T2) the base tree b581e6db: rows 47, passed 36, failed 11 (with VT96f: 36 and 11); rows whose state differs: 0: MET
+(T2) the light's tree 2b6474c1: rows 47, passed 36, failed 11 (with VT96f: 36 and 11); rows whose state differs: 0: MET
+(T2) MET (both trees)
+(L1) the base tree b581e6db, the widest speech, close, box x 300..980, y 330..719: px that differ from VT96f's still at all 7500, over 2 of 255 1229 (inside the box 1229, outside 0); all lie in x 581..724, y 514..586; greatest 4; mean change on the px over 2: R +1.6, G -2.6, B -0.3: MET
+(no bar) the base tree b581e6db, the widest speech, from the seat, box x 595..695, y 345..410: px that differ from VT96f's still at all 214, over 2 of 255 20 (inside the box 20, outside 0); all lie in x 630..653, y 386..397; greatest 3; mean change on the px over 2: R +1.4, G -2.7, B -0.3
+(L1) the base tree b581e6db, the laugh's peak, close, box x 300..980, y 330..719: px that differ from VT96f's still at all 1907, over 2 of 255 0 (inside the box 0, outside 0); all lie in x 525..657, y 437..465; greatest 2; mean change on the px over 2: R +0.0, G +0.0, B +0.0: MET
+(no bar) the base tree b581e6db, the laugh's peak, from the seat, box x 585..680, y 340..400: px that differ from VT96f's still at all 51, over 2 of 255 0 (inside the box 0, outside 0); all lie in x 621..642, y 373..377; greatest 2; mean change on the px over 2: R +0.0, G +0.0, B +0.0
+(L1) the light's tree 2b6474c1, the widest speech, close, box x 300..980, y 330..719: px that differ from VT96f's still at all 7488, over 2 of 255 1565 (inside the box 1565, outside 0); all lie in x 581..724, y 514..586; greatest 4; mean change on the px over 2: R +0.2, G -3.1, B -0.2: MET
+(no bar) the light's tree 2b6474c1, the widest speech, from the seat, box x 595..695, y 345..410: px that differ from VT96f's still at all 211, over 2 of 255 40 (inside the box 40, outside 0); all lie in x 630..653, y 386..397; greatest 4; mean change on the px over 2: R +0.2, G -3.0, B -0.1
+(L1) the light's tree 2b6474c1, the laugh's peak, close, box x 300..980, y 330..719: px that differ from VT96f's still at all 1905, over 2 of 255 0 (inside the box 0, outside 0); all lie in x 525..657, y 437..465; greatest 2; mean change on the px over 2: R +0.0, G +0.0, B +0.0: MET
+(no bar) the light's tree 2b6474c1, the laugh's peak, from the seat, box x 585..680, y 340..400: px that differ from VT96f's still at all 51, over 2 of 255 0 (inside the box 0, outside 0); all lie in x 621..642, y 373..377; greatest 2; mean change on the px over 2: R +0.0, G +0.0, B +0.0
+(L1) MET (both trees, close, both poses)
+(no bar) the base tree b581e6db, the widest speech close, by part, nothing of the head: 117783 px; differ at all 0, over 2 of 255 0; middle luma VT96f 64.5, made 64.5
+(no bar) the base tree b581e6db, the widest speech close, by part, skin that shows: 112452 px; differ at all 0, over 2 of 255 0; middle luma VT96f 126.5, made 126.5
+(no bar) the base tree b581e6db, the widest speech close, by part, skin behind the lips: 1795 px; differ at all 0, over 2 of 255 0; middle luma VT96f 97.5, made 97.5
+(no bar) the base tree b581e6db, the widest speech close, by part, upper teeth: 1105 px; differ at all 0, over 2 of 255 0; middle luma VT96f 192.6, made 192.6
+(no bar) the base tree b581e6db, the widest speech close, by part, lower teeth: 2467 px; differ at all 14, over 2 of 255 0; middle luma VT96f 199.7, made 199.7
+(no bar) the base tree b581e6db, the widest speech close, by part, gums: 840 px; differ at all 15, over 2 of 255 0; middle luma VT96f 85.9, made 85.9
+(no bar) the base tree b581e6db, the widest speech close, by part, tongue: 9530 px; differ at all 7471, over 2 of 255 1229; mean change R +1.6, G -2.6, B -0.3; greatest 4; middle luma VT96f 124.3, made 123.1
+(no bar) the base tree b581e6db, the widest speech close, by part, lining: 19858 px; differ at all 4, over 2 of 255 0; middle luma VT96f 30.7, made 30.7
+(no bar) the base tree b581e6db, the laugh's peak, from the seat, the opening 270 px: share under 35 VT96f 0.3741, made 0.3741; share under 70 0.6556, 0.6556; middle luma 50.5083, 50.5083
+(no bar) the base tree b581e6db, the widest speech, from the seat, the opening 831 px: share under 35 VT96f 0.4368, made 0.4368; share under 70 0.7100, 0.7100; middle luma 38.5262, 38.5262
+(no bar) the light's tree 2b6474c1, the widest speech close, by part, nothing of the head: 117783 px; differ at all 0, over 2 of 255 0; middle luma VT96f 64.5, made 64.5
+(no bar) the light's tree 2b6474c1, the widest speech close, by part, skin that shows: 112452 px; differ at all 0, over 2 of 255 0; middle luma VT96f 126.5, made 126.5
+(no bar) the light's tree 2b6474c1, the widest speech close, by part, skin behind the lips: 1795 px; differ at all 0, over 2 of 255 0; middle luma VT96f 86.2, made 86.2
+(no bar) the light's tree 2b6474c1, the widest speech close, by part, upper teeth: 1105 px; differ at all 0, over 2 of 255 0; middle luma VT96f 192.6, made 192.6
+(no bar) the light's tree 2b6474c1, the widest speech close, by part, lower teeth: 2467 px; differ at all 7, over 2 of 255 0; middle luma VT96f 199.7, made 199.7
+(no bar) the light's tree 2b6474c1, the widest speech close, by part, gums: 840 px; differ at all 15, over 2 of 255 0; middle luma VT96f 85.9, made 85.9
+(no bar) the light's tree 2b6474c1, the widest speech close, by part, tongue: 9530 px; differ at all 7466, over 2 of 255 1565; mean change R +0.2, G -3.1, B -0.2; greatest 4; middle luma VT96f 125.5, made 124.1
+(no bar) the light's tree 2b6474c1, the widest speech close, by part, lining: 19858 px; differ at all 4, over 2 of 255 0; middle luma VT96f 30.7, made 30.7
+(no bar) the light's tree 2b6474c1, the laugh's peak, from the seat, the opening 270 px: share under 35 VT96f 0.3741, made 0.3741; share under 70 0.6630, 0.6630; middle luma 49.8266, 49.8266
+(no bar) the light's tree 2b6474c1, the widest speech, from the seat, the opening 831 px: share under 35 VT96f 0.4368, made 0.4368; share under 70 0.7112, 0.7112; middle luma 38.3044, 38.3044
+the picture: /dev/shm/mi/vt97/b5601_vt97f.png, 2083 x 834 px, every cell at 1 to 1, no scaling, no filter
+8:53:39 PM after: root 828 MB, /dev/shm 2811 MB

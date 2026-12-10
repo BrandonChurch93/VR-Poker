@@ -1,0 +1,7 @@
+{"rows": 24524, "pieceRows": 2369, "colourRowsChanged": 0, "byPart": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0}, "channelsChanged": [false, false, false, false], "out": {"sha256": "fa3640d35ffad6bad69c1ea1cb46a6c132ae84a49a195e52fffa5bc3693fc727", "bytes": 8458108}}
+(c1) MET: VT96f's fit's colours carried into fa3640d3 give fa3640d35ffad6bad69c1ea1cb46a6c132ae84a49a195e52fffa5bc3693fc727, byte for byte
+{"rows": 24524, "pieceRows": 2369, "colourRowsChanged": 61, "byPart": {"1": 0, "2": 0, "3": 61, "4": 0, "5": 0}, "channelsChanged": [false, true, false, false], "out": {"sha256": "316cc977a46d2d2be83bd7edb464c53bdb8cdb73bf6fd9beece6fc62985b3d50", "bytes": 8458108}}
+fatal: could not open 'made/vince-head.film.glb' for reading: No such file or directory
+made: sha256 316cc977a46d2d2be83bd7edb464c53bdb8cdb73bf6fd9beece6fc62985b3d50, blob , 8458108 B
+the tongue's rows 122; green changed on 61: steps of 255 [-2, -1]; the changed rows' green was 1 to 43 of 255, ratio a row 0.0000 to 0.9767, middle 0.9524; the unchanged rows' green was 1 to 20 of 255
+green was -> rows changed / rows not: {1: (5, 37), 2: (0, 7), 5: (0, 5), 8: (0, 7), 16: (5, 0), 19: (5, 0), 20: (0, 5), 21: (5, 0), 26: (12, 0), 32: (7, 0), 34: (7, 0), 35: (8, 0), 43: (7, 0)}

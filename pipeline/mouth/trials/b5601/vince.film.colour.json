@@ -1,0 +1,32 @@
+{
+ "by": "pipeline/mouth/trials/b5601/carry_colour.py",
+ "over": {
+  "sha256": "fa3640d35ffad6bad69c1ea1cb46a6c132ae84a49a195e52fffa5bc3693fc727",
+  "bytes": 8458108
+ },
+ "coloursFrom": {
+  "sha256": "2f4eb2cc075274b4d3c53deababca72d996ac4680c24194aa45c8d23a9fd4711",
+  "bytes": 8458108
+ },
+ "node": "head",
+ "rows": 24524,
+ "pieceRows": 2369,
+ "colourRowsChanged": 61,
+ "byPart": {
+  "1": 0,
+  "2": 0,
+  "3": 61,
+  "4": 0,
+  "5": 0
+ },
+ "channelsChanged": [
+  false,
+  true,
+  false,
+  false
+ ],
+ "out": {
+  "sha256": "316cc977a46d2d2be83bd7edb464c53bdb8cdb73bf6fd9beece6fc62985b3d50",
+  "bytes": 8458108
+ }
+}

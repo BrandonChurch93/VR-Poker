@@ -1,0 +1,23 @@
+==== the base tree b581e6db: the tongue's mean lit R, G, B: VT96f [155.74, 98.86, 84.62], VT97f [156.56, 97.52, 84.47]; mean lit green made over was 0.9865
+k 0: line 1 6662 px, R over G middle 1.6364 (floor 1.637), the number's middle 0.4935 (0.462 to 0.694), line 2 by part 0.4590 (ceiling 0.55), px under 1.55: 2857; NOT inside
+k 1: line 1 7951 px, R over G middle 1.6355 (floor 1.637), the number's middle 0.4788 (0.462 to 0.694), line 2 by part 0.4624 (ceiling 0.55), px under 1.55: 1568; NOT inside
+k 1.5: line 1 8135 px, R over G middle 1.6481 (floor 1.637), the number's middle 0.4770 (0.462 to 0.694), line 2 by part 0.4654 (ceiling 0.55), px under 1.55: 1383; inside
+k 2: line 1 8371 px, R over G middle 1.6637 (floor 1.637), the number's middle 0.4767 (0.462 to 0.694), line 2 by part 0.4670 (ceiling 0.55), px under 1.55: 1146; inside
+k 2.5: line 1 8534 px, R over G middle 1.6786 (floor 1.637), the number's middle 0.4767 (0.462 to 0.694), line 2 by part 0.4693 (ceiling 0.55), px under 1.55: 982; inside
+k 3: line 1 8692 px, R over G middle 1.6909 (floor 1.637), the number's middle 0.4770 (0.462 to 0.694), line 2 by part 0.4716 (ceiling 0.55), px under 1.55: 822; inside
+k 4: line 1 8954 px, R over G middle 1.7130 (floor 1.637), the number's middle 0.4792 (0.462 to 0.694), line 2 by part 0.4767 (ceiling 0.55), px under 1.55: 551; inside
+k 5: line 1 9152 px, R over G middle 1.7455 (floor 1.637), the number's middle 0.4824 (0.462 to 0.694), line 2 by part 0.4821 (ceiling 0.55), px under 1.55: 336; inside
+k 6: line 1 9315 px, R over G middle 1.7798 (floor 1.637), the number's middle 0.4854 (0.462 to 0.694), line 2 by part 0.4852 (ceiling 0.55), px under 1.55: 162; inside
+k 8: line 1 9280 px, R over G middle 1.8585 (floor 1.637), the number's middle 0.5025 (0.462 to 0.694), line 2 by part 0.5025 (ceiling 0.55), px under 1.55: 158; inside
+==== the light's tree 2b6474c1: the tongue's mean lit R, G, B: VT96f [159.77, 99.77, 84.29], VT97f [159.85, 98.27, 84.2]; mean lit green made over was 0.9850
+k 0: line 1 8408 px, R over G middle 1.6161 (floor 1.637), the number's middle 0.4773 (0.462 to 0.694), line 2 by part 0.4696 (ceiling 0.55), px under 1.55: 1111; NOT inside
+k 1: line 1 8970 px, R over G middle 1.6306 (floor 1.637), the number's middle 0.4743 (0.462 to 0.694), line 2 by part 0.4696 (ceiling 0.55), px under 1.55: 549; NOT inside
+k 1.5: line 1 9182 px, R over G middle 1.6429 (floor 1.637), the number's middle 0.4722 (0.462 to 0.694), line 2 by part 0.4703 (ceiling 0.55), px under 1.55: 336; inside
+k 2: line 1 9241 px, R over G middle 1.6581 (floor 1.637), the number's middle 0.4722 (0.462 to 0.694), line 2 by part 0.4719 (ceiling 0.55), px under 1.55: 276; inside
+k 2.5: line 1 9331 px, R over G middle 1.6735 (floor 1.637), the number's middle 0.4722 (0.462 to 0.694), line 2 by part 0.4722 (ceiling 0.55), px under 1.55: 185; inside
+k 3: line 1 9355 px, R over G middle 1.6885 (floor 1.637), the number's middle 0.4731 (0.462 to 0.694), line 2 by part 0.4731 (ceiling 0.55), px under 1.55: 159; inside
+k 4: line 1 9352 px, R over G middle 1.7119 (floor 1.637), the number's middle 0.4746 (0.462 to 0.694), line 2 by part 0.4746 (ceiling 0.55), px under 1.55: 153; inside
+k 5: line 1 9340 px, R over G middle 1.7315 (floor 1.637), the number's middle 0.4770 (0.462 to 0.694), line 2 by part 0.4770 (ceiling 0.55), px under 1.55: 149; inside
+k 6: line 1 9332 px, R over G middle 1.7634 (floor 1.637), the number's middle 0.4798 (0.462 to 0.694), line 2 by part 0.4798 (ceiling 0.55), px under 1.55: 147; inside
+k 8: line 1 9317 px, R over G middle 1.8246 (floor 1.637), the number's middle 0.4920 (0.462 to 0.694), line 2 by part 0.4921 (ceiling 0.55), px under 1.55: 137; inside
+BOTH TREES inside at k: [1.5, 2, 2.5, 3, 4, 5, 6, 8]
