@@ -512,3 +512,28 @@ State at 12:29 PM MT, Dec 9:
   scratch count on the six drawn by 9:41 PM).
 - Rows after part 5 as after 9: 177 red by value, 38 unread.
 - Part 5r (the eyes' stills, rough) runs since 9:59 PM.
+
+## State at 10:35 PM MT, Dec 9 (u1: all parts read but the lids)
+
+- A mend of the 10:00 PM entry: of the 22 stills counted then,
+  12 were the same bytes as the standing gate's, 8 were the
+  laugh's film stills (they differ), and 2 were rough stills that
+  part 5r had begun (none of that name in the standing gate's
+  folder).
+- Rows after the eyes' readings and the nose step (a058aa831):
+  195 red (188 by value, 7 unread). After the far eye (part 7f,
+  10:08 to 10:20 PM, no step but exit 0): 194 red (188 by value,
+  6 unread), 168 pass. Against s1 by name: 188 red by value on
+  both; 0 red by value on u1 that pass on s1; 1 passes on u1
+  that is red on s1 (row 1). Unread on u1: the three rough rows
+  unread on s1, the row that the film is the file its json names,
+  and the lids' two rows on the page.
+- Part 7l (the lids, film) runs since 10:20 PM; n1's took about
+  103 minutes. After it: rows, then the sheet is laid from
+  /dev/shm/g/u1sheet/sheet_rows.json by sheet_rows_by_an_even_
+  lot_a_row_again_and_a_pair_turned.py, key and record into
+  /dev/shm/k/u1.sheet.*; one commit of the png alone on
+  sheets/donnie_head_second (by a private index, as before); the
+  path and the measuring questions to the clerk, two readers fresh
+  to it asked; the key to the lead alone by mail, never pushed
+  while an answer is out.
