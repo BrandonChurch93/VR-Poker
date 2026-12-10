@@ -1,0 +1,121 @@
+added_point_cost.print.txt -- Vince's head, rough tier. A READ BY FILES, no make and no draw (the lead's B5663: B5641 (4) "opened by this
+word as a read only"). Written 10:33:51 PM MT, Dec 9, 2026. Nothing here is a bar; nothing here was drawn; no file was made.
+Read against: agent/head-vince b79ccfcb (placed rough blob b8de1b3f, 3,539,896 B; placed film blob ce2108cb, 9,989,532 B).
+Labels: MEASURED = this read ran it and read it. READ OF CODE = the test's lines were read, the row was not run with such a file.
+FORECAST = a sum by the files of what a draw or a run would give; UNKNOWN until it is made and read.
+
+1. THE POINT AS SUMMED (a form, not made)
+   One point more in the rough head's draw, laid after the last (its number would be 7439; the 7,439 of today keep their numbers):
+   a copy of point 1776 in place, in every shape's move, in COLOR_0, _PART and TEXCOORD_1; its own TEXCOORD_0 on the line 1689 - 1767
+   at 1776's share along it, 0.5337: (0.71610, 0.09030) where 1776 holds (0.71741, 0.09177); the normal of that place, the one way (a)
+   wrote at 1776; a tangent of that place made square to it. Triangles 4022 and 4023 would name it in 1776's stead. Row 1776 of NORMAL
+   and of TANGENT would go back to the placed bytes, so the three small triangles above the line (1565, 1570, 4025) would be the
+   placed's in every row. MEASURED: no other point of the head's draw stands at 1776's place today (to 0.001 mm).
+
+2. POINTS AND BYTES ADDED ON EACH TIER (MEASURED by added_point_cost.py, which lays the file's parts again in memory and writes nothing)
+   rough: 3539896 B; words at its head 39064 B; the rest 3500804 B; the head's draw 7439 points, 12646 triangles, 68 shapes
+   a point's rows in the head's draw: POSITION 12, NORMAL 12, TEXCOORD_0 8, COLOR_0 4, _PART 4, TANGENT 16, TEXCOORD_1 8 = 64 B
+   shapes: 1 hold no row at all (they move no point: viseme_sil): no byte more
+   shapes: 0 hold a row for every point (): 12 B more each; 67 hold rows only for the points they move; 1776 is moved by 47 of them 
+      (a number of 2 B and a move of 12 B more each), not moved by 20 (no byte more)
+      the shapes that move 1776: jawForward, jawLeft, jawRight, jawOpen, mouthClose, mouthFunnel, mouthPucker, mouthLeft, 
+      mouthRight, mouthSmileLeft, mouthSmileRight, mouthFrownLeft, mouthFrownRight, mouthDimpleLeft, mouthDimpleRight, mouthStretchLeft, 
+      mouthStretchRight, mouthRollLower, mouthRollUpper, mouthShrugLower, mouthPressLeft, mouthPressRight, mouthLowerDownLeft, 
+      mouthLowerDownRight, mouthUpperUpLeft, mouthUpperUpRight, cheekPuff, cheekSquintLeft, cheekSquintRight, noseSneerLeft, 
+      noseSneerRight, tongueOut, viseme_PP, viseme_FF, viseme_TH, viseme_DD, viseme_kk, viseme_CH, viseme_SS, viseme_nn, viseme_RR, 
+      viseme_aa, viseme_E, viseme_I, viseme_O, viseme_U, vince_toothpickBite
+      the shapes that do not: eyeBlinkLeft, eyeLookDownLeft, eyeLookInLeft, eyeLookOutLeft, eyeLookUpLeft, eyeSquintLeft, 
+      eyeWideLeft, eyeBlinkRight, eyeLookDownRight, eyeLookInRight, eyeLookOutRight, eyeLookUpRight, eyeSquintRight, eyeWideRight, 
+      mouthShrugUpper, browDownLeft, browDownRight, browInnerUp, browOuterUpLeft, browOuterUpRight
+   bytes more before the parts are laid again: 722 in 101 of the file's 157 parts
+   the words at the head written again the same way: 39064 B before (the file's own 39064 B), 39064 B after, to a multiple of 4: 
+      39064
+   the rest: 3500804 B -> 3501528 B (+724); the whole file: 3539896 B -> 3540620 B (+724 B)
+   the triangles' list: the same count; 2 numbers of 2 B each name the new point in 1776's stead (no byte more); the numbers are 2 
+      B each and hold up to 65,535: 7439 fits
+   film: 9989532 B against 10,000,000 B, spare 10468 B; its head's draw 28273 points; this sum adds NO point and NO byte to film 
+      (the swap and the point are the rough file's alone)
+   In short: ROUGH +1 point, +724 B (64 B of rows; 47 shapes x 14 B = 658 B; 2 B to lay the parts at multiples of 4):
+   3,539,896 B -> 3,540,620 B. The words at the file's head keep their count (39,064 B) written the way the file is written.
+   FILM +0 points, +0 B: 9,989,532 B, spare 10,468 B, untouched. No test read by me sets a limit on the rough file's bytes
+   (rg over tests/faces*.ts and tests/scene.men*.ts: none; tests/scene.vince.body.test.ts holds the body's files, not the head's,
+   under config's budgets.site.largestFileMb of 10; 3,540,620 B is far under any such number).
+
+3. EACH SHAPE AND FILE THAT WOULD NEED THE POINT
+   Shapes: the 47 named above (each a number and a move); the 20 that do not move 1776 and viseme_sil need nothing.
+   Files that must change: public/assets/men/vince-head.rough.glb alone (and its copy pipeline/heads/vince/tripo/built/ at placing).
+   Files that name a count or a blob and would read old after ANY placing of a rough, this one or way (a) alike:
+     pipeline/heads/vince/tripo/shape_pins.points.json: rough "blob" b8de1b3f (no test reads .blob, by rg); its "points" 7439 is the
+       pin's count and must STAY 7439 (see 4).
+     pipeline/heads/vince/tripo/built/hairline_step.record.json (7439 at three places) and built/fit_head.json (tiers.rough.written:
+       3,523,836 B, 7,947 points over the 4 draws): records of their own steps, read by no test for bytes or points (by rg); MEASURED:
+       fit_head.json's written bytes are already not the placed file's.
+     pipeline/heads/vince/tripo/lip_sides.json: "points" 7405 is fit_head.py's own numbering before the hairline step, checked inside
+       fit_head.py, not the file's numbering: does not turn.
+   Not in the files: a rough made anew by fit_head.py and the hairline step would not hold the point; the make would be a step after
+   them, as the hairline step is after fit_head.py (a tool to be kept beside hairline_step.sh if the form is ever placed).
+   /root/mouth_inside_builder's fitting (pipeline/mouth/ in the joiner's tree) reads the rough head; whether his tool carries a point
+   past the pin's count through is UNKNOWN to me (his to say; not asked, the read is the lead's).
+
+4. EACH PIN AND EACH ROW THAT NAMES 7,439 AND WOULD TURN  (READ OF CODE, tests/faces.head.vince.test.ts at b79ccfcb; not run)
+   CORRECTION OF MY REPORT 115: I wrote there that the pins' row (the lead's B1855 (4)(a)) would turn red with a point more and that
+   the pins must be written anew. That is NOT as the test reads. Lines 1105-1149: the shapes' sha256 is taken over the first
+   pins[tier].points points only (Math.min(now.byteLength, 12 * pins[tier].points)); points past the pin's count are allowed when each
+   stands at a pinned point's rest place and moves as it in every shape (the list "noTwin" must be empty). The hairline step is the
+   precedent (lead's B1889 (3)): 7,405 -> 7,439 points, +34 points, +16,860 B, pins not written anew. A point that is 1776's copy in
+   place and in every move is such a twin. So, by the read: shape_pins.json and shape_pins.points.json stay as they are, 0 pins turn.
+   No test names 7439 as a number (rg: only pipeline/heads/vince/tripo/shape_pins.json:79 and shape_pins.points.json:84 hold it, as the
+   pin's count; scratch tools rough_edge_form.py and trough_bars.py hold it and are run by no test).
+   Rows that read the point and what they would read (FORECAST, not run):
+     the pins' row (B1855 (4)(a)), both forms (lines 1040-1102 with the mouth fitted, 1105-1149 without): green, as said above.
+     "a unit tangent at every point, square to its normal, hand +1" (line 1596): the new point's tangent must be made so; 1776's row
+       back to the placed bytes is the placed's and passes today.
+     row A, rough (the band, lead's B4193 (2)): welds points by place, so the new point and 1776 are one place: sides as way (a)
+       (0 over 90, greatest 44.9); the band would count 27 points where it counts 26. The row is it.fails and would print red as the
+       bar MET by name, as with way (a).
+     row B, rough: 1776 keeps its stored normal and would read as in the first make, 37.1; the new point would read as way (a)'s
+       1776, 10.0: over 20 degrees at 2 points (1698 55.6; 1776 37.1) where way (a) reads 1 (1698 55.6) and the placed 2 (1698 55.6;
+       1776 50.4). Way (a)'s W4 as written (no more than today's 2, greatest no greater than 55.6) would read MET by this forecast,
+       but the form gives back the one point way (a) took out of row B.
+     way (a)'s W2 and W3 name bytes of a file of the placed's length and row 1776: a make of this form needs bars written anew,
+       whole, before any tool (rule (e)); none is written here.
+
+5. FORECAST OF W5 AND W6 WITH THE POINT  (by picture_place.py with the word "line"; UNKNOWN until one draw)
+   What the one draw of way (a) MEASURED at the close view (rough_fold_normal_3.px.print.txt), px by more than 3.0 Lum, fold's own apart:
+     W5 paler: rest 0, laugh 9, spoken 9.   W6 darker: rest 101 (74 in the two made triangles, 27 beside them), laugh 183 (183, 0),
+     spoken 55 (55, 0). Mean Lum made less placed in the two made triangles: rest -11.2 / -9.2, laugh -11.6 / -8.6, spoken -11.0 / -7.5.
+   What the files say the picture place does to it (MEASURED by the file; px of the made triangles that lie in a placed triangle):
+                                          way (a) as it stands                     with the point on the line
+     colour picture, mean Lum made less placed (4022 / 4023)
+       rest                               -2.14 / -1.88                            +0.93 / +0.96
+       laugh                              -3.61 / -3.38                            -0.55 / -0.44
+       spoken                             -4.11 / -4.11                            -1.21 / -1.12
+     colour picture, px under -3.0 Lum (and over +3.0), both triangles
+       rest                               32 of 124 (0)                            0 of 124 (8)
+       laugh                              173 of 359 (0)                           0 of 359 (0)
+       spoken                             74 of 137 (0)                            11 of 137 (0)
+     the two places apart in the colour picture, mean texels (greatest)
+       rest / laugh / spoken              0.5 (1.3) / 0.7-0.8 (2.1) / 0.8-0.9 (2.6)     0.2 (1.3) / 0.1 (0.3) / 0.2-0.3 (0.7)
+     normal picture, its vector made against placed, mean degrees (greatest)
+       rest                               4.29 (20.86) / 2.84 (16.41)              1.87 (18.66) / 1.59 (19.88)
+       laugh                              6.75 (31.00) / 5.28 (27.74)              0.86 (2.87) / 0.64 (4.26)
+       spoken                             7.26 (31.37) / 5.93 (29.45)              1.77 (6.78) / 1.27 (6.89)
+   What does not go to nought: 1776 does not stand on the side 1689 - 1767 in the still; it stands off the place 0.5337 along it by
+     1.38 px at rest, 2.12 px at the laugh, 3.14 px at the spoken (MEASURED from the four points' px of the first make's print). Within
+     the made triangles every row (picture place, normal, tangent) is then the placed triangle's own, shifted by no more than that.
+   FORECAST, by name UNKNOWN until drawn:
+     W6 beside the made triangles at rest (27 px today): 0 but for px on the shared sides, since triangles 1565, 1570 and 4025 would
+       be the placed's in every row.
+     W6 in the made triangles: the colour picture's own share of it falls from 32 / 173 / 74 px to 0 / 0 / 11 px. The drawn mean
+       (-7.5 to -11.6) is 1.8 to 5.2 times the colour picture's (-1.9 to -4.1), so the greater share is the light on the normal picture's
+       vector, which the file reads 2.8 to 7.3 degrees apart today and 0.6 to 1.9 with the point. I can put NO px count on that share
+       from the files: W6 with the point is forecast under way (a)'s 101 / 183 / 55 at each still and its number is UNKNOWN.
+     W5: the colour picture reads up to +0.96 Lum paler in the mean at rest with the point (8 px over +3.0 where 0 are today); W5 at
+       rest could rise from 0. Laugh and spoken (9 and 9 today): UNKNOWN.
+     The fold's own px (0 / 95 / 81 today) change with any swap, with the point as without it: the fold is gone in both.
+     W7 from the seat: as way (a) or less (0 px outside the boxes); UNKNOWN until drawn.
+
+6. WHAT THE POINT COSTS BESIDE BYTES
+   One make more: bars written anew whole, tool, print, the head's test file, tsc, the gate (about 18 minutes), the joiner's three,
+   ONE draw, a sheet. Row B takes 1776 back (2 points over 20 where way (a) has 1). A step that must be run again after every
+   fit_head.py make of the rough. Film: nothing.
