@@ -1,0 +1,311 @@
+
+ RUN  v4.1.12 /home/user/workspace/carryj
+
+stdout | tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 0. a keep stands and answers asks (night.first seed 3)
+PACEKEEP night.first seed 3, Vince, to tick 101814: 25453 drawings each made twice; THE DRAW 33 numbers differing of 271882 (8813 walks handed to the pace); the first: tick 15700, 2 in the list: 1 numbers differ; the shoulders' yaw kept 0 fresh 0 (0.000000 degrees); the walk's numbers kept [{"from":-0.07866559405989666,"turns":[-0.07866559405989666,-0.07866559405989666,-0.07866559405989666,-0.07870933753604181,-0.07905946088298663,-0.07975191989290353,-0.07928357799670804,-0.08148042480546831,-0.08624267893053165,-0.08776781111704869,-0.08813873414435165,-0.08669463529284856,-0.07407318065758853,-0.053704622961988274,-0.02373045008338845,0,0,0,0,0],"paces":[0.026179938779914924,0.02 fresh [{"from":-0.07866559405989666,"turns":[-0.07866559405989666,-0.07866559405989666,-0.07866559405989666,-0.07870933753604181,-0.07905946088298663,-0.07975191989290353,-0.07928357799670804,-0.08148042480546831,-0.08624267893053165,-0.08776781111704869,-0.08813873414435165,-0.08669463529284856,-0.07407318065758853,-0.053704622961988274,-0.023708856555957364,0,0,0,0,0],"paces":[0.026179938779914924,0.0; his look: at "cards" since 15624, the action idle since 15572; THE HEAD'S SUM 49 differing of 500959; the first: tick 15700, 2 in the list: 1 numbers differ; kept {"p":[-0.7600322351889328,1.3041728050170396,-0.003647169724557541],"q":[0.1322374080439222,0.6949701884021958,-0.14923307002581782,0.690839486390805],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697} fresh {"p":[-0.7600322351889328,1.3041728050170396,-0.003647169724557541],"q":[0.1322374080439222,0.6949701884021958,-0.14923307002581782,0.690839486390805],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697}
+PACEKEEP WALKS night.first seed 3 to tick 53360, Vince: with the keep EMPTY the most in one draw: 247 walks with 6 in the list, tick 25856; the furthest over: 136 walks with 2 in the list (the bar there 20), tick 28748 (6.80 of the bar); the sum of his head with the keep empty: 247 walks with 6 in the list, tick 25856, the furthest over 134 walks with 2 in the list (the bar there 20), tick 28748; with the keep STANDING (a number, no bar; the first draw of a tick, one new step) the most: 131 walks with 2 in the list, tick 28744, the furthest over 131 walks with 2 in the list (the bar there 20), tick 28744 (6.55 of the bar)
+PACEKEEP night.first seed 3, Donnie, to tick 101814: 25453 drawings each made twice; THE DRAW 412 numbers differing of 409956 (14820 walks handed to the pace); the first: tick 11828, 8 in the list: 2 numbers differ; the shoulders' yaw kept 0.0895927363095066 fresh 0.0895927363095066 (0.000000 degrees); the walk's numbers kept [{"from":0,"turns":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.012096717631896452,0.043899779176322075,0.07135884882588014],"paces":[0.004363323129985823,0.0043633231299858265,0.004363323129985823,0.004363323129985823,0.026179938779914945,0.026179938779914938,0.026179938779914938,0.026179938779914952,0.026179938779914924,0.026179938779914952,0.026179938779914924,0.026179938779914952,0.026179938779914952,0.0261 fresh [{"from":0,"turns":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0135445507868589,0.045250148882243574,0.07135884882588014],"paces":[0.004363323129985823,0.0043633231299858265,0.004363323129985823,0.004363323129985823,0.026179938779914945,0.026179938779914938,0.026179938779914938,0.026179938779914952,0.026179938779914924,0.026179938779914952,0.026179938779914924,0.026179938779914952,0.026179938779914952,0.026179; his look: at "You" since 11764, the action idle since 11744; THE HEAD'S SUM 412 differing of 639031; the first: tick 11828, 8 in the list: 2 numbers differ; kept {"p":[0.86834431064272,1.2715313066494203,-0.006780171955075888],"q":[0.022059416815132103,-0.3896371998014208,0.009335909676112586,0.9206568717232299],"halfM":[0.12824,0.1984,0.14209],"radiusM":0.12824} fresh {"p":[0.86834431064272,1.2715313066494203,-0.006780171955075888],"q":[0.022059416815132103,-0.3896371998014208,0.009335909676112586,0.9206568717232299],"halfM":[0.12824,0.1984,0.14209],"radiusM":0.12824}
+PACEKEEP WALKS night.first seed 3 to tick 53360, Donnie: with the keep EMPTY the most in one draw: 535 walks with 14 in the list, tick 52016; the furthest over: 67 walks with 1 in the list (the bar there 10), tick 44740 (6.70 of the bar); the sum of his head with the keep empty: 535 walks with 14 in the list, tick 52016, the furthest over 67 walks with 1 in the list (the bar there 10), tick 44740; with the keep STANDING (a number, no bar; the first draw of a tick, one new step) the most: 310 walks with 14 in the list, tick 51956, the furthest over 103 walks with 2 in the list (the bar there 20), tick 39616 (5.15 of the bar)
+PACEKEEP SIZE night.first seed 3: asks answered from the keep 495401, asked fresh 61531, the keep dropped 3794 times; the most steps held by one keeper 32, the longest key 1565 characters: at the most 3642 bytes a keeper by sum (16 a step, 2 a character)
+
+stdout | tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 1. the draw, night.first seed 2: the keep as it stands against fresh, 0 numbers differing
+PACEKEEP night.first seed 2, Vince, to tick 71492: 17873 drawings each made twice; THE DRAW 92 numbers differing of 171770 (5387 walks handed to the pace); the first: tick 8536, 6 in the list: 4 numbers differ; the shoulders' yaw kept 0.018829833230161352 fresh 0.018829833230161352 (0.000000 degrees); the walk's numbers kept [{"from":0.018829833230161352,"turns":[0.018829832628614845,0.018829832628614845,0.018829832628614845,0.018829832628614845,0.018829833230161352,0.018898123648271703,0.019390542624471374,0.019771762971845713,0.019952161359129958,0.018829833230161352],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823,0.0043633231299858265,0.004363323129 fresh [{"from":0.018829833230161352,"turns":[0.018829832628614845,0.018829832628614845,0.018829832628614845,0.018829832628614845,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823,0.0043633231299858265,0.004363323129; his look: at "Sal" since 8400, the action idle since 8496; THE HEAD'S SUM 184 differing of 332625; the first: tick 8536, 6 in the list: 8 numbers differ; kept {"p":[-0.815547049749031,1.3308451576248572,-0.0037061901839465956],"q":[-0.0023676407743345278,0.7310830546679002,0.001165085604918616,0.6822833751676419],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697} fresh {"p":[-0.815547049749031,1.3308451576248572,-0.0037061901839465956],"q":[-0.0023676407743345278,0.7310830546679002,0.001165085604918616,0.6822833751676419],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697}
+PACEKEEP night.first seed 2, Donnie, to tick 71492: 17873 drawings each made twice; THE DRAW 195 numbers differing of 268004 (9666 walks handed to the pace); the first: tick 23588, 1 in the list: 8 numbers differ; the shoulders' yaw kept 0.09839795050427533 fresh 0.09839795050427533 (0.000000 degrees); the walk's numbers kept [{"from":0,"turns":[0,0,0,0,0,0,0,0,0,0,0,0.0015183807381533908,0.027457290329690374,0.0486349217515711,0.06595199727884635,0.07939482148830021,0.08889791269173249,0.09431995813376243,0.0964578055536484,0.09776199503693944],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823,0.0043633231299858265,0.004363323129985823,0.00436332312998582 fresh [{"from":0,"turns":[0,0,0,0,0,0,0,0,0,0,0,0.003978423145251081,0.0290792326240389,0.04926777206088742,0.06566335853146141,0.0785397522600501,0.0879332720708131,0.09358799634791541,0.0960854775421167,0.09776199503693944],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823,0.0043633231299858265,0.004363323129985823,0.004363323129985823,0.; his look: at "You" since 23508, the action fix his hair since 23508; THE HEAD'S SUM 195 differing of 428861; the first: tick 23588, 1 in the list: 8 numbers differ; kept {"p":[0.8683012732290848,1.2730857526186719,-0.006903658473367531],"q":[0.022095958044713527,-0.38573787669973814,0.009241321858858727,0.9222974883884076],"halfM":[0.12824,0.1984,0.14209],"radiusM":0.12824} fresh {"p":[0.8683012732290848,1.2730857526186719,-0.006903658473367531],"q":[0.022095958044713527,-0.38573787669973814,0.009241321858858727,0.9222974883884076],"halfM":[0.12824,0.1984,0.14209],"radiusM":0.12824}
+PACEKEEP SIZE night.first seed 2: asks answered from the keep 312352, asked fresh 38655, the keep dropped 2425 times; the most steps held by one keeper 32, the longest key 1318 characters: at the most 3148 bytes a keeper by sum (16 a step, 2 a character)
+
+stdout | tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 1. the draw, night.first seed 1987: the keep as it stands against fresh, 0 numbers differing
+PACEKEEP night.first seed 1987, Vince, to tick 122309: 30577 drawings each made twice; THE DRAW 40 numbers differing of 317086 (9880 walks handed to the pace); the first: tick 62560, 5 in the list: 4 numbers differ; the shoulders' yaw kept 0.018829833230161352 fresh 0.018829833230161352 (0.000000 degrees); the walk's numbers kept [{"from":0,"turns":[0,0,0,0,0,0.0057576346181409215,0.012393263854645863,0.016779699390124664,0.018744447698775646,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018905789134357642,0.019397336842695775,0.019776124032860817,0.01995304125068348,0.01882983323 fresh [{"from":0,"turns":[0,0,0,0,0,0.0057576346181409215,0.012393263854645863,0.016779699390124664,0.018744447698775646,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.0188298332; his look: at "Sal" since 62432, the action idle since 62468; THE HEAD'S SUM 40 differing of 592279; the first: tick 62560, 5 in the list: 4 numbers differ; kept {"p":[-0.815547049749031,1.3266240510322775,-0.0037061901839465956],"q":[-0.0023676407743345278,0.7310830546679002,0.001165085604918616,0.6822833751676419],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697} fresh {"p":[-0.815547049749031,1.3266240510322775,-0.0037061901839465956],"q":[-0.0023676407743345278,0.7310830546679002,0.001165085604918616,0.6822833751676419],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697}
+PACEKEEP night.first seed 1987, Donnie, to tick 122309: 30577 drawings each made twice; THE DRAW 212 numbers differing of 487466 (17704 walks handed to the pace); the first: tick 23244, 2 in the list: 3 numbers differ; the shoulders' yaw kept -0.013545879850317244 fresh -0.013545879850317244 (0.000000 degrees); the walk's numbers kept [{"from":-0.008161658565459001,"turns":[-0.008161658584639332,-0.008162275677977754,-0.008294329153385738,-0.009231762777478274,-0.011606771301430369],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823],"pace":0.0043633231299858265}] fresh [{"from":-0.008161658565459001,"turns":[-0.008161658584639332,-0.008161658584639332,-0.00826667482955834,-0.009071690704352979,-0.011606771301430369],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823],"pace":0.0043633231299858265}]; his look: at "Vince" since 23224, the action idle since 23224; THE HEAD'S SUM 212 differing of 762659; the first: tick 23244, 2 in the list: 3 numbers differ; kept {"p":[0.8773930546592252,1.2641224749233393,-0.0005782683159745346],"q":[-0.006213418137960391,-0.7448064503065261,-0.006935979929001384,0.6672155852490704],"halfM":[0.12824,0.1984,0.14209],"radiusM":0.12824} fresh {"p":[0.8773930546592252,1.2641224749233393,-0.0005782683159745346],"q":[-0.006213418137960391,-0.7448064503065261,-0.006935979929001384,0.6672155852490704],"halfM":[0.12824,0.1984,0.14209],"radiusM":0.12824}
+PACEKEEP SIZE night.first seed 1987: asks answered from the keep 579733, asked fresh 71889, the keep dropped 4415 times; the most steps held by one keeper 32, the longest key 1379 characters: at the most 3270 bytes a keeper by sum (16 a step, 2 a character)
+
+stdout | tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 1. the draw, night.first seed 1: the keep as it stands against fresh, 0 numbers differing
+PACEKEEP night.first seed 1, Vince, to tick 101286: 25321 drawings each made twice; THE DRAW 6 numbers differing of 262352 (8206 walks handed to the pace); the first: tick 21708, 1 in the list: 3 numbers differ; the shoulders' yaw kept 0 fresh 0 (0.000000 degrees); the walk's numbers kept [{"from":0,"turns":[0,0.0005899376614808324,0.002210439218672894,0.002712904105395558,0,0,0],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823,0.0043633231299858265,0.004363323129985823],"pace":0.004363323129985823}] fresh [{"from":0,"turns":[0,0.0002753472735213924,0.0016200412340765247,0.0011208823172263404,0,0,0],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823,0.0043633231299858265,0.004363323129985823],"pace":0.004363323129985823}]; his look: at "Sal" since 21628, the action sip since 21680; THE HEAD'S SUM 6 differing of 490241; the first: tick 21708, 1 in the list: 3 numbers differ; kept {"p":[-0.785275301187216,1.3286574346313271,-0.02989980547839603],"q":[0.011298584545129088,0.8418254195205174,-0.007098090323674976,0.5395849535987255],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697} fresh {"p":[-0.785275301187216,1.3286574346313271,-0.02989980547839603],"q":[0.011298584545129088,0.8418254195205174,-0.007098090323674976,0.5395849535987255],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697}
+PACEKEEP night.first seed 1, Donnie, to tick 101286: 25321 drawings each made twice; THE DRAW 462 numbers differing of 395476 (14437 walks handed to the pace); the first: tick 16388, 2 in the list: 4 numbers differ; the shoulders' yaw kept -0.0010122582159979576 fresh -0.0010122582159979576 (0.000000 degrees); the walk's numbers kept [{"from":0.045250148882243574,"turns":[0.0496134720122294,0.05397679514221522,0.05834011827220105,0.06270344140218687,0.0670667645321727,0.06699633645491393,0.05316127498549429,0.032338273245911105,0.001780864552443484,0,0,0,0,0,0],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823,0.0043633231299858265,0.004363323129985823,0.004363323 fresh [{"from":0.045250148882243574,"turns":[0.0496134720122294,0.05397679514221522,0.05834011827220105,0.06270344140218687,0.0670667645321727,0.06707895126584024,0.053724086815804206,0.03364471048807635,0.003494513093347734,0,0,0,0,0,0],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823,0.0043633231299858265,0.004363323129985823,0.004363323; his look: at "Sal" since 16328, the action idle since 16328; THE HEAD'S SUM 462 differing of 623365; the first: tick 16388, 2 in the list: 4 numbers differ; kept {"p":[0.8753052679222713,1.2635940963098475,-0.0009280207925120194],"q":[-0.0001260240312993322,-0.7446184749993997,-0.0001405860474754425,0.6674902928455778],"halfM":[0.12824,0.1984,0.14209],"radiusM":0.12824} fresh {"p":[0.8753052679222713,1.2635940963098475,-0.0009280207925120194],"q":[-0.0001260240312993322,-0.7446184749993997,-0.0001405860474754425,0.6674902928455778],"halfM":[0.12824,0.1984,0.14209],"radiusM":0.12824}
+PACEKEEP SIZE night.first seed 1: asks answered from the keep 471729, asked fresh 59401, the keep dropped 3633 times; the most steps held by one keeper 32, the longest key 1549 characters: at the most 3610 bytes a keeper by sum (16 a step, 2 a character)
+
+stdout | tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 1. the draw, night.first seed 4: the keep as it stands against fresh, 0 numbers differing
+PACEKEEP night.first seed 4, Vince, to tick 133336: 33334 drawings each made twice; THE DRAW 300 numbers differing of 359116 (11325 walks handed to the pace); the first: tick 16488, 2 in the list: 4 numbers differ; the shoulders' yaw kept -0.07866559405989666 fresh -0.07866559405989666 (0.000000 degrees); the walk's numbers kept [{"from":0,"turns":[0,0,0,0,0,0,0,0,0,0,0,0,-0.004719779010556513,-0.030413250377016907,-0.05041058676331196,-0.06498232688212079,-0.07434759351597739,-0.07848641282373812,-0.07866559405989666,-0.07866559444035834,-0.07884220636389712,-0.07968917113787301,-0.08088191081597819,-0.07866559405989666],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363 fresh [{"from":0,"turns":[0,0,0,0,0,0,0,0,0,0,0,0,-0.004719779010556513,-0.030413250377016907,-0.05041058676331196,-0.06498232688212079,-0.07434759351597739,-0.07848641282373812,-0.07866559405989666,-0.07866559405989666,-0.07866559405989666,-0.07866559405989666,-0.07866559405989666,-0.07866559405989666],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363; his look: at "You" since 16392, the action idle since 16392; THE HEAD'S SUM 306 differing of 659122; the first: tick 16488, 2 in the list: 4 numbers differ; kept {"p":[-0.8230820951006761,1.3269399043678507,0.03174898499968888],"q":[0.01445300933877965,0.38700282313328044,-0.008157949684995797,0.9219291584850002],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697} fresh {"p":[-0.8230820951006761,1.3269399043678507,0.03174898499968888],"q":[0.01445300933877965,0.38700282313328044,-0.008157949684995797,0.9219291584850002],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697}
+PACEKEEP night.first seed 4, Donnie, to tick 133336: 33334 drawings each made twice; THE DRAW 241 numbers differing of 546286 (19891 walks handed to the pace); the first: tick 24020, 2 in the list: 1 numbers differ; the shoulders' yaw kept -0.004935228633589354 fresh -0.004935228633589354 (0.000000 degrees); the walk's numbers kept [{"from":0,"turns":[0,0,0,0,0,0,0,0,0,0,0,-0.0016916735256650769,-0.00341602171202862],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823,0.0043633231299858265,0.004363323129985823,0.004363323129985823,0.026179938779914945,0.026179938779914938,0.026179938779914938,0.026179938779914952,0.026179938779914924],"pace":0.026179938779914952}] fresh [{"from":0,"turns":[0,0,0,0,0,0,0,0,0,0,0,-0.0016909763776567993,-0.00341602171202862],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823,0.0043633231299858265,0.004363323129985823,0.004363323129985823,0.026179938779914945,0.026179938779914938,0.026179938779914938,0.026179938779914952,0.026179938779914924],"pace":0.026179938779914952}]; his look: at "Sal" since 23968, the action idle since 23968; THE HEAD'S SUM 241 differing of 846292; the first: tick 24020, 2 in the list: 1 numbers differ; kept {"p":[0.875304389878524,1.2716492578045058,-0.0008849084196582459],"q":[-0.0001264237226091462,-0.7446460230527807,-0.00014104363451632768,0.6674595601798007],"halfM":[0.12824,0.1984,0.14209],"radiusM":0.12824} fresh {"p":[0.875304389878524,1.2716492578045058,-0.0008849084196582459],"q":[-0.0001264237226091462,-0.7446460230527807,-0.00014104363451632768,0.6674595601798007],"halfM":[0.12824,0.1984,0.14209],"radiusM":0.12824}
+PACEKEEP SIZE night.first seed 4: asks answered from the keep 659379, asked fresh 81276, the keep dropped 5003 times; the most steps held by one keeper 32, the longest key 1521 characters: at the most 3554 bytes a keeper by sum (16 a step, 2 a character)
+
+stdout | tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 1. the draw, night.first seed 5: the keep as it stands against fresh, 0 numbers differing
+PACEKEEP night.first seed 5, Vince, to tick 97596: 24399 drawings each made twice; THE DRAW 71 numbers differing of 258540 (8145 walks handed to the pace); the first: tick 63316, 2 in the list: 8 numbers differ; the shoulders' yaw kept 0 fresh 0 (0.000000 degrees); the walk's numbers kept [{"from":-0.07866559405989666,"turns":[-0.07866559405989666,-0.07866559405989666,-0.0787095580545383,-0.0793852343214956,-0.08141457578547018,-0.0838306354942698,-0.07924925252318751,-0.06746619558031847,-0.05035333211478531,-0.020224194255678583,0],"paces":[0.004363323129985823,0.004363323129985823,0.026179938779914945,0.026179938779914938,0.026179938779914938,0.026179938779914952,0.0261799387799 fresh [{"from":-0.07866559405989666,"turns":[-0.07866559405989666,-0.07866559405989666,-0.07866559405989666,-0.07877654708581561,-0.07964632365067176,-0.08110769167163923,-0.07664113680573544,-0.06584537923835292,-0.050155364239911585,-0.021503222207198833,0],"paces":[0.004363323129985823,0.004363323129985823,0.026179938779914945,0.026179938779914938,0.026179938779914938,0.026179938779914952,0.026179938; his look: at "Sal" since 63276, the action idle since 63248; THE HEAD'S SUM 66 differing of 478131; the first: tick 63316, 2 in the list: 8 numbers differ; kept {"p":[-0.8120076511493688,1.3229315653237466,-0.0038070302331375434],"q":[0.005470496295767386,0.7300564411709677,-0.008145460498411831,0.6833164112242059],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697} fresh {"p":[-0.8120076511493688,1.3229315653237466,-0.0038070302331375434],"q":[0.005470496295767386,0.7300564411709677,-0.008145460498411831,0.6833164112242059],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697}
+PACEKEEP night.first seed 5, Donnie, to tick 97596: 24399 drawings each made twice; THE DRAW 178 numbers differing of 385368 (14269 walks handed to the pace); the first: tick 20312, 9 in the list: 3 numbers differ; the shoulders' yaw kept -0.008161658565459001 fresh -0.008161658565459001 (0.000000 degrees); the walk's numbers kept [{"from":-0.0012235484783302327,"turns":[-0.004182390946613851,-0.006261558962592732,-0.007567194361954202,-0.00813708165330871,-0.008161658565459001,-0.008161658565459001,-0.008161658565459001,-0.008162275666938716,-0.008192045342200305,-0.00831375765854625,-0.008161658565459001],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823,0.00 fresh [{"from":-0.0012235484783302327,"turns":[-0.004182390946613851,-0.006261558962592732,-0.007567194361954202,-0.00813708165330871,-0.008161658565459001,-0.008161658565459001,-0.008161658565459001,-0.008161658565459001,-0.008161658565459001,-0.008161658565459001,-0.008161658565459001],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823,0.0; his look: at "Sal" since 20212, the action drum the rail since 20268; THE HEAD'S SUM 178 differing of 604959; the first: tick 20312, 9 in the list: 3 numbers differ; kept {"p":[0.8753035615420329,1.2652296322497423,-0.000849427695377724],"q":[-0.00012673939936499155,-0.7446695717639527,-0.00014140585443392535,0.6674332871758798],"halfM":[0.12824,0.1984,0.14209],"radiusM":0.12824} fresh {"p":[0.8753035615420329,1.2652296322497423,-0.000849427695377724],"q":[-0.00012673939936499155,-0.7446695717639527,-0.00014140585443392535,0.6674332871758798],"halfM":[0.12824,0.1984,0.14209],"radiusM":0.12824}
+PACEKEEP SIZE night.first seed 5: asks answered from the keep 465408, asked fresh 59146, the keep dropped 3698 times; the most steps held by one keeper 32, the longest key 1470 characters: at the most 3452 bytes a keeper by sum (16 a step, 2 a character)
+
+stdout | tests/men.pacekeep.test.ts > the pace's keep, by hand: in order, out of order, steps left out, the slice changed in place (rough; the lead's B5891) > 3. Vince: a sip cut by "call" then "raise": the keep as it stands against fresh, 0 numbers differing
+PACEKEEP BY HAND Vince: 48 second starts, 3648 drawings each made twice, 0 numbers differing of 27354; asks answered from the keep so far 471210, fresh 61601
+
+stdout | tests/men.pacekeep.test.ts > the pace's keep, by hand: in order, out of order, steps left out, the slice changed in place (rough; the lead's B5891) > 3. Donnie: a sip cut by "call" then "raise": the keep as it stands against fresh, 0 numbers differing
+PACEKEEP BY HAND Donnie: 33 second starts, 2508 drawings each made twice, 0 numbers differing of 20550; asks answered from the keep so far 475662, fresh 63522
+
+ ❯  unit  tests/men.pacekeep.test.ts (18 tests | 14 failed) 978063ms
+     ✓ 0. a keep stands and answers asks (night.first seed 3)  160924ms
+     × 1. the draw, night.first seed 2: the keep as it stands against fresh, 0 numbers differing 101140ms
+     × 2. the head's sum, night.first seed 2: the keep as it stands against fresh, 0 numbers differing 2ms
+     × 1. the draw, night.first seed 1987: the keep as it stands against fresh, 0 numbers differing 189103ms
+     × 2. the head's sum, night.first seed 1987: the keep as it stands against fresh, 0 numbers differing 2ms
+     × 1. the draw, night.first seed 1: the keep as it stands against fresh, 0 numbers differing 153490ms
+     × 2. the head's sum, night.first seed 1: the keep as it stands against fresh, 0 numbers differing 2ms
+     × 1. the draw, night.first seed 3: the keep as it stands against fresh, 0 numbers differing 0ms
+     × 2. the head's sum, night.first seed 3: the keep as it stands against fresh, 0 numbers differing 0ms
+     × 1. the draw, night.first seed 4: the keep as it stands against fresh, 0 numbers differing 209899ms
+     × 2. the head's sum, night.first seed 4: the keep as it stands against fresh, 0 numbers differing 2ms
+     × 1. the draw, night.first seed 5: the keep as it stands against fresh, 0 numbers differing 147323ms
+     × 2. the head's sum, night.first seed 5: the keep as it stands against fresh, 0 numbers differing 2ms
+     × 4. Vince: the draw made with the keep empty in the middle of a pace walks no more than 10 starts for each start in his list (night.first seed 3 to tick 53360, as tests/men.walk counts) 0ms
+     × 4. Donnie: the draw made with the keep empty in the middle of a pace walks no more than 10 starts for each start in his list (night.first seed 3 to tick 53360, as tests/men.walk counts) 0ms
+     ✓ 5. the keep's greatest size over a night is printed (no bar) 0ms
+     ✓ 3. Vince: a sip cut by "call" then "raise": the keep as it stands against fresh, 0 numbers differing  8654ms
+     ✓ 3. Donnie: a sip cut by "call" then "raise": the keep as it stands against fresh, 0 numbers differing  7512ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 1. the draw, night.first seed 2: the keep as it stands against fresh, 0 numbers differing
+AssertionError: Vince: tick 8536, 6 in the list: 4 numbers differ; the shoulders' yaw kept 0.018829833230161352 fresh 0.018829833230161352 (0.000000 degrees); the walk's numbers kept [{"from":0.018829833230161352,"turns":[0.018829832628614845,0.018829832628614845,0.018829832628614845,0.018829832628614845,0.018829833230161352,0.018898123648271703,0.019390542624471374,0.019771762971845713,0.019952161359129958,0.018829833230161352],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823,0.0043633231299858265,0.004363323129 fresh [{"from":0.018829833230161352,"turns":[0.018829832628614845,0.018829832628614845,0.018829832628614845,0.018829832628614845,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823,0.0043633231299858265,0.004363323129; his look: at "Sal" since 8400, the action idle since 8496: expected 92 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 92
+
+ ❯ tests/men.pacekeep.test.ts:213:69
+    211|       for (const who of NAMES) {
+    212|         expect(r.men[who].draws).toBeGreaterThan(1000);
+    213|         expect(r.men[who].differing, `${who}: ${r.men[who].first}`).to…
+       |                                                                     ^
+    214|       }
+    215|     }, LIMIT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL   unit  tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 2. the head's sum, night.first seed 2: the keep as it stands against fresh, 0 numbers differing
+AssertionError: Vince: tick 8536, 6 in the list: 8 numbers differ; kept {"p":[-0.815547049749031,1.3308451576248572,-0.0037061901839465956],"q":[-0.0023676407743345278,0.7310830546679002,0.001165085604918616,0.6822833751676419],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697} fresh {"p":[-0.815547049749031,1.3308451576248572,-0.0037061901839465956],"q":[-0.0023676407743345278,0.7310830546679002,0.001165085604918616,0.6822833751676419],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697}: expected 184 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 184
+
+ ❯ tests/men.pacekeep.test.ts:218:98
+    216|     it(`2. the head's sum, night.first seed ${seed}: the keep as it st…
+    217|       const r = await nightOf(seed);
+    218|       for (const who of NAMES) expect(r.men[who].sumDiffering, `${who}…
+       |                                                                                                  ^
+    219|     }, LIMIT);
+    220|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL   unit  tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 1. the draw, night.first seed 1987: the keep as it stands against fresh, 0 numbers differing
+AssertionError: Vince: tick 62560, 5 in the list: 4 numbers differ; the shoulders' yaw kept 0.018829833230161352 fresh 0.018829833230161352 (0.000000 degrees); the walk's numbers kept [{"from":0,"turns":[0,0,0,0,0,0.0057576346181409215,0.012393263854645863,0.016779699390124664,0.018744447698775646,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018905789134357642,0.019397336842695775,0.019776124032860817,0.01995304125068348,0.01882983323 fresh [{"from":0,"turns":[0,0,0,0,0,0.0057576346181409215,0.012393263854645863,0.016779699390124664,0.018744447698775646,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.018829833230161352,0.0188298332; his look: at "Sal" since 62432, the action idle since 62468: expected 40 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 40
+
+ ❯ tests/men.pacekeep.test.ts:213:69
+    211|       for (const who of NAMES) {
+    212|         expect(r.men[who].draws).toBeGreaterThan(1000);
+    213|         expect(r.men[who].differing, `${who}: ${r.men[who].first}`).to…
+       |                                                                     ^
+    214|       }
+    215|     }, LIMIT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL   unit  tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 2. the head's sum, night.first seed 1987: the keep as it stands against fresh, 0 numbers differing
+AssertionError: Vince: tick 62560, 5 in the list: 4 numbers differ; kept {"p":[-0.815547049749031,1.3266240510322775,-0.0037061901839465956],"q":[-0.0023676407743345278,0.7310830546679002,0.001165085604918616,0.6822833751676419],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697} fresh {"p":[-0.815547049749031,1.3266240510322775,-0.0037061901839465956],"q":[-0.0023676407743345278,0.7310830546679002,0.001165085604918616,0.6822833751676419],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697}: expected 40 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 40
+
+ ❯ tests/men.pacekeep.test.ts:218:98
+    216|     it(`2. the head's sum, night.first seed ${seed}: the keep as it st…
+    217|       const r = await nightOf(seed);
+    218|       for (const who of NAMES) expect(r.men[who].sumDiffering, `${who}…
+       |                                                                                                  ^
+    219|     }, LIMIT);
+    220|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL   unit  tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 1. the draw, night.first seed 1: the keep as it stands against fresh, 0 numbers differing
+AssertionError: Vince: tick 21708, 1 in the list: 3 numbers differ; the shoulders' yaw kept 0 fresh 0 (0.000000 degrees); the walk's numbers kept [{"from":0,"turns":[0,0.0005899376614808324,0.002210439218672894,0.002712904105395558,0,0,0],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823,0.0043633231299858265,0.004363323129985823],"pace":0.004363323129985823}] fresh [{"from":0,"turns":[0,0.0002753472735213924,0.0016200412340765247,0.0011208823172263404,0,0,0],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363323129985823,0.0043633231299858265,0.004363323129985823],"pace":0.004363323129985823}]; his look: at "Sal" since 21628, the action sip since 21680: expected 6 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 6
+
+ ❯ tests/men.pacekeep.test.ts:213:69
+    211|       for (const who of NAMES) {
+    212|         expect(r.men[who].draws).toBeGreaterThan(1000);
+    213|         expect(r.men[who].differing, `${who}: ${r.men[who].first}`).to…
+       |                                                                     ^
+    214|       }
+    215|     }, LIMIT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL   unit  tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 2. the head's sum, night.first seed 1: the keep as it stands against fresh, 0 numbers differing
+AssertionError: Vince: tick 21708, 1 in the list: 3 numbers differ; kept {"p":[-0.785275301187216,1.3286574346313271,-0.02989980547839603],"q":[0.011298584545129088,0.8418254195205174,-0.007098090323674976,0.5395849535987255],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697} fresh {"p":[-0.785275301187216,1.3286574346313271,-0.02989980547839603],"q":[0.011298584545129088,0.8418254195205174,-0.007098090323674976,0.5395849535987255],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697}: expected 6 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 6
+
+ ❯ tests/men.pacekeep.test.ts:218:98
+    216|     it(`2. the head's sum, night.first seed ${seed}: the keep as it st…
+    217|       const r = await nightOf(seed);
+    218|       for (const who of NAMES) expect(r.men[who].sumDiffering, `${who}…
+       |                                                                                                  ^
+    219|     }, LIMIT);
+    220|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL   unit  tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 1. the draw, night.first seed 3: the keep as it stands against fresh, 0 numbers differing
+AssertionError: Vince: tick 15700, 2 in the list: 1 numbers differ; the shoulders' yaw kept 0 fresh 0 (0.000000 degrees); the walk's numbers kept [{"from":-0.07866559405989666,"turns":[-0.07866559405989666,-0.07866559405989666,-0.07866559405989666,-0.07870933753604181,-0.07905946088298663,-0.07975191989290353,-0.07928357799670804,-0.08148042480546831,-0.08624267893053165,-0.08776781111704869,-0.08813873414435165,-0.08669463529284856,-0.07407318065758853,-0.053704622961988274,-0.02373045008338845,0,0,0,0,0],"paces":[0.026179938779914924,0.02 fresh [{"from":-0.07866559405989666,"turns":[-0.07866559405989666,-0.07866559405989666,-0.07866559405989666,-0.07870933753604181,-0.07905946088298663,-0.07975191989290353,-0.07928357799670804,-0.08148042480546831,-0.08624267893053165,-0.08776781111704869,-0.08813873414435165,-0.08669463529284856,-0.07407318065758853,-0.053704622961988274,-0.023708856555957364,0,0,0,0,0],"paces":[0.026179938779914924,0.0; his look: at "cards" since 15624, the action idle since 15572: expected 33 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 33
+
+ ❯ tests/men.pacekeep.test.ts:213:69
+    211|       for (const who of NAMES) {
+    212|         expect(r.men[who].draws).toBeGreaterThan(1000);
+    213|         expect(r.men[who].differing, `${who}: ${r.men[who].first}`).to…
+       |                                                                     ^
+    214|       }
+    215|     }, LIMIT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL   unit  tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 2. the head's sum, night.first seed 3: the keep as it stands against fresh, 0 numbers differing
+AssertionError: Vince: tick 15700, 2 in the list: 1 numbers differ; kept {"p":[-0.7600322351889328,1.3041728050170396,-0.003647169724557541],"q":[0.1322374080439222,0.6949701884021958,-0.14923307002581782,0.690839486390805],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697} fresh {"p":[-0.7600322351889328,1.3041728050170396,-0.003647169724557541],"q":[0.1322374080439222,0.6949701884021958,-0.14923307002581782,0.690839486390805],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697}: expected 49 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 49
+
+ ❯ tests/men.pacekeep.test.ts:218:98
+    216|     it(`2. the head's sum, night.first seed ${seed}: the keep as it st…
+    217|       const r = await nightOf(seed);
+    218|       for (const who of NAMES) expect(r.men[who].sumDiffering, `${who}…
+       |                                                                                                  ^
+    219|     }, LIMIT);
+    220|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL   unit  tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 1. the draw, night.first seed 4: the keep as it stands against fresh, 0 numbers differing
+AssertionError: Vince: tick 16488, 2 in the list: 4 numbers differ; the shoulders' yaw kept -0.07866559405989666 fresh -0.07866559405989666 (0.000000 degrees); the walk's numbers kept [{"from":0,"turns":[0,0,0,0,0,0,0,0,0,0,0,0,-0.004719779010556513,-0.030413250377016907,-0.05041058676331196,-0.06498232688212079,-0.07434759351597739,-0.07848641282373812,-0.07866559405989666,-0.07866559444035834,-0.07884220636389712,-0.07968917113787301,-0.08088191081597819,-0.07866559405989666],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363 fresh [{"from":0,"turns":[0,0,0,0,0,0,0,0,0,0,0,0,-0.004719779010556513,-0.030413250377016907,-0.05041058676331196,-0.06498232688212079,-0.07434759351597739,-0.07848641282373812,-0.07866559405989666,-0.07866559405989666,-0.07866559405989666,-0.07866559405989666,-0.07866559405989666,-0.07866559405989666],"paces":[0.004363323129985824,0.004363323129985824,0.004363323129985825,0.004363323129985823,0.004363; his look: at "You" since 16392, the action idle since 16392: expected 300 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 300
+
+ ❯ tests/men.pacekeep.test.ts:213:69
+    211|       for (const who of NAMES) {
+    212|         expect(r.men[who].draws).toBeGreaterThan(1000);
+    213|         expect(r.men[who].differing, `${who}: ${r.men[who].first}`).to…
+       |                                                                     ^
+    214|       }
+    215|     }, LIMIT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL   unit  tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 2. the head's sum, night.first seed 4: the keep as it stands against fresh, 0 numbers differing
+AssertionError: Vince: tick 16488, 2 in the list: 4 numbers differ; kept {"p":[-0.8230820951006761,1.3269399043678507,0.03174898499968888],"q":[0.01445300933877965,0.38700282313328044,-0.008157949684995797,0.9219291584850002],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697} fresh {"p":[-0.8230820951006761,1.3269399043678507,0.03174898499968888],"q":[0.01445300933877965,0.38700282313328044,-0.008157949684995797,0.9219291584850002],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697}: expected 306 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 306
+
+ ❯ tests/men.pacekeep.test.ts:218:98
+    216|     it(`2. the head's sum, night.first seed ${seed}: the keep as it st…
+    217|       const r = await nightOf(seed);
+    218|       for (const who of NAMES) expect(r.men[who].sumDiffering, `${who}…
+       |                                                                                                  ^
+    219|     }, LIMIT);
+    220|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL   unit  tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 1. the draw, night.first seed 5: the keep as it stands against fresh, 0 numbers differing
+AssertionError: Vince: tick 63316, 2 in the list: 8 numbers differ; the shoulders' yaw kept 0 fresh 0 (0.000000 degrees); the walk's numbers kept [{"from":-0.07866559405989666,"turns":[-0.07866559405989666,-0.07866559405989666,-0.0787095580545383,-0.0793852343214956,-0.08141457578547018,-0.0838306354942698,-0.07924925252318751,-0.06746619558031847,-0.05035333211478531,-0.020224194255678583,0],"paces":[0.004363323129985823,0.004363323129985823,0.026179938779914945,0.026179938779914938,0.026179938779914938,0.026179938779914952,0.0261799387799 fresh [{"from":-0.07866559405989666,"turns":[-0.07866559405989666,-0.07866559405989666,-0.07866559405989666,-0.07877654708581561,-0.07964632365067176,-0.08110769167163923,-0.07664113680573544,-0.06584537923835292,-0.050155364239911585,-0.021503222207198833,0],"paces":[0.004363323129985823,0.004363323129985823,0.026179938779914945,0.026179938779914938,0.026179938779914938,0.026179938779914952,0.026179938; his look: at "Sal" since 63276, the action idle since 63248: expected 71 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 71
+
+ ❯ tests/men.pacekeep.test.ts:213:69
+    211|       for (const who of NAMES) {
+    212|         expect(r.men[who].draws).toBeGreaterThan(1000);
+    213|         expect(r.men[who].differing, `${who}: ${r.men[who].first}`).to…
+       |                                                                     ^
+    214|       }
+    215|     }, LIMIT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL   unit  tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 2. the head's sum, night.first seed 5: the keep as it stands against fresh, 0 numbers differing
+AssertionError: Vince: tick 63316, 2 in the list: 8 numbers differ; kept {"p":[-0.8120076511493688,1.3229315653237466,-0.0038070302331375434],"q":[0.005470496295767386,0.7300564411709677,-0.008145460498411831,0.6833164112242059],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697} fresh {"p":[-0.8120076511493688,1.3229315653237466,-0.0038070302331375434],"q":[0.005470496295767386,0.7300564411709677,-0.008145460498411831,0.6833164112242059],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697}: expected 66 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 66
+
+ ❯ tests/men.pacekeep.test.ts:218:98
+    216|     it(`2. the head's sum, night.first seed ${seed}: the keep as it st…
+    217|       const r = await nightOf(seed);
+    218|       for (const who of NAMES) expect(r.men[who].sumDiffering, `${who}…
+       |                                                                                                  ^
+    219|     }, LIMIT);
+    220|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL   unit  tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 4. Vince: the draw made with the keep empty in the middle of a pace walks no more than 10 starts for each start in his list (night.first seed 3 to tick 53360, as tests/men.walk counts)
+AssertionError: the furthest over: 136 walks with 2 in the list (the bar there 20), tick 28748; the most in one draw: 247 walks with 6 in the list, tick 25856: expected 6.8 to be less than or equal to 1
+ ❯ tests/men.pacekeep.test.ts:224:109
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL   unit  tests/men.pacekeep.test.ts > the pace's keep: a kept answer is a fresh going-over, to the bit (rough; the lead's B5891) > 4. Donnie: the draw made with the keep empty in the middle of a pace walks no more than 10 starts for each start in his list (night.first seed 3 to tick 53360, as tests/men.walk counts)
+AssertionError: the furthest over: 67 walks with 1 in the list (the bar there 10), tick 44740; the most in one draw: 535 walks with 14 in the list, tick 52016: expected 6.7 to be less than or equal to 1
+ ❯ tests/men.pacekeep.test.ts:224:109
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  14 failed | 4 passed (18)
+   Start at  15:22:35
+   Duration  981.49s (transform 2.50s, setup 0ms, import 3.15s, tests 978.06s, environment 0ms)
+

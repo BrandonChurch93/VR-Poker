@@ -1,0 +1,46 @@
+
+ RUN  v4.1.12 /home/user/workspace/carryj
+
+stdout | tests/men.walk.test.ts > the walk down his list of starts (rough, night.first seed 3 to tick 53,360, every 4th tick; the lead's B3686) > the read is made at the most the game lets a list be: Donnie's list stands at 16 on some of its draws
+WALK Vince: 13340 draws, the list 6 at most (0 draws at 16); the most walks in a draw by the list's length: 6 (1), 13 (2), 16 (3), 17 (4), 26 (5), 27 (6); in the sum of his head: 51 (1), 129 (2), 64 (3), 127 (4), 28 (5), 104 (6); mean ms a draw: 0.562 (1), 0.414 (2), 0.498 (3), 0.425 (4), 0.803 (5), 0.465 (6)
+WALK Donnie: 13340 draws, the list 16 at most (310 draws at 16); the most walks in a draw by the list's length: 6 (1), 7 (2), 21 (3), 21 (4), 26 (5), 45 (6), 38 (7), 46 (8), 42 (9), 47 (10), 85 (11), 57 (12), 62 (13), 67 (14), 31 (15), 81 (16); in the sum of his head: 39 (1), 103 (2), 76 (3), 132 (4), 119 (5), 118 (6), 168 (7), 181 (8), 172 (9), 223 (10), 64 (11), 122 (12), 76 (13), 310 (14), 47 (15), 216 (16); mean ms a draw: 0.522 (1), 0.559 (2), 0.730 (3), 0.652 (4), 0.738 (5), 0.622 (6), 0.915 (7), 0.603 (8), 0.591 (9), 0.684 (10), 1.079 (11), 0.916 (12), 0.796 (13), 0.419 (14), 0.499 (15), 0.491 (16)
+
+ ❯  unit  tests/men.walk.test.ts (5 tests | 2 failed) 58995ms
+     ✓ the read is made at the most the game lets a list be: Donnie's list stands at 16 on some of its draws  58988ms
+     ✓ Vince: no draw walks more than 10 starts for each start in his list (no bar: his list stands at 6 at most in this read; ms a draw with 1 in it and with 6, two reads each: 0.456 and 0.408, 0.443 and 0.391; with the walk kept 0.446 and 0.378, 0.448 and 0.385) 0ms
+     × Vince: the sum of his head, asked once, walks no more than 10 starts for each start in his list 4ms
+     ✓ Donnie: no draw walks more than 10 starts for each start in his list (no bar: the mean ms a draw with 16 in his list against 1 in it, two reads each: 5.01 times (2.131 against 0.425 ms) and 5.17 times (2.233 against 0.432); with the walk kept 0.98 times (0.407 against 0.416) and 1.28 times (0.543 against 0.423)) 0ms
+     × Donnie: the sum of his head, asked once, walks no more than 10 starts for each start in his list 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/men.walk.test.ts > the walk down his list of starts (rough, night.first seed 3 to tick 53,360, every 4th tick; the lead's B3686) > Vince: the sum of his head, asked once, walks no more than 10 starts for each start in his list
+AssertionError: the furthest over: 129 walks with 2 in the list (the bar there 20), tick 28744; the most in one asking: 129 walks with 2 in the list, tick 28744: expected 6.45 to be less than or equal to 1
+ ❯ tests/men.walk.test.ts:122:105
+    120|     it(`${who}: the sum of his head, asked once, walks no more than ${…
+    121|       const r = (await read())[who];
+    122|       expect(r.sum.over, `the furthest over: ${r.sum.overAt}; the most…
+       |                                                                                                         ^
+    123|     }, 240_000);
+    124|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/men.walk.test.ts > the walk down his list of starts (rough, night.first seed 3 to tick 53,360, every 4th tick; the lead's B3686) > Donnie: the sum of his head, asked once, walks no more than 10 starts for each start in his list
+AssertionError: the furthest over: 103 walks with 2 in the list (the bar there 20), tick 39616; the most in one asking: 310 walks with 14 in the list, tick 51956: expected 5.15 to be less than or equal to 1
+ ❯ tests/men.walk.test.ts:122:105
+    120|     it(`${who}: the sum of his head, asked once, walks no more than ${…
+    121|       const r = (await read())[who];
+    122|       expect(r.sum.over, `the furthest over: ${r.sum.overAt}; the most…
+       |                                                                                                         ^
+    123|     }, 240_000);
+    124|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  15:19:52
+   Duration  62.20s (transform 2.37s, setup 0ms, import 3.03s, tests 58.99s, environment 0ms)
+
