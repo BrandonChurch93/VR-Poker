@@ -931,3 +931,5 @@ State at 12:29 PM MT, Dec 9:
   look_out_weights_in_play_seeds_1987_and_2.json); at those looks the rough drawn from the seat's eye at fov 70, 1280 by 720 differs in
   0 px with and without the area-0 triangles (gl, ss; jobs 1077, 1078; scratch stills /dev/shm/rr3/lo). Two: NOT_MET_ONE_PAGE.md.
   Nothing built. Next queue number 1079.
+- 6:02 AM MT, Dec 10: mail of 5:58 AM sent on B5834 (3). Job 1079 (a blink on top of the two looks): 0 px at fov 70; 2 px at 13.3 on
+  the look to his left. The 2 px lie at his far eye's opening (NOT_MET.md, last part). Nothing built. Next queue number 1080.

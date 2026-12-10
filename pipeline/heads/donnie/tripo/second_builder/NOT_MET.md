@@ -3125,3 +3125,22 @@ STATED: at the game's size, at the largest weight play gives, the triangles draw
 and NOT DRAWN IN PLAY at these two looks. UNKNOWN: the cause at the drawer; which part of the head the 2 px at 13.3 lie on; any
 state of play not drawn here (a look-out weight with a blink, a laugh or a line on top; the film's own cuts, which draw the film).
 No normal is changed; the ONE build is not spent; nothing is built.
+
+## 6:02 AM MT, Dec 10: the two looks at look-out 0.9 with a blink on top; where the 2 px at 13.3 lie (reads; no mend)
+
+Job 1079 (`job_1079_look_out_at_the_largest_with_a_blink_on_top.sh`, pushed first, dcbbbb689; tree j2 at 3ee7ed375, 0 files
+differing). The two young looks of job 1077 with eyeBlinkLeft and eyeBlinkRight laid on by the still's tool; the standing rough
+0ede6f9a against the scratch copy without the 673 triangles of area 0 (5bba4ce9); drawer gl. Scratch stills, not a proof, sent
+to no one, not in git.
+MEASURED (px that differ):
+| state | look to his right | look to his left |
+|---|---|---|
+| blink 1, fov 70, 1280 by 720 | 0 | 0 |
+| blink 0.5, fov 70, 1280 by 720 | 0 | 0 |
+| blink 0.5, fov 13.3, 1600 by 900 | 0 | 2 (greatest 42 of 255; at 536, 384 and 537, 384) |
+MEASURED: the 2 px of job 1078's control (look to his left, no blink laid on, 13.3) stand at 536, 383 (differs by 22; with
+255, 198, 172; without 247, 181, 150) and 538, 389 (differs by 4). STATED from a 3x cut of that scratch still, by my own look:
+both stand at his right eye, the far one from the seat, at the edge of its opening on the nose's side.
+STATED: at the game's size (fov 70, 1280 by 720) every pair drawn today at the largest look-out weight of play reads 0 px, with
+and without a blink. The thing rests as found and not drawn in play in these states. UNKNOWN: the cause at the drawer; a laugh
+or a spoken line on top; the film's cuts. Nothing built; no normal changed.
