@@ -1379,13 +1379,14 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
               "varying vec3 vHeadRestPos;",
               ...(donnieHairMaskOn ? ["varying vec3 vHeadLocalPos;"] : []),
               ...(vinceMouthOn ? ["attribute float _part;", "varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
+              ...(manKey === "sal" ? ["varying float vSalHeadFwdY;"] : []),
             ];
             let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", headVDecls);
             vs = injectBlockOnce(
               vs,
               "#include <worldpos_vertex>",
               "world.lights:headSkinV",
-              `{\n  vHeadRestPos = position;\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(mat3(modelMatrix) * objectNormal);\n  vHeadFeltObjNormalY = normalize(objectNormal).y;\n  vHeadOriginWorldX = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).x;\n  vec3 hfHeadUp = normalize(mat3(modelMatrix) * vec3(0.0, 1.0, 0.0));\n  vec2 hfOutXZ = normalize(hfWp.xz + vec2(1e-5));\n  vHeadFeltBackPitch = smoothstep(0.04, 0.34, dot(hfHeadUp.xz, hfOutXZ));${donnieHairMaskOn ? "\n  vHeadLocalPos = transformed;" : ""}${vinceMouthOn ? "\n  vMouthTeeth = (_part > 0.5 && _part < 2.5) ? 1.0 : 0.0;\n  vMouthInside = (_part > 2.5 && _part < 5.5) ? 1.0 : 0.0;" : ""}\n}`,
+              `{\n  vHeadRestPos = position;\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(mat3(modelMatrix) * objectNormal);\n  vHeadFeltObjNormalY = normalize(objectNormal).y;\n  vHeadOriginWorldX = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).x;\n  vec3 hfHeadUp = normalize(mat3(modelMatrix) * vec3(0.0, 1.0, 0.0));\n  vec2 hfOutXZ = normalize(hfWp.xz + vec2(1e-5));\n  vHeadFeltBackPitch = smoothstep(0.04, 0.34, dot(hfHeadUp.xz, hfOutXZ));${manKey === "sal" ? "\n  vSalHeadFwdY = normalize(mat3(modelMatrix) * vec3(0.0, 0.0, 1.0)).y;" : ""}${donnieHairMaskOn ? "\n  vHeadLocalPos = transformed;" : ""}${vinceMouthOn ? "\n  vMouthTeeth = (_part > 0.5 && _part < 2.5) ? 1.0 : 0.0;\n  vMouthInside = (_part > 2.5 && _part < 5.5) ? 1.0 : 0.0;" : ""}\n}`,
             );
             shader.vertexShader = vs;
             const crownSnippet =
@@ -1397,7 +1398,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
               : "";
             const salBrowSnippet =
               manKey === "sal"
-                ? `\n  {\n    float sbY = smoothstep(-0.012, -0.004, vHeadRestPos.y) * (1.0 - smoothstep(0.022, 0.032, vHeadRestPos.y));\n    float sbZ = smoothstep(0.005, 0.028, vHeadRestPos.z);\n    float sbX = 1.0 - smoothstep(0.068, 0.095, abs(vHeadRestPos.x));\n    float sbL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\n    float sbWarm = smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * smoothstep(0.06, 0.14, sbL);\n    float sbMask = sbY * sbZ * sbX * sbWarm * hfShadow;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * uSalBrowBandStrength) * sbMask;\n  }`
+                ? `\n  {\n    float sbY = smoothstep(-0.012, -0.004, vHeadRestPos.y) * (1.0 - smoothstep(0.022, 0.032, vHeadRestPos.y));\n    float sbZ = smoothstep(0.005, 0.028, vHeadRestPos.z);\n    float sbX = 1.0 - smoothstep(0.068, 0.095, abs(vHeadRestPos.x));\n    float sbL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\n    float sbWarm = smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * smoothstep(0.06, 0.14, sbL);\n    float sbMask = sbY * sbZ * sbX * sbWarm * hfShadow;\n    float sbPitch = smoothstep(0.10, 0.50, max(0.0, -vSalHeadFwdY));\n    float sbStrength = mix(0.060, 0.560, sbPitch) * (uSalBrowBandStrength / 0.36);\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * sbStrength) * sbMask;\n  }`
                 : "";
             const [vtr, vtg, vtb] = VINCE_BROW_BAND_TINT;
             const vinceBrowSnippet =
@@ -1429,7 +1430,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
             const headFDecls = [
               "uniform vec3 uHeadFeltLamp;",
               ...(salRimOn ? ["uniform vec3 uSalRimColor;"] : []),
-              ...(manKey === "sal" ? ["uniform float uSalBrowBandStrength;"] : []),
+              ...(manKey === "sal" ? ["uniform float uSalBrowBandStrength;", "varying float vSalHeadFwdY;"] : []),
               ...(manKey === "donnie" ? ["uniform float uDonnieLowerLidGain;"] : []),
               ...(wrapBase > 0 ? ["uniform float uHeadWrapScale;", `const float HEAD_WRAP_W = ${wrapBase.toFixed(4)};`] : []),
               ...(donnieHairMaskOn ? ["uniform float uDonnieHairGain;", "varying vec3 vHeadLocalPos;"] : []),
