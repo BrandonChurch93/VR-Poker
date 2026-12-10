@@ -22,7 +22,7 @@ keeping the outermost |x| of each side:
   nose      |x| <= 26, -62 <= y <= -12
   lips      |x| <= 42, -102 <= y <= -76, z >= 5 (behind z 5 stands the mouth's inside, seen through the slit)
   chin      |x| <= 40, -150 <= y <= -106
-  ears      |x| >= 95, -75 <= y <= 25, -172 <= z <= -78, seen from its side
+  ears      |x| >= 95, -75 <= y <= 25, -172 <= z <= -78, seen from its side; and each ear apart: earHisLeft (x > 0), earHisRight (x < 0)
   hairline  |x| <= 100, 70 <= y <= 130, z >= -60: the points of the draw "hair" where the file has one, else of "head"
 Per part: the points read, the median, the 95th percentile and the greatest distance (with the place at rest of the point that has
 it, and the count of points over 1 mm and over 3 mm), in mm and in px at --mm-a-px (the seat at
@@ -115,6 +115,8 @@ for h in a.head:
         parts['lips'] = stats(read('head', lambda P: (X(P) <= 42) & (Y(P) >= -102) & (Y(P) <= -76) & (P[:, 2] >= 5)))
         parts['chin'] = stats(read('head', lambda P: (X(P) <= 40) & (Y(P) >= -150) & (Y(P) <= -106)))
         parts['ears'] = stats(read('head', lambda P: (X(P) >= 95) & (Y(P) >= -75) & (Y(P) <= 25) & (P[:, 2] >= -172) & (P[:, 2] <= -78), front=False))
+        EAR = lambda P: (X(P) >= 95) & (Y(P) >= -75) & (Y(P) <= 25) & (P[:, 2] >= -172) & (P[:, 2] <= -78)
+        parts['earHisLeft'] = stats(read('head', lambda P: EAR(P) & (P[:, 0] > 0), front=False)); parts['earHisRight'] = stats(read('head', lambda P: EAR(P) & (P[:, 0] < 0), front=False))
         hd = 'hair' if 'hair' in draws else 'head'
         parts['hairline'] = dict(stats(read(hd, lambda P: (X(P) <= 100) & (Y(P) >= 70) & (Y(P) <= 130) & (P[:, 2] >= -60))), draw=hd)
         order = sorted(parts, key=lambda k: -(parts[k].get('greatest', {}).get('mm', -1))); out['states'][st] = dict(partsByGreatestFirst=order, parts=parts)
