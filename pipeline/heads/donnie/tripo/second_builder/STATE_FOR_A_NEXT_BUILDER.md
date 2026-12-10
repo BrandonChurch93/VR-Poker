@@ -854,3 +854,8 @@ State at 12:29 PM MT, Dec 9:
   Rough: bar 3 958, 594 against 790, 448; seat 13.3 4, 0; the seat mirrored at 13.3 7, 0. Stopped there; NO build; the ONE
   build unspent; brows NOT MET by name. Next of my own list after the brows and the rough ears (put aside red by a scratch
   count): the rough hairline (29 points over 3 mm), words with bars first, a count in memory, no build. Next queue number 1050.
+- 4:19 AM MT, Dec 10: the rough hairline (words and bars 977398fe7; tool c90f4ee5e; job 1051): rule Q in memory brings his
+  seen points over 3 mm from 29 to 0 in 1 round but reads red: 5 triangles newly against their points' normals, greatest
+  move 1.556 mm against 1.50, seat 13.3 his nearer over 3 mm 3,589 against 3,366, the seat mirrored red at both angles.
+  Nothing built; rough hairline NOT MET by name. Next of my list: the film ears (12 and 8 of his points over 3 mm, greatest
+  3.41 mm): words with bars first, then a count in memory; no build, no film byte changes. Next queue number 1052.

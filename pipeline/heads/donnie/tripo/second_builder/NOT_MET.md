@@ -2591,3 +2591,37 @@ If a bar reads red in the count: I write which and by how much, build nothing, a
 met: I mail the count; a build is the lead's to rule (no head file is named or laid without his word). STATED beforehand
 (B3311): a greatest move of 1.50 mm is about 2.5 px at 26.3 from the seat; whether a reader sees it at 1x is UNKNOWN, and
 a difference no reader sees at 1x is not a step.
+
+## 4:19 AM MT, Dec 10: the rough hairline, rule Q COUNTED in memory: red on four bars; NO build
+
+The tool was pushed before its run (c90f4ee5e); job 1051 ran it from that commit (0 files differing by its record). Proof:
+`hairline_move_arithmetic_on_the_rough_standing_rough.json` (rough 0ede6f9a). A count in memory, not a file: no head file
+was written, none changed. Its line before the move gave the standing numbers of the laid-close reader (92,432 seen points;
+29 over 3 mm; 1,231 over 2 mm; greatest 3.44 mm).
+
+MEASURED by the tool's print (rule Q ended after 1 round; 32 points moved, mean move 1.254 mm, 141 triangles with a moved
+corner, 13 states read):
+
+| bar | the count | reads |
+|---|---|---|
+| 1 his seen points over 3 mm | 0 (standing 29) | met |
+| 1 over 2 mm; greatest | 930 (standing 1,231); 2.99 mm | met |
+| 2 turned over; of area 0; places split | 0 in each state; 0; 0 | met |
+| 2 newly against their points' normals | 5 in each of the 13 states | RED by 5 at rest |
+| 3 points moved outside the box | 0 | met |
+| 3 greatest move | 1.556 mm against 1.50 mm (1 point over) | RED by 0.056 mm |
+| 4 seat 26.3: ours nearer over 3 mm; his nearer over 3 mm | 547 (standing 554); 1,152 (standing 1,187) | met |
+| 4 seat 13.3: ours nearer over 3 mm | 2,070 (standing 2,209) | met |
+| 4 seat 13.3: his nearer over 3 mm | 3,589 (standing 3,366) | RED by 223 px |
+| 5 seat mirrored 26.3: ours nearer over 3 mm | 531 (standing 482) | RED by 49 px |
+| 5 seat mirrored 26.3: his nearer over 3 mm | 1,224 (standing 1,281) | met |
+| 5 seat mirrored 13.3: ours nearer; his nearer over 3 mm | 1,951 (standing 1,921); 3,571 (standing 3,488) | RED by 30 and 83 px |
+
+The differences in px are by my own subtraction of the tool's numbers. The seat's px are those whose nearest place of his
+lies in the hairline box (28,645 px at 26.3; 66,517 at 13.3; mirrored 28,684 and 66,478).
+
+By the words pushed before the count: bars 2, 3, 4 and 5 read red, so nothing is built on rule Q. The rough hairline stays
+NOT MET by name (29 of his seen points over 3 mm, greatest 3.44 mm), not mended. No bar is moved.
+
+UNKNOWN: where the 5 triangles newly against their points' normals lie; whether any other rule meets all five bars; how
+the standing px counts over 3 mm in the hairline box from the seat (554 and 1,187 at 26.3) lie on the head (not read).
