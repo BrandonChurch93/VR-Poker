@@ -69,6 +69,9 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
   const fieldShape = new THREE.PlaneGeometry(PRINT_PICTURE.fieldM, PRINT_PICTURE.fieldM);
   fieldShape.rotateX(-Math.PI / 2);
   fieldShape.translate(0, kind.size[1] / 2 + LIFT_M, -(PRINT_PICTURE.wideBorderM - PRINT_PICTURE.borderM) / 2);
+  // Its box and sphere are made here, once, and not on the first frame that sees it (tests/shop.vr-and-culling.test.ts).
+  fieldShape.computeBoundingBox();
+  fieldShape.computeBoundingSphere();
   made.shapes++;
   const fields: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshStandardMaterial>[] = [];
   const shares: { value: number }[] = [];
