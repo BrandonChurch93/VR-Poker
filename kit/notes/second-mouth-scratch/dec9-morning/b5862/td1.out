@@ -1,0 +1,30 @@
+(a) px that differ at all, the one-draw pair against the pair as it stands:
+  rough rest_close: 0 px  GREEN
+  rough rest_seat: 0 px  GREEN
+  rough peak_close: 0 px  GREEN
+  rough peak_seat: 0 px  GREEN
+  rough speech_close: 0 px  GREEN
+  rough speech_seat: 0 px  GREEN
+  check, rough peak close, the pair as it stands drawn twice: 0 px
+  film rest_close: 0 px  GREEN
+  film rest_seat: 0 px  GREEN
+  film peak_close: 0 px  GREEN
+  film peak_seat: 0 px  GREEN
+  film speech_close: 0 px  GREEN
+  film speech_seat: 0 px  GREEN
+  check, film peak close, the pair as it stands drawn twice: 0 px
+(b) draws under donnie_head_mount in a pass, by the renderer:
+  two rough, 6 stills (peak_close, peak_seat, rest_close, rest_seat, speech_close, speech_seat): 1 passes held a draw of his; pass 1: 5 draws, of his head file 5 (eyeball_L, eyeball_R, head, teeth_upper, teeth_lower) | under the mount: eyeball_L, eyeball_R, head, teeth_upper, teeth_lower | page errors 0
+  one rough, 6 stills (peak_close, peak_seat, rest_close, rest_seat, speech_close, speech_seat): 1 passes held a draw of his; pass 1: 4 draws, of his head file 4 (eyeball_L, eyeball_R, head, teeth) | under the mount: eyeball_L, eyeball_R, head, teeth | page errors 0
+  two film, 6 stills (peak_close, peak_seat, rest_close, rest_seat, speech_close, speech_seat): 16 passes held a draw of his; pass 1: 6 draws, of his head file 6 (eyeball_L, eyeball_R, head, hair, teeth_upper, teeth_lower); pass 2: 6 draws, of his head file 6 (eyeball_L, eyeball_R, head, hair, teeth_upper, teeth_lower); pass 3: 6 draws, of his head file 6 (eyeball_L, eyeball_R, head, hair, teeth_upper, teeth_lower); pass 4: 6 draws, of his head file 6 (eyeball_L, eyeball_R, head, hair, teeth_upper, teeth_lower); pass 5: 6 draws, of his head file 6 (eyeball_L, eyeball_R, head, hair, teeth_upper, teeth_lower); pass 6: 6 draws, of his head file 6 (eyeball_L, eyeball_R, head, hair, teeth_upper, teeth_lower); pass 7: 6 draws, of his head file 6 (eyeball_L, eyeball_R, head, hair, teeth_upper, teeth_lower); pass 8: 6 draws, of his head file 6 (eyeball_L, eyeball_R, head, hair, teeth_upper, teeth_lower); pass 9: 6 draws, of his head file 6 (eyeball_L, eyeball_R, head, hair, teeth_upper, teeth_lower); pass 10: 6 draws,  | under the mount: eyeball_L, eyeball_R, hair, head, teeth_upper, teeth_lower | page errors 0
+  one film, 6 stills (peak_close, peak_seat, rest_close, rest_seat, speech_close, speech_seat): 16 passes held a draw of his; pass 1: 5 draws, of his head file 5 (eyeball_L, eyeball_R, head, hair, teeth); pass 2: 5 draws, of his head file 5 (eyeball_L, eyeball_R, head, hair, teeth); pass 3: 5 draws, of his head file 5 (eyeball_L, eyeball_R, head, hair, teeth); pass 4: 5 draws, of his head file 5 (eyeball_L, eyeball_R, head, hair, teeth); pass 5: 5 draws, of his head file 5 (eyeball_L, eyeball_R, head, hair, teeth); pass 6: 5 draws, of his head file 5 (eyeball_L, eyeball_R, head, hair, teeth); pass 7: 5 draws, of his head file 5 (eyeball_L, eyeball_R, head, hair, teeth); pass 8: 5 draws, of his head file 5 (eyeball_L, eyeball_R, head, hair, teeth); pass 9: 5 draws, of his head file 5 (eyeball_L, eyeball_R, head, hair, teeth); pass 10: 5 draws, of his head file 5 (eyeball_L, eyeball_R, head, hair, teeth); pass 11: 5 draws, of his head file 5 (eyeball_L, eyeball_R, head, hair, teeth); pass 12: 5 draws, of his head | under the mount: eyeball_L, eyeball_R, hair, head, teeth | page errors 0
+bar (a): GREEN
+every pass, two rough, 6 stills: (draws, distinct objects) -> passes: {(5, 5): 6}
+every pass, two film, 6 stills: (draws, distinct objects) -> passes: {(6, 6): 96}
+every pass, one rough, 6 stills: (draws, distinct objects) -> passes: {(4, 4): 6}
+every pass, one film, 6 stills: (draws, distinct objects) -> passes: {(5, 5): 96}
+
+(c) bytes, no bar (stat -c %s; sha256sum), base = the joined tip bfa3d3fa's own pair, made again by the tip's own tools (tipmake.log):
+  rough: as it stands 3489212 B 6d6ee6fb; one draw 3495452 B 4f1ccf30; more by 6240 B
+  film: as it stands 7731296 B db9ba1f1; one draw 7768944 B a10a015d; more by 37648 B
+  beside, on bcbbbe7c's pair (made, not drawn): rough 3489212 -> 3495452 B a01d03e5; film 7732964 -> 7770608 B 99d6d62e
