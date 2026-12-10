@@ -971,3 +971,6 @@ State at 12:29 PM MT, Dec 9:
   7; bar 5 met (0 values differ outside the brows, both ways); bar 4's bytes met by sums; px where a moved triangle is drawn: 7,986
   at 26.3 (367 outside b4's px box), 31,520 at 13.3 (1,462 outside); px over 8 and bar 7 UNKNOWN without a file. Nothing built.
   Next: B5849 (4), the rough ears: words, bars, forecast for one rule from the records (875ce0bc1; job 1054), no build.
+- 6:33 AM MT, Dec 10: B5849 (4): ROUGH_EARS_ONE_BUILD_WORDS_BARS_FORECAST.md written from the records (bars of 875ce0bc1, count of job
+  1054; nothing counted anew): rule R meets bar 1 (0 and 0 over 3 mm) and is RED on bars 2 (5 turned over at rest), 3 (3.063 mm
+  against 1.50), 4 (ours nearer over 3 mm 337 against 123 at his left at 26.3) and 5. Nothing built; the ONE build unspent.
