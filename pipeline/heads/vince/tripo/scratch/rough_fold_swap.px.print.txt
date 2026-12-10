@@ -1,0 +1,32 @@
+rough fold swap, the px that differ (F7). MEASURED Dec 9, 2026 MT by /root/vince_head_second; header written 8:22:57 PM MT. Nothing placed, nothing named.
+Drawer: the toothpick sheet's (proofb29s.mjs by drawS.sh), rough tier, 1280 x 720, game tree a47f466e, ONE page run each, nothing beside: close 13.3 degrees and seat1, each at rest, at the laugh C6.21 (tick 60) and at C6.07 tick 14.
+page run 1, the made rough 08b19ebd: 8:17:28 to 8:18:06 PM, 37 s, exit 0.
+page run 2, the placed rough b8de1b3f again: 8:18:10 to 8:18:46 PM, 36 s, exit 0. THE NULL: its six stills have the sha256 of the six drawn at 6:48 PM, six of six: the page repeats byte for byte.
+page run 3, the made rough with proofb29f.mjs (the same drawer plus the print of where points 1689, 1767, 1776, 1870 stand in px): 8:20:58 to 8:21:33 PM, 34 s, exit 0; its six stills byte for byte page run 1's; the page's mesh 'head' has 7,439 points and reads triangles 4022 [1776, 1767, 1870] and 4023 [1776, 1870, 1689].
+
+the four points' px, by the page's own mesh and camera:
+   close_rest {"1689": [599.59, 483.15], "1767": [578.73, 480.87], "1776": [588.61, 480.56], "1870": [601.9, 494.11]} camera fov 13.3
+   close_laugh {"1689": [542.15, 543.87], "1767": [508.11, 545.18], "1776": [523.34, 546.59], "1870": [545.81, 566.75]} camera fov 13.3
+   close_speak_t14 {"1689": [600.27, 519.34], "1767": [579.27, 523.08], "1776": [588.87, 524.47], "1870": [602.73, 534.62]} camera fov 13.3
+   seat_rest {"1689": [643.01, 368.01], "1767": [639.54, 367.63], "1776": [641.18, 367.58], "1870": [643.4, 369.83]} camera fov 70
+   seat_laugh {"1689": [633.46, 378.09], "1767": [627.81, 378.3], "1776": [630.34, 378.54], "1870": [634.07, 381.89]} camera fov 70
+   seat_speak_t14 {"1689": [643.12, 374.02], "1767": [639.63, 374.64], "1776": [641.23, 374.88], "1870": [643.53, 376.56]} camera fov 70
+
+F7 read: made rough (blob 08b19ebd) against the placed rough (b8de1b3f), 1280 x 720, the sheet drawer's stills; the box is the px that hold the four points (floor of each px place) grown 2 px on every side
+seat_rest        box x 637..645 y 365..371 | px that differ 9 (x 639..643 y 367..369), greatest 19 | inside the box: 9 differ, 2 by over 8, greatest 19 | outside the box: 0 differ, 0 by over 8, greatest 0
+seat_laugh       box x 625..636 y 376..383 | px that differ 15 (x 628..633 y 378..381), greatest 18 | inside the box: 15 differ, 6 by over 8, greatest 18 | outside the box: 0 differ, 0 by over 8, greatest 0
+seat_speak_t14   box x 637..645 y 372..378 | px that differ 7 (x 640..643 y 374..375), greatest 33 | inside the box: 7 differ, 3 by over 8, greatest 33 | outside the box: 0 differ, 0 by over 8, greatest 0
+close_rest       box x 576..603 y 478..496 | px that differ 143 (x 579..601 y 480..493), greatest 16 | inside the box: 143 differ, 55 by over 8, greatest 16 | outside the box: 0 differ, 0 by over 8, greatest 0
+close_laugh      box x 506..547 y 541..568 | px that differ 407 (x 509..545 y 544..566), greatest 46 | inside the box: 407 differ, 185 by over 8, greatest 46 | outside the box: 0 differ, 0 by over 8, greatest 0
+close_speak_t14  box x 577..604 y 517..536 | px that differ 181 (x 579..602 y 519..533), greatest 66 | inside the box: 181 differ, 77 by over 8, greatest 66 | outside the box: 0 differ, 0 by over 8, greatest 0
+
+F7 MET: seat1 at rest and seat1 at the laugh, 0 px differ outside the box (the bar: none by over 8 levels). Inside the box, no bar: rest 9 px, 2 over 8, greatest 19; the laugh 15 px, 6 over 8, greatest 18.
+The close camera and the C6.07 stills, no bar: 0 px differ outside the box on each.
+Px differ from the seat, so F8's sheet through the clerk is owed (B5571 (12)).
+sha256 of the stills (placed | made):
+  seat_rest a6873d5f7f2c1a4056108926f2161d38517b54ce84990538332750459a0f60e6 | 0924fdf663ef4c07a2277cf31d7596801c83710b21680fd850b4e20236de9195
+  seat_laugh 424652ffafe0da76e91e82adbf4d4b76df2d42dd7e938adfe212950728c8d112 | 4e8dd08d2f513ec7a5b5331ff8e10135ae44f51b45dafe87a387a42cecbba52c
+  seat_speak_t14 4b37502c07307371f55e0d0a4fb21887c2adb3222aa7a4748528f5a1fb44694c | 565cf46e50c7767526f9b96475eb5b6cb19ff8edc17efdd3be19a22c637b2c64
+  close_rest 9be7448f29bd6dcf3de10373252c806e7877f4205f96459f295c6dbb94d14e35 | 5649519e75283163740933d7b833888bf23cd6ae69f260c0d9b2899087249729
+  close_laugh 8a6d8bdfb7ec2c68763eb1101416905dfa5a38a58bc346b96487b030021b81cc | 4f026f4befbb804add162d2f0e8a4a96cd9428559999b10af49bb7a4eac6e897
+  close_speak_t14 4ba3f9e24e446e8be1f963ea7b1d4c1af8cec5b347dcddf5121fe0f61d6b7565 | 82d16a9cf60f58fcd33fbf76e557f347595db6cf57919cb22b61a4a0b9c6a27b
