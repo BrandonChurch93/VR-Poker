@@ -1,0 +1,9 @@
+KEYSFIND seed 12: keys_offered 61736, keys_staked 62097, keys_matched 62187, keys_lost 64886; ended tick 64886, over false
+KEYSFIND seed 14: keys_offered 26082, keys_staked 26406, keys_matched 26496, keys_lost 29430; ended tick 29430, over false
+KEYSFIND seed 15: no keys happening; ended tick 117186, over true
+KEYSFIND seed 16: keys_offered 130449, keys_staked 130873, keys_matched 130963, keys_lost 133854; ended tick 133854, over false
+KEYSFIND seed 17: no keys happening; ended tick 138902, over true
+KEYSFIND seed 18: no keys happening; ended tick 129419, over true
+KEYSFIND seed 19: no keys happening; ended tick 127947, over true
+KEYSFIND seed 20: no keys happening; ended tick 133345, over true
+      Tests  1 passed (1)

@@ -1,0 +1,37 @@
+tests/table.keysend.test.ts exit 1 |  Tests 1 failed | 2 passed (3) | disk 1765 7:50:09 AM
+tests/table.layout.test.ts exit 0 |  Tests 11 passed (11) | disk 1765 7:50:11 AM
+tests/table.namedplace.test.ts exit 0 |  Tests 30 passed (30) | disk 1764 7:50:49 AM
+tests/table.freeplace.test.ts exit 0 |  Tests 59 passed (59) | disk 1764 7:51:12 AM
+tests/table.refusedkeys.test.ts exit 0 |  Tests 3 passed (3) | disk 1764 7:51:17 AM
+tests/table.handsteps.test.ts exit 0 |  Tests 16 passed (16) | disk 1764 7:51:59 AM
+tests/table.answertaken.test.ts exit 0 |  Tests 4 passed (4) | disk 1764 7:52:05 AM
+tests/table.audio-and-events.test.ts exit 0 |  Tests 4 passed (4) | disk 1764 7:52:20 AM
+tests/table.audit.test.ts exit 0 |  Tests 21 passed (21) | disk 1764 7:52:32 AM
+tests/table.beer.test.ts exit 0 |  Tests 4 passed (4) | disk 1764 7:52:34 AM
+tests/table.bought.spread.test.ts exit 0 |  Tests 79 passed (79) | disk 1764 7:52:46 AM
+tests/table.bought.test.ts exit 0 |  Tests 27 passed (27) | disk 1764 7:52:49 AM
+tests/table.built.test.ts exit 0 |  Tests 18 passed (18) | disk 1764 7:53:04 AM
+tests/table.cardfront.test.ts exit 0 |  Tests 3 passed (3) | disk 1764 7:53:10 AM
+tests/table.cardrows.test.ts exit 0 |  Tests 3 passed (3) | disk 1764 7:53:36 AM
+tests/table.cards.test.ts exit 0 |  Tests 16 passed (16) | disk 1764 7:53:59 AM
+tests/table.cardstop.test.ts exit 0 |  Tests 3 passed (3) | disk 1764 7:54:01 AM
+tests/table.carryfan.test.ts exit 0 |  Tests 2 passed (2) | disk 1764 7:54:09 AM
+tests/table.carryglass.test.ts exit 0 |  Tests 4 passed (4) | disk 1764 7:54:25 AM
+tests/table.dealfrom.test.ts exit 0 |  Tests 3 passed (3) | disk 1764 7:54:27 AM
+tests/table.dealjoin.test.ts exit 0 |  Tests 5 passed (5) | disk 1764 7:55:49 AM
+tests/table.disposal.test.ts exit 0 |  Tests 3 passed (3) | disk 1764 7:55:59 AM
+tests/table.draw.test.ts exit 0 |  Tests 7 passed (7) | disk 1764 7:56:05 AM
+tests/table.dynamics.test.ts exit 0 |  Tests 9 passed (9) | disk 1764 7:56:46 AM
+tests/table.edgefall.test.ts exit 0 |  Tests 3 passed (3) | disk 1764 7:56:50 AM
+tests/table.fanrow.test.ts exit 0 |  Tests 4 passed (4) | disk 1764 7:56:53 AM
+tests/table.fansteps.test.ts exit 1 |  Tests 1 failed | 5 passed (6) | disk 1764 8:01:48 AM
+tests/table.far.test.ts exit 0 |  Tests 5 passed (5) | disk 1764 8:01:56 AM
+tests/table.firstcall.test.ts exit 0 |  Tests 4 passed (4) | disk 1764 8:02:02 AM
+tests/table.floor-places.test.ts exit 0 |  Tests 24 passed (24) | disk 1764 8:02:05 AM
+tests/table.glassplace.test.ts exit 0 |  Tests 12 passed (12) | disk 1764 8:02:09 AM
+tests/table.grabbed.test.ts exit 0 |  Tests 5 passed (5) | disk 1764 8:02:17 AM
+tests/table.hand-arrives.test.ts exit 0 |  Tests 17 passed (17) | disk 1764 8:02:29 AM
+tests/table.hands.test.ts exit 0 |  Tests 13 passed (13) | disk 1764 8:02:32 AM
+tests/table.heldcards.test.ts exit 0 |  Tests 3 passed (3) | disk 1764 8:02:38 AM
+tests/table.homeglass.test.ts exit 0 |  Tests 3 passed (3) | disk 1764 8:03:08 AM
+tests/table.hyp.test.ts exit 0 |  Tests 3 passed (3) | disk 1764 8:03:11 AM
