@@ -16,7 +16,7 @@ close view his right eye 1,784 px, his left 1,574 px; seat his right 29 px, his 
      6.3, seat right 6.3, seat left 6.4 (the placed rough: 7.4, 7.4, 7.4, 7.5). MET when the copy's rough still reads within 0.3 of
      film's q on each of the four. (Why 0.3: the stick's lit body, which the fill does not reach, reads 7.0 on film and 6.8 on rough.)
  E2  FORECAST: in linear light the copy's rough over film on those px no longer stands apart by channel. MET when R's ratio less G's
-     ratio is no more than 0.020 on each of the four (the placed rough: 0.077 to 0.090 by the print).
+     ratio is no more than 0.020 on each of the four (the placed rough: 0.077 to 0.081 by the print; the first commit d1634631 said 0.090 here, a number the print does not hold, struck before the draw; the bar's 0.020 is as it was).
  E3  THE COPY'S OWN CHECK: the px of the copy's two rest cells that differ from the held placed rough's rest cells and that neither
      hold a ball cell by the raster nor touch a px that does (8-joined): 0 in each view. If it is not 0 the copy is not shown to
      draw as the tree draws, and E1 and E2 are said as not read cleanly; the count and its box are printed.
