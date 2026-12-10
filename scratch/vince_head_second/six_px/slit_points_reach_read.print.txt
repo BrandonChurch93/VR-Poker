@@ -1,0 +1,37 @@
+slit_points_reach_read.print.txt -- the print of slit_points_reach_read.py (tool pushed first: scratch/vince_head_second-tools d2e79482be5bd0afed09dd1ad12a22e41d74ac77), run once (18.4 s), by files alone, no make, no draw, no bar: a count. The map is a FIT (see the tool's head).
+
+vince_film_close_rest.png: the slit's place x 575..590 y 470..481; 6 page shapes; distinct fits with a greatest miss under 0.05 px: 1
+  FIT 1: greatest miss 0.005 px, 2.894 px a mm, toward the eye (-0.032, 0.038, 0.999)
+    point  5798 at px (579.1, 476.9): 7 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 6022 of triangle 37218 [27802, 5798, 6022], 3.7 px = 1.26 mm past its left edge
+    point  5810 at px (586.9, 474.8): 5 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 5532 of triangle 36939 [5532, 5796, 5810], 7.3 px = 2.51 mm past its right edge
+    point  5888 at px (580.2, 476.8): 2 triangles (skin behind the lips and showing skin), 0 with a corner past the box; the farthest corner: none past it
+    point  5887 at px (580.1, 476.8): 6 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 6013 of triangle 36991 [5886, 5887, 6013], 3.3 px = 1.14 mm past its left edge
+    point  5886 at px (580.1, 477.1): 6 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 6012 of triangle 36992 [5886, 6013, 6012], 3.5 px = 1.20 mm past its left edge
+    point 27816 at px (580.2, 476.8): 4 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 6015 of triangle 37165 [27816, 27761, 6015], 3.5 px = 1.21 mm past its left edge
+
+vince_film_close_smile.png: the slit's place x 499..516 y 454..468; 15 page shapes; distinct fits with a greatest miss under 0.05 px: 1
+  FIT 1: greatest miss 0.003 px, 2.852 px a mm, toward the eye (-0.031, 0.013, 0.999)
+    point  5798 at px (503.4, 462.4): 7 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 6022 of triangle 37218 [27802, 5798, 6022], 6.9 px = 2.42 mm past its left edge
+    point  5810 at px (512.7, 458.5): 5 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 5532 of triangle 36939 [5532, 5796, 5810], 9.1 px = 3.18 mm past its right edge
+    point  5888 at px (503.7, 463.8): 2 triangles (skin behind the lips and showing skin), 0 with a corner past the box; the farthest corner: none past it
+    point  5887 at px (503.6, 463.8): 6 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 6014 of triangle 37154 [5887, 27816, 6014], 5.9 px = 2.07 mm past its left edge
+    point  5886 at px (503.5, 464.0): 6 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 6012 of triangle 36992 [5886, 6013, 6012], 6.0 px = 2.12 mm past its left edge
+    point 27816 at px (503.7, 463.8): 4 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 6015 of triangle 37165 [27816, 27761, 6015], 6.2 px = 2.17 mm past its left edge
+
+vince_film_close_laugh.png: the slit's place x 504..525 y 465..552; 22 page shapes; distinct fits with a greatest miss under 0.05 px: 1
+  FIT 1: greatest miss 0.023 px, 2.835 px a mm, toward the eye (-0.069, 0.076, 0.995)
+    point  5798 at px (508.2, 469.4): 7 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 6022 of triangle 37218 [27802, 5798, 6022], 12.3 px = 4.33 mm past its left edge
+    point  5810 at px (521.4, 469.3): 5 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 5532 of triangle 36939 [5532, 5796, 5810], 13.1 px = 4.62 mm past its right edge
+    point  5888 at px (508.5, 548.1): 2 triangles (skin behind the lips and showing skin), 0 with a corner past the box; the farthest corner: none past it
+    point  5887 at px (508.4, 546.5): 6 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 6014 of triangle 37154 [5887, 27816, 6014], 10.1 px = 3.55 mm past its left edge
+    point  5886 at px (508.3, 546.5): 6 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 6012 of triangle 36992 [5886, 6013, 6012], 9.8 px = 3.44 mm past its left edge
+    point 27816 at px (508.5, 548.1): 4 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 6015 of triangle 37165 [27816, 27761, 6015], 10.7 px = 3.77 mm past its left edge
+
+vince_film_close_speak_t14.png: the slit's place x 575..591 y 465..531; 13 page shapes; distinct fits with a greatest miss under 0.05 px: 1
+  FIT 1: greatest miss 0.015 px, 2.883 px a mm, toward the eye (-0.041, 0.047, 0.998)
+    point  5798 at px (580.3, 469.4): 7 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 6022 of triangle 37218 [27802, 5798, 6022], 3.2 px = 1.10 mm past its left edge
+    point  5810 at px (588.0, 469.4): 5 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 5532 of triangle 36939 [5532, 5796, 5810], 7.6 px = 2.63 mm past its right edge
+    point  5888 at px (579.5, 527.3): 2 triangles (skin behind the lips and showing skin), 0 with a corner past the box; the farthest corner: none past it
+    point  5887 at px (579.6, 526.0): 6 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 6014 of triangle 37154 [5887, 27816, 6014], 4.3 px = 1.48 mm past its left edge
+    point  5886 at px (579.6, 526.0): 6 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 6012 of triangle 36992 [5886, 6013, 6012], 4.2 px = 1.44 mm past its left edge
+    point 27816 at px (579.5, 527.3): 4 triangles (skin behind the lips), 3 with a corner past the box; the farthest corner: point 6015 of triangle 37165 [27816, 27761, 6015], 4.7 px = 1.62 mm past its left edge
