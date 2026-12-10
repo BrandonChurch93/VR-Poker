@@ -1,0 +1,50 @@
+lips_gap_mm.print.txt -- the print of lips_gap_mm.py (scratch 206e0c9b, pushed before its run; one run, alone, under ulimit -v 3000000; 21 s, exit 0; stderr 0 B; ended 10:56:30 AM MT). A reading: no make, no draw, no bar moved; no word made.
+== film | close region x 557..641 y 459..495 | triangles whose box touches it: 1217 of 52072 | samples a column: 296
+   mm a close px (the files, at the top row between x 562 and x 582): 0.3435 | the eye to that point: 1061.7 mm | a seat px: 2.065 mm
+   seat x | close columns (with a dark run) | the run: length px, mm | top row, bottom row | the turn at | turn less the row after the run | the turn's height over the lowest, mm | depth step mm | faces up on the line's row
+   x 636 | 6 (6) |  1.7 px, 0.57 mm | 474.0, 474.7 | 476.12 | +0.46 | 0.73 | -2.35 | 51 of 288 = 0.18
+   x 637 | 6 (6) |  2.7 px, 0.92 mm | 473.5, 475.2 | 476.77 | +0.60 | 0.53 | -3.01 | 20 of 288 = 0.07
+   x 638 | 6 (6) |  4.3 px, 1.49 mm | 472.7, 476.0 | 477.17 | +0.17 | 0.41 | -3.56 | 1 of 288 = 0.00
+   x 639 | 6 (6) |  4.3 px, 1.49 mm | 472.0, 475.3 | 476.79 | +0.46 | 0.54 | -2.71 | 19 of 288 = 0.07
+   x 640 | 6 (6) |  3.3 px, 1.15 mm | 472.0, 474.3 | 476.54 | +1.21 | 0.64 | -0.31 | 31 of 288 = 0.11
+   x 641 | 7 (7) |  1.9 px, 0.64 mm | 471.3, 472.1 | 474.29 | +1.15 | 1.42 | -2.51 | 86 of 336 = 0.26
+   x 642 | 6 (6) |  1.3 px, 0.46 mm | 470.3, 470.7 | 472.19 | +0.52 | 2.14 | -5.16 | 210 of 288 = 0.73
+   x 643 | 6 (6) |  1.5 px, 0.52 mm | 470.7, 471.2 | 472.56 | +0.40 | 2.01 | -3.32 | 183 of 288 = 0.64
+   x 644 | 6 (6) |  1.7 px, 0.57 mm | 472.2, 472.8 | 475.00 | +1.17 | 1.15 | -1.54 | 51 of 288 = 0.18
+   x 645 | 6 (6) |  3.3 px, 1.15 mm | 472.8, 475.2 | 477.81 | +1.65 | 0.18 | -0.30 | 1 of 288 = 0.00
+   x 646 | 6 (6) |  6.3 px, 2.18 mm | 471.5, 476.8 | 478.27 | +0.44 | 0.00 | -2.70 | 0 of 288 = 0.00
+   x 647 | 6 (6) |  4.3 px, 1.49 mm | 473.2, 476.5 | 477.88 | +0.38 | 0.12 | -3.41 | 0 of 288 = 0.00
+   x 648 | 6 (6) |  3.0 px, 1.03 mm | 474.0, 476.0 | 477.31 | +0.31 | 0.29 | -2.74 | 1 of 288 = 0.00
+   x 649 | 6 (6) |  1.8 px, 0.63 mm | 474.0, 474.8 | 476.60 | +0.77 | 0.50 | -2.23 | 28 of 288 = 0.10
+   close columns with both a dark run and a turn: 85 of 85; of them the turn within 1.0 px of the row after the run's end: 69
+== rough | close region x 557..641 y 453..489 | triangles whose box touches it: 466 of 13462 | samples a column: 296
+   mm a close px (the files, at the top row between x 562 and x 582): 0.3432 | the eye to that point: 1060.6 mm | a seat px: 2.063 mm
+   seat x | close columns (with a dark run) | the run: length px, mm | top row, bottom row | the turn at | turn less the row after the run | the turn's height over the lowest, mm | depth step mm | faces up on the line's row
+   x 636 | 6 (6) |  2.2 px, 0.74 mm | 472.7, 473.8 | 475.25 | +0.42 | 1.01 | -1.68 | 0 of 288 = 0.00
+   x 637 | 6 (6) |  2.5 px, 0.86 mm | 473.2, 474.7 | 476.08 | +0.42 | 0.75 | -2.72 | 0 of 288 = 0.00
+   x 638 | 6 (6) |  1.2 px, 0.40 mm | 475.3, 475.5 | 476.88 | +0.38 | 0.49 | -3.39 | 0 of 288 = 0.00
+   x 639 | 6 (1) |  1.0 px, 0.34 mm | 476.0, 476.0 | 477.06 | +0.06 | 0.41 | -2.97 | 0 of 288 = 0.00
+   x 640 | 6 (4) |  1.2 px, 0.43 mm | 475.2, 475.5 | 476.85 | +0.25 | 0.49 | -3.67 | 0 of 288 = 0.00
+   x 641 | 7 (7) |  2.3 px, 0.78 mm | 472.6, 473.9 | 475.22 | +0.37 | 1.07 | -3.79 | 0 of 336 = 0.00
+   x 642 | 6 (6) |  3.2 px, 1.09 mm | 469.8, 472.0 | 470.12 | -2.88 | 2.86 | -3.25 | 0 of 288 = 0.00
+   x 643 | 6 (6) |  2.8 px, 0.97 mm | 470.5, 472.3 | 473.88 | +0.54 | 1.54 | -3.78 | 0 of 288 = 0.00
+   x 644 | 6 (5) |  1.8 px, 0.62 mm | 473.6, 474.4 | 476.00 | +0.41 | 0.79 | -3.64 | 0 of 288 = 0.00
+   x 645 | 6 (3) |  1.0 px, 0.34 mm | 476.3, 476.3 | 477.92 | +0.52 | 0.11 | -3.58 | 0 of 288 = 0.00
+   x 646 | 6 (1) |  1.0 px, 0.34 mm | 477.0, 477.0 | 478.23 | +0.31 | 0.00 | -3.46 | 0 of 288 = 0.00
+   x 647 | 6 (6) |  1.5 px, 0.51 mm | 474.0, 474.5 | 477.44 | +1.94 | 0.26 | -2.84 | 0 of 288 = 0.00
+   x 648 | 6 (0) |  nan px,  nan mm | - | 476.56 | - | 0.54 | -2.15 | 0 of 288 = 0.00
+   x 649 | 6 (0) |  nan px,  nan mm | - | 475.69 | - | 0.81 | -1.92 | 0 of 288 = 0.00
+   close columns with both a dark run and a turn: 57 of 85; of them the turn within 1.0 px of the row after the run's end: 50
+--- beside it, lips_gap_mm_beside.py (block 2 is film's line row y 366, block 6 rough's y 366):
+line12_r2_columns.print.txt, block 1 of x 637..647, still luma: 71.1 71.9 70.1 69.6 69.9 66.5 68.9 69.9 68.9 68.6 67.9
+line12_r2_columns.print.txt, block 2 of x 637..647, still luma: 43.0 33.0 40.8 57.9 83.2 99.2 83.9 75.8 36.5 25.5 39.8
+line12_r2_columns.print.txt, block 3 of x 637..647, still luma: 129.9 133.7 129.9 130.8 118.0 114.2 113.4 127.8 137.6 126.3 133.3
+line12_r2_columns.print.txt, block 4 of x 637..647, still luma: 73.8 74.8 78.0 84.4 92.5 143.4 81.9 83.1 77.1 74.1 72.3
+line12_r2_columns.print.txt, block 5 of x 637..647, still luma: 60.3 63.7 68.9 73.1 76.0 62.1 55.4 61.0 61.9 63.1 64.6
+line12_r2_columns.print.txt, block 6 of x 637..647, still luma: 89.5 54.1 63.9 65.7 139.1 121.2 172.8 98.4 63.4 59.6 59.1
+film's dark run in mm, x 637..647: 0.92 1.49 1.49 1.15 0.64 0.46 0.52 0.57 1.15 2.18 1.49 | against block 1's still luma: r = +0.14
+film's dark run in mm, x 637..647: 0.92 1.49 1.49 1.15 0.64 0.46 0.52 0.57 1.15 2.18 1.49 | against block 2's still luma: r = -0.89
+film's dark run in mm, x 637..647: 0.92 1.49 1.49 1.15 0.64 0.46 0.52 0.57 1.15 2.18 1.49 | against block 3's still luma: r = +0.58
+film's dark run in mm, x 637..647: 0.92 1.49 1.49 1.15 0.64 0.46 0.52 0.57 1.15 2.18 1.49 | against block 4's still luma: r = -0.55
+film's dark run in mm, x 637..647: 0.92 1.49 1.49 1.15 0.64 0.46 0.52 0.57 1.15 2.18 1.49 | against block 5's still luma: r = +0.14
+film's dark run in mm, x 637..647: 0.92 1.49 1.49 1.15 0.64 0.46 0.52 0.57 1.15 2.18 1.49 | against block 6's still luma: r = -0.79
