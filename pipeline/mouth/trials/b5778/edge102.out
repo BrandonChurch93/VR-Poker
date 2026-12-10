@@ -1,0 +1,28 @@
+edge102.py: VT102f 20dd89b6, film, the widest speech, close; the still v102B_f13 1280 x 720; the box x 600..700, y 480..520: all-tongue px 1725, all-lining px 2335
+   edge px (648, 502): [73, 38, 29] luminance 44.8; above [105, 27, 19] 43.0; below [67, 41, 32] 45.9; share +0.378
+   edge px (649, 502): [73, 38, 29] luminance 44.8; above [105, 27, 19] 43.0; below [68, 41, 32] 46.1; share +0.421
+   THE PX (650, 502): [70, 38, 30] luminance 44.2; above [103, 28, 20] 43.4; below [68, 41, 33] 46.2; share +0.693
+   THE PX (651, 502): [71, 38, 30] luminance 44.4; above [101, 29, 21] 43.7; below [68, 41, 33] 46.2; share +0.709
+   edge px (652, 502): [65, 40, 31] luminance 44.7; above [100, 29, 21] 43.5; below [68, 42, 33] 46.9; share +0.658
+   edge px (653, 502): [65, 40, 31] luminance 44.7; above [100, 29, 21] 43.5; below [68, 42, 33] 46.9; share +0.658
+   edge px (654, 502): [65, 40, 31] luminance 44.7; above [103, 28, 20] 43.4; below [68, 41, 33] 46.2; share +0.536
+   edge px (655, 502): [71, 38, 30] luminance 44.4; above [102, 28, 20] 43.2; below [68, 41, 33] 46.2; share +0.573
+   edge px (617, 503): [71, 38, 27] luminance 44.2; above [104, 27, 19] 42.8; below [65, 41, 30] 45.3; share +0.432
+   edge px (618, 503): [68, 38, 28] luminance 43.7; above [101, 28, 19] 42.9; below [65, 41, 31] 45.4; share +0.687
+   edge px (619, 503): [68, 38, 28] luminance 43.7; above [99, 29, 20] 43.2; below [65, 41, 31] 45.4; share +0.803
+   edge px (620, 503): [62, 40, 29] luminance 43.9; above [99, 29, 20] 43.2; below [65, 41, 31] 45.4; share +0.697
+   edge px (621, 503): [62, 40, 29] luminance 43.9; above [99, 29, 20] 43.2; below [66, 42, 31] 46.3; share +0.788
+   edge px (622, 503): [62, 40, 30] luminance 44.0; above [99, 29, 20] 43.2; below [66, 42, 31] 46.3; share +0.765
+   edge px (623, 503): [62, 40, 30] luminance 44.0; above [99, 29, 20] 43.2; below [66, 42, 31] 46.3; share +0.765
+   edge px (669, 503): [63, 40, 31] luminance 44.2; above [100, 29, 21] 43.5; below [68, 42, 32] 46.8; share +0.780
+   edge px (670, 503): [63, 40, 30] luminance 44.2; above [103, 28, 20] 43.4; below [67, 41, 32] 45.9; share +0.681
+   edge px (671, 503): [69, 38, 29] luminance 43.9; above [105, 27, 19] 43.0; below [67, 41, 32] 45.9; share +0.674
+   edge px (685, 504): [62, 40, 29] luminance 43.9; above [101, 29, 21] 43.7; below [66, 41, 31] 45.6; share +0.918
+   edge px (686, 504): [62, 40, 29] luminance 43.9; above [101, 29, 21] 43.7; below [66, 41, 31] 45.6; share +0.918
+   edge px (687, 504): [68, 38, 28] luminance 43.7; above [106, 28, 20] 44.0; below [65, 41, 31] 45.4; share +1.254
+edge102.py: (E1) both px are edge px (2 of 2) and 6 or more others are found (19): MET
+   the 19 other edge px: share least +0.378, median +0.687, greatest +1.254; luminance least 43.7, median 44.0, greatest 44.8
+edge102.py: (E2) each of the two shares (+0.693, +0.709) lies within the others' (+0.378 to +1.254): MET
+   beside, no bar: the two px's luminance 44.2 and 44.4 against the other edge px's 43.7 to 44.8; edge px under the two px's least: 12 of 19
+edge102.py: both MET: the two px are the edge line's ordinary px: no form, no build
+edge102.py: (T2s) stays NOT MET by name at 2 px whatever is read here
