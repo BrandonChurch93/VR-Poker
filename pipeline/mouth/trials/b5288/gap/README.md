@@ -65,3 +65,32 @@ here differ from them). The tongue's rule is reader m2's on sheet m466 (Lum 50 t
 
 So the trial moves that column's middle luma by 1.5 (88.0 to 86.5) and the tongue's share by nothing; the copy stands at 24.1 and 0.280. The rows'
 finding rule has S 0.32 on the copy and 0.26 on the film stills, as said above for gap4.py.
+
+## B5499 (4): ONE read of the gap's cause, by files alone, 5:06 PM MT (gap6.py, gap6.out; picture stills/mouth1/b5499_gap6.png by pic_gap6.py). No build, no fit, no draw, no bar
+
+The question the rows above left open: is the gap the two fifth lower teeth that stand hidden under the lower lip's edge, or what shows where they
+would stand? The carried film file is laid as the page lays the head at the laugh's peak and drawn by part from seat 1's eye (cells.py's own rule),
+as it is and with lower teeth raised by what the recipe's lowerBackSink lowered them. All MEASURED unless it says STATED.
+
+| the draw | the gap by gap.py's rule | of the 32 px of the gap as it is, px then half or more lower teeth | the raised teeth nearest the eye, px in area | of them before the showing skin | the lower row's width over the upper's (px half or more, this rule) |
+| --- | --- | --- | --- | --- | --- |
+| as it is (the control: 0 of 5,856 px differ from the shares in hand by a cell) | 32 px (18 left, 14 at the stick's side) | | | | 0.486 |
+| (a) the fifth lower tooth each side raised (7.56 and 6.36 mm) | 44 px (35 left, 9) | 13 | 15.2 (over tongue 8.9, lining 6.3) | 0 | 0.649 |
+| (b) every lower tooth raised by its step (the knob off whole; 11.04 mm for the three behind) | 14 px (6 left, 8) | 24 | 42.5 (over tongue 9.5, lining 33.0) | 0 | 0.892 |
+
+What the read says:
+
+1. The fifth teeth do stand where the gap is: raised, they take 13 of its 32 px, and none of them comes before the showing skin.
+2. The gap by the rule does not close with them: it is 44 px, because the same lining and tongue show beyond the wider row's new ends. With every tooth
+   raised it is 14 px and the lower row is 0.892 of the upper's width. So the dark px are the space between the lower row's end and the mouth's corner,
+   which shows the lining and the tongue's rear rings wherever the row ends; the teeth's height moves where that space lies and how wide the row is.
+3. The row's width is what VT78's lowerBackSink set (0.66 to 0.54 by rq3's rule, b4603's bar (w) 0.46 to 0.56; the copy 0.513 by rq3's rule, 0.527 by
+   gap4.py's). The widths in this table are by another rule (px half or more lower teeth at the seat) and are not to be set beside those numbers; what
+   they show is the direction: (a) widens the row by a third.
+4. STATED: a raised tooth keeps the face's steps it has (the fit would make them again), and no gum is moved. NOT DONE: the rough file; the close view
+   (the same eye and aim as the seat's, so the same picture enlarged); any read under light.
+
+A slip, said: this file's point 3 above and Report 266's words gave lowerBackSink's steps on the fifth teeth as 4.11 and 3.46 mm. Those are the piece's
+own mm (the recipe's print); the fit's scale is 1.84, so in the head's mm they are 7.56 and 6.37.
+
+No trial is proposed (B5445 (1)). The item stays on the list by name, NOT MET, as the readers wrote it (B1489).
