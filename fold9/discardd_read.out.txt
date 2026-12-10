@@ -1,0 +1,27 @@
+Test Files  1 passed (1)
+Tests  2 passed (2)
+Test Files  1 passed (1)
+Tests  1 passed (1)
+SHORT lines: 0
+seed 3, 16 discards: cut on 0
+seed 2, 12 discards: cut on 0
+seed 1987, 20 discards: cut on 0
+his action at T1 (name, group, action since less the stamp): count: [(('ask for cards', 'after the stamp', 1), 10), (('ask for cards', 'after the stamp', 2), 13), (('ask for cards', 'after the stamp', 3), 13), (('ask for cards', 'on the stamp', 0), 12)]
+Donnie's discards on the stamp: 12
+   T1+0: least 91.02 to 145.83 mm; inside 0; discards with a cut 0 (most triangles on a tick 0)
+   T1+4: least 47.96 to 109.30 mm; inside 0; discards with a cut 0 (most triangles on a tick 0)
+   T1+8: least 30.44 to 135.27 mm; inside 0; discards with a cut 0 (most triangles on a tick 0)
+   T1+12: least 64.67 to 181.45 mm; inside 0; discards with a cut 0 (most triangles on a tick 0)
+   T1+16: least 102.56 to 253.29 mm; inside 0; discards with a cut 0 (most triangles on a tick 0)
+   T1+20: least 117.87 to 264.79 mm; inside 0; discards with a cut 0 (most triangles on a tick 0)
+   T1+24: least 129.39 to 265.34 mm; inside 0; discards with a cut 0 (most triangles on a tick 0)
+   T1+28: least 136.41 to 259.92 mm; inside 0; discards with a cut 0 (most triangles on a tick 0)
+Donnie's discards after the stamp: 36
+   T1+0: least 116.78 to 191.01 mm; inside 0; discards with a cut 0 (most triangles on a tick 0)
+   T1+4: least 124.26 to 238.62 mm; inside 0; discards with a cut 0 (most triangles on a tick 0)
+   T1+8: least 129.47 to 297.89 mm; inside 0; discards with a cut 0 (most triangles on a tick 0)
+   T1+12: least 173.45 to 278.00 mm; inside 0; discards with a cut 0 (most triangles on a tick 0)
+   T1+16: least 185.54 to 277.61 mm; inside 0; discards with a cut 0 (most triangles on a tick 0)
+   T1+20: least 154.00 to 271.69 mm; inside 0; discards with a cut 0 (most triangles on a tick 0)
+   T1+24: least 138.78 to 270.62 mm; inside 0; discards with a cut 0 (most triangles on a tick 0)
+   T1+28: least 133.33 to 264.90 mm; inside 0; discards with a cut 0 (most triangles on a tick 0)
