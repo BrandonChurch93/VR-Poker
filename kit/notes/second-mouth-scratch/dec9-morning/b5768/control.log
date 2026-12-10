@@ -1,0 +1,9 @@
+start memory 7167 disk 3381 6:27:31 AM
+tree bcbbbe7cec31e2bd19432646fd0917d77837c39b differs:  6:27:34 AM
+{"out":"/tmp/s113/ctl/pr1_T.png","errors":0,"served":1}
+pr1_T exit 0 sha 01f464dd tree differs:  6:27:49 AM
+control line appended:  1 file changed, 4 insertions(+) 6:27:49 AM
+{"out":"/tmp/s113/ctl/pr1_C.png","errors":0,"served":1}
+pr1_C exit 0 sha aa92a66e tree differs:  M src/faces/head.ts  6:28:05 AM
+{"out":"/tmp/s113/ctl/base_C.png","errors":0,"served":1}
+base_C exit 0 sha 02c3f1c5 tree differs:  M src/faces/head.ts  6:28:17 AM

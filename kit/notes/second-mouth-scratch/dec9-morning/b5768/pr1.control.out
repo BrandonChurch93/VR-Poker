@@ -1,0 +1,51 @@
+== pr1_T.png 01f464dd, pageErrors [], head {'file': '/tmp/s113/pr1.rough.glb', 'sha256': '258d258c983de4f8dc45348cc96c59b2468cad2b7a47b4782233ad61b3af1e5f', 'times
+R9 against the base's still as pushed (bfcfbb06):
+pictureRight: corner point px 909.9,531.1; box x 904 to 913, y 530 to 535
+   (i) px outside the box newly under Lum 25: 0  GREEN
+   (ii) the wall on the base: 1007 px, Lum least 19.5, median 27.0, most 38.6; level 27.0, margin 19.1, ceiling 46.1; wall px over the ceiling on this still: 0  GREEN
+pictureLeft: corner point px 759.0,547.0; box x 756 to 765, y 546 to 551
+   (i) px outside the box newly under Lum 25: 5 (765,545 18.8, base 31.5; 766,547 24.2, base 31.5; 766,551 13.3, base 31.6; 769,554 21.8, base 30.4; 770,554 0.6, base 31.4)  RED
+   (ii) the wall on the base: 1199 px, Lum least 18.3, median 28.2, most 39.9; level 28.2, margin 21.6, ceiling 49.9; wall px over the ceiling on this still: 21 (Lum 58.7 to 127.2; in the box 19, outside 2)  RED
+R9: RED
+exit 1
+== pr1_C.png aa92a66e, pageErrors [], head {'file': '/tmp/s113/pr1.rough.glb', 'sha256': '258d258c983de4f8dc45348cc96c59b2468cad2b7a47b4782233ad61b3af1e5f', 'times
+R9 against the base's still as pushed (bfcfbb06):
+pictureRight: corner point px 909.9,531.1; box x 904 to 913, y 530 to 535
+   (i) px outside the box newly under Lum 25: 0  GREEN
+   (ii) the wall on the base: 1007 px, Lum least 19.5, median 27.0, most 38.6; level 27.0, margin 19.1, ceiling 46.1; wall px over the ceiling on this still: 0  GREEN
+pictureLeft: corner point px 759.0,547.0; box x 756 to 765, y 546 to 551
+   (i) px outside the box newly under Lum 25: 0  GREEN
+   (ii) the wall on the base: 1199 px, Lum least 18.3, median 28.2, most 39.9; level 28.2, margin 21.6, ceiling 49.9; wall px over the ceiling on this still: 20 (Lum 63.0 to 89.3; in the box 19, outside 1)  RED
+R9: RED
+exit 1
+== base_C.png 02c3f1c5, pageErrors [], head {'file': '/tmp/s113/base.rough.glb', 'sha256': '695d329a66214251ee7bea1022577c12644bd7ce55bb0608359d02f200631653', 'time
+R9 against the base's still as pushed (bfcfbb06):
+pictureRight: corner point px 909.9,531.1; box x 904 to 913, y 530 to 535
+   (i) px outside the box newly under Lum 25: 0  GREEN
+   (ii) the wall on the base: 1007 px, Lum least 19.5, median 27.0, most 38.6; level 27.0, margin 19.1, ceiling 46.1; wall px over the ceiling on this still: 0  GREEN
+pictureLeft: corner point px 759.0,547.0; box x 756 to 765, y 546 to 551
+   (i) px outside the box newly under Lum 25: 0  GREEN
+   (ii) the wall on the base: 1199 px, Lum least 18.3, median 28.2, most 39.9; level 28.2, margin 21.6, ceiling 49.9; wall px over the ceiling on this still: 0  GREEN
+R9: GREEN
+exit 0
+== BESIDE: pr1_C against the base drawn the C way (base_C):
+pictureRight: corner point px 909.9,531.1; box x 904 to 913, y 530 to 535
+   (i) px outside the box newly under Lum 25: 0  GREEN
+   (ii) the wall on the base: 1007 px, Lum least 19.7, median 27.0, most 39.5; level 27.0, margin 19.8, ceiling 46.8; wall px over the ceiling on this still: 0  GREEN
+pictureLeft: corner point px 759.0,547.0; box x 756 to 765, y 546 to 551
+   (i) px outside the box newly under Lum 25: 0  GREEN
+   (ii) the wall on the base: 1198 px, Lum least 18.3, median 28.2, most 36.0; level 28.2, margin 17.7, ceiling 45.9; wall px over the ceiling on this still: 24 (Lum 46.6 to 89.3; in the box 19, outside 5)  RED
+R9: RED
+exit 1
+== counts beside
+pr1_T against the still of 4:22 AM: px differing at all 0
+pr1_C against pr1_T : px differing at all 1116; by more than Lum 8: 56 (x 747 to 925, y 394 to 554; lighter 38, darker 18; largest rise 91.4, fall -53.5)
+base_C against the base as pushed : px differing at all 1060; by more than Lum 8: 36 (x 747 to 925, y 394 to 540; lighter 26, darker 10; largest rise 91.4, fall -53.5)
+pr1_C against the base as pushed : px differing at all 1384; by more than Lum 8: 69 (x 747 to 925, y 394 to 553; lighter 59, darker 10; largest rise 91.4, fall -53.5)
+pr1_C against base_C : px differing at all 336; by more than Lum 8: 33 (x 762 to 768, y 545 to 553; lighter 33, darker 0; largest rise 57.7, fall -1.0)
+pr1_T against the base as pushed : px differing at all 335; by more than Lum 8: 31 (x 762 to 770, y 544 to 554; lighter 25, darker 6; largest rise 95.7, fall -30.7)
+pr1_T : wall px (base under Lum 40, window x 730 to 799, y 520 to 579) over Lum 90.3: 9; over 49.9: 21; most 127.2; least 0.6; px at 89.3 (within 0.05): 5; px newly under 25: 5
+pr1_C : wall px (base under Lum 40, window x 730 to 799, y 520 to 579) over Lum 90.3: 0; over 49.9: 20; most 89.3; least 4.5; px at 89.3 (within 0.05): 5; px newly under 25: 0
+pr1_C over base_C : wall px (base under Lum 40, window x 730 to 799, y 520 to 579) over Lum 90.3: 0; over 49.9: 20; most 89.3; least 4.5; px at 89.3 (within 0.05): 5; px newly under 25: 0
+pr1_C, the px that differ from the base by more than Lum 8: Lum [36.2, 40.1, 40.3, 40.3, 42.1, 42.6, 43.7, 44.5, 44.5, 46.6, 46.9, 47.8, 49.1, 63.0, 68.9, 72.4, 74.8, 75.7, 77.7, 78.7, 81.0, 83.0, 83.2, 84.2, 87.3, 87.4, 88.3, 88.3, 88.3, 89.3, 89.3, 89.3, 89.3, 89.3]
+pr1_T, the same: [0.6, 13.3, 18.8, 21.8, 41.3, 42.3, 46.6, 48.9, 49.2, 58.7, 61.8, 67.0, 84.2, 85.4, 88.3, 89.3, 89.3, 89.3, 89.3, 89.3, 89.5, 90.5, 90.5, 93.5, 94.5, 96.5, 96.5, 97.7, 102.9, 105.2, 127.2]
