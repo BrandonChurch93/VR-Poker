@@ -1,0 +1,41 @@
+under_lip_normals_sheet.plan.txt -- the ONE blind sheet of the lead's B5881 (3) for the scratch trial "the normals under the lower lip"
+(line 8), AND ITS TALLY RULE. Written by /root/vince_head_second, clock read 7:37:19 AM MT, Dec 10, 2026, before the sheet's tool
+exists and before any reader has seen anything. No bar here is reworded after an answer is read.
+
+WHAT THE SHEET HOLDS: one PNG, every row at drawn size, no scaling anywhere. It is built in /dev/shm from the 1280 x 720 stills in
+hand: the placed pair (film: the draw of 4:32 AM of blob 4bcaaff2; rough: the trial's draw 1 of blob b8de1b3f) and the make (film:
+draw 3 of blob ea366b66; rough: draw 2 of blob 055316af). Nothing is drawn again unless the tool finds a still missing.
+Kinds of row: rest, the laugh's peak, one spoken tick (C6.07 at tick 14); close (the 13.3 degree camera) and from the seat; film
+and rough: 12 kinds. In each row three cells of 480 x 300 px: at the left a copy of the approved face (R4 F2, cut at its own px:
+its face at rest for the rows at rest and for the spoken rows, since the approved picture holds no speaking face; its laughing
+face for the laugh's rows); then the placed pair and the make in the two cells to its right, which side by lot.
+A kind whose two cells are px for px one picture is NOT a pair and is left out, by name, in the tool's print (the counts in hand
+say rough from the seat at the spoken tick differs in 0 px).
+TWO CONTROLS: one row shows the same picture twice (the null row; its kind and its build by lot); one row shows an earlier row
+again with its two sides changed (which row, by lot). The rows' order by lot. All lots by os.urandom; the lot is drawn again if one
+build stands on one side in every pair.
+ON THE SHEET: the rows' numbers and nothing else: no word, no letter, no name of a file or a build.
+THE KEY is written outside the tree, is never pushed, and goes to /root alone in a mail of its own.
+The copy of the approved picture lives in /dev/shm alone and is deleted when the sheet is built; the approved check is read
+before every commit.
+
+ASKED OF THE READERS (two fresh readers through /root/sheet_clerk; the same words to both; no word names a side or a build):
+"Each row has three pictures. The left one is a reference. For each row by its number: (1) are the middle and the right picture
+the same or not; (2) if not, where do they differ and what do you see there in each; (3) in that place, which is nearer the
+reference picture: the middle, the right, or level. Give one answer of (3) a row: middle, right or level."
+
+THE TALLY RULE (lead's B5881 (3), his words: "the make is carried only if both readers find both controls, the make is called
+nearer the approved copy or level on at least 3 of every 4 reader-rows, and the placed pair is called nearer on fewer reader-rows
+than the make; else the make is closed, not placed, and line 8 stays NOT MET by name on the placed pair"), as I shall count it:
+ - A reader-row is one reader's answer (3) to one row that is a pair. The two control rows are not reader-rows. With P pairs on the
+   sheet there are 2 x P reader-rows.
+ - C1, the null row found: the reader answers "the same" to (1) for the null row, or "level" to (3) with no difference named.
+ - C2, the changed row found: the reader's answer (3) to the changed row is the mirror of his answer to the row it shows again
+   (middle there, right here; right there, middle here; level there, level here).
+ - T1: both readers meet C1 and C2.
+ - T2: the reader-rows whose answer (3) is the make's side or level number at least 3 of every 4: at least ceil(0.75 x 2 x P).
+ - T3: the reader-rows that call the placed pair's side are fewer than the reader-rows that call the make's side (level counts for
+   neither; 0 against 0 is not fewer).
+ - T1 and T2 and T3 all MET: the make is carried to the lead for his ruling on placing (nothing is placed by me on the tally).
+   Any one NOT MET: the make is closed, not placed, and line 8 stays NOT MET by name on the placed pair.
+ - An answer that names no side and no level for a pair counts as the placed pair's side in T2 and as neither in T3.
