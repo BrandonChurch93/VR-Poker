@@ -71,7 +71,7 @@ try {
       lens.updateProjectionMatrix();
       lens.updateMatrixWorld(true);
       const mk = () => new bound.constructor(N, N, { colorSpace: "srgb" });
-      const s = { lens, tg: { whole: mk(), tmp: mk(), A: mk(), A2: mk(), B: mk(), C: mk(), D: mk() }, tick0: world.tick };
+      const s = { lens, tg: { whole: mk(), tmp: mk(), A: mk(), A2: mk(), A3: mk(), A4: mk(), B: mk(), C: mk(), D: mk() }, tick0: world.tick };
       // The shapes: shown, on the lens's layers; the print's fields are hidden in every lens's draw.
       s.fields = [];
       sc.traverse((o) => { if (typeof o.name === "string" && o.name.startsWith("shop.print.field.") && o.isMesh) s.fields.push(o); });
@@ -160,6 +160,20 @@ try {
     };
     const moved = new Map();
     const movedI = new Map();
+    const movedL = new Map();
+    const lightNums = (sc) => {
+      const map = new Map();
+      sc.traverse((o) => {
+        if (!o.isLight) return;
+        const own = {}, sh = {};
+        for (const key of Object.keys(o)) if (typeof o[key] === "number" && key !== "id") own[key] = o[key];
+        if (o.shadow) for (const key of Object.keys(o.shadow)) if (typeof o.shadow[key] === "number") sh[key] = o.shadow[key];
+        map.set(o, { own, sh });
+      });
+      return map;
+    };
+    const putLightNums = (map) => { for (const [o, k] of map) { for (const [key, val] of Object.entries(k.own)) o[key] = val; if (o.shadow) for (const [key, val] of Object.entries(k.sh)) o.shadow[key] = val; } };
+    const movedLights = (kept, live) => { for (const [o, k] of kept) { const l = live.get(o); if (!l) continue; for (const [key, val] of Object.entries(k.own)) if (l.own[key] !== val) movedL.set(`${path(o).split(" < ")[0]} | ${key}`, 4); for (const [key, val] of Object.entries(k.sh)) if (l.sh[key] !== val) movedL.set(`${path(o).split(" < ")[0]} | its shadow's ${key}`, 4); } };
     const diffArr = (a, b, n) => { for (let i = 0; i < n; i++) if (a[i] !== b[i]) return true; return false; };
     /** What of the instanced shapes and of the shapes' own points is not as it stood on the snap's tick. */
     const movedInst = (kept, live) => {
@@ -262,6 +276,7 @@ try {
           s.kept = snapshot(sc, s);
           for (const row of s.kept.geo) row.push(row[2].array.slice());
           s.keptM = snapMats(sc, r);
+          s.keptL = lightNums(sc);
           out.kept = { things: s.kept.objs.length, skinned: s.kept.skinned.length, morph: s.kept.morph.length, inst: s.kept.inst.length, lights: s.kept.lights.length, maps: s.kept.shadows.length };
           // C: every part on the snap's frame itself, by this frame's room.
           const all = [...s.left];
@@ -312,7 +327,20 @@ try {
               const liveM = snapMats(sc, r);
               movedMats(s.keptM, liveM, moved);
               putMats(s.keptM);
-              try { lensDraw(r, sc, s, s.tg.A2, only, s.first); } finally { putMats(liveM); }
+              try {
+                lensDraw(r, sc, s, s.tg.A2, only, s.first);
+                // A3: and the lists of points and the like whose numbers are not the snap's tick's.
+                const liveG = [];
+                for (const [, , a, , , copy] of s.kept.geo) if (copy.length === a.array.length && diffArr(copy, a.array, copy.length)) { liveG.push([a, a.array.slice()]); a.array.set(copy); a.needsUpdate = true; }
+                try {
+                  lensDraw(r, sc, s, s.tg.A3, only, s.first);
+                  // A4: and every plain number of each light and of its shadow.
+                  const liveL = lightNums(sc);
+                  movedLights(s.keptL, liveL);
+                  putLightNums(s.keptL);
+                  try { lensDraw(r, sc, s, s.tg.A4, only, s.first); } finally { putLightNums(liveL); }
+                } finally { for (const [a, arr] of liveG) { a.array.set(arr); a.needsUpdate = true; } }
+              } finally { putMats(liveM); }
             } finally {
               for (const [o, map, matrix] of now) { o.shadow.map = map; o.shadow.matrix.copy(matrix); }
             }
@@ -336,6 +364,9 @@ try {
           s.done = true;
           out.A = differ(s.px0, read(r, s.tg.A));
           out.A2 = differ(s.px0, read(r, s.tg.A2));
+          out.A3 = differ(s.px0, read(r, s.tg.A3));
+          out.A4 = differ(s.px0, read(r, s.tg.A4));
+          out.movedL = [...movedL.entries()];
           out.moved = [...moved.entries()];
           out.movedI = [...movedI.entries()];
           {
@@ -436,6 +467,8 @@ try {
       const H = (d) => `${d.n} px (over 4 levels apart ${d.n4}, over 16 ${d.n16}, over 64 ${d.n64}; the most ${d.most})`;
       log(`MEASURED [${tier}] px of 262144 that differ from the one-frame draw of the snap's tick: A (kept world, kept maps) ${H(r.A)}; B (kept world, later maps) ${H(r.B)}; D (nothing kept) ${H(r.D)}`);
       log(`MEASURED [${tier}] A2 (as A, and the materials' numbers kept): ${H(r.A2)}`);
+      log(`MEASURED [${tier}] A3 (as A2, and the lists of points and the like whose numbers differ kept): ${H(r.A3)}`);
+      log(`MEASURED [${tier}] A4 (as A3, and every plain number of each light and of its shadow kept): ${H(r.A4)}; lights' numbers not as on the snap's tick: ${r.movedL.length ? r.movedL.map(([k]) => k).join(", ") : "none"}`);
       const names = new Map();
       for (const [key, bytes] of r.moved) { const name = key.split(" | ")[1]; const at = names.get(name) ?? [0, 0, []]; at[0]++; at[1] += bytes; at[2].push(key.split(" | ")[0]); names.set(name, at); }
       log(`MEASURED [${tier}] kept for A2: ${r.keptM[0]} materials of the scene's meshes, points and lines (shown or not), ${r.keptM[1]} numbers, colours, vectors and arrays, ${r.keptM[2]} B in all`);

@@ -333,3 +333,26 @@ larger of two counts: this frame's draw of the scene, and the WHOLE count of the
 drawer itself drew in it. STATED from src/capture/api.ts, read and not changed: each system's draw is called
 before the renderer's count is set back to nothing, on the flat screen and in the headset's draw alike, so the
 shop's own draw can read the frame before's whole count with no line in a file that is not the shop's. Not built.
+
+## MEASURED AFTER, FIFTH (10:39 PM MT, Dec 9, 2026, clock read): the flare's night, and why the smoke's aStart changes no px (B5672 (2))
+
+WHY A IS 0 PX WHILE THE SMOKE'S aStart DIFFERS. MEASURED earlier on 6172cdd8 by lensparts5.mjs (lp5.h6.out, the
+test's night, rough): hidden alone, the smoke's sheets, the smoke's threads, the lit words and the unlit words
+each change 0 px of the lens's picture; each is "sphere outside, box outside" of the lens's view (they are not
+left out by three.js itself, so they cost draws, and they land no px). The drawer's own leaving-out leaves all
+four out. STATED: the lamp-out night has the same lens and room on the snap's tick. The held night: not read.
+
+THE FLARE'S NIGHT (take.flare.json: a road flare bought on tick 40, struck on 540, the snap on 600, the right
+hand holds nothing), the tool with two more targets: A3, as A2 and every list whose numbers are not the snap's
+tick's kept; A4, as A3 and every plain number of each light and its shadow kept. Unpushed merge 194942c1, rough.
+
+| Shapes | The one-frame draw | Frames | Largest frame (tool's count) | A | A2 | A3 | A4 | Bar 5 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| every shape | 47 draws, 117,612 triangles | 7 (602 to 614) | 100 and 199,998 | 40,246 px, most 2 levels | 17,997 px, most 2 | 0 px | 0 px | 0 px of 57,600 at each of 7 stills |
+| the drawer's own | 26 draws, 94,814 triangles | 5 (602 to 610) | 99 and 199,992 | 190,813 px, most 5 | 13,826 px, most 2 | 0 px | 0 px | 0 px at each of 5 stills |
+
+So on the flare's night the materials' numbers are not enough (13,826 px by 1 or 2 levels) and the lists are
+needed: with the flare's five lists of tick T kept the picture is 0 px. No light's plain number moved. The
+moved materials' numbers there: uFlareLevel on 11 of the room's materials, the glare's opacity, the smoke's two,
+the print's share. As sums with the still's quad the largest frames stand at 101 and 200,000 (every shape) and
+100 and 199,994 (the drawer's own): the drawer's own is at the draws' bar, not over it.
