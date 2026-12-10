@@ -1,0 +1,8 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN86 begins: Z113 b581e6db, the two files that read the moved made files and were not in IN85: tests/ui.portraits.built (unit); a build; tests/page.b3198-portraits (browser) (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t66_built unit tests/ui.portraits.built.test.ts tests/scene.sal.headsteps.test.ts
+npm run build > /tmp/n20_build_t66.log 2>&1; stamp "npm run build on $(git rev-parse HEAD) exit $? (dist $(du -sm dist | cut -f1) MB, $(find dist -type f | wc -l) files, free $(df -m / | tail -1 | awk '{print $4}') MB)"
+sleep 10
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t66_pageportraits browser tests/page.b3198-portraits.test.ts
+stamp "IN86 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
