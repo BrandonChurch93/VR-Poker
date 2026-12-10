@@ -9,7 +9,7 @@ import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_PITCH_CAP_EASE_TIC
 import { isBlink, isEyeLook, isMouthShape } from "./names";
 import { applyLidRule } from "./lids";
 import { lookMarkedAt, valuesAt } from "./performance";
-import { restOf } from "./rest";
+import { betweenLinesRestOf, restOf } from "./rest";
 import type { Face, FaceInput } from "./types";
 
 const RAD = Math.PI / 180;
@@ -179,10 +179,26 @@ export const faceAt = (input: FaceInput): Face => {
   const eyeLook: Record<string, number> = {};
   eyeShapes(look.eyes, numbers, eyeLook);
 
+  // B5533 (2): Between-lines resting face (Vince presets.json faces.rest): whole when nothing is added
+  // to any shape, eased out as an add comes in, never summed into a laugh, smile, scowl, or spoken line.
+  const betweenRest = input.rest ? {} : betweenLinesRestOf(man, c);
+  let betweenRestScale = 0;
+  if (!laughSoundActive && !(lineValues !== null && line.ease < 1)) {
+    let maxAdd = 0;
+    for (const k in adds) {
+      const a = Math.abs(adds[k] ?? 0);
+      if (a > maxAdd) maxAdd = a;
+    }
+    betweenRestScale = maxAdd === 0 ? 1 : Math.max(0, 1 - maxAdd / 0.10);
+  }
+
   const shapes: Record<string, number> = {};
   for (const name of names) {
     // The live side: his resting face and what the night adds to it.
-    const live = (rest[name] ?? 0) + (adds[name] ?? 0);
+    const live =
+      (rest[name] ?? 0) +
+      (betweenRestScale > 0 ? betweenRestScale * (betweenRest[name] ?? 0) : 0) +
+      (adds[name] ?? 0);
     let v = live;
     const fileValue = !laughSoundActive && lineValues ? lineValues[name] : undefined;
     if (!laughSoundActive && lineValues) {
