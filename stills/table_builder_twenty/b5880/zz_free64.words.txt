@@ -1,0 +1,1 @@
+zz_free64: tests/table.freeplace.test.ts of 4f040de2 with ONE line changed: the last expect of the 64 calls' row (line 786) made a print of every call that differs (ZZF DIFFERS ...). Run: npx vitest run --project unit --project nights tests/zz_free64.test.ts -t "answer the same places". Never committed to a code branch.

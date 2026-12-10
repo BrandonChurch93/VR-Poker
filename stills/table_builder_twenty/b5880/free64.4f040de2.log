@@ -1,0 +1,25 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_free64.test.ts > the call's answers are the ones every point read gave (B1747, 5) > 64 calls (8 things, 4 asked places, with no margin and with 10 mm) answer the same places to 1e-12 m
+ZZF DIFFERS keys asked (-90, 340) mm with 0 mm: now (-136.8, 377.5) against (-274.9, 204.9), 221.0 mm apart; from the asked place now 60.0 mm, was 229.0 mm
+ZZF DIFFERS keys asked (-90, 340) mm with 10 mm: now (-146.0, 401.3) against (165.9, 247.9), 347.6 mm apart; from the asked place now 83.0 mm, was 272.0 mm
+ZZF DIFFERS roll.You.0 asked (-90, 340) mm with 0 mm: now (-133.7, 345.5) against (-133.8, 329.6), 15.9 mm apart; from the asked place now 44.0 mm, was 45.0 mm
+ZZF DIFFERS roll.You.0 asked (-90, 340) mm with 10 mm: now (-143.7, 346.0) against (-144.1, 319.0), 27.0 mm apart; from the asked place now 54.0 mm, was 58.0 mm
+ZZF DIFFERS glass.You asked (-90, 340) mm with 0 mm: now (-131.9, 374.1) against (-266.7, 210.6), 211.9 mm apart; from the asked place now 54.0 mm, was 219.0 mm
+ZZF DIFFERS glass.You asked (-90, 340) mm with 10 mm: now (-139.8, 380.2) against (159.8, 307.1), 308.5 mm apart; from the asked place now 64.0 mm, was 252.0 mm
+ZZF DIFFERS stack asked (-90, 340) mm with 0 mm: now (-162.2, 363.6) against (-251.9, 366.4), 89.7 mm apart; from the asked place now 76.0 mm, was 164.0 mm
+ZZF DIFFERS stack asked (-90, 340) mm with 10 mm: now (-162.5, 416.0) against (-113.5, 62.0), 357.4 mm apart; from the asked place now 105.0 mm, was 279.0 mm
+ZZF DIFFERS whiskey_bottle asked (-90, 340) mm with 0 mm: now (-133.6, 375.1) against (-270.5, 209.1), 215.2 mm apart; from the asked place now 56.0 mm, was 223.0 mm
+ZZF DIFFERS whiskey_bottle asked (-90, 340) mm with 10 mm: now (-141.9, 388.5) against (162.0, 261.2), 329.4 mm apart; from the asked place now 71.0 mm, was 264.0 mm
+the call's answers against the pinned ones, 64 calls, MEASURED: the most any differs is 3.57e+2 mm; 9637 rings gone out over in all, 3012 places read
+
+ ✓ |unit| tests/zz_free64.test.ts (59 tests | 58 skipped) 634ms
+     ✓ 64 calls (8 things, 4 asked places, with no margin and with 10 mm) answer the same places to 1e-12 m  632ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 58 skipped (59)
+   Start at  18:14:13
+   Duration  1.86s (transform 692ms, setup 0ms, import 1.06s, tests 634ms, environment 0ms)
+
+EXIT 0
