@@ -163,3 +163,13 @@ measured again for this page.
   form read is inside all four bars at the three frames. A read; no row moves by it.
 - The hem trial's bars in words (HEM_TRIAL_BARS.md in hem_rim/, written 12:36 MT): (HT1) to (HT5), for the lead's
   ruling; (H1n) to (H5n) unmoved. Nothing is built before the ruling.
+
+
+## Added 12:46 MT (no row above is taken away)
+
+- The thread's colour, read today on ad2d9f1e at frame 400 (THREAD_READ.md in thread_read/): the thread's luma
+  over its cloth's 1.427 and 1.392 on rough, 1.554 and 1.442 on film, inside 1.37 to 1.61; hue, saturation, red
+  over green and green over blue inside the copies' too. The line "the thread's colour" above stood as carried,
+  not read; by this read it is inside its bars at frame 400. Frames 833 and 1500: UNKNOWN.
+- The twin rows' place counted in W from the hem's seen edge: ours 0.091 to 0.113 and 0.158 to 0.191 W in, the
+  copies' eleven 0.050 to 0.069 and 0.116 to 0.145. A new row, red by name; no bar is written for it yet.
