@@ -1013,6 +1013,28 @@ the peak, from x +37.4 to +46.9: 3383 -80.58, 3215 -80.52, 3068
 - Nothing of n1 lands or is named before both answers, the lead's
   tally and the lead's word.
 
+### B5528 (the lead, 5:45 PM MT, Dec 9) on sheet m474
+
+STATED by the lead, his tally by my key as mailed: both readers
+found both null rows (0 px). In rows 3, 4 and 5 the cells differ
+in one place alone, a notch or dark line 1 px high under the upper
+lip over the last upper tooth, 39 to 43 px, standing in the
+standing film's cell each time and not in n1's. Neither reader saw
+a difference at drawn size in rows 3 and 4; both saw it in the
+enlarged row. Neither could name a cell nearer the copy. The copy
+shows no such line in rows 1 to 4.
+His word: on that sheet n1 is CARRIED as to the mouth's edge. It
+is NOT placed and NOT named by this: n1 is named only when its
+chains have read and its reds stand by name. The key stays
+unpushed.
+
+n1's rows after chains 4, 9 and the two composes over both tiers
+(MEASURED, 527261a13): 362 rows, 216 red (178 with a reading, 38
+unread). Red with a reading that pass on the standing pair: 20:
+19 by record, 1 the reader's stop on the fit over fs1. Unread 38
+(23 pass on the standing pair): the eyes' and lids' rows; chains
+5, 6, 7 on film are queued and run.
+
 ## The saw-teeth of row 4: the second mouth's forecast (3:49 PM MT)
 
 STATED by the second mouth (his mail 189, forecast.py, by sum,
