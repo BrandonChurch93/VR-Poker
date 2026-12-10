@@ -61,6 +61,10 @@ What the copies say:
   hands).
 - (NE2) The same tiles in the bins 0.6 to 0.8 and 0.4 to 0.6: 1.2 to 1.9 and 1.8 to 2.2 of (NE1)'s middle (the
   copies 1.18 to 1.89 and 1.90 to 2.15); the likeness of the grain against the light -0.5 or under.
+- A NOTE of 04:13 MT on (NE3), mine: its numbers are STRUCK by my own word. They were over all lights together; at the
+  same light a tile near a line reads 1.02 to 1.13 of one farther off (COPIES_GRAIN_WHOSE_READ.md), and the standing
+  files hold a dark only in dim places (SHADE_WHERE_READ.md). The bar's first words stay below so the page can be
+  read as it was mailed.
 - (NE3) Where the standing files hold a drawn line (today the nails' seats and the webs): tiles within a 12th of
   the hand's width of it 1.15 to 1.45 of the tiles farther off. For the palm's lines and the joints' creases this
   bar waits on those rows.

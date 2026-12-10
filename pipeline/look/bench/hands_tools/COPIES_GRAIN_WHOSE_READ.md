@@ -42,7 +42,9 @@ and the middle deviation reads 0. In the picture's own coded values (0 to 255) a
 
 - H3 and H4 are drawn on a pale ground, and that ground reads 0.13 and 0.46 where their skin reads 1.24 to 1.25: the
   grain is the clay's own and not a grain laid over the whole picture. In H4, 249 tiles that hold no skin and are as
-  bright as the skin read 1.16 (the other clay things of that sheet; which things, not read). H5 holds no flat place
+  bright as the skin read 1.16 by the middle deviation, where the skin reads 1.17 by it; by the mean deviation, which
+  an edge inside a tile swells, their middle is 2.83 and their flattest 4th 1.01 (the other things of that sheet;
+  which things, not read). H5 holds no flat place
   (nothing under 0.82), so H5 alone cannot tell the two apart.
 - In coded values the skin's grain is nearer one number over the hand than it is as a share of the light: a bin
   dimmer over the brightest is 1.21, 1.19, 1.66 in coded values against 1.31, 1.34, 1.83 as the grain. The copies'
