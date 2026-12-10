@@ -1,0 +1,12 @@
+start 10:32:06 AM free 2813 MB; page 3ee7ed37, 0 files differing; trials: four_folders=config/look.json,config/showcase.json,src/faces,src/scenes,src/world,src/core whole_src_config=config,src
+four_folders: in the page as on the tip: config/look.json config/showcase.json src/faces src/scenes src/world src/core; 104 files differing 10:32:07 AM
+four_folders/cards.rough.gl exit 0 10:32:35 AM
+four_folders pagerows rough exit 1 10:32:41 AM
+four_folders lamp reader rough exit 1 10:32:41 AM
+four_folders: put back; 0 files differing 10:32:42 AM
+whole_src_config: in the page as on the tip: config src; 149 files differing 10:32:42 AM
+whole_src_config/cards.rough.gl exit 0 10:33:10 AM
+whole_src_config pagerows rough exit 1 10:33:16 AM
+whole_src_config lamp reader rough exit 1 10:33:16 AM
+whole_src_config: put back; 0 files differing 10:33:17 AM
+trees: j2 0 main-tracked 0 files differing; free 2813 MB; done 10:33:17 AM
