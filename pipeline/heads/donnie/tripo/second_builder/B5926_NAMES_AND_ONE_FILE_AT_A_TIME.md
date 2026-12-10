@@ -185,3 +185,42 @@ b247e7113 is the only world-light commit in 3ee7ed37..bfa3d3fa that touches conf
 src/world/lights.ts that changes the built eyeballs' catchlight shader on Donnie's eye (the knee and the cap); Donnie's
 sclera fill is gated by the highlight's peak, so the highlight's change moves the fill as well. Their rows read both of
 Donnie's eyes at rest; no row of theirs reads his far eye at the cards look or counts ball px or crossed columns there.
+
+## Added after jobs 1119 to 1121 (MEASURED): the other way round, the tip's page with my light kept
+
+In my scratch page all of `src` and `config` were put as they stand on the tip bfa3d3fa, and then `src/world/lights.ts`
+and `config/look.json` were put back as mine (147 files differing; of the two kept, 0). The page loads. Standing pair,
+one draw each. Cells: far eye ball px; columns, lower, upper, crossed.
+
+| page | drawer, tier | cards look, far eye | near eye | away | lamp px |
+|---|---|---|---|---|---|
+| my page | gl rough | 144; 10, 1.0, 0.5, 0 | 270; 25, 1.0, 0.5, 0 | 0 | 0 |
+| tip's page, my light kept | gl rough | 144; 10, 1.0, 0.5, 0 | 273; 26, 1.0, 0.0, 0 | 0 | 0 |
+| tip | gl rough | 127; 10, 1.0, 3.0, 5 | 231; 26, 1.0, 4.0, 6 | 2 | 0 |
+| my page | gl film | 138; 9, 1.0, 0.5, 0 | 261; 26, 1.0, 0.5, 0 | 0 | 0 |
+| tip's page, my light kept | gl film | 138; 9, 1.5, 1.0, 0 | 260; 26, 1.0, 0.5, 0 | 0 | 0 |
+| tip | gl film | 119; 9, 1.5, 3.5, 4 | 218; 26, 1.0, 4.0, 9 | 0 | 57 |
+| my page | ss rough | 144; 10, 1.0, 0.5, 0 | 271 | 2 | 0 |
+| tip's page, my light kept | ss rough | 144; 10, 1.0, 0.5, 0 | 269; 26, 1.0, 0.0, 0 | 1 | 0 |
+
+Rough, swiftshader, the held look (ball px, lower step, upper step, crossed; lamp left out) and the blink (ball px showing):
+
+| page | held, eye at the picture's left | held, the other eye | lamp px left out | blink |
+|---|---|---|---|---|
+| my page | 397, 1.0, 1.0, 0 | 492, 0.5, 1.0, 0 | 110 | 1, 0 |
+| b247e7113 laid alone | 435, 1.0, 1.0, 0 | 523, 0.5, 1.0, 0 | 47 | 1, 0 |
+| tip's page, my light kept | 415, 1.0, 1.0, 0 | 458, 1.0, 1.0, 0 | 84 | 2, 1 |
+| tip | 451, 1.0, 1.0, 0 | 480, 1.0, 2.0 at column 711 | 33 | 2, 1 |
+
+15. With the two light files kept as mine, the tip's page reads the cards look's far eye on rough as my page does on both
+    drawers (144; 10, 1.0, 0.5, 0): on rough the whole of the cards look's red lies in those two files.
+16. On film the far eye's ball px (138), upper edge (1.0) and crossed (0) read inside the bar, but the lower edge reads
+    1.5 (bar: under 1.3; my page 1.0; the tip 1.5). So the film's lower edge is red by value with my light kept: that
+    part of the tip's film red comes with the page's other files, not with the two light files. Which file: UNKNOWN.
+17. The blink reads 2, 1 with my light kept, as on the tip: the blink's red comes with the page's other files, not with
+    the two light files. Which file: UNKNOWN.
+18. The held look's upper edge reads 1.0 and 1.0 with my light kept, and 1.0 and 1.0 with b247e7113 laid alone on my
+    page; the tip reads 2.0 at column 711. So on these draws the held look's red shows only when the tip's two light
+    files and the tip's other files stand together. One draw each; a forecast of the cause is not made.
+19. Nothing here is a mend. No page file is changed on any branch; the scratch page was put back (0 files differing).
+    Reports: `b5926/kept/`.
