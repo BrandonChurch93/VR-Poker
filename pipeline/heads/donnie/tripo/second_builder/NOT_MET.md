@@ -2151,7 +2151,8 @@ scratch build follows, `/dev/shm/t/b4.film.glb`, by a new tool file committed be
 FOUND while the b4 tool was tried on scratch (3:08 AM MT, Dec 10; MEASURED on scratch, the build's record will carry it): the
 standing raw film's draw "head" holds triangles of area under 0.000001 mm2 that no brow move touches: 1,259 at rest (1,199,
 1,031, 960, 1,076, 1,062 at the five brow shapes; 81 at the laugh's peak). UNKNOWN which part they lie in (not read). A found
-thing, on this list by name, not mended. The b4 rule looks only at triangles with a moved corner; that gives rule H's moves.
+thing, on this list by name, not mended. (A scratch look at 3:32 AM, no proof file: all 1,259 lie at the eyes, box x -61.4 to 59.5, y -6.4
+to 6.9, z -8.9 to -0.6; 641 have their three corners at one place; no other draw holds any.) The b4 rule looks only at triangles with a moved corner; that gives rule H's moves.
 
 ### b4: the bars read (3:14 AM MT, Dec 10; scratch, film alone; bar 6's px over 8 still being drawn)
 

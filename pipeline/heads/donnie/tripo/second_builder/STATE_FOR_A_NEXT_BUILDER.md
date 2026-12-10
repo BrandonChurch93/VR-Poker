@@ -814,3 +814,19 @@ State at 12:29 PM MT, Dec 9:
 - 2:57 AM MT, Dec 10: job 1030: after b3 one place over 3 mm stays at the outer end of each brow (133 and 61 cells of 0.5 mm) and
   the film has 0 seen points in their boxes; b3's triangles stand before his surface by over 3 mm in 14 and 6 cells. A read.
   Next queue number 1031.
+- 3:32 AM MT, Dec 10: B5770 (2:57 AM): b3 closed NOT MET by its own bars, not mended. Since then (all in NOT_MET.md, last parts):
+  - job 1031, `brow_move_arithmetic_on_the_points.py`: nine rules of a z-move counted in memory; rule H (three quarters,
+    spread in the boxes, a turned triangle held to its least move) turns 0 triangles in seven states.
+  - b4 = rule H, bars written and pushed (b69823531) before the build; built ONCE on scratch, film alone
+    (`/dev/shm/t/b4.film.glb`, d8bce9b8; tool `trial_b4_film_brow_points_three_quarters_spread_in_the_boxes.py`), jobs 1032
+    and 1033. Bars 1 to 5 met; bar 6 RED by value on one line (seat px where ours stands nearer by over 3 mm: 1 at 26.3, 5 and
+    3 at 13.3; standing 0). b4 ended: scratch, unnamed, laid nowhere, not mended; no cell to the clerk (B5770 (4)).
+  - Two numbers of mine TAKEN BACK (jobs 1035, 1036; `his_points_to_a_heads_triangles_laid_close.py` and `..._ears.py`):
+    `brandons_file_against_a_head_by_part.py` reads over on long triangles. Laid close: rough hairline 29 points over 3 mm
+    (not 317), film ears 20 by my sum (not 144), rough ears 659 by my sum (not 6,138). The brows hold (film 709, rough 3,913).
+  - The next item in words with seven bars, NOT built, waiting on the lead: b5, the rough's brows by rule H.
+  - Found, not mended: the standing film's head draw holds 1,259 triangles of area 0 at rest. A scratch look (no proof file):
+    all lie at the eyes, box x -61.4 to 59.5, y -6.4 to 6.9, z -8.9 to -0.6; 641 have their three corners at one place; none
+    in another draw. UNKNOWN what they are for and who laid them.
+  - Next queue number 1037. Scratch of this stretch: /dev/shm/g/b4, /dev/shm/rr3/b4; the standing stills of /dev/shm/rr3/b3
+    and /dev/shm/rr3/b3t are b4's "before" (keep while b4's px proof is spoken of).
