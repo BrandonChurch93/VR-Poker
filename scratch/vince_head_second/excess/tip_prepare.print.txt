@@ -1,0 +1,41 @@
+tip_prepare.print.txt -- B5938 (2): the export of the tip bfa3d3fa into /tmp/vh/tip and bars X1 to X3. Dec 10, 2026, MT.
+the stream (one take of GitHub's tarball, three folders not written): pipe status 0 0 in 259 s; ended 11:11:31 AM; started 11:07:12 AM
+===== FIRST READ (tip_prepare.sh at scratch 3623e951): X3 NOT MET
+BEFORE 11:11:36 AM: mem avail 7092 MB; root free 1979M; shm free 3896M
+the stream's own last line: pipe status 0 0 in 259 s; ended 11:11:31 AM
+the export: 406 MB, 9161 files
+X1: the listing's kept files 9161 | missing 0 [] | differ by blob 0 [] | files on disk that the listing does not have: 0 [] | left-out folders on disk: []
+X1 MET
+X2: package-lock.json the export 311fe9aedbe1735f976057892739a223459a5644 | my game tree's HEAD 311fe9aedbe1735f976057892739a223459a5644 | my game tree's file 311fe9aedbe1735f976057892739a223459a5644
+X2 MET
+copies of approved pictures in the export (deleted with it): 14 for 14 keys
+heads in the export: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc | lights.ts 100e9233f64047534d45888269ca2980d3b27735 | rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0
+X3: npx tsc --noEmit exit 1 in 5 s; lines of its print: 13
+tests/hands.fan-hold.test.ts(12,99): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-hold.test.ts(153,69): error TS7006: Parameter 'c' implicitly has an 'any' type.
+tests/hands.fan-hold.test.ts(155,45): error TS7006: Parameter 'c' implicitly has an 'any' type.
+tests/hands.fan-spots.test.ts(17,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-thumb.test.ts(25,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-thumb.test.ts(43,60): error TS7006: Parameter '_' implicitly has an 'any' type.
+tests/hands.fan-thumb.test.ts(43,63): error TS7006: Parameter 'k' implicitly has an 'any' type.
+tests/hands.house-card.test.ts(22,8): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+X3 NOT MET
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status []
+AFTER 11:11:44 AM: mem avail 7100 MB; root free 1905M; shm free 3896M
+--- tsc's whole print:
+(13 lines, all of tests/hands.*.test.ts importing pipeline/look/bench/hands_tools/hold_fit or card_fit, or following from that; the first 8 are in the read above)
+===== tip_bench_code.sh (scratch a405e080): 61 files of the tip's own .ts and .mts in the bench added, each ok by blob; ended 11:12:29 AM
+===== SECOND READ (the same tip_prepare.sh): X3 MET
+BEFORE 11:12:29 AM: mem avail 7084 MB; root free 1904M; shm free 3896M
+the stream's own last line: pipe status 0 0 in 259 s; ended 11:11:31 AM
+the export: 480 MB, 9239 files
+X1: the listing's kept files 9161 | missing 0 [] | differ by blob 0 [] | files on disk that the listing does not have: 2 ['pipeline/mouth/page_cards.mjs', 'pipeline/mouth/proofb29f.mjs'] | left-out folders on disk: ['audio', 'references', 'pipeline/look/bench']
+X1 MET
+X2: package-lock.json the export 311fe9aedbe1735f976057892739a223459a5644 | my game tree's HEAD 311fe9aedbe1735f976057892739a223459a5644 | my game tree's file 311fe9aedbe1735f976057892739a223459a5644
+X2 MET
+copies of approved pictures in the export (deleted with it): 14 for 14 keys
+heads in the export: film ce2108cbbc380eef25c1ad16bf692e433231bf95 rough b8de1b3f95d5de4ba7b3567688b892013957f8fc | lights.ts 100e9233f64047534d45888269ca2980d3b27735 | rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0
+X3: npx tsc --noEmit exit 0 in 4 s; lines of its print: 0
+X3 MET
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;] | clone status []
+AFTER 11:12:36 AM: mem avail 7104 MB; root free 1904M; shm free 3896M
