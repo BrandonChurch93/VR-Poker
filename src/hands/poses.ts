@@ -55,7 +55,8 @@ export const wristFor = (q: Quat, local: Vec3, room: Vec3): Vec3 => sub(room, ro
 
 /** Hands at rest on the player's side, a little above the felt. */
 export const restPose = (side: HandSide, c: ShowcaseConfig): HandPose => ({
-  p: [sideX(side) * 0.14, c.seat.tableHeightM + 0.085, 0.52],
+  // A SCRATCH TRIAL (the lead's B5844, 4): the rest's place 40 mm outward and 7 mm toward the player, nothing else. Placed nowhere.
+  p: [sideX(side) * 0.18, c.seat.tableHeightM + 0.085, 0.527],
   q: reachTurn(side, c, [sideX(side) * 0.12, 0, 0], "down", 0.1),
   pinch: 0,
   curl: CURLS.rest,
