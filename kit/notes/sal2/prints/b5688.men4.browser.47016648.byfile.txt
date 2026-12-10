@@ -1,0 +1,33 @@
+19 files 59 rows 54 passed 5 failed 0 pending 0 todo
+  scene.sal.b2611-brow-holes.browser.test.ts 4 rows {'passed': 4}
+  scene.sal.b2617-laugh-eye-opening.browser.test.ts 4 rows {'passed': 4}
+  scene.sal.b2701-iris-lower-arc.browser.test.ts 2 rows {'failed': 2}
+     FAILED: film: rest-pose iris lower edge is one arc with no upward notch (<= 1px) on both eyes
+        AssertionError: expected [ …(2) ] to deeply equal []
+     FAILED: rough: rest-pose iris lower edge is one arc with no upward notch (<= 1px) on both eyes
+        AssertionError: expected [ Array(1) ] to deeply equal []
+  scene.sal.b2712-laugh-pupil-hidden.browser.test.ts 2 rows {'passed': 2}
+  scene.sal.blink-slit.browser.test.ts 1 rows {'passed': 1}
+  scene.sal.closed-lid-colour.browser.test.ts 1 rows {'passed': 1}
+  scene.sal.closed-lid-spread.browser.test.ts 1 rows {'passed': 1}
+  scene.sal.collar-fold-dark.browser.test.ts 2 rows {'passed': 2}
+  scene.sal.collar.browser.test.ts 9 rows {'passed': 9}
+  scene.sal.eye-glint.browser.test.ts 8 rows {'passed': 8}
+  scene.sal.eyewhite-film.browser.test.ts 1 rows {'passed': 1}
+  scene.sal.laugh-flap.browser.test.ts 1 rows {'passed': 1}
+  scene.sal.lid-rim.browser.test.ts 1 rows {'failed': 1}
+     FAILED: at rest, look at his cards, and blink half, rough lower-lid rim lightest px is at most 15 levels above film on both eyes
+        AssertionError: expected [ Array(1) ] to deeply equal []
+  scene.sal.lower-lip-step.browser.test.ts 1 rows {'failed': 1}
+     FAILED: steepest 8-column fall and RMS off best 2nd-degree curve stay within scaled copy bars (6 px / 0.9 px at 134 px span)
+        AssertionError: F1.03 f124 film steepest 8-col fall: expected 12 to be less than or equal to 7.9
+  scene.sal.rough-lid-wedge-block.browser.test.ts 1 rows {'passed': 1}
+  scene.sal.under-eye-color.browser.test.ts 2 rows {'passed': 2}
+  scene.sal.whole-blink.browser.test.ts 1 rows {'passed': 1}
+  world.sal.bodymask.test.ts 4 rows {'passed': 3, 'failed': 1}
+     FAILED: film Lab record matches current film assets and light settings
+        AssertionError: Film Lab record sha256 mismatch for src/scenes/sal/built/man.ts (recorded=8e344c8d63f73f0a89b903dea7843bd7b0c1e1634f77a3da8a67bc627490f06b, tree=20ccfee0d6e33833b2d9fc45feeb7ab67ba2e21435a65306a7a3c4964d0f9e07); run: node tools/record-film-lab.mjs: expected '8e344c8d63f73f0a89b903dea7843bd7b0c1e…' to be '20ccfee0
+  world.sal.sockets.test.ts 13 rows {'passed': 13}
+against all.mend (7fe01508, 8-9 AM MT Dec 9):
+   scene.sal.laugh-flap.browser.test.ts | skin flap occluding the cigar barrel inside the mouth opening at Sal's laugh on both tiers | then failed now passed
+   world.sal.bodymask.test.ts | gh body in-shader skin mask film Lab record matches current film assets and light settings | then passed now failed
