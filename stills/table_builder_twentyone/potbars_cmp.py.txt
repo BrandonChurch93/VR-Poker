@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+# /tmp/potbars_cmp.py <seed> <line prefix> <trial prefix>: bars 4b, 5, 6, 7, 9 of the pot-on-one-tick words, line against trial,
+# from the files zz_potbars wrote (<prefix>.sum.txt, .over.txt, .moves.txt).
+import sys, re, collections
+seed, LP, TP = sys.argv[1], sys.argv[2], sys.argv[3]
+def summ(p): return [l.rstrip('\n') for l in open(p + '.sum.txt')]
+L, T = summ(LP), summ(TP)
+def grab(lines, bar): return next(l for l in lines if f'BAR {bar}:' in l)
+print(f'=== seed {seed}: line {LP.split(".")[-2]} against trial {TP.split(".")[-2]} ===')
+# bar 6
+l6, t6 = grab(L, '6'), grab(T, '6')
+hl, ht = re.findall(r'sha256 ([0-9a-f]{64})', l6), re.findall(r'sha256 ([0-9a-f]{64})', t6)
+print('BAR 6 line :', l6.split('BAR 6: ')[1]); print('BAR 6 trial:', t6.split('BAR 6: ')[1])
+print(f'BAR 6: happenings sha256 {"THE SAME" if hl[0] == ht[0] else "DIFFER"}; things sha256 {"THE SAME" if hl[1] == ht[1] else "DIFFER"}')
+# bar 4b
+print('BAR 4b line :', grab(L, '4b').split('BAR 4b: ')[1]); print('BAR 4b trial:', grab(T, '4b').split('BAR 4b: ')[1])
+def over(p):
+    c = collections.Counter()
+    for l in open(p + '.over.txt'):
+        f = l.rstrip('\n').split('\t')
+        if len(f) >= 4: c[(int(f[0]), f[1], f[2], f[3])] += 1
+    return c
+ol, ot = over(LP), over(TP)
+onlyL, onlyT = ol - ot, ot - ol
+print(f'BAR 4b: drawn steps over 50 mm, line {sum(ol.values())}, trial {sum(ot.values())}; the same step (tick, thing, mm to 0.001) on both: {sum((ol & ot).values())}; only on the line: {sum(onlyL.values())}; only on the trial: {sum(onlyT.values())}')
+def kinds(c):
+    k = collections.Counter()
+    for (tick, i, kind, mm), n in c.items(): k[kind] += n
+    return dict(k)
+print(f'BAR 4b: over 50 mm by kind, line {kinds(ol)}; trial {kinds(ot)}')
+for name, c in (('only on the line', onlyL), ('only on the trial', onlyT)):
+    for (tick, i, kind, mm), n in sorted(c.items())[:40]: print(f'   {name}: tick {tick} {i} {mm} mm')
+o60l = sum(n for (t, i, k, mm), n in ol.items() if float(mm) > 60); o60t = sum(n for (t, i, k, mm), n in ot.items() if float(mm) > 60)
+print(f'BAR 4b: over 60 mm, line {o60l}, trial {o60t}')
+# bar 7 and 5
+def moves(p):
+    d = collections.defaultdict(list)
+    for l in open(p + '.moves.txt'):
+        f = l.rstrip('\n').split('\t')
+        if len(f) < 11: continue
+        d[f[1]].append((int(f[0]), tuple(f[2:5]), f[5], tuple(f[6:9]), f[9], f[10]))
+    return d
+ml, mt = moves(LP), moves(TP)
+print(f'BAR 7: rows written (a money thing whose drawn or world place changed), line {sum(len(v) for v in ml.values())}, trial {sum(len(v) for v in mt.values())}; things {len(ml)} and {len(mt)}')
+def potalone(tag): return tag.startswith('pot:') and ('ALONE' in tag or 'mvAlone' in tag)
+diff_pa = 0; diff_other = 0; same = 0; others = []; pushes = collections.Counter(); worlddiff = 0
+for i in sorted(set(ml) | set(mt)):
+    a, b = ml.get(i, []), mt.get(i, [])
+    ticks = sorted(set(r[0] for r in a) | set(r[0] for r in b))
+    ia = ib = -1; ca = cb = None
+    for t in ticks:
+        while ia + 1 < len(a) and a[ia + 1][0] <= t: ia += 1; ca = a[ia]
+        while ib + 1 < len(b) and b[ib + 1][0] <= t: ib += 1; cb = b[ib]
+        da = ca[1] if ca else None; db = cb[1] if cb else None
+        if ca and cb and ca[3] != cb[3]: worlddiff += 1
+        if da == db: same += 1; continue
+        ta = ca[2] if ca else '-'; tb = cb[2] if cb else '-'
+        if potalone(ta) or potalone(tb):
+            diff_pa += 1; pushes[(ta if potalone(ta) else tb).split(':ALONE')[0].split(':WORLD')[0].split(':HAND')[0]] += 1
+        else:
+            diff_other += 1
+            if len(others) < 40: others.append(f'   tick {t} {i}: line drawn {da} [{ta}], trial drawn {db} [{tb}]')
+print(f'BAR 7: (thing, tick) rows compared (every tick either tree wrote a row for the thing): the same drawn place {same}; differ {diff_pa + diff_other}: of a pot going alone {diff_pa}, of anything else {diff_other}; rows whose WORLD place differs {worlddiff}')
+print(f'BAR 7: the rows that differ, by push (kind:seat:mvFirst): {dict(sorted(pushes.items(), key=lambda x: int(x[0].split(":")[2])))}')
+for o in others: print(o)
+# bar 5, on the trial: every piece of a pot going alone
+def f3(t): return tuple(float(x) for x in t)
+def far(a, b): return sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5
+for name, M in (('line', ml), ('trial', mt)):
+    n = 0; bad = []; worst_back = 0.0; worst_more = -1e9; ends = 0; endworst = 0.0; per = collections.defaultdict(lambda: [0, 0.0, -1e9, 0.0])
+    for i, rows in M.items():
+        k = 0
+        while k < len(rows):
+            if not potalone(rows[k][2]) or rows[k][1][0] == 'gone': k += 1; continue
+            push = ':'.join(rows[k][2].split(':')[:3])
+            # a way: from the first row drawn off the world's place to the first row drawn at it again
+            if far(f3(rows[k][1]), f3(rows[k][3])) <= 1e-6: k += 1; continue
+            j = k; maxstep = 0.0; prev = 0.0
+            while j < len(rows) and rows[j][1][0] != 'gone' and far(f3(rows[j][1]), f3(rows[j][3])) > 1e-6:
+                s = float(rows[j][5]) if rows[j][5] != '-' else 0.0
+                maxstep = max(maxstep, s); prev = s; j += 1
+            if j >= len(rows) or rows[j][1][0] == 'gone': bad.append(f'{i}: off the world\'s place from tick {rows[k][0]} and never drawn back at it'); k = j + 1; continue
+            back = float(rows[j][5]) if rows[j][5] != '-' else 0.0
+            n += 1; worst_back = max(worst_back, back); worst_more = max(worst_more, back - maxstep)
+            # the end: the last row of the thing before its next way: drawn at the world's place
+            e = far(f3(rows[j][1]), f3(rows[j][3])); endworst = max(endworst, e)
+            p = per[push]; p[0] += 1; p[1] = max(p[1], back); p[2] = max(p[2], back - maxstep); p[3] = max(p[3], e)
+            k = j + 1
+    print(f'BAR 5 on the {name}: ways of a pot\'s piece going alone drawn off the world\'s place and back: {n}; never back: {len(bad)}; the step on the tick it is drawn back at the world\'s place: {worst_back:.4f} mm at the most, and at the most {worst_more:.4f} mm more than that way\'s largest drawn step; drawn off the world\'s place on that tick by {endworst * 1000:.4f} mm at the most')
+    for push, p in sorted(per.items(), key=lambda x: int(x[0].split(':')[2])): print(f'   {push}: {p[0]} pieces; back step {p[1]:.4f} mm at the most; {p[2]:.4f} mm more than the way\'s largest; off the world\'s by {p[3] * 1000:.4f} mm')
+    for b in bad[:10]: print('   ' + b)
+# bar 9
+print('BAR 9 line :', grab(L, '9').split('BAR 9: ')[1]); print('BAR 9 trial:', grab(T, '9').split('BAR 9: ')[1])

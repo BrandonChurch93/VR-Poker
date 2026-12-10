@@ -1,0 +1,27 @@
+HEAD aef3b0181bdb6a344c1a5db37426865d429a6946 changes 0 (the probe tests/zz_potbars.test.ts untracked beside)
+PROBE /home/user/probes/zz_potbars.test.ts sha256 4c47a23b9e207885a4be595896c5592bc5f16c180a95ec5fd592d068cbc1cafa
+COMMAND ZZ_SEED=2 ZZ_W0=15662 ZZ_W1=15800 ZZ_OUT=/home/user/prints/b5513.2.potbars.line.aef3b018.s2.moves.txt ZZ_OVER=/home/user/prints/b5513.2.potbars.line.aef3b018.s2.over.txt ZZ_SUM=/home/user/prints/b5513.2.potbars.line.aef3b018.s2.sum.txt NO_COLOR=1 npx vitest run --project unit tests/zz_potbars.test.ts   (by /tmp/probe.sh zz_potbars /home/user/prints/b5513.2.potbars.line.aef3b018.s2.raw.txt ZZ_SEED=2 ZZ_W0=15662 ZZ_W1=15800 ZZ_OUT=/home/user/prints/b5513.2.potbars.line.aef3b018.s2.moves.txt ZZ_OVER=/home/user/prints/b5513.2.potbars.line.aef3b018.s2.over.txt ZZ_SUM=/home/user/prints/b5513.2.potbars.line.aef3b018.s2.sum.txt)
+START 5:25:58 PM free 4693 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_potbars.test.ts > zz potbars > rough, night.first seed 2, the three men built, as drawn
+ZZBARS seed 2 HEAD-independent: the list the list read; ticks stepped 71632, last tick 71632, over true
+ZZBARS seed 2 BAR 6: happenings 1009, sha256 bd6fc3f636397212dc14f35649d0f6cf6271548526319253bb83caa17b53cbd7; things' rows (place, turn, where, holder, every thing every tick) 10666704, sha256 9a08446134cafdd2cd5b3af4c1a2d5a19900416899693872ee0e8167b1d4e23a
+ZZBARS seed 2 BAR 4b: drawn steps read 10593224 (every thing drawn on two ticks running); over 50 mm: 1198; over 60 mm: 0
+ZZBARS seed 2 BAR 7: rows of money (stack, roll, bill) whose drawn or world place changed: 18510
+ZZBARS seed 2 BAR 9: the table's draw, ms a tick: the whole night 71632 ticks, sum 79938.2, mean 1.1160, max 47.344; ticks 15662..15800: 139 ticks, sum 72.7, mean 0.5232, max 1.345. Headset: UNKNOWN
+
+ ✓ |unit| tests/zz_potbars.test.ts (1 test) 240663ms
+     ✓ rough, night.first seed 2, the three men built, as drawn  240661ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:25:59
+   Duration  243.40s (transform 2.13s, setup 0ms, import 2.56s, tests 240.66s, environment 0ms)
+
+EXIT 0
+END 5:30:02 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+PROBE DONE

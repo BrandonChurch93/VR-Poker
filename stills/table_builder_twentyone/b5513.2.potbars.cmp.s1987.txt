@@ -1,0 +1,55 @@
+=== seed 1987: line aef3b018 against trial 34cd2458 ===
+BAR 6 line : happenings 1740, sha256 4dcd2db9f15b1789f021f4f32529323f011f8f4e62ce018f926e4ecee16d3626; things' rows (place, turn, where, holder, every thing every tick) 23604023, sha256 8bbd0253d438cfe83aebad965b9723c894e97bce4fd7b1eb801fb7f6582ec941
+BAR 6 trial: happenings 1740, sha256 4dcd2db9f15b1789f021f4f32529323f011f8f4e62ce018f926e4ecee16d3626; things' rows (place, turn, where, holder, every thing every tick) 23604023, sha256 8bbd0253d438cfe83aebad965b9723c894e97bce4fd7b1eb801fb7f6582ec941
+BAR 6: happenings sha256 THE SAME; things sha256 THE SAME
+BAR 4b line : drawn steps read 23296241 (every thing drawn on two ticks running); over 50 mm: 2278; over 60 mm: 25
+BAR 4b trial: drawn steps read 23296241 (every thing drawn on two ticks running); over 50 mm: 2278; over 60 mm: 25
+BAR 4b: drawn steps over 50 mm, line 2278, trial 2278; the same step (tick, thing, mm to 0.001) on both: 2278; only on the line: 0; only on the trial: 0
+BAR 4b: over 50 mm by kind, line {'glass': 478, 'stack': 218, 'card': 1582}; trial {'glass': 478, 'stack': 218, 'card': 1582}
+BAR 4b: over 60 mm, line 25, trial 25
+BAR 7: rows written (a money thing whose drawn or world place changed), line 38536, trial 34581; things 184 and 184
+BAR 7: (thing, tick) rows compared (every tick either tree wrote a row for the thing): the same drawn place 30543; differ 7993: of a pot going alone 7993, of anything else 0; rows whose WORLD place differs 0
+BAR 7: the rows that differ, by push (kind:seat:mvFirst): {'pot:Donnie:12733': 222, 'pot:Sal:30350': 341, 'pot:Donnie:32878': 81, 'pot:Sal:40540': 1246, 'pot:Donnie:51583': 707, 'pot:Sal:57140': 629, 'pot:Donnie:62750': 1190, 'pot:Sal:67983': 628, 'pot:Sal:73248': 593, 'pot:Sal:79895': 643, 'pot:Sal:85759': 495, 'pot:Sal:94698': 260, 'pot:Donnie:99002': 272, 'pot:Sal:108358': 260, 'pot:Donnie:112414': 339, 'pot:Donnie:121438': 87}
+BAR 5 on the line: ways of a pot's piece going alone drawn off the world's place and back: 265; never back: 1; the step on the tick it is drawn back at the world's place: 27.7448 mm at the most, and at the most -18.5915 mm more than that way's largest drawn step; drawn off the world's place on that tick by 0.0000 mm at the most
+   pot:Donnie:12733: 10 pieces; back step 0.0000 mm at the most; -45.7861 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:30350: 13 pieces; back step 0.0000 mm at the most; -45.7125 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:32878: 5 pieces; back step 0.0000 mm at the most; -45.7818 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:40540: 34 pieces; back step 0.0000 mm at the most; -45.9734 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:51583: 24 pieces; back step 0.0000 mm at the most; -39.5156 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:57140: 20 pieces; back step 27.7448 mm at the most; -18.5915 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:62750: 36 pieces; back step 0.0000 mm at the most; -44.5440 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:67983: 20 pieces; back step 26.6872 mm at the most; -20.1459 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:73248: 18 pieces; back step 0.0000 mm at the most; -45.7779 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:79895: 20 pieces; back step 0.0000 mm at the most; -46.1420 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:85759: 16 pieces; back step 0.0000 mm at the most; -46.4093 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:94698: 10 pieces; back step 0.0000 mm at the most; -46.5093 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:99002: 11 pieces; back step 0.0000 mm at the most; -45.0748 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:108358: 10 pieces; back step 0.0000 mm at the most; -46.3656 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:112414: 13 pieces; back step 0.0000 mm at the most; -45.5926 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:121438: 5 pieces; back step 0.0000 mm at the most; -45.6205 mm more than the way's largest; off the world's by 0.0000 mm
+   stack.Vince.19: off the world's place from tick 73253 and never drawn back at it
+BAR 5 on the trial: ways of a pot's piece going alone drawn off the world's place and back: 265; never back: 1; the step on the tick it is drawn back at the world's place: 27.7448 mm at the most, and at the most -19.0605 mm more than that way's largest drawn step; drawn off the world's place on that tick by 0.0000 mm at the most
+   pot:Donnie:12733: 10 pieces; back step 0.0000 mm at the most; -45.7861 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:30350: 13 pieces; back step 0.0000 mm at the most; -45.7125 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:32878: 5 pieces; back step 0.0000 mm at the most; -45.7818 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:40540: 34 pieces; back step 0.0000 mm at the most; -45.9734 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:51583: 24 pieces; back step 0.0000 mm at the most; -39.5156 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:57140: 20 pieces; back step 27.7448 mm at the most; -19.0605 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:62750: 36 pieces; back step 0.0000 mm at the most; -44.7752 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:67983: 20 pieces; back step 26.6872 mm at the most; -20.1459 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:73248: 18 pieces; back step 0.0000 mm at the most; -46.1048 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:79895: 20 pieces; back step 0.0000 mm at the most; -46.1420 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:85759: 16 pieces; back step 0.0000 mm at the most; -46.4093 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:94698: 10 pieces; back step 0.0000 mm at the most; -46.5093 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:99002: 11 pieces; back step 0.0000 mm at the most; -45.0748 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:108358: 10 pieces; back step 0.0000 mm at the most; -46.3656 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:112414: 13 pieces; back step 0.0000 mm at the most; -45.5926 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:121438: 5 pieces; back step 0.0000 mm at the most; -45.6205 mm more than the way's largest; off the world's by 0.0000 mm
+   stack.Vince.19: off the world's place from tick 73265 and never drawn back at it
+BAR 9 line : the table's draw, ms a tick: the whole night 122309 ticks, sum 138586.4, mean 1.1331, max 49.552; ticks 62751..62890: 140 ticks, sum 141.5, mean 1.0110, max 2.111. Headset: UNKNOWN
+BAR 9 trial: the table's draw, ms a tick: the whole night 122309 ticks, sum 143205.2, mean 1.1708, max 32.568; ticks 62751..62890: 140 ticks, sum 173.6, mean 1.2401, max 15.531. Headset: UNKNOWN
+NOTE ON "never back: 1" (stack.Vince.19, push pot:Sal:73248, on the line and on the trial alike): read from the
+.moves.txt rows by `awk -F'\t' '$2=="stack.Vince.19" && $1>=73240'`: its last row (tick 73294, the world at rest)
+has the drawn place x -0.269327 m and the world's x -0.269328 m, y and z the same: one unit in the sixth decimal
+of a metre, 0.001 mm as printed. My compare is of the printed strings, so it counts that as never back. The true
+gap is under 0.002 mm and is NOT READ finer; it is the same on the line, so it is not the trial's.

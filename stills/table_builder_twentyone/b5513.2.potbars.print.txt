@@ -1,0 +1,179 @@
+B5513 (2): bars 4 (second half), 5, 6, 7 and 9 of the pot's one-tick trial, by the second table's builder's own road.
+Written 5:45:51 PM MT, Dec 9 2026. Every number MEASURED by the commands below, MINE,
+NOT CAST by the first table. Headset: UNKNOWN against every ms. No bar moved, no test changed, nothing built.
+
+THE ROAD: one untracked probe (zz_potbars.test.ts, beside this print as zz_potbars.test.ts.txt), taken out
+again after each run; the three men built from the rough files and drawn before the table on every tick;
+night.first to its end by the made-up player; one run a tree a seed, nothing beside it. The trial is
+34cd2458c015fe6b85148fad5c8ae075420e8179; the line is aef3b0181bdb6a344c1a5db37426865d429a6946 (the trial's
+test commit, src of b9900872). Compared by potbars_cmp.py (beside this print as potbars_cmp.py.txt).
+
+NOT READ: BAR 8 (tsc, the group tests/table., the joiner's three, the WeakMap count): not run by me.
+NOT READ: tests/table.loosesteps and tests/table.fansteps on the trial: bar 4's second half is read here by
+my own road (every thing drawn on two ticks running), not by those rows' own classing.
+BAR 9: one run each, mean and largest only; my window is the push's ticks, not the first builder's.
+LOCAL, NOT PUSHED (large): the .moves.txt and .over.txt files of each run, in /home/user/prints.
+
+=== RUN trial.34cd2458.s2 ===
+HEAD 34cd2458c015fe6b85148fad5c8ae075420e8179 changes 0 (the probe tests/zz_potbars.test.ts untracked beside)
+PROBE /home/user/probes/zz_potbars.test.ts sha256 4c47a23b9e207885a4be595896c5592bc5f16c180a95ec5fd592d068cbc1cafa
+COMMAND ZZ_SEED=2 ZZ_W0=15662 ZZ_W1=15800 ZZ_OUT=/home/user/prints/b5513.2.potbars.trial.34cd2458.s2.moves.txt ZZ_OVER=/home/user/prints/b5513.2.potbars.trial.34cd2458.s2.over.txt ZZ_SUM=/home/user/prints/b5513.2.potbars.trial.34cd2458.s2.sum.txt NO_COLOR=1 npx vitest run --project unit tests/zz_potbars.test.ts   (by /tmp/probe.sh zz_potbars /home/user/prints/b5513.2.potbars.trial.34cd2458.s2.raw.txt ZZ_SEED=2 ZZ_W0=15662 ZZ_W1=15800 ZZ_OUT=/home/user/prints/b5513.2.potbars.trial.34cd2458.s2.moves.txt ZZ_OVER=/home/user/prints/b5513.2.potbars.trial.34cd2458.s2.over.txt ZZ_SUM=/home/user/prints/b5513.2.potbars.trial.34cd2458.s2.sum.txt)
+START 5:21:49 PM free 4702 MB
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Duration  242.00s (transform 2.16s, setup 0ms, import 2.60s, tests 239.22s, environment 0ms)
+EXIT 0
+END 5:25:52 PM
+after: changes 0, zz 0
+PROBE DONE
+--- its sums (/home/user/prints/b5513.2.potbars.trial.34cd2458.s2.sum.txt) ---
+ZZBARS seed 2 HEAD-independent: the list the list read; ticks stepped 71632, last tick 71632, over true
+ZZBARS seed 2 BAR 6: happenings 1009, sha256 bd6fc3f636397212dc14f35649d0f6cf6271548526319253bb83caa17b53cbd7; things' rows (place, turn, where, holder, every thing every tick) 10666704, sha256 9a08446134cafdd2cd5b3af4c1a2d5a19900416899693872ee0e8167b1d4e23a
+ZZBARS seed 2 BAR 4b: drawn steps read 10593224 (every thing drawn on two ticks running); over 50 mm: 1198; over 60 mm: 0
+ZZBARS seed 2 BAR 7: rows of money (stack, roll, bill) whose drawn or world place changed: 16986
+ZZBARS seed 2 BAR 9: the table's draw, ms a tick: the whole night 71632 ticks, sum 77901.2, mean 1.0875, max 26.353; ticks 15662..15800: 139 ticks, sum 70.0, mean 0.5037, max 1.824. Headset: UNKNOWN
+
+=== RUN line.aef3b018.s2 ===
+HEAD aef3b0181bdb6a344c1a5db37426865d429a6946 changes 0 (the probe tests/zz_potbars.test.ts untracked beside)
+PROBE /home/user/probes/zz_potbars.test.ts sha256 4c47a23b9e207885a4be595896c5592bc5f16c180a95ec5fd592d068cbc1cafa
+COMMAND ZZ_SEED=2 ZZ_W0=15662 ZZ_W1=15800 ZZ_OUT=/home/user/prints/b5513.2.potbars.line.aef3b018.s2.moves.txt ZZ_OVER=/home/user/prints/b5513.2.potbars.line.aef3b018.s2.over.txt ZZ_SUM=/home/user/prints/b5513.2.potbars.line.aef3b018.s2.sum.txt NO_COLOR=1 npx vitest run --project unit tests/zz_potbars.test.ts   (by /tmp/probe.sh zz_potbars /home/user/prints/b5513.2.potbars.line.aef3b018.s2.raw.txt ZZ_SEED=2 ZZ_W0=15662 ZZ_W1=15800 ZZ_OUT=/home/user/prints/b5513.2.potbars.line.aef3b018.s2.moves.txt ZZ_OVER=/home/user/prints/b5513.2.potbars.line.aef3b018.s2.over.txt ZZ_SUM=/home/user/prints/b5513.2.potbars.line.aef3b018.s2.sum.txt)
+START 5:25:58 PM free 4693 MB
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Duration  243.40s (transform 2.13s, setup 0ms, import 2.56s, tests 240.66s, environment 0ms)
+EXIT 0
+END 5:30:02 PM
+after: changes 0, zz 0
+PROBE DONE
+--- its sums (/home/user/prints/b5513.2.potbars.line.aef3b018.s2.sum.txt) ---
+ZZBARS seed 2 HEAD-independent: the list the list read; ticks stepped 71632, last tick 71632, over true
+ZZBARS seed 2 BAR 6: happenings 1009, sha256 bd6fc3f636397212dc14f35649d0f6cf6271548526319253bb83caa17b53cbd7; things' rows (place, turn, where, holder, every thing every tick) 10666704, sha256 9a08446134cafdd2cd5b3af4c1a2d5a19900416899693872ee0e8167b1d4e23a
+ZZBARS seed 2 BAR 4b: drawn steps read 10593224 (every thing drawn on two ticks running); over 50 mm: 1198; over 60 mm: 0
+ZZBARS seed 2 BAR 7: rows of money (stack, roll, bill) whose drawn or world place changed: 18510
+ZZBARS seed 2 BAR 9: the table's draw, ms a tick: the whole night 71632 ticks, sum 79938.2, mean 1.1160, max 47.344; ticks 15662..15800: 139 ticks, sum 72.7, mean 0.5232, max 1.345. Headset: UNKNOWN
+
+=== RUN trial.34cd2458.s1987 ===
+HEAD 34cd2458c015fe6b85148fad5c8ae075420e8179 changes 0 (the probe tests/zz_potbars.test.ts untracked beside)
+PROBE /home/user/probes/zz_potbars.test.ts sha256 4c47a23b9e207885a4be595896c5592bc5f16c180a95ec5fd592d068cbc1cafa
+COMMAND ZZ_SEED=1987 ZZ_W0=62751 ZZ_W1=62890 ZZ_OUT=/home/user/prints/b5513.2.potbars.trial.34cd2458.s1987.moves.txt ZZ_OVER=/home/user/prints/b5513.2.potbars.trial.34cd2458.s1987.over.txt ZZ_SUM=/home/user/prints/b5513.2.potbars.trial.34cd2458.s1987.sum.txt NO_COLOR=1 npx vitest run --project unit tests/zz_potbars.test.ts   (by /tmp/probe.sh zz_potbars /home/user/prints/b5513.2.potbars.trial.34cd2458.s1987.raw.txt ZZ_SEED=1987 ZZ_W0=62751 ZZ_W1=62890 ZZ_OUT=/home/user/prints/b5513.2.potbars.trial.34cd2458.s1987.moves.txt ZZ_OVER=/home/user/prints/b5513.2.potbars.trial.34cd2458.s1987.over.txt ZZ_SUM=/home/user/prints/b5513.2.potbars.trial.34cd2458.s1987.sum.txt)
+START 5:30:04 PM free 4700 MB
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Duration  444.04s (transform 2.04s, setup 0ms, import 2.43s, tests 441.44s, environment 0ms)
+EXIT 0
+END 5:37:29 PM
+after: changes 0, zz 0
+PROBE DONE
+--- its sums (/home/user/prints/b5513.2.potbars.trial.34cd2458.s1987.sum.txt) ---
+ZZBARS seed 1987 HEAD-independent: the list the list read; ticks stepped 122309, last tick 122309, over true
+ZZBARS seed 1987 BAR 6: happenings 1740, sha256 4dcd2db9f15b1789f021f4f32529323f011f8f4e62ce018f926e4ecee16d3626; things' rows (place, turn, where, holder, every thing every tick) 23604023, sha256 8bbd0253d438cfe83aebad965b9723c894e97bce4fd7b1eb801fb7f6582ec941
+ZZBARS seed 1987 BAR 4b: drawn steps read 23296241 (every thing drawn on two ticks running); over 50 mm: 2278; over 60 mm: 25
+ZZBARS seed 1987 BAR 7: rows of money (stack, roll, bill) whose drawn or world place changed: 34581
+ZZBARS seed 1987 BAR 9: the table's draw, ms a tick: the whole night 122309 ticks, sum 143205.2, mean 1.1708, max 32.568; ticks 62751..62890: 140 ticks, sum 173.6, mean 1.2401, max 15.531. Headset: UNKNOWN
+
+=== RUN line.aef3b018.s1987 ===
+HEAD aef3b0181bdb6a344c1a5db37426865d429a6946 changes 0 (the probe tests/zz_potbars.test.ts untracked beside)
+PROBE /home/user/probes/zz_potbars.test.ts sha256 4c47a23b9e207885a4be595896c5592bc5f16c180a95ec5fd592d068cbc1cafa
+COMMAND ZZ_SEED=1987 ZZ_W0=62751 ZZ_W1=62890 ZZ_OUT=/home/user/prints/b5513.2.potbars.line.aef3b018.s1987.moves.txt ZZ_OVER=/home/user/prints/b5513.2.potbars.line.aef3b018.s1987.over.txt ZZ_SUM=/home/user/prints/b5513.2.potbars.line.aef3b018.s1987.sum.txt NO_COLOR=1 npx vitest run --project unit tests/zz_potbars.test.ts   (by /tmp/probe.sh zz_potbars /home/user/prints/b5513.2.potbars.line.aef3b018.s1987.raw.txt ZZ_SEED=1987 ZZ_W0=62751 ZZ_W1=62890 ZZ_OUT=/home/user/prints/b5513.2.potbars.line.aef3b018.s1987.moves.txt ZZ_OVER=/home/user/prints/b5513.2.potbars.line.aef3b018.s1987.over.txt ZZ_SUM=/home/user/prints/b5513.2.potbars.line.aef3b018.s1987.sum.txt)
+START 5:37:36 PM free 4688 MB
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Duration  431.88s (transform 2.05s, setup 0ms, import 2.46s, tests 429.25s, environment 0ms)
+EXIT 0
+END 5:44:49 PM
+after: changes 0, zz 0
+PROBE DONE
+--- its sums (/home/user/prints/b5513.2.potbars.line.aef3b018.s1987.sum.txt) ---
+ZZBARS seed 1987 HEAD-independent: the list the list read; ticks stepped 122309, last tick 122309, over true
+ZZBARS seed 1987 BAR 6: happenings 1740, sha256 4dcd2db9f15b1789f021f4f32529323f011f8f4e62ce018f926e4ecee16d3626; things' rows (place, turn, where, holder, every thing every tick) 23604023, sha256 8bbd0253d438cfe83aebad965b9723c894e97bce4fd7b1eb801fb7f6582ec941
+ZZBARS seed 1987 BAR 4b: drawn steps read 23296241 (every thing drawn on two ticks running); over 50 mm: 2278; over 60 mm: 25
+ZZBARS seed 1987 BAR 7: rows of money (stack, roll, bill) whose drawn or world place changed: 38536
+ZZBARS seed 1987 BAR 9: the table's draw, ms a tick: the whole night 122309 ticks, sum 138586.4, mean 1.1331, max 49.552; ticks 62751..62890: 140 ticks, sum 141.5, mean 1.0110, max 2.111. Headset: UNKNOWN
+
+=== COMPARE seed 2: python3 /tmp/potbars_cmp.py 2 /home/user/prints/b5513.2.potbars.line.aef3b018.s2 /home/user/prints/b5513.2.potbars.trial.34cd2458.s2 ===
+=== seed 2: line aef3b018 against trial 34cd2458 ===
+BAR 6 line : happenings 1009, sha256 bd6fc3f636397212dc14f35649d0f6cf6271548526319253bb83caa17b53cbd7; things' rows (place, turn, where, holder, every thing every tick) 10666704, sha256 9a08446134cafdd2cd5b3af4c1a2d5a19900416899693872ee0e8167b1d4e23a
+BAR 6 trial: happenings 1009, sha256 bd6fc3f636397212dc14f35649d0f6cf6271548526319253bb83caa17b53cbd7; things' rows (place, turn, where, holder, every thing every tick) 10666704, sha256 9a08446134cafdd2cd5b3af4c1a2d5a19900416899693872ee0e8167b1d4e23a
+BAR 6: happenings sha256 THE SAME; things sha256 THE SAME
+BAR 4b line : drawn steps read 10593224 (every thing drawn on two ticks running); over 50 mm: 1198; over 60 mm: 0
+BAR 4b trial: drawn steps read 10593224 (every thing drawn on two ticks running); over 50 mm: 1198; over 60 mm: 0
+BAR 4b: drawn steps over 50 mm, line 1198, trial 1198; the same step (tick, thing, mm to 0.001) on both: 1198; only on the line: 0; only on the trial: 0
+BAR 4b: over 50 mm by kind, line {'stack': 102, 'glass': 328, 'card': 768}; trial {'stack': 102, 'glass': 328, 'card': 768}
+BAR 4b: over 60 mm, line 0, trial 0
+BAR 7: rows written (a money thing whose drawn or world place changed), line 18510, trial 16986; things 99 and 99
+BAR 7: (thing, tick) rows compared (every tick either tree wrote a row for the thing): the same drawn place 15498; differ 3012: of a pot going alone 3012, of anything else 0; rows whose WORLD place differs 0
+BAR 7: the rows that differ, by push (kind:seat:mvFirst): {'pot:Sal:15661': 1257, 'pot:Donnie:22566': 350, 'pot:Vince:39358': 453, 'pot:Donnie:48457': 379, 'pot:Vince:52359': 273, 'pot:Donnie:62147': 300}
+BAR 5 on the line: ways of a pot's piece going alone drawn off the world's place and back: 103; never back: 0; the step on the tick it is drawn back at the world's place: 0.0000 mm at the most, and at the most -44.5095 mm more than that way's largest drawn step; drawn off the world's place on that tick by 0.0000 mm at the most
+   pot:Sal:15661: 34 pieces; back step 0.0000 mm at the most; -45.2282 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:22566: 14 pieces; back step 0.0000 mm at the most; -44.5095 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Vince:39358: 17 pieces; back step 0.0000 mm at the most; -44.9418 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:48457: 15 pieces; back step 0.0000 mm at the most; -45.1116 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Vince:52359: 11 pieces; back step 0.0000 mm at the most; -45.2481 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:62147: 12 pieces; back step 0.0000 mm at the most; -44.9099 mm more than the way's largest; off the world's by 0.0000 mm
+BAR 5 on the trial: ways of a pot's piece going alone drawn off the world's place and back: 103; never back: 0; the step on the tick it is drawn back at the world's place: 0.0000 mm at the most, and at the most -44.5095 mm more than that way's largest drawn step; drawn off the world's place on that tick by 0.0000 mm at the most
+   pot:Sal:15661: 34 pieces; back step 0.0000 mm at the most; -45.2282 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:22566: 14 pieces; back step 0.0000 mm at the most; -44.5095 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Vince:39358: 17 pieces; back step 0.0000 mm at the most; -44.9418 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:48457: 15 pieces; back step 0.0000 mm at the most; -45.1116 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Vince:52359: 11 pieces; back step 0.0000 mm at the most; -45.2481 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:62147: 12 pieces; back step 0.0000 mm at the most; -44.9099 mm more than the way's largest; off the world's by 0.0000 mm
+BAR 9 line : the table's draw, ms a tick: the whole night 71632 ticks, sum 79938.2, mean 1.1160, max 47.344; ticks 15662..15800: 139 ticks, sum 72.7, mean 0.5232, max 1.345. Headset: UNKNOWN
+BAR 9 trial: the table's draw, ms a tick: the whole night 71632 ticks, sum 77901.2, mean 1.0875, max 26.353; ticks 15662..15800: 139 ticks, sum 70.0, mean 0.5037, max 1.824. Headset: UNKNOWN
+
+=== COMPARE seed 1987: python3 /tmp/potbars_cmp.py 1987 /home/user/prints/b5513.2.potbars.line.aef3b018.s1987 /home/user/prints/b5513.2.potbars.trial.34cd2458.s1987 ===
+=== seed 1987: line aef3b018 against trial 34cd2458 ===
+BAR 6 line : happenings 1740, sha256 4dcd2db9f15b1789f021f4f32529323f011f8f4e62ce018f926e4ecee16d3626; things' rows (place, turn, where, holder, every thing every tick) 23604023, sha256 8bbd0253d438cfe83aebad965b9723c894e97bce4fd7b1eb801fb7f6582ec941
+BAR 6 trial: happenings 1740, sha256 4dcd2db9f15b1789f021f4f32529323f011f8f4e62ce018f926e4ecee16d3626; things' rows (place, turn, where, holder, every thing every tick) 23604023, sha256 8bbd0253d438cfe83aebad965b9723c894e97bce4fd7b1eb801fb7f6582ec941
+BAR 6: happenings sha256 THE SAME; things sha256 THE SAME
+BAR 4b line : drawn steps read 23296241 (every thing drawn on two ticks running); over 50 mm: 2278; over 60 mm: 25
+BAR 4b trial: drawn steps read 23296241 (every thing drawn on two ticks running); over 50 mm: 2278; over 60 mm: 25
+BAR 4b: drawn steps over 50 mm, line 2278, trial 2278; the same step (tick, thing, mm to 0.001) on both: 2278; only on the line: 0; only on the trial: 0
+BAR 4b: over 50 mm by kind, line {'glass': 478, 'stack': 218, 'card': 1582}; trial {'glass': 478, 'stack': 218, 'card': 1582}
+BAR 4b: over 60 mm, line 25, trial 25
+BAR 7: rows written (a money thing whose drawn or world place changed), line 38536, trial 34581; things 184 and 184
+BAR 7: (thing, tick) rows compared (every tick either tree wrote a row for the thing): the same drawn place 30543; differ 7993: of a pot going alone 7993, of anything else 0; rows whose WORLD place differs 0
+BAR 7: the rows that differ, by push (kind:seat:mvFirst): {'pot:Donnie:12733': 222, 'pot:Sal:30350': 341, 'pot:Donnie:32878': 81, 'pot:Sal:40540': 1246, 'pot:Donnie:51583': 707, 'pot:Sal:57140': 629, 'pot:Donnie:62750': 1190, 'pot:Sal:67983': 628, 'pot:Sal:73248': 593, 'pot:Sal:79895': 643, 'pot:Sal:85759': 495, 'pot:Sal:94698': 260, 'pot:Donnie:99002': 272, 'pot:Sal:108358': 260, 'pot:Donnie:112414': 339, 'pot:Donnie:121438': 87}
+BAR 5 on the line: ways of a pot's piece going alone drawn off the world's place and back: 265; never back: 1; the step on the tick it is drawn back at the world's place: 27.7448 mm at the most, and at the most -18.5915 mm more than that way's largest drawn step; drawn off the world's place on that tick by 0.0000 mm at the most
+   pot:Donnie:12733: 10 pieces; back step 0.0000 mm at the most; -45.7861 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:30350: 13 pieces; back step 0.0000 mm at the most; -45.7125 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:32878: 5 pieces; back step 0.0000 mm at the most; -45.7818 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:40540: 34 pieces; back step 0.0000 mm at the most; -45.9734 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:51583: 24 pieces; back step 0.0000 mm at the most; -39.5156 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:57140: 20 pieces; back step 27.7448 mm at the most; -18.5915 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:62750: 36 pieces; back step 0.0000 mm at the most; -44.5440 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:67983: 20 pieces; back step 26.6872 mm at the most; -20.1459 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:73248: 18 pieces; back step 0.0000 mm at the most; -45.7779 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:79895: 20 pieces; back step 0.0000 mm at the most; -46.1420 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:85759: 16 pieces; back step 0.0000 mm at the most; -46.4093 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:94698: 10 pieces; back step 0.0000 mm at the most; -46.5093 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:99002: 11 pieces; back step 0.0000 mm at the most; -45.0748 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:108358: 10 pieces; back step 0.0000 mm at the most; -46.3656 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:112414: 13 pieces; back step 0.0000 mm at the most; -45.5926 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:121438: 5 pieces; back step 0.0000 mm at the most; -45.6205 mm more than the way's largest; off the world's by 0.0000 mm
+   stack.Vince.19: off the world's place from tick 73253 and never drawn back at it
+BAR 5 on the trial: ways of a pot's piece going alone drawn off the world's place and back: 265; never back: 1; the step on the tick it is drawn back at the world's place: 27.7448 mm at the most, and at the most -19.0605 mm more than that way's largest drawn step; drawn off the world's place on that tick by 0.0000 mm at the most
+   pot:Donnie:12733: 10 pieces; back step 0.0000 mm at the most; -45.7861 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:30350: 13 pieces; back step 0.0000 mm at the most; -45.7125 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:32878: 5 pieces; back step 0.0000 mm at the most; -45.7818 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:40540: 34 pieces; back step 0.0000 mm at the most; -45.9734 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:51583: 24 pieces; back step 0.0000 mm at the most; -39.5156 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:57140: 20 pieces; back step 27.7448 mm at the most; -19.0605 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:62750: 36 pieces; back step 0.0000 mm at the most; -44.7752 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:67983: 20 pieces; back step 26.6872 mm at the most; -20.1459 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:73248: 18 pieces; back step 0.0000 mm at the most; -46.1048 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:79895: 20 pieces; back step 0.0000 mm at the most; -46.1420 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:85759: 16 pieces; back step 0.0000 mm at the most; -46.4093 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:94698: 10 pieces; back step 0.0000 mm at the most; -46.5093 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:99002: 11 pieces; back step 0.0000 mm at the most; -45.0748 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Sal:108358: 10 pieces; back step 0.0000 mm at the most; -46.3656 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:112414: 13 pieces; back step 0.0000 mm at the most; -45.5926 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:121438: 5 pieces; back step 0.0000 mm at the most; -45.6205 mm more than the way's largest; off the world's by 0.0000 mm
+   stack.Vince.19: off the world's place from tick 73265 and never drawn back at it
+BAR 9 line : the table's draw, ms a tick: the whole night 122309 ticks, sum 138586.4, mean 1.1331, max 49.552; ticks 62751..62890: 140 ticks, sum 141.5, mean 1.0110, max 2.111. Headset: UNKNOWN
+BAR 9 trial: the table's draw, ms a tick: the whole night 122309 ticks, sum 143205.2, mean 1.1708, max 32.568; ticks 62751..62890: 140 ticks, sum 173.6, mean 1.2401, max 15.531. Headset: UNKNOWN
+NOTE ON "never back: 1" (stack.Vince.19, push pot:Sal:73248, on the line and on the trial alike): read from the
+.moves.txt rows by `awk -F'\t' '$2=="stack.Vince.19" && $1>=73240'`: its last row (tick 73294, the world at rest)
+has the drawn place x -0.269327 m and the world's x -0.269328 m, y and z the same: one unit in the sixth decimal
+of a metre, 0.001 mm as printed. My compare is of the printed strings, so it counts that as never back. The true
+gap is under 0.002 mm and is NOT READ finer; it is the same on the line, so it is not the trial's.
+

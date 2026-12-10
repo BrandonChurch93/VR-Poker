@@ -1,0 +1,27 @@
+HEAD aef3b0181bdb6a344c1a5db37426865d429a6946 changes 0 (the probe tests/zz_potbars.test.ts untracked beside)
+PROBE /home/user/probes/zz_potbars.test.ts sha256 4c47a23b9e207885a4be595896c5592bc5f16c180a95ec5fd592d068cbc1cafa
+COMMAND ZZ_SEED=1987 ZZ_W0=62751 ZZ_W1=62890 ZZ_OUT=/home/user/prints/b5513.2.potbars.line.aef3b018.s1987.moves.txt ZZ_OVER=/home/user/prints/b5513.2.potbars.line.aef3b018.s1987.over.txt ZZ_SUM=/home/user/prints/b5513.2.potbars.line.aef3b018.s1987.sum.txt NO_COLOR=1 npx vitest run --project unit tests/zz_potbars.test.ts   (by /tmp/probe.sh zz_potbars /home/user/prints/b5513.2.potbars.line.aef3b018.s1987.raw.txt ZZ_SEED=1987 ZZ_W0=62751 ZZ_W1=62890 ZZ_OUT=/home/user/prints/b5513.2.potbars.line.aef3b018.s1987.moves.txt ZZ_OVER=/home/user/prints/b5513.2.potbars.line.aef3b018.s1987.over.txt ZZ_SUM=/home/user/prints/b5513.2.potbars.line.aef3b018.s1987.sum.txt)
+START 5:37:36 PM free 4688 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_potbars.test.ts > zz potbars > rough, night.first seed 1987, the three men built, as drawn
+ZZBARS seed 1987 HEAD-independent: the list the list read; ticks stepped 122309, last tick 122309, over true
+ZZBARS seed 1987 BAR 6: happenings 1740, sha256 4dcd2db9f15b1789f021f4f32529323f011f8f4e62ce018f926e4ecee16d3626; things' rows (place, turn, where, holder, every thing every tick) 23604023, sha256 8bbd0253d438cfe83aebad965b9723c894e97bce4fd7b1eb801fb7f6582ec941
+ZZBARS seed 1987 BAR 4b: drawn steps read 23296241 (every thing drawn on two ticks running); over 50 mm: 2278; over 60 mm: 25
+ZZBARS seed 1987 BAR 7: rows of money (stack, roll, bill) whose drawn or world place changed: 38536
+ZZBARS seed 1987 BAR 9: the table's draw, ms a tick: the whole night 122309 ticks, sum 138586.4, mean 1.1331, max 49.552; ticks 62751..62890: 140 ticks, sum 141.5, mean 1.0110, max 2.111. Headset: UNKNOWN
+
+ ✓ |unit| tests/zz_potbars.test.ts (1 test) 429246ms
+     ✓ rough, night.first seed 1987, the three men built, as drawn  429244ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:37:37
+   Duration  431.88s (transform 2.05s, setup 0ms, import 2.46s, tests 429.25s, environment 0ms)
+
+EXIT 0
+END 5:44:49 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+PROBE DONE

@@ -1,0 +1,28 @@
+=== seed 2: line aef3b018 against trial 34cd2458 ===
+BAR 6 line : happenings 1009, sha256 bd6fc3f636397212dc14f35649d0f6cf6271548526319253bb83caa17b53cbd7; things' rows (place, turn, where, holder, every thing every tick) 10666704, sha256 9a08446134cafdd2cd5b3af4c1a2d5a19900416899693872ee0e8167b1d4e23a
+BAR 6 trial: happenings 1009, sha256 bd6fc3f636397212dc14f35649d0f6cf6271548526319253bb83caa17b53cbd7; things' rows (place, turn, where, holder, every thing every tick) 10666704, sha256 9a08446134cafdd2cd5b3af4c1a2d5a19900416899693872ee0e8167b1d4e23a
+BAR 6: happenings sha256 THE SAME; things sha256 THE SAME
+BAR 4b line : drawn steps read 10593224 (every thing drawn on two ticks running); over 50 mm: 1198; over 60 mm: 0
+BAR 4b trial: drawn steps read 10593224 (every thing drawn on two ticks running); over 50 mm: 1198; over 60 mm: 0
+BAR 4b: drawn steps over 50 mm, line 1198, trial 1198; the same step (tick, thing, mm to 0.001) on both: 1198; only on the line: 0; only on the trial: 0
+BAR 4b: over 50 mm by kind, line {'stack': 102, 'glass': 328, 'card': 768}; trial {'stack': 102, 'glass': 328, 'card': 768}
+BAR 4b: over 60 mm, line 0, trial 0
+BAR 7: rows written (a money thing whose drawn or world place changed), line 18510, trial 16986; things 99 and 99
+BAR 7: (thing, tick) rows compared (every tick either tree wrote a row for the thing): the same drawn place 15498; differ 3012: of a pot going alone 3012, of anything else 0; rows whose WORLD place differs 0
+BAR 7: the rows that differ, by push (kind:seat:mvFirst): {'pot:Sal:15661': 1257, 'pot:Donnie:22566': 350, 'pot:Vince:39358': 453, 'pot:Donnie:48457': 379, 'pot:Vince:52359': 273, 'pot:Donnie:62147': 300}
+BAR 5 on the line: ways of a pot's piece going alone drawn off the world's place and back: 103; never back: 0; the step on the tick it is drawn back at the world's place: 0.0000 mm at the most, and at the most -44.5095 mm more than that way's largest drawn step; drawn off the world's place on that tick by 0.0000 mm at the most
+   pot:Sal:15661: 34 pieces; back step 0.0000 mm at the most; -45.2282 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:22566: 14 pieces; back step 0.0000 mm at the most; -44.5095 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Vince:39358: 17 pieces; back step 0.0000 mm at the most; -44.9418 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:48457: 15 pieces; back step 0.0000 mm at the most; -45.1116 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Vince:52359: 11 pieces; back step 0.0000 mm at the most; -45.2481 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:62147: 12 pieces; back step 0.0000 mm at the most; -44.9099 mm more than the way's largest; off the world's by 0.0000 mm
+BAR 5 on the trial: ways of a pot's piece going alone drawn off the world's place and back: 103; never back: 0; the step on the tick it is drawn back at the world's place: 0.0000 mm at the most, and at the most -44.5095 mm more than that way's largest drawn step; drawn off the world's place on that tick by 0.0000 mm at the most
+   pot:Sal:15661: 34 pieces; back step 0.0000 mm at the most; -45.2282 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:22566: 14 pieces; back step 0.0000 mm at the most; -44.5095 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Vince:39358: 17 pieces; back step 0.0000 mm at the most; -44.9418 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:48457: 15 pieces; back step 0.0000 mm at the most; -45.1116 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Vince:52359: 11 pieces; back step 0.0000 mm at the most; -45.2481 mm more than the way's largest; off the world's by 0.0000 mm
+   pot:Donnie:62147: 12 pieces; back step 0.0000 mm at the most; -44.9099 mm more than the way's largest; off the world's by 0.0000 mm
+BAR 9 line : the table's draw, ms a tick: the whole night 71632 ticks, sum 79938.2, mean 1.1160, max 47.344; ticks 15662..15800: 139 ticks, sum 72.7, mean 0.5232, max 1.345. Headset: UNKNOWN
+BAR 9 trial: the table's draw, ms a tick: the whole night 71632 ticks, sum 77901.2, mean 1.0875, max 26.353; ticks 15662..15800: 139 ticks, sum 70.0, mean 0.5037, max 1.824. Headset: UNKNOWN

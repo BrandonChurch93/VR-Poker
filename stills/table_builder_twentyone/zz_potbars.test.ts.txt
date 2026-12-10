@@ -1,0 +1,226 @@
+// ZZ probe, never committed (taken out again): the lead's B5513 (2): bar 4's second half, bar 5, bars 6, 7 and the
+// time of bar 9, ONE run a tree a night. Its top is the probe of B5487 (2):
+// pot-on-one-tick trial (test aef3b018, mend 34cd2458). The night as drawn with the three men BUILT (their real
+// givers) and the table, rough; every tick the place each thing is DRAWN at is read from the scene's own
+// objects (the rows of the instanced meshes, or the thing's own object), not from drawnOnMove.
+// Every pot push (things stamped mvKind "pot", by mvSeat and mvFirst) is read from the tick its stamp is first
+// seen until every piece has left in the world and as drawn, has no path and has stood 8 ticks.
+// ZZ_SEED the night's seed; ZZ_OUT the tick-by-tick rows of every push with a piece that goes alone.
+import { writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { stepsOnMove } from "../src/scenes/table/onmove";
+const TDRAW = { ms: 0 };
+import { STEPS } from "../src/scenes/table/handsteps";
+import type { Thing } from "../src/core/world";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+/** B528: no thing goes further than this in a tick, metres. */
+const STEP_MOST_M = 0.06;
+/** The lead's bar for the largest step of all (B785, 4): under this, metres. */
+const LARGEST_UNDER_M = 0.1;
+/** A thing this near a man's hold that itself went over STEP_MOST_M in the tick went with his hand, metres. */
+const WITH_HOLD_M = 0.3;
+
+/** The table's steps over 60 mm in the night of every thing but a man's glass. */
+const TABLE_OVER_MOST = 0;
+/**
+ * A HOLDING LINE, NOT THE BAR (what is asked is 0, as the lead's B832 (3) has it for the fan): the steps over
+ * 60 mm of a man's glass that the table draws in his hand at a sip (draw.ts, carryGlass). MEASURED Dec 5, 2026
+ * on this night, 16: 8 of Donnie's while he sips; 8 of Sal's, of which 6 on the tick his sip is cut by another
+ * action with the glass still up (it is drawn back at its place on the felt at once: the largest, 407.4 mm at
+ * tick 27536, as he calls for the cards). When a glass may be in the hand is the gate's (`mayCarryGlass` of
+ * the holds' builder, ruling B818: it waits for the join's tip); this goes to 0 in the gate's commit or is
+ * said again there with what is left.
+ */
+const GLASS_OVER_MOST = 16;
+/** The three built men and the table of the rough tier, built into one root as the page builds them. */
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  return {
+    // The table's own group: its instanced meshes and the objects of the things that have one are its children.
+    root: (every! as THREE.InstancedMesh).parent as THREE.Object3D,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      const t0 = performance.now();
+      tableSystem.draw!(world, f);
+      TDRAW.ms = performance.now() - t0;
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+
+const SEED = Number(process.env.ZZ_SEED ?? 2);
+const W0 = Number(process.env.ZZ_W0 ?? -1);
+const W1 = Number(process.env.ZZ_W1 ?? -1);
+type V3 = [number, number, number];
+const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+const f6 = (p: readonly number[]) => `${p[0]!.toFixed(6)}\t${p[1]!.toFixed(6)}\t${p[2]!.toFixed(6)}`;
+
+describe("zz potbars", () => {
+  it(`rough, night.first seed ${SEED}, the three men built, as drawn`, async () => {
+    const read = await readTheList();
+    const scene = await sceneOf();
+    const out: string[] = [];
+    const say = (s: string) => { console.log(s); out.push(s); };
+    try {
+      const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+      const world: World = n.engine.world;
+      const m = new THREE.Matrix4();
+      const v = new THREE.Vector3();
+      const many: THREE.InstancedMesh[] = [];
+      const alone = new Map<string, THREE.Object3D>();
+      let before = new Map<string, V3>();
+      const lastRow = new Map<string, string>();
+      const hHap = createHash("sha256");
+      const hThings = createHash("sha256");
+      let nHap = 0;
+      let nThingRows = 0;
+      const moves: string[] = [];
+      const over: string[] = [];
+      let over50 = 0;
+      let over60 = 0;
+      let steps = 0;
+      let ticks = 0;
+      const win = { n: 0, sum: 0, max: 0 };
+      const night = { n: 0, sum: 0, max: 0 };
+      for (let i = 0; i < 400000 && !world.game.over; i++) {
+        n.engine.step(1);
+        const tick = world.tick;
+        const list = world.things.list as Thing[];
+        // Bar 6: the world's lists, before anything is drawn.
+        for (const e of world.game.happenings as unknown[]) { hHap.update(`${tick}|${JSON.stringify(e)}\n`); nHap += 1; }
+        let all = "";
+        for (const t of list) all += `${tick}|${t.id}|${t.p[0]},${t.p[1]},${t.p[2]}|${t.q[0]},${t.q[1]},${t.q[2]},${t.q[3]}|${t.where}|${String(t.heldBy)}\n`;
+        hThings.update(all);
+        nThingRows += list.length;
+        scene.draw(world, SEED);
+        ticks += 1;
+        night.n += 1; night.sum += TDRAW.ms; if (TDRAW.ms > night.max) night.max = TDRAW.ms;
+        if (tick >= W0 && tick <= W1) { win.n += 1; win.sum += TDRAW.ms; if (TDRAW.ms > win.max) win.max = TDRAW.ms; }
+        many.length = 0;
+        for (const o of scene.root.children) {
+          if ((o as THREE.InstancedMesh).isInstancedMesh && Array.isArray(o.userData.rows)) many.push(o as THREE.InstancedMesh);
+          else if (o.name && !alone.has(o.name)) alone.set(o.name, o);
+        }
+        const now = new Map<string, V3>();
+        for (const mesh of many) {
+          if (!mesh.visible) continue;
+          const rows = mesh.userData.rows as string[];
+          for (let r = 0; r < mesh.count; r++) {
+            const id = rows[r];
+            if (!id) continue;
+            mesh.getMatrixAt(r, m);
+            m.premultiply(mesh.matrixWorld);
+            const e = m.elements;
+            if (Math.hypot(e[4]!, e[5]!, e[6]!) <= 0) continue;
+            now.set(id, [e[12]!, e[13]!, e[14]!]);
+          }
+        }
+        for (const t of list) {
+          if (now.has(t.id) || t.where === "away") continue;
+          const o = alone.get(t.id);
+          if (!o || !o.visible) continue;
+          o.getWorldPosition(v);
+          now.set(t.id, [v.x, v.y, v.z]);
+        }
+        for (const t of list) {
+          const at = now.get(t.id);
+          const was = before.get(t.id);
+          let step = -1;
+          if (at && was) {
+            steps += 1;
+            step = far(at, was);
+            if (step > 0.05) {
+              over50 += 1;
+              if (step > 0.06) over60 += 1;
+              over.push(`${tick}\t${t.id}\t${t.kind}\t${(step * 1000).toFixed(3)}\t${String(t.heldBy)}\t${t.where}\t${String(t.data.mvKind ?? "-")}\t${String(t.data.mvSeat ?? "-")}`);
+            }
+          }
+          if (t.kind !== "stack" && t.kind !== "roll" && t.kind !== "bill") continue;
+          const stamped = typeof t.data.mvSeat === "string";
+          let tag = "-";
+          if (stamped) {
+            const on = t.heldBy === null ? stepsOnMove(list, t) : null;
+            tag = `${String(t.data.mvKind)}:${String(t.data.mvSeat)}:${String(t.data.mvFirst)}:${on ? (on.alone === true ? "ALONE" : "HAND") : "WORLD"}${t.data.mvAlone === true ? ":mvAlone" : ""}`;
+          }
+          const drawn = at ? f6(at) : "gone\tgone\tgone";
+          const key = `${drawn}|${t.p[0]},${t.p[1]},${t.p[2]}`;
+          if (lastRow.get(t.id) !== key) {
+            lastRow.set(t.id, key);
+            moves.push(`${tick}\t${t.id}\t${drawn}\t${tag}\t${f6(t.p)}\t${t.data.path ? "path" : "rest"}\t${step < 0 ? "-" : (step * 1000).toFixed(4)}`);
+          }
+        }
+        before = now;
+      }
+      say(`ZZBARS seed ${SEED} HEAD-independent: the list ${read.timed}; ticks stepped ${ticks}, last tick ${world.tick}, over ${world.game.over}`);
+      say(`ZZBARS seed ${SEED} BAR 6: happenings ${nHap}, sha256 ${hHap.digest("hex")}; things' rows (place, turn, where, holder, every thing every tick) ${nThingRows}, sha256 ${hThings.digest("hex")}`);
+      say(`ZZBARS seed ${SEED} BAR 4b: drawn steps read ${steps} (every thing drawn on two ticks running); over 50 mm: ${over50}; over 60 mm: ${over60}`);
+      say(`ZZBARS seed ${SEED} BAR 7: rows of money (stack, roll, bill) whose drawn or world place changed: ${moves.length}`);
+      say(`ZZBARS seed ${SEED} BAR 9: the table's draw, ms a tick: the whole night ${night.n} ticks, sum ${night.sum.toFixed(1)}, mean ${(night.sum / Math.max(1, night.n)).toFixed(4)}, max ${night.max.toFixed(3)}; ticks ${W0}..${W1}: ${win.n} ticks, sum ${win.sum.toFixed(1)}, mean ${(win.sum / Math.max(1, win.n)).toFixed(4)}, max ${win.max.toFixed(3)}. Headset: UNKNOWN`);
+      if (process.env.ZZ_OUT) writeFileSync(process.env.ZZ_OUT, moves.join("\n") + "\n");
+      if (process.env.ZZ_OVER) writeFileSync(process.env.ZZ_OVER, over.join("\n") + "\n");
+      if (process.env.ZZ_SUM) writeFileSync(process.env.ZZ_SUM, out.join("\n") + "\n");
+    } finally {
+      scene.dispose();
+    }
+    expect(true).toBe(true);
+  }, 3_000_000);
+});

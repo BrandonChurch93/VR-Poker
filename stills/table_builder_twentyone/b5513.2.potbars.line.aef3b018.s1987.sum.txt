@@ -1,0 +1,5 @@
+ZZBARS seed 1987 HEAD-independent: the list the list read; ticks stepped 122309, last tick 122309, over true
+ZZBARS seed 1987 BAR 6: happenings 1740, sha256 4dcd2db9f15b1789f021f4f32529323f011f8f4e62ce018f926e4ecee16d3626; things' rows (place, turn, where, holder, every thing every tick) 23604023, sha256 8bbd0253d438cfe83aebad965b9723c894e97bce4fd7b1eb801fb7f6582ec941
+ZZBARS seed 1987 BAR 4b: drawn steps read 23296241 (every thing drawn on two ticks running); over 50 mm: 2278; over 60 mm: 25
+ZZBARS seed 1987 BAR 7: rows of money (stack, roll, bill) whose drawn or world place changed: 38536
+ZZBARS seed 1987 BAR 9: the table's draw, ms a tick: the whole night 122309 ticks, sum 138586.4, mean 1.1331, max 49.552; ticks 62751..62890: 140 ticks, sum 141.5, mean 1.0110, max 2.111. Headset: UNKNOWN

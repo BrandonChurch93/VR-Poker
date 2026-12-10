@@ -1,0 +1,5 @@
+ZZBARS seed 2 HEAD-independent: the list the list read; ticks stepped 71632, last tick 71632, over true
+ZZBARS seed 2 BAR 6: happenings 1009, sha256 bd6fc3f636397212dc14f35649d0f6cf6271548526319253bb83caa17b53cbd7; things' rows (place, turn, where, holder, every thing every tick) 10666704, sha256 9a08446134cafdd2cd5b3af4c1a2d5a19900416899693872ee0e8167b1d4e23a
+ZZBARS seed 2 BAR 4b: drawn steps read 10593224 (every thing drawn on two ticks running); over 50 mm: 1198; over 60 mm: 0
+ZZBARS seed 2 BAR 7: rows of money (stack, roll, bill) whose drawn or world place changed: 16986
+ZZBARS seed 2 BAR 9: the table's draw, ms a tick: the whole night 71632 ticks, sum 77901.2, mean 1.0875, max 26.353; ticks 15662..15800: 139 ticks, sum 70.0, mean 0.5037, max 1.824. Headset: UNKNOWN
