@@ -25,6 +25,8 @@ export const OWN_POSE: Readonly<
     {
       readonly offsetM: readonly [number, number, number];
       readonly turnZRad: number;
+      /** When true, the pose lift applies on the mouth hold alone and eases out during hand carry (B5520 (2)). */
+      readonly mouthHoldOnly?: boolean;
       readonly taperInner?: {
         readonly axis: readonly [number, number, number];
         readonly tipScale: number;
@@ -33,11 +35,12 @@ export const OWN_POSE: Readonly<
     }
   >
 > = {
-  // B5361 (3) trial: Sal's cigar lifted +3.0 deg about Z around local mouth end
-  // p_in = [-0.012004, -0.001939, 0.006899] (0.00 mm shift at the mouth corner).
+  // B5361 (3) / B5520 (2): Sal's cigar lifted +3.0 deg about Z around local mouth end
+  // p_in = [-0.012004, -0.001939, 0.006899] (0.00 mm shift at the mouth corner), mouth hold alone.
   Sal: {
     offsetM: [-0.000118, 0.000626, 0],
     turnZRad: (3.0 * Math.PI) / 180,
+    mouthHoldOnly: true,
   },
   Vince: {
     offsetM: [-0.007636, -0.000299, -0.004902],
