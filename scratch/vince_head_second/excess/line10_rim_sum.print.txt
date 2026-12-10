@@ -1,0 +1,25 @@
+line10_rim_sum.print.txt -- Vince's head, line 10: a sum by files of ONE FORM of my own choosing on the lower rim near the corners (lead's B5870 (4)). No make, no draw, no bar, no file written. Written 7:19:42 AM MT, Dec 10, 2026, by /root/vince_head_second. Run in the head's tree at agent/head-vince 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7 on the placed pair; tool excess/line10_rim_sum.py (blob a8f9da97182d1f03733dd2596555553e676bf70c), pushed before its first run, run once a tier, exit 0 (film 10 s, rough 3 s); it carries excess/line10_rims.py by running it. The form's words stand in the tool's head. NOT SUMMED, so UNKNOWN: the seat's row, corner_px (its mask is the pair of a291090d's, 1920 px), the toothpick's rows, any pose but the test's laugh, any look.
+
+film (public/assets/men/vince-head.film.glb)
+  THE PORT AGAINST THE ROW'S OWN PRINT (wide, at 0.04, at 0.076): the row (121.8, 0.105, 0.143), this tool (121.8, 0.105, 0.143): EQUAL
+  the placed file by this tool: wide 121.8 mm; his left corner [0.105, 0.143]; his right corner [0.099, 0.112]
+  the form's points: 322 skin points with a share over 0.001 (100 with the whole lift), 161 of them named behind the lips; his left side 172, his right side 150
+  A mm | wide mm | his left corner at 0.04, 0.076 (inside the band?) | his right corner | cells of the placed opening, corner to 0.15, that showing skin covers: by what they show on the placed file
+  2.0 | 121.8 | 0.089, 0.126 (OUTSIDE, inside) | 0.082, 0.095 | the skin behind the lips 517 (20.7 mm2), gums 75 (3.0 mm2), mouth_interior 13 (0.5 mm2)
+  2.5 | 121.8 | 0.085, 0.123 (inside, inside) | 0.079, 0.092 | the skin behind the lips 623 (24.9 mm2), gums 95 (3.8 mm2), mouth_interior 34 (1.4 mm2)
+  3.0 | 121.8 | 0.080, 0.118 (inside, inside) | 0.074, 0.087 | the skin behind the lips 716 (28.6 mm2), gums 115 (4.6 mm2), mouth_interior 70 (2.8 mm2)
+  3.5 | 121.8 | 0.077, 0.115 (inside, inside) | 0.071, 0.084 | the skin behind the lips 804 (32.2 mm2), gums 136 (5.4 mm2), mouth_interior 110 (4.4 mm2)
+  4.0 | 121.8 | 0.072, 0.110 (inside, inside) | 0.066, 0.079 | the skin behind the lips 867 (34.7 mm2), mouth_interior 174 (7.0 mm2), gums 162 (6.5 mm2)
+  4.5 | 121.8 | 0.069, 0.107 (inside, inside) | 0.062, 0.076 | the skin behind the lips 906 (36.2 mm2), mouth_interior 261 (10.4 mm2), gums 184 (7.4 mm2)
+
+rough (public/assets/men/vince-head.rough.glb)
+  THE PORT AGAINST THE ROW'S OWN PRINT (wide, at 0.04, at 0.076): the row (119.8, 0.112, 0.152), this tool (119.8, 0.112, 0.152): EQUAL
+  the placed file by this tool: wide 119.8 mm; his left corner [0.112, 0.152]; his right corner [0.105, 0.15]
+  the form's points: 48 skin points with a share over 0.001 (9 with the whole lift), 15 of them named behind the lips; his left side 22, his right side 26
+  A mm | wide mm | his left corner at 0.04, 0.076 (inside the band?) | his right corner | cells of the placed opening, corner to 0.15, that showing skin covers: by what they show on the placed file
+  2.0 | 119.8 | 0.098, 0.137 (OUTSIDE, OUTSIDE) | 0.092, 0.135 | the skin behind the lips 379 (15.2 mm2), gums 156 (6.2 mm2), mouth_interior 59 (2.4 mm2)
+  2.5 | 119.8 | 0.095, 0.134 (OUTSIDE, OUTSIDE) | 0.088, 0.132 | the skin behind the lips 441 (17.6 mm2), gums 196 (7.8 mm2), mouth_interior 104 (4.2 mm2)
+  3.0 | 119.8 | 0.092, 0.130 (OUTSIDE, inside) | 0.085, 0.129 | the skin behind the lips 489 (19.6 mm2), gums 238 (9.5 mm2), mouth_interior 163 (6.5 mm2)
+  3.5 | 119.8 | 0.088, 0.127 (OUTSIDE, inside) | 0.082, 0.124 | the skin behind the lips 524 (21.0 mm2), gums 278 (11.1 mm2), mouth_interior 233 (9.3 mm2)
+  4.0 | 119.8 | 0.085, 0.124 (inside, inside) | 0.078, 0.120 | the skin behind the lips 556 (22.2 mm2), gums 319 (12.8 mm2), mouth_interior 307 (12.3 mm2)
+  4.5 | 119.8 | 0.082, 0.119 (inside, inside) | 0.075, 0.117 | the skin behind the lips 585 (23.4 mm2), mouth_interior 383 (15.3 mm2), gums 360 (14.4 mm2)
