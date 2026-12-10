@@ -1,0 +1,65 @@
+DONNIE'S COLLAR'S UPRIGHT CUT: the read (the lead's B5477 (3)), written Wed Dec  9 17:01:16 MST 2026 (Mountain Time). No build. No file of the game changed.
+Tree: the local merge cbce4b47 = fc8bc43c with the join's top as I hold it, cc321ab3 (scratch h19t). Frame: tools/still.mjs
+--preset gag.use.flare.strike --frame 475 --format 1360x765, each tier. The measure: an upright run = a jump of more than 40
+levels of luminance between px x and x+1, of one sign, on 8 consecutive rows or more, in the box x 1280-1320, y 295-365
+(read.py, read.out.txt).
+
+1. DOES IT STAND (MEASURED)
+film: one run, 10 rows, x 1300, rows 325-334 (on the older tree 720c5a87: 11 rows, x 1300, rows 325-335).
+rough: 17 rows x 1299 rows 325-341; 12 rows x 1300 rows 343-354; 12 rows x 1299 rows 343-354 (the other sign); 9 rows x 1301
+rows 306-314 (older tree: 17, 17, 12, 9 rows at the same x).
+It stands on both tiers.
+
+2. WHICH FACES DRAW IT (MEASURED: stills with the collar's triangles lit by wall and quarter, mkid.py, and by mesh, mkid2.py;
+the body files of the scratch were put back, blobs 2784b3f5 film, 1d932e15 rough, printed in times.txt)
+The collar's OUTER wall on his left, the back quarter (behind the ring's axis z -0.026 m, x over 0).
+film: rows 305-324 the rib band's outer wall (the draw donnie_jacket_rib), its last px at x 1301-1303; rows 325-353 the outer
+wall of the jacket's yoke under the band (the draw donnie_jacket_body), its last px at x 1300. 49 rows in all.
+rough: the one painted draw donnie_body, outer wall, the same quarter: rows 305-363, last px at x 1297-1307 (57 rows).
+The px to the right of the last px are the same in the plain still and the lit one on every row: they are the room's, not his.
+
+3. WHY THE RUN IS UPRIGHT (MEASURED unless said)
+Not a seam of the mesh: every draw of both body files is closed (0 open edges), and the run lies between the collar and the
+room, not between two draws (the rib-to-yoke line at rows 324/325 crosses the run, it does not run along it).
+Not a cut of the picture: the lit stills hold no picture and the edge stands in them at the same px.
+Not the hair's edge over it: the hair's dark px (under 70 levels) stand 2 to 11 px to the right of it on rows 306-318 and
+end at row 318; on 31 rows of film (321-353) and 44 of rough (316-363) no dark px stands within 12 px to its right (k2.out.txt).
+It is the collar's own outline: the band and the yoke under it stand as a wall. In the file (seated, glb y up) the outer
+wall's furthest x on his left is 0.1091 m at y 1.11-1.12 and 0.0957 m at y 1.17-1.18: 13.4 mm in over about 68 mm of rise
+(pipeline/blender/donnie/body.json collar.band: topRiseM 0.08, yokeRiseM 0.052, leanInPerM 0.26). In the picture its last px
+goes from x 1303 at row 306 to x 1300 at row 351: 3 px in 45 rows.
+Why nothing covers it at this frame (film, the files' rest, seated; probe zz_collarhair.test.ts, hair.out.txt; mm over the
+bone neck, angle round it 0 = his front, 90 = his side, 180 = his back; the +z side, the other within 3.0 mm of it):
+  75-90 deg: band's top 71.8, foot 16.8; hair's lowest 170.5 (98.7 over the band's top)
+  90-105 deg: band's top 86.2, foot 38.7; hair's lowest 169.8 (83.5 over the band's top)
+  105-120 deg and on round the back: band's top 88.0, foot 59.0 to 60.0; hair's lowest 37.4 to 46.7, 12 to 23 under the
+  band's foot, at 128 to 157 from the axis (the band's outer wall at 104 to 119).
+So the hair hangs past the band's foot from 105 degrees round the back and not before; at 75 to 105 degrees the band stands at
+72 to 86 mm with no hair under 170. From straight in front and from his side that hang covers the band's wall (as P3's two
+views draw it: copies.out.txt, P3 front view: on his left the outline is hair down to row 416 and from there runs out at 72 px
+in 32 rows along the shoulder, no upright stretch); from the seat's eyes at this frame it does not.
+The copies: V1 (the seat's view): no upright run on the collar by the same measure; BY EYE on a x5 zoom its far end goes under
+the hair near x 1205-1215, y 368-385. P3: the band's lower edge runs into the hair (tests/men.collargap.test.ts's words).
+
+4. WHOSE (STATED, my reading)
+The faces are the body file's, which is mine. The band's height is P3's marks (front 24, top 80, foot 52 px on a head 342 px
+high; tests/men.collarband.test.ts holds its top line to P3's from the side). The hair's hang begins where P3's side view
+begins it BY EYE (UNKNOWN by measure). What V1 draws and the game does not is hair beside the band's far end from the seat.
+
+5. THE BARS, in words, said before any build and not tuned toward
+K1. At this frame on each tier: no upright run of 8 rows or more by the measure above in the box (today film 1 run of 10 rows;
+    rough 4 runs of 17, 12, 12, 9).
+K2. At this frame on each tier: rows on which the collar's last px has the room alone within 12 px to its right: 0, as V1
+    draws it BY EYE (today film 31 of 49 rows, rough 44 of 57).
+K3. What a build may not move: tests/men.collarband.test.ts and tests/men.collargap.test.ts whole on the built files (the
+    band's top line and front end against P3's marks, the bare neck from the seat), and the body files' other draws.
+
+6. WHAT A BUILD OF MINE COULD DO, BY SUM (STATED, no build)
+(a) More lean. For no run of 8 rows the outline must move 1 px in every 7 rows or more: 7 px over the 49 rows against today's
+    3, about 2.3 times today's 13.4 mm, so about 31 mm in at the top: the band's outer wall at his side would stand near
+    78 mm from the neck's axis. build_body.py's own note (section D) reads the head's skin at his sides at 87 to 99 mm from
+    that axis: the band's top would stand 9 to 21 mm INSIDE the head's skin. K1 NOT MET by sum without that. K2 not touched.
+(b) A lower band at his sides. No hair hangs at 75 to 105 degrees, so to show no stand there the band and the yoke would
+    have to end near the shoulder's line (today 72 to 86 mm over the bone neck at their top); P3's marks put the top at 80
+    from 87 px behind the front edge: tests/men.collarband's first row would turn red. K3 NOT MET by sum.
+So by sum no build of the body alone meets K1 or K2 with K3 held. None is started.

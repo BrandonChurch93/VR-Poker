@@ -1,0 +1,4 @@
+film : rows on which the collar's last px stands at x 1295 or more: 49 ( 305 to 353 ); its x on the first row 1300 on the last 1300 ; x values [1300, 1301, 1302, 1303]
+film : of these, rows with no dark px (under 70 levels) within 12 px to the right (the room alone beside it): 31 ( 321 to 353 )
+rough : rows on which the collar's last px stands at x 1295 or more: 57 ( 305 to 363 ); its x on the first row 1300 on the last 1307 ; x values [1297, 1299, 1300, 1301, 1302, 1304, 1306, 1307]
+rough : of these, rows with no dark px (under 70 levels) within 12 px to the right (the room alone beside it): 44 ( 316 to 363 )
