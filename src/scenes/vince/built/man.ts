@@ -20,7 +20,7 @@ import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { sinceBodyStep, withShouldersHeld, yawKeptIn } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
-import { lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type PaceBack, type SipRow } from "../../men/sip";
+import { lookAsOf, lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, worldUnderLook, sipRowOf, type HoldPose, type LookOff, type PaceBack, type SipRow } from "../../men/sip";
 
 export const BREATH_M = VINCE.idle.breathM;
 export const CHEST = "chest";
@@ -321,6 +321,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
       // first, and `applyBody` writes all of them itself: so while the pace is read (`reading` over 0) the bones are
       // only posed, and the step being drawn is put back, and every bone written, once, when the pace is read.
       // Outside the pace's read everything is written as before.
+      // TRIAL (B5691 (1); src/scenes/men/sip.ts, `lookAsOf`): the look a read is made under, where it is not the slice's own.
+      let lookThen: Readonly<ManState> | null = null;
       let reading = 0;
       let offDrawn = false;
       const settle = (): void => {
@@ -357,7 +359,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         const faceOf = (w: Readonly<typeof world>): Face =>
           (alone ? (turnAt as (input: Parameters<typeof faceAt>[0]) => Face) : faceAt)({
             man: "Vince",
-            world: w,
+            world: worldUnderLook(w, "Vince", lookThen),
             tick: at,
             config: c,
             performance: options.lines?.get(w.men.Vince.lineId) ?? null,
@@ -443,7 +445,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
       // action before is read as it was drawn: its slice as it had it (from `beforesLong` where the slice holds it,
       // `befores` else), its own way in (`enteredOf`), the walk-out's pace where its step was a walked step below the
       // grab, else its own `before` by this same reading and no deeper (`deep`).
-      const paceBeforeOf = (st: Readonly<ManState>, entered: { step: number; before: Now; from: Now }, sip: boolean, heldNow: { lo: number; hi: number; weight: number } | null, deep = 1): number => {
+      const paceBeforeUnder = (st: Readonly<ManState>, entered: { step: number; before: Now; from: Now }, sip: boolean, heldNow: { lo: number; hi: number; weight: number } | null, deep = 1): number => {
         const was = entered.from;
         const cameIn = enteredBeforeOf(st, k, names);
         let paceWas: Pace | null = null;
@@ -489,6 +491,21 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         const before = faceOf(heldTick, sip || entered.step > 0 ? 0 : lookOffsAt(sips, was, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldNow ?? heldWas, paceWas).shoulders.yaw;
         backToDrawn();
         return before;
+      };
+      // TRIAL (B5691 (1)): THE TURN BEFORE UNDER THE LOOK THAT WAS ON THEN. Where the look began on or after the action's
+      // first tick and the slice keeps the look that was on at the tick before it, the turn "before" is read on that tick under
+      // that look (the action before paced as it was under it), so it no longer changes when the look does. Where the list
+      // holds no such look, the read is as it was.
+      const paceBeforeOf = (st0: Readonly<ManState>, entered: { step: number; before: Now; from: Now }, sip: boolean, heldNow: { lo: number; hi: number; weight: number } | null, deep = 1): number => {
+        const stThen = st0.actionSince >= 1 && st0.lookSince > st0.actionSince - 1 ? lookAsOf(st0, st0.actionSince - 1) : null;
+        const st = stThen ?? st0;
+        const lookKeep = lookThen;
+        lookThen = st.lookSince === s.lookSince ? null : st;
+        try {
+          return paceBeforeUnder(st, entered, sip, heldNow, deep);
+        } finally {
+          lookThen = lookKeep;
+        }
       };
       // A WALK-OUT BEFORE THE GRAB (the lead's B2978 (1), Dec 7, 2026: "on a walk-out before the grab the turn keeps
       // the sip's own taking-off by the clip's step it is walked back over, so the turn retraces its own way"). A
@@ -609,7 +626,9 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
               let far = paceStep;
               for (let i = 1; i <= PACE_BACK_STEPS.Vince && paceStep - i >= 1; i++) {
                 const wasTick = s.actionSince + (steps - 1 - i) * k;
-                if (s.lookSince > wasTick) break;
+                // TRIAL (B5691 (1)): a step before the look's change is read under the look that was on then, where the turn before was too.
+                const sWas = s.lookSince > wasTick ? (s.actionSince >= 1 && lookAsOf(s, s.actionSince - 1) ? lookAsOf(s, wasTick) : null) : s;
+                if (!sWas) break;
                 const nowWas: Now = performanceAt(s, wasTick, k, names);
                 if ((nowWas.as === "PLAYS" && sips.has(nowWas.name)) !== sip) break;
                 const drawnWas: Now = man.reach ? man.reach.drawnOf(world, s, nowWas, (of) => enteredOf(of ?? s, k, names)) : nowWas;
@@ -618,7 +637,12 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
                 settle();
                 const bandWas = shouldersBandAt(paceStep - i);
                 const offsWas = sip ? 0 : lookOffsAt(sips, nowWas, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince);
-                turns.unshift(faceOf(wasTick, offsWas, heldWas, { before: pace.before, band: bandWas, sip }, true).shoulders.yaw);
+                lookThen = sWas === s ? null : sWas;
+                try {
+                  turns.unshift(faceOf(wasTick, offsWas, heldWas, { before: pace.before, band: bandWas, sip }, true).shoulders.yaw);
+                } finally {
+                  lookThen = null;
+                }
                 paces.unshift(bandWas - shouldersBandAt(paceStep - i - 1));
                 far = paceStep - i;
               }

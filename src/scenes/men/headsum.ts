@@ -36,7 +36,7 @@ import { faceRowWorld, withBodyBreath } from "./facerow";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
 import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
-import { lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, type LookOff, type PaceBack, type SipRow } from "./sip";
+import { lookAsOf, lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, worldUnderLook, type LookOff, type PaceBack, type SipRow } from "./sip";
 
 type Q = [number, number, number, number];
 
@@ -380,11 +380,13 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band, pace.back), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band, pace.back);
     // `alone`: the turn alone is asked (the faces' `turnAt`: the head's and the shoulders' turn of `faceAt`), for a
     // read of which nothing but the turn is kept (the pace's reads back); what comes back has no more than the turn.
+    // TRIAL (B5691 (1); src/scenes/men/sip.ts, `lookAsOf`): the look a read is made under, where it is not the slice's own.
+    let lookThen: Readonly<ManState> | null = null;
     const faceOn = (l: Laid, tickAt: number, offNow: number | LookOff, held: Bound | null = null, pace: Pace | null = null, alone = false): Face => {
       const ask = (w: Readonly<FaceWorld>, seat: Seat): Face =>
         (alone ? (turnAt as (input: Parameters<typeof faceAt>[0]) => Face) : faceAt)({
           man,
-          world: w,
+          world: worldUnderLook(w, man, lookThen),
           tick: tickAt,
           config: c,
           performance: (o.lines ? o.lines.get(w.men[man].lineId) : lineFileOf(w.men[man].lineId, c)) ?? null,
@@ -421,7 +423,7 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
 
     // THE PACE OF THE SHOULDERS' TURN AFTER A CHANGE OF ACTION: his man.ts's three, line for line; where they pose a
     // step and read the face on it, the pose is laid here (`laidOf`) and the face asked on it (`faceOn`).
-    const paceBeforeOf = (st: Readonly<ManState>, entered: Entered, sip: boolean, heldNow: Bound | null, deep = 1): number => {
+    const paceBeforeUnder = (st: Readonly<ManState>, entered: Entered, sip: boolean, heldNow: Bound | null, deep = 1): number => {
       const was = entered.from;
       const cameIn = enteredBeforeAt(book, st, k, names);
       let paceWas: Pace | null = null;
@@ -454,6 +456,21 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       const stepFrom = lookTick >= st.actionSince ? st.actionSince : st.before ? st.before.since : lookTick;
       const heldTick = stepped ? lookTick : lookTick - sinceBodyStep(lookTick, stepFrom, k);
       return faceOn(laidOf(was), heldTick, sip || entered.step > 0 ? 0 : offsOf(was), heldNow ?? heldWas, paceWas).shoulders.yaw;
+    };
+    // TRIAL (B5691 (1)): THE TURN BEFORE UNDER THE LOOK THAT WAS ON THEN. Where the look began on or after the action's
+    // first tick and the slice keeps the look that was on at the tick before it, the turn "before" is read on that tick under
+    // that look (the action before paced as it was under it), so it no longer changes when the look does. Where the list
+    // holds no such look, the read is as it was.
+    const paceBeforeOf = (st0: Readonly<ManState>, entered: Entered, sip: boolean, heldNow: Bound | null, deep = 1): number => {
+      const stThen = st0.actionSince >= 1 && st0.lookSince > st0.actionSince - 1 ? lookAsOf(st0, st0.actionSince - 1) : null;
+      const st = stThen ?? st0;
+      const lookKeep = lookThen;
+      lookThen = st.lookSince === s.lookSince ? null : st;
+      try {
+        return paceBeforeUnder(st, entered, sip, heldNow, deep);
+      } finally {
+        lookThen = lookKeep;
+      }
     };
     const walkOutPaceOf = (st: Readonly<ManState>, entered: Entered, d: Readonly<Drawn>): Pace | null | undefined => {
       const was = entered.from;
@@ -518,13 +535,20 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
         let far = paceStep;
         for (let i = 1; i <= PACE_BACK_STEPS[man] && paceStep - i >= 1; i++) {
           const wasTick = s.actionSince + (steps - 1 - i) * k;
-          if (s.lookSince > wasTick) break;
+          // TRIAL (B5691 (1)): a step before the look's change is read under the look that was on then, where the turn before was too.
+          const sWas = s.lookSince > wasTick ? (s.actionSince >= 1 && lookAsOf(s, s.actionSince - 1) ? lookAsOf(s, wasTick) : null) : s;
+          if (!sWas) break;
           const nowWas = drawnAt(book, s, wasTick, k, names);
           if (isSip(nowWas) !== sip) break;
           const drawnWas = lateDrawn(table.late, world as unknown as LateWorld, s, nowWas, spec.clipOf, (of) => enteredAt(book, of, k, names));
           const heldWas = sips.has(nowWas.name) && nowWas.step > 0 ? boundOn(nowWas.name) : null;
           const bandWas = shouldersBandAt(paceStep - i);
-          turns.unshift(faceOn(laidOf(drawnWas), wasTick, sip ? 0 : offsOf(nowWas), heldWas, { before: pace.before, band: bandWas, sip }, true).shoulders.yaw);
+          lookThen = sWas === s ? null : sWas;
+          try {
+            turns.unshift(faceOn(laidOf(drawnWas), wasTick, sip ? 0 : offsOf(nowWas), heldWas, { before: pace.before, band: bandWas, sip }, true).shoulders.yaw);
+          } finally {
+            lookThen = null;
+          }
           paces.unshift(bandWas - shouldersBandAt(paceStep - i - 1));
           far = paceStep - i;
         }

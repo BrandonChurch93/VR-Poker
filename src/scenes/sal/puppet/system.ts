@@ -6,7 +6,7 @@
 // His state changes only on a puppet step (clock.puppetStepHz): what happens between two steps waits in
 // his inbox for the next one. So his pose, a function of that state, the seed and the tick (pose.ts),
 // changes only there too: a stepped puppet, never a still one.
-import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, type Stage, type System, type Vec3, type World } from "../../../core/world";
+import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type LookKept, type ManState, type Stage, type System, type Vec3, type World } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
 import { lookFromNow } from "../../../faces/live";
 import { wordTimesOf } from "../../../talk/captions";
@@ -196,6 +196,45 @@ export const BEFORES_STEPS = 9;
  * step before it). tests/men.pacebefore.test.ts holds the numbers together.
  */
 export const BEFORES_LONG_STEPS = 34 + BEFORES_STEPS;
+/**
+ * TRIAL (the lead's B5691 (1), Dec 9, 2026; laid by the men's glass and holds builder in a file that is not his,
+ * on a scratch branch, never offered, never named). How many puppet steps back `looksLong` reaches: a look that
+ * was on is kept for as long as the look after it began less than this many steps ago.
+ */
+export const LOOKS_LONG_STEPS = 2 * BEFORES_LONG_STEPS;
+const v3OrNull = (p: readonly number[] | null | undefined): Vec3 | null => (p && p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]) ? [p[0]!, p[1]!, p[2]!] : null);
+/**
+ * TRIAL (B5691 (1)): THE ONE WRITER of `looksLong`. "first": the night's first look is laid, nothing was on before
+ * it. "next": called before a new look is written over the slice's look fields: the look that is on goes to the
+ * head of the list, and behind it stay the looks whose own end (the start of the look after them) is less than
+ * `keepTicks` before `T`. "mend": entries that are not whole (a tick or a point that is not finite) are dropped;
+ * a slice that has no list is left without one.
+ */
+export const keepLooks = (s: ManState, T: number, keepTicks: number, how: "first" | "next" | "mend"): void => {
+  if (how === "first") {
+    s.looksLong = [];
+    return;
+  }
+  if (how === "mend") {
+    if (s.looksLong === undefined) return;
+    const whole = Array.isArray(s.looksLong) ? s.looksLong.filter((b) => b && Number.isFinite(b.since) && v3OrNull(b.point) !== null && v3OrNull(b.fromPoint) !== null) : [];
+    if (!Array.isArray(s.looksLong) || whole.length !== s.looksLong.length) s.looksLong = whole;
+    return;
+  }
+  const point = v3OrNull(s.lookPoint);
+  const fromPoint = v3OrNull(s.lookFromPoint);
+  const was = s.looksLong ?? [];
+  if (!Number.isFinite(s.lookSince) || point === null || fromPoint === null) {
+    s.looksLong = [];
+    return;
+  }
+  const long: LookKept[] = [{ since: s.lookSince, at: s.lookAt, point, fromPoint, fromEyes: v3OrNull(s.lookFromEyes), fromShoulders: v3OrNull(s.lookFromShoulders) }];
+  for (const b of was) {
+    if (T - long[long.length - 1]!.since >= keepTicks) break;
+    long.push(b);
+  }
+  s.looksLong = long;
+};
 
 /**
  * The most starts `befores` holds. Where a 17th would have to be kept the rule below keeps the newest 16 and
@@ -358,6 +397,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // largest turn in one tick has less room than that (tests/faces.look.night.test.ts). `lookFromNow` is plus,
     // minus, times and one division on doubles, so the numbers are the same on every machine. `lookPoint`
     // stays as it was.
+    keepLooks(s, T, LOOKS_LONG_STEPS * k, "next"); // TRIAL (B5691 (1)): the look that is on is kept before the new one is written
     s.lookFromEyes = isFiniteV3(from.eyes) ? [from.eyes[0], from.eyes[1], from.eyes[2]] : [ahead[0], ahead[1], ahead[2]];
     s.lookFromPoint = isFiniteV3(from.head) ? [from.head[0], from.head[1], from.head[2]] : [ahead[0], ahead[1], ahead[2]];
     s.lookFromShoulders = isFiniteV3(from.shoulders) ? [from.shoulders[0], from.shoulders[1], from.shoulders[2]] : [ahead[0], ahead[1], ahead[2]];
@@ -572,6 +612,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.lookFromShoulders = aheadOf(ch, ctx.config);
     s.lookAt = "You";
     s.lookUntil = ticksOf(1.5, ctx);
+    keepLooks(s, 0, LOOKS_LONG_STEPS * k, "first"); // TRIAL (B5691 (1))
     start(s, "idle", [], 0, world, ctx, k);
     const wait = ctx.random.stream(`${ch.unit}.business`);
     s.nextBusinessAt = ticksOf(wait.range(ch.businessSeconds[0] * 0.3, ch.businessSeconds[1] * 0.6), ctx);
@@ -602,6 +643,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (s.lookFromEyes !== null && !isFiniteV3(s.lookFromEyes)) s.lookFromEyes = null;
     if (s.lookFromStand !== null && !isFiniteV3(s.lookFromStand)) s.lookFromStand = null;
     if (s.lookFromShoulders !== null && !isFiniteV3(s.lookFromShoulders)) s.lookFromShoulders = null;
+    keepLooks(s, T, LOOKS_LONG_STEPS * k, "mend"); // TRIAL (B5691 (1))
 
     // What happened this tick waits in his inbox for the next puppet step.
     if (world.game.happenings.length > 0) {

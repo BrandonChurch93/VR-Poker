@@ -252,6 +252,20 @@ export interface Before {
   lineSince: number;
 }
 
+/**
+ * TRIAL (the lead's B5691 (1), Dec 9, 2026; laid by the men's glass and holds builder in a file that is not his,
+ * on a scratch branch, never offered, never named). A look that was on before the look that is on, whole as the
+ * faces read a look: the tick it began, whom it was at, its point and its three from-points.
+ */
+export interface LookKept {
+  since: number;
+  at: string | null;
+  point: Vec3;
+  fromPoint: Vec3;
+  fromEyes: Vec3 | null;
+  fromShoulders: Vec3 | null;
+}
+
 export interface ManState {
   /** The action he is doing ("push a bet", "look at his cards", "idle", ...), its variant and the tick it began. */
   action: string;
@@ -354,6 +368,12 @@ export interface ManState {
    * on the same starts; empty until his first start. The stand-in does not read it.
    */
   beforesLong: Before[];
+  /**
+   * TRIAL (B5691 (1), see `LookKept`): the looks that were on before the look that is on, newest first, kept by
+   * ticks (src/scenes/sal/puppet/system.ts, `keepLooks`, the one writer). A field of its own, not a key on
+   * `Before`. A slice without it draws as before. The stand-in does not read it.
+   */
+  looksLong?: LookKept[];
   /**
    * The idle's own draw (B237 (3)): a whole number from 0 to 720719, drawn on the puppet step each `idle`
    * begins, from the seeded stream `<unit>.idle` and no other. A drawer with idle performances of its own plays

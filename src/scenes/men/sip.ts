@@ -16,6 +16,7 @@
 //
 // No three.js here: Node tools and tests read it.
 import type { Face } from "../../faces/types";
+import type { ManState } from "../../core/world";
 import type { Drawn } from "./drawn";
 
 /** One sip of a body's file: the glass is at its rest up to and at `grab`, in the hand until `back`. */
@@ -498,4 +499,33 @@ export const lookPaced = (face: Face, before: number, band: number, back: Readon
   // Where nothing is changed the face handed in is handed back, the same object (a caller tells by it that nothing was changed).
   if (to === own) return face;
   return { ...face, head: { ...face.head, yaw: face.head.yaw + own - to }, shoulders: { yaw: to } };
+};
+
+// TRIAL: THE LOOKS KEPT (the lead's B5691 (1), Dec 9, 2026; a trial for the read alone, on a scratch branch, never
+// offered, never named; the bars: prints/pace-rule-read/lookskept.bars.txt on agent/men-glass-holds-prints, section G).
+// The man's slice keeps the looks that were on before the look that is on (`looksLong`, src/core/world.ts; written by
+// the puppet's `keepLooks` alone). The men's drawing reads with it in two places: a step read back whose tick is before
+// the look's change, and the turn "before" of an action whose look began on or after its first tick.
+type Looked = Pick<ManState, "lookSince" | "lookAt" | "lookPoint" | "lookFromPoint" | "lookFromEyes" | "lookFromShoulders" | "looksLong">;
+/**
+ * His slice as its look stood on `tick`: the slice itself where the look that is on had begun by then; else the slice
+ * with the kept look that was on then laid over its look fields (and the list cut to the looks before that one);
+ * null where the list holds no such look.
+ */
+export const lookAsOf = <S extends Readonly<Looked>>(s: S, tick: number): S | null => {
+  if (!(s.lookSince > tick)) return s;
+  const long = s.looksLong;
+  if (!long) return null;
+  for (let i = 0; i < long.length; i++) {
+    const b = long[i]!;
+    if (b.since <= tick) return { ...s, lookSince: b.since, lookAt: b.at, lookPoint: b.point, lookFromPoint: b.fromPoint, lookFromEyes: b.fromEyes, lookFromShoulders: b.fromShoulders, looksLong: long.slice(i + 1) };
+  }
+  return null;
+};
+/** The world with `look`'s look laid over the man's own (his other fields as they are); the world itself for null. */
+export const worldUnderLook = <W extends { readonly men: unknown }>(w: W, man: string, look: Readonly<Looked> | null): W => {
+  if (!look) return w;
+  const men = w.men as Readonly<Record<string, Readonly<Looked>>>;
+  const his = { ...men[man]!, lookSince: look.lookSince, lookAt: look.lookAt, lookPoint: look.lookPoint, lookFromPoint: look.lookFromPoint, lookFromEyes: look.lookFromEyes, lookFromShoulders: look.lookFromShoulders, looksLong: look.looksLong };
+  return { ...w, men: { ...men, [man]: his } };
 };
