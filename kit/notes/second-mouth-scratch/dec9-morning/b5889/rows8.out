@@ -1,0 +1,12 @@
+two.film.glb, laugh jawOpen 0.5: the middle third of the upper row x -13.49 to 13.06 mm, 106 columns of 0.25 mm
+   medians, head-file mm: upper lip's lowest skin y -83.05; upper teeth top -69.59, lowest -91.36; lower teeth top -111.55, lowest -124.84; lower lip's highest skin y -114.77
+   bare height: upper row 8.26 mm, lower row 3.06 mm; the lower over the upper 0.370 (the bar reads px from the seat: 0.58); the gap between the rows 20.20 mm
+   for 0.58 by this level reading the lower row would stand bare by 4.79 mm, -1.73 mm less than it does
+two.rough.glb, laugh jawOpen 0.5: the middle third of the upper row x -14.39 to 10.70 mm, 100 columns of 0.25 mm
+   medians, head-file mm: upper lip's lowest skin y -82.66; upper teeth top -76.20, lowest -90.65; lower teeth top -111.58, lowest -124.87; lower lip's highest skin y -113.57
+   bare height: upper row 7.90 mm, lower row 1.85 mm; the lower over the upper 0.234 (the bar reads px from the seat: 0.58); the gap between the rows 21.01 mm
+   for 0.58 by this level reading the lower row would stand bare by 4.58 mm, -2.74 mm less than it does
+base.film.glb, laugh jawOpen 0.5: the middle third of the upper row x -13.49 to 13.06 mm, 106 columns of 0.25 mm
+   medians, head-file mm: upper lip's lowest skin y -84.98; upper teeth top -72.33, lowest -94.04; lower teeth top -112.24, lowest -125.54; lower lip's highest skin y -114.77
+   bare height: upper row 9.03 mm, lower row 2.37 mm; the lower over the upper 0.263 (the bar reads px from the seat: 0.58); the gap between the rows 18.29 mm
+   for 0.58 by this level reading the lower row would stand bare by 5.24 mm, -2.87 mm less than it does
