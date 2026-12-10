@@ -44,7 +44,7 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { HandSide, Quat, Vec3 } from "../src/core/world";
 import { CAMERA_WRAP } from "../src/hands/grips";
-import { cross, dist, dot, norm, qConj, qMul, rot, scale, smooth, sub } from "../src/hands/math";
+import { cross, dist, dot, norm, qAxis, qConj, qMul, rot, scale, smooth, sub } from "../src/hands/math";
 import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 
@@ -77,11 +77,29 @@ const WITH_STEP_MM = 3;
 const FIELD = "byScript";
 
 const deg = (a: Vec3, b: Vec3): number => (Math.acos(Math.max(-1, Math.min(1, dot(norm(a), norm(b))))) * 180) / Math.PI;
-/** The angle of the turn from one turn to another, degrees. */
+const unit = (q: Quat): Quat => {
+  const n = Math.hypot(q[0], q[1], q[2], q[3]);
+  return [q[0] / n, q[1] / n, q[2] / n, q[3] / n];
+};
+/**
+ * The angle of the turn from one turn to another, degrees. THE INSTRUMENT (the lead's B5524 (B)): both quaternions
+ * are divided by their lengths first and the turn is read by the vector part of their difference against its
+ * fourth number (an arctangent). Before, it was twice the arccosine of that fourth number with nothing divided: the
+ * world's turns are rounded to 1e-7, so two quaternions of the same turn 0.99999997 long read 0.02 to 0.06 degrees
+ * apart (MEASURED on the wrap's trial: 35 ticks of the four seeds, on each of which this read gives 0.00000). No bar
+ * and no word of (R1) to (R8) is changed by it; the row "the instrument" below reads it against made turns.
+ */
 const turnDeg = (a: Quat, b: Quat): number => {
+  const d = qMul(qConj(unit(a)), unit(b));
+  return (2 * Math.atan2(Math.hypot(d[0], d[1], d[2]), Math.abs(d[3])) * 180) / Math.PI;
+};
+/** The read as it was before B5524 (B), kept for the instrument's row alone: printed there, bound by nothing. */
+const turnDegByArccos = (a: Quat, b: Quat): number => {
   const d = qMul(qConj(a), b);
   return (2 * Math.acos(Math.min(1, Math.abs(d[3]))) * 180) / Math.PI;
 };
+/** A quaternion as the world keeps one: each number rounded to 1e-7 (src/hands/math.ts, tidy). */
+const rounded = (q: Quat): Quat => [Math.round(q[0] * 1e7) / 1e7, Math.round(q[1] * 1e7) / 1e7, Math.round(q[2] * 1e7) / 1e7, Math.round(q[3] * 1e7) / 1e7];
 /** Where the wrap has the lens in the hand. */
 const WRAP_LENS: Vec3 = rot(CAMERA_WRAP.q, [0, 0, 1]);
 const acrossOf = (v: Vec3, up: Vec3): Vec3 => sub(v, scale(up, dot(v, up)));
@@ -172,6 +190,39 @@ const read = (hold: Hold, side: HandSide = "right") => {
   }
   return { held: hold.ticks.length, whole: whole.length, lens, up, all, most, back };
 };
+
+describe("the instrument: a turn between two quaternions, read by the vector part (the lead's B5524 (B))", () => {
+  it("two rounded quaternions of the same turn read 0.0000 degrees; a made turn of 0.01 degree and one of 1 degree read within 0.001 degree", () => {
+    const rows: string[] = [];
+    // turns as the hold has them: the wrap's own, and three made about other axes
+    const turns: Quat[] = [CAMERA_WRAP.q, qAxis(norm([1, 2, 3]), 0.7), qAxis(norm([-2, 1, 0.5]), 2.9), qAxis([0, 1, 0], Math.PI)];
+    let same = 0;
+    let sameBefore = 0;
+    let offSmall = 0;
+    let offOne = 0;
+    for (const q of turns) {
+      for (const long of [1, 0.99999997, 0.99999989, 1.00000004]) {
+        // the same turn twice: once as it is, once that long, each rounded as the world rounds
+        const a = rounded(q);
+        const b = rounded([q[0] * long, q[1] * long, q[2] * long, q[3] * long]);
+        same = Math.max(same, turnDeg(a, b));
+        sameBefore = Math.max(sameBefore, turnDegByArccos(a, b));
+        for (const axis of [[1, 0, 0], [0, 1, 0], [0, 0, 1], norm([1, -1, 2])] as Vec3[]) {
+          const small = rounded(qMul(b, qAxis(axis, (0.01 * Math.PI) / 180)));
+          const one = rounded(qMul(b, qAxis(axis, Math.PI / 180)));
+          offSmall = Math.max(offSmall, Math.abs(turnDeg(a, small) - 0.01));
+          offOne = Math.max(offOne, Math.abs(turnDeg(a, one) - 1));
+        }
+      }
+    }
+    rows.push(`the same turn, rounded, at four lengths, four turns: ${same.toFixed(6)} deg at the most (by the arccosine as it was read before: ${sameBefore.toFixed(4)} deg at the most)`);
+    rows.push(`a made turn of 0.01 deg about four axes: off by ${offSmall.toFixed(6)} deg at the most; of 1 deg: off by ${offOne.toFixed(6)} deg at the most`);
+    console.log(`the instrument:\n  ${rows.join("\n  ")}`);
+    expect(same).toBeLessThan(0.00005);
+    expect(offSmall).toBeLessThanOrEqual(0.001);
+    expect(offOne).toBeLessThanOrEqual(0.001);
+  });
+});
 
 describe("a camera whose hold a script names: the right hand wraps it and nothing turns in the hand; the left turns it across (rulings B5342, B5363, B5463, B5496)", () => {
   for (const seed of SEEDS) {
