@@ -1,0 +1,27 @@
+kc1 (the canines' corner rise): bars, written before any build or draw. Words only. Clock read 10:34:35 PM MT, Dec 9, 2026.
+The lead's word: B5674 (1), 10:33 PM MT.
+
+Row red first, tree bcbbbe7cec31e2bd19432646fd0917d77837c39b, read at 8:26 PM MT (/tmp/s106/page_base.rough.log; rough 695d329a):
+- rough page row 10, tests/world.donnie.mouthpage: 1 low point of 4 columns or fewer inside the row (the canine's tip, x 234 to 237 at y 105)
+  against 0; steps of 3 px or more 0.
+
+Cause (read of make_piece.py line 164 and of piece.rough.npz): on a rough canine the biting edge's 4 corner points sit 0.9 higher than its
+middle point (the piece's number), 1.575 mm in the head file.
+
+The one thing changed: on the two UPPER canines the 4 corner points of the biting edge sit 0.7875 mm over the middle in the head file
+(0.45 in the piece's number) in place of 1.575 mm (0.9): the 8 corner points 0.7875 mm lower, the middle points left. ONE weight, no second.
+A scratch copy of the rough piece handed to the tool's own --piece; the tool unchanged; no point added. Rough alone.
+
+Bars (B5674 (1)):
+ 1. rough row 10 as written passes: 0 low points of 4 columns or fewer inside the row, 0 steps of 3 px or more.
+ 2. rough rows 3, 6, 12, 13, 15 pass as on the base.
+ 3. row 9 counts no fewer than the base's 3 low points; row 4's level run is no longer than the base's 38 px.
+ 4. tests/scene.donnie.mouth-inside as the base: 1 failed | 15 passed; its red row A no more than the base's 16 columns.
+ 5. the film made again by the same tool and fit: byte for byte 1b847a62. Then no film row can read other than on the base; no film
+    draw is made (ONE draw, the rough page).
+ 6. the head's points as before: head 6,785, upper row 154, lower row 154; the rough file's bytes printed.
+If a bar misses it ends there: not carried, the canines' road closes by name, row 10 stays NOT MET by name.
+If every bar is met: carried on scratch, not named; one sheet to the clerk by lot with a row shown twice; the key to the lead alone.
+
+Forecast: UNKNOWN.
+ONE build of the trial's rough file, ONE draw.
